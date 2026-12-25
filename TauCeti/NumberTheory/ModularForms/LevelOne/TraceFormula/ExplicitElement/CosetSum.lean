@@ -8,38 +8,46 @@ module
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.ExchangeRelations
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.DoubleCoset
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The right coset sums of Popa–Zagier's explicit element
 
-For `ξ = ∑ c_M M ∈ k[ℳₙ]` and a right coset `K = M Γ` of `Γ = PSL(2, ℤ)` in `ℳₙ`, write
-`⟨ξ, K⟩ = ∑_{M ∈ K} c_M`. Popa and Zagier's explicit Hecke element `Tₙ` (written with a tilde
-in their paper, their eq. (15)) has `⟨Tₙ, K⟩ = -1` for every right coset `K` and every `n > 0`
-(their Theorem 4(b), first part). Together with the exchange relations (B), this coset identity
-is the input from which they deduce that `Tₙ` satisfies the period relation (A).
+For $`\xi = \sum c_M M \in k[\mathcal{M}_n]` and a right coset $`K = M \Gamma` of
+$`\Gamma = \operatorname{PSL}(2, \mathbb{Z})` in $`\mathcal{M}_n`, write
+$`\langle\xi, K\rangle = \sum_{M \in K} c_M`. Popa and Zagier's explicit Hecke element $`T_n`
+(written with a tilde in their paper, their eq. (15)) has $`\langle T_n, K\rangle = -1` for every
+right coset $`K` and every $`n > 0` (their Theorem 4(b), first part). Together with the exchange
+relations (B), this coset identity is the input from which they deduce that $`T_n` satisfies the
+period relation (A).
 
-The proof reduces to a single coset in each double coset. Since `Tₙ` satisfies (B), its coset
-sums are constant on double cosets (Popa–Zagier, Theorem 2(a)), and every double coset contains
-a coset `diag(d₀, d₁) Γ` with `0 < d₀ ∣ d₁`. On such a coset, write `Tₙ = T₁ - T₂ - T₃ - T₄` as
-in eq. (15).
-* `T₂ = T₁ U` with `U = T S`, and right multiplication by `U` permutes each right coset, so the
-  contributions of `T₁` and `T₂` cancel.
-* The coefficients of eq. (15) only depend on which of its linear inequalities hold, so they
-  are invariant under scaling the matrix by a positive integer (`PopaZagier.weight_smul`), and
-  the coset of `diag(d₀, d₀ m)` is the scaled coset of `diag(1, m)`.
-* In the coset of `diag(1, m)`, the matrices occurring in `T₃` or `T₄` are `(0 -1; m 0)` and
-  `(1 -1; m 0)` and, for `m = 1`, also `(0 -1; 1 -1)`. Their coefficients in `T₃ + T₄` add up
-  to `1`.
+The proof reduces to a single coset in each double coset. Since $`T_n` satisfies (B), its coset sums
+are constant on double cosets (Popa–Zagier, Theorem 2(a)), and every double coset contains a coset
+$`\operatorname{diag}(d_0, d_1) \Gamma` with $`0 < d_0 \mid d_1`. On such a coset, write
+$`T_n = T_1 - T_2 - T_3 - T_4` as in eq. (15).
+* $`T_2 = T_1 U` with $`U = T S`, and right multiplication by $`U` permutes each right coset, so the
+  contributions of $`T_1` and $`T_2` cancel.
+* The coefficients of eq. (15) only depend on which of its linear inequalities hold, so they are
+  invariant under scaling the matrix by a positive integer
+  ({name (full := TauCeti.PopaZagier.weight_smul)}`PopaZagier.weight_smul`), and the coset of
+  $`\operatorname{diag}(d_0, d_0(m))` is the scaled coset of $`\operatorname{diag}(1, m)`.
+* In the coset of $`\operatorname{diag}(1, m)`, the matrices occurring in $`T_3` or $`T_4` are
+  $`\begin{pmatrix} 0 & -1 \\ m & 0 \end{pmatrix}` and
+  $`\begin{pmatrix} 1 & -1 \\ m & 0 \end{pmatrix}` and, for $`m = 1`, also
+  $`\begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}`. Their coefficients in $`T_3 + T_4` add up to
+  $`1`.
 
 ## Main results
 
-* `TauCeti.TraceFormulaMatrixModule.mapDomain_orbitRel_mk_coeff_popaZagierElement`:
-  `⟨Tₙ, K⟩ = -1` for every right coset `K` of `ℳₙ`, `n > 0`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.mapDomain_orbitRel_mk_coeff_popaZagierElement`:
+  $`\langle T_n, K\rangle = -1` for every right coset $`K` of $`\mathcal{M}_n`, $`n > 0`.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §3 Theorem 2 and §4,
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §3 Theorem 2 and §4,
   eq. (15) and Theorem 4(b).
 -/
 
@@ -52,10 +60,11 @@ namespace TauCeti
 
 namespace PopaZagier
 
-/-! ### The sums `T₃` and `T₄` on the coset of `diag(1, m)` -/
+/-! ### The sums $`T_3` and $`T_4` on the coset of $`\operatorname{diag}(1, m)` -/
 
-/-- A matrix `(a b; c d)` of determinant `m > 0` in `T₃` whose second row is divisible by `m` is
-`(0 -1; 1 0)` or `(0 -1; 1 -1)`, and then `m = 1`. -/
+/-- A matrix $`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` of determinant $`m > 0` in $`T_3` whose
+second row is divisible by {lean}`m` is $`\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}` or
+$`\begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}`, and then $`m = 1`. -/
 private theorem eq_of_mem_T₃ {m a b c d : ℤ} (hm : 0 < m) (hdet : a * d - b * c = m)
     (hc : m ∣ c) (ha : a ≤ 0) (hc0 : 0 < c) (had : 0 ≤ a - d) (hadc : a - d ≤ c)
     (hcb : c ≤ -b) :
@@ -78,8 +87,10 @@ private theorem eq_of_mem_T₃ {m a b c d : ℤ} (hm : 0 < m) (hdet : a * d - b 
   have had0 : a * d = 0 := by linarith
   rcases mul_eq_zero.mp had0 with rfl | rfl <;> omega
 
-/-- A matrix `(a b; c d)` of determinant `m > 0` in `T₄` whose second row is divisible by `m` is
-`(0 -1; m 0)` or `(1 -1; m 0)`, or `m = 1` and it is `(0 -1; 1 -1)`. -/
+/-- A matrix $`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` of determinant $`m > 0` in $`T_4` whose
+second row is divisible by {lean}`m` is $`\begin{pmatrix} 0 & -1 \\ m & 0 \end{pmatrix}` or
+$`\begin{pmatrix} 1 & -1 \\ m & 0 \end{pmatrix}`, or $`m = 1` and it is
+$`\begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}`. -/
 private theorem eq_of_mem_T₄ {m a b c d : ℤ} (hm : 0 < m) (hdet : a * d - b * c = m)
     (hc : m ∣ c) (hd : m ∣ d) (hd0 : d ≤ 0) (hb : 0 < -b) (had : 0 ≤ a - d) (hadb : a - d ≤ -b)
     (hbc : -b ≤ c) :
@@ -117,16 +128,17 @@ private theorem eq_of_mem_T₄ {m a b c d : ℤ} (hm : 0 < m) (hdet : a * d - b 
     subst hc1
     omega
 
-/-- The matrices of the coset of `diag(1, m)` occurring in `T₃` or `T₄`. -/
+/-- The matrices of the coset of $`\operatorname{diag}(1, m)` occurring in $`T_3` or $`T_4`. -/
 private def cosetT₃₄ (m : ℤ) : Finset (Matrix (Fin 2) (Fin 2) ℤ) :=
   {!![0, -1; m, 0], !![1, -1; m, 0], !![0, -1; m, -m]}
 
-/-- The determinant-`d₀ d₁` matrices whose first row is divisible by `d₀` and whose second row is
-divisible by `d₁`: the representatives of the right coset of `diag(d₀, d₁)`. -/
+/-- The determinant-$`d_0 d_1` matrices whose first row is divisible by {lean}`d₀` and whose second
+row is divisible by {lean}`d₁`: the representatives of the right coset of
+$`\operatorname{diag}(d_0, d_1)`. -/
 private def cosetMatrices (d₀ d₁ : ℤ) : Set (Matrix (Fin 2) (Fin 2) ℤ) :=
   {M | M.det = d₀ * d₁ ∧ d₀ ∣ M 0 0 ∧ d₀ ∣ M 0 1 ∧ d₁ ∣ M 1 0 ∧ d₁ ∣ M 1 1}
 
-/-- The weight of a matrix in `T₃ + T₄`. -/
+/-- The weight of a matrix in $`T_3 + T_4`. -/
 private def weight₃₄ (M : Matrix (Fin 2) (Fin 2) ℤ) : ℤ :=
   weight₃ (M 0 0) (M 0 1) (M 1 0) (M 1 1) + weight₄ (M 0 0) (M 0 1) (M 1 0) (M 1 1)
 
@@ -164,7 +176,8 @@ private theorem cosetT₃₄_subset {m : ℤ} : (cosetT₃₄ m : Set _) ⊆ cos
     Set.mem_singleton_iff] at hM
   rcases hM with rfl | rfl | rfl <;> simp [cosetMatrices, det_fin_two]
 
-/-- The contributions of `T₃` and `T₄` to the coset of `diag(1, m)` add up to `12`. -/
+/-- The contributions of $`T_3` and $`T_4` to the coset of $`\operatorname{diag}(1, m)` add up to
+$`12`. -/
 private theorem finsum_weight₃₄_cosetMatrices_one {m : ℤ} (hm : 0 < m) :
     ∑ᶠ M ∈ cosetMatrices 1 m, weight₃₄ M = 12 := by
   rw [finsum_mem_eq_sum_of_subset _ (fun M hM ↦ mem_cosetT₃₄_of_weight₃₄_ne_zero hm hM.1 hM.2)
@@ -203,15 +216,17 @@ private theorem finite_cosetMatrices_inter_support {d₀ d₁ : ℤ}
   rintro M ⟨hM, hfM⟩
   exact ⟨⟨M, hM.1⟩, fun i j ↦ by simpa [hM.1] using hf M hfM i j, rfl⟩
 
-/-- Right multiplication by `U⁻¹ = (0 1; -1 1)`, where `U = T S = (1 -1; 1 0)`. -/
+/-- Right multiplication by $`U^{-1} = \begin{pmatrix} 0 & 1 \\ -1 & 1 \end{pmatrix}`, where
+$`U = T S = \begin{pmatrix} 1 & -1 \\ 1 & 0 \end{pmatrix}`. -/
 private def mulUInv (M : Matrix (Fin 2) (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
   !![-M 0 1, M 0 0 + M 0 1; -M 1 1, M 1 0 + M 1 1]
 
-/-- Right multiplication by `U = T S = (1 -1; 1 0)`. -/
+/-- Right multiplication by $`U = T S = \begin{pmatrix} 1 & -1 \\ 1 & 0 \end{pmatrix}`. -/
 private def mulU (M : Matrix (Fin 2) (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
   !![M 0 0 + M 0 1, -M 0 0; M 1 0 + M 1 1, -M 1 0]
 
-/-- Right multiplication by `U⁻¹` permutes the right coset of `diag(d₀, d₁)`. -/
+/-- Right multiplication by $`U^{-1}` permutes the right coset of $`\operatorname{diag}(d_0, d_1)`.
+-/
 private theorem bijOn_mulUInv (d₀ d₁ : ℤ) :
     (cosetMatrices d₀ d₁).BijOn mulUInv (cosetMatrices d₀ d₁) := by
   refine Set.InvOn.bijOn (f' := mulU) ⟨fun M _ ↦ ?_, fun M _ ↦ ?_⟩ ?_ ?_
@@ -238,15 +253,16 @@ private theorem bijOn_mulUInv (d₀ d₁ : ℤ) :
     · simpa [mulU] using dvd_add h₁₀ h₁₁
     · simpa [mulU] using h₁₀.neg_right
 
-/-- **`T₁` and `T₂` have the same right coset sums**, because `T₂ = T₁ U` and right
-multiplication by `U` permutes every right coset. -/
+/-- *$`T_1` and $`T_2` have the same right coset sums*, because $`T_2 = T_1 U` and right
+multiplication by $`U` permutes every right coset. -/
 private theorem finsum_weight₂_cosetMatrices (d₀ d₁ : ℤ) :
     ∑ᶠ M ∈ cosetMatrices d₀ d₁, weight₂ (M 0 0) (M 0 1) (M 1 0) (M 1 1) =
       ∑ᶠ M ∈ cosetMatrices d₀ d₁, weight₁ (M 0 0) (M 0 1) (M 1 0) (M 1 1) :=
   finsum_mem_eq_of_bijOn mulUInv (bijOn_mulUInv d₀ d₁) fun M _ ↦ by
     simp [mulUInv, weight₂_eq_weight₁]
 
-/-- Scaling by `d₀ > 0` maps the right coset of `diag(1, m)` onto that of `diag(d₀, d₀ m)`. -/
+/-- Scaling by $`d_0 > 0` maps the right coset of $`\operatorname{diag}(1, m)` onto that of
+$`\operatorname{diag}(d_0, d_0(m))`. -/
 private theorem bijOn_smul_cosetMatrices {d₀ m : ℤ} (hd₀ : 0 < d₀) :
     (cosetMatrices 1 m).BijOn (d₀ • ·) (cosetMatrices d₀ (d₀ * m)) := by
   refine ⟨?_, (smul_right_injective _ hd₀.ne').injOn, ?_⟩
@@ -276,15 +292,16 @@ private theorem bijOn_smul_cosetMatrices {d₀ m : ℤ} (hd₀ : 0 < d₀) :
     · rw [← hN] at h₁₁
       simpa using (mul_dvd_mul_iff_left hd₀.ne').mp (by simpa using h₁₁)
 
-/-- The contributions of `T₃` and `T₄` to the coset of `diag(d₀, d₀ m)` add up to `12`. -/
+/-- The contributions of $`T_3` and $`T_4` to the coset of $`\operatorname{diag}(d_0, d_0(m))` add
+up to $`12`. -/
 private theorem finsum_weight₃₄_cosetMatrices {d₀ m : ℤ} (hd₀ : 0 < d₀) (hm : 0 < m) :
     ∑ᶠ M ∈ cosetMatrices d₀ (d₀ * m), weight₃₄ M = 12 := by
   rw [← finsum_mem_eq_of_bijOn _ (bijOn_smul_cosetMatrices hd₀) fun M _ ↦ ?_]
   · exact finsum_weight₃₄_cosetMatrices_one hm
   · simp [weight₃₄, weight₃_mul hd₀, weight₄_mul hd₀]
 
-/-- **The right coset sum of the weight of eq. (15)**, at the coset of `diag(d₀, d₀ m)`: it is
-`12` times `-1`. -/
+/-- *The right coset sum of the weight of eq. (15)*, at the coset of
+$`\operatorname{diag}(d_0, d_0(m))`: it is $`12` times $`-1`. -/
 private theorem finsum_weight_cosetMatrices {d₀ m : ℤ} (hd₀ : 0 < d₀) (hm : 0 < m) :
     ∑ᶠ M ∈ cosetMatrices d₀ (d₀ * m), weight M = -12 := by
   set s := cosetMatrices d₀ (d₀ * m)
@@ -320,7 +337,8 @@ variable {k : Type*} {n : ℤ}
 
 local notation "ℳ" => TraceFormulaMatrixModule
 
-/-- The right coset sum of the integer weight of eq. (15) at the coset of `diag(d₀, d₀ m)`. -/
+/-- The right coset sum of the integer weight of eq. (15) at the coset of
+$`\operatorname{diag}(d_0, d_0(m))`. -/
 private theorem finsum_mem_orbit_mk_diagonal_weight [Ring k] {d₀ m : ℤ} (hd₀ : 0 < d₀)
     (hm : 0 < m) (h : d₀ * (d₀ * m) = n) :
     ∑ᶠ A ∈ mk ⁻¹' orbit PSL(2, ℤ)ᵐᵒᵖ (mk (FixedDetMatrix.diagonal d₀ (d₀ * m) h)),
@@ -342,10 +360,10 @@ private theorem finsum_mem_orbit_mk_diagonal_weight [Ring k] {d₀ m : ℤ} (hd�
   rw [← hcast, PopaZagier.finsum_weight_cosetMatrices hd₀ hm]
   simp
 
-/-- **Popa–Zagier, Theorem 4(b), the coset identity**: for `n > 0`, the coefficients of
-Popa–Zagier's explicit element `Tₙ` sum to `-1` over every right coset `K` of `PSL(2, ℤ)` in
-`ℳₙ`, that is, `⟨Tₙ, K⟩ = -1`. This needs `12 ≠ 0` in `k`, as `Tₙ` is defined with
-denominators dividing `12`. -/
+/-- *Popa–Zagier, Theorem 4(b), the coset identity*: for $`n > 0`, the coefficients of Popa–Zagier's
+explicit element $`T_n` sum to $`-1` over every right coset $`K` of
+$`\operatorname{PSL}(2, \mathbb{Z})` in $`\mathcal{M}_n`, that is, $`\langle T_n, K\rangle = -1`.
+This needs $`12 \ne 0` in {lean}`k`, as $`T_n` is defined with denominators dividing $`12`. -/
 theorem mapDomain_orbitRel_mk_coeff_popaZagierElement [DivisionRing k] (h12 : (12 : k) ≠ 0)
     (hn : 0 < n) (x : ℳ n) :
     (popaZagierElement k n).coeff.mapDomain (Quotient.mk (orbitRel PSL(2, ℤ)ᵐᵒᵖ (ℳ n))) ⟦x⟧ =

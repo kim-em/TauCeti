@@ -8,47 +8,52 @@ module
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hyperbolic trace fibres of Popa–Zagier's element
 
-Let `TauCeti.PopaZagier.weight M` be twelve times the coefficient of the integral matrix `M` in
-Popa and Zagier's explicit Hecke element, their eq. (15). This file evaluates the sum of these
-weights over the matrices of trace `t` and determinant `n` when the discriminant `t² - 4 n` is
-positive. Together with the elliptic fibres
-(`TauCeti.PopaZagier.finsum_weight_traceDetFiber_eq_neg_twelve_mul_hurwitzClassNumber`) and the
-repeated-root fibres (`TauCeti.PopaZagier.finsum_weight_traceDetFiber_of_discrim_eq_zero`), this
-evaluates every trace fibre of positive determinant:
+Let {forward_lean}`TauCeti.PopaZagier.weight M` be twelve times the coefficient of the integral
+matrix $`M` in Popa and Zagier's explicit Hecke element, their eq. (15). This file evaluates the sum
+of these weights over the matrices of trace $`t` and determinant $`n` when the discriminant
+$`t^2 - 4 n` is positive. Together with the elliptic fibres
+({name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.ClassNumber")}`TauCeti.PopaZagier.finsum_weight_traceDetFiber_eq_neg_twelve_mul_hurwitzClassNumber`)
+and the repeated-root fibres
+({name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Parabolic")}`TauCeti.PopaZagier.finsum_weight_traceDetFiber_of_discrim_eq_zero`),
+this evaluates every trace fibre of positive determinant:
 
-* if `t² - 4 n = u²` with `u > 0` and `n > 0`, the weights sum to `12 u` for `t > 0` and to `0` for
-  `t < 0`;
-* if `t² - 4 n ≥ 0` is not a square, the weights sum to `0`.
+* if $`t^2 - 4 n = u^2` with $`u > 0` and $`n > 0`, the weights sum to $`12 u` for $`t > 0` and to
+  $`0` for $`t < 0`;
+* if $`t^2 - 4 n \ge 0` is not a square, the weights sum to $`0`.
 
-Popa and Zagier's coefficients are a twelfth of the weights, so in the split case the two fibres
-of traces `±t` together carry coefficient `u`. Weighted by the binary-form trace `P_{w+2}(t, n)`,
+Popa and Zagier's coefficients are a twelfth of the weights, so in the split case the two fibres of
+traces $`\pm t` together carry coefficient $`u`. Weighted by the binary-form trace $`P_{w+2}(t, n)`,
 the split fibres give the divisor-sum terms of the trace formula, and the nonsplit fibres give
 nothing.
 
 ## Main results
 
-* `TauCeti.PopaZagier.finsum_weight_traceDetFiber_of_discrim_eq_sq`: the split hyperbolic fibres.
-* `TauCeti.PopaZagier.finsum_weight_traceDetFiber_eq_zero_of_not_isSquare`: the nonsplit
+* {forward}`TauCeti.PopaZagier.finsum_weight_traceDetFiber_of_discrim_eq_sq`: the split hyperbolic
+  fibres.
+* {forward}`TauCeti.PopaZagier.finsum_weight_traceDetFiber_eq_zero_of_not_isSquare`: the nonsplit
   hyperbolic fibres.
 
 ## Proof
 
-Translation `M ↦ M + 1` preserves the sum over a fibre of nonzero determinant
-(`TauCeti.PopaZagier.finsum_weight_traceDetFiber_add_two`) and shifts both eigenvalues by `1`.
-If `t ≤ 0`, the fibre sum vanishes
-(`TauCeti.PopaZagier.finsum_weight_traceDetFiber_eq_zero_of_trace_nonpos`). If `t > 0`,
-translating downwards (`TauCeti.PopaZagier.exists_finsum_weight_traceDetFiber_eq`) reaches a fibre
-with `0 < n' < t'`, whose sum is evaluated by
-`TauCeti.PopaZagier.finsum_weight_traceDetFiber_of_det_lt_trace`.
+Translation $`M \mapsto M + 1` preserves the sum over a fibre of nonzero determinant
+({name}`TauCeti.PopaZagier.finsum_weight_traceDetFiber_add_two`) and shifts both eigenvalues by
+$`1`. If $`t \le 0`, the fibre sum vanishes
+({name}`TauCeti.PopaZagier.finsum_weight_traceDetFiber_eq_zero_of_trace_nonpos`). If $`t > 0`,
+translating downwards ({name}`TauCeti.PopaZagier.exists_finsum_weight_traceDetFiber_eq`) reaches a
+fibre with $`0 < n' < t'`, whose sum is evaluated by
+{name}`TauCeti.PopaZagier.finsum_weight_traceDetFiber_of_det_lt_trace`.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §4, eq. (15).
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §4, eq. (15).
 -/
 
 public section
@@ -61,9 +66,9 @@ variable {t n : ℤ}
 
 /-! ### The hyperbolic fibres -/
 
-/-- **The split hyperbolic trace fibres of Popa–Zagier's element.** If `n > 0` and
-`t² - 4 n = u²` with `u > 0`, the weights of the integral matrices of trace `t` and determinant
-`n` sum to `12 u` if `t > 0`, and to `0` if `t < 0`. -/
+/-- *The split hyperbolic trace fibres of Popa–Zagier's element.* If $`n > 0` and $`t^2 - 4 n = u^2`
+with $`u > 0`, the weights of the integral matrices of trace {lean}`t` and determinant {lean}`n` sum
+to $`12 u` if $`t > 0`, and to $`0` if $`t < 0`. -/
 theorem finsum_weight_traceDetFiber_of_discrim_eq_sq {u : ℤ} (hn : 0 < n) (hu : 0 < u)
     (h : t ^ 2 - 4 * n = u ^ 2) :
     ∑ᶠ M : traceDetFiber (Fin 2) t n, weight M.val = if 0 < t then 12 * u else 0 := by
@@ -92,8 +97,9 @@ theorem finsum_weight_traceDetFiber_of_discrim_eq_sq {u : ℤ} (hn : 0 < n) (hu 
     rw [hone, one_mul] at hprod
     omega
 
-/-- **The nonsplit hyperbolic trace fibres of Popa–Zagier's element.** If `t² - 4 n ≥ 0` is not a
-square, the weights of the integral matrices of trace `t` and determinant `n` sum to `0`. -/
+/-- *The nonsplit hyperbolic trace fibres of Popa–Zagier's element.* If $`t^2 - 4 n \ge 0` is not a
+square, the weights of the integral matrices of trace {lean}`t` and determinant {lean}`n` sum to
+$`0`. -/
 theorem finsum_weight_traceDetFiber_eq_zero_of_not_isSquare (hD : 4 * n ≤ t ^ 2)
     (h : ¬IsSquare (t ^ 2 - 4 * n)) :
     ∑ᶠ M : traceDetFiber (Fin 2) t n, weight M.val = 0 := by

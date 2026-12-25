@@ -11,49 +11,57 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightOne.Norma
 public import TauCeti.NumberTheory.ModularForms.Cusps.LevelRaise
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.Basic
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant terms of weight-one Eisenstein series
 
 The normalized series has constant coefficient
-`-(δ(φ) B₁,ψ + δ(ψ) B₁,φ) / 2`, where `δ` detects modulus one.
+$`-(\delta(\varphi) B_1,\psi + \delta(\psi) B_1,\varphi) / 2`, where $`\delta` detects modulus one.
 For primitive characters of opposite parity this coefficient is nonzero exactly when
 one character has modulus one.
 
-At the other cusps, slashing the weighted series `E₁^W` by `γ = !![a, b; c, d] ∈ SL(2, ℤ)`
-replaces `W` by `x ↦ W(x γ⁻¹)` (`TauCeti.EisensteinSeries.valueAtInfty_weightedE1_slash`). Unlike
-in weight `k ≥ 3`, the constant term at `i∞` involves every residue `x`, not only the row
-`x₀ = 0`: the residues with `x₀ ≠ 0` contribute `π i (2 x₀ / N - 1)`. This sawtooth is the finite
-Fourier transform of the cotangents `π cot (π j / N)`
-(`TauCeti.sum_pi_mul_cot_pi_mul_val_div_mul_stdAddChar`), so the constant term of `E₁^W` at the
-cusp `a / c` is a cotangent sum along the row `j (-c, a)`, of `W` and of its finite Fourier
-transform at `j (a, c)` (`TauCeti.EisensteinSeries.constantTermAt_weightedE1MF`).
+At the other cusps, slashing the weighted series $`E_1^W` by
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}(2, \mathbb{Z})` replaces
+$`W` by $`x \mapsto W(x \gamma^{-1})`
+({name}`TauCeti.EisensteinSeries.valueAtInfty_weightedE1_slash`). Unlike in weight $`k \ge 3`, the
+constant term at $`i\infty` involves every residue $`x`, not only the row $`x_0 = 0`: the residues
+with $`x_0 \ne 0` contribute $`\pi i (2 x_0 / N - 1)`. This sawtooth is the finite Fourier transform
+of the cotangents $`\pi \cot(\pi j / N)`
+({name}`TauCeti.sum_pi_mul_cot_pi_mul_val_div_mul_stdAddChar`), so the constant term of $`E_1^W` at
+the cusp $`a / c` is a cotangent sum along the row $`j(-c, a)`, of $`W` and of its finite Fourier
+transform at $`j(a, c)` ({forward}`TauCeti.EisensteinSeries.constantTermAt_weightedE1MF`).
 
-For the character weight of primitive `ψ` modulo `u` and `φ` modulo `v` at the natural level
-`u v`, the Fourier transform is the character weight with the two characters exchanged, scaled by
-Gauss sums. Hence the constant term of `E₁^{ψ,φ}` at the cusp `a / c` is a difference of two
-terms: the term `ψ(-c / v) φ⁻¹(a) Λ(ψ, φ⁻¹)` when `v ∣ c`, as in weight `k ≥ 3`, minus the term
-`φ(c / u) ψ⁻¹(a) g(ψ) g(φ⁻¹) Λ(ψ⁻¹, φ) / v` when `u ∣ c`, where `Λ(ψ, φ⁻¹)` is a cotangent sum
-equal to `2 L(1, ψ φ⁻¹)` when `ψ φ⁻¹` is odd. These constant-term vectors are the input for
-proving directness in the decomposition `M₁(N, χ) = S₁(N, χ) ⊕ E₁(N, χ)`, which is not proved
-here. For characters of opposite parity, `ψ(-1) φ(-1) = -1`, the cotangent sums are nonzero
-(`DirichletCharacter.sum_mul_inv_mul_pi_mul_cot_ne_zero`).
+For the character weight of primitive $`\psi` modulo $`u` and $`\varphi` modulo $`v` at the natural
+level $`u v`, the Fourier transform is the character weight with the two characters exchanged,
+scaled by Gauss sums. Hence the constant term of $`E_1^{\psi,\varphi}` at the cusp $`a / c` is a
+difference of two terms: the term $`\psi(-c / v) \varphi^{-1}(a) \Lambda(\psi, \varphi^{-1})` when
+$`v \mid c`, as in weight $`k \ge 3`, minus the term
+$`\varphi(c / u) \psi^{-1}(a) g(\psi) g(\varphi^{-1}) \Lambda(\psi^{-1}, \varphi) / v` when
+$`u \mid c`, where $`\Lambda(\psi, \varphi^{-1})` is a cotangent sum equal to
+$`2 L(1, \psi \varphi^{-1})` when $`\psi \varphi^{-1}` is odd. These constant-term vectors are the
+input for proving directness in the decomposition
+$`M_1(N, \chi) = S_1(N, \chi) \oplus E_1(N, \chi)`, which is not proved here. For characters of
+opposite parity, $`\psi(-1) \varphi(-1) = -1`, the cotangent sums are nonzero
+({name}`DirichletCharacter.sum_mul_inv_mul_pi_mul_cot_ne_zero`).
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.qExpansion_normalizedCharE1MF_coeff_zero`: the constant coefficient
-  of the normalized series at `i∞`.
-* `TauCeti.EisensteinSeries.constantTermAt_weightedE1MF`: the constant term of `E₁^W` at every
-  cusp.
-* `TauCeti.EisensteinSeries.constantTermAt_charE1MF`: the constant term of `E₁^{ψ,φ}` at every
-  cusp.
-* `TauCeti.EisensteinSeries.constantTermAt_charE1MFRaise`: the constant term of `E₁^{ψ,φ,t}` at
-  every cusp, at every level divisible by `t u v`.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_normalizedCharE1MF_coeff_zero`: the constant
+  coefficient of the normalized series at $`i\infty`.
+* {forward}`TauCeti.EisensteinSeries.constantTermAt_weightedE1MF`: the constant term of $`E_1^W` at
+  every cusp.
+* {forward}`TauCeti.EisensteinSeries.constantTermAt_charE1MF`: the constant term of
+  $`E_1^{\psi,\varphi}` at every cusp.
+* {forward}`TauCeti.EisensteinSeries.constantTermAt_charE1MFRaise`: the constant term of
+  $`E_1^{\psi,\varphi,t}` at every cusp, at every level divisible by $`t u v`.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §4.8.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 4.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §4.8.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 4.
 -/
 
 public noncomputable section
@@ -124,7 +132,7 @@ section Cusps
 open _root_.Matrix _root_.Matrix.SpecialLinearGroup
 open scoped MatrixGroups
 
-/-- The constant terms `c_a` of the corrected division values, split into the row `a₀ = 0` and a
+/-- The constant terms $`c_a` of the corrected division values, split into the row $`a_0 = 0` and a
 cotangent sum. -/
 private lemma ite_pi_mul_cot_eq_sub_sum (a : Fin 2 → ZMod N) :
     (if (a 0).val = 0 then π * cot (π * ((a 1).val / N))
@@ -139,13 +147,14 @@ private lemma ite_pi_mul_cot_eq_sub_sum (a : Fin 2 → ZMod N) :
   · field_simp
     ring
 
-/-- **The constant term of a weighted weight-one series at every cusp.** At the cusp represented
-by `γ = !![a, b; c, d] ∈ SL(2, ℤ)`, the constant term of `E₁^W` is
-`N⁻¹ ∑_{j mod N} π cot (π j / N) (W(-j c, j a) - N⁻¹ 𝓕W(j a, j c))`, where
-`𝓕W(p, q) = ∑_y W(y) e((p y₀ + q y₁) / N)` is the finite Fourier transform of `W`. The first part
-is the row `(-j c, j a)` of `γ⁻¹` that also gives the constant term in weight `k ≥ 3`; the second
-comes from the residues off that row, whose constant terms `π i (2 a₀ / N - 1)` are the finite
-Fourier transform of the cotangents. -/
+/-- *The constant term of a weighted weight-one series at every cusp.* At the cusp represented by
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}(2, \mathbb{Z})`, the
+constant term of $`E_1^W` is
+$`N^{-1} \sum_{j \bmod N} \pi \cot(\pi j / N) \left(W(-j c, j a) - N^{-1} \mathcal{F}W(j a, j c)\right)`,
+where $`\mathcal{F}W(p, q) = \sum_y W(y) e((p y_0 + q y_1) / N)` is the finite Fourier transform of
+{lean}`W`. The first part is the row $`(-j c, j a)` of $`\gamma^{-1}` that also gives the constant
+term in weight $`k \ge 3`; the second comes from the residues off that row, whose constant terms
+$`\pi i (2 a_0 / N - 1)` are the finite Fourier transform of the cotangents. -/
 theorem constantTermAt_weightedE1MF (W : (Fin 2 → ZMod N) → ℂ) (γ : SL(2, ℤ)) :
     constantTermAt γ (weightedE1MF W) = (N : ℂ)⁻¹ * ∑ j : ZMod N, π * cot (π * (j.val / N)) *
       (W ![-(j * (γ 1 0 : ZMod N)), j * (γ 0 0 : ZMod N)] - (N : ℂ)⁻¹ *
@@ -185,7 +194,7 @@ theorem constantTermAt_weightedE1MF (W : (Fin 2 → ZMod N) → ℂ) (γ : SL(2,
 
 /-! ### The series with character -/
 
-/-- The character weight along the row `j (-c, a)`. -/
+/-- The character weight along the row $`j(-c, a)`. -/
 private lemma charWeight_row (j : ZMod (u * v)) (a c : ℤ) :
     charWeight (u * v) ψ φ ![-(j * (c : ZMod (u * v))), j * (a : ZMod (u * v))] =
       (if (v : ℤ) ∣ c then ψ ((-(c / v) : ℤ) : ZMod u) * φ⁻¹ (a : ZMod v) else 0) *
@@ -202,9 +211,9 @@ private lemma charWeight_row (j : ZMod (u * v)) (a c : ℤ) :
     ring
   · simp
 
-/-- **The Fourier transform of the character weight** at `j (a, c)`: the pairs `y` are weighted
-by `e(j (y₀ a + y₁ c) / u v)`. It is a product of Gauss sums of `ψ` and of `φ⁻¹`, and vanishes
-unless `u ∣ c`. -/
+/-- *The Fourier transform of the character weight* at $`j(a, c)`: the pairs $`y` are weighted by
+$`e(j (y_0 a + y_1 c) / u v)`. It is a product of Gauss sums of {lean}`ψ` and of $`\varphi^{-1}`,
+and vanishes unless $`u \mid c`. -/
 private lemma sum_charWeight_mul_stdAddChar (hψ : ψ.IsPrimitive) (hφ : φ.IsPrimitive)
     (j : ZMod (u * v)) (a c : ℤ) :
     ∑ y, charWeight (u * v) ψ φ y *
@@ -247,17 +256,21 @@ private lemma sum_charWeight_mul_stdAddChar (hψ : ψ.IsPrimitive) (hφ : φ.IsP
   rw [hW]
   ring
 
-/-- **The constant term of the weight-one Eisenstein series with character at every cusp.** For
-primitive `ψ` modulo `u` and `φ` modulo `v`, at the natural level `u v`, and
-`γ = !![a, b; c, d] ∈ SL(2, ℤ)`, the constant term of `E₁^{ψ,φ}` at the cusp `a / c` is
+/-- *The constant term of the weight-one Eisenstein series with character at every cusp.* For
+primitive {lean}`ψ` modulo {lean}`u` and {lean}`φ` modulo {lean}`v`, at the natural level $`u v`,
+and $`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}(2, \mathbb{Z})`, the
+constant term of $`E_1^{\psi,\varphi}` at the cusp $`a / c` is
 
-`[v ∣ c] ψ(-c / v) φ⁻¹(a) Λ(ψ, φ⁻¹) - [u ∣ c] φ(c / u) ψ⁻¹(a) g(ψ) g(φ⁻¹) / v · Λ(ψ⁻¹, φ)`,
+$`[v \mid c] \psi(-c / v) \varphi^{-1}(a) \Lambda(\psi, \varphi^{-1}) - [u \mid c] \varphi(c / u) \psi^{-1}(a) g(\psi) g(\varphi^{-1}) / v \cdot \Lambda(\psi^{-1}, \varphi)`,
 
-where `Λ(ψ, φ⁻¹) = (u v)⁻¹ ∑_{j mod u v} ψ(j) φ⁻¹(j) π cot (π j / u v)` and `g` is the Gauss sum.
-The first term is the one of weight `k ≥ 3` (`constantTermAt_charEisensteinSeriesMF`); the second,
-with the roles of the characters exchanged, is particular to weight one. For
-`ψ(-1) φ(-1) = -1` both cotangent sums are `2 L(1, ·)` of an odd character, hence nonzero
-(`DirichletCharacter.sum_mul_inv_mul_pi_mul_cot_ne_zero`). No parity hypothesis is needed. -/
+where
+$`\Lambda(\psi, \varphi^{-1}) = (u v)^{-1} \sum_{j \bmod u v} \psi(j) \varphi^{-1}(j) \pi \cot(\pi j / u v)`
+and $`g` is the Gauss sum. The first term is the one of weight $`k \ge 3`
+({name (scope := "TauCeti.NumberTheory.ModularForms.EisensteinSeries.ConstantTerm")}`TauCeti.EisensteinSeries.constantTermAt_charEisensteinSeriesMF`);
+the second, with the roles of the characters exchanged, is particular to weight one. For
+$`\psi(-1) \varphi(-1) = -1` both cotangent sums are $`2 L(1, \cdot)` of an odd character, hence
+nonzero ({name}`DirichletCharacter.sum_mul_inv_mul_pi_mul_cot_ne_zero`). No parity hypothesis is
+needed. -/
 theorem constantTermAt_charE1MF (hψ : ψ.IsPrimitive) (hφ : φ.IsPrimitive) (γ : SL(2, ℤ)) :
     constantTermAt γ (charE1MF ψ φ (dvd_refl (u * v))) =
       (if (v : ℤ) ∣ γ 1 0 then ψ ((-(γ 1 0 / v) : ℤ) : ZMod u) * φ⁻¹ (γ 0 0 : ZMod v) else 0) *
@@ -279,10 +292,11 @@ theorem constantTermAt_charE1MF (hψ : ψ.IsPrimitive) (hφ : φ.IsPrimitive) (�
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   field_simp
 
-/-- **The constant term of a raised weight-one Eisenstein series with character at every cusp.**
-At the cusp `a / c` put `g = gcd(c, t)`. The constant term of `E₁^{ψ,φ,t}(z) = E₁^{ψ,φ}(t z)` is
-`g / t` times the constant term of `E₁^{ψ,φ}` at a cusp `(t a / g) / (c / g)`
-(`constantTermAt_charE1MF`). The integer divisions are exact. -/
+/-- *The constant term of a raised weight-one Eisenstein series with character at every cusp.* At
+the cusp $`a / c` put $`g = \gcd(c, t)`. The constant term of
+$`E_1^{\psi,\varphi,t}(z) = E_1^{\psi,\varphi}(t z)` is $`g / t` times the constant term of
+$`E_1^{\psi,\varphi}` at a cusp $`(t a / g) / (c / g)` ({name}`constantTermAt_charE1MF`). The
+integer divisions are exact. -/
 theorem constantTermAt_charE1MFRaise (hψ : ψ.IsPrimitive) (hφ : φ.IsPrimitive) {t : ℕ}
     (htuv : t * (u * v) ∣ N) (γ : SL(2, ℤ)) :
     constantTermAt γ (charE1MFRaise ψ φ t htuv) = (Int.gcd (γ 1 0) t : ℂ) / t *

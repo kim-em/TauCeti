@@ -19,30 +19,36 @@ import TauCeti.NumberTheory.ModularForms.Basic
 import TauCeti.Analysis.Analytic.Order
 import TauCeti.Analysis.Contour.Argument.Principle
 
-/-!
-# The ceiling of the boundary contour maps to a `q`-circle
+set_option doc.verso true
 
-Under the level-one `q`-parameter `𝕢 1 z = exp (2πiz)`, the truncation ceiling of the
-fundamental-domain boundary — the horizontal from `-1/2 + H·i` to `1/2 + H·i` — traces
-the circle of radius `e^{-2πH}` about the origin, traversed once counterclockwise. This
-is the change of variables that turns the ceiling contour integral of the logarithmic
-derivative of a level-one form into a `q`-circle integral of its cusp function, whose
-value is `2πi` times the order at the cusp.
+/-!
+# The ceiling of the boundary contour maps to a $`q`-circle
+
+Under the level-one $`q`-parameter $`q_1(z) = \exp(2\pi i z)` ({name}`Function.Periodic.qParam`
+with period $`1`), the truncation ceiling of the fundamental-domain boundary — the horizontal
+from $`-1/2 + Hi` to $`1/2 + Hi` — traces the circle of radius $`e^{-2\pi H}` about the
+origin, traversed once counterclockwise. This is the change of variables that turns the ceiling
+contour integral of the logarithmic derivative of a level-one form into a $`q`-circle integral
+of its cusp function, whose value is $`2\pi i` times the order at the cusp.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.fdBoundaryQRadius`: the radius `e^{-2πH}` of the ceiling's
-  `q`-circle, with `fdBoundaryQRadius_def`, `_pos`, and `_lt_one`.
-* `TauCeti.ModularForm.qParam_fdBoundarySegment5`: the ceiling parametrizes the
-  `q`-circle.
-* `TauCeti.ModularForm.circleIntegral_logDeriv_cuspFunction`: the `q`-circle integral of
-  the cusp function's logarithmic derivative is `2πi` times the cusp order.
+* {forward}`TauCeti.ModularForm.fdBoundaryQRadius`: the radius $`e^{-2\pi H}` of the ceiling's
+  $`q`-circle, with {forward}`TauCeti.ModularForm.fdBoundaryQRadius_def`,
+  {forward}`TauCeti.ModularForm.fdBoundaryQRadius_pos`, and
+  {forward}`TauCeti.ModularForm.fdBoundaryQRadius_lt_one`.
+* {forward}`TauCeti.ModularForm.qParam_fdBoundarySegment5`: the ceiling parametrizes the
+  $`q`-circle.
+* {forward}`TauCeti.ModularForm.circleIntegral_logDeriv_cuspFunction`: the $`q`-circle integral
+  of the cusp function's logarithmic derivative is $`2\pi i` times the cusp order.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/PVChain/Seg5CuspIntegral.lean`) this file ports
-  onto the current Mathlib pin.
+* [AINTLIB (LeanModularForms)](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development ([ForMathlib/ValenceFormula/PVChain/Seg5CuspIntegral.lean][Seg5CuspIntegral])
+  this file ports onto the current Mathlib pin.
+
+[Seg5CuspIntegral]: https://github.com/CBirkbeck/AINTLIB/blob/c3bc9bfafaf32cf281da174a7ec287c1e56acc99/projects/LeanModularForms/LeanModularForms/ForMathlib/ValenceFormula/PVChain/Seg5CuspIntegral.lean
 -/
 
 public section
@@ -55,31 +61,31 @@ namespace TauCeti
 
 namespace ModularForm
 
-/-- The radius of the `q`-image of the truncation ceiling of the boundary contour at
-height `H`. Sealed as a definition so the ceiling bridge, the cusp-function circle
+/-- The radius of the $`q`-image of the truncation ceiling of the boundary contour at
+height {lean}`H`. Sealed as a definition so the ceiling bridge, the cusp-function circle
 integral, and the radius bounds all speak about one constant. -/
 noncomputable def fdBoundaryQRadius (H : ℝ) : ℝ := Real.exp (-2 * Real.pi * H)
 
-/-- The defining equation of the `q`-circle radius, in the normal form of
-`Function.Periodic.norm_qParam`. -/
+/-- The defining equation of the $`q`-circle radius, in the normal form of
+{name}`Function.Periodic.norm_qParam`. -/
 lemma fdBoundaryQRadius_def (H : ℝ) :
     fdBoundaryQRadius H = Real.exp (-2 * Real.pi * H) := by
   unfold fdBoundaryQRadius
   rfl
 
-/-- The `q`-circle radius is positive. -/
+/-- The $`q`-circle radius is positive. -/
 lemma fdBoundaryQRadius_pos (H : ℝ) : 0 < fdBoundaryQRadius H := by
   simpa only [fdBoundaryQRadius_def] using Real.exp_pos (-2 * Real.pi * H)
 
-/-- The `q`-circle radius is less than one for a positive truncation height. -/
+/-- The $`q`-circle radius is less than one for a positive truncation height. -/
 lemma fdBoundaryQRadius_lt_one {H : ℝ} (hH : 0 < H) : fdBoundaryQRadius H < 1 := by
   rw [fdBoundaryQRadius_def, Real.exp_lt_one_iff]
   have := Real.pi_pos
   nlinarith
 
-/-- Under the level-one `q`-parameter, the ceiling of the boundary contour traces the
-`q`-circle of radius `e^{-2πH}`: the segment parameter `t ∈ [4, 5]` becomes the angle
-`2π(t - 9/2)`, sweeping `[-π, π]` once counterclockwise. -/
+/-- Under the level-one $`q`-parameter, the ceiling of the boundary contour traces the
+$`q`-circle of radius $`e^{-2\pi H}`: the segment parameter $`t \in [4, 5]` becomes the angle
+$`2\pi(t - 9/2)`, sweeping $`[-\pi, \pi]` once counterclockwise. -/
 theorem qParam_fdBoundarySegment5 (H t : ℝ) :
     Periodic.qParam (1 : ℝ) (fdBoundarySegment5 H t) =
       circleMap 0 (fdBoundaryQRadius H) (2 * Real.pi * (t - 9 / 2)) := by
@@ -96,12 +102,12 @@ theorem qParam_fdBoundarySegment5 (H t : ℝ) :
     Complex.ofReal_exp]
 
 
-/-- The `q`-circle integral of the logarithmic derivative of the cusp function is `2πi`
-times the `q`-expansion order at the cusp: the cusp function is analytic on the closed
-`q`-disc and vanishes there at most at the origin, so the argument principle localizes
-the order contribution to the origin — the cusp order, which is `0` when the cusp
+/-- The $`q`-circle integral of the logarithmic derivative of the cusp function is $`2\pi i`
+times the $`q`-expansion order at the cusp: the cusp function is analytic on the closed
+$`q`-disc and vanishes there at most at the origin, so the argument principle localizes
+the order contribution to the origin — the cusp order, which is $`0` when the cusp
 function does not vanish there. The order is finite because a cusp function vanishing
-identically near `0` would also vanish somewhere on the punctured disc. -/
+identically near $`0` would also vanish somewhere on the punctured disc. -/
 theorem circleIntegral_logDeriv_cuspFunction {g : UpperHalfPlane → ℂ} {H : ℝ}
     (hga : ∀ q ∈ Metric.closedBall (0 : ℂ) (fdBoundaryQRadius H),
       AnalyticAt ℂ (UpperHalfPlane.cuspFunction 1 g) q)
@@ -134,12 +140,13 @@ theorem circleIntegral_logDeriv_cuspFunction {g : UpperHalfPlane → ℂ} {H : �
   have key := Contour.argumentPrinciple_local hR hmer honly hn
   rw [key]
 
-/-- Above a threshold height, the cusp function is nonvanishing on the punctured contour
-`q`-disk: `cuspFunction_eventually_ne_zero` gives non-vanishing on *some* punctured
-neighbourhood of `0`, while the contour needs it on the disc of radius
-`fdBoundaryQRadius H = exp (-2πH)` — that radius shrinks as `H` grows, so the disc sits
-inside the neighbourhood exactly above a threshold. The threshold device follows
-`valence_formula_general_S_FM` in `ForMathlib/ValenceFormula.lean` of AINTLIB. -/
+/-- Above a threshold height, the cusp function is nonvanishing on the punctured contour $`q`-disk:
+{name}`cuspFunction_eventually_ne_zero` gives non-vanishing on _some_ punctured neighbourhood of
+$`0`, while the contour needs it on the disc of radius
+$`\operatorname{fdBoundaryQRadius}(H) = \exp(-2\pi H)` — that radius shrinks as $`H` grows, so the
+disc sits inside the neighbourhood exactly above a threshold. The threshold device follows the
+source's general valence-formula lemma for $`S` in the file ForMathlib/ValenceFormula.lean of
+AINTLIB. -/
 theorem exists_threshold_cuspFunction_ne_zero {F : Type*} [FunLike F ℍ ℂ] {k : ℤ}
     [ModularFormClass F 𝒮ℒ k] {f : F}
     (hf : (⇑f : ℍ → ℂ) ≠ 0) :
@@ -157,9 +164,9 @@ theorem exists_threshold_cuspFunction_ne_zero {F : Type*} [FunLike F ℍ ℂ] {k
     linarith
   simpa using (mem_closedBall_zero_iff.mp hq).trans_lt hlt
 
-/-- The cusp function of a level-one modular form is analytic on the closed `q`-disk of the
-contour: it is differentiable on the unit ball, and the disk's radius `exp (-2πH)` stays
-below `1`. -/
+/-- The cusp function of a level-one modular form is analytic on the closed {lean}`q`-disk of the
+contour: it is differentiable on the unit ball, and the disk's radius $`\exp(-2\pi H)` stays
+below $`1`. -/
 theorem analyticAt_cuspFunction_of_mem_closedBall {F : Type*} [FunLike F ℍ ℂ] {k : ℤ}
     [ModularFormClass F 𝒮ℒ k] (f : F)
     {H : ℝ} (hH : 0 < H) :

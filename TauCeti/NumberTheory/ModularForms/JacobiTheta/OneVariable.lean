@@ -11,28 +11,38 @@ public import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import TauCeti.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 import TauCeti.Topology.Algebra.InfiniteSum.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transformation identities and estimates for the one-variable Jacobi theta function
 
-Identities, holomorphy of `z ↦ jacobiTheta (2 * z)` on `ℍ`, a positivity statement and two
-estimates for Mathlib's `jacobiTheta`, `θ(τ) = ∑_n e^{πi n² τ}`, complementing the transformation
-laws in `Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable`.
+Identities, holomorphy of {lean}`fun z : ℂ ↦ jacobiTheta (2 * z)` on $`\mathbb{H}`, a positivity
+statement and two estimates for Mathlib's {name}`jacobiTheta`,
+$`\theta(\tau) = \sum_n e^{\pi i n^2 \tau}`, complementing the transformation laws in
+{module}`Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable`.
 
 ## Main results
 
-* `TauCeti.analyticAt_jacobiTheta`, `TauCeti.periodic_jacobiTheta`: analyticity on `ℍ` and period 2.
-* `TauCeti.jacobiTheta_sub_natCast_div_two`: splitting `n` by parity,
-  `θ(τ - N/2) = e^{-πiN/2} θ(τ) + (1 - e^{-πiN/2}) θ(4τ)` for every natural number `N`.
-* `TauCeti.jacobiTheta_I_mul`: the functional equation on the imaginary axis,
-  `θ(iy) = θ(i/y) / √y` (both sides are `0` for `y ≤ 0`).
-* `TauCeti.jacobiTheta_one_add_I_mul`: the functional equation on the line `re τ = 1`,
-  `θ(1 + iy) = ∑_n e^{-π (n - 1/2)² / y} / √y` (both sides are `0` for `y ≤ 0`).
-* `TauCeti.jacobiTheta_one_add_I_mul_pos`: hence `θ(1 + iy)` is a positive real number, although
-  its terms `(-1)^n e^{-π n² y}` alternate in sign.
-* `TauCeti.norm_jacobiTheta₂_sub_one_le`: for real `z`, `‖θ₂(z, τ) - 1‖ ≤ ‖θ(i im τ) - 1‖`.
-* `TauCeti.tendsto_jacobiTheta_comap_im_atTop`: `θ(τ) → 1` as `im τ → ∞`.
-* `TauCeti.mdifferentiable_jacobiTheta_two_mul`: `z ↦ jacobiTheta (2 * z)` is holomorphic on `ℍ`.
+* {forward}`TauCeti.analyticAt_jacobiTheta`, {forward}`TauCeti.periodic_jacobiTheta`: analyticity on
+  $`\mathbb{H}` and period 2.
+* {forward}`TauCeti.jacobiTheta_sub_natCast_div_two`: splitting $`n` by parity,
+  $`\theta(\tau - N/2) = e^{-\pi i N/2} \theta(\tau) + (1 - e^{-\pi i N/2}) \theta(4\tau)` for every
+  natural number $`N`.
+* {forward}`TauCeti.jacobiTheta_I_mul`: the functional equation on the imaginary axis,
+  $`\theta(iy) = \theta(i/y) / \sqrt{y}` (both sides are $`0` for $`y \le 0`).
+* {forward}`TauCeti.jacobiTheta_one_add_I_mul`: the functional equation on the line $`re \tau = 1`,
+  $`\theta(1 + iy) = \sum_n e^{-\pi (n - 1/2)^2 / y} / \sqrt{y}` (both sides are $`0` for
+  $`y \le 0`).
+* {forward}`TauCeti.jacobiTheta_one_add_I_mul_pos`: hence $`\theta(1 + iy)` is a positive real
+  number, although its terms $`(-1)^n e^{-\pi n^2 y}` alternate in sign.
+* {forward}`TauCeti.norm_jacobiTheta₂_sub_one_le`: for real $`z`,
+  $`\|\theta_2(z, \tau) - 1\| \le \|\theta(i im \tau) - 1\|`.
+* {forward}`TauCeti.tendsto_jacobiTheta_comap_im_atTop`: $`\theta(\tau) \to 1` as
+  $`im \tau \to \infty`.
+* {forward}`TauCeti.mdifferentiable_jacobiTheta_two_mul`: {lean}`fun z : ℂ ↦ jacobiTheta (2 * z)` is
+  holomorphic on $`\mathbb{H}`.
 -/
 
 public section
@@ -52,8 +62,8 @@ theorem analyticAt_jacobiTheta {τ : ℂ} (hτ : 0 < τ.im) : AnalyticAt ℂ jac
 theorem periodic_jacobiTheta : Function.Periodic jacobiTheta 2 :=
   fun z ↦ by rw [add_comm, jacobiTheta_two_add]
 
-/-- Splitting `θ(τ - N/2)` by the parity of `n`: the shift multiplies the even terms by `1` and
-the odd terms by `e^{-πiN/2}`, and the even terms alone form `θ(4τ)`. -/
+/-- Splitting $`\theta(\tau - N/2)` by the parity of $`n`: the shift multiplies the even terms by
+$`1` and the odd terms by $`e^{-\pi i N/2}`, and the even terms alone form $`\theta(4\tau)`. -/
 theorem jacobiTheta_sub_natCast_div_two (N : ℕ) {τ : ℂ} :
     jacobiTheta (τ - N / 2) = cexp (-π * I * N / 2) * jacobiTheta τ +
       (1 - cexp (-π * I * N / 2)) * jacobiTheta (4 * τ) := by
@@ -100,8 +110,8 @@ theorem jacobiTheta_sub_natCast_div_two (N : ℕ) {τ : ℂ} :
     jacobiTheta_eq_jacobiTheta₂ (4 * τ), jacobiTheta₂, h4]
   ring
 
-/-- The functional equation on the imaginary axis: `θ(iy) = θ(i/y) / √y`. For `y ≤ 0` both sides
-vanish, since `jacobiTheta` is `0` off the upper half-plane. -/
+/-- The functional equation on the imaginary axis: $`\theta(iy) = \theta(i/y) / \sqrt{y}`. For
+$`y \le 0` both sides vanish, since {name}`jacobiTheta` is $`0` off the upper half-plane. -/
 theorem jacobiTheta_I_mul {y : ℝ} :
     jacobiTheta (I * y) = jacobiTheta (I / y) / √y := by
   rcases le_or_gt y 0 with hy | hy
@@ -118,8 +128,8 @@ theorem jacobiTheta_I_mul {y : ℝ} :
   rw [h1, h2, h3]
   simp [div_eq_inv_mul]
 
-/-- The series `∑_n e^{-π (n - 1/2)² / y}` is the Gaussian lattice sum `Z(1/2, s)` of width
-`s = √(y / (2π))`. -/
+/-- The series $`\sum_n e^{-\pi (n - 1/2)^2 / y}` is the Gaussian lattice sum $`Z(1/2, s)` of width
+$`s = \sqrt{y / (2\pi)}`. -/
 private theorem tsum_exp_sub_half_sq_eq_gaussianLatticeSum {y : ℝ} (hy : 0 < y) :
     ∑' n : ℤ, Real.exp (-π * (n - 1 / 2) ^ 2 / y) =
       Real.gaussianLatticeSum (1 / 2) √(y / (2 * π)) := by
@@ -128,10 +138,11 @@ private theorem tsum_exp_sub_half_sq_eq_gaussianLatticeSum {y : ℝ} (hy : 0 < y
   congr 1
   field_simp
 
-/-- The functional equation on the line `re τ = 1`: `θ(1 + iy) = ∑_n e^{-π (n - 1/2)² / y} / √y`
-for `y > 0`, and both sides vanish for `y ≤ 0`. The shift by `1` multiplies the `n`-th term of
-`θ(iy)` by `(-1)^n`, and the series `√y ∑_n (-1)^n e^{-π n² y}` is the Fourier expansion of the
-Gaussian lattice sum `∑_n e^{-π (n - 1/2)² / y}` (`Real.gaussianLatticeSum_eq_fourier`). -/
+/-- The functional equation on the line $`re \tau = 1`:
+$`\theta(1 + iy) = \sum_n e^{-\pi (n - 1/2)^2 / y} / \sqrt{y}` for $`y > 0`, and both sides vanish
+for $`y \le 0`. The shift by $`1` multiplies the $`n`-th term of $`\theta(iy)` by $`(-1)^n`, and the
+series $`\sqrt{y} \sum_n (-1)^n e^{-\pi n^2 y}` is the Fourier expansion of the Gaussian lattice sum
+$`\sum_n e^{-\pi (n - 1/2)^2 / y}` ({name}`Real.gaussianLatticeSum_eq_fourier`). -/
 theorem jacobiTheta_one_add_I_mul {y : ℝ} :
     jacobiTheta (1 + I * y) = ((∑' n : ℤ, Real.exp (-π * (n - 1 / 2) ^ 2 / y)) / √y : ℝ) := by
   rcases le_or_gt y 0 with hy | hy
@@ -162,15 +173,16 @@ theorem jacobiTheta_one_add_I_mul {y : ℝ} :
   push_cast
   ring
 
-/-- **`θ(1 + iy)` is a positive real number** for `y > 0`, although its terms
-`(-1)^n e^{-π n² y}` alternate in sign: by the functional equation
-`jacobiTheta_one_add_I_mul` it is a Gaussian lattice sum divided by `√y`. -/
+/-- *$`\theta(1 + iy)` is a positive real number* for $`y > 0`, although its terms
+$`(-1)^n e^{-\pi n^2 y}` alternate in sign: by the functional equation
+{name}`jacobiTheta_one_add_I_mul` it is a Gaussian lattice sum divided by $`\sqrt{y}`. -/
 theorem jacobiTheta_one_add_I_mul_pos {y : ℝ} (hy : 0 < y) : 0 < jacobiTheta (1 + I * y) := by
   rw [jacobiTheta_one_add_I_mul, zero_lt_real, tsum_exp_sub_half_sq_eq_gaussianLatticeSum hy]
   exact div_pos (Real.gaussianLatticeSum_pos _ (by positivity)) (Real.sqrt_pos.mpr hy)
 
-/-- For real `z`, the two-variable theta function `θ₂(z, τ)` is at least as close to `1` as
-`θ(i im τ)`: its terms have the absolute values `e^{-π n² im τ}` of the terms of `θ(i im τ)`. -/
+/-- For real {lean}`z`, the two-variable theta function $`\theta_2(z, \tau)` is at least as close to
+$`1` as $`\theta(i im \tau)`: its terms have the absolute values $`e^{-\pi n^2 im \tau}` of the
+terms of $`\theta(i im \tau)`. -/
 theorem norm_jacobiTheta₂_sub_one_le {z τ : ℂ} (hz : z.im = 0) :
     ‖jacobiTheta₂ z τ - 1‖ ≤ ‖jacobiTheta (I * τ.im) - 1‖ := by
   rcases le_or_gt τ.im 0 with hτ | hτ
@@ -214,14 +226,14 @@ theorem norm_jacobiTheta₂_sub_one_le {z τ : ℂ} (hz : z.im = 0) :
   simp only [hupd]
   exact (hasSum_ite_sub_hasSum hsb.hasSum 0).summable
 
-/-- The theta function tends to `1` as `im τ → ∞`. -/
+/-- The theta function tends to $`1` as $`im \tau \to \infty`. -/
 theorem tendsto_jacobiTheta_comap_im_atTop :
     Tendsto jacobiTheta (comap im atTop) (𝓝 1) := by
   have h : Tendsto (fun τ : ℂ ↦ rexp (-π * τ.im)) (comap im atTop) (𝓝 0) :=
     Real.tendsto_exp_atBot.comp (tendsto_comap.const_mul_atTop_of_neg (neg_neg_of_pos Real.pi_pos))
   simpa using (isBigO_at_im_infty_jacobiTheta_sub_one.trans_tendsto h).add_const 1
 
-/-- `z ↦ jacobiTheta (2 * z)` is holomorphic on the upper half-plane. -/
+/-- {lean}`fun z : ℂ ↦ jacobiTheta (2 * z)` is holomorphic on the upper half-plane. -/
 theorem mdifferentiable_jacobiTheta_two_mul :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun z : ℍ ↦ jacobiTheta (2 * (z : ℂ))) := fun z ↦
   have h : DifferentiableAt ℂ (fun w : ℂ ↦ jacobiTheta (2 * w)) (z : ℂ) :=

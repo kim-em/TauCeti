@@ -15,54 +15,64 @@ import TauCeti.LinearAlgebra.End.OrderTwoThree
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Antitranspose
 import TauCeti.NumberTheory.Modular.Relations
 import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.Acyclicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coset-sum criterion for the period relation
 
-Let `ℛₙ = k[ℳₙ]`, with `ℳₙ` the projective determinant-`n` matrix module and `Γ = PSL(2, ℤ)`
-acting on it on both sides. For `ξ ∈ ℛₙ` and a right coset `K = M Γ`, write
-`⟨ξ, K⟩ = ∑_{M ∈ K} c_M`. Popa and Zagier's §3 Theorem 2(b) says that a solution `ξ` of the
-exchange relations (B) satisfies the period relation
+Let $`\mathcal{R}_n = k[\mathcal{M}_n]`, with $`\mathcal{M}_n` the projective determinant-$`n`
+matrix module and $`\Gamma = \operatorname{PSL}(2, \mathbb{Z})` acting on it on both sides. For
+$`\xi \in \mathcal{R}_n` and a right coset $`K = M \Gamma`, write
+$`\langle\xi, K\rangle = \sum_{M \in K} c_M`. Popa and Zagier's §3 Theorem 2(b) says that a solution
+$`\xi` of the exchange relations (B) satisfies the period relation
 
-  (A)  `(1 - S) ξ - Tₙ^∞ (1 - S) ∈ (1 - T) ℛₙ`
+  (A)  $`(1 - S) \xi - T_n^{\infty} (1 - S) \in (1 - T) \mathcal{R}_n`
 
-if and only if `⟨ξ, K⟩ = -1` for every right coset `K`. This is how they deduce (A) for their
-explicit element from (B) and its coset identity.
+if and only if $`\langle\xi, K\rangle = -1` for every right coset $`K`. This is how they deduce (A)
+for their explicit element from (B) and its coset identity.
 
 ## Proof
 
-Put `X = (1 - S) ξ - Tₙ^∞ (1 - S)`, `U = T S`, and let `S` and `U` also act on the right.
+Put $`X = (1 - S) \xi - T_n^{\infty} (1 - S)`, $`U = T S`, and let $`S` and $`U` also act on the
+right.
 
-* By the first exchange relation, `ξ (1 + S) = (1 + U + U²) y` for some `y`, and
-  `(1 - S) (1 + U + U²) = (1 - T) (-S (1 + U + U²))` in `k[Γ]`, so `X (1 + S) = (1 - T) a` with
-  `a = -S (1 + U + U²) y`. Since `ξ (1 + S)` has coset sums `2 ⟨ξ, K⟩`, the coset sums of `a` are
-  `⟨a, K⟩ = -2 ⟨ξ, S⁻¹ K⟩`.
-* By the second exchange relation `(1 - S) ξ (1 + U + U²) = 0`. On the right,
-  `(1 - S) (1 + U + U²) = -(1 - T) S (1 + U + U²)`, and `Tₙ^∞ (1 - T) = (1 - T) ν`, where `ν` is
-  the sum of the classes of the matrices `(a b; 0 d)` with `ad = n`, `a > 0` and `0 ≤ b < a`.
-  Hence `X (1 + U + U²) = (1 - T) b` with `b = ν S (1 + U + U²)`. The matrices in `ν` represent
-  the right cosets, each once, so `⟨b, K⟩ = 3`.
-* Left multiplication by `1 - T` is injective on `ℛₙ`, as `⟨T⟩` acts on `ℳₙ` with infinite
-  orbits. If `X = (1 - T) m`, then `m (1 + S) = a` and `m (1 + U + U²) = b`, so
-  `2 ⟨m, K⟩ = -2 ⟨ξ, S⁻¹ K⟩` and `3 ⟨m, K⟩ = 3`; hence `⟨ξ, K⟩ = -1`.
-* Conversely, if `⟨ξ, K⟩ = -1`, then `-a / 2 + b / 3` has vanishing coset sums, so it lies in
-  `ℛₙ (S - 1) + ℛₙ (U - 1)`, as `S` and `U` generate `Γ`. This produces `m` with `m (1 + S) = -a`
-  and `m (1 + U + U²) = -b`. Then `X + (1 - T) m` is killed by `1 + S` and by `1 + U + U²` on the
-  right, so it vanishes by the acyclicity of `ℛₙ` (Popa–Zagier, Lemma 2), and `X = (1 - T) (-m)`.
+* By the first exchange relation, $`\xi (1 + S) = (1 + U + U^2) y` for some $`y`, and
+  $`(1 - S) (1 + U + U^2) = (1 - T) (-S (1 + U + U^2))` in $`k[\Gamma]`, so $`X (1 + S) = (1 - T) a`
+  with $`a = -S (1 + U + U^2) y`. Since $`\xi (1 + S)` has coset sums $`2 \langle\xi, K\rangle`, the
+  coset sums of $`a` are $`\langle a, K\rangle = -2 \langle\xi, S^{-1} K\rangle`.
+* By the second exchange relation $`(1 - S) \xi (1 + U + U^2) = 0`. On the right,
+  $`(1 - S) (1 + U + U^2) = -(1 - T) S (1 + U + U^2)`, and $`T_n^{\infty} (1 - T) = (1 - T) \nu`,
+  where $`\nu` is the sum of the classes of the matrices
+  $`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` with $`ad = n`, $`a > 0` and $`0 \le b < a`. Hence
+  $`X (1 + U + U^2) = (1 - T) b` with $`b = \nu S (1 + U + U^2)`. The matrices in $`\nu` represent
+  the right cosets, each once, so $`\langle b, K\rangle = 3`.
+* Left multiplication by $`1 - T` is injective on $`\mathcal{R}_n`, as $`\langle T\rangle` acts on
+  $`\mathcal{M}_n` with infinite orbits. If $`X = (1 - T) m`, then $`m(1 + S) = a` and
+  $`m (1 + U + U^2) = b`, so $`2 \langle m, K\rangle = -2 \langle\xi, S^{-1} K\rangle` and
+  $`3 \langle m, K\rangle = 3`; hence $`\langle\xi, K\rangle = -1`.
+* Conversely, if $`\langle\xi, K\rangle = -1`, then $`-a / 2 + b / 3` has vanishing coset sums, so
+  it lies in $`\mathcal{R}_n (S - 1) + \mathcal{R}_n (U - 1)`, as $`S` and $`U` generate $`\Gamma`.
+  This produces $`m` with $`m(1 + S) = -a` and $`m (1 + U + U^2) = -b`. Then $`X + (1 - T) m` is
+  killed by $`1 + S` and by $`1 + U + U^2` on the right, so it vanishes by the acyclicity of
+  $`\mathcal{R}_n` (Popa–Zagier, Lemma 2), and $`X = (1 - T) (-m)`.
 
-The matrices of `ν` are the images of the upper-triangular representatives `ℳₙ^∞` under the
-anti-involution `(a b; c d) ↦ (d b; c a)`, which exchanges the left and right actions and fixes
-`T`. This gives both the identity `Tₙ^∞ (1 - T) = (1 - T) ν` and the coset sums of `ν`.
+The matrices of $`\nu` are the images of the upper-triangular representatives
+$`\mathcal{M}_n^{\infty}` under the anti-involution
+$`\begin{pmatrix} a & b \\ c & d \end{pmatrix} \mapsto \begin{pmatrix} d & b \\ c & a \end{pmatrix}`,
+which exchanges the left and right actions and fixes $`T`. This gives both the identity
+$`T_n^{\infty} (1 - T) = (1 - T) \nu` and the coset sums of $`\nu`.
 
 ## Main results
 
-* `ExchangeRelations.periodRelation_iff_mapDomain_orbitRel_mk_coeff_eq_neg_one`: §3 Theorem 2(b),
-  for `n > 0` and `2`, `3` invertible in `k`.
+* {forward (full := TauCeti.TraceFormulaMatrixModule.ExchangeRelations.periodRelation_iff_mapDomain_orbitRel_mk_coeff_eq_neg_one)}`ExchangeRelations.periodRelation_iff_mapDomain_orbitRel_mk_coeff_eq_neg_one`:
+  §3 Theorem 2(b), for $`n > 0` and $`2`, $`3` invertible in $`k`.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §3, Lemma 2 and Theorem 2.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §3, Lemma 2 and Theorem 2.
 -/
 
 public section
@@ -81,9 +91,11 @@ local notation "ρL" => ofMulAction k SL(2, ℤ) (ℳ n)
 local notation "ρR" => ofMulAction k PSL(2, ℤ)ᵐᵒᵖ (ℳ n)
 local notation "qR" => Quotient.mk (orbitRel PSL(2, ℤ)ᵐᵒᵖ (ℳ n))
 
-/-! ### The anti-involution `(a b; c d) ↦ (d b; c a)` on `ℳₙ` -/
+/-! ### The anti-involution
+$`\begin{pmatrix} a & b \\ c & d \end{pmatrix} \mapsto \begin{pmatrix} d & b \\ c & a \end{pmatrix}`
+on $`\mathcal{M}_n` -/
 
-/-- The anti-involution on determinant-`n` matrices. -/
+/-- The anti-involution on determinant-{lean}`n` matrices. -/
 private def flipFixedDet (A : TraceFormulaMatrix n) : TraceFormulaMatrix n :=
   ⟨A.val.antitranspose, by rw [Matrix.det_antitranspose, A.property]⟩
 
@@ -91,7 +103,7 @@ private theorem val_flipFixedDet (A : TraceFormulaMatrix n) :
     (flipFixedDet A).val = !![A.val 1 1, A.val 0 1; A.val 1 0, A.val 0 0] :=
   Matrix.antitranspose_fin_two _
 
-/-- The anti-involution on `ℳₙ`. -/
+/-- The anti-involution on $`\mathcal{M}_n`. -/
 private def flip : ℳ n → ℳ n :=
   Quotient.lift (fun A ↦ mk (flipFixedDet A)) fun A B h ↦ by
     rcases h with rfl | rfl
@@ -110,7 +122,8 @@ private theorem flip_flip (x : ℳ n) : flip (flip x) = x := by
   exact congrArg mk
     (Subtype.ext A.val.antitranspose_antitranspose : flipFixedDet (flipFixedDet A) = A)
 
-/-- The anti-involution turns left multiplication by `g` into right multiplication by its image. -/
+/-- The anti-involution turns left multiplication by {lean}`g` into right multiplication by its
+image. -/
 private theorem flip_smul (g : SL(2, ℤ)) (x : ℳ n) :
     flip (g • x) = flip x <• (antitranspose g : PSL(2, ℤ)) := by
   induction x using TraceFormulaMatrixModule.induction with | h A => ?_
@@ -119,12 +132,13 @@ private theorem flip_smul (g : SL(2, ℤ)) (x : ℳ n) :
   rw [val_traceFormulaMatrixRight, inv_inv]
   simp [flipFixedDet, FixedDetMatrices.smul_coe, Matrix.antitranspose_mul]
 
-/-! ### The right coset representatives `ν` -/
+/-! ### The right coset representatives $`\nu` -/
 
 open scoped Classical in
 variable (k n) in
-/-- The sum `ν` of the images of `ℳₙ^∞` under the anti-involution: the classes of the matrices
-`(a b; 0 d)` with `ad = n`, `a > 0` and `0 ≤ b < a`, which represent the right cosets. -/
+/-- The sum $`\nu` of the images of $`\mathcal{M}_n^{\infty}` under the anti-involution: the classes
+of the matrices $`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` with $`ad = n`, $`a > 0` and
+$`0 \le b < a`, which represent the right cosets. -/
 private noncomputable def flipSum [Semiring k] : k[ℳ n] :=
   ∑ x ∈ (upperTriangularReps n).toFinite.toFinset.image flip, single x 1
 
@@ -139,7 +153,7 @@ private theorem coeff_flipSum [Semiring k] (y : ℳ n) :
   classical
   simp [flipSum, Finsupp.single_apply, Set.indicator_apply, ← mem_image_flip_iff]
 
-/-- Every right coset sum of `ν` is `1`. -/
+/-- Every right coset sum of $`\nu` is $`1`. -/
 private theorem mapDomain_coeff_flipSum_apply [Semiring k] (hn : n ≠ 0) (x : ℳ n) :
     (flipSum k n).coeff.mapDomain qR ⟦x⟧ = 1 := by
   rw [← coeff_mapDomainLinearMap (R := k), flipSum]
@@ -157,14 +171,16 @@ private theorem mapDomain_coeff_flipSum_apply [Semiring k] (hn : n ≠ 0) (x : �
     rw [key, flip_flip] at hg
     rw [key, smul_eq_self_of_mem_upperTriangularReps hx hg, flip_flip]
 
-/-- Membership of `mk A` in `ℳₙ^∞` in terms of the entries `(a b; c d)` of `A`. -/
+/-- Membership of {lean}`mk A` in $`\mathcal{M}_n^{\infty}` in terms of the entries
+$`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` of {lean}`A`. -/
 private theorem mk_mem_upperTriangularReps_iff_of_val_eq {A : TraceFormulaMatrix n}
     {a b c d : ℤ} (hA : A.val = !![a, b; c, d]) :
     mk A ∈ upperTriangularReps n ↔
       c = 0 ∧ 0 < a ∧ 0 ≤ b ∧ |b| < |d| ∨ c = 0 ∧ a < 0 ∧ b ≤ 0 ∧ |b| < |d| := by
   simp [mk_mem_upperTriangularReps, FixedDetMatrices.reps, hA]
 
-/-- The image of `T⁻¹ (a b; c d)` under the anti-involution is `(d, b - d; c, a - c)`. -/
+/-- The image of $`T^{-1} \begin{pmatrix} a & b \\ c & d \end{pmatrix}` under the anti-involution is
+$`\begin{pmatrix} d & b - d \\ c & a - c \end{pmatrix}`. -/
 private theorem val_flipFixedDet_T_inv_smul (A : TraceFormulaMatrix n) :
     (flipFixedDet (T⁻¹ • A)).val =
       !![A.val 1 1, A.val 0 1 - A.val 1 1; A.val 1 0, A.val 0 0 - A.val 1 0] := by
@@ -173,7 +189,8 @@ private theorem val_flipFixedDet_T_inv_smul (A : TraceFormulaMatrix n) :
     simp [val_flipFixedDet, FixedDetMatrices.smul_coe, Matrix.mul_apply,
       Fin.sum_univ_two] <;> ring
 
-/-- The right translate `(a b; c d) T⁻¹` is `(a, b - a; c, d - c)`. -/
+/-- The right translate $`\begin{pmatrix} a & b \\ c & d \end{pmatrix} T^{-1}` is
+$`\begin{pmatrix} a & b - a \\ c & d - c \end{pmatrix}`. -/
 private theorem val_traceFormulaMatrixRight_T (A : TraceFormulaMatrix n) :
     (traceFormulaMatrixRight T A).val =
       !![A.val 0 0, A.val 0 1 - A.val 0 0; A.val 1 0, A.val 1 1 - A.val 1 0] := by
@@ -181,8 +198,8 @@ private theorem val_traceFormulaMatrixRight_T (A : TraceFormulaMatrix n) :
   fin_cases i <;> fin_cases j <;>
     simp [val_traceFormulaMatrixRight, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
-/-- **`Tₙ^∞ (1 - T) = (1 - T) ν`**: for `n > 0` the right translate of `Tₙ^∞` by `T` differs from
-`Tₙ^∞` by the left multiple of `ν` by `1 - T`. -/
+/-- *$`T_n^{\infty} (1 - T) = (1 - T) \nu`*: for $`n > 0` the right translate of $`T_n^{\infty}` by
+{name}`T` differs from $`T_n^{\infty}` by the left multiple of $`\nu` by $`1 - T`. -/
 private theorem one_sub_ofMulAction_T_flipSum [CommRing k] (hn : 0 < n) :
     (1 - ρL T) (flipSum k n) =
       (1 - ρR (.op (T : PSL(2, ℤ)))) (upperTriangularSum k n) := by
@@ -215,13 +232,13 @@ section CommRing
 
 variable [CommRing k]
 
-/-- Right multiplication by `1 + S` sends coset sums to twice themselves. -/
+/-- Right multiplication by $`1 + S` sends coset sums to twice themselves. -/
 private theorem mapDomain_coeff_one_add_op_S (v : k[ℳ n]) :
     ((1 + ρR (.op ↑S)) v).coeff.mapDomain qR = 2 • v.coeff.mapDomain qR := by
   rw [LinearMap.add_apply, one_apply_eq_self, coeff_add, Finsupp.mapDomain_add,
     mapDomain_orbitRel_mk_coeff_ofMulAction, two_smul]
 
-/-- Right multiplication by `1 + U + U²` sends coset sums to three times themselves. -/
+/-- Right multiplication by $`1 + U + U^2` sends coset sums to three times themselves. -/
 private theorem mapDomain_coeff_one_add_op_U_add_op_U_sq (v : k[ℳ n]) :
     ((1 + ρR (.op ((T : PSL(2, ℤ)) * S)) + ρR (.op ((T : PSL(2, ℤ)) * S)) ^ 2 :
       Module.End k k[ℳ n]) v).coeff.mapDomain qR = 3 • v.coeff.mapDomain qR := by
@@ -230,8 +247,8 @@ private theorem mapDomain_coeff_one_add_op_U_add_op_U_sq (v : k[ℳ n]) :
     mapDomain_orbitRel_mk_coeff_ofMulAction, mapDomain_orbitRel_mk_coeff_ofMulAction]
   module
 
-/-- If `ξ (1 + S) = (1 + U + U²) y`, then right multiplication by `1 + S` sends the period defect
-`X = (1 - S) ξ - Tₙ^∞ (1 - S)` to `(1 - T) a` with `a = -S (1 + U + U²) y`. -/
+/-- If $`\xi (1 + S) = (1 + U + U^2) y`, then right multiplication by $`1 + S` sends the period
+defect $`X = (1 - S) \xi - T_n^{\infty} (1 - S)` to $`(1 - T) a` with $`a = -S (1 + U + U^2) y`. -/
 private theorem one_add_op_S_apply_periodDefect {ξ y : k[ℳ n]}
     (hy : (1 + ρL (T * S) + ρL (T * S) ^ 2 : Module.End k k[ℳ n]) y = (1 + ρR (.op ↑S)) ξ) :
     (1 + ρR (.op ↑S)) ((1 - ρL S) ξ - (1 - ρR (.op ↑S)) (upperTriangularSum k n)) =
@@ -249,8 +266,9 @@ private theorem one_add_op_S_apply_periodDefect {ξ y : k[ℳ n]}
     one_sub_mul_one_add_add_sq ofMulAction_S_sq (by simp), hUS]
   simp only [mul_apply_eq_comp, LinearMap.neg_apply]
 
-/-- If `(1 - S) ξ (1 + U + U²) = 0`, then right multiplication by `1 + U + U²` sends the period
-defect `X = (1 - S) ξ - Tₙ^∞ (1 - S)` to `(1 - T) b` with `b = ν S (1 + U + U²)`. -/
+/-- If $`(1 - S) \xi (1 + U + U^2) = 0`, then right multiplication by $`1 + U + U^2` sends the
+period defect $`X = (1 - S) \xi - T_n^{\infty} (1 - S)` to $`(1 - T) b` with
+$`b = \nu S (1 + U + U^2)`. -/
 private theorem one_add_op_U_add_op_U_sq_apply_periodDefect (hn : 0 < n) {ξ z : k[ℳ n]}
     (hz : (1 + ρL S) z = (1 + ρR (.op ((T : PSL(2, ℤ)) * S)) +
       ρR (.op ((T : PSL(2, ℤ)) * S)) ^ 2 : Module.End k k[ℳ n]) ξ) :
@@ -278,9 +296,10 @@ private theorem one_add_op_U_add_op_U_sq_apply_periodDefect (hn : 0 < n) {ξ z :
     ← mul_apply_eq_comp, mul_assoc (1 - ρL T),
     ((Commute.one_left _).sub_left ((hc T).mul_right (commute_ofMulAction _ _))).eq]
 
-/-- If `a S = a`, `b U = b` and `-a / 2 + b / 3` has vanishing right coset sums, then some `m` has
-`m (1 + S) = -a` and `m (1 + U + U²) = -b`: write `-a / 2 + b / 3 = (1 - S) u + (1 - U) v`, as `S`
-and `U` generate `Γ`, and take `m = -a / 2 + (1 - S) u = -b / 3 - (1 - U) v`. -/
+/-- If $`a S = a`, $`b U = b` and $`-a / 2 + b / 3` has vanishing right coset sums, then some $`m`
+has $`m(1 + S) = -a` and $`m (1 + U + U^2) = -b`: write $`-a / 2 + b / 3 = (1 - S) u + (1 - U) v`,
+as {name}`S` and $`U` generate $`\Gamma`, and take $`m = -a / 2 + (1 - S) u = -b / 3 - (1 - U) v`.
+-/
 private theorem exists_one_add_op_S_apply_eq_neg_and_one_add_op_U_add_op_U_sq_apply_eq_neg
     [Invertible (2 : k)] [Invertible (3 : k)] {a b : k[ℳ n]} (ha : ρR (.op ↑S) a = a)
     (hb : ρR (.op ((T : PSL(2, ℤ)) * S)) b = b)
@@ -310,9 +329,10 @@ private theorem exists_one_add_op_S_apply_eq_neg_and_one_add_op_U_add_op_U_sq_ap
 
 /-! ### Popa–Zagier's Theorem 2(b) -/
 
-/-- A solution `ξ` of the exchange relations gives `a`, `b` with `X (1 + S) = (1 - T) a` and
-`X (1 + U + U²) = (1 - T) b` for the period defect `X = (1 - S) ξ - Tₙ^∞ (1 - S)`, whose right
-coset sums are `⟨a, S K⟩ = -2 ⟨ξ, K⟩` and `⟨b, K⟩ = 3`. -/
+/-- A solution {lean}`ξ` of the exchange relations gives $`a`, $`b` with $`X (1 + S) = (1 - T) a`
+and $`X (1 + U + U^2) = (1 - T) b` for the period defect $`X = (1 - S) \xi - T_n^{\infty} (1 - S)`,
+whose right coset sums are $`\langle a, S K\rangle = -2 \langle\xi, K\rangle` and
+$`\langle b, K\rangle = 3`. -/
 private theorem exists_period_defect_data (hn : 0 < n) {ξ : k[ℳ n]}
     (hξ : ExchangeRelations k n ξ) :
     ∃ a b : k[ℳ n],
@@ -348,9 +368,10 @@ private theorem exists_period_defect_data (hn : 0 < n) {ξ : k[ℳ n]}
       mapDomain_orbitRel_mk_coeff_ofMulAction, mapDomain_coeff_flipSum_apply hn.ne', nsmul_eq_mul,
       Nat.cast_ofNat, mul_one]
 
-/-- The forward direction of Theorem 2(b): let `X` satisfy `X (1 + S) = (1 - T) a` and
-`X (1 + U + U²) = (1 - T) b`, where the right coset sums of `a` and `b` are `⟨a, S K⟩ = -2 ⟨ξ, K⟩`
-and `⟨b, K⟩ = 3` for all `K`. If `X` lies in `(1 - T) k[ℳₙ]`, then `⟨ξ, K⟩ = -1` for all `K`. -/
+/-- The forward direction of Theorem 2(b): let {lean}`X` satisfy $`X (1 + S) = (1 - T) a` and
+$`X (1 + U + U^2) = (1 - T) b`, where the right coset sums of {lean}`a` and {lean}`b` are
+$`\langle a, S K\rangle = -2 \langle\xi, K\rangle` and $`\langle b, K\rangle = 3` for all $`K`. If
+{lean}`X` lies in $`(1 - T) k[\mathcal{M}_n]`, then $`\langle\xi, K\rangle = -1` for all $`K`. -/
 private theorem mapDomain_orbitRel_mk_coeff_eq_neg_one_of_period_defect
     [Invertible (2 : k)] [Invertible (3 : k)] (hn : 0 < n) {ξ a b X m : k[ℳ n]}
     (hXa : (1 + ρR (.op ↑S)) X = (1 - ρL T) a)
@@ -384,10 +405,11 @@ private theorem mapDomain_orbitRel_mk_coeff_eq_neg_one_of_period_defect
   rw [hm1] at e₁
   linear_combination -(⅟2 : k) * e₁ - (ξ.coeff.mapDomain qR ⟦x⟧ + 1) * invOf_mul_self (2 : k)
 
-/-- The converse direction of Theorem 2(b): let `X` satisfy `X (1 + S) = (1 - T) a` and
-`X (1 + U + U²) = (1 - T) b`, where the right coset sums of `a` and `b` are `⟨a, S K⟩ = -2 ⟨ξ, K⟩`
-and `⟨b, K⟩ = 3` for all `K`, and `b` is invariant under `U`. If all right coset sums of `ξ` are
-`-1`, then `X` lies in `(1 - T) k[ℳₙ]`. -/
+/-- The converse direction of Theorem 2(b): let {lean}`X` satisfy $`X (1 + S) = (1 - T) a` and
+$`X (1 + U + U^2) = (1 - T) b`, where the right coset sums of {lean}`a` and {lean}`b` are
+$`\langle a, S K\rangle = -2 \langle\xi, K\rangle` and $`\langle b, K\rangle = 3` for all $`K`, and
+{lean}`b` is invariant under $`U`. If all right coset sums of {lean}`ξ` are $`-1`, then {lean}`X`
+lies in $`(1 - T) k[\mathcal{M}_n]`. -/
 private theorem exists_one_sub_T_apply_eq_of_mapDomain_orbitRel_mk_coeff_eq_neg_one
     [Invertible (2 : k)] [Invertible (3 : k)] (hn : 0 < n) {ξ a b X : k[ℳ n]}
     (hXa : (1 + ρR (.op ↑S)) X = (1 - ρL T) a)
@@ -438,10 +460,11 @@ private theorem exists_one_sub_T_apply_eq_of_mapDomain_orbitRel_mk_coeff_eq_neg_
     (by rw [LinearMap.mem_ker, map_add, hXb, e₂, hmb, map_neg, add_neg_cancel])
   exact ⟨-m, by rw [map_neg, eq_neg_of_add_eq_zero_right hZ, neg_neg]⟩
 
-/-- **Popa–Zagier, §3 Theorem 2(b).** For `n > 0` and `2`, `3` invertible in `k`, a solution
-`ξ ∈ k[ℳₙ]` of the exchange relations (B) satisfies the period relation (A),
-`(1 - S) ξ - Tₙ^∞ (1 - S) ∈ (1 - T) k[ℳₙ]`, if and only if its coefficients sum to `-1` over every
-right coset of `PSL(2, ℤ)` in `ℳₙ`: `⟨ξ, K⟩ = -1` for all `K`. -/
+/-- *Popa–Zagier, §3 Theorem 2(b).* For $`n > 0` and $`2`, $`3` invertible in {lean}`k`, a solution
+$`\xi \in k[\mathcal{M}_n]` of the exchange relations (B) satisfies the period relation (A),
+$`(1 - S) \xi - T_n^{\infty} (1 - S) \in (1 - T) k[\mathcal{M}_n]`, if and only if its coefficients
+sum to $`-1` over every right coset of $`\operatorname{PSL}(2, \mathbb{Z})` in $`\mathcal{M}_n`:
+$`\langle\xi, K\rangle = -1` for all $`K`. -/
 theorem ExchangeRelations.periodRelation_iff_mapDomain_orbitRel_mk_coeff_eq_neg_one
     [Invertible (2 : k)] [Invertible (3 : k)] {ξ : k[ℳ n]} (hξ : ExchangeRelations k n ξ)
     (hn : 0 < n) :

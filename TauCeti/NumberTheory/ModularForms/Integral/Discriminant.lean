@@ -13,36 +13,40 @@ import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 import TauCeti.NumberTheory.ModularForms.QExpansion.MulDiscriminant
 import TauCeti.RingTheory.PowerSeries.SubringCoeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral forms and division by the discriminant
 
-Let `Γ(N) ≤ Γ ≤ SL₂(ℤ)` and let `R ⊆ ℂ` be a subring. The discriminant `Δ` has integer
-`q`-expansion `q + ⋯` and is invariant under `SL₂(ℤ)`, so at every cusp, read at the common
-period `N`, its expansion is `qᴺ` times a unit power series over `ℤ`. Multiplying by `Δ` therefore
-neither creates nor destroys integrality: `f Δ` is integral at every cusp exactly when `f` is
-(`TauCeti.ModularForm.mulDiscriminant_mem_integralAtCusps_iff`). Its image is cut out by the
-vanishing of the first `N` coefficients at every cusp
-(`ModularForm.mem_range_mulDiscriminant_iff_qExpansion_coeff_eq_zero`, in
-`TauCeti.NumberTheory.ModularForms.QExpansion.MulDiscriminant`), linear conditions with integer
-coefficients.
+Let $`\Gamma(N) \le \Gamma \le \operatorname{SL}_2(\mathbb{Z})` and let $`R \subseteq \mathbb{C}` be
+a subring. The discriminant $`\Delta` has integer $`q`-expansion $`q + \cdots` and is invariant
+under $`\operatorname{SL}_2(\mathbb{Z})`, so at every cusp, read at the common period $`N`, its
+expansion is $`q^N` times a unit power series over $`\mathbb{Z}`. Multiplying by $`\Delta` therefore
+neither creates nor destroys integrality: $`f \Delta` is integral at every cusp exactly when $`f` is
+({forward}`TauCeti.ModularForm.mulDiscriminant_mem_integralAtCusps_iff`). Its image is cut out by
+the vanishing of the first $`N` coefficients at every cusp
+({name}`ModularForm.mem_range_mulDiscriminant_iff_qExpansion_coeff_eq_zero`, in
+{module}`TauCeti.NumberTheory.ModularForms.QExpansion.MulDiscriminant`), linear conditions with
+integer coefficients.
 
-Together these show that if the forms of weight `k + 12` integral at every cusp span
-`M_{k+12}(Γ)` over `ℂ`, then the forms of weight `k` integral at every cusp span `M_k(Γ)`
-(`TauCeti.ModularForm.span_integralAtCusps_eq_top_of_add_twelve`). Deligne–Serre's lattice of
-forms integral at every cusp needs this spanning statement to carry the Hecke eigenvalues; the
-descent reduces it in weight one to the same statement in weight `13`.
+Together these show that if the forms of weight $`k + 12` integral at every cusp span
+$`M_{k+12}(\Gamma)` over $`\mathbb{C}`, then the forms of weight $`k` integral at every cusp span
+$`M_k(\Gamma)` ({forward}`TauCeti.ModularForm.span_integralAtCusps_eq_top_of_add_twelve`).
+Deligne–Serre's lattice of forms integral at every cusp needs this spanning statement to carry the
+Hecke eigenvalues; the descent reduces it in weight one to the same statement in weight $`13`.
 
 ## Main results
 
-* `TauCeti.ModularForm.mulDiscriminant_mem_integralAtCusps_iff`: `f Δ` is integral at every cusp
-  if and only if `f` is.
-* `TauCeti.ModularForm.span_integralAtCusps_eq_top_of_add_twelve`: spanning by integral forms
-  descends from weight `k + 12` to weight `k`.
+* {forward}`TauCeti.ModularForm.mulDiscriminant_mem_integralAtCusps_iff`: $`f \Delta` is integral at
+  every cusp if and only if $`f` is.
+* {forward}`TauCeti.ModularForm.span_integralAtCusps_eq_top_of_add_twelve`: spanning by integral
+  forms descends from weight $`k + 12` to weight $`k`.
 
 ## References
 
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. École Norm. Sup. (4) 7
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Ann. Sci. École Norm. Sup. (4) 7
   (1974), 507–530, §2.7.
 -/
 
@@ -56,8 +60,9 @@ namespace TauCeti.ModularForm
 variable {R : Subring ℂ} {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetOne] [Γ.IsArithmetic] {k : ℤ}
   {N : ℕ} [NeZero N]
 
-/-- **Multiplication by `Δ` preserves and reflects integrality at every cusp.** For
-`Γ(N) ≤ Γ ≤ SL₂(ℤ)`, the form `f Δ` has coefficients in `R` at every cusp exactly when `f` does. -/
+/-- *Multiplication by $`\Delta` preserves and reflects integrality at every cusp.* For
+$`\Gamma(N) \le \Gamma \le \operatorname{SL}_2(\mathbb{Z})`, the form $`f \Delta` has coefficients
+in {lean}`R` at every cusp exactly when {lean}`f` does. -/
 theorem mulDiscriminant_mem_integralAtCusps_iff (hΓN : (Γ(N) : Subgroup (GL (Fin 2) ℝ)) ≤ Γ)
     (hΓ : Γ ≤ 𝒮ℒ) {f : ModularForm Γ k} :
     mulDiscriminant hΓ f ∈ integralAtCusps R Γ (k + 12) ↔ f ∈ integralAtCusps R Γ k := by
@@ -71,10 +76,10 @@ theorem mulDiscriminant_mem_integralAtCusps_iff (hΓN : (Γ(N) : Subgroup (GL (F
   rw [PowerSeries.coeff_mul]
   exact R.sum_mem fun p _ ↦ R.mul_mem (h γ _) (qExpansion_natCast_discriminant_coeff_mem _)
 
-/-- **Spanning by integral forms descends from weight `k + 12` to weight `k`.** For
-`Γ(N) ≤ Γ ≤ SL₂(ℤ)`, if the forms of weight `k + 12` whose expansions at every cusp have
-coefficients in `R` span `M_{k+12}(Γ)` over `ℂ`, then the forms of weight `k` with this property
-span `M_k(Γ)`. -/
+/-- *Spanning by integral forms descends from weight $`k + 12` to weight {lean}`k`.* For
+$`\Gamma(N) \le \Gamma \le \operatorname{SL}_2(\mathbb{Z})`, if the forms of weight $`k + 12` whose
+expansions at every cusp have coefficients in {lean}`R` span $`M_{k+12}(\Gamma)` over $`\mathbb{C}`,
+then the forms of weight {lean}`k` with this property span $`M_k(\Gamma)`. -/
 theorem span_integralAtCusps_eq_top_of_add_twelve (hΓN : (Γ(N) : Subgroup (GL (Fin 2) ℝ)) ≤ Γ)
     (hΓ : Γ ≤ 𝒮ℒ)
     (h : Submodule.span ℂ (integralAtCusps R Γ (k + 12) : Set (ModularForm Γ (k + 12))) = ⊤) :

@@ -12,30 +12,35 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBounda
 import TauCeti.Analysis.Contour.NullHomologous
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.Basic
 
+set_option doc.verso true
+
 /-!
 # The logarithmic integral along the boundary contour
 
 The argument principle read on the boundary of the truncated fundamental domain. For a function
-analytic and non-vanishing off a finite set `S`, the Cauchy principal value of its logarithmic
-integral along `fdBoundary H` is `2πi` times the winding-weighted sum of its orders.
+analytic and non-vanishing off a finite set $`S`, the Cauchy principal value of its logarithmic
+integral along the contour {name}`TauCeti.ModularForm.fdBoundary` at height $`H` is $`2\pi i`
+times the winding-weighted sum of its orders.
 
 This is the on-contour counterpart of
-`TauCeti.ModularForm.hasCauchyPV_fdBoundary_residue_sum`, which takes the poles to lie strictly
-inside the truncated domain and so meets the contour nowhere. Here `S` may contain points of the
-contour itself — as it must for the valence formula, whose elliptic points `i` and `ρ` lie on the
-boundary — and the weights are then the generalized, non-integer winding numbers.
+{name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.ResidueSum")}`TauCeti.ModularForm.hasCauchyPV_fdBoundary_residue_sum`,
+which takes the poles to lie strictly inside the truncated domain and so meets the contour
+nowhere. Here $`S` may contain points of the contour itself — as it must for the valence formula,
+whose elliptic points $`i` and $`\rho` lie on the boundary — and the weights are then the
+generalized, non-integer winding numbers.
 
 The contour hypotheses of the general theorem are discharged from the merged geometry of
-`fdBoundary`: it is a closed piecewise-`C¹` immersion, null-homologous in any open set containing
-the truncated domain, and its basepoint `fdBoundary H 0 = 1/2 + H·i` is a ceiling point.
+{name}`TauCeti.ModularForm.fdBoundary`: it is a closed piecewise-$`C^1` immersion,
+null-homologous in any open set containing the truncated domain, and its basepoint
+$`\operatorname{fdBoundary}(H, 0) = \tfrac{1}{2} + Hi` is a ceiling point.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.hasCauchyPV_fdBoundary_logDeriv`.
+* {forward}`TauCeti.ModularForm.hasCauchyPV_fdBoundary_logDeriv`.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+* [AINTLIB, project LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
   development this file ports onto the current Mathlib pin.
 -/
 
@@ -49,14 +54,16 @@ namespace ModularForm
 
 variable {H : ℝ}
 
-/-- **The logarithmic integral along the boundary contour.** For `f` analytic and non-vanishing on
-an open `U` off a finite `S`, meromorphic of order `ord` at each point of `S` lying in `U`, with
-`U` containing the truncated fundamental domain and the contour's basepoint off `S`, the Cauchy
-principal value of the logarithmic integral along `fdBoundary H` is
-`2πi · Σ_{z ∈ S} n_z(fdBoundary H) · ord z`.
+/-- *The logarithmic integral along the boundary contour.* For {lean}`f` analytic and non-vanishing
+on an open {lean}`U` off a finite {lean}`S`, meromorphic of order {lean}`ord` at each point of
+{lean}`S` lying in {lean}`U`, with {lean}`U` containing the truncated fundamental domain and the
+contour's basepoint off {lean}`S`, the Cauchy principal value of the logarithmic integral along
+{lean}`fdBoundary H` is
+$`2\pi i \cdot \sum_{z \in S} n_z(\operatorname{fdBoundary}(H)) \cdot \operatorname{ord}(z)`.
 
-Unlike `TauCeti.ModularForm.hasCauchyPV_fdBoundary_residue_sum`, the set `S` is free to meet the
-contour; the winding numbers then need not be integers. -/
+Unlike
+{name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.ResidueSum")}`TauCeti.ModularForm.hasCauchyPV_fdBoundary_residue_sum`,
+the set {lean}`S` is free to meet the contour; the winding numbers then need not be integers. -/
 theorem hasCauchyPV_fdBoundary_logDeriv (hH : 1 ≤ H) {f : ℂ → ℂ} {S : Finset ℂ} {U : Set ℂ}
     {ord : ℂ → ℤ} (hU : IsOpen U)
     (hUdom : UpperHalfPlane.coe '' ModularGroup.truncatedFundamentalDomain H ⊆ U)

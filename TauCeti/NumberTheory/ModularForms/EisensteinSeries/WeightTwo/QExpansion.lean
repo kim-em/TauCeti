@@ -9,60 +9,69 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Character
 import TauCeti.NumberTheory.LSeries.ZMod
 import TauCeti.Analysis.Fourier.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier expansions of weighted weight-two Eisenstein series
 
-For Dirichlet characters `ψ` modulo `u` and `φ` modulo `v`, not both trivial, with
-`ψ(-1) φ(-1) = 1` and `u v ∣ N`, we compute the `q`-expansion of the weight-two Eisenstein series
-with character `G₂^{ψ,φ}` (`TauCeti.EisensteinSeries.charG2MF`). As in weight `k ≥ 3`
-(`TauCeti.EisensteinSeries.qExpansion_charEisensteinSeriesMF_coeff`), its constant coefficient is
-`ψ(0) ∑_{d ∈ ℤ} φ⁻¹(d) d⁻²`, and for `n ≥ 1` its `n`-th coefficient is
-`-8 π² / v² ∑_{c m = n} ψ(c) φ̂(m) m`, where `φ̂(m) = ∑_{r mod v} φ⁻¹(r) e^(2πi r m / v)`.
-For primitive `φ` this is `-8 π² g(φ⁻¹) / v²` times the twisted divisor sum
-`σ₁^{ψ,φ}(n) = ∑_{d ∣ n} ψ(n/d) φ(d) d`.
+For Dirichlet characters $`\psi` modulo $`u` and $`\varphi` modulo $`v`, not both trivial, with
+$`\psi(-1) \varphi(-1) = 1` and $`u v \mid N`, we compute the $`q`-expansion of the weight-two
+Eisenstein series with character $`G_2^{\psi,\varphi}` ({name}`TauCeti.EisensteinSeries.charG2MF`).
+As in weight $`k \ge 3` ({name}`TauCeti.EisensteinSeries.qExpansion_charEisensteinSeriesMF_coeff`),
+its constant coefficient is $`\psi(0) \sum_{d \in \mathbb{Z}} \varphi^{-1}(d) d^{-2}`, and for
+$`n \ge 1` its $`n`-th coefficient is $`-8 \pi^2 / v^2 \sum_{c m = n} \psi(c) \hat{\varphi}(m) m`,
+where $`\hat{\varphi}(m) = \sum_{r \bmod v} \varphi^{-1}(r) e^{2\pi i r m / v}`. For primitive
+$`\varphi` this is $`-8 \pi^2 g(\varphi^{-1}) / v^2` times the twisted divisor sum
+$`\sigma_1^{\psi,\varphi}(n) = \sum_{d \mid n} \psi(n/d) \varphi(d) d`.
 
-The double series `∑_{(c, d)} ψ(c) φ⁻¹(d) (c v z + d)⁻²` does not converge absolutely, and the
-order of summation matters. The series `G₂^{ψ,φ}` is the sum over the translates of a box of
-residues modulo `N` (`TauCeti.EisensteinSeries.hasSum_charG2MF`); we show that it is also the sum
-over `c` of the absolutely convergent rows `ψ(c) ∑_d φ⁻¹(d) (c v z + d)⁻²`
-(`TauCeti.EisensteinSeries.hasSum_charRow_charG2MF`). These are the rows of the weighted series
-of `charWeight`, which has total mass zero, so this is the row expansion of weighted weight-two
-series (`TauCeti.EisensteinSeries.hasSum_weightedG2Row`). The coefficients
-then follow from the row-by-row computation shared with weight `k ≥ 3`
-(`TauCeti.EisensteinSeries.qExpansion_coeff_of_apply_eq_tsum_charRow`).
+The double series $`\sum_{(c, d)} \psi(c) \varphi^{-1}(d) (c v z + d)^{-2}` does not converge
+absolutely, and the order of summation matters. The series $`G_2^{\psi,\varphi}` is the sum over the
+translates of a box of residues modulo $`N` ({name}`TauCeti.EisensteinSeries.hasSum_charG2MF`); we
+show that it is also the sum over $`c` of the absolutely convergent rows
+$`\psi(c) \sum_d \varphi^{-1}(d) (c v z + d)^{-2}`
+({forward}`TauCeti.EisensteinSeries.hasSum_charRow_charG2MF`). These are the rows of the weighted
+series of {forward_lean (ns := TauCeti.EisensteinSeries)}`charWeight`, which has total mass zero, so
+this is the row expansion of weighted weight-two series
+({name}`TauCeti.EisensteinSeries.hasSum_weightedG2Row`). The coefficients then follow from the
+row-by-row computation shared with weight $`k \ge 3`
+({name}`TauCeti.EisensteinSeries.qExpansion_coeff_of_apply_eq_tsum_charRow`).
 
-For an arbitrary residue weight `W`, the expansion of `weightedG2MF W` is obtained by
-subtracting its average weight and applying the same folded-row formula. Every coefficient,
-after division by `(2πi)²`, lies in any subfield containing the weights and the `N`-th roots of
-unity. This includes the constant term, evaluated by the finite Fourier transform and the
-Bernoulli polynomial `B₂` using `ZMod.hasSum_mul_zpow_neg_bernoulli`. In particular it applies to
-the single-residue division values used to construct Fricke functions.
+For an arbitrary residue weight $`W`, the expansion of $`\operatorname{weightedG2MF}(W)` is obtained
+by subtracting its average weight and applying the same folded-row formula. Every coefficient, after
+division by $`(2\pi i)^2`, lies in any subfield containing the weights and the $`N`-th roots of
+unity. This includes the constant term, evaluated by the finite Fourier transform and the Bernoulli
+polynomial $`B_2` using {name}`ZMod.hasSum_mul_zpow_neg_bernoulli`. In particular it applies to the
+single-residue division values used to construct Fricke functions.
 
-The normalized coefficients also transform algebraically under a cyclotomic coefficient map `σ`
-with `σ (stdAddChar j) = stdAddChar (d * j)`: they become those of the new weights `W'` with
-`W' (x, d y) = σ (W (x, y))`. The constant coefficient is included through its finite Bernoulli
-formula, so no continuity of `σ` is used.
+The normalized coefficients also transform algebraically under a cyclotomic coefficient map
+$`\sigma` with $`\sigma(\operatorname{stdAddChar}(j)) = \operatorname{stdAddChar}(d \cdot j)`: they
+become those of the new weights $`W'` with $`W'(x, d y) = \sigma(W(x, y))`. The constant coefficient
+is included through its finite Bernoulli formula, so no continuity of $`\sigma` is used.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.qExpansion_weightedG2MF_coeff`: all coefficients of the weighted
-  weight-two series.
-* `TauCeti.EisensteinSeries.qExpansion_weightedG2MF_coeff_div_mem`: their coefficient field
-  after normalization by `(2πi)²`.
-* `TauCeti.EisensteinSeries.map_qExpansion_weightedG2MF_coeff_div`: cyclotomic conjugation of
-  the normalized coefficients, for new weights satisfying `W' (x, d y) = σ (W (x, y))`.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_weightedG2MF_coeff`: all coefficients of the
+  weighted weight-two series.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_weightedG2MF_coeff_div_mem`: their coefficient field
+  after normalization by $`(2\pi i)^2`.
+* {forward}`TauCeti.EisensteinSeries.map_qExpansion_weightedG2MF_coeff_div`: cyclotomic conjugation
+  of the normalized coefficients, for new weights satisfying $`W'(x, d y) = \sigma(W(x, y))`.
 
-* `TauCeti.EisensteinSeries.hasSum_charRow_charG2MF`: `G₂^{ψ,φ}` summed along rows.
-* `TauCeti.EisensteinSeries.qExpansion_charG2MF_coeff`: the coefficients of `G₂^{ψ,φ}`.
-* `TauCeti.EisensteinSeries.qExpansion_charG2MF_coeff_of_isPrimitive`: for primitive `φ`, the
-  nonconstant coefficients are `-8 π² g(φ⁻¹) / v²` times the twisted divisor sums.
+* {forward}`TauCeti.EisensteinSeries.hasSum_charRow_charG2MF`: $`G_2^{\psi,\varphi}` summed along
+  rows.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_charG2MF_coeff`: the coefficients of
+  $`G_2^{\psi,\varphi}`.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_charG2MF_coeff_of_isPrimitive`: for primitive
+  $`\varphi`, the nonconstant coefficients are $`-8 \pi^2 g(\varphi^{-1}) / v^2` times the twisted
+  divisor sums.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.6.
-* [T. Miyake, *Modular forms*][miyake1989], §7.1, §7.2.
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, §6.1, for
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.6.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §7.1, §7.2.
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, §6.1, for
   the arithmetic normalization of division values.
 -/
 
@@ -78,9 +87,10 @@ namespace TauCeti.EisensteinSeries
 
 variable {u v N : ℕ} [NeZero N] (ψ : DirichletCharacter ℂ u) (φ : DirichletCharacter ℂ v)
 
-/-- **The weight-two Eisenstein series with character summed along rows**: unless `ψ` and `φ` are
-both trivial, `G₂^{ψ,φ}(z)` is the sum over `c ∈ ℤ` of the absolutely convergent rows
-`ψ(c) ∑_{d ∈ ℤ} φ⁻¹(d) (c v z + d)⁻²`. The double series itself does not converge absolutely. -/
+/-- *The weight-two Eisenstein series with character summed along rows*: unless {lean}`ψ` and
+{lean}`φ` are both trivial, $`G_2^{\psi,\varphi}(z)` is the sum over $`c \in \mathbb{Z}` of the
+absolutely convergent rows $`\psi(c) \sum_{d \in \mathbb{Z}} \varphi^{-1}(d) (c v z + d)^{-2}`. The
+double series itself does not converge absolutely. -/
 theorem hasSum_charRow_charG2MF (huv : u * v ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1) (z : ℍ) :
     HasSum (charRow ψ φ 2 z) (charG2MF ψ φ huv z) := by
   have : NeZero v := NeZero.of_dvd (dvd_of_mul_left_dvd huv)
@@ -88,12 +98,14 @@ theorem hasSum_charRow_charG2MF (huv : u * v ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1) 
   refine (hasSum_weightedG2Row (sum_charWeight_eq_zero ψ φ huv h) z).congr_fun fun c ↦ ?_
   simp [weightedG2Row_def, charWeight_intCast ψ φ huv]
 
-/-- **The `q`-expansion of the weight-two Eisenstein series with character.** For characters `ψ`
-modulo `u` and `φ` modulo `v`, not both trivial, with `ψ(-1) φ(-1) = 1`, the constant coefficient
-of `G₂^{ψ,φ}` is `ψ(0) ∑_{d ∈ ℤ} φ⁻¹(d) d⁻²`, and for `n ≥ 1` its `n`-th coefficient is
-`-8 π² / v² ∑_{c m = n} ψ(c) φ̂(m) m`, where `φ̂(m) = ∑_{r mod v} φ⁻¹(r) e^(2πi r m / v)` is the
-discrete Fourier transform of `φ⁻¹` at `-m`. (If `ψ(-1) φ(-1) ≠ 1`, the series is zero:
-`charG2MF_eq_zero`.) -/
+/-- *The $`q`-expansion of the weight-two Eisenstein series with character.* For characters
+{lean}`ψ` modulo {lean}`u` and {lean}`φ` modulo {lean}`v`, not both trivial, with
+$`\psi(-1) \varphi(-1) = 1`, the constant coefficient of $`G_2^{\psi,\varphi}` is
+$`\psi(0) \sum_{d \in \mathbb{Z}} \varphi^{-1}(d) d^{-2}`, and for $`n \ge 1` its {lean}`n`-th
+coefficient is $`-8 \pi^2 / v^2 \sum_{c m = n} \psi(c) \hat{\varphi}(m) m`, where
+$`\hat{\varphi}(m) = \sum_{r \bmod v} \varphi^{-1}(r) e^{2\pi i r m / v}` is the discrete Fourier
+transform of $`\varphi^{-1}` at $`-m`. (If $`\psi(-1) \varphi(-1) \ne 1`, the series is zero:
+{name}`charG2MF_eq_zero`.) -/
 theorem qExpansion_charG2MF_coeff [NeZero v] (huv : u * v ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1)
     (hpar : ψ (-1) * φ (-1) = 1) (n : ℕ) :
     (qExpansion 1 (charG2MF ψ φ huv)).coeff n =
@@ -109,10 +121,12 @@ theorem qExpansion_charG2MF_coeff [NeZero v] (huv : u * v ∣ N) (h : ψ ≠ 1 �
     rw [mul_pow, mul_pow, neg_sq, I_sq]
     ring
 
-/-- **The `q`-expansion of the weight-two Eisenstein series with character, for primitive `φ`.**
-Then the Fourier transform of `φ⁻¹` is a multiple of `φ` by the Gauss sum `g(φ⁻¹)`, and for
-`n ≥ 1` the `n`-th coefficient of `G₂^{ψ,φ}` is `-8 π² g(φ⁻¹) / v² · σ₁^{ψ,φ}(n)`, where
-`σ₁^{ψ,φ}(n) = ∑_{d ∣ n} ψ(n/d) φ(d) d` is the twisted divisor sum. -/
+/-- *The $`q`-expansion of the weight-two Eisenstein series with character, for primitive
+{lean}`φ`.* Then the Fourier transform of $`\varphi^{-1}` is a multiple of {lean}`φ` by the Gauss
+sum $`g(\varphi^{-1})`, and for $`n \ge 1` the {lean}`n`-th coefficient of $`G_2^{\psi,\varphi}` is
+$`-8 \pi^2 g(\varphi^{-1}) / v^2 \cdot \sigma_1^{\psi,\varphi}(n)`, where
+$`\sigma_1^{\psi,\varphi}(n) = \sum_{d \mid n} \psi(n/d) \varphi(d) d` is the twisted divisor sum.
+-/
 theorem qExpansion_charG2MF_coeff_of_isPrimitive [NeZero v] (huv : u * v ∣ N)
     (h : ψ ≠ 1 ∨ φ ≠ 1) (hpar : ψ (-1) * φ (-1) = 1) (hφ : φ.IsPrimitive) {n : ℕ} (hn : n ≠ 0) :
     (qExpansion 1 (charG2MF ψ φ huv)).coeff n =
@@ -207,8 +221,8 @@ theorem qExpansion_weightedG2MF_coeff_div (W : (Fin 2 → ZMod N) → ℂ) (n : 
     field_simp [hπ]
   · field_simp [hπ]
 
-/-- After division by `(2πi)²`, every Fourier coefficient of a weighted division-value
-series belongs to any subfield containing its weights and the `N`-th roots of unity. -/
+/-- After division by $`(2\pi i)^2`, every Fourier coefficient of a weighted division-value
+series belongs to any subfield containing its weights and the {lean}`N`-th roots of unity. -/
 theorem qExpansion_weightedG2MF_coeff_div_mem {K : Subfield ℂ}
     (hK : ∀ ζ : ℂ, ζ ^ N = 1 → ζ ∈ K) {W : (Fin 2 → ZMod N) → ℂ}
     (hW : ∀ a, W a ∈ K) (n : ℕ) :
@@ -228,11 +242,12 @@ theorem qExpansion_weightedG2MF_coeff_div_mem {K : Subfield ℂ}
       (natCast_mem K _)) (K.pow_mem (natCast_mem K N) 2)
 
 
-/-- Cyclotomic conjugation of normalized weight-two Fourier coefficients. Let `σ` send
-`stdAddChar j` to `stdAddChar (d * j)` for a unit `d`, and let the new weights satisfy
-`W' (x, d y) = σ (W (x, y))`, conjugating the old weights and multiplying their second residue
-coordinate by `d`. Then `σ` sends every normalized coefficient of `weightedG2MF W`, including the
-constant coefficient, to that of `weightedG2MF W'`. -/
+/-- Cyclotomic conjugation of normalized weight-two Fourier coefficients. Let {name}`σ` send
+$`\operatorname{stdAddChar}(j)` to $`\operatorname{stdAddChar}(d \cdot j)` for a unit {lean}`d`, and
+let the new weights satisfy $`W'(x, d y) = \sigma(W(x, y))`, conjugating the old weights and
+multiplying their second residue coordinate by {lean}`d`. Then {name}`σ` sends every normalized
+coefficient of {lean}`weightedG2MF W`, including the constant coefficient, to that of
+{lean}`weightedG2MF W'`. -/
 theorem map_qExpansion_weightedG2MF_coeff_div {σ : ℂ →+* ℂ} {d : (ZMod N)ˣ}
     (hσ : ∀ j : ZMod N, σ (stdAddChar j) = stdAddChar ((d : ZMod N) * j))
     {W W' : (Fin 2 → ZMod N) → ℂ}
@@ -265,10 +280,10 @@ theorem map_qExpansion_weightedG2MF_coeff_div {σ : ℂ →+* ℂ} {d : (ZMod N)
       map_ratCast, hzero, hrow, V, V']
 
 /-- Cyclotomic conjugation of the normalized coefficients of a single-residue division value.
-Applying `σ` to each Fourier coefficient of `weightedG2MF (Pi.single a 1)` after division by
-`(2πi)²` gives the corresponding normalized coefficient of
-`weightedG2MF (Pi.single ![a 0, d * a 1] 1)`.
-The quantity conjugated is the normalized coefficient, not the division value itself. -/
+Applying {name}`σ` to each Fourier coefficient of {lean}`weightedG2MF (Pi.single a 1)` after
+division by $`(2\pi i)^2` gives the corresponding normalized coefficient of
+{lean}`weightedG2MF (Pi.single ![a 0, d * a 1] 1)`. The quantity conjugated is the normalized
+coefficient, not the division value itself. -/
 theorem map_qExpansion_weightedG2MF_single_coeff_div {σ : ℂ →+* ℂ} {d : (ZMod N)ˣ}
     (hσ : ∀ j : ZMod N, σ (stdAddChar j) = stdAddChar ((d : ZMod N) * j))
     (a : Fin 2 → ZMod N) (n : ℕ) :

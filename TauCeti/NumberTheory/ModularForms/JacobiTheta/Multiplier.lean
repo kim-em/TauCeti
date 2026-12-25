@@ -14,48 +14,64 @@ import TauCeti.Analysis.Complex.Sqrt
 import TauCeti.NumberTheory.ModularForms.DedekindEta.Scaled.Kronecker
 import TauCeti.NumberTheory.ModularForms.JacobiTheta.EtaQuotient
 import TauCeti.NumberTheory.ModularForms.JacobiTheta.OneVariable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The theta multiplier on `Γ₀(4)`
+# The theta multiplier on $`\Gamma_0(4)`
 
-For `θ(z) = jacobiTheta (2 * z)` on the upper half-plane `ℍ` and `γ = (a b; c d) ∈ Γ₀(4)`,
-this file defines Shimura's phase `thetaMultiplierPhase d` (`ε_d = 1` for `d ≡ 1 (mod 4)`, `i`
-for `d ≡ 3 (mod 4)`, and `0` for even `d`), defines the theta automorphy factor
-`thetaAutomorphy γ z = θ(γ • z) / θ(z)`, and proves its explicit formula and square law:
-* `thetaAutomorphy γ z = (thetaMultiplierPhase d)⁻¹ * (c / d) * √(c z + d)` for every
-  `γ ∈ Γ₀(4)` (with the principal square root and `TauCeti.kroneckerSym`);
-* `thetaAutomorphy γ z ^ 2 = χ₄(d) * (c z + d)` for every `γ ∈ Γ₀(4)`.
+For $`\theta(z) = \operatorname{jacobiTheta}(2 \cdot z)` on the upper half-plane $`\mathbb{H}` and
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_0(4)`, this file defines
+Shimura's phase {forward_lean (ns := TauCeti)}`thetaMultiplierPhase d` ($`\varepsilon_d = 1` for
+$`d \equiv 1 (\operatorname{mod}(4))`, $`i` for $`d \equiv 3 (\operatorname{mod}(4))`, and $`0` for
+even $`d`), defines the theta automorphy factor
+$`\operatorname{thetaAutomorphy}(\gamma, z) = \theta(\gamma \cdot z) / \theta(z)`, and proves its
+explicit formula and square law:
+* $`\operatorname{thetaAutomorphy}(\gamma, z) = \operatorname{thetaMultiplierPhase}(d)^{-1} \cdot \left(\frac{c}{d}\right) \cdot \sqrt{c z + d}`
+  for every $`\gamma \in \Gamma_0(4)` (with the principal square root and
+  {name}`TauCeti.kroneckerSym`);
+* $`\operatorname{thetaAutomorphy}(\gamma, z)^2 = \chi_4(d) \cdot (c z + d)` for every
+  $`\gamma \in \Gamma_0(4)`.
 
-The proof writes `θ(z) = η(2z)⁵ / (η(z)² η(4z)²)` as a level-four eta quotient
-(`TauCeti.jacobiTheta_two_mul_eq_etaQuotient`), applies its transformation law
-`TauCeti.ModularForm.etaQuotient_smul`, and evaluates the three conjugate eta multipliers via the
-Kronecker-symbol form `TauCeti.ModularForm.etaMultiplier_conjScaleGamma0_of_c_nonneg_of_odd_d`.
-Passing from `γ` to `-γ` extends the formula from `c ≥ 0` to negative `c`.
+The proof writes $`\theta(z) = \eta(2z)^5 / (\eta(z)^2 \eta(4z)^2)` as a level-four eta quotient
+({name}`TauCeti.jacobiTheta_two_mul_eq_etaQuotient`), applies its transformation law
+{name}`TauCeti.ModularForm.etaQuotient_smul`, and evaluates the three conjugate eta multipliers via
+the Kronecker-symbol form
+{name}`TauCeti.ModularForm.etaMultiplier_conjScaleGamma0_of_c_nonneg_of_odd_d`. Passing from
+$`\gamma` to $`-\gamma` extends the formula from $`c \ge 0` to negative $`c`.
 
 ## Main definitions
 
-* `TauCeti.thetaMultiplierPhase`: the phase `ε_d` (`1` for `d ≡ 1 (mod 4)`, `i` for
-  `d ≡ 3 (mod 4)`, and `0` for even `d`).
-* `TauCeti.thetaAutomorphy`: the ratio `jacobiTheta (2 * (γ • z)) / jacobiTheta (2 * z)`.
+* {forward}`TauCeti.thetaMultiplierPhase`: the phase $`\varepsilon_d` ($`1` for
+  $`d \equiv 1 (\operatorname{mod}(4))`, $`i` for $`d \equiv 3 (\operatorname{mod}(4))`, and $`0`
+  for even $`d`).
+* {forward}`TauCeti.thetaAutomorphy`: the ratio
+  $`\operatorname{jacobiTheta}(2 \cdot (\gamma \cdot z)) / \operatorname{jacobiTheta}(2 \cdot z)`.
 
 ## Main results
 
-* `TauCeti.thetaMultiplierPhase_sq`, `TauCeti.inv_thetaMultiplierPhase_sq`:
-  `ε_d² = ε_d⁻² = χ₄(d)` (using Lean's `0⁻¹ = 0` convention when `d` is even).
-* `TauCeti.jacobiTheta_two_mul_smul`, `TauCeti.thetaAutomorphy_ne_zero`,
-  `TauCeti.mdifferentiable_thetaAutomorphy`, `TauCeti.thetaAutomorphy_T`: ratio elimination,
-  nonvanishing, and holomorphy of `thetaAutomorphy γ` for `γ : SL(2, ℤ)`, and the unit value
-  `thetaAutomorphy ModularGroup.T z = 1`.
-* `TauCeti.thetaAutomorphy_eq_of_mem_Gamma0`, `TauCeti.jacobiTheta_two_mul_smul_of_mem_Gamma0`:
-  Shimura's formula for `j(γ, z)` and `θ(γ • z)` on `Γ₀(4)`.
-* `TauCeti.thetaAutomorphy_sq_of_mem_Gamma0`: the square law `j(γ, z)² = χ₄(d) (c z + d)`.
-* `TauCeti.norm_thetaAutomorphy_sq_of_mem_Gamma0`: its absolute value `|j(γ, z)|² = |c z + d|`.
+* {forward}`TauCeti.thetaMultiplierPhase_sq`, {forward}`TauCeti.inv_thetaMultiplierPhase_sq`:
+  $`\varepsilon_d^2 = \varepsilon_d^{-2} = \chi_4(d)` (using Lean's $`0^{-1} = 0` convention when
+  $`d` is even).
+* {forward}`TauCeti.jacobiTheta_two_mul_smul`, {forward}`TauCeti.thetaAutomorphy_ne_zero`,
+  {forward}`TauCeti.mdifferentiable_thetaAutomorphy`, {forward}`TauCeti.thetaAutomorphy_T`: ratio
+  elimination, nonvanishing, and holomorphy of {forward_lean (ns := TauCeti)}`thetaAutomorphy γ` for
+  $`\gamma : \operatorname{SL}(2, \mathbb{Z})`, and the unit value
+  {forward_lean (ns := TauCeti)}`thetaAutomorphy ModularGroup.T z = 1`.
+* {forward}`TauCeti.thetaAutomorphy_eq_of_mem_Gamma0`,
+  {forward}`TauCeti.jacobiTheta_two_mul_smul_of_mem_Gamma0`: Shimura's formula for $`j(\gamma, z)`
+  and $`\theta(\gamma \cdot z)` on $`\Gamma_0(4)`.
+* {forward}`TauCeti.thetaAutomorphy_sq_of_mem_Gamma0`: the square law
+  $`j(\gamma, z)^2 = \chi_4(d) (c z + d)`.
+* {forward}`TauCeti.norm_thetaAutomorphy_sq_of_mem_Gamma0`: its absolute value
+  $`|j(\gamma, z)|^2 = |c z + d|`.
 
 ## References
 
-* G. Shimura, *On modular forms of half integral weight*, Ann. of Math. **97** (1973),
+* G. Shimura, _On modular forms of half integral weight_, Ann. of Math. *97* (1973),
   (1.9)–(1.11).
-* H. Iwaniec, *Fourier coefficients of modular forms of half-integral weight*, Invent. Math. **87**
+* H. Iwaniec, _Fourier coefficients of modular forms of half-integral weight_, Invent. Math. *87*
   (1987), §2, pp. 387–389.
 -/
 
@@ -66,29 +82,30 @@ open scoped Manifold Real UpperHalfPlane MatrixGroups ModularForm
 
 namespace TauCeti
 
-/-! ### Shimura's phase `ε_d` -/
+/-! ### Shimura's phase $`\varepsilon_d` -/
 
-/-- **Shimura's theta multiplier phase** `ε_d`: `1` when `d ≡ 1 (mod 4)`, `i` when
-`d ≡ 3 (mod 4)`, and `0` when `d` is even. -/
+/-- *Shimura's theta multiplier phase* $`\varepsilon_d`: $`1` when
+$`d \equiv 1 (\operatorname{mod}(4))`, $`i` when $`d \equiv 3 (\operatorname{mod}(4))`, and $`0`
+when {lean}`d` is even. -/
 noncomputable def thetaMultiplierPhase (d : ℤ) : ℂ :=
   if d % 4 = 1 then 1 else if d % 4 = 3 then I else 0
 
-/-- The defining formula of `TauCeti.thetaMultiplierPhase`. -/
+/-- The defining formula of {name}`TauCeti.thetaMultiplierPhase`. -/
 theorem thetaMultiplierPhase_def (d : ℤ) :
     thetaMultiplierPhase d = if d % 4 = 1 then 1 else if d % 4 = 3 then I else 0 :=
   (rfl)
 
-/-- `ε_d = 1` when `d ≡ 1 (mod 4)`. -/
+/-- $`\varepsilon_d = 1` when $`d \equiv 1 (\operatorname{mod}(4))`. -/
 theorem thetaMultiplierPhase_of_emod_eq_one {d : ℤ} (hd : d % 4 = 1) :
     thetaMultiplierPhase d = 1 := by
   simp [thetaMultiplierPhase_def, hd]
 
-/-- `ε_d = i` when `d ≡ 3 (mod 4)`. -/
+/-- $`\varepsilon_d = i` when $`d \equiv 3 (\operatorname{mod}(4))`. -/
 theorem thetaMultiplierPhase_of_emod_eq_three {d : ℤ} (hd : d % 4 = 3) :
     thetaMultiplierPhase d = I := by
   simp [thetaMultiplierPhase_def, hd]
 
-/-- `ε_d = 0` when `d` is even. -/
+/-- $`\varepsilon_d = 0` when {lean}`d` is even. -/
 theorem thetaMultiplierPhase_eq_zero_of_even {d : ℤ} (hd : Even d) :
     thetaMultiplierPhase d = 0 := by
   obtain ⟨k, rfl⟩ := hd
@@ -97,27 +114,27 @@ theorem thetaMultiplierPhase_eq_zero_of_even {d : ℤ} (hd : Even d) :
   have h3 : (k + k) % 4 ≠ 3 := by omega
   simp [h1, h3]
 
-/-- `ε_0 = 0`. -/
+/-- $`\varepsilon_0 = 0`. -/
 @[simp]
 theorem thetaMultiplierPhase_zero : thetaMultiplierPhase 0 = 0 :=
   thetaMultiplierPhase_eq_zero_of_even Even.zero
 
-/-- `ε_1 = 1`. -/
+/-- $`\varepsilon_1 = 1`. -/
 @[simp]
 theorem thetaMultiplierPhase_one : thetaMultiplierPhase 1 = 1 :=
   thetaMultiplierPhase_of_emod_eq_one (by norm_num)
 
-/-- `ε_{-1} = i`. -/
+/-- $`\varepsilon_{-1} = i`. -/
 @[simp]
 theorem thetaMultiplierPhase_neg_one : thetaMultiplierPhase (-1) = I :=
   thetaMultiplierPhase_of_emod_eq_three (by norm_num)
 
-/-- `thetaMultiplierPhase` depends only on `d` modulo `4`. -/
+/-- {name}`thetaMultiplierPhase` depends only on {lean}`d` modulo $`4`. -/
 theorem thetaMultiplierPhase_congr {d d' : ℤ} (h : d ≡ d' [ZMOD 4]) :
     thetaMultiplierPhase d = thetaMultiplierPhase d' := by
   simp only [thetaMultiplierPhase_def, h.eq]
 
-/-- `ε_d` vanishes exactly when `d` is even. -/
+/-- $`\varepsilon_d` vanishes exactly when {lean}`d` is even. -/
 @[simp]
 theorem thetaMultiplierPhase_eq_zero_iff {d : ℤ} :
     thetaMultiplierPhase d = 0 ↔ Even d := by
@@ -131,17 +148,17 @@ theorem thetaMultiplierPhase_eq_zero_iff {d : ℤ} :
   · exact I_ne_zero h
   · omega
 
-/-- `ε_d ≠ 0` exactly when `d` is odd. -/
+/-- $`\varepsilon_d \ne 0` exactly when {lean}`d` is odd. -/
 theorem thetaMultiplierPhase_ne_zero_iff {d : ℤ} :
     thetaMultiplierPhase d ≠ 0 ↔ Odd d := by
   simp [ne_eq, ← Int.not_even_iff_odd]
 
-/-- For odd `d`, `ε_d ≠ 0`. -/
+/-- For odd {lean}`d`, $`\varepsilon_d \ne 0`. -/
 theorem thetaMultiplierPhase_ne_zero {d : ℤ} (hd : Odd d) :
     thetaMultiplierPhase d ≠ 0 :=
   thetaMultiplierPhase_ne_zero_iff.mpr hd
 
-/-- For every integer `d`, `ε_d² = χ₄(d)`. -/
+/-- For every integer {lean}`d`, $`\varepsilon_d^2 = \chi_4(d)`. -/
 @[simp]
 theorem thetaMultiplierPhase_sq (d : ℤ) :
     thetaMultiplierPhase d ^ 2 = (ZMod.χ₄ (d : ZMod 4) : ℂ) := by
@@ -156,7 +173,7 @@ theorem thetaMultiplierPhase_sq (d : ℤ) :
     have h4 : d % 4 = 1 ∨ d % 4 = 3 := by omega
     rcases h4 with h | h <;> simp [h2, h]
 
-/-- For odd `d`, `‖ε_d‖ = 1`. -/
+/-- For odd {lean}`d`, $`\|\varepsilon_d\| = 1`. -/
 @[simp]
 theorem norm_thetaMultiplierPhase {d : ℤ} (hd : Odd d) : ‖thetaMultiplierPhase d‖ = 1 := by
   have hmod := Int.odd_iff.mp hd
@@ -166,7 +183,8 @@ theorem norm_thetaMultiplierPhase {d : ℤ} (hd : Odd d) : ‖thetaMultiplierPha
   · simp
   · omega
 
-/-- For odd `d`, `ε_d⁻¹` is `1` when `d ≡ 1 (mod 4)` and `-i` when `d ≡ 3 (mod 4)`. -/
+/-- For odd {lean}`d`, $`\varepsilon_d^{-1}` is $`1` when $`d \equiv 1 (\operatorname{mod}(4))` and
+$`-i` when $`d \equiv 3 (\operatorname{mod}(4))`. -/
 theorem inv_thetaMultiplierPhase {d : ℤ} (hd : Odd d) :
     (thetaMultiplierPhase d)⁻¹ = if d % 4 = 1 then 1 else -I := by
   have hmod := Int.odd_iff.mp hd
@@ -174,7 +192,8 @@ theorem inv_thetaMultiplierPhase {d : ℤ} (hd : Odd d) :
   split_ifs with h₁ h₃ <;> simp [inv_I]
   omega
 
-/-- For every integer `d`, `(ε_d⁻¹)² = χ₄(d)` (using `0⁻¹ = 0` when `d` is even). -/
+/-- For every integer {lean}`d`, $`(\varepsilon_d^{-1})^2 = \chi_4(d)` (using $`0^{-1} = 0` when
+{lean}`d` is even). -/
 theorem inv_thetaMultiplierPhase_sq (d : ℤ) :
     (thetaMultiplierPhase d)⁻¹ ^ 2 = (ZMod.χ₄ (d : ZMod 4) : ℂ) := by
   rcases Int.even_or_odd d with hd | hd
@@ -186,7 +205,8 @@ theorem inv_thetaMultiplierPhase_sq (d : ℤ) :
       rw [← kroneckerSym_neg_one_left_of_odd hd, sq_intCast_kroneckerSym_eq_one (by simp)]
     exact inv_eq_of_mul_eq_one_right (by simpa [sq] using hsq)
 
-/-- For every integer `d`, `ε_{-d} = i ε_d⁻¹` (using `0⁻¹ = 0` when `d` is even). -/
+/-- For every integer {lean}`d`, $`\varepsilon_{-d} = i \varepsilon_d^{-1}` (using $`0^{-1} = 0`
+when {lean}`d` is even). -/
 theorem thetaMultiplierPhase_neg (d : ℤ) :
     thetaMultiplierPhase (-d) = I * (thetaMultiplierPhase d)⁻¹ := by
   rcases Int.even_or_odd d with hd | hd
@@ -196,13 +216,14 @@ theorem thetaMultiplierPhase_neg (d : ℤ) :
     rw [inv_thetaMultiplierPhase hd, thetaMultiplierPhase_def]
     split_ifs with h₁ h₃ h₄ <;> simp <;> omega
 
-/-- For odd `d`, `ε_d ε_{-d} = i`. -/
+/-- For odd {lean}`d`, $`\varepsilon_d \varepsilon_{-d} = i`. -/
 theorem thetaMultiplierPhase_mul_neg {d : ℤ} (hd : Odd d) :
     thetaMultiplierPhase d * thetaMultiplierPhase (-d) = I := by
   rw [thetaMultiplierPhase_neg, ← mul_assoc, mul_comm (thetaMultiplierPhase d) I, mul_assoc,
     mul_inv_cancel₀ (thetaMultiplierPhase_ne_zero hd), mul_one]
 
-/-- For every integer `d`, `(ε_{-d})⁻¹ = -i (-1 / d) ε_d⁻¹` (using `0⁻¹ = 0` when `d` is even). -/
+/-- For every integer {lean}`d`, $`(\varepsilon_{-d})^{-1} = -i (-1 / d) \varepsilon_d^{-1}` (using
+$`0^{-1} = 0` when {lean}`d` is even). -/
 theorem inv_thetaMultiplierPhase_neg (d : ℤ) :
     (thetaMultiplierPhase (-d))⁻¹ =
       -I * (kroneckerSym (-1) d : ℂ) * (thetaMultiplierPhase d)⁻¹ := by
@@ -215,31 +236,33 @@ theorem inv_thetaMultiplierPhase_neg (d : ℤ) :
     exact (eq_mul_inv_iff_mul_eq₀ (thetaMultiplierPhase_ne_zero hd)).mpr
       (by rw [← sq, thetaMultiplierPhase_sq])
 
-/-! ### The theta automorphy factor on `Γ₀(4)` -/
+/-! ### The theta automorphy factor on $`\Gamma_0(4)` -/
 
-/-- **The theta automorphy factor** `j(γ, z) = θ(γ • z) / θ(z)` on `ℍ`, where
-`θ(z) = jacobiTheta (2 * z)`. -/
+/-- *The theta automorphy factor* $`j(\gamma, z) = \theta(\gamma \cdot z) / \theta(z)` on
+$`\mathbb{H}`, where $`\theta(z) = \operatorname{jacobiTheta}(2 \cdot z)`. -/
 noncomputable def thetaAutomorphy (γ : SL(2, ℤ)) (z : ℍ) : ℂ :=
   jacobiTheta (2 * ((γ • z : ℍ) : ℂ)) / jacobiTheta (2 * (z : ℂ))
 
-/-- The defining ratio of `TauCeti.thetaAutomorphy`. -/
+/-- The defining ratio of {name}`TauCeti.thetaAutomorphy`. -/
 theorem thetaAutomorphy_def (γ : SL(2, ℤ)) (z : ℍ) :
     thetaAutomorphy γ z =
       jacobiTheta (2 * ((γ • z : ℍ) : ℂ)) / jacobiTheta (2 * (z : ℂ)) :=
   (rfl)
 
-/-- Transformation of `jacobiTheta (2 * z)` in terms of `TauCeti.thetaAutomorphy`. -/
+/-- Transformation of {lean}`jacobiTheta (2 * z)` in terms of {name}`TauCeti.thetaAutomorphy`. -/
 theorem jacobiTheta_two_mul_smul (γ : SL(2, ℤ)) (z : ℍ) :
     jacobiTheta (2 * ((γ • z : ℍ) : ℂ)) = thetaAutomorphy γ z * jacobiTheta (2 * (z : ℂ)) := by
   rw [thetaAutomorphy_def, div_mul_cancel₀ _ (jacobiTheta_two_mul_ne_zero z)]
 
-/-- `thetaAutomorphy γ z ≠ 0` for every `γ ∈ SL(2, ℤ)` and `z ∈ ℍ`. -/
+/-- {lean}`thetaAutomorphy γ z ≠ 0` for every $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` and
+$`z \in \mathbb{H}`. -/
 @[simp]
 theorem thetaAutomorphy_ne_zero (γ : SL(2, ℤ)) (z : ℍ) : thetaAutomorphy γ z ≠ 0 := by
   rw [thetaAutomorphy_def]
   exact div_ne_zero (jacobiTheta_two_mul_ne_zero (γ • z)) (jacobiTheta_two_mul_ne_zero z)
 
-/-- For every `γ : SL(2, ℤ)`, `thetaAutomorphy γ` is holomorphic on `ℍ`. -/
+/-- For every $`\gamma : \operatorname{SL}(2, \mathbb{Z})`, {lean}`thetaAutomorphy γ` is holomorphic
+on $`\mathbb{H}`. -/
 theorem mdifferentiable_thetaAutomorphy (γ : SL(2, ℤ)) :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (thetaAutomorphy γ) := by
   have hsmul : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun z : ℍ ↦ γ • z) :=
@@ -248,27 +271,28 @@ theorem mdifferentiable_thetaAutomorphy (γ : SL(2, ℤ)) :
   exact MDifferentiable.div (mdifferentiable_jacobiTheta_two_mul.comp hsmul)
     mdifferentiable_jacobiTheta_two_mul fun z ↦ jacobiTheta_two_mul_ne_zero z
 
-/-- At the identity matrix, `j(1, z) = 1`. -/
+/-- At the identity matrix, $`j(1, z) = 1`. -/
 @[simp]
 theorem thetaAutomorphy_one (z : ℍ) : thetaAutomorphy 1 z = 1 := by
   rw [thetaAutomorphy_def, one_smul]
   exact div_self (jacobiTheta_two_mul_ne_zero z)
 
-/-- At the translation matrix `T`, `j(T, z) = 1`. -/
+/-- At the translation matrix $`T`, $`j(T, z) = 1`. -/
 @[simp]
 theorem thetaAutomorphy_T (z : ℍ) : thetaAutomorphy ModularGroup.T z = 1 := by
   rw [thetaAutomorphy_def, UpperHalfPlane.modular_T_smul, UpperHalfPlane.coe_vadd,
     Complex.ofReal_one, mul_add, mul_one, jacobiTheta_two_add]
   exact div_self (jacobiTheta_two_mul_ne_zero z)
 
-/-- Negating the matrix does not change the theta automorphy factor: `j(-γ, z) = j(γ, z)`. -/
+/-- Negating the matrix does not change the theta automorphy factor:
+$`j(-\gamma, z) = j(\gamma, z)`. -/
 @[simp]
 theorem thetaAutomorphy_neg (γ : SL(2, ℤ)) (z : ℍ) :
     thetaAutomorphy (-γ) z = thetaAutomorphy γ z := by
   rw [thetaAutomorphy_def, ModularGroup.SL_neg_smul, ← thetaAutomorphy_def]
 
 /-- The cocycle law for the theta automorphy factor:
-`j(γ₁ * γ₂, z) = j(γ₁, γ₂ • z) * j(γ₂, z)`. -/
+$`j(\gamma_1 \cdot \gamma_2, z) = j(\gamma_1, \gamma_2 \cdot z) \cdot j(\gamma_2, z)`. -/
 theorem thetaAutomorphy_mul (γ₁ γ₂ : SL(2, ℤ)) (z : ℍ) :
     thetaAutomorphy (γ₁ * γ₂) z =
       thetaAutomorphy γ₁ (γ₂ • z) * thetaAutomorphy γ₂ z := by
@@ -276,7 +300,7 @@ theorem thetaAutomorphy_mul (γ₁ γ₂ : SL(2, ℤ)) (z : ℍ) :
   rw [div_mul_div_cancel₀ (jacobiTheta_two_mul_ne_zero (γ₂ • z))]
 
 /-- Inversion law for the theta automorphy factor:
-`j(γ⁻¹, γ • z) = j(γ, z)⁻¹`. -/
+$`j(\gamma^{-1}, \gamma \cdot z) = j(\gamma, z)^{-1}`. -/
 theorem thetaAutomorphy_inv_smul (γ : SL(2, ℤ)) (z : ℍ) :
     thetaAutomorphy γ⁻¹ (γ • z) = (thetaAutomorphy γ z)⁻¹ := by
   rw [thetaAutomorphy_def, thetaAutomorphy_def, inv_smul_smul, inv_div]
@@ -390,10 +414,12 @@ private theorem thetaAutomorphy_eq_of_mem_Gamma0_of_nonneg {γ : SL(2, ℤ)} (h�
     jacobiTheta_two_mul_eq_etaQuotient z.im_pos, hsmul, mul_div_assoc,
     div_self (ModularForm.etaQuotient_ne_zero 4 thetaEtaExp z.im_pos), mul_one]
 
-/-- **Shimura's theta multiplier formula on `Γ₀(4)`** (Shimura (1973), (1.9)–(1.10); Iwaniec
-(1987), §2, p. 388): for every `γ = (a b; c d) ∈ Γ₀(4)` and `z ∈ ℍ`,
-`j(γ, z) = θ(γ • z) / θ(z) = ε_d⁻¹ (c / d) √(c z + d)`, with the principal square root
-and the Kronecker symbol `TauCeti.kroneckerSym`. Holds for every sign of `c` and `d`. -/
+/-- *Shimura's theta multiplier formula on $`\Gamma_0(4)`* (Shimura (1973), (1.9)–(1.10); Iwaniec
+(1987), §2, p. 388): for every
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_0(4)` and $`z \in \mathbb{H}`,
+$`j(\gamma, z) = \theta(\gamma \cdot z) / \theta(z) = \varepsilon_d^{-1} (c / d) \sqrt{c z + d}`,
+with the principal square root and the Kronecker symbol {name}`TauCeti.kroneckerSym`. Holds for
+every sign of $`c` and $`d`. -/
 theorem thetaAutomorphy_eq_of_mem_Gamma0 {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 4) (z : ℍ) :
     thetaAutomorphy γ z =
       (thetaMultiplierPhase (γ 1 1))⁻¹ * (kroneckerSym (γ 1 0) (γ 1 1) : ℂ) *
@@ -430,16 +456,18 @@ theorem thetaAutomorphy_eq_of_mem_Gamma0 {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 
             Complex.sqrt ((γ 1 0 : ℂ) * z + γ 1 1) := by
           rw [I_mul_I, neg_neg, hsym_sq, one_mul, one_mul]
 
-/-- Variant of `thetaAutomorphy_eq_of_mem_Gamma0` expressing the transformation directly in terms
-of `jacobiTheta (2 * z)`. -/
+/-- Variant of {name}`thetaAutomorphy_eq_of_mem_Gamma0` expressing the transformation directly in
+terms of {lean}`jacobiTheta (2 * z)`. -/
 theorem jacobiTheta_two_mul_smul_of_mem_Gamma0 {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 4) (z : ℍ) :
     jacobiTheta (2 * ((γ • z : ℍ) : ℂ)) =
       (thetaMultiplierPhase (γ 1 1))⁻¹ * (kroneckerSym (γ 1 0) (γ 1 1) : ℂ) *
         Complex.sqrt ((γ 1 0 : ℂ) * z + γ 1 1) * jacobiTheta (2 * (z : ℂ)) := by
   rw [jacobiTheta_two_mul_smul, thetaAutomorphy_eq_of_mem_Gamma0 hγ z]
 
-/-- **The theta multiplier square law** on `Γ₀(4)` (Shimura (1973), (1.11)):
-`j(γ, z)² = χ₄(d) (c z + d)` for every `γ = (a b; c d) ∈ Γ₀(4)` and `z ∈ ℍ`. -/
+/-- *The theta multiplier square law* on $`\Gamma_0(4)` (Shimura (1973), (1.11)):
+$`j(\gamma, z)^2 = \chi_4(d) (c z + d)` for every
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_0(4)` and $`z \in \mathbb{H}`.
+-/
 theorem thetaAutomorphy_sq_of_mem_Gamma0 {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 4) (z : ℍ) :
     thetaAutomorphy γ z ^ 2 =
       (ZMod.χ₄ (γ 1 1 : ZMod 4) : ℂ) * ((γ 1 0 : ℂ) * z + γ 1 1) := by
@@ -448,15 +476,16 @@ theorem thetaAutomorphy_sq_of_mem_Gamma0 {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 
   rw [thetaAutomorphy_eq_of_mem_Gamma0 hγ z, mul_pow, mul_pow,
     inv_thetaMultiplierPhase_sq, hsym, mul_one, Complex.sq_sqrt]
 
-/-- The theta multiplier square law written with the Kronecker symbol `(-1 / d)`. -/
+/-- The theta multiplier square law written with the Kronecker symbol $`(-1 / d)`. -/
 theorem thetaAutomorphy_sq_eq_kroneckerSym_mul {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 4) (z : ℍ) :
     thetaAutomorphy γ z ^ 2 =
       (kroneckerSym (-1) (γ 1 1) : ℂ) * ((γ 1 0 : ℂ) * z + γ 1 1) := by
   rw [thetaAutomorphy_sq_of_mem_Gamma0 hγ z, ← kroneckerSym_neg_one_left_of_odd
     (CongruenceSubgroup.odd_apply_one_one_of_mem_Gamma0 (by decide) hγ)]
 
-/-- **The absolute value of the theta multiplier** on `Γ₀(4)`: `|j(γ, z)|² = |c z + d|` for every
-`γ = (a b; c d) ∈ Γ₀(4)` and `z ∈ ℍ`, since `χ₄(d) = ±1` for the odd entry `d`. -/
+/-- *The absolute value of the theta multiplier* on $`\Gamma_0(4)`: $`|j(\gamma, z)|^2 = |c z + d|`
+for every $`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_0(4)` and
+$`z \in \mathbb{H}`, since $`\chi_4(d) = \pm1` for the odd entry $`d`. -/
 theorem norm_thetaAutomorphy_sq_of_mem_Gamma0 {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 4) (z : ℍ) :
     ‖thetaAutomorphy γ z‖ ^ 2 = ‖(γ 1 0 : ℂ) * z + γ 1 1‖ := by
   have hd := Int.odd_iff.mp (CongruenceSubgroup.odd_apply_one_one_of_mem_Gamma0 (by decide) hγ)

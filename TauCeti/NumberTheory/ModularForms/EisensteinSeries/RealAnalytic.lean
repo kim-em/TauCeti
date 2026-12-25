@@ -20,42 +20,48 @@ import TauCeti.NumberTheory.LSeries.Moebius
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 import TauCeti.NumberTheory.Modular.Stabilizer
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Real-analytic Eisenstein series on `ℍ` for `Γ₀(N)`
+# Real-analytic Eisenstein series on $`\mathbb{H}` for $`\Gamma_0(N)`
 
-For `N : ℕ`, `z ∈ ℍ`, and `s > 1`, the **real-analytic Eisenstein series at `∞` for `Γ₀(N)`** is
-$$E_N(z, s) = \sum_{\gamma \in \Gamma_\infty \backslash \overline{\Gamma}_0(N)}
-  (\operatorname{Im}(\gamma z))^s,$$
-where `\overline{\Gamma}_0(N) = Gamma0Projective N` is the image of `Γ₀(N)` in `PSL(2, ℤ)` and
-`Γ_∞ = ⟨T⟩` is the projective stabilizer of `∞`.
+For $`N : \mathbb{N}`, $`z \in \mathbb{H}`, and $`s > 1`, the *real-analytic Eisenstein series at
+$`\infty` for $`\Gamma_0(N)`* is
+$$`E_N(z, s) = \sum_{\gamma \in \Gamma_\infty \backslash \overline{\Gamma}_0(N)} (\operatorname{Im}(\gamma z))^s,`
+where $`\overline{\Gamma}_0(N)` $`=` {name}`TauCeti.CongruenceSubgroup.Gamma0Projective` applied to
+$`N` is the image of $`\Gamma_0(N)` in $`\operatorname{PSL}(2, \mathbb{Z})` and
+$`\Gamma_{\infty} = \langle T\rangle` is the projective stabilizer of $`\infty`.
 
-By the 2-to-1 bijection between `Γ_∞ \ \overline{\Gamma}_0(N)` and primitive pairs `(c, d) ∈ ℤ²`
-with `N ∣ c`, followed by Möbius inversion on `gcd(d, N) = 1`, we express `E_N(z, s)` via rescaled
-values of `UpperHalfPlane.epsteinZeta` from `DedekindEta/LimitFormula.lean`:
-$$2 \zeta(2 s) \left(\sum_{r \mid N} \mu(r) r^{-2 s}\right) E_N(z, s)
-  = \sum_{r \mid N} \mu(r) (N r)^{-s} Z\!\left(\frac{N}{r} z,\, s\right).$$
-Letting `s → 1⁺` and using Dedekind's index formula yields
-`lim_{s → 1⁺} (s - 1) E_N(z, s) = 3 / (π [SL₂(ℤ) : Γ₀(N)])`.
+By the 2-to-1 bijection between $`\Gamma_\infty \backslash \overline{\Gamma}_0(N)` and primitive
+pairs $`(c, d) \in \mathbb{Z}^2` with $`N \mid c`, followed by Möbius inversion on
+$`\gcd(d, N) = 1`, we express $`E_N(z, s)` via rescaled values of {name}`UpperHalfPlane.epsteinZeta`
+from {module}`TauCeti.NumberTheory.ModularForms.DedekindEta.LimitFormula`:
+$$`2 \zeta(2 s) \left(\sum_{r \mid N} \mu(r) r^{-2 s}\right) E_N(z, s) = \sum_{r \mid N} \mu(r) (N r)^{-s} Z\!\left(\frac{N}{r} z,\, s\right).`
+Letting $`s \to 1^+` and using Dedekind's index formula yields
+$`\lim_{s \to 1^+} (s - 1) E_N(z, s) = 3 / (\pi [\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(N)])`.
 
 ## Main definitions
 
-* `TauCeti.EisensteinSeries.realAnalyticEisensteinSummand`: the summand `q ↦ (Im (q⁻¹ • z)) ^ s`.
-* `TauCeti.EisensteinSeries.realAnalyticEisenstein`: the Eisenstein series `E_N(z, s)`.
+* {forward}`TauCeti.EisensteinSeries.realAnalyticEisensteinSummand`: the summand
+  $`q \mapsto (\operatorname{Im} (q^{-1} \cdot z))^s`.
+* {forward}`TauCeti.EisensteinSeries.realAnalyticEisenstein`: the Eisenstein series $`E_N(z, s)`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.realAnalyticEisenstein_smul`: `Γ₀(N)`-invariance of `E_N(·, s)`.
-* `TauCeti.EisensteinSeries.realAnalyticEisenstein_le_realAnalyticEisenstein_one` and
-  `TauCeti.EisensteinSeries.realAnalyticEisenstein_one_le_epsteinZeta`:
-  `0 ≤ E_N(z, s) ≤ E_1(z, s) ≤ Z(z, s)`.
-* `TauCeti.EisensteinSeries.tendsto_sub_one_mul_realAnalyticEisenstein`:
-  `lim_{s → 1⁺} (s - 1) E_N(z, s) = 3 / (π * [SL₂(ℤ) : Γ₀(N)])`.
+* {forward}`TauCeti.EisensteinSeries.realAnalyticEisenstein_smul`: $`\Gamma_0(N)`-invariance of
+  $`E_N(\cdot, s)`.
+* {forward}`TauCeti.EisensteinSeries.realAnalyticEisenstein_le_realAnalyticEisenstein_one` and
+  {forward}`TauCeti.EisensteinSeries.realAnalyticEisenstein_one_le_epsteinZeta`:
+  $`0 \le E_N(z, s) \le E_1(z, s) \le Z(z, s)`.
+* {forward}`TauCeti.EisensteinSeries.tendsto_sub_one_mul_realAnalyticEisenstein`:
+  $`\lim_{s \to 1^+} (s - 1) E_N(z, s) = 3 / (\pi \cdot [\operatorname{SL}_2(\mathbb{Z}) : \Gamma_0(N)])`.
 
 ## References
 
-* H. Iwaniec, *Spectral Methods of Automorphic Forms* (2002), Chapter 3.
-* D. Bump, *Automorphic Forms and Representations* (1997), §1.6.
+* H. Iwaniec, _Spectral Methods of Automorphic Forms_ (2002), Chapter 3.
+* D. Bump, _Automorphic Forms and Representations_ (1997), §1.6.
 -/
 
 public section
@@ -68,10 +74,12 @@ open scoped MatrixGroups ArithmeticFunction.Moebius
 
 namespace TauCeti.EisensteinSeries
 
-/-! ### The projective parabolic subgroup `⟨T⟩` and `realAnalyticEisenstein` -/
+/-! ### The projective parabolic subgroup $`\langle T\rangle` and {forward}`realAnalyticEisenstein`
+-/
 
-/-- The summand `q ↦ (Im (q⁻¹ • z)) ^ s` of the level-`N` real-analytic Eisenstein series,
-canonically descended to `Gamma0Projective N ⧸ ⟨T⟩`. -/
+/-- The summand $`q \mapsto (\operatorname{Im} (q^{-1} \cdot z))^s` of the level-{lean}`N`
+real-analytic Eisenstein series, canonically descended to {lean}`Gamma0Projective N` modulo
+$`\langle T \rangle`. -/
 def realAnalyticEisensteinSummand (N : ℕ) (z : ℍ) (s : ℝ) :
     Gamma0Projective N ⧸ (Subgroup.zpowers (T : PSL(2, ℤ))).subgroupOf (Gamma0Projective N) → ℝ :=
   Quotient.lift (fun g : Gamma0Projective N ↦ (((g : PSL(2, ℤ))⁻¹ • z).im) ^ s)
@@ -83,13 +91,15 @@ def realAnalyticEisensteinSummand (N : ℕ) (z : ℍ) (s : ℝ) :
           ((g₁ : PSL(2, ℤ))⁻¹ * (g₂ : PSL(2, ℤ)))⁻¹ * (g₁ : PSL(2, ℤ))⁻¹ by group,
         mul_smul, ← hn, ModularGroup.coe_T_zpow_smul, vadd_im]
 
-/-- Evaluation of `realAnalyticEisensteinSummand` on a coset representative `QuotientGroup.mk g`. -/
+/-- Evaluation of {name}`realAnalyticEisensteinSummand` on a coset representative
+{lean}`QuotientGroup.mk g`. -/
 @[simp]
 theorem realAnalyticEisensteinSummand_mk (N : ℕ) (z : ℍ) (s : ℝ) (g : Gamma0Projective N) :
     realAnalyticEisensteinSummand N z s (QuotientGroup.mk g) =
       (((g : PSL(2, ℤ))⁻¹ • z).im) ^ s := (rfl)
 
-/-- Evaluation of `realAnalyticEisensteinSummand` on a coset `q` via `Quotient.out q`. -/
+/-- Evaluation of {name}`realAnalyticEisensteinSummand` on a coset {lean}`q` via
+{lean}`Quotient.out q`. -/
 theorem realAnalyticEisensteinSummand_eq_out (N : ℕ) (z : ℍ) (s : ℝ)
     (q : Gamma0Projective N ⧸ (Subgroup.zpowers (T : PSL(2, ℤ))).subgroupOf (Gamma0Projective N)) :
     realAnalyticEisensteinSummand N z s q =
@@ -103,12 +113,14 @@ theorem realAnalyticEisensteinSummand_nonneg (N : ℕ) (z : ℍ) (s : ℝ)
   rw [realAnalyticEisensteinSummand_eq_out]
   exact rpow_nonneg (UpperHalfPlane.im_pos _).le s
 
-/-- **The real-analytic Eisenstein series at the cusp `∞` for `Γ₀(N)`**:
-`E_N(z, s) = ∑' q ∈ Γ₀(N) ⧸ Γ_∞, (Im (q⁻¹ • z)) ^ s`. -/
+/-- *The real-analytic Eisenstein series at the cusp $`\infty` for $`\Gamma_0(N)`*:
+$`E_N(z, s) = \sum'_{q \in \Gamma_0(N) / \Gamma_\infty} (\operatorname{Im}(q^{-1} \cdot z))^s`. -/
 def realAnalyticEisenstein (N : ℕ) (z : ℍ) (s : ℝ) : ℝ :=
   ∑' q, realAnalyticEisensteinSummand N z s q
 
-/-- Unfolding of `realAnalyticEisenstein` as a `tsum` over `Gamma0Projective N ⧸ ⟨T⟩`. -/
+/-- Unfolding of {name}`realAnalyticEisenstein` as a {name}`tsum` over {lean}`Gamma0Projective N`
+modulo $`\langle T \rangle`.
+-/
 theorem realAnalyticEisenstein_def (N : ℕ) (z : ℍ) (s : ℝ) :
     realAnalyticEisenstein N z s = ∑' q, realAnalyticEisensteinSummand N z s q := (rfl)
 
@@ -117,7 +129,7 @@ theorem realAnalyticEisenstein_nonneg (N : ℕ) (z : ℍ) (s : ℝ) :
     0 ≤ realAnalyticEisenstein N z s :=
   tsum_nonneg (realAnalyticEisensteinSummand_nonneg N z s)
 
-/-- **`Γ₀(N)`-invariance of `realAnalyticEisenstein N`**. -/
+/-- *$`\Gamma_0(N)`-invariance of {lean}`realAnalyticEisenstein N`*. -/
 theorem realAnalyticEisenstein_smul (N : ℕ) {γ : SL(2, ℤ)}
     (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) (z : ℍ) (s : ℝ) :
     realAnalyticEisenstein N (γ • z) s = realAnalyticEisenstein N z s := by
@@ -130,7 +142,8 @@ theorem realAnalyticEisenstein_smul (N : ℕ) {γ : SL(2, ℤ)}
     simp only [realAnalyticEisensteinSummand_mk, Subgroup.coe_mul, mul_inv_rev, mul_smul, g₀]
     rw [← UpperHalfPlane.pslMk_smul, inv_smul_smul]
 
-/-- Each summand `z ↦ realAnalyticEisensteinSummand N z s q` is continuous on `ℍ`. -/
+/-- Each summand {lean}`fun z ↦ realAnalyticEisensteinSummand N z s q` is continuous on
+$`\mathbb{H}`. -/
 theorem continuous_realAnalyticEisensteinSummand (N : ℕ) (s : ℝ)
     (q : Gamma0Projective N ⧸ (Subgroup.zpowers (T : PSL(2, ℤ))).subgroupOf (Gamma0Projective N)) :
     Continuous fun z : ℍ ↦ realAnalyticEisensteinSummand N z s q := by
@@ -142,7 +155,7 @@ theorem continuous_realAnalyticEisensteinSummand (N : ℕ) (s : ℝ)
     exact (UpperHalfPlane.continuous_im.comp (continuous_const_smul γ)).rpow
       continuous_const fun z ↦ Or.inl (UpperHalfPlane.im_pos _).ne'
 
-/-- Measurability of `z ↦ realAnalyticEisenstein N z s` on `ℍ`. -/
+/-- Measurability of {lean}`fun z ↦ realAnalyticEisenstein N z s` on $`\mathbb{H}`. -/
 theorem measurable_realAnalyticEisenstein (N : ℕ) (s : ℝ) :
     Measurable fun z : ℍ ↦ realAnalyticEisenstein N z s :=
   Measurable.tsum fun q ↦ (continuous_realAnalyticEisensteinSummand N s q).measurable
@@ -263,7 +276,7 @@ private theorem summable_coprimeBottomRow (N : ℕ) (z : ℍ) {s : ℝ} (hs : 1 
   ((z.hasSum_epsteinZeta_div hs).summable.subtype _).congr fun p ↦ by
     simp [coprimeBottomRow_ne_zero p]
 
-/-- Summability of the real-analytic Eisenstein series summand for `s > 1`. -/
+/-- Summability of the real-analytic Eisenstein series summand for $`s > 1`. -/
 theorem summable_realAnalyticEisensteinSummand (N : ℕ) (z : ℍ) {s : ℝ} (hs : 1 < s) :
     Summable (realAnalyticEisensteinSummand N z s) :=
   (((boolProdQuotEquivCoprimeBottomRow N).summable_iff.mpr
@@ -282,7 +295,7 @@ private theorem two_mul_realAnalyticEisenstein_eq_tsum_coprime (N : ℕ) (z : �
     hprod.tsum_prod' fun b ↦ hsum.congr fun q ↦ (hval b q).symm]
   simp_rw [hval, tsum_bool, ← two_mul, realAnalyticEisenstein]
 
-/-- **Comparison across levels**: `E_N(z, s) ≤ E_1(z, s)` for all `N` and `s > 1`. -/
+/-- *Comparison across levels*: $`E_N(z, s) \le E_1(z, s)` for all {lean}`N` and $`s > 1`. -/
 theorem realAnalyticEisenstein_le_realAnalyticEisenstein_one (N : ℕ) (z : ℍ) {s : ℝ} (hs : 1 < s) :
     realAnalyticEisenstein N z s ≤ realAnalyticEisenstein 1 z s := by
   have h2 : 2 * realAnalyticEisenstein N z s ≤ 2 * realAnalyticEisenstein 1 z s := by
@@ -294,7 +307,8 @@ theorem realAnalyticEisenstein_le_realAnalyticEisenstein_one (N : ℕ) (z : ℍ)
       (fun _ _ ↦ by positivity) (fun _ ↦ le_rfl) (summable_coprimeBottomRow 1 z hs)
   linarith
 
-/-- **Comparison with Epstein zeta**: `E_1(z, s) ≤ Z(z, s)` for all `z ∈ ℍ` and `s > 1`. -/
+/-- *Comparison with Epstein zeta*: $`E_1(z, s) \le Z(z, s)` for all $`z \in \mathbb{H}` and
+$`s > 1`. -/
 theorem realAnalyticEisenstein_one_le_epsteinZeta (z : ℍ) {s : ℝ} (hs : 1 < s) :
     realAnalyticEisenstein 1 z s ≤ epsteinZeta z s := by
   have h2 : 2 * realAnalyticEisenstein 1 z s ≤ epsteinZeta z s := by
@@ -482,8 +496,10 @@ private theorem tendsto_const_rpow_mul_nhdsGT_one {c : ℝ} (hc : c ≠ 0) (a : 
     continuous_const.rpow (continuous_const.mul continuous_id) fun _ ↦ Or.inl hc
   simpa using (h.continuousAt (x := (1 : ℝ))).tendsto.mono_left nhdsWithin_le_nhds
 
-/-- **Residue of the level-`N` real-analytic Eisenstein series**: for `N ≠ 0` and every `z ∈ ℍ`,
-`lim_{s → 1⁺} (s - 1) E_N(z, s) = 3 / (π * [SL(2, ℤ) : Γ₀(N)])`. -/
+/-- *Residue of the level-{lean}`N` real-analytic Eisenstein series*: for $`N \ne 0` and every
+$`z \in \mathbb{H}`,
+$`\lim_{s \to 1^+} (s - 1) E_N(z, s) = 3 / (\pi \cdot [\operatorname{SL}(2, \mathbb{Z}) : \Gamma_0(N)])`.
+-/
 theorem tendsto_sub_one_mul_realAnalyticEisenstein (N : ℕ) [NeZero N] (z : ℍ) :
     Tendsto (fun s : ℝ ↦ (s - 1) * realAnalyticEisenstein N z s) (𝓝[>] 1)
       (𝓝 (3 / (π * ((CongruenceSubgroup.Gamma0 N).index : ℝ)))) := by

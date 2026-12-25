@@ -18,45 +18,53 @@ import TauCeti.Combinatorics.Enumerative.Partition.DivisorSum
 import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 import TauCeti.NumberTheory.ModularForms.QExpansion.Growth
 import TauCeti.RingTheory.PowerSeries.EvalAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cube root of `j`
+# The cube root of $`j`
 
-This file defines the analytic cube root `E₄ / η⁸` of the normalized modular invariant `j` and
-its order-three eta-multiplier character. The character is proved trivial on the principal
+This file defines the analytic cube root $`E_4 / \eta^8` of the normalized modular invariant $`j`
+and its order-three eta-multiplier character. The character is proved trivial on the principal
 congruence subgroup of level three; no equality with its kernel is asserted.
 
-Write `q = exp (2 π i τ)` and `q₃ = exp (2 π i τ / 3)`, so that `q = q₃³`. The function is
-`q₃⁻¹` times a power series in `q` with positive natural coefficients `1, 248, 4124, 34752, …`,
-so its Laurent expansion in `q₃` is supported in the degrees `-1 + 3n`.
+Write $`q = \exp(2 \pi i \tau)` and $`q_3 = \exp(2 \pi i \tau / 3)`, so that $`q = q_3^3`. The
+function is $`q_3^{-1}` times a power series in $`q` with positive natural coefficients
+$`1, 248, 4124, 34752, \ldots`, so its Laurent expansion in $`q_3` is supported in the degrees
+$`-1 + 3n`.
 
 ## Main definitions
 
-* `TauCeti.ModularForm.cubeRootJ`: the function `E₄ / η⁸`.
-* `TauCeti.ModularForm.cubeRootJCharacter`: its character, the inverse eighth power of the eta
-  multiplier.
-* `TauCeti.ModularForm.cubeRootJCoeff`: the natural coefficients of `q₃ · (E₄ / η⁸)` as a power
-  series in `q`.
-* `TauCeti.ModularForm.cubeRootJQ3Series`: the formal Laurent series in `q₃` with these
-  coefficients in the degrees `-1 + 3n`.
+* {forward}`TauCeti.ModularForm.cubeRootJ`: the function $`E_4 / \eta^8`.
+* {forward}`TauCeti.ModularForm.cubeRootJCharacter`: its character, the inverse eighth power of the
+  eta multiplier.
+* {forward}`TauCeti.ModularForm.cubeRootJCoeff`: the natural coefficients of
+  $`q_3 \cdot (E_4 / \eta^8)` as a power series in $`q`.
+* {forward}`TauCeti.ModularForm.cubeRootJQ3Series`: the formal Laurent series in $`q_3` with these
+  coefficients in the degrees $`-1 + 3n`.
 
 ## Main results
 
-* `TauCeti.ModularForm.cubeRootJ_pow_three`: `(E₄ / η⁸)³ = j`.
-* `TauCeti.ModularForm.cubeRootJ_smul`: the transformation law under `SL(2, ℤ)`.
-* `TauCeti.ModularForm.orderOf_cubeRootJCharacter`: the character has exact order three, and
-  `TauCeti.ModularForm.cubeRootJCharacter_eq_one_of_mem_Gamma_three`: it is trivial on `Γ(3)`.
-* `TauCeti.ModularForm.isWeakForm_cubeRootJ`: `E₄ / η⁸` is a weak form of weight zero on `Γ(3)`.
-* `TauCeti.ModularForm.hasSum_cubeRootJCoeff_qParam_three`: the Laurent expansion
-  `E₄ / η⁸ = ∑ cₙ q₃^(-1 + 3n)` at every point of the upper half-plane.
-* `TauCeti.ModularForm.laurentQExpansion_cubeRootJ_coeff`: the analytic Laurent expansion in
-  `q₃` is the complex cast of `cubeRootJQ3Series`.
-* `TauCeti.ModularForm.eq_cubeRootJ_of_isBoundedAtImInfty_sub`: `E₄ / η⁸` is the only
-  holomorphic function with its character whose difference from it is bounded at `i∞`.
+* {forward}`TauCeti.ModularForm.cubeRootJ_pow_three`: $`(E_4 / \eta^8)^3 = j`.
+* {forward}`TauCeti.ModularForm.cubeRootJ_smul`: the transformation law under
+  $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.ModularForm.orderOf_cubeRootJCharacter`: the character has exact order three,
+  and {forward}`TauCeti.ModularForm.cubeRootJCharacter_eq_one_of_mem_Gamma_three`: it is trivial on
+  $`\Gamma(3)`.
+* {forward}`TauCeti.ModularForm.isWeakForm_cubeRootJ`: $`E_4 / \eta^8` is a weak form of weight zero
+  on $`\Gamma(3)`.
+* {forward}`TauCeti.ModularForm.hasSum_cubeRootJCoeff_qParam_three`: the Laurent expansion
+  $`E_4 / \eta^8 = \sum_n c_n q_3^{-1 + 3n}` at every point of the upper half-plane.
+* {forward}`TauCeti.ModularForm.laurentQExpansion_cubeRootJ_coeff`: the analytic Laurent expansion
+  in $`q_3` is the complex cast of
+  {forward (full := TauCeti.ModularForm.cubeRootJQ3Series)}`cubeRootJQ3Series`.
+* {forward}`TauCeti.ModularForm.eq_cubeRootJ_of_isBoundedAtImInfty_sub`: $`E_4 / \eta^8` is the only
+  holomorphic function with its character whose difference from it is bounded at $`i\infty`.
 
 ## References
 
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math.
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math.
   Soc. 38 (2025), 627–702, equation (1.0.3) and the following discussion, pp. 628–629.
 -/
 
@@ -73,13 +81,14 @@ namespace TauCeti.ModularForm
 
 /-! ### The function and its character -/
 
-/-- The analytic cube root `E₄ / η⁸` of the normalized modular invariant `j`. -/
+/-- The analytic cube root $`E_4 / \eta^8` of the normalized modular invariant {name}`j`. -/
 def cubeRootJ (τ : ℍ) : ℂ := E₄ τ / η τ ^ 8
 
 theorem cubeRootJ_apply (τ : ℍ) : cubeRootJ τ = E₄ τ / η τ ^ 8 := by
   rw [cubeRootJ]
 
-/-- The cubic character of `cubeRootJ`, the inverse fourth power of the character `ε²` of `η²`. -/
+/-- The cubic character of {name}`cubeRootJ`, the inverse fourth power of the character
+$`\varepsilon^2` of $`\eta^2`. -/
 def cubeRootJCharacter : SL(2, ℤ) →* ℂˣ := etaMultiplierSqHom ^ (-4 : ℤ)
 
 /-- The cubic character is the inverse eighth power of the eta multiplier. -/
@@ -89,17 +98,17 @@ theorem coe_cubeRootJCharacter (γ : SL(2, ℤ)) :
   rw [cubeRootJCharacter, MonoidHom.zpow_apply, Units.val_zpow_eq_zpow_val,
     coe_etaMultiplierSqHom, zpow_neg, zpow_ofNat, ← pow_mul]
 
-/-- `E₄ / η⁸` is holomorphic on the upper half-plane. -/
+/-- $`E_4 / \eta^8` is holomorphic on the upper half-plane. -/
 theorem mdifferentiable_cubeRootJ : MDiff cubeRootJ :=
   (ModularForm.holo' E₄).div (mdifferentiable_eta_zpow 8)
     fun τ ↦ pow_ne_zero _ (_root_.ModularForm.eta_ne_zero τ.im_pos)
 
-/-- The cube of `E₄ / η⁸` is the normalized modular invariant. -/
+/-- The cube of $`E_4 / \eta^8` is the normalized modular invariant. -/
 @[simp]
 theorem cubeRootJ_pow_three (τ : ℍ) : cubeRootJ τ ^ 3 = j τ := by
   rw [cubeRootJ, j_apply, div_pow, _root_.ModularForm.discriminant, ← pow_mul]
 
-/-- The transformation law of `E₄ / η⁸` under `SL(2, ℤ)`. -/
+/-- The transformation law of $`E_4 / \eta^8` under $`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem cubeRootJ_smul (γ : SL(2, ℤ)) (τ : ℍ) :
     cubeRootJ (γ • τ) = (cubeRootJCharacter γ : ℂ) * cubeRootJ τ := by
   have hE : (⇑E₄ ∣[(4 : ℤ)] γ) = ⇑E₄ := by
@@ -137,27 +146,27 @@ theorem cubeRootJCharacter_eq_one_of_mem_Gamma_three {γ : SL(2, ℤ)}
     etaMultiplier_zpow_eq_one_of_mem_Gamma (by decide) (by norm_num) hγ
   rw [coe_cubeRootJCharacter, ← zpow_natCast, Nat.cast_ofNat, hε, inv_one, Units.val_one]
 
-/-- `E₄ / η⁸` is invariant under the weight-zero slash action of `Γ(3)`. -/
+/-- $`E_4 / \eta^8` is invariant under the weight-zero slash action of $`\Gamma(3)`. -/
 theorem cubeRootJ_slash_zero_eq_of_mem_Gamma_three {γ : SL(2, ℤ)}
     (hγ : γ ∈ CongruenceSubgroup.Gamma 3) : cubeRootJ ∣[(0 : ℤ)] γ = cubeRootJ := by
   rw [cubeRootJ_slash_zero, cubeRootJCharacter_eq_one_of_mem_Gamma_three hγ, Units.val_one,
     one_smul]
 
-/-- The character is trivial on `S`. -/
+/-- The character is trivial on {name}`S`. -/
 @[simp]
 theorem cubeRootJCharacter_S : cubeRootJCharacter S = 1 := by
   ext
   rw [coe_cubeRootJCharacter, show 8 = 2 * 4 from rfl, pow_mul, etaMultiplier_S_sq]
   norm_num
 
-/-- The character is trivial on the central element `-1`. -/
+/-- The character is trivial on the central element $`-1`. -/
 @[simp]
 theorem cubeRootJCharacter_neg_one : cubeRootJCharacter (-1) = 1 := by
   ext
   rw [coe_cubeRootJCharacter, etaMultiplier_neg_one]
   norm_num
 
-/-- The value of the character at `T` is `exp (-2 π i / 3)`. -/
+/-- The value of the character at {name}`T` is $`\exp(-2 \pi i / 3)`. -/
 theorem coe_cubeRootJCharacter_T :
     (cubeRootJCharacter T : ℂ) = cexp (-(2 * π * I / 3)) := by
   rw [coe_cubeRootJCharacter, etaMultiplier_T, ← Complex.exp_natCast_mul, ← Complex.exp_neg]
@@ -165,13 +174,13 @@ theorem coe_cubeRootJCharacter_T :
   push_cast
   ring
 
-/-- Translation by one multiplies `E₄ / η⁸` by the primitive cube root of unity
-`exp (-2 π i / 3)`. -/
+/-- Translation by one multiplies $`E_4 / \eta^8` by the primitive cube root of unity
+$`\exp(-2 \pi i / 3)`. -/
 theorem cubeRootJ_T_smul (τ : ℍ) :
     cubeRootJ (T • τ) = cexp (-(2 * π * I / 3)) * cubeRootJ τ := by
   rw [cubeRootJ_smul, coe_cubeRootJCharacter_T]
 
-/-- The value of the character at `T` is nontrivial. -/
+/-- The value of the character at {name}`T` is nontrivial. -/
 theorem cubeRootJCharacter_T_ne_one : cubeRootJCharacter T ≠ 1 := by
   intro h
   have hv := congrArg Units.val h
@@ -186,7 +195,8 @@ theorem orderOf_cubeRootJCharacter : orderOf cubeRootJCharacter = 3 := by
 
 /-! ### Weak-form structure and the cusps -/
 
-/-- At `i∞`, `E₄ / η⁸` grows no faster than `exp ((2 π / 3) Im τ)`. -/
+/-- At $`i\infty`, $`E_4 / \eta^8` grows no faster than
+$`\exp ((2 \pi / 3) \operatorname{Im} \tau)`. -/
 theorem isBigO_cubeRootJ_exp_atImInfty :
     cubeRootJ =O[atImInfty] fun τ ↦ Real.exp ((2 * π / 3) * τ.im) := by
   have hE : (fun τ : ℍ ↦ E₄ τ) =O[atImInfty] fun _ ↦ (1 : ℝ) :=
@@ -199,7 +209,8 @@ theorem isBigO_cubeRootJ_exp_atImInfty :
     congr 1
     ring
 
-/-- `E₄ / η⁸` is a weak form of weight zero on the principal congruence subgroup `Γ(3)`. -/
+/-- $`E_4 / \eta^8` is a weak form of weight zero on the principal congruence subgroup $`\Gamma(3)`.
+-/
 theorem isWeakForm_cubeRootJ : IsWeakForm (CongruenceSubgroup.Gamma 3) 0 cubeRootJ where
   mdifferentiable := mdifferentiable_cubeRootJ
   slash_eq _ hγ := cubeRootJ_slash_zero_eq_of_mem_Gamma_three hγ
@@ -207,16 +218,18 @@ theorem isWeakForm_cubeRootJ : IsWeakForm (CongruenceSubgroup.Gamma 3) 0 cubeRoo
     rw [cubeRootJ_slash_zero]
     exact isBigO_cubeRootJ_exp_atImInfty.const_smul_left _⟩
 
-/-- `E₄ / η⁸` is periodic under `τ ↦ τ + 3`, so it is a function of `q₃ = exp (2 π i τ / 3)`. -/
+/-- $`E_4 / \eta^8` is periodic under $`\tau \mapsto \tau + 3`, so it is a function of
+$`q_3 = \exp(2 \pi i \tau / 3)`. -/
 theorem periodic_cubeRootJ_comp_ofComplex : Function.Periodic (cubeRootJ ∘ ofComplex) 3 := by
   exact_mod_cast isWeakForm_cubeRootJ.periodic_level
 
-/-- The cusp function of `E₄ / η⁸` in `q₃ = exp (2 π i τ / 3)` is meromorphic at `0`. -/
+/-- The cusp function of $`E_4 / \eta^8` in $`q_3 = \exp(2 \pi i \tau / 3)` is meromorphic at $`0`.
+-/
 theorem meromorphicAt_cuspFunction_cubeRootJ : MeromorphicAt (cuspFunction 3 cubeRootJ) 0 := by
   exact_mod_cast isWeakForm_cubeRootJ.meromorphicAt_cuspFunction_level
 
-/-- At every cusp, the cusp function of `E₄ / η⁸` in `q₃ = exp (2 π i τ / 3)` is meromorphic
-at `0`. -/
+/-- At every cusp, the cusp function of $`E_4 / \eta^8` in $`q_3 = \exp(2 \pi i \tau / 3)` is
+meromorphic at $`0`. -/
 theorem meromorphicAt_cuspFunction_cubeRootJ_slash (γ : SL(2, ℤ)) :
     MeromorphicAt (cuspFunction 3 (cubeRootJ ∣[(0 : ℤ)] γ)) 0 := by
   simpa only [CongruenceSubgroup.strictLevel_Gamma, Nat.cast_ofNat] using
@@ -224,23 +237,23 @@ theorem meromorphicAt_cuspFunction_cubeRootJ_slash (γ : SL(2, ℤ)) :
 
 /-! ### The integral expansion -/
 
-/-- The natural-coefficient `q`-expansion `1 + 240 ∑ σ₃(n) qⁿ` of `E₄`. -/
+/-- The natural-coefficient $`q`-expansion $`1 + 240 \sum_n \sigma_3(n) q^n` of {name}`E₄`. -/
 def cubeRootJEisensteinSeries : ℕ⟦X⟧ :=
   1 + 240 * TauCeti.divisorSumSeries 3
 
-/-- The natural power series `(1 + 240 ∑ σ₃(n) qⁿ) (∑ p(n) qⁿ)⁸`, where `p(n)` is the number of
-partitions of `n`; `E₄ / η⁸` is `q₃⁻¹` times its value at `q`. -/
+/-- The natural power series $`(1 + 240 \sum_n \sigma_3(n) q^n) (\sum_n p(n) q^n)^8`, where $`p(n)`
+is the number of partitions of $`n`; $`E_4 / \eta^8` is $`q_3^{-1}` times its value at $`q`. -/
 def cubeRootJIntegralSeries : ℕ⟦X⟧ :=
   cubeRootJEisensteinSeries * Nat.Partition.partCountGenFun 1 ^ 8
 
-/-- The coefficient of `qⁿ` in `cubeRootJIntegralSeries`. In the cubic coordinate `q₃`, it is the
-coefficient of `E₄ / η⁸` in degree `-1 + 3n`. -/
+/-- The coefficient of $`q^n` in {name}`cubeRootJIntegralSeries`. In the cubic coordinate $`q_3`, it
+is the coefficient of $`E_4 / \eta^8` in degree $`-1 + 3n`. -/
 def cubeRootJCoeff (n : ℕ) : ℕ :=
   coeff n cubeRootJIntegralSeries
 
-/-- The formal `q₃`-Laurent series `q₃⁻¹ ∑ cₙ q₃³ⁿ` of `E₄ / η⁸`, whose coefficient in degree
-`-1 + 3n` is `cubeRootJCoeff n`; `laurentQExpansion_cubeRootJ_coeff` identifies it with the analytic
-Laurent expansion. -/
+/-- The formal $`q_3`-Laurent series $`q_3^{-1} \sum_n c_n q_3^{3n}` of $`E_4 / \eta^8`, whose
+coefficient in degree $`-1 + 3n` is {forward_lean}`cubeRootJCoeff n`;
+{forward}`laurentQExpansion_cubeRootJ_coeff` identifies it with the analytic Laurent expansion. -/
 def cubeRootJQ3Series : LaurentSeries ℕ :=
   HahnSeries.single (-1) 1 * LaurentSeries.expand ℕ 3 (cubeRootJIntegralSeries : LaurentSeries ℕ)
 
@@ -258,7 +271,7 @@ theorem cubeRootJIntegralSeries_def :
 theorem cubeRootJCoeff_def (n : ℕ) : cubeRootJCoeff n = coeff n cubeRootJIntegralSeries := by
   rw [cubeRootJCoeff]
 
-/-- The coefficient in degree `-1 + 3n` is `cubeRootJCoeff n`. -/
+/-- The coefficient in degree $`-1 + 3n` is {lean}`cubeRootJCoeff n`. -/
 theorem cubeRootJQ3Series_coeff (n : ℕ) :
     cubeRootJQ3Series.coeff (-1 + 3 * (n : ℤ)) = cubeRootJCoeff n := by
   rw [cubeRootJQ3Series, HahnSeries.coeff_single_mul, one_mul]
@@ -266,14 +279,14 @@ theorem cubeRootJQ3Series_coeff (n : ℕ) :
     (cubeRootJIntegralSeries : LaurentSeries ℕ) (n : ℤ) using 1 <;>
     simp [cubeRootJCoeff]
 
-/-- All degrees outside the congruence class `-1 mod 3` have zero coefficient. -/
+/-- All degrees outside the congruence class $`-1 \bmod 3` have zero coefficient. -/
 theorem cubeRootJQ3Series_coeff_eq_zero_of_not_dvd {k : ℤ} (hk : ¬ (3 : ℤ) ∣ k + 1) :
     cubeRootJQ3Series.coeff k = 0 := by
   rw [cubeRootJQ3Series, HahnSeries.coeff_single_mul, one_mul]
   apply LaurentSeries.coeff_expand_of_not_dvd
   rwa [sub_neg_eq_add]
 
-/-- The `q₃`-Laurent series has no terms below its leading degree `-1`. -/
+/-- The $`q_3`-Laurent series has no terms below its leading degree $`-1`. -/
 theorem cubeRootJQ3Series_coeff_eq_zero_of_lt {k : ℤ} (hk : k < -1) :
     cubeRootJQ3Series.coeff k = 0 := by
   rw [cubeRootJQ3Series, HahnSeries.coeff_single_mul, one_mul]
@@ -284,7 +297,7 @@ theorem cubeRootJQ3Series_coeff_eq_zero_of_lt {k : ℤ} (hk : k < -1) :
   have hk' : k - -1 < 0 := by omega
   exact hk'.trans_le (by positivity)
 
-/-- Every coefficient of the integral series for `E₄ / η⁸` is a positive natural number. -/
+/-- Every coefficient of the integral series for $`E_4 / \eta^8` is a positive natural number. -/
 theorem cubeRootJCoeff_pos (n : ℕ) : 0 < cubeRootJCoeff n := by
   have he : 0 < coeff n cubeRootJEisensteinSeries := by
     rw [coeff_cubeRootJEisensteinSeries]
@@ -300,7 +313,8 @@ theorem cubeRootJCoeff_pos (n : ℕ) : 0 < cubeRootJCoeff n := by
       coeff p.2 (Nat.Partition.partCountGenFun (1 : ℕ) ^ 8))
     (fun _ _ ↦ Nat.zero_le _) (mem_antidiagonal.mpr (add_zero n) : (n, 0) ∈ antidiagonal n)
 
-/-- After casting to `ℂ`, the natural Eisenstein factor is the `q`-expansion of `E₄`. -/
+/-- After casting to $`\mathbb{C}`, the natural Eisenstein factor is the $`q`-expansion of
+{name}`E₄`. -/
 theorem map_cubeRootJEisensteinSeries :
     cubeRootJEisensteinSeries.map (Nat.castRingHom ℂ) = qExpansion 1 E₄ := by
   rw [qExpansion_E₄_eq]
@@ -310,8 +324,8 @@ theorem map_cubeRootJEisensteinSeries :
   · simp [hn]
   · simp [hn, TauCeti.coeff_divisorSumSeries, map_ofNat]
 
-/-- The complex cast of the integral series is the `q`-expansion of `E₄` times the eighth power
-of the partition series. -/
+/-- The complex cast of the integral series is the $`q`-expansion of {name}`E₄` times the eighth
+power of the partition series. -/
 theorem map_cubeRootJIntegralSeries :
     cubeRootJIntegralSeries.map (Nat.castRingHom ℂ) =
       qExpansion 1 E₄ * Nat.Partition.partCountGenFun (1 : ℂ) ^ 8 := by
@@ -341,8 +355,8 @@ private theorem evalAt_pow_of_summable_norm' {f : ℂ⟦X⟧} {b : ℂ}
       rw [pow_succ, evalAt_mul_of_summable_norm (summable_norm_coeff_pow_smul_pow' hf k) hf,
         evalAt_pow_of_summable_norm' hf k, pow_succ]
 
-/-- At `q = exp (2 π i τ)`, the natural coefficients of the integral series sum to
-`E₄(τ) P(q)⁸`, where `P` is the partition generating function. -/
+/-- At $`q = \exp(2 \pi i \tau)`, the natural coefficients of the integral series sum to
+$`E_4(\tau) P(q)^8`, where $`P` is the partition generating function. -/
 theorem hasSum_cubeRootJCoeff (τ : ℍ) :
     HasSum (fun n : ℕ ↦ (cubeRootJCoeff n : ℂ) * qParam 1 τ ^ n)
       (E₄ τ * TauCeti.partitionGenFun (qParam 1 τ) ^ 8) := by
@@ -375,8 +389,8 @@ theorem hasSum_cubeRootJCoeff (τ : ℍ) :
   rw [← map_cubeRootJIntegralSeries, coeff_map, smul_eq_mul, cubeRootJCoeff,
     eq_natCast]
 
-/-- `E₄ / η⁸` is `q₃⁻¹ = exp (-2 π i τ / 3)` times `E₄(τ) P(q)⁸`, where `q = exp (2 π i τ)` and
-`P` is the partition generating function. -/
+/-- $`E_4 / \eta^8` is $`q_3^{-1} = \exp(-2 \pi i \tau / 3)` times $`E_4(\tau) P(q)^8`, where
+$`q = \exp(2 \pi i \tau)` and $`P` is the partition generating function. -/
 theorem cubeRootJ_eq_mul_partitionGenFun (τ : ℍ) :
     cubeRootJ τ = (qParam 3 τ)⁻¹ * (E₄ τ * TauCeti.partitionGenFun (qParam 1 τ) ^ 8) := by
   have hq : ‖qParam 1 (τ : ℂ)‖ < 1 := by simpa using norm_qParam_lt_one 1 τ
@@ -393,15 +407,15 @@ theorem cubeRootJ_eq_mul_partitionGenFun (τ : ℍ) :
   rw [cubeRootJ_apply, heta, eq_inv_of_mul_eq_one_left hPφ, inv_pow, div_eq_mul_inv, mul_inv]
   ring
 
-/-- The natural coefficients sum to `q₃ · (E₄ / η⁸)` at `q = exp (2 π i τ)`. -/
+/-- The natural coefficients sum to $`q_3 \cdot (E_4 / \eta^8)` at $`q = \exp(2 \pi i \tau)`. -/
 theorem hasSum_cubeRootJCoeff_qParam_one (τ : ℍ) :
     HasSum (fun n : ℕ ↦ (cubeRootJCoeff n : ℂ) * qParam 1 τ ^ n)
       (qParam 3 τ * cubeRootJ τ) := by
   rw [cubeRootJ_eq_mul_partitionGenFun, ← mul_assoc, mul_inv_cancel₀ (qParam_ne_zero _), one_mul]
   exact hasSum_cubeRootJCoeff τ
 
-/-- The Laurent expansion of `E₄ / η⁸` in `q₃ = exp (2 π i τ / 3)`: its coefficient in degree
-`-1 + 3n` is `cubeRootJCoeff n`, and all other coefficients vanish. -/
+/-- The Laurent expansion of $`E_4 / \eta^8` in $`q_3 = \exp(2 \pi i \tau / 3)`: its coefficient in
+degree $`-1 + 3n` is {forward_lean}`cubeRootJCoeff n`, and all other coefficients vanish. -/
 theorem hasSum_cubeRootJCoeff_qParam_three (τ : ℍ) :
     HasSum (fun n : ℕ ↦ (cubeRootJCoeff n : ℂ) * qParam 3 τ ^ (-1 + 3 * (n : ℤ)))
       (cubeRootJ τ) := by
@@ -414,8 +428,8 @@ theorem hasSum_cubeRootJCoeff_qParam_three (τ : ℍ) :
 
 /-! ### The Laurent expansion at the cusp -/
 
-/-- `q₃ · (E₄ / η⁸)` tends to `1` at `i∞`: the principal part of `E₄ / η⁸` at the cusp is
-`q₃⁻¹`. -/
+/-- $`q_3 \cdot (E_4 / \eta^8)` tends to $`1` at $`i\infty`: the principal part of $`E_4 / \eta^8`
+at the cusp is $`q_3^{-1}`. -/
 theorem tendsto_qParam_three_mul_cubeRootJ_atImInfty :
     Tendsto (fun τ : ℍ ↦ qParam 3 τ * cubeRootJ τ) atImInfty (𝓝 1) := by
   have hP : Tendsto (fun τ : ℍ ↦ TauCeti.partitionGenFun (qParam 1 τ)) atImInfty (𝓝 1) := by
@@ -441,8 +455,8 @@ private theorem analyticAt_cuspFunction_qParam_three_mul_cubeRootJ :
       mdifferentiable_cubeRootJ)
     (tendsto_qParam_three_mul_cubeRootJ_atImInfty.isBigO_one ℝ)
 
-/-- The `q₃`-expansion of `q₃ · (E₄ / η⁸)` has coefficient `cubeRootJQ3Series.coeff (n - 1)` in
-degree `n`. -/
+/-- The $`q_3`-expansion of $`q_3 \cdot (E_4 / \eta^8)` has coefficient
+{lean}`cubeRootJQ3Series.coeff (n - 1)` in degree {lean}`n`. -/
 private theorem coeff_qExpansion_qParam_three_mul_cubeRootJ (n : ℕ) :
     coeff n (qExpansion 3 fun τ : ℍ ↦ qParam 3 τ * cubeRootJ τ) =
       (cubeRootJQ3Series.coeff ((n : ℤ) - 1) : ℂ) := by
@@ -458,8 +472,8 @@ private theorem coeff_qExpansion_qParam_three_mul_cubeRootJ (n : ℕ) :
       smul_eq_mul, ← TauCeti.Periodic.qParam_nat_mul_pow (m := 3) (h := 1) (by norm_num),
       Nat.cast_ofNat, mul_one, pow_mul]
 
-/-- The Laurent expansion of `E₄ / η⁸` in `q₃ = exp (2 π i τ / 3)` is the complex cast of the
-formal Laurent series `cubeRootJQ3Series`. -/
+/-- The Laurent expansion of $`E_4 / \eta^8` in $`q_3 = \exp(2 \pi i \tau / 3)` is the complex cast
+of the formal Laurent series {name}`cubeRootJQ3Series`. -/
 theorem laurentQExpansion_cubeRootJ_coeff (k : ℤ) :
     (UpperHalfPlane.laurentQExpansion 3 cubeRootJ).coeff k = (cubeRootJQ3Series.coeff k : ℂ) := by
   have han : AnalyticAt ℂ (cuspFunction 3 fun τ : ℍ ↦ qParam 3 τ ^ 1 * cubeRootJ τ) 0 := by
@@ -474,7 +488,7 @@ theorem laurentQExpansion_cubeRootJ_coeff (k : ℤ) :
     simp_rw [pow_one]
     rw [coeff_qExpansion_qParam_three_mul_cubeRootJ, show (n : ℤ) - 1 = k by omega]
 
-/-- `E₄ / η⁸ · Δ = E₄ η¹⁶` is a weak form of weight `12` on `Γ(3)`. -/
+/-- $`E_4 / \eta^8 \cdot \Delta = E_4 \eta^{16}` is a weak form of weight $`12` on $`\Gamma(3)`. -/
 theorem isWeakForm_cubeRootJ_mul_discriminant :
     IsWeakForm (CongruenceSubgroup.Gamma 3) 12 (cubeRootJ * _root_.ModularForm.discriminant) := by
   simpa using isWeakForm_cubeRootJ.mul (isWeakForm_discriminant.mono le_top)
@@ -504,26 +518,27 @@ theorem isWeakForm_cubeRootJ_mul_discriminant :
     Nat.Partition.card_three, ArithmeticFunction.sigma_apply, Nat.prime_two.divisors,
     Nat.prime_three.divisors]
 
-/-- The leading coefficient in the cubic coordinate `q₃` is one. -/
+/-- The leading coefficient in the cubic coordinate $`q_3` is one. -/
 @[simp] theorem cubeRootJQ3Series_coeff_neg_one : cubeRootJQ3Series.coeff (-1) = 1 := by
   simpa using cubeRootJQ3Series_coeff 0
 
-/-- The coefficient of `q₃²` is 248. -/
+/-- The coefficient of $`q_3^2` is 248. -/
 @[simp] theorem cubeRootJQ3Series_coeff_two : cubeRootJQ3Series.coeff 2 = 248 := by
   simpa using cubeRootJQ3Series_coeff 1
 
-/-- The coefficient of `q₃⁵` is 4124. -/
+/-- The coefficient of $`q_3^5` is 4124. -/
 @[simp] theorem cubeRootJQ3Series_coeff_five : cubeRootJQ3Series.coeff 5 = 4124 := by
   simpa using cubeRootJQ3Series_coeff 2
 
-/-- The coefficient of `q₃⁸` is 34752. -/
+/-- The coefficient of $`q_3^8` is 34752. -/
 @[simp] theorem cubeRootJQ3Series_coeff_eight : cubeRootJQ3Series.coeff 8 = 34752 := by
   simpa using cubeRootJQ3Series_coeff 3
 
 /-! ### Uniqueness -/
 
-/-- A holomorphic function with the same `SL(2, ℤ)` character as `E₄ / η⁸`, whose difference from
-`E₄ / η⁸` is bounded at `i∞`, is equal to `E₄ / η⁸`. -/
+/-- A holomorphic function with the same $`\operatorname{SL}(2, \mathbb{Z})` character as
+$`E_4 / \eta^8`, whose difference from $`E_4 / \eta^8` is bounded at $`i\infty`, is equal to
+$`E_4 / \eta^8`. -/
 theorem eq_cubeRootJ_of_isBoundedAtImInfty_sub {G : ℍ → ℂ} (hGhol : MDiff G)
     (hG : ∀ (γ : SL(2, ℤ)) (τ : ℍ), G (γ • τ) = (cubeRootJCharacter γ : ℂ) * G τ)
     (hbdd : IsBoundedAtImInfty (G - cubeRootJ)) :

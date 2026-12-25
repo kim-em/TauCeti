@@ -9,51 +9,57 @@ public import TauCeti.NumberTheory.ModularForms.DiamondOperators
 public import TauCeti.NumberTheory.ModularForms.HalfIntegral.DiamondOperators
 public import TauCeti.NumberTheory.ModularForms.HalfIntegral.QExpansion
 import TauCeti.NumberTheory.DirichletCharacter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of half-integral-weight forms with integral-weight forms
 
-Let `θ(z) = jacobiTheta (2 * z)` and `j(γ, z) = θ(γ z) / θ(z)`. If `f` has weight `k + 1/2` on
-`Γ` and `g` is a modular form of integral weight `l ≥ 0` on `Γ`, then for
-`γ = (a b; c d) ∈ Γ ∩ Γ₀(4)` the theta multiplier square law `j(γ, z)² = χ₄(d) (c z + d)` gives
+Let $`\theta(z) = \operatorname{jacobiTheta}(2 \cdot z)` and
+$`j(\gamma, z) = \theta(\gamma z) / \theta(z)`. If $`f` has weight $`k + 1/2` on $`\Gamma` and $`g`
+is a modular form of integral weight $`l \ge 0` on $`\Gamma`, then for
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma \cap \Gamma_0(4)` the theta
+multiplier square law $`j(\gamma, z)^2 = \chi_4(d) (c z + d)` gives
 
-  `f(γ z) g(γ z) = j(γ, z)^{2k+1} (c z + d)^l f(z) g(z) = χ₄(d)^l j(γ, z)^{2(k+l)+1} f(z) g(z)`,
+  $`f(\gamma z) g(\gamma z) = j(\gamma, z)^{2k+1} (c z + d)^l f(z) g(z) = \chi_4(d)^l j(\gamma, z)^{2(k+l)+1} f(z) g(z)`,
 
-since `χ₄(d)² = 1` for the odd entry `d`. So `f g` transforms in weight `k + l + 1/2` with the
-character `χ₄(d)^l` relative to `j`. When `Γ ≤ Γ₀(4)` and this character is trivial on `Γ` (for
-instance when `l` is even, or when `Γ ≤ Γ₁(4)`) the product is a form of weight `k + l + 1/2` on
-`Γ`; its cusp quotients are those of `f` times the slashes of `g`, which are bounded at every cusp
-when `Γ` has finite index in `SL(2, ℤ)`. The classical basis `θ^{2k+1-4j} F^j` of the forms of
-weight `k + 1/2` on `Γ₀(4)`, with `F` the weight-two Eisenstein series of level `4`, consists of
-such products.
+since $`\chi_4(d)^2 = 1` for the odd entry $`d`. So $`f g` transforms in weight $`k + l + 1/2` with
+the character $`\chi_4(d)^l` relative to $`j`. When $`\Gamma \le \Gamma_0(4)` and this character is
+trivial on $`\Gamma` (for instance when $`l` is even, or when $`\Gamma \le \Gamma_1(4)`) the product
+is a form of weight $`k + l + 1/2` on $`\Gamma`; its cusp quotients are those of $`f` times the
+slashes of $`g`, which are bounded at every cusp when $`\Gamma` has finite index in
+$`\operatorname{SL}(2, \mathbb{Z})`. The classical basis $`\theta^{2k+1-4j} F^j` of the forms of
+weight $`k + 1/2` on $`\Gamma_0(4)`, with $`F` the weight-two Eisenstein series of level $`4`,
+consists of such products.
 
-With nebentypus, for `4 ∣ N`, `f ∈ M_{k+1/2}(N, χ)` and `g ∈ M_l(Γ₁(N), ξ)`, the product lies in
-`M_{k+l+1/2}(N, χ ξ χ₄^l)`, where `χ₄` is lifted to level `N`.
+With nebentypus, for $`4 \mid N`, $`f \in M_{k+1/2}(N, \chi)` and $`g \in M_l(\Gamma_1(N), \xi)`,
+the product lies in $`M_{k+l+1/2}(N, \chi \xi \chi_4^l)`, where $`\chi_4` is lifted to level $`N`.
 
 ## Main definitions
 
-* `TauCeti.HalfIntegralForm.mulModularForm`: the product of a form of weight `k + 1/2` and a
-  modular form of weight `l` on a finite-index `Γ ≤ Γ₀(4)` on which `χ₄(d)^l` is trivial, a form
-  of weight `k + l + 1/2` on `Γ`.
+* {forward}`TauCeti.HalfIntegralForm.mulModularForm`: the product of a form of weight $`k + 1/2` and
+  a modular form of weight $`l` on a finite-index $`\Gamma \le \Gamma_0(4)` on which $`\chi_4(d)^l`
+  is trivial, a form of weight $`k + l + 1/2` on $`\Gamma`.
 
 ## Main results
 
-* `TauCeti.HalfIntegralForm.mul_modularForm_apply_smul`: the twisted law
-  `(f g)(γ z) = χ₄(d)^l j(γ, z)^{2(k+l)+1} (f g)(z)` on `Γ ∩ Γ₀(4)`.
-* `TauCeti.HalfIntegralForm.BoundedAtCusps.mul_modularForm`: on a finite-index `Γ`, the cusp
-  condition passes from `f` to `f g` in weight `k + l + 1/2`.
-* `TauCeti.HalfIntegralForm.χ₄_pow_eq_one_of_le_Gamma1`,
-  `TauCeti.HalfIntegralForm.χ₄_pow_eq_one_of_even`: the character `χ₄(d)^l` is trivial on
-  `Γ ≤ Γ₁(4)`, and on `Γ ≤ Γ₀(4)` for even `l`.
-* `TauCeti.HalfIntegralForm.qExpansion_mulModularForm`: on `Γ ∋ T`, the `q`-expansion of `f g` is
-  the product of the `q`-expansions.
-* `TauCeti.HalfIntegralForm.mulModularForm_mem_charSpace`: the product of forms with nebentypus
-  `χ` and `ξ` has nebentypus `χ ξ χ₄^l`.
+* {forward}`TauCeti.HalfIntegralForm.mul_modularForm_apply_smul`: the twisted law
+  $`(f g)(\gamma z) = \chi_4(d)^l j(\gamma, z)^{2(k+l)+1} (f g)(z)` on $`\Gamma \cap \Gamma_0(4)`.
+* {forward}`TauCeti.HalfIntegralForm.BoundedAtCusps.mul_modularForm`: on a finite-index $`\Gamma`,
+  the cusp condition passes from $`f` to $`f g` in weight $`k + l + 1/2`.
+* {forward}`TauCeti.HalfIntegralForm.χ₄_pow_eq_one_of_le_Gamma1`,
+  {forward}`TauCeti.HalfIntegralForm.χ₄_pow_eq_one_of_even`: the character $`\chi_4(d)^l` is trivial
+  on $`\Gamma \le \Gamma_1(4)`, and on $`\Gamma \le \Gamma_0(4)` for even $`l`.
+* {forward}`TauCeti.HalfIntegralForm.qExpansion_mulModularForm`: on $`\Gamma \ni T`, the
+  $`q`-expansion of $`f g` is the product of the $`q`-expansions.
+* {forward}`TauCeti.HalfIntegralForm.mulModularForm_mem_charSpace`: the product of forms with
+  nebentypus $`\chi` and $`\xi` has nebentypus $`\chi \xi \chi_4^l`.
 
 ## References
 
-* G. Shimura, *On modular forms of half integral weight*, Ann. of Math. **97** (1973), §1.
-* N. Koblitz, *Introduction to Elliptic Curves and Modular Forms*, 2nd ed., Springer GTM 97,
+* G. Shimura, _On modular forms of half integral weight_, Ann. of Math. *97* (1973), §1.
+* N. Koblitz, _Introduction to Elliptic Curves and Modular Forms_, 2nd ed., Springer GTM 97,
   1993, Chapter IV, §1.
 -/
 
@@ -70,13 +76,14 @@ variable {k l : ℕ} {Γ : Subgroup SL(2, ℤ)}
 
 /-! ### The twisted transformation law -/
 
-/-- On `Γ ≤ Γ₁(4)` the character `χ₄(d)^l` is trivial, since `d ≡ 1 (mod 4)`. -/
+/-- On $`\Gamma \le \Gamma_1(4)` the character $`\chi_4(d)^l` is trivial, since
+$`d \equiv 1 (\operatorname{mod}(4))`. -/
 theorem χ₄_pow_eq_one_of_le_Gamma1 (hΓ : Γ ≤ Gamma1 4) {γ : SL(2, ℤ)} (hγ : γ ∈ Γ) :
     ZMod.χ₄ (γ 1 1 : ZMod 4) ^ l = 1 := by
   rw [((Gamma1_mem 4 γ).mp (hΓ hγ)).2.1, map_one, one_pow]
 
-/-- On `Γ ≤ Γ₀(4)` the character `χ₄(d)^l` is trivial for even `l`, since `χ₄(d)² = 1` for the
-odd entry `d`. -/
+/-- On $`\Gamma \le \Gamma_0(4)` the character $`\chi_4(d)^l` is trivial for even {lean}`l`, since
+$`\chi_4(d)^2 = 1` for the odd entry $`d`. -/
 theorem χ₄_pow_eq_one_of_even (hΓ : Γ ≤ Gamma0 4) (hl : Even l) {γ : SL(2, ℤ)} (hγ : γ ∈ Γ) :
     ZMod.χ₄ (γ 1 1 : ZMod 4) ^ l = 1 := by
   obtain ⟨m, rfl⟩ := hl
@@ -84,9 +91,10 @@ theorem χ₄_pow_eq_one_of_even (hΓ : Γ ≤ Gamma0 4) (hl : Even l) {γ : SL(
     (odd_apply_one_one_of_mem_Gamma0 (by decide) (hΓ hγ)), sq_kroneckerSym_eq_one (by simp),
     one_pow]
 
-/-- The product of a function with the law `f(γ z) = a j(γ, z)^{2k+1} f(z)` and a function with
-the law `g(γ z) = b (c z + d)^l g(z)` has the law
-`(f g)(γ z) = a b χ₄(d)^l j(γ, z)^{2(k+l)+1} (f g)(z)` for `γ ∈ Γ₀(4)`. -/
+/-- The product of a function with the law $`f(\gamma z) = a j(\gamma, z)^{2k+1} f(z)` and a
+function with the law $`g(\gamma z) = b (c z + d)^l g(z)` has the law
+$`(f g)(\gamma z) = a b \chi_4(d)^l j(\gamma, z)^{2(k+l)+1} (f g)(z)` for $`\gamma \in \Gamma_0(4)`.
+-/
 private theorem mul_apply_smul_of_mem_Gamma0 {f g : ℍ → ℂ} {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 4)
     {a b : ℂ} (hf : ∀ z, f (γ • z) = a * thetaAutomorphy γ z ^ (2 * k + 1) * f z)
     (hg : ∀ z, g (γ • z) = b * denom γ z ^ l * g z) (z : ℍ) :
@@ -103,10 +111,11 @@ private theorem mul_apply_smul_of_mem_Gamma0 {f g : ℍ → ℂ} {γ : SL(2, ℤ
   linear_combination (-(a * b * thetaAutomorphy γ z ^ (2 * k + 1) * denom γ z ^ l * f z * g z)) *
     hχ
 
-/-- **The twisted law of a product.** For a form `f` of weight `k + 1/2` and a modular form `g`
-of weight `l` on `Γ`, and `γ = (a b; c d) ∈ Γ ∩ Γ₀(4)`, the product transforms in weight
-`k + l + 1/2` with the character `χ₄(d)^l`:
-`(f g)(γ z) = χ₄(d)^l j(γ, z)^{2(k+l)+1} (f g)(z)`. -/
+/-- *The twisted law of a product.* For a form {lean}`f` of weight $`k + 1/2` and a modular form
+{lean}`g` of weight {lean}`l` on {lean}`Γ`, and
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma \cap \Gamma_0(4)`, the product
+transforms in weight $`k + l + 1/2` with the character $`\chi_4(d)^l`:
+$`(f g)(\gamma z) = \chi_4(d)^l j(\gamma, z)^{2(k+l)+1} (f g)(z)`. -/
 theorem mul_modularForm_apply_smul (f : HalfIntegralForm k Γ)
     (g : ModularForm (Γ.map (mapGL ℝ)) l) {γ : SL(2, ℤ)} (hγ : γ ∈ Γ) (hγ₀ : γ ∈ Gamma0 4)
     (z : ℍ) :
@@ -117,8 +126,9 @@ theorem mul_modularForm_apply_smul (f : HalfIntegralForm k Γ)
 
 /-! ### The cusp condition -/
 
-/-- The cusp quotient of `f g` in weight `k + l + 1/2` at `A = (a b; c d)` is the cusp quotient of
-`f` in weight `k + 1/2` times the norm of the weight-`l` slash of `g` by `A`. -/
+/-- The cusp quotient of $`f g` in weight $`k + l + 1/2` at
+$`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}` is the cusp quotient of {lean}`f` in weight
+$`k + 1/2` times the norm of the weight-{lean}`l` slash of {lean}`g` by {lean}`A`. -/
 theorem norm_mul_apply_smul_div (f g : ℍ → ℂ) (A : SL(2, ℤ)) (z : ℍ) :
     ‖(f * g) (A • z)‖ / ‖denom A z‖ ^ ((2 * ((k + l : ℕ) : ℝ) + 1) / 2) =
       ‖f (A • z)‖ / ‖denom A z‖ ^ ((2 * k + 1 : ℝ) / 2) * ‖(g ∣[(l : ℤ)] A) z‖ := by
@@ -132,9 +142,9 @@ theorem norm_mul_apply_smul_div (f g : ℍ → ℂ) (A : SL(2, ℤ)) (z : ℍ) :
   rw [SL_slash_apply, Pi.mul_apply, norm_mul, norm_mul, norm_zpow, zpow_neg, zpow_natCast, he]
   field_simp
 
-/-- **The cusp condition for products.** If `f` satisfies the cusp condition in weight `k + 1/2`
-and `g` is a modular form of weight `l` on a finite-index `Γ`, then `f g` satisfies the cusp
-condition in weight `k + l + 1/2`. -/
+/-- *The cusp condition for products.* If {lean}`f` satisfies the cusp condition in weight
+$`k + 1/2` and {lean}`g` is a modular form of weight {lean}`l` on a finite-index {lean}`Γ`, then
+$`f g` satisfies the cusp condition in weight $`k + l + 1/2`. -/
 theorem BoundedAtCusps.mul_modularForm [Γ.FiniteIndex] {f : ℍ → ℂ} (hf : BoundedAtCusps k f)
     (g : ModularForm (Γ.map (mapGL ℝ)) l) : BoundedAtCusps (k + l) (f * ⇑g) :=
     boundedAtCusps_iff.mpr fun A ↦ by
@@ -144,10 +154,11 @@ theorem BoundedAtCusps.mul_modularForm [Γ.FiniteIndex] {f : ℍ → ℂ} (hf : 
 
 /-! ### The product as a form of half-integral weight -/
 
-/-- **The product of a form of half-integral weight and an integral-weight modular form.** For
-`f` of weight `k + 1/2` and `g` a modular form of weight `l` on a finite-index `Γ ≤ Γ₀(4)` on
-which the character `χ₄(d)^l` is trivial, the product `f g` is a form of weight `k + l + 1/2`
-on `Γ` (`TauCeti.HalfIntegralForm.mul_modularForm_apply_smul`). -/
+/-- *The product of a form of half-integral weight and an integral-weight modular form.* For
+{lean}`f` of weight $`k + 1/2` and {lean}`g` a modular form of weight {lean}`l` on a finite-index
+$`\Gamma \le \Gamma_0(4)` on which the character $`\chi_4(d)^l` is trivial, the product $`f g` is a
+form of weight $`k + l + 1/2` on {lean}`Γ`
+({name}`TauCeti.HalfIntegralForm.mul_modularForm_apply_smul`). -/
 noncomputable def mulModularForm [Γ.FiniteIndex] (hΓ : Γ ≤ Gamma0 4)
     (hχ : ∀ γ ∈ Γ, ZMod.χ₄ (γ 1 1 : ZMod 4) ^ l = 1) (f : HalfIntegralForm k Γ)
     (g : ModularForm (Γ.map (mapGL ℝ)) l) : HalfIntegralForm (k + l) Γ where
@@ -168,31 +179,32 @@ theorem coe_mulModularForm (f : HalfIntegralForm k Γ) (g : ModularForm (Γ.map 
     ⇑(mulModularForm hΓ hχ f g) = ⇑f * ⇑g :=
   (rfl)
 
-/-- The values of `TauCeti.HalfIntegralForm.mulModularForm`. -/
+/-- The values of {name}`TauCeti.HalfIntegralForm.mulModularForm`. -/
 theorem mulModularForm_apply (f : HalfIntegralForm k Γ) (g : ModularForm (Γ.map (mapGL ℝ)) l)
     (z : ℍ) : mulModularForm hΓ hχ f g z = f z * g z :=
   (rfl)
 
-/-- `TauCeti.HalfIntegralForm.mulModularForm` is additive in the half-integral-weight factor. -/
+/-- {name}`TauCeti.HalfIntegralForm.mulModularForm` is additive in the half-integral-weight factor.
+-/
 theorem add_mulModularForm (f₁ f₂ : HalfIntegralForm k Γ)
     (g : ModularForm (Γ.map (mapGL ℝ)) l) :
     mulModularForm hΓ hχ (f₁ + f₂) g = mulModularForm hΓ hχ f₁ g + mulModularForm hΓ hχ f₂ g :=
   ext fun z ↦ add_mul (f₁ z) (f₂ z) (g z)
 
-/-- `TauCeti.HalfIntegralForm.mulModularForm` is additive in the integral-weight factor. -/
+/-- {name}`TauCeti.HalfIntegralForm.mulModularForm` is additive in the integral-weight factor. -/
 theorem mulModularForm_add (f : HalfIntegralForm k Γ)
     (g₁ g₂ : ModularForm (Γ.map (mapGL ℝ)) l) :
     mulModularForm hΓ hχ f (g₁ + g₂) = mulModularForm hΓ hχ f g₁ + mulModularForm hΓ hχ f g₂ :=
   ext fun z ↦ mul_add (f z) (g₁ z) (g₂ z)
 
-/-- `TauCeti.HalfIntegralForm.mulModularForm` commutes with scalars in the
+/-- {name}`TauCeti.HalfIntegralForm.mulModularForm` commutes with scalars in the
 half-integral-weight factor. -/
 theorem smul_mulModularForm (c : ℂ) (f : HalfIntegralForm k Γ)
     (g : ModularForm (Γ.map (mapGL ℝ)) l) :
     mulModularForm hΓ hχ (c • f) g = c • mulModularForm hΓ hχ f g :=
   ext fun z ↦ mul_assoc c (f z) (g z)
 
-/-- `TauCeti.HalfIntegralForm.mulModularForm` commutes with scalars in the integral-weight
+/-- {name}`TauCeti.HalfIntegralForm.mulModularForm` commutes with scalars in the integral-weight
 factor. -/
 theorem mulModularForm_smul (c : ℂ) (f : HalfIntegralForm k Γ)
     (g : ModularForm (Γ.map (mapGL ℝ)) l) :
@@ -211,8 +223,8 @@ theorem mulModularForm_zero (f : HalfIntegralForm k Γ) :
     mulModularForm hΓ hχ f (0 : ModularForm (Γ.map (mapGL ℝ)) l) = 0 :=
   ext fun z ↦ mul_zero (f z)
 
-/-- **The `q`-expansion of a product** of a form of half-integral weight and an integral-weight
-modular form on a group `Γ ∋ T` is the product of their `q`-expansions. -/
+/-- *The $`q`-expansion of a product* of a form of half-integral weight and an integral-weight
+modular form on a group $`\Gamma \ni T` is the product of their $`q`-expansions. -/
 theorem qExpansion_mulModularForm (hT : ModularGroup.T ∈ Γ) (f : HalfIntegralForm k Γ)
     (g : ModularForm (Γ.map (mapGL ℝ)) l) :
     qExpansion 1 (mulModularForm hΓ hχ f g) = qExpansion 1 f * qExpansion 1 g := by
@@ -226,8 +238,9 @@ theorem qExpansion_mulModularForm (hT : ModularGroup.T ∈ Γ) (f : HalfIntegral
 
 variable {N : ℕ} [NeZero N]
 
-/-- **The nebentypus of a product.** For `4 ∣ N`, the product of `f ∈ M_{k+1/2}(N, χ)` and
-`g ∈ M_l(Γ₁(N), ξ)` lies in `M_{k+l+1/2}(N, χ ξ χ₄^l)`, where `χ₄` is lifted to level `N`. -/
+/-- *The nebentypus of a product.* For $`4 \mid N`, the product of $`f \in M_{k+1/2}(N, \chi)` and
+$`g \in M_l(\Gamma_1(N), \xi)` lies in $`M_{k+l+1/2}(N, \chi \xi \chi_4^l)`, where $`\chi_4` is
+lifted to level {lean}`N`. -/
 theorem mulModularForm_mem_charSpace (hN : 4 ∣ N) {χ ξ : DirichletCharacter ℂ N}
     {f : HalfIntegralForm k (Gamma1 N)} (hf : f ∈ charSpace hN k χ)
     {g : ModularForm ((Gamma1 N).map (mapGL ℝ)) l}

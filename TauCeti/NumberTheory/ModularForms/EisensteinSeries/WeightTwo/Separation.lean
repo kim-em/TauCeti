@@ -8,14 +8,17 @@ module
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Weighted
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import TauCeti.Analysis.SpecialFunctions.Elliptic.AdditionTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation by Weierstrass division values
 
-The single-residue weight-two Eisenstein series at a nonzero vector `a mod N` is
-`N⁻² ℘((a₀ τ + a₁) / N; ℤ τ + ℤ)`. At every `τ` these values distinguish the nonzero vectors
-exactly up to sign. Consequently a matrix preserving all the division values is `I` or `-I`.
-This includes level two, where the two matrices coincide.
+The single-residue weight-two Eisenstein series at a nonzero vector $`a \bmod N` is
+$`N^{-2} \wp((a_0 \tau + a_1) / N; \mathbb{Z} \tau + \mathbb{Z})`. At every $`\tau` these values
+distinguish the nonzero vectors exactly up to sign. Consequently a matrix preserving all the
+division values is $`I` or $`-I`. This includes level two, where the two matrices coincide.
 
 These are the separation statements for constructing modular function field generators from
 the division values: multiplying them by a common nonzero modular factor of weight minus two
@@ -24,7 +27,7 @@ weight-two division values themselves.
 
 ## References
 
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press, 1971, §6.1 (the Fricke functions).
 -/
 
@@ -36,9 +39,9 @@ namespace TauCeti.EisensteinSeries
 
 variable {N : ℕ} [NeZero N]
 
-/-- **Separation of nonzero division vectors.** At any point of the upper half-plane, two
-single-residue weight-two series have the same value exactly when their residues agree up to
-sign. The nonzero conditions exclude the lattice points, where `℘` has a junk value. -/
+/-- *Separation of nonzero division vectors.* At any point of the upper half-plane, two
+single-residue weight-two series have the same value exactly when their residues agree up to sign.
+The nonzero conditions exclude the lattice points, where {forward_lean}`℘` has a junk value. -/
 theorem weightedG2_single_apply_eq_iff {a b : Fin 2 → ZMod N} (ha : a ≠ 0) (hb : b ≠ 0)
     (z : ℍ) :
     weightedG2 (Pi.single a (1 : ℂ)) z = weightedG2 (Pi.single b (1 : ℂ)) z ↔
@@ -107,9 +110,9 @@ open TauCeti.EisensteinSeries
 
 variable {N : ℕ} [NeZero N]
 
-/-- **The common stabilizer of the division values is `±I`.** An invertible matrix acting on
+/-- *The common stabilizer of the division values is $`\pm I`.* An invertible matrix acting on
 residue row vectors preserves every nonzero division value if and only if it is the identity or
-its negative. This holds at each fixed `z`, and for every positive level, including levels one
+its negative. This holds at each fixed {lean}`z`, and for every positive level, including levels one
 and two. -/
 theorem forall_weightedG2_single_vecMul_apply_eq_iff (g : GL (Fin 2) (ZMod N)) (z : ℍ) :
     (∀ a : Fin 2 → ZMod N, a ≠ 0 →
@@ -153,7 +156,7 @@ theorem forall_weightedG2_single_vecMul_apply_eq_iff (g : GL (Fin 2) (ZMod N)) (
     · simp
     · simp [Matrix.vecMul_neg]
 
-/-- At level two the common stabilizer of the division values is the identity, since `-I = I`.
+/-- At level two the common stabilizer of the division values is the identity, since $`-I = I`.
 -/
 theorem forall_weightedG2_single_vecMul_apply_eq_iff_level_two
     (g : GL (Fin 2) (ZMod 2)) (z : ℍ) :

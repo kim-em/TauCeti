@@ -12,55 +12,65 @@ import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Independence
 import TauCeti.NumberTheory.ModularForms.Cusps.Codimension
 import TauCeti.NumberTheory.ModularForms.Cusps.ConstantTerm.Gamma1Four
 import TauCeti.NumberTheory.ModularForms.SturmBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Eisenstein series with character span the Eisenstein space
 
-In weight `k ≥ 3`, the normalized raised Eisenstein series `E_k^(ψ, φ, t)`, indexed by
-`TauCeti.EisensteinSeries.CharIndex N k`, span the Eisenstein subspace
-`TauCeti.EisensteinSeries.congruenceEisensteinSubspace` of `M_k(Γ₁(N))`, the complement of the
-cusp forms (Diamond–Shurman, Theorem 4.5.2). Together with their linear independence they form a
-basis of it. At a level `N ∉ {1, 2, 4}` there are as many of them as there are cusps, so that
+In weight $`k \ge 3`, the normalized raised Eisenstein series $`E_k^{\psi, \varphi, t}`, indexed by
+{forward_lean}`TauCeti.EisensteinSeries.CharIndex N k`, span the Eisenstein subspace
+{name}`TauCeti.EisensteinSeries.congruenceEisensteinSubspace` of $`M_k(\Gamma_1(N))`, the complement
+of the cusp forms (Diamond–Shurman, Theorem 4.5.2). Together with their linear independence they
+form a basis of it. At a level {forward_lean}`N ∉ ({1, 2, 4} : Set ℕ)` there are as many of them as
+there are cusps, so that
 
-`dim M_k(Γ₁(N)) = dim S_k(Γ₁(N)) + ε∞(Γ₁(N))`,
+$`\dim M_k(\Gamma_1(N)) = \dim S_k(\Gamma_1(N)) + \varepsilon_\infty(\Gamma_1(N))`,
 
-where `ε∞(Γ₁(N))` is the number of cusps of `Γ₁(N)`. Restricted to a nebentypus `χ`, the
-series of nebentypus `χ` span the Eisenstein part of `M_k(N, χ)`: the span
-`TauCeti.eisensteinSubspace χ` is exactly the intersection of `M_k(N, χ)` with the Eisenstein
-subspace, and so is complementary to the image of `S_k(N, χ)`.
+where $`\varepsilon_\infty(\Gamma_1(N))` is the number of cusps of $`\Gamma_1(N)`. Restricted to a
+nebentypus $`\chi`, the series of nebentypus $`\chi` span the Eisenstein part of $`M_k(N, \chi)`:
+the span {name}`TauCeti.eisensteinSubspace` $`\chi` is exactly the intersection of
+$`M_k(N, \chi)` with the Eisenstein subspace, and so is complementary to the image of
+$`S_k(N, \chi)`.
 
 The proof compares dimensions. The series lie in the Eisenstein subspace and are linearly
 independent. Conversely the Eisenstein subspace meets the cusp forms trivially, so the constant
 terms embed it into the functions on the cusps
-(`TauCeti.ModularForm.finrank_le_card_cuspOrbit_of_disjoint`), and at `N ∉ {1, 2, 4}` the series
-are as many as the cusps (`TauCeti.EisensteinSeries.CharIndex.card_eq_card_cuspOrbit_Gamma1`).
-At the levels `1`, `2` and `4` the constant terms are read at explicit cusp representatives
-instead (`TauCeti.ModularForm.finrank_le_natCard_of_disjoint`). In odd weight every form vanishes
-when `N ∣ 2`, since then `-1 ∈ Γ₁(N)`, and the irregular cusp `1/2` of `Γ₁(4)` carries no constant
-term. The remaining representatives are as many as the series
-(`TauCeti.EisensteinSeries.CharIndex.card_one`, `card_two`, `card_four`). For a fixed nebentypus,
-a form of nebentypus `χ` in the span of all the series lies in the span of those of nebentypus
-`χ`, because the character spaces `M_k(N, ψ)` are independent.
+({name}`TauCeti.ModularForm.finrank_le_card_cuspOrbit_of_disjoint`), and at
+{forward_lean}`N ∉ ({1, 2, 4} : Set ℕ)` the series are as many as the cusps
+({name}`TauCeti.EisensteinSeries.CharIndex.card_eq_card_cuspOrbit_Gamma1`). At the levels $`1`, $`2`
+and $`4` the constant terms are read at explicit cusp representatives instead
+({name}`TauCeti.ModularForm.finrank_le_natCard_of_disjoint`). In odd weight every form vanishes when
+$`N \mid 2`, since then $`-1 \in \Gamma_1(N)`, and the irregular cusp $`1/2` of $`\Gamma_1(4)`
+carries no constant term. The remaining representatives are as many as the series
+({name}`TauCeti.EisensteinSeries.CharIndex.card_one`,
+{name (full := TauCeti.EisensteinSeries.CharIndex.card_two)}`card_two`,
+{name (full := TauCeti.EisensteinSeries.CharIndex.card_four)}`card_four`). For a fixed nebentypus, a
+form of nebentypus $`\chi` in the span of all the series lies in the span of those of nebentypus
+$`\chi`, because the character spaces $`M_k(N, \psi)` are independent.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.span_range_form_eq_congruenceEisensteinSubspace`: the series span
-  the Eisenstein subspace of `M_k(Γ₁(N))`.
-* `TauCeti.EisensteinSeries.finrank_congruenceEisensteinSubspace`: its dimension is the number
-  of series.
-* `TauCeti.EisensteinSeries.finrank_congruenceEisensteinSubspace_Gamma1`: at `N ∉ {1, 2, 4}`, its
-  dimension is the number of cusps of `Γ₁(N)`.
-* `TauCeti.finrank_modularForm_Gamma1_eq_finrank_cuspForm_add_card_cuspOrbit`:
-  `dim M_k(Γ₁(N)) = dim S_k(Γ₁(N)) + ε∞(Γ₁(N))` at `N ∉ {1, 2, 4}`.
-* `TauCeti.eisensteinSubspace_eq_comap_congruenceEisensteinSubspace`: the series of nebentypus
-  `χ` span the Eisenstein part of `M_k(N, χ)`.
-* `TauCeti.isCompl_eisensteinSubspace_range_cuspToModFormCharSpace`: the cusp–Eisenstein
-  decomposition `M_k(N, χ) = S_k(N, χ) ⊕ E_k(N, χ)` with `E_k(N, χ)` spanned by the series.
+* {forward}`TauCeti.EisensteinSeries.span_range_form_eq_congruenceEisensteinSubspace`: the series
+  span the Eisenstein subspace of $`M_k(\Gamma_1(N))`.
+* {forward}`TauCeti.EisensteinSeries.finrank_congruenceEisensteinSubspace`: its dimension is the
+  number of series.
+* {forward}`TauCeti.EisensteinSeries.finrank_congruenceEisensteinSubspace_Gamma1`: at
+  {forward_lean}`N ∉ ({1, 2, 4} : Set ℕ)`, its dimension is the number of cusps of $`\Gamma_1(N)`.
+* {forward}`TauCeti.finrank_modularForm_Gamma1_eq_finrank_cuspForm_add_card_cuspOrbit`:
+  $`\dim M_k(\Gamma_1(N)) = \dim S_k(\Gamma_1(N)) + \varepsilon_\infty(\Gamma_1(N))` at
+  {forward_lean}`N ∉ ({1, 2, 4} : Set ℕ)`.
+* {forward}`TauCeti.eisensteinSubspace_eq_comap_congruenceEisensteinSubspace`: the series of
+  nebentypus $`\chi` span the Eisenstein part of $`M_k(N, \chi)`.
+* {forward}`TauCeti.isCompl_eisensteinSubspace_range_cuspToModFormCharSpace`: the cusp–Eisenstein
+  decomposition $`M_k(N, \chi) = S_k(N, \chi) \oplus E_k(N, \chi)` with $`E_k(N, \chi)` spanned by
+  the series.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
-  Section 4.5, Theorem 4.5.2, and Section 3.8 for the cusps of `Γ₁(N)`.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
+  Section 4.5, Theorem 4.5.2, and Section 3.8 for the cusps of $`\Gamma_1(N)`.
 -/
 
 public section
@@ -72,9 +82,9 @@ namespace TauCeti.EisensteinSeries
 
 variable {N k : ℕ} [NeZero N]
 
-/-- At level `4` the Eisenstein subspace of `M_k(Γ₁(4))` has dimension at most the number of
-Eisenstein indices. The constant terms are read at the cusp representatives `∞`, `0` and `1/2`;
-in odd weight the irregular cusp `1/2` carries no constant term. -/
+/-- At level $`4` the Eisenstein subspace of $`M_k(\Gamma_1(4))` has dimension at most the number of
+Eisenstein indices. The constant terms are read at the cusp representatives $`\infty`, $`0` and
+$`1/2`; in odd weight the irregular cusp $`1/2` carries no constant term. -/
 private theorem finrank_congruenceEisensteinSubspace_le_card_four (hk : 3 ≤ (k : ℤ)) :
     Module.finrank ℂ (congruenceEisensteinSubspace (Gamma_le_Gamma1 4) hk) ≤
       Nat.card (CharIndex 4 k) := by
@@ -90,10 +100,11 @@ private theorem finrank_congruenceEisensteinSubspace_le_card_four (hk : 3 ≤ (k
           .inr (ModularForm.constantTermAt_eq_zero_of_odd_of_Gamma1_four h
             (by exact_mod_cast Nat.not_even_iff_odd.mp hk₂))) hV
 
-/-- The Eisenstein subspace of `M_k(Γ₁(N))` has dimension at most the number of Eisenstein
-indices. Away from the levels `1`, `2` and `4` the indices are as many as the cusps. At those
+/-- The Eisenstein subspace of $`M_k(\Gamma_1(N))` has dimension at most the number of Eisenstein
+indices. Away from the levels $`1`, $`2` and $`4` the indices are as many as the cusps. At those
 levels the constant terms are read at explicit cusp representatives. In odd weight every form
-vanishes when `-1 ∈ Γ₁(N)`, and the irregular cusp of `Γ₁(4)` carries no constant term. -/
+vanishes when $`-1 \in \Gamma_1(N)`, and the irregular cusp of $`\Gamma_1(4)` carries no constant
+term. -/
 private theorem finrank_congruenceEisensteinSubspace_le_card (hk : 3 ≤ (k : ℤ)) :
     Module.finrank ℂ (congruenceEisensteinSubspace (Gamma_le_Gamma1 N) hk) ≤
       Nat.card (CharIndex N k) := by
@@ -120,9 +131,9 @@ private theorem finrank_congruenceEisensteinSubspace_le_card (hk : 3 ≤ (k : �
     · exact hneg dvd_rfl (Nat.not_even_iff_odd.mp hk₂)
   · exact finrank_congruenceEisensteinSubspace_le_card_four hk
 
-/-- **The Eisenstein series with character span the Eisenstein space** (Diamond–Shurman,
-Theorem 4.5.2): in weight `k ≥ 3`, the normalized raised series `E_k^(ψ, φ, t)` span the
-Eisenstein subspace of `M_k(Γ₁(N))`, the complement of the cusp forms. -/
+/-- *The Eisenstein series with character span the Eisenstein space* (Diamond–Shurman, Theorem
+4.5.2): in weight $`k \ge 3`, the normalized raised series $`E_k^{\psi, \varphi, t}` span the
+Eisenstein subspace of $`M_k(\Gamma_1(N))`, the complement of the cusp forms. -/
 theorem span_range_form_eq_congruenceEisensteinSubspace (hk : 3 ≤ (k : ℤ)) :
     Submodule.span ℂ (Set.range fun a : CharIndex N k ↦ a.form hk) =
       congruenceEisensteinSubspace (Gamma_le_Gamma1 N) hk := by
@@ -133,7 +144,7 @@ theorem span_range_form_eq_congruenceEisensteinSubspace (hk : 3 ≤ (k : ℤ)) :
   rw [finrank_span_eq_card (CharIndex.linearIndependent_form hk), ← Nat.card_eq_fintype_card]
   exact finrank_congruenceEisensteinSubspace_le_card hk
 
-/-- In weight `k ≥ 3`, the Eisenstein subspace of `M_k(Γ₁(N))` has dimension the number of
+/-- In weight $`k \ge 3`, the Eisenstein subspace of $`M_k(\Gamma_1(N))` has dimension the number of
 Eisenstein indices. -/
 theorem finrank_congruenceEisensteinSubspace (hk : 3 ≤ (k : ℤ)) :
     Module.finrank ℂ (congruenceEisensteinSubspace (Gamma_le_Gamma1 N) hk) =
@@ -142,8 +153,8 @@ theorem finrank_congruenceEisensteinSubspace (hk : 3 ≤ (k : ℤ)) :
   rw [← span_range_form_eq_congruenceEisensteinSubspace hk,
     finrank_span_eq_card (CharIndex.linearIndependent_form hk), Nat.card_eq_fintype_card]
 
-/-- In weight `k ≥ 3` and at a level `N ∉ {1, 2, 4}`, the Eisenstein subspace of `M_k(Γ₁(N))` has
-dimension the number of cusps of `Γ₁(N)`. -/
+/-- In weight $`k \ge 3` and at a level {forward_lean}`N ∉ ({1, 2, 4} : Set ℕ)`, the Eisenstein
+subspace of $`M_k(\Gamma_1(N))` has dimension the number of cusps of $`\Gamma_1(N)`. -/
 theorem finrank_congruenceEisensteinSubspace_Gamma1 (hN : 2 < N) (hN4 : N ≠ 4)
     (hk : 3 ≤ (k : ℤ)) :
     Module.finrank ℂ (congruenceEisensteinSubspace (Gamma_le_Gamma1 N) hk) =
@@ -159,9 +170,10 @@ open TauCeti.EisensteinSeries
 variable {N k : ℕ} [NeZero N]
 
 omit [NeZero N] in
-/-- **The Eisenstein part of the dimension of `M_k(Γ₁(N))`**: in weight `k ≥ 3` and at a level
-`N ∉ {1, 2, 4}`, the modular forms on `Γ₁(N)` have dimension `ε∞(Γ₁(N))` more than the cusp
-forms, where `ε∞(Γ₁(N))` is the number of cusps of `Γ₁(N)`. -/
+/-- *The Eisenstein part of the dimension of $`M_k(\Gamma_1(N))`*: in weight $`k \ge 3` and at a
+level {forward_lean}`N ∉ ({1, 2, 4} : Set ℕ)`, the modular forms on $`\Gamma_1(N)` have dimension
+$`\varepsilon_\infty(\Gamma_1(N))` more than the cusp forms, where
+$`\varepsilon_\infty(\Gamma_1(N))` is the number of cusps of $`\Gamma_1(N)`. -/
 theorem finrank_modularForm_Gamma1_eq_finrank_cuspForm_add_card_cuspOrbit (hN : 2 < N)
     (hN4 : N ≠ 4) (hk : 3 ≤ (k : ℤ)) :
     Module.finrank ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k) =
@@ -173,9 +185,10 @@ theorem finrank_modularForm_Gamma1_eq_finrank_cuspForm_add_card_cuspOrbit (hN : 
   exact (Submodule.finrank_add_eq_of_isCompl
     (isCompl_congruenceEisensteinSubspace_cuspFormSubmodule _ hk)).symm
 
-/-- **The Eisenstein series of nebentypus `χ` span the Eisenstein part of `M_k(N, χ)`**: in
-weight `k ≥ 3`, a form of nebentypus `χ` lies in the Eisenstein subspace of `M_k(Γ₁(N))` exactly
-when it is a linear combination of the series `E_k^(ψ, φ, t)` whose induced nebentypus is `χ`. -/
+/-- *The Eisenstein series of nebentypus {lean}`χ` span the Eisenstein part of $`M_k(N, \chi)`*: in
+weight $`k \ge 3`, a form of nebentypus {lean}`χ` lies in the Eisenstein subspace of
+$`M_k(\Gamma_1(N))` exactly when it is a linear combination of the series $`E_k^{\psi, \varphi, t}`
+whose induced nebentypus is {lean}`χ`. -/
 theorem eisensteinSubspace_eq_comap_congruenceEisensteinSubspace (χ : (ZMod N)ˣ →* ℂˣ)
     (hk : 3 ≤ (k : ℤ)) :
     eisensteinSubspace χ hk =
@@ -201,8 +214,9 @@ theorem eisensteinSubspace_eq_comap_congruenceEisensteinSubspace (χ : (ZMod N)�
   obtain ⟨g, hg, hgf⟩ := Submodule.mem_map.mp hfW
   rwa [← Subtype.ext hgf]
 
-/-- **The cusp–Eisenstein decomposition of `M_k(N, χ)`**: in weight `k ≥ 3`, the span of the
-Eisenstein series of nebentypus `χ` is a complement of the image of `S_k(N, χ)` in `M_k(N, χ)`. -/
+/-- *The cusp–Eisenstein decomposition of $`M_k(N, \chi)`*: in weight $`k \ge 3`, the span of the
+Eisenstein series of nebentypus {lean}`χ` is a complement of the image of $`S_k(N, \chi)` in
+$`M_k(N, \chi)`. -/
 theorem isCompl_eisensteinSubspace_range_cuspToModFormCharSpace (χ : (ZMod N)ˣ →* ℂˣ)
     (hk : 3 ≤ (k : ℤ)) :
     IsCompl (eisensteinSubspace χ hk) (LinearMap.range (cuspToModFormCharSpace (k : ℤ) χ)) := by

@@ -8,12 +8,14 @@ module
 public import TauCeti.NumberTheory.ModularForms.AtkinLehner.Hecke
 public import TauCeti.NumberTheory.ModularForms.Fricke.Normalized
 
+set_option doc.verso true
+
 /-!
 # Fricke transport of the good Hecke operators
 
-At an index `n` coprime to `N`, the Fricke operator intertwines `Tₙ` with
-`⟨n⟩⁻¹ Tₙ` on forms for `Γ₁(N)`. On a nebentypus space this gives the scalar
-`χ(n)` when `Tₙ` is moved past Fricke from the source to the target character space.
+At an index $`n` coprime to $`N`, the Fricke operator intertwines $`T_n` with
+$`\langle n\rangle^{-1} T_n` on forms for $`\Gamma_1(N)`. On a nebentypus space this gives the
+scalar $`\chi(n)` when $`T_n` is moved past Fricke from the source to the target character space.
 The same identities hold for the Petersson-normalized Fricke operator and for cusp forms.
 
 This relation transports good Hecke eigensystems to the inverse-nebentypus space; it is
@@ -21,8 +23,8 @@ the Hecke-theoretic input to the Fricke pseudo-eigenvalue theorem for primitive 
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], §4.6, Theorem 4.6.15.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §5.5.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §4.6, Theorem 4.6.15.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §5.5.
 -/
 
 public section
@@ -34,8 +36,9 @@ namespace TauCeti
 
 variable {N n : ℕ} [NeZero N] [NeZero n] {k : ℤ}
 
-/-- At a good index, Fricke carries `Tₙ` to its inverse-diamond multiple on modular forms. This
-is the `Q = N` case of `atkinLehnerOperatorGamma1_heckeTNat`, where the twisting unit is `n⁻¹`. -/
+/-- At a good index, Fricke carries $`T_n` to its inverse-diamond multiple on modular forms. This is
+the $`Q = N` case of {name}`atkinLehnerOperatorGamma1_heckeTNat`, where the twisting unit is
+$`n^{-1}`. -/
 theorem frickeOperator_heckeTNat (hn : n.Coprime N)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     frickeOperator k (heckeTNat k n f) =
@@ -47,7 +50,7 @@ theorem frickeOperator_heckeTNat (hn : n.Coprime N)
   exact atkinLehnerOperatorGamma1_heckeTNat (NeZero.pos N) dvd_rfl isAtkinLehnerMatrix_fricke hn
     (by rw [ZMod.unitsMap_self, MonoidHom.id_apply]) (Subsingleton.elim _ _) f
 
-/-- At a good index, Fricke carries `Tₙ` to its inverse-diamond multiple on cusp forms. -/
+/-- At a good index, Fricke carries $`T_n` to its inverse-diamond multiple on cusp forms. -/
 theorem frickeOperatorCusp_heckeTCuspNat (hn : n.Coprime N)
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     frickeOperatorCusp k (heckeTCuspNat k n f) =
@@ -76,8 +79,8 @@ theorem normalizedFrickeOperatorCusp_heckeTCuspNat (hn : n.Coprime N)
   simp only [normalizedFrickeOperatorCusp_def, LinearMap.smul_apply, map_smul,
     frickeOperatorCusp_heckeTCuspNat hn]
 
-/-- On `M_k(N, χ)`, moving a good `Tₙ` past Fricke introduces `χ(n)`.
-The output of Fricke has nebentypus `χ⁻¹`. -/
+/-- On $`M_k(N, \chi)`, moving a good $`T_n` past Fricke introduces $`\chi(n)`.
+The output of Fricke has nebentypus $`\chi^{-1}`. -/
 theorem frickeOperator_heckeTNat_of_mem_modFormCharSpace (hn : n.Coprime N)
     {χ : (ZMod N)ˣ →* ℂˣ} {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ modFormCharSpace k χ) :
@@ -91,7 +94,7 @@ theorem frickeOperator_heckeTNat_of_mem_modFormCharSpace (hn : n.Coprime N)
       (frickeOperator_mem_modFormCharSpace k χ hf), map_smul]
   simp
 
-/-- On `S_k(N, χ)`, moving a good `Tₙ` past Fricke introduces `χ(n)`. -/
+/-- On $`S_k(N, \chi)`, moving a good $`T_n` past Fricke introduces $`\chi(n)`. -/
 theorem frickeOperatorCusp_heckeTCuspNat_of_mem_cuspFormCharSpace (hn : n.Coprime N)
     {χ : (ZMod N)ˣ →* ℂˣ} {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ cuspFormCharSpace k χ) :
@@ -103,8 +106,8 @@ theorem frickeOperatorCusp_heckeTCuspNat_of_mem_cuspFormCharSpace (hn : n.Coprim
     frickeOperator_heckeTNat_of_mem_modFormCharSpace hn
       ((coe_mem_modFormCharSpace_iff k χ f).mpr hf)
 
-/-- On a nebentypus space, the normalized Fricke operator intertwines `Tₙ` with `χ(n)Tₙ`.
-No parity or reality hypothesis on `χ` is needed. -/
+/-- On a nebentypus space, the normalized Fricke operator intertwines $`T_n` with $`\chi(n)T_n`.
+No parity or reality hypothesis on {lean}`χ` is needed. -/
 theorem normalizedFrickeOperator_heckeTNat_of_mem_modFormCharSpace (hn : n.Coprime N)
     {χ : (ZMod N)ˣ →* ℂˣ} {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ modFormCharSpace k χ) :
@@ -123,7 +126,7 @@ theorem normalizedFrickeOperatorCusp_heckeTCuspNat_of_mem_cuspFormCharSpace (hn 
   rw [normalizedFrickeOperatorCusp_def, LinearMap.smul_apply, LinearMap.smul_apply,
     map_smul, frickeOperatorCusp_heckeTCuspNat_of_mem_cuspFormCharSpace hn hf, smul_comm]
 
-/-- Fricke transports a good Hecke eigenrelation by multiplying its eigenvalue by `χ(n)⁻¹`.
+/-- Fricke transports a good Hecke eigenrelation by multiplying its eigenvalue by $`\chi(n)^{-1}`.
 The equivalence includes the zero form and does not require normalization of its coefficients. -/
 theorem heckeTCuspNat_normalizedFrickeOperatorCusp_eq_smul_iff_heckeTCuspNat_eq_smul
     (hn : n.Coprime N)

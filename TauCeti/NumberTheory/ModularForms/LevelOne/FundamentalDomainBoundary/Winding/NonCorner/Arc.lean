@@ -15,46 +15,57 @@ import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Deri
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.Basic
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.NonCorner.Basic
 import TauCeti.Topology.Circle.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Winding of the boundary contour at the open unit arc
 
-A point `w` of the open unit arc is `fdBoundary H t₀` for a unique `t₀ ∈ (1, 3)`; the arc is
-one smooth circle parameterization through `t = 2`, so no corner is in the way even at `i`,
-and the winding number at every open-arc point is `-1/2`. The adapted branch
-(`Winding/NonCorner/Basic.lean`) is `c = w⁻¹`, whose cut ray `{r·w : r ≤ 1}` runs from `w`
-through the open unit disc and leaves through the lower half-plane, missing the rest of the
-contour. The chord distance is `2·sin(|t - t₀|·π/12)`, uniform along the arc; the excised
-integral is `-π·i - 2·arcsin(ε/2)·i`, and the limit is `-π·i`.
+A point $`w` of the open unit arc is {forward_lean (ns := TauCeti.ModularForm)}`fdBoundary H t₀`
+for a unique $`t_0 \in (1, 3)`; the arc is one smooth circle parameterization through $`t = 2`,
+so no corner is in the way even at $`i`, and the winding number at every open-arc point is
+$`-1/2`. The adapted branch
+({module}`TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.NonCorner.Basic`)
+is $`c = w^{-1}`, whose cut ray $`\{r\cdot w : r \le 1\}` runs from $`w` through the open unit
+disc and leaves through the lower half-plane, missing the rest of the contour. The chord distance
+is $`2\cdot\sin(|t - t_0|\cdot\pi/12)`, uniform along the arc; the excised integral is
+$`-\pi i - 2\arcsin(\varepsilon/2)\, i`, and the limit is $`-\pi i`.
 
-The statements cover the whole open arc, including `i`: a consumer wanting the value there
-supplies the elliptic point's three elementary facts — `‖i‖ = 1`, `|re i| = 0 < 1/2`,
-`0 < im i` — directly to the theorems below.
+The statements cover the whole open arc, including $`i`: a consumer wanting the value there
+supplies the elliptic point's three elementary facts — $`\|i\| = 1`,
+$`|\operatorname{re} i| = 0 < 1/2`, $`0 < \operatorname{im} i` — directly to the theorems below.
 
-The polar computations below restate angle and cast algebra as inline `show _ by ring` /
-`show _ by push_cast; ring` equations: each aims the expression at the exact spelling the
-next `Real.cos`/`Complex.exp`/`Complex.log` rewrite matches.
+The polar computations below restate angle and cast algebra as inline {lit}`show _ by ring` /
+{lit}`show _ by push_cast; ring` equations: each aims the expression at the exact spelling the
+next {name}`Real.cos`/{name}`Complex.exp`/{name}`Complex.log` rewrite matches.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.hasCauchyPVAt_fdBoundary_arc`,
-  `TauCeti.ModularForm.windingNumber_fdBoundary_arc`: the principal value `-πi` and the
-  winding number `-1/2` at a point of the open unit arc.
+* {forward}`TauCeti.ModularForm.hasCauchyPVAt_fdBoundary_arc`,
+  {forward}`TauCeti.ModularForm.windingNumber_fdBoundary_arc`: the principal value $`-\pi i` and
+  the winding number $`-1/2` at a point of the open unit arc.
 
 The hypotheses are spelled the way the singular-set interface provides them
-(`TauCeti.ModularForm.arcSingularSet`): an arc point carries `‖w‖ = 1`, `|w.re| < 2⁻¹` and
-`0 < w.im`. The theorems also assume `1 < H`, which makes the contour the boundary of a
-genuine truncation: the ceiling then clears the arc point by `H - 1 > 0`.
+({name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.SingularSets")}`TauCeti.ModularForm.arcSingularSet`):
+an arc point carries {forward_lean}`‖(w : ℂ)‖ = 1`, {forward_lean}`|(w : ℂ).re| < 2⁻¹` and
+{forward_lean}`0 < (w : ℂ).im`. The theorems also assume $`1 < H`, which makes the contour the
+boundary of a genuine truncation: the ceiling then clears the arc point by $`H - 1 > 0`.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) (commit
-  `2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0, Chris Birkbeck) — the statement
-  pair fills the arc role of that project's `FDWindingDataFull.boundary_winding`, whose arc
-  input is the FTC-provider file `ForMathlib/ArcGenericFTCProvider.lean`. The proof route is
-  Tau Ceti's own rotated-branch telescope.
-* N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a generalized
-  Residue Theorem*, arXiv:1808.00997.
+* [AINTLIB](https://github.com/CBirkbeck/AINTLIB), project LeanModularForms (commit
+  [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0, Chris Birkbeck) — the
+  statement pair fills the arc role of that project's
+  [FDWindingDataFull.boundary\_winding][CoreIdentityProof-77], whose arc input is the FTC-provider
+  file [ForMathlib/ArcGenericFTCProvider.lean][ArcGenericFTCProvider]. The proof route is Tau
+  Ceti's own rotated-branch telescope.
+* N. Hungerbühler, M. Wasem, _Non-integer valued winding numbers and a generalized
+  Residue Theorem_, arXiv:1808.00997.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[CoreIdentityProof-77]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/ForMathlib/CoreIdentityProof.lean#L77
+[ArcGenericFTCProvider]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/ForMathlib/ArcGenericFTCProvider.lean
 -/
 
 public section
@@ -68,21 +79,21 @@ open Contour
 namespace ModularForm
 
 variable {H t t₀ δ ε : ℝ} {w : ℂ}
-/-! ## The arc
+/-! # The arc
 
-A point `w` of the open unit arc is `fdBoundary H t₀` for a unique `t₀ ∈ (1, 3)`; the arc is
-one smooth circle parameterization through `t = 2`, so no corner is in the way even at `i`.
-The adapted branch is `c = w⁻¹`, whose cut ray `{r·w : r ≤ 1}` runs from `w` through the
-open unit disc and leaves through the lower half-plane, missing the rest of the contour. The
-chord distance is `2·sin(|t - t₀|·π/12)`, uniform along the arc.
+A point $`w` of the open unit arc is {forward_lean}`fdBoundary H t₀` for a unique $`t_0 \in (1, 3)`;
+the arc is one smooth circle parameterization through $`t = 2`, so no corner is in the way even at
+$`i`. The adapted branch is $`c = w^{-1}`, whose cut ray $`\{r\cdot w : r \le 1\}` runs from $`w`
+through the open unit disc and leaves through the lower half-plane, missing the rest of the contour.
+The chord distance is $`2\cdot\sin(|t - t_0|\cdot\pi/12)`, uniform along the arc.
 
-The polar computations below restate angle and cast algebra as inline `show _ by ring` /
-`show _ by push_cast; ring` equations: each aims the expression at the exact spelling the
-next `Real.cos`/`Complex.exp`/`Complex.log` rewrite matches.
+The polar computations below restate angle and cast algebra as inline {lit}`show _ by ring` /
+{lit}`show _ by push_cast; ring` equations: each aims the expression at the exact spelling the
+next {name}`Real.cos`/{name}`Complex.exp`/{name}`Complex.log` rewrite matches.
 -/
 
 /-- The argument of a point of the open unit arc lies in the open middle third of
-`(0, π)`. -/
+$`(0, \pi)`. -/
 private lemma arg_mem_Ioo (hnorm : ‖w‖ = 1) (hre : |w.re| < 1 / 2) (him : 0 < w.im) :
     Complex.arg w ∈ Ioo (Real.pi / 3) (2 * Real.pi / 3) := by
   have hw0 : w ≠ 0 := fun h ↦ by rw [h, norm_zero] at hnorm; norm_num at hnorm
@@ -127,7 +138,7 @@ private lemma exists_arc_param (hnorm : ‖w‖ = 1) (hre : |w.re| < 1 / 2) (him
   exact hpolar
 
 /-- On the arc the distance between two contour points is the chord distance
-`2·sin(|t - t₀|·π/12)`, up to the absolute value inside the sine. -/
+$`2\cdot\sin(|t - t_0|\cdot\pi/12)`, up to the absolute value inside the sine. -/
 private lemma norm_fdBoundary_sub_fdBoundary_arc (ht : t ∈ Icc (1 : ℝ) 3)
     (ht₀ : t₀ ∈ Icc (1 : ℝ) 3) :
     ‖fdBoundary H t - fdBoundary H t₀‖ = 2 * |Real.sin ((t - t₀) * (Real.pi / 12))| := by
@@ -173,7 +184,7 @@ private lemma norm_sub_arc_le_of_near (ht : t ∈ Icc (1 : ℝ) 3) (ht₀ : t₀
   linarith
 
 /-- The rotated shifted contour along the arc, with signed offset: the half-angle sine
-turned a quarter past the offset half-angle. The rotation `w⁻¹` makes the polar data
+turned a quarter past the offset half-angle. The rotation $`w^{-1}` makes the polar data
 independent of the crossing point. -/
 private lemma fdBoundary_sub_mul_inv_polar {ξ : ℝ} (ht₀ : t₀ ∈ Icc (1 : ℝ) 3)
     (hξ : t₀ + ξ ∈ Icc (1 : ℝ) 3) :
@@ -199,7 +210,7 @@ private lemma fdBoundary_sub_mul_inv_polar {ξ : ℝ} (ht₀ : t₀ ∈ Icc (1 :
   ring
 
 /-- The rotated shifted contour beside the crossing, right side, in polar form: radial part
-`2·sin(δ·π/12)` and argument `π/2 + δ·π/12`. -/
+$`2\cdot\sin(\delta\cdot\pi/12)` and argument $`\pi/2 + \delta\cdot\pi/12`. -/
 private lemma fdBoundary_sub_mul_inv_add_eq (ht₀ : t₀ ∈ Icc (1 : ℝ) 3) (hδ : 0 < δ)
     (hδ3 : t₀ + δ ≤ 3) :
     (fdBoundary H (t₀ + δ) - fdBoundary H t₀) * (fdBoundary H t₀)⁻¹ =
@@ -214,7 +225,7 @@ private lemma fdBoundary_sub_mul_inv_add_eq (ht₀ : t₀ ∈ Icc (1 : ℝ) 3) (
   ring
 
 /-- The rotated shifted contour beside the crossing, left side, in polar form: the mirror
-argument `-(π/2 + δ·π/12)`. -/
+argument $`-(\pi/2 + \delta\cdot\pi/12)`. -/
 private lemma fdBoundary_sub_mul_inv_sub_eq (ht₀ : t₀ ∈ Icc (1 : ℝ) 3) (hδ : 0 < δ)
     (hδ1 : 1 ≤ t₀ - δ) :
     (fdBoundary H (t₀ - δ) - fdBoundary H t₀) * (fdBoundary H t₀)⁻¹ =
@@ -230,9 +241,10 @@ private lemma fdBoundary_sub_mul_inv_sub_eq (ht₀ : t₀ ∈ Icc (1 : ℝ) 3) (
   push_cast
   ring
 
-/-- **The symmetric log difference at the crossing**: the two endpoint logarithms of the
-`δ`-excised arc for the rotated branch differ by the pure phase `-(π + δ·π/6)·i` — the chord
-norms agree, and only the argument difference survives. -/
+/-- *The symmetric log difference at the crossing*: the two endpoint logarithms of the
+{lean}`δ`-excised arc for the rotated branch differ by the pure phase
+$`-(\pi + \delta\cdot\pi/6)\cdot i` — the chord norms agree, and only the argument difference
+survives. -/
 private lemma log_sub_log_arc (ht₀ : t₀ ∈ Icc (1 : ℝ) 3) (hδ : 0 < δ) (hδ1 : 1 ≤ t₀ - δ)
     (hδ3 : t₀ + δ ≤ 3) :
     Complex.log ((fdBoundary H (t₀ - δ) - fdBoundary H t₀) * (fdBoundary H t₀)⁻¹) -
@@ -274,8 +286,9 @@ private lemma fdBoundary_ne_arc (hH : 1 < H) (hre : |w.re| < 1 / 2)
           exact im_fdBoundary_arc_le H ⟨ht₀.1.le, ht₀.2.le⟩
         linarith
 
-/-- For an arc point, the branch rotated by `w⁻¹` is slit-plane-valued wherever the contour
-misses `w`: the cut ray `{r·w : r ≤ 1}` meets the contour only at `w` itself. -/
+/-- For an arc point, the branch rotated by $`w^{-1}` is slit-plane-valued wherever the contour
+misses {lean}`w`: the cut ray $`\{r\cdot w : r \le 1\}` meets the contour only at {lean}`w` itself.
+-/
 private lemma slit_branch_arc (hH : 1 < H) (hnorm : ‖w‖ = 1) (him : 0 < w.im)
     (hne : fdBoundary H t ≠ w) :
     (fdBoundary H t - w) * w⁻¹ ∈ Complex.slitPlane := by
@@ -308,9 +321,9 @@ private lemma slit_branch_arc (hH : 1 < H) (hnorm : ‖w‖ = 1) (him : 0 < w.im
       (le_of_lt (sqrt_three_div_two_lt_one.trans hH))
     nlinarith [Real.sqrt_nonneg 3, mul_neg_of_neg_of_pos hneg him]
 
-/-- **The chord-matched half-width fits the window**: for an excision radius `ε` below both
-corner chords, the half-width `δ(ε)` is positive, keeps the window inside the open arc
-range, and reproduces `ε` as its own chord. -/
+/-- *The chord-matched half-width fits the window*: for an excision radius {lean}`ε` below both
+corner chords, the half-width $`\delta(\varepsilon)` is positive, keeps the window inside the open
+arc range, and reproduces {lean}`ε` as its own chord. -/
 private lemma arcExcisionHalfWidth_spec (ht₀ : t₀ ∈ Ioo (1 : ℝ) 3) (hε : 0 < ε)
     (hεl : ε < 2 * Real.sin ((t₀ - 1) * (Real.pi / 12)))
     (hεr : ε < 2 * Real.sin ((3 - t₀) * (Real.pi / 12))) :
@@ -341,7 +354,7 @@ private lemma arcExcisionHalfWidth_spec (ht₀ : t₀ ∈ Ioo (1 : ℝ) 3) (hε 
   exact ⟨hδ0, key _ (by linarith [ht₀.1]) (by linarith [ht₀.2]) hεl,
     key _ (by linarith [ht₀.2]) (by linarith [ht₀.1]) hεr, h2sin⟩
 
-/-- Left of the excised window, the contour keeps distance more than `ε` from the arc
+/-- Left of the excised window, the contour keeps distance more than {lean}`ε` from the arc
 point. -/
 private lemma lt_norm_sub_arc_of_far_left (ht₀ : t₀ ∈ Ioo (1 : ℝ) 3)
     (hw : fdBoundary H t₀ = w) (hδ : 0 < δ)
@@ -359,7 +372,7 @@ private lemma lt_norm_sub_arc_of_far_left (ht₀ : t₀ ∈ Ioo (1 : ℝ) 3)
     rw [abs_sub_comm, abs_of_pos (by linarith [hs.2] : (0 : ℝ) < t₀ - s)]
     linarith [hs.2]
 
-/-- Right of the excised window, the contour keeps distance more than `ε` from the arc
+/-- Right of the excised window, the contour keeps distance more than {lean}`ε` from the arc
 point. -/
 private lemma lt_norm_sub_arc_of_far_right (ht₀ : t₀ ∈ Ioo (1 : ℝ) 3)
     (hw : fdBoundary H t₀ = w) (hδ : 0 < δ)
@@ -389,9 +402,10 @@ private lemma lt_norm_sub_arc_of_far_right (ht₀ : t₀ ∈ Ioo (1 : ℝ) 3)
         _ ≤ |(fdBoundary H s - w).im| := by rw [hi]; exact le_abs_self _
         _ ≤ ‖fdBoundary H s - w‖ := Complex.abs_im_le_norm _
 
-/-- **The excision collapse at an arc point**: for small `ε`, the `ε`-excised index
-integrand of the boundary contour about `w` is interval integrable, and its integral is
-exactly `-πi - 2·arcsin(ε/2)·i` — the value of the telescope at the matched half-width. -/
+/-- *The excision collapse at an arc point*: for small {lean}`ε`, the {lean}`ε`-excised index
+integrand of the boundary contour about {lean}`w` is interval integrable, and its integral is
+exactly $`-\pi i - 2\cdot\arcsin(\varepsilon/2)\cdot i` — the value of the telescope at the matched
+half-width. -/
 private lemma truncated_integral_spec_arc (hH : 1 < H) (hnorm : ‖w‖ = 1)
     (hre : |w.re| < 1 / 2) (him : 0 < w.im) (ht₀ : t₀ ∈ Ioo (1 : ℝ) 3)
     (hw : fdBoundary H t₀ = w) (hε : 0 < ε)
@@ -426,7 +440,7 @@ private lemma truncated_integral_spec_arc (hH : 1 < H) (hnorm : ‖w‖ = 1)
   push_cast
   ring
 
-/-- The excised arc values converge to `-πi` as the excision radius shrinks. -/
+/-- The excised arc values converge to $`-\pi i` as the excision radius shrinks. -/
 private lemma tendsto_neg_pi_sub_arcsin :
     Tendsto (fun ε : ℝ ↦ -(Real.pi : ℂ) * Complex.I -
         ((2 * Real.arcsin (ε / 2) : ℝ) : ℂ) * Complex.I) (𝓝[>] 0)
@@ -452,9 +466,9 @@ private lemma arc_min_radius_pos (hH : 1 < H) (hre : |w.re| < 1 / 2)
   · exact mul_pos two_pos (Real.sin_pos_of_pos_of_lt_pi
       (by nlinarith [ht₀.2]) (by nlinarith [ht₀.1, ht₀.2]))
 
-/-- **The principal value at an arc point**: the Cauchy principal value of the index
-integrand of the boundary contour about a point of the open unit arc is `-πi` — half a
-clockwise turn, as the contour passes smoothly through `w` along the arc. -/
+/-- *The principal value at an arc point*: the Cauchy principal value of the index
+integrand of the boundary contour about a point of the open unit arc is $`-\pi i` — half a
+clockwise turn, as the contour passes smoothly through {lean}`w` along the arc. -/
 theorem hasCauchyPVAt_fdBoundary_arc (hH : 1 < H) (hnorm : ‖w‖ = 1)
     (hre : |w.re| < 2⁻¹) (him : 0 < w.im) :
     Contour.HasCauchyPVAt (fdBoundary H) 0 5 (fun z ↦ (z - w)⁻¹) w
@@ -482,7 +496,7 @@ theorem hasCauchyPVAt_fdBoundary_arc (hH : 1 < H) (hnorm : ‖w‖ = 1)
         (min_le_right _ _))))
   exact Contour.HasCauchyPVAt.of_tendsto tendsto_neg_pi_sub_arcsin (eventually_of_mem hIoo hspec)
 
-/-- **The winding number of the boundary contour at an arc point is `-1/2`**: the point sits
+/-- *The winding number of the boundary contour at an arc point is $`-1/2`*: the point sits
 on the open unit arc, and the principal-value normalization sees exactly half a clockwise
 turn. -/
 @[simp]

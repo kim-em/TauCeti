@@ -20,62 +20,69 @@ import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Bounds
 import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Dimension
 import TauCeti.NumberTheory.ModularForms.LFunction.Basic
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sharp non-cuspidal abscissa of convergence
 
-Let `Γ` be a subgroup of `GL₂(ℝ)` containing the image of `Γ₁(N)`, such as `Γ₁(N)` or `Γ₀(N)`.
-For every modular form of weight `k` on `Γ`, the L-series `∑ aₙ n^(-s)` of its period-`1`
-`q`-expansion coefficients (`qExpansion 1 f`) converges absolutely for `Re s > k`
-(Diamond–Shurman, Proposition 5.9.1). This sharpens the bound `k + 1` that `aₙ = O(nᵏ)` gives for
-every arithmetic subgroup (`ModularForm.abscissaOfAbsConv_qExpansion_coeff_le`).
+Let $`\Gamma` be a subgroup of $`\operatorname{GL}_2(\mathbb{R})` containing the image of
+$`\Gamma_1(N)`, such as $`\Gamma_1(N)` or $`\Gamma_0(N)`. For every modular form of weight $`k` on
+$`\Gamma`, the L-series $`\sum a_n n^{-s}` of its period-$`1` $`q`-expansion coefficients
+($`\operatorname{qExpansion}(1, f)`) converges absolutely for $`\operatorname{Re} s > k`
+(Diamond–Shurman, Proposition 5.9.1). This sharpens the bound $`k + 1` that $`a_n = O(n^k)` gives
+for every arithmetic subgroup ({name}`ModularForm.abscissaOfAbsConv_qExpansion_coeff_le`).
 
-A form on `Γ` restricts to a form on `Γ₁(N)` with the same period-`1` `q`-expansion
-(`qExpansion 1 f`), and `Γ₁(N)` has strict cusp width `1` at `∞`. On `Γ₁(N)` the proof splits by
-weight:
+A form on $`\Gamma` restricts to a form on $`\Gamma_1(N)` with the same period-$`1` $`q`-expansion
+($`\operatorname{qExpansion}(1, f)`), and $`\Gamma_1(N)` has strict cusp width $`1` at $`\infty`. On
+$`\Gamma_1(N)` the proof splits by weight:
 
-* In weight `k ≤ 0` every positive `q`-expansion coefficient vanishes
-  (`ModularForm.abscissaOfAbsConv_qExpansion_coeff_eq_bot_of_weight_nonpos`), so the abscissa is
-  `⊥`.
-* In weight `k ≥ 3` the form splits into its Eisenstein and cuspidal parts
-  (Diamond–Shurman, Theorem 4.5.2;
-  `TauCeti.EisensteinSeries.span_range_form_eq_congruenceEisensteinSubspace`). The normalized raised
-  Eisenstein series with character have twisted divisor-sum coefficients `O(n^(k-1))`
-  (`TauCeti.EisensteinSeries.CharIndex.isBigO_qExpansion_form_coeff`), and the cuspidal part obeys
-  Hecke's bound `O(n^(k/2))`, giving `aₙ = O(n^(k-1))`.
-* In weight two the Eisenstein part is spanned by the series `E₂^{ψ,φ,t}` and `E₂(z) - t E₂(tz)`
-  (Diamond–Shurman, Theorem 4.6.2;
-  `TauCeti.EisensteinSeries.span_range_weightTwoForm_eq_congruenceG2Subspace`), whose coefficients
-  are bounded by `σ₁(n)` and hence are `O(n^(1+ε))` for every `ε > 0`
-  (`TauCeti.EisensteinSeries.isBigO_qExpansion_coeff_of_mem_span_weightTwoForm`).
-* In weight one the form splits into the span of the weight-one Eisenstein series `E₁^{ψ,φ,t}` and
-  the cusp-form submodule (Diamond–Shurman, Theorem 4.8.1;
-  `TauCeti.EisensteinSeries.isCompl_span_range_weightOneForm_cuspFormSubmodule`). On the Eisenstein
-  span the coefficients are bounded by `σ₀(n) = O(n^ε)`, giving abscissa at most `1`
-  (`TauCeti.EisensteinSeries.abscissaOfAbsConv_qExpansion_coeff_le_of_mem_span_weightOneForm`); on
-  the cuspidal part Hecke's pointwise estimate `O(n^(1/2))` would only give `3/2`, whereas the
-  mean-square bound `∑_{n ≤ X} |aₙ|² = O(X)` and Cauchy–Schwarz give abscissa at most
-  `(1 + 1)/2 = 1` (`CuspForm.abscissaOfAbsConv_qExpansion_coeff_le`).
+* In weight $`k \le 0` every positive $`q`-expansion coefficient vanishes
+  ({name}`ModularForm.abscissaOfAbsConv_qExpansion_coeff_eq_bot_of_weight_nonpos`), so the abscissa
+  is {lean}`(⊥ : EReal)`.
+* In weight $`k \ge 3` the form splits into its Eisenstein and cuspidal parts (Diamond–Shurman,
+  Theorem 4.5.2; {name}`TauCeti.EisensteinSeries.span_range_form_eq_congruenceEisensteinSubspace`).
+  The normalized raised Eisenstein series with character have twisted divisor-sum coefficients
+  $`O(n^{k-1})` ({name}`TauCeti.EisensteinSeries.CharIndex.isBigO_qExpansion_form_coeff`), and the
+  cuspidal part obeys Hecke's bound $`O(n^{k/2})`, giving $`a_n = O(n^{k-1})`.
+* In weight two the Eisenstein part is spanned by the series $`E_2^{\psi,\varphi,t}` and
+  $`E_2(z) - t E_2(tz)` (Diamond–Shurman, Theorem 4.6.2;
+  {name}`TauCeti.EisensteinSeries.span_range_weightTwoForm_eq_congruenceG2Subspace`), whose
+  coefficients are bounded by $`\sigma_1(n)` and hence are $`O(n^{1+\varepsilon})` for every
+  $`\varepsilon > 0`
+  ({name}`TauCeti.EisensteinSeries.isBigO_qExpansion_coeff_of_mem_span_weightTwoForm`).
+* In weight one the form splits into the span of the weight-one Eisenstein series
+  $`E_1^{\psi,\varphi,t}` and the cusp-form submodule (Diamond–Shurman, Theorem 4.8.1;
+  {name}`TauCeti.EisensteinSeries.isCompl_span_range_weightOneForm_cuspFormSubmodule`). On the
+  Eisenstein span the coefficients are bounded by $`\sigma_0(n) = O(n^{\varepsilon})`, giving
+  abscissa at most $`1`
+  ({name}`TauCeti.EisensteinSeries.abscissaOfAbsConv_qExpansion_coeff_le_of_mem_span_weightOneForm`);
+  on the cuspidal part Hecke's pointwise estimate $`O(n^{1/2})` would only give $`3/2`, whereas the
+  mean-square bound $`\sum_{n \le X} |a_n|^2 = O(X)` and Cauchy–Schwarz give abscissa at most
+  $`(1 + 1)/2 = 1` ({name}`CuspForm.abscissaOfAbsConv_qExpansion_coeff_le`).
 
-In weights one and two the estimate `aₙ = O(n^(k-1))` is false (the divisor sum `σ₁(n)` is not
-`O(n)`), so the hypothesis `3 ≤ k` cannot be dropped from that coefficient bound.
+In weights one and two the estimate $`a_n = O(n^{k-1})` is false (the divisor sum $`\sigma_1(n)` is
+not $`O(n)`), so the hypothesis $`3 \le k` cannot be dropped from that coefficient bound.
 
 ## Main results
 
-* `TauCeti.isBigO_qExpansion_coeff_of_mem_cuspFormSubmodule`: cusp forms on `Γ₁(N)` of weight
-  `m ≥ 2` have period-`1` `q`-expansion coefficients `O(n^(m-1))`.
-* `TauCeti.ModularFormClass.qExpansion_isBigO_of_Gamma1_le`: the period-`1` coefficient bound
-  `aₙ = O(n^(k-1))` in weight `k ≥ 3`.
-* `TauCeti.ModularFormClass.qExpansion_isBigO_rpow_of_Gamma1_le`: the period-`1` coefficient bound
-  `aₙ = O(n^(k-1+ε))` for every `ε > 0`, in weight `k ≥ 2`.
-* `TauCeti.ModularFormClass.abscissaOfAbsConv_qExpansion_coeff_le_of_Gamma1_le`: in every weight
-  `k`, the abscissa of absolute convergence of the period-`1` `q`-expansion coefficient L-series
-  (`qExpansion 1 f`) is at most `k`, giving absolute convergence on `Re s > k`
-  (`TauCeti.ModularFormClass.LSeriesSummable_qExpansion_coeff_of_Gamma1_le`).
+* {forward}`TauCeti.isBigO_qExpansion_coeff_of_mem_cuspFormSubmodule`: cusp forms on $`\Gamma_1(N)`
+  of weight $`m \ge 2` have period-$`1` $`q`-expansion coefficients $`O(n^{m-1})`.
+* {forward}`TauCeti.ModularFormClass.qExpansion_isBigO_of_Gamma1_le`: the period-$`1` coefficient
+  bound $`a_n = O(n^{k-1})` in weight $`k \ge 3`.
+* {forward}`TauCeti.ModularFormClass.qExpansion_isBigO_rpow_of_Gamma1_le`: the period-$`1`
+  coefficient bound $`a_n = O(n^{k-1+\varepsilon})` for every $`\varepsilon > 0`, in weight
+  $`k \ge 2`.
+* {forward}`TauCeti.ModularFormClass.abscissaOfAbsConv_qExpansion_coeff_le_of_Gamma1_le`: in every
+  weight $`k`, the abscissa of absolute convergence of the period-$`1` $`q`-expansion coefficient
+  L-series ($`\operatorname{qExpansion}(1, f)`) is at most $`k`, giving absolute convergence on
+  $`\operatorname{Re} s > k`
+  ({forward}`TauCeti.ModularFormClass.LSeriesSummable_qExpansion_coeff_of_Gamma1_le`).
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Theorems 4.5.2, 4.6.2, and 4.8.1,
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Theorems 4.5.2, 4.6.2, and 4.8.1,
   and Proposition 5.9.1.
 -/
 
@@ -89,10 +96,10 @@ namespace TauCeti
 
 variable {N m : ℕ} [NeZero N]
 
-/-- **Coefficient bound for cusp forms of weight at least two**: a modular form of weight
-`m ≥ 2` on `Γ₁(N)` lying in the cusp-form submodule has `q`-expansion coefficients
-`O(n^(m-1))`. This follows from Hecke's bound `O(n^(m/2))` (`CuspFormClass.qExpansion_isBigO`)
-and, unlike `ModularFormClass.qExpansion_isBigO_of_Gamma1_le`, already holds in weight two. -/
+/-- *Coefficient bound for cusp forms of weight at least two*: a modular form of weight $`m \ge 2`
+on $`\Gamma_1(N)` lying in the cusp-form submodule has $`q`-expansion coefficients $`O(n^{m-1})`.
+This follows from Hecke's bound $`O(n^{m/2})` ({name}`CuspFormClass.qExpansion_isBigO`) and, unlike
+{forward}`ModularFormClass.qExpansion_isBigO_of_Gamma1_le`, already holds in weight two. -/
 theorem isBigO_qExpansion_coeff_of_mem_cuspFormSubmodule (hm : 2 ≤ m)
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) m}
     (hf : f ∈ ModularForm.cuspFormSubmodule ((Gamma1 N).map (mapGL ℝ)) m) :
@@ -112,8 +119,8 @@ theorem isBigO_qExpansion_coeff_of_mem_cuspFormSubmodule (hm : 2 ≤ m)
     ← Real.rpow_natCast]
   exact Real.rpow_le_rpow_of_exponent_le hn' hexp
 
-/-- In weight `m ≥ 3`, every modular form on `Γ₁(N)` has `q`-expansion coefficients
-`O(n^(m-1))`: its Eisenstein part is a combination of the normalized raised series with
+/-- In weight $`m \ge 3`, every modular form on $`\Gamma_1(N)` has $`q`-expansion coefficients
+$`O(n^{m-1})`: its Eisenstein part is a combination of the normalized raised series with
 character, and its cuspidal part obeys Hecke's bound. -/
 private lemma isBigO_qExpansion_coeff_Gamma1 (hm : 3 ≤ (m : ℤ))
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) m) :
@@ -140,9 +147,10 @@ private lemma isBigO_qExpansion_coeff_Gamma1 (hm : 3 ≤ (m : ℤ))
   rw [← hQ] at hC ⊢
   simpa using hE.add hC
 
-/-- In weight two, every modular form on `Γ₁(N)` has `q`-expansion coefficients `O(n^(1+ε))`
-for every `ε > 0`: its Eisenstein part is a combination of the series `E₂^{ψ,φ,t}` and
-`E₂(z) - t E₂(tz)`, and its cuspidal part obeys Hecke's bound. -/
+/-- In weight two, every modular form on $`\Gamma_1(N)` has $`q`-expansion coefficients
+$`O(n^{1+\varepsilon})` for every $`\varepsilon > 0`: its Eisenstein part is a combination of the
+series $`E_2^{\psi,\varphi,t}` and $`E_2(z) - t E_2(tz)`, and its cuspidal part obeys Hecke's bound.
+-/
 private lemma isBigO_qExpansion_coeff_Gamma1_two {ε : ℝ} (hε : 0 < ε)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) 2) :
     (fun n ↦ (qExpansion 1 f).coeff n) =O[atTop] fun n : ℕ ↦ (n : ℝ) ^ (1 + ε) := by
@@ -169,10 +177,10 @@ private lemma isBigO_qExpansion_coeff_Gamma1_two {ε : ℝ} (hε : 0 < ε)
   rw [← hQ] at hE hC ⊢
   simpa using hE.add hC
 
-/-- In weight one, every modular form on `Γ₁(N)` has coefficient L-series abscissa at most `1`:
-its Eisenstein part lies in the span of the series `E₁^{ψ,φ,t}` (abscissa at most `1` from
-`σ₀(n) = O(n^ε)`), and its cuspidal part has abscissa at most `(1 + 1) / 2 = 1` by the mean-square
-estimate and Cauchy–Schwarz. -/
+/-- In weight one, every modular form on $`\Gamma_1(N)` has coefficient L-series abscissa at most
+$`1`: its Eisenstein part lies in the span of the series $`E_1^{\psi,\varphi,t}` (abscissa at most
+$`1` from $`\sigma_0(n) = O(n^{\varepsilon})`), and its cuspidal part has abscissa at most
+$`(1 + 1) / 2 = 1` by the mean-square estimate and Cauchy–Schwarz. -/
 private lemma abscissaOfAbsConv_qExpansion_coeff_Gamma1_one
     (f : _root_.ModularForm ((Gamma1 N).map (mapGL ℝ)) 1) :
     LSeries.abscissaOfAbsConv (fun n ↦ (qExpansion 1 f).coeff n) ≤ (1 : EReal) := by
@@ -205,10 +213,10 @@ namespace ModularFormClass
 
 variable {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} {F : Type*} [FunLike F ℍ ℂ]
 
-/-- **Coefficient bound for modular forms of weight at least three**: if `Γ` contains `Γ₁(N)`,
-then a modular form of weight `k ≥ 3` on `Γ` has `q`-expansion coefficients `O(n^(k-1))`. This
-sharpens Mathlib's `ModularFormClass.qExpansion_isBigO`, which gives `O(nᵏ)` for every
-arithmetic subgroup. -/
+/-- *Coefficient bound for modular forms of weight at least three*: if {lean}`Γ` contains
+$`\Gamma_1(N)`, then a modular form of weight $`k \ge 3` on {lean}`Γ` has $`q`-expansion
+coefficients $`O(n^{k-1})`. This sharpens Mathlib's {name}`ModularFormClass.qExpansion_isBigO`,
+which gives $`O(n^k)` for every arithmetic subgroup. -/
 theorem qExpansion_isBigO_of_Gamma1_le (hΓ : (Gamma1 N).map (mapGL ℝ) ≤ Γ) (hk : 3 ≤ k)
     [ModularFormClass F Γ k] (f : F) :
     (fun n ↦ (qExpansion 1 f).coeff n) =O[atTop] fun n : ℕ ↦ (n : ℝ) ^ (k - 1) := by
@@ -220,10 +228,11 @@ theorem qExpansion_isBigO_of_Gamma1_le (hΓ : (Gamma1 N).map (mapGL ℝ) ≤ Γ)
     ext; simp
   simpa only [hcoe, hexp, zpow_natCast] using h
 
-/-- **Coefficient bound for modular forms of weight at least two**: if `Γ` contains `Γ₁(N)`,
-then for every `ε > 0` a modular form of weight `k ≥ 2` on `Γ` has `q`-expansion coefficients
-`O(n^(k-1+ε))`. In weight `k ≥ 3` this follows from the sharper `qExpansion_isBigO_of_Gamma1_le`;
-in weight two the factor `n^ε` absorbs the divisor sums `σ₁(n)` of the Eisenstein series. -/
+/-- *Coefficient bound for modular forms of weight at least two*: if {lean}`Γ` contains
+$`\Gamma_1(N)`, then for every $`\varepsilon > 0` a modular form of weight $`k \ge 2` on {lean}`Γ`
+has $`q`-expansion coefficients $`O(n^{k-1+\varepsilon})`. In weight $`k \ge 3` this follows from
+the sharper {name}`qExpansion_isBigO_of_Gamma1_le`; in weight two the factor $`n^{\varepsilon}`
+absorbs the divisor sums $`\sigma_1(n)` of the Eisenstein series. -/
 theorem qExpansion_isBigO_rpow_of_Gamma1_le (hΓ : (Gamma1 N).map (mapGL ℝ) ≤ Γ) (hk : 2 ≤ k)
     {ε : ℝ} (hε : 0 < ε) [ModularFormClass F Γ k] (f : F) :
     (fun n ↦ (qExpansion 1 f).coeff n) =O[atTop] fun n : ℕ ↦ (n : ℝ) ^ ((k : ℝ) - 1 + ε) := by
@@ -242,10 +251,11 @@ theorem qExpansion_isBigO_rpow_of_Gamma1_le (hΓ : (Gamma1 N).map (mapGL ℝ) �
       ← Real.rpow_intCast, Int.cast_sub, Int.cast_one]
     exact Real.rpow_le_rpow_of_exponent_le hn' (by linarith)
 
-/-- **The sharp non-cuspidal abscissa** (Diamond–Shurman, Proposition 5.9.1): if `Γ` contains
-`Γ₁(N)`, then for every modular form of weight `k` on `Γ` the L-series of its period-`1`
-`q`-expansion coefficients (`qExpansion 1 f`) has abscissa of absolute convergence at most `k`
-(in nonpositive weight `k ≤ 0`, the abscissa is `⊥`). -/
+/-- *The sharp non-cuspidal abscissa* (Diamond–Shurman, Proposition 5.9.1): if {lean}`Γ` contains
+$`\Gamma_1(N)`, then for every modular form of weight {lean}`k` on {lean}`Γ` the L-series of its
+period-$`1` $`q`-expansion coefficients ({lean}`qExpansion 1 f`) has abscissa of absolute
+convergence at most {lean}`k` (in nonpositive weight $`k \le 0`, the abscissa is
+{lean}`(⊥ : EReal)`). -/
 theorem abscissaOfAbsConv_qExpansion_coeff_le_of_Gamma1_le
     (hΓ : (Gamma1 N).map (mapGL ℝ) ≤ Γ) [ModularFormClass F Γ k] (f : F) :
     LSeries.abscissaOfAbsConv (fun n ↦ (qExpansion 1 f).coeff n) ≤ ((k : ℝ) : EReal) := by
@@ -267,9 +277,9 @@ theorem abscissaOfAbsConv_qExpansion_coeff_le_of_Gamma1_le
     have hexp : (k : ℝ) + (y - k) / 2 - 1 = k - 1 + (y - k) / 2 := by ring
     simpa only [hexp] using qExpansion_isBigO_rpow_of_Gamma1_le hΓ hk2 hε f
 
-/-- If `Γ` contains `Γ₁(N)`, the L-series of the period-`1` `q`-expansion coefficients
-(`qExpansion 1 f`) of a modular form of weight `k` on `Γ` converges absolutely on the
-half-plane `Re s > k`. -/
+/-- If {lean}`Γ` contains $`\Gamma_1(N)`, the L-series of the period-$`1` $`q`-expansion
+coefficients ({lean}`qExpansion 1 f`) of a modular form of weight {lean}`k` on {lean}`Γ` converges
+absolutely on the half-plane $`\operatorname{Re} s > k`. -/
 theorem LSeriesSummable_qExpansion_coeff_of_Gamma1_le
     (hΓ : (Gamma1 N).map (mapGL ℝ) ≤ Γ) [ModularFormClass F Γ k] (f : F) {s : ℂ}
     (hs : (k : ℝ) < s.re) :

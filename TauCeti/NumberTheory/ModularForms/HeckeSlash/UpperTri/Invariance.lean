@@ -7,87 +7,101 @@ module
 
 public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.UpperTriFactorization
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariance of the upper-triangular Hecke sum at level-supported indices
 
-`UpperTri/Sum.lean` defines `heckeSlashUpperTri k p f = ∑_{b < p} f ∣[k] !![1, b; 0, p]`, and
-`UpperTri/Periodic.lean` shows it preserves invariance under the single matrix `T`. That is far
-short of an operator: to act on `M_k(Γ₁(N))` the sum has to preserve invariance under the whole
-group. This file proves the basic case when `p` divides the level, then obtains every index
-supported on the level by composing those basic sums.
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Sum` defines
+$`\operatorname{heckeSlashUpperTri}(k, p, f) = \sum_{b < p} f \mid_k \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix}`,
+and {module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Periodic` shows it
+preserves invariance under the single matrix $`T`. That is far short of an operator: to act on
+$`M_k(\Gamma_1(N))` the sum has to preserve invariance under the whole group. This file proves the
+basic case when $`p` divides the level, then obtains every index supported on the level by composing
+those basic sums.
 
 ## The permutation
 
-Write `γ = !![a, b; c, d] ∈ Γ₀(N)`, so `N ∣ c` and hence `p ∣ c`. Then
+Write $`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_0(N)`, so $`N \mid c` and
+hence $`p \mid c`. Then
 
-`!![1, j; 0, p] · γ = !![a + jc, b + jd; pc, pd]`,
+$`\begin{pmatrix} 1 & j \\ 0 & p \end{pmatrix} \cdot \gamma = \begin{pmatrix} a + jc & b + jd \\ pc & pd \end{pmatrix}`,
 
-and one asks for a factorisation `γ' · !![1, j'; 0, p]` with `γ' ∈ Γ₀(N)`. Matching entries forces
-`γ' = !![a + jc, b'; pc, d - cj']` and `p b' = b + jd - (a + jc) j'`, so `j'` must solve
+and one asks for a factorisation $`\gamma' \cdot \begin{pmatrix} 1 & j' \\ 0 & p \end{pmatrix}` with
+$`\gamma' \in \Gamma_0(N)`. Matching entries forces
+$`\gamma' = \begin{pmatrix} a + jc & b' \\ pc & d - cj' \end{pmatrix}` and
+$`p b' = b + jd - (a + jc) j'`, so $`j'` must solve
 
-`(a + jc) j' ≡ b + jd (mod p)`.
+$`(a + jc)(j') \equiv b + jd(\operatorname{mod}(p))`.
 
-That has a unique solution in `[0, p)` exactly when `a + jc` is invertible modulo `p`, and
-`upperTriShift p γ j` is it. On `Γ₀(p)` invertibility is automatic and uniform in `j`: `p ∣ c`
-collapses `a + jc` to `a`, and the determinant identity `ad - bc = 1` reduces to `ad ≡ 1 (mod p)`,
-exhibiting `d` as the inverse of `a`, so the solution takes the closed form
+That has a unique solution in $`[0, p)` exactly when $`a + jc` is invertible modulo $`p`, and
+$`\operatorname{upperTriShift}(p, \gamma, j)` is it. On $`\Gamma_0(p)` invertibility is automatic
+and uniform in $`j`: $`p \mid c` collapses $`a + jc` to $`a`, and the determinant identity
+$`ad - bc = 1` reduces to $`ad \equiv 1 (\operatorname{mod}(p))`, exhibiting $`d` as the inverse of
+$`a`, so the solution takes the closed form
 
-`j' = d b + j d² mod p`.
+$`j' = d b + j d^2 \bmod p`.
 
-It is a bijection of `Fin p` there, because `d²` is again invertible modulo `p`. Slashing
-therefore permutes the summands, and the sum is unchanged up to the scalar by which `γ'` acts
-on `f`.
+It is a bijection of {forward_lean}`Fin p` there, because $`d^2` is again invertible modulo $`p`.
+Slashing therefore permutes the summands, and the sum is unchanged up to the scalar by which
+$`\gamma'` acts on $`f`.
 
 The map is defined by the general formula rather than the closed one because the closed form is
-false off `Γ₀(p)`: when `p ∤ c` the entry `a + jc` varies with `j` and can vanish, and then the
-congruence has no solution at all. The definition and the general factorisation
-`HeckeRing.GL2.exists_mem_Gamma0_upperTriRep_mul_of_isUnit`, both imported from
-`TauCeti/NumberTheory/HeckeRing/GL2/Gamma0/UpperTriFactorization.lean`, are stated at exactly the
-offsets where it does — those with `a + jc` invertible.
+false off $`\Gamma_0(p)`: when $`p \nmid c` the entry $`a + jc` varies with $`j` and can vanish, and
+then the congruence has no solution at all. The definition and the general factorisation
+{name}`HeckeRing.GL2.exists_mem_Gamma0_upperTriRep_mul_of_isUnit`, both imported from
+{module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.UpperTriFactorization`, are stated at exactly the
+offsets where it does — those with $`a + jc` invertible.
 
-Two facts make that scalar behave. The new lower-right entry is `d - c j' ≡ d (mod N)`, so `γ'`
-has the *same* `Gamma0Map` value as `γ`; and if `γ ∈ Γ₁(N)` then `γ' ∈ Γ₁(N)`. So the hypothesis
-on `f` is only ever used at matrices congruent to `γ` in the relevant sense, which is what lets
-the nebentypus version below carry a fixed character.
+Two facts make that scalar behave. The new lower-right entry is
+$`d - c(j') \equiv d(\operatorname{mod}(N))`, so $`\gamma'` has the _same_
+{name (full := CongruenceSubgroup.Gamma0Map)}`Gamma0Map` value as $`\gamma`; and if
+$`\gamma \in \Gamma_1(N)` then $`\gamma' \in \Gamma_1(N)`. So the hypothesis on $`f` is only ever
+used at matrices congruent to $`\gamma` in the relevant sense, which is what lets the nebentypus
+version below carry a fixed character.
 
-⚠ `p ∣ N` is essential to the direct permutation argument, not a convenience. The general
-level-supported theorem below instead composes sums at prime divisors of `N`. When `p` is prime
-and `p ∤ N`, the classical double coset has one further left coset, represented by
-`!![p, 0; 0, 1]` up to a `Γ₀(N)` twist, and the sum over the upper-triangular representatives
-alone is *not* invariant.
+⚠ $`p \mid N` is essential to the direct permutation argument, not a convenience. The general
+level-supported theorem below instead composes sums at prime divisors of $`N`. When $`p` is prime
+and $`p \nmid N`, the classical double coset has one further left coset, represented by
+{forward_lean}`!![p, 0; 0, 1]` up to a $`\Gamma_0(N)` twist, and the sum over the upper-triangular
+representatives alone is _not_ invariant.
 
 ## Where the factorisation lives
 
-The offset map `HeckeRing.GL2.upperTriShift` and the coset factorisation it feeds —
-`exists_mem_Gamma0_upperTriRep_mul` and its two variants — are statements about matrices and
-congruence subgroups, with no slash action in them, and live in
-`NumberTheory/HeckeRing/GL2/Gamma0/UpperTriFactorization.lean`. This file imports them and
-supplies the analytic half.
+The offset map {name}`HeckeRing.GL2.upperTriShift` and the coset factorisation it feeds —
+{name (full := HeckeRing.GL2.exists_mem_Gamma0_upperTriRep_mul)}`exists_mem_Gamma0_upperTriRep_mul`
+and its two variants — are statements about matrices and congruence subgroups, with no slash action
+in them, and live in {module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.UpperTriFactorization`. This
+file imports them and supplies the analytic half.
 
 ## Main results
 
-* `HeckeRing.GL2.heckeSlashUpperTri_slash_mapGL_of_mem_Gamma0`: the equivariance, stated with an
-  arbitrary scalar so that both corollaries below are instances of it.
-* `HeckeRing.GL2.heckeSlashUpperTri_slash_mapGL_of_mem_Gamma1`: the sum of a `Γ₁(N)`-invariant
-  function is `Γ₁(N)`-invariant.
-* `HeckeRing.GL2.heckeSlashUpperTri_slash_mapGL_of_nebentypus`: the sum of a function with
-  nebentypus `χ` has nebentypus `χ`.
-* `HeckeRing.GL2.heckeSlashUpperTri_slash_mapGL_of_nebentypus_of_primeFactors_subset`: the same
-  conclusion for every index whose prime factors divide `N`.
+* {forward}`HeckeRing.GL2.heckeSlashUpperTri_slash_mapGL_of_mem_Gamma0`: the equivariance, stated
+  with an arbitrary scalar so that both corollaries below are instances of it.
+* {forward}`HeckeRing.GL2.heckeSlashUpperTri_slash_mapGL_of_mem_Gamma1`: the sum of a
+  $`\Gamma_1(N)`-invariant function is $`\Gamma_1(N)`-invariant.
+* {forward}`HeckeRing.GL2.heckeSlashUpperTri_slash_mapGL_of_nebentypus`: the sum of a function with
+  nebentypus $`\chi` has nebentypus $`\chi`.
+* {forward}`HeckeRing.GL2.heckeSlashUpperTri_slash_mapGL_of_nebentypus_of_primeFactors_subset`: the
+  same conclusion for every index whose prime factors divide $`N`.
 
 ## References
 
-The generality of the offset map follows the descent formalisation in the AINTLIB
-`LeanModularForms` project (`LeanModularForms/StrongMultiplicityOne/DescentCosets.lean`, Chris
-Birkbeck, commit `2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>), whose
-`descend_exists_fin_isUnit_mul_eq` and `descendCosetList_action_upper_tri_extra` solve the same
-congruence at each call site. No code is adapted from it.
+The generality of the offset map follows the descent formalisation in the AINTLIB LeanModularForms
+project ([LeanModularForms/StrongMultiplicityOne/DescentCosets.lean][DescentCosets], Chris Birkbeck,
+commit [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`), whose the source's
+existence lemma for unit-offset factorisations and the source's lemma on the upper-triangular action
+on descent cosets solve the same congruence at each call site. No code is adapted from it.
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §5.2.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.5.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §5.2.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.5.
+
+[DescentCosets]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/DescentCosets.lean
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -100,10 +114,11 @@ namespace HeckeRing.GL2
 
 variable {N p : ℕ}
 
-/-- **The upper-triangular sum is `Γ₀(N)`-equivariant at `p ∣ N`.** The hypothesis is imposed
-only at matrices of `Γ₀(N)` with the same lower-right entry modulo `N` as `γ`, which is all the
-factorisation ever produces; the scalar `u` is left free so that the two corollaries below —
-`Γ₁(N)`-invariance and nebentypus transport — are both instances. -/
+/-- *The upper-triangular sum is $`\Gamma_0(N)`-equivariant at $`p \mid N`.* The hypothesis is
+imposed only at matrices of $`\Gamma_0(N)` with the same lower-right entry modulo {lean}`N` as
+{lean}`γ`, which is all the factorisation ever produces; the scalar {lean}`u` is left free so that
+the two corollaries below — $`\Gamma_1(N)`-invariance and nebentypus transport — are both instances.
+-/
 theorem heckeSlashUpperTri_slash_mapGL_of_mem_Gamma0 (k : ℤ) (hpN : p ∣ N)
     {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) {f : ℍ → ℂ} {u : ℂ}
     (hf : ∀ δ ∈ Gamma0 N, ((δ 1 1 : ℤ) : ZMod N) = ((γ 1 1 : ℤ) : ZMod N) →
@@ -126,8 +141,8 @@ theorem heckeSlashUpperTri_slash_mapGL_of_mem_Gamma0 (k : ℤ) (hpN : p ∣ N)
     (fun j ↦ u • (f ∣[k] (upperTriRep p (upperTriShift p γ j) : GL (Fin 2) ℚ)))
     (fun j ↦ u • (f ∣[k] (upperTriRep p j : GL (Fin 2) ℚ))) fun _ ↦ rfl
 
-/-- **The upper-triangular sum preserves `Γ₁(N)`-invariance at `p ∣ N`** — the invariance that
-turns it into an operator on `M_k(Γ₁(N))`. -/
+/-- *The upper-triangular sum preserves $`\Gamma_1(N)`-invariance at $`p \mid N`* — the invariance
+that turns it into an operator on $`M_k(\Gamma_1(N))`. -/
 theorem heckeSlashUpperTri_slash_mapGL_of_mem_Gamma1 (k : ℤ) (hpN : p ∣ N)
     {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 N) {f : ℍ → ℂ}
     (hf : ∀ δ ∈ Gamma1 N, f ∣[k] (mapGL ℚ δ : GL (Fin 2) ℚ) = f) :
@@ -138,9 +153,9 @@ theorem heckeSlashUpperTri_slash_mapGL_of_mem_Gamma1 (k : ℤ) (hpN : p ∣ N)
       rw [hf δ (mem_Gamma1_iff.mpr ⟨hδ, hd.trans h11⟩), one_smul]
   rwa [one_smul] at h
 
-/-- **The upper-triangular sum preserves the nebentypus at `p ∣ N`**: if `f` transforms under
-`Γ₀(N)` by the character `χ`, so does `heckeSlashUpperTri k p f`. This is the function-level
-statement behind the fact that the operator preserves `M_k(N, χ)`. -/
+/-- *The upper-triangular sum preserves the nebentypus at $`p \mid N`*: if {lean}`f` transforms
+under $`\Gamma_0(N)` by the character {lean}`χ`, so does {lean}`heckeSlashUpperTri k p f`. This is
+the function-level statement behind the fact that the operator preserves $`M_k(N, \chi)`. -/
 theorem heckeSlashUpperTri_slash_mapGL_of_nebentypus (k : ℤ) (hpN : p ∣ N)
     (χ : (ZMod N)ˣ →* ℂˣ) (γ : ↥(Gamma0 N)) {f : ℍ → ℂ}
     (hf : ∀ δ : ↥(Gamma0 N), f ∣[k] (mapGL ℚ (δ : SL(2, ℤ)) : GL (Fin 2) ℚ)
@@ -152,11 +167,12 @@ theorem heckeSlashUpperTri_slash_mapGL_of_nebentypus (k : ℤ) (hpN : p ∣ N)
   have hmap : (Gamma0Map N).toHomUnits ⟨δ, hδ⟩ = (Gamma0Map N).toHomUnits γ := Units.ext hd
   rw [hf ⟨δ, hδ⟩, hmap]
 
-/-- **The upper-triangular sum preserves the nebentypus at every index supported on the level.**
-If `f` transforms under `Γ₀(N)` by the character `χ`, so does `heckeSlashUpperTri k n f`.
+/-- *The upper-triangular sum preserves the nebentypus at every index supported on the level.* If
+{lean}`f` transforms under $`\Gamma_0(N)` by the character {lean}`χ`, so does
+{lean}`heckeSlashUpperTri k n f`.
 
-The divisor case above does not apply directly at `n = q ^ 2`, since `Γ₀(N)` need not lie in
-`Γ₀(q ^ 2)`. Instead the index is peeled apart one prime at a time, and the composition law for
+The divisor case above does not apply directly at $`n = q^2`, since $`\Gamma_0(N)` need not lie in
+$`\Gamma_0(q^2)`. Instead the index is peeled apart one prime at a time, and the composition law for
 upper-triangular sums reduces to the divisor case. -/
 theorem heckeSlashUpperTri_slash_mapGL_of_nebentypus_of_primeFactors_subset (k : ℤ)
     (χ : (ZMod N)ˣ →* ℂˣ) (n : ℕ)

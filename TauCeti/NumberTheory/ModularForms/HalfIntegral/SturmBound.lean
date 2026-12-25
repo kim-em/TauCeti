@@ -8,39 +8,46 @@ module
 public import TauCeti.NumberTheory.ModularForms.HalfIntegral.QExpansion
 import TauCeti.NumberTheory.ModularForms.HalfIntegral.MulModularForm
 import TauCeti.NumberTheory.ModularForms.HalfIntegral.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sturm bound in half-integral weight
 
-Let `Γ ≤ Γ₀(4)` have finite index in `SL(2, ℤ)` and contain `T`, and let `f` be a form of weight
-`k + 1/2` on `Γ` with Fourier coefficients `a(n)`. If `a(n) = 0` for every `n` with
-`24 n ≤ (2k + 1) [SL(2, ℤ) : Γ]`, then `f = 0`. In particular a form is determined by its
-coefficients `a(n)` with `24 n ≤ (2k + 1) [SL(2, ℤ) : Γ]`; on `Γ₀(4)`, of index `6`, these are the
-`a(n)` with `n ≤ ⌊k/2⌋`.
+Let $`\Gamma \le \Gamma_0(4)` have finite index in $`\operatorname{SL}(2, \mathbb{Z})` and contain
+$`T`, and let $`f` be a form of weight $`k + 1/2` on $`\Gamma` with Fourier coefficients $`a(n)`. If
+$`a(n) = 0` for every $`n` with $`24 n \le (2k + 1) [\operatorname{SL}(2, \mathbb{Z}) : \Gamma]`,
+then $`f = 0`. In particular a form is determined by its coefficients $`a(n)` with
+$`24 n \le (2k + 1) [\operatorname{SL}(2, \mathbb{Z}) : \Gamma]`; on $`\Gamma_0(4)`, of index $`6`,
+these are the $`a(n)` with $`n \le \lfloor k/2\rfloor`.
 
-By the product law, `f²` transforms in integral weight `2k + 1` with the character
-`χ₄(d)^{2k+1}`, whose square is trivial, so `f⁴` is a modular form of weight `2(2k + 1)` on `Γ`.
-Its `q`-expansion is the fourth power of that of `f`, so it vanishes at `∞` to four times the
-order of `f`, which exceeds the integral-weight Sturm bound `2(2k + 1) [SL(2, ℤ) : Γ] / 12`
-(`ModularForm.sturm_bound_finiteIndex_SL2Z`).
+By the product law, $`f^2` transforms in integral weight $`2k + 1` with the character
+$`\chi_4(d)^{2k+1}`, whose square is trivial, so $`f^4` is a modular form of weight $`2(2k + 1)` on
+$`\Gamma`. Its $`q`-expansion is the fourth power of that of $`f`, so it vanishes at $`\infty` to
+four times the order of $`f`, which exceeds the integral-weight Sturm bound
+$`2(2k + 1) [\operatorname{SL}(2, \mathbb{Z}) : \Gamma] / 12`
+({name}`ModularForm.sturm_bound_finiteIndex_SL2Z`).
 
 ## Main definitions
 
-* `TauCeti.HalfIntegralForm.sturmLength k Γ`: one more than the Sturm bound
-  `(2k + 1) [SL(2, ℤ) : Γ] / 24`.
-* `TauCeti.HalfIntegralForm.sturmCoeffsₗ k Γ`: the first `sturmLength k Γ` Fourier coefficients,
-  as a linear map.
+* {forward_lean}`TauCeti.HalfIntegralForm.sturmLength k Γ`: one more than the Sturm bound
+  $`(2k + 1) [\operatorname{SL}(2, \mathbb{Z}) : \Gamma] / 24`.
+* {forward_lean}`TauCeti.HalfIntegralForm.sturmCoeffsₗ k Γ`: the first
+  {forward_lean (ns := TauCeti.HalfIntegralForm)}`sturmLength k Γ` Fourier coefficients, as a linear
+  map.
 
 ## Main results
 
-* `TauCeti.HalfIntegralForm.eq_zero_of_coeff_eq_zero`: the Sturm bound in half-integral weight.
-* `TauCeti.HalfIntegralForm.sturmCoeffsₗ_injective`: a form is determined by its first
-  `TauCeti.HalfIntegralForm.sturmLength k Γ` coefficients.
+* {forward}`TauCeti.HalfIntegralForm.eq_zero_of_coeff_eq_zero`: the Sturm bound in half-integral
+  weight.
+* {forward}`TauCeti.HalfIntegralForm.sturmCoeffsₗ_injective`: a form is determined by its first
+  {forward_lean}`TauCeti.HalfIntegralForm.sturmLength k Γ` coefficients.
 
 ## References
 
-* J. Sturm, *On the congruence of modular forms*, in *Number theory (New York, 1984–1985)*,
-  Lecture Notes in Math. **1240**, Springer, 1987, 275–280.
+* J. Sturm, _On the congruence of modular forms_, in _Number theory (New York, 1984–1985)_,
+  Lecture Notes in Math. *1240*, Springer, 1987, 275–280.
 -/
 
 public section
@@ -54,8 +61,9 @@ namespace HalfIntegralForm
 
 variable {k : ℕ} {Γ : Subgroup SL(2, ℤ)}
 
-/-- The fourth power of a form `f` of weight `k + 1/2` on `Γ ≤ Γ₀(4)`, a modular form of weight
-`2(2k+1)` on `Γ`: `f²` transforms with the character `χ₄(d)^{2k+1}`, whose square is trivial. -/
+/-- The fourth power of a form {lean}`f` of weight $`k + 1/2` on $`\Gamma \le \Gamma_0(4)`, a
+modular form of weight $`2(2k+1)` on {lean}`Γ`: $`f^2` transforms with the character
+$`\chi_4(d)^{2k+1}`, whose square is trivial. -/
 private noncomputable def fourthPow (hΓ : Γ ≤ Gamma0 4) (f : HalfIntegralForm k Γ) :
     ModularForm (Γ.map (mapGL ℝ)) ((k + k + 1 : ℤ) + (k + k + 1 : ℤ)) where
   toFun := (⇑f * ⇑f) * (⇑f * ⇑f)
@@ -78,9 +86,10 @@ private theorem coe_fourthPow (hΓ : Γ ≤ Gamma0 4) (f : HalfIntegralForm k Γ
     ⇑(fourthPow hΓ f) = (⇑f * ⇑f) * (⇑f * ⇑f) :=
   (rfl)
 
-/-- **The Sturm bound in half-integral weight.** Let `Γ ≤ Γ₀(4)` have finite index in `SL(2, ℤ)`
-and contain `T`. A form `f` of weight `k + 1/2` on `Γ` whose Fourier coefficients `a(n)` vanish
-for all `n` with `24 n ≤ (2k + 1) [SL(2, ℤ) : Γ]` is zero. -/
+/-- *The Sturm bound in half-integral weight.* Let $`\Gamma \le \Gamma_0(4)` have finite index in
+$`\operatorname{SL}(2, \mathbb{Z})` and contain $`T`. A form {lean}`f` of weight $`k + 1/2` on
+{lean}`Γ` whose Fourier coefficients $`a(n)` vanish for all $`n` with
+$`24 n \le (2k + 1) [\operatorname{SL}(2, \mathbb{Z}) : \Gamma]` is zero. -/
 theorem eq_zero_of_coeff_eq_zero [Γ.FiniteIndex] (hΓ : Γ ≤ Gamma0 4) (hT : ModularGroup.T ∈ Γ)
     {f : HalfIntegralForm k Γ} (hf : ∀ n : ℕ, 24 * n ≤ (2 * k + 1) * Γ.index → coeff f n = 0) :
     f = 0 := by
@@ -114,8 +123,9 @@ theorem eq_zero_of_coeff_eq_zero [Γ.FiniteIndex] (hΓ : Γ ≤ Gamma0 4) (hT : 
   rw [h, zero_apply]
 
 variable (k Γ) in
-/-- The number of Fourier coefficients that determine a form of weight `k + 1/2` on `Γ`: one more
-than the half-integral Sturm bound `(2k + 1) [SL(2, ℤ) : Γ] / 24`. -/
+/-- The number of Fourier coefficients that determine a form of weight $`k + 1/2` on {lean}`Γ`: one
+more than the half-integral Sturm bound
+$`(2k + 1) [\operatorname{SL}(2, \mathbb{Z}) : \Gamma] / 24`. -/
 noncomputable def sturmLength : ℕ :=
   (2 * k + 1) * Γ.index / 24 + 1
 
@@ -129,22 +139,22 @@ theorem lt_sturmLength_iff {n : ℕ} : n < sturmLength k Γ ↔ 24 * n ≤ (2 * 
   rw [sturmLength_def, Nat.lt_succ_iff, Nat.le_div_iff_mul_le (by norm_num), mul_comm]
 
 variable (k Γ) in
-/-- The first `TauCeti.HalfIntegralForm.sturmLength k Γ` Fourier coefficients of a form of weight
-`k + 1/2` on `Γ`, as a `ℂ`-linear map. By the Sturm bound it is injective
-(`TauCeti.HalfIntegralForm.sturmCoeffsₗ_injective`). -/
+/-- The first {lean}`TauCeti.HalfIntegralForm.sturmLength k Γ` Fourier coefficients of a form of
+weight $`k + 1/2` on {lean}`Γ`, as a $`\mathbb{C}`-linear map. By the Sturm bound it is injective
+({forward}`TauCeti.HalfIntegralForm.sturmCoeffsₗ_injective`). -/
 noncomputable def sturmCoeffsₗ : HalfIntegralForm k Γ →ₗ[ℂ] Fin (sturmLength k Γ) → ℂ where
   toFun f i := coeff f i
   map_add' f g := funext fun i ↦ coeff_add f g i
   map_smul' c f := funext fun i ↦ coeff_smul c f i
 
-/-- The `i`-th entry of `TauCeti.HalfIntegralForm.sturmCoeffsₗ k Γ f` is the `i`-th Fourier
-coefficient of `f`. -/
+/-- The {lean}`i`-th entry of {lean}`TauCeti.HalfIntegralForm.sturmCoeffsₗ k Γ f` is the
+{lean}`i`-th Fourier coefficient of {lean}`f`. -/
 @[simp]
 theorem sturmCoeffsₗ_apply (f : HalfIntegralForm k Γ) (i : Fin (sturmLength k Γ)) :
     sturmCoeffsₗ k Γ f i = coeff f i := by
   simp [sturmCoeffsₗ]
 
-/-- **A form of half-integral weight is determined by its coefficients up to the Sturm bound.** -/
+/-- *A form of half-integral weight is determined by its coefficients up to the Sturm bound.* -/
 theorem sturmCoeffsₗ_injective [Γ.FiniteIndex] (hΓ : Γ ≤ Gamma0 4) (hT : ModularGroup.T ∈ Γ) :
     Function.Injective (sturmCoeffsₗ k Γ) :=
   (injective_iff_map_eq_zero _).mpr fun f hf ↦ eq_zero_of_coeff_eq_zero hΓ hT fun n hn ↦ by

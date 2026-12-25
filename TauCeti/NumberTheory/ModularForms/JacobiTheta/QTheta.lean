@@ -14,36 +14,43 @@ import TauCeti.Analysis.Complex.Periodic.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Pair
 import TauCeti.NumberTheory.ModularForms.DedekindEta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inversion law of the theta product
 
-For `τ` in the upper half-plane write `q = e^{2π i τ}` and consider the theta product
-`θ_τ(z) = θ_q(e^{2π i z}) = (1 - e^{2π i z}) ∏_{n ≥ 1} (1 - qⁿ e^{2π i z}) (1 - qⁿ e^{-2π i z})`
-(`TauCeti.qTheta`) as a function of `z ∈ ℂ`. Up to an exponential factor and the Euler product
-`∏_{n ≥ 1} (1 - qⁿ)` it is Jacobi's odd theta function `θ₁`. This file proves its transformation
-under `τ ↦ -1/τ` (Jacobi's imaginary transformation), with the exact constant:
+For $`\tau` in the upper half-plane write $`q = e^{2\pi i \tau}` and consider the theta product
+$`\theta_{\tau}(z) = \theta_q(e^{2\pi i z}) = (1 - e^{2\pi i z}) \prod_{n \ge 1} (1 - q^n e^{2\pi i z}) (1 - q^n e^{-2\pi i z})`
+({name}`TauCeti.qTheta`) as a function of $`z \in \mathbb{C}`. Up to an exponential factor and the
+Euler product $`\prod_{n \ge 1} (1 - q^n)` it is Jacobi's odd theta function $`\theta_1`. This file
+proves its transformation under $`\tau \mapsto -1/\tau` (Jacobi's imaginary transformation), with
+the exact constant:
 
-  `θ_{-1/τ}(z/τ) = -i e^{π i ((z² + z + 1/6)/τ + τ/6 - z)} θ_τ(z)`.
+  $`\theta_{-1/\tau}(z/\tau) = -i e^{\pi i ((z^2 + z + 1/6)/\tau + \tau/6 - z)} \theta_{\tau}(z)`.
 
-This is the analytic input for the transformation of Siegel functions under `S = [[0, -1], [1, 0]]`.
+This is the analytic input for the transformation of Siegel functions under
+$`S = [[0, -1], [1, 0]]`.
 
-The proof compares the two sides as entire functions of `z`. Both vanish exactly on the lattice
-`ℤ τ + ℤ`, to first order, and both are multiplied by `-e^{2π i (z + 1)/τ}` under `z ↦ z + 1` and
-are invariant under `z ↦ z + τ`. Their quotient therefore extends to an entire doubly periodic
-function, which is bounded and hence constant by Liouville's theorem. The constant is the ratio of
-the derivatives at `z = 0`, which are `-2π i` times squares of Euler products; these are values of
-the Dedekind eta function, and the transformation `η(-1/τ)² = -i τ η(τ)²` evaluates it.
+The proof compares the two sides as entire functions of $`z`. Both vanish exactly on the lattice
+$`\mathbb{Z} \tau + \mathbb{Z}`, to first order, and both are multiplied by
+$`-e^{2\pi i (z + 1)/\tau}` under $`z \mapsto z + 1` and are invariant under $`z \mapsto z + \tau`.
+Their quotient therefore extends to an entire doubly periodic function, which is bounded and hence
+constant by Liouville's theorem. The constant is the ratio of the derivatives at $`z = 0`, which are
+$`-2\pi i` times squares of Euler products; these are values of the Dedekind eta function, and the
+transformation $`\eta(-1/\tau)^2 = -i \tau \eta(\tau)^2` evaluates it.
 
 ## Main results
 
-* `TauCeti.qTheta_exp_neg_one_div`: the inversion law above.
+* {forward}`TauCeti.qTheta_exp_neg_one_div`: the inversion law above.
 
 ## References
 
-* D. Mumford, *Tata Lectures on Theta I*, Progress in Mathematics 28, Birkhäuser, 1983, Chapter I,
-  §§7 and 14 (the product formula for `θ₁` and its transformation under `τ ↦ -1/τ`).
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, §21.51 (Jacobi's imaginary
+* D. Mumford, _Tata Lectures on Theta I_, Progress in Mathematics 28, Birkhäuser, 1983, Chapter I,
+  §§7 and 14 (the product formula for $`\theta_1` and its transformation under
+  $`\tau \mapsto -1/\tau`).
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, §21.51 (Jacobi's imaginary
   transformation, by comparing zeros and quasi-periods).
 -/
 
@@ -58,14 +65,14 @@ section Inversion
 
 variable {τ : ℂ}
 
-/-! ### The two sides of the inversion law as functions of `z` -/
+/-! ### The two sides of the inversion law as functions of $`z` -/
 
-/-- The left-hand side `θ_{-1/τ}(z/τ)` of the inversion law. -/
+/-- The left-hand side $`\theta_{-1/\tau}(z/\tau)` of the inversion law. -/
 private noncomputable def thetaInv (τ z : ℂ) : ℂ :=
   qTheta (cexp (2 * π * I * (-1 / τ))) (cexp (2 * π * I * (z / τ)))
 
 /-- The right-hand side of the inversion law without its constant:
-`e^{π i (z²/τ + z/τ - z)} θ_τ(z)`. -/
+$`e^{\pi i (z^2/\tau + z/\tau - z)} \theta_{\tau}(z)`. -/
 private noncomputable def thetaExp (τ z : ℂ) : ℂ :=
   cexp (π * I * (z ^ 2 / τ + z / τ - z)) * qTheta (cexp (2 * π * I * τ)) (cexp (2 * π * I * z))
 
@@ -88,8 +95,8 @@ private theorem thetaInv_add_self (hτ : 0 < τ.im) (z : ℂ) : thetaInv τ (z +
     rw [add_div, div_self hτ₀, mul_add, mul_one, Complex.exp_add, exp_two_pi_mul_I, mul_one]
   rw [thetaInv, thetaInv, h]
 
-/-- Under `z ↦ z + 1` both sides are multiplied by `-e^{2π i (z + 1)/τ}`; this is the
-quasi-periodicity of `θ_{-1/τ}` under translation by `-1/τ`. -/
+/-- Under $`z \mapsto z + 1` both sides are multiplied by $`-e^{2\pi i (z + 1)/\tau}`; this is the
+quasi-periodicity of $`\theta_{-1/\tau}` under translation by $`-1/\tau`. -/
 private theorem thetaInv_add_one (hτ : 0 < τ.im) (z : ℂ) :
     thetaInv τ (z + 1) = -cexp (2 * π * I * ((z + 1) / τ)) * thetaInv τ z := by
   have hτ₀ : τ ≠ 0 := fun h ↦ by simp [h] at hτ
@@ -130,7 +137,7 @@ private theorem thetaExp_add_one (hτ : 0 < τ.im) (z : ℂ) :
     ring
   rw [thetaExp, thetaExp, hq, he, mul_assoc]
 
-/-- Away from the lattice `ℤ τ + ℤ` the right-hand side does not vanish. -/
+/-- Away from the lattice $`\mathbb{Z} \tau + \mathbb{Z}` the right-hand side does not vanish. -/
 private theorem thetaExp_ne_zero (hτ : 0 < τ.im) {z : ℂ}
     (hz : z ∉ (UpperHalfPlane.periodPair ⟨τ, hτ⟩).lattice) : thetaExp τ z ≠ 0 := by
   refine mul_ne_zero (exp_ne_zero _)
@@ -146,14 +153,14 @@ private theorem thetaExp_ne_zero (hτ : 0 < τ.im) {z : ℂ}
 
 /-! ### The constant -/
 
-/-- The Euler product `∏_{n ≥ 1} (1 - qⁿ)` is `e^{-2π i τ / 24} η(τ)`. -/
+/-- The Euler product $`\prod_{n \ge 1} (1 - q^n)` is $`e^{-2\pi i \tau / 24} \eta(\tau)`. -/
 private theorem tprod_one_sub_pow_eq_exp_mul_eta (τ : ℂ) :
     ∏' n : ℕ, (1 - cexp (2 * π * I * τ) ^ (n + 1)) = cexp (-(2 * π * I * τ / 24)) * η τ := by
   rw [ModularForm.eta_eq_exp_mul_tprod, ← mul_assoc, ← Complex.exp_add, neg_add_cancel,
     Complex.exp_zero, one_mul]
 
-/-- The derivatives at `z = 0` of the two sides are in the ratio
-`-i e^{π i (1/(6τ) + τ/6)}`. -/
+/-- The derivatives at $`z = 0` of the two sides are in the ratio
+$`-i e^{\pi i (1/(6\tau) + \tau/6)}`. -/
 private theorem hasDerivAt_thetaInv_zero (hτ : 0 < τ.im) :
     HasDerivAt (thetaInv τ) (-I * cexp (π * I * (1 / 6 / τ + τ / 6)) *
       (-(2 * π * I) * (∏' n : ℕ, (1 - cexp (2 * π * I * τ) ^ (n + 1))) ^ 2)) 0 := by
@@ -188,7 +195,7 @@ private theorem hasDerivAt_thetaExp_zero (hτ : 0 < τ.im) :
 
 /-! ### Liouville's theorem -/
 
-/-- **The inversion law of the theta product**, as an equality of entire functions. -/
+/-- *The inversion law of the theta product*, as an equality of entire functions. -/
 private theorem thetaInv_eq (hτ : 0 < τ.im) (z : ℂ) :
     thetaInv τ z = -I * cexp (π * I * (1 / 6 / τ + τ / 6)) * thetaExp τ z := by
   classical
@@ -242,10 +249,10 @@ private theorem thetaInv_eq (hτ : 0 < τ.im) (z : ℂ) :
   exact congrFun (hA.continuous.ext_on (L.countable_lattice.dense_compl ℂ)
     (continuous_const.mul hB.continuous) hoff) z
 
-/-- **Jacobi's imaginary transformation of the theta product.** For `τ` in the upper half-plane
-and every `z ∈ ℂ`,
-`θ_{-1/τ}(z/τ) = -i e^{π i ((z² + z + 1/6)/τ + τ/6 - z)} θ_τ(z)`, where
-`θ_τ(z) = θ_q(e^{2π i z})` with `q = e^{2π i τ}`. -/
+/-- *Jacobi's imaginary transformation of the theta product.* For {lean}`τ` in the upper half-plane
+and every $`z \in \mathbb{C}`,
+$`\theta_{-1/\tau}(z/\tau) = -i e^{\pi i ((z^2 + z + 1/6)/\tau + \tau/6 - z)} \theta_{\tau}(z)`,
+where $`\theta_{\tau}(z) = \theta_q(e^{2\pi i z})` with $`q = e^{2\pi i \tau}`. -/
 theorem qTheta_exp_neg_one_div (hτ : 0 < τ.im) (z : ℂ) :
     qTheta (cexp (2 * π * I * (-1 / τ))) (cexp (2 * π * I * (z / τ))) =
       -I * cexp (π * I * ((z ^ 2 + z + 1 / 6) / τ + τ / 6 - z)) *

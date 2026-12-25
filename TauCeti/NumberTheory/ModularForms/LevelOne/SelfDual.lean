@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 public import TauCeti.NumberTheory.ModularForms.SelfDual
 
+set_option doc.verso true
+
 /-!
 # Self-duality of level-one Eisenstein series
 
@@ -15,8 +17,9 @@ Their rational Fourier expansions descend to real power series.
 
 ## Provenance
 
-Ramin Takloo-Bighash and Xiangmiao Yin applied their real Fourier expansion criterion
-to the normalized level-one Eisenstein series in [Tau Ceti #53242](https://github.com/TauCetiProject/TauCeti/pull/53242).
+Ramin Takloo-Bighash and Xiangmiao Yin applied their real Fourier expansion criterion to the
+normalized level-one Eisenstein series in [Tau Ceti
+#53242](https://github.com/TauCetiProject/TauCeti/pull/53242).
 -/
 
 public section

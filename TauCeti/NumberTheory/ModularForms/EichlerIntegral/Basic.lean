@@ -9,55 +9,62 @@ public import Mathlib.NumberTheory.ModularForms.Derivative
 public import Mathlib.NumberTheory.ModularForms.QExpansion
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Eichler integral of a cusp form
 
-For a function `f` on `ℍ` with `q`-expansion `f = ∑ aₘ qᵐ` at width `h` (where
-`q = exp (2πiτ / h)`), the `n`-fold **Eichler integral** is the termwise antiderivative
+For a function $`f` on $`\mathbb{H}` with $`q`-expansion $`f = \sum a_m q^m` at width $`h` (where
+$`q = \exp(2\pi i \tau / h)`), the $`n`-fold *Eichler integral* is the termwise antiderivative
 
-`E_n f = ∑ (h / m)ⁿ aₘ qᵐ`
+$`E_n f = \sum (h / m)^n a_m q^m`
 
-for the normalized derivative `D = (2πi)⁻¹ d/dτ` of `Derivative.normalizedDerivOfComplex`, which
-acts on `qᵐ` as multiplication by `m / h`. For `n ≥ 1` the constant term is dropped (the
-coefficient `(h / 0)ⁿ` is `0`), so `E_n f` vanishes at `i∞`, and differentiating `n` times returns
-`f` minus its constant term. For a cusp form `f` of weight `k ≥ 2` the function `E_{k-1} f` is the
-classical Eichler integral of `f`, a `(k - 1)`-fold antiderivative: `D^{k-1} E_{k-1} f = f`.
-Classically, the failure of the Eichler integral to transform in weight `2 - k` is a polynomial
-whose coefficients are periods of `f`, which is how vanishing periods force a cusp form to vanish
-(the injectivity of the Eichler–Shimura period map); that transformation law is not part of this
-file.
+for the normalized derivative $`D = (2\pi i)^{-1} \frac{d}{d\tau}` of
+{name}`Derivative.normalizedDerivOfComplex`, which acts on $`q^m` as multiplication by $`m / h`. For
+$`n \ge 1` the constant term is dropped (the coefficient $`(h / 0)^n` is $`0`), so $`E_n f` vanishes
+at $`i\infty`, and differentiating $`n` times returns $`f` minus its constant term. For a cusp form
+$`f` of weight $`k \ge 2` the function $`E_{k-1} f` is the classical Eichler integral of $`f`, a
+$`(k - 1)`-fold antiderivative: $`D^{k-1} E_{k-1} f = f`. Classically, the failure of the Eichler
+integral to transform in weight $`2 - k` is a polynomial whose coefficients are periods of $`f`,
+which is how vanishing periods force a cusp form to vanish (the injectivity of the Eichler–Shimura
+period map); that transformation law is not part of this file.
 
 ## Main definitions
 
-* `TauCeti.eichlerIntegral h n f`: the `n`-fold Eichler integral `∑ (h / m)ⁿ aₘ qᵐ`.
+* {forward_lean}`TauCeti.eichlerIntegral h n f`: the $`n`-fold Eichler integral
+  $`\sum (h / m)^n a_m q^m`.
 
 ## Main results
 
-* `TauCeti.eichlerIntegral_zero`, `TauCeti.eichlerIntegral_add`,
-  `TauCeti.eichlerIntegral_smul`, `TauCeti.eichlerIntegral_neg`: linearity under the appropriate
-  analytic hypotheses.
-* `TauCeti.hasSum_eichlerIntegral`: the defining series converges to
-  `eichlerIntegral h n f` at every point of `ℍ`.
-* `TauCeti.qExpansion_eichlerIntegral_coeff`: the `q`-expansion coefficients of
-  `eichlerIntegral h n f` are `(h / m)ⁿ aₘ`.
-* `TauCeti.mdifferentiable_eichlerIntegral`: the Eichler integral is holomorphic on `ℍ`.
-* `TauCeti.isZeroAtImInfty_eichlerIntegral`: for `n ≥ 1` it vanishes at `i∞`.
-* `TauCeti.normalizedDerivOfComplex_eichlerIntegral_add_two`,
-  `TauCeti.normalizedDerivOfComplex_eichlerIntegral_one`: `D E_{n+2} f = E_{n+1} f` and
-  `D E_1 f = f - a₀`.
-* `TauCeti.iterate_normalizedDerivOfComplex_eichlerIntegral`: `D^{n+1} E_{n+1} f = f - a₀`.
-* `TauCeti.CuspFormClass.iterate_normalizedDerivOfComplex_eichlerIntegral`: for a cusp form,
-  `D^{n+1} E_{n+1} f = f`.
+* {forward}`TauCeti.eichlerIntegral_zero`, {forward}`TauCeti.eichlerIntegral_add`,
+  {forward}`TauCeti.eichlerIntegral_smul`, {forward}`TauCeti.eichlerIntegral_neg`: linearity under
+  the appropriate analytic hypotheses.
+* {forward}`TauCeti.hasSum_eichlerIntegral`: the defining series converges to
+  {forward_lean (ns := TauCeti.CuspFormClass)}`eichlerIntegral h n f` at every point of
+  $`\mathbb{H}`.
+* {forward}`TauCeti.qExpansion_eichlerIntegral_coeff`: the $`q`-expansion coefficients of
+  {forward_lean (ns := TauCeti.CuspFormClass)}`eichlerIntegral h n f` are $`(h / m)^n a_m`.
+* {forward}`TauCeti.mdifferentiable_eichlerIntegral`: the Eichler integral is holomorphic on
+  $`\mathbb{H}`.
+* {forward}`TauCeti.isZeroAtImInfty_eichlerIntegral`: for $`n \ge 1` it vanishes at $`i\infty`.
+* {forward}`TauCeti.normalizedDerivOfComplex_eichlerIntegral_add_two`,
+  {forward}`TauCeti.normalizedDerivOfComplex_eichlerIntegral_one`: $`D E_{n+2} f = E_{n+1} f` and
+  $`D E_1 f = f - a_0`.
+* {forward}`TauCeti.iterate_normalizedDerivOfComplex_eichlerIntegral`:
+  $`D^{n+1} E_{n+1} f = f - a_0`.
+* {forward}`TauCeti.CuspFormClass.iterate_normalizedDerivOfComplex_eichlerIntegral`: for a cusp
+  form, $`D^{n+1} E_{n+1} f = f`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §8.2.
-* M. Eichler, *Eine Verallgemeinerung der Abelschen Integrale*, Math. Z. **67** (1957), 267–298.
-* The AINTLIB `LeanModularForms` project, `ModularSymbols/EichlerInjective.lean`
-  (`eichlerCoeff`, `bol_iterated_eichler`), whose coefficient normalization `aₘ / m^{k-1}` is the
-  width-one case of the one used here.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §8.2.
+* M. Eichler, _Eine Verallgemeinerung der Abelschen Integrale_, Math. Z. *67* (1957), 267–298.
+* The AINTLIB LeanModularForms project, file ModularSymbols/EichlerInjective.lean (the source's
+  Eichler coefficient definition, the source's iterated Bol identity for the Eichler integral),
+  whose coefficient normalization $`a_m / m^{k-1}` is the width-one case of the one used here.
 -/
 
 public noncomputable section
@@ -72,16 +79,18 @@ namespace TauCeti
 
 variable {h : ℝ} {f : ℍ → ℂ}
 
-/-- The `n`-fold **Eichler integral** of `f : ℍ → ℂ` at width `h`: the series
-`∑ (h / m)ⁿ aₘ qᵐ`, where `aₘ` are the coefficients of `qExpansion h f` and `q = 𝕢 h τ`.
-It is the termwise `n`-fold antiderivative of the `q`-expansion of `f` for the normalized
-derivative `D = (2πi)⁻¹ d/dτ`, with the constant term dropped when `n ≥ 1`. For a cusp form of
-weight `k ≥ 2`, `eichlerIntegral h (k - 1) f` is the classical Eichler integral of `f`. -/
+/-- The {lean}`n`-fold *Eichler integral* of $`f : \mathbb{H} \to \mathbb{C}` at width {lean}`h`:
+the series $`\sum (h / m)^n a_m q^m`, where $`a_m` are the coefficients of {lean}`qExpansion h f`
+and $`q = \mathbb{q} h \tau`. It is the termwise {lean}`n`-fold antiderivative of the $`q`-expansion
+of {lean}`f` for the normalized derivative $`D = (2\pi i)^{-1} \frac{d}{d\tau}`, with the constant
+term dropped when $`n \ge 1`. For a cusp form of weight $`k \ge 2`,
+{forward_lean}`eichlerIntegral h (k - 1) f` is the classical Eichler integral of {lean}`f`. -/
 def eichlerIntegral (h : ℝ) (n : ℕ) (f : ℍ → ℂ) (τ : ℍ) : ℂ :=
   ∑' m : ℕ, ((h : ℂ) / m) ^ n * (qExpansion h f).coeff m * 𝕢 h τ ^ m
 
-/-- A term of the Eichler series is bounded by `hⁿ` times the corresponding term of the
-`q`-expansion: the rescaling factor `h / m` has norm at most `h` (it is `0` at `m = 0`). -/
+/-- A term of the Eichler series is bounded by $`h^n` times the corresponding term of the
+{lean}`q`-expansion: the rescaling factor $`h / m` has norm at most {lean}`h` (it is $`0` at
+$`m = 0`). -/
 private lemma norm_eichlerTerm_le (hh : 0 < h) (n m : ℕ) (a q : ℂ) :
     ‖((h : ℂ) / m) ^ n * a * q ^ m‖ ≤ h ^ n * (‖a‖ * ‖q‖ ^ m) := by
   rw [norm_mul, norm_mul, norm_pow, norm_pow, ← mul_assoc]
@@ -91,7 +100,7 @@ private lemma norm_eichlerTerm_le (hh : 0 < h) (n m : ℕ) (a q : ℂ) :
   · rw [norm_div, Complex.norm_real, Complex.norm_natCast, Real.norm_of_nonneg hh.le]
     exact div_le_self hh.le (by exact_mod_cast hm)
 
-/-- **The defining series of the Eichler integral converges** at every point of `ℍ`. -/
+/-- *The defining series of the Eichler integral converges* at every point of $`\mathbb{H}`. -/
 theorem hasSum_eichlerIntegral (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f) (n : ℕ) (τ : ℍ) :
     HasSum (fun m : ℕ ↦ ((h : ℂ) / m) ^ n * (qExpansion h f).coeff m * 𝕢 h τ ^ m)
@@ -123,7 +132,7 @@ theorem eichlerIntegral_neg (hf : AnalyticAt ℂ (cuspFunction h f) 0) (n : ℕ)
     eichlerIntegral h n (-f) = -eichlerIntegral h n f := by
   simpa only [neg_one_smul] using eichlerIntegral_smul hf n (-1)
 
-/-- The Eichler integral is additive on holomorphic periodic functions bounded at `i∞`. -/
+/-- The Eichler integral is additive on holomorphic periodic functions bounded at $`i\infty`. -/
 theorem eichlerIntegral_add {g : ℍ → ℂ} (hh : 0 < h)
     (hfper : Periodic (f ∘ ofComplex) h) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f)
     (hgper : Periodic (g ∘ ofComplex) h) (hghol : MDiff g) (hgbdd : IsBoundedAtImInfty g)
@@ -136,7 +145,7 @@ theorem eichlerIntegral_add {g : ℍ → ℂ} (hh : 0 < h)
       (hasSum_eichlerIntegral hh hgper hghol hgbdd n τ)).tsum_eq
 
 /-- The Eichler integral commutes with subtraction on holomorphic periodic functions bounded
-at `i∞`. -/
+at $`i\infty`. -/
 theorem eichlerIntegral_sub {g : ℍ → ℂ} (hh : 0 < h)
     (hfper : Periodic (f ∘ ofComplex) h) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f)
     (hgper : Periodic (g ∘ ofComplex) h) (hghol : MDiff g) (hgbdd : IsBoundedAtImInfty g)
@@ -148,13 +157,13 @@ theorem eichlerIntegral_sub {g : ℍ → ℂ} (hh : 0 < h)
     using ((hasSum_eichlerIntegral hh hfper hfhol hfbdd n τ).sub
       (hasSum_eichlerIntegral hh hgper hghol hgbdd n τ)).tsum_eq
 
-/-- The `0`-fold Eichler integral is the function itself. -/
+/-- The $`0`-fold Eichler integral is the function itself. -/
 theorem eichlerIntegral_order_zero (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f) : eichlerIntegral h 0 f = f :=
   funext fun τ ↦ (hasSum_eichlerIntegral hh hfper hfhol hfbdd 0 τ).unique (by
     simpa using hasSum_qExpansion hh hfper hfhol hfbdd τ)
 
-/-- The Eichler integral has the same period `h` as the `q`-parameter. -/
+/-- The Eichler integral has the same period {lean}`h` as the $`q`-parameter. -/
 theorem periodic_eichlerIntegral_comp_ofComplex (n : ℕ) :
     Periodic (eichlerIntegral h n f ∘ ofComplex) h := by
   by_cases hh : h = 0
@@ -164,8 +173,8 @@ theorem periodic_eichlerIntegral_comp_ofComplex (n : ℕ) :
     UpperHalfPlane.periodic_qParam_comp_ofComplex.comp
       (fun q : ℂ ↦ ∑' m : ℕ, ((h : ℂ) / m) ^ n * (qExpansion h f).coeff m * q ^ m)
 
-/-- On a half-plane `ε < im w` the terms of the Eichler series are dominated by a summable
-sequence independent of `w`. -/
+/-- On a half-plane {lean}`ε < im w` the terms of the Eichler series are dominated by a summable
+sequence independent of {lean}`w`. -/
 private lemma norm_eichlerTerm_le_of_lt_im (hh : 0 < h) (n m : ℕ) (a : ℂ) {ε : ℝ} {w : ℂ}
     (hw : ε < w.im) :
     ‖((h : ℂ) / m) ^ n * a * 𝕢 h w ^ m‖ ≤ h ^ n * (‖a‖ * Real.exp (-2 * π * ε / h) ^ m) := by
@@ -173,8 +182,8 @@ private lemma norm_eichlerTerm_le_of_lt_im (hh : 0 < h) (n m : ℕ) (a : ℂ) {�
   gcongr
   exact ((Periodic.norm_qParam_lt_iff hh ε w).mpr hw).le
 
-/-- The Eichler series, as a function on `ℂ`, is differentiable on the upper half-plane, and its
-derivative is the termwise derivative. -/
+/-- The Eichler series, as a function on $`\mathbb{C}`, is differentiable on the upper half-plane,
+and its derivative is the termwise derivative. -/
 private lemma eichlerSeries_hasSum_deriv (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f) (n : ℕ) {z : ℂ} (hz : 0 < z.im) :
     DifferentiableAt ℂ
@@ -213,23 +222,23 @@ private lemma eichlerSeries_hasSum_deriv (hh : 0 < h) (hfper : Periodic (f ∘ o
       ring
   exact ((hpow.const_mul _).deriv).symm
 
-/-- The Eichler integral, read on `ℂ` through `ofComplex`, agrees with its defining series near
-every point of the upper half-plane. -/
+/-- The Eichler integral, read on $`\mathbb{C}` through {name}`ofComplex`, agrees with its defining
+series near every point of the upper half-plane. -/
 private lemma eichlerIntegral_comp_ofComplex_eventuallyEq (n : ℕ) (τ : ℍ) :
     eichlerIntegral h n f ∘ ofComplex =ᶠ[𝓝 (τ : ℂ)]
       fun w : ℂ ↦ ∑' m : ℕ, ((h : ℂ) / m) ^ n * (qExpansion h f).coeff m * 𝕢 h w ^ m := by
   filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.im_pos] with w hw
   simp [eichlerIntegral, ofComplex_apply_of_im_pos hw]
 
-/-- **The Eichler integral is holomorphic** on `ℍ`. -/
+/-- *The Eichler integral is holomorphic* on $`\mathbb{H}`. -/
 theorem mdifferentiable_eichlerIntegral (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f) (n : ℕ) :
     MDiff (eichlerIntegral h n f) := fun τ ↦
   mdifferentiableAt_iff.mpr <| (eichlerSeries_hasSum_deriv hh hfper hfhol hfbdd n
     τ.im_pos).1.congr_of_eventuallyEq (eichlerIntegral_comp_ofComplex_eventuallyEq n τ)
 
-/-- **The Eichler integral vanishes at `i∞`** once at least one antiderivative is taken: its
-`q`-expansion has no constant term. -/
+/-- *The Eichler integral vanishes at $`i\infty`* once at least one antiderivative is taken: its
+$`q`-expansion has no constant term. -/
 theorem isZeroAtImInfty_eichlerIntegral (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f) (n : ℕ) :
     IsZeroAtImInfty (eichlerIntegral h (n + 1) f) := by
@@ -237,7 +246,8 @@ theorem isZeroAtImInfty_eichlerIntegral (hh : 0 < h) (hfper : Periodic (f ∘ of
     (c := fun m ↦ ((h : ℂ) / m) ^ (n + 1) * (qExpansion h f).coeff m)
     (by simpa using hasSum_eichlerIntegral hh hfper hfhol hfbdd (n + 1))
 
-/-- **The `q`-expansion of the Eichler integral**: its `m`-th coefficient is `(h / m)ⁿ aₘ`. -/
+/-- *The $`q`-expansion of the Eichler integral*: its {lean}`m`-th coefficient is $`(h / m)^n a_m`.
+-/
 theorem qExpansion_eichlerIntegral_coeff (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f) (n m : ℕ) :
     (qExpansion h (eichlerIntegral h n f)).coeff m =
@@ -252,7 +262,7 @@ theorem qExpansion_eichlerIntegral_coeff (hh : 0 < h) (hfper : Periodic (f ∘ o
       (isBoundedAtImInfty_of_hasSum_qExpansion hh hE)) hE m).symm
 
 /-- The normalized derivative acts on the Eichler series termwise, as multiplication of the
-`m`-th term by `m / h`. -/
+$`m`-th term by $`m / h`. -/
 private lemma hasSum_normalizedDerivOfComplex_eichlerIntegral (hh : 0 < h)
     (hfper : Periodic (f ∘ ofComplex) h) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f)
     (n : ℕ) (τ : ℍ) :
@@ -264,8 +274,8 @@ private lemma hasSum_normalizedDerivOfComplex_eichlerIntegral (hh : 0 < h)
     (2 * π * I)⁻¹ using 2 with m
   field_simp
 
-/-- The rescaling factors of consecutive Eichler integrals differ by the factor `m / h` that
-`D` produces, away from the constant term. -/
+/-- The rescaling factors of consecutive Eichler integrals differ by the factor $`m / h` that
+$`D` produces, away from the constant term. -/
 private lemma natCast_div_mul_div_natCast_pow_succ (hh : h ≠ 0) {m : ℕ} (hm : m ≠ 0) (n : ℕ) :
     (m / h) * ((h : ℂ) / m) ^ (n + 1) = ((h : ℂ) / m) ^ n := by
   have hh' : (h : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hh
@@ -273,8 +283,8 @@ private lemma natCast_div_mul_div_natCast_pow_succ (hh : h ≠ 0) {m : ℕ} (hm 
   rw [pow_succ]
   field_simp
 
-/-- **Differentiating an Eichler integral of order at least two** lowers the order by one:
-`D E_{n+2} f = E_{n+1} f`. -/
+/-- *Differentiating an Eichler integral of order at least two* lowers the order by one:
+$`D E_{n+2} f = E_{n+1} f`. -/
 theorem normalizedDerivOfComplex_eichlerIntegral_add_two (hh : 0 < h)
     (hfper : Periodic (f ∘ ofComplex) h) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f)
     (n : ℕ) : D (eichlerIntegral h (n + 2) f) = eichlerIntegral h (n + 1) f := by
@@ -285,8 +295,8 @@ theorem normalizedDerivOfComplex_eichlerIntegral_add_two (hh : 0 < h)
   · simp
   · rw [natCast_div_mul_div_natCast_pow_succ hh.ne' hm]
 
-/-- **Differentiating the first Eichler integral** returns the function minus its constant term:
-`D E_1 f = f - a₀`. -/
+/-- *Differentiating the first Eichler integral* returns the function minus its constant term:
+$`D E_1 f = f - a_0`. -/
 theorem normalizedDerivOfComplex_eichlerIntegral_one (hh : 0 < h)
     (hfper : Periodic (f ∘ ofComplex) h) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f) :
     D (eichlerIntegral h 1 f) = fun τ ↦ f τ - (qExpansion h f).coeff 0 := by
@@ -299,8 +309,8 @@ theorem normalizedDerivOfComplex_eichlerIntegral_one (hh : 0 < h)
   · rw [natCast_div_mul_div_natCast_pow_succ hh.ne' hm]
     simp [hm]
 
-/-- **The Eichler integral is an iterated antiderivative**: differentiating `E_{n+1} f` exactly
-`n + 1` times with the normalized derivative `D` returns `f` minus its constant term. -/
+/-- *The Eichler integral is an iterated antiderivative*: differentiating $`E_{n+1} f` exactly
+$`n + 1` times with the normalized derivative $`D` returns {lean}`f` minus its constant term. -/
 theorem iterate_normalizedDerivOfComplex_eichlerIntegral (hh : 0 < h)
     (hfper : Periodic (f ∘ ofComplex) h) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f)
     (n : ℕ) :
@@ -311,9 +321,9 @@ theorem iterate_normalizedDerivOfComplex_eichlerIntegral (hh : 0 < h)
     rw [iterate_succ_apply, normalizedDerivOfComplex_eichlerIntegral_add_two hh hfper hfhol hfbdd,
       ih]
 
-/-- **The Eichler integral of a cusp form is an iterated antiderivative**:
-`D^{n+1} E_{n+1} f = f`. For a cusp form of weight `k ≥ 2` and `n + 1 = k - 1`, this recovers `f`
-from its Eichler integral. -/
+/-- *The Eichler integral of a cusp form is an iterated antiderivative*: $`D^{n+1} E_{n+1} f = f`.
+For a cusp form of weight $`k \ge 2` and $`n + 1 = k - 1`, this recovers {lean}`f` from its Eichler
+integral. -/
 theorem CuspFormClass.iterate_normalizedDerivOfComplex_eichlerIntegral {F : Type*}
     [FunLike F ℍ ℂ] {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} [CuspFormClass F Γ k] (f : F)
     (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) (n : ℕ) :

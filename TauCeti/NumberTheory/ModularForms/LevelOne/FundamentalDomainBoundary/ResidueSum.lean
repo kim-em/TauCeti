@@ -13,14 +13,17 @@ import TauCeti.Analysis.Contour.NullHomologous
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Immersion
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Interior
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue sum along the boundary contour
 
 The Hungerbühler–Wasem residue sum, instantiated on the boundary contour of the truncated
 fundamental domain: for a function with a polar-part decomposition whose poles all lie in
-the open truncated domain, the principal value of the contour integral is `-2πi` times the
-sum of the residues — the contour winds `-1` about every interior point, and the corner
+the open truncated domain, the principal value of the contour integral is $`-2\pi i` times the
+sum of the residues — the contour winds $`-1` about every interior point, and the corner
 conditions of the general theorem hold vacuously because the contour avoids the poles.
 
 This is the contour side of the valence formula: applied to the logarithmic derivative of
@@ -28,13 +31,13 @@ a modular form, the residues become the orders of its zeros.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.hasCauchyPV_fdBoundary_residue_sum`.
+* {forward}`TauCeti.ModularForm.hasCauchyPV_fdBoundary_residue_sum`.
 
 ## References
 
 The truncated-contour strategy follows the fundamental-domain boundary development of
-AINTLIB's `LeanModularForms` (`ForMathlib/FDBoundary.lean`, `FDBoundaryH.lean`,
-`FDBoundaryPath.lean`); the residue machinery is Tau Ceti's Hungerbühler–Wasem
+AINTLIB's LeanModularForms (ForMathlib/FDBoundary.lean, FDBoundaryH.lean,
+FDBoundaryPath.lean); the residue machinery is Tau Ceti's Hungerbühler–Wasem
 development.
 -/
 
@@ -52,10 +55,10 @@ variable {H : ℝ}
 private lemma sqrt_three_div_two_lt_of_one_lt (hH : 1 < H) : Real.sqrt 3 / 2 < H :=
   sqrt_three_div_two_lt_one.trans hH
 
-/-- **The residue sum along the boundary contour.** For a function with a polar-part
+/-- *The residue sum along the boundary contour.* For a function with a polar-part
 decomposition on an open set containing the closed truncated fundamental domain, all of
 whose poles lie in the open truncated domain, the principal value of the contour integral
-is `-2πi` times the sum of the residues: the contour winds `-1` about every pole. -/
+is $`-2\pi i` times the sum of the residues: the contour winds $`-1` about every pole. -/
 theorem hasCauchyPV_fdBoundary_residue_sum (hH : 1 < H) {f : ℂ → ℂ} {S : Finset ℂ}
     {U : Set ℂ} (decomp : PolarPartDecomposition f S U) (hU : IsOpen U)
     (hUdom : UpperHalfPlane.coe '' ModularGroup.truncatedFundamentalDomain H ⊆ U)

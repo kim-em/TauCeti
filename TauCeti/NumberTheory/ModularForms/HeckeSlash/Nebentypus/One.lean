@@ -7,51 +7,62 @@ module
 
 public import TauCeti.NumberTheory.HeckeRing.One
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.CharRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity double coset acts as the identity
 
-`Nebentypus/CharRing.lean` extends the twisted slash sum `ℤ`-linearly over the Hecke ring, giving
-`twistedHeckeSlashRingCharLinearMap`. This file evaluates that extension at `1`.
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.CharRing` extends the twisted slash
+sum $`\mathbb{Z}`-linearly over the Hecke ring, giving
+{forward_lean (ns := HeckeRing.GL2)}`twistedHeckeSlashRingCharLinearMap`. This file evaluates that
+extension at $`1`.
 
 The Hecke ring's unit is the basis element of the identity double coset
-(`HeckeCosetModule.one_def`), so the value at `1` is the twisted operator of
-`(1 : HeckeCoset (Delta0 N) Γ₀(N) Γ₀(N))`. That operator is the identity: the double coset
-`Γ₀(N) · 1 · Γ₀(N)` is the single right coset `Γ₀(N)`, so the sum has one summand, and on the
-character space that summand's nebentypus weight is exactly the inverse of the character the
-slash produces. The two cancel.
+({name}`HeckeCosetModule.one_def`), so the value at $`1` is the twisted operator of
+$`1 \in \operatorname{HeckeCoset}(\operatorname{Delta0}(N), \Gamma_0(N), \Gamma_0(N))`. That
+operator is the identity: the double coset $`\Gamma_0(N) \cdot 1 \cdot \Gamma_0(N)` is the single
+right coset $`\Gamma_0(N)`, so the sum has one summand, and on the character space that summand's
+nebentypus weight is exactly the inverse of the character the slash produces. The two cancel.
 
 ## Why this is not the ring homomorphism
 
-`twistedHeckeSlashRingCharLinearMap` is `ℤ`-linear, not known to be multiplicative: promoting it
-to a ring homomorphism additionally needs `map_mul`, which rests on the multiplicity count for a
-product of double cosets and is not available here. `map_one` does not, and is proved outright
-below. The two halves are independent, and this is the one that is unconditional.
+{forward_lean (ns := HeckeRing.GL2)}`twistedHeckeSlashRingCharLinearMap` is $`\mathbb{Z}`-linear,
+not known to be multiplicative: promoting it to a ring homomorphism additionally needs
+{name}`map_mul`, which rests on the multiplicity count for a product of double cosets and is not
+available here. {name}`map_one` does not, and is proved outright below. The two halves are
+independent, and this is the one that is unconditional.
 
 ## Main results
 
-* `HeckeRing.GL2.twistedHeckeSlashSum_one`: the twisted slash sum over the identity
-  double coset returns a `χ`-invariant function unchanged.
-* `HeckeRing.GL2.twistedHeckeSlashSumCharEnd_one`: hence the endomorphism of the character space
-  attached to the identity double coset is `1`.
-* `HeckeRing.GL2.twistedHeckeSlashRingCharLinearMap_one`: hence the `ℤ`-linear extension sends
-  `1` to `1`.
+* {forward}`HeckeRing.GL2.twistedHeckeSlashSum_one`: the twisted slash sum over the identity
+  double coset returns a $`\chi`-invariant function unchanged.
+* {forward}`HeckeRing.GL2.twistedHeckeSlashSumCharEnd_one`: hence the endomorphism of the character
+  space attached to the identity double coset is $`1`.
+* {forward}`HeckeRing.GL2.twistedHeckeSlashRingCharLinearMap_one`: hence the $`\mathbb{Z}`-linear
+  extension sends $`1` to $`1`.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean`, Chris Birkbeck, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB> @ `2baa76f742bdb4fb8ee323fabba41203bd390e08`), whose
-`twistedHeckeSlashGen_identity_coset` (line 935), `twistedHeckeOperatorFunction_one` (line 972)
-and `twistedHeckeSumFunction_one` (line 977) are the three statements below. The double-coset
-indexing, the `HeckeCosetModule.single` spelling and the `functionCharSpace` carrier are this
-repository's.
+Adapted from the AINTLIB LeanModularForms project
+([LeanModularForms/HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean][TwistedHeckeRing], Chris Birkbeck,
+Apache-2.0, {url}`https://github.com/CBirkbeck/AINTLIB` @
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f]), whose the source's identity-coset
+lemma for the generalized twisted Hecke slash (line 935), the source's lemma that the twisted Hecke
+operator of $`1` is the identity (line 972) and the source's lemma that the twisted Hecke sum of
+$`1` is the identity (line 977) are the three statements below. The double-coset indexing, the
+{name}`HeckeCosetModule.single` spelling and the
+{name (full := TauCeti.functionCharSpace)}`functionCharSpace` carrier are this repository's.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.4.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §5.2.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.4.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §5.2.
+
+[TwistedHeckeRing]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -71,17 +82,19 @@ variable {N : ℕ} (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) [NeZero N]
 -- which synthesizes it; removing this line fails that step, not the rewrite.
 attribute [local instance] Fintype.ofFinite
 
-/-- **The identity double coset acts as the identity on the character space.**
+/-- *The identity double coset acts as the identity on the character space.*
 
-The index of the sum is a singleton, because `Γ₀(N) · 1 · Γ₀(N)` is one right coset, and the
-single summand is `χ(a)⁻¹ • (f ∣[k] a)` at a representative `a ∈ Γ₀(N)`, which is `f` by the
-nebentypus relation defining `functionCharSpace`.
+The index of the sum is a singleton, because $`\Gamma_0(N) \cdot 1 \cdot \Gamma_0(N)` is one right
+coset, and the single summand is $`\chi(a)^{-1} \cdot (f \mid[k] a)` at a representative
+$`a \in \Gamma_0(N)`, which is {lean}`f` by the nebentypus relation defining
+{name}`functionCharSpace`.
 
-The `χ`-invariance hypothesis is essential and not an artefact: on a general `f : ℍ → ℂ` the
-weighted sum depends on the chosen representatives, as `twistedHeckeSlashSum`'s own docstring
-records. It is nonetheless the normal form of the identity coset's action, so this is `simp`
-like the two bundled statements below; the membership side condition is discharged from context
-at the use sites, where `f` is an element of the carrier. -/
+The {lean}`χ`-invariance hypothesis is essential and not an artefact: on a general
+$`f : \mathbb{H} \to \mathbb{C}` the weighted sum depends on the chosen representatives, as
+{name}`twistedHeckeSlashSum`'s own docstring records. It is nonetheless the normal form of the
+identity coset's action, so this is {tactic}`simp` like the two bundled statements below; the
+membership side condition is discharged from context at the use sites, where {lean}`f` is an element
+of the carrier. -/
 @[simp]
 theorem twistedHeckeSlashSum_one (f : ℍ → ℂ) (hf : f ∈ functionCharSpace k χ) :
     twistedHeckeSlashSum k χ 1 f = f := by
@@ -108,17 +121,18 @@ theorem twistedHeckeSlashSum_one (f : ℍ → ℂ) (hf : f ∈ functionCharSpace
       ((Gamma0 N).map (mapGL ℚ))) hout⟩ : Delta0 N) = 1 := Subtype.ext (mul_inv_cancel _)
   rw [hone, map_one, Units.val_one, one_smul, mul_inv_cancel, SlashAction.slash_one]
 
-/-- **The endomorphism of the character space attached to the identity double coset is the
-identity.** This is `twistedHeckeSlashSum_one` read through the restriction of
-`Nebentypus/Invariance.lean`, where the `χ`-invariance hypothesis is carried by the carrier. -/
+/-- *The endomorphism of the character space attached to the identity double coset is the identity.*
+This is {name}`twistedHeckeSlashSum_one` read through the restriction of
+{Lean.Doc.module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Invariance`, where the
+{lean}`χ`-invariance hypothesis is carried by the carrier. -/
 @[simp] theorem twistedHeckeSlashSumCharEnd_one :
     twistedHeckeSlashSumCharEnd k χ 1 = 1 := by
   refine LinearMap.ext fun f ↦ Subtype.ext ?_
   rw [coe_twistedHeckeSlashSumCharEnd, one_apply_eq_self]
   exact twistedHeckeSlashSum_one k χ (f : ℍ → ℂ) f.property
 
-/-- **The `ℤ`-linear extension sends `1` to `1`** — the `map_one` half of the twisted Hecke ring
-homomorphism, which unlike `map_mul` needs no multiplicity count. -/
+/-- *The $`\mathbb{Z}`-linear extension sends $`1` to $`1`* — the {name}`map_one` half of the
+twisted Hecke ring homomorphism, which unlike {name}`map_mul` needs no multiplicity count. -/
 @[simp] theorem twistedHeckeSlashRingCharLinearMap_one :
     twistedHeckeSlashRingCharLinearMap k χ 1 = 1 := by
   rw [HeckeCosetModule.one_def, twistedHeckeSlashRingCharLinearMap_single, one_smul]

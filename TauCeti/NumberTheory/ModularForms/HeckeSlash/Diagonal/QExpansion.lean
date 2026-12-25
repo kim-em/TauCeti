@@ -9,47 +9,53 @@ public import TauCeti.NumberTheory.ModularForms.Degeneracy
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Diagonal.Basic
 
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `q`-expansion of a rational diagonal slash
+# The $`q`-expansion of a rational diagonal slash
 
-The coprime-prime Hecke operator has, besides its upper-triangular sum, a term obtained by
-slashing by the rational matrix `diag(d, 1)`. The same real matrix already defines the
-level-raising degeneracy map `V_d`; this file identifies the two constructions and transfers the
-existing `q ↦ q ^ d` formula for `V_d` to the rational slash action.
+The coprime-prime Hecke operator has, besides its upper-triangular sum, a term obtained by slashing
+by the rational matrix $`\operatorname{diag}(d, 1)`. The same real matrix already defines the
+level-raising degeneracy map $`V_d`; this file identifies the two constructions and transfers the
+existing $`q \mapsto q^d` formula for $`V_d` to the rational slash action.
 
 With the arithmetic normalization of the slash action, the unnormalised diagonal term is
 
-`f ∣[k] diag(d, 1) = d ^ (k - 1) V_d f`.
+$`f \mid_k \operatorname{diag}(d, 1) = d^{k - 1} V_d f`.
 
-Consequently its `n`-th Fourier coefficient is `d ^ (k - 1) a_(n / d)` when `d ∣ n`, and zero
+Consequently its $`n`-th Fourier coefficient is $`d^{k - 1} a_{n / d}` when $`d \mid n`, and zero
 otherwise. This is the second term in the classical recurrence
-`a_n(T_p f) = a_(p n)(f) + χ(p) p ^ (k - 1) a_(n / p)(f)`; the factor `χ(p)` comes separately
+$`a_n(T_p f) = a_{p n}(f) + \chi(p) p^{k - 1} a_{n / p}(f)`; the factor $`\chi(p)` comes separately
 from the diamond operator and is not part of the diagonal slash.
 
 ## Main results
 
-* `TauCeti.slash_natDiagGL_d_one_eq_smul_levelRaise`: the rational diagonal slash is
-  `d ^ (k - 1)` times the degeneracy map.
-* `TauCeti.hasSum_slash_natDiagGL_d_one`: the expansion of the slash at any period `N`, for a
-  raw `N`-periodic function.
-* `ModularForm.qExpansion_slash_natDiagGL_d_one`: the resulting power-series identity.
-* The corresponding `_coeff` lemmas give the divisibility-conditional coefficient formula.
+* {forward}`TauCeti.slash_natDiagGL_d_one_eq_smul_levelRaise`: the rational diagonal slash is
+  $`d^{k - 1}` times the degeneracy map.
+* {forward}`TauCeti.hasSum_slash_natDiagGL_d_one`: the expansion of the slash at any period $`N`,
+  for a raw $`N`-periodic function.
+* {forward}`ModularForm.qExpansion_slash_natDiagGL_d_one`: the resulting power-series identity.
+* The corresponding coefficient lemmas give the divisibility-conditional coefficient formula.
 
 ## Provenance
 
-The pointwise prime case corresponds to the private theorem `slash_T_p_lower_eval` in the
-AINTLIB `LeanModularForms` project
-([`LeanModularForms/Modularforms/QExpansionSlash.lean`](https://github.com/CBirkbeck/AINTLIB),
-commit `112d12d95`, Apache-2.0, LeanModularForms contributors). No code is transcribed: the
-result here is stated for every positive `d` and proved by identifying the rational matrix with
-Tau Ceti's existing `scaleGL`, after which the degeneracy-map and `q`-expansion APIs supply the
-formula without repeating AINTLIB's direct analytic argument.
+The pointwise prime case corresponds to the private theorem for the lower $`T_p` slash evaluation in
+the AINTLIB LeanModularForms project
+([LeanModularForms/Modularforms/QExpansionSlash.lean](https://github.com/CBirkbeck/AINTLIB/blob/112d12d95e9c19f0d477b7a687bd49563ab8d07d/projects/LeanModularForms/LeanModularForms/Modularforms/QExpansionSlash.lean),
+commit [112d12d95][AINTLIB-112d12d], Apache-2.0, LeanModularForms contributors). No code is
+transcribed: the result here is stated for every positive $`d` and proved by identifying the
+rational matrix with Tau Ceti's existing {forward_lean (ns := TauCeti)}`scaleGL`, after which the
+degeneracy-map and $`q`-expansion APIs supply the formula without repeating AINTLIB's direct
+analytic argument.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   §5.2--5.3.
+
+[AINTLIB-112d12d]: https://github.com/CBirkbeck/AINTLIB/tree/112d12d95e9c19f0d477b7a687bd49563ab8d07d
 -/
 
 public noncomputable section
@@ -62,19 +68,20 @@ namespace TauCeti
 
 variable {k : ℤ} {d : ℕ}
 
-/-- Slashing by the rational matrix `diag(d, 1)` is the same as slashing by `scaleGL d`, its
-real image. In particular it rescales the argument by `d` and contributes the arithmetic
-normalizing factor `d ^ (k - 1)`. -/
+/-- Slashing by the rational matrix $`\operatorname{diag}(d, 1)` is the same as slashing by
+{lean}`scaleGL d`, its real image. In particular it rescales the argument by {lean}`d` and
+contributes the arithmetic normalizing factor $`d^{k - 1}`. -/
 @[simp]
 lemma slash_natDiagGL_d_one_apply [NeZero d] (k : ℤ) (f : ℍ → ℂ) (τ : ℍ) :
     (f ∣[k] (natDiagGL 2 ![d, 1] : GL (Fin 2) ℚ)) τ =
       (d : ℂ) ^ (k - 1) * f (scaleGL d • τ) := by
   rw [ModularForm.rat_slash, map_natDiagGL_d_one_eq_scaleGL, slash_scaleGL_apply]
 
-/-- **The expansion of the rational diagonal slash at any period.** Slashing an `N`-periodic `f`
-by `diag(d, 1)` spreads its expansion at period `N` along `d ℕ`, scaled by `d ^ (k - 1)`. Unlike
-`ModularForm.qExpansion_slash_natDiagGL_d_one`, this needs no group containing the translate,
-only the analytic hypotheses on `f`. -/
+/-- *The expansion of the rational diagonal slash at any period.* Slashing an {lean}`N`-periodic
+{lean}`f` by $`\operatorname{diag}(d, 1)` spreads its expansion at period {lean}`N` along
+$`d \mathbb{N}`, scaled by $`d^{k - 1}`. Unlike
+{forward}`ModularForm.qExpansion_slash_natDiagGL_d_one`, this needs no group containing the
+translate, only the analytic hypotheses on {lean}`f`. -/
 theorem hasSum_slash_natDiagGL_d_one [NeZero d] (k : ℤ) {N : ℕ} (hN : 0 < N) {f : ℍ → ℂ}
     (hfper : Periodic (f ∘ ofComplex) N) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f)
     (τ : ℍ) :
@@ -93,8 +100,8 @@ theorem hasSum_slash_natDiagGL_d_one [NeZero d] (k : ℤ) {N : ℕ} (hN : 0 < N)
     simp [hnd]
   · simp [Dvd.intro j rfl, pow_mul, hd.ne', mul_assoc]
 
-/-- **The rational diagonal slash is a scaled degeneracy map.** The target group hypothesis is
-exactly the one needed to package `τ ↦ f (dτ)` as `V_d f`; the equality itself is pointwise and
+/-- *The rational diagonal slash is a scaled degeneracy map.* The target group hypothesis is exactly
+the one needed to package $`\tau \mapsto f(d\tau)` as $`V_d f`; the equality itself is pointwise and
 contains no group-theoretic argument. -/
 lemma slash_natDiagGL_d_one_eq_smul_levelRaise {𝒢 𝒢' : Subgroup (GL (Fin 2) ℝ)}
     [𝒢'.HasDetOne] [NeZero d]
@@ -104,9 +111,9 @@ lemma slash_natDiagGL_d_one_eq_smul_levelRaise {𝒢 𝒢' : Subgroup (GL (Fin 2
   ext τ
   rw [slash_natDiagGL_d_one_apply, Pi.smul_apply, smul_eq_mul, ModularForm.levelRaise_apply]
 
-/-- **The `q`-expansion of the rational diagonal slash.** Slashing by `diag(d, 1)` multiplies
-the level-raised expansion by `d ^ (k - 1)`, so the result is
-`d ^ (k - 1) • (qExpansion f).expand d`. -/
+/-- *The $`q`-expansion of the rational diagonal slash.* Slashing by $`\operatorname{diag}(d, 1)`
+multiplies the level-raised expansion by $`d^{k - 1}`, so the result is
+{lean}`(d : ℂ) ^ (k - 1) • (qExpansion 1 f).expand d (NeZero.ne d)`. -/
 theorem _root_.ModularForm.qExpansion_slash_natDiagGL_d_one
     {𝒢 : Subgroup (GL (Fin 2) ℝ)} [NeZero d]
     (h𝒢 : (1 : ℝ) ∈ 𝒢.strictPeriods) (f : ModularForm 𝒢 k) :
@@ -121,8 +128,10 @@ theorem _root_.ModularForm.qExpansion_slash_natDiagGL_d_one
       (ModularForm.analyticAt_cuspFunction_levelRaise (by simpa using nsmul_mem h𝒢 d) hle f),
     ModularForm.qExpansion_levelRaise h𝒢 hle]
 
-/-- The coefficient form of `qExpansion_slash_natDiagGL_d_one`: the diagonal term contributes
-`d ^ (k - 1) a_(n / d)` on indices divisible by `d`, and zero elsewhere. -/
+/-- The coefficient form of
+{name (full := ModularForm.qExpansion_slash_natDiagGL_d_one)}`qExpansion_slash_natDiagGL_d_one`: the
+diagonal term contributes $`d^{k - 1} a_{n / d}` on indices divisible by {lean}`d`, and zero
+elsewhere. -/
 theorem _root_.ModularForm.qExpansion_slash_natDiagGL_d_one_coeff
     {𝒢 : Subgroup (GL (Fin 2) ℝ)} [NeZero d]
     (h𝒢 : (1 : ℝ) ∈ 𝒢.strictPeriods) (f : ModularForm 𝒢 k) (n : ℕ) :
@@ -132,9 +141,9 @@ theorem _root_.ModularForm.qExpansion_slash_natDiagGL_d_one_coeff
     PowerSeries.coeff_expand]
   split_ifs <;> simp
 
-/-- **The diagonal-slash coefficient formula at `Γ₁`.** For a form of level `M`, the period `1`
-lies in the strict periods of `Γ₁(M)`, so the coefficient formula holds with no further hypothesis;
-this is the form needed by the coprime Hecke recurrence. -/
+/-- *The diagonal-slash coefficient formula at $`\Gamma_1`.* For a form of level {lean}`M`, the
+period $`1` lies in the strict periods of $`\Gamma_1(M)`, so the coefficient formula holds with no
+further hypothesis; this is the form needed by the coprime Hecke recurrence. -/
 theorem _root_.ModularForm.qExpansion_slash_natDiagGL_d_one_coeff_Gamma1
     (M d : ℕ) [NeZero d]
     (f : ModularForm ((Gamma1 M).map (mapGL ℝ)) k) (n : ℕ) :

@@ -6,73 +6,96 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Reindex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The slash sum of an invariant function depends only on the double coset
 
-`heckeSlashSum k D f` is a sum over the *chosen* representatives `D.out` of the double coset and
-`v.out` of its right cosets, and `HeckeSlash/Basic.lean` records that on a general `f : ℍ → ℂ`
-the value moves with those choices. This file proves that for a `Γ₁`-invariant `f` it does not:
-the sum is `∑ᵢ f ∣[k] aᵢ` for **any** family `(aᵢ)` of representatives of the right cosets of
-`Γ₁ δ Γ₂`, whatever `δ` in the double coset and whatever representatives are used to name them.
+$`\operatorname{heckeSlashSum}(k, D, f)` is a sum over the _chosen_ representatives, picked by
+{name}`Quotient.out`, of the double coset $`D` and of its right cosets $`v`, and
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Basic` records that on a general
+$`f : \mathbb{H} \to \mathbb{C}` the value moves with those choices. This file proves that for a
+$`\Gamma_1`-invariant $`f` it does not: the sum is $`\sum_i f \mid[k] a_i` for *any* family $`(a_i)`
+of representatives of the right cosets of $`\Gamma_1 \delta \Gamma_2`, whatever $`\delta` in the
+double coset and whatever representatives are used to name them.
 
-That is what makes the endomorphisms of `HeckeSlash/ModularForm.lean` operators attached to the
-double coset rather than to a presentation of it, and it is Shimura's definition (§3.4, (3.4.1)),
-which fixes no representatives at all.
+That is what makes the endomorphisms of
+{module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.ModularForm` operators attached to
+the double coset rather than to a presentation of it, and it is Shimura's definition (§3.4,
+(3.4.1)), which fixes no representatives at all.
 
 ## What the choice-freeness rests on
 
 Two families of representatives of the same right cosets differ, coset by coset, by a factor of
-`Γ₁` on the **left**, and `f ∣[k] (γ₁ x) = (f ∣[k] γ₁) ∣[k] x = f ∣[k] x` for `γ₁ ∈ Γ₁` when `f`
-is `Γ₁`-invariant: that is `SlashAction.slash_eq_of_rightCoset_eq` (in `ModularForms/Basic.lean`),
-and it is the only place invariance is used. Everything else is a comparison of two
-enumerations of the same finite set of right cosets:
-`DoubleCoset.doubleCoset_eq_iUnion_rightCosets` says the chosen representatives
-cover the double coset and `DoubleCoset.op_mul_out_inv_smul_injective` says they do so without
-repetition, which are exactly the two hypotheses demanded of the family `(aᵢ)`, so the two
+$`\Gamma_1` on the *left*, and
+$`f \mid[k] (\gamma_1 x) = (f \mid[k] \gamma_1) \mid[k] x = f \mid[k] x` for
+$`\gamma_1 \in \Gamma_1` when $`f` is $`\Gamma_1`-invariant: that is
+{name}`SlashAction.slash_eq_of_rightCoset_eq` (in
+{module}`TauCeti.NumberTheory.ModularForms.Basic`), and it is the only place invariance is used.
+Everything else is a comparison of two enumerations of the same finite set of right cosets:
+{name}`DoubleCoset.doubleCoset_eq_iUnion_rightCosets` says the chosen representatives cover the
+double coset and {name}`DoubleCoset.op_mul_out_inv_smul_injective` says they do so without
+repetition, which are exactly the two hypotheses demanded of the family $`(a_i)`, so the two
 enumerations are matched by a bijection and the sums agree term by term.
 
-The hypotheses are stated with `MulOpposite.op x • (Γ₁ : Set _)` — Mathlib's spelling of the
-right coset `Γ₁ x` — so that the two lemmas above are literally what a caller supplies. The
-double coset `Γ₁ δ Γ₂` is named as `doubleCoset (D.out : GL (Fin 2) ℚ) Γ₁ Γ₂`; that *set*
-depends on no choice, since `DoubleCoset.doubleCoset_eq_of_mem` gives the same set for every
-`δ` in it, and `heckeSlashSum_eq_sum_of_mem_doubleCoset` is the resulting statement that any
-such `δ` may be used to form the sum.
+The hypotheses are stated with the pointwise action of $`\operatorname{op}(x)` on the set
+$`\Gamma_1` (via {name}`MulOpposite.op`) — Mathlib's spelling of the right coset $`\Gamma_1 x` — so
+that the two lemmas above are literally what a caller supplies. The double coset
+$`\Gamma_1 \delta \Gamma_2` is named as the set {name}`DoubleCoset.doubleCoset` built from the
+chosen representative of $`D` in $`\operatorname{GL}_2(\mathbb{Q})` and from $`\Gamma_1`,
+$`\Gamma_2`; that _set_ depends on no choice, since {name}`DoubleCoset.doubleCoset_eq_of_mem` gives
+the same set for every $`\delta` in it, and
+{forward (full := HeckeRing.GL2.heckeSlashSum_eq_sum_of_mem_doubleCoset)}`heckeSlashSum_eq_sum_of_mem_doubleCoset`
+is the resulting statement that any such $`\delta` may be used to form the sum.
 
 ## Repetition, and where it comes from
 
-`heckeSlashSum_eq_sum_of_rightCosets` asks its family to name each right coset exactly once. The
-composite of two slash sums does not: `heckeSlashSum_heckeSlashSum_eq_sum_of_rightCosets`
-(`HeckeSlash/Composition.lean`) presents that composite as a sum over *pairs* of representatives,
-and the products `aᵢ bⱼ` landing in one double coset name each of its right cosets not once but a
-fixed number of times — Shimura's multiplicity, by
-`DoubleCoset.card_pairs_mem_rightCoset_eq_multiplicity` and
-`DoubleCoset.card_pairs_mem_rightCoset_congr`. So the last statement below trades injectivity for
-that uniform repetition count and concludes a multiple of the slash sum, which is the form each
-double coset contributes to the multiplicity-weighted composite `∑_D m(D₁, D₂; D) · T_D`.
+{forward (full := HeckeRing.GL2.heckeSlashSum_eq_sum_of_rightCosets)}`heckeSlashSum_eq_sum_of_rightCosets`
+asks its family to name each right coset exactly once. The composite of two slash sums does not:
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.Composition")}`HeckeRing.GL2.heckeSlashSum_heckeSlashSum_eq_sum_of_rightCosets`
+({module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Composition`) presents that
+composite as a sum over _pairs_ of representatives, and the products $`a_i b_j` landing in one
+double coset name each of its right cosets not once but a fixed number of times — Shimura's
+multiplicity, by
+{name (scope := "TauCeti.NumberTheory.HeckeRing.Multiplicity.Handedness")}`DoubleCoset.card_pairs_mem_rightCoset_eq_multiplicity`
+and
+{name (scope := "TauCeti.NumberTheory.HeckeRing.Multiplicity.Handedness")}`DoubleCoset.card_pairs_mem_rightCoset_congr`.
+So the last statement below trades injectivity for that uniform repetition count and concludes a
+multiple of the slash sum, which is the form each double coset contributes to the
+multiplicity-weighted composite $`\sum_D m(D_1, D_2; D) \cdot T_D`.
 
 ## Main results
 
-* `HeckeRing.GL2.heckeSlashSum_eq_sum_of_rightCosets`: **the choice-free description of the
-  slash sum.** For `Γ₁`-invariant `f`, `heckeSlashSum k D f = ∑ᵢ f ∣[k] aᵢ` for any family
-  `(aᵢ)` whose right cosets `Γ₁ aᵢ` are distinct and cover the double coset.
-* `HeckeRing.GL2.heckeSlashSum_eq_sum_of_mem_doubleCoset`: the special case that fixes the
-  choice of double-coset representative only: any `δ ∈ Γ₁ D.out Γ₂` gives the same sum.
-* `HeckeRing.GL2.sum_slash_eq_nsmul_heckeSlashSum`: **the weighted collapse.** A family of
-  elements of the double coset naming each of its right cosets exactly `m` times — repetitions
-  allowed, covering not assumed — sums to `m • heckeSlashSum k D f`.
-* `HeckeRing.GL2.sum_slash_coe_eq_nsmul_heckeSlashSum`: the weighted collapse for a form,
-  whose slash-invariance discharges `hf`.
-* `HeckeRing.GL2.heckeSlashSum_coe_eq_sum_of_rightCosets`: the same description for a form of
-  level `G.map (mapGL ℝ)` and right group `Γ₂`, whose slash-invariance discharges the hypothesis
-  `hf`. It is what `HeckeSlash/ModularForm.lean` reads off the two exported endomorphisms with, in
-  `coe_heckeSlashModularFormEnd_eq_sum` and `coe_heckeSlashCuspFormEnd_eq_sum`.
+* {forward}`HeckeRing.GL2.heckeSlashSum_eq_sum_of_rightCosets`: *the choice-free description of the
+  slash sum.* For $`\Gamma_1`-invariant $`f`,
+  $`\operatorname{heckeSlashSum}(k, D, f) = \sum_i f \mid[k] a_i` for any family $`(a_i)` whose
+  right cosets $`\Gamma_1 a_i` are distinct and cover the double coset.
+* {forward}`HeckeRing.GL2.heckeSlashSum_eq_sum_of_mem_doubleCoset`: the special case that fixes the
+  choice of double-coset representative only: any
+  $`\delta \in \Gamma_1 \operatorname{out}(D) \Gamma_2` gives the same sum.
+* {forward}`HeckeRing.GL2.sum_slash_eq_nsmul_heckeSlashSum`: *the weighted collapse.* A family of
+  elements of the double coset naming each of its right cosets exactly $`m` times — repetitions
+  allowed, covering not assumed — sums to $`m \cdot \operatorname{heckeSlashSum}(k, D, f)`.
+* {forward}`HeckeRing.GL2.sum_slash_coe_eq_nsmul_heckeSlashSum`: the weighted collapse for a form,
+  whose slash-invariance discharges hf.
+* {forward}`HeckeRing.GL2.heckeSlashSum_coe_eq_sum_of_rightCosets`: the same description for a form
+  of level
+  {lean}`fun G : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ) ↦ G.map (Matrix.SpecialLinearGroup.mapGL ℝ)`
+  and right group $`\Gamma_2`, whose slash-invariance discharges the hypothesis hf. It is what
+  {module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.ModularForm` reads off the two
+  exported endomorphisms with, in
+  {name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.ModularForm")}`HeckeRing.GL2.coe_heckeSlashModularFormEnd_eq_sum`
+  and
+  {name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.ModularForm")}`HeckeRing.GL2.coe_heckeSlashCuspFormEnd_eq_sum`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.4: (3.4.1) defines `f ∣[Γ₁ α Γ₂]ₖ` as the sum over a decomposition `Γ₁ α Γ₂ = ⊔ᵥ Γ₁ aᵥ`,
-  and observes that it is independent of the decomposition chosen.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.4: (3.4.1) defines $`f \mid[\Gamma_1 \alpha \Gamma_2]_k` as the sum over a
+  decomposition $`\Gamma_1 \alpha \Gamma_2 = \bigsqcup_v \Gamma_1 a_v`, and observes that it is
+  independent of the decomposition chosen.
 -/
 
 public section
@@ -90,17 +113,19 @@ variable [Finite (DecompQuotient Γ₂ Γ₁ (D.out : GL (Fin 2) ℚ)⁻¹)]
 
 attribute [local instance] fintypeDecompQuotient
 
-/-- **The slash sum of a `Γ₁`-invariant function is the sum over any decomposition of the double
-coset into right cosets.** If the right cosets `Γ₁ aᵢ` are pairwise distinct and cover
-`Γ₁ D.out Γ₂`, then `heckeSlashSum k D f = ∑ᵢ f ∣[k] aᵢ`.
+/-- *The slash sum of a {lean}`Γ₁`-invariant function is the sum over any decomposition of the
+double coset into right cosets.* If the right cosets $`\Gamma_1 a_i` are pairwise distinct and cover
+{lean}`doubleCoset (D.out : GL (Fin 2) ℚ) Γ₁ Γ₂`, then
+$`\operatorname{heckeSlashSum}(k, D, f) = \sum_i f \mid[k] a_i`.
 
-So the operator is attached to the double coset itself: the representatives `D.out` and `v.out`
-that `heckeSlashSum` happens to pick are one such family (`doubleCoset_eq_iUnion_rightCosets` and
-`op_mul_out_inv_smul_injective`), and every other family gives the same function.
+So the operator is attached to the double coset itself: the representatives {lean}`D.out` and
+{name}`Quotient.out` of $`v` that {name}`heckeSlashSum` happens to pick are one such family
+({name}`doubleCoset_eq_iUnion_rightCosets` and {name}`op_mul_out_inv_smul_injective`), and every
+other family gives the same function.
 
-Invariance of `f` under `Γ₁` is what the proof uses, once, through
-`SlashAction.slash_eq_of_rightCoset_eq`; on a general `f` the statement is false, as
-`HeckeSlash/Basic.lean` records. -/
+Invariance of {lean}`f` under {lean}`Γ₁` is what the proof uses, once, through
+{name}`SlashAction.slash_eq_of_rightCoset_eq`; on a general {lean}`f` the statement is false, as
+{Lean.Doc.module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Basic` records. -/
 theorem heckeSlashSum_eq_sum_of_rightCosets {ι : Type*} [Fintype ι] (a : ι → GL (Fin 2) ℚ)
     (hcover : doubleCoset (D.out : GL (Fin 2) ℚ) Γ₁ Γ₂ =
       ⋃ i, MulOpposite.op (a i) • (Γ₁ : Set (GL (Fin 2) ℚ)))
@@ -112,14 +137,15 @@ theorem heckeSlashSum_eq_sum_of_rightCosets {ι : Type*} [Fintype ι] (a : ι �
   exact (Fintype.sum_bijective φ hbij _ _ fun i ↦
     SlashAction.slash_eq_of_rightCoset_eq k hf (hφ i)).symm
 
-/-- **The slash sum may be formed from any representative of the double coset.** For `δ` in
-`Γ₁ D.out Γ₂` and `Γ₁`-invariant `f`, summing `f ∣[k] (δ τᵥ⁻¹)` over `Γ₂ ⧸ (Γ₂ ∩ δ⁻¹Γ₁δ)` gives
-`heckeSlashSum k D f` again — the representative `heckeSlashSum` picks is in no way
+/-- *The slash sum may be formed from any representative of the double coset.* For {lean}`δ` in
+{lean}`doubleCoset (D.out : GL (Fin 2) ℚ) Γ₁ Γ₂` and {lean}`Γ₁`-invariant {lean}`f`, summing
+$`f \mid[k] (\delta \tau_v^{-1})` over $`\Gamma_2 / (\Gamma_2 \cap \delta^{-1}\Gamma_1\delta)` gives
+{lean}`heckeSlashSum k D f` again — the representative {name}`heckeSlashSum` picks is in no way
 distinguished.
 
-This is `heckeSlashSum_eq_sum_of_rightCosets` at the family Shimura's decomposition of
-`Γ₁ δ Γ₂` provides, the double coset of `δ` being that of `D.out`
-(`DoubleCoset.doubleCoset_eq_of_mem`). -/
+This is {name}`heckeSlashSum_eq_sum_of_rightCosets` at the family Shimura's decomposition of
+$`\Gamma_1 \delta \Gamma_2` provides, the double coset of {lean}`δ` being that of {lean}`D.out`
+({name}`DoubleCoset.doubleCoset_eq_of_mem`). -/
 theorem heckeSlashSum_eq_sum_of_mem_doubleCoset {δ : GL (Fin 2) ℚ}
     (hδ : δ ∈ doubleCoset (D.out : GL (Fin 2) ℚ) Γ₁ Γ₂)
     [Fintype (DecompQuotient Γ₂ Γ₁ δ⁻¹)] (f : ℍ → ℂ) (hf : ∀ γ ∈ Γ₁, f ∣[k] γ = f) :
@@ -130,21 +156,24 @@ theorem heckeSlashSum_eq_sum_of_mem_doubleCoset {δ : GL (Fin 2) ℚ}
   rw [← doubleCoset_eq_of_mem hδ]
   exact doubleCoset_eq_iUnion_rightCosets Γ₁ Γ₂ δ
 
-/-- **A family naming each right coset the same number of times sums to a multiple of the slash
-sum.** In place of the injectivity of `heckeSlashSum_eq_sum_of_rightCosets`, ask that every member
-of the family lie in the double coset and that every right coset of the double coset be named by
-exactly `m` members of the family: then the sum over the family is `m • heckeSlashSum k D f`.
+/-- *A family naming each right coset the same number of times sums to a multiple of the slash sum.*
+In place of the injectivity of {name}`heckeSlashSum_eq_sum_of_rightCosets`, ask that every member of
+the family lie in the double coset and that every right coset of the double coset be named by
+exactly {lean}`m` members of the family: then the sum over the family is
+{lean}`m • heckeSlashSum k D f`.
 
-Covering is not a hypothesis. A right coset named by no member forces `m = 0`, and then both
-sides vanish; for `m ≠ 0` the family does cover, so nothing is lost by leaving it out and a user
+Covering is not a hypothesis. A right coset named by no member forces $`m = 0`, and then both
+sides vanish; for $`m \ne 0` the family does cover, so nothing is lost by leaving it out and a user
 holding only a set of products need not prove it.
 
-This is the shape the composite of two slash sums arrives in. Grouping the products `aᵢ bⱼ` of
-`heckeSlashSum_heckeSlashSum_eq_sum_of_rightCosets` by the double coset they lie in, the group
-belonging to one double coset meets each of that coset's right cosets the same number of times
-(`DoubleCoset.card_pairs_mem_rightCoset_congr`), and that common count is Shimura's multiplicity
-(`DoubleCoset.card_pairs_mem_rightCoset_eq_multiplicity`) — so each group contributes
-`m(D₁, D₂; D) • heckeSlashSum k D f`. -/
+This is the shape the composite of two slash sums arrives in. Grouping the products $`a_i b_j` of
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.Composition")}`HeckeRing.GL2.heckeSlashSum_heckeSlashSum_eq_sum_of_rightCosets`
+by the double coset they lie in, the group belonging to one double coset meets each of that coset's
+right cosets the same number of times
+({name (scope := "TauCeti.NumberTheory.HeckeRing.Multiplicity.Handedness")}`DoubleCoset.card_pairs_mem_rightCoset_congr`),
+and that common count is Shimura's multiplicity
+({name (scope := "TauCeti.NumberTheory.HeckeRing.Multiplicity.Handedness")}`DoubleCoset.card_pairs_mem_rightCoset_eq_multiplicity`)
+— so each group contributes $`m(D_1, D_2; D) \cdot \operatorname{heckeSlashSum}(k, D, f)`. -/
 theorem sum_slash_eq_nsmul_heckeSlashSum {ι : Type*} [Fintype ι] (a : ι → GL (Fin 2) ℚ) (m : ℕ)
     (hmem : ∀ i, a i ∈ doubleCoset (D.out : GL (Fin 2) ℚ) Γ₁ Γ₂)
     (hcard : ∀ x ∈ doubleCoset (D.out : GL (Fin 2) ℚ) Γ₁ Γ₂,
@@ -170,15 +199,18 @@ variable {G : Subgroup SL(2, ℤ)} {F : Type*} [FunLike F ℍ ℂ]
   (D : HeckeCoset Δ (G.map (mapGL ℚ)) Γ₂)
   [Finite (DecompQuotient Γ₂ (G.map (mapGL ℚ)) (D.out : GL (Fin 2) ℚ)⁻¹)]
 
-/-- **The slash sum of a form of level `G.map (mapGL ℝ)` is the sum over any decomposition of the
-double coset into right cosets.** This is `heckeSlashSum_eq_sum_of_rightCosets` with the
-hypothesis `hf` discharged: a form of that level is slash-invariant under `G.map (mapGL ℚ)` by
-`ModularForm.slash_eq_of_mem_map_mapGL`, the `ℚ`/`ℝ` bridge.
+/-- *The slash sum of a form of level {lean}`G.map (mapGL ℝ)` is the sum over any decomposition of
+the double coset into right cosets.* This is {name}`heckeSlashSum_eq_sum_of_rightCosets` with the
+hypothesis hf discharged: a form of that level is slash-invariant under {lean}`G.map (mapGL ℚ)` by
+{name}`ModularForm.slash_eq_of_mem_map_mapGL`, the $`\mathbb{Q}`/$`\mathbb{R}` bridge.
 
-`F` is any type of slash-invariant forms, so this covers `SlashInvariantForm`, `ModularForm` and
-`CuspForm` at once; combined with the `coe_heckeSlash…End` lemmas it describes the endomorphisms
-built from a double coset, at any level, without reference to the representatives they are
-assembled from. -/
+{lean}`F` is any type of slash-invariant forms, so this covers {name}`SlashInvariantForm`,
+{name}`ModularForm` and {name}`CuspForm` at once; combined with the lemmas
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.Form")}`HeckeRing.GL2.coe_heckeSlashEnd`,
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.ModularForm")}`HeckeRing.GL2.coe_heckeSlashModularFormEnd`,
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.ModularForm")}`HeckeRing.GL2.coe_heckeSlashCuspFormEnd`
+and their analogues it describes the endomorphisms built from a double coset, at any level, without
+reference to the representatives they are assembled from. -/
 theorem heckeSlashSum_coe_eq_sum_of_rightCosets {ι : Type*} [Fintype ι] (a : ι → GL (Fin 2) ℚ)
     (hcover : doubleCoset (D.out : GL (Fin 2) ℚ) (G.map (mapGL ℚ)) Γ₂ =
       ⋃ i, MulOpposite.op (a i) • (G.map (mapGL ℚ) : Set (GL (Fin 2) ℚ)))
@@ -188,14 +220,15 @@ theorem heckeSlashSum_coe_eq_sum_of_rightCosets {ι : Type*} [Fintype ι] (a : �
   heckeSlashSum_eq_sum_of_rightCosets k D a hcover hinj ⇑f fun _ hγ ↦
     SlashInvariantFormClass.slash_eq_of_mem_map_mapGL f hγ
 
-/-- **The weighted collapse for a form of level `G.map (mapGL ℝ)`.** This is
-`sum_slash_eq_nsmul_heckeSlashSum` with the hypothesis `hf` discharged, exactly as
-`heckeSlashSum_coe_eq_sum_of_rightCosets` discharges it for the unweighted statement: a form of
-that level is slash-invariant under `G.map (mapGL ℚ)` by `ModularForm.slash_eq_of_mem_map_mapGL`.
+/-- *The weighted collapse for a form of level {lean}`G.map (mapGL ℝ)`.* This is
+{name}`sum_slash_eq_nsmul_heckeSlashSum` with the hypothesis hf discharged, exactly as
+{name}`heckeSlashSum_coe_eq_sum_of_rightCosets` discharges it for the unweighted statement: a form
+of that level is slash-invariant under {lean}`G.map (mapGL ℚ)` by
+{name}`ModularForm.slash_eq_of_mem_map_mapGL`.
 
-`F` is any type of slash-invariant forms, so this covers `SlashInvariantForm`, `ModularForm` and
-`CuspForm` at once, and a consumer working on a character space need not rebuild the invariance
-bridge. -/
+{lean}`F` is any type of slash-invariant forms, so this covers {name}`SlashInvariantForm`,
+{name}`ModularForm` and {name}`CuspForm` at once, and a consumer working on a character space need
+not rebuild the invariance bridge. -/
 theorem sum_slash_coe_eq_nsmul_heckeSlashSum {ι : Type*} [Fintype ι] (a : ι → GL (Fin 2) ℚ)
     (m : ℕ)
     (hmem : ∀ i, a i ∈ doubleCoset (D.out : GL (Fin 2) ℚ) (G.map (mapGL ℚ)) Γ₂)

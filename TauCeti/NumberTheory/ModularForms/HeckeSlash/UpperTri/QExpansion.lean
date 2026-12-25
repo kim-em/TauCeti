@@ -11,68 +11,79 @@ public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Holomorphic
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Infty
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Periodic
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `q`-expansion of the upper-triangular Hecke sum
+# The $`q`-expansion of the upper-triangular Hecke sum
 
-`UpperTri/Sum.lean` defines `heckeSlashUpperTri k p f = ∑ b < p, f ∣[k] !![1, b; 0, p]`, and the
-files beside it carry it past holomorphy, the cusps and invariance under `T`. What was missing is
-what the sum does to Fourier coefficients, and that is what this file computes:
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Sum` defines
+$`\operatorname{heckeSlashUpperTri}(k, p, f) = \sum_{b < p} f \mid_k \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix}`,
+and the files beside it carry it past holomorphy, the cusps and invariance under $`T`. What was
+missing is what the sum does to Fourier coefficients, and that is what this file computes:
 
-`aₘ(heckeSlashUpperTri k p f) = a_{p m}(f)`.
+$`a_m(\operatorname{heckeSlashUpperTri}(k, p, f)) = a_{p m}(f)`.
 
-Three steps do it. Slashing by `!![1, b; 0, p]` sends `τ` to `(τ + b) / p`, and both the
-determinant and the denominator are `p`, so the automorphy factor is `p ^ (k - 1) * p ^ (-k)`,
-that is `p⁻¹`: **the weight cancels out**, which is why the answer below carries no power of `p`.
-The local parameter then splits, `𝕢 1 ((τ + b) / p) = 𝕢 p τ * 𝕢 p b`. Finally the offsets
-contribute the `p`-th roots of unity `𝕢 p b`, whose `m`-th powers sum to `p` exactly when
-`p ∣ m` (`TauCeti.Periodic.sum_qParam_natCast_zpow`); the `p` cancels the `p⁻¹`, and only the
-indices in `p ℕ` survive.
+Three steps do it. Slashing by {forward_lean}`!![1, b; 0, p]` sends $`\tau` to $`(\tau + b) / p`,
+and both the determinant and the denominator are $`p`, so the automorphy factor is
+$`p^{k - 1} \cdot p^{-k}`, that is $`p^{-1}`: *the weight cancels out*, which is why the answer
+below carries no power of $`p`. The local parameter then splits,
+$`\mathbb{q}(1, (\tau + b) / p) = \mathbb{q}(p, \tau) \cdot \mathbb{q}(p, b)`. Finally the offsets
+contribute the $`p`-th roots of unity $`\mathbb{q} p b`, whose $`m`-th powers sum to $`p` exactly
+when $`p \mid m` ({name}`TauCeti.Periodic.sum_qParam_natCast_zpow`); the $`p` cancels the $`p^{-1}`,
+and only the indices in $`p \mathbb{N}` survive.
 
 ## Two conventions worth stating
 
-* This is the operator that Diamond–Shurman's `Tₚ` degenerates to at `p ∣ N` — the one modern
-  papers write `Uₚ`. Following the sources, no separate `Uₚ` is introduced: the classical `Tₚ`
-  will be built on top of this sum, and at `p ∣ N` it is this sum. For `p ∤ N` the classical `Tₚ`
-  has one further coset representative, `!![p, 0; 0, 1]`, which contributes the second term
-  `χ(p) p ^ (k - 1) a_{m/p}(f)` of the recurrence; that representative is not part of this sum
-  and does not appear here.
-* The expansions are taken at width `1`, which is the width of `∞` for every group between
-  `Γ₁(N)` and `Γ₀(N)`. The hypotheses are the three that Mathlib's `q`-expansion API asks of a
-  raw function on `ℍ` — periodicity through `ofComplex`, holomorphy, boundedness at `i∞` — and
-  `qExpansion_coeff_heckeSlashUpperTri'` discharges all three from `ModularFormClass`.
+* This is the operator that Diamond–Shurman's $`T_p` degenerates to at $`p \mid N` — the one modern
+  papers write $`U_p`. Following the sources, no separate $`U_p` is introduced: the classical $`T_p`
+  will be built on top of this sum, and at $`p \mid N` it is this sum. For $`p \nmid N` the
+  classical $`T_p` has one further coset representative, {forward_lean}`!![p, 0; 0, 1]`, which
+  contributes the second term $`\chi(p) p^{k - 1} a_{m/p}(f)` of the recurrence; that representative
+  is not part of this sum and does not appear here.
+* The expansions are taken at width $`1`, which is the width of $`\infty` for every group between
+  $`\Gamma_1(N)` and $`\Gamma_0(N)`. The hypotheses are the three that Mathlib's $`q`-expansion API
+  asks of a raw function on $`\mathbb{H}` — periodicity through {name}`UpperHalfPlane.ofComplex`,
+  holomorphy, boundedness at $`i\infty` — and
+  {forward (full := HeckeRing.GL2.qExpansion_coeff_heckeSlashUpperTri')}`qExpansion_coeff_heckeSlashUpperTri'`
+  discharges all three from {name}`ModularFormClass`.
 
 ## Main results
 
-* `HeckeRing.GL2.coe_upperTriRep_smul`, `HeckeRing.GL2.qParam_one_upperTriRep_smul`: the Möbius
-  image `(τ + b) / p` of a representative, and the resulting factorisation of the local
-  parameter.
-* `HeckeRing.GL2.slash_upperTriRep_apply`: slashing by a representative is `p⁻¹ * f ((τ + b)/p)`,
-  whatever the weight; `HeckeRing.GL2.coe_smul_of_coe_eq_upperTri` and
-  `HeckeRing.GL2.slash_apply_of_coe_eq_upperTri` are the same facts for any rational matrix
-  `!![1, b; 0, p]`.
-* `HeckeRing.GL2.hasSum_qExpansion_sum_slash_of_coe_eq_upperTri`: for an `N`-periodic `f`, the
-  sum of its slashes by `!![1, N c; 0, p]` (`c < p`) is given everywhere by the convergent
-  expansion `∑ j, a_{p j}(f) q_N ^ j` at period `N`.
-* `HeckeRing.GL2.hasSum_qExpansion_heckeSlashUpperTri`: its case `N = 1`, the upper-triangular
-  Hecke sum.
-* `HeckeRing.GL2.qExpansion_coeff_heckeSlashUpperTri` and `qExpansion_heckeSlashUpperTri`: the
-  coefficient formula `aₘ = a_{p m}` and its power-series form, and
-  `qExpansion_coeff_heckeSlashUpperTri'`, the same for a bundled modular form.
-* `HeckeRing.GL2.periodic_heckeSlashUpperTri`: the periodicity fact used by the coefficient
+* {forward}`HeckeRing.GL2.coe_upperTriRep_smul`,
+  {forward}`HeckeRing.GL2.qParam_one_upperTriRep_smul`: the Möbius image $`(\tau + b) / p` of a
+  representative, and the resulting factorisation of the local parameter.
+* {forward}`HeckeRing.GL2.slash_upperTriRep_apply`: slashing by a representative is
+  $`p^{-1} \cdot f((\tau + b)/p)`, whatever the weight;
+  {forward}`HeckeRing.GL2.coe_smul_of_coe_eq_upperTri` and
+  {forward}`HeckeRing.GL2.slash_apply_of_coe_eq_upperTri` are the same facts for any rational matrix
+  {forward_lean}`!![1, b; 0, p]`.
+* {forward}`HeckeRing.GL2.hasSum_qExpansion_sum_slash_of_coe_eq_upperTri`: for an $`N`-periodic
+  $`f`, the sum of its slashes by $`\begin{pmatrix} 1 & N c \\ 0 & p \end{pmatrix}` ($`c < p`) is
+  given everywhere by the convergent expansion $`\sum_j a_{p j}(f) q_N^j` at period $`N`.
+* {forward}`HeckeRing.GL2.hasSum_qExpansion_heckeSlashUpperTri`: its case $`N = 1`, the
+  upper-triangular Hecke sum.
+* {forward}`HeckeRing.GL2.qExpansion_coeff_heckeSlashUpperTri` and
+  {forward (full := HeckeRing.GL2.qExpansion_heckeSlashUpperTri)}`qExpansion_heckeSlashUpperTri`:
+  the coefficient formula $`a_m = a_{p m}` and its power-series form, and
+  {forward (full := HeckeRing.GL2.qExpansion_coeff_heckeSlashUpperTri')}`qExpansion_coeff_heckeSlashUpperTri'`,
+  the same for a bundled modular form.
+* {forward}`HeckeRing.GL2.periodic_heckeSlashUpperTri`: the periodicity fact used by the coefficient
   uniqueness argument.
 
 ## Provenance
 
-No code is transcribed. The computation is the classical one — the `q`-expansion of the operator
-Diamond–Shurman write `Tₚ` — run here through Mathlib's `q`-expansion API and the roots-of-unity
+No code is transcribed. The computation is the classical one — the $`q`-expansion of the operator
+Diamond–Shurman write $`T_p` — run here through Mathlib's $`q`-expansion API and the roots-of-unity
 orthogonality relation, rather than through a transcribed proof.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §5.2–5.3.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.5.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
+  §5.2–5.3.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.5.
 -/
 
 public section
@@ -87,7 +98,8 @@ namespace HeckeRing.GL2
 
 variable (k : ℤ) (p : ℕ)
 
-/-- A matrix `!![1, b; 0, p]` in `GL₂(ℚ)` has invertible determinant, so `0 < p`. -/
+/-- A matrix {lean}`!![1, b; 0, p]` in $`\operatorname{GL}_2(\mathbb{Q})` has invertible
+determinant, so $`0 < p`. -/
 private lemma pos_of_coe_eq_upperTri {g : GL (Fin 2) ℚ} {b : ℚ}
     (hg : (g : Matrix (Fin 2) (Fin 2) ℚ) = !![1, b; 0, (p : ℚ)]) : 0 < p := by
   refine Nat.pos_of_ne_zero ?_
@@ -102,7 +114,8 @@ private lemma det_pos_of_coe_eq_upperTri {g : GL (Fin 2) ℚ} {b : ℚ}
   rw [hg, Matrix.det_fin_two_of]
   simpa using pos_of_coe_eq_upperTri p hg
 
-/-- The Möbius image of `τ` under any rational matrix `!![1, b; 0, p]` is `(τ + b) / p`. -/
+/-- The Möbius image of {lean}`τ` under any rational matrix {lean}`!![1, b; 0, p]` is
+$`(\tau + b) / p`. -/
 lemma coe_smul_of_coe_eq_upperTri {g : GL (Fin 2) ℚ} {b : ℚ}
     (hg : (g : Matrix (Fin 2) (Fin 2) ℚ) = !![1, b; 0, (p : ℚ)]) (τ : ℍ) :
     ((Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ) g • τ : ℍ) : ℂ) = ((τ : ℂ) + b) / p := by
@@ -110,9 +123,9 @@ lemma coe_smul_of_coe_eq_upperTri {g : GL (Fin 2) ℚ} {b : ℚ}
     (ModularForm.det_map_ratCast_pos (det_pos_of_coe_eq_upperTri p hg))]
   simp [UpperHalfPlane.num, UpperHalfPlane.denom, hg]
 
-/-- **Slashing by a rational matrix `!![1, b; 0, p]`**: the determinant and the denominator are
-both `p`, so the automorphy factor collapses to `p ^ (k - 1) * p ^ (-k) = p⁻¹`, independent of
-the weight. -/
+/-- *Slashing by a rational matrix {lean}`!![1, b; 0, p]`*: the determinant and the denominator are
+both {lean}`p`, so the automorphy factor collapses to $`p^{k - 1} \cdot p^{-k} = p^{-1}`,
+independent of the weight. -/
 lemma slash_apply_of_coe_eq_upperTri {g : GL (Fin 2) ℚ} {b : ℚ}
     (hg : (g : Matrix (Fin 2) (Fin 2) ℚ) = !![1, b; 0, (p : ℚ)]) (f : ℍ → ℂ) (τ : ℍ) :
     (f ∣[k] g) τ = (p : ℂ)⁻¹ * f (Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ) g • τ) := by
@@ -129,14 +142,14 @@ lemma slash_apply_of_coe_eq_upperTri {g : GL (Fin 2) ℚ} {b : ℚ}
   have hk : k - 1 + -k = (-1 : ℤ) := by omega
   rw [hk, zpow_neg_one, mul_comm]
 
-/-- The Möbius image of `τ` under `!![1, b; 0, p]` is `(τ + b) / p`. -/
+/-- The Möbius image of {lean}`τ` under {forward_lean}`!![1, b; 0, p]` is $`(\tau + b) / p`. -/
 lemma coe_upperTriRep_smul (b : Fin p) (τ : ℍ) :
     ((Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ) (upperTriRep p b) • τ : ℍ) : ℂ)
       = ((τ : ℂ) + b) / p := by
   simpa using coe_smul_of_coe_eq_upperTri p (coe_upperTriRep p b) τ
 
-/-- The local parameter of width `1` at `(τ + b) / p` factors as the parameter of width `p`
-at `τ` times its value at the offset `b`. -/
+/-- The local parameter of width $`1` at $`(\tau + b) / p` factors as the parameter of width
+{lean}`p` at {lean}`τ` times its value at the offset {lean}`b`. -/
 lemma qParam_one_upperTriRep_smul (b : Fin p) (τ : ℍ) :
     𝕢 1 ((Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ) (upperTriRep p b) • τ : ℍ) : ℂ)
       = 𝕢 (p : ℝ) (τ : ℂ) * 𝕢 (p : ℝ) (b : ℂ) := by
@@ -145,21 +158,23 @@ lemma qParam_one_upperTriRep_smul (b : Fin p) (τ : ℍ) :
     Complex.ofReal_one]
   ring_nf
 
-/-- **Slashing by `!![1, b; 0, p]`**: the determinant and the denominator are both `p`, so the
-automorphy factor collapses to `p ^ (k - 1) * p ^ (-k) = p⁻¹`, independent of the weight. -/
+/-- *Slashing by {forward_lean}`!![1, b; 0, p]`*: the determinant and the denominator are both
+{lean}`p`, so the automorphy factor collapses to $`p^{k - 1} \cdot p^{-k} = p^{-1}`, independent of
+the weight. -/
 lemma slash_upperTriRep_apply (f : ℍ → ℂ) (b : Fin p) (τ : ℍ) :
     (f ∣[k] (upperTriRep p b : GL (Fin 2) ℚ)) τ
       = (p : ℂ)⁻¹ *
           f (Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ) (upperTriRep p b) • τ) :=
   slash_apply_of_coe_eq_upperTri k p (coe_upperTriRep p b) f τ
 
-/-- **A sum of slashes by `!![1, N c; 0, p]` has the expansion of `f` at period `N` along
-`p ℕ`.** For an `N`-periodic `f`, slashing by `!![1, N c; 0, p]` scales the expansion at period
-`N` by `p⁻¹` and twists its `m`-th term by the `p`-th root of unity `𝕢 p c ^ m`. Summing over
-the offsets `c < p`, the roots-of-unity orthogonality relation kills every term whose index is
-not divisible by `p`, and the surviving terms are exactly `a_{p j}(f) q^j`. At `N = 1` this is
-`hasSum_qExpansion_heckeSlashUpperTri`; at other periods it computes Hecke operators at cusps
-of width `N`. -/
+/-- *A sum of slashes by $`\begin{pmatrix} 1 & N c \\ 0 & p \end{pmatrix}` has the expansion of
+{lean}`f` at period {lean}`N` along $`p \mathbb{N}`.* For an {lean}`N`-periodic {lean}`f`, slashing
+by $`\begin{pmatrix} 1 & N c \\ 0 & p \end{pmatrix}` scales the expansion at period {lean}`N` by
+$`p^{-1}` and twists its $`m`-th term by the {lean}`p`-th root of unity $`\mathbb{q} p c^m`. Summing
+over the offsets $`c < p`, the roots-of-unity orthogonality relation kills every term whose index is
+not divisible by {lean}`p`, and the surviving terms are exactly $`a_{p j}(f) q^j`. At $`N = 1` this
+is {forward}`hasSum_qExpansion_heckeSlashUpperTri`; at other periods it computes Hecke operators at
+cusps of width {lean}`N`. -/
 theorem hasSum_qExpansion_sum_slash_of_coe_eq_upperTri {N : ℕ} (hp : 0 < p) (hN : 0 < N)
     {g : Fin p → GL (Fin 2) ℚ}
     (hg : ∀ c, (g c : Matrix (Fin 2) (Fin 2) ℚ) = !![1, (N : ℚ) * c; 0, (p : ℚ)]) {f : ℍ → ℂ}
@@ -216,8 +231,9 @@ theorem hasSum_qExpansion_sum_slash_of_coe_eq_upperTri {N : ℕ} (hp : 0 < p) (h
   refine ((hinj.hasSum_iff hzero).mpr hsum).congr_fun fun j ↦ ?_
   simp [Dvd.intro j rfl, pow_mul, hbase]
 
-/-- **The upper-triangular Hecke sum has the `q`-expansion of `f` along the progression `p ℕ`.**
-This is the case `N = 1` of `hasSum_qExpansion_sum_slash_of_coe_eq_upperTri`. -/
+/-- *The upper-triangular Hecke sum has the $`q`-expansion of {lean}`f` along the progression
+$`p \mathbb{N}`.* This is the case $`N = 1` of
+{name}`hasSum_qExpansion_sum_slash_of_coe_eq_upperTri`. -/
 theorem hasSum_qExpansion_heckeSlashUpperTri (hp : 0 < p) {f : ℍ → ℂ}
     (hfper : Periodic (f ∘ ofComplex) 1) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f)
     (τ : ℍ) :
@@ -227,30 +243,30 @@ theorem hasSum_qExpansion_heckeSlashUpperTri (hp : 0 < p) {f : ℍ → ℂ}
   simpa using hasSum_qExpansion_sum_slash_of_coe_eq_upperTri k p (N := 1) hp one_pos
     (fun b ↦ by simp) (by simpa using hfper) hfhol hfbdd τ
 
-/-- **The upper-triangular sum of a `1`-periodic function is `1`-periodic**, in the
-`ofComplex`-extended form the `q`-expansion API asks for. -/
+/-- *The upper-triangular sum of a $`1`-periodic function is $`1`-periodic*, in the
+{name}`ofComplex`-extended form the $`q`-expansion API asks for. -/
 theorem periodic_heckeSlashUpperTri {f : ℍ → ℂ} (hfper : Periodic (f ∘ ofComplex) 1) :
     Periodic (heckeSlashUpperTri k p f ∘ ofComplex) 1 :=
   TauCeti.UpperHalfPlane.periodic_comp_ofComplex_iff.mpr <|
     heckeSlashUpperTri_shift_one k p f
       (TauCeti.UpperHalfPlane.periodic_comp_ofComplex_iff.mp hfper)
 
-/-- The cusp function of the upper-triangular sum is analytic at `q = 0`: the sum inherits
-periodicity, holomorphy and boundedness at `i∞` from `f`. -/
+/-- The cusp function of the upper-triangular sum is analytic at $`q = 0`: the sum inherits
+periodicity, holomorphy and boundedness at $`i\infty` from {lean}`f`. -/
 private theorem analyticAt_cuspFunction_heckeSlashUpperTri {f : ℍ → ℂ}
     (hfper : Periodic (f ∘ ofComplex) 1) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f) :
     AnalyticAt ℂ (cuspFunction 1 (heckeSlashUpperTri k p f)) 0 :=
   UpperHalfPlane.analyticAt_cuspFunction_zero one_pos (periodic_heckeSlashUpperTri k p hfper)
     (mdifferentiable_heckeSlashUpperTri k p hfhol) (isBoundedAtImInfty_heckeSlashUpperTri k p hfbdd)
 
-/-- **The coefficient formula for the upper-triangular Hecke sum**:
-`aₘ(∑_{b < p} f ∣[k] !![1, b; 0, p]) = a_{p m}(f)`.
+/-- *The coefficient formula for the upper-triangular Hecke sum*:
+$`a_m\left(\sum_{b < p} f \mid_k \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix}\right) = a_{p m}(f)`.
 
-This is the operator classical sources write `Uₚ` at `p ∣ N`, and it is the first half of the
-Diamond–Shurman recurrence `aₘ(Tₚ f) = a_{m p}(f) + χ(p) p^{k−1} a_{m/p}(f)`; the second term
-comes from the remaining representative `!![p, 0; 0, 1]`, which is not part of this sum. Note
-that the weight has disappeared: the automorphy factor of each representative is `p⁻¹`
-whatever `k` is, and the `p` cancels against the number of offsets. -/
+This is the operator classical sources write $`U_p` at $`p \mid N`, and it is the first half of the
+Diamond–Shurman recurrence $`a_m(T_p f) = a_{m p}(f) + \chi(p) p^{k-1} a_{m/p}(f)`; the second term
+comes from the remaining representative {lean}`!![p, 0; 0, 1]`, which is not part of this sum. Note
+that the weight has disappeared: the automorphy factor of each representative is $`p^{-1}`
+whatever {lean}`k` is, and the {lean}`p` cancels against the number of offsets. -/
 @[simp]
 theorem qExpansion_coeff_heckeSlashUpperTri (hp : 0 < p) {f : ℍ → ℂ}
     (hfper : ∀ x : ℂ, f (ofComplex (x + 1)) = f (ofComplex x))
@@ -263,8 +279,8 @@ theorem qExpansion_coeff_heckeSlashUpperTri (hp : 0 < p) {f : ℍ → ℂ}
     (analyticAt_cuspFunction_heckeSlashUpperTri k p hfper' hfhol hfbdd)
     (hasSum_qExpansion_heckeSlashUpperTri k p hp hfper' hfhol hfbdd) m).symm
 
-/-- `qExpansion_coeff_heckeSlashUpperTri` as an identity of power series: the upper-triangular
-sum extracts the subseries of `f` supported on the multiples of `p`, reindexed. -/
+/-- {name}`qExpansion_coeff_heckeSlashUpperTri` as an identity of power series: the upper-triangular
+sum extracts the subseries of {lean}`f` supported on the multiples of {lean}`p`, reindexed. -/
 theorem qExpansion_heckeSlashUpperTri (hp : 0 < p) {f : ℍ → ℂ}
     (hfper : Periodic (f ∘ ofComplex) 1) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f) :
     qExpansion 1 (heckeSlashUpperTri k p f)
@@ -275,10 +291,11 @@ theorem qExpansion_heckeSlashUpperTri (hp : 0 < p) {f : ℍ → ℂ}
     rw [qExpansion_coeff_heckeSlashUpperTri k p hp hfper' hfhol hfbdd m,
       PowerSeries.coeff_mk]
 
-/-- **The coefficient formula for a bundled modular form**, the shape the Hecke operators on
-modular forms consume: for `f` a modular form of weight `k` on a group with `1` among its strict
-periods — every congruence subgroup between `Γ₁(N)` and `Γ₀(N)` has this, since it contains `T` —
-the upper-triangular sum reads off the coefficients of `f` along `p ℕ`. -/
+/-- *The coefficient formula for a bundled modular form*, the shape the Hecke operators on modular
+forms consume: for {lean}`f` a modular form of weight {lean}`k` on a group with $`1` among its
+strict periods — every congruence subgroup between $`\Gamma_1(N)` and $`\Gamma_0(N)` has this, since
+it contains $`T` — the upper-triangular sum reads off the coefficients of {lean}`f` along
+$`p \mathbb{N}`. -/
 @[simp]
 theorem qExpansion_coeff_heckeSlashUpperTri' {F : Type*} [FunLike F ℍ ℂ]
     {Γ : Subgroup (GL (Fin 2) ℝ)} [ModularFormClass F Γ k] (hΓ : (1 : ℝ) ∈ Γ.strictPeriods)

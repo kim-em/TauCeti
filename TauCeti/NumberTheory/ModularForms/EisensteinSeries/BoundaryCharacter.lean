@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nebentypus from Eisenstein boundary values
 
-The constant terms of a modular form with nebentypus `χ` transform by `χ` when a cusp
-representative is multiplied on the left by an element of `Γ₀(N)`. On the congruence
+The constant terms of a modular form with nebentypus $`\chi` transform by $`\chi` when a cusp
+representative is multiplied on the left by an element of $`\Gamma_0(N)`. On the congruence
 Eisenstein subspace the converse holds: this transformation law for all cusp constant terms
 determines the diamond eigencharacter, because a failure of the eigenvector equation would be
 both Eisenstein and cuspidal.
@@ -22,14 +25,14 @@ constant-term vectors.
 
 ## Main results
 
-* `TauCeti.mem_modFormCharSpace_iff_constantTermAt_mul_left_of_mem_congruenceEisensteinSubspace`:
+* {forward}`TauCeti.mem_modFormCharSpace_iff_constantTermAt_mul_left_of_mem_congruenceEisensteinSubspace`:
   the converse on the congruence Eisenstein subspace.
-* `TauCeti.congruenceEisensteinSubspace_inf_modFormCharSpace`: the corresponding equality of
-  subspaces, expressed as the pullback of the boundary transformation law.
+* {forward}`TauCeti.congruenceEisensteinSubspace_inf_modFormCharSpace`: the corresponding equality
+  of subspaces, expressed as the pullback of the boundary transformation law.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Sections 3.1 and 4.5.
 -/
 
@@ -42,8 +45,8 @@ namespace TauCeti
 
 variable {N : ℕ} [NeZero N] {k : ℤ} (chi : (ZMod N)ˣ →* ℂˣ)
 
-/-- On the congruence Eisenstein subspace of `M_k(Γ₁(N))`, the transformation law of the
-cusp constant terms under `Γ₀(N)` characterizes membership in the nebentypus space.
+/-- On the congruence Eisenstein subspace of $`M_k(\Gamma_1(N))`, the transformation law of the
+cusp constant terms under $`\Gamma_0(N)` characterizes membership in the nebentypus space.
 
 Without the Eisenstein hypothesis the converse is false, since all cusp forms have zero
 constant terms. -/
@@ -76,7 +79,7 @@ theorem mem_modFormCharSpace_iff_constantTermAt_mul_left_of_mem_congruenceEisens
 /-- Intersecting the congruence Eisenstein subspace with a nebentypus space is equivalent to
 pulling the boundary nebentypus condition back along the constant-term map. This is the
 subspace-level form of
-`mem_modFormCharSpace_iff_constantTermAt_mul_left_of_mem_congruenceEisensteinSubspace`. -/
+{name}`mem_modFormCharSpace_iff_constantTermAt_mul_left_of_mem_congruenceEisensteinSubspace`. -/
 theorem congruenceEisensteinSubspace_inf_modFormCharSpace (hk : 3 ≤ k) :
     EisensteinSeries.congruenceEisensteinSubspace (Gamma_le_Gamma1 N) hk ⊓
         modFormCharSpace k chi =

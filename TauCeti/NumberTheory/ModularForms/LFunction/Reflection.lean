@@ -7,20 +7,24 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.LFunction.Sign
 import TauCeti.Analysis.Analytic.IsolatedZeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflection of ratios of newform L-functions
 
-For newforms `f` and `g` of the same weight and arbitrary positive levels `N` and `M`,
-the common archimedean factors cancel from their functional equations. Writing `λ_f` and `λ_g`
-for the Fricke pseudo-eigenvalues, the resulting identity is
+For newforms $`f` and $`g` of the same weight and arbitrary positive levels $`N` and $`M`, the
+common archimedean factors cancel from their functional equations. Writing $`\lambda_f` and
+$`\lambda_g` for the Fricke pseudo-eigenvalues, the resulting identity is
 
-`L(k-s,f) / L(k-s,g) = (λ_f N^(s-k/2)) / (λ_g M^(s-k/2)) · L(s,f.conj) / L(s,g.conj)`.
+$`\frac{L(k-s, f)}{L(k-s, g)} = \frac{\lambda_f N^{s-k/2}}{\lambda_g M^{s-k/2}} \cdot \frac{L(s, \operatorname{conj}(f))}{L(s, \operatorname{conj}(g))}`.
 
-This is an identity of punctured germs at every point, including zeros of the denominators.
-It cannot in general be an identity of totalized quotient values at every point: at a common
-trivial zero the quotient on one side is zero, while the other side need not vanish.
-The cross-multiplied identity `L_sub_mul_L_conj_eq` does hold everywhere.
+This is an identity of punctured germs at every point, including zeros of the denominators. It
+cannot in general be an identity of totalized quotient values at every point: at a common trivial
+zero the quotient on one side is zero, while the other side need not vanish. The cross-multiplied
+identity {forward (full := HeckeRing.GL2.Newform.L_sub_mul_L_conj_eq)}`L_sub_mul_L_conj_eq` does
+hold everywhere.
 
 These comparisons allow a ratio obtained from Euler products to be reflected without Gamma
 factors, while retaining both the primitive levels and the general nebentypes. No agreement
@@ -28,7 +32,7 @@ of the nebentypes is assumed.
 
 ## References
 
-* [T. Miyake, *Modular forms*][miyake1989], §4.3 for the functional equation and
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §4.3 for the functional equation and
   Theorem 4.6.19 for the comparison of newforms through their L-functions.
 -/
 

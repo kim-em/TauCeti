@@ -10,36 +10,41 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBounda
 public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Deriv
 import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 
+set_option doc.verso true
+
 /-!
 # The excision leaves the arc's full length in the limit
 
 The valence formula integrates over the fundamental-domain boundary with the integrand excised
-within `ε` of the elliptic points. On the arc the excised integral turns out to be a constant
-multiple of the *length* of the surviving parameter set, so its `ε → 0` limit is governed by
-that length alone.
+within $`\varepsilon` of the elliptic points. On the arc the excised integral turns out to be a
+constant multiple of the _length_ of the surviving parameter set, so its $`\varepsilon \to 0`
+limit is governed by that length alone.
 
-This file supplies both halves. The arc runs once around a `π/3` sector of the unit circle, so it
-meets each excision centre at most once (`injOn_fdBoundary_arc`), and
-`TauCeti.Contour.tendsto_intervalIntegral_excisionIndicator` applies with the whole length `2`.
-The constant is the contour's own logarithmic derivative, which on the arc is `(π/6)·I`
-(`logDeriv_fdBoundary_arc`), so the excised integral tends to `(π/3)·I`.
+This file supplies both halves. The arc runs once around a $`\pi/3` sector of the unit circle, so
+it meets each excision centre at most once ({name}`TauCeti.ModularForm.injOn_fdBoundary_arc`), and
+{name}`TauCeti.Contour.tendsto_intervalIntegral_excisionIndicator` applies with the whole length
+$`2`. The constant is the contour's own logarithmic derivative, which on the arc is $`(\pi/6) i`
+({name}`TauCeti.ModularForm.logDeriv_fdBoundary_arc`), so the excised integral tends to
+$`(\pi/3) i`.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+* [AINTLIB LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
   development; this file adapts the arc-specific half of
-  `ForMathlib/ValenceFormula/PVChain/ArcContribution.lean`
-  (`arc_preimage_subsingleton` and the specialisation of `arc_non_excluded_measure_tendsto`)
-  onto the current Mathlib pin.
+  {lit}`ForMathlib/ValenceFormula/PVChain/ArcContribution.lean`
+  (its lemma that the arc's preimage of a point is a subsingleton, and the specialisation of its
+  limit of the non-excluded measure) onto the current Mathlib pin.
 
 ## Main results
 
-* `TauCeti.ModularForm.tendsto_intervalIntegral_excisionIndicator_fdBoundary_arc`: the surviving
-  length of `[1, 3]` tends to `2` as `ε → 0⁺`.
-* `TauCeti.ModularForm.intervalIntegral_excised_logDeriv_fdBoundary_arc`: at a fixed `ε`, the
-  excised arc integral of `logDeriv (fdBoundary H)` is `(π/6)·I` times the surviving length.
-* `TauCeti.ModularForm.tendsto_intervalIntegral_excised_logDeriv_fdBoundary_arc`: hence it tends
-  to `(π/3)·I`.
+* {forward}`TauCeti.ModularForm.tendsto_intervalIntegral_excisionIndicator_fdBoundary_arc`: the
+  surviving length of $`[1, 3]` tends to $`2` as $`\varepsilon \to 0^+`.
+* {forward}`TauCeti.ModularForm.intervalIntegral_excised_logDeriv_fdBoundary_arc`: at a fixed
+  $`\varepsilon`, the excised arc integral of
+  $`\operatorname{logDeriv}(\operatorname{fdBoundary}(H))` is $`(\pi/6) i` times the surviving
+  length.
+* {forward}`TauCeti.ModularForm.tendsto_intervalIntegral_excised_logDeriv_fdBoundary_arc`: hence
+  it tends to $`(\pi/3) i`.
 -/
 
 public section
@@ -50,9 +55,9 @@ namespace TauCeti
 
 namespace ModularForm
 
-/-- **The excision leaves the arc's full length in the limit.** Deleting from `[1, 3]` the times
-at which the boundary comes within `ε` of one of finitely many centres costs no length as
-`ε → 0⁺`: the surviving length tends to `2`. -/
+/-- *The excision leaves the arc's full length in the limit.* Deleting from $`[1, 3]` the times
+at which the boundary comes within $`\varepsilon` of one of finitely many centres costs no length as
+$`\varepsilon \to 0^+`: the surviving length tends to $`2`. -/
 theorem tendsto_intervalIntegral_excisionIndicator_fdBoundary_arc (H : ℝ) (S : Finset ℂ) :
     Tendsto (fun ε => ∫ t in (1 : ℝ)..3,
         if ∃ s ∈ S, ‖fdBoundary H t - s‖ ≤ ε then (0 : ℝ) else 1) (𝓝[>] 0) (𝓝 2) := by
@@ -63,9 +68,9 @@ theorem tendsto_intervalIntegral_excisionIndicator_fdBoundary_arc (H : ℝ) (S :
   norm_num at h
   exact h
 
-/-- **The excised arc integral of the contour's own logarithmic derivative.** On the arc
-`logDeriv (fdBoundary H)` is the constant `(π/6)·I` (`logDeriv_fdBoundary_arc`), so the excised
-integral is that constant times the surviving length. -/
+/-- *The excised arc integral of the contour's own logarithmic derivative.* On the arc
+{lean}`logDeriv (fdBoundary H)` is the constant $`(\pi/6)\cdot I` ({name}`logDeriv_fdBoundary_arc`),
+so the excised integral is that constant times the surviving length. -/
 theorem intervalIntegral_excised_logDeriv_fdBoundary_arc (H : ℝ) (S : Finset ℂ) (ε : ℝ) :
     (∫ t in (1 : ℝ)..3, if ∃ s ∈ S, ‖fdBoundary H t - s‖ ≤ ε then 0
         else logDeriv (fdBoundary H) t) =
@@ -78,8 +83,8 @@ theorem intervalIntegral_excised_logDeriv_fdBoundary_arc (H : ℝ) (S : Finset �
   · simp [hb]
   · simp [hb, logDeriv_fdBoundary_arc ht]
 
-/-- **The arc's excised logarithmic-derivative integral tends to `(π/3)·I`.** Combining the
-constant value on the arc with the surviving length's limit `2`. -/
+/-- *The arc's excised logarithmic-derivative integral tends to $`(\pi/3)\cdot I`.* Combining the
+constant value on the arc with the surviving length's limit $`2`. -/
 theorem tendsto_intervalIntegral_excised_logDeriv_fdBoundary_arc (H : ℝ) (S : Finset ℂ) :
     Tendsto (fun ε => ∫ t in (1 : ℝ)..3, if ∃ s ∈ S, ‖fdBoundary H t - s‖ ≤ ε then 0
         else logDeriv (fdBoundary H) t)

@@ -13,21 +13,23 @@ import TauCeti.NumberTheory.ModularForms.ThetaSeries.Cusp
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic
 
+set_option doc.verso true
+
 /-!
 # Raising weight one to weight two modulo three
 
-The weight-one Eisenstein series of character `χ₋₃ = (-3 / ·)` with constant coefficient one is
-the theta form of `A₂`, by
-`TauCeti.IntegralLattice.thetaFormRealModelTypeARootLatticeTwo_eq_smul_normalizedCharE1MF`.
-Its integral expansion reduces to one in characteristic three.
-Multiplying by this form raises the weight from one to two at the least common multiple of the
-original level and three. The reduced expansion is unchanged, and the second Euler coefficients
-are preserved away from three. When three divides the original level the same comparison holds
-at every prime, including the level primes, so the full normalized Hecke recurrence is preserved.
+The weight-one Eisenstein series of character $`\chi_{-3} = (-3 / \cdot)` with constant coefficient
+one is the theta form of $`A_2`, by
+{name}`TauCeti.IntegralLattice.thetaFormRealModelTypeARootLatticeTwo_eq_smul_normalizedCharE1MF`.
+Its integral expansion reduces to one in characteristic three. Multiplying by this form raises the
+weight from one to two at the least common multiple of the original level and three. The reduced
+expansion is unchanged, and the second Euler coefficients are preserved away from three. When three
+divides the original level the same comparison holds at every prime, including the level primes, so
+the full normalized Hecke recurrence is preserved.
 
 ## References
 
-* K. Buzzard, [*Weight one Eisenstein series*][buzzard-weight-one], p. 2.
+* K. Buzzard, [_Weight one Eisenstein series_][buzzard-weight-one], p. 2.
 
 [buzzard-weight-one]: https://www.ma.imperial.ac.uk/~buzzard/maths/research/notes/weight_one_eisenstein_series.pdf
 -/
@@ -61,7 +63,7 @@ theorem map_weightOneLevelThreeQExpansion {R : Type*} [Ring R] (h6 : (6 : R) = 0
   simp only [weightOneLevelThreeQExpansion, map_add, map_one, map_mul, map_C, hcast, map_zero,
     zero_mul, add_zero]
 
-/-- The integral Eisenstein expansion represents the complex theta form of the lattice `A₂`. -/
+/-- The integral Eisenstein expansion represents the complex theta form of the lattice $`A_2`. -/
 theorem map_weightOneLevelThreeQExpansion_complex :
     weightOneLevelThreeQExpansion.map (Int.castRingHom ℂ) =
       qExpansion 1 IntegralLattice.thetaFormRealModelTypeARootLatticeTwo := by
@@ -81,7 +83,7 @@ end TauCeti.EisensteinSeries
 
 namespace DirichletCharacter
 
-/-- When the original character is induced from `χ₋₃`, the weight shift gives trivial
+/-- When the original character is induced from $`\chi_{-3}`, the weight shift gives trivial
 nebentypus at the original level. -/
 theorem mul_kroneckerChar_neg_three_eq_one {R : Type*} [CommRing R] {N : ℕ} (h : 3 ∣ N) :
     DirichletCharacter.mul (changeLevel h (χ₋₃ R)) (χ₋₃ R) = 1 := by

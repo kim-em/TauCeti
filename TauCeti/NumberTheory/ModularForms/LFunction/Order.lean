@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.LFunction.FunctionalEquation
 
+set_option doc.verso true
+
 /-!
 # Vanishing orders of completed L-functions
 
@@ -18,7 +20,7 @@ of the ordinary L-function.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §5.10.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §5.10.
 -/
 
 public section
@@ -29,8 +31,8 @@ namespace CuspForm
 
 variable {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic] {k : ℤ}
 
-/-- Removing the gamma factor does not change the order on `Re s > 0`. The order refers
-to the entire continuation `ModularForm.L`, not to the coefficient Dirichlet series. -/
+/-- Removing the gamma factor does not change the order on $`\operatorname{Re} s > 0`. The order
+refers to the entire continuation {name}`ModularForm.L`, not to the coefficient Dirichlet series. -/
 theorem analyticOrderAt_L_eq_Λ (f : CuspForm Γ k) (hk : 0 < k) {s : ℂ}
     (hs : 0 < s.re) :
     analyticOrderAt (ModularForm.L hk f) s = analyticOrderAt (ModularForm.Λ hk f) s := by
@@ -48,7 +50,8 @@ theorem analyticOrderAt_L_eq_Λ (f : CuspForm Γ k) (hk : 0 < k) {s : ℂ}
     analyticOrderAt_mul ((differentiable_Λ hk f).analyticAt s) hfactor,
     hfactor.analyticOrderAt_eq_zero.mpr (mul_ne_zero two_ne_zero (inv_ne_zero hgamma)), add_zero]
 
-/-- The level factor `N^(s/2)` and gamma factor do not change the order on `Re s > 0`. -/
+/-- The level factor $`N^{s/2}` and gamma factor do not change the order on
+$`\operatorname{Re} s > 0`. -/
 theorem analyticOrderAt_frickeCompletedL_eq_L (f : CuspForm Γ k) (N : ℕ+)
     (hk : 0 < k) {s : ℂ} (hs : 0 < s.re) :
     analyticOrderAt (frickeCompletedL f N) s = analyticOrderAt (ModularForm.L hk f) s := by

@@ -10,25 +10,28 @@ import TauCeti.NumberTheory.DirichletCharacter.GaussSum
 import TauCeti.NumberTheory.ModularForms.QExpansion.Positive
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 
+set_option doc.verso true
+
 /-!
 # Normalized weight-one Eisenstein series and character exchange
 
-Normalize the weight-one Eisenstein series with character to have first Fourier coefficient
-one. Its positive coefficients are the symmetric twisted divisor sums
-`σ₀^{ψ,φ}(n) = ∑_{d ∣ n} ψ(n / d) φ(d)`. For primitive `ψ` and `φ` of opposite parity,
-exchanging the characters therefore gives the same modular form, including the constant term.
-The same relation holds after every level raise. This identifies the duplicate generators
-which must be removed when counting the weight-one Eisenstein series.
+Normalize the weight-one Eisenstein series with character to have first Fourier coefficient one. Its
+positive coefficients are the symmetric twisted divisor sums
+$`\sigma_0^{\psi,\varphi}(n) = \sum_{d \mid n} \psi(n / d) \varphi(d)`. For primitive $`\psi` and
+$`\varphi` of opposite parity, exchanging the characters therefore gives the same modular form,
+including the constant term. The same relation holds after every level raise. This identifies the
+duplicate generators which must be removed when counting the weight-one Eisenstein series.
 
-The normalization follows `normalizedCharEisensteinSeriesMF` in the higher-weight theory;
-the analytic input is `qExpansion_charE1MF_coeff_of_isPrimitive`. No formula for the constant
-coefficient is needed for character exchange: positive Fourier coefficients determine a modular
-form of nonzero weight.
+The normalization follows the normalized character Eisenstein series of higher weight in the
+higher-weight theory; the analytic input is
+{name (full := TauCeti.EisensteinSeries.qExpansion_charE1MF_coeff_of_isPrimitive)}`qExpansion_charE1MF_coeff_of_isPrimitive`.
+No formula for the constant coefficient is needed for character exchange: positive Fourier
+coefficients determine a modular form of nonzero weight.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.8.
-* [T. Miyake, *Modular forms*][miyake1989], §7.1.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.8.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §7.1.
 -/
 
 public noncomputable section
@@ -43,7 +46,7 @@ variable {u v N t : ℕ} [NeZero N]
     (ψ : DirichletCharacter ℂ u) (φ : DirichletCharacter ℂ v)
 
 /-- The weight-one character Eisenstein series scaled by the inverse of its expected first
-coefficient. For primitive `φ` and opposite character parity, this coefficient is nonzero and
+coefficient. For primitive {lean}`φ` and opposite character parity, this coefficient is nonzero and
 the resulting series has first Fourier coefficient one. -/
 def normalizedCharE1MF (huv : u * v ∣ N) : ModularForm ((Gamma1 N).map (mapGL ℝ)) 1 := by
   let _ : NeZero v := NeZero.of_dvd (dvd_of_mul_left_dvd huv)
@@ -114,8 +117,8 @@ theorem normalizedCharE1MF_comm (huv : u * v ∣ N) (hψ : ψ.IsPrimitive) (hφ 
     rw [normalizedCharE1MF_def, normalizedCharE1MF_def, charE1MF_eq_zero ψ φ huv hpar,
       charE1MF_eq_zero φ ψ _ hpar', smul_zero, smul_zero]
 
-/-- The level raise `E₁^{ψ,φ,t}(z) = E₁^{ψ,φ}(tz)` of the normalized series, at any level
-`N` divisible by `t u v`. -/
+/-- The level raise $`E_1^{\psi,\varphi,t}(z) = E_1^{\psi,\varphi}(tz)` of the normalized series, at
+any level {lean}`N` divisible by {lean}`t * (u * v)`. -/
 def normalizedCharE1MFRaise (t : ℕ) (htuv : t * (u * v) ∣ N) :
     ModularForm ((Gamma1 N).map (mapGL ℝ)) 1 := by
   let _ : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -147,7 +150,7 @@ theorem normalizedCharE1MFRaise_apply (htuv : t * (u * v) ∣ N) (z : ℍ) :
   let _ : NeZero (u * v) := NeZero.of_dvd (dvd_of_mul_left_dvd htuv)
   rw [normalizedCharE1MFRaise, ModularForm.levelRaise_apply]
 
-/-- Raising by one is restriction from the natural level `u v`. -/
+/-- Raising by one is restriction from the natural level {lean}`u * v`. -/
 @[simp]
 theorem normalizedCharE1MFRaise_one (huv : u * v ∣ N) :
     haveI : NeZero (u * v) := NeZero.of_dvd huv
@@ -156,7 +159,7 @@ theorem normalizedCharE1MFRaise_one (huv : u * v ∣ N) :
         (normalizedCharE1MF ψ φ dvd_rfl) := by
   rw [normalizedCharE1MFRaise, ModularForm.levelRaise_one]
 
-/-- Raising substitutes `q ↦ q^t` in the normalized weight-one series. -/
+/-- Raising substitutes $`q \mapsto q^t` in the normalized weight-one series. -/
 @[simp]
 theorem qExpansion_normalizedCharE1MFRaise (htuv : t * (u * v) ∣ N) :
     haveI : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -169,8 +172,8 @@ theorem qExpansion_normalizedCharE1MFRaise (htuv : t * (u * v) ∣ N) :
   exact ModularForm.qExpansion_levelRaise
     (TauCeti.one_mem_strictPeriods_Gamma1_map (u * v)) _ _
 
-/-- The `q`-expansion of a raised normalized weight-one Eisenstein series is supported on the
-multiples of `t`, without primitivity or parity assumptions. -/
+/-- The $`q`-expansion of a raised normalized weight-one Eisenstein series is supported on the
+multiples of {lean}`t`, without primitivity or parity assumptions. -/
 theorem isSupportedOnDvd_qExpansion_normalizedCharE1MFRaise (htuv : t * (u * v) ∣ N) :
     PowerSeries.IsSupportedOnDvd t (qExpansion 1 (normalizedCharE1MFRaise ψ φ t htuv)) := by
   let _ : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -180,8 +183,8 @@ theorem isSupportedOnDvd_qExpansion_normalizedCharE1MFRaise (htuv : t * (u * v) 
     (TauCeti.one_mem_strictPeriods_Gamma1_map (u * v))
     (Gamma1_map_le_conjAct_scaleGL_of_dvd htuv) _
 
-/-- The positive coefficients of the raised series are the twisted divisor sums at `n / t`
-when `t ∣ n`, and zero otherwise. -/
+/-- The positive coefficients of the raised series are the twisted divisor sums at $`n / t`
+when $`t \mid n`, and zero otherwise. -/
 theorem qExpansion_normalizedCharE1MFRaise_coeff (htuv : t * (u * v) ∣ N)
     (hpar : ψ (-1) * φ (-1) = -1) (hφ : φ.IsPrimitive) {n : ℕ} (hn : n ≠ 0) :
     (qExpansion 1 (normalizedCharE1MFRaise ψ φ t htuv)).coeff n =
@@ -195,7 +198,7 @@ theorem qExpansion_normalizedCharE1MFRaise_coeff (htuv : t * (u * v) ∣ N)
       (Nat.div_ne_zero_iff.mpr ⟨NeZero.ne t, Nat.le_of_dvd (Nat.pos_of_ne_zero hn) htn⟩)
   · rfl
 
-/-- The normalized level raise has coefficient one at its first supported index `t`. -/
+/-- The normalized level raise has coefficient one at its first supported index {lean}`t`. -/
 theorem qExpansion_normalizedCharE1MFRaise_coeff_self (htuv : t * (u * v) ∣ N)
     (hpar : ψ (-1) * φ (-1) = -1) (hφ : φ.IsPrimitive) :
     (qExpansion 1 (normalizedCharE1MFRaise ψ φ t htuv)).coeff t = 1 := by
@@ -212,7 +215,7 @@ theorem normalizedCharE1MFRaise_ne_zero (htuv : t * (u * v) ∣ N)
   have h := qExpansion_normalizedCharE1MFRaise_coeff_self ψ φ htuv hpar hφ
   simp only [hzero, FunLike.coe_zero, qExpansion_zero, map_zero, zero_ne_one] at h
 
-/-- The normalized level raise has nebentypus `ψφ` at its target level. -/
+/-- The normalized level raise has nebentypus $`\psi\varphi` at its target level. -/
 theorem normalizedCharE1MFRaise_mem_modFormCharSpace (htuv : t * (u * v) ∣ N) :
     normalizedCharE1MFRaise ψ φ t htuv ∈ modFormCharSpace 1
       (ψ.changeLevel ((dvd_mul_right u v).trans (dvd_of_mul_left_dvd htuv)) *

@@ -10,31 +10,33 @@ public import TauCeti.NumberTheory.LSeries.EulerProduct
 public import TauCeti.NumberTheory.ModularForms.LFunction.Basic
 public import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 
+set_option doc.verso true
+
 /-!
 # Euler products of full Hecke eigenforms and newforms
 
 The Fourier coefficients of a normalized full Hecke eigenform are multiplicative at coprime
 indices and obey the quadratic Hecke recurrence at every prime. These are precisely the
-hypotheses of `TauCeti.LSeries.LSeries_eulerProduct_tprod_of_recurrence`. The character is
+hypotheses of {name}`TauCeti.LSeries.LSeries_eulerProduct_tprod_of_recurrence`. The character is
 extended by zero at primes dividing the level, so the quadratic Euler factor becomes linear
 there.
 
 This gives the Euler product for the coefficient L-series and, through the width-one
-normalization, for Mathlib's `ModularForm.L`. The full eigenform structure of a newform,
+normalization, for Mathlib's {name}`ModularForm.L`. The full eigenform structure of a newform,
 including its bad-prime eigenrelations, gives the newform Euler product.
 
 Since the Euler product converges absolutely, the L-function does not vanish on its half-plane
-of absolute convergence (`HeckeRing.GL2.Eigenform.LSeries_ne_zero_of_lt_re`,
-`HeckeRing.GL2.Newform.L_ne_zero_of_lt_re`). This holds for any full eigenform, since the Euler
-product applies after dividing by its nonzero first coefficient. In particular, the critical
-values `L(f, m)` of a full eigenform with `k/2 + 1 < m` are nonzero.
+of absolute convergence ({forward}`HeckeRing.GL2.Eigenform.LSeries_ne_zero_of_lt_re`,
+{forward}`HeckeRing.GL2.Newform.L_ne_zero_of_lt_re`). This holds for any full eigenform, since the
+Euler product applies after dividing by its nonzero first coefficient. In particular, the critical
+values $`L(f, m)` of a full eigenform with $`k/2 + 1 < m` are nonzero.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Proposition 5.8.5 and §5.9.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Proposition 5.8.5 and §5.9.
 * C. Birkbeck and the LeanModularForms contributors, AINTLIB,
-  `projects/LeanModularForms/LeanModularForms/Modularforms/LFunctionEuler.lean`,
-  [revision `112d12d95`](https://github.com/CBirkbeck/AINTLIB/blob/112d12d95e9c19f0d477b7a687bd49563ab8d07d/projects/LeanModularForms/LeanModularForms/Modularforms/LFunctionEuler.lean)
+  [projects/LeanModularForms/LeanModularForms/Modularforms/LFunctionEuler.lean at revision
+  112d12d95](https://github.com/CBirkbeck/AINTLIB/blob/112d12d95e9c19f0d477b7a687bd49563ab8d07d/projects/LeanModularForms/LeanModularForms/Modularforms/LFunctionEuler.lean)
   (Apache 2.0 license).
 -/
 
@@ -49,7 +51,7 @@ namespace HeckeRing.GL2.Eigenform
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- The quadratic expression in `p^(-s)` formed from the Fourier coefficient at `p` and the
+/-- The quadratic expression in $`p^{-s}` formed from the Fourier coefficient at {lean}`p` and the
 zero-extended nebentypus. At a prime of a normalized eigenform, it is the Euler denominator. -/
 def eulerFactorDenom (f : Eigenform N k) (p : ℕ) (s : ℂ) : ℂ :=
   1 - (qExpansion 1 f.toCuspForm).coeff p * (p : ℂ) ^ (-s) +
@@ -68,9 +70,9 @@ theorem eulerFactorDenom_of_not_coprime (f : Eigenform N k) {p : ℕ} (hp : ¬p.
     f.eulerFactorDenom p s = 1 - (qExpansion 1 f.toCuspForm).coeff p * (p : ℂ) ^ (-s) := by
   simp [eulerFactorDenom_def, MulChar.map_nonunit _ (mt (ZMod.isUnit_iff_coprime _ _).mp hp)]
 
-/-- The quadratic Euler factors of a normalized full Hecke eigenform have product equal to
-its coefficient L-series on `Re s > (k+1)/2`. The zero-extended character makes the factors
-linear at bad primes. -/
+/-- The quadratic Euler factors of a normalized full Hecke eigenform have product equal to its
+coefficient L-series on $`\operatorname{Re} s > (k+1)/2`. The zero-extended character makes the
+factors linear at bad primes. -/
 theorem LSeries_eulerProduct_hasProd (f : Eigenform N k)
     (h₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1) {s : ℂ}
     (hs : ((k : ℝ) + 1) / 2 < s.re) :
@@ -89,8 +91,8 @@ theorem LSeries_eulerProduct_hasProd (f : Eigenform N k)
       simpa only [← mul_assoc] using f.qExpansion_coeff_prime_pow_add_two h₁ hp r)
     hsum
 
-/-- **Euler product of a normalized full Hecke eigenform**, as a `tprod` equality on
-`Re s > (k+1)/2`. -/
+/-- *Euler product of a normalized full Hecke eigenform*, as a {name}`tprod` equality on
+$`\operatorname{Re} s > (k+1)/2`. -/
 theorem LSeries_eulerProduct_tprod (f : Eigenform N k)
     (h₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1) {s : ℂ}
     (hs : ((k : ℝ) + 1) / 2 < s.re) :
@@ -121,7 +123,7 @@ theorem LSeries_eulerProduct (f : Eigenform N k)
       simpa only [← mul_assoc] using f.qExpansion_coeff_prime_pow_add_two h₁ hp r)
     hsum
 
-/-- The Euler product in Mathlib's `ModularForm.L` normalization. At level `Γ₁(N)` the
+/-- The Euler product in Mathlib's {name}`ModularForm.L` normalization. At level $`\Gamma_1(N)` the
 width at infinity is one, so its Dirichlet series is the coefficient L-series above. -/
 theorem L_eulerProduct_tprod (f : Eigenform N k)
     (h₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1) (hk : 0 < k) {s : ℂ}
@@ -137,7 +139,7 @@ theorem L_eulerProduct_tprod (f : Eigenform N k)
   rw [← hL]
   exact f.LSeries_eulerProduct_tprod h₁ (by linarith)
 
-/-- The quadratic Euler factors have product equal to Mathlib's `ModularForm.L` for a
+/-- The quadratic Euler factors have product equal to Mathlib's {name}`ModularForm.L` for a
 normalized full Hecke eigenform. -/
 theorem L_eulerProduct_hasProd (f : Eigenform N k)
     (h₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1) (hk : 0 < k) {s : ℂ}
@@ -153,7 +155,7 @@ theorem L_eulerProduct_hasProd (f : Eigenform N k)
   rw [← hL]
   exact f.LSeries_eulerProduct_hasProd h₁ (by linarith)
 
-/-- Finite products of the quadratic Euler factors converge to Mathlib's `ModularForm.L`. -/
+/-- Finite products of the quadratic Euler factors converge to Mathlib's {name}`ModularForm.L`. -/
 theorem L_eulerProduct (f : Eigenform N k)
     (h₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1) (hk : 0 < k) {s : ℂ}
     (hs : (k : ℝ) / 2 + 1 < s.re) :
@@ -169,8 +171,8 @@ theorem L_eulerProduct (f : Eigenform N k)
   rw [← hL]
   exact f.LSeries_eulerProduct h₁ (by linarith)
 
-/-- **The L-series of a full Hecke eigenform does not vanish** on `Re s > (k+1)/2`, where it
-converges absolutely: after dividing by the first coefficient, which is nonzero, it is an
+/-- *The L-series of a full Hecke eigenform does not vanish* on $`\operatorname{Re} s > (k+1)/2`,
+where it converges absolutely: after dividing by the first coefficient, which is nonzero, it is an
 absolutely convergent Euler product of nonzero factors. -/
 theorem LSeries_ne_zero_of_lt_re (f : Eigenform N k) {s : ℂ}
     (hs : ((k : ℝ) + 1) / 2 < s.re) :
@@ -198,8 +200,8 @@ theorem LSeries_ne_zero_of_lt_re (f : Eigenform N k) {s : ℂ}
   rw [LSeries_smul] at key
   exact (mul_ne_zero_iff.mp key).2
 
-/-- **The L-function of a full Hecke eigenform does not vanish** on
-`Re s > k/2 + 1`, in Mathlib's `ModularForm.L` normalization. -/
+/-- *The L-function of a full Hecke eigenform does not vanish* on
+$`\operatorname{Re} s > k/2 + 1`, in Mathlib's {name}`ModularForm.L` normalization. -/
 theorem L_ne_zero_of_lt_re (f : Eigenform N k) (hk : 0 < k) {s : ℂ}
     (hs : (k : ℝ) / 2 + 1 < s.re) :
     ModularForm.L hk f.toCuspForm s ≠ 0 := by
@@ -216,7 +218,7 @@ namespace HeckeRing.GL2.Newform
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
 /-- The Euler factors of a newform have product equal to its coefficient L-series on
-`Re s > (k+1)/2`. The character is zero-extended at primes dividing the level. -/
+$`\operatorname{Re} s > (k+1)/2`. The character is zero-extended at primes dividing the level. -/
 theorem LSeries_eulerProduct_hasProd (f : Newform N k) {s : ℂ}
     (hs : ((k : ℝ) + 1) / 2 < s.re) :
     HasProd (fun p : Nat.Primes ↦
@@ -228,7 +230,8 @@ theorem LSeries_eulerProduct_hasProd (f : Newform N k) {s : ℂ}
     (f.toEigenform.LSeries_eulerProduct_hasProd
       (by simpa only [toEigenform_toCuspForm] using f.isNorm) hs)
 
-/-- The coefficient L-series of a newform equals its Euler product on `Re s > (k+1)/2`. -/
+/-- The coefficient L-series of a newform equals its Euler product on
+$`\operatorname{Re} s > (k+1)/2`. -/
 theorem LSeries_eulerProduct_tprod (f : Newform N k) {s : ℂ}
     (hs : ((k : ℝ) + 1) / 2 < s.re) :
     (∏' p : Nat.Primes,
@@ -251,7 +254,7 @@ theorem LSeries_eulerProduct (f : Newform N k) {s : ℂ}
     (f.toEigenform.LSeries_eulerProduct
       (by simpa only [toEigenform_toCuspForm] using f.isNorm) hs)
 
-/-- The Euler factors of a newform have product equal to Mathlib's `ModularForm.L`. -/
+/-- The Euler factors of a newform have product equal to Mathlib's {name}`ModularForm.L`. -/
 theorem L_eulerProduct_hasProd (f : Newform N k) (hk : 0 < k) {s : ℂ}
     (hs : (k : ℝ) / 2 + 1 < s.re) :
     HasProd (fun p : Nat.Primes ↦
@@ -263,7 +266,7 @@ theorem L_eulerProduct_hasProd (f : Newform N k) (hk : 0 < k) {s : ℂ}
     (f.toEigenform.L_eulerProduct_hasProd
       (by simpa only [toEigenform_toCuspForm] using f.isNorm) hk hs)
 
-/-- The L-function of a newform equals its Euler product on `Re s > k/2 + 1`. -/
+/-- The L-function of a newform equals its Euler product on $`\operatorname{Re} s > k/2 + 1`. -/
 theorem L_eulerProduct_tprod (f : Newform N k) (hk : 0 < k) {s : ℂ}
     (hs : (k : ℝ) / 2 + 1 < s.re) :
     (∏' p : Nat.Primes,
@@ -273,7 +276,7 @@ theorem L_eulerProduct_tprod (f : Newform N k) (hk : 0 < k) {s : ℂ}
       ModularForm.L hk f.toCuspForm s :=
   (f.L_eulerProduct_hasProd hk hs).tprod_eq
 
-/-- Finite Euler products converge to Mathlib's `ModularForm.L` for a newform. -/
+/-- Finite Euler products converge to Mathlib's {name}`ModularForm.L` for a newform. -/
 theorem L_eulerProduct (f : Newform N k) (hk : 0 < k) {s : ℂ}
     (hs : (k : ℝ) / 2 + 1 < s.re) :
     Tendsto (fun n : ℕ ↦
@@ -286,14 +289,14 @@ theorem L_eulerProduct (f : Newform N k) (hk : 0 < k) {s : ℂ}
     (f.toEigenform.L_eulerProduct
       (by simpa only [toEigenform_toCuspForm] using f.isNorm) hk hs)
 
-/-- **The L-series of a newform does not vanish** on `Re s > (k+1)/2`, where it converges
-absolutely. -/
+/-- *The L-series of a newform does not vanish* on $`\operatorname{Re} s > (k+1)/2`, where it
+converges absolutely. -/
 theorem LSeries_ne_zero_of_lt_re (f : Newform N k) {s : ℂ} (hs : ((k : ℝ) + 1) / 2 < s.re) :
     LSeries (fun n ↦ (qExpansion 1 f.toCuspForm).coeff n) s ≠ 0 := by
   simpa only [toEigenform_toCuspForm] using f.toEigenform.LSeries_ne_zero_of_lt_re hs
 
-/-- **The L-function of a newform does not vanish** on `Re s > k/2 + 1`, in Mathlib's
-`ModularForm.L` normalization. -/
+/-- *The L-function of a newform does not vanish* on $`\operatorname{Re} s > k/2 + 1`, in Mathlib's
+{name}`ModularForm.L` normalization. -/
 theorem L_ne_zero_of_lt_re (f : Newform N k) (hk : 0 < k) {s : ℂ} (hs : (k : ℝ) / 2 + 1 < s.re) :
     ModularForm.L hk f.toCuspForm s ≠ 0 := by
   simpa only [toEigenform_toCuspForm] using f.toEigenform.L_ne_zero_of_lt_re hk hs

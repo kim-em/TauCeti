@@ -15,88 +15,108 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.MatrixModu
 
 import TauCeti.NumberTheory.HeckeRing.GL2.Gamma1.LevelOneCosets
 import TauCeti.NumberTheory.ModularForms.QExpansion.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hecke operators `Tₙ` at level one
+# The Hecke operators $`T_n` at level one
 
-For a positive integer `n`, the classical Hecke operator `Tₙ` on modular forms of weight `k` on
-`SL(2, ℤ)` sums the slashes of `f` over a set of representatives of `SL(2, ℤ) \ ℳₙ`, where `ℳₙ`
-is the set of integral matrices of determinant `n`. With the upper-triangular representatives
-`(a b; 0 d)`, `ad = n`, `0 < a`, `0 ≤ b < d`, of `FixedDetMatrices.reps n`, this is
+For a positive integer $`n`, the classical Hecke operator $`T_n` on modular forms of weight $`k` on
+$`\operatorname{SL}(2, \mathbb{Z})` sums the slashes of $`f` over a set of representatives of
+$`\operatorname{SL}(2, \mathbb{Z}) \backslash \mathcal{M}_n`, where $`\mathcal{M}_n` is the set of
+integral matrices of determinant $`n`. With the upper-triangular representatives
+$`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}`, $`ad = n`, $`0 < a`, $`0 \le b < d`, of
+{forward_lean}`FixedDetMatrices.reps n`, this is
 
-`Tₙ f = ∑_{(a b; 0 d)} f ∣[k] (a b; 0 d)`,
+$`T_n f = \sum_{\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}} f \mid_k \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}`,
 
 which, with Mathlib's normalization of the slash action, is
-`(Tₙ f)(τ) = n^(k-1) ∑_{ad = n} ∑_{0 ≤ b < d} d^(-k) f((aτ + b)/d)`.
+$`(T_n f)(\tau) = n^{k-1} \sum_{ad = n} \sum_{0 \le b < d} d^{-k} f((a\tau + b)/d)`.
 
-Unlike the operator `HeckeRing.GL2.heckeTNat` of the single double coset
-`SL(2, ℤ) diag(1, n) SL(2, ℤ)`, the sum runs over all of `ℳₙ`, that is over every double coset
-`SL(2, ℤ) diag(a, d) SL(2, ℤ)` with `a ∣ d` and `ad = n`; so it is the classical `Tₙ` at every
-`n`, not only at squarefree ones. The representatives are those through which Popa and Zagier
-compute the Hecke action on period polynomials. At squarefree `n` every matrix of `ℳₙ` is
-primitive, so the sum runs over the primitive representatives `FixedDetMatrices.primitiveReps n`,
-and at `n = p²` the only other representative is the scalar matrix `p`, which slashes by
-`p^(k-2)`; the comparison with the single double coset is made in
-`TauCeti.NumberTheory.ModularForms.LevelOne.SingleCoset`.
+Unlike the operator
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.Operators")}`HeckeRing.GL2.heckeTNat`
+of the single double coset
+$`\operatorname{SL}(2, \mathbb{Z}) \operatorname{diag}(1, n) \operatorname{SL}(2, \mathbb{Z})`, the
+sum runs over all of $`\mathcal{M}_n`, that is over every double coset
+$`\operatorname{SL}(2, \mathbb{Z}) \operatorname{diag}(a, d) \operatorname{SL}(2, \mathbb{Z})` with
+$`a \mid d` and $`ad = n`; so it is the classical $`T_n` at every $`n`, not only at squarefree ones.
+The representatives are those through which Popa and Zagier compute the Hecke action on period
+polynomials. At squarefree $`n` every matrix of $`\mathcal{M}_n` is primitive, so the sum runs over
+the primitive representatives {forward_lean}`FixedDetMatrices.primitiveReps n`, and at $`n = p^2`
+the only other representative is the scalar matrix $`p`, which slashes by $`p^{k-2}`; the comparison
+with the single double coset is made in
+{module -checked}`TauCeti.NumberTheory.ModularForms.LevelOne.SingleCoset`.
 
-On `q`-expansions, `Tₙ` has the classical divisor-sum formula
+On $`q`-expansions, $`T_n` has the classical divisor-sum formula
 
-`aₘ(Tₙ f) = ∑_{d ∣ (m, n)} d^(k-1) a_{mn/d²}(f)`,
+$`a_m(T_n f) = \sum_{d \mid (m, n)} d^{k-1} a_{mn/d^2}(f)`,
 
-for every `m ≥ 0`, which is the arithmetic normalization of the Hecke operators fixed by
-Diamond–Shurman. It is computed from the factorization `(a b; 0 d) = (1 b; 0 d) · diag(a, 1)`
-of the representatives. The `d` representatives with the same diagonal `(a, d)` sum to
-`(U_d f) ∣[k] diag(a, 1)`, where `U_d f = ∑_{b < d} f ∣[k] (1 b; 0 d)` has coefficients
-`aₘ(U_d f) = a_{dm}(f)`, and slashing by `diag(a, 1)` spreads an expansion along `a ℕ` and
-multiplies it by `a^(k-1)`. Summing over the factor pairs `ad = n` gives the formula. In
-particular `a₁(Tₙ f) = aₙ(f)` and `a₀(Tₙ f) = (∑_{d ∣ n} d^(k-1)) a₀(f)`. The formula has the
-shape of the level-`N` formula
-`HeckeRing.GL2.qExpansion_coeff_heckeRingHomCharSpace_heckeTCompositeGamma0_of_ne_zero` for the
-Hecke-ring element `HeckeRing.GL2.heckeTCompositeGamma0 N n`, with trivial character; no
-comparison of the two operators is made here.
+for every $`m \ge 0`, which is the arithmetic normalization of the Hecke operators fixed by
+Diamond–Shurman. It is computed from the factorization
+$`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix} = \begin{pmatrix} 1 & b \\ 0 & d \end{pmatrix} \cdot \operatorname{diag}(a, 1)`
+of the representatives. The $`d` representatives with the same diagonal $`(a, d)` sum to
+$`(U_d f) \mid_k \operatorname{diag}(a, 1)`, where
+$`U_d f = \sum_{b < d} f \mid_k \begin{pmatrix} 1 & b \\ 0 & d \end{pmatrix}` has coefficients
+$`a_m(U_d f) = a_{dm}(f)`, and slashing by $`\operatorname{diag}(a, 1)` spreads an expansion along
+$`a \mathbb{N}` and multiplies it by $`a^{k-1}`. Summing over the factor pairs $`ad = n` gives the
+formula. In particular $`a_1(T_n f) = a_n(f)` and $`a_0(T_n f) = (\sum_{d \mid n} d^{k-1}) a_0(f)`.
+The formula has the shape of the level-$`N` formula
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.CoefficientFormula")}`HeckeRing.GL2.qExpansion_coeff_heckeRingHomCharSpace_heckeTCompositeGamma0_of_ne_zero`
+for the Hecke-ring element
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.CoefficientFormula")}`HeckeRing.GL2.heckeTCompositeGamma0`
+applied to $`N` and $`n`, with trivial character; no comparison of the two operators is made here.
 
-The sum is independent of the representatives in the sense that matters here: right
-multiplication by `γ ∈ SL(2, ℤ)` permutes the cosets `SL(2, ℤ) A`, so `Tₙ f` is invariant under
-`SL(2, ℤ)` when `f` is (`TauCeti.heckeSlashLevelOne_slash_eq`). Holomorphy and the
-behaviour at the cusps pass through finite sums of rational slashes, so `Tₙ` preserves modular and
-cusp forms.
+The sum is independent of the representatives in the sense that matters here: right multiplication
+by $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` permutes the cosets
+$`\operatorname{SL}(2, \mathbb{Z}) A`, so $`T_n f` is invariant under
+$`\operatorname{SL}(2, \mathbb{Z})` when $`f` is ({forward}`TauCeti.heckeSlashLevelOne_slash_eq`).
+Holomorphy and the behaviour at the cusps pass through finite sums of rational slashes, so $`T_n`
+preserves modular and cusp forms.
 
 ## Main definitions
 
-* `TauCeti.heckeSlashLevelOne k n f`: the slash sum `∑ f ∣[k] (a b; 0 d)` over the
-  representatives `FixedDetMatrices.reps n`, for a function `f : ℍ → ℂ`.
-* `TauCeti.heckeTLevelOne k n`: `Tₙ` on `M_k(SL(2, ℤ))`.
-* `TauCeti.heckeTCuspLevelOne k n`: `Tₙ` on `S_k(SL(2, ℤ))`.
+* {forward}`TauCeti.heckeSlashLevelOne` applied to $`k`, $`n` and $`f`: the slash sum
+  $`\sum f \mid_k \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` over the representatives
+  {forward_lean}`FixedDetMatrices.reps n`, for a function $`f : \mathbb{H} \to \mathbb{C}`.
+* {forward}`TauCeti.heckeTLevelOne` applied to $`k` and $`n`: $`T_n` on
+  $`M_k(\operatorname{SL}(2, \mathbb{Z}))`.
+* {forward}`TauCeti.heckeTCuspLevelOne` applied to $`k` and $`n`: $`T_n` on
+  $`S_k(\operatorname{SL}(2, \mathbb{Z}))`.
 
 ## Main results
 
-* `TauCeti.heckeSlashLevelOne_slash_eq`: the slash sum of an `SL(2, ℤ)`-invariant
-  function is `SL(2, ℤ)`-invariant.
-* `TauCeti.mdifferentiable_heckeSlashLevelOne`: the slash sum of a holomorphic
+* {forward}`TauCeti.heckeSlashLevelOne_slash_eq`: the slash sum of an
+  $`\operatorname{SL}(2, \mathbb{Z})`-invariant function is
+  $`\operatorname{SL}(2, \mathbb{Z})`-invariant.
+* {forward}`TauCeti.mdifferentiable_heckeSlashLevelOne`: the slash sum of a holomorphic
   function is holomorphic.
-* `TauCeti.heckeSlashLevelOne_of_squarefree` and `TauCeti.heckeSlashLevelOne_prime_sq`: at
-  squarefree `n` the slash sum runs over `FixedDetMatrices.primitiveReps n`, and at `p²` it is the
-  slash sum over `primitiveReps (p²)` plus `p^(k-2)` times the function.
-* `TauCeti.coe_heckeTLevelOne`, `TauCeti.coe_heckeTCuspLevelOne`: both
+* {forward}`TauCeti.heckeSlashLevelOne_of_squarefree` and
+  {forward}`TauCeti.heckeSlashLevelOne_prime_sq`: at squarefree $`n` the slash sum runs over
+  {forward_lean}`FixedDetMatrices.primitiveReps n`, and at $`p^2` it is the slash sum over
+  $`\operatorname{primitiveReps}(p^2)` plus $`p^{k-2}` times the function.
+* {forward}`TauCeti.coe_heckeTLevelOne`, {forward}`TauCeti.coe_heckeTCuspLevelOne`: both
   operators are the slash sum on underlying functions, and
-  `TauCeti.heckeTLevelOne_coe_cuspForm`: they agree on cusp forms.
-* `TauCeti.heckeSlashLevelOne_eq_sum_heckeSlashUpperTri_slash`: the slash sum is
-  `∑_{ad = n} (U_d f) ∣[k] diag(a, 1)`.
-* `TauCeti.hasSum_qExpansion_heckeSlashLevelOne`: the `q`-expansion of the slash sum of a
-  `1`-periodic holomorphic function bounded at `i∞`.
-* `TauCeti.qExpansion_coeff_heckeTLevelOne`, `TauCeti.qExpansion_coeff_heckeTCuspLevelOne`: the
-  coefficient formula `aₘ(Tₙ f) = ∑_{d ∣ (m, n)} d^(k-1) a_{mn/d²}(f)`.
-* `TauCeti.qExpansion_coeff_one_heckeTLevelOne`, `TauCeti.qExpansion_coeff_one_heckeTCuspLevelOne`:
-  `a₁(Tₙ f) = aₙ(f)`; `TauCeti.qExpansion_coeff_zero_heckeTLevelOne`:
-  `a₀(Tₙ f) = (∑_{d ∣ n} d^(k-1)) a₀(f)`.
+  {forward}`TauCeti.heckeTLevelOne_coe_cuspForm`: they agree on cusp forms.
+* {forward}`TauCeti.heckeSlashLevelOne_eq_sum_heckeSlashUpperTri_slash`: the slash sum is
+  $`\sum_{ad = n} (U_d f) \mid_k \operatorname{diag}(a, 1)`.
+* {forward}`TauCeti.hasSum_qExpansion_heckeSlashLevelOne`: the $`q`-expansion of the slash sum of a
+  $`1`-periodic holomorphic function bounded at $`i\infty`.
+* {forward}`TauCeti.qExpansion_coeff_heckeTLevelOne`,
+  {forward}`TauCeti.qExpansion_coeff_heckeTCuspLevelOne`: the coefficient formula
+  $`a_m(T_n f) = \sum_{d \mid (m, n)} d^{k-1} a_{mn/d^2}(f)`.
+* {forward}`TauCeti.qExpansion_coeff_one_heckeTLevelOne`,
+  {forward}`TauCeti.qExpansion_coeff_one_heckeTCuspLevelOne`: $`a_1(T_n f) = a_n(f)`;
+  {forward}`TauCeti.qExpansion_coeff_zero_heckeTLevelOne`:
+  $`a_0(T_n f) = (\sum_{d \mid n} d^{k-1}) a_0(f)`.
 
 ## References
 
-* [J.-P. Serre, *A course in arithmetic*][serre1973], Chapter VII, §5.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "serre1973"}[J.-P. Serre, _A course in arithmetic_], Chapter VII, §5.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Proposition 5.3.1.
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §2.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §2.
 -/
 
 public section
@@ -110,30 +130,31 @@ namespace TauCeti
 
 variable (k : ℤ) (n : ℕ) [NeZero n]
 
-/-- The determinant `n` of a Hecke operator `Tₙ`, as a nonzero integer. -/
+/-- The determinant {lean}`n` of a Hecke operator $`T_n`, as a nonzero integer. -/
 private theorem natCast_ne_zero : (n : ℤ) ≠ 0 :=
   Int.natCast_ne_zero.2 (NeZero.ne n)
 
-/-- **The level-one Hecke slash sum** `∑ f ∣[k] (a b; 0 d)`, over the upper-triangular
-representatives `(a b; 0 d)` of `SL(2, ℤ) \ ℳₙ` in `FixedDetMatrices.reps n`. On a level-one
-modular form this is the classical Hecke operator `Tₙ`
-(`TauCeti.heckeTLevelOne`). -/
+/-- *The level-one Hecke slash sum* $`\sum f \mid_k \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}`,
+over the upper-triangular representatives $`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` of
+$`\operatorname{SL}(2, \mathbb{Z}) \backslash \mathcal{M}_n` in {lean}`FixedDetMatrices.reps n`. On
+a level-one modular form this is the classical Hecke operator $`T_n`
+({forward}`TauCeti.heckeTLevelOne`). -/
 noncomputable def heckeSlashLevelOne (f : ℍ → ℂ) : ℍ → ℂ :=
   ∑ A : reps (n : ℤ), f ∣[k] toGL (natCast_ne_zero n) A.val
 
-/-- The defining equation of `heckeSlashLevelOne`. -/
+/-- The defining equation of {name}`heckeSlashLevelOne`. -/
 theorem heckeSlashLevelOne_def (f : ℍ → ℂ) :
     heckeSlashLevelOne k n f =
       ∑ A : reps (n : ℤ), f ∣[k] toGL (Int.natCast_ne_zero.2 (NeZero.ne n)) A.val := (rfl)
 
-/-- The slash sum is additive in `f`. -/
+/-- The slash sum is additive in {lean}`f`. -/
 @[simp]
 theorem heckeSlashLevelOne_add (f g : ℍ → ℂ) :
     heckeSlashLevelOne k n (f + g) = heckeSlashLevelOne k n f + heckeSlashLevelOne k n g := by
   simp [heckeSlashLevelOne_def, Finset.sum_add_distrib]
 
-/-- The slash sum is homogeneous in `f`: every representative has positive determinant `n`, so
-scalars pass through the slashes. -/
+/-- The slash sum is homogeneous in {lean}`f`: every representative has positive determinant
+{lean}`n`, so scalars pass through the slashes. -/
 @[simp]
 theorem heckeSlashLevelOne_smul (c : ℂ) (f : ℍ → ℂ) :
     heckeSlashLevelOne k n (c • f) = c • heckeSlashLevelOne k n f := by
@@ -142,11 +163,13 @@ theorem heckeSlashLevelOne_smul (c : ℂ) (f : ℍ → ℂ) :
   rw [det_toGL]
   exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne n)
 
-/-! ### Invariance under `SL(2, ℤ)` -/
+/-! ### Invariance under $`\operatorname{SL}(2, \mathbb{Z})` -/
 
-/-- **The slash sum of an `SL(2, ℤ)`-invariant function is `SL(2, ℤ)`-invariant.** Right
-multiplication by `γ ∈ SL(2, ℤ)` permutes the cosets `SL(2, ℤ) A`, `A ∈ ℳₙ`, and the slash of an
-invariant function by `A` depends only on the coset of `A`. -/
+/-- *The slash sum of an $`\operatorname{SL}(2, \mathbb{Z})`-invariant function is
+$`\operatorname{SL}(2, \mathbb{Z})`-invariant.* Right multiplication by
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})` permutes the cosets
+$`\operatorname{SL}(2, \mathbb{Z}) A`, $`A \in \mathcal{M}_n`, and the slash of an invariant
+function by $`A` depends only on the coset of $`A`. -/
 theorem heckeSlashLevelOne_slash_eq {f : ℍ → ℂ} (hf : ∀ γ ∈ 𝒮ℒ, f ∣[k] γ = f) {γ : GL (Fin 2) ℝ}
     (hγ : γ ∈ 𝒮ℒ) : heckeSlashLevelOne k n f ∣[k] γ = heckeSlashLevelOne k n f := by
   obtain ⟨σ, rfl⟩ := MonoidHom.mem_range.mp hγ
@@ -180,9 +203,9 @@ theorem mdifferentiable_heckeSlashLevelOne {f : ℍ → ℂ} (hf : MDiff f) :
 
 /-! ### Squarefree and prime-square determinants -/
 
-/-- **The level-one slash sum at squarefree `n`** is the slash sum over `primitiveReps n`: an
-integral matrix of squarefree determinant is primitive
-(`FixedDetMatrices.isPrimitive_of_squarefree`). -/
+/-- *The level-one slash sum at squarefree {lean}`n`* is the slash sum over {lean}`primitiveReps n`:
+an integral matrix of squarefree determinant is primitive
+({name}`FixedDetMatrices.isPrimitive_of_squarefree`). -/
 theorem heckeSlashLevelOne_of_squarefree (hn : Squarefree n) (f : ℍ → ℂ) :
     heckeSlashLevelOne k n f =
       ∑ A ∈ primitiveReps (n : ℤ), f ∣[k] toGL (Int.natCast_ne_zero.2 (NeZero.ne n)) A := by
@@ -190,8 +213,8 @@ theorem heckeSlashLevelOne_of_squarefree (hn : Squarefree n) (f : ℍ → ℂ) :
     primitiveReps_eq_toFinset_reps_of_squarefree (Int.squarefree_natCast.mpr hn),
     Finset.sum_set_coe (f := fun A ↦ f ∣[k] toGL (Int.natCast_ne_zero.2 (NeZero.ne n)) A)]
 
-/-- **The level-one slash sum at `p²`**: the representatives of determinant `p²` are the primitive
-ones and the scalar matrix `p`, which slashes by `p^(k-2)`. -/
+/-- *The level-one slash sum at $`p^2`*: the representatives of determinant $`p^2` are the primitive
+ones and the scalar matrix {lean}`p`, which slashes by $`p^{k-2}`. -/
 theorem heckeSlashLevelOne_prime_sq (p : ℕ) [Fact p.Prime] (f : ℍ → ℂ) :
     heckeSlashLevelOne k (p ^ 2) f =
       ∑ A ∈ primitiveReps ((p ^ 2 : ℕ) : ℤ),
@@ -205,7 +228,7 @@ theorem heckeSlashLevelOne_prime_sq (p : ℕ) [Fact p.Prime] (f : ℍ → ℂ) :
       not_isPrimitive_scalarRep hp.ne_one (mem_primitiveReps.mp h).right,
     toGL_scalarRep, ModularForm.rat_slash_natDiagGL_const, add_comm]
 
-/-- `Tₙ` as a map of modular forms. -/
+/-- $`T_n` as a map of modular forms. -/
 private noncomputable def heckeTLevelOneAux (f : ModularForm 𝒮ℒ k) : ModularForm 𝒮ℒ k where
   toFun := heckeSlashLevelOne k n f
   slash_action_eq' _ hγ := heckeSlashLevelOne_slash_eq k n
@@ -217,7 +240,7 @@ private noncomputable def heckeTLevelOneAux (f : ModularForm 𝒮ℒ k) : Modula
 private theorem coe_heckeTLevelOneAux (f : ModularForm 𝒮ℒ k) :
     ⇑(heckeTLevelOneAux k n f) = heckeSlashLevelOne k n f := (rfl)
 
-/-- `Tₙ` as a map of cusp forms. -/
+/-- $`T_n` as a map of cusp forms. -/
 private noncomputable def heckeTCuspLevelOneAux (f : CuspForm 𝒮ℒ k) : CuspForm 𝒮ℒ k :=
   { heckeTLevelOneAux k n (f : ModularForm 𝒮ℒ k) with
     zero_at_cusps' := fun hc ↦ OnePoint.isZeroAt_sum_rat_slash k _ _
@@ -226,42 +249,44 @@ private noncomputable def heckeTCuspLevelOneAux (f : CuspForm 𝒮ℒ k) : CuspF
 private theorem coe_heckeTCuspLevelOneAux (f : CuspForm 𝒮ℒ k) :
     ⇑(heckeTCuspLevelOneAux k n f) = heckeSlashLevelOne k n f := (rfl)
 
-/-- **The Hecke operator `Tₙ` on `M_k(SL(2, ℤ))`**, `f ↦ ∑ f ∣[k] (a b; 0 d)`, the sum over the
-upper-triangular representatives of `SL(2, ℤ) \ ℳₙ`. It runs over all of `ℳₙ`, so it is the
-classical `Tₙ` at every `n ≥ 1`. -/
+/-- *The Hecke operator $`T_n` on $`M_k(\operatorname{SL}(2, \mathbb{Z}))`*,
+$`f \mapsto \sum f \mid_k \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}`, the sum over the
+upper-triangular representatives of $`\operatorname{SL}(2, \mathbb{Z}) \backslash \mathcal{M}_n`. It
+runs over all of $`\mathcal{M}_n`, so it is the classical $`T_n` at every $`n \ge 1`. -/
 noncomputable def heckeTLevelOne : Module.End ℂ (ModularForm 𝒮ℒ k) where
   toFun := heckeTLevelOneAux k n
   map_add' f g := by ext τ; simp [coe_heckeTLevelOneAux]
   map_smul' c f := by ext τ; simp [coe_heckeTLevelOneAux]
 
-/-- **The Hecke operator `Tₙ` on `S_k(SL(2, ℤ))`**: the operator `heckeTLevelOne` restricted to
-cusp forms, which it preserves. -/
+/-- *The Hecke operator $`T_n` on $`S_k(\operatorname{SL}(2, \mathbb{Z}))`*: the operator
+{name}`heckeTLevelOne` restricted to cusp forms, which it preserves. -/
 noncomputable def heckeTCuspLevelOne : Module.End ℂ (CuspForm 𝒮ℒ k) where
   toFun := heckeTCuspLevelOneAux k n
   map_add' f g := by ext τ; simp [coe_heckeTCuspLevelOneAux]
   map_smul' c f := by ext τ; simp [coe_heckeTCuspLevelOneAux]
 
-/-- On underlying functions, `Tₙ` is the slash sum over the representatives of
-`SL(2, ℤ) \ ℳₙ`. -/
+/-- On underlying functions, $`T_n` is the slash sum over the representatives of
+$`\operatorname{SL}(2, \mathbb{Z}) \backslash \mathcal{M}_n`. -/
 @[simp]
 theorem coe_heckeTLevelOne (f : ModularForm 𝒮ℒ k) :
     ⇑(heckeTLevelOne k n f) = heckeSlashLevelOne k n f := (rfl)
 
-/-- On underlying functions, the cusp-form `Tₙ` is the slash sum over the representatives of
-`SL(2, ℤ) \ ℳₙ`. -/
+/-- On underlying functions, the cusp-form $`T_n` is the slash sum over the representatives of
+$`\operatorname{SL}(2, \mathbb{Z}) \backslash \mathcal{M}_n`. -/
 @[simp]
 theorem coe_heckeTCuspLevelOne (f : CuspForm 𝒮ℒ k) :
     ⇑(heckeTCuspLevelOne k n f) = heckeSlashLevelOne k n f := (rfl)
 
-/-- `Tₙ` commutes with the inclusion of cusp forms into modular forms. -/
+/-- $`T_n` commutes with the inclusion of cusp forms into modular forms. -/
 theorem heckeTLevelOne_coe_cuspForm (f : CuspForm 𝒮ℒ k) :
     heckeTLevelOne k n (f : ModularForm 𝒮ℒ k) = (heckeTCuspLevelOne k n f : ModularForm 𝒮ℒ k) :=
   ModularForm.ext fun _ ↦ rfl
 
 /-! ### Fourier coefficients -/
 
-/-- The representative `(a b; 0 d)` of the factor pair `(a, d)` and the residue `b` is
-`(1 b; 0 d) · diag(a, 1)`. -/
+/-- The representative $`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` of the factor pair $`(a, d)`
+and the residue $`b` is
+$`\begin{pmatrix} 1 & b \\ 0 & d \end{pmatrix} \cdot \operatorname{diag}(a, 1)`. -/
 private theorem toGL_repsEquiv_symm
     (x : Σ p : ↥(n : ℤ).natAbs.divisorsAntidiagonal, Fin p.val.2) :
     toGL (natCast_ne_zero n) ((repsEquiv (natCast_ne_zero n)).symm x).val =
@@ -274,8 +299,10 @@ private theorem toGL_repsEquiv_symm
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Int.sign_natCast_of_ne_zero (NeZero.ne n)]
 
-/-- **The slash sum by diagonal type**: `∑ f ∣[k] (a b; 0 d) = ∑_{ad = n} (U_d f) ∣[k] diag(a, 1)`,
-where `U_d f = ∑_{b < d} f ∣[k] (1 b; 0 d)` is `HeckeRing.GL2.heckeSlashUpperTri k d f`. -/
+/-- *The slash sum by diagonal type*:
+$`\sum f \mid_k \begin{pmatrix} a & b \\ 0 & d \end{pmatrix} = \sum_{ad = n} (U_d f) \mid_k \operatorname{diag}(a, 1)`,
+where $`U_d f = \sum_{b < d} f \mid_k \begin{pmatrix} 1 & b \\ 0 & d \end{pmatrix}` is
+{forward_lean}`HeckeRing.GL2.heckeSlashUpperTri k d f`. -/
 theorem heckeSlashLevelOne_eq_sum_heckeSlashUpperTri_slash (f : ℍ → ℂ) :
     heckeSlashLevelOne k n f =
       ∑ p ∈ n.divisorsAntidiagonal,
@@ -294,9 +321,10 @@ theorem heckeSlashLevelOne_eq_sum_heckeSlashUpperTri_slash (f : ℍ → ℂ) :
 
 local notation "𝕢" => Function.Periodic.qParam
 
-/-- **The `q`-expansion of the level-one Hecke slash sum.** For a `1`-periodic holomorphic `f`
-bounded at `i∞`, the slash sum `∑ f ∣[k] (a b; 0 d)` has the expansion
-`∑ₘ (∑_{d ∣ (m, n)} d^(k-1) a_{mn/d²}(f)) qᵐ` at every point. -/
+/-- *The $`q`-expansion of the level-one Hecke slash sum.* For a $`1`-periodic holomorphic {lean}`f`
+bounded at $`i\infty`, the slash sum $`\sum f \mid_k \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}`
+has the expansion $`\sum_m \left(\sum_{d \mid (m, n)} d^{k-1} a_{mn/d^2}(f)\right) q^m` at every
+point. -/
 theorem hasSum_qExpansion_heckeSlashLevelOne {f : ℍ → ℂ}
     (hfper : Periodic (f ∘ ofComplex) 1) (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f)
     (τ : ℍ) :
@@ -323,8 +351,8 @@ theorem hasSum_qExpansion_heckeSlashLevelOne {f : ℍ → ℂ}
   rw [← Finset.sum_smul, Nat.sum_divisorsAntidiagonal_ite_dvd (NeZero.ne n) m
     fun a j ↦ (a : ℂ) ^ (k - 1) * (qExpansion 1 f).coeff j]
 
-/-- **The coefficient formula for `Tₙ` on `M_k(SL(2, ℤ))`**:
-`aₘ(Tₙ f) = ∑_{d ∣ (m, n)} d^(k-1) a_{mn/d²}(f)` for every `m`. -/
+/-- *The coefficient formula for $`T_n` on $`M_k(\operatorname{SL}(2, \mathbb{Z}))`*:
+$`a_m(T_n f) = \sum_{d \mid (m, n)} d^{k-1} a_{mn/d^2}(f)` for every {lean}`m`. -/
 theorem qExpansion_coeff_heckeTLevelOne (f : ModularForm 𝒮ℒ k) (m : ℕ) :
     (qExpansion 1 (heckeTLevelOne k n f)).coeff m =
       ∑ d ∈ (m.gcd n).divisors, (d : ℂ) ^ (k - 1) * (qExpansion 1 f).coeff (m * n / d ^ 2) := by
@@ -334,8 +362,8 @@ theorem qExpansion_coeff_heckeTLevelOne (f : ModularForm 𝒮ℒ k) (m : ℕ) :
   simp only [← coe_heckeTLevelOne] at h
   exact (ModularFormClass.qExpansion_coeff_unique one_pos one_mem_strictPeriods_SL h m).symm
 
-/-- **The coefficient formula for `Tₙ` on `S_k(SL(2, ℤ))`**:
-`aₘ(Tₙ f) = ∑_{d ∣ (m, n)} d^(k-1) a_{mn/d²}(f)` for every `m`. -/
+/-- *The coefficient formula for $`T_n` on $`S_k(\operatorname{SL}(2, \mathbb{Z}))`*:
+$`a_m(T_n f) = \sum_{d \mid (m, n)} d^{k-1} a_{mn/d^2}(f)` for every {lean}`m`. -/
 theorem qExpansion_coeff_heckeTCuspLevelOne (f : CuspForm 𝒮ℒ k) (m : ℕ) :
     (qExpansion 1 (heckeTCuspLevelOne k n f)).coeff m =
       ∑ d ∈ (m.gcd n).divisors, (d : ℂ) ^ (k - 1) * (qExpansion 1 f).coeff (m * n / d ^ 2) := by
@@ -345,19 +373,21 @@ theorem qExpansion_coeff_heckeTCuspLevelOne (f : CuspForm 𝒮ℒ k) (m : ℕ) :
   simp only [← coe_heckeTCuspLevelOne] at h
   exact (ModularFormClass.qExpansion_coeff_unique one_pos one_mem_strictPeriods_SL h m).symm
 
-/-- The first coefficient of `Tₙ f` is the `n`-th coefficient of `f`: `a₁(Tₙ f) = aₙ(f)`. -/
+/-- The first coefficient of $`T_n f` is the {lean}`n`-th coefficient of {lean}`f`:
+$`a_1(T_n f) = a_n(f)`. -/
 theorem qExpansion_coeff_one_heckeTLevelOne (f : ModularForm 𝒮ℒ k) :
     (qExpansion 1 (heckeTLevelOne k n f)).coeff 1 = (qExpansion 1 f).coeff n := by
   rw [qExpansion_coeff_heckeTLevelOne]
   simp
 
-/-- The first coefficient of `Tₙ f` is the `n`-th coefficient of `f`: `a₁(Tₙ f) = aₙ(f)`. -/
+/-- The first coefficient of $`T_n f` is the {lean}`n`-th coefficient of {lean}`f`:
+$`a_1(T_n f) = a_n(f)`. -/
 theorem qExpansion_coeff_one_heckeTCuspLevelOne (f : CuspForm 𝒮ℒ k) :
     (qExpansion 1 (heckeTCuspLevelOne k n f)).coeff 1 = (qExpansion 1 f).coeff n := by
   rw [qExpansion_coeff_heckeTCuspLevelOne]
   simp
 
-/-- The coefficient of `Tₚ f` at any index, including the constant term. -/
+/-- The coefficient of $`T_p f` at any index, including the constant term. -/
 theorem qExpansion_coeff_heckeTLevelOne_prime (p : Nat.Primes) (f : ModularForm 𝒮ℒ k)
     (m : ℕ) :
     (qExpansion 1 (heckeTLevelOne k p.val f)).coeff m =
@@ -381,15 +411,15 @@ theorem heckeTLevelOne_prime_eq_smul_iff (p : Nat.Primes) (f : ModularForm 𝒮�
   simp only [FunLike.coe_smul, ModularForm.qExpansion_coeff_smul one_pos one_mem_strictPeriods_SL,
     qExpansion_coeff_heckeTLevelOne_prime]
 
-/-- For an eigenvector of `Tₙ` with nonzero first coefficient, the eigenvalue is
-the ratio of its `n`-th and first Fourier coefficients. -/
+/-- For an eigenvector of $`T_n` with nonzero first coefficient, the eigenvalue is
+the ratio of its {lean}`n`-th and first Fourier coefficients. -/
 theorem eq_div_of_heckeTLevelOne_eq_smul (f : ModularForm 𝒮ℒ k) {a : ℂ}
     (h1 : (qExpansion 1 f).coeff 1 ≠ 0) (ha : heckeTLevelOne k n f = a • f) :
     a = (qExpansion 1 f).coeff n / (qExpansion 1 f).coeff 1 := by
   rw [eq_div_iff h1, ← qExpansion_coeff_one_heckeTLevelOne k n f, ha, FunLike.coe_smul,
     ModularForm.qExpansion_coeff_smul one_pos one_mem_strictPeriods_SL]
 
-/-- The coefficient of `Tₚ f` at any index, including the constant term. -/
+/-- The coefficient of $`T_p f` at any index, including the constant term. -/
 theorem qExpansion_coeff_heckeTCuspLevelOne_prime (p : Nat.Primes) (f : CuspForm 𝒮ℒ k)
     (m : ℕ) :
     (qExpansion 1 (heckeTCuspLevelOne k p.val f)).coeff m =
@@ -411,8 +441,8 @@ theorem heckeTCuspLevelOne_prime_eq_smul_iff (p : Nat.Primes) (f : CuspForm 𝒮
     CuspForm.toModularFormₗ_eq_coe, ← heckeTLevelOne_coe_cuspForm,
     heckeTLevelOne_prime_eq_smul_iff, ModularFormClass.coe_modularForm]
 
-/-- For an eigenvector of `Tₙ` with nonzero first coefficient, the eigenvalue is
-the ratio of its `n`-th and first Fourier coefficients. -/
+/-- For an eigenvector of $`T_n` with nonzero first coefficient, the eigenvalue is
+the ratio of its {lean}`n`-th and first Fourier coefficients. -/
 theorem eq_div_of_heckeTCuspLevelOne_eq_smul (f : CuspForm 𝒮ℒ k) {a : ℂ}
     (h1 : (qExpansion 1 f).coeff 1 ≠ 0) (ha : heckeTCuspLevelOne k n f = a • f) :
     a = (qExpansion 1 f).coeff n / (qExpansion 1 f).coeff 1 := by
@@ -423,7 +453,7 @@ theorem eq_div_of_heckeTCuspLevelOne_eq_smul (f : CuspForm 𝒮ℒ k) {a : ℂ}
     eq_div_of_heckeTLevelOne_eq_smul k n (f : ModularForm 𝒮ℒ k)
       (by rwa [ModularFormClass.coe_modularForm]) h
 
-/-- The constant coefficient of `Tₙ f` is `a₀(Tₙ f) = (∑_{d ∣ n} d^(k-1)) a₀(f)`. -/
+/-- The constant coefficient of $`T_n f` is $`a_0(T_n f) = (\sum_{d \mid n} d^{k-1}) a_0(f)`. -/
 theorem qExpansion_coeff_zero_heckeTLevelOne (f : ModularForm 𝒮ℒ k) :
     (qExpansion 1 (heckeTLevelOne k n f)).coeff 0 =
       (∑ d ∈ n.divisors, (d : ℂ) ^ (k - 1)) * (qExpansion 1 f).coeff 0 := by

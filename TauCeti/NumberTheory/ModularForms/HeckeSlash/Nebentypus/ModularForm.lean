@@ -8,59 +8,70 @@ module
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Cusps
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Holomorphic
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted slash sum descends to the nebentypus character spaces
 
-`HeckeSlash/ModularForm.lean` carries the *unweighted* slash sum from functions to
-`ModularForm` and `CuspForm`, and bundles it as a `Module.End ℂ`. This file is the
-nebentypus-twisted counterpart, and it lands on a different carrier.
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.ModularForm` carries the _unweighted_ slash
+sum from functions to {name}`ModularForm` and {name}`CuspForm`, and bundles it as a
+{lean}`Module.End ℂ`. This file is the nebentypus-twisted counterpart, and it lands on a different
+carrier.
 
 ## Why the carrier is the character space
 
 The unweighted sum is invariant for the level it is taken at, so it acts on all of
-`ModularForm (G.map (mapGL ℝ)) k`. The twisted sum is not: what is proved is that it preserves
-the `χ`-eigenspace (`twistedHeckeSlashSum_mem_functionCharSpace`), which is what the weighting
-buys. Whether that eigenspace is the largest subspace preserved is not established here and is
-not needed. So the operators here are endomorphisms of
-`modFormCharSpace k χ` and `cuspFormCharSpace k χ`, not of the ambient spaces, and the
-underlying `ModularForm` is built only for a form already known to lie in the character space.
+the space {name}`ModularForm` of weight-$`k` forms for the image of $`G` in
+$`\mathrm{GL}_2(\mathbb{R})` (under {name}`Matrix.SpecialLinearGroup.mapGL`). The twisted sum is
+not: what is proved is that it preserves the $`\chi`-eigenspace
+({name (full := HeckeRing.GL2.twistedHeckeSlashSum_mem_functionCharSpace)}`twistedHeckeSlashSum_mem_functionCharSpace`),
+which is what the weighting buys. Whether that eigenspace is the largest subspace preserved is not
+established here and is not needed. So the operators here are endomorphisms of
+$`\operatorname{modFormCharSpace}(k, \chi)` and $`\operatorname{cuspFormCharSpace}(k, \chi)`, not of
+the ambient spaces, and the underlying {name}`ModularForm` is built only for a form already known to
+lie in the character space.
 
-Invariance for `Γ₁(N)` is read off that same membership: a `Γ₁(N)` matrix lies in `Γ₀(N)` with
-lower-right entry `1`, so the character factor it contributes is `χ 1 = 1` and the nebentypus
-relation degenerates to plain invariance. Holomorphy is
-`mdifferentiable_twistedHeckeSlashSum`, and the two cusp conditions are
-`isBoundedAt_twistedHeckeSlashSum` and `isZeroAt_twistedHeckeSlashSum`. As in the untwisted
-file the cusp-form case is *derived* from the modular-form one, adding only the vanishing
-field, so neither invariance nor holomorphy is proved twice.
+Invariance for $`\Gamma_1(N)` is read off that same membership: a $`\Gamma_1(N)` matrix lies in
+$`\Gamma_0(N)` with lower-right entry $`1`, so the character factor it contributes is $`\chi 1 = 1`
+and the nebentypus relation degenerates to plain invariance. Holomorphy is
+{name (full := HeckeRing.GL2.mdifferentiable_twistedHeckeSlashSum)}`mdifferentiable_twistedHeckeSlashSum`,
+and the two cusp conditions are
+{name (full := HeckeRing.GL2.isBoundedAt_twistedHeckeSlashSum)}`isBoundedAt_twistedHeckeSlashSum`
+and {name (full := HeckeRing.GL2.isZeroAt_twistedHeckeSlashSum)}`isZeroAt_twistedHeckeSlashSum`. As
+in the untwisted file the cusp-form case is _derived_ from the modular-form one, adding only the
+vanishing field, so neither invariance nor holomorphy is proved twice.
 
 ## Main definitions
 
-* `HeckeRing.GL2.twistedHeckeSlashModularFormCharEnd`: the twisted operator on
-  `modFormCharSpace k χ`.
-* `HeckeRing.GL2.twistedHeckeSlashCuspFormCharEnd`: the twisted operator on
-  `cuspFormCharSpace k χ` — the statement that the twisted action preserves cuspidality.
+* {forward}`HeckeRing.GL2.twistedHeckeSlashModularFormCharEnd`: the twisted operator on
+  $`\operatorname{modFormCharSpace}(k, \chi)`.
+* {forward}`HeckeRing.GL2.twistedHeckeSlashCuspFormCharEnd`: the twisted operator on
+  $`\operatorname{cuspFormCharSpace}(k, \chi)` — the statement that the twisted action preserves
+  cuspidality.
 
 ## Main results
 
-* `HeckeRing.GL2.coe_twistedHeckeSlashModularFormCharEnd`,
-  `HeckeRing.GL2.coe_twistedHeckeSlashCuspFormCharEnd`: both are `twistedHeckeSlashSum` on
-  underlying functions.
+* {forward}`HeckeRing.GL2.coe_twistedHeckeSlashModularFormCharEnd`,
+  {forward}`HeckeRing.GL2.coe_twistedHeckeSlashCuspFormCharEnd`: both are
+  {forward_lean (ns := HeckeRing.GL2)}`twistedHeckeSlashSum` on underlying functions.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project (Chris Birkbeck, Apache-2.0) at commit
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`, file
-`LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean` lines 166-257, where the
-same construction appears as `nebentypusHeckeOpModularForm`, `nebentypusHeckeOp` and
-`nebentypusHeckeOpLinear`. The names here follow this repository's `twistedHeckeSlashSum`
-prefix instead, the analytic inputs are the reusable statements of the two sibling modules
-rather than inlined arguments, and the cusp-form operator is new.
+Adapted from the AINTLIB LeanModularForms project (Chris Birkbeck, Apache-2.0) at commit
+2baa76f742bdb4fb8ee323fabba41203bd390e08, file
+LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean lines 166-257, where the same
+construction appears as nebentypusHeckeOpModularForm, nebentypusHeckeOp and
+nebentypusHeckeOpLinear. The names here follow this repository's
+{forward_lean (ns := HeckeRing.GL2)}`twistedHeckeSlashSum` prefix instead, the analytic inputs are
+the reusable statements of the two sibling modules rather than inlined arguments, and the cusp-form
+operator is new.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.4 and §4.5.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.4 and §4.5.
 -/
 
 public section
@@ -83,10 +94,11 @@ variable [NeZero N]
 -- a third imports both.
 attribute [local instance] Fintype.ofFinite
 
-/-- **A `χ`-invariant function has `Γ₁(N)`-invariant twisted slash sum.** A `Γ₁(N)` matrix lies
-in `Γ₀(N)` with lower-right entry `1`, so the character factor the nebentypus relation
-contributes is `χ 1 = 1` and the relation degenerates to plain invariance. This is the field
-`slash_action_eq'` of every bundled form below. -/
+/-- *A {lean}`χ`-invariant function has $`\Gamma_1(N)`-invariant twisted slash sum.* A
+$`\Gamma_1(N)` matrix lies in $`\Gamma_0(N)` with lower-right entry $`1`, so the character factor
+the nebentypus relation contributes is {lean}`χ 1 = 1` and the relation degenerates to plain
+invariance. This is the field {name (full := SlashInvariantForm.slash_action_eq')}`slash_action_eq'`
+of every bundled form below. -/
 private lemma twistedHeckeSlashSum_slash_eq_of_mem_Gamma1 {f : ℍ → ℂ}
     (hf : f ∈ functionCharSpace k χ) {γ : GL (Fin 2) ℝ}
     (hγ : γ ∈ (Gamma1 N).map (mapGL ℝ)) :
@@ -99,11 +111,11 @@ private lemma twistedHeckeSlashSum_slash_eq_of_mem_Gamma1 {f : ℍ → ℂ}
     (twistedHeckeSlashSum_mem_functionCharSpace k χ D f hf) ⟨σ, hσ₀⟩
   rwa [hone, map_one, Units.val_one, one_smul] at hrel
 
-/-- **The twisted double coset acting on a modular form of the character space.** Invariance is
-`twistedHeckeSlashSum_slash_eq_of_mem_Gamma1`, holomorphy is
-`mdifferentiable_twistedHeckeSlashSum`, and boundedness at the cusps is
-`isBoundedAt_twistedHeckeSlashSum`. The public interface is the bundled
-`twistedHeckeSlashModularFormCharEnd`. -/
+/-- *The twisted double coset acting on a modular form of the character space.* Invariance is
+{name}`twistedHeckeSlashSum_slash_eq_of_mem_Gamma1`, holomorphy is
+{name}`mdifferentiable_twistedHeckeSlashSum`, and boundedness at the cusps is
+{name}`isBoundedAt_twistedHeckeSlashSum`. The public interface is the bundled
+{forward}`twistedHeckeSlashModularFormCharEnd`. -/
 private noncomputable def twistedHeckeSlashModularForm
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) (hf : f ∈ modFormCharSpace k χ) :
     ModularForm ((Gamma1 N).map (mapGL ℝ)) k where
@@ -118,9 +130,9 @@ private lemma coe_twistedHeckeSlashModularForm
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) (hf : f ∈ modFormCharSpace k χ) :
     ⇑(twistedHeckeSlashModularForm k χ D f hf) = twistedHeckeSlashSum k χ D (⇑f) := (rfl)
 
-/-- **The twisted operator stays in the character space.** This is
-`twistedHeckeSlashSum_mem_functionCharSpace` read back through the bridge
-`coe_mem_functionCharSpace_iff`. -/
+/-- *The twisted operator stays in the character space.* This is
+{name}`twistedHeckeSlashSum_mem_functionCharSpace` read back through the bridge
+{name}`coe_mem_functionCharSpace_iff`. -/
 private lemma twistedHeckeSlashModularForm_mem
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) (hf : f ∈ modFormCharSpace k χ) :
     twistedHeckeSlashModularForm k χ D f hf ∈ modFormCharSpace k χ :=
@@ -128,10 +140,10 @@ private lemma twistedHeckeSlashModularForm_mem
     (twistedHeckeSlashSum_mem_functionCharSpace k χ D (⇑f)
       ((coe_mem_functionCharSpace_iff k χ f).mpr hf))
 
-/-- **The twisted double coset acting on a cusp form of the character space** — the twisted
+/-- *The twisted double coset acting on a cusp form of the character space* — the twisted
 action preserves cuspidality. Only the vanishing field is new: invariance and holomorphy come
-from `twistedHeckeSlashModularForm` at the underlying modular form, so neither is proved
-twice. The hypothesis transports across the coercion by `coe_mem_modFormCharSpace_iff`. -/
+from {name}`twistedHeckeSlashModularForm` at the underlying modular form, so neither is proved
+twice. The hypothesis transports across the coercion by {name}`coe_mem_modFormCharSpace_iff`. -/
 private noncomputable def twistedHeckeSlashCuspForm
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) (hf : f ∈ cuspFormCharSpace k χ) :
     CuspForm ((Gamma1 N).map (mapGL ℝ)) k :=
@@ -147,7 +159,7 @@ private lemma coe_twistedHeckeSlashCuspForm
     ((coe_mem_modFormCharSpace_iff k χ f).mpr hf)
 
 /-- The twisted operator on a cusp form stays in the cusp-form character space, by
-`twistedHeckeSlashModularForm_mem` read back across `coe_mem_modFormCharSpace_iff`. -/
+{name}`twistedHeckeSlashModularForm_mem` read back across {name}`coe_mem_modFormCharSpace_iff`. -/
 private lemma twistedHeckeSlashCuspForm_mem
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) (hf : f ∈ cuspFormCharSpace k χ) :
     twistedHeckeSlashCuspForm k χ D f hf ∈ cuspFormCharSpace k χ :=
@@ -155,9 +167,10 @@ private lemma twistedHeckeSlashCuspForm_mem
     (twistedHeckeSlashModularForm_mem k χ D (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k)
       ((coe_mem_modFormCharSpace_iff k χ f).mpr hf))
 
-/-- **The twisted double coset as a `ℂ`-linear endomorphism of `modFormCharSpace k χ`.** This is
-the form the twisted Hecke operators are consumed in: bundling is what lets them compose and
-later carry the ring structure of `Nebentypus/CharRing.lean`. -/
+/-- *The twisted double coset as a $`\mathbb{C}`-linear endomorphism of
+{lean}`modFormCharSpace k χ`.* This is the form the twisted Hecke operators are consumed in:
+bundling is what lets them compose and later carry the ring structure of
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.CharRing`. -/
 noncomputable def twistedHeckeSlashModularFormCharEnd :
     Module.End ℂ (modFormCharSpace k χ) where
   toFun f := ⟨twistedHeckeSlashModularForm k χ D (f : ModularForm _ k) f.property,
@@ -169,8 +182,8 @@ noncomputable def twistedHeckeSlashModularFormCharEnd :
     refine Subtype.ext (ModularForm.ext fun τ ↦ ?_)
     simp [coe_twistedHeckeSlashModularForm, twistedHeckeSlashSum_smul]
 
-/-- **The twisted double coset as a `ℂ`-linear endomorphism of `cuspFormCharSpace k χ`** — the
-twisted action preserves cuspidality. -/
+/-- *The twisted double coset as a $`\mathbb{C}`-linear endomorphism of
+{lean}`cuspFormCharSpace k χ`* — the twisted action preserves cuspidality. -/
 noncomputable def twistedHeckeSlashCuspFormCharEnd :
     Module.End ℂ (cuspFormCharSpace k χ) where
   toFun f := ⟨twistedHeckeSlashCuspForm k χ D (f : CuspForm _ k) f.property,
@@ -182,31 +195,33 @@ noncomputable def twistedHeckeSlashCuspFormCharEnd :
     refine Subtype.ext (CuspForm.ext fun τ ↦ ?_)
     simp [coe_twistedHeckeSlashCuspForm, twistedHeckeSlashSum_smul]
 
-/-- The endomorphism is `twistedHeckeSlashSum` on underlying functions. -/
+/-- The endomorphism is {name}`twistedHeckeSlashSum` on underlying functions. -/
 @[simp] lemma coe_twistedHeckeSlashModularFormCharEnd (f : modFormCharSpace k χ) :
     ⇑((twistedHeckeSlashModularFormCharEnd k χ D f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k)) =
       twistedHeckeSlashSum k χ D (⇑(f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k)) :=
   coe_twistedHeckeSlashModularForm k χ D (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) f.property
 
-/-- The cusp-form endomorphism is `twistedHeckeSlashSum` on underlying functions. -/
+/-- The cusp-form endomorphism is {name}`twistedHeckeSlashSum` on underlying functions. -/
 @[simp] lemma coe_twistedHeckeSlashCuspFormCharEnd (f : cuspFormCharSpace k χ) :
     ⇑((twistedHeckeSlashCuspFormCharEnd k χ D f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k)) =
       twistedHeckeSlashSum k χ D (⇑(f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k)) :=
   coe_twistedHeckeSlashCuspForm k χ D (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) f.property
 
-/-- **The twisted operator on modular forms is the weighted sum over any decomposition of the
-double coset into right cosets**: if the right cosets `Γ₀(N) aᵢ` are pairwise distinct and cover
-the double coset, then the operator is
-`∑ᵢ delta0NebentypusChar N χ ⟨aᵢ, _⟩ • (f ∣[k] aᵢ)`.
+/-- *The twisted operator on modular forms is the weighted sum over any decomposition of the double
+coset into right cosets*: if the right cosets $`\Gamma_0(N) a_i` are pairwise distinct and cover the
+double coset, then the operator is
+$`\sum_i \operatorname{delta0NebentypusChar}(N, \chi, \langle a_i, \_\rangle) \cdot (f \mid_k a_i)`.
 
-The weight is not `χ` applied to `aᵢ` — `aᵢ : GL (Fin 2) ℚ` is not in the domain of `χ`. It is
-`delta0NebentypusChar`, which reads `χ` off the upper-left unit of the `Δ₀(N)` witness that the
-cover hypothesis supplies for `aᵢ` through `mem_Delta0_of_cover`.
+The weight is not {lean}`χ` applied to $`a_i` — $`a_i`, an element of {lean}`GL (Fin 2) ℚ`, is not
+in the domain of {lean}`χ`. It is {name}`delta0NebentypusChar`, which reads {lean}`χ` off the
+upper-left unit of the $`\Delta_0(N)` witness that the cover hypothesis supplies for $`a_i` through
+{name}`mem_Delta0_of_cover`.
 
 So the operator is attached to the double coset, not to the representatives
-`twistedHeckeSlashSum` happens to choose; the choice-independence itself is
-`twistedHeckeSlashSum_eq_sum_of_rightCosets` (`Nebentypus/Independence.lean`). This is the twisted
-counterpart of `coe_heckeSlashModularFormEnd_eq_sum`. -/
+{name}`twistedHeckeSlashSum` happens to choose; the choice-independence itself is
+{name}`twistedHeckeSlashSum_eq_sum_of_rightCosets`
+({Lean.Doc.module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Independence`). This is
+the twisted counterpart of {name}`coe_heckeSlashModularFormEnd_eq_sum`. -/
 lemma coe_twistedHeckeSlashModularFormCharEnd_eq_sum {ι : Type*} [Fintype ι]
     (a : ι → GL (Fin 2) ℚ)
     (hcover : doubleCoset (D.out : GL (Fin 2) ℚ) ((Gamma0 N).map (mapGL ℚ))
@@ -223,8 +238,8 @@ lemma coe_twistedHeckeSlashModularFormCharEnd_eq_sum {ι : Type*} [Fintype ι]
     (twistedHeckeSlashSum_eq_sum_of_rightCosets k χ D a hcover hinj _
       ((coe_mem_functionCharSpace_iff k χ _).mpr f.property))
 
-/-- **The twisted operator on cusp forms is the weighted sum over any decomposition of the double
-coset into right cosets**, exactly as for modular forms. -/
+/-- *The twisted operator on cusp forms is the weighted sum over any decomposition of the double
+coset into right cosets*, exactly as for modular forms. -/
 lemma coe_twistedHeckeSlashCuspFormCharEnd_eq_sum {ι : Type*} [Fintype ι]
     (a : ι → GL (Fin 2) ℚ)
     (hcover : doubleCoset (D.out : GL (Fin 2) ℚ) ((Gamma0 N).map (mapGL ℚ))

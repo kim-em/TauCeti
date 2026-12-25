@@ -16,47 +16,56 @@ import TauCeti.NumberTheory.ModularForms.LevelOne.IsogenyQExpansion
 import TauCeti.NumberTheory.ModularForms.LevelOne.SingularModuli
 import TauCeti.RingTheory.HahnSeries.Map
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The classical modular polynomial
 
-For a positive integer `n`, the polynomial `cyclicIsogenyPolynomial n j τ` of
-`TauCeti.NumberTheory.ModularForms.LevelOne.CyclicIsogenyPolynomial` is the monic polynomial
+For a positive integer $`n`, the polynomial $`\operatorname{cyclicIsogenyPolynomial}(n, j, \tau)` of
+{module}`TauCeti.NumberTheory.ModularForms.LevelOne.CyclicIsogenyPolynomial` is the monic polynomial
 
-  `∏_{(a b; 0 d)} (Y - j((a τ + b) / d))`
+  $`\prod_{\left(\begin{smallmatrix} a & b \\ 0 & d \end{smallmatrix}\right)} \left(Y - j\left(\frac{a \tau + b}{d}\right)\right)`
 
-over the primitive upper-triangular integral matrices `(a b; 0 d)` of determinant `n` with
-`0 ≤ b < d` (`FixedDetMatrices.primitiveReps n`). Its coefficients are holomorphic and
-`SL(2, ℤ)`-invariant on the upper half-plane. This file proves that each coefficient is a
-polynomial in `j(τ)` with **integer** coefficients and assembles the classical **modular
-polynomial** `Φ_n(X, Y) : ℤ[X][Y]` (`TauCeti.ModularForm.modularPolynomial`).
+over the primitive upper-triangular integral matrices
+$`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` of determinant $`n` with $`0 \le b < d`
+({forward_lean}`FixedDetMatrices.primitiveReps n`). Its coefficients are holomorphic and
+$`\operatorname{SL}(2, \mathbb{Z})`-invariant on the upper half-plane. This file proves that each
+coefficient is a polynomial in $`j(\tau)` with *integer* coefficients and assembles the classical
+*modular polynomial* $`\Phi_n(X, Y) : \mathbb{Z}[X][Y]`
+({forward}`TauCeti.ModularForm.modularPolynomial`).
 
-The integrality of the coefficients of `Φ_n` is proved from the `q`-expansions of the factors at
-width `n`. Writing `q_n = e^{2π i τ / n}` and `ζ_n = e^{2π i / n}`, the local parameter at
-`(a τ + b) / d` (with `a d = n`) is `ζ_n^{a b} q_n^{a²}`, so the width-`n` Laurent `q`-expansion
-of `j((a τ + b) / d)` (`TauCeti.ModularForm.laurentQExpansion_j_toGLReal_smul`) is obtained from
-the integral Laurent `q`-expansion of `j` (`TauCeti.ModularForm.laurentQExpansion_j_mem_map_rangeS`)
-by rescaling by `ζ_n^{a b}` and substituting `X ↦ X^{a²}`. Its coefficients lie in the ring of
-integers of the cyclotomic field `ℚ(ζ_n)`. Every automorphism `σ ∈ Gal(ℚ(ζ_n) / ℚ)` sends
-`ζ_n ↦ ζ_n^k` for a unit `k` modulo `n`, and `FixedDetMatrices.scaleRep k`
-(`(a, b, d) ↦ (a, k b mod d, d)`) permutes `FixedDetMatrices.primitiveReps n`, so `σ` fixes all
-Laurent `q`-coefficients of the symmetric functions of the `j((a τ + b) / d)`. Being both rational
-and integral over `ℤ`, those coefficients are integers, and
-`TauCeti.ModularForm.exists_aeval_j_eq` expresses each coefficient as a unique polynomial in `j`
-over `ℤ`.
+The integrality of the coefficients of $`\Phi_n` is proved from the $`q`-expansions of the factors
+at width $`n`. Writing $`q_n = e^{2\pi i \tau / n}` and $`\zeta_n = e^{2\pi i / n}`, the local
+parameter at $`(a \tau + b) / d` (with $`a d = n`) is $`\zeta_n^{a b} q_n^{a^2}`, so the width-$`n`
+Laurent $`q`-expansion of $`j((a \tau + b) / d)`
+({name}`TauCeti.ModularForm.laurentQExpansion_j_toGLReal_smul`) is obtained from the integral
+Laurent $`q`-expansion of $`j` ({name}`TauCeti.ModularForm.laurentQExpansion_j_mem_map_rangeS`) by
+rescaling by $`\zeta_n^{a b}` and substituting $`X \mapsto X^{a^2}`. Its coefficients lie in the
+ring of integers of the cyclotomic field $`\mathbb{Q}(\zeta_n)`. Every automorphism
+$`\sigma \in \operatorname{Gal}(\mathbb{Q}(\zeta_n) / \mathbb{Q})` sends
+$`\zeta_n \mapsto \zeta_n^k` for a unit $`k` modulo $`n`, and
+{forward_lean}`FixedDetMatrices.scaleRep k` ($`(a, b, d) \mapsto (a, k b \bmod d, d)`) permutes
+{forward_lean}`FixedDetMatrices.primitiveReps n`, so $`\sigma` fixes all Laurent $`q`-coefficients
+of the symmetric functions of the $`j((a \tau + b) / d)`. Being both rational and integral over
+$`\mathbb{Z}`, those coefficients are integers, and {name}`TauCeti.ModularForm.exists_aeval_j_eq`
+expresses each coefficient as a unique polynomial in $`j` over $`\mathbb{Z}`.
 
 ## Main definitions
 
-* `TauCeti.ModularForm.modularPolynomial n`: the classical modular polynomial `Φ_n ∈ ℤ[X][Y]`,
-  characterized by `(modularPolynomial n).map (aeval (j τ)) = cyclicIsogenyPolynomial n j τ`.
+* {forward}`TauCeti.ModularForm.modularPolynomial` $`n`: the classical modular polynomial
+  $`\Phi_n \in \mathbb{Z}[X][Y]`, characterized by
+  $`\Phi_n(j(\tau), Y) = \operatorname{cyclicIsogenyPolynomial}(n, j, \tau)`.
 
 ## Main results
 
-* `TauCeti.ModularForm.modularPolynomial_one`: `Φ_1(X, Y) = Y - X`.
-* `TauCeti.ModularForm.aevalAeval_j_modularPolynomial`: evaluating `Φ_n(X, Y)` at `(j(τ), w)` gives
-  `(cyclicIsogenyPolynomial n j τ).eval w`.
-* `TauCeti.ModularForm.aevalAeval_j_modularPolynomial_eq_zero_iff`: `Φ_n(j(τ), j(τ')) = 0` holds
-  exactly when `τ' = A • τ` for some primitive integral matrix `A` of determinant `n`.
+* {forward}`TauCeti.ModularForm.modularPolynomial_one`: $`\Phi_1(X, Y) = Y - X`.
+* {forward}`TauCeti.ModularForm.aevalAeval_j_modularPolynomial`: evaluating $`\Phi_n(X, Y)` at
+  $`(j(\tau), w)` gives $`\operatorname{cyclicIsogenyPolynomial}(n, j, \tau)(w)`.
+* {forward}`TauCeti.ModularForm.aevalAeval_j_modularPolynomial_eq_zero_iff`:
+  $`\Phi_n(j(\tau), j(\tau')) = 0` holds exactly when $`\tau' = A \cdot \tau` for some primitive
+  integral matrix $`A` of determinant $`n`.
 
 ## Provenance
 
@@ -65,9 +74,9 @@ The integral construction and its cyclotomic descent are adapted from
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, 2nd ed., Wiley, 2013, §11.C (the modular equation and
+* D. A. Cox, _Primes of the Form x² + ny²_, 2nd ed., Wiley, 2013, §11.C (the modular equation and
   its integer coefficients).
-* S. Lang, *Elliptic Functions*, 2nd ed., Graduate Texts in Mathematics 112, Springer, 1987,
+* S. Lang, _Elliptic Functions_, 2nd ed., Graduate Texts in Mathematics 112, Springer, 1987,
   Chapter 5, §2 (the modular equation).
 -/
 
@@ -81,21 +90,22 @@ namespace TauCeti.ModularForm
 
 open FixedDetMatrices
 
-/-! ### Meromorphy at `i∞` and width-`n` expansion of `cyclicIsogenyPolynomial n j` -/
+/-! ### Meromorphy at $`i\infty` and width-$`n` expansion of
+$`\operatorname{cyclicIsogenyPolynomial}(n, j)` -/
 
 section CyclicExpansion
 
 variable {n : ℕ} [NeZero n]
 
-/-- The coefficients of the cyclic isogeny polynomial in `j` are periodic of period one. -/
+/-- The coefficients of the cyclic isogeny polynomial in {name}`j` are periodic of period one. -/
 private theorem periodic_coeff_cyclicIsogenyPolynomial_j (k : ℕ) :
     Periodic ((fun τ : ℍ ↦ (cyclicIsogenyPolynomial n j τ).coeff k) ∘ ofComplex) 1 :=
   UpperHalfPlane.periodic_comp_ofComplex fun τ ↦ by
     rw [← UpperHalfPlane.modular_T_smul]
     exact congrArg (fun p : ℂ[X] ↦ p.coeff k) (cyclicIsogenyPolynomial_smul j_smul_SL2Z _ τ)
 
-/-- Every coefficient of `cyclicIsogenyPolynomial n j` has a meromorphic width-one cusp function at
-`q = 0`. -/
+/-- Every coefficient of {lean}`cyclicIsogenyPolynomial n j` has a meromorphic width-one cusp
+function at $`q = 0`. -/
 private theorem meromorphicAt_cuspFunction_coeff_cyclicIsogenyPolynomial_j (k : ℕ) :
     MeromorphicAt (cuspFunction 1 fun τ : ℍ ↦ (cyclicIsogenyPolynomial n j τ).coeff k) 0 := by
   refine TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_of_pnat_mul one_pos
@@ -107,17 +117,18 @@ private theorem meromorphicAt_cuspFunction_coeff_cyclicIsogenyPolynomial_j (k : 
 
 end CyclicExpansion
 
-/-! ### Cyclotomic Galois descent of the `q`-expansion coefficients -/
+/-! ### Cyclotomic Galois descent of the $`q`-expansion coefficients -/
 
 section GaloisDescent
 
 variable {n : ℕ} [NeZero n]
 
-/-- The cyclotomic subfield `ℚ(e^{2π i / n}) ⊆ ℂ`. -/
+/-- The cyclotomic subfield $`\mathbb{Q}(e^{2\pi i / n}) \subseteq \mathbb{C}`. -/
 private abbrev cyclotomicSubfield (n : ℕ) : IntermediateField ℚ ℂ :=
   IntermediateField.adjoin ℚ ({cexp (2 * π * I / n)} : Set ℂ)
 
-/-- The canonical `n`-th root of unity `e^{2π i / n}` inside `cyclotomicSubfield n`. -/
+/-- The canonical {lean}`n`-th root of unity $`e^{2\pi i / n}` inside {lean}`cyclotomicSubfield n`.
+-/
 private def zetaCyclotomic (n : ℕ) : cyclotomicSubfield n :=
   ⟨cexp (2 * π * I / n), IntermediateField.mem_adjoin_simple_self ℚ _⟩
 
@@ -126,8 +137,8 @@ private theorem isPrimitiveRoot_zetaCyclotomic : IsPrimitiveRoot (zetaCyclotomic
     Subtype.val_injective).1 (Complex.isPrimitiveRoot_exp n (NeZero.ne n))
 
 open scoped Classical in
-/-- Algebraic lift inside `LaurentSeries (cyclotomicSubfield n)` of the width-`n` Laurent
-`q`-expansion of `j (A • τ)`. -/
+/-- Algebraic lift inside {lean}`LaurentSeries (cyclotomicSubfield n)` of the width-{lean}`n`
+Laurent $`q`-expansion of $`j (A \cdot \tau)`. -/
 private def repLaurentSeries (A : FixedDetMatrix (Fin 2) ℤ n) :
     LaurentSeries (cyclotomicSubfield n) :=
   if A ∈ reps (n : ℤ) then
@@ -139,8 +150,8 @@ private def repLaurentSeries (A : FixedDetMatrix (Fin 2) ℤ n) :
           (laurentQExpansion_j_mem_map_rangeS (Int.castRingHom ℂ)).choose))
   else 0
 
-/-- Under `cyclotomicSubfield n → ℂ`, `repLaurentSeries A` maps to the width-`n` Laurent
-`q`-expansion of `j (A • τ)`. -/
+/-- Under {lean}`cyclotomicSubfield n → ℂ`, {lean}`repLaurentSeries A` maps to the width-{lean}`n`
+Laurent $`q`-expansion of $`j (A \cdot \tau)`. -/
 private theorem map_val_repLaurentSeries {A : FixedDetMatrix (Fin 2) ℤ n} (hA : A ∈ reps (n : ℤ)) :
     HahnSeries.mapRingHom (cyclotomicSubfield n).val.toRingHom (repLaurentSeries A) =
       UpperHalfPlane.laurentQExpansion n (fun τ : ℍ ↦ j (toGLReal (NeZero.ne (n : ℤ)) A • τ)) := by
@@ -159,7 +170,7 @@ private theorem map_val_repLaurentSeries {A : FixedDetMatrix (Fin 2) ℤ n} (hA 
     simp [zetaCyclotomic]
   · simp [LaurentSeries.coeff_expand_of_not_dvd d _ hdvd]
 
-/-- Every coefficient of `repLaurentSeries A` is integral over `ℤ`. -/
+/-- Every coefficient of {lean}`repLaurentSeries A` is integral over $`\mathbb{Z}`. -/
 private theorem repLaurentSeries_coeff_isIntegral {A : FixedDetMatrix (Fin 2) ℤ n}
     (hA : A ∈ reps (n : ℤ)) (g : ℤ) :
     IsIntegral ℤ ((repLaurentSeries A).coeff g) := by
@@ -168,8 +179,9 @@ private theorem repLaurentSeries_coeff_isIntegral {A : FixedDetMatrix (Fin 2) �
   exact (isIntegral_algHom_iff ((cyclotomicSubfield n).val.restrictScalars ℤ)
     Subtype.val_injective).mp h
 
-/-- Every `σ ∈ Gal(ℚ(ζ_n) / ℚ)` sends `repLaurentSeries A` to
-`repLaurentSeries (scaleRep (autToPow ℚ σ) A)`. -/
+/-- Every $`\sigma \in \operatorname{Gal}(\mathbb{Q}(\zeta_n) / \mathbb{Q})` sends
+{lean}`repLaurentSeries A` to
+{lean}`repLaurentSeries (scaleRep (isPrimitiveRoot_zetaCyclotomic.autToPow ℚ σ) A)`. -/
 private theorem map_gal_repLaurentSeries (σ : cyclotomicSubfield n ≃ₐ[ℚ] cyclotomicSubfield n)
     {A : FixedDetMatrix (Fin 2) ℤ n} (hA : A ∈ reps (n : ℤ)) :
     HahnSeries.mapRingHom (σ : cyclotomicSubfield n →+* cyclotomicSubfield n)
@@ -199,8 +211,8 @@ private theorem map_gal_repLaurentSeries (σ : cyclotomicSubfield n ≃ₐ[ℚ] 
   · rw [LaurentSeries.coeff_expand_of_not_dvd dA _ hdvd,
       LaurentSeries.coeff_expand_of_not_dvd dB _ (hdAB ▸ hdvd), map_zero]
 
-/-- Integrality over `ℤ` of the Laurent coefficients of each polynomial coefficient of
-`∏ A ∈ s, (X - C (repLaurentSeries A))`. -/
+/-- Integrality over $`\mathbb{Z}` of the Laurent coefficients of each polynomial coefficient of
+{lean}`∏ A ∈ s, (X - C (repLaurentSeries A))`. -/
 private theorem coeff_prod_repLaurentSeries_isIntegral
     (s : Finset (FixedDetMatrix (Fin 2) ℤ n)) (hs : ∀ A ∈ s, A ∈ reps (n : ℤ)) (k : ℕ) (g : ℤ) :
     IsIntegral ℤ (((∏ A ∈ s, (X - C (repLaurentSeries A))).coeff k).coeff g) := by
@@ -217,7 +229,8 @@ private theorem coeff_prod_repLaurentSeries_isIntegral
   rw [← hP, coeff_map, HahnSeries.coeff_mapRingHom]
   exact ((P.coeff k).coeff g).property
 
-/-- Every `σ ∈ Gal(ℚ(ζ_n) / ℚ)` fixes `∏ A ∈ primitiveReps n, (X - C (repLaurentSeries A))`. -/
+/-- Every $`\sigma \in \operatorname{Gal}(\mathbb{Q}(\zeta_n) / \mathbb{Q})` fixes
+{lean}`∏ A ∈ primitiveReps n, (X - C (repLaurentSeries A))`. -/
 private theorem map_gal_prod_repLaurentSeries
     (σ : cyclotomicSubfield n ≃ₐ[ℚ] cyclotomicSubfield n) :
     (∏ A ∈ primitiveReps (n : ℤ), (X - C (repLaurentSeries A))).map
@@ -231,8 +244,8 @@ private theorem map_gal_prod_repLaurentSeries
       (scaleRep_injective (isPrimitiveRoot_zetaCyclotomic.autToPow ℚ σ)).injOn,
     image_scaleRep_primitiveReps]
 
-/-- Every width-one Laurent `q`-coefficient of `(cyclicIsogenyPolynomial n j ·).coeff k` is an
-integer. -/
+/-- Every width-one Laurent $`q`-coefficient of
+{lean}`fun τ : ℍ ↦ (cyclicIsogenyPolynomial n j τ).coeff k` is an integer. -/
 private theorem laurentQExpansion_coeff_cyclicIsogenyPolynomial_j_mem_int (k : ℕ) (m : ℤ) :
     (UpperHalfPlane.laurentQExpansion 1
       (fun τ : ℍ ↦ (cyclicIsogenyPolynomial n j τ).coeff k)).coeff m ∈
@@ -276,14 +289,14 @@ private theorem laurentQExpansion_coeff_cyclicIsogenyPolynomial_j_mem_int (k : �
 
 end GaloisDescent
 
-/-! ### Construction and properties of the modular polynomial `Φ_n(X, Y)` -/
+/-! ### Construction and properties of the modular polynomial $`\Phi_n(X, Y)` -/
 
 section ModularPolynomial
 
 variable (n : ℕ) [NeZero n]
 
-/-- Each coefficient `(cyclicIsogenyPolynomial n j ·).coeff k` is a polynomial in `j` with integer
-coefficients. -/
+/-- Each coefficient {lean}`fun τ : ℍ ↦ (cyclicIsogenyPolynomial n j τ).coeff k` is a polynomial in
+{name}`j` with integer coefficients. -/
 private theorem exists_int_poly_aeval_j_eq_coeff_cyclicIsogenyPolynomial (k : ℕ) :
     ∃ P : ℤ[X], ∀ τ : ℍ, aeval (j τ) P = (cyclicIsogenyPolynomial n j τ).coeff k :=
   exists_aeval_j_eq (mdifferentiable_coeff_cyclicIsogenyPolynomial j_mdifferentiable k)
@@ -292,14 +305,16 @@ private theorem exists_int_poly_aeval_j_eq_coeff_cyclicIsogenyPolynomial (k : �
     (meromorphicAt_cuspFunction_coeff_cyclicIsogenyPolynomial_j k)
     fun m _ ↦ laurentQExpansion_coeff_cyclicIsogenyPolynomial_j_mem_int k m
 
-/-- **The classical modular polynomial `Φ_n(X, Y) ∈ ℤ[X][Y]`**: the unique bivariate polynomial
-with integer coefficients such that substituting `X = j(τ)` gives
-`cyclicIsogenyPolynomial n j τ = ∏_{A ∈ primitiveReps n} (Y - j(A • τ))`. -/
+/-- *The classical modular polynomial $`\Phi_n(X, Y) \in \mathbb{Z}[X][Y]`*: the unique bivariate
+polynomial with integer coefficients such that substituting $`X = j(\tau)` gives
+$`\operatorname{cyclicIsogenyPolynomial}(n, j, \tau) = \prod_{A \in \operatorname{primitiveReps}(n)} (Y - j(A \cdot \tau))`.
+-/
 noncomputable def modularPolynomial : ℤ[X][Y] :=
   ∑ k ∈ Finset.range ((primitiveReps (n : ℤ)).card + 1),
     monomial k (exists_int_poly_aeval_j_eq_coeff_cyclicIsogenyPolynomial n k).choose
 
-/-- Substituting `X = j(τ)` into `modularPolynomial n` recovers `cyclicIsogenyPolynomial n j τ`. -/
+/-- Substituting $`X = j(\tau)` into {lean}`modularPolynomial n` recovers
+{lean}`cyclicIsogenyPolynomial n j τ`. -/
 @[simp]
 theorem map_aeval_j_modularPolynomial (τ : ℍ) :
     (modularPolynomial n).map ((aeval (j τ) : ℤ[X] →ₐ[ℤ] ℂ) : ℤ[X] →+* ℂ) =
@@ -318,15 +333,16 @@ theorem map_aeval_j_modularPolynomial (τ : ℍ) :
 
 -- Not `@[simp]`: `Polynomial.aevalAeval` is an `abbrev` unfolded by
 -- `Polynomial.aevalAevalEquiv_apply_apply`, so `@[simp]` fails `simpNF`.
-/-- Evaluating `modularPolynomial n` at `(j(τ), w)` evaluates `cyclicIsogenyPolynomial n j τ` at
-`w`. -/
+/-- Evaluating {lean}`modularPolynomial n` at $`(j(\tau), w)` evaluates
+{lean}`cyclicIsogenyPolynomial n j τ` at {lean}`w`. -/
 theorem aevalAeval_j_modularPolynomial (τ : ℍ) (w : ℂ) :
     aevalAeval (j τ) w (modularPolynomial n) = (cyclicIsogenyPolynomial n j τ).eval w := by
   rw [aevalAeval_eq_eval₂, AlgHom.toRingHom_eq_coe, ← eval_map, map_aeval_j_modularPolynomial]
 
 variable {n} in
-/-- **Uniqueness of `modularPolynomial n`.** Any `Φ : ℤ[X][Y]` whose evaluation at `X = j(τ)` is
-`cyclicIsogenyPolynomial n j τ` for all `τ ∈ ℍ` equals `modularPolynomial n`. -/
+/-- *Uniqueness of {lean}`modularPolynomial n`.* Any $`\Phi : \mathbb{Z}[X][Y]` whose evaluation at
+$`X = j(\tau)` is $`\operatorname{cyclicIsogenyPolynomial}(n, j, \tau)` for all
+$`\tau \in \mathbb{H}` equals {lean}`modularPolynomial n`. -/
 theorem eq_modularPolynomial_of_map_aeval_j_eq {Φ : ℤ[X][Y]}
     (hΦ : ∀ τ : ℍ,
       Φ.map ((aeval (j τ) : ℤ[X] →ₐ[ℤ] ℂ) : ℤ[X] →+* ℂ) = cyclicIsogenyPolynomial n j τ) :
@@ -339,7 +355,7 @@ theorem eq_modularPolynomial_of_map_aeval_j_eq {Φ : ℤ[X][Y]}
   ext k m
   rw [hk k]
 
-/-- At level `n = 1`, the modular polynomial is `Φ_1(X, Y) = Y - X`. -/
+/-- At level $`n = 1`, the modular polynomial is $`\Phi_1(X, Y) = Y - X`. -/
 @[simp]
 theorem modularPolynomial_one : modularPolynomial 1 = Y - C X := by
   symm
@@ -365,7 +381,7 @@ theorem modularPolynomial_one : modularPolynomial 1 = Y - C X := by
   rw [cyclicIsogenyPolynomial_def, hreps, Finset.prod_singleton, hsmul]
   simp
 
-/-- The `Y`-degree of `modularPolynomial n` is the number of cyclic `n`-isogenies. -/
+/-- The $`Y`-degree of {lean}`modularPolynomial n` is the number of cyclic {lean}`n`-isogenies. -/
 @[simp]
 theorem natDegree_modularPolynomial :
     (modularPolynomial n).natDegree = (primitiveReps (n : ℤ)).card := by
@@ -378,7 +394,7 @@ theorem natDegree_modularPolynomial :
       (p := modularPolynomial n)
     rwa [map_aeval_j_modularPolynomial, natDegree_cyclicIsogenyPolynomial] at h
 
-/-- `modularPolynomial n` is monic in `Y`. -/
+/-- {lean}`modularPolynomial n` is monic in $`Y`. -/
 theorem monic_modularPolynomial : (modularPolynomial n).Monic := by
   rw [Monic, leadingCoeff, natDegree_modularPolynomial]
   refine aeval_j_injective Int.cast_injective (funext fun τ ↦ ?_)
@@ -390,28 +406,29 @@ theorem monic_modularPolynomial : (modularPolynomial n).Monic := by
 
 variable {n}
 
-/-- For every primitive integral matrix `A` of determinant `n`, `Φ_n(j(τ), j(A • τ)) = 0`. -/
+/-- For every primitive integral matrix {lean}`A` of determinant {lean}`n`,
+$`\Phi_n(j(\tau), j(A \cdot \tau)) = 0`. -/
 theorem aevalAeval_j_toGLReal_smul_modularPolynomial {A : FixedDetMatrix (Fin 2) ℤ n}
     (hA : TauCeti.IsPrimitive A.val) (τ : ℍ) :
     aevalAeval (j τ) (j (toGLReal (NeZero.ne (n : ℤ)) A • τ)) (modularPolynomial n) = 0 := by
   rw [aevalAeval_j_modularPolynomial]
   exact isRoot_cyclicIsogenyPolynomial j_smul_SL2Z hA τ
 
-/-- The classical modular equation `Φ_n(j(τ), j(n τ)) = 0`. -/
+/-- The classical modular equation $`\Phi_n(j(\tau), j(n \tau)) = 0`. -/
 theorem aevalAeval_j_scaleGL_smul_modularPolynomial (τ : ℍ) :
     aevalAeval (j τ) (j (scaleGL n • τ)) (modularPolynomial n) = 0 := by
   rw [aevalAeval_j_modularPolynomial]
   exact isRoot_cyclicIsogenyPolynomial_scaleGL_smul j_smul_SL2Z τ
 
-/-- The transposed modular polynomial vanishes at $(j(τ),j(nτ))$. -/
+/-- The transposed modular polynomial vanishes at $`(j(τ),j(nτ))`. -/
 theorem aevalAeval_j_scaleGL_smul_swap_modularPolynomial (τ : ℍ) :
     aevalAeval (j τ) (j (scaleGL n • τ)) (Bivariate.swap (modularPolynomial n)) = 0 := by
   rw [Bivariate.aevalAeval_swap]
   simpa only [scaleGL_smul_S_smul_scaleGL_smul, j_smul_SL2Z] using
     aevalAeval_j_scaleGL_smul_modularPolynomial (n := n) (ModularGroup.S • (scaleGL n • τ))
 
-/-- **Zero locus of the modular polynomial**: `Φ_n(j(τ), j(τ')) = 0` holds if and only if `τ'` is
-the image of `τ` under a primitive integral matrix of determinant `n`. -/
+/-- *Zero locus of the modular polynomial*: $`\Phi_n(j(\tau), j(\tau')) = 0` holds if and only if
+{lean}`τ'` is the image of {lean}`τ` under a primitive integral matrix of determinant {lean}`n`. -/
 theorem aevalAeval_j_modularPolynomial_eq_zero_iff (τ τ' : ℍ) :
     aevalAeval (j τ) (j τ') (modularPolynomial n) = 0 ↔
       ∃ A : FixedDetMatrix (Fin 2) ℤ n,

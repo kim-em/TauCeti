@@ -8,56 +8,65 @@ module
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
 import Mathlib.NumberTheory.ModularForms.Identities
 import TauCeti.Analysis.Complex.UpperHalfPlane.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eisenstein series weighted by a function of residues
 
-For a level `N`, a weight `k` and a function `W : (Fin 2 → ZMod N) → ℂ`, the series
-`∑_{v ∈ ℤ²} W(v mod N) · (v₀ z + v₁)^(-k)`.
+For a level $`N`, a weight $`k` and a function
+$`W : (\operatorname{Fin} 2 \to \operatorname{ZMod} N) \to \mathbb{C}`, the series
+$`\sum_{v \in \mathbb{Z}^2} W(v \bmod N) \cdot (v_0 z + v_1)^{-k}`.
 
-Mathlib's `eisensteinSeries` sums over the *coprime* pairs in one residue class. The Eisenstein
-series with character of Diamond–Shurman §4.5 are instead built from the sums
-`G_k^{a}(z) = ∑_{v ≡ a mod N} (v₀ z + v₁)^(-k)` over *all* pairs in a residue class, weighted by
-character values; every such combination is the series of this file for a suitable `W`
-(`G_k^{a}` itself is the indicator function of `a`). Allowing an arbitrary weight keeps the
-analytic input in one place.
+Mathlib's {name}`eisensteinSeries` sums over the _coprime_ pairs in one residue class. The
+Eisenstein series with character of Diamond–Shurman §4.5 are instead built from the sums
+$`G_k^{a}(z) = \sum_{v \equiv a \bmod N} (v_0 z + v_1)^{-k}` over _all_ pairs in a residue class,
+weighted by character values; every such combination is the series of this file for a suitable $`W`
+($`G_k^a` itself is the indicator function of $`a`). Allowing an arbitrary weight keeps the analytic
+input in one place.
 
-For `3 ≤ k` the series converges absolutely and locally uniformly, and slashing by
-`γ ∈ SL(2, ℤ)` only changes the weight, to `a ↦ W (a ᵥ* γ⁻¹)`
-(`weightedEisensteinSeries_slash_apply`). Hence the series is a modular form of level `Γ(N)`
-(`weightedEisensteinSeriesMF`); the character is then read off from the transformation of the
-weight under `Γ₀(N)`.
+For $`3 \le k` the series converges absolutely and locally uniformly, and slashing by
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})` only changes the weight, to
+$`a \mapsto W(a \cdot \gamma^{-1})`
+({forward (full := TauCeti.EisensteinSeries.weightedEisensteinSeries_slash_apply)}`weightedEisensteinSeries_slash_apply`).
+Hence the series is a modular form of level $`\Gamma(N)`
+({forward (full := TauCeti.EisensteinSeries.weightedEisensteinSeriesMF)}`weightedEisensteinSeriesMF`);
+the character is then read off from the transformation of the weight under $`\Gamma_0(N)`.
 
 ## Main definitions
 
-* `TauCeti.EisensteinSeries.weightedEisensteinSeries`: the weighted series, as a function.
-* `TauCeti.EisensteinSeries.weightedEisensteinSeriesSIF`: it is slash invariant of level `Γ(N)`.
-* `TauCeti.EisensteinSeries.weightedEisensteinSeriesMF`: for `3 ≤ k`, a modular form of level
-  `Γ(N)`.
+* {forward}`TauCeti.EisensteinSeries.weightedEisensteinSeries`: the weighted series, as a function.
+* {forward}`TauCeti.EisensteinSeries.weightedEisensteinSeriesSIF`: it is slash invariant of level
+  $`\Gamma(N)`.
+* {forward}`TauCeti.EisensteinSeries.weightedEisensteinSeriesMF`: for $`3 \le k`, a modular form of
+  level $`\Gamma(N)`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.weightedEisensteinSeries_slash_apply`: the slash action on the series.
-* `TauCeti.EisensteinSeries.weightedEisensteinSeries_eq_tsum_eisensteinSeries`: the series in
-  terms of Mathlib's coprime-pair `eisensteinSeries`, through the `gammaSet` decomposition by gcd
-  and residue class.
-* `TauCeti.EisensteinSeries.weightedEisensteinSeries_smul`,
-  `TauCeti.EisensteinSeries.weightedEisensteinSeries_add`,
-  `TauCeti.EisensteinSeries.weightedEisensteinSeries_sum`: linearity in the weight, and
-  `TauCeti.EisensteinSeries.weightedEisensteinSeries_eq_sum_smul_single`: the expansion in the
-  single-residue series.
-* `TauCeti.EisensteinSeries.weightedEisensteinSeries_comp_castHom`: a weight of level `M` gives
-  the same series at every level `N` divisible by `M`.
+* {forward}`TauCeti.EisensteinSeries.weightedEisensteinSeries_slash_apply`: the slash action on the
+  series.
+* {forward}`TauCeti.EisensteinSeries.weightedEisensteinSeries_eq_tsum_eisensteinSeries`: the series
+  in terms of Mathlib's coprime-pair {name}`eisensteinSeries`, through the
+  {name}`EisensteinSeries.gammaSet` decomposition by gcd and residue class.
+* {forward}`TauCeti.EisensteinSeries.weightedEisensteinSeries_smul`,
+  {forward}`TauCeti.EisensteinSeries.weightedEisensteinSeries_add`,
+  {forward}`TauCeti.EisensteinSeries.weightedEisensteinSeries_sum`: linearity in the weight, and
+  {forward}`TauCeti.EisensteinSeries.weightedEisensteinSeries_eq_sum_smul_single`: the expansion in
+  the single-residue series.
+* {forward}`TauCeti.EisensteinSeries.weightedEisensteinSeries_comp_castHom`: a weight of level $`M`
+  gives the same series at every level $`N` divisible by $`M`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.2, §4.5.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.2,
+  §4.5.
 * The uniform-convergence argument follows Mathlib's
-  `EisensteinSeries.eisensteinSeries_tendstoLocallyUniformly` (Chris Birkbeck and David Loeffler),
-  while the holomorphy and boundedness arguments follow
-  `EisensteinSeries.eisensteinSeriesSIF_mdifferentiable` and
-  `EisensteinSeries.isBoundedAtImInfty_eisensteinSeriesSIF` (Chris Birkbeck), with the sum over
-  a coprime residue class replaced by a sum over all pairs with bounded weights.
+  {name}`EisensteinSeries.eisensteinSeries_tendstoLocallyUniformly` (Chris Birkbeck and David
+  Loeffler), while the holomorphy and boundedness arguments follow
+  {name}`EisensteinSeries.eisensteinSeriesSIF_mdifferentiable` and
+  {name}`EisensteinSeries.isBoundedAtImInfty_eisensteinSeriesSIF` (Chris Birkbeck), with the sum
+  over a coprime residue class replaced by a sum over all pairs with bounded weights.
 -/
 
 public section
@@ -73,8 +82,8 @@ namespace TauCeti.EisensteinSeries
 
 variable {N : ℕ} (W : (Fin 2 → ZMod N) → ℂ) (k : ℤ)
 
-/-- The Eisenstein series of weight `k` weighted by `W : (Fin 2 → ZMod N) → ℂ`:
-`∑' v : ℤ², W (v mod N) * (v 0 * z + v 1) ^ (-k)`. -/
+/-- The Eisenstein series of weight {lean}`k` weighted by {lean}`W : (Fin 2 → ZMod N) → ℂ`:
+$`\sum_{v \in \mathbb{Z}^2} W(v \bmod N) \cdot (v_0 z + v_1)^{-k}`. -/
 def weightedEisensteinSeries (z : ℍ) : ℂ :=
   ∑' v : Fin 2 → ℤ, W ((↑) ∘ v) * eisSummand k v z
 
@@ -82,7 +91,7 @@ lemma weightedEisensteinSeries_def (z : ℍ) :
     weightedEisensteinSeries W k z = ∑' v : Fin 2 → ℤ, W ((↑) ∘ v) * eisSummand k v z :=
   (rfl)
 
-/-- A single-residue Eisenstein series is the sum over the affine lattice `b + N ℤ²`.
+/-- A single-residue Eisenstein series is the sum over the affine lattice $`b + N \mathbb{Z}^2`.
 No convergence hypothesis is needed for this reindexing of the total sum. -/
 lemma weightedEisensteinSeries_single_eq_tsum [NeZero N] (b : Fin 2 → ℤ) (z : ℍ) :
     weightedEisensteinSeries (Pi.single (((↑) : ℤ → ZMod N) ∘ b) 1) k z =
@@ -120,8 +129,8 @@ lemma weightedEisensteinSeries_smul (c : ℂ) :
   ext z
   simp [weightedEisensteinSeries, mul_assoc, tsum_mul_left]
 
-/-- **Change of level.** A weight of level `M` read through the reduction
-`ZMod N → ZMod M`, for `M ∣ N`, gives the same series at level `N`. -/
+/-- *Change of level.* A weight of level {lean}`M` read through the reduction
+{lean}`ZMod N → ZMod M`, for $`M \mid N`, gives the same series at level {lean}`N`. -/
 lemma weightedEisensteinSeries_comp_castHom {M : ℕ} (h : M ∣ N) (W : (Fin 2 → ZMod M) → ℂ) :
     weightedEisensteinSeries (fun a ↦ W (ZMod.castHom h (ZMod M) ∘ a)) k =
       weightedEisensteinSeries W k := by
@@ -132,15 +141,18 @@ lemma weightedEisensteinSeries_comp_castHom {M : ℕ} (h : M ∣ N) (W : (Fin 2 
     simp
   simp only [hv]
 
-/-- Reduction modulo `N` commutes with right multiplication by `γ ∈ SL(2, ℤ)`. -/
+/-- Reduction modulo {lean}`N` commutes with right multiplication by
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})`. -/
 lemma intCast_comp_vecMul (v : Fin 2 → ℤ) (γ : SL(2, ℤ)) :
     ((↑) : ℤ → ZMod N) ∘ (v ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ)) =
       ((↑) ∘ v) ᵥ* ((γ : SL(2, ZMod N)) : Matrix (Fin 2) (Fin 2) (ZMod N)) := by
   ext i
   simp [vecMul, dotProduct]
 
-/-- **The slash action on a weighted Eisenstein series.** Slashing by `γ ∈ SL(2, ℤ)` replaces
-the weight `W` by `a ↦ W (a ᵥ* γ⁻¹)`. -/
+/-- *The slash action on a weighted Eisenstein series.* Slashing by
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})` replaces the weight {lean}`W` by
+$`a \mapsto W(a \cdot \gamma^{-1})`.
+-/
 theorem weightedEisensteinSeries_slash_apply (γ : SL(2, ℤ)) :
     weightedEisensteinSeries W k ∣[k] γ =
       weightedEisensteinSeries (fun a ↦
@@ -161,8 +173,8 @@ theorem weightedEisensteinSeries_slash_apply (γ : SL(2, ℤ)) :
   congr 2
   exact e.apply_symm_apply v
 
-/-- The weighted Eisenstein series as a slash invariant form of level `Γ(N)`: an element of
-`Γ(N)` reduces to the identity modulo `N`, so it does not change the weight. -/
+/-- The weighted Eisenstein series as a slash invariant form of level $`\Gamma(N)`: an element of
+$`\Gamma(N)` reduces to the identity modulo {lean}`N`, so it does not change the weight. -/
 def weightedEisensteinSeriesSIF : SlashInvariantForm Γ(N) k where
   toFun := weightedEisensteinSeries W k
   slash_action_eq' A hA := by
@@ -184,7 +196,7 @@ private lemma norm_le_sum_norm (a : Fin 2 → ZMod N) : ‖W a‖ ≤ ∑ b, ‖
 
 variable {k}
 
-/-- The weighted series is absolutely convergent for `3 ≤ k`. -/
+/-- The weighted series is absolutely convergent for $`3 \le k`. -/
 lemma summable_norm_weightedEisensteinSummand (hk : 3 ≤ k) (z : ℍ) :
     Summable fun v : Fin 2 → ℤ ↦ ‖W ((↑) ∘ v) * eisSummand k v z‖ :=
   ((summable_norm_eisSummand hk z).mul_left (∑ b, ‖W b‖)).of_nonneg_of_le
@@ -221,7 +233,7 @@ lemma weightedEisensteinSeries_eq_sum_smul_single (hk : 3 ≤ k) :
   ext x
   simp [Finset.sum_apply, Pi.single_apply]
 
-/-- The partial sums of the weighted series converge locally uniformly on `ℍ`. -/
+/-- The partial sums of the weighted series converge locally uniformly on $`\mathbb{H}`. -/
 theorem weightedEisensteinSeries_tendstoLocallyUniformly (hk : 3 ≤ k) :
     TendstoLocallyUniformly
       (fun s : Finset (Fin 2 → ℤ) ↦ (∑ v ∈ s, W ((↑) ∘ v) * eisSummand k v ·))
@@ -238,7 +250,7 @@ theorem weightedEisensteinSeries_tendstoLocallyUniformly (hk : 3 ≤ k) :
   simpa only [eisSummand, one_div, ← _root_.zpow_neg, norm_zpow, ← Real.rpow_intCast,
     Int.cast_neg] using summand_bound_of_mem_verticalStrip (by positivity) v hB hz
 
-/-- The weighted series is holomorphic on `ℍ`. -/
+/-- The weighted series is holomorphic on $`\mathbb{H}`. -/
 theorem weightedEisensteinSeries_mdifferentiable (hk : 3 ≤ k) :
     MDiff (weightedEisensteinSeriesSIF W k) :=
   TauCeti.UpperHalfPlane.mdifferentiable_of_tendstoLocallyUniformly
@@ -246,7 +258,9 @@ theorem weightedEisensteinSeries_mdifferentiable (hk : 3 ≤ k) :
       UpperHalfPlane.mdifferentiable_iff.mpr (DifferentiableOn.fun_sum
         fun v _ ↦ (eisSummand_extension_differentiableOn k v).const_mul _))
 
-/-- Every `SL(2, ℤ)`-translate of the weighted series is bounded at `i∞`. -/
+/-- Every $`\operatorname{SL}(2, \mathbb{Z})`-translate of the weighted series is bounded at
+$`i\infty`.
+-/
 theorem isBoundedAtImInfty_weightedEisensteinSeriesSIF (hk : 3 ≤ k) (γ : SL(2, ℤ)) :
     IsBoundedAtImInfty (weightedEisensteinSeriesSIF W k ∣[k] γ) := by
   set W' : (Fin 2 → ZMod N) → ℂ :=
@@ -283,9 +297,10 @@ private def gammaSetOneSigmaEquiv (N : ℕ) :
     rintro ⟨a, x, rfl, hx⟩
     rfl
 
-/-- **The weighted series in terms of Mathlib's `eisensteinSeries`.** Writing each nonzero pair as
-its gcd `r` times a coprime pair and sorting the coprime pairs by residue class,
-`∑_v W(v) (v₀ z + v₁)^(-k) = ∑_r r^(-k) ∑_a W(r a) eisensteinSeries a k z`. -/
+/-- *The weighted series in terms of Mathlib's {name}`eisensteinSeries`.* Writing each nonzero pair
+as its gcd {name}`r` times a coprime pair and sorting the coprime pairs by residue class,
+$`\sum_v W(v) (v_0 z + v_1)^{-k} = \sum_r r^{-k} \sum_a W(r a) \operatorname{eisensteinSeries}(a, k, z)`.
+-/
 theorem weightedEisensteinSeries_eq_tsum_eisensteinSeries (hk : 3 ≤ k) (z : ℍ) :
     weightedEisensteinSeries W k z =
       ∑' r : ℕ, ((r : ℂ) ^ k)⁻¹ * ∑ a, W (r • a) * eisensteinSeries a k z := by
@@ -332,7 +347,8 @@ theorem weightedEisensteinSeries_eq_tsum_eisensteinSeries (hk : 3 ≤ k) (z : �
   refine tsum_congr fun x ↦ ?_
   simp [gammaSetOneSigmaEquiv, x.property.1]
 
-/-- **The weighted Eisenstein series is a modular form** of weight `k ≥ 3` and level `Γ(N)`. -/
+/-- *The weighted Eisenstein series is a modular form* of weight $`k \ge 3` and level $`\Gamma(N)`.
+-/
 def weightedEisensteinSeriesMF (hk : 3 ≤ k) : ModularForm Γ(N) k where
   toSlashInvariantForm := weightedEisensteinSeriesSIF W k
   holo' := weightedEisensteinSeries_mdifferentiable W hk

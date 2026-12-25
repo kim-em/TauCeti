@@ -12,33 +12,37 @@ import TauCeti.LinearAlgebra.End.OrderTwoThree
 import TauCeti.LinearAlgebra.Trace.Exchange
 import TauCeti.LinearAlgebra.Trace.Idempotent
 import TauCeti.LinearAlgebra.Trace.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimensions of the even and odd period-polynomial spaces
 
-For positive even `w`, the even part of `W_w` has dimension one greater than the odd part.
+For positive even $`w`, the even part of $`W_w` has dimension one greater than the odd part.
 Together with the total dimension, this identifies their dimensions with those of modular
-forms and cusp forms of weight `w + 2`. These are the separate dimension counts needed to
+forms and cusp forms of weight $`w + 2`. These are the separate dimension counts needed to
 turn the even and odd period maps into the Eichler–Shimura isomorphisms.
 
-The calculation is algebraic. The swap `J : P(X,Y) ↦ P(Y,X)` preserves both
-`A = ker(1 + S)` and `B = ker(1 + U + U²)`. Its traces on `A` and `B` vanish, while its
-ambient trace is one. Inclusion-exclusion gives trace `-1` on `W_w = A ∩ B`. On `W_w`,
+The calculation is algebraic. The swap $`J : P(X,Y) \mapsto P(Y,X)` preserves both
+$`A = \ker(1 + S)` and $`B = \ker(1 + U + U^2)`. Its traces on $`A` and $`B` vanish, while its
+ambient trace is one. Inclusion-exclusion gives trace $`-1` on $`W_w = A \cap B`. On $`W_w`,
 the swap is the negative of the parity involution, so the parity trace is one.
 
 ## Main results
 
-* `finrank_evenPeriodPolynomials_eq_finrank_oddPeriodPolynomials_add_one`: the algebraic
-  dimension difference over a characteristic-zero field, in positive even degree.
-* `finrank_evenPeriodPolynomials_eq_finrank_modularForm` and
-  `finrank_oddPeriodPolynomials_eq_finrank_cuspForm`: the individual dimension comparisons
-  over `ℂ`, in every degree.
+* {forward (full := TauCeti.finrank_evenPeriodPolynomials_eq_finrank_oddPeriodPolynomials_add_one)}`finrank_evenPeriodPolynomials_eq_finrank_oddPeriodPolynomials_add_one`:
+  the algebraic dimension difference over a characteristic-zero field, in positive even degree.
+* {forward (full := TauCeti.finrank_evenPeriodPolynomials_eq_finrank_modularForm)}`finrank_evenPeriodPolynomials_eq_finrank_modularForm`
+  and
+  {forward (full := TauCeti.finrank_oddPeriodPolynomials_eq_finrank_cuspForm)}`finrank_oddPeriodPolynomials_eq_finrank_cuspForm`:
+  the individual dimension comparisons over $`\mathbb{C}`, in every degree.
 
 ## References
 
-* W. Kohnen and D. Zagier, *Modular forms with rational periods*, §1.
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, §2.
+* W. Kohnen and D. Zagier, _Modular forms with rational periods_, §1.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, §2.
 -/
 
 public noncomputable section
@@ -284,14 +288,14 @@ private lemma parity_dimensions_complex (w : ℕ) :
       at hsum htotal
     omega
 
-/-- The even period polynomials of degree `w` have the dimension of the level-one
-modular forms of weight `w + 2`, including degree zero and odd degrees. -/
+/-- The even period polynomials of degree {lean}`w` have the dimension of the level-one
+modular forms of weight $`w + 2`, including degree zero and odd degrees. -/
 theorem finrank_evenPeriodPolynomials_eq_finrank_modularForm (w : ℕ) :
     finrank ℂ (evenPeriodPolynomials ℂ w) = finrank ℂ (ModularForm 𝒮ℒ (w + 2 : ℕ)) :=
   (parity_dimensions_complex w).1
 
-/-- The odd period polynomials of degree `w` have the dimension of the level-one
-cusp forms of weight `w + 2`, including degree zero and odd degrees. -/
+/-- The odd period polynomials of degree {lean}`w` have the dimension of the level-one
+cusp forms of weight $`w + 2`, including degree zero and odd degrees. -/
 theorem finrank_oddPeriodPolynomials_eq_finrank_cuspForm (w : ℕ) :
     finrank ℂ (oddPeriodPolynomials ℂ w) = finrank ℂ (CuspForm 𝒮ℒ (w + 2 : ℕ)) :=
   (parity_dimensions_complex w).2

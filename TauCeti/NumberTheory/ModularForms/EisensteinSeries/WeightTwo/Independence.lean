@@ -9,28 +9,33 @@ public import TauCeti.NumberTheory.Divisors
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Basic
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence of corrected weight-two Eisenstein series
 
-For each divisor `d > 1` of `N`, the corrected series `E₂(z) - d E₂(dz)` is a modular form
-on `Γ₀(N)`. These forms are linearly independent: the q-coefficient at `q¹` forces the
+For each divisor $`d > 1` of $`N`, the corrected series $`E_2(z) - d E_2(dz)` is a modular form
+on $`\Gamma_0(N)`. These forms are linearly independent: the q-coefficient at $`q^1` forces the
 coefficients in a relation to sum to zero, and then the coefficient at the least divisor with a
 nonzero scalar isolates that term. This independence is a useful input when comparing corrected
 weight-two Eisenstein series with cusp constant-term data.
 
 ## Main results
 
-* `correctedE2AtLevel`: the restriction of the level-`d` corrected series to `Γ₀(N)`.
-* `qExpansion_coeff_correctedE2AtLevel`: the coefficients of each restricted series.
-* `linearIndependent_correctedE2AtLevel`: independence of this family over all nontrivial
-  divisor levels `d` of `N`.
-* `finrank_span_correctedE2AtLevel`: the corrected span has dimension `τ(N) - 1` at every
-  nonzero level.
+* {forward (full := TauCeti.EisensteinSeries.correctedE2AtLevel)}`correctedE2AtLevel`: the
+  restriction of the level-$`d` corrected series to $`\Gamma_0(N)`.
+* {forward (full := TauCeti.EisensteinSeries.qExpansion_coeff_correctedE2AtLevel)}`qExpansion_coeff_correctedE2AtLevel`:
+  the coefficients of each restricted series.
+* {forward (full := TauCeti.EisensteinSeries.linearIndependent_correctedE2AtLevel)}`linearIndependent_correctedE2AtLevel`:
+  independence of this family over all nontrivial divisor levels $`d` of $`N`.
+* {forward (full := TauCeti.EisensteinSeries.finrank_span_correctedE2AtLevel)}`finrank_span_correctedE2AtLevel`:
+  the corrected span has dimension $`\tau(N) - 1` at every nonzero level.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Chapter 4.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Chapter 4.
 -/
 
 public noncomputable section
@@ -40,7 +45,7 @@ open scoped MatrixGroups ModularForm ArithmeticFunction.sigma
 
 namespace TauCeti.EisensteinSeries
 
-/-- The corrected weight-two Eisenstein series of level `d`, restricted to `Γ₀(N)`. -/
+/-- The corrected weight-two Eisenstein series of level {lean}`d`, restricted to $`\Gamma_0(N)`. -/
 def correctedE2AtLevel (N : ℕ) (d : {d : ℕ // 1 < d ∧ d ∣ N}) :
     ModularForm ((Gamma0 N).map (mapGL ℝ)) 2 :=
   ModularForm.restrict (Subgroup.map_mono
@@ -52,7 +57,8 @@ theorem correctedE2AtLevel_apply (N : ℕ) (d : {d : ℕ // 1 < d ∧ d ∣ N}) 
     correctedE2AtLevel N d z = @correctedE2 d.val ⟨by omega⟩ z := by
   simp only [correctedE2AtLevel, ModularForm.coe_restrict]
 
-/-- The q-expansion coefficients of the corrected series restricted from `Γ₀(d)` to `Γ₀(N)`. -/
+/-- The q-expansion coefficients of the corrected series restricted from $`\Gamma_0(d)` to
+$`\Gamma_0(N)`. -/
 @[simp]
 theorem qExpansion_coeff_correctedE2AtLevel (N : ℕ)
     (d : {d : ℕ // 1 < d ∧ d ∣ N}) (n : ℕ) :
@@ -114,9 +120,9 @@ private lemma least_divisor_correction_eq (N : ℕ)
       · simp [hdiv])]
   simp [Nat.div_self (by omega : 0 < m.val)]
 
-/-- **Independence of the corrected weight-two Eisenstein series.** For fixed `N`, the
-corrected series at the divisor levels `d > 1` of `N` are linearly independent in
-`M₂(Γ₀(N))`. -/
+/-- *Independence of the corrected weight-two Eisenstein series.* For fixed {lean}`N`, the
+corrected series at the divisor levels $`d > 1` of {lean}`N` are linearly independent in
+$`M_2(\Gamma_0(N))`. -/
 theorem linearIndependent_correctedE2AtLevel (N : ℕ) :
     LinearIndependent ℂ (correctedE2AtLevel N : {d : ℕ // 1 < d ∧ d ∣ N} →
       ModularForm ((Gamma0 N).map (mapGL ℝ)) 2) := by
@@ -167,7 +173,7 @@ theorem linearIndependent_correctedE2AtLevel (N : ℕ) :
     mul_ne_zero (by norm_num) (Nat.cast_ne_zero.mpr hmpos)
   exact (mul_ne_zero hgm hscale) hcorrection
 
-/-- The corrected weight-two Eisenstein span has dimension `τ(N) - 1`, at any nonzero level. -/
+/-- The corrected weight-two Eisenstein span has dimension $`\tau(N) - 1`, at any nonzero level. -/
 theorem finrank_span_correctedE2AtLevel {N : ℕ} [NeZero N] :
     Module.finrank ℂ (Submodule.span ℂ (Set.range (correctedE2AtLevel N))) =
       N.divisors.card - 1 := by

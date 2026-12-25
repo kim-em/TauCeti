@@ -35,9 +35,12 @@ Lean/Mathlib's infinite-cardinality convention):
   $`\gamma \in \Gamma(N c)` gives $`\gamma^{N^k} \in \Gamma(N^{k + 1} c)`
   ({forward (full := CongruenceSubgroup.pow_pow_mem_Gamma_pow_mul)}`pow_pow_mem_Gamma_pow_mul`).
 * Order obstructions in $`\operatorname{SL}_2(\mathbb{Z})`: if $`\Gamma(N) \le \Delta`, then
-  {forward_lean (ns := CongruenceSubgroup)}`Nat.card (Matrix.SpecialLinearGroup (Fin 2) ℤ ⧸ (Δ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)).normalCore) ∣ Nat.card (Matrix.SpecialLinearGroup (Fin 2) (ZMod N))`,
-  via the canonical surjective reduction {forward}`CongruenceSubgroup.slZModToQuotientNormalCore` (finite-order divisibility for
-  $`N \ne 0`, and trivial $`\mathbb{N}`-divisibility $`\mid 0` at $`N = 0`).
+  {name}`Nat.card` of
+  {forward_lean (ns := Matrix)}`SpecialLinearGroup (Fin 2) ℤ ⧸ Subgroup.normalCore Δ` divides
+  {name}`Nat.card` of {forward_lean (ns := Matrix)}`SpecialLinearGroup (Fin 2) (ZMod N)`, via the
+  canonical surjective reduction {forward}`CongruenceSubgroup.slZModToQuotientNormalCore`
+  (finite-order divisibility for $`N \ne 0`, and trivial $`\mathbb{N}`-divisibility $`\mid 0` at
+  $`N = 0`).
 
 ## References
 
@@ -61,9 +64,9 @@ $`\Gamma_1(N) / \Gamma(N) \simeq_{*} \operatorname{Multiplicative}(\operatorname
 
 /-- The upper-right-entry homomorphism from $`\Gamma_1(N)` to
 $`\operatorname{Multiplicative}(\operatorname{ZMod}(N))` given by
-{lean}`fun γ : Gamma1 N ↦ Multiplicative.ofAdd (γ.val 0 1 : ZMod N)`. Since matrices in $`\Gamma_1(N)` are congruent to
-$`\begin{pmatrix} 1 & * \\ 0 & 1 \end{pmatrix}` modulo {lean}`N`, matrix multiplication adds their
-upper-right entries modulo {lean}`N`. -/
+{lean}`fun γ : Gamma1 N ↦ Multiplicative.ofAdd (γ.val 0 1 : ZMod N)`. Since matrices in
+$`\Gamma_1(N)` are congruent to $`\begin{pmatrix} 1 & * \\ 0 & 1 \end{pmatrix}` modulo {lean}`N`,
+matrix multiplication adds their upper-right entries modulo {lean}`N`. -/
 def gamma1UpperRightHom (N : ℕ) : Gamma1 N →* Multiplicative (ZMod N) where
   toFun g := Multiplicative.ofAdd (g.val 0 1 : ZMod N)
   map_one' := by simp

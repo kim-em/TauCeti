@@ -10,6 +10,9 @@ public import TauCeti.NumberTheory.NumberField.TotallyPositive
 import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The domain and action for Hilbert modular forms
@@ -21,19 +24,28 @@ complex structure.
 Over a number field the only matrices acting trivially are the scalars.
 
 The coordinate formulas and trivial-action criterion use Mathlib's
-`UpperHalfPlane.coe_smul_of_det_pos`, `UpperHalfPlane.im_smul_eq_div_normSq` and
-`UpperHalfPlane.forall_smul_eq_self_iff_mem_center`. Product holomorphy uses Mathlib's
-`UpperHalfPlane.mdifferentiable_smul` at each place. The kernel proof reflects centrality along a
-real embedding using Mathlib's `Subgroup.comap_center_le_center` and Tau Ceti's
-`Matrix.GeneralLinearGroup.map_injective`.
+{name}`UpperHalfPlane.coe_smul_of_det_pos`, {name}`UpperHalfPlane.im_smul_eq_div_normSq` and
+{name}`UpperHalfPlane.forall_smul_eq_self_iff_mem_center`. Product holomorphy uses Mathlib's
+{name}`UpperHalfPlane.mdifferentiable_smul` at each place. The kernel proof reflects centrality
+along a real embedding using Mathlib's {name}`Subgroup.comap_center_le_center` and Tau Ceti's
+{name}`Matrix.GeneralLinearGroup.map_injective`.
 
-The projections `entry` and `det₀` have formulas for the identity, products, inverses, and
-scalar matrices. The determinant is nonzero (`det₀_ne_zero`) and totally positive
-(`isTotallyPositive_det₀`). At each infinite place `InfinitePlace.det_toGLReal` computes the
-determinant of an invertible matrix, and `det_toGLReal` expresses the subgroup formula via `det₀`.
-The coordinate equation is `smul_apply`, the Möbius denominators at each place form a cocycle
-(`denom_toGLReal_mul`), holomorphy is `mdifferentiable_const_smul`,
-and `forall_smul_eq_self_iff` characterizes the kernel.
+The projections {forward (full := TauCeti.HilbertModularForm.entry)}`entry` and
+{forward (full := TauCeti.HilbertModularForm.det₀)}`det₀` have formulas for the identity, products,
+inverses, and scalar matrices. The determinant is nonzero
+({forward (full := TauCeti.HilbertModularForm.det₀_ne_zero)}`det₀_ne_zero`) and totally positive
+({forward (full := TauCeti.HilbertModularForm.isTotallyPositive_det₀)}`isTotallyPositive_det₀`). At
+each infinite place
+{forward (full := NumberField.InfinitePlace.det_toGLReal)}`InfinitePlace.det_toGLReal` computes the
+determinant of an invertible matrix, and
+{forward (full := TauCeti.HilbertModularForm.det_toGLReal)}`det_toGLReal` expresses the subgroup
+formula via {forward (full := TauCeti.HilbertModularForm.det₀)}`det₀`. The coordinate equation is
+{name}`smul_apply`, the Möbius denominators at each place form a cocycle
+({forward (full := TauCeti.HilbertModularForm.denom_toGLReal_mul)}`denom_toGLReal_mul`), holomorphy
+is
+{forward (full := TauCeti.HilbertModularForm.mdifferentiable_const_smul)}`mdifferentiable_const_smul`,
+and {forward (full := TauCeti.HilbertModularForm.forall_smul_eq_self_iff)}`forall_smul_eq_self_iff`
+characterizes the kernel.
 -/
 
 public section
@@ -57,7 +69,7 @@ noncomputable def gl2Pos (F : Type*) [Field F] : Subgroup (GL (Fin 2) F) :=
 theorem mem_gl2Pos {g : GL (Fin 2) F} : g ∈ gl2Pos F ↔ IsTotallyPositive (g.det : F) := by
   rw [gl2Pos, Subgroup.mem_comap, mem_totallyPositiveUnits]
 
-/-- The `(i, j)` entry of a matrix in the positive-determinant subgroup. -/
+/-- The $`(i, j)` entry of a matrix in the positive-determinant subgroup. -/
 def entry (g : gl2Pos F) (i j : Fin 2) : F := (g.val : Matrix (Fin 2) (Fin 2) F) i j
 
 /-- The entry projection is evaluation of the underlying matrix. -/
@@ -169,13 +181,13 @@ theorem _root_.NumberField.InfinitePlace.det_toGLReal (w : InfinitePlace F) (g :
     ((w.toGLReal g).det : ℝ) = w.realEmbedding (g.det : F) := by
   rw [GeneralLinearGroup.map_det, Units.coe_map, MonoidHom.coe_ofClass]
 
-/-- The real determinant of a matrix in the positive subgroup is the image of `det₀`. -/
+/-- The real determinant of a matrix in the positive subgroup is the image of {name}`det₀`. -/
 @[simp↓]
 theorem det_toGLReal (g : gl2Pos F) (w : InfinitePlace F) :
     ((w.toGLReal g.val).det : ℝ) = w.realEmbedding (det₀ g) := by
   rw [w.det_toGLReal, det₀_def]
 
-/-- At each place the real matrix of an element of `gl2Pos F` has positive determinant. -/
+/-- At each place the real matrix of an element of {lean}`gl2Pos F` has positive determinant. -/
 theorem det_toGLReal_pos (g : gl2Pos F) (w : InfinitePlace F) :
     0 < ((w.toGLReal g.val).det : ℝ) := by
   rw [det_toGLReal]

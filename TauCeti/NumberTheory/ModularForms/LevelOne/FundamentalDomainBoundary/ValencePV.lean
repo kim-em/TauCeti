@@ -22,11 +22,14 @@ import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Wind
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.NonCorner.Vertical
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.Rho.Value
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.Rho.AddOne.Value
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary principal value of a level-one logarithmic derivative
 
-`intervalIntegral_excised_logDeriv_fdBoundary` assembles the boundary integral at a **fixed**
+`intervalIntegral_excised_logDeriv_fdBoundary` assembles the boundary integral at a *fixed*
 `ε`, as `2πi·ord_∞ − (k/2)·∫₁³ (excised logDeriv γ)`. Two further facts turn that into a
 principal value:
 
@@ -35,7 +38,7 @@ principal value:
 * the arc term converges, to `(π/3)·I` (`ArcExcisionMeasure`).
 
 So the excised integrals converge, and the limit is `2πi·ord_∞ − k·(π/6)·I` — the same constant
-the *unexcised* assembly produces, as it must be, since the excision only buys tolerance of zeros
+the _unexcised_ assembly produces, as it must be, since the excision only buys tolerance of zeros
 on the contour.
 
 ## Main results
@@ -56,13 +59,13 @@ on the contour.
   `Σ_q ord_q + ord_∞ = k/12` when every divisor point — zero or pole — lies in the strict
   interior of the truncated fundamental domain.
 * `TauCeti.ModularForm.sum_orderOfVanishingAt_add_elliptic_add_qExpansionOrderAtCusp_eq`: the
-  valence formula `Σ_int ord_q + Σ_leftVert ord_q + Σ_{leftArc∖ρ} ord_q + ½·ord_i + ⅓·ord_ρ +
-  ord_∞ = k/12` for a nonzero level-one form and a divisor set that is complete for the
-  closed fundamental domain and confined to it: every point of `𝒟` of nonzero order lies in
-  `S` (`hcomp`), and every point of `S` of nonzero order lies in `𝒟` (`hSfd`). The divisor
-  may meet the corners, the vertical edges and the unit arc — each boundary pair enters by
-  its left representative — and the truncation height and every analytic input are chosen
-  internally.
+  valence formula
+  `Σ_int ord_q + Σ_leftVert ord_q + Σ_{leftArc∖ρ} ord_q + ½·ord_i + ⅓·ord_ρ + ord_∞ = k/12` for a
+  nonzero level-one form and a divisor set that is complete for the closed fundamental domain and
+  confined to it: every point of `𝒟` of nonzero order lies in `S` (`hcomp`), and every point of `S`
+  of nonzero order lies in `𝒟` (`hSfd`). The divisor may meet the corners, the vertical edges and
+  the unit arc — each boundary pair enters by its left representative — and the truncation height
+  and every analytic input are chosen internally.
 * `finsum_orderOfVanishingOnOrbit_mem_image_add_elliptic_add_qExpansionOrderAtCusp_eq`
   (in `TauCeti.ModularForm`):
   the same identity with the interior sum reindexed over the orbits its points represent. ⚠ That
@@ -78,7 +81,7 @@ on the contour.
   and the internal-height threshold assembly follows `valence_formula_general_S_FM` in
   `ForMathlib/ValenceFormula.lean`, all ported onto the current Mathlib pin. The
   two-excision-set formulation and the route through `HasCauchyPV.unique` are Tau Ceti's.
-* J.-P. Serre, *A Course in Arithmetic*, VII §3 Theorem 3 — the classical statement and
+* J.-P. Serre, _A Course in Arithmetic_, VII §3 Theorem 3 — the classical statement and
   contour argument this file formalizes.
 -/
 
@@ -94,8 +97,8 @@ namespace ModularForm
 
 variable {F : Type*} [FunLike F ℍ ℂ] {Γ : Subgroup SL(2, ℤ)} {k : ℤ}
 
-/-- Each excision centre sits strictly below the ceiling, so once `ε` is small enough every
-centre's `ε`-neighbourhood does too. -/
+/-- Each excision centre sits strictly below the ceiling, so once $`\varepsilon` is small enough
+every centre's $`\varepsilon`-neighbourhood does too. -/
 private theorem eventually_forall_im_add_lt {H : ℝ} {S : Finset ℂ} (hHgt : ∀ s ∈ S, s.im < H) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ s ∈ S, s.im + ε < H := by
   refine (Filter.eventually_all_finset S).2 fun s hs => ?_
@@ -117,8 +120,8 @@ private lemma intervalIntegrable_excised_of_subset {g : ℂ → ℂ} {H ε : ℝ
   exact intervalIntegrable_excised_deriv_smul_logDeriv_comp_ofComplex_fdBoundary hε hsub
     fun t ht => hoffγ t (hsub ht)
 
-/-- Off the `ε`-excision the contour point avoids the excision set itself, so the along-contour
-analyticity and non-vanishing hypothesis applies to it. -/
+/-- Off the {lean}`ε`-excision the contour point avoids the excision set itself, so the
+along-contour analyticity and non-vanishing hypothesis applies to it. -/
 private theorem analyticAt_and_ne_zero_of_not_excised {g : ℂ → ℂ} {H : ℝ} {Sx : Finset ℂ}
     (hoffγ : ∀ t ∈ Icc (0 : ℝ) 5, fdBoundary H t ∉ Sx →
       AnalyticAt ℂ g (fdBoundary H t) ∧ g (fdBoundary H t) ≠ 0)
@@ -128,9 +131,10 @@ private theorem analyticAt_and_ne_zero_of_not_excised {g : ℂ → ℂ} {H : ℝ
   refine hoffγ t ht fun hs => hex ?_
   exact ⟨_, hs, by rw [sub_self, norm_zero]; exact hε⟩
 
-/-- The boundary principal value from an eventual fixed-`ε` identity: once each small-`ε`
-excised boundary integral is `c` minus `w/2` times the excised arc integral, the arc limit
-`(π/3)·I` makes the boundary principal value `c − w·(π/6)·I`, whatever the excision set. -/
+/-- The boundary principal value from an eventual fixed-$`\varepsilon` identity: once each
+small-$`\varepsilon` excised boundary integral is {lean}`c` minus $`w/2` times the excised arc
+integral, the arc limit $`(\pi/3)\cdot I` makes the boundary principal value
+$`c - w\cdot(\pi/6)\cdot I`, whatever the excision set. -/
 private theorem hasCauchyPVWith_fdBoundary_logDeriv_of_eventually_eq {g : ℂ → ℂ} {H : ℝ}
     {Sx : Finset ℂ} {c w : ℂ}
     (hoffγ : ∀ t ∈ Icc (0 : ℝ) 5, fdBoundary H t ∉ Sx →
@@ -154,9 +158,10 @@ private theorem hasCauchyPVWith_fdBoundary_logDeriv_of_eventually_eq {g : ℂ �
     exact hval ▸ (tendsto_const_nhds.sub
       ((tendsto_intervalIntegral_excised_logDeriv_fdBoundary_arc H Sx).const_mul _))
 
-/-- The fixed-`ε` assembly, packaged as an eventual identity: for all small `ε` the excised
-boundary integral is `2πi·ord_∞` minus `(k/2)` times the excised arc integral. The two
-`ε`-dependent side conditions of the assembly are supplied here from their `ε`-free sources. -/
+/-- The fixed-$`\varepsilon` assembly, packaged as an eventual identity: for all small
+$`\varepsilon` the excised boundary integral is $`2\pi i \cdot \operatorname{ord}_\infty` minus
+$`(k/2)` times the excised arc integral. The two $`\varepsilon`-dependent side conditions of the
+assembly are supplied here from their $`\varepsilon`-free sources. -/
 private theorem eventually_intervalIntegral_excised_eq [SlashInvariantFormClass F Γ k] (f : F)
     (hS : ModularGroup.S ∈ Γ) {H : ℝ} {S : Finset ℂ}
     (hnorm : ∀ s ∈ S, ‖s‖ = 1) (hinv : ∀ s ∈ S, -1 / s ∈ S) (hHgt : ∀ s ∈ S, s.im < H)
@@ -185,15 +190,17 @@ private theorem eventually_intervalIntegral_excised_eq [SlashInvariantFormClass 
       (intervalIntegrable_excised_of_subset hε (by norm_num) (by norm_num) (by norm_num) hoffγ)
       (intervalIntegrable_excised_of_subset hε (by norm_num) (by norm_num) le_rfl hoffγ)
 
-/-- **The boundary principal value of a level-one logarithmic derivative.** The excised integrals
-converge as `ε → 0⁺`, to `2πi·ord_∞ − k·(π/6)·I`.
+/-- *The boundary principal value of a level-one logarithmic derivative.* The excised integrals
+converge as $`\varepsilon \to 0^+`, to
+$`2\pi i \cdot \operatorname{ord}_\infty - k \cdot (\pi/6) \cdot I`.
 
-The hypotheses are those of the fixed-`ε` assembly, with the two `ε`-dependent ones replaced by
-their `ε`-free sources: `hHgt` (each excision centre sits below the ceiling) gives `hlt` once `ε`
-is small, and `hoffγ` — analytic and nonvanishing off the centres **at the contour points** —
-gives the differentiability and nonvanishing side conditions at every `ε`, as well as the
-integrability. Stating it along the contour rather than on an open set is what keeps this
-excision set independent of the argument principle's divisor set. -/
+The hypotheses are those of the fixed-$`\varepsilon` assembly, with the two $`\varepsilon`-dependent
+ones replaced by their $`\varepsilon`-free sources: {lean}`hHgt` (each excision centre sits below
+the ceiling) gives the ceiling side condition once $`\varepsilon` is small, and {lean}`hoffγ` —
+analytic and nonvanishing off the centres *at the contour points* — gives the differentiability and
+nonvanishing side conditions at every $`\varepsilon`, as well as the integrability. Stating it along
+the contour rather than on an open set is what keeps this excision set independent of the argument
+principle's divisor set. -/
 theorem hasCauchyPVWith_fdBoundary_logDeriv_comp_ofComplex [SlashInvariantFormClass F Γ k] (f : F)
     (hS : ModularGroup.S ∈ Γ) {H : ℝ} {S : Finset ℂ}
     (hnorm : ∀ s ∈ S, ‖s‖ = 1) (hinv : ∀ s ∈ S, -1 / s ∈ S) (hHgt : ∀ s ∈ S, s.im < H)
@@ -210,10 +217,11 @@ theorem hasCauchyPVWith_fdBoundary_logDeriv_comp_ofComplex [SlashInvariantFormCl
   hasCauchyPVWith_fdBoundary_logDeriv_of_eventually_eq hoffγ
     (eventually_intervalIntegral_excised_eq f hS hnorm hinv hHgt hper hoffγ hga hgz)
 
-/-- The union-excised assembly, packaged as an eventual identity: for all small `ε` the
-`arcSingularSet S ∪ verticalSingularSet S`-excised boundary integral is `2πi·ord_∞` minus
-`(k/2)` times the excised arc integral. Beyond the ceiling clearance the smallness of `ε` is
-what puts it under the arc/vertical separation, so the union assembly's `hfar` holds. -/
+/-- The union-excised assembly, packaged as an eventual identity: for all small $`\varepsilon` the
+{lean}`arcSingularSet S ∪ verticalSingularSet S`-excised boundary integral is
+$`2\pi i \cdot \operatorname{ord}_\infty` minus $`(k/2)` times the excised arc integral. Beyond the
+ceiling clearance the smallness of $`\varepsilon` is what puts it under the arc/vertical separation,
+so the union assembly's separation side condition holds. -/
 private theorem eventually_intervalIntegral_union_excised_eq [SlashInvariantFormClass F Γ k]
     (f : F) (hS : ModularGroup.S ∈ Γ) {H : ℝ} {S : Finset ℍ} (hH : 1 < H)
     (hHgt : ∀ p ∈ S, (p : ℂ).im < H) (hper : Periodic (⇑f ∘ ofComplex) 1)
@@ -248,12 +256,13 @@ private theorem eventually_intervalIntegral_union_excised_eq [SlashInvariantForm
       (intervalIntegrable_excised_of_subset hε (by norm_num) (by norm_num) (by norm_num) hoffγ)
       (intervalIntegrable_excised_of_subset hε (by norm_num) (by norm_num) le_rfl hoffγ)
 
-/-- **The boundary principal value against the union excision set.** The excised integrals
-for `arcSingularSet S ∪ verticalSingularSet S` converge as `ε → 0⁺`, to the same constant
-`2πi·ord_∞ − k·(π/6)·I` as the unit-norm assembly: the union shape buys tolerance of contour
-zeros on the vertical edges as well as on the arc, which is exactly what a divisor set
-complete for the closed fundamental domain can force. Compare
-`hasCauchyPVWith_fdBoundary_logDeriv_comp_ofComplex`, the unit-norm inversion-closed shape. -/
+/-- *The boundary principal value against the union excision set.* The excised integrals for
+{lean}`arcSingularSet S ∪ verticalSingularSet S` converge as $`\varepsilon \to 0^+`, to the same
+constant $`2\pi i \cdot \operatorname{ord}_\infty - k \cdot (\pi/6) \cdot I` as the unit-norm
+assembly: the union shape buys tolerance of contour zeros on the vertical edges as well as on the
+arc, which is exactly what a divisor set complete for the closed fundamental domain can force.
+Compare {name}`hasCauchyPVWith_fdBoundary_logDeriv_comp_ofComplex`, the unit-norm inversion-closed
+shape. -/
 theorem hasCauchyPVWith_fdBoundary_logDeriv_arcSingularSet_union_verticalSingularSet
     [SlashInvariantFormClass F Γ k] (f : F) (hS : ModularGroup.S ∈ Γ) {H : ℝ} {S : Finset ℍ}
     (hH : 1 < H) (hHgt : ∀ p ∈ S, (p : ℂ).im < H) (hper : Periodic (⇑f ∘ ofComplex) 1)
@@ -271,24 +280,24 @@ theorem hasCauchyPVWith_fdBoundary_logDeriv_arcSingularSet_union_verticalSingula
   hasCauchyPVWith_fdBoundary_logDeriv_of_eventually_eq hoffγ
     (eventually_intervalIntegral_union_excised_eq f hS hH hHgt hper hoffγ hga hgz)
 
-/-- **The weighted order sum equals the cusp order minus the weight term.** Both sides are the
-same Cauchy principal value along the boundary contour: `hasCauchyPV_fdBoundary_logDeriv`
-evaluates it by the argument principle, as `2πi` times the winding-weighted sum of orders over
-the **divisor** set `T` — orders, not zero-counts: a point of `T` where the form has a pole
-contributes negatively, while `hpv` evaluates it by an excised assembly, excising some
-**boundary** set. Principal values are unique even across different excision sets, so the two
-agree.
+/-- *The weighted order sum equals the cusp order minus the weight term.* Both sides are the same
+Cauchy principal value along the boundary contour: {name}`hasCauchyPV_fdBoundary_logDeriv` evaluates
+it by the argument principle, as $`2\pi i` times the winding-weighted sum of orders over the
+*divisor* set {lean}`T` — orders, not zero-counts: a point of {lean}`T` where the form has a pole
+contributes negatively, while {lean}`hpv` evaluates it by an excised assembly, excising some
+*boundary* set. Principal values are unique even across different excision sets, so the two agree.
 
-Keeping the excision set and `T` separate is what makes the statement useful: the assemblies
+Keeping the excision set and {lean}`T` separate is what makes the statement useful: the assemblies
 constrain their excision sets — to the unit circle
-(`hasCauchyPVWith_fdBoundary_logDeriv_comp_ofComplex`) or to the two singular families
-(`hasCauchyPVWith_fdBoundary_logDeriv_arcSingularSet_union_verticalSingularSet`) — whereas the
+({name}`hasCauchyPVWith_fdBoundary_logDeriv_comp_ofComplex`) or to the two singular families
+({name}`hasCauchyPVWith_fdBoundary_logDeriv_arcSingularSet_union_verticalSingularSet`) — whereas the
 divisor set is unrestricted, so zeros in the interior are allowed.
 
-This is the analytic identity the valence formula rests on: dividing by `2πi` and reading off the
-corner winding numbers — which are **negative**, the contour running clockwise: `-(1/2)` at `i`
-and `-(1/6)` at each `ρ`-corner, against `-1` at an interior point — turns it into
-`ord_∞ + ½·ord_i + ⅓·ord_ρ + Σ ord_q = k/12`. -/
+This is the analytic identity the valence formula rests on: dividing by $`2\pi i` and reading off
+the corner winding numbers — which are *negative*, the contour running clockwise: $`-(1/2)` at $`i`
+and $`-(1/6)` at each {name}`ρ`-corner, against $`-1` at an interior point — turns it into
+$`\operatorname{ord}_\infty + \tfrac12 \cdot \operatorname{ord}_i + \tfrac13 \cdot \operatorname{ord}_\rho + \sum \operatorname{ord}_q = k/12`.
+-/
 theorem two_pi_I_mul_sum_windingNumber_mul_order_eq (g : ℍ → ℂ) {H : ℝ} {Sx T : Finset ℂ}
     {U : Set ℂ} {ord : ℂ → ℤ} (hH : 1 ≤ H)
     (hpv : Contour.HasCauchyPVWith (fdBoundary H) 0 5 (logDeriv (g ∘ ofComplex)) Sx
@@ -306,15 +315,15 @@ theorem two_pi_I_mul_sum_windingNumber_mul_order_eq (g : ℍ → ℂ) {H : ℝ} 
         (k : ℂ) * ((Real.pi / 6 : ℝ) * Complex.I) :=
   (hasCauchyPV_fdBoundary_logDeriv hH hU hUdom hoff hmero hord hbase).unique hpv.hasCauchyPV
 
-/-- **The weighted order sum in terms of `orderOfVanishingAt`.** With the divisor points in the
-upper half plane, the abstract order function of `two_pi_I_mul_sum_windingNumber_mul_order_eq` is
-the modular-forms order at each of them.
+/-- *The weighted order sum in terms of {name}`orderOfVanishingAt`.* With the divisor points in the
+upper half plane, the abstract order function of {name}`two_pi_I_mul_sum_windingNumber_mul_order_eq`
+is the modular-forms order at each of them.
 
-`orderOfVanishingAt` is by definition the meromorphic order of `f ∘ ofComplex`
-(`orderOfVanishingAt_def`), so the abstract hypothesis asks only that those orders be finite —
-which `hoff` and the finiteness of `T` already force, so no separate hypothesis is needed. The
-sum runs over `T.attach` because the order is taken at each divisor point *as a point of `ℍ`*,
-which needs its membership proof. -/
+{name}`orderOfVanishingAt` is by definition the meromorphic order of {forward_lean}`f ∘ ofComplex`
+({name}`orderOfVanishingAt_def`), so the abstract hypothesis asks only that those orders be finite —
+which {lean}`hoff` and the finiteness of {lean}`T` already force, so no separate hypothesis is
+needed. The sum runs over {lean}`T.attach` because the order is taken at each divisor point _as a
+point of $`\mathbb{H}`_, which needs its membership proof. -/
 private theorem two_pi_I_mul_sum_windingNumber_mul_orderOfVanishingAt_eq (g : ℍ → ℂ) {H : ℝ}
     {Sx T : Finset ℂ} {U : Set ℂ} (hH : 1 ≤ H)
     (hpv : Contour.HasCauchyPVWith (fdBoundary H) 0 5 (logDeriv (g ∘ ofComplex)) Sx
@@ -347,12 +356,12 @@ private theorem two_pi_I_mul_sum_windingNumber_mul_orderOfVanishingAt_eq (g : �
           T.eventually_cofinite_notMem.filter_mono (nhdsNE_le_cofinite s)] with z hzU hzT
         exact (hoff z hzU hzT).2))).symm) hbase
 
-/-- **The valence identity, divided through.** Cancelling the common factor `2πi` puts the
+/-- *The valence identity, divided through.* Cancelling the common factor $`2\pi i` puts the
 identity in the shape the valence formula is usually written in: the winding-weighted sum of
-orders inside the contour equals the cusp order minus `k/12`. The orders are meromorphic orders,
+orders inside the contour equals the cusp order minus $`k/12`. The orders are meromorphic orders,
 so a pole contributes negatively.
 
-The weight term matches because `k·(π/6)·I = 2πi·(k/12)`. -/
+The weight term matches because $`k \cdot (\pi/6) \cdot I = 2\pi i \cdot (k/12)`. -/
 theorem sum_windingNumber_mul_orderOfVanishingAt_eq (g : ℍ → ℂ) {H : ℝ} {Sx T : Finset ℂ}
     {U : Set ℂ} (hH : 1 ≤ H)
     (hpv : Contour.HasCauchyPVWith (fdBoundary H) 0 5 (logDeriv (g ∘ ofComplex)) Sx
@@ -372,17 +381,17 @@ theorem sum_windingNumber_mul_orderOfVanishingAt_eq (g : ℍ → ℂ) {H : ℝ} 
   push_cast
   ring
 
-/-- **The valence formula for a divisor supported in the strict interior.** When every divisor
-point — pole as well as zero — lies in the strict interior of the truncated fundamental domain,
-each winding number is `-1` (`windingNumber_fdBoundary_eq_neg_one_of_interior`), so the weighted
-count collapses to the plain sum of orders and the identity reads
+/-- *The valence formula for a divisor supported in the strict interior.* When every divisor point —
+pole as well as zero — lies in the strict interior of the truncated fundamental domain, each winding
+number is $`-1` ({name}`windingNumber_fdBoundary_eq_neg_one_of_interior`), so the weighted count
+collapses to the plain sum of orders and the identity reads
 
-`Σ_q ord_q + ord_∞ = k/12`.
+$`\Sigma_q \operatorname{ord}_q + \operatorname{ord}_{\infty} = k/12`.
 
-The hypothesis is stronger than merely having no *elliptic* zeros: `hin` excludes every boundary
-divisor point, elliptic or not, and poles along with zeros. The general case allows divisor
-points on the boundary, and picks up the `½` and `⅓` terms from the corner winding numbers at
-`i` and `ρ`. -/
+The hypothesis is stronger than merely having no _elliptic_ zeros: {lean}`hin` excludes every
+boundary divisor point, elliptic or not, and poles along with zeros. The general case allows divisor
+points on the boundary, and picks up the $`\tfrac12` and $`\tfrac13` terms from the corner winding
+numbers at $`i` and {name}`ρ`. -/
 theorem sum_orderOfVanishingAt_add_qExpansionOrderAtCusp_eq [SlashInvariantFormClass F Γ k]
     (f : F) (hS : ModularGroup.S ∈ Γ) {H : ℝ} {S T : Finset ℂ} {U : Set ℂ} (hH : 1 < H)
     (hnorm : ∀ s ∈ S, ‖s‖ = 1) (hinv : ∀ s ∈ S, -1 / s ∈ S)
@@ -426,9 +435,9 @@ theorem sum_orderOfVanishingAt_add_qExpansionOrderAtCusp_eq [SlashInvariantFormC
   linear_combination -this
 
 
-/-- A weighted divisor sum over `X.attach` as a plain sum over `X`. Each term of the attached
-sum carries its own membership proof; `ofComplex` is the total map that replaces it, and it
-agrees with the attached point because `X` lies in the upper half plane. -/
+/-- A weighted divisor sum over {lean}`X.attach` as a plain sum over {lean}`X`. Each term of the
+attached sum carries its own membership proof; {name}`ofComplex` is the total map that replaces it,
+and it agrees with the attached point because {lean}`X` lies in the upper half plane. -/
 private lemma sum_attach_mul_orderOfVanishingAt {f : ℍ → ℂ} {X : Finset ℂ}
     (hX : ∀ z ∈ X, 0 < z.im) (c : ℂ → ℂ) :
     ∑ z ∈ X.attach, c (z : ℂ) * ((orderOfVanishingAt f ⟨(z : ℂ), hX _ z.property⟩ : ℤ) : ℂ) =
@@ -437,7 +446,7 @@ private lemma sum_attach_mul_orderOfVanishingAt {f : ℍ → ℂ} {X : Finset �
   exact Finset.sum_congr rfl fun z _ => by rw [ofComplex_apply_of_im_pos (hX _ z.property)]
 
 
-/-- A corner the divisor set misses has order `0`: the corners lie in the closed fundamental
+/-- A corner the divisor set misses has order $`0`: the corners lie in the closed fundamental
 domain, so a nonzero order would put them into any complete set. -/
 private lemma orderOfVanishingAt_corner_eq_zero {f : ℍ → ℂ} {S : Finset ℍ}
     (hcomp : ∀ p, p ∈ 𝒟 → orderOfVanishingAt f p ≠ 0 → p ∈ S) {c : ℍ}
@@ -449,8 +458,9 @@ private lemma orderOfVanishingAt_corner_eq_zero {f : ℍ → ℂ} {S : Finset �
   exacts [ModularGroup.I_mem_fd, ModularGroup.ρ_mem_fd,
     ModularGroup.vadd_mem_fd_of_re_eq ModularGroup.ρ_mem_fd (by norm_num)]
 
-/-- The `ℂ`-corner classification transfers along the coercion: a point of `ℍ` lands on
-`{i, ρ, ρ + 1}` in `ℂ` exactly when it is one of the three corner points of `ℍ`. -/
+/-- The $`\mathbb{C}`-corner classification transfers along the coercion: a point of $`\mathbb{H}`
+lands on $`\{i, \rho, \rho + 1\}` in $`\mathbb{C}` exactly when it is one of the three corner points
+of $`\mathbb{H}`. -/
 private lemma coe_mem_corner_iff {p : ℍ} :
     (p : ℂ) ∈ ({Complex.I, (ρ : ℂ), (ρ : ℂ) + 1} : Finset ℂ) ↔
       p = UpperHalfPlane.I ∨ p = ρ ∨ p = (1 : ℝ) +ᵥ ρ := by
@@ -465,9 +475,10 @@ private lemma coe_mem_corner_iff {p : ℍ} :
     · exact Or.inr (Or.inl rfl)
     · exact Or.inr (Or.inr coe_vadd_one_ρ)
 
-/-- The corner contribution to the winding-weighted divisor sum: `-(1/2)·ord_i - ⅓·ord_ρ`.
-The two `ρ`-corners weigh `-(1/6)` each and carry the same order by periodicity; a corner the
-set misses carries order `0` by completeness. -/
+/-- The corner contribution to the winding-weighted divisor sum:
+$`-(1/2) \cdot \operatorname{ord}_i - \tfrac13 \cdot \operatorname{ord}_\rho`. The two
+{name}`ρ`-corners weigh $`-(1/6)` each and carry the same order by periodicity; a corner the set
+misses carries order $`0` by completeness. -/
 private lemma sum_filter_corner_windingNumber_mul_order {f : ℍ → ℂ} {H : ℝ} {S : Finset ℍ}
     (hH : 1 < H) (hper : Periodic (f ∘ ofComplex) 1)
     (hcomp : ∀ p, p ∈ 𝒟 → orderOfVanishingAt f p ≠ 0 → p ∈ S) :
@@ -507,9 +518,9 @@ private lemma sum_filter_corner_windingNumber_mul_order {f : ℍ → ℂ} {H : �
     windingNumber_fdBoundary_rho hρH, windingNumber_fdBoundary_rho_add_one hρH, hordρ₁]
   ring
 
-/-- **The non-corner boundary weight.** A point of the closed fundamental domain that is
+/-- *The non-corner boundary weight.* A point of the closed fundamental domain that is
 neither a corner nor strictly interior lies on a vertical edge or on the open arc, where the
-boundary contour winds `-1/2`. -/
+boundary contour winds $`-1/2`. -/
 private lemma windingNumber_coe_eq_neg_half {H : ℝ} {p : ℍ} (hH : 1 < H) (hp : p ∈ 𝒟)
     (hc : (p : ℂ) ∉ ({Complex.I, (ρ : ℂ), (ρ : ℂ) + 1} : Finset ℂ))
     (hint : ¬(1 < ‖(p : ℂ)‖ ∧ |(p : ℂ).re| < 1 / 2)) (him : (p : ℂ).im < H) :
@@ -566,8 +577,8 @@ private lemma notMem_corner_of_interior {p : ℍ}
   rw [h1] at hp
   exact lt_irrefl 1 hp.1
 
-/-- The pointwise winding weight off the corners: `-1` in the interior, `-1/2` on the
-boundary, packaged as the `if` the sum below splits along. -/
+/-- The pointwise winding weight off the corners: $`-1` in the interior, $`-1/2` on the
+boundary, packaged as the {tactic}`if` the sum below splits along. -/
 private lemma windingNumber_mul_order_ite {f : ℍ → ℂ} {H : ℝ} {S : Finset ℍ} (hH : 1 < H)
     (hSfd : ∀ p ∈ S, orderOfVanishingAt f p ≠ 0 → p ∈ 𝒟)
     (hHgt : ∀ p ∈ S, (p : ℂ).im < H) :
@@ -598,10 +609,10 @@ private lemma filter_filter_interior_eq {f : ℍ → ℂ} {S : Finset ℍ} :
   exact ⟨fun h => ⟨h.1, h.2.1, h.2.2.2⟩,
     fun h => ⟨h.1, h.2.1, notMem_corner_of_interior h.2.2, h.2.2⟩⟩
 
-/-- **The winding-weighted divisor sum over a complete set, evaluated.** The corners weigh
-`-(1/2)` at `i` and `-(1/6)` at each `ρ`-corner (merging into `-⅓` at `ρ` by periodicity),
-interior points weigh `-1`, and the non-elliptic boundary points weigh `-1/2` and pair into
-left representatives, each pair contributing one full-weight representative. -/
+/-- *The winding-weighted divisor sum over a complete set, evaluated.* The corners weigh $`-(1/2)`
+at $`i` and $`-(1/6)` at each {name}`ρ`-corner (merging into $`-\tfrac13` at {name}`ρ` by
+periodicity), interior points weigh $`-1`, and the non-elliptic boundary points weigh $`-1/2` and
+pair into left representatives, each pair contributing one full-weight representative. -/
 private lemma sum_windingNumber_mul_orderOfVanishingAt_coe_eq [SlashInvariantFormClass F Γ k]
     (f : F) (hSmem : ModularGroup.S ∈ Γ) {H : ℝ} {S : Finset ℍ} (hH : 1 < H)
     (hper : Periodic (⇑f ∘ ofComplex) 1)
@@ -637,9 +648,9 @@ private lemma sum_windingNumber_mul_orderOfVanishingAt_coe_eq [SlashInvariantFor
 
 
 /-- Along the contour, off the union of the two singular sets, a nonzero level-one form is
-analytic and nonvanishing: analyticity is holomorphy transported through `ofComplex`, and a
+analytic and nonvanishing: analyticity is holomorphy transported through {name}`ofComplex`, and a
 vanishing contour point would be captured into the union by
-`fdBoundary_mem_arcSingularSet_union_verticalSingularSet_of_comp_eq_zero`. -/
+{name}`fdBoundary_mem_arcSingularSet_union_verticalSingularSet_of_comp_eq_zero`. -/
 private lemma analyticAt_comp_ofComplex_and_ne_zero_of_notMem [ModularFormClass F 𝒮ℒ k] {f : F}
     (hf : (⇑f : ℍ → ℂ) ≠ 0) {H : ℝ} {S : Finset ℍ} (hH : 1 ≤ H)
     (hcomp : ∀ p, p ∈ 𝒟 → orderOfVanishingAt ⇑f p ≠ 0 → p ∈ S)
@@ -663,7 +674,7 @@ private lemma im_pos_of_mem_image {S : Finset ℍ} :
   rintro z ⟨p, -, rfl⟩
   exact p.coe_im_pos
 
-/-- The basepoint of the contour sits at height `H`, above every point of a height-bounded
+/-- The basepoint of the contour sits at height {lean}`H`, above every point of a height-bounded
 divisor set. -/
 private lemma fdBoundary_zero_notMem_image {H : ℝ} {S : Finset ℍ}
     (hHgt : ∀ p ∈ S, (p : ℂ).im < H) :
@@ -675,9 +686,9 @@ private lemma fdBoundary_zero_notMem_image {H : ℝ} {S : Finset ℍ}
   exact absurd him (ne_of_lt (hHgt p hp))
 
 /-- Off a set capturing the confined zeros, the transported form is analytic and nonzero:
-analyticity is holomorphy transported through `ofComplex`, and a zero of `g ∘ ofComplex`
-inside `U` must already lie in the truncated fundamental domain, where completeness of `T`
-puts it in `T`. -/
+analyticity is holomorphy transported through {name}`ofComplex`, and a zero of {lean}`g ∘ ofComplex`
+inside {lean}`U` must already lie in the truncated fundamental domain, where completeness of
+{lean}`T` puts it in {lean}`T`. -/
 private lemma analyticAt_comp_ofComplex_and_ne_zero_of_notMem_of_zeros_confined {g : ℍ → ℂ}
     (hg : MDiff g) {U : Set ℂ} {T : Finset ℂ} {H : ℝ}
     (hUsub : U ⊆ {z : ℂ | 0 < z.im})
@@ -693,8 +704,9 @@ private lemma analyticAt_comp_ofComplex_and_ne_zero_of_notMem_of_zeros_confined 
   exact hT z hz.1 hz.2
 
 
-/-- A zero of `g ∘ ofComplex` in the truncated fundamental domain lies in the image of any finset
-`S` capturing the divisor of the nonzero holomorphic function `g` on `𝒟`. -/
+/-- A zero of {lean}`g ∘ ofComplex` in the truncated fundamental domain lies in the image of any
+finset {lean}`S` capturing the divisor of the nonzero holomorphic function {lean}`g` on
+$`\mathcal{D}`. -/
 private lemma mem_image_of_comp_ofComplex_eq_zero {g : ℍ → ℂ} (hg : MDiff g) (hg0 : g ≠ 0)
     {H : ℝ} {S : Finset ℍ}
     (hcomp : ∀ p, p ∈ 𝒟 → orderOfVanishingAt g p ≠ 0 → p ∈ S) :
@@ -704,37 +716,40 @@ private lemma mem_image_of_comp_ofComplex_eq_zero {g : ℍ → ℂ} (hg : MDiff 
   exact Finset.mem_image_of_mem _ (hcomp q hq.1 (orderOfVanishingAt_ne_zero_of_eq_zero
     hg hg0 (by simpa [Function.comp_apply, ofComplex_apply] using h0)))
 
-/-- **The valence formula, with the elliptic points.** The divisor set `S` is now a finite set
-of upper half-plane points, *complete* for the closed fundamental domain: every point of `𝒟`
-of nonzero order belongs to it. Nothing confines the divisor to the interior — it may meet the
-corners, the vertical edges and the unit arc, because the excised assembly tolerates contour
-zeros anywhere the completeness hypothesis can force them.
+/-- *The valence formula, with the elliptic points.* The divisor set {lean}`S` is now a finite set
+of upper half-plane points, _complete_ for the closed fundamental domain: every point of
+$`\mathcal{D}` of nonzero order belongs to it. Nothing confines the divisor to the interior — it may
+meet the corners, the vertical edges and the unit arc, because the excised assembly tolerates
+contour zeros anywhere the completeness hypothesis can force them.
 
-The count splits by winding weight. The corners weigh `-(1/2)` at `i` and `-(1/6)` at each
-`ρ`-corner, and periodicity merges the two `⅙`s; interior points weigh `-1`; every other
-boundary point weighs `-1/2` and pairs with its partner under `z ↦ z + 1` (verticals) or
-`z ↦ -1/z` (arc), so each pair enters as one full-weight *left* representative:
+The count splits by winding weight. The corners weigh $`-(1/2)` at $`i` and $`-(1/6)` at each
+{name}`ρ`-corner, and periodicity merges the two $`\tfrac16`s; interior points weigh $`-1`; every
+other boundary point weighs $`-1/2` and pairs with its partner under $`z \mapsto z + 1` (verticals)
+or $`z \mapsto -1/z` (arc), so each pair enters as one full-weight _left_ representative:
 
-`Σ_int ord_q + Σ_leftVert ord_q + Σ_{leftArc∖ρ} ord_q + ½·ord_i + ⅓·ord_ρ + ord_∞ = k/12`.
+$`\sum_{\mathrm{int}} \operatorname{ord}_q + \sum_{\mathrm{leftVert}} \operatorname{ord}_q + \sum_{\mathrm{leftArc} \setminus \rho} \operatorname{ord}_q + \tfrac12 \cdot \operatorname{ord}_i + \tfrac13 \cdot \operatorname{ord}_\rho + \operatorname{ord}_\infty = k/12`.
 
-The statement shape follows `valence_formula_textbook_unconditional_FM` in
-`ValenceFormulaBridged.lean` of AINTLIB (github.com/CBirkbeck/AINTLIB, revision
-2baa76f742bdb4fb8ee323fabba41203bd390e08), with the filter vocabulary of `BoundaryPairing`.
+The statement shape follows AINTLIB's unconditional textbook valence formula in
+[ValenceFormulaBridged.lean][ValenceFormulaBridged] of AINTLIB (github.com/CBirkbeck/AINTLIB,
+revision 2baa76f742bdb4fb8ee323fabba41203bd390e08), with the filter vocabulary of
+{module}`TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.BoundaryPairing`.
 
-Only the cusp-function non-vanishing `hgz` remains an analytic hypothesis — it holds only
-above a height threshold, so this fixed-`H` statement cannot construct it. The zero-confining
+Only the cusp-function non-vanishing {lean}`hgz` remains an analytic hypothesis — it holds only
+above a height threshold, so this fixed-{lean}`H` statement cannot construct it. The zero-confining
 neighbourhood and the cusp-function analyticity are built internally
-(`UpperHalfPlane.exists_isOpen_zeros_inter` with
-`analyticAt_comp_ofComplex_and_ne_zero_of_notMem_of_zeros_confined`, and
-`analyticAt_cuspFunction_of_mem_closedBall`) — the confinement's capture hypothesis is handed
-to it by completeness over the closed domain (`hcomp`), with `hSfd` confining `S` back into
-`𝒟` — while the
-along-contour non-vanishing that the excised assembly needs is *derived*: a contour zero is a
-nonzero-order point of the truncated fundamental domain, so completeness captures it into
-`arcSingularSet S ∪ verticalSingularSet S`
-(`fdBoundary_mem_arcSingularSet_union_verticalSingularSet_of_comp_eq_zero`), which is exactly
-the set the assembly excises. That capture argument is what forces `f` to be a genuine
-level-one modular form here rather than an abstract slash-invariant one. -/
+({name}`UpperHalfPlane.exists_isOpen_zeros_inter` with
+{name}`analyticAt_comp_ofComplex_and_ne_zero_of_notMem_of_zeros_confined`, and
+{name}`analyticAt_cuspFunction_of_mem_closedBall`) — the confinement's capture hypothesis is handed
+to it by completeness over the closed domain ({lean}`hcomp`), with {lean}`hSfd` confining {lean}`S`
+back into $`\mathcal{D}` — while the along-contour non-vanishing that the excised assembly needs is
+_derived_: a contour zero is a nonzero-order point of the truncated fundamental domain, so
+completeness captures it into {lean}`arcSingularSet S ∪ verticalSingularSet S`
+({name}`fdBoundary_mem_arcSingularSet_union_verticalSingularSet_of_comp_eq_zero`), which is exactly
+the set the assembly excises. That capture argument is what forces {lean}`f` to be a genuine
+level-one modular form here rather than an abstract slash-invariant one.
+
+[ValenceFormulaBridged]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/ForMathlib/ValenceFormulaBridged.lean
+-/
 private theorem sum_orderOfVanishingAt_add_elliptic_add_qExpansionOrderAtCusp_eq_of_im_lt
     [ModularFormClass F 𝒮ℒ k] (f : F) (hf : (⇑f : ℍ → ℂ) ≠ 0) {H : ℝ} {S : Finset ℍ}
     (hH : 1 < H)
@@ -785,19 +800,22 @@ private theorem sum_orderOfVanishingAt_add_elliptic_add_qExpansionOrderAtCusp_eq
   linear_combination -key
 
 
-/-- **The valence formula for a nonzero level-one modular form.** Beyond nonvanishing, the
-divisor set is only asked to capture the closed fundamental domain's divisor in both
-directions — every point of `𝒟` of nonzero order lies in `S` (`hcomp`), and every point of
-`S` of nonzero order lies in `𝒟` (`hSfd`); the truncation height and every analytic input
+/-- *The valence formula for a nonzero level-one modular form.* Beyond nonvanishing, the divisor set
+is only asked to capture the closed fundamental domain's divisor in both directions — every point of
+$`\mathcal{D}` of nonzero order lies in {lean}`S` ({lean}`hcomp`), and every point of {lean}`S` of
+nonzero order lies in $`\mathcal{D}` ({lean}`hSfd`); the truncation height and every analytic input
 are constructed in the fixed-height layer above.
 
-The height is internal, following `valence_formula_general_S_FM` in
-`ForMathlib/ValenceFormula.lean` of AINTLIB (github.com/CBirkbeck/AINTLIB, revision
-2baa76f742bdb4fb8ee323fabba41203bd390e08): `exists_height_bound` dominates the divisor set,
-and `exists_threshold_cuspFunction_ne_zero` supplies the threshold above which the `q`-disk
-of radius `fdBoundaryQRadius H = exp (-2πH)` sits inside the cusp function's non-vanishing
-neighbourhood — the maximum of the two serves, and above it the cusp-function non-vanishing
-`hgz` holds. -/
+The height is internal, following AINTLIB's general valence formula in
+[ForMathlib/ValenceFormula.lean][ValenceFormula] of AINTLIB (github.com/CBirkbeck/AINTLIB, revision
+2baa76f742bdb4fb8ee323fabba41203bd390e08): {name}`exists_height_bound` dominates the divisor set,
+and {name}`exists_threshold_cuspFunction_ne_zero` supplies the threshold above which the $`q`-disk
+of radius $`\operatorname{fdBoundaryQRadius}(H) = \exp(-2\pi H)` sits inside the cusp function's
+non-vanishing neighbourhood — the maximum of the two serves, and above it the cusp-function
+non-vanishing hypothesis holds.
+
+[ValenceFormula]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/ForMathlib/ValenceFormula.lean
+-/
 theorem sum_orderOfVanishingAt_add_elliptic_add_qExpansionOrderAtCusp_eq
     [ModularFormClass F 𝒮ℒ k] (f : F) (hf : (⇑f : ℍ → ℂ) ≠ 0) {S : Finset ℍ}
     (hSfd : ∀ p ∈ S, orderOfVanishingAt ⇑f p ≠ 0 → p ∈ 𝒟)
@@ -817,21 +835,21 @@ theorem sum_orderOfVanishingAt_add_elliptic_add_qExpansionOrderAtCusp_eq
     (hH₁1.trans_le (le_max_right _ _)) hSfd hcomp
     (fun p hp => (hH₁ p hp).trans_le (le_max_right _ _)) (hH₀ _ (le_max_left _ _))
 
-/-- **The valence formula, with its interior divisor sum reindexed over orbits.** The divisor
-set is captured in both directions as in the point-sum statement — every point of `𝒟` of
-nonzero order lies in `S` (`hcomp`), every point of `S` of nonzero order lies in `𝒟`
-(`hSfd`). The order is constant along the `SL₂(ℤ)`-action, so the interior divisor points may
-be replaced by the orbits they represent; this is faithful because distinct points of the
-open fundamental domain lie in distinct orbits. The boundary families stay as point sums: the
-closed domain's boundary identifications are exactly what the left-representative filters
-already quotient by.
+/-- *The valence formula, with its interior divisor sum reindexed over orbits.* The divisor set is
+captured in both directions as in the point-sum statement — every point of $`\mathcal{D}` of nonzero
+order lies in {lean}`S` ({lean}`hcomp`), every point of {lean}`S` of nonzero order lies in
+$`\mathcal{D}` ({lean}`hSfd`). The order is constant along the
+$`\operatorname{SL}_2(\mathbb{Z})`-action, so the interior divisor points may be replaced by the
+orbits they represent; this is faithful because distinct points of the open fundamental domain lie
+in distinct orbits. The boundary families stay as point sums: the closed domain's boundary
+identifications are exactly what the left-representative filters already quotient by.
 
-⚠ The sum here runs over the orbits *met by the divisor set* `S`, **not** over the whole
-non-elliptic orbit space. Reaching that needs the further step that an orbit missed by `S`
-contributes `0` (`orderOfVanishingOnOrbit_eq_zero_of_notMem`).
+⚠ The sum here runs over the orbits _met by the divisor set_ {lean}`S`, *not* over the whole
+non-elliptic orbit space. Reaching that needs the further step that an orbit missed by {lean}`S`
+contributes $`0` ({name}`orderOfVanishingOnOrbit_eq_zero_of_notMem`).
 
-Level one is forced: `orderOfVanishingOnOrbit` is defined for `𝒮ℒ`-invariant forms, so this
-theorem takes the level-one class rather than a general `Γ`. -/
+Level one is forced: {name}`orderOfVanishingOnOrbit` is defined for {lean}`𝒮ℒ`-invariant forms, so
+this theorem takes the level-one class rather than a general $`\Gamma`. -/
 theorem finsum_orderOfVanishingOnOrbit_mem_image_add_elliptic_add_qExpansionOrderAtCusp_eq
     [ModularFormClass F 𝒮ℒ k] (f : F) (hf : (⇑f : ℍ → ℂ) ≠ 0) {S : Finset ℍ}
     (hSfd : ∀ p ∈ S, orderOfVanishingAt ⇑f p ≠ 0 → p ∈ 𝒟)

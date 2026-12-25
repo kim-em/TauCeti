@@ -8,59 +8,68 @@ module
 public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma1.CoprimeCosets
 public import TauCeti.NumberTheory.ModularForms.DiamondOperators
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.DoubleCoset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The classical `Tₚ` on `M_k(Γ₁(N))` and `S_k(Γ₁(N))`, at every prime
+# The classical $`T_p` on $`M_k(\Gamma_1(N))` and $`S_k(\Gamma_1(N))`, at every prime
 
-`HeckeSlash/UpperTri/DoubleCoset.lean` identifies the Hecke operator of the double coset
-`Γ₁(N) · diag(1, p) · Γ₁(N)` with the upper-triangular sum `∑_{b < p} f ∣[k] !![1, b; 0, p]`,
-but only for `p ∣ N`, because only there do the `p` upper-triangular matrices exhaust the coset.
-With the good-prime decomposition of `HeckeRing/GL2/Gamma1/CoprimeCosets.lean` in hand, this file
-completes the identification at every prime:
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.DoubleCoset` identifies the Hecke
+operator of the double coset $`\Gamma_1(N) \cdot \operatorname{diag}(1, p) \cdot \Gamma_1(N)` with
+the upper-triangular sum $`\sum_{b < p} f |_k \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix}`, but
+only for $`p \mid N`, because only there do the $`p` upper-triangular matrices exhaust the coset.
+With the good-prime decomposition of
+{module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma1.CoprimeCosets` in hand, this file completes the
+identification at every prime:
 
-`Tₚ f = ∑_{b < p} f ∣[k] !![1, b; 0, p]  +  (⟨p⟩ f) ∣[k] !![p, 0; 0, 1]`.
+$`T_p f = \sum_{b < p} f |_k \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix} + (\langle p \rangle f) |_k \begin{pmatrix} p & 0 \\ 0 & 1 \end{pmatrix}`.
 
-**One formula, both cases.** The extra term is not conditional. At `p ∤ N` it is the slash by the
-twisted representative `σ · diag(p, 1)`, and slashing by `σ ∈ Γ₀(N)` — an element with lower-right
-entry `p` — is by definition the diamond operator `⟨p⟩`
-(`slash_mapGL_gamma0Twist_eq_diamondOpNat`). At `p ∣ N`
-the zero-extended `⟨p⟩` of `DiamondOperators.lean` *vanishes*, so the term disappears and the
-formula degenerates to the `p ∣ N` statement already proved. So `Tₚ` is one operator, defined for
-every `p`, with the modern `Uₚ` recovered as the `p ∣ N` case and not introduced separately.
+*One formula, both cases.* The extra term is not conditional. At $`p \nmid N` it is the slash by the
+twisted representative $`\sigma \cdot \operatorname{diag}(p, 1)`, and slashing by
+$`\sigma \in \Gamma_0(N)` — an element with lower-right entry $`p` — is by definition the diamond
+operator $`\langle p\rangle`
+({name (full := TauCeti.slash_mapGL_gamma0Twist_eq_diamondOpNat)}`slash_mapGL_gamma0Twist_eq_diamondOpNat`).
+At $`p \mid N` the zero-extended $`\langle p\rangle` of
+{module}`TauCeti.NumberTheory.ModularForms.DiamondOperators` _vanishes_, so the term disappears and
+the formula degenerates to the $`p \mid N` statement already proved. So $`T_p` is one operator,
+defined for every $`p`, with the modern $`U_p` recovered as the $`p \mid N` case and not introduced
+separately.
 
-⚠ The twist is essential. Over `Γ₁(N)` the untwisted `f ∣[k] !![p, 0; 0, 1]` is *not* a term
-of the coset sum. The matrix `σ · diag(p, 1)` is the missing right-coset representative, and
-`f ∣[k] (σ · diag(p, 1)) = (⟨p⟩ f) ∣[k] diag(p, 1)`. On a form of nebentypus `χ` the diamond
-acts by the scalar `χ(p)`, which is where the classical factor `χ(p)` in
-`aₘ(Tₚ f) = a_{m p}(f) + χ(p) p^{k−1} a_{m/p}(f)` comes from
-(`coe_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace`); the two spellings
-agree exactly when `χ(p) = 1`.
+⚠ The twist is essential. Over $`\Gamma_1(N)` the untwisted
+$`f |_k \begin{pmatrix} p & 0 \\ 0 & 1 \end{pmatrix}` is _not_ a term of the coset sum. The matrix
+$`\sigma \cdot \operatorname{diag}(p, 1)` is the missing right-coset representative, and
+$`f |_k (\sigma \cdot \operatorname{diag}(p, 1)) = (\langle p \rangle f) |_k \operatorname{diag}(p, 1)`.
+On a form of nebentypus $`\chi` the diamond acts by the scalar $`\chi(p)`, which is where the
+classical factor $`\chi(p)` in $`a_m(T_p f) = a_{m p}(f) + \chi(p) p^{k-1} a_{m/p}(f)` comes from
+({forward (full := HeckeRing.GL2.coe_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace)}`coe_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace`);
+the two spellings agree exactly when $`\chi(p) = 1`.
 
 ## Main results
 
-* `HeckeRing.GL2.heckeSlashSum_diagCosetGamma1_of_coprime`: the slash sum of the double coset at
-  a prime `p ∤ N`, over the `p + 1` representatives.
-* `HeckeRing.GL2.coe_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_prime`,
-  `HeckeRing.GL2.coe_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_prime`: **the classical `Tₚ`,
-  at every prime**, on `M_k(Γ₁(N))` and on `S_k(Γ₁(N))`.
-* `HeckeRing.GL2.coe_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace` and
-  its cusp-form counterpart: the same formula on a nebentypus space, with the diamond replaced by
-  the scalar `χ(p)`.
+* {forward}`HeckeRing.GL2.heckeSlashSum_diagCosetGamma1_of_coprime`: the slash sum of the double
+  coset at a prime $`p \nmid N`, over the $`p + 1` representatives.
+* {forward}`HeckeRing.GL2.coe_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_prime`,
+  {forward}`HeckeRing.GL2.coe_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_prime`: *the classical
+  $`T_p`, at every prime*, on $`M_k(\Gamma_1(N))` and on $`S_k(\Gamma_1(N))`.
+* {forward}`HeckeRing.GL2.coe_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace`
+  and its cusp-form counterpart: the same formula on a nebentypus space, with the diamond replaced
+  by the scalar $`\chi(p)`.
 
 ## Provenance
 
-No code is transcribed. The shape of the formula is that of `heckeT_p_fun` in the AINTLIB
-`LeanModularForms` project (`HeckeRIngs/GL2/HeckeT_p.lean`, Chris Birkbeck, Apache-2.0), whose
-extra term likewise carries the diamond operator; the derivation here goes through the abstract
-double coset and this repository's own coset decomposition rather than through a bespoke
-definition of the operator.
+No code is transcribed. The shape of the formula is that of the source's Hecke operator definition
+in the AINTLIB LeanModularForms project (its file on the Hecke operator for GL2, Chris Birkbeck,
+Apache-2.0), whose extra term likewise carries the diamond operator; the derivation here goes
+through the abstract double coset and this repository's own coset decomposition rather than through
+a bespoke definition of the operator.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Proposition 5.2.1 and §5.2–5.3.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.5.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.5.
 -/
 
 public section
@@ -76,10 +85,10 @@ variable {N p : ℕ} (k : ℤ)
 
 variable [NeZero N]
 
-/-- **The slash sum of the `Tₚ` double coset at a prime `p ∤ N`.** This is
-`heckeSlashSum_coe_eq_sum_of_rightCosets` fed with the `p + 1`-fold decomposition of
-`HeckeRing/GL2/Gamma1/CoprimeCosets.lean`; slash-invariance of `f`, the one hypothesis that lemma
-needs, is carried by the form class. -/
+/-- *The slash sum of the $`T_p` double coset at a prime $`p \nmid N`.* This is
+{name}`heckeSlashSum_coe_eq_sum_of_rightCosets` fed with the $`p + 1`-fold decomposition of
+{Lean.Doc.module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma1.CoprimeCosets`; slash-invariance of
+{lean}`f`, the one hypothesis that lemma needs, is carried by the form class. -/
 theorem heckeSlashSum_diagCosetGamma1_of_coprime (hp : p.Prime) (h : Nat.Coprime p N)
     {F : Type*} [FunLike F ℍ ℂ] [SlashInvariantFormClass F ((Gamma1 N).map (mapGL ℝ)) k] (f : F) :
     heckeSlashSum k (diagCosetGamma1 N p) ⇑f =
@@ -93,14 +102,14 @@ theorem heckeSlashSum_diagCosetGamma1_of_coprime (hp : p.Prime) (h : Nat.Coprime
   simp only [primeRep_some, primeRep_none]
   exact add_comm _ _
 
-/-- **The classical `Tₚ` on `M_k(Γ₁(N))`, at every prime.** The Hecke operator of the double
-coset `Γ₁(N) · diag(1, p) · Γ₁(N)` is
+/-- *The classical $`T_p` on $`M_k(\Gamma_1(N))`, at every prime.* The Hecke operator of the double
+coset $`\Gamma_1(N) \cdot \operatorname{diag}(1, p) \cdot \Gamma_1(N)` is
 
-`Tₚ f = ∑_{b < p} f ∣[k] !![1, b; 0, p] + (⟨p⟩ f) ∣[k] !![p, 0; 0, 1]`,
+$`T_p f = \sum_{b < p} f |_k \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix} + (\langle p \rangle f) |_k \begin{pmatrix} p & 0 \\ 0 & 1 \end{pmatrix}`,
 
-with **no** case split on whether `p` divides the level: at `p ∣ N` the zero-extended diamond
-`⟨p⟩` vanishes and the formula reduces to the upper-triangular sum, the operator modern papers
-write `Uₚ`. -/
+with *no* case split on whether {lean}`p` divides the level: at $`p \mid N` the zero-extended
+diamond $`\langle p\rangle` vanishes and the formula reduces to the upper-triangular sum, the
+operator modern papers write $`U_p`. -/
 theorem coe_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_prime (hp : p.Prime)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ⇑(heckeSlashGamma1ModularFormEnd k (diagCosetGamma1 N p) f) =
@@ -114,7 +123,7 @@ theorem coe_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_prime (hp : p.Prim
       diamondOpNat_of_not_coprime k h]
     simp
 
-/-- **The classical `Tₚ` on `S_k(Γ₁(N))`, at every prime** — the same formula, with the
+/-- *The classical $`T_p` on $`S_k(\Gamma_1(N))`, at every prime* — the same formula, with the
 cusp-form diamond operator. -/
 theorem coe_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_prime (hp : p.Prime)
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
@@ -129,13 +138,13 @@ theorem coe_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_prime (hp : p.Prime)
       diamondOpCuspNat_of_not_coprime k h]
     simp
 
-/-- **`Tₚ` on a nebentypus space `M_k(N, χ)`, at a prime `p ∤ N`.** The diamond acts by the
-scalar `χ(p)`, giving Diamond–Shurman's
+/-- *$`T_p` on a nebentypus space $`M_k(N, \chi)`, at a prime $`p \nmid N`.* The diamond acts by the
+scalar $`\chi(p)`, giving Diamond–Shurman's
 
-`Tₚ f = ∑_{b < p} f ∣[k] !![1, b; 0, p] + χ(p) · f ∣[k] !![p, 0; 0, 1]`,
+$`T_p f = \sum_{b < p} f |_k \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix} + \chi(p) \cdot f |_k \begin{pmatrix} p & 0 \\ 0 & 1 \end{pmatrix}`,
 
 the slash-level form of the coefficient recurrence
-`aₘ(Tₚ f) = a_{m p}(f) + χ(p) p^{k−1} a_{m/p}(f)`. -/
+$`a_m(T_p f) = a_{m p}(f) + \chi(p) p^{k-1} a_{m/p}(f)`. -/
 theorem coe_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace (hp : p.Prime)
     (h : Nat.Coprime p N) (χ : (ZMod N)ˣ →* ℂˣ)
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ modFormCharSpace k χ) :
@@ -146,7 +155,7 @@ theorem coe_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpa
   congr 1
   exact ModularForm.rat_smul_slash_of_det_pos k (det_scaleRep_pos p) ⇑f _
 
-/-- **`Tₚ` on a nebentypus space `S_k(N, χ)`, at a prime `p ∤ N`.** -/
+/-- *$`T_p` on a nebentypus space $`S_k(N, \chi)`, at a prime $`p \nmid N`.* -/
 theorem coe_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_mem_cuspFormCharSpace (hp : p.Prime)
     (h : Nat.Coprime p N) (χ : (ZMod N)ˣ →* ℂˣ)
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ) :

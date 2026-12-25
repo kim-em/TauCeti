@@ -9,28 +9,32 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Normalized
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Eigenvector
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Bernoulli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke eigenvalues of Eisenstein series with character
 
-Let `ψ` and `φ` be Dirichlet characters modulo `u` and `v`, with `φ` primitive and `u v ∣ N`.
-For a prime `p ∤ N`, the operator `T_p` multiplies the normalized Eisenstein series `E_k^{ψ,φ}`
-of weight `k ≥ 3` by `ψ(p) + φ(p) p^{k-1}`. When `ψ(-1) φ(-1) ≠ (-1)^k` the series is zero, so
-this holds trivially. When `ψ(-1) φ(-1) = (-1)^k` the series is an eigenvector of `T_p` with
-this eigenvalue: its positive coefficients are the twisted divisor sums `σ_{k-1}^{ψ,φ}(n)`, so
-its first coefficient is `1`, and they satisfy the coefficient recurrence of `T_p` with this
-eigenvalue (`DirichletCharacter.isHeckeEigensequence_twistedDivisorSum`). Its constant
-coefficient vanishes unless `u = 1`, in which case `ψ(p) = 1` and `T_p` multiplies it by
-`1 + φ(p) p^{k-1}`.
+Let $`\psi` and $`\varphi` be Dirichlet characters modulo $`u` and $`v`, with $`\varphi` primitive
+and $`u v \mid N`. For a prime $`p \nmid N`, the operator $`T_p` multiplies the normalized
+Eisenstein series $`E_k^{\psi,\varphi}` of weight $`k \ge 3` by $`\psi(p) + \varphi(p) p^{k-1}`.
+When $`\psi(-1) \varphi(-1) \ne (-1)^k` the series is zero, so this holds trivially. When
+$`\psi(-1) \varphi(-1) = (-1)^k` the series is an eigenvector of $`T_p` with this eigenvalue: its
+positive coefficients are the twisted divisor sums $`\sigma_{k-1}^{\psi,\varphi}(n)`, so its first
+coefficient is $`1`, and they satisfy the coefficient recurrence of $`T_p` with this eigenvalue
+({name}`DirichletCharacter.isHeckeEigensequence_twistedDivisorSum`). Its constant coefficient
+vanishes unless $`u = 1`, in which case $`\psi(p) = 1` and $`T_p` multiplies it by
+$`1 + \varphi(p) p^{k-1}`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.heckeTNat_normalizedCharEisensteinSeriesMF`: `T_p` acts on
-  `E_k^{ψ,φ}` as multiplication by `ψ(p) + φ(p) p^{k-1}`.
+* {forward}`TauCeti.EisensteinSeries.heckeTNat_normalizedCharEisensteinSeriesMF`: $`T_p` acts on
+  $`E_k^{\psi,\varphi}` as multiplication by $`\psi(p) + \varphi(p) p^{k-1}`.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Proposition 5.2.3.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Proposition 5.2.3.
 -/
 
 public section
@@ -43,10 +47,11 @@ namespace TauCeti.EisensteinSeries
 variable {u v N k p : ℕ} [NeZero N] (psi : DirichletCharacter ℂ u)
   (phi : DirichletCharacter ℂ v)
 
-/-- **The Hecke action on Eisenstein series with character.** For a prime `p ∤ N`, the operator
-`T_p` multiplies the normalized Eisenstein series `E_k^{ψ,φ}` by `ψ(p) + φ(p) p^{k-1}`. No parity
-hypothesis is needed: if `ψ(-1) φ(-1) ≠ (-1)^k` the series is zero. If `ψ(-1) φ(-1) = (-1)^k`
-its first coefficient is `1`, so it is an eigenvector of `T_p` with this eigenvalue. -/
+/-- *The Hecke action on Eisenstein series with character.* For a prime $`p \nmid N`, the operator
+$`T_p` multiplies the normalized Eisenstein series $`E_k^{\psi,\varphi}` by
+$`\psi(p) + \varphi(p) p^{k-1}`. No parity hypothesis is needed: if
+$`\psi(-1) \varphi(-1) \ne (-1)^k` the series is zero. If $`\psi(-1) \varphi(-1) = (-1)^k` its first
+coefficient is $`1`, so it is an eigenvector of $`T_p` with this eigenvalue. -/
 theorem heckeTNat_normalizedCharEisensteinSeriesMF (hk : 3 ≤ (k : ℤ)) (huv : u * v ∣ N)
     (hphi : phi.IsPrimitive) (hp : p.Prime) (hpN : p.Coprime N) :
     heckeTNat (k : ℤ) p (_hn := ⟨hp.ne_zero⟩) (normalizedCharEisensteinSeriesMF psi phi hk huv) =

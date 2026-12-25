@@ -12,25 +12,29 @@ public import TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.NumberTheory.ModularForms.DedekindEta.Basic
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eta quotients of prime level as Euler products
 
-Let `p` be a prime and let `a`, `b` be natural numbers with `a + p b = 24 m`. The eta quotient
-`f(τ) = η(τ)^a η(pτ)^b` is `q^m E(q)^a E(q^p)^b` in `q = e^{2π i τ}`, where
-`E(q) = ∏ₙ (1 - qⁿ)` is the Euler function. So near `q = 0` the cusp function of `f` is
-`q ↦ q^m E(q)^a E(q^p)^b`, and the `q`-expansion of `f` is `X^m P(X)^a P(X^p)^b`, where the
-pentagonal series `P` is the Taylor series of `E`. Examples are the eta products
-`η(τ)^r η(pτ)^r` with `r (p + 1) = 24`, such as `η(τ)² η(11τ)²` and `η(τ) η(23τ)`.
+Let $`p` be a prime and let $`a`, $`b` be natural numbers with $`a + p b = 24 m`. The eta quotient
+$`f(\tau) = \eta(\tau)^a \eta(p\tau)^b` is $`q^m E(q)^a E(q^p)^b` in $`q = e^{2\pi i \tau}`, where
+$`E(q) = \prod_n (1 - q^n)` is the Euler function. So near $`q = 0` the cusp function of $`f` is
+$`q \mapsto q^m E(q)^a E(q^p)^b`, and the $`q`-expansion of $`f` is $`X^m P(X)^a P(X^p)^b`, where
+the pentagonal series $`P` is the Taylor series of $`E`. Examples are the eta products
+$`\eta(\tau)^r \eta(p\tau)^r` with $`r(p + 1) = 24`, such as $`\eta(\tau)^2 \eta(11\tau)^2` and
+$`\eta(\tau) \eta(23\tau)`.
 
 ## Main results
 
-* `TauCeti.ModularForm.etaQuotient_prime_eq_eulerFunction`: `f = q^m E(q)^a E(q^p)^b`.
-* `TauCeti.ModularForm.cuspFunction_etaQuotient_prime_eventuallyEq`: near `0` the cusp function
-  of `f` is `q ↦ q^m E(q)^a E(q^p)^b`; in particular it is analytic at `0`
-  (`TauCeti.ModularForm.analyticAt_cuspFunction_etaQuotient_prime`).
-* `TauCeti.ModularForm.qExpansion_etaQuotient_prime`: the `q`-expansion of `f` is
-  `X^m P(X)^a P(X^p)^b`.
+* {forward}`TauCeti.ModularForm.etaQuotient_prime_eq_eulerFunction`: $`f = q^m E(q)^a E(q^p)^b`.
+* {forward}`TauCeti.ModularForm.cuspFunction_etaQuotient_prime_eventuallyEq`: near $`0` the cusp
+  function of $`f` is $`q \mapsto q^m E(q)^a E(q^p)^b`; in particular it is analytic at $`0`
+  ({forward}`TauCeti.ModularForm.analyticAt_cuspFunction_etaQuotient_prime`).
+* {forward}`TauCeti.ModularForm.qExpansion_etaQuotient_prime`: the $`q`-expansion of $`f` is
+  $`X^m P(X)^a P(X^p)^b`.
 -/
 
 public section
@@ -42,15 +46,17 @@ namespace TauCeti.ModularForm
 
 variable {p : ℕ} {r : ℕ → ℤ} {a b m : ℕ}
 
-/-- `q ↦ q^m E(q)^a E(q^p)^b` is analytic at `0`. -/
+/-- $`q \mapsto q^m E(q)^a E(q^p)^b` is analytic at $`0`. -/
 private theorem analyticAt_pow_mul_eulerFunction (p a b m : ℕ) :
     AnalyticAt ℂ (fun q : ℂ ↦ q ^ m * (eulerFunction q ^ a * eulerFunction (q ^ p) ^ b)) 0 :=
   (analyticAt_id.pow m).mul ((analyticAt_eulerFunction_zero.pow a).mul
     ((analyticAt_eulerFunction_comp_pow p).pow b))
 
-/-- **An eta quotient of prime level as an Euler product.** For a prime `p` and natural exponents
-`r 1 = a` and `r p = b` with `a + p b = 24 m`, the eta quotient `η(τ)^a η(pτ)^b` is
-`q^m E(q)^a E(q^p)^b` in `q = e^{2π i τ}`, for the Euler function `E`. -/
+/-- *An eta quotient of prime level as an Euler product.* For a prime {lean}`p` and natural
+exponents {lean}`r 1 = a` and {lean}`r p = b` with $`a + p b = 24 m`, the eta quotient
+$`\eta(\tau)^a \eta(p\tau)^b` is $`q^m E(q)^a E(q^p)^b` in $`q = e^{2\pi i \tau}`, for the Euler
+function $`E`.
+-/
 theorem etaQuotient_prime_eq_eulerFunction (hp : p.Prime) (ha : r 1 = a) (hb : r p = b)
     (hm : a + p * b = 24 * m) (τ : ℍ) :
     etaQuotient p r τ = Function.Periodic.qParam 1 τ ^ m *
@@ -77,8 +83,8 @@ theorem etaQuotient_prime_eq_eulerFunction (hp : p.Prime) (ha : r 1 = a) (hb : r
     ← hpre]
   ring
 
-/-- Near `q = 0` the cusp function of the eta quotient `η(τ)^a η(pτ)^b` of prime level, with
-`a + p b = 24 m`, is `q ↦ q^m E(q)^a E(q^p)^b`. -/
+/-- Near $`q = 0` the cusp function of the eta quotient $`\eta(\tau)^a \eta(p\tau)^b` of prime
+level, with $`a + p b = 24 m`, is $`q \mapsto q^m E(q)^a E(q^p)^b`. -/
 theorem cuspFunction_etaQuotient_prime_eventuallyEq (hp : p.Prime) (ha : r 1 = a)
     (hb : r p = b) (hm : a + p * b = 24 * m) :
     UpperHalfPlane.cuspFunction 1 (fun τ : ℍ ↦ etaQuotient p r τ) =ᶠ[𝓝 0]
@@ -90,17 +96,17 @@ theorem cuspFunction_etaQuotient_prime_eventuallyEq (hp : p.Prime) (ha : r 1 = a
   exact UpperHalfPlane.cuspFunction_comp_qParam_eventuallyEq one_pos
     (analyticAt_pow_mul_eulerFunction p a b m).continuousAt
 
-/-- The cusp function of the eta quotient `η(τ)^a η(pτ)^b` of prime level, with
-`a + p b = 24 m`, is analytic at `0`. -/
+/-- The cusp function of the eta quotient $`\eta(\tau)^a \eta(p\tau)^b` of prime level, with
+$`a + p b = 24 m`, is analytic at $`0`. -/
 theorem analyticAt_cuspFunction_etaQuotient_prime (hp : p.Prime) (ha : r 1 = a)
     (hb : r p = b) (hm : a + p * b = 24 * m) :
     AnalyticAt ℂ (UpperHalfPlane.cuspFunction 1 (fun τ : ℍ ↦ etaQuotient p r τ)) 0 :=
   (analyticAt_pow_mul_eulerFunction p a b m).congr
     (cuspFunction_etaQuotient_prime_eventuallyEq hp ha hb hm).symm
 
-/-- **The `q`-expansion of an eta quotient of prime level.** For a prime `p` and natural exponents
-`r 1 = a` and `r p = b` with `a + p b = 24 m`, the `q`-expansion of `η(τ)^a η(pτ)^b` is
-`X^m P(X)^a P(X^p)^b`, with `P` the pentagonal series. -/
+/-- *The $`q`-expansion of an eta quotient of prime level.* For a prime {lean}`p` and natural
+exponents {lean}`r 1 = a` and {lean}`r p = b` with $`a + p b = 24 m`, the $`q`-expansion of
+$`\eta(\tau)^a \eta(p\tau)^b` is $`X^m P(X)^a P(X^p)^b`, with $`P` the pentagonal series. -/
 theorem qExpansion_etaQuotient_prime (hp : p.Prime) (ha : r 1 = a) (hb : r p = b)
     (hm : a + p * b = 24 * m) :
     UpperHalfPlane.qExpansion 1 (fun τ : ℍ ↦ etaQuotient p r τ) =

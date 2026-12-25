@@ -7,20 +7,25 @@ module
 
 public import Mathlib.Algebra.Ring.Hom.Defs
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate ordinary roots
 
-The Calegari–Geraghty four-factor condition `IsNondegenerateOrdinaryRoots` is used for
-ordinary roots in the `GSp₄` setting. We give its factorwise characterization over rings
-without zero divisors, its symmetry over commutative rings, and its invariance under
-injective ring homomorphisms. The `simp` rule `isNondegenerateOrdinaryRoots_iff`
+The Calegari–Geraghty four-factor condition
+{forward (full := TauCeti.IsNondegenerateOrdinaryRoots)}`IsNondegenerateOrdinaryRoots` is used for
+ordinary roots in the $`\operatorname{GSp}_4` setting. We give its factorwise characterization over
+rings without zero divisors, its symmetry over commutative rings, and its invariance under injective
+ring homomorphisms. The {tactic}`simp` rule
+{forward (full := TauCeti.isNondegenerateOrdinaryRoots_iff)}`isNondegenerateOrdinaryRoots_iff`
 exposes the four exclusions without unfolding the product in callers.
 
 ## References
 
 * F. Calegari and D. Geraghty,
-  *Minimal modularity lifting for nonregular symplectic representations* (2020),
+  _Minimal modularity lifting for nonregular symplectic representations_ (2020),
   Theorem 1.1(2) and §4.
 -/
 
@@ -29,7 +34,7 @@ public section
 namespace TauCeti
 
 /-- Two elements satisfy the nondegenerate ordinary-root condition when the product of
-the four differences is nonzero. Neither `α` nor `β` is required to be a unit. -/
+the four differences is nonzero. Neither {lean}`α` nor {lean}`β` is required to be a unit. -/
 def IsNondegenerateOrdinaryRoots {R : Type*} [Ring R] (α β : R) : Prop :=
   (α ^ 2 - 1) * (β ^ 2 - 1) * (α - β) * (α ^ 2 * β ^ 2 - 1) ≠ 0
 
@@ -41,8 +46,8 @@ theorem isNondegenerateOrdinaryRoots_def {R : Type*} [Ring R] {α β : R} :
   Iff.rfl
 
 /-- In a ring without zero divisors, nondegeneracy is equivalent to the two squares
-differing from `1`, the roots being distinct, and the product of their squares differing
-from `1`. -/
+differing from $`1`, the roots being distinct, and the product of their squares differing
+from $`1`. -/
 @[simp]
 theorem isNondegenerateOrdinaryRoots_iff {R : Type*} [Ring R] [NoZeroDivisors R]
     {α β : R} :
@@ -51,7 +56,7 @@ theorem isNondegenerateOrdinaryRoots_iff {R : Type*} [Ring R] [NoZeroDivisors R]
   rw [IsNondegenerateOrdinaryRoots]
   simp only [mul_ne_zero_iff, sub_ne_zero, and_assoc]
 
-/-- In a commutative ring, exchanging `α` and `β` preserves nondegeneracy. -/
+/-- In a commutative ring, exchanging {lean}`α` and {lean}`β` preserves nondegeneracy. -/
 theorem IsNondegenerateOrdinaryRoots.symm {R : Type*} [CommRing R] {α β : R}
     (h : IsNondegenerateOrdinaryRoots α β) : IsNondegenerateOrdinaryRoots β α := by
   have hswap :
@@ -61,7 +66,7 @@ theorem IsNondegenerateOrdinaryRoots.symm {R : Type*} [CommRing R] {α β : R}
   rw [isNondegenerateOrdinaryRoots_def] at h ⊢
   rwa [hswap, neg_ne_zero]
 
-/-- An injective ring homomorphism `f` preserves and reflects nondegeneracy. -/
+/-- An injective ring homomorphism {lean}`f` preserves and reflects nondegeneracy. -/
 theorem _root_.RingHom.isNondegenerateOrdinaryRoots_map_iff_of_injective
     {R S : Type*} [Ring R] [Ring S]
     (f : R →+* S) (hf : Function.Injective f) {α β : R} :

@@ -6,46 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.ModularForms.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated Serre derivatives with changing weights
 
-The Serre derivative `∂_k = D - (k / 12) E₂` of `Derivative.serreDerivative` raises the weight
-of a holomorphic function by two: it intertwines the weight-`k` and weight-`(k + 2)` slash actions
-of `SL(2, ℤ)`. Iterating it therefore requires the weight to change at every step:
+The Serre derivative $`\partial_k = D - (k / 12) E_2` of {name}`Derivative.serreDerivative` raises
+the weight of a holomorphic function by two: it intertwines the weight-$`k` and weight-$`(k + 2)`
+slash actions of $`\operatorname{SL}(2, \mathbb{Z})`. Iterating it therefore requires the weight to
+change at every step:
 
-`∂_k^[0] f = f`, `∂_k^[j + 1] f = ∂_(k + 2j) (∂_k^[j] f)`,
+$`\partial_k^{[0]} f = f`, $`\partial_k^{[j + 1]} f = \partial_{k + 2j}(\partial_k^{[j]} f)`,
 
-so that `∂_k^[j] f` has weight `k + 2j`. Applying `∂_k` twice at the same weight does not give
-a covariant operator; `∂_(k + 2) ∘ ∂_k` does.
+so that $`\partial_k^{[j]} f` has weight $`k + 2j`. Applying $`\partial_k` twice at the same weight
+does not give a covariant operator; $`\partial_{k + 2} \circ \partial_k` does.
 
 These iterates are the columns of the modular Wronskian of a vector-valued modular form and the
-terms of its modular linear differential equation. This file develops their basic API: the
-recursion in both directions, composition of iterates, holomorphy, linearity, and their
-equivariance for the slash action of `SL(2, ℤ)`. The last includes the componentwise form for a
-family of functions whose weight-`k` slashes are constant linear combinations of the family, which
-is the transformation law of a vector-valued modular form `F(γτ) = (cτ + d)^k ρ(γ) F(τ)`.
+terms of its modular linear differential equation. This file develops their basic API: the recursion
+in both directions, composition of iterates, holomorphy, linearity, and their equivariance for the
+slash action of $`\operatorname{SL}(2, \mathbb{Z})`. The last includes the componentwise form for a
+family of functions whose weight-$`k` slashes are constant linear combinations of the family, which
+is the transformation law of a vector-valued modular form
+$`F(\gamma\tau) = (c\tau + d)^k \rho(\gamma) F(\tau)`.
 
 ## Main definitions
 
-* `TauCeti.serreIter k j f`: the `j`-th iterated Serre derivative `∂_k^[j] f`, starting in
-  weight `k`.
+* {forward_lean}`TauCeti.serreIter k j f`: the $`j`-th iterated Serre derivative
+  $`\partial_k^{[j]} f`, starting in weight $`k`.
 
 ## Main results
 
-* `TauCeti.serreIter_serreIter`: `∂_(k + 2a)^[b] (∂_k^[a] f) = ∂_k^[a + b] f`.
-* `TauCeti.mdifferentiable_serreIter`: iterates of holomorphic functions are holomorphic.
-* `TauCeti.serreIter_add`, `TauCeti.serreIter_smul`, `TauCeti.serreIter_sum`: linearity on
-  holomorphic functions; scalar multiplication needs no holomorphy
-  (`TauCeti.serreDerivative_smul'`).
-* `TauCeti.serreIter_slash`: `(∂_k^[j] f) ∣[k + 2j] γ = ∂_k^[j] (f ∣[k] γ)` for
-  `γ ∈ SL(2, ℤ)`.
-* `TauCeti.serreIter_slash_eq_sum`: if `F i ∣[k] γ = ∑ₗ A i l • F l`, then
-  `∂_k^[j] (F i) ∣[k + 2j] γ = ∑ₗ A i l • ∂_k^[j] (F l)`.
+* {forward}`TauCeti.serreIter_serreIter`:
+  $`\partial_{k + 2a}^{[b]}(\partial_k^{[a]} f) = \partial_k^{[a + b]} f`.
+* {forward}`TauCeti.mdifferentiable_serreIter`: iterates of holomorphic functions are holomorphic.
+* {forward}`TauCeti.serreIter_add`, {forward}`TauCeti.serreIter_smul`,
+  {forward}`TauCeti.serreIter_sum`: linearity on holomorphic functions; scalar multiplication needs
+  no holomorphy ({forward}`TauCeti.serreDerivative_smul'`).
+* {forward}`TauCeti.serreIter_slash`:
+  $`(\partial_k^{[j]} f) \mid_{k + 2j} \gamma = \partial_k^{[j]}(f \mid_k \gamma)` for
+  $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.serreIter_slash_eq_sum`: if $`F(i) \mid_k \gamma = \sum_l A(i, l) \cdot F(l)`,
+  then $`\partial_k^{[j]}(F(i)) \mid_{k + 2j} \gamma = \sum_l A(i, l) \cdot \partial_k^{[j]}(F(l))`.
 
 ## References
 
-* T. Gannon, *The theory of vector-valued modular forms for the modular group*,
+* T. Gannon, _The theory of vector-valued modular forms for the modular group_,
   arXiv:1310.4458, §2.4, equation (15).
 -/
 
@@ -56,10 +63,11 @@ open scoped MatrixGroups Manifold ModularForm
 
 namespace TauCeti
 
-/-- The iterated Serre derivative `∂_k^[j] f` with changing weights: `∂_k^[0] f = f` and
-`∂_k^[j + 1] f = ∂_(k + 2j) (∂_k^[j] f)`, where `∂_w = Derivative.serreDerivative w`. If `f`
-is holomorphic and transforms with weight `k`, then `serreIter k j f` transforms with weight
-`k + 2j` (`TauCeti.serreIter_slash`). -/
+/-- The iterated Serre derivative $`\partial_k^{[j]} f` with changing weights:
+$`\partial_k^{[0]} f = f` and $`\partial_k^{[j + 1]} f = \partial_{k + 2j}(\partial_k^{[j]} f)`,
+where $`\partial_w` is {name}`Derivative.serreDerivative` applied to $`w`. If $`f` is holomorphic
+and transforms with weight {lean}`k`, then {forward_lean}`serreIter k j f` transforms with weight
+$`k + 2j` ({forward}`TauCeti.serreIter_slash`). -/
 def serreIter (k : ℤ) : ℕ → (ℍ → ℂ) → ℍ → ℂ
   | 0, f => f
   | j + 1, f => Derivative.serreDerivative ((k + 2 * j : ℤ) : ℂ) (serreIter k j f)
@@ -80,8 +88,8 @@ theorem serreIter_one (k : ℤ) (f : ℍ → ℂ) :
     serreIter k 1 f = Derivative.serreDerivative (k : ℂ) f := by
   simp [serreIter_succ]
 
-/-- Composition of iterates: running `b` steps from weight `k + 2a` after `a` steps from weight
-`k` is running `a + b` steps from weight `k`. -/
+/-- Composition of iterates: running {lean}`b` steps from weight $`k + 2a` after {lean}`a` steps
+from weight {lean}`k` is running $`a + b` steps from weight {lean}`k`. -/
 theorem serreIter_serreIter (k : ℤ) (a b : ℕ) (f : ℍ → ℂ) :
     serreIter (k + 2 * a) b (serreIter k a f) = serreIter k (a + b) f := by
   induction b with
@@ -92,8 +100,8 @@ theorem serreIter_serreIter (k : ℤ) (a b : ℕ) (f : ℍ → ℂ) :
     push_cast
     ring
 
-/-- The recursion of `serreIter` peeled from the inside: the first Serre derivative is taken at
-weight `k`, and the remaining `j` steps start at weight `k + 2`. -/
+/-- The recursion of {name}`serreIter` peeled from the inside: the first Serre derivative is taken
+at weight {lean}`k`, and the remaining {lean}`j` steps start at weight $`k + 2`. -/
 theorem serreIter_succ' (k : ℤ) (j : ℕ) (f : ℍ → ℂ) :
     serreIter k (j + 1) f = serreIter (k + 2) j (Derivative.serreDerivative (k : ℂ) f) := by
   simpa [add_comm 1 j] using (serreIter_serreIter k 1 j f).symm
@@ -114,9 +122,10 @@ theorem serreIter_add (hf : MDiff f) (hg : MDiff g) (k : ℤ) (j : ℕ) :
       Derivative.serreDerivative_add _ (mdifferentiable_serreIter hf k j)
         (mdifferentiable_serreIter hg k j)]
 
-/-- The normalized derivative `D` commutes with scalar multiplication. Unlike
-`Derivative.normalizedDerivOfComplex_smul`, no holomorphy is needed, since the derivative of
-`c • F` is `c` times the derivative of `F` even where `F` is not differentiable. -/
+/-- The normalized derivative $`D` commutes with scalar multiplication. Unlike
+{name}`Derivative.normalizedDerivOfComplex_smul`, no holomorphy is needed, since the derivative of
+$`c \cdot F` is {lean}`c` times the derivative of {lean}`F` even where {lean}`F` is not
+differentiable. -/
 @[simp]
 theorem normalizedDerivOfComplex_smul' (c : ℂ) (F : ℍ → ℂ) :
     Derivative.normalizedDerivOfComplex (c • F) = c • Derivative.normalizedDerivOfComplex F := by
@@ -127,7 +136,7 @@ theorem normalizedDerivOfComplex_smul' (c : ℂ) (F : ℍ → ℂ) :
   ring
 
 /-- The Serre derivative commutes with scalar multiplication. Unlike
-`Derivative.serreDerivative_smul`, no holomorphy is needed. -/
+{name}`Derivative.serreDerivative_smul`, no holomorphy is needed. -/
 theorem serreDerivative_smul' (k c : ℂ) (F : ℍ → ℂ) :
     Derivative.serreDerivative k (c • F) = c • Derivative.serreDerivative k F := by
   ext τ
@@ -136,7 +145,7 @@ theorem serreDerivative_smul' (k c : ℂ) (F : ℍ → ℂ) :
   ring
 
 /-- Iterated Serre derivatives commute with scalar multiplication. No holomorphy is needed, by
-`TauCeti.serreDerivative_smul'`. -/
+{name}`TauCeti.serreDerivative_smul'`. -/
 @[simp]
 theorem serreIter_smul (c : ℂ) (k : ℤ) (j : ℕ) (f : ℍ → ℂ) :
     serreIter k j (c • f) = c • serreIter k j f := by
@@ -169,8 +178,8 @@ theorem serreIter_sum_smul {ι : Type*} {s : Finset ι} {F : ι → ℍ → ℂ}
   rw [serreIter_sum (fun i hi ↦ (hF i hi).const_smul (a i))]
   exact Finset.sum_congr rfl fun i _ ↦ serreIter_smul _ k j _
 
-/-- The iterated Serre derivative is equivariant for the slash action of `SL(2, ℤ)`, the weight
-changing from `k` to `k + 2j`. -/
+/-- The iterated Serre derivative is equivariant for the slash action of
+$`\operatorname{SL}(2, \mathbb{Z})`, the weight changing from {lean}`k` to $`k + 2j`. -/
 theorem serreIter_slash (hf : MDiff f) (k : ℤ) (j : ℕ) (γ : SL(2, ℤ)) :
     serreIter k j f ∣[k + 2 * j] γ = serreIter k j (f ∣[k] γ) := by
   induction j with
@@ -180,10 +189,10 @@ theorem serreIter_slash (hf : MDiff f) (k : ℤ) (j : ℕ) (γ : SL(2, ℤ)) :
       show k + 2 * ((j + 1 : ℕ) : ℤ) = (k + 2 * j) + 2 by push_cast; ring]
     exact Derivative.serreDerivative_slash_equivariant (mdifferentiable_serreIter hf k j)
 
-/-- Componentwise slash covariance of iterated Serre derivatives. If the weight-`k` slashes of a
-family of holomorphic functions by `γ` are the constant linear combinations given by the rows of
-`A`, then so are the weight-`(k + 2j)` slashes of their `j`-th iterates. For a vector-valued
-modular form `F` with representation `ρ`, take `A = ρ γ`. -/
+/-- Componentwise slash covariance of iterated Serre derivatives. If the weight-{lean}`k` slashes of
+a family of holomorphic functions by {lean}`γ` are the constant linear combinations given by the
+rows of {lean}`A`, then so are the weight-$`(k + 2j)` slashes of their {lean}`j`-th iterates. For a
+vector-valued modular form {lean}`F` with representation {name}`ρ`, take $`A = \rho \gamma`. -/
 theorem serreIter_slash_eq_sum {ι : Type*} [Fintype ι] {F : ι → ℍ → ℂ}
     (hF : ∀ i, MDiff (F i)) {γ : SL(2, ℤ)} {A : Matrix ι ι ℂ}
     (hA : ∀ i, F i ∣[k] γ = ∑ l, A i l • F l) (j : ℕ) (i : ι) :

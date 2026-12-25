@@ -9,39 +9,43 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.Trace
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ConjAct
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.ExchangeRelations
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.TraceReduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Assembling the trace of Popa–Zagier's explicit element
 
-The trace of the explicit element on positive even-degree period polynomials is a finite sum
-of fixed-trace weight sums. Writing `Tₙ` for this element, for determinant `n ≠ 0` the formula is
+The trace of the explicit element on positive even-degree period polynomials is a finite sum of
+fixed-trace weight sums. Writing $`T_n` for this element, for determinant $`n \ne 0` the formula is
 
-`tr(Tₙ | W_w) = (1/12) ∑_{-4n ≤ t ≤ 4n} (∑_{det M = n, tr M = t} weight M) P_{w+2}(t,n)`.
+$`\operatorname{tr}(T_n \mid W_w) = \frac{1}{12} \sum_{-4n \le t \le 4n} \left(\sum_{\det M = n,\ \operatorname{tr} M = t} \operatorname{weight}(M)\right) P_{w+2}(t,n)`.
 
-Here `weight` is twelve times the coefficient in Popa–Zagier's equation (15), and `P` is the
-Dickson polynomial already used for binary-form traces. The inner sums have finite support:
-every matrix of nonzero weight has all entries bounded by `2n`. No elliptic, hyperbolic or
-parabolic weight identity is assumed. Substituting those identities into this formula is what
-converts it to the class-number and divisor-sum expression for the trace.
+Here {name}`TauCeti.PopaZagier.weight` is twelve times the coefficient in Popa–Zagier's equation
+(15), and $`P` is the Dickson polynomial already used for binary-form traces. The inner sums have
+finite support: every matrix of nonzero weight has all entries bounded by $`2n`. No elliptic,
+hyperbolic or parabolic weight identity is assumed. Substituting those identities into this formula
+is what converts it to the class-number and divisor-sum expression for the trace.
 
 The sum is over integral matrices, not projective classes. Each projective coefficient is
-`(weight A + weight (-A)) / 12`, so no additional factor of two occurs. This is distinct from
-the factor of two in the later transfer from `W_w` to cusp forms.
+$`(\operatorname{weight}(A) + \operatorname{weight}(-A)) / 12`, so no additional factor of two
+occurs. This is distinct from the factor of two in the later transfer from $`W_w` to cusp forms.
 
 ## Main results
 
-* `TauCeti.TraceFormulaMatrixModule.trace_periodAction_popaZagierElement_eq_finsum`: the ambient
-  trace as a weight sum over determinant-`n` matrices.
-* `TauCeti.TraceFormulaMatrixModule.trace_periodAction_popaZagierElement_eq_sum_trace_fibres`:
+* {forward}`TauCeti.TraceFormulaMatrixModule.trace_periodAction_popaZagierElement_eq_finsum`: the
+  ambient trace as a weight sum over determinant-$`n` matrices.
+* {forward}`TauCeti.TraceFormulaMatrixModule.trace_periodAction_popaZagierElement_eq_sum_trace_fibres`:
   the ambient trace grouped by integral trace.
 
-The analogous theorem `trace_periodActionRestrict_popaZagierElement_eq_sum_trace_fibres` gives
-this formula on period polynomials of positive even degree.
+The analogous theorem
+{forward (full := TauCeti.TraceFormulaMatrixModule.trace_periodActionRestrict_popaZagierElement_eq_sum_trace_fibres)}`trace_periodActionRestrict_popaZagierElement_eq_sum_trace_fibres`
+gives this formula on period polynomials of positive even degree.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §§2, 4, equation (15).
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §§2, 4, equation (15).
 -/
 
 public section
@@ -52,7 +56,7 @@ namespace TauCeti.TraceFormulaMatrixModule
 
 variable {K : Type*} [Field K] {n : ℤ}
 
-/-- The trace of Popa–Zagier's explicit element on degree-`w` binary forms is the sum of
+/-- The trace of Popa–Zagier's explicit element on degree-{lean}`w` binary forms is the sum of
 its integer matrix weights times the Dickson trace polynomial, divided by twelve. -/
 theorem trace_periodAction_popaZagierElement_eq_finsum (hn : n ≠ 0) (w : ℕ) (hw : Even w) :
     LinearMap.trace K (homogeneousSubmodule (Fin 2) K w)
@@ -74,7 +78,7 @@ theorem trace_periodAction_popaZagierElement_eq_finsum (hn : n ≠ 0) (w : ℕ) 
   exact hs A (mul_ne_zero_iff.mp hA).1
 
 /-- Grouping by integral trace reduces the ambient trace to finitely many fixed-trace weight
-sums. The interval `[-4n,4n]` contains the trace of every matrix of nonzero weight. -/
+sums. The interval $`[-4n,4n]` contains the trace of every matrix of nonzero weight. -/
 theorem trace_periodAction_popaZagierElement_eq_sum_trace_fibres (hn : n ≠ 0)
     (w : ℕ) (hw : Even w) :
     LinearMap.trace K (homogeneousSubmodule (Fin 2) K w)

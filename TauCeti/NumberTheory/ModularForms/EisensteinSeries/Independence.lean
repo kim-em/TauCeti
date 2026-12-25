@@ -8,51 +8,58 @@ module
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Subspace
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence of the Eisenstein series with character
 
-In weight `k ≥ 3`, the normalized raised Eisenstein series `E_k^(psi, phi, t)`, indexed by
-primitive, parity-compatible characters `psi` modulo `u` and `phi` modulo `v` and a raising
-parameter `t` with `tuv ∣ N`, are linearly independent in `M_k(Γ₁(N))`
-(Diamond–Shurman, Theorem 4.5.2). Consequently the Eisenstein subspace of `M_k(N, chi)` spanned
-by the series of nebentypus `chi` has dimension the number of their indices.
+In weight $`k \ge 3`, the normalized raised Eisenstein series $`E_k^{(\psi, \varphi, t)}`, indexed
+by primitive, parity-compatible characters
+{forward_lean (ns := TauCeti.EisensteinSeries.CharIndex)}`psi` modulo $`u` and
+{forward_lean (ns := TauCeti.EisensteinSeries.CharIndex)}`phi` modulo $`v` and a raising parameter
+$`t` with $`tuv \mid N`, are linearly independent in $`M_k(\Gamma_1(N))` (Diamond–Shurman, Theorem
+4.5.2). Consequently the Eisenstein subspace of $`M_k(N, \chi)` spanned by the series of nebentypus
+$`\chi` has dimension the number of their indices.
 
 The proof reads off Fourier coefficients, and its core is a statement about sequences, shared with
-weight two. The `n`th coefficient of `E_k^(psi, phi, t)`, `n > 0`,
-is the twisted divisor sum `sigma_(k-1)^(psi,phi)(n / t)` when `t ∣ n` and `0` otherwise. Given
-a vanishing finite combination, let `t₀` be the least raising parameter carrying a nonzero
-coefficient. At the indices `t₀ m` with `m` prime to `N` only the series with `t = t₀` contribute,
-since every `t` divides `N`; so the twisted divisor sums of their character pairs satisfy a linear
-relation on the integers prime to `N`. Raised to level `N`, distinct primitive characters stay
-distinct, because the conductor of a primitive character is its modulus; hence that relation is
-trivial by the independence of twisted divisor sums
-(`DirichletCharacter.linearIndependent_twistedDivisorSum`).
+weight two. The $`n`th coefficient of $`E_k^{(\psi, \varphi, t)}`, $`n > 0`, is the twisted divisor
+sum $`\sigma_{k-1}^{(\psi,\varphi)}(n / t)` when $`t \mid n` and $`0` otherwise. Given a vanishing
+finite combination, let $`t_0` be the least raising parameter carrying a nonzero coefficient. At the
+indices $`t_0 m` with $`m` prime to $`N` only the series with $`t = t_0` contribute, since every
+$`t` divides $`N`; so the twisted divisor sums of their character pairs satisfy a linear relation on
+the integers prime to $`N`. Raised to level $`N`, distinct primitive characters stay distinct,
+because the conductor of a primitive character is its modulus; hence that relation is trivial by the
+independence of twisted divisor sums
+({name}`DirichletCharacter.linearIndependent_twistedDivisorSum`).
 
-At exponent `0`, the exponent of weight one, the twisted divisor sums are symmetric in the two
-characters, so the sequences of an index `(psi, phi, t)` and of its exchange `(phi, psi, t)`
-coincide. The same argument, with the independence of these sums over distinct unordered pairs of
-characters (`DirichletCharacter.linearIndependent_twistedDivisorSum_zero`), shows that this is the
-only coincidence.
+At exponent $`0`, the exponent of weight one, the twisted divisor sums are symmetric in the two
+characters, so the sequences of an index
+{forward_lean (ns := TauCeti.EisensteinSeries.CharIndex)}`(psi, phi, t)` and of its exchange
+{forward_lean (ns := TauCeti.EisensteinSeries.CharIndex)}`(phi, psi, t)` coincide. The same
+argument, with the independence of these sums over distinct unordered pairs of characters
+({name}`DirichletCharacter.linearIndependent_twistedDivisorSum_zero`), shows that this is the only
+coincidence.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.CharIndex.linearIndependent_twistedDivisorSum`: the sequences
-  `n ↦ sigma_e^(psi,phi)(n / t)`, supported on the multiples of `t`, of distinct indices are
+* {forward}`TauCeti.EisensteinSeries.CharIndex.linearIndependent_twistedDivisorSum`: the sequences
+  $`n \mapsto \sigma_e^{(\psi,\varphi)}(n / t)`, supported on the multiples of $`t`, of distinct
+  indices are linearly independent.
+* {forward}`TauCeti.EisensteinSeries.CharIndex.linearIndepOn_twistedDivisorSum_zero`: at exponent
+  $`0`, the sequences of a set of indices containing no index together with a different exchange are
   linearly independent.
-* `TauCeti.EisensteinSeries.CharIndex.linearIndepOn_twistedDivisorSum_zero`: at exponent `0`,
-  the sequences of a set of indices containing no index together with a different exchange are
-  linearly independent.
-* `TauCeti.EisensteinSeries.CharIndex.linearIndependent_form`: the series `E_k^(psi, phi, t)`
-  are linearly independent.
-* `TauCeti.EisensteinSeries.CharIndex.linearIndependent_inCharSpace`: so are those of a fixed
-  nebentypus `chi`, inside `M_k(N, chi)`.
-* `TauCeti.finrank_eisensteinSubspace`: the Eisenstein subspace of `M_k(N, chi)` has dimension
-  the number of indices with nebentypus `chi`.
+* {forward}`TauCeti.EisensteinSeries.CharIndex.linearIndependent_form`: the series
+  $`E_k^{(\psi, \varphi, t)}` are linearly independent.
+* {forward}`TauCeti.EisensteinSeries.CharIndex.linearIndependent_inCharSpace`: so are those of a
+  fixed nebentypus $`\chi`, inside $`M_k(N, \chi)`.
+* {forward}`TauCeti.finrank_eisensteinSubspace`: the Eisenstein subspace of $`M_k(N, \chi)` has
+  dimension the number of indices with nebentypus $`\chi`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Section 4.5, Theorem 4.5.2.
 -/
 
@@ -64,10 +71,11 @@ namespace TauCeti.EisensteinSeries.CharIndex
 
 variable {N k : ℕ} [NeZero N]
 
-/-- The reduction to a fixed raising parameter: the sequences `n ↦ sigma_e^(psi,phi)(n / t)`,
-supported on the multiples of `t`, of the indices in `S` are linearly independent as soon as, for
-each `t₀`, the twisted divisor sums of the character pairs raised to level `N` of the indices in
-`S` with `t = t₀` are linearly independent on the integers prime to `N`. -/
+/-- The reduction to a fixed raising parameter: the sequences
+$`n \mapsto \sigma_e^{(\psi,\varphi)}(n / t)`, supported on the multiples of {name}`t`, of the
+indices in {lean}`S` are linearly independent as soon as, for each $`t_0`, the twisted divisor sums
+of the character pairs raised to level {lean}`N` of the indices in {lean}`S` with $`t = t_0` are
+linearly independent on the integers prime to {lean}`N`. -/
 private theorem linearIndepOn_twistedDivisorSum_of_forall {e : ℕ} {S : Set (CharIndex N k)}
     (h : ∀ t₀, LinearIndepOn ℂ (fun (a : CharIndex N k) (n : {n : ℕ // n.Coprime N}) ↦
       DirichletCharacter.twistedDivisorSum e (a.psi.changeLevel a.u_dvd)
@@ -124,10 +132,10 @@ private theorem linearIndepOn_twistedDivisorSum_of_forall {e : ℕ} {S : Set (Ch
     DirichletCharacter.twistedDivisorSum e a.val.psi a.val.phi m)]
   exact hcoeff m hm hm₀
 
-/-- The positive Fourier coefficients of the raised Eisenstein series of the indices, as
-sequences: the sequences `n ↦ sigma_e^(psi,phi)(n / t)` on the multiples `n` of `t`, zero at the
-other positive integers, attached to distinct indices `(psi, phi, t)` are linearly independent
-for every exponent `e ≠ 0`. -/
+/-- The positive Fourier coefficients of the raised Eisenstein series of the indices, as sequences:
+the sequences $`n \mapsto \sigma_e^{(\psi,\varphi)}(n / t)` on the multiples $`n` of {name}`t`, zero
+at the other positive integers, attached to distinct indices {lean}`(psi, phi, t)` are linearly
+independent for every exponent $`e \ne 0`. -/
 theorem linearIndependent_twistedDivisorSum {e : ℕ} (he : e ≠ 0) :
     LinearIndependent ℂ fun (a : CharIndex N k) (n : {n : ℕ // n ≠ 0}) ↦
       if a.t ∣ (n : ℕ) then DirichletCharacter.twistedDivisorSum e a.psi a.phi (n / a.t)
@@ -140,9 +148,9 @@ theorem linearIndependent_twistedDivisorSum {e : ℕ} (he : e ≠ 0) :
       (congrArg Prod.fst hab) (congrArg Prod.snd hab)
 
 /-- At exponent zero, where the twisted divisor sums are symmetric in the two characters, the
-sequences `n ↦ sigma_0^(psi,phi)(n / t)` on the multiples `n` of `t`, zero at the other positive
-integers, are linearly independent on any set `S` of indices containing no index together with
-a different exchange `(phi, psi, t)`. -/
+sequences $`n \mapsto \sigma_0^{(\psi,\varphi)}(n / t)` on the multiples $`n` of {name}`t`, zero at
+the other positive integers, are linearly independent on any set {lean}`S` of indices containing no
+index together with a different exchange {lean}`(phi, psi, t)`. -/
 theorem linearIndepOn_twistedDivisorSum_zero {S : Set (CharIndex N k)}
     (hS : ∀ a ∈ S, a.swap ∈ S → a.swap = a) :
     LinearIndepOn ℂ (fun (a : CharIndex N k) (n : {n : ℕ // n ≠ 0}) ↦
@@ -159,9 +167,9 @@ theorem linearIndepOn_twistedDivisorSum_zero {S : Set (CharIndex N k)}
   · have hab' : a.val = b.val.swap := eq_of_changeLevel_eq ht hpsi hphi
     rw [hab', hS b.val b.property.1 (hab' ▸ a.property.1)]
 
-/-- **Linear independence of the Eisenstein series with character** (Diamond–Shurman,
-Theorem 4.5.2): in weight `k ≥ 3`, the normalized raised series `E_k^(psi, phi, t)` attached to
-distinct indices are linearly independent. -/
+/-- *Linear independence of the Eisenstein series with character* (Diamond–Shurman, Theorem 4.5.2):
+in weight $`k \ge 3`, the normalized raised series $`E_k^{(\psi, \varphi, t)}` attached to distinct
+indices are linearly independent. -/
 theorem linearIndependent_form (hk : 3 ≤ (k : ℤ)) :
     LinearIndependent ℂ fun a : CharIndex N k ↦ a.form hk := by
   refine LinearIndependent.of_comp (LinearMap.pi fun n : {n : ℕ // n ≠ 0} ↦
@@ -171,8 +179,8 @@ theorem linearIndependent_form (hk : 3 ≤ (k : ℤ)) :
   ext a n
   simp [qExpansion_form_coeff _ hk n.property]
 
-/-- In weight `k ≥ 3`, the Eisenstein series `E_k^(psi, phi, t)` of nebentypus `chi` are linearly
-independent in the character space `M_k(N, chi)`. -/
+/-- In weight $`k \ge 3`, the Eisenstein series $`E_k^{(\psi, \varphi, t)}` of nebentypus
+{lean}`chi` are linearly independent in the character space $`M_k(N, \chi)`. -/
 theorem linearIndependent_inCharSpace (chi : (ZMod N)ˣ →* ℂˣ) (hk : 3 ≤ (k : ℤ)) :
     LinearIndependent ℂ fun a : {a : CharIndex N k // a.nebentypus = chi} ↦
       a.val.inCharSpace hk a.property := by
@@ -189,8 +197,9 @@ open TauCeti.EisensteinSeries
 
 variable {N k : ℕ} [NeZero N]
 
-/-- In weight `k ≥ 3`, the Eisenstein subspace of `M_k(N, chi)` has dimension the number of
-indices `(psi, phi, t)` with induced nebentypus `chi`. -/
+/-- In weight $`k \ge 3`, the Eisenstein subspace of $`M_k(N, \chi)` has dimension the number of
+indices {forward_lean (ns := TauCeti.EisensteinSeries.CharIndex)}`(psi, phi, t)` with induced
+nebentypus {lean}`chi`. -/
 theorem finrank_eisensteinSubspace (chi : (ZMod N)ˣ →* ℂˣ) (hk : 3 ≤ (k : ℤ)) :
     Module.finrank ℂ (eisensteinSubspace chi hk) =
       Nat.card {a : CharIndex N k // a.nebentypus = chi} := by

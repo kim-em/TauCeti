@@ -9,14 +9,18 @@ public import Mathlib.Algebra.Module.ZLattice.Covolume
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Uniformization
 public import TauCeti.NumberTheory.ModularForms.DedekindEta.LogPeriod.Basic
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic period through the area and the discriminant
 
-If the lattice `Λ` of a period pair is `c (ℤ τ + ℤ)`, the logarithmic period
-`log (4 π Im τ |η(τ)|⁴)` of `ℤ τ + ℤ` is `log (A / π) + log |Δ(Λ)| / 6`, where `A` is the covolume
-of `Λ` and `Δ(Λ) = g₂³ - 27 g₃²` the discriminant of its Weierstrass curve
-(`UpperHalfPlane.logPeriod_eq_of_lattice_eq`).
+If the lattice $`\Lambda` of a period pair is $`c (\mathbb{Z} \tau + \mathbb{Z})`, the logarithmic
+period $`\log (4 \pi \operatorname{Im} \tau |\eta(\tau)|^4)` of $`\mathbb{Z} \tau + \mathbb{Z}` is
+$`\log (A / \pi) + \log |\Delta(\Lambda)| / 6`, where $`A` is the covolume of $`\Lambda` and
+$`\Delta(\Lambda) = g_2^3 - 27 g_3^2` the discriminant of its Weierstrass curve
+({forward}`UpperHalfPlane.logPeriod_eq_of_lattice_eq`).
 -/
 
 public section
@@ -25,9 +29,11 @@ open scoped Real UpperHalfPlane
 
 namespace UpperHalfPlane
 
-/-- **The logarithmic period through the area and the discriminant.** If the lattice of `L` is
-`c (ℤ τ + ℤ)`, then `log (4 π Im τ |η(τ)|⁴) = log (A / π) + log |Δ| / 6`, where `A` is the covolume
-of the lattice and `Δ = g₂³ - 27 g₃²` the discriminant of its Weierstrass curve. -/
+/-- *The logarithmic period through the area and the discriminant.* If the lattice of {lean}`L` is
+$`c (\mathbb{Z} \tau + \mathbb{Z})`, then
+$`\log (4 \pi \operatorname{Im} \tau |\eta(\tau)|^4) = \log (A / \pi) + \log |\Delta| / 6`, where
+$`A` is the covolume of the lattice and $`\Delta = g_2^3 - 27 g_3^2` the discriminant of its
+Weierstrass curve. -/
 theorem logPeriod_eq_of_lattice_eq {L : PeriodPair} {c : ℂˣ} {τ : ℍ}
     (h : L.lattice = (c • τ.periodPair).lattice) :
     logPeriod τ = Real.log (ZLattice.covolume L.lattice / π) +

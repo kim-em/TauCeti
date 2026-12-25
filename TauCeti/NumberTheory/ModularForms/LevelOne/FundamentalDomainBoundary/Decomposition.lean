@@ -9,25 +9,28 @@ public import TauCeti.Analysis.Contour.Winding.Number.Basic
 public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Basic
 
 import TauCeti.Analysis.Contour.Winding.Number.Partition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decomposition of the winding number of the boundary contour
 
-For a point off the boundary path `fdBoundary H` — the contour that traces the boundary of
-the truncated fundamental domain once the height parameter satisfies `1 < H` — the winding
-number over the full parameter interval `[0, 5]` splits as the sum of the winding numbers
-of the four smooth pieces: the right vertical, the arc, the left vertical, and the
-truncation ceiling. The statements hold for arbitrary `H`. This is the entry point for
+For a point off the boundary path {forward_lean (ns := TauCeti.ModularForm)}`fdBoundary H` — the
+contour that traces the boundary of the truncated fundamental domain once the height parameter
+satisfies $`1 < H` — the winding number over the full parameter interval $`[0, 5]` splits as the sum
+of the winding numbers of the four smooth pieces: the right vertical, the arc, the left vertical,
+and the truncation ceiling. The statements hold for arbitrary $`H`. This is the entry point for
 evaluating the winding number at interior points piece by piece.
 
 The single-point Cauchy principal values required by the partition additivity are supplied
 by avoidance: away from the contour the index integrand has no singularity, and its
-integrability follows from the piecewise-`C¹` regularity of the contour.
+integrability follows from the piecewise-$`C^1` regularity of the contour.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.cauchyPVExistsAt_fdBoundary`
-* `TauCeti.ModularForm.windingNumber_fdBoundary_eq_sum_pieces`
+* {forward}`TauCeti.ModularForm.cauchyPVExistsAt_fdBoundary`
+* {forward}`TauCeti.ModularForm.windingNumber_fdBoundary_eq_sum_pieces`
 -/
 
 public section
@@ -41,8 +44,8 @@ namespace ModularForm
 variable {H : ℝ} {w : ℂ}
 
 /-- The single-point Cauchy principal value of the index integrand exists on any parameter
-subinterval of the boundary path avoiding `w`: the integrand is then singularity-free,
-and integrable by piecewise-`C¹` regularity. -/
+subinterval of the boundary path avoiding {lean}`w`: the integrand is then singularity-free,
+and integrable by piecewise-$`C^1` regularity. -/
 theorem cauchyPVExistsAt_fdBoundary (c d : ℝ) (hc : c ∈ Icc (0 : ℝ) 5)
     (hd : d ∈ Icc (0 : ℝ) 5) (hw : ∀ t ∈ uIcc c d, fdBoundary H t ≠ w) :
     CauchyPVExistsAt (fdBoundary H) c d (fun z => (z - w)⁻¹) w := by
@@ -59,7 +62,7 @@ theorem cauchyPVExistsAt_fdBoundary (c d : ℝ) (hc : c ∈ Icc (0 : ℝ) 5)
 /-- The winding number of the boundary path about a point off it is the sum of
 the winding numbers of its four smooth pieces: the right vertical, the arc, the left
 vertical, and the truncation ceiling. This instantiates the finite-partition additivity
-`Contour.windingNumber_eq_sum_range` at the junction partition `0, 1, 3, 4, 5`. -/
+{name}`Contour.windingNumber_eq_sum_range` at the junction partition $`0, 1, 3, 4, 5`. -/
 theorem windingNumber_fdBoundary_eq_sum_pieces
     (hw : ∀ t ∈ Icc (0 : ℝ) 5, fdBoundary H t ≠ w) :
     windingNumber (fdBoundary H) 0 5 w =

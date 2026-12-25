@@ -11,41 +11,47 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Rho
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.Basic
 import TauCeti.Topology.Circle.Metric
 
-/-!
-# Distance of the boundary contour from `ρ + 1`
+set_option doc.verso true
 
-The geometry of the shifted contour `t ↦ fdBoundary H t - (ρ + 1)` about the corner
-`ρ + 1` at parameter `t = 1`: the purely imaginary linear form along the right vertical,
+/-!
+# Distance of the boundary contour from $`\rho + 1`
+
+The geometry of the shifted contour $`t \mapsto \operatorname{fdBoundary}(H, t) - (\rho + 1)`
+about the corner $`\rho + 1` at parameter $`t = 1`: the purely imaginary linear form
+along the right vertical,
 the chord distance along the arc, the norm lower bounds on the far pieces, the
 closed-upper-half-plane confinement — and the exact endpoint logarithms beside the corner.
 
 The confinement holds only once the ceiling clears the corner row, and the confinement
-results accordingly carry `√3/2 ≤ H`. Under that hypothesis the shifted contour touches the
-branch cut at `t = 3`, where its value is `-1`, but never crosses it; at the degenerate
-height `H = √3/2` the whole left vertical degenerates to that point and lies on the cut
+results accordingly carry $`\sqrt{3}/2 \le H`. Under that hypothesis the shifted contour touches the
+branch cut at $`t = 3`, where its value is $`-1`, but never crosses it; at the degenerate
+height $`H = \sqrt{3}/2` the whole left vertical degenerates to that point and lies on the cut
 throughout. Below the corner row the claim fails outright: on the left vertical the shifted
-contour is `-1 + (t - 3)(H - √3/2)i`, so for `H < √3/2` the imaginary part is negative
-immediately after `t = 3` and the contour does cross the cut.
+contour is $`-1 + (t - 3)(H - \sqrt{3}/2)i`, so for $`H < \sqrt{3}/2` the imaginary part is negative
+immediately after $`t = 3` and the contour does cross the cut.
 
 The corner joins the vertical to the arc at the interior
-angle `π/3`, which is exactly the gap between the one-sided argument limits `π/2` and
-`5π/6` — the source of the winding value `-1/6` at `ρ + 1`.
+angle $`\pi/3`, which is exactly the gap between the one-sided argument limits $`\pi/2` and
+$`5\pi/6` — the source of the winding value $`-1/6` at $`\rho + 1`.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.rho_add_one_im` (the corner shares the row `Im = √3/2` with `ρ`).
-* `TauCeti.ModularForm.fdBoundary_sub_rho_add_one_of_mem_Icc_zero_one` (the linear form).
-* `TauCeti.ModularForm.norm_fdBoundary_sub_rho_add_one_arc` (the chord distance) and
-  `TauCeti.ModularForm.norm_fdBoundary_sub_rho_add_one_arc_le` (its monotonicity in the
+* {forward}`TauCeti.ModularForm.rho_add_one_im` (the corner shares the row
+  $`\operatorname{Im} = \sqrt{3}/2` with $`\rho`).
+* {forward}`TauCeti.ModularForm.fdBoundary_sub_rho_add_one_of_mem_Icc_zero_one` (the linear form).
+* {forward}`TauCeti.ModularForm.norm_fdBoundary_sub_rho_add_one_arc` (the chord distance) and
+  {forward}`TauCeti.ModularForm.norm_fdBoundary_sub_rho_add_one_arc_le` (its monotonicity in the
   angular gap).
-* `TauCeti.ModularForm.log_fdBoundary_one_sub_sub_rho_add_one`,
-  `TauCeti.ModularForm.log_fdBoundary_one_add_sub_rho_add_one` (the endpoint logarithms).
+* {forward}`TauCeti.ModularForm.log_fdBoundary_one_sub_sub_rho_add_one`,
+  {forward}`TauCeti.ModularForm.log_fdBoundary_one_add_sub_rho_add_one` (the endpoint logarithms).
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/WindingWeights/RhoPlusOne.lean`) this file
+* [AINTLIB LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development ([ForMathlib/ValenceFormula/WindingWeights/RhoPlusOne.lean][RhoPlusOne]) this file
   ports onto the current Mathlib pin.
+
+[RhoPlusOne]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/ForMathlib/ValenceFormula/WindingWeights/RhoPlusOne.lean
 -/
 
 public section
@@ -58,22 +64,23 @@ namespace ModularForm
 
 variable {H δ t : ℝ}
 
-/-- **The corner `ρ + 1` sits on the same row `Im = √3/2` as `ρ`**: the shift is by a real
-number, which does not move the imaginary part.
+/-- *The corner $`\rho + 1` sits on the same row $`\operatorname{Im} = \sqrt{3}/2` as $`\rho`*: the
+shift is by a real number, which does not move the imaginary part.
 
-Not `@[simp]`, for the same reason as `rho_im`: simp reaches `ρ.im` through
-`Complex.add_im`, `UpperHalfPlane.coe_im` and `Complex.one_im` before this could fire. -/
+Not {attr}`@[simp]`, for the same reason as {name}`rho_im`: simp reaches {lean}`UpperHalfPlane.ρ.im`
+through {name}`Complex.add_im`, {name}`UpperHalfPlane.coe_im` and {name}`Complex.one_im` before this
+could fire. -/
 theorem rho_add_one_im : ((UpperHalfPlane.ρ : ℂ) + 1).im = Real.sqrt 3 / 2 := by
   rw [Complex.add_im, rho_im, Complex.one_im, add_zero]
 
-/-- The corner `ρ + 1` as a point of the unit circle traced by `circleMap`. -/
+/-- The corner $`\rho + 1` as a point of the unit circle traced by {name}`circleMap`. -/
 private lemma rho_add_one_eq_circleMap :
     (UpperHalfPlane.ρ : ℂ) + 1 = circleMap 0 1 (Real.pi / 3) := by
   rw [circleMap_zero, Complex.ofReal_one, one_mul]
   exact UpperHalfPlane.ρ_add_one_eq_exp
 
 /-- On the right vertical the shifted contour is the purely imaginary linear form
-`(1 - t)·(H - √3/2)·i`. -/
+$`(1 - t)\cdot(H - \sqrt{3}/2)\cdot i`. -/
 theorem fdBoundary_sub_rho_add_one_of_mem_Icc_zero_one (H : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
     fdBoundary H t - ((UpperHalfPlane.ρ : ℂ) + 1) =
       (((1 - t) * (H - Real.sqrt 3 / 2) : ℝ) : ℂ) * Complex.I := by
@@ -84,8 +91,8 @@ theorem fdBoundary_sub_rho_add_one_of_mem_Icc_zero_one (H : ℝ) (ht : t ∈ Icc
   · simp [UpperHalfPlane.ρ, Complex.real_smul]
     ring
 
-/-- On the arc the distance from `ρ + 1` is the chord distance: `2·sin(|t - 1|·π/12)`
-up to the absolute value inside the sine. -/
+/-- On the arc the distance from $`\rho + 1` is the chord distance:
+$`2\cdot\sin(|t - 1|\cdot\pi/12)` up to the absolute value inside the sine. -/
 theorem norm_fdBoundary_sub_rho_add_one_arc (H : ℝ) (ht : t ∈ Icc (1 : ℝ) 3) :
     ‖fdBoundary H t - ((UpperHalfPlane.ρ : ℂ) + 1)‖ =
       2 * |Real.sin ((t - 1) * (Real.pi / 12))| := by
@@ -95,14 +102,14 @@ theorem norm_fdBoundary_sub_rho_add_one_arc (H : ℝ) (ht : t ∈ Icc (1 : ℝ) 
     (by ring : ((t + 1) * (Real.pi / 6) - Real.pi / 3) / 2 = (t - 1) * (Real.pi / 12))]
   norm_num
 
-/-- **Along the arc the chord to `ρ + 1` grows with the parameter.** A point of the arc at
-parameter `t` is no further from the corner than the point at parameter `1 + δ` is, whose
-chord is `2·sin(δ·π/12)`.
+/-- *Along the arc the chord to $`\rho + 1` grows with the parameter.* A point of the arc at
+parameter {lean}`t` is no further from the corner than the point at parameter $`1 + \delta` is,
+whose chord is $`2\cdot\sin(\delta\cdot\pi/12)`.
 
 This is the generic monotonicity of a chord in the angular gap,
-`TauCeti.dist_circleMap_le_dist_circleMap_of_abs_sub_le`, read along the arc, whose
-parameter runs at `π/6` per unit; `δ ≤ 6` keeps the comparison point within half a turn of
-the corner, where the chord is still increasing. -/
+{name}`TauCeti.dist_circleMap_le_dist_circleMap_of_abs_sub_le`, read along the arc, whose parameter
+runs at $`\pi/6` per unit; $`\delta \le 6` keeps the comparison point within half a turn of the
+corner, where the chord is still increasing. -/
 theorem norm_fdBoundary_sub_rho_add_one_arc_le (H : ℝ) (ht : t ∈ Icc (1 : ℝ) 3) (hδ : δ ≤ 6)
     (hle : t - 1 ≤ δ) :
     ‖fdBoundary H t - ((UpperHalfPlane.ρ : ℂ) + 1)‖ ≤ 2 * Real.sin (δ * (Real.pi / 12)) := by
@@ -124,12 +131,12 @@ theorem norm_fdBoundary_sub_rho_add_one_arc_le (H : ℝ) (ht : t ∈ Icc (1 : �
   · rw [hgap, abs_of_nonneg (mul_nonneg hδ0 (by positivity))]
     nlinarith [Real.pi_pos]
 
-/-- On the left vertical the shifted contour is `-1` plus the imaginary linear form of the
-`ρ`-shift, so its real part is constantly `-1` and it runs alongside the branch cut. Where the
-ceiling misses the corner row the imaginary part vanishes only at `t = 3`, so the cut is met
+/-- On the left vertical the shifted contour is $`-1` plus the imaginary linear form of the
+$`\rho`-shift, so its real part is constantly $`-1` and it runs alongside the branch cut. Where the
+ceiling misses the corner row the imaginary part vanishes only at $`t = 3`, so the cut is met
 there alone — above it when the ceiling clears the row, below it otherwise. At the degenerate
-height `H = √3/2` the imaginary part vanishes identically and the whole segment is the point
-`-1`, lying on the cut throughout. -/
+height $`H = \sqrt{3}/2` the imaginary part vanishes identically and the whole segment is the point
+$`-1`, lying on the cut throughout. -/
 theorem fdBoundary_sub_rho_add_one_of_mem_Icc_three_four (H : ℝ) (ht : t ∈ Icc (3 : ℝ) 4) :
     fdBoundary H t - ((UpperHalfPlane.ρ : ℂ) + 1) =
       -1 + (((t - 3) * (H - Real.sqrt 3 / 2) : ℝ) : ℂ) * Complex.I := by
@@ -138,8 +145,8 @@ theorem fdBoundary_sub_rho_add_one_of_mem_Icc_three_four (H : ℝ) (ht : t ∈ I
   rw [hsplit, fdBoundary_sub_rho_of_mem_Icc_three_four H ht]
   ring
 
-/-- On the left vertical the contour keeps distance at least `1` from `ρ + 1`: the real parts
-differ by exactly `1`. -/
+/-- On the left vertical the contour keeps distance at least $`1` from $`\rho + 1`: the real parts
+differ by exactly $`1`. -/
 theorem norm_fdBoundary_sub_rho_add_one_segment4 (H : ℝ) (ht : t ∈ Icc (3 : ℝ) 4) :
     1 ≤ ‖fdBoundary H t - ((UpperHalfPlane.ρ : ℂ) + 1)‖ := by
   have hre : (fdBoundary H t - ((UpperHalfPlane.ρ : ℂ) + 1)).re = -1 := by
@@ -150,9 +157,9 @@ theorem norm_fdBoundary_sub_rho_add_one_segment4 (H : ℝ) (ht : t ∈ Icc (3 : 
   rw [hre] at h1
   simpa using h1
 
-/-- On the ceiling the contour keeps distance at least `|H - √3/2|` from `ρ + 1`. The
+/-- On the ceiling the contour keeps distance at least $`|H - \sqrt{3}/2|` from $`\rho + 1`. The
 absolute value is what the height difference gives, and it is the only form with content
-below the corner row, where `H - √3/2 < 0` makes the signed bound vacuous. -/
+below the corner row, where $`H - \sqrt{3}/2 < 0` makes the signed bound vacuous. -/
 theorem norm_fdBoundary_sub_rho_add_one_segment5 (ht : 4 ≤ t) :
     |H - Real.sqrt 3 / 2| ≤ ‖fdBoundary H t - ((UpperHalfPlane.ρ : ℂ) + 1)‖ := by
   have him : (fdBoundary H t - ((UpperHalfPlane.ρ : ℂ) + 1)).im = H - Real.sqrt 3 / 2 := by
@@ -161,7 +168,7 @@ theorem norm_fdBoundary_sub_rho_add_one_segment5 (ht : 4 ≤ t) :
       ‖fdBoundary H t - ((UpperHalfPlane.ρ : ℂ) + 1)‖ := Complex.abs_im_le_norm _
   exact him ▸ h1
 
-/-- Strictly inside the middle arc range, the sine stays strictly above `√3/2`. -/
+/-- Strictly inside the middle arc range, the sine stays strictly above $`\sqrt{3}/2`. -/
 private lemma sqrt_three_div_two_lt_sin {θ : ℝ} (h1 : Real.pi / 3 < θ)
     (h2 : θ < 2 * Real.pi / 3) :
     Real.sqrt 3 / 2 < Real.sin θ := by
@@ -196,7 +203,7 @@ theorem im_fdBoundary_sub_rho_add_one_arc_pos (H : ℝ) (ht1 : 1 < t) (ht3 : t <
     (by nlinarith [Real.pi_pos]) (by nlinarith [Real.pi_pos])]
 
 /-- The shifted contour stays in the closed upper half-plane over the whole parameter
-range: the contour clears the corner row `√3/2`, which is the height of `ρ + 1`. -/
+range: the contour clears the corner row $`\sqrt{3}/2`, which is the height of $`\rho + 1`. -/
 theorem im_fdBoundary_sub_rho_add_one_nonneg (hH : Real.sqrt 3 / 2 ≤ H) :
     0 ≤ (fdBoundary H t - ((UpperHalfPlane.ρ : ℂ) + 1)).im := by
   rw [Complex.sub_im, rho_add_one_im]
@@ -251,7 +258,7 @@ theorem log_fdBoundary_one_add_sub_rho_add_one (H : ℝ) (hδ : 0 < δ) (hδ2 : 
     Complex.log_exp (by simp; nlinarith [Real.pi_pos]) (by simp; nlinarith [Real.pi_pos])]
 
 
-/-- The contour passes through `ρ + 1` only at the corner `t = 1`. -/
+/-- The contour passes through $`\rho + 1` only at the corner $`t = 1`. -/
 theorem eq_one_of_fdBoundary_eq_rho_add_one (hH : H ≠ Real.sqrt 3 / 2) (ht : t ∈ Icc (0 : ℝ) 5)
     (heq : fdBoundary H t = (UpperHalfPlane.ρ : ℂ) + 1) : t = 1 := by
   have h0 : ‖fdBoundary H t - ((UpperHalfPlane.ρ : ℂ) + 1)‖ = 0 := by

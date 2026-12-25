@@ -10,48 +10,60 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBounda
 
 import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.ExcisionSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The excised boundary contour integral of a level-one logarithmic derivative
 
-`TauCeti.ModularForm.intervalIntegral_logDeriv_fdBoundary` assembles the boundary integral
+{name}`TauCeti.ModularForm.intervalIntegral_logDeriv_fdBoundary` assembles the boundary integral
 for a form with no zeros on the contour. The valence formula needs the version that tolerates
-them at the elliptic points `i` and `ρ`, which sit *on* the fundamental-domain boundary, so a
-form vanishing there makes `logDeriv f` blow up on the contour itself. (Nonvanishing along the
-ceiling is still required, through the `q`-disk hypothesis.) The device is `ε`-excision —
-the integrand is replaced by `0` within `ε` of any excision centre — and this file assembles
-the excised integral **at a fixed `ε`**, from integrability hypotheses it takes rather than
-proves. Taking `ε → 0` and identifying the limit as a principal value is not done here.
+them at the elliptic points $`i` and $`\rho`, which sit _on_ the fundamental-domain boundary, so a
+form vanishing there makes $`\operatorname{logDeriv} f` blow up on the contour itself.
+(Nonvanishing along the ceiling is still required, through the $`q`-disk hypothesis.) The device
+is $`\varepsilon`-excision — the integrand is replaced by $`0` within $`\varepsilon` of any
+excision centre — and this file assembles the excised integral _at a fixed $`\varepsilon`_, from
+integrability hypotheses it takes rather than proves. Taking $`\varepsilon \to 0` and
+identifying the limit as a principal value is not done here.
 
 The three pieces are already available and each already tolerates the excision: the verticals
-cancel by periodicity (`intervalIntegral_excised_fdBoundarySegment4_eq_neg_segment1`), the
-arc collapses to its weight term
-(`two_mul_intervalIntegral_excised_deriv_smul_logDeriv_comp_ofComplex_fdBoundary_arc`), and
-the ceiling is untouched by the excision altogether
-(`intervalIntegral_excised_logDeriv_fdBoundarySegment5_eq_two_pi_I_mul_qExpansionOrderAtCusp`).
+cancel by periodicity
+({name}`TauCeti.ModularForm.intervalIntegral_excised_fdBoundarySegment4_eq_neg_segment1`),
+the arc collapses to its weight term
+({name (full := TauCeti.ModularForm.two_mul_intervalIntegral_excised_deriv_smul_logDeriv_comp_ofComplex_fdBoundary_arc)}`two_mul_intervalIntegral_excised_deriv_smul_logDeriv_comp_ofComplex_fdBoundary_arc`),
+and the ceiling is untouched by the excision altogether
+({name (full := TauCeti.ModularForm.intervalIntegral_excised_logDeriv_fdBoundarySegment5_eq_two_pi_I_mul_qExpansionOrderAtCusp)}`intervalIntegral_excised_logDeriv_fdBoundarySegment5_eq_two_pi_I_mul_qExpansionOrderAtCusp`).
 
-The assembly comes in two set shapes. `intervalIntegral_excised_logDeriv_fdBoundary` takes a
+The assembly comes in two set shapes.
+{forward}`TauCeti.ModularForm.intervalIntegral_excised_logDeriv_fdBoundary` takes a
 single unit-norm inversion-closed excision set, which serves a form whose contour zeros all
 sit on the arc. The valence formula's unconditional excision set is the union
-`arcSingularSet S ∪ verticalSingularSet S`, whose vertical part leaves the unit circle;
-`intervalIntegral_excised_logDeriv_fdBoundary_arcSingularSet_union_verticalSingularSet`
+{forward_lean (ns := TauCeti.ModularForm)}`arcSingularSet S ∪ verticalSingularSet S`,
+whose vertical part leaves the unit circle;
+{forward}`TauCeti.ModularForm.intervalIntegral_excised_logDeriv_fdBoundary_arcSingularSet_union_verticalSingularSet`
 assembles that shape. Its verticals still cancel — the union is closed under the reflection
-`z ↦ -conj z` — and once `ε` is under the arc/vertical separation the union test agrees with
-its arc part along the arc, so the arc still collapses through the arc-only machinery.
+$`z \mapsto -\overline{z}` — and once $`\varepsilon` is under the arc/vertical separation the
+union test agrees with its arc part along the arc, so the arc still collapses through the
+arc-only machinery.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.intervalIntegral_excised_logDeriv_fdBoundary`: the assembled excised
-  boundary integral, `2πi · ord_∞ - (k/2) · ∫₁³ (excised logDeriv γ)`.
-* `intervalIntegral_excised_logDeriv_fdBoundary_arcSingularSet_union_verticalSingularSet`
-  (same namespace): the assembly for the union-shaped excision set, for `ε` under the
+* {forward}`TauCeti.ModularForm.intervalIntegral_excised_logDeriv_fdBoundary`: the assembled
+  excised boundary integral,
+  $`2\pi i \cdot \operatorname{ord}_\infty - (k/2) \cdot \int_1^3 (\text{excised } \operatorname{logDeriv} \gamma)`.
+* {forward}`TauCeti.ModularForm.intervalIntegral_excised_logDeriv_fdBoundary_arcSingularSet_union_verticalSingularSet`
+  (same namespace): the assembly for the union-shaped excision set, for $`\varepsilon` under the
   arc/vertical separation.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/PVChain/Assembly.lean`) this file ports onto the
+* [AINTLIB's LeanModularForms project](https://github.com/CBirkbeck/AINTLIB) — the
+  valence-formula development
+  ([ForMathlib/ValenceFormula/PVChain/Assembly.lean][AINTLIB-Assembly]) this file ports onto the
   current Mathlib pin.
+
+[AINTLIB-Assembly]: https://github.com/CBirkbeck/AINTLIB/blob/54f966c9414deb340b590358b216146ee0c31972/projects/LeanModularForms/LeanModularForms/ForMathlib/ValenceFormula/PVChain/Assembly.lean
 -/
 
 public section
@@ -66,14 +78,15 @@ namespace ModularForm
 
 variable {F : Type*} [FunLike F ℍ ℂ] {Γ : Subgroup SL(2, ℤ)} {k : ℤ}
 
-/-- **The excised boundary assembly, given the excision set's reflection closure.** The shared
-machinery behind `intervalIntegral_excised_logDeriv_fdBoundary` and
-`intervalIntegral_excised_logDeriv_fdBoundary_arcSingularSet_union_verticalSingularSet`: once the
-excision test set `Sx` is closed under `z ↦ -conj z` (`hrefl`), is excised-integrable on
-`[2, 3]` (`hint23`), and its excised arc integral already collapses to the weight term (`harc`),
-the four pieces assemble exactly as in the unexcised case — the verticals cancel, the arc
-contributes `harc`'s weight term, and the ceiling reads the cusp order. The two callers differ
-only in how they produce `hrefl`, `hint23` and `harc` from their own excision set. -/
+/-- *The excised boundary assembly, given the excision set's reflection closure.* The shared
+machinery behind {forward}`intervalIntegral_excised_logDeriv_fdBoundary` and
+{forward}`intervalIntegral_excised_logDeriv_fdBoundary_arcSingularSet_union_verticalSingularSet`:
+once the excision test set {lean}`Sx` is closed under $`z \mapsto -\operatorname{conj}(z)`
+({lean}`hrefl`), is excised-integrable on $`[2, 3]` ({lean}`hint23`), and its excised arc integral
+already collapses to the weight term ({lean}`harc`), the four pieces assemble exactly as in the
+unexcised case — the verticals cancel, the arc contributes {lean}`harc`'s weight term, and the
+ceiling reads the cusp order. The two callers differ only in how they produce {lean}`hrefl`,
+{lean}`hint23` and {lean}`harc` from their own excision set. -/
 private theorem intervalIntegral_excised_logDeriv_fdBoundary_of_neg_conj_mem
     (f : F) {H ε : ℝ} {Sx : Finset ℂ} (hrefl : ∀ s ∈ Sx, -(starRingEnd ℂ) s ∈ Sx)
     (hlt : ∀ s ∈ Sx, s.im + ε < H) (hper : Periodic (⇑f ∘ ofComplex) 1)
@@ -119,19 +132,19 @@ private theorem intervalIntegral_excised_logDeriv_fdBoundary_of_neg_conj_mem
       hlt hper hga hgz]
   linear_combination harc / 2
 
-/-- **The excised boundary contour integral of a level-one logarithmic derivative.** The
+/-- *The excised boundary contour integral of a level-one logarithmic derivative.* The
 four pieces assemble exactly as they do without the excision: the verticals cancel, the arc
 collapses to its weight term, and the ceiling reads the cusp order. What the excision buys is
-zeros on the arc and at the elliptic boundary points, where the integrand is replaced by `0`
-instead. It does not free the ceiling: `hgz` still asks `f` to be nonvanishing at every
-nonzero point of the closed `q`-disk, the circle of which is the ceiling.
+zeros on the arc and at the elliptic boundary points, where the integrand is replaced by $`0`
+instead. It does not free the ceiling: {lean}`hgz` still asks {lean}`f` to be nonvanishing at every
+nonzero point of the closed $`q`-disk, the circle of which is the ceiling.
 
-The statement is at a fixed `ε`, with integrability on `[0, 1]`, `[1, 2]` and `[4, 5]` assumed;
-the remaining two pieces are derived by the reflections. Compare
-`intervalIntegral_logDeriv_fdBoundary`, the unexcised assembly, whose arc term is the constant
-`k·(π/6)·i`: here the arc term is `(k/2)` times the excised arc integral of the contour's own
-logarithmic derivative, an `ε`-dependent quantity this theorem says nothing about the limit
-of. -/
+The statement is at a fixed {lean}`ε`, with integrability on $`[0, 1]`, $`[1, 2]` and $`[4, 5]`
+assumed; the remaining two pieces are derived by the reflections. Compare
+{name}`intervalIntegral_logDeriv_fdBoundary`, the unexcised assembly, whose arc term is the constant
+$`k\cdot(\pi/6)\cdot i`: here the arc term is $`(k/2)` times the excised arc integral of the
+contour's own logarithmic derivative, an {lean}`ε`-dependent quantity this theorem says nothing
+about the limit of. -/
 theorem intervalIntegral_excised_logDeriv_fdBoundary [SlashInvariantFormClass F Γ k] (f : F)
     (hS : ModularGroup.S ∈ Γ) {H ε : ℝ} {S : Finset ℂ}
     (hnorm : ∀ s ∈ S, ‖s‖ = 1) (hinv : ∀ s ∈ S, -1 / s ∈ S)
@@ -170,9 +183,9 @@ theorem intervalIntegral_excised_logDeriv_fdBoundary [SlashInvariantFormClass F 
     (two_mul_intervalIntegral_excised_deriv_smul_logDeriv_comp_ofComplex_fdBoundary_arc f hS hnorm
       hinv hd hne hint12)
 
-/-- **Integrability on the second arc half, union-excised.** For `ε` under the arc/vertical
+/-- *Integrability on the second arc half, union-excised.* For {lean}`ε` under the arc/vertical
 separation the union test agrees with its arc part along the arc
-(`exists_norm_fdBoundary_sub_le_union_iff`), so the `[1, 2]`-side hypotheses convert to their
+({name}`exists_norm_fdBoundary_sub_le_union_iff`), so the $`[1, 2]`-side hypotheses convert to their
 arc-only form, the arc-only reflected integrability applies, and its conclusion transfers back
 to the union test. -/
 private theorem intervalIntegrable_union_excised_fdBoundarySegment3
@@ -206,9 +219,9 @@ private theorem intervalIntegrable_union_excised_fdBoundarySegment3
   exact (if_congr (exists_norm_fdBoundary_sub_le_union_iff hfar
     ⟨by linarith [ht.1], ht.2.le⟩) rfl rfl).symm
 
-/-- **The union-excised arc integral collapses to the weight term.** For `ε` under the
+/-- *The union-excised arc integral collapses to the weight term.* For {lean}`ε` under the
 arc/vertical separation the union test agrees with its arc part along the arc
-(`exists_norm_fdBoundary_sub_le_union_iff`), so the `[1, 2]`-side hypotheses convert to their
+({name}`exists_norm_fdBoundary_sub_le_union_iff`), so the $`[1, 2]`-side hypotheses convert to their
 arc-only form, the arc-only collapse applies, and both of its integrals transfer back to the
 union test. -/
 private theorem two_mul_intervalIntegral_union_excised_arc
@@ -252,20 +265,21 @@ private theorem two_mul_intervalIntegral_union_excised_arc
       exact if_congr (exists_norm_fdBoundary_sub_le_union_iff hfar
         ⟨ht.1.le, by linarith [ht.2]⟩) rfl rfl)
 
-/-- **The excised boundary integral for the union-shaped excision set.** The excision set is
-now `arcSingularSet S ∪ verticalSingularSet S` — both singular families of a finite set of
-upper half-plane points — rather than a single unit-norm inversion-closed set, so a form may
-vanish on the verticals of the contour as well as on the arc. The verticals still cancel: the
-union is closed under the reflection `z ↦ -conj z` that exchanges them
-(`neg_conj_mem_arcSingularSet_union_verticalSingularSet`). The arc still collapses to its
-weight term: for `ε` under the arc/vertical separation `hfar` the union test agrees with its
-arc part along the arc, and the arc-only pairing machinery applies. The ceiling is untouched
-by the excision, exactly as in `intervalIntegral_excised_logDeriv_fdBoundary`.
+/-- *The excised boundary integral for the union-shaped excision set.* The excision set is now
+{lean}`arcSingularSet S ∪ verticalSingularSet S` — both singular families of a finite set of upper
+half-plane points — rather than a single unit-norm inversion-closed set, so a form may vanish on the
+verticals of the contour as well as on the arc. The verticals still cancel: the union is closed
+under the reflection $`z \mapsto -\operatorname{conj}(z)` that exchanges them
+({name}`neg_conj_mem_arcSingularSet_union_verticalSingularSet`). The arc still collapses to its
+weight term: for {lean}`ε` under the arc/vertical separation {lean}`hfar` the union test agrees with
+its arc part along the arc, and the arc-only pairing machinery applies. The ceiling is untouched by
+the excision, exactly as in {name}`intervalIntegral_excised_logDeriv_fdBoundary`.
 
-`hfar` is the fixed-`ε` reading of the separation
-`exists_pos_forall_le_norm_fdBoundary_sub_of_mem_verticalSingularSet`, satisfied for every
-small `ε` by `eventually_forall_lt_norm_fdBoundary_sub_of_mem_verticalSingularSet`; `hlt` is
-the same `ε`-smallness clearance below the ceiling the arc-only assembly takes. -/
+{lean}`hfar` is the fixed-{lean}`ε` reading of the separation
+{name}`exists_pos_forall_le_norm_fdBoundary_sub_of_mem_verticalSingularSet`, satisfied for every
+small {lean}`ε` by {name}`eventually_forall_lt_norm_fdBoundary_sub_of_mem_verticalSingularSet`;
+{lean}`hlt` is the same {lean}`ε`-smallness clearance below the ceiling the arc-only assembly takes.
+-/
 theorem intervalIntegral_excised_logDeriv_fdBoundary_arcSingularSet_union_verticalSingularSet
     [SlashInvariantFormClass F Γ k] (f : F) (hS : ModularGroup.S ∈ Γ) {H ε : ℝ} {S : Finset ℍ}
     (hfar : ∀ s ∈ verticalSingularSet S, s ∉ arcSingularSet S →

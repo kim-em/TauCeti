@@ -9,21 +9,24 @@ public import TauCeti.NumberTheory.ModularForms.Degeneracy
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Character
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Raising Eisenstein series with character
 
-For Dirichlet characters `ψ` modulo `u` and `φ` modulo `v`, the Eisenstein series with raising
-parameter `t` is
+For Dirichlet characters $`\psi` modulo $`u` and $`\varphi` modulo $`v`, the Eisenstein series with
+raising parameter $`t` is
 
-```text
+```
 G_k^{ψ,φ,t}(z) = G_k^{ψ,φ}(t z) = V_t G_k^{ψ,φ}(z).
 ```
 
-If `tuv ∣ N`, this is a modular form of level `Γ₁(N)` and nebentypus obtained by raising the
-product character `ψφ` to level `N`. The parameter `t` changes the `q`-expansion by the
-substitution `q ↦ q^t`; in particular, its coefficients are supported on multiples of `t`.
-These are the raised series used to span the Eisenstein part of a character space.
+If $`tuv \mid N`, this is a modular form of level $`\Gamma_1(N)` and nebentypus obtained by raising
+the product character $`\psi\varphi` to level $`N`. The parameter $`t` changes the $`q`-expansion by
+the substitution $`q \mapsto q^t`; in particular, its coefficients are supported on multiples of
+$`t`. These are the raised series used to span the Eisenstein part of a character space.
 
 The construction is stated for arbitrary characters in weight at least three. Primitivity is
 not needed for modularity or level raising; it enters later when the Fourier expansion is
@@ -31,24 +34,24 @@ normalized and the spanning family is indexed without repetitions.
 
 ## Main definitions
 
-* `TauCeti.EisensteinSeries.charEisensteinSeriesMFRaise`: the raised character Eisenstein
-  series `V_t G_k^{ψ,φ}` at any level divisible by `tuv`.
+* {forward}`TauCeti.EisensteinSeries.charEisensteinSeriesMFRaise`: the raised character Eisenstein
+  series $`V_t G_k^{\psi,\varphi}` at any level divisible by $`tuv`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.charEisensteinSeriesMFRaise_mem_modFormCharSpace`: membership in the
-  target-level character space.
-* `TauCeti.EisensteinSeries.qExpansion_charEisensteinSeriesMFRaise`: level raising substitutes
-  `q ↦ q^t`.
-* `TauCeti.EisensteinSeries.qExpansion_charEisensteinSeriesMFRaise_coeff`: the resulting
+* {forward}`TauCeti.EisensteinSeries.charEisensteinSeriesMFRaise_mem_modFormCharSpace`: membership
+  in the target-level character space.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_charEisensteinSeriesMFRaise`: level raising
+  substitutes $`q \mapsto q^t`.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_charEisensteinSeriesMFRaise_coeff`: the resulting
   coefficient formula.
-* `TauCeti.EisensteinSeries.isSupportedOnDvd_qExpansion_charEisensteinSeriesMFRaise`: the
-  `q`-expansion is supported on multiples of `t`.
+* {forward}`TauCeti.EisensteinSeries.isSupportedOnDvd_qExpansion_charEisensteinSeriesMFRaise`: the
+  $`q`-expansion is supported on multiples of $`t`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.5.
-* [T. Miyake, *Modular forms*][miyake1989], §7.1.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.5.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §7.1.
 -/
 
 public section
@@ -64,11 +67,11 @@ namespace TauCeti.EisensteinSeries
 variable {u v N t : ℕ} {k : ℤ} [NeZero N]
   (ψ : DirichletCharacter ℂ u) (φ : DirichletCharacter ℂ v)
 
-/-- The character Eisenstein series with raising parameter `t`:
-`G_k^{ψ,φ,t} = V_t G_k^{ψ,φ}`, viewed at any level `N` divisible by `tuv`.
+/-- The character Eisenstein series with raising parameter {lean}`t`:
+$`G_k^{\psi,\varphi,t} = V_t G_k^{\psi,\varphi}`, viewed at any level {lean}`N` divisible by $`tuv`.
 
-The underlying series is formed first at its natural level `uv` and then raised directly to
-level `N`. The divisibility hypothesis implies that both `t` and `uv` are nonzero. -/
+The underlying series is formed first at its natural level $`uv` and then raised directly to
+level {lean}`N`. The divisibility hypothesis implies that both {lean}`t` and $`uv` are nonzero. -/
 def charEisensteinSeriesMFRaise (t : ℕ) (hk : 3 ≤ k) (htuv : t * (u * v) ∣ N) :
     ModularForm ((Gamma1 N).map (mapGL ℝ)) k := by
   let _ : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -87,7 +90,7 @@ theorem charEisensteinSeriesMFRaise_eq_levelRaise (t : ℕ) (hk : 3 ≤ k)
       ModularForm.levelRaise t (Gamma1_map_le_conjAct_scaleGL_of_dvd htuv)
         (charEisensteinSeriesMF ψ φ hk dvd_rfl) := (rfl)
 
-/-- The raised character Eisenstein series is the base series evaluated at `t z`. -/
+/-- The raised character Eisenstein series is the base series evaluated at $`t z`. -/
 @[simp]
 theorem charEisensteinSeriesMFRaise_apply (hk : 3 ≤ k) (htuv : t * (u * v) ∣ N) (z : ℍ) :
     haveI : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -110,7 +113,9 @@ theorem charEisensteinSeriesMFRaise_apply_eq_tsum (hk : 3 ≤ k)
   rw [charEisensteinSeriesMFRaise_apply ψ φ hk htuv,
     charEisensteinSeriesMF_apply ψ φ hk dvd_rfl]
 
-/-- At `t = 1`, the raised series is the base series restricted from level `uv` to level `N`. -/
+/-- At $`t = 1`, the raised series is the base series restricted from level $`uv` to level
+{lean}`N`.
+-/
 @[simp]
 theorem charEisensteinSeriesMFRaise_one (hk : 3 ≤ k) (huv : u * v ∣ N) :
     haveI : NeZero (u * v) := NeZero.of_dvd huv
@@ -119,8 +124,8 @@ theorem charEisensteinSeriesMFRaise_one (hk : 3 ≤ k) (huv : u * v ∣ N) :
         (charEisensteinSeriesMF ψ φ hk dvd_rfl) := by
   rw [charEisensteinSeriesMFRaise, ModularForm.levelRaise_one]
 
-/-- The `q`-expansion of `G_k^{ψ,φ,t}` is obtained from that of `G_k^{ψ,φ}` by substituting
-`q ↦ q^t`. -/
+/-- The $`q`-expansion of $`G_k^{\psi,\varphi,t}` is obtained from that of $`G_k^{\psi,\varphi}` by
+substituting $`q \mapsto q^t`. -/
 @[simp]
 theorem qExpansion_charEisensteinSeriesMFRaise (hk : 3 ≤ k)
     (htuv : t * (u * v) ∣ N) :
@@ -137,7 +142,8 @@ theorem qExpansion_charEisensteinSeriesMFRaise (hk : 3 ≤ k)
     (Gamma1_map_le_conjAct_scaleGL_of_dvd htuv) _
 
 /-- The coefficient formula for a raised character Eisenstein series:
-`a_n(G_k^{ψ,φ,t}) = a_{n/t}(G_k^{ψ,φ})` when `t ∣ n`, and is zero otherwise. -/
+$`a_n(G_k^{\psi,\varphi,t}) = a_{n/t}(G_k^{\psi,\varphi})` when $`t \mid n`, and is zero otherwise.
+-/
 theorem qExpansion_charEisensteinSeriesMFRaise_coeff (hk : 3 ≤ k)
     (htuv : t * (u * v) ∣ N) (n : ℕ) :
     haveI : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -153,7 +159,7 @@ theorem qExpansion_charEisensteinSeriesMFRaise_coeff (hk : 3 ≤ k)
     (TauCeti.one_mem_strictPeriods_Gamma1_map (u * v))
     (Gamma1_map_le_conjAct_scaleGL_of_dvd htuv) _ n
 
-/-- The `q`-expansion of `G_k^{ψ,φ,t}` is supported on the multiples of `t`. -/
+/-- The $`q`-expansion of $`G_k^{\psi,\varphi,t}` is supported on the multiples of {lean}`t`. -/
 theorem isSupportedOnDvd_qExpansion_charEisensteinSeriesMFRaise (hk : 3 ≤ k)
     (htuv : t * (u * v) ∣ N) :
     haveI : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -166,8 +172,9 @@ theorem isSupportedOnDvd_qExpansion_charEisensteinSeriesMFRaise (hk : 3 ≤ k)
     (TauCeti.one_mem_strictPeriods_Gamma1_map (u * v))
     (Gamma1_map_le_conjAct_scaleGL_of_dvd htuv) _
 
-/-- **Character-space membership after raising.** At every target level `N` divisible by `tuv`,
-`G_k^{ψ,φ,t}` lies in `M_k(N, ψφ)`, with both characters raised directly to level `N`. -/
+/-- *Character-space membership after raising.* At every target level {lean}`N` divisible by $`tuv`,
+$`G_k^{\psi,\varphi,t}` lies in $`M_k(N, \psi\varphi)`, with both characters raised directly to
+level {lean}`N`. -/
 theorem charEisensteinSeriesMFRaise_mem_modFormCharSpace (hk : 3 ≤ k)
     (htuv : t * (u * v) ∣ N) :
     charEisensteinSeriesMFRaise ψ φ t hk htuv ∈ modFormCharSpace k
@@ -184,7 +191,7 @@ theorem charEisensteinSeriesMFRaise_mem_modFormCharSpace (hk : 3 ≤ k)
   exact hraise
 
 /-- The parity obstruction survives level raising: if
-`ψ(-1) φ(-1) ≠ (-1)^k`, then every raised series is zero. -/
+$`\psi(-1) \varphi(-1) \ne (-1)^k`, then every raised series is zero. -/
 theorem charEisensteinSeriesMFRaise_eq_zero (hk : 3 ≤ k) (htuv : t * (u * v) ∣ N)
     (hpar : ψ (-1) * φ (-1) ≠ (-1) ^ k) :
     charEisensteinSeriesMFRaise ψ φ t hk htuv = 0 := by

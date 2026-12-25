@@ -22,44 +22,49 @@ import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Deri
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Interior
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.VerticalCancel
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stokes' theorem on the truncated fundamental domain
 
-Let `G : ℂ → ℂ` be real `C¹` on the upper half-plane, of period `1`, and invariant in weight two
-under `S`: `G (-1 / z) = z² G z`. Then `G(z) dz` is a one-form on `ℍ` invariant under `SL(2, ℤ)`,
-and the complex Green formula on the boundary contour `TauCeti.ModularForm.fdBoundary H` of the
-truncated fundamental domain `ModularGroup.truncatedFundamentalDomain H` gives
+Let $`G : \mathbb{C} \to \mathbb{C}` be real $`C^1` on the upper half-plane, of period $`1`, and
+invariant in weight two under $`S`: $`G (-1 / z) = z^2 G z`. Then $`G(z)\,dz` is a one-form on
+$`\mathbb{H}` invariant under $`\operatorname{SL}(2, \mathbb{Z})`, and the complex Green formula on
+the boundary contour {forward_lean}`TauCeti.ModularForm.fdBoundary H` of the truncated fundamental
+domain {forward_lean}`ModularGroup.truncatedFundamentalDomain H` gives
 
-`∫_{-1/2}^{1/2} G(x + iH) dx = -2i ∫_{𝒟_H} \bar∂G`
+$`\int_{-1/2}^{1/2} G(x + iH)\,dx = -2i \int_{\mathcal{D}_H} \bar\partial G`
 
-for every height `H > 1`. The two verticals of the contour cancel by periodicity
-(`TauCeti.ModularForm.intervalIntegral_fdBoundarySegment4_eq_neg_segment1`), and the two halves of
-the arc by the `S`-invariance (`TauCeti.ModularForm.intervalIntegral_fdBoundary_arc_eq_zero`), so
-only the top edge is left, traversed from left to right; the contour winds `-1` around the
-interior of the domain.
+for every height $`H > 1`. The two verticals of the contour cancel by periodicity
+({name}`TauCeti.ModularForm.intervalIntegral_fdBoundarySegment4_eq_neg_segment1`), and the two
+halves of the arc by the $`S`-invariance
+({forward}`TauCeti.ModularForm.intervalIntegral_fdBoundary_arc_eq_zero`), so only the top edge is
+left, traversed from left to right; the contour winds $`-1` around the interior of the domain.
 
-If moreover `G` tends to `0` at `i∞`, uniformly for `|Re z| ≤ 1/2`, the integral of `\bar∂G` over
-the truncated domain tends to `0` as `H → ∞`. When `\bar∂G = c ψ` for a constant `c ≠ 0` and a
-function `ψ ≥ 0`, the integrals of `ψ` increase with `H`, so they all vanish, and `ψ` vanishes on
-the interior `𝒟ᵒ` of the fundamental domain
-(`TauCeti.ModularForm.eqOn_zero_of_conjWirtingerDeriv_eq_mul`). This is the analytic step of
-Petersson detection of period cocycles: for the integrand built from the Eichler integrals of two
-cusp forms, `ψ` is the Petersson density of the first one.
+If moreover $`G` tends to $`0` at $`i\infty`, uniformly for $`|\operatorname{Re} z| \le 1/2`, the
+integral of $`\bar\partial G` over the truncated domain tends to $`0` as $`H \to \infty`. When
+$`\bar\partial G = c \psi` for a constant $`c \ne 0` and a function $`\psi \ge 0`, the integrals of
+$`\psi` increase with $`H`, so they all vanish, and $`\psi` vanishes on the interior
+$`\mathcal{D}^o` of the fundamental domain
+({forward}`TauCeti.ModularForm.eqOn_zero_of_conjWirtingerDeriv_eq_mul`). This is the analytic step
+of Petersson detection of period cocycles: for the integrand built from the Eichler integrals of two
+cusp forms, $`\psi` is the Petersson density of the first one.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.intervalIntegral_fdBoundary_arc_eq_zero`: the arc integral of an
-  `S`-invariant one-form vanishes.
-* `TauCeti.ModularForm.intervalIntegral_add_mul_I_eq_setIntegral_conjWirtingerDeriv`: Stokes'
-  theorem on the truncated fundamental domain.
-* `TauCeti.ModularForm.tendsto_setIntegral_conjWirtingerDeriv`: the integral of `\bar∂G` over the
-  truncated domain tends to `0` when `G` decays at `i∞`.
-* `TauCeti.ModularForm.eqOn_zero_of_conjWirtingerDeriv_eq_mul`: positivity.
+* {forward}`TauCeti.ModularForm.intervalIntegral_fdBoundary_arc_eq_zero`: the arc integral of an
+  $`S`-invariant one-form vanishes.
+* {forward}`TauCeti.ModularForm.intervalIntegral_add_mul_I_eq_setIntegral_conjWirtingerDeriv`:
+  Stokes' theorem on the truncated fundamental domain.
+* {forward}`TauCeti.ModularForm.tendsto_setIntegral_conjWirtingerDeriv`: the integral of
+  $`\bar\partial G` over the truncated domain tends to $`0` when $`G` decays at $`i\infty`.
+* {forward}`TauCeti.ModularForm.eqOn_zero_of_conjWirtingerDeriv_eq_mul`: positivity.
 
 ## References
 
-* Wiese, *Computational arithmetic of modular forms*, Proposition 6.14, pp. 69–70.
+* Wiese, _Computational arithmetic of modular forms_, Proposition 6.14, pp. 69–70.
 -/
 
 public section
@@ -71,9 +76,9 @@ namespace TauCeti
 
 namespace ModularForm
 
-/-- The arc integral of a weight-two `S`-invariant one-form vanishes: the reflection
-`t ↦ 4 - t` of the arc is `z ↦ -1 / z`, which carries `φ(z) dz` to itself and reverses the
-orientation. -/
+/-- The arc integral of a weight-two $`S`-invariant one-form vanishes: the reflection
+$`t \mapsto 4 - t` of the arc is $`z \mapsto -1 / z`, which carries $`\varphi(z) dz` to itself and
+reverses the orientation. -/
 theorem intervalIntegral_fdBoundary_arc_eq_zero {φ : ℂ → ℂ}
     (hS : ∀ z : ℂ, 0 < z.im → φ (-1 / z) = z ^ 2 * φ z) (H : ℝ) :
     ∫ t in (1 : ℝ)..3, deriv (fdBoundary H) t • φ (fdBoundary H t) = 0 := by
@@ -96,8 +101,9 @@ theorem intervalIntegral_fdBoundary_arc_eq_zero {φ : ℂ → ℂ}
   rw [intervalIntegral.integral_neg] at h2
   linear_combination (h1.trans h2) / 2
 
-/-- The contour integral of an `SL(2, ℤ)`-invariant one-form along the boundary of the truncated
-fundamental domain is the integral along its top edge, from left to right. -/
+/-- The contour integral of an $`\operatorname{SL}(2, \mathbb{Z})`-invariant one-form along the
+boundary of the truncated fundamental domain is the integral along its top edge, from left to right.
+-/
 private theorem intervalIntegral_fdBoundary_eq {G : ℂ → ℂ}
     (hG : ContinuousOn G {z | 0 < z.im}) (hT : Periodic G 1)
     (hS : ∀ z : ℂ, 0 < z.im → G (-1 / z) = z ^ 2 * G z) {H : ℝ} (hH : Real.sqrt 3 / 2 ≤ H) :
@@ -135,7 +141,7 @@ private theorem intervalIntegral_fdBoundary_eq {G : ℂ → ℂ}
     intervalIntegral_fdBoundary_arc_eq_zero hS H, ← hg, htop]
   ring
 
-/-- The boundary contour winds `-1` around the points of the open truncated fundamental domain,
+/-- The boundary contour winds $`-1` around the points of the open truncated fundamental domain,
 which it avoids. -/
 private theorem windingNumber_fdBoundary_of_lt {H : ℝ} (hH : 1 < H) {z : ℂ} (hz : 0 < z.im)
     (hiH : z.im < H) (hre : |z.re| < 1 / 2) (hn : 1 < ‖z‖) :
@@ -143,8 +149,8 @@ private theorem windingNumber_fdBoundary_of_lt {H : ℝ} (hH : 1 < H) {z : ℂ} 
   ⟨fun ⟨t, _, ht⟩ ↦ fdBoundary_ne_of_abs_re_lt_half_of_one_lt_norm_of_im_lt hre hn hiH t ht,
     windingNumber_fdBoundary_eq_neg_one_of_interior hH hn hre hz hiH⟩
 
-/-- Almost everywhere on `ℍ`, the winding weight of the boundary contour is minus the indicator
-of the truncated fundamental domain. -/
+/-- Almost everywhere on $`\mathbb{H}`, the winding weight of the boundary contour is minus the
+indicator of the truncated fundamental domain. -/
 private theorem ae_windingWeight_fdBoundary_eq {H : ℝ} (hH : 1 < H) (φ : ℂ → ℂ)
     (hac : AbsolutelyContinuousOnInterval (fdBoundary H) 0 5)
     (hcl : fdBoundary H 0 = fdBoundary H 5) :
@@ -182,9 +188,10 @@ private theorem ae_windingWeight_fdBoundary_eq {H : ℝ} (hH : 1 < H) (φ : ℂ 
           (by rwa [ModularGroup.coe_truncatedFundamentalDomain])]
       simp
 
-/-- **Stokes' theorem on the truncated fundamental domain.** For `G` real `C¹` on `ℍ`, of
-period `1` and invariant in weight two under `S`, the integral of `G` along the top edge of the
-truncated fundamental domain is `-2i` times the integral of `\bar∂G` over the domain. -/
+/-- *Stokes' theorem on the truncated fundamental domain.* For {lean}`G` real $`C^1` on
+$`\mathbb{H}`, of period $`1` and invariant in weight two under $`S`, the integral of {lean}`G`
+along the top edge of the truncated fundamental domain is $`-2i` times the integral of
+$`\bar\partial G` over the domain. -/
 theorem intervalIntegral_add_mul_I_eq_setIntegral_conjWirtingerDeriv
     {G : ℂ → ℂ} (hG : ContDiffOn ℝ 1 G {z | 0 < z.im}) (hT : Periodic G 1)
     (hS : ∀ z : ℂ, 0 < z.im → G (-1 / z) = z ^ 2 * G z) {H : ℝ} (hH : 1 < H) :
@@ -216,8 +223,10 @@ theorem intervalIntegral_add_mul_I_eq_setIntegral_conjWirtingerDeriv
   rw [hgreen]
   ring
 
-/-- If `G` tends to `0` at `i∞` uniformly for `|Re z| ≤ 1/2`, the integral of `\bar∂G` over the
-truncated fundamental domain of height `H` tends to `0` as `H → ∞`. -/
+/-- If {lean}`G` tends to $`0` at $`i\infty` uniformly for $`|\operatorname{Re} z| \le 1/2`, the
+integral of $`\bar\partial G` over the truncated fundamental domain of height $`H` tends to $`0` as
+$`H \to \infty`.
+-/
 theorem tendsto_setIntegral_conjWirtingerDeriv {G : ℂ → ℂ}
     (hG : ContDiffOn ℝ 1 G {z | 0 < z.im}) (hT : Periodic G 1)
     (hS : ∀ z : ℂ, 0 < z.im → G (-1 / z) = z ^ 2 * G z)
@@ -251,9 +260,10 @@ theorem tendsto_setIntegral_conjWirtingerDeriv {G : ℂ → ℂ}
   rw [intervalIntegral_add_mul_I_eq_setIntegral_conjWirtingerDeriv hG hT hS hH, ← mul_assoc,
     inv_mul_cancel₀ (by simp), one_mul]
 
-/-- **Positivity.** If `\bar∂G = c ψ` on `ℍ` for a constant `c ≠ 0` and a function `ψ ≥ 0`, where
-`G` satisfies the hypotheses of `TauCeti.ModularForm.tendsto_setIntegral_conjWirtingerDeriv`, then
-`ψ` vanishes on the open fundamental domain `𝒟ᵒ`. Since `G` is `C¹`, `ψ` is continuous. -/
+/-- *Positivity.* If $`\bar\partial G = c \psi` on $`\mathbb{H}` for a constant $`c \ne 0` and a
+function $`\psi \ge 0`, where {lean}`G` satisfies the hypotheses of
+{name}`TauCeti.ModularForm.tendsto_setIntegral_conjWirtingerDeriv`, then {lean}`ψ` vanishes on the
+open fundamental domain $`\mathcal{D}^o`. Since {lean}`G` is $`C^1`, {lean}`ψ` is continuous. -/
 theorem eqOn_zero_of_conjWirtingerDeriv_eq_mul {G : ℂ → ℂ}
     (hG : ContDiffOn ℝ 1 G {z | 0 < z.im}) (hT : Periodic G 1)
     (hS : ∀ z : ℂ, 0 < z.im → G (-1 / z) = z ^ 2 * G z)

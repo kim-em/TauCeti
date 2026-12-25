@@ -9,21 +9,23 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Normalized
 public import TauCeti.NumberTheory.DirichletCharacter.LValues
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 
+set_option doc.verso true
+
 /-!
 # Bernoulli constant coefficients of character Eisenstein series
 
-For weight `k ≥ 3` and characters satisfying `ψ(-1) φ(-1) = (-1)ᵏ`, the normalized character
-Eisenstein series has constant coefficient `-Bₖ,φ / (2k)` when the first character has modulus
-one, and zero otherwise. The second character `φ` must be primitive; the first character `ψ`
-need not be primitive.
+For weight $`k \ge 3` and characters satisfying $`\psi(-1) \varphi(-1) = (-1)^k`, the normalized
+character Eisenstein series has constant coefficient $`-B_k,\varphi / (2k)` when the first character
+has modulus one, and zero otherwise. The second character $`\varphi` must be primitive; the first
+character $`\psi` need not be primitive.
 
 Together with the twisted-divisor positive coefficients, this identifies the full Fourier
 expansion. A positive level raise preserves the constant coefficient.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Theorem 4.5.1.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 4, equation (4.1).
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Theorem 4.5.1.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 4, equation (4.1).
 -/
 
 public noncomputable section
@@ -38,7 +40,7 @@ variable {u v N t k : ℕ} [NeZero N]
   (ψ : DirichletCharacter ℂ u) (φ : DirichletCharacter ℂ v)
 
 /-- The constant coefficient of the normalized character Eisenstein series is
-`-Bₖ,φ / (2k)` when the first modulus is one, and zero otherwise. Primitivity is needed
+$`-B_k,\varphi / (2k)` when the first modulus is one, and zero otherwise. Primitivity is needed
 only for the second character. -/
 -- Rewrite before simplification normalizes a concrete weight's dependent integer cast.
 @[simp↓]

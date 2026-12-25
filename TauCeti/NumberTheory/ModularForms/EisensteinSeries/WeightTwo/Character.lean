@@ -10,56 +10,67 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Character
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Weighted
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight-two Eisenstein series with character
 
-For Dirichlet characters `ψ` modulo `u` and `φ` modulo `v` and a level `N` with `u v ∣ N`, the
-Eisenstein series with character of Diamond–Shurman §4.5 in weight two,
-`G₂^{ψ,φ}(z) = ∑_{(c, d)} ψ(c) φ⁻¹(d) (c v z + d)⁻²`. In weight `k ≥ 3` it is
-`TauCeti.EisensteinSeries.charEisensteinSeriesMF`, the residue-weighted series of the weight
-`TauCeti.EisensteinSeries.charWeight N ψ φ`. In weight two that series does not converge
-absolutely, and we use instead the weight-two series `TauCeti.EisensteinSeries.weightedG2` of the
-same weight, built from Weierstrass division values.
+For Dirichlet characters $`\psi` modulo $`u` and $`\varphi` modulo $`v` and a level $`N` with
+$`u v \mid N`, the Eisenstein series with character of Diamond–Shurman §4.5 in weight two,
+$`G_2^{\psi,\varphi}(z) = \sum_{(c, d)} \psi(c) \varphi^{-1}(d) (c v z + d)^{-2}`. In weight
+$`k \ge 3` it is {name}`TauCeti.EisensteinSeries.charEisensteinSeriesMF`, the residue-weighted
+series of the weight {forward_lean}`TauCeti.EisensteinSeries.charWeight N ψ φ`. In weight two that
+series does not converge absolutely, and we use instead the weight-two series
+{name}`TauCeti.EisensteinSeries.weightedG2` of the same weight, built from Weierstrass division
+values.
 
-Unless `ψ` and `φ` are both trivial the weight has total mass zero
-(`TauCeti.EisensteinSeries.sum_charWeight_eq_zero`), so the weight-two series is the series
-`∑_x w(x) (x₀ z + x₁)⁻²` over integer pairs itself, summed over the translates of a fundamental box
-of residues modulo `N`, with no regularization
-(`TauCeti.EisensteinSeries.hasSum_charG2MF`). When `ψ` and `φ` are both trivial, at any moduli,
-the series over integer pairs is not modular, and `TauCeti.EisensteinSeries.charG2MF` is instead
-the regularized series of `TauCeti.EisensteinSeries.hasSum_weightedG2`, not the classical
-`G₂^{ψ,φ}` above. At level one, the classical series `∑ (c z + d)⁻²` is replaced by the corrected
-combination `TauCeti.EisensteinSeries.correctedE2`.
+Unless $`\psi` and $`\varphi` are both trivial the weight has total mass zero
+({name}`TauCeti.EisensteinSeries.sum_charWeight_eq_zero`), so the weight-two series is the series
+$`\sum_x w(x) (x_0 z + x_1)^{-2}` over integer pairs itself, summed over the translates of a
+fundamental box of residues modulo $`N`, with no regularization
+({forward}`TauCeti.EisensteinSeries.hasSum_charG2MF`). When $`\psi` and $`\varphi` are both trivial,
+at any moduli, the series over integer pairs is not modular, and
+{forward}`TauCeti.EisensteinSeries.charG2MF` is instead the regularized series of
+{name}`TauCeti.EisensteinSeries.hasSum_weightedG2`, not the classical $`G_2^{\psi,\varphi}` above.
+At level one, the classical series $`\sum (c z + d)^{-2}` is replaced by the corrected combination
+{name (scope := "TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Basic")}`TauCeti.EisensteinSeries.correctedE2`.
 
-The transformation law under `Γ₀(N)` is that of weight `k ≥ 3`, since the slash action on the
-weight-two series changes the weight by the same rule: slashing by `γ ∈ Γ₀(N)` with lower-right
-entry `d` multiplies the series by `ψ(d) φ(d)`. Hence the series is a modular form for `Γ₁(N)` in
-the nebentypus space `M₂(N, ψφ)`, zero unless `ψ(-1) φ(-1) = 1`. Raising by `t` with `t u v ∣ N`,
-`G₂^{ψ,φ,t}(z) = G₂^{ψ,φ}(t z)` lies in `M₂(N, ψφ)` as well.
+The transformation law under $`\Gamma_0(N)` is that of weight $`k \ge 3`, since the slash action on
+the weight-two series changes the weight by the same rule: slashing by $`\gamma \in \Gamma_0(N)`
+with lower-right entry $`d` multiplies the series by $`\psi(d) \varphi(d)`. Hence the series is a
+modular form for $`\Gamma_1(N)` in the nebentypus space $`M_2(N, \psi\varphi)`, zero unless
+$`\psi(-1) \varphi(-1) = 1`. Raising by $`t` with $`t u v \mid N`,
+$`G_2^{\psi,\varphi,t}(z) = G_2^{\psi,\varphi}(t z)` lies in $`M_2(N, \psi\varphi)` as well.
 
 ## Main definitions
 
-* `TauCeti.EisensteinSeries.charG2MF`: `G₂^{ψ,φ}` as a modular form of weight two for `Γ₁(N)`.
-* `TauCeti.EisensteinSeries.charG2MFRaise`: its level raise `G₂^{ψ,φ,t}` to any level divisible
-  by `t u v`.
+* {forward}`TauCeti.EisensteinSeries.charG2MF`: $`G_2^{\psi,\varphi}` as a modular form of weight
+  two for $`\Gamma_1(N)`.
+* {forward}`TauCeti.EisensteinSeries.charG2MFRaise`: its level raise $`G_2^{\psi,\varphi,t}` to any
+  level divisible by $`t u v`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.hasSum_charG2MF`: for a nontrivial pair, the series over integer
-  pairs.
-* `TauCeti.EisensteinSeries.charG2MF_mem_modFormCharSpace`: `G₂^{ψ,φ} ∈ M₂(N, ψφ)`.
-* `TauCeti.EisensteinSeries.charG2MF_eq_zero`: it vanishes unless `ψ(-1) φ(-1) = 1`.
-* `TauCeti.EisensteinSeries.charG2MFRaise_mem_modFormCharSpace`: `G₂^{ψ,φ,t} ∈ M₂(N, ψφ)`.
-* `TauCeti.EisensteinSeries.qExpansion_charG2MFRaise_coeff`: raising by `t` substitutes
-  `q ↦ q^t`.
-* `TauCeti.EisensteinSeries.isSupportedOnDvd_qExpansion_charG2MFRaise`: the `q`-expansion of the
-  raised series is supported on multiples of `t`.
+* {forward}`TauCeti.EisensteinSeries.hasSum_charG2MF`: for a nontrivial pair, the series over
+  integer pairs.
+* {forward}`TauCeti.EisensteinSeries.charG2MF_mem_modFormCharSpace`:
+  $`G_2^{\psi,\varphi} \in M_2(N, \psi\varphi)`.
+* {forward}`TauCeti.EisensteinSeries.charG2MF_eq_zero`: it vanishes unless
+  $`\psi(-1) \varphi(-1) = 1`.
+* {forward}`TauCeti.EisensteinSeries.charG2MFRaise_mem_modFormCharSpace`:
+  $`G_2^{\psi,\varphi,t} \in M_2(N, \psi\varphi)`.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_charG2MFRaise_coeff`: raising by $`t` substitutes
+  $`q \mapsto q^t`.
+* {forward}`TauCeti.EisensteinSeries.isSupportedOnDvd_qExpansion_charG2MFRaise`: the $`q`-expansion
+  of the raised series is supported on multiples of $`t`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.5, §4.6.
-* [T. Miyake, *Modular forms*][miyake1989], §7.1, §7.2.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.5,
+  §4.6.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §7.1, §7.2.
 -/
 
 public section
@@ -75,8 +86,9 @@ namespace TauCeti.EisensteinSeries
 
 variable {u v N t : ℕ} (ψ : DirichletCharacter ℂ u) (φ : DirichletCharacter ℂ v)
 
-/-- **The weight-two transformation law**: for `γ ∈ Γ₀(N)` with lower-right entry `d`, the
-weight-two series of the weight `charWeight N ψ φ` satisfies `G ∣[2] γ = ψ(d) φ(d) • G`. -/
+/-- *The weight-two transformation law*: for $`\gamma \in \Gamma_0(N)` with lower-right entry $`d`,
+the weight-two series of the weight {lean}`charWeight N ψ φ` satisfies
+$`G \mid[2] \gamma = \psi(d) \varphi(d) \cdot G`. -/
 theorem weightedG2_charWeight_slash [NeZero N] (huv : u * v ∣ N) {γ : SL(2, ℤ)}
     (hγ : γ ∈ Gamma0 N) :
     weightedG2 (charWeight N ψ φ) ∣[(2 : ℤ)] γ =
@@ -88,11 +100,12 @@ theorem weightedG2_charWeight_slash [NeZero N] (huv : u * v ∣ N) {γ : SL(2, �
 
 variable [NeZero N]
 
-/-- The weight-two Eisenstein series `G₂^{ψ,φ}` with characters `ψ` modulo `u` and `φ` modulo
-`v`, as a modular form of weight two for `Γ₁(N)`, where `u v ∣ N`: the weight-two series
-`weightedG2` of the weight `charWeight N ψ φ`. Unless `ψ` and `φ` are both trivial it is the series
-`∑_{x ∈ ℤ², v ∣ x₀} ψ(x₀ / v) φ⁻¹(x₁) (x₀ z + x₁)⁻²` summed over translates of a box of residues
-(`hasSum_charG2MF`). -/
+/-- The weight-two Eisenstein series $`G_2^{\psi,\varphi}` with characters {lean}`ψ` modulo
+{lean}`u` and {lean}`φ` modulo {lean}`v`, as a modular form of weight two for $`\Gamma_1(N)`, where
+$`u v \mid N`: the weight-two series {name}`weightedG2` of the weight {lean}`charWeight N ψ φ`.
+Unless {lean}`ψ` and {lean}`φ` are both trivial it is the series
+$`\sum_{x \in \mathbb{Z}^2, v \mid x_0} \psi(x_0 / v) \varphi^{-1}(x_1) (x_0 z + x_1)^{-2}` summed
+over translates of a box of residues ({forward}`hasSum_charG2MF`). -/
 def charG2MF (huv : u * v ∣ N) : ModularForm ((Gamma1 N).map (mapGL ℝ)) 2 :=
   ModularForm.ofSlashInvariant Subgroup.IsArithmetic.isCusp_of_isCusp
     (weightedG2MF (charWeight N ψ φ)) fun _ hγ ↦ by
@@ -101,15 +114,17 @@ def charG2MF (huv : u * v ∣ N) : ModularForm ((Gamma1 N).map (mapGL ℝ)) 2 :=
         (fun _ hg ↦ weightedG2_charWeight_slash ψ φ huv hg) hγ
 
 /-- The weight-two Eisenstein series with character is the weight-two series of
-`charWeight N ψ φ`. -/
+{lean}`charWeight N ψ φ`. -/
 @[simp]
 lemma coe_charG2MF (huv : u * v ∣ N) : ⇑(charG2MF ψ φ huv) = weightedG2 (charWeight N ψ φ) := by
   rw [charG2MF, ModularForm.coe_ofSlashInvariant, coe_weightedG2MF]
 
-/-- **The weight-two Eisenstein series with character as a series**: unless `ψ` and `φ` are both
-trivial, `G₂^{ψ,φ}(z) = ∑_y ∑_a w(ã - N y) ((ã - N y)₀ z + (ã - N y)₁)⁻²`, with `ã` the least
-nonnegative representatives of the residue pair `a` and `w(x) = ψ(x₀ / v) φ⁻¹(x₁)` if `v ∣ x₀`
-and `0` otherwise, the series over `y` converging absolutely. -/
+/-- *The weight-two Eisenstein series with character as a series*: unless {lean}`ψ` and {lean}`φ`
+are both trivial,
+$`G_2^{\psi,\varphi}(z) = \sum_y \sum_a w(\tilde{a} - N y) \left((\tilde{a} - N y)_0 z + (\tilde{a} - N y)_1\right)^{-2}`,
+with {forward_lean}`ã` the least nonnegative representatives of the residue pair $`a` and
+$`w(x) = \psi(x_0 / v) \varphi^{-1}(x_1)` if $`v \mid x_0` and $`0` otherwise, the series over $`y`
+converging absolutely. -/
 theorem hasSum_charG2MF (huv : u * v ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1) (z : ℍ) :
     HasSum (fun y : Fin 2 → ℤ ↦ ∑ a : Fin 2 → ZMod N,
         (if (v : ℤ) ∣ (a 0).val - N * y 0 then
@@ -126,8 +141,8 @@ theorem hasSum_charG2MF (huv : u * v ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1) (z : ℍ
   conv_rhs => rw [← ha, charWeight_intCast ψ φ huv]
   simp [nsmul_eq_mul]
 
-/-- **The nebentypus of the weight-two Eisenstein series with character**:
-`G₂^{ψ,φ} ∈ M₂(N, ψφ)`, the characters being raised to level `N`. -/
+/-- *The nebentypus of the weight-two Eisenstein series with character*:
+$`G_2^{\psi,\varphi} \in M_2(N, \psi\varphi)`, the characters being raised to level {lean}`N`. -/
 theorem charG2MF_mem_modFormCharSpace (huv : u * v ∣ N) :
     charG2MF ψ φ huv ∈ modFormCharSpace 2
       (ψ.changeLevel (dvd_of_mul_right_dvd huv) *
@@ -136,8 +151,8 @@ theorem charG2MF_mem_modFormCharSpace (huv : u * v ∣ N) :
   rw [coe_charG2MF]
   exact weightedG2_charWeight_slash ψ φ huv hg
 
-/-- **Parity**: the weight-two Eisenstein series with character vanishes unless
-`ψ(-1) φ(-1) = 1`. -/
+/-- *Parity*: the weight-two Eisenstein series with character vanishes unless
+$`\psi(-1) \varphi(-1) = 1`. -/
 theorem charG2MF_eq_zero (huv : u * v ∣ N) (h : ψ (-1) * φ (-1) ≠ 1) : charG2MF ψ φ huv = 0 := by
   have hmem := charG2MF_mem_modFormCharSpace ψ φ huv
   rwa [modFormCharSpace_eq_bot_of_char_neg_one_ne, Submodule.mem_bot] at hmem
@@ -145,9 +160,10 @@ theorem charG2MF_eq_zero (huv : u * v ∣ N) (h : ψ (-1) * φ (-1) ≠ 1) : cha
 
 /-! ### Raising the level -/
 
-/-- The weight-two Eisenstein series with character and raising parameter `t`:
-`G₂^{ψ,φ,t} = V_t G₂^{ψ,φ}`, viewed at any level `N` divisible by `t u v`. The series is formed at
-its natural level `u v` and raised directly to level `N`. -/
+/-- The weight-two Eisenstein series with character and raising parameter {lean}`t`:
+$`G_2^{\psi,\varphi,t} = V_t G_2^{\psi,\varphi}`, viewed at any level {lean}`N` divisible by
+$`t u v`. The series is formed at its natural level $`u v` and raised directly to level {lean}`N`.
+-/
 def charG2MFRaise (t : ℕ) (htuv : t * (u * v) ∣ N) :
     ModularForm ((Gamma1 N).map (mapGL ℝ)) 2 := by
   let _ : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -163,7 +179,7 @@ theorem charG2MFRaise_eq_levelRaise (t : ℕ) (htuv : t * (u * v) ∣ N) :
       ModularForm.levelRaise t (Gamma1_map_le_conjAct_scaleGL_of_dvd htuv)
         (charG2MF ψ φ dvd_rfl) := (rfl)
 
-/-- The raised series is the series at its natural level evaluated at `t z`. -/
+/-- The raised series is the series at its natural level evaluated at $`t z`. -/
 @[simp]
 theorem charG2MFRaise_apply (htuv : t * (u * v) ∣ N) (z : ℍ) :
     haveI : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -173,8 +189,8 @@ theorem charG2MFRaise_apply (htuv : t * (u * v) ∣ N) (z : ℍ) :
   let _ : NeZero (u * v) := NeZero.of_dvd (dvd_of_mul_left_dvd htuv)
   rw [charG2MFRaise, ModularForm.levelRaise_apply]
 
-/-- At `t = 1`, the raised series is the series at its natural level `u v` restricted to level
-`N`. -/
+/-- At $`t = 1`, the raised series is the series at its natural level $`u v` restricted to level
+{lean}`N`. -/
 @[simp]
 theorem charG2MFRaise_one (huv : u * v ∣ N) :
     haveI : NeZero (u * v) := NeZero.of_dvd huv
@@ -182,8 +198,9 @@ theorem charG2MFRaise_one (huv : u * v ∣ N) :
       ModularForm.restrict (Gamma1_map_le_Gamma1_map_of_dvd huv) (charG2MF ψ φ dvd_rfl) := by
   rw [charG2MFRaise, ModularForm.levelRaise_one]
 
-/-- **The nebentypus after raising**: at every level `N` divisible by `t u v`,
-`G₂^{ψ,φ,t} ∈ M₂(N, ψφ)`, with both characters raised directly to level `N`. -/
+/-- *The nebentypus after raising*: at every level {lean}`N` divisible by $`t u v`,
+$`G_2^{\psi,\varphi,t} \in M_2(N, \psi\varphi)`, with both characters raised directly to level
+{lean}`N`. -/
 theorem charG2MFRaise_mem_modFormCharSpace (htuv : t * (u * v) ∣ N) :
     charG2MFRaise ψ φ t htuv ∈ modFormCharSpace 2
       (ψ.changeLevel ((dvd_mul_right u v).trans ((dvd_mul_left (u * v) t).trans htuv)) *
@@ -196,7 +213,7 @@ theorem charG2MFRaise_mem_modFormCharSpace (htuv : t * (u * v) ∣ N) :
   exact ModularForm.levelRaise_mem_modFormCharSpace_of_dvd htuv _
     (charG2MF_mem_modFormCharSpace (N := u * v) ψ φ dvd_rfl)
 
-/-- **Parity after raising**: if `ψ(-1) φ(-1) ≠ 1`, every raised series is zero. -/
+/-- *Parity after raising*: if $`\psi(-1) \varphi(-1) \ne 1`, every raised series is zero. -/
 theorem charG2MFRaise_eq_zero (htuv : t * (u * v) ∣ N) (h : ψ (-1) * φ (-1) ≠ 1) :
     charG2MFRaise ψ φ t htuv = 0 := by
   let _ : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -205,7 +222,8 @@ theorem charG2MFRaise_eq_zero (htuv : t * (u * v) ∣ N) (h : ψ (-1) * φ (-1) 
   dsimp only
   rw [charG2MF_eq_zero ψ φ dvd_rfl h, ModularForm.levelRaise_zero]
 
-/-- The `q`-expansion of `G₂^{ψ,φ,t}` is that of `G₂^{ψ,φ}` with `q ↦ q^t`. -/
+/-- The $`q`-expansion of $`G_2^{\psi,\varphi,t}` is that of $`G_2^{\psi,\varphi}` with
+$`q \mapsto q^t`. -/
 @[simp]
 theorem qExpansion_charG2MFRaise (htuv : t * (u * v) ∣ N) :
     haveI : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -219,8 +237,8 @@ theorem qExpansion_charG2MFRaise (htuv : t * (u * v) ∣ N) :
     (TauCeti.one_mem_strictPeriods_Gamma1_map (u * v))
     (Gamma1_map_le_conjAct_scaleGL_of_dvd htuv) _
 
-/-- The coefficients of `G₂^{ψ,φ,t}`: `a_n(G₂^{ψ,φ,t}) = a_{n/t}(G₂^{ψ,φ})` when `t ∣ n`, and
-`0` otherwise. -/
+/-- The coefficients of $`G_2^{\psi,\varphi,t}`:
+$`a_n(G_2^{\psi,\varphi,t}) = a_{n/t}(G_2^{\psi,\varphi})` when $`t \mid n`, and $`0` otherwise. -/
 theorem qExpansion_charG2MFRaise_coeff (htuv : t * (u * v) ∣ N) (n : ℕ) :
     haveI : NeZero (u * v) := NeZero.of_dvd (dvd_of_mul_left_dvd htuv)
     (qExpansion 1 (charG2MFRaise ψ φ t htuv)).coeff n =
@@ -233,7 +251,7 @@ theorem qExpansion_charG2MFRaise_coeff (htuv : t * (u * v) ∣ N) (n : ℕ) :
     (TauCeti.one_mem_strictPeriods_Gamma1_map (u * v))
     (Gamma1_map_le_conjAct_scaleGL_of_dvd htuv) _ n
 
-/-- The `q`-expansion of `G₂^{ψ,φ,t}` is supported on the multiples of `t`. -/
+/-- The $`q`-expansion of $`G_2^{\psi,\varphi,t}` is supported on the multiples of {lean}`t`. -/
 theorem isSupportedOnDvd_qExpansion_charG2MFRaise (htuv : t * (u * v) ∣ N) :
     haveI : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
     PowerSeries.IsSupportedOnDvd t (qExpansion 1 (charG2MFRaise ψ φ t htuv)) := by

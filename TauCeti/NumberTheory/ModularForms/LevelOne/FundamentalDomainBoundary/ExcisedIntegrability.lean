@@ -8,28 +8,32 @@ module
 public import TauCeti.Analysis.Calculus.LogDeriv
 public import TauCeti.Analysis.Contour.Curve.ExcisedIntegrability
 public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The excised boundary integrand is integrable
 
-`intervalIntegral_excised_logDeriv_fdBoundary` assembles the excised boundary integral from
-integrability *assumed* on `[0, 1]`, `[1, 2]` and `[4, 5]`. This file discharges that assumption,
-for any subinterval of `[0, 5]` at once.
+{name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.ExcisedAssembly")}`TauCeti.ModularForm.intervalIntegral_excised_logDeriv_fdBoundary`
+assembles the excised boundary integral from integrability _assumed_ on $`[0, 1]`, $`[1, 2]` and
+$`[4, 5]`. This file discharges that assumption, for any subinterval of $`[0, 5]` at once.
 
 Both inputs the general criterion needs are available for the boundary contour: it is piecewise
-`C¹` (`isPiecewiseC1On_fdBoundary`), which makes its derivative interval-integrable, and off the
-excision the form is analytic and nonvanishing *at the contour points themselves*, so its
-logarithmic derivative is analytic there (`AnalyticAt.logDeriv`) and in particular
-continuous.
+$`C^1`
+({name (full := TauCeti.ModularForm.isPiecewiseC1On_fdBoundary)}`isPiecewiseC1On_fdBoundary`), which
+makes its derivative interval-integrable, and off the excision the form is analytic and nonvanishing
+_at the contour points themselves_, so its logarithmic derivative is analytic there
+({name}`AnalyticAt.logDeriv`) and in particular continuous.
 
-The analyticity hypothesis is stated **along the contour** rather than on an open set containing
+The analyticity hypothesis is stated *along the contour* rather than on an open set containing
 the fundamental domain, because that is all the proof uses. Keeping it contour-local is what lets
 the excision set here stay separate from the divisor set of the argument principle.
 
 ## Main results
 
-* `TauCeti.ModularForm.intervalIntegrable_excised_deriv_smul_logDeriv_comp_ofComplex_fdBoundary`:
-  the excised boundary integrand is interval-integrable on any subinterval of `[0, 5]`.
+* {forward}`TauCeti.ModularForm.intervalIntegrable_excised_deriv_smul_logDeriv_comp_ofComplex_fdBoundary`:
+  the excised boundary integrand is interval-integrable on any subinterval of $`[0, 5]`.
 -/
 
 public section
@@ -42,12 +46,13 @@ namespace TauCeti
 
 namespace ModularForm
 
-/-- **The excised boundary integrand is integrable.** Off the excision the form is analytic and
+/-- *The excised boundary integrand is integrable.* Off the excision the form is analytic and
 nonvanishing at the contour points, so its logarithmic derivative is continuous there; the contour
-is piecewise `C¹`, so its derivative is interval-integrable, and `TauCeti.Contour`'s criterion
+is piecewise $`C^1`, so its derivative is interval-integrable, and TauCeti.Contour's criterion
 applies.
 
-`hε` is needed to know that a point at distance `≥ ε` from every centre is not itself a centre. -/
+{lean}`hε` is needed to know that a point at distance $`\ge \varepsilon` from every centre is not
+itself a centre. -/
 theorem intervalIntegrable_excised_deriv_smul_logDeriv_comp_ofComplex_fdBoundary {g : ℂ → ℂ}
     {H ε : ℝ} (hε : 0 < ε) {S : Finset ℂ}
     {a b : ℝ} (hab : uIcc a b ⊆ Icc (0 : ℝ) 5)

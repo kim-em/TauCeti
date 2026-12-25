@@ -8,44 +8,52 @@ module
 public import TauCeti.NumberTheory.ModularForms.HalfIntegral.Basic
 public import TauCeti.NumberTheory.ModularForms.SturmBound
 import TauCeti.NumberTheory.ModularForms.JacobiTheta.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of modular forms of half-integral weight
 
-Let `θ(z) = jacobiTheta (2 * z)` and `j(γ, z) = θ(γ z) / θ(z)`. If `f` has weight `k + 1/2` and
-`g` has weight `l + 1/2` on `Γ`, then for `γ = (a b; c d) ∈ Γ ∩ Γ₀(4)`,
+Let $`\theta(z) = \operatorname{jacobiTheta}(2 \cdot z)` and
+$`j(\gamma, z) = \theta(\gamma z) / \theta(z)`. If $`f` has weight $`k + 1/2` and $`g` has weight
+$`l + 1/2` on $`\Gamma`, then for
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma \cap \Gamma_0(4)`,
 
-  `f(γ z) g(γ z) = j(γ, z)^{2(k+l+1)} f(z) g(z) = χ₄(d)^{k+l+1} (c z + d)^{k+l+1} f(z) g(z)`
+  $`f(\gamma z) g(\gamma z) = j(\gamma, z)^{2(k+l+1)} f(z) g(z) = \chi_4(d)^{k+l+1} (c z + d)^{k+l+1} f(z) g(z)`
 
-by the theta multiplier square law `j(γ, z)² = χ₄(d) (c z + d)`. So `f g` transforms in integral
-weight `k + l + 1` with the character `χ₄(d)^{k+l+1}`, which is trivial on `Γ₁(4)`, and its cusp
-quotients are the products of those of `f` and `g`. Hence `f g` is a modular form of weight
-`k + l + 1` on `Γ ∩ Γ₁(4)`.
+by the theta multiplier square law $`j(\gamma, z)^2 = \chi_4(d) (c z + d)`. So $`f g` transforms in
+integral weight $`k + l + 1` with the character $`\chi_4(d)^{k+l+1}`, which is trivial on
+$`\Gamma_1(4)`, and its cusp quotients are the products of those of $`f` and $`g`. Hence $`f g` is a
+modular form of weight $`k + l + 1` on $`\Gamma \cap \Gamma_1(4)`.
 
-Multiplying by `θ` itself (the case `g = θ`, `l = 0`) is an injective linear map from forms of
-weight `k + 1/2` on `Γ` to modular forms of weight `k + 1` on `Γ ∩ Γ₁(4)`, injective because `θ`
-has no zero on `ℍ`. When `Γ` has finite index in `SL(2, ℤ)`, so does `Γ ∩ Γ₁(4)`, and the
-finite-dimensionality of integral-weight modular forms passes to `HalfIntegralForm k Γ`.
+Multiplying by $`\theta` itself (the case $`g = \theta`, $`l = 0`) is an injective linear map from
+forms of weight $`k + 1/2` on $`\Gamma` to modular forms of weight $`k + 1` on
+$`\Gamma \cap \Gamma_1(4)`, injective because $`\theta` has no zero on $`\mathbb{H}`. When $`\Gamma`
+has finite index in $`\operatorname{SL}(2, \mathbb{Z})`, so does $`\Gamma \cap \Gamma_1(4)`, and the
+finite-dimensionality of integral-weight modular forms passes to
+{forward_lean (ns := TauCeti.HalfIntegralForm.BoundedAtCusps)}`HalfIntegralForm k Γ`.
 
 ## Main definitions
 
-* `TauCeti.HalfIntegralForm.mul`: the product of forms of weights `k + 1/2` and `l + 1/2` on `Γ`,
-  a modular form of weight `k + l + 1` on `Γ ∩ Γ₁(4)`.
-* `TauCeti.HalfIntegralForm.mulTheta`: multiplication by `θ`, a linear map to modular forms of
-  weight `k + 1` on `Γ ∩ Γ₁(4)`.
+* {forward}`TauCeti.HalfIntegralForm.mul`: the product of forms of weights $`k + 1/2` and $`l + 1/2`
+  on $`\Gamma`, a modular form of weight $`k + l + 1` on $`\Gamma \cap \Gamma_1(4)`.
+* {forward}`TauCeti.HalfIntegralForm.mulTheta`: multiplication by $`\theta`, a linear map to modular
+  forms of weight $`k + 1` on $`\Gamma \cap \Gamma_1(4)`.
 
 ## Main results
 
-* `TauCeti.HalfIntegralForm.mul_slash_of_mem_Gamma0`: the product law
-  `(f g) ∣[k+l+1] γ = χ₄(d)^{k+l+1} f g` on `Γ ∩ Γ₀(4)`.
-* `TauCeti.HalfIntegralForm.mulTheta_injective`: multiplication by `θ` is injective.
-* `TauCeti.HalfIntegralForm.finiteDimensional`: `HalfIntegralForm k Γ` is finite-dimensional
-  when `Γ` has finite index in `SL(2, ℤ)`.
+* {forward}`TauCeti.HalfIntegralForm.mul_slash_of_mem_Gamma0`: the product law
+  $`(f g) \mid[k+l+1] \gamma = \chi_4(d)^{k+l+1} f g` on $`\Gamma \cap \Gamma_0(4)`.
+* {forward}`TauCeti.HalfIntegralForm.mulTheta_injective`: multiplication by $`\theta` is injective.
+* {forward}`TauCeti.HalfIntegralForm.finiteDimensional`:
+  {forward_lean (ns := TauCeti.HalfIntegralForm.BoundedAtCusps)}`HalfIntegralForm k Γ` is
+  finite-dimensional when $`\Gamma` has finite index in $`\operatorname{SL}(2, \mathbb{Z})`.
 
 ## References
 
-* G. Shimura, *On modular forms of half integral weight*, Ann. of Math. **97** (1973), §1.
-* N. Koblitz, *Introduction to Elliptic Curves and Modular Forms*, 2nd ed., Springer GTM 97,
+* G. Shimura, _On modular forms of half integral weight_, Ann. of Math. *97* (1973), §1.
+* N. Koblitz, _Introduction to Elliptic Curves and Modular Forms_, 2nd ed., Springer GTM 97,
   1993, Chapter IV, §1.
 -/
 
@@ -62,8 +70,8 @@ variable {k l : ℕ} {Γ : Subgroup SL(2, ℤ)}
 
 /-! ### The cusp condition for products -/
 
-/-- The norm of the weight-`k + l + 1` slash of a product is the product of the cusp quotients of
-`TauCeti.HalfIntegralForm.BoundedAtCusps` in weights `k + 1/2` and `l + 1/2`. -/
+/-- The norm of the weight-$`k + l + 1` slash of a product is the product of the cusp quotients of
+{name}`TauCeti.HalfIntegralForm.BoundedAtCusps` in weights $`k + 1/2` and $`l + 1/2`. -/
 theorem norm_mul_slash_apply (k l : ℕ) (f g : ℍ → ℂ) (A : SL(2, ℤ)) (z : ℍ) :
     ‖((f * g) ∣[(k + l + 1 : ℤ)] A) z‖ =
       ‖f (A • z)‖ / ‖denom A z‖ ^ ((2 * k + 1 : ℝ) / 2) *
@@ -75,9 +83,10 @@ theorem norm_mul_slash_apply (k l : ℕ) (f g : ℍ → ℂ) (A : SL(2, ℤ)) (z
   push_cast
   ring
 
-/-- **Products satisfy the integral-weight cusp condition.** If `f` satisfies the cusp condition in
-weight `k + 1/2` and `g` in weight `l + 1/2`, then every `SL(2, ℤ)`-translate of `f g` in weight
-`k + l + 1` is bounded at `i∞`. -/
+/-- *Products satisfy the integral-weight cusp condition.* If {lean}`f` satisfies the cusp condition
+in weight $`k + 1/2` and {lean}`g` in weight $`l + 1/2`, then every
+$`\operatorname{SL}(2, \mathbb{Z})`-translate of $`f g` in weight $`k + l + 1` is bounded at
+$`i\infty`. -/
 theorem BoundedAtCusps.isBoundedAtImInfty_mul_slash {f g : ℍ → ℂ} (hf : BoundedAtCusps k f)
     (hg : BoundedAtCusps l g) (A : SL(2, ℤ)) :
     IsBoundedAtImInfty ((f * g) ∣[(k + l + 1 : ℤ)] A) := by
@@ -88,10 +97,11 @@ theorem BoundedAtCusps.isBoundedAtImInfty_mul_slash {f g : ℍ → ℂ} (hf : Bo
 
 /-! ### The transformation law of products -/
 
-/-- **The transformation law of a product of functions.** Let `γ = (a b; c d) ∈ Γ₀(4)`. If
-`f(γ z) = u j(γ, z)^{2k+1} f(z)` and `g(γ z) = v j(γ, z)^{2l+1} g(z)` for all `z ∈ ℍ`, then
-`f g` transforms in weight `k + l + 1` with the factor `u v χ₄(d)^{k+l+1}`:
-`(f g) ∣[k+l+1] γ = u v χ₄(d)^{k+l+1} f g`. -/
+/-- *The transformation law of a product of functions.* Let
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_0(4)`. If
+$`f(\gamma z) = u j(\gamma, z)^{2k+1} f(z)` and $`g(\gamma z) = v j(\gamma, z)^{2l+1} g(z)` for all
+$`z \in \mathbb{H}`, then $`f g` transforms in weight $`k + l + 1` with the factor
+$`u v \chi_4(d)^{k+l+1}`: $`(f g) \mid[k+l+1] \gamma = u v \chi_4(d)^{k+l+1} f g`. -/
 theorem mul_slash_of_apply_smul {f g : ℍ → ℂ} {γ : SL(2, ℤ)} (hγ₀ : γ ∈ Gamma0 4) {u v : ℂ}
     (hf : ∀ z, f (γ • z) = u * thetaAutomorphy γ z ^ (2 * k + 1) * f z)
     (hg : ∀ z, g (γ • z) = v * thetaAutomorphy γ z ^ (2 * l + 1) * g z) :
@@ -112,17 +122,20 @@ theorem mul_slash_of_apply_smul {f g : ℍ → ℂ} {γ : SL(2, ℤ)} (hγ₀ : 
   norm_cast
   ring
 
-/-- **The transformation law of a product.** For forms `f` of weight `k + 1/2` and `g` of weight
-`l + 1/2` on `Γ` and `γ = (a b; c d) ∈ Γ ∩ Γ₀(4)`, the product `f g` transforms in weight
-`k + l + 1` with the character `χ₄(d)^{k+l+1}`: `(f g) ∣[k+l+1] γ = χ₄(d)^{k+l+1} f g`. -/
+/-- *The transformation law of a product.* For forms {lean}`f` of weight $`k + 1/2` and {lean}`g` of
+weight $`l + 1/2` on {lean}`Γ` and
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma \cap \Gamma_0(4)`, the product
+$`f g` transforms in weight $`k + l + 1` with the character $`\chi_4(d)^{k+l+1}`:
+$`(f g) \mid[k+l+1] \gamma = \chi_4(d)^{k+l+1} f g`. -/
 theorem mul_slash_of_mem_Gamma0 (f : HalfIntegralForm k Γ) (g : HalfIntegralForm l Γ)
     {γ : SL(2, ℤ)} (hγ : γ ∈ Γ) (hγ₀ : γ ∈ Gamma0 4) :
     (⇑f * ⇑g) ∣[(k + l + 1 : ℤ)] γ = (ZMod.χ₄ (γ 1 1 : ZMod 4) : ℂ) ^ (k + l + 1) • (⇑f * ⇑g) := by
   simpa using mul_slash_of_apply_smul hγ₀ (u := 1) (v := 1) (by simpa using f.apply_smul hγ)
     (by simpa using g.apply_smul hγ)
 
-/-- On `Γ ∩ Γ₁(4)` the character of `TauCeti.HalfIntegralForm.mul_slash_of_mem_Gamma0` is
-trivial: `(f g) ∣[k+l+1] γ = f g`. -/
+/-- On $`\Gamma \cap \Gamma_1(4)` the character of
+{name}`TauCeti.HalfIntegralForm.mul_slash_of_mem_Gamma0` is trivial:
+$`(f g) \mid[k+l+1] \gamma = f g`. -/
 theorem mul_slash_of_mem_Gamma1 (f : HalfIntegralForm k Γ) (g : HalfIntegralForm l Γ)
     {γ : SL(2, ℤ)} (hγ : γ ∈ Γ) (hγ₁ : γ ∈ Gamma1 4) :
     (⇑f * ⇑g) ∣[(k + l + 1 : ℤ)] γ = ⇑f * ⇑g := by
@@ -131,9 +144,10 @@ theorem mul_slash_of_mem_Gamma1 (f : HalfIntegralForm k Γ) (g : HalfIntegralFor
 
 /-! ### The product as an integral-weight modular form -/
 
-/-- **The product of two forms of half-integral weight.** For `f` of weight `k + 1/2` and `g` of
-weight `l + 1/2` on `Γ`, the product `f g` is a modular form of integral weight `k + l + 1` on
-`Γ ∩ Γ₁(4)` (`TauCeti.HalfIntegralForm.mul_slash_of_mem_Gamma1`). -/
+/-- *The product of two forms of half-integral weight.* For {lean}`f` of weight $`k + 1/2` and
+{lean}`g` of weight $`l + 1/2` on {lean}`Γ`, the product $`f g` is a modular form of integral weight
+$`k + l + 1` on $`\Gamma \cap \Gamma_1(4)`
+({name}`TauCeti.HalfIntegralForm.mul_slash_of_mem_Gamma1`). -/
 noncomputable def mul (f : HalfIntegralForm k Γ) (g : HalfIntegralForm l Γ) :
     ModularForm (Γ ⊓ Gamma1 4 : Subgroup SL(2, ℤ)) (k + l + 1) where
   toFun := f * g
@@ -151,27 +165,27 @@ noncomputable def mul (f : HalfIntegralForm k Γ) (g : HalfIntegralForm l Γ) :
 theorem coe_mul (f : HalfIntegralForm k Γ) (g : HalfIntegralForm l Γ) : ⇑(f.mul g) = ⇑f * ⇑g :=
   (rfl)
 
-/-- The values of `TauCeti.HalfIntegralForm.mul`. -/
+/-- The values of {name}`TauCeti.HalfIntegralForm.mul`. -/
 theorem mul_apply (f : HalfIntegralForm k Γ) (g : HalfIntegralForm l Γ) (z : ℍ) :
     f.mul g z = f z * g z :=
   (rfl)
 
-/-- `TauCeti.HalfIntegralForm.mul` is additive in the first factor. -/
+/-- {name}`TauCeti.HalfIntegralForm.mul` is additive in the first factor. -/
 protected theorem add_mul (f₁ f₂ : HalfIntegralForm k Γ) (g : HalfIntegralForm l Γ) :
     (f₁ + f₂).mul g = f₁.mul g + f₂.mul g :=
   ModularForm.ext fun z ↦ add_mul (f₁ z) (f₂ z) (g z)
 
-/-- `TauCeti.HalfIntegralForm.mul` is additive in the second factor. -/
+/-- {name}`TauCeti.HalfIntegralForm.mul` is additive in the second factor. -/
 protected theorem mul_add (f : HalfIntegralForm k Γ) (g₁ g₂ : HalfIntegralForm l Γ) :
     f.mul (g₁ + g₂) = f.mul g₁ + f.mul g₂ :=
   ModularForm.ext fun z ↦ mul_add (f z) (g₁ z) (g₂ z)
 
-/-- `TauCeti.HalfIntegralForm.mul` commutes with scalars in the first factor. -/
+/-- {name}`TauCeti.HalfIntegralForm.mul` commutes with scalars in the first factor. -/
 protected theorem smul_mul (c : ℂ) (f : HalfIntegralForm k Γ) (g : HalfIntegralForm l Γ) :
     (c • f).mul g = c • f.mul g :=
   ModularForm.ext fun z ↦ mul_assoc c (f z) (g z)
 
-/-- `TauCeti.HalfIntegralForm.mul` commutes with scalars in the second factor. -/
+/-- {name}`TauCeti.HalfIntegralForm.mul` commutes with scalars in the second factor. -/
 protected theorem mul_smul (c : ℂ) (f : HalfIntegralForm k Γ) (g : HalfIntegralForm l Γ) :
     f.mul (c • g) = c • f.mul g :=
   ModularForm.ext fun z ↦ mul_left_comm (f z) c (g z)
@@ -186,11 +200,12 @@ protected theorem zero_mul (g : HalfIntegralForm l Γ) : (0 : HalfIntegralForm k
 protected theorem mul_zero (f : HalfIntegralForm k Γ) : f.mul (0 : HalfIntegralForm l Γ) = 0 :=
   ModularForm.ext fun z ↦ mul_zero (f z)
 
-/-! ### Multiplication by `θ` and finite-dimensionality -/
+/-! ### Multiplication by $`\theta` and finite-dimensionality -/
 
-/-- **Multiplication by `θ`**: the linear map `f ↦ f θ` from forms of weight `k + 1/2` on `Γ` to
-modular forms of weight `k + 1` on `Γ ∩ Γ₁(4)`, where `θ(z) = jacobiTheta (2 * z)`. It is
-`TauCeti.HalfIntegralForm.mul` with the weight-`1/2` form `θ`. -/
+/-- *Multiplication by $`\theta`*: the linear map $`f \mapsto f \theta` from forms of weight
+$`k + 1/2` on {lean}`Γ` to modular forms of weight $`k + 1` on $`\Gamma \cap \Gamma_1(4)`, where
+$`\theta(z) = \operatorname{jacobiTheta}(2 \cdot z)`. It is {name}`TauCeti.HalfIntegralForm.mul`
+with the weight-$`1/2` form $`\theta`. -/
 noncomputable def mulTheta :
     HalfIntegralForm k Γ →ₗ[ℂ] ModularForm (Γ ⊓ Gamma1 4 : Subgroup SL(2, ℤ)) (k + 1) where
   toFun f := ModularForm.mcast (by simp) (f.mul (thetaPow 0))
@@ -202,7 +217,7 @@ noncomputable def mulTheta :
     simp only [ModularForm.mcast_apply, HalfIntegralForm.smul_mul, smul_apply,
       RingHom.id_apply]
 
-/-- The values of `TauCeti.HalfIntegralForm.mulTheta`: `(f θ)(z) = f(z) θ(z)`. -/
+/-- The values of {name}`TauCeti.HalfIntegralForm.mulTheta`: $`(f \theta)(z) = f(z) \theta(z)`. -/
 @[simp]
 theorem mulTheta_apply (f : HalfIntegralForm k Γ) (z : ℍ) :
     mulTheta f z = f z * jacobiTheta (2 * (z : ℂ)) := by
@@ -210,15 +225,15 @@ theorem mulTheta_apply (f : HalfIntegralForm k Γ) (z : ℍ) :
     thetaPow_apply]
   simp
 
-/-- **Multiplication by `θ` is injective**, since `θ` has no zero on `ℍ`. -/
+/-- *Multiplication by $`\theta` is injective*, since $`\theta` has no zero on $`\mathbb{H}`. -/
 theorem mulTheta_injective : Function.Injective (mulTheta (k := k) (Γ := Γ)) := fun f g h ↦
   ext fun z ↦ mul_right_cancel₀ (jacobiTheta_two_mul_ne_zero z) <| by
     rw [← mulTheta_apply, ← mulTheta_apply, h]
 
-/-- **Finite-dimensionality.** On a subgroup `Γ` of finite index in `SL(2, ℤ)`, the space of
-modular forms of weight `k + 1/2` is finite-dimensional: multiplication by `θ` embeds it into the
-finite-dimensional space of modular forms of weight `k + 1` on the finite-index subgroup
-`Γ ∩ Γ₁(4)`. -/
+/-- *Finite-dimensionality.* On a subgroup {lean}`Γ` of finite index in
+$`\operatorname{SL}(2, \mathbb{Z})`, the space of modular forms of weight $`k + 1/2` is
+finite-dimensional: multiplication by $`\theta` embeds it into the finite-dimensional space of
+modular forms of weight $`k + 1` on the finite-index subgroup $`\Gamma \cap \Gamma_1(4)`. -/
 instance finiteDimensional [Γ.FiniteIndex] : FiniteDimensional ℂ (HalfIntegralForm k Γ) :=
   Module.Finite.of_injective mulTheta mulTheta_injective
 

@@ -12,45 +12,50 @@ import TauCeti.Algebra.QuadraticDiscriminant
 import TauCeti.NumberTheory.BinaryQuadraticForm.OfMatrix
 import TauCeti.NumberTheory.BinaryQuadraticForm.Reflection
 import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elliptic trace fibres of Popa–Zagier's explicit element
 
-Let `TauCeti.PopaZagier.weight M` be twelve times the coefficient of the integral matrix `M` in
-Popa and Zagier's explicit Hecke element, their eq. (15). If `t² - 4 n = -D < 0`, then
+Let {forward_lean}`TauCeti.PopaZagier.weight M` be twelve times the coefficient of the integral
+matrix $`M` in Popa and Zagier's explicit Hecke element, their eq. (15). If $`t^2 - 4 n = -D < 0`,
+then
 
-`∑_{tr M = t, det M = n} weight M = -12 H(D)`,
+$`\sum_{\operatorname{tr} M = t,\ \det M = n} \operatorname{weight}(M) = -12 H(D)`,
 
-the sum running over all integral matrices of trace `t` and determinant `n`, where `H` is the
-Hurwitz class number `TauCeti.hurwitzClassNumber`. In Popa and Zagier's normalisation: the
-coefficients of their element sum to `-H(4 n - t²)` over every elliptic trace fibre. The trace of
-a matrix on the binary forms of degree `w` only depends on its trace and determinant
-(`TauCeti.trace_binaryFormRep_eq_dickson_eval`), so this identity is the input that evaluates the
-contribution of the elliptic matrices to the trace of the element on binary forms, the
-class-number terms `P_{w+2}(t, n) H(4 n - t²)` of the Eichler–Selberg trace formula.
+the sum running over all integral matrices of trace $`t` and determinant $`n`, where $`H` is the
+Hurwitz class number {name}`TauCeti.hurwitzClassNumber`. In Popa and Zagier's normalisation: the
+coefficients of their element sum to $`-H(4 n - t^2)` over every elliptic trace fibre. The trace of
+a matrix on the binary forms of degree $`w` only depends on its trace and determinant
+({name (scope := "TauCeti.NumberTheory.ModularForms.BinaryForms")}`TauCeti.trace_binaryFormRep_eq_dickson_eval`),
+so this identity is the input that evaluates the contribution of the elliptic matrices to the trace
+of the element on binary forms, the class-number terms $`P_{w+2}(t, n) H(4 n - t^2)` of the
+Eichler–Selberg trace formula.
 
 ## Main results
 
-* `TauCeti.PopaZagier.finsum_weight_traceDetFiber_eq_neg_twelve_mul_hurwitzClassNumber`: the
-  weights of the matrices of trace `t` and determinant `n` sum to `-12 H(D)` when
-  `t² - 4 n = -D < 0`.
+* {forward}`TauCeti.PopaZagier.finsum_weight_traceDetFiber_eq_neg_twelve_mul_hurwitzClassNumber`:
+  the weights of the matrices of trace $`t` and determinant $`n` sum to $`-12 H(D)` when
+  $`t^2 - 4 n = -D < 0`.
 
 ## Proof
 
-For `D = 4 n - t² > 0` every fibre of discriminant `-D` has positive determinant, so translating by
-`M ↦ M + 1` (`TauCeti.PopaZagier.finsum_weight_traceDetFiber_add_two`) applies at every step and
-reduces any elliptic fibre to one with `t ≤ -D`.
+For $`D = 4 n - t^2 > 0` every fibre of discriminant $`-D` has positive determinant, so translating
+by $`M \mapsto M + 1` ({name}`TauCeti.PopaZagier.finsum_weight_traceDetFiber_add_two`) applies at
+every step and reduces any elliptic fibre to one with $`t \le -D`.
 
-For `t ≤ -D` only the sums `T₃` and `T₄` contribute, with all their second-line inequalities
-automatic. Through `M ↦ Q_M` their matrices are the forms `⟨a', b', c'⟩` of discriminant `-D` with
-`0 ≤ -b' ≤ a' ≤ c'`, respectively `0 ≤ -b' ≤ c' ≤ a'`. Each of the two families is, with its
-weights, six times the weighted count of the reduced forms of discriminant `-D` that defines
-`H(D)`.
+For $`t \le -D` only the sums $`T_3` and $`T_4` contribute, with all their second-line inequalities
+automatic. Through $`M \mapsto Q_M` their matrices are the forms $`\langle a', b', c'\rangle` of
+discriminant $`-D` with $`0 \le -b' \le a' \le c'`, respectively $`0 \le -b' \le c' \le a'`. Each of
+the two families is, with its weights, six times the weighted count of the reduced forms of
+discriminant $`-D` that defines $`H(D)`.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §1 and §4, eq. (15).
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §1 and §4, eq. (15).
 -/
 
 public section
@@ -65,7 +70,8 @@ namespace PopaZagier
 
 variable {t n : ℤ}
 
-/-- For `t ≤ -D`, the third summand of the weight of `⟨a, b, c, d⟩` is a single chain weight. -/
+/-- For $`t \le -D`, the third summand of the weight of $`\langle a, b, c, d\rangle` is a single
+chain weight. -/
 private theorem weight₃_eq_of_le {a b c d D : ℤ} (hD : 0 < D)
     (hdisc : (a - d) ^ 2 + 4 * b * c = -D) (htr : a + d = t) (ht : t ≤ -D) :
     weight₃ a b c d = chainWeight₄ 0 (a - d) c (-b) := by
@@ -83,7 +89,8 @@ private theorem weight₃_eq_of_le {a b c d D : ℤ} (hD : 0 < D)
     have : c ≤ D := by nlinarith
     omega
 
-/-- For `t ≤ -D`, the fourth summand of the weight of `⟨a, b, c, d⟩` is a single chain weight. -/
+/-- For $`t \le -D`, the fourth summand of the weight of $`\langle a, b, c, d\rangle` is a single
+chain weight. -/
 private theorem weight₄_eq_of_le {a b c d D : ℤ} (hD : 0 < D)
     (hdisc : (a - d) ^ 2 + 4 * b * c = -D) (htr : a + d = t) (ht : t ≤ -D) :
     weight₄ a b c d = chainWeight₄ 0 (a - d) (-b) c := by
@@ -99,9 +106,10 @@ private theorem weight₄_eq_of_le {a b c d D : ℤ} (hD : 0 < D)
     omega
 
 open BinaryQuadraticForm in
-/-- For `t ≤ -D`, only `T₃` and `T₄` contribute to the weight of a matrix of trace `t` and
-determinant `n`, without their second-line conditions; in terms of `Q_M = ⟨a', b', c'⟩` their
-first lines are `0 ≤ -b' ≤ a' ≤ c'` and `0 ≤ -b' ≤ c' ≤ a'`. -/
+/-- For $`t \le -D`, only $`T_3` and $`T_4` contribute to the weight of a matrix of trace {lean}`t`
+and determinant {lean}`n`, without their second-line conditions; in terms of
+$`Q_M = \langle a', b', c'\rangle` their first lines are $`0 \le -b' \le a' \le c'` and
+$`0 \le -b' \le c' \le a'`. -/
 private theorem weight_eq_of_le {M : Matrix (Fin 2) (Fin 2) ℤ} {D : ℤ} (hD : 0 < D)
     (hM : M ∈ traceDetFiber (Fin 2) t n) (h : t ^ 2 - 4 * n = -D) (ht : t ≤ -D) :
     weight M = -(chainWeight₄ 0 (-(ofMatrix M).b) (ofMatrix M).a (ofMatrix M).c +
@@ -143,22 +151,24 @@ private theorem weight_eq_of_le {M : Matrix (Fin 2) (Fin 2) ℤ} {D : ℤ} (hD :
 
 /-! ### Reduced forms -/
 
-/-- Six times `reducedFormWeight f`. -/
+/-- Six times {lean}`reducedFormWeight f`. -/
 private def sixWeight (f : BinaryQuadraticForm ℤ) : ℤ :=
   if f.b = 0 ∧ f.a = f.c then 3 else if f.a = f.b ∧ f.b = f.c then 2 else 6
 
-/-- `sixWeight f` is six times `reducedFormWeight f`. -/
+/-- {lean}`sixWeight f` is six times {lean}`reducedFormWeight f`. -/
 private theorem six_mul_reducedFormWeight (f : BinaryQuadraticForm ℤ) :
     6 * reducedFormWeight f = sixWeight f := by
   unfold reducedFormWeight sixWeight
   split_ifs <;> norm_num
 
-/-- The involution `⟨a, b, c⟩ ↦ ⟨a, -b, c⟩` on the reduced forms with `0 < |b| < a < c`. -/
+/-- The involution $`\langle a, b, c\rangle \mapsto \langle a, -b, c\rangle` on the reduced forms
+with $`0 < |b| < a < c`. -/
 private def negMiddle (f : BinaryQuadraticForm ℤ) : BinaryQuadraticForm ℤ :=
   if 0 < |f.b| ∧ |f.b| < f.a ∧ f.a < f.c then ⟨f.a, -f.b, f.c⟩ else f
 
-/-- On a reduced form `⟨a, b, c⟩` of discriminant `-D`, `chainWeight₄ 0 b a c - sixWeight` is `6`
-if `0 < b < a < c`, `-6` if `0 < -b < a < c`, and `0` otherwise. -/
+/-- On a reduced form $`\langle a, b, c\rangle` of discriminant $`-D`, {name}`chainWeight₄` at
+$`0, b, a, c` minus {name}`sixWeight` is $`6` if $`0 < b < a < c`, $`-6` if $`0 < -b < a < c`, and
+$`0` otherwise. -/
 private theorem chainWeight₄_sub_sixWeight {D : ℕ} [NeZero D] {f : BinaryQuadraticForm ℤ}
     (hf : f ∈ reducedForms D) :
     chainWeight₄ 0 f.b f.a f.c - sixWeight f =
@@ -174,9 +184,10 @@ private theorem chainWeight₄_sub_sixWeight {D : ℕ} [NeZero D] {f : BinaryQua
   rcases h2.lt_or_eq with h'' | h'' <;>
   simp (disch := omega) only [ite_eq_left, ite_eq_right] <;> omega
 
-/-- The forms `⟨a, b, c⟩` with `0 ≤ b ≤ a ≤ c` of discriminant `-D`, counted with
-`chainWeight₄ 0 b a c`, are six times the weighted reduced forms: `⟨a, b, c⟩` with `0 < b < a < c`
-stands for the two reduced forms `⟨a, ±b, c⟩`. -/
+/-- The forms $`\langle a, b, c\rangle` with $`0 \le b \le a \le c` of discriminant $`-D`, counted
+with {forward_lean}`chainWeight₄ 0 b a c`, are six times the weighted reduced forms:
+$`\langle a, b, c\rangle` with $`0 < b < a < c` stands for the two reduced forms
+$`\langle a, \pm b, c\rangle`. -/
 private theorem sum_reducedForms_chainWeight₄ (D : ℕ) [NeZero D] :
     ∑ f ∈ reducedForms D, chainWeight₄ 0 f.b f.a f.c = ∑ f ∈ reducedForms D, sixWeight f := by
   rw [← sub_eq_zero, ← Finset.sum_sub_distrib]
@@ -213,7 +224,8 @@ private theorem sum_reducedForms_chainWeight₄ (D : ℕ) [NeZero D] :
       exact absurd hs hs'
     · rfl
 
-/-- The weighted count `sum_reducedForms_chainWeight₄` over all forms of discriminant `-D`. -/
+/-- The weighted count {name}`sum_reducedForms_chainWeight₄` over all forms of discriminant $`-D`.
+-/
 private theorem finsum_chainWeight₄_forms (D : ℕ) [NeZero D] :
     (Function.support fun f : {f : BinaryQuadraticForm ℤ // f.discrim = -(D : ℤ)} ↦
       chainWeight₄ 0 f.val.b f.val.a f.val.c).Finite ∧
@@ -235,20 +247,21 @@ private theorem finsum_chainWeight₄_forms (D : ℕ) [NeZero D] :
   exact (Finset.sum_subtype_of_mem (fun g : BinaryQuadraticForm ℤ ↦ chainWeight₄ 0 g.b g.a g.c)
     fun g hg ↦ ((mem_reducedForms (NeZero.ne D)).mp hg).1).trans (sum_reducedForms_chainWeight₄ D)
 
-/-- The matrices of trace `t` and determinant `n` and the forms of discriminant `t² - 4 n`. -/
+/-- The matrices of trace {lean}`t` and determinant {lean}`n` and the forms of discriminant
+$`t^2 - 4 n`. -/
 private def formEquiv {D : ℕ} (h : t ^ 2 - 4 * n = -D) :
     traceDetFiber (Fin 2) t n ≃ {f : BinaryQuadraticForm ℤ // f.discrim = -(D : ℤ)} :=
   (Equiv.subtypeEquivRight fun _ ↦ mem_traceDetFiber).trans
     ((BinaryQuadraticForm.ofMatrixEquiv t n).trans (Equiv.subtypeEquivRight fun _ ↦ by rw [h]))
 
-/-- `formEquiv h` sends a matrix `M` to its form `Q_M`. -/
+/-- {lean}`formEquiv h` sends a matrix {lean}`M` to its form $`Q_M`. -/
 private theorem coe_formEquiv {D : ℕ} (h : t ^ 2 - 4 * n = -D) (M : traceDetFiber (Fin 2) t n) :
     (formEquiv h M : BinaryQuadraticForm ℤ) = BinaryQuadraticForm.ofMatrix M.val := by
   simp [formEquiv]
 
 open BinaryQuadraticForm in
-/-- For `t ≤ -D`, the weights of the matrices of trace `t` and determinant `n` sum to `-12 H(D)`,
-in the form `-2 ∑ sixWeight`. -/
+/-- For $`t \le -D`, the weights of the matrices of trace {lean}`t` and determinant {lean}`n` sum to
+$`-12 H(D)`, in the form $`-2` times the sum of {name}`sixWeight`. -/
 private theorem finsum_weight_of_le {D : ℕ} [NeZero D] (h : t ^ 2 - 4 * n = -D)
     (ht : t ≤ -D) :
     ∑ᶠ M : traceDetFiber (Fin 2) t n, weight M.val =
@@ -289,13 +302,13 @@ private theorem finsum_weight_of_le {D : ℕ} [NeZero D] (h : t ^ 2 - 4 * n = -D
 
 /-! ### The elliptic fibres -/
 
-/-- **The elliptic trace fibres of Popa–Zagier's element.** If `t² - 4 n = -D < 0`, then the
-weights of the integral matrices of trace `t` and determinant `n` sum to `-12 H(D)`: the
+/-- *The elliptic trace fibres of Popa–Zagier's element.* If $`t^2 - 4 n = -D < 0`, then the weights
+of the integral matrices of trace {lean}`t` and determinant {lean}`n` sum to $`-12 H(D)`: the
 coefficients of Popa and Zagier's explicit element, a twelfth of the weights, sum to
-`-H(4 n - t²)` over the matrices of trace `t` and determinant `n`.
+$`-H(4 n - t^2)` over the matrices of trace {lean}`t` and determinant {lean}`n`.
 
-The hypothesis `D ≠ 0` is needed: for `t = 2 a` and `n = a²` with `a > 0` the weights sum to
-`2`, the weight of the scalar matrix `a • 1`, while `-12 H(0) = 1`. -/
+The hypothesis $`D \ne 0` is needed: for $`t = 2 a` and $`n = a^2` with $`a > 0` the weights sum to
+$`2`, the weight of the scalar matrix $`a \cdot 1`, while $`-12 H(0) = 1`. -/
 theorem finsum_weight_traceDetFiber_eq_neg_twelve_mul_hurwitzClassNumber {D : ℕ} [NeZero D]
     (h : t ^ 2 - 4 * n = -D) :
     ∑ᶠ M : traceDetFiber (Fin 2) t n, (weight M.val : ℚ) = -12 * hurwitzClassNumber D := by

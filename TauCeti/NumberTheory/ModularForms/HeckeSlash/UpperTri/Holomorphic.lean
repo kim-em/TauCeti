@@ -6,35 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper-triangular Hecke slash sum preserves holomorphy
 
-`heckeSlashUpperTri` is a finite sum of slashes by the upper-triangular representatives
-`upperTriRep p b` for `b : Fin p`. Because each representative is a rational matrix of positive
-determinant, each summand is holomorphic whenever the underlying function is, and hence so is the
-entire sum.
+{forward_lean (ns := HeckeRing.GL2)}`heckeSlashUpperTri` is a finite sum of slashes by the
+upper-triangular representatives {forward_lean (ns := HeckeRing.GL2)}`upperTriRep p b` for
+{forward_lean (ns := HeckeRing.GL2)}`(b : Fin p)`. Because each representative is a rational matrix
+of positive determinant, each summand is holomorphic whenever the underlying function is, and hence
+so is the entire sum.
 
 This is one of the analytic requirements for descending the upper-triangular Hecke sum to modular
-forms; the cusp conditions live in `UpperTri/Infty.lean` and `UpperTri/Cusps.lean`, and periodicity
-under `τ ↦ τ + 1` lives in `UpperTri/Periodic.lean`.
+forms; the cusp conditions live in
+{module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Infty` and
+{module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Cusps`, and periodicity
+under $`\tau \mapsto \tau + 1` lives in
+{module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Periodic`.
 
 ## Main results
 
-* `HeckeRing.GL2.mdifferentiable_heckeSlashUpperTri`: `heckeSlashUpperTri k p f` is holomorphic
-  when `f` is.
+* {forward}`HeckeRing.GL2.mdifferentiable_heckeSlashUpperTri`:
+  {forward_lean (ns := HeckeRing.GL2)}`heckeSlashUpperTri k p f` is holomorphic when $`f` is.
 
 ## Provenance
 
-The shape corresponds to the holomorphy step of `heckeT_p_ut` in the AINTLIB `LeanModularForms`
-project (Chris Birkbeck, Apache-2.0), `LeanModularForms/HeckeRIngs/GL2/AdjointTheory.lean` at
-commit `2baa76f742bdb4fb8ee323fabba41203bd390e08`. Stated here for `upperTriRep`, this
-repository's general-`n` family at `n = 2`.
+The shape corresponds to the holomorphy step of the source's upper-triangular Hecke operator in the
+AINTLIB LeanModularForms project (Chris Birkbeck, Apache-2.0),
+LeanModularForms/HeckeRIngs/GL2/AdjointTheory.lean at commit
+2baa76f742bdb4fb8ee323fabba41203bd390e08. Stated here for
+{forward_lean (ns := HeckeRing.GL2)}`upperTriRep`, this repository's general-$`n` family at
+$`n = 2`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.4.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.4.
 -/
 
 public section
@@ -47,7 +56,7 @@ namespace HeckeRing.GL2
 
 variable (k : ℤ) (p : ℕ)
 
-/-- **The upper-triangular slash sum of a holomorphic function is holomorphic.** -/
+/-- *The upper-triangular slash sum of a holomorphic function is holomorphic.* -/
 lemma mdifferentiable_heckeSlashUpperTri {f : ℍ → ℂ} (hf : MDiff f) :
     MDiff (heckeSlashUpperTri k p f) := by
   rw [heckeSlashUpperTri_def]

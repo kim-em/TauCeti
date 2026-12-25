@@ -12,83 +12,95 @@ public import TauCeti.NumberTheory.ModularForms.HeckeSlash.CuspRing
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Ring
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Trace
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The diamond operators are the Hecke operators of the `Γ₀(N)`-cosets
+# The diamond operators are the Hecke operators of the $`\Gamma_0(N)`-cosets
 
-`ModularForms/DiamondOperators.lean` builds `⟨d⟩` by hand, as slashing by any `Γ₀(N)` matrix
-with lower-right entry `d`, and shows the result is well defined on `M_k(Γ₁(N))` and on
-`S_k(Γ₁(N))`. `HeckeRing/GL2/Gamma1/DiamondCosets.lean` builds, from the same matrix, an
-element of the Hecke ring `𝕋 Δ₀(N) Γ₁(N) ℤ`. This file identifies the two:
+{module}`TauCeti.NumberTheory.ModularForms.DiamondOperators` builds $`\langle d\rangle` by hand, as
+slashing by any $`\Gamma_0(N)` matrix with lower-right entry $`d`, and shows the result is well
+defined on $`M_k(\Gamma_1(N))` and on $`S_k(\Gamma_1(N))`.
+{module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma1.DiamondCosets` builds, from the same matrix, an
+element of the Hecke ring $`\mathbb{T} \Delta_0(N) \Gamma_1(N) \mathbb{Z}`. This file identifies the
+two:
 
-`heckeSlashGamma1ModularFormEnd k (diamondCosetGamma1 N γ) = diamondOp k d`,
+$`\operatorname{heckeSlashGamma1ModularFormEnd}(k, \operatorname{diamondCosetGamma1}(N, \gamma)) = \operatorname{diamondOp}(k, d)`,
 
-and the same on cusp forms, and — through the `ℤ`-linear action of the Hecke ring — the
-unit-indexed form `heckeSlashGamma1RingModularFormLinearMap k (diamondHeckeElem N d) =
-diamondOp k d`, again on both modular and cusp forms. So the diamond operators are not a
-construction parallel to the Hecke operators: they are the Hecke operators of the double cosets
-`Γ₁(N) γ Γ₁(N)` with `γ ∈ Γ₀(N)`, and the identification is a theorem rather than a
-definition.
+and the same on cusp forms, and — through the $`\mathbb{Z}`-linear action of the Hecke ring — the
+unit-indexed form
+$`\operatorname{heckeSlashGamma1RingModularFormLinearMap}(k, \operatorname{diamondHeckeElem}(N, d)) = \operatorname{diamondOp}(k, d)`,
+again on both modular and cusp forms. So the diamond operators are not a construction parallel to
+the Hecke operators: they are the Hecke operators of the double cosets
+$`\Gamma_1(N) \gamma \Gamma_1(N)` with $`\gamma \in \Gamma_0(N)`, and the identification is a
+theorem rather than a definition.
 
 ## Why it is a one-term sum
 
-Slashing by a double coset means summing over its right cosets. A diamond coset has exactly
-one, `Γ₁(N) γ` (`HeckeRing.GL2.doubleCoset_out_diamondCosetGamma1_eq_iUnion_rightCosets`,
-which holds because `Γ₁(N)` is normal in `Γ₀(N)`), so the sum
-`heckeSlashSum k (diamondCosetGamma1 N γ) f` has a single summand `f ∣[k] γ` — and that is the
-defining formula of `⟨d⟩`. The only remaining step is the `ℚ`-to-`ℝ` bridge
-`ModularForm.rat_slash_mapGL`, since the Hecke triples live over `ℚ` and the slash action of a
-modular form over `ℝ`.
+Slashing by a double coset means summing over its right cosets. A diamond coset has exactly one,
+$`\Gamma_1(N) \gamma`
+({name}`HeckeRing.GL2.doubleCoset_out_diamondCosetGamma1_eq_iUnion_rightCosets`, which holds because
+$`\Gamma_1(N)` is normal in $`\Gamma_0(N)`), so the sum
+$`\operatorname{heckeSlashSum}(k, \operatorname{diamondCosetGamma1}(N, \gamma), f)` has a single
+summand $`f \mid[k] \gamma` — and that is the defining formula of $`\langle d\rangle`. The only
+remaining step is the $`\mathbb{Q}`-to-$`\mathbb{R}` bridge {name}`ModularForm.rat_slash_mapGL`,
+since the Hecke triples live over $`\mathbb{Q}` and the slash action of a modular form over
+$`\mathbb{R}`.
 
-Nothing here needs the choice-freeness of `⟨d⟩` to be reproved: both sides are computed at the
-same representative `γ`, and their independence of it is `DiamondOperators.lean`'s
-`coe_diamondOp` on one side and `HeckeRing.GL2.diamondCosetGamma1_eq_iff` on the other.
+Nothing here needs the choice-freeness of $`\langle d\rangle` to be reproved: both sides are
+computed at the same representative $`\gamma`, and their independence of it is
+{module}`TauCeti.NumberTheory.ModularForms.DiamondOperators`'s
+{name (full := TauCeti.coe_diamondOp)}`coe_diamondOp` on one side and
+{name}`HeckeRing.GL2.diamondCosetGamma1_eq_iff` on the other.
 
 ## The adjugate double coset
 
-For `n` prime to `N`, a Bézout identity supplies matrices `A ∈ Γ₀(N)` and `B ∈ Γ₁(N)` that
-factor `diag(n, 1)` as `B diag(1, n) A`. Reading this factorization through the trace description
-of a Hecke operator proves that the trace of the translate by `diag(n, 1)` is `⟨n⟩⁻¹ Tₙ`. This is
-the identity consumed by the Petersson-adjoint argument. This is the standard argument of
+For $`n` prime to $`N`, a Bézout identity supplies matrices $`A \in \Gamma_0(N)` and
+$`B \in \Gamma_1(N)` that factor $`\operatorname{diag}(n, 1)` as $`B \operatorname{diag}(1, n) A`.
+Reading this factorization through the trace description of a Hecke operator proves that the trace
+of the translate by $`\operatorname{diag}(n, 1)` is $`\langle n\rangle^{-1} T_n`. This is the
+identity consumed by the Petersson-adjoint argument. This is the standard argument of
 Diamond--Shurman, §5.5.
 
-## The diamond operators commute with `Tₙ`
+## The diamond operators commute with $`T_n`
 
-For `n` prime to `N`, every diamond label `d` is carried by a matrix `A ∈ Γ₀(N)` whose
-upper-right entry is divisible by `n`; then `diag(1, n) A = A' diag(1, n)` for a second matrix
-`A' ∈ Γ₀(N)` of the same label. Moving `A` through the trace description of `Tₙ` proves that
-`⟨d⟩` commutes with `Tₙ` (Diamond--Shurman, Proposition 5.2.4), which is used for the nebentypus
-specialization.
+For $`n` prime to $`N`, every diamond label $`d` is carried by a matrix $`A \in \Gamma_0(N)` whose
+upper-right entry is divisible by $`n`; then
+$`\operatorname{diag}(1, n) A = A' \operatorname{diag}(1, n)` for a second matrix
+$`A' \in \Gamma_0(N)` of the same label. Moving $`A` through the trace description of $`T_n` proves
+that $`\langle d\rangle` commutes with $`T_n` (Diamond--Shurman, Proposition 5.2.4), which is used
+for the nebentypus specialization.
 
 ## Main results
 
-* `HeckeRing.GL2.heckeSlashSum_diamondCosetGamma1`: the slash sum of a diamond coset is the
-  single slash `f ∣[k] γ`, for a form of any of the level-`Γ₁(N)` form classes.
-* `HeckeRing.GL2.heckeSlashGamma1ModularFormEnd_diamondCosetGamma1` and
-  `HeckeRing.GL2.heckeSlashGamma1CuspFormEnd_diamondCosetGamma1`: **the identification**, on
-  `M_k(Γ₁(N))` and on `S_k(Γ₁(N))`.
-* `HeckeRing.GL2.heckeSlashGamma1RingModularFormLinearMap_diamondHeckeElem` and
-  `HeckeRing.GL2.heckeSlashGamma1CuspRingLinearMap_diamondHeckeElem`: the same statement read on
-  the Hecke ring, at the unit-indexed element `⟨d⟩`.
-* `HeckeRing.GL2.isFiniteRelIndex_adjugate_natDiagGL`: the finite-relative-index instance
+* {forward}`HeckeRing.GL2.heckeSlashSum_diamondCosetGamma1`: the slash sum of a diamond coset is the
+  single slash $`f \mid[k] \gamma`, for a form of any of the level-$`\Gamma_1(N)` form classes.
+* {forward}`HeckeRing.GL2.heckeSlashGamma1ModularFormEnd_diamondCosetGamma1` and
+  {forward}`HeckeRing.GL2.heckeSlashGamma1CuspFormEnd_diamondCosetGamma1`: *the identification*, on
+  $`M_k(\Gamma_1(N))` and on $`S_k(\Gamma_1(N))`.
+* {forward}`HeckeRing.GL2.heckeSlashGamma1RingModularFormLinearMap_diamondHeckeElem` and
+  {forward}`HeckeRing.GL2.heckeSlashGamma1CuspRingLinearMap_diamondHeckeElem`: the same statement
+  read on the Hecke ring, at the unit-indexed element $`\langle d\rangle`.
+* {forward}`HeckeRing.GL2.isFiniteRelIndex_adjugate_natDiagGL`: the finite-relative-index instance
   needed to trace the adjugate translate.
-* `HeckeRing.GL2.trace_translate_adjugate_natDiagGL_eq_diamondOp_heckeTNat` and
-  `HeckeRing.GL2.trace_translate_adjugate_natDiagGL_eq_diamondOpCusp_heckeTCuspNat`: the
-  adjugate trace is `⟨n⟩⁻¹ Tₙ` on modular forms and on cusp forms.
-* `HeckeRing.GL2.commute_heckeTNat_diamondOp` and
-  `HeckeRing.GL2.commute_heckeTCuspNat_diamondOpCusp`: at every nonzero index, `Tₙ` commutes
-  with every diamond operator.
-* `HeckeRing.GL2.heckeSlashGamma1ModularFormEnd_diamondCosetGamma1_apply_of_mem_modFormCharSpace`
+* {forward}`HeckeRing.GL2.trace_translate_adjugate_natDiagGL_eq_diamondOp_heckeTNat` and
+  {forward}`HeckeRing.GL2.trace_translate_adjugate_natDiagGL_eq_diamondOpCusp_heckeTCuspNat`: the
+  adjugate trace is $`\langle n\rangle^{-1} T_n` on modular forms and on cusp forms.
+* {forward}`HeckeRing.GL2.commute_heckeTNat_diamondOp` and
+  {forward}`HeckeRing.GL2.commute_heckeTCuspNat_diamondOpCusp`: at every nonzero index, $`T_n`
+  commutes with every diamond operator.
+* {forward}`HeckeRing.GL2.heckeSlashGamma1ModularFormEnd_diamondCosetGamma1_apply_of_mem_modFormCharSpace`
   and its cusp-form counterpart: on a nebentypus space the diamond coset acts by the scalar
-  `χ(d)`.
+  $`\chi(d)`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   §§5.2 and 5.5.
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.5.4.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.4.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.5.4.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.4.
 -/
 
 public section
@@ -101,9 +113,9 @@ namespace HeckeRing.GL2
 
 variable {N : ℕ} [NeZero N] (k : ℤ) (g : ↥(Gamma0 N))
 
-/-- **The slash sum of a diamond coset is a single slash.** The double coset `Γ₁(N) γ Γ₁(N)`
-decomposes into the one right coset `Γ₁(N) γ`, so the Hecke sum attached to it has one
-summand. -/
+/-- *The slash sum of a diamond coset is a single slash.* The double coset
+$`\Gamma_1(N) \gamma \Gamma_1(N)` decomposes into the one right coset $`\Gamma_1(N) \gamma`, so the
+Hecke sum attached to it has one summand. -/
 @[simp] theorem heckeSlashSum_diamondCosetGamma1 {F : Type*} [FunLike F ℍ ℂ]
     [SlashInvariantFormClass F ((Gamma1 N).map (mapGL ℝ)) k] (f : F) :
     heckeSlashSum k (diamondCosetGamma1 N g) ⇑f = ⇑f ∣[k] (mapGL ℚ (g : SL(2, ℤ))) := by
@@ -113,9 +125,10 @@ summand. -/
     (fun _ _ _ ↦ Subsingleton.elim _ _) f).trans ?_
   simp
 
-/-- **The diamond operator on `M_k(Γ₁(N))` is the Hecke operator of the double coset
-`Γ₁(N) γ Γ₁(N)`.** Both sides are slashing by `γ`; the left-hand side arrives as a one-term
-Hecke sum over `GL₂(ℚ)`, the right-hand side as the definition of `⟨d⟩` over `GL₂(ℝ)`. -/
+/-- *The diamond operator on $`M_k(\Gamma_1(N))` is the Hecke operator of the double coset
+$`\Gamma_1(N) \gamma \Gamma_1(N)`.* Both sides are slashing by $`\gamma`; the left-hand side arrives
+as a one-term Hecke sum over $`\operatorname{GL}_2(\mathbb{Q})`, the right-hand side as the
+definition of $`\langle d\rangle` over $`\operatorname{GL}_2(\mathbb{R})`. -/
 @[simp] theorem heckeSlashGamma1ModularFormEnd_diamondCosetGamma1 :
     heckeSlashGamma1ModularFormEnd k (diamondCosetGamma1 N g) =
       diamondOp k ((Gamma0Map N).toHomUnits g) :=
@@ -123,8 +136,8 @@ Hecke sum over `GL₂(ℚ)`, the right-hand side as the definition of `⟨d⟩` 
     rw [coe_heckeSlashGamma1ModularFormEnd, heckeSlashSum_diamondCosetGamma1,
       ModularForm.rat_slash_mapGL, coe_diamondOp k _ g rfl]
 
-/-- **The diamond operator on `S_k(Γ₁(N))` is the Hecke operator of the double coset
-`Γ₁(N) γ Γ₁(N)`.** -/
+/-- *The diamond operator on $`S_k(\Gamma_1(N))` is the Hecke operator of the double coset
+$`\Gamma_1(N) \gamma \Gamma_1(N)`.* -/
 @[simp] theorem heckeSlashGamma1CuspFormEnd_diamondCosetGamma1 :
     heckeSlashGamma1CuspFormEnd k (diamondCosetGamma1 N g) =
       diamondOpCusp k ((Gamma0Map N).toHomUnits g) :=
@@ -132,9 +145,9 @@ Hecke sum over `GL₂(ℚ)`, the right-hand side as the definition of `⟨d⟩` 
     rw [coe_heckeSlashGamma1CuspFormEnd, heckeSlashSum_diamondCosetGamma1,
       ModularForm.rat_slash_mapGL, coe_diamondOpCusp k _ g rfl]
 
-/-- **On a nebentypus space the diamond coset acts by the scalar `χ(d)`.** This is the shape
-the character-space action of the Hecke ring consumes: on `M_k(N, χ)` the diamond direction of
-the ring contributes no new operator, only multiplication by `χ(d)`. -/
+/-- *On a nebentypus space the diamond coset acts by the scalar $`\chi(d)`.* This is the shape
+the character-space action of the Hecke ring consumes: on $`M_k(N, \chi)` the diamond direction of
+the ring contributes no new operator, only multiplication by $`\chi(d)`. -/
 theorem heckeSlashGamma1ModularFormEnd_diamondCosetGamma1_apply_of_mem_modFormCharSpace
     (χ : (ZMod N)ˣ →* ℂˣ) {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ modFormCharSpace k χ) :
@@ -143,7 +156,7 @@ theorem heckeSlashGamma1ModularFormEnd_diamondCosetGamma1_apply_of_mem_modFormCh
   rw [heckeSlashGamma1ModularFormEnd_diamondCosetGamma1]
   exact diamondOp_apply_of_mem_modFormCharSpace k χ _ hf
 
-/-- **On a nebentypus cusp-form space the diamond coset acts by the scalar `χ(d)`.** -/
+/-- *On a nebentypus cusp-form space the diamond coset acts by the scalar $`\chi(d)`.* -/
 theorem heckeSlashGamma1CuspFormEnd_diamondCosetGamma1_apply_of_mem_cuspFormCharSpace
     (χ : (ZMod N)ˣ →* ℂˣ) {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ cuspFormCharSpace k χ) :
@@ -152,19 +165,21 @@ theorem heckeSlashGamma1CuspFormEnd_diamondCosetGamma1_apply_of_mem_cuspFormChar
   rw [heckeSlashGamma1CuspFormEnd_diamondCosetGamma1]
   exact diamondOpCusp_apply_of_mem_cuspFormCharSpace k χ _ hf
 
-/-- **The diamond element of the Hecke ring acts by the diamond operator.** Read through the
-`ℤ`-linear action `heckeSlashGamma1RingModularFormLinearMap` of the Hecke ring on `M_k(Γ₁(N))`,
-the element `⟨d⟩` of `HeckeRing/GL2/Gamma1/DiamondCosets.lean` is the operator `⟨d⟩` of
-`ModularForms/DiamondOperators.lean`. -/
+/-- *The diamond element of the Hecke ring acts by the diamond operator.* Read through the
+$`\mathbb{Z}`-linear action {name}`heckeSlashGamma1RingModularFormLinearMap` of the Hecke ring on
+$`M_k(\Gamma_1(N))`, the element $`\langle d\rangle` of
+{module}`TauCeti.NumberTheory.HeckeRing.GL2.Gamma1.DiamondCosets` is the operator
+$`\langle d\rangle` of {module}`TauCeti.NumberTheory.ModularForms.DiamondOperators`. -/
 @[simp] theorem heckeSlashGamma1RingModularFormLinearMap_diamondHeckeElem (d : (ZMod N)ˣ) :
     heckeSlashGamma1RingModularFormLinearMap k (diamondHeckeElem N d) = diamondOp k d := by
   obtain ⟨γ, hγ⟩ := Gamma0Map_toHomUnits_surjective (N := N) d
   rw [diamondHeckeElem_eq_single γ hγ, heckeSlashGamma1RingModularFormLinearMap_single,
     heckeSlashGamma1ModularFormEnd_diamondCosetGamma1, hγ, one_smul]
 
-/-- **The diamond element of the Hecke ring acts on cusp forms by the diamond operator**: the
-cusp-form counterpart of `heckeSlashGamma1RingModularFormLinearMap_diamondHeckeElem`, read
-through the `ℤ`-linear action `heckeSlashGamma1CuspRingLinearMap` on `S_k(Γ₁(N))`. -/
+/-- *The diamond element of the Hecke ring acts on cusp forms by the diamond operator*: the
+cusp-form counterpart of {name}`heckeSlashGamma1RingModularFormLinearMap_diamondHeckeElem`, read
+through the $`\mathbb{Z}`-linear action {name}`heckeSlashGamma1CuspRingLinearMap` on
+$`S_k(\Gamma_1(N))`. -/
 @[simp] theorem heckeSlashGamma1CuspRingLinearMap_diamondHeckeElem (d : (ZMod N)ˣ) :
     heckeSlashGamma1CuspRingLinearMap k (diamondHeckeElem N d) = diamondOpCusp k d := by
   obtain ⟨γ, hγ⟩ := Gamma0Map_toHomUnits_surjective (N := N) d
@@ -182,7 +197,8 @@ local notation "φ" => Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap �
 variable {n : ℕ} [NeZero n]
 
 omit [NeZero N] [NeZero n] in
-/-- The finite relative index required to trace the main involution of `diag(1, n)`. -/
+/-- The finite relative index required to trace the main involution of $`\operatorname{diag}(1, n)`.
+-/
 lemma isFiniteRelIndex_adjugate_natDiagGL (hn : n.Coprime N) :
     (ConjAct.toConjAct (φ (natDiagGL 2 ![1, n])).adjugate⁻¹ •
       (Gamma1 N).map (mapGL ℝ)).IsFiniteRelIndex ((Gamma1 N).map (mapGL ℝ)) := by
@@ -208,7 +224,8 @@ lemma isFiniteRelIndex_adjugate_natDiagGL (hn : n.Coprime N) :
   rw [hadj, conjAct_mapGL_mul_smul_Gamma1 hA]
   infer_instance
 
-/-- The modular-form double coset operator of `diag(n, 1)` is `⟨n⟩⁻¹ Tₙ`. -/
+/-- The modular-form double coset operator of $`\operatorname{diag}(n, 1)` is
+$`\langle n\rangle^{-1} T_n`. -/
 theorem trace_translate_adjugate_natDiagGL_eq_diamondOp_heckeTNat
     (hn : n.Coprime N)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
@@ -238,11 +255,12 @@ theorem trace_translate_adjugate_natDiagGL_eq_diamondOp_heckeTNat
   rw [ModularForm.coe_translate, SlashInvariantForm.coe_translate, hadj]
 
 variable (n) in
-/-- **Every diamond operator commutes with `Tₙ` on modular forms** (Diamond–Shurman,
-Proposition 5.2.4). For every `n ≠ 0` and every `d ∈ (ZMod N)ˣ`, `⟨d⟩` commutes with `Tₙ`
-on `M_k(Γ₁(N))`; no condition relating `n` to `N` is needed. A matrix of `Γ₀(N)` with label `d`
-and upper-right entry divisible by `n` moves across `diag(1, n)` to another matrix of label `d`
-(`exists_natDiagGL_mul_mapGL_eq`), and through the trace description of `Tₙ` this is the
+/-- *Every diamond operator commutes with $`T_n` on modular forms* (Diamond–Shurman, Proposition
+5.2.4). For every $`n \ne 0` and every {lean}`(d : (ZMod N)ˣ)`, $`\langle d\rangle` commutes with
+$`T_n` on $`M_k(\Gamma_1(N))`; no condition relating {lean}`n` to {lean}`N` is needed. A matrix of
+$`\Gamma_0(N)` with label {lean}`d` and upper-right entry divisible by {lean}`n` moves across
+$`\operatorname{diag}(1, n)` to another matrix of label {lean}`d`
+({name}`exists_natDiagGL_mul_mapGL_eq`), and through the trace description of $`T_n` this is the
 commutation. -/
 theorem commute_heckeTNat_diamondOp (d : (ZMod N)ˣ) :
     Commute (heckeTNat k n) (diamondOp k d) := by
@@ -278,8 +296,9 @@ theorem commute_heckeTNat_diamondOp (d : (ZMod N)ˣ) :
   rw [SlashInvariantForm.coe_translate, SlashInvariantForm.coe_translate,
     coe_diamondOp k d ⟨A', hA'⟩ hA'd, ← SlashAction.slash_mul, hmul]
 
-/-- **The double coset operator of `diag(n, 1)` is `⟨n⟩⁻¹ Tₙ`.** For `n` coprime to `N`, the
-trace of the translate by the main involution of `diag(1, n)` is `⟨n⁻¹⟩ (Tₙ f)`. -/
+/-- *The double coset operator of $`\operatorname{diag}(n, 1)` is $`\langle n\rangle^{-1} T_n`.* For
+{lean}`n` coprime to {lean}`N`, the trace of the translate by the main involution of
+$`\operatorname{diag}(1, n)` is $`\langle n^{-1}\rangle (T_n f)`. -/
 theorem trace_translate_adjugate_natDiagGL_eq_diamondOpCusp_heckeTCuspNat
     (hn : n.Coprime N)
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
@@ -302,8 +321,8 @@ theorem trace_translate_adjugate_natDiagGL_eq_diamondOpCusp_heckeTCuspNat
   exact trace_translate_adjugate_natDiagGL_eq_diamondOp_heckeTNat k hn _
 
 variable (n) in
-/-- **Every diamond operator commutes with `Tₙ` on cusp forms.** For every `n ≠ 0` and every
-`d ∈ (ZMod N)ˣ`, `⟨d⟩` commutes with `Tₙ` on `S_k(Γ₁(N))`. -/
+/-- *Every diamond operator commutes with $`T_n` on cusp forms.* For every $`n \ne 0` and every
+{lean}`(d : (ZMod N)ˣ)`, $`\langle d\rangle` commutes with $`T_n` on $`S_k(\Gamma_1(N))`. -/
 theorem commute_heckeTCuspNat_diamondOpCusp (d : (ZMod N)ˣ) :
     Commute (heckeTCuspNat k n) (diamondOpCusp k d) := by
   rw [commute_iff_eq]

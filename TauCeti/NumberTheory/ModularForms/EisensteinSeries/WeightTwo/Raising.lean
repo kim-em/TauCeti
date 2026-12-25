@@ -8,44 +8,53 @@ module
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Basic
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Character
 import TauCeti.Data.ZMod.Divisibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Raised weight-two series as weighted series
 
-For a weight `W : (Fin 2 → ZMod M) → ℂ` and `t ≥ 1`, the raised weight
-`TauCeti.EisensteinSeries.raisedWeight t W` of level `t M` puts `W(c / t, d)` at the residue pairs
-`(c, d)` modulo `t M` with `t ∣ c`. Its series is `z ↦ G₂^W(t z) + M⁻² (∑ W) (G₂(t z) - t⁻¹ G₂(z))`:
-both series are compared along their rows (`TauCeti.EisensteinSeries.tsum_weightedG2Row`), the rows
-of the raised weight being those of `W` at `t z`, placed at the multiples of `t`, and the
-correction is the difference of the regularizations by `G₂` of the two sides. For weights of total
-mass zero the correction vanishes, and the series of the raised weight is exactly `z ↦ G₂^W(t z)`.
+For a weight $`W \colon (\operatorname{Fin} 2 \to \operatorname{ZMod} M) \to \mathbb{C}` and
+$`t \ge 1`, the raised weight {forward_lean}`TauCeti.EisensteinSeries.raisedWeight t W` of level
+$`t M` puts $`W(c / t, d)` at the residue pairs $`(c, d)` modulo $`t M` with $`t \mid c`. Its series
+is $`z \mapsto G_2^W(t z) + M^{-2} \left(\sum W\right) \left(G_2(t z) - t^{-1} G_2(z)\right)`: both
+series are compared along their rows ({name}`TauCeti.EisensteinSeries.tsum_weightedG2Row`), the rows
+of the raised weight being those of $`W` at $`t z`, placed at the multiples of $`t`, and the
+correction is the difference of the regularizations by $`G_2` of the two sides. For weights of total
+mass zero the correction vanishes, and the series of the raised weight is exactly
+$`z \mapsto G_2^W(t z)`.
 
 This identifies the two families of weight-two Eisenstein series used for the decomposition of
-`M₂(N, χ)` with weighted series of level dividing `N`.
+$`M_2(N, \chi)` with weighted series of level dividing $`N`.
 
-* The raised series with character `G₂^{ψ,φ,t}` (`TauCeti.EisensteinSeries.charG2MFRaise`), for a
-  pair `(ψ, φ)` other than the trivial one, is the series of the raised weight of `charWeight`.
-* The corrected series `E₂(z) - t E₂(t z)` (`TauCeti.EisensteinSeries.correctedE2`) is
-  `-t / (2 ζ(2))` times the series of the raised weight of the constant weight `1` of level one.
-  For that weight the regularization does not vanish, and it is exactly
-  `G₂(t z) - t⁻¹ G₂(z)`.
+* The raised series with character $`G_2^{\psi,\varphi,t}`
+  ({name}`TauCeti.EisensteinSeries.charG2MFRaise`), for a pair $`(\psi, \varphi)` other than the
+  trivial one, is the series of the raised weight of
+  {forward_lean (ns := TauCeti.EisensteinSeries)}`charWeight`.
+* The corrected series $`E_2(z) - t E_2(t z)` ({name}`TauCeti.EisensteinSeries.correctedE2`) is
+  $`-t / (2 \zeta(2))` times the series of the raised weight of the constant weight $`1` of level
+  one. For that weight the regularization does not vanish, and it is exactly
+  $`G_2(t z) - t^{-1} G_2(z)`.
 
 ## Main definitions
 
-* `TauCeti.EisensteinSeries.raisedWeight`: the weight of the raised series.
+* {forward}`TauCeti.EisensteinSeries.raisedWeight`: the weight of the raised series.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.sum_raisedWeight`: its total mass is `t` times that of `W`.
-* `TauCeti.EisensteinSeries.weightedG2_raisedWeight`: the series of the raised weight.
-* `TauCeti.EisensteinSeries.coe_charG2MFRaise`: `G₂^{ψ,φ,t}` as a weighted series.
-* `TauCeti.EisensteinSeries.coe_correctedE2_eq_smul_weightedG2`: `E₂(z) - t E₂(t z)` as a
-  weighted series.
+* {forward}`TauCeti.EisensteinSeries.sum_raisedWeight`: its total mass is $`t` times that of $`W`.
+* {forward}`TauCeti.EisensteinSeries.weightedG2_raisedWeight`: the series of the raised weight.
+* {forward}`TauCeti.EisensteinSeries.coe_charG2MFRaise`: $`G_2^{\psi,\varphi,t}` as a weighted
+  series.
+* {forward}`TauCeti.EisensteinSeries.coe_correctedE2_eq_smul_weightedG2`: $`E_2(z) - t E_2(t z)` as
+  a weighted series.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.6, where
-  the raised series of level `N` are written as combinations of the series `G₂^v` of `Γ(N)`.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.6,
+  where the raised series of level $`N` are written as combinations of the series $`G_2^v` of
+  $`\Gamma(N)`.
 -/
 
 public noncomputable section
@@ -59,10 +68,12 @@ section Raise
 
 variable {M : ℕ} [NeZero M]
 
-/-- The raised weight of level `t M`: the weight `W` of the pair `(c / t, d)` modulo `M` at a
-residue pair `(c, d)` modulo `t M` with `t ∣ c`, and `0` at the others. Its series is
-`z ↦ G₂^W(t z)` corrected by `M⁻² (∑ W) (G₂(t z) - t⁻¹ G₂(z))` (`weightedG2_raisedWeight`), so
-exactly `z ↦ G₂^W(t z)` when `W` has total mass zero. -/
+/-- The raised weight of level $`t M`: the weight {lean}`W` of the pair $`(c / t, d)` modulo
+{lean}`M` at a residue pair $`(c, d)` modulo $`t M` with $`t \mid c`, and $`0` at the others. Its
+series is $`z \mapsto G_2^W(t z)` corrected by
+$`M^{-2} \left(\sum W\right) \left(G_2(t z) - t^{-1} G_2(z)\right)`
+({forward}`weightedG2_raisedWeight`), so exactly $`z \mapsto G_2^W(t z)` when {lean}`W` has total
+mass zero. -/
 def raisedWeight (t : ℕ) (W : (Fin 2 → ZMod M) → ℂ) (a : Fin 2 → ZMod (t * M)) : ℂ :=
   if t ∣ (a 0).val then W ![(((a 0).val / t : ℕ) : ZMod M), ((a 1).val : ZMod M)] else 0
 
@@ -76,14 +87,14 @@ lemma raisedWeight_def (a : Fin 2 → ZMod (t * M)) :
   (rfl)
 
 omit [NeZero M] [NeZero t] in
-/-- The raised weight is linear in `W`: the zero weight. -/
+/-- The raised weight is linear in $`W`: the zero weight. -/
 @[simp]
 lemma raisedWeight_zero : raisedWeight t (0 : (Fin 2 → ZMod M) → ℂ) = 0 := by
   ext a
   simp [raisedWeight]
 
 omit [NeZero M] [NeZero t] in
-/-- The raised weight is linear in `W`: sums. -/
+/-- The raised weight is linear in {lean}`W`: sums. -/
 lemma raisedWeight_add (W' : (Fin 2 → ZMod M) → ℂ) :
     raisedWeight t (W + W') = raisedWeight t W + raisedWeight t W' := by
   ext a
@@ -91,15 +102,15 @@ lemma raisedWeight_add (W' : (Fin 2 → ZMod M) → ℂ) :
   split_ifs <;> simp
 
 omit [NeZero M] [NeZero t] in
-/-- The raised weight is linear in `W`: scalar multiples. -/
+/-- The raised weight is linear in {lean}`W`: scalar multiples. -/
 @[simp]
 lemma raisedWeight_smul (c : ℂ) : raisedWeight t (c • W) = c • raisedWeight t W := by
   ext a
   simp only [raisedWeight, Pi.smul_apply, smul_eq_mul]
   split_ifs <;> simp
 
-/-- The raised weight at the reduction of an integer pair `x`: `W(x₀ / t, x₁)` if `t ∣ x₀`, and
-`0` otherwise. -/
+/-- The raised weight at the reduction of an integer pair {lean}`x`: $`W(x_0 / t, x_1)` if
+$`t \mid x_0`, and $`0` otherwise. -/
 theorem raisedWeight_intCast (x : Fin 2 → ℤ) :
     raisedWeight t W ((↑) ∘ x) = if (t : ℤ) ∣ x 0 then W ((↑) ∘ ![x 0 / t, x 1]) else 0 := by
   have hM : M ∣ t * M := dvd_mul_left M t
@@ -115,8 +126,8 @@ theorem raisedWeight_intCast (x : Fin 2 → ℤ) :
     fin_cases i <;> rfl
   · rfl
 
-/-- A residue pair modulo `t M` that is not of the form `(t e₀, e₁ + M j)`, with `e` a pair modulo
-`M` and `j` a residue modulo `t`, carries no weight in the raised weight. -/
+/-- A residue pair modulo $`t M` that is not of the form $`(t e_0, e_1 + M j)`, with $`e` a pair
+modulo {lean}`M` and $`j` a residue modulo {lean}`t`, carries no weight in the raised weight. -/
 private theorem raisedWeight_eq_zero_of_notMem_range (a : Fin 2 → ZMod (t * M))
     (ha : a ∉ Set.range fun p : (Fin 2 → ZMod M) × ZMod t ↦ (![((t * (p.1 0).val : ℕ) :
       ZMod (t * M)), (((p.1 1).val + M * p.2.val : ℕ) : ZMod (t * M))] : Fin 2 → ZMod (t * M))) :
@@ -140,8 +151,9 @@ private theorem raisedWeight_eq_zero_of_notMem_range (a : Fin 2 → ZMod (t * M)
   fin_cases i
   exacts [h₀, h₁]
 
-/-- **The total mass of the raised weight** is `t` times that of `W`: the residue pairs `(c, d)`
-modulo `t M` with `t ∣ c` lying over a pair modulo `M` are the `t` lifts of `d`. -/
+/-- *The total mass of the raised weight* is {lean}`t` times that of {lean}`W`: the residue pairs
+$`(c, d)` modulo $`t M` with $`t \mid c` lying over a pair modulo {lean}`M` are the {lean}`t` lifts
+of $`d`. -/
 theorem sum_raisedWeight : ∑ a, raisedWeight t W a = t * ∑ e, W e := by
   have ht : 0 < t := NeZero.pos t
   have hM : 0 < M := NeZero.pos M
@@ -183,7 +195,8 @@ theorem sum_raisedWeight : ∑ a, raisedWeight t W a = t * ∑ e, W e := by
   simp [Finset.sum_const, ZMod.card, Finset.mul_sum]
 
 
-/-- The rows of the raised weight are those of `W` at `t z`, placed at the multiples of `t`. -/
+/-- The rows of the raised weight are those of {lean}`W` at $`t z`, placed at the multiples of
+{lean}`t`. -/
 theorem weightedG2Row_raisedWeight (z : ℍ) (c : ℤ) :
     weightedG2Row (raisedWeight t W) z c =
       if (t : ℤ) ∣ c then weightedG2Row W (scaleGL t • z) (c / t) else 0 := by
@@ -202,10 +215,10 @@ theorem weightedG2Row_raisedWeight (z : ℍ) (c : ℤ) :
     rw [raisedWeight_intCast]
     simp [h]
 
-/-- **Raising the level of a weighted weight-two series.** For a weight `W` modulo `M`, the
-series of the raised weight modulo `t M` is `z ↦ G₂^W(t z)`, corrected by the multiple
-`M⁻² (∑ W) (G₂(t z) - t⁻¹ G₂(z))` of the level-`t` combination of Mathlib's
-`EisensteinSeries.G2`. -/
+/-- *Raising the level of a weighted weight-two series.* For a weight {lean}`W` modulo {lean}`M`,
+the series of the raised weight modulo $`t M` is $`z \mapsto G_2^W(t z)`, corrected by the multiple
+$`M^{-2} \left(\sum W\right) \left(G_2(t z) - t^{-1} G_2(z)\right)` of the level-{lean}`t`
+combination of Mathlib's {name}`EisensteinSeries.G2`. -/
 theorem weightedG2_raisedWeight (z : ℍ) :
     weightedG2 (raisedWeight t W) z = weightedG2 W (scaleGL t • z) +
       ((M : ℂ) ^ 2)⁻¹ * (∑ e, W e) * (G2 (scaleGL t • z) - G2 z / t) := by
@@ -234,7 +247,7 @@ theorem weightedG2_raisedWeight (z : ℍ) :
   field_simp
   ring
 
-/-- For a weight of total mass zero, the raised weight gives `z ↦ G₂^W(t z)` exactly. -/
+/-- For a weight of total mass zero, the raised weight gives $`z \mapsto G_2^W(t z)` exactly. -/
 theorem weightedG2_raisedWeight_of_sum_eq_zero {W : (Fin 2 → ZMod M) → ℂ} (hW : ∑ e, W e = 0)
     (z : ℍ) : weightedG2 (raisedWeight t W) z = weightedG2 W (scaleGL t • z) := by
   rw [weightedG2_raisedWeight, hW, mul_zero, zero_mul, add_zero]
@@ -245,9 +258,9 @@ section Series
 
 variable {u v N t : ℕ} [NeZero N] (ψ : DirichletCharacter ℂ u) (φ : DirichletCharacter ℂ v)
 
-/-- **The raised weight-two series with character as a weighted series**: unless `ψ` and `φ` are
-both trivial, `G₂^{ψ,φ,t}` is the weighted series of the raised weight of `charWeight (u v) ψ φ`,
-of level `t u v`. -/
+/-- *The raised weight-two series with character as a weighted series*: unless {lean}`ψ` and
+{lean}`φ` are both trivial, $`G_2^{\psi,\varphi,t}` is the weighted series of the raised weight of
+$`\operatorname{charWeight}(u(v), \psi, \varphi)`, of level $`t u v`. -/
 theorem coe_charG2MFRaise (htuv : t * (u * v) ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1) :
     haveI : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
     haveI : NeZero (u * v) := NeZero.of_dvd (dvd_of_mul_left_dvd htuv)
@@ -260,9 +273,9 @@ theorem coe_charG2MFRaise (htuv : t * (u * v) ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1)
 
 end Series
 
-/-- **The corrected series as a weighted series**: `E₂(z) - t E₂(t z)` is `-t / (2 ζ(2))` times
-the weighted series of the raised weight of the constant weight `1` of level one, the indicator
-of the residue pairs `(c, d)` modulo `t` with `t ∣ c`. -/
+/-- *The corrected series as a weighted series*: $`E_2(z) - t E_2(t z)` is $`-t / (2 \zeta(2))`
+times the weighted series of the raised weight of the constant weight $`1` of level one, the
+indicator of the residue pairs $`(c, d)` modulo {lean}`t` with $`t \mid c`. -/
 theorem coe_correctedE2_eq_smul_weightedG2 (t : ℕ) [NeZero t] :
     ⇑(correctedE2 t) = (-(t : ℂ) / (2 * riemannZeta 2)) •
       weightedG2 (raisedWeight t (1 : (Fin 2 → ZMod 1) → ℂ)) := by

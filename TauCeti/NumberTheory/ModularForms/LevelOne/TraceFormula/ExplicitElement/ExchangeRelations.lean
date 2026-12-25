@@ -10,22 +10,24 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExchangeRe
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.End.OrderTwoThree
 
+set_option doc.verso true
+
 /-!
 # Exchange relations for Popa–Zagier's explicit element
 
 Popa–Zagier's explicit element satisfies the exchange relations: its right symmetrization by
-`1 + S` is invariant under left multiplication by `U = T S`, and its right symmetrization by
-`1 + U + U²` is invariant under left multiplication by `S`. The finite order projection
+$`1 + S` is invariant under left multiplication by $`U = T S`, and its right symmetrization by
+$`1 + U + U^2` is invariant under left multiplication by $`S`. The finite order projection
 identities identify these fixed spaces with the ranges in the exchange relations.
 
 The proof uses the integer weights of the explicit element, including the boundary fractions.
-Its auxiliary weights are twelve times the coefficients of Popa–Zagier's `F` and `G`; their
+Its auxiliary weights are twelve times the coefficients of Popa–Zagier's $`F` and $`G`; their
 factorizations in eq. (16) make the two invariances finite algebraic identities.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §4, Theorem 4(a),
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §4, Theorem 4(a),
   eqs. (15)–(16).
 -/
 
@@ -316,8 +318,8 @@ private theorem popaZagierElement_one_add_U_add_U_sq_fixed :
   convert hi using 1 <;> congr 2 <;> ring_nf
 
 variable (k n) in
-/-- **Popa–Zagier's explicit element satisfies the exchange relations**
-(Theorem 4(a) of their paper). This holds over every coefficient division ring; when `12 = 0`,
+/-- *Popa–Zagier's explicit element satisfies the exchange relations*
+(Theorem 4(a) of their paper). This holds over every coefficient division ring; when $`12 = 0`,
 the element defined by the totalized inverse is zero. -/
 theorem exchangeRelations_popaZagierElement :
     ExchangeRelations k n (popaZagierElement k n) := by

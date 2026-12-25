@@ -10,53 +10,59 @@ public import TauCeti.NumberTheory.ModularForms.HalfIntegral.QExpansion
 public import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
 import Mathlib.NumberTheory.ModularForms.Bounds
 import TauCeti.NumberTheory.ModularForms.QExpansion.CoeffBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cusp forms of half-integral weight
 
-A form `f` of weight `k + 1/2` on `Γ` is a *cusp form* when it vanishes at every cusp: for every
-`A = (a b; c d) ∈ SL(2, ℤ)`, the quotient `|f(A z)| / |c z + d|^{(2k+1)/2}` tends to `0` as
-`Im z → ∞`. This is the cusp condition of `TauCeti.HalfIntegralForm` with boundedness replaced by
-vanishing, and like it needs no choice of square root. The cusp forms form a submodule
-`TauCeti.HalfIntegralForm.cuspSpace k Γ`.
+A form $`f` of weight $`k + 1/2` on $`\Gamma` is a _cusp form_ when it vanishes at every cusp: for
+every $`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})`, the
+quotient $`|f(A z)| / |c z + d|^{(2k+1)/2}` tends to $`0` as $`\operatorname{Im} z \to \infty`. This
+is the cusp condition of {name}`TauCeti.HalfIntegralForm` with boundedness replaced by vanishing,
+and like it needs no choice of square root. The cusp forms form a submodule
+{forward_lean}`TauCeti.HalfIntegralForm.cuspSpace k Γ`.
 
-The cusp quotients of a product of forms of weights `k + 1/2` and `l + 1/2` are the products of
-their cusp quotients, so the integral-weight product `TauCeti.HalfIntegralForm.mul` of a cusp form
-with any form is a cusp form of weight `k + l + 1` on `Γ ∩ Γ₁(4)`; in particular so is its product
-`f θ` with `θ(z) = jacobiTheta (2 z)`. The form `θ^{2k+1}` is never a cusp form, as it tends to
-`1` at `i∞`.
+The cusp quotients of a product of forms of weights $`k + 1/2` and $`l + 1/2` are the products of
+their cusp quotients, so the integral-weight product {name}`TauCeti.HalfIntegralForm.mul` of a cusp
+form with any form is a cusp form of weight $`k + l + 1` on $`\Gamma \cap \Gamma_1(4)`; in
+particular so is its product $`f \theta` with $`\theta(z) = \operatorname{jacobiTheta}(2 z)`. The
+form $`\theta^{2k+1}` is never a cusp form, as it tends to $`1` at $`i\infty`.
 
-**Decay of cusp forms.** For `Γ` of finite index and `f` a cusp form of weight `k + 1/2`, the
-function `|f(z)| Im(z)^{(2k+1)/4}` is bounded on `ℍ`. The square `f²` is a cusp form of integral
-weight `2k + 1` on the finite-index group `Γ ∩ Γ₁(4)`, to which Hecke's bound
-`|f(z)|² Im(z)^{(2k+1)/2} ≤ C` (Mathlib's `CuspFormClass.exists_bound`) applies. Integrating
-over the horizontal line at height `1/n` then gives, when `T ∈ Γ`, the **trivial bound**
-`a(n) = O(n^{(2k+1)/4})` for the Fourier coefficients; this is the argument of Mathlib's
-`CuspFormClass.qExpansion_isBigO`, run on the half-integral-weight form directly.
+*Decay of cusp forms.* For $`\Gamma` of finite index and $`f` a cusp form of weight $`k + 1/2`, the
+function $`|f(z)| \operatorname{Im}(z)^{(2k+1)/4}` is bounded on $`\mathbb{H}`. The square $`f^2` is
+a cusp form of integral weight $`2k + 1` on the finite-index group $`\Gamma \cap \Gamma_1(4)`, to
+which Hecke's bound $`|f(z)|^2 \operatorname{Im}(z)^{(2k+1)/2} \le C` (Mathlib's
+{name}`CuspFormClass.exists_bound`) applies. Integrating over the horizontal line at height $`1/n`
+then gives, when $`T \in \Gamma`, the *trivial bound* $`a(n) = O(n^{(2k+1)/4})` for the Fourier
+coefficients; this is the argument of Mathlib's {name}`CuspFormClass.qExpansion_isBigO`, run on the
+half-integral-weight form directly.
 
 ## Main definitions
 
-* `TauCeti.HalfIntegralForm.ZeroAtCusps k f`: the function `f` vanishes at every cusp in weight
-  `k + 1/2`.
-* `TauCeti.HalfIntegralForm.IsCuspForm f`: the form `f` is a cusp form.
-* `TauCeti.HalfIntegralForm.cuspSpace k Γ`: the submodule of cusp forms.
+* {forward_lean}`TauCeti.HalfIntegralForm.ZeroAtCusps k f`: the function $`f` vanishes at every cusp
+  in weight $`k + 1/2`.
+* {forward_lean}`TauCeti.HalfIntegralForm.IsCuspForm f`: the form $`f` is a cusp form.
+* {forward_lean}`TauCeti.HalfIntegralForm.cuspSpace k Γ`: the submodule of cusp forms.
 
 ## Main results
 
-* `TauCeti.HalfIntegralForm.IsCuspForm.coeff_zero`: for `T ∈ Γ`, a cusp form has constant
-  coefficient `0`.
-* `TauCeti.HalfIntegralForm.not_isCuspForm_thetaPow`: `θ^{2k+1}` is not a cusp form.
-* `TauCeti.HalfIntegralForm.IsCuspForm.mul_right`, `TauCeti.HalfIntegralForm.IsCuspForm.mulTheta`:
-  products with cusp forms are integral-weight cusp forms.
-* `TauCeti.HalfIntegralForm.IsCuspForm.exists_bound`: the decay
-  `|f(z)| ≤ C Im(z)^{-(2k+1)/4}` on a finite-index group.
-* `TauCeti.HalfIntegralForm.IsCuspForm.coeff_isBigO`: the trivial bound
-  `a(n) = O(n^{(2k+1)/4})` on a finite-index group containing `T`.
+* {forward}`TauCeti.HalfIntegralForm.IsCuspForm.coeff_zero`: for $`T \in \Gamma`, a cusp form has
+  constant coefficient $`0`.
+* {forward}`TauCeti.HalfIntegralForm.not_isCuspForm_thetaPow`: $`\theta^{2k+1}` is not a cusp form.
+* {forward}`TauCeti.HalfIntegralForm.IsCuspForm.mul_right`,
+  {forward}`TauCeti.HalfIntegralForm.IsCuspForm.mulTheta`: products with cusp forms are
+  integral-weight cusp forms.
+* {forward}`TauCeti.HalfIntegralForm.IsCuspForm.exists_bound`: the decay
+  $`|f(z)| \le C \operatorname{Im}(z)^{-(2k+1)/4}` on a finite-index group.
+* {forward}`TauCeti.HalfIntegralForm.IsCuspForm.coeff_isBigO`: the trivial bound
+  $`a(n) = O(n^{(2k+1)/4})` on a finite-index group containing $`T`.
 
 ## References
 
-* G. Shimura, *On modular forms of half integral weight*, Ann. of Math. **97** (1973), §1.
-* N. Koblitz, *Introduction to Elliptic Curves and Modular Forms*, 2nd ed., Springer GTM 97,
+* G. Shimura, _On modular forms of half integral weight_, Ann. of Math. *97* (1973), §1.
+* N. Koblitz, _Introduction to Elliptic Curves and Modular Forms_, 2nd ed., Springer GTM 97,
   1993, Chapter IV, §1.
 -/
 
@@ -72,15 +78,17 @@ namespace HalfIntegralForm
 
 /-! ### Vanishing at the cusps -/
 
-/-- **Vanishing at every cusp in weight `k + 1/2`**: for every `A = (a b; c d) ∈ SL(2, ℤ)`, the
-function `z ↦ |f(A z)| / |c z + d|^{(2k+1)/2}` tends to `0` as `Im z → ∞`. -/
+/-- *Vanishing at every cusp in weight $`k + 1/2`*: for every
+$`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})`, the
+function $`z \mapsto |f(A z)| / |c z + d|^{(2k+1)/2}` tends to $`0` as
+$`\operatorname{Im} z \to \infty`. -/
 def ZeroAtCusps (k : ℕ) (f : ℍ → ℂ) : Prop :=
   ∀ A : SL(2, ℤ), IsZeroAtImInfty fun z : ℍ ↦
     ‖f (A • z)‖ / ‖denom A z‖ ^ ((2 * k + 1 : ℝ) / 2)
 
 variable {k l : ℕ} {f g : ℍ → ℂ}
 
-/-- The defining condition of `TauCeti.HalfIntegralForm.ZeroAtCusps`. -/
+/-- The defining condition of {name}`TauCeti.HalfIntegralForm.ZeroAtCusps`. -/
 theorem zeroAtCusps_iff : ZeroAtCusps k f ↔ ∀ A : SL(2, ℤ), IsZeroAtImInfty fun z : ℍ ↦
     ‖f (A • z)‖ / ‖denom A z‖ ^ ((2 * k + 1 : ℝ) / 2) :=
   (Iff.rfl)
@@ -119,9 +127,10 @@ theorem ZeroAtCusps.const_smul (hf : ZeroAtCusps k f) (c : ℂ) : ZeroAtCusps k 
 theorem ZeroAtCusps.neg (hf : ZeroAtCusps k f) : ZeroAtCusps k (-f) := by
   simpa using hf.const_smul (-1)
 
-/-- **Products with a function vanishing at the cusps.** If `f` vanishes at every cusp in weight
-`k + 1/2` and `g` satisfies the cusp condition in weight `l + 1/2`, then every
-`SL(2, ℤ)`-translate of `f g` in weight `k + l + 1` vanishes at `i∞`. -/
+/-- *Products with a function vanishing at the cusps.* If {lean}`f` vanishes at every cusp in weight
+$`k + 1/2` and {lean}`g` satisfies the cusp condition in weight $`l + 1/2`, then every
+$`\operatorname{SL}(2, \mathbb{Z})`-translate of $`f g` in weight $`k + l + 1` vanishes at
+$`i\infty`. -/
 theorem ZeroAtCusps.isZeroAtImInfty_mul_slash (hf : ZeroAtCusps k f) (hg : BoundedAtCusps l g)
     (A : SL(2, ℤ)) : IsZeroAtImInfty ((f * g) ∣[(k + l + 1 : ℤ)] A) := by
   rw [IsZeroAtImInfty, ZeroAtFilter, tendsto_zero_iff_norm_tendsto_zero]
@@ -132,17 +141,17 @@ theorem ZeroAtCusps.isZeroAtImInfty_mul_slash (hf : ZeroAtCusps k f) (hg : Bound
 
 variable {Γ Γ' : Subgroup SL(2, ℤ)}
 
-/-- **Cusp forms of weight `k + 1/2`**: a form vanishing at every cusp
-(`TauCeti.HalfIntegralForm.ZeroAtCusps`). -/
+/-- *Cusp forms of weight $`k + 1/2`*: a form vanishing at every cusp
+({name}`TauCeti.HalfIntegralForm.ZeroAtCusps`). -/
 def IsCuspForm (f : HalfIntegralForm k Γ) : Prop :=
   ZeroAtCusps k f
 
-/-- The defining condition of `TauCeti.HalfIntegralForm.IsCuspForm`. -/
+/-- The defining condition of {name}`TauCeti.HalfIntegralForm.IsCuspForm`. -/
 theorem isCuspForm_iff {f : HalfIntegralForm k Γ} : IsCuspForm f ↔ ZeroAtCusps k f :=
   (Iff.rfl)
 
-/-- **The space of cusp forms** of weight `k + 1/2` on `Γ`, as a submodule of
-`TauCeti.HalfIntegralForm k Γ`. -/
+/-- *The space of cusp forms* of weight $`k + 1/2` on {lean}`Γ`, as a submodule of
+{lean}`TauCeti.HalfIntegralForm k Γ`. -/
 def cuspSpace (k : ℕ) (Γ : Subgroup SL(2, ℤ)) : Submodule ℂ (HalfIntegralForm k Γ) where
   carrier := {f | IsCuspForm f}
   add_mem' {f g} hf hg := by
@@ -155,7 +164,7 @@ def cuspSpace (k : ℕ) (Γ : Subgroup SL(2, ℤ)) : Submodule ℂ (HalfIntegral
     rw [Set.mem_ofPred_eq, isCuspForm_iff, FunLike.coe_smul]
     exact ZeroAtCusps.const_smul hf c
 
-/-- Membership in `TauCeti.HalfIntegralForm.cuspSpace`. -/
+/-- Membership in {name}`TauCeti.HalfIntegralForm.cuspSpace`. -/
 @[simp]
 theorem mem_cuspSpace {f : HalfIntegralForm k Γ} : f ∈ cuspSpace k Γ ↔ IsCuspForm f :=
   (Iff.rfl)
@@ -165,7 +174,7 @@ theorem IsCuspForm.zeroAtCusps {f : HalfIntegralForm k Γ} (hf : IsCuspForm f) :
     ZeroAtCusps k f :=
   hf
 
-/-- A cusp form vanishes at `i∞`: this is the vanishing condition at `A = 1`. -/
+/-- A cusp form vanishes at $`i\infty`: this is the vanishing condition at $`A = 1`. -/
 theorem IsCuspForm.isZeroAtImInfty {f : HalfIntegralForm k Γ} (hf : IsCuspForm f) :
     IsZeroAtImInfty f := by
   have h : IsZeroAtImInfty fun z ↦ ‖f z‖ := by simpa using hf 1
@@ -177,27 +186,29 @@ theorem isCuspForm_restrict_iff (h : Γ' ≤ Γ) {f : HalfIntegralForm k Γ} :
     IsCuspForm (restrict h f) ↔ IsCuspForm f := by
   rw [isCuspForm_iff, isCuspForm_iff, coe_restrict]
 
-/-- The cusp forms on `Γ` are exactly the forms whose restriction to `Γ' ≤ Γ` is a cusp form. -/
+/-- The cusp forms on {lean}`Γ` are exactly the forms whose restriction to $`\Gamma' \le \Gamma` is
+a cusp form. -/
 theorem comap_restrict_cuspSpace (h : Γ' ≤ Γ) :
     (cuspSpace k Γ').comap (restrict h) = cuspSpace k Γ :=
   Submodule.ext fun _ ↦ isCuspForm_restrict_iff h
 
-/-- **The constant coefficient of a cusp form vanishes** when `T ∈ Γ`: the form tends both to
-`a(0)` and to `0` at `i∞`. -/
+/-- *The constant coefficient of a cusp form vanishes* when $`T \in \Gamma`: the form tends both to
+$`a(0)` and to $`0` at $`i\infty`. -/
 theorem IsCuspForm.coeff_zero {f : HalfIntegralForm k Γ} (hf : IsCuspForm f)
     (hT : ModularGroup.T ∈ Γ) : coeff f 0 = 0 :=
   tendsto_nhds_unique (f.tendsto_atImInfty hT) hf.isZeroAtImInfty
 
-/-- **`θ^{2k+1}` is not a cusp form**: `θ(z) = jacobiTheta (2 z)` tends to `1` at `i∞`. -/
+/-- *$`\theta^{2k+1}` is not a cusp form*: $`\theta(z) = \operatorname{jacobiTheta}(2 z)` tends to
+$`1` at $`i\infty`. -/
 @[simp]
 theorem not_isCuspForm_thetaPow (k : ℕ) : ¬IsCuspForm (thetaPow k : HalfIntegralForm k Γ) :=
   fun h ↦ one_ne_zero (tendsto_nhds_unique (tendsto_thetaPow_atImInfty k) h.isZeroAtImInfty)
 
 /-! ### Products with cusp forms -/
 
-/-- An integral-weight modular form on `Γ ∩ Γ₁(4)` that is pointwise the product of a function
-vanishing at every cusp in weight `k + 1/2` and one satisfying the cusp condition in weight
-`l + 1/2` is a cusp form. -/
+/-- An integral-weight modular form on $`\Gamma \cap \Gamma_1(4)` that is pointwise the product of a
+function vanishing at every cusp in weight $`k + 1/2` and one satisfying the cusp condition in
+weight $`l + 1/2` is a cusp form. -/
 private theorem isCuspForm_of_coe_eq_mul {w : ℤ}
     (F : ModularForm (Γ ⊓ Gamma1 4 : Subgroup SL(2, ℤ)) w) {f g : ℍ → ℂ}
     (hf : ZeroAtCusps k f) (hg : BoundedAtCusps l g) (hw : w = k + l + 1) (hF : ⇑F = f * g) :
@@ -207,23 +218,24 @@ private theorem isCuspForm_of_coe_eq_mul {w : ℤ}
     (OnePoint.isZeroAt_iff_forall_SL2Z (hc.mono (Subgroup.map_le_range _ _))).mpr
       fun A _ ↦ hF ▸ hf.isZeroAtImInfty_mul_slash hg A
 
-/-- **The product of a cusp form with a form is a cusp form**: for a cusp form `f` of weight
-`k + 1/2` and a form `g` of weight `l + 1/2` on `Γ`, the product `f g` is a cusp form of weight
-`k + l + 1` on `Γ ∩ Γ₁(4)`. -/
+/-- *The product of a cusp form with a form is a cusp form*: for a cusp form {lean}`f` of weight
+$`k + 1/2` and a form {lean}`g` of weight $`l + 1/2` on {lean}`Γ`, the product $`f g` is a cusp form
+of weight $`k + l + 1` on $`\Gamma \cap \Gamma_1(4)`. -/
 theorem IsCuspForm.mul_right {f : HalfIntegralForm k Γ} (hf : IsCuspForm f)
     (g : HalfIntegralForm l Γ) : ModularForm.IsCuspForm (f.mul g) :=
   isCuspForm_of_coe_eq_mul _ hf.zeroAtCusps g.bdd (by ring) (coe_mul f g)
 
-/-- **The product of a form with a cusp form is a cusp form**: for a form `f` of weight `k + 1/2`
-and a cusp form `g` of weight `l + 1/2` on `Γ`, the product `f g` is a cusp form of weight
-`k + l + 1` on `Γ ∩ Γ₁(4)`. -/
+/-- *The product of a form with a cusp form is a cusp form*: for a form {lean}`f` of weight
+$`k + 1/2` and a cusp form {lean}`g` of weight $`l + 1/2` on {lean}`Γ`, the product $`f g` is a cusp
+form of weight $`k + l + 1` on $`\Gamma \cap \Gamma_1(4)`. -/
 theorem IsCuspForm.mul_left {g : HalfIntegralForm l Γ} (hg : IsCuspForm g)
     (f : HalfIntegralForm k Γ) : ModularForm.IsCuspForm (f.mul g) :=
   isCuspForm_of_coe_eq_mul _ hg.zeroAtCusps f.bdd (by ring)
     (by rw [coe_mul, mul_comm])
 
-/-- **Multiplication by `θ` sends cusp forms to cusp forms**: for a cusp form `f` of weight
-`k + 1/2` on `Γ`, the product `f θ` is a cusp form of weight `k + 1` on `Γ ∩ Γ₁(4)`. -/
+/-- *Multiplication by $`\theta` sends cusp forms to cusp forms*: for a cusp form {lean}`f` of
+weight $`k + 1/2` on {lean}`Γ`, the product $`f \theta` is a cusp form of weight $`k + 1` on
+$`\Gamma \cap \Gamma_1(4)`. -/
 theorem IsCuspForm.mulTheta {f : HalfIntegralForm k Γ} (hf : IsCuspForm f) :
     ModularForm.IsCuspForm (HalfIntegralForm.mulTheta f) :=
   isCuspForm_of_coe_eq_mul _ hf.zeroAtCusps (thetaPow 0 : HalfIntegralForm 0 Γ).bdd
@@ -231,9 +243,10 @@ theorem IsCuspForm.mulTheta {f : HalfIntegralForm k Γ} (hf : IsCuspForm f) :
 
 /-! ### Decay and the trivial coefficient bound -/
 
-/-- **Decay of cusp forms.** On a subgroup `Γ` of finite index in `SL(2, ℤ)`, a cusp form `f` of
-weight `k + 1/2` satisfies `|f(z)| ≤ C Im(z)^{-(2k+1)/4}` on all of `ℍ`; that is,
-`|f(z)| Im(z)^{(2k+1)/4}` is bounded. -/
+/-- *Decay of cusp forms.* On a subgroup {lean}`Γ` of finite index in
+$`\operatorname{SL}(2, \mathbb{Z})`, a cusp form {lean}`f` of weight $`k + 1/2` satisfies
+$`|f(z)| \le C \operatorname{Im}(z)^{-(2k+1)/4}` on all of $`\mathbb{H}`; that is,
+$`|f(z)| \operatorname{Im}(z)^{(2k+1)/4}` is bounded. -/
 theorem IsCuspForm.exists_bound [Γ.FiniteIndex] {f : HalfIntegralForm k Γ} (hf : IsCuspForm f) :
     ∃ C, ∀ z : ℍ, ‖f z‖ ≤ C / z.im ^ ((2 * k + 1 : ℝ) / 4) := by
   -- `f²` is an integral-weight cusp form of weight `2k + 1` on the finite-index `Γ ∩ Γ₁(4)`.
@@ -256,9 +269,9 @@ theorem IsCuspForm.exists_bound [Γ.FiniteIndex] {f : HalfIntegralForm k Γ} (hf
   rw [le_div_iff₀ (Real.rpow_pos_of_pos z.im_pos _)]
   exact Real.le_sqrt_of_sq_le hbd
 
-/-- **The trivial bound for the coefficients of a cusp form.** On a subgroup `Γ` of finite index
-in `SL(2, ℤ)` containing `T`, the Fourier coefficients of a cusp form of weight `k + 1/2` satisfy
-`a(n) = O(n^{(2k+1)/4})`. -/
+/-- *The trivial bound for the coefficients of a cusp form.* On a subgroup {lean}`Γ` of finite index
+in $`\operatorname{SL}(2, \mathbb{Z})` containing $`T`, the Fourier coefficients of a cusp form of
+weight $`k + 1/2` satisfy $`a(n) = O(n^{(2k+1)/4})`. -/
 theorem IsCuspForm.coeff_isBigO [Γ.FiniteIndex] {f : HalfIntegralForm k Γ} (hf : IsCuspForm f)
     (hT : ModularGroup.T ∈ Γ) :
     (fun n : ℕ ↦ coeff f n) =O[atTop] fun n ↦ (n : ℝ) ^ ((2 * k + 1 : ℝ) / 4) := by

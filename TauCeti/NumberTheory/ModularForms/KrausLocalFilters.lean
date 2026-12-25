@@ -8,24 +8,27 @@ module
 public import Mathlib.Algebra.Polynomial.Coeff
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kraus's local coefficient filters
 
-To compare a weight-two newform with the odd Eisenstein series modulo an ideal, one
-first adjusts their coefficients at the primes dividing twice the level. The two
-polynomials in `krausLocalFilters` act on the respective forms by substituting the
-dilation operator taking `h(z)` to `h(pz)` for `X`. In particular the quadratic term
-acts by dilation by the square of the prime.
+To compare a weight-two newform with the odd Eisenstein series modulo an ideal, one first adjusts
+their coefficients at the primes dividing twice the level. The two polynomials in
+{forward (full := TauCeti.krausLocalFilters)}`krausLocalFilters` act on the respective forms by
+substituting the dilation operator taking $`h(z)` to $`h(pz)` for $`X`. In particular the quadratic
+term acts by dilation by the square of the prime.
 
-At two the newform filter removes the Euler factor. At odd primes dividing the
-level the Eisenstein filter changes instead. When the prime divides the level
-exactly once, `krausLocalFilters_snd_mul_eq_iff` shows that the local series match
-after clearing denominators precisely when `(a - 1) * (a - p) = 0`. When the newform
-coefficient satisfies `a ^ 2 = 1`, this reduces to `(p + 1) * (a - 1) = 0`, even in
-a quotient ring such as the integers modulo four.
+At two the newform filter removes the Euler factor. At odd primes dividing the level the Eisenstein
+filter changes instead. When the prime divides the level exactly once,
+{forward (full := TauCeti.krausLocalFilters_snd_mul_eq_iff)}`krausLocalFilters_snd_mul_eq_iff` shows
+that the local series match after clearing denominators precisely when $`(a - 1) \cdot (a - p) = 0`.
+When the newform coefficient satisfies $`a^2 = 1`, this reduces to $`(p + 1) \cdot (a - 1) = 0`,
+even in a quotient ring such as the integers modulo four.
 
-Reference: A. Kraus, *Majorations effectives pour l'équation de Fermat généralisée*,
+Reference: A. Kraus, _Majorations effectives pour l'équation de Fermat généralisée_,
 Canadian Journal of Mathematics 49 (1997), Appendix II, §8.1, p. 1160.
 -/
 
@@ -39,8 +42,8 @@ section Ring
 
 variable {R S : Type*} [Ring R] [Ring S]
 
-/-- The newform and Eisenstein filters, in that order, for a prime `p` of exponent
-`e` in the level and newform coefficient `a` at `p`. The table makes sense for all
+/-- The newform and Eisenstein filters, in that order, for a prime {lean}`p` of exponent
+{lean}`e` in the level and newform coefficient {lean}`a` at {lean}`p`. The table makes sense for all
 natural bases, with every base other than two using the odd-prime rows. -/
 noncomputable def krausLocalFilters (p e : ℕ) (a : R) : R[X] × R[X] :=
   if p = 2 then
@@ -112,7 +115,7 @@ theorem map_krausLocalFilters_snd (f : R →+* S) (p e : ℕ) (a : R) :
   congrArg Prod.snd (map_krausLocalFilters f p e a)
 
 /-- At exponent one away from two, matching the Euler factors after clearing
-denominators is equivalent to the vanishing of the quadratic in `a`. -/
+denominators is equivalent to the vanishing of the quadratic in {lean}`a`. -/
 theorem krausLocalFilters_snd_mul_eq_iff {p : ℕ} (hp : p ≠ 2) {a : R} :
     (krausLocalFilters p 1 a).2 * (1 - C a * X) =
       1 - C (p + 1 : R) * X + C (p : R) * X ^ 2 ↔
@@ -127,7 +130,7 @@ theorem krausLocalFilters_snd_mul_eq_iff {p : ℕ} (hp : p ≠ 2) {a : R} :
   rw [hd, C_mul_X_pow_eq_monomial, monomial_eq_zero_iff]
 
 /-- At a prime other than two dividing the level exactly once, the filtered Eisenstein
-series has the newform Euler factor precisely when `(p + 1) * (a - 1) = 0`, provided
+series has the newform Euler factor precisely when $`(p + 1) \cdot (a - 1) = 0`, provided
 the local eigenvalue squares to one. The identity is written with denominators cleared. -/
 theorem krausLocalFilters_snd_mul_eq_iff_of_sq_eq_one {p : ℕ}
     (hp : p ≠ 2) {a : R} (ha : a ^ 2 = 1) :

@@ -11,15 +11,18 @@ public import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Analysis.Real.Sqrt
 import TauCeti.Analysis.Complex.UpperHalfPlane.Rho
 
+set_option doc.verso true
+
 /-!
 # The singular sets on the boundary contour
 
 The two candidate exceptional sets the on-curve principal values excise, built from any
 finite set of upper half-plane points and closed under the identifications the contour
 pairings use: the arc singular set —
-the unit-norm points of a finite set `S ⊆ ℍ` together with their images under the inversion
-`z ↦ -1/z` and the corners `ρ`, `ρ + 1` — and the vertical singular set — the `re = ±1/2`,
-norm-above-one points of `S` together with their translates onto the opposite vertical
+the unit-norm points of a finite set $`S \subseteq \mathbb{H}` together with their images
+under the inversion $`z \mapsto -1/z` and the corners $`\rho`, $`\rho + 1` — and the
+vertical singular set — the $`\operatorname{re} = \pm 1/2`, norm-above-one points of $`S`
+together with their translates onto the opposite vertical
 line. Their calculus: the corners belong to the arc set, the arc set consists of unit-norm
 points and is inversion-closed, the vertical set lies on the two vertical lines and is
 translation-paired, all points have positive imaginary part, and a single height bound
@@ -27,20 +30,23 @@ dominates every vertical point.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.arcSingularSet` and `TauCeti.ModularForm.verticalSingularSet`.
-* `TauCeti.ModularForm.neg_one_div_mem_arcSingularSet` (inversion closure).
-* `TauCeti.ModularForm.sub_one_mem_verticalSingularSet` and
-  `TauCeti.ModularForm.add_one_mem_verticalSingularSet` (translation pairing).
-* `TauCeti.ModularForm.neg_conj_mem_arcSingularSet_union_verticalSingularSet` (closure of the
-  union under the vertical reflection `z ↦ -conj z`, through the two closures above).
-* `TauCeti.ModularForm.exists_height_bound` (a height above `√3/2` and `1` dominating `S`).
+* {forward}`TauCeti.ModularForm.arcSingularSet` and
+  {forward}`TauCeti.ModularForm.verticalSingularSet`.
+* {forward}`TauCeti.ModularForm.neg_one_div_mem_arcSingularSet` (inversion closure).
+* {forward}`TauCeti.ModularForm.sub_one_mem_verticalSingularSet` and
+  {forward}`TauCeti.ModularForm.add_one_mem_verticalSingularSet` (translation pairing).
+* {forward}`TauCeti.ModularForm.neg_conj_mem_arcSingularSet_union_verticalSingularSet` (closure
+  of the union under the vertical reflection $`z \mapsto -\overline{z}`, through the two
+  closures above).
+* {forward}`TauCeti.ModularForm.exists_height_bound` (a height above $`\sqrt{3}/2` and $`1`
+  dominating $`S`).
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/PVChain/Helpers.lean`) this file ports onto the
+* [AINTLIB LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development (the file ForMathlib/ValenceFormula/PVChain/Helpers.lean) this file ports onto the
   current Mathlib pin; the reflection and union closure lemmas adapt the per-part closure
-  bookkeeping of `ForMathlib/ValenceFormula/PVChain/Assembly.lean`.
+  bookkeeping of the file ForMathlib/ValenceFormula/PVChain/Assembly.lean.
 -/
 
 public section
@@ -51,15 +57,15 @@ namespace TauCeti
 
 namespace ModularForm
 
-/-- The arc singular set of a finite `S ⊆ ℍ`: its unit-norm members, their images under the
-inversion `z ↦ -1/z`, and the corners `ρ` and `ρ + 1`. -/
+/-- The arc singular set of a finite $`S \subseteq \mathbb{H}`: its unit-norm members, their images
+under the inversion $`z \mapsto -1/z`, and the corners {name}`ρ` and $`\rho + 1`. -/
 noncomputable def arcSingularSet (S : Finset ℍ) : Finset ℂ :=
   (S.filter fun p : ℍ ↦ ‖(p : ℂ)‖ = 1).image ((↑·) : ℍ → ℂ) ∪
     (S.filter fun p : ℍ ↦ ‖(p : ℂ)‖ = 1).image (fun p : ℍ ↦ -1 / (p : ℂ)) ∪
     {(ρ : ℂ), (ρ : ℂ) + 1}
 
-/-- The vertical singular set of a finite `S ⊆ ℍ`: its `re = ±1/2`, norm-above-one members
-together with their translates onto the opposite vertical line. -/
+/-- The vertical singular set of a finite $`S \subseteq \mathbb{H}`: its $`re = \pm1/2`,
+norm-above-one members together with their translates onto the opposite vertical line. -/
 noncomputable def verticalSingularSet (S : Finset ℍ) : Finset ℂ :=
   (S.filter fun p : ℍ ↦ (p : ℂ).re = 1 / 2 ∧ 1 < ‖(p : ℂ)‖).image ((↑·) : ℍ → ℂ) ∪
     (S.filter fun p : ℍ ↦ (p : ℂ).re = 1 / 2 ∧ 1 < ‖(p : ℂ)‖).image
@@ -90,7 +96,7 @@ theorem mem_verticalSingularSet {S : Finset ℍ} {s : ℂ} :
   simp only [verticalSingularSet, Finset.mem_union, Finset.mem_image, Finset.mem_filter,
     and_assoc, or_assoc]
 
-/-- Every point of the vertical singular set has norm above `1`: the translates keep the
+/-- Every point of the vertical singular set has norm above $`1`: the translates keep the
 square norm because they only flip the sign of the real part. -/
 theorem one_lt_norm_of_mem_verticalSingularSet {S : Finset ℍ} {s : ℂ}
     (hs : s ∈ verticalSingularSet S) : 1 < ‖s‖ := by
@@ -116,16 +122,16 @@ theorem one_lt_norm_of_mem_verticalSingularSet {S : Finset ℍ} {s : ℂ}
       ring
     nlinarith [norm_nonneg ((p : ℂ) + 1)]
 
-/-- The corner `ρ` belongs to the arc singular set. -/
+/-- The corner {name}`ρ` belongs to the arc singular set. -/
 theorem rho_mem_arcSingularSet (S : Finset ℍ) : (ρ : ℂ) ∈ arcSingularSet S := by
   simp [arcSingularSet]
 
-/-- The corner `ρ + 1` belongs to the arc singular set. -/
+/-- The corner $`\rho + 1` belongs to the arc singular set. -/
 theorem rho_add_one_mem_arcSingularSet (S : Finset ℍ) :
     (ρ : ℂ) + 1 ∈ arcSingularSet S := by
   simp [arcSingularSet]
 
-/-- Every point of the arc singular set has norm `1`. -/
+/-- Every point of the arc singular set has norm $`1`. -/
 theorem norm_eq_one_of_mem_arcSingularSet {S : Finset ℍ} {s : ℂ}
     (hs : s ∈ arcSingularSet S) : ‖s‖ = 1 := by
   simp only [arcSingularSet, Finset.mem_union, Finset.mem_image, Finset.mem_filter,
@@ -136,7 +142,7 @@ theorem norm_eq_one_of_mem_arcSingularSet {S : Finset ℍ} {s : ℂ}
   · exact UpperHalfPlane.norm_ρ
   · exact UpperHalfPlane.norm_ρ_add_one
 
-/-- The arc singular set is closed under the inversion `z ↦ -1/z`. -/
+/-- The arc singular set is closed under the inversion $`z \mapsto -1/z`. -/
 theorem neg_one_div_mem_arcSingularSet {S : Finset ℍ} {s : ℂ}
     (hs : s ∈ arcSingularSet S) : -1 / s ∈ arcSingularSet S := by
   simp only [arcSingularSet, Finset.mem_union, Finset.mem_image, Finset.mem_filter,
@@ -197,17 +203,17 @@ theorem add_one_mem_verticalSingularSet {S : Finset ℍ} {s : ℂ}
   · rw [add_re, one_re, hp.2.1] at hre
     norm_num at hre
 
-/-- The arc singular set is closed under the reflection `z ↦ -conj z` that exchanges the two
-verticals of the boundary contour: on unit-norm points the reflection coincides with the
-inversion `z ↦ -1/z`, and the set is inversion-closed. -/
+/-- The arc singular set is closed under the reflection $`z \mapsto -\operatorname{conj}(z)` that
+exchanges the two verticals of the boundary contour: on unit-norm points the reflection coincides
+with the inversion $`z \mapsto -1/z`, and the set is inversion-closed. -/
 theorem neg_conj_mem_arcSingularSet {S : Finset ℍ} {s : ℂ}
     (hs : s ∈ arcSingularSet S) : -(starRingEnd ℂ) s ∈ arcSingularSet S := by
   rw [← Complex.inv_eq_conj (norm_eq_one_of_mem_arcSingularSet hs), ← one_div, ← neg_div]
   exact neg_one_div_mem_arcSingularSet hs
 
-/-- The vertical singular set is closed under the reflection `z ↦ -conj z` that exchanges the
-two verticals of the boundary contour: on the lines `re = ±1/2` the reflection coincides with
-the translation onto the opposite line, and the set is translation-paired. -/
+/-- The vertical singular set is closed under the reflection $`z \mapsto -\operatorname{conj}(z)`
+that exchanges the two verticals of the boundary contour: on the lines $`re = \pm1/2` the reflection
+coincides with the translation onto the opposite line, and the set is translation-paired. -/
 theorem neg_conj_mem_verticalSingularSet {S : Finset ℍ} {s : ℂ}
     (hs : s ∈ verticalSingularSet S) : -(starRingEnd ℂ) s ∈ verticalSingularSet S := by
   rcases re_eq_of_mem_verticalSingularSet hs with hre | hre
@@ -216,9 +222,10 @@ theorem neg_conj_mem_verticalSingularSet {S : Finset ℍ} {s : ℂ}
   · have h : -(starRingEnd ℂ) s = s + 1 := by norm_num [Complex.ext_iff, hre]
     exact h ▸ add_one_mem_verticalSingularSet hs hre
 
-/-- The union of the two singular sets is closed under the reflection `z ↦ -conj z` — the
-reflection invariance the excised vertical cancellation
-(`intervalIntegral_excised_fdBoundarySegment4_eq_neg_segment1`) asks of its excision set. -/
+/-- The union of the two singular sets is closed under the reflection
+$`z \mapsto -\operatorname{conj}(z)` — the reflection invariance the excised vertical cancellation
+({name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.VerticalCancel")}`TauCeti.ModularForm.intervalIntegral_excised_fdBoundarySegment4_eq_neg_segment1`)
+asks of its excision set. -/
 theorem neg_conj_mem_arcSingularSet_union_verticalSingularSet {S : Finset ℍ} {s : ℂ}
     (hs : s ∈ arcSingularSet S ∪ verticalSingularSet S) :
     -(starRingEnd ℂ) s ∈ arcSingularSet S ∪ verticalSingularSet S := by
@@ -226,7 +233,8 @@ theorem neg_conj_mem_arcSingularSet_union_verticalSingularSet {S : Finset ℍ} {
   · exact Finset.mem_union_left _ (neg_conj_mem_arcSingularSet h)
   · exact Finset.mem_union_right _ (neg_conj_mem_verticalSingularSet h)
 
-/-- Some height above `√3/2` and `1` dominates the imaginary parts of a finite `S ⊆ ℍ`. -/
+/-- Some height above $`\sqrt{3}/2` and $`1` dominates the imaginary parts of a finite
+$`S \subseteq \mathbb{H}`. -/
 theorem exists_height_bound (S : Finset ℍ) :
     ∃ H : ℝ, Real.sqrt 3 / 2 < H ∧ 1 < H ∧ ∀ p ∈ S, (p : ℂ).im < H := by
   have hsqrt3 : Real.sqrt 3 / 2 < 2 := by
@@ -241,7 +249,7 @@ theorem exists_height_bound (S : Finset ℍ) :
     _ < S.sup' h_ne (fun p : ℍ ↦ (p : ℂ).im) + 1 := by linarith
     _ ≤ max 2 (S.sup' h_ne (fun p : ℍ ↦ (p : ℂ).im) + 1) := le_max_right _ _
 
-/-- A height bound on `S` bounds the vertical singular set. -/
+/-- A height bound on {lean}`S` bounds the vertical singular set. -/
 theorem im_lt_of_mem_verticalSingularSet {S : Finset ℍ} {s : ℂ} {H : ℝ}
     (hs : s ∈ verticalSingularSet S) (h_bound : ∀ p ∈ S, (p : ℂ).im < H) : s.im < H := by
   simp only [verticalSingularSet, Finset.mem_union, Finset.mem_image, Finset.mem_filter] at hs

@@ -8,23 +8,25 @@ module
 public import TauCeti.NumberTheory.ModularForms.LFunction.EulerProduct
 import TauCeti.Analysis.SpecialFunctions.Pow.EulerFactor
 
+set_option doc.verso true
+
 /-!
 # Removing Euler factors from a modular L-function
 
 For a normalized full Hecke eigenform, retaining only the Fourier coefficients at indices
-coprime to a nonzero modulus `Q` removes the Euler factors at its prime divisors. The product of
-`ModularForm.L` with the corresponding local denominators gives the unique entire continuation
+coprime to a nonzero modulus $`Q` removes the Euler factors at its prime divisors. The product of
+{name}`ModularForm.L` with the corresponding local denominators gives the unique entire continuation
 of the restricted Dirichlet series. For a prime modulus there is a single denominator, which
 is linear if the prime divides the level.
 
-The Euler product and the finite correction use the multiplicativity and prime-power recurrence
-of the Fourier coefficients, through the general theorems in
-`TauCeti.NumberTheory.LSeries.EulerProduct`.
-A newform satisfies the normalization by `HeckeRing.GL2.Newform.toEigenform_qExpansion_coeff_one`.
+The Euler product and the finite correction use the multiplicativity and prime-power recurrence of
+the Fourier coefficients, through the general theorems in
+{module}`TauCeti.NumberTheory.LSeries.EulerProduct`. A newform satisfies the normalization by
+{name}`HeckeRing.GL2.Newform.toEigenform_qExpansion_coeff_one`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §5.9.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §5.9.
 -/
 
 public section
@@ -37,9 +39,9 @@ namespace HeckeRing.GL2.Eigenform
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- The full L-function times the local denominators at the prime divisors of `Q`. For a normalized
-eigenform and nonzero `Q`, this continues the series of coefficients coprime to `Q`. At `Q = 0`,
-the product is empty and the value is the full L-function. -/
+/-- The full L-function times the local denominators at the prime divisors of {lean}`Q`. For a
+normalized eigenform and nonzero {lean}`Q`, this continues the series of coefficients coprime to
+{lean}`Q`. At $`Q = 0`, the product is empty and the value is the full L-function. -/
 def incompleteL (f : Eigenform N k) (hk : 0 < k) (Q : ℕ) (s : ℂ) : ℂ :=
   ModularForm.L hk f.toCuspForm s * ∏ p ∈ Q.primeFactors, f.eulerFactorDenom p s
 
@@ -78,7 +80,7 @@ theorem L_ne_zero_of_incompleteL_ne_zero (f : Eigenform N k) (hk : 0 < k) {Q : �
     (hs : f.incompleteL hk Q s ≠ 0) : ModularForm.L hk f.toCuspForm s ≠ 0 :=
   left_ne_zero_of_mul hs
 
-/-- The Euler product over the primes away from `Q` converges to the restricted coefficient
+/-- The Euler product over the primes away from {lean}`Q` converges to the restricted coefficient
 series wherever it converges absolutely. The factors at the omitted primes are one. -/
 theorem LSeries_coprime_eulerProduct_hasProd (f : Eigenform N k)
     (h₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1) {Q : ℕ} {s : ℂ}
@@ -94,7 +96,7 @@ theorem LSeries_coprime_eulerProduct_hasProd (f : Eigenform N k)
     (fun p hp _ r ↦ by simpa only [← mul_assoc] using f.qExpansion_coeff_prime_pow_add_two h₁ hp r)
     hs
 
-/-- Multiplication by the Euler denominators at `p ∣ Q` removes those Euler factors from the
+/-- Multiplication by the Euler denominators at $`p \mid Q` removes those Euler factors from the
 coefficient Dirichlet series throughout its known half-plane of absolute convergence. -/
 theorem LSeries_coprime_eq_mul_prod (f : Eigenform N k)
     (h₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1) {Q : ℕ} (hQ : Q ≠ 0) {s : ℂ}
@@ -109,8 +111,8 @@ theorem LSeries_coprime_eq_mul_prod (f : Eigenform N k)
     (fun p hp r ↦ by simpa only [← mul_assoc] using f.qExpansion_coeff_prime_pow_add_two h₁ hp r)
     hs hQ
 
-/-- The Dirichlet series restricted to indices coprime to `Q` converges absolutely to the
-incomplete L-function on the half-plane where the full series represents `ModularForm.L`. -/
+/-- The Dirichlet series restricted to indices coprime to {lean}`Q` converges absolutely to the
+incomplete L-function on the half-plane where the full series represents {name}`ModularForm.L`. -/
 theorem hasSum_incompleteL (f : Eigenform N k)
     (h₁ : (qExpansion 1 f.toCuspForm).coeff 1 = 1) (hk : 0 < k) {Q : ℕ} (hQ : Q ≠ 0)
     {s : ℂ} (hs : (k : ℝ) / 2 + 1 < s.re) :

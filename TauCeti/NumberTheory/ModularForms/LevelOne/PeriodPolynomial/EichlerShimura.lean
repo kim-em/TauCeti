@@ -16,77 +16,109 @@ import TauCeti.NumberTheory.ModularForms.LevelOne.LFunction
 import TauCeti.NumberTheory.ModularForms.LevelOne.PeriodPolynomial.LValue
 import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.TraceReduction
 import TauCeti.RingTheory.MvPolynomial.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Eichler–Shimura period-polynomial isomorphism at level one
 
-Let `k = w + 2` be an integer weight with `w : ℕ`. For a cusp form `f ∈ S_k(SL(2, ℤ))`, its even
-and odd period polynomials `r_f^+ ∈ W_w^+` and `r_f^- ∈ W_w^-` collect the critical `L`-values of
-`f` of the two parities (`TauCeti.evenPeriodPolynomial`, `TauCeti.oddPeriodPolynomial`). This file
+Let $`k = w + 2` be an integer weight with $`w : \mathbb{N}`. For a cusp form
+$`f \in S_k(\operatorname{SL}(2, \mathbb{Z}))`, its even and odd period polynomials
+$`r_f^+ \in W_w^+` and $`r_f^- \in W_w^-` collect the critical $`L`-values of $`f` of the two
+parities ({name}`TauCeti.evenPeriodPolynomial`, {name}`TauCeti.oddPeriodPolynomial`). This file
 proves that at level one:
 
-1. **Injectivity on cusp forms.** Both `evenPeriodPolynomial hk` and `oddPeriodPolynomial hk` are
-   injective (`evenPeriodPolynomial_injective`, `oddPeriodPolynomial_injective`). For odd `w`,
-   `S_{w+2}(SL(2, ℤ)) = 0` (`CuspForm.levelOne_odd_weight_eq_zero`). For even `w`, the kernel of
-   each map is stable under every prime Hecke operator `T_p` because `PeriodRelation ℂ p` has a
-   solution (`exists_periodRelation`) that intertwines `T_p` with `periodAction`
-   (`PeriodRelation.periodAction_evenPeriodPolynomial`,
-   `PeriodRelation.periodAction_oddPeriodPolynomial`). By `injective_of_heckeTCuspLevelOne_mem_ker`,
-   injectivity reduces to nonvanishing on `levelOneNewformBasis k`: any level-one newform `f`
-   forces `k ≥ 12` (`w ≥ 10`), where `s = w` and `s = w + 1` lie strictly inside the Euler-product
-   half-plane `Re s > k/2 + 1` where `L(f, s) ≠ 0`.
-2. **The odd Eichler–Shimura isomorphism.** Since `dim W_w^- = dim S_{w+2}(SL(2, ℤ))`
-   (`finrank_oddPeriodPolynomials_eq_finrank_cuspForm`), `oddPeriodPolynomial hk` upgrades to a
-   Hecke-equivariant linear equivalence `oddPeriodPolynomialEquiv hk : CuspForm 𝒮ℒ k ≃ₗ[ℂ] W_w^-`.
-3. **Disjointness of `X^w - Y^w` and the even Eichler–Shimura isomorphism.** Since every solution
-   `ξ` of `PeriodRelation R n ξ` (`n ≥ 1`) scales the Eisenstein period polynomial `X^w - Y^w` by
-   `σ_{w+1}(n)` (`PeriodRelation.periodAction_eisensteinPeriodPolynomial`), a cusp form whose even
-   period polynomial were `X^w - Y^w` would be a nonzero cusp form with Hecke eigenvalues
-   `σ_{w+1}(n)`, contradicting the absolute convergence of its Dirichlet series at `s = w + 1` for
-   `w ≥ 10`. Hence `W_w^+` is the internal direct sum of `range (evenPeriodPolynomial hk)` and
-   `ℂ · (X^w - Y^w)` for positive even `w`, giving a Hecke-equivariant linear equivalence
-   `extendedEvenPeriodPolynomialEquiv hk : ModularForm 𝒮ℒ k ≃ₗ[ℂ] W_w^+` and the full
-   Eichler–Shimura isomorphism
-   `periodPolynomialEquiv hk : (ModularForm 𝒮ℒ k × CuspForm 𝒮ℒ k) ≃ₗ[ℂ] W_w`.
-4. **Trace identity for the Eichler–Selberg trace formula.** Conjugating along
-   `periodPolynomialEquiv hk` identifies the trace on `W_w` of any element `ξ` satisfying both the
-   period relation (A) and the exchange relations (B) — in particular Popa–Zagier's explicit element
-   `popaZagierElement ℂ n` — with `2 Tr(Tₙ | S_k) + σ_{w+1}(n)`. Combined with Popa–Zagier's trace
-   reduction `Tr(ξ | W_w) = Tr(ξ | V_w)` (`ExchangeRelations.trace_periodActionRestrict_eq_trace`),
-   this expresses `Tr(Tₙ | S_k)` directly in terms of the binary-form trace `Tr(ξ | V_w)`.
+1. *Injectivity on cusp forms.* Both {name}`TauCeti.evenPeriodPolynomial` applied to hk and
+   {name}`TauCeti.oddPeriodPolynomial` applied to hk are injective
+   ({forward (full := TauCeti.evenPeriodPolynomial_injective)}`evenPeriodPolynomial_injective`,
+   {forward (full := TauCeti.oddPeriodPolynomial_injective)}`oddPeriodPolynomial_injective`). For
+   odd $`w`, $`S_{w+2}(\operatorname{SL}(2, \mathbb{Z})) = 0`
+   ({name}`CuspForm.levelOne_odd_weight_eq_zero`). For even $`w`, the kernel of each map is stable
+   under every prime Hecke operator $`T_p` because
+   {forward_lean (ns := TauCeti.TraceFormulaMatrixModule.PeriodRelation)}`PeriodRelation ℂ p` has a
+   solution
+   ({name (full := TauCeti.TraceFormulaMatrixModule.exists_periodRelation)}`exists_periodRelation`)
+   that intertwines $`T_p` with {name}`TauCeti.TraceFormulaMatrixModule.periodAction`
+   ({name (full := TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_evenPeriodPolynomial)}`PeriodRelation.periodAction_evenPeriodPolynomial`,
+   {name (full := TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_oddPeriodPolynomial)}`PeriodRelation.periodAction_oddPeriodPolynomial`).
+   By
+   {name (full := TauCeti.injective_of_heckeTCuspLevelOne_mem_ker)}`injective_of_heckeTCuspLevelOne_mem_ker`,
+   injectivity reduces to nonvanishing on
+   {forward_lean (ns := TauCeti.TraceFormulaMatrixModule.PeriodRelation)}`levelOneNewformBasis k`:
+   any level-one newform $`f` forces $`k \ge 12` ($`w \ge 10`), where $`s = w` and $`s = w + 1` lie
+   strictly inside the Euler-product half-plane $`\operatorname{Re} s > k/2 + 1` where
+   $`L(f, s) \ne 0`.
+2. *The odd Eichler–Shimura isomorphism.* Since
+   $`\dim W_w^- = \dim S_{w+2}(\operatorname{SL}(2, \mathbb{Z}))`
+   ({name (full := TauCeti.finrank_oddPeriodPolynomials_eq_finrank_cuspForm)}`finrank_oddPeriodPolynomials_eq_finrank_cuspForm`),
+   {name}`TauCeti.oddPeriodPolynomial` applied to hk upgrades to a Hecke-equivariant linear
+   equivalence $`\operatorname{oddPeriodPolynomialEquiv}(hk)`, from
+   $`S_k(\operatorname{SL}(2, \mathbb{Z}))` onto $`W_w^-`.
+3. *Disjointness of $`X^w - Y^w` and the even Eichler–Shimura isomorphism.* Since every solution
+   $`\xi` over $`R` of
+   {name (full := TauCeti.TraceFormulaMatrixModule.PeriodRelation)}`PeriodRelation` at
+   $`n \ge 1` scales the Eisenstein period polynomial
+   $`X^w - Y^w` by $`\sigma_{w+1}(n)`
+   ({name (full := TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_eisensteinPeriodPolynomial)}`PeriodRelation.periodAction_eisensteinPeriodPolynomial`),
+   a cusp form whose even period polynomial were $`X^w - Y^w` would be a nonzero cusp form with
+   Hecke eigenvalues $`\sigma_{w+1}(n)`, contradicting the absolute convergence of its Dirichlet
+   series at $`s = w + 1` for $`w \ge 10`. Hence $`W_w^+` is the internal direct sum of
+   $`\operatorname{range}(\operatorname{evenPeriodPolynomial}(hk))` and
+   $`\mathbb{C} \cdot (X^w - Y^w)` for positive even $`w`, giving a Hecke-equivariant linear
+   equivalence $`\operatorname{extendedEvenPeriodPolynomialEquiv}(hk)`, from
+   $`M_k(\operatorname{SL}(2, \mathbb{Z}))` onto $`W_w^+` and the full Eichler–Shimura isomorphism
+   $`\operatorname{periodPolynomialEquiv}(hk)`, from
+   $`M_k(\operatorname{SL}(2, \mathbb{Z})) \times S_k(\operatorname{SL}(2, \mathbb{Z}))` onto
+   $`W_w`.
+4. *Trace identity for the Eichler–Selberg trace formula.* Conjugating along
+   {forward}`TauCeti.periodPolynomialEquiv` applied to hk identifies the trace on $`W_w` of any
+   element $`\xi` satisfying both the period relation (A) and the exchange relations (B) — in
+   particular Popa–Zagier's explicit element
+   {forward_lean (ns := TauCeti.TraceFormulaMatrixModule.PeriodRelation)}`popaZagierElement ℂ n` —
+   with $`2 \operatorname{Tr}(T_n | S_k) + \sigma_{w+1}(n)`. Combined with Popa–Zagier's trace
+   reduction $`\operatorname{Tr}(\xi | W_w) = \operatorname{Tr}(\xi | V_w)`
+   ({name (full := TauCeti.TraceFormulaMatrixModule.ExchangeRelations.trace_periodActionRestrict_eq_trace)}`ExchangeRelations.trace_periodActionRestrict_eq_trace`),
+   this expresses $`\operatorname{Tr}(T_n | S_k)` directly in terms of the binary-form trace
+   $`\operatorname{Tr}(\xi | V_w)`.
 
 ## Main definitions
 
-* `TauCeti.oddPeriodPolynomialEquiv`: the `ℂ`-linear isomorphism `CuspForm 𝒮ℒ k ≃ₗ[ℂ] W_w^-`.
-* `TauCeti.extendedEvenPeriodPolynomialEquiv`: the `ℂ`-linear isomorphism
-  `ModularForm 𝒮ℒ k ≃ₗ[ℂ] W_w^+` extending `evenPeriodPolynomial hk` and sending `ModularForm.E` to
-  `X^w - Y^w` in positive even degree.
-* `TauCeti.periodPolynomialEquiv`: the full `ℂ`-linear Eichler–Shimura isomorphism
-  `(ModularForm 𝒮ℒ k × CuspForm 𝒮ℒ k) ≃ₗ[ℂ] W_w`.
+* {forward}`TauCeti.oddPeriodPolynomialEquiv`: the $`\mathbb{C}`-linear isomorphism
+  from {name}`CuspForm` 𝒮ℒ k onto $`W_w^-`.
+* {forward}`TauCeti.extendedEvenPeriodPolynomialEquiv`: the $`\mathbb{C}`-linear isomorphism from
+  {name}`ModularForm` 𝒮ℒ k onto $`W_w^+` extending {name}`TauCeti.evenPeriodPolynomial` applied to
+  hk and sending {name}`ModularForm.E` to $`X^w - Y^w` in positive even degree.
+* {forward}`TauCeti.periodPolynomialEquiv`: the full $`\mathbb{C}`-linear Eichler–Shimura
+  isomorphism from the product of {name}`ModularForm` 𝒮ℒ k and {name}`CuspForm` 𝒮ℒ k onto $`W_w`.
 
 ## Main results
 
-* `TauCeti.evenPeriodPolynomial_injective`, `TauCeti.oddPeriodPolynomial_injective`: injectivity of
-  the even and odd period maps on `CuspForm 𝒮ℒ k`.
-* `TauCeti.isCompl_range_evenPeriodPolynomial_span_eisensteinPeriodPolynomial`: for positive even
-  `w`, `W_w^+ = r^+(S_k) ⊕ ℂ · (X^w - Y^w)`.
-* `TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_extendedEvenPeriodPolynomialEquiv`:
-  Hecke equivariance of `extendedEvenPeriodPolynomialEquiv`.
-* `TauCeti.TraceFormulaMatrixModule.PeriodRelation.trace_periodAction_eq`,
-  `TauCeti.TraceFormulaMatrixModule.trace_heckeTCuspLevelOne_eq_trace_popaZagierElement`:
-  reduction of `Tr(Tₙ | S_k)` to the ambient binary-form trace of `popaZagierElement ℂ n` on `V_w`.
+* {forward}`TauCeti.evenPeriodPolynomial_injective`,
+  {forward}`TauCeti.oddPeriodPolynomial_injective`: injectivity of the even and odd period maps on
+  {name}`CuspForm` 𝒮ℒ k.
+* {forward}`TauCeti.isCompl_range_evenPeriodPolynomial_span_eisensteinPeriodPolynomial`: for
+  positive even $`w`, $`W_w^+ = r^+(S_k) \oplus \mathbb{C} \cdot (X^w - Y^w)`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_extendedEvenPeriodPolynomialEquiv`:
+  Hecke equivariance of
+  {forward (full := TauCeti.extendedEvenPeriodPolynomialEquiv)}`extendedEvenPeriodPolynomialEquiv`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.trace_periodAction_eq`,
+  {forward}`TauCeti.TraceFormulaMatrixModule.trace_heckeTCuspLevelOne_eq_trace_popaZagierElement`:
+  reduction of $`\operatorname{Tr}(T_n | S_k)` to the ambient binary-form trace of
+  {forward_lean (ns := TauCeti.TraceFormulaMatrixModule.PeriodRelation)}`popaZagierElement ℂ n` on
+  $`V_w`.
 
 ## References
 
-* M. Eichler, *Eine Verallgemeinerung der Abelschen Integrale*, Math. Z. **67** (1957), 267–298.
-* G. Shimura, *Sur les intégrales attachées aux formes automorphes*, J. Math. Soc. Japan **11**
+* M. Eichler, _Eine Verallgemeinerung der Abelschen Integrale_, Math. Z. *67* (1957), 267–298.
+* G. Shimura, _Sur les intégrales attachées aux formes automorphes_, J. Math. Soc. Japan *11*
   (1959), 291–311.
-* Y. I. Manin, *Periods of parabolic forms and p-adic Hecke series*, Mat. Sb. **92** (1973),
+* Y. I. Manin, _Periods of parabolic forms and p-adic Hecke series_, Mat. Sb. *92* (1973),
   378–401.
-* W. Kohnen and D. Zagier, *Modular forms with rational periods*, in *Modular Forms*
+* W. Kohnen and D. Zagier, _Modular forms with rational periods_, in _Modular Forms_
   (R. A. Rankin, ed.), Ellis Horwood, 1984, 197–249, §1.1.
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §2, Propositions 2 and 3.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §2, Propositions 2 and 3.
 -/
 
 public noncomputable section
@@ -97,9 +129,9 @@ open scoped ArithmeticFunction.sigma MatrixGroups ModularForm
 
 namespace TauCeti
 
-/-! ### Nonvanishing on level-one newforms and injectivity of `r_f^+` and `r_f^-` -/
+/-! ### Nonvanishing on level-one newforms and injectivity of $`r_f^+` and $`r_f^-` -/
 
-/-- **The even period polynomial of a level-one newform is nonzero.** -/
+/-- *The even period polynomial of a level-one newform is nonzero.* -/
 theorem evenPeriodPolynomial_levelOneNewformBasis_ne_zero {k : ℤ} {w : ℕ} (hk : k = w + 2)
     (f : Newform 1 k) :
     evenPeriodPolynomial hk (levelOneNewformBasis k f) ≠ 0 := by
@@ -111,7 +143,7 @@ theorem evenPeriodPolynomial_levelOneNewformBasis_ne_zero {k : ℤ} {w : ℕ} (h
   simp only [Complex.add_re, Complex.natCast_re, Complex.one_re, hk_cast]
   linarith
 
-/-- **The odd period polynomial of a level-one newform is nonzero.** -/
+/-- *The odd period polynomial of a level-one newform is nonzero.* -/
 theorem oddPeriodPolynomial_levelOneNewformBasis_ne_zero {k : ℤ} {w : ℕ} (hk : k = w + 2)
     (f : Newform 1 k) :
     oddPeriodPolynomial hk (levelOneNewformBasis k f) ≠ 0 := by
@@ -124,7 +156,8 @@ theorem oddPeriodPolynomial_levelOneNewformBasis_ne_zero {k : ℤ} {w : ℕ} (hk
   simp only [Complex.natCast_re, hk_cast]
   linarith
 
-/-- **The even period-polynomial map is injective on `CuspForm 𝒮ℒ k`** at every degree `w`. -/
+/-- *The even period-polynomial map is injective on {lean}`CuspForm 𝒮ℒ k`* at every degree
+{lean}`w`. -/
 theorem evenPeriodPolynomial_injective {k : ℤ} {w : ℕ} (hk : k = w + 2) :
     Function.Injective (evenPeriodPolynomial hk) :=
   injective_of_heckeTCuspLevelOne_mem_ker (R := ℂ) (M := evenPeriodPolynomials ℂ w)
@@ -141,7 +174,8 @@ theorem evenPeriodPolynomial_injective {k : ℤ} {w : ℕ} (hk : k = w + 2) :
         exact zero_mem _)
     (evenPeriodPolynomial_levelOneNewformBasis_ne_zero hk)
 
-/-- **The odd period-polynomial map is injective on `CuspForm 𝒮ℒ k`** at every degree `w`. -/
+/-- *The odd period-polynomial map is injective on {lean}`CuspForm 𝒮ℒ k`* at every degree {lean}`w`.
+-/
 theorem oddPeriodPolynomial_injective {k : ℤ} {w : ℕ} (hk : k = w + 2) :
     Function.Injective (oddPeriodPolynomial hk) :=
   injective_of_heckeTCuspLevelOne_mem_ker (R := ℂ) (M := oddPeriodPolynomials ℂ w)
@@ -158,9 +192,10 @@ theorem oddPeriodPolynomial_injective {k : ℤ} {w : ℕ} (hk : k = w + 2) :
         exact zero_mem _)
     (oddPeriodPolynomial_levelOneNewformBasis_ne_zero hk)
 
-/-! ### The odd Eichler–Shimura isomorphism `CuspForm 𝒮ℒ k ≃ₗ[ℂ] oddPeriodPolynomials ℂ w` -/
+/-! ### The odd Eichler–Shimura isomorphism
+{forward_lean}`CuspForm 𝒮ℒ k ≃ₗ[ℂ] oddPeriodPolynomials ℂ w` -/
 
-/-- **The odd period-polynomial map is surjective** onto `oddPeriodPolynomials ℂ w`. -/
+/-- *The odd period-polynomial map is surjective* onto {lean}`oddPeriodPolynomials ℂ w`. -/
 theorem oddPeriodPolynomial_surjective {k : ℤ} {w : ℕ} (hk : k = w + 2) :
     Function.Surjective (oddPeriodPolynomial hk) := by
   obtain rfl : k = ((w + 2 : ℕ) : ℤ) := by omega
@@ -172,31 +207,33 @@ theorem oddPeriodPolynomial_surjective {k : ℤ} {w : ℕ} (hk : k = w + 2) :
     ((LinearMap.finrank_range_of_inj (oddPeriodPolynomial_injective hk)).trans
       (finrank_oddPeriodPolynomials_eq_finrank_cuspForm w).symm)
 
-/-- **The odd period-polynomial map is bijective.** -/
+/-- *The odd period-polynomial map is bijective.* -/
 theorem oddPeriodPolynomial_bijective {k : ℤ} {w : ℕ} (hk : k = w + 2) :
     Function.Bijective (oddPeriodPolynomial hk) :=
   ⟨oddPeriodPolynomial_injective hk, oddPeriodPolynomial_surjective hk⟩
 
-/-- **The odd Eichler–Shimura isomorphism** `S_k(SL(2, ℤ)) ≃ₗ[ℂ] W_w^-` (`k = w + 2`). -/
+/-- *The odd Eichler–Shimura isomorphism* from $`S_k(\operatorname{SL}(2, \mathbb{Z}))` onto
+$`W_w^-`, as a $`\mathbb{C}`-linear equivalence, ($`k = w + 2`). -/
 def oddPeriodPolynomialEquiv {k : ℤ} {w : ℕ} (hk : k = w + 2) :
     CuspForm 𝒮ℒ k ≃ₗ[ℂ] oddPeriodPolynomials ℂ w :=
   LinearEquiv.ofBijective (oddPeriodPolynomial hk) (oddPeriodPolynomial_bijective hk)
 
-/-- Applying `oddPeriodPolynomialEquiv hk` computes `oddPeriodPolynomial hk`. -/
+/-- Applying {lean}`oddPeriodPolynomialEquiv hk` computes {lean}`oddPeriodPolynomial hk`. -/
 @[simp]
 theorem oddPeriodPolynomialEquiv_apply {k : ℤ} {w : ℕ} (hk : k = w + 2) (f : CuspForm 𝒮ℒ k) :
     oddPeriodPolynomialEquiv hk f = oddPeriodPolynomial hk f := (rfl)
 
-/-- The underlying linear map of `oddPeriodPolynomialEquiv hk` is `oddPeriodPolynomial hk`. -/
+/-- The underlying linear map of {lean}`oddPeriodPolynomialEquiv hk` is
+{lean}`oddPeriodPolynomial hk`. -/
 @[simp]
 theorem oddPeriodPolynomialEquiv_toLinearMap {k : ℤ} {w : ℕ} (hk : k = w + 2) :
     (oddPeriodPolynomialEquiv hk).toLinearMap = oddPeriodPolynomial hk := (rfl)
 
-/-! ### Disjointness of `X^w - Y^w` and the even Eichler–Shimura isomorphism -/
+/-! ### Disjointness of $`X^w - Y^w` and the even Eichler–Shimura isomorphism -/
 
-/-- No level-one newform of weight `k = w + 2` has Fourier coefficients `σ_{w+1}(n)` for all
-`n ≥ 1`: its Dirichlet series converges absolutely at `s = w + 1` (`10 ≤ w`), whereas the general
-term `σ_{w+1}(n) / n^{w+1}` is at least `1`. -/
+/-- No level-one newform of weight $`k = w + 2` has Fourier coefficients $`\sigma_{w+1}(n)` for all
+$`n \ge 1`: its Dirichlet series converges absolutely at $`s = w + 1` ($`10 \le w`), whereas the
+general term $`\sigma_{w+1}(n) / n^{w+1}` is at least $`1`. -/
 private theorem not_forall_qExpansion_coeff_eq_sigma {k : ℤ} {w : ℕ} (hk : k = w + 2)
     (f : Newform 1 k) (hcoeff : ∀ n : ℕ, n ≠ 0 →
       (qExpansion 1 f.toCuspForm).coeff n = (σ (w + 1) n : ℂ)) : False := by
@@ -229,8 +266,8 @@ private theorem not_forall_qExpansion_coeff_eq_sigma {k : ℤ} {w : ℕ} (hk : k
       (Nat.mem_divisors_self n hn)
   linarith
 
-/-- **The Eisenstein period polynomial `X^w - Y^w` is not the even period polynomial of any cusp
-form** in positive even degree `w`. -/
+/-- *The Eisenstein period polynomial $`X^w - Y^w` is not the even period polynomial of any cusp
+form* in positive even degree {lean}`w`. -/
 theorem eisensteinPeriodPolynomial_notMem_range_evenPeriodPolynomial {k : ℤ} {w : ℕ}
     (hk : k = w + 2) (hw : Even w) (hw₀ : w ≠ 0) :
     (⟨eisensteinPeriodPolynomial ℂ w, mem_evenPeriodPolynomials_eisensteinPeriodPolynomial hw⟩ :
@@ -257,8 +294,8 @@ theorem eisensteinPeriodPolynomial_notMem_range_evenPeriodPolynomial {k : ℤ} {
     map_smul, _root_.smul_apply, smul_eq_mul] at hcoord
   exact mul_right_cancel₀ hf hcoord
 
-/-- **In positive even degree `w`, `W_w^+` is the internal direct sum of `r^+(S_{w+2})` and
-`ℂ · (X^w - Y^w)`** (Manin; Kohnen–Zagier, §1.1; Popa–Zagier, §2). -/
+/-- *In positive even degree {lean}`w`, $`W_w^+` is the internal direct sum of $`r^+(S_{w+2})` and
+$`\mathbb{C} \cdot (X^w - Y^w)`* (Manin; Kohnen–Zagier, §1.1; Popa–Zagier, §2). -/
 theorem isCompl_range_evenPeriodPolynomial_span_eisensteinPeriodPolynomial {k : ℤ} {w : ℕ}
     (hk : k = w + 2) (hw : Even w) (hw₀ : w ≠ 0) :
     IsCompl (LinearMap.range (evenPeriodPolynomial hk))
@@ -280,9 +317,10 @@ theorem isCompl_range_evenPeriodPolynomial_span_eisensteinPeriodPolynomial {k : 
         (evenPeriodPolynomial_injective hk),
       finrank_span_singleton (K := ℂ) (V := evenPeriodPolynomials ℂ w) hP₀])
 
-/-- Auxiliary definition of `extendedEvenPeriodPolynomialEquiv` in positive even degree `w`, built
-by matching the complementary decompositions `M_k = S_k ⊕ ℂ · E_k` and
-`W_w^+ = r^+(S_k) ⊕ ℂ · (X^w - Y^w)`. -/
+/-- Auxiliary definition of {forward}`extendedEvenPeriodPolynomialEquiv` in positive even degree
+{lean}`w`, built by matching the complementary decompositions
+$`M_k = S_k \oplus \mathbb{C} \cdot E_k` and
+$`W_w^+ = r^+(S_k) \oplus \mathbb{C} \cdot (X^w - Y^w)`. -/
 private def extendedEvenPeriodPolynomialEquivOfPosEven {w : ℕ} (hw : Even w) (hw₀ : w ≠ 0) :
     ModularForm 𝒮ℒ (w + 2 : ℕ) ≃ₗ[ℂ] evenPeriodPolynomials ℂ w :=
   let hk : ((w + 2 : ℕ) : ℤ) = (w : ℤ) + 2 := Nat.cast_add w 2
@@ -312,10 +350,11 @@ private theorem evenPeriodPolynomials_eq_bot_of_not_pos_even {w : ℕ}
     rw [periodPolynomials_zero]
   · rw [periodPolynomials_eq_bot_of_odd (mul_right_injective₀ (two_ne_zero : (2 : ℂ) ≠ 0)) hwo]
 
-/-- **The extended even Eichler–Shimura isomorphism** `M_k(SL(2, ℤ)) ≃ₗ[ℂ] W_w^+` (`k = w + 2`),
-restricting to `evenPeriodPolynomial hk` on `CuspForm 𝒮ℒ k` and sending `ModularForm.E` to
-`X^w - Y^w` in positive even degree `w` (and identifying the zero spaces when `w = 0` or `w` is
-odd). -/
+/-- *The extended even Eichler–Shimura isomorphism* from $`M_k(\operatorname{SL}(2, \mathbb{Z}))`
+onto $`W_w^+`, as a $`\mathbb{C}`-linear equivalence, ($`k = w + 2`), restricting to
+{lean}`evenPeriodPolynomial hk` on {lean}`CuspForm 𝒮ℒ k` and sending {name}`ModularForm.E` to
+$`X^w - Y^w` in positive even degree {lean}`w` (and identifying the zero spaces when $`w = 0` or
+{lean}`w` is odd). -/
 def extendedEvenPeriodPolynomialEquiv {k : ℤ} {w : ℕ} (hk : k = w + 2) :
     ModularForm 𝒮ℒ k ≃ₗ[ℂ] evenPeriodPolynomials ℂ w := by
   obtain rfl : k = ((w + 2 : ℕ) : ℤ) := by omega
@@ -333,8 +372,8 @@ def extendedEvenPeriodPolynomialEquiv {k : ℤ} {w : ℕ} (hk : k = w + 2) :
     LinearEquiv.ofBijective (0 : ModularForm 𝒮ℒ (w + 2 : ℕ) →ₗ[ℂ] evenPeriodPolynomials ℂ w)
       ⟨fun _ _ _ ↦ Subsingleton.elim _ _, fun _ ↦ ⟨0, Subsingleton.elim _ _⟩⟩
 
-/-- On a cusp form `g`, `extendedEvenPeriodPolynomialEquiv hk` agrees with `evenPeriodPolynomial hk`
-in every degree `w`. -/
+/-- On a cusp form {lean}`g`, {lean}`extendedEvenPeriodPolynomialEquiv hk` agrees with
+{lean}`evenPeriodPolynomial hk` in every degree {lean}`w`. -/
 @[simp]
 theorem extendedEvenPeriodPolynomialEquiv_coe_cuspForm {k : ℤ} {w : ℕ} (hk : k = w + 2)
     (g : CuspForm 𝒮ℒ k) :
@@ -355,8 +394,9 @@ theorem extendedEvenPeriodPolynomialEquiv_coe_cuspForm {k : ℤ} {w : ℕ} (hk :
     have : Subsingleton (evenPeriodPolynomials ℂ w) := finrank_zero_iff.mp hdimW
     exact Subsingleton.elim _ _
 
-/-- In positive even degree `w`, `extendedEvenPeriodPolynomialEquiv` sends the normalized Eisenstein
-series `ModularForm.E` to the Eisenstein period polynomial `X^w - Y^w`. -/
+/-- In positive even degree {lean}`w`, {name}`extendedEvenPeriodPolynomialEquiv` sends the
+normalized Eisenstein series {name}`ModularForm.E` to the Eisenstein period polynomial $`X^w - Y^w`.
+-/
 @[simp]
 theorem extendedEvenPeriodPolynomialEquiv_E {k w : ℕ} (hk : (k : ℤ) = w + 2)
     (hw : Even w) (hw₀ : w ≠ 0) (hk3 : 3 ≤ k) :
@@ -380,11 +420,12 @@ theorem extendedEvenPeriodPolynomialEquiv_E {k w : ℕ} (hk : (k : ℤ) = w + 2)
     simp [LinearEquiv.coord_self, Submodule.coe_prodEquivOfIsCompl']
   · exact False.elim (hcond ⟨hw, hw₀⟩)
 
-/-! ### The full Eichler–Shimura isomorphism onto `periodPolynomials ℂ w` -/
+/-! ### The full Eichler–Shimura isomorphism onto {forward_lean}`periodPolynomials ℂ w` -/
 
-/-- **The full Eichler–Shimura period-polynomial isomorphism**
-`(M_k(SL(2, ℤ)) × S_k(SL(2, ℤ))) ≃ₗ[ℂ] W_w` (`k = w + 2`), combining
-`extendedEvenPeriodPolynomialEquiv hk` and `oddPeriodPolynomialEquiv hk`. -/
+/-- *The full Eichler–Shimura period-polynomial isomorphism* from
+$`M_k(\operatorname{SL}(2, \mathbb{Z})) \times S_k(\operatorname{SL}(2, \mathbb{Z}))` onto $`W_w`,
+as a $`\mathbb{C}`-linear equivalence, ($`k = w + 2`), combining
+{lean}`extendedEvenPeriodPolynomialEquiv hk` and {lean}`oddPeriodPolynomialEquiv hk`. -/
 def periodPolynomialEquiv {k : ℤ} {w : ℕ} (hk : k = w + 2) :
     (ModularForm 𝒮ℒ k × CuspForm 𝒮ℒ k) ≃ₗ[ℂ] periodPolynomials ℂ w :=
   have hevenLe : evenPeriodPolynomials ℂ w ≤ periodPolynomials ℂ w :=
@@ -400,8 +441,9 @@ def periodPolynomialEquiv {k : ℤ} {w : ℕ} (hk : k = w + 2) :
       (Submodule.comapSubtypeEquivOfLe hoddLe).symm)) ≪≫ₗ
     eCod
 
-/-- In `homogeneousSubmodule (Fin 2) ℂ w`, `periodPolynomialEquiv hk (f, g)` is the sum of the
-extended even period polynomial of `f` and the odd period polynomial of `g`. -/
+/-- In {lean}`homogeneousSubmodule (Fin 2) ℂ w`, {lean}`periodPolynomialEquiv hk` applied to
+$`(f, g)` is the sum of the extended even period polynomial of $`f` and the odd period polynomial of
+$`g`. -/
 @[simp]
 theorem coe_periodPolynomialEquiv_apply {k : ℤ} {w : ℕ} (hk : k = w + 2)
     (fg : ModularForm 𝒮ℒ k × CuspForm 𝒮ℒ k) :
@@ -410,8 +452,8 @@ theorem coe_periodPolynomialEquiv_apply {k : ℤ} {w : ℕ} (hk : k = w + 2)
         oddPeriodPolynomialEquiv hk fg.2 := by
   simp [periodPolynomialEquiv]
 
-/-- On the diagonal `(g, g)` of a cusp form `g`, `periodPolynomialEquiv hk` recovers the full
-period polynomial `r_g = r_g^+ + r_g^-`. -/
+/-- On the diagonal $`(g, g)` of a cusp form {lean}`g`, {lean}`periodPolynomialEquiv hk` recovers
+the full period polynomial $`r_g = r_g^+ + r_g^-`. -/
 @[simp]
 theorem periodPolynomialEquiv_coe_cuspForm_same {k : ℤ} {w : ℕ} (hk : k = w + 2)
     (g : CuspForm 𝒮ℒ k) :
@@ -424,9 +466,9 @@ theorem periodPolynomialEquiv_coe_cuspForm_same {k : ℤ} {w : ℕ} (hk : k = w 
 
 namespace TraceFormulaMatrixModule
 
-/-- **Hecke equivariance of `extendedEvenPeriodPolynomialEquiv`.** Every solution `ξ` of
-Popa–Zagier's period relation (A) intertwines `heckeTLevelOne k n` on `ModularForm 𝒮ℒ k` with
-`periodAction hw ξ` on `evenPeriodPolynomials ℂ w`. -/
+/-- *Hecke equivariance of {name}`extendedEvenPeriodPolynomialEquiv`.* Every solution {lean}`ξ` of
+Popa–Zagier's period relation (A) intertwines {lean}`heckeTLevelOne k n` on {lean}`ModularForm 𝒮ℒ k`
+with {lean}`periodAction hw ξ` on {lean}`evenPeriodPolynomials ℂ w`. -/
 theorem PeriodRelation.periodAction_extendedEvenPeriodPolynomialEquiv {k : ℤ} {w : ℕ}
     (hk : k = w + 2) (hw : Even w) (n : ℕ) [NeZero n] {ξ : ℂ[TraceFormulaMatrixModule n]}
     (h : PeriodRelation ℂ n ξ) (F : ModularForm 𝒮ℒ k) :
@@ -471,9 +513,10 @@ theorem PeriodRelation.periodAction_extendedEvenPeriodPolynomialEquiv {k : ℤ} 
     simp only [CuspForm.toModularFormₗ_eq_coe, map_add, map_smul, Submodule.coe_add,
       Submodule.coe_smul, hcusp, heis]
 
-/-- **Hecke equivariance of `periodPolynomialEquiv`.** Every solution `ξ` of Popa–Zagier's period
-relation (A) intertwines `heckeTLevelOne k n × heckeTCuspLevelOne k n` with `periodAction hw ξ` on
-`periodPolynomials ℂ w`. -/
+/-- *Hecke equivariance of {name}`periodPolynomialEquiv`.* Every solution {lean}`ξ` of Popa–Zagier's
+period relation (A) intertwines
+$`\operatorname{heckeTLevelOne}(k, n) \times \operatorname{heckeTCuspLevelOne}(k, n)` with
+{lean}`periodAction hw ξ` on {lean}`periodPolynomials ℂ w`. -/
 theorem PeriodRelation.periodAction_periodPolynomialEquiv {k : ℤ} {w : ℕ}
     (hk : k = w + 2) (hw : Even w) (n : ℕ) [NeZero n] {ξ : ℂ[TraceFormulaMatrixModule n]}
     (h : PeriodRelation ℂ n ξ) (fg : ModularForm 𝒮ℒ k × CuspForm 𝒮ℒ k) :
@@ -484,7 +527,8 @@ theorem PeriodRelation.periodAction_periodPolynomialEquiv {k : ℤ} {w : ℕ}
     oddPeriodPolynomialEquiv_apply, oddPeriodPolynomialEquiv_apply,
     h.periodAction_oddPeriodPolynomial hk hw n fg.2]
 
-/-- Every solution `ξ` of Popa–Zagier's period relation (A) preserves `periodPolynomials ℂ w`. -/
+/-- Every solution {lean}`ξ` of Popa–Zagier's period relation (A) preserves
+{lean}`periodPolynomials ℂ w`. -/
 theorem PeriodRelation.periodAction_mem_periodPolynomials {w : ℕ} (hw : Even w) (n : ℕ) [NeZero n]
     {ξ : ℂ[TraceFormulaMatrixModule n]} (h : PeriodRelation ℂ n ξ)
     {P : homogeneousSubmodule (Fin 2) ℂ w} (hP : P ∈ periodPolynomials ℂ w) :
@@ -495,10 +539,11 @@ theorem PeriodRelation.periodAction_mem_periodPolynomials {w : ℕ} (hw : Even w
   rw [hval, h.periodAction_periodPolynomialEquiv rfl hw n fg]
   exact (periodPolynomialEquiv (k := (w + 2 : ℤ)) rfl _).property
 
-/-- **Trace of a solution of the period relation (A) on `periodPolynomials ℂ w`.** Across the
-Eichler–Shimura isomorphism `periodPolynomialEquiv hk`, the restriction of `periodAction hw ξ` to
-`W_w` is conjugate to `heckeTLevelOne k n × heckeTCuspLevelOne k n`, so its trace is
-`Tr(Tₙ | M_k) + Tr(Tₙ | S_k)`. -/
+/-- *Trace of a solution of the period relation (A) on {lean}`periodPolynomials ℂ w`.* Across the
+Eichler–Shimura isomorphism {lean}`periodPolynomialEquiv hk`, the restriction of
+{lean}`periodAction hw ξ` to $`W_w` is conjugate to
+$`\operatorname{heckeTLevelOne}(k, n) \times \operatorname{heckeTCuspLevelOne}(k, n)`, so its trace
+is $`\operatorname{Tr}(T_n | M_k) + \operatorname{Tr}(T_n | S_k)`. -/
 theorem PeriodRelation.trace_periodAction_restrict {k : ℤ} {w : ℕ}
     (hk : k = w + 2) (hw : Even w) (n : ℕ) [NeZero n] {ξ : ℂ[TraceFormulaMatrixModule n]}
     (h : PeriodRelation ℂ n ξ)
@@ -528,10 +573,11 @@ theorem PeriodRelation.trace_periodAction_restrict {k : ℤ} {w : ℕ}
       (LinearMap.trace_prodMap' (heckeTLevelOne (w + 2 : ℕ) n)
         (heckeTCuspLevelOne (w + 2 : ℕ) n)))
 
-/-- **Popa–Zagier's ambient trace identity** (Popa–Zagier, §2, Propositions 2 and 3): for positive
-even `w`, `k = w + 2`, `n ≥ 1`, and any `ξ ∈ ℂ[ℳₙ]` satisfying both the period relation (A) and
-the exchange relations (B), the trace of `ξ` on the ambient space `V_w` of degree-`w` binary forms
-is `2 Tr(Tₙ | S_k(SL(2, ℤ))) + σ_{w+1}(n)`. -/
+/-- *Popa–Zagier's ambient trace identity* (Popa–Zagier, §2, Propositions 2 and 3): for positive
+even {lean}`w`, $`k = w + 2`, $`n \ge 1`, and any $`\xi \in \mathbb{C}[\mathcal{M}_n]` satisfying
+both the period relation (A) and the exchange relations (B), the trace of {lean}`ξ` on the ambient
+space $`V_w` of degree-{lean}`w` binary forms is
+$`2 \operatorname{Tr}(T_n | S_k(\operatorname{SL}(2, \mathbb{Z}))) + \sigma_{w+1}(n)`. -/
 theorem PeriodRelation.trace_periodAction_eq {k : ℤ}
     {w : ℕ} (hk : k = w + 2) (hw : Even w) (hw₀ : w ≠ 0) (n : ℕ) [NeZero n]
     {ξ : ℂ[TraceFormulaMatrixModule n]} (hP : PeriodRelation ℂ n ξ)
@@ -548,9 +594,10 @@ theorem PeriodRelation.trace_periodAction_eq {k : ℤ}
     trace_heckeTLevelOne (k := w + 2) (by omega) (hw.add even_two) n, hw1]
   ring
 
-/-- **Reduction of the level-one cusp-form Hecke trace to Popa–Zagier's explicit element**: for
-positive even `w`, `k = w + 2`, and `n ≥ 1`,
-`Tr(Tₙ | S_k(SL(2, ℤ))) = (Tr(popaZagierElement ℂ n | V_w) - σ_{w+1}(n)) / 2`. -/
+/-- *Reduction of the level-one cusp-form Hecke trace to Popa–Zagier's explicit element*: for
+positive even {lean}`w`, $`k = w + 2`, and $`n \ge 1`,
+$`\operatorname{Tr}(T_n | S_k(\operatorname{SL}(2, \mathbb{Z}))) = (\operatorname{Tr}(\xi | V_w) - \sigma_{w+1}(n)) / 2`
+with $`\xi` the element {lean}`popaZagierElement ℂ n`. -/
 theorem trace_heckeTCuspLevelOne_eq_trace_popaZagierElement {k : ℤ} {w : ℕ}
     (hk : k = w + 2) (hw : Even w) (hw₀ : w ≠ 0) (n : ℕ) [NeZero n] :
     LinearMap.trace ℂ (CuspForm 𝒮ℒ k) (heckeTCuspLevelOne k n) =

@@ -8,34 +8,39 @@ module
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Subspace
 public import TauCeti.NumberTheory.ArithmeticFunction.DivisorBounds
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient bounds for weight-two Eisenstein series
 
-The corrected series `E₂(z) - t E₂(tz)` has Fourier coefficients
-`-24 (σ₁(n) - t σ₁(n/t))`, with the second summand present only when `t ∣ n`, and the normalized
-raised series `E₂^{ψ,φ,t}` with characters has positive coefficients `σ₁^{ψ,φ}(n/t)` at the
-multiples of `t`, bounded by `σ₁(n)`. For every `ε > 0` these coefficients are therefore
-`O(n^(1+ε))`, and so are those of every form in the span in `M₂(Γ₁(N))` of the weight-two
-Eisenstein series of all indices `(ψ, φ, t)` (`TauCeti.EisensteinSeries.CharIndex.weightTwoForm`).
-Since these series span a complement of the cusp forms, this is the Eisenstein half of the bound
-`aₙ = O(n^(1+ε))` for every form of weight two on `Γ₁(N)`, and hence of the abscissa bound `2`
-for its L-series, the weight-two case of Diamond–Shurman, Proposition 5.9.1
-(`TauCeti.ModularFormClass.abscissaOfAbsConv_qExpansion_coeff_le_of_Gamma1_le`).
+The corrected series $`E_2(z) - t E_2(tz)` has Fourier coefficients
+$`-24 (\sigma_1(n) - t \sigma_1(n/t))`, with the second summand present only when $`t \mid n`, and
+the normalized raised series $`E_2^{\psi,\varphi,t}` with characters has positive coefficients
+$`\sigma_1^{\psi,\varphi}(n/t)` at the multiples of $`t`, bounded by $`\sigma_1(n)`. For every
+$`\varepsilon > 0` these coefficients are therefore $`O(n^{1+\varepsilon})`, and so are those of
+every form in the span in $`M_2(\Gamma_1(N))` of the weight-two Eisenstein series of all indices
+$`(\psi, \varphi, t)` ({name}`TauCeti.EisensteinSeries.CharIndex.weightTwoForm`). Since these series
+span a complement of the cusp forms, this is the Eisenstein half of the bound
+$`a_n = O(n^{1+\varepsilon})` for every form of weight two on $`\Gamma_1(N)`, and hence of the
+abscissa bound $`2` for its L-series, the weight-two case of Diamond–Shurman, Proposition 5.9.1
+({name (scope := "TauCeti.NumberTheory.ModularForms.LFunction.Abscissa")}`TauCeti.ModularFormClass.abscissaOfAbsConv_qExpansion_coeff_le_of_Gamma1_le`).
 
-The ε-family avoids asserting the false bound `σ₁(n) = O(n)`.
+The ε-family avoids asserting the false bound $`\sigma_1(n) = O(n)`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.isBigO_qExpansion_coeff_correctedE2` and
-  `TauCeti.EisensteinSeries.CharIndex.isBigO_qExpansion_weightTwoForm_coeff`: the coefficients
-  of a corrected series, and of the weight-two series of an index, are `O(n^(1+ε))`.
-* `TauCeti.EisensteinSeries.isBigO_qExpansion_coeff_of_mem_span_weightTwoForm`: the same bound
-  for every linear combination of the weight-two series with character.
+* {forward}`TauCeti.EisensteinSeries.isBigO_qExpansion_coeff_correctedE2` and
+  {forward}`TauCeti.EisensteinSeries.CharIndex.isBigO_qExpansion_weightTwoForm_coeff`: the
+  coefficients of a corrected series, and of the weight-two series of an index, are
+  $`O(n^{1+\varepsilon})`.
+* {forward}`TauCeti.EisensteinSeries.isBigO_qExpansion_coeff_of_mem_span_weightTwoForm`: the same
+  bound for every linear combination of the weight-two series with character.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Chapter 4, §4.6 and
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Chapter 4, §4.6 and
   Proposition 5.9.1.
 -/
 
@@ -46,8 +51,8 @@ open scoped MatrixGroups ArithmeticFunction.sigma
 
 namespace TauCeti.EisensteinSeries
 
-/-- For any exponent `s > 1`, the corrected weight-two Eisenstein coefficient is bounded
-by `24 (1+t) n^s ∑' d, d^(-s)` at every positive index. -/
+/-- For any exponent $`s > 1`, the corrected weight-two Eisenstein coefficient is bounded by
+{lean}`24 * (1 + (t : ℝ)) * ((n : ℝ) ^ s * ∑' d : ℕ, ((d : ℝ) ^ s)⁻¹)` at every positive index. -/
 theorem norm_qExpansion_coeff_correctedE2_le (t : ℕ) [NeZero t] {s : ℝ} (hs : 1 < s)
     {n : ℕ} (hn : n ≠ 0) :
     ‖(qExpansion 1 (correctedE2 t)).coeff n‖ ≤
@@ -82,8 +87,8 @@ theorem norm_qExpansion_coeff_correctedE2_le (t : ℕ) [NeZero t] {s : ℝ} (hs 
       exact hsig n
     _ = _ := by dsimp only [C]; ring
 
-/-- The corrected weight-two Eisenstein coefficients are `O(n^(1+ε))` for every `ε > 0`.
-The estimate at infinity is unaffected by the constant term. -/
+/-- The corrected weight-two Eisenstein coefficients are $`O(n^{1+\varepsilon})` for every
+$`\varepsilon > 0`. The estimate at infinity is unaffected by the constant term. -/
 theorem isBigO_qExpansion_coeff_correctedE2 (t : ℕ) [NeZero t] {ε : ℝ} (hε : 0 < ε) :
     (fun n ↦ (qExpansion 1 (correctedE2 t)).coeff n) =O[atTop]
       (fun n : ℕ ↦ (n : ℝ) ^ (1 + ε)) := by
@@ -100,10 +105,10 @@ namespace CharIndex
 
 variable {N : ℕ} [NeZero N] (a : CharIndex N 2)
 
-/-- For any exponent `s > 1`, the positive Fourier coefficients of the weight-two Eisenstein
-series of an index `(ψ, φ, t)` are bounded by `24 (1 + t) n^s ∑' d, d^(-s)`. The constant is that
-of the corrected series `E₂(z) - t E₂(t z)`; away from the trivial pair the coefficient is a
-twisted divisor sum, bounded by `σ₁(n)`. -/
+/-- For any exponent $`s > 1`, the positive Fourier coefficients of the weight-two Eisenstein series
+of an index $`(\psi, \varphi, t)` are bounded by $`24 (1 + t) n^s \sum_{d} d^{-s}`. The constant is
+that of the corrected series $`E_2(z) - t E_2(t z)`; away from the trivial pair the coefficient is a
+twisted divisor sum, bounded by $`\sigma_1(n)`. -/
 theorem norm_qExpansion_weightTwoForm_coeff_le {s : ℝ} (hs : 1 < s) {n : ℕ} (hn : n ≠ 0) :
     ‖(qExpansion 1 a.weightTwoForm).coeff n‖ ≤
       24 * (1 + (a.t : ℝ)) * ((n : ℝ) ^ s * ∑' d : ℕ, ((d : ℝ) ^ s)⁻¹) := by
@@ -131,8 +136,8 @@ theorem norm_qExpansion_weightTwoForm_coeff_le {s : ℝ} (hs : 1 < s) {n : ℕ} 
   have : (0 : ℝ) ≤ a.t := Nat.cast_nonneg _
   linarith
 
-/-- The coefficients of the weight-two Eisenstein series of an index are `O(n^(1+ε))` for every
-`ε > 0`. The estimate at infinity is unaffected by the constant term. -/
+/-- The coefficients of the weight-two Eisenstein series of an index are $`O(n^{1+\varepsilon})` for
+every $`\varepsilon > 0`. The estimate at infinity is unaffected by the constant term. -/
 theorem isBigO_qExpansion_weightTwoForm_coeff {ε : ℝ} (hε : 0 < ε) :
     (fun n ↦ (qExpansion 1 a.weightTwoForm).coeff n) =O[atTop]
       (fun n : ℕ ↦ (n : ℝ) ^ (1 + ε)) := by
@@ -147,8 +152,9 @@ end CharIndex
 
 variable {N : ℕ} [NeZero N]
 
-/-- Every linear combination of the weight-two Eisenstein series of the indices `(ψ, φ, t)` of
-level `N` has coefficients `O(n^(1+ε))` for every `ε > 0`. -/
+/-- Every linear combination of the weight-two Eisenstein series of the indices
+$`(\psi, \varphi, t)` of level {lean}`N` has coefficients $`O(n^{1+\varepsilon})` for every
+$`\varepsilon > 0`. -/
 theorem isBigO_qExpansion_coeff_of_mem_span_weightTwoForm {ε : ℝ} (hε : 0 < ε)
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) 2}
     (hf : f ∈ Submodule.span ℂ (Set.range (CharIndex.weightTwoForm (N := N)))) :

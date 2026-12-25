@@ -11,41 +11,48 @@ public import TauCeti.NumberTheory.ModularForms.LFunction.EulerProduct
 public import TauCeti.NumberTheory.ModularForms.Newforms.OrthogonalBasis
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.CoefficientFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newforms of level one
 
-The newforms of level one are newforms for `Γ₁(1)`, whose image in `GL(2, ℝ)` is that of
-`SL(2, ℤ)`. This file transports them to cusp forms on `SL(2, ℤ)` and collects the facts about
-them that the Hecke operators `Tₙ` of `TauCeti.heckeTCuspLevelOne` see. Every cusp form of level
-one is new, so the newforms span `S_k(SL(2, ℤ))`; each is an eigenvector of every `Tₙ` with
-eigenvalue its Fourier coefficient `aₙ`, both operators having the divisor-sum coefficient formula
-with trivial nebentypus; and a newform is determined by these eigenvalues. Together these say that
-a linear map out of `S_k(SL(2, ℤ))` which intertwines every `Tₙ` with an endomorphism of its target
-is injective as soon as it does not kill a newform: the images of the newforms are joint
-eigenvectors with distinct eigenvalue systems. The discriminant `Δ` is the newform of level one
-and weight twelve, and the only one.
+The newforms of level one are newforms for $`\Gamma_1(1)`, whose image in
+$`\operatorname{GL}(2, \mathbb{R})` is that of $`\operatorname{SL}(2, \mathbb{Z})`. This file
+transports them to cusp forms on $`\operatorname{SL}(2, \mathbb{Z})` and collects the facts about
+them that the Hecke operators $`T_n` of {name}`TauCeti.heckeTCuspLevelOne` see. Every cusp form of
+level one is new, so the newforms span $`S_k(\operatorname{SL}(2, \mathbb{Z}))`; each is an
+eigenvector of every $`T_n` with eigenvalue its Fourier coefficient $`a_n`, both operators having
+the divisor-sum coefficient formula with trivial nebentypus; and a newform is determined by these
+eigenvalues. Together these say that a linear map out of $`S_k(\operatorname{SL}(2, \mathbb{Z}))`
+which intertwines every $`T_n` with an endomorphism of its target is injective as soon as it does
+not kill a newform: the images of the newforms are joint eigenvectors with distinct eigenvalue
+systems. The discriminant $`\Delta` is the newform of level one and weight twelve, and the only one.
 
 ## Main definitions
 
-* `TauCeti.cuspFormGamma1OneEquiv`: the linear isomorphism between cusp forms for `Γ₁(1)` and
-  cusp forms on `SL(2, ℤ)`, which does not change the underlying function.
-* `TauCeti.discriminantNewform`: the discriminant `Δ` as a newform of level one and weight twelve.
+* {name}`TauCeti.cuspFormGamma1OneEquiv`: the linear isomorphism between cusp forms for
+  $`\Gamma_1(1)` and cusp forms on $`\operatorname{SL}(2, \mathbb{Z})`, which does not change the
+  underlying function.
+* {forward}`TauCeti.discriminantNewform`: the discriminant $`\Delta` as a newform of level one and
+  weight twelve.
 
 ## Main results
 
-* `TauCeti.subsingleton_cuspForm_levelOne`: in odd weight or below weight `12` there are no
-  nonzero cusp forms on `SL(2, ℤ)`.
-* `HeckeRing.GL2.Newform.heckeTCuspLevelOne_cuspFormGamma1OneEquiv`: a newform `g` of level one
-  is an eigenvector of every `Tₙ` with eigenvalue `aₙ(g)`.
-* `HeckeRing.GL2.Newform.span_range_cuspFormGamma1OneEquiv_toCuspForm`: the newforms of level one
-  span `S_k(SL(2, ℤ))`.
-* `HeckeRing.GL2.Newform.L_cuspFormGamma1OneEquiv_ne_zero`: the `L`-function of a newform of
-  level one does not vanish on `Re s > k/2 + 1`.
-* `TauCeti.injective_of_map_heckeTCuspLevelOne_eq`: a linear map out of `S_k(SL(2, ℤ))` that
-  intertwines every `Tₙ` with an endomorphism of its target and is nonzero on every newform is
-  injective.
-* `TauCeti.eq_discriminantNewform`: `Δ` is the only newform of level one and weight twelve.
+* {forward}`TauCeti.subsingleton_cuspForm_levelOne`: in odd weight or below weight $`12` there are
+  no nonzero cusp forms on $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`HeckeRing.GL2.Newform.heckeTCuspLevelOne_cuspFormGamma1OneEquiv`: a newform $`g` of
+  level one is an eigenvector of every $`T_n` with eigenvalue $`a_n(g)`.
+* {forward}`HeckeRing.GL2.Newform.span_range_cuspFormGamma1OneEquiv_toCuspForm`: the newforms of
+  level one span $`S_k(\operatorname{SL}(2, \mathbb{Z}))`.
+* {forward}`HeckeRing.GL2.Newform.L_cuspFormGamma1OneEquiv_ne_zero`: the $`L`-function of a newform
+  of level one does not vanish on $`\operatorname{Re} s > k/2 + 1`.
+* {forward}`TauCeti.injective_of_map_heckeTCuspLevelOne_eq`: a linear map out of
+  $`S_k(\operatorname{SL}(2, \mathbb{Z}))` that intertwines every $`T_n` with an endomorphism of its
+  target and is nonzero on every newform is injective.
+* {forward}`TauCeti.eq_discriminantNewform`: $`\Delta` is the only newform of level one and weight
+  twelve.
 -/
 
 public section
@@ -59,7 +66,8 @@ namespace TauCeti
 
 /-! ### Cusp forms of level one -/
 
-/-- In odd weight or below weight `12` there are no nonzero cusp forms on `SL(2, ℤ)`. -/
+/-- In odd weight or below weight $`12` there are no nonzero cusp forms on
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem subsingleton_cuspForm_levelOne (h : Odd k ∨ k < 12) : Subsingleton (CuspForm 𝒮ℒ k) := by
   rcases h with hk | hk
   · refine ⟨fun f g ↦ CuspForm.toModularFormₗ_injective ?_⟩
@@ -73,10 +81,11 @@ namespace HeckeRing.GL2.Newform
 
 open TauCeti
 
-/-! ### Newforms of level one as Hecke eigenforms on `SL(2, ℤ)` -/
+/-! ### Newforms of level one as Hecke eigenforms on $`\operatorname{SL}(2, \mathbb{Z})` -/
 
-/-- A newform `g` of level one is an eigenvector of every `Tₙ` on `S_k(SL(2, ℤ))`, with eigenvalue
-`aₙ(g)`: both operators have the divisor-sum coefficient formula, the nebentypus being trivial. -/
+/-- A newform {lean}`g` of level one is an eigenvector of every $`T_n` on
+$`S_k(\operatorname{SL}(2, \mathbb{Z}))`, with eigenvalue $`a_n(g)`: both operators have the
+divisor-sum coefficient formula, the nebentypus being trivial. -/
 theorem heckeTCuspLevelOne_cuspFormGamma1OneEquiv (g : Newform 1 k) (n : ℕ+) :
     heckeTCuspLevelOne k n (cuspFormGamma1OneEquiv k g.toCuspForm) =
       (qExpansion 1 g.toCuspForm).coeff n • cuspFormGamma1OneEquiv k g.toCuspForm := by
@@ -98,7 +107,8 @@ theorem heckeTCuspLevelOne_cuspFormGamma1OneEquiv (g : Newform 1 k) (n : ℕ+) :
   rw [DirichletCharacter.level_one (MulChar.ofUnitHom g.χ),
     MulChar.one_apply (isUnit_of_subsingleton _), one_mul]
 
-/-- The newforms of level one span `S_k(SL(2, ℤ))`, every cusp form of level one being new. -/
+/-- The newforms of level one span $`S_k(\operatorname{SL}(2, \mathbb{Z}))`, every cusp form of
+level one being new. -/
 theorem span_range_cuspFormGamma1OneEquiv_toCuspForm :
     Submodule.span ℂ (Set.range fun g : Newform 1 k ↦
       cuspFormGamma1OneEquiv k g.toCuspForm) = ⊤ := by
@@ -107,7 +117,8 @@ theorem span_range_cuspFormGamma1OneEquiv_toCuspForm :
     span_range_toCuspForm_eq_cuspFormsNew, cuspFormsNew_one, Submodule.map_top,
     LinearEquiv.range]
 
-/-- The `L`-function of a newform of level one does not vanish on `Re s > k/2 + 1`. -/
+/-- The $`L`-function of a newform of level one does not vanish on $`\operatorname{Re} s > k/2 + 1`.
+-/
 theorem L_cuspFormGamma1OneEquiv_ne_zero (g : Newform 1 k) (hk : 0 < k) {s : ℂ}
     (hs : (k : ℝ) / 2 + 1 < s.re) :
     ModularForm.L hk (cuspFormGamma1OneEquiv k g.toCuspForm) s ≠ 0 := by
@@ -122,8 +133,8 @@ namespace TauCeti
 
 /-! ### Injectivity of Hecke-equivariant maps -/
 
-/-- A linear map out of `S_k(SL(2, ℤ))` that intertwines every `Tₙ` with some endomorphism of its
-target and is nonzero on every newform is injective. -/
+/-- A linear map out of $`S_k(\operatorname{SL}(2, \mathbb{Z}))` that intertwines every $`T_n` with
+some endomorphism of its target and is nonzero on every newform is injective. -/
 theorem injective_of_map_heckeTCuspLevelOne_eq {V : Type*} [AddCommGroup V] [Module ℂ V]
     (Φ : CuspForm 𝒮ℒ k →ₗ[ℂ] V) (A : ℕ+ → Module.End ℂ V)
     (hΦ : ∀ (n : ℕ+) (f : CuspForm 𝒮ℒ k), Φ (heckeTCuspLevelOne k n f) = A n (Φ f))
@@ -152,21 +163,22 @@ theorem injective_of_map_heckeTCuspLevelOne_eq {V : Type*} [AddCommGroup V] [Mod
 
 /-! ### The discriminant as a newform -/
 
-/-- **The discriminant `Δ` as a newform** of level one and weight twelve: the full eigenform
-`TauCeti.discriminantEigenform`, which is new because every cusp form of level one is, and which
-has `a₁ = 1`. -/
+/-- *The discriminant $`\Delta` as a newform* of level one and weight twelve: the full eigenform
+{name}`TauCeti.discriminantEigenform`, which is new because every cusp form of level one is, and
+which has $`a_1 = 1`. -/
 noncomputable def discriminantNewform : Newform 1 12 where
   toEigenformAwayFromLevel := discriminantEigenform.toEigenformAwayFromLevel
   isNew := by simp
   isNorm := by simpa using ModularForm.discriminant_qExpansion_coeff_one
 
-/-- The cusp form of `TauCeti.discriminantNewform` is that of `TauCeti.discriminantEigenform`. -/
+/-- The cusp form of {name}`TauCeti.discriminantNewform` is that of
+{name}`TauCeti.discriminantEigenform`. -/
 @[simp]
 theorem discriminantNewform_toCuspForm :
     discriminantNewform.toCuspForm = discriminantEigenform.toCuspForm :=
   discriminantEigenform.toEigenformAwayFromLevel_toCuspForm
 
-/-- The function of `TauCeti.discriminantNewform` is the discriminant `Δ`. -/
+/-- The function of {name}`TauCeti.discriminantNewform` is the discriminant $`\Delta`. -/
 theorem coe_discriminantNewform :
     (discriminantNewform.toCuspForm : ℍ → ℂ) = ModularForm.discriminant := by
   rw [discriminantNewform_toCuspForm, coe_discriminantEigenform]
@@ -176,8 +188,8 @@ theorem coe_discriminantNewform :
 theorem discriminantNewform_χ : discriminantNewform.χ = 1 :=
   discriminantEigenform.toEigenformAwayFromLevel_χ.trans discriminantEigenform_χ
 
-/-- **`Δ` is the only newform of level one and weight twelve**, the normalized cusp forms of that
-level and weight being `Δ` alone. -/
+/-- *$`\Delta` is the only newform of level one and weight twelve*, the normalized cusp forms of
+that level and weight being $`\Delta` alone. -/
 theorem eq_discriminantNewform (f : Newform 1 12) : f = discriminantNewform :=
   Newform.ext ((eq_discriminantEigenform_toCuspForm_of_coeff_one f.isNorm).trans
     discriminantNewform_toCuspForm.symm)

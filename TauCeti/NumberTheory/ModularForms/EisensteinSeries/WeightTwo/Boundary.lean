@@ -10,13 +10,15 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Const
 import TauCeti.NumberTheory.GCDMatrix
 import Mathlib.LinearAlgebra.AffineSpace.Independent
 
+set_option doc.verso true
+
 /-!
 # Independence of the boundary values of corrected Eisenstein series
 
-For each divisor `d > 1` of a nonzero level `N`, the corrected series
-`E₂(z) - d E₂(dz)` has constant term `1 - gcd(c,d)²/d` at a cusp with denominator `c`.
+For each divisor $`d > 1` of a nonzero level $`N`, the corrected series
+$`E_2(z) - d E_2(dz)` has constant term $`1 - \gcd(c,d)^2/d` at a cusp with denominator $`c`.
 These constant-term vectors are linearly independent. In particular, their span in
-`M₂(Γ₀(N))` has zero intersection with the cusp forms, and every element of that span
+$`M_2(\Gamma_0(N))` has zero intersection with the cusp forms, and every element of that span
 is determined by its constant terms.
 
 The result holds for every nonzero level, including levels with square factors. It supplies
@@ -25,8 +27,8 @@ spanning all admissible boundary data is a separate question.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Chapter 4.
-* H. J. S. Smith, *On the value of a certain arithmetical determinant*, Proceedings of the
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Chapter 4.
+* H. J. S. Smith, _On the value of a certain arithmetical determinant_, Proceedings of the
   London Mathematical Society, s1-7 (1875), 208–213.
 -/
 
@@ -39,7 +41,7 @@ namespace TauCeti.EisensteinSeries
 
 variable {N : ℕ} [NeZero N]
 
-/-- Restricting a corrected series to `Γ₀(N)` preserves its constant term at every cusp. -/
+/-- Restricting a corrected series to $`\Gamma_0(N)` preserves its constant term at every cusp. -/
 @[simp↓ high]
 theorem constantTermAt_correctedE2AtLevel (d : {d : ℕ // 1 < d ∧ d ∣ N})
     (γ : SL(2, ℤ)) :

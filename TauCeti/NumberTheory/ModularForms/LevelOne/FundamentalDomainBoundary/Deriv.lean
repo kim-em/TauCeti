@@ -15,28 +15,34 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
+set_option doc.verso true
+
 /-!
 # Derivatives of the fundamental-domain boundary contour
 
-Each segment of `fdBoundary` differentiates in closed form — the verticals and the
-horizontal to their constant chords, the arcs to the arc speed times the rotated tangent —
-and away from the segment-junction parameters the contour itself differentiates like its
-active segment. These are the `γ'` factors of the valence-formula contour integrals.
+Each segment of {name (full := TauCeti.ModularForm.fdBoundary)}`fdBoundary` differentiates in
+closed form — the verticals and the horizontal to their constant chords, the arcs to the arc
+speed times the rotated tangent — and away from the segment-junction parameters the contour
+itself differentiates like its active segment. These are the $`\gamma'` factors of the
+valence-formula contour integrals.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.hasDerivAt_fdBoundarySegment1` through
-  `TauCeti.ModularForm.hasDerivAt_fdBoundarySegment5`: the closed-form segment derivatives.
-* `TauCeti.ModularForm.hasDerivAt_fdBoundary_of_lt_one` … `_of_gt_four`: the contour
-  differentiates like its active segment between the breakpoints, with the two arcs
-  unified across their smooth junction (`hasDerivAt_fdBoundary_of_mem_Ioo_one_three`).
-* `TauCeti.ModularForm.deriv_fdBoundary_four_sub_vertical`, `…_four_sub_arc`: the
-  derivative transforms of the reflection identities of `fdBoundary` — the `γ'` halves
-  of the vertical cancellation and the arc self-pairing.
+* {forward}`TauCeti.ModularForm.hasDerivAt_fdBoundarySegment1` through
+  {forward}`TauCeti.ModularForm.hasDerivAt_fdBoundarySegment5`: the closed-form segment
+  derivatives.
+* {forward}`TauCeti.ModularForm.hasDerivAt_fdBoundary_of_lt_one` through
+  {forward}`TauCeti.ModularForm.hasDerivAt_fdBoundary_of_gt_four`: the contour differentiates
+  like its active segment between the breakpoints, with the two arcs unified across their
+  smooth junction ({forward}`TauCeti.ModularForm.hasDerivAt_fdBoundary_of_mem_Ioo_one_three`).
+* {forward}`TauCeti.ModularForm.deriv_fdBoundary_four_sub_vertical` and
+  {forward}`TauCeti.ModularForm.deriv_fdBoundary_four_sub_arc`: the derivative transforms of
+  the reflection identities of {name (full := TauCeti.ModularForm.fdBoundary)}`fdBoundary` —
+  the $`\gamma'` halves of the vertical cancellation and the arc self-pairing.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+* [AINTLIB, LeanModularForms project](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
   development this file ports onto the current Mathlib pin.
 -/
 
@@ -188,8 +194,8 @@ lemma hasDerivWithinAt_fdBoundary_arc {c d : ℝ} (hc : 1 ≤ c) (hd : d ≤ 3)
   · exact eqOn_fdBoundary_arc H ⟨hc.trans ht.1, ht.2.trans hd⟩
 
 /-- Strictly between the first and third breakpoints — across the smooth junction at
-`t = 2`, where the two arc segments continue the same circle parameterization — the
-contour differentiates like the unified arc of angle `(t + 1)·π/6`. -/
+$`t = 2`, where the two arc segments continue the same circle parameterization — the
+contour differentiates like the unified arc of angle $`(t + 1)\cdot\pi/6`. -/
 lemma hasDerivAt_fdBoundary_of_mem_Ioo_one_three (ht : t ∈ Set.Ioo (1 : ℝ) 3) :
     HasDerivAt (fdBoundary H)
       ((Real.pi / 6) • (circleMap 0 1 ((t + 1) * (Real.pi / 6)) * Complex.I)) t := by
@@ -245,7 +251,7 @@ end DerivRewrites
 section Reflection
 
 /-- Differentiating the vertical reflection identity: on the interiors of the verticals,
-the reflection `t ↦ 4 - t` negates the derivative. -/
+the reflection $`t \mapsto 4 - t` negates the derivative. -/
 @[simp]
 lemma deriv_fdBoundary_four_sub_vertical (H : ℝ) {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
     deriv (fdBoundary H) (4 - t) = -deriv (fdBoundary H) t := by
@@ -254,9 +260,9 @@ lemma deriv_fdBoundary_four_sub_vertical (H : ℝ) {t : ℝ} (ht : t ∈ Set.Ioo
   ring
 
 /-- Differentiating the arc reflection identity: on the interior of the arc, the
-reflection `t ↦ 4 - t` transforms the derivative by `w ↦ -w / z ^ 2` — the inversion
-`z ↦ -1/z` contributes its derivative `w ↦ w / z ^ 2`, and the parameter reversal
-`t ↦ 4 - t` contributes the minus sign. -/
+reflection $`t \mapsto 4 - t` transforms the derivative by $`w \mapsto -w / z^2` — the inversion
+$`z \mapsto -1/z` contributes its derivative $`w \mapsto w / z^2`, and the parameter reversal
+$`t \mapsto 4 - t` contributes the minus sign. -/
 @[simp]
 lemma deriv_fdBoundary_four_sub_arc (H : ℝ) {t : ℝ} (ht : t ∈ Set.Ioo (1 : ℝ) 3) :
     deriv (fdBoundary H) (4 - t) = -deriv (fdBoundary H) t / fdBoundary H t ^ 2 := by
@@ -272,9 +278,8 @@ lemma deriv_fdBoundary_four_sub_arc (H : ℝ) {t : ℝ} (ht : t ∈ Set.Ioo (1 :
     Complex.real_smul]
   field_simp
 
-/-- On the open arc the contour's logarithmic derivative — its logarithmic speed
-`γ' / γ` — is the constant `π/6 · i`: the arc traverses the unit circle at angular speed
-`π/6`. -/
+/-- On the open arc the contour's logarithmic derivative — its logarithmic speed $`\gamma' / \gamma`
+— is the constant $`\pi/6 \cdot i`: the arc traverses the unit circle at angular speed $`\pi/6`. -/
 @[simp]
 theorem logDeriv_fdBoundary_arc {H t : ℝ} (ht : t ∈ Set.Ioo (1 : ℝ) 3) :
     logDeriv (fdBoundary H) t = (Real.pi / 6 : ℝ) * Complex.I := by
@@ -283,8 +288,8 @@ theorem logDeriv_fdBoundary_arc {H t : ℝ} (ht : t ∈ Set.Ioo (1 : ℝ) 3) :
   field_simp
 
 /-- The arc integral of the contour's logarithmic derivative over any subinterval of the
-arc, in either orientation: the integrand is `π/6 · i` on the open arc
-(`logDeriv_fdBoundary_arc`), hence almost everywhere for these interval integrals. -/
+arc, in either orientation: the integrand is $`\pi/6 \cdot i` on the open arc
+({name}`logDeriv_fdBoundary_arc`), hence almost everywhere for these interval integrals. -/
 theorem integral_logDeriv_fdBoundary_arc (H : ℝ) {a b : ℝ} (ha : a ∈ Set.Icc (1 : ℝ) 3)
     (hb : b ∈ Set.Icc (1 : ℝ) 3) :
     ∫ t in a..b, logDeriv (fdBoundary H) t =
@@ -300,7 +305,7 @@ theorem integral_logDeriv_fdBoundary_arc (H : ℝ) {a b : ℝ} (ha : a ∈ Set.I
 
 
 /-- The contour's logarithmic derivative is interval-integrable on arc subintervals: it
-is the constant `π/6 · i` on the open arc. -/
+is the constant $`\pi/6 \cdot i` on the open arc. -/
 theorem intervalIntegrable_logDeriv_fdBoundary_arc (H : ℝ) {a b : ℝ}
     (ha : a ∈ Set.Icc (1 : ℝ) 3) (hb : b ∈ Set.Icc (1 : ℝ) 3) :
     IntervalIntegrable (logDeriv (fdBoundary H)) MeasureTheory.volume a b := by
@@ -308,7 +313,7 @@ theorem intervalIntegrable_logDeriv_fdBoundary_arc (H : ℝ) {a b : ℝ}
     (c := ((Real.pi / 6 : ℝ) : ℂ) * Complex.I)).congr_uIoo fun t ht ↦
     (logDeriv_fdBoundary_arc (Set.uIoo_subset_Ioo ha hb ht)).symm
 
-/-- Substituting the reflection `t ↦ 4 - t` in a boundary contour integral. -/
+/-- Substituting the reflection $`t \mapsto 4 - t` in a boundary contour integral. -/
 theorem intervalIntegral_comp_fdBoundary_four_sub {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [SMul ℂ E] (H : ℝ) (φ : ℂ → E) {a b : ℝ} :
     ∫ t in (4 - b : ℝ)..(4 - a), deriv (fdBoundary H) t • φ (fdBoundary H t) =

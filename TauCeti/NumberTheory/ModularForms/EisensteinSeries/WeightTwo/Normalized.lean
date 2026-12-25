@@ -9,52 +9,60 @@ public import TauCeti.NumberTheory.DirichletCharacter.GeneralizedBernoulli
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.QExpansion
 import TauCeti.NumberTheory.DirichletCharacter.LValues
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized weight-two Eisenstein series with character
 
-For a Dirichlet character `ψ` modulo `u` and a primitive character `φ` modulo `v`, not both
-trivial, with `ψ(-1) φ(-1) = 1`, this file normalizes the weight-two Eisenstein series with
-character `G₂^{ψ,φ}` (`TauCeti.EisensteinSeries.charG2MF`) so that its first Fourier coefficient
-is `1`. The normalized series `E₂^{ψ,φ}` lies in `M₂(N, ψφ)` and has the full `q`-expansion
+For a Dirichlet character $`\psi` modulo $`u` and a primitive character $`\varphi` modulo $`v`, not
+both trivial, with $`\psi(-1) \varphi(-1) = 1`, this file normalizes the weight-two Eisenstein
+series with character $`G_2^{\psi,\varphi}` ({name}`TauCeti.EisensteinSeries.charG2MF`) so that its
+first Fourier coefficient is $`1`. The normalized series $`E_2^{\psi,\varphi}` lies in
+$`M_2(N, \psi\varphi)` and has the full $`q`-expansion
 
-`E₂^{ψ,φ} = δ_{u = 1} · (-B₂,φ / 4) + ∑_{n ≥ 1} σ₁^{ψ,φ}(n) qⁿ`,
+$`E_2^{\psi,\varphi} = \delta_{u = 1} \cdot (-B_2,\varphi / 4) + \sum_{n \ge 1} \sigma_1^{\psi,\varphi}(n) q^n`,
 
-where `B₂,φ` is the generalized Bernoulli number and `σ₁^{ψ,φ}(n) = ∑_{d ∣ n} ψ(n/d) φ(d) d` is
-the twisted divisor sum. This is the weight-two case of the formula for
-`TauCeti.EisensteinSeries.normalizedCharEisensteinSeriesMF` in weight `k ≥ 3`, whose constant
-coefficient is `δ_{u = 1} · (-Bₖ,φ / (2k))`.
+where $`B_2,\varphi` is the generalized Bernoulli number and
+$`\sigma_1^{\psi,\varphi}(n) = \sum_{d \mid n} \psi(n/d) \varphi(d) d` is the twisted divisor sum.
+This is the weight-two case of the formula for
+{name (scope := "TauCeti.NumberTheory.ModularForms.EisensteinSeries.Normalized")}`TauCeti.EisensteinSeries.normalizedCharEisensteinSeriesMF`
+in weight $`k \ge 3`, whose constant coefficient is $`\delta_{u = 1} \cdot (-B_k,\varphi / (2k))`.
 
-The raised series `E₂^{ψ,φ,t}(z) = E₂^{ψ,φ}(t z)`, at any level `N` with `t u v ∣ N`, lies in
-`M₂(N, ψφ)`; it has the same constant coefficient, and at `n = t m > 0` its coefficient is
-`σ₁^{ψ,φ}(m)`, the other positive coefficients being zero. For the trivial pair the weight-two
-series is not modular, and for `t > 1` `TauCeti.EisensteinSeries.correctedE2` takes its place;
-Mathlib's `E₂` has constant term one, and `correctedE2 t = E₂(z) - t E₂(t z)` has constant term
-`1 - t` and, for `t > 1`, first coefficient `-24` (for `t = 1` it is `0`).
+The raised series $`E_2^{\psi,\varphi,t}(z) = E_2^{\psi,\varphi}(t z)`, at any level $`N` with
+$`t u v \mid N`, lies in $`M_2(N, \psi\varphi)`; it has the same constant coefficient, and at
+$`n = t m > 0` its coefficient is $`\sigma_1^{\psi,\varphi}(m)`, the other positive coefficients
+being zero. For the trivial pair the weight-two series is not modular, and for $`t > 1`
+{name (scope := "TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Basic")}`TauCeti.EisensteinSeries.correctedE2`
+takes its place; Mathlib's $`E_2` has constant term one, and
+$`\operatorname{correctedE2}(t) = E_2(z) - t E_2(t z)` has constant term $`1 - t` and, for $`t > 1`,
+first coefficient $`-24` (for $`t = 1` it is $`0`).
 
 ## Main definitions
 
-* `TauCeti.EisensteinSeries.normalizedCharG2MF`: `E₂^{ψ,φ}`, the series normalized to have first
-  Fourier coefficient `1`.
-* `TauCeti.EisensteinSeries.normalizedCharG2MFRaise`: its level raise `E₂^{ψ,φ,t}`.
+* {forward}`TauCeti.EisensteinSeries.normalizedCharG2MF`: $`E_2^{\psi,\varphi}`, the series
+  normalized to have first Fourier coefficient $`1`.
+* {forward}`TauCeti.EisensteinSeries.normalizedCharG2MFRaise`: its level raise
+  $`E_2^{\psi,\varphi,t}`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.qExpansion_normalizedCharG2MF_coeff`: the positive coefficients are
-  the twisted divisor sums `σ₁^{ψ,φ}`.
-* `TauCeti.EisensteinSeries.qExpansion_normalizedCharG2MF_coeff_zero`: the constant coefficient is
-  `-B₂,φ / 4` when `u = 1`, and `0` otherwise.
-* `TauCeti.EisensteinSeries.normalizedCharG2MFRaise_mem_modFormCharSpace`:
-  `E₂^{ψ,φ,t} ∈ M₂(N, ψφ)`.
-* `TauCeti.EisensteinSeries.qExpansion_normalizedCharG2MFRaise_coeff` and
-  `TauCeti.EisensteinSeries.qExpansion_normalizedCharG2MFRaise_coeff_zero`: the coefficients of
-  the raised series.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_normalizedCharG2MF_coeff`: the positive coefficients
+  are the twisted divisor sums $`\sigma_1^{\psi,\varphi}`.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_normalizedCharG2MF_coeff_zero`: the constant
+  coefficient is $`-B_2,\varphi / 4` when $`u = 1`, and $`0` otherwise.
+* {forward}`TauCeti.EisensteinSeries.normalizedCharG2MFRaise_mem_modFormCharSpace`:
+  $`E_2^{\psi,\varphi,t} \in M_2(N, \psi\varphi)`.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_normalizedCharG2MFRaise_coeff` and
+  {forward}`TauCeti.EisensteinSeries.qExpansion_normalizedCharG2MFRaise_coeff_zero`: the
+  coefficients of the raised series.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.6.
-* [T. Miyake, *Modular forms*][miyake1989], §7.1, §7.2.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 4, equation (4.1).
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.6.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §7.1, §7.2.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 4, equation (4.1).
 -/
 
 public section
@@ -70,30 +78,31 @@ namespace TauCeti.EisensteinSeries
 
 variable {u v N t : ℕ} [NeZero N] (ψ : DirichletCharacter ℂ u) (φ : DirichletCharacter ℂ v)
 
-/-- The normalized weight-two Eisenstein series with character `E₂^{ψ,φ}`: the series
-`G₂^{ψ,φ}` scaled by the inverse of its expected first coefficient `-8 π² g(φ⁻¹) / v²`. When the
-Gauss sum `g(φ⁻¹)` is nonzero (for instance when `φ` is primitive), `ψ` and `φ` are not both
-trivial and `ψ(-1) φ(-1) = 1`, the result has first Fourier coefficient `1`. -/
+/-- The normalized weight-two Eisenstein series with character $`E_2^{\psi,\varphi}`: the series
+$`G_2^{\psi,\varphi}` scaled by the inverse of its expected first coefficient
+$`-8 \pi^2 g(\varphi^{-1}) / v^2`. When the Gauss sum $`g(\varphi^{-1})` is nonzero (for instance
+when {lean}`φ` is primitive), {lean}`ψ` and {lean}`φ` are not both trivial and
+$`\psi(-1) \varphi(-1) = 1`, the result has first Fourier coefficient $`1`. -/
 def normalizedCharG2MF (huv : u * v ∣ N) : ModularForm ((Gamma1 N).map (mapGL ℝ)) 2 :=
   haveI : NeZero v := NeZero.of_dvd (dvd_of_mul_left_dvd huv)
   (-8 * π ^ 2 / v ^ 2 * gaussSum φ⁻¹ stdAddChar)⁻¹ • charG2MF ψ φ huv
 
-/-- The normalized series is `G₂^{ψ,φ}` multiplied by the inverse of its expected first
+/-- The normalized series is $`G_2^{\psi,\varphi}` multiplied by the inverse of its expected first
 coefficient. -/
 theorem normalizedCharG2MF_def (huv : u * v ∣ N) :
     haveI : NeZero v := NeZero.of_dvd (dvd_of_mul_left_dvd huv)
     normalizedCharG2MF ψ φ huv =
       (-8 * π ^ 2 / v ^ 2 * gaussSum φ⁻¹ stdAddChar)⁻¹ • charG2MF ψ φ huv := (rfl)
 
-/-- The expected first coefficient `-8 π² g(φ⁻¹) / v²` of `G₂^{ψ,φ}` is nonzero when the Gauss
-sum `g(φ⁻¹)` is. -/
+/-- The expected first coefficient $`-8 \pi^2 g(\varphi^{-1}) / v^2` of $`G_2^{\psi,\varphi}` is
+nonzero when the Gauss sum $`g(\varphi^{-1})` is. -/
 private lemma normalizedCharG2_scale_ne_zero [NeZero v] (hg : gaussSum φ⁻¹ stdAddChar ≠ 0) :
     (-8 * π ^ 2 / v ^ 2 * gaussSum φ⁻¹ stdAddChar : ℂ) ≠ 0 := by
   refine mul_ne_zero (div_ne_zero ?_ (pow_ne_zero _ (Nat.cast_ne_zero.mpr (NeZero.ne v)))) hg
   simp [Real.pi_ne_zero]
 
-/-- **The positive coefficients of `E₂^{ψ,φ}`** are the twisted divisor sums
-`σ₁^{ψ,φ}(n) = ∑_{d ∣ n} ψ(n/d) φ(d) d`. -/
+/-- *The positive coefficients of $`E_2^{\psi,\varphi}`* are the twisted divisor sums
+$`\sigma_1^{\psi,\varphi}(n) = \sum_{d \mid n} \psi(n/d) \varphi(d) d`. -/
 theorem qExpansion_normalizedCharG2MF_coeff (huv : u * v ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1)
     (hpar : ψ (-1) * φ (-1) = 1) (hφ : φ.IsPrimitive) {n : ℕ} (hn : n ≠ 0) :
     (qExpansion 1 (normalizedCharG2MF ψ φ huv)).coeff n =
@@ -106,9 +115,10 @@ theorem qExpansion_normalizedCharG2MF_coeff (huv : u * v ∣ N) (h : ψ ≠ 1 �
       (DirichletCharacter.gaussSum_inv_ne_zero_of_isPrimitive hφ
         (isPrimitive_stdAddChar v))), one_mul]
 
-/-- When `ψ` and `φ` are not both trivial and `ψ(-1) φ(-1) = 1`, the normalized weight-two
-Eisenstein series with character has first Fourier coefficient `1` as soon as the Gauss sum
-`g(φ⁻¹)` in its normalization is nonzero; `φ` need not be primitive. -/
+/-- When {lean}`ψ` and {lean}`φ` are not both trivial and $`\psi(-1) \varphi(-1) = 1`, the
+normalized weight-two Eisenstein series with character has first Fourier coefficient $`1` as soon as
+the Gauss sum $`g(\varphi^{-1})` in its normalization is nonzero; {lean}`φ` need not be primitive.
+-/
 @[simp]
 theorem qExpansion_normalizedCharG2MF_coeff_one_of_gaussSum_ne_zero [NeZero v]
     (huv : u * v ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1) (hpar : ψ (-1) * φ (-1) = 1)
@@ -123,7 +133,7 @@ theorem qExpansion_normalizedCharG2MF_coeff_one_of_gaussSum_ne_zero [NeZero v]
   exact inv_mul_cancel₀ (normalizedCharG2_scale_ne_zero φ hg)
 
 /-- The normalized weight-two Eisenstein series with character has first Fourier
-coefficient `1`. -/
+coefficient $`1`. -/
 @[simp]
 theorem qExpansion_normalizedCharG2MF_coeff_one (huv : u * v ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1)
     (hpar : ψ (-1) * φ (-1) = 1) (hφ : φ.IsPrimitive) :
@@ -133,9 +143,9 @@ theorem qExpansion_normalizedCharG2MF_coeff_one (huv : u * v ∣ N) (h : ψ ≠ 
     (DirichletCharacter.gaussSum_inv_ne_zero_of_isPrimitive hφ
       (isPrimitive_stdAddChar v))
 
-/-- **The constant coefficient of `E₂^{ψ,φ}`** is `-B₂,φ / 4` when the first modulus is one, and
-zero otherwise. Primitivity is needed only for the second character, and no parity condition is
-needed: for the wrong parity both sides vanish. -/
+/-- *The constant coefficient of $`E_2^{\psi,\varphi}`* is $`-B_2,\varphi / 4` when the first
+modulus is one, and zero otherwise. Primitivity is needed only for the second character, and no
+parity condition is needed: for the wrong parity both sides vanish. -/
 -- Rewrite before simplification turns the zeroth coefficient into a constant coefficient.
 @[simp↓]
 theorem qExpansion_normalizedCharG2MF_coeff_zero (huv : u * v ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1)
@@ -177,9 +187,9 @@ theorem qExpansion_normalizedCharG2MF_coeff_zero (huv : u * v ∣ N) (h : ψ ≠
     exact hB
   · rw [ψ.map_zero' hu, zero_mul, mul_zero]
 
-/-- When `ψ` and `φ` are not both trivial and `ψ(-1) φ(-1) = 1`, a normalized weight-two
-Eisenstein series with character is nonzero as soon as the Gauss sum `g(φ⁻¹)` in its
-normalization is nonzero. -/
+/-- When {lean}`ψ` and {lean}`φ` are not both trivial and $`\psi(-1) \varphi(-1) = 1`, a normalized
+weight-two Eisenstein series with character is nonzero as soon as the Gauss sum $`g(\varphi^{-1})`
+in its normalization is nonzero. -/
 theorem normalizedCharG2MF_ne_zero_of_gaussSum_ne_zero [NeZero v] (huv : u * v ∣ N)
     (h : ψ ≠ 1 ∨ φ ≠ 1) (hpar : ψ (-1) * φ (-1) = 1) (hg : gaussSum φ⁻¹ stdAddChar ≠ 0) :
     normalizedCharG2MF ψ φ huv ≠ 0 := by
@@ -196,8 +206,8 @@ theorem normalizedCharG2MF_ne_zero (huv : u * v ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 
     (DirichletCharacter.gaussSum_inv_ne_zero_of_isPrimitive hφ
       (isPrimitive_stdAddChar v))
 
-/-- **The nebentypus of `E₂^{ψ,φ}`**: `E₂^{ψ,φ} ∈ M₂(N, ψφ)`, the characters being raised to
-level `N`. -/
+/-- *The nebentypus of $`E_2^{\psi,\varphi}`*: $`E_2^{\psi,\varphi} \in M_2(N, \psi\varphi)`, the
+characters being raised to level {lean}`N`. -/
 theorem normalizedCharG2MF_mem_modFormCharSpace (huv : u * v ∣ N) :
     normalizedCharG2MF ψ φ huv ∈ modFormCharSpace 2
       (ψ.changeLevel (dvd_of_mul_right_dvd huv) *
@@ -207,9 +217,10 @@ theorem normalizedCharG2MF_mem_modFormCharSpace (huv : u * v ∣ N) :
 
 /-! ### Raising the level -/
 
-/-- The normalized weight-two Eisenstein series with character and raising parameter `t`:
-`E₂^{ψ,φ,t} = V_t E₂^{ψ,φ}`, viewed at any level `N` divisible by `t u v`. The series is formed at
-its natural level `u v` and raised directly to level `N`. -/
+/-- The normalized weight-two Eisenstein series with character and raising parameter {lean}`t`:
+$`E_2^{\psi,\varphi,t} = V_t E_2^{\psi,\varphi}`, viewed at any level {lean}`N` divisible by
+{lean}`t * (u * v)`. The series is formed at its natural level {lean}`u * v` and raised directly to
+level {lean}`N`. -/
 def normalizedCharG2MFRaise (t : ℕ) (htuv : t * (u * v) ∣ N) :
     ModularForm ((Gamma1 N).map (mapGL ℝ)) 2 :=
   haveI : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -226,8 +237,8 @@ theorem normalizedCharG2MFRaise_eq_levelRaise {t : ℕ} (htuv : t * (u * v) ∣ 
       ModularForm.levelRaise t (Gamma1_map_le_conjAct_scaleGL_of_dvd htuv)
         (normalizedCharG2MF ψ φ dvd_rfl) := (rfl)
 
-/-- The raised normalized series is `G₂^{ψ,φ,t}` multiplied by the inverse of the expected first
-coefficient of `G₂^{ψ,φ}`. -/
+/-- The raised normalized series is $`G_2^{\psi,\varphi,t}` multiplied by the inverse of the
+expected first coefficient of $`G_2^{\psi,\varphi}`. -/
 theorem normalizedCharG2MFRaise_eq_smul (htuv : t * (u * v) ∣ N) :
     haveI : NeZero v :=
       NeZero.of_dvd ((dvd_mul_left v u).trans ((dvd_mul_left (u * v) t).trans htuv))
@@ -239,7 +250,7 @@ theorem normalizedCharG2MFRaise_eq_smul (htuv : t * (u * v) ∣ N) :
     ModularForm.levelRaise_smul]
 
 /-- The raised normalized series is the normalized series at its natural level evaluated at
-`t z`. -/
+$`t z`. -/
 @[simp]
 theorem normalizedCharG2MFRaise_apply (htuv : t * (u * v) ∣ N) (z : ℍ) :
     haveI : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -249,8 +260,8 @@ theorem normalizedCharG2MFRaise_apply (htuv : t * (u * v) ∣ N) (z : ℍ) :
   let _ : NeZero (u * v) := NeZero.of_dvd (dvd_of_mul_left_dvd htuv)
   rw [normalizedCharG2MFRaise_eq_levelRaise, ModularForm.levelRaise_apply]
 
-/-- At `t = 1`, the raised normalized series is the normalized series at its natural level `u v`
-restricted to level `N`. -/
+/-- At $`t = 1`, the raised normalized series is the normalized series at its natural level
+{lean}`u * v` restricted to level {lean}`N`. -/
 @[simp]
 theorem normalizedCharG2MFRaise_one (huv : u * v ∣ N) :
     haveI : NeZero (u * v) := NeZero.of_dvd huv
@@ -259,8 +270,9 @@ theorem normalizedCharG2MFRaise_one (huv : u * v ∣ N) :
         (normalizedCharG2MF ψ φ dvd_rfl) := by
   rw [normalizedCharG2MFRaise_eq_levelRaise, ModularForm.levelRaise_one]
 
-/-- **The nebentypus of `E₂^{ψ,φ,t}`**: at every level `N` divisible by `t u v`,
-`E₂^{ψ,φ,t} ∈ M₂(N, ψφ)`, with both characters raised directly to level `N`. -/
+/-- *The nebentypus of $`E_2^{\psi,\varphi,t}`*: at every level {lean}`N` divisible by $`t u v`,
+$`E_2^{\psi,\varphi,t} \in M_2(N, \psi\varphi)`, with both characters raised directly to level
+{lean}`N`. -/
 theorem normalizedCharG2MFRaise_mem_modFormCharSpace (htuv : t * (u * v) ∣ N) :
     normalizedCharG2MFRaise ψ φ t htuv ∈ modFormCharSpace 2
       (ψ.changeLevel ((dvd_mul_right u v).trans ((dvd_mul_left (u * v) t).trans htuv)) *
@@ -269,7 +281,8 @@ theorem normalizedCharG2MFRaise_mem_modFormCharSpace (htuv : t * (u * v) ∣ N) 
   rw [normalizedCharG2MFRaise_eq_smul]
   exact (modFormCharSpace 2 _).smul_mem _ (charG2MFRaise_mem_modFormCharSpace ψ φ htuv)
 
-/-- The `q`-expansion of `E₂^{ψ,φ,t}` is that of `E₂^{ψ,φ}` with `q ↦ q^t`. -/
+/-- The $`q`-expansion of $`E_2^{\psi,\varphi,t}` is that of $`E_2^{\psi,\varphi}` with
+$`q \mapsto q^t`. -/
 @[simp]
 theorem qExpansion_normalizedCharG2MFRaise (htuv : t * (u * v) ∣ N) :
     haveI : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -283,7 +296,7 @@ theorem qExpansion_normalizedCharG2MFRaise (htuv : t * (u * v) ∣ N) :
     (TauCeti.one_mem_strictPeriods_Gamma1_map (u * v))
     (Gamma1_map_le_conjAct_scaleGL_of_dvd htuv) _
 
-/-- The `q`-expansion of `E₂^{ψ,φ,t}` is supported on the multiples of `t`. -/
+/-- The $`q`-expansion of $`E_2^{\psi,\varphi,t}` is supported on the multiples of {lean}`t`. -/
 theorem isSupportedOnDvd_qExpansion_normalizedCharG2MFRaise (htuv : t * (u * v) ∣ N) :
     PowerSeries.IsSupportedOnDvd t (qExpansion 1 (normalizedCharG2MFRaise ψ φ t htuv)) := by
   let _ : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -293,8 +306,9 @@ theorem isSupportedOnDvd_qExpansion_normalizedCharG2MFRaise (htuv : t * (u * v) 
     (TauCeti.one_mem_strictPeriods_Gamma1_map (u * v))
     (Gamma1_map_le_conjAct_scaleGL_of_dvd htuv) _
 
-/-- **The positive coefficients of `E₂^{ψ,φ,t}`** are the twisted divisor sums `σ₁^{ψ,φ}(n / t)`
-on the indices divisible by `t`, and zero on the other positive indices. -/
+/-- *The positive coefficients of $`E_2^{\psi,\varphi,t}`* are the twisted divisor sums
+$`\sigma_1^{\psi,\varphi}(n / t)` on the indices divisible by {lean}`t`, and zero on the other
+positive indices. -/
 theorem qExpansion_normalizedCharG2MFRaise_coeff (htuv : t * (u * v) ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1)
     (hpar : ψ (-1) * φ (-1) = 1) (hφ : φ.IsPrimitive) {n : ℕ} (hn : n ≠ 0) :
     (qExpansion 1 (normalizedCharG2MFRaise ψ φ t htuv)).coeff n =
@@ -309,9 +323,9 @@ theorem qExpansion_normalizedCharG2MFRaise_coeff (htuv : t * (u * v) ∣ N) (h :
       (Nat.div_ne_zero_iff.mpr ⟨NeZero.ne t, Nat.le_of_dvd (Nat.pos_of_ne_zero hn) htn⟩)
   · rfl
 
-/-- When `ψ` and `φ` are not both trivial and `ψ(-1) φ(-1) = 1`, the coefficient of
-`E₂^{ψ,φ,t}` at `t` is `1` as soon as the Gauss sum `g(φ⁻¹)` in its normalization is
-nonzero. -/
+/-- When {lean}`ψ` and {lean}`φ` are not both trivial and $`\psi(-1) \varphi(-1) = 1`, the
+coefficient of $`E_2^{\psi,\varphi,t}` at {lean}`t` is $`1` as soon as the Gauss sum
+$`g(\varphi^{-1})` in its normalization is nonzero. -/
 @[simp↓]
 theorem qExpansion_normalizedCharG2MFRaise_coeff_self_of_gaussSum_ne_zero [NeZero v]
     (htuv : t * (u * v) ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1) (hpar : ψ (-1) * φ (-1) = 1)
@@ -323,7 +337,7 @@ theorem qExpansion_normalizedCharG2MFRaise_coeff_self_of_gaussSum_ne_zero [NeZer
     Nat.div_self (NeZero.pos t)]
   exact qExpansion_normalizedCharG2MF_coeff_one_of_gaussSum_ne_zero ψ φ dvd_rfl h hpar hg
 
-/-- The coefficient of `E₂^{ψ,φ,t}` at `t` is `1`. -/
+/-- The coefficient of $`E_2^{\psi,\varphi,t}` at {lean}`t` is $`1`. -/
 -- Rewrite before simplification turns the q-expansion into `expand t (...)`.
 @[simp↓]
 theorem qExpansion_normalizedCharG2MFRaise_coeff_self (htuv : t * (u * v) ∣ N)
@@ -335,8 +349,8 @@ theorem qExpansion_normalizedCharG2MFRaise_coeff_self (htuv : t * (u * v) ∣ N)
     (DirichletCharacter.gaussSum_inv_ne_zero_of_isPrimitive hφ
       (isPrimitive_stdAddChar v))
 
-/-- **The constant coefficient of `E₂^{ψ,φ,t}`** is that of `E₂^{ψ,φ}`: `-B₂,φ / 4` when the
-first modulus is one, and zero otherwise, with no parity condition. -/
+/-- *The constant coefficient of $`E_2^{\psi,\varphi,t}`* is that of $`E_2^{\psi,\varphi}`:
+$`-B_2,\varphi / 4` when the first modulus is one, and zero otherwise, with no parity condition. -/
 -- Rewrite before the level-raise q-expansion is expanded.
 @[simp↓]
 theorem qExpansion_normalizedCharG2MFRaise_coeff_zero (htuv : t * (u * v) ∣ N)
@@ -351,9 +365,9 @@ theorem qExpansion_normalizedCharG2MFRaise_coeff_zero (htuv : t * (u * v) ∣ N)
   simp only [dvd_zero, ↓reduceIte, Nat.zero_div]
   exact qExpansion_normalizedCharG2MF_coeff_zero ψ φ dvd_rfl h hφ
 
-/-- When `ψ` and `φ` are not both trivial and `ψ(-1) φ(-1) = 1`, a raised normalized
-weight-two Eisenstein series with character is nonzero as soon as the Gauss sum `g(φ⁻¹)` in its
-normalization is nonzero. -/
+/-- When {lean}`ψ` and {lean}`φ` are not both trivial and $`\psi(-1) \varphi(-1) = 1`, a raised
+normalized weight-two Eisenstein series with character is nonzero as soon as the Gauss sum
+$`g(\varphi^{-1})` in its normalization is nonzero. -/
 theorem normalizedCharG2MFRaise_ne_zero_of_gaussSum_ne_zero [NeZero v] (htuv : t * (u * v) ∣ N)
     (h : ψ ≠ 1 ∨ φ ≠ 1) (hpar : ψ (-1) * φ (-1) = 1) (hg : gaussSum φ⁻¹ stdAddChar ≠ 0) :
     normalizedCharG2MFRaise ψ φ t htuv ≠ 0 := by

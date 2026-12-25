@@ -12,37 +12,38 @@ import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Analysis.Complex.Periodic.Basic
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Deriv
 
+set_option doc.verso true
+
 /-!
-# The ceiling contour integral is a `q`-circle integral
+# The ceiling contour integral is a $`q`-circle integral
 
 The change of variables for the cusp term of the valence contour: along the truncation
-ceiling the contour derivative is `1`, the `q`-parameter maps the ceiling onto the
-`q`-circle of radius `e^{-2πH}`, and the logarithmic derivative of a width-`1` periodic
+ceiling the contour derivative is $`1`, the $`q`-parameter maps the ceiling onto the
+$`q`-circle of radius $`e^{-2\pi H}`, and the logarithmic derivative of a width-$`1` periodic
 function factors through its cusp function — so the ceiling contour integral of the
-logarithmic derivative equals the `q`-circle integral of the cusp function's logarithmic
+logarithmic derivative equals the $`q`-circle integral of the cusp function's logarithmic
 derivative.
 
 The same bridge serves the excised valence contour unchanged, because the excision never
 fires on the ceiling: the excision centres of the corner computations lie on the unit circle,
-so their heights are at most `1`, while the ceiling runs at height `H`. Once each centre
-clears `ε` below the ceiling the excised ceiling integrand *is* the unexcised one, and the
-ceiling still reads the cusp order.
+so their heights are at most $`1`, while the ceiling runs at height $`H`. Once each centre
+clears $`\varepsilon` below the ceiling the excised ceiling integrand _is_ the unexcised one, and
+the ceiling still reads the cusp order.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.intervalIntegral_fdBoundarySegment5_eq_circleIntegral_logDeriv_cuspFunction`
+* {forward}`TauCeti.ModularForm.intervalIntegral_fdBoundarySegment5_eq_circleIntegral_logDeriv_cuspFunction`
   (the ceiling bridge).
-* `TauCeti.ModularForm.not_exists_norm_fdBoundary_sub_le_of_four_le` (the excision
+* {forward}`TauCeti.ModularForm.not_exists_norm_fdBoundary_sub_le_of_four_le` (the excision
   never fires on the ceiling) and
-  `intervalIntegral_excised_logDeriv_fdBoundarySegment5_eq_two_pi_I_mul_qExpansionOrderAtCusp`
-  (same namespace; the fully qualified name does not fit the line limit — so the excised
-  ceiling integral is still `2πi · ord_∞`).
+  {forward}`TauCeti.ModularForm.intervalIntegral_excised_logDeriv_fdBoundarySegment5_eq_two_pi_I_mul_qExpansionOrderAtCusp`
+  (so the excised ceiling integral is still $`2\pi i \cdot \operatorname{ord}_\infty`).
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/PVChain/Seg5CuspIntegral.lean`) this file ports
-  onto the current Mathlib pin.
+* [AINTLIB, project LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the
+  valence-formula development (its file Seg5CuspIntegral.lean, in the directory
+  ForMathlib/ValenceFormula/PVChain) this file ports onto the current Mathlib pin.
 -/
 
 public section
@@ -56,8 +57,8 @@ namespace TauCeti
 namespace ModularForm
 
 /-- The pointwise ceiling-integrand identification on the open ceiling: the chain rule
-substitutes the cusp function along the `q`-parameter, and the affine angle map matches
-the circle parametrization with Jacobian `2π`. -/
+substitutes the cusp function along the $`q`-parameter, and the affine angle map matches
+the circle parametrization with Jacobian $`2\pi`. -/
 private lemma ceiling_integrand_eq {g : UpperHalfPlane → ℂ} {H : ℝ}
     (hper : Function.Periodic (g ∘ UpperHalfPlane.ofComplex) 1) {t : ℝ} (hgt : 4 < t) :
     deriv (fdBoundary H) t • logDeriv (g ∘ UpperHalfPlane.ofComplex) (fdBoundary H t) =
@@ -86,10 +87,10 @@ private lemma ceiling_integrand_eq {g : UpperHalfPlane → ℂ} {H : ℝ}
         push_cast
         ring
 
-/-- The ceiling contour integral of the logarithmic derivative of a width-`1` periodic
-function on the upper half-plane is the `q`-circle integral of its cusp function's
-logarithmic derivative: the contour derivative is `1` on the ceiling, the `q`-parameter
-carries the ceiling onto the `q`-circle, and the logarithmic derivative factors through
+/-- The ceiling contour integral of the logarithmic derivative of a width-$`1` periodic
+function on the upper half-plane is the $`q`-circle integral of its cusp function's
+logarithmic derivative: the contour derivative is $`1` on the ceiling, the $`q`-parameter
+carries the ceiling onto the $`q`-circle, and the logarithmic derivative factors through
 the cusp function. -/
 theorem intervalIntegral_fdBoundarySegment5_eq_circleIntegral_logDeriv_cuspFunction
     {g : UpperHalfPlane → ℂ} {H : ℝ}
@@ -132,9 +133,10 @@ theorem intervalIntegral_fdBoundarySegment5_eq_circleIntegral_logDeriv_cuspFunct
   rw [hLc, hcusp, hR]
   exact ceiling_integrand_eq hper ht.1
 
-/-- **The excision never fires on the ceiling.** The ceiling runs at height `H`, so a centre
-whose height clears `ε` below it — `s.im + ε < H` — has no ceiling point within `ε`. This is
-the exact condition; callers with centres on the unit circle get it from `ε < H - 1`. -/
+/-- *The excision never fires on the ceiling.* The ceiling runs at height {lean}`H`, so a centre
+whose height clears {lean}`ε` below it — {lean}`∀ s ∈ S, s.im + ε < H` — has no ceiling point within
+{lean}`ε`. This is the exact condition; callers with centres on the unit circle get it from
+$`\varepsilon < H - 1`. -/
 theorem not_exists_norm_fdBoundary_sub_le_of_four_le {H ε : ℝ} {S : Finset ℂ}
     (hlt : ∀ s ∈ S, s.im + ε < H) {t : ℝ} (ht : 4 ≤ t) :
     ¬ ∃ s ∈ S, ‖fdBoundary H t - s‖ ≤ ε := by
@@ -144,9 +146,9 @@ theorem not_exists_norm_fdBoundary_sub_le_of_four_le {H ε : ℝ} {S : Finset �
   have : H - s.im ≤ ε := (le_abs_self _).trans (himle.trans hle)
   linarith [hlt s hs]
 
-/-- **The excised ceiling integral is the plain one.** The excision never fires on the
+/-- *The excised ceiling integral is the plain one.* The excision never fires on the
 ceiling, so the excised integrand agrees with the unexcised one there and the ceiling still
-evaluates through the `q`-circle to `2πi · ord_∞`. -/
+evaluates through the $`q`-circle to $`2\pi i \cdot \operatorname{ord}_\infty`. -/
 theorem intervalIntegral_excised_logDeriv_fdBoundarySegment5_eq_two_pi_I_mul_qExpansionOrderAtCusp
     {g : UpperHalfPlane → ℂ} {H ε : ℝ} {S : Finset ℂ} (hlt : ∀ s ∈ S, s.im + ε < H)
     (hper : Function.Periodic (g ∘ UpperHalfPlane.ofComplex) 1)

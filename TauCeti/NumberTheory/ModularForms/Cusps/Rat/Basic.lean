@@ -14,11 +14,11 @@ set_option doc.verso true
 /-!
 # Rational matrices carry cusps to cusps
 
-{name}`IsCusp.smul` moves a cusp of $`\Gamma` to a cusp of the conjugate `ConjAct.toConjAct g • Γ`,
-and for a rational $`g` that conjugate is again arithmetic ({name}`Subgroup.IsArithmetic.conj`).
-Since every arithmetic subgroup has the same cusps as `𝒮ℒ`
-({name}`Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z`), the cusp transports straight back to
-$`\Gamma`.
+{name}`IsCusp.smul` moves a cusp of $`\Gamma` to a cusp of the conjugate
+$`\operatorname{toConjAct}(g) \cdot \Gamma`, and for a rational $`g` that conjugate is again
+arithmetic ({name}`Subgroup.IsArithmetic.conj`). Since every arithmetic subgroup has the same cusps
+as $`\mathcal{SL}` ({name}`Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z`), the cusp transports
+straight back to $`\Gamma`.
 
 This is what the Hecke operators need. A rational representative need not lie in $`\Gamma` at all,
 so {name}`IsCusp.smul_of_mem` does not apply to it, and the general {name}`IsCusp.smul` only places
@@ -28,14 +28,15 @@ above; nothing is asked of the determinant beyond invertibility.
 ## Main results
 
 * {forward}`IsCusp.smul_map_ratCast`: if $`c` is a cusp of an arithmetic $`\Gamma` then so is
-  $`g \cdot c`, for any `g : GL (Fin 2) ℚ` pushed forward to $`\mathbb{R}`.
+  $`g \cdot c`, for any {forward_lean}`(g : GL (Fin 2) ℚ)` pushed forward to $`\mathbb{R}`.
 
 ## Provenance
 
-The need for this lemma, and its role as the cusp-stability step under a Hecke representative,
-come from the AINTLIB `LeanModularForms` project (Chris Birkbeck, Apache-2.0),
-`LeanModularForms/HeckeRIngs/GL2/AdjointTheory.lean` at commit
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`, where it is packaged as `glMap_smul_isCusp_Gamma1`.
+The need for this lemma, and its role as the cusp-stability step under a Hecke representative, come
+from the AINTLIB LeanModularForms project (Chris Birkbeck, Apache-2.0), the file
+HeckeRIngs/GL2/AdjointTheory.lean of LeanModularForms at commit
+2baa76f742bdb4fb8ee323fabba41203bd390e08, where it is packaged as the source's lemma about cusps of
+$`\Gamma_1` under the map from rational to real matrices.
 
 The *proof is not ported*: that declaration is specific to $`\Gamma_1(N)`, whereas this one is
 stated for an arbitrary arithmetic subgroup and is a three-line composition of mathlib's

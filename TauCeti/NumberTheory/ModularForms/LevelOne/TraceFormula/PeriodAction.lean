@@ -9,24 +9,26 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.PeriodPolynomial.Basic
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExchangeRelations
 import Mathlib.Algebra.MonoidAlgebra.Module
 
+set_option doc.verso true
+
 /-!
 # The determinant-matrix action on period polynomials
 
-For even `w`, the right substitution action of a determinant-`n` matrix on homogeneous binary
-forms of degree `w` depends only on its class modulo sign. Extending this action linearly gives
-an action of the matrix module used in the level-one trace formula. Popa and Zagier's exchange
-relations ensure that this action maps each of `ker (1 + S)` and `ker (1 + U + U²)`, with `U = T S`,
-into the other, and hence preserves their intersection, the period-polynomial space.
+For even $`w`, the right substitution action of a determinant-$`n` matrix on homogeneous binary
+forms of degree $`w` depends only on its class modulo sign. Extending this action linearly gives an
+action of the matrix module used in the level-one trace formula. Popa and Zagier's exchange
+relations ensure that this action maps each of $`\ker (1 + S)` and $`\ker (1 + U + U^2)`, with
+`U = T S`, into the other, and hence preserves their intersection, the period-polynomial space.
 
-Evaluating Popa and Zagier's period relation (A) on the monomial `Y^w` — which is fixed by `T` and
-sent to `Y^w - X^w = -(X^w - Y^w)` by `1 - S` — also shows that every solution `ξ` of
-`PeriodRelation R n ξ` (`n ≥ 1`) scales the Eisenstein period polynomial `X^w - Y^w` by
-`σ_{w+1}(n)` (`PeriodRelation.periodAction_eisensteinPeriodPolynomial`).
+Evaluating Popa and Zagier's period relation (A) on the monomial $`Y^w` — which is fixed by $`T` and
+sent to $`Y^w - X^w = -(X^w - Y^w)` by $`1 - S` — also shows that every solution $`\xi` of
+`PeriodRelation R n ξ` ($`n \ge 1`) scales the Eisenstein period polynomial $`X^w - Y^w` by
+$`\sigma_{w+1}(n)` (`PeriodRelation.periodAction_eisensteinPeriodPolynomial`).
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §§1–2.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §§1–2.
 -/
 
 public section
@@ -38,7 +40,7 @@ namespace TauCeti.TraceFormulaMatrixModule
 
 variable {R : Type*} [CommRing R] {n : ℤ} {w : ℕ}
 
-/-- Substitution by a projective determinant-`n` matrix on binary forms of even degree. -/
+/-- Substitution by a projective determinant-{lean}`n` matrix on binary forms of even degree. -/
 noncomputable def binaryFormAction (hw : Even w) (x : TraceFormulaMatrixModule n) :
     Module.End R (homogeneousSubmodule (Fin 2) R w) :=
   Quotient.lift (fun A : TraceFormulaMatrix n ↦ binaryFormRep R w (op A.val))
@@ -188,8 +190,9 @@ private theorem periodAction_right_one_add_add_sq (hw : Even w) (g : SL(2, ℤ))
             (periodAction (R := R) hw ξ P)) := by
   simp [periodAction_ofMulAction_op, pow_two, map_add]
 
-/-- **The first exchange map.** By the exchange relation `ξ (1 + S) ∈ (1 + U + U²) ℛₙ`, the action
-of `ξ` maps `ker (1 + U + U²)` into `ker (1 + S)`, where `U = T S`. -/
+/-- *The first exchange map.* By the exchange relation
+$`\xi (1 + S) \in (1 + U + U^2) \mathcal{R}_n`, the action of {lean}`ξ` maps $`\ker (1 + U + U^2)`
+into $`\ker (1 + S)`, where `U = T S`. -/
 theorem ExchangeRelations.periodAction_mem_ker_one_add_S (hw : Even w)
     {ξ : R[TraceFormulaMatrixModule n]} (hξ : ExchangeRelations R n ξ)
     {P : homogeneousSubmodule (Fin 2) R w}
@@ -208,8 +211,9 @@ theorem ExchangeRelations.periodAction_mem_ker_one_add_S (hw : Even w)
     periodAction_right_one_add hw S ξ P] at h
   simpa using h.symm
 
-/-- **The second exchange map.** By the exchange relation `ξ (1 + U + U²) ∈ (1 + S) ℛₙ`, the action
-of `ξ` maps `ker (1 + S)` into `ker (1 + U + U²)`, where `U = T S`. -/
+/-- *The second exchange map.* By the exchange relation
+$`\xi (1 + U + U^2) \in (1 + S) \mathcal{R}_n`, the action of {lean}`ξ` maps $`\ker (1 + S)` into
+$`\ker (1 + U + U^2)`, where `U = T S`. -/
 theorem ExchangeRelations.periodAction_mem_ker_one_add_U_add_U_sq (hw : Even w)
     {ξ : R[TraceFormulaMatrixModule n]} (hξ : ExchangeRelations R n ξ)
     {P : homogeneousSubmodule (Fin 2) R w}
@@ -257,9 +261,9 @@ theorem ExchangeRelations.coe_periodActionRestrict_apply (hw : Even w)
 
 /-! ### Action of the period relation on the Eisenstein period polynomial -/
 
-/-- The upper-triangular sum `Tₙ^∞` (`n ≥ 1`) scales `Y^w` by `σ_{w+1}(n)`: for each positive
-divisor `d ∣ n` there are `d` upper-triangular representatives `(n/d, b; 0, d)` with `0 ≤ b < d`,
-each scaling `Y^w` by `d^w`. -/
+/-- The upper-triangular sum $`T_n^{\infty}` ($`n \ge 1`) scales $`Y^w` by $`\sigma_{w+1}(n)`: for
+each positive divisor $`d \mid n` there are $`d` upper-triangular representatives `(n/d, b; 0, d)`
+with $`0 \le b < d`, each scaling $`Y^w` by $`d^w`. -/
 theorem periodAction_upperTriangularSum_X_one_pow (hw : Even w) (n : ℕ) [NeZero n] :
     periodAction (R := R) hw (upperTriangularSum R n) ⟨X 1 ^ w, isHomogeneous_X_pow 1 w⟩ =
       (σ (w + 1) n : R) • ⟨X 1 ^ w, isHomogeneous_X_pow 1 w⟩ := by

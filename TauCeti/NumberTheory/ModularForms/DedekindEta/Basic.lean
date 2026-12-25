@@ -51,7 +51,8 @@ factor $`\sqrt{c}`.
 * {forward}`TauCeti.ModularForm.mdifferentiable_eta_zpow`: the integer powers of $`\eta` are
   holomorphic on the upper half-plane.
 * {forward}`TauCeti.ModularForm.isBigO_eta_zpow_atImInfty`:
-  $`\eta(\tau)^m = O(\exp (-\pi m \operatorname{Im} \tau / 12))` at `i∞` for every integer $`m`.
+  $`\eta(\tau)^m = O(\exp (-\pi m \operatorname{Im} \tau / 12))` at $`i\infty` for every integer
+  $`m`.
 * {forward}`TauCeti.ModularForm.eta_two_mul`, {forward}`TauCeti.ModularForm.eta_div_two`,
   {forward}`TauCeti.ModularForm.eta_add_one_div_two`: the three product identities above.
 * {forward}`TauCeti.ModularForm.eta_neg_one_div_sq`: $`\eta(-1/\tau)^2 = -i \tau \eta(\tau)^2` on
@@ -91,8 +92,8 @@ theorem conj_eta (τ : ℂ) : conj (η τ) = η (-conj τ) := by
     Function.LeftInverse.map_tprod _ continuous_conj continuous_conj conj_conj]
   simp only [map_sub, map_one, map_pow, h₁]
 
-/-- On the upper half-plane, the powers `eta_q n τ = q^(n+1)` of $`q = e^{2\pi i \tau}` have modulus
-less than one. -/
+/-- On the upper half-plane, the powers {lean}`_root_.ModularForm.eta_q n τ` $`= q^{n+1}` of
+$`q = e^{2\pi i \tau}` have modulus less than one. -/
 theorem norm_eta_q_lt_one (n : ℕ) {τ : ℂ} (hτ : 0 < τ.im) :
     ‖_root_.ModularForm.eta_q n τ‖ < 1 := by
   simpa using pow_lt_one₀ (norm_nonneg _) (Function.Periodic.norm_qParam_lt_one one_pos hτ)
@@ -109,7 +110,7 @@ theorem discriminant_eq_qParam_mul_tprod_pow (τ : UpperHalfPlane) :
   exact (_root_.ModularForm.multipliableLocallyUniformlyOn_eta.multipliable
     τ.coe_im_pos).tprod_pow _
 
-/-- `η(z) ~ e^{2 π i z / 24}` as $`\operatorname{Im} z \to \infty`: the quotient
+/-- $`\eta(z) \sim e^{2 \pi i z / 24}` as $`\operatorname{Im} z \to \infty`: the quotient
 $`\eta(z) / e^{2 \pi i z / 24}` is the Euler product $`\prod_{n \ge 1} (1 - q^n)`, which tends to
 $`1` as $`q = e^{2 \pi i z} \to 0`. -/
 theorem tendsto_eta_div_exp :
@@ -130,11 +131,11 @@ theorem mdifferentiable_eta_zpow (m : ℤ) :
     (Or.inl (_root_.ModularForm.eta_ne_zero τ.im_pos))).mdifferentiableAt.comp τ
     τ.mdifferentiable_coe
 
-/-- *Growth of the powers of $`\eta` at `i∞`.* For every integer {lean}`m`,
+/-- *Growth of the powers of $`\eta` at $`i\infty`.* For every integer {lean}`m`,
 $`\eta(\tau)^m = O(\exp (-\pi m \operatorname{Im} \tau / 12))` as
 $`\operatorname{Im} \tau \to \infty`: $`\eta(\tau)` is asymptotic to $`e^{2\pi i \tau / 24}`, whose
-modulus is `exp (-π Im τ / 12)`. For negative {lean}`m` this bounds the growth of `η ^ (-m)⁻¹`,
-since $`\eta` has no zeros on the upper half-plane. -/
+modulus is $`\exp(-\pi \operatorname{Im} \tau / 12)`. For negative {lean}`m` this bounds the growth
+of $`(\eta^{-m})^{-1}`, since $`\eta` has no zeros on the upper half-plane. -/
 theorem isBigO_eta_zpow_atImInfty (m : ℤ) :
     (fun τ : UpperHalfPlane ↦ η τ ^ m) =O[UpperHalfPlane.atImInfty]
       fun τ ↦ Real.exp (-(π * m / 12) * τ.im) := by
@@ -192,7 +193,8 @@ theorem eta_div_two {τ : ℂ} (hτ : 0 < τ.im) :
     ← Complex.exp_two_pi_mul_I_mul_eq_exp_pi_mul_I_mul_sq]
   ring
 
-/-- $`\eta((\tau + 1) / 2) = e^{\pi i / 24} e^{-\pi i \tau / 24} \eta(\tau) \prod_{n \ge 0} (1 + s^{2n+1})`
+/--
+$`\eta((\tau + 1) / 2) = e^{\pi i / 24} e^{-\pi i \tau / 24} \eta(\tau) \prod_{n \ge 0} (1 + s^{2n+1})`
 on the upper half-plane, where $`s = e^{\pi i \tau}`. -/
 theorem eta_add_one_div_two {τ : ℂ} (hτ : 0 < τ.im) :
     η ((τ + 1) / 2) = cexp (π * I / 24) * cexp (-(π * I * τ / 24)) * η τ *

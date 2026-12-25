@@ -10,14 +10,17 @@ public import TauCeti.NumberTheory.ModularForms.LFunction.Basic
 import TauCeti.NumberTheory.LSeries.Conjugate
 import TauCeti.NumberTheory.LSeries.Shift
 
+set_option doc.verso true
+
 /-!
 # Conjugation at a fixed height for modular L-functions
 
-For a cusp form `f` of level `Γ₁(N)` and a fixed complex shift `s`, compare the L-value of
-the conjugate form at `s + x` with the conjugate of the L-value of `f` at the same point.
-As the real variable `x` tends to infinity, multiplying the difference by `2^x` isolates the
-terms `conj(a₂) / 2^s` and `conj(a₂) / 2^(conj s)`. In particular, when `a₂ ≠ 0` and `2^s`
-is nonreal, the two L-values differ for all sufficiently large `x`.
+For a cusp form $`f` of level $`\Gamma_1(N)` and a fixed complex shift $`s`, compare the L-value of
+the conjugate form at $`s + x` with the conjugate of the L-value of $`f` at the same point. As the
+real variable $`x` tends to infinity, multiplying the difference by $`2^x` isolates the terms
+$`\operatorname{conj}(a_2) / 2^s` and $`\operatorname{conj}(a_2) / 2^{\operatorname{conj}(s)}`. In
+particular, when $`a_2 \ne 0` and $`2^s` is nonreal, the two L-values differ for all sufficiently
+large $`x`.
 -/
 
 public section

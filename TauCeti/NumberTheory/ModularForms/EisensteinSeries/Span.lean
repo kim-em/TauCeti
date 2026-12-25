@@ -8,36 +8,43 @@ module
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Subspace
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Projection
 import TauCeti.Data.ZMod.Divisibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character Eisenstein series in the primitive Eisenstein span
 
 Residue-weighted lattice Eisenstein series are finite linear combinations of the primitive
-residue-class series. The coefficient of the primitive class `a` is the absolutely convergent
-sum `∑' r : ℕ, r⁻ᵏ W(r • a)`. Consequently every residue-weighted Eisenstein series belongs to
-the primitive Eisenstein subspace.
+residue-class series. The coefficient of the primitive class $`a` is the absolutely convergent sum
+$`\sum'_{r \in \mathbb{N}} r^{-k} W(r \cdot a)`. Consequently every residue-weighted Eisenstein
+series belongs to the primitive Eisenstein subspace.
 
 The same inclusion holds for every raised character Eisenstein series, including its normalized
-form. Restricting the raised lattice sum to `Γ(N)` gives a residue-weighted series by replacing
-the first lattice coordinate with its multiple by the raising parameter. Thus the existing
-prescribed-nebentypus Eisenstein subspace is contained in the congruence Eisenstein subspace,
-and its intersection with the image of the cusp forms of that nebentypus is zero.
+form. Restricting the raised lattice sum to $`\Gamma(N)` gives a residue-weighted series by
+replacing the first lattice coordinate with its multiple by the raising parameter. Thus the existing
+prescribed-nebentypus Eisenstein subspace is contained in the congruence Eisenstein subspace, and
+its intersection with the image of the cusp forms of that nebentypus is zero.
 
-The decomposition uses `weightedEisensteinSeries_eq_tsum_eisensteinSeries`, which separates
-integer pairs by their gcd and primitive residue class.
+The decomposition uses
+{name (full := TauCeti.EisensteinSeries.weightedEisensteinSeries_eq_tsum_eisensteinSeries)}`weightedEisensteinSeries_eq_tsum_eisensteinSeries`,
+which separates integer pairs by their gcd and primitive residue class.
 
 ## Main results
 
-* `weightedEisensteinSeriesMF_eq_sum_eisensteinSeriesMF`: the finite primitive decomposition.
-* `restrict_charEisensteinSeriesMFRaise`: restricted to `Γ(N)`, a raised character Eisenstein
-  series is the weighted series of `raisedCharWeight`.
-* `charEisensteinSeriesMFRaise_mem_congruenceEisensteinSubspace`: the raised character inclusion.
-* `TauCeti.disjoint_eisensteinSubspace_range_cuspToModFormCharSpace`: directness of the character
-  Eisenstein span and the cusp-form image in weight at least three.
+* {forward (full := TauCeti.EisensteinSeries.weightedEisensteinSeriesMF_eq_sum_eisensteinSeriesMF)}`weightedEisensteinSeriesMF_eq_sum_eisensteinSeriesMF`:
+  the finite primitive decomposition.
+* {forward (full := TauCeti.EisensteinSeries.restrict_charEisensteinSeriesMFRaise)}`restrict_charEisensteinSeriesMFRaise`:
+  restricted to $`\Gamma(N)`, a raised character Eisenstein series is the weighted series of
+  {forward (full := TauCeti.EisensteinSeries.raisedCharWeight)}`raisedCharWeight`.
+* {forward (full := TauCeti.EisensteinSeries.charEisensteinSeriesMFRaise_mem_congruenceEisensteinSubspace)}`charEisensteinSeriesMFRaise_mem_congruenceEisensteinSubspace`:
+  the raised character inclusion.
+* {forward}`TauCeti.disjoint_eisensteinSubspace_range_cuspToModFormCharSpace`: directness of the
+  character Eisenstein span and the cusp-form image in weight at least three.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Sections 4.2 and 4.5.
 -/
 
@@ -88,11 +95,12 @@ theorem weightedEisensteinSeriesMF_mem_primitiveEisensteinSubspace (hk : 3 ≤ k
 
 variable {u v t : ℕ} (ψ : DirichletCharacter ℂ u) (φ : DirichletCharacter ℂ v)
 
-/-- The weight of the raised Eisenstein series with characters `ψ` modulo `u` and `φ` modulo `v`
-and raising parameter `t`, as a function of a residue pair modulo `N`: for the least nonnegative
-representatives `(m, n)`, it is `ψ(m / (t v)) φ⁻¹(n)` when `t v ∣ m`, and `0` otherwise. Restricted
-to `Γ(N)`, the raised series is the weighted Eisenstein series of this weight
-(`restrict_charEisensteinSeriesMFRaise`). -/
+/-- The weight of the raised Eisenstein series with characters {lean}`ψ` modulo {lean}`u` and
+{lean}`φ` modulo {lean}`v` and raising parameter {lean}`t`, as a function of a residue pair modulo
+{lean}`N`: for the least nonnegative representatives $`(m, n)`, it is
+$`\psi(m / (t v)) \varphi^{-1}(n)` when $`t v \mid m`, and $`0` otherwise. Restricted to
+$`\Gamma(N)`, the raised series is the weighted Eisenstein series of this weight
+({forward}`restrict_charEisensteinSeriesMFRaise`). -/
 def raisedCharWeight (N t : ℕ) (ψ : DirichletCharacter ℂ u)
     (φ : DirichletCharacter ℂ v) (a : Fin 2 → ZMod N) : ℂ :=
   if t * v ∣ (a 0).val then
@@ -121,9 +129,10 @@ private lemma raisedCharWeight_intCast (htuv : t * (u * v) ∣ N) (x : Fin 2 →
   · rw [ZMod.natCast_val_div_eq_intCast_div hud _]
   · rfl
 
-/-- **The raised character Eisenstein series as a weighted series.** Restricted to `Γ(N)`, the
-raised series `G_k^{ψ,φ}(t z)` is the Eisenstein series weighted by `raisedCharWeight N t ψ φ`:
-the substitution `z ↦ t z` multiplies the first coordinate of each lattice point by `t`. -/
+/-- *The raised character Eisenstein series as a weighted series.* Restricted to $`\Gamma(N)`, the
+raised series $`G_k^{\psi,\varphi}(t z)` is the Eisenstein series weighted by
+{lean}`raisedCharWeight N t ψ φ`: the substitution $`z \mapsto t z` multiplies the first coordinate
+of each lattice point by {lean}`t`. -/
 theorem restrict_charEisensteinSeriesMFRaise (hk : 3 ≤ k)
     (htuv : t * (u * v) ∣ N) :
     ModularForm.restrict (Subgroup.map_mono (Gamma_le_Gamma1 N))

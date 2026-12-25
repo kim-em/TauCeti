@@ -7,78 +7,101 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.DiamondOperators
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted slash sum preserves the character space
 
-`HeckeSlash/Nebentypus/Basic.lean` defines `twistedHeckeSlashSum`, weighting each summand of a
-double-coset sum by `delta0NebentypusChar χ` of its own representative, and says twice over that
-the point of the weighting is left unproved: the sum is meant to be well defined on, and to
-preserve, the `χ`-invariant functions. `ModularForms/DiamondOperators.lean` names that subspace,
-`functionCharSpace`, and `HeckeSlash/Nebentypus/Ring.lean` repeats the omission for the `ℤ`-linear
-extension. This file proves the invariance one double coset at a time: the twisted slash sum of a
-single double coset preserves `functionCharSpace` (`twistedHeckeSlashSum_mem_functionCharSpace`)
-and so restricts to it (`twistedHeckeSlashSumCharEnd`). The `ℤ`-linear extension of that
-restriction over the Hecke ring is `twistedHeckeSlashRingCharLinearMap`, in
-`HeckeSlash/Nebentypus/CharRing.lean`.
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Basic` defines
+{forward_lean (ns := HeckeRing.GL2)}`twistedHeckeSlashSum`, weighting each summand of a double-coset
+sum by {forward_lean (ns := HeckeRing.GL2)}`delta0NebentypusChar χ` of its own representative, and
+says twice over that the point of the weighting is left unproved: the sum is meant to be well
+defined on, and to preserve, the $`\chi`-invariant functions.
+{module}`TauCeti.NumberTheory.ModularForms.DiamondOperators` names that subspace,
+{name (full := TauCeti.functionCharSpace)}`functionCharSpace`, and
+{module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Ring` repeats the omission
+for the $`\mathbb{Z}`-linear extension. This file proves the invariance one double coset at a time:
+the twisted slash sum of a single double coset preserves
+{name (full := TauCeti.functionCharSpace)}`functionCharSpace`
+({forward (full := HeckeRing.GL2.twistedHeckeSlashSum_mem_functionCharSpace)}`twistedHeckeSlashSum_mem_functionCharSpace`)
+and so restricts to it
+({forward (full := HeckeRing.GL2.twistedHeckeSlashSumCharEnd)}`twistedHeckeSlashSumCharEnd`). The
+$`\mathbb{Z}`-linear extension of that restriction over the Hecke ring is
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.CharRing")}`HeckeRing.GL2.twistedHeckeSlashRingCharLinearMap`,
+in {module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.CharRing`.
 
 ## Why the weights are exactly right
 
-The whole proof rests on one observation. Write `χ' = delta0NebentypusChar N χ`, a monoid hom on
-`Δ₀(N)`, and read the summands of the twisted sum as the *weighted slash* `χ' x • (f ∣[k] x)` at
-`x ∈ Δ₀(N)`. For `f` in the character space and `γ ∈ Γ₀(N)` this quantity is unchanged when `x`
-is multiplied on the left by `γ`: slashing by `γ` scales `f` by the nebentypus `χ (d_γ)`, while the
-weight picks up `χ' γ`, and `Delta0UpperUnit_mapGL` says the two are mutually inverse. So the
-weighted slash is a function of the right coset `Γ₀(N) x` alone — which is precisely the
-representative-independence the unweighted `heckeSlashSum` lacks on a `χ`-eigenfunction, and the
-reason the character has to enter as `χ'` rather than as `χ ∘ Gamma0Map`.
+The whole proof rests on one observation. Write
+$`\chi' = \operatorname{delta0NebentypusChar}(N, \chi)`, a monoid hom on $`\Delta_0(N)`, and read
+the summands of the twisted sum as the _weighted slash_ $`\chi' x \cdot (f \mid[k] x)` at
+$`x \in \Delta_0(N)`. For $`f` in the character space and $`\gamma \in \Gamma_0(N)` this quantity is
+unchanged when $`x` is multiplied on the left by $`\gamma`: slashing by $`\gamma` scales $`f` by the
+nebentypus $`\chi (d_{\gamma})`, while the weight picks up $`\chi' \gamma`, and
+{name (full := HeckeRing.GL2.Delta0UpperUnit_mapGL)}`Delta0UpperUnit_mapGL` says the two are
+mutually inverse. So the weighted slash is a function of the right coset $`\Gamma_0(N) x` alone —
+which is precisely the representative-independence the unweighted
+{forward_lean (ns := HeckeRing.GL2)}`heckeSlashSum` lacks on a $`\chi`-eigenfunction, and the reason
+the character has to enter as $`\chi'` rather than as $`\chi \circ \operatorname{Gamma0Map}`.
 
 Granted that, the argument is Shimura's Proposition 3.37 unchanged, exactly as in
-`HeckeSlash/Invariance.lean`: right multiplication by `γ` permutes the right cosets, the
-permutation is `MulAction.toPerm` at `γ⁻¹`, and the only new bookkeeping is that a *right* factor
-of `γ` scales the weight by `χ (d_γ)`, which comes back out of the sum as the eigenvalue the
-conclusion asserts.
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Invariance`: right multiplication by $`\gamma`
+permutes the right cosets, the permutation is {name}`MulAction.toPerm` at $`\gamma^{-1}`, and the
+only new bookkeeping is that a _right_ factor of $`\gamma` scales the weight by
+$`\chi (d_{\gamma})`, which comes back out of the sum as the eigenvalue the conclusion asserts.
 
 ## Main results
 
-* `HeckeRing.GL2.delta0NebentypusChar_smul_slash_mapGL_mul`: the weighted slash absorbs a left
-  factor from `Γ₀(N)`.
-* `HeckeRing.GL2.mul_inv_mem_Delta0`: the unnormalised representatives `δ h⁻¹` lie in `Δ₀(N)`.
-* `HeckeRing.GL2.delta0NebentypusChar_smul_slash_eq_nebentypusWeight_smul_slash`: an unnormalised
-  representative carries the same weighted slash as the chosen one.
-* `HeckeRing.GL2.twistedHeckeSlashSum_mem_functionCharSpace`: **the twisted slash sum of a
-  `χ`-invariant function is `χ`-invariant.**
-* `HeckeRing.GL2.twistedHeckeSlashSumCharEnd`, `HeckeRing.GL2.coe_twistedHeckeSlashSumCharEnd`: the
-  operator restricted to that invariant subspace, which is the carrier the composition
-  results of `Nebentypus/Composition.lean` state their multiplicativity on.
+* {forward}`HeckeRing.GL2.delta0NebentypusChar_smul_slash_mapGL_mul`: the weighted slash absorbs a
+  left factor from $`\Gamma_0(N)`.
+* {forward}`HeckeRing.GL2.mul_inv_mem_Delta0`: the unnormalised representatives $`\delta h^{-1}` lie
+  in $`\Delta_0(N)`.
+* {forward}`HeckeRing.GL2.delta0NebentypusChar_smul_slash_eq_nebentypusWeight_smul_slash`: an
+  unnormalised representative carries the same weighted slash as the chosen one.
+* {forward}`HeckeRing.GL2.twistedHeckeSlashSum_mem_functionCharSpace`: *the twisted slash sum of a
+  $`\chi`-invariant function is $`\chi`-invariant.*
+* {forward}`HeckeRing.GL2.twistedHeckeSlashSumCharEnd`,
+  {forward}`HeckeRing.GL2.coe_twistedHeckeSlashSumCharEnd`: the operator restricted to that
+  invariant subspace, which is the carrier the composition results of
+  {module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Composition` state their
+  multiplicativity on.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean`, Chris Birkbeck, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB> @ `2baa76f742bdb4fb8ee323fabba41203bd390e08`), whose
-`twistedHeckeSlashGen_preserves_invariant` (line 457) is the theorem below, with
-`twisted_weighted_slash_tRep_gen_of_mem` (line 319) and `delta0Nebentypus_left_weight` (line 391)
+Adapted from the AINTLIB LeanModularForms project
+([LeanModularForms/HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean][TwistedHeckeRing], Chris Birkbeck,
+Apache-2.0, {url}`https://github.com/CBirkbeck/AINTLIB` @
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f]), whose
+main invariance theorem (line 457) is the theorem below, with
+the per-summand lemma (line 319) and the weight-transformation lemma (line 391)
 its per-summand and weight-transformation steps — which are, respectively, the private
-`nebentypusWeight_smul_slash_slash_eq_char_smul` and
-`nebentypusWeight_eq_char_mul_delta0NebentypusChar` here.
+{forward}`HeckeRing.GL2.nebentypusWeight_smul_slash_slash_eq_char_smul` and
+{forward}`HeckeRing.GL2.nebentypusWeight_eq_char_mul_delta0NebentypusChar` here.
 
 Only the statements are taken. The source reaches them through some 210 lines of
-adjugate-and-correction plumbing — `gamma0Correction`, `gamma0_adjugate_decomp_eq`,
-`gamma0TripleDelta`, `slash_GL_adjugate_triple_eq_correction_slash`,
-`gamma0TripleDelta_left_eq_h_mul_deltaRep`, `twistedHeckeSlashGen_perm_summand` and their helpers
-— which stands in for a substrate this repository already has in stronger form: the permutation
-argument of `HeckeSlash/Invariance.lean` at an arbitrary Hecke triple, the per-summand step
-`slash_rightCosetRep_of_mem` of `HeckeSlash/Reindex.lean`, and above all `Delta0UpperUnit` as a
-`MonoidHom`, which makes the multiplicativity the source proves by hand (`delta0UpperUnit_mul`,
-`delta0IntegralMatrix_mul`) free here. None of that plumbing is transcribed, and the source's
-own `delta0Nebentypus_left_weight` is re-derived from that `MonoidHom` structure rather than
-ported.
+adjugate-and-correction plumbing — a $`\Gamma_0(N)`-correction element, an adjugate decomposition
+lemma, a triple construction in $`\Delta_0(N)`, a slash-by-adjugate lemma, a left-factor lemma for
+that triple, a summand-permutation lemma and their helpers — which stands in for a substrate this
+repository already has in stronger form: the permutation argument of
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Invariance` at an arbitrary Hecke triple, the
+per-summand step
+{name (full := HeckeRing.GL2.slash_rightCosetRep_of_mem)}`slash_rightCosetRep_of_mem` of
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Reindex`, and above all
+{forward_lean (ns := HeckeRing.GL2)}`Delta0UpperUnit` as a {name}`MonoidHom`, which makes the
+multiplicativity the source proves by hand (a multiplicativity lemma for the upper unit, one for the
+integral matrix) free here. None of that plumbing is transcribed, and the source's own the
+weight-transformation lemma is re-derived from that {name}`MonoidHom` structure rather than ported.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.5 (Hecke operators with nebentypus), and §3.4, Proposition 3.37 for the permutation argument.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.5 (Hecke operators with nebentypus), and §3.4, Proposition 3.37 for the
+  permutation argument.
+
+[TwistedHeckeRing]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -92,19 +115,20 @@ namespace HeckeRing.GL2
 
 variable {N : ℕ} (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
 
-/-- **The weighted slash absorbs a left factor from `Γ₀(N)`.** For `f` in the character space,
-`γ ∈ Γ₀(N)` and `x ∈ Δ₀(N)`, `χ' (γ x) • (f ∣[k] γ x) = χ' x • (f ∣[k] x)`, where
-`χ' = delta0NebentypusChar N χ`.
+/-- *The weighted slash absorbs a left factor from $`\Gamma_0(N)`.* For {lean}`f` in the character
+space, $`\gamma \in \Gamma_0(N)` and $`x \in \Delta_0(N)`,
+$`\chi'(\gamma x) \cdot (f \mid[k] \gamma x) = \chi'(x) \cdot (f \mid[k] x)`, where
+$`\chi' = \operatorname{delta0NebentypusChar}(N, \chi)`.
 
 This is the reason the twisting works: the weighted slash depends only on the right coset
-`Γ₀(N) x`, so the summands of `twistedHeckeSlashSum` do not see the representative the definition
-chooses, even though `f` is merely a `χ`-eigenfunction and not invariant. The two factors that
-cancel are the eigenvalue `χ (d_γ)` the slash picks up and the weight `χ' γ`, which
-`Delta0UpperUnit_mapGL` makes its inverse.
+$`\Gamma_0(N) x`, so the summands of {name}`twistedHeckeSlashSum` do not see the representative the
+definition chooses, even though {lean}`f` is merely a {lean}`χ`-eigenfunction and not invariant. The
+two factors that cancel are the eigenvalue $`\chi (d_{\gamma})` the slash picks up and the weight
+$`\chi' \gamma`, which {name}`Delta0UpperUnit_mapGL` makes its inverse.
 
-The product is taken as a separate variable `y` with `hxy` naming it, rather than written into the
-statement, so that a caller which has the factorisation in hand does not have to rewrite inside the
-`Δ₀(N)`-membership proof the character carries as data. -/
+The product is taken as a separate variable {lean}`y` with {lean}`hxy` naming it, rather than
+written into the statement, so that a caller which has the factorisation in hand does not have to
+rewrite inside the $`\Delta_0(N)`-membership proof the character carries as data. -/
 lemma delta0NebentypusChar_smul_slash_mapGL_mul (f : ℍ → ℂ) (hf : f ∈ functionCharSpace k χ)
     (γ : ↥(Gamma0 N)) {x y : GL (Fin 2) ℚ} (hx : x ∈ Delta0 N) (hy : y ∈ Delta0 N)
     (hxy : y = (mapGL ℚ (γ : SL(2, ℤ)) : GL (Fin 2) ℚ) * x) :
@@ -127,18 +151,20 @@ lemma delta0NebentypusChar_smul_slash_mapGL_mul (f : ℍ → ℂ) (hf : f ∈ fu
 
 variable (D : HeckeCoset (Delta0 N) ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ)))
 
-/-- The unnormalised representatives `δ h⁻¹`, for `h` anywhere in `Γ₀(N)`, lie in `Δ₀(N)`. This is
-`rightCosetRep_mem_Delta0` with the chosen representative `τᵥ` replaced by an arbitrary `h`, which
-is the generality the reindexing step below needs; that lemma is the case `h = τᵥ`. -/
+/-- The unnormalised representatives $`\delta h^{-1}`, for {lean}`h` anywhere in $`\Gamma_0(N)`, lie
+in $`\Delta_0(N)`. This is {name}`rightCosetRep_mem_Delta0` with the chosen representative $`\tau_v`
+replaced by an arbitrary {lean}`h`, which is the generality the reindexing step below needs; that
+lemma is the case $`h = \tau_v`. -/
 lemma mul_inv_mem_Delta0 {h : GL (Fin 2) ℚ} (hh : h ∈ (Gamma0 N).map (mapGL ℚ)) :
     (D.out : GL (Fin 2) ℚ) * h⁻¹ ∈ Delta0 N :=
   mul_mem D.out.property (Gamma0Image_le_Delta0 N (by
     rw [Subgroup.mem_toSubmonoid, Gamma0Image_def]
     exact inv_mem hh))
 
-/-- The chosen representative `τᵥ` with any `g` attached on the right is `δ (g⁻¹ τᵥ)⁻¹`. Pure
-group algebra: no hypothesis on `g` is used, and at `g ∈ Γ₀(N)` the right-hand side is the
-unnormalised representative of the class `g⁻¹ • v`. -/
+/-- The chosen representative $`\tau_v` with any {lean}`g` attached on the right is
+$`\delta (g^{-1} \tau_v)^{-1}`. Pure group algebra: no hypothesis on {lean}`g` is used, and at
+$`g \in \Gamma_0(N)` the right-hand side is the unnormalised representative of the class
+$`g^{-1} \cdot v`. -/
 private lemma rightCosetRep_mul_eq_mul_inv (g : GL (Fin 2) ℚ)
     (v : DecompQuotient ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ))
       (D.out : GL (Fin 2) ℚ)⁻¹) :
@@ -146,12 +172,13 @@ private lemma rightCosetRep_mul_eq_mul_inv (g : GL (Fin 2) ℚ)
   rw [rightCosetRep_def]
   group
 
-/-- **A right factor from `Γ₀(N)` scales the weight by `χ (d_γ)⁻¹`.** By
-`rightCosetRep_mul_eq_mul_inv` the unnormalised representative of `γ⁻¹ • v` is `τᵥ γ`, so its
-weight is `Wᵥ` divided by `χ (d_γ)`: `delta0NebentypusChar` is multiplicative, and
-`delta0NebentypusChar_mapGL` inverts the nebentypus on `Γ₀(N)`.
+/-- *A right factor from $`\Gamma_0(N)` scales the weight by $`\chi (d_{\gamma})^{-1}`.* By
+{name}`rightCosetRep_mul_eq_mul_inv` the unnormalised representative of $`\gamma^{-1} \cdot v` is
+$`\tau_v \gamma`, so its weight is $`W_v` divided by $`\chi (d_{\gamma})`:
+{name}`delta0NebentypusChar` is multiplicative, and {name}`delta0NebentypusChar_mapGL` inverts the
+nebentypus on $`\Gamma_0(N)`.
 
-This is `delta0Nebentypus_left_weight` of the source. -/
+This is the weight-transformation lemma of the source. -/
 private lemma nebentypusWeight_eq_char_mul_delta0NebentypusChar (γ : ↥(Gamma0 N))
     (v : DecompQuotient ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ))
       (D.out : GL (Fin 2) ℚ)⁻¹) :
@@ -176,19 +203,20 @@ private lemma nebentypusWeight_eq_char_mul_delta0NebentypusChar (γ : ↥(Gamma0
     nebentypusWeight_def]
   field_simp
 
-/-- **An unnormalised representative carries the same weighted slash as the chosen one.** If `h` in
-`Γ₀(N)` has class `w`, then the weighted slash at `δ h⁻¹` is the `w`-th summand of
-`twistedHeckeSlashSum`.
+/-- *An unnormalised representative carries the same weighted slash as the chosen one.* If {lean}`h`
+in $`\Gamma_0(N)` has class {lean}`w`, then the weighted slash at $`\delta h^{-1}` is the
+{lean}`w`-th summand of {name}`twistedHeckeSlashSum`.
 
-This is the twisted counterpart of `slash_rightCosetRep_of_mem_right` in `HeckeSlash/Reindex.lean`:
-there the *unweighted* slash is unchanged because `f` is `Γ₀(N)`-invariant, here the weight supplies
-exactly the character factor that invariance would otherwise have given. The two representatives
-differ on the left by `δ (h⁻¹ τ_w) δ⁻¹`, which `conj_mem_of_mk_eq` puts in `Γ₀(N)`, so
-`delta0NebentypusChar_smul_slash_mapGL_mul` applies.
+This is the twisted counterpart of {name}`slash_rightCosetRep_of_mem_right` in
+{Lean.Doc.module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Reindex`: there the _unweighted_
+slash is unchanged because {lean}`f` is $`\Gamma_0(N)`-invariant, here the weight supplies exactly
+the character factor that invariance would otherwise have given. The two representatives differ on
+the left by $`\delta (h^{-1} \tau_w) \delta^{-1}`, which {name}`conj_mem_of_mk_eq` puts in
+$`\Gamma_0(N)`, so {name}`delta0NebentypusChar_smul_slash_mapGL_mul` applies.
 
-The class is taken as a variable `w` named by `hcls`, rather than written as `⟦h⟧`, because that is
-how the reindexing consumes it: there `w` arrives as `g⁻¹ • v` and `hcls` is
-`MulAction.Quotient.mk_smul_out`. -/
+The class is taken as a variable {lean}`w` named by {lean}`hcls`, rather than written as
+{lean}`⟦h⟧`, because that is how the reindexing consumes it: there {lean}`w` arrives as
+$`g^{-1} \cdot v` and {lean}`hcls` is {name}`MulAction.Quotient.mk_smul_out`. -/
 lemma delta0NebentypusChar_smul_slash_eq_nebentypusWeight_smul_slash (f : ℍ → ℂ)
     (hf : f ∈ functionCharSpace k χ) {h : GL (Fin 2) ℚ} (hh : h ∈ (Gamma0 N).map (mapGL ℚ))
     {w : DecompQuotient ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ))
@@ -220,9 +248,10 @@ lemma delta0NebentypusChar_smul_slash_eq_nebentypusWeight_smul_slash (f : ℍ �
     show (mapGL ℚ ((⟨σ, hσ⟩ : ↥(Gamma0 N)) : SL(2, ℤ)) : GL (Fin 2) ℚ) = mapGL ℚ σ from rfl, hσX]
   group
 
-/-- **Slashing a weighted summand by `γ` gives `χ (d_γ)` times the summand at `γ⁻¹ • v`.** The
-per-summand step of `twistedHeckeSlashSum_mem_functionCharSpace`, and
-`twisted_weighted_slash_tRep_gen_of_mem` of the source. -/
+/-- *Slashing a weighted summand by {lean}`γ` gives $`\chi (d_{\gamma})` times the summand at
+$`\gamma^{-1} \cdot v`.* The per-summand step of
+{forward}`twistedHeckeSlashSum_mem_functionCharSpace`, and the per-summand lemma
+of the source. -/
 private lemma nebentypusWeight_smul_slash_slash_eq_char_smul (f : ℍ → ℂ)
     (hf : f ∈ functionCharSpace k χ) (γ : ↥(Gamma0 N))
     (v : DecompQuotient ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ))
@@ -252,15 +281,19 @@ variable [NeZero N]
 
 attribute [local instance] fintypeDecompQuotientGamma0
 
-/-- **The twisted slash sum of a `χ`-invariant function is `χ`-invariant.** This is the pay-off of
-the weighting, which `HeckeSlash/Nebentypus/Basic.lean` and `HeckeSlash/Nebentypus/Ring.lean` both
-state and defer: `twistedHeckeSlashSum k χ D` maps `functionCharSpace k χ` into itself, so the
-twisted operators live on the character space where the unweighted `heckeSlashSum` does not.
+/-- *The twisted slash sum of a {lean}`χ`-invariant function is {lean}`χ`-invariant.* This is the
+pay-off of the weighting, which
+{Lean.Doc.module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Basic` and
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Ring` both state
+and defer: {lean}`twistedHeckeSlashSum k χ D` maps {lean}`functionCharSpace k χ` into itself, so the
+twisted operators live on the character space where the unweighted {name}`heckeSlashSum` does not.
 
-This is Shimura's Proposition 3.37 with the character carried through. Right multiplication by `γ`
-permutes the right cosets, exactly as in `HeckeSlash/Invariance.lean`; what the weighting adds is
-that a right factor of `γ` multiplies a summand's weight by `χ (d_γ)⁻¹`. That eigenvalue is common
-to every summand, so it comes back out of the sum, and it is what the conclusion asserts. -/
+This is Shimura's Proposition 3.37 with the character carried through. Right multiplication by
+$`\gamma` permutes the right cosets, exactly as in
+{Lean.Doc.module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Invariance`; what the weighting
+adds is that a right factor of $`\gamma` multiplies a summand's weight by
+$`\chi (d_{\gamma})^{-1}`. That eigenvalue is common to every summand, so it comes back out of the
+sum, and it is what the conclusion asserts. -/
 theorem twistedHeckeSlashSum_mem_functionCharSpace (f : ℍ → ℂ)
     (hf : f ∈ functionCharSpace k χ) :
     twistedHeckeSlashSum k χ D f ∈ functionCharSpace k χ := by
@@ -279,11 +312,12 @@ theorem twistedHeckeSlashSum_mem_functionCharSpace (f : ℍ → ℂ)
       simpa only [MulAction.toPerm_apply] using
         nebentypusWeight_smul_slash_slash_eq_char_smul k χ D f hf γ v
 
-/-- **The twisted slash sum as an endomorphism of the character space.** `twistedHeckeSlashSumEnd`
-is an endomorphism of *all* of `ℍ → ℂ`, and its own docstring records that this is the wrong
-carrier: the point of the weighting is that the twisted sum preserves the `χ`-eigenspace. It does,
-by `twistedHeckeSlashSum_mem_functionCharSpace`, so it restricts — and on this carrier, unlike on
-`ℍ → ℂ`, the operators multiply. -/
+/-- *The twisted slash sum as an endomorphism of the character space.*
+{name}`twistedHeckeSlashSumEnd` is an endomorphism of _all_ of $`\mathbb{H} \to \mathbb{C}`, and its
+own docstring records that this is the wrong carrier: the point of the weighting is that the twisted
+sum preserves the {lean}`χ`-eigenspace. It does, by
+{name}`twistedHeckeSlashSum_mem_functionCharSpace`, so it restricts — and on this carrier, unlike on
+$`\mathbb{H} \to \mathbb{C}`, the operators multiply. -/
 noncomputable def twistedHeckeSlashSumCharEnd
     (D : HeckeCoset (Delta0 N) ((Gamma0 N).map (mapGL ℚ)) ((Gamma0 N).map (mapGL ℚ))) :
     Module.End ℂ (functionCharSpace k χ) :=

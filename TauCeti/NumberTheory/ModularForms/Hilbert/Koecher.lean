@@ -8,57 +8,62 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import TauCeti.NumberTheory.NumberField.TotallyPositive
 public import TauCeti.NumberTheory.NumberField.Units.Dirichlet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Koecher support theorem for coefficient families at a Hilbert cusp
 
-Let `F` be a totally real field of degree greater than `1`, with real embeddings `τ_w` indexed by
-its infinite places, and let `U` be a subgroup of finite index in the units of `𝓞 F`. At a cusp of
-a Hilbert modular variety, the Fourier coefficients `a(ξ)` of a modular form are indexed by `ξ ∈ F`
-and are covariant under squares of units in the cusp stabilizer:
-`a(u² ξ) = c(u, ξ) a(ξ)` with unit multipliers `c(u, ξ)`. Koecher's principle says that such a
-family is supported on `0` and the totally positive elements as soon as its support satisfies a
-lower bound `B ≤ ∑_w τ_w(ξ) y_w` for one vector `y` with positive entries.
+Let $`F` be a totally real field of degree greater than $`1`, with real embeddings $`\tau_w` indexed
+by its infinite places, and let $`U` be a subgroup of finite index in the units of $`\mathcal{O} F`.
+At a cusp of a Hilbert modular variety, the Fourier coefficients $`a(\xi)` of a modular form are
+indexed by $`\xi \in F` and are covariant under squares of units in the cusp stabilizer:
+$`a(u^2 \xi) = c(u, \xi) a(\xi)` with unit multipliers $`c(u, \xi)`. Koecher's principle says that
+such a family is supported on $`0` and the totally positive elements as soon as its support
+satisfies a lower bound $`B \le \sum_w \tau_w(\xi) y_w` for one vector $`y` with positive entries.
 
-The argument is arithmetic. A nonzero `ξ` that is not totally positive is negative at some real
-place `w₀`. A unit `v ∈ U` that is large at `w₀` and small elsewhere exists by Dirichlet's unit
-theorem; along the orbit `v^{2n} ξ` the `w₀`-term of the pairing tends to `-∞` and the other terms
-tend to `0`, so the pairing is unbounded below on the orbit. Unit multipliers never kill a
-nonzero coefficient, so the whole orbit lies in the support, contradicting the lower bound.
+The argument is arithmetic. A nonzero $`\xi` that is not totally positive is negative at some real
+place $`w_0`. A unit $`v \in U` that is large at $`w_0` and small elsewhere exists by Dirichlet's
+unit theorem; along the orbit $`v^{2n} \xi` the $`w_0`-term of the pairing tends to $`-\infty` and
+the other terms tend to $`0`, so the pairing is unbounded below on the orbit. Unit multipliers never
+kill a nonzero coefficient, so the whole orbit lies in the support, contradicting the lower bound.
 
 The statements hold over any coefficient ring, which may have torsion or nilpotents; only the
-unit multipliers are used. Koecher's principle does not give cuspidality: the family that is `1`
-at `0` and `0` elsewhere, with trivial multipliers, satisfies every hypothesis.
+unit multipliers are used. Koecher's principle does not give cuspidality: the family that is $`1`
+at $`0` and $`0` elsewhere, with trivial multipliers, satisfies every hypothesis.
 
-Two further facts describe what remains at the boundary. First, a totally positive `ξ` in the
-character lattice `A ⊆ F` of the cusp pairs to a positive integer with every nonzero element `v`
-of the cocharacter lattice, the trace dual of `A`, that is nonnegative at every real place: the
-pairing `Tr_{F/ℚ}(ξ v) = ∑_w τ_w(ξ) τ_w(v)` is positive and integral, so it is at least `1`
-(`NumberField.IsTotallyPositive.one_le_trace_mul_of_mem_traceDual`).
-Second, the covariance at `ξ = 0` reads `a(0) = c(u, 0) a(0)`, since `u² · 0 = 0`; this gives
-`(c(u, 0) - 1) a(0) = 0`, and `a(0) = 0` once multiplication by some `c(u, 0) - 1` is injective.
-Over a ring with zero divisors a multiplier `c(u, 0) ≠ 1` is not enough.
+Two further facts describe what remains at the boundary. First, a totally positive $`\xi` in the
+character lattice $`A \subseteq F` of the cusp pairs to a positive integer with every nonzero
+element $`v` of the cocharacter lattice, the trace dual of $`A`, that is nonnegative at every real
+place: the pairing $`\operatorname{Tr}_{F/\mathbb{Q}}(\xi v) = \sum_w \tau_w(\xi) \tau_w(v)` is
+positive and integral, so it is at least $`1`
+({name}`NumberField.IsTotallyPositive.one_le_trace_mul_of_mem_traceDual`). Second, the covariance at
+$`\xi = 0` reads $`a(0) = c(u, 0) a(0)`, since $`u^2 \cdot 0 = 0`; this gives
+$`(c(u, 0) - 1) a(0) = 0`, and $`a(0) = 0` once multiplication by some $`c(u, 0) - 1` is injective.
+Over a ring with zero divisors a multiplier $`c(u, 0) \ne 1` is not enough.
 
 ## Main results
 
-* `TauCeti.HilbertCusp.exists_mem_sum_lt_of_not_isTotallyPositive`: for nonzero `ξ` that is not
-  totally positive, the pairing `∑_w τ_w(u² ξ) y_w` is unbounded below for `u ∈ U`.
-* `TauCeti.HilbertCusp.eq_zero_or_isTotallyPositive_of_bddBelow`: a set stable under
-  multiplication by squares of units in `U`, on which the pairing with `y` is bounded below,
-  consists of `0` and totally positive elements.
-* `TauCeti.HilbertCusp.bounded_cusp_support_is_positive`: the Koecher support theorem for
+* {forward}`TauCeti.HilbertCusp.exists_mem_sum_lt_of_not_isTotallyPositive`: for nonzero $`\xi` that
+  is not totally positive, the pairing $`\sum_w \tau_w(u^2 \xi) y_w` is unbounded below for
+  $`u \in U`.
+* {forward}`TauCeti.HilbertCusp.eq_zero_or_isTotallyPositive_of_bddBelow`: a set stable under
+  multiplication by squares of units in $`U`, on which the pairing with $`y` is bounded below,
+  consists of $`0` and totally positive elements.
+* {forward}`TauCeti.HilbertCusp.bounded_cusp_support_is_positive`: the Koecher support theorem for
   unit-covariant coefficient families.
-* `TauCeti.HilbertCusp.sub_one_mul_apply_zero_eq_zero`: the constant coefficient satisfies
-  `(c(u, 0) - 1) a(0) = 0`.
-* `TauCeti.HilbertCusp.apply_zero_eq_zero_of_isLeftRegular` and
-  `TauCeti.HilbertCusp.apply_zero_eq_zero_of_ne_one`: the constant coefficient vanishes when some
-  `c(u, 0) - 1` is a left regular element, for instance when `c(u, 0) ≠ 1` and the coefficient ring
-  has no zero divisors.
+* {forward}`TauCeti.HilbertCusp.sub_one_mul_apply_zero_eq_zero`: the constant coefficient satisfies
+  $`(c(u, 0) - 1) a(0) = 0`.
+* {forward}`TauCeti.HilbertCusp.apply_zero_eq_zero_of_isLeftRegular` and
+  {forward}`TauCeti.HilbertCusp.apply_zero_eq_zero_of_ne_one`: the constant coefficient vanishes
+  when some $`c(u, 0) - 1` is a left regular element, for instance when $`c(u, 0) \ne 1` and the
+  coefficient ring has no zero divisors.
 
 ## References
 
 * M. Dimitrov, *Compactifications arithmétiques des variétés de Hilbert et formes modulaires de
-  Hilbert pour Γ₁(c, n)*, in *Geometric Aspects of Dwork Theory*, de Gruyter, 2004, §2 on
+  Hilbert pour Γ₁(c, n)*, in _Geometric Aspects of Dwork Theory_, de Gruyter, 2004, §2 on
   pp. 529–530, equation (5) on p. 546, the proof of Théorème 8.3 on p. 547 and
   Proposition 8.5(iii) on p. 548.
 -/
@@ -76,9 +81,9 @@ section Support
 
 variable [NumberField F] [IsTotallyReal F]
 
-/-- When `F` has degree greater than `1`, along the orbit of squares of a finite-index group of
-units, the pairing of a nonzero, not totally positive element with a vector of positive weights is
-unbounded below. -/
+/-- When {lean}`F` has degree greater than $`1`, along the orbit of squares of a finite-index group
+of units, the pairing of a nonzero, not totally positive element with a vector of positive weights
+is unbounded below. -/
 theorem exists_mem_sum_lt_of_not_isTotallyPositive (hU : U.index ≠ 0)
     (hF : 1 < Fintype.card (InfinitePlace F)) {ξ : F} (hξ : ξ ≠ 0)
     (hξ' : ¬IsTotallyPositive ξ) {y : InfinitePlace F → ℝ} (hy : ∀ w, 0 < y w) (B : ℝ) :
@@ -109,10 +114,11 @@ theorem exists_mem_sum_lt_of_not_isTotallyPositive (hU : U.index ≠ 0)
   obtain ⟨n, hn⟩ := (htend.eventually_lt_atBot B).exists
   exact ⟨v ^ n, U.pow_mem hvU n, hn⟩
 
-/-- **Koecher support, for sets.** Let `S ⊆ F` be stable under multiplication by squares of units
-in a finite-index subgroup `U`, and let the pairing `ξ ↦ ∑_w τ_w(ξ) y_w` with a vector `y` of
-positive weights be bounded below on `S`. If `F` has degree greater than `1`, every element of `S`
-is `0` or totally positive. -/
+/-- *Koecher support, for sets.* Let $`S \subseteq F` be stable under multiplication by squares of
+units in a finite-index subgroup {lean}`U`, and let the pairing
+$`\xi \mapsto \sum_w \tau_w(\xi) y_w` with a vector {lean}`y` of positive weights be bounded below
+on {lean}`S`. If {lean}`F` has degree greater than $`1`, every element of {lean}`S` is $`0` or
+totally positive. -/
 theorem eq_zero_or_isTotallyPositive_of_bddBelow (hU : U.index ≠ 0)
     (hF : 1 < Fintype.card (InfinitePlace F)) {S : Set F}
     (hS : ∀ u ∈ U, ∀ ξ ∈ S, ((u : 𝓞 F) : F) ^ 2 * ξ ∈ S) {y : InfinitePlace F → ℝ}
@@ -124,11 +130,12 @@ theorem eq_zero_or_isTotallyPositive_of_bddBelow (hU : U.index ≠ 0)
   obtain ⟨u, hu, hlt⟩ := exists_mem_sum_lt_of_not_isTotallyPositive hU hF h.1 h.2 hy B
   exact (hB ⟨_, hS u hu ξ hξ, rfl⟩).not_gt hlt
 
-/-- **Koecher support for unit-covariant coefficient families.** Let `a : F → R` satisfy
-`a(u² ξ) = c(u, ξ) a(ξ)` for `u` in a finite-index subgroup `U` of units and unit multipliers
-`c(u, ξ)`, and suppose that `B ≤ ∑_w τ_w(ξ) y_w` whenever `a(ξ) ≠ 0`, for a vector `y` of positive
-weights. If `F` has degree greater than `1`, every `ξ` with `a(ξ) ≠ 0` is `0` or totally
-positive. No hypothesis is placed on the coefficients beyond the multipliers being units. -/
+/-- *Koecher support for unit-covariant coefficient families.* Let $`a : F \to R` satisfy
+$`a(u^2 \xi) = c(u, \xi) a(\xi)` for $`u` in a finite-index subgroup {lean}`U` of units and unit
+multipliers $`c(u, \xi)`, and suppose that $`B \le \sum_w \tau_w(\xi) y_w` whenever $`a(\xi) \ne 0`,
+for a vector {lean}`y` of positive weights. If {lean}`F` has degree greater than $`1`, every
+{lean}`ξ` with $`a(\xi) \ne 0` is $`0` or totally positive. No hypothesis is placed on the
+coefficients beyond the multipliers being units. -/
 theorem bounded_cusp_support_is_positive {R : Type*} [MonoidWithZero R] (hU : U.index ≠ 0)
     (hF : 1 < Fintype.card (InfinitePlace F)) (a : F → R) (c : U → F → Rˣ)
     (ha : ∀ (u : U) (ξ : F), a ((((u : (𝓞 F)ˣ) : 𝓞 F) : F) ^ 2 * ξ) = (c u ξ : R) * a ξ)
@@ -148,10 +155,10 @@ end Support
 
 /-! ### The constant coefficient -/
 
-/-- **The constant coefficient of a unit-covariant family.** If `a(u² ξ) = c(u, ξ) a(ξ)` for all
-`u ∈ U` and all `ξ`, then `(c(u, 0) - 1) a(0) = 0` for every `u ∈ U`, since `u² · 0 = 0`. Over a
-ring with zero divisors this does not force `a(0) = 0`; see
-`TauCeti.HilbertCusp.apply_zero_eq_zero_of_isLeftRegular`. -/
+/-- *The constant coefficient of a unit-covariant family.* If $`a(u^2 \xi) = c(u, \xi) a(\xi)` for
+all $`u \in U` and all $`\xi`, then $`(c(u, 0) - 1) a(0) = 0` for every $`u \in U`, since
+$`u^2 \cdot 0 = 0`. Over a ring with zero divisors this does not force $`a(0) = 0`; see
+{forward}`TauCeti.HilbertCusp.apply_zero_eq_zero_of_isLeftRegular`. -/
 theorem sub_one_mul_apply_zero_eq_zero {R : Type*} [Ring R] (a : F → R) (c : U → F → R)
     (ha : ∀ (u : U) (ξ : F), a ((((u : (𝓞 F)ˣ) : 𝓞 F) : F) ^ 2 * ξ) = c u ξ * a ξ) (u : U) :
     (c u 0 - 1) * a 0 = 0 := by
@@ -159,18 +166,19 @@ theorem sub_one_mul_apply_zero_eq_zero {R : Type*} [Ring R] (a : F → R) (c : U
   rw [mul_zero] at h
   rw [sub_one_mul, ← h, sub_self]
 
-/-- **Vanishing of the constant term.** If `a(u² ξ) = c(u, ξ) a(ξ)` for all `u ∈ U` and all `ξ`,
-and multiplication by `c(u, 0) - 1` is injective on `R` for some `u ∈ U`, then `a(0) = 0`.
-Injectivity cannot be replaced by `c(u, 0) ≠ 1` over a general ring: in `ℤ/4` the unit `3 ≠ 1`
-fixes `2`. Over a ring without zero divisors it can (`apply_zero_eq_zero_of_ne_one`). -/
+/-- *Vanishing of the constant term.* If $`a(u^2 \xi) = c(u, \xi) a(\xi)` for all $`u \in U` and all
+$`\xi`, and multiplication by $`c(u, 0) - 1` is injective on {lean}`R` for some $`u \in U`, then
+$`a(0) = 0`. Injectivity cannot be replaced by $`c(u, 0) \ne 1` over a general ring: in
+$`\mathbb{Z}/4` the unit $`3 \ne 1` fixes $`2`. Over a ring without zero divisors it can
+({forward}`apply_zero_eq_zero_of_ne_one`). -/
 theorem apply_zero_eq_zero_of_isLeftRegular {R : Type*} [Ring R] (a : F → R) (c : U → F → R)
     (ha : ∀ (u : U) (ξ : F), a ((((u : (𝓞 F)ˣ) : 𝓞 F) : F) ^ 2 * ξ) = c u ξ * a ξ) {u : U}
     (hu : IsLeftRegular (c u 0 - 1)) : a 0 = 0 :=
   hu.mul_left_eq_zero_iff.mp (sub_one_mul_apply_zero_eq_zero a c ha u)
 
-/-- **Vanishing of the constant term without zero divisors.** If `a(u² ξ) = c(u, ξ) a(ξ)` for all
-`u ∈ U` and all `ξ`, with coefficients in a ring without zero divisors, and `c(u, 0) ≠ 1` for some
-`u ∈ U`, then `a(0) = 0`. -/
+/-- *Vanishing of the constant term without zero divisors.* If $`a(u^2 \xi) = c(u, \xi) a(\xi)` for
+all $`u \in U` and all $`\xi`, with coefficients in a ring without zero divisors, and
+$`c(u, 0) \ne 1` for some $`u \in U`, then $`a(0) = 0`. -/
 theorem apply_zero_eq_zero_of_ne_one {R : Type*} [Ring R] [NoZeroDivisors R] (a : F → R)
     (c : U → F → R)
     (ha : ∀ (u : U) (ξ : F), a ((((u : (𝓞 F)ˣ) : 𝓞 F) : F) ^ 2 * ξ) = c u ξ * a ξ) {u : U}

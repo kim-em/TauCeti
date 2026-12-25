@@ -8,29 +8,35 @@ module
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Defs
 public import TauCeti.Data.ZMod.Units
 import TauCeti.Data.ZMod.MulCastHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residues of coprime integer pairs
 
-Mathlib's `EisensteinSeries.gammaSet N 1 a` is the set of coprime integer pairs reducing to
-`a : Fin 2 → ZMod N`. This file characterizes the residues `a` for which it is nonempty: they are
-exactly the bottom rows modulo `N` of the inverses of matrices in `SL(2, ℤ)`, the form in which
-residues index the cusps of `Γ(N)`, and exactly the residues of the integer pairs whose gcd is
-prime to `N`. The set of such residues is closed under negation.
+Mathlib's {forward_lean}`EisensteinSeries.gammaSet N 1 a` is the set of coprime integer pairs
+reducing to {forward_lean}`(a : Fin 2 → ZMod N)`. This file characterizes the residues $`a` for
+which it is nonempty: they are exactly the bottom rows modulo $`N` of the inverses of matrices in
+$`\operatorname{SL}(2, \mathbb{Z})`, the form in which residues index the cusps of $`\Gamma(N)`, and
+exactly the residues of the integer pairs whose gcd is prime to $`N`. The set of such residues is
+closed under negation.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.nonempty_gammaSet_iff`: `gammaSet N 1 a` is nonempty exactly when `a`
-  is the bottom row modulo `N` of `γ⁻¹` for some `γ ∈ SL(2, ℤ)`.
-* `TauCeti.EisensteinSeries.nonempty_gammaSet_intCast_iff`: the residue of an integer pair `x`
-  lifts to a coprime pair exactly when `gcd(x₀, x₁)` is prime to `N`.
-* `TauCeti.EisensteinSeries.nonempty_gammaSet_iff_coprime_val`: the same, read on the least
+* {forward}`TauCeti.EisensteinSeries.nonempty_gammaSet_iff`: $`\operatorname{gammaSet}(N, 1, a)` is
+  nonempty exactly when $`a` is the bottom row modulo $`N` of $`\gamma^{-1}` for some
+  $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.EisensteinSeries.nonempty_gammaSet_intCast_iff`: the residue of an integer pair
+  $`x` lifts to a coprime pair exactly when $`\gcd(x_0, x_1)` is prime to $`N`.
+* {forward}`TauCeti.EisensteinSeries.nonempty_gammaSet_iff_coprime_val`: the same, read on the least
   nonnegative representatives of a residue pair.
-* `TauCeti.EisensteinSeries.nonempty_gammaSet_neg_iff`: `gammaSet N 1 (-a)` is nonempty exactly
-  when `gammaSet N 1 a` is.
-* `TauCeti.EisensteinSeries.nonempty_gammaSet_of_forall_ne_mul_prime`: a residue pair modulo
-  `M p` that is not of the form `p e` and reduces to a coprime pair modulo `M` lifts to a coprime
-  pair.
+* {forward}`TauCeti.EisensteinSeries.nonempty_gammaSet_neg_iff`:
+  $`\operatorname{gammaSet}(N, 1, -a)` is nonempty exactly when $`\operatorname{gammaSet}(N, 1, a)`
+  is.
+* {forward}`TauCeti.EisensteinSeries.nonempty_gammaSet_of_forall_ne_mul_prime`: a residue pair
+  modulo $`M p` that is not of the form $`p e` and reduces to a coprime pair modulo $`M` lifts to a
+  coprime pair.
 -/
 
 public section
@@ -43,8 +49,8 @@ namespace TauCeti.EisensteinSeries
 
 variable {N : ℕ}
 
-/-- A residue pair lifts to a coprime integer pair exactly when it is the bottom row modulo `N`
-of the inverse of a matrix in `SL(2, ℤ)`. -/
+/-- A residue pair lifts to a coprime integer pair exactly when it is the bottom row modulo
+{lean}`N` of the inverse of a matrix in $`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem nonempty_gammaSet_iff (a : Fin 2 → ZMod N) :
     Nonempty (gammaSet N 1 a) ↔
       ∃ γ : SL(2, ℤ), ((![0, 1] : Fin 2 → ZMod N) ᵥ* (γ⁻¹ : SL(2, ℤ)) : Fin 2 → ZMod N) = a := by
@@ -64,8 +70,8 @@ theorem nonempty_gammaSet_iff (a : Fin 2 → ZMod N) :
       rw [det_fin_two] at this
       linear_combination this
 
-/-- An integer pair is congruent modulo `N` to a coprime pair exactly when the gcd of its entries
-is prime to `N`. -/
+/-- An integer pair is congruent modulo {lean}`N` to a coprime pair exactly when the gcd of its
+entries is prime to {lean}`N`. -/
 theorem nonempty_gammaSet_intCast_iff (x : Fin 2 → ℤ) :
     Nonempty (gammaSet N 1 ((↑) ∘ x)) ↔ Nat.Coprime ((x 0).gcd (x 1)) N := by
   constructor
@@ -94,8 +100,9 @@ theorem nonempty_gammaSet_intCast_iff (x : Fin 2 → ℤ) :
     ext i
     fin_cases i <;> simp [ha₀, hc₀]
 
-/-- A residue pair lifts to a coprime integer pair exactly when the gcd of its `ZMod.val`s (the
-least nonnegative representatives for `N ≠ 0`, the absolute values at level `0`) is prime to `N`. -/
+/-- A residue pair lifts to a coprime integer pair exactly when the gcd of its {name}`ZMod.val`s
+(the least nonnegative representatives for $`N \ne 0`, the absolute values at level $`0`) is prime
+to {lean}`N`. -/
 theorem nonempty_gammaSet_iff_coprime_val (a : Fin 2 → ZMod N) :
     Nonempty (gammaSet N 1 a) ↔ Nat.Coprime ((a 0).val.gcd (a 1).val) N := by
   have h := nonempty_gammaSet_intCast_iff (N := N) fun i ↦ ZMod.cast (a i)
@@ -105,9 +112,9 @@ theorem nonempty_gammaSet_iff_coprime_val (a : Fin 2 → ZMod N) :
   rw [ha] at h
   rw [h, Int.gcd_eq_natAbs, ZMod.natAbs_cast, ZMod.natAbs_cast]
 
-/-- The multiple `k a` of a residue pair lifts to a coprime integer pair exactly when `k` times
-the gcd of the `ZMod.val`s of `a` (the least nonnegative representatives for `N ≠ 0`, the absolute
-values at level `0`) is prime to `N`. -/
+/-- The multiple {lean}`(k : ZMod N) • a` of a residue pair lifts to a coprime integer pair exactly
+when {lean}`k` times the gcd of the {name}`ZMod.val`s of {lean}`a` (the least nonnegative
+representatives for $`N \ne 0`, the absolute values at level $`0`) is prime to {lean}`N`. -/
 theorem nonempty_gammaSet_natCast_smul_iff (k : ℕ) (a : Fin 2 → ZMod N) :
     Nonempty (gammaSet N 1 ((k : ZMod N) • a)) ↔ Nat.Coprime (k * (a 0).val.gcd (a 1).val) N := by
   have h : ((↑) : ℤ → ZMod N) ∘ (fun i ↦ (k : ℤ) * ZMod.cast (a i)) = (k : ZMod N) • a := by
@@ -127,8 +134,8 @@ theorem nonempty_gammaSet_neg_iff (a : Fin 2 → ZMod N) :
     simpa using congrArg Neg.neg (congrFun hx.1 i)
   · simpa using hx.2
 
-/-- A residue pair modulo `N = M p` that is not of the form `p e`, and whose reduction modulo `M`
-is that of a coprime pair, is the residue of a coprime pair. -/
+/-- A residue pair modulo {lean}`N = M * p` that is not of the form $`p e`, and whose reduction
+modulo {lean}`M` is that of a coprime pair, is the residue of a coprime pair. -/
 lemma nonempty_gammaSet_of_forall_ne_mul_prime {M p : ℕ} [NeZero N]
     (hp : p.Prime) (hNM : N = M * p) {c : Fin 2 → ZMod N}
     (hc : Nonempty (gammaSet M 1 (ZMod.castHom (⟨p, hNM⟩ : M ∣ N) (ZMod M) ∘ c)))

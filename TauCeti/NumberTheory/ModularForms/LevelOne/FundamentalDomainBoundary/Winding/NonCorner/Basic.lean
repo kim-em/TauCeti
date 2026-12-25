@@ -9,23 +9,29 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBounda
 
 import TauCeti.Analysis.Contour.LogDerivFTC
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The excised logarithmic telescope for a branch adapted to a crossing point
 
-The engine shared by the non-corner winding computations (`Winding/NonCorner/Vertical.lean`
-and `Winding/NonCorner/Arc.lean`): running the excised logarithmic telescope on the branch
-`log ((γ t - w) · c)` for a unit `c` that rotates the branch cut into a ray from `w` missing
-the rest of the contour. With the cut so aimed, the whole excised contour is slit-plane-valued
-for the one branch, the telescope needs no interior crossing corrections, and both pieces
-evaluate by the comparison-free logarithmic FTC; closedness of the contour cancels the shared
-basepoint, leaving the endpoint-log difference across the excision window.
+The engine shared by the non-corner winding computations
+({module -checked}`TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.NonCorner.Vertical`
+and
+{module -checked}`TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.NonCorner.Arc`):
+running the excised logarithmic telescope on the branch $`\log ((\gamma t - w) \cdot c)` for a unit
+$`c` that rotates the branch cut into a ray from $`w` missing the rest of the contour. With the cut
+so aimed, the whole excised contour is slit-plane-valued for the one branch, the telescope needs no
+interior crossing corrections, and both pieces evaluate by the comparison-free logarithmic FTC;
+closedness of the contour cancels the shared basepoint, leaving the endpoint-log difference across
+the excision window.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.truncated_integral_spec_of_slit_branch`: over a two-piece excision of
-  the parameter range, the truncated winding integrand is interval integrable and its
-  integral is the branch-log difference at the excision endpoints.
+* {forward}`TauCeti.ModularForm.truncated_integral_spec_of_slit_branch`: over a two-piece excision
+  of the parameter range, the truncated winding integrand is interval integrable and its integral is
+  the branch-log difference at the excision endpoints.
 -/
 
 public section
@@ -55,10 +61,10 @@ private lemma hasDerivAt_fdBoundary_of_ne (h1 : t ≠ 1) (h3 : t ≠ 3) (h4 : t 
   · exact absurd h'' h4
   · exact (hasDerivAt_fdBoundary_of_gt_four h'').differentiableAt.hasDerivAt
 
-/-- **The telescope piece for an adapted branch.** On a corner-tolerant parameter range
-along which the shifted-and-rotated contour `(γ t - w) · c` stays in the slit plane, the
+/-- *The telescope piece for an adapted branch.* On a corner-tolerant parameter range
+along which the shifted-and-rotated contour $`(\gamma t - w) \cdot c` stays in the slit plane, the
 logarithmic integrand of the shifted contour is interval integrable, and its integral is the
-endpoint difference of the rotated branch `log ((γ t - w) · c)`. -/
+endpoint difference of the rotated branch $`\log ((\gamma t - w) \cdot c)`. -/
 private lemma telescope_piece_of_slit_branch {a b : ℝ} (hc : c ≠ 0) (hab : a ≤ b)
     (hsub : Icc a b ⊆ Icc (0 : ℝ) 5)
     (hslit : ∀ t ∈ Icc a b, (fdBoundary H t - w) * c ∈ Complex.slitPlane) :
@@ -99,11 +105,11 @@ private lemma telescope_piece_of_slit_branch {a b : ℝ} (hc : c ≠ 0) (hab : a
   rw [hfun] at hmain
   exact ⟨by rw [hfun2]; exact hint, hmain⟩
 
-/-- **The excision collapse for an adapted branch.** If beyond the excised parameter window
-the contour keeps distance more than `ε` from `w` while the rotated branch stays in the slit
-plane, and within the window it stays within `ε`, then the `ε`-truncated index integrand is
-interval integrable over the whole contour and its integral is the window-endpoint log
-difference of the rotated branch. -/
+/-- *The excision collapse for an adapted branch.* If beyond the excised parameter window the
+contour keeps distance more than {lean}`ε` from {lean}`w` while the rotated branch stays in the slit
+plane, and within the window it stays within {lean}`ε`, then the {lean}`ε`-truncated index integrand
+is interval integrable over the whole contour and its integral is the window-endpoint log difference
+of the rotated branch. -/
 lemma truncated_integral_spec_of_slit_branch
     (h0 : 0 ≤ t₀ - δ) (hδ : 0 < δ) (h5 : t₀ + δ ≤ 5)
     (hslit : ∀ t ∈ Icc (0 : ℝ) 5, t ∉ Ioo (t₀ - δ) (t₀ + δ) →

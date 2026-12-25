@@ -12,49 +12,57 @@ import TauCeti.LinearAlgebra.Trace.Basic
 import TauCeti.LinearAlgebra.Trace.Idempotent
 import TauCeti.RingTheory.MvPolynomial.Finrank
 import TauCeti.RingTheory.Polynomial.Dickson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension of the space of period polynomials
 
-Let `K` be a field of characteristic zero and `w` a positive even integer. The period-polynomial
-space `W_w = A ∩ B` is cut out of the `(w + 1)`-dimensional space `V_w` of binary forms of
-degree `w` by `A = ker (1 + S)` and `B = ker (1 + U + U²)`, where `S` and `U = T S` act with
-`S² = 1` and `U³ = 1`. Its dimension is computed here by finite linear algebra, with no modular
+Let $`K` be a field of characteristic zero and $`w` a positive even integer. The period-polynomial
+space $`W_w = A \cap B` is cut out of the $`(w + 1)`-dimensional space $`V_w` of binary forms of
+degree $`w` by $`A = \ker (1 + S)` and $`B = \ker (1 + U + U^2)`, where $`S` and $`U = T S` act with
+$`S^2 = 1` and $`U^3 = 1`. Its dimension is computed here by finite linear algebra, with no modular
 forms involved:
 
-* the dimension of the kernel of `1 + S`, respectively `1 + U + U²`, is read off the traces of `S`,
-  respectively of `U` and `U²`, on `V_w`
-  (`TauCeti.LinearMap.two_mul_finrank_ker_one_add_of_sq_eq_one` and
-  `TauCeti.LinearMap.three_mul_finrank_ker_one_add_add_sq_of_pow_three_eq_one`);
-* these traces are the Eichler–Selberg weights `P_{w+2}(t, 1)` at the traces `t = 0, 1, -1` of
-  `S`, `U` and `U²`, periodic in `w` (`TauCeti.trace_binaryFormRep_eq_dickson_eval`), which gives
-  `dim A = 2 ⌈w / 4⌉` and `dim B = 2 ⌈w / 3⌉`;
-* `A + B = V_w` (`TauCeti.codisjoint_ker_one_add_S_ker_one_add_U_add_U_sq`), so
-  `dim W_w = dim A + dim B - (w + 1)`.
+* the dimension of the kernel of $`1 + S`, respectively $`1 + U + U^2`, is read off the traces of
+  $`S`, respectively of $`U` and $`U^2`, on $`V_w`
+  ({name}`TauCeti.LinearMap.two_mul_finrank_ker_one_add_of_sq_eq_one` and
+  {name}`TauCeti.LinearMap.three_mul_finrank_ker_one_add_add_sq_of_pow_three_eq_one`);
+* these traces are the Eichler–Selberg weights $`P_{w+2}(t, 1)` at the traces $`t = 0, 1, -1` of
+  $`S`, $`U` and $`U^2`, periodic in $`w` ({name}`TauCeti.trace_binaryFormRep_eq_dickson_eval`),
+  which gives $`\dim A = 2 \lceil w / 4\rceil` and $`\dim B = 2 \lceil w / 3\rceil`;
+* $`A + B = V_w` ({name}`TauCeti.codisjoint_ker_one_add_S_ker_one_add_U_add_U_sq`), so
+  $`\dim W_w = \dim A + \dim B - (w + 1)`.
 
-Comparing with Mathlib's level-one dimension formula `ModularForm.dimension_level_one` shows that
-`dim W_w = dim M_{w+2}(SL(2, ℤ)) + dim S_{w+2}(SL(2, ℤ))` for every `w`. This is the dimension
-count by which the Eichler–Shimura period maps `S_k → W_w⁻` and `M_k → W_w⁺`, once known to be
-injective, are isomorphisms: the even and odd parts `W_w^±` together span `W_w`
-(`TauCeti.evenPeriodPolynomials_sup_oddPeriodPolynomials`).
+Comparing with Mathlib's level-one dimension formula {name}`ModularForm.dimension_level_one` shows
+that
+$`\dim W_w = \dim M_{w+2}(\operatorname{SL}(2, \mathbb{Z})) + \dim S_{w+2}(\operatorname{SL}(2, \mathbb{Z}))`
+for every $`w`. This is the dimension count by which the Eichler–Shimura period maps
+$`S_k \to W_w^-` and $`M_k \to W_w^+`, once known to be injective, are isomorphisms: the even and
+odd parts $`W_w^\pm` together span $`W_w`
+({name}`TauCeti.evenPeriodPolynomials_sup_oddPeriodPolynomials`).
 
 ## Main results
 
-* `TauCeti.finrank_ker_one_add_S`: for even `w`, `dim ker (1 + S) = 2 ⌈w / 4⌉` on `V_w`.
-* `TauCeti.finrank_ker_one_add_U_add_U_sq`: for even `w`, `dim ker (1 + U + U²) = 2 ⌈w / 3⌉` on
-  `V_w`.
-* `TauCeti.finrank_periodPolynomials_add_eq`: for positive even `w`,
-  `dim W_w + (w + 1) = 2 ⌈w / 4⌉ + 2 ⌈w / 3⌉`.
-* `TauCeti.periodPolynomials_zero`: `W_0 = 0`.
-* `TauCeti.finrank_periodPolynomials_eq_finrank_modularForm_add_finrank_cuspForm`: for every `w`,
-  `dim W_w = dim M_{w+2}(SL(2, ℤ)) + dim S_{w+2}(SL(2, ℤ))` over `ℂ`.
+* {forward}`TauCeti.finrank_ker_one_add_S`: for even $`w`,
+  $`\dim \ker (1 + S) = 2 \lceil w / 4\rceil` on $`V_w`.
+* {forward}`TauCeti.finrank_ker_one_add_U_add_U_sq`: for even $`w`,
+  $`\dim \ker (1 + U + U^2) = 2 \lceil w / 3\rceil` on $`V_w`.
+* {forward}`TauCeti.finrank_periodPolynomials_add_eq`: for positive even $`w`,
+  $`\dim W_w + (w + 1) = 2 \lceil w / 4\rceil + 2 \lceil w / 3\rceil`.
+* {forward}`TauCeti.periodPolynomials_zero`: $`W_0 = 0`.
+* {forward}`TauCeti.finrank_periodPolynomials_eq_finrank_modularForm_add_finrank_cuspForm`: for
+  every $`w`,
+  $`\dim W_w = \dim M_{w+2}(\operatorname{SL}(2, \mathbb{Z})) + \dim S_{w+2}(\operatorname{SL}(2, \mathbb{Z}))`
+  over $`\mathbb{C}`.
 
 ## References
 
-* W. Kohnen and D. Zagier, *Modular forms with rational periods*, in *Modular Forms*
+* W. Kohnen and D. Zagier, _Modular forms with rational periods_, in _Modular Forms_
   (R. A. Rankin, ed.), Ellis Horwood, 1984, 197–249, §1.
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §2.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §2.
 -/
 
 public section
@@ -66,29 +74,29 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] {w : ℕ}
 
-/-! ### The traces of `S`, `U` and `U²` on binary forms -/
+/-! ### The traces of {name}`S`, $`U` and $`U^2` on binary forms -/
 
-/-- `S` acts on `V_w` with trace `P_{w+2}(0, 1)`. -/
+/-- {name}`S` acts on $`V_w` with trace $`P_{w+2}(0, 1)`. -/
 private lemma trace_binaryFormRep_S :
     LinearMap.trace K _ (binaryFormRep K w (op (S : Matrix (Fin 2) (Fin 2) ℤ))) =
       (dickson 2 (1 : K) w).eval 0 := by
   rw [trace_binaryFormRep_eq_dickson_eval, Matrix.SpecialLinearGroup.det_coe, coe_S]
   simp [Matrix.trace_fin_two]
 
-/-- `U = T S = !![1, -1; 1, 0]`. -/
+/-- $`U = T S`, i.e. {lean}`((T * S : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = !![1, -1; 1, 0]`. -/
 private lemma coe_T_mul_S :
     ((T * S : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = !![1, -1; 1, 0] := by
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
-/-- `U` acts on `V_w` with trace `P_{w+2}(1, 1)`. -/
+/-- $`U` acts on $`V_w` with trace $`P_{w+2}(1, 1)`. -/
 private lemma trace_binaryFormRep_U :
     LinearMap.trace K _ (binaryFormRep K w (op ((T * S : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ))) =
       (dickson 2 (1 : K) w).eval 1 := by
   rw [trace_binaryFormRep_eq_dickson_eval, Matrix.SpecialLinearGroup.det_coe, coe_T_mul_S]
   simp [Matrix.trace_fin_two]
 
-/-- `U²` acts on `V_w` with trace `P_{w+2}(-1, 1)`. -/
+/-- $`U^2` acts on $`V_w` with trace $`P_{w+2}(-1, 1)`. -/
 private lemma trace_binaryFormRep_U_sq :
     LinearMap.trace K _
         (binaryFormRep K w (op ((T * S : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)) ^ 2) =
@@ -98,10 +106,10 @@ private lemma trace_binaryFormRep_U_sq :
     Matrix.SpecialLinearGroup.coe_pow, coe_T_mul_S]
   simp [sq, Matrix.trace_fin_two]
 
-/-! ### The dimensions of `ker (1 + S)` and `ker (1 + U + U²)` -/
+/-! ### The dimensions of $`\ker (1 + S)` and $`\ker (1 + U + U^2)` -/
 
-/-- **The binary forms of even degree `w` negated by `S` form a space of dimension
-`2 ⌈w / 4⌉`.** -/
+/-- *The binary forms of even degree {lean}`w` negated by {name}`S` form a space of dimension
+$`2 \lceil w / 4\rceil`.* -/
 theorem finrank_ker_one_add_S [CharZero K] (hw : Even w) :
     finrank K (LinearMap.ker (1 + binaryFormRep K w (op (S : Matrix (Fin 2) (Fin 2) ℤ)))) =
       2 * ((w + 3) / 4) := by
@@ -129,8 +137,8 @@ theorem finrank_ker_one_add_S [CharZero K] (hw : Even w) :
     have := Nat.cast_injective hd
     omega
 
-/-- **The binary forms of even degree `w` killed by `1 + U + U²` form a space of dimension
-`2 ⌈w / 3⌉`.** -/
+/-- *The binary forms of even degree {lean}`w` killed by $`1 + U + U^2` form a space of dimension
+$`2 \lceil w / 3\rceil`.* -/
 theorem finrank_ker_one_add_U_add_U_sq [CharZero K] (hw : Even w) :
     finrank K (LinearMap.ker
       (1 + binaryFormRep K w (op ((T * S : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)) +
@@ -168,10 +176,11 @@ theorem finrank_ker_one_add_U_add_U_sq [CharZero K] (hw : Even w) :
     have := Nat.cast_injective hd
     omega
 
-/-! ### The dimension of `W_w` -/
+/-! ### The dimension of $`W_w` -/
 
-/-- **The dimension of the period-polynomial space**, computed by linear algebra: for positive even
-`w`, `dim W_w = 2 ⌈w / 4⌉ + 2 ⌈w / 3⌉ - (w + 1)`, stated without truncated subtraction. -/
+/-- *The dimension of the period-polynomial space*, computed by linear algebra: for positive even
+{lean}`w`, $`\dim W_w = 2 \lceil w / 4\rceil + 2 \lceil w / 3\rceil - (w + 1)`, stated without
+truncated subtraction. -/
 theorem finrank_periodPolynomials_add_eq [CharZero K] (hw : Even w) (hw₀ : w ≠ 0) :
     finrank K (periodPolynomials K w) + (w + 1) = 2 * ((w + 3) / 4) + 2 * ((w + 2) / 3) := by
   have h := Submodule.finrank_sup_add_finrank_inf_eq
@@ -183,8 +192,9 @@ theorem finrank_periodPolynomials_add_eq [CharZero K] (hw : Even w) (hw₀ : w �
     finrank_ker_one_add_U_add_U_sq hw] at h
   omega
 
-/-- **In degree `0` there are no nonzero period polynomials**, over every field: `S` and `U` fix the
-constants, so `1 + S = 2` and `1 + U + U² = 3` on `V_0`, and a vector killed by both is `0`. -/
+/-- *In degree $`0` there are no nonzero period polynomials*, over every field: {name}`S` and $`U`
+fix the constants, so $`1 + S = 2` and $`1 + U + U^2 = 3` on $`V_0`, and a vector killed by both is
+$`0`. -/
 @[simp]
 theorem periodPolynomials_zero : periodPolynomials K 0 = ⊥ := by
   -- `S` and `U` have trace `1` on the line `V_0`, so they act as the identity
@@ -201,13 +211,16 @@ theorem periodPolynomials_zero : periodPolynomials K 0 = ⊥ := by
   norm_num at h₁ h₂ ⊢
   linear_combination h₂ - h₁
 
-/-- **The period-polynomial space has the dimension of `M_{w+2} ⊕ S_{w+2}`**: over `ℂ`,
-`dim W_w = dim M_{w+2}(SL(2, ℤ)) + dim S_{w+2}(SL(2, ℤ))` for every `w`.
+/-- *The period-polynomial space has the dimension of $`M_{w+2} \oplus S_{w+2}`*: over
+$`\mathbb{C}`,
+$`\dim W_w = \dim M_{w+2}(\operatorname{SL}(2, \mathbb{Z})) + \dim S_{w+2}(\operatorname{SL}(2, \mathbb{Z}))`
+for every {lean}`w`.
 
-The left side is computed by linear algebra on binary forms (`finrank_periodPolynomials_add_eq`),
-the right side by Mathlib's level-one dimension formula. For `w = 0` and for odd `w` both sides
-vanish. This is the dimension count which, together with the injectivity of the Eichler–Shimura
-period maps `S_{w+2} → W_w⁻` and `M_{w+2} → W_w⁺`, makes them isomorphisms. -/
+The left side is computed by linear algebra on binary forms
+({name}`finrank_periodPolynomials_add_eq`), the right side by Mathlib's level-one dimension formula.
+For $`w = 0` and for odd {lean}`w` both sides vanish. This is the dimension count which, together
+with the injectivity of the Eichler–Shimura period maps $`S_{w+2} \to W_w^-` and
+$`M_{w+2} \to W_w^+`, makes them isomorphisms. -/
 theorem finrank_periodPolynomials_eq_finrank_modularForm_add_finrank_cuspForm (w : ℕ) :
     finrank ℂ (periodPolynomials ℂ w) =
       finrank ℂ (ModularForm 𝒮ℒ (w + 2 : ℕ)) + finrank ℂ (CuspForm 𝒮ℒ (w + 2 : ℕ)) := by

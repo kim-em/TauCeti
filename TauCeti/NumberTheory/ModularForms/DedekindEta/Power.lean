@@ -16,74 +16,94 @@ import TauCeti.NumberTheory.ModularForms.DedekindEta.Basic
 import TauCeti.NumberTheory.ModularForms.DedekindEta.Kronecker
 import TauCeti.NumberTheory.ModularForms.Degeneracy
 import TauCeti.NumberTheory.ModularForms.QExpansion.Growth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Even powers of the eta function on principal congruence subgroups
 
-The eta multiplier `ε(γ) = TauCeti.ModularForm.etaMultiplier γ` is the 24th root of unity with
-`η(γ τ) = ε(γ) √(c τ + d) η(τ)` on the upper half-plane. Squaring removes the square root:
-`η(γ τ) ^ (2 k) = ε(γ) ^ (2 k) (c τ + d) ^ k η(τ) ^ (2 k)` for every integer `k`, so `η ^ (2 k)`
-transforms in weight `k` with the character `ε ^ (2 k)` of `SL(2, ℤ)`.
+The eta multiplier $`\varepsilon(\gamma)`, given by {name}`TauCeti.ModularForm.etaMultiplier`
+applied to $`\gamma`, is the 24th root of unity with
+$`\eta(\gamma \tau) = \varepsilon(\gamma) \sqrt{c \tau + d} \eta(\tau)` on the upper half-plane.
+Squaring removes the square root:
+$`\eta(\gamma \tau)^{2 k} = \varepsilon(\gamma)^{2 k} (c \tau + d)^k \eta(\tau)^{2 k}` for every
+integer $`k`, so $`\eta^{2 k}` transforms in weight $`k` with the character $`\varepsilon^{2 k}` of
+$`\operatorname{SL}(2, \mathbb{Z})`.
 
-That `ε²` is a character, `ε(γ δ)² = ε(γ)² ε(δ)²`, follows from the slash action being an
-action, although `ε` itself is not multiplicative. Its values are explicit: since `c` and `d` are
-coprime, one of them is odd, and squaring the Kronecker-symbol form of `ε` removes the symbol, so
+That $`\varepsilon^2` is a character,
+$`\varepsilon(\gamma \delta)^2 = \varepsilon(\gamma)^2 \varepsilon(\delta)^2`, follows from the
+slash action being an action, although $`\varepsilon` itself is not multiplicative. Its values are
+explicit: since $`c` and $`d` are coprime, one of them is odd, and squaring the Kronecker-symbol
+form of $`\varepsilon` removes the symbol, so
 
-* `ε(γ)² = exp(π i (b d (1 - c²) + c (a + d - 3)) / 6)` if `c` is odd,
-* `ε(γ)² = -i exp(π i (a c (1 - d²) + d (b - c + 3)) / 6)` if `d` is odd,
+* $`\varepsilon(\gamma)^2 = \exp(\pi i (b d (1 - c^2) + c (a + d - 3)) / 6)` if $`c` is odd,
+* $`\varepsilon(\gamma)^2 = -i \exp(\pi i (a c (1 - d^2) + d (b - c + 3)) / 6)` if $`d` is odd,
 
-for `γ = (a b; c d)` with `c` of either sign. These are the multipliers of the Siegel functions.
+for $`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix}` with $`c` of either sign. These are the
+multipliers of the Siegel functions.
 
 The file also determines principal congruence subgroups on which that character is trivial: for an
-even integer `r` and `γ ∈ Γ(N)` with `24 ∣ r N`, `ε(γ) ^ r = 1`. Hence `η ^ (2 k)` is invariant
-under the weight-`k` slash action of `Γ(N)` whenever `12 ∣ k N`, and `τ ↦ η(τ / m) ^ (2 k)` is
-invariant under that of `Γ(m N)`. Two cases occur in the unbounded denominators theorem of
-Calegari, Dimitrov and Tang: `η(τ / 2)²`, of weight `1` on `Γ(24)`, in its reduction to weight
-zero, and `η⁸`, of weight `4` on `Γ(3)`, as the denominator of the cube root `E₄ / η⁸` of `j`.
+even integer $`r` and $`\gamma \in \Gamma(N)` with $`24 \mid r N`, $`\varepsilon(\gamma)^r = 1`.
+Hence $`\eta^{2 k}` is invariant under the weight-$`k` slash action of $`\Gamma(N)` whenever
+$`12 \mid k N`, and $`\tau \mapsto \eta(\tau / m)^{2 k}` is invariant under that of $`\Gamma(m N)`.
+Two cases occur in the unbounded denominators theorem of Calegari, Dimitrov and Tang:
+$`\eta(\tau / 2)^2`, of weight $`1` on $`\Gamma(24)`, in its reduction to weight zero, and
+$`\eta^8`, of weight $`4` on $`\Gamma(3)`, as the denominator of the cube root $`E_4 / \eta^8` of
+$`j`.
 
-Both hypotheses of the multiplier statement are needed. Since `ε(T) = e^{π i / 12}`,
-`ε(T⁶)² = -1` with `T⁶ ∈ Γ(6)`, so `η²` is not invariant under `Γ(6)` and `η(τ / 2)²` not under
-`Γ(12)`. For odd `r` the Kronecker symbol in `ε` survives: `γ = (113 80; 24 17) ∈ Γ(8)` has
-`ε(γ)³ = -1`, although `24 ∣ 3 · 8`.
+Both hypotheses of the multiplier statement are needed. Since $`\varepsilon(T) = e^{\pi i / 12}`,
+$`\varepsilon(T^6)^2 = -1` with $`T^6 \in \Gamma(6)`, so $`\eta^2` is not invariant under
+$`\Gamma(6)` and $`\eta(\tau / 2)^2` not under $`\Gamma(12)`. For odd $`r` the Kronecker symbol in
+$`\varepsilon` survives: $`\gamma = \begin{pmatrix} 113 & 80 \\ 24 & 17 \end{pmatrix} \in \Gamma(8)`
+has $`\varepsilon(\gamma)^3 = -1`, although $`24 \mid 3 \cdot 8`.
 
-The proof reads `ε` off its Kronecker-symbol form (`etaMultiplier_eq_kroneckerSym_mul_of_even_c`,
-`etaMultiplier_eq_kroneckerSym_mul_of_c_pos_of_odd_c`). The symbol is `±1` because the entries
-`c` and `d` are coprime, so an even power removes it, and the exponential factor is
-`e(r n / 24)` for an integer `n` divisible by `N`.
+The proof reads $`\varepsilon` off its Kronecker-symbol form
+({name (full := TauCeti.ModularForm.etaMultiplier_eq_kroneckerSym_mul_of_even_c)}`etaMultiplier_eq_kroneckerSym_mul_of_even_c`,
+{name (full := TauCeti.ModularForm.etaMultiplier_eq_kroneckerSym_mul_of_c_pos_of_odd_c)}`etaMultiplier_eq_kroneckerSym_mul_of_c_pos_of_odd_c`).
+The symbol is $`\pm1` because the entries $`c` and $`d` are coprime, so an even power removes it,
+and the exponential factor is $`e(r n / 24)` for an integer $`n` divisible by $`N`.
 
 ## Main results
 
-* `TauCeti.ModularForm.eta_smul_zpow_two_mul`:
-  `η(γ τ) ^ (2 k) = ε(γ) ^ (2 k) (c τ + d) ^ k η(τ) ^ (2 k)`.
-* `TauCeti.ModularForm.eta_zpow_two_mul_slash`: `η ^ (2 k) ∣[k] γ = ε(γ) ^ (2 k) • η ^ (2 k)`.
-* `TauCeti.ModularForm.div_eta_smul_zpow_two_mul`: the transformation of `f / η ^ (2 k)`.
-* `TauCeti.ModularForm.periodic_eta_zpow`: `η ^ m` has period `n` when `24 ∣ m n`, and
-  `TauCeti.ModularForm.meromorphicAt_cuspFunction_eta_zpow`: its cusp function at that period is
-  meromorphic at `0`.
-* `TauCeti.ModularForm.etaMultiplier_mul_sq`: `ε(γ δ)² = ε(γ)² ε(δ)²`, bundled as the character
-  `TauCeti.ModularForm.etaMultiplierSqHom : SL(2, ℤ) →* ℂˣ`, and
-  `TauCeti.ModularForm.etaMultiplier_neg_sq`: `ε(-γ)² = -ε(γ)²`.
-* `TauCeti.ModularForm.etaMultiplier_S_sq`, `TauCeti.ModularForm.etaMultiplier_T_sq`:
-  `ε(S)² = -i` and `ε(T)² = e^{π i / 6}`.
-* `TauCeti.ModularForm.etaMultiplier_sq_eq_exp_of_odd_c`,
-  `TauCeti.ModularForm.etaMultiplier_sq_eq_neg_I_mul_exp_of_odd_d`: `ε(γ)²` in closed form.
-* `TauCeti.ModularForm.etaMultiplier_zpow_eq_one_of_mem_Gamma`: `ε(γ) ^ r = 1` for `γ ∈ Γ(N)`,
-  `r` even and `24 ∣ r N`.
-* `TauCeti.ModularForm.eta_zpow_two_mul_slash_of_mem_Gamma`: `η ^ (2 k)` is invariant under the
-  weight-`k` slash action of `Γ(N)` when `12 ∣ k N`.
-* `TauCeti.ModularForm.eta_div_zpow_two_mul_slash_of_mem_Gamma_of_dvd`,
-  `TauCeti.ModularForm.eta_div_zpow_two_mul_slash_of_mem_Gamma`: `τ ↦ η(τ / m) ^ (2 k)` is
-  invariant under the weight-`k` slash action of `γ = (a b; c d) ∈ Γ(N)` with `m N ∣ b`, in
-  particular of `Γ(m N)`, when `12 ∣ k N`.
+* {forward}`TauCeti.ModularForm.eta_smul_zpow_two_mul`:
+  $`\eta(\gamma \tau)^{2 k} = \varepsilon(\gamma)^{2 k} (c \tau + d)^k \eta(\tau)^{2 k}`.
+* {forward}`TauCeti.ModularForm.eta_zpow_two_mul_slash`:
+  $`\eta^{2 k} \mid[k] \gamma = \varepsilon(\gamma)^{2 k} \cdot \eta^{2 k}`.
+* {forward}`TauCeti.ModularForm.div_eta_smul_zpow_two_mul`: the transformation of $`f / \eta^{2 k}`.
+* {forward}`TauCeti.ModularForm.periodic_eta_zpow`: $`\eta^m` has period $`n` when $`24 \mid m n`,
+  and {forward}`TauCeti.ModularForm.meromorphicAt_cuspFunction_eta_zpow`: its cusp function at that
+  period is meromorphic at $`0`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_mul_sq`:
+  $`\varepsilon(\gamma \delta)^2 = \varepsilon(\gamma)^2 \varepsilon(\delta)^2`, bundled as the
+  character {forward}`TauCeti.ModularForm.etaMultiplierSqHom` of
+  $`\mathrm{SL}(2, \mathbb{Z})` with values in $`\mathbb{C}^\times`, and
+  {forward}`TauCeti.ModularForm.etaMultiplier_neg_sq`:
+  $`\varepsilon(-\gamma)^2 = -\varepsilon(\gamma)^2`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_S_sq`,
+  {forward}`TauCeti.ModularForm.etaMultiplier_T_sq`: $`\varepsilon(S)^2 = -i` and
+  $`\varepsilon(T)^2 = e^{\pi i / 6}`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_sq_eq_exp_of_odd_c`,
+  {forward}`TauCeti.ModularForm.etaMultiplier_sq_eq_neg_I_mul_exp_of_odd_d`:
+  $`\varepsilon(\gamma)^2` in closed form.
+* {forward}`TauCeti.ModularForm.etaMultiplier_zpow_eq_one_of_mem_Gamma`:
+  $`\varepsilon(\gamma)^r = 1` for $`\gamma \in \Gamma(N)`, $`r` even and $`24 \mid r N`.
+* {forward}`TauCeti.ModularForm.eta_zpow_two_mul_slash_of_mem_Gamma`: $`\eta^{2 k}` is invariant
+  under the weight-$`k` slash action of $`\Gamma(N)` when $`12 \mid k N`.
+* {forward}`TauCeti.ModularForm.eta_div_zpow_two_mul_slash_of_mem_Gamma_of_dvd`,
+  {forward}`TauCeti.ModularForm.eta_div_zpow_two_mul_slash_of_mem_Gamma`:
+  $`\tau \mapsto \eta(\tau / m)^{2 k}` is invariant under the weight-$`k` slash action of
+  $`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma(N)` with $`m N \mid b`, in
+  particular of $`\Gamma(m N)`, when $`12 \mid k N`.
 
 ## References
 
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
   J. Amer. Math. Soc. 38 (2025), reduction to weight zero following (1.0.2), p.628, and (1.0.3).
-* F. Strömberg, *Computation of Maass waveforms with non-trivial multiplier systems*,
+* F. Strömberg, _Computation of Maass waveforms with non-trivial multiplier systems_,
   arXiv:math/0611146, Remark 2.5, for the Kronecker-symbol form of the multiplier.
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §2,
-  Proposition 2.3, for the closed form of `ε²` as the multiplier of the Siegel functions.
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §2, Proposition 2.3,
+  for the closed form of $`\varepsilon^2` as the multiplier of the Siegel functions.
 -/
 
 public section
@@ -96,15 +116,19 @@ namespace TauCeti.ModularForm
 
 /-! ### The transformation law of even powers -/
 
-/-- **The transformation law of `η ^ (2 k)`**: for `γ = (a b; c d) ∈ SL(2, ℤ)` and an integer
-`k`, `η(γ τ) ^ (2 k) = ε(γ) ^ (2 k) (c τ + d) ^ k η(τ) ^ (2 k)` on the upper half-plane. -/
+/-- *The transformation law of $`\eta^{2 k}`*: for
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})` and an
+integer {lean}`k`,
+$`\eta(\gamma \tau)^{2 k} = \varepsilon(\gamma)^{2 k} (c \tau + d)^k \eta(\tau)^{2 k}` on the upper
+half-plane. -/
 theorem eta_smul_zpow_two_mul (γ : SL(2, ℤ)) (τ : ℍ) (k : ℤ) :
     η (γ • τ : ℍ) ^ (2 * k) =
       etaMultiplier γ ^ (2 * k) * ((γ 1 0 : ℂ) * τ + γ 1 1) ^ k * η τ ^ (2 * k) := by
   rw [eta_smul, mul_zpow, mul_zpow, zpow_mul (Complex.sqrt _), zpow_two, ← sq, Complex.sq_sqrt]
 
-/-- `η ^ (2 k)` transforms in weight `k` with the character `ε ^ (2 k)`:
-`η ^ (2 k) ∣[k] γ = ε(γ) ^ (2 k) • η ^ (2 k)` for every `γ ∈ SL(2, ℤ)`. -/
+/-- $`\eta^{2 k}` transforms in weight {lean}`k` with the character $`\varepsilon^{2 k}`:
+$`\eta^{2 k} \mid[k] \gamma = \varepsilon(\gamma)^{2 k} \cdot \eta^{2 k}` for every
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})`. -/
 theorem eta_zpow_two_mul_slash (k : ℤ) (γ : SL(2, ℤ)) :
     (fun τ : ℍ ↦ η τ ^ (2 * k)) ∣[k] γ =
       etaMultiplier γ ^ (2 * k) • fun τ : ℍ ↦ η τ ^ (2 * k) := by
@@ -114,8 +138,10 @@ theorem eta_zpow_two_mul_slash (k : ℤ) (γ : SL(2, ℤ)) :
     Pi.smul_apply, smul_eq_mul, zpow_neg, mul_right_comm,
     mul_inv_cancel_right₀ (zpow_ne_zero _ hden)]
 
-/-- **The transformation of a quotient by `η ^ (2 k)`**: for any `f : ℍ → ℂ` and
-`γ ∈ SL(2, ℤ)`, `f(γ τ) / η(γ τ) ^ (2 k) = ε(γ) ^ (-2 k) ((f ∣[k] γ)(τ) / η(τ) ^ (2 k))`. -/
+/-- *The transformation of a quotient by $`\eta^{2 k}`*: for any $`f : \mathbb{H} \to \mathbb{C}`
+and $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`,
+$`f(\gamma \tau) / \eta(\gamma \tau)^{2 k} = \varepsilon(\gamma)^{-2 k} ((f \mid[k] \gamma)(\tau) / \eta(\tau)^{2 k})`.
+-/
 theorem div_eta_smul_zpow_two_mul (f : ℍ → ℂ) (γ : SL(2, ℤ)) (τ : ℍ) (k : ℤ) :
     f (γ • τ) / η (γ • τ : ℍ) ^ (2 * k) =
       (etaMultiplier γ ^ (2 * k))⁻¹ * ((f ∣[k] γ) τ / η τ ^ (2 * k)) := by
@@ -125,9 +151,10 @@ theorem div_eta_smul_zpow_two_mul (f : ℍ → ℂ) (γ : SL(2, ℤ)) (τ : ℍ)
   rw [eta_smul_zpow_two_mul, ModularForm.SL_slash_apply, ModularGroup.denom_apply, zpow_neg]
   field_simp
 
-/-! ### Periodicity at `∞` -/
+/-! ### Periodicity at $`\infty` -/
 
-/-- `η ^ m` has period `n` when `24 ∣ m n`, since `η(τ + 1) = e^{π i / 12} η(τ)`. -/
+/-- $`\eta^m` has period {lean}`n` when $`24 \mid m n`, since
+$`\eta(\tau + 1) = e^{\pi i / 12} \eta(\tau)`. -/
 theorem periodic_eta_zpow {m : ℤ} {n : ℕ} (h : 24 ∣ m * n) :
     Function.Periodic ((fun τ : ℍ ↦ η τ ^ m) ∘ UpperHalfPlane.ofComplex) n :=
   UpperHalfPlane.periodic_comp_ofComplex fun τ ↦ by
@@ -141,9 +168,9 @@ theorem periodic_eta_zpow {m : ℤ} {n : ℕ} (h : 24 ∣ m * n) :
     convert Complex.exp_int_mul_two_pi_mul_I j using 2
     linear_combination (π * I / 12) * hmn
 
-/-- The cusp function of `η ^ m` at a period `n` with `24 ∣ m n` is meromorphic at `0`, since
-`η ^ m` grows at most exponentially at `i∞`. The degenerate period `0` is
-`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_zero_period`. -/
+/-- The cusp function of $`\eta^m` at a period {lean}`n` with $`24 \mid m n` is meromorphic at $`0`,
+since $`\eta^m` grows at most exponentially at $`i\infty`. The degenerate period $`0` is
+{name}`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_zero_period`. -/
 theorem meromorphicAt_cuspFunction_eta_zpow {m : ℤ} {n : ℕ} (h : 24 ∣ m * n) :
     MeromorphicAt (UpperHalfPlane.cuspFunction n fun τ : ℍ ↦ η τ ^ m) 0 := by
   obtain rfl | hn := n.eq_zero_or_pos
@@ -151,11 +178,13 @@ theorem meromorphicAt_cuspFunction_eta_zpow {m : ℤ} {n : ℕ} (h : 24 ∣ m * 
   exact TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_of_isBigO_exp (Nat.cast_pos.2 hn)
     (periodic_eta_zpow h) (.of_forall (mdifferentiable_eta_zpow m)) (isBigO_eta_zpow_atImInfty m)
 
-/-! ### The character `ε²` and its explicit values -/
+/-! ### The character $`\varepsilon^2` and its explicit values -/
 
-/-- **`ε²` is a character of `SL(2, ℤ)`**: `ε(γ δ)² = ε(γ)² ε(δ)²`. The multiplier `ε` itself
-is not multiplicative, because of the principal square root in `η(γ τ) = ε(γ) √(c τ + d) η(τ)`,
-but `ε²` is the multiplier of `η²`, which transforms in weight one without a square root. -/
+/-- *$`\varepsilon^2` is a character of $`\operatorname{SL}(2, \mathbb{Z})`*:
+$`\varepsilon(\gamma \delta)^2 = \varepsilon(\gamma)^2 \varepsilon(\delta)^2`. The multiplier
+$`\varepsilon` itself is not multiplicative, because of the principal square root in
+$`\eta(\gamma \tau) = \varepsilon(\gamma) \sqrt{c \tau + d} \eta(\tau)`, but $`\varepsilon^2` is the
+multiplier of $`\eta^2`, which transforms in weight one without a square root. -/
 theorem etaMultiplier_mul_sq (γ δ : SL(2, ℤ)) :
     etaMultiplier (γ * δ) ^ 2 = etaMultiplier γ ^ 2 * etaMultiplier δ ^ 2 := by
   have h := congrFun (eta_zpow_two_mul_slash 1 (γ * δ)) UpperHalfPlane.I
@@ -164,48 +193,53 @@ theorem etaMultiplier_mul_sq (γ δ : SL(2, ℤ)) :
   simp only [Pi.smul_apply, smul_eq_mul, mul_one, zpow_ofNat] at h
   exact mul_right_cancel₀ (pow_ne_zero _ (ModularForm.eta_ne_zero UpperHalfPlane.I.im_pos)) h.symm
 
-/-- The character `γ ↦ ε(γ)²` of `SL(2, ℤ)`, with values in `ℂˣ`
-(`TauCeti.ModularForm.etaMultiplier_mul_sq`). -/
+/-- The character $`\gamma \mapsto \varepsilon(\gamma)^2` of $`\operatorname{SL}(2, \mathbb{Z})`,
+with values in $`\mathbb{C}^x` ({name}`TauCeti.ModularForm.etaMultiplier_mul_sq`). -/
 noncomputable def etaMultiplierSqHom : SL(2, ℤ) →* ℂˣ where
   toFun γ := Units.mk0 (etaMultiplier γ ^ 2) (pow_ne_zero _ (etaMultiplier_ne_zero γ))
   map_one' := Units.ext (by simp)
   map_mul' γ δ := Units.ext (by simp [etaMultiplier_mul_sq])
 
-/-- The value of the character `etaMultiplierSqHom` at `γ` is `ε(γ)²`. -/
+/-- The value of the character {name}`etaMultiplierSqHom` at {lean}`γ` is $`\varepsilon(\gamma)^2`.
+-/
 @[simp]
 theorem coe_etaMultiplierSqHom (γ : SL(2, ℤ)) :
     (etaMultiplierSqHom γ : ℂ) = etaMultiplier γ ^ 2 :=
   (rfl)
 
-/-- `ε(-γ)² = -ε(γ)²`: negating `γ` multiplies `ε` by `±i`. -/
+/-- $`\varepsilon(-\gamma)^2 = -\varepsilon(\gamma)^2`: negating {lean}`γ` multiplies $`\varepsilon`
+by $`\pm i`. -/
 theorem etaMultiplier_neg_sq (γ : SL(2, ℤ)) : etaMultiplier (-γ) ^ 2 = -etaMultiplier γ ^ 2 := by
   rw [← neg_one_mul, etaMultiplier_mul_sq, etaMultiplier_neg_one, neg_sq, I_sq, neg_one_mul]
 
-/-- `ε(S)² = -i` for `S = (0 -1; 1 0)`. -/
+/-- $`\varepsilon(S)^2 = -i` for $`S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}`. -/
 theorem etaMultiplier_S_sq : etaMultiplier S ^ 2 = -I := by
   rw [etaMultiplier_S, ← Complex.exp_natCast_mul, ← exp_neg_pi_div_two_mul_I]
   congr 1
   push_cast
   ring
 
-/-- `ε(T)² = e^{π i / 6}` for `T = (1 1; 0 1)`. -/
+/-- $`\varepsilon(T)^2 = e^{\pi i / 6}` for $`T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}`. -/
 theorem etaMultiplier_T_sq : etaMultiplier T ^ 2 = cexp (π * I / 6) := by
   rw [etaMultiplier_T, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring
 
-/-- Passing to `-γ`: since `ε(γ)² = -ε(-γ)²`, a value `ε(-γ)² = e(m / 24)` gives
-`ε(γ)² = e(n / 24)` for every `n ≡ m + 12 (mod 24)`. -/
+/-- Passing to $`-\gamma`: since $`\varepsilon(\gamma)^2 = -\varepsilon(-\gamma)^2`, a value
+$`\varepsilon(-\gamma)^2 = e(m / 24)` gives $`\varepsilon(\gamma)^2 = e(n / 24)` for every
+$`n \equiv m + 12 (\operatorname{mod}(24))`. -/
 private theorem etaMultiplier_sq_eq_e24_of_neg (γ : SL(2, ℤ)) {m n : ℤ}
     (h : etaMultiplier (-γ) ^ 2 = e24 m) (hmn : n ≡ m + 12 [ZMOD 24]) :
     etaMultiplier γ ^ 2 = e24 n := by
   rw [← neg_neg (etaMultiplier γ ^ 2), ← etaMultiplier_neg_sq, h, neg_e24 m 0, e24_congr hmn]
   norm_num
 
-/-- **The square of the eta multiplier, odd `c`**: for `γ = (a b; c d) ∈ SL(2, ℤ)` with `c` odd,
-`ε(γ)² = exp(π i (b d (1 - c²) + c (a + d - 3)) / 6)`. This is the multiplier of the Siegel
-functions in the form of Kubert and Lang; it holds for odd `c` of either sign. -/
+/-- *The square of the eta multiplier, odd $`c`*: for
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})` with
+$`c` odd, $`\varepsilon(\gamma)^2 = \exp(\pi i (b d (1 - c^2) + c (a + d - 3)) / 6)`. This is the
+multiplier of the Siegel functions in the form of Kubert and Lang; it holds for odd $`c` of either
+sign. -/
 theorem etaMultiplier_sq_eq_exp_of_odd_c (γ : SL(2, ℤ)) (hc : Odd (γ 1 0)) :
     etaMultiplier γ ^ 2 = cexp (π * I *
       ((γ 0 1 * γ 1 1 * (1 - γ 1 0 ^ 2) + γ 1 0 * (γ 0 0 + γ 1 1 - 3) : ℤ) : ℂ) / 6) := by
@@ -225,9 +259,11 @@ theorem etaMultiplier_sq_eq_exp_of_odd_c (γ : SL(2, ℤ)) (hc : Odd (γ 1 0)) :
   congr 1
   ring
 
-/-- **The square of the eta multiplier, odd `d`**: for `γ = (a b; c d) ∈ SL(2, ℤ)` with `d` odd,
-`ε(γ)² = -i exp(π i (a c (1 - d²) + d (b - c + 3)) / 6)`. This is the multiplier of the Siegel
-functions in the form of Kubert and Lang; it holds for every such `γ`, including `c ≤ 0`. -/
+/-- *The square of the eta multiplier, odd $`d`*: for
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})` with
+$`d` odd, $`\varepsilon(\gamma)^2 = -i \exp(\pi i (a c (1 - d^2) + d (b - c + 3)) / 6)`. This is the
+multiplier of the Siegel functions in the form of Kubert and Lang; it holds for every such
+{lean}`γ`, including $`c \le 0`. -/
 theorem etaMultiplier_sq_eq_neg_I_mul_exp_of_odd_d (γ : SL(2, ℤ)) (hd : Odd (γ 1 1)) :
     etaMultiplier γ ^ 2 = -I * cexp (π * I *
       ((γ 0 0 * γ 1 0 * (1 - γ 1 1 ^ 2) + γ 1 1 * (γ 0 1 - γ 1 0 + 3) : ℤ) : ℂ) / 6) := by
@@ -249,7 +285,7 @@ theorem etaMultiplier_sq_eq_neg_I_mul_exp_of_odd_d (γ : SL(2, ℤ)) (hd : Odd (
 
 /-! ### The multiplier on principal congruence subgroups -/
 
-/-- The multiplier statement for even `c`, from the divisibilities of the entries. -/
+/-- The multiplier statement for even $`c`, from the divisibilities of the entries. -/
 private theorem etaMultiplier_zpow_eq_one_of_even_c {N r : ℤ} {γ : SL(2, ℤ)}
     (heven : Even (γ 1 0)) (hr : Even r) (hrN : 24 ∣ r * N) (hb : N ∣ γ 0 1) (hc : N ∣ γ 1 0)
     (hd : N ∣ γ 1 1 - 1) : etaMultiplier γ ^ r = 1 := by
@@ -264,7 +300,7 @@ private theorem etaMultiplier_zpow_eq_one_of_even_c {N r : ℤ} {γ : SL(2, ℤ)
   convert this using 1
   ring
 
-/-- The multiplier statement for odd `c > 0`, from the divisibilities of the entries. -/
+/-- The multiplier statement for odd $`c > 0`, from the divisibilities of the entries. -/
 private theorem etaMultiplier_zpow_eq_one_of_c_pos_of_odd_c {N r : ℤ} {γ : SL(2, ℤ)}
     (hpos : 0 < γ 1 0) (hodd : Odd (γ 1 0)) (hr : Even r) (hrN : 24 ∣ r * N) (hb : N ∣ γ 0 1)
     (hc : N ∣ γ 1 0) : etaMultiplier γ ^ r = 1 := by
@@ -279,10 +315,12 @@ private theorem etaMultiplier_zpow_eq_one_of_c_pos_of_odd_c {N r : ℤ} {γ : SL
   convert this using 1
   ring
 
-/-- **The eta multiplier on a principal congruence subgroup**: for an even integer `r` and
-`γ ∈ Γ(N)` with `24 ∣ r N`, `ε(γ) ^ r = 1`. In particular `ε²` is trivial on `Γ(12)` and `ε⁸` on
-`Γ(3)`. Neither hypothesis can be dropped: `ε(T⁶)² = -1` with `T⁶ ∈ Γ(6)`, and
-`γ = (113 80; 24 17) ∈ Γ(8)` has `ε(γ)³ = -1`. -/
+/-- *The eta multiplier on a principal congruence subgroup*: for an even integer {lean}`r` and
+$`\gamma \in \Gamma(N)` with $`24 \mid r N`, $`\varepsilon(\gamma)^r = 1`. In particular
+$`\varepsilon^2` is trivial on $`\Gamma(12)` and $`\varepsilon^8` on $`\Gamma(3)`. Neither
+hypothesis can be dropped: $`\varepsilon(T^6)^2 = -1` with $`T^6 \in \Gamma(6)`, and
+$`\gamma = \begin{pmatrix} 113 & 80 \\ 24 & 17 \end{pmatrix} \in \Gamma(8)` has
+$`\varepsilon(\gamma)^3 = -1`. -/
 theorem etaMultiplier_zpow_eq_one_of_mem_Gamma {N : ℕ} {r : ℤ} (hr : Even r)
     (hrN : 24 ∣ r * N) {γ : SL(2, ℤ)} (hγ : γ ∈ CongruenceSubgroup.Gamma N) :
     etaMultiplier γ ^ r = 1 := by
@@ -313,19 +351,20 @@ theorem etaMultiplier_zpow_eq_one_of_mem_Gamma {N : ℕ} {r : ℤ} (hr : Even r)
   rw [show u + u + (u + u) = 4 * u by ring, zpow_mul, show I ^ (4 : ℤ) = 1 by norm_num,
     one_zpow]
 
-/-! ### Invariance of even powers of `η` -/
+/-! ### Invariance of even powers of $`\eta` -/
 
-/-- **`η ^ (2 k)` on a principal congruence subgroup**: when `12 ∣ k N`, `η ^ (2 k)` is invariant
-under the weight-`k` slash action of `Γ(N)`. For example `η²` has weight `1` on `Γ(12)` and `η⁸`
-weight `4` on `Γ(3)`. -/
+/-- *$`\eta^{2 k}` on a principal congruence subgroup*: when $`12 \mid k N`, $`\eta^{2 k}` is
+invariant under the weight-{lean}`k` slash action of $`\Gamma(N)`. For example $`\eta^2` has weight
+$`1` on $`\Gamma(12)` and $`\eta^8` weight $`4` on $`\Gamma(3)`. -/
 theorem eta_zpow_two_mul_slash_of_mem_Gamma {N : ℕ} {k : ℤ} (hkN : 12 ∣ k * N) {γ : SL(2, ℤ)}
     (hγ : γ ∈ CongruenceSubgroup.Gamma N) :
     (fun τ : ℍ ↦ η τ ^ (2 * k)) ∣[k] γ = fun τ : ℍ ↦ η τ ^ (2 * k) := by
   rw [eta_zpow_two_mul_slash, etaMultiplier_zpow_eq_one_of_mem_Gamma (even_two_mul k)
     (by rw [mul_assoc]; exact mul_dvd_mul_left 2 hkN) hγ, one_smul]
 
-/-- **`η(τ / m) ^ (2 k)` in weight `k`**: when `12 ∣ k N`, the function `τ ↦ η(τ / m) ^ (2 k)` is
-invariant under the weight-`k` slash action of every `γ = (a b; c d) ∈ Γ(N)` with `m N ∣ b`. -/
+/-- *$`\eta(\tau / m)^{2 k}` in weight {lean}`k`*: when $`12 \mid k N`, the function
+$`\tau \mapsto \eta(\tau / m)^{2 k}` is invariant under the weight-{lean}`k` slash action of every
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma(N)` with $`m N \mid b`. -/
 theorem eta_div_zpow_two_mul_slash_of_mem_Gamma_of_dvd {m N : ℕ} [NeZero m] {k : ℤ}
     (hkN : 12 ∣ k * N) {γ : SL(2, ℤ)} (hγ : γ ∈ CongruenceSubgroup.Gamma N)
     (hb : (m * N : ℤ) ∣ γ 0 1) :
@@ -352,9 +391,9 @@ theorem eta_div_zpow_two_mul_slash_of_mem_Gamma_of_dvd {m N : ℕ} [NeZero m] {k
   rw [conjScale_conjInvScale, one_smul] at h
   exact (ModularForm.SL_slash _ γ).trans h
 
-/-- **`η(τ / m) ^ (2 k)` on a principal congruence subgroup**: when `12 ∣ k N`, the function
-`τ ↦ η(τ / m) ^ (2 k)` is invariant under the weight-`k` slash action of `Γ(m N)`. For example
-`η(τ / 2)²` has weight `1` on `Γ(24)`. -/
+/-- *$`\eta(\tau / m)^{2 k}` on a principal congruence subgroup*: when $`12 \mid k N`, the function
+$`\tau \mapsto \eta(\tau / m)^{2 k}` is invariant under the weight-{lean}`k` slash action of
+$`\Gamma(m N)`. For example $`\eta(\tau / 2)^2` has weight $`1` on $`\Gamma(24)`. -/
 theorem eta_div_zpow_two_mul_slash_of_mem_Gamma {m N : ℕ} {k : ℤ} (hkN : 12 ∣ k * N)
     {γ : SL(2, ℤ)} (hγ : γ ∈ CongruenceSubgroup.Gamma (m * N)) :
     (fun τ : ℍ ↦ η (τ / m) ^ (2 * k)) ∣[k] γ = fun τ : ℍ ↦ η (τ / m) ^ (2 * k) := by

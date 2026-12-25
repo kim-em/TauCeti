@@ -7,28 +7,31 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Subspace
 public import TauCeti.NumberTheory.ArithmeticFunction.DivisorBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier coefficient bounds for the Eisenstein series with character
 
-For weight `k ≥ 3`, the positive Fourier coefficients of each normalized raised character
-Eisenstein series are bounded by `n^(k-1) ∑' d, d^(-(k-1))`. The constant is independent
-of the characters and the raising parameter, so the coefficients are `O(n^(k-1))`. In weight
-`k ≥ 3` these series span the Eisenstein part of `M_k(Γ₁(N))`, so this is the Eisenstein half of
-the bound `aₙ = O(n^(k-1))` for all modular forms on `Γ₁(N)`
-(`TauCeti.ModularFormClass.qExpansion_isBigO_of_Gamma1_le`). We do not assert this power bound
-in weight two, where the untwisted divisor sum is not `O(n)`.
+For weight $`k \ge 3`, the positive Fourier coefficients of each normalized raised character
+Eisenstein series are bounded by $`n^{k-1} \sum_{d} d^{-(k-1)}`. The constant is independent of the
+characters and the raising parameter, so the coefficients are $`O(n^{k-1})`. In weight $`k \ge 3`
+these series span the Eisenstein part of $`M_k(\Gamma_1(N))`, so this is the Eisenstein half of the
+bound $`a_n = O(n^{k-1})` for all modular forms on $`\Gamma_1(N)`
+({name (scope := "TauCeti.NumberTheory.ModularForms.LFunction.Abscissa")}`TauCeti.ModularFormClass.qExpansion_isBigO_of_Gamma1_le`).
+We do not assert this power bound in weight two, where the untwisted divisor sum is not $`O(n)`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.CharIndex.norm_qExpansion_form_coeff_le`: a uniform bound for
+* {forward}`TauCeti.EisensteinSeries.CharIndex.norm_qExpansion_form_coeff_le`: a uniform bound for
   the generators at positive indices.
-* `TauCeti.EisensteinSeries.CharIndex.isBigO_qExpansion_form_coeff`: the generators have
-  coefficients `O(n^(k-1))`.
+* {forward}`TauCeti.EisensteinSeries.CharIndex.isBigO_qExpansion_form_coeff`: the generators have
+  coefficients $`O(n^{k-1})`.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §4.5 and Proposition 5.9.1.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §4.5 and Proposition 5.9.1.
 -/
 
 public noncomputable section
@@ -43,7 +46,7 @@ namespace EisensteinSeries.CharIndex
 variable {N k : ℕ} [NeZero N] (a : CharIndex N k)
 
 /-- A normalized raised character Eisenstein series has positive Fourier coefficients
-bounded by `n^(k-1)` times the reciprocal-power series, uniformly in its indexing data. -/
+bounded by $`n^{k-1}` times the reciprocal-power series, uniformly in its indexing data. -/
 theorem norm_qExpansion_form_coeff_le (hk : 3 ≤ (k : ℤ)) {n : ℕ} (hn : n ≠ 0) :
     ‖(qExpansion 1 (a.form hk)).coeff n‖ ≤
       (n : ℝ) ^ (k - 1) * ∑' d : ℕ, ((d : ℝ) ^ (k - 1))⁻¹ := by
@@ -64,7 +67,7 @@ theorem norm_qExpansion_form_coeff_le (hk : 3 ≤ (k : ℤ)) {n : ℕ} (hn : n �
   · simpa using mul_nonneg (by positivity : 0 ≤ (n : ℝ) ^ (k - 1))
       (tsum_nonneg fun d ↦ by positivity : 0 ≤ ∑' d : ℕ, ((d : ℝ) ^ (k - 1))⁻¹)
 
-/-- The coefficients of a normalized raised character Eisenstein series are `O(n^(k-1))`.
+/-- The coefficients of a normalized raised character Eisenstein series are $`O(n^{k-1})`.
 The constant coefficient does not affect the estimate at infinity. -/
 theorem isBigO_qExpansion_form_coeff (hk : 3 ≤ (k : ℤ)) :
     (fun n ↦ (qExpansion 1 (a.form hk)).coeff n) =O[atTop]

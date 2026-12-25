@@ -10,19 +10,22 @@ public import TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
 import Mathlib.LinearAlgebra.Matrix.Integer
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Primitive matrices and the orbit of the scaling matrix
 
 A primitive integral matrix of positive determinant belongs to the same integral special-linear
 double coset as the scaling matrix. Thus its translate of an invariant function is a translate
 of the scaled function. This is the double-coset step used to identify the conjugates of
-the level-`n` modular function. It follows from the integral elementary-divisor classification.
+the level-$`n` modular function. It follows from the integral elementary-divisor classification.
 
 ## Provenance
 
-Xiangmiao Yin's [Smith normalization of Cox representatives](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/CoxMatrices/Basic.lean#L468-L525)
-gives the double-coset argument for upper triangular representatives. Here the integral
-Smith normal form theorem applies directly to any primitive matrix of positive determinant.
+Xiangmiao Yin's [Smith normalization of Cox
+representatives](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/CoxMatrices/Basic.lean#L468-L525)
+gives the double-coset argument for upper triangular representatives. Here the integral Smith normal
+form theorem applies directly to any primitive matrix of positive determinant.
 -/
 
 public section
@@ -46,8 +49,8 @@ theorem exists_toGLReal_eq_mul_scaleGL_mul_of_isPrimitive {n : ℕ} [NeZero n]
   simp only [GeneralLinearGroup.coe_mul, coe_toGLReal, SpecialLinearGroup.coe_mapGL_int]
   simpa only [Matrix.map_mul_intCast] using congrArg (Matrix.map · (Int.cast : ℤ → ℝ)) h.symm
 
-/-- The translate by a primitive determinant-`n` matrix of an invariant function is in the
-integral modular-group orbit of its translate by `diag(n,1)`. -/
+/-- The translate by a primitive determinant-{lean}`n` matrix of an invariant function is in the
+integral modular-group orbit of its translate by $`\operatorname{diag}(n,1)`. -/
 theorem exists_smul_eq_scaleGL_smul_of_isPrimitive {n : ℕ} [NeZero n]
     {A : FixedDetMatrix (Fin 2) ℤ (n : ℤ)} (hA : IsPrimitive A.val)
     {α : Type*} {f : UpperHalfPlane → α}

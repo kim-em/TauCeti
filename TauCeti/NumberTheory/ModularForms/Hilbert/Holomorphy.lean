@@ -9,14 +9,18 @@ public import TauCeti.NumberTheory.ModularForms.Hilbert.Domain
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Pi
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphy on Hilbert upper half-space
 
-`IsHolomorphic` means complex differentiability of the coordinatewise `ofComplex` extension on
-the open polyhalf-plane. It agrees with differentiability on the product complex manifold.
-The predicate is closed under pointwise algebra operations and invariant under precomposition
-by the positive-determinant matrix action.
+{forward (full := TauCeti.HilbertModularForm.IsHolomorphic)}`IsHolomorphic` means complex
+differentiability of the coordinatewise {name}`UpperHalfPlane.ofComplex` extension on the open
+polyhalf-plane. It agrees with differentiability on the product complex manifold. The predicate is
+closed under pointwise algebra operations and invariant under precomposition by the
+positive-determinant matrix action.
 
 The trace pairing and its Fourier exponential use the real embeddings indexed by infinite
 places. These exponentials are holomorphic for every exponent, including mixed-sign exponents;
@@ -32,8 +36,8 @@ namespace TauCeti.HilbertModularForm
 
 variable {F : Type*} [Field F]
 
-/-- A function on Hilbert upper half-space is holomorphic if its coordinatewise `ofComplex`
-extension is complex differentiable on the open polyhalf-plane. -/
+/-- A function on Hilbert upper half-space is holomorphic if its coordinatewise
+{name}`UpperHalfPlane.ofComplex` extension is complex differentiable on the open polyhalf-plane. -/
 def IsHolomorphic (f : UpperHalfSpace F → ℂ) : Prop :=
   DifferentiableOn ℂ (fun z : InfinitePlace F → ℂ ↦ f (fun w ↦ UpperHalfPlane.ofComplex (z w)))
     {z | ∀ w, 0 < (z w).im}
@@ -149,7 +153,7 @@ variable [Fintype (InfinitePlace F)] [IsTotallyReal F]
 noncomputable def tracePairing (μ : F) (z : UpperHalfSpace F) : ℂ :=
   ∑ w, (w.realEmbedding μ : ℂ) * (z w : ℂ)
 
-/-- The Fourier exponential with exponent `μ`, with the positive `2πi` convention. -/
+/-- The Fourier exponential with exponent {lean}`μ`, with the positive $`2\pi i` convention. -/
 noncomputable def expTrace (μ : F) (z : UpperHalfSpace F) : ℂ :=
   Complex.exp (2 * Real.pi * Complex.I * tracePairing μ z)
 
@@ -157,7 +161,7 @@ noncomputable def expTrace (μ : F) (z : UpperHalfSpace F) : ℂ :=
 theorem tracePairing_def (μ : F) (z : UpperHalfSpace F) :
     tracePairing μ z = ∑ w, (w.realEmbedding μ : ℂ) * (z w : ℂ) := (rfl)
 
-/-- The Fourier exponential is the exponential of `2πi` times the trace pairing. -/
+/-- The Fourier exponential is the exponential of $`2\pi i` times the trace pairing. -/
 theorem expTrace_def (μ : F) (z : UpperHalfSpace F) :
     expTrace μ z = Complex.exp (2 * Real.pi * Complex.I * tracePairing μ z) := (rfl)
 

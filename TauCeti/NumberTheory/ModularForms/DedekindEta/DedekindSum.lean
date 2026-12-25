@@ -20,17 +20,18 @@ set_option doc.verso true
 {module}`TauCeti.NumberTheory.ModularForms.DedekindEta.Transformation` establishes nonconstructively
 (by modularity of $`\Delta = \eta^{24}` and connectedness of $`\mathbb{H}`) that
 $`\eta(\gamma \cdot \tau) = \varepsilon(\gamma) \sqrt{c \tau + d} \eta(\tau)` on the upper
-half-plane for a 24th root of unity `ε(γ) = TauCeti.ModularForm.etaMultiplier γ`, where
-$`\sqrt{c \tau + d}` is the principal square root {forward_lean}`Complex.sqrt ((c : ℂ) * τ + d)`
-(cut along $`(-\infty, 0]`, with nonnegative real part). Computing explicit transformation factors,
-Nebentypus characters via Kronecker/Jacobi symbols, and cusp expansions of eta quotients on
-congruence subgroups requires closed arithmetic formulas for $`\varepsilon(\gamma)` in terms of the
-matrix entries.
+half-plane for a 24th root of unity $`\varepsilon(\gamma)`, given by
+{forward_lean}`TauCeti.ModularForm.etaMultiplier γ`, where $`\sqrt{c \tau + d}` is the principal
+square root {forward_lean}`Complex.sqrt ((c : ℂ) * τ + d)` (cut along $`(-\infty, 0]`, with
+nonnegative real part). Computing explicit transformation factors, Nebentypus characters via
+Kronecker/Jacobi symbols, and cusp expansions of eta quotients on congruence subgroups requires
+closed arithmetic formulas for $`\varepsilon(\gamma)` in terms of the matrix entries.
 
 This file evaluates {forward_lean (ns := TauCeti.ModularForm)}`etaMultiplier γ` for every
-`γ = (a b; c d) ∈ SL(2, ℤ)` with $`c \ne 0` in terms of Dedekind sums
-`s(d, c) = TauCeti.dedekindSum d c` (complementing the $`c = 0` formulas in
-`DedekindEta.Transformation`):
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}(2, \mathbb{Z})` with
+$`c \ne 0` in terms of Dedekind sums $`s(d, c)`, given by {forward_lean}`TauCeti.dedekindSum d c`
+(complementing the $`c = 0` formulas in
+{module}`TauCeti.NumberTheory.ModularForms.DedekindEta.Transformation`):
 
 * When $`c > 0`,
   $$`\varepsilon(\gamma) = \exp\!\left(\pi i \left(\frac{a + d}{12 c} - s(d, c) - \frac{1}{4}\right)\right),`
@@ -41,9 +42,9 @@ This file evaluates {forward_lean (ns := TauCeti.ModularForm)}`etaMultiplier γ`
   {forward (full := TauCeti.ModularForm.etaMultiplier_eq_exp_sum_fract_of_c_pos)}`etaMultiplier_eq_exp_sum_fract_of_c_pos`,
   {forward (full := TauCeti.ModularForm.eta_smul_of_c_pos)}`eta_smul_of_c_pos`). On $`\mathbb{H}`,
   $`c \tau + d` lies in the upper half-plane when $`c > 0`, so
-  `√(-i (c τ + d)) = e^{-π i / 4} √(c τ + d)` ({name}`Complex.sqrt_neg_I_mul`); using the principal
-  root $`\sqrt{c \tau + d}` rather than Apostol's `√(-i (c τ + d))` normalization accounts for the
-  $`-1/4` shift in the exponent.
+  $`\sqrt{-i (c \tau + d)} = e^{-\pi i / 4} \sqrt{c \tau + d}` ({name}`Complex.sqrt_neg_I_mul`);
+  using the principal root $`\sqrt{c \tau + d}` rather than Apostol's $`\sqrt{-i (c \tau + d)}`
+  normalization accounts for the $`-1/4` shift in the exponent.
 * For arbitrary $`c \ne 0`, combining
   {name (full := TauCeti.ModularForm.etaMultiplier_of_c_pos)}`etaMultiplier_of_c_pos` with
   {name (full := TauCeti.ModularForm.etaMultiplier_neg)}`etaMultiplier_neg` yields the $`c < 0`
@@ -52,10 +53,10 @@ This file evaluates {forward_lean (ns := TauCeti.ModularForm)}`etaMultiplier γ`
   $$`\varepsilon(\gamma) = \exp\!\left(\pi i \left(\frac{a + d}{12 c} - \operatorname{sgn}(c)\left(s(d, |c|) + \frac{1}{4}\right)\right)\right)`
   ({forward (full := TauCeti.ModularForm.etaMultiplier_of_c_ne_zero)}`etaMultiplier_of_c_ne_zero`),
   where $`-\operatorname{sgn}(c) / 4` converts from Rademacher–Grosswald's
-  `√((c τ + d) / (i sgn c))` normalization to the principal root
-  {forward_lean}`Complex.sqrt ((c : ℂ) * τ + d)`. Since `a d - b c = 1` implies
-  `a d ≡ 1 [ZMOD |c|]`, {name}`TauCeti.dedekindSum_eq_of_mul_modEq_one` identifies $`s(d, |c|)` with
-  $`s(a, |c|)`.
+  $`\sqrt{(c \tau + d) / (i \operatorname{sgn}(c))}` normalization to the principal root
+  {forward_lean}`Complex.sqrt ((c : ℂ) * τ + d)`. Since $`a d - b c = 1` implies
+  $`a d \equiv 1 \pmod{|c|}`, {name}`TauCeti.dedekindSum_eq_of_mul_modEq_one` identifies
+  $`s(d, |c|)` with $`s(a, |c|)`.
 
 ## Implementation notes
 
@@ -89,8 +90,9 @@ namespace TauCeti.ModularForm
 
 /-! ### Dedekind's functional equation ($`c > 0`) -/
 
-/-- Explicit fractional-part form of {name}`etaMultiplier_of_c_pos`: for `γ = (a b; c d) ∈ SL(2, ℤ)`
-with $`c > 0`, $`s(d, c)` expands to the unguarded fractional-part sum over
+/-- Explicit fractional-part form of {name}`etaMultiplier_of_c_pos`: for
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}(2, \mathbb{Z})` with
+$`c > 0`, $`s(d, c)` expands to the unguarded fractional-part sum over
 {forward_lean}`Finset.Ioo 0 c`. -/
 theorem etaMultiplier_eq_exp_sum_fract_of_c_pos (γ : SL(2, ℤ)) (hc : 0 < γ 1 0) :
     etaMultiplier γ =
@@ -111,12 +113,13 @@ theorem etaMultiplier_eq_exp_sum_fract_of_c_pos (γ : SL(2, ℤ)) (hc : 0 < γ 1
     rw [← Complex.ofReal_ratCast (Int.fract _), hfract]
   rw [etaMultiplier_of_c_pos γ hc, hsum]
 
-/-- *Dedekind's functional equation for $`\eta`* (Apostol, Theorem 3.4):
-for `γ = (a b; c d) ∈ SL(2, ℤ)` with $`c > 0` and $`\tau \in \mathbb{H}`,
+/-- *Dedekind's functional equation for $`\eta`* (Apostol, Theorem 3.4): for
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}(2, \mathbb{Z})` with
+$`c > 0` and $`\tau \in \mathbb{H}`,
 $$`\eta(\gamma \cdot \tau) = \exp\!\left(\pi i \left(\frac{a + d}{12 c} - s(d, c) - \frac{1}{4}\right)\right) \sqrt{c \tau + d}\,\eta(\tau),`
 where $`\sqrt{c \tau + d}` is the principal square root
-{forward_lean}`Complex.sqrt ((c : ℂ) * τ + d)` (so $`-1/4` converts from Apostol's `√(-i (c τ + d))`
-normalization via {name}`Complex.sqrt_neg_I_mul`). -/
+{forward_lean}`Complex.sqrt ((c : ℂ) * τ + d)` (so $`-1/4` converts from Apostol's
+$`\sqrt{-i (c \tau + d)}` normalization via {name}`Complex.sqrt_neg_I_mul`). -/
 theorem eta_smul_of_c_pos (γ : SL(2, ℤ)) (hc : 0 < γ 1 0) (τ : ℍ) :
     η (γ • τ : ℍ) =
       cexp (π * I *
@@ -151,7 +154,7 @@ theorem etaMultiplier_of_c_neg (γ : SL(2, ℤ)) (hc : γ 1 0 < 0) :
 $$`\varepsilon(\gamma) = \exp\!\left(\pi i \left(\frac{a + d}{12 c} - \operatorname{sgn}(c)\left(s(d, |c|) + \frac{1}{4}\right)\right)\right),`
 normalized with respect to the principal square root {forward_lean}`Complex.sqrt ((c : ℂ) * τ + d)`
 in {name}`eta_smul` (so $`-\operatorname{sgn}(c) / 4` converts from Rademacher–Grosswald's
-`√((c τ + d) / (i sgn c))` branch convention). -/
+$`\sqrt{(c \tau + d) / (i \operatorname{sgn}(c))}` branch convention). -/
 theorem etaMultiplier_of_c_ne_zero (γ : SL(2, ℤ)) (hc : γ 1 0 ≠ 0) :
     etaMultiplier γ =
       cexp (π * I *

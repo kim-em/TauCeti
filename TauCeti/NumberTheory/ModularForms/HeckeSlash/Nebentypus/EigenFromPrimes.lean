@@ -7,40 +7,47 @@ module
 
 public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.Composite
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Recurrence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigen at the primes is eigen at the composite indices
 
-A cusp form of nebentypus `χ` that is an eigenvector of the `Γ₀(N)` Hecke ring at the generator
-`T_p` of every prime `p ∤ N` is an eigenvector at `heckeTCompositeGamma0 N n` for *every* `n`
-coprime to `N`. Eigen-ness away from the level is therefore determined by the good primes alone,
-which is what makes a full eigenvalue system available from prime data: a coefficient recurrence,
-a diagonalisation or a spectral argument each produce the eigen-property one prime at a time.
+A cusp form of nebentypus $`\chi` that is an eigenvector of the $`\Gamma_0(N)` Hecke ring at the
+generator $`T_p` of every prime $`p \nmid N` is an eigenvector at
+$`\operatorname{heckeTCompositeGamma0}(N, n)` for _every_ $`n` coprime to $`N`. Eigen-ness away from
+the level is therefore determined by the good primes alone, which is what makes a full eigenvalue
+system available from prime data: a coefficient recurrence, a diagonalisation or a spectral argument
+each produce the eigen-property one prime at a time.
 
-Two identities carry it to the composite indices. `heckeTCompositeGamma0_prime_pow` identifies the
-composite at a prime power with the Diamond–Shurman recurrence family, and
-`heckeTCompositeGamma0_mul_of_coprime` factors a general index into its prime powers. Since
-`heckeRingHomCuspCharSpace` is a *ring* homomorphism, the ring elements acting on a fixed form by a
-scalar are closed under products, which carries the eigen-property along both; along the prime
-powers the recurrence contributes the term `(p • S_p) · T_{p^r}`, whose scalar action is the
-nebentypus (`heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_succ_succ`).
+Two identities carry it to the composite indices.
+{name (full := HeckeRing.GL2.heckeTCompositeGamma0_prime_pow)}`heckeTCompositeGamma0_prime_pow`
+identifies the composite at a prime power with the Diamond–Shurman recurrence family, and
+{name (full := HeckeRing.GL2.heckeTCompositeGamma0_mul_of_coprime)}`heckeTCompositeGamma0_mul_of_coprime`
+factors a general index into its prime powers. Since
+{forward_lean (ns := HeckeRing.GL2)}`heckeRingHomCuspCharSpace` is a _ring_ homomorphism, the ring
+elements acting on a fixed form by a scalar are closed under products, which carries the
+eigen-property along both; along the prime powers the recurrence contributes the term
+$`(p \cdot S_p) \cdot T_{p^r}`, whose scalar action is the nebentypus
+({name (full := HeckeRing.GL2.heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_succ_succ)}`heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_succ_succ`).
 
 If the form is an eigenvector at the bad primes as well, the same argument covers every index
-(the index `0` is the identity). At a bad prime the recurrence family is a power of `T_p`; the
+(the index $`0` is the identity). At a bad prime the recurrence family is a power of $`T_p`; the
 same coprime multiplication law then assembles arbitrary mixtures of good and bad prime-power
 blocks.
 
 ## Main results
 
-* `HeckeRing.GL2.exists_smul_heckeTCompositeGamma0_of_forall_prime_of_coprime`: the
+* {forward}`HeckeRing.GL2.exists_smul_heckeTCompositeGamma0_of_forall_prime_of_coprime`: the
   eigen-property spreads from the good primes to every good index.
-* `HeckeRing.GL2.exists_smul_heckeTCompositeGamma0_of_forall_prime`: eigen-relations at every
-  prime, including those dividing the level, spread to every index.
+* {forward}`HeckeRing.GL2.exists_smul_heckeTCompositeGamma0_of_forall_prime`: eigen-relations at
+  every prime, including those dividing the level, spread to every index.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §5.8.
-* [T. Miyake, *Modular forms*][miyake1989], §4.5.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §5.8.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §4.5.
 -/
 
 public section
@@ -53,9 +60,9 @@ namespace HeckeRing.GL2
 
 variable {N : ℕ} [NeZero N] {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ}
 
-/-- A product of two Hecke-ring elements that each act on `F` by a scalar acts on `F` by a
-scalar. This is the only closure property the spreading argument needs, and it holds because
-`heckeRingHomCuspCharSpace` is a ring homomorphism. -/
+/-- A product of two Hecke-ring elements that each act on {lean}`F` by a scalar acts on {lean}`F` by
+a scalar. This is the only closure property the spreading argument needs, and it holds because
+{name}`heckeRingHomCuspCharSpace` is a ring homomorphism. -/
 private theorem exists_smul_mul {F : cuspFormCharSpace k χ}
     {x y : 𝕋 (Delta0 N) ((Gamma0 N).map (mapGL ℚ)) ℤ}
     (hx : ∃ c : ℂ, heckeRingHomCuspCharSpace k χ x F = c • F)
@@ -65,7 +72,7 @@ private theorem exists_smul_mul {F : cuspFormCharSpace k χ}
   obtain ⟨b, hb⟩ := hy
   exact ⟨a * b, by rw [map_mul, mul_apply_eq_comp, hb, map_smul, ha, smul_smul, mul_comm]⟩
 
-/-- A power of a Hecke-ring element acting on `F` by a scalar again acts by a scalar. -/
+/-- A power of a Hecke-ring element acting on {lean}`F` by a scalar again acts by a scalar. -/
 private theorem exists_smul_pow {F : cuspFormCharSpace k χ}
     {x : 𝕋 (Delta0 N) ((Gamma0 N).map (mapGL ℚ)) ℤ}
     (hx : ∃ c : ℂ, heckeRingHomCuspCharSpace k χ x F = c • F) (v : ℕ) :
@@ -76,8 +83,8 @@ private theorem exists_smul_pow {F : cuspFormCharSpace k χ}
       rw [pow_succ]
       exact exists_smul_mul ih hx
 
-/-- The eigen-property at the generator `T_p` of a good prime spreads along the recurrence family
-to every `T_{p^v}`. The `r + 2` step is the Diamond–Shurman recurrence, whose scalar term acts
+/-- The eigen-property at the generator $`T_p` of a good prime spreads along the recurrence family
+to every $`T_{p^v}`. The $`r + 2` step is the Diamond–Shurman recurrence, whose scalar term acts
 through the nebentypus. -/
 private theorem exists_smul_heckeTGeneratorRecGamma0 {F : cuspFormCharSpace k χ} {p : ℕ}
     (hpN : Nat.Coprime p N)
@@ -98,13 +105,13 @@ private theorem exists_smul_heckeTGeneratorRecGamma0 {F : cuspFormCharSpace k χ
         map_smul, hc, smul_smul, sub_smul]
       ring_nf
 
-/-- **Eigen at every good prime is eigen at every good index.** If the Hecke-ring generator at
-every prime `p ∤ N` acts on `F ∈ S_k(N, χ)` by a scalar, then so does `heckeTCompositeGamma0 N n`
-at every `n` coprime to `N`.
+/-- *Eigen at every good prime is eigen at every good index.* If the Hecke-ring generator at every
+prime $`p \nmid N` acts on $`F \in S_k(N, \chi)` by a scalar, then so does
+{lean}`heckeTCompositeGamma0 N n` at every {lean}`n` coprime to {lean}`N`.
 
 This is what makes an eigenvalue system away from the level available from prime data: a form
 satisfying the hypothesis has a scalar at each good index, and choosing one at each index is a
-complete eigenvalue system in the sense `EigenformAwayFromLevel` asks for. -/
+complete eigenvalue system in the sense {forward}`HeckeRing.GL2.EigenformAwayFromLevel` asks for. -/
 theorem exists_smul_heckeTCompositeGamma0_of_forall_prime_of_coprime
     {F : cuspFormCharSpace k χ}
     (h : ∀ p : ℕ, p.Prime → Nat.Coprime p N →
@@ -123,14 +130,14 @@ theorem exists_smul_heckeTCompositeGamma0_of_forall_prime_of_coprime
     rw [Nat.coprime_mul_iff_left] at hnN
     exact exists_smul_mul (iha hnN.1) (ihb hnN.2)
 
-/-- **Eigen at every prime is eigen at every index.** If the Hecke-ring generator at every
-prime acts on `F ∈ S_k(N, χ)` by a scalar, then so does `heckeTCompositeGamma0 N n` for every
-index `n` (at `n = 0` the operator is the identity).
+/-- *Eigen at every prime is eigen at every index.* If the Hecke-ring generator at every prime acts
+on $`F \in S_k(N, \chi)` by a scalar, then so does {lean}`heckeTCompositeGamma0 N n` for every index
+{lean}`n` (at $`n = 0` the operator is the identity).
 
 At a good prime the prime-power blocks follow the Diamond–Shurman recurrence. At a prime dividing
-the level the scalar term vanishes, so the block is a power of `T_p`. Coprime products, including
+the level the scalar term vanishes, so the block is a power of $`T_p`. Coprime products, including
 products of good and bad prime powers, are assembled by
-`heckeTCompositeGamma0_mul_of_coprime`. -/
+{name}`heckeTCompositeGamma0_mul_of_coprime`. -/
 theorem exists_smul_heckeTCompositeGamma0_of_forall_prime {F : cuspFormCharSpace k χ}
     (h : ∀ p : ℕ, p.Prime →
       ∃ c : ℂ, heckeRingHomCuspCharSpace k χ (heckeTGeneratorGamma0 N p) F = c • F)

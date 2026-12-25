@@ -9,31 +9,37 @@ public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Independence
 
 import Mathlib.Tactic.Group
 import TauCeti.GroupTheory.DoubleCoset.Normalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating a double-coset slash sum
 
-Let `g` normalize `Γ₁` and `Γ₂`, and suppose that conjugation by `g` carries the double coset
-`Γ₁ δ Γ₂` into itself, i.e. `g⁻¹ δ g ∈ Γ₁ δ Γ₂`. Then conjugation by `g` permutes the right cosets
-`Γ₁ aᵥ` that `Γ₁ δ Γ₂` decomposes into, `Γ₁ aᵥ ↦ Γ₁ (g⁻¹ aᵥ g)`, and so for a `Γ₁`-invariant `f`
+Let $`g` normalize $`\Gamma_1` and $`\Gamma_2`, and suppose that conjugation by $`g` carries the
+double coset $`\Gamma_1 \delta \Gamma_2` into itself, i.e.
+$`g^{-1} \delta g \in \Gamma_1 \delta \Gamma_2`. Then conjugation by $`g` permutes the right cosets
+$`\Gamma_1 a_v` that $`\Gamma_1 \delta \Gamma_2` decomposes into,
+$`\Gamma_1 a_v \mapsto \Gamma_1 (g^{-1} a_v g)`, and so for a $`\Gamma_1`-invariant $`f`
 
-`(∑ᵥ f ∣[k] aᵥ) ∣[k] g = ∑ᵥ (f ∣[k] g) ∣[k] (g⁻¹ aᵥ g)`.
+$`\left(\sum_v f \mid_k a_v\right) \mid_k g = \sum_v (f \mid_k g) \mid_k (g^{-1} a_v g)`.
 
-The right-hand side is again the slash sum of `Γ₁ δ Γ₂`, now applied to `f ∣[k] g`, which is
-`Γ₁`-invariant because `g` normalizes `Γ₁`: the slash by `g` intertwines the Hecke operator
-`[Γ₁ δ Γ₂]` with itself. This is the mechanism by which an operator given by an element of the
-normalizer — an Atkin–Lehner or Fricke involution of `Γ₀(N)`, say — commutes with the Hecke
-operators whose double cosets it fixes.
+The right-hand side is again the slash sum of $`\Gamma_1 \delta \Gamma_2`, now applied to
+$`f \mid[k] g`, which is $`\Gamma_1`-invariant because $`g` normalizes $`\Gamma_1`: the slash by
+$`g` intertwines the Hecke operator $`[\Gamma_1 \delta \Gamma_2]` with itself. This is the mechanism
+by which an operator given by an element of the normalizer — an Atkin–Lehner or Fricke involution of
+$`\Gamma_0(N)`, say — commutes with the Hecke operators whose double cosets it fixes.
 
 ## Main results
 
-* `HeckeRing.GL2.heckeSlashSum_slash_of_mem_normalizer`: for `g` normalizing `Γ₁` and `Γ₂` with
-  `g⁻¹ δ g ∈ Γ₁ δ Γ₂`, `heckeSlashSum k D f ∣[k] g = heckeSlashSum k D (f ∣[k] g)`.
+* {forward}`HeckeRing.GL2.heckeSlashSum_slash_of_mem_normalizer`: for $`g` normalizing $`\Gamma_1`
+  and $`\Gamma_2` with $`g^{-1} \delta g \in \Gamma_1 \delta \Gamma_2`,
+  $`\operatorname{heckeSlashSum}(k, D, f) \mid_k g = \operatorname{heckeSlashSum}(k, D, f \mid_k g)`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.4.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.4.
 -/
 
 public section
@@ -50,14 +56,15 @@ variable (k : ℤ) {Δ : Submonoid (GL (Fin 2) ℚ)} {Γ₁ Γ₂ : Subgroup (GL
 
 attribute [local instance] fintypeDecompQuotient
 
-/-- **The slash by an element of the normalizers commutes with a Hecke operator whose double
-coset it fixes.** If `g` normalizes `Γ₁` and `Γ₂` and `g⁻¹ δ g ∈ Γ₁ δ Γ₂`, where `δ` represents
-`D`, then for every `Γ₁`-invariant `f`,
+/-- *The slash by an element of the normalizers commutes with a Hecke operator whose double coset it
+fixes.* If {lean}`g` normalizes {lean}`Γ₁` and {lean}`Γ₂` and
+$`g^{-1} \delta g \in \Gamma_1 \delta \Gamma_2`, where $`\delta` represents {lean}`D`, then for
+every {lean}`Γ₁`-invariant {lean}`f`,
 
-`heckeSlashSum k D f ∣[k] g = heckeSlashSum k D (f ∣[k] g)`.
+{lean}`heckeSlashSum k D f ∣[k] g = heckeSlashSum k D (f ∣[k] g)`.
 
-No positivity is asked of `g`: the slash action of `GL(2, ℚ)` is a monoid action whatever the
-sign of the determinant, and that is all the comparison uses. -/
+No positivity is asked of {lean}`g`: the slash action of $`\operatorname{GL}(2, \mathbb{Q})` is a
+monoid action whatever the sign of the determinant, and that is all the comparison uses. -/
 theorem heckeSlashSum_slash_of_mem_normalizer
     (hg₁ : g ∈ Subgroup.normalizer (Γ₁ : Set (GL (Fin 2) ℚ)))
     (hg₂ : g ∈ Subgroup.normalizer (Γ₂ : Set (GL (Fin 2) ℚ)))

@@ -7,33 +7,37 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Primitive
 public import TauCeti.NumberTheory.ModularForms.CuspComplementDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cusp--Eisenstein decomposition for congruence subgroups
 
-Let `Γ` be a subgroup of `SL(2, ℤ)` containing the principal congruence subgroup `Γ(N)`, such as
-`Γ₁(N)` (via `CongruenceSubgroup.Gamma_le_Gamma1`) or `Γ₀(N)`. In weight at least three, the
-Eisenstein subspace for `Γ` is the space of forms whose restriction to `Γ(N)` belongs to the span
-of the primitive residue-class Eisenstein series. This file proves that it is complementary to
-the cusp forms.
+Let $`\Gamma` be a subgroup of $`\operatorname{SL}(2, \mathbb{Z})` containing the principal
+congruence subgroup $`\Gamma(N)`, such as $`\Gamma_1(N)` (via
+{name}`CongruenceSubgroup.Gamma_le_Gamma1`) or $`\Gamma_0(N)`. In weight at least three, the
+Eisenstein subspace for $`\Gamma` is the space of forms whose restriction to $`\Gamma(N)` belongs to
+the span of the primitive residue-class Eisenstein series. This file proves that it is complementary
+to the cusp forms.
 
-The decomposition descends from the corresponding decomposition for `Γ(N)` by
-`ModularForm.isCompl_comap_restrictₗ_cuspFormSubmodule`, since the primitive
-Eisenstein span is stable under slashing by `SL(2, ℤ)`: the slash transformation formula sends the
-series with residue `a` to the series whose residue is the right translate of `a`.
+The decomposition descends from the corresponding decomposition for $`\Gamma(N)` by
+{name}`ModularForm.isCompl_comap_restrictₗ_cuspFormSubmodule`, since the primitive Eisenstein span
+is stable under slashing by $`\operatorname{SL}(2, \mathbb{Z})`: the slash transformation formula
+sends the series with residue $`a` to the series whose residue is the right translate of $`a`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.gammaSlashₗ_eisensteinSeriesMF`: integral slash operators permute
-  the primitive residue-class Eisenstein generators.
-* `TauCeti.EisensteinSeries.congruenceEisensteinSubspace`: the Eisenstein subspace of `M_k(Γ)`
-  detected after restriction to `Γ(N)`.
-* `TauCeti.EisensteinSeries.isCompl_congruenceEisensteinSubspace_cuspFormSubmodule`: the
-  cusp--Eisenstein decomposition of `M_k(Γ)` in weight at least three.
+* {forward}`TauCeti.EisensteinSeries.gammaSlashₗ_eisensteinSeriesMF`: integral slash operators
+  permute the primitive residue-class Eisenstein generators.
+* {forward}`TauCeti.EisensteinSeries.congruenceEisensteinSubspace`: the Eisenstein subspace of
+  $`M_k(\Gamma)` detected after restriction to $`\Gamma(N)`.
+* {forward}`TauCeti.EisensteinSeries.isCompl_congruenceEisensteinSubspace_cuspFormSubmodule`: the
+  cusp--Eisenstein decomposition of $`M_k(\Gamma)` in weight at least three.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Section 4.2.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Section 4.2.
 -/
 
 public noncomputable section
@@ -65,7 +69,8 @@ theorem gammaSlashₗ_eisensteinSeriesMF (hk : 3 ≤ k) (a : Fin 2 → ZMod N) (
   rw [coe_gammaSlashₗ, coe_eisensteinSeriesMF, coe_eisensteinSeriesMF,
     eisensteinSeries_slash_mapGL]
 
-/-- The primitive Eisenstein span of `M_k(Γ(N))` is stable under slashing by `SL(2, ℤ)`. -/
+/-- The primitive Eisenstein span of $`M_k(\Gamma(N))` is stable under slashing by
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem gammaSlashₗ_mem_primitiveEisensteinSubspace (hk : 3 ≤ k) (γ : SL(2, ℤ))
     {f : ModularForm ((Gamma N).map (mapGL ℝ)) k} (hf : f ∈ primitiveEisensteinSubspace N hk) :
     gammaSlashₗ γ f ∈ primitiveEisensteinSubspace N hk := by
@@ -77,20 +82,21 @@ theorem gammaSlashₗ_mem_primitiveEisensteinSubspace (hk : 3 ≤ k) (γ : SL(2,
     exact mem_primitiveEisensteinSubspace hk _
   exact hle hf
 
-/-- The Eisenstein subspace of `M_k(Γ)`, for a subgroup `Γ` of `SL(2, ℤ)` containing `Γ(N)`, in
-weight at least three: a form belongs to it exactly when its restriction to `Γ(N)` belongs to the
-primitive residue-class Eisenstein span. -/
+/-- The Eisenstein subspace of $`M_k(\Gamma)`, for a subgroup {lean}`Γ` of
+$`\operatorname{SL}(2, \mathbb{Z})` containing $`\Gamma(N)`, in weight at least three: a form
+belongs to it exactly when its restriction to $`\Gamma(N)` belongs to the primitive residue-class
+Eisenstein span. -/
 def congruenceEisensteinSubspace (hΓ : Gamma N ≤ Γ) (hk : 3 ≤ k) :
     Submodule ℂ (ModularForm (Γ.map (mapGL ℝ)) k) :=
   (primitiveEisensteinSubspace N hk).comap (ModularForm.restrictₗ _ ℂ (Subgroup.map_mono hΓ))
 
-/-- The defining pullback of the primitive Eisenstein span along restriction to `Γ(N)`. -/
+/-- The defining pullback of the primitive Eisenstein span along restriction to $`\Gamma(N)`. -/
 theorem congruenceEisensteinSubspace_def (hΓ : Gamma N ≤ Γ) (hk : 3 ≤ k) :
     congruenceEisensteinSubspace hΓ hk =
       (primitiveEisensteinSubspace N hk).comap (ModularForm.restrictₗ _ ℂ (Subgroup.map_mono hΓ)) :=
   (rfl)
 
-/-- Membership in the Eisenstein subspace of `M_k(Γ)` is detected after restriction to the
+/-- Membership in the Eisenstein subspace of $`M_k(\Gamma)` is detected after restriction to the
 principal congruence subgroup. -/
 theorem mem_congruenceEisensteinSubspace_iff (hΓ : Gamma N ≤ Γ) (hk : 3 ≤ k)
     (f : ModularForm (Γ.map (mapGL ℝ)) k) :
@@ -98,8 +104,9 @@ theorem mem_congruenceEisensteinSubspace_iff (hΓ : Gamma N ≤ Γ) (hk : 3 ≤ 
       ModularForm.restrict (Subgroup.map_mono hΓ) f ∈ primitiveEisensteinSubspace N hk := by
   rw [congruenceEisensteinSubspace_def, Submodule.mem_comap, ModularForm.restrictₗ_apply]
 
-/-- The cusp--Eisenstein decomposition on a subgroup `Γ` of `SL(2, ℤ)` containing `Γ(N)`, in
-weight at least three. For `Γ₁(N)`, take `hΓ := CongruenceSubgroup.Gamma_le_Gamma1 N`. -/
+/-- The cusp--Eisenstein decomposition on a subgroup {lean}`Γ` of
+$`\operatorname{SL}(2, \mathbb{Z})` containing $`\Gamma(N)`, in weight at least three. For
+$`\Gamma_1(N)`, take {lean}`hΓ` to be {lean}`CongruenceSubgroup.Gamma_le_Gamma1 N`. -/
 theorem isCompl_congruenceEisensteinSubspace_cuspFormSubmodule (hΓ : Gamma N ≤ Γ)
     (hk : 3 ≤ k) :
     IsCompl (congruenceEisensteinSubspace hΓ hk) (cuspFormSubmodule (Γ.map (mapGL ℝ)) k) :=
@@ -107,7 +114,7 @@ theorem isCompl_congruenceEisensteinSubspace_cuspFormSubmodule (hΓ : Gamma N �
     (isCompl_primitiveEisensteinSubspace_cuspFormSubmodule hk)
     (fun γ _ _ hf ↦ gammaSlashₗ_mem_primitiveEisensteinSubspace hk γ hf) hΓ
 
-/-- The Eisenstein subspace of `M_k(Γ)` and the cusp-form submodule have zero intersection in
+/-- The Eisenstein subspace of $`M_k(\Gamma)` and the cusp-form submodule have zero intersection in
 weight at least three. -/
 theorem disjoint_congruenceEisensteinSubspace_cuspFormSubmodule (hΓ : Gamma N ≤ Γ)
     (hk : 3 ≤ k) :
@@ -115,8 +122,8 @@ theorem disjoint_congruenceEisensteinSubspace_cuspFormSubmodule (hΓ : Gamma N �
       (cuspFormSubmodule (Γ.map (mapGL ℝ)) k) :=
   (isCompl_congruenceEisensteinSubspace_cuspFormSubmodule hΓ hk).disjoint
 
-/-- In weight at least three, the Eisenstein subspace of `M_k(Γ)` and the cusp forms together
-span all modular forms on `Γ`. -/
+/-- In weight at least three, the Eisenstein subspace of $`M_k(\Gamma)` and the cusp forms together
+span all modular forms on {lean}`Γ`. -/
 theorem sup_congruenceEisensteinSubspace_cuspFormSubmodule_eq_top (hΓ : Gamma N ≤ Γ)
     (hk : 3 ≤ k) :
     congruenceEisensteinSubspace hΓ hk ⊔ cuspFormSubmodule (Γ.map (mapGL ℝ)) k = ⊤ :=

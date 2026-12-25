@@ -8,55 +8,69 @@ module
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Holomorphic
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Cusps
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The upper-triangular Hecke operator on `M_k(Γ₁(N))` and `S_k(Γ₁(N))`
+# The upper-triangular Hecke operator on $`M_k(\Gamma_1(N))` and $`S_k(\Gamma_1(N))`
 
-The three analytic inputs for `heckeSlashUpperTri` are in place — holomorphy
-(`UpperTri/Holomorphic.lean`), boundedness and vanishing at every cusp (`UpperTri/Cusps.lean`),
-and `UpperTri/Invariance.lean` supplies the missing algebraic one: at `p ∣ N` the sum preserves
-`Γ₁(N)`-invariance. This file assembles them
-into the operator itself, a `ℂ`-linear endomorphism of `ModularForm ((Gamma1 N).map (mapGL ℝ)) k`
-and of `CuspForm ((Gamma1 N).map (mapGL ℝ)) k`. Nebentypus preservation and the `q`-expansion
-recurrence for the canonical `heckeTNat` operator are recorded at every level-supported index in
-`HeckeSlash/LevelSupported.lean`.
+The three analytic inputs for {forward_lean (ns := HeckeRing.GL2)}`heckeSlashUpperTri` are in place
+— holomorphy ({module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Holomorphic`),
+boundedness and vanishing at every cusp
+({module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Cusps`), and
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Invariance` supplies the missing
+algebraic one: at $`p \mid N` the sum preserves $`\Gamma_1(N)`-invariance. This file assembles them
+into the operator itself, a $`\mathbb{C}`-linear endomorphism of
+{forward_lean (ns := HeckeRing.GL2)}`ModularForm ((CongruenceSubgroup.Gamma1 N).map (Matrix.SpecialLinearGroup.mapGL ℝ)) k`
+and of
+{forward_lean (ns := HeckeRing.GL2)}`CuspForm ((CongruenceSubgroup.Gamma1 N).map (Matrix.SpecialLinearGroup.mapGL ℝ)) k`.
+Nebentypus preservation and the $`q`-expansion recurrence for the canonical
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.LevelSupported")}`HeckeRing.GL2.heckeTNat`
+operator are recorded at every level-supported index in
+{module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.LevelSupported`.
 
-This is the Hecke operator at a level divisible by `p`. When `p` is prime,
-the classical `Tₚ` for `p ∤ N` needs one further coset representative and is not built here;
-at `p ∣ N` the classical `Tₚ` *is* this operator, which is why the corresponding prime Hecke
-recurrence carries no `χ(p) p^{k-1}` term. Following Miyake, Diamond–Shurman and Shimura, no
-separate `Uₚ` is introduced.
+This is the Hecke operator at a level divisible by $`p`. When $`p` is prime,
+the classical $`T_p` for $`p \nmid N` needs one further coset representative and is not built here;
+at $`p \mid N` the classical $`T_p` _is_ this operator, which is why the corresponding prime Hecke
+recurrence carries no $`\chi(p) p^{k-1}` term. Following Miyake, Diamond–Shurman and Shimura, no
+separate $`U_p` is introduced.
 
 ## Where the level enters
 
-`HeckeSlash/ModularForm.lean` already descends the *general double-coset* sum to forms, but only
-at level `𝒮ℒ`, where invariance is Shimura's Proposition 3.37 and no congruence condition is
-involved. Neither file implies the other: that one has an arbitrary double coset and the full
-modular group, this one has a fixed family of representatives and a congruence subgroup, and it
-is the congruence condition `p ∣ N` that makes the upper-triangular representatives suffice.
+{module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.ModularForm` already descends the
+_general double-coset_ sum to forms, but only at level $`\mathcal{S}\mathcal{L}`, where invariance
+is Shimura's Proposition 3.37 and no congruence condition is involved. Neither file implies the
+other: that one has an arbitrary double coset and the full modular group, this one has a fixed
+family of representatives and a congruence subgroup, and it is the congruence condition $`p \mid N`
+that makes the upper-triangular representatives suffice.
 
-The cusp conditions ask for `Subgroup.IsArithmetic` on the level, which `(Gamma1 N).map (mapGL ℝ)`
-carries through `CongruenceSubgroup.instFiniteIndexGamma1` once `N ≠ 0`. Invariance is carried
-rationally throughout `UpperTri/Invariance.lean`, so the one place the `ℚ`/`ℝ` bridge is needed
-is `ModularForm.rat_slash_mapGL`, from `ModularForms/SlashActionRat.lean`.
+The cusp conditions ask for {name}`Subgroup.IsArithmetic` on the level, which
+{forward_lean (ns := HeckeRing.GL2)}`(CongruenceSubgroup.Gamma1 N).map (Matrix.SpecialLinearGroup.mapGL ℝ)`
+carries through {name}`CongruenceSubgroup.instFiniteIndexGamma1` once $`N \ne 0`. Invariance is
+carried rationally throughout
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Invariance`, so the one place the
+$`\mathbb{Q}`/$`\mathbb{R}` bridge is needed is {name}`ModularForm.rat_slash_mapGL`, from
+{module}`TauCeti.NumberTheory.ModularForms.SlashActionRat`.
 
 ## Main definitions
 
-* `HeckeRing.GL2.heckeSlashUpperTriModularFormEnd`: the operator on `M_k(Γ₁(N))`, bundled as a
-  `Module.End ℂ`.
-* `HeckeRing.GL2.heckeSlashUpperTriCuspFormEnd`: the operator on `S_k(Γ₁(N))` — the statement
-  that it preserves cuspidality.
+* {forward}`HeckeRing.GL2.heckeSlashUpperTriModularFormEnd`: the operator on $`M_k(\Gamma_1(N))`,
+  bundled as a {lean}`Module.End ℂ`.
+* {forward}`HeckeRing.GL2.heckeSlashUpperTriCuspFormEnd`: the operator on $`S_k(\Gamma_1(N))` — the
+  statement that it preserves cuspidality.
 
 ## Main results
 
-* `HeckeRing.GL2.coe_heckeSlashUpperTriModularFormEnd`,
-  `HeckeRing.GL2.coe_heckeSlashUpperTriCuspFormEnd`: both are `heckeSlashUpperTri` on underlying
-  functions.
+* {forward}`HeckeRing.GL2.coe_heckeSlashUpperTriModularFormEnd`,
+  {forward}`HeckeRing.GL2.coe_heckeSlashUpperTriCuspFormEnd`: both are
+  {forward_lean (ns := HeckeRing.GL2)}`heckeSlashUpperTri` on underlying functions.
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §5.2–5.3.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.5.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
+  §5.2–5.3.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.5.
 -/
 
 public section
@@ -71,11 +85,11 @@ variable {N p : ℕ} (k : ℤ)
 
 variable [NeZero N]
 
-/-- **The upper-triangular sum acting on modular forms of level `Γ₁(N)`**, for `p ∣ N`.
-Invariance is `heckeSlashUpperTri_slash_mapGL_of_mem_Gamma1`, holomorphy is
-`mdifferentiable_heckeSlashUpperTri`, and boundedness at the cusps is
-`isBoundedAt_heckeSlashUpperTri`. The public interface is the bundled
-`heckeSlashUpperTriModularFormEnd`. -/
+/-- *The upper-triangular sum acting on modular forms of level $`\Gamma_1(N)`*, for $`p \mid N`.
+Invariance is {name}`heckeSlashUpperTri_slash_mapGL_of_mem_Gamma1`, holomorphy is
+{name}`mdifferentiable_heckeSlashUpperTri`, and boundedness at the cusps is
+{name}`isBoundedAt_heckeSlashUpperTri`. The public interface is the bundled
+{forward}`heckeSlashUpperTriModularFormEnd`. -/
 private noncomputable def heckeSlashUpperTriModularForm (hpN : p ∣ N)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ModularForm ((Gamma1 N).map (mapGL ℝ)) k where
@@ -93,7 +107,7 @@ private lemma coe_heckeSlashUpperTriModularForm (hpN : p ∣ N)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ⇑(heckeSlashUpperTriModularForm k hpN f) = heckeSlashUpperTri k p f := (rfl)
 
-/-- **The upper-triangular sum acting on cusp forms of level `Γ₁(N)`** — the statement that the
+/-- *The upper-triangular sum acting on cusp forms of level $`\Gamma_1(N)`* — the statement that the
 action preserves cuspidality. Only the vanishing field is new: invariance and holomorphy come
 from the underlying modular form, so neither is proved twice. -/
 private noncomputable def heckeSlashUpperTriCuspForm (hpN : p ∣ N)
@@ -110,8 +124,9 @@ private lemma coe_heckeSlashUpperTriCuspForm (hpN : p ∣ N)
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ⇑(heckeSlashUpperTriCuspForm k hpN f) = heckeSlashUpperTri k p f := (rfl)
 
-/-- **The upper-triangular Hecke operator on `M_k(Γ₁(N))`**, for `p ∣ N`, as a `ℂ`-linear
-endomorphism. Bundling is what lets Hecke operators compose and later carry a ring structure. -/
+/-- *The upper-triangular Hecke operator on $`M_k(\Gamma_1(N))`*, for $`p \mid N`, as a
+$`\mathbb{C}`-linear endomorphism. Bundling is what lets Hecke operators compose and later carry a
+ring structure. -/
 noncomputable def heckeSlashUpperTriModularFormEnd (hpN : p ∣ N) :
     Module.End ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k) where
   toFun := heckeSlashUpperTriModularForm k hpN
@@ -120,7 +135,7 @@ noncomputable def heckeSlashUpperTriModularFormEnd (hpN : p ∣ N) :
   map_smul' c f := by
     ext τ; simp [coe_heckeSlashUpperTriModularForm, heckeSlashUpperTri_smul]
 
-/-- **The upper-triangular Hecke operator on `S_k(Γ₁(N))`**, for `p ∣ N`. -/
+/-- *The upper-triangular Hecke operator on $`S_k(\Gamma_1(N))`*, for $`p \mid N`. -/
 noncomputable def heckeSlashUpperTriCuspFormEnd (hpN : p ∣ N) :
     Module.End ℂ (CuspForm ((Gamma1 N).map (mapGL ℝ)) k) where
   toFun := heckeSlashUpperTriCuspForm k hpN
@@ -129,12 +144,12 @@ noncomputable def heckeSlashUpperTriCuspFormEnd (hpN : p ∣ N) :
   map_smul' c f := by
     ext τ; simp [coe_heckeSlashUpperTriCuspForm, heckeSlashUpperTri_smul]
 
-/-- The operator is `heckeSlashUpperTri` on underlying functions. -/
+/-- The operator is {name}`heckeSlashUpperTri` on underlying functions. -/
 @[simp] lemma coe_heckeSlashUpperTriModularFormEnd (hpN : p ∣ N)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ⇑(heckeSlashUpperTriModularFormEnd k hpN f) = heckeSlashUpperTri k p f := (rfl)
 
-/-- The operator is `heckeSlashUpperTri` on underlying functions. -/
+/-- The operator is {name}`heckeSlashUpperTri` on underlying functions. -/
 @[simp] lemma coe_heckeSlashUpperTriCuspFormEnd (hpN : p ∣ N)
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ⇑(heckeSlashUpperTriCuspFormEnd k hpN f) = heckeSlashUpperTri k p f := (rfl)

@@ -7,34 +7,39 @@ module
 
 public import Mathlib.NumberTheory.Modular
 public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary contour lies in the truncated fundamental domain
 
-The valence-formula contour `fdBoundary H` traces the boundary of the truncated fundamental
-domain, so every point of it lies in that domain's closure. This file records that containment
-and the four coordinate estimates it rests on — a height bound above and below, a bound on the
-real part, and the lower bound on the modulus.
+The valence-formula contour {forward_lean (ns := TauCeti.ModularForm)}`fdBoundary H` traces the
+boundary of the truncated fundamental domain, so every point of it lies in that domain's closure.
+This file records that containment and the four coordinate estimates it rests on — a height bound
+above and below, a bound on the real part, and the lower bound on the modulus.
 
-These are statements about the contour's *geometry* alone. They are separated from the winding
+These are statements about the contour's _geometry_ alone. They are separated from the winding
 theory that first needed them so that consumers wanting only the containment — the excised
 integrability criterion, for instance — need not import winding numbers.
 
 ## Main results
 
-* `TauCeti.ModularForm.fdBoundary_mem_coe_truncatedFundamentalDomain`: the contour lies in the
-  closed truncated fundamental domain.
-* `TauCeti.ModularForm.sqrt_three_div_two_lt_one`: the corner height lies below the apex.
-* `TauCeti.ModularForm.sqrt_three_div_two_le_im_fdBoundary`, `…im_fdBoundary_le`,
-  `…abs_re_fdBoundary_le_half`, `…one_le_norm_fdBoundary`: the four coordinate estimates.
+* {forward}`TauCeti.ModularForm.fdBoundary_mem_coe_truncatedFundamentalDomain`: the contour lies in
+  the closed truncated fundamental domain.
+* {forward}`TauCeti.ModularForm.sqrt_three_div_two_lt_one`: the corner height lies below the apex.
+* {forward}`TauCeti.ModularForm.sqrt_three_div_two_le_im_fdBoundary`,
+  {forward}`TauCeti.ModularForm.im_fdBoundary_le`,
+  {forward}`TauCeti.ModularForm.abs_re_fdBoundary_le_half`,
+  {forward}`TauCeti.ModularForm.one_le_norm_fdBoundary`: the four coordinate estimates.
 
 ## References
 
 The contour geometry follows the fundamental-domain boundary development of AINTLIB's
-`LeanModularForms` (`ForMathlib/FDBoundary.lean`, `FDBoundaryH.lean`, `FDBoundaryPath.lean`),
-ported onto the current Mathlib pin; these declarations were first written in Tau Ceti's
-`Winding/Basic.lean` and are collected here so that consumers needing only the containment do
-not import winding theory.
+LeanModularForms (ForMathlib/FDBoundary.lean, FDBoundaryH.lean, FDBoundaryPath.lean), ported onto
+the current Mathlib pin; these declarations were first written in Tau Ceti's
+{module -checked}`TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.Basic`
+and are collected here so that consumers needing only the containment do not import winding theory.
 -/
 
 public section
@@ -50,7 +55,7 @@ namespace ModularForm
 variable {H t : ℝ}
 
 
-/-- The corner height `√3/2` lies strictly below `1`, the height of the arc's apex. -/
+/-- The corner height $`\sqrt{3}/2` lies strictly below $`1`, the height of the arc's apex. -/
 lemma sqrt_three_div_two_lt_one : Real.sqrt 3 / 2 < 1 := by
   nlinarith [Real.sq_sqrt (by norm_num : (3 : ℝ) ≥ 0), Real.sqrt_nonneg 3]
 
@@ -58,8 +63,8 @@ lemma sqrt_three_div_two_lt_one : Real.sqrt 3 / 2 < 1 := by
 -- `@[simp]` branch selectors already rewrite `fdBoundary` applications to the segment
 -- functions, so these left-hand sides are not in simp normal form.
 
-/-- Every point of the boundary contour, at any parameter, has imaginary part at least `√3/2`,
-provided the height parameter clears the corner row. -/
+/-- Every point of the boundary contour, at any parameter, has imaginary part at least
+$`\sqrt{3}/2`, provided the height parameter clears the corner row. -/
 lemma sqrt_three_div_two_le_im_fdBoundary (hH : Real.sqrt 3 / 2 ≤ H) :
     Real.sqrt 3 / 2 ≤ (fdBoundary H t).im := by
   rcases le_or_gt t 1 with h1 | h1

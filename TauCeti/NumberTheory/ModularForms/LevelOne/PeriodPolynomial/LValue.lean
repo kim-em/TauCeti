@@ -8,44 +8,49 @@ module
 public import TauCeti.NumberTheory.ModularForms.LevelOne.PeriodPolynomial.CuspForm
 public import TauCeti.NumberTheory.ModularForms.LFunction.Period
 import TauCeti.Data.Fin.Rev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coefficients of a period polynomial are critical `L`-values
+# The coefficients of a period polynomial are critical $`L`-values
 
-Let `f` be a cusp form of weight `k = w + 2` on `SL(2, ℤ)`. Expanding `(X - τY)ʷ` in its period
-polynomial `r_f(X, Y) = ∫₀^{i∞} f(τ) (X - τY)ʷ dτ` writes `r_f` in terms of the periods
-`rₙ(f) = ∫₀^{i∞} f(τ) τⁿ dτ = iⁿ⁺¹ Λ(f, n + 1)` (`TauCeti.cuspIntegral_mul_pow_zero_infty`):
+Let $`f` be a cusp form of weight $`k = w + 2` on $`\operatorname{SL}(2, \mathbb{Z})`. Expanding
+$`(X - \tau Y)^w` in its period polynomial
+$`r_f(X, Y) = \int_0^{i\infty} f(\tau) (X - \tau Y)^w \, d\tau` writes $`r_f` in terms of the
+periods $`r_n(f) = \int_0^{i\infty} f(\tau) \tau^n \, d\tau = i^{n+1} \Lambda(f, n + 1)`
+({name}`TauCeti.cuspIntegral_mul_pow_zero_infty`):
 
-`r_f(X, Y) = ∑_{n=0}^{w} (-1)ⁿ (w choose n) iⁿ⁺¹ Λ(f, n + 1) Xʷ⁻ⁿ Yⁿ`.
+$`r_f(X, Y) = \sum_{n=0}^{w} (-1)^n \binom{w}{n} i^{n+1} \Lambda(f, n + 1) X^{w-n} Y^n`.
 
-So the coefficients of `r_f` are, up to nonzero constants, the values of `L(f, s)` at the
-critical integers `s = 1, …, w + 1`. The parity involution `P(X, Y) ↦ P(-X, Y)` multiplies the
-monomial `Xʲ Yʷ⁻ʲ` by `(-1)ʲ`, so the even period polynomial `r_f^+` collects the critical values
-`L(f, n + 1)` with `w - n` even and the odd period polynomial `r_f^-` those with `w - n` odd. In
-particular `r_f^+` vanishes exactly when all the critical values `L(f, n + 1)` with `w - n` even
-vanish, and similarly for `r_f^-`. So a single nonzero value `L(f, w + 1)` makes `r_f^+` nonzero,
-and, for `w ≠ 0`, a single nonzero value `L(f, w)` makes `r_f^-` nonzero. This is the route to the
-nonvanishing of the even and odd period polynomials of a Hecke eigenform: once the weight is large
-enough, both points `w` and `w + 1` lie in the half-plane where the `L`-function of an eigenform
-is an absolutely convergent Euler product.
+So the coefficients of $`r_f` are, up to nonzero constants, the values of $`L(f, s)` at the critical
+integers $`s = 1, \ldots, w + 1`. The parity involution $`P(X, Y) \mapsto P(-X, Y)` multiplies the
+monomial $`X^j Y^{w-j}` by $`(-1)^j`, so the even period polynomial $`r_f^+` collects the critical
+values $`L(f, n + 1)` with $`w - n` even and the odd period polynomial $`r_f^-` those with $`w - n`
+odd. In particular $`r_f^+` vanishes exactly when all the critical values $`L(f, n + 1)` with
+$`w - n` even vanish, and similarly for $`r_f^-`. So a single nonzero value $`L(f, w + 1)` makes
+$`r_f^+` nonzero, and, for $`w \ne 0`, a single nonzero value $`L(f, w)` makes $`r_f^-` nonzero.
+This is the route to the nonvanishing of the even and odd period polynomials of a Hecke eigenform:
+once the weight is large enough, both points $`w` and $`w + 1` lie in the half-plane where the
+$`L`-function of an eigenform is an absolutely convergent Euler product.
 
 ## Main results
 
-* `TauCeti.periodPolynomial_eq_sum`: `r_f` in the monomial basis, with the completed `L`-values
-  `Λ(f, n + 1)` as coefficients.
-* `TauCeti.binaryFormMonomialBasis_repr_periodPolynomial`: the coordinates of `r_f` in the
+* {forward}`TauCeti.periodPolynomial_eq_sum`: $`r_f` in the monomial basis, with the completed
+  $`L`-values $`\Lambda(f, n + 1)` as coefficients.
+* {forward}`TauCeti.binaryFormMonomialBasis_repr_periodPolynomial`: the coordinates of $`r_f` in the
   monomial basis.
-* `TauCeti.evenPeriodPolynomial_eq_zero_iff`, `TauCeti.oddPeriodPolynomial_eq_zero_iff`: `r_f^+`
-  (respectively `r_f^-`) vanishes if and only if `L(f, n + 1) = 0` for every `n ≤ w` with `w - n`
-  even (respectively odd).
-* `TauCeti.evenPeriodPolynomial_ne_zero`, `TauCeti.oddPeriodPolynomial_ne_zero`: `r_f^+ ≠ 0` if
-  `L(f, w + 1) ≠ 0`, and `r_f^- ≠ 0` if `w ≠ 0` and `L(f, w) ≠ 0`.
+* {forward}`TauCeti.evenPeriodPolynomial_eq_zero_iff`,
+  {forward}`TauCeti.oddPeriodPolynomial_eq_zero_iff`: $`r_f^+` (respectively $`r_f^-`) vanishes if
+  and only if $`L(f, n + 1) = 0` for every $`n \le w` with $`w - n` even (respectively odd).
+* {forward}`TauCeti.evenPeriodPolynomial_ne_zero`, {forward}`TauCeti.oddPeriodPolynomial_ne_zero`:
+  $`r_f^+ \ne 0` if $`L(f, w + 1) \ne 0`, and $`r_f^- \ne 0` if $`w \ne 0` and $`L(f, w) \ne 0`.
 
 ## References
 
-* Y. I. Manin, *Periods of parabolic forms and p-adic Hecke series*, Mat. Sb. **92** (1973),
+* Y. I. Manin, _Periods of parabolic forms and p-adic Hecke series_, Mat. Sb. *92* (1973),
   378–401, §1.
-* W. Kohnen and D. Zagier, *Modular forms with rational periods*, in *Modular Forms*
+* W. Kohnen and D. Zagier, _Modular forms with rational periods_, in _Modular Forms_
   (R. A. Rankin, ed.), Ellis Horwood, 1984, 197–249, §1.1.
 -/
 
@@ -58,9 +63,9 @@ namespace TauCeti
 
 variable {k : ℤ} {w : ℕ}
 
-/-- **The period polynomial in the monomial basis.** The coefficient of `Xʲ Yʷ⁻ʲ` in the period
-polynomial of a cusp form `f` of weight `k = w + 2` on `SL(2, ℤ)` is
-`(-1)ʷ⁻ʲ (w choose j) iʷ⁻ʲ⁺¹ Λ(f, w - j + 1)`. -/
+/-- *The period polynomial in the monomial basis.* The coefficient of $`X^j Y^{w-j}` in the period
+polynomial of a cusp form {lean}`f` of weight $`k = w + 2` on $`\operatorname{SL}(2, \mathbb{Z})` is
+$`(-1)^{w-j} \binom{w}{j} i^{w-j+1} \Lambda(f, w - j + 1)`. -/
 theorem periodPolynomial_eq_sum (hk : k = w + 2) (f : CuspForm 𝒮ℒ k) :
     (periodPolynomial hk f : homogeneousSubmodule (Fin 2) ℂ w) = ∑ j : Fin (w + 1),
       ((-1) ^ (w - j : ℕ) * (w.choose j : ℂ) * I ^ (w - j + 1 : ℕ) *
@@ -80,7 +85,7 @@ theorem periodPolynomial_eq_sum (hk : k = w + 2) (f : CuspForm 𝒮ℒ k) :
   rw [LinearMap.comp_apply, periodMap_symbol, h, cuspIntegral_mul_pow_zero_infty (by omega)]
   ring_nf
 
-/-- The coordinates of the period polynomial `r_f` in the monomial basis `Xʲ Yʷ⁻ʲ`. -/
+/-- The coordinates of the period polynomial $`r_f` in the monomial basis $`X^j Y^{w-j}`. -/
 theorem binaryFormMonomialBasis_repr_periodPolynomial (hk : k = w + 2) (f : CuspForm 𝒮ℒ k)
     (j : Fin (w + 1)) :
     (binaryFormMonomialBasis ℂ w).repr (periodPolynomial hk f) j =
@@ -88,8 +93,8 @@ theorem binaryFormMonomialBasis_repr_periodPolynomial (hk : k = w + 2) (f : Cusp
         ModularForm.Λ (by omega) f ((w - j : ℕ) + 1) := by
   rw [periodPolynomial_eq_sum, Module.Basis.repr_sum_self]
 
-/-- A coordinate of `r_f` in the monomial basis vanishes exactly when the corresponding critical
-value of the `L`-function vanishes. -/
+/-- A coordinate of $`r_f` in the monomial basis vanishes exactly when the corresponding critical
+value of the $`L`-function vanishes. -/
 private theorem binaryFormMonomialBasis_repr_periodPolynomial_eq_zero_iff (hk : k = w + 2)
     (f : CuspForm 𝒮ℒ k) (j : Fin (w + 1)) :
     (binaryFormMonomialBasis ℂ w).repr (periodPolynomial hk f) j = 0 ↔
@@ -100,8 +105,8 @@ private theorem binaryFormMonomialBasis_repr_periodPolynomial_eq_zero_iff (hk : 
   exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ (neg_ne_zero.2 one_ne_zero))
     (Nat.cast_ne_zero.2 (Nat.choose_pos hj).ne')) (pow_ne_zero _ I_ne_zero)
 
-/-- **The even period polynomial vanishes exactly when the critical `L`-values `L(f, n + 1)`
-with `w - n` even vanish.** -/
+/-- *The even period polynomial vanishes exactly when the critical $`L`-values $`L(f, n + 1)`
+with $`w - n` even vanish.* -/
 theorem evenPeriodPolynomial_eq_zero_iff (hk : k = w + 2) (f : CuspForm 𝒮ℒ k) :
     evenPeriodPolynomial hk f = 0 ↔
       ∀ n ≤ w, Even (w - n) → ModularForm.L (by omega) f (n + 1) = 0 := by
@@ -113,8 +118,8 @@ theorem evenPeriodPolynomial_eq_zero_iff (hk : k = w + 2) (f : CuspForm 𝒮ℒ 
   · simp [hj, binaryFormMonomialBasis_repr_periodPolynomial_eq_zero_iff]
   · simp [hj]
 
-/-- **The odd period polynomial vanishes exactly when the critical `L`-values `L(f, n + 1)`
-with `w - n` odd vanish.** -/
+/-- *The odd period polynomial vanishes exactly when the critical $`L`-values $`L(f, n + 1)`
+with $`w - n` odd vanish.* -/
 theorem oddPeriodPolynomial_eq_zero_iff (hk : k = w + 2) (f : CuspForm 𝒮ℒ k) :
     oddPeriodPolynomial hk f = 0 ↔
       ∀ n ≤ w, Odd (w - n) → ModularForm.L (by omega) f (n + 1) = 0 := by
@@ -126,14 +131,14 @@ theorem oddPeriodPolynomial_eq_zero_iff (hk : k = w + 2) (f : CuspForm 𝒮ℒ k
   · simp [hj]
   · simp [Nat.not_even_iff_odd.1 hj, binaryFormMonomialBasis_repr_periodPolynomial_eq_zero_iff]
 
-/-- **A nonzero critical value makes the even period polynomial nonzero**: if `L(f, w + 1) ≠ 0`,
-then `r_f^+ ≠ 0`. -/
+/-- *A nonzero critical value makes the even period polynomial nonzero*: if $`L(f, w + 1) \ne 0`,
+then $`r_f^+ \ne 0`. -/
 theorem evenPeriodPolynomial_ne_zero (hk : k = w + 2) (f : CuspForm 𝒮ℒ k)
     (hL : ModularForm.L (by omega) f (w + 1) ≠ 0) : evenPeriodPolynomial hk f ≠ 0 :=
   fun h ↦ hL ((evenPeriodPolynomial_eq_zero_iff hk f).1 h w le_rfl (by simp))
 
-/-- **A nonzero critical value makes the odd period polynomial nonzero**: if `w ≠ 0` and
-`L(f, w) ≠ 0`, then `r_f^- ≠ 0`. -/
+/-- *A nonzero critical value makes the odd period polynomial nonzero*: if $`w \ne 0` and
+$`L(f, w) \ne 0`, then $`r_f^- \ne 0`. -/
 theorem oddPeriodPolynomial_ne_zero (hk : k = w + 2) (f : CuspForm 𝒮ℒ k) (hw : w ≠ 0)
     (hL : ModularForm.L (by omega) f w ≠ 0) : oddPeriodPolynomial hk f ≠ 0 := by
   refine fun h ↦ hL ?_

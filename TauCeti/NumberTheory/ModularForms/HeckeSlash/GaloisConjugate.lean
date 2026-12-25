@@ -8,19 +8,22 @@ module
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.BadPrime.Eigenvector
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.FunctionField.GaloisConjugate
 import TauCeti.NumberTheory.MulChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke eigenvectors under Galois conjugation
 
-For a cusp form of nebentypus `χ`, applying an automorphism `σ` of `ℂ` to its
-`q`-expansion carries the relation `Tₚ f = c • f` to `Tₚ g = σ(c) • g` at every prime,
-including the primes dividing the level
-(`HeckeRing.GL2.heckeTCuspNat_eq_smul_iff_of_qExpansion_eq_map`). This supplies the
-Hecke compatibility needed to construct Galois conjugates of newforms.
+For a cusp form of nebentypus $`\chi`, applying an automorphism $`\sigma` of $`\mathbb{C}` to its
+$`q`-expansion carries the relation $`T_p f = c \cdot f` to $`T_p g = \sigma(c) \cdot g` at every
+prime, including the primes dividing the level
+({forward}`HeckeRing.GL2.heckeTCuspNat_eq_smul_iff_of_qExpansion_eq_map`). This supplies the Hecke
+compatibility needed to construct Galois conjugates of newforms.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §6.5.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §6.5.
 -/
 
 public section
@@ -32,10 +35,10 @@ variable {N : ℕ} [NeZero N] {k : ℤ}
 
 namespace HeckeRing.GL2
 
-/-- **Hecke eigenvectors are carried to Hecke eigenvectors by conjugation.** Let `f ∈ S_k(N, χ)`
-and let `g` be a cusp form on `Γ₁(N)` whose `q`-expansion is that of `f` with an automorphism `σ`
-of `ℂ` applied to every coefficient. At every prime `p`, dividing the level or not,
-`Tₚ g = σ(c) • g` if and only if `Tₚ f = c • f`. -/
+/-- *Hecke eigenvectors are carried to Hecke eigenvectors by conjugation.* Let $`f \in S_k(N, \chi)`
+and let {lean}`g` be a cusp form on $`\Gamma_1(N)` whose $`q`-expansion is that of {lean}`f` with an
+automorphism {name}`σ` of $`\mathbb{C}` applied to every coefficient. At every prime {lean}`p`,
+dividing the level or not, $`T_p g = \sigma(c) \cdot g` if and only if $`T_p f = c \cdot f`. -/
 theorem heckeTCuspNat_eq_smul_iff_of_qExpansion_eq_map {χ : (ZMod N)ˣ →* ℂˣ}
     {f g : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ) {σ : ℂ ≃+* ℂ}
     (hfg : qExpansion 1 g = PowerSeries.map (σ : ℂ →+* ℂ) (qExpansion 1 f)) {p : ℕ}

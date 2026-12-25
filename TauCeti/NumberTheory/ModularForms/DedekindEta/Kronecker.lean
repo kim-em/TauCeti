@@ -12,63 +12,83 @@ import TauCeti.Algebra.Ring.Int.Parity
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ModularGroup
 import TauCeti.NumberTheory.LegendreSymbol.ZModChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kronecker-symbol form of the eta multiplier
 
-`TauCeti.NumberTheory.ModularForms.DedekindEta.Transformation` defines the eta multiplier
-`ε(γ) = TauCeti.ModularForm.etaMultiplier γ`, the 24th root of unity with
-`η(γ τ) = ε(γ) √(c τ + d) η(τ)` on the upper half-plane for the principal square root, and
-evaluates it through the Dedekind sum `s(d, c)`. That value does not exhibit the quadratic
-character hidden in `ε`. This file proves the **Kronecker-symbol form** of the multiplier: for
-`γ = (a b; c d) ∈ SL(2, ℤ)` and `e(x) = exp(2 π i x)`,
+{module}`TauCeti.NumberTheory.ModularForms.DedekindEta.Transformation` defines the eta multiplier
+$`\varepsilon(\gamma)`, given by {name}`TauCeti.ModularForm.etaMultiplier` at $`\gamma`, the 24th
+root of unity with $`\eta(\gamma \tau) = \varepsilon(\gamma) \sqrt{c \tau + d} \eta(\tau)` on the
+upper half-plane for the principal square root, and evaluates it through the Dedekind sum
+$`s(d, c)`. That value does not exhibit the quadratic character hidden in $`\varepsilon`. This file
+proves the *Kronecker-symbol form* of the multiplier: for
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}(2, \mathbb{Z})` and
+$`e(x) = \exp(2 \pi i x)`,
 
-* if `c > 0` is odd, `ε(γ) = (d / c) · e(((a + d) c - b d (c² - 1) - 3 c) / 24)`;
-* if `c` is even, `ε(γ) = (c / d) · e(((a + d) c - b d (c² - 1) + 3 d - 3 - 3 c d) / 24)`,
+* if $`c > 0` is odd,
+  $`\varepsilon(\gamma) = (d / c) \cdot e(((a + d) c - b d (c^2 - 1) - 3 c) / 24)`;
+* if $`c` is even,
+  $`\varepsilon(\gamma) = (c / d) \cdot e(((a + d) c - b d (c^2 - 1) + 3 d - 3 - 3 c d) / 24)`,
 
-where `(· / ·)` is the Kronecker symbol `TauCeti.kroneckerSym`. For odd `c` the symbol `(d / c)`
-is the Jacobi symbol at `c`; for even `c` the entry `d` is odd, possibly negative. The odd
-formula needs `c > 0`: at `γ = (-1 0; -1 -1)` its right side is `-ε(γ)`. The even formula holds
-for every even `c`, including `c < 0` and `c = 0`. This form, rather than the Dedekind-sum value,
-is what reads off the quadratic character of an eta quotient on `Γ₀(N)`.
+where $`(\cdot / \cdot)` is the Kronecker symbol {name}`TauCeti.kroneckerSym`. For odd $`c` the
+symbol $`(d / c)` is the Jacobi symbol at $`c`; for even $`c` the entry $`d` is odd, possibly
+negative. The odd formula needs $`c > 0`: at
+$`\gamma = \begin{pmatrix} -1 & 0 \\ -1 & -1 \end{pmatrix}` its right side is
+$`-\varepsilon(\gamma)`. The even formula holds for every even $`c`, including $`c < 0` and
+$`c = 0`. This form, rather than the Dedekind-sum value, is what reads off the quadratic character
+of an eta quotient on $`\Gamma_0(N)`.
 
 ## Implementation notes
 
-Both sides are compared through the generator laws of `ε`, without Dedekind sums.
-For odd `c` we argue by strong induction on `c`. A translation `γ Tⁿ` multiplies `ε` by `e(n / 24)`
-and moves `d` to an odd representative `d'` of its class modulo `c` with `|d'| < c`; the Kronecker
-form changes by the same factor, since `(c n + d / c) = (d / c)` and `24 ∣ c (c² - 1)`. Then the
-inversion `γ S = (b -a; d -c)` (for `d > 0`) or `-(γ S) = (-b a; -d c)` (for `d < 0`) has odd
-lower-left entry `|d| < c`, and multiplies `ε` by `e(∓1/8)`. On the Kronecker side the two
-symbols are related by quadratic reciprocity and its first supplement. At `c = 1` both sides are
-`e((a + d) / 24 - 1 / 8)`. For even `c > 0` a single inversion reaches the odd case; `c < 0`
-reduces to `-γ`, where `ε(γ) = i ε(-γ)`, and `c = 0` is `γ = ± Tᵇ`. Each step leaves a
-congruence modulo `24` between polynomials in the entries, subject to `a d - b c = 1`; these are
-checked modulo `8` and modulo `3` by evaluation.
+Both sides are compared through the generator laws of $`\varepsilon`, without Dedekind sums. For odd
+$`c` we argue by strong induction on $`c`. A translation $`\gamma T^n` multiplies $`\varepsilon` by
+$`e(n / 24)` and moves $`d` to an odd representative $`d'` of its class modulo $`c` with
+$`|d'| < c`; the Kronecker form changes by the same factor, since $`(c n + d / c) = (d / c)` and
+$`24 \mid c (c^2 - 1)`. Then the inversion
+$`\gamma S = \begin{pmatrix} b & -a \\ d & -c \end{pmatrix}` (for $`d > 0`) or
+$`-(\gamma S) = \begin{pmatrix} -b & a \\ -d & c \end{pmatrix}` (for $`d < 0`) has odd lower-left
+entry $`|d| < c`, and multiplies $`\varepsilon` by $`e(\mp1/8)`. On the Kronecker side the two
+symbols are related by quadratic reciprocity and its first supplement. At $`c = 1` both sides are
+$`e((a + d) / 24 - 1 / 8)`. For even $`c > 0` a single inversion reaches the odd case; $`c < 0`
+reduces to $`-\gamma`, where $`\varepsilon(\gamma) = i \varepsilon(-\gamma)`, and $`c = 0` is
+$`\gamma = \pm T^b`. Each step leaves a congruence modulo $`24` between polynomials in the entries,
+subject to $`a d - b c = 1`; these are checked modulo $`8` and modulo $`3` by evaluation.
 
 ## Main definitions
 
-* `TauCeti.ModularForm.e24`: the root of unity `e(m / 24) = exp(2 π i m / 24)`, with its
-  homomorphism laws `e24_zero`, `e24_add`, `e24_mul`, `prod_mul_e24_zpow`, its nonvanishing
-  `e24_ne_zero`, its periodicity `e24_congr`, its values `e24_twelve_mul`,
-  `e24_twelve_mul_eq_χ₄` at multiples of `12`, `e24_six`, `e24_neg_six` and `neg_e24`, and its
-  relation `exp_pi_mul_I_mul_div_six` to `exp(π i m / 6)`.
+* {forward}`TauCeti.ModularForm.e24`: the root of unity $`e(m / 24) = \exp(2 \pi i m / 24)`, with
+  its homomorphism laws {forward (full := TauCeti.ModularForm.e24_zero)}`e24_zero`,
+  {forward (full := TauCeti.ModularForm.e24_add)}`e24_add`,
+  {forward (full := TauCeti.ModularForm.e24_mul)}`e24_mul`,
+  {forward (full := TauCeti.ModularForm.prod_mul_e24_zpow)}`prod_mul_e24_zpow`, its nonvanishing
+  {forward (full := TauCeti.ModularForm.e24_ne_zero)}`e24_ne_zero`, its periodicity
+  {forward (full := TauCeti.ModularForm.e24_congr)}`e24_congr`, its values
+  {forward (full := TauCeti.ModularForm.e24_twelve_mul)}`e24_twelve_mul`,
+  {forward (full := TauCeti.ModularForm.e24_twelve_mul_eq_χ₄)}`e24_twelve_mul_eq_χ₄` at multiples of
+  $`12`, {forward (full := TauCeti.ModularForm.e24_six)}`e24_six`,
+  {forward (full := TauCeti.ModularForm.e24_neg_six)}`e24_neg_six` and
+  {forward (full := TauCeti.ModularForm.neg_e24)}`neg_e24`, and its relation
+  {forward (full := TauCeti.ModularForm.exp_pi_mul_I_mul_div_six)}`exp_pi_mul_I_mul_div_six` to
+  $`\exp(\pi i m / 6)`.
 
 ## Main results
 
-* `TauCeti.ModularForm.etaMultiplier_eq_kroneckerSym_mul_of_c_pos_of_odd_c`: the Kronecker form
-  for odd `c > 0`.
-* `TauCeti.ModularForm.etaMultiplier_eq_kroneckerSym_mul_of_even_c`: the Kronecker form for even
-  `c`.
-* `TauCeti.ModularForm.etaMultiplier_eq_kroneckerSym_mul_of_c_nonneg_of_odd_d`: the even-`c` form
-  holds for every `c ≥ 0` when `d` is odd.
+* {forward}`TauCeti.ModularForm.etaMultiplier_eq_kroneckerSym_mul_of_c_pos_of_odd_c`: the Kronecker
+  form for odd $`c > 0`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_eq_kroneckerSym_mul_of_even_c`: the Kronecker form for
+  even $`c`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_eq_kroneckerSym_mul_of_c_nonneg_of_odd_d`: the
+  even-$`c` form holds for every $`c \ge 0` when $`d` is odd.
 
 ## References
 
-* F. Strömberg, *Computation of Maass waveforms with non-trivial multiplier systems*,
+* F. Strömberg, _Computation of Maass waveforms with non-trivial multiplier systems_,
   arXiv:math/0611146, Remark 2.5, equation (2.5).
-* T. M. Apostol, *Modular Functions and Dirichlet Series in Number Theory*, 2nd ed., Theorem 3.4,
-  for the Euclidean-algorithm induction on `c`.
+* T. M. Apostol, _Modular Functions and Dirichlet Series in Number Theory_, 2nd ed., Theorem 3.4,
+  for the Euclidean-algorithm induction on $`c`.
 -/
 
 public section
@@ -80,12 +100,12 @@ namespace TauCeti.ModularForm
 
 /-! ### Twenty-fourth roots of unity -/
 
-/-- `e(m / 24) = exp(2 π i m / 24)`, the `24`th root of unity in which the eta multiplier and
+/-- $`e(m / 24) = \exp(2 \pi i m / 24)`, the $`24`th root of unity in which the eta multiplier and
 its Kronecker forms are written. -/
 noncomputable def e24 (m : ℤ) : ℂ :=
   cexp (2 * π * I * m / 24)
 
-/-- The defining formula of `e24`. -/
+/-- The defining formula of {name}`e24`. -/
 theorem e24_def (m : ℤ) : e24 m = cexp (2 * π * I * m / 24) :=
   (rfl)
 
@@ -93,34 +113,34 @@ theorem e24_def (m : ℤ) : e24 m = cexp (2 * π * I * m / 24) :=
 theorem e24_zero : e24 0 = 1 := by
   simp [e24]
 
-/-- `e((m + n) / 24) = e(m / 24) e(n / 24)`. -/
+/-- $`e((m + n) / 24) = e(m / 24) e(n / 24)`. -/
 theorem e24_add (m n : ℤ) : e24 (m + n) = e24 m * e24 n := by
   simp only [e24, ← Complex.exp_add]
   congr 1
   push_cast
   ring
 
-/-- `e(n m / 24) = e(m / 24) ^ n`. -/
+/-- $`e(n m / 24) = e(m / 24)^n`. -/
 theorem e24_mul (n m : ℤ) : e24 (n * m) = e24 m ^ n := by
   rw [e24, e24, ← Complex.exp_intCast_mul]
   congr 1
   push_cast
   ring
 
-/-- A product of integral powers of `A i e(E i / 24)` splits off the single root of unity
-`e((∑ i, r i E i) / 24)`. -/
+/-- A product of integral powers of $`A(i) e(E(i) / 24)` splits off the single root of unity
+$`e\left(\left(\sum_i r(i) E(i)\right) / 24\right)`. -/
 theorem prod_mul_e24_zpow {ι : Type*} (s : Finset ι) (A : ι → ℂ) (r E : ι → ℤ) :
     ∏ i ∈ s, (A i * e24 (E i)) ^ r i = (∏ i ∈ s, A i ^ r i) * e24 (∑ i ∈ s, r i * E i) := by
   rw [Finset.prod_congr rfl fun i _ ↦ by rw [mul_zpow, ← e24_mul], Finset.prod_mul_distrib]
   congr 1
   simp only [e24, Int.cast_sum, Finset.mul_sum, Finset.sum_div, Complex.exp_sum]
 
-/-- `e(m / 24)` is nonzero. -/
+/-- $`e(m / 24)` is nonzero. -/
 @[simp]
 theorem e24_ne_zero (m : ℤ) : e24 m ≠ 0 :=
   Complex.exp_ne_zero _
 
-/-- `e(m / 24)` depends only on `m` modulo `24`. -/
+/-- $`e(m / 24)` depends only on {lean}`m` modulo $`24`. -/
 theorem e24_congr {m n : ℤ} (h : m ≡ n [ZMOD 24]) : e24 m = e24 n := by
   obtain ⟨k, hk⟩ := Int.modEq_iff_dvd.mp h
   rw [show n = m + 24 * k by omega, e24_add]
@@ -131,14 +151,14 @@ theorem e24_congr {m n : ℤ} (h : m ≡ n [ZMOD 24]) : e24 m = e24 n := by
     ring
   rw [h1, mul_one]
 
-/-- `e(12 k / 24) = (-1) ^ k`. -/
+/-- $`e(12 k / 24) = (-1)^k`. -/
 theorem e24_twelve_mul (k : ℕ) : e24 (12 * k) = (-1) ^ k := by
   rw [e24, ← Complex.exp_pi_mul_I, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring
 
-/-- `e(12 v / 24) = χ₄(2 v + 1)`: both are `(-1) ^ v`. -/
+/-- $`e(12 v / 24) = \chi_4(2 v + 1)`: both are $`(-1)^v`. -/
 theorem e24_twelve_mul_eq_χ₄ (v : ℤ) : e24 (12 * v) = ZMod.χ₄ (2 * v + 1 : ℤ) := by
   obtain ⟨j, rfl | rfl⟩ := Int.even_or_odd' v
   · rw [e24_congr (Int.modEq_iff_dvd.mpr ⟨-j, by ring⟩ : 12 * (2 * j) ≡ 12 * (0 : ℕ) [ZMOD 24]),
@@ -155,38 +175,38 @@ private theorem e24_neg_three : e24 (-3) = cexp (-(π * I / 4)) := by
   push_cast
   ring
 
-/-- `e(6 / 24) = i`. -/
+/-- $`e(6 / 24) = i`. -/
 @[simp]
 theorem e24_six : e24 6 = I := by
   have h : 2 * π * I * ((6 : ℤ) : ℂ) / 24 = π / 2 * I := by push_cast; ring
   rw [e24, h, exp_pi_div_two_mul_I]
 
-/-- `e(-6 / 24) = -i`. -/
+/-- $`e(-6 / 24) = -i`. -/
 @[simp]
 theorem e24_neg_six : e24 (-6) = -I := by
   rw [e24_congr (show (-6 : ℤ) ≡ 12 * (1 : ℕ) + 6 [ZMOD 24] by decide), e24_add, e24_twelve_mul,
     e24_six, pow_one, neg_one_mul]
 
-/-- `exp(π i m / 6) = e(2 m / 24)`. -/
+/-- $`\exp(\pi i m / 6) = e(2 m / 24)`. -/
 theorem exp_pi_mul_I_mul_div_six (m : ℤ) : cexp (π * I * m / 6) = e24 (2 * m) := by
   rw [e24_def]
   congr 1
   push_cast
   ring
 
-/-- `-e(m / 24) = e((m + 12 (2 k + 1)) / 24)`. -/
+/-- $`-e(m / 24) = e((m + 12 (2 k + 1)) / 24)`. -/
 theorem neg_e24 (m k : ℤ) : -e24 m = e24 (m + 12 * (2 * k + 1)) := by
   have h : 12 * (2 * k + 1) ≡ 12 * (1 : ℕ) [ZMOD 24] :=
     Int.modEq_iff_dvd.2 ⟨-k, by push_cast; ring⟩
   rw [e24_add, e24_congr h, e24_twelve_mul, pow_one, mul_neg_one]
 
-/-! ### Congruences modulo `24` -/
+/-! ### Congruences modulo $`24` -/
 
-/-- The exponent of the Kronecker form for odd `c`. -/
+/-- The exponent of the Kronecker form for odd {lean}`c`. -/
 private def oddExp {R : Type*} [CommRing R] (a b c d : R) : R :=
   (a + d) * c - b * d * (c ^ 2 - 1) - 3 * c
 
-/-- The exponent of the Kronecker form for even `c`. -/
+/-- The exponent of the Kronecker form for even {lean}`c`. -/
 private def evenExp {R : Type*} [CommRing R] (a b c d : R) : R :=
   (a + d) * c - b * d * (c ^ 2 - 1) + 3 * d - 3 - 3 * c * d
 
@@ -217,7 +237,8 @@ local macro "decide_zmod " n:num hdet:ident a:ident b:ident c:ident d:ident : ta
     revert A B C D
     decide +kernel))
 
-/-- The translation step: replacing `(b, d)` by `(a n + b, c n + d)` adds `n` to the exponent. -/
+/-- The translation step: replacing $`(b, d)` by {lean}`(a * n + b, c * n + d)` adds {lean}`n` to
+the exponent. -/
 private theorem oddExp_translate_modEq {a b c d : ℤ} (n : ℤ) (hdet : a * d - b * c = 1)
     (hc : Odd c) : oddExp a (a * n + b) c (c * n + d) ≡ n + oddExp a b c d [ZMOD 24] := by
   obtain ⟨k, hk⟩ := Int.twentyFour_dvd_mul_sq_sub_one_of_odd hc
@@ -225,7 +246,7 @@ private theorem oddExp_translate_modEq {a b c d : ℤ} (n : ℤ) (hdet : a * d -
   simp only [oddExp]
   linear_combination (n * (a * n + 2 * b)) * hk + ((c ^ 2 - 1) * n) * hdet
 
-/-- The inversion step for odd `c` and `d > 0`. -/
+/-- The inversion step for odd $`c` and $`d > 0`. -/
 private theorem oddExp_inversion_modEq {a b u v : ℤ}
     (hdet : a * (2 * v + 1) - b * (2 * u + 1) = 1) :
     3 + 12 * v + 12 * (u * v) + oddExp b (-a) (2 * v + 1) (-(2 * u + 1)) ≡
@@ -234,7 +255,7 @@ private theorem oddExp_inversion_modEq {a b u v : ℤ}
   · decide_zmod 8 hdet a b u v
   · decide_zmod 3 hdet a b u v
 
-/-- The inversion step for odd `c` and `d < 0`. -/
+/-- The inversion step for odd $`c` and $`d < 0`. -/
 private theorem oddExp_neg_inversion_modEq {a b u w : ℤ}
     (hdet : a * -(2 * w + 1) - b * (2 * u + 1) = 1) :
     -3 + oddExp (-b) a (2 * w + 1) (2 * u + 1) ≡
@@ -243,7 +264,7 @@ private theorem oddExp_neg_inversion_modEq {a b u w : ℤ}
   · decide_zmod 8 hdet a b u w
   · decide_zmod 3 hdet a b u w
 
-/-- The inversion step for even `c` and `d > 0`. -/
+/-- The inversion step for even $`c` and $`d > 0`. -/
 private theorem evenExp_inversion_modEq {a b m v : ℤ}
     (hdet : a * (2 * v + 1) - b * (2 * m) = 1) :
     3 + 12 * v + oddExp b (-a) (2 * v + 1) (-(2 * m)) ≡
@@ -252,7 +273,7 @@ private theorem evenExp_inversion_modEq {a b m v : ℤ}
   · decide_zmod 8 hdet a b m v
   · decide_zmod 3 hdet a b m v
 
-/-- The inversion step for even `c` and `d < 0`. -/
+/-- The inversion step for even $`c` and $`d < 0`. -/
 private theorem evenExp_neg_inversion_modEq {a b m w : ℤ}
     (hdet : a * -(2 * w + 1) - b * (2 * m) = 1) :
     -3 + oddExp (-b) a (2 * w + 1) (2 * m) ≡ evenExp a b (2 * m) (-(2 * w + 1)) [ZMOD 24] := by
@@ -262,8 +283,8 @@ private theorem evenExp_neg_inversion_modEq {a b m w : ℤ}
 
 /-! ### The steps on the Kronecker side -/
 
-/-- The translation step for odd `c`: replacing `(b, d)` by `(a n + b, c n + d)` multiplies the
-Kronecker form by `e(n / 24)`. -/
+/-- The translation step for odd {lean}`c`: replacing $`(b, d)` by {lean}`(a * n + b, c * n + d)`
+multiplies the Kronecker form by $`e(n / 24)`. -/
 private theorem kroneckerOdd_translate {a b c d : ℤ} (n : ℤ) (hdet : a * d - b * c = 1)
     (hc : 0 < c) (hodd : Odd c) :
     (kroneckerSym (c * n + d) c : ℂ) * e24 (oddExp a (a * n + b) c (c * n + d)) =
@@ -276,8 +297,8 @@ private theorem kroneckerOdd_translate {a b c d : ℤ} (n : ℤ) (hdet : a * d -
   rw [hsym, e24_congr (oddExp_translate_modEq n hdet hodd), e24_add]
   ring
 
-/-- Quadratic reciprocity and its first supplement in `e24` form: for `c = 2 u + 1` and
-`d = 2 v + 1`, `(-c / d) = e((12 v + 12 u v) / 24) · (d / c)`. -/
+/-- Quadratic reciprocity and its first supplement in {name}`e24` form: for $`c = 2 u + 1` and
+$`d = 2 v + 1`, $`(-c / d) = e((12 v + 12 u v) / 24) \cdot (d / c)`. -/
 private theorem jacobiSym_neg_eq_e24_mul (u v : ℕ) :
     (jacobiSym (-((2 * u + 1 : ℕ) : ℤ)) (2 * v + 1) : ℂ) =
       e24 (12 * v) * e24 (12 * (u * v)) * jacobiSym ((2 * v + 1 : ℕ) : ℤ) (2 * u + 1) := by
@@ -289,7 +310,7 @@ private theorem jacobiSym_neg_eq_e24_mul (u v : ℕ) :
   push_cast
   ring
 
-/-- The inversion step for odd `c` and `d > 0`, by quadratic reciprocity and its first
+/-- The inversion step for odd {lean}`c` and $`d > 0`, by quadratic reciprocity and its first
 supplement. -/
 private theorem kroneckerOdd_inversion {a b c d : ℤ} (hdet : a * d - b * c = 1) (hc : 0 < c)
     (hd : 0 < d) (hco : Odd c) (hdo : Odd d) :
@@ -308,7 +329,7 @@ private theorem kroneckerOdd_inversion {a b c d : ℤ} (hdet : a * d - b * c = 1
   simp only [e24_add] at key
   linear_combination (jacobiSym (2 * v + 1) (2 * u + 1) : ℂ) * key
 
-/-- The inversion step for odd `c` and `d < 0`, by quadratic reciprocity and its first
+/-- The inversion step for odd {lean}`c` and $`d < 0`, by quadratic reciprocity and its first
 supplement. -/
 private theorem kroneckerOdd_neg_inversion {a b c d : ℤ} (hdet : a * d - b * c = 1) (hc : 0 < c)
     (hd : d < 0) (hco : Odd c) (hdo : Odd d) :
@@ -327,7 +348,7 @@ private theorem kroneckerOdd_neg_inversion {a b c d : ℤ} (hdet : a * d - b * c
   simp only [e24_add] at key
   linear_combination (jacobiSym (2 * u + 1) (2 * w + 1) : ℂ) * key
 
-/-- The inversion step for even `c` and `d > 0`, by the first supplement. -/
+/-- The inversion step for even {lean}`c` and $`d > 0`, by the first supplement. -/
 private theorem kroneckerEven_inversion {a b c d : ℤ} (hdet : a * d - b * c = 1) (hc : 0 < c)
     (hd : 0 < d) (hce : Even c) (hdo : Odd d) :
     e24 3 * ((kroneckerSym (-c) d : ℂ) * e24 (oddExp b (-a) d (-c))) =
@@ -345,7 +366,8 @@ private theorem kroneckerEven_inversion {a b c d : ℤ} (hdet : a * d - b * c = 
   rw [← e24_twelve_mul]
   linear_combination (jacobiSym (2 * m) (2 * v + 1) : ℂ) * key
 
-/-- The inversion step for even `c` and `d < 0`: here `(c / -d) = (c / d)` since `c > 0`. -/
+/-- The inversion step for even {lean}`c` and $`d < 0`: here $`(c / -d) = (c / d)` since $`c > 0`.
+-/
 private theorem kroneckerEven_neg_inversion {a b c d : ℤ} (hdet : a * d - b * c = 1) (hc : 0 < c)
     (hd : d < 0) (hce : Even c) (hdo : Odd d) :
     e24 (-3) * ((kroneckerSym c (-d) : ℂ) * e24 (oddExp (-b) a (-d) c)) =
@@ -363,8 +385,8 @@ private theorem kroneckerEven_neg_inversion {a b c d : ℤ} (hdet : a * d - b * 
   simp only [e24_add] at key
   linear_combination (kroneckerSym (2 * m) (-(2 * w + 1)) : ℂ) * key
 
-/-- The first supplement at an odd `d` of either sign: `(-1 / |d|) · e((6 - 6 d) / 24)` is the
-sign `-1` for `d < 0` and `1` for `d > 0`. -/
+/-- The first supplement at an odd {lean}`d` of either sign: $`(-1 / |d|) \cdot e((6 - 6 d) / 24)`
+is the sign $`-1` for $`d < 0` and $`1` for $`d > 0`. -/
 private theorem χ₄_natAbs_mul_e24 {d : ℤ} (hdo : Odd d) :
     (ZMod.χ₄ (d.natAbs : ZMod 4) : ℂ) * e24 (6 - 6 * d) = if d < 0 then -1 else 1 := by
   obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg d
@@ -379,8 +401,9 @@ private theorem χ₄_natAbs_mul_e24 {d : ℤ} (hdo : Odd d) :
   · rw [ite_eq_left (by omega), e24_congr (Int.modEq_iff_dvd.mpr ⟨-w, by ring⟩ : _ ≡ 12 [ZMOD 24])]
     simpa using e24_twelve_mul 1
 
-/-- Negation for `c < 0` and odd `d`: the even-`c` Kronecker form at `-γ = (-a -b; -c -d)`, times
-`i`, is the even-`c` Kronecker form at `γ`. -/
+/-- Negation for $`c < 0` and odd {lean}`d`: the even-{lean}`c` Kronecker form at
+$`-\gamma = \begin{pmatrix} -a & -b \\ -c & -d \end{pmatrix}`, times $`i`, is the even-{lean}`c`
+Kronecker form at $`\gamma`. -/
 private theorem kroneckerEven_neg {a b c d : ℤ} (hc : c < 0) (hdo : Odd d) :
     I * ((kroneckerSym (-c) (-d) : ℂ) * e24 (evenExp (-a) (-b) (-c) (-d))) =
       kroneckerSym c d * e24 (evenExp a b c d) := by
@@ -413,7 +436,8 @@ private theorem etaMultiplier_eq_e24_neg_three_mul (γ : SL(2, ℤ)) (hc : 0 < �
 
 /-! ### The Kronecker form -/
 
-/-- For odd `c > 1` coprime to `d`, some translate `c n + d` is odd with `|c n + d| < c`. -/
+/-- For odd $`c > 1` coprime to {lean}`d`, some translate $`c n + d` is odd with $`|c n + d| < c`.
+-/
 private theorem exists_odd_translate {c d : ℤ} (hc : 1 < c) (hodd : Odd c) (hcd : IsCoprime c d) :
     ∃ n : ℤ, Odd (c * n + d) ∧ |c * n + d| < c := by
   have hr := Int.emod_def d c
@@ -431,8 +455,8 @@ private theorem exists_odd_translate {c d : ℤ} (hc : 1 < c) (hodd : Odd c) (hc
     rw [show c * -(d / c) + d = d % c by linarith]
     exact ⟨ho, abs_lt.mpr ⟨by omega, by omega⟩⟩
 
-/-- The inversion step for odd `c`: if `d` is odd and nonzero, the Kronecker form at `γ` follows
-from the Kronecker form at the elements with lower-left entry `|d|`. -/
+/-- The inversion step for odd $`c`: if $`d` is odd and nonzero, the Kronecker form at {lean}`γ`
+follows from the Kronecker form at the elements with lower-left entry $`|d|`. -/
 private theorem etaMultiplier_eq_kroneckerOdd_of_inversion (γ : SL(2, ℤ)) (hc : 0 < γ 1 0)
     (hodd : Odd (γ 1 0)) (hdo : Odd (γ 1 1))
     (h : ∀ g : SL(2, ℤ), g 1 0 = |γ 1 1| → Odd (g 1 0) → etaMultiplier g =
@@ -540,11 +564,11 @@ private theorem etaMultiplier_eq_kroneckerEven (γ : SL(2, ℤ)) (heven : Even (
       ring
   · exact etaMultiplier_eq_kroneckerEven_of_pos γ hpos heven
 
-/-! ### The even-`c` form at odd `d` -/
+/-! ### The even-$`c` form at odd $`d` -/
 
-/-- For odd `c > 0` and odd `d`, the odd-`c` and the even-`c` Kronecker forms agree: the symbols
-differ by `(-1) ^ ((c - 1) (d - 1) / 4)` (quadratic reciprocity), and the exponents by
-`3 (c - 1) (d - 1)`. -/
+/-- For odd $`c > 0` and odd {lean}`d`, the odd-{lean}`c` and the even-{lean}`c` Kronecker forms
+agree: the symbols differ by $`(-1)^{(c - 1) (d - 1) / 4}` (quadratic reciprocity), and the
+exponents by $`3 (c - 1) (d - 1)`. -/
 private theorem kroneckerOdd_eq_kroneckerEven (a b : ℤ) {c : ℕ} {d : ℤ} (hc : Odd c)
     (hd : Odd d) :
     (kroneckerSym d c : ℂ) * e24 (oddExp a b c d) = kroneckerSym c d * e24 (evenExp a b c d) := by
@@ -562,10 +586,11 @@ private theorem kroneckerOdd_eq_kroneckerEven (a b : ℤ) {c : ℕ} {d : ℤ} (h
   push_cast
   ring
 
-/-- **The Kronecker form of the eta multiplier, odd `c`** (Strömberg, Remark 2.5): for
-`γ = (a b; c d) ∈ SL(2, ℤ)` with `c > 0` odd,
-`ε(γ) = (d / c) · e(((a + d) c - b d (c² - 1) - 3 c) / 24)`, where `e(x) = exp(2 π i x)` and
-`(d / c)` is the Kronecker symbol, here the Jacobi symbol at `c`. -/
+/-- *The Kronecker form of the eta multiplier, odd $`c`* (Strömberg, Remark 2.5): for
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}(2, \mathbb{Z})` with
+$`c > 0` odd, $`\varepsilon(\gamma) = (d / c) \cdot e(((a + d) c - b d (c^2 - 1) - 3 c) / 24)`,
+where $`e(x) = \exp(2 \pi i x)` and $`(d / c)` is the Kronecker symbol, here the Jacobi symbol at
+$`c`. -/
 theorem etaMultiplier_eq_kroneckerSym_mul_of_c_pos_of_odd_c (γ : SL(2, ℤ)) (hc : 0 < γ 1 0)
     (hodd : Odd (γ 1 0)) :
     etaMultiplier γ = kroneckerSym (γ 1 1) (γ 1 0) *
@@ -574,22 +599,24 @@ theorem etaMultiplier_eq_kroneckerSym_mul_of_c_pos_of_odd_c (γ : SL(2, ℤ)) (h
           24) := by
   rw [etaMultiplier_eq_kroneckerOdd γ hc hodd, e24, oddExp]
 
-/-- **The Kronecker form of the eta multiplier, even `c`** (Strömberg, Remark 2.5): for
-`γ = (a b; c d) ∈ SL(2, ℤ)` with `c` even,
-`ε(γ) = (c / d) · e(((a + d) c - b d (c² - 1) + 3 d - 3 - 3 c d) / 24)`, where
-`e(x) = exp(2 π i x)` and `(c / d)` is the Kronecker symbol at the odd, possibly negative,
-denominator `d`. Strömberg states it for `c > 0`; it holds for every even `c`, including `c = 0`,
-where `γ = ± Tᵇ`. -/
+/-- *The Kronecker form of the eta multiplier, even $`c`* (Strömberg, Remark 2.5): for
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}(2, \mathbb{Z})` with $`c`
+even, $`\varepsilon(\gamma) = (c / d) \cdot e(((a + d) c - b d (c^2 - 1) + 3 d - 3 - 3 c d) / 24)`,
+where $`e(x) = \exp(2 \pi i x)` and $`(c / d)` is the Kronecker symbol at the odd, possibly
+negative, denominator $`d`. Strömberg states it for $`c > 0`; it holds for every even $`c`,
+including $`c = 0`, where $`\gamma = \pm T^b`. -/
 theorem etaMultiplier_eq_kroneckerSym_mul_of_even_c (γ : SL(2, ℤ)) (heven : Even (γ 1 0)) :
     etaMultiplier γ = kroneckerSym (γ 1 0) (γ 1 1) *
       cexp (2 * π * I * (((γ 0 0 + γ 1 1) * γ 1 0 - γ 0 1 * γ 1 1 * (γ 1 0 ^ 2 - 1) +
         3 * γ 1 1 - 3 - 3 * γ 1 0 * γ 1 1 : ℤ) : ℂ) / 24) := by
   rw [etaMultiplier_eq_kroneckerEven γ heven, e24, evenExp]
 
-/-- **The Kronecker form of the eta multiplier, odd `d`**: for `γ = (a b; c d) ∈ SL(2, ℤ)` with
-`c ≥ 0` and `d` odd, the even-`c` formula
-`ε(γ) = (c / d) · e(((a + d) c - b d (c² - 1) + 3 d - 3 - 3 c d) / 24)` holds also when `c` is
-odd. For `c > 0` odd it is the odd-`c` formula rewritten by quadratic reciprocity. -/
+/-- *The Kronecker form of the eta multiplier, odd $`d`*: for
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}(2, \mathbb{Z})` with
+$`c \ge 0` and $`d` odd, the even-$`c` formula
+$`\varepsilon(\gamma) = (c / d) \cdot e(((a + d) c - b d (c^2 - 1) + 3 d - 3 - 3 c d) / 24)` holds
+also when $`c` is odd. For $`c > 0` odd it is the odd-$`c` formula rewritten by quadratic
+reciprocity. -/
 theorem etaMultiplier_eq_kroneckerSym_mul_of_c_nonneg_of_odd_d (γ : SL(2, ℤ))
     (hc : 0 ≤ γ 1 0) (hd : Odd (γ 1 1)) :
     etaMultiplier γ = kroneckerSym (γ 1 0) (γ 1 1) *

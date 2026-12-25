@@ -14,47 +14,55 @@ import Mathlib.RingTheory.Polynomial.IsIntegral
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.RingTheory.LaurentSeries.CoeffSubfield
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular moduli are algebraic integers
 
-If `τ` in the upper half-plane is an imaginary quadratic number, a root of an integral quadratic
-equation `a τ² + b τ + c = 0`, then the value `j(τ)` of the modular invariant is an algebraic
-integer (`TauCeti.ModularForm.isIntegral_j_of_quadratic`). In particular the singular moduli of
-every negative discriminant are algebraic integers, and the Hilbert class polynomial has
-algebraic integer coefficients
-(`TauCeti.BinaryQuadraticForm.isIntegral_coeff_hilbertClassPolynomial`).
-It discharges the hypothesis `IsIntegral ℤ (j τ)` for modular functions integral over `ℤ[j]`,
-such as the Siegel-function norms used in the class number one problem.
+If $`\tau` in the upper half-plane is an imaginary quadratic number, a root of an integral quadratic
+equation $`a \tau^2 + b \tau + c = 0`, then the value $`j(\tau)` of the modular invariant is an
+algebraic integer ({forward}`TauCeti.ModularForm.isIntegral_j_of_quadratic`). In particular the
+singular moduli of every negative discriminant are algebraic integers, and the Hilbert class
+polynomial has algebraic integer coefficients
+({forward}`TauCeti.BinaryQuadraticForm.isIntegral_coeff_hilbertClassPolynomial`). It discharges the
+hypothesis {forward_lean (ns := TauCeti.ModularForm)}`IsIntegral ℤ (j τ)` for modular functions
+integral over $`\mathbb{Z}[j]`, such as the Siegel-function norms used in the class number one
+problem.
 
-The proof is the classical one through the modular equation. For a positive integer `n`, let
-`Φ_n(j(τ), X) = ∏ (X - j(A τ))` be the polynomial over the cyclic `n`-isogenies
-(`TauCeti.ModularForm.cyclicIsogenyPolynomial`), the product over the primitive upper-triangular
-representatives `A = (a b; 0 d)` of determinant `n`.
+The proof is the classical one through the modular equation. For a positive integer $`n`, let
+$`\Phi_n(j(\tau), X) = \prod (X - j(A \tau))` be the polynomial over the cyclic $`n`-isogenies
+({name}`TauCeti.ModularForm.cyclicIsogenyPolynomial`), the product over the primitive
+upper-triangular representatives $`A = \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` of determinant
+$`n`.
 
-1. The diagonal value `Φ_n(j(τ), j(τ)) = ∏ (j(τ) - j(A τ))` is a holomorphic `SL(2, ℤ)`-invariant
-   function. Its Laurent `q`-expansion is computed from that of `j`: at period `n`, the expansion
-   of `j(A τ)` is the expansion `∑ₘ cₘ qᵐ` of `j` rescaled by the root of unity `e^{2πib/d}` and
-   expanded by `q ↦ q^{a²}`, so it has algebraic integer coefficients. By the integral
-   `q`-expansion principle in level one (`TauCeti.ModularForm.exists_aeval_j_eq`),
-   `Φ_n(j(τ), j(τ)) = P(j(τ))` for a polynomial `P` with algebraic integer coefficients
-   (`TauCeti.ModularForm.exists_aeval_j_eq_eval_cyclicIsogenyPolynomial`).
-2. If `n` is not a square, no factor `j(τ) - j(A τ)` has cancelling leading terms at `i∞`: the
-   pole of `j(τ)` has order `n` and that of `j(A τ)` has order `a²` in `q^{1/n}`. The leading
-   coefficient of `P` is therefore a product of roots of unity and signs, a unit of the algebraic
-   integers (`TauCeti.ModularForm.isUnit_leadingCoeff_of_aeval_j_eq_eval_cyclicIsogenyPolynomial`).
-3. If `a τ² + b τ + c = 0` with `a > 0`, then for `x = 1 + a (|b| + 4ac - b²)` the primitive
-   matrix `(x - b, -c; a, x)` fixes `τ` and has a nonsquare determinant `n = x² - b x + a c`. So
-   `j(τ)` is a root of `Φ_n(j(τ), X)`, hence of `P`, and it is integral over the algebraic integers
-   (`TauCeti.ModularForm.isIntegral_j_of_isPrimitive`).
+1. The diagonal value $`\Phi_n(j(\tau), j(\tau)) = \prod (j(\tau) - j(A \tau))` is a holomorphic
+   $`\operatorname{SL}(2, \mathbb{Z})`-invariant function. Its Laurent $`q`-expansion is computed
+   from that of $`j`: at period $`n`, the expansion of $`j(A \tau)` is the expansion
+   $`\sum_m c_m q^m` of $`j` rescaled by the root of unity $`e^{2\pi i b/d}` and expanded by
+   $`q \mapsto q^{a^2}`, so it has algebraic integer coefficients. By the integral $`q`-expansion
+   principle in level one ({name}`TauCeti.ModularForm.exists_aeval_j_eq`),
+   $`\Phi_n(j(\tau), j(\tau)) = P(j(\tau))` for a polynomial $`P` with algebraic integer
+   coefficients ({forward}`TauCeti.ModularForm.exists_aeval_j_eq_eval_cyclicIsogenyPolynomial`).
+2. If $`n` is not a square, no factor $`j(\tau) - j(A \tau)` has cancelling leading terms at
+   $`i\infty`: the pole of $`j(\tau)` has order $`n` and that of $`j(A \tau)` has order $`a^2` in
+   $`q^{1/n}`. The leading coefficient of $`P` is therefore a product of roots of unity and signs, a
+   unit of the algebraic integers
+   ({forward}`TauCeti.ModularForm.isUnit_leadingCoeff_of_aeval_j_eq_eval_cyclicIsogenyPolynomial`).
+3. If $`a \tau^2 + b \tau + c = 0` with $`a > 0`, then for $`x = 1 + a (|b| + 4ac - b^2)` the
+   primitive matrix $`\begin{pmatrix} x - b & -c \\ a & x \end{pmatrix}` fixes $`\tau` and has a
+   nonsquare determinant $`n = x^2 - b x + a c`. So $`j(\tau)` is a root of $`\Phi_n(j(\tau), X)`,
+   hence of $`P`, and it is integral over the algebraic integers
+   ({forward}`TauCeti.ModularForm.isIntegral_j_of_isPrimitive`).
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, 2nd ed., Wiley, 2013, §11: Theorem 11.18 (the
-  modular equation; for nonsquare `m` the leading coefficient of `Φ_m(X, X)` is `±1`) and the
-  proof of Theorem 11.1 (the `j`-invariant of a proper ideal of an imaginary quadratic order is
-  an algebraic integer).
-* S. Lang, *Elliptic Functions*, 2nd ed., GTM 112, Springer, 1987, Chapter 5, §2.
+* D. A. Cox, _Primes of the Form x² + ny²_, 2nd ed., Wiley, 2013, §11: Theorem 11.18 (the modular
+  equation; for nonsquare $`m` the leading coefficient of $`\Phi_m(X, X)` is $`\pm1`) and the proof
+  of Theorem 11.1 (the $`j`-invariant of a proper ideal of an imaginary quadratic order is an
+  algebraic integer).
+* S. Lang, _Elliptic Functions_, 2nd ed., GTM 112, Springer, 1987, Chapter 5, §2.
 -/
 
 public section
@@ -72,7 +80,7 @@ variable {n : ℕ} [NeZero n]
 
 /-! ### Laurent series with algebraic integer coefficients -/
 
-/-- The Laurent `q`-expansion of `j` has algebraic integer coefficients. -/
+/-- The Laurent $`q`-expansion of {name}`j` has algebraic integer coefficients. -/
 private theorem laurentQExpansion_j_mem_coeffSubring :
     laurentQExpansion 1 j ∈ TauCeti.LaurentSeries.coeffSubring (integralClosure ℤ ℂ).toSubring :=
   TauCeti.LaurentSeries.mem_coeffSubring.2 fun k ↦ by
@@ -80,9 +88,9 @@ private theorem laurentQExpansion_j_mem_coeffSubring :
     rw [hm]
     exact intCast_mem _ m
 
-/-- A unit of the algebraic integers and its inverse are algebraic integers in `ℂ`, as needed to
-rescale Laurent series with algebraic integer coefficients
-(`TauCeti.LaurentSeries.rescale_mem_coeffSubring_iff`). -/
+/-- A unit of the algebraic integers and its inverse are algebraic integers in $`\mathbb{C}`, as
+needed to rescale Laurent series with algebraic integer coefficients
+({name}`TauCeti.LaurentSeries.rescale_mem_coeffSubring_iff`). -/
 private theorem units_map_mem_toSubring (u : (integralClosure ℤ ℂ)ˣ) :
     ((Units.map (algebraMap (integralClosure ℤ ℂ) ℂ) u : ℂˣ) : ℂ) ∈
         (integralClosure ℤ ℂ).toSubring ∧
@@ -98,22 +106,27 @@ section Reps
 
 variable {A : FixedDetMatrix (Fin 2) ℤ n}
 
-/-- The exponent `a ^ 2` of the expansion along a representative `(a b; 0 d)`. -/
+/-- The exponent $`a^2` of the expansion along a representative
+$`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}`. -/
 private abbrev repsExponent (A : FixedDetMatrix (Fin 2) ℤ n) : ℕ+ :=
   ((A.val 0 0).natAbs ^ 2).toPNat'
 
-/-- The root of unity `exp (2 π i b / d)` of the expansion along a representative `(a b; 0 d)`. -/
+/-- The root of unity $`\exp(2 \pi i b / d)` of the expansion along a representative
+$`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}`.
+-/
 private noncomputable abbrev repsTwist (A : FixedDetMatrix (Fin 2) ℤ n) : ℂˣ :=
   Units.mk0 (𝕢 1 ((A.val 0 1 / A.val 1 1 : ℝ) : ℂ)) (Function.Periodic.qParam_ne_zero _)
 
 private theorem natCast_pos : (0 : ℤ) < n := by exact_mod_cast NeZero.pos n
 
-/-- The entry `d` of a representative `(a b; 0 d)` is positive. -/
+/-- The entry $`d` of a representative $`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` is positive.
+-/
 private theorem toNat_val_one_one_pos (hA : A ∈ reps (n : ℤ)) : 0 < (A.val 1 1).toNat := by
   have := pos_val_one_one_of_mem_reps natCast_pos hA
   omega
 
-/-- The twist `exp (2 π i b / d)` of a representative `(a b; 0 d)` is a `d`-th root of unity. -/
+/-- The twist $`\exp(2 \pi i b / d)` of a representative
+$`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` is a $`d`-th root of unity. -/
 private theorem repsTwist_pow (hA : A ∈ reps (n : ℤ)) :
     (repsTwist A : ℂ) ^ (A.val 1 1).toNat = 1 := by
   have hd := pos_val_one_one_of_mem_reps natCast_pos hA
@@ -123,20 +136,21 @@ private theorem repsTwist_pow (hA : A ∈ reps (n : ℤ)) :
     Nat.mul_right_comm, had, pow_mul, (Complex.isPrimitiveRoot_exp n (NeZero.ne n)).pow_eq_one,
     one_pow]
 
-/-- The twist `exp (2 π i b / d)` of a representative `(a b; 0 d)`, a root of unity, as a unit
-of the algebraic integers. -/
+/-- The twist $`\exp(2 \pi i b / d)` of a representative
+$`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}`, a root of unity, as a unit of the algebraic
+integers. -/
 private noncomputable def repsTwistUnit (hA : A ∈ reps (n : ℤ)) : (integralClosure ℤ ℂ)ˣ :=
   Units.ofPowEqOne
     ⟨repsTwist A, IsIntegral.of_pow (toNat_val_one_one_pos hA) (repsTwist_pow hA ▸ isIntegral_one)⟩
     _ (Subtype.ext (by simpa using repsTwist_pow hA)) (toNat_val_one_one_pos hA).ne'
 
-/-- The unit `repsTwistUnit hA` is the twist `exp (2 π i b / d)` in `ℂ`. -/
+/-- The unit {lean}`repsTwistUnit hA` is the twist $`\exp(2 \pi i b / d)` in $`\mathbb{C}`. -/
 private theorem map_repsTwistUnit (hA : A ∈ reps (n : ℤ)) :
     Units.map (algebraMap (integralClosure ℤ ℂ) ℂ) (repsTwistUnit hA) = repsTwist A :=
   Units.ext (by simp [repsTwistUnit])
 
-/-- **The Laurent `q`-expansion of `j` along a cyclic isogeny has algebraic integer
-coefficients**: they are integers times roots of unity. -/
+/-- *The Laurent $`q`-expansion of {name}`j` along a cyclic isogeny has algebraic integer
+coefficients*: they are integers times roots of unity. -/
 theorem isIntegral_coeff_laurentQExpansion_j_toGLReal_smul (hA : A ∈ reps (n : ℤ)) (k : ℤ) :
     IsIntegral ℤ
       ((laurentQExpansion n fun τ ↦ j (toGLReal (NeZero.ne (n : ℤ)) A • τ)).coeff k) := by
@@ -151,13 +165,14 @@ theorem isIntegral_coeff_laurentQExpansion_j_toGLReal_smul (hA : A ∈ reps (n :
 
 end Reps
 
-/-! ### `Φ_n(j(τ), j(τ))` is an integral polynomial in `j(τ)` -/
+/-! ### $`\Phi_n(j(\tau), j(\tau))` is an integral polynomial in $`j(\tau)` -/
 
 variable (n) in
-/-- The positive integer `n`. -/
+/-- The positive integer {lean}`n`. -/
 private abbrev nPNat : ℕ+ := ⟨n, NeZero.pos n⟩
 
-/-- The diagonal value `Φ_n(j(τ), j(τ)) = ∏ (j(τ) - j(A τ))` over the cyclic `n`-isogenies. -/
+/-- The diagonal value $`\Phi_n(j(\tau), j(\tau)) = \prod (j(\tau) - j(A \tau))` over the cyclic
+{lean}`n`-isogenies. -/
 private theorem eval_cyclicIsogenyPolynomial_j_eq_prod :
     (fun τ ↦ (cyclicIsogenyPolynomial n j τ).eval (j τ)) =
       ∏ A ∈ primitiveReps (n : ℤ), fun τ ↦ j τ - j (toGLReal (NeZero.ne (n : ℤ)) A • τ) := by
@@ -190,7 +205,7 @@ private theorem laurentQExpansion_sub_j_toGLReal_smul
   exact laurentQExpansion_sub meromorphicAt_cuspFunction_j_nat
     (meromorphicAt_cuspFunction_j_toGLReal_smul hA)
 
-/-- `Φ_n(j(τ), j(τ))` is holomorphic. -/
+/-- $`\Phi_n(j(\tau), j(\tau))` is holomorphic. -/
 private theorem mdifferentiable_eval_cyclicIsogenyPolynomial_j :
     MDiff (fun τ ↦ (cyclicIsogenyPolynomial n j τ).eval (j τ)) := by
   rw [eval_cyclicIsogenyPolynomial_j_eq_prod]
@@ -198,22 +213,22 @@ private theorem mdifferentiable_eval_cyclicIsogenyPolynomial_j :
     mdifferentiable_const fun A _ ↦ j_mdifferentiable.sub ?_
   exact j_mdifferentiable.comp (mdifferentiable_toGLReal_smul natCast_pos A)
 
-/-- `Φ_n(j(τ), j(τ))` is `SL(2, ℤ)`-invariant. -/
+/-- $`\Phi_n(j(\tau), j(\tau))` is $`\operatorname{SL}(2, \mathbb{Z})`-invariant. -/
 private theorem eval_cyclicIsogenyPolynomial_j_smul (γ : SL(2, ℤ)) (τ : ℍ) :
     (cyclicIsogenyPolynomial n j (γ • τ)).eval (j (γ • τ)) =
       (cyclicIsogenyPolynomial n j τ).eval (j τ) := by
   rw [cyclicIsogenyPolynomial_smul j_smul_SL2Z, j_smul_SL2Z]
 
-/-- `Φ_n(j(τ), j(τ))` has a meromorphic cusp function at period `n`. -/
+/-- $`\Phi_n(j(\tau), j(\tau))` has a meromorphic cusp function at period {lean}`n`. -/
 private theorem meromorphicAt_cuspFunction_nat_eval_cyclicIsogenyPolynomial_j :
     MeromorphicAt (cuspFunction n fun τ ↦ (cyclicIsogenyPolynomial n j τ).eval (j τ)) 0 := by
   rw [eval_cyclicIsogenyPolynomial_j_eq_prod]
   exact meromorphicAt_cuspFunction_prod fun A hA ↦
     meromorphicAt_cuspFunction_sub_j_toGLReal_smul ((mem_primitiveReps.1 hA).1)
 
-/-- The Laurent expansion of `Φ_n(j(τ), j(τ))` at period `n` has algebraic integer
-coefficients: it is the product over the cyclic `n`-isogenies `A` of the expansions of
-`j(τ) - j(A τ)`, which have algebraic integer coefficients. -/
+/-- The Laurent expansion of $`\Phi_n(j(\tau), j(\tau))` at period {lean}`n` has algebraic integer
+coefficients: it is the product over the cyclic {lean}`n`-isogenies $`A` of the expansions of
+$`j(\tau) - j(A \tau)`, which have algebraic integer coefficients. -/
 private theorem laurentQExpansion_nat_eval_cyclicIsogenyPolynomial_j_mem :
     laurentQExpansion n (fun τ ↦ (cyclicIsogenyPolynomial n j τ).eval (j τ)) ∈
       TauCeti.LaurentSeries.coeffSubring (integralClosure ℤ ℂ).toSubring := by
@@ -228,7 +243,8 @@ private theorem laurentQExpansion_nat_eval_cyclicIsogenyPolynomial_j_mem :
       (TauCeti.LaurentSeries.rescale_mem_coeffSubring_iff (units_map_mem_toSubring _).1
         (units_map_mem_toSubring _).2 |>.2 laurentQExpansion_j_mem_coeffSubring))
 
-/-- `Φ_n(j(τ), j(τ))` is `1`-periodic, read on `ℂ` through `ofComplex`. -/
+/-- $`\Phi_n(j(\tau), j(\tau))` is $`1`-periodic, read on $`\mathbb{C}` through {name}`ofComplex`.
+-/
 private theorem periodic_eval_cyclicIsogenyPolynomial_j :
     Function.Periodic
       ((fun τ ↦ (cyclicIsogenyPolynomial n j τ).eval (j τ)) ∘ ofComplex) 1 := by
@@ -236,15 +252,15 @@ private theorem periodic_eval_cyclicIsogenyPolynomial_j :
   rw [← modular_T_smul]
   exact eval_cyclicIsogenyPolynomial_j_smul _ τ
 
-/-- `Φ_n(j(τ), j(τ))` has a meromorphic cusp function at period `1`. -/
+/-- $`\Phi_n(j(\tau), j(\tau))` has a meromorphic cusp function at period $`1`. -/
 private theorem meromorphicAt_cuspFunction_eval_cyclicIsogenyPolynomial_j :
     MeromorphicAt (cuspFunction 1 fun τ ↦ (cyclicIsogenyPolynomial n j τ).eval (j τ)) 0 :=
   meromorphicAt_cuspFunction_of_pnat_mul one_pos periodic_eval_cyclicIsogenyPolynomial_j
     mdifferentiable_eval_cyclicIsogenyPolynomial_j (nPNat n)
     (by simpa [nPNat] using meromorphicAt_cuspFunction_nat_eval_cyclicIsogenyPolynomial_j)
 
-/-- The Laurent expansion of `Φ_n(j(τ), j(τ))` at period `n` is its expansion at period `1`,
-expanded by `X ↦ X ^ n`. -/
+/-- The Laurent expansion of $`\Phi_n(j(\tau), j(\tau))` at period {lean}`n` is its expansion at
+period $`1`, expanded by $`X \mapsto X^n`. -/
 private theorem laurentQExpansion_nat_eval_cyclicIsogenyPolynomial_j :
     laurentQExpansion n (fun τ ↦ (cyclicIsogenyPolynomial n j τ).eval (j τ)) =
       LaurentSeries.expand ℂ (nPNat n)
@@ -253,9 +269,9 @@ private theorem laurentQExpansion_nat_eval_cyclicIsogenyPolynomial_j :
     meromorphicAt_cuspFunction_eval_cyclicIsogenyPolynomial_j (nPNat n)
 
 variable (n) in
-/-- **`Φ_n(j(τ), j(τ))` is a polynomial in `j(τ)` with algebraic integer coefficients.** The
-product `∏ (j(τ) - j(A τ))` over the cyclic `n`-isogenies `A` is `P(j(τ))` for a polynomial `P`
-whose coefficients are algebraic integers. -/
+/-- *$`\Phi_n(j(\tau), j(\tau))` is a polynomial in $`j(\tau)` with algebraic integer coefficients.*
+The product $`\prod (j(\tau) - j(A \tau))` over the cyclic {lean}`n`-isogenies $`A` is $`P(j(\tau))`
+for a polynomial $`P` whose coefficients are algebraic integers. -/
 theorem exists_aeval_j_eq_eval_cyclicIsogenyPolynomial :
     ∃ P : (integralClosure ℤ ℂ)[X],
       ∀ τ, aeval (j τ) P = (cyclicIsogenyPolynomial n j τ).eval (j τ) := by
@@ -268,11 +284,11 @@ theorem exists_aeval_j_eq_eval_cyclicIsogenyPolynomial :
   rw [Subalgebra.range_algebraMap]
   exact TauCeti.LaurentSeries.mem_coeffSubring.1 hm m
 
-/-! ### The leading coefficient for a nonsquare `n` -/
+/-! ### The leading coefficient for a nonsquare $`n` -/
 
-/-- For `n` not a square, the leading coefficient of the Laurent expansion of `j(τ) - j(A τ)` at
-period `n` is a unit of the algebraic integers: it is `1` if `a ^ 2 < n` and `-e^{-2πib/d}` if
-`a ^ 2 > n`. -/
+/-- For {lean}`n` not a square, the leading coefficient of the Laurent expansion of
+$`j(\tau) - j(A \tau)` at period {lean}`n` is a unit of the algebraic integers: it is $`1` if
+$`a^2 < n` and $`-e^{-2\pi i b/d}` if $`a^2 > n`. -/
 private theorem exists_units_eq_leadingCoeff (hn : ¬ IsSquare n)
     {A : FixedDetMatrix (Fin 2) ℤ n} (hA : A ∈ reps (n : ℤ)) :
     ∃ w : (integralClosure ℤ ℂ)ˣ, ((w : integralClosure ℤ ℂ) : ℂ) =
@@ -310,11 +326,12 @@ private theorem exists_units_eq_leadingCoeff (hn : ¬ IsSquare n)
     simp only [Subalgebra.coe_val] at hinv
     simp [L, hinv]
 
-/-- **For `n` not a square, `Φ_n(j(τ), j(τ))` is a polynomial in `j(τ)` with unit leading
-coefficient.** Any polynomial `P` over the algebraic integers with `P(j(τ)) = Φ_n(j(τ), j(τ))`
-has a leading coefficient that is a unit of the algebraic integers. The leading term of
-`j(τ) - j(A τ)` at `i∞` is that of `j(τ)` or of `j(A τ)` according as `a ^ 2 < n` or
-`a ^ 2 > n`, and equality is excluded because `n` is not a square. -/
+/-- *For {lean}`n` not a square, $`\Phi_n(j(\tau), j(\tau))` is a polynomial in $`j(\tau)` with unit
+leading coefficient.* Any polynomial {lean}`P` over the algebraic integers with
+$`P(j(\tau)) = \Phi_n(j(\tau), j(\tau))` has a leading coefficient that is a unit of the algebraic
+integers. The leading term of $`j(\tau) - j(A \tau)` at $`i\infty` is that of $`j(\tau)` or of
+$`j(A \tau)` according as $`a^2 < n` or $`a^2 > n`, and equality is excluded because {lean}`n` is
+not a square. -/
 theorem isUnit_leadingCoeff_of_aeval_j_eq_eval_cyclicIsogenyPolynomial (hn : ¬ IsSquare n)
     {P : (integralClosure ℤ ℂ)[X]}
     (hP : ∀ τ, aeval (j τ) P = (cyclicIsogenyPolynomial n j τ).eval (j τ)) :
@@ -349,9 +366,9 @@ theorem isUnit_leadingCoeff_of_aeval_j_eq_eval_cyclicIsogenyPolynomial (hn : ¬ 
 
 /-! ### Singular moduli -/
 
-/-- If `j(A τ) = j(τ)` for a primitive integral matrix `A` of nonsquare determinant `n`, then
-`j(τ)` is an algebraic integer: it is a root of `Φ_n(X, X)`, whose leading coefficient is a unit
-of the algebraic integers. -/
+/-- If $`j(A \tau) = j(\tau)` for a primitive integral matrix {lean}`A` of nonsquare determinant
+{lean}`n`, then $`j(\tau)` is an algebraic integer: it is a root of $`\Phi_n(X, X)`, whose leading
+coefficient is a unit of the algebraic integers. -/
 theorem isIntegral_j_of_isPrimitive (hn : ¬ IsSquare n) {A : FixedDetMatrix (Fin 2) ℤ n}
     (hA : IsPrimitive A.val) {τ : ℍ} (hτ : j (toGLReal (NeZero.ne (n : ℤ)) A • τ) = j τ) :
     IsIntegral ℤ (j τ) := by
@@ -365,9 +382,9 @@ theorem isIntegral_j_of_isPrimitive (hn : ¬ IsSquare n) {A : FixedDetMatrix (Fi
       rw [← aeval_def, map_mul, hroot, zero_mul]⟩
   exact isIntegral_trans _ hint
 
-/-- The `n` for the singular modulus argument: with `x = 1 + a (|b| + 4 a c - b ^ 2)`, the matrix
-`(x - b, -c; a, x)` fixes `τ`, and its determinant `x ^ 2 - b x + a c` is positive and not a
-perfect square. -/
+/-- The $`n` for the singular modulus argument: with $`x = 1 + a (|b| + 4 a c - b^2)`, the matrix
+$`\begin{pmatrix} x - b & -c \\ a & x \end{pmatrix}` fixes $`\tau`, and its determinant
+$`x^2 - b x + a c` is positive and not a perfect square. -/
 private theorem not_isSquare_det {a b c x : ℤ} (hD : 0 < 4 * a * c - b ^ 2) (ha : 0 < a)
     (hx : x = 1 + a * (|b| + (4 * a * c - b ^ 2))) :
     0 < x * x - b * x + a * c ∧ ∀ s : ℤ, x * x - b * x + a * c ≠ s * s := by
@@ -387,9 +404,9 @@ private theorem not_isSquare_det {a b c x : ℤ} (hD : 0 < 4 * a * c - b ^ 2) (h
   · nlinarith [abs_nonneg s]
   · nlinarith
 
-/-- **Singular moduli are algebraic integers.** If `τ` in the upper half-plane satisfies an
-integral quadratic equation `a τ² + b τ + c = 0` with `a ≠ 0`, that is, if `τ` is an imaginary
-quadratic number, then `j(τ)` is an algebraic integer. -/
+/-- *Singular moduli are algebraic integers.* If {lean}`τ` in the upper half-plane satisfies an
+integral quadratic equation $`a \tau^2 + b \tau + c = 0` with $`a \ne 0`, that is, if {lean}`τ` is
+an imaginary quadratic number, then $`j(\tau)` is an algebraic integer. -/
 theorem isIntegral_j_of_quadratic {τ : ℍ} {a b c : ℤ} (ha : a ≠ 0)
     (hτ : (a : ℂ) * τ ^ 2 + b * τ + c = 0) : IsIntegral ℤ (j τ) := by
   wlog ha' : 0 < a generalizing a b c
@@ -440,8 +457,8 @@ theorem isIntegral_j_of_quadratic {τ : ℍ} {a b c : ℤ} (ha : a ≠ 0)
 end TauCeti.ModularForm
 
 open TauCeti.ModularForm in
-/-- The value of `j` at the root `τ = (-b + i √D) / (2 a)` of a positive definite integral form
-`a x² + b x y + c y²` is an algebraic integer. -/
+/-- The value of {name}`j` at the root $`\tau = (-b + i \sqrt{D}) / (2 a)` of a positive definite
+integral form $`a x^2 + b x y + c y^2` is an algebraic integer. -/
 theorem TauCeti.BinaryQuadraticForm.isIntegral_j_root {D : ℕ} [NeZero D] (f : posDef D) :
     IsIntegral ℤ (j (root f)) :=
   isIntegral_j_of_quadratic (mem_posDef.1 f.property).2.ne' ((eq_root_iff f _).1 rfl)
@@ -450,7 +467,7 @@ namespace TauCeti.BinaryQuadraticForm
 
 variable {n : ℕ} [NeZero n]
 
-/-- **The singular moduli of discriminant `-n` are algebraic integers.** -/
+/-- *The singular moduli of discriminant $`-n` are algebraic integers.* -/
 theorem isIntegral_singularModulus (q : PosDefProperClass n) :
     IsIntegral ℤ (singularModulus n q) := by
   induction q using Quotient.inductionOn with
@@ -458,8 +475,8 @@ theorem isIntegral_singularModulus (q : PosDefProperClass n) :
     rw [singularModulus_mk]
     exact isIntegral_j_root _
 
-/-- **The Hilbert class polynomial has algebraic integer coefficients**, as it is the product of
-`X - j(τ)` over singular moduli `j(τ)`, which are algebraic integers. -/
+/-- *The Hilbert class polynomial has algebraic integer coefficients*, as it is the product of
+$`X - j(\tau)` over singular moduli $`j(\tau)`, which are algebraic integers. -/
 theorem isIntegral_coeff_hilbertClassPolynomial (k : ℕ) :
     IsIntegral ℤ ((hilbertClassPolynomial n).coeff k) := by
   have := Fintype.ofFinite (PosDefProperClass n)

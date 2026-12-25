@@ -9,10 +9,12 @@ import Mathlib.NumberTheory.LSeries.Injectivity
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Depletion
 public import TauCeti.NumberTheory.ModularForms.LFunction.Incomplete
 
+set_option doc.verso true
+
 /-!
 # The L-function of a depleted cusp form
 
-Depletion deletes the Fourier coefficients with index divisible by `d`. The entire L-function
+Depletion deletes the Fourier coefficients with index divisible by $`d`. The entire L-function
 of the depleted form agrees with the original exactly when all the deleted coefficients vanish.
 The two forms may have different levels, but both have strict width one at infinity. At a
 prime, the L-function of a normalized eigenform's depletion is its incomplete L-function.
@@ -25,7 +27,7 @@ open scoped MatrixGroups
 
 namespace CuspForm
 
-/-- Removing the indices divisible by `d` preserves the entire L-function exactly when all
+/-- Removing the indices divisible by {lean}`d` preserves the entire L-function exactly when all
 coefficients at those indices already vanish. -/
 theorem L_depletion_eq_iff {N L d : ℕ} [NeZero L] {k : ℤ}
     (hk : 0 < k) (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k)

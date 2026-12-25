@@ -20,99 +20,114 @@ import TauCeti.NumberTheory.ModularForms.Basic
 import Mathlib.Algebra.BigOperators.Balance
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight-two Eisenstein series weighted by a function of residues
 
-For `k ≥ 3` the residue-weighted Eisenstein series `∑_x W(x mod N) (x₀ z + x₁)^(-k)` of
-`TauCeti.NumberTheory.ModularForms.EisensteinSeries.Weighted` converges absolutely. In weight two
-it does not, and the residue-class series `G₂^{a}(z) = ∑_{x ≡ a mod N} (x₀ z + x₁)⁻²` are only
-conditionally convergent; like Mathlib's level-one `EisensteinSeries.G2` they fail to be modular.
-Their differences with `N⁻² G₂` are modular, and are values of the Weierstrass function: pairing
-each `x ≡ a` with the multiple `x - ã` of `N`, formally
+For $`k \ge 3` the residue-weighted Eisenstein series $`\sum_x W(x \bmod N) (x_0 z + x_1)^{-k}` of
+{module}`TauCeti.NumberTheory.ModularForms.EisensteinSeries.Weighted` converges absolutely. In
+weight two it does not, and the residue-class series
+$`G_2^{a}(z) = \sum_{x \equiv a \bmod N} (x_0 z + x_1)^{-2}` are only conditionally convergent; like
+Mathlib's level-one {name}`EisensteinSeries.G2` they fail to be modular. Their differences with
+$`N^{-2} G_2` are modular, and are values of the Weierstrass function: pairing each $`x \equiv a`
+with the multiple $`x - \tilde{a}` of $`N`, formally
 
-`N² G₂^{a}(z) - G₂(z) = ℘((a₀ z + a₁) / N; ℤ z + ℤ)`,
+$`N^2 G_2^{a}(z) - G_2(z) = \wp((a_0 z + a_1) / N; \mathbb{Z} z + \mathbb{Z})`,
 
 where the right side is an absolutely convergent lattice sum. Accordingly, for a weight
-`W : (Fin 2 → ZMod N) → ℂ` we define
+$`W : (\operatorname{Fin} 2 \to \operatorname{ZMod} N) \to \mathbb{C}` we define
 
-`G₂^W(z) = N⁻² ∑_a W(a) ℘((a₀ z + a₁) / N; ℤ z + ℤ)`
+$`G_2^W(z) = N^{-2} \sum_a W(a) \wp((a_0 z + a_1) / N; \mathbb{Z} z + \mathbb{Z})`
 
-(`TauCeti.EisensteinSeries.weightedG2`), with `a₀, a₁` the least nonnegative representatives. It
-is the series `∑_y ∑_a W(a) ((ã - N y)₀ z + (ã - N y)₁)⁻²` regularized by subtracting the total
-mass `∑_a W(a)` times `N⁻² G₂` (`TauCeti.EisensteinSeries.hasSum_weightedG2`); when `W` has total
-mass zero, as for the weights of Eisenstein series with a nontrivial character, no regularization
-occurs (`TauCeti.EisensteinSeries.hasSum_weightedG2_of_sum_eq_zero`).
+({forward}`TauCeti.EisensteinSeries.weightedG2`), with $`a_0, a_1` the least nonnegative
+representatives. It is the series
+$`\sum_y \sum_a W(a) ((\tilde{a} - N y)_0 z + (\tilde{a} - N y)_1)^{-2}` regularized by subtracting
+the total mass $`\sum_a W(a)` times $`N^{-2} G_2`
+({forward}`TauCeti.EisensteinSeries.hasSum_weightedG2`); when $`W` has total mass zero, as for the
+weights of Eisenstein series with a nontrivial character, no regularization occurs
+({forward}`TauCeti.EisensteinSeries.hasSum_weightedG2_of_sum_eq_zero`).
 
-As in weight `k ≥ 3`, slashing by `γ ∈ SL(2, ℤ)` replaces the weight by `a ↦ W (a γ⁻¹)`
-(`TauCeti.EisensteinSeries.weightedG2_slash_apply`): the lattice of `γ z` is `(c z + d)⁻¹` times
-that of `z`, and `℘` is periodic, so it only sees the division point modulo the lattice
-(`UpperHalfPlane.weierstrassP_periodPair_div_eq_val`). Hence `G₂^W` is a modular form of weight
-two and level `Γ(N)` (`TauCeti.EisensteinSeries.weightedG2MF`). Holomorphy follows from the
-absolute convergence of the lattice sum, locally uniformly in `z`. Boundedness at `i∞` sums the
-lattice series along its rows, each of which decays like `e^(-2π |Im|)`.
+As in weight $`k \ge 3`, slashing by $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` replaces the
+weight by $`a \mapsto W(a \gamma^{-1})`
+({forward}`TauCeti.EisensteinSeries.weightedG2_slash_apply`): the lattice of $`\gamma z` is
+$`(c z + d)^{-1}` times that of $`z`, and {forward_lean}`℘` is periodic, so it only sees the
+division point modulo the lattice ({name}`UpperHalfPlane.weierstrassP_periodPair_div_eq_val`). Hence
+$`G_2^W` is a modular form of weight two and level $`\Gamma(N)`
+({forward}`TauCeti.EisensteinSeries.weightedG2MF`). Holomorphy follows from the absolute convergence
+of the lattice sum, locally uniformly in $`z`. Boundedness at $`i\infty` sums the lattice series
+along its rows, each of which decays like $`e^{-2\pi |\operatorname{Im}|}`.
 
-By dominated convergence along the same rows, `G₂^W` tends at `i∞` to
-`∑_{n ∈ ℤ} W(0, n) n⁻² - N⁻² (∑_a W(a)) · 2 ζ(2)`: the sum of the row `x₀ = 0` of the formal series,
-as in weight `k ≥ 3`, minus the regularization, `2 ζ(2)` being the value at `i∞` of Mathlib's
-`EisensteinSeries.G2` (`TauCeti.EisensteinSeries.tendsto_weightedG2_atImInfty`). Together with the
-slash action this gives the value at `i∞` of every `SL(2, ℤ)`-translate, hence the constant terms
-of `G₂^W` at all cusps.
+By dominated convergence along the same rows, $`G_2^W` tends at $`i\infty` to
+$`\sum_{n \in \mathbb{Z}} W(0, n) n^{-2} - N^{-2} (\sum_a W(a)) \cdot 2 \zeta(2)`: the sum of the
+row $`x_0 = 0` of the formal series, as in weight $`k \ge 3`, minus the regularization,
+$`2 \zeta(2)` being the value at $`i\infty` of Mathlib's {name}`EisensteinSeries.G2`
+({forward}`TauCeti.EisensteinSeries.tendsto_weightedG2_atImInfty`). Together with the slash action
+this gives the value at $`i\infty` of every $`\operatorname{SL}(2, \mathbb{Z})`-translate, hence the
+constant terms of $`G_2^W` at all cusps.
 
-The rows `∑_{d ∈ ℤ} W(c, d) (c z + d)⁻²` of the formal series decay exponentially in `|c|`, since
-grouped by the residue of `d` they are values of `P(w) = ∑_n (w + n)⁻²` at points with imaginary
-part `c Im z / N`. Their sum is `G₂^W` plus the regularization `N⁻² (∑_a W(a)) G₂`
-(`TauCeti.EisensteinSeries.tsum_weightedG2Row`), where `G₂` is summed along the same rows. This is
-how `G₂^W` is compared with series built from Mathlib's `EisensteinSeries.G2`.
+The rows $`\sum_{d \in \mathbb{Z}} W(c, d) (c z + d)^{-2}` of the formal series decay exponentially
+in $`|c|`, since grouped by the residue of $`d` they are values of $`P(w) = \sum_n (w + n)^{-2}` at
+points with imaginary part $`c \operatorname{Im} z / N`. Their sum is $`G_2^W` plus the
+regularization $`N^{-2} (\sum_a W(a)) G_2` ({forward}`TauCeti.EisensteinSeries.tsum_weightedG2Row`),
+where $`G_2` is summed along the same rows. This is how $`G_2^W` is compared with series built from
+Mathlib's {name}`EisensteinSeries.G2`.
 
 ## Main definitions
 
-* `TauCeti.EisensteinSeries.weightedG2`: the weight-two series weighted by `W`.
-* `TauCeti.EisensteinSeries.weightedG2MF`: it is a modular form of weight two and level `Γ(N)`.
-* `TauCeti.EisensteinSeries.weightedG2MFₗ`: the same, as a linear map in the weight.
-* `TauCeti.EisensteinSeries.weightedG2ₗ`: the series as a linear map to functions on `ℍ`.
-* `TauCeti.EisensteinSeries.weightedG2Row`: the row `∑_d W(c, d) (c z + d)⁻²` of the series.
+* {forward}`TauCeti.EisensteinSeries.weightedG2`: the weight-two series weighted by $`W`.
+* {forward}`TauCeti.EisensteinSeries.weightedG2MF`: it is a modular form of weight two and level
+  $`\Gamma(N)`.
+* {forward}`TauCeti.EisensteinSeries.weightedG2MFₗ`: the same, as a linear map in the weight.
+* {forward}`TauCeti.EisensteinSeries.weightedG2ₗ`: the series as a linear map to functions on
+  $`\mathbb{H}`.
+* {forward}`TauCeti.EisensteinSeries.weightedG2Row`: the row $`\sum_d W(c, d) (c z + d)^{-2}` of the
+  series.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.hasSum_weightedG2`: the series over integer pairs.
-* `TauCeti.EisensteinSeries.hasSum_weightedG2_of_sum_eq_zero`: for a weight of total mass zero,
-  the weighted series itself.
-* `TauCeti.EisensteinSeries.weightedG2_slash_apply`: the slash action, and
-  `TauCeti.EisensteinSeries.weightedG2_single_slash` for a single residue.
-* `TauCeti.EisensteinSeries.weightedG2_comp_neg`: the series is unchanged when the residues are
-  negated.
-* `TauCeti.EisensteinSeries.mdifferentiable_weierstrassP_periodPair_div`: the division values
-  `z ↦ ℘((b₀ z + b₁) / N; ℤ z + ℤ)` are holomorphic on `ℍ`.
-* `TauCeti.EisensteinSeries.weightedG2_mdifferentiable`: holomorphy on `ℍ`.
-* `TauCeti.EisensteinSeries.isBoundedAtImInfty_weightedG2_slash`: every `SL(2, ℤ)`-translate is
-  bounded at `i∞`.
-* `TauCeti.EisensteinSeries.tendsto_weightedG2_atImInfty`,
-  `TauCeti.EisensteinSeries.valueAtInfty_weightedG2`: the limit at `i∞`.
-* `TauCeti.EisensteinSeries.valueAtInfty_weightedG2_slash`: the value at `i∞` of every
-  `SL(2, ℤ)`-translate.
-* `TauCeti.EisensteinSeries.weightedG2_eq_zero_of_forall_vecMul_eq`: an `SL(2, ℤ)`-invariant
-  weight has the zero series, by Mathlib's `ModularForm.levelOne_weight_two_rank_zero`.
-* `TauCeti.EisensteinSeries.weightedG2_comp_castHom`: for `M ∣ N`, the series of `W` modulo `M`
-  and of `c ↦ W(c mod M)` modulo `N` agree.
-* `TauCeti.EisensteinSeries.weightedG2_single_eq_of_val_eq`: if `c = g e` with `N = g M`, the
-  series of the single residues `c` modulo `N` and `e` modulo `M` agree up to `g²`, both being
-  values of `℘` at the same division point.
-* `TauCeti.EisensteinSeries.weightedG2_eq_sum_single`: the series as a combination of
+* {forward}`TauCeti.EisensteinSeries.hasSum_weightedG2`: the series over integer pairs.
+* {forward}`TauCeti.EisensteinSeries.hasSum_weightedG2_of_sum_eq_zero`: for a weight of total mass
+  zero, the weighted series itself.
+* {forward}`TauCeti.EisensteinSeries.weightedG2_slash_apply`: the slash action, and
+  {forward}`TauCeti.EisensteinSeries.weightedG2_single_slash` for a single residue.
+* {forward}`TauCeti.EisensteinSeries.weightedG2_comp_neg`: the series is unchanged when the residues
+  are negated.
+* {forward}`TauCeti.EisensteinSeries.mdifferentiable_weierstrassP_periodPair_div`: the division
+  values $`z \mapsto \wp((b_0 z + b_1) / N; \mathbb{Z} z + \mathbb{Z})` are holomorphic on
+  $`\mathbb{H}`.
+* {forward}`TauCeti.EisensteinSeries.weightedG2_mdifferentiable`: holomorphy on $`\mathbb{H}`.
+* {forward}`TauCeti.EisensteinSeries.isBoundedAtImInfty_weightedG2_slash`: every
+  $`\operatorname{SL}(2, \mathbb{Z})`-translate is bounded at $`i\infty`.
+* {forward}`TauCeti.EisensteinSeries.tendsto_weightedG2_atImInfty`,
+  {forward}`TauCeti.EisensteinSeries.valueAtInfty_weightedG2`: the limit at $`i\infty`.
+* {forward}`TauCeti.EisensteinSeries.valueAtInfty_weightedG2_slash`: the value at $`i\infty` of
+  every $`\operatorname{SL}(2, \mathbb{Z})`-translate.
+* {forward}`TauCeti.EisensteinSeries.weightedG2_eq_zero_of_forall_vecMul_eq`: an
+  $`\operatorname{SL}(2, \mathbb{Z})`-invariant weight has the zero series, by Mathlib's
+  {name}`ModularForm.levelOne_weight_two_rank_zero`.
+* {forward}`TauCeti.EisensteinSeries.weightedG2_comp_castHom`: for $`M \mid N`, the series of $`W`
+  modulo $`M` and of $`c \mapsto W(c \bmod M)` modulo $`N` agree.
+* {forward}`TauCeti.EisensteinSeries.weightedG2_single_eq_of_val_eq`: if $`c = g e` with $`N = g M`,
+  the series of the single residues $`c` modulo $`N` and $`e` modulo $`M` agree up to $`g^2`, both
+  being values of {forward_lean}`℘` at the same division point.
+* {forward}`TauCeti.EisensteinSeries.weightedG2_eq_sum_single`: the series as a combination of
   single-residue series.
-* `TauCeti.EisensteinSeries.summable_weightedG2Row`: the rows form a summable family.
-* `TauCeti.EisensteinSeries.hasSum_weightedG2Row`: for a weight of total mass zero, `G₂^W` is the
-  sum of its rows.
-* `TauCeti.EisensteinSeries.tsum_weightedG2Row`: for every weight, the rows sum to
-  `G₂^W + N⁻² (∑_a W(a)) G₂`.
+* {forward}`TauCeti.EisensteinSeries.summable_weightedG2Row`: the rows form a summable family.
+* {forward}`TauCeti.EisensteinSeries.hasSum_weightedG2Row`: for a weight of total mass zero,
+  $`G_2^W` is the sum of its rows.
+* {forward}`TauCeti.EisensteinSeries.tsum_weightedG2Row`: for every weight, the rows sum to
+  $`G_2^W + N^{-2} (\sum_a W(a)) G_2`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.6, where
-  the weight-two Eisenstein series of level `N` are constructed by Hecke's trick instead.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.6,
+  where the weight-two Eisenstein series of level $`N` are constructed by Hecke's trick instead.
 * The locally uniform convergence follows Mathlib's
-  `EisensteinSeries.eisensteinSeries_tendstoLocallyUniformly` (Chris Birkbeck and David Loeffler),
-  with the summands bounded by Mathlib's `PeriodPair.weierstrassP_bound`.
+  {name}`EisensteinSeries.eisensteinSeries_tendstoLocallyUniformly` (Chris Birkbeck and David
+  Loeffler), with the summands bounded by Mathlib's {name}`PeriodPair.weierstrassP_bound`.
 -/
 
 public section
@@ -130,9 +145,9 @@ namespace TauCeti.EisensteinSeries
 
 variable {N : ℕ} [NeZero N]
 
-/-- The weight-two Eisenstein series weighted by `W : (Fin 2 → ZMod N) → ℂ`:
-`N⁻² ∑_a W(a) ℘((a₀ z + a₁) / N; ℤ z + ℤ)`, with `a₀, a₁` the least nonnegative representatives
-of the residues. -/
+/-- The weight-two Eisenstein series weighted by {lean}`W : (Fin 2 → ZMod N) → ℂ`:
+$`N^{-2} \sum_a W(a) \wp((a_0 z + a_1) / N; \mathbb{Z} z + \mathbb{Z})`, with $`a_0, a_1` the least
+nonnegative representatives of the residues. -/
 def weightedG2 (W : (Fin 2 → ZMod N) → ℂ) (z : ℍ) : ℂ :=
   ((N : ℂ) ^ 2)⁻¹ * ∑ a, W a * ℘[z.periodPair] (((a 0).val * (z : ℂ) + (a 1).val) / N)
 
@@ -141,7 +156,7 @@ lemma weightedG2_def (W : (Fin 2 → ZMod N) → ℂ) (z : ℍ) :
       ((N : ℂ) ^ 2)⁻¹ * ∑ a, W a * ℘[z.periodPair] (((a 0).val * (z : ℂ) + (a 1).val) / N) :=
   (rfl)
 
-/-- The single-residue series is the corresponding Weierstrass division value divided by `N²`.
+/-- The single-residue series is the corresponding Weierstrass division value divided by $`N^2`.
 -/
 theorem weightedG2_single_apply (a : Fin 2 → ZMod N) (z : ℍ) :
     weightedG2 (Pi.single a (1 : ℂ)) z =
@@ -167,7 +182,7 @@ lemma weightedG2_smul (c : ℂ) (W : (Fin 2 → ZMod N) → ℂ) :
   simp [weightedG2, Finset.mul_sum, mul_assoc, mul_left_comm]
 
 variable (N) in
-/-- The weighted series as a linear map to functions on `ℍ`. -/
+/-- The weighted series as a linear map to functions on $`\mathbb{H}`. -/
 def weightedG2ₗ : ((Fin 2 → ZMod N) → ℂ) →ₗ[ℂ] (ℍ → ℂ) where
   toFun := weightedG2
   map_add' := weightedG2_add
@@ -177,7 +192,7 @@ def weightedG2ₗ : ((Fin 2 → ZMod N) → ℂ) →ₗ[ℂ] (ℍ → ℂ) where
 lemma weightedG2ₗ_apply (W : (Fin 2 → ZMod N) → ℂ) : weightedG2ₗ N W = weightedG2 W :=
   (rfl)
 
-/-! ### The division values of `℘` -/
+/-! ### The division values of {forward_lean}`℘` -/
 
 /-- The least nonnegative representatives of a residue pair. -/
 private def lift (a : Fin 2 → ZMod N) : Fin 2 → ℤ := fun i ↦ ((a i).val : ℤ)
@@ -189,7 +204,7 @@ private lemma intCast_comp_lift (a : Fin 2 → ZMod N) : ((↑) : ℤ → ZMod N
   ext i
   simp [lift]
 
-/-- The division point of `ℤ z + ℤ` attached to an integer pair `b`. -/
+/-- The division point of $`\mathbb{Z} z + \mathbb{Z}` attached to an integer pair {lean}`b`. -/
 private def divisionPoint (N : ℕ) (b : Fin 2 → ℤ) (z : ℍ) : ℂ := ((b 0 : ℂ) * z + b 1) / N
 
 private lemma divisionPoint_lift (a : Fin 2 → ZMod N) (z : ℍ) :
@@ -216,10 +231,10 @@ private lemma hasSum_weierstrassP_divisionPoint (b : Fin 2 → ℤ) (z : ℍ) :
   simpa only [one_div_divisionPoint_sub_sq, one_div_sq_eq_eisSummand] using
     hasSum_weierstrassP_periodPair z (divisionPoint N b z)
 
-/-- **The weighted weight-two series over integer pairs.** For `ã` the least nonnegative
-representatives of `a`,
-`G₂^W(z) = ∑_y ∑_a W(a) (((ã - N y)₀ z + (ã - N y)₁)⁻² - N⁻² (y₀ z + y₁)⁻²)`, the series over `y`
-converging absolutely. -/
+/-- *The weighted weight-two series over integer pairs.* For {forward_lean}`ã` the least nonnegative
+representatives of $`a`,
+$`G_2^W(z) = \sum_y \sum_a W(a) (((\tilde{a} - N y)_0 z + (\tilde{a} - N y)_1)^{-2} - N^{-2} (y_0 z + y_1)^{-2})`,
+the series over $`y` converging absolutely. -/
 theorem hasSum_weightedG2 (W : (Fin 2 → ZMod N) → ℂ) (z : ℍ) :
     HasSum (fun y : Fin 2 → ℤ ↦ ∑ a, W a *
         (eisSummand 2 ((fun i ↦ ((a i).val : ℤ)) - N • y) z - ((N : ℂ) ^ 2)⁻¹ * eisSummand 2 y z))
@@ -234,8 +249,8 @@ theorem hasSum_weightedG2 (W : (Fin 2 → ZMod N) → ℂ) (z : ℍ) :
   rw [lift_eq]
   field_simp
 
-/-- **A weight of total mass zero needs no regularization**:
-`G₂^W(z) = ∑_y ∑_a W(a) ((ã - N y)₀ z + (ã - N y)₁)⁻²`. -/
+/-- *A weight of total mass zero needs no regularization*:
+$`G_2^W(z) = \sum_y \sum_a W(a) ((\tilde{a} - N y)_0 z + (\tilde{a} - N y)_1)^{-2}`. -/
 theorem hasSum_weightedG2_of_sum_eq_zero {W : (Fin 2 → ZMod N) → ℂ} (hW : ∑ a, W a = 0)
     (z : ℍ) :
     HasSum (fun y : Fin 2 → ℤ ↦ ∑ a, W a * eisSummand 2 ((fun i ↦ ((a i).val : ℤ)) - N • y) z)
@@ -246,7 +261,8 @@ theorem hasSum_weightedG2_of_sum_eq_zero {W : (Fin 2 → ZMod N) → ℂ} (hW : 
 /-! ### The slash action -/
 
 omit [NeZero N] in
-/-- The division point of `b` at `γ z` is that of `b γ` at `z`, divided by `c z + d`. -/
+/-- The division point of {lean}`b` at $`\gamma z` is that of $`b \gamma` at {lean}`z`, divided by
+$`c z + d`. -/
 private lemma divisionPoint_smul (γ : SL(2, ℤ)) (b : Fin 2 → ℤ) (z : ℍ) :
     divisionPoint N b (γ • z) =
       divisionPoint N (b ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ)) z / denom γ z := by
@@ -264,8 +280,9 @@ private lemma weierstrassP_divisionPoint_smul (γ : SL(2, ℤ)) (a : Fin 2 → Z
     weierstrassP_periodPair_div_eq_val]
   rfl
 
-/-- **The slash action on a weighted weight-two series.** Slashing by `γ ∈ SL(2, ℤ)` replaces the
-weight `W` by `a ↦ W (a γ⁻¹)`. -/
+/-- *The slash action on a weighted weight-two series.* Slashing by
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})` replaces the weight {lean}`W` by
+$`a \mapsto W(a \gamma^{-1})`. -/
 theorem weightedG2_slash_apply (W : (Fin 2 → ZMod N) → ℂ) (γ : SL(2, ℤ)) :
     weightedG2 W ∣[(2 : ℤ)] γ = weightedG2 (fun a ↦
       W (a ᵥ* (((γ⁻¹ : SL(2, ℤ)) : SL(2, ZMod N)) : Matrix (Fin 2) (Fin 2) (ZMod N)))) := by
@@ -289,8 +306,8 @@ theorem weightedG2_slash_apply (W : (Fin 2 → ZMod N) → ℂ) (γ : SL(2, ℤ)
   rw [hsum, _root_.zpow_neg, zpow_ofNat]
   field_simp
 
-/-- **Weight two is even**: negating the residues does not change the weighted series, since
-slashing by `-1` in weight two is the identity. -/
+/-- *Weight two is even*: negating the residues does not change the weighted series, since
+slashing by $`-1` in weight two is the identity. -/
 theorem weightedG2_comp_neg (W : (Fin 2 → ZMod N) → ℂ) :
     weightedG2 (fun a ↦ W (-a)) = weightedG2 W := by
   have h := weightedG2_slash_apply W (-1 : SL(2, ℤ))
@@ -317,8 +334,8 @@ theorem weightedG2_single_neg (a : Fin 2 → ZMod N) :
     simp [Pi.single_apply, neg_eq_iff_eq_neg]
   rw [← h, weightedG2_comp_neg]
 
-/-- **The slash action on a single-residue series.** Slashing the series of the residue `a` by
-`γ ∈ SL(2, ℤ)` gives the series of the residue `a γ`. -/
+/-- *The slash action on a single-residue series.* Slashing the series of the residue {lean}`a` by
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})` gives the series of the residue $`a \gamma`. -/
 theorem weightedG2_single_slash (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) :
     weightedG2 (Pi.single a (1 : ℂ)) ∣[(2 : ℤ)] γ =
       weightedG2 (Pi.single (a ᵥ* ((γ : SL(2, ZMod N)) : Matrix (Fin 2) (Fin 2) (ZMod N)))
@@ -334,7 +351,7 @@ theorem weightedG2_single_slash (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) :
 
 /-! ### Holomorphy -/
 
-/-- The lattice series at a division point converges locally uniformly in `z`. -/
+/-- The lattice series at a division point converges locally uniformly in $`z`. -/
 private lemma tendstoLocallyUniformly_weierstrassP_divisionPoint (b : Fin 2 → ℤ) :
     TendstoLocallyUniformly
       (fun (s : Finset (Fin 2 → ℤ)) (z : ℍ) ↦
@@ -380,8 +397,9 @@ private lemma tendstoLocallyUniformly_weierstrassP_divisionPoint (b : Fin 2 → 
     (Real.rpow_le_rpow_of_nonpos (by positivity) hl (by norm_num)) (by positivity)
 
 omit [NeZero N] in
-/-- **The division values of `℘` are holomorphic**: for `b ∈ ℤ²`, the function
-`z ↦ ℘((b₀ z + b₁) / N; ℤ z + ℤ)` is holomorphic on `ℍ`. -/
+/-- *The division values of {forward_lean}`℘` are holomorphic*: for $`b \in \mathbb{Z}^2`, the
+function $`z \mapsto \wp((b_0 z + b_1) / N; \mathbb{Z} z + \mathbb{Z})` is holomorphic on
+$`\mathbb{H}`. -/
 theorem mdifferentiable_weierstrassP_periodPair_div (b : Fin 2 → ℤ) :
     MDiff fun z : ℍ ↦ ℘[z.periodPair] (((b 0 : ℂ) * z + b 1) / N) := by
   rcases eq_or_ne N 0 with rfl | hN
@@ -393,7 +411,7 @@ theorem mdifferentiable_weierstrassP_periodPair_div (b : Fin 2 → ℤ) :
         ((eisSummand_extension_differentiableOn 2 _).const_mul _).sub
           (eisSummand_extension_differentiableOn 2 y)))
 
-/-- **The weighted weight-two series is holomorphic on `ℍ`.** -/
+/-- *The weighted weight-two series is holomorphic on $`\mathbb{H}`.* -/
 theorem weightedG2_mdifferentiable (W : (Fin 2 → ZMod N) → ℂ) : MDiff (weightedG2 W) := by
   have h (a : Fin 2 → ZMod N) := mdifferentiable_weierstrassP_periodPair_div (N := N) (lift a)
   simp only [lift_eq, Int.cast_natCast] at h
@@ -409,14 +427,15 @@ theorem weightedG2_mdifferentiable (W : (Fin 2 → ZMod N) → ℂ) : MDiff (wei
 
 /-! ### Boundedness at infinity -/
 
-/-- The decay constant of the rows with `|Im w| ≥ 1 / N`. -/
+/-- The decay constant of the rows with $`|\operatorname{Im} w| \ge 1 / N`. -/
 private def rowConst (N : ℕ) : ℝ := 4 * π ^ 2 / (1 - Real.exp (-2 * π * (1 / N))) ^ 2
 
 private lemma rowConst_nonneg (N : ℕ) : 0 ≤ rowConst N := by
   unfold rowConst
   positivity
 
-/-- The row bound in the form used along the lattice: `e^(-2π |Im w|) ≤ e^(-2π (|m| - 1))`. -/
+/-- The row bound in the form used along the lattice:
+$`e^{-2\pi |\operatorname{Im} w|} \le e^{-2\pi (|m| - 1)}`. -/
 private lemma norm_rowSum_le_of_le (w : ℂ) {m : ℤ} (hw : 1 / (N : ℝ) ≤ |w.im|)
     (hm : |(m : ℝ)| - 1 ≤ |w.im|) :
     ‖rowSum w‖ ≤ rowConst N * Real.exp (-2 * π * (|(m : ℝ)| - 1)) := by
@@ -427,11 +446,11 @@ private lemma norm_rowSum_le_of_le (w : ℂ) {m : ℤ} (hw : 1 / (N : ℝ) ≤ |
     (Real.exp_le_exp.mpr (by nlinarith [Real.pi_pos])) hK)
 
 omit [NeZero N] in
-/-- The imaginary part of `m z` is `|m| Im z` in absolute value. -/
+/-- The imaginary part of $`m z` is $`|m| \operatorname{Im} z` in absolute value. -/
 private lemma abs_im_intCast_mul (m : ℤ) (z : ℍ) : |((m : ℂ) * z).im| = |(m : ℝ)| * z.im := by
   simp [abs_mul, abs_of_pos z.im_pos]
 
-/-- The rows `P(m z)`, `m ≠ 0`, of the lattice series, on `1 ≤ Im z`. -/
+/-- The rows $`P(m z)`, $`m \ne 0`, of the lattice series, on $`1 \le \operatorname{Im} z`. -/
 private lemma norm_rowSum_intCast_mul_le {m : ℤ} (hm : m ≠ 0) {z : ℍ} (hz : 1 ≤ z.im) :
     ‖rowSum (m * z)‖ ≤ rowConst N * Real.exp (-2 * π * (|(m : ℝ)| - 1)) := by
   have hN1 : (1 : ℝ) / N ≤ 1 :=
@@ -443,8 +462,8 @@ private lemma norm_rowSum_intCast_mul_le {m : ℤ} (hm : m ≠ 0) {z : ℍ} (hz 
   exact norm_rowSum_le_of_le _ (by linarith) (by linarith)
 
 omit [NeZero N] in
-/-- The imaginary part of `x - m z` at a division point `x = (a₀ z + a₁) / N` is
-`(a₀ / N - m) Im z`. -/
+/-- The imaginary part of $`x - m z` at a division point $`x = (a_0 z + a_1) / N` is
+$`(a_0 / N - m) \operatorname{Im} z`. -/
 private lemma im_divisionPoint_sub (a : Fin 2 → ZMod N) (m : ℤ) (z : ℍ) :
     (divisionPoint N (lift a) z - m * z).im = (((a 0).val : ℝ) / N - m) * z.im := by
   simp only [divisionPoint, lift, Complex.sub_im, Complex.div_natCast_im, Complex.add_im,
@@ -452,8 +471,9 @@ private lemma im_divisionPoint_sub (a : Fin 2 → ZMod N) (m : ℤ) (z : ℍ) :
     Complex.natCast_re, Complex.natCast_im, zero_mul, add_zero, UpperHalfPlane.coe_im]
   ring
 
-/-- For `(m, a₀) ≠ (0, 0)`, the coefficient `a₀ / N - m` of `Im z` in the imaginary part of
-`x - m z` is at least `1 / N` in absolute value, as `a₀ - N m` is a nonzero integer. -/
+/-- For $`(m, a_0) \ne (0, 0)`, the coefficient $`a_0 / N - m` of $`\operatorname{Im} z` in the
+imaginary part of $`x - m z` is at least $`1 / N` in absolute value, as $`a_0 - N m` is a nonzero
+integer. -/
 private lemma one_div_le_abs_val_div_sub (a : Fin 2 → ZMod N) {m : ℤ}
     (h0 : ¬(m = 0 ∧ (a 0).val = 0)) : 1 / (N : ℝ) ≤ |((a 0).val : ℝ) / N - m| := by
   have hN : (0 : ℝ) < N := Nat.cast_pos.mpr (NeZero.pos N)
@@ -473,9 +493,9 @@ private lemma one_div_le_abs_val_div_sub (a : Fin 2 → ZMod N) {m : ℤ}
   rw [hc]
   gcongr
 
-/-- The rows `P(x - m z)` at a division point `x = (a₀ z + a₁) / N`, for `(m, a₀) ≠ (0, 0)`, on
-`1 ≤ Im z`: the imaginary part of `x - m z` is `(a₀ / N - m) Im z` with `a₀ - N m` a nonzero
-integer. -/
+/-- The rows $`P(x - m z)` at a division point $`x = (a_0 z + a_1) / N`, for $`(m, a_0) \ne (0, 0)`,
+on $`1 \le \operatorname{Im} z`: the imaginary part of $`x - m z` is
+$`(a_0 / N - m) \operatorname{Im} z` with $`a_0 - N m` a nonzero integer. -/
 private lemma norm_rowSum_divisionPoint_sub_le (a : Fin 2 → ZMod N) {m : ℤ}
     (h0 : ¬(m = 0 ∧ (a 0).val = 0)) {z : ℍ} (hz : 1 ≤ z.im) :
     ‖rowSum (divisionPoint N (lift a) z - m * z)‖ ≤
@@ -498,7 +518,8 @@ private lemma norm_rowSum_divisionPoint_sub_le (a : Fin 2 → ZMod N) {m : ℤ}
     exact le_mul_of_one_le_right (abs_nonneg _) hz
   exact norm_rowSum_le_of_le _ (hc1.trans ht) (hc2.trans ht)
 
-/-- The bounds for the rows: a summable majorant independent of `z` on `1 ≤ Im z`. -/
+/-- The bounds for the rows: a summable majorant independent of $`z` on
+$`1 \le \operatorname{Im} z`. -/
 private def rowBound (N : ℕ) (a : Fin 2 → ZMod N) (m : ℤ) : ℝ :=
   2 * rowConst N * Real.exp (-2 * π * (|(m : ℝ)| - 1)) +
     if m = 0 then ‖rowSum ((a 1).val / N)‖ + ‖rowSum 0‖ else 0
@@ -512,8 +533,8 @@ private lemma summable_rowBound (a : Fin 2 → ZMod N) : Summable (rowBound N a)
   by_contra h
   exact hm (by simp [h])
 
-/-- Each row of the lattice series at a division point is bounded by `rowBound` on
-`1 ≤ Im z`. -/
+/-- Each row of the lattice series at a division point is bounded by {name}`rowBound` on
+$`1 \le \operatorname{Im} z`. -/
 private lemma norm_rowSum_sub_rowSum_le (a : Fin 2 → ZMod N) (m : ℤ) {z : ℍ} (hz : 1 ≤ z.im) :
     ‖rowSum (divisionPoint N (lift a) z - m * z) - rowSum (m * z)‖ ≤ rowBound N a m := by
   refine (norm_sub_le _ _).trans ?_
@@ -540,14 +561,14 @@ private lemma norm_rowSum_sub_rowSum_le (a : Fin 2 → ZMod N) (m : ℤ) {z : �
       simp only [rowBound]
       split_ifs <;> ring
 
-/-- Each division value of `℘` is bounded on `1 ≤ Im z`, by summing the lattice series along its
-rows. -/
+/-- Each division value of {forward_lean}`℘` is bounded on $`1 \le \operatorname{Im} z`, by summing
+the lattice series along its rows. -/
 private lemma norm_weierstrassP_divisionPoint_le (a : Fin 2 → ZMod N) {z : ℍ} (hz : 1 ≤ z.im) :
     ‖℘[z.periodPair] (divisionPoint N (lift a) z)‖ ≤ ∑' m, rowBound N a m :=
   (hasSum_weierstrassP_periodPair_rows z _).norm_le_of_bounded (summable_rowBound a).hasSum
     fun m ↦ norm_rowSum_sub_rowSum_le a m hz
 
-/-- **The weighted weight-two series is bounded at `i∞`.** -/
+/-- *The weighted weight-two series is bounded at $`i\infty`.* -/
 theorem isBoundedAtImInfty_weightedG2 (W : (Fin 2 → ZMod N) → ℂ) :
     IsBoundedAtImInfty (weightedG2 W) := by
   rw [UpperHalfPlane.isBoundedAtImInfty_iff]
@@ -559,7 +580,8 @@ theorem isBoundedAtImInfty_weightedG2 (W : (Fin 2 → ZMod N) → ℂ) :
   gcongr
   exact norm_weierstrassP_divisionPoint_le a hz
 
-/-- Every `SL(2, ℤ)`-translate of the weighted weight-two series is bounded at `i∞`. -/
+/-- Every $`\operatorname{SL}(2, \mathbb{Z})`-translate of the weighted weight-two series is bounded
+at $`i\infty`. -/
 theorem isBoundedAtImInfty_weightedG2_slash (W : (Fin 2 → ZMod N) → ℂ) (γ : SL(2, ℤ)) :
     IsBoundedAtImInfty (weightedG2 W ∣[(2 : ℤ)] γ) := by
   rw [weightedG2_slash_apply]
@@ -567,8 +589,8 @@ theorem isBoundedAtImInfty_weightedG2_slash (W : (Fin 2 → ZMod N) → ℂ) (γ
 
 /-! ### The value at infinity -/
 
-/-- The rows `P(x - m z)` at a division point `x = (a₀ z + a₁) / N`, for `(m, a₀) ≠ (0, 0)`, tend
-to `0` at `i∞`. -/
+/-- The rows $`P(x - m z)` at a division point $`x = (a_0 z + a_1) / N`, for $`(m, a_0) \ne (0, 0)`,
+tend to $`0` at $`i\infty`. -/
 private lemma tendsto_rowSum_divisionPoint_sub_atImInfty (a : Fin 2 → ZMod N) {m : ℤ}
     (h0 : ¬(m = 0 ∧ (a 0).val = 0)) :
     Tendsto (fun z : ℍ ↦ rowSum (divisionPoint N (lift a) z - m * z)) atImInfty (𝓝 0) := by
@@ -577,9 +599,9 @@ private lemma tendsto_rowSum_divisionPoint_sub_atImInfty (a : Fin 2 → ZMod N) 
   rw [im_divisionPoint_sub, abs_mul, abs_of_pos z.im_pos]
   exact mul_le_mul_of_nonneg_right (one_div_le_abs_val_div_sub a h0) z.im_pos.le
 
-/-- The limit at `i∞` of the row `m` of the lattice series at a division point
-`x = (a₀ z + a₁) / N`: only the row `m = 0` survives, contributing `P(a₁ / N) - P(0)` if `a₀ = 0`
-and `-P(0)` otherwise. -/
+/-- The limit at $`i\infty` of the row {lean}`m` of the lattice series at a division point
+$`x = (a_0 z + a_1) / N`: only the row $`m = 0` survives, contributing $`P(a_1 / N) - P(0)` if
+$`a_0 = 0` and $`-P(0)` otherwise. -/
 private lemma tendsto_rowSum_divisionPoint_sub_sub_atImInfty (a : Fin 2 → ZMod N) (m : ℤ) :
     Tendsto (fun z : ℍ ↦ rowSum (divisionPoint N (lift a) z - m * z) - rowSum (m * z))
       atImInfty (𝓝 (if m = 0 then
@@ -599,7 +621,8 @@ private lemma tendsto_rowSum_divisionPoint_sub_sub_atImInfty (a : Fin 2 → ZMod
       exact le_mul_of_one_le_left z.im_pos.le hm1
     simpa using (tendsto_rowSum_divisionPoint_sub_atImInfty a (by simp [hm])).sub h₂
 
-/-- The limit at `i∞` of a division value of `℘`, by dominated convergence along the rows. -/
+/-- The limit at $`i\infty` of a division value of {forward_lean}`℘`, by dominated convergence along
+the rows. -/
 private lemma tendsto_weierstrassP_divisionPoint_atImInfty (a : Fin 2 → ZMod N) :
     Tendsto (fun z : ℍ ↦ ℘[z.periodPair] (divisionPoint N (lift a) z)) atImInfty
       (𝓝 ((if (a 0).val = 0 then rowSum ((a 1).val / N) else 0) - rowSum 0)) := by
@@ -614,8 +637,8 @@ private lemma tendsto_weierstrassP_divisionPoint_atImInfty (a : Fin 2 → ZMod N
     1] with z hz m
   exact norm_rowSum_sub_rowSum_le a m hz
 
-/-- The residue class of `r` modulo `N` contributes `N⁻² P(r / N)` to the series
-`∑_{n ∈ ℤ} n⁻²`. -/
+/-- The residue class of {name}`r` modulo {lean}`N` contributes $`N^{-2} P(r / N)` to the series
+$`\sum_{n \in \mathbb{Z}} n^{-2}`. -/
 private lemma hasSum_zpow_val_sub (r : ZMod N) :
     HasSum (fun y : ℤ ↦ ((((r.val : ℤ) - N * y : ℤ) : ℂ)) ^ (-2 : ℤ))
       (((N : ℂ) ^ 2)⁻¹ * rowSum (r.val / N)) := by
@@ -629,8 +652,8 @@ private lemma hasSum_zpow_val_sub (r : ZMod N) :
   field_simp
   ring
 
-/-- The sum of a weight along the row `x₀ = 0`, grouped by residue classes modulo `N`:
-`∑_{n ∈ ℤ} W(0, n) n⁻² = N⁻² ∑_{r mod N} W(0, r) P(r / N)`. -/
+/-- The sum of a weight along the row $`x_0 = 0`, grouped by residue classes modulo {lean}`N`:
+$`\sum_{n \in \mathbb{Z}} W(0, n) n^{-2} = N^{-2} \sum_{r \bmod N} W(0, r) P(r / N)`. -/
 private lemma tsum_row_zero_eq (W : (Fin 2 → ZMod N) → ℂ) :
     ∑' n : ℤ, W ((↑) ∘ ![0, n]) * (n : ℂ) ^ (-2 : ℤ) =
       ((N : ℂ) ^ 2)⁻¹ * ∑ r : ZMod N, W ![0, r] * rowSum (r.val / N) := by
@@ -649,9 +672,10 @@ private lemma tsum_row_zero_eq (W : (Fin 2 → ZMod N) → ℂ) :
   refine hasSum_sum fun r _ ↦ ?_
   simpa only [hres, mul_left_comm (W _)] using (hasSum_zpow_val_sub r).mul_left (W ![0, r])
 
-/-- **The limit at `i∞` of the weighted weight-two series**: `G₂^W` tends to
-`∑_{n ∈ ℤ} W(0, n) n⁻² - N⁻² (∑_a W(a)) · 2 ζ(2)`, the sum of the row `x₀ = 0` of the formal
-series minus the regularization by `N⁻² G₂`, whose value at `i∞` is `N⁻² · 2 ζ(2)`. -/
+/-- *The limit at $`i\infty` of the weighted weight-two series*: $`G_2^W` tends to
+$`\sum_{n \in \mathbb{Z}} W(0, n) n^{-2} - N^{-2} (\sum_a W(a)) \cdot 2 \zeta(2)`, the sum of the
+row $`x_0 = 0` of the formal series minus the regularization by $`N^{-2} G_2`, whose value at
+$`i\infty` is $`N^{-2} \cdot 2 \zeta(2)`. -/
 theorem tendsto_weightedG2_atImInfty (W : (Fin 2 → ZMod N) → ℂ) :
     Tendsto (weightedG2 W) atImInfty
       (𝓝 (∑' n : ℤ, W ((↑) ∘ ![0, n]) * (n : ℂ) ^ (-2 : ℤ) -
@@ -675,17 +699,19 @@ theorem tendsto_weightedG2_atImInfty (W : (Fin 2 → ZMod N) → ℂ) :
     tsum_row_zero_eq]
   ring
 
-/-- The value at `i∞` of the weighted weight-two series:
-`∑_{n ∈ ℤ} W(0, n) n⁻² - N⁻² (∑_a W(a)) · 2 ζ(2)`. -/
+/-- The value at $`i\infty` of the weighted weight-two series:
+$`\sum_{n \in \mathbb{Z}} W(0, n) n^{-2} - N^{-2} (\sum_a W(a)) \cdot 2 \zeta(2)`. -/
 theorem valueAtInfty_weightedG2 (W : (Fin 2 → ZMod N) → ℂ) :
     valueAtInfty (weightedG2 W) = ∑' n : ℤ, W ((↑) ∘ ![0, n]) * (n : ℂ) ^ (-2 : ℤ) -
       ((N : ℂ) ^ 2)⁻¹ * (∑ a, W a) * (2 * riemannZeta 2) :=
   (tendsto_weightedG2_atImInfty W).limUnder_eq
 
-/-- **The value at `i∞` of a translated weighted weight-two series.** For
-`γ = !![a, b; c, d] ∈ SL₂(ℤ)`, the value at `i∞` of `G₂^W ∣[2] γ` is
-`∑_{n ∈ ℤ} W(-n c, n a) n⁻² - N⁻² (∑_a W(a)) · 2 ζ(2)`: the multiples of the row `(-c, a)` of
-`γ⁻¹` contribute as in weight `k ≥ 3`, and the regularization does not depend on the cusp. -/
+/-- *The value at $`i\infty` of a translated weighted weight-two series.* For
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}_2(\mathbb{Z})`, the
+value at $`i\infty` of $`G_2^W \mid[2] \gamma` is
+$`\sum_{n \in \mathbb{Z}} W(-n c, n a) n^{-2} - N^{-2} (\sum_a W(a)) \cdot 2 \zeta(2)`: the
+multiples of the row $`(-c, a)` of $`\gamma^{-1}` contribute as in weight $`k \ge 3`, and the
+regularization does not depend on the cusp. -/
 theorem valueAtInfty_weightedG2_slash (W : (Fin 2 → ZMod N) → ℂ) (γ : SL(2, ℤ)) :
     valueAtInfty (weightedG2 W ∣[(2 : ℤ)] γ) =
       ∑' n : ℤ, W ((↑) ∘ ![-(n * γ 1 0), n * γ 0 0]) * (n : ℂ) ^ (-2 : ℤ) -
@@ -699,8 +725,8 @@ theorem valueAtInfty_weightedG2_slash (W : (Fin 2 → ZMod N) → ℂ) (γ : SL(
 
 /-! ### The modular form -/
 
-/-- The weighted weight-two series as a slash invariant form of level `Γ(N)`: an element of
-`Γ(N)` reduces to the identity modulo `N`, so it does not change the weight. -/
+/-- The weighted weight-two series as a slash invariant form of level $`\Gamma(N)`: an element of
+$`\Gamma(N)` reduces to the identity modulo {lean}`N`, so it does not change the weight. -/
 def weightedG2SIF (W : (Fin 2 → ZMod N) → ℂ) : SlashInvariantForm Γ(N) 2 where
   toFun := weightedG2 W
   slash_action_eq' A hA := by
@@ -711,7 +737,7 @@ def weightedG2SIF (W : (Fin 2 → ZMod N) → ℂ) : SlashInvariantForm Γ(N) 2 
 @[simp]
 lemma coe_weightedG2SIF (W : (Fin 2 → ZMod N) → ℂ) : ⇑(weightedG2SIF W) = weightedG2 W := (rfl)
 
-/-- **The weighted weight-two series is a modular form** of weight two and level `Γ(N)`. -/
+/-- *The weighted weight-two series is a modular form* of weight two and level $`\Gamma(N)`. -/
 def weightedG2MF (W : (Fin 2 → ZMod N) → ℂ) : ModularForm Γ(N) 2 where
   toSlashInvariantForm := weightedG2SIF W
   holo' := weightedG2_mdifferentiable W
@@ -740,7 +766,7 @@ lemma weightedG2MF_smul (c : ℂ) (W : (Fin 2 → ZMod N) → ℂ) :
   ext z
   exact congrFun (weightedG2_smul c W) z
 
-/-- The weighted weight-two series as a linear map from weights to `M₂(Γ(N))`. -/
+/-- The weighted weight-two series as a linear map from weights to $`M_2(\Gamma(N))`. -/
 def weightedG2MFₗ : ((Fin 2 → ZMod N) → ℂ) →ₗ[ℂ] ModularForm Γ(N) 2 where
   toFun := weightedG2MF
   map_add' := weightedG2MF_add
@@ -749,9 +775,10 @@ def weightedG2MFₗ : ((Fin 2 → ZMod N) → ℂ) →ₗ[ℂ] ModularForm Γ(N)
 @[simp]
 lemma weightedG2MFₗ_apply (W : (Fin 2 → ZMod N) → ℂ) : weightedG2MFₗ W = weightedG2MF W := (rfl)
 
-/-! ### Weights invariant under `SL(2, ℤ)` -/
+/-! ### Weights invariant under $`\operatorname{SL}(2, \mathbb{Z})` -/
 
-/-- A weight invariant under right multiplication by `SL(2, ℤ)` has the zero series. -/
+/-- A weight invariant under right multiplication by $`\operatorname{SL}(2, \mathbb{Z})` has the
+zero series. -/
 theorem weightedG2_eq_zero_of_forall_vecMul_eq {W : (Fin 2 → ZMod N) → ℂ}
     (hW : ∀ (γ : SL(2, ℤ)) (a : Fin 2 → ZMod N),
       W (a ᵥ* ((γ : SL(2, ZMod N)) : Matrix (Fin 2) (Fin 2) (ZMod N))) = W a) :
@@ -769,7 +796,7 @@ theorem weightedG2_eq_zero_of_forall_vecMul_eq {W : (Fin 2 → ZMod N) → ℂ}
   rwa [ModularForm.coe_ofSlashInvariant, coe_weightedG2MF] at hf
 
 /-- Subtracting a constant from a weight does not change its series: a constant weight is
-invariant under `SL(2, ℤ)`, so its series vanishes. -/
+invariant under $`\operatorname{SL}(2, \mathbb{Z})`, so its series vanishes. -/
 theorem weightedG2_sub_const (W : (Fin 2 → ZMod N) → ℂ) (m : ℂ) :
     weightedG2 (fun a ↦ W a - m) = weightedG2 W := by
   have h := weightedG2_add (fun a ↦ W a - m) fun _ ↦ m
@@ -784,7 +811,8 @@ theorem weightedG2_sub_const (W : (Fin 2 → ZMod N) → ℂ) (m : ℂ) :
 variable {M : ℕ} [NeZero M]
 
 /-- The change of level for a weight of total mass zero: both series are
-`∑_x W(x mod M) (x₀ z + x₁)⁻²`, summed over blocks of residues modulo `M` and modulo `N`. -/
+$`\sum_x W(x \bmod M) (x_0 z + x_1)^{-2}`, summed over blocks of residues modulo {lean}`M` and
+modulo {lean}`N`. -/
 private lemma weightedG2_comp_castHom_of_sum_eq_zero (h : M ∣ N) {W : (Fin 2 → ZMod M) → ℂ}
     (hW : ∑ a, W a = 0) :
     weightedG2 (fun c : Fin 2 → ZMod N ↦ W (ZMod.castHom h (ZMod M) ∘ c)) = weightedG2 W := by
@@ -842,8 +870,8 @@ private lemma weightedG2_comp_castHom_of_sum_eq_zero (h : M ∣ N) {W : (Fin 2 �
     rw [hval (c i)]
     simp [E₂]
 
-/-- **Changing the level of a weight-two series.** For `M ∣ N`, the series of a weight `W` modulo
-`M` and of the weight `c ↦ W(c mod M)` modulo `N` agree. -/
+/-- *Changing the level of a weight-two series.* For $`M \mid N`, the series of a weight {lean}`W`
+modulo {lean}`M` and of the weight $`c \mapsto W(c \bmod M)` modulo {lean}`N` agree. -/
 theorem weightedG2_comp_castHom (h : M ∣ N) (W : (Fin 2 → ZMod M) → ℂ) :
     weightedG2 (fun c : Fin 2 → ZMod N ↦ W (ZMod.castHom h (ZMod M) ∘ c)) = weightedG2 W := by
   -- split off the mean of `W`, a constant weight whose series vanishes at every level
@@ -855,8 +883,9 @@ theorem weightedG2_comp_castHom (h : M ∣ N) (W : (Fin 2 → ZMod M) → ℂ) :
 
 /-! ### Common division points -/
 
-/-- The single-residue series of level `N` at the residue `g e` agrees with `g⁻²` times that of
-level `M` at `e`, when `N = g M`: both are values of `℘` at the same division point. -/
+/-- The single-residue series of level {lean}`N` at the residue $`g e` agrees with $`g^{-2}` times
+that of level {lean}`M` at {lean}`e`, when $`N = g M`: both are values of {forward_lean}`℘` at the
+same division point. -/
 theorem weightedG2_single_eq_of_val_eq {g : ℕ} (hg : N = g * M) {c : Fin 2 → ZMod N}
     {e : Fin 2 → ZMod M} (hce : ∀ i, (c i).val = g * (e i).val) :
     weightedG2 (Pi.single c (1 : ℂ)) = ((g : ℂ) ^ 2)⁻¹ • weightedG2 (Pi.single e (1 : ℂ)) := by
@@ -878,7 +907,8 @@ theorem weightedG2_eq_sum_single (W : (Fin 2 → ZMod N) → ℂ) :
 
 /-! ### The series along rows -/
 
-/-- The row `c` of the weight-two series weighted by `W`: `∑_{d ∈ ℤ} W(c, d) (c z + d)⁻²`. -/
+/-- The row {lean}`c` of the weight-two series weighted by {lean}`W`:
+$`\sum_{d \in \mathbb{Z}} W(c, d) (c z + d)^{-2}`. -/
 def weightedG2Row (W : (Fin 2 → ZMod N) → ℂ) (z : ℍ) (c : ℤ) : ℂ :=
   ∑' d : ℤ, W ((↑) ∘ ![c, d]) * eisSummand 2 ![c, d] z
 
@@ -888,7 +918,8 @@ lemma weightedG2Row_def (W : (Fin 2 → ZMod N) → ℂ) (z : ℍ) (c : ℤ) :
     weightedG2Row W z c = ∑' d : ℤ, W ((↑) ∘ ![c, d]) * eisSummand 2 ![c, d] z :=
   (rfl)
 
-/-- Each row converges absolutely: the terms `W(c, d) (c z + d)⁻²` of the row `c` are summable. -/
+/-- Each row converges absolutely: the terms $`W(c, d) (c z + d)^{-2}` of the row {lean}`c` are
+summable. -/
 theorem summable_weightedG2Row_terms (W : (Fin 2 → ZMod N) → ℂ) (z : ℍ) (c : ℤ) :
     Summable fun d : ℤ ↦ W ((↑) ∘ ![c, d]) * eisSummand 2 ![c, d] z := by
   have h2 : Summable fun d : ℤ ↦ ‖eisSummand 2 ![c, d] z‖ :=
@@ -921,8 +952,8 @@ lemma weightedG2Row_smul (a : ℂ) (W : (Fin 2 → ZMod N) → ℂ) :
   ext z c
   simp [weightedG2Row, ← tsum_mul_left, mul_assoc]
 
-/-- A row grouped by the residue of `d` modulo `N`:
-`∑_d W(c, d) (c z + d)⁻² = N⁻² ∑_{b mod N} W(c, b) P((c z + b) / N)`. -/
+/-- A row grouped by the residue of $`d` modulo {lean}`N`:
+$`\sum_d W(c, d) (c z + d)^{-2} = N^{-2} \sum_{b \bmod N} W(c, b) P((c z + b) / N)`. -/
 private lemma weightedG2Row_eq_sum_rowSum (W : (Fin 2 → ZMod N) → ℂ) (z : ℍ) (c : ℤ) :
     weightedG2Row W z c = ((N : ℂ) ^ 2)⁻¹ *
       ∑ b : ZMod N, W ((↑) ∘ ![c, (b.val : ℤ)]) * rowSum ((c * z + b.val) / N) := by
@@ -946,8 +977,8 @@ private lemma weightedG2Row_eq_sum_rowSum (W : (Fin 2 → ZMod N) → ℂ) (z : 
     ring
   · ring
 
-/-- Away from `c = 0` the rows decay exponentially in `|c|`: the points `(c z + b) / N` have
-imaginary part `c Im z / N`. -/
+/-- Away from $`c = 0` the rows decay exponentially in $`|c|`: the points $`(c z + b) / N` have
+imaginary part $`c \operatorname{Im} z / N`. -/
 private lemma norm_weightedG2Row_le (W : (Fin 2 → ZMod N) → ℂ) (z : ℍ) {c : ℤ} (hc : c ≠ 0) :
     ‖weightedG2Row W z c‖ ≤ ‖((N : ℂ) ^ 2)⁻¹‖ * (N * ((∑ a, ‖W a‖) *
       (4 * π ^ 2 / (1 - Real.exp (-2 * π * (z.im / N))) ^ 2))) *
@@ -985,8 +1016,8 @@ private lemma norm_weightedG2Row_le (W : (Fin 2 → ZMod N) → ℂ) (z : ℍ) {
         rw [Finset.sum_const, Finset.card_univ, ZMod.card, nsmul_eq_mul]
         ring
 
-/-- **The rows of a weighted weight-two series are summable**, for every weight: away from
-`c = 0` they decay like `e^(-2π |c| Im z / N)`. -/
+/-- *The rows of a weighted weight-two series are summable*, for every weight: away from
+$`c = 0` they decay like $`e^{-2\pi |c| \operatorname{Im} z / N}`. -/
 theorem summable_weightedG2Row (W : (Fin 2 → ZMod N) → ℂ) (z : ℍ) :
     Summable (weightedG2Row W z) := by
   have hτ : 0 < 2 * π * (z.im / N) := by
@@ -997,8 +1028,9 @@ theorem summable_weightedG2Row (W : (Fin 2 → ZMod N) → ℂ) (z : ℍ) :
   filter_upwards [eventually_cofinite_ne 0] with c hc
   exact norm_weightedG2Row_le W z hc
 
-/-- **A weighted weight-two series of total mass zero along rows**:
-`G₂^W(z) = ∑_{c ∈ ℤ} ∑_{d ∈ ℤ} W(c, d) (c z + d)⁻²`, the rows forming a summable family. -/
+/-- *A weighted weight-two series of total mass zero along rows*:
+$`G_2^W(z) = \sum_{c \in \mathbb{Z}} \sum_{d \in \mathbb{Z}} W(c, d) (c z + d)^{-2}`, the rows
+forming a summable family. -/
 theorem hasSum_weightedG2Row {W : (Fin 2 → ZMod N) → ℂ} (hW : ∑ a, W a = 0) (z : ℍ) :
     HasSum (weightedG2Row W z) (weightedG2 W z) := by
   have hR := summable_weightedG2Row W z
@@ -1025,9 +1057,9 @@ theorem hasSum_weightedG2Row {W : (Fin 2 → ZMod N) → ℂ} (hW : ∑ a, W a =
     rw [hfun, hW']
   exact (hR.hasSum.sum_zmod_val_sub N).unique hfib ▸ hR.hasSum
 
-/-- **A weighted weight-two series along rows**, for every weight: the rows sum to
-`G₂^W(z) + N⁻² (∑_a W(a)) G₂(z)`, the regularization by Mathlib's `EisensteinSeries.G2` being
-undone. -/
+/-- *A weighted weight-two series along rows*, for every weight: the rows sum to
+$`G_2^W(z) + N^{-2} (\sum_a W(a)) G_2(z)`, the regularization by Mathlib's
+{name}`EisensteinSeries.G2` being undone. -/
 theorem tsum_weightedG2Row (W : (Fin 2 → ZMod N) → ℂ) (z : ℍ) :
     ∑' c, weightedG2Row W z c = weightedG2 W z + ((N : ℂ) ^ 2)⁻¹ * (∑ a, W a) * G2 z := by
   set m : ℂ := ((N : ℂ) ^ 2)⁻¹ * ∑ a, W a

@@ -10,39 +10,50 @@ public import TauCeti.NumberTheory.ModularForms.DedekindEta.Power
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Basic
 import TauCeti.NumberTheory.Modular.Abelianization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Galois conjugation of the character of `η²`
+# Galois conjugation of the character of $`\eta^2`
 
-Squaring the eta multiplier `ε(γ)` removes the choice of square root in the transformation law of
-`η`: `η(γ τ)² = ε(γ)² (c τ + d) η(τ)²`. Since `c τ + d` is a cocycle, `γ ↦ ε(γ)²` is a character
-of `SL(2, ℤ)` (`TauCeti.ModularForm.etaMultiplierSqHom`, in `DedekindEta.Power`), with values
-in the twelfth roots of unity and trivial on `Γ(12)`.
+Squaring the eta multiplier $`\varepsilon(\gamma)` removes the choice of square root in the
+transformation law of $`\eta`:
+$`\eta(\gamma \tau)^2 = \varepsilon(\gamma)^2 (c \tau + d) \eta(\tau)^2`. Since $`c \tau + d` is a
+cocycle, $`\gamma \mapsto \varepsilon(\gamma)^2` is a character of
+$`\operatorname{SL}(2, \mathbb{Z})` ({name}`TauCeti.ModularForm.etaMultiplierSqHom`, in
+{module}`TauCeti.NumberTheory.ModularForms.DedekindEta.Power`), with values in the twelfth roots of
+unity and trivial on $`\Gamma(12)`.
 
-This file computes how a ring endomorphism `σ` of `ℂ` acts on this character. For a level `M`
-divisible by `12`, let `σ (ζ_M) = ζ_M ^ d` with `ζ_M = e^{2πi/M}` and `d` a unit modulo `M`, and
-let `D = diag(1, d)`. If `γ D = D γ'` modulo `M`, then `ε(γ')² = σ(ε(γ)²)`
-(`TauCeti.ModularForm.etaMultiplier_sq_eq_of_mul_diagonal_eq`). Both sides are characters of `γ`:
-the left one because `ε²` factors through `SL(2, ℤ/Mℤ)` and `γ ↦ D⁻¹ γ D` is a homomorphism there
-(`Matrix.SpecialLinearGroup.conjDiagonal d⁻¹`). A character of `SL(2, ℤ)` with values in a
-commutative group is determined by its value at `T`, whose class generates the abelianization,
-and at `T` both sides are `e^{2πi d/12}`, since `D⁻¹ T D = T^d` and
-`ε(T)² = e^{2πi/12} = ζ_M^{M/12}`.
+This file computes how a ring endomorphism $`\sigma` of $`\mathbb{C}` acts on this character. For a
+level $`M` divisible by $`12`, let $`\sigma (\zeta_M) = \zeta_M^d` with $`\zeta_M = e^{2\pi i/M}`
+and $`d` a unit modulo $`M`, and let $`D = \operatorname{diag}(1, d)`. If $`\gamma D = D \gamma'`
+modulo $`M`, then $`\varepsilon(\gamma')^2 = \sigma(\varepsilon(\gamma)^2)`
+({forward}`TauCeti.ModularForm.etaMultiplier_sq_eq_of_mul_diagonal_eq`). Both sides are characters
+of $`\gamma`: the left one because $`\varepsilon^2` factors through
+$`\operatorname{SL}(2, \mathbb{Z}/M\mathbb{Z})` and $`\gamma \mapsto D^{-1} \gamma D` is a
+homomorphism there ({name}`Matrix.SpecialLinearGroup.conjDiagonal` at $`d^{-1}`). A character of
+$`\operatorname{SL}(2, \mathbb{Z})` with values in a commutative group is determined by its value at
+$`T`, whose class generates the abelianization, and at $`T` both sides are $`e^{2\pi i d/12}`, since
+$`D^{-1} T D = T^d` and $`\varepsilon(T)^2 = e^{2\pi i/12} = \zeta_M^{M/12}`.
 
-This is the transformation rule that makes the Fourier-coefficient action of `σ` on modular
-functions compatible with division by powers of `η²`: the quotient `f / η^{2k}` of a modular form
-of weight `k` and level `N` is a modular function of level `12 N`, and `σ` twists its
-transformation under `SL(2, ℤ)` exactly by this rule.
+This is the transformation rule that makes the Fourier-coefficient action of $`\sigma` on modular
+functions compatible with division by powers of $`\eta^2`: the quotient $`f / \eta^{2k}` of a
+modular form of weight $`k` and level $`N` is a modular function of level $`12 N`, and $`\sigma`
+twists its transformation under $`\operatorname{SL}(2, \mathbb{Z})` exactly by this rule.
 
 ## Main results
 
-* `TauCeti.ModularForm.etaMultiplier_sq_eq_of_mul_diagonal_eq`: `ε(γ')² = σ(ε(γ)²)` when
-  `γ diag(1, d) = diag(1, d) γ'` modulo `M` and `σ(ζ_M) = ζ_M ^ d`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_sq_eq_of_mul_diagonal_eq`:
+  $`\varepsilon(\gamma')^2 = \sigma(\varepsilon(\gamma)^2)` when
+  $`\gamma \operatorname{diag}(1, d) = \operatorname{diag}(1, d) \gamma'` modulo $`M` and
+  $`\sigma(\zeta_M) = \zeta_M^d`.
 
 ## References
 
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
-  University Press, 1971, §6.1, for the twisted action of `σ` through `diag(1, d)`.
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
+  University Press, 1971, §6.1, for the twisted action of $`\sigma` through
+  $`\operatorname{diag}(1, d)`.
 
 This file and its proof are taken from David Roe's (roed-math) Tau Ceti contribution
 [#46675](https://github.com/TauCetiProject/TauCeti/pull/46675).
@@ -55,10 +66,11 @@ open scoped Real ModularForm MatrixGroups UpperHalfPlane
 
 namespace TauCeti.ModularForm
 
-/-- **Galois conjugation of the character of `η²`.** Let `12 ∣ M`, let `σ` be a ring endomorphism
-of `ℂ` with `σ (ζ_M) = ζ_M ^ d` for `ζ_M = e^{2πi/M}` and a unit `d` modulo `M`, and let
-`γ, γ' ∈ SL(2, ℤ)` satisfy `γ diag(1, d) = diag(1, d) γ'` modulo `M`. Then
-`ε(γ')² = σ(ε(γ)²)`. -/
+/-- *Galois conjugation of the character of $`\eta^2`.* Let $`12 \mid M`, let {lean}`σ` be a ring
+endomorphism of $`\mathbb{C}` with $`\sigma (\zeta_M) = \zeta_M^d` for $`\zeta_M = e^{2\pi i/M}` and
+a unit {lean}`d` modulo {lean}`M`, and let $`\gamma, \gamma' \in \operatorname{SL}(2, \mathbb{Z})`
+satisfy $`\gamma \operatorname{diag}(1, d) = \operatorname{diag}(1, d) \gamma'` modulo {lean}`M`.
+Then $`\varepsilon(\gamma')^2 = \sigma(\varepsilon(\gamma)^2)`. -/
 theorem etaMultiplier_sq_eq_of_mul_diagonal_eq {M : ℕ} [NeZero M] (hM : 12 ∣ M)
     {σ : ℂ →+* ℂ} {d : (ZMod M)ˣ}
     (hσ : σ (ZMod.stdAddChar (1 : ZMod M)) = ZMod.stdAddChar (d : ZMod M)) {γ γ' : SL(2, ℤ)}

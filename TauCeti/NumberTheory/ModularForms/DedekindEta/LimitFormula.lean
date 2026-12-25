@@ -20,52 +20,64 @@ import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 import TauCeti.NumberTheory.ModularForms.DedekindEta.Basic
 import TauCeti.NumberTheory.ModularForms.DedekindEta.Transformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kronecker's first limit formula
 
-For `τ` in the upper half-plane, the real Epstein zeta function of the lattice `ℤ τ + ℤ` is
+For $`\tau` in the upper half-plane, the real Epstein zeta function of the lattice
+$`\mathbb{Z} \tau + \mathbb{Z}` is
 
-`E(τ, s) = ∑_{(m, n) ≠ (0, 0)} (Im τ / |m τ + n|²) ^ s`,
+$`E(\tau, s) = \sum_{(m, n) \ne (0, 0)} (\operatorname{Im} \tau / |m \tau + n|^2)^s`,
 
-which converges for `s > 1`. Kronecker's first limit formula gives its expansion at the pole:
+which converges for $`s > 1`. Kronecker's first limit formula gives its expansion at the pole:
 
-`E(τ, s) = π / (s - 1) + π (2 γ + log π - logPeriod τ) + o(1)` as `s → 1⁺`,
+$`E(\tau, s) = \pi / (s - 1) + \pi(2 \gamma + \log \pi - \operatorname{logPeriod}(\tau)) + o(1)` as
+$`s \to 1^+`,
 
-where `γ` is Euler's constant and `logPeriod τ = log (4 π Im τ |η(τ)|⁴)` is the logarithmic
-period of the lattice `ℤ τ + ℤ` (`UpperHalfPlane.logPeriod`). Equivalently, the classical form is
-`E(τ, s) = π / (s - 1) + 2 π (γ - log 2 - log (√(Im τ) |η(τ)|²)) + o(1)`.
+where $`\gamma` is Euler's constant and
+$`\operatorname{logPeriod}(\tau) = \log(4 \pi \operatorname{Im} \tau \, |\eta(\tau)|^4)` is the
+logarithmic period of the lattice $`\mathbb{Z} \tau + \mathbb{Z}`
+({name}`UpperHalfPlane.logPeriod`). Equivalently, the classical form is
+$`E(\tau, s) = \pi / (s - 1) + 2 \pi (\gamma - \log 2 - \log(\sqrt{\operatorname{Im} \tau} \, |\eta(\tau)|^2)) + o(1)`.
 
 ## Main definitions and results
 
-* `UpperHalfPlane.summable_norm_mul_add_rpow`: the lattice sum `∑ |m τ + n| ^ r` over `ℤ²`
-  converges for `r < -2`.
-* `UpperHalfPlane.epsteinZeta`: the real Epstein zeta function `E(τ, s)` of `ℤ τ + ℤ`.
-* `UpperHalfPlane.hasSum_epsteinZeta`: the series `E(τ, s)` converges for `s > 1`.
-* `UpperHalfPlane.tendsto_epsteinZeta_sub`: **Kronecker's first limit formula**, the constant
-  term of `E(τ, s)` at `s = 1`.
-* `UpperHalfPlane.tendsto_sub_one_mul_epsteinZeta`: its residue `π`.
+* {forward}`UpperHalfPlane.summable_norm_mul_add_rpow`: the lattice sum $`\sum |m \tau + n|^r` over
+  $`\mathbb{Z}^2` converges for $`r < -2`.
+* {forward}`UpperHalfPlane.epsteinZeta`: the real Epstein zeta function $`E(\tau, s)` of
+  $`\mathbb{Z} \tau + \mathbb{Z}`.
+* {forward}`UpperHalfPlane.hasSum_epsteinZeta`: the series $`E(\tau, s)` converges for $`s > 1`.
+* {forward}`UpperHalfPlane.tendsto_epsteinZeta_sub`: *Kronecker's first limit formula*, the constant
+  term of $`E(\tau, s)` at $`s = 1`.
+* {forward}`UpperHalfPlane.tendsto_sub_one_mul_epsteinZeta`: its residue $`\pi`.
 
 ## Implementation notes
 
-Only real `s > 1` occur; the Epstein function is not continued analytically. Each row
-`∑ₙ |m τ + n| ^ (-2 s)`, `m ≥ 1`, is compared with the integral `∫ |m τ + t| ^ (-2 s) dt`, which
-is Euler's beta integral `√π Γ(s - 1/2) / Γ(s) · (m Im τ) ^ (1 - 2 s)`. The differences, the mean
-errors, are bounded by the mean value theorem, so their sum is continuous on `[1, 2]`, while the
-integrals sum to a multiple of `ζ(2 s - 1)`, which has a simple pole at `1`. At `s = 1` the mean
-errors of a row are computed through the partial fraction expansion of the cotangent, and their
-sum is `-2 π / Im τ · log |∏ (1 - qⁿ)|`, `q = e^{2 π i τ}`.
+Only real $`s > 1` occur; the Epstein function is not continued analytically. Each row
+$`\sum_n |m \tau + n|^{-2 s}`, $`m \ge 1`, is compared with the integral
+$`\int |m \tau + t|^{-2 s} \, dt`, which is Euler's beta integral
+$`\sqrt{\pi} \Gamma(s - 1/2) / \Gamma(s) \cdot (m \operatorname{Im} \tau)^{1 - 2 s}`. The
+differences, the mean errors, are bounded by the mean value theorem, so their sum is continuous on
+$`[1, 2]`, while the integrals sum to a multiple of $`\zeta(2 s - 1)`, which has a simple pole at
+$`1`. At $`s = 1` the mean errors of a row are computed through the partial fraction expansion of
+the cotangent, and their sum is $`-2 \pi / \operatorname{Im} \tau \cdot \log |\prod (1 - q^n)|`,
+$`q = e^{2 \pi i \tau}`.
 
 ## References
 
-The statements and proofs are adapted from the file `src/Lib/CM/KroneckerLimit.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), in particular
-`New.kronecker_limit`, `New.sub_one_mul_tsum_norm_mul_add_rpow`, `New.tsum_meanError_row_one`,
-`New.tsum_meanError_one` and `New.hasDerivAt_betaFactor`. There the formula is stated for an
-arbitrary lattice with its discriminant; here it is stated for `ℤ τ + ℤ` with the Dedekind eta
-function, and Euler's beta integral is Tau Ceti's `TauCeti.integral_one_add_sq_div_rpow`.
+The statements and proofs are adapted from the file src/Lib/CM/KroneckerLimit.lean of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), in particular the
+source's Kronecker limit formula, its lemma on $`s - 1` times the lattice sum
+$`\sum |m \tau + n|^r`, its sum of the mean errors of a row at $`s = 1`, its sum of all mean errors
+at $`s = 1` and its derivative of the beta factor. There the formula is stated for an arbitrary
+lattice with its discriminant; here it is stated for $`\mathbb{Z} \tau + \mathbb{Z}` with the
+Dedekind eta function, and Euler's beta integral is Tau Ceti's
+{name}`TauCeti.integral_one_add_sq_div_rpow`.
 
-* C. L. Siegel, *Lectures on Advanced Analytic Number Theory*, Tata Institute (1961),
+* C. L. Siegel, _Lectures on Advanced Analytic Number Theory_, Tata Institute (1961),
   Chapter I, Theorem 1.
 * F. Chamizo, *A simple evaluation of a theta value, the Kronecker limit formula and a formula of
   Ramanujan*, Ramanujan J. (2022), Proposition 3.1.
@@ -81,21 +93,23 @@ open scoped ModularForm MatrixGroups
 
 namespace UpperHalfPlane
 
-/-! ### The real Epstein zeta function of `ℤ τ + ℤ` -/
+/-! ### The real Epstein zeta function of $`\mathbb{Z} \tau + \mathbb{Z}` -/
 
-/-- The **real Epstein zeta function** of the lattice `ℤ τ + ℤ`, normalised by `Im τ`:
-`E(τ, s) = ∑_{(m, n) ≠ (0, 0)} (Im τ / |m τ + n|²) ^ s` for real `s`. The series converges for
-`s > 1` (`UpperHalfPlane.hasSum_epsteinZeta`); the term at `(0, 0)` is `0 ^ s = 0` for `s ≠ 0`. -/
+/-- The *real Epstein zeta function* of the lattice $`\mathbb{Z} \tau + \mathbb{Z}`, normalised by
+$`\operatorname{Im} \tau`:
+$`E(\tau, s) = \sum_{(m, n) \ne (0, 0)} (\operatorname{Im} \tau / |m \tau + n|^2)^s` for real
+{lean}`s`. The series converges for $`s > 1` ({forward}`UpperHalfPlane.hasSum_epsteinZeta`); the
+term at $`(0, 0)` is $`0^s = 0` for $`s \ne 0`. -/
 def epsteinZeta (τ : ℍ) (s : ℝ) : ℝ :=
   ∑' p : ℤ × ℤ, (τ.im / ‖(p.1 : ℂ) * τ + p.2‖ ^ 2) ^ s
 
-/-- The defining series of `UpperHalfPlane.epsteinZeta`. -/
+/-- The defining series of {name}`UpperHalfPlane.epsteinZeta`. -/
 theorem epsteinZeta_def (τ : ℍ) (s : ℝ) :
     epsteinZeta τ s = ∑' p : ℤ × ℤ, (τ.im / ‖(p.1 : ℂ) * τ + p.2‖ ^ 2) ^ s :=
   (rfl)
 
-/-- For `a > 2`, `|a - b| ≤ 1` and `1 ≤ s ≤ 2`, the values of `t ↦ t^(-2s)` at `a` and `b` differ
-by at most `4 (a / 2)^(-3)`, by the mean value theorem. -/
+/-- For $`a > 2`, $`|a - b| \le 1` and $`1 \le s \le 2`, the values of $`t \mapsto t^{-2s}` at
+{lean}`a` and {lean}`b` differ by at most $`4 (a / 2)^{-3}`, by the mean value theorem. -/
 private theorem norm_rpow_sub_rpow_le {a b s : ℝ} (ha : 2 < a) (hab : |a - b| ≤ 1)
     (hs : s ∈ Icc 1 2) : ‖a ^ (-2 * s) - b ^ (-2 * s)‖ ≤ 4 * (2⁻¹ * a) ^ (-3 : ℝ) := by
   obtain ⟨hs_one, hs_two⟩ := hs
@@ -117,16 +131,18 @@ private theorem norm_rpow_sub_rpow_le {a b s : ℝ} (ha : 2 < a) (hab : |a - b| 
         hb_mem (mem_Ici.2 (by linarith))
     _ ≤ 4 * (2⁻¹ * a) ^ (-3 : ℝ) := mul_le_of_le_one_right (by positivity) hab
 
-/-- The factor `√π Γ(s - 1/2) / Γ(s) * y^(1 - 2s)`. For `s > 1/2` it is the value of Euler's beta
-integral `∫ |z + t|^(-2s) dt` over the real line when `Im z = y > 0`. -/
+/-- The factor $`\sqrt{\pi} \, \Gamma(s - 1/2) / \Gamma(s) \cdot y^{1 - 2s}`. For $`s > 1/2` it is
+the value of Euler's beta integral $`\int |z + t|^{-2s} \, dt` over the real line when
+$`\operatorname{Im} z = y > 0`. -/
 private def betaFactor (y s : ℝ) : ℝ :=
   √π * Real.Gamma (s - 1 / 2) / Real.Gamma s * y ^ (1 - 2 * s)
 
 private theorem betaFactor_one (y : ℝ) : betaFactor y 1 = π / y := by
   norm_num [betaFactor, Real.Gamma_one_half_eq, rpow_neg_one, pi_pos.le, div_eq_mul_inv]
 
-/-- The derivative at `s = 1` of the value `√π Γ(s - 1/2) / Γ(s) * y^(1 - 2s)` of Euler's beta
-integral; the Euler constants from `Γ'(1/2)` and `Γ'(1)` cancel. -/
+/-- The derivative at $`s = 1` of the value
+$`\sqrt{\pi} \, \Gamma(s - 1/2) / \Gamma(s) \cdot y^{1 - 2s}` of Euler's beta integral; the Euler
+constants from $`\Gamma'(1/2)` and $`\Gamma'(1)` cancel. -/
 private theorem hasDerivAt_betaFactor {y : ℝ} (hy : 0 < y) :
     HasDerivAt (betaFactor y) (-2 * π / y * (Real.log 2 + Real.log y)) 1 := by
   have hΓ : HasDerivAt (fun s : ℝ ↦ Real.Gamma (s - 1 / 2))
@@ -140,9 +156,9 @@ private theorem hasDerivAt_betaFactor {y : ℝ} (hy : 0 < y) :
   norm_num [Real.Gamma_one_half_eq, rpow_neg_one, ← mul_assoc, Real.mul_self_sqrt, pi_pos.le]
   field
 
-/-- For `q = exp (2 π i τ)`, so that `eta_q m τ = q^(m+1)`, the double series
-`∑ q^((m+1)(j+1)) / (m+1)` converges absolutely, and it is minus a logarithm of
-`∏ (1 - q^(j+1))`. -/
+/-- For $`q = \exp(2 \pi i \tau)`, so that {forward_lean}`eta_q m τ = q^(m+1)`, the double series
+$`\sum q^{(m+1)(j+1)} / (m+1)` converges absolutely, and it is minus a logarithm of
+$`\prod (1 - q^{j+1})`. -/
 private theorem tprod_one_sub_eta_q (τ : ℍ) :
     let c (m j : ℕ) : ℂ := eta_q m (τ : ℂ) ^ j.succ / ofReal m.succ
     Summable (uncurry c) ∧
@@ -167,8 +183,9 @@ private theorem tprod_one_sub_eta_q (τ : ℍ) :
     exact hc.prod_symm.prod.hasSum.neg.congr_fun (by simp [h_log])
   exact ⟨hc, (hasProd_of_hasSum_log (one_sub_eta_q_ne_zero · τ.im_pos) h_sum).tprod_eq⟩
 
-/-- The series `∑ |m τ + n| ^ r` over the points `m τ + n` of the lattice `ℤ τ + ℤ`, indexed by
-`(m, n) ∈ ℤ²`, converges for `r < -2`; its term at `(0, 0)` is `0`. -/
+/-- The series $`\sum |m \tau + n|^r` over the points $`m \tau + n` of the lattice
+$`\mathbb{Z} \tau + \mathbb{Z}`, indexed by $`(m, n) \in \mathbb{Z}^2`, converges for $`r < -2`; its
+term at $`(0, 0)` is $`0`. -/
 theorem summable_norm_mul_add_rpow (τ : ℍ) {r : ℝ} (hr : r < -2) :
     Summable fun p : ℤ × ℤ ↦ ‖p.1 * (τ : ℂ) + p.2‖ ^ r := by
   have h_vec : Summable fun v : Fin 2 → ℤ ↦ ‖v 0 * (τ : ℂ) + v 1‖ ^ (- -r) :=
@@ -190,11 +207,12 @@ theorem tsum_norm_mul_add_rpow_eq_sum_rows (τ : ℍ) {r : ℝ} (hr : r < -2) :
     tsum_int_eq_zero_add_two_mul_tsum_pnat (fun n ↦ by simp [f]) (hf.prod_factor 0)]
   simp [f, Real.zero_rpow (by linarith : r ≠ 0), two_smul, two_mul]
 
-/-- The term `|m τ + n + u|^(-2s)`, for `p = (m, n)` and a real shift `u`. -/
+/-- The term $`|m \tau + n + u|^{-2s}`, for $`p = (m, n)` and a real shift {lean}`u`. -/
 private def shiftedTerm (τ : ℍ) (p : ℕ+ × ℤ) (s u : ℝ) : ℝ :=
   ‖p.1 * (τ : ℂ) + (ofReal u + p.2)‖ ^ (-2 * s)
 
-/-- The term `|m τ + n|^(-2s)` minus the mean of `|m τ + n + u|^(-2s)` over `u ∈ [0, 1]`. -/
+/-- The term $`|m \tau + n|^{-2s}` minus the mean of $`|m \tau + n + u|^{-2s}` over $`u \in [0, 1]`.
+-/
 private def meanError (τ : ℍ) (p : ℕ+ × ℤ) (s : ℝ) : ℝ :=
   ∫ u in 0..1, shiftedTerm τ p s 0 - shiftedTerm τ p s u
 
@@ -207,7 +225,8 @@ private theorem continuous_meanError (τ : ℍ) (p : ℕ+ × ℤ) : Continuous (
   unfold meanError
   fun_prop
 
-/-- The series of the errors `meanError τ p s` converges uniformly for `s ∈ [1, 2]`. -/
+/-- The series of the errors $`\operatorname{meanError}(\tau, p, s)` converges uniformly for
+$`s \in [1, 2]`. -/
 private theorem tendstoUniformlyOn_sum_meanError (τ : ℍ) :
     TendstoUniformlyOn (fun (A : Finset (ℕ+ × ℤ)) (s : ℝ) ↦ ∑ p ∈ A, meanError τ p s)
       (fun s : ℝ ↦ ∑' p : ℕ+ × ℤ, meanError τ p s) .atTop (Icc 1 2) := by
@@ -250,7 +269,8 @@ theorem norm_real_mul_add_rpow (τ : ℍ) (m t s : ℝ) :
   congr 1
   simp [sq, add_comm t]
 
-/-- The term `|m τ + t|^(-2s)` as a rescaled Cauchy kernel in `t`, with `m τ = a + b i`. -/
+/-- The term $`|m \tau + t|^{-2s}` as a rescaled Cauchy kernel in {lean}`t`, with
+$`m \tau = a + b i`. -/
 private theorem shiftedTerm_eq (τ : ℍ) (m : ℕ+) (s t : ℝ) :
     shiftedTerm τ (m, 0) s t = ((m * τ.im) ^ 2) ^ (-s) *
       (1 + (t + m * τ.re) ^ 2 / (m * τ.im) ^ 2) ^ (-s) := by
@@ -258,8 +278,9 @@ private theorem shiftedTerm_eq (τ : ℍ) (m : ℕ+) (s t : ℝ) :
     mul_div_cancel₀ _ (by positivity), shiftedTerm, show -2 * s = 2 * -s by ring]
   simpa [add_comm] using norm_real_mul_add_rpow τ m t (-s)
 
-/-- Euler's beta integral along the row `m`: `∫ |m τ + t|^(-2s) dt` over the real line equals
-`betaFactor (Im τ) s * m ^ (1 - 2s)`, and the integrand is integrable. -/
+/-- Euler's beta integral along the row {lean}`m`: $`\int |m \tau + t|^{-2s} \, dt` over the real
+line equals $`\operatorname{betaFactor}(\operatorname{Im} \tau, s) \cdot m^{1 - 2s}`, and the
+integrand is integrable. -/
 private theorem integrable_shiftedTerm_and_integral_eq (τ : ℍ) {s : ℝ} (hs : 1 / 2 < s)
     (m : ℕ+) : Integrable (shiftedTerm τ (m, 0) s) ∧
       ∫ t : ℝ, shiftedTerm τ (m, 0) s t = betaFactor τ.im s * m ^ (1 - 2 * s) := by
@@ -278,8 +299,9 @@ private theorem integrable_shiftedTerm_and_integral_eq (τ : ℍ) {s : ℝ} (hs 
     ← rpow_natCast, ← rpow_mul hb.le, mul_assoc _ (τ.im ^ _), h_pow]
   ring
 
-/-- The row `∑ n, |m τ + n|^(-2s)` is the sum of its errors `meanError τ (m, n) s` plus the beta
-integral `betaFactor (Im τ) s * m ^ (1 - 2s)`. -/
+/-- The row $`\sum_n |m \tau + n|^{-2s}` is the sum of its errors
+$`\operatorname{meanError}(\tau, (m, n), s)` plus the beta integral
+$`\operatorname{betaFactor}(\operatorname{Im} \tau, s) \cdot m^{1 - 2s}`. -/
 private theorem hasSum_shiftedTerm (τ : ℍ) {s : ℝ} (hs : s ∈ Icc (1 : ℝ) 2) (m : ℕ+) :
     HasSum (fun n : ℤ ↦ shiftedTerm τ (m, n) s 0)
       (∑' n : ℤ, meanError τ (m, n) s + betaFactor τ.im s * m ^ (1 - 2 * s)) := by
@@ -295,10 +317,11 @@ private theorem hasSum_shiftedTerm (τ : ℍ) {s : ℝ} (hs : s ∈ Icc (1 : ℝ
     (((continuous_uncurry_shiftedTerm τ (m, n)).uncurry_left s).intervalIntegrable 0 1)]
   simp
 
-/-- Fix the row `m + 1`. The errors `meanError τ (m + 1, n) 1` are `|(m+1) τ + n|^(-2)` minus the
-mean of `|(m+1) τ + n + u|^(-2)` over `u ∈ [0, 1]`. Their sum over `n : ℤ` is `2 π / Im τ` times
-the real part of `∑ j, q^((m+1)(j+1)) / (m+1)`, where `q = exp (2 π i τ)`, so that
-`eta_q m τ = q^(m+1)`. -/
+/-- Fix the row $`m + 1`. The errors $`\operatorname{meanError}(\tau, (m + 1, n), 1)` are
+$`|(m+1) \tau + n|^{-2}` minus the mean of $`|(m+1) \tau + n + u|^{-2}` over $`u \in [0, 1]`. Their
+sum over $`n : \mathbb{Z}` is $`2 \pi / \operatorname{Im} \tau` times the real part of
+$`\sum_j q^{(m+1)(j+1)} / (m+1)`, where $`q = \exp(2 \pi i \tau)`, so that
+{forward_lean}`eta_q m τ = q^(m+1)`. -/
 private theorem tsum_meanError_row_one (τ : ℍ) (m : ℕ) :
     ∑' n : ℤ, meanError τ (m.succPNat, n) 1 =
       2 * π / τ.im * (∑' j : ℕ, eta_q m (τ : ℂ) ^ j.succ / ofReal m.succ).re := by
@@ -343,7 +366,9 @@ private theorem tsum_meanError_row_one (τ : ℍ) (m : ℕ) :
       geom_series_succ _ (TauCeti.ModularForm.norm_eta_q_lt_one m τ.im_pos), -ofReal_add]]
   linear_combination (norm := field) ((m + 1) * τ.im)⁻¹ * h_key
 
-/-- At `s = 1` the errors sum to `-2 π / Im τ * log |∏ (1 - q^(j+1))|`, `q = exp (2 π i τ)`. -/
+/-- At $`s = 1` the errors sum to
+$`-2 \pi / \operatorname{Im} \tau \cdot \log |\prod (1 - q^{j+1})|`, $`q = \exp(2 \pi i \tau)`.
+-/
 private theorem tsum_meanError_one (τ : ℍ) :
     ∑' p : ℕ+ × ℤ, meanError τ p 1 =
       -2 * π / τ.im * Real.log ‖∏' j : ℕ, (1 - eta_q j (τ : ℂ))‖ := by
@@ -357,13 +382,14 @@ private theorem tsum_meanError_one (τ : ℍ) :
     Real.log_exp, neg_re]
   ring
 
-/-- The part of `∑ |m τ + n|^(-2s)` without a pole at `s = 1`. For `1 < s < 2` it is the sum minus
-`betaFactor (Im τ) s / (s - 1)` (`UpperHalfPlane.sub_one_mul_tsum_norm_rpow`). -/
+/-- The part of $`\sum |m \tau + n|^{-2s}` without a pole at $`s = 1`. For $`1 < s < 2` it is the
+sum minus $`\operatorname{betaFactor}(\operatorname{Im} \tau, s) / (s - 1)`
+({forward}`UpperHalfPlane.sub_one_mul_tsum_norm_rpow`). -/
 private def regularPart (τ : ℍ) (s : ℝ) : ℝ :=
   2 * (∑' p : ℕ+ × ℤ, meanError τ p s + (2 * s - 1)⁻¹ + (riemannZeta₀ (2 * s)).re +
     betaFactor τ.im s * (riemannZeta₀ (2 * s - 1)).re)
 
-/-- The regular part of the sum is continuous from the right at `s = 1`. -/
+/-- The regular part of the sum is continuous from the right at $`s = 1`. -/
 private theorem continuousWithinAt_regularPart (τ : ℍ) :
     ContinuousWithinAt (regularPart τ) (Ioi 1) 1 := by
   have h_error : ContinuousWithinAt (fun s : ℝ ↦ ∑' p : ℕ+ × ℤ, meanError τ p s) (Ioi 1) 1 :=
@@ -384,10 +410,12 @@ private theorem regularPart_one (τ : ℍ) :
     norm_cast
   norm_num [regularPart, tsum_meanError_one τ, betaFactor_one, h_two]
 
-/-- For `1 < s < 2`, the sum `∑ |m τ + n|^(-2s)` over `ℤ²` is
-`regularPart τ s + betaFactor (Im τ) s / (s - 1)`, where
-`betaFactor y s = √π Γ(s - 1/2) / Γ(s) * y^(1 - 2s)` and `regularPart` is the part without a pole
-at `s = 1`; the equation is stated multiplied by `s - 1`. -/
+/-- For $`1 < s < 2`, the sum $`\sum |m \tau + n|^{-2s}` over $`\mathbb{Z}^2` is
+$`\operatorname{regularPart}(\tau, s) + \operatorname{betaFactor}(\operatorname{Im} \tau, s) / (s - 1)`,
+where
+$`\operatorname{betaFactor}(y, s) = \sqrt{\pi} \, \Gamma(s - 1/2) / \Gamma(s) \cdot y^{1 - 2s}` and
+{name}`regularPart` is the part without a pole at $`s = 1`; the equation is stated multiplied by
+$`s - 1`. -/
 private theorem sub_one_mul_tsum_norm_rpow (τ : ℍ) {s : ℝ} (hs : s ∈ Ioo (1 : ℝ) 2) :
     (s - 1) * ∑' p : ℤ × ℤ, ‖p.1 * (τ : ℂ) + p.2‖ ^ (-2 * s) =
       (s - 1) * regularPart τ s + betaFactor τ.im s := by
@@ -422,7 +450,7 @@ theorem im_div_norm_sq_rpow (τ : ℍ) (w : ℂ) (s : ℝ) :
     neg_mul, rpow_neg (norm_nonneg _), div_eq_mul_inv]
   norm_num
 
-/-- The series defining `UpperHalfPlane.epsteinZeta τ s` converges for `s > 1`. -/
+/-- The series defining {lean}`UpperHalfPlane.epsteinZeta τ s` converges for $`s > 1`. -/
 theorem hasSum_epsteinZeta (τ : ℍ) {s : ℝ} (hs : 1 < s) :
     HasSum (fun p : ℤ × ℤ ↦ (τ.im / ‖(p.1 : ℂ) * τ + p.2‖ ^ 2) ^ s) (epsteinZeta τ s) := by
   have h : Summable fun p : ℤ × ℤ ↦ (τ.im / ‖(p.1 : ℂ) * τ + p.2‖ ^ 2) ^ s := by
@@ -440,12 +468,13 @@ theorem hasSum_epsteinZeta_div (z : ℍ) {s : ℝ} (hs : 1 < s) :
     simp [Real.zero_rpow (by linarith : s ≠ 0)]
   · rw [im_div_norm_sq_rpow, neg_mul, rpow_neg (norm_nonneg _), div_eq_mul_inv]
 
-/-- **Kronecker's first limit formula.** As `s` decreases to `1`, the real Epstein zeta function
-of the lattice `ℤ τ + ℤ` satisfies
+/-- *Kronecker's first limit formula.* As $`s` decreases to $`1`, the real Epstein zeta function
+of the lattice $`\mathbb{Z} \tau + \mathbb{Z}` satisfies
 
-`E(τ, s) = π / (s - 1) + π (2 γ + log π - logPeriod τ) + o(1)`,
+$`E(\tau, s) = \pi / (s - 1) + \pi(2 \gamma + \log \pi - \operatorname{logPeriod}(\tau)) + o(1)`,
 
-where `γ` is Euler's constant and `logPeriod τ = log (4 π Im τ |η(τ)|⁴)`. -/
+where $`\gamma` is Euler's constant and
+$`\operatorname{logPeriod}(\tau) = \log(4 \pi \operatorname{Im} \tau \, |\eta(\tau)|^4)`. -/
 theorem tendsto_epsteinZeta_sub (τ : ℍ) :
     Tendsto (fun s : ℝ ↦ epsteinZeta τ s - π / (s - 1)) (𝓝[>] 1)
       (𝓝 (π * (2 * eulerMascheroniConstant + Real.log π - logPeriod τ))) := by
@@ -492,7 +521,8 @@ theorem tendsto_epsteinZeta_sub (τ : ℍ) :
   field_simp
   ring
 
-/-- The residue of the real Epstein zeta function of `ℤ τ + ℤ` at `s = 1` is `π`. -/
+/-- The residue of the real Epstein zeta function of $`\mathbb{Z} \tau + \mathbb{Z}` at $`s = 1` is
+$`\pi`. -/
 theorem tendsto_sub_one_mul_epsteinZeta (τ : ℍ) :
     Tendsto (fun s : ℝ ↦ (s - 1) * epsteinZeta τ s) (𝓝[>] 1) (𝓝 π) := by
   have h : Tendsto (fun s : ℝ ↦ s - 1) (𝓝[>] 1) (𝓝 0) :=

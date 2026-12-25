@@ -14,71 +14,89 @@ import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ModularGroup
 import TauCeti.NumberTheory.Modular.ConjugateTranslation
 import TauCeti.NumberTheory.Modular.Reduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The transformation of the Dedekind eta function under `SL(2, ℤ)`
+# The transformation of the Dedekind eta function under $`\operatorname{SL}(2, \mathbb{Z})`
 
 This file proves the two generator laws of Mathlib's Dedekind eta function
-`η(τ) = e^{2π i τ / 24} ∏_{n ≥ 1} (1 - qⁿ)` and its transformation under an arbitrary
-`γ = (a b; c d) ∈ SL(2, ℤ)`:
-* the translation law `η(τ + 1) = e^{π i / 12} η(τ)`, valid on all of `ℂ`;
-* the inversion law `η(-1/τ) = √(-i τ) η(τ)` on the upper half-plane, with the principal
-  square root, positive at `τ = i`; this is Mathlib's `ModularForm.eta_comp_eq_csqrt_I_inv`
-  rewritten, since on the upper half-plane `√(-i τ) = (√i)⁻¹ √τ`;
-* the eta multiplier `ε(γ)`, a 24th root of unity with `η(γ τ) = ε(γ) √(c τ + d) η(τ)` on the
-  upper half-plane, with the principal square root.
+$`\eta(\tau) = e^{2\pi i \tau / 24} \prod_{n \ge 1} (1 - q^n)` and its transformation under an
+arbitrary
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})`:
+* the translation law $`\eta(\tau + 1) = e^{\pi i / 12} \eta(\tau)`, valid on all of $`\mathbb{C}`;
+* the inversion law $`\eta(-1/\tau) = \sqrt{-i \tau} \eta(\tau)` on the upper half-plane, with the
+  principal square root, positive at $`\tau = i`; this is Mathlib's
+  {name}`ModularForm.eta_comp_eq_csqrt_I_inv` rewritten, since on the upper half-plane
+  $`\sqrt{-i \tau} = (\sqrt{i})^{-1} \sqrt{\tau}`;
+* the eta multiplier $`\varepsilon(\gamma)`, a 24th root of unity with
+  $`\eta(\gamma \tau) = \varepsilon(\gamma) \sqrt{c \tau + d} \eta(\tau)` on the upper half-plane,
+  with the principal square root.
 
-The existence of `ε(γ)` is proved without the Euclidean algorithm. The 24th power of
-`τ ↦ η(γ τ) / (√(c τ + d) η(τ))` is `1` by the level-one modularity of `Δ = η²⁴`. This
-quotient is continuous on the connected upper half-plane, because `c τ + d` is constant when
-`c = 0` and otherwise avoids the real axis. So it is constant.
+The existence of $`\varepsilon(\gamma)` is proved without the Euclidean algorithm. The 24th power of
+$`\tau \mapsto \eta(\gamma \tau) / (\sqrt{c \tau + d} \eta(\tau))` is $`1` by the level-one
+modularity of $`\Delta = \eta^{24}`. This quotient is continuous on the connected upper half-plane,
+because $`c \tau + d` is constant when $`c = 0` and otherwise avoids the real axis. So it is
+constant.
 
-For `γ = (a b; c d)` with `d > 0`, right multiplication by `S` multiplies the
-eta multiplier by `exp(-π i / 4)`. At `τ = i`, the new automorphy factor `-c + d i`
-lies in the upper half-plane, controlling the principal square root. Together with the
+For $`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix}` with $`d > 0`, right multiplication by
+$`S` multiplies the eta multiplier by $`\exp(-\pi i / 4)`. At $`\tau = i`, the new automorphy factor
+$`-c + d i` lies in the upper half-plane, controlling the principal square root. Together with the
 translation laws, this is the inversion step in the Euclidean calculation of the multiplier. When
-`c > 0` and `d < 0`, right multiplication by `S` multiplies `ε` by `-exp(-π i / 4)`. The file also
-evaluates `ε(γ)` on upper-triangular matrices (`c = 0`) and at `c = 1`, and records its
-transformation under `γ ↦ -γ` and `γ ↦ γ⁻¹` across all of `SL(2, ℤ)`.
+$`c > 0` and $`d < 0`, right multiplication by $`S` multiplies $`\varepsilon` by
+$`-\exp(-\pi i / 4)`. The file also evaluates $`\varepsilon(\gamma)` on upper-triangular matrices
+($`c = 0`) and at $`c = 1`, and records its transformation under $`\gamma \mapsto -\gamma` and
+$`\gamma \mapsto \gamma^{-1}` across all of $`\operatorname{SL}(2, \mathbb{Z})`.
 
-For `c > 0` the multiplier is `ε(γ) = exp(π i ((a + d) / (12 c) - s(d, c) - 1/4))`, with the
-Dedekind sum `s(d, c)`. This is proved by strong induction on `c`, along the Euclidean
-algorithm: a translation `γ Tⁿ` reduces `d` modulo `c`, matched by `s(c n + d, c) = s(d, c)`, and
-for `0 < d < c` the inversion step passes to `γ S = (b -a; d -c)`, with smaller lower-left entry,
-matched by the reciprocity law of Dedekind sums.
+For $`c > 0` the multiplier is
+$`\varepsilon(\gamma) = \exp(\pi i ((a + d) / (12 c) - s(d, c) - 1/4))`, with the Dedekind sum
+$`s(d, c)`. This is proved by strong induction on $`c`, along the Euclidean algorithm: a translation
+$`\gamma T^n` reduces $`d` modulo $`c`, matched by $`s(c n + d, c) = s(d, c)`, and for $`0 < d < c`
+the inversion step passes to $`\gamma S = \begin{pmatrix} b & -a \\ d & -c \end{pmatrix}`, with
+smaller lower-left entry, matched by the reciprocity law of Dedekind sums.
 
 ## Main definitions
 
-* `TauCeti.ModularForm.etaMultiplier γ`: the eta multiplier `ε(γ)`.
+* {forward_lean}`TauCeti.ModularForm.etaMultiplier γ`: the eta multiplier $`\varepsilon(\gamma)`.
 
 ## Main results
 
-* `TauCeti.ModularForm.eta_add_one`, `TauCeti.ModularForm.eta_add_intCast`: the translation law.
-* `TauCeti.ModularForm.eta_neg_one_div`: the inversion law with the root `√(-i τ)`.
-* `TauCeti.ModularForm.eta_smul`: `η(γ τ) = ε(γ) √(c τ + d) η(τ)` for `γ ∈ SL(2, ℤ)`.
-* `TauCeti.ModularForm.etaMultiplier_pow_twentyFour`,
-  `TauCeti.ModularForm.etaMultiplier_ne_zero`, `TauCeti.ModularForm.norm_etaMultiplier`:
-  `ε(γ)²⁴ = 1`, `ε(γ) ≠ 0`, and `‖ε(γ)‖ = 1`.
-* `TauCeti.ModularForm.etaMultiplier_eq_of_eta_smul_eq`: `ε(γ)` is determined by the
-  transformation law at a single point.
-* `TauCeti.ModularForm.etaMultiplier_T_zpow`, `TauCeti.ModularForm.etaMultiplier_S`,
-  `TauCeti.ModularForm.etaMultiplier_neg_one`: `ε(Tⁿ) = e^{π i n / 12}`, `ε(S) = e^{-π i / 4}`
-  and `ε(-1) = -i`.
-* `TauCeti.ModularForm.etaMultiplier_mul_T_zpow`, `TauCeti.ModularForm.etaMultiplier_T_zpow_mul`:
-  `ε(γ Tⁿ) = ε(Tⁿ γ) = e^{π i n / 12} ε(γ)`.
-* `TauCeti.ModularForm.etaMultiplier_mul_S`: `ε(γ S) = e^{-π i / 4} ε(γ)` when `d > 0`.
-* `TauCeti.ModularForm.etaMultiplier_mul_S_of_c_pos_of_d_neg`: `ε(γ S) = -e^{-π i / 4} ε(γ)` when
-  `c > 0` and `d < 0`.
-* `TauCeti.ModularForm.etaMultiplier_of_c_eq_one`: the explicit multiplier when `c = 1`.
-* `TauCeti.ModularForm.etaMultiplier_of_c_pos`: the Dedekind-sum value of the multiplier when
-  `c > 0`.
-* `TauCeti.ModularForm.etaMultiplier_neg`: behavior of `ε` under `γ ↦ -γ`.
-* `TauCeti.ModularForm.etaMultiplier_of_c_eq_zero`: explicit multiplier when `c = 0`.
-* `TauCeti.ModularForm.etaMultiplier_inv`: behavior of `ε` under matrix inversion.
+* {forward}`TauCeti.ModularForm.eta_add_one`, {forward}`TauCeti.ModularForm.eta_add_intCast`: the
+  translation law.
+* {forward}`TauCeti.ModularForm.eta_neg_one_div`: the inversion law with the root $`\sqrt{-i \tau}`.
+* {forward}`TauCeti.ModularForm.eta_smul`:
+  $`\eta(\gamma \tau) = \varepsilon(\gamma) \sqrt{c \tau + d} \eta(\tau)` for
+  $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_pow_twentyFour`,
+  {forward}`TauCeti.ModularForm.etaMultiplier_ne_zero`,
+  {forward}`TauCeti.ModularForm.norm_etaMultiplier`: $`\varepsilon(\gamma)^{24} = 1`,
+  $`\varepsilon(\gamma) \ne 0`, and $`\|\varepsilon(\gamma)\| = 1`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_eq_of_eta_smul_eq`: $`\varepsilon(\gamma)` is
+  determined by the transformation law at a single point.
+* {forward}`TauCeti.ModularForm.etaMultiplier_T_zpow`,
+  {forward}`TauCeti.ModularForm.etaMultiplier_S`,
+  {forward}`TauCeti.ModularForm.etaMultiplier_neg_one`: $`\varepsilon(T^n) = e^{\pi i n / 12}`,
+  $`\varepsilon(S) = e^{-\pi i / 4}` and $`\varepsilon(-1) = -i`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_mul_T_zpow`,
+  {forward}`TauCeti.ModularForm.etaMultiplier_T_zpow_mul`:
+  $`\varepsilon(\gamma T^n) = \varepsilon(T^n \gamma) = e^{\pi i n / 12} \varepsilon(\gamma)`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_mul_S`:
+  $`\varepsilon(\gamma S) = e^{-\pi i / 4} \varepsilon(\gamma)` when $`d > 0`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_mul_S_of_c_pos_of_d_neg`:
+  $`\varepsilon(\gamma S) = -e^{-\pi i / 4} \varepsilon(\gamma)` when $`c > 0` and $`d < 0`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_of_c_eq_one`: the explicit multiplier when $`c = 1`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_of_c_pos`: the Dedekind-sum value of the multiplier
+  when $`c > 0`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_neg`: behavior of $`\varepsilon` under
+  $`\gamma \mapsto -\gamma`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_of_c_eq_zero`: explicit multiplier when $`c = 0`.
+* {forward}`TauCeti.ModularForm.etaMultiplier_inv`: behavior of $`\varepsilon` under matrix
+  inversion.
 
 ## References
 
-* T. M. Apostol, *Modular Functions and Dirichlet Series in Number Theory*, Theorems 3.1
+* T. M. Apostol, _Modular Functions and Dirichlet Series in Number Theory_, Theorems 3.1
   and 3.4.
 -/
 
@@ -92,7 +110,8 @@ namespace TauCeti.ModularForm
 
 /-! ### The two generator laws -/
 
-/-- **The translation law of `η`**: `η(τ + n) = e^{π i n / 12} η(τ)` for every integer `n`. -/
+/-- *The translation law of $`\eta`*: $`\eta(\tau + n) = e^{\pi i n / 12} \eta(\tau)` for every
+integer {lean}`n`. -/
 theorem eta_add_intCast (τ : ℂ) (n : ℤ) : η (τ + n) = cexp (π * I * n / 12) * η τ := by
   have hq (m : ℕ) : _root_.ModularForm.eta_q m (τ + n) = _root_.ModularForm.eta_q m τ := by
     have harg : 2 * π * I * (m + 1) * (τ + n) =
@@ -109,12 +128,12 @@ theorem eta_add_intCast (τ : ℂ) (n : ℤ) : η (τ + n) = cexp (π * I * n / 
     ring
   simp only [_root_.ModularForm.eta, hq, hexp, mul_assoc]
 
-/-- **The translation law of `η`**: `η(τ + 1) = e^{π i / 12} η(τ)`. -/
+/-- *The translation law of $`\eta`*: $`\eta(\tau + 1) = e^{\pi i / 12} \eta(\tau)`. -/
 theorem eta_add_one (τ : ℂ) : η (τ + 1) = cexp (π * I / 12) * η τ := by
   simpa using eta_add_intCast τ 1
 
-/-- **The inversion law of `η`**: `η(-1/τ) = √(-i τ) η(τ)` on the upper half-plane, with the
-principal square root, which is positive at `τ = i`. -/
+/-- *The inversion law of $`\eta`*: $`\eta(-1/\tau) = \sqrt{-i \tau} \eta(\tau)` on the upper
+half-plane, with the principal square root, which is positive at $`\tau = i`. -/
 theorem eta_neg_one_div {τ : ℂ} (hτ : 0 < τ.im) :
     η (-1 / τ) = Complex.sqrt (-I * τ) * η τ := by
   rw [Complex.sqrt_neg_I_mul hτ, mul_assoc]
@@ -126,7 +145,8 @@ private theorem sqrt_denom_mul_eta_ne_zero (γ : SL(2, ℤ)) (τ : ℍ) :
     Complex.sqrt ((γ 1 0 : ℂ) * τ + γ 1 1) * η τ ≠ 0 :=
   mul_ne_zero (UpperHalfPlane.sqrt_denom_ne_zero γ τ) (_root_.ModularForm.eta_ne_zero τ.coe_im_pos)
 
-/-- `Δ(γ τ) = (c τ + d)¹² Δ(τ)` for `γ ∈ SL(2, ℤ)`, in terms of `η`. -/
+/-- $`\Delta(\gamma \tau) = (c \tau + d)^{12} \Delta(\tau)` for
+$`\gamma \in \operatorname{SL}(2, \mathbb{Z})`, in terms of $`\eta`. -/
 private theorem eta_smul_pow_twentyFour (γ : SL(2, ℤ)) (τ : ℍ) :
     η (γ • τ : ℍ) ^ 24 = ((γ 1 0 : ℂ) * τ + γ 1 1) ^ 12 * η τ ^ 24 := by
   have h := SlashInvariantForm.slash_action_eqn' CuspForm.discriminant
@@ -134,7 +154,8 @@ private theorem eta_smul_pow_twentyFour (γ : SL(2, ℤ)) (τ : ℍ) :
   rw [MulAction.compHom_smul_def]
   simpa [_root_.ModularForm.discriminant] using h
 
-/-- The quotient `η(γ τ) / (√(c τ + d) η(τ))`, constant in `τ` by `etaQuotient_eq`. -/
+/-- The quotient $`\eta(\gamma \tau) / (\sqrt{c \tau + d} \eta(\tau))`, constant in {lean}`τ` by
+{forward}`TauCeti.ModularForm.etaQuotient_eq`. -/
 private noncomputable def etaQuotient (γ : SL(2, ℤ)) (τ : ℍ) : ℂ :=
   η (γ • τ : ℍ) / (Complex.sqrt ((γ 1 0 : ℂ) * τ + γ 1 1) * η τ)
 
@@ -159,8 +180,9 @@ private theorem continuous_etaQuotient (γ : SL(2, ℤ)) : Continuous (etaQuotie
     simpa using UpperHalfPlane.continuous_sqrt_ofReal_mul_add (γ 1 0) (γ 1 1)
   exact (hη.comp hγ).div (hs.mul hη) (sqrt_denom_mul_eta_ne_zero γ)
 
-/-- The quotient `η(γ τ) / (√(c τ + d) η(τ))` is independent of `τ`: it is a continuous function
-on the connected upper half-plane with values in the finite set of 24th roots of unity. -/
+/-- The quotient $`\eta(\gamma \tau) / (\sqrt{c \tau + d} \eta(\tau))` is independent of {lean}`τ`:
+it is a continuous function on the connected upper half-plane with values in the finite set of 24th
+roots of unity. -/
 private theorem etaQuotient_eq (γ : SL(2, ℤ)) (τ τ' : ℍ) :
     etaQuotient γ τ = etaQuotient γ τ' := by
   let R : Set ℂ := ((Polynomial.nthRoots 24 (1 : ℂ)).toFinset : Set ℂ)
@@ -169,14 +191,18 @@ private theorem etaQuotient_eq (γ : SL(2, ℤ)) (τ τ' : ℍ) :
     (Set.mem_univ τ')
   simpa [R, Polynomial.mem_nthRoots] using etaQuotient_pow_twentyFour γ σ
 
-/-- **The eta multiplier** `ε(γ)` of `γ = (a b; c d) ∈ SL(2, ℤ)`: the constant with
-`η(γ τ) = ε(γ) √(c τ + d) η(τ)` on the upper half-plane, with the principal square root
-(`eta_smul`). It is a 24th root of unity (`etaMultiplier_pow_twentyFour`). -/
+/-- *The eta multiplier* $`\varepsilon(\gamma)` of
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})`: the
+constant with $`\eta(\gamma \tau) = \varepsilon(\gamma) \sqrt{c \tau + d} \eta(\tau)` on the upper
+half-plane, with the principal square root ({forward}`eta_smul`). It is a 24th root of unity
+({forward}`etaMultiplier_pow_twentyFour`). -/
 noncomputable def etaMultiplier (γ : SL(2, ℤ)) : ℂ :=
   etaQuotient γ UpperHalfPlane.I
 
-/-- **The transformation law of `η` under `SL(2, ℤ)`**: for `γ = (a b; c d)`,
-`η(γ τ) = ε(γ) √(c τ + d) η(τ)` on the upper half-plane, with the principal square root. -/
+/-- *The transformation law of $`\eta` under $`\operatorname{SL}(2, \mathbb{Z})`*: for
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix}`,
+$`\eta(\gamma \tau) = \varepsilon(\gamma) \sqrt{c \tau + d} \eta(\tau)` on the upper half-plane,
+with the principal square root. -/
 theorem eta_smul (γ : SL(2, ℤ)) (τ : ℍ) :
     η (γ • τ : ℍ) = etaMultiplier γ * Complex.sqrt ((γ 1 0 : ℂ) * τ + γ 1 1) * η τ := by
   rw [etaMultiplier, ← etaQuotient_eq γ τ, etaQuotient, mul_assoc,
@@ -193,44 +219,44 @@ theorem etaMultiplier_ne_zero (γ : SL(2, ℤ)) : etaMultiplier γ ≠ 0 := by
   have h24 := etaMultiplier_pow_twentyFour γ
   simp [h] at h24
 
-/-- The eta multiplier has unit norm, since its 24th power is `1`. -/
+/-- The eta multiplier has unit norm, since its 24th power is $`1`. -/
 @[simp]
 theorem norm_etaMultiplier (γ : SL(2, ℤ)) : ‖etaMultiplier γ‖ = 1 :=
   norm_eq_one_of_pow_eq_one (etaMultiplier_pow_twentyFour γ) (by decide)
 
-/-- The eta multiplier is determined by the transformation law of `η` at a single point. -/
+/-- The eta multiplier is determined by the transformation law of $`\eta` at a single point. -/
 theorem etaMultiplier_eq_of_eta_smul_eq {γ : SL(2, ℤ)} {ε : ℂ} {τ : ℍ}
     (h : η (γ • τ : ℍ) = ε * Complex.sqrt ((γ 1 0 : ℂ) * τ + γ 1 1) * η τ) :
     etaMultiplier γ = ε := by
   rw [eta_smul, mul_assoc, mul_assoc] at h
   exact mul_right_cancel₀ (sqrt_denom_mul_eta_ne_zero γ τ) h
 
-/-- `ε(1) = 1`. -/
+/-- $`\varepsilon(1) = 1`. -/
 @[simp]
 theorem etaMultiplier_one : etaMultiplier 1 = 1 :=
   etaMultiplier_eq_of_eta_smul_eq (τ := UpperHalfPlane.I) (by simp)
 
-/-- `ε(-1) = -i`: the identity transformation with the automorphy factor `-1`, whose
-principal root is `i`. -/
+/-- $`\varepsilon(-1) = -i`: the identity transformation with the automorphy factor $`-1`, whose
+principal root is $`i`. -/
 @[simp]
 theorem etaMultiplier_neg_one : etaMultiplier (-1) = -I := by
   refine etaMultiplier_eq_of_eta_smul_eq (τ := UpperHalfPlane.I) ?_
   simp [Complex.sqrt_neg_one]
 
-/-- `ε(Tⁿ) = e^{π i n / 12}`, by the translation law. -/
+/-- $`\varepsilon(T^n) = e^{\pi i n / 12}`, by the translation law. -/
 @[simp]
 theorem etaMultiplier_T_zpow (n : ℤ) : etaMultiplier (T ^ n) = cexp (π * I * n / 12) := by
   refine etaMultiplier_eq_of_eta_smul_eq (τ := UpperHalfPlane.I) ?_
   rw [coe_T_zpow_smul_eq, eta_add_intCast]
   simp [coe_T_zpow]
 
-/-- `ε(T) = e^{π i / 12}`, by the translation law. -/
+/-- $`\varepsilon(T) = e^{\pi i / 12}`, by the translation law. -/
 @[simp]
 theorem etaMultiplier_T : etaMultiplier T = cexp (π * I / 12) := by
   simpa using etaMultiplier_T_zpow 1
 
-/-- `ε(S) = e^{-π i / 4}` for `S = (0 -1; 1 0)`, with the root `√τ` of the automorphy factor `τ`,
-by the inversion law. -/
+/-- $`\varepsilon(S) = e^{-\pi i / 4}` for $`S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}`,
+with the root $`\sqrt{\tau}` of the automorphy factor $`\tau`, by the inversion law. -/
 @[simp]
 theorem etaMultiplier_S : etaMultiplier S = cexp (-(π * I / 4)) := by
   refine etaMultiplier_eq_of_eta_smul_eq (τ := UpperHalfPlane.I) ?_
@@ -241,7 +267,8 @@ theorem etaMultiplier_S : etaMultiplier S = cexp (-(π * I / 4)) := by
     ← Complex.exp_neg]
   simp [coe_S]
 
-/-- `ε(γ Tⁿ) = e^{π i n / 12} ε(γ)`: right translation by `Tⁿ` replaces `τ` by `τ + n`. -/
+/-- $`\varepsilon(\gamma T^n) = e^{\pi i n / 12} \varepsilon(\gamma)`: right translation by $`T^n`
+replaces $`\tau` by $`\tau + n`. -/
 theorem etaMultiplier_mul_T_zpow (γ : SL(2, ℤ)) (n : ℤ) :
     etaMultiplier (γ * T ^ n) = cexp (π * I * n / 12) * etaMultiplier γ := by
   refine etaMultiplier_eq_of_eta_smul_eq (τ := UpperHalfPlane.I) ?_
@@ -257,24 +284,25 @@ theorem etaMultiplier_mul_T_zpow (γ : SL(2, ℤ)) (n : ℤ) :
   rw [mul_add, add_assoc]
   ring
 
-/-- `ε(γ T) = e^{π i / 12} ε(γ)`. -/
+/-- $`\varepsilon(\gamma T) = e^{\pi i / 12} \varepsilon(\gamma)`. -/
 theorem etaMultiplier_mul_T (γ : SL(2, ℤ)) :
     etaMultiplier (γ * T) = cexp (π * I / 12) * etaMultiplier γ := by
   simpa using etaMultiplier_mul_T_zpow γ 1
 
-/-- `ε(Tⁿ γ) = e^{π i n / 12} ε(γ)`: left translation by `Tⁿ` replaces `γ τ` by `γ τ + n`. -/
+/-- $`\varepsilon(T^n \gamma) = e^{\pi i n / 12} \varepsilon(\gamma)`: left translation by $`T^n`
+replaces $`\gamma \tau` by $`\gamma \tau + n`. -/
 theorem etaMultiplier_T_zpow_mul (γ : SL(2, ℤ)) (n : ℤ) :
     etaMultiplier (T ^ n * γ) = cexp (π * I * n / 12) * etaMultiplier γ := by
   refine etaMultiplier_eq_of_eta_smul_eq (τ := UpperHalfPlane.I) ?_
   rw [mul_smul, coe_T_zpow_smul_eq, eta_add_intCast, eta_smul, T_pow_mul_apply_one]
   ring
 
-/-- `ε(T γ) = e^{π i / 12} ε(γ)`. -/
+/-- $`\varepsilon(T \gamma) = e^{\pi i / 12} \varepsilon(\gamma)`. -/
 theorem etaMultiplier_T_mul (γ : SL(2, ℤ)) :
     etaMultiplier (T * γ) = cexp (π * I / 12) * etaMultiplier γ := by
   simpa using etaMultiplier_T_zpow_mul γ 1
 
-/-- Right inversion multiplies the eta multiplier by `exp(-π i / 4)` when the
+/-- Right inversion multiplies the eta multiplier by $`\exp(-\pi i / 4)` when the
 lower-right entry is positive. No sign condition on the lower-left entry is needed. -/
 theorem etaMultiplier_mul_S (γ : SL(2, ℤ)) (hd : 0 < γ 1 1) :
     etaMultiplier (γ * S) = cexp (-(π * I / 4)) * etaMultiplier γ := by
@@ -295,8 +323,8 @@ theorem etaMultiplier_mul_S (γ : SL(2, ℤ)) (hd : 0 < γ 1 1) :
   rw [hroot]
   ring
 
-/-- If the lower-left entry is `1`, the eta multiplier is
-`exp(π i ((a + d) / 12 - 1/4))`. This is the initial case of its Dedekind-sum formula. -/
+/-- If the lower-left entry is $`1`, the eta multiplier is
+$`\exp(\pi i ((a + d) / 12 - 1/4))`. This is the initial case of its Dedekind-sum formula. -/
 theorem etaMultiplier_of_c_eq_one (γ : SL(2, ℤ)) (hc : γ 1 0 = 1) :
     etaMultiplier γ = cexp (π * I * (((γ 0 0 : ℂ) + γ 1 1) / 12 - 1 / 4)) := by
   have hdet := γ.det_coe
@@ -315,8 +343,9 @@ theorem etaMultiplier_of_c_eq_one (γ : SL(2, ℤ)) (hc : γ 1 0 = 1) :
 
 /-! ### The Dedekind-sum value of the eta multiplier -/
 
-/-- The Dedekind-sum formula for `ε(γ)` is preserved in both directions under `γ ↦ γ T`: both
-sides gain the factor `e^{π i / 12}`, since `s(c + d, c) = s(d, c)`. -/
+/-- The Dedekind-sum formula for $`\varepsilon(\gamma)` is preserved in both directions under
+$`\gamma \mapsto \gamma T`: both sides gain the factor $`e^{\pi i / 12}`, since
+$`s(c + d, c) = s(d, c)`. -/
 private theorem etaMultiplier_eq_iff_of_mul_T (γ : SL(2, ℤ)) (hc : γ 1 0 ≠ 0) :
     etaMultiplier (γ * T) = cexp (π * I * ((((γ * T) 0 0 : ℂ) + (γ * T) 1 1) /
       (12 * (γ * T) 1 0) - dedekindSum ((γ * T) 1 1) ((γ * T) 1 0) - 1 / 4)) ↔
@@ -337,9 +366,9 @@ private theorem etaMultiplier_eq_iff_of_mul_T (γ : SL(2, ℤ)) (hc : γ 1 0 ≠
     ring
   rw [hexp, Complex.exp_add, mul_right_inj' (Complex.exp_ne_zero _)]
 
-/-- The Dedekind-sum formula for `ε(γ)` passes from `γ S` to `γ` when `c, d > 0`: the inversion
-step contributes `e^{-π i / 4}`, and the change of the Dedekind sums from `s(-c, d)` to `s(d, c)`
-is the reciprocity law, with `a d - b c = 1`. -/
+/-- The Dedekind-sum formula for $`\varepsilon(\gamma)` passes from $`\gamma S` to {lean}`γ` when
+$`c, d > 0`: the inversion step contributes $`e^{-\pi i / 4}`, and the change of the Dedekind sums
+from $`s(-c, d)` to $`s(d, c)` is the reciprocity law, with $`a d - b c = 1`. -/
 private theorem etaMultiplier_eq_of_mul_S (γ : SL(2, ℤ)) (hc : 0 < γ 1 0) (hd : 0 < γ 1 1)
     (h : etaMultiplier (γ * S) = cexp (π * I * ((((γ * S) 0 0 : ℂ) + (γ * S) 1 1) /
       (12 * (γ * S) 1 0) - dedekindSum ((γ * S) 1 1) ((γ * S) 1 0) - 1 / 4))) :
@@ -367,11 +396,11 @@ private theorem etaMultiplier_eq_of_mul_S (γ : SL(2, ℤ)) (hc : 0 < γ 1 0) (h
   push_cast at hexpC ⊢
   linear_combination π * I * hexpC
 
-/-- **The Dedekind-sum value of the eta multiplier** (Apostol, Theorem 3.4): for
-`γ = (a b; c d) ∈ SL(2, ℤ)` with `c > 0`,
-`ε(γ) = exp(π i ((a + d) / (12 c) - s(d, c) - 1/4))`, where `s(d, c)` is the Dedekind sum.
-Apostol's formula is stated for the root `√(-i (c τ + d))`; the `-1/4` converts it to the
-principal root `√(c τ + d)` of `eta_smul`. -/
+/-- *The Dedekind-sum value of the eta multiplier* (Apostol, Theorem 3.4): for
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})` with
+$`c > 0`, $`\varepsilon(\gamma) = \exp(\pi i ((a + d) / (12 c) - s(d, c) - 1/4))`, where $`s(d, c)`
+is the Dedekind sum. Apostol's formula is stated for the root $`\sqrt{-i (c \tau + d)}`; the $`-1/4`
+converts it to the principal root $`\sqrt{c \tau + d}` of {name}`eta_smul`. -/
 theorem etaMultiplier_of_c_pos (γ : SL(2, ℤ)) (hc : 0 < γ 1 0) :
     etaMultiplier γ = cexp (π * I * (((γ 0 0 : ℂ) + γ 1 1) / (12 * γ 1 0) -
       dedekindSum (γ 1 1) (γ 1 0) - 1 / 4)) := by
@@ -386,8 +415,10 @@ theorem etaMultiplier_of_c_pos (γ : SL(2, ℤ)) (hc : 0 < γ 1 0) :
 
 /-! ### Negation, triangular matrices, and inversion -/
 
-/-- Explicit negation law for `etaMultiplier` across all of `SL(2, ℤ)`: `ε(-γ) = i ε(γ)` when
-`γ 1 0 > 0` or (`γ 1 0 = 0` and `γ 1 1 < 0`), and `ε(-γ) = -i ε(γ)` otherwise. -/
+/-- Explicit negation law for {name}`etaMultiplier` across all of
+$`\operatorname{SL}(2, \mathbb{Z})`: $`\varepsilon(-\gamma) = i \varepsilon(\gamma)` when
+{lean}`γ 1 0 > 0` or ({lean}`γ 1 0 = 0` and {lean}`γ 1 1 < 0`), and
+$`\varepsilon(-\gamma) = -i \varepsilon(\gamma)` otherwise. -/
 theorem etaMultiplier_neg (γ : SL(2, ℤ)) :
     etaMultiplier (-γ) =
       if 0 < γ 1 0 ∨ (γ 1 0 = 0 ∧ γ 1 1 < 0) then I * etaMultiplier γ
@@ -403,8 +434,9 @@ theorem etaMultiplier_neg (γ : SL(2, ℤ)) :
   simp_rw [hcond]
   split_ifs <;> linear_combination (etaMultiplier γ * Complex.sqrt z * η UpperHalfPlane.I) * I_sq
 
-/-- Right inversion multiplies the eta multiplier by `-exp(-π i / 4)` when `c > 0` and `d < 0`.
-This complements `etaMultiplier_mul_S`, where `d > 0` gives the factor `exp(-π i / 4)`. -/
+/-- Right inversion multiplies the eta multiplier by $`-\exp(-\pi i / 4)` when $`c > 0` and
+$`d < 0`. This complements {name}`etaMultiplier_mul_S`, where $`d > 0` gives the factor
+$`\exp(-\pi i / 4)`. -/
 theorem etaMultiplier_mul_S_of_c_pos_of_d_neg (γ : SL(2, ℤ)) (hc : 0 < γ 1 0) (hd : γ 1 1 < 0) :
     etaMultiplier (γ * S) = -cexp (-(π * I / 4)) * etaMultiplier γ := by
   have hd' : 0 < (-γ) 1 1 := by
@@ -417,8 +449,8 @@ theorem etaMultiplier_mul_S_of_c_pos_of_d_neg (γ : SL(2, ℤ)) (hc : 0 < γ 1 0
   rw [← mul_right_inj' (neg_ne_zero.mpr I_ne_zero), h]
   ring
 
-/-- Explicit formula for the eta multiplier of any upper-triangular matrix (`γ 1 0 = 0`) in
-`SL(2, ℤ)`. -/
+/-- Explicit formula for the eta multiplier of any upper-triangular matrix ({lean}`γ 1 0 = 0`) in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem etaMultiplier_of_c_eq_zero (γ : SL(2, ℤ)) (hc : γ 1 0 = 0) :
     etaMultiplier γ =
       if 0 < γ 1 1 then cexp (π * I * γ 0 1 / 12) else -I * cexp (-(π * I * γ 0 1 / 12)) := by
@@ -430,9 +462,11 @@ theorem etaMultiplier_of_c_eq_zero (γ : SL(2, ℤ)) (hc : γ 1 0 = 0) :
     congr 2
     ring
 
-/-- Explicit inversion law for `etaMultiplier` across all of `SL(2, ℤ)`: `ε(γ⁻¹) = ε(γ)⁻¹` except
-on the negative upper-triangular coset `γ = -T⁻ᵇ` (`γ 1 0 = 0` and `γ 1 1 < 0`), where the
-automorphy factor `-1` sits on the negative real branch cut and `ε(γ⁻¹) = -ε(γ)⁻¹`. -/
+/-- Explicit inversion law for {name}`etaMultiplier` across all of
+$`\operatorname{SL}(2, \mathbb{Z})`: $`\varepsilon(\gamma^{-1}) = \varepsilon(\gamma)^{-1}` except
+on the negative upper-triangular coset $`\gamma = -T^{-b}` ({lean}`γ 1 0 = 0` and
+{lean}`γ 1 1 < 0`), where the automorphy factor $`-1` sits on the negative real branch cut and
+$`\varepsilon(\gamma^{-1}) = -\varepsilon(\gamma)^{-1}`. -/
 theorem etaMultiplier_inv (γ : SL(2, ℤ)) :
     etaMultiplier γ⁻¹ =
       if γ 1 0 = 0 ∧ γ 1 1 < 0 then -(etaMultiplier γ)⁻¹ else (etaMultiplier γ)⁻¹ := by

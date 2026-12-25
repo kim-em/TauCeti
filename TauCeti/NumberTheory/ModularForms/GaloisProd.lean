@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois product of a periodic function
 
-For `f : ℍ → α` valued in a commutative monoid and `N : ℕ`, the product
-`galoisProd N f τ = ∏_{j < N} f(τ − j)` over the integer translates — the building block
-of the modular norm map. If `f` has period `N` along `ofComplex` then the product has
-period `1`. A product of functions bounded at `i∞` is bounded at `i∞` over any seminormed
-commutative ring, and for complex-valued holomorphic `f` the product is holomorphic; when
-moreover `0 < N`, `f` is bounded and holomorphic, the `q`-expansion of the product at
-period `1` has the same order at `0` as that of `f` at period `N`.
+For $`f : \mathbb{H} \to \alpha` valued in a commutative monoid and $`N : \mathbb{N}`, the product
+$`\operatorname{galoisProd}(N, f, \tau) = \prod_{j < N} f(\tau - j)` over the integer translates —
+the building block of the modular norm map. If $`f` has period $`N` along
+{name}`UpperHalfPlane.ofComplex` then the product has period $`1`. A product of functions bounded at
+$`i\infty` is bounded at $`i\infty` over any seminormed commutative ring, and for complex-valued
+holomorphic $`f` the product is holomorphic; when moreover $`0 < N`, $`f` is bounded and
+holomorphic, the $`q`-expansion of the product at period $`1` has the same order at $`0` as that of
+$`f` at period $`N`.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.galoisProd`.
-* `TauCeti.ModularForm.qExpansion_one_galoisProd_order_eq`.
+* {forward}`TauCeti.ModularForm.galoisProd`.
+* {forward}`TauCeti.ModularForm.qExpansion_one_galoisProd_order_eq`.
 
 ## References
 
@@ -43,7 +47,7 @@ namespace ModularForm
 
 section GaloisProd
 variable {α : Type*} [CommMonoid α] (N : ℕ) (f : ℍ → α)
-/-- The product `∏_{j < N} f(τ - j)`, used as a building block of the norm map. -/
+/-- The product $`\prod_{j < N} f(\tau - j)`, used as a building block of the norm map. -/
 noncomputable def galoisProd (τ : ℍ) : α :=
   ∏ j ∈ Finset.range N, f (ofComplex ((τ : ℂ) - j))
 variable {N f}
@@ -54,7 +58,8 @@ lemma galoisProd_apply (τ : ℍ) :
   -- definitional unfolding once, explicitly.
   change ∏ j ∈ Finset.range N, f (ofComplex ((τ : ℂ) - j)) = _
   rfl
-/-- If `f` has period `N` along `ofComplex`, then `galoisProd N f` has period `1`. -/
+/-- If {lean}`f` has period {lean}`N` along {name}`ofComplex`, then {lean}`galoisProd N f` has
+period $`1`. -/
 lemma galoisProd_periodic_one
     (hf_per : Function.Periodic (f ∘ ofComplex) (N : ℝ)) :
     Function.Periodic (galoisProd N f ∘ ofComplex) 1 := by
@@ -81,7 +86,7 @@ lemma galoisProd_periodic_one
 end GaloisProd
 section GaloisProdComplex
 variable {N : ℕ} {f : ℍ → ℂ}
-/-- If `f` is holomorphic on `ℍ`, so is `galoisProd N f`. -/
+/-- If {lean}`f` is holomorphic on $`\mathbb{H}`, so is {lean}`galoisProd N f`. -/
 lemma mdifferentiable_galoisProd (hf_mdiff : MDiff f) : MDiff (galoisProd N f) := by
   unfold galoisProd
   have hfo : DifferentiableOn ℂ (f ∘ ofComplex) {z | 0 < z.im} :=
@@ -98,8 +103,8 @@ lemma mdifferentiable_galoisProd (hf_mdiff : MDiff f) : MDiff (galoisProd N f) :
   filter_upwards [eventuallyEq_coe_comp_ofComplex τ.im_pos] with z hz
   simp only [Function.comp_apply, id_eq, Pi.sub_apply] at hz ⊢
   rw [hz]
-/-- If `f` is bounded at `i∞`, so is `galoisProd N f`, over any seminormed commutative
-ring. -/
+/-- If {lean}`f` is bounded at $`i\infty`, so is {lean}`galoisProd N f`, over any seminormed
+commutative ring. -/
 lemma isBoundedAtImInfty_galoisProd {R : Type*} [SeminormedCommRing R] {N : ℕ} {f : ℍ → R}
     (hf_bdd : IsBoundedAtImInfty f) :
     IsBoundedAtImInfty (galoisProd N f) := by
@@ -111,7 +116,7 @@ lemma isBoundedAtImInfty_galoisProd {R : Type*} [SeminormedCommRing R] {N : ℕ}
   have him : 0 < ((τ : ℂ) - ↑j).im := by
     simp [Complex.sub_im, Complex.natCast_im, τ.im_pos]
   simp [ofComplex_apply_of_im_pos him]
-/-- Each rotated factor of the cusp function at period `N` is the value of `f` at the
+/-- Each rotated factor of the cusp function at period {lean}`N` is the value of {lean}`f` at the
 corresponding integer translate of the preimage point. -/
 private lemma cuspFunction_factor_eq (hNR_ne : (N : ℝ) ≠ 0)
     (hf_per : Function.Periodic (f ∘ ofComplex) (N : ℝ)) {q : ℂ} {τ : ℍ}
@@ -158,7 +163,7 @@ private lemma cuspFunction_one_galoisProd_pow_eq (hN : 0 < N)
     rw [← hτq, ← mul_one (N : ℝ), TauCeti.Periodic.qParam_nat_mul_pow hN.ne']
   rw [hqN, eq_cuspFunction τ one_ne_zero (galoisProd_periodic_one hf_per), galoisProd_apply]
   exact Finset.prod_congr rfl fun j _ ↦ (cuspFunction_factor_eq hNR_ne hf_per hτq j).symm
-/-- Precomposing with a rotation does not change the analytic order at `0`. -/
+/-- Precomposing with a rotation does not change the analytic order at $`0`. -/
 private lemma analyticOrderAt_factor_eq (j : ℕ) :
     analyticOrderAt (fun q : ℂ ↦ cuspFunction (N : ℝ) f
       (q * Complex.exp (-2 * Real.pi * Complex.I * j / N))) 0 =
@@ -166,8 +171,8 @@ private lemma analyticOrderAt_factor_eq (j : ℕ) :
   rw [← Function.comp_def, analyticOrderAt_comp_of_deriv_ne_zero
     (f := cuspFunction (N : ℝ) f) (by fun_prop) (by simp [Complex.exp_ne_zero]), zero_mul]
 
-/-- The `q`-expansion of `galoisProd N f` (period `1`) and that of `f` (period `N`) have the same
-order at `0`. -/
+/-- The $`q`-expansion of {lean}`galoisProd N f` (period $`1`) and that of {lean}`f` (period
+{lean}`N`) have the same order at $`0`. -/
 lemma qExpansion_one_galoisProd_order_eq (hN : 0 < N)
     (hf_per : Function.Periodic (f ∘ ofComplex) (N : ℝ))
     (hf_bdd : IsBoundedAtImInfty f) (hf_mdiff : MDiff f) :

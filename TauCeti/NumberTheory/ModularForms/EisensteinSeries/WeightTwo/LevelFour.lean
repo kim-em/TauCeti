@@ -10,38 +10,40 @@ import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.Divisors
 import TauCeti.NumberTheory.ArithmeticFunction.Sigma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weight-two form `∑_{n odd} σ(n) qⁿ` on `Γ₀(4)`
+# The weight-two form $`\sum_{n \text{ odd}} \sigma(n) q^n` on $`\Gamma_0(4)`
 
-The combination `F(z) = (E₂(z) - 3 E₂(2z) + 2 E₂(4z)) / (-24)` of the normalized weight-two
-Eisenstein series `E₂ = 1 - 24 ∑ σ(n) qⁿ` is a holomorphic modular form of weight two on `Γ₀(4)`,
-with `q`-expansion
+The combination $`F(z) = (E_2(z) - 3 E_2(2z) + 2 E_2(4z)) / (-24)` of the normalized weight-two
+Eisenstein series $`E_2 = 1 - 24 \sum \sigma(n) q^n` is a holomorphic modular form of weight two on
+$`\Gamma_0(4)`, with $`q`-expansion
 
-  `F = ∑_{n odd} σ(n) qⁿ = q + 4 q³ + 6 q⁵ + 8 q⁷ + 13 q⁹ + ⋯`.
+  $`F = \sum_{n \text{ odd}} \sigma(n) q^n = q + 4 q^3 + 6 q^5 + 8 q^7 + 13 q^9 + \cdots`.
 
-We build it from the corrected series `E₂(z) - t E₂(tz)` of
-`TauCeti.EisensteinSeries.correctedE2` at `t = 4` and `t = 2`, the latter restricted from
-`Γ₀(2)` to `Γ₀(4)`:
-`F = ((E₂(z) - 4 E₂(4z)) - 3 (E₂(z) - 2 E₂(2z))) / 48`.
-Together with `θ(z) = jacobiTheta (2z)` it generates the forms of half-integral weight on `Γ₀(4)`
-(Cohen's basis `θ^{2k+1-4j} F^j`).
+We build it from the corrected series $`E_2(z) - t E_2(tz)` of
+{name}`TauCeti.EisensteinSeries.correctedE2` at $`t = 4` and $`t = 2`, the latter restricted from
+$`\Gamma_0(2)` to $`\Gamma_0(4)`: $`F = ((E_2(z) - 4 E_2(4z)) - 3 (E_2(z) - 2 E_2(2z))) / 48`.
+Together with $`\theta(z) = \operatorname{jacobiTheta}(2z)` it generates the forms of half-integral
+weight on $`\Gamma_0(4)` (Cohen's basis $`\theta^{2k+1-4j} F^j`).
 
 ## Main definitions
 
-* `TauCeti.EisensteinSeries.oddSigmaForm`: the form `F` on `Γ₀(4)`.
+* {forward}`TauCeti.EisensteinSeries.oddSigmaForm`: the form $`F` on $`\Gamma_0(4)`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.qExpansion_coeff_oddSigmaForm`: the `n`-th coefficient of `F` is
-  `σ(n)` for odd `n` and `0` for even `n`.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_coeff_oddSigmaForm`: the $`n`-th coefficient of $`F`
+  is $`\sigma(n)` for odd $`n` and $`0` for even $`n`.
 
 ## References
 
-* N. Koblitz, *Introduction to Elliptic Curves and Modular Forms*, 2nd ed., Springer GTM 97,
+* N. Koblitz, _Introduction to Elliptic Curves and Modular Forms_, 2nd ed., Springer GTM 97,
   1993, Chapter IV, §1, Proposition 4.
 * H. Cohen, *Sums involving the values at negative integers of L-functions of quadratic
-  characters*, Math. Ann. **217** (1975), 271–285.
+  characters*, Math. Ann. *217* (1975), 271–285.
 -/
 
 public noncomputable section
@@ -52,22 +54,22 @@ open scoped MatrixGroups ArithmeticFunction.sigma
 
 namespace TauCeti.EisensteinSeries
 
-/-- **The weight-two form `F = ∑_{n odd} σ(n) qⁿ` on `Γ₀(4)`**, defined as
-`F(z) = ((E₂(z) - 4 E₂(4z)) - 3 (E₂(z) - 2 E₂(2z))) / 48
-  = (E₂(z) - 3 E₂(2z) + 2 E₂(4z)) / (-24)`
-from the corrected weight-two Eisenstein series (`TauCeti.EisensteinSeries.correctedE2`). Its
-`q`-expansion is `TauCeti.EisensteinSeries.qExpansion_coeff_oddSigmaForm`. -/
+/-- *The weight-two form $`F = \sum_{n \text{ odd}} \sigma(n) q^n` on $`\Gamma_0(4)`*, defined as
+$`F(z) = ((E_2(z) - 4 E_2(4z)) - 3 (E_2(z) - 2 E_2(2z))) / 48 = (E_2(z) - 3 E_2(2z) + 2 E_2(4z)) / (-24)`
+from the corrected weight-two Eisenstein series ({name}`TauCeti.EisensteinSeries.correctedE2`). Its
+$`q`-expansion is {forward}`TauCeti.EisensteinSeries.qExpansion_coeff_oddSigmaForm`. -/
 def oddSigmaForm : ModularForm ((Gamma0 4).map (mapGL ℝ)) 2 :=
   (48 : ℂ)⁻¹ • (correctedE2 4 - (3 : ℂ) •
     (correctedE2 2).restrict (Subgroup.map_mono (Gamma0_le_Gamma0_of_dvd (by norm_num))))
 
-/-- The underlying function of `TauCeti.EisensteinSeries.oddSigmaForm`. -/
+/-- The underlying function of {name}`TauCeti.EisensteinSeries.oddSigmaForm`. -/
 theorem coe_oddSigmaForm :
     ⇑oddSigmaForm = (48 : ℂ)⁻¹ • (⇑(correctedE2 4) - (3 : ℂ) • ⇑(correctedE2 2)) := by
   simp only [oddSigmaForm, FunLike.coe_smul, FunLike.coe_sub, ModularForm.coe_restrict]
 
-/-- **The `q`-expansion of `F`**: the `n`-th coefficient of
-`TauCeti.EisensteinSeries.oddSigmaForm` is `σ(n)` for odd `n` and `0` for even `n`. -/
+/-- *The $`q`-expansion of $`F`*: the {lean}`n`-th coefficient of
+{name}`TauCeti.EisensteinSeries.oddSigmaForm` is $`\sigma(n)` for odd {lean}`n` and $`0` for even
+{lean}`n`. -/
 @[simp]
 theorem qExpansion_coeff_oddSigmaForm (n : ℕ) :
     (qExpansion 1 oddSigmaForm).coeff n = if Odd n then (σ 1 n : ℂ) else 0 := by

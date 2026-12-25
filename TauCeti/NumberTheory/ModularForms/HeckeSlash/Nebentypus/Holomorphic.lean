@@ -7,22 +7,26 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Holomorphic
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted slash sum of a holomorphic function is holomorphic
 
-`HeckeSlash/Holomorphic.lean` proves `mdifferentiable_heckeSlashSum` for the unweighted sum.
-This file is the nebentypus-twisted counterpart.
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Holomorphic` proves
+{name (full := HeckeRing.GL2.mdifferentiable_heckeSlashSum)}`mdifferentiable_heckeSlashSum` for the
+unweighted sum. This file is the nebentypus-twisted counterpart.
 
-The twisted sum runs over the *same* slashes as the unweighted one, each scaled by the constant
-`nebentypusWeight χ D v`. Holomorphy is closed under scaling by a constant, so no property of
-the character is used here — only that its value is a scalar — and the proof is the untwisted
-one with `MDifferentiable.const_smul` inserted at the summand.
+The twisted sum runs over the _same_ slashes as the unweighted one, each scaled by the constant
+{forward_lean (ns := HeckeRing.GL2)}`nebentypusWeight χ D v`. Holomorphy is closed under scaling by
+a constant, so no property of the character is used here — only that its value is a scalar — and the
+proof is the untwisted one with {name}`MDifferentiable.const_smul` inserted at the summand.
 
 ## Main results
 
-* `HeckeRing.GL2.mdifferentiable_twistedHeckeSlashSum`: the twisted slash sum of a holomorphic
-  function is holomorphic.
+* {forward}`HeckeRing.GL2.mdifferentiable_twistedHeckeSlashSum`: the twisted slash sum of a
+  holomorphic function is holomorphic.
 -/
 
 public section
@@ -45,10 +49,13 @@ variable [NeZero N]
 -- a third imports both.
 attribute [local instance] Fintype.ofFinite
 
-/-- **The twisted slash sum of a holomorphic function is holomorphic.** Together with the twisted
-invariance of `HeckeSlash/Nebentypus/Invariance.lean` this supplies one of the two extra
-conditions a `ModularForm` carries over a `SlashInvariantForm`; boundedness at the cusps is
-`isBoundedAt_twistedHeckeSlashSum`. -/
+/-- *The twisted slash sum of a holomorphic function is holomorphic.* Together with the
+twisted invariance of
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Invariance`
+this supplies one of the two extra conditions a {name}`ModularForm` carries over a
+{name}`SlashInvariantForm`; boundedness at the cusps is
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Cusps")}`HeckeRing.GL2.isBoundedAt_twistedHeckeSlashSum`.
+-/
 lemma mdifferentiable_twistedHeckeSlashSum {f : ℍ → ℂ} (hf : MDiff f) :
     MDiff (twistedHeckeSlashSum k χ D f) := by
   -- `twistedHeckeSlashSum` is not `@[expose]`, so `twistedHeckeSlashSum_def` is what makes the

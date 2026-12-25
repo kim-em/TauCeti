@@ -97,8 +97,9 @@ The source is phrased over its own levelRaiseFun and levelRaiseMatrix, neither o
 the statements below use {forward_lean (ns := TauCeti)}`scaleGL` and the hypothesis shape
 $`g = d^{1 - k} \cdot (f \mid_k \operatorname{scaleGL}(d))` that
 {name (full := TauCeti.smul_slash_scaleGL_eq)}`smul_slash_scaleGL_eq` was written to be rewritten
-with. The source also carries its character as a `DirichletCharacter ℂ N` and phrases Case A over
-`χ.FactorsThrough (N / l)`; here the character is the units homomorphism
+with. The source also carries its character as a Mathlib Dirichlet character $`\chi` modulo $`N`
+with values in $`\mathbb{C}` and phrases Case A over $`\chi` factoring through modulus $`N / l`;
+here the character is the units homomorphism
 {forward_lean}`(ZMod N)ˣ →* ℂˣ` that {forward_lean (ns := TauCeti)}`cuspFormCharSpace` is indexed
 by, and the descent hypothesis is triviality on the kernel of {name}`ZMod.unitsMap`, which is the
 form
@@ -164,8 +165,8 @@ function, which is the situation the conductor theorem is in.
 
 With the transformation law ({name}`slash_conjScale_eq_smul_of_slash_scaleGL`) and holomorphy
 ({name}`mdifferentiable_of_comp_scaleGL_smul`) of
-{module}`TauCeti.NumberTheory.ModularForms.Degeneracy`'s Descent section, this is the third and
-last condition needed to exhibit {lean}`f` as a cusp form of the lower level. -/
+{Lean.Doc.module}`TauCeti.NumberTheory.ModularForms.Degeneracy`'s Descent section, this is the
+third and last condition needed to exhibit {lean}`f` as a cusp form of the lower level. -/
 theorem isZeroAt_of_smul_slash_scaleGL_eq {Γ' : Subgroup (GL (Fin 2) ℝ)} [Γ'.IsArithmetic]
     [CuspFormClass F Γ' k] (d : ℕ) [NeZero d] (f : ℍ → ℂ) (g : F)
     (hg : ⇑g = (d : ℂ) ^ (1 - k) • (f ∣[k] scaleGL d))

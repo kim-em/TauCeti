@@ -8,56 +8,63 @@ module
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.NumberTheory.Divisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation of the trace fibres of Popa–Zagier's explicit element
 
-Let `TauCeti.PopaZagier.weight M` be twelve times the coefficient of the integral matrix `M` in
-Popa and Zagier's explicit Hecke element, their eq. (15). For `n ≠ 0`, translation by the identity
-matrix `M ↦ M + 1` preserves the sum of `weight M` over the trace–determinant fibre `(t, n)`:
+Let {forward_lean}`TauCeti.PopaZagier.weight M` be twelve times the coefficient of the integral
+matrix $`M` in Popa and Zagier's explicit Hecke element, their eq. (15). For $`n \ne 0`, translation
+by the identity matrix $`M \mapsto M + 1` preserves the sum of
+{forward_lean (ns := TauCeti.PopaZagier)}`weight M` over the trace–determinant fibre $`(t, n)`:
 
-`∑_{tr M = t + 2, det M = n + t + 1} weight M = ∑_{tr M = t, det M = n} weight M`.
+$`\sum_{\operatorname{tr} M = t + 2,\ \det M = n + t + 1} \operatorname{weight}(M) = \sum_{\operatorname{tr} M = t,\ \det M = n} \operatorname{weight}(M)`.
 
 This module proves the translation identity and its three shared non-elliptic consequences:
-vanishing for nonpositive trace, reduction of positive-trace fibres to the range `0 < n' < t'`,
+vanishing for nonpositive trace, reduction of positive-trace fibres to the range $`0 < n' < t'`,
 and evaluation of the fibres in that range.
 
 ## Main results
 
-* `TauCeti.PopaZagier.finsum_weight_traceDetFiber_add_two`: for `n ≠ 0`, the weights of the
-  matrices of trace `t + 2` and determinant `n + t + 1` have the same sum as those of trace `t`
-  and determinant `n`.
-* `TauCeti.PopaZagier.finsum_weight_traceDetFiber_eq_zero_of_trace_nonpos`: the weights of the
-  matrices of trace `t ≤ 0` and determinant `n` sum to zero when `t² - 4 n ≥ 0`.
-* `TauCeti.PopaZagier.exists_finsum_weight_traceDetFiber_eq`: for `t > 0`, `n > 0`, and
-  `t² - 4 n ≥ 0`, the fibre sum equals that of a fibre `(t', n')` of the same discriminant with
-  `0 < n' < t'`.
-* `TauCeti.PopaZagier.finsum_weight_traceDetFiber_of_det_lt_trace`: for `0 < n < t`, the weights
-  sum to `2` if `(t, n) = (2, 1)`, to `12 (n - 1)` if `t = n + 1` with `n > 1`, and to `0`
-  otherwise.
+* {forward}`TauCeti.PopaZagier.finsum_weight_traceDetFiber_add_two`: for $`n \ne 0`, the weights of
+  the matrices of trace $`t + 2` and determinant $`n + t + 1` have the same sum as those of trace
+  $`t` and determinant $`n`.
+* {forward}`TauCeti.PopaZagier.finsum_weight_traceDetFiber_eq_zero_of_trace_nonpos`: the weights of
+  the matrices of trace $`t \le 0` and determinant $`n` sum to zero when $`t^2 - 4 n \ge 0`.
+* {forward}`TauCeti.PopaZagier.exists_finsum_weight_traceDetFiber_eq`: for $`t > 0`, $`n > 0`, and
+  $`t^2 - 4 n \ge 0`, the fibre sum equals that of a fibre $`(t', n')` of the same discriminant with
+  $`0 < n' < t'`.
+* {forward}`TauCeti.PopaZagier.finsum_weight_traceDetFiber_of_det_lt_trace`: for $`0 < n < t`, the
+  weights sum to $`2` if $`(t, n) = (2, 1)`, to $`12 (n - 1)` if $`t = n + 1` with $`n > 1`, and to
+  $`0` otherwise.
 
 ## Proof
 
-The translation `M ↦ M + 1` maps the matrices of trace `t` and determinant `n` bijectively to
-those of trace `t + 2` and determinant `n + t + 1`. It fixes the form
-`Q_M = c x² + (d - a) x y - b y²` of `M = (a b; c d)`, hence the discriminant `t² - 4 n`, and it
-fixes the first line of each of the four sums of eq. (15). So it changes the weight of `M` only
-where one of the second-line inequalities `c < a`, `b < d ≤ 0`, `a ≤ 0` and `d ≤ 0` changes, that is
-at the matrices with `a = c`, `b = d`, `d = 0` or `a = 0`. For `n > 0` these are parametrised by the
-factorisations `n = u v` into positive integers, and their changes cancel under `(u, v) ↦ (v, u)`;
-for `n < 0` all four corrections vanish. This gives `finsum_weight_traceDetFiber_add_two`.
+The translation $`M \mapsto M + 1` maps the matrices of trace $`t` and determinant $`n` bijectively
+to those of trace $`t + 2` and determinant $`n + t + 1`. It fixes the form
+$`Q_M = c x^2 + (d - a) x y - b y^2` of $`M = \begin{pmatrix} a & b \\ c & d \end{pmatrix}`, hence
+the discriminant $`t^2 - 4 n`, and it fixes the first line of each of the four sums of eq. (15). So
+it changes the weight of $`M` only where one of the second-line inequalities $`c < a`,
+$`b < d \le 0`, $`a \le 0` and $`d \le 0` changes, that is at the matrices with $`a = c`, $`b = d`,
+$`d = 0` or $`a = 0`. For $`n > 0` these are parametrised by the factorisations $`n = u v` into
+positive integers, and their changes cancel under $`(u, v) \mapsto (v, u)`; for $`n < 0` all four
+corrections vanish. This gives
+{forward (full := TauCeti.PopaZagier.finsum_weight_traceDetFiber_add_two)}`finsum_weight_traceDetFiber_add_two`.
 
-If `t ≤ 0` and `t² - 4 n ≥ 0`, translating upwards decreases `n` until `n ≤ 0`, where every weight
-vanishes because every matrix of nonzero weight has positive determinant. If `t > 0`, `n > 0` and
-`t² - 4 n ≥ 0`, translating downwards decreases `t` while `t ≤ n` until reaching a fibre with
-`0 < n' < t'`, that is, with an eigenvalue in `(0, 1]`. On such a fibre only the sum `T₁`
-contributes, and only through the matrices `(1 b; 0 n')` with `0 ≤ b < n'`, which occur exactly
-when `t' = n' + 1`.
+If $`t \le 0` and $`t^2 - 4 n \ge 0`, translating upwards decreases $`n` until $`n \le 0`, where
+every weight vanishes because every matrix of nonzero weight has positive determinant. If $`t > 0`,
+$`n > 0` and $`t^2 - 4 n \ge 0`, translating downwards decreases $`t` while $`t \le n` until
+reaching a fibre with $`0 < n' < t'`, that is, with an eigenvalue in $`(0, 1]`. On such a fibre only
+the sum $`T_1` contributes, and only through the matrices
+$`\begin{pmatrix} 1 & b \\ 0 & n' \end{pmatrix}` with $`0 \le b < n'`, which occur exactly when
+$`t' = n' + 1`.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §4, eq. (15).
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §4, eq. (15).
 -/
 
 public section
@@ -70,26 +77,28 @@ namespace TauCeti.PopaZagier
 
 variable {t n : ℤ}
 
-/-- The change of `T₁` under `M ↦ M + 1`, supported on the matrices with `a = c`. -/
+/-- The change of $`T_1` under $`M \mapsto M + 1`, supported on the matrices with $`a = c`. -/
 private def corr₁ (M : Matrix (Fin 2) (Fin 2) ℤ) : ℤ :=
   if 0 ≤ M 1 0 ∧ M 1 0 = M 0 0 then chainWeight₃ (M 0 0 - M 1 1) (-M 0 1) (M 1 0) else 0
 
-/-- The gain of `T₂` under `M ↦ M + 1`, supported on the matrices with `b = d < 0`. -/
+/-- The gain of $`T_2` under $`M \mapsto M + 1`, supported on the matrices with $`b = d < 0`. -/
 private def corr₂ (M : Matrix (Fin 2) (Fin 2) ℤ) : ℤ :=
   if M 0 1 = M 1 1 ∧ M 1 1 ≤ -1 then chainWeight₃ (-M 0 1) (M 0 0 - M 1 1) (M 1 0) else 0
 
-/-- The losses of `T₂` and `T₄` under `M ↦ M + 1`, supported on the matrices with `d = 0`. -/
+/-- The losses of $`T_2` and $`T_4` under $`M \mapsto M + 1`, supported on the matrices with
+$`d = 0`. -/
 private def corr₃ (M : Matrix (Fin 2) (Fin 2) ℤ) : ℤ :=
   if M 1 1 = 0 ∧ M 0 1 < 0 then
     chainWeight₃ (-M 0 1) (M 0 0 - M 1 1) (M 1 0) + chainWeight₄ 0 (M 0 0 - M 1 1) (-M 0 1) (M 1 0)
   else 0
 
-/-- The loss of `T₃` under `M ↦ M + 1`, supported on the matrices with `a = 0`. -/
+/-- The loss of $`T_3` under $`M \mapsto M + 1`, supported on the matrices with $`a = 0`. -/
 private def corr₄ (M : Matrix (Fin 2) (Fin 2) ℤ) : ℤ :=
   if M 0 0 = 0 ∧ 0 < M 1 0 then chainWeight₄ 0 (M 0 0 - M 1 1) (M 1 0) (-M 0 1) else 0
 
-/-- The change of the four sums of eq. (15) under `(a b; c d) ↦ (a + 1, b; c, d + 1)`: the
-first lines only involve `a - d`, `b` and `c`, so only the second lines change. -/
+/-- The change of the four sums of eq. (15) under
+$`\begin{pmatrix} a & b \\ c & d \end{pmatrix} \mapsto \begin{pmatrix} a + 1 & b \\ c & d + 1 \end{pmatrix}`:
+the first lines only involve $`a - d`, {lean}`b` and {lean}`c`, so only the second lines change. -/
 private theorem weight_add_one_add_one (a b c d : ℤ) :
     weight₁ (a + 1) b c (d + 1) - weight₂ (a + 1) b c (d + 1) - weight₃ (a + 1) b c (d + 1) -
       weight₄ (a + 1) b c (d + 1) =
@@ -122,16 +131,16 @@ private theorem weight_add_one_add_one (a b c d : ℤ) :
   rw [h₁, h₂, h₃, h₄, h₅]
   ring
 
-/-- `weight (M + 1) - weight M` is the sum of the four corrections. -/
+/-- {lean}`weight (M + 1) - weight M` is the sum of the four corrections. -/
 private theorem weight_add_one (M : Matrix (Fin 2) (Fin 2) ℤ) :
     weight (M + 1) = weight M + (corr₁ M - corr₂ M + corr₃ M + corr₄ M) := by
   simpa [weight, corr₁, corr₂, corr₃, corr₄, Matrix.add_apply, Matrix.one_apply] using
     weight_add_one_add_one (M 0 0) (M 0 1) (M 1 0) (M 1 1)
 
-/-! ### Factorisations of `n` -/
+/-! ### Factorisations of $`n` -/
 
-/-- A function on matrices of trace `t` and determinant `n` supported on the image of a family
-`φ` injective on the factorisations of `n` sums to its sum along `φ`. -/
+/-- A function on matrices of trace {lean}`t` and determinant {lean}`n` supported on the image of a
+family {lean}`φ` injective on the factorisations of {lean}`n` sums to its sum along {lean}`φ`. -/
 private theorem finsum_eq_sum_divisorsAntidiagonal (g : Matrix (Fin 2) (Fin 2) ℤ → ℤ)
     (φ : ℕ × ℕ → Matrix (Fin 2) (Fin 2) ℤ)
     (hφ : ∀ p ∈ n.toNat.divisorsAntidiagonal, φ p ∈ traceDetFiber (Fin 2) t n)
@@ -152,7 +161,8 @@ private theorem finsum_eq_sum_divisorsAntidiagonal (g : Matrix (Fin 2) (Fin 2) �
     Subtype.ext (hinj p.property q.property (congrArg Subtype.val h))]
   exact Finset.sum_attach _ fun p ↦ g (φ p)
 
-/-- The matrices with `a = c` are `(u, t - u - v; u, t - u)` for `n = u v`. -/
+/-- The matrices with $`a = c` are $`\begin{pmatrix} u & t - u - v \\ u & t - u \end{pmatrix}` for
+$`n = u v`. -/
 private theorem finsum_corr₁ (hn : n ≠ 0) :
     (Function.support fun M : traceDetFiber (Fin 2) t n ↦ corr₁ M.val).Finite ∧
       ∑ᶠ M : traceDetFiber (Fin 2) t n, corr₁ M.val = ∑ p ∈ n.toNat.divisorsAntidiagonal,
@@ -187,7 +197,8 @@ private theorem finsum_corr₁ (hn : n ≠ 0) :
     h1.le, true_and, ite_true]
   ring_nf
 
-/-- The matrices with `b = d < 0` are `(t + u, -u; t + u + v, -u)` for `n = u v`. -/
+/-- The matrices with $`b = d < 0` are $`\begin{pmatrix} t + u & -u \\ t + u + v & -u \end{pmatrix}`
+for $`n = u v`. -/
 private theorem finsum_corr₂ :
     (Function.support fun M : traceDetFiber (Fin 2) t n ↦ corr₂ M.val).Finite ∧
       ∑ᶠ M : traceDetFiber (Fin 2) t n, corr₂ M.val = ∑ p ∈ n.toNat.divisorsAntidiagonal,
@@ -221,7 +232,8 @@ private theorem finsum_corr₂ :
     and_self, ite_true]
   ring_nf
 
-/-- The matrices with `d = 0` are `(t, -v; u, 0)` for `n = u v`. -/
+/-- The matrices with $`d = 0` are $`\begin{pmatrix} t & -v \\ u & 0 \end{pmatrix}` for $`n = u v`.
+-/
 private theorem finsum_corr₃ :
     (Function.support fun M : traceDetFiber (Fin 2) t n ↦ corr₃ M.val).Finite ∧
       ∑ᶠ M : traceDetFiber (Fin 2) t n, corr₃ M.val = ∑ p ∈ n.toNat.divisorsAntidiagonal,
@@ -258,7 +270,8 @@ private theorem finsum_corr₃ :
   simp only [corr₃, of_apply, cons_val', cons_val_zero, cons_val_one, cons_val_fin_one, this,
     and_self, ite_true, neg_neg, sub_zero]
 
-/-- The matrices with `a = 0` are `(0, -v; u, t)` for `n = u v`. -/
+/-- The matrices with $`a = 0` are $`\begin{pmatrix} 0 & -v \\ u & t \end{pmatrix}` for $`n = u v`.
+-/
 private theorem finsum_corr₄ :
     (Function.support fun M : traceDetFiber (Fin 2) t n ↦ corr₄ M.val).Finite ∧
       ∑ᶠ M : traceDetFiber (Fin 2) t n, corr₄ M.val = ∑ p ∈ n.toNat.divisorsAntidiagonal,
@@ -288,13 +301,13 @@ private theorem finsum_corr₄ :
   simp only [corr₄, of_apply, cons_val', cons_val_zero, cons_val_one, cons_val_fin_one, h1,
     and_self, ite_true, neg_neg, zero_sub]
 
-/-- The total change of the weights under `M ↦ M + 1` at the factorisation `n = u v`, collecting
-`corr₁`, ..., `corr₄`. -/
+/-- The total change of the weights under $`M \mapsto M + 1` at the factorisation $`n = u v`,
+collecting {name}`corr₁`, ..., {name}`corr₄`. -/
 private def pairTerm (u v t : ℤ) : ℤ :=
   chainWeight₃ (2 * u - t) (u + v - t) u - chainWeight₃ u (t + 2 * u) (t + u + v) +
     chainWeight₃ v t u + chainWeight₄ 0 (-t) u v + chainWeight₄ 0 t v u
 
-/-- The changes at `(u, v)` and at `(v, u)` cancel. -/
+/-- The changes at $`(u, v)` and at $`(v, u)` cancel. -/
 private theorem pairTerm_add_pairTerm (u v t : ℤ) (hu : 0 < u) (hv : 0 < v) :
     pairTerm u v t + pairTerm v u t = 0 := by
   wlog huv : u ≤ v generalizing u v
@@ -307,7 +320,7 @@ private theorem pairTerm_add_pairTerm (u v t : ℤ) (hu : 0 < u) (hv : 0 < v) :
   rcases this with h | h | h | h | h | h | h | h | h | h | h <;>
   simp (disch := omega) only [ite_eq_left, ite_eq_right, and_true] <;> omega
 
-/-- The changes cancel in total, by `(u, v) ↦ (v, u)`. -/
+/-- The changes cancel in total, by $`(u, v) \mapsto (v, u)`. -/
 private theorem sum_pairTerm (n t : ℤ) :
     ∑ p ∈ n.toNat.divisorsAntidiagonal, pairTerm p.1 p.2 t = 0 := by
   have hswap : ∑ p ∈ n.toNat.divisorsAntidiagonal, pairTerm p.1 p.2 t =
@@ -321,11 +334,11 @@ private theorem sum_pairTerm (n t : ℤ) :
   rw [Finset.sum_add_distrib, ← hswap] at hsum
   omega
 
-/-- **Translation by the identity.** For `n ≠ 0`, the weights of the matrices of trace `t + 2`
-and determinant `n + t + 1` have the same sum as those of trace `t` and determinant `n`.
+/-- *Translation by the identity.* For $`n \ne 0`, the weights of the matrices of trace $`t + 2` and
+determinant $`n + t + 1` have the same sum as those of trace {lean}`t` and determinant {lean}`n`.
 
-The translation `M ↦ M + 1` is a bijection between these matrices, it fixes the discriminant
-`t² - 4 n`, and its effect on the weights cancels in total. -/
+The translation $`M \mapsto M + 1` is a bijection between these matrices, it fixes the discriminant
+$`t^2 - 4 n`, and its effect on the weights cancels in total. -/
 theorem finsum_weight_traceDetFiber_add_two (hn : n ≠ 0) :
     ∑ᶠ M : traceDetFiber (Fin 2) (t + 2) (n + t + 1), weight M.val =
       ∑ᶠ M : traceDetFiber (Fin 2) t n, weight M.val := by
@@ -351,8 +364,8 @@ theorem finsum_weight_traceDetFiber_add_two (hn : n ≠ 0) :
 
 /-! ### Non-elliptic reduction and base fibres -/
 
-/-- **Nonpositive trace.** If `t ≤ 0` and `t² - 4 n ≥ 0`, then the weights of the matrices of
-trace `t` and determinant `n` sum to zero. -/
+/-- *Nonpositive trace.* If $`t \le 0` and $`t^2 - 4 n \ge 0`, then the weights of the matrices of
+trace {lean}`t` and determinant {lean}`n` sum to zero. -/
 theorem finsum_weight_traceDetFiber_eq_zero_of_trace_nonpos (ht : t ≤ 0) (hD : 4 * n ≤ t ^ 2) :
     ∑ᶠ M : traceDetFiber (Fin 2) t n, weight M.val = 0 := by
   induction hk : n.toNat using Nat.strong_induction_on generalizing t n with
@@ -364,9 +377,9 @@ theorem finsum_weight_traceDetFiber_eq_zero_of_trace_nonpos (ht : t ≤ 0) (hD :
   have ht₂ : t ≤ -2 := by nlinarith
   exact ih _ (by omega) (by omega) (by nlinarith) rfl
 
-/-- **Positive-trace reduction.** At positive trace and determinant with nonnegative discriminant,
+/-- *Positive-trace reduction.* At positive trace and determinant with nonnegative discriminant,
 the sum of the weights over a fibre equals the sum over a fibre with the same discriminant and
-`0 < n' < t'` (an eigenvalue in `(0, 1]`). -/
+$`0 < n' < t'` (an eigenvalue in $`(0, 1]`). -/
 theorem exists_finsum_weight_traceDetFiber_eq (ht : 0 < t) (hn : 0 < n) (hD : 4 * n ≤ t ^ 2) :
     ∃ t' n' : ℤ, t' ^ 2 - 4 * n' = t ^ 2 - 4 * n ∧ 0 < n' ∧ n' < t' ∧
       ∑ᶠ M : traceDetFiber (Fin 2) t n, weight M.val =
@@ -385,8 +398,8 @@ theorem exists_finsum_weight_traceDetFiber_eq (ht : 0 < t) (hn : 0 < n) (hD : 4 
       ih _ (by omega) ht' hn' (by nlinarith) rfl
     exact ⟨t', n', by linear_combination hD', hn'', h', hstep.trans e⟩
 
-/-- At nonnegative discriminant, no matrix has nonzero weight in `T₃` or `T₄`: their first lines
-force a negative discriminant `(a - d)² + 4 b c`. -/
+/-- At nonnegative discriminant, no matrix has nonzero weight in $`T_3` or $`T_4`: their first lines
+force a negative discriminant $`(a - d)^2 + 4 b c`. -/
 private theorem weight₃_eq_zero_and_weight₄_eq_zero {a b c d : ℤ}
     (hD : 0 ≤ (a - d) ^ 2 + 4 * b * c) : weight₃ a b c d = 0 ∧ weight₄ a b c d = 0 := by
   constructor
@@ -405,7 +418,7 @@ private theorem weight₃_eq_zero_and_weight₄_eq_zero {a b c d : ℤ}
       nlinarith [sq_pos_of_pos h.2]
     · rfl
 
-/-- If `n < t`, no matrix of trace `t` and determinant `n` has nonzero weight in `T₂`. -/
+/-- If $`n < t`, no matrix of trace $`t` and determinant $`n` has nonzero weight in $`T_2`. -/
 private theorem weight₂_eq_zero {a b c d : ℤ} (h : a * d - b * c < a + d) :
     weight₂ a b c d = 0 := by
   unfold weight₂
@@ -417,8 +430,8 @@ private theorem weight₂_eq_zero {a b c d : ℤ} (h : a * d - b * c < a + d) :
       mul_nonneg (by omega : (0 : ℤ) ≤ 1 - d) (by omega : (0 : ℤ) ≤ c - (a - d))]
   · rfl
 
-/-- If `n < t`, a matrix of trace `t` and determinant `n` with nonzero weight in `T₁` is
-`(1 b; 0 n)`, and then `t = n + 1`. -/
+/-- If $`n < t`, a matrix of trace $`t` and determinant $`n` with nonzero weight in $`T_1` is
+$`\begin{pmatrix} 1 & b \\ 0 & n \end{pmatrix}`, and then $`t = n + 1`. -/
 private theorem eq_of_weight₁_ne_zero {a b c d : ℤ}
     (h : a * d - b * c < a + d) (hw : weight₁ a b c d ≠ 0) :
     c = 0 ∧ a = 1 ∧ d = a * d - b * c ∧ a + d = a * d - b * c + 1 := by
@@ -447,8 +460,8 @@ private theorem eq_of_weight₁_ne_zero {a b c d : ℤ}
       exact ⟨rfl, rfl, by ring, by ring⟩
   · exact absurd rfl hw
 
-/-- If `n < t`, the matrices of trace `t` and determinant `n` of nonzero weight are the
-matrices `(1 b; 0 n)`, and they only occur if `t = n + 1`. -/
+/-- If $`n < t`, the matrices of trace {lean}`t` and determinant {lean}`n` of nonzero weight are the
+matrices $`\begin{pmatrix} 1 & b \\ 0 & n \end{pmatrix}`, and they only occur if $`t = n + 1`. -/
 private theorem eq_of_weight_ne_zero (ht : n < t)
     {M : Matrix (Fin 2) (Fin 2) ℤ} (hM : M ∈ traceDetFiber (Fin 2) t n) (hw : weight M ≠ 0) :
     t = n + 1 ∧ M = !![1, M 0 1; 0, n] := by
@@ -471,9 +484,9 @@ private theorem eq_of_weight_ne_zero (ht : n < t)
   ext i j
   fin_cases i <;> fin_cases j <;> simp [ha, hc, hd]
 
-/-- **Fibres with `0 < n < t`.** For `0 < n < t`, the weights of the matrices of trace `t` and
-determinant `n` sum to `2` if `(t, n) = (2, 1)`, to `12 (n - 1)` if `t = n + 1` with `n > 1`, and
-to `0` otherwise. -/
+/-- *Fibres with $`0 < n < t`.* For $`0 < n < t`, the weights of the matrices of trace {lean}`t` and
+determinant {lean}`n` sum to $`2` if $`(t, n) = (2, 1)`, to $`12 (n - 1)` if $`t = n + 1` with
+$`n > 1`, and to $`0` otherwise. -/
 theorem finsum_weight_traceDetFiber_of_det_lt_trace (hn : 0 < n) (ht : n < t) :
     ∑ᶠ M : traceDetFiber (Fin 2) t n, weight M.val =
       if t = n + 1 then (if n = 1 then 2 else 12 * (n - 1)) else 0 := by

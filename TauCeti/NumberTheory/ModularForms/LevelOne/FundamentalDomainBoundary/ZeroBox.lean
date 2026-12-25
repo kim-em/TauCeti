@@ -12,11 +12,14 @@ public import TauCeti.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.Complex.ReImTopology
 
+set_option doc.verso true
+
 /-!
 # The open box around the truncated fundamental domain
 
-The open coordinate box `(-1, 1) ×ℂ (1/2, M)`: it is open, it lies inside the upper
-half-plane, and it contains the standard fundamental domain truncated at any height below `M`.
+The open coordinate box $`(-1, 1) \times_{\mathbb{C}} (1/2, M)`: it is open, it lies inside
+the upper half-plane, and it contains the standard fundamental domain truncated at any height
+below $`M`.
 A function analytic on the upper half-plane and nonzero somewhere has finitely many zeros in
 the box, because the box is squeezed between compacts of the half-plane.
 
@@ -26,17 +29,17 @@ logarithmic derivative be traded for a finite winding-weighted sum over the zero
 
 ## Main declarations
 
-* `TauCeti.ModularForm.fdBox`: the open box.
-* `TauCeti.ModularForm.coe_truncatedFundamentalDomain_subset_fdBox`: the truncated fundamental
-  domain lies in the box.
-* `TauCeti.ModularForm.finite_setOf_mem_fdBox_and_eq_zero`: an analytic function on the upper
-  half-plane that is nonzero somewhere has finitely many zeros in the box.
+* {forward}`TauCeti.ModularForm.fdBox`: the open box.
+* {forward}`TauCeti.ModularForm.coe_truncatedFundamentalDomain_subset_fdBox`: the truncated
+  fundamental domain lies in the box.
+* {forward}`TauCeti.ModularForm.finite_setOf_mem_fdBox_and_eq_zero`: an analytic function on the
+  upper half-plane that is nonzero somewhere has finitely many zeros in the box.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/PVChain/ResidueSideInfra.lean`) this file ports onto
-  the current Mathlib pin.
+* [AINTLIB LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development (the file ResidueSideInfra.lean in its directory ForMathlib/ValenceFormula/PVChain)
+  that this file ports onto the current Mathlib pin.
 -/
 
 public section
@@ -47,9 +50,9 @@ namespace TauCeti
 
 namespace ModularForm
 
-/-- The open coordinate box `(-1, 1) ×ℂ (1/2, M)` around the truncated fundamental domain. Its
-floor `1/2` sits strictly below the fundamental domain's lowest point `√3/2` while keeping the
-closed box inside the upper half-plane. -/
+/-- The open coordinate box $`(-1, 1) \times\mathbb{C} (1/2, M)` around the truncated fundamental
+domain. Its floor $`1/2` sits strictly below the fundamental domain's lowest point $`\sqrt{3}/2`
+while keeping the closed box inside the upper half-plane. -/
 noncomputable def fdBox (M : ℝ) : Set ℂ := Ioo (-1) 1 ×ℂ Ioo (1 / 2) M
 
 /-- Membership in the box, unfolded to the coordinate bounds. -/
@@ -65,8 +68,8 @@ theorem isOpen_fdBox (M : ℝ) : IsOpen (fdBox M) := isOpen_Ioo.reProdIm isOpen_
 theorem fdBox_subset_upperHalfPlaneSet {M : ℝ} : fdBox M ⊆ upperHalfPlaneSet := fun z hz =>
   lt_trans (by norm_num) (mem_fdBox.mp hz).2.1
 
-/-- The standard fundamental domain truncated at height `H` lies inside the open box of any
-height `M > H`. -/
+/-- The standard fundamental domain truncated at height {lean}`H` lies inside the open box of any
+height $`M > H`. -/
 theorem coe_truncatedFundamentalDomain_subset_fdBox {H M : ℝ} (hHM : H < M) :
     UpperHalfPlane.coe '' ModularGroup.truncatedFundamentalDomain H ⊆ fdBox M := by
   rw [ModularGroup.coe_truncatedFundamentalDomain]
@@ -75,8 +78,8 @@ theorem coe_truncatedFundamentalDomain_subset_fdBox {H M : ℝ} (hHM : H < M) :
   rw [abs_le] at hre
   refine mem_fdBox.mpr ⟨⟨by linarith, by linarith⟩, by nlinarith, by linarith⟩
 
-/-- **Finiteness of the zeros in the box.** A function analytic on the upper half-plane and
-nonzero at some point of it has finitely many zeros in `fdBox M`. -/
+/-- *Finiteness of the zeros in the box.* A function analytic on the upper half-plane and
+nonzero at some point of it has finitely many zeros in {lean}`fdBox M`. -/
 theorem finite_setOf_mem_fdBox_and_eq_zero {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {g : ℂ → E} {x : ℂ} (M : ℝ)
     (hg : AnalyticOnNhd ℂ g upperHalfPlaneSet) (hx : 0 < x.im) (hgx : g x ≠ 0) :

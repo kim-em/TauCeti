@@ -7,37 +7,45 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Deriv
 
+set_option doc.verso true
+
 /-!
 # A uniform derivative bound for the boundary contour
 
 The derivative of the boundary contour is bounded at every parameter: off the three corners
 each piece has a constant derivative or a scaled unit tangent, and at a corner the contour is
-not differentiable — the one-sided chords disagree — so `deriv` takes its junk value `0`.
-One constant therefore bounds the whole contour.
+not differentiable — the one-sided chords disagree — so {name}`deriv` takes its junk value
+{lean}`0`. One constant therefore bounds the whole contour.
 
 This is the growth input of the on-curve principal values at a fixed excision radius: on
-the complement of an `ε`-ball around a point of the contour, the winding integrand
-`(γ t - s)⁻¹ • deriv γ t` is bounded in norm by `ε⁻¹` times this bound. Integrability of that
-integrand is a separate matter, and needs the derivative rather than the contour: it is
-`TauCeti.Contour.intervalIntegrable_inv_sub_mul_deriv`, from the continuity of `γ`, its
-avoidance of `s`, and the interval integrability of `deriv γ` — the last of which the bound
-proved here does not by itself supply. The bound also degrades as `ε` shrinks, so it is not a
-dominator for the excision limit itself, which rests on the symmetric cancellation at the
-crossing.
+the complement of an $`\varepsilon`-ball around a point of the contour, the winding integrand
+$`(\gamma(t) - s)^{-1} \cdot \operatorname{deriv}\gamma(t)` is bounded in norm by
+$`\varepsilon^{-1}` times this bound. Integrability of that integrand is a separate matter, and
+needs the derivative rather than the contour: it is
+{name (scope := "TauCeti.Analysis.Contour.Winding.Number.Basic")}`TauCeti.Contour.intervalIntegrable_inv_sub_mul_deriv`,
+from the continuity of $`\gamma`, its avoidance of $`s`, and the interval integrability of
+$`\operatorname{deriv}\gamma` — the last of which the bound proved here does not by itself
+supply. The bound also degrades as $`\varepsilon` shrinks, so it is not a dominator for the
+excision limit itself, which rests on the symmetric cancellation at the crossing.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.not_differentiableAt_fdBoundary_one`, `…_three`, `…_four`: the
-  contour is not differentiable at its corners, with the `@[simp]` normal forms
-  `TauCeti.ModularForm.deriv_fdBoundary_one`, `…_three`, `…_four` recording that `deriv`
-  is `0` there.
-* `TauCeti.ModularForm.exists_norm_deriv_fdBoundary_le`: a bound on `‖deriv (fdBoundary H)‖`
-  valid at every parameter.
+* {forward}`TauCeti.ModularForm.not_differentiableAt_fdBoundary_one`,
+  {forward}`TauCeti.ModularForm.not_differentiableAt_fdBoundary_three`,
+  {forward}`TauCeti.ModularForm.not_differentiableAt_fdBoundary_four`: the contour is not
+  differentiable at its corners, with the {attr}`@[simp]` normal forms
+  {forward}`TauCeti.ModularForm.deriv_fdBoundary_one`,
+  {forward}`TauCeti.ModularForm.deriv_fdBoundary_three`,
+  {forward}`TauCeti.ModularForm.deriv_fdBoundary_four` recording that {name}`deriv` is {lean}`0`
+  there.
+* {forward}`TauCeti.ModularForm.exists_norm_deriv_fdBoundary_le`: a bound on
+  {forward_lean (ns := TauCeti.ModularForm)}`‖deriv (fdBoundary H) t‖` valid at every
+  parameter.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/OnCurvePV/Basic.lean`) this file ports onto the
+* [AINTLIB LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development (file {lit}`ForMathlib/ValenceFormula/OnCurvePV/Basic.lean`) this file ports onto the
   current Mathlib pin.
 -/
 
@@ -51,9 +59,9 @@ namespace ModularForm
 
 variable {H t : ℝ}
 
-/-- The real part of the arc's tangent at a corner angle: `-(π/6)·sin θ`, negative wherever
-the angle lies strictly between `0` and `π`. This is what distinguishes the arc's tangent
-from the verticals' purely imaginary chords. -/
+/-- The real part of the arc's tangent at a corner angle: $`-(\pi/6)\cdot\sin \theta`, negative
+wherever the angle lies strictly between $`0` and $`\pi`. This is what distinguishes the arc's
+tangent from the verticals' purely imaginary chords. -/
 private lemma re_arc_tangent (θ : ℝ) :
     ((Real.pi / 6) • (circleMap 0 1 θ * Complex.I) : ℂ).re = -(Real.pi / 6 * Real.sin θ) := by
   simp only [circleMap, Complex.smul_re, zero_add, Complex.ofReal_one, one_mul,
@@ -75,7 +83,7 @@ private lemma hasDerivWithinAt_fdBoundary_four_right (H : ℝ) :
   ((hasDerivAt_fdBoundarySegment5 H 4).hasDerivWithinAt).congr
     (fun t ht => eqOn_fdBoundarySegment5 H ht) (eqOn_fdBoundarySegment5 H (by norm_num))
 
-/-- **The contour is not differentiable at the ceiling corner.** The left vertical arrives
+/-- *The contour is not differentiable at the ceiling corner.* The left vertical arrives
 with a purely imaginary chord and the ceiling leaves with the unit horizontal, so no single
 derivative serves both sides. -/
 theorem not_differentiableAt_fdBoundary_four (H : ℝ) :
@@ -102,7 +110,7 @@ private lemma hasDerivWithinAt_fdBoundary_one_left (H : ℝ) :
   ((hasDerivAt_fdBoundarySegment1 H 1).hasDerivWithinAt).congr
     (fun t ht => eqOn_fdBoundarySegment1 H ht) (eqOn_fdBoundarySegment1 H (by norm_num))
 
-/-- **The contour is not differentiable at the first corner.** The right vertical arrives
+/-- *The contour is not differentiable at the first corner.* The right vertical arrives
 with a purely imaginary chord and the arc leaves with a tangent of nonzero real part. -/
 theorem not_differentiableAt_fdBoundary_one (H : ℝ) :
     ¬ DifferentiableAt ℝ (fdBoundary H) 1 := by
@@ -124,7 +132,7 @@ theorem not_differentiableAt_fdBoundary_one (H : ℝ) :
     Complex.ofReal_re, Complex.ofReal_im, Complex.one_re] at hre
   norm_num [ρ] at hre
 
-/-- **The contour is not differentiable at the second corner.** The arc arrives with a
+/-- *The contour is not differentiable at the second corner.* The arc arrives with a
 tangent of nonzero real part and the left vertical leaves with a purely imaginary chord. -/
 theorem not_differentiableAt_fdBoundary_three (H : ℝ) :
     ¬ DifferentiableAt ℝ (fdBoundary H) 3 := by
@@ -153,29 +161,29 @@ theorem not_differentiableAt_fdBoundary_three (H : ℝ) :
     Complex.ofReal_re, Complex.ofReal_im] at hre
   norm_num [ρ] at hre
 
-/-- The contour's derivative at the first corner is the junk value `0`. -/
+/-- The contour's derivative at the first corner is the junk value $`0`. -/
 @[simp]
 theorem deriv_fdBoundary_one (H : ℝ) : deriv (fdBoundary H) 1 = 0 :=
   deriv_zero_of_not_differentiableAt (not_differentiableAt_fdBoundary_one H)
 
-/-- The contour's derivative at the second corner is the junk value `0`. -/
+/-- The contour's derivative at the second corner is the junk value $`0`. -/
 @[simp]
 theorem deriv_fdBoundary_three (H : ℝ) : deriv (fdBoundary H) 3 = 0 :=
   deriv_zero_of_not_differentiableAt (not_differentiableAt_fdBoundary_three H)
 
-/-- The contour's derivative at the ceiling corner is the junk value `0`. -/
+/-- The contour's derivative at the ceiling corner is the junk value $`0`. -/
 @[simp]
 theorem deriv_fdBoundary_four (H : ℝ) : deriv (fdBoundary H) 4 = 0 :=
   deriv_zero_of_not_differentiableAt (not_differentiableAt_fdBoundary_four H)
 
-/-- **A uniform bound on the contour's derivative.** Every parameter has
-`‖deriv (fdBoundary H) t‖ ≤ ‖ρ + 1 - (1/2 + H·i)‖ + π/6 + ‖-1/2 + H·i - ρ‖ + 1`: off the
-corners the derivative is one of the four piecewise values — the two vertical chords, the
-arc's `π/6`-scaled unit tangent, and the ceiling's `1` — each bounded by one summand, and at
-a corner the contour is not differentiable, so `deriv` takes its junk value `0` there.
+/-- *A uniform bound on the contour's derivative.* Every parameter has
+$`\|\operatorname{deriv}(\operatorname{fdBoundary}(H))(t)\| \le \|\rho + 1 - (1/2 + H\cdot i)\| + \pi/6 + \|-1/2 + H\cdot i - \rho\| + 1`:
+off the corners the derivative is one of the four piecewise values — the two vertical chords, the
+arc's $`\pi/6`-scaled unit tangent, and the ceiling's $`1` — each bounded by one summand, and at a
+corner the contour is not differentiable, so {name}`deriv` takes its junk value $`0` there.
 
 The bound is an existential over a positive constant, the form its consumers use: at a fixed
-excision radius they need only *some* bound on the contour's speed. -/
+excision radius they need only _some_ bound on the contour's speed. -/
 theorem exists_norm_deriv_fdBoundary_le (H : ℝ) :
     ∃ M : ℝ, 0 < M ∧ ∀ t : ℝ, ‖deriv (fdBoundary H) t‖ ≤ M := by
   refine ⟨‖(ρ : ℂ) + 1 - (1 / 2 + H * Complex.I)‖ + Real.pi / 6 +

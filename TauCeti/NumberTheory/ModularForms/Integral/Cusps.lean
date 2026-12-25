@@ -11,37 +11,40 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.FunctionField.GaloisConjugate
 import TauCeti.NumberTheory.ModularForms.CuspComplementDescent
 import TauCeti.Algebra.Module.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient fields and denominators at every cusp
 
-For a modular form on a group containing `Γ(N)`, a subfield `K` of `ℂ` containing the standard
-primitive `N`-th root of unity contains every cusp expansion as soon as it contains the
-expansion at `∞` (`ModularForm.qExpansion_slash_coeff_mem`, proved from the translate law for
-Galois conjugates). Here this is restated with the native strict-width cusp expansions of
-`TauCeti.ModularForm.integralAtCusps`.
+For a modular form on a group containing $`\Gamma(N)`, a subfield $`K` of $`\mathbb{C}` containing
+the standard primitive $`N`-th root of unity contains every cusp expansion as soon as it contains
+the expansion at $`\infty` ({name}`ModularForm.qExpansion_slash_coeff_mem`, proved from the
+translate law for Galois conjugates). Here this is restated with the native strict-width cusp
+expansions of {name}`TauCeti.ModularForm.integralAtCusps`.
 
-In particular, algebraicity at `∞` implies algebraicity at every cusp. Bounded denominators
+In particular, algebraicity at $`\infty` implies algebraicity at every cusp. Bounded denominators
 for each of the finitely many distinct translates then give one nonzero integer multiple
 integral at every cusp. This works in every integer weight and clears denominators above
 primes dividing the level as well.
 
 ## Main results
 
-* `TauCeti.ModularForm.mem_integralAtCusps_subfield_iff`: membership in the forms with all cusp
-  expansions in a subfield containing `ζ_N` is detected at `∞`.
-* `ModularForm.exists_nsmul_mem_integralAtCusps`: one integer clears the denominators at
-  every cusp of a form with algebraic expansion at `∞`.
-* `TauCeti.ModularForm.exists_nsmul_mem_integralAtCusps_inf`: one integer clears denominators
-  inside a coefficient field containing `ζ_N`.
-* `TauCeti.ModularForm.exists_nsmul_mem_integralAtCusps_inf_of_ratCast`: the specialization to
-  forms with rational coefficients at `∞`.
+* {forward}`TauCeti.ModularForm.mem_integralAtCusps_subfield_iff`: membership in the forms with all
+  cusp expansions in a subfield containing $`\zeta_N` is detected at $`\infty`.
+* {forward}`ModularForm.exists_nsmul_mem_integralAtCusps`: one integer clears the denominators at
+  every cusp of a form with algebraic expansion at $`\infty`.
+* {forward}`TauCeti.ModularForm.exists_nsmul_mem_integralAtCusps_inf`: one integer clears
+  denominators inside a coefficient field containing $`\zeta_N`.
+* {forward}`TauCeti.ModularForm.exists_nsmul_mem_integralAtCusps_inf_of_ratCast`: the specialization
+  to forms with rational coefficients at $`\infty`.
 
 ## References
 
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*,
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_,
   §§6.1–6.2, for the Galois action on Fourier expansions and its translate law.
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Proposition 2.7 and
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Proposition 2.7 and
   Remarque 2.8, for the use of cusp expansions in integral lattices.
 -/
 
@@ -54,9 +57,10 @@ namespace ModularForm
 
 variable {N : ℕ} [NeZero N] {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetOne] [Γ.IsArithmetic] {k : ℤ}
 
-/-- A form on a group containing `Γ(N)` with algebraic coefficients at `∞` has one nonzero
-integer multiple whose coefficients are algebraic integers at every cusp, including above primes
-dividing `N`. The integer clears denominators simultaneously, at all indices and all cusps. -/
+/-- A form on a group containing $`\Gamma(N)` with algebraic coefficients at $`\infty` has one
+nonzero integer multiple whose coefficients are algebraic integers at every cusp, including above
+primes dividing {lean}`N`. The integer clears denominators simultaneously, at all indices and all
+cusps. -/
 theorem exists_nsmul_mem_integralAtCusps (f : ModularForm Γ k)
     (hΓ : (Gamma N : Subgroup (GL (Fin 2) ℝ)) ≤ Γ)
     (hf : ∀ n, IsAlgebraic ℚ ((qExpansion N f).coeff n)) :
@@ -101,9 +105,9 @@ namespace TauCeti.ModularForm
 
 variable {N : ℕ} [NeZero N] {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetOne] [Γ.IsArithmetic] {k : ℤ}
 
-/-- For a group containing `Γ(N)`, over a subfield containing the standard primitive `N`-th root
-of unity, membership in the forms whose expansions at every cusp lie in that field is detected
-at `∞`. -/
+/-- For a group containing $`\Gamma(N)`, over a subfield containing the standard primitive
+{lean}`N`-th root of unity, membership in the forms whose expansions at every cusp lie in that field
+is detected at $`\infty`. -/
 theorem mem_integralAtCusps_subfield_iff (hΓ : (Gamma N : Subgroup (GL (Fin 2) ℝ)) ≤ Γ)
     {K : Subfield ℂ} (hζ : ZMod.stdAddChar (1 : ZMod N) ∈ K) {f : ModularForm Γ k} :
     f ∈ integralAtCusps K.toSubring Γ k ↔
@@ -121,10 +125,11 @@ theorem mem_integralAtCusps_subfield_iff (hΓ : (Gamma N : Subgroup (GL (Fin 2) 
 
 variable {K : Subfield ℂ}
 
-/-- **Clearing denominators inside a coefficient field.** Let `K ⊆ ℂ` be a subfield containing the
-standard primitive `N`-th root of unity. A form on a group containing `Γ(N)` whose coefficients at
-`∞`, read at the period `N`, are algebraic and lie in `K` has a nonzero integer multiple whose
-expansions at every cusp have coefficients algebraic integers in `K`. -/
+/-- *Clearing denominators inside a coefficient field.* Let $`K \subseteq \mathbb{C}` be a subfield
+containing the standard primitive {lean}`N`-th root of unity. A form on a group containing
+$`\Gamma(N)` whose coefficients at $`\infty`, read at the period {lean}`N`, are algebraic and lie in
+{lean}`K` has a nonzero integer multiple whose expansions at every cusp have coefficients algebraic
+integers in {lean}`K`. -/
 theorem exists_nsmul_mem_integralAtCusps_inf {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetOne]
     [Γ.IsArithmetic] (hΓ : (Gamma N : Subgroup (GL (Fin 2) ℝ)) ≤ Γ)
     (hζ : ZMod.stdAddChar (1 : ZMod N) ∈ K) {f : _root_.ModularForm Γ k}
@@ -137,8 +142,9 @@ theorem exists_nsmul_mem_integralAtCusps_inf {Γ : Subgroup (GL (Fin 2) ℝ)} [�
   rw [integralAtCusps_inf]
   exact ⟨hDf, nsmul_mem ((mem_integralAtCusps_subfield_iff hΓ hζ).mpr hfK) D⟩
 
-/-- A form on `Γ ⊇ Γ(N)` whose coefficients at `∞`, read at the period `N`, are rational has a
-nonzero integer multiple with all its cusp expansions in the algebraic integers of `K`. -/
+/-- A form on $`\Gamma \supseteq \Gamma(N)` whose coefficients at $`\infty`, read at the period
+{lean}`N`, are rational has a nonzero integer multiple with all its cusp expansions in the algebraic
+integers of {lean}`K`. -/
 theorem exists_nsmul_mem_integralAtCusps_inf_of_ratCast {Γ : Subgroup (GL (Fin 2) ℝ)}
     [Γ.HasDetOne] [Γ.IsArithmetic] (hΓ : (Gamma N : Subgroup (GL (Fin 2) ℝ)) ≤ Γ)
     (hζ : ZMod.stdAddChar (1 : ZMod N) ∈ K) {f : _root_.ModularForm Γ k}

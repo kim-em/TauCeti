@@ -8,17 +8,19 @@ module
 public import TauCeti.NumberTheory.ModularForms.LevelOne.ModularPolynomial.FunctionField
 public import TauCeti.LinearAlgebra.Matrix.PrimitiveRepsCard
 
+set_option doc.verso true
+
 /-!
 # Symmetry and bidegree of the classical modular polynomial
 
-For $n > 1$, the integral modular polynomial $Φ_n$ is symmetric and monic in both variables.
-For every positive $n$, its bidegree is $(ψ(n), ψ(n))$, where $ψ$ is the Dedekind psi function.
-At level one, $Φ_1(X,Y) = Y-X$ changes sign when the variables are exchanged.
+For $`n > 1`, the integral modular polynomial $`Φ_n` is symmetric and monic in both variables.
+For every positive $`n`, its bidegree is $`(ψ(n), ψ(n))`, where $`ψ` is the Dedekind psi function.
+At level one, $`Φ_1(X,Y) = Y-X` changes sign when the variables are exchanged.
 
 ## Provenance
 
-The divisibility and diagonal arguments adapt Xiangmiao Yin's formalization of
-[Cox, Theorem 11.18(iii)](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Arithmetic.lean).
+The divisibility and diagonal arguments adapt Xiangmiao Yin's formalization of [Cox, Theorem
+11.18(iii)](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Arithmetic.lean).
 -/
 
 public noncomputable section
@@ -94,14 +96,14 @@ theorem monic_swap_modularPolynomial {n : ℕ} [NeZero n] (hn : 1 < n) :
   exact monic_modularPolynomial n
 
 /-- The degree in the inner variable, computed as the outer degree of the transpose,
-counts the primitive representatives of determinant `n`. -/
+counts the primitive representatives of determinant {lean}`n`. -/
 @[simp] theorem natDegree_swap_modularPolynomial (n : ℕ) [NeZero n] :
     (Bivariate.swap (modularPolynomial n)).natDegree = (primitiveReps (n : ℤ)).card := by
   exact (natDegree_eq_of_degree_eq
     (degree_eq_degree_of_associated (modularPolynomial_associated_swap n).symm)).trans
     (natDegree_modularPolynomial n)
 
-/-- The integral modular polynomial has bidegree $(ψ(n),ψ(n))$. -/
+/-- The integral modular polynomial has bidegree $`(ψ(n),ψ(n))`. -/
 theorem bidegree_modularPolynomial (n : ℕ) [NeZero n] :
     ((modularPolynomial n).natDegree : ℤ) = ArithmeticFunction.dedekindPsi n ∧
     ((Bivariate.swap (modularPolynomial n)).natDegree : ℤ) = ArithmeticFunction.dedekindPsi n := by

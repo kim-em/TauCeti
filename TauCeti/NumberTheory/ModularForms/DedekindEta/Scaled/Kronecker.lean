@@ -8,13 +8,15 @@ module
 public import TauCeti.NumberTheory.ModularForms.DedekindEta.Kronecker
 public import TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
 
+set_option doc.verso true
+
 /-!
 # Kronecker-symbol formulas for scaled eta multipliers
 
-This module evaluates `TauCeti.ModularForm.etaMultiplier` on the scaled matrix
-`TauCeti.conjScaleGamma0 hδ γ` of a matrix `γ ∈ Γ₀(N)` (conjugation by `diag(δ, 1)` when
-`δ ≠ 0`, and the diagonal part when `δ = 0`) in terms of `TauCeti.kroneckerSym` and
-`TauCeti.ModularForm.e24`.
+This module evaluates {name}`TauCeti.ModularForm.etaMultiplier` on the scaled matrix
+{name}`TauCeti.conjScaleGamma0` hδ γ of a matrix $`\gamma \in \Gamma_0(N)` (conjugation by
+$`\operatorname{diag}(\delta, 1)` when $`\delta \ne 0`, and the diagonal part when $`\delta = 0`) in
+terms of {name}`TauCeti.kroneckerSym` and {name}`TauCeti.ModularForm.e24`.
 -/
 
 public section
@@ -24,10 +26,13 @@ open scoped MatrixGroups
 
 namespace TauCeti.ModularForm
 
-/-- For `γ = (a b; c d) ∈ Γ₀(N)` with `c = N t ≥ 0`, odd `d`, and `δ ∣ N`, the eta multiplier
-of the scaled matrix `γ_δ = (a, δ b; (N / δ) t, d)` (conjugation by `diag(δ, 1)` when `δ ≠ 0`)
-is `((N / δ) t / d) · e24(E)` where `e24(E) = exp(2 π i E / 24)` and
-`E = (a + d) (N / δ) t - b δ d (((N / δ) t)² - 1) + 3 d - 3 - 3 (N / δ) t d`. -/
+/-- For $`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_0(N)` with
+$`c = N t \ge 0`, odd $`d`, and $`\delta \mid N`, the eta multiplier of the scaled matrix
+$`\gamma_\delta = \begin{pmatrix} a & \delta b \\ (N / \delta) t & d \end{pmatrix}` (conjugation by
+$`\operatorname{diag}(\delta, 1)` when $`\delta \ne 0`) is $`((N / \delta) t / d) \cdot e_{24}(E)`
+where $`e_{24}(E) = \exp(2 \pi i E / 24)` and
+$`E = (a + d) (N / \delta) t - b \delta d (((N / \delta) t)^2 - 1) + 3 d - 3 - 3 (N / \delta) t d`.
+-/
 theorem etaMultiplier_conjScaleGamma0_of_c_nonneg_of_odd_d {N δ : ℕ} (hδ : δ ∣ N) {γ : SL(2, ℤ)}
     (hγ : γ ∈ Gamma0 N) {t : ℤ} (ht : γ 1 0 = N * t) (hc : 0 ≤ γ 1 0) (hdo : Odd (γ 1 1)) :
     etaMultiplier (conjScaleGamma0 hδ ⟨γ, hγ⟩) =
@@ -44,10 +49,12 @@ theorem etaMultiplier_conjScaleGamma0_of_c_nonneg_of_odd_d {N δ : ℕ} (hδ : �
   rw [etaMultiplier_eq_kroneckerSym_mul_of_c_nonneg_of_odd_d _
     (by rw [h10]; exact hc') (by rw [h11]; exact hdo), h00, h01, h10, h11, e24_def]
 
-/-- For `γ = (a b; c d) ∈ Γ₀(N)` with `c = N t > 0` odd and `δ ∣ N`, the eta multiplier of the
-scaled matrix `γ_δ = (a, δ b; (N / δ) t, d)` (conjugation by `diag(δ, 1)`) is
-`(d / ((N / δ) t)) · e24(O)` where `e24(O) = exp(2 π i O / 24)` and
-`O = (a + d) (N / δ) t - b δ d (((N / δ) t)² - 1) - 3 (N / δ) t`. -/
+/-- For $`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_0(N)` with $`c = N t > 0`
+odd and $`\delta \mid N`, the eta multiplier of the scaled matrix
+$`\gamma_\delta = \begin{pmatrix} a & \delta b \\ (N / \delta) t & d \end{pmatrix}` (conjugation by
+$`\operatorname{diag}(\delta, 1)`) is $`(d / ((N / \delta) t)) \cdot e_{24}(O)` where
+$`e_{24}(O) = \exp(2 \pi i O / 24)` and
+$`O = (a + d) (N / \delta) t - b \delta d (((N / \delta) t)^2 - 1) - 3 (N / \delta) t`. -/
 theorem etaMultiplier_conjScaleGamma0_of_c_pos_of_odd_c {N δ : ℕ} (hδ : δ ∣ N) {γ : SL(2, ℤ)}
     (hγ : γ ∈ Gamma0 N) {t : ℤ} (ht : γ 1 0 = N * t) (hc : 0 < γ 1 0) (hco : Odd (γ 1 0)) :
     etaMultiplier (conjScaleGamma0 hδ ⟨γ, hγ⟩) =

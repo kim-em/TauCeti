@@ -11,71 +11,83 @@ public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.QExpansion
 public import TauCeti.NumberTheory.ModularForms.QExpansion.FormalHecke
 
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Fourier-coefficient recurrence for `Tₚ`, at every prime
+# The Fourier-coefficient recurrence for $`T_p`, at every prime
 
-`HeckeSlash/Prime.lean` writes the Hecke operator of the double coset `Γ₁(N) · diag(1, p) · Γ₁(N)`
-as a sum of slashes,
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Prime` writes the Hecke operator of the double
+coset $`\Gamma_1(N) \cdot \operatorname{diag}(1, p) \cdot \Gamma_1(N)` as a sum of slashes,
 
-`Tₚ f = ∑_{b < p} f ∣[k] !![1, b; 0, p]  +  (⟨p⟩ f) ∣[k] !![p, 0; 0, 1]`,
+$`T_p f = \sum_{b < p} f \mid_k \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix} + (\langle p\rangle f) \mid_k \begin{pmatrix} p & 0 \\ 0 & 1 \end{pmatrix}`,
 
-and the two `q`-expansion halves are already computed elsewhere: the upper-triangular sum reads
-off the coefficients of `f` along `p ℕ` (`UpperTri/QExpansion.lean`) and the rational diagonal
-slash is `p ^ (k - 1)` times a level raise (`Diagonal/QExpansion.lean`). This file adds them,
+and the two $`q`-expansion halves are already computed elsewhere: the upper-triangular sum reads off
+the coefficients of $`f` along $`p \mathbb{N}`
+({module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.QExpansion`) and the rational
+diagonal slash is $`p^{k - 1}` times a level raise
+({module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Diagonal.QExpansion`). This file adds them,
 turning the slash-level identity into Diamond–Shurman's recurrence on Fourier coefficients:
 
-`aₘ(Tₚ f) = a_{p m}(f) + p^{k−1} a_{m/p}(⟨p⟩ f)`,
+$`a_m(T_p f) = a_{p m}(f) + p^{k-1} a_{m/p}(\langle p\rangle f)`,
 
-and on a nebentypus space `M_k(N, χ)` with `p ∤ N`, where the diamond acts by the scalar `χ(p)`,
+and on a nebentypus space $`M_k(N, \chi)` with $`p \nmid N`, where the diamond acts by the scalar
+$`\chi(p)`,
 
-`aₘ(Tₚ f) = a_{p m}(f) + χ(p) p^{k−1} a_{m/p}(f)`.
+$`a_m(T_p f) = a_{p m}(f) + \chi(p) p^{k-1} a_{m/p}(f)`.
 
-**One formula, both cases.** As at the level of slashes, there is no case split on whether `p`
-divides the level: `a_{m/p}` is read as an explicit `if p ∣ m`, and at `p ∣ N` the zero-extended
-diamond `⟨p⟩` of `DiamondOperators.lean` vanishes, so the recurrence degenerates to
-`aₘ(Tₚ f) = a_{p m}(f)` — the operator modern papers write `Uₚ`. Following Miyake,
-Diamond–Shurman and Shimura, `Uₚ` is not a second operator, only this case of `Tₚ`.
+*One formula, both cases.* As at the level of slashes, there is no case split on whether $`p`
+divides the level: $`a_{m/p}` is read as an explicit $`\text{if } p \mid m`, and at $`p \mid N` the
+zero-extended diamond $`\langle p\rangle` of
+{module}`TauCeti.NumberTheory.ModularForms.DiamondOperators` vanishes, so the recurrence degenerates
+to $`a_m(T_p f) = a_{p m}(f)` — the operator modern papers write $`U_p`. Following Miyake,
+Diamond–Shurman and Shimura, $`U_p` is not a second operator, only this case of $`T_p`.
 
-The `Nat` division in `a_{m/p}` is guarded by that `if`: without it, `m / p` would silently
-round down at indices `p ∤ m` and name a coefficient the recurrence does not contain.
+The {name}`Nat` division in $`a_{m/p}` is guarded by that {tactic}`if`: without it, $`m / p` would
+silently round down at indices $`p \nmid m` and name a coefficient the recurrence does not contain.
 
 ## Main results
 
-* `HeckeRing.GL2.qExpansion_coeff_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_prime` and
-  its cusp-form counterpart: **the recurrence**, uniformly at every prime.
-* `qExpansion_coeff_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace`
+* {forward}`HeckeRing.GL2.qExpansion_coeff_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_prime`
+  and its cusp-form counterpart: *the recurrence*, uniformly at every prime.
+* {forward (full := HeckeRing.GL2.qExpansion_coeff_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace)}`qExpansion_coeff_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace`
   and its cusp-form counterpart: the recurrence on a nebentypus space at a good prime, with
-  `χ(p)` in place of the diamond.
-* `HeckeRing.GL2.qExpansion_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_prime`: the same
-  identity between power series, the diamond term appearing as a `PowerSeries.expand`.
-* `HeckeRing.GL2.qExpansion_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace`
-  and its cusp-form counterpart: on a nebentypus space at a good prime, `Tₚ` acts on
-  `q`-expansions as the formal Hecke operator `PowerSeries.heckeOperator p (χ(p) p^{k−1})`.
-* `HeckeRing.GL2.qExpansion_coeff_one_heckeSlashGamma1ModularFormEnd_diagCosetGamma1`:
-  `a₁(Tₚ f) = a_p(f)`, and
-  `HeckeRing.GL2.eq_qExpansion_coeff_of_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_eq_smul`:
-  **the Hecke eigenvalue of a normalized eigenvector is `a_p`**.
+  $`\chi(p)` in place of the diamond.
+* {forward}`HeckeRing.GL2.qExpansion_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_prime`: the
+  same identity between power series, the diamond term appearing as a {name}`PowerSeries.expand`.
+* {forward}`HeckeRing.GL2.qExpansion_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace`
+  and its cusp-form counterpart: on a nebentypus space at a good prime, $`T_p` acts on
+  $`q`-expansions as the formal Hecke operator {name}`PowerSeries.heckeOperator` at $`p` with
+  parameter $`\chi(p) p^{k-1}`.
+* {forward}`HeckeRing.GL2.qExpansion_coeff_one_heckeSlashGamma1ModularFormEnd_diagCosetGamma1`:
+  $`a_1(T_p f) = a_p(f)`, and
+  {forward}`HeckeRing.GL2.eq_qExpansion_coeff_of_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_eq_smul`:
+  *the Hecke eigenvalue of a normalized eigenvector is $`a_p`*.
 
 ## Provenance
 
-No code is transcribed. The Fourier-side statements of the AINTLIB `LeanModularForms` project
-live in `HeckeRIngs/GL2/FourierHecke.lean` (<https://github.com/CBirkbeck/AINTLIB>, commit
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0, Chris Birkbeck) and carry the hypotheses
-`f ∈ modFormCharSpace k χ` and `Nat.Coprime p N`; those hypotheses are kept here rather than
-cleaned away. The derivation itself goes through this repository's own double-coset operator
-(`HeckeSlash/Prime.lean`) and the additivity of the `q`-expansion, not through a bespoke
-definition of `Tₚ`.
+No code is transcribed. The Fourier-side statements of the AINTLIB LeanModularForms project live
+in [HeckeRIngs/GL2/FourierHecke.lean][FourierHecke] ({url}`https://github.com/CBirkbeck/AINTLIB`,
+commit [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0, Chris Birkbeck) and
+carry the hypotheses $`f \in \operatorname{modFormCharSpace}(k, \chi)` and
+{forward_lean}`Nat.Coprime p N`; those hypotheses are kept here rather than cleaned away. The
+derivation itself goes through this repository's own double-coset operator
+({module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Prime`) and the additivity of the
+$`q`-expansion, not through a bespoke definition of $`T_p`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Proposition 5.2.2 and equations (5.3)--(5.4).
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.5.
-* T. Miyake, *Modular forms*, §4.5, Lemma 4.5.7: `T(n)` is defined for every `n ≥ 1` with the
-  nebentypus extended by `χ(d) = 0` at `(d, N) > 1`, which is the convention under which the
-  `p ∣ N` case below is `Tₚ` itself rather than a separate operator.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.5.
+* T. Miyake, _Modular forms_, §4.5, Lemma 4.5.7: $`T(n)` is defined for every $`n \ge 1` with the
+  nebentypus extended by $`\chi(d) = 0` at $`(d, N) > 1`, which is the convention under which the
+  $`p \mid N` case below is $`T_p` itself rather than a separate operator.
+
+[FourierHecke]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/FourierHecke.lean
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -125,13 +137,13 @@ private theorem qExpansion_coeff_add_slash_scaleRep [NeZero p]
     exact ModularForm.qExpansion_slash_natDiagGL_d_one_coeff_Gamma1 N p
       g m
 
-/-- **The Fourier-coefficient recurrence for `Tₚ` on `M_k(Γ₁(N))`, at every prime.**
+/-- *The Fourier-coefficient recurrence for $`T_p` on $`M_k(\Gamma_1(N))`, at every prime.*
 
-`aₘ(Tₚ f) = a_{p m}(f) + p^{k−1} a_{m/p}(⟨p⟩ f)`,
+$`a_m(T_p f) = a_{p m}(f) + p^{k-1} a_{m/p}(\langle p\rangle f)`,
 
-where the second term is present only when `p ∣ m`. There is no case split on the level: at
-`p ∣ N` the zero-extended diamond `⟨p⟩` vanishes and the recurrence degenerates to
-`aₘ(Tₚ f) = a_{p m}(f)`. -/
+where the second term is present only when $`p \mid m`. There is no case split on the level: at
+$`p \mid N` the zero-extended diamond $`\langle p\rangle` vanishes and the recurrence degenerates to
+$`a_m(T_p f) = a_{p m}(f)`. -/
 theorem qExpansion_coeff_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_prime
     (hp : p.Prime) (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) (m : ℕ) :
     (qExpansion 1 (heckeSlashGamma1ModularFormEnd k (diagCosetGamma1 N p) f)).coeff m =
@@ -147,8 +159,8 @@ theorem qExpansion_coeff_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_prime
   rw [coe_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_prime k hp f]
   exact qExpansion_coeff_add_slash_scaleRep k f _ hSum m
 
-/-- **The Fourier-coefficient recurrence for `Tₚ` on `S_k(Γ₁(N))`, at every prime** — the same
-formula, with the cusp-form diamond operator. -/
+/-- *The Fourier-coefficient recurrence for $`T_p` on $`S_k(\Gamma_1(N))`, at every prime* — the
+same formula, with the cusp-form diamond operator. -/
 theorem qExpansion_coeff_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_prime
     (hp : p.Prime) (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) (m : ℕ) :
     (qExpansion 1 (heckeSlashGamma1CuspFormEnd k (diagCosetGamma1 N p) f)).coeff m =
@@ -165,10 +177,10 @@ theorem qExpansion_coeff_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_prime
   exact qExpansion_coeff_add_slash_scaleRep k f
     (diamondOpCuspNat k p f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) hSum m
 
-/-- **Diamond–Shurman's recurrence on a nebentypus space `M_k(N, χ)` at a good prime.**
-For `p ∤ N` the diamond acts by the scalar `χ(p)`, so
+/-- *Diamond–Shurman's recurrence on a nebentypus space $`M_k(N, \chi)` at a good prime.*
+For $`p \nmid N` the diamond acts by the scalar $`\chi(p)`, so
 
-`aₘ(Tₚ f) = a_{p m}(f) + χ(p) p^{k−1} a_{m/p}(f)`. -/
+$`a_m(T_p f) = a_{p m}(f) + \chi(p) p^{k-1} a_{m/p}(f)`. -/
 theorem qExpansion_coeff_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace
     (hp : p.Prime) (h : Nat.Coprime p N) (χ : (ZMod N)ˣ →* ℂˣ)
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ modFormCharSpace k χ) (m : ℕ) :
@@ -184,7 +196,7 @@ theorem qExpansion_coeff_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_m
   rw [map_smul, smul_eq_mul]
   ring
 
-/-- **Diamond–Shurman's recurrence on a nebentypus space `S_k(N, χ)` at a good prime.** -/
+/-- *Diamond–Shurman's recurrence on a nebentypus space $`S_k(N, \chi)` at a good prime.* -/
 theorem qExpansion_coeff_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_mem_cuspFormCharSpace
     (hp : p.Prime) (h : Nat.Coprime p N) (χ : (ZMod N)ˣ →* ℂˣ)
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ) (m : ℕ) :
@@ -200,9 +212,9 @@ theorem qExpansion_coeff_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_mem_cusp
   rw [map_smul, smul_eq_mul]
   ring
 
-/-- **`Tₚ` on a nebentypus space is the formal Hecke operator.** For `p ∤ N` and
-`f ∈ M_k(N, χ)`, the `q`-expansion of `Tₚ f` is the formal Hecke operator with second Euler
-coefficient `χ(p) p^{k−1}` applied to the `q`-expansion of `f`. -/
+/-- *$`T_p` on a nebentypus space is the formal Hecke operator.* For $`p \nmid N` and
+$`f \in M_k(N, \chi)`, the $`q`-expansion of $`T_p f` is the formal Hecke operator with second Euler
+coefficient $`\chi(p) p^{k-1}` applied to the $`q`-expansion of {lean}`f`. -/
 theorem qExpansion_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace
     (hp : p.Prime) (h : Nat.Coprime p N) (χ : (ZMod N)ˣ →* ℂˣ)
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ modFormCharSpace k χ) :
@@ -213,7 +225,7 @@ theorem qExpansion_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modForm
     rw [qExpansion_coeff_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace
       k hp h χ hf m, PowerSeries.coeff_heckeOperator]
 
-/-- **`Tₚ` on a cuspidal nebentypus space is the formal Hecke operator.** -/
+/-- *$`T_p` on a cuspidal nebentypus space is the formal Hecke operator.* -/
 theorem qExpansion_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_mem_cuspFormCharSpace
     (hp : p.Prime) (h : Nat.Coprime p N) (χ : (ZMod N)ˣ →* ℂˣ)
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ) :
@@ -224,9 +236,9 @@ theorem qExpansion_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_mem_cuspFormCh
     rw [qExpansion_coeff_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_mem_cuspFormCharSpace
       k hp h χ hf m, PowerSeries.coeff_heckeOperator]
 
-/-- **The recurrence as an identity of power series.** The `q`-expansion of `Tₚ f` is the
-subseries of `f` along `p ℕ`, reindexed, plus `p^{k−1}` times the `p`-fold expansion of the
-`q`-expansion of `⟨p⟩ f`. -/
+/-- *The recurrence as an identity of power series.* The $`q`-expansion of $`T_p f` is the subseries
+of {lean}`f` along $`p \mathbb{N}`, reindexed, plus $`p^{k-1}` times the {lean}`p`-fold expansion of
+the $`q`-expansion of $`\langle p\rangle f`. -/
 theorem qExpansion_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_prime
     (hp : p.Prime) (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     qExpansion 1 (heckeSlashGamma1ModularFormEnd k (diagCosetGamma1 N p) f) =
@@ -237,7 +249,7 @@ theorem qExpansion_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_prime
       map_add, PowerSeries.coeff_mk, map_smul, PowerSeries.coeff_expand, smul_eq_mul]
     split_ifs <;> simp
 
-/-- **The recurrence as an identity of power series, on cusp forms.** -/
+/-- *The recurrence as an identity of power series, on cusp forms.* -/
 theorem qExpansion_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_prime
     (hp : p.Prime) (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     qExpansion 1 (heckeSlashGamma1CuspFormEnd k (diagCosetGamma1 N p) f) =
@@ -248,8 +260,8 @@ theorem qExpansion_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_prime
       map_add, PowerSeries.coeff_mk, map_smul, PowerSeries.coeff_expand, smul_eq_mul]
     split_ifs <;> simp
 
-/-- **The first coefficient of `Tₚ f` is the `p`-th coefficient of `f`**, at every prime and
-every level: `p ∤ 1`, so the diamond term of the recurrence is absent. This is what turns a
+/-- *The first coefficient of $`T_p f` is the {lean}`p`-th coefficient of {lean}`f`*, at every prime
+and every level: $`p \nmid 1`, so the diamond term of the recurrence is absent. This is what turns a
 Hecke eigenvalue into a Fourier coefficient. -/
 theorem qExpansion_coeff_one_heckeSlashGamma1ModularFormEnd_diagCosetGamma1
     (hp : p.Prime) (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
@@ -259,7 +271,7 @@ theorem qExpansion_coeff_one_heckeSlashGamma1ModularFormEnd_diagCosetGamma1
   rw [qExpansion_coeff_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_prime k hp f 1, mul_one]
   simp [h1]
 
-/-- **The first coefficient of `Tₚ f` on cusp forms.** -/
+/-- *The first coefficient of $`T_p f` on cusp forms.* -/
 theorem qExpansion_coeff_one_heckeSlashGamma1CuspFormEnd_diagCosetGamma1
     (hp : p.Prime) (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     (qExpansion 1 (heckeSlashGamma1CuspFormEnd k (diagCosetGamma1 N p) f)).coeff 1 =
@@ -268,9 +280,9 @@ theorem qExpansion_coeff_one_heckeSlashGamma1CuspFormEnd_diagCosetGamma1
   rw [qExpansion_coeff_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_prime k hp f 1, mul_one]
   simp [h1]
 
-/-- **The Hecke eigenvalue of a normalized eigenvector is its `p`-th Fourier coefficient.**
-If `Tₚ f = c f` and `f` is normalized (`a₁(f) = 1`), then `c = a_p(f)`. This is the identity
-that lets eigenvalue systems be read off `q`-expansions. -/
+/-- *The Hecke eigenvalue of a normalized eigenvector is its {lean}`p`-th Fourier coefficient.* If
+$`T_p f = c f` and {lean}`f` is normalized ($`a_1(f) = 1`), then $`c = a_p(f)`. This is the identity
+that lets eigenvalue systems be read off $`q`-expansions. -/
 theorem eq_qExpansion_coeff_of_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_eq_smul
     (hp : p.Prime) {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k} {c : ℂ}
     (hc : heckeSlashGamma1ModularFormEnd k (diagCosetGamma1 N p) f = c • f)
@@ -280,7 +292,7 @@ theorem eq_qExpansion_coeff_of_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_eq
       (TauCeti.one_mem_strictPeriods_Gamma1_map _),
     map_smul, smul_eq_mul, h1, mul_one] at h
 
-/-- **The Hecke eigenvalue of a normalized eigenvector, on cusp forms.** -/
+/-- *The Hecke eigenvalue of a normalized eigenvector, on cusp forms.* -/
 theorem eq_qExpansion_coeff_of_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_eq_smul
     (hp : p.Prime) {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} {c : ℂ}
     (hc : heckeSlashGamma1CuspFormEnd k (diagCosetGamma1 N p) f = c • f)

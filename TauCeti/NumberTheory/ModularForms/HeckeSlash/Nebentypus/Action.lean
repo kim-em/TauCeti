@@ -11,45 +11,51 @@ public import TauCeti.NumberTheory.HeckeRing.Multiplicity.Equiv
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Composition
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.ModularForm
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.One
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hecke-ring action on nebentypus spaces
 
-The twisted slash operators give a right action, so composing the operators attached to `D₁`
-and `D₂` naturally produces the right-coset collision coefficient
-`m(D₂⁻¹, D₁⁻¹; D⁻¹)`. The multiplication of the Hecke ring instead uses
-`m(D₁, D₂; D)`. This file reconciles the two conventions using the Atkin–Lehner
-anti-involution of `Γ₀(N)`: composing it with inversion is an ambient automorphism preserving
-`Γ₀(N)`, and the Atkin–Lehner bar fixes every `Γ₀(N)` double coset.
+The twisted slash operators give a right action, so composing the operators attached to $`D_1`
+and $`D_2` naturally produces the right-coset collision coefficient
+$`m(D_2^{-1}, D_1^{-1}; D^{-1})`. The multiplication of the Hecke ring instead uses
+$`m(D_1, D_2; D)`. This file reconciles the two conventions using the Atkin–Lehner
+anti-involution of $`\Gamma_0(N)`: composing it with inversion is an ambient automorphism preserving
+$`\Gamma_0(N)`, and the Atkin–Lehner bar fixes every $`\Gamma_0(N)` double coset.
 
-The resulting basis identity extends by linearity to an anti-homomorphism. Since the `Γ₀(N)`
+The resulting basis identity extends by linearity to an anti-homomorphism. Since the $`\Gamma_0(N)`
 Hecke ring is commutative, this is a ring homomorphism. The construction is given first on the
 function character space on which composition was proved, and then on the bundled modular-form
 and cusp-form character spaces.
 
 ## Main definitions
 
-* `HeckeRing.GL2.heckeRingHomFunctionCharSpace`: the Hecke-ring action on twisted-invariant
+* {forward}`HeckeRing.GL2.heckeRingHomFunctionCharSpace`: the Hecke-ring action on twisted-invariant
   functions.
-* `HeckeRing.GL2.heckeRingHomCharSpace`: the action on modular forms of nebentypus `χ`.
-* `HeckeRing.GL2.heckeRingHomCuspCharSpace`: its restriction to cusp forms.
+* {forward}`HeckeRing.GL2.heckeRingHomCharSpace`: the action on modular forms of nebentypus $`\chi`.
+* {forward}`HeckeRing.GL2.heckeRingHomCuspCharSpace`: its restriction to cusp forms.
 
 ## Main results
 
-* `HeckeRing.GL2.cuspToModFormCharSpace_twistedHeckeSlashCuspFormCharLinearMap`: the inclusion
-  of character spaces intertwines the two actions, so a statement about `modFormCharSpace`
-  specialises to `cuspFormCharSpace`. This is the simp-normal form and carries
-  `@[simp]`; consumers holding the ring-level operators normalise with
-  `heckeRingHomCuspCharSpace_apply` and `heckeRingHomCharSpace_apply` first.
+* {forward}`HeckeRing.GL2.cuspToModFormCharSpace_twistedHeckeSlashCuspFormCharLinearMap`: the
+  inclusion of character spaces intertwines the two actions, so a statement about
+  {name (full := TauCeti.modFormCharSpace)}`modFormCharSpace` specialises to
+  {name (full := TauCeti.cuspFormCharSpace)}`cuspFormCharSpace`. This is the simp-normal form and
+  carries {attr}`@[simp]`; consumers holding the ring-level operators normalise with
+  {forward (full := HeckeRing.GL2.heckeRingHomCuspCharSpace_apply)}`heckeRingHomCuspCharSpace_apply`
+  and {forward (full := HeckeRing.GL2.heckeRingHomCharSpace_apply)}`heckeRingHomCharSpace_apply`
+  first.
 
 ## Provenance
 
 The final ring-homomorphism packaging is adapted from AINTLIB's
-`LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean`, declaration
-`heckeRingHomCharSpace` (Chris Birkbeck, Apache-2.0), at commit
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`. The convention bridge is new: AINTLIB proves its
-composition formula directly with the Hecke-ring structure constants, while this repository's
-right-coset composition theorem first exposes the reversed, inverted multiplicity.
+the file LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean, declaration
+{forward (full := HeckeRing.GL2.heckeRingHomCharSpace)}`heckeRingHomCharSpace` (Chris Birkbeck,
+Apache-2.0), at commit 2baa76f742bdb4fb8ee323fabba41203bd390e08. The convention bridge is new:
+AINTLIB proves its composition formula directly with the Hecke-ring structure constants, while this
+repository's right-coset composition theorem first exposes the reversed, inverted multiplicity.
 -/
 
 public section
@@ -74,7 +80,7 @@ private lemma bar_out_mem_doubleCoset_rep (D : Coset₀(N)) :
   rw [HeckeCoset.rep_def]
   exact atkinLehnerAntiInvolution_bar_mem_doubleCoset N D.out D.out.property
 
-/-- The reversed, inverted multiplicity from a right slash action is the ordinary `Γ₀(N)`
+/-- The reversed, inverted multiplicity from a right slash action is the ordinary $`\Gamma_0(N)`
 Hecke-ring structure constant. -/
 theorem multiplicity_inv_reverse_eq (D₁ D₂ D : Coset₀(N)) :
     multiplicity (Γ₀Q(N)) (Γ₀Q(N)) (Γ₀Q(N))
@@ -180,7 +186,7 @@ private theorem twistedHeckeSlashRingCharLinearMap_map_mul_reverse_single
   exact Nat.cast_smul_eq_nsmul ℤ _ _
 
 /-- The linear extension of the twisted slash action is anti-multiplicative. This is the order
-forced by a right action and multiplication by composition in `Module.End`. -/
+forced by a right action and multiplication by composition in {name}`Module.End`. -/
 theorem twistedHeckeSlashRingCharLinearMap_map_mul_reverse
     (S T : 𝕋 (Delta0 N) (Γ₀Q(N)) ℤ) :
     twistedHeckeSlashRingCharLinearMap k χ (S * T) =
@@ -190,7 +196,7 @@ theorem twistedHeckeSlashRingCharLinearMap_map_mul_reverse
     (twistedHeckeSlashRingCharLinearMap_map_mul_reverse_single k χ) S T
 
 /-- The linear extension is multiplicative. Anti-multiplicativity becomes multiplicativity
-because the `Γ₀(N)` Hecke ring is commutative. -/
+because the $`\Gamma_0(N)` Hecke ring is commutative. -/
 theorem twistedHeckeSlashRingCharLinearMap_map_mul
     (S T : 𝕋 (Delta0 N) (Γ₀Q(N)) ℤ) :
     twistedHeckeSlashRingCharLinearMap k χ (S * T) =
@@ -200,7 +206,7 @@ theorem twistedHeckeSlashRingCharLinearMap_map_mul
     (atkinLehnerAntiInvolution_onHeckeCoset_eq_self N) S T]
   exact twistedHeckeSlashRingCharLinearMap_map_mul_reverse k χ T S
 
-/-- The integral `Γ₀(N)` Hecke ring acts on the space of `χ`-invariant functions. -/
+/-- The integral $`\Gamma_0(N)` Hecke ring acts on the space of {lean}`χ`-invariant functions. -/
 noncomputable def heckeRingHomFunctionCharSpace :
     𝕋 (Delta0 N) (Γ₀Q(N)) ℤ →+* Module.End ℂ (functionCharSpace k χ) where
   toFun := twistedHeckeSlashRingCharLinearMap k χ
@@ -214,7 +220,8 @@ noncomputable def heckeRingHomFunctionCharSpace :
     heckeRingHomFunctionCharSpace k χ T = twistedHeckeSlashRingCharLinearMap k χ T :=
   (rfl)
 
-/-- The `ℤ`-linear extension of the twisted operators on modular forms of nebentypus `χ`. -/
+/-- The $`\mathbb{Z}`-linear extension of the twisted operators on modular forms of nebentypus
+{lean}`χ`. -/
 noncomputable def twistedHeckeSlashModularFormCharLinearMap :
     𝕋 (Delta0 N) (Γ₀Q(N)) ℤ →ₗ[ℤ] Module.End ℂ (modFormCharSpace k χ) :=
   Finsupp.linearCombination ℤ fun D ↦ twistedHeckeSlashModularFormCharEnd k χ D
@@ -289,7 +296,8 @@ theorem twistedHeckeSlashModularFormCharLinearMap_map_mul
     _ = _ := (congrFun
       (coe_twistedHeckeSlashModularFormCharLinearMap k χ S Tf) τ).symm
 
-/-- The integral `Γ₀(N)` Hecke ring acts on modular forms of weight `k` and nebentypus `χ`. -/
+/-- The integral $`\Gamma_0(N)` Hecke ring acts on modular forms of weight {lean}`k` and nebentypus
+{lean}`χ`. -/
 noncomputable def heckeRingHomCharSpace :
     𝕋 (Delta0 N) (Γ₀Q(N)) ℤ →+* Module.End ℂ (modFormCharSpace k χ) where
   toFun := twistedHeckeSlashModularFormCharLinearMap k χ
@@ -303,7 +311,8 @@ noncomputable def heckeRingHomCharSpace :
     heckeRingHomCharSpace k χ T = twistedHeckeSlashModularFormCharLinearMap k χ T :=
   (rfl)
 
-/-- The `ℤ`-linear extension of the twisted operators on cusp forms of nebentypus `χ`. -/
+/-- The $`\mathbb{Z}`-linear extension of the twisted operators on cusp forms of nebentypus
+{lean}`χ`. -/
 noncomputable def twistedHeckeSlashCuspFormCharLinearMap :
     𝕋 (Delta0 N) (Γ₀Q(N)) ℤ →ₗ[ℤ] Module.End ℂ (cuspFormCharSpace k χ) :=
   Finsupp.linearCombination ℤ fun D ↦ twistedHeckeSlashCuspFormCharEnd k χ D
@@ -389,7 +398,8 @@ theorem twistedHeckeSlashCuspFormCharLinearMap_map_mul
     _ = _ := (congrFun
       (coe_twistedHeckeSlashCuspFormCharLinearMap k χ S Tf) τ).symm
 
-/-- The integral `Γ₀(N)` Hecke ring acts on cusp forms of weight `k` and nebentypus `χ`. -/
+/-- The integral $`\Gamma_0(N)` Hecke ring acts on cusp forms of weight {lean}`k` and nebentypus
+{lean}`χ`. -/
 noncomputable def heckeRingHomCuspCharSpace :
     𝕋 (Delta0 N) (Γ₀Q(N)) ℤ →+* Module.End ℂ (cuspFormCharSpace k χ) where
   toFun := twistedHeckeSlashCuspFormCharLinearMap k χ
@@ -403,15 +413,15 @@ noncomputable def heckeRingHomCuspCharSpace :
     heckeRingHomCuspCharSpace k χ T = twistedHeckeSlashCuspFormCharLinearMap k χ T :=
   (rfl)
 
-/-- **The two Hecke actions agree on a cusp form.** The action on `S_k(N, χ)` and the action on
-`M_k(N, χ)` are built from the same twisted slash sums on functions, so the inclusion of
-character spaces `cuspToModFormCharSpace` intertwines them. This is what lets a statement about
-`modFormCharSpace` be specialised to `cuspFormCharSpace`.
+/-- *The two Hecke actions agree on a cusp form.* The action on $`S_k(N, \chi)` and the action on
+$`M_k(N, \chi)` are built from the same twisted slash sums on functions, so the inclusion of
+character spaces {name}`cuspToModFormCharSpace` intertwines them. This is what lets a statement
+about {name}`modFormCharSpace` be specialised to {name}`cuspFormCharSpace`.
 
-Stated on the linear extensions rather than on `heckeRingHom{,Cusp}CharSpace`, because
-`heckeRingHomCuspCharSpace_apply` and `heckeRingHomCharSpace_apply` are themselves simp lemmas:
-this is the simp-normal form of the intertwining, and the ring-level statement is definitionally
-this one. -/
+Stated on the linear extensions rather than on {name}`heckeRingHomCharSpace` and
+{name}`heckeRingHomCuspCharSpace`, because {name}`heckeRingHomCuspCharSpace_apply` and
+{name}`heckeRingHomCharSpace_apply` are themselves simp lemmas: this is the simp-normal form of
+the intertwining, and the ring-level statement is definitionally this one. -/
 @[simp] theorem cuspToModFormCharSpace_twistedHeckeSlashCuspFormCharLinearMap
     (T : 𝕋 (Delta0 N) (Γ₀Q(N)) ℤ) (f : cuspFormCharSpace k χ) :
     cuspToModFormCharSpace k χ (twistedHeckeSlashCuspFormCharLinearMap k χ T f) =

@@ -11,26 +11,28 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBounda
 
 import TauCeti.Analysis.Calculus.PeriodicDeriv
 
+set_option doc.verso true
+
 
 /-!
 # The boundary contour integral of a level-one logarithmic derivative
 
 The four boundary pieces assemble: the two verticals cancel by periodicity, the arc
-collapses to its weight term, and the ceiling evaluates through the `q`-circle to the
+collapses to its weight term, and the ceiling evaluates through the $`q`-circle to the
 cusp order — so the whole boundary contour integral of the logarithmic derivative is
-`2πi · ord_∞ - k·(π/6)·i`. Under the `(2πi)⁻¹` normalization of the valence contour this
-is `ord_∞ - k/12`.
+$`2\pi i \cdot \operatorname{ord}_\infty - k \cdot \frac{\pi}{6} \cdot i`. Under the
+$`(2\pi i)^{-1}` normalization of the valence contour this is $`\operatorname{ord}_\infty - k/12`.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.intervalIntegral_logDeriv_fdBoundary`: the assembled boundary
+* {forward}`TauCeti.ModularForm.intervalIntegral_logDeriv_fdBoundary`: the assembled boundary
   integral.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/PVChain/Assembly.lean`) this file ports onto
-  the current Mathlib pin.
+* [AINTLIB LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development (its PVChain assembly file, in the ForMathlib valence-formula directory) this
+  file ports onto the current Mathlib pin.
 -/
 
 public section
@@ -45,10 +47,10 @@ namespace ModularForm
 
 variable {F : Type*} [FunLike F ℍ ℂ] {Γ : Subgroup SL(2, ℤ)} {k : ℤ}
 
-/-- **The boundary contour integral of a level-one logarithmic derivative**: the
+/-- *The boundary contour integral of a level-one logarithmic derivative*: the
 verticals cancel by periodicity, the arc collapses to its weight term, and the ceiling
 evaluates to the cusp order, so the whole contour integral is
-`2πi · ord_∞ - k·(π/6)·i`. -/
+$`2\pi i \cdot \operatorname{ord}_\infty - k \cdot (\pi/6) \cdot i`. -/
 theorem intervalIntegral_logDeriv_fdBoundary [SlashInvariantFormClass F Γ k] (f : F)
     (hS : ModularGroup.S ∈ Γ) {H : ℝ}
     (hper : Function.Periodic (⇑f ∘ ofComplex) 1)

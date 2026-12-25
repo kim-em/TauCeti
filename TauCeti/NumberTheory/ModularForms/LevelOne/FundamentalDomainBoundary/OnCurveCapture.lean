@@ -12,6 +12,9 @@ public import TauCeti.NumberTheory.ModularForms.Order.OfVanishing
 
 import Mathlib.NumberTheory.ModularForms.QExpansion
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Containment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # On-curve capture of the boundary zeros
@@ -21,23 +24,26 @@ two singular sets: arc points (including the corners) in the arc singular set, v
 points in the vertical singular set — the left vertical through the translation onto the
 right one — and ceiling points do not occur at all once the height exceeds a bound on the
 capturing set. The capturing hypothesis is completeness: every fundamental-domain point of
-nonzero vanishing order belongs to `S`. The contour lies in the truncated fundamental
-domain, so each on-curve zero yields a fundamental-domain point of `S`, and the segment
+nonzero vanishing order belongs to $`S`. The contour lies in the truncated fundamental
+domain, so each on-curve zero yields a fundamental-domain point of $`S`, and the segment
 geometry decides which singular set receives it.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.fdBoundary_mem_verticalSingularSet_of_mem_Ioo_zero_one` and
-  `…_of_mem_Ioo_three_four` (the vertical captures).
-* `TauCeti.ModularForm.fdBoundary_mem_arcSingularSet_of_mem_Icc_one_three` (the arc capture).
-* `TauCeti.ModularForm.comp_ofComplex_fdBoundary_ne_zero_of_forall_im_lt` (no ceiling zeros).
-* `TauCeti.ModularForm.fdBoundary_mem_arcSingularSet_union_verticalSingularSet_of_comp_eq_zero`
+* {forward}`TauCeti.ModularForm.fdBoundary_mem_verticalSingularSet_of_mem_Ioo_zero_one` and
+  {forward}`TauCeti.ModularForm.fdBoundary_mem_verticalSingularSet_of_mem_Ioo_three_four`
+  (the vertical captures).
+* {forward}`TauCeti.ModularForm.fdBoundary_mem_arcSingularSet_of_mem_Icc_one_three`
+  (the arc capture).
+* {forward}`TauCeti.ModularForm.comp_ofComplex_fdBoundary_ne_zero_of_forall_im_lt`
+  (no ceiling zeros).
+* {forward}`TauCeti.ModularForm.fdBoundary_mem_arcSingularSet_union_verticalSingularSet_of_comp_eq_zero`
   (the full capture).
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/PVChain/OnCurveCapture.lean`) this file ports onto
+* [AINTLIB {lit}`LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development ({lit}`ForMathlib/ValenceFormula/PVChain/OnCurveCapture.lean`) this file ports onto
   the current Mathlib pin.
 -/
 
@@ -142,7 +148,7 @@ theorem fdBoundary_mem_verticalSingularSet_of_mem_Ioo_three_four [ModularFormCla
   rw [hshift]
   exact sub_one_mem_verticalSingularSet hmem_s hre_s
 
-/-- **Full on-curve capture**: every zero of the form on the boundary contour lies in one
+/-- *Full on-curve capture*: every zero of the form on the boundary contour lies in one
 of the two singular sets, once the height dominates the capturing set. -/
 theorem fdBoundary_mem_arcSingularSet_union_verticalSingularSet_of_comp_eq_zero
     [ModularFormClass F 𝒮ℒ k]

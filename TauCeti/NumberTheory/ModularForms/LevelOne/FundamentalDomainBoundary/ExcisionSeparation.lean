@@ -10,35 +10,40 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBounda
 
 import TauCeti.Analysis.Contour.Curve.Distance
 
+set_option doc.verso true
+
 /-!
 # The arc keeps its distance from the vertical excision centres
 
 The principal-value assembly of the valence formula excises the union
-`arcSingularSet S ∪ verticalSingularSet S`. Along the closed arc `[1, 3]` of the boundary
-contour only the arc part can fire once `ε` is small: a vertical centre outside the arc set
-never lies on the closed arc — the open arc has `|re| < 1/2` strictly, and the endpoints are
-the corners `ρ + 1` and `ρ`, which the arc set contains *unconditionally* — so compactness
-gives a positive distance from the arc to each such centre, uniform over the finitely many of
-them. Below that distance the union excision test agrees with its arc part at every arc
-parameter, which is what lets the arc pairing machinery, built for unit-norm inversion-closed
-excision sets, apply to the union.
+{forward_lean (ns := TauCeti.ModularForm)}`arcSingularSet S ∪ verticalSingularSet S`. Along
+the closed arc $`[1, 3]` of the boundary contour only the arc part can fire once $`\varepsilon`
+is small: a vertical centre outside the arc set never lies on the closed arc — the open arc has
+$`|\operatorname{re}| < 1/2` strictly, and the endpoints are the corners $`\rho + 1` and
+$`\rho`, which the arc set contains _unconditionally_ — so compactness gives a positive distance
+from the arc to each such centre, uniform over the finitely many of them.
+Below that distance the union excision test agrees with its arc part at every arc parameter,
+which is what lets the arc pairing machinery, built for unit-norm inversion-closed excision sets,
+apply to the union.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.exists_pos_forall_le_norm_fdBoundary_sub_of_mem_verticalSingularSet`:
-  a positive `δ` under the distance from every arc point to every vertical centre outside the
+* {forward}`TauCeti.ModularForm.exists_pos_forall_le_norm_fdBoundary_sub_of_mem_verticalSingularSet`:
+  a positive $`\delta` under the distance from every arc point to every vertical centre outside the
   arc set.
-* `TauCeti.ModularForm.exists_norm_fdBoundary_sub_le_union_iff`: for `ε` under that distance
-  the union excision test along the arc reads the same as the arc-only test.
-* `TauCeti.ModularForm.eventually_forall_lt_norm_fdBoundary_sub_of_mem_verticalSingularSet`:
-  the separation holds for every sufficiently small `ε > 0`.
+* {forward}`TauCeti.ModularForm.exists_norm_fdBoundary_sub_le_union_iff`:
+  for $`\varepsilon` under that distance the union excision test along the arc reads the same as
+  the arc-only test.
+* {forward}`TauCeti.ModularForm.eventually_forall_lt_norm_fdBoundary_sub_of_mem_verticalSingularSet`:
+  the separation holds for every sufficiently small $`\varepsilon > 0`.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/PVChain/ArcContribution.lean`: the strict real-part
-  bounds, the corner capture, the compactness minimum, and the `∀ᶠ` reduction of the union
-  test to the arc test) this file ports onto the current Mathlib pin.
+* [AINTLIB {lit}`LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development ({lit}`ForMathlib/ValenceFormula/PVChain/ArcContribution.lean`: the strict real-part
+  bounds, the corner capture, the compactness minimum, and the
+  {kw (of := Filter.«term∀ᶠ_In_,_»)}`∀ᶠ` reduction of the union test to the arc test)
+  this file ports onto the current Mathlib pin.
 -/
 
 public section
@@ -49,8 +54,8 @@ namespace TauCeti
 
 namespace ModularForm
 
-/-- On the open arc the real part lies strictly between `-1/2` and `1/2`: the angle runs
-strictly inside `(π/3, 2π/3)`, where the cosine is strictly monotone. -/
+/-- On the open arc the real part lies strictly between $`-1/2` and $`1/2`: the angle runs
+strictly inside $`(\pi/3, 2\pi/3)`, where the cosine is strictly monotone. -/
 private theorem re_fdBoundary_arc_strictly_between (H : ℝ) {t : ℝ} (ht : t ∈ Ioo (1 : ℝ) 3) :
     -(1 / 2) < (fdBoundary H t).re ∧ (fdBoundary H t).re < 1 / 2 := by
   rw [eqOn_fdBoundary_arc H ⟨ht.1.le, ht.2.le⟩, circleMap_zero_re, one_mul]
@@ -69,9 +74,9 @@ private theorem re_fdBoundary_arc_strictly_between (H : ℝ) {t : ℝ} (ht : t �
     rw [Real.cos_pi_div_three] at h1
     linarith
 
-/-- A point of either vertical line that is not in the arc singular set never lies on the
-closed arc: the open arc has `|re| < 1/2` strictly, and the endpoints are the corners `ρ + 1`
-and `ρ`, which the arc singular set contains unconditionally. -/
+/-- A point of either vertical line that is not in the arc singular set never lies on the closed
+arc: the open arc has {lean}`|re| < 1/2` strictly, and the endpoints are the corners $`\rho + 1` and
+{name}`ρ`, which the arc singular set contains unconditionally. -/
 private theorem fdBoundary_arc_ne_of_notMem_arcSingularSet {H : ℝ} {S : Finset ℍ} {s : ℂ}
     (hre : s.re = 1 / 2 ∨ s.re = -(1 / 2)) (hs : s ∉ arcSingularSet S) {t : ℝ}
     (ht : t ∈ Icc (1 : ℝ) 3) : fdBoundary H t ≠ s := by
@@ -88,9 +93,9 @@ private theorem fdBoundary_arc_ne_of_notMem_arcSingularSet {H : ℝ} {S : Finset
       · linarith [hb.2]
       · linarith [hb.1]
 
-/-- **The arc keeps a positive distance from the non-arc vertical centres.** The closed arc is
+/-- *The arc keeps a positive distance from the non-arc vertical centres.* The closed arc is
 compact and misses every vertical centre outside the arc set, so each such centre sits at a
-positive infimum distance from it, and a single `δ` under all the finitely many of them
+positive infimum distance from it, and a single $`\delta` under all the finitely many of them
 works uniformly. -/
 theorem exists_pos_forall_le_norm_fdBoundary_sub_of_mem_verticalSingularSet (H : ℝ)
     (S : Finset ℍ) :
@@ -115,10 +120,10 @@ theorem exists_pos_forall_le_norm_fdBoundary_sub_of_mem_verticalSingularSet (H :
     fun s hsv hsna t ht => (Finset.inf'_le ρ (Finset.mem_filter.mpr ⟨hsv, hsna⟩)).trans
       (hρbound s (Finset.mem_filter.mpr ⟨hsv, hsna⟩) t (huIcc ▸ ht))⟩
 
-/-- **Under the separation the union excision test degenerates to its arc part on the arc.**
-The vertical centres already in the arc set are absorbed by it, and the remaining ones are
-farther than `ε` from every arc point by `hfar`, so along the arc only the arc part of the
-union can fire. -/
+/-- *Under the separation the union excision test degenerates to its arc part on the arc.* The
+vertical centres already in the arc set are absorbed by it, and the remaining ones are farther than
+{lean}`ε` from every arc point by {lean}`hfar`, so along the arc only the arc part of the union can
+fire. -/
 theorem exists_norm_fdBoundary_sub_le_union_iff {H ε : ℝ} {S : Finset ℍ}
     (hfar : ∀ s ∈ verticalSingularSet S, s ∉ arcSingularSet S →
       ∀ t ∈ Icc (1 : ℝ) 3, ε < ‖fdBoundary H t - s‖)
@@ -134,8 +139,8 @@ theorem exists_norm_fdBoundary_sub_le_union_iff {H ε : ℝ} {S : Finset ℍ}
   · exact absurd hle (not_le.mpr (hfar s hv ha t ht))
 
 /-- The separation of the arc from the non-arc vertical centres holds for every sufficiently
-small `ε > 0`: the positive distance of
-`exists_pos_forall_le_norm_fdBoundary_sub_of_mem_verticalSingularSet` dominates. -/
+small $`\varepsilon > 0`: the positive distance of
+{name}`exists_pos_forall_le_norm_fdBoundary_sub_of_mem_verticalSingularSet` dominates. -/
 theorem eventually_forall_lt_norm_fdBoundary_sub_of_mem_verticalSingularSet (H : ℝ)
     (S : Finset ℍ) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ s ∈ verticalSingularSet S, s ∉ arcSingularSet S →

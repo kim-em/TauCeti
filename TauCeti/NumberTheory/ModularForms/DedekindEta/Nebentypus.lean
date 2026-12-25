@@ -12,71 +12,84 @@ import TauCeti.Algebra.BigOperators.ZPow
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ModularGroup
 import TauCeti.NumberTheory.ModularForms.Basic
 import TauCeti.NumberTheory.ModularForms.DedekindEta.Scaled.Kronecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The eta-quotient criterion
 
-Let `N ≥ 1`, let `r δ ∈ ℤ` for the positive divisors `δ ∣ N`, and let
-`f(τ) = ∏_{δ ∣ N} η(δ τ) ^ r δ` be the eta quotient `TauCeti.ModularForm.etaQuotient N r`. If
+Let $`N \ge 1`, let $`r \delta \in \mathbb{Z}` for the positive divisors $`\delta \mid N`, and let
+$`f(\tau) = \prod_{\delta \mid N} \eta(\delta \tau)^r \delta` be the eta quotient
+{forward_lean}`TauCeti.ModularForm.etaQuotient N r`. If
 
-* `∑_δ r δ = 2 k` for an integer `k`,
-* `∑_δ δ r δ ≡ 0 (mod 24)` and `∑_δ (N / δ) r δ ≡ 0 (mod 24)`,
+* $`\sum_{\delta} r \delta = 2 k` for an integer $`k`,
+* $`\sum_{\delta} \delta r \delta \equiv 0 \pmod{24}` and
+  $`\sum_{\delta} (N / \delta) r \delta \equiv 0 \pmod{24}`,
 
-then `f ∣[k] γ = χ(d) f` for every `γ = (a b; c d) ∈ Γ₀(N)`, where
-`χ(d) = ((-1) ^ k ∏_δ δ ^ r δ / d) = (-1 / d) ^ k ∏_δ (δ / d) ^ r δ` is the Kronecker symbol
-`TauCeti.kroneckerSym`. Hence `χ` is a character modulo `N`, and if moreover the order of `f` at
-every cusp is nonnegative (positive), then `f` is a modular form (cusp form) of weight `k` on
-`Γ₁(N)` with nebentypus `χ`. The orders at the cusps are computed in
-`TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient`; they depend only on `gcd(N, c)` for a
-cusp `a / c`, so it suffices to check them at the divisors of `N`.
+then $`f \mid[k] \gamma = \chi(d) f` for every
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_0(N)`, where
+$`\chi(d) = ((-1)^k \prod_{\delta} \delta^r \delta / d) = (-1 / d)^k \prod_{\delta} (\delta / d)^r \delta`
+is the Kronecker symbol {name}`TauCeti.kroneckerSym`. Hence $`\chi` is a character modulo $`N`, and
+if moreover the order of $`f` at every cusp is nonnegative (positive), then $`f` is a modular form
+(cusp form) of weight $`k` on $`\Gamma_1(N)` with nebentypus $`\chi`. The orders at the cusps are
+computed in {module}`TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient`; they depend only on
+$`\gcd(N, c)` for a cusp $`a / c`, so it suffices to check them at the divisors of $`N`.
 
-For example, the criterion applies to `η(τ) η(23 τ)` (`N = 23`, `k = 1`, character `(-23 / ·)`)
-and to `η(τ)² η(11 τ)²` (`N = 11`, `k = 2`, trivial character), whose orders at both cusps are
-positive.
+For example, the criterion applies to $`\eta(\tau) \eta(23 \tau)` ($`N = 23`, $`k = 1`, character
+$`(-23 / \cdot)`) and to $`\eta(\tau)^2 \eta(11 \tau)^2` ($`N = 11`, $`k = 2`, trivial character),
+whose orders at both cusps are positive.
 
 ## Implementation notes
 
-By `TauCeti.ModularForm.etaQuotient_slash`, `f ∣[k] γ = (∏_δ ε(γ_δ) ^ r δ) f`, where
-`γ_δ = (a, δ b; c / δ, d)` is the conjugate `TauCeti.conjScaleGamma0` of `γ` by `diag(δ, 1)`.
-For `c ≥ 0` each `ε(γ_δ)` is evaluated by its Kronecker form
-(`TauCeti.NumberTheory.ModularForms.DedekindEta.Kronecker`): for odd `d` by the even-`c` form,
-which holds for all `c ≥ 0` when `d` is odd; for even `d`, when `c`, `N` and every `δ` are odd, by
-the odd-`c` form. The two congruences make the exponents of `e(x / 24)` sum to a multiple of `24`,
-up to `6 k (d - 1)` for odd `d`, and multiplicativity and quadratic reciprocity collect the
-symbols into `χ(d)`. For `c < 0` we pass to `-γ = (-1) γ`, using that the multiplier
-`TauCeti.ModularForm.etaQuotientMultiplier` is a character of `Γ₀(N)`.
+By {name}`TauCeti.ModularForm.etaQuotient_slash`,
+$`f \mid[k] \gamma = (\prod_{\delta} \varepsilon(\gamma_{\delta})^r \delta) f`, where
+$`\gamma_{\delta} = \begin{pmatrix} a & \delta b \\ c / \delta & d \end{pmatrix}` is the conjugate
+{name}`TauCeti.conjScaleGamma0` of $`\gamma` by $`\operatorname{diag}(\delta, 1)`. For $`c \ge 0`
+each $`\varepsilon(\gamma_{\delta})` is evaluated by its Kronecker form
+({module}`TauCeti.NumberTheory.ModularForms.DedekindEta.Kronecker`): for odd $`d` by the even-$`c`
+form, which holds for all $`c \ge 0` when $`d` is odd; for even $`d`, when $`c`, $`N` and every
+$`\delta` are odd, by the odd-$`c` form. The two congruences make the exponents of $`e(x / 24)` sum
+to a multiple of $`24`, up to $`6 k (d - 1)` for odd $`d`, and multiplicativity and quadratic
+reciprocity collect the symbols into $`\chi(d)`. For $`c < 0` we pass to $`-\gamma = (-1) \gamma`,
+using that the multiplier {name}`TauCeti.ModularForm.etaQuotientMultiplier` is a character of
+$`\Gamma_0(N)`.
 
-The character `etaQuotientChar` is built from the multiplier itself: evaluating
-`TauCeti.ModularForm.etaQuotientMultiplier_mul` at matrices with bottom row `(N, d)`, and using
-that the multiplier of `Tʲ` is `1` (`TauCeti.ModularForm.etaQuotientMultiplier_T_zpow`), shows
-that `χ(d)` is periodic modulo `N` and multiplicative on integers prime to `N`.
+The character {forward (full := TauCeti.ModularForm.etaQuotientChar)}`etaQuotientChar` is built from
+the multiplier itself: evaluating {name}`TauCeti.ModularForm.etaQuotientMultiplier_mul` at matrices
+with bottom row $`(N, d)`, and using that the multiplier of $`T^j` is $`1`
+({name}`TauCeti.ModularForm.etaQuotientMultiplier_T_zpow`), shows that $`\chi(d)` is periodic modulo
+$`N` and multiplicative on integers prime to $`N`.
 
 ## Main definitions
 
-* `TauCeti.ModularForm.etaQuotientChar`: the character `d ↦ ((-1) ^ k ∏_δ δ ^ r δ / d)` modulo `N`.
-* `TauCeti.ModularForm.etaQuotientModularForm`, `TauCeti.ModularForm.etaQuotientCuspForm`: the eta
-  quotient as a modular form, respectively cusp form, on `Γ₁(N)`.
+* {forward}`TauCeti.ModularForm.etaQuotientChar`: the character
+  $`d \mapsto ((-1)^k \prod_{\delta} \delta^r \delta / d)` modulo $`N`.
+* {forward}`TauCeti.ModularForm.etaQuotientModularForm`,
+  {forward}`TauCeti.ModularForm.etaQuotientCuspForm`: the eta quotient as a modular form,
+  respectively cusp form, on $`\Gamma_1(N)`.
 
 ## Main results
 
-* `TauCeti.ModularForm.etaQuotient_slash_eq_smul`: `f ∣[k] γ = χ(d) f` on `Γ₀(N)`.
-* `TauCeti.ModularForm.etaQuotientChar_apply`: the values of the character.
-* `TauCeti.ModularForm.etaQuotientModularForm_mem_modFormCharSpace`,
-  `TauCeti.ModularForm.etaQuotientCuspForm_mem_cuspFormCharSpace`: `f ∈ M_k(N, χ)`, respectively
-  `f ∈ S_k(N, χ)`.
-* `TauCeti.ModularForm.etaQuotientModularForm_ne_zero`,
-  `TauCeti.ModularForm.etaQuotientCuspForm_ne_zero`: the modular form, respectively cusp form, `f`
-  is not zero.
+* {forward}`TauCeti.ModularForm.etaQuotient_slash_eq_smul`: $`f \mid[k] \gamma = \chi(d) f` on
+  $`\Gamma_0(N)`.
+* {forward}`TauCeti.ModularForm.etaQuotientChar_apply`: the values of the character.
+* {forward}`TauCeti.ModularForm.etaQuotientModularForm_mem_modFormCharSpace`,
+  {forward}`TauCeti.ModularForm.etaQuotientCuspForm_mem_cuspFormCharSpace`: $`f \in M_k(N, \chi)`,
+  respectively $`f \in S_k(N, \chi)`.
+* {forward}`TauCeti.ModularForm.etaQuotientModularForm_ne_zero`,
+  {forward}`TauCeti.ModularForm.etaQuotientCuspForm_ne_zero`: the modular form, respectively cusp
+  form, $`f` is not zero.
 
 ## References
 
-* K. Ono, *The Web of Modularity*, Theorem 1.64 (the criterion) and Theorem 1.65 (Ligozat's
+* K. Ono, _The Web of Modularity_, Theorem 1.64 (the criterion) and Theorem 1.65 (Ligozat's
   orders at the cusps).
-* B. Gordon and K. Hughes, *Multiplicative properties of η-products II*, Contemp. Math. **143**
+* B. Gordon and K. Hughes, _Multiplicative properties of η-products II_, Contemp. Math. *143*
   (1993).
-* M. Newman, *Construction and application of a class of modular functions II*, Proc. London
-  Math. Soc. (3) **9** (1959).
-* G. Ligozat, *Courbes modulaires de genre 1*, Bull. Soc. Math. France Mém. **43** (1975).
+* M. Newman, _Construction and application of a class of modular functions II_, Proc. London
+  Math. Soc. (3) *9* (1959).
+* G. Ligozat, _Courbes modulaires de genre 1_, Bull. Soc. Math. France Mém. *43* (1975).
 -/
 
 public section
@@ -87,7 +100,7 @@ open scoped Real ModularForm MatrixGroups UpperHalfPlane Manifold
 
 namespace TauCeti.ModularForm
 
-/-! ### The conjugates `γ_δ` -/
+/-! ### The conjugates $`\gamma_{\delta}` -/
 
 private theorem natCast_mul_natCast_div {N δ : ℕ} (hδ : δ ∈ N.divisors) :
     (δ : ℤ) * (N / δ : ℕ) = N := by
@@ -95,12 +108,15 @@ private theorem natCast_mul_natCast_div {N δ : ℕ} (hδ : δ ∈ N.divisors) :
 
 /-! ### The Kronecker-symbol value of the multiplier -/
 
-/-- The value `((-1) ^ k ∏_δ δ ^ (r δ) / d) = (-1 / d) ^ k ∏_{δ ∣ N} (δ / d) ^ (r δ)`. -/
+/-- The value
+$`((-1)^k \prod_{\delta} \delta^{r \delta} / d) = (-1 / d)^k \prod_{\delta \mid N} (\delta / d)^{r \delta}`.
+-/
 private noncomputable def symb (N : ℕ) (r : ℕ → ℤ) (k d : ℤ) : ℂ :=
   (kroneckerSym (-1) d : ℂ) ^ k * ∏ δ ∈ N.divisors, (kroneckerSym δ d : ℂ) ^ r δ
 
-/-- The sum over `δ ∣ N` of `r δ` times the even-`c` exponent of `γ_δ = (a, b δ; (N / δ) t, d)`,
-regrouped along the three sums of the congruence conditions. -/
+/-- The sum over $`\delta \mid N` of $`r \delta` times the even-$`c` exponent of
+$`\gamma_{\delta} = \begin{pmatrix} a & b \delta \\ (N / \delta) t & d \end{pmatrix}`, regrouped
+along the three sums of the congruence conditions. -/
 private theorem sum_mul_evenExp (N : ℕ) (r : ℕ → ℤ) (a b d t : ℤ) :
     ∑ δ ∈ N.divisors, r δ * ((a + d) * ((N / δ : ℕ) * t) -
       b * δ * d * (((N / δ : ℕ) * t) ^ 2 - 1) + 3 * d - 3 - 3 * ((N / δ : ℕ) * t) * d) =
@@ -111,8 +127,9 @@ private theorem sum_mul_evenExp (N : ℕ) (r : ℕ → ℤ) (a b d t : ℤ) :
   exact Finset.sum_congr rfl fun δ hδ ↦ by
     linear_combination (-(r δ * b * d * (N / δ : ℕ) * t ^ 2)) * natCast_mul_natCast_div hδ
 
-/-- The sum over `δ ∣ N` of `r δ` times the odd-`c` exponent of `γ_δ = (a, b δ; (N / δ) t, d)`,
-regrouped along the two sums of the congruence conditions. -/
+/-- The sum over $`\delta \mid N` of $`r \delta` times the odd-$`c` exponent of
+$`\gamma_{\delta} = \begin{pmatrix} a & b \delta \\ (N / \delta) t & d \end{pmatrix}`, regrouped
+along the two sums of the congruence conditions. -/
 private theorem sum_mul_oddExp (N : ℕ) (r : ℕ → ℤ) (a b d t : ℤ) :
     ∑ δ ∈ N.divisors, r δ * ((a + d) * ((N / δ : ℕ) * t) -
       b * δ * d * (((N / δ : ℕ) * t) ^ 2 - 1) - 3 * ((N / δ : ℕ) * t)) =
@@ -122,7 +139,9 @@ private theorem sum_mul_oddExp (N : ℕ) (r : ℕ → ℤ) (a b d t : ℤ) :
   exact Finset.sum_congr rfl fun δ hδ ↦ by
     linear_combination (-(r δ * b * d * (N / δ : ℕ) * t ^ 2)) * natCast_mul_natCast_div hδ
 
-/-- For `c = N t ≥ 0`: `∏_δ ((c / δ) / d) ^ r δ = ∏_δ (δ / d) ^ r δ`, as `∑_δ r δ` is even. -/
+/-- For $`c = N t \ge 0`:
+$`\prod_{\delta} ((c / \delta) / d)^r \delta = \prod_{\delta} (\delta / d)^r \delta`, as
+$`\sum_{\delta} r \delta` is even. -/
 private theorem prod_kroneckerSym_div_left {N : ℕ} {r : ℕ → ℤ} {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (γ : SL(2, ℤ)) {t : ℤ} (ht : γ 1 0 = N * t)
     (ht0 : 0 ≤ t) :
@@ -147,7 +166,9 @@ private theorem prod_kroneckerSym_div_left {N : ℕ} {r : ℕ → ℤ} {k : ℤ}
     (Int.isCoprime_iff_gcd_eq_one.mp (hcop.of_isCoprime_of_dvd_left (hc ▸ dvd_mul_left _ _))),
     mul_one]
 
-/-- For `c = N t > 0`: `∏_δ (d / (c / δ)) ^ r δ = ∏_δ (d / δ) ^ r δ`, as `∑_δ r δ` is even. -/
+/-- For $`c = N t > 0`:
+$`\prod_{\delta} (d / (c / \delta))^r \delta = \prod_{\delta} (d / \delta)^r \delta`, as
+$`\sum_{\delta} r \delta` is even. -/
 private theorem prod_kroneckerSym_div_right {N : ℕ} {r : ℕ → ℤ} {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (γ : SL(2, ℤ)) {t : ℤ} (ht : γ 1 0 = N * t)
     (ht0 : 0 < t) :
@@ -167,8 +188,10 @@ private theorem prod_kroneckerSym_div_right {N : ℕ} {r : ℕ → ℤ} {k : ℤ
       (Int.isCoprime_iff_gcd_eq_one.mp (hcop.of_isCoprime_of_dvd_right (hc ▸ dvd_mul_left _ _))),
     mul_one]
 
-/-- For odd `N`, quadratic reciprocity gives `((-1) ^ k ∏_δ δ ^ r δ / d) = ∏_δ (d / δ) ^ r δ`: the
-signs `(-1 / d) ^ ((δ - 1) / 2)` multiply to `(-1 / d) ^ k` since `∑_δ δ r δ ≡ 0 (mod 4)`. -/
+/-- For odd {lean}`N`, quadratic reciprocity gives
+$`((-1)^k \prod_{\delta} \delta^r \delta / d) = \prod_{\delta} (d / \delta)^r \delta`: the signs
+$`(-1 / d)^{(\delta - 1) / 2}` multiply to $`(-1 / d)^k` since
+$`\sum_{\delta} \delta r \delta \equiv 0 \pmod{4}`. -/
 private theorem symb_eq_prod_of_odd {N : ℕ} {r : ℕ → ℤ} {k : ℤ} (hNo : Odd N)
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) {A : ℤ} (hA : ∑ δ ∈ N.divisors, (δ : ℤ) * r δ = 24 * A)
     (d : ℤ) : symb N r k d = ∏ δ ∈ N.divisors, (kroneckerSym d δ : ℂ) ^ r δ := by
@@ -197,8 +220,9 @@ private theorem symb_eq_prod_of_odd {N : ℕ} {r : ℕ → ℤ} {k : ℤ} (hNo :
     rw [hrec, mul_zpow, ← zpow_natCast, ← zpow_mul]
   rw [symb, hR, mul_left_comm, ← zpow_add₀ hs0, hsum, zpow_mul, zpow_ofNat, hsq, one_zpow, mul_one]
 
-/-- **The multiplier of an eta quotient, for `c ≥ 0` and odd `d`.** Each `ε(γ_δ)` is given by the
-even-`c` Kronecker form; the exponents sum to `6 k (d - 1)` modulo `24`. -/
+/-- *The multiplier of an eta quotient, for $`c \ge 0` and odd $`d`.* Each
+$`\varepsilon(\gamma_{\delta})` is given by the even-$`c` Kronecker form; the exponents sum to
+$`6 k (d - 1)` modulo $`24`. -/
 private theorem etaQuotientMultiplier_eq_symb_of_odd {N : ℕ} {r : ℕ → ℤ} {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
     (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ) {γ : SL(2, ℤ)}
@@ -224,9 +248,9 @@ private theorem etaQuotientMultiplier_eq_symb_of_odd {N : ℕ} {r : ℕ → ℤ}
     e24_congr hsum, e24_mul, e24_twelve_mul_eq_χ₄, prod_kroneckerSym_div_left hk γ ht ht0, symb,
     kroneckerSym_neg_one_left_of_odd ⟨v, hv⟩, hv, mul_comm]
 
-/-- **The multiplier of an eta quotient, for `c ≥ 0` and even `d`.** Then `c`, `N` and every
-`δ ∣ N` are odd, each `ε(γ_δ)` is given by the odd-`c` Kronecker form, and the exponents sum to a
-multiple of `24`. -/
+/-- *The multiplier of an eta quotient, for $`c \ge 0` and even $`d`.* Then $`c`, {lean}`N` and
+every $`\delta \mid N` are odd, each $`\varepsilon(\gamma_{\delta})` is given by the odd-$`c`
+Kronecker form, and the exponents sum to a multiple of $`24`. -/
 private theorem etaQuotientMultiplier_eq_symb_of_even {N : ℕ} {r : ℕ → ℤ} {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
     (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ) {γ : SL(2, ℤ)}
@@ -258,8 +282,9 @@ private theorem etaQuotientMultiplier_eq_symb_of_even {N : ℕ} {r : ℕ → ℤ
     e24_congr hsum, e24_zero, mul_one, prod_kroneckerSym_div_right hk γ ht ht_pos,
     symb_eq_prod_of_odd hNo hk hA]
 
-/-- **The multiplier of an eta quotient, for `c ≥ 0`.** If `c = N t` with `t ≥ 0`, then
-`∏_δ ε(γ_δ) ^ r δ = (-1 / d) ^ k ∏_δ (δ / d) ^ r δ`. -/
+/-- *The multiplier of an eta quotient, for $`c \ge 0`.* If $`c = N t` with $`t \ge 0`, then
+$`\prod_{\delta} \varepsilon(\gamma_{\delta})^r \delta = (-1 / d)^k \prod_{\delta} (\delta / d)^r \delta`.
+-/
 private theorem etaQuotientMultiplier_eq_symb_of_nonneg {N : ℕ} {r : ℕ → ℤ} {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
     (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ) {γ : SL(2, ℤ)}
@@ -269,7 +294,8 @@ private theorem etaQuotientMultiplier_eq_symb_of_nonneg {N : ℕ} {r : ℕ → �
   · exact etaQuotientMultiplier_eq_symb_of_even hk h24 h24' hγ ht ht0 hde
   · exact etaQuotientMultiplier_eq_symb_of_odd hk h24 h24' hγ ht ht0 hdo
 
-/-- `((-1) ^ k ∏_δ δ ^ r δ / -d) = (-1) ^ k ((-1) ^ k ∏_δ δ ^ r δ / d)` for `d ≠ 0`. -/
+/-- Writing $`a = (-1)^k \prod_{\delta} \delta^{r(\delta)}`, $`(a / -d) = (-1)^k (a / d)` for
+$`d \ne 0`. -/
 private theorem symb_neg (N : ℕ) (r : ℕ → ℤ) (k : ℤ) {d : ℤ} (hd : d ≠ 0) :
     symb N r k (-d) = (-1) ^ k * symb N r k d := by
   have h1 : kroneckerSym (-1) (-d) = -kroneckerSym (-1) d := by
@@ -282,9 +308,10 @@ private theorem symb_neg (N : ℕ) (r : ℕ → ℤ) (k : ℤ) {d : ℤ} (hd : d
   rw [neg_eq_neg_one_mul (kroneckerSym (-1) d : ℂ), mul_zpow]
   ring
 
-/-- **The multiplier of an eta quotient on `Γ₀(N)`**:
-`∏_δ ε(γ_δ) ^ r δ = (-1 / d) ^ k ∏_δ (δ / d) ^ r δ`. For `c < 0` we pass to `-γ = (-1) γ`, whose
-multiplier is `(-i) ^ (2 k) = (-1) ^ k` times that of `γ`. -/
+/-- *The multiplier of an eta quotient on $`\Gamma_0(N)`*:
+$`\prod_{\delta} \varepsilon(\gamma_{\delta})^r \delta = (-1 / d)^k \prod_{\delta} (\delta / d)^r \delta`.
+For $`c < 0` we pass to $`-\gamma = (-1) \gamma`, whose multiplier is $`(-i)^{2 k} = (-1)^k` times
+that of {lean}`γ`. -/
 private theorem etaQuotientMultiplier_eq_symb {N : ℕ} {r : ℕ → ℤ} {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
     (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ) {γ : SL(2, ℤ)}
@@ -317,10 +344,13 @@ private theorem etaQuotientMultiplier_eq_symb {N : ℕ} {r : ℕ → ℤ} {k : �
     · rw [symb_neg N r k hd, ← mul_assoc, ← mul_zpow, neg_one_mul, neg_neg, one_zpow, one_mul]
   rw [← hsymb, ← h, ← mul_assoc, ← mul_zpow, neg_one_mul, neg_neg, one_zpow, one_mul]
 
-/-- **The transformation law of an eta quotient on `Γ₀(N)`** (Ono, Theorem 1.64). Let
-`f = ∏_{δ ∣ N} η(δ τ) ^ r δ` with `∑_δ r δ = 2 k`, `∑_δ δ r δ ≡ 0` and `∑_δ (N / δ) r δ ≡ 0`
-modulo `24`. Then for `γ = (a b; c d) ∈ Γ₀(N)`, `f ∣[k] γ = χ(d) f`, where
-`χ(d) = ((-1) ^ k ∏_δ δ ^ r δ / d) = (-1 / d) ^ k ∏_δ (δ / d) ^ r δ` is the Kronecker symbol. -/
+/-- *The transformation law of an eta quotient on $`\Gamma_0(N)`* (Ono, Theorem 1.64). Let
+$`f = \prod_{\delta \mid N} \eta(\delta \tau)^r \delta` with $`\sum_{\delta} r \delta = 2 k`,
+$`\sum_{\delta} \delta r \delta \equiv 0` and $`\sum_{\delta} (N / \delta) r \delta \equiv 0` modulo
+$`24`. Then for $`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_0(N)`,
+$`f \mid[k] \gamma = \chi(d) f`, where
+$`\chi(d) = ((-1)^k \prod_{\delta} \delta^r \delta / d) = (-1 / d)^k \prod_{\delta} (\delta / d)^r \delta`
+is the Kronecker symbol. -/
 theorem etaQuotient_slash_eq_smul {N : ℕ} {r : ℕ → ℤ} {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
     (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ) {γ : SL(2, ℤ)}
@@ -335,8 +365,10 @@ theorem etaQuotient_slash_eq_smul {N : ℕ} {r : ℕ → ℤ} {k : ℤ}
 
 /-! ### The character of an eta quotient -/
 
-/-- The Kronecker-symbol value is periodic modulo `N` on integers prime to `N`: the multipliers
-of `(a b; N d)` and `(a b; N d) Tʲ` are `χ(d)` and `χ(d + N j)`, and that of `Tʲ` is `1`. -/
+/-- The Kronecker-symbol value is periodic modulo {lean}`N` on integers prime to {lean}`N`: the
+multipliers of $`\begin{pmatrix} a & b \\ N & d \end{pmatrix}` and
+$`\begin{pmatrix} a & b \\ N & d \end{pmatrix} T^j` are $`\chi(d)` and $`\chi(d + N j)`, and that of
+$`T^j` is $`1`. -/
 private theorem symb_eq_of_intCast_eq {N : ℕ} {r : ℕ → ℤ} {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
     (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ) {d d' : ℤ}
@@ -365,8 +397,8 @@ private theorem symb_eq_of_intCast_eq {N : ℕ} {r : ℕ → ℤ} {k : ℤ}
         etaQuotientMultiplier_eq_symb hk h24 h24' (Subgroup.mul_mem _ hγ hT)
     _ = symb N r k d' := by rw [h11]
 
-/-- The Kronecker-symbol value is multiplicative on integers prime to `N`, since the multiplier
-is. -/
+/-- The Kronecker-symbol value is multiplicative on integers prime to {lean}`N`, since the
+multiplier is. -/
 private theorem symb_mul {N : ℕ} {r : ℕ → ℤ} {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
     (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ) {d₁ d₂ : ℤ}
@@ -396,9 +428,10 @@ private theorem symb_ne_zero {N : ℕ} (r : ℕ → ℤ) (k : ℤ) {d : ℤ} (hd
   exact (hd.symm.of_isCoprime_of_dvd_left
     (Int.natCast_dvd_natCast.mpr (Nat.dvd_of_mem_divisors hδ)))
 
-/-- **The character of an eta quotient**: the character `d ↦ ((-1) ^ k ∏_δ δ ^ r δ / d)` modulo
-`N`, under the congruence conditions of `etaQuotient_slash_eq_smul`, which make the Kronecker
-symbol periodic modulo `N` on integers prime to `N`. Its values are `etaQuotientChar_apply`. -/
+/-- *The character of an eta quotient*: the character
+$`d \mapsto ((-1)^k \prod_{\delta} \delta^r \delta / d)` modulo {lean}`N`, under the congruence
+conditions of {name}`etaQuotient_slash_eq_smul`, which make the Kronecker symbol periodic modulo
+{lean}`N` on integers prime to {lean}`N`. Its values are {forward}`etaQuotientChar_apply`. -/
 noncomputable def etaQuotientChar (N : ℕ) [NeZero N] (r : ℕ → ℤ) (k : ℤ)
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
     (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ) : (ZMod N)ˣ →* ℂˣ where
@@ -416,8 +449,8 @@ noncomputable def etaQuotientChar (N : ℕ) [NeZero N] (r : ℕ → ℤ) (k : �
     exact symb_eq_of_intCast_eq hk h24 h24'
       (Nat.isCoprime_iff_coprime.mpr (ZMod.val_coe_unit_coprime (u * v))) (by simp)
 
-/-- The value of the character of an eta quotient at the class of an integer `d` prime to `N`:
-`χ(d) = (-1 / d) ^ k ∏_δ (δ / d) ^ r δ`. -/
+/-- The value of the character of an eta quotient at the class of an integer {lean}`d` prime to
+{lean}`N`: $`\chi(d) = (-1 / d)^k \prod_{\delta} (\delta / d)^r \delta`. -/
 theorem etaQuotientChar_apply {N : ℕ} [NeZero N] {r : ℕ → ℤ} {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
     (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ) (u : (ZMod N)ˣ) {d : ℤ}
@@ -427,8 +460,8 @@ theorem etaQuotientChar_apply {N : ℕ} [NeZero N] {r : ℕ → ℤ} {k : ℤ}
   symb_eq_of_intCast_eq hk h24 h24' (Nat.isCoprime_iff_coprime.mpr (ZMod.val_coe_unit_coprime u))
     (by simp [hd])
 
-/-- The character of an eta quotient takes values in every subring of `ℂ`, including the
-image of `ℤ`. Integer exponents of either sign are allowed. -/
+/-- The character of an eta quotient takes values in every subring of $`\mathbb{C}`, including the
+image of $`\mathbb{Z}`. Integer exponents of either sign are allowed. -/
 @[simp high]
 theorem etaQuotientChar_mem {N : ℕ} [NeZero N] {r : ℕ → ℤ} {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
@@ -446,7 +479,8 @@ theorem etaQuotientChar_mem {N : ℕ} [NeZero N] {r : ℕ → ℤ} {k : ℤ}
   rw [etaQuotientChar_apply hk h24 h24' u (d := (u.val.val : ℤ)) (by simp)]
   exact R.mul_mem (hpow _ _) (R.prod_mem fun _ _ ↦ hpow _ _)
 
-/-- **An eta quotient is `χ`-invariant on `Γ₀(N)`** for its character `χ = etaQuotientChar`. -/
+/-- *An eta quotient is $`\chi`-invariant on $`\Gamma_0(N)`* for its character
+{forward_lean}`χ = etaQuotientChar`. -/
 theorem etaQuotient_mem_functionCharSpace {N : ℕ} [NeZero N] {r : ℕ → ℤ} {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
     (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ) :
@@ -459,12 +493,12 @@ theorem etaQuotient_mem_functionCharSpace {N : ℕ} [NeZero N] {r : ℕ → ℤ}
 
 /-! ### Eta quotients as modular forms -/
 
-/-- **The eta-quotient criterion, modular forms** (Ono, Theorem 1.64). Under the congruence
-conditions of `etaQuotient_slash_eq_smul`, an eta quotient whose order at every cusp is
-nonnegative is a modular form of weight `k` on `Γ₁(N)`; it lies in `M_k(N, χ)` for its character
-`χ = etaQuotientChar` (`etaQuotientModularForm_mem_modFormCharSpace`). Since the order at a cusp
-`a / c` depends only on `gcd(N, c)` (`etaQuotientOrder_gcd`), the orders at the divisors of `N`
-suffice. -/
+/-- *The eta-quotient criterion, modular forms* (Ono, Theorem 1.64). Under the congruence conditions
+of {name}`etaQuotient_slash_eq_smul`, an eta quotient whose order at every cusp is nonnegative is a
+modular form of weight {lean}`k` on $`\Gamma_1(N)`; it lies in $`M_k(N, \chi)` for its character
+{forward_lean}`χ = etaQuotientChar` ({forward}`etaQuotientModularForm_mem_modFormCharSpace`). Since
+the order at a cusp $`a / c` depends only on $`\gcd(N, c)` ({name}`etaQuotientOrder_gcd`), the
+orders at the divisors of {lean}`N` suffice. -/
 noncomputable def etaQuotientModularForm (N : ℕ) [NeZero N] (r : ℕ → ℤ) (k : ℤ)
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
     (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ)
@@ -481,7 +515,7 @@ noncomputable def etaQuotientModularForm (N : ℕ) [NeZero N] (r : ℕ → ℤ) 
     exact fun γ _ ↦ (isBoundedAtImInfty_etaQuotient_slash_iff N r hk γ).mpr
       ((forall_etaQuotientOrder_iff N r).mpr hord _)
 
-/-- The underlying function of `etaQuotientModularForm` is the eta quotient. -/
+/-- The underlying function of {name}`etaQuotientModularForm` is the eta quotient. -/
 @[simp]
 theorem coe_etaQuotientModularForm (N : ℕ) [NeZero N] (r : ℕ → ℤ) (k : ℤ)
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
@@ -499,7 +533,8 @@ theorem etaQuotientModularForm_ne_zero (N : ℕ) [NeZero N] (r : ℕ → ℤ) (k
   etaQuotient_ne_zero N r UpperHalfPlane.I.im_pos <| by
     simpa using DFunLike.congr_fun h UpperHalfPlane.I
 
-/-- The eta quotient lies in `M_k(N, χ)` for its character `χ = etaQuotientChar`. -/
+/-- The eta quotient lies in $`M_k(N, \chi)` for its character {forward_lean}`χ = etaQuotientChar`.
+-/
 theorem etaQuotientModularForm_mem_modFormCharSpace (N : ℕ) [NeZero N] (r : ℕ → ℤ) (k : ℤ)
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
     (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ)
@@ -508,10 +543,10 @@ theorem etaQuotientModularForm_mem_modFormCharSpace (N : ℕ) [NeZero N] (r : �
       modFormCharSpace k (etaQuotientChar N r k hk h24 h24') :=
   (coe_mem_functionCharSpace_iff _ _ _).mp (etaQuotient_mem_functionCharSpace hk h24 h24')
 
-/-- **The eta-quotient criterion, cusp forms** (Ono, Theorem 1.64). Under the congruence
-conditions of `etaQuotient_slash_eq_smul`, an eta quotient whose order at every cusp is positive
-is a cusp form of weight `k` on `Γ₁(N)`; it lies in `S_k(N, χ)` for its character
-`χ = etaQuotientChar` (`etaQuotientCuspForm_mem_cuspFormCharSpace`). -/
+/-- *The eta-quotient criterion, cusp forms* (Ono, Theorem 1.64). Under the congruence conditions of
+{name}`etaQuotient_slash_eq_smul`, an eta quotient whose order at every cusp is positive is a cusp
+form of weight {lean}`k` on $`\Gamma_1(N)`; it lies in $`S_k(N, \chi)` for its character
+{forward_lean}`χ = etaQuotientChar` ({forward}`etaQuotientCuspForm_mem_cuspFormCharSpace`). -/
 noncomputable def etaQuotientCuspForm (N : ℕ) [NeZero N] (r : ℕ → ℤ) (k : ℤ)
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
     (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ)
@@ -528,7 +563,7 @@ noncomputable def etaQuotientCuspForm (N : ℕ) [NeZero N] (r : ℕ → ℤ) (k 
     exact fun γ _ ↦ (isZeroAtImInfty_etaQuotient_slash_iff N r hk γ).mpr
       ((forall_etaQuotientOrder_iff N r).mpr hord _)
 
-/-- The underlying function of `etaQuotientCuspForm` is the eta quotient. -/
+/-- The underlying function of {name}`etaQuotientCuspForm` is the eta quotient. -/
 @[simp]
 theorem coe_etaQuotientCuspForm (N : ℕ) [NeZero N] (r : ℕ → ℤ) (k : ℤ)
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
@@ -546,7 +581,8 @@ theorem etaQuotientCuspForm_ne_zero (N : ℕ) [NeZero N] (r : ℕ → ℤ) (k : 
   etaQuotient_ne_zero N r UpperHalfPlane.I.im_pos <| by
     simpa using DFunLike.congr_fun h UpperHalfPlane.I
 
-/-- The eta quotient lies in `S_k(N, χ)` for its character `χ = etaQuotientChar`. -/
+/-- The eta quotient lies in $`S_k(N, \chi)` for its character {forward_lean}`χ = etaQuotientChar`.
+-/
 theorem etaQuotientCuspForm_mem_cuspFormCharSpace (N : ℕ) [NeZero N] (r : ℕ → ℤ) (k : ℤ)
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
     (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ)

@@ -20,28 +20,34 @@ import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Wind
 import TauCeti.Analysis.Contour.LogDerivFTC
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Deriv
 
+set_option doc.verso true
+
 /-!
-# The winding number of the boundary contour at `ρ + 1`
+# The winding number of the boundary contour at $`\rho + 1`
 
 The generalized winding number of the truncated-fundamental-domain boundary about the
-corner `ρ + 1` is `-1/6`. Over the corner-excised parameter ranges the logarithmic integral
-of the shifted contour `t ↦ fdBoundary H t - (ρ + 1)` telescopes piece by piece through the
-boundary-tolerant logarithmic fundamental theorem, and the `ε`-excision of the principal
-value collapses to exactly those ranges with asymmetric half-widths — linear
-`δ_L(ε) = ε/(H - √3/2)` on the vertical side and chord-matched
-`δ_R(ε) = 12/π·arcsin(ε/2)` on the arc side. Both endpoint distances are then exactly `ε`,
-the log-norm parts cancel, and only the corner's interior angle `π/3` survives the limit.
+corner $`\rho + 1` is $`-1/6`. Over the corner-excised parameter ranges the logarithmic integral
+of the shifted contour
+{forward_lean (ns := TauCeti.ModularForm)}`fun t ↦ fdBoundary H t - ((UpperHalfPlane.ρ : ℂ) + 1)`
+telescopes piece by piece through the boundary-tolerant logarithmic fundamental theorem, and the
+$`\varepsilon`-excision of the principal value collapses to exactly those ranges with asymmetric
+half-widths — linear $`\delta_L(\varepsilon) = \varepsilon/(H - \sqrt{3}/2)` on the vertical side
+and chord-matched $`\delta_R(\varepsilon) = \tfrac{12}{\pi}\arcsin(\varepsilon/2)` on the arc side.
+Both endpoint distances are then exactly $`\varepsilon`, the log-norm parts cancel, and only the
+corner's interior angle $`\pi/3` survives the limit.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.hasCauchyPVAt_fdBoundary_rho_add_one` (the principal value `-πi/3`).
-* `TauCeti.ModularForm.windingNumber_fdBoundary_rho_add_one` (the winding number `-1/6`).
+* {forward}`TauCeti.ModularForm.hasCauchyPVAt_fdBoundary_rho_add_one` (the principal value
+  $`-\pi i/3`).
+* {forward}`TauCeti.ModularForm.windingNumber_fdBoundary_rho_add_one` (the winding number
+  $`-1/6`).
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/WindingWeights/RhoPlusOne.lean`) this file ports
-  onto the current Mathlib pin.
+* [AINTLIB LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development (its winding-weights file for the corner $`\rho + 1`) this file ports onto the
+  current Mathlib pin.
 * N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a generalized
   Residue Theorem*, arXiv:1808.00997.
 -/
@@ -59,7 +65,7 @@ namespace ModularForm
 
 variable {H δL δR : ℝ}
 
-/-- The right-vertical piece `[0, 1-δ_L]` of the telescope at `ρ + 1`, stopping short of
+/-- The right-vertical piece $`[0, 1-\delta_L]` of the telescope at $`\rho + 1`, stopping short of
 the corner. -/
 private lemma telescope_rho_add_one_piece_right_vertical (hH : Real.sqrt 3 / 2 < H)
     (hδL : 0 < δL) (hδL1 : δL ≤ 1) :
@@ -97,7 +103,7 @@ private lemma telescope_rho_add_one_piece_right_vertical (hH : Real.sqrt 3 / 2 <
     (congrArg (· - ((UpperHalfPlane.ρ : ℂ) + 1)) (heval 0 (left_mem_Icc.mpr hab)))
     (congrArg (· - ((UpperHalfPlane.ρ : ℂ) + 1)) (heval (1 - δL) (right_mem_Icc.mpr hab)))
 
-/-- The first arc piece `[1+δ_R, 2]` of the telescope at `ρ + 1`, starting past the
+/-- The first arc piece $`[1+\delta_R, 2]` of the telescope at $`\rho + 1`, starting past the
 corner. -/
 private lemma telescope_rho_add_one_piece_arc_first (H : ℝ) (hδR : 0 < δR) (hδR1 : δR < 1) :
     IntervalIntegrable
@@ -135,7 +141,7 @@ private lemma telescope_rho_add_one_piece_arc_first (H : ℝ) (hδR : 0 < δR) (
     (congrArg (· - ((UpperHalfPlane.ρ : ℂ) + 1)) (heval (1 + δR) (left_mem_Icc.mpr hab)))
     (congrArg (· - ((UpperHalfPlane.ρ : ℂ) + 1)) (heval 2 (right_mem_Icc.mpr hab)))
 
-/-- The second arc piece `[2, 3]` of the telescope at `ρ + 1`, over which the shifted contour
+/-- The second arc piece $`[2, 3]` of the telescope at $`\rho + 1`, over which the shifted contour
 meets the branch cut at the right endpoint. -/
 private lemma telescope_rho_add_one_piece_arc_second (H : ℝ) :
     IntervalIntegrable
@@ -175,8 +181,8 @@ private lemma telescope_rho_add_one_piece_arc_second (H : ℝ) :
     (congrArg (· - ((UpperHalfPlane.ρ : ℂ) + 1)) (heval 2 (left_mem_Icc.mpr (by norm_num))))
     (congrArg (· - ((UpperHalfPlane.ρ : ℂ) + 1)) (heval 3 (right_mem_Icc.mpr (by norm_num))))
 
-/-- The left-vertical piece `[3, 4]` of the telescope at `ρ + 1`, over which the shifted contour
-leaves the branch cut at the left endpoint. -/
+/-- The left-vertical piece $`[3, 4]` of the telescope at $`\rho + 1`, over which the shifted
+contour leaves the branch cut at the left endpoint. -/
 private lemma telescope_rho_add_one_piece_left_vertical (hH : Real.sqrt 3 / 2 < H) :
     IntervalIntegrable
       (fun t ↦ deriv (fun s ↦ fdBoundary H s - ((UpperHalfPlane.ρ : ℂ) + 1)) t /
@@ -214,7 +220,7 @@ private lemma telescope_rho_add_one_piece_left_vertical (hH : Real.sqrt 3 / 2 < 
     (congrArg (· - ((UpperHalfPlane.ρ : ℂ) + 1)) (heval 3 (left_mem_Icc.mpr (by norm_num))))
     (congrArg (· - ((UpperHalfPlane.ρ : ℂ) + 1)) (heval 4 (right_mem_Icc.mpr (by norm_num))))
 
-/-- The ceiling piece `[4, 5]` of the telescope at `ρ + 1`. -/
+/-- The ceiling piece $`[4, 5]` of the telescope at $`\rho + 1`. -/
 private lemma telescope_rho_add_one_piece_ceiling (hH : Real.sqrt 3 / 2 < H) :
     IntervalIntegrable
       (fun t ↦ deriv (fun s ↦ fdBoundary H s - ((UpperHalfPlane.ρ : ℂ) + 1)) t /
@@ -246,10 +252,10 @@ private lemma telescope_rho_add_one_piece_ceiling (hH : Real.sqrt 3 / 2 < H) :
     (congrArg (· - ((UpperHalfPlane.ρ : ℂ) + 1)) (heval 4 (left_mem_Icc.mpr (by norm_num))))
     (congrArg (· - ((UpperHalfPlane.ρ : ℂ) + 1)) (heval 5 (right_mem_Icc.mpr (by norm_num))))
 
-/-- **The logarithmic telescope at `ρ + 1`**: over the corner-excluded ranges the
+/-- *The logarithmic telescope at $`\rho + 1`*: over the corner-excluded ranges the
 logarithmic integral of the shifted contour is integrable and evaluates to the
 difference of the endpoint logarithms beside the corner — the branch-cut touch at
-`t = 3` passes through the principal logarithm without a jump. -/
+$`t = 3` passes through the principal logarithm without a jump. -/
 private theorem ftc_logDeriv_telescope_rho_add_one (H : ℝ) (hH : Real.sqrt 3 / 2 < H) {δL δR : ℝ}
     (hδL : 0 < δL) (hδL1 : δL ≤ 1) (hδR : 0 < δR) (hδR1 : δR < 1) :
     IntervalIntegrable
@@ -302,7 +308,7 @@ private lemma lt_norm_fdBoundary_sub_rho_add_one_arc_of_far (harc : t ∈ Icc (1
     exact mul_lt_mul_of_pos_right hfar (by positivity)
   linarith
 
-/-- Left of the excised corner, the contour keeps distance more than `ε` from `ρ + 1`. -/
+/-- Left of the excised corner, the contour keeps distance more than {lean}`ε` from $`\rho + 1`. -/
 private lemma lt_norm_of_far_left_rho_add_one (hH : Real.sqrt 3 / 2 < H) (hd : 0 < δ)
     (hlin : δ * (H - Real.sqrt 3 / 2) = ε) (ht : t ∈ Ico (0 : ℝ) (1 - δ)) :
     ε < ‖fdBoundary H t - ((UpperHalfPlane.ρ : ℂ) + 1)‖ := by
@@ -311,8 +317,8 @@ private lemma lt_norm_of_far_left_rho_add_one (hH : Real.sqrt 3 / 2 < H) (hd : 0
     abs_of_nonneg (mul_nonneg (by linarith [ht.2]) (by linarith))]
   exact mul_lt_mul_of_pos_right (by linarith [ht.2]) (by linarith)
 
-/-- Right of the excised corner, the contour keeps distance more than `ε` from
-`ρ + 1`. -/
+/-- Right of the excised corner, the contour keeps distance more than {lean}`ε` from
+$`\rho + 1`. -/
 private lemma lt_norm_of_far_right_rho_add_one (hε₁ : ε < 1)
     (hεH : ε < H - Real.sqrt 3 / 2) (hd : 0 < δ) (hd1 : δ < 1)
     (h2sin : 2 * Real.sin (δ * (Real.pi / 12)) = ε) (ht : t ∈ Ioc (1 + δ : ℝ) 5) :
@@ -330,7 +336,7 @@ private lemma lt_norm_of_far_right_rho_add_one (hε₁ : ε < 1)
           (le_abs_self _).trans
             (norm_fdBoundary_sub_rho_add_one_segment5 (H := H) ht4.le)
 
-/-- Over the excised corner, the contour stays within distance `ε` of `ρ + 1`. -/
+/-- Over the excised corner, the contour stays within distance {lean}`ε` of $`\rho + 1`. -/
 private lemma norm_le_of_near_rho_add_one {δL δR : ℝ} (hH : Real.sqrt 3 / 2 < H)
     (hδL1 : δL ≤ 1) (hlin : δL * (H - Real.sqrt 3 / 2) = ε)
     (hδR1 : δR < 1) (h2sin : 2 * Real.sin (δR * (Real.pi / 12)) = ε)
@@ -345,9 +351,9 @@ private lemma norm_le_of_near_rho_add_one {δL δR : ℝ} (hH : Real.sqrt 3 / 2 
     exact norm_fdBoundary_sub_rho_add_one_arc_le H ⟨h1.le, by linarith [ht.2]⟩
       (by linarith) (by linarith [ht.2])
 
-/-- **The excision collapse at `ρ + 1`**: for small `ε`, the `ε`-excised index integrand
-of the boundary contour about `ρ + 1` is interval integrable, and its integral is
-exactly `-πi/3 - arcsin(ε/2)·i`. -/
+/-- *The excision collapse at $`\rho + 1`*: for small {lean}`ε`, the {lean}`ε`-excised index
+integrand of the boundary contour about $`\rho + 1` is interval integrable, and its integral is
+exactly $`-\pi i/3 - \arcsin(\varepsilon/2) \cdot i`. -/
 private lemma truncated_integral_spec_rho_add_one (hH : Real.sqrt 3 / 2 < H) (hε : 0 < ε)
     (hε₁ : ε < 1) (hεH : ε < H - Real.sqrt 3 / 2)
     (hε₃ : ε < 2 * Real.sin (Real.pi / 12)) :
@@ -395,9 +401,9 @@ private lemma truncated_integral_spec_rho_add_one (hH : Real.sqrt 3 / 2 < H) (h�
   push_cast
   ring
 
-/-- **The principal value at `ρ + 1`**: the Cauchy principal value of the index
-integrand of the boundary contour about the corner `ρ + 1` is `-πi/3` — the corner's
-interior angle `π/3`, taken clockwise. -/
+/-- *The principal value at $`\rho + 1`*: the Cauchy principal value of the index
+integrand of the boundary contour about the corner $`\rho + 1` is $`-\pi i/3` — the corner's
+interior angle $`\pi/3`, taken clockwise. -/
 theorem hasCauchyPVAt_fdBoundary_rho_add_one (hH : Real.sqrt 3 / 2 < H) :
     Contour.HasCauchyPVAt (fdBoundary H) 0 5
       (fun z ↦ (z - ((UpperHalfPlane.ρ : ℂ) + 1))⁻¹) ((UpperHalfPlane.ρ : ℂ) + 1)
@@ -436,9 +442,9 @@ theorem hasCauchyPVAt_fdBoundary_rho_add_one (hH : Real.sqrt 3 / 2 < H) :
     simpa [Real.arcsin_zero] using (hc.tendsto 0).mono_left nhdsWithin_le_nhds
   exact Contour.HasCauchyPVAt.of_tendsto hcont (eventually_of_mem hIoo hspec)
 
-/-- **The winding number of the boundary contour at `ρ + 1` is `-1/6`**: the corner
-`ρ + 1` sits on the contour with interior angle `π/3` — the gap between the one-sided
-argument limits `π/2` and `5π/6` — and the clockwise traversal turns that into `-1/6`. -/
+/-- *The winding number of the boundary contour at $`\rho + 1` is $`-1/6`*: the corner
+$`\rho + 1` sits on the contour with interior angle $`\pi/3` — the gap between the one-sided
+argument limits $`\pi/2` and $`5\pi/6` — and the clockwise traversal turns that into $`-1/6`. -/
 @[simp]
 theorem windingNumber_fdBoundary_rho_add_one (hH : Real.sqrt 3 / 2 < H) :
     Contour.windingNumber (fdBoundary H) 0 5 ((UpperHalfPlane.ρ : ℂ) + 1) =

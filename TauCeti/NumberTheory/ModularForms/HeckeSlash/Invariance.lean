@@ -6,45 +6,58 @@ Authors: Chris Birkbeck
 module
 
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Reindex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The slash sum of a `Γ₁`-invariant function is `Γ₂`-invariant
+# The slash sum of a $`\Gamma_1`-invariant function is $`\Gamma_2`-invariant
 
-`heckeSlashSum` is a sum over *chosen* coset representatives, and `HeckeSlash/Basic.lean` records
-that on a general `f : ℍ → ℂ` the value depends on those choices. This file proves the theorem
-that repairs it: if `f` is invariant under the weight-`k` slash action of `Γ₁`, then
-`heckeSlashSum k D f` is invariant under that of `Γ₂`.
+{forward_lean (ns := HeckeRing.GL2)}`heckeSlashSum` is a sum over _chosen_ coset representatives,
+and {module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Basic` records that on a general
+$`f : \mathbb{H} \to \mathbb{C}` the value depends on those choices. This file proves the theorem
+that repairs it: if $`f` is invariant under the weight-$`k` slash action of $`\Gamma_1`, then
+$`\operatorname{heckeSlashSum}(k, D, f)` is invariant under that of $`\Gamma_2`.
 
-That is the content of Shimura's Proposition 3.37 — right multiplication by `γ ∈ Γ₂` merely
-**permutes** the right cosets `Γ₁ aᵥ` of the decomposition, so the sum is unchanged. Concretely
-`aᵥ γ = δ τᵥ⁻¹ γ = δ (γ⁻¹ τᵥ)⁻¹`, so the permutation is `v ↦ γ⁻¹ • v` for the action of `Γ₂` on
-`Γ₂ ⧸ (Γ₂ ∩ δ⁻¹Γ₁δ)` — `MulAction.toPerm` at `γ⁻¹` — and the per-summand step is
-`slash_rightCosetRep_of_mem_right` from `HeckeSlash/Reindex.lean`.
+That is the content of Shimura's Proposition 3.37 — right multiplication by $`\gamma \in \Gamma_2`
+merely *permutes* the right cosets $`\Gamma_1 a_v` of the decomposition, so the sum is unchanged.
+Concretely $`a_v \gamma = \delta \tau_v^{-1} \gamma = \delta (\gamma^{-1} \tau_v)^{-1}`, so the
+permutation is $`v \mapsto \gamma^{-1} \cdot v` for the action of $`\Gamma_2` on
+$`\Gamma_2 / (\Gamma_2 \cap \delta^{-1}\Gamma_1\delta)` — {name}`MulAction.toPerm` at $`\gamma^{-1}`
+— and the per-summand step is
+{name (full := HeckeRing.GL2.slash_rightCosetRep_of_mem_right)}`slash_rightCosetRep_of_mem_right`
+from {module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Reindex`.
 
-⚠ The two groups are different: the hypothesis is invariance under `Γ₁` and the conclusion is
-invariance under `Γ₂`. They agree on a diagonal triple `HeckeCoset Δ Γ Γ`, which is where the
-Hecke operators live, but nothing here needs them to.
+⚠ The two groups are different: the hypothesis is invariance under $`\Gamma_1` and the conclusion is
+invariance under $`\Gamma_2`. They agree on a diagonal triple
+$`\operatorname{HeckeCoset}(\Delta, \Gamma, \Gamma)`, which is where the Hecke operators live, but
+nothing here needs them to.
 
 ## Main results
 
-* `HeckeRing.GL2.heckeSlashSum_slash_invariant`: for `γ ∈ Γ₂` and `Γ₁`-invariant `f`,
-  `heckeSlashSum k D f ∣[k] γ = heckeSlashSum k D f`.
+* {forward}`HeckeRing.GL2.heckeSlashSum_slash_invariant`: for $`\gamma \in \Gamma_2` and
+  $`\Gamma_1`-invariant $`f`,
+  $`\operatorname{heckeSlashSum}(k, D, f) \mid_k \gamma = \operatorname{heckeSlashSum}(k, D, f)`.
 
 ## Provenance
 
-The statement corresponds to `heckeSlash_slash_invariant` in the AINTLIB `LeanModularForms`
-project ([`LeanModularForms/HeckeRIngs/GL2/HeckeAction.lean`](https://github.com/CBirkbeck/AINTLIB),
-commit `2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0, Chris Birkbeck), lines 198–246,
-together with its helper `tRep_mul_eq_transpose`. No code is transcribed: that proof permutes a
-*left*-coset index by transposing, so it holds only where every group in sight is transpose-stable
-— level one — while the argument below is Shimura's own and quantifies over `γ ∈ Γ₂` at an
-arbitrary triple. As in `Reindex.lean`, invariance is carried under the rational slash action
-rather than routed through a real subgroup, so AINTLIB's `mem_SL_exists_H` bridge is not needed.
+The statement corresponds to the source's slash-invariance theorem in the AINTLIB LeanModularForms
+project ([LeanModularForms/HeckeRIngs/GL2/HeckeAction.lean](https://github.com/CBirkbeck/AINTLIB),
+commit [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0, Chris Birkbeck),
+lines 198–246, together with its helper lemma on transposing coset representatives. No code is
+transcribed: that proof permutes a _left_-coset index by transposing, so it holds only where every
+group in sight is transpose-stable — level one — while the argument below is Shimura's own and
+quantifies over $`\gamma \in \Gamma_2` at an arbitrary triple. As in
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Reindex`, invariance is carried under the
+rational slash action rather than routed through a real subgroup, so AINTLIB's SL-membership bridge
+is not needed.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.4, Proposition 3.37.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.4, Proposition 3.37.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -60,16 +73,19 @@ variable (k : ℤ) {Δ : Submonoid (GL (Fin 2) ℚ)} {Γ₁ Γ₂ : Subgroup (GL
 
 attribute [local instance] fintypeDecompQuotient
 
-/-- **The slash sum of a `Γ₁`-invariant function is `Γ₂`-invariant.** For `f` invariant under the
-weight-`k` slash action of `Γ₁` and `γ ∈ Γ₂`,
-`heckeSlashSum k D f ∣[k] γ = heckeSlashSum k D f`.
+/-- *The slash sum of a {lean}`Γ₁`-invariant function is {lean}`Γ₂`-invariant.* For {lean}`f`
+invariant under the weight-{lean}`k` slash action of {lean}`Γ₁` and $`\gamma \in \Gamma_2`,
+{lean}`heckeSlashSum k D f ∣[k] γ = heckeSlashSum k D f`.
 
-The proof is Shimura's — right multiplication by `γ` permutes the summands — and the permutation
-is `MulAction.toPerm` applied to `γ⁻¹`, acting on the right-coset index `Γ₂ ⧸ (Γ₂ ∩ δ⁻¹Γ₁δ)`.
+The proof is Shimura's — right multiplication by {lean}`γ` permutes the summands — and the
+permutation is {name}`MulAction.toPerm` applied to $`\gamma^{-1}`, acting on the right-coset index
+$`\Gamma_2 / (\Gamma_2 \cap \delta^{-1}\Gamma_1\delta)`.
 
-⚠ This proves invariance of the sum formed from the representatives `D.out` and `v.out` that
-`heckeSlashSum` fixes. That sums formed from *different* choices of representatives agree is a
-separate theorem, `heckeSlashSum_eq_sum_of_rightCosets` in `HeckeSlash/Independence.lean`. -/
+⚠ This proves invariance of the sum formed from the representatives {lean}`D.out` and
+{name}`Quotient.out` of $`v` that {name}`heckeSlashSum` fixes. That sums formed from _different_
+choices of representatives agree is a separate theorem,
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.Independence")}`HeckeRing.GL2.heckeSlashSum_eq_sum_of_rightCosets`
+in {Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Independence`. -/
 theorem heckeSlashSum_slash_invariant (f : ℍ → ℂ) (hf : ∀ δ ∈ Γ₁, f ∣[k] δ = f)
     {γ : GL (Fin 2) ℚ} (hγ : γ ∈ Γ₂) :
     heckeSlashSum k D f ∣[k] γ = heckeSlashSum k D f := by

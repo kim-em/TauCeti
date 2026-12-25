@@ -12,14 +12,18 @@ import Mathlib.Geometry.Manifold.Algebra.Monoid
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Trace
 
+set_option doc.verso true
+
 /-!
 # The unitary slash for Hilbert modular forms
 
-The unitary normalization uses the positive real power of the determinant at each place
-with exponent `k w / 2`, as in the transformation law of the LMFDB knowl `mf.hilbert`.
-The denominator has integral exponent even at odd weights. We keep the notation `f ∣[k] g`
-for the arithmetic normalization of Dembélé and Voight, *Explicit methods for Hilbert
-modular forms*, §7 (7.10), and write `unitarySlash k g f` for the other right action.
+The unitary normalization uses the positive real power of the determinant at each place with
+exponent $`k(w)/2`, as in the transformation law of the LMFDB knowl
+[mf.hilbert](https://www.lmfdb.org/knowledge/show/mf.hilbert). The denominator has integral exponent
+even at odd weights. We keep the notation $`f \mid[k] g` for the arithmetic normalization of Dembélé
+and Voight, *Explicit methods for Hilbert modular forms*, §7 (7.10), and write
+{forward}`TauCeti.HilbertModularForm.unitarySlash` applied to $`k`, $`g` and $`f` for the other
+right action.
 
 The ratio of the two multipliers is a power of the field norm of the determinant.
 The two transformation laws therefore agree on groups whose determinants are units of the
@@ -40,7 +44,7 @@ section Unitary
 
 variable [IsTotallyReal F]
 
-/-- The unitary multiplier at weight `k`, with real determinant powers. -/
+/-- The unitary multiplier at weight {lean}`k`, with real determinant powers. -/
 noncomputable def unitarySlashFactor (k : Weight F) (g : gl2Pos F) (z : UpperHalfSpace F) : ℂ :=
   ∏ w, ((w.realEmbedding (det₀ g) ^ ((k w : ℝ) / 2) : ℝ) : ℂ) *
     denom (w.toGLReal g.val) (z w) ^ (-k w)
@@ -86,7 +90,7 @@ theorem isHolomorphic_unitarySlashFactor (k : Weight F) (g : gl2Pos F) :
   refine contMDiff_finsetProd fun w _ ↦ contMDiff_const.mul ?_
   exact (contMDiff_denom_zpow _ _).comp (contMDiff_apply (i := w))
 
-/-- The unitary slash by `g` as a complex-linear operator on functions. -/
+/-- The unitary slash by {lean}`g` as a complex-linear operator on functions. -/
 noncomputable def unitarySlash (k : Weight F) (g : gl2Pos F) :
     Module.End ℂ (UpperHalfSpace F → ℂ) :=
   LinearMap.pi fun z ↦ unitarySlashFactor k g z • LinearMap.proj (g • z)
@@ -155,8 +159,8 @@ theorem slashFactor_eq_mul_unitarySlashFactor (k : Weight F) (g : gl2Pos F)
   rw [← mul_assoc, ← Complex.ofReal_mul, ← Real.rpow_add (hp w), hexp, Real.rpow_intCast,
     Complex.ofReal_zpow]
 
-/-- **Comparison of the slash normalizations.** The arithmetic slash is the unitary slash
-times the determinant norm raised to `(k₀ - 2) / 2`. -/
+/-- *Comparison of the slash normalizations.* The arithmetic slash is the unitary slash
+times the determinant norm raised to $`(k_0 - 2) / 2`. -/
 theorem slash_eq_smul_unitarySlash (k : Weight F) (g : gl2Pos F) (f : UpperHalfSpace F → ℂ) :
     f ∣[k] g =
       (((Algebra.norm ℚ (det₀ g) : ℝ) ^ (((k.top : ℝ) - 2) / 2) : ℝ) : ℂ) •
@@ -194,7 +198,7 @@ theorem slash_eq_unitarySlash_iff (k : Weight F) (g : gl2Pos F) (f : UpperHalfSp
     · simp [h]
 
 /-- The arithmetic and unitary slashes agree when the determinant is a unit of the ring
-of integers. Total positivity follows from membership in `gl2Pos F`. -/
+of integers. Total positivity follows from membership in {lean}`gl2Pos F`. -/
 theorem slash_eq_unitarySlash_of_det₀_eq_unit (k : Weight F) {g : gl2Pos F}
     {u : (𝓞 F)ˣ} (hu : det₀ g = ((u : 𝓞 F) : F)) (f : UpperHalfSpace F → ℂ) :
     f ∣[k] g = unitarySlash k g f := by
@@ -216,7 +220,7 @@ end Comparison
 
 section Height
 
-/-- The weighted height of a function at `z`. Its square gives the density of the
+/-- The weighted height of a function at {lean}`z`. Its square gives the density of the
 squared Petersson norm with respect to hyperbolic measure. -/
 noncomputable def weightedHeight (k : Weight F) (f : UpperHalfSpace F → ℂ)
     (z : UpperHalfSpace F) : ℝ :=
@@ -263,7 +267,7 @@ theorem continuous_weightedHeight (k : Weight F) {f : UpperHalfSpace F → ℂ} 
 variable [IsTotallyReal F]
 
 /-- The norm of the unitary multiplier accounts exactly for the change in the product
-of imaginary parts with exponents `k w / 2`. -/
+of imaginary parts with exponents $`k(w)/2`. -/
 theorem norm_unitarySlashFactor_mul_prod_im_rpow (k : Weight F) (g : gl2Pos F)
     (z : UpperHalfSpace F) :
     ‖unitarySlashFactor k g z‖ * (∏ w, (z w).im ^ ((k w : ℝ) / 2)) =

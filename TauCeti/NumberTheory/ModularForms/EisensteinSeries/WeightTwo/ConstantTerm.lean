@@ -8,42 +8,48 @@ module
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Basic
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Character
 public import TauCeti.NumberTheory.ModularForms.Cusps.LevelRaise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant terms of weight-two Eisenstein series at the cusps
 
 This file computes the constant terms at every cusp of the weight-two Eisenstein series that
-generate the Eisenstein part of `M₂(N, χ)`: the corrected series `E₂(z) - t E₂(tz)`, which
-replaces the trivial pair of characters, and the series with characters `G₂^{ψ,φ}` and their level
-raises `G₂^{ψ,φ,t}` for the other pairs.
+generate the Eisenstein part of $`M_2(N, \chi)`: the corrected series $`E_2(z) - t E_2(tz)`, which
+replaces the trivial pair of characters, and the series with characters $`G_2^{\psi,\varphi}` and
+their level raises $`G_2^{\psi,\varphi,t}` for the other pairs.
 
-For `t > 0`, the constant term of `E₂(z) - t E₂(tz)` at the cusp represented by
-`γ = [a,b;c,d] ∈ SL₂(ℤ)` is `1 - gcd(c,t)²/t`. The formula includes infinity (`c = 0`) and holds
-without a squarefree-level assumption.
+For $`t > 0`, the constant term of $`E_2(z) - t E_2(tz)` at the cusp represented by
+$`\gamma = [a,b;c,d] \in \operatorname{SL}_2(\mathbb{Z})` is $`1 - \gcd(c,t)^2/t`. The formula
+includes infinity ($`c = 0`) and holds without a squarefree-level assumption.
 
-For a weight `W : (Fin 2 → ZMod N) → ℂ`, the weighted weight-two series `G₂^W` has, at the cusp
-`a / c`, the constant term `∑_{n ∈ ℤ} W(-n c, n a) n⁻² - N⁻² (∑_x W(x)) · 2 ζ(2)`
-(`TauCeti.EisensteinSeries.valueAtInfty_weightedG2_slash`): the formula of weight `k ≥ 3`
-(`TauCeti.EisensteinSeries.constantTermAt_weightedEisensteinSeriesMF`) corrected by the
-regularization. For a pair `ψ` modulo `u`, `φ` modulo `v` of characters that are not both trivial
-the weight has total mass zero, and the constant term of `G₂^{ψ,φ}` at `a / c` is, as in weight
-`k ≥ 3`, `ψ(-c / v) φ⁻¹(a) ∑_{n ∈ ℤ} ψ(n) φ⁻¹(n) n⁻²` if `v ∣ c` and `0` otherwise. These are
-the boundary vectors to be compared with the image of the constant-term map on `M₂(N, χ)`, which
-satisfies the weight-two residue relation.
+For a weight $`W : (\operatorname{Fin} 2 \to \operatorname{ZMod} N) \to \mathbb{C}`, the weighted
+weight-two series $`G_2^W` has, at the cusp $`a / c`, the constant term
+$`\sum_{n \in \mathbb{Z}} W(-n c, n a) n^{-2} - N^{-2} (\sum_x W(x)) \cdot 2 \zeta(2)`
+({name}`TauCeti.EisensteinSeries.valueAtInfty_weightedG2_slash`): the formula of weight $`k \ge 3`
+({name (scope := "TauCeti.NumberTheory.ModularForms.EisensteinSeries.ConstantTerm")}`TauCeti.EisensteinSeries.constantTermAt_weightedEisensteinSeriesMF`)
+corrected by the regularization. For a pair $`\psi` modulo $`u`, $`\varphi` modulo $`v` of
+characters that are not both trivial the weight has total mass zero, and the constant term of
+$`G_2^{\psi,\varphi}` at $`a / c` is, as in weight $`k \ge 3`,
+$`\psi(-c / v) \varphi^{-1}(a) \sum_{n \in \mathbb{Z}} \psi(n) \varphi^{-1}(n) n^{-2}` if
+$`v \mid c` and $`0` otherwise. These are the boundary vectors to be compared with the image of the
+constant-term map on $`M_2(N, \chi)`, which satisfies the weight-two residue relation.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.constantTermAt_correctedE2`: the constant terms of the corrected
-  series.
-* `TauCeti.EisensteinSeries.constantTermAt_weightedG2MF`: the constant terms of `G₂^W`.
-* `TauCeti.EisensteinSeries.constantTermAt_charG2MF`: the constant terms of `G₂^{ψ,φ}`.
-* `TauCeti.EisensteinSeries.constantTermAt_charG2MFRaise`: the constant terms of `G₂^{ψ,φ,t}`,
-  with the scaling factor `(gcd(c,t)/t)²`.
+* {forward}`TauCeti.EisensteinSeries.constantTermAt_correctedE2`: the constant terms of the
+  corrected series.
+* {forward}`TauCeti.EisensteinSeries.constantTermAt_weightedG2MF`: the constant terms of $`G_2^W`.
+* {forward}`TauCeti.EisensteinSeries.constantTermAt_charG2MF`: the constant terms of
+  $`G_2^{\psi,\varphi}`.
+* {forward}`TauCeti.EisensteinSeries.constantTermAt_charG2MFRaise`: the constant terms of
+  $`G_2^{\psi,\varphi,t}`, with the scaling factor $`(\gcd(c,t)/t)^2`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.2, §4.5
-  and §4.6.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.2,
+  §4.5 and §4.6.
 -/
 
 public noncomputable section
@@ -57,7 +63,7 @@ open _root_.EisensteinSeries
 
 variable (t : ℕ) [NeZero t]
 
-/-- The scaled weight-two translate of `E₂` has limit `gcd(c,t)²/t` at infinity, where `c`
+/-- The scaled weight-two translate of $`E_2` has limit $`\gcd(c,t)^2/t` at infinity, where $`c`
 is the lower-left entry of the integral cusp representative. -/
 lemma tendsto_E2_slash_scaleGL_slash_atImInfty (γ : SL(2, ℤ)) :
     Tendsto ((E2 ∣[(2 : ℤ)] scaleGL t) ∣[(2 : ℤ)] mapGL ℝ γ) atImInfty
@@ -87,8 +93,8 @@ lemma tendsto_E2_slash_scaleGL_slash_atImInfty (γ : SL(2, ℤ)) :
   simp only [one_mul, _root_.zpow_neg, zpow_ofNat]
   field_simp
 
-/-- At the cusp represented by `γ = [a,b;c,d]`, the corrected series tends to
-`1 - gcd(c,t)²/t` after slashing by `γ`. -/
+/-- At the cusp represented by $`\gamma = [a,b;c,d]`, the corrected series tends to
+$`1 - \gcd(c,t)^2/t` after slashing by {lean}`γ`. -/
 lemma tendsto_correctedE2_slash_atImInfty (γ : SL(2, ℤ)) :
     Tendsto (⇑(correctedE2 t) ∣[(2 : ℤ)] mapGL ℝ γ) atImInfty
       (𝓝 (1 - (Int.gcd (γ 1 0) t : ℂ) ^ 2 / t)) := by
@@ -99,8 +105,8 @@ lemma tendsto_correctedE2_slash_atImInfty (γ : SL(2, ℤ)) :
   rw [SL_slash, Matrix.SpecialLinearGroup.coe_GL_eq_mapGL] at h
   simpa only [Pi.sub_def] using h
 
-/-- **The constant term of the corrected weight-two Eisenstein series at every cusp.**
-For `γ = [a,b;c,d]`, it is `1 - gcd(c,t)²/t`, including infinity (`c = 0`). -/
+/-- *The constant term of the corrected weight-two Eisenstein series at every cusp.*
+For $`\gamma = [a,b;c,d]`, it is $`1 - \gcd(c,t)^2/t`, including infinity ($`c = 0`). -/
 @[simp high]
 theorem constantTermAt_correctedE2 (γ : SL(2, ℤ)) :
     constantTermAt γ (correctedE2 t) =
@@ -114,9 +120,10 @@ section Character
 
 variable {N : ℕ} [NeZero N]
 
-/-- **The constant term of a weighted weight-two series at every cusp.** At the cusp
-represented by `γ = !![a, b; c, d] ∈ SL₂(ℤ)`, the constant term of `G₂^W` is
-`∑_{n ∈ ℤ} W(-n c, n a) n⁻² - N⁻² (∑_x W(x)) · 2 ζ(2)`. -/
+/-- *The constant term of a weighted weight-two series at every cusp.* At the cusp represented by
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}_2(\mathbb{Z})`, the
+constant term of $`G_2^W` is
+$`\sum_{n \in \mathbb{Z}} W(-n c, n a) n^{-2} - N^{-2} (\sum_x W(x)) \cdot 2 \zeta(2)`. -/
 theorem constantTermAt_weightedG2MF (W : (Fin 2 → ZMod N) → ℂ) (γ : SL(2, ℤ)) :
     constantTermAt γ (weightedG2MF W) =
       ∑' n : ℤ, W ((↑) ∘ ![-(n * γ 1 0), n * γ 0 0]) * (n : ℂ) ^ (-2 : ℤ) -
@@ -127,10 +134,12 @@ theorem constantTermAt_weightedG2MF (W : (Fin 2 → ZMod N) → ℂ) (γ : SL(2,
 
 variable {u v : ℕ} (ψ : DirichletCharacter ℂ u) (φ : DirichletCharacter ℂ v)
 
-/-- **The constant term of the weight-two Eisenstein series with character at every cusp.** For
-`ψ` modulo `u` and `φ` modulo `v`, not both trivial, with `u v ∣ N`, and
-`γ = !![a, b; c, d] ∈ SL₂(ℤ)`, the constant term of `G₂^{ψ,φ}` at the cusp `a / c` is
-`ψ(-c / v) φ⁻¹(a) ∑_{n ∈ ℤ} ψ(n) φ⁻¹(n) n⁻²` if `v ∣ c`, and `0` otherwise. -/
+/-- *The constant term of the weight-two Eisenstein series with character at every cusp.* For
+{lean}`ψ` modulo {lean}`u` and {lean}`φ` modulo {lean}`v`, not both trivial, with $`u v \mid N`, and
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}_2(\mathbb{Z})`, the
+constant term of $`G_2^{\psi,\varphi}` at the cusp $`a / c` is
+$`\psi(-c / v) \varphi^{-1}(a) \sum_{n \in \mathbb{Z}} \psi(n) \varphi^{-1}(n) n^{-2}` if
+$`v \mid c`, and $`0` otherwise. -/
 theorem constantTermAt_charG2MF (huv : u * v ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1) (γ : SL(2, ℤ)) :
     constantTermAt γ (charG2MF ψ φ huv) =
       if (v : ℤ) ∣ γ 1 0 then
@@ -144,10 +153,11 @@ theorem constantTermAt_charG2MF (huv : u * v ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1) 
     valueAtInfty_weightedG2_slash, sum_charWeight_eq_zero ψ φ huv h, mul_zero, zero_mul, sub_zero,
     tsum_charWeight_mul_zpow ψ φ huv]
 
-/-- **The constant term of a raised weight-two Eisenstein series with character at every cusp.**
-For `ψ` and `φ` not both trivial, at the cusp `a / c` put `g = gcd(c, t)`. The constant term of
-`G₂^{ψ,φ}(tz)` is `(g/t)²` times `ψ(-c/(gv)) φ⁻¹(ta/g) ∑ₙ ψ(n) φ⁻¹(n) n⁻²` when `v ∣ c/g`, and
-is zero otherwise. The integer divisions are exact in the nonvanishing branch. -/
+/-- *The constant term of a raised weight-two Eisenstein series with character at every cusp.* For
+{lean}`ψ` and {lean}`φ` not both trivial, at the cusp $`a / c` put $`g = \gcd(c, t)`. The constant
+term of $`G_2^{\psi,\varphi}(tz)` is $`(g/t)^2` times
+$`\psi(-c/(gv)) \varphi^{-1}(ta/g) \sum_n \psi(n) \varphi^{-1}(n) n^{-2}` when $`v \mid c/g`, and is
+zero otherwise. The integer divisions are exact in the nonvanishing branch. -/
 theorem constantTermAt_charG2MFRaise {t : ℕ} (htuv : t * (u * v) ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1)
     (γ : SL(2, ℤ)) :
     constantTermAt γ (charG2MFRaise ψ φ t htuv) =

@@ -11,6 +11,9 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBounda
 import TauCeti.Analysis.Complex.HalfPlaneUnbounded
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.UnboundedComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Winding of the fundamental-domain boundary: the exterior
@@ -22,31 +25,34 @@ component of the contour's complement, where the winding number vanishes. Togeth
 five determinations package as null-homology of the boundary contour in the truncated
 fundamental domain, the exterior input to the valence-formula residue count.
 
-The file also carries the arc-excision geometry shared by the corner winding computations
-at `i`, at `ρ` and at `ρ + 1`. Each excises a parameter window around its corner and needs
-that window's chord to be exactly the excision radius `ε`. The half-width realising this for
-a radius below the corner chord `2·sin(π/12)` is stated once here rather than three times.
+The file also carries the arc-excision geometry shared by the corner winding computations at $`i`,
+at $`\rho` and at $`\rho + 1`. Each excises a parameter window around its corner and needs that
+window's chord to be exactly the excision radius $`\varepsilon`. The half-width realising this for a
+radius below the corner chord $`2\cdot\sin(\pi/12)` is stated once here rather than three times.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.windingNumber_fdBoundary_eq_zero_of_im_lt`: points below the
+* {forward}`TauCeti.ModularForm.windingNumber_fdBoundary_eq_zero_of_im_lt`: points below the
   corner height wind zero, with the analogous determinations on the other sides
-  (`_of_half_lt_re`, `_of_re_lt_neg_half`, `_of_lt_im`) and in the unit disc
-  (`_of_norm_lt_one`).
-* `TauCeti.ModularForm.isNullHomologous_fdBoundary`: the packaged null-homology.
-* `TauCeti.ModularForm.fdBoundaryArcExcisionHalfWidth`: the parameter half-width whose
-  chord along the arc is a prescribed `ε` below the corner chord, characterised under that
-  bound by `TauCeti.ModularForm.fdBoundaryArcExcisionHalfWidth_pos_and_lt_one_and_two_mul_sin_eq`.
+  ({forward}`TauCeti.ModularForm.windingNumber_fdBoundary_eq_zero_of_half_lt_re`,
+  {forward}`TauCeti.ModularForm.windingNumber_fdBoundary_eq_zero_of_re_lt_neg_half` and
+  {forward}`TauCeti.ModularForm.windingNumber_fdBoundary_eq_zero_of_lt_im`) and in the unit disc
+  ({forward}`TauCeti.ModularForm.windingNumber_fdBoundary_eq_zero_of_norm_lt_one`).
+* {forward}`TauCeti.ModularForm.isNullHomologous_fdBoundary`: the packaged null-homology.
+* {forward}`TauCeti.ModularForm.fdBoundaryArcExcisionHalfWidth`: the parameter half-width whose
+  chord along the arc is a prescribed $`\varepsilon` below the corner chord, characterised under
+  that bound by
+  {forward}`TauCeti.ModularForm.fdBoundaryArcExcisionHalfWidth_pos_and_lt_one_and_two_mul_sin_eq`.
 
 ## References
 
 The truncated-contour strategy follows the fundamental-domain boundary development of
-AINTLIB's `LeanModularForms` (`ForMathlib/FDBoundary.lean`, `FDBoundaryH.lean`,
-`FDBoundaryPath.lean`); the winding transport is Tau Ceti's Hungerbühler–Wasem machinery.
+AINTLIB's LeanModularForms (ForMathlib/FDBoundary.lean, FDBoundaryH.lean,
+FDBoundaryPath.lean); the winding transport is Tau Ceti's Hungerbühler–Wasem machinery.
 
 The arc-excision geometry is not from those files: it is extracted from the same project's
-winding-value development (`ForMathlib/ValenceFormula/WindingWeights/I.lean`, `Rho.lean` and
-`RhoPlusOne.lean`), where each corner computation built its own chord-matched half-width.
+winding-value development (ForMathlib/ValenceFormula/WindingWeights/I.lean, Rho.lean and
+RhoPlusOne.lean), where each corner computation built its own chord-matched half-width.
 It is stated once here so the three share it.
 -/
 
@@ -186,38 +192,41 @@ theorem isNullHomologous_fdBoundary (hH : 1 ≤ H) :
 
 
 
-/-- **The chord-matched excision half-width.** The parameter half-width whose chord along
-the unit-circle arc is the excision radius `ε`.
+/-- *The chord-matched excision half-width.* The parameter half-width whose chord along
+the unit-circle arc is the excision radius {lean}`ε`.
 
-The chord identity `2·sin(δ·π/12) = ε` holds throughout `|ε| ≤ 2`, the range on which
-`Real.arcsin` inverts the sine, and fails beyond it because `Real.arcsin` saturates.
-`fdBoundaryArcExcisionHalfWidth_pos_and_lt_one_and_two_mul_sin_eq` nonetheless assumes the narrower
-`0 < ε < 2·sin(π/12)`: that is the range the excision arguments need, because it also places
-the half-width strictly between `0` and `1`, inside the corner's own arc window. -/
+The chord identity $`2\cdot\sin(\delta\cdot\pi/12) = \varepsilon` holds throughout
+$`|\varepsilon| \le 2`, the range on which {name}`Real.arcsin` inverts the sine, and fails beyond it
+because {name}`Real.arcsin` saturates.
+{forward}`fdBoundaryArcExcisionHalfWidth_pos_and_lt_one_and_two_mul_sin_eq` nonetheless assumes the
+narrower $`0 < \varepsilon < 2\cdot\sin(\pi/12)`: that is the range the excision arguments need,
+because it also places the half-width strictly between $`0` and $`1`, inside the corner's own arc
+window. -/
 noncomputable def fdBoundaryArcExcisionHalfWidth (ε : ℝ) : ℝ := 12 / Real.pi * Real.arcsin (ε / 2)
 
 /-- The chord-matched excision half-width, unfolded. -/
 @[simp] lemma fdBoundaryArcExcisionHalfWidth_def (ε : ℝ) :
     fdBoundaryArcExcisionHalfWidth ε = 12 / Real.pi * Real.arcsin (ε / 2) := (rfl)
 
-/-- The half-width is exactly the angle `arcsin (ε / 2)` once scaled by the corner's angular
-unit `π / 12`. This is the shape in which the half-width enters the sine identity below, the
-excised arc away from the corners, and the excised integrals at `ρ` and `ρ + 1`.
+/-- The half-width is exactly the angle $`\operatorname{arcsin}(\varepsilon / 2)` once scaled by the
+corner's angular unit $`\pi / 12`. This is the shape in which the half-width enters the sine
+identity below, the excised arc away from the corners, and the excised integrals at {name}`ρ` and
+$`\rho + 1`.
 
-AINTLIB gives the same fact its own name at the corner `i`, where the angular unit is
-`5π / 12`: `half_angle_arcsinDelta` in `LeanModularForms/ForMathlib/CrossingAtI.lean`
+AINTLIB gives the same fact its own name at the corner $`i`, where the angular unit is
+$`5\pi / 12`: its half-angle arcsin lemma in LeanModularForms/ForMathlib/CrossingAtI.lean
 (github.com/CBirkbeck/AINTLIB, Apache-2.0). -/
 lemma fdBoundaryArcExcisionHalfWidth_mul_pi_div_twelve (ε : ℝ) :
     fdBoundaryArcExcisionHalfWidth ε * (Real.pi / 12) = Real.arcsin (ε / 2) := by
   rw [fdBoundaryArcExcisionHalfWidth_def]
   field_simp
 
-/-- **The chord-matched excision half-width does what it is for.** For an excision radius `ε`
-below the corner chord `2·sin(π/12)`, the half-width lies strictly between `0` and `1` and
-reproduces `ε` as its own chord: `2·sin(δ·π/12) = ε`.
+/-- *The chord-matched excision half-width does what it is for.* For an excision radius {lean}`ε`
+below the corner chord $`2\cdot\sin(\pi/12)`, the half-width lies strictly between $`0` and $`1` and
+reproduces {lean}`ε` as its own chord: $`2\cdot\sin(\delta\cdot\pi/12) = \varepsilon`.
 
-This is the trigonometric content shared by the excision constructions at `i`, at `ρ` and at
-`ρ + 1`; it needs no upper bound on `ε` beyond the chord bound. -/
+This is the trigonometric content shared by the excision constructions at $`i`, at {name}`ρ` and at
+$`\rho + 1`; it needs no upper bound on {lean}`ε` beyond the chord bound. -/
 lemma fdBoundaryArcExcisionHalfWidth_pos_and_lt_one_and_two_mul_sin_eq {ε : ℝ} (hε : 0 < ε)
     (hε₃ : ε < 2 * Real.sin (Real.pi / 12)) :
     0 < fdBoundaryArcExcisionHalfWidth ε ∧ fdBoundaryArcExcisionHalfWidth ε < 1 ∧

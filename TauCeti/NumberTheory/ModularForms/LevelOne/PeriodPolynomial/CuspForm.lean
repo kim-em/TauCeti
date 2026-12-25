@@ -10,61 +10,69 @@ public import TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Map
 import TauCeti.NumberTheory.Modular.Relations
 import TauCeti.NumberTheory.ModularForms.ModularSymbols.Manin
 import TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period polynomial of a level-one cusp form
 
-Let `f` be a cusp form of weight `k = w + 2` on `SL(2, ℤ)`. Its **period polynomial** is the
-binary form of degree `w`
+Let $`f` be a cusp form of weight $`k = w + 2` on $`\operatorname{SL}(2, \mathbb{Z})`. Its *period
+polynomial* is the binary form of degree $`w`
 
-`r_f(X, Y) = ∫₀^{i∞} f(τ) (X - τY)ʷ dτ`,
+$`r_f(X, Y) = \int_0^{i\infty} f(\tau) (X - \tau Y)^w \, d\tau`,
 
 whose coefficients are, up to binomial coefficients and signs, the periods
-`∫₀^{i∞} f(τ) τʲ dτ`, `0 ≤ j ≤ w`. Here it is built from the period map on modular symbols of
-level one: the functional `P ↦ ∫₀^{i∞} f(τ) P(τ, 1) dτ` on binary forms is the period map of `f`
-evaluated on the symbols `{∞, 0} ⊗ P`, and `r_f` is the binary form attached to this functional
-by `TauCeti.binaryFormDual`.
+$`\int_0^{i\infty} f(\tau) \tau^j \, d\tau`, $`0 \le j \le w`. Here it is built from the period map
+on modular symbols of level one: the functional
+$`P \mapsto \int_0^{i\infty} f(\tau) P(\tau, 1) \, d\tau` on binary forms is the period map of $`f`
+evaluated on the symbols $`\{\infty, 0\} \otimes P`, and $`r_f` is the binary form attached to this
+functional by {name}`TauCeti.binaryFormDual`.
 
-The relations among modular symbols become relations among period polynomials. Since the period
-map of `f` sends the symbol `{g∞, g0} ⊗ P` to the period of `P ∣ g`, the two-term and three-term
-Manin relations say that `r_f` is killed by `1 + S` and by `1 + U + U²`: the period polynomial lies
-in the period-polynomial space `W_w`. Since the symbols `{g∞, g0} ⊗ P` span the modular symbols,
-`r_f` determines all the periods of `f`, so the injectivity of the period map makes `f ↦ r_f`
-injective. This is the map `S_k(SL(2, ℤ)) → W_w` of the Eichler–Shimura theory, and
-`TauCeti.periodPolynomial` is stated with codomain `W_w`.
+The relations among modular symbols become relations among period polynomials. Since the period map
+of $`f` sends the symbol $`\{g\infty, g0\} \otimes P` to the period of $`P \mid g`, the two-term and
+three-term Manin relations say that $`r_f` is killed by $`1 + S` and by $`1 + U + U^2`: the period
+polynomial lies in the period-polynomial space $`W_w`. Since the symbols
+$`\{g\infty, g0\} \otimes P` span the modular symbols, $`r_f` determines all the periods of $`f`, so
+the injectivity of the period map makes $`f \mapsto r_f` injective. This is the map
+$`S_k(\operatorname{SL}(2, \mathbb{Z})) \to W_w` of the Eichler–Shimura theory, and
+{forward}`TauCeti.periodPolynomial` is stated with codomain $`W_w`.
 
-Its even and odd parts `r_f^± = (r_f(X, Y) ± r_f(-X, Y)) / 2`, the components of `r_f` in the
-eigenspaces `W_w^±` of the parity involution `P(X, Y) ↦ P(-X, Y)`, are the even and odd period
-polynomials of `f`. Together with the dimension count `dim W_w = dim M_k + dim S_k` of
-`TauCeti.NumberTheory.ModularForms.LevelOne.PeriodPolynomial.Finrank`, they are what compare `W_w`
-with the spaces of modular forms in the period-polynomial approach to the Eichler–Selberg trace
-formula.
+Its even and odd parts $`r_f^\pm = (r_f(X, Y) \pm r_f(-X, Y)) / 2`, the components of $`r_f` in the
+eigenspaces $`W_w^\pm` of the parity involution $`P(X, Y) \mapsto P(-X, Y)`, are the even and odd
+period polynomials of $`f`. Together with the dimension count $`\dim W_w = \dim M_k + \dim S_k` of
+{module -checked}`TauCeti.NumberTheory.ModularForms.LevelOne.PeriodPolynomial.Finrank`, they are
+what compare $`W_w` with the spaces of modular forms in the period-polynomial approach to the
+Eichler–Selberg trace formula.
 
 ## Main definitions
 
-* `TauCeti.periodPolynomial hk`: the `ℂ`-linear map `f ↦ r_f` from cusp forms of weight
-  `k = w + 2` on `SL(2, ℤ)` to the period-polynomial space `W_w`.
-* `TauCeti.evenPeriodPolynomial hk`, `TauCeti.oddPeriodPolynomial hk`: the `ℂ`-linear maps
-  `f ↦ r_f^±` to the even and odd period polynomials `W_w^±`.
+* {forward}`TauCeti.periodPolynomial` applied to hk: the $`\mathbb{C}`-linear map $`f \mapsto r_f`
+  from cusp forms of weight $`k = w + 2` on $`\operatorname{SL}(2, \mathbb{Z})` to the
+  period-polynomial space $`W_w`.
+* {forward}`TauCeti.evenPeriodPolynomial` applied to hk, {forward}`TauCeti.oddPeriodPolynomial`
+  applied to hk: the $`\mathbb{C}`-linear maps $`f \mapsto r_f^\pm` to the even and odd period
+  polynomials $`W_w^\pm`.
 
 ## Main results
 
-* `TauCeti.eval_periodPolynomial`: `r_f(x, y) = ∫₀^{i∞} f(τ) (x - τy)ʷ dτ`.
-* `TauCeti.coe_periodPolynomial_eq_binaryFormDual`: `r_f` is the binary form attached to the
-  period map of `f` on the symbols `{∞, 0} ⊗ P`.
-* `TauCeti.periodPolynomial_injective`: `f ↦ r_f` is injective.
-* `TauCeti.coe_evenPeriodPolynomial_add_coe_oddPeriodPolynomial`: `r_f = r_f^+ + r_f^-`.
-* `TauCeti.binaryFormMonomialBasis_repr_evenPeriodPolynomial`,
-  `TauCeti.binaryFormMonomialBasis_repr_oddPeriodPolynomial`: the coordinates of `r_f^+` and
-  `r_f^-` in the monomial basis are those of `r_f` at even and at odd exponents of `X`.
+* {forward}`TauCeti.eval_periodPolynomial`:
+  $`r_f(x, y) = \int_0^{i\infty} f(\tau) (x - \tau y)^w \, d\tau`.
+* {forward}`TauCeti.coe_periodPolynomial_eq_binaryFormDual`: $`r_f` is the binary form attached to
+  the period map of $`f` on the symbols $`\{\infty, 0\} \otimes P`.
+* {forward}`TauCeti.periodPolynomial_injective`: $`f \mapsto r_f` is injective.
+* {forward}`TauCeti.coe_evenPeriodPolynomial_add_coe_oddPeriodPolynomial`: $`r_f = r_f^+ + r_f^-`.
+* {forward}`TauCeti.binaryFormMonomialBasis_repr_evenPeriodPolynomial`,
+  {forward}`TauCeti.binaryFormMonomialBasis_repr_oddPeriodPolynomial`: the coordinates of $`r_f^+`
+  and $`r_f^-` in the monomial basis are those of $`r_f` at even and at odd exponents of $`X`.
 
 ## References
 
-* W. Kohnen and D. Zagier, *Modular forms with rational periods*, in *Modular Forms*
+* W. Kohnen and D. Zagier, _Modular forms with rational periods_, in _Modular Forms_
   (R. A. Rankin, ed.), Ellis Horwood, 1984, 197–249, §1.
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §2.
-* Y. I. Manin, *Periods of parabolic forms and p-adic Hecke series*, Mat. Sb. **92** (1973),
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §2.
+* Y. I. Manin, _Periods of parabolic forms and p-adic Hecke series_, Mat. Sb. *92* (1973),
   378–401, §1.
 -/
 
@@ -78,8 +86,8 @@ namespace TauCeti
 
 variable {k : ℤ} {w : ℕ}
 
-/-- A level-one cusp form, viewed as a cusp form for the image of `⊤ : Subgroup SL(2, ℤ)`, the
-group for which `TauCeti.ModularSymbols.periodMap` is stated. -/
+/-- A level-one cusp form, viewed as a cusp form for the image of {lean}`⊤ : Subgroup SL(2, ℤ)`, the
+group for which {name}`TauCeti.ModularSymbols.periodMap` is stated. -/
 private def toTop : CuspForm 𝒮ℒ k →ₗ[ℂ] CuspForm ((⊤ : Subgroup SL(2, ℤ)).map (mapGL ℝ)) k where
   toFun f := CuspForm.mcast rfl f (MonoidHom.range_eq_map _).symm
   map_add' _ _ := rfl
@@ -91,9 +99,10 @@ private theorem toTop_apply (f : CuspForm 𝒮ℒ k) (z : UpperHalfPlane) : toTo
 private theorem toTop_injective : Function.Injective (toTop (k := k)) :=
   fun f g h ↦ CuspForm.ext fun z ↦ by rw [← toTop_apply, h, toTop_apply]
 
-/-- The period polynomial as a binary form of degree `w`, before restricting the codomain to
-`W_w`: the binary form attached by `TauCeti.binaryFormDual` to the functional
-`P ↦ ∫₀^{i∞} f(τ) P(τ, 1) dτ`, the period map of `f` on the modular symbols `{∞, 0} ⊗ P`. -/
+/-- The period polynomial as a binary form of degree {lean}`w`, before restricting the codomain to
+$`W_w`: the binary form attached by {name}`TauCeti.binaryFormDual` to the functional
+$`P \mapsto \int_0^{i\infty} f(\tau) P(\tau, 1) \, d\tau`, the period map of $`f` on the modular
+symbols $`\{\infty, 0\} \otimes P`. -/
 private def periodForm (hk : k = w + 2) :
     CuspForm 𝒮ℒ k →ₗ[ℂ] homogeneousSubmodule (Fin 2) ℂ w :=
   binaryFormDual ℂ w ∘ₗ LinearMap.lcomp ℂ ℂ (symbol ⊤ ∞ ((0 : ℚ) : OnePoint ℚ)) ∘ₗ
@@ -112,7 +121,8 @@ private theorem eval_periodForm (hk : k = w + 2) (f : CuspForm 𝒮ℒ k) (x y :
   ext τ
   simp [periodIntegrand_apply, toTop_apply, mul_comm]
 
-/-- The period functional of `f` at `P ∣ g` is the period map of `f` on the Manin symbol of `g`. -/
+/-- The period functional of {lean}`f` at $`P \mid g` is the period map of {lean}`f` on the Manin
+symbol of {lean}`g`. -/
 private theorem periodMap_symbol_binaryFormRep (hk : k = w + 2) (f : CuspForm 𝒮ℒ k)
     (g : SL(2, ℤ)) (P : homogeneousSubmodule (Fin 2) ℂ w) :
     periodMap ℂ ⊤ hk (toTop f)
@@ -123,22 +133,22 @@ private theorem periodMap_symbol_binaryFormRep (hk : k = w + 2) (f : CuspForm �
   rw [mul_one] at h
   rw [h, maninSymbol_apply, map_one, one_smul, one_smul]
 
-/-- `S⁻¹ = -S`, written so that the two-term Manin relation applies. -/
+/-- $`S^{-1} = -S`, written so that the two-term Manin relation applies. -/
 private theorem S_inv_eq : (S⁻¹ : SL(2, ℤ)) = -1 * S := by
   have hS : S * S = (-1 : SL(2, ℤ)) := S_mul_S_eq
   exact inv_eq_of_mul_eq_one_right (by rw [neg_one_mul, mul_neg, hS, neg_neg])
 
-/-- `U⁻¹ = -U²`, written so that the three-term Manin relation applies. -/
+/-- $`U^{-1} = -U^2`, written so that the three-term Manin relation applies. -/
 private theorem U_inv_eq : ((T * S)⁻¹ : SL(2, ℤ)) = -(1 * (T * S) ^ 2) :=
   inv_eq_of_mul_eq_one_right <| by
     rw [one_mul, mul_neg, ← pow_succ', ModularGroup.T_mul_S_pow_three, neg_neg]
 
-/-- `U⁻² = -U`, written so that the three-term Manin relation applies. -/
+/-- $`U^{-2} = -U`, written so that the three-term Manin relation applies. -/
 private theorem U_inv_mul_U_inv_eq : ((T * S)⁻¹ * (T * S)⁻¹ : SL(2, ℤ)) = -(1 * (T * S)) := by
   rw [U_inv_eq, neg_mul_neg, one_mul, one_mul, ← pow_add, pow_succ,
     ModularGroup.T_mul_S_pow_three, neg_one_mul]
 
-/-- **The period polynomial lies in `W_w`**: `r_f` is killed by `1 + S` and by `1 + U + U²`, the
+/-- *The period polynomial lies in $`W_w`*: $`r_f` is killed by $`1 + S` and by $`1 + U + U^2`, the
 two-term and three-term Manin relations. -/
 private theorem periodForm_mem_periodPolynomials (hk : k = w + 2) (f : CuspForm 𝒮ℒ k) :
     periodForm hk f ∈ periodPolynomials ℂ w := by
@@ -192,18 +202,20 @@ private theorem periodForm_injective (hk : k = w + 2) : Function.Injective (peri
   rw [← periodMap_symbol_binaryFormRep, ← LinearMap.comp_apply, hφ, LinearMap.zero_apply,
     LinearMap.zero_apply]
 
-/-- **The period polynomial** `r_f(X, Y) = ∫₀^{i∞} f(τ) (X - τY)ʷ dτ` of a cusp form `f` of weight
-`k = w + 2` on `SL(2, ℤ)` (`TauCeti.eval_periodPolynomial`), as a `ℂ`-linear map to the
-period-polynomial space `W_w`. It is the binary form attached by `TauCeti.binaryFormDual` to the
-functional `P ↦ ∫₀^{i∞} f(τ) P(τ, 1) dτ`, the period map of `f` on the modular symbols
-`{∞, 0} ⊗ P`; it lies in `W_w` because of the two-term and three-term Manin relations. -/
+/-- *The period polynomial* $`r_f(X, Y) = \int_0^{i\infty} f(\tau) (X - \tau Y)^w \, d\tau` of a
+cusp form $`f` of weight $`k = w + 2` on $`\operatorname{SL}(2, \mathbb{Z})`
+({forward}`TauCeti.eval_periodPolynomial`), as a $`\mathbb{C}`-linear map to the period-polynomial
+space $`W_w`. It is the binary form attached by {name}`TauCeti.binaryFormDual` to the functional
+$`P \mapsto \int_0^{i\infty} f(\tau) P(\tau, 1) \, d\tau`, the period map of $`f` on the modular
+symbols $`\{\infty, 0\} \otimes P`; it lies in $`W_w` because of the two-term and three-term Manin
+relations. -/
 def periodPolynomial (hk : k = w + 2) : CuspForm 𝒮ℒ k →ₗ[ℂ] periodPolynomials ℂ w :=
   (periodForm hk).codRestrict _ (periodForm_mem_periodPolynomials hk)
 
-/-- **The period polynomial through the period map.** For a cusp form `F` for the image of
-`⊤ : Subgroup SL(2, ℤ)` with the same underlying function as `f`, the period polynomial `r_f` is
-the binary form attached by `TauCeti.binaryFormDual` to the functional `P ↦ ⟪F, {∞, 0} ⊗ P⟫` of the
-period map. -/
+/-- *The period polynomial through the period map.* For a cusp form {lean}`F` for the image of
+{lean}`⊤ : Subgroup SL(2, ℤ)` with the same underlying function as {lean}`f`, the period polynomial
+$`r_f` is the binary form attached by {name}`TauCeti.binaryFormDual` to the functional
+$`P \mapsto \langle\!\langle F, \{\infty, 0\} \otimes P \rangle\!\rangle` of the period map. -/
 theorem coe_periodPolynomial_eq_binaryFormDual (hk : k = w + 2) (f : CuspForm 𝒮ℒ k)
     {F : CuspForm ((⊤ : Subgroup SL(2, ℤ)).map (mapGL ℝ)) k} (hF : ⇑F = ⇑f) :
     (periodPolynomial hk f : homogeneousSubmodule (Fin 2) ℂ w) =
@@ -211,7 +223,8 @@ theorem coe_periodPolynomial_eq_binaryFormDual (hk : k = w + 2) (f : CuspForm �
   obtain rfl : F = toTop f := CuspForm.ext fun z ↦ by rw [toTop_apply, ← hF]
   rw [periodPolynomial, LinearMap.codRestrict_apply, periodForm_apply]
 
-/-- **The values of the period polynomial**: `r_f(x, y) = ∫₀^{i∞} f(τ) (x - τy)ʷ dτ`. -/
+/-- *The values of the period polynomial*:
+$`r_f(x, y) = \int_0^{i\infty} f(\tau) (x - \tau y)^w \, d\tau`. -/
 @[simp]
 theorem eval_periodPolynomial (hk : k = w + 2) (f : CuspForm 𝒮ℒ k) (x y : ℂ) :
     eval ![x, y] ((periodPolynomial hk f : homogeneousSubmodule (Fin 2) ℂ w) :
@@ -219,15 +232,16 @@ theorem eval_periodPolynomial (hk : k = w + 2) (f : CuspForm 𝒮ℒ k) (x y : �
       cuspIntegral (fun τ ↦ f τ * (x - τ * y) ^ w) ((0 : ℚ) : OnePoint ℚ) ∞ :=
   eval_periodForm hk f x y
 
-/-- **The period polynomial determines the cusp form**: `f ↦ r_f` is injective. -/
+/-- *The period polynomial determines the cusp form*: $`f \mapsto r_f` is injective. -/
 theorem periodPolynomial_injective (hk : k = w + 2) :
     Function.Injective (periodPolynomial hk) :=
   fun _ _ h ↦ periodForm_injective hk (congrArg Subtype.val h)
 
 /-! ### The even and odd period polynomials -/
 
-/-- The parity involution `P(X, Y) ↦ P(-X, Y)` preserves the period polynomials of cusp forms. For
-even `w` it preserves all of `W_w`; for odd `w` there are no nonzero period polynomials. -/
+/-- The parity involution $`P(X, Y) \mapsto P(-X, Y)` preserves the period polynomials of cusp
+forms. For even {lean}`w` it preserves all of $`W_w`; for odd {lean}`w` there are no nonzero period
+polynomials. -/
 private theorem binaryFormRep_parity_periodPolynomial_mem (hk : k = w + 2) (f : CuspForm 𝒮ℒ k) :
     binaryFormRep ℂ w (op !![-1, 0; 0, 1]) (periodPolynomial hk f) ∈ periodPolynomials ℂ w := by
   rcases Nat.even_or_odd w with hw | hw
@@ -239,8 +253,9 @@ private theorem binaryFormRep_parity_periodPolynomial_mem (hk : k = w + 2) (f : 
     rw [h, map_zero]
     exact zero_mem _
 
-/-- **The even period polynomial** `r_f^+(X, Y) = (r_f(X, Y) + r_f(-X, Y)) / 2` of a cusp form `f`
-of weight `k = w + 2` on `SL(2, ℤ)`, as a `ℂ`-linear map to the even period polynomials `W_w^+`. -/
+/-- *The even period polynomial* $`r_f^+(X, Y) = (r_f(X, Y) + r_f(-X, Y)) / 2` of a cusp form $`f`
+of weight $`k = w + 2` on $`\operatorname{SL}(2, \mathbb{Z})`, as a $`\mathbb{C}`-linear map to the
+even period polynomials $`W_w^+`. -/
 def evenPeriodPolynomial (hk : k = w + 2) : CuspForm 𝒮ℒ k →ₗ[ℂ] evenPeriodPolynomials ℂ w :=
   (((2 : ℂ)⁻¹ • (1 + binaryFormRep ℂ w (op !![-1, 0; 0, 1]))) ∘ₗ
       (periodPolynomials ℂ w).subtype ∘ₗ periodPolynomial hk).codRestrict _ fun f ↦ by
@@ -250,8 +265,9 @@ def evenPeriodPolynomial (hk : k = w + 2) : CuspForm 𝒮ℒ k →ₗ[ℂ] evenP
       one_apply_eq_self]
     rw [_root_.map_smul, map_add, binaryFormRep_parity_involutive, add_comm]
 
-/-- **The odd period polynomial** `r_f^-(X, Y) = (r_f(X, Y) - r_f(-X, Y)) / 2` of a cusp form `f`
-of weight `k = w + 2` on `SL(2, ℤ)`, as a `ℂ`-linear map to the odd period polynomials `W_w^-`. -/
+/-- *The odd period polynomial* $`r_f^-(X, Y) = (r_f(X, Y) - r_f(-X, Y)) / 2` of a cusp form $`f` of
+weight $`k = w + 2` on $`\operatorname{SL}(2, \mathbb{Z})`, as a $`\mathbb{C}`-linear map to the odd
+period polynomials $`W_w^-`. -/
 def oddPeriodPolynomial (hk : k = w + 2) : CuspForm 𝒮ℒ k →ₗ[ℂ] oddPeriodPolynomials ℂ w :=
   (((2 : ℂ)⁻¹ • (1 - binaryFormRep ℂ w (op !![-1, 0; 0, 1]))) ∘ₗ
       (periodPolynomials ℂ w).subtype ∘ₗ periodPolynomial hk).codRestrict _ fun f ↦ by
@@ -261,21 +277,23 @@ def oddPeriodPolynomial (hk : k = w + 2) : CuspForm 𝒮ℒ k →ₗ[ℂ] oddPer
       one_apply_eq_self]
     rw [_root_.map_smul, map_sub, binaryFormRep_parity_involutive, ← neg_sub, smul_neg]
 
-/-- The even period polynomial is `r_f^+ = (r_f + r_f ∣ ε) / 2`, with `ε = !![-1, 0; 0, 1]`. -/
+/-- The even period polynomial is $`r_f^+ = (r_f + r_f \mid \varepsilon) / 2`, with
+{forward_lean}`ε = !![-1, 0; 0, 1]`. -/
 theorem coe_evenPeriodPolynomial (hk : k = w + 2) (f : CuspForm 𝒮ℒ k) :
     (evenPeriodPolynomial hk f : homogeneousSubmodule (Fin 2) ℂ w) =
       (2 : ℂ)⁻¹ • ((periodPolynomial hk f : homogeneousSubmodule (Fin 2) ℂ w) +
         binaryFormRep ℂ w (op !![-1, 0; 0, 1]) (periodPolynomial hk f)) :=
   (rfl)
 
-/-- The odd period polynomial is `r_f^- = (r_f - r_f ∣ ε) / 2`, with `ε = !![-1, 0; 0, 1]`. -/
+/-- The odd period polynomial is $`r_f^- = (r_f - r_f \mid \varepsilon) / 2`, with
+{forward_lean}`ε = !![-1, 0; 0, 1]`. -/
 theorem coe_oddPeriodPolynomial (hk : k = w + 2) (f : CuspForm 𝒮ℒ k) :
     (oddPeriodPolynomial hk f : homogeneousSubmodule (Fin 2) ℂ w) =
       (2 : ℂ)⁻¹ • ((periodPolynomial hk f : homogeneousSubmodule (Fin 2) ℂ w) -
         binaryFormRep ℂ w (op !![-1, 0; 0, 1]) (periodPolynomial hk f)) :=
   (rfl)
 
-/-- **The period polynomial is the sum of its even and odd parts**: `r_f = r_f^+ + r_f^-`. -/
+/-- *The period polynomial is the sum of its even and odd parts*: $`r_f = r_f^+ + r_f^-`. -/
 theorem coe_evenPeriodPolynomial_add_coe_oddPeriodPolynomial (hk : k = w + 2)
     (f : CuspForm 𝒮ℒ k) :
     (evenPeriodPolynomial hk f : homogeneousSubmodule (Fin 2) ℂ w) + oddPeriodPolynomial hk f =
@@ -284,8 +302,8 @@ theorem coe_evenPeriodPolynomial_add_coe_oddPeriodPolynomial (hk : k = w + 2)
     ← two_smul ℂ, smul_smul, inv_mul_cancel₀ two_ne_zero, one_smul]
 
 
-/-- The coordinates of the even period polynomial `r_f^+` in the monomial basis `Xʲ Yʷ⁻ʲ`: those
-of `r_f` at even `j`, and `0` at odd `j`. -/
+/-- The coordinates of the even period polynomial $`r_f^+` in the monomial basis $`X^j Y^{w-j}`:
+those of $`r_f` at even {lean}`j`, and $`0` at odd {lean}`j`. -/
 theorem binaryFormMonomialBasis_repr_evenPeriodPolynomial (hk : k = w + 2) (f : CuspForm 𝒮ℒ k)
     (j : Fin (w + 1)) :
     (binaryFormMonomialBasis ℂ w).repr
@@ -300,8 +318,8 @@ theorem binaryFormMonomialBasis_repr_evenPeriodPolynomial (hk : k = w + 2) (f : 
   · rw [(Nat.not_even_iff_odd.1 hj).neg_one_pow]
     ring
 
-/-- The coordinates of the odd period polynomial `r_f^-` in the monomial basis `Xʲ Yʷ⁻ʲ`: those
-of `r_f` at odd `j`, and `0` at even `j`. -/
+/-- The coordinates of the odd period polynomial $`r_f^-` in the monomial basis $`X^j Y^{w-j}`:
+those of $`r_f` at odd {lean}`j`, and $`0` at even {lean}`j`. -/
 theorem binaryFormMonomialBasis_repr_oddPeriodPolynomial (hk : k = w + 2) (f : CuspForm 𝒮ℒ k)
     (j : Fin (w + 1)) :
     (binaryFormMonomialBasis ℂ w).repr

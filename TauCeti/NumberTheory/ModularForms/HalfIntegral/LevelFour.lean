@@ -12,41 +12,49 @@ import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Index
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.ModularForms.HalfIntegral.Product
 import Mathlib.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Forms of half-integral weight on `Γ₀(4)`: Cohen's basis
+# Forms of half-integral weight on $`\Gamma_0(4)`: Cohen's basis
 
-Let `θ(z) = jacobiTheta (2z) = 1 + 2q + 2q⁴ + ⋯` and let
-`F = ∑_{n odd} σ(n) qⁿ = q + 4q³ + ⋯` be the weight-two form on `Γ₀(4)` of
-`TauCeti.EisensteinSeries.oddSigmaForm`. This file proves Cohen's structure theorem: the forms
-`θ^{2k+1-4j} F^j`, `0 ≤ j ≤ ⌊k/2⌋`, are a basis of the forms of weight `k + 1/2` on `Γ₀(4)`, so
+Let $`\theta(z) = \operatorname{jacobiTheta}(2z) = 1 + 2q + 2q^4 + \cdots` and let
+$`F = \sum_{n \text{ odd}} \sigma(n) q^n = q + 4q^3 + \cdots` be the weight-two form on
+$`\Gamma_0(4)` of {name}`TauCeti.EisensteinSeries.oddSigmaForm`. This file proves Cohen's structure
+theorem: the forms $`\theta^{2k+1-4j} F^j`, $`0 \le j \le \lfloor k/2\rfloor`, are a basis of the
+forms of weight $`k + 1/2` on $`\Gamma_0(4)`, so
 
-  `dim M_{k+1/2}(Γ₀(4)) = ⌊k/2⌋ + 1`.
+  $`\dim M_{k+1/2}(\Gamma_0(4)) = \lfloor k/2\rfloor + 1`.
 
-The forms are independent because `θ^{2k+1-4j} F^j = q^j + O(q^{j+1})`, so the matrix of
-their first `⌊k/2⌋ + 1` Fourier coefficients is unitriangular. They span because, by the Sturm
-bound `TauCeti.HalfIntegralForm.sturmCoeffsₗ_injective` on `Γ₀(4)`, of index `6`, those first
-`⌊k/2⌋ + 1` coefficients determine a form.
+The forms are independent because $`\theta^{2k+1-4j} F^j = q^j + O(q^{j+1})`, so the matrix of their
+first $`\lfloor k/2\rfloor + 1` Fourier coefficients is unitriangular. They span because, by the
+Sturm bound {name}`TauCeti.HalfIntegralForm.sturmCoeffsₗ_injective` on $`\Gamma_0(4)`, of index
+$`6`, those first $`\lfloor k/2\rfloor + 1` coefficients determine a form.
 
 ## Main definitions
 
-* `TauCeti.HalfIntegralForm.cohenForm k j`: the form `θ^{2(k-2j)+1} F^j` of weight `k + 1/2` on
-  `Γ₀(4)`, for `j ≤ ⌊k/2⌋`.
-* `TauCeti.HalfIntegralForm.cohenBasis k`: these forms, as a basis.
+* {forward_lean}`TauCeti.HalfIntegralForm.cohenForm k j`: the form $`\theta^{2(k-2j)+1} F^j` of
+  weight $`k + 1/2` on $`\Gamma_0(4)`, for $`j \le \lfloor k/2\rfloor`.
+* {forward_lean}`TauCeti.HalfIntegralForm.cohenBasis k`: these forms, as a basis.
 
 ## Main results
 
-* `TauCeti.HalfIntegralForm.coeff_cohenForm_of_lt`, `TauCeti.HalfIntegralForm.coeff_cohenForm_self`:
-  `θ^{2(k-2j)+1} F^j = q^j + O(q^{j+1})`.
-* `TauCeti.HalfIntegralForm.sturmLength_Gamma0_four`: on `Γ₀(4)` the Sturm length is `⌊k/2⌋ + 1`.
-* `TauCeti.HalfIntegralForm.linearIndependent_cohenForm`: these forms are linearly independent.
-* `TauCeti.HalfIntegralForm.finrank_four`: `dim M_{k+1/2}(Γ₀(4)) = ⌊k/2⌋ + 1`.
+* {forward}`TauCeti.HalfIntegralForm.coeff_cohenForm_of_lt`,
+  {forward}`TauCeti.HalfIntegralForm.coeff_cohenForm_self`:
+  $`\theta^{2(k-2j)+1} F^j = q^j + O(q^{j+1})`.
+* {forward}`TauCeti.HalfIntegralForm.sturmLength_Gamma0_four`: on $`\Gamma_0(4)` the Sturm length is
+  $`\lfloor k/2\rfloor + 1`.
+* {forward}`TauCeti.HalfIntegralForm.linearIndependent_cohenForm`: these forms are linearly
+  independent.
+* {forward}`TauCeti.HalfIntegralForm.finrank_four`:
+  $`\dim M_{k+1/2}(\Gamma_0(4)) = \lfloor k/2\rfloor + 1`.
 
 ## References
 
 * H. Cohen, *Sums involving the values at negative integers of L-functions of quadratic
-  characters*, Math. Ann. **217** (1975), 271–285.
-* N. Koblitz, *Introduction to Elliptic Curves and Modular Forms*, 2nd ed., Springer GTM 97,
+  characters*, Math. Ann. *217* (1975), 271–285.
+* N. Koblitz, _Introduction to Elliptic Curves and Modular Forms_, 2nd ed., Springer GTM 97,
   1993, Chapter IV, §1, Proposition 4.
 -/
 
@@ -64,34 +72,34 @@ variable {k : ℕ} {Γ : Subgroup SL(2, ℤ)}
 
 /-! ### Cohen's basis -/
 
-/-- `F^j` as a modular form of weight `2j` on `Γ₀(4)`. -/
+/-- $`F^j` as a modular form of weight $`2j` on $`\Gamma_0(4)`. -/
 private noncomputable def oddSigmaPow (j : ℕ) :
     ModularForm ((Gamma0 4).map (mapGL ℝ)) (2 * j : ℕ) :=
   ModularForm.mcast (by push_cast; ring) (EisensteinSeries.oddSigmaForm.pow j)
 
-/-- On `Γ₀(4)` the character `χ₄(d)^{2j}` is trivial. -/
+/-- On $`\Gamma_0(4)` the character $`\chi_4(d)^{2j}` is trivial. -/
 private theorem χ₄_pow_two_mul_eq_one (j : ℕ) :
     ∀ γ ∈ Gamma0 4, ZMod.χ₄ (γ 1 1 : ZMod 4) ^ (2 * j) = 1 :=
   fun _ hγ ↦ χ₄_pow_eq_one_of_even le_rfl (even_two_mul j) hγ
 
-/-- **Cohen's forms** `θ^{2(k-2j)+1} F^j` of weight `k + 1/2` on `Γ₀(4)`, for `0 ≤ j ≤ ⌊k/2⌋`,
-where `θ(z) = jacobiTheta (2z)` and `F = ∑_{n odd} σ(n) qⁿ` is
-`TauCeti.EisensteinSeries.oddSigmaForm`. They form a basis
-(`TauCeti.HalfIntegralForm.cohenBasis`). -/
+/-- *Cohen's forms* $`\theta^{2(k-2j)+1} F^j` of weight $`k + 1/2` on $`\Gamma_0(4)`, for
+$`0 \le j \le \lfloor k/2\rfloor`, where $`\theta(z) = \operatorname{jacobiTheta}(2z)` and
+$`F = \sum_{n \text{ odd}} \sigma(n) q^n` is {name}`TauCeti.EisensteinSeries.oddSigmaForm`. They
+form a basis ({forward}`TauCeti.HalfIntegralForm.cohenBasis`). -/
 noncomputable def cohenForm (k : ℕ) (j : Fin (k / 2 + 1)) : HalfIntegralForm k (Gamma0 4) :=
   mcast (by omega) (mulModularForm le_rfl (χ₄_pow_two_mul_eq_one j)
     (thetaPow (k - 2 * j)) (oddSigmaPow j))
 
-/-- The values of `TauCeti.HalfIntegralForm.cohenForm`:
-`θ^{2(k-2j)+1} F^j` at `z` is `jacobiTheta (2z)^{2(k-2j)+1} F(z)^j`. -/
+/-- The values of {name}`TauCeti.HalfIntegralForm.cohenForm`:
+$`\theta^{2(k-2j)+1} F^j` at {lean}`z` is $`\operatorname{jacobiTheta}(2z)^{2(k-2j)+1} F(z)^j`. -/
 @[simp]
 theorem cohenForm_apply (k : ℕ) (j : Fin (k / 2 + 1)) (z : ℍ) :
     cohenForm k j z = jacobiTheta (2 * (z : ℂ)) ^ (2 * (k - 2 * j) + 1) *
       EisensteinSeries.oddSigmaForm z ^ (j : ℕ) := by
   simp [cohenForm, coe_mcast, oddSigmaPow, mulModularForm_apply]
 
-/-- The `q`-expansion of `θ^{2(k-2j)+1} F^j` is `q^j` times a power series with constant
-term `1`. -/
+/-- The $`q`-expansion of $`\theta^{2(k-2j)+1} F^j` is $`q^j` times a power series with constant
+term $`1`. -/
 private theorem exists_qExpansion_cohenForm (k : ℕ) (j : Fin (k / 2 + 1)) :
     ∃ P : ℂ⟦X⟧, constantCoeff P = 1 ∧ qExpansion 1 (cohenForm k j) = X ^ (j : ℕ) * P := by
   -- `qExpansion 1 F = X C` with `C(0) = 1`
@@ -115,27 +123,28 @@ private theorem exists_qExpansion_cohenForm (k : ℕ) (j : Fin (k / 2 + 1)) :
   rw [cohenForm, coe_mcast, qExpansion_mulModularForm le_rfl _ (T_mem_Gamma0 4), hF]
   ring
 
-/-- The coefficients of `θ^{2(k-2j)+1} F^j` below `q^j` vanish. -/
+/-- The coefficients of $`\theta^{2(k-2j)+1} F^j` below $`q^j` vanish. -/
 theorem coeff_cohenForm_of_lt {k : ℕ} {j : Fin (k / 2 + 1)} {n : ℕ} (hn : n < j) :
     coeff (cohenForm k j) n = 0 := by
   obtain ⟨P, -, hP⟩ := exists_qExpansion_cohenForm k j
   rw [coeff_natCast_eq_qExpansion_coeff _ (T_mem_Gamma0 4), hP, coeff_X_pow_mul',
     ite_eq_right (by omega)]
 
-/-- The coefficient of `q^j` in `θ^{2(k-2j)+1} F^j` is `1`. -/
+/-- The coefficient of $`q^j` in $`\theta^{2(k-2j)+1} F^j` is $`1`. -/
 theorem coeff_cohenForm_self (k : ℕ) (j : Fin (k / 2 + 1)) : coeff (cohenForm k j) j = 1 := by
   obtain ⟨P, hP1, hP⟩ := exists_qExpansion_cohenForm k j
   rw [coeff_natCast_eq_qExpansion_coeff _ (T_mem_Gamma0 4), hP, coeff_X_pow_mul',
     ite_eq_left le_rfl, Nat.sub_self, coeff_zero_eq_constantCoeff_apply, hP1]
 
-/-- On `Γ₀(4)`, of index `6`, the half-integral Sturm length in weight `k + 1/2` is `⌊k/2⌋ + 1`:
-a form is determined by its first `⌊k/2⌋ + 1` coefficients. -/
+/-- On $`\Gamma_0(4)`, of index $`6`, the half-integral Sturm length in weight $`k + 1/2` is
+$`\lfloor k/2\rfloor + 1`: a form is determined by its first $`\lfloor k/2\rfloor + 1` coefficients.
+-/
 theorem sturmLength_Gamma0_four (k : ℕ) : sturmLength k (Gamma0 4) = k / 2 + 1 := by
   rw [sturmLength_def, Gamma0_four_index]
   omega
 
-/-- Cohen's forms `θ^{2(k-2j)+1} F^j`, `0 ≤ j ≤ ⌊k/2⌋`, are linearly independent: the matrix of
-their first `⌊k/2⌋ + 1` coefficients is unitriangular. -/
+/-- Cohen's forms $`\theta^{2(k-2j)+1} F^j`, $`0 \le j \le \lfloor k/2\rfloor`, are linearly
+independent: the matrix of their first $`\lfloor k/2\rfloor + 1` coefficients is unitriangular. -/
 theorem linearIndependent_cohenForm (k : ℕ) : LinearIndependent ℂ (cohenForm k) := by
   let M : Matrix (Fin (k / 2 + 1)) (Fin (k / 2 + 1)) ℂ :=
     Matrix.of fun i j ↦ coeff (cohenForm k j) i
@@ -153,16 +162,17 @@ theorem linearIndependent_cohenForm (k : ℕ) : LinearIndependent ℂ (cohenForm
   ext j i
   simp [M, Matrix.col_apply]
 
-/-- **Cohen's dimension formula**: the forms of weight `k + 1/2` on `Γ₀(4)` make up a space of
-dimension `⌊k/2⌋ + 1`. -/
+/-- *Cohen's dimension formula*: the forms of weight $`k + 1/2` on $`\Gamma_0(4)` make up a space of
+dimension $`\lfloor k/2\rfloor + 1`. -/
 theorem finrank_four (k : ℕ) : Module.finrank ℂ (HalfIntegralForm k (Gamma0 4)) = k / 2 + 1 := by
   have h := LinearMap.finrank_le_finrank_of_injective
     (sturmCoeffsₗ_injective (k := k) le_rfl (T_mem_Gamma0 4))
   rw [Module.finrank_fin_fun, sturmLength_Gamma0_four] at h
   exact le_antisymm h (by simpa using (linearIndependent_cohenForm k).fintype_card_le_finrank)
 
-/-- **Cohen's basis** of the forms of weight `k + 1/2` on `Γ₀(4)`: the forms
-`θ^{2(k-2j)+1} F^j`, `0 ≤ j ≤ ⌊k/2⌋` (`TauCeti.HalfIntegralForm.cohenForm`). -/
+/-- *Cohen's basis* of the forms of weight $`k + 1/2` on $`\Gamma_0(4)`: the forms
+$`\theta^{2(k-2j)+1} F^j`, $`0 \le j \le \lfloor k/2\rfloor`
+({name}`TauCeti.HalfIntegralForm.cohenForm`). -/
 noncomputable def cohenBasis (k : ℕ) :
     Module.Basis (Fin (k / 2 + 1)) ℂ (HalfIntegralForm k (Gamma0 4)) :=
   basisOfLinearIndependentOfCardEqFinrank (linearIndependent_cohenForm k) (by simp [finrank_four])

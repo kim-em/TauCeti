@@ -6,65 +6,76 @@ Authors: Chris Birkbeck
 module
 
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reindexing the slash sum: slashing by any element of a double coset
 
-`heckeSlashSum` sums `f ∣[k] (δ τᵥ⁻¹)` over the decomposition of `Γ₁ δ Γ₂` into right cosets
-`Γ₁ aᵥ`. To show that sum is unchanged by right multiplication — the statement that turns the sum
-into an operator, and the proof of Shimura's Proposition 3.37 — one needs to know that the
-summand depends only on the *coset*, not on the representative chosen, once `f` is
-slash-invariant.
+{forward_lean (ns := HeckeRing.GL2)}`heckeSlashSum` sums $`f \mid[k] (\delta \tau_v^{-1})` over the
+decomposition of $`\Gamma_1 \delta \Gamma_2` into right cosets $`\Gamma_1 a_v`. To show that sum is
+unchanged by right multiplication — the statement that turns the sum into an operator, and the proof
+of Shimura's Proposition 3.37 — one needs to know that the summand depends only on the _coset_, not
+on the representative chosen, once $`f` is slash-invariant.
 
-That is what this file proves. For `h₁ ∈ Γ₁` and `h₂ ∈ Γ₂`,
+That is what this file proves. For $`h_1 \in \Gamma_1` and $`h_2 \in \Gamma_2`,
 
-`f ∣[k] (h₁ δ h₂⁻¹) = f ∣[k] rightCosetRep D ⟦h₂⟧`,
+$`f \mid[k] (h_1 \delta h_2^{-1}) = f \mid[k] \operatorname{rightCosetRep}(D, [h_2])`,
 
-so an arbitrary element `h₁ δ h₂⁻¹` of the double coset slashes exactly like the chosen
-representative of `h₂`'s class. Every element of `Γ₁ δ Γ₂` has this shape, `Γ₂` being a group.
+so an arbitrary element $`h_1 \delta h_2^{-1}` of the double coset slashes exactly like the chosen
+representative of $`h_2`'s class. Every element of $`\Gamma_1 \delta \Gamma_2` has this shape,
+$`\Gamma_2` being a group.
 
-## Why slash-invariance of `f` is needed, and where
+## Why slash-invariance of $`f` is needed, and where
 
-Two representatives of the same right coset differ by a factor of `Γ₁` on the **left**. Slashing
-is a right action, so that factor does not simply cancel: it survives as `f ∣[k] γ₁`, and only
-vanishes because `f` is invariant under `Γ₁` — which is exactly the hypothesis `hf` below, used
-once, in the last step.
+Two representatives of the same right coset differ by a factor of $`\Gamma_1` on the *left*.
+Slashing is a right action, so that factor does not simply cancel: it survives as
+$`f \mid[k] \gamma_1`, and only vanishes because $`f` is invariant under $`\Gamma_1` — which is
+exactly the hypothesis hf of {forward}`HeckeRing.GL2.slash_rightCosetRep_of_mem` (the invariance of
+$`f` under $`\Gamma_1`) below, used once, in the last step.
 
-Concretely, if `u` is the chosen representative of `⟦h₂⟧` then `δ (u⁻¹ h₂) δ⁻¹ ∈ Γ₁`
-(`DoubleCoset.conj_mem_of_mk_eq`, the conjugation criterion for the stabiliser
-`Γ₂ ∩ δ⁻¹Γ₁δ` indexing the quotient), and
+Concretely, if $`u` is the chosen representative of {forward_lean}`⟦h₂⟧` then
+$`\delta (u^{-1} h_2) \delta^{-1} \in \Gamma_1` ({name}`DoubleCoset.conj_mem_of_mk_eq`, the
+conjugation criterion for the stabiliser $`\Gamma_2 \cap \delta^{-1}\Gamma_1\delta` indexing the
+quotient), and
 
-`h₁ δ h₂⁻¹ = (h₁ · (δ (u⁻¹ h₂) δ⁻¹)⁻¹) · (δ u⁻¹)`
+$`h_1 \delta h_2^{-1} = (h_1 \cdot (\delta (u^{-1} h_2) \delta^{-1})^{-1}) \cdot (\delta u^{-1})`
 
-exhibits the left factor as an element of `Γ₁` and the right one as `rightCosetRep D ⟦h₂⟧`.
+exhibits the left factor as an element of $`\Gamma_1` and the right one as
+$`\operatorname{rightCosetRep}(D, [h_2])`.
 
 ## Main results
 
-* `HeckeRing.GL2.slash_rightCosetRep_of_mem`: the displayed identity.
-* `HeckeRing.GL2.slash_rightCosetRep_of_mem_right`: its `h₁ = 1` case, the form the invariance
-  proof consumes.
+* {forward}`HeckeRing.GL2.slash_rightCosetRep_of_mem`: the displayed identity.
+* {forward}`HeckeRing.GL2.slash_rightCosetRep_of_mem_right`: its $`h_1 = 1` case, the form the
+  invariance proof consumes.
 
 ## Provenance
 
-The statement corresponds to `slash_left_H_transpose_mul`, `transpose_decomp_eq` and
-`slash_tRep_of_mem` in the AINTLIB `LeanModularForms` project
-([`LeanModularForms/HeckeRIngs/GL2/HeckeAction.lean`](https://github.com/CBirkbeck/AINTLIB),
-commit `2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0, Chris Birkbeck), lines 154–196. No
-code is transcribed: those declarations reindex a sum over *left* cosets and pay for it with a
-transpose, which confines them to `SL₂(ℤ)`, whereas the identity below is Shimura's own
-right-coset step and holds at an arbitrary triple. AINTLIB's `h_coset_mem_H` has no counterpart
-either: this repository already owns exactly that statement as
-`DoubleCoset.conj_mem_of_mk_eq`, which is what the proof below calls.
+The statement corresponds to the lemma on slashing by a transposed left factor, the transpose
+decomposition lemma and the slash lemma for transposed representatives in the AINTLIB
+LeanModularForms project
+([LeanModularForms/HeckeRIngs/GL2/HeckeAction.lean](https://github.com/CBirkbeck/AINTLIB), commit
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0, Chris Birkbeck), lines
+154–196. No code is transcribed: those declarations reindex a sum over _left_ cosets and pay for it
+with a transpose, which confines them to $`\operatorname{SL}_2(\mathbb{Z})`, whereas the identity
+below is Shimura's own right-coset step and holds at an arbitrary triple. AINTLIB's coset-membership
+lemma has no counterpart either: this repository already owns exactly that statement as
+{name}`DoubleCoset.conj_mem_of_mk_eq`, which is what the proof below calls.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.4 *Action of double cosets on automorphic forms*, Proposition 3.37.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.4 _Action of double cosets on automorphic forms_, Proposition 3.37.
 
 Shimura states the result this file supports inside the proof of Proposition 3.37: "Let
-`α ∈ Γ₂`. Then `{Γ₁ aᵥ α}` coincides with `{Γ₁ aᵥ}` as a whole", from which `g ∣[α]ₖ = g` for
-`g = f ∣[Γ₁ α Γ₂]ₖ`. Knowing that a given element of the double coset slashes like the chosen
-representative of its coset is what makes that comparison of *sets* into a comparison of *sums*.
+$`\alpha \in \Gamma_2`. Then $`\{\Gamma_1 a_v \alpha\}` coincides with $`\{\Gamma_1 a_v\}` as a
+whole", from which $`g \mid[\alpha]_k = g` for $`g = f \mid[\Gamma_1 \alpha \Gamma_2]_k`. Knowing
+that a given element of the double coset slashes like the chosen representative of its coset is what
+makes that comparison of _sets_ into a comparison of _sums_.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -78,19 +89,22 @@ namespace HeckeRing.GL2
 variable (k : ℤ) {Δ : Submonoid (GL (Fin 2) ℚ)} {Γ₁ Γ₂ : Subgroup (GL (Fin 2) ℚ)}
   (D : HeckeCoset Δ Γ₁ Γ₂)
 
-/-- **An arbitrary element `h₁ δ h₂⁻¹` of the double coset slashes like the representative
-attached to `h₂`'s class.** For `h₁ ∈ Γ₁`, `h₂ ∈ Γ₂` and `f` invariant under the weight-`k` slash
-action of `Γ₁`, `f ∣[k] (h₁ δ h₂⁻¹) = f ∣[k] rightCosetRep D ⟦h₂⟧`, where `δ = D.out`.
+/-- *An arbitrary element $`h_1 \delta h_2^{-1}` of the double coset slashes like the representative
+attached to {lean}`h₂`'s class.* For $`h_1 \in \Gamma_1`, $`h_2 \in \Gamma_2` and {lean}`f`
+invariant under the weight-{lean}`k` slash action of {lean}`Γ₁`,
+$`f \mid[k] (h_1 \delta h_2^{-1}) = f \mid[k] \operatorname{rightCosetRep}(D, [h_2])`, where
+$`\delta` is {lean}`D.out`.
 
-`hh₂` is part of the statement rather than a side condition: the right-hand side slashes by
-`rightCosetRep D ⟦⟨h₂, hh₂⟩⟧`, a class built from `hh₂`. Membership is a `Prop`, so any proof of
-`h₂ ∈ Γ₂` names the same class. Note that `hf` is invariance under the *rational* slash action,
-not one routed through a real subgroup.
+{lean}`hh₂` is part of the statement rather than a side condition: the right-hand side slashes by
+{lean}`rightCosetRep D ⟦⟨h₂, hh₂⟩⟧`, a class built from {lean}`hh₂`. Membership is a {lean}`Prop`,
+so any proof of $`h_2 \in \Gamma_2` names the same class. Note that {lean}`hf` is invariance under
+the _rational_ slash action, not one routed through a real subgroup.
 
 This is the per-summand step behind Shimura's Proposition 3.37 (§3.4). The statement that right
-multiplication permutes the summands of `heckeSlashSum` without changing the sum is a separate
-argument, in `HeckeSlash/Invariance.lean`. Mathlib's `SlashInvariantForm.quotientFunc_mk` is the
-single-subgroup analogue, with no double coset. -/
+multiplication permutes the summands of {name}`heckeSlashSum` without changing the sum is a separate
+argument, in {Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Invariance`.
+Mathlib's {name}`SlashInvariantForm.quotientFunc_mk` is the single-subgroup analogue, with no double
+coset. -/
 lemma slash_rightCosetRep_of_mem {h₁ h₂ : GL (Fin 2) ℚ} (hh₁ : h₁ ∈ Γ₁) (hh₂ : h₂ ∈ Γ₂)
     (f : ℍ → ℂ) (hf : ∀ γ ∈ Γ₁, f ∣[k] γ = f) :
     f ∣[k] (h₁ * (D.out : GL (Fin 2) ℚ) * h₂⁻¹) =
@@ -110,9 +124,10 @@ lemma slash_rightCosetRep_of_mem {h₁ h₂ : GL (Fin 2) ℚ} (hh₁ : h₁ ∈ 
         ((D.out : GL (Fin 2) ℚ) * u⁻¹) := by group
   rw [hsplit, SlashAction.slash_mul, hf _ (mul_mem hh₁ (inv_mem hconj))]
 
-/-- The `h₁ = 1` case of `slash_rightCosetRep_of_mem`: slashing by `δ h₂⁻¹` agrees with slashing
-by the chosen representative of `h₂`'s class. This is the form the invariance proof consumes,
-where the element being compared already arises as `δ τᵥ⁻¹ γ = δ (γ⁻¹ τᵥ)⁻¹`. -/
+/-- The $`h_1 = 1` case of {name}`slash_rightCosetRep_of_mem`: slashing by $`\delta h_2^{-1}` agrees
+with slashing by the chosen representative of {lean}`h₂`'s class. This is the form the invariance
+proof consumes, where the element being compared already arises as
+$`\delta \tau_v^{-1} \gamma = \delta (\gamma^{-1} \tau_v)^{-1}`. -/
 lemma slash_rightCosetRep_of_mem_right {h₂ : GL (Fin 2) ℚ} (hh₂ : h₂ ∈ Γ₂) (f : ℍ → ℂ)
     (hf : ∀ γ ∈ Γ₁, f ∣[k] γ = f) :
     f ∣[k] ((D.out : GL (Fin 2) ℚ) * h₂⁻¹) = f ∣[k] rightCosetRep D ⟦⟨h₂, hh₂⟩⟧ := by

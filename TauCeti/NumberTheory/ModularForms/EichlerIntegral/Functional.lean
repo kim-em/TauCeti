@@ -10,60 +10,70 @@ public import TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Map
 import TauCeti.Analysis.Complex.UpperHalfPlane.Growth
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vector-valued Eichler integral
 
-Let `f` be a cusp form of weight `k` on an arithmetic subgroup and `V_w` the binary forms of
-degree `w` over a commutative semiring `R` mapping to `ℂ`. For `τ ∈ ℍ`, the **Eichler functional**
-`TauCeti.eichlerFunctional R w f τ` is the linear functional
+Let $`f` be a cusp form of weight $`k` on an arithmetic subgroup and $`V_w` the binary forms of
+degree $`w` over a commutative semiring $`R` mapping to $`\mathbb{C}`. For $`\tau \in \mathbb{H}`,
+the *Eichler functional* $`\operatorname{eichlerFunctional}(R, w, f, \tau)` is the linear functional
 
-`P ↦ ∫_τ^{i∞} f(z) P(z, 1) dz`
+$`P \mapsto \int_\tau^{i\infty} f(z) P(z, 1)\, dz`
 
-on `V_w`, the integral taken along the vertical ray `z = τ + i t`, `t > 0`. It is the vector-valued
-Eichler integral of `f`, read on the dual of `V_w`: on `P = (X - τY)ʷ` it is the integral
-`∫_τ^{i∞} f(z) (z - τ)ʷ dz` of `TauCeti.CuspFormClass.eichlerIntegral_eq_integral`, so that for
-`k = w + 2` it recovers the scalar Eichler integral `E_{w+1} f` up to the constant
-`(-2πi)ʷ⁺¹ / w!` (`TauCeti.CuspFormClass.eichlerIntegral_eq_eichlerFunctional`). Through
-`TauCeti.binaryFormDual` it is the polynomial-valued Eichler integral
-`τ ↦ ∫_τ^{i∞} f(z) (X - zY)ʷ dz`.
+on $`V_w`, the integral taken along the vertical ray $`z = \tau + i t`, $`t > 0`. It is the
+vector-valued Eichler integral of $`f`, read on the dual of $`V_w`: on $`P = (X - \tau Y)^w` it is
+the integral $`\int_\tau^{i\infty} f(z) (z - \tau)^w\, dz` of
+{name}`TauCeti.CuspFormClass.eichlerIntegral_eq_integral`, so that for $`k = w + 2` it recovers the
+scalar Eichler integral $`E_{w+1} f` up to the constant $`(-2\pi i)^{w+1} / w!`
+({forward}`TauCeti.CuspFormClass.eichlerIntegral_eq_eichlerFunctional`). Through
+{name}`TauCeti.binaryFormDual` it is the polynomial-valued Eichler integral
+$`\tau \mapsto \int_\tau^{i\infty} f(z) (X - zY)^w\, dz`.
 
-Unlike the scalar Eichler integral, it transforms under `SL(2, ℤ)` with constant periods, which is
-the starting point of the Eichler–Shimura theory. For `σ ∈ SL(2, ℤ)` and `f' = f ∣[k] σ`, with
-`k = w + 2`,
+Unlike the scalar Eichler integral, it transforms under $`\operatorname{SL}(2, \mathbb{Z})` with
+constant periods, which is the starting point of the Eichler–Shimura theory. For
+$`\sigma \in \operatorname{SL}(2, \mathbb{Z})` and $`f' = f \mid[k] \sigma`, with $`k = w + 2`,
 
-`E_{f'}(τ)(P ∣ σ) = E_f(σ • τ)(P) + ∫_{i∞}^{σ • ∞} f(z) P(z, 1) dz`
+$`E_{f'}(\tau)(P \mid \sigma) = E_f(\sigma \cdot \tau)(P) + \int_{i\infty}^{\sigma \cdot \infty} f(z) P(z, 1)\, dz`
 
-(`TauCeti.CuspFormClass.eichlerFunctional_slash`). For `γ` in the level of `f` the correction is
-the period of `f` on the modular symbol `{γ • ∞, ∞} ⊗ P`, so `γ ↦ E_f(γ • τ) - E_f(τ) ∘ (· ∣ γ)` is
-(minus) the period cocycle of `f` at the base cusp `∞`
-(`CuspForm.eichlerFunctional_mapGL_smul_of_mem`). In each `P`, `τ ↦ E_f(τ)(P)` is holomorphic with
-derivative `-f(τ) P(τ, 1)` (`TauCeti.CuspFormClass.hasDerivAt_eichlerFunctional`).
+({forward}`TauCeti.CuspFormClass.eichlerFunctional_slash`). For $`\gamma` in the level of $`f` the
+correction is the period of $`f` on the modular symbol $`\{\gamma \cdot \infty, \infty\} \otimes P`,
+so $`\gamma \mapsto E_f(\gamma \cdot \tau) - E_f(\tau) \circ (\cdot \mid \gamma)` is (minus) the
+period cocycle of $`f` at the base cusp $`\infty`
+({forward}`CuspForm.eichlerFunctional_mapGL_smul_of_mem`). In each $`P`,
+$`\tau \mapsto E_f(\tau)(P)` is holomorphic with derivative $`-f(\tau) P(\tau, 1)`
+({forward}`TauCeti.CuspFormClass.hasDerivAt_eichlerFunctional`).
 
 ## Main definitions
 
-* `TauCeti.eichlerFunctional R w f τ`: the functional `P ↦ ∫_τ^{i∞} f(z) P(z, 1) dz` on the binary
-  forms of degree `w`, for a cusp form `f` on an arithmetic subgroup.
+* $`\operatorname{eichlerFunctional}(R, w, f, \tau)`: the functional
+  $`P \mapsto \int_\tau^{i\infty} f(z) P(z, 1)\, dz` on the binary forms of degree $`w`, for a cusp
+  form $`f` on an arithmetic subgroup.
 
 ## Main results
 
-* `TauCeti.CuspFormClass.hasDerivAt_eichlerFunctional`: `τ ↦ E_f(τ)(P)` is holomorphic with
-  derivative `-f(τ) P(τ, 1)`, in every weight.
-* `TauCeti.CuspFormClass.eichlerFunctional_slash`: the transformation law under `SL(2, ℤ)`.
-* `CuspForm.eichlerFunctional_mapGL_smul_of_mem`: the transformation law under the level, with
-  the period of the modular symbol `{γ • ∞, ∞} ⊗ P` as correction.
-* `TauCeti.CuspFormClass.eichlerIntegral_eq_eichlerFunctional`: the scalar Eichler integral is the
-  Eichler functional on `(X - τY)ʷ`, up to `(-2πi)ʷ⁺¹ / w!`.
-* `TauCeti.CuspFormClass.eichlerFunctional_binaryFormMonomialBasis`: conversely, on the monomials
-  the Eichler functional is a polynomial in `τ` with the scalar Eichler integrals as coefficients.
-* `TauCeti.CuspFormClass.isBigO_eichlerFunctional`: on vertical strips, `E_f(τ)(P) = O((Im τ)ʷ)`
-  at `i∞`.
+* {forward}`TauCeti.CuspFormClass.hasDerivAt_eichlerFunctional`: $`\tau \mapsto E_f(\tau)(P)` is
+  holomorphic with derivative $`-f(\tau) P(\tau, 1)`, in every weight.
+* {forward}`TauCeti.CuspFormClass.eichlerFunctional_slash`: the transformation law under
+  $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`CuspForm.eichlerFunctional_mapGL_smul_of_mem`: the transformation law under the level,
+  with the period of the modular symbol $`\{\gamma \cdot \infty, \infty\} \otimes P` as correction.
+* {forward}`TauCeti.CuspFormClass.eichlerIntegral_eq_eichlerFunctional`: the scalar Eichler integral
+  is the Eichler functional on $`(X - \tau Y)^w`, up to $`(-2\pi i)^{w+1} / w!`.
+* {forward}`TauCeti.CuspFormClass.eichlerFunctional_binaryFormMonomialBasis`: conversely, on the
+  monomials the Eichler functional is a polynomial in $`\tau` with the scalar Eichler integrals as
+  coefficients.
+* {forward}`TauCeti.CuspFormClass.isBigO_eichlerFunctional`: on vertical strips,
+  $`E_f(\tau)(P) = O((\operatorname{Im} \tau)^w)` at $`i\infty`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §8.2, where the vector-valued Eichler integral and its transformation law are (8.2.4)–(8.2.5).
-* M. Eichler, *Eine Verallgemeinerung der Abelschen Integrale*, Math. Z. **67** (1957), 267–298.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §8.2, where the vector-valued Eichler integral and its transformation law are
+  (8.2.4)–(8.2.5).
+* M. Eichler, _Eine Verallgemeinerung der Abelschen Integrale_, Math. Z. *67* (1957), 267–298.
 -/
 
 public section
@@ -83,10 +93,10 @@ section CommSemiring
 variable [CommSemiring R] [Algebra R ℂ]
 
 variable (R w) in
-/-- **The Eichler functional** of a cusp form `f` on an arithmetic subgroup at `τ ∈ ℍ`: the linear
-functional `P ↦ ∫_τ^{i∞} f(z) P(z, 1) dz` on the binary forms of degree `w`, the integral taken
-along the vertical ray `z = τ + i t`, `t > 0`. It is the vector-valued Eichler integral of `f`, on
-the dual of `V_w`. -/
+/-- *The Eichler functional* of a cusp form {lean}`f` on an arithmetic subgroup at
+$`\tau \in \mathbb{H}`: the linear functional $`P \mapsto \int_\tau^{i\infty} f(z) P(z, 1)\, dz` on
+the binary forms of degree {lean}`w`, the integral taken along the vertical ray $`z = \tau + i t`,
+$`t > 0`. It is the vector-valued Eichler integral of {lean}`f`, on the dual of $`V_w`. -/
 noncomputable def eichlerFunctional [CuspFormClass F 𝒢 k] [𝒢.IsArithmetic] (f : F) (τ : ℍ) :
     homogeneousSubmodule (Fin 2) R w →ₗ[R] ℂ where
   toFun P := ∫ t in Ioi (0 : ℝ), periodIntegrand f P (ofComplex (τ + t * I)) * I
@@ -105,8 +115,8 @@ theorem eichlerFunctional_apply [CuspFormClass F 𝒢 k] [𝒢.IsArithmetic] (f 
       ∫ t in Ioi (0 : ℝ), periodIntegrand f P (ofComplex (τ + t * I)) * I :=
   (rfl)
 
-/-- **Holomorphy.** In every weight, `τ ↦ ∫_τ^{i∞} f(z) P(z, 1) dz` is holomorphic on `ℍ` with
-complex derivative `-f(τ) P(τ, 1)`. -/
+/-- *Holomorphy.* In every weight, $`\tau \mapsto \int_\tau^{i\infty} f(z) P(z, 1)\, dz` is
+holomorphic on $`\mathbb{H}` with complex derivative $`-f(\tau) P(\tau, 1)`. -/
 theorem CuspFormClass.hasDerivAt_eichlerFunctional [CuspFormClass F 𝒢 k] [𝒢.IsArithmetic] (f : F)
     (P : homogeneousSubmodule (Fin 2) R w) (τ : ℍ) :
     HasDerivAt (fun z : ℂ ↦ eichlerFunctional R w f (ofComplex z) P)
@@ -117,9 +127,9 @@ theorem CuspFormClass.hasDerivAt_eichlerFunctional [CuspFormClass F 𝒢 k] [�
   filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.coe_im_pos] with z hz
   rw [eichlerFunctional_apply, ofComplex_apply_of_im_pos hz, UpperHalfPlane.coe_mk]
 
-/-- **The scalar Eichler integral.** The `(w + 1)`-fold Eichler integral of a cusp form is its
-Eichler functional on `(X - τY)ʷ`, whose value at `(z, 1)` is `(z - τ)ʷ`, up to the constant
-`(-2πi)ʷ⁺¹ / w!`. -/
+/-- *The scalar Eichler integral.* The $`(w + 1)`-fold Eichler integral of a cusp form is its
+Eichler functional on $`(X - \tau Y)^w`, whose value at $`(z, 1)` is $`(z - \tau)^w`, up to the
+constant $`(-2\pi i)^{w+1} / w!`. -/
 theorem CuspFormClass.eichlerIntegral_eq_eichlerFunctional [CuspFormClass F 𝒢 k] [𝒢.IsArithmetic]
     (f : F) {h : ℝ} (hh : 0 < h) (hΓ : h ∈ 𝒢.strictPeriods) (τ : ℍ) :
     eichlerIntegral h (w + 1) f τ = (-2 * π * I) ^ (w + 1) / w ! *
@@ -134,9 +144,11 @@ theorem CuspFormClass.eichlerIntegral_eq_eichlerFunctional [CuspFormClass F 𝒢
     RingHom.id_apply, hz]
   ring
 
-/-- On the monomial `XʲYʷ⁻ʲ`, the Eichler functional is a polynomial in `τ` whose coefficients are
-the scalar Eichler integrals of `f`: expanding `zʲ = ((z - τ) + τ)ʲ`, it is
-`∑_{l ≤ j} (j choose l) τʲ⁻ˡ l! / (-2πi)ˡ⁺¹ · E_{l+1} f (τ)`. -/
+/-- On the monomial $`X^jY^{w-j}`, the Eichler functional is a polynomial in {lean}`τ` whose
+coefficients are the scalar Eichler integrals of {lean}`f`: expanding
+$`z^j = ((z - \tau) + \tau)^j`, it is
+$`\sum_{l \le j} \binom{j}{l} \tau^{j-l} \frac{l!}{(-2\pi i)^{l+1}} \cdot E_{l+1} f(\tau)`.
+-/
 theorem CuspFormClass.eichlerFunctional_binaryFormMonomialBasis [CuspFormClass F 𝒢 k]
     [𝒢.IsArithmetic] (f : F) (j : Fin (w + 1)) (τ : ℍ) :
     eichlerFunctional ℂ w f τ (binaryFormMonomialBasis ℂ w j) =
@@ -187,9 +199,9 @@ private theorem isBigO_eichlerFunctional_binaryFormMonomialBasis [CuspFormClass 
   simpa [mul_assoc] using (hpow.const_mul_left ((j : ℕ).choose l : ℂ)).mul
     (hE.const_mul_left ((l ! : ℂ) / (-2 * π * I) ^ (l + 1)))
 
-/-- **Growth at `i∞`.** On vertical strips, the Eichler functional of a cusp form grows at most
-like `(Im τ)ʷ` at `i∞`: `E_f(τ)(P)` is a polynomial of degree at most `w` in `τ` whose
-coefficients are bounded there. -/
+/-- *Growth at $`i\infty`.* On vertical strips, the Eichler functional of a cusp form grows at most
+like $`(\operatorname{Im} \tau)^w` at $`i\infty`: $`E_f(\tau)(P)` is a polynomial of degree at most
+{lean}`w` in $`\tau` whose coefficients are bounded there. -/
 theorem CuspFormClass.isBigO_eichlerFunctional [CuspFormClass F 𝒢 k] [𝒢.IsArithmetic] (f : F)
     (P : homogeneousSubmodule (Fin 2) ℂ w) (x₁ x₂ : ℝ) :
     (fun τ ↦ eichlerFunctional ℂ w f τ P) =O[atImInfty ⊓ 𝓟 {τ : ℍ | τ.re ∈ Icc x₁ x₂}]
@@ -205,14 +217,14 @@ section CommRing
 
 variable [CommRing R] [Algebra R ℂ]
 
-/-- **The transformation law of the Eichler functional.** Let `f` be a cusp form of weight
-`k = w + 2` on an arithmetic subgroup, `σ ∈ SL(2, ℤ)`, and `f'` a cusp form on an arithmetic
-subgroup with `f' = f ∣[k] σ`. Then
+/-- *The transformation law of the Eichler functional.* Let {lean}`f` be a cusp form of weight
+$`k = w + 2` on an arithmetic subgroup, $`\sigma \in \operatorname{SL}(2, \mathbb{Z})`, and
+{lean}`f'` a cusp form on an arithmetic subgroup with $`f' = f \mid[k] \sigma`. Then
 
-`E_{f'}(τ)(P ∣ σ) = E_f(σ • τ)(P) + ∫_{i∞}^{σ • ∞} f(z) P(z, 1) dz`,
+$`E_{f'}(\tau)(P \mid \sigma) = E_f(\sigma \cdot \tau)(P) + \int_{i\infty}^{\sigma \cdot \infty} f(z) P(z, 1)\, dz`,
 
-the last integral along the geodesic between the two cusps: the image under `σ` of the vertical ray
-from `τ` ends at the cusp `σ • ∞`. -/
+the last integral along the geodesic between the two cusps: the image under {name}`σ` of the
+vertical ray from {lean}`τ` ends at the cusp $`\sigma \cdot \infty`. -/
 theorem CuspFormClass.eichlerFunctional_slash [CuspFormClass F 𝒢 k] [𝒢.IsArithmetic]
     (hk : k = w + 2) (f : F) (σ : SL(2, ℤ))
     {𝒢' : Subgroup (GL (Fin 2) ℝ)} [𝒢'.IsArithmetic] {F' : Type*} [FunLike F' ℍ ℂ]
@@ -233,14 +245,15 @@ theorem CuspFormClass.eichlerFunctional_slash [CuspFormClass F 𝒢 k] [𝒢.IsA
   rw [hslash, map_mapGL] at h
   rw [eichlerFunctional_apply, eichlerFunctional_apply, h]
 
-/-- **The transformation law under the level.** For a cusp form `f` of weight `k = w + 2` on a
-finite-index `Γ ≤ SL(2, ℤ)` and `γ ∈ Γ`, the Eichler functional transforms with the period of the
-modular symbol `{γ • ∞, ∞} ⊗ P` as correction:
+/-- *The transformation law under the level.* For a cusp form {lean}`f` of weight $`k = w + 2` on a
+finite-index $`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` and $`\gamma \in \Gamma`, the Eichler
+functional transforms with the period of the modular symbol
+$`\{\gamma \cdot \infty, \infty\} \otimes P` as correction:
 
-`E_f(γ • τ)(P) = E_f(τ)(P ∣ γ) - ⟨f, {γ • ∞, ∞} ⊗ P⟩`.
+$`E_f(\gamma \cdot \tau)(P) = E_f(\tau)(P \mid \gamma) - \langle f, \{\gamma \cdot \infty, \infty\} \otimes P \rangle`.
 
-So `γ ↦ E_f(τ) ∘ (· ∣ γ) - E_f(γ • τ)` is the period cocycle of `f` at the base cusp `∞`, and it
-does not depend on `τ`. -/
+So $`\gamma \mapsto E_f(\tau) \circ (\cdot \mid \gamma) - E_f(\gamma \cdot \tau)` is the period
+cocycle of {lean}`f` at the base cusp $`\infty`, and it does not depend on {lean}`τ`. -/
 theorem _root_.CuspForm.eichlerFunctional_mapGL_smul_of_mem {Γ : Subgroup SL(2, ℤ)}
     [Γ.FiniteIndex] (hk : k = w + 2) (f : CuspForm (Γ.map (mapGL ℝ)) k) {γ : SL(2, ℤ)}
     (hγ : γ ∈ Γ) (τ : ℍ) (P : homogeneousSubmodule (Fin 2) R w) :

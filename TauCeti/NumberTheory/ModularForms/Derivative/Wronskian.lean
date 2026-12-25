@@ -7,45 +7,50 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.Derivative.SerreIterate
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modular Wronskian
 
-For a family `F = (f₁, …, f_s)` of holomorphic functions on `ℍ` and an integral weight `k`, the
-modular Wronskian is the determinant
+For a family $`F = (f_1, \ldots, f_s)` of holomorphic functions on $`\mathbb{H}` and an integral
+weight $`k`, the modular Wronskian is the determinant
 
-`W(τ) = det (∂_k^[j] f_i (τ))_{i, j < s}`
+$`W(\tau) = \det \left(\partial_k^{[j]} f_i(\tau)\right)_{i, j < s}`
 
 whose rows are indexed by the functions and whose columns are their iterated Serre derivatives
-`∂_k^[j]` of `TauCeti.serreIter`, with changing weights `k + 2j`. If the `f_i` are the components
-of a vector-valued modular form of weight `k` for a representation `ρ`, i.e.
-`f_i ∣[k] γ = ∑ₗ ρ(γ)_{il} f_l`, then column `j` transforms with weight `k + 2j` and the
-determinant picks up the factor `det ρ(γ)` once, so `W` transforms like a scalar modular form of
-weight `∑_{j < s} (k + 2j) = s (k + s - 1)` with multiplier `det ρ`: it satisfies the
-corresponding slash law and is holomorphic on `ℍ`. Its behaviour at the cusp is not treated here.
+$`\partial_k^{[j]}` of {name}`TauCeti.serreIter`, with changing weights $`k + 2j`. If the $`f_i` are
+the components of a vector-valued modular form of weight $`k` for a representation $`\rho`, i.e.
+$`f_i \mid[k] \gamma = \sum_l \rho(\gamma)_{il} f_l`, then column $`j` transforms with weight
+$`k + 2j` and the determinant picks up the factor $`\det \rho(\gamma)` once, so $`W` transforms like
+a scalar modular form of weight $`\sum_{j < s} (k + 2j) = s (k + s - 1)` with multiplier
+$`\det \rho`: it satisfies the corresponding slash law and is holomorphic on $`\mathbb{H}`. Its
+behaviour at the cusp is not treated here.
 
 The same argument applies to any square determinant of Serre iterates, with an arbitrary choice
 of iterate in each column; its weight is the sum of the column weights. This also gives the
-transformation law of the cofactors of the modular linear differential operator attached to `F`,
-whose columns are all iterates up to order `s` with one omitted.
+transformation law of the cofactors of the modular linear differential operator attached to $`F`,
+whose columns are all iterates up to order $`s` with one omitted.
 
 ## Main definitions
 
-* `TauCeti.modularWronskian k F`: the modular Wronskian of `F : Fin s → ℍ → ℂ` in weight `k`.
+* {forward_lean}`TauCeti.modularWronskian k F`: the modular Wronskian of
+  $`F \colon \operatorname{Fin}(s) \to \mathbb{H} \to \mathbb{C}` in weight $`k`.
 
 ## Main results
 
-* `TauCeti.det_serreIter_slash`: the slash law of `det (∂_k^[c t] f_i)` with weight
-  `∑ₜ (k + 2 c t)` and multiplier `det A`.
-* `TauCeti.modularWronskian_sum_smul`: a constant change of the family by `P` multiplies the
-  modular Wronskian by `det P`.
-* `TauCeti.mdifferentiable_modularWronskian`: the modular Wronskian is holomorphic.
-* `TauCeti.modularWronskian_slash`: the modular Wronskian has weight `s (k + s - 1)` and
-  multiplier `det A`, where `A` is the matrix of the slash action on `F`.
+* {forward}`TauCeti.det_serreIter_slash`: the slash law of $`\det(\partial_k^{[c(t)]} f_i)` with
+  weight $`\sum_t (k + 2 c(t))` and multiplier $`\det A`.
+* {forward}`TauCeti.modularWronskian_sum_smul`: a constant change of the family by $`P` multiplies
+  the modular Wronskian by $`\det P`.
+* {forward}`TauCeti.mdifferentiable_modularWronskian`: the modular Wronskian is holomorphic.
+* {forward}`TauCeti.modularWronskian_slash`: the modular Wronskian has weight $`s(k + s - 1)` and
+  multiplier $`\det A`, where $`A` is the matrix of the slash action on $`F`.
 
 ## References
 
-* T. Gannon, *The theory of vector-valued modular forms for the modular group*,
+* T. Gannon, _The theory of vector-valued modular forms for the modular group_,
   arXiv:1310.4458, Lemma 2.2, pp. 7–8.
 -/
 
@@ -58,10 +63,11 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {k : ℤ}
 
-/-- The slash law of a square determinant of iterated Serre derivatives. Let `F i ∣[k] γ` be the
-linear combination `∑ₗ A i l • F l` of the holomorphic family `F`, and put the `c t`-th iterate
-`∂_k^[c t] (F i)` in row `i` and column `t`. Then the determinant transforms under `γ` with the
-total weight `∑ₜ (k + 2 c t)` of its columns and the multiplier `det A`. -/
+/-- The slash law of a square determinant of iterated Serre derivatives. Let $`F i \mid[k] \gamma`
+be the linear combination $`\sum_l A(i, l) \cdot F(l)` of the holomorphic family {lean}`F`, and put
+the $`c(t)`-th iterate $`\partial_k^{[c(t)]}(F(i))` in row $`i` and column $`t`. Then the
+determinant transforms under {lean}`γ` with the total weight $`\sum_t (k + 2 c(t))` of its columns
+and the multiplier {lean}`det A`. -/
 theorem det_serreIter_slash {F : ι → ℍ → ℂ} (hF : ∀ i, MDiff (F i)) {γ : SL(2, ℤ)}
     {A : Matrix ι ι ℂ} (hA : ∀ i, F i ∣[k] γ = ∑ l, A i l • F l) (c : ι → ℕ) :
     (fun τ ↦ (of fun i t ↦ serreIter k (c t) (F i) τ).det) ∣[∑ t, (k + 2 * c t)] γ =
@@ -88,8 +94,9 @@ theorem det_serreIter_slash {F : ι → ℍ → ℂ} (hF : ∀ i, MDiff (F i)) {
   rw [ModularForm.SL_slash_apply, hcol, det_mul_row, det_mul, hprod, _root_.zpow_neg]
   field_simp
 
-/-- The modular Wronskian of `F : Fin s → ℍ → ℂ` in weight `k`: the determinant of the matrix
-whose entry in row `i` and column `j` is the iterated Serre derivative `∂_k^[j] (F i)`. -/
+/-- The modular Wronskian of {lean}`F : Fin s → ℍ → ℂ` in weight {lean}`k`: the determinant of the
+matrix whose entry in row $`i` and column $`j` is the iterated Serre derivative
+$`\partial_k^{[j]}(F(i))`. -/
 def modularWronskian {s : ℕ} (k : ℤ) (F : Fin s → ℍ → ℂ) : ℍ → ℂ :=
   fun τ ↦ (of fun i j : Fin s ↦ serreIter k j (F i) τ).det
 
@@ -97,7 +104,7 @@ theorem modularWronskian_apply {s : ℕ} (k : ℤ) (F : Fin s → ℍ → ℂ) (
     modularWronskian k F τ = (of fun i j : Fin s ↦ serreIter k j (F i) τ).det :=
   (rfl)
 
-/-- The modular Wronskian of the empty family is the constant `1`. -/
+/-- The modular Wronskian of the empty family is the constant $`1`. -/
 @[simp]
 theorem modularWronskian_fin_zero (k : ℤ) (F : Fin 0 → ℍ → ℂ) : modularWronskian k F = 1 := by
   ext τ
@@ -109,9 +116,9 @@ theorem modularWronskian_fin_one (k : ℤ) (F : Fin 1 → ℍ → ℂ) : modular
   ext τ
   simp [modularWronskian_apply]
 
-/-- A constant change of the holomorphic family `F` by the matrix `P` multiplies its modular
-Wronskian by `det P`. In particular, up to a nonzero constant the modular Wronskian of the
-coordinates of a vector-valued function does not depend on the chosen basis. -/
+/-- A constant change of the holomorphic family {lean}`F` by the matrix {lean}`P` multiplies its
+modular Wronskian by {lean}`det P`. In particular, up to a nonzero constant the modular Wronskian of
+the coordinates of a vector-valued function does not depend on the chosen basis. -/
 theorem modularWronskian_sum_smul {s : ℕ} {F : Fin s → ℍ → ℂ} (hF : ∀ i, MDiff (F i))
     (P : Matrix (Fin s) (Fin s) ℂ) (k : ℤ) :
     modularWronskian k (fun i ↦ ∑ l, P i l • F l) = P.det • modularWronskian k F := by
@@ -133,10 +140,11 @@ theorem mdifferentiable_modularWronskian {s : ℕ} {F : Fin s → ℍ → ℂ} (
   exact MDifferentiable.sum fun σ _ ↦ mdifferentiable_const.mul
     (MDifferentiable.prod fun i _ ↦ mdifferentiable_serreIter (hF _) k (i : ℕ))
 
-/-- The transformation law of the modular Wronskian. If the weight-`k` slashes of the holomorphic
-family `F = (f₁, …, f_s)` by `γ` are the linear combinations `f_i ∣[k] γ = ∑ₗ A i l • f_l`, then
-its modular Wronskian has weight `s (k + s - 1)` and multiplier `det A`. For a vector-valued
-modular form with representation `ρ`, take `A = ρ γ`. -/
+/-- The transformation law of the modular Wronskian. If the weight-{lean}`k` slashes of the
+holomorphic family $`F = (f_1, \ldots, f_s)` by {lean}`γ` are the linear combinations
+$`f_i \mid[k] \gamma = \sum_l A(i, l) \cdot f_l`, then its modular Wronskian has weight
+$`s(k + s - 1)` and multiplier {lean}`det A`. For a vector-valued modular form with representation
+{name}`ρ`, take $`A = \rho \gamma`. -/
 theorem modularWronskian_slash {s : ℕ} {F : Fin s → ℍ → ℂ} (hF : ∀ i, MDiff (F i))
     {γ : SL(2, ℤ)} {A : Matrix (Fin s) (Fin s) ℂ} (hA : ∀ i, F i ∣[k] γ = ∑ l, A i l • F l) :
     modularWronskian k F ∣[s * (k + s - 1)] γ = fun τ ↦ A.det * modularWronskian k F τ := by

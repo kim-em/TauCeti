@@ -14,28 +14,29 @@ import TauCeti.RingTheory.LaurentSeries.Transcendence
 import TauCeti.RingTheory.LaurentSeries.Ramified
 import TauCeti.RingTheory.HahnSeries.Map
 
+set_option doc.verso true
+
 /-!
 # Kronecker's congruence for the prime-level modular polynomial
 
-The cyclic isogeny between the lattices of `τ` and `pτ` gives integral Laurent identities in
-both orders. In characteristic `p`, replacement of `q` by `q^p` is Frobenius. The resulting
-two polynomial graphs, together with monicity and the bound `p + 1` on the degree, determine
+The cyclic isogeny between the lattices of $`\tau` and $`p\tau` gives integral Laurent identities in
+both orders. In characteristic $`p`, replacement of $`q` by $`q^p` is Frobenius. The resulting
+two polynomial graphs, together with monicity and the bound $`p + 1` on the degree, determine
 the reduction of the modular polynomial. A diagonal root detected in an extension ring therefore
-reduces to a Frobenius-fixed element in every reduced ring of characteristic `p`. Conversely, a
+reduces to a Frobenius-fixed element in every reduced ring of characteristic $`p`. Conversely, a
 root whose first coordinate is fixed by Frobenius lies on the diagonal.
 
 ## Provenance
 
-David A. Cox, *Primes of the Form x² + ny²*, Theorem 11.18(v).
-Xiangmiao Yin formalized the congruence by cyclotomic descent in
-[Cox.theorem_11_18_v](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/KroneckerFrobenius.lean#L82-L100)
+David A. Cox, _Primes of the Form x² + ny²_, Theorem 11.18(v). Xiangmiao Yin formalized the
+congruence by cyclotomic descent in
+[Cox.theorem\_11\_18\_v](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/KroneckerFrobenius.lean#L82-L100)
 and deduced the diagonal-root implication over domains in
-[Cox.pow_eq_of_modularPolynomial_diagonal_root](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Reduction.lean#L23-L41).
+[Cox.pow\_eq\_of\_modularPolynomial\_diagonal\_root](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Reduction.lean#L23-L41).
 The converse over domains is his
-[Cox.eq_of_modularPolynomial_root_of_pow_eq](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Reduction.lean#L42-L53),
-the deduction from Cox's (11.32) and (11.33) on p. 239.
-Here the two Laurent identities give a proof on the Frobenius graphs, and both criteria hold in
-every reduced ring of characteristic `p`.
+[Cox.eq\_of\_modularPolynomial\_root\_of\_pow\_eq](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Reduction.lean#L42-L53),
+the deduction from Cox's (11.32) and (11.33) on p. 239. Here the two Laurent identities give a proof
+on the Frobenius graphs, and both criteria hold in every reduced ring of characteristic $`p`.
 -/
 
 public noncomputable section
@@ -109,7 +110,7 @@ private theorem polynomial_graph_eq_zero {p : ℕ} [hp : Fact p.Prime] (P : ℤ[
   simpa only [hr, map_zero, FiniteField.LaurentSeries.expand_card n hn, ZMod.card] using
     (map_eval (ZMod p)).symm
 
-/-- **Kronecker's congruence** for the prime-level cyclic modular polynomial:
+/-- *Kronecker's congruence* for the prime-level cyclic modular polynomial:
 its reduction is the product of the Frobenius graph and its transpose. -/
 theorem modularPolynomial_map_zmod (p : ℕ) [hp : Fact p.Prime] :
     (modularPolynomial p).map (mapRingHom (Int.castRingHom (ZMod p))) =
@@ -127,7 +128,7 @@ theorem modularPolynomial_map_zmod (p : ℕ) [hp : Fact p.Prime] :
       Bivariate.aevalAeval_swap] at hg
     rwa [Polynomial.aevalAeval_map_of_comp_eq (Subsingleton.elim _ _)]
 
-/-- In any reduced ring of characteristic `p`, a diagonal root of the prime-level modular
+/-- In any reduced ring of characteristic {lean}`p`, a diagonal root of the prime-level modular
 polynomial is exactly an element fixed by Frobenius. -/
 theorem aevalAeval_self_modularPolynomial_eq_zero_iff (p : ℕ) [Fact p.Prime]
     {R : Type*} [CommRing R] [IsReduced R] [CharP R p] (z : R) :
@@ -139,8 +140,8 @@ theorem aevalAeval_self_modularPolynomial_eq_zero_iff (p : ℕ) [Fact p.Prime]
   have hdiag : (z ^ p - z) * (z - z ^ p) = -((z ^ p - z) ^ 2) := by ring
   rw [hdiag, neg_eq_zero, sq_eq_zero_iff, sub_eq_zero]
 
-/-- Suppose `z` becomes a diagonal root of the level-`p` modular polynomial under an
-injective map. Its image in any reduced ring of characteristic `p` is fixed by Frobenius. -/
+/-- Suppose {lean}`z` becomes a diagonal root of the level-{lean}`p` modular polynomial under an
+injective map. Its image in any reduced ring of characteristic {lean}`p` is fixed by Frobenius. -/
 theorem map_pow_eq_of_aevalAeval_self_modularPolynomial_eq_zero (p : ℕ) [Fact p.Prime]
     {A B C : Type*} [CommRing A] [CommRing B] [CommRing C] [IsReduced C] [CharP C p]
     (e : A →ₐ[ℤ] B) (he : Function.Injective e) (f : A →ₐ[ℤ] C) (z : A)
@@ -150,7 +151,7 @@ theorem map_pow_eq_of_aevalAeval_self_modularPolynomial_eq_zero (p : ℕ) [Fact 
   apply (aevalAeval_self_modularPolynomial_eq_zero_iff p _).mp
   simpa only [← Polynomial.aevalAeval_algHom_apply, map_zero] using congrArg f h
 
-/-- In any reduced ring of characteristic `p`, a root of the prime-level modular polynomial
+/-- In any reduced ring of characteristic {lean}`p`, a root of the prime-level modular polynomial
 whose first coordinate is fixed by Frobenius lies on the diagonal. -/
 theorem eq_of_aevalAeval_modularPolynomial_eq_zero (p : ℕ) [Fact p.Prime]
     {R : Type*} [CommRing R] [IsReduced R] [CharP R p] {x y : R} (hx : x ^ p = x)
@@ -164,9 +165,9 @@ theorem eq_of_aevalAeval_modularPolynomial_eq_zero (p : ℕ) [Fact p.Prime]
   rw [hfrob, ← pow_succ] at h
   exact sub_eq_zero.mp (IsNilpotent.eq_zero ⟨_, h⟩)
 
-/-- Suppose `(a, b)` becomes a root of the level-`p` modular polynomial under an injective map.
-In any reduced ring of characteristic `p` in which the image of `a` is fixed by Frobenius,
-`a` and `b` have the same image. -/
+/-- Suppose $`(a, b)` becomes a root of the level-{lean}`p` modular polynomial under an injective
+map. In any reduced ring of characteristic {lean}`p` in which the image of {lean}`a` is fixed by
+Frobenius, {lean}`a` and {lean}`b` have the same image. -/
 theorem map_eq_of_aevalAeval_modularPolynomial_eq_zero (p : ℕ) [Fact p.Prime]
     {A B C : Type*} [CommRing A] [CommRing B] [CommRing C] [IsReduced C] [CharP C p]
     (e : A →ₐ[ℤ] B) (he : Function.Injective e) (f : A →ₐ[ℤ] C) {a b : A}

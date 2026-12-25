@@ -8,24 +8,33 @@ module
 public import Mathlib.NumberTheory.ModularForms.DedekindEta
 public import TauCeti.NumberTheory.ModularForms.Petersson.Discriminant
 import TauCeti.NumberTheory.ModularForms.DedekindEta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic period
 
-For `τ` in the upper half-plane, the logarithmic period of the lattice `ℤ τ + ℤ` is
-`log (4 π Im τ |η(τ)|⁴)`, with `η` the Dedekind eta function. It determines the constant term
-`π (2 γ + log π - logPeriod τ)` of Kronecker's first limit formula
-(`UpperHalfPlane.tendsto_epsteinZeta_sub`), with `γ` the Euler–Mascheroni constant.
+For $`\tau` in the upper half-plane, the logarithmic period of the lattice
+$`\mathbb{Z} \tau + \mathbb{Z}` is $`\log(4 \pi \operatorname{Im} \tau \, |\eta(\tau)|^4)`, with
+$`\eta` the Dedekind eta function. It determines the constant term
+$`\pi(2 \gamma + \log \pi - \operatorname{logPeriod}(\tau))` of Kronecker's first limit formula
+({name (scope := "TauCeti.NumberTheory.ModularForms.DedekindEta.LimitFormula")}`UpperHalfPlane.tendsto_epsteinZeta_sub`),
+with $`\gamma` the Euler–Mascheroni constant.
 
 ## Main definitions and results
 
-* `UpperHalfPlane.logPeriod`: the logarithmic period `log (4 π Im τ |η(τ)|⁴)`.
-* `UpperHalfPlane.logPeriod_eq_log_tprod`: its expression through the Euler product of `η`.
-* `UpperHalfPlane.logPeriod_eq_log_discriminantPeterssonMetric`: its expression
-  `log (4 π) + log φ(τ) / 6` through the Petersson metric `φ(τ) = ‖Δ(τ)‖ (Im τ)⁶` of the
-  discriminant `Δ = η²⁴`.
-* `UpperHalfPlane.logPeriod_smul`: it is invariant under `SL(2, ℤ)`, so it only depends on the
-  homothety class of the lattice `ℤ τ + ℤ`.
+* {forward}`UpperHalfPlane.logPeriod`: the logarithmic period
+  $`\log(4 \pi \operatorname{Im} \tau \, |\eta(\tau)|^4)`.
+* {forward}`UpperHalfPlane.logPeriod_eq_log_tprod`: its expression through the Euler product of
+  $`\eta`.
+* {forward}`UpperHalfPlane.logPeriod_eq_log_discriminantPeterssonMetric`: its expression
+  $`\log (4 \pi) + \log \varphi(\tau) / 6` through the Petersson metric
+  $`\varphi(\tau) = \|\Delta(\tau)\| (\operatorname{Im} \tau)^6` of the discriminant
+  $`\Delta = \eta^{24}`.
+* {forward}`UpperHalfPlane.logPeriod_smul`: it is invariant under
+  $`\operatorname{SL}(2, \mathbb{Z})`, so it only depends on the homothety class of the lattice
+  $`\mathbb{Z} \tau + \mathbb{Z}`.
 -/
 
 public section
@@ -38,19 +47,24 @@ open scoped ModularForm MatrixGroups
 
 namespace UpperHalfPlane
 
-/-- The **logarithmic period** `log (4 π Im τ |η(τ)|⁴)` of the lattice `ℤ τ + ℤ`. For a lattice
-`Λ = ℤ τ + ℤ` it equals `log (area (ℂ / Λ) / π) + log |Δ(Λ)| / 6`, where `Δ(Λ) = g₂³ - 27 g₃²` is
-the discriminant of the Weierstrass curve of `Λ` (`UpperHalfPlane.logPeriod_eq_of_lattice_eq`),
-and it only depends on the homothety class of `Λ` (`UpperHalfPlane.logPeriod_smul`). -/
+/-- The *logarithmic period* $`\log(4 \pi \operatorname{Im} \tau \, |\eta(\tau)|^4)` of the lattice
+$`\mathbb{Z} \tau + \mathbb{Z}`. For a lattice $`\Lambda = \mathbb{Z} \tau + \mathbb{Z}` it equals
+$`\log(\operatorname{area}(\mathbb{C} / \Lambda) / \pi) + \log |\Delta(\Lambda)| / 6`, where
+$`\Delta(\Lambda) = g_2^3 - 27 g_3^2` is the discriminant of the Weierstrass curve of $`\Lambda`
+({name (scope := "TauCeti.NumberTheory.ModularForms.DedekindEta.LogPeriod.Lattice")}`UpperHalfPlane.logPeriod_eq_of_lattice_eq`),
+and it only depends on the homothety class of $`\Lambda` ({forward}`UpperHalfPlane.logPeriod_smul`).
+-/
 def logPeriod (τ : ℍ) : ℝ :=
   Real.log (4 * π * τ.im * ‖η (τ : ℂ)‖ ^ 4)
 
-/-- The defining formula of `UpperHalfPlane.logPeriod`. -/
+/-- The defining formula of {name}`UpperHalfPlane.logPeriod`. -/
 theorem logPeriod_def (τ : ℍ) : logPeriod τ = Real.log (4 * π * τ.im * ‖η (τ : ℂ)‖ ^ 4) :=
   (rfl)
 
-/-- The logarithmic period through the Euler product of `η`:
-`logPeriod τ = log (4 π) + log (Im τ) - π Im τ / 3 + 4 log |∏ (1 - qⁿ)|`, `q = e^{2 π i τ}`. -/
+/-- The logarithmic period through the Euler product of $`\eta`:
+$`\operatorname{logPeriod}(\tau) = \log(4 \pi) + \log(\operatorname{Im} \tau) - \pi \operatorname{Im} \tau / 3 + 4 \log \left|\prod (1 - q^n)\right|`,
+$`q = e^{2 \pi i \tau}`.
+-/
 theorem logPeriod_eq_log_tprod (τ : ℍ) :
     logPeriod τ = Real.log (4 * π) + Real.log τ.im - π * τ.im / 3 +
       4 * Real.log ‖∏' n : ℕ, (1 - eta_q n (τ : ℂ))‖ := by
@@ -72,8 +86,9 @@ theorem logPeriod_eq_log_tprod (τ : ℍ) :
   push_cast
   ring
 
-/-- The logarithmic period through the Petersson metric `φ(τ) = ‖Δ(τ)‖ (Im τ)⁶` of the modular
-discriminant `Δ = η²⁴`: `logPeriod τ = log (4 π) + log φ(τ) / 6`. -/
+/-- The logarithmic period through the Petersson metric
+$`\varphi(\tau) = \|\Delta(\tau)\| (\operatorname{Im} \tau)^6` of the modular discriminant
+$`\Delta = \eta^{24}`: $`\operatorname{logPeriod}(\tau) = \log(4 \pi) + \log \varphi(\tau) / 6`. -/
 theorem logPeriod_eq_log_discriminantPeterssonMetric (τ : ℍ) :
     logPeriod τ = Real.log (4 * π) + Real.log τ.discriminantPeterssonMetric / 6 := by
   have := τ.im_pos
@@ -85,9 +100,10 @@ theorem logPeriod_eq_log_discriminantPeterssonMetric (τ : ℍ) :
   push_cast
   ring
 
-/-- The logarithmic period is invariant under `SL(2, ℤ)`: replacing `τ` by `γ τ` replaces the
-lattice `ℤ τ + ℤ` by a homothetic one. It follows from the invariance of the Petersson metric of
-the discriminant (`UpperHalfPlane.discriminantPeterssonMetric_smul`). -/
+/-- The logarithmic period is invariant under $`\operatorname{SL}(2, \mathbb{Z})`: replacing
+{lean}`τ` by $`\gamma \tau` replaces the lattice $`\mathbb{Z} \tau + \mathbb{Z}` by a homothetic
+one. It follows from the invariance of the Petersson metric of the discriminant
+({name}`UpperHalfPlane.discriminantPeterssonMetric_smul`). -/
 theorem logPeriod_smul (γ : SL(2, ℤ)) (τ : ℍ) : logPeriod (γ • τ) = logPeriod τ := by
   rw [logPeriod_eq_log_discriminantPeterssonMetric, logPeriod_eq_log_discriminantPeterssonMetric,
     discriminantPeterssonMetric_smul]

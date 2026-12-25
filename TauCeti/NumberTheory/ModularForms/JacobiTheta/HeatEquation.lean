@@ -9,37 +9,49 @@ public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives and the heat equation for the two-variable Jacobi theta function
 
-Mathlib's two-variable theta function `θ(z, τ) = jacobiTheta₂ z τ = ∑_{n∈ℤ} e^{2πinz + πin²τ}`
-satisfies the heat equation `∂θ/∂τ = (4πi)⁻¹ ∂²θ/∂z²` for `0 < τ.im`: termwise,
-`∂_τ e^{2πinz + πin²τ} = πin² e^{2πinz + πin²τ}` and `∂_z² e^{2πinz + πin²τ} = (2πin)² e^{…}`.
-This file evaluates Mathlib's Fréchet derivative `jacobiTheta₂_fderiv` on the basis vectors,
-identifies the `z`-derivatives of `jacobiTheta₂` and `jacobiTheta₂'`, and proves the heat equation,
-also along the lines `σ ↦ (w + bσ, σ)` and for the shifted theta functions
-`e^{2ibz + iπb²τ} θ(z/π + c + bτ, τ)`, which satisfy `∂F/∂τ = -(iπ/4) ∂²F/∂z²`.
+Mathlib's two-variable theta function
+$`\theta(z, \tau) = \operatorname{jacobiTheta}_2(z, \tau) = \sum_{n\in\mathbb{Z}} e^{2\pi i n z + \pi i n^2 \tau}`
+satisfies the heat equation
+$`\frac{\partial\theta}{\partial\tau} = (4\pi i)^{-1} \frac{\partial^2\theta}{\partial z^2}` for
+{forward_lean}`0 < (τ : ℂ).im`: termwise,
+$`\partial_\tau e^{2\pi i n z + \pi i n^2 \tau} = \pi i n^2 e^{2\pi i n z + \pi i n^2 \tau}` and
+$`\partial_z^2 e^{2\pi i n z + \pi i n^2 \tau} = (2\pi i n)^2 e^{\dots}`. This file evaluates
+Mathlib's Fréchet derivative {name}`jacobiTheta₂_fderiv` on the basis vectors, identifies the
+$`z`-derivatives of {name}`jacobiTheta₂` and {name}`jacobiTheta₂'`, and proves the heat equation,
+also along the lines $`\sigma \mapsto (w + b\sigma, \sigma)` and for the shifted theta functions
+$`e^{2ibz + i\pi b^2\tau} \theta(z/\pi + c + b\tau, \tau)`, which satisfy
+$`\frac{\partial F}{\partial\tau} = -\frac{i\pi}{4} \frac{\partial^2 F}{\partial z^2}`.
 
-The equations are stated for `τ.im ≠ 0`: for `τ.im < 0` all these functions are Mathlib's junk
-value `0` near `τ`, so both sides vanish, while on the real axis `σ ↦ θ(0, σ)` is not even
-continuous (it is `0` at `σ = 0` and at least `1` at `σ = it`, `t > 0`).
+The equations are stated for {forward_lean}`(τ : ℂ).im ≠ 0`: for {forward_lean}`(τ : ℂ).im < 0` all
+these functions are Mathlib's junk value $`0` near $`\tau`, so both sides vanish, while on the real
+axis $`\sigma \mapsto \theta(0, \sigma)` is not even continuous (it is $`0` at $`\sigma = 0` and at
+least $`1` at $`\sigma = it`, $`t > 0`).
 
 ## Main results
 
-* `TauCeti.hasDerivAt_jacobiTheta₂_snd`: the heat equation for `jacobiTheta₂`.
-* `TauCeti.hasDerivAt_jacobiTheta₂_add_mul_snd`: the derivative in `τ` of `θ(w + bτ, τ)`.
-* `TauCeti.hasDerivAt_cexp_mul_jacobiTheta₂_snd`: the heat equation for
-  `e^{2ibz + iπb²τ} θ(z/π + c + bτ, τ)`.
-* `TauCeti.hasSum_deriv_jacobiTheta₂'`, `TauCeti.jacobiTheta₂_fderiv_apply_zero_one`: the second
-  derivative of `jacobiTheta₂` in `z` as a series, and its derivative in `τ` in terms of it.
-* `TauCeti.deriv_jacobiTheta₂_fst`, `TauCeti.differentiableAt_jacobiTheta₂'_fst`: the
-  `z`-derivative of `jacobiTheta₂` is `jacobiTheta₂'`, which is differentiable in `z`.
+* {forward}`TauCeti.hasDerivAt_jacobiTheta₂_snd`: the heat equation for {name}`jacobiTheta₂`.
+* {forward}`TauCeti.hasDerivAt_jacobiTheta₂_add_mul_snd`: the derivative in $`\tau` of
+  $`\theta(w + b\tau, \tau)`.
+* {forward}`TauCeti.hasDerivAt_cexp_mul_jacobiTheta₂_snd`: the heat equation for
+  $`e^{2ibz + i\pi b^2\tau} \theta(z/\pi + c + b\tau, \tau)`.
+* {forward}`TauCeti.hasSum_deriv_jacobiTheta₂'`,
+  {forward}`TauCeti.jacobiTheta₂_fderiv_apply_zero_one`: the second derivative of
+  {name}`jacobiTheta₂` in $`z` as a series, and its derivative in $`\tau` in terms of it.
+* {forward}`TauCeti.deriv_jacobiTheta₂_fst`, {forward}`TauCeti.differentiableAt_jacobiTheta₂'_fst`:
+  the $`z`-derivative of {name}`jacobiTheta₂` is {name}`jacobiTheta₂'`, which is differentiable in
+  $`z`.
 
 ## References
 
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., §21.4.
-* K. Chandrasekharan, *Elliptic Functions*, Ch. V, (4.1).
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., §21.4.
+* K. Chandrasekharan, _Elliptic Functions_, Ch. V, (4.1).
 -/
 
 public section
@@ -49,8 +61,8 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The Fréchet derivative of `jacobiTheta₂` in the direction `(1, 0)` is the `z`-derivative
-`jacobiTheta₂'` (for `τ.im ≤ 0` both are `0`). -/
+/-- The Fréchet derivative of {name}`jacobiTheta₂` in the direction $`(1, 0)` is the
+{lean}`z`-derivative {name}`jacobiTheta₂'` (for {lean}`τ.im ≤ 0` both are $`0`). -/
 @[simp]
 theorem jacobiTheta₂_fderiv_apply_one_zero (z τ : ℂ) :
     jacobiTheta₂_fderiv z τ (1, 0) = jacobiTheta₂' z τ := by
@@ -59,8 +71,9 @@ theorem jacobiTheta₂_fderiv_apply_one_zero (z τ : ℂ) :
   have h := ((hasFDerivAt_jacobiTheta₂ z hτ).comp z (hasFDerivAt_prodMk_left z τ)).hasDerivAt
   simpa using h.unique (hasDerivAt_jacobiTheta₂_fst z hτ)
 
-/-- The derivative of `jacobiTheta₂'` in `z` is the termwise series
-`∑_{n∈ℤ} (2πin)² e^{2πinz + πin²τ}`, the second `z`-derivative of `jacobiTheta₂`. -/
+/-- The derivative of {name}`jacobiTheta₂'` in {lean}`z` is the termwise series
+$`\sum_{n\in\mathbb{Z}} (2\pi i n)^2 e^{2\pi i n z + \pi i n^2 \tau}`, the second
+{lean}`z`-derivative of {name}`jacobiTheta₂`. -/
 theorem hasSum_deriv_jacobiTheta₂' (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     HasSum (fun n : ℤ => (2 * π * I * n) ^ 2 * jacobiTheta₂_term n z τ)
       (deriv (jacobiTheta₂' · τ) z) := by
@@ -85,8 +98,9 @@ theorem hasSum_deriv_jacobiTheta₂' (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     ring
   exact hd.deriv.symm
 
-/-- The derivative of `jacobiTheta₂` in `τ`, its Fréchet derivative in the direction `(0, 1)`, is
-`(4πi)⁻¹` times its second derivative in `z` (for `τ.im ≤ 0` both are `0`). -/
+/-- The derivative of {name}`jacobiTheta₂` in {lean}`τ`, its Fréchet derivative in the direction
+$`(0, 1)`, is $`(4\pi i)^{-1}` times its second derivative in {lean}`z` (for {lean}`τ.im ≤ 0` both
+are $`0`). -/
 @[simp]
 theorem jacobiTheta₂_fderiv_apply_zero_one (z τ : ℂ) :
     jacobiTheta₂_fderiv z τ (0, 1) = (4 * π * I)⁻¹ * deriv (jacobiTheta₂' · τ) z := by
@@ -101,8 +115,8 @@ theorem jacobiTheta₂_fderiv_apply_zero_one (z τ : ℂ) :
   field_simp
   ring
 
-/-- The `z`-derivative of `jacobiTheta₂ · τ` is `jacobiTheta₂' · τ`, as functions (for
-`τ.im ≤ 0` both are `0`). -/
+/-- The $`z`-derivative of {lean}`(jacobiTheta₂ · τ)` is {lean}`(jacobiTheta₂' · τ)`, as functions
+(for {lean}`τ.im ≤ 0` both are $`0`). -/
 @[simp]
 theorem deriv_jacobiTheta₂_fst (τ : ℂ) :
     deriv (jacobiTheta₂ · τ) = (jacobiTheta₂' · τ) := by
@@ -111,7 +125,7 @@ theorem deriv_jacobiTheta₂_fst (τ : ℂ) :
     simp [jacobiTheta₂_undef _ hτ, jacobiTheta₂'_undef _ hτ]
   exact funext fun z => (hasDerivAt_jacobiTheta₂_fst z hτ).deriv
 
-/-- Differentiability of `jacobiTheta₂' z τ` in `z`, for fixed `τ`. -/
+/-- Differentiability of {lean}`jacobiTheta₂' z τ` in {lean}`z`, for fixed {lean}`τ`. -/
 theorem differentiableAt_jacobiTheta₂'_fst (z τ : ℂ) :
     DifferentiableAt ℂ (jacobiTheta₂' · τ) z := by
   rcases le_or_gt τ.im 0 with hτ | hτ
@@ -121,9 +135,10 @@ theorem differentiableAt_jacobiTheta₂'_fst (z τ : ℂ) :
     (fun w _ => (differentiableAt_jacobiTheta₂_fst w hτ).differentiableWithinAt) isOpen_univ) z
       (Set.mem_univ z)).differentiableAt Filter.univ_mem
 
-/-- The derivative in `τ` of `jacobiTheta₂ (w + bτ) τ`, along the direction `(b, 1)`: it is
-`b θ'(w + bτ, τ) + (4πi)⁻¹ θ''(w + bτ, τ)`, with `'` the derivative in the first variable, for
-`τ.im ≠ 0` (for `τ.im < 0` both sides are `0`). -/
+/-- The derivative in {lean}`τ` of $`\operatorname{jacobiTheta}_2(w + b\tau, \tau)`, along the
+direction $`(b, 1)`: it is $`b\,\theta'(w + b\tau, \tau) + (4\pi i)^{-1} \theta''(w + b\tau, \tau)`,
+with $`{}'` the derivative in the first variable, for {lean}`τ.im ≠ 0` (for {lean}`τ.im < 0` both
+sides are $`0`). -/
 theorem hasDerivAt_jacobiTheta₂_add_mul_snd (w b : ℂ) {τ : ℂ} (hτ : τ.im ≠ 0) :
     HasDerivAt (fun σ => jacobiTheta₂ (w + b * σ) σ)
       (b * jacobiTheta₂' (w + b * τ) τ + (4 * π * I)⁻¹ * deriv (jacobiTheta₂' · τ) (w + b * τ))
@@ -142,13 +157,15 @@ theorem hasDerivAt_jacobiTheta₂_add_mul_snd (w b : ℂ) {τ : ℂ} (hτ : τ.i
     ext <;> simp, map_add, map_smul, jacobiTheta₂_fderiv_apply_one_zero, smul_eq_mul,
     jacobiTheta₂_fderiv_apply_zero_one]
 
-/-- **The heat equation for `jacobiTheta₂`**: for `τ.im ≠ 0`,
-`∂θ/∂τ (z, τ) = (4πi)⁻¹ ∂²θ/∂z² (z, τ)`; for `τ.im < 0` both sides are `0`. -/
+/-- *The heat equation for {name}`jacobiTheta₂`*: for {lean}`τ.im ≠ 0`,
+$`\frac{\partial\theta}{\partial\tau}(z, \tau) = (4\pi i)^{-1} \frac{\partial^2\theta}{\partial z^2}(z, \tau)`;
+for {lean}`τ.im < 0` both sides are $`0`. -/
 theorem hasDerivAt_jacobiTheta₂_snd (z : ℂ) {τ : ℂ} (hτ : τ.im ≠ 0) :
     HasDerivAt (jacobiTheta₂ z) ((4 * π * I)⁻¹ * deriv^[2] (jacobiTheta₂ · τ) z) τ := by
   simpa using hasDerivAt_jacobiTheta₂_add_mul_snd z 0 hτ
 
-/-- The second `z`-derivative of `e^{2ibz + iπb²τ} θ(z/π + c + bτ, τ)`. -/
+/-- The second {lean}`z`-derivative of $`e^{2ibz + i\pi b^2\tau} \theta(z/\pi + c + b\tau, \tau)`.
+-/
 private theorem iterate_deriv_two_cexp_mul_jacobiTheta₂ (b c z τ : ℂ) :
     deriv^[2] (fun w => cexp (2 * I * b * w + π * I * b ^ 2 * τ) *
         jacobiTheta₂ (w / π + c + b * τ) τ) z =
@@ -186,9 +203,12 @@ private theorem iterate_deriv_two_cexp_mul_jacobiTheta₂ (b c z τ : ℂ) :
   rw [Function.iterate_succ_apply', Function.iterate_one, hD, hD2.deriv]
   ring
 
-/-- **The heat equation for shifted theta functions.** For complex `b`, `c` and `τ.im ≠ 0`, the
-function `F(z, τ) = e^{2ibz + iπb²τ} θ(z/π + c + bτ, τ)`, with `θ = jacobiTheta₂`, satisfies
-`∂F/∂τ = -(iπ/4) ∂²F/∂z²`; for `τ.im < 0` both sides are `0`. -/
+/-- *The heat equation for shifted theta functions.* For complex {lean}`b`, {lean}`c` and
+{lean}`τ.im ≠ 0`, the function
+$`F(z, \tau) = e^{2ibz + i\pi b^2\tau} \theta(z/\pi + c + b\tau, \tau)`, with
+{forward_lean}`θ = jacobiTheta₂`, satisfies
+$`\frac{\partial F}{\partial\tau} = -\frac{i\pi}{4} \frac{\partial^2 F}{\partial z^2}`; for
+{lean}`τ.im < 0` both sides are $`0`. -/
 theorem hasDerivAt_cexp_mul_jacobiTheta₂_snd (b c z : ℂ) {τ : ℂ} (hτ : τ.im ≠ 0) :
     HasDerivAt (fun σ => cexp (2 * I * b * z + π * I * b ^ 2 * σ) *
         jacobiTheta₂ (z / π + c + b * σ) σ)

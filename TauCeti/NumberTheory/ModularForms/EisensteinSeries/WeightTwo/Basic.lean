@@ -10,35 +10,39 @@ public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.MDifferentia
 public import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 public import TauCeti.NumberTheory.ModularForms.Degeneracy
 public import TauCeti.NumberTheory.ModularForms.Cusps.Rat.Slash
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The corrected weight-two Eisenstein series
 
-For a positive integer `t`, the function `E₂(z) - t E₂(tz)` is a holomorphic modular form
-of weight two on `Γ₀(t)`. The anomalous transformation terms of Mathlib's normalized
-`EisensteinSeries.E2` cancel under the integral conjugation attached to `diag(t, 1)`.
-Its constant term is `1 - t`, so it is a noncuspidal modular form with nonzero constant
-term whenever `t > 1`, while the correction at `t = 1` is zero.
+For a positive integer $`t`, the function $`E_2(z) - t E_2(tz)` is a holomorphic modular form of
+weight two on $`\Gamma_0(t)`. The anomalous transformation terms of Mathlib's normalized
+{name}`EisensteinSeries.E2` cancel under the integral conjugation attached to
+$`\operatorname{diag}(t, 1)`. Its constant term is $`1 - t`, so it is a noncuspidal modular form
+with nonzero constant term whenever $`t > 1`, while the correction at $`t = 1` is zero.
 
-The construction uses Mathlib's `EisensteinSeries.E2_slash_action` and its convergent
-Fourier expansion, rather than introducing another definition of `E₂`.
+The construction uses Mathlib's {name}`EisensteinSeries.E2_slash_action` and its convergent
+Fourier expansion, rather than introducing another definition of $`E_2`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.correctedE2`: the corrected weight-two modular form on `Γ₀(t)`.
-* `TauCeti.EisensteinSeries.coe_correctedE2`, `TauCeti.EisensteinSeries.correctedE2_apply`: its
-  underlying function and values.
-* `TauCeti.EisensteinSeries.hasSum_correctedE2`,
-  `TauCeti.EisensteinSeries.qExpansion_coeff_correctedE2`: its convergent Fourier expansion and
-  coefficient formula.
-* `TauCeti.EisensteinSeries.correctedE2_eq_zero_iff`,
-  `TauCeti.EisensteinSeries.correctedE2_mem_cuspFormSubmodule_iff`: the corrected form is zero or
-  cuspidal exactly at level one.
+* {forward}`TauCeti.EisensteinSeries.correctedE2`: the corrected weight-two modular form on
+  $`\Gamma_0(t)`.
+* {forward}`TauCeti.EisensteinSeries.coe_correctedE2`,
+  {forward}`TauCeti.EisensteinSeries.correctedE2_apply`: its underlying function and values.
+* {forward}`TauCeti.EisensteinSeries.hasSum_correctedE2`,
+  {forward}`TauCeti.EisensteinSeries.qExpansion_coeff_correctedE2`: its convergent Fourier expansion
+  and coefficient formula.
+* {forward}`TauCeti.EisensteinSeries.correctedE2_eq_zero_iff`,
+  {forward}`TauCeti.EisensteinSeries.correctedE2_mem_cuspFormSubmodule_iff`: the corrected form is
+  zero or cuspidal exactly at level one.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Chapter 4.
-* T. Miyake, *Modular Forms*, Chapter 4.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Chapter 4.
+* T. Miyake, _Modular Forms_, Chapter 4.
 -/
 
 public noncomputable section
@@ -77,7 +81,7 @@ private lemma correctedE2_slash (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 t) :
     D2_conjScale_slash t γ hc]
   abel
 
-/-- The corrected weight-two Eisenstein series `E₂(z) - t E₂(tz)` on `Γ₀(t)`. -/
+/-- The corrected weight-two Eisenstein series $`E_2(z) - t E_2(tz)` on $`\Gamma_0(t)`. -/
 def correctedE2 : ModularForm ((Gamma0 t).map (mapGL ℝ)) 2 where
   toFun := _root_.EisensteinSeries.E2 - _root_.EisensteinSeries.E2 ∣[(2 : ℤ)] scaleGL t
   slash_action_eq' g hg := by
@@ -151,7 +155,7 @@ theorem hasSum_correctedE2 (z : ℍ) :
       ring
     · simp [a, b, hn, ht]
 
-/-- The coefficient formula, with constant term `1 - t` and the divisor-sum correction
+/-- The coefficient formula, with constant term $`1 - t` and the divisor-sum correction
 at positive indices. -/
 @[simp]
 theorem qExpansion_coeff_correctedE2 (n : ℕ) :
@@ -181,7 +185,7 @@ lemma correctedE2_eq_zero_iff : correctedE2 t = 0 ↔ t = 1 := by
     exact correctedE2_one
 
 /-- The correction is cuspidal exactly when it is the level-one zero form. Thus at every
-level `t > 1` it is a noncuspidal modular form with nonzero constant term. -/
+level $`t > 1` it is a noncuspidal modular form with nonzero constant term. -/
 theorem correctedE2_mem_cuspFormSubmodule_iff :
     correctedE2 t ∈ ModularForm.cuspFormSubmodule ((Gamma0 t).map (mapGL ℝ)) 2 ↔ t = 1 := by
   constructor

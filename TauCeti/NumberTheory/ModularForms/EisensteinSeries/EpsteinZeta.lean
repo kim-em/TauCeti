@@ -15,17 +15,19 @@ import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Bounds
 
+set_option doc.verso true
+
 /-!
 # A cusp bound for the Epstein zeta function
 
-For $1 < s ≤ 2$ and $1/2 ≤ ℑ z$, the Epstein zeta function satisfies
-$(s - 1) Z(z,s) ≤ 6π + 36 + 4 (ℑ z)^2$. The estimate is uniform in the real part of $z$
+For $`1 < s ≤ 2` and $`1/2 ≤ ℑ z`, the Epstein zeta function satisfies
+$`(s - 1) Z(z,s) ≤ 6π + 36 + 4 (ℑ z)^2`. The estimate is uniform in the real part of $`z`
 and supplies the dominating function for Rankin–Selberg unfolding at the cusp.
 
 ## References
 
-* H. Iwaniec, *Spectral Methods of Automorphic Forms* (2002), Chapter 3.
-* D. Bump, *Automorphic Forms and Representations* (1997), §1.6.
+* H. Iwaniec, _Spectral Methods of Automorphic Forms_ (2002), Chapter 3.
+* D. Bump, _Automorphic Forms and Representations_ (1997), §1.6.
 -/
 
 public section
@@ -133,8 +135,8 @@ private theorem abs_epsteinZeta_sub_le (z : ℍ) {s : ℝ} (hs : 1 < s) :
           abs_mul, abs_of_pos two_pos]
     _ ≤ (2 * z.im ^ s + 4 * z.im ^ (-s)) * Z := by linarith
 
-/-- **Uniform polynomial bound for `(s - 1) Z(z, s)`**: for `Im z ≥ 1 / 2` and `s ∈ (1, 2]`,
-`(s - 1) Z(z, s) ≤ 6 π + 36 + 4 (Im z)²`. -/
+/-- *Uniform polynomial bound for $`(s - 1) Z(z, s)`*: for $`\operatorname{Im} z \ge 1 / 2` and
+$`s \in (1, 2]`, $`(s - 1) Z(z, s) \le 6 \pi + 36 + 4 (\operatorname{Im} z)^2`. -/
 theorem sub_one_mul_epsteinZeta_le (z : ℍ) (hz : 1 / 2 ≤ z.im) {s : ℝ}
     (hs1 : 1 < s) (hs2 : s ≤ 2) :
     (s - 1) * epsteinZeta z s ≤ 6 * π + 36 + 4 * z.im ^ 2 := by

@@ -7,29 +7,39 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.Degeneracy
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.QExpansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper-triangular slashes of a level-raise
 
-For `g` slash-invariant under a group with `1` as a strict period, the level-raise
-`V_p g = p^(1-k) • (g ∣[k] scaleGL p)` (the function `τ ↦ g (p τ)`) is slashed by the
-upper-triangular matrix `!![1, b; 0, p]` back to `p⁻¹ • g`:
-`(V_p g) ((τ + b) / p) = g (τ + b) = g τ`, by the period-`1` invariance of `g`. This is the
-upper-triangular part of the descent of a level-raise (`Newforms/Descent/LevelRaise/Basic.lean`).
+For $`g` slash-invariant under a group with $`1` as a strict period, the level-raise
+$`V_p g = p^{1-k} \cdot (g \mid_k \operatorname{scaleGL}(p))` (the function
+$`\tau \mapsto g(p \tau)`) is slashed by the upper-triangular matrix {forward_lean}`!![1, b; 0, p]`
+back to $`p^{-1} \cdot g`: $`(V_p g) ((\tau + b) / p) = g (\tau + b) = g \tau`, by the period-$`1`
+invariance of $`g`. This is the upper-triangular part of the descent of a level-raise
+({module -checked}`TauCeti.NumberTheory.ModularForms.Newforms.Descent.LevelRaise.Basic`).
 
 ## Main results
 
-* `TauCeti.smul_slash_scaleGL_slash_upperTriRep`: for `g` slash-invariant with period `1`,
-  `(p^(1-k) • (g ∣[k] scaleGL p)) ∣[k] !![1, b; 0, p] = p⁻¹ • g`.
+* {forward}`TauCeti.smul_slash_scaleGL_slash_upperTriRep`: for $`g` slash-invariant with period
+  $`1`,
+  $`(p^{1-k} \cdot (g \mid_k \operatorname{scaleGL}(p))) \mid_k \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix} = p^{-1} \cdot g`.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project (Chris Birkbeck, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB> @ `eb9621e7bcb0ce220ad53983ec45d987cb5b9002`),
-`projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/HeckeDescent.lean`
-(`V_p_slash_upper_aux`). The source's `modularFormLevelRaise` is this repository's
-`ModularForm.levelRaise`; the statement is re-proved on the underlying function, for any
-group with `1` as a strict period.
+Adapted from the AINTLIB LeanModularForms project (Chris Birkbeck, Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB` @
+[eb9621e7bcb0ce220ad53983ec45d987cb5b9002][AINTLIB-eb9621e]),
+[projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/HeckeDescent.lean][HeckeDescent]
+([V_p_slash_upper_aux][HeckeDescent-325]). The source's modularFormLevelRaise is this repository's
+{name (full := TauCeti.ModularForm.levelRaise)}`ModularForm.levelRaise`; the statement is re-proved
+on the underlying function, for any group with $`1` as a strict period.
+
+[AINTLIB-eb9621e]: https://github.com/CBirkbeck/AINTLIB/tree/eb9621e7bcb0ce220ad53983ec45d987cb5b9002
+[HeckeDescent]: https://github.com/CBirkbeck/AINTLIB/blob/eb9621e7bcb0ce220ad53983ec45d987cb5b9002/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/HeckeDescent.lean
+[HeckeDescent-325]: https://github.com/CBirkbeck/AINTLIB/blob/eb9621e7bcb0ce220ad53983ec45d987cb5b9002/projects/LeanModularForms/LeanModularForms/StrongMultiplicityOne/HeckeDescent.lean#L325
 -/
 
 public section
@@ -42,9 +52,10 @@ namespace TauCeti
 
 variable {p : ℕ} [NeZero p] (k : ℤ)
 
-/-- **An upper-triangular matrix slashes a level-raise back to the form**: for `g` slash-invariant
-under a group `Γ` with `1` as a strict period and `V_p g = p^(1-k) • (g ∣[k] scaleGL p)`,
-`(V_p g) ∣[k] !![1, b; 0, p] = p⁻¹ • g`. -/
+/-- *An upper-triangular matrix slashes a level-raise back to the form*: for {lean}`g`
+slash-invariant under a group {lean}`Γ` with $`1` as a strict period and
+$`V_p g = p^{1-k} \cdot (g \mid_k \operatorname{scaleGL}(p))`,
+$`(V_p g) \mid_k \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix} = p^{-1} \cdot g`. -/
 theorem smul_slash_scaleGL_slash_upperTriRep {Γ : Subgroup (GL (Fin 2) ℝ)}
     (hper : (1 : ℝ) ∈ Γ.strictPeriods) {F : Type*} [FunLike F ℍ ℂ]
     [SlashInvariantFormClass F Γ k] (g : F) (b : Fin p) :

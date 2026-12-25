@@ -13,28 +13,31 @@ import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.LocallyConstant
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Decomposition
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.PieceLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The boundary contour winds `-1` above the corner row
+# The boundary contour winds $`-1` above the corner row
 
-For a point of the open strip `|re| < 1/2` strictly between height `1` and the ceiling
-height `H`, the boundary contour winds exactly `-1`: the contour is traversed clockwise
-around its interior. The four piece values are principal logarithms whose arguments each
-lie in `(-π, 0)`, so their sum lies in `(-4π, 0)`; integrality of the winding number then
-pins the value to `-1`.
+For a point of the open strip $`|\operatorname{re}| < 1/2` strictly between height $`1` and the
+ceiling height $`H`, the boundary contour winds exactly $`-1`: the contour is traversed clockwise
+around its interior. The four piece values are principal logarithms whose arguments each lie in
+$`(-\pi, 0)`, so their sum lies in $`(-4\pi, 0)`; integrality of the winding number then pins the
+value to $`-1`.
 
-Points of the truncated fundamental domain below height `1` are reached from this strip by
+Points of the truncated fundamental domain below height $`1` are reached from this strip by
 winding transport: the vertical lift of an interior point into the strip, together with the
 open strip box, is one preconnected region avoiding the contour, so the value transports.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.windingNumber_fdBoundary_eq_neg_one_of_interior`.
+* {forward}`TauCeti.ModularForm.windingNumber_fdBoundary_eq_neg_one_of_interior`.
 
 ## References
 
 The interior determination follows the fundamental-domain boundary development of AINTLIB's
-`LeanModularForms` (`ForMathlib/FDBoundary.lean`, `FDBoundaryH.lean`, `FDBoundaryPath.lean`),
+LeanModularForms (the file ForMathlib/FDBoundary.lean, FDBoundaryH.lean, FDBoundaryPath.lean),
 adapted to the raw-path winding machinery: the piece decomposition and logarithm values are
 summed and pinned by integrality rather than evaluated termwise.
 -/
@@ -49,7 +52,7 @@ namespace ModularForm
 
 variable {H : ℝ} {w : ℂ}
 
-/-- Off-curve avoidance for interior points: each piece is separated from `w` in one
+/-- Off-curve avoidance for interior points: each piece is separated from {lean}`w` in one
 coordinate, the arc by the norm. -/
 theorem fdBoundary_ne_of_abs_re_lt_half_of_one_lt_norm_of_im_lt (hre : |w.re| < 1 / 2)
     (hnorm : 1 < ‖w‖) (him : w.im < H) : ∀ t : ℝ, fdBoundary H t ≠ w := by
@@ -73,7 +76,7 @@ theorem fdBoundary_ne_of_abs_re_lt_half_of_one_lt_norm_of_im_lt (hre : |w.re| < 
         linarith
 
 /-- The endpoint ratio of a piece has negative argument when its junction chord turns
-clockwise as seen from `w`; the four instances below feed the pinning argument. -/
+clockwise as seen from $`w`; the four instances below feed the pinning argument. -/
 private lemma arg_div_neg {z₁ z₂ : ℂ} (hnum : z₂.im * z₁.re - z₂.re * z₁.im < 0) :
     (z₂ / z₁).arg < 0 := by
   -- a vanishing denominator would make the chord determinant `0`, contradicting `hnum`
@@ -98,8 +101,8 @@ private theorem windingNumber_fdBoundary_eq_two_pi_I_inv_mul_sum_log (hx : |w.re
     windingNumber_fdBoundarySegment4_eq_log hx₁, windingNumber_fdBoundarySegment5_eq_log hyH]
   ring
 
-/-- If the winding number of the boundary contour about a point of the open strip equals the
-integer `n`, then `2 * π * n` is the sum of the arguments of the four piece ratios. -/
+/-- If the winding number of the boundary contour about a point of the open strip equals the integer
+{lean}`n`, then $`2 \cdot \pi \cdot n` is the sum of the arguments of the four piece ratios. -/
 private theorem two_pi_mul_int_eq_sum_arg_of_windingNumber_fdBoundary_eq
     (hx : |w.re| < 1 / 2) (hy1 : 1 < w.im)
     (hyH : w.im < H) {n : ℤ} (hn : windingNumber (fdBoundary H) 0 5 w = n) :
@@ -112,8 +115,8 @@ private theorem two_pi_mul_int_eq_sum_arg_of_windingNumber_fdBoundary_eq
     ((windingNumber_fdBoundary_eq_two_pi_I_inv_mul_sum_log hx hy1 hyH).symm.trans hn)
   simpa [Complex.log_im, Complex.add_im, Complex.mul_im] using congrArg Complex.im hmul.symm
 
-/-- The winding number of the boundary contour is `-1` on the open strip above the corner
-row: the region `|re w| < 1/2`, `1 < im w < H`. -/
+/-- The winding number of the boundary contour is $`-1` on the open strip above the corner
+row: the region {forward_lean}`|re w| < 1/2`, $`1 < \operatorname{im} w < H`. -/
 private theorem windingNumber_fdBoundary_eq_neg_one_of_one_lt_im (hx : |w.re| < 1 / 2)
     (hy1 : 1 < w.im) (hyH : w.im < H) : windingNumber (fdBoundary H) 0 5 w = -1 := by
   obtain ⟨hx₁, hx₂⟩ := abs_lt.mp hx
@@ -185,8 +188,8 @@ private lemma interior_avoiding_facts (hH : 1 < H) {w : ℂ} (hnorm : 1 < ‖w�
   · exact ⟨hz.1, hz.2.1.trans_le (Complex.im_le_norm z),
       hz.2.2⟩
 
-/-- **The boundary contour winds `-1` about every point of the open truncated fundamental
-domain**: the region `1 < ‖w‖`, `|re w| < 1/2`, `0 < im w < H`. -/
+/-- *The boundary contour winds $`-1` about every point of the open truncated fundamental
+domain*: the region $`1 < \|w\|`, {forward_lean}`|re w| < 1/2`, $`0 < \operatorname{im} w < H`. -/
 theorem windingNumber_fdBoundary_eq_neg_one_of_interior (hH : 1 < H) {w : ℂ}
     (hnorm : 1 < ‖w‖) (hre : |w.re| < 1 / 2) (hpos : 0 < w.im) (him : w.im < H) :
     windingNumber (fdBoundary H) 0 5 w = -1 := by

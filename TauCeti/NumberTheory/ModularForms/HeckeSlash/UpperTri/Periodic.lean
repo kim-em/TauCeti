@@ -10,62 +10,81 @@ public import TauCeti.Data.ZMod.FinEquiv
 public import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Sum
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The upper-triangular Hecke slash sum under `T`-invariance
+# The upper-triangular Hecke slash sum under $`T`-invariance
 
-The classical upper-triangular Hecke sum `heckeSlashUpperTri k p f = ∑ b < p, f ∣[k] !![1, b; 0, p]`
-preserves invariance under the translation matrix `T = !![1, 1; 0, 1]`.
+The classical upper-triangular Hecke sum
+$`\operatorname{heckeSlashUpperTri}(k, p, f) = \sum_{b < p} f \mid[k] \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix}`
+preserves invariance under the translation matrix {forward_lean}`T = !![1, 1; 0, 1]`.
 
-Right multiplication of the representative `!![1, b; 0, p]` by `T` produces `!![1, b + 1; 0, p]`.
-For `b < p - 1`, this is the `(b + 1)`-st representative; for `b = p - 1`, it factors as
-`T · !![1, 0; 0, p]`. When `f` is `T`-slash invariant (`f ∣[k] T = f`), the `T` factor on the
-boundary term is absorbed, so slashing the whole sum by `T` cyclically permutes the summands via
-`finRotate p` and recovers `heckeSlashUpperTri k p f`.
+Right multiplication of the representative {forward_lean}`!![1, b; 0, p]` by $`T` produces
+{forward_lean}`!![1, b + 1; 0, p]`. For $`b < p - 1`, this is the $`(b + 1)`-st representative; for
+$`b = p - 1`, it factors as $`T \cdot \begin{pmatrix} 1 & 0 \\ 0 & p \end{pmatrix}`. When $`f` is
+$`T`-slash invariant ($`f \mid[k] T = f`), the $`T` factor on the boundary term is absorbed, so
+slashing the whole sum by $`T` cyclically permutes the summands via {forward_lean}`finRotate p` and
+recovers {forward_lean (ns := HeckeRing.GL2)}`heckeSlashUpperTri k p f`.
 
-Pointwise on `ℍ`, `f ∣[k] T = f` is the 1-periodicity `f(τ + 1) = f(τ)`, so the upper-triangular
-sum sends 1-periodic functions to 1-periodic functions.
+Pointwise on $`\mathbb{H}`, $`f \mid[k] T = f` is the 1-periodicity $`f(\tau + 1) = f(\tau)`, so the
+upper-triangular sum sends 1-periodic functions to 1-periodic functions.
 
-The same absorption proves a second statement about a `T`-invariant `f`: the sum commutes with the
-slash by `scaleRep d = diag(d, 1)` for `d` coprime to `p`. The two slashes do **not** commute
-termwise — `diag(d, 1) · !![1, b; 0, p]` is `!![1, d b; 0, p] · diag(d, 1)`, whose upper entry
-`d b` leaves the range `b < p` — but writing `d b = q p + r` puts the excess into a shift `T ^ q`,
-which the invariance absorbs, and coprimality makes `b ↦ r` a permutation of `Fin p`, so the sum is
-merely reindexed. This is the level-raising half of `Tₚ ∘ V_d = V_d ∘ Tₚ`
-(`HeckeSlash/Degeneracy.lean`).
+The same absorption proves a second statement about a $`T`-invariant $`f`: the sum commutes with the
+slash by $`\operatorname{scaleRep}(d) = \operatorname{diag}(d, 1)` for $`d` coprime to $`p`. The two
+slashes do *not* commute termwise —
+$`\operatorname{diag}(d, 1) \cdot \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix}` is
+$`\begin{pmatrix} 1 & d b \\ 0 & p \end{pmatrix} \cdot \operatorname{diag}(d, 1)`, whose upper entry
+$`d b` leaves the range $`b < p` — but writing $`d b = q p + r` puts the excess into a shift $`T^q`,
+which the invariance absorbs, and coprimality makes $`b \mapsto r` a permutation of
+{forward_lean}`Fin p`, so the sum is merely reindexed. This is the level-raising half of
+$`T_p \circ V_d = V_d \circ T_p`
+({Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Degeneracy`).
 
 ## Main results
 
-* `HeckeRing.GL2.upperTriRep_mul_mapGL_T_of_lt`: for `b.val + 1 < p`,
-  `upperTriRep p b * mapGL ℚ ModularGroup.T = upperTriRep p ⟨b.val + 1, _⟩`.
-* `HeckeRing.GL2.upperTriRep_last_mul_mapGL_T`: for `b.val + 1 = p`,
-  `upperTriRep p b * mapGL ℚ ModularGroup.T = mapGL ℚ ModularGroup.T * upperTriRep p ⟨0, _⟩`.
-* `HeckeRing.GL2.heckeSlashUpperTri_slash_T`: if `f ∣[k] mapGL ℚ ModularGroup.T = f`, then
-  `heckeSlashUpperTri k p f ∣[k] mapGL ℚ ModularGroup.T = heckeSlashUpperTri k p f`.
-* `HeckeRing.GL2.heckeSlashUpperTri_shift_one`: if `f((1 : ℝ) +ᵥ τ) = f(τ)` for all `τ`, then
-  `heckeSlashUpperTri k p f ((1 : ℝ) +ᵥ τ) = heckeSlashUpperTri k p f τ`.
-* `HeckeRing.GL2.heckeSlashUpperTri_slash_scaleRep_comm`: if `f ∣[k] mapGL ℚ ModularGroup.T = f`
-  and `d` is coprime to `p`, then `heckeSlashUpperTri k p (f ∣[k] scaleRep d)` equals
-  `heckeSlashUpperTri k p f ∣[k] scaleRep d`.
+* {forward}`HeckeRing.GL2.upperTriRep_mul_mapGL_T_of_lt`: for
+  {forward_lean (ns := HeckeRing.GL2)}`(b : Fin p).val + 1 < p`,
+  $`\operatorname{upperTriRep}(p, b) \cdot \operatorname{mapGL}(\mathbb{Q}, T) = \operatorname{upperTriRep}(p, b + 1)`.
+* {forward}`HeckeRing.GL2.upperTriRep_last_mul_mapGL_T`: for
+  {forward_lean (ns := HeckeRing.GL2)}`(b : Fin p).val + 1 = p`,
+  $`\operatorname{upperTriRep}(p, b) \cdot \operatorname{mapGL}(\mathbb{Q}, T) = \operatorname{mapGL}(\mathbb{Q}, T) \cdot \operatorname{upperTriRep}(p, 0)`.
+* {forward}`HeckeRing.GL2.heckeSlashUpperTri_slash_T`: if
+  $`f \mid[k] \operatorname{mapGL}(\mathbb{Q}, T) = f`, then
+  $`\operatorname{heckeSlashUpperTri}(k, p, f) \mid[k] \operatorname{mapGL}(\mathbb{Q}, T) = \operatorname{heckeSlashUpperTri}(k, p, f)`.
+* {forward}`HeckeRing.GL2.heckeSlashUpperTri_shift_one`: if
+  $`f((1 : \mathbb{R}) +_{v} \tau) = f(\tau)` for all $`\tau`, then
+  {forward_lean (ns := HeckeRing.GL2)}`heckeSlashUpperTri k p f ((1 : ℝ) +ᵥ τ) = heckeSlashUpperTri k p f τ`.
+* {forward}`HeckeRing.GL2.heckeSlashUpperTri_slash_scaleRep_comm`: if
+  $`f \mid[k] \operatorname{mapGL}(\mathbb{Q}, T) = f` and $`d` is coprime to $`p`, then
+  $`\operatorname{heckeSlashUpperTri}(k, p, f \mid[k] \operatorname{scaleRep}(d))` equals
+  $`\operatorname{heckeSlashUpperTri}(k, p, f) \mid[k] \operatorname{scaleRep}(d)`.
 
 ## Provenance
 
-`heckeSlashUpperTri_slash_scaleRep_comm` and its helpers adapt the reindexing step of the
-level-raising comparison in the AINTLIB
-[`LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) project, file
-`LeanModularForms/HeckeRIngs/GL2/Newforms/LevelRaiseComm.lean`, commit
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0, Chris Birkbeck, lines 66–190
-(`T_p_upper_mod`, `levelRaise_mul_T_p_upper` and `sum_reindex_mul_mod`, feeding
-`heckeT_p_ut_levelRaise`). No proof code is transcribed: that development sums over
-`Finset.range p` by `Finset.sum_nbij` and assumes `p` prime, whereas the statement here indexes by
-`Fin p` through an explicit `Equiv`, assumes only `0 < p` with `Nat.Coprime d p`, and is about a
+{forward (full := HeckeRing.GL2.heckeSlashUpperTri_slash_scaleRep_comm)}`heckeSlashUpperTri_slash_scaleRep_comm`
+and its helpers adapt the reindexing step of the level-raising comparison in the AINTLIB
+[LeanModularForms](https://github.com/CBirkbeck/AINTLIB) project, file
+[LeanModularForms/HeckeRIngs/GL2/Newforms/LevelRaiseComm.lean][LevelRaiseComm], commit
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0, Chris Birkbeck, lines
+66–190 (the source's reduction of the upper-triangular representatives modulo p, the source's lemma
+multiplying the level-raising matrix by those representatives and the source's modular reindexing
+lemma, feeding the source's level-raising theorem for the upper-triangular Hecke sum). No proof code
+is transcribed: that development sums over {forward_lean}`Finset.range p` by {name}`Finset.sum_nbij`
+and assumes $`p` prime, whereas the statement here indexes by {forward_lean}`Fin p` through an
+explicit {name}`Equiv`, assumes only $`0 < p` with {forward_lean}`Nat.Coprime d p`, and is about a
 bare function rather than a cusp form. Its consumer, and the provenance note for the level-raising
-theorem itself, is `HeckeSlash/Degeneracy.lean`.
+theorem itself, is
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Degeneracy`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.4.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.4.
+
+[LevelRaiseComm]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Newforms/LevelRaiseComm.lean
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -78,8 +97,8 @@ namespace HeckeRing.GL2
 
 variable (k : ℤ) (p : ℕ)
 
-/-- For `b.val + 1 < p`, right multiplication of `upperTriRep p b` by `T` shifts the offset
-to `b + 1`. -/
+/-- For {lean}`b.val + 1 < p`, right multiplication of {lean}`upperTriRep p b` by $`T` shifts the
+offset to $`b + 1`. -/
 lemma upperTriRep_mul_mapGL_T_of_lt (b : Fin p) (hb : b.val + 1 < p) :
     upperTriRep p b * mapGL ℚ ModularGroup.T = upperTriRep p ⟨b.val + 1, hb⟩ := by
   apply Units.ext
@@ -88,8 +107,8 @@ lemma upperTriRep_mul_mapGL_T_of_lt (b : Fin p) (hb : b.val + 1 < p) :
   all_goals simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm, mapGL_coe_matrix,
     ModularGroup.coe_T]
 
-/-- For the last representative `b.val + 1 = p`, right multiplication by `T` factors as
-`T · upperTriRep p 0`. -/
+/-- For the last representative {lean}`b.val + 1 = p`, right multiplication by $`T` factors as
+$`T \cdot \operatorname{upperTriRep}(p, 0)`. -/
 lemma upperTriRep_last_mul_mapGL_T (b : Fin p) (hb : b.val + 1 = p) :
     upperTriRep p b * mapGL ℚ ModularGroup.T =
       mapGL ℚ ModularGroup.T * upperTriRep p ⟨0, b.pos⟩ := by
@@ -102,8 +121,8 @@ lemma upperTriRep_last_mul_mapGL_T (b : Fin p) (hb : b.val + 1 = p) :
   all_goals simp [Matrix.mul_apply, Fin.sum_univ_two, mapGL_coe_matrix, ModularGroup.coe_T]
   linarith
 
-/-- Slashing by `upperTriRep (n + 1) b` followed by `T` permutes the representative by
-`finRotate (n + 1)` when `f` is `T`-invariant. -/
+/-- Slashing by {lean}`upperTriRep (n + 1) b` followed by $`T` permutes the representative by
+{lean}`finRotate (n + 1)` when {lean}`f` is $`T`-invariant. -/
 private lemma slash_upperTriRep_mul_T (n : ℕ) (f : ℍ → ℂ)
     (hfT : f ∣[k] (mapGL ℚ ModularGroup.T : GL (Fin 2) ℚ) = f) (b : Fin (n + 1)) :
     (f ∣[k] (upperTriRep (n + 1) b : GL (Fin 2) ℚ)) ∣[k] (mapGL ℚ ModularGroup.T : GL (Fin 2) ℚ) =
@@ -117,7 +136,7 @@ private lemma slash_upperTriRep_mul_T (n : ℕ) (f : ℍ → ℂ)
     rw [upperTriRep_last_mul_mapGL_T (n + 1) _ hlast,
       SlashAction.slash_mul, hfT]
 
-/-- **The upper-triangular Hecke slash sum preserves `T`-invariance.** -/
+/-- *The upper-triangular Hecke slash sum preserves $`T`-invariance.* -/
 theorem heckeSlashUpperTri_slash_T (f : ℍ → ℂ)
     (hfT : f ∣[k] (mapGL ℚ ModularGroup.T : GL (Fin 2) ℚ) = f) :
     heckeSlashUpperTri k p f ∣[k] (mapGL ℚ ModularGroup.T : GL (Fin 2) ℚ) =
@@ -136,8 +155,8 @@ theorem heckeSlashUpperTri_slash_T (f : ℍ → ℂ)
     rw [hsum]
     exact Equiv.sum_comp (finRotate (n + 1)) (fun b ↦ f ∣[k] (upperTriRep (n + 1) b : GL (Fin 2) ℚ))
 
-/-- **Pointwise 1-periodicity**: `heckeSlashUpperTri` preserves translation invariance
-`f((1 : ℝ) +ᵥ τ) = f(τ)`. -/
+/-- *Pointwise 1-periodicity*: {name}`heckeSlashUpperTri` preserves translation invariance
+$`f((1 : \mathbb{R}) +_{v} \tau) = f(\tau)`. -/
 lemma heckeSlashUpperTri_shift_one (f : ℍ → ℂ) (hf : ∀ τ : ℍ, f ((1 : ℝ) +ᵥ τ) = f τ) (τ : ℍ) :
     heckeSlashUpperTri k p f ((1 : ℝ) +ᵥ τ) = heckeSlashUpperTri k p f τ := by
   have hfT : f ∣[k] (mapGL ℚ (ModularGroup.T : SL(2, ℤ)) : GL (Fin 2) ℚ) = f := by
@@ -158,15 +177,16 @@ lemma heckeSlashUpperTri_shift_one (f : ℍ → ℂ) (hf : ∀ τ : ℍ, f ((1 :
     exact ht
   rw [← hT_eval, hTinv]
 
-/-! ### The sum against `diag(d, 1)` -/
+/-! ### The sum against $`\operatorname{diag}(d, 1)` -/
 
 section Scale
 
 variable {d : ℕ}
 
-/-- **The commutation of `scaleRep d = diag(d, 1)` past an upper-triangular representative.**
-Both sides are `!![d, d b; 0, p]`: on the right, `d b = q p + r` is split so that the
-representative index `r` is again in range, at the cost of the shift `T ^ q`. -/
+/-- *The commutation of $`\operatorname{scaleRep}(d) = \operatorname{diag}(d, 1)` past an
+upper-triangular representative.* Both sides are $`\begin{pmatrix} d & d b \\ 0 & p \end{pmatrix}`:
+on the right, $`d b = q p + r` is split so that the representative index {lean}`r` is again in
+range, at the cost of the shift $`T^q`. -/
 lemma scaleRep_mul_upperTriRep (hd : 0 < d) (b : Fin p) {q r : ℕ} (hr : r < p)
     (hqr : d * (b : ℕ) = q * p + r) :
     scaleRep d * upperTriRep p b =
@@ -181,14 +201,17 @@ lemma scaleRep_mul_upperTriRep (hd : 0 < d) (b : Fin p) {q r : ℕ} (hr : r < p)
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   · linarith
 
-/-- **The upper-triangular slash sum commutes with the slash by `scaleRep d = diag(d, 1)`**, for
-`d` coprime to `p` and any `T`-invariant function. This is the level-raising half of
-`heckeTCuspNat_levelRaise`, stated before the normalising scalar of `V_d` is introduced.
+/-- *The upper-triangular slash sum commutes with the slash by
+$`\operatorname{scaleRep}(d) = \operatorname{diag}(d, 1)`*, for {lean}`d` coprime to {lean}`p` and
+any $`T`-invariant function. This is the level-raising half of
+{name (scope := "TauCeti.NumberTheory.ModularForms.HeckeSlash.Degeneracy")}`HeckeRing.GL2.heckeTCuspNat_levelRaise`,
+stated before the normalising scalar of $`V_d` is introduced.
 
-Invariance under `T` alone is all the reindexing consumes: the shift it produces is `T ^ q` for
-the quotient `q` of `d b` by `p`, and those powers are derived from `hT` inside the proof, so no
-level and no explicit power enters the statement. A form invariant under a congruence subgroup
-containing `T` — every `Γ₁(M)` — meets the hypothesis; `HeckeSlash/Degeneracy.lean` is the
+Invariance under $`T` alone is all the reindexing consumes: the shift it produces is $`T^q` for the
+quotient $`q` of $`d b` by {lean}`p`, and those powers are derived from {lean}`hT` inside the proof,
+so no level and no explicit power enters the statement. A form invariant under a congruence subgroup
+containing $`T` — every $`\Gamma_1(M)` — meets the hypothesis;
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Degeneracy` is the
 consumer. -/
 @[grind =]
 theorem heckeSlashUpperTri_slash_scaleRep_comm

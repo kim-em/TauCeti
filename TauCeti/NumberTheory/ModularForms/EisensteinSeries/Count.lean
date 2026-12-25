@@ -9,59 +9,69 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Subspace
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Cusp.Gamma1
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Even
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting the Eisenstein series with character
 
-The normalized raised Eisenstein series `E_k^(ψ, φ, t)` of weight `k` and level `N` are indexed
-by `TauCeti.EisensteinSeries.CharIndex N k`: primitive characters `ψ` modulo `u` and `φ` modulo
-`v` with `ψ(-1) φ(-1) = (-1)^k`, and a raising parameter `t` with `t u v ∣ N`. This file counts
-these indices. Away from the levels `1`, `2` and `4` there are exactly as many as there are
-cusps of `Γ₁(N)`:
+The normalized raised Eisenstein series $`E_k^{\psi, \varphi, t}` of weight $`k` and level $`N` are
+indexed by {forward_lean}`TauCeti.EisensteinSeries.CharIndex N k`: primitive characters $`\psi`
+modulo $`u` and $`\varphi` modulo $`v` with $`\psi(-1) \varphi(-1) = (-1)^k`, and a raising
+parameter $`t` with $`t u v \mid N`. This file counts these indices. Away from the levels $`1`, $`2`
+and $`4` there are exactly as many as there are cusps of $`\Gamma_1(N)`:
 
-`2 · #CharIndex N k = ∑_{g ∣ N} totient(g) totient(N / g) = 2 ε∞(Γ₁(N))`,
+$`2 \cdot \#\operatorname{CharIndex}(N, k) = \sum_{g \mid N} \operatorname{totient}(g) \operatorname{totient}(N / g) = 2\, \varepsilon_\infty(\Gamma_1(N))`,
 
-where `totient` is Euler's function `Nat.totient`.
+where $`\operatorname{totient}` is Euler's function {name}`Nat.totient`.
 
-The series are linearly independent, so in weight `k ≥ 3` the Eisenstein subspaces
-`TauCeti.eisensteinSubspace` of the spaces `M_k(N, χ)` have dimensions summing to this number
-(`TauCeti.finrank_eisensteinSubspace`). Comparing it with the number of cusps, which bounds the
-dimension of the Eisenstein part of `M_k(Γ₁(N))` through the constant terms, is how
-Diamond–Shurman show that the series span that part (Theorem 4.5.2); this file supplies the
-count of the series.
+The series are linearly independent, so in weight $`k \ge 3` the Eisenstein subspaces
+{name}`TauCeti.eisensteinSubspace` of the spaces $`M_k(N, \chi)` have dimensions summing to this
+number
+({name (scope := "TauCeti.NumberTheory.ModularForms.EisensteinSeries.Independence")}`TauCeti.finrank_eisensteinSubspace`).
+Comparing it with the number of cusps, which bounds the dimension of the Eisenstein part of
+$`M_k(\Gamma_1(N))` through the constant terms, is how Diamond–Shurman show that the series span
+that part (Theorem 4.5.2); this file supplies the count of the series.
 
-For `N ≠ 0` the count goes through a bijection. Raising `ψ` and `φ` to the levels `g = t u` and
-`N / g` sends an index to a divisor `g ∣ N` and a pair of characters modulo `g` and `N / g` of
-product parity `(-1)^k`; conversely, `u` and `v` are the conductors of such a pair, `ψ` and `φ`
-their primitive characters, and `t = g / u`. This gives the count `card_eq_sum`. At level `0`
-there is no such correspondence: the indices are infinite and `0` has no divisors, so
-`card_eq_sum` holds there only because `Nat.card` of an infinite type and the empty divisor sum
-are both `0`. When `g` or `N / g` exceeds `2`, an odd character at that level exchanges the two
-parities, so exactly half of the `totient(g) totient(N / g)` pairs have parity `(-1)^k`
-(`DirichletCharacter.two_mul_card_apply_neg_one_mul_apply_neg_one_eq`). Every divisor `g` of
-`N ∉ {1, 2, 4}` has this property.
+For $`N \ne 0` the count goes through a bijection. Raising $`\psi` and $`\varphi` to the levels
+$`g = t u` and $`N / g` sends an index to a divisor $`g \mid N` and a pair of characters modulo $`g`
+and $`N / g` of product parity $`(-1)^k`; conversely, $`u` and $`v` are the conductors of such a
+pair, $`\psi` and $`\varphi` their primitive characters, and $`t = g / u`. This gives the count
+{forward (full := TauCeti.EisensteinSeries.CharIndex.card_eq_sum)}`card_eq_sum`. At level $`0` there
+is no such correspondence: the indices are infinite and $`0` has no divisors, so
+{forward (full := TauCeti.EisensteinSeries.CharIndex.card_eq_sum)}`card_eq_sum` holds there only
+because {name}`Nat.card` of an infinite type and the empty divisor sum are both $`0`. When $`g` or
+$`N / g` exceeds $`2`, an odd character at that level exchanges the two parities, so exactly half of
+the $`\operatorname{totient}(g) \operatorname{totient}(N / g)` pairs have parity $`(-1)^k`
+({name}`DirichletCharacter.two_mul_card_apply_neg_one_mul_apply_neg_one_eq`). Every divisor $`g` of
+$`N \notin \{1, 2, 4\}` has this property.
 
-At the levels `1`, `2` and `4` the count is direct. Modulo `1` and `2` the only character is
-trivial and even, so a pair of such characters has parity `(-1)^k` exactly when `k` is even. There
-are `1`, `2` and `3` indices in even weight, and `0`, `0` and `2` in odd weight. In odd weight the
-level-`4` count is one less than the three cusps of `Γ₁(4)`, matching its irregular cusp.
+At the levels $`1`, $`2` and $`4` the count is direct. Modulo $`1` and $`2` the only character is
+trivial and even, so a pair of such characters has parity $`(-1)^k` exactly when $`k` is even. There
+are $`1`, $`2` and $`3` indices in even weight, and $`0`, $`0` and $`2` in odd weight. In odd weight
+the level-$`4` count is one less than the three cusps of $`\Gamma_1(4)`, matching its irregular
+cusp.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.CharIndex.card_eq_sum`: the number of indices as a sum over the
-  divisors `g` of `N` of the number of character pairs modulo `g` and `N / g` with product
-  parity `(-1)^k`.
-* `TauCeti.EisensteinSeries.CharIndex.two_mul_card`:
-  `2 · #CharIndex N k = ∑_{g ∣ N} totient(g) totient(N / g)` for `N ∉ {1, 2, 4}`.
-* `TauCeti.EisensteinSeries.CharIndex.card_eq_card_cuspOrbit_Gamma1`: for `N ∉ {1, 2, 4}`, the
-  indices are as many as the cusps of `Γ₁(N)`.
-* `TauCeti.EisensteinSeries.CharIndex.card_one`, `TauCeti.EisensteinSeries.CharIndex.card_two`,
-  `TauCeti.EisensteinSeries.CharIndex.card_four`: the counts at the levels `1`, `2` and `4`.
+* {forward}`TauCeti.EisensteinSeries.CharIndex.card_eq_sum`: the number of indices as a sum over the
+  divisors $`g` of $`N` of the number of character pairs modulo $`g` and $`N / g` with product
+  parity $`(-1)^k`.
+* {forward}`TauCeti.EisensteinSeries.CharIndex.two_mul_card`:
+  $`2 \cdot \#\operatorname{CharIndex}(N, k) = \sum_{g \mid N} \operatorname{totient}(g) \operatorname{totient}(N / g)`
+  for $`N \notin \{1, 2, 4\}`.
+* {forward}`TauCeti.EisensteinSeries.CharIndex.card_eq_card_cuspOrbit_Gamma1`: for
+  $`N \notin \{1, 2, 4\}`, the indices are as many as the cusps of $`\Gamma_1(N)`.
+* {forward}`TauCeti.EisensteinSeries.CharIndex.card_one`,
+  {forward}`TauCeti.EisensteinSeries.CharIndex.card_two`,
+  {forward}`TauCeti.EisensteinSeries.CharIndex.card_four`: the counts at the levels $`1`, $`2` and
+  $`4`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
-  Section 4.5, Theorem 4.5.2, and Section 3.8 for the cusps of `Γ₁(N)`.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
+  Section 4.5, Theorem 4.5.2, and Section 3.8 for the cusps of $`\Gamma_1(N)`.
 -/
 
 public section
@@ -76,8 +86,9 @@ section NeZero
 
 variable [NeZero N]
 
-/-- The level data of an index `(ψ, φ, t)`: the divisor `g = t u` of `N`, and the characters `ψ`
-and `φ` raised to level `N`, which factor through `g` and `N / g` respectively. -/
+/-- The level data of an index $`(\psi, \varphi, t)`: the divisor $`g = t u` of {lean}`N`, and the
+characters $`\psi` and $`\varphi` raised to level {lean}`N`, which factor through $`g` and $`N / g`
+respectively. -/
 private noncomputable def toLevel (a : CharIndex N k) :
     Σ g : N.divisors, {p : DirichletCharacter ℂ N × DirichletCharacter ℂ N //
       p.1.FactorsThrough g ∧ p.2.FactorsThrough (N / g) ∧
@@ -117,9 +128,9 @@ private theorem toLevel_surjective : Function.Surjective (toLevel (N := N) (k :=
   · exact Sigma.subtype_ext (Subtype.ext (Nat.div_mul_cancel hu))
       (Prod.ext (changeLevel_primitiveCharacter χ₁) (changeLevel_primitiveCharacter χ₂))
 
-/-- The pairs of characters at level `N` factoring through `g` and `N / g` are the raises of the
-pairs of characters modulo `g` and `N / g` (`DirichletCharacter.factorsThroughEquiv`), with the
-same parity. -/
+/-- The pairs of characters at level {lean}`N` factoring through {lean}`g` and $`N / g` are the
+raises of the pairs of characters modulo {lean}`g` and $`N / g`
+({name}`DirichletCharacter.factorsThroughEquiv`), with the same parity. -/
 private theorem card_factorsThrough {g : ℕ} (hg : g ∣ N) :
     Nat.card {p : DirichletCharacter ℂ N × DirichletCharacter ℂ N //
       p.1.FactorsThrough g ∧ p.2.FactorsThrough (N / g) ∧
@@ -153,8 +164,9 @@ private theorem card_eq_sum_of_neZero :
 
 end NeZero
 
-/-- At level `0` there is an Eisenstein index of every weight: the trivial pair for even `k`, and
-for odd `k` the odd primitive character induced by `ZMod.χ₄` paired with the trivial one. -/
+/-- At level $`0` there is an Eisenstein index of every weight: the trivial pair for even {lean}`k`,
+and for odd {lean}`k` the odd primitive character induced by {name}`ZMod.χ₄` paired with the trivial
+one. -/
 private theorem nonempty_charIndex_zero : Nonempty (CharIndex 0 k) := by
   rcases Nat.even_or_odd k with hk | hk
   · exact ⟨one hk⟩
@@ -167,17 +179,18 @@ private theorem nonempty_charIndex_zero : Nonempty (CharIndex 0 k) := by
     rw [← changeLevel_apply_neg_one ψ₀.conductor_dvd_level, changeLevel_primitiveCharacter]
     simp [hψ₀, hk.natCast.neg_one_zpow]
 
-/-- At level `0` there are infinitely many Eisenstein indices, since the raising parameter `t` is
-unconstrained. -/
+/-- At level $`0` there are infinitely many Eisenstein indices, since the raising parameter
+{name}`t` is unconstrained. -/
 private theorem infinite_charIndex_zero : Infinite (CharIndex 0 k) := by
   obtain ⟨b⟩ := nonempty_charIndex_zero (k := k)
   exact Infinite.of_injective (fun n : ℕ ↦ ({ b with t := n, level_dvd := dvd_zero _ } :
     CharIndex 0 k)) fun m n h ↦ congrArg CharIndex.t h
 
-/-- **The number of Eisenstein indices** at level `N ≠ 0`: indices `(ψ, φ, t)` correspond to the
-divisors `g = t u` of `N` together with a pair of characters modulo `g` and `N / g` whose product
-parity is `(-1)^k`. At level `0` there is no such correspondence; the equality holds because both
-sides are `0`, `Nat.card` of the infinite type of indices and the empty divisor sum. -/
+/-- *The number of Eisenstein indices* at level $`N \ne 0`: indices $`(\psi, \varphi, t)` correspond
+to the divisors $`g = t u` of {lean}`N` together with a pair of characters modulo $`g` and $`N / g`
+whose product parity is $`(-1)^k`. At level $`0` there is no such correspondence; the equality holds
+because both sides are $`0`, {name}`Nat.card` of the infinite type of indices and the empty divisor
+sum. -/
 theorem card_eq_sum :
     Nat.card (CharIndex N k) = ∑ g ∈ N.divisors,
       Nat.card {q : DirichletCharacter ℂ g × DirichletCharacter ℂ (N / g) //
@@ -188,8 +201,9 @@ theorem card_eq_sum :
   · have : NeZero N := ⟨hN⟩
     exact card_eq_sum_of_neZero
 
-/-- **Twice the number of Eisenstein indices** is `∑_{g ∣ N} totient(g) totient(N / g)` away from
-the levels `1`, `2` and `4`. -/
+/-- *Twice the number of Eisenstein indices* is
+$`\sum_{g \mid N} \operatorname{totient}(g) \operatorname{totient}(N / g)` away from the levels
+$`1`, $`2` and $`4`. -/
 theorem two_mul_card (hN : 2 < N) (hN4 : N ≠ 4) :
     2 * Nat.card (CharIndex N k) = ∑ g ∈ N.divisors, g.totient * (N / g).totient := by
   have : NeZero N := ⟨by omega⟩
@@ -208,8 +222,8 @@ theorem two_mul_card (hN : 2 < N) (hN4 : N ≠ 4) :
   obtain ⟨h₁, h₂⟩ := h
   interval_cases g <;> interval_cases m <;> omega
 
-/-- **The Eisenstein indices are as many as the cusps of `Γ₁(N)`** away from the levels `1`,
-`2` and `4`. -/
+/-- *The Eisenstein indices are as many as the cusps of $`\Gamma_1(N)`* away from the levels $`1`,
+$`2` and $`4`. -/
 theorem card_eq_card_cuspOrbit_Gamma1 (hN : 2 < N) (hN4 : N ≠ 4) :
     Nat.card (CharIndex N k) = Nat.card ((Gamma1 N).map sl2zToPSL2R).CuspOrbit := by
   have : NeZero N := ⟨by omega⟩
@@ -217,15 +231,15 @@ theorem card_eq_card_cuspOrbit_Gamma1 (hN : 2 < N) (hN4 : N ≠ 4) :
   have h₂ := card_cuspOrbit_Gamma1 N hN hN4
   omega
 
-/-! ### The levels `1`, `2` and `4` -/
+/-! ### The levels $`1`, $`2` and $`4` -/
 
-/-- There is one Eisenstein index at level `1` in even weight, and none in odd weight. -/
+/-- There is one Eisenstein index at level $`1` in even weight, and none in odd weight. -/
 theorem card_one : Nat.card (CharIndex 1 k) = if Even k then 1 else 0 := by
   rw [card_eq_sum, Nat.divisors_one, Finset.sum_singleton,
     card_apply_neg_one_mul_apply_neg_one_eq_of_le_two (by norm_num) (by norm_num)]
   simp only [zpow_natCast, neg_one_pow_eq_one_iff_even (R := ℂ) (by norm_num)]
 
-/-- There are two Eisenstein indices at level `2` in even weight, and none in odd weight. -/
+/-- There are two Eisenstein indices at level $`2` in even weight, and none in odd weight. -/
 theorem card_two : Nat.card (CharIndex 2 k) = if Even k then 2 else 0 := by
   rw [card_eq_sum, Nat.prime_two.divisors, Finset.sum_pair (by norm_num),
     card_apply_neg_one_mul_apply_neg_one_eq_of_le_two (by norm_num) (by norm_num),
@@ -233,7 +247,7 @@ theorem card_two : Nat.card (CharIndex 2 k) = if Even k then 2 else 0 := by
   simp only [zpow_natCast, neg_one_pow_eq_one_iff_even (R := ℂ) (by norm_num)]
   split_ifs <;> rfl
 
-/-- There are three Eisenstein indices at level `4` in even weight, and two in odd weight. -/
+/-- There are three Eisenstein indices at level $`4` in even weight, and two in odd weight. -/
 theorem card_four : Nat.card (CharIndex 4 k) = if Even k then 3 else 2 := by
   have hε : (-1 : ℂ) ^ (k : ℤ) = 1 ∨ (-1 : ℂ) ^ (k : ℤ) = -1 := by
     rw [zpow_natCast]

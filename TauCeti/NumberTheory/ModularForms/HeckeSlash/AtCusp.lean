@@ -13,46 +13,55 @@ import TauCeti.Data.ZMod.Divisibility
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.Diagonal.QExpansion
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.Independence
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.QExpansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hecke operator `Tₚ` at the other cusps
+# The Hecke operator $`T_p` at the other cusps
 
-For a prime `p ∤ N`, the `q`-expansion of `Tₚ f` at `∞` is read off from the expansion of `f`
-at `∞` and of `⟨p⟩ f` at `∞` (`HeckeSlash/Recurrence.lean`). This file computes the expansion of
-`Tₚ f` at every other cusp. For `γ ∈ SL₂(ℤ)` the proof writes
+For a prime $`p \nmid N`, the $`q`-expansion of $`T_p f` at $`\infty` is read off from the expansion
+of $`f` at $`\infty` and of $`\langle p\rangle f` at $`\infty`
+({module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Recurrence`). This file computes the
+expansion of $`T_p f` at every other cusp. For $`\gamma \in \operatorname{SL}_2(\mathbb{Z})` the
+proof writes
 
-`(Tₚ f) ∣ γ = ∑_{c < p} (f ∣ δ₁) ∣ !![1, N c; 0, p]  +  (f ∣ δ₂) ∣ !![p, 0; 0, 1]`
+$`(T_p f) \mid \gamma = \sum_{c < p} (f \mid \delta_1) \mid \begin{pmatrix} 1 & N c \\ 0 & p \end{pmatrix} + (f \mid \delta_2) \mid \begin{pmatrix} p & 0 \\ 0 & 1 \end{pmatrix}`
 
-for suitable `δ₁, δ₂ ∈ SL₂(ℤ)`, so that at the common period `N` of all the cusps of `Γ₁(N)`
+for suitable $`\delta_1, \delta_2 \in \operatorname{SL}_2(\mathbb{Z})`, so that at the common period
+$`N` of all the cusps of $`\Gamma_1(N)`
 
-`aₙ((Tₚ f) ∣ γ) = a_{p n}(f ∣ δ₁) + p^{k−1} a_{n/p}(f ∣ δ₂)`,
+$`a_n((T_p f) \mid \gamma) = a_{p n}(f \mid \delta_1) + p^{k-1} a_{n/p}(f \mid \delta_2)`,
 
-where the second term is present only when `p ∣ n`. The expansion of `Tₚ f` at one cusp is thus
-assembled from the expansions of `f` at two other cusps. This is the computation behind
-Deligne–Serre's observation that the forms whose expansions at *all* cusps are integral are
-stable under `Tₚ`.
+where the second term is present only when $`p \mid n`. The expansion of $`T_p f` at one cusp is
+thus assembled from the expansions of $`f` at two other cusps. This is the computation behind
+Deligne–Serre's observation that the forms whose expansions at _all_ cusps are integral are stable
+under $`T_p`.
 
-The decomposition comes from the right cosets of `Γ₁(N) · diag(1, p) · Γ₁(N)`. Each
-representative `r` is `diag(1, p) · ρ` with `ρ ∈ Γ₁(N)`. Every `diag(1, p) · g` with
-`g ∈ SL₂(ℤ)` factors as `ξ · u` with `ξ ∈ SL₂(ℤ)` and `u` one of the `p + 1` matrices
-`!![1, N c; 0, p]` (`c < p`) and `!![p, 0; 0, 1]`. The offsets `N c` run over all residues
-modulo `p` because `p ∤ N`. Applied to `r γ`, the factorisation sends the `p + 1` representatives
-bijectively to these matrices, since the `r` lie in distinct right cosets of `SL₂(ℤ)`. The left
-factors `ξ` attached to the upper-triangular matrices all lie in one right coset of `Γ₁(N)`.
-The reason is that `!![1, N c; 0, p]⁻¹ · !![1, N c'; 0, p] = T^{N (c' − c)}` lies in `Γ(N)`.
-The offsets `N c`, rather than `c`, make this work; with them the roots of unity in the
-expansion at period `N` are `p`-th roots of unity, and they sum to `p` or `0`.
+The decomposition comes from the right cosets of
+$`\Gamma_1(N) \cdot \operatorname{diag}(1, p) \cdot \Gamma_1(N)`. Each representative $`r` is
+$`\operatorname{diag}(1, p) \cdot \rho` with $`\rho \in \Gamma_1(N)`. Every
+$`\operatorname{diag}(1, p) \cdot g` with $`g \in \operatorname{SL}_2(\mathbb{Z})` factors as
+$`\xi \cdot u` with $`\xi \in \operatorname{SL}_2(\mathbb{Z})` and $`u` one of the $`p + 1` matrices
+$`\begin{pmatrix} 1 & N c \\ 0 & p \end{pmatrix}` ($`c < p`) and {forward_lean}`!![p, 0; 0, 1]`. The
+offsets $`N c` run over all residues modulo $`p` because $`p \nmid N`. Applied to $`r \gamma`, the
+factorisation sends the $`p + 1` representatives bijectively to these matrices, since the $`r` lie
+in distinct right cosets of $`\operatorname{SL}_2(\mathbb{Z})`. The left factors $`\xi` attached to
+the upper-triangular matrices all lie in one right coset of $`\Gamma_1(N)`. The reason is that
+$`\begin{pmatrix} 1 & N c \\ 0 & p \end{pmatrix}^{-1} \cdot \begin{pmatrix} 1 & N c' \\ 0 & p \end{pmatrix} = T^{N (c' - c)}`
+lies in $`\Gamma(N)`. The offsets $`N c`, rather than $`c`, make this work; with them the roots of
+unity in the expansion at period $`N` are $`p`-th roots of unity, and they sum to $`p` or $`0`.
 
 ## Main results
 
-* `HeckeRing.GL2.exists_qExpansion_coeff_translate_heckeTNat`: the expansion of `Tₚ f` at any
-  cusp, at period `N`, in terms of the expansions of `f` at two cusps.
+* {forward}`HeckeRing.GL2.exists_qExpansion_coeff_translate_heckeTNat`: the expansion of $`T_p f` at
+  any cusp, at period $`N`, in terms of the expansions of $`f` at two cusps.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Proposition 5.2.1.
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. École Norm. Sup. (4) 7
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Ann. Sci. École Norm. Sup. (4) 7
   (1974), 507–530, §2.7.
 -/
 
@@ -71,18 +80,19 @@ variable {N p : ℕ} (k : ℤ)
 
 local notation "D" => natDiagGL 2 ![1, p]
 
-/-- `diag(1, p) · T ^ (N c) = !![1, N c; 0, p]`. -/
+/-- $`\operatorname{diag}(1, p) \cdot T^{N c} = \begin{pmatrix} 1 & N c \\ 0 & p \end{pmatrix}`. -/
 private noncomputable def shiftRep (N p : ℕ) (c : Fin p) : GL (Fin 2) ℚ :=
   natDiagGL 2 ![1, p] * mapGL ℚ (ModularGroup.T ^ ((N : ℤ) * c))
 
-/-- The matrix of `shiftRep N p c`. -/
+/-- The matrix of {lean}`shiftRep N p c`. -/
 private lemma coe_shiftRep (hp : 0 < p) (c : Fin p) :
     (↑(shiftRep N p c) : Matrix (Fin 2) (Fin 2) ℚ) = !![1, (N : ℚ) * c; 0, (p : ℚ)] := by
   rw [shiftRep, Units.val_mul, coe_natDiagGL_one hp, coe_mapGL_int_rat_fin_two,
     Matrix.mul_fin_two]
   simp [ModularGroup.coe_T_zpow]
 
-/-- The `p + 1` matrices `!![1, N c; 0, p]` and `!![p, 0; 0, 1]`. -/
+/-- The $`p + 1` matrices $`\begin{pmatrix} 1 & N c \\ 0 & p \end{pmatrix}` and
+{lean}`!![p, 0; 0, 1]`. -/
 private noncomputable def shiftPrimeRep (N p : ℕ) : Option (Fin p) → GL (Fin 2) ℚ
   | some c => shiftRep N p c
   | none => scaleRep p
@@ -92,7 +102,8 @@ private noncomputable def shiftPrimeRep (N p : ℕ) : Option (Fin p) → GL (Fin
 
 @[simp] private lemma shiftPrimeRep_none : shiftPrimeRep N p none = scaleRep p := (rfl)
 
-/-- Every `diag(1, p) · g` lies in `SL₂(ℤ) · shiftPrimeRep N p j` for some `j`. -/
+/-- Every $`\operatorname{diag}(1, p) \cdot g` lies in
+$`\operatorname{SL}_2(\mathbb{Z}) \cdot \operatorname{shiftPrimeRep}(N, p, j)` for some $`j`. -/
 private lemma exists_natDiagGL_mul_eq_mul_shiftPrimeRep (hp : p.Prime) (hpN : p.Coprime N)
     (g : SL(2, ℤ)) : ∃ (ξ : SL(2, ℤ)) (j : Option (Fin p)),
       D * mapGL ℚ g = mapGL ℚ ξ * shiftPrimeRep N p j := by
@@ -134,8 +145,9 @@ private lemma exists_natDiagGL_mul_eq_mul_shiftPrimeRep (hp : p.Prime) (hpN : p.
     · ring
     · ring
 
-/-- If `E · diag(1, p) = diag(1, p) · A` with `A ∈ Γ₁(N)`, then `E ∈ Γ₁(N)`: the lower rows are
-`(p A₁₀, A₁₁)` and `(A₁₀, A₁₁)` scaled by `p`. -/
+/-- If $`E \cdot \operatorname{diag}(1, p) = \operatorname{diag}(1, p) \cdot A` with
+$`A \in \Gamma_1(N)`, then $`E \in \Gamma_1(N)`: the lower rows are $`(p A_{10}, A_{11})` and
+$`(A_{10}, A_{11})` scaled by {lean}`p`. -/
 private lemma mem_Gamma1_of_mul_natDiagGL_eq (hp : 0 < p) {E A : SL(2, ℤ)} (hA : A ∈ Gamma1 N)
     (h : mapGL ℚ E * D = D * mapGL ℚ A) : E ∈ Gamma1 N := by
   have hmat := congrArg (fun x : GL (Fin 2) ℚ ↦ (x : Matrix (Fin 2) (Fin 2) ℚ)) h
@@ -156,9 +168,10 @@ private lemma mem_Gamma1_of_mul_natDiagGL_eq (hp : 0 < p) {E A : SL(2, ℤ)} (hA
   obtain ⟨hc, hd⟩ := mem_Gamma1_iff_dvd_lowerRow.mp hA
   exact mem_Gamma1_of_dvd_lowerRow (h10 ▸ hc.mul_left _) (h11 ▸ hd)
 
-/-- Two factorizations `diag(1, p) · g = ξ · !![1, N c; 0, p]` through the upper-triangular
-representatives, with `g, g'` in the same right coset of `Γ₁(N)`, have `ξ, ξ'` in the same right
-coset of `Γ₁(N)`. -/
+/-- Two factorizations
+$`\operatorname{diag}(1, p) \cdot g = \xi \cdot \begin{pmatrix} 1 & N c \\ 0 & p \end{pmatrix}`
+through the upper-triangular representatives, with $`g, g'` in the same right coset of
+$`\Gamma_1(N)`, have $`\xi, \xi'` in the same right coset of $`\Gamma_1(N)`. -/
 private lemma mul_inv_mem_Gamma1_of_eq_mul_shiftRep (hp : 0 < p) {g g' ξ ξ' : SL(2, ℤ)}
     {c c' : Fin p}
     (h : D * mapGL ℚ g = mapGL ℚ ξ * shiftRep N p c)
@@ -177,11 +190,12 @@ private lemma mul_inv_mem_Gamma1_of_eq_mul_shiftRep (hp : 0 < p) {g g' ξ ξ' : 
     eq_mul_inv_iff_mul_eq.mpr h'.symm]
   group
 
-/-- **`Tₚ f` translated to a cusp, as a slash sum.** The proof translates the `p + 1` right-coset
-representatives `r = diag(1, p) · ρ` of `Γ₁(N) · diag(1, p) · Γ₁(N)` by `γ`, factors each `r γ`
-as `ξ · u` with `u` one of the `shiftPrimeRep` matrices, checks that `r ↦ u` is a bijection, and
-finally that the `ξ` paired with the upper-triangular `u` all lie in one right coset of
-`Γ₁(N)`, so that they slash `f` alike. -/
+/-- *$`T_p f` translated to a cusp, as a slash sum.* The proof translates the $`p + 1` right-coset
+representatives $`r = \operatorname{diag}(1, p) \cdot \rho` of
+$`\Gamma_1(N) \cdot \operatorname{diag}(1, p) \cdot \Gamma_1(N)` by {lean}`γ`, factors each
+$`r \gamma` as $`\xi \cdot u` with $`u` one of the {name}`shiftPrimeRep` matrices, checks that
+$`r \mapsto u` is a bijection, and finally that the $`\xi` paired with the upper-triangular $`u` all
+lie in one right coset of $`\Gamma_1(N)`, so that they slash {lean}`f` alike. -/
 private lemma exists_slash_heckeTNat_eq [NeZero N] (hp : p.Prime) (hpN : p.Coprime N)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) (γ : SL(2, ℤ)) :
     ∃ δ₁ δ₂ : SL(2, ℤ), ⇑(heckeTNat k p (_hn := ⟨hp.ne_zero⟩) f) ∣[k] mapGL ℚ γ =
@@ -240,12 +254,13 @@ private lemma exists_slash_heckeTNat_eq [NeZero N] (hp : p.Prime) (hpN : p.Copri
         rw [SlashAction.slash_mul,
           SlashInvariantFormClass.slash_eq_of_mem_map_mapGL f (Subgroup.mem_map_of_mem _ hmem)]
 
-/-- **`Tₚ` at a cusp, for a prime `p ∤ N`.** For every `γ ∈ SL₂(ℤ)` there are
-`δ₁, δ₂ ∈ SL₂(ℤ)` such that at the period `N`
+/-- *$`T_p` at a cusp, for a prime $`p \nmid N`.* For every
+$`\gamma \in \operatorname{SL}_2(\mathbb{Z})` there are
+$`\delta_1, \delta_2 \in \operatorname{SL}_2(\mathbb{Z})` such that at the period {lean}`N`
 
-`aₙ((Tₚ f) ∣ γ) = a_{p n}(f ∣ δ₁) + p^{k−1} a_{n/p}(f ∣ δ₂)`,
+$`a_n((T_p f) \mid \gamma) = a_{p n}(f \mid \delta_1) + p^{k-1} a_{n/p}(f \mid \delta_2)`,
 
-the second term being present only when `p ∣ n`. -/
+the second term being present only when $`p \mid n`. -/
 theorem exists_qExpansion_coeff_translate_heckeTNat [NeZero N] (hp : p.Prime)
     (hpN : p.Coprime N) (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) (γ : SL(2, ℤ)) :
     ∃ δ₁ δ₂ : SL(2, ℤ), ∀ n : ℕ,

@@ -7,27 +7,30 @@ module
 
 public import TauCeti.Analysis.Contour.PwC1ImmersionOn
 public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The boundary contour is a piecewise-`C¹` immersion
+# The boundary contour is a piecewise-$`C^1` immersion
 
 Away from the three genuine corners every piece of the boundary contour has a nonvanishing
 tangent: the verticals and the horizontal move with constant nonzero chords (the height
 differing from the corner row keeps the verticals nondegenerate), and the unified arc moves at
-constant speed `π/6`. This is the regularity that feeds the principal-value existence of
+constant speed $`\pi/6`. This is the regularity that feeds the principal-value existence of
 the winding decomposition and the residue sum along the contour.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.isPwC1ImmersionOn_fdBoundary`.
+* {forward}`TauCeti.ModularForm.isPwC1ImmersionOn_fdBoundary`.
 
 ## References
 
 The immersion condition is the regularity requirement of N. Hungerbühler and M. Wasem,
-*Non-integer valued winding numbers and a generalized Residue Theorem*, arXiv:1808.00997
+_Non-integer valued winding numbers and a generalized Residue Theorem_, arXiv:1808.00997
 (2018); the truncated-contour strategy follows the fundamental-domain boundary development
-of AINTLIB's `LeanModularForms` (`ForMathlib/FDBoundary.lean`, `FDBoundaryH.lean`,
-`FDBoundaryPath.lean`).
+of AINTLIB's LeanModularForms (ForMathlib/FDBoundary.lean, FDBoundaryH.lean,
+FDBoundaryPath.lean).
 -/
 
 public noncomputable section
@@ -56,7 +59,7 @@ private lemma arc_deriv_ne_zero (t : ℝ) :
   refine smul_ne_zero (by positivity) (mul_ne_zero ?_ Complex.I_ne_zero)
   exact circleMap_ne_center one_ne_zero
 
-/-- The boundary contour is a piecewise-`C¹` immersion: every corner-free piece is `C¹`
+/-- The boundary contour is a piecewise-$`C^1` immersion: every corner-free piece is $`C^1`
 with nonvanishing tangent. -/
 theorem isPwC1ImmersionOn_fdBoundary (hH : H ≠ Real.sqrt 3 / 2) :
     IsPwC1ImmersionOn (fdBoundary H) 0 5 := by

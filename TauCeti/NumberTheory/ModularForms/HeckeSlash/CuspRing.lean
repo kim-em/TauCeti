@@ -7,31 +7,38 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Gamma1
 public import TauCeti.NumberTheory.HeckeRing.Associativity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hecke ring acting on cusp forms
 
-`heckeSlashGamma1CuspFormEnd` attaches a `ℂ`-linear endomorphism of `S_k(Γ₁(N))` to a single
-double coset. This file extends that assignment `ℤ`-linearly to the whole Hecke ring
-`𝕋 Δ₀(N) Γ₁(N) ℤ`, so that the abstract ring acts on the space of cusp forms.
+{name (full := HeckeRing.GL2.heckeSlashGamma1CuspFormEnd)}`heckeSlashGamma1CuspFormEnd` attaches a
+$`\mathbb{C}`-linear endomorphism of $`S_k(\Gamma_1(N))` to a single double coset. This file extends
+that assignment $`\mathbb{Z}`-linearly to the whole Hecke ring
+$`\mathbb{T} \Delta_0(N) \Gamma_1(N) \mathbb{Z}`, so that the abstract ring acts on the space of
+cusp forms.
 
-The extension is `Finsupp.linearCombination` at the coefficient ring `ℤ`, so linearity in the
-ring element is inherited rather than reproved: `map_zero` and `map_add` apply directly. What
-is specific to this setting is the value on a basis element and on the ring identity, proved
-below. Multiplicativity — Shimura's Proposition 3.37 — is *not* proved here, so this is
-deliberately a `ℤ`-linear map and not yet a `RingHom`.
+The extension is {name}`Finsupp.linearCombination` at the coefficient ring $`\mathbb{Z}`, so
+linearity in the ring element is inherited rather than reproved: {name}`map_zero` and
+{name}`map_add` apply directly. What is specific to this setting is the value on a basis element and
+on the ring identity, proved below. Multiplicativity — Shimura's Proposition 3.37 — is _not_ proved
+here, so this is deliberately a $`\mathbb{Z}`-linear map and not yet a {name}`RingHom`.
 
 ## Main definitions
 
-* `heckeSlashGamma1CuspRingLinearMap`: the `ℤ`-linear extension of
-  `heckeSlashGamma1CuspFormEnd` to the Hecke ring.
+* {forward (full := HeckeRing.GL2.heckeSlashGamma1CuspRingLinearMap)}`heckeSlashGamma1CuspRingLinearMap`:
+  the $`\mathbb{Z}`-linear extension of
+  {name (full := HeckeRing.GL2.heckeSlashGamma1CuspFormEnd)}`heckeSlashGamma1CuspFormEnd` to the
+  Hecke ring.
 
 ## Main results
 
-* `heckeSlashGamma1CuspRingLinearMap_single`: the value on a basis element is the scaled
-  operator of that double coset.
-* `heckeSlashGamma1CuspRingLinearMap_one`: the ring identity acts by the operator of the
-  identity double coset.
+* {forward (full := HeckeRing.GL2.heckeSlashGamma1CuspRingLinearMap_single)}`heckeSlashGamma1CuspRingLinearMap_single`:
+  the value on a basis element is the scaled operator of that double coset.
+* {forward (full := HeckeRing.GL2.heckeSlashGamma1CuspRingLinearMap_one)}`heckeSlashGamma1CuspRingLinearMap_one`:
+  the ring identity acts by the operator of the identity double coset.
 -/
 
 open Matrix Matrix.SpecialLinearGroup UpperHalfPlane CongruenceSubgroup DoubleCoset
@@ -44,12 +51,12 @@ public section
 
 variable {N : ℕ} [NeZero N] (k : ℤ)
 
-/-- **The Hecke ring acting on cusp forms**: the `ℤ`-linear extension of
-`heckeSlashGamma1CuspFormEnd` from a single double coset to a formal `ℤ`-combination of
-them.
+/-- *The Hecke ring acting on cusp forms*: the $`\mathbb{Z}`-linear extension of
+{name}`heckeSlashGamma1CuspFormEnd` from a single double coset to a formal $`\mathbb{Z}`-combination
+of them.
 
 Multiplicativity is Shimura's Proposition 3.37 and is not available yet, so the Hecke ring
-acts `ℤ`-linearly here rather than by a `RingHom`. -/
+acts $`\mathbb{Z}`-linearly here rather than by a {name}`RingHom`. -/
 noncomputable def heckeSlashGamma1CuspRingLinearMap :
     𝕋 (Delta0 N) ((Gamma1 N).map (mapGL ℚ)) ℤ →ₗ[ℤ]
       Module.End ℂ (CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :=

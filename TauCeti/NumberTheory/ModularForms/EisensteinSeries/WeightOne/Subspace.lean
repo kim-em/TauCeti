@@ -10,66 +10,72 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Independence
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightOne.Normalized
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight-one Eisenstein subspace with fixed nebentypus
 
-In weight one the Eisenstein series of an index `(ψ, φ, t)` of
-`TauCeti.EisensteinSeries.CharIndex N 1` (primitive characters `ψ` modulo `u` and `φ` modulo `v`
-with `ψ(-1) φ(-1) = -1`, and `t u v ∣ N`) is the normalized raised series `E₁^{ψ,φ,t}`
-(`TauCeti.EisensteinSeries.normalizedCharE1MFRaise`), whose positive Fourier coefficients are
-`σ₀^{ψ,φ}(n / t)` at the multiples `n` of `t`. Unlike in weight `k ≥ 2`, these series are not
-linearly independent: the divisor sums `σ₀^{ψ,φ}(n) = ∑_{d ∣ n} ψ(n / d) φ(d)` are symmetric in
-`ψ` and `φ`, so exchanging the two characters (`TauCeti.EisensteinSeries.CharIndex.swap`) gives
-the same series (Diamond–Shurman §4.8). This file proves that this is the only linear relation
-among them:
+In weight one the Eisenstein series of an index $`(\psi, \varphi, t)` of
+{forward_lean}`TauCeti.EisensteinSeries.CharIndex N 1` (primitive characters $`\psi` modulo $`u` and
+$`\varphi` modulo $`v` with $`\psi(-1) \varphi(-1) = -1`, and $`t u v \mid N`) is the normalized
+raised series $`E_1^{\psi,\varphi,t}` ({name}`TauCeti.EisensteinSeries.normalizedCharE1MFRaise`),
+whose positive Fourier coefficients are $`\sigma_0^{\psi,\varphi}(n / t)` at the multiples $`n` of
+$`t`. Unlike in weight $`k \ge 2`, these series are not linearly independent: the divisor sums
+$`\sigma_0^{\psi,\varphi}(n) = \sum_{d \mid n} \psi(n / d) \varphi(d)` are symmetric in $`\psi` and
+$`\varphi`, so exchanging the two characters ({name}`TauCeti.EisensteinSeries.CharIndex.swap`) gives
+the same series (Diamond–Shurman §4.8). This file proves that this is the only linear relation among
+them:
 
 * two indices have the same series exactly when they are equal or exchanged
-  (`TauCeti.EisensteinSeries.CharIndex.weightOneForm_eq_weightOneForm_iff`), and
+  ({forward}`TauCeti.EisensteinSeries.CharIndex.weightOneForm_eq_weightOneForm_iff`), and
 * the series of a set of indices containing no index together with its exchange are linearly
-  independent (`TauCeti.EisensteinSeries.CharIndex.linearIndepOn_weightOneForm`).
+  independent ({forward}`TauCeti.EisensteinSeries.CharIndex.linearIndepOn_weightOneForm`).
 
-In odd weight no index is its own exchange, since `ψ` and `φ` have opposite parities. Hence the
-span `TauCeti.weightOneEisensteinSubspace χ` in `M₁(N, χ)` of the series of nebentypus `χ` has
-dimension half the number of indices of nebentypus `χ`, and the span of all the series in
-`M₁(Γ₁(N))` has dimension half the number of cusps of `Γ₁(N)` away from the levels `1`, `2` and
-`4`. That is the largest dimension a complement of the cusp forms can have
-(`TauCeti.ModularForm.two_mul_finrank_le_card_cuspOrbit_of_disjoint`).
+In odd weight no index is its own exchange, since $`\psi` and $`\varphi` have opposite parities.
+Hence the span {forward_lean}`TauCeti.weightOneEisensteinSubspace χ` in $`M_1(N, \chi)` of the
+series of nebentypus $`\chi` has dimension half the number of indices of nebentypus $`\chi`, and the
+span of all the series in $`M_1(\Gamma_1(N))` has dimension half the number of cusps of
+$`\Gamma_1(N)` away from the levels $`1`, $`2` and $`4`. That is the largest dimension a complement
+of the cusp forms can have
+({name (scope := "TauCeti.NumberTheory.ModularForms.Cusps.Weight.One")}`TauCeti.ModularForm.two_mul_finrank_le_card_cuspOrbit_of_disjoint`).
 
-The independence reads off the positive Fourier coefficients, as in weight `k ≥ 2`, through the
-independence of the sequences `σ₀^{ψ,φ}` over distinct unordered pairs of characters
-(`TauCeti.EisensteinSeries.CharIndex.linearIndepOn_twistedDivisorSum_zero`).
+The independence reads off the positive Fourier coefficients, as in weight $`k \ge 2`, through the
+independence of the sequences $`\sigma_0^{\psi,\varphi}` over distinct unordered pairs of characters
+({name}`TauCeti.EisensteinSeries.CharIndex.linearIndepOn_twistedDivisorSum_zero`).
 
 ## Main definitions
 
-* `TauCeti.EisensteinSeries.CharIndex.weightOneForm`: the weight-one Eisenstein series of an
-  index.
-* `TauCeti.weightOneEisensteinSubspace`: the span in `M₁(N, χ)` of the series of nebentypus `χ`.
+* {forward}`TauCeti.EisensteinSeries.CharIndex.weightOneForm`: the weight-one Eisenstein series of
+  an index.
+* {forward}`TauCeti.weightOneEisensteinSubspace`: the span in $`M_1(N, \chi)` of the series of
+  nebentypus $`\chi`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.CharIndex.weightOneForm_mem_modFormCharSpace`: the series of an index
-  lies in the character space of its nebentypus.
-* `TauCeti.EisensteinSeries.CharIndex.qExpansion_weightOneForm_coeff`: its positive Fourier
+* {forward}`TauCeti.EisensteinSeries.CharIndex.weightOneForm_mem_modFormCharSpace`: the series of an
+  index lies in the character space of its nebentypus.
+* {forward}`TauCeti.EisensteinSeries.CharIndex.qExpansion_weightOneForm_coeff`: its positive Fourier
   coefficients.
-* `TauCeti.EisensteinSeries.CharIndex.weightOneForm_swap`: exchanging the characters does not
-  change the series.
-* `TauCeti.EisensteinSeries.CharIndex.linearIndepOn_weightOneForm`: the series of a set of indices
-  free of exchanged pairs are linearly independent.
-* `TauCeti.EisensteinSeries.CharIndex.weightOneForm_eq_weightOneForm_iff`: two indices have the
-  same series exactly when they are equal or exchanged.
-* `TauCeti.map_subtype_weightOneEisensteinSubspace`: the weight-one Eisenstein subspace of
-  `M₁(N, χ)`, viewed in `M₁(Γ₁(N))`.
-* `TauCeti.two_mul_finrank_weightOneEisensteinSubspace`: twice the dimension of the weight-one
-  Eisenstein subspace of `M₁(N, χ)` is the number of indices of nebentypus `χ`.
-* `TauCeti.EisensteinSeries.two_mul_finrank_span_range_weightOneForm_eq_card_cuspOrbit_Gamma1`:
-  twice the dimension of the span of all weight-one series is the number of cusps of `Γ₁(N)`, for
-  `N ∉ {1, 2, 4}`.
+* {forward}`TauCeti.EisensteinSeries.CharIndex.weightOneForm_swap`: exchanging the characters does
+  not change the series.
+* {forward}`TauCeti.EisensteinSeries.CharIndex.linearIndepOn_weightOneForm`: the series of a set of
+  indices free of exchanged pairs are linearly independent.
+* {forward}`TauCeti.EisensteinSeries.CharIndex.weightOneForm_eq_weightOneForm_iff`: two indices have
+  the same series exactly when they are equal or exchanged.
+* {forward}`TauCeti.map_subtype_weightOneEisensteinSubspace`: the weight-one Eisenstein subspace of
+  $`M_1(N, \chi)`, viewed in $`M_1(\Gamma_1(N))`.
+* {forward}`TauCeti.two_mul_finrank_weightOneEisensteinSubspace`: twice the dimension of the
+  weight-one Eisenstein subspace of $`M_1(N, \chi)` is the number of indices of nebentypus $`\chi`.
+* {forward}`TauCeti.EisensteinSeries.two_mul_finrank_span_range_weightOneForm_eq_card_cuspOrbit_Gamma1`:
+  twice the dimension of the span of all weight-one series is the number of cusps of $`\Gamma_1(N)`,
+  for {forward_lean}`N ∉ ({1, 2, 4} : Set ℕ)`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.8.
-* [T. Miyake, *Modular forms*][miyake1989], §7.1.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.8.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §7.1.
 -/
 
 public noncomputable section
@@ -82,8 +88,8 @@ namespace TauCeti.EisensteinSeries.CharIndex
 
 variable {N : ℕ} [NeZero N] (a : CharIndex N 1)
 
-/-- The weight-one Eisenstein series of an index `(ψ, φ, t)` (Diamond–Shurman §4.8): the
-normalized raised series `E₁^{ψ,φ,t}`. -/
+/-- The weight-one Eisenstein series of an index $`(\psi, \varphi, t)` (Diamond–Shurman §4.8): the
+normalized raised series $`E_1^{\psi,\varphi,t}`. -/
 def weightOneForm : ModularForm ((Gamma1 N).map (mapGL ℝ)) 1 :=
   normalizedCharE1MFRaise a.psi a.phi a.t a.level_dvd
 
@@ -103,8 +109,9 @@ theorem weightOneForm_mem_modFormCharSpace :
   rw [weightOneForm_def, nebentypus_def]
   exact normalizedCharE1MFRaise_mem_modFormCharSpace a.psi a.phi a.level_dvd
 
-/-- The positive Fourier coefficients of the weight-one series of an index `(ψ, φ, t)` are the
-divisor sums `σ₀^{ψ,φ}(n / t)` at multiples `n` of `t`, and zero at the other positive indices. -/
+/-- The positive Fourier coefficients of the weight-one series of an index $`(\psi, \varphi, t)` are
+the divisor sums $`\sigma_0^{\psi,\varphi}(n / t)` at multiples {lean}`n` of {name}`t`, and zero at
+the other positive indices. -/
 theorem qExpansion_weightOneForm_coeff {n : ℕ} (hn : n ≠ 0) :
     (qExpansion 1 a.weightOneForm).coeff n =
       if a.t ∣ n then DirichletCharacter.twistedDivisorSum 0 a.psi a.phi (n / a.t) else 0 :=
@@ -115,15 +122,15 @@ theorem qExpansion_weightOneForm_coeff {n : ℕ} (hn : n ≠ 0) :
 theorem weightOneForm_ne_zero : a.weightOneForm ≠ 0 :=
   normalizedCharE1MFRaise_ne_zero a.psi a.phi a.level_dvd a.parity_one a.phi_primitive
 
-/-- **Character exchange in weight one**: exchanging the two characters of an index does not
-change its weight-one series, `E₁^{φ,ψ,t} = E₁^{ψ,φ,t}`. -/
+/-- *Character exchange in weight one*: exchanging the two characters of an index does not
+change its weight-one series, $`E_1^{\varphi,\psi,t} = E_1^{\psi,\varphi,t}`. -/
 @[simp]
 theorem weightOneForm_swap : a.swap.weightOneForm = a.weightOneForm := by
   rw [weightOneForm_def, weightOneForm_def]
   exact (normalizedCharE1MFRaise_comm a.psi a.phi a.level_dvd a.psi_primitive a.phi_primitive).symm
 
-/-- **Linear independence of the weight-one Eisenstein series**: the series `E₁^{ψ,φ,t}` of a set
-of indices containing no index together with its exchange `(φ, ψ, t)` are linearly
+/-- *Linear independence of the weight-one Eisenstein series*: the series $`E_1^{\psi,\varphi,t}` of
+a set of indices containing no index together with its exchange $`(\varphi, \psi, t)` are linearly
 independent. -/
 theorem linearIndepOn_weightOneForm {S : Set (CharIndex N 1)} (hS : ∀ a ∈ S, a.swap ∉ S) :
     LinearIndepOn ℂ weightOneForm S := by
@@ -134,7 +141,7 @@ theorem linearIndepOn_weightOneForm {S : Set (CharIndex N 1)} (hS : ∀ a ∈ S,
   ext a n
   simp [qExpansion_weightOneForm_coeff _ n.property]
 
-/-- **The linear relations among the weight-one Eisenstein series**: two indices have the same
+/-- *The linear relations among the weight-one Eisenstein series*: two indices have the same
 weight-one series exactly when they are equal or exchanged. -/
 theorem weightOneForm_eq_weightOneForm_iff {a b : CharIndex N 1} :
     a.weightOneForm = b.weightOneForm ↔ b = a ∨ b = a.swap := by
@@ -200,7 +207,7 @@ with the nebentypus of the index. -/
 def weightOneInCharSpace (hχ : a.nebentypus = χ) : modFormCharSpace 1 χ :=
   ⟨a.weightOneForm, hχ ▸ a.weightOneForm_mem_modFormCharSpace⟩
 
-/-- Coercing `weightOneInCharSpace` forgets only the proof of character-space membership. -/
+/-- Coercing {name}`weightOneInCharSpace` forgets only the proof of character-space membership. -/
 @[simp]
 theorem coe_weightOneInCharSpace (hχ : a.nebentypus = χ) :
     (a.weightOneInCharSpace hχ : ModularForm ((Gamma1 N).map (mapGL ℝ)) 1) = a.weightOneForm :=
@@ -208,18 +215,20 @@ theorem coe_weightOneInCharSpace (hχ : a.nebentypus = χ) :
 
 end CharIndex
 
-/-- **The weight-one Eisenstein series span a space of half the number of indices**: twice the
-dimension of the span of all the weight-one series in `M₁(Γ₁(N))` is the number of indices. -/
+/-- *The weight-one Eisenstein series span a space of half the number of indices*: twice the
+dimension of the span of all the weight-one series in $`M_1(\Gamma_1(N))` is the number of indices.
+-/
 theorem two_mul_finrank_span_range_weightOneForm {N : ℕ} [NeZero N] :
     2 * Module.finrank ℂ (Submodule.span ℂ (Set.range (CharIndex.weightOneForm (N := N)))) =
       Nat.card (CharIndex N 1) := by
   rw [← Set.image_univ, CharIndex.two_mul_finrank_span_image_weightOneForm fun _ _ ↦ trivial,
     Nat.card_univ]
 
-/-- Away from the levels `1`, `2` and `4`, twice the dimension of the span of the weight-one
-Eisenstein series in `M₁(Γ₁(N))` is the number of cusps of `Γ₁(N)`, the largest value permitted
-for a complement of the cusp forms
-(`TauCeti.ModularForm.two_mul_finrank_le_card_cuspOrbit_of_disjoint`). -/
+/-- Away from the levels $`1`, $`2` and $`4`, twice the dimension of the span of the weight-one
+Eisenstein series in $`M_1(\Gamma_1(N))` is the number of cusps of $`\Gamma_1(N)`, the largest value
+permitted for a complement of the cusp forms
+({name (scope := "TauCeti.NumberTheory.ModularForms.Cusps.Weight.One")}`TauCeti.ModularForm.two_mul_finrank_le_card_cuspOrbit_of_disjoint`).
+-/
 theorem two_mul_finrank_span_range_weightOneForm_eq_card_cuspOrbit_Gamma1 {N : ℕ} [NeZero N]
     (hN : 2 < N) (hN4 : N ≠ 4) :
     2 * Module.finrank ℂ (Submodule.span ℂ (Set.range (CharIndex.weightOneForm (N := N)))) =
@@ -234,8 +243,8 @@ open TauCeti.EisensteinSeries
 
 variable {N : ℕ} [NeZero N] (χ : (ZMod N)ˣ →* ℂˣ)
 
-/-- The **weight-one Eisenstein subspace** of `M₁(N, χ)`: the span of the weight-one Eisenstein
-series `E₁^{ψ,φ,t}` of the indices of nebentypus `χ`. -/
+/-- The *weight-one Eisenstein subspace* of $`M_1(N, \chi)`: the span of the weight-one Eisenstein
+series $`E_1^{\psi,\varphi,t}` of the indices of nebentypus {lean}`χ`. -/
 def weightOneEisensteinSubspace : Submodule ℂ (modFormCharSpace 1 χ) :=
   Submodule.span ℂ (Set.range fun a : {a : CharIndex N 1 // a.nebentypus = χ} ↦
     a.val.weightOneInCharSpace a.property)
@@ -247,14 +256,14 @@ theorem weightOneEisensteinSubspace_def :
         a.val.weightOneInCharSpace a.property) :=
   (rfl)
 
-/-- The weight-one series of an index of nebentypus `χ` belongs to the weight-one Eisenstein
+/-- The weight-one series of an index of nebentypus {lean}`χ` belongs to the weight-one Eisenstein
 subspace. -/
 theorem mem_weightOneEisensteinSubspace (a : CharIndex N 1) (hχ : a.nebentypus = χ) :
     a.weightOneInCharSpace hχ ∈ weightOneEisensteinSubspace χ :=
   Submodule.subset_span ⟨⟨a, hχ⟩, rfl⟩
 
 /-- A form belongs to the weight-one Eisenstein subspace exactly when it is a finite linear
-combination of the weight-one series of the indices of nebentypus `χ`. -/
+combination of the weight-one series of the indices of nebentypus {lean}`χ`. -/
 theorem mem_weightOneEisensteinSubspace_iff (f : modFormCharSpace 1 χ) :
     f ∈ weightOneEisensteinSubspace χ ↔
       ∃ c : {a : CharIndex N 1 // a.nebentypus = χ} →₀ ℂ,
@@ -262,7 +271,7 @@ theorem mem_weightOneEisensteinSubspace_iff (f : modFormCharSpace 1 χ) :
   Finsupp.mem_span_range_iff_exists_finsupp
 
 /-- Elimination rule for the weight-one Eisenstein subspace: a subspace containing the weight-one
-series of every index of nebentypus `χ` contains their span. -/
+series of every index of nebentypus {lean}`χ` contains their span. -/
 theorem weightOneEisensteinSubspace_le {V : Submodule ℂ (modFormCharSpace 1 χ)}
     (hV : ∀ (a : CharIndex N 1) (hχ : a.nebentypus = χ), a.weightOneInCharSpace hχ ∈ V) :
     weightOneEisensteinSubspace χ ≤ V := by
@@ -270,8 +279,8 @@ theorem weightOneEisensteinSubspace_le {V : Submodule ℂ (modFormCharSpace 1 χ
   rintro _ ⟨⟨a, hχ⟩, rfl⟩
   exact hV a hχ
 
-/-- Inside `M₁(Γ₁(N))`, the weight-one Eisenstein subspace of `M₁(N, χ)` is the span of the
-weight-one series of the indices of nebentypus `χ`. -/
+/-- Inside $`M_1(\Gamma_1(N))`, the weight-one Eisenstein subspace of $`M_1(N, \chi)` is the span of
+the weight-one series of the indices of nebentypus {lean}`χ`. -/
 theorem map_subtype_weightOneEisensteinSubspace :
     (weightOneEisensteinSubspace χ).map (modFormCharSpace 1 χ).subtype =
       Submodule.span ℂ (CharIndex.weightOneForm '' {a | a.nebentypus = χ}) := by
@@ -280,9 +289,9 @@ theorem map_subtype_weightOneEisensteinSubspace :
   ext f
   simp [Set.mem_image]
 
-/-- **The dimension of the weight-one Eisenstein subspace**: twice the dimension of the weight-one
-Eisenstein subspace of `M₁(N, χ)` is the number of indices of nebentypus `χ`, each series being
-attached to exactly two indices, `(ψ, φ, t)` and `(φ, ψ, t)`. -/
+/-- *The dimension of the weight-one Eisenstein subspace*: twice the dimension of the weight-one
+Eisenstein subspace of $`M_1(N, \chi)` is the number of indices of nebentypus {lean}`χ`, each series
+being attached to exactly two indices, $`(\psi, \varphi, t)` and $`(\varphi, \psi, t)`. -/
 theorem two_mul_finrank_weightOneEisensteinSubspace :
     2 * Module.finrank ℂ (weightOneEisensteinSubspace χ) =
       Nat.card {a : CharIndex N 1 // a.nebentypus = χ} := by

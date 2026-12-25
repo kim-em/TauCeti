@@ -7,26 +7,32 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Cusps
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted slash sum at the cusps
 
-`HeckeSlash/Cusps.lean` proves `isZeroAt_heckeSlashSum` and `isBoundedAt_heckeSlashSum` for the
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Cusps` proves
+{name (full := HeckeRing.GL2.isZeroAt_heckeSlashSum)}`isZeroAt_heckeSlashSum` and
+{name (full := HeckeRing.GL2.isBoundedAt_heckeSlashSum)}`isBoundedAt_heckeSlashSum` for the
 unweighted sum. This file is the nebentypus-twisted counterpart.
 
-As in `HeckeSlash/Nebentypus/Holomorphic.lean`, the summands are the unweighted ones scaled by
-the constant `nebentypusWeight χ D v`, so nothing about the character is used — only that its
-value is a scalar. The summand-wise statements are the existing `OnePoint.isZeroAt_rat_slash`
-and `OnePoint.isBoundedAt_rat_slash`, closed under `OnePoint.IsZeroAt.const_smul` and
-`OnePoint.IsBoundedAt.const_smul` for the weight and then under `OnePoint.IsZeroAt.sum` and
-`OnePoint.IsBoundedAt.sum` for the sum.
+As in {module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Holomorphic`, the
+summands are the unweighted ones scaled by the constant
+{forward_lean (ns := HeckeRing.GL2)}`nebentypusWeight χ D v`, so nothing about the character is used
+— only that its value is a scalar. The summand-wise statements are the existing
+{name}`OnePoint.isZeroAt_rat_slash` and {name}`OnePoint.isBoundedAt_rat_slash`, closed under
+{name}`OnePoint.IsZeroAt.const_smul` and {name}`OnePoint.IsBoundedAt.const_smul` for the weight and
+then under {name}`OnePoint.IsZeroAt.sum` and {name}`OnePoint.IsBoundedAt.sum` for the sum.
 
 ## Main results
 
-* `HeckeRing.GL2.isZeroAt_twistedHeckeSlashSum`: the twisted slash sum vanishes at every cusp
-  when the function does.
-* `HeckeRing.GL2.isBoundedAt_twistedHeckeSlashSum`: the twisted slash sum is bounded at every
-  cusp when the function is.
+* {forward}`HeckeRing.GL2.isZeroAt_twistedHeckeSlashSum`: the twisted slash sum vanishes at every
+  cusp when the function does.
+* {forward}`HeckeRing.GL2.isBoundedAt_twistedHeckeSlashSum`: the twisted slash sum is bounded at
+  every cusp when the function is.
 -/
 
 public section
@@ -49,7 +55,7 @@ variable [NeZero N]
 -- a third imports both.
 attribute [local instance] Fintype.ofFinite
 
-/-- **The twisted slash sum vanishes at every cusp** when the function does. -/
+/-- *The twisted slash sum vanishes at every cusp* when the function does. -/
 lemma isZeroAt_twistedHeckeSlashSum {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic] {f : ℍ → ℂ}
     (hf : ∀ c : OnePoint ℝ, IsCusp c Γ → c.IsZeroAt f k) {c : OnePoint ℝ} (hc : IsCusp c Γ) :
     c.IsZeroAt (twistedHeckeSlashSum k χ D f) k := by
@@ -57,7 +63,7 @@ lemma isZeroAt_twistedHeckeSlashSum {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArith
   exact OnePoint.IsZeroAt.sum fun v _ ↦
     (OnePoint.isZeroAt_rat_slash k (rightCosetRep D v) hf hc).const_smul _
 
-/-- **The twisted slash sum is bounded at every cusp** when the function is. -/
+/-- *The twisted slash sum is bounded at every cusp* when the function is. -/
 lemma isBoundedAt_twistedHeckeSlashSum {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic] {f : ℍ → ℂ}
     (hf : ∀ c : OnePoint ℝ, IsCusp c Γ → c.IsBoundedAt f k) {c : OnePoint ℝ} (hc : IsCusp c Γ) :
     c.IsBoundedAt (twistedHeckeSlashSum k χ D f) k := by

@@ -7,36 +7,39 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.Integral.Basic
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.AtCusp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke stability of the forms integral at every cusp
 
-The forms in `M_k(Γ₁(N))` whose expansions at every cusp have coefficients in a subring
-`R ⊆ ℂ` (`TauCeti.ModularForm.integralAtCusps`) are stable under the Hecke operator `Tₚ` at
-every prime `p ∤ N`, in every weight `k ≥ 1`. Together with their stability under the diamond
-operators (`TauCeti.ModularForm.diamondOp_mem_integralAtCusps`), this is the Hecke stability of
-Deligne–Serre's lattice of forms with integral expansions at all cusps. That lattice is what
-makes the Hecke eigenvalues algebraic integers in weight one as well, where no cohomological
-lattice exists.
+The forms in $`M_k(\Gamma_1(N))` whose expansions at every cusp have coefficients in a subring
+$`R \subseteq \mathbb{C}` ({name}`TauCeti.ModularForm.integralAtCusps`) are stable under the Hecke
+operator $`T_p` at every prime $`p \nmid N`, in every weight $`k \ge 1`. Together with their
+stability under the diamond operators ({name}`TauCeti.ModularForm.diamondOp_mem_integralAtCusps`),
+this is the Hecke stability of Deligne–Serre's lattice of forms with integral expansions at all
+cusps. That lattice is what makes the Hecke eigenvalues algebraic integers in weight one as well,
+where no cohomological lattice exists.
 
-The proof reads the expansion of `Tₚ f` at a cusp off the expansions of `f` at two other cusps
-(`HeckeRing.GL2.exists_qExpansion_coeff_translate_heckeTNat`):
-`aₙ((Tₚ f) ∣ γ) = a_{p n}(f ∣ δ₁) + p^{k−1} a_{n/p}(f ∣ δ₂)`, where all expansions are taken at
-the common period `N` and the second summand is present only when `p ∣ n` (it is `0` otherwise).
-Integrality at one cusp alone would not survive `Tₚ`, which is why integrality is imposed at
-every cusp.
+The proof reads the expansion of $`T_p f` at a cusp off the expansions of $`f` at two other cusps
+({name}`HeckeRing.GL2.exists_qExpansion_coeff_translate_heckeTNat`):
+$`a_n((T_p f) \mid \gamma) = a_{p n}(f \mid \delta_1) + p^{k-1} a_{n/p}(f \mid \delta_2)`, where all
+expansions are taken at the common period $`N` and the second summand is present only when
+$`p \mid n` (it is $`0` otherwise). Integrality at one cusp alone would not survive $`T_p`, which is
+why integrality is imposed at every cusp.
 
-The bound `1 ≤ k` is needed: in weight `0` the constant function `1` has integral expansions,
-while `Tₚ 1 = 1 + p⁻¹` with the normalization of the slash action used here.
+The bound $`1 \le k` is needed: in weight $`0` the constant function $`1` has integral expansions,
+while $`T_p 1 = 1 + p^{-1}` with the normalization of the slash action used here.
 
 ## Main results
 
-* `TauCeti.ModularForm.heckeTNat_mem_integralAtCusps`: `Tₚ` preserves the forms integral at every
-  cusp, for a prime `p ∤ N` and `k ≥ 1`.
+* {forward}`TauCeti.ModularForm.heckeTNat_mem_integralAtCusps`: $`T_p` preserves the forms integral
+  at every cusp, for a prime $`p \nmid N` and $`k \ge 1`.
 
 ## References
 
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. École Norm. Sup. (4) 7
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Ann. Sci. École Norm. Sup. (4) 7
   (1974), 507–530, §2.7.
 -/
 
@@ -49,9 +52,9 @@ namespace TauCeti.ModularForm
 
 variable {R : Subring ℂ} {N p : ℕ} [NeZero N] {k : ℤ}
 
-/-- **`Tₚ` preserves integrality at every cusp.** For a prime `p ∤ N` and a weight `k ≥ 1`, the
-Hecke operator `Tₚ` maps a form on `Γ₁(N)` whose expansions at every cusp have coefficients in
-`R` to another such form. -/
+/-- *$`T_p` preserves integrality at every cusp.* For a prime $`p \nmid N` and a weight $`k \ge 1`,
+the Hecke operator $`T_p` maps a form on $`\Gamma_1(N)` whose expansions at every cusp have
+coefficients in {lean}`R` to another such form. -/
 theorem heckeTNat_mem_integralAtCusps (hp : p.Prime) (hpN : p.Coprime N) (hk : 1 ≤ k)
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ integralAtCusps R ((Gamma1 N).map (mapGL ℝ)) k) :

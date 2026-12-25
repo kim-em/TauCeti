@@ -9,21 +9,26 @@ public import TauCeti.NumberTheory.ModularForms.LFunction.Basic
 public import TauCeti.NumberTheory.ModularForms.Newforms.Conjugate
 import TauCeti.NumberTheory.LSeries.AbstractFuncEq.Conjugate
 import TauCeti.NumberTheory.ModularForms.ResToImagAxis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of modular-form L-functions
 
 The restriction of the conjugate form to the positive imaginary axis is the conjugate of the
-original restriction (`UpperHalfPlane.resToImagAxis_slash_J`). Mathlib's `CuspForm.Λ_eq_mellin`
-identifies the completed cusp-form L-function with its Mellin integral, and `TauCeti.mellin_conj`
-conjugates the value and argument of that integral. For general modular forms,
-`WeakFEPair.Λ_eq_conj_of_eqOn` applies the same Mellin identity to the modified integrand and
-conjugates both polar corrections. In particular the values at zero and the weight are included.
+original restriction ({name}`UpperHalfPlane.resToImagAxis_slash_J`). Mathlib's
+{name}`CuspForm.Λ_eq_mellin` identifies the completed cusp-form L-function with its Mellin integral,
+and {name (scope := "TauCeti.Analysis.MellinTransform.Basic")}`TauCeti.mellin_conj` conjugates the
+value and argument of that integral. For general modular forms, {name}`WeakFEPair.Λ_eq_conj_of_eqOn`
+applies the same Mellin identity to the modified integrand and conjugates both polar corrections. In
+particular the values at zero and the weight are included.
 
 ## Main results
 
-* `ModularForm.Λ_conj` and `ModularForm.L_conj` give conjugation of both L-functions.
-* `HeckeRing.GL2.Newform.L_conj_central_eq_zero_iff` pairs the zeros at the center.
+* {forward}`ModularForm.Λ_conj` and {forward}`ModularForm.L_conj` give conjugation of both
+  L-functions.
+* {forward}`HeckeRing.GL2.Newform.L_conj_central_eq_zero_iff` pairs the zeros at the center.
 -/
 
 public section
@@ -44,15 +49,15 @@ private theorem weakFEPair_conj_eqOn (hk : 0 < k) (hJ : Γ' ≤ ConjAct.toConjAc
   simpa only [weakFEPair_f, Function.comp_apply, ofComplex_apply_of_im_pos hpos,
     ModularForm.coe_conj, resToImagAxis_of_pos _ ht] using resToImagAxis_slash_J (f : ℍ → ℂ) k t
 
-/-- The completed L-function of the conjugate modular form at `s` is the conjugate of the
-completed L-function at `conj s`, including at the possible poles. -/
+/-- The completed L-function of the conjugate modular form at {lean}`s` is the conjugate of the
+completed L-function at {lean}`conj s`, including at the possible poles. -/
 @[simp] theorem Λ_conj (hk : 0 < k) (hJ : Γ' ≤ ConjAct.toConjAct J⁻¹ • Γ) (f : ModularForm Γ k)
     (s : ℂ) : Λ hk (ModularForm.conj hJ f) s = conj (Λ hk f (conj s)) :=
   WeakFEPair.Λ_eq_conj_of_eqOn (P := weakFEPair hk f)
     (Q := weakFEPair hk (ModularForm.conj hJ f)) rfl (weakFEPair_conj_eqOn hk hJ f) s
 
-/-- The ordinary L-function of the conjugate modular form at `s` is the conjugate of the
-L-function at the reflected point `conj s`. -/
+/-- The ordinary L-function of the conjugate modular form at {lean}`s` is the conjugate of the
+L-function at the reflected point {lean}`conj s`. -/
 @[simp] theorem L_conj (hk : 0 < k) (hJ : Γ' ≤ ConjAct.toConjAct J⁻¹ • Γ) (f : ModularForm Γ k)
     (s : ℂ) : L hk (ModularForm.conj hJ f) s = conj (L hk f (conj s)) := by
   by_cases hs : s = 0

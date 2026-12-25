@@ -9,27 +9,31 @@ public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
 public import Mathlib.NumberTheory.ModularForms.BoundedAtCusp
 public import Mathlib.NumberTheory.ModularForms.QExpansion
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.MDifferentiable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for the weight-two Eisenstein series at cusps
 
-Mathlib's normalized `EisensteinSeries.E2` is bounded at infinity. Its anomalous transformation
-term tends to zero there, so every integral weight-two slash of `E₂` tends to `1` at infinity.
-Consequently, `E₂` is bounded in weight two at every cusp of the modular group.
+Mathlib's normalized {name}`EisensteinSeries.E2` is bounded at infinity. Its anomalous
+transformation term tends to zero there, so every integral weight-two slash of $`E_2` tends to $`1`
+at infinity. Consequently, $`E_2` is bounded in weight two at every cusp of the modular group.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.tendsto_cuspFunction_E2_nhdsNE`: the width-one cusp function
-  of `E₂` tends to `1` along the punctured cusp.
+* {forward}`TauCeti.EisensteinSeries.tendsto_cuspFunction_E2_nhdsNE`: the width-one cusp function
+  of $`E_2` tends to $`1` along the punctured cusp.
 
-* `TauCeti.EisensteinSeries.tendsto_D2_atImInfty`: the anomalous term tends to zero.
-* `TauCeti.EisensteinSeries.tendsto_E2_slash_atImInfty`: every integral weight-two slash of `E₂`
-  tends to `1` at infinity.
-* `TauCeti.EisensteinSeries.isBoundedAtImInfty_D2`: the anomalous transformation term is bounded
-  at infinity.
-* `TauCeti.EisensteinSeries.isBoundedAtImInfty_E2_slash`: every integral weight-two slash of `E₂`
-  is bounded at infinity.
-* `TauCeti.EisensteinSeries.isBoundedAt_E2`: `E₂` is bounded at every cusp of the modular group.
+* {forward}`TauCeti.EisensteinSeries.tendsto_D2_atImInfty`: the anomalous term tends to zero.
+* {forward}`TauCeti.EisensteinSeries.tendsto_E2_slash_atImInfty`: every integral weight-two slash of
+  $`E_2` tends to $`1` at infinity.
+* {forward}`TauCeti.EisensteinSeries.isBoundedAtImInfty_D2`: the anomalous transformation term is
+  bounded at infinity.
+* {forward}`TauCeti.EisensteinSeries.isBoundedAtImInfty_E2_slash`: every integral weight-two slash
+  of $`E_2` is bounded at infinity.
+* {forward}`TauCeti.EisensteinSeries.isBoundedAt_E2`: $`E_2` is bounded at every cusp of the modular
+  group.
 -/
 
 public noncomputable section
@@ -56,7 +60,7 @@ lemma tendsto_D2_atImInfty (γ : SL(2, ℤ)) : Tendsto (D2 γ) atImInfty (𝓝 0
     div_le_div_iff₀ (norm_pos_iff.mpr (denom_ne_zero γ z)) z.im_pos, mul_assoc]
   gcongr
 
-/-- Every integral weight-two slash of `E₂` has limit `1` at infinity. -/
+/-- Every integral weight-two slash of $`E_2` has limit $`1` at infinity. -/
 lemma tendsto_E2_slash_atImInfty (γ : SL(2, ℤ)) :
     Tendsto (E2 ∣[(2 : ℤ)] γ) atImInfty (𝓝 1) := by
   rw [E2_slash_action]
@@ -68,16 +72,16 @@ lemma tendsto_E2_slash_atImInfty (γ : SL(2, ℤ)) :
 lemma isBoundedAtImInfty_D2 (γ : SL(2, ℤ)) : IsBoundedAtImInfty (D2 γ) :=
   (tendsto_D2_atImInfty γ).isBigO_one ℝ
 
-/-- Although `E₂` is not modular, each of its integral weight-two slashes is bounded
+/-- Although $`E_2` is not modular, each of its integral weight-two slashes is bounded
 at infinity. -/
 lemma isBoundedAtImInfty_E2_slash (γ : SL(2, ℤ)) : IsBoundedAtImInfty (E2 ∣[(2 : ℤ)] γ) :=
   (tendsto_E2_slash_atImInfty γ).isBigO_one ℝ
 
-/-- `E₂` is bounded in weight two at every cusp of the modular group. -/
+/-- $`E_2` is bounded in weight two at every cusp of the modular group. -/
 lemma isBoundedAt_E2 {c : OnePoint ℝ} (hc : IsCusp c 𝒮ℒ) : c.IsBoundedAt E2 2 :=
   (OnePoint.isBoundedAt_iff_forall_SL2Z hc).mpr fun γ _ ↦ isBoundedAtImInfty_E2_slash γ
 
-/-- The width-one cusp function of `E₂` tends to `1` along the punctured cusp. -/
+/-- The width-one cusp function of $`E_2` tends to $`1` along the punctured cusp. -/
 theorem tendsto_cuspFunction_E2_nhdsNE :
     Tendsto (UpperHalfPlane.cuspFunction 1 E2) (𝓝[≠] (0 : ℂ)) (𝓝 (1 : ℂ)) := by
   have hA := UpperHalfPlane.analyticAt_cuspFunction_zero one_pos E2_periodic

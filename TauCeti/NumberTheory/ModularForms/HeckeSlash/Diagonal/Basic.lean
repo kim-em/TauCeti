@@ -7,24 +7,27 @@ module
 
 public import TauCeti.NumberTheory.HeckeRing.GLn.Diagonal.Basic
 public import TauCeti.NumberTheory.ModularForms.SlashActionRat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational slash action of a diagonal Hecke representative
 
-This file treats the rational diagonal Hecke representatives `natDiagGL 2 a`, specifically
-the scalar ones, and records how the weight-`k` rational slash action sees them: `diag(c, c)`
-acts trivially on the upper half-plane, so it only contributes the automorphy factor, which is
-`c ^ (k - 2)`.
+This file treats the rational diagonal Hecke representatives $`\operatorname{natDiagGL}(2, a)`,
+specifically the scalar ones, and records how the weight-$`k` rational slash action sees them:
+$`\operatorname{diag}(c, c)` acts trivially on the upper half-plane, so it only contributes the
+automorphy factor, which is $`c^{k - 2}`.
 
 ## Main results
 
-* `ModularForm.rat_slash_natDiagGL_const`: a nonzero constant rational diagonal acts by
-  `c ^ (k - 2)`.
+* {forward}`ModularForm.rat_slash_natDiagGL_const`: a nonzero constant rational diagonal acts by
+  $`c^{k - 2}`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.3.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.3.
 -/
 
 public section
@@ -35,8 +38,8 @@ open scoped MatrixGroups ModularForm
 
 namespace ModularForm
 
-/-- A nonzero constant natural diagonal acts through the rational weight-`k` slash by
-`c ^ (k - 2)`. -/
+/-- A nonzero constant natural diagonal acts through the rational weight-{lean}`k` slash by
+$`c^{k - 2}`. -/
 @[simp]
 lemma rat_slash_natDiagGL_const {c : ℕ} [NeZero c] (k : ℤ) (f : ℍ → ℂ) :
     f ∣[k] natDiagGL 2 ![c, c] = (c : ℂ) ^ (k - 2) • f := by

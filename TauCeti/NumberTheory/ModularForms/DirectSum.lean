@@ -8,46 +8,55 @@ module
 public import TauCeti.NumberTheory.ModularForms.Basic
 
 import Mathlib.Algebra.Polynomial.Laurent.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise evaluation and linear independence across weights
 
-For a subgroup `Γ ≤ GL₂(ℝ)`, evaluating each component on the upper half-plane assembles into an
-additive homomorphism `SlashInvariantForm.evalDirectSum` from
-`⨁ k : ℤ, SlashInvariantForm Γ k` to `ℍ → ℂ`, a ring homomorphism
-`ModularForm.evalDirectSum` from `⨁ k : ℤ, ModularForm Γ k` to `ℍ → ℂ` when
-`[Γ.HasDetPlusMinusOne]`, and a `ℂ`-algebra homomorphism `ModularForm.evalDirectSumAlgHom`
-when `[Γ.HasDetOne]`.
+For a subgroup $`\Gamma \le \operatorname{GL}_2(\mathbb{R})`, evaluating each component on the upper
+half-plane assembles into an additive homomorphism {forward}`SlashInvariantForm.evalDirectSum` from
+$`\bigoplus_{k : \mathbb{Z}} \operatorname{SlashInvariantForm}(\Gamma, k)` to
+$`\mathbb{H} \to \mathbb{C}`, a ring homomorphism {forward}`ModularForm.evalDirectSum` from
+$`\bigoplus_{k : \mathbb{Z}} \operatorname{ModularForm}(\Gamma, k)` to $`\mathbb{H} \to \mathbb{C}`
+when $`\Gamma` satisfies the instance HasDetPlusMinusOne, and a $`\mathbb{C}`-algebra homomorphism
+{forward}`ModularForm.evalDirectSumAlgHom` when $`\Gamma` satisfies the instance HasDetOne.
 
-When `Γ` has finite-index intersection with `SL₂(ℤ)` (`[Subgroup.IsFiniteRelIndex Γ 𝒮ℒ]`), this
-evaluation is injective: slash-invariant forms of distinct weights are linearly independent as
-functions on `ℍ`. Indeed, `Γ ⊓ 𝒮ℒ` contains a positive power `γ₀ = (S T S⁻¹)ⁿ` (`n > 0`), whose
-powers `γ₀ᵐ` have automorphy factors `denom (γ₀ᵐ) z = -n m z + 1`. Evaluating a relation among
-slash-invariant forms at the orbit `γ₀ᵐ • z` turns it into a Laurent polynomial in `ℂ[T; T⁻¹]`
-vanishing at the infinitely many units `-n m z + 1` (`m : ℕ`), which vanishes identically by
-`LaurentPolynomial.eq_zero_of_infinite_smeval_eq_zero`.
+When $`\Gamma` has finite-index intersection with $`\operatorname{SL}_2(\mathbb{Z})`
+($`\Gamma \sqcap \operatorname{SL}_2(\mathbb{Z})` of finite index in $`\Gamma`), this evaluation is
+injective: slash-invariant forms of distinct weights are linearly independent as functions on
+$`\mathbb{H}`. Indeed, $`\Gamma \sqcap \operatorname{SL}_2(\mathbb{Z})` contains a positive power
+$`\gamma_0 = (S T S^{-1})^n` ($`n > 0`), whose powers $`\gamma_0^m` have automorphy factors
+$`\operatorname{denom}(\gamma_0^m, z) = -n(m, z) + 1`. Evaluating a relation among slash-invariant
+forms at the orbit $`\gamma_0^m \cdot z` turns it into a Laurent polynomial in
+$`\mathbb{C}[T; T^{-1}]` vanishing at the infinitely many units $`-nmz + 1` ($`m : \mathbb{N}`),
+which vanishes identically by {name}`LaurentPolynomial.eq_zero_of_infinite_smeval_eq_zero`.
 
 ## Main definitions
 
-* `SlashInvariantForm.evalDirectSum`: pointwise evaluation
-  `(⨁ k : ℤ, SlashInvariantForm Γ k) →+ (ℍ → ℂ)`.
-* `ModularForm.evalDirectSum`: pointwise evaluation as a ring homomorphism
-  `(⨁ k : ℤ, ModularForm Γ k) →+* (ℍ → ℂ)`.
-* `ModularForm.evalDirectSumAlgHom`: pointwise evaluation as a `ℂ`-algebra homomorphism
-  `(⨁ k : ℤ, ModularForm Γ k) →ₐ[ℂ] (ℍ → ℂ)`.
+* {forward}`SlashInvariantForm.evalDirectSum`: pointwise evaluation an additive monoid homomorphism
+  from $`\bigoplus_{k : \mathbb{Z}} \operatorname{SlashInvariantForm}(\Gamma, k)` to
+  $`\mathbb{H} \to \mathbb{C}`.
+* {forward}`ModularForm.evalDirectSum`: pointwise evaluation as a ring homomorphism
+  $`\left(\bigoplus_{k : \mathbb{Z}} \operatorname{ModularForm}(\Gamma, k)\right) \to_{+*} (\mathbb{H} \to \mathbb{C})`.
+* {forward}`ModularForm.evalDirectSumAlgHom`: pointwise evaluation as a $`\mathbb{C}`-algebra
+  homomorphism
+  $`\left(\bigoplus_{k : \mathbb{Z}} \operatorname{ModularForm}(\Gamma, k)\right) \to_{a[\mathbb{C}]} (\mathbb{H} \to \mathbb{C})`.
 
 ## Main results
 
-* `SlashInvariantForm.evalDirectSum_injective`: slash-invariant forms of distinct weights
-  are linearly independent under `[Subgroup.IsFiniteRelIndex Γ 𝒮ℒ]`.
-* `ModularForm.evalDirectSum_injective`,
-  `ModularForm.evalDirectSumAlgHom_injective`: the corresponding injectivity statements for
+* {forward}`SlashInvariantForm.evalDirectSum_injective`: slash-invariant forms of distinct weights
+  are linearly independent under $`\Gamma \sqcap \operatorname{SL}_2(\mathbb{Z})` of finite index in
+  $`\Gamma`.
+* {forward}`ModularForm.evalDirectSum_injective`,
+  {forward}`ModularForm.evalDirectSumAlgHom_injective`: the corresponding injectivity statements for
   modular forms.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Ch. VII.
-* T. Miyake, *Modular Forms*, Theorem 2.1.2.
+* J.-P. Serre, _A Course in Arithmetic_, Ch. VII.
+* T. Miyake, _Modular Forms_, Theorem 2.1.2.
 -/
 
 public noncomputable section
@@ -59,7 +68,8 @@ variable {Γ : Subgroup (GL (Fin 2) ℝ)}
 
 namespace SlashInvariantForm
 
-/-- Pointwise evaluation of a graded sum of slash-invariant forms as a function `ℍ → ℂ`. -/
+/-- Pointwise evaluation of a graded sum of slash-invariant forms as a function
+$`\mathbb{H} \to \mathbb{C}`. -/
 def evalDirectSum : (⨁ k : ℤ, SlashInvariantForm Γ k) →+ (ℍ → ℂ) :=
   DirectSum.toAddMonoid fun k ↦ FunLike.coeAddMonoidHom (SlashInvariantForm Γ k) ℍ (fun _ ↦ ℂ)
 
@@ -68,7 +78,8 @@ theorem evalDirectSum_of (k : ℤ) (f : SlashInvariantForm Γ k) :
     evalDirectSum (DirectSum.of _ k f) = ⇑f :=
   DirectSum.toAddMonoid_of _ _ _
 
-/-- Evaluating `evalDirectSum x` at `z : ℍ` sums the values `x k z` across all weights `k`. -/
+/-- Evaluating {lean}`evalDirectSum x` at $`z : \mathbb{H}` sums the values $`x(k, z)` across all
+weights $`k`. -/
 theorem evalDirectSum_apply (x : ⨁ k : ℤ, SlashInvariantForm Γ k) (z : ℍ) :
     evalDirectSum x z = ∑ᶠ k : ℤ, x k z := by
   classical
@@ -81,8 +92,9 @@ theorem evalDirectSum_apply (x : ⨁ k : ℤ, SlashInvariantForm Γ k) (z : ℍ)
     have hxk : x k = 0 := DFinsupp.notMem_support_iff.mp hmem
     exact hk (by simp [hxk])
 
-/-- **Linear independence of slash-invariant forms across weights.** When `Γ` has finite-index
-intersection with `SL₂(ℤ)`, the evaluation `evalDirectSum` into `ℍ → ℂ` is injective. -/
+/-- *Linear independence of slash-invariant forms across weights.* When {lean}`Γ` has finite-index
+intersection with $`\operatorname{SL}_2(\mathbb{Z})`, the evaluation {name}`evalDirectSum` into
+$`\mathbb{H} \to \mathbb{C}` is injective. -/
 theorem evalDirectSum_injective [Subgroup.IsFiniteRelIndex Γ 𝒮ℒ] :
     Function.Injective (evalDirectSum (Γ := Γ)) := by
   classical
@@ -143,8 +155,8 @@ end SlashInvariantForm
 
 namespace ModularForm
 
-/-- Coercion of a modular form of weight `k` to a function `ℍ → ℂ`, as a `ℂ`-linear map when
-`[Γ.HasDetOne]`. -/
+/-- Coercion of a modular form of weight {lean}`k` to a function $`\mathbb{H} \to \mathbb{C}`, as a
+$`\mathbb{C}`-linear map when {lean}`[Γ.HasDetOne]`. -/
 def coeLinearMap (Γ : Subgroup (GL (Fin 2) ℝ)) [Γ.HasDetOne] (k : ℤ) :
     ModularForm Γ k →ₗ[ℂ] (ℍ → ℂ) where
   toFun f := ⇑f
@@ -156,8 +168,8 @@ theorem coeLinearMap_apply [Γ.HasDetOne] (k : ℤ) (f : ModularForm Γ k) :
     coeLinearMap Γ k f = ⇑f :=
   (rfl)
 
-/-- Pointwise evaluation of the graded ring `⨁ k : ℤ, ModularForm Γ k` as a ring homomorphism into
-`ℍ → ℂ`. -/
+/-- Pointwise evaluation of the graded ring {lean}`⨁ k : ℤ, ModularForm Γ k` as a ring homomorphism
+into $`\mathbb{H} \to \mathbb{C}`. -/
 def evalDirectSum [Γ.HasDetPlusMinusOne] :
     (⨁ k : ℤ, ModularForm Γ k) →+* (ℍ → ℂ) :=
   DirectSum.toSemiring (fun k ↦ FunLike.coeAddMonoidHom (ModularForm Γ k) ℍ (fun _ ↦ ℂ))
@@ -168,8 +180,8 @@ theorem evalDirectSum_of [Γ.HasDetPlusMinusOne] (k : ℤ) (f : ModularForm Γ k
     evalDirectSum (DirectSum.of _ k f) = ⇑f :=
   DirectSum.toSemiring_of _ _ _ _ _
 
-/-- Pointwise evaluation of the graded `ℂ`-algebra `⨁ k : ℤ, ModularForm Γ k` as a `ℂ`-algebra
-homomorphism into `ℍ → ℂ`. -/
+/-- Pointwise evaluation of the graded $`\mathbb{C}`-algebra {lean}`⨁ k : ℤ, ModularForm Γ k` as a
+$`\mathbb{C}`-algebra homomorphism into $`\mathbb{H} \to \mathbb{C}`. -/
 def evalDirectSumAlgHom [Γ.HasDetOne] :
     (⨁ k : ℤ, ModularForm Γ k) →ₐ[ℂ] (ℍ → ℂ) :=
   DirectSum.toAlgebra ℂ _ (coeLinearMap Γ) rfl (fun _ _ ↦ rfl)
@@ -202,7 +214,8 @@ private theorem evalDirectSum_eq_slashInvariantForm_evalDirectSum [Γ.HasDetPlus
     simp [toSlashInvariantFormAddMonoidHom]
   exact DFunLike.congr_fun hcomp x
 
-/-- Evaluating `ModularForm.evalDirectSum x` at `z : ℍ` sums `x k z` across all weights `k`. -/
+/-- Evaluating {lean}`ModularForm.evalDirectSum x` at $`z : \mathbb{H}` sums $`x(k, z)` across all
+weights $`k`. -/
 theorem evalDirectSum_apply [Γ.HasDetPlusMinusOne]
     (x : ⨁ k : ℤ, ModularForm Γ k) (z : ℍ) :
     evalDirectSum x z = ∑ᶠ k : ℤ, x k z := by
@@ -214,8 +227,9 @@ theorem evalDirectSumAlgHom_apply [Γ.HasDetOne]
     evalDirectSumAlgHom x z = ∑ᶠ k : ℤ, x k z :=
   evalDirectSum_apply x z
 
-/-- **Linear independence of modular forms across weights.** When `Γ` has finite-index intersection
-with `SL₂(ℤ)`, `ModularForm.evalDirectSum` is injective. -/
+/-- *Linear independence of modular forms across weights.* When {lean}`Γ` has finite-index
+intersection with $`\operatorname{SL}_2(\mathbb{Z})`, {name}`ModularForm.evalDirectSum` is
+injective. -/
 theorem evalDirectSum_injective [Γ.HasDetPlusMinusOne] [Subgroup.IsFiniteRelIndex Γ 𝒮ℒ] :
     Function.Injective (evalDirectSum (Γ := Γ)) := by
   have hι : Function.Injective (DirectSum.map (toSlashInvariantFormAddMonoidHom Γ)) :=
@@ -232,7 +246,7 @@ theorem evalDirectSum_inj [Γ.HasDetPlusMinusOne] [Subgroup.IsFiniteRelIndex Γ 
     evalDirectSum x = evalDirectSum y ↔ x = y :=
   evalDirectSum_injective.eq_iff
 
-/-- **Linear independence of modular forms across weights, as a `ℂ`-algebra map.** -/
+/-- *Linear independence of modular forms across weights, as a $`\mathbb{C}`-algebra map.* -/
 theorem evalDirectSumAlgHom_injective [Γ.HasDetOne] [Subgroup.IsFiniteRelIndex Γ 𝒮ℒ] :
     Function.Injective (evalDirectSumAlgHom (Γ := Γ)) :=
   evalDirectSum_injective

@@ -10,35 +10,39 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Raising
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.GaussSum
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized Eisenstein series with character
 
-For a Dirichlet character `psi` modulo `u` and a primitive character `phi` modulo `v`, with the
-parity required in weight `k`, this file normalizes the character Eisenstein series so that its
-first Fourier coefficient is `1`. Thus its positive Fourier coefficients are exactly the twisted
+For a Dirichlet character $`\psi` modulo $`u` and a primitive character $`\phi` modulo $`v`, with
+the parity required in weight $`k`, this file normalizes the character Eisenstein series so that its
+first Fourier coefficient is $`1`. Thus its positive Fourier coefficients are exactly the twisted
 divisor sums
 
-`sigma_(k-1)^(psi,phi)(n) = sum_(d | n) psi(n / d) phi(d) d^(k-1)`.
+$`\sigma_{k-1}^{\psi,\phi}(n) = \sum_{d \mid n} \psi(n / d) \phi(d) d^{k-1}`.
 
-The raised series `E_k^(psi,phi,t)(z) = E_k^(psi,phi)(t z)` has coefficients supported on the
-multiples of `t`; at `n = t m > 0`, its coefficient is `sigma_(k-1)^(psi,phi)(m)`. These are the
-canonical generators used for the Eisenstein subspace of a fixed nebentypus space.
+The raised series $`E_k^{\psi,\phi,t}(z) = E_k^{\psi,\phi}(t z)` has coefficients supported on the
+multiples of $`t`; at $`n = t m > 0`, its coefficient is $`\sigma_{k-1}^{\psi,\phi}(m)`. These are
+the canonical generators used for the Eisenstein subspace of a fixed nebentypus space.
 
 The generalized Bernoulli formula for the constant coefficient is proved in
-`TauCeti.NumberTheory.ModularForms.EisensteinSeries.Bernoulli`.
+{module -checked}`TauCeti.NumberTheory.ModularForms.EisensteinSeries.Bernoulli`.
 
 ## Main definitions
 
-* `TauCeti.EisensteinSeries.normalizedCharEisensteinSeriesMF`: the series normalized to have
-  first Fourier coefficient `1`.
-* `TauCeti.EisensteinSeries.normalizedCharEisensteinSeriesMFRaise`: its level raise by `t`.
+* {forward}`TauCeti.EisensteinSeries.normalizedCharEisensteinSeriesMF`: the series normalized to
+  have first Fourier coefficient $`1`.
+* {forward}`TauCeti.EisensteinSeries.normalizedCharEisensteinSeriesMFRaise`: its level raise by
+  $`t`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Section 4.5, Theorem 4.5.1.
-* [T. Miyake, *Modular forms*][miyake1989], Section 7.1.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Section 7.1.
 -/
 
 public section
@@ -57,9 +61,9 @@ variable {u v N t k : ℕ} [NeZero N]
 
 /-- The character Eisenstein series scaled by the inverse of its expected first coefficient.
 
-The scalar is the inverse of the first coefficient of `charEisensteinSeriesMF`; its Gauss-sum
-factor is nonzero when `phi` is primitive, in which case the parity condition implies that the
-result has first Fourier coefficient `1`. -/
+The scalar is the inverse of the first coefficient of {name}`charEisensteinSeriesMF`; its Gauss-sum
+factor is nonzero when {lean}`phi` is primitive, in which case the parity condition implies that the
+result has first Fourier coefficient $`1`. -/
 def normalizedCharEisensteinSeriesMF (hk : 3 ≤ (k : ℤ)) (huv : u * v ∣ N) :
     ModularForm ((Gamma1 N).map (mapGL ℝ)) (k : ℤ) := by
   let _ : NeZero v := NeZero.of_dvd ((dvd_mul_left v u).trans huv)
@@ -78,7 +82,7 @@ theorem normalizedCharEisensteinSeriesMF_def (hk : 3 ≤ (k : ℤ)) (huv : u * v
   rfl
 
 /-- The positive Fourier coefficients of the normalized character Eisenstein series are the
-twisted divisor sums `sigma_(k-1)^(psi,phi)`. -/
+twisted divisor sums $`\sigma_{k-1}^{\psi,\phi}`. -/
 theorem qExpansion_normalizedCharEisensteinSeriesMF_coeff (hk : 3 ≤ (k : ℤ))
     (huv : u * v ∣ N) (hpar : psi (-1) * phi (-1) = (-1) ^ (k : ℤ))
     (hphi : phi.IsPrimitive)
@@ -106,7 +110,7 @@ theorem qExpansion_normalizedCharEisensteinSeriesMF_coeff (hk : 3 ≤ (k : ℤ))
     qExpansion_charEisensteinSeriesMF_coeff_of_isPrimitive psi phi hk huv hpar hphi hn]
   rw [smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hscale, one_mul]
 
-/-- The normalized character Eisenstein series has first Fourier coefficient `1`. -/
+/-- The normalized character Eisenstein series has first Fourier coefficient $`1`. -/
 @[simp]
 theorem qExpansion_normalizedCharEisensteinSeriesMF_coeff_one (hk : 3 ≤ (k : ℤ))
     (huv : u * v ∣ N) (hpar : psi (-1) * phi (-1) = (-1) ^ (k : ℤ))
@@ -138,9 +142,9 @@ theorem normalizedCharEisensteinSeriesMF_mem_modFormCharSpace (hk : 3 ≤ (k : �
   exact (modFormCharSpace k _).smul_mem _
     (charEisensteinSeriesMF_mem_modFormCharSpace psi phi hk huv)
 
-/-- The level raise by `t` of the character Eisenstein series scaled by the inverse of its
-expected first coefficient: `E_k^(psi,phi,t) = V_t E_k^(psi,phi)`. Under the parity and
-primitivity hypotheses, its coefficient at index `t` is `1`. -/
+/-- The level raise by {lean}`t` of the character Eisenstein series scaled by the inverse of its
+expected first coefficient: $`E_k^{\psi,\phi,t} = V_t E_k^{\psi,\phi}`. Under the parity and
+primitivity hypotheses, its coefficient at index {lean}`t` is $`1`. -/
 def normalizedCharEisensteinSeriesMFRaise (t : ℕ) (hk : 3 ≤ (k : ℤ))
     (htuv : t * (u * v) ∣ N) : ModularForm ((Gamma1 N).map (mapGL ℝ)) (k : ℤ) := by
   let _ : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -166,7 +170,7 @@ theorem normalizedCharEisensteinSeriesMFRaise_eq_smul (hk : 3 ≤ (k : ℤ))
   rw [normalizedCharEisensteinSeriesMF, charEisensteinSeriesMFRaise_eq_levelRaise]
   exact ModularForm.levelRaise_smul _ _ _
 
-/-- The raised normalized character Eisenstein series is the base series evaluated at `t z`. -/
+/-- The raised normalized character Eisenstein series is the base series evaluated at $`t z`. -/
 @[simp]
 theorem normalizedCharEisensteinSeriesMFRaise_apply (hk : 3 ≤ (k : ℤ))
     (htuv : t * (u * v) ∣ N) (z : ℍ) :
@@ -178,8 +182,8 @@ theorem normalizedCharEisensteinSeriesMFRaise_apply (hk : 3 ≤ (k : ℤ))
   let _ : NeZero (u * v) := NeZero.of_dvd (dvd_of_mul_left_dvd htuv)
   rw [normalizedCharEisensteinSeriesMFRaise, ModularForm.levelRaise_apply]
 
-/-- At `t = 1`, the raised normalized series is the base series restricted from level `uv` to
-level `N`. -/
+/-- At $`t = 1`, the raised normalized series is the base series restricted from level $`uv` to
+level {lean}`N`. -/
 @[simp]
 theorem normalizedCharEisensteinSeriesMFRaise_one (hk : 3 ≤ (k : ℤ))
     (huv : u * v ∣ N) :
@@ -189,8 +193,8 @@ theorem normalizedCharEisensteinSeriesMFRaise_one (hk : 3 ≤ (k : ℤ))
         (normalizedCharEisensteinSeriesMF psi phi hk dvd_rfl) := by
   rw [normalizedCharEisensteinSeriesMFRaise, ModularForm.levelRaise_one]
 
-/-- The `q`-expansion of a raised normalized character Eisenstein series is obtained by
-substituting `q ↦ q^t` in the `q`-expansion of the base series. -/
+/-- The $`q`-expansion of a raised normalized character Eisenstein series is obtained by
+substituting $`q \mapsto q^t` in the $`q`-expansion of the base series. -/
 @[simp]
 theorem qExpansion_normalizedCharEisensteinSeriesMFRaise (hk : 3 ≤ (k : ℤ))
     (htuv : t * (u * v) ∣ N) :
@@ -207,8 +211,8 @@ theorem qExpansion_normalizedCharEisensteinSeriesMFRaise (hk : 3 ≤ (k : ℤ))
     (TauCeti.one_mem_strictPeriods_Gamma1_map (u * v))
     (Gamma1_map_le_conjAct_scaleGL_of_dvd htuv) _
 
-/-- The `q`-expansion of a raised normalized Eisenstein series is supported on the multiples of
-`t`. -/
+/-- The $`q`-expansion of a raised normalized Eisenstein series is supported on the multiples of
+{lean}`t`. -/
 theorem isSupportedOnDvd_qExpansion_normalizedCharEisensteinSeriesMFRaise
     (hk : 3 ≤ (k : ℤ)) (htuv : t * (u * v) ∣ N) :
     haveI : NeZero t := NeZero.of_dvd (dvd_of_mul_right_dvd htuv)
@@ -222,7 +226,7 @@ theorem isSupportedOnDvd_qExpansion_normalizedCharEisensteinSeriesMFRaise
     (Gamma1_map_le_conjAct_scaleGL_of_dvd htuv) _
 
 /-- The Fourier coefficients of a raised normalized Eisenstein series are the twisted divisor
-sums on indices divisible by `t`, and zero on the other positive indices. -/
+sums on indices divisible by {lean}`t`, and zero on the other positive indices. -/
 theorem qExpansion_normalizedCharEisensteinSeriesMFRaise_coeff (hk : 3 ≤ (k : ℤ))
     (htuv : t * (u * v) ∣ N) (hpar : psi (-1) * phi (-1) = (-1) ^ (k : ℤ))
     (hphi : phi.IsPrimitive) {n : ℕ} (hn : n ≠ 0) :
@@ -241,7 +245,7 @@ theorem qExpansion_normalizedCharEisensteinSeriesMFRaise_coeff (hk : 3 ≤ (k : 
       ⟨NeZero.ne t, Nat.le_of_dvd (Nat.pos_of_ne_zero hn) htn⟩
   · rfl
 
-/-- The first positive supported coefficient of a raised normalized Eisenstein series is `1`. -/
+/-- The first positive supported coefficient of a raised normalized Eisenstein series is $`1`. -/
 theorem qExpansion_normalizedCharEisensteinSeriesMFRaise_coeff_self (hk : 3 ≤ (k : ℤ))
     (htuv : t * (u * v) ∣ N) (hpar : psi (-1) * phi (-1) = (-1) ^ (k : ℤ))
     (hphi : phi.IsPrimitive) :

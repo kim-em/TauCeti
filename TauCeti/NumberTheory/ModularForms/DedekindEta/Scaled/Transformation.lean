@@ -7,25 +7,34 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.DedekindEta.Transformation
 public import TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The transformation of `η(δ τ)`
+# The transformation of $`\eta(\delta \tau)`
 
-For a positive integer `δ` and `γ = (a b; c d) ∈ SL(2, ℤ)` with `δ ∣ c`, the matrix
-`γ_δ = (a, δ b; c / δ, d)` is the conjugate `TauCeti.conjScale δ γ (c / δ)` of `γ` by
-`diag(δ, 1)`. It sends `δ τ` to `δ · γ τ` (`TauCeti.conjScale_smul_scaleGL_smul`) and has the same
-automorphy factor `c τ + d` at `δ τ` as `γ` at `τ` (`TauCeti.denom_conjScale_scaleGL_smul`), so
-the transformation law of `η` at `γ_δ` gives `η(δ · γ τ) = ε(γ_δ) √(c τ + d) η(δ τ)`.
+For a positive integer $`\delta` and
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})` with
+$`\delta \mid c`, the matrix
+$`\gamma_{\delta} = \begin{pmatrix} a & \delta b \\ c / \delta & d \end{pmatrix}` is the conjugate
+{forward_lean}`TauCeti.conjScale δ γ (c / δ)` of $`\gamma` by $`\operatorname{diag}(\delta, 1)`. It
+sends $`\delta \tau` to $`\delta \cdot \gamma \tau` ({name}`TauCeti.conjScale_smul_scaleGL_smul`)
+and has the same automorphy factor $`c \tau + d` at $`\delta \tau` as $`\gamma` at $`\tau`
+({name}`TauCeti.denom_conjScale_scaleGL_smul`), so the transformation law of $`\eta` at
+$`\gamma_{\delta}` gives
+$`\eta(\delta \cdot \gamma \tau) = \varepsilon(\gamma_{\delta}) \sqrt{c \tau + d} \eta(\delta \tau)`.
 
 ## Main results
 
-* `TauCeti.ModularForm.eta_natCast_mul_smul`: `η(δ · γ τ) = ε(γ_δ) √(c τ + d) η(δ τ)` when
-  `δ ∣ c`.
+* {forward}`TauCeti.ModularForm.eta_natCast_mul_smul`:
+  $`\eta(\delta \cdot \gamma \tau) = \varepsilon(\gamma_{\delta}) \sqrt{c \tau + d} \eta(\delta \tau)`
+  when $`\delta \mid c`.
 
 ## References
 
-* T. M. Apostol, *Modular Functions and Dirichlet Series in Number Theory*, 2nd ed., GTM 41,
-  Theorem 3.4, for the transformation law of `η`.
+* T. M. Apostol, _Modular Functions and Dirichlet Series in Number Theory_, 2nd ed., GTM 41,
+  Theorem 3.4, for the transformation law of $`\eta`.
 -/
 
 public section
@@ -36,9 +45,13 @@ open scoped MatrixGroups ModularForm
 
 namespace TauCeti.ModularForm
 
-/-- **The transformation of `η(δ τ)`**: if `δ > 0` divides the lower-left entry `c = δ c'` of
-`γ = (a b; c d) ∈ SL(2, ℤ)`, then `η(δ · γ τ) = ε(γ_δ) √(c τ + d) η(δ τ)` on the upper half-plane,
-where `γ_δ = (a, δ b; c', d)` is the conjugate `conjScale δ γ c'` of `γ` by `diag(δ, 1)`. -/
+/-- *The transformation of $`\eta(\delta \tau)`*: if $`\delta > 0` divides the lower-left entry
+$`c = \delta c'` of
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})`, then
+$`\eta(\delta \cdot \gamma \tau) = \varepsilon(\gamma_{\delta}) \sqrt{c \tau + d} \eta(\delta \tau)`
+on the upper half-plane, where
+$`\gamma_{\delta} = \begin{pmatrix} a & \delta b \\ c' & d \end{pmatrix}` is the conjugate
+{forward_lean}`conjScale δ γ c'` of {lean}`γ` by $`\operatorname{diag}(\delta, 1)`. -/
 theorem eta_natCast_mul_smul {δ : ℕ} (hδ : 0 < δ) (γ : SL(2, ℤ)) {c : ℤ} (hc : γ 1 0 = δ * c)
     (τ : ℍ) :
     η (δ * (γ • τ : ℍ)) =

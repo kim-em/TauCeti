@@ -7,53 +7,63 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.HeckeSymbol
 public import TauCeti.NumberTheory.ModularForms.ModularSymbols.Boundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hecke eigenvalue of the Eisenstein period polynomial
 
-Let `w` be even and `n ≠ 0`. Every solution `ξ` of Popa–Zagier's period relation (A) in
-`ℛₙ = R[ℳₙ]` acts on the Eisenstein period polynomial `X^w - Y^w` by the scalar `σ_{w+1}(|n|)`:
+Let $`w` be even and $`n \ne 0`. Every solution $`\xi` of Popa–Zagier's period relation (A) in
+$`\mathcal{R}_n = R[\mathcal{M}_n]` acts on the Eisenstein period polynomial $`X^w - Y^w` by the
+scalar $`\sigma_{w+1}(|n|)`:
 
-`(X^w - Y^w) ∣ ξ = σ_{w+1}(|n|) (X^w - Y^w)`
+$`(X^w - Y^w) \mid \xi = \sigma_{w+1}(|n|) (X^w - Y^w)`
 
-(`TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_eisensteinPeriodPolynomial`). For
-`n > 0` and positive even `w`, this is the eigenvalue of the Hecke operator `Tₙ` on the Eisenstein
-series `E_{w+2}`, whose extended even period polynomial is a multiple of `X^w - Y^w`: the
-solutions of (A) act on period polynomials as `Tₙ` on the Eisenstein part, as they do on the
+({forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_eisensteinPeriodPolynomial`).
+For $`n > 0` and positive even $`w`, this is the eigenvalue of the Hecke operator $`T_n` on the
+Eisenstein series $`E_{w+2}`, whose extended even period polynomial is a multiple of $`X^w - Y^w`:
+the solutions of (A) act on period polynomials as $`T_n` on the Eisenstein part, as they do on the
 period polynomials of cusp forms
-(`TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_periodPolynomial`). This is the
-Eisenstein contribution `σ_{k-1}(n)` to the trace of `Tₙ` on the period-polynomial space, in
-weight `k = w + 2 ≥ 4`. At `w = 0` the polynomial `X^0 - Y^0` is zero and `E₂` is not a level-one
-modular form, so the identity holds trivially and has no such interpretation.
+({name}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_periodPolynomial`). This is the
+Eisenstein contribution $`\sigma_{k-1}(n)` to the trace of $`T_n` on the period-polynomial space, in
+weight $`k = w + 2 \ge 4`. At $`w = 0` the polynomial $`X^0 - Y^0` is zero and $`E_2` is not a
+level-one modular form, so the identity holds trivially and has no such interpretation.
 
-The proof is algebraic. The binary form attached to the functional `P ↦ P(1, 0) - P(0, 1)` is
-`Y^w - X^w`, and this functional is the evaluation of the modular symbols `{∞, 0} ⊗ P` at the
-cusps (`TauCeti.ModularSymbols.boundaryEval`). By Popa–Zagier's Proposition 2 on modular symbols
-(`TauCeti.TraceFormulaMatrixModule.PeriodRelation.symbolAction_eq`), the action of `ξ` on it is
-the evaluation of `∑ {a∞, a0} ⊗ (P ∣ adj a)` at the cusps, the sum over the upper-triangular
-representatives `a = (a b; 0 d)` of `Γ \ ℳₙ`. The values at `a∞ = ∞` are
-`P(adj a (1, 0)) = P(d, 0) = dʷ P(1, 0)`, and there are `|d|` representatives for each factor
-pair `(a, d)`, so they sum to `σ_{w+1}(|n|) P(1, 0)`
-(`TauCeti.TraceFormulaMatrixModule.boundaryEval_comp_upperTriangularSymbol`). The values at
-`a0 = (aS)∞` are the values at `∞` along the representatives `aS`. The functional
-`M ↦ (P ∣ adj M)(v_{M∞})` is invariant under left multiplication by `SL(2, ℤ)`, and `Tₙ^∞ S` is the
-formal sum of another set of representatives of `Γ \ ℳₙ`, so these sum to
-`σ_{w+1}(|n|) (P ∣ S)(1, 0) = σ_{w+1}(|n|) P(0, 1)`. No count of the cusps `b/d` is needed.
+The proof is algebraic. The binary form attached to the functional $`P \mapsto P(1, 0) - P(0, 1)` is
+$`Y^w - X^w`, and this functional is the evaluation of the modular symbols
+$`\{\infty, 0\} \otimes P` at the cusps ({name}`TauCeti.ModularSymbols.boundaryEval`). By
+Popa–Zagier's Proposition 2 on modular symbols
+({name}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.symbolAction_eq`), the action of $`\xi` on
+it is the evaluation of $`\sum \{a\infty, a0\} \otimes (P \mid \operatorname{adj}(a))` at the cusps,
+the sum over the upper-triangular representatives
+$`a = \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` of $`\Gamma \backslash \mathcal{M}_n`. The
+values at $`a\infty = \infty` are $`P(\operatorname{adj}(a)(1, 0)) = P(d, 0) = d^w P(1, 0)`, and
+there are $`|d|` representatives for each factor pair $`(a, d)`, so they sum to
+$`\sigma_{w+1}(|n|) P(1, 0)`
+({forward}`TauCeti.TraceFormulaMatrixModule.boundaryEval_comp_upperTriangularSymbol`). The values at
+$`a0 = (aS)\infty` are the values at $`\infty` along the representatives $`aS`. The functional
+$`M \mapsto (P \mid \operatorname{adj}(M))(v_{M\infty})` is invariant under left multiplication by
+$`\operatorname{SL}(2, \mathbb{Z})`, and $`T_n^{\infty} S` is the formal sum of another set of
+representatives of $`\Gamma \backslash \mathcal{M}_n`, so these sum to
+$`\sigma_{w+1}(|n|) (P \mid S)(1, 0) = \sigma_{w+1}(|n|) P(0, 1)`. No count of the cusps $`b/d` is
+needed.
 
 ## Main results
 
-* `TauCeti.binaryFormDual_evalCusp_infty_sub_evalCusp_zero`: the binary
-  form attached to `P ↦ P(1, 0) - P(0, 1)` is `-(X^w - Y^w)`, for even `w`.
-* `TauCeti.TraceFormulaMatrixModule.boundaryEval_comp_upperTriangularSymbol`: the evaluation at
-  the cusps of `∑ {a∞, a0} ⊗ (P ∣ adj a)` is `σ_{w+1}(|n|) (P(1, 0) - P(0, 1))`.
-* `TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_eisensteinPeriodPolynomial`: every
-  solution of the period relation acts on `X^w - Y^w` by `σ_{w+1}(|n|)`.
+* {forward}`TauCeti.binaryFormDual_evalCusp_infty_sub_evalCusp_zero`: the binary
+  form attached to $`P \mapsto P(1, 0) - P(0, 1)` is $`-(X^w - Y^w)`, for even $`w`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.boundaryEval_comp_upperTriangularSymbol`: the
+  evaluation at the cusps of $`\sum \{a\infty, a0\} \otimes (P \mid \operatorname{adj}(a))` is
+  $`\sigma_{w+1}(|n|) (P(1, 0) - P(0, 1))`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_eisensteinPeriodPolynomial`:
+  every solution of the period relation acts on $`X^w - Y^w` by $`\sigma_{w+1}(|n|)`.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §§1–2.
-* W. Kohnen and D. Zagier, *Modular forms with rational periods*, in *Modular Forms*
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §§1–2.
+* W. Kohnen and D. Zagier, _Modular forms with rational periods_, in _Modular Forms_
   (R. A. Rankin, ed.), Ellis Horwood, 1984, 197–249, §1.
 -/
 
@@ -69,10 +79,10 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {n : ℤ} {w : ℕ}
 
-/-! ### The binary form of the evaluation at `∞` and `0` -/
+/-! ### The binary form of the evaluation at $`\infty` and $`0` -/
 
-/-- **The Eisenstein polynomial is the binary form of the evaluation at `∞` and `0`.** For even
-`w`, the binary form attached to `P ↦ P(1, 0) - P(0, 1)` is `Y^w - X^w`. -/
+/-- *The Eisenstein polynomial is the binary form of the evaluation at $`\infty` and $`0`.* For even
+{lean}`w`, the binary form attached to $`P \mapsto P(1, 0) - P(0, 1)` is $`Y^w - X^w`. -/
 theorem binaryFormDual_evalCusp_infty_sub_evalCusp_zero (hw : Even w) :
     binaryFormDual R w (evalCusp R w ∞ - evalCusp R w (0 : ℚ)) =
       -eisensteinPeriodPolynomial R w := by
@@ -91,9 +101,10 @@ theorem binaryFormDual_evalCusp_infty_sub_evalCusp_zero (hw : Even w) :
 
 namespace TraceFormulaMatrixModule
 
-/-! ### The values at the cusps `a∞` -/
+/-! ### The values at the cusps $`a\infty` -/
 
-/-- The functional `P ↦ (P ∣ adj M)(v_{M∞})` attached to a determinant-`n` matrix `M`. -/
+/-- The functional $`P \mapsto (P \mid \operatorname{adj}(M))(v_{M\infty})` attached to a
+determinant-{lean}`n` matrix $`M`. -/
 private noncomputable def infinityEval (hn : n ≠ 0) (A : TraceFormulaMatrix n) :
     homogeneousSubmodule (Fin 2) R w →ₗ[R] R :=
   evalCusp R w (toGL hn A • ∞) ∘ₗ binaryFormAdjugateRep R w A.val
@@ -103,7 +114,8 @@ private theorem infinityEval_neg (hn : n ≠ 0) (hw : Even w) (A : TraceFormulaM
   rw [infinityEval, infinityEval, toGL_neg_smul, TraceFormulaMatrix.val_neg,
     binaryFormAdjugateRep_neg_of_even hw]
 
-/-- The functional `infinityEval` is invariant under left multiplication by `SL(2, ℤ)`. -/
+/-- The functional {name}`infinityEval` is invariant under left multiplication by
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 private theorem infinityEval_smul (hn : n ≠ 0) (hw : Even w) (g : SL(2, ℤ))
     (A : TraceFormulaMatrix n) :
     infinityEval (R := R) (w := w) hn (g • A) = infinityEval hn A := by
@@ -111,7 +123,8 @@ private theorem infinityEval_smul (hn : n ≠ 0) (hw : Even w) (g : SL(2, ℤ))
   simp only [infinityEval, LinearMap.comp_apply, toGL_smul, mul_smul, FixedDetMatrices.smul_coe,
     map_mul, mul_apply_eq_comp, binaryFormAdjugateRep_coe, evalCusp_mapGL_smul hw]
 
-/-- On an upper-triangular representative `(a b; 0 d)`, `infinityEval` is `P ↦ dʷ P(1, 0)`. -/
+/-- On an upper-triangular representative $`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}`,
+{name}`infinityEval` is $`P \mapsto d^w P(1, 0)`. -/
 private theorem infinityEval_of_mem_reps (hn : n ≠ 0) (A : TraceFormulaMatrix n)
     (hA : A ∈ FixedDetMatrices.reps n) :
     infinityEval (R := R) (w := w) hn A = ((A.val 1 1 : ℤ) : R) ^ w • evalCusp R w ∞ := by
@@ -128,7 +141,7 @@ private theorem infinityEval_of_mem_reps (hn : n ≠ 0) (A : TraceFormulaMatrix 
     eval_binaryFormRep_apply, hv, ((mem_homogeneousSubmodule _ _).1 P.property).eval_smul,
     LinearMap.smul_apply, smul_eq_mul]
 
-/-- The linear extension of `infinityEval` to `R[ℳₙ]`. -/
+/-- The linear extension of {name}`infinityEval` to $`R[\mathcal{M}_n]`. -/
 private noncomputable def infinityEvalAction (hn : n ≠ 0) (hw : Even w) :
     R[TraceFormulaMatrixModule n] →ₗ[R] homogeneousSubmodule (Fin 2) R w →ₗ[R] R :=
   linearLift (infinityEval hn) (infinityEval_neg hn hw)
@@ -145,7 +158,8 @@ private theorem infinityEvalAction_ofMulAction (hn : n ≠ 0) (hw : Even w) (g :
     rw [ofMulAction_single, smul_mk, infinityEvalAction, linearLift_single, linearLift_single,
       infinityEval_smul hn hw]
 
-/-- `infinityEvalAction` kills the coinvariant kernel of the left action of `SL(2, ℤ)`. -/
+/-- {name}`infinityEvalAction` kills the coinvariant kernel of the left action of
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 private theorem infinityEvalAction_eq_zero_of_mem (hn : n ≠ 0) (hw : Even w)
     {ζ : R[TraceFormulaMatrixModule n]}
     (hζ : ζ ∈ Coinvariants.ker (ofMulAction R SL(2, ℤ) (TraceFormulaMatrixModule n))) :
@@ -154,7 +168,8 @@ private theorem infinityEvalAction_eq_zero_of_mem (hn : n ≠ 0) (hw : Even w)
     (fun g ↦ LinearMap.ext (infinityEvalAction_ofMulAction hn hw g)) ζ,
     (Coinvariants.mk_eq_zero _).2 hζ, map_zero]
 
-/-- `infinityEvalAction` sends `Tₙ^∞` to `σ_{w+1}(|n|)` times the value at `∞`. -/
+/-- {name}`infinityEvalAction` sends $`T_n^{\infty}` to $`\sigma_{w+1}(|n|)` times the value at
+$`\infty`. -/
 private theorem infinityEvalAction_upperTriangularSum (hn : n ≠ 0) (hw : Even w) :
     infinityEvalAction (w := w) hn hw (upperTriangularSum R n) =
       (ArithmeticFunction.sigma (w + 1) n.natAbs : R) • evalCusp R w ∞ := by
@@ -163,9 +178,10 @@ private theorem infinityEvalAction_upperTriangularSum (hn : n ≠ 0) (hw : Even 
   refine Finset.sum_congr rfl fun A _ ↦ ?_
   rw [infinityEvalAction, linearLift_single, one_smul, infinityEval_of_mem_reps hn A.val A.property]
 
-/-! ### The values at the cusps `a0` -/
+/-! ### The values at the cusps $`a_0` -/
 
-/-- The value of `P ∣ adj M` at `M0` is the value of `(P ∣ S) ∣ adj (MS)` at `(MS)∞`. -/
+/-- The value of $`P \mid \operatorname{adj}(M)` at $`M_0` is the value of
+$`(P \mid S) \mid \operatorname{adj}(MS)` at $`(MS)\infty`. -/
 private theorem evalCusp_toGL_smul_zero (hn : n ≠ 0) (A : TraceFormulaMatrix n) :
     evalCusp R w (toGL hn A • ((0 : ℚ) : OnePoint ℚ)) ∘ₗ binaryFormAdjugateRep R w A.val =
       infinityEval hn (traceFormulaMatrixRight S⁻¹ A) ∘ₗ
@@ -175,7 +191,7 @@ private theorem evalCusp_toGL_smul_zero (hn : n ≠ 0) (A : TraceFormulaMatrix n
     mapGL_S_smul_infty, val_traceFormulaMatrixRight, map_mul, mul_apply_eq_comp,
     binaryFormAdjugateRep_coe, binaryFormSLRep_binaryFormRep]
 
-/-- The values at the cusps `a0` sum to `σ_{w+1}(|n|)` times the value at `0`. -/
+/-- The values at the cusps $`a_0` sum to $`\sigma_{w+1}(|n|)` times the value at $`0`. -/
 private theorem sum_reps_evalCusp_toGL_smul_zero (hn : n ≠ 0) (hw : Even w) :
     ∑ A : FixedDetMatrices.reps n,
         evalCusp R w (toGL hn A.val • ((0 : ℚ) : OnePoint ℚ)) ∘ₗ binaryFormAdjugateRep R w A.val.val
@@ -212,9 +228,11 @@ private theorem sum_reps_evalCusp_toGL_smul_zero (hn : n ≠ 0) (hw : Even w) :
 
 /-! ### The Hecke eigenvalue -/
 
-/-- **The evaluation at the cusps of the Hecke sum over `ℳₙ^∞`.** For `n ≠ 0` and even `w`, the
-evaluation at the cusps of `∑ {∞, b/d} ⊗ (P ∣ adj (a b; 0 d))`, the sum over the upper-triangular
-representatives of `Γ \ ℳₙ`, is `σ_{w+1}(|n|) (P(1, 0) - P(0, 1))`. -/
+/-- *The evaluation at the cusps of the Hecke sum over $`\mathcal{M}_n^{\infty}`.* For $`n \ne 0`
+and even {lean}`w`, the evaluation at the cusps of
+$`\sum \{\infty, b/d\} \otimes \left(P \mid \operatorname{adj}\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}\right)`,
+the sum over the upper-triangular representatives of $`\Gamma \backslash \mathcal{M}_n`, is
+$`\sigma_{w+1}(|n|) (P(1, 0) - P(0, 1))`. -/
 theorem boundaryEval_comp_upperTriangularSymbol (hn : n ≠ 0) (hw : Even w) :
     boundaryEval ⊤ hw ∘ₗ upperTriangularSymbol R n w =
       (ArithmeticFunction.sigma (w + 1) n.natAbs : R) •
@@ -228,9 +246,9 @@ theorem boundaryEval_comp_upperTriangularSymbol (hn : n ≠ 0) (hw : Even w) :
   simp only [LinearMap.comp_apply, LinearMap.sum_apply, map_sum,
     boundaryEval_symbol, LinearMap.sub_apply, infinityEval]
 
-/-- **The Hecke eigenvalue of the Eisenstein period polynomial.** For `n ≠ 0` and even `w`, every
-solution `ξ` of Popa–Zagier's period relation (A) acts on the Eisenstein polynomial `X^w - Y^w`
-by `σ_{w+1}(|n|)`: `(X^w - Y^w) ∣ ξ = σ_{w+1}(|n|) (X^w - Y^w)`. -/
+/-- *The Hecke eigenvalue of the Eisenstein period polynomial.* For $`n \ne 0` and even {lean}`w`,
+every solution {lean}`ξ` of Popa–Zagier's period relation (A) acts on the Eisenstein polynomial
+$`X^w - Y^w` by $`\sigma_{w+1}(|n|)`: $`(X^w - Y^w) \mid \xi = \sigma_{w+1}(|n|) (X^w - Y^w)`. -/
 theorem PeriodRelation.periodAction_eisensteinPeriodPolynomial (hn : n ≠ 0) (hw : Even w)
     {ξ : R[TraceFormulaMatrixModule n]} (h : PeriodRelation R n ξ) :
     periodAction hw ξ (eisensteinPeriodPolynomial R w) =

@@ -8,53 +8,60 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Finite
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.PurelyFinite
 public import TauCeti.NumberTheory.NumberField.TotallyPositive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit group of a Hilbert cusp
 
-Let `K` be a totally real field with ring of integers `𝓞 K`. At a cusp of a Hilbert modular
-variety of tame level `n`, given by fractional ideals `b ⊆ b′` with `b′ ⊆ n⁻¹ b`, the diagonal
-part of the cusp stabilizer is the group `o_C^×` of pairs `(u, ε)` of units of `𝓞 K` with `ε`
-totally positive and
+Let $`K` be a totally real field with ring of integers $`\mathcal{O} K`. At a cusp of a Hilbert
+modular variety of tame level $`n`, given by fractional ideals $`b \subseteq b'` with
+$`b' \subseteq n^{-1} b`, the diagonal part of the cusp stabilizer is the group $`o_C^\times` of
+pairs $`(u, \varepsilon)` of units of $`\mathcal{O} K` with $`\varepsilon` totally positive and
 
-`u - 1 ∈ n b′ b⁻¹`,  `u ε - 1 ∈ b b′⁻¹`.
+$`u - 1 \in n b' b^{-1}`,  $`u \varepsilon - 1 \in b b'^{-1}`.
 
-Both ideals are integral under the hypotheses on `b` and `b′`. Here they are arbitrary ideals
-`I` and `J` of `𝓞 K`, and `TauCeti.HilbertCusp.cuspUnits I J` is the subgroup of
-`(𝓞 K)ˣ × (𝓞 K)ˣ` of pairs `(u, ε)` with `ε` totally positive, `u - 1 ∈ I` and
-`u ε - 1 ∈ J`. The stabilizer is an extension of this group by the unipotent translations, and
-`(u, ε)` acts on the character and cocharacter lattices of the cusp through the multiplier
-`u² ε` (`TauCeti.HilbertCusp.unitMultiplier`), which is a totally positive unit.
+Both ideals are integral under the hypotheses on $`b` and $`b'`. Here they are arbitrary ideals $`I`
+and $`J` of $`\mathcal{O} K`, and {forward_lean}`TauCeti.HilbertCusp.cuspUnits I J` is the
+subgroup of $`(\mathcal{O} K)^x \times (\mathcal{O} K)^x` of pairs $`(u, \varepsilon)` with
+$`\varepsilon` totally positive, $`u - 1 \in I` and $`u \varepsilon - 1 \in J`. The stabilizer is an
+extension of this group by the unipotent translations, and $`(u, \varepsilon)` acts on the character
+and cocharacter lattices of the cusp through the multiplier $`u^2 \varepsilon`
+({forward}`TauCeti.HilbertCusp.unitMultiplier`), which is a totally positive unit.
 
-The pairs with `ε = 1` form the group `o_{C,1}^×` of units `u` with `u - 1 ∈ I ⊓ J`
-(`TauCeti.HilbertCusp.cuspUnitsOne`). It is the group of units congruent to one modulo the
-ideal `I ⊓ J`, so for nonzero `I` and `J` it has finite index in `(𝓞 K)ˣ`; its elements act
-on the character lattice through `u²`. This finite-index group is the one along whose orbits
-Koecher's principle propagates nonvanishing Fourier coefficients
-(`TauCeti.HilbertCusp.bounded_cusp_support_is_positive`). The whole group
-`o_C^×` has finite index in `(𝓞 K)ˣ × (𝓞 K)ˣ`.
+The pairs with $`\varepsilon = 1` form the group $`o_{C,1}^\times` of units $`u` with
+$`u - 1 \in I \sqcap J` ({forward}`TauCeti.HilbertCusp.cuspUnitsOne`). It is the group of units
+congruent to one modulo the ideal $`I \sqcap J`, so for nonzero $`I` and $`J` it has finite index in
+$`(\mathcal{O} K)^x`; its elements act on the character lattice through $`u^2`. This finite-index
+group is the one along whose orbits Koecher's principle propagates nonvanishing Fourier coefficients
+({name (scope := "TauCeti.NumberTheory.ModularForms.Hilbert.Koecher")}`TauCeti.HilbertCusp.bounded_cusp_support_is_positive`).
+The whole group $`o_C^\times` has finite index in $`(\mathcal{O} K)^x \times (\mathcal{O} K)^x`.
 
 ## Main definitions
 
-* `TauCeti.HilbertCusp.cuspUnits I J`: the pairs `(u, ε)` of units with `ε` totally positive,
-  `u - 1 ∈ I` and `u ε - 1 ∈ J`.
-* `TauCeti.HilbertCusp.unitMultiplier`: the homomorphism `(u, ε) ↦ u² ε`.
-* `TauCeti.HilbertCusp.cuspUnitsOne I J`: the units `u` with `(u, 1) ∈ cuspUnits I J`.
+* {forward}`TauCeti.HilbertCusp.cuspUnits` of $`I` and $`J`: the pairs $`(u, \varepsilon)` of units
+  with $`\varepsilon` totally positive, $`u - 1 \in I` and $`u \varepsilon - 1 \in J`.
+* {forward}`TauCeti.HilbertCusp.unitMultiplier`: the homomorphism
+  $`(u, \varepsilon) \mapsto u^2 \varepsilon`.
+* {forward}`TauCeti.HilbertCusp.cuspUnitsOne` of $`I` and $`J`: the units $`u` with
+  $`(u, 1) \in \operatorname{cuspUnits}(I, J)`.
 
 ## Main statements
 
-* `TauCeti.HilbertCusp.unitMultiplier_mem_totallyPositiveIntegerUnits`: the multiplier of a
+* {forward}`TauCeti.HilbertCusp.unitMultiplier_mem_totallyPositiveIntegerUnits`: the multiplier of a
   cusp unit is totally positive.
-* `TauCeti.HilbertCusp.cuspUnitsOne_eq_unitsCongruenceSubgroup`: for `I ⊓ J ≠ ⊥`, the units
-  with `ε = 1` are the units congruent to one modulo `I ⊓ J`.
-* `TauCeti.HilbertCusp.finiteIndex_cuspUnitsOne` and
-  `TauCeti.HilbertCusp.finiteIndex_cuspUnits`: for nonzero `I` and `J` both groups have finite
-  index.
+* {forward}`TauCeti.HilbertCusp.cuspUnitsOne_eq_unitsCongruenceSubgroup`: for
+  $`I \sqcap J \ne \bot`, the units with $`\varepsilon = 1` are the units congruent to one modulo
+  $`I \sqcap J`.
+* {forward}`TauCeti.HilbertCusp.finiteIndex_cuspUnitsOne` and
+  {forward}`TauCeti.HilbertCusp.finiteIndex_cuspUnits`: for nonzero $`I` and $`J` both groups have
+  finite index.
 
 ## References
 
 * M. Dimitrov, *Compactifications arithmétiques des variétés de Hilbert et formes modulaires de
-  Hilbert pour `Γ₁(c, n)`*, in *Geometric aspects of Dwork theory*, de Gruyter (2004),
+  Hilbert pour $`\Gamma_1(c, n)`*, in _Geometric aspects of Dwork theory_, de Gruyter (2004),
   Proposition 3.3(iv)–(v), pp. 533–534.
 -/
 
@@ -69,17 +76,18 @@ variable {K : Type*} [Field K]
 
 /-! ### The cusp unit group -/
 
-/-- The *unit group of a Hilbert cusp*: the pairs `(u, ε)` of units of `𝓞 K` with `ε` totally
-positive, `u - 1 ∈ I` and `u ε - 1 ∈ J` (`TauCeti.HilbertCusp.mem_cuspUnits`). For the cusp of
-level `n` given by `b ⊆ b′` one takes `I = n b′ b⁻¹` and `J = b b′⁻¹`. -/
+/-- The _unit group of a Hilbert cusp_: the pairs $`(u, \varepsilon)` of units of {lean}`𝓞 K` with
+$`\varepsilon` totally positive, $`u - 1 \in I` and $`u \varepsilon - 1 \in J`
+({forward}`TauCeti.HilbertCusp.mem_cuspUnits`). For the cusp of level $`n` given by
+$`b \subseteq b'` one takes $`I = n b' b^{-1}` and $`J = b b'^{-1}`. -/
 noncomputable def cuspUnits (I J : Ideal (𝓞 K)) : Subgroup ((𝓞 K)ˣ × (𝓞 K)ˣ) :=
   (Units.map (Ideal.Quotient.mk I : 𝓞 K →* 𝓞 K ⧸ I)).ker.prod totallyPositiveIntegerUnits ⊓
     (Units.map (Ideal.Quotient.mk J : 𝓞 K →* 𝓞 K ⧸ J)).ker.comap mulMonoidHom
 
 variable {I J : Ideal (𝓞 K)}
 
-/-- A pair `(u, ε)` of units is a cusp unit exactly when `ε` is totally positive, `u - 1 ∈ I` and
-`u ε - 1 ∈ J`. -/
+/-- A pair $`(u, \varepsilon)` of units is a cusp unit exactly when $`\varepsilon` is totally
+positive, $`u - 1 \in I` and $`u \varepsilon - 1 \in J`. -/
 @[simp]
 theorem mem_cuspUnits {g : (𝓞 K)ˣ × (𝓞 K)ˣ} :
     g ∈ cuspUnits I J ↔ g.2 ∈ totallyPositiveIntegerUnits ∧ (g.1 : 𝓞 K) - 1 ∈ I ∧
@@ -98,18 +106,18 @@ theorem cuspUnits_mono {I' J' : Ideal (𝓞 K)} (hI : I ≤ I') (hJ : J ≤ J') 
 
 /-! ### The multiplier -/
 
-/-- The *multiplier* `(u, ε) ↦ u² ε` by which a cusp unit acts on the character and cocharacter
-lattices of the cusp. -/
+/-- The _multiplier_ $`(u, \varepsilon) \mapsto u^2 \varepsilon` by which a cusp unit acts on the
+character and cocharacter lattices of the cusp. -/
 noncomputable def unitMultiplier : (𝓞 K)ˣ × (𝓞 K)ˣ →* (𝓞 K)ˣ :=
   (powMonoidHom 2).comp (MonoidHom.fst _ _) * MonoidHom.snd _ _
 
-/-- The multiplier of `(u, ε)` is `u² ε`. -/
+/-- The multiplier of $`(u, \varepsilon)` is $`u^2 \varepsilon`. -/
 @[simp]
 theorem unitMultiplier_apply (g : (𝓞 K)ˣ × (𝓞 K)ˣ) : unitMultiplier g = g.1 ^ 2 * g.2 := by
   simp [unitMultiplier]
 
-/-- The multiplier of a pair `(u, ε)` with `ε` totally positive, in particular of a cusp unit, is
-totally positive. -/
+/-- The multiplier of a pair $`(u, \varepsilon)` with $`\varepsilon` totally positive, in particular
+of a cusp unit, is totally positive. -/
 theorem unitMultiplier_mem_totallyPositiveIntegerUnits {g : (𝓞 K)ˣ × (𝓞 K)ˣ}
     (hg : g.2 ∈ totallyPositiveIntegerUnits) :
     unitMultiplier g ∈ totallyPositiveIntegerUnits := by
@@ -118,42 +126,46 @@ theorem unitMultiplier_mem_totallyPositiveIntegerUnits {g : (𝓞 K)ˣ × (𝓞 
 
 /-! ### The cusp units with trivial second component -/
 
-/-- The units `u` such that `(u, 1)` is a cusp unit: the group `o_{C,1}^×` of a Hilbert cusp,
-acting on the character lattice through `u²`. -/
+/-- The units $`u` such that $`(u, 1)` is a cusp unit: the group $`o_{C,1}^\times` of a Hilbert
+cusp, acting on the character lattice through $`u^2`. -/
 noncomputable def cuspUnitsOne (I J : Ideal (𝓞 K)) : Subgroup (𝓞 K)ˣ :=
   (cuspUnits I J).comap (MonoidHom.inl _ _)
 
-/-- A unit `u` lies in `cuspUnitsOne I J` exactly when `(u, 1)` is a cusp unit. -/
+/-- A unit {lean}`u` lies in {lean}`cuspUnitsOne I J` exactly when $`(u, 1)` is a cusp unit. -/
 theorem mem_cuspUnitsOne_iff_mem_cuspUnits {u : (𝓞 K)ˣ} :
     u ∈ cuspUnitsOne I J ↔ (u, 1) ∈ cuspUnits I J :=
   Iff.rfl
 
-/-- A unit `u` lies in `cuspUnitsOne I J` exactly when `u - 1 ∈ I ⊓ J`. -/
+/-- A unit {lean}`u` lies in {lean}`cuspUnitsOne I J` exactly when $`u - 1 \in I \sqcap J`. -/
 @[simp]
 theorem mem_cuspUnitsOne {u : (𝓞 K)ˣ} : u ∈ cuspUnitsOne I J ↔ (u : 𝓞 K) - 1 ∈ I ⊓ J := by
   simp [mem_cuspUnitsOne_iff_mem_cuspUnits, one_mem]
 
-/-- The multiplier of `(u, 1)` is `u²`. -/
+/-- The multiplier of $`(u, 1)` is $`u^2`. -/
 theorem unitMultiplier_mk_one (u : (𝓞 K)ˣ) : unitMultiplier (u, 1) = u ^ 2 := by
   simp
 
-/-- For `I ⊓ J ≠ ⊥`, the units `u` with `(u, 1)` a cusp unit are the units congruent to one modulo
-`I ⊓ J`. -/
+/-- For $`I \sqcap J \ne \bot`, the units $`u` with $`(u, 1)` a cusp unit are the units congruent to
+one modulo $`I \sqcap J`. -/
 theorem cuspUnitsOne_eq_unitsCongruenceSubgroup [NumberField K] (h : I ⊓ J ≠ ⊥) :
     cuspUnitsOne I J = unitsCongruenceSubgroup (Modulus.ofIdeal (I ⊓ J) h) := by
   ext u
   rw [mem_cuspUnitsOne, mem_unitsCongruenceSubgroup_ofIdeal_iff]
 
-/-- For nonzero `I` and `J`, the units `u` with `(u, 1)` a cusp unit have finite index in the
-units of `𝓞 K`. Its `FiniteIndex.index_ne_zero` is the hypothesis on the unit group in
-`TauCeti.HilbertCusp.bounded_cusp_support_is_positive`. -/
+/-- For nonzero {lean}`I` and {lean}`J`, the units $`u` with $`(u, 1)` a cusp unit have finite index
+in the units of {lean}`𝓞 K`. Its
+{name (full := Subgroup.FiniteIndex.index_ne_zero)}`FiniteIndex.index_ne_zero` is the hypothesis on
+the unit group in
+{name (scope := "TauCeti.NumberTheory.ModularForms.Hilbert.Koecher")}`TauCeti.HilbertCusp.bounded_cusp_support_is_positive`.
+-/
 theorem finiteIndex_cuspUnitsOne [NumberField K] (hI : I ≠ ⊥) (hJ : J ≠ ⊥) :
     (cuspUnitsOne I J).FiniteIndex := by
   rw [cuspUnitsOne_eq_unitsCongruenceSubgroup (Ideal.inf_ne_bot_of_ne_bot hI hJ)]
   infer_instance
 
-/-- For nonzero `I` and `J`, the cusp unit group has finite index in `(𝓞 K)ˣ × (𝓞 K)ˣ`: it
-contains the pairs `(u, ε)` with `u - 1 ∈ I ⊓ J`, `ε - 1 ∈ J` and `ε` totally positive. -/
+/-- For nonzero {lean}`I` and {lean}`J`, the cusp unit group has finite index in
+{lean}`(𝓞 K)ˣ × (𝓞 K)ˣ`: it contains the pairs $`(u, \varepsilon)` with $`u - 1 \in I \sqcap J`,
+$`\varepsilon - 1 \in J` and $`\varepsilon` totally positive. -/
 theorem finiteIndex_cuspUnits [NumberField K] (hI : I ≠ ⊥) (hJ : J ≠ ⊥) :
     (cuspUnits I J).FiniteIndex := by
   have := finiteIndex_cuspUnitsOne hI hJ

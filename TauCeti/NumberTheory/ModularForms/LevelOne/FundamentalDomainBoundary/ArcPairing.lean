@@ -10,46 +10,50 @@ public import TauCeti.NumberTheory.ModularForms.STransform
 
 import TauCeti.Analysis.Contour.Curve.ExcisionMeasure
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arc self-pairing of the logarithmic-derivative integrand
 
-The reflection `t ↦ 4 - t` carries the unit-circle arc of the boundary contour to its
-own reversal through the inversion `S`. Composed with the `S`-transformation law of the
-logarithmic derivative of a weight-`k` form, the reflected integrand
-`logDeriv g (γ (4 - t)) · γ' (4 - t)` pairs with the direct one up to the weight term
-`-k · γ' / γ` — so the two halves of the arc integral collapse to `-k` times the
-integral of `γ' / γ`, whose integrand is `π/6 · i` on the open arc and hence almost
-everywhere: the arc contributes `-k/12` to the `(2πi)⁻¹`-normalized valence contour,
-the term that lands as `k/12` on the divisor side of the valence formula.
+The reflection $`t \mapsto 4 - t` carries the unit-circle arc of the boundary contour to its
+own reversal through the inversion {name}`ModularGroup.S`. Composed with the
+$`S`-transformation law of the logarithmic derivative of a weight-$`k` form, the reflected
+integrand $`\operatorname{logDeriv}(g)(\gamma(4 - t)) \cdot \gamma'(4 - t)` pairs with the
+direct one up to the weight term $`-k \cdot \gamma' / \gamma` — so the two halves of the arc
+integral collapse to $`-k` times the integral of $`\gamma' / \gamma`, whose integrand is
+$`\pi/6 \cdot i` on the open arc and hence almost everywhere: the arc contributes $`-k/12` to
+the $`(2\pi i)^{-1}`-normalized valence contour, the term that lands as $`k/12` on the divisor
+side of the valence formula.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.logDeriv_comp_ofComplex_fdBoundary_arc_add_four_sub_eq_neg`: the
+* {forward}`TauCeti.ModularForm.logDeriv_comp_ofComplex_fdBoundary_arc_add_four_sub_eq_neg`: the
   direct and reflected arc contour integrands sum to the negated weight term.
-* `TauCeti.ModularForm.intervalIntegral_deriv_smul_logDeriv_comp_ofComplex_fdBoundary_arc`:
+* {forward}`TauCeti.ModularForm.intervalIntegral_deriv_smul_logDeriv_comp_ofComplex_fdBoundary_arc`:
   the arc contour integral of the form's logarithmic derivative evaluates to
-  `-(k * (π/6 * I))`, the arc's `-k/12` contribution to the normalized valence contour.
+  $`-(k \cdot (\pi/6 \cdot I))`, the arc's $`-k/12` contribution to the normalized valence
+  contour.
 
-The same pairing survives `ε`-excision, which is what the principal-value assembly needs:
-when the form vanishes at a point *on* the arc the unexcised integrand is not
+The same pairing survives $`\varepsilon`-excision, which is what the principal-value assembly
+needs: when the form vanishes at a point _on_ the arc the unexcised integrand is not
 interval-integrable there, so the boundary integral is assembled from an excised integrand.
 Excision is compatible with the reflection whenever the excision set consists of
-unit-modulus points closed under the inversion `z ↦ -1/z`.
+unit-modulus points closed under the inversion $`z \mapsto -1/z`.
 
-* `TauCeti.ModularForm.excised_logDeriv_comp_ofComplex_fdBoundary_arc_add_four_sub_eq_neg`:
+* {forward}`TauCeti.ModularForm.excised_logDeriv_comp_ofComplex_fdBoundary_arc_add_four_sub_eq_neg`:
   the excised pointwise pairing — at an excised parameter both terms vanish, at a retained
   one the direct and reflected excised integrands sum to the excised weight term.
-* `two_mul_intervalIntegral_excised_deriv_smul_logDeriv_comp_ofComplex_fdBoundary_arc`
-  (in `TauCeti.ModularForm`, unqualified here only to stay inside the line limit) — the
-  excised arc integral is `-k/2` times the excised integral of the contour's own
+* {forward}`TauCeti.ModularForm.two_mul_intervalIntegral_excised_deriv_smul_logDeriv_comp_ofComplex_fdBoundary_arc`:
+  the excised arc integral is $`-k/2` times the excised integral of the contour's own
   logarithmic derivative.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/PVChain/ArcContribution.lean`) this file ports
-  onto the current Mathlib pin.
+* [AINTLIB (LeanModularForms)](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development (the file ForMathlib/ValenceFormula/PVChain/ArcContribution.lean) this file
+  ports onto the current Mathlib pin.
 -/
 
 public section
@@ -65,7 +69,7 @@ namespace ModularForm
 variable {F : Type*} [FunLike F ℍ ℂ] {Γ : Subgroup SL(2, ℤ)} {k : ℤ}
 
 /-- On the open arc, the direct and reflected logarithmic-derivative contour integrands
-sum to the negated weight term `-k · logDeriv γ`. -/
+sum to the negated weight term $`-k \cdot \operatorname{logDeriv}(\gamma)`. -/
 theorem logDeriv_comp_ofComplex_fdBoundary_arc_add_four_sub_eq_neg
     [SlashInvariantFormClass F Γ k]
     (f : F) (hS : ModularGroup.S ∈ Γ) {H t : ℝ} (ht : t ∈ Ioo (1 : ℝ) 3)
@@ -84,26 +88,28 @@ theorem logDeriv_comp_ofComplex_fdBoundary_arc_add_four_sub_eq_neg
   ring
 
 
-/-- The inversion `z ↦ -1/z` turns a difference into the negated difference of inverses, the
-shape `dist_inv_inv₀` reads. Division by zero being zero, no nonvanishing is needed. -/
+/-- The inversion $`z \mapsto -1/z` turns a difference into the negated difference of inverses, the
+shape {name}`dist_inv_inv₀` reads. Division by zero being zero, no nonvanishing is needed. -/
 private lemma neg_one_div_sub_neg_one_div (z w : ℂ) :
     -1 / z - -1 / w = -(z⁻¹ - w⁻¹) := by
   rw [neg_div, neg_div, one_div, one_div]
   ring
 
-/-- The inversion `z ↦ -1/z` is an involution: the two sign flips cancel and the reciprocal
-is Mathlib's `one_div_one_div`, so no nonvanishing hypothesis is needed. -/
+/-- The inversion $`z \mapsto -1/z` is an involution: the two sign flips cancel and the reciprocal
+is Mathlib's {name}`one_div_one_div`, so no nonvanishing hypothesis is needed. -/
 private lemma neg_one_div_neg_one_div (z : ℂ) : -1 / (-1 / z) = z := by
   rw [neg_div, neg_div, div_neg, one_div_one_div, neg_neg]
 
-/-- **The arc excision is symmetric under the reflection.** For an excision set of unit-modulus
-points closed under the inversion `z ↦ -1/z`, a point of the arc lies within `ε` of the set
-exactly when its reflection `t ↦ 4 - t` does.
+/-- *The arc excision is symmetric under the reflection.* For an excision set of unit-modulus points
+closed under the inversion $`z \mapsto -1/z`, a point of the arc lies within {lean}`ε` of the set
+exactly when its reflection $`t \mapsto 4 - t` does.
 
-Inversion is not an isometry in general — `‖z⁻¹ - w⁻¹‖ = ‖z - w‖ / (‖z‖·‖w‖)` — but it is one
-between points of unit modulus, which is why `TauCeti.ModularForm.arcSingularSet` is built from
-unit-modulus points: on the arc both `fdBoundary H t` and the excision centres have norm `1`, so
-the two distances agree and the truncated integrand pairs with itself under the reflection. -/
+Inversion is not an isometry in general — $`\|z^{-1} - w^{-1}\| = \|z - w\| / (\|z\|\cdot\|w\|)` —
+but it is one between points of unit modulus, which is why
+{name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.SingularSets")}`TauCeti.ModularForm.arcSingularSet`
+is built from unit-modulus points: on the arc both {lean}`fdBoundary H t` and the excision centres
+have norm $`1`, so the two distances agree and the truncated integrand pairs with itself under the
+reflection. -/
 private theorem excised_fdBoundary_arc_reflection_iff {H : ℝ} {S : Finset ℂ} {ε : ℝ} {t : ℝ}
     (ht : t ∈ Icc (1 : ℝ) 3) (hnorm : ∀ s ∈ S, ‖s‖ = 1) (hinv : ∀ s ∈ S, -1 / s ∈ S) :
     (∃ s ∈ S, ‖fdBoundary H (4 - t) - s‖ ≤ ε) ↔ ∃ s ∈ S, ‖fdBoundary H t - s‖ ≤ ε := by
@@ -125,9 +131,9 @@ private theorem excised_fdBoundary_arc_reflection_iff {H : ℝ} {S : Finset ℂ}
   · rintro ⟨s, hs, hle⟩
     exact ⟨-1 / s, hinv s hs, by rwa [hkey s (hnorm s hs)]⟩
 
-/-- **The arc pairing under excision.** At an excised parameter both terms vanish; at a
+/-- *The arc pairing under excision.* At an excised parameter both terms vanish; at a
 retained one the direct and reflected excised integrands sum to the excised weight term, exactly
-as in `TauCeti.ModularForm.logDeriv_comp_ofComplex_fdBoundary_arc_add_four_sub_eq_neg`.
+as in {name}`TauCeti.ModularForm.logDeriv_comp_ofComplex_fdBoundary_arc_add_four_sub_eq_neg`.
 
 Regularity is asked only where the integrand is retained: at an excised parameter the form may
 vanish or fail to be differentiable, which is the point of excising it. -/
@@ -152,7 +158,7 @@ theorem excised_logDeriv_comp_ofComplex_fdBoundary_arc_add_four_sub_eq_neg
   · simp only [ite_eq_right hc, ite_eq_right fun h => hc (hsymm.mp h)]
     exact logDeriv_comp_ofComplex_fdBoundary_arc_add_four_sub_eq_neg f hS ht (hd hc) (hne hc)
 
-/-- **An excised constant is interval-integrable.** It is measurable, because the excision set
+/-- *An excised constant is interval-integrable.* It is measurable, because the excision set
 is, and bounded by the constant's norm. -/
 theorem intervalIntegrable_excised_const {H ε : ℝ} {S : Finset ℂ} (c : ℂ) (a b : ℝ) :
     IntervalIntegrable
@@ -170,11 +176,11 @@ theorem intervalIntegrable_excised_const {H ε : ℝ} {S : Finset ℂ} (c : ℂ)
     (integrable_const ‖c‖).mono' hmeas.aestronglyMeasurable
       (Filter.Eventually.of_forall fun t => hbdd t)⟩
 
-/-- **Integrability on the second arc half, excised.** The reflection `t ↦ 4 - t` exchanges
+/-- *Integrability on the second arc half, excised.* The reflection $`t \mapsto 4 - t` exchanges
 the two halves of the arc, and the excised pointwise pairing identity rewrites the integrand
-on `[2, 3]` as the excised weight minus the reflected integrand on `[1, 2]` — both integrable.
+on $`[2, 3]` as the excised weight minus the reflected integrand on $`[1, 2]` — both integrable.
 This is the excised counterpart of
-`intervalIntegrable_deriv_smul_logDeriv_comp_ofComplex_fdBoundarySegment3`. -/
+{forward}`intervalIntegrable_deriv_smul_logDeriv_comp_ofComplex_fdBoundarySegment3`. -/
 theorem intervalIntegrable_excised_deriv_smul_logDeriv_comp_ofComplex_fdBoundarySegment3
     [SlashInvariantFormClass F Γ k] (f : F) (hS : ModularGroup.S ∈ Γ) {H : ℝ} {S : Finset ℂ}
     {ε : ℝ} (hnorm : ∀ s ∈ S, ‖s‖ = 1) (hinv : ∀ s ∈ S, -1 / s ∈ S)
@@ -206,9 +212,9 @@ theorem intervalIntegrable_excised_deriv_smul_logDeriv_comp_ofComplex_fdBoundary
   rw [sub_sub_self] at hp
   linear_combination -hp
 
-/-- The excised weight term is invariant under the arc reflection `t ↦ 4 - t`: the excision
-test is invariant by `excised_fdBoundary_arc_reflection_iff`, and the contour's own
-logarithmic derivative is the constant `π/6 · I` on the whole open arc. -/
+/-- The excised weight term is invariant under the arc reflection $`t \mapsto 4 - t`: the excision
+test is invariant by {name}`excised_fdBoundary_arc_reflection_iff`, and the contour's own
+logarithmic derivative is the constant $`\pi/6 \cdot I` on the whole open arc. -/
 private lemma excised_weight_fdBoundary_arc_four_sub {H : ℝ} {S : Finset ℂ} {ε : ℝ} {t : ℝ}
     (hnorm : ∀ s ∈ S, ‖s‖ = 1) (hinv : ∀ s ∈ S, -1 / s ∈ S) (ht : t ∈ Ioo (1 : ℝ) 3) :
     (if ∃ s ∈ S, ‖fdBoundary H (4 - t) - s‖ ≤ ε then 0
@@ -218,13 +224,13 @@ private lemma excised_weight_fdBoundary_arc_four_sub {H : ℝ} {S : Finset ℂ} 
   rw [logDeriv_fdBoundary_arc ht, logDeriv_fdBoundary_arc h4t]
   exact if_congr (excised_fdBoundary_arc_reflection_iff ⟨ht.1.le, ht.2.le⟩ hnorm hinv) rfl rfl
 
-/-- Integrating the pointwise pairing over `[1, 3]`: the direct and reflected excised
+/-- Integrating the pointwise pairing over $`[1, 3]`: the direct and reflected excised
 integrands sum to the excised weight term.
 
-The pointwise identity is only assumed on the first half. It is symmetric under `t ↦ 4 - t`,
+The pointwise identity is only assumed on the first half. It is symmetric under $`t \mapsto 4 - t`,
 so on the second half it follows from the first through
-`excised_weight_fdBoundary_arc_four_sub`; the reflection's fixed point `t = 2` and the
-endpoint `t = 3` are null, which is why this is an almost-everywhere congruence. -/
+{name}`excised_weight_fdBoundary_arc_four_sub`; the reflection's fixed point $`t = 2` and the
+endpoint $`t = 3` are null, which is why this is an almost-everywhere congruence. -/
 private lemma intervalIntegral_excised_logDeriv_comp_ofComplex_fdBoundary_arc_add_four_sub_eq_neg
     [SlashInvariantFormClass F Γ k] (f : F)
     (hS : ModularGroup.S ∈ Γ) {H : ℝ} {S : Finset ℂ} {ε : ℝ} (hnorm : ∀ s ∈ S, ‖s‖ = 1)
@@ -252,20 +258,21 @@ private lemma intervalIntegral_excised_logDeriv_comp_ofComplex_fdBoundary_arc_ad
     rw [sub_sub_self (4 : ℝ) t, excised_weight_fdBoundary_arc_four_sub hnorm hinv ht13] at h
     exact (add_comm _ _).trans h
 
-/-- **The excised arc integral collapses to the weight term.** Integrating the pointwise pairing
-over `[1, 3]`, where the reflection `t ↦ 4 - t` maps the interval to itself, the excised arc
-integral is `-k/2` times the excised integral of the contour's own logarithmic derivative.
+/-- *The excised arc integral collapses to the weight term.* Integrating the pointwise pairing
+over $`[1, 3]`, where the reflection $`t \mapsto 4 - t` maps the interval to itself, the excised arc
+integral is $`-k/2` times the excised integral of the contour's own logarithmic derivative.
 
-The statement is for one fixed `ε` and one fixed excision set `S`; it asserts nothing about a
-limit. Its intended use is as the `ε`-uniform input to the principal-value assembly, which
-supplies the extra hypotheses that identify a principal value — that `S` captures every zero
-of the form on the arc, and the convergence of the excised right-hand side as the excision
+The statement is for one fixed {lean}`ε` and one fixed excision set {lean}`S`; it asserts nothing
+about a limit. Its intended use is as the {lean}`ε`-uniform input to the principal-value assembly,
+which supplies the extra hypotheses that identify a principal value — that {lean}`S` captures every
+zero of the form on the arc, and the convergence of the excised right-hand side as the excision
 shrinks. Neither is assumed here, and neither follows from this statement alone.
 
-The excised form is what the assembly needs because where the form vanishes on the arc the
-unexcised integrand is not interval-integrable. Only when the form is zero-free on the arc
-does this specialize to the untruncated
-`TauCeti.ModularForm.intervalIntegral_deriv_smul_logDeriv_comp_ofComplex_fdBoundary_arc`. -/
+The excised form is what the assembly needs because where the form vanishes on the arc the unexcised
+integrand is not interval-integrable. Only when the form is zero-free on the arc does this
+specialize to the untruncated
+{forward}`TauCeti.ModularForm.intervalIntegral_deriv_smul_logDeriv_comp_ofComplex_fdBoundary_arc`.
+-/
 theorem two_mul_intervalIntegral_excised_deriv_smul_logDeriv_comp_ofComplex_fdBoundary_arc
     [SlashInvariantFormClass F Γ k]
     (f : F) (hS : ModularGroup.S ∈ Γ) {H : ℝ} {S : Finset ℂ} {ε : ℝ}
@@ -309,7 +316,7 @@ theorem two_mul_intervalIntegral_excised_deriv_smul_logDeriv_comp_ofComplex_fdBo
   by_cases hc : ∃ s ∈ S, ‖fdBoundary H t - s‖ ≤ ε <;> simp [hc]
 
 /-- The reflected-half integrability: interval integrability of the arc contour
-integrand on `[2, 3]` follows from integrability on `[1, 2]` through the pairing, which
+integrand on $`[2, 3]` follows from integrability on $`[1, 2]` through the pairing, which
 writes the second half as a reflected constant-minus-first-half integrand. -/
 theorem intervalIntegrable_deriv_smul_logDeriv_comp_ofComplex_fdBoundarySegment3
     [SlashInvariantFormClass F Γ k] (f : F) (hS : ModularGroup.S ∈ Γ) {H : ℝ}
@@ -326,10 +333,10 @@ theorem intervalIntegrable_deriv_smul_logDeriv_comp_ofComplex_fdBoundarySegment3
     (by simpa using hint)
 
 /-- The arc contour integral of a slash-invariant form's logarithmic derivative is
-`-(k * (π/6 * I))` — the arc's `-k/12` contribution to the `(2πi)⁻¹`-normalized valence
-contour. The two halves of the arc pair through the `S`-transformation under the
-substitution `t ↦ 4 - t`, leaving `-k` times the constant arc integral of the contour's
-own logarithmic derivative. -/
+$`-(k \cdot (\pi/6 \cdot I))` — the arc's $`-k/12` contribution to the $`(2\pi i)^{-1}`-normalized
+valence contour. The two halves of the arc pair through the $`S`-transformation under the
+substitution $`t \mapsto 4 - t`, leaving $`-k` times the constant arc integral of the contour's own
+logarithmic derivative. -/
 theorem intervalIntegral_deriv_smul_logDeriv_comp_ofComplex_fdBoundary_arc
     [SlashInvariantFormClass F Γ k] (f : F)
     (hS : ModularGroup.S ∈ Γ) {H : ℝ}

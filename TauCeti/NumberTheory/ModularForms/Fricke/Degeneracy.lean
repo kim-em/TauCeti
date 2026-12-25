@@ -9,13 +9,15 @@ public import TauCeti.NumberTheory.ModularForms.Degeneracy.ConjScale
 public import TauCeti.NumberTheory.ModularForms.Fricke.OrbitSpace
 import TauCeti.NumberTheory.ModularForms.Fricke.Operator
 
+set_option doc.verso true
+
 /-!
 # Fricke and the two degeneracy maps on Γ₁ orbit spaces
 
-At levels `N * M` and `N`, conjugating the forgetful map by the two Fricke involutions gives
-the map induced by `z ↦ M z`. This constructs the second degeneracy map without choosing orbit
-representatives. The two inversions of the diamond index cancel, so both maps intertwine
-the same change of level on units.
+At levels $`N \cdot M` and $`N`, conjugating the forgetful map by the two Fricke involutions gives
+the map induced by $`z \mapsto M z`. This constructs the second degeneracy map without choosing
+orbit representatives. The two inversions of the diamond index cancel, so both maps intertwine the
+same change of level on units.
 -/
 
 public section
@@ -26,7 +28,7 @@ namespace TauCeti
 
 variable (N M : ℕ) [NeZero N] [NeZero M]
 
-/-- The second degeneracy map from level `N * M` to level `N`, obtained from the first
+/-- The second degeneracy map from level $`N \cdot M` to level {lean}`N`, obtained from the first
 by applying Fricke at both levels. -/
 noncomputable def gamma1QuotientScale (q : orbitRel.Quotient (Gamma1 (N * M)) ℍ) :
     orbitRel.Quotient (Gamma1 N) ℍ :=
@@ -41,7 +43,7 @@ theorem gamma1QuotientScale_def (q : orbitRel.Quotient (Gamma1 (N * M)) ℍ) :
         (MulAction.orbitRel_le_of_subgroup_le (Gamma1_le_Gamma1_of_dvd (dvd_mul_right N M)))
         (gamma1QuotientFricke (N * M) q)) := (rfl)
 
-/-- The second degeneracy map sends the class of `z` to the class of `M z`. -/
+/-- The second degeneracy map sends the class of {lean}`z` to the class of {lean}`scaleGL M • z`. -/
 @[simp]
 theorem gamma1QuotientScale_mk (z : ℍ) :
     gamma1QuotientScale N M ⟦z⟧ = ⟦scaleGL M • z⟧ := by
@@ -69,7 +71,7 @@ theorem gamma1QuotientFricke_gamma1QuotientScale (q : orbitRel.Quotient (Gamma1 
         (gamma1QuotientFricke (N * M) q) := by
   rw [gamma1QuotientScale_def, gamma1QuotientFricke_gamma1QuotientFricke]
 
-/-- Scaling intertwines the diamonds via reduction of the index modulo `N`. -/
+/-- Scaling intertwines the diamonds via reduction of the index modulo {lean}`N`. -/
 @[simp↓]
 theorem gamma1QuotientScale_smul (d : (ZMod (N * M))ˣ)
     (q : orbitRel.Quotient (Gamma1 (N * M)) ℍ) :

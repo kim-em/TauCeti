@@ -10,60 +10,66 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Weighted
 public import TauCeti.NumberTheory.ModularForms.Parity
 import TauCeti.Data.ZMod.Divisibility
 import TauCeti.NumberTheory.DirichletCharacter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eisenstein series with character
 
-For Dirichlet characters `ψ` modulo `u` and `φ` modulo `v` and a weight `k ≥ 3`, the Eisenstein
-series of Diamond–Shurman §4.5,
-`G_k^{ψ,φ}(z) = ∑_{c mod u} ∑_{d mod v} ∑_{e mod u} ψ(c) φ⁻¹(d) G_k^{(cv, d + ev)}(z)`,
-where `G_k^{a}` sums `(m z + n)^(-k)` over all `(m, n) ≡ a mod uv`. Collecting the terms, it is
-the series over all integer pairs `x`
-`∑_x w(x) (x₀ z + x₁)^(-k)`, `w(x) = ψ(x₀ / v) φ⁻¹(x₁)` if `v ∣ x₀` and `0` otherwise,
-that is, `∑_{(c, d)} ψ(c) φ⁻¹(d) (c v z + d)^(-k)`.
+For Dirichlet characters $`\psi` modulo $`u` and $`\varphi` modulo $`v` and a weight $`k \ge 3`, the
+Eisenstein series of Diamond–Shurman §4.5,
+$`G_k^{\psi,\varphi}(z) = \sum_{c \bmod u} \sum_{d \bmod v} \sum_{e \bmod u} \psi(c) \varphi^{-1}(d) G_k^{(cv, d + ev)}(z)`,
+where $`G_k^a` sums $`(m z + n)^{-k}` over all $`(m, n) \equiv a \bmod uv`. Collecting the terms, it
+is the series over all integer pairs $`x` $`\sum_x w(x) (x_0 z + x_1)^{-k}`,
+$`w(x) = \psi(x_0 / v) \varphi^{-1}(x_1)` if $`v \mid x_0` and $`0` otherwise, that is,
+$`\sum_{(c, d)} \psi(c) \varphi^{-1}(d) (c v z + d)^{-k}`.
 
 We realize it as the residue-weighted Eisenstein series of
-`TauCeti.NumberTheory.ModularForms.EisensteinSeries.Weighted`, at any level `N` with `u v ∣ N`,
-and prove its transformation law (Diamond–Shurman §4.5): for `γ ∈ Γ₀(N)` with
-lower-right entry `d`, slashing by `γ` multiplies the series by `ψ(d) φ(d)`. Hence the series is a
-modular form for `Γ₁(N)` lying in the nebentypus space `M_k(N, ψφ)`.
+{module}`TauCeti.NumberTheory.ModularForms.EisensteinSeries.Weighted`, at any level $`N` with
+$`u v \mid N`, and prove its transformation law (Diamond–Shurman §4.5): for
+$`\gamma \in \Gamma_0(N)` with lower-right entry $`d`, slashing by $`\gamma` multiplies the series
+by $`\psi(d) \varphi(d)`. Hence the series is a modular form for $`\Gamma_1(N)` lying in the
+nebentypus space $`M_k(N, \psi\varphi)`.
 
-No primitivity is assumed: the transformation law only uses that `ψ` and `φ` are characters.
-Primitivity matters for the `q`-expansion and the normalization of `G_k^{ψ,φ}` to `E_k^{ψ,φ}`,
-which are not treated in this file.
+No primitivity is assumed: the transformation law only uses that $`\psi` and $`\varphi` are
+characters. Primitivity matters for the $`q`-expansion and the normalization of
+$`G_k^{\psi,\varphi}` to $`E_k^{\psi,\varphi}`, which are not treated in this file.
 
 ## Main definitions
 
-* `TauCeti.EisensteinSeries.charWeight`: the weight `w` as a function of residues modulo `N`.
-* `TauCeti.EisensteinSeries.charEisensteinSeriesMF`: `G_k^{ψ,φ}` as a modular form of weight
-  `k` for `Γ₁(N)`.
+* {forward}`TauCeti.EisensteinSeries.charWeight`: the weight $`w` as a function of residues modulo
+  $`N`.
+* {forward}`TauCeti.EisensteinSeries.charEisensteinSeriesMF`: $`G_k^{\psi,\varphi}` as a modular
+  form of weight $`k` for $`\Gamma_1(N)`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.charWeight_intCast`: the weight evaluated at an integer pair.
-* `TauCeti.EisensteinSeries.charWeight_intCast_smul`: scaling an integer pair by `n` multiplies
-  the weight by `ψ(n) φ⁻¹(n)`.
-* `TauCeti.EisensteinSeries.charWeight_vecMul_inv`,
-  `TauCeti.EisensteinSeries.charWeight_vecMul_map_inv`: the transformation of the weight under
-  `Γ₀(N)`, on integer pairs and on residue pairs.
-* `TauCeti.EisensteinSeries.sum_charWeight_eq_zero`: unless both characters are trivial, the
-  weights sum to zero over the residue pairs modulo `N`.
-* `TauCeti.EisensteinSeries.tsum_charWeight_mul_zpow`: the sum of the weight over the multiples
-  of an integer pair against `n^(-k)`, which gives the constant terms of the series with
+* {forward}`TauCeti.EisensteinSeries.charWeight_intCast`: the weight evaluated at an integer pair.
+* {forward}`TauCeti.EisensteinSeries.charWeight_intCast_smul`: scaling an integer pair by $`n`
+  multiplies the weight by $`\psi(n) \varphi^{-1}(n)`.
+* {forward}`TauCeti.EisensteinSeries.charWeight_vecMul_inv`,
+  {forward}`TauCeti.EisensteinSeries.charWeight_vecMul_map_inv`: the transformation of the weight
+  under $`\Gamma_0(N)`, on integer pairs and on residue pairs.
+* {forward}`TauCeti.EisensteinSeries.sum_charWeight_eq_zero`: unless both characters are trivial,
+  the weights sum to zero over the residue pairs modulo $`N`.
+* {forward}`TauCeti.EisensteinSeries.tsum_charWeight_mul_zpow`: the sum of the weight over the
+  multiples of an integer pair against $`n^{-k}`, which gives the constant terms of the series with
   character at the cusps.
-* `TauCeti.EisensteinSeries.slash_Gamma1_eq_self_of_slash_Gamma0_eq`,
-  `TauCeti.EisensteinSeries.mem_modFormCharSpace_of_slash_Gamma0_eq`: a function on which `Γ₀(N)`
-  acts by `ψ(d) φ(d)` is `Γ₁(N)`-invariant, and a modular form of this kind lies in `M_k(N, ψφ)`.
-* `TauCeti.EisensteinSeries.charEisensteinSeriesMF_apply`: the series formula.
-* `TauCeti.EisensteinSeries.charEisensteinSeriesMF_mem_modFormCharSpace`: `G_k^{ψ,φ}` lies in
-  `M_k(N, ψφ)`.
-* `TauCeti.EisensteinSeries.charEisensteinSeriesMF_eq_zero`: it vanishes unless
-  `ψ(-1) φ(-1) = (-1)^k`.
+* {forward}`TauCeti.EisensteinSeries.slash_Gamma1_eq_self_of_slash_Gamma0_eq`,
+  {forward}`TauCeti.EisensteinSeries.mem_modFormCharSpace_of_slash_Gamma0_eq`: a function on which
+  $`\Gamma_0(N)` acts by $`\psi(d) \varphi(d)` is $`\Gamma_1(N)`-invariant, and a modular form of
+  this kind lies in $`M_k(N, \psi\varphi)`.
+* {forward}`TauCeti.EisensteinSeries.charEisensteinSeriesMF_apply`: the series formula.
+* {forward}`TauCeti.EisensteinSeries.charEisensteinSeriesMF_mem_modFormCharSpace`:
+  $`G_k^{\psi,\varphi}` lies in $`M_k(N, \psi\varphi)`.
+* {forward}`TauCeti.EisensteinSeries.charEisensteinSeriesMF_eq_zero`: it vanishes unless
+  $`\psi(-1) \varphi(-1) = (-1)^k`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.5.
-* [T. Miyake, *Modular forms*][miyake1989], §7.1.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.5.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §7.1.
 -/
 
 public section
@@ -79,10 +85,11 @@ namespace TauCeti.EisensteinSeries
 
 variable {u v : ℕ} (N : ℕ) (ψ : DirichletCharacter ℂ u) (φ : DirichletCharacter ℂ v)
 
-/-- The weight defining the Eisenstein series with characters `ψ` modulo `u` and `φ` modulo `v`,
-as a function of a residue pair modulo `N`: for the least nonnegative representatives
-`(m, n)`, it is `ψ(m / v) φ⁻¹(n)` when `v ∣ m`, and `0` otherwise. For `u v ∣ N` this does not
-depend on the choice of representatives (`charWeight_intCast`). -/
+/-- The weight defining the Eisenstein series with characters {lean}`ψ` modulo {lean}`u` and
+{lean}`φ` modulo {lean}`v`, as a function of a residue pair modulo {lean}`N`: for the least
+nonnegative representatives $`(m, n)`, it is $`\psi(m / v) \varphi^{-1}(n)` when $`v \mid m`, and
+$`0` otherwise. For $`u v \mid N` this does not depend on the choice of representatives
+({forward}`charWeight_intCast`). -/
 def charWeight (a : Fin 2 → ZMod N) : ℂ :=
   if v ∣ (a 0).val then ψ (((a 0).val / v : ℕ) : ZMod u) * φ⁻¹ ((a 1).val : ZMod v) else 0
 
@@ -94,8 +101,8 @@ theorem charWeight_def (a : Fin 2 → ZMod N) :
 
 variable {N}
 
-/-- The weight at the reduction of an integer pair `x`: `ψ(x₀ / v) φ⁻¹(x₁)` if `v ∣ x₀`,
-and `0` otherwise. -/
+/-- The weight at the reduction of an integer pair {lean}`x`: $`\psi(x_0 / v) \varphi^{-1}(x_1)` if
+$`v \mid x_0`, and $`0` otherwise. -/
 theorem charWeight_intCast [NeZero N] (huv : u * v ∣ N) (x : Fin 2 → ℤ) :
     charWeight N ψ φ ((↑) ∘ x) =
       if (v : ℤ) ∣ x 0 then ψ ((x 0 / v : ℤ) : ZMod u) * φ⁻¹ (x 1 : ZMod v) else 0 := by
@@ -110,8 +117,8 @@ theorem charWeight_intCast [NeZero N] (huv : u * v ∣ N) (x : Fin 2 → ℤ) :
   · rw [ZMod.natCast_val_div_eq_intCast_div huv _]
   · rfl
 
-/-- Scaling the first coordinate of an integer pair by `R`, coprime to `v`, and the second by `S`
-multiplies the weight by `ψ(R) φ⁻¹(S)`. -/
+/-- Scaling the first coordinate of an integer pair by {lean}`R`, coprime to {lean}`v`, and the
+second by {lean}`S` multiplies the weight by $`\psi(R) \varphi^{-1}(S)`. -/
 private lemma charWeight_intCast_mul [NeZero N] (huv : u * v ∣ N) {R : ℤ}
     (hR : IsCoprime (v : ℤ) R) (S : ℤ) (x : Fin 2 → ℤ) :
     charWeight N ψ φ ((↑) ∘ ![R * x 0, S * x 1]) =
@@ -131,9 +138,9 @@ private lemma charWeight_intCast_mul [NeZero N] (huv : u * v ∣ N) {R : ℤ}
     ring
   · simp [h, mt hR.dvd_of_dvd_mul_left h]
 
-/-- Scaling an integer pair by `n` multiplies the weight by `ψ(n) φ⁻¹(n)`. Unlike
-`charWeight_intCast_mul`, `n` need not be coprime to `v`: when `n` rather than `x₀` supplies the
-divisibility by `v`, the factor `φ⁻¹(n)` vanishes. -/
+/-- Scaling an integer pair by {lean}`n` multiplies the weight by $`\psi(n) \varphi^{-1}(n)`. Unlike
+{name}`charWeight_intCast_mul`, {lean}`n` need not be coprime to {lean}`v`: when {lean}`n` rather
+than $`x_0` supplies the divisibility by {lean}`v`, the factor $`\varphi^{-1}(n)` vanishes. -/
 theorem charWeight_intCast_smul [NeZero N] (huv : u * v ∣ N) (n : ℤ) (x : Fin 2 → ℤ) :
     charWeight N ψ φ ((↑) ∘ (n • x)) =
       ψ (n : ZMod u) * φ⁻¹ (n : ZMod v) * charWeight N ψ φ ((↑) ∘ x) := by
@@ -157,8 +164,8 @@ theorem charWeight_intCast_smul [NeZero N] (huv : u * v ∣ N) (n : ℤ) (x : Fi
       ring
     · rfl
 
-/-- If scaling the coordinates of residue pairs by units `R` and `S` multiplies the weight by a
-constant `ψ(R) φ⁻¹(S) ≠ 1`, the weights sum to zero. -/
+/-- If scaling the coordinates of residue pairs by units {lean}`R` and {lean}`S` multiplies the
+weight by a constant $`\psi(R) \varphi^{-1}(S) \ne 1`, the weights sum to zero. -/
 private lemma sum_charWeight_eq_zero_of_mul [NeZero N] (huv : u * v ∣ N) {R S : ℤ}
     (hR : IsUnit (R : ZMod N)) (hS : IsUnit (S : ZMod N)) (hRv : IsCoprime (v : ℤ) R)
     (h : ψ (R : ZMod u) * φ⁻¹ (S : ZMod v) ≠ 1) : ∑ a, charWeight N ψ φ a = 0 := by
@@ -180,9 +187,9 @@ private lemma sum_charWeight_eq_zero_of_mul [NeZero N] (huv : u * v ∣ N) {R S 
   by_contra h0
   exact h ((mul_eq_right₀ h0).mp hsum)
 
-/-- **The weight of a nontrivial pair has total mass zero**: if `ψ` or `φ` is nontrivial, the
-weights of all residue pairs modulo `N` sum to zero. This is what lets the weight-two series with
-character be summed without regularization. -/
+/-- *The weight of a nontrivial pair has total mass zero*: if {lean}`ψ` or {lean}`φ` is nontrivial,
+the weights of all residue pairs modulo {lean}`N` sum to zero. This is what lets the weight-two
+series with character be summed without regularization. -/
 theorem sum_charWeight_eq_zero [NeZero N] (huv : u * v ∣ N) (h : ψ ≠ 1 ∨ φ ≠ 1) :
     ∑ a, charWeight N ψ φ a = 0 := by
   -- a unit modulo a divisor `m` of `N` lifts to a unit `r` modulo `N`, read as an integer
@@ -204,10 +211,10 @@ theorem sum_charWeight_eq_zero [NeZero N] (huv : u * v ∣ N) (h : ψ ≠ 1 ∨ 
 
 variable {k : ℤ}
 
-/-- The sum of the character weight over the multiples of an integer pair `(-c, a)`: it vanishes
-unless `v ∣ c`, and otherwise factors through the series of `ψ φ⁻¹`. The identity holds for
-every exponent `k`; it is used for the constant terms of the series with character in weight
-`k ≥ 3` and, for pairs other than the trivial one, in weight two. -/
+/-- The sum of the character weight over the multiples of an integer pair $`(-c, a)`: it vanishes
+unless $`v \mid c`, and otherwise factors through the series of $`\psi \varphi^{-1}`. The identity
+holds for every exponent {lean}`k`; it is used for the constant terms of the series with character
+in weight $`k \ge 3` and, for pairs other than the trivial one, in weight two. -/
 theorem tsum_charWeight_mul_zpow [NeZero N] (huv : u * v ∣ N) (c a : ℤ) :
     ∑' n : ℤ, charWeight N ψ φ ((↑) ∘ ![-(n * c), n * a]) * (n : ℂ) ^ (-k) =
       if (v : ℤ) ∣ c then
@@ -224,8 +231,9 @@ theorem tsum_charWeight_mul_zpow [NeZero N] (huv : u * v ∣ N) (c a : ℤ) :
     exact tsum_congr fun n ↦ by ring
   · simp
 
-/-- **The transformation of the weight under `Γ₀(N)`.** For `γ ∈ Γ₀(N)` with lower-right entry
-`d`, right multiplication by `γ⁻¹` multiplies the weight by `ψ(d) φ(d)`. -/
+/-- *The transformation of the weight under $`\Gamma_0(N)`.* For $`\gamma \in \Gamma_0(N)` with
+lower-right entry $`d`, right multiplication by $`\gamma^{-1}` multiplies the weight by
+$`\psi(d) \varphi(d)`. -/
 theorem charWeight_vecMul_inv [NeZero N] (huv : u * v ∣ N) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N)
     (x : Fin 2 → ℤ) :
     charWeight N ψ φ ((↑) ∘ (x ᵥ* ((γ⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ))) =
@@ -280,9 +288,9 @@ theorem charWeight_vecMul_inv [NeZero N] (huv : u * v ∣ N) {γ : SL(2, ℤ)} (
   · exact absurd (hiff.mpr h'') h
   · simp
 
-/-- **The transformation of the weight under `Γ₀(N)`, on residues.** For `γ ∈ Γ₀(N)` with
-lower-right entry `d`, right multiplication of residue pairs by the reduction of `γ⁻¹` multiplies
-the weight by `ψ(d) φ(d)`. -/
+/-- *The transformation of the weight under $`\Gamma_0(N)`, on residues.* For
+$`\gamma \in \Gamma_0(N)` with lower-right entry $`d`, right multiplication of residue pairs by the
+reduction of $`\gamma^{-1}` multiplies the weight by $`\psi(d) \varphi(d)`. -/
 theorem charWeight_vecMul_map_inv [NeZero N] (huv : u * v ∣ N) {γ : SL(2, ℤ)}
     (hγ : γ ∈ Gamma0 N) (a : Fin 2 → ZMod N) :
     charWeight N ψ φ (a ᵥ* (((γ⁻¹ : SL(2, ℤ)) : SL(2, ZMod N)) : Matrix (Fin 2) (Fin 2) (ZMod N))) =
@@ -292,8 +300,9 @@ theorem charWeight_vecMul_map_inv [NeZero N] (huv : u * v ∣ N) {γ : SL(2, ℤ
 
 /-! ### The Eisenstein series with character -/
 
-/-- **The transformation law** (Diamond–Shurman, §4.5): for `γ ∈ Γ₀(N)` with lower-right
-entry `d`, the series weighted by `charWeight N ψ φ` satisfies `G ∣[k] γ = ψ(d) φ(d) • G`. -/
+/-- *The transformation law* (Diamond–Shurman, §4.5): for $`\gamma \in \Gamma_0(N)` with lower-right
+entry $`d`, the series weighted by {lean}`charWeight N ψ φ` satisfies
+$`G \mid[k] \gamma = \psi(d) \varphi(d) \cdot G`. -/
 theorem weightedEisensteinSeries_charWeight_slash [NeZero N] (huv : u * v ∣ N) {γ : SL(2, ℤ)}
     (hγ : γ ∈ Gamma0 N) :
     weightedEisensteinSeries (charWeight N ψ φ) k ∣[k] γ =
@@ -304,8 +313,9 @@ theorem weightedEisensteinSeries_charWeight_slash [NeZero N] (huv : u * v ∣ N)
   ext a
   rw [charWeight_vecMul_map_inv ψ φ huv hγ, Pi.smul_apply, smul_eq_mul]
 
-/-- **Invariance under `Γ₁(N)`**: if every `γ ∈ Γ₀(N)` with lower-right entry `d` acts on `F` in
-weight `k` by the scalar `ψ(d) φ(d)`, then `F` is invariant under the image of `Γ₁(N)`. -/
+/-- *Invariance under $`\Gamma_1(N)`*: if every $`\gamma \in \Gamma_0(N)` with lower-right entry
+$`d` acts on {lean}`F` in weight {lean}`k` by the scalar $`\psi(d) \varphi(d)`, then {lean}`F` is
+invariant under the image of $`\Gamma_1(N)`. -/
 theorem slash_Gamma1_eq_self_of_slash_Gamma0_eq (huv : u * v ∣ N) {F : ℍ → ℂ}
     (hF : ∀ γ ∈ Gamma0 N, F ∣[k] γ = (ψ (γ 1 1 : ZMod u) * φ (γ 1 1 : ZMod v)) • F)
     {γ : GL (Fin 2) ℝ} (hγ : γ ∈ (Gamma1 N).map (mapGL ℝ)) : F ∣[k] γ = F := by
@@ -318,9 +328,10 @@ theorem slash_Gamma1_eq_self_of_slash_Gamma0_eq (huv : u * v ∣ N) {F : ℍ →
   rw [hslash, h1 (dvd_of_mul_right_dvd huv), h1 (dvd_of_mul_left_dvd huv),
     map_one, map_one, one_mul, one_smul]
 
-/-- **The nebentypus from the `Γ₀(N)` law**: a modular form for `Γ₁(N)` on which every
-`γ ∈ Γ₀(N)` with lower-right entry `d` acts in weight `k` by `ψ(d) φ(d)` lies in `M_k(N, ψφ)`, the
-characters being raised to level `N`. -/
+/-- *The nebentypus from the $`\Gamma_0(N)` law*: a modular form for $`\Gamma_1(N)` on which every
+$`\gamma \in \Gamma_0(N)` with lower-right entry $`d` acts in weight {lean}`k` by
+$`\psi(d) \varphi(d)` lies in $`M_k(N, \psi\varphi)`, the characters being raised to level
+{lean}`N`. -/
 theorem mem_modFormCharSpace_of_slash_Gamma0_eq (huv : u * v ∣ N)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k)
     (hf : ∀ γ ∈ Gamma0 N, ⇑f ∣[k] γ = (ψ (γ 1 1 : ZMod u) * φ (γ 1 1 : ZMod v)) • ⇑f) :
@@ -339,10 +350,12 @@ theorem mem_modFormCharSpace_of_slash_Gamma0_eq (huv : u * v ∣ N)
 
 variable [NeZero N]
 
-/-- The Eisenstein series `G_k^{ψ,φ}` with characters `ψ` modulo `u` and `φ` modulo `v`, as a
-modular form of weight `k ≥ 3` for `Γ₁(N)`, where `u v ∣ N`: the series
-`∑_{x ∈ ℤ², v ∣ x₀} ψ(x₀ / v) φ⁻¹(x₁) (x₀ z + x₁)^(-k)` (`charEisensteinSeriesMF_apply`), whose
-underlying function does not depend on `N`. -/
+/-- The Eisenstein series $`G_k^{\psi,\varphi}` with characters {lean}`ψ` modulo {lean}`u` and
+{lean}`φ` modulo {lean}`v`, as a modular form of weight $`k \ge 3` for $`\Gamma_1(N)`, where
+$`u v \mid N`: the series
+$`\sum_{x \in \mathbb{Z}^2, v \mid x_0} \psi(x_0 / v) \varphi^{-1}(x_1) (x_0 z + x_1)^{-k}`
+({forward}`charEisensteinSeriesMF_apply`), whose underlying function does not depend on {lean}`N`.
+-/
 def charEisensteinSeriesMF (hk : 3 ≤ k) (huv : u * v ∣ N) :
     ModularForm ((Gamma1 N).map (mapGL ℝ)) k :=
   ModularForm.ofSlashInvariant Subgroup.IsArithmetic.isCusp_of_isCusp
@@ -351,7 +364,7 @@ def charEisensteinSeriesMF (hk : 3 ≤ k) (huv : u * v ∣ N) :
       exact slash_Gamma1_eq_self_of_slash_Gamma0_eq ψ φ huv
         (fun _ hg ↦ weightedEisensteinSeries_charWeight_slash ψ φ huv hg) hγ
 
-/-- The Eisenstein series with character is the series weighted by `charWeight N ψ φ`. -/
+/-- The Eisenstein series with character is the series weighted by {lean}`charWeight N ψ φ`. -/
 @[simp]
 lemma coe_charEisensteinSeriesMF (hk : 3 ≤ k) (huv : u * v ∣ N) :
     ⇑(charEisensteinSeriesMF ψ φ hk huv) = weightedEisensteinSeries (charWeight N ψ φ) k := by
@@ -364,8 +377,8 @@ theorem charEisensteinSeriesMF_apply (hk : 3 ≤ k) (huv : u * v ∣ N) (z : ℍ
         eisSummand k x z := by
   simp only [coe_charEisensteinSeriesMF, weightedEisensteinSeries_def, charWeight_intCast ψ φ huv]
 
-/-- **The nebentypus of the Eisenstein series with character**: `G_k^{ψ,φ} ∈ M_k(N, ψφ)`, the
-characters being raised to level `N`. -/
+/-- *The nebentypus of the Eisenstein series with character*:
+$`G_k^{\psi,\varphi} \in M_k(N, \psi\varphi)`, the characters being raised to level {lean}`N`. -/
 theorem charEisensteinSeriesMF_mem_modFormCharSpace (hk : 3 ≤ k) (huv : u * v ∣ N) :
     charEisensteinSeriesMF ψ φ hk huv ∈ modFormCharSpace k
       (ψ.changeLevel (dvd_of_mul_right_dvd huv) *
@@ -374,7 +387,8 @@ theorem charEisensteinSeriesMF_mem_modFormCharSpace (hk : 3 ≤ k) (huv : u * v 
   rw [coe_charEisensteinSeriesMF]
   exact weightedEisensteinSeries_charWeight_slash ψ φ huv hg
 
-/-- **Parity**: the Eisenstein series with character vanishes unless `ψ(-1) φ(-1) = (-1)^k`. -/
+/-- *Parity*: the Eisenstein series with character vanishes unless $`\psi(-1) \varphi(-1) = (-1)^k`.
+-/
 theorem charEisensteinSeriesMF_eq_zero (hk : 3 ≤ k) (huv : u * v ∣ N)
     (h : ψ (-1) * φ (-1) ≠ (-1) ^ k) : charEisensteinSeriesMF ψ φ hk huv = 0 := by
   have hmem := charEisensteinSeriesMF_mem_modFormCharSpace ψ φ hk huv

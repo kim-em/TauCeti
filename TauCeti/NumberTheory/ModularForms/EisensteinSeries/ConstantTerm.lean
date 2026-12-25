@@ -10,41 +10,48 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Raising
 import Mathlib.Analysis.Normed.Group.Tannery
 import TauCeti.Analysis.Complex.UpperHalfPlane.ResToImagAxis
 import TauCeti.NumberTheory.ModularForms.QExpansion.BigO
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant terms of Eisenstein series at the cusps
 
-For a weight `W : (Fin 2 → ZMod N) → ℂ` and `k ≥ 3`, the weighted Eisenstein series
-`G_W(z) = ∑_{x ∈ ℤ²} W(x mod N) (x₀ z + x₁)^(-k)` tends at `i∞` to the sum of its row `x₀ = 0`,
-`∑_{n ∈ ℤ} W(0, n) n^(-k)`: every other summand decays like `(Im z)^(-k)`, and the series is
-dominated uniformly on the imaginary axis. Since slashing by `γ ∈ SL₂(ℤ)` changes `W` to
-`a ↦ W(a γ⁻¹)`, the constant term of `G_W` at the cusp `γ ∞ = a / c` is the sum over the
-multiples of the row `(-c, a)` of `γ⁻¹`:
-`∑_{n ∈ ℤ} W(-n c, n a) n^(-k)`.
+For a weight {forward_lean (ns := TauCeti.EisensteinSeries)}`(W : (Fin 2 → ZMod N) → ℂ)` and
+$`k \ge 3`, the weighted Eisenstein series
+$`G_W(z) = \sum_{x \in \mathbb{Z}^2} W(x \bmod N) (x_0 z + x_1)^{-k}` tends at $`i\infty` to the sum
+of its row $`x_0 = 0`, $`\sum_{n \in \mathbb{Z}} W(0, n) n^{-k}`: every other summand decays like
+$`(\operatorname{Im} z)^{-k}`, and the series is dominated uniformly on the imaginary axis. Since
+slashing by $`\gamma \in \operatorname{SL}_2(\mathbb{Z})` changes $`W` to
+$`a \mapsto W(a \gamma^{-1})`, the constant term of $`G_W` at the cusp $`\gamma \infty = a / c` is
+the sum over the multiples of the row $`(-c, a)` of $`\gamma^{-1}`:
+$`\sum_{n \in \mathbb{Z}} W(-n c, n a) n^{-k}`.
 
-For the Eisenstein series with character `G_k^{ψ,φ}`, with `ψ` modulo `u` and `φ` modulo `v`,
-this sum factors: the constant term at `a / c` vanishes unless `v ∣ c`, and then equals
-`ψ(-c / v) φ⁻¹(a) ∑_{n ∈ ℤ} ψ(n) φ⁻¹(n) n^(-k)`. These are the constant-term vectors whose span
-is compared with the image of the constant-term map on `M_k(N, χ)` in the cusp–Eisenstein
-decomposition `M_k(N, χ) = S_k(N, χ) ⊕ E_k(N, χ)`.
+For the Eisenstein series with character $`G_k^{\psi,\varphi}`, with $`\psi` modulo $`u` and
+$`\varphi` modulo $`v`, this sum factors: the constant term at $`a / c` vanishes unless $`v \mid c`,
+and then equals
+$`\psi(-c / v) \varphi^{-1}(a) \sum_{n \in \mathbb{Z}} \psi(n) \varphi^{-1}(n) n^{-k}`. These are
+the constant-term vectors whose span is compared with the image of the constant-term map on
+$`M_k(N, \chi)` in the cusp–Eisenstein decomposition
+$`M_k(N, \chi) = S_k(N, \chi) \oplus E_k(N, \chi)`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.tendsto_weightedEisensteinSeries_atImInfty`: the limit of `G_W`
-  at `i∞`.
-* `TauCeti.EisensteinSeries.valueAtInfty_weightedEisensteinSeries_slash`: the value at `i∞` of
-  every `SL₂(ℤ)`-translate of `G_W`.
-* `TauCeti.EisensteinSeries.constantTermAt_weightedEisensteinSeriesMF`: the constant term of
-  `G_W` at every cusp.
-* `TauCeti.EisensteinSeries.constantTermAt_charEisensteinSeriesMF`: the constant term of
-  `G_k^{ψ,φ}` at every cusp.
-* `TauCeti.EisensteinSeries.constantTermAt_charEisensteinSeriesMFRaise`: the constant term of
-  `G_k^{ψ,φ}(tz)` at every cusp, with the scaling factor `(gcd(c,t)/t)^k`.
+* {forward}`TauCeti.EisensteinSeries.tendsto_weightedEisensteinSeries_atImInfty`: the limit of
+  $`G_W` at $`i\infty`.
+* {forward}`TauCeti.EisensteinSeries.valueAtInfty_weightedEisensteinSeries_slash`: the value at
+  $`i\infty` of every $`\operatorname{SL}_2(\mathbb{Z})`-translate of $`G_W`.
+* {forward}`TauCeti.EisensteinSeries.constantTermAt_weightedEisensteinSeriesMF`: the constant term
+  of $`G_W` at every cusp.
+* {forward}`TauCeti.EisensteinSeries.constantTermAt_charEisensteinSeriesMF`: the constant term of
+  $`G_k^{\psi,\varphi}` at every cusp.
+* {forward}`TauCeti.EisensteinSeries.constantTermAt_charEisensteinSeriesMFRaise`: the constant term
+  of $`G_k^{\psi,\varphi}(tz)` at every cusp, with the scaling factor $`(\gcd(c,t)/t)^k`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.2 and
-  §4.5.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.2
+  and §4.5.
 -/
 
 public section
@@ -61,8 +68,8 @@ namespace TauCeti.EisensteinSeries
 
 variable {N : ℕ} (W : (Fin 2 → ZMod N) → ℂ) {k : ℤ}
 
-/-- On the imaginary axis, a summand `(x₀ z + x₁)^(-k)` with `x₀ ≠ 0` tends to `0`, and a
-summand with `x₀ = 0` is the constant `x₁^(-k)`. -/
+/-- On the imaginary axis, a summand $`(x_0 z + x_1)^{-k}` with $`x_0 \ne 0` tends to $`0`, and a
+summand with $`x_0 = 0` is the constant $`x_1^{-k}`. -/
 lemma tendsto_eisSummand_ofComplex_I_mul (hk : 0 < k) (x : Fin 2 → ℤ) :
     Tendsto (fun t : ℝ ↦ eisSummand k x (ofComplex (I * t))) atTop
       (𝓝 (if x 0 = 0 then (x 1 : ℂ) ^ (-k) else 0)) := by
@@ -85,7 +92,7 @@ lemma tendsto_eisSummand_ofComplex_I_mul (hk : 0 < k) (x : Fin 2 → ℤ) :
 
 variable [NeZero N]
 
-/-- The weighted series tends along the imaginary axis to the sum of its row `x₀ = 0`. -/
+/-- The weighted series tends along the imaginary axis to the sum of its row $`x_0 = 0`. -/
 private lemma tendsto_weightedEisensteinSeries_ofComplex_I_mul (hk : 3 ≤ k) :
     Tendsto (fun t : ℝ ↦ weightedEisensteinSeries W k (ofComplex (I * t))) atTop
       (𝓝 (∑' n : ℤ, W ((↑) ∘ ![0, n]) * (n : ℂ) ^ (-k))) := by
@@ -121,8 +128,9 @@ private lemma tendsto_weightedEisensteinSeries_ofComplex_I_mul (hk : 3 ≤ k) :
   · simpa only [eisSummand, one_div, ← _root_.zpow_neg, norm_zpow, ← Real.rpow_intCast,
       Int.cast_neg] using summand_bound_of_mem_verticalStrip (by positivity) x hB hz
 
-/-- **The limit at `i∞` of a weighted Eisenstein series**: for `k ≥ 3`, the series
-`∑_{x ∈ ℤ²} W(x) (x₀ z + x₁)^(-k)` tends to `∑_{n ∈ ℤ} W(0, n) n^(-k)`. -/
+/-- *The limit at $`i\infty` of a weighted Eisenstein series*: for $`k \ge 3`, the series
+$`\sum_{x \in \mathbb{Z}^2} W(x) (x_0 z + x_1)^{-k}` tends to
+$`\sum_{n \in \mathbb{Z}} W(0, n) n^{-k}`. -/
 theorem tendsto_weightedEisensteinSeries_atImInfty (hk : 3 ≤ k) :
     Tendsto (weightedEisensteinSeries W k) atImInfty
       (𝓝 (∑' n : ℤ, W ((↑) ∘ ![0, n]) * (n : ℂ) ^ (-k))) := by
@@ -135,16 +143,17 @@ theorem tendsto_weightedEisensteinSeries_atImInfty (hk : 3 ≤ k) :
     (hlim.comp tendsto_ofComplex_I_mul_atTop_atImInfty)]
   exact hlim
 
-/-- The value at `i∞` of a weighted Eisenstein series is the sum of its row `x₀ = 0`. -/
+/-- The value at $`i\infty` of a weighted Eisenstein series is the sum of its row $`x_0 = 0`. -/
 theorem valueAtInfty_weightedEisensteinSeries (hk : 3 ≤ k) :
     valueAtInfty (weightedEisensteinSeries W k) =
       ∑' n : ℤ, W ((↑) ∘ ![0, n]) * (n : ℂ) ^ (-k) :=
   (tendsto_weightedEisensteinSeries_atImInfty W hk).limUnder_eq
 
-/-- **The value at `i∞` of a translated weighted Eisenstein series.** For
-`γ = !![a, b; c, d] ∈ SL₂(ℤ)`, the value at `i∞` of `G_W ∣[k] γ` is
-`∑_{n ∈ ℤ} W(-n c, n a) n^(-k)`: only the multiples of the row `(-c, a)` of `γ⁻¹` contribute,
-the pairs whose linear form vanishes at the cusp `a / c`. -/
+/-- *The value at $`i\infty` of a translated weighted Eisenstein series.* For
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}_2(\mathbb{Z})`, the
+value at $`i\infty` of $`G_W \mid[k] \gamma` is $`\sum_{n \in \mathbb{Z}} W(-n c, n a) n^{-k}`: only
+the multiples of the row $`(-c, a)` of $`\gamma^{-1}` contribute, the pairs whose linear form
+vanishes at the cusp $`a / c`. -/
 theorem valueAtInfty_weightedEisensteinSeries_slash (hk : 3 ≤ k) (γ : SL(2, ℤ)) :
     valueAtInfty (weightedEisensteinSeries W k ∣[k] γ) =
       ∑' n : ℤ, W ((↑) ∘ ![-(n * γ 1 0), n * γ 0 0]) * (n : ℂ) ^ (-k) := by
@@ -154,9 +163,9 @@ theorem valueAtInfty_weightedEisensteinSeries_slash (hk : 3 ≤ k) (γ : SL(2, �
   ext i
   fin_cases i <;> simp [vecMul, dotProduct, Matrix.adjugate_fin_two]
 
-/-- **The constant term of a weighted Eisenstein series at every cusp.** At the cusp
-represented by `γ = !![a, b; c, d] ∈ SL₂(ℤ)`, the constant term of `G_W` is
-`∑_{n ∈ ℤ} W(-n c, n a) n^(-k)`. -/
+/-- *The constant term of a weighted Eisenstein series at every cusp.* At the cusp represented by
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}_2(\mathbb{Z})`, the
+constant term of $`G_W` is $`\sum_{n \in \mathbb{Z}} W(-n c, n a) n^{-k}`. -/
 theorem constantTermAt_weightedEisensteinSeriesMF (hk : 3 ≤ k) (γ : SL(2, ℤ)) :
     constantTermAt γ (weightedEisensteinSeriesMF W hk) =
       ∑' n : ℤ, W ((↑) ∘ ![-(n * γ 1 0), n * γ 0 0]) * (n : ℂ) ^ (-k) := by
@@ -167,10 +176,12 @@ theorem constantTermAt_weightedEisensteinSeriesMF (hk : 3 ≤ k) (γ : SL(2, ℤ
 
 variable {u v : ℕ} (ψ : DirichletCharacter ℂ u) (φ : DirichletCharacter ℂ v)
 
-/-- **The constant term of the Eisenstein series with character at every cusp.** For `ψ`
-modulo `u`, `φ` modulo `v` with `u v ∣ N`, and `γ = !![a, b; c, d] ∈ SL₂(ℤ)`, the constant term
-of `G_k^{ψ,φ}` at the cusp `a / c` is
-`ψ(-c / v) φ⁻¹(a) ∑_{n ∈ ℤ} ψ(n) φ⁻¹(n) n^(-k)` if `v ∣ c`, and `0` otherwise. -/
+/-- *The constant term of the Eisenstein series with character at every cusp.* For {lean}`ψ` modulo
+{lean}`u`, {lean}`φ` modulo {lean}`v` with $`u v \mid N`, and
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}_2(\mathbb{Z})`, the
+constant term of $`G_k^{\psi,\varphi}` at the cusp $`a / c` is
+$`\psi(-c / v) \varphi^{-1}(a) \sum_{n \in \mathbb{Z}} \psi(n) \varphi^{-1}(n) n^{-k}` if
+$`v \mid c`, and $`0` otherwise. -/
 theorem constantTermAt_charEisensteinSeriesMF (hk : 3 ≤ k) (huv : u * v ∣ N) (γ : SL(2, ℤ)) :
     constantTermAt γ (charEisensteinSeriesMF ψ φ hk huv) =
       if (v : ℤ) ∣ γ 1 0 then
@@ -183,11 +194,11 @@ theorem constantTermAt_charEisensteinSeriesMF (hk : 3 ≤ k) (huv : u * v ∣ N)
   rw [constantTermAt_eq_valueAtInfty, coe_translate, coe_charEisensteinSeriesMF, h,
     valueAtInfty_weightedEisensteinSeries_slash _ hk, tsum_charWeight_mul_zpow ψ φ huv]
 
-/-- **The constant term of a raised character Eisenstein series at every cusp.** At the cusp
-`a/c`, put `g = gcd(c,t)`. The constant term of `G_k^{ψ,φ}(tz)` is `(g/t)^k` times
-`ψ(-c/(gv)) φ⁻¹(ta/g) ∑ₙ ψ(n) φ⁻¹(n) n^(-k)` when `v ∣ c/g`, and is zero otherwise.
-No primitivity or parity hypothesis is needed. The integer divisions are exact in the
-nonvanishing branch. -/
+/-- *The constant term of a raised character Eisenstein series at every cusp.* At the cusp $`a/c`,
+put $`g = \gcd(c,t)`. The constant term of $`G_k^{\psi,\varphi}(tz)` is $`(g/t)^k` times
+$`\psi(-c/(gv)) \varphi^{-1}(ta/g) \sum_n \psi(n) \varphi^{-1}(n) n^{-k}` when $`v \mid c/g`, and is
+zero otherwise. No primitivity or parity hypothesis is needed. The integer divisions are exact in
+the nonvanishing branch. -/
 theorem constantTermAt_charEisensteinSeriesMFRaise {t : ℕ} (hk : 3 ≤ k)
     (htuv : t * (u * v) ∣ N) (γ : SL(2, ℤ)) :
     constantTermAt γ (charEisensteinSeriesMFRaise ψ φ t hk htuv) =

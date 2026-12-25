@@ -9,41 +9,48 @@ public import TauCeti.NumberTheory.ModularForms.Degeneracy
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.ModularForm
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.QExpansion
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The depletion of a modular form
 
-For `d ≥ 1`, the **`d`-depletion** of a modular form `f` for `Γ₁(N)` is `f - V_d U_d f`, where
-`U_d` is the upper-triangular Hecke operator `∑_{b < d} f ∣ [1, b; 0, d]`, which extracts the
-coefficients `a_{d m}`, and `V_d` is the level-raising operator `τ ↦ d τ`, which substitutes
-`q ↦ q ^ d`. On `q`-expansions it deletes the terms whose index is divisible by `d`:
+For $`d \ge 1`, the *$`d`-depletion* of a modular form $`f` for $`\Gamma_1(N)` is $`f - V_d U_d f`,
+where $`U_d` is the upper-triangular Hecke operator
+$`\sum_{b < d} f \mid \begin{pmatrix} 1 & b \\ 0 & d \end{pmatrix}`, which extracts the coefficients
+$`a_{d m}`, and $`V_d` is the level-raising operator $`\tau \mapsto d \tau`, which substitutes
+$`q \mapsto q^d`. On $`q`-expansions it deletes the terms whose index is divisible by $`d`:
 
-`aₙ(f - V_d U_d f) = 0` if `d ∣ n`, and `aₙ(f)` otherwise.
+$`a_n(f - V_d U_d f) = 0` if $`d \mid n`, and $`a_n(f)` otherwise.
 
-`U_d` acts at a level divisible by `d`, and `V_d` multiplies the level by `d`. Here `f` is read at
-the level `L / d`, which `N` and `d` divide, then raised by `V_d` to `L`; so the depletion is a
-modular form for `Γ₁(L)` whenever `N * d ∣ L` and `d * d ∣ L`. For instance the `2`-depletion of
-`Δ` has level `Γ₁(4)`. Depletions at different levels are compared as functions on `ℍ`.
+$`U_d` acts at a level divisible by $`d`, and $`V_d` multiplies the level by $`d`. Here $`f` is read
+at the level $`L / d`, which $`N` and $`d` divide, then raised by $`V_d` to $`L`; so the depletion
+is a modular form for $`\Gamma_1(L)` whenever $`N \cdot d \mid L` and $`d \cdot d \mid L`. For
+instance the $`2`-depletion of $`\Delta` has level $`\Gamma_1(4)`. Depletions at different levels
+are compared as functions on $`\mathbb{H}`.
 
 ## Main definitions
 
-* `ModularForm.depletion`, `CuspForm.depletion`: the `d`-depletion `f - V_d U_d f`, from level
-  `Γ₁(N)` to level `Γ₁(L)` for `N * d ∣ L` and `d * d ∣ L`.
-* `ModularForm.depletionₗ`, `CuspForm.depletionₗ`: the depletion as a `ℂ`-linear map.
+* {forward}`ModularForm.depletion`, {forward}`CuspForm.depletion`: the $`d`-depletion
+  $`f - V_d U_d f`, from level $`\Gamma_1(N)` to level $`\Gamma_1(L)` for $`N \cdot d \mid L` and
+  $`d \cdot d \mid L`.
+* {forward}`ModularForm.depletionₗ`, {forward}`CuspForm.depletionₗ`: the depletion as a
+  $`\mathbb{C}`-linear map.
 
 ## Main results
 
-* `ModularForm.depletion_apply`: `(f - V_d U_d f)(τ) = f(τ) - (U_d f)(d τ)`.
-* `CuspForm.coe_depletion`, `ModularForm.depletion_coe_cuspForm`: depletion commutes with the
-  inclusion of cusp forms into modular forms.
-* `ModularForm.qExpansion_depletion_coeff`, `CuspForm.qExpansion_depletion_coeff`: the depletion
-  deletes the coefficients at the multiples of `d`.
-* `ModularForm.coe_depletion_depletion`, `CuspForm.coe_depletion_depletion`: depletion is
-  idempotent.
+* {forward}`ModularForm.depletion_apply`: $`(f - V_d U_d f)(\tau) = f(\tau) - (U_d f)(d \tau)`.
+* {forward}`CuspForm.coe_depletion`, {forward}`ModularForm.depletion_coe_cuspForm`: depletion
+  commutes with the inclusion of cusp forms into modular forms.
+* {forward}`ModularForm.qExpansion_depletion_coeff`, {forward}`CuspForm.qExpansion_depletion_coeff`:
+  the depletion deletes the coefficients at the multiples of $`d`.
+* {forward}`ModularForm.coe_depletion_depletion`, {forward}`CuspForm.coe_depletion_depletion`:
+  depletion is idempotent.
 
 ## References
 
-* A. O. L. Atkin, W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of `W`-operators*,
+* A. O. L. Atkin, W.-C. W. Li, _Twists of newforms and pseudo-eigenvalues of $`W`-operators_,
   Invent. Math. 48 (1978), 221–243, §3.
 -/
 
@@ -57,18 +64,19 @@ namespace TauCeti
 
 variable {N L d : ℕ} {k : ℤ}
 
-/-- The intermediate level `L / d` of the depletion is positive. -/
+/-- The intermediate level $`L / d` of the depletion is positive. -/
 private lemma neZero_div [NeZero L] [NeZero d] (hdL : d * d ∣ L) : NeZero (L / d) :=
   ⟨(Nat.div_pos (Nat.le_of_dvd (NeZero.pos L) ((dvd_mul_right d d).trans hdL))
     (NeZero.pos d)).ne'⟩
 
 /-! ### The depletion of a modular form -/
 
-/-- **The `d`-depletion of a modular form**, `f - V_d U_d f`. For `f` a modular form for `Γ₁(N)`,
-`N * d ∣ L` and `d * d ∣ L`, it reads `f` at the level `L / d`, which `d` divides, applies the
-upper-triangular Hecke operator `U_d` there, raises the result by `V_d` to level `L`, and subtracts
-it from `f` read at level `L`. Its `q`-expansion is that of `f` with the terms of index divisible by
-`d` deleted (`qExpansion_depletion_coeff`). -/
+/-- *The {lean}`d`-depletion of a modular form*, $`f - V_d U_d f`. For {lean}`f` a modular form for
+$`\Gamma_1(N)`, $`N \cdot d \mid L` and $`d \cdot d \mid L`, it reads {lean}`f` at the level
+$`L / d`, which {lean}`d` divides, applies the upper-triangular Hecke operator $`U_d` there, raises
+the result by $`V_d` to level {lean}`L`, and subtracts it from {lean}`f` read at level {lean}`L`.
+Its $`q`-expansion is that of {lean}`f` with the terms of index divisible by {lean}`d` deleted
+({forward}`ModularForm.qExpansion_depletion_coeff`). -/
 def _root_.ModularForm.depletion [NeZero L] (d : ℕ) [NeZero d] (hNL : N * d ∣ L)
     (hdL : d * d ∣ L) (f : _root_.ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     _root_.ModularForm ((Gamma1 L).map (mapGL ℝ)) k :=
@@ -80,15 +88,17 @@ def _root_.ModularForm.depletion [NeZero L] (d : ℕ) [NeZero d] (hNL : N * d �
         (_root_.ModularForm.restrict (Gamma1_map_le_Gamma1_map_of_dvd
           (Nat.dvd_div_of_mul_dvd (mul_comm N d ▸ hNL))) f))
 
-/-- The defining formula of the depletion: `(f - V_d U_d f)(τ) = f(τ) - (U_d f)(d τ)`, where
-`U_d f = ∑_{b < d} f ∣ [1, b; 0, d]` is `heckeSlashUpperTri k d f`. -/
+/-- The defining formula of the depletion: $`(f - V_d U_d f)(\tau) = f(\tau) - (U_d f)(d \tau)`,
+where $`U_d f = \sum_{b < d} f \mid \begin{pmatrix} 1 & b \\ 0 & d \end{pmatrix}` is
+{lean}`heckeSlashUpperTri k d f`. -/
 @[simp]
 lemma _root_.ModularForm.depletion_apply [NeZero L] [NeZero d] (hNL : N * d ∣ L)
     (hdL : d * d ∣ L) (f : _root_.ModularForm ((Gamma1 N).map (mapGL ℝ)) k) (τ : ℍ) :
     ModularForm.depletion d hNL hdL f τ = f τ - heckeSlashUpperTri k d f (scaleGL d • τ) := by
   simp [ModularForm.depletion]
 
-/-- The `d`-depletion, as a `ℂ`-linear map `M_k(Γ₁(N)) → M_k(Γ₁(L))`. -/
+/-- The {lean}`d`-depletion, as a $`\mathbb{C}`-linear map $`M_k(\Gamma_1(N)) \to M_k(\Gamma_1(L))`.
+-/
 def _root_.ModularForm.depletionₗ [NeZero L] (d : ℕ) [NeZero d] (hNL : N * d ∣ L)
     (hdL : d * d ∣ L) :
     _root_.ModularForm ((Gamma1 N).map (mapGL ℝ)) k →ₗ[ℂ]
@@ -108,8 +118,8 @@ lemma _root_.ModularForm.depletionₗ_apply [NeZero L] [NeZero d] (hNL : N * d �
     (hdL : d * d ∣ L) (f : _root_.ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ModularForm.depletionₗ d hNL hdL f = ModularForm.depletion d hNL hdL f := (rfl)
 
-/-- **The `q`-expansion of the depletion.** `aₙ(f - V_d U_d f)` is `0` when `d ∣ n` and `aₙ(f)`
-otherwise. -/
+/-- *The $`q`-expansion of the depletion.* $`a_n(f - V_d U_d f)` is $`0` when $`d \mid n` and
+$`a_n(f)` otherwise. -/
 @[simp]
 theorem _root_.ModularForm.qExpansion_depletion_coeff [NeZero L] [NeZero d] (hNL : N * d ∣ L)
     (hdL : d * d ∣ L) (f : _root_.ModularForm ((Gamma1 N).map (mapGL ℝ)) k) (n : ℕ) :
@@ -126,8 +136,8 @@ theorem _root_.ModularForm.qExpansion_depletion_coeff [NeZero L] [NeZero d] (hNL
       _root_.ModularForm.coe_restrict, Nat.mul_div_cancel' hdn, sub_self]
   · rw [sub_zero]
 
-/-- **Depletion is idempotent**: depleting twice at `d` deletes the same coefficients as depleting
-once. The two depletions are compared as functions, at their own levels. -/
+/-- *Depletion is idempotent*: depleting twice at {lean}`d` deletes the same coefficients as
+depleting once. The two depletions are compared as functions, at their own levels. -/
 theorem _root_.ModularForm.coe_depletion_depletion [NeZero L] {L' : ℕ} [NeZero L'] [NeZero d]
     (hNL : N * d ∣ L) (hdL : d * d ∣ L) (hLL' : L * d ∣ L') (hdL' : d * d ∣ L')
     (f : _root_.ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
@@ -140,9 +150,10 @@ theorem _root_.ModularForm.coe_depletion_depletion [NeZero L] {L' : ℕ} [NeZero
 
 /-! ### The depletion of a cusp form -/
 
-/-- **The `d`-depletion of a cusp form**, `f - V_d U_d f`, from level `Γ₁(N)` to level `Γ₁(L)`
-for `N * d ∣ L` and `d * d ∣ L`. Its underlying function is that of the depletion of `f` as a
-modular form (`coe_depletion`). -/
+/-- *The {lean}`d`-depletion of a cusp form*, $`f - V_d U_d f`, from level $`\Gamma_1(N)` to level
+$`\Gamma_1(L)` for $`N \cdot d \mid L` and $`d \cdot d \mid L`. Its underlying function is that of
+the depletion of {lean}`f` as a modular form
+({forward (full := CuspForm.coe_depletion)}`coe_depletion`). -/
 def _root_.CuspForm.depletion [NeZero L] (d : ℕ) [NeZero d] (hNL : N * d ∣ L)
     (hdL : d * d ∣ L) (f : _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     _root_.CuspForm ((Gamma1 L).map (mapGL ℝ)) k :=
@@ -154,8 +165,8 @@ def _root_.CuspForm.depletion [NeZero L] (d : ℕ) [NeZero d] (hNL : N * d ∣ L
         (_root_.CuspForm.restrict (Gamma1_map_le_Gamma1_map_of_dvd
           (Nat.dvd_div_of_mul_dvd (mul_comm N d ▸ hNL))) f))
 
-/-- The depletion of a cusp form has the same underlying function as the depletion of `f` regarded
-as a modular form. -/
+/-- The depletion of a cusp form has the same underlying function as the depletion of {lean}`f`
+regarded as a modular form. -/
 @[simp]
 lemma _root_.CuspForm.coe_depletion [NeZero L] [NeZero d] (hNL : N * d ∣ L) (hdL : d * d ∣ L)
     (f : _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
@@ -173,8 +184,8 @@ theorem _root_.ModularForm.depletion_coe_cuspForm [NeZero L] [NeZero d] (hNL : N
   ext τ
   simp
 
-/-- **The `q`-expansion of the depletion of a cusp form.** `aₙ(f - V_d U_d f)` is `0` when `d ∣ n`
-and `aₙ(f)` otherwise. -/
+/-- *The $`q`-expansion of the depletion of a cusp form.* $`a_n(f - V_d U_d f)` is $`0` when
+$`d \mid n` and $`a_n(f)` otherwise. -/
 theorem _root_.CuspForm.qExpansion_depletion_coeff [NeZero L] [NeZero d] (hNL : N * d ∣ L)
     (hdL : d * d ∣ L) (f : _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k) (n : ℕ) :
     (qExpansion 1 (CuspForm.depletion d hNL hdL f)).coeff n =
@@ -182,7 +193,8 @@ theorem _root_.CuspForm.qExpansion_depletion_coeff [NeZero L] [NeZero d] (hNL : 
   rw [CuspForm.coe_depletion]
   exact ModularForm.qExpansion_depletion_coeff hNL hdL _ n
 
-/-- The `d`-depletion, as a `ℂ`-linear map `S_k(Γ₁(N)) → S_k(Γ₁(L))`. -/
+/-- The {lean}`d`-depletion, as a $`\mathbb{C}`-linear map $`S_k(\Gamma_1(N)) \to S_k(\Gamma_1(L))`.
+-/
 def _root_.CuspForm.depletionₗ [NeZero L] (d : ℕ) [NeZero d] (hNL : N * d ∣ L)
     (hdL : d * d ∣ L) :
     _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k →ₗ[ℂ]
@@ -202,7 +214,7 @@ lemma _root_.CuspForm.depletionₗ_apply [NeZero L] [NeZero d] (hNL : N * d ∣ 
     (hdL : d * d ∣ L) (f : _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     CuspForm.depletionₗ d hNL hdL f = CuspForm.depletion d hNL hdL f := (rfl)
 
-/-- **Depletion of cusp forms is idempotent.** -/
+/-- *Depletion of cusp forms is idempotent.* -/
 theorem _root_.CuspForm.coe_depletion_depletion [NeZero L] {L' : ℕ} [NeZero L'] [NeZero d]
     (hNL : N * d ∣ L) (hdL : d * d ∣ L) (hLL' : L * d ∣ L') (hdL' : d * d ∣ L')
     (f : _root_.CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :

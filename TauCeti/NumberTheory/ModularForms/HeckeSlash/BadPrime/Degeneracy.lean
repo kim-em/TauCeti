@@ -8,78 +8,89 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Degeneracy
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `U_q` on the image of the two degeneracy maps
+# $`U_q` on the image of the two degeneracy maps
 
-Let `q` be a prime and let `M`, `N` be levels with `q * M ∣ N`. The two degeneracy maps from
-level `M` to level `N` combine into the map
+Let $`q` be a prime and let $`M`, $`N` be levels with $`q \cdot M \mid N`. The two degeneracy maps
+from level $`M` to level $`N` combine into the map
 
-`δ (f, g) = V₁ f + q ^ (k - 1) • V_q g`
+$`\delta (f, g) = V_1 f + q^{k - 1} \cdot V_q g`
 
-(`TauCeti.CuspForm.degeneracyPair`); the factor `q ^ (k - 1)` makes the second component the slash
-by `diag(q, 1)`. At level `N` the Hecke operator at `q` is `U_q`, and on the image of `δ` it is
-given by a matrix of level-`M` operators:
+({forward}`TauCeti.CuspForm.degeneracyPair`); the factor $`q^{k - 1}` makes the second component the
+slash by $`\operatorname{diag}(q, 1)`. At level $`N` the Hecke operator at $`q` is $`U_q`, and on
+the image of $`\delta` it is given by a matrix of level-$`M` operators:
 
-`U_q (δ (f, g)) = δ (T_q f + q ^ (k - 1) • g, -⟨q⟩ f)`
+$`U_q (\delta (f, g)) = \delta (T_q f + q^{k - 1} \cdot g, -\langle q\rangle f)`
 
-(`HeckeRing.GL2.heckeTCuspNat_degeneracyPair`). For a form `f` with `T_q f = t • f` and
-`⟨q⟩ f = e • f`, the operator `U_q` therefore preserves the image of the plane `{(x f, y f)}` and
-acts on the coordinates `(x, y)` through the matrix
+({forward}`HeckeRing.GL2.heckeTCuspNat_degeneracyPair`). For a form $`f` with $`T_q f = t \cdot f`
+and $`\langle q\rangle f = e \cdot f`, the operator $`U_q` therefore preserves the image of the
+plane $`\{(x f, y f)\}` and acts on the coordinates $`(x, y)` through the matrix
 
-`TauCeti.degeneracyHeckeMatrix t (q ^ (k - 1)) e = !![t, q ^ (k - 1); -e, 0]`,
+{forward_lean}`TauCeti.degeneracyHeckeMatrix t (q ^ (k - 1)) e = !![t, q ^ (k - 1); -e, 0]`,
 
-whose characteristic polynomial is the Hecke polynomial `X ^ 2 - t X + e q ^ (k - 1)`. The first
-coordinate vector goes to `(t, -e)` and the second to `(q ^ (k - 1), 0)`. In weight two with
-trivial character the matrix is Ribet's `!![T_q, q; -1, 0]`; on contravariant objects, such as
-the torus character groups in Ribet's argument, one uses its transpose
-(`TauCeti.transpose_degeneracyHeckeMatrix`).
+whose characteristic polynomial is the Hecke polynomial $`X^2 - t X + e q^{k - 1}`. The first
+coordinate vector goes to $`(t, -e)` and the second to $`(q^{k - 1}, 0)`. In weight two with trivial
+character the matrix is Ribet's $`\begin{pmatrix} T_q & q \\ -1 & 0 \end{pmatrix}`; on contravariant
+objects, such as the torus character groups in Ribet's argument, one uses its transpose
+({forward}`TauCeti.transpose_degeneracyHeckeMatrix`).
 
-The matrix identities hold over any commutative ring. Level raising at `q` uses the operator
-`η = U_q ^ 2 - s` with `s = q ^ (k - 2) e`, so that `q s` is the determinant `e q ^ (k - 1)` of
-the matrix. On the plane its determinant is `s ((q + 1) ^ 2 s - t ^ 2)`
-(`TauCeti.det_degeneracyHeckeMatrix_sq_sub_smul_one_of_mul_eq`). In weight two with trivial
-character `η = U ^ 2 - 1` factors as `!![-1, t; 0, -1] * !![q + 1, t; t, q + 1]`
-(`TauCeti.degeneracyHeckeMatrix_sq_sub_one`); in Ribet's argument the second factor is the matrix
-of the degeneracy maps of Jacobians followed by their adjoints, the norm maps.
+The matrix identities hold over any commutative ring. Level raising at $`q` uses the operator
+$`\eta = U_q^2 - s` with $`s = q^{k - 2} e`, so that $`q s` is the determinant $`e q^{k - 1}` of the
+matrix. On the plane its determinant is $`s ((q + 1)^2 s - t^2)`
+({forward}`TauCeti.det_degeneracyHeckeMatrix_sq_sub_smul_one_of_mul_eq`). In weight two with trivial
+character $`\eta = U^2 - 1` factors as {forward_lean}`!![-1, t; 0, -1] * !![q + 1, t; t, q + 1]`
+({forward}`TauCeti.degeneracyHeckeMatrix_sq_sub_one`); in Ribet's argument the second factor is the
+matrix of the degeneracy maps of Jacobians followed by their adjoints, the norm maps.
 
-The determinant of `η` detects Diamond's level-raising condition. A `2 × 2` matrix `A` over a
-field, of determinant `q s` with `q ≠ 0`, has characteristic polynomial `(X - a) (X - q a)` for
-some `a` exactly when `trace A ^ 2 = (q + 1) ^ 2 s` and `s` is a square
-(`Matrix.exists_charpoly_eq_X_sub_C_mul_X_sub_C_mul_iff_fin_two`). The determinant formula above
-holds for every `2 × 2` matrix of determinant `q s`
-(`Matrix.det_sq_sub_smul_one_fin_two_of_det_eq`), so for `s ≠ 0` the first condition is the
-singularity of `A ^ 2 - s • 1`, or equally of `η` on the plane when `U` has the trace and
-determinant of `A`
-(`Matrix.exists_charpoly_eq_X_sub_C_mul_X_sub_C_mul_iff_det_sq_sub_smul_one_eq_zero_fin_two`); the
-square condition is automatic over an algebraically closed field and, unless `q = -1`, follows from
-the first. For `A` the residual Frobenius at `q` of an eigenform of weight `k` and character `ε`,
-the condition reads `a_q ^ 2 = ε(q) q ^ (k - 2) (q + 1) ^ 2` in the residue field.
+The determinant of $`\eta` detects Diamond's level-raising condition. A $`2 \times 2` matrix $`A`
+over a field, of determinant $`q s` with $`q \ne 0`, has characteristic polynomial
+$`(X - a) (X - q a)` for some $`a` exactly when {tactic}`trace A ^ 2 = (q + 1) ^ 2 s` and $`s` is a
+square
+({name (scope := "TauCeti.LinearAlgebra.Matrix.Charpoly.FinTwo")}`Matrix.exists_charpoly_eq_X_sub_C_mul_X_sub_C_mul_iff_fin_two`).
+The determinant formula above holds for every $`2 \times 2` matrix of determinant $`q s`
+({name}`Matrix.det_sq_sub_smul_one_fin_two_of_det_eq`), so for $`s \ne 0` the first condition is the
+singularity of $`A^2 - s \cdot 1`, or equally of $`\eta` on the plane when $`U` has the trace and
+determinant of $`A`
+({name}`Matrix.exists_charpoly_eq_X_sub_C_mul_X_sub_C_mul_iff_det_sq_sub_smul_one_eq_zero_fin_two`);
+the square condition is automatic over an algebraically closed field and, unless $`q = -1`, follows
+from the first. For $`A` the residual Frobenius at $`q` of an eigenform of weight $`k` and character
+$`\varepsilon`, the condition reads $`a_q^2 = \varepsilon(q) q^{k - 2} (q + 1)^2` in the residue
+field.
 
 ## Main definitions
 
-* `TauCeti.degeneracyHeckeMatrix t c e`: the matrix `!![t, c; -e, 0]`.
-* `TauCeti.CuspForm.degeneracyPair k h`: the map `δ (f, g) = V₁ f + q ^ (k - 1) • V_q g` from
-  pairs of forms of level `M` to forms of level `N`, for `h : q * M ∣ N`.
+* {forward_lean}`TauCeti.degeneracyHeckeMatrix t c e`: the matrix {forward_lean}`!![t, c; -e, 0]`.
+* {forward}`TauCeti.CuspForm.degeneracyPair` applied to $`k` and $`h`: the map
+  $`\delta (f, g) = V_1 f + q^{k - 1} \cdot V_q g` from pairs of forms of level $`M` to forms of
+  level $`N`, for $`h : q \cdot M \mid N`.
 
 ## Main results
 
-* `HeckeRing.GL2.heckeTCuspNat_degeneracyPair`: `U_q δ (f, g) = δ (T_q f + q ^ (k - 1) g, -⟨q⟩ f)`.
-* `HeckeRing.GL2.heckeTCuspNat_degeneracyPair_smul`,
-  `HeckeRing.GL2.heckeTCuspNat_pow_degeneracyPair_smul`: on the plane of a `T_q`- and
-  `⟨q⟩`-eigenform, `U_q` and its powers act through `degeneracyHeckeMatrix` and its powers.
-* `HeckeRing.GL2.heckeTCuspNat_sq_sub_smul_one_degeneracyPair_smul`: the operator
-  `U_q ^ 2 - s` acts on that plane through `degeneracyHeckeMatrix t (q ^ (k - 1)) e ^ 2 - s • 1`.
-* `TauCeti.det_degeneracyHeckeMatrix_sq_sub_smul_one`: the determinant of
-  `degeneracyHeckeMatrix t c e ^ 2 - s • 1` is `(c e + s) ^ 2 - s t ^ 2`.
-* `TauCeti.degeneracyHeckeMatrix_sq_sub_one`: Ribet's factorization of `η` in weight two.
+* {forward}`HeckeRing.GL2.heckeTCuspNat_degeneracyPair`:
+  $`U_q \delta (f, g) = \delta (T_q f + q^{k - 1} g, -\langle q\rangle f)`.
+* {forward}`HeckeRing.GL2.heckeTCuspNat_degeneracyPair_smul`,
+  {forward}`HeckeRing.GL2.heckeTCuspNat_pow_degeneracyPair_smul`: on the plane of a $`T_q`- and
+  $`\langle q\rangle`-eigenform, $`U_q` and its powers act through
+  {forward (full := TauCeti.degeneracyHeckeMatrix)}`degeneracyHeckeMatrix` and its powers.
+* {forward}`HeckeRing.GL2.heckeTCuspNat_sq_sub_smul_one_degeneracyPair_smul`: the operator
+  $`U_q^2 - s` acts on that plane through
+  {forward_lean}`TauCeti.degeneracyHeckeMatrix t ((q : ℂ) ^ (k - 1)) e ^ 2 - (s : ℂ) • 1`.
+* {forward}`TauCeti.det_degeneracyHeckeMatrix_sq_sub_smul_one`: the determinant of
+  {forward_lean (ns := TauCeti)}`degeneracyHeckeMatrix (t : ℂ) c e ^ 2 - (s : ℂ) • 1` is
+  $`(c e + s)^2 - s t^2`.
+* {forward}`TauCeti.degeneracyHeckeMatrix_sq_sub_one`: Ribet's factorization of $`\eta` in weight
+  two.
 
 ## References
 
-* K. A. Ribet, *Report on mod ℓ representations of Gal(Q-bar/Q)*, in *Motives* (Seattle, 1991),
+* K. A. Ribet, _Report on mod ℓ representations of Gal(Q-bar/Q)_, in _Motives_ (Seattle, 1991),
   Proc. Sympos. Pure Math. 55, Part 2, Amer. Math. Soc., 1994, §5 (Theorem 5.1 and its proof)
-  and §6 (Theorem 6.1), <https://math.berkeley.edu/~ribet/Articles/motives.pdf>.
-* F. Diamond, *Congruence primes for cusp forms of weight `k ≥ 2`*, Astérisque 196–197 (1991),
+  and §6 (Theorem 6.1), {url}`https://math.berkeley.edu/~ribet/Articles/motives.pdf`.
+* F. Diamond, _Congruence primes for cusp forms of weight $`k \ge 2`_, Astérisque 196–197 (1991),
   205–213.
 -/
 
@@ -95,10 +106,10 @@ section HeckeMatrix
 
 variable {R : Type*}
 
-/-- The matrix `!![t, c; -e, 0]` through which `U_q` acts on the image of the two degeneracy maps:
-with `t` the eigenvalue of `T_q`, `c = q ^ (k - 1)` and `e` the eigenvalue of `⟨q⟩`, it sends the
-first coordinate vector to `(t, -e)` and the second to `(c, 0)`. Its characteristic polynomial is
-the Hecke polynomial `X ^ 2 - t X + c e`. -/
+/-- The matrix {lean}`!![t, c; -e, 0]` through which $`U_q` acts on the image of the two degeneracy
+maps: with {lean}`t` the eigenvalue of $`T_q`, $`c = q^{k - 1}` and {lean}`e` the eigenvalue of
+$`\langle q\rangle`, it sends the first coordinate vector to $`(t, -e)` and the second to $`(c, 0)`.
+Its characteristic polynomial is the Hecke polynomial $`X^2 - t X + c e`. -/
 def degeneracyHeckeMatrix [Zero R] [Neg R] (t c e : R) : Matrix (Fin 2) (Fin 2) R :=
   !![t, c; -e, 0]
 
@@ -130,8 +141,8 @@ end Entries
 
 variable [CommRing R] (t c e : R)
 
-/-- `U = !![t, c; -e, 0]` sends the first coordinate vector to `(t, -e)` and the second to
-`(c, 0)`. -/
+/-- {forward_lean}`U = !![t, c; -e, 0]` sends the first coordinate vector to $`(t, -e)` and the
+second to $`(c, 0)`. -/
 theorem degeneracyHeckeMatrix_mulVec (v : Fin 2 → R) :
     degeneracyHeckeMatrix t c e *ᵥ v = ![t * v 0 + c * v 1, -(e * v 0)] := by
   ext i
@@ -162,7 +173,7 @@ theorem map_degeneracyHeckeMatrix {S : Type*} [CommRing S] (f : R →+* S) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [degeneracyHeckeMatrix_def]
 
-/-- The entries of `η = U ^ 2 - s` for the matrix `U = !![t, c; -e, 0]`. -/
+/-- The entries of $`\eta = U^2 - s` for the matrix {forward_lean}`U = !![t, c; -e, 0]`. -/
 theorem degeneracyHeckeMatrix_sq_sub_smul_one (s : R) :
     degeneracyHeckeMatrix t c e ^ 2 - s • 1 =
       !![t ^ 2 - c * e - s, c * t; -(e * t), -(c * e) - s] := by
@@ -170,21 +181,22 @@ theorem degeneracyHeckeMatrix_sq_sub_smul_one (s : R) :
   fin_cases i <;> fin_cases j <;>
     simp [degeneracyHeckeMatrix_def, sq] <;> ring
 
-/-- The determinant of `η = U ^ 2 - s` for the matrix `U = !![t, c; -e, 0]`. -/
+/-- The determinant of $`\eta = U^2 - s` for the matrix {forward_lean}`U = !![t, c; -e, 0]`. -/
 theorem det_degeneracyHeckeMatrix_sq_sub_smul_one (s : R) :
     (degeneracyHeckeMatrix t c e ^ 2 - s • 1).det = (c * e + s) ^ 2 - s * t ^ 2 := by
   rw [det_sq_sub_smul_one_fin_two, det_degeneracyHeckeMatrix, trace_degeneracyHeckeMatrix]
 
-/-- **The determinant of `η` in level raising.** When the determinant `c e` of
-`U = !![t, c; -e, 0]` is `q s`, the determinant of `U ^ 2 - s` is `s ((q + 1) ^ 2 s - t ^ 2)`.
-For `c = q ^ (k - 1)` and `s = q ^ (k - 2) e` this is `-s (t ^ 2 - e q ^ (k - 2) (q + 1) ^ 2)`. -/
+/-- *The determinant of $`\eta` in level raising.* When the determinant $`c e` of
+{forward_lean}`U = !![t, c; -e, 0]` is $`q s`, the determinant of $`U^2 - s` is
+$`s ((q + 1)^2 s - t^2)`. For $`c = q^{k - 1}` and $`s = q^{k - 2} e` this is
+$`-s (t^2 - e q^{k - 2} (q + 1)^2)`. -/
 theorem det_degeneracyHeckeMatrix_sq_sub_smul_one_of_mul_eq {q s : R} (h : c * e = q * s) :
     (degeneracyHeckeMatrix t c e ^ 2 - s • 1).det = s * ((q + 1) ^ 2 * s - t ^ 2) := by
   rw [det_sq_sub_smul_one_fin_two_of_det_eq _ (by rwa [det_degeneracyHeckeMatrix]),
     trace_degeneracyHeckeMatrix]
 
-/-- **Ribet's factorization of `η` in weight two.** For `U = !![t, q; -1, 0]`,
-`U ^ 2 - 1 = !![-1, t; 0, -1] * !![q + 1, t; t, q + 1]`. -/
+/-- *Ribet's factorization of $`\eta` in weight two.* For {forward_lean}`U = !![t, q; -1, 0]`,
+{forward_lean}`U ^ 2 - 1 = !![-1, t; 0, -1] * !![q + 1, t; t, q + 1]`. -/
 theorem degeneracyHeckeMatrix_sq_sub_one (q : R) :
     degeneracyHeckeMatrix t q 1 ^ 2 - 1 = !![-1, t; 0, -1] * !![q + 1, t; t, q + 1] := by
   have h := degeneracyHeckeMatrix_sq_sub_smul_one t q 1 1
@@ -201,9 +213,9 @@ namespace TauCeti.CuspForm
 
 variable (k : ℤ) {M N q : ℕ} [NeZero q]
 
-/-- The two degeneracy maps from level `M` to level `N`, for `q * M ∣ N`, combined into
-`δ (f, g) = V₁ f + q ^ (k - 1) • V_q g`. The second component is the slash of `g` by
-`diag(q, 1)`. -/
+/-- The two degeneracy maps from level {lean}`M` to level {lean}`N`, for $`q \cdot M \mid N`,
+combined into $`\delta (f, g) = V_1 f + q^{k - 1} \cdot V_q g`. The second component is the slash of
+$`g` by $`\operatorname{diag}(q, 1)`. -/
 noncomputable def degeneracyPair (h : q * M ∣ N) :
     CuspForm ((Gamma1 M).map (mapGL ℝ)) k × CuspForm ((Gamma1 M).map (mapGL ℝ)) k →ₗ[ℂ]
       CuspForm ((Gamma1 N).map (mapGL ℝ)) k :=
@@ -228,9 +240,11 @@ open TauCeti TauCeti.CuspForm
 
 variable (k : ℤ) {M N q : ℕ} [NeZero N]
 
-/-- **`U_q` on the image of the two degeneracy maps.** For a prime `q` with `q * M ∣ N`,
-`U_q (δ (f, g)) = δ (T_q f + q ^ (k - 1) • g, -⟨q⟩ f)`, where `U_q` acts at level `N` and `T_q`,
-`⟨q⟩` act at level `M`. When `q ∣ M` the diamond term vanishes and `T_q` is `U_q` at level `M`. -/
+/-- *$`U_q` on the image of the two degeneracy maps.* For a prime {lean}`q` with
+$`q \cdot M \mid N`,
+$`U_q (\delta (f, g)) = \delta (T_q f + q^{k - 1} \cdot g, -\langle q\rangle f)`, where $`U_q` acts
+at level {lean}`N` and $`T_q`, $`\langle q\rangle` act at level {lean}`M`. When $`q \mid M` the
+diamond term vanishes and $`T_q` is $`U_q` at level {lean}`M`. -/
 theorem heckeTCuspNat_degeneracyPair (hq : q.Prime) (h : q * M ∣ N)
     (f g : CuspForm ((Gamma1 M).map (mapGL ℝ)) k) :
     haveI : NeZero q := ⟨hq.ne_zero⟩
@@ -246,9 +260,10 @@ theorem heckeTCuspNat_degeneracyPair (hq : q.Prime) (h : q * M ∣ N)
   simp only [← levelRaiseₗ_apply, map_add, map_smul, map_neg]
   module
 
-/-- **`U_q` on the plane of an eigenform.** If `T_q f = t • f` and `⟨q⟩ f = e • f` at level `M`,
-then `U_q` maps `δ (x f, y f)` to `δ (x' f, y' f)`, where `(x', y')` is the image of `(x, y)` under
-`degeneracyHeckeMatrix t (q ^ (k - 1)) e`. -/
+/-- *$`U_q` on the plane of an eigenform.* If $`T_q f = t \cdot f` and
+$`\langle q\rangle f = e \cdot f` at level {lean}`M`, then $`U_q` maps $`\delta (x f, y f)` to
+$`\delta (x' f, y' f)`, where $`(x', y')` is the image of $`(x, y)` under
+{lean}`degeneracyHeckeMatrix t (q ^ (k - 1)) e`. -/
 theorem heckeTCuspNat_degeneracyPair_smul (hq : q.Prime) (h : q * M ∣ N)
     {f : CuspForm ((Gamma1 M).map (mapGL ℝ)) k} {t e : ℂ}
     (ht : haveI : NeZero q := ⟨hq.ne_zero⟩
@@ -265,8 +280,8 @@ theorem heckeTCuspNat_degeneracyPair_smul (hq : q.Prime) (h : q * M ∣ N)
     Matrix.cons_val_fin_one]
   congr 2 <;> module
 
-/-- The powers of `U_q` on the plane of an eigenform act through the powers of
-`degeneracyHeckeMatrix t (q ^ (k - 1)) e`. -/
+/-- The powers of $`U_q` on the plane of an eigenform act through the powers of
+{lean}`degeneracyHeckeMatrix t (q ^ (k - 1)) e`. -/
 theorem heckeTCuspNat_pow_degeneracyPair_smul (hq : q.Prime) (h : q * M ∣ N)
     {f : CuspForm ((Gamma1 M).map (mapGL ℝ)) k} {t e : ℂ}
     (ht : haveI : NeZero q := ⟨hq.ne_zero⟩
@@ -284,9 +299,10 @@ theorem heckeTCuspNat_pow_degeneracyPair_smul (hq : q.Prime) (h : q * M ∣ N)
     rw [pow_succ', mul_apply_eq_comp, ih, heckeTCuspNat_degeneracyPair_smul k hq h ht he,
       mulVec_mulVec, ← pow_succ']
 
-/-- **The level-raising operator `η` on the plane of an eigenform.** For a scalar `s`, the operator
-`U_q ^ 2 - s` maps `δ (x f, y f)` to `δ (x' f, y' f)`, where `(x', y')` is the image of `(x, y)`
-under `U ^ 2 - s • 1` for `U = degeneracyHeckeMatrix t (q ^ (k - 1)) e`. -/
+/-- *The level-raising operator $`\eta` on the plane of an eigenform.* For a scalar {lean}`s`, the
+operator $`U_q^2 - s` maps $`\delta (x f, y f)` to $`\delta (x' f, y' f)`, where $`(x', y')` is the
+image of $`(x, y)` under $`U^2 - s \cdot 1` for
+{forward_lean}`U = degeneracyHeckeMatrix t (q ^ (k - 1)) e`. -/
 theorem heckeTCuspNat_sq_sub_smul_one_degeneracyPair_smul (hq : q.Prime) (h : q * M ∣ N)
     {f : CuspForm ((Gamma1 M).map (mapGL ℝ)) k} {t e : ℂ}
     (ht : haveI : NeZero q := ⟨hq.ne_zero⟩

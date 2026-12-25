@@ -11,44 +11,50 @@ import Mathlib.Algebra.Field.ZMod
 import TauCeti.Data.ZMod.FinEquiv
 import TauCeti.NumberTheory.ModularForms.Fricke.CharacterSpace
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `U_p 𝒲_N U_p` when the nebentypus is not defined modulo `N / p`
+# $`U_p \mathcal{W}_N U_p` when the nebentypus is not defined modulo $`N / p`
 
-Let `p` be a prime dividing the level `N`, and let `χ` be a character modulo `N` that is not
-defined modulo `N / p`: it is not of the form `χ₀ ∘ (ZMod N → ZMod (N / p))`. Equivalently, the
-`p`-part of the conductor of `χ` is the full `p`-part of `N`. On `S_k(N, χ)`, the bad-prime
-operator `U_p` and the Fricke operator `𝒲_N` then satisfy
+Let $`p` be a prime dividing the level $`N`, and let $`\chi` be a character modulo $`N` that is not
+defined modulo $`N / p`: it is not of the form
+$`\chi_0 \circ (\operatorname{ZMod}(N) \to \operatorname{ZMod}(N / p))`. Equivalently, the $`p`-part
+of the conductor of $`\chi` is the full $`p`-part of $`N`. On $`S_k(N, \chi)`, the bad-prime
+operator $`U_p` and the Fricke operator $`\mathcal{W}_N` then satisfy
 
-`U_p ∘ 𝒲_N ∘ U_p = p ^ (k - 1) • 𝒲_N`.
+$`U_p \circ \mathcal{W}_N \circ U_p = p^{k - 1} \cdot \mathcal{W}_N`.
 
-The computation is one of matrices. Write `M = N / p` and `W = !![0, -1; N, 0]`. The `U_p`
-representatives `α_b = !![1, b; 0, p]` satisfy
+The computation is one of matrices. Write $`M = N / p` and {forward_lean}`W = !![0, -1; N, 0]`. The
+$`U_p` representatives $`\alpha_b = \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix}` satisfy
 
-`α_b W α_{b'} = p · W · !![1, b'; -b M, 1 - b M b']`,
+$`\alpha_b W \alpha_{b'} = p \cdot W \cdot \begin{pmatrix} 1 & b' \\ -b M & 1 - b M b' \end{pmatrix}`,
 
-and `!![1, b'; c M, c M b' + 1]` is `T^{b'}` when `c = 0`. So `U_p (𝒲_N (U_p f))` is
-`p ^ (k - 2)` times the sum of `g ∣[k] !![1, b'; c M, c M b' + 1]` over `c, b'` modulo `p`, where
-`g = 𝒲_N f`. The terms with `c = 0` give `p · g`. The terms with `c ≠ 0` cancel: `g` has
-nebentypus `χ⁻¹`, and an element `γ ∈ Γ₀(N)` whose lower-right entry `d` is `1` modulo `M` permutes
-their `Γ₁(N)`-cosets, while it multiplies `g` by `χ(d)⁻¹`. Such a `d` with `χ(d) ≠ 1` exists exactly
-because `χ` is not defined modulo `M`.
+and $`\begin{pmatrix} 1 & b' \\ c M & c M b' + 1 \end{pmatrix}` is $`T^{b'}` when $`c = 0`. So
+$`U_p(\mathcal{W}_N(U_p(f)))` is $`p^{k - 2}` times the sum of
+$`g \mid[k] \begin{pmatrix} 1 & b' \\ c M & c M b' + 1 \end{pmatrix}` over $`c, b'` modulo $`p`,
+where $`g = \mathcal{W}_N f`. The terms with $`c = 0` give $`p \cdot g`. The terms with $`c \ne 0`
+cancel: $`g` has nebentypus $`\chi^{-1}`, and an element $`\gamma \in \Gamma_0(N)` whose lower-right
+entry $`d` is $`1` modulo $`M` permutes their $`\Gamma_1(N)`-cosets, while it multiplies $`g` by
+$`\chi(d)^{-1}`. Such a $`d` with $`\chi(d) \ne 1` exists exactly because $`\chi` is not defined
+modulo $`M`.
 
 Applied to a newform, the identity gives the absolute value of its bad-prime eigenvalue in this
-case (`TauCeti/NumberTheory/ModularForms/Newforms/BadPrime/Ramified.lean`).
+case ({module -checked}`TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.Ramified`).
 
 ## Main results
 
-* `HeckeRing.GL2.heckeUCuspNat_normalizedFrickeOperatorCusp_heckeUCuspNat`:
-  `U_p (𝒲_N (U_p f)) = p ^ (k - 1) • 𝒲_N f` for `f ∈ S_k(N, χ)` with `χ` not defined modulo
-  `N / p`.
+* {forward}`HeckeRing.GL2.heckeUCuspNat_normalizedFrickeOperatorCusp_heckeUCuspNat`:
+  $`U_p(\mathcal{W}_N(U_p(f))) = p^{k - 1} \cdot \mathcal{W}_N(f)` for $`f \in S_k(N, \chi)` with
+  $`\chi` not defined modulo $`N / p`.
 
 ## References
 
-* W.-C. W. Li, *Newforms and functional equations*, Math. Ann. **212** (1975), 285–315,
+* W.-C. W. Li, _Newforms and functional equations_, Math. Ann. *212* (1975), 285–315,
   Theorem 3.
-* A. P. Ogg, *On the eigenvalues of Hecke operators*, Math. Ann. **179** (1969), 101–108.
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.17.
+* A. P. Ogg, _On the eigenvalues of Hecke operators_, Math. Ann. *179* (1969), 101–108.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.17.
 -/
 
 public section
@@ -61,26 +67,29 @@ namespace HeckeRing.GL2
 
 variable {N p : ℕ} {k : ℤ}
 
-/-- The matrix `!![1, b; c M, c M b + 1] = !![1, 0; c M, 1] * !![1, b; 0, 1]` of `SL(2, ℤ)`. -/
+/-- The matrix
+$`\begin{pmatrix} 1 & b \\ c M & c M b + 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ c M & 1 \end{pmatrix} \begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}`
+of $`\operatorname{SL}(2, \mathbb{Z})`. -/
 private def lowerShear (M : ℕ) (c b : ℤ) : SL(2, ℤ) :=
   Matrix.SpecialLinearGroup.transvection (one_ne_zero : (1 : Fin 2) ≠ 0) (c * M) *
     Matrix.SpecialLinearGroup.transvection (zero_ne_one : (0 : Fin 2) ≠ 1) b
 
-/-- The entries of `lowerShear M c b`. -/
+/-- The entries of {lean}`lowerShear M c b`. -/
 private lemma coe_lowerShear (M : ℕ) (c b : ℤ) :
     (lowerShear M c b : Matrix (Fin 2) (Fin 2) ℤ) = !![1, b; c * M, c * M * b + 1] := by
   simp [lowerShear]
 
-/-- The lower-left entry of `lowerShear M c b` is `c M`. -/
+/-- The lower-left entry of {lean}`lowerShear M c b` is {lean}`c * M`. -/
 private lemma lowerShear_one_zero (M : ℕ) (c b : ℤ) : lowerShear M c b 1 0 = c * M := by
   simp [coe_lowerShear]
 
-/-- The lower-right entry of `lowerShear M c b` is `c M b + 1`. -/
+/-- The lower-right entry of {lean}`lowerShear M c b` is {lean}`c * M * b + 1`. -/
 private lemma lowerShear_one_one (M : ℕ) (c b : ℤ) :
     lowerShear M c b 1 1 = c * M * b + 1 := by
   simp [coe_lowerShear]
 
-/-- The slash by `lowerShear M c b` depends only on `c` and `b` modulo `p`, where `M = N / p`. -/
+/-- The slash by {name}`lowerShear` with parameters $`M`, $`c`, $`b` depends only on $`c` and $`b`
+modulo {lean}`p`, where $`M = N / p`. -/
 private lemma slash_lowerShear_congr {G : ℍ → ℂ} {ψ : (ZMod N)ˣ →* ℂˣ}
     (hG : G ∈ functionCharSpace k ψ)
     (hpN : p ∣ N) {c₁ c₂ b₁ b₂ : ℤ} (hc : (c₁ : ZMod p) = c₂) (hb : (b₁ : ZMod p) = b₂) :
@@ -95,10 +104,11 @@ private lemma slash_lowerShear_congr {G : ℍ → ℂ} {ψ : (ZMod N)ˣ →* ℂ
   · rw [lowerShear_one_one, lowerShear_one_one]
     linear_combination (N / p : ℕ) * hy + y * hMp
 
-/-- **A matrix of `Γ₀(N)` permutes the right `Γ₁(N)`-cosets of the `lowerShear` matrices.** Let
-`g ∈ Γ₀(N)` have lower-right entry `d = 1 + M t`, where `M = N / p`, and let `v` be `d` modulo `p`.
-For `c ≠ 0` modulo `p`, the product `g · !![1, b; c M, c M b + 1]` has, modulo `N`, the lower row of
-the same matrix at `(v c, b + t (v c)⁻¹)`. -/
+/-- *A matrix of $`\Gamma_0(N)` permutes the right $`\Gamma_1(N)`-cosets of the {name}`lowerShear`
+matrices.* Let $`g \in \Gamma_0(N)` have lower-right entry $`d = 1 + M t`, where $`M = N / p`, and
+let {lean}`v` be $`d` modulo {lean}`p`. For $`c \ne 0` modulo {lean}`p`, the product
+$`g \cdot \begin{pmatrix} 1 & b \\ c M & c M b + 1 \end{pmatrix}` has, modulo {lean}`N`, the lower
+row of the same matrix at $`(v c, b + t (v c)^{-1})`. -/
 private lemma slash_mul_lowerShear [Fact p.Prime] (hpN : p ∣ N) {G : ℍ → ℂ}
     {ψ : (ZMod N)ˣ →* ℂˣ}
     (hG : G ∈ functionCharSpace k ψ)
@@ -127,11 +137,12 @@ private lemma slash_mul_lowerShear [Fact p.Prime] (hpN : p ∣ N) {G : ℍ → �
   · linear_combination hz - (M : ℤ) * hy₁ - y₁ * hMp
   · linear_combination b.val * hz + ht - (M : ℤ) * hy₂ - y₂ * hMp
 
-/-- **The terms with `c ≠ 0` cancel.** Let `G` have nebentypus `ψ` for `Γ₀(N)`, and let `u` be a
-unit modulo `N` that is `1` modulo `M = N / p` with `ψ(u) ≠ 1`. Then the sum of the slashes of `G`
-by `!![1, b; c M, c M b + 1]` over `c ≠ 0` and `b` modulo `p` vanishes: a matrix of `Γ₀(N)` with
-lower-right entry `u` permutes their right `Γ₁(N)`-cosets (`slash_mul_lowerShear`) and multiplies
-`G` by `ψ(u)`. -/
+/-- *The terms with $`c \ne 0` cancel.* Let {lean}`G` have nebentypus {lean}`ψ` for $`\Gamma_0(N)`,
+and let {lean}`u` be a unit modulo {lean}`N` that is $`1` modulo $`M = N / p` with $`\psi(u) \ne 1`.
+Then the sum of the slashes of {lean}`G` by
+$`\begin{pmatrix} 1 & b \\ c M & c M b + 1 \end{pmatrix}` over $`c \ne 0` and $`b` modulo {lean}`p`
+vanishes: a matrix of $`\Gamma_0(N)` with lower-right entry {lean}`u` permutes their right
+$`\Gamma_1(N)`-cosets ({name}`slash_mul_lowerShear`) and multiplies {lean}`G` by $`\psi(u)`. -/
 private lemma sum_slash_lowerShear_eq_zero [Fact p.Prime] (hpN : p ∣ N) {G : ℍ → ℂ}
     {ψ : (ZMod N)ˣ →* ℂˣ}
     (hG : G ∈ functionCharSpace k ψ)
@@ -184,8 +195,11 @@ private lemma sum_slash_lowerShear_eq_zero [Fact p.Prime] (hpN : p ∣ N) {G : �
   exact (smul_eq_zero.mp h0).resolve_left
     (sub_ne_zero.mpr fun h ↦ hψ (Units.val_eq_one.mp h))
 
-/-- **The matrix identity** `α_b W α_{b'} = p · W · !![1, b'; -b M, 1 - b M b']` in `GL(2, ℝ)`,
-where `α_b = !![1, b; 0, p]` is a `U_p` representative, `W = !![0, -1; N, 0]` and `M = N / p`. -/
+/-- *The matrix identity*
+$`\alpha_b W \alpha_{b'} = p \cdot W \cdot \begin{pmatrix} 1 & b' \\ -b M & 1 - b M b' \end{pmatrix}`
+in $`\operatorname{GL}(2, \mathbb{R})`, where
+$`\alpha_b = \begin{pmatrix} 1 & b \\ 0 & p \end{pmatrix}` is a $`U_p` representative,
+{forward_lean}`W = !![0, -1; N, 0]` and $`M = N / p`. -/
 private lemma map_upperTriRep_mul_frickeGL_mul_map_upperTriRep [NeZero N] [NeZero p] {M : ℕ}
     (hMp : M * p = N) (b b' : Fin p) :
     Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ) (upperTriRep p b) * frickeGL ℝ N *
@@ -200,8 +214,9 @@ private lemma map_upperTriRep_mul_frickeGL_mul_map_upperTriRep [NeZero N] [NeZer
       Matrix.GeneralLinearGroup.val_map_apply, Matrix.SpecialLinearGroup.mapGL_coe_matrix,
       Matrix.vecMul, dotProduct, ← hMp'] <;> ring
 
-/-- `U_p (U_p F ∣[k] W) = p ^ (k - 1) • (F ∣[k] W)` on functions, when `F ∣[k] W` has a
-nebentypus `ψ` for `Γ₀(N)` that is not trivial on the units that are `1` modulo `N / p`. -/
+/-- $`U_p(U_p(F) \mid[k] W) = p^{k - 1} \cdot (F \mid[k] W)` on functions, when $`F \mid[k] W` has a
+nebentypus {lean}`ψ` for $`\Gamma_0(N)` that is not trivial on the units that are $`1` modulo
+$`N / p`. -/
 private lemma heckeSlashUpperTri_slash_frickeGL_heckeSlashUpperTri [NeZero N] [Fact p.Prime]
     (hpN : p ∣ N) {F : ℍ → ℂ} {ψ : (ZMod N)ˣ →* ℂˣ}
     (hG : F ∣[k] frickeGL ℝ N ∈ functionCharSpace k ψ)
@@ -261,14 +276,15 @@ private lemma heckeSlashUpperTri_slash_frickeGL_heckeSlashUpperTri [NeZero N] [F
           sum_slash_lowerShear_eq_zero hpN hG hu hψ, add_zero, smul_smul,
           ← zpow_add_one₀ hp0, show k - 2 + 1 = k - 1 by ring]
 
-/-- **`U_p 𝒲_N U_p = p ^ (k - 1) 𝒲_N` on `S_k(N, χ)`** when the nebentypus `χ` is not defined
-modulo `N / p`, for a prime `p ∣ N`. Here `U_p` is the bad-prime Hecke operator and `𝒲_N` the
-normalized Fricke operator.
+/-- *$`U_p \mathcal{W}_N U_p = p^{k - 1} \mathcal{W}_N` on $`S_k(N, \chi)`* when the nebentypus
+{lean}`χ` is not defined modulo $`N / p`, for a prime $`p \mid N`. Here $`U_p` is the bad-prime
+Hecke operator and $`\mathcal{W}_N` the normalized Fricke operator.
 
-The hypothesis on `χ` says that the `p`-part of its conductor is the full `p`-part of `N`. It cannot
-be dropped: when `p ^ 2 ∣ N` and `χ` is defined modulo `N / p`, `U_p` vanishes on the new part of
-`S_k(N, χ)` (`HeckeRing.GL2.heckeUCuspNat_eq_zero_of_mem_cuspFormsNew_of_sq_dvd`), so the identity
-fails at every nonzero form of that new part. -/
+The hypothesis on {lean}`χ` says that the {lean}`p`-part of its conductor is the full {lean}`p`-part
+of {lean}`N`. It cannot be dropped: when $`p^2 \mid N` and {lean}`χ` is defined modulo $`N / p`,
+$`U_p` vanishes on the new part of $`S_k(N, \chi)`
+({name (scope := "TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.Vanishing")}`HeckeRing.GL2.heckeUCuspNat_eq_zero_of_mem_cuspFormsNew_of_sq_dvd`),
+so the identity fails at every nonzero form of that new part. -/
 theorem heckeUCuspNat_normalizedFrickeOperatorCusp_heckeUCuspNat [NeZero N] (hp : p.Prime)
     (hpN : p ∣ N) {χ : (ZMod N)ˣ →* ℂˣ}
     (hχ : ¬ ∃ χ₀ : (ZMod (N / p))ˣ →* ℂˣ, χ = χ₀.comp (ZMod.unitsMap (Nat.div_dvd_of_dvd hpN)))

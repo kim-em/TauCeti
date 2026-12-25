@@ -20,74 +20,83 @@ import TauCeti.NumberTheory.ModularForms.Parity
 import TauCeti.NumberTheory.ModularForms.SturmBound
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection.FinTwo
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight-one cusp–Eisenstein decomposition with nebentypus
 
-In weight one the Eisenstein series `E₁^{ψ,φ,t}` of the indices `(ψ, φ, t)` of nebentypus `χ`
-(`TauCeti.EisensteinSeries.CharIndex.weightOneForm`) span a complement of the cusp forms in
-`M₁(N, χ)`: this is the decomposition `M₁(N, χ) = S₁(N, χ) ⊕ E₁(N, χ)`
-(`TauCeti.isCompl_weightOneEisensteinSubspace_range_cuspToModFormCharSpace`). At the levels
-`N ∉ {1, 2, 4}` it gives
+In weight one the Eisenstein series $`E_1^{\psi,\varphi,t}` of the indices $`(\psi, \varphi, t)` of
+nebentypus $`\chi` ({name}`TauCeti.EisensteinSeries.CharIndex.weightOneForm`) span a complement of
+the cusp forms in $`M_1(N, \chi)`: this is the decomposition
+$`M_1(N, \chi) = S_1(N, \chi) \oplus E_1(N, \chi)`
+({forward}`TauCeti.isCompl_weightOneEisensteinSubspace_range_cuspToModFormCharSpace`). At the levels
+$`N \notin \{1, 2, 4\}` it gives
 
-`2 dim M₁(Γ₁(N)) = 2 dim S₁(Γ₁(N)) + ε∞(Γ₁(N))`,
+$`2 \dim M_1(\Gamma_1(N)) = 2 \dim S_1(\Gamma_1(N)) + \varepsilon_\infty(\Gamma_1(N))`,
 
-where `ε∞(Γ₁(N))` is the number of cusps of `Γ₁(N)`.
+where $`\varepsilon_\infty(\Gamma_1(N))` is the number of cusps of $`\Gamma_1(N)`.
 
 The series are known to span a space of half the number of indices
-(`TauCeti.EisensteinSeries.two_mul_finrank_span_range_weightOneForm`), and a subspace of `M₁`
-meeting the cusp forms only in `0` has at most that dimension
-(`TauCeti.ModularForm.two_mul_finrank_le_card_cuspOrbit_of_disjoint`). So the decomposition comes
-down to directness: a combination of the series that is a cusp form is zero. That is the
+({name}`TauCeti.EisensteinSeries.two_mul_finrank_span_range_weightOneForm`), and a subspace of
+$`M_1` meeting the cusp forms only in $`0` has at most that dimension
+({name}`TauCeti.ModularForm.two_mul_finrank_le_card_cuspOrbit_of_disjoint`). So the decomposition
+comes down to directness: a combination of the series that is a cusp form is zero. That is the
 linear independence of the constant-term vectors of the series
-(`TauCeti.EisensteinSeries.CharIndex.linearIndependent_constantTerms_weightOneForm`), proved as
-follows.
+({forward}`TauCeti.EisensteinSeries.CharIndex.linearIndependent_constantTerms_weightOneForm`),
+proved as follows.
 
-Each series equals the series of the exchanged index (`CharIndex.weightOneForm_swap`), so it
-suffices to take the indices whose first character `ψ` is even. At the cusp `1 / c` the constant
-term of `E₁^{ψ,φ,t}` (`TauCeti.EisensteinSeries.constantTermAt_charE1MFRaise`) is
+Each series equals the series of the exchanged index
+({name (full := TauCeti.EisensteinSeries.CharIndex.weightOneForm_swap)}`CharIndex.weightOneForm_swap`),
+so it suffices to take the indices whose first character $`\psi` is even. At the cusp $`1 / c` the
+constant term of $`E_1^{\psi,\varphi,t}`
+({name}`TauCeti.EisensteinSeries.constantTermAt_charE1MFRaise`) is
 
-`A · P_{ψ,φ,t}(c) - B · P_{φ,ψ,t}(c)`, with `A ≠ 0`, where
-`P_{ψ,φ,t}(c) = (g / t) · [v ∣ c / g] · ψ(-c / (g v)) · φ⁻¹(t / g)` and `g = gcd(c, t)`.
+$`A \cdot P_{\psi,\varphi,t}(c) - B \cdot P_{\varphi,\psi,t}(c)`, with $`A \ne 0`, where
+$`P_{\psi,\varphi,t}(c) = (g / t) \cdot [v \mid c / g] \cdot \psi(-c / (g v)) \cdot \varphi^{-1}(t / g)`
+and $`g = \gcd(c, t)`.
 
-* Replacing `c` by `c m` with `m` prime to `N` multiplies `P_{ψ,φ,t}` by `ψ(m)` and `P_{φ,ψ,t}`
-  by `φ(m)`. By orthogonality of the characters modulo `N`, a vanishing combination therefore
-  vanishes on the part attached to each even character `ψ`. The terms `P_{φ,ψ,t}` drop out there,
-  since `φ` is odd. Inside a fixed nebentypus, `ψ` determines `φ`, so only the raising parameter
-  `t` still varies.
-* The profiles `P_t = P_{ψ,φ,t}` for distinct `t` are linearly independent. For `s ≥ 1` put
-  `Λ_s(H) = ∑_{d ∣ s squarefree} μ(d) ψ(d) H(v s / d)`. Raising the `p`-adic valuation of `c`
-  beyond that of `t v` multiplies `P_t(c)` by `ψ(p)`, so `Λ_s(P_t) = 0` unless `s ∣ t`. Moreover
-  `Λ_t(P_t) = ψ(-1) ∏_{p ∣ t} (1 - ψ(p) φ⁻¹(p) / p) ≠ 0`. Applying `Λ_t` for the largest `t`
-  carrying a nonzero coefficient shows that coefficient is zero.
+* Replacing $`c` by $`c m` with $`m` prime to $`N` multiplies $`P_{\psi,\varphi,t}` by $`\psi(m)`
+  and $`P_{\varphi,\psi,t}` by $`\varphi(m)`. By orthogonality of the characters modulo $`N`, a
+  vanishing combination therefore vanishes on the part attached to each even character $`\psi`. The
+  terms $`P_{\varphi,\psi,t}` drop out there, since $`\varphi` is odd. Inside a fixed nebentypus,
+  $`\psi` determines $`\varphi`, so only the raising parameter $`t` still varies.
+* The profiles $`P_t = P_{\psi,\varphi,t}` for distinct $`t` are linearly independent. For
+  $`s \ge 1` put $`\Lambda_s(H) = \sum_{d \mid s \text{ squarefree}} \mu(d) \psi(d) H(v s / d)`.
+  Raising the $`p`-adic valuation of $`c` beyond that of $`t v` multiplies $`P_t(c)` by $`\psi(p)`,
+  so $`\Lambda_s(P_t) = 0` unless $`s \mid t`. Moreover
+  $`\Lambda_t(P_t) = \psi(-1) \prod_{p \mid t} (1 - \psi(p) \varphi^{-1}(p) / p) \ne 0`. Applying
+  $`\Lambda_t` for the largest $`t` carrying a nonzero coefficient shows that coefficient is zero.
 
 Diamond–Shurman obtain the upper bound on the dimension from the Riemann–Roch theorem. Here it
 comes instead from the quadratic relation between constant terms of weight-one forms
-(`TauCeti.NumberTheory.ModularForms.Cusps.Weight.One`).
+({module}`TauCeti.NumberTheory.ModularForms.Cusps.Weight.One`).
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.CharIndex.linearIndependent_constantTerms_weightOneForm`: the
-  constant-term vectors of the series of nebentypus `χ` with even first character are linearly
+* {forward}`TauCeti.EisensteinSeries.CharIndex.linearIndependent_constantTerms_weightOneForm`: the
+  constant-term vectors of the series of nebentypus $`\chi` with even first character are linearly
   independent.
-* `TauCeti.disjoint_weightOneEisensteinSubspace_range_cuspToModFormCharSpace`: directness,
-  `E₁(N, χ) ∩ S₁(N, χ) = 0`.
-* `TauCeti.EisensteinSeries.isCompl_span_range_weightOneForm_cuspFormSubmodule`: the series span a
-  complement of the cusp forms in `M₁(Γ₁(N))`.
-* `two_mul_finrank_weight_one_modularForm_Gamma1_eq_two_mul_finrank_cuspForm_add_card_cuspOrbit`,
-  in the namespace `TauCeti`: `2 dim M₁(Γ₁(N)) = 2 dim S₁(Γ₁(N)) + ε∞(Γ₁(N))` for
-  `N ∉ {1, 2, 4}`.
-* `TauCeti.weightOneEisensteinSubspace_eq_comap_span_range_weightOneForm`: the weight-one
-  Eisenstein subspace of `M₁(N, χ)` consists of the forms of nebentypus `χ` in the span of all the
-  series.
-* `TauCeti.isCompl_weightOneEisensteinSubspace_range_cuspToModFormCharSpace`: the weight-one
-  cusp–Eisenstein decomposition `M₁(N, χ) = S₁(N, χ) ⊕ E₁(N, χ)`.
+* {forward}`TauCeti.disjoint_weightOneEisensteinSubspace_range_cuspToModFormCharSpace`: directness,
+  $`E_1(N, \chi) \cap S_1(N, \chi) = 0`.
+* {forward}`TauCeti.EisensteinSeries.isCompl_span_range_weightOneForm_cuspFormSubmodule`: the series
+  span a complement of the cusp forms in $`M_1(\Gamma_1(N))`.
+* {forward (full := TauCeti.two_mul_finrank_weight_one_modularForm_Gamma1_eq_two_mul_finrank_cuspForm_add_card_cuspOrbit)}`two_mul_finrank_weight_one_modularForm_Gamma1_eq_two_mul_finrank_cuspForm_add_card_cuspOrbit`,
+  in the namespace TauCeti:
+  $`2 \dim M_1(\Gamma_1(N)) = 2 \dim S_1(\Gamma_1(N)) + \varepsilon_\infty(\Gamma_1(N))` for
+  $`N \notin \{1, 2, 4\}`.
+* {forward}`TauCeti.weightOneEisensteinSubspace_eq_comap_span_range_weightOneForm`: the weight-one
+  Eisenstein subspace of $`M_1(N, \chi)` consists of the forms of nebentypus $`\chi` in the span of
+  all the series.
+* {forward}`TauCeti.isCompl_weightOneEisensteinSubspace_range_cuspToModFormCharSpace`: the
+  weight-one cusp–Eisenstein decomposition $`M_1(N, \chi) = S_1(N, \chi) \oplus E_1(N, \chi)`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.8,
-  Theorem 4.8.1, and §3.8 for the cusps of `Γ₁(N)`.
-* [T. Miyake, *Modular forms*][miyake1989], §7.1.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.8,
+  Theorem 4.8.1, and §3.8 for the cusps of $`\Gamma_1(N)`.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §7.1.
 -/
 
 public noncomputable section
@@ -104,14 +113,16 @@ section Profile
 
 variable {u v : ℕ} (ψ : DirichletCharacter ℂ u) (φ : DirichletCharacter ℂ v)
 
-/-- The part of the constant term of `E₁^{ψ,φ,t}` at the cusp `1 / c` that carries the
-character `ψ`: `(g / t) · [v ∣ c / g] · ψ(-c / (g v)) · φ⁻¹(t / g)` with `g = gcd(c, t)`. -/
+/-- The part of the constant term of $`E_1^{\psi,\varphi,t}` at the cusp $`1 / c` that carries the
+character {lean}`ψ`:
+$`(g / t) \cdot [v \mid c / g] \cdot \psi(-c / (g v)) \cdot \varphi^{-1}(t / g)` with
+$`g = \gcd(c, t)`. -/
 private def profile (t c : ℕ) : ℂ :=
   (c.gcd t : ℂ) / t * if v ∣ c / c.gcd t then
     ψ (-((c / c.gcd t / v : ℕ) : ZMod u)) * φ⁻¹ ((t / c.gcd t : ℕ) : ZMod v) else 0
 
-/-- Multiplying `c` by `m` multiplies the profile by `ψ(m)`, as long as this does not change the
-gcd of `c` with `t v`. -/
+/-- Multiplying {lean}`c` by {lean}`m` multiplies the profile by $`\psi(m)`, as long as this does
+not change the gcd of {lean}`c` with $`t v`. -/
 private theorem profile_mul [NeZero v] {t c m : ℕ} (h : (t * v).gcd (c * m) = (t * v).gcd c) :
     profile ψ φ t (c * m) = ψ m * profile ψ φ t c := by
   have hg : (c * m).gcd t = c.gcd t := by
@@ -138,7 +149,8 @@ private theorem profile_mul [NeZero v] {t c m : ℕ} (h : (t * v).gcd (c * m) = 
     ring
   · simp [hv, hiff.not.mpr hv]
 
-/-- The profile at `c = v t / d` for a divisor `d` of `t` is `ψ(-1) φ⁻¹(d) / d`. -/
+/-- The profile at $`c = v t / d` for a divisor {lean}`d` of {lean}`t` is
+$`\psi(-1) \varphi^{-1}(d) / d`. -/
 private theorem profile_mul_div [NeZero v] {t d : ℕ} (ht : t ≠ 0) (hd : d ∣ t) :
     profile ψ φ t (v * (t / d)) = ψ (-1) * (φ⁻¹ d / d) := by
   obtain ⟨e, rfl⟩ := hd
@@ -172,8 +184,9 @@ private theorem profile_mul_div [NeZero v] {t d : ℕ} (ht : t ≠ 0) (hd : d �
       MulChar.map_nonunit _ fun h ↦ hvd ((ZMod.isUnit_iff_coprime d v).mp h).symm
     simp [hndvd, hφ]
 
-/-- The separating functional `Λ_s(H) = ∑_{d ∣ s squarefree} μ(d) ψ(d) H(v s / d)`, written as a
-sum over the sets of prime factors of `s`. -/
+/-- The separating functional
+$`\Lambda_s(H) = \sum_{d \mid s \text{ squarefree}} \mu(d) \psi(d) H(v s / d)`, written as a sum
+over the sets of prime factors of {lean}`s`. -/
 private def separator (v s : ℕ) (H : ℕ → ℂ) : ℂ :=
   ∑ D ∈ s.primeFactors.powerset, (∏ p ∈ D, -ψ p) * H (v * (s / ∏ p ∈ D, p))
 
@@ -186,7 +199,7 @@ private theorem separator_sum {s : ℕ} {T : Finset ℕ} (l : ℕ → ℂ) (H : 
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
 
-/-- `Λ_t(P_t) = ψ(-1) ∏_{p ∣ t} (1 - ψ(p) φ⁻¹(p) / p)`. -/
+/-- $`\Lambda_t(P_t) = \psi(-1) \prod_{p \mid t} (1 - \psi(p) \varphi^{-1}(p) / p)`. -/
 private theorem separator_profile_self [NeZero v] {t : ℕ} (ht : t ≠ 0) :
     separator ψ v t (profile ψ φ t) =
       ψ (-1) * ∏ p ∈ t.primeFactors, (1 - ψ p * φ⁻¹ p / p) := by
@@ -201,8 +214,8 @@ private theorem separator_profile_self [NeZero v] {t : ℕ} (ht : t ≠ 0) :
   rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, ← Finset.prod_add]
   simp_rw [neg_add_eq_sub]
 
-/-- `Λ_s(P_t) = 0` unless `s ∣ t`: at a prime `p` dividing `s` more often than `t`, the terms of
-`d` and `d p` cancel. -/
+/-- $`\Lambda_s(P_t) = 0` unless $`s \mid t`: at a prime $`p` dividing {lean}`s` more often than
+{lean}`t`, the terms of $`d` and $`d p` cancel. -/
 private theorem separator_profile_of_not_dvd [NeZero v] {s t : ℕ} (hs : s ≠ 0) (ht : t ≠ 0)
     (h : ¬ s ∣ t) : separator ψ v s (profile ψ φ t) = 0 := by
   obtain ⟨p, hp⟩ : ∃ p, t.factorization p < s.factorization p := by
@@ -251,7 +264,7 @@ private theorem separator_profile_of_not_dvd [NeZero v] {s t : ℕ} (hs : s ≠ 
   rw [hw', hw'', ← mul_assoc, profile_mul ψ φ hgcd]
   ring
 
-/-- **The profiles of distinct raising parameters are linearly independent.** -/
+/-- *The profiles of distinct raising parameters are linearly independent.* -/
 private theorem eq_zero_of_forall_sum_profile_eq_zero [NeZero v] {T : Finset ℕ} (hT : 0 ∉ T)
     {l : ℕ → ℂ} (h : ∀ c, ∑ t ∈ T, l t * profile ψ φ t c = 0) : ∀ t ∈ T, l t = 0 := by
   by_contra! hne
@@ -282,13 +295,14 @@ private theorem eq_zero_of_forall_sum_profile_eq_zero [NeZero v] {T : Finset ℕ
 
 end Profile
 
-/-! ### Constant terms at the cusps `1 / c` -/
+/-! ### Constant terms at the cusps $`1 / c` -/
 
-/-- The matrix `!![1, 0; c, 1]`, which represents the cusp `1 / c`. -/
+/-- The matrix {lean}`!![1, 0; c, 1]`, which represents the cusp $`1 / c`. -/
 private def lowerUnipotent (c : ℕ) : SL(2, ℤ) :=
   Matrix.SpecialLinearGroup.transvection (one_ne_zero : (1 : Fin 2) ≠ 0) (c : ℤ)
 
-/-- The constant term of `E₁^{ψ,φ,t}` at the cusp `1 / c` in terms of the two profiles. -/
+/-- The constant term of $`E_1^{\psi,\varphi,t}` at the cusp $`1 / c` in terms of the two profiles.
+-/
 private theorem constantTermAt_lowerUnipotent_charE1MFRaise {u v N : ℕ} [NeZero u] [NeZero v]
     [NeZero N] (ψ : DirichletCharacter ℂ u) (φ : DirichletCharacter ℂ v) (hψ : ψ.IsPrimitive)
     (hφ : φ.IsPrimitive) {t : ℕ} (htuv : t * (u * v) ∣ N) (c : ℕ) :
@@ -314,7 +328,7 @@ namespace CharIndex
 
 variable {N k : ℕ} [NeZero N]
 
-/-- A function of the two characters of an index sees only their raises to level `N`. -/
+/-- A function of the two characters of an index sees only their raises to level {lean}`N`. -/
 private theorem apply_eq_of_changeLevel_eq {α : Sort*}
     (F : ∀ {u v : ℕ}, DirichletCharacter ℂ u → DirichletCharacter ℂ v → α) {a b : CharIndex N k}
     (hpsi : a.psi.changeLevel a.u_dvd = b.psi.changeLevel b.u_dvd)
@@ -342,8 +356,8 @@ private theorem phi_changeLevel_eq_of_nebentypus_eq {a b : CharIndex N k}
   rw [hpsi] at h
   exact mul_left_cancel h
 
-/-- The constant term of the weight-one series of an index at the cusp `1 / c`: a nonzero
-multiple of the profile of `(ψ, φ, t)` minus a multiple of the profile of `(φ, ψ, t)`. -/
+/-- The constant term of the weight-one series of an index at the cusp $`1 / c`: a nonzero multiple
+of the profile of $`(\psi, \varphi, t)` minus a multiple of the profile of $`(\varphi, \psi, t)`. -/
 private theorem exists_constantTermAt_lowerUnipotent_weightOneForm (a : CharIndex N 1) :
     ∃ A B : ℂ, A ≠ 0 ∧ ∀ c : ℕ, constantTermAt (lowerUnipotent c) a.weightOneForm =
       A * profile a.psi a.phi a.t c - B * profile a.phi a.psi a.t c := by
@@ -367,9 +381,9 @@ private theorem exists_constantTermAt_lowerUnipotent_weightOneForm (a : CharInde
   ring
 
 open Classical in
-/-- **Separating the characters.** If a combination of the constant terms at the cusps `1 / c`
-of the series with even first character vanishes for every `c`, then so does the combination of
-the profiles of the indices whose first character raises to a given even character `ρ`. -/
+/-- *Separating the characters.* If a combination of the constant terms at the cusps $`1 / c` of the
+series with even first character vanishes for every {lean}`c`, then so does the combination of the
+profiles of the indices whose first character raises to a given even character {name}`ρ`. -/
 private theorem sum_profile_filter_eq_zero {χ : (ZMod N)ˣ →* ℂˣ}
     {s : Finset {a : CharIndex N 1 // a.nebentypus = χ ∧ a.psi (-1) = 1}}
     {g : {a : CharIndex N 1 // a.nebentypus = χ ∧ a.psi (-1) = 1} → ℂ}
@@ -433,10 +447,11 @@ private theorem sum_profile_filter_eq_zero {χ : (ZMod N)ˣ →* ℂˣ}
   refine Eq.trans (Finset.sum_congr rfl fun a _ ↦ ?_) hsum
   split_ifs <;> ring
 
-/-- **Independence of the constant terms of the weight-one Eisenstein series.** The
-constant-term vectors `γ ↦ constantTermAt γ E₁^{ψ,φ,t}` of the indices of nebentypus `χ` whose
-first character is even are linearly independent. Every series of nebentypus `χ` is one of
-these, since `E₁^{ψ,φ,t} = E₁^{φ,ψ,t}` and exactly one of `ψ` and `φ` is even. -/
+/-- *Independence of the constant terms of the weight-one Eisenstein series.* The constant-term
+vectors $`\gamma \mapsto \operatorname{constantTermAt}(\gamma, E_1^{\psi,\varphi,t})` of the indices
+of nebentypus {lean}`χ` whose first character is even are linearly independent. Every series of
+nebentypus {lean}`χ` is one of these, since $`E_1^{\psi,\varphi,t} = E_1^{\varphi,\psi,t}` and
+exactly one of $`\psi` and $`\varphi` is even. -/
 theorem linearIndependent_constantTerms_weightOneForm (χ : (ZMod N)ˣ →* ℂˣ) :
     LinearIndependent ℂ fun a : {a : CharIndex N 1 // a.nebentypus = χ ∧ a.psi (-1) = 1} ↦
       constantTerms a.val.weightOneForm := by
@@ -491,7 +506,7 @@ open TauCeti.EisensteinSeries
 
 variable {N : ℕ} [NeZero N]
 
-/-- The weight-one Eisenstein subspace of `M₁(N, χ)` is spanned by the series of the indices
+/-- The weight-one Eisenstein subspace of $`M_1(N, \chi)` is spanned by the series of the indices
 whose first character is even. -/
 private theorem weightOneEisensteinSubspace_le_span (χ : (ZMod N)ˣ →* ℂˣ) :
     weightOneEisensteinSubspace χ ≤ Submodule.span ℂ (Set.range
@@ -511,8 +526,8 @@ private theorem weightOneEisensteinSubspace_le_span (χ : (ZMod N)ˣ →* ℂˣ)
     rw [hE]
     exact Submodule.subset_span ⟨⟨a.swap, a.nebentypus_swap.trans hχ, hphi⟩, rfl⟩
 
-/-- **Directness of the weight-one cusp–Eisenstein decomposition**: a form of the weight-one
-Eisenstein subspace of `M₁(N, χ)` that is a cusp form is zero. -/
+/-- *Directness of the weight-one cusp–Eisenstein decomposition*: a form of the weight-one
+Eisenstein subspace of $`M_1(N, \chi)` that is a cusp form is zero. -/
 theorem disjoint_weightOneEisensteinSubspace_range_cuspToModFormCharSpace
     (χ : (ZMod N)ˣ →* ℂˣ) :
     Disjoint (weightOneEisensteinSubspace χ) (LinearMap.range (cuspToModFormCharSpace 1 χ)) := by
@@ -520,8 +535,8 @@ theorem disjoint_weightOneEisensteinSubspace_range_cuspToModFormCharSpace
   refine (Submodule.range_ker_disjoint ?_).mono_left (weightOneEisensteinSubspace_le_span χ)
   simpa [Function.comp_def] using CharIndex.linearIndependent_constantTerms_weightOneForm χ
 
-/-- The weight-one Eisenstein subspace of `M₁(N, χ)` consists of the forms of nebentypus `χ` in the
-span of all the weight-one Eisenstein series in `M₁(Γ₁(N))`. -/
+/-- The weight-one Eisenstein subspace of $`M_1(N, \chi)` consists of the forms of nebentypus
+{lean}`χ` in the span of all the weight-one Eisenstein series in $`M_1(\Gamma_1(N))`. -/
 theorem weightOneEisensteinSubspace_eq_comap_span_range_weightOneForm (χ : (ZMod N)ˣ →* ℂˣ) :
     weightOneEisensteinSubspace χ =
       (Submodule.span ℂ (Set.range (CharIndex.weightOneForm (N := N)))).comap
@@ -546,7 +561,8 @@ namespace TauCeti.EisensteinSeries
 variable {N : ℕ} [NeZero N]
 
 /-- The diamond operators preserve the span of the weight-one Eisenstein series in
-`M₁(Γ₁(N))`: each series has a nebentypus, so it is an eigenform of every diamond operator. -/
+$`M_1(\Gamma_1(N))`: each series has a nebentypus, so it is an eigenform of every diamond operator.
+-/
 theorem diamondOp_mem_span_range_weightOneForm (d : (ZMod N)ˣ)
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) 1}
     (hf : f ∈ Submodule.span ℂ (Set.range (CharIndex.weightOneForm (N := N)))) :
@@ -559,8 +575,8 @@ theorem diamondOp_mem_span_range_weightOneForm (d : (ZMod N)ˣ)
     a.weightOneForm_mem_modFormCharSpace]
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨a, rfl⟩)
 
-/-- The span of the weight-one Eisenstein series meets the cusp forms of `M₁(Γ₁(N))` only in
-`0`: both are stable under the diamond operators, so this reduces to directness for each
+/-- The span of the weight-one Eisenstein series meets the cusp forms of $`M_1(\Gamma_1(N))` only in
+$`0`: both are stable under the diamond operators, so this reduces to directness for each
 nebentypus. -/
 private theorem disjoint_span_range_weightOneForm_cuspFormSubmodule :
     Disjoint (Submodule.span ℂ (Set.range (CharIndex.weightOneForm (N := N))))
@@ -584,10 +600,10 @@ private theorem disjoint_span_range_weightOneForm_cuspFormSubmodule :
     ((mem_range_cuspToModFormCharSpace_iff 1 χ _).mpr hfS))
 
 variable (N) in
-/-- A subspace of `M₁(Γ₁(N))` meeting the cusp forms only in `0` has at most half as many
-dimensions as there are indices. Away from the levels `1`, `2` and `4` the indices are as many as
-the cusps. At the levels `1` and `2` every form vanishes in odd weight, and at the level `4` the
-irregular cusp `1/2` carries no constant term. -/
+/-- A subspace of $`M_1(\Gamma_1(N))` meeting the cusp forms only in $`0` has at most half as many
+dimensions as there are indices. Away from the levels $`1`, $`2` and $`4` the indices are as many as
+the cusps. At the levels $`1` and $`2` every form vanishes in odd weight, and at the level $`4` the
+irregular cusp $`1/2` carries no constant term. -/
 private theorem two_mul_finrank_le_card_of_disjoint
     {V : Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) 1)}
     (hV : Disjoint V (cuspFormSubmodule ((Gamma1 N).map (mapGL ℝ)) 1)) :
@@ -609,7 +625,8 @@ private theorem two_mul_finrank_le_card_of_disjoint
         h.elim (fun h ↦ .inl ⟨1, h⟩) fun h ↦
           .inr (constantTermAt_eq_zero_of_odd_of_Gamma1_four h odd_one)) hV
 
-/-- **The weight-one Eisenstein series span a complement of the cusp forms** in `M₁(Γ₁(N))`. -/
+/-- *The weight-one Eisenstein series span a complement of the cusp forms* in $`M_1(\Gamma_1(N))`.
+-/
 theorem isCompl_span_range_weightOneForm_cuspFormSubmodule :
     IsCompl (Submodule.span ℂ (Set.range (CharIndex.weightOneForm (N := N))))
       (cuspFormSubmodule ((Gamma1 N).map (mapGL ℝ)) 1) := by
@@ -635,9 +652,9 @@ open TauCeti.EisensteinSeries
 
 variable {N : ℕ} [NeZero N]
 
-/-- **The weight-one cusp–Eisenstein decomposition of `M₁(N, χ)`** (Diamond–Shurman,
-Theorem 4.8.1): the span of the weight-one Eisenstein series of nebentypus `χ` is a complement of
-the image of `S₁(N, χ)` in `M₁(N, χ)`. -/
+/-- *The weight-one cusp–Eisenstein decomposition of $`M_1(N, \chi)`* (Diamond–Shurman, Theorem
+4.8.1): the span of the weight-one Eisenstein series of nebentypus {lean}`χ` is a complement of the
+image of $`S_1(N, \chi)` in $`M_1(N, \chi)`. -/
 theorem isCompl_weightOneEisensteinSubspace_range_cuspToModFormCharSpace
     (χ : (ZMod N)ˣ →* ℂˣ) :
     IsCompl (weightOneEisensteinSubspace χ) (LinearMap.range (cuspToModFormCharSpace 1 χ)) := by
@@ -646,9 +663,9 @@ theorem isCompl_weightOneEisensteinSubspace_range_cuspToModFormCharSpace
     isCompl_span_range_weightOneForm_cuspFormSubmodule
     (fun d _ hf ↦ diamondOp_mem_span_range_weightOneForm d hf) χ
 
-/-- **The weight-one Eisenstein part of the dimension of `M₁(Γ₁(N))`**: at a level
-`N ∉ {1, 2, 4}`, twice the dimension of `M₁(Γ₁(N))` exceeds twice that of `S₁(Γ₁(N))` by the
-number `ε∞(Γ₁(N))` of cusps of `Γ₁(N)`. -/
+/-- *The weight-one Eisenstein part of the dimension of $`M_1(\Gamma_1(N))`*: at a level
+$`N \notin \{1, 2, 4\}`, twice the dimension of $`M_1(\Gamma_1(N))` exceeds twice that of
+$`S_1(\Gamma_1(N))` by the number $`\varepsilon_\infty(\Gamma_1(N))` of cusps of $`\Gamma_1(N)`. -/
 theorem two_mul_finrank_weight_one_modularForm_Gamma1_eq_two_mul_finrank_cuspForm_add_card_cuspOrbit
     (hN : 2 < N) (hN4 : N ≠ 4) :
     2 * Module.finrank ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) 1) =

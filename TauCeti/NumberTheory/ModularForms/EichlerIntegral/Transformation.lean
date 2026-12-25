@@ -10,55 +10,62 @@ public import TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Integral
 import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transformation law of the Eichler integral
 
-Let `f` be a cusp form of weight `k = n + 2` and `E_f = E_{n+1} f` its Eichler integral
-(`TauCeti.eichlerIntegral`), which by `TauCeti.CuspFormClass.eichlerIntegral_eq_integral` is
+Let $`f` be a cusp form of weight $`k = n + 2` and $`E_f = E_{n+1} f` its Eichler integral
+({name}`TauCeti.eichlerIntegral`), which by
+{name}`TauCeti.CuspFormClass.eichlerIntegral_eq_integral` is
 
-`E_f(τ) = (-2πi)ⁿ⁺¹ / n! · ∫_τ^{i∞} f(z) (z - τ)ⁿ dz`.
+$`E_f(\tau) = \frac{(-2\pi i)^{n+1}}{n!} \int_\tau^{i\infty} f(z) (z - \tau)^n \, dz`.
 
-This file proves that `E_f` transforms in weight `2 - k = -n` up to a **period polynomial**: for
-`σ ∈ SL(2, ℤ)`,
+This file proves that $`E_f` transforms in weight $`2 - k = -n` up to a *period polynomial*: for
+$`\sigma \in \operatorname{SL}(2, \mathbb{Z})`,
 
-`(E_f ∣[-n] σ)(τ) = E_{f ∣[k] σ}(τ) - (-2πi)ⁿ⁺¹ / n! · ∫_{σ⁻¹ • ∞}^{i∞} (f ∣[k] σ)(z) (z - τ)ⁿ dz`,
+$`(E_f \mid[-n] \sigma)(\tau) = E_{f \mid[k] \sigma}(\tau) - \frac{(-2\pi i)^{n+1}}{n!} \int_{\sigma^{-1} \cdot \infty}^{i\infty} (f \mid[k] \sigma)(z) (z - \tau)^n \, dz`,
 
-where the last integral is a period of `f ∣[k] σ` along the geodesic between two cusps, and so,
-by `TauCeti.ModularSymbols.cuspIntegral_mul_sub_pow`, a polynomial in `τ` of degree at most `n`
-whose coefficients are the periods `∫ (f ∣[k] σ)(z) zʲ dz`. The proof substitutes `z ↦ σ • z` in
-the integral from `σ • τ` to `i∞`: since
-`σ • z - σ • τ = (z - τ) / ((cz + d)(cτ + d))`, this turns `f(z) (z - σ • τ)ⁿ dz` into
-`(cτ + d)⁻ⁿ (f ∣[k] σ)(z) (z - τ)ⁿ dz`, and moves the path to one from `τ` to the cusp `σ⁻¹ • ∞`,
-which is compared with the vertical ray from `τ` by
-`TauCeti.integral_Ioi_slash_eq_add_cuspIntegral`.
+where the last integral is a period of $`f \mid[k] \sigma` along the geodesic between two cusps, and
+so, by {name}`TauCeti.ModularSymbols.cuspIntegral_mul_sub_pow`, a polynomial in $`\tau` of degree at
+most $`n` whose coefficients are the periods $`\int (f \mid[k] \sigma)(z) z^j \, dz`. The proof
+substitutes $`z \mapsto \sigma \cdot z` in the integral from $`\sigma \cdot \tau` to $`i\infty`:
+since $`\sigma \cdot z - \sigma \cdot \tau = \frac{z - \tau}{(cz + d)(c\tau + d)}`, this turns
+$`f(z) (z - \sigma \cdot \tau)^n dz` into
+$`(c\tau + d)^{-n} (f \mid[k] \sigma)(z) (z - \tau)^n \, dz`, and moves the path to one from $`\tau`
+to the cusp $`\sigma^{-1} \cdot \infty`, which is compared with the vertical ray from $`\tau` by
+{name}`TauCeti.integral_Ioi_slash_eq_add_cuspIntegral`.
 
-For `σ` in the level of `f` the form `f ∣[k] σ` is `f` itself, and the law reads
-`E_f ∣[-n] σ - E_f = (period polynomial of f at σ)`. In particular, if the periods of `f` vanish
-then `E_f` is invariant in weight `-n` under the level. This is the first step of the proof that
-a cusp form of weight `k ≥ 2` with vanishing periods is zero (the injectivity of the
-Eichler–Shimura period map): such an `E_f` is then a holomorphic form of nonpositive weight. For
-`σ` outside the level, `f ∣[k] σ` is a cusp form for a conjugate subgroup, and the general law
-compares `E_f ∣[-n] σ` with its Eichler integral, which is what controls `E_f` at the cusp
-`σ • ∞`.
+For $`\sigma` in the level of $`f` the form $`f \mid[k] \sigma` is $`f` itself, and the law reads
+$`E_f \mid[-n] \sigma - E_f = (\text{period polynomial of } f \text{ at } \sigma)`. In particular,
+if the periods of $`f` vanish then $`E_f` is invariant in weight $`-n` under the level. This is the
+first step of the proof that a cusp form of weight $`k \ge 2` with vanishing periods is zero (the
+injectivity of the Eichler–Shimura period map): such an $`E_f` is then a holomorphic form of
+nonpositive weight. For $`\sigma` outside the level, $`f \mid[k] \sigma` is a cusp form for a
+conjugate subgroup, and the general law compares $`E_f \mid[-n] \sigma` with its Eichler integral,
+which is what controls $`E_f` at the cusp $`\sigma \cdot \infty`.
 
 ## Main results
 
-* `TauCeti.CuspFormClass.eichlerIntegral_slash_apply`: the transformation law under
-  `σ ∈ SL(2, ℤ)`, for a cusp form `f'` with `f' = f ∣[k] σ`.
-* `TauCeti.CuspFormClass.eichlerIntegral_slash_apply_of_mem`: the transformation law for `σ` in
-  the level of `f`.
-* `TauCeti.CuspFormClass.eichlerIntegral_slash_eq_of_cuspIntegral_eq_zero`: if the periods
-  `∫_{σ⁻¹ • ∞}^{i∞} f(z) zʲ dz`, `j ≤ n`, vanish, then `E_f ∣[-n] σ = E_f`.
+* {forward}`TauCeti.CuspFormClass.eichlerIntegral_slash_apply`: the transformation law under
+  $`\sigma \in \operatorname{SL}(2, \mathbb{Z})`, for a cusp form $`f'` with
+  $`f' = f \mid[k] \sigma`.
+* {forward}`TauCeti.CuspFormClass.eichlerIntegral_slash_apply_of_mem`: the transformation law for
+  $`\sigma` in the level of $`f`.
+* {forward}`TauCeti.CuspFormClass.eichlerIntegral_slash_eq_of_cuspIntegral_eq_zero`: if the periods
+  $`\int_{\sigma^{-1} \cdot \infty}^{i\infty} f(z) z^j \, dz`, $`j \le n`, vanish, then
+  $`E_f \mid[-n] \sigma = E_f`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §8.2.
-* M. Eichler, *Eine Verallgemeinerung der Abelschen Integrale*, Math. Z. **67** (1957), 267–298.
-* The AINTLIB `LeanModularForms` project, `ModularSymbols/EichlerInjective.lean`
-  (`eichler_slash_invariant`), where the transformation law is proved for the `q`-expansion
-  Eichler integral.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §8.2.
+* M. Eichler, _Eine Verallgemeinerung der Abelschen Integrale_, Math. Z. *67* (1957), 267–298.
+* The AINTLIB LeanModularForms project, file ModularSymbols/EichlerInjective.lean (the source's
+  lemma on slash invariance of the Eichler integral), where the transformation law is proved for the
+  $`q`-expansion Eichler integral.
 -/
 
 public noncomputable section
@@ -72,7 +79,7 @@ namespace TauCeti
 
 variable {Γ : Subgroup (GL (Fin 2) ℝ)} {F : Type*} [FunLike F ℍ ℂ] {k : ℤ} {n : ℕ} {h : ℝ}
 
-/-- The binary form `(X₀ - τ X₁)ⁿ`, whose period integrand is `f(z) (z - τ)ⁿ`. -/
+/-- The binary form $`(X_0 - \tau X_1)^n`, whose period integrand is $`f(z) (z - \tau)^n`. -/
 private def eichlerForm (n : ℕ) (τ : ℂ) : homogeneousSubmodule (Fin 2) ℂ n :=
   ⟨(X 0 - C τ * X 1) ^ n, by
     simpa using ((isHomogeneous_X ℂ (0 : Fin 2)).sub (isHomogeneous_C_mul_X τ 1)).pow n⟩
@@ -82,8 +89,9 @@ private lemma periodIntegrand_eichlerForm (f : ℍ → ℂ) (n : ℕ) (τ : ℂ)
   funext z
   simp [eichlerForm]
 
-/-- Slashing the integrand `f(z) (z - σ • τ)ⁿ` in weight `2` by `σ ∈ SL(2, ℤ)` gives
-`(cτ + d)⁻ⁿ (f ∣[n + 2] σ)(z) (z - τ)ⁿ`. -/
+/-- Slashing the integrand $`f(z) (z - \sigma \cdot \tau)^n` in weight $`2` by
+$`\sigma \in \operatorname{SL}(2, \mathbb{Z})` gives
+$`(c\tau + d)^{-n} (f \mid[n + 2] \sigma)(z) (z - \tau)^n`. -/
 private lemma periodIntegrand_eichlerForm_slash (hk : k = n + 2) (f : ℍ → ℂ) (σ : SL(2, ℤ))
     (τ z : ℍ) :
     (periodIntegrand f (eichlerForm n (σ • τ : ℍ)) ∣[(2 : ℤ)] mapGL ℚ σ) z =
@@ -100,8 +108,9 @@ private lemma periodIntegrand_eichlerForm_slash (hk : k = n + 2) (f : ℍ → �
     zpow_neg, zpow_natCast, div_eq_inv_mul]
   ring
 
-/-- Slashing the integrand `f(z) (z - σ • τ)ⁿ` in weight `2` by `σ ∈ SL(2, ℤ)`, when
-`f' = f ∣[n + 2] σ`, gives `(cτ + d)⁻ⁿ f'(z) (z - τ)ⁿ`. -/
+/-- Slashing the integrand $`f(z) (z - \sigma \cdot \tau)^n` in weight $`2` by
+$`\sigma \in \operatorname{SL}(2, \mathbb{Z})`, when $`f' = f \mid[n + 2] \sigma`, gives
+$`(c\tau + d)^{-n} f'(z) (z - \tau)^n`. -/
 private lemma periodIntegrand_eichlerForm_slash_eq (hk : k = n + 2) {f f' : ℍ → ℂ}
     {σ : SL(2, ℤ)} (hf' : f' = f ∣[k] σ) (τ : ℍ) :
     periodIntegrand f (eichlerForm n (σ • τ : ℍ)) ∣[(2 : ℤ)] mapGL ℚ σ =
@@ -109,8 +118,9 @@ private lemma periodIntegrand_eichlerForm_slash_eq (hk : k = n + 2) {f f' : ℍ 
   funext z
   rw [periodIntegrand_eichlerForm_slash hk, hf', Pi.smul_apply, smul_eq_mul]
 
-/-- The cusp integral of `f(z) (z - σ • τ)ⁿ` from `i∞` to `σ • i∞` is `(cτ + d)⁻ⁿ` times the cusp
-integral of `f'(z) (z - τ)ⁿ` from `σ⁻¹ • i∞` to `i∞`, when `f' = f ∣[n + 2] σ`. -/
+/-- The cusp integral of $`f(z) (z - \sigma \cdot \tau)^n` from $`i\infty` to
+$`\sigma \cdot i\infty` is $`(c\tau + d)^{-n}` times the cusp integral of $`f'(z) (z - \tau)^n` from
+$`\sigma^{-1} \cdot i\infty` to $`i\infty`, when $`f' = f \mid[n + 2] \sigma`. -/
 private lemma cuspIntegral_eichlerForm_smul (hk : k = n + 2) {f f' : ℍ → ℂ} {σ : SL(2, ℤ)}
     (hf' : f' = f ∣[k] σ) (τ : ℍ) :
     cuspIntegral (fun z : ℍ ↦ f z * ((z : ℂ) - (σ • τ : ℍ)) ^ n) ∞ (mapGL ℚ σ • ∞) =
@@ -120,16 +130,16 @@ private lemma cuspIntegral_eichlerForm_smul (hk : k = n + 2) {f f' : ℍ → ℂ
     cuspIntegral_slash _ (det_coe_mapGL_pos ℚ σ), smul_smul, ← map_mul, mul_inv_cancel, map_one,
     one_smul, periodIntegrand_eichlerForm]
 
-/-- **The transformation law of the Eichler integral.** Let `f` be a cusp form of weight
-`k = n + 2` on an arithmetic subgroup, `σ ∈ SL(2, ℤ)`, and `f'` a cusp form (for any subgroup
-with a positive strict period `h'`) with `f' = f ∣[k] σ`. Then the Eichler integrals
-`E_f = E_{n+1} f` and `E_{f'}` satisfy
+/-- *The transformation law of the Eichler integral.* Let {lean}`f` be a cusp form of weight
+$`k = n + 2` on an arithmetic subgroup, $`\sigma \in \operatorname{SL}(2, \mathbb{Z})`, and
+{lean}`f'` a cusp form (for any subgroup with a positive strict period {lean}`h'`) with
+$`f' = f \mid[k] \sigma`. Then the Eichler integrals $`E_f = E_{n+1} f` and $`E_{f'}` satisfy
 
-`(E_f ∣[-n] σ)(τ) = E_{f'}(τ) - (-2πi)ⁿ⁺¹ / n! · ∫_{σ⁻¹ • ∞}^{i∞} f'(z) (z - τ)ⁿ dz`,
+$`(E_f \mid[-n] \sigma)(\tau) = E_{f'}(\tau) - \frac{(-2\pi i)^{n+1}}{n!} \int_{\sigma^{-1} \cdot \infty}^{i\infty} f'(z) (z - \tau)^n \, dz`,
 
 the integral taken along the geodesic between the two cusps. By
-`TauCeti.ModularSymbols.cuspIntegral_mul_sub_pow` the correction term is a polynomial in `τ` of
-degree at most `n` whose coefficients are periods of `f'`. -/
+{name}`TauCeti.ModularSymbols.cuspIntegral_mul_sub_pow` the correction term is a polynomial in
+{lean}`τ` of degree at most {lean}`n` whose coefficients are periods of {lean}`f'`. -/
 theorem CuspFormClass.eichlerIntegral_slash_apply [Γ.IsArithmetic] [CuspFormClass F Γ k]
     (hk : k = n + 2) (f : F) (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods)
     {Γ' : Subgroup (GL (Fin 2) ℝ)} {F' : Type*} [FunLike F' ℍ ℂ] [CuspFormClass F' Γ' k]
@@ -166,11 +176,13 @@ theorem CuspFormClass.eichlerIntegral_slash_apply [Γ.IsArithmetic] [CuspFormCla
   · rw [hsmul, periodIntegrand_eichlerForm]
     simpa using CuspFormClass.integrableOn_ray_smul_eichlerIntegrand f hh hΓ n (σ • τ) 1
 
-/-- **The transformation law of the Eichler integral in the level.** For a cusp form `f` of
-weight `k = n + 2` on an arithmetic subgroup `Γ` and `σ ∈ SL(2, ℤ)` with `σ ∈ Γ`, the Eichler
-integral `E_f = E_{n+1} f` transforms in weight `-n` up to the period polynomial of `f` at `σ`:
+/-- *The transformation law of the Eichler integral in the level.* For a cusp form {lean}`f` of
+weight $`k = n + 2` on an arithmetic subgroup {lean}`Γ` and
+$`\sigma \in \operatorname{SL}(2, \mathbb{Z})` with $`\sigma \in \Gamma`, the Eichler integral
+$`E_f = E_{n+1} f` transforms in weight $`-n` up to the period polynomial of {lean}`f` at {name}`σ`:
 
-`(E_f ∣[-n] σ)(τ) = E_f(τ) - (-2πi)ⁿ⁺¹ / n! · ∫_{σ⁻¹ • ∞}^{i∞} f(z) (z - τ)ⁿ dz`. -/
+$`(E_f \mid[-n] \sigma)(\tau) = E_f(\tau) - \frac{(-2\pi i)^{n+1}}{n!} \int_{\sigma^{-1} \cdot \infty}^{i\infty} f(z) (z - \tau)^n \, dz`.
+-/
 theorem CuspFormClass.eichlerIntegral_slash_apply_of_mem [Γ.IsArithmetic] [CuspFormClass F Γ k]
     (hk : k = n + 2) (f : F) (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) {σ : SL(2, ℤ)}
     (hσ : mapGL ℝ σ ∈ Γ) (τ : ℍ) :
@@ -181,10 +193,12 @@ theorem CuspFormClass.eichlerIntegral_slash_apply_of_mem [Γ.IsArithmetic] [Cusp
     rw [ModularForm.SL_slash, Matrix.SpecialLinearGroup.coe_GL_eq_mapGL,
       SlashInvariantFormClass.slash_action_eq f _ hσ]) τ
 
-/-- **Vanishing periods make the Eichler integral invariant.** For a cusp form `f` of weight
-`k = n + 2` on an arithmetic subgroup `Γ` and `σ ∈ SL(2, ℤ)` with `σ ∈ Γ`, if the periods
-`∫_{σ⁻¹ • ∞}^{i∞} f(z) zʲ dz` vanish for `j ≤ n`, then the Eichler integral `E_f = E_{n+1} f` is
-invariant under `σ` in weight `-n`: `E_f ∣[-n] σ = E_f`. -/
+/-- *Vanishing periods make the Eichler integral invariant.* For a cusp form {lean}`f` of weight
+$`k = n + 2` on an arithmetic subgroup {lean}`Γ` and $`\sigma \in \operatorname{SL}(2, \mathbb{Z})`
+with $`\sigma \in \Gamma`, if the periods
+$`\int_{\sigma^{-1} \cdot \infty}^{i\infty} f(z) z^j \, dz` vanish for $`j \le n`, then the Eichler
+integral $`E_f = E_{n+1} f` is invariant under {name}`σ` in weight $`-n`:
+$`E_f \mid[-n] \sigma = E_f`. -/
 theorem CuspFormClass.eichlerIntegral_slash_eq_of_cuspIntegral_eq_zero [Γ.IsArithmetic]
     [CuspFormClass F Γ k] (hk : k = n + 2) (f : F) (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods)
     {σ : SL(2, ℤ)} (hσ : mapGL ℝ σ ∈ Γ)

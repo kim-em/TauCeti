@@ -23,140 +23,157 @@ import TauCeti.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightOne.QExpansion
 import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.QExpansion
 import TauCeti.NumberTheory.ModularForms.QExpansion.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kato's Eisenstein series in weights one, two and at least three
 
-For a level `N`, a weight `k ≥ 3` and a torsion index `(α, β) = (a₀ / N, a₁ / N)` with
-`a : Fin 2 → ZMod N`, Kato's Eisenstein series are the modular forms of level `Γ(N)`
+For a level $`N`, a weight $`k \ge 3` and a torsion index $`(\alpha, \beta) = (a_0 / N, a_1 / N)`
+with $`a : \operatorname{Fin} 2 \to \operatorname{ZMod} N`, Kato's Eisenstein series are the modular
+forms of level $`\Gamma(N)`
 
-`E^(k)_(α,β)(τ) = (-1)^k (k-1)! (2πi)^(-k) ∑'_{m,n ∈ ℤ} ((α + m) τ + (β + n))^(-k)`,
+$`E^k_{\alpha,\beta}(\tau) = (-1)^k (k-1)! (2\pi i)^{-k} \sum'_{m,n \in \mathbb{Z}} ((\alpha + m) \tau + (\beta + n))^{-k}`,
 
-computed with any lift of `(α, β)` to `ℚ²`, and their symplectic Fourier transforms
+computed with any lift of $`(\alpha, \beta)` to $`\mathbb{Q}^2`, and their symplectic Fourier
+transforms
 
-`F^(k)_(a/N, b/N) = N^(-k) ∑_{x,y ∈ ℤ/N} E^(k)_(x/N, y/N) ζ_N^(b x - a y)`,
+$`F^k_{a/N, b/N} = N^{-k} \sum_{x,y \in \mathbb{Z}/N} E^k_{x/N, y/N} \zeta_N^{b x - a y}`,
 
-with `ζ_N = e^(2πi/N)`. The prime on the sum omits the vanishing denominator, which occurs only
-for `(α, β) ∈ ℤ²`. The normalization `(-1)^k (k-1)! (2πi)^(-k)` gives the level-one series
-`E^(k)_(0,0)` the constant term `ζ(1 - k) = -B_k / k`; for `k = 4` this is `E₄ / 120`.
+with $`\zeta_N = e^{2\pi i/N}`. The prime on the sum omits the vanishing denominator, which occurs
+only for $`(\alpha, \beta) \in \mathbb{Z}^2`. The normalization $`(-1)^k (k-1)! (2\pi i)^{-k}` gives
+the level-one series $`E^k_{0,0}` the constant term $`\zeta(1 - k) = -B_k / k`; for $`k = 4` this is
+$`E_4 / 120`.
 
-These series are the building blocks of Kato's zeta modular forms, the products
-`F^(k-r) E^(r)` and `E^(k-r') E^(r')`, whose periods compute the critical values of the
-`L`-function of a newform. This file constructs them in weight `k ≥ 3`, where the defining
-lattice sums converge absolutely, through the residue-weighted series
-`TauCeti.EisensteinSeries.weightedEisensteinSeries`, and in weights one and two, and proves the
-following properties in weight `k ≥ 3`.
+These series are the building blocks of Kato's zeta modular forms, the products $`F^{k-r} E^r` and
+$`E^{k-r'} E^{r'}`, whose periods compute the critical values of the $`L`-function of a newform.
+This file constructs them in weight $`k \ge 3`, where the defining lattice sums converge absolutely,
+through the residue-weighted series {name}`TauCeti.EisensteinSeries.weightedEisensteinSeries`, and
+in weights one and two, and proves the following properties in weight $`k \ge 3`.
 
-* `E^(k)_(a/N)` is `(-1)^k (k-1)! (2πi)^(-k) N^k` times the sum of `(u τ + v)^(-k)` over the
-  integer pairs `(u, v) ≡ a mod N`, and equals the sum over the rational lift displayed above.
-  It depends only on `a / N ∈ (ℚ / ℤ)²`: replacing `(N, a)` by `(M N, M a)` does not change it.
-* `F^(k)_(a/N)` is `(-1)^k (k-1)! (2πi)^(-k)` times the sum of
-  `ζ_N^(a₁ u - a₀ v) (u τ + v)^(-k)` over all integer pairs, and the transform is inverted by
-  `E^(k)_(a/N, b/N) = N^(k-2) ∑_{x,y} F^(k)_(x/N, y/N) ζ_N^(b x - a y)`.
-* `SL(2, ℤ)` acts on the torsion index through the right action of rows:
-  `E^(k)_a ∣[k] γ = E^(k)_(a γ)` and `F^(k)_a ∣[k] γ = F^(k)_(a γ)`.
-* The distribution relation: for `A ≥ 1`, the sum of `E^(k)_(α',β')` over the `A²` solutions of
-  `A α' = α`, `A β' = β` is `A^k E^(k)_(α,β)`.
-* The `q`-expansions in `q_N = e^{2πiτ/N}`, whose constant terms are partial zeta values at
-  `1 - k`. Write `ζ(j, s) = ∑_{n ≥ 1, n ≡ j mod N} n^(-s)` (continued analytically), the
-  `L`-function `ZMod.LFunction` of the indicator function of `j`. Then
-  `E^(k)_(a/N) = δ(a₀ = 0) ∑_j ζ_N^(a₁ j) ζ(j, 1 - k)
-    + ∑_{c, m ≥ 1} m^(k-1) (δ(c ≡ a₀) ζ_N^(a₁ m) + (-1)^k δ(c ≡ -a₀) ζ_N^(-a₁ m)) q_N^(c m)`
+* $`E^k_{a/N}` is $`(-1)^k (k-1)! (2\pi i)^{-k} N^k` times the sum of $`(u \tau + v)^{-k}` over the
+  integer pairs $`(u, v) \equiv a \bmod N`, and equals the sum over the rational lift displayed
+  above. It depends only on $`a / N \in (\mathbb{Q} / \mathbb{Z})^2`: replacing $`(N, a)` by
+  $`(M N, M a)` does not change it.
+* $`F^k_{a/N}` is $`(-1)^k (k-1)! (2\pi i)^{-k}` times the sum of
+  $`\zeta_N^{a_1 u - a_0 v} (u \tau + v)^{-k}` over all integer pairs, and the transform is inverted
+  by $`E^k_{a/N, b/N} = N^{k-2} \sum_{x,y} F^k_{x/N, y/N} \zeta_N^{b x - a y}`.
+* $`\operatorname{SL}(2, \mathbb{Z})` acts on the torsion index through the right action of rows:
+  $`E^k_a \mid[k] \gamma = E^k_{a \gamma}` and $`F^k_a \mid[k] \gamma = F^k_{a \gamma}`.
+* The distribution relation: for $`A \ge 1`, the sum of $`E^k_{\alpha',\beta'}` over the $`A^2`
+  solutions of $`A \alpha' = \alpha`, $`A \beta' = \beta` is $`A^k E^k_{\alpha,\beta}`.
+* The $`q`-expansions in $`q_N = e^{2\pi i \tau/N}`, whose constant terms are partial zeta values at
+  $`1 - k`. Write $`\zeta(j, s) = \sum_{n \ge 1, n \equiv j \bmod N} n^{-s}` (continued
+  analytically), the $`L`-function {name}`ZMod.LFunction` of the indicator function of $`j`. Then
+  $`E^k_{a/N} = \delta(a_0 = 0) \sum_j \zeta_N^{a_1 j} \zeta(j, 1 - k) + \sum_{c, m \ge 1} m^{k-1} (\delta(c \equiv a_0) \zeta_N^{a_1 m} + (-1)^k \delta(c \equiv -a_0) \zeta_N^{-a_1 m}) q_N^{c m}`
   and
-  `F^(k)_(a/N) = N^(1-k) ζ(a₀, 1 - k) + N^(1-k) ∑_{c, m ≥ 1} m^(k-1)
-    (δ(m ≡ a₀) ζ_N^(a₁ c) + (-1)^k δ(m ≡ -a₀) ζ_N^(-a₁ c)) q_N^(c m)`.
-  In Kato's variables, with `u = c / N` running over the positive rationals `u ≡ α mod ℤ`, the
-  nonconstant part of `E^(k)_(α,β)` is `∑_{u ≡ α, m ≥ 1} m^(k-1) e^{2πi m β} q^(u m)` plus the
-  reflected term,
-  and `N^(1-k) ζ(a₀, 1 - k)` is the partial zeta value `ζ(α, 1 - k)` of
-  `∑_{u > 0, u ≡ α} u^(-s)`.
+  $`F^k_{a/N} = N^{1-k} \zeta(a_0, 1 - k) + N^{1-k} \sum_{c, m \ge 1} m^{k-1} (\delta(m \equiv a_0) \zeta_N^{a_1 c} + (-1)^k \delta(m \equiv -a_0) \zeta_N^{-a_1 c}) q_N^{c m}`.
+  In Kato's variables, with $`u = c / N` running over the positive rationals
+  $`u \equiv \alpha \bmod \mathbb{Z}`, the nonconstant part of $`E^k_{\alpha,\beta}` is
+  $`\sum_{u \equiv \alpha, m \ge 1} m^{k-1} e^{2\pi i m \beta} q^{u m}` plus the reflected term, and
+  $`N^{1-k} \zeta(a_0, 1 - k)` is the partial zeta value $`\zeta(\alpha, 1 - k)` of
+  $`\sum_{u > 0, u \equiv \alpha} u^{-s}`.
 
-In weight one the lattice sum does not converge, and Kato defines `E^(1)` as the value at `s = 0`
-of Hecke's continuation of it. Its role is played here by the weighted weight-one series
-`TauCeti.EisensteinSeries.weightedE1`, built from the Weierstrass `ζ` function at the
-`N`-division points with the quasi-periods subtracted: we put `E^(1)_(a/N) = -N (2πi)^(-1) E₁^{δ_a}`
-with `δ_a` the indicator function of `a`, and `F^(1)` is its symplectic Fourier transform, as in
-weight `k` at `k = 1`.
+In weight one the lattice sum does not converge, and Kato defines $`E^1` as the value at $`s = 0` of
+Hecke's continuation of it. Its role is played here by the weighted weight-one series
+{name}`TauCeti.EisensteinSeries.weightedE1`, built from the Weierstrass $`\zeta` function at the
+$`N`-division points with the quasi-periods subtracted: we put
+$`E^1_{a/N} = -N (2\pi i)^{-1} E_1^{\delta_a}` with $`\delta_a` the indicator function of $`a`, and
+$`F^1` is its symplectic Fourier transform, as in weight $`k` at $`k = 1`.
 
-* The `q`-expansion of `E^(1)`: for `n ≥ 1` the `n`-th coefficient is
-  `∑_{c m = n} (δ(c ≡ a₀) ζ_N^(a₁ m) - δ(c ≡ -a₀) ζ_N^(-a₁ m))`, the coefficient of weight `k` at
-  `k = 1`. A modular form of weight one is determined by these coefficients
-  (`TauCeti.ModularForm.eq_of_forall_pos_qExpansion_coeff_eq`). The constant coefficient is
-  `1/2 - α` when `0 < α < 1`, the partial zeta value `ζ(α, 0)`, and `(i/2) cot (π β)` when
-  `α = 0`, the odd part `(L(β, 0) - L(-β, 0)) / 2` of the values at `s = 0` of
-  `L(β, s) = ∑_{n ≥ 1} e^(2πi n β) n^(-s)`.
-* **`E^(1) = F^(1)`**: in weight one the symplectic Fourier transform fixes the Eisenstein
-  series. On positive coefficients the transform exchanges the two divisors `c` and `m` of `n`:
-  the congruence condition moves from `c` to `m` and the root of unity from `m` to `c`, and in
-  weight one neither divisor carries a power `m^(k-1)`.
-* The `SL(2, ℤ)` action on the torsion index and the parity `E^(1)_(-a/N) = -E^(1)_(a/N)`.
+* The $`q`-expansion of $`E^1`: for $`n \ge 1` the $`n`-th coefficient is
+  $`\sum_{c m = n} (\delta(c \equiv a_0) \zeta_N^{a_1 m} - \delta(c \equiv -a_0) \zeta_N^{-a_1 m})`,
+  the coefficient of weight $`k` at $`k = 1`. A modular form of weight one is determined by these
+  coefficients ({name}`TauCeti.ModularForm.eq_of_forall_pos_qExpansion_coeff_eq`). The constant
+  coefficient is $`1/2 - \alpha` when $`0 < \alpha < 1`, the partial zeta value $`\zeta(\alpha, 0)`,
+  and $`(i/2) \cot(\pi \beta)` when $`\alpha = 0`, the odd part $`(L(\beta, 0) - L(-\beta, 0)) / 2`
+  of the values at $`s = 0` of $`L(\beta, s) = \sum_{n \ge 1} e^{2\pi i n \beta} n^{-s}`.
+* *$`E^1 = F^1`*: in weight one the symplectic Fourier transform fixes the Eisenstein
+  series. On positive coefficients the transform exchanges the two divisors $`c` and $`m` of $`n`:
+  the congruence condition moves from $`c` to $`m` and the root of unity from $`m` to $`c`, and in
+  weight one neither divisor carries a power $`m^{k-1}`.
+* The $`\operatorname{SL}(2, \mathbb{Z})` action on the torsion index and the parity
+  $`E^1_{-a/N} = -E^1_{a/N}`.
 
-In weight two the lattice sum converges only conditionally and `E^(2)_(α,β)` is not holomorphic.
-Kato uses instead the series `E~^(2)_(α,β) = E^(2)_(α,β) - E^(2)_(0,0)` (Kato's `E^(2)` with a
-tilde), which is the Weierstrass value `(2πi)^(-2) ℘((a₀ τ + a₁) / N; ℤ τ + ℤ)`. Through the
-weighted weight-two series `TauCeti.EisensteinSeries.weightedG2` we put
-`E~^(2)_(a/N) = N² (2πi)^(-2) G₂^{δ_a}`, and `F^(2)` is its symplectic Fourier transform. For
-`(α, β) ≠ (0, 0)` this is also the transform of `E^(2)`, since the symplectic characters of a
-nonzero index sum to zero; `E~^(2)_(0,0)` and `F^(2)_(0,0)` are zero.
+In weight two the lattice sum converges only conditionally and $`E^2_{\alpha,\beta}` is not
+holomorphic. Kato uses instead the series
+$`\tilde{E}^2_{\alpha,\beta} = E^2_{\alpha,\beta} - E^2_{0,0}` (Kato's $`E^2` with a tilde), which
+is the Weierstrass value $`(2\pi i)^{-2} \wp((a_0 \tau + a_1) / N; \mathbb{Z} \tau + \mathbb{Z})`.
+Through the weighted weight-two series {name}`TauCeti.EisensteinSeries.weightedG2` we put
+$`\tilde{E}^2_{a/N} = N^2 (2\pi i)^{-2} G_2^{\delta_a}`, and $`F^2` is its symplectic Fourier
+transform. For $`(\alpha, \beta) \ne (0, 0)` this is also the transform of $`E^2`, since the
+symplectic characters of a nonzero index sum to zero; $`\tilde{E}^2_{0,0}` and $`F^2_{0,0}` are
+zero.
 
-* `E~^(2)` is the difference of the congruence-class sums of `E^(2)_(a/N)` and `E^(2)_(0,0)`,
-  summed together, and `F^(2)_(a/N)` is the character-weighted lattice sum for `a ≠ 0`.
-* Level independence, parity, the distribution relation with the factor `A²`, Fourier inversion
-  with the factor `N^(k-2) = 1`, and the `SL(2, ℤ)` action, as in weight `k ≥ 3`.
-* The `q`-expansions. For `a ≠ 0` the coefficients of `F^(2)` are those of weight `k` at `k = 2`;
-  its constant term `N^(-1) ζ(a₀, -1)` is `-B₂(α) / 2`, with `B₂(x) = x² - x + 1/6`, minus the
-  exponent of `q` in the product formula for the Siegel function `g_(α,β)`. The coefficients of
-  `E~^(2)` are those of `E^(2)_(a/N)` at `k = 2` minus those of `E^(2)_(0,0)`: the constant term
-  `ζ(-1) = -1/12` and the coefficients `2 σ₁(n / N)` at `n ≡ 0 mod N`.
+* $`\tilde{E}^2` is the difference of the congruence-class sums of $`E^2_{a/N}` and $`E^2_{0,0}`,
+  summed together, and $`F^2_{a/N}` is the character-weighted lattice sum for $`a \ne 0`.
+* Level independence, parity, the distribution relation with the factor $`A^2`, Fourier inversion
+  with the factor $`N^{k-2} = 1`, and the $`\operatorname{SL}(2, \mathbb{Z})` action, as in weight
+  $`k \ge 3`.
+* The $`q`-expansions. For $`a \ne 0` the coefficients of $`F^2` are those of weight $`k` at
+  $`k = 2`; its constant term $`N^{-1} \zeta(a_0, -1)` is $`-B_2(\alpha) / 2`, with
+  $`B_2(x) = x^2 - x + 1/6`, minus the exponent of $`q` in the product formula for the Siegel
+  function $`g_{\alpha,\beta}`. The coefficients of $`\tilde{E}^2` are those of $`E^2_{a/N}` at
+  $`k = 2` minus those of $`E^2_{0,0}`: the constant term $`\zeta(-1) = -1/12` and the coefficients
+  $`2 \sigma_1(n / N)` at $`n \equiv 0 \bmod N`.
 
 ## Main definitions
 
-* `TauCeti.EisensteinSeries.katoEisensteinE`: the series `E^(k)_(a/N)` in `M_k(Γ(N))`.
-* `TauCeti.EisensteinSeries.katoEisensteinF`: the series `F^(k)_(a/N)` in `M_k(Γ(N))`.
-* `TauCeti.EisensteinSeries.katoEisensteinE1`, `TauCeti.EisensteinSeries.katoEisensteinF1`: the
-  series `E^(1)_(a/N)` and `F^(1)_(a/N)` in `M₁(Γ(N))`.
-* `TauCeti.EisensteinSeries.katoEisensteinE2`, `TauCeti.EisensteinSeries.katoEisensteinF2`: the
-  series `E~^(2)_(a/N)` and `F^(2)_(a/N)` in `M₂(Γ(N))`.
+* {forward}`TauCeti.EisensteinSeries.katoEisensteinE`: the series $`E^k_{a/N}` in $`M_k(\Gamma(N))`.
+* {forward}`TauCeti.EisensteinSeries.katoEisensteinF`: the series $`F^k_{a/N}` in $`M_k(\Gamma(N))`.
+* {forward}`TauCeti.EisensteinSeries.katoEisensteinE1`,
+  {forward}`TauCeti.EisensteinSeries.katoEisensteinF1`: the series $`E^1_{a/N}` and $`F^1_{a/N}` in
+  $`M_1(\Gamma(N))`.
+* {forward}`TauCeti.EisensteinSeries.katoEisensteinE2`,
+  {forward}`TauCeti.EisensteinSeries.katoEisensteinF2`: the series $`\tilde{E}^2_{a/N}` and
+  $`F^2_{a/N}` in $`M_2(\Gamma(N))`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.katoEisensteinE_intCast_apply`,
-  `TauCeti.EisensteinSeries.katoEisensteinE_intCast_apply_eq_tsum_div`: the congruence-class
-  sum and the rational lattice sum.
-* `TauCeti.EisensteinSeries.coe_katoEisensteinE_mul_level`: independence of the level.
-* `TauCeti.EisensteinSeries.coe_katoEisensteinF`: `F^(k)` as a character-weighted lattice sum.
-* `TauCeti.EisensteinSeries.katoEisensteinE_eq_sum_katoEisensteinF`: Fourier inversion.
-* `TauCeti.EisensteinSeries.coe_katoEisensteinE_slash`,
-  `TauCeti.EisensteinSeries.coe_katoEisensteinF_slash`: the `SL(2, ℤ)` action.
-* `TauCeti.EisensteinSeries.sum_coe_katoEisensteinE_eq_pow_smul`: the distribution relation.
-* `TauCeti.EisensteinSeries.coe_katoEisensteinE_one_zero`: at level one,
-  `E^(k)_(0,0) = -(B_k / k) E_k`, with Mathlib's normalized `E_k`.
-* `TauCeti.EisensteinSeries.qExpansion_katoEisensteinE_coeff`,
-  `TauCeti.EisensteinSeries.qExpansion_katoEisensteinF_coeff`: the `q`-expansions.
-* `TauCeti.EisensteinSeries.qExpansion_katoEisensteinE1_coeff`: the `q`-expansion of `E^(1)`.
-* `TauCeti.EisensteinSeries.katoEisensteinF1_eq_katoEisensteinE1`: `F^(1) = E^(1)`.
-* `TauCeti.EisensteinSeries.coe_katoEisensteinE1_slash`,
-  `TauCeti.EisensteinSeries.katoEisensteinE1_neg`: the `SL(2, ℤ)` action and parity in weight one.
-* `TauCeti.EisensteinSeries.hasSum_katoEisensteinE2`,
-  `TauCeti.EisensteinSeries.hasSum_katoEisensteinF2`: the lattice sums in weight two.
-* `TauCeti.EisensteinSeries.katoEisensteinE2_eq_sum_katoEisensteinF2`: Fourier inversion in weight
-  two.
-* `TauCeti.EisensteinSeries.coe_katoEisensteinE2_slash`,
-  `TauCeti.EisensteinSeries.coe_katoEisensteinF2_slash`: the `SL(2, ℤ)` action in weight two.
-* `TauCeti.EisensteinSeries.sum_coe_katoEisensteinE2_eq_pow_smul`: the distribution relation in
+* {forward}`TauCeti.EisensteinSeries.katoEisensteinE_intCast_apply`,
+  {forward}`TauCeti.EisensteinSeries.katoEisensteinE_intCast_apply_eq_tsum_div`: the
+  congruence-class sum and the rational lattice sum.
+* {forward}`TauCeti.EisensteinSeries.coe_katoEisensteinE_mul_level`: independence of the level.
+* {forward}`TauCeti.EisensteinSeries.coe_katoEisensteinF`: $`F^k` as a character-weighted lattice
+  sum.
+* {forward}`TauCeti.EisensteinSeries.katoEisensteinE_eq_sum_katoEisensteinF`: Fourier inversion.
+* {forward}`TauCeti.EisensteinSeries.coe_katoEisensteinE_slash`,
+  {forward}`TauCeti.EisensteinSeries.coe_katoEisensteinF_slash`: the
+  $`\operatorname{SL}(2, \mathbb{Z})` action.
+* {forward}`TauCeti.EisensteinSeries.sum_coe_katoEisensteinE_eq_pow_smul`: the distribution
+  relation.
+* {forward}`TauCeti.EisensteinSeries.coe_katoEisensteinE_one_zero`: at level one,
+  $`E^k_{0,0} = -(B_k / k) E_k`, with Mathlib's normalized $`E_k`.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_katoEisensteinE_coeff`,
+  {forward}`TauCeti.EisensteinSeries.qExpansion_katoEisensteinF_coeff`: the $`q`-expansions.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_katoEisensteinE1_coeff`: the $`q`-expansion of
+  $`E^1`.
+* {forward}`TauCeti.EisensteinSeries.katoEisensteinF1_eq_katoEisensteinE1`: $`F^1 = E^1`.
+* {forward}`TauCeti.EisensteinSeries.coe_katoEisensteinE1_slash`,
+  {forward}`TauCeti.EisensteinSeries.katoEisensteinE1_neg`: the $`\operatorname{SL}(2, \mathbb{Z})`
+  action and parity in weight one.
+* {forward}`TauCeti.EisensteinSeries.hasSum_katoEisensteinE2`,
+  {forward}`TauCeti.EisensteinSeries.hasSum_katoEisensteinF2`: the lattice sums in weight two.
+* {forward}`TauCeti.EisensteinSeries.katoEisensteinE2_eq_sum_katoEisensteinF2`: Fourier inversion in
   weight two.
-* `TauCeti.EisensteinSeries.qExpansion_katoEisensteinE2_coeff`,
-  `TauCeti.EisensteinSeries.qExpansion_katoEisensteinF2_coeff`,
-  `TauCeti.EisensteinSeries.qExpansion_katoEisensteinF2_coeff_zero`: the `q`-expansions in weight
-  two.
+* {forward}`TauCeti.EisensteinSeries.coe_katoEisensteinE2_slash`,
+  {forward}`TauCeti.EisensteinSeries.coe_katoEisensteinF2_slash`: the
+  $`\operatorname{SL}(2, \mathbb{Z})` action in weight two.
+* {forward}`TauCeti.EisensteinSeries.sum_coe_katoEisensteinE2_eq_pow_smul`: the distribution
+  relation in weight two.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_katoEisensteinE2_coeff`,
+  {forward}`TauCeti.EisensteinSeries.qExpansion_katoEisensteinF2_coeff`,
+  {forward}`TauCeti.EisensteinSeries.qExpansion_katoEisensteinF2_coeff_zero`: the $`q`-expansions in
+  weight two.
 
 ## References
 
-* K. Kato, *p-adic Hodge theory and values of zeta functions of modular forms*, Astérisque 295
+* K. Kato, _p-adic Hodge theory and values of zeta functions of modular forms_, Astérisque 295
   (2004), §3: the definitions 3.2–3.6, Lemma 3.7 (the group action and the distribution relation),
-  the analytic description 3.8, the `q`-expansions of Proposition 3.10 and the identity
-  `E^(1) = F^(1)` of Proposition 3.11(1).
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §4.2, for the lattice sums over
+  the analytic description 3.8, the $`q`-expansions of Proposition 3.10 and the identity
+  $`E^1 = F^1` of Proposition 3.11(1).
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §4.2, for the lattice sums over
   a congruence class.
 -/
 
@@ -173,32 +190,32 @@ namespace TauCeti.EisensteinSeries
 
 variable {N : ℕ} [NeZero N] (k : ℕ) (hk : 3 ≤ k)
 
-/-- **Kato's Eisenstein series** `E^(k)_(α,β)` of weight `k ≥ 3` and level `Γ(N)` at the torsion
-index `(α, β) = (a₀ / N, a₁ / N)`: the modular form
-`(-1)^k (k-1)! (2πi)^(-k) N^k ∑_{(u, v) ≡ a mod N} (u τ + v)^(-k)`, which is the lattice sum
-`(-1)^k (k-1)! (2πi)^(-k) ∑'_{m,n} ((α + m) τ + (β + n))^(-k)`
-(`katoEisensteinE_intCast_apply_eq_tsum_div`). -/
+/-- *Kato's Eisenstein series* $`E^k_{\alpha,\beta}` of weight $`k \ge 3` and level $`\Gamma(N)` at
+the torsion index $`(\alpha, \beta) = (a_0 / N, a_1 / N)`: the modular form
+$`(-1)^k (k-1)! (2\pi i)^{-k} N^k \sum_{(u, v) \equiv a \bmod N} (u \tau + v)^{-k}`, which is the
+lattice sum $`(-1)^k (k-1)! (2\pi i)^{-k} \sum'_{m,n} ((\alpha + m) \tau + (\beta + n))^{-k}`
+({forward}`katoEisensteinE_intCast_apply_eq_tsum_div`). -/
 def katoEisensteinE (a : Fin 2 → ZMod N) : ModularForm Γ(N) k :=
   ((-1) ^ k * (k - 1)! * (N : ℂ) ^ k / (2 * π * I) ^ k) •
     weightedEisensteinSeriesMF (Pi.single a 1) (k := k) (mod_cast hk)
 
-/-- `E^(k)_(a/N)` is Kato's normalizing factor times the single-residue weighted series. -/
+/-- $`E^k_{a/N}` is Kato's normalizing factor times the single-residue weighted series. -/
 theorem coe_katoEisensteinE (a : Fin 2 → ZMod N) :
     ⇑(katoEisensteinE k hk a) = ((-1) ^ k * (k - 1)! * (N : ℂ) ^ k / (2 * π * I) ^ k) •
       weightedEisensteinSeries (Pi.single a 1) k := by
   simp [katoEisensteinE]
 
-/-- `E^(k)_(a/N)` as Kato's normalization of the sum of `(u τ + v)^(-k)` over the integer pairs
-`(u, v)` congruent to `a` modulo `N`. -/
+/-- $`E^k_{a/N}` as Kato's normalization of the sum of $`(u \tau + v)^{-k}` over the integer pairs
+$`(u, v)` congruent to $`a` modulo {lean}`N`. -/
 theorem katoEisensteinE_intCast_apply (b : Fin 2 → ℤ) (z : ℍ) :
     katoEisensteinE k hk ((↑) ∘ b : Fin 2 → ZMod N) z =
       (-1) ^ k * (k - 1)! * (N : ℂ) ^ k / (2 * π * I) ^ k *
         ∑' y : Fin 2 → ℤ, eisSummand k (b + N • y) z := by
   rw [coe_katoEisensteinE, Pi.smul_apply, smul_eq_mul, weightedEisensteinSeries_single_eq_tsum]
 
-/-- **The lattice sum of `E^(k)`.** With the rational lift `(α, β) = (b₀ / N, b₁ / N)`,
-`E^(k)_(α,β)(τ) = (-1)^k (k-1)! (2πi)^(-k) ∑_{m,n} 1 / ((α + m) τ + (β + n))^k`, where the
-summand with vanishing denominator is zero. -/
+/-- *The lattice sum of $`E^k`.* With the rational lift $`(\alpha, \beta) = (b_0 / N, b_1 / N)`,
+$`E^k_{\alpha,\beta}(\tau) = (-1)^k (k-1)! (2\pi i)^{-k} \sum_{m,n} 1 / ((\alpha + m) \tau + (\beta + n))^k`,
+where the summand with vanishing denominator is zero. -/
 theorem katoEisensteinE_intCast_apply_eq_tsum_div (b : Fin 2 → ℤ) (z : ℍ) :
     katoEisensteinE k hk ((↑) ∘ b : Fin 2 → ZMod N) z = (-1) ^ k * (k - 1)! / (2 * π * I) ^ k *
       ∑' m : Fin 2 → ℤ, 1 / (((b 0 : ℂ) / N + m 0) * z + ((b 1 : ℂ) / N + m 1)) ^ k := by
@@ -214,8 +231,8 @@ theorem katoEisensteinE_intCast_apply_eq_tsum_div (b : Fin 2 → ℤ) (z : ℍ) 
   rw [eisSummand, h, _root_.zpow_neg, zpow_natCast, mul_pow]
   field_simp
 
-/-- **Independence of the level.** `E^(k)` depends only on the torsion index `a / N`: the series
-of level `M N` at `M a` is the series of level `N` at `a`. -/
+/-- *Independence of the level.* $`E^k` depends only on the torsion index $`a / N`: the series
+of level {lean}`M * N` at $`M a` is the series of level {lean}`N` at $`a`. -/
 theorem coe_katoEisensteinE_mul_level (M : ℕ) [NeZero M] (b : Fin 2 → ℤ) :
     ⇑(katoEisensteinE (N := M * N) k hk ((↑) ∘ ((M : ℤ) • b))) =
       ⇑(katoEisensteinE (N := N) k hk ((↑) ∘ b)) := by
@@ -227,9 +244,10 @@ theorem coe_katoEisensteinE_mul_level (M : ℕ) [NeZero M] (b : Fin 2 → ℤ) :
   simp only [Pi.smul_apply, smul_eq_mul, Int.cast_mul, Int.cast_natCast, Nat.cast_mul,
     mul_div_mul_left _ _ hM]
 
-/-- **Distribution relation.** For `A ≥ 1`, the sum of `E^(k)_(α',β')` over the `A²` torsion
-indices `(α', β')` of level `A N` with `A (α', β') = (α, β)`, that is over the residues modulo
-`A N` that reduce to `a` modulo `N`, is `A^k E^(k)_(α,β)`. -/
+/-- *Distribution relation.* For $`A \ge 1`, the sum of $`E^k_{\alpha',\beta'}` over the $`A^2`
+torsion indices $`(\alpha', \beta')` of level {lean}`A * N` with
+$`A (\alpha', \beta') = (\alpha, \beta)`, that is over the residues modulo {lean}`A * N` that reduce
+to {lean}`a` modulo {lean}`N`, is $`A^k E^k_{\alpha,\beta}`. -/
 theorem sum_coe_katoEisensteinE_eq_pow_smul (A : ℕ) [NeZero A] (a : Fin 2 → ZMod N) :
     ∑ a' ∈ {a' : Fin 2 → ZMod (A * N) | ZMod.castHom (dvd_mul_left N A) (ZMod N) ∘ a' = a},
       ⇑(katoEisensteinE k hk a') = (A : ℂ) ^ k • ⇑(katoEisensteinE k hk a) := by
@@ -247,18 +265,19 @@ theorem sum_coe_katoEisensteinE_eq_pow_smul (A : ℕ) [NeZero A] (a : Fin 2 → 
   push_cast
   ring
 
-/-! ### The Fourier transform `F^(k)` -/
+/-! ### The Fourier transform $`F^k` -/
 
-/-- **Kato's Eisenstein series** `F^(k)_(α,β)` of weight `k ≥ 3` and level `Γ(N)` at
-`(α, β) = (a₀ / N, a₁ / N)`: the symplectic Fourier transform
-`N^(-k) ∑_{x ∈ (ℤ/N)²} ζ_N^(a₁ x₀ - a₀ x₁) E^(k)_(x/N)` of `E^(k)`, with `ζ_N = e^(2πi/N)`.
-It is the character-weighted lattice sum of `coe_katoEisensteinF`. -/
+/-- *Kato's Eisenstein series* $`F^k_{\alpha,\beta}` of weight $`k \ge 3` and level $`\Gamma(N)` at
+$`(\alpha, \beta) = (a_0 / N, a_1 / N)`: the symplectic Fourier transform
+$`N^{-k} \sum_{x \in (\mathbb{Z}/N)^2} \zeta_N^{a_1 x_0 - a_0 x_1} E^k_{x/N}` of $`E^k`, with
+$`\zeta_N = e^{2\pi i/N}`. It is the character-weighted lattice sum of
+{forward}`coe_katoEisensteinF`. -/
 def katoEisensteinF (a : Fin 2 → ZMod N) : ModularForm Γ(N) k :=
   ((N : ℂ) ^ k)⁻¹ • ∑ x : Fin 2 → ZMod N,
     ZMod.stdAddChar (a 1 * x 0 - a 0 * x 1) • katoEisensteinE k hk x
 
-/-- `F^(k)_(a/N)` is Kato's normalization of the sum of `ζ_N^(a₁ u - a₀ v) (u τ + v)^(-k)` over
-all integer pairs `(u, v)`. -/
+/-- $`F^k_{a/N}` is Kato's normalization of the sum of $`\zeta_N^{a_1 u - a_0 v} (u \tau + v)^{-k}`
+over all integer pairs $`(u, v)`. -/
 theorem coe_katoEisensteinF (a : Fin 2 → ZMod N) :
     ⇑(katoEisensteinF k hk a) = ((-1) ^ k * (k - 1)! / (2 * π * I) ^ k) •
       weightedEisensteinSeries (fun x ↦ ZMod.stdAddChar (a 1 * x 0 - a 0 * x 1)) k := by
@@ -270,10 +289,10 @@ theorem coe_katoEisensteinF (a : Fin 2 → ZMod N) :
   congr 1
   field_simp
 
-/-- **Fourier inversion.**
-`E^(k)_(a/N, b/N) = N^(k-2) ∑_{x,y ∈ ℤ/N} F^(k)_(x/N, y/N) ζ_N^(b x - a y)`: the
-character-weighted sum `∑_x ζ_N^(a₁ x₀ - a₀ x₁) F^(k)_(x/N)`, without the factor `N^(-k)` of the
-transform defining `F^(k)`, returns `N^(2-k)` times `E^(k)_(a/N)`. -/
+/-- *Fourier inversion.*
+$`E^k_{a/N, b/N} = N^{k-2} \sum_{x,y \in \mathbb{Z}/N} F^k_{x/N, y/N} \zeta_N^{b x - a y}`: the
+character-weighted sum $`\sum_x \zeta_N^{a_1 x_0 - a_0 x_1} F^k_{x/N}`, without the factor $`N^{-k}`
+of the transform defining $`F^k`, returns $`N^{2-k}` times $`E^k_{a/N}`. -/
 theorem katoEisensteinE_eq_sum_katoEisensteinF (a : Fin 2 → ZMod N) :
     katoEisensteinE k hk a = ((N : ℂ) ^ k / (N : ℂ) ^ 2) • ∑ x : Fin 2 → ZMod N,
       ZMod.stdAddChar (a 1 * x 0 - a 0 * x 1) • katoEisensteinF k hk x := by
@@ -297,10 +316,11 @@ theorem katoEisensteinE_eq_sum_katoEisensteinF (a : Fin 2 → ZMod N) :
   congr 1
   field_simp
 
-/-! ### The action of `SL(2, ℤ)` -/
+/-! ### The action of $`\operatorname{SL}(2, \mathbb{Z})` -/
 
-/-- **The group action on `E^(k)`.** For `γ ∈ SL(2, ℤ)`, `E^(k)_a ∣[k] γ = E^(k)_(a γ)`, where
-`a γ` is the right action of `γ mod N` on the row vector `a`. -/
+/-- *The group action on $`E^k`.* For $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`,
+$`E^k_a \mid[k] \gamma = E^k_{a \gamma}`, where $`a \gamma` is the right action of $`\gamma \bmod N`
+on the row vector {lean}`a`. -/
 theorem coe_katoEisensteinE_slash (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) :
     ⇑(katoEisensteinE k hk a) ∣[(k : ℤ)] γ =
       ⇑(katoEisensteinE k hk (a ᵥ* ((γ : SL(2, ZMod N)) : Matrix (Fin 2) (Fin 2) (ZMod N)))) := by
@@ -312,8 +332,9 @@ theorem coe_katoEisensteinE_slash (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) :
   refine if_congr ?_ rfl rfl
   rw [Matrix.SpecialLinearGroup.vecMul_eq_iff_eq_vecMul_inv, ← map_inv, inv_inv]
 
-/-- Reindexing the symplectic character `x ↦ ζ_N^(a₁ x₀ - a₀ x₁)` by `x ↦ x γ⁻¹` gives the
-symplectic character of `a γ`, by the invariance of the symplectic form under `SL(2)`. -/
+/-- Reindexing the symplectic character $`x \mapsto \zeta_N^{a_1 x_0 - a_0 x_1}` by
+$`x \mapsto x \gamma^{-1}` gives the symplectic character of $`a \gamma`, by the invariance of the
+symplectic form under $`\operatorname{SL}(2)`. -/
 private lemma stdAddChar_symplectic_vecMul_inv (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) :
     (fun x : Fin 2 → ZMod N ↦ ZMod.stdAddChar
       (a 1 * (x ᵥ* (((γ⁻¹ : SL(2, ℤ)) : SL(2, ZMod N)) : Matrix (Fin 2) (Fin 2) (ZMod N))) 0 -
@@ -328,7 +349,8 @@ private lemma stdAddChar_symplectic_vecMul_inv (a : Fin 2 → ZMod N) (γ : SL(2
   rw [← map_inv, inv_inv] at hx
   conv_rhs => rw [hx, Matrix.SpecialLinearGroup.vecMul_symplectic]
 
-/-- **The group action on `F^(k)`.** For `γ ∈ SL(2, ℤ)`, `F^(k)_a ∣[k] γ = F^(k)_(a γ)`. -/
+/-- *The group action on $`F^k`.* For $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`,
+$`F^k_a \mid[k] \gamma = F^k_{a \gamma}`. -/
 theorem coe_katoEisensteinF_slash (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) :
     ⇑(katoEisensteinF k hk a) ∣[(k : ℤ)] γ =
       ⇑(katoEisensteinF k hk (a ᵥ* ((γ : SL(2, ZMod N)) : Matrix (Fin 2) (Fin 2) (ZMod N)))) := by
@@ -337,9 +359,9 @@ theorem coe_katoEisensteinF_slash (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) :
 
 /-! ### Level one -/
 
-/-- **The level-one series.** `E^(k)_(0,0)` is `-B_k / k` times Mathlib's normalized
-Eisenstein series `E_k`, whose constant term is `1`. For even `k` the factor is `ζ(1 - k)`; for odd
-`k` both sides vanish. -/
+/-- *The level-one series.* $`E^k_{0,0}` is $`-B_k / k` times Mathlib's normalized Eisenstein series
+$`E_k`, whose constant term is $`1`. For even {lean}`k` the factor is $`\zeta(1 - k)`; for odd
+{lean}`k` both sides vanish. -/
 theorem coe_katoEisensteinE_one_zero :
     ⇑(katoEisensteinE (N := 1) k hk 0) = (-(bernoulli k / k) : ℂ) • ⇑(ModularForm.E hk) := by
   rcases Nat.even_or_odd k with hk2 | hk2
@@ -362,16 +384,16 @@ theorem coe_katoEisensteinE_one_zero :
   push_cast
   ring
 
-/-- Kato's normalization at level one and weight four: `E^(4)_(0,0) = E₄ / 120`, the constant
-term being `ζ(-3) = 1 / 120`. -/
+/-- Kato's normalization at level one and weight four: $`E^4_{0,0} = E_4 / 120`, the constant
+term being $`\zeta(-3) = 1 / 120`. -/
 theorem coe_katoEisensteinE_one_four :
     ⇑(katoEisensteinE (N := 1) 4 (by norm_num) 0) = (1 / 120 : ℂ) • ⇑ModularForm.E₄ := by
   rw [coe_katoEisensteinE_one_zero, bernoulli_four]
   norm_num
 
-/-! ### `q`-expansions -/
+/-! ### $`q`-expansions -/
 
-/-- The normalizing factor of `F^(k)`, which lacks the `N^k` of `E^(k)`, against the factor of the
+/-- The normalizing factor of $`F^k`, which lacks the $`N^k` of $`E^k`, against the factor of the
 Lipschitz formula. -/
 private lemma katoFactorF_mul :
     (-1) ^ k * (k - 1)! / (2 * π * I) ^ k * ((-2 * π * I) ^ k / ((k - 1)! * N ^ k)) =
@@ -382,16 +404,18 @@ private lemma katoFactorF_mul :
           field_simp
     _ = _ := by rw [neg_one_pow_mul_factorial_mul_pow_div_mul_eq_one, one_div]
 
-/-- The discrete Fourier coefficient at `-m` of the row `c` of the weight `Pi.single a 1` of
-`E^(k)`: the indicator of `c = a₀` times `ζ_N^(a₁ m)`. -/
+/-- The discrete Fourier coefficient at $`-m` of the row {lean}`c` of the weight
+{lean}`(Pi.single a 1 : (Fin 2 → ZMod N) → ℂ)` of $`E^k`: the indicator of $`c = a_0` times
+$`\zeta_N^{a_1 m}`. -/
 private lemma dft_singleRow (a : Fin 2 → ZMod N) (c m : ZMod N) :
     𝓕 (fun d ↦ (Pi.single a 1 : (Fin 2 → ZMod N) → ℂ) ![c, d]) (-m) =
       if c = a 0 then ZMod.stdAddChar (a 1 * m) else 0 := by
   simp [ZMod.dft_apply, Pi.single_apply, funext_iff, Fin.forall_fin_two, ite_and, mul_comm]
 
-/-- The discrete Fourier coefficient at `-m` of the folded rows `c` and `-c` of any weight `w`,
-as in `qExpansion_coeff_of_coe_eq_weightedEisensteinSeries`, split by linearity and the reflection
-`d ↦ -d` into the coefficients of the rows `c` at `-m` and `-c` at `m`. -/
+/-- The discrete Fourier coefficient at $`-m` of the folded rows {lean}`c` and $`-c` of any weight
+{lean}`w`, as in {name}`qExpansion_coeff_of_coe_eq_weightedEisensteinSeries`, split by linearity and
+the reflection $`d \mapsto -d` into the coefficients of the rows {lean}`c` at $`-m` and $`-c` at
+{lean}`m`. -/
 private lemma dft_row_fold (w : (Fin 2 → ZMod N) → ℂ) (c m : ZMod N) :
     𝓕 (fun d ↦ w ![c, d] + (-1) ^ k * w ![-c, -d]) (-m) =
       𝓕 (fun d ↦ w ![c, d]) (-m) + (-1) ^ k * 𝓕 (fun d ↦ w ![-c, d]) m := by
@@ -401,8 +425,9 @@ private lemma dft_row_fold (w : (Fin 2 → ZMod N) → ℂ) (c m : ZMod N) :
   -- the two summed functions agree pointwise by the definitions of `+` and `•` on functions
   rfl
 
-/-- The discrete Fourier coefficients of the rows `c` and `-c` of the weight `Pi.single a 1` of
-`E^(k)`, folded together as in `qExpansion_coeff_of_coe_eq_weightedEisensteinSeries`. -/
+/-- The discrete Fourier coefficients of the rows {lean}`c` and $`-c` of the weight
+{lean}`(Pi.single a 1 : (Fin 2 → ZMod N) → ℂ)` of $`E^k`, folded together as in
+{name}`qExpansion_coeff_of_coe_eq_weightedEisensteinSeries`. -/
 private lemma dft_singleRow_fold (a : Fin 2 → ZMod N) (c m : ZMod N) :
     𝓕 (fun d ↦ (Pi.single a 1 : (Fin 2 → ZMod N) → ℂ) ![c, d] +
       (-1) ^ k * (Pi.single a 1 : (Fin 2 → ZMod N) → ℂ) ![-c, -d]) (-m) =
@@ -413,8 +438,8 @@ private lemma dft_singleRow_fold (a : Fin 2 → ZMod N) (c m : ZMod N) :
   rw [dft_row_fold, dft_singleRow, h]
   simp only [neg_eq_iff_eq_neg, mul_neg]
 
-/-- The symplectic character `x ↦ ζ_N^(a₁ x₀ - a₀ x₁)` on the row `x = (c, d)` is
-`ζ_N^(a₁ c) ζ_N^(-a₀ d)`. -/
+/-- The symplectic character $`x \mapsto \zeta_N^{a_1 x_0 - a_0 x_1}` on the row $`x = (c, d)` is
+$`\zeta_N^{a_1 c} \zeta_N^{-a_0 d}`. -/
 private lemma stdAddChar_symplectic_row (a : Fin 2 → ZMod N) (c d : ZMod N) :
     ZMod.stdAddChar (a 1 * (![c, d] : Fin 2 → ZMod N) 0 - a 0 * (![c, d] : Fin 2 → ZMod N) 1) =
       ZMod.stdAddChar (a 1 * c) * ZMod.stdAddChar (-a 0 * d) := by
@@ -422,8 +447,9 @@ private lemma stdAddChar_symplectic_row (a : Fin 2 → ZMod N) (c d : ZMod N) :
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   ring_nf
 
-/-- The discrete Fourier coefficient at `-m` of the row `c` of the symplectic weight
-`x ↦ ζ_N^(a₁ x₀ - a₀ x₁)` of `F^(k)`: `N` times the indicator of `m = a₀` times `ζ_N^(a₁ c)`. -/
+/-- The discrete Fourier coefficient at $`-m` of the row {lean}`c` of the symplectic weight
+$`x \mapsto \zeta_N^{a_1 x_0 - a_0 x_1}` of $`F^k`: {lean}`N` times the indicator of $`m = a_0`
+times $`\zeta_N^{a_1 c}`. -/
 private lemma dft_symplecticRow (a : Fin 2 → ZMod N) (c m : ZMod N) :
     𝓕 (fun d ↦ ZMod.stdAddChar (a 1 * (![c, d] : Fin 2 → ZMod N) 0 -
       a 0 * (![c, d] : Fin 2 → ZMod N) 1)) (-m) =
@@ -431,9 +457,9 @@ private lemma dft_symplecticRow (a : Fin 2 → ZMod N) (c m : ZMod N) :
   simp_rw [stdAddChar_symplectic_row, ZMod.dft_const_mul, ZMod.dft_stdAddChar_mul, neg_inj]
   split_ifs <;> ring
 
-/-- The discrete Fourier coefficients of the rows `c` and `-c` of the symplectic weight
-`x ↦ ζ_N^(a₁ x₀ - a₀ x₁)` of `F^(k)`, folded together as in
-`qExpansion_coeff_of_coe_eq_weightedEisensteinSeries`. -/
+/-- The discrete Fourier coefficients of the rows {lean}`c` and $`-c` of the symplectic weight
+$`x \mapsto \zeta_N^{a_1 x_0 - a_0 x_1}` of $`F^k`, folded together as in
+{name}`qExpansion_coeff_of_coe_eq_weightedEisensteinSeries`. -/
 private lemma dft_symplecticRow_fold (a : Fin 2 → ZMod N) (c m : ZMod N) :
     𝓕 (fun d ↦ ZMod.stdAddChar (a 1 * (![c, d] : Fin 2 → ZMod N) 0 -
       a 0 * (![c, d] : Fin 2 → ZMod N) 1) + (-1) ^ k * ZMod.stdAddChar
@@ -448,10 +474,12 @@ private lemma dft_symplecticRow_fold (a : Fin 2 → ZMod N) (c m : ZMod N) :
   simp only [neg_eq_iff_eq_neg, mul_neg]
   ring
 
-/-- **The `q`-expansion of `E^(k)`.** In `q_N = e^{2πiτ/N}`, the constant coefficient of
-`E^(k)_(a/N)` is `L(j ↦ ζ_N^(a₁ j), 1 - k) = ∑_j ζ_N^(a₁ j) ζ(j, 1 - k)`, a combination of
-partial zeta values, when `a₀ = 0`, and `0` otherwise. For `n ≥ 1` the `n`-th coefficient is
-`∑_{c m = n} (δ(c ≡ a₀) ζ_N^(a₁ m) + (-1)^k δ(c ≡ -a₀) ζ_N^(-a₁ m)) m^(k-1)`. -/
+/-- *The $`q`-expansion of $`E^k`.* In $`q_N = e^{2\pi i \tau/N}`, the constant coefficient of
+$`E^k_{a/N}` is $`L(j \mapsto \zeta_N^{a_1 j}, 1 - k) = \sum_j \zeta_N^{a_1 j} \zeta(j, 1 - k)`, a
+combination of partial zeta values, when $`a_0 = 0`, and $`0` otherwise. For $`n \ge 1` the
+{lean}`n`-th coefficient is
+$`\sum_{c m = n} (\delta(c \equiv a_0) \zeta_N^{a_1 m} + (-1)^k \delta(c \equiv -a_0) \zeta_N^{-a_1 m}) m^{k-1}`.
+-/
 theorem qExpansion_katoEisensteinE_coeff (a : Fin 2 → ZMod N) (n : ℕ) :
     (qExpansion N (katoEisensteinE k hk a)).coeff n =
       if n = 0 then
@@ -475,19 +503,20 @@ theorem qExpansion_katoEisensteinE_coeff (a : Fin 2 → ZMod N) (n : ℕ) :
   · rw [← mul_assoc, neg_one_pow_mul_factorial_mul_pow_div_mul_eq_one, one_mul]
     simp_rw [dft_singleRow_fold]
 
-/-- The constant term of `E^(k)_(a/N)` is `L(j ↦ ζ_N^(a₁ j), 1 - k)` when `a₀ = 0`, and `0`
-otherwise. -/
+/-- The constant term of $`E^k_{a/N}` is $`L(j \mapsto \zeta_N^{a_1 j}, 1 - k)` when $`a_0 = 0`, and
+$`0` otherwise. -/
 theorem qExpansion_katoEisensteinE_coeff_zero (a : Fin 2 → ZMod N) :
     (qExpansion N (katoEisensteinE k hk a)).coeff 0 =
       if a 0 = 0 then ZMod.LFunction (fun j ↦ ZMod.stdAddChar (a 1 * j)) (1 - k) else 0 := by
   simpa using qExpansion_katoEisensteinE_coeff k hk a 0
 
-/-- **The `q`-expansion of `F^(k)`.** In `q_N = e^{2πiτ/N}`, the constant coefficient of
-`F^(k)_(a/N)` is `N^(1-k) ζ(a₀, 1 - k)`, with the partial zeta function
-`ζ(a₀, s) = ∑_{n ≥ 1, n ≡ a₀ mod N} n^(-s)`, and for `n ≥ 1` the `n`-th coefficient is
-`N^(1-k) ∑_{c m = n} (δ(m ≡ a₀) ζ_N^(a₁ c) + (-1)^k δ(m ≡ -a₀) ζ_N^(-a₁ c)) m^(k-1)`. Unlike for
-`E^(k)`, the congruence condition falls on the divisor `m` weighted by `m^(k-1)`, and the root of
-unity on the complementary divisor `c`. -/
+/-- *The $`q`-expansion of $`F^k`.* In $`q_N = e^{2\pi i \tau/N}`, the constant coefficient of
+$`F^k_{a/N}` is $`N^{1-k} \zeta(a_0, 1 - k)`, with the partial zeta function
+$`\zeta(a_0, s) = \sum_{n \ge 1, n \equiv a_0 \bmod N} n^{-s}`, and for $`n \ge 1` the {lean}`n`-th
+coefficient is
+$`N^{1-k} \sum_{c m = n} (\delta(m \equiv a_0) \zeta_N^{a_1 c} + (-1)^k \delta(m \equiv -a_0) \zeta_N^{-a_1 c}) m^{k-1}`.
+Unlike for $`E^k`, the congruence condition falls on the divisor $`m` weighted by $`m^{k-1}`, and
+the root of unity on the complementary divisor $`c`. -/
 theorem qExpansion_katoEisensteinF_coeff (a : Fin 2 → ZMod N) (n : ℕ) :
     (qExpansion N (katoEisensteinF k hk a)).coeff n =
       ((N : ℂ) ^ (k - 1))⁻¹ * if n = 0 then ZMod.LFunction (Pi.single (a 0) 1) (1 - k)
@@ -524,7 +553,7 @@ theorem qExpansion_katoEisensteinF_coeff (a : Fin 2 → ZMod N) (n : ℕ) :
     rw [hNk]
     field_simp
 
-/-- The constant term of `F^(k)_(a/N)` is the partial zeta value `N^(1-k) ζ(a₀, 1 - k)`. -/
+/-- The constant term of $`F^k_{a/N}` is the partial zeta value $`N^{1-k} \zeta(a_0, 1 - k)`. -/
 theorem qExpansion_katoEisensteinF_coeff_zero (a : Fin 2 → ZMod N) :
     (qExpansion N (katoEisensteinF k hk a)).coeff 0 =
       ((N : ℂ) ^ (k - 1))⁻¹ * ZMod.LFunction (Pi.single (a 0) 1) (1 - k) := by
@@ -532,29 +561,30 @@ theorem qExpansion_katoEisensteinF_coeff_zero (a : Fin 2 → ZMod N) :
 
 /-! ### Weight one
 
-In weight one the lattice sum does not converge, and `E^(1)` is built from the weighted
-weight-one series `weightedE1`. -/
+In weight one the lattice sum does not converge, and $`E^1` is built from the weighted
+weight-one series {name}`weightedE1`. -/
 
-/-- **Kato's Eisenstein series** `E^(1)_(α,β)` of weight one and level `Γ(N)` at the torsion index
-`(α, β) = (a₀ / N, a₁ / N)`: `-N (2πi)^(-1)` times the weighted weight-one series of the indicator
-function of `a`, which plays the role of the divergent sum of `(u τ + v)^(-1)` over the integer
-pairs `(u, v) ≡ a mod N`. -/
+/-- *Kato's Eisenstein series* $`E^1_{\alpha,\beta}` of weight one and level $`\Gamma(N)` at the
+torsion index $`(\alpha, \beta) = (a_0 / N, a_1 / N)`: $`-N (2\pi i)^{-1}` times the weighted
+weight-one series of the indicator function of {lean}`a`, which plays the role of the divergent sum
+of $`(u \tau + v)^{-1}` over the integer pairs $`(u, v) \equiv a \bmod N`. -/
 def katoEisensteinE1 (a : Fin 2 → ZMod N) : ModularForm Γ(N) 1 :=
   (-(N : ℂ) / (2 * π * I)) • weightedE1MF (Pi.single a 1)
 
-/-- `E^(1)_(a/N)` is Kato's normalizing factor times the single-residue weighted series. -/
+/-- $`E^1_{a/N}` is Kato's normalizing factor times the single-residue weighted series. -/
 theorem coe_katoEisensteinE1 (a : Fin 2 → ZMod N) :
     ⇑(katoEisensteinE1 a) = (-(N : ℂ) / (2 * π * I)) • weightedE1 (Pi.single a 1) := by
   simp [katoEisensteinE1]
 
-/-- **Kato's Eisenstein series** `F^(1)_(α,β)` of weight one and level `Γ(N)` at
-`(α, β) = (a₀ / N, a₁ / N)`: the symplectic Fourier transform
-`N^(-1) ∑_{x ∈ (ℤ/N)²} ζ_N^(a₁ x₀ - a₀ x₁) E^(1)_(x/N)` of `E^(1)`, with `ζ_N = e^(2πi/N)`. -/
+/-- *Kato's Eisenstein series* $`F^1_{\alpha,\beta}` of weight one and level $`\Gamma(N)` at
+$`(\alpha, \beta) = (a_0 / N, a_1 / N)`: the symplectic Fourier transform
+$`N^{-1} \sum_{x \in (\mathbb{Z}/N)^2} \zeta_N^{a_1 x_0 - a_0 x_1} E^1_{x/N}` of $`E^1`, with
+$`\zeta_N = e^{2\pi i/N}`. -/
 def katoEisensteinF1 (a : Fin 2 → ZMod N) : ModularForm Γ(N) 1 :=
   (N : ℂ)⁻¹ • ∑ x : Fin 2 → ZMod N, ZMod.stdAddChar (a 1 * x 0 - a 0 * x 1) • katoEisensteinE1 x
 
-/-- `F^(1)_(a/N)` is `-(2πi)^(-1)` times the weighted weight-one series of the symplectic character
-`x ↦ ζ_N^(a₁ x₀ - a₀ x₁)`. -/
+/-- $`F^1_{a/N}` is $`-(2\pi i)^{-1}` times the weighted weight-one series of the symplectic
+character $`x \mapsto \zeta_N^{a_1 x_0 - a_0 x_1}`. -/
 theorem coe_katoEisensteinF1 (a : Fin 2 → ZMod N) :
     ⇑(katoEisensteinF1 a) = (-1 / (2 * π * I)) •
       weightedE1 (fun x ↦ ZMod.stdAddChar (a 1 * x 0 - a 0 * x 1)) := by
@@ -570,10 +600,11 @@ theorem coe_katoEisensteinF1 (a : Fin 2 → ZMod N) :
   congr 1
   field_simp
 
-/-- **The `q`-expansion of `E^(1)`.** In `q_N = e^{2πiτ/N}`, the constant coefficient of
-`E^(1)_(a/N)` is `(i/2) cot (π a₁ / N)` if `a₀ = 0` and `1/2 - a₀ / N` otherwise, with `a₀, a₁` the
-least nonnegative representatives. For `n ≥ 1` the `n`-th coefficient is
-`∑_{c m = n} (δ(c ≡ a₀) ζ_N^(a₁ m) - δ(c ≡ -a₀) ζ_N^(-a₁ m))`. -/
+/-- *The $`q`-expansion of $`E^1`.* In $`q_N = e^{2\pi i \tau/N}`, the constant coefficient of
+$`E^1_{a/N}` is $`(i/2) \cot(\pi a_1 / N)` if $`a_0 = 0` and $`1/2 - a_0 / N` otherwise, with
+$`a_0, a_1` the least nonnegative representatives. For $`n \ge 1` the {lean}`n`-th coefficient is
+$`\sum_{c m = n} (\delta(c \equiv a_0) \zeta_N^{a_1 m} - \delta(c \equiv -a_0) \zeta_N^{-a_1 m})`.
+-/
 theorem qExpansion_katoEisensteinE1_coeff (a : Fin 2 → ZMod N) (n : ℕ) :
     (qExpansion N (katoEisensteinE1 a)).coeff n =
       if n = 0 then
@@ -607,7 +638,7 @@ theorem qExpansion_katoEisensteinE1_coeff (a : Fin 2 → ZMod N) (n : ℕ) :
     simp_rw [h]
     field_simp
 
-/-- The positive coefficients of `F^(1)`: those of `E^(1)` with the two divisors exchanged. -/
+/-- The positive coefficients of $`F^1`: those of $`E^1` with the two divisors exchanged. -/
 private lemma qExpansion_katoEisensteinF1_coeff (a : Fin 2 → ZMod N) {n : ℕ} (hn : n ≠ 0) :
     (qExpansion N (katoEisensteinF1 a)).coeff n =
       ∑ x ∈ n.divisorsAntidiagonal,
@@ -632,8 +663,8 @@ private lemma qExpansion_katoEisensteinF1_coeff (a : Fin 2 → ZMod N) {n : ℕ}
   simp_rw [h, ← Finset.mul_sum]
   field_simp
 
-/-- **Kato's identity in weight one**: `F^(1)_(α,β) = E^(1)_(α,β)`. The symplectic Fourier
-transform fixes `E^(1)`. -/
+/-- *Kato's identity in weight one*: $`F^1_{\alpha,\beta} = E^1_{\alpha,\beta}`. The symplectic
+Fourier transform fixes $`E^1`. -/
 @[simp]
 theorem katoEisensteinF1_eq_katoEisensteinE1 (a : Fin 2 → ZMod N) :
     katoEisensteinF1 a = katoEisensteinE1 a := by
@@ -646,8 +677,9 @@ theorem katoEisensteinF1_eq_katoEisensteinE1 (a : Fin 2 → ZMod N) :
   exact Finset.sum_equiv (Equiv.prodComm ℕ ℕ) (by simp [Nat.swap_mem_divisorsAntidiagonal])
     fun _ _ ↦ rfl
 
-/-- **The group action on `E^(1)`.** For `γ ∈ SL(2, ℤ)`, `E^(1)_a ∣[1] γ = E^(1)_(a γ)`, where
-`a γ` is the right action of `γ mod N` on the row vector `a`. -/
+/-- *The group action on $`E^1`.* For $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`,
+$`E^1_a \mid[1] \gamma = E^1_{a \gamma}`, where $`a \gamma` is the right action of $`\gamma \bmod N`
+on the row vector {lean}`a`. -/
 theorem coe_katoEisensteinE1_slash (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) :
     ⇑(katoEisensteinE1 a) ∣[(1 : ℤ)] γ =
       ⇑(katoEisensteinE1 (a ᵥ* ((γ : SL(2, ZMod N)) : Matrix (Fin 2) (Fin 2) (ZMod N)))) := by
@@ -659,7 +691,7 @@ theorem coe_katoEisensteinE1_slash (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) :
   refine if_congr ?_ rfl rfl
   rw [Matrix.SpecialLinearGroup.vecMul_eq_iff_eq_vecMul_inv, ← map_inv, inv_inv]
 
-/-- **Parity.** `E^(1)_(-a/N) = -E^(1)_(a/N)`. -/
+/-- *Parity.* $`E^1_{-a/N} = -E^1_{a/N}`. -/
 @[simp]
 theorem katoEisensteinE1_neg (a : Fin 2 → ZMod N) :
     katoEisensteinE1 (-a) = -katoEisensteinE1 a := by
@@ -673,26 +705,29 @@ theorem katoEisensteinE1_neg (a : Fin 2 → ZMod N) :
 
 /-! ### Weight two
 
-In weight two the lattice sum converges only conditionally, and the series `E^(2)_(α,β)` is not
-holomorphic. Kato's `E~^(2)_(α,β)` is the holomorphic difference `E^(2)_(α,β) - E^(2)_(0,0)`. It is
-built from the weighted weight-two series `weightedG2`, a value of the Weierstrass function `℘`. -/
+In weight two the lattice sum converges only conditionally, and the series $`E^2_{\alpha,\beta}` is
+not holomorphic. Kato's $`\tilde{E}^2_{\alpha,\beta}` is the holomorphic difference
+$`E^2_{\alpha,\beta} - E^2_{0,0}`. It is built from the weighted weight-two series
+{name}`weightedG2`, a value of the Weierstrass function {forward_lean}`℘`. -/
 
-/-- **Kato's Eisenstein series** `E~^(2)_(α,β)` of weight two and level `Γ(N)` at the torsion index
-`(α, β) = (a₀ / N, a₁ / N)`: `N² (2πi)^(-2)` times the weighted weight-two series of the indicator
-function of `a`. Its value at `τ` is `(2πi)^(-2) ℘((a₀ τ + a₁) / N; ℤ τ + ℤ)`
-(`katoEisensteinE2_apply`). It is the difference `E^(2)_(α,β) - E^(2)_(0,0)` of the two
-conditionally convergent lattice sums, summed together (`hasSum_katoEisensteinE2`), and it vanishes
-at `(α, β) = (0, 0)`. -/
+/-- *Kato's Eisenstein series* $`\tilde{E}^2_{\alpha,\beta}` of weight two and level $`\Gamma(N)` at
+the torsion index $`(\alpha, \beta) = (a_0 / N, a_1 / N)`: $`N^2 (2\pi i)^{-2}` times the weighted
+weight-two series of the indicator function of {lean}`a`. Its value at $`\tau` is
+$`(2\pi i)^{-2} \wp((a_0 \tau + a_1) / N; \mathbb{Z} \tau + \mathbb{Z})`
+({forward}`katoEisensteinE2_apply`). It is the difference $`E^2_{\alpha,\beta} - E^2_{0,0}` of the
+two conditionally convergent lattice sums, summed together ({forward}`hasSum_katoEisensteinE2`), and
+it vanishes at $`(\alpha, \beta) = (0, 0)`. -/
 def katoEisensteinE2 (a : Fin 2 → ZMod N) : ModularForm Γ(N) 2 :=
   ((N : ℂ) ^ 2 / (2 * π * I) ^ 2) • weightedG2MF (Pi.single a 1)
 
-/-- `E~^(2)_(a/N)` is Kato's normalizing factor times the single-residue weighted series. -/
+/-- $`\tilde{E}^2_{a/N}` is Kato's normalizing factor times the single-residue weighted series. -/
 theorem coe_katoEisensteinE2 (a : Fin 2 → ZMod N) :
     ⇑(katoEisensteinE2 a) = ((N : ℂ) ^ 2 / (2 * π * I) ^ 2) • weightedG2 (Pi.single a 1) := by
   simp [katoEisensteinE2]
 
-/-- `E~^(2)_(a/N)(τ) = (2πi)^(-2) ℘((a₀ τ + a₁) / N; ℤ τ + ℤ)`, with `a₀, a₁` the least nonnegative
-representatives. -/
+/--
+$`\tilde{E}^2_{a/N}(\tau) = (2\pi i)^{-2} \wp((a_0 \tau + a_1) / N; \mathbb{Z} \tau + \mathbb{Z})`,
+with $`a_0, a_1` the least nonnegative representatives. -/
 theorem katoEisensteinE2_apply (a : Fin 2 → ZMod N) (z : ℍ) :
     katoEisensteinE2 a z =
       ((2 * π * I) ^ 2)⁻¹ * ℘[z.periodPair] (((a 0).val * (z : ℂ) + (a 1).val) / N) := by
@@ -700,10 +735,11 @@ theorem katoEisensteinE2_apply (a : Fin 2 → ZMod N) (z : ℍ) :
   rw [coe_katoEisensteinE2, Pi.smul_apply, smul_eq_mul, weightedG2_single_apply]
   field_simp
 
-/-- **The lattice sum of `E~^(2)`.** With `ã` the least nonnegative representatives of `a`,
-`E~^(2)_(a/N)(τ) = (2πi)^(-2) ∑_y (N² ((ã - N y)₀ τ + (ã - N y)₁)^(-2) - (y₀ τ + y₁)^(-2))`, where
-the summands with vanishing denominator are zero. The first terms run over the integer pairs
-`x ≡ a mod N` defining `E^(2)_(a/N)` and the second over those defining `E^(2)_(0,0)`. -/
+/-- *The lattice sum of $`\tilde{E}^2`.* With {forward_lean}`ã` the least nonnegative
+representatives of {lean}`a`,
+$`\tilde{E}^2_{a/N}(\tau) = (2\pi i)^{-2} \sum_y (N^2 ((\tilde{a} - N y)_0 \tau + (\tilde{a} - N y)_1)^{-2} - (y_0 \tau + y_1)^{-2})`,
+where the summands with vanishing denominator are zero. The first terms run over the integer pairs
+$`x \equiv a \bmod N` defining $`E^2_{a/N}` and the second over those defining $`E^2_{0,0}`. -/
 theorem hasSum_katoEisensteinE2 (a : Fin 2 → ZMod N) (z : ℍ) :
     HasSum (fun y : Fin 2 → ℤ ↦ ((2 * π * I) ^ 2)⁻¹ *
         ((N : ℂ) ^ 2 * eisSummand 2 ((fun i ↦ ((a i).val : ℤ)) - N • y) z - eisSummand 2 y z))
@@ -715,21 +751,21 @@ theorem hasSum_katoEisensteinE2 (a : Fin 2 → ZMod N) (z : ℍ) :
     ↓reduceIte]
   field_simp
 
-/-- `E~^(2)_(0,0) = E^(2)_(0,0) - E^(2)_(0,0)` is zero. -/
+/-- $`\tilde{E}^2_{0,0} = E^2_{0,0} - E^2_{0,0}` is zero. -/
 @[simp]
 theorem katoEisensteinE2_zero : katoEisensteinE2 (0 : Fin 2 → ZMod N) = 0 := by
   ext z
   rw [katoEisensteinE2_apply]
   simp
 
-/-- **Parity.** `E~^(2)_(-a/N) = E~^(2)_(a/N)`. -/
+/-- *Parity.* $`\tilde{E}^2_{-a/N} = \tilde{E}^2_{a/N}`. -/
 @[simp]
 theorem katoEisensteinE2_neg (a : Fin 2 → ZMod N) :
     katoEisensteinE2 (-a) = katoEisensteinE2 a :=
   DFunLike.coe_injective (by rw [coe_katoEisensteinE2, coe_katoEisensteinE2, weightedG2_single_neg])
 
-/-- **Independence of the level.** `E~^(2)` depends only on the torsion index `a / N`: the series
-of level `M N` at `M a` is the series of level `N` at `a`. -/
+/-- *Independence of the level.* $`\tilde{E}^2` depends only on the torsion index $`a / N`: the
+series of level {lean}`M * N` at $`M a` is the series of level {lean}`N` at $`a`. -/
 theorem coe_katoEisensteinE2_mul_level (M : ℕ) [NeZero M] (b : Fin 2 → ℤ) :
     ⇑(katoEisensteinE2 (N := M * N) ((↑) ∘ ((M : ℤ) • b))) =
       ⇑(katoEisensteinE2 (N := N) ((↑) ∘ b)) := by
@@ -747,8 +783,9 @@ theorem coe_katoEisensteinE2_mul_level (M : ℕ) [NeZero M] (b : Fin 2 → ℤ) 
   push_cast
   field_simp
 
-/-- **Distribution relation in weight two.** For `A ≥ 1`, the sum of `E~^(2)_(α',β')` over the
-`A²` torsion indices `(α', β')` of level `A N` with `A (α', β') = (α, β)` is `A² E~^(2)_(α,β)`. -/
+/-- *Distribution relation in weight two.* For $`A \ge 1`, the sum of
+$`\tilde{E}^2_{\alpha',\beta'}` over the $`A^2` torsion indices $`(\alpha', \beta')` of level
+{lean}`A * N` with $`A (\alpha', \beta') = (\alpha, \beta)` is $`A^2 \tilde{E}^2_{\alpha,\beta}`. -/
 theorem sum_coe_katoEisensteinE2_eq_pow_smul (A : ℕ) [NeZero A] (a : Fin 2 → ZMod N) :
     ∑ a' ∈ {a' : Fin 2 → ZMod (A * N) | ZMod.castHom (dvd_mul_left N A) (ZMod N) ∘ a' = a},
       ⇑(katoEisensteinE2 a') = (A : ℂ) ^ 2 • ⇑(katoEisensteinE2 a) := by
@@ -765,17 +802,18 @@ theorem sum_coe_katoEisensteinE2_eq_pow_smul (A : ℕ) [NeZero A] (a : Fin 2 →
   push_cast
   ring
 
-/-- **Kato's Eisenstein series** `F^(2)_(α,β)` of weight two and level `Γ(N)` at
-`(α, β) = (a₀ / N, a₁ / N)`: the symplectic Fourier transform
-`N^(-2) ∑_{x ∈ (ℤ/N)²} ζ_N^(a₁ x₀ - a₀ x₁) E~^(2)_(x/N)` of `E~^(2)`, with `ζ_N = e^(2πi/N)`. For
-`(α, β) ≠ (0, 0)` the characters sum to zero, so this is also the transform of the
-non-holomorphic `E^(2)`; the index `(0, 0)`, which Kato excludes, gives `0`. -/
+/-- *Kato's Eisenstein series* $`F^2_{\alpha,\beta}` of weight two and level $`\Gamma(N)` at
+$`(\alpha, \beta) = (a_0 / N, a_1 / N)`: the symplectic Fourier transform
+$`N^{-2} \sum_{x \in (\mathbb{Z}/N)^2} \zeta_N^{a_1 x_0 - a_0 x_1} \tilde{E}^2_{x/N}` of
+$`\tilde{E}^2`, with $`\zeta_N = e^{2\pi i/N}`. For $`(\alpha, \beta) \ne (0, 0)` the characters sum
+to zero, so this is also the transform of the non-holomorphic $`E^2`; the index $`(0, 0)`, which
+Kato excludes, gives $`0`. -/
 def katoEisensteinF2 (a : Fin 2 → ZMod N) : ModularForm Γ(N) 2 :=
   ((N : ℂ) ^ 2)⁻¹ • ∑ x : Fin 2 → ZMod N,
     ZMod.stdAddChar (a 1 * x 0 - a 0 * x 1) • katoEisensteinE2 x
 
-/-- `F^(2)_(a/N)` is `(2πi)^(-2)` times the weighted weight-two series of the symplectic character
-`x ↦ ζ_N^(a₁ x₀ - a₀ x₁)`. -/
+/-- $`F^2_{a/N}` is $`(2\pi i)^{-2}` times the weighted weight-two series of the symplectic
+character $`x \mapsto \zeta_N^{a_1 x_0 - a_0 x_1}`. -/
 theorem coe_katoEisensteinF2 (a : Fin 2 → ZMod N) :
     ⇑(katoEisensteinF2 a) = ((2 * π * I) ^ 2)⁻¹ •
       weightedG2 (fun x ↦ ZMod.stdAddChar (a 1 * x 0 - a 0 * x 1)) := by
@@ -787,9 +825,10 @@ theorem coe_katoEisensteinF2 (a : Fin 2 → ZMod N) :
   congr 1
   field_simp
 
-/-- **The lattice sum of `F^(2)`.** For `a ≠ 0`, `F^(2)_(a/N)(τ)` is `(2πi)^(-2)` times the sum of
-`ζ_N^(a₁ x₀ - a₀ x₁) (x₀ τ + x₁)^(-2)` over the integer pairs `x`, summed over the translates
-`ã - N y` of the box of least nonnegative representatives `ã`. -/
+/-- *The lattice sum of $`F^2`.* For $`a \ne 0`, $`F^2_{a/N}(\tau)` is $`(2\pi i)^{-2}` times the
+sum of $`\zeta_N^{a_1 x_0 - a_0 x_1} (x_0 \tau + x_1)^{-2}` over the integer pairs $`x`, summed over
+the translates $`\tilde{a} - N y` of the box of least nonnegative representatives {forward_lean}`ã`.
+-/
 theorem hasSum_katoEisensteinF2 {a : Fin 2 → ZMod N} (ha : a ≠ 0) (z : ℍ) :
     HasSum (fun y : Fin 2 → ℤ ↦ ((2 * π * I) ^ 2)⁻¹ * ∑ x : Fin 2 → ZMod N,
         ZMod.stdAddChar (a 1 * x 0 - a 0 * x 1) *
@@ -799,7 +838,7 @@ theorem hasSum_katoEisensteinF2 {a : Fin 2 → ZMod N} (ha : a ≠ 0) (z : ℍ) 
   refine (hasSum_weightedG2_of_sum_eq_zero ?_ z).mul_left _
   simp [ZMod.sum_stdAddChar_symplectic, ha]
 
-/-- `F^(2)_(0,0)`, which Kato excludes, is zero: its weight is constant. -/
+/-- $`F^2_{0,0}`, which Kato excludes, is zero: its weight is constant. -/
 @[simp]
 theorem katoEisensteinF2_zero : katoEisensteinF2 (0 : Fin 2 → ZMod N) = 0 := by
   refine DFunLike.coe_injective ?_
@@ -807,7 +846,7 @@ theorem katoEisensteinF2_zero : katoEisensteinF2 (0 : Fin 2 → ZMod N) = 0 := b
   simp [weightedG2_eq_zero_of_forall_vecMul_eq (W := fun _ : Fin 2 → ZMod N ↦ (1 : ℂ))
     fun _ _ ↦ rfl]
 
-/-- **Parity.** `F^(2)_(-a/N) = F^(2)_(a/N)`. -/
+/-- *Parity.* $`F^2_{-a/N} = F^2_{a/N}`. -/
 @[simp]
 theorem katoEisensteinF2_neg (a : Fin 2 → ZMod N) :
     katoEisensteinF2 (-a) = katoEisensteinF2 a := by
@@ -818,9 +857,9 @@ theorem katoEisensteinF2_neg (a : Fin 2 → ZMod N) :
   ext x
   simp only [Pi.neg_apply, neg_mul, mul_neg, sub_neg_eq_add, neg_add_eq_sub]
 
-/-- **Fourier inversion in weight two.**
-`E~^(2)_(a/N, b/N) = ∑_{x,y ∈ ℤ/N} F^(2)_(x/N, y/N) ζ_N^(b x - a y)`: the factor `N^(k-2)` of
-`katoEisensteinE_eq_sum_katoEisensteinF` is `1` in weight two. -/
+/-- *Fourier inversion in weight two.*
+$`\tilde{E}^2_{a/N, b/N} = \sum_{x,y \in \mathbb{Z}/N} F^2_{x/N, y/N} \zeta_N^{b x - a y}`: the
+factor $`N^{k-2}` of {name}`katoEisensteinE_eq_sum_katoEisensteinF` is $`1` in weight two. -/
 theorem katoEisensteinE2_eq_sum_katoEisensteinF2 (a : Fin 2 → ZMod N) :
     katoEisensteinE2 a =
       ∑ x : Fin 2 → ZMod N, ZMod.stdAddChar (a 1 * x 0 - a 0 * x 1) • katoEisensteinF2 x := by
@@ -836,23 +875,25 @@ theorem katoEisensteinE2_eq_sum_katoEisensteinF2 (a : Fin 2 → ZMod N) :
     split_ifs <;> simp [hN]
   simp only [h, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
 
-/-- **The group action on `E~^(2)`.** For `γ ∈ SL(2, ℤ)`, `E~^(2)_a ∣[2] γ = E~^(2)_(a γ)`, where
-`a γ` is the right action of `γ mod N` on the row vector `a`. -/
+/-- *The group action on $`\tilde{E}^2`.* For $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`,
+$`\tilde{E}^2_a \mid[2] \gamma = \tilde{E}^2_{a \gamma}`, where $`a \gamma` is the right action of
+$`\gamma \bmod N` on the row vector {lean}`a`. -/
 theorem coe_katoEisensteinE2_slash (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) :
     ⇑(katoEisensteinE2 a) ∣[(2 : ℤ)] γ =
       ⇑(katoEisensteinE2 (a ᵥ* ((γ : SL(2, ZMod N)) : Matrix (Fin 2) (Fin 2) (ZMod N)))) := by
   rw [coe_katoEisensteinE2, coe_katoEisensteinE2, SL_smul_slash, weightedG2_single_slash]
 
-/-- **The group action on `F^(2)`.** For `γ ∈ SL(2, ℤ)`, `F^(2)_a ∣[2] γ = F^(2)_(a γ)`. -/
+/-- *The group action on $`F^2`.* For $`\gamma \in \operatorname{SL}(2, \mathbb{Z})`,
+$`F^2_a \mid[2] \gamma = F^2_{a \gamma}`. -/
 theorem coe_katoEisensteinF2_slash (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) :
     ⇑(katoEisensteinF2 a) ∣[(2 : ℤ)] γ =
       ⇑(katoEisensteinF2 (a ᵥ* ((γ : SL(2, ZMod N)) : Matrix (Fin 2) (Fin 2) (ZMod N)))) := by
   rw [coe_katoEisensteinF2, coe_katoEisensteinF2, SL_smul_slash, weightedG2_slash_apply,
     stdAddChar_symplectic_vecMul_inv]
 
-/-- The constant term of `E~^(2)`: the row `x₀ = 0` of the weight `δ_a - N⁻²`, whose total mass is
-zero, gives the row of `E^(2)_(a/N)` minus that of `E^(2)_(0,0)`, with
-`L(δ₀, -1) = -N B₂(1) / 2 = -N / 12`. -/
+/-- The constant term of $`\tilde{E}^2`: the row $`x_0 = 0` of the weight $`\delta_a - N^{-2}`,
+whose total mass is zero, gives the row of $`E^2_{a/N}` minus that of $`E^2_{0,0}`, with
+$`L(\delta_0, -1) = -N B_2(1) / 2 = -N / 12`. -/
 private lemma katoFactorE2_mul_tsum_row_zero (a : Fin 2 → ZMod N) :
     (N : ℂ) ^ 2 / (2 * π * I) ^ 2 * ∑' d : ℤ, ((Pi.single a 1 : (Fin 2 → ZMod N) → ℂ)
       ![0, (d : ZMod N)] - ((N : ℂ) ^ 2)⁻¹) * (d : ℂ) ^ (-2 : ℤ) =
@@ -883,9 +924,10 @@ private lemma katoFactorE2_mul_tsum_row_zero (a : Fin 2 → ZMod N) :
     Nat.cast_zero, zero_div, bernoulliFun_two]
   split_ifs <;> (push_cast; field_simp; ring)
 
-/-- The discrete Fourier coefficients of the rows `c` and `-c` of the weight `δ_a - N⁻²`, folded
-together as in `qExpansion_weightedG2MF_coeff`: those of `dft_singleRow_fold` at `k = 2`, less the
-coefficient `2 / N` of the constant weight at `m = 0`. -/
+/-- The discrete Fourier coefficients of the rows {lean}`c` and $`-c` of the weight
+$`\delta_a - N^{-2}`, folded together as in {name}`qExpansion_weightedG2MF_coeff`: those of
+{name}`dft_singleRow_fold` at $`k = 2`, less the coefficient $`2 / N` of the constant weight at
+$`m = 0`. -/
 private lemma dft_singleRow_sub_fold (a : Fin 2 → ZMod N) (c m : ZMod N) :
     𝓕 (fun d ↦ (Pi.single a 1 : (Fin 2 → ZMod N) → ℂ) ![c, d] - ((N : ℂ) ^ 2)⁻¹ +
       ((Pi.single a 1 : (Fin 2 → ZMod N) → ℂ) ![-c, -d] - ((N : ℂ) ^ 2)⁻¹)) (-m) =
@@ -905,12 +947,12 @@ private lemma dft_singleRow_sub_fold (a : Fin 2 → ZMod N) (c m : ZMod N) :
   simp only [neg_eq_zero, even_two.neg_one_pow, one_mul, smul_eq_mul]
   split_ifs <;> field_simp <;> ring
 
-/-- **The `q`-expansion of `E~^(2)`.** In `q_N = e^{2πiτ/N}`, the constant coefficient of
-`E~^(2)_(a/N)` is `L(j ↦ ζ_N^(a₁ j), -1) + 1/12` when `a₀ = 0` and `1/12` otherwise: that of
-`E^(2)_(a/N)` as in weight `k ≥ 3`, minus the constant term `ζ(-1) = -1/12` of `E^(2)_(0,0)`. For
-`n ≥ 1` the `n`-th coefficient is
-`∑_{c m = n} (δ(c ≡ a₀) ζ_N^(a₁ m) + δ(c ≡ -a₀) ζ_N^(-a₁ m) - δ(m ≡ 0) 2 / N) m`, the last term
-being the coefficient `2 σ₁(n / N)` of `E^(2)_(0,0)`. -/
+/-- *The $`q`-expansion of $`\tilde{E}^2`.* In $`q_N = e^{2\pi i \tau/N}`, the constant coefficient
+of $`\tilde{E}^2_{a/N}` is $`L(j \mapsto \zeta_N^{a_1 j}, -1) + 1/12` when $`a_0 = 0` and $`1/12`
+otherwise: that of $`E^2_{a/N}` as in weight $`k \ge 3`, minus the constant term
+$`\zeta(-1) = -1/12` of $`E^2_{0,0}`. For $`n \ge 1` the {lean}`n`-th coefficient is
+$`\sum_{c m = n} (\delta(c \equiv a_0) \zeta_N^{a_1 m} + \delta(c \equiv -a_0) \zeta_N^{-a_1 m} - \delta(m \equiv 0) 2 / N) m`,
+the last term being the coefficient $`2 \sigma_1(n / N)` of $`E^2_{0,0}`. -/
 theorem qExpansion_katoEisensteinE2_coeff (a : Fin 2 → ZMod N) (n : ℕ) :
     (qExpansion N (katoEisensteinE2 a)).coeff n =
       if n = 0 then
@@ -932,11 +974,12 @@ theorem qExpansion_katoEisensteinE2_coeff (a : Fin 2 → ZMod N) (n : ℕ) :
     refine Finset.sum_congr rfl fun x _ ↦ ?_
     field_simp
 
-/-- **The `q`-expansion of `F^(2)`.** For `a ≠ 0`, in `q_N = e^{2πiτ/N}`, the constant coefficient
-of `F^(2)_(a/N)` is `N^(-1) ζ(a₀, -1)`, with the partial zeta function
-`ζ(a₀, s) = ∑_{n ≥ 1, n ≡ a₀ mod N} n^(-s)`, and for `n ≥ 1` the `n`-th coefficient is
-`N^(-1) ∑_{c m = n} (δ(m ≡ a₀) ζ_N^(a₁ c) + δ(m ≡ -a₀) ζ_N^(-a₁ c)) m`: the formula of weight
-`k ≥ 3` at `k = 2`. -/
+/-- *The $`q`-expansion of $`F^2`.* For $`a \ne 0`, in $`q_N = e^{2\pi i \tau/N}`, the constant
+coefficient of $`F^2_{a/N}` is $`N^{-1} \zeta(a_0, -1)`, with the partial zeta function
+$`\zeta(a_0, s) = \sum_{n \ge 1, n \equiv a_0 \bmod N} n^{-s}`, and for $`n \ge 1` the {lean}`n`-th
+coefficient is
+$`N^{-1} \sum_{c m = n} (\delta(m \equiv a_0) \zeta_N^{a_1 c} + \delta(m \equiv -a_0) \zeta_N^{-a_1 c}) m`:
+the formula of weight $`k \ge 3` at $`k = 2`. -/
 theorem qExpansion_katoEisensteinF2_coeff {a : Fin 2 → ZMod N} (ha : a ≠ 0) (n : ℕ) :
     (qExpansion N (katoEisensteinF2 a)).coeff n =
       (N : ℂ)⁻¹ * if n = 0 then ZMod.LFunction (Pi.single (a 0) 1) (-1)
@@ -978,10 +1021,12 @@ theorem qExpansion_katoEisensteinF2_coeff {a : Fin 2 → ZMod N} (ha : a ≠ 0) 
     refine Finset.sum_congr rfl fun x _ ↦ ?_
     field_simp
 
-/-- **The constant term of `F^(2)`.** For `a ≠ 0`, the constant coefficient of `F^(2)_(a/N)` is
-`-B₂(α) / 2`, where `α = a₀ / N` with `0 ≤ a₀ < N` and `B₂(x) = x² - x + 1/6`. This is minus the
-exponent `B₂(α) / 2` of `q` in the product formula for the Siegel function `g_(α,β)`
-(`TauCeti.ModularForm.siegelFunction`). -/
+/-- *The constant term of $`F^2`.* For $`a \ne 0`, the constant coefficient of $`F^2_{a/N}` is
+$`-B_2(\alpha) / 2`, where $`\alpha = a_0 / N` with $`0 \le a_0 < N` and $`B_2(x) = x^2 - x + 1/6`.
+This is minus the exponent $`B_2(\alpha) / 2` of $`q` in the product formula for the Siegel function
+$`g_{\alpha,\beta}`
+({name (scope := "TauCeti.NumberTheory.ModularForms.SiegelFunction.Basic")}`TauCeti.ModularForm.siegelFunction`).
+-/
 theorem qExpansion_katoEisensteinF2_coeff_zero {a : Fin 2 → ZMod N} (ha : a ≠ 0) :
     (qExpansion N (katoEisensteinF2 a)).coeff 0 = -(bernoulliFun 2 ((a 0).val / N) : ℂ) / 2 := by
   have hN : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)

@@ -9,25 +9,29 @@ public import TauCeti.Analysis.Complex.UpperHalfPlane.PeriodPair
 public import TauCeti.NumberTheory.ModularForms.WeakForm.Basic
 import TauCeti.NumberTheory.ModularForms.EisensteinSeries.DivisionValues
 import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Weighted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The division values of `℘` and `℘'` are weak forms
+# The division values of {forward_lean}`℘` and {forward_lean}`℘'` are weak forms
 
-For `b ∈ ℤ²`, the division values `z ↦ ℘((b₀ z + b₁) / N; ℤ z + ℤ)` and
-`z ↦ ℘'((b₀ z + b₁) / N; ℤ z + ℤ)` are `N²` and `-2 N³` times the Eisenstein series of level `N`
-of weight `2` and `3` in the residue class of `b`
-(`TauCeti.EisensteinSeries.weightedG2_single_apply`,
-`TauCeti.EisensteinSeries.derivWeierstrassP_periodPair_div_eq_weightedEisensteinSeries`). Modular
-forms are weak forms, so both division values are weak forms for `Γ(N)`. For `℘`, the series is
-indexed by the least nonnegative residues of `b`, which give the same division value
-(`UpperHalfPlane.weierstrassP_periodPair_div_eq_val`).
+For $`b \in \mathbb{Z}^2`, the division values
+$`z \mapsto \wp((b_0 z + b_1) / N; \mathbb{Z} z + \mathbb{Z})` and
+$`z \mapsto \wp'((b_0 z + b_1) / N; \mathbb{Z} z + \mathbb{Z})` are $`N^2` and $`-2 N^3` times the
+Eisenstein series of level $`N` of weight $`2` and $`3` in the residue class of $`b`
+({name}`TauCeti.EisensteinSeries.weightedG2_single_apply`,
+{name}`TauCeti.EisensteinSeries.derivWeierstrassP_periodPair_div_eq_weightedEisensteinSeries`).
+Modular forms are weak forms, so both division values are weak forms for $`\Gamma(N)`. For
+{forward_lean}`℘`, the series is indexed by the least nonnegative residues of $`b`, which give the
+same division value ({name}`UpperHalfPlane.weierstrassP_periodPair_div_eq_val`).
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.isWeakForm_weierstrassP_periodPair_div`: the division values of `℘`
-  are weak forms of weight `2` for `Γ(N)`.
-* `TauCeti.EisensteinSeries.isWeakForm_derivWeierstrassP_periodPair_div`: the division values of
-  `℘'` are weak forms of weight `3` for `Γ(N)`.
+* {forward}`TauCeti.EisensteinSeries.isWeakForm_weierstrassP_periodPair_div`: the division values of
+  {forward_lean}`℘` are weak forms of weight $`2` for $`\Gamma(N)`.
+* {forward}`TauCeti.EisensteinSeries.isWeakForm_derivWeierstrassP_periodPair_div`: the division
+  values of {forward_lean}`℘'` are weak forms of weight $`3` for $`\Gamma(N)`.
 -/
 
 public section
@@ -38,9 +42,10 @@ namespace TauCeti.EisensteinSeries
 
 variable {N : ℕ}
 
-/-- **The division values of `℘` are weak forms.** For `b ∈ ℤ²`, the function
-`z ↦ ℘((b₀ z + b₁) / N; ℤ z + ℤ)` is a weak form of weight `2` for `Γ(N)`: it is `N²` times the
-weight-two Eisenstein series of the residue class of `b`. -/
+/-- *The division values of {forward_lean}`℘` are weak forms.* For $`b \in \mathbb{Z}^2`, the
+function $`z \mapsto \wp((b_0 z + b_1) / N; \mathbb{Z} z + \mathbb{Z})` is a weak form of weight
+$`2` for $`\Gamma(N)`: it is $`N^2` times the weight-two Eisenstein series of the residue class of
+{lean}`b`. -/
 theorem isWeakForm_weierstrassP_periodPair_div (b : Fin 2 → ℤ) :
     IsWeakForm (Gamma N) 2 fun z : ℍ ↦ ℘[z.periodPair] (((b 0 : ℂ) * z + b 1) / N) := by
   obtain rfl | _ := eq_zero_or_neZero N
@@ -54,9 +59,10 @@ theorem isWeakForm_weierstrassP_periodPair_div (b : Fin 2 → ℤ) :
     mul_inv_cancel_left₀ (pow_ne_zero 2 (Nat.cast_ne_zero.mpr (NeZero.ne N))),
     weierstrassP_periodPair_div_eq_val, Function.comp_apply, Function.comp_apply]
 
-/-- **The division values of `℘'` are weak forms.** For `b ∈ ℤ²`, the function
-`z ↦ ℘'((b₀ z + b₁) / N; ℤ z + ℤ)` is a weak form of weight `3` for `Γ(N)`: it is `-2 N³` times
-the weight-three Eisenstein series of the residue class of `b`. -/
+/-- *The division values of {forward_lean}`℘'` are weak forms.* For $`b \in \mathbb{Z}^2`, the
+function $`z \mapsto \wp'((b_0 z + b_1) / N; \mathbb{Z} z + \mathbb{Z})` is a weak form of weight
+$`3` for $`\Gamma(N)`: it is $`-2 N^3` times the weight-three Eisenstein series of the residue class
+of {lean}`b`. -/
 theorem isWeakForm_derivWeierstrassP_periodPair_div (b : Fin 2 → ℤ) :
     IsWeakForm (Gamma N) 3 fun z : ℍ ↦ ℘'[z.periodPair] (((b 0 : ℂ) * z + b 1) / N) := by
   obtain rfl | _ := eq_zero_or_neZero N

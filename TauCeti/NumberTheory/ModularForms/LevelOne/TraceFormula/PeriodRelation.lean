@@ -6,66 +6,73 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.UpperTriangular.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Popa–Zagier period relation
 
-Popa and Zagier's proof of the Eichler–Selberg trace formula starts from an element `ξ` of the
-group ring `ℛₙ = ℚ[ℳₙ]` (written `Tₙ` with a tilde in their paper) satisfying the *period relation*
-`(A)  (1 - S)·ξ - Tₙ^∞·(1 - S) ∈ (1 - T)·ℛₙ`,
-where `S = (0 -1; 1 0)` and `T = (1 1; 0 1)` act on `ℳₙ` by left and right multiplication and
-`Tₙ^∞` is the formal sum of the upper-triangular representatives of `Γ \ ℳₙ`. This file defines
-the predicate `TauCeti.TraceFormulaMatrixModule.PeriodRelation k n ξ` expressing (A) for `ξ ∈ ℛₙ`
-and proves that it has a solution for every `n`.
+Popa and Zagier's proof of the Eichler–Selberg trace formula starts from an element $`\xi` of the
+group ring $`\mathcal{R}_n = \mathbb{Q}[\mathcal{M}_n]` (written $`T_n` with a tilde in their paper)
+satisfying the _period relation_
+$`(A) (1 - S)\cdot\xi - T_n^{\infty}\cdot(1 - S) \in (1 - T)\cdot\mathcal{R}_n`, where
+`S = (0 -1; 1 0)` and `T = (1 1; 0 1)` act on $`\mathcal{M}_n` by left and right multiplication and
+$`T_n^{\infty}` is the formal sum of the upper-triangular representatives of `Γ \ ℳₙ`. This file
+defines the predicate `TauCeti.TraceFormulaMatrixModule.PeriodRelation k n ξ` expressing (A) for
+$`\xi \in \mathcal{R}_n` and proves that it has a solution for every $`n`.
 
 By Popa–Zagier's Proposition 2, every solution of (A) acts on period polynomials as the Hecke
-operator `Tₙ`. Solutions exist for every `n`; as in Popa–Zagier, who say that they exist "as in
-[CZ]", this is an existence statement, without an explicit solution. Two solutions differ by an
-element `η` with `(1 - S)·η ∈ (1 - T)·ℛₙ`. Popa and Zagier also give an explicit solution, their
-eq. (15), and deduce (A) for it from the exchange relations (B) and the coset identity
-`⟨ξ, K⟩ = -1`. That deduction is
+operator $`T_n`. Solutions exist for every $`n`; as in Popa–Zagier, who say that they exist "as in
+\[CZ\]", this is an existence statement, without an explicit solution. Two solutions differ by an
+element $`\eta` with $`(1 - S)\cdot\eta \in (1 - T)\cdot\mathcal{R}_n`. Popa and Zagier also give an
+explicit solution, their eq. (15), and deduce (A) for it from the exchange relations (B) and the
+coset identity $`\langle\xi, K\rangle = -1`. That deduction is
 `TauCeti.TraceFormulaMatrixModule.periodRelation_popaZagierElement`.
 
-Membership in `(1 - T)·ℛₙ` is decided by the criterion of Popa–Zagier §3: an element of `ℛₙ` lies in
-`(1 - T)·ℛₙ` if and only if its coefficients sum to zero along every orbit of `Γ_∞ = ⟨T⟩` on `ℳₙ`.
+Membership in $`(1 - T)\cdot\mathcal{R}_n` is decided by the criterion of Popa–Zagier §3: an element
+of $`\mathcal{R}_n` lies in $`(1 - T)\cdot\mathcal{R}_n` if and only if its coefficients sum to zero
+along every orbit of $`\Gamma_{\infty} = \langle T\rangle` on $`\mathcal{M}_n`.
 
 ## Main definitions
 
-* `TauCeti.TraceFormulaMatrixModule.PeriodRelation k n ξ`: the element `ξ ∈ ℛₙ` satisfies the
-  period relation (A).
+* `TauCeti.TraceFormulaMatrixModule.PeriodRelation k n ξ`: the element $`\xi \in \mathcal{R}_n`
+  satisfies the period relation (A).
 
 ## Main results
 
-* `TauCeti.TraceFormulaMatrixModule.mem_range_one_sub_T_iff`: an element of `k[ℳₙ]` lies in
-  `(1 - T)·k[ℳₙ]` if and only if its coefficient sums along the `⟨T⟩`-orbits vanish.
-* `TauCeti.TraceFormulaMatrixModule.one_sub_ofMulAction_T_injective`: for `n ≠ 0`, left
-  multiplication by `1 - T` is injective on `k[ℳₙ]`.
-* `TauCeti.TraceFormulaMatrixModule.PeriodRelation.add` and
-  `TauCeti.TraceFormulaMatrixModule.PeriodRelation.sub_mem`: solutions of (A) are determined up to
-  elements `η` with `(1 - S)·η ∈ (1 - T)·ℛₙ`.
-* `TauCeti.TraceFormulaMatrixModule.exists_periodRelation`: the period relation (A) has a solution
-  for every `n`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.mem_range_one_sub_T_iff`: an element of
+  $`k[\mathcal{M}_n]` lies in $`(1 - T)\cdot k[\mathcal{M}_n]` if and only if its coefficient sums
+  along the $`\langle T\rangle`-orbits vanish.
+* {forward}`TauCeti.TraceFormulaMatrixModule.one_sub_ofMulAction_T_injective`: for $`n \ne 0`, left
+  multiplication by $`1 - T` is injective on $`k[\mathcal{M}_n]`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.add` and
+  {forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.sub_mem`: solutions of (A) are
+  determined up to elements $`\eta` with $`(1 - S)\cdot\eta \in (1 - T)\cdot\mathcal{R}_n`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.exists_periodRelation`: the period relation (A) has a
+  solution for every $`n`.
 
 ## Implementation notes
 
-The products in (A) are permutation representations on `ℛₙ`. The left products are the
-representation of `SL(2, ℤ)`: `S·ξ` is `Representation.ofMulAction ℚ SL(2, ℤ) ℳₙ S ξ`, and
-similarly for `T`. This is the simp-normal form of the left representation of `PSL(2, ℤ)` at the
-classes of `S` and `T` (by `TauCeti.TraceFormulaMatrixModule.ofMulAction_coe`). The right product
-`ξ·S` is `Representation.ofMulAction ℚ PSL(2, ℤ)ᵐᵒᵖ ℳₙ (MulOpposite.op S) ξ`, the right
-representation of `PSL(2, ℤ)` from
-`TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.PermutationModule`, with `S` viewed in
-`PSL(2, ℤ)`. The matrices `S` and `T` are Mathlib's `ModularGroup.S` and `ModularGroup.T`; they are
-Popa–Zagier's `S` and `T`.
+The products in (A) are permutation representations on $`\mathcal{R}_n`. The left products are the
+representation of $`\operatorname{SL}(2, \mathbb{Z})`: $`S\cdot\xi` is
+`Representation.ofMulAction ℚ SL(2, ℤ) ℳₙ S ξ`, and similarly for $`T`. This is the simp-normal form
+of the left representation of $`\operatorname{PSL}(2, \mathbb{Z})` at the classes of $`S` and $`T`
+(by `TauCeti.TraceFormulaMatrixModule.ofMulAction_coe`). The right product $`\xi\cdot S` is
+`Representation.ofMulAction ℚ PSL(2, ℤ)ᵐᵒᵖ ℳₙ (MulOpposite.op S) ξ`, the right representation of
+$`\operatorname{PSL}(2, \mathbb{Z})` from
+{module -checked}`TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.PermutationModule`, with
+$`S` viewed in $`\operatorname{PSL}(2, \mathbb{Z})`. The matrices $`S` and $`T` are Mathlib's
+{name}`ModularGroup.S` and {name}`ModularGroup.T`; they are Popa–Zagier's $`S` and $`T`.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327. The period relation (A) is stated
-  in §1; the criterion for membership in `(1 - T)·ℛₙ` is in §3, which also notes that solutions of
-  (A) exist "as in [CZ]".
-* [CZ] Y. J. Choie and D. Zagier, *Rational period functions for PSL(2, ℤ)*,
-  Contemp. Math. **143** (1993), 89–108.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_, J. Reine Angew.
+  Math. *762* (2020), 105–122, arXiv:1711.00327. The period relation (A) is stated in §1; the
+  criterion for membership in $`(1 - T)\cdot\mathcal{R}_n` is in §3, which also notes that solutions
+  of (A) exist "as in \[CZ\]".
+* \[CZ\] Y. J. Choie and D. Zagier, _Rational period functions for PSL(2, ℤ)_,
+  Contemp. Math. *143* (1993), 89–108.
 -/
 
 public section
@@ -78,16 +85,17 @@ namespace TauCeti.TraceFormulaMatrixModule
 variable {k : Type*} [CommRing k] {n : ℤ}
 
 variable (k n) in
-/-- **Popa–Zagier's period relation (A)** for `ξ ∈ k[ℳₙ]` (Popa–Zagier take `k = ℚ`, `ℛₙ = ℚ[ℳₙ]`):
-`(1 - S)·ξ - Tₙ^∞·(1 - S) ∈ (1 - T)·ℛₙ`, where `(1 - S)·` and `(1 - T)·` are left multiplications
-and `·(1 - S)` is right multiplication. -/
+/-- *Popa–Zagier's period relation (A)* for $`\xi \in k[\mathcal{M}_n]` (Popa–Zagier take
+$`k = \mathbb{Q}`, $`\mathcal{R}_n = \mathbb{Q}[\mathcal{M}_n]`):
+$`(1 - S)\cdot\xi - T_n^{\infty}\cdot(1 - S) \in (1 - T)\cdot\mathcal{R}_n`, where $`(1 - S)\cdot`
+and $`(1 - T)\cdot` are left multiplications and $`\cdot(1 - S)` is right multiplication. -/
 def PeriodRelation (ξ : k[TraceFormulaMatrixModule n]) : Prop :=
   (1 - ofMulAction k SL(2, ℤ) (TraceFormulaMatrixModule n) S) ξ -
       (1 - ofMulAction k PSL(2, ℤ)ᵐᵒᵖ (TraceFormulaMatrixModule n) (.op (S : PSL(2, ℤ))))
         (upperTriangularSum k n) ∈
     LinearMap.range (1 - ofMulAction k SL(2, ℤ) (TraceFormulaMatrixModule n) T)
 
-/-- Unfolding `PeriodRelation`. -/
+/-- Unfolding {name}`PeriodRelation`. -/
 theorem periodRelation_iff {ξ : k[TraceFormulaMatrixModule n]} : PeriodRelation k n ξ ↔
     (1 - ofMulAction k SL(2, ℤ) (TraceFormulaMatrixModule n) S) ξ -
         (1 - ofMulAction k PSL(2, ℤ)ᵐᵒᵖ (TraceFormulaMatrixModule n) (.op (S : PSL(2, ℤ))))
@@ -95,17 +103,17 @@ theorem periodRelation_iff {ξ : k[TraceFormulaMatrixModule n]} : PeriodRelation
       LinearMap.range (1 - ofMulAction k SL(2, ℤ) (TraceFormulaMatrixModule n) T) :=
   Iff.rfl
 
-/-- **Popa–Zagier's criterion for `(1 - T)·ℛₙ`.** An element of `k[ℳₙ]` lies in the range of left
-multiplication by `1 - T` if and only if its coefficients sum to zero along every orbit of
-`Γ_∞ = ⟨T⟩`. -/
+/-- *Popa–Zagier's criterion for $`(1 - T)\cdot\mathcal{R}_n`.* An element of $`k[\mathcal{M}_n]`
+lies in the range of left multiplication by $`1 - T` if and only if its coefficients sum to zero
+along every orbit of $`\Gamma_{\infty} = \langle T\rangle`. -/
 theorem mem_range_one_sub_T_iff {ζ : k[TraceFormulaMatrixModule n]} :
     ζ ∈ LinearMap.range (1 - ofMulAction k SL(2, ℤ) (TraceFormulaMatrixModule n) T) ↔
       mapDomainLinearMap k k (Quotient.mk (MulAction.orbitRel (Subgroup.zpowers T) _)) ζ = 0 := by
   rw [← neg_sub, LinearMap.range_neg, Module.End.one_eq_id, mem_range_ofMulAction_sub_id_iff]
 
-/-- For `n ≠ 0`, left multiplication by `1 - T` is injective on `k[ℳₙ]`: the orbits of `⟨T⟩` on
-`ℳₙ` are infinite, and elements of `k[ℳₙ]` are finitely supported. In particular the witness of the
-period relation (A) is unique. -/
+/-- For $`n \ne 0`, left multiplication by $`1 - T` is injective on $`k[\mathcal{M}_n]`: the orbits
+of $`\langle T\rangle` on $`\mathcal{M}_n` are infinite, and elements of $`k[\mathcal{M}_n]` are
+finitely supported. In particular the witness of the period relation (A) is unique. -/
 theorem one_sub_ofMulAction_T_injective (hn : n ≠ 0) :
     Function.Injective
       (1 - ofMulAction k SL(2, ℤ) (TraceFormulaMatrixModule n) T : Module.End k _) := by
@@ -132,8 +140,8 @@ theorem one_sub_ofMulAction_T_injective (hn : n ≠ 0) :
   · have := congrArg (fun g : SL(2, ℤ) ↦ (g : Matrix (Fin 2) (Fin 2) ℤ) 0 0) h1
     simp [coe_T_zpow] at this
 
-/-- Adding to a solution of the period relation an element `η` with `(1 - S)·η ∈ (1 - T)·ℛₙ` gives
-another solution. -/
+/-- Adding to a solution of the period relation an element {lean}`η` with
+$`(1 - S)\cdot\eta \in (1 - T)\cdot\mathcal{R}_n` gives another solution. -/
 theorem PeriodRelation.add {ξ η : k[TraceFormulaMatrixModule n]} (h : PeriodRelation k n ξ)
     (hη : (1 - ofMulAction k SL(2, ℤ) (TraceFormulaMatrixModule n) S) η ∈
       LinearMap.range (1 - ofMulAction k SL(2, ℤ) (TraceFormulaMatrixModule n) T)) :
@@ -141,7 +149,8 @@ theorem PeriodRelation.add {ξ η : k[TraceFormulaMatrixModule n]} (h : PeriodRe
   rw [periodRelation_iff, map_add, add_sub_right_comm]
   exact add_mem h hη
 
-/-- Two solutions of the period relation differ by an element `η` with `(1 - S)·η ∈ (1 - T)·ℛₙ`. -/
+/-- Two solutions of the period relation differ by an element $`\eta` with
+$`(1 - S)\cdot\eta \in (1 - T)\cdot\mathcal{R}_n`. -/
 theorem PeriodRelation.sub_mem {ξ ξ' : k[TraceFormulaMatrixModule n]} (h : PeriodRelation k n ξ)
     (h' : PeriodRelation k n ξ') :
     (1 - ofMulAction k SL(2, ℤ) (TraceFormulaMatrixModule n) S) (ξ - ξ') ∈
@@ -149,8 +158,9 @@ theorem PeriodRelation.sub_mem {ξ ξ' : k[TraceFormulaMatrixModule n]} (h : Per
   simpa only [map_sub, sub_sub_sub_cancel_right] using _root_.sub_mem h h'
 
 variable (k) in
-/-- **Existence of a solution of the period relation (A)** (Popa–Zagier, "as in [CZ]"): for every
-`n` there is `ξ ∈ ℛₙ` with `(1 - S)·ξ - Tₙ^∞·(1 - S) ∈ (1 - T)·ℛₙ`. -/
+/-- *Existence of a solution of the period relation (A)* (Popa–Zagier, "as in \[CZ\]"): for every
+{lean}`n` there is $`\xi \in \mathcal{R}_n` with
+$`(1 - S)\cdot\xi - T_n^{\infty}\cdot(1 - S) \in (1 - T)\cdot\mathcal{R}_n`. -/
 theorem exists_periodRelation (n : ℤ) : ∃ ξ, PeriodRelation k n ξ := by
   -- `Tₙ^∞·S` is the formal sum of another set of representatives of `Γ \ ℳₙ`, so `Tₙ^∞·(1 - S)`
   -- lies in the coinvariant kernel of the left action of `SL(2, ℤ)`. As `S` and `T` generate

@@ -8,44 +8,51 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Width-`n` Laurent `q`-expansions of `j` along upper-triangular representatives
+# Width-$`n` Laurent $`q`-expansions of $`j` along upper-triangular representatives
 
-For a positive integer `n` and an upper-triangular integral matrix `A = !![a, b; 0, d] ∈ reps n`
-(`a d = n`, `0 < a`, `0 ≤ b < d`), the function `τ ↦ j (A • τ) = j ((a τ + b) / d)` on the upper
-half-plane has a meromorphic cusp function at period `n`, and its Laurent `q`-expansion in
-`q_n = exp (2 π i τ / n)` is obtained from the width-one Laurent `q`-expansion of `j` by rescaling
-by the root of unity `exp (2 π i b / d)` and substituting `X ↦ X ^ (a ^ 2)`.
+For a positive integer $`n` and an upper-triangular integral matrix
+$`A = \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` in {name}`FixedDetMatrices.reps` $`n`
+($`a d = n`, $`0 < a`, $`0 \le b < d`), the function
+$`\tau \mapsto j (A \cdot \tau) = j ((a \tau + b) / d)` on the upper half-plane has a meromorphic
+cusp function at period $`n`, and its Laurent $`q`-expansion in $`q_n = \exp(2 \pi i \tau / n)` is
+obtained from the width-one Laurent $`q`-expansion of $`j` by rescaling by the root of unity
+$`\exp(2 \pi i b / d)` and substituting $`X \mapsto X^{a^2}`.
 
-These specializations of `TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_comp_toGLReal_smul` and
-`TauCeti.UpperHalfPlane.laurentQExpansion_comp_toGLReal_smul` to the modular invariant `j` provide
-the shared `q`-expansion input for both the integrality of singular moduli and the construction of
-the classical modular polynomial `Φ_n(X, Y)`.
+These specializations of
+{name}`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_comp_toGLReal_smul` and
+{name}`TauCeti.UpperHalfPlane.laurentQExpansion_comp_toGLReal_smul` to the modular invariant $`j`
+provide the shared $`q`-expansion input for both the integrality of singular moduli and the
+construction of the classical modular polynomial $`\Phi_n(X, Y)`.
 
-At fixed positive determinant `n`, the pole order of the transform determines `a`, and its
-leading coefficient determines `b / d` modulo one. Together these invariants distinguish the
+At fixed positive determinant $`n`, the pole order of the transform determines $`a`, and its
+leading coefficient determines $`b / d` modulo one. Together these invariants distinguish the
 upper triangular representatives in the minimal-polynomial root count.
 
 ## Main results
 
-* `TauCeti.ModularForm.meromorphicAt_cuspFunction_j_toGLReal_smul`: `τ ↦ j (A • τ)` has a
-  meromorphic cusp function at period `n` for `A ∈ reps n`.
-* `TauCeti.ModularForm.laurentQExpansion_j_toGLReal_smul`: the width-`n` Laurent `q`-expansion of
-  `τ ↦ j (A • τ)` for `A ∈ reps n`.
-* `TauCeti.ModularForm.injOn_j_toGLReal_smul_reps`: distinct representatives of a fixed positive
-  determinant yield distinct transforms of `j`.
+* {forward}`TauCeti.ModularForm.meromorphicAt_cuspFunction_j_toGLReal_smul`:
+  $`\tau \mapsto j (A \cdot \tau)` has a meromorphic cusp function at period $`n` for
+  $`A \in \operatorname{reps}(n)`.
+* {forward}`TauCeti.ModularForm.laurentQExpansion_j_toGLReal_smul`: the width-$`n` Laurent
+  $`q`-expansion of $`\tau \mapsto j (A \cdot \tau)` for $`A \in \operatorname{reps}(n)`.
+* {forward}`TauCeti.ModularForm.injOn_j_toGLReal_smul_reps`: distinct representatives of a fixed
+  positive determinant yield distinct transforms of $`j`.
 
 ## Provenance
 
 The Laurent-series argument adapts Xiangmiao Yin's
 [`Cox.transformedJSeries_injective`](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/CoxMatrices/LaurentExpansion.lean#L224-L245)
-to all upper triangular determinant-`n` representatives.
+to all upper triangular determinant-$`n` representatives.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, 2nd ed., Wiley, 2013, §11.C.
-* S. Lang, *Elliptic Functions*, 2nd ed., Graduate Texts in Mathematics 112, Springer, 1987,
+* D. A. Cox, _Primes of the Form x² + ny²_, 2nd ed., Wiley, 2013, §11.C.
+* S. Lang, _Elliptic Functions_, 2nd ed., Graduate Texts in Mathematics 112, Springer, 1987,
   Chapter 5, §2.
 -/
 
@@ -63,8 +70,9 @@ open FixedDetMatrices
 variable {n : ℕ} [NeZero n] {A : FixedDetMatrix (Fin 2) ℤ n}
 
 open scoped Real in
-/-- For a representative `A = !![a, b; 0, d] ∈ reps n`, the twist `exp (2 π i b / d)`
-is the `(a * b)`-th power of `exp (2 π i / n)`. -/
+/-- For a representative $`A = \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` in
+{name}`FixedDetMatrices.reps` $`n`, the twist $`\exp(2 \pi i b / d)` is the $`(a \cdot b)`-th power
+of $`\exp(2 \pi i / n)`. -/
 theorem qParam_one_div_eq_exp_pow_of_mem_reps (hA : A ∈ reps (n : ℤ)) :
     𝕢 1 ((A.val 0 1 / A.val 1 1 : ℝ) : ℂ) =
       Complex.exp (2 * π * Complex.I / n) ^ ((A.val 0 0).natAbs * (A.val 0 1).natAbs) := by
@@ -87,16 +95,18 @@ theorem qParam_one_div_eq_exp_pow_of_mem_reps (hA : A ∈ reps (n : ℤ)) :
   rw [← hadC, Int.natAbs_abs]
   ring
 
-/-- Along an upper-triangular representative `A = !![a, b; 0, d] ∈ reps n`, the function
-`τ ↦ j (A • τ)` has a meromorphic cusp function at period `n`. -/
+/-- Along an upper-triangular representative $`A = \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` in
+{name}`FixedDetMatrices.reps` $`n`, the function $`\tau \mapsto j (A \cdot \tau)` has a meromorphic
+cusp function at period {lean}`n`. -/
 theorem meromorphicAt_cuspFunction_j_toGLReal_smul (hA : A ∈ reps (n : ℤ)) :
     MeromorphicAt (cuspFunction n fun τ : ℍ ↦ j (toGLReal (NeZero.ne (n : ℤ)) A • τ)) 0 :=
   TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_comp_toGLReal_smul
     (Int.natCast_pos.2 (NeZero.pos n)) hA periodic_j_comp_ofComplex meromorphicAt_cuspFunction_j
 
-/-- **Width-`n` Laurent `q`-expansion of `j(A • τ)`.** For an upper-triangular representative
-`A = !![a, b; 0, d] ∈ reps n`, the width-`n` Laurent `q`-expansion of `j(A • τ)` is the width-one
-expansion of `j` rescaled by `exp (2 π i b / d)` and expanded by `X ↦ X ^ (a ^ 2)`. -/
+/-- *Width-{lean}`n` Laurent $`q`-expansion of $`j(A \cdot \tau)`.* For an upper-triangular
+representative $`A = \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}` in {name}`FixedDetMatrices.reps`
+$`n`, the width-{lean}`n` Laurent $`q`-expansion of $`j(A \cdot \tau)` is the width-one expansion of
+{name}`j` rescaled by $`\exp(2 \pi i b / d)` and expanded by $`X \mapsto X^{a^2}`. -/
 theorem laurentQExpansion_j_toGLReal_smul (hA : A ∈ reps (n : ℤ)) :
     UpperHalfPlane.laurentQExpansion n
         (fun τ : ℍ ↦ j (toGLReal (NeZero.ne (n : ℤ)) A • τ)) =
@@ -107,7 +117,7 @@ theorem laurentQExpansion_j_toGLReal_smul (hA : A ∈ reps (n : ℤ)) :
   TauCeti.UpperHalfPlane.laurentQExpansion_comp_toGLReal_smul
     (Int.natCast_pos.2 (NeZero.pos n)) hA periodic_j_comp_ofComplex meromorphicAt_cuspFunction_j
 
-/-- The width-`n` Laurent order of an upper triangular transform of `j` is minus the
+/-- The width-{lean}`n` Laurent order of an upper triangular transform of {name}`j` is minus the
 square of its top-left entry. -/
 theorem order_laurentQExpansion_j_toGLReal_smul (hA : A ∈ reps (n : ℤ)) :
     (UpperHalfPlane.laurentQExpansion n
@@ -116,8 +126,8 @@ theorem order_laurentQExpansion_j_toGLReal_smul (hA : A ∈ reps (n : ℤ)) :
   simp [LaurentSeries.order_expand, LaurentSeries.order_rescale, order_laurentQExpansion_j,
     PNat.toPNat'_coe (pow_pos (Int.natAbs_pos.mpr hA.2.1.ne') 2)]
 
-/-- The width-`n` leading coefficient of a transform with top right entry `b` and bottom
-right entry `d` is the inverse of the phase `exp(2πi b/d)`. -/
+/-- The width-{lean}`n` leading coefficient of a transform with top right entry $`b` and bottom
+right entry $`d` is the inverse of the phase $`\exp(2 \pi i b / d)`. -/
 theorem leadingCoeff_laurentQExpansion_j_toGLReal_smul (hA : A ∈ reps (n : ℤ)) :
     (UpperHalfPlane.laurentQExpansion n
       (fun τ : ℍ ↦ j (toGLReal (NeZero.ne (n : ℤ)) A • τ))).leadingCoeff =
@@ -127,7 +137,7 @@ theorem leadingCoeff_laurentQExpansion_j_toGLReal_smul (hA : A ∈ reps (n : ℤ
     order_laurentQExpansion_j, leadingCoeff_laurentQExpansion_j, AddCircle.toCircle_apply_mk,
     Circle.coe_exp, Periodic.qParam, mul_comm, mul_assoc]
 
-/-- The transforms of `j` indexed by distinct upper triangular representatives are distinct
+/-- The transforms of {name}`j` indexed by distinct upper triangular representatives are distinct
 as functions on the upper half-plane. -/
 theorem injOn_j_toGLReal_smul_reps (n : ℕ) [NeZero n] :
     Set.InjOn (fun A : FixedDetMatrix (Fin 2) ℤ n ↦ fun τ : ℍ ↦

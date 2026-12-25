@@ -9,49 +9,56 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightOne.Character
 import TauCeti.Analysis.Fourier.ZMod
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `q`-expansion of the weight-one Eisenstein series with character
+# The $`q`-expansion of the weight-one Eisenstein series with character
 
-For an arbitrary residue weight `W`, the coefficients of the weighted weight-one series
-`E₁^W` (`TauCeti.EisensteinSeries.weightedE1MF`) at the period `N` are read off from its double
-series below (`TauCeti.EisensteinSeries.qExpansion_weightedE1MF_coeff`).
+For an arbitrary residue weight $`W`, the coefficients of the weighted weight-one series $`E_1^W`
+({name}`TauCeti.EisensteinSeries.weightedE1MF`) at the period $`N` are read off from its double
+series below ({forward}`TauCeti.EisensteinSeries.qExpansion_weightedE1MF_coeff`).
 
-For Dirichlet characters `ψ` modulo `u` and `φ` modulo `v` with `u v ∣ N` and the weight-one
-parity `ψ(-1) φ(-1) = -1`, we compute the `q`-expansion of the weight-one Eisenstein series with
-character `E₁^{ψ,φ}` (`TauCeti.EisensteinSeries.charE1MF`). Its constant coefficient is its value
-at `i∞`, an explicit finite sum, and for `n ≥ 1` its `n`-th coefficient is
-`2 (-2π i) / v ∑_{c m = n} ψ(c) φ̂(m)`, where `φ̂(m) = ∑_{r mod v} φ⁻¹(r) e^(2π i r m / v)`: the
-formula of weight `k ≥ 3` (`TauCeti.EisensteinSeries.qExpansion_charEisensteinSeriesMF_coeff`)
-at `k = 1`. For primitive `φ` this is `2 (-2π i) g(φ⁻¹) / v` times the twisted divisor sum
-`σ₀^{ψ,φ}(n) = ∑_{d ∣ n} ψ(n / d) φ(d)`. Together with
-`TauCeti.EisensteinSeries.qExpansion_charE1MFRaise_coeff` this gives the `q`-expansions of the
-raised series `E₁^{ψ,φ,t}`.
+For Dirichlet characters $`\psi` modulo $`u` and $`\varphi` modulo $`v` with $`u v \mid N` and the
+weight-one parity $`\psi(-1) \varphi(-1) = -1`, we compute the $`q`-expansion of the weight-one
+Eisenstein series with character $`E_1^{\psi,\varphi}` ({name}`TauCeti.EisensteinSeries.charE1MF`).
+Its constant coefficient is its value at $`i\infty`, an explicit finite sum, and for $`n \ge 1` its
+$`n`-th coefficient is $`2 (-2\pi i) / v \sum_{c m = n} \psi(c) \hat{\varphi}(m)`, where
+$`\hat{\varphi}(m) = \sum_{r \bmod v} \varphi^{-1}(r) e^{2\pi i r m / v}`: the formula of weight
+$`k \ge 3` ({name}`TauCeti.EisensteinSeries.qExpansion_charEisensteinSeriesMF_coeff`) at $`k = 1`.
+For primitive $`\varphi` this is $`2 (-2\pi i) g(\varphi^{-1}) / v` times the twisted divisor sum
+$`\sigma_0^{\psi,\varphi}(n) = \sum_{d \mid n} \psi(n / d) \varphi(d)`. Together with
+{name}`TauCeti.EisensteinSeries.qExpansion_charE1MFRaise_coeff` this gives the $`q`-expansions of
+the raised series $`E_1^{\psi,\varphi,t}`.
 
 The computation starts from the expansion of the weighted weight-one series in powers of
-`e(z / N) = e^(2π i z / N)` (`TauCeti.EisensteinSeries.hasSum_weightedE1_sub_valueAtInfty`) as
-the double series `-2π i / N ∑_{c, k ≥ 1} w(c, k) e(z / N)^(c k)`, with inner weights
-`w(c, k) = ∑_j (W(c, j) - W(-c, -j)) e(k j / N)`; the coefficient of `e(z / N)^n` is `-2π i / N`
-times the sum of the `w(c, k)` over the pairs with `c k = n`. For the character weight
-the parity makes the odd part `W(c, j) - W(-c, -j)` equal to `2 ψ(c / v) φ⁻¹(j)`
-when `v ∣ c`, and the sum over `j` modulo `N` is the discrete Fourier transform of `φ⁻¹` pulled
-back from `ZMod v` (`ZMod.dft_comp_natCast_val`): with `L = N / v`, it vanishes unless `L ∣ k`,
-and is `L φ̂(k / L)` otherwise. So only the pairs `(c, k) = (v c', L m)` contribute, with
-`e(z / N)^(c k) = q^(c' m)`, and regrouping by `n = c' m` gives the coefficients, as in weight
-`k ≥ 3`.
+$`e(z / N) = e^{2\pi i z / N}` ({name}`TauCeti.EisensteinSeries.hasSum_weightedE1_sub_valueAtInfty`)
+as the double series $`-2\pi i / N \sum_{c, k \ge 1} w(c, k) e(z / N)^{c k}`, with inner weights
+$`w(c, k) = \sum_j (W(c, j) - W(-c, -j)) e(k j / N)`; the coefficient of $`e(z / N)^n` is
+$`-2\pi i / N` times the sum of the $`w(c, k)` over the pairs with $`c k = n`. For the character
+weight the parity makes the odd part $`W(c, j) - W(-c, -j)` equal to
+$`2 \psi(c / v) \varphi^{-1}(j)` when $`v \mid c`, and the sum over $`j` modulo $`N` is the discrete
+Fourier transform of $`\varphi^{-1}` pulled back from {forward_lean}`ZMod v`
+({name}`ZMod.dft_comp_natCast_val`): with $`L = N / v`, it vanishes unless $`L \mid k`, and is
+$`L \hat{\varphi}(k / L)` otherwise. So only the pairs $`(c, k) = (v c', L m)` contribute, with
+$`e(z / N)^{c k} = q^{c' m}`, and regrouping by $`n = c' m` gives the coefficients, as in weight
+$`k \ge 3`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.qExpansion_weightedE1MF_coeff`: the coefficients of `E₁^W` at the
-  period `N`, for an arbitrary weight `W`.
-* `TauCeti.EisensteinSeries.qExpansion_charE1MF_coeff`: the coefficients of `E₁^{ψ,φ}`.
-* `TauCeti.EisensteinSeries.qExpansion_charE1MF_coeff_of_isPrimitive`: for primitive `φ`, the
-  nonconstant coefficients are `2 (-2π i) g(φ⁻¹) / v` times the twisted divisor sums.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_weightedE1MF_coeff`: the coefficients of $`E_1^W` at
+  the period $`N`, for an arbitrary weight $`W`.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_charE1MF_coeff`: the coefficients of
+  $`E_1^{\psi,\varphi}`.
+* {forward}`TauCeti.EisensteinSeries.qExpansion_charE1MF_coeff_of_isPrimitive`: for primitive
+  $`\varphi`, the nonconstant coefficients are $`2 (-2\pi i) g(\varphi^{-1}) / v` times the twisted
+  divisor sums.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.8.
-* [T. Miyake, *Modular forms*][miyake1989], §7.1, §7.2.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.8.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §7.1, §7.2.
 -/
 
 public section
@@ -66,12 +73,14 @@ namespace TauCeti.EisensteinSeries
 
 variable {u v N : ℕ} [NeZero N] (ψ : DirichletCharacter ℂ u) (φ : DirichletCharacter ℂ v)
 
-/-- **The `q`-expansion of a weighted weight-one series at the period `N`.** In
-`q_N = e^(2π i z / N)`, the constant coefficient of `E₁^W` is its value at `i∞`
-(`valueAtInfty_weightedE1`), and for `n ≥ 1` its `n`-th coefficient is
-`-2π i / N ∑_{c k = n} 𝓕h_c(-k)`, where `𝓕` is the discrete Fourier transform modulo `N` and
-`h_c(d) = W(c, d) - W(-c, -d)` folds the rows `c` and `-c` together: the formula of weight `k ≥ 3`
-(`TauCeti.EisensteinSeries.qExpansion_coeff_of_coe_eq_weightedEisensteinSeries`) at `k = 1`. -/
+/-- *The $`q`-expansion of a weighted weight-one series at the period {lean}`N`.* In
+$`q_N = e^{2\pi i z / N}`, the constant coefficient of $`E_1^W` is its value at $`i\infty`
+({name}`valueAtInfty_weightedE1`), and for $`n \ge 1` its {lean}`n`-th coefficient is
+$`-2\pi i / N \sum_{c k = n} \mathcal{F}h_c(-k)`, where $`\mathcal{F}` is the discrete Fourier
+transform modulo {lean}`N` and $`h_c(d) = W(c, d) - W(-c, -d)` folds the rows $`c` and $`-c`
+together: the formula of weight $`k \ge 3`
+({name}`TauCeti.EisensteinSeries.qExpansion_coeff_of_coe_eq_weightedEisensteinSeries`) at $`k = 1`.
+-/
 theorem qExpansion_weightedE1MF_coeff (W : (Fin 2 → ZMod N) → ℂ) (n : ℕ) :
     (qExpansion N (weightedE1MF W)).coeff n =
       if n = 0 then valueAtInfty (weightedE1 W)
@@ -92,8 +101,8 @@ theorem qExpansion_weightedE1MF_coeff (W : (Fin 2 → ZMod N) → ℂ) (n : ℕ)
     simp [Function.Periodic.qParam]
   simpa only [hq, hw, coe_weightedE1MF] using hasSum_weightedE1_sub_valueAtInfty W τ
 
-/-- Under the weight-one parity `ψ(-1) φ(-1) = -1`, the odd part of the character weight at
-`(c, j)` is `2 ψ(c / v) φ⁻¹(j)` if `v ∣ c`, and `0` otherwise. -/
+/-- Under the weight-one parity $`\psi(-1) \varphi(-1) = -1`, the odd part of the character weight
+at $`(c, j)` is $`2 \psi(c / v) \varphi^{-1}(j)` if $`v \mid c`, and $`0` otherwise. -/
 private lemma charWeight_sub_charWeight_neg (huv : u * v ∣ N) (hpar : ψ (-1) * φ (-1) = -1)
     (c : ℕ) (j : ZMod N) :
     charWeight N ψ φ ![(c : ZMod N), j] - charWeight N ψ φ ![-(c : ZMod N), -j] =
@@ -117,11 +126,11 @@ private lemma charWeight_sub_charWeight_neg (huv : u * v ∣ N) (hpar : ψ (-1) 
     linear_combination (-(ψ ((c / v : ℤ) : ZMod u) * φ⁻¹ (j.val : ZMod v))) * hpar
   · simp [hc]
 
-/-- The inner weight at the pair `(c, k)` of the double series of the weight-one series of the
-character weight (`hasSum_weightedE1_sub_valueAtInfty`, before the factor `-2π i / N` and before
-grouping the pairs with the same product `c k`): it vanishes unless `v ∣ c` and `L = N / v`
-divides `k`, and then it is `2 ψ(c / v) L φ̂(k / L)`, with
-`φ̂(m) = ∑_{r mod v} φ⁻¹(r) e(r m / v)`. -/
+/-- The inner weight at the pair $`(c, k)` of the double series of the weight-one series of the
+character weight ({name}`hasSum_weightedE1_sub_valueAtInfty`, before the factor $`-2\pi i / N` and
+before grouping the pairs with the same product $`c k`): it vanishes unless $`v \mid c` and
+$`L = N / v` divides {lean}`k`, and then it is $`2 \psi(c / v) L \hat{\varphi}(k / L)`, with
+$`\hat{\varphi}(m) = \sum_{r \bmod v} \varphi^{-1}(r) e(r m / v)`. -/
 private lemma sum_charWeight_mul_stdAddChar [NeZero v] (huv : u * v ∣ N)
     (hpar : ψ (-1) * φ (-1) = -1) (c k : ℕ) :
     ∑ j : ZMod N, (charWeight N ψ φ ![(c : ZMod N), j] - charWeight N ψ φ ![-(c : ZMod N), -j]) *
@@ -147,9 +156,9 @@ private lemma sum_charWeight_mul_stdAddChar [NeZero v] (huv : u * v ∣ N)
     · rw [mul_zero, mul_zero]
   · simp [hc]
 
-/-- **The weight-one Eisenstein series with character as a double series.** Under the parity
-`ψ(-1) φ(-1) = -1`, `E₁^{ψ,φ}(z)` minus its value at `i∞` is
-`2 (-2π i) / v ∑_{c, m ≥ 1} ψ(c) φ̂(m) q^(c m)`, with `q = e^(2π i z)`. -/
+/-- *The weight-one Eisenstein series with character as a double series.* Under the parity
+$`\psi(-1) \varphi(-1) = -1`, $`E_1^{\psi,\varphi}(z)` minus its value at $`i\infty` is
+$`2 (-2\pi i) / v \sum_{c, m \ge 1} \psi(c) \hat{\varphi}(m) q^{c m}`, with $`q = e^{2\pi i z}`. -/
 private lemma hasSum_charE1MF [NeZero v] (huv : u * v ∣ N) (hpar : ψ (-1) * φ (-1) = -1)
     (z : ℍ) :
     HasSum (fun p : ℕ+ × ℕ+ ↦ 2 * (-2 * π * I) / v *
@@ -192,14 +201,17 @@ private lemma hasSum_charE1MF [NeZero v] (huv : u * v ∣ N) (hpar : ψ (-1) * �
     rw [hN']
     field_simp [Nat.cast_ne_zero.mpr hL.ne']
 
-/-- **The `q`-expansion of the weight-one Eisenstein series with character.** For characters `ψ`
-modulo `u` and `φ` modulo `v` with `u v ∣ N` and `ψ(-1) φ(-1) = -1`, the constant coefficient
-of `E₁^{ψ,φ}` is its value at `i∞`, `N⁻¹ ∑_a W(a) c_a` with `W = charWeight N ψ φ`,
-`c_a = π cot (π a₁ / N)` if `a₀ = 0` and `c_a = π i (2 a₀ / N - 1)` otherwise. For `n ≥ 1` its
-`n`-th coefficient is `2 (-2π i) / v ∑_{c m = n} ψ(c) φ̂(m)`, where
-`φ̂(m) = ∑_{r mod v} φ⁻¹(r) e^(2π i r m / v)` is the discrete Fourier transform of `φ⁻¹` at `-m`:
-the formula of weight `k ≥ 3` (`qExpansion_charEisensteinSeriesMF_coeff`) at `k = 1`. (If the
-parity condition fails, the series is zero: `charE1MF_eq_zero`.) -/
+/-- *The $`q`-expansion of the weight-one Eisenstein series with character.* For characters
+{lean}`ψ` modulo {lean}`u` and {lean}`φ` modulo {lean}`v` with $`u v \mid N` and
+$`\psi(-1) \varphi(-1) = -1`, the constant coefficient of $`E_1^{\psi,\varphi}` is its value at
+$`i\infty`, $`N^{-1} \sum_a W(a) c_a` with $`W = \operatorname{charWeight}(N, \psi, \varphi)`,
+$`c_a = \pi \cot(\pi a_1 / N)` if $`a_0 = 0` and $`c_a = \pi i (2 a_0 / N - 1)` otherwise. For
+$`n \ge 1` its {lean}`n`-th coefficient is
+$`2 (-2\pi i) / v \sum_{c m = n} \psi(c) \hat{\varphi}(m)`, where
+$`\hat{\varphi}(m) = \sum_{r \bmod v} \varphi^{-1}(r) e^{2\pi i r m / v}` is the discrete Fourier
+transform of $`\varphi^{-1}` at $`-m`: the formula of weight $`k \ge 3`
+({name}`qExpansion_charEisensteinSeriesMF_coeff`) at $`k = 1`. (If the parity condition fails, the
+series is zero: {name}`charE1MF_eq_zero`.) -/
 theorem qExpansion_charE1MF_coeff [NeZero v] (huv : u * v ∣ N) (hpar : ψ (-1) * φ (-1) = -1)
     (n : ℕ) :
     (qExpansion 1 (charE1MF ψ φ huv)).coeff n =
@@ -216,10 +228,11 @@ theorem qExpansion_charE1MF_coeff [NeZero v] (huv : u * v ∣ N) (hpar : ψ (-1)
     simp [Function.Periodic.qParam]
   simpa only [hq] using hasSum_charE1MF ψ φ huv hpar τ
 
-/-- **The `q`-expansion of the weight-one Eisenstein series with character, for primitive `φ`.**
-Under the hypotheses of `qExpansion_charE1MF_coeff`, the Fourier transform of `φ⁻¹` is a multiple
-of `φ` by the Gauss sum `g(φ⁻¹)`, and for `n ≥ 1` the `n`-th coefficient of `E₁^{ψ,φ}` is
-`2 (-2π i) g(φ⁻¹) / v` times the twisted divisor sum `σ₀^{ψ,φ}(n) = ∑_{d ∣ n} ψ(n / d) φ(d)`. -/
+/-- *The $`q`-expansion of the weight-one Eisenstein series with character, for primitive
+{lean}`φ`.* Under the hypotheses of {name}`qExpansion_charE1MF_coeff`, the Fourier transform of
+$`\varphi^{-1}` is a multiple of {lean}`φ` by the Gauss sum $`g(\varphi^{-1})`, and for $`n \ge 1`
+the {lean}`n`-th coefficient of $`E_1^{\psi,\varphi}` is $`2 (-2\pi i) g(\varphi^{-1}) / v` times
+the twisted divisor sum $`\sigma_0^{\psi,\varphi}(n) = \sum_{d \mid n} \psi(n / d) \varphi(d)`. -/
 theorem qExpansion_charE1MF_coeff_of_isPrimitive [NeZero v] (huv : u * v ∣ N)
     (hpar : ψ (-1) * φ (-1) = -1) (hφ : φ.IsPrimitive) {n : ℕ} (hn : n ≠ 0) :
     (qExpansion 1 (charE1MF ψ φ huv)).coeff n =

@@ -9,29 +9,31 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBounda
 
 import TauCeti.Topology.Circle.Metric
 
-/-!
-# Distance of the boundary contour from `ρ`
+set_option doc.verso true
 
-The geometry of the shifted contour `t ↦ fdBoundary H t - ρ` about the corner `ρ` at
-parameter `t = 3`: the chord distance along the arc, the purely imaginary linear form
-along the left vertical, the norm lower bounds on the far pieces, the slit-plane
-confinement of every piece, and the exact polar forms and principal logarithms of the
-shifted contour beside the corner. The corner joins the arc to the vertical at the
-interior angle `π/3`, which is exactly the gap between the two one-sided argument limits
-`π/6` and `π/2` — the source of the winding value `-1/6` at `ρ`.
+/-!
+# Distance of the boundary contour from {name (full := UpperHalfPlane.ρ)}`ρ`
+
+The geometry of the shifted contour $`t \mapsto \operatorname{fdBoundary}_H(t) - \rho` about the
+corner {name (full := UpperHalfPlane.ρ)}`ρ` at parameter $`t = 3`: the chord distance along the arc,
+the purely imaginary linear form along the left vertical, the norm lower bounds on the far pieces,
+the slit-plane confinement of every piece, and the exact polar forms and principal logarithms of the
+shifted contour beside the corner. The corner joins the arc to the vertical at the interior angle
+$`\pi/3`, which is exactly the gap between the two one-sided argument limits $`\pi/6` and $`\pi/2` —
+the source of the winding value $`-1/6` at {name (full := UpperHalfPlane.ρ)}`ρ`.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.norm_fdBoundary_sub_rho_arc` (the chord distance).
-* `TauCeti.ModularForm.fdBoundary_sub_rho_of_mem_Icc_three_four` (the linear form).
-* `TauCeti.ModularForm.log_fdBoundary_three_sub_sub_rho`,
-  `TauCeti.ModularForm.log_fdBoundary_three_add_sub_rho` (the endpoint logarithms).
+* {forward}`TauCeti.ModularForm.norm_fdBoundary_sub_rho_arc` (the chord distance).
+* {forward}`TauCeti.ModularForm.fdBoundary_sub_rho_of_mem_Icc_three_four` (the linear form).
+* {forward}`TauCeti.ModularForm.log_fdBoundary_three_sub_sub_rho`,
+  {forward}`TauCeti.ModularForm.log_fdBoundary_three_add_sub_rho` (the endpoint logarithms).
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/WindingWeights/Rho.lean`) this file ports onto
-  the current Mathlib pin.
+* [AINTLIB LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development (the file Rho.lean under ForMathlib/ValenceFormula/WindingWeights) this file
+  ports onto the current Mathlib pin.
 -/
 
 public section
@@ -44,7 +46,7 @@ namespace ModularForm
 
 variable {H δ t : ℝ}
 
-/-- The corner `ρ` is the unit-circle point of angle `2π/3`. -/
+/-- The corner $`\rho` is the unit-circle point of angle $`2\pi/3`. -/
 private lemma rho_eq_exp :
     (UpperHalfPlane.ρ : ℂ) = Complex.exp (((2 * Real.pi / 3 : ℝ) : ℂ) * Complex.I) := by
   have h23 : 2 * Real.pi / 3 = Real.pi - Real.pi / 3 := by ring
@@ -54,8 +56,8 @@ private lemma rho_eq_exp :
   · rw [Complex.exp_ofReal_mul_I_im, h23, Real.sin_pi_sub, Real.sin_pi_div_three]
     exact rho_im
 
-/-- On the arc the distance from `ρ` is the chord distance: `2·sin(|t - 3|·π/12)` up to
-the absolute value inside the sine. -/
+/-- On the arc the distance from $`\rho` is the chord distance: $`2\cdot\sin(|t - 3|\cdot\pi/12)` up
+to the absolute value inside the sine. -/
 theorem norm_fdBoundary_sub_rho_arc (H : ℝ) (ht : t ∈ Icc (1 : ℝ) 3) :
     ‖fdBoundary H t - (UpperHalfPlane.ρ : ℂ)‖ = 2 * |Real.sin ((t - 3) * (Real.pi / 12))| := by
   have hcurve : fdBoundary H t = circleMap 0 1 ((t + 1) * (Real.pi / 6)) :=
@@ -68,7 +70,7 @@ theorem norm_fdBoundary_sub_rho_arc (H : ℝ) (ht : t ∈ Icc (1 : ℝ) 3) :
   norm_num
 
 /-- On the left vertical the shifted contour is the purely imaginary linear form
-`(t - 3)·(H - √3/2)·i`. -/
+$`(t - 3)\cdot(H - \sqrt{3}/2)\cdot i`. -/
 theorem fdBoundary_sub_rho_of_mem_Icc_three_four (H : ℝ) (ht : t ∈ Icc (3 : ℝ) 4) :
     fdBoundary H t - (UpperHalfPlane.ρ : ℂ) =
       (((t - 3) * (H - Real.sqrt 3 / 2) : ℝ) : ℂ) * Complex.I := by
@@ -77,8 +79,8 @@ theorem fdBoundary_sub_rho_of_mem_Icc_three_four (H : ℝ) (ht : t ∈ Icc (3 : 
   · simp [UpperHalfPlane.ρ, Complex.real_smul]
   · simp [UpperHalfPlane.ρ, Complex.real_smul]
 
-/-- On the right vertical the contour keeps distance at least `1` from `ρ`: the real parts differ
-by exactly `1`. -/
+/-- On the right vertical the contour keeps distance at least $`1` from $`\rho`: the real parts
+differ by exactly $`1`. -/
 theorem norm_fdBoundary_sub_rho_segment1 (H : ℝ) (ht : t ≤ 1) :
     1 ≤ ‖fdBoundary H t - (UpperHalfPlane.ρ : ℂ)‖ := by
   have hre : (fdBoundary H t - (UpperHalfPlane.ρ : ℂ)).re = 1 := by
@@ -89,9 +91,9 @@ theorem norm_fdBoundary_sub_rho_segment1 (H : ℝ) (ht : t ≤ 1) :
   rw [hre] at h1
   simpa using h1
 
-/-- On the ceiling the contour keeps distance at least `|H - √3/2|` from `ρ`: the heights
-differ by exactly `H - √3/2`. The absolute value is what the height difference actually
-gives, and it is the only form with content below the corner row, where `H - √3/2 < 0`
+/-- On the ceiling the contour keeps distance at least $`|H - \sqrt{3}/2|` from $`\rho`: the heights
+differ by exactly $`H - \sqrt{3}/2`. The absolute value is what the height difference actually
+gives, and it is the only form with content below the corner row, where $`H - \sqrt{3}/2 < 0`
 makes the signed bound vacuous. -/
 theorem norm_fdBoundary_sub_rho_segment5 (ht : 4 ≤ t) :
     |H - Real.sqrt 3 / 2| ≤ ‖fdBoundary H t - (UpperHalfPlane.ρ : ℂ)‖ := by
@@ -104,9 +106,9 @@ theorem norm_fdBoundary_sub_rho_segment5 (ht : 4 ≤ t) :
       ‖fdBoundary H t - (UpperHalfPlane.ρ : ℂ)‖ := Complex.abs_im_le_norm _
   exact him ▸ h1
 
-/-- Before the corner the contour stays right of the corner column: on the arc the real part of
-the shifted contour is `cos((t+1)·π/6) + 1/2 > 0`, and on the right vertical it is `1`, so it lies
-in the slit plane. -/
+/-- Before the corner the contour stays right of the corner column: on the arc the real part of the
+shifted contour is $`\cos((t+1)\cdot\pi/6) + 1/2 > 0`, and on the right vertical it is $`1`, so it
+lies in the slit plane. -/
 theorem fdBoundary_sub_rho_mem_slitPlane_of_lt_three (H : ℝ) (ht3 : t < 3) :
     fdBoundary H t - (UpperHalfPlane.ρ : ℂ) ∈ Complex.slitPlane := by
   refine Complex.mem_slitPlane_iff.mpr (Or.inl ?_)
@@ -127,8 +129,9 @@ theorem fdBoundary_sub_rho_mem_slitPlane_of_lt_three (H : ℝ) (ht3 : t < 3) :
   rw [hrho]
   linarith
 
-/-- After the corner the shifted contour has nonzero imaginary part, `(t - 3) * (H - √3/2)` on the
-left vertical and `H - √3/2` on the ceiling, so it lies in the slit plane. -/
+/-- After the corner the shifted contour has nonzero imaginary part,
+$`(t - 3) \cdot (H - \sqrt{3}/2)` on the left vertical and $`H - \sqrt{3}/2` on the ceiling, so it
+lies in the slit plane. -/
 theorem fdBoundary_sub_rho_mem_slitPlane_of_three_lt (hH : H ≠ Real.sqrt 3 / 2)
     (ht3 : 3 < t) :
     fdBoundary H t - (UpperHalfPlane.ρ : ℂ) ∈ Complex.slitPlane := by
@@ -199,7 +202,7 @@ theorem log_fdBoundary_three_add_sub_rho (hH : Real.sqrt 3 / 2 < H) (hδ : 0 < �
     Complex.ofReal_div, Complex.ofReal_ofNat]
 
 
-/-- The contour passes through `ρ` only at the corner `t = 3`. -/
+/-- The contour passes through $`\rho` only at the corner $`t = 3`. -/
 theorem eq_three_of_fdBoundary_eq_rho (hH : H ≠ Real.sqrt 3 / 2)
     (heq : fdBoundary H t = (UpperHalfPlane.ρ : ℂ)) : t = 3 := by
   rcases lt_trichotomy t 3 with h3 | h3 | h3

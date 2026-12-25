@@ -9,32 +9,35 @@ public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Operators
 public import TauCeti.NumberTheory.HeckeRing.StabConjugation
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke slash sums as traces
 
 A double-coset operator is the trace of a translate. The rational cosets used by
-`HeckeRing.GL2.heckeSlashSum` and the real cosets used by Mathlib's trace correspond under
+{name}`HeckeRing.GL2.heckeSlashSum` and the real cosets used by Mathlib's trace correspond under
 extension of scalars. Consequently the two constructions agree, with no extra determinant
 factor: both use the arithmetic slash action.
 
 This comparison allows the Petersson adjunction for traces of translates to be applied to
 Hecke operators already constructed from rational double cosets.
 
-The trace of a form depends only on its underlying function and its level, not on the type the
-form is packaged in (`TauCeti.SlashInvariantForm.trace_eq_of_eq_of_coe_eq`). This is what lets a
+The trace of a form depends only on its underlying function and its level, not on the type the form
+is packaged in ({forward}`TauCeti.SlashInvariantForm.trace_eq_of_eq_of_coe_eq`). This is what lets a
 trace of a translate be compared with another one whose level is equal but not syntactically so, as
 happens when the translating matrix is changed by an element normalizing the level. When that
 element multiplies on the right, it comes out of the trace as a slash
-(`TauCeti.SlashInvariantForm.coe_trace_translate_mul_of_mem_normalizer`). The lemma
-`TauCeti.trace_coe_cuspForm` records the compatibility of the cusp-form and modular-form trace
-constructions.
+({forward}`TauCeti.SlashInvariantForm.coe_trace_translate_mul_of_mem_normalizer`). The lemma
+{forward}`TauCeti.trace_coe_cuspForm` records the compatibility of the cusp-form and modular-form
+trace constructions.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Sections 5.1 and 5.5.
-* David Loeffler, Mathlib's trace construction in `NormTrace.lean`.
+* David Loeffler, Mathlib's trace construction in the file NormTrace.lean.
 -/
 
 public section
@@ -56,7 +59,7 @@ local notation "φ" => Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap �
 
 namespace SlashInvariantForm
 
-/-- **The trace sees only the underlying function and the level.** Two slash-invariant forms
+/-- *The trace sees only the underlying function and the level.* Two slash-invariant forms
 with the same underlying function, for levels that are equal (though perhaps not
 syntactically), have the same trace. -/
 theorem trace_eq_of_eq_of_coe_eq {k : ℤ} {𝒢₁ 𝒢₂ ℋ : Subgroup (GL (Fin 2) ℝ)} (h : 𝒢₁ = 𝒢₂)
@@ -71,9 +74,10 @@ theorem trace_eq_of_eq_of_coe_eq {k : ℤ} {𝒢₁ 𝒢₂ ℋ : Subgroup (GL (
   induction q using Quotient.inductionOn with
   | h r => simp [hf]
 
-/-- **Translating by a normalizing element commutes with the trace.** If `a` normalizes the
-level `ℋ`, the trace of the translate of `f` by `x a` is the slash by `a` of the trace of the
-translate by `x`. The cosets of the two traces correspond under conjugation by `a`. -/
+/-- *Translating by a normalizing element commutes with the trace.* If {lean}`a` normalizes the
+level {lean}`ℋ`, the trace of the translate of {lean}`f` by {lean}`x * a` is the slash by {lean}`a`
+of the trace of the translate by {lean}`x`. The cosets of the two traces correspond under
+conjugation by {lean}`a`. -/
 theorem coe_trace_translate_mul_of_mem_normalizer {k : ℤ} {𝒢 ℋ : Subgroup (GL (Fin 2) ℝ)}
     {F : Type*} [FunLike F ℍ ℂ] [SlashInvariantFormClass F 𝒢 k] (f : F) (x : GL (Fin 2) ℝ)
     {a : GL (Fin 2) ℝ} (ha : a ∈ Subgroup.normalizer (ℋ : Set (GL (Fin 2) ℝ)))
@@ -112,7 +116,7 @@ theorem coe_trace_translate_mul_of_mem_normalizer {k : ℤ} {𝒢 ℋ : Subgroup
 end SlashInvariantForm
 
 /-- Coercing the cusp-form trace of a translate agrees with tracing the corresponding
-translated modular form. Like `trace_coe_cuspForm`, this is class-polymorphic in the source
+translated modular form. Like {name}`trace_coe_cuspForm`, this is class-polymorphic in the source
 form. -/
 @[simp] theorem trace_translate_coe_cuspForm {k : ℤ} {𝒢 ℋ : Subgroup (GL (Fin 2) ℝ)}
     {F : Type*} [FunLike F ℍ ℂ] [CuspFormClass F 𝒢 k] (f : F) (x : GL (Fin 2) ℝ)
@@ -128,7 +132,7 @@ form. -/
 variable {Γ₁ Γ₂ : Subgroup (GL (Fin 2) ℚ)} {δ : GL (Fin 2) ℚ}
 
 /-- A finite rational double-coset decomposition gives the finite relative index needed to
-trace a translate after extension of scalars to `ℝ`. -/
+trace a translate after extension of scalars to $`\mathbb{R}`. -/
 theorem isFiniteRelIndex_ratCast_conj
     [Finite (DecompQuotient Γ₂ Γ₁ δ⁻¹)] :
     (ConjAct.toConjAct (φ δ)⁻¹ • Γ₁.map φ).IsFiniteRelIndex (Γ₂.map φ) := by
@@ -194,7 +198,7 @@ instance isFiniteRelIndex_conj_mapGL {G H : Subgroup SL(2, ℤ)}
       (Γ₂ := H.map (mapGL ℚ)) (δ := δ))
 
 /-- The rational double-coset operator on cusp forms is Mathlib's trace of a translate.
-The representative `δ` may be chosen anywhere in the double coset. -/
+The representative {lean}`δ` may be chosen anywhere in the double coset. -/
 theorem heckeSlashCuspFormEnd_eq_trace_translate {G : Subgroup SL(2, ℤ)}
     [(G.map (mapGL ℝ)).IsArithmetic] {Δ : Submonoid (GL (Fin 2) ℚ)}
     (k : ℤ) (D : HeckeCoset Δ (G.map (mapGL ℚ)) (G.map (mapGL ℚ)))
@@ -213,9 +217,9 @@ theorem heckeSlashCuspFormEnd_eq_trace_translate {G : Subgroup SL(2, ℤ)}
 
 open CongruenceSubgroup HeckeRing.GLn
 
-/-- The operator attached to `Γ₁(N) diag(1,n) Γ₁(N)` is the trace of the translate by
-`diag(1,n)`, with no additional normalization factor. The formula holds for every positive
-index, including indices divisible by primes in the level. -/
+/-- The operator attached to $`\Gamma_1(N) \operatorname{diag}(1,n) \Gamma_1(N)` is the trace of the
+translate by $`\operatorname{diag}(1,n)`, with no additional normalization factor. The formula holds
+for every positive index, including indices divisible by primes in the level. -/
 theorem heckeTCuspNat_eq_trace_translate (N : ℕ) [NeZero N] (k : ℤ) (n : ℕ) [NeZero n]
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     heckeTCuspNat (N := N) k n f = CuspForm.trace ((Gamma1 N).map (mapGL ℝ))

@@ -12,52 +12,63 @@ import Mathlib.NumberTheory.ModularForms.Bounds
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
 import TauCeti.NumberTheory.ModularForms.ThetaSeries.RankOne
 import TauCeti.NumberTheory.ModularForms.JacobiTheta.OneVariable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier coefficients of modular forms of half-integral weight
 
-For a form `f` of weight `k + 1/2` on `Γ` and `n ∈ ℤ`, the `n`-th Fourier coefficient is the
-horizontal-line integral `a(n) = ∫₀¹ f(x + i) e(-n(x + i)) dx`, `e(w) = exp(2πiw)`
-(`TauCeti.HalfIntegralForm.coeff`). It is linear in `f` for every `Γ`.
+For a form $`f` of weight $`k + 1/2` on $`\Gamma` and $`n \in \mathbb{Z}`, the $`n`-th Fourier
+coefficient is the horizontal-line integral $`a(n) = \int_0^1 f(x + i)\, e(-n(x + i))\, dx`,
+$`e(w) = \exp(2\pi i w)` ({forward}`TauCeti.HalfIntegralForm.coeff`). It is linear in $`f` for every
+$`\Gamma`.
 
-When `T = (1 1; 0 1) ∈ Γ`, the theta automorphy factor `j(T, z)` is `1`, so `f` has period `1`;
-it is bounded at `i∞` by the cusp condition at `A = 1`. Mathlib's theory of `q`-expansions then
-applies with `q = e(z)`, and
+When $`T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \in \Gamma`, the theta automorphy factor
+$`j(T, z)` is $`1`, so $`f` has period $`1`; it is bounded at $`i\infty` by the cusp condition at
+$`A = 1`. Mathlib's theory of $`q`-expansions then applies with $`q = e(z)`, and
 
-* the integral coefficients are the coefficients of Mathlib's `qExpansion 1 f`, so
-  `f(z) = ∑_{n ≥ 0} a(n) qⁿ`;
-* holomorphy at `i∞` excludes negative exponents: `a(n) = 0` for `n < 0`;
+* the integral coefficients are the coefficients of Mathlib's $`\operatorname{qExpansion}(1, f)`, so
+  $`f(z) = \sum_{n \ge 0} a(n) q^n`;
+* holomorphy at $`i\infty` excludes negative exponents: $`a(n) = 0` for $`n < 0`;
 * a form is determined by its Fourier coefficients.
 
-Both coefficient statements go through the Fourier coefficients of `x ↦ f(x + i)` on `[0, 1]`:
-Mathlib's `UpperHalfPlane.qExpansion_coeff_eq_exp_mul_fourierCoeffOn` and
-`UpperHalfPlane.fourierCoeffOn_neg_eq_zero`, for bounded holomorphic periodic functions on `ℍ`.
+Both coefficient statements go through the Fourier coefficients of $`x \mapsto f(x + i)` on
+$`[0, 1]`: Mathlib's {name}`UpperHalfPlane.qExpansion_coeff_eq_exp_mul_fourierCoeffOn` and
+{name}`UpperHalfPlane.fourierCoeffOn_neg_eq_zero`, for bounded holomorphic periodic functions on
+$`\mathbb{H}`.
 
-For `θ(z) = jacobiTheta (2 z) = 1 + 2q + 2q⁴ + 2q⁹ + ⋯` the coefficients are `1` at `n = 0`, `2`
-at the positive squares and `0` elsewhere, for every `Γ`; this is the expansion of the theta series
-of the lattice `ℤ` at `2z` (`ZLattice.hasSum_thetaSeries_span_one_qParam`).
+For $`\theta(z) = \operatorname{jacobiTheta}(2 z) = 1 + 2q + 2q^4 + 2q^9 + \cdots` the coefficients
+are $`1` at $`n = 0`, $`2` at the positive squares and $`0` elsewhere, for every $`\Gamma`; this is
+the expansion of the theta series of the lattice $`\mathbb{Z}` at $`2z`
+({name}`ZLattice.hasSum_thetaSeries_span_one_qParam`).
 
 ## Main definitions
 
-* `TauCeti.HalfIntegralForm.coeff f n`: the `n`-th Fourier coefficient of `f`.
+* {forward_lean}`TauCeti.HalfIntegralForm.coeff f n`: the $`n`-th Fourier coefficient of $`f`.
 
 ## Main results
 
-* `TauCeti.HalfIntegralForm.coeff_add`, `TauCeti.HalfIntegralForm.coeff_smul`: linearity.
-* `TauCeti.HalfIntegralForm.periodic_comp_ofComplex`: forms on `Γ ∋ T` have period `1`.
-* `TauCeti.HalfIntegralForm.coeff_natCast_eq_qExpansion_coeff`: for `T ∈ Γ`, `a(n)` is the `n`-th
-  coefficient of `qExpansion 1 f`.
-* `TauCeti.HalfIntegralForm.hasSum_coeff`: for `T ∈ Γ`, `f(z) = ∑_{n ≥ 0} a(n) qⁿ`.
-* `TauCeti.HalfIntegralForm.coeff_eq_zero_of_neg`: for `T ∈ Γ`, `a(n) = 0` when `n < 0`.
-* `TauCeti.HalfIntegralForm.coeff_injective`: for `T ∈ Γ`, a form is determined by its
-  coefficients.
-* `TauCeti.HalfIntegralForm.coeff_thetaPow_zero`: the coefficients of `θ`.
-* `TauCeti.HalfIntegralForm.coeff_zero_thetaPow`: the constant coefficient of `θ^{2k+1}` is `1`.
+* {forward}`TauCeti.HalfIntegralForm.coeff_add`, {forward}`TauCeti.HalfIntegralForm.coeff_smul`:
+  linearity.
+* {forward}`TauCeti.HalfIntegralForm.periodic_comp_ofComplex`: forms on $`\Gamma \ni T` have period
+  $`1`.
+* {forward}`TauCeti.HalfIntegralForm.coeff_natCast_eq_qExpansion_coeff`: for $`T \in \Gamma`,
+  $`a(n)` is the $`n`-th coefficient of $`\operatorname{qExpansion}(1, f)`.
+* {forward}`TauCeti.HalfIntegralForm.hasSum_coeff`: for $`T \in \Gamma`,
+  $`f(z) = \sum_{n \ge 0} a(n) q^n`.
+* {forward}`TauCeti.HalfIntegralForm.coeff_eq_zero_of_neg`: for $`T \in \Gamma`, $`a(n) = 0` when
+  $`n < 0`.
+* {forward}`TauCeti.HalfIntegralForm.coeff_injective`: for $`T \in \Gamma`, a form is determined by
+  its coefficients.
+* {forward}`TauCeti.HalfIntegralForm.coeff_thetaPow_zero`: the coefficients of $`\theta`.
+* {forward}`TauCeti.HalfIntegralForm.coeff_zero_thetaPow`: the constant coefficient of
+  $`\theta^{2k+1}` is $`1`.
 
 ## References
 
-* G. Shimura, *On modular forms of half integral weight*, Ann. of Math. **97** (1973), §1.
-* N. Koblitz, *Introduction to Elliptic Curves and Modular Forms*, 2nd ed., Springer GTM 97,
+* G. Shimura, _On modular forms of half integral weight_, Ann. of Math. *97* (1973), §1.
+* N. Koblitz, _Introduction to Elliptic Curves and Modular Forms_, 2nd ed., Springer GTM 97,
   1993, Chapter IV, §1.
 -/
 
@@ -75,14 +86,14 @@ variable {k : ℕ} {Γ : Subgroup SL(2, ℤ)}
 
 /-! ### The coefficients as integrals -/
 
-/-- **The `n`-th Fourier coefficient** of a form of half-integral weight, the horizontal-line
-integral `a(n) = ∫₀¹ f(x + i) e(-n(x + i)) dx` with `e(w) = exp(2πiw)`. When `T ∈ Γ` it is the
-`n`-th coefficient of the expansion `f(z) = ∑_{n ≥ 0} a(n) e(n z)`
-(`TauCeti.HalfIntegralForm.hasSum_coeff`). -/
+/-- *The {lean}`n`-th Fourier coefficient* of a form of half-integral weight, the horizontal-line
+integral $`a(n) = \int_0^1 f(x + i)\, e(-n(x + i))\, dx` with $`e(w) = \exp(2\pi i w)`. When
+$`T \in \Gamma` it is the {lean}`n`-th coefficient of the expansion
+$`f(z) = \sum_{n \ge 0} a(n) e(n z)` ({forward}`TauCeti.HalfIntegralForm.hasSum_coeff`). -/
 noncomputable def coeff (f : HalfIntegralForm k Γ) (n : ℤ) : ℂ :=
   ∫ x in (0 : ℝ)..1, f ⟨x + I, by simp⟩ * cexp (-2 * π * I * n * (x + I))
 
-/-- The defining integral of `TauCeti.HalfIntegralForm.coeff`. -/
+/-- The defining integral of {name}`TauCeti.HalfIntegralForm.coeff`. -/
 theorem coeff_def (f : HalfIntegralForm k Γ) (n : ℤ) :
     coeff f n = ∫ x in (0 : ℝ)..1, f ⟨x + I, by simp⟩ * cexp (-2 * π * I * n * (x + I)) :=
   (rfl)
@@ -112,7 +123,7 @@ theorem coeff_smul (c : ℂ) (f : HalfIntegralForm k Γ) (n : ℤ) :
 theorem coeff_zero (n : ℤ) : coeff (0 : HalfIntegralForm k Γ) n = 0 := by
   simpa using coeff_smul 0 (0 : HalfIntegralForm k Γ) n
 
-/-- The coefficients of `-f` are the negatives of those of `f`. -/
+/-- The coefficients of $`-f` are the negatives of those of {lean}`f`. -/
 @[simp]
 theorem coeff_neg (f : HalfIntegralForm k Γ) (n : ℤ) : coeff (-f) n = -coeff f n := by
   simpa using coeff_smul (-1) f n
@@ -135,8 +146,8 @@ theorem coeff_mcast {k' : ℕ} (h : k = k') (f : HalfIntegralForm k Γ) (n : ℤ
     coeff (mcast h f) n = coeff f n := by
   simp [coeff_def]
 
-/-- The coefficient as a rescaled Fourier coefficient of the restriction of `f` to the line
-`Im z = 1`: `a(n) = e^{2πn} c_n(x ↦ f(x + i))`. -/
+/-- The coefficient as a rescaled Fourier coefficient of the restriction of {lean}`f` to the line
+$`\operatorname{Im} z = 1`: $`a(n) = e^{2\pi n} c_n(x \mapsto f(x + i))`. -/
 theorem coeff_eq_exp_mul_fourierCoeffOn (f : HalfIntegralForm k Γ) (n : ℤ) :
     coeff f n = Real.exp (2 * π * n) *
       AddCircle.fourierCoeffOn one_pos
@@ -154,37 +165,40 @@ theorem coeff_eq_exp_mul_fourierCoeffOn (f : HalfIntegralForm k Γ) (n : ℤ) :
 
 /-! ### Period one -/
 
-/-- A form on a group containing `T` is invariant under `z ↦ z + 1`, since `j(T, z) = 1`. -/
+/-- A form on a group containing $`T` is invariant under $`z \mapsto z + 1`, since $`j(T, z) = 1`.
+-/
 theorem apply_one_vadd (f : HalfIntegralForm k Γ) (hT : ModularGroup.T ∈ Γ) (z : ℍ) :
     f ((1 : ℝ) +ᵥ z) = f z := by
   rw [← modular_T_smul, f.apply_smul hT, thetaAutomorphy_T, one_pow, one_mul]
 
-/-- A form on a group containing `T` has period `1`, read on `ℂ` through `ofComplex`. -/
+/-- A form on a group containing $`T` has period $`1`, read on $`\mathbb{C}` through
+{name}`ofComplex`. -/
 theorem periodic_comp_ofComplex (f : HalfIntegralForm k Γ) (hT : ModularGroup.T ∈ Γ) :
     Function.Periodic (f ∘ ofComplex) 1 :=
   UpperHalfPlane.periodic_comp_ofComplex (f.apply_one_vadd hT)
 
-/-- A form of half-integral weight is bounded at `i∞`: this is the cusp condition at `A = 1`. -/
+/-- A form of half-integral weight is bounded at $`i\infty`: this is the cusp condition at $`A = 1`.
+-/
 theorem isBoundedAtImInfty (f : HalfIntegralForm k Γ) : IsBoundedAtImInfty f := by
   obtain ⟨M, A, hM⟩ := isBoundedAtImInfty_iff.mp (boundedAtCusps_iff.mp f.bdd 1)
   exact isBoundedAtImInfty_iff.mpr ⟨M, A, fun z hz ↦ by simpa using hM z hz⟩
 
-/-! ### The `q`-expansion -/
+/-! ### The $`q`-expansion -/
 
-/-- The cusp function of a form on a group containing `T` is analytic at `q = 0`. -/
+/-- The cusp function of a form on a group containing $`T` is analytic at $`q = 0`. -/
 theorem analyticAt_cuspFunction_zero (f : HalfIntegralForm k Γ) (hT : ModularGroup.T ∈ Γ) :
     AnalyticAt ℂ (cuspFunction 1 f) 0 :=
   UpperHalfPlane.analyticAt_cuspFunction_zero one_pos (f.periodic_comp_ofComplex hT) f.holo
     f.isBoundedAtImInfty
 
-/-- **The `q`-expansion of a form on a group containing `T`**: `f(z) = ∑_{n ≥ 0} b(n) qⁿ` with
-`q = e(z)` and `b(n)` the coefficients of Mathlib's `qExpansion 1 f`. -/
+/-- *The $`q`-expansion of a form on a group containing $`T`*: $`f(z) = \sum_{n \ge 0} b(n) q^n`
+with $`q = e(z)` and $`b(n)` the coefficients of Mathlib's {lean}`qExpansion 1 f`. -/
 theorem hasSum_qExpansion (f : HalfIntegralForm k Γ) (hT : ModularGroup.T ∈ Γ) (z : ℍ) :
     HasSum (fun n : ℕ ↦ (qExpansion 1 f).coeff n • Function.Periodic.qParam 1 z ^ n) (f z) :=
   UpperHalfPlane.hasSum_qExpansion one_pos (f.periodic_comp_ofComplex hT) f.holo
     f.isBoundedAtImInfty z
 
-/-- **The integral coefficients are the `q`-expansion coefficients** when `T ∈ Γ`. -/
+/-- *The integral coefficients are the $`q`-expansion coefficients* when $`T \in \Gamma`. -/
 theorem coeff_natCast_eq_qExpansion_coeff (f : HalfIntegralForm k Γ) (hT : ModularGroup.T ∈ Γ)
     (n : ℕ) :
     coeff f n = (qExpansion 1 f).coeff n := by
@@ -192,22 +206,22 @@ theorem coeff_natCast_eq_qExpansion_coeff (f : HalfIntegralForm k Γ) (hT : Modu
     f.isBoundedAtImInfty one_pos, coeff_eq_exp_mul_fourierCoeffOn]
   simp
 
-/-- **Holomorphy at `i∞` excludes negative exponents**: when `T ∈ Γ`, the coefficients of
-negative index vanish. -/
+/-- *Holomorphy at $`i\infty` excludes negative exponents*: when $`T \in \Gamma`, the coefficients
+of negative index vanish. -/
 theorem coeff_eq_zero_of_neg (f : HalfIntegralForm k Γ) (hT : ModularGroup.T ∈ Γ) {n : ℤ}
     (hn : n < 0) : coeff f n = 0 := by
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = -(m + 1 : ℕ) := ⟨(-n - 1).toNat, by omega⟩
   rw [coeff_eq_exp_mul_fourierCoeffOn, fourierCoeffOn_neg_eq_zero one_pos
     (f.periodic_comp_ofComplex hT) f.holo f.isBoundedAtImInfty one_pos m, mul_zero]
 
-/-- **The Fourier expansion** of a form on a group containing `T`:
-`f(z) = ∑_{n ≥ 0} a(n) qⁿ` with `q = e(z)` and `a(n)` the integral coefficients. -/
+/-- *The Fourier expansion* of a form on a group containing $`T`:
+$`f(z) = \sum_{n \ge 0} a(n) q^n` with $`q = e(z)` and $`a(n)` the integral coefficients. -/
 theorem hasSum_coeff (f : HalfIntegralForm k Γ) (hT : ModularGroup.T ∈ Γ) (z : ℍ) :
     HasSum (fun n : ℕ ↦ coeff f n * Function.Periodic.qParam 1 z ^ n) (f z) := by
   simpa only [coeff_natCast_eq_qExpansion_coeff f hT, smul_eq_mul] using
     f.hasSum_qExpansion hT z
 
-/-- A form on a group containing `T` tends to its constant coefficient at `i∞`. -/
+/-- A form on a group containing $`T` tends to its constant coefficient at $`i\infty`. -/
 theorem tendsto_atImInfty (f : HalfIntegralForm k Γ) (hT : ModularGroup.T ∈ Γ) :
     Tendsto f atImInfty (𝓝 (coeff f 0)) := by
   have h0 := coeff_natCast_eq_qExpansion_coeff f hT 0
@@ -215,22 +229,23 @@ theorem tendsto_atImInfty (f : HalfIntegralForm k Γ) (hT : ModularGroup.T ∈ �
   rw [h0]
   exact tendsto_atImInfty_of_hasSum_qExpansion one_pos (f.hasSum_qExpansion hT)
 
-/-- Two forms on a group containing `T` are equal when their coefficients of nonnegative index
+/-- Two forms on a group containing $`T` are equal when their coefficients of nonnegative index
 agree. -/
 theorem ext_coeff {f g : HalfIntegralForm k Γ} (hT : ModularGroup.T ∈ Γ)
     (h : ∀ n : ℕ, coeff f n = coeff g n) : f = g :=
   ext fun z ↦ (f.hasSum_coeff hT z).unique (by simpa only [h] using g.hasSum_coeff hT z)
 
-/-- **The Fourier coefficients determine a form** on a group containing `T`. -/
+/-- *The Fourier coefficients determine a form* on a group containing $`T`. -/
 theorem coeff_injective (hT : ModularGroup.T ∈ Γ) :
     Function.Injective (coeff : HalfIntegralForm k Γ → ℤ → ℂ) :=
   fun _ _ hfg ↦ ext_coeff hT fun n ↦ congr_fun hfg n
 
-/-! ### The coefficients of `θ` -/
+/-! ### The coefficients of $`\theta` -/
 
-/-- **The coefficients of `θ`**: `θ(z) = jacobiTheta (2 z) = ∑_{n ∈ ℤ} q^{n²}` has coefficient
-`1` at `0`, `2` at every positive square and `0` elsewhere (in particular at every negative
-index), on every group `Γ`. -/
+/-- *The coefficients of $`\theta`*:
+$`\theta(z) = \operatorname{jacobiTheta}(2 z) = \sum_{n \in \mathbb{Z}} q^{n^2}` has coefficient
+$`1` at $`0`, $`2` at every positive square and $`0` elsewhere (in particular at every negative
+index), on every group {lean}`Γ`. -/
 theorem coeff_thetaPow_zero (n : ℤ) :
     coeff (thetaPow 0 : HalfIntegralForm 0 Γ) n =
       if n = 0 then 1 else if IsSquare n then 2 else 0 := by
@@ -258,7 +273,8 @@ theorem coeff_thetaPow_zero (n : ℤ) :
       ((thetaPow 0).analyticAt_cuspFunction_zero hT) hsum m]
   simp [Int.isSquare_natCast_iff]
 
-/-- `θ^{2k+1}` tends to `1` at `i∞`, since `θ(z) = jacobiTheta (2 z)` does. -/
+/-- $`\theta^{2k+1}` tends to $`1` at $`i\infty`, since
+$`\theta(z) = \operatorname{jacobiTheta}(2 z)` does. -/
 theorem tendsto_thetaPow_atImInfty (k : ℕ) :
     Tendsto (thetaPow k : HalfIntegralForm k Γ) atImInfty (𝓝 1) := by
   have him : Tendsto (fun z : ℍ ↦ 2 * (z : ℂ)) atImInfty (comap Complex.im atTop) :=
@@ -267,7 +283,7 @@ theorem tendsto_thetaPow_atImInfty (k : ℕ) :
   rw [show ⇑(thetaPow k : HalfIntegralForm k Γ) = _ from funext (thetaPow_apply k)]
   simpa using (tendsto_jacobiTheta_comap_im_atTop.comp him).pow (2 * k + 1)
 
-/-- **The constant coefficient of `θ^{2k+1}` is `1`**, on every group `Γ`. -/
+/-- *The constant coefficient of $`\theta^{2k+1}` is $`1`*, on every group {lean}`Γ`. -/
 @[simp]
 theorem coeff_zero_thetaPow (k : ℕ) : coeff (thetaPow k : HalfIntegralForm k Γ) 0 = 1 := by
   have hT : ModularGroup.T ∈ (⊤ : Subgroup SL(2, ℤ)) := Subgroup.mem_top _

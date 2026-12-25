@@ -9,49 +9,56 @@ public import TauCeti.NumberTheory.ModularForms.Integral.Basic
 public import TauCeti.NumberTheory.ModularForms.CuspComplementDescent
 
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral forms under restriction and trace
 
-Let `R ⊆ ℂ` be a subring. A modular form on `Γ` is integral at every cusp
-(`TauCeti.ModularForm.integralAtCusps`) when the `q`-expansions of all its translates `f ∣ γ`,
-`γ ∈ SL₂(ℤ)`, have coefficients in `R`. This notion does not depend on the group: for `Γ' ≤ Γ`,
-the expansion at a cusp for `Γ'` is the expansion for `Γ` in a power of `q`, so a form is
-integral at every cusp exactly when its restriction to `Γ'` is
-(`TauCeti.ModularForm.restrict_mem_integralAtCusps_iff`).
+Let $`R \subseteq \mathbb{C}` be a subring. A modular form on $`\Gamma` is integral at every cusp
+({name}`TauCeti.ModularForm.integralAtCusps`) when the $`q`-expansions of all its translates
+$`f \mid \gamma`, $`\gamma \in \operatorname{SL}_2(\mathbb{Z})`, have coefficients in $`R`. This
+notion does not depend on the group: for $`\Gamma' \le \Gamma`, the expansion at a cusp for
+$`\Gamma'` is the expansion for $`\Gamma` in a power of $`q`, so a form is integral at every cusp
+exactly when its restriction to $`\Gamma'` is
+({name}`TauCeti.ModularForm.restrict_mem_integralAtCusps_iff`).
 
-For `Γ(N) ≤ Γ ≤ SL₂(ℤ)`, the slashes `f ∣ γ` by `γ ∈ SL₂(ℤ)` preserve the forms on `Γ(N)`
-integral at every cusp, since they only permute the cusp expansions. The trace from `Γ(N)` to
-`Γ`, restricted back to `Γ(N)`, is a sum of such slashes, so it carries integral forms to
-integral forms (`TauCeti.ModularForm.traceₗ_mem_integralAtCusps`). Since the trace of the
-restriction of a form on `Γ` is that form times the index, spanning by integral forms passes from
-`Γ(N)` to `Γ` (`TauCeti.ModularForm.span_integralAtCusps_eq_top_of_Gamma`).
+For $`\Gamma(N) \le \Gamma \le \operatorname{SL}_2(\mathbb{Z})`, the slashes $`f \mid \gamma` by
+$`\gamma \in \operatorname{SL}_2(\mathbb{Z})` preserve the forms on $`\Gamma(N)` integral at every
+cusp, since they only permute the cusp expansions. The trace from $`\Gamma(N)` to $`\Gamma`,
+restricted back to $`\Gamma(N)`, is a sum of such slashes, so it carries integral forms to integral
+forms ({forward}`TauCeti.ModularForm.traceₗ_mem_integralAtCusps`). Since the trace of the
+restriction of a form on $`\Gamma` is that form times the index, spanning by integral forms passes
+from $`\Gamma(N)` to $`\Gamma`
+({forward}`TauCeti.ModularForm.span_integralAtCusps_eq_top_of_Gamma`).
 
-This reduces the spanning statement that Deligne and Serre need for their lattice of forms
-integral at every cusp, on `Γ₁(N)`, to the principal congruence subgroup `Γ(N)`, where the
-rationality of `q`-expansions at all cusps is classically stated.
+This reduces the spanning statement that Deligne and Serre need for their lattice of forms integral
+at every cusp, on $`\Gamma_1(N)`, to the principal congruence subgroup $`\Gamma(N)`, where the
+rationality of $`q`-expansions at all cusps is classically stated.
 
 ## Main results
 
-* `TauCeti.ModularForm.restrict_mem_integralAtCusps_iff`: restriction to a smaller arithmetic
+* {name}`TauCeti.ModularForm.restrict_mem_integralAtCusps_iff`: restriction to a smaller arithmetic
   subgroup preserves and reflects integrality at every cusp.
-* `TauCeti.ModularForm.gammaSlashₗ_mem_integralAtCusps`: slashing by `SL₂(ℤ)` preserves the forms
-  on `Γ(N)` integral at every cusp.
-* `TauCeti.ModularForm.traceₗ_mem_integralAtCusps`: the trace from `Γ(N)` to `Γ ⊇ Γ(N)`
-  preserves integrality at every cusp.
-* `TauCeti.ModularForm.mem_span_integralAtCusps_of_restrict_mem`: a form on `Γ` whose
-  restriction to `Γ(N)` is in the span of the integral forms is in the span of the integral forms
-  on `Γ`.
-* `TauCeti.ModularForm.span_integralAtCusps_eq_top_of_Gamma`,
-  `TauCeti.ModularForm.cuspFormSubmodule_le_span_integralAtCusps_of_Gamma`: if the integral forms
-  span `M_k(Γ(N))`, or a space containing `S_k(Γ(N))`, the same holds on `Γ`.
+* {forward}`TauCeti.ModularForm.gammaSlashₗ_mem_integralAtCusps`: slashing by
+  $`\operatorname{SL}_2(\mathbb{Z})` preserves the forms on $`\Gamma(N)` integral at every cusp.
+* {forward}`TauCeti.ModularForm.traceₗ_mem_integralAtCusps`: the trace from $`\Gamma(N)` to
+  $`\Gamma \supseteq \Gamma(N)` preserves integrality at every cusp.
+* {forward}`TauCeti.ModularForm.mem_span_integralAtCusps_of_restrict_mem`: a form on $`\Gamma` whose
+  restriction to $`\Gamma(N)` is in the span of the integral forms is in the span of the integral
+  forms on $`\Gamma`.
+* {forward}`TauCeti.ModularForm.span_integralAtCusps_eq_top_of_Gamma`,
+  {forward}`TauCeti.ModularForm.cuspFormSubmodule_le_span_integralAtCusps_of_Gamma`: if the integral
+  forms span $`M_k(\Gamma(N))`, or a space containing $`S_k(\Gamma(N))`, the same holds on
+  $`\Gamma`.
 
 ## References
 
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. École Norm. Sup. (4) 7
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Ann. Sci. École Norm. Sup. (4) 7
   (1974), 507–530, §2.7.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  Theorem 3.52.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], Theorem 3.52.
 -/
 
 public section
@@ -65,8 +72,9 @@ variable {R : Subring ℂ} {k : ℤ}
 
 variable {N : ℕ} [NeZero N]
 
-/-- Slashing by `γ ∈ SL₂(ℤ)` preserves the forms on `Γ(N)` integral at every cusp: the
-expansion of `f ∣ γ` at the cusp `δ` is the expansion of `f` at the cusp `γ δ`. -/
+/-- Slashing by $`\gamma \in \operatorname{SL}_2(\mathbb{Z})` preserves the forms on $`\Gamma(N)`
+integral at every cusp: the expansion of $`f \mid \gamma` at the cusp $`\delta` is the expansion of
+{lean}`f` at the cusp $`\gamma \delta`. -/
 theorem gammaSlashₗ_mem_integralAtCusps (γ : SL(2, ℤ)) {f : ModularForm Γ(N) k}
     (hf : f ∈ integralAtCusps R Γ(N) k) : gammaSlashₗ γ f ∈ integralAtCusps R Γ(N) k := by
   rw [mem_integralAtCusps_iff_qExpansion_coeff_mem le_rfl] at hf ⊢
@@ -78,9 +86,10 @@ theorem gammaSlashₗ_mem_integralAtCusps (γ : SL(2, ℤ)) {f : ModularForm Γ(
 
 variable {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex]
 
-/-- **The trace preserves integrality at every cusp.** For `Γ(N) ≤ Γ ≤ SL₂(ℤ)`, the trace to `Γ`
-of a form on `Γ(N)` integral at every cusp is integral at every cusp: restricted back to `Γ(N)`,
-it is a sum of slashes of the form by elements of `Γ`. -/
+/-- *The trace preserves integrality at every cusp.* For
+$`\Gamma(N) \le \Gamma \le \operatorname{SL}_2(\mathbb{Z})`, the trace to {lean}`Γ` of a form on
+$`\Gamma(N)` integral at every cusp is integral at every cusp: restricted back to $`\Gamma(N)`, it
+is a sum of slashes of the form by elements of {lean}`Γ`. -/
 theorem traceₗ_mem_integralAtCusps (hΓ : Gamma N ≤ Γ) {f : ModularForm Γ(N) k}
     (hf : f ∈ integralAtCusps R Γ(N) k) :
     traceₗ (Γ : Subgroup (GL (Fin 2) ℝ)) f ∈ integralAtCusps R Γ k := by
@@ -88,9 +97,11 @@ theorem traceₗ_mem_integralAtCusps (hΓ : Gamma N ≤ Γ) {f : ModularForm Γ(
   exact restrict_traceₗ_mem (E := integralAtCusps R Γ(N) k)
     (fun γ _ _ hg ↦ gammaSlashₗ_mem_integralAtCusps γ hg) hΓ hf
 
-/-- **Integral spans descend from `Γ(N)` to `Γ`.** For `Γ(N) ≤ Γ ≤ SL₂(ℤ)`, if the restriction to
-`Γ(N)` of a form `f` on `Γ` is a `ℂ`-linear combination of forms integral at every cusp, then so is
-`f`, now with forms on `Γ`: `f` is the trace of its restriction, divided by the index. -/
+/-- *Integral spans descend from $`\Gamma(N)` to {lean}`Γ`.* For
+$`\Gamma(N) \le \Gamma \le \operatorname{SL}_2(\mathbb{Z})`, if the restriction to $`\Gamma(N)` of a
+form {lean}`f` on {lean}`Γ` is a $`\mathbb{C}`-linear combination of forms integral at every cusp,
+then so is {lean}`f`, now with forms on {lean}`Γ`: {lean}`f` is the trace of its restriction,
+divided by the index. -/
 theorem mem_span_integralAtCusps_of_restrict_mem (hΓ : Gamma N ≤ Γ) {f : ModularForm Γ k}
     (hf : ModularForm.restrict (Subgroup.map_mono hΓ) f ∈
       Submodule.span ℂ (integralAtCusps R Γ(N) k : Set (ModularForm Γ(N) k))) :
@@ -107,17 +118,19 @@ theorem mem_span_integralAtCusps_of_restrict_mem (hΓ : Gamma N ≤ Γ) {f : Mod
   rw [← inv_smul_smul₀ hidx f]
   exact Submodule.smul_mem _ _ htr
 
-/-- **Spanning by integral forms passes from `Γ(N)` to `Γ`.** For `Γ(N) ≤ Γ ≤ SL₂(ℤ)`, if the
-forms on `Γ(N)` whose `q`-expansions at every cusp have coefficients in `R` span `M_k(Γ(N))` over
-`ℂ`, then the forms on `Γ` with this property span `M_k(Γ)`. -/
+/-- *Spanning by integral forms passes from $`\Gamma(N)` to {lean}`Γ`.* For
+$`\Gamma(N) \le \Gamma \le \operatorname{SL}_2(\mathbb{Z})`, if the forms on $`\Gamma(N)` whose
+$`q`-expansions at every cusp have coefficients in {lean}`R` span $`M_k(\Gamma(N))` over
+$`\mathbb{C}`, then the forms on {lean}`Γ` with this property span $`M_k(\Gamma)`. -/
 theorem span_integralAtCusps_eq_top_of_Gamma (hΓ : Gamma N ≤ Γ)
     (h : Submodule.span ℂ (integralAtCusps R Γ(N) k : Set (ModularForm Γ(N) k)) = ⊤) :
     Submodule.span ℂ (integralAtCusps R Γ k : Set (ModularForm Γ k)) = ⊤ :=
   eq_top_iff.mpr fun _ _ ↦ mem_span_integralAtCusps_of_restrict_mem hΓ (h ▸ Submodule.mem_top)
 
-/-- **Integral spans of cusp forms pass from `Γ(N)` to `Γ`.** For `Γ(N) ≤ Γ ≤ SL₂(ℤ)`, if the cusp
-forms on `Γ(N)` lie in the `ℂ`-span of the forms integral at every cusp, then so do the cusp
-forms on `Γ`, since restriction keeps cusp forms cuspidal. -/
+/-- *Integral spans of cusp forms pass from $`\Gamma(N)` to {lean}`Γ`.* For
+$`\Gamma(N) \le \Gamma \le \operatorname{SL}_2(\mathbb{Z})`, if the cusp forms on $`\Gamma(N)` lie
+in the $`\mathbb{C}`-span of the forms integral at every cusp, then so do the cusp forms on
+{lean}`Γ`, since restriction keeps cusp forms cuspidal. -/
 theorem cuspFormSubmodule_le_span_integralAtCusps_of_Gamma (hΓ : Gamma N ≤ Γ)
     (h : cuspFormSubmodule Γ(N) k ≤
       Submodule.span ℂ (integralAtCusps R Γ(N) k : Set (ModularForm Γ(N) k))) :

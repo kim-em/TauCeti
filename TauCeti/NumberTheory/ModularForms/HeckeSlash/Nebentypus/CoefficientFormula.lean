@@ -7,41 +7,50 @@ module
 
 public import Mathlib.NumberTheory.DirichletCharacter.Basic
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Composite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier coefficients of composite Hecke operators
 
-For every nonzero index `n`, each positive Fourier coefficient of the action of the composite
-Hecke-ring element `T_n` on `M_k(N, χ)` has the classical divisor-sum formula
+For every nonzero index $`n`, each positive Fourier coefficient of the action of the composite
+Hecke-ring element $`T_n` on $`M_k(N, \chi)` has the classical divisor-sum formula
 
-`a_m(T_n F) = ∑ d ∣ gcd(m,n), χ(d) d^{k−1} a_{mn/d²}(F)`.
+$`a_m(T_n F) = \sum_{d \mid \gcd(m,n)} \chi(d) d^{k-1} a_{mn/d^2}(F)`.
 
-The character is written through `MulChar.ofUnitHom`, Mathlib's zero-extension of a unit
+The character is written through {name}`MulChar.ofUnitHom`, Mathlib's zero-extension of a unit
 homomorphism to a Dirichlet character. A divisor sharing a factor with the level contributes
-nothing: its scalar generator `S_d` vanishes (`heckeTScalarGamma0_of_not_coprime`) and so does
-`χ(d)`. The sum therefore runs over *all* divisors of `gcd(m, n)`, and no hypothesis relates `n`
-to the level.
+nothing: its scalar generator $`S_d` vanishes
+({name (full := HeckeRing.GL2.heckeTScalarGamma0_of_not_coprime)}`heckeTScalarGamma0_of_not_coprime`)
+and so does $`\chi(d)`. The sum therefore runs over _all_ divisors of $`\gcd(m, n)`, and no
+hypothesis relates $`n` to the level.
 
 ## Main results
 
-* `HeckeRing.GL2.qExpansion_coeff_heckeRingHomCharSpace_heckeTCompositeGamma0_of_ne_zero`: the
-  divisor-sum formula at positive indices on `M_k(N, χ)`.
-* `HeckeRing.GL2.qExpansion_coeff_heckeRingHomCuspCharSpace_heckeTCompositeGamma0`: its
+* {forward}`HeckeRing.GL2.qExpansion_coeff_heckeRingHomCharSpace_heckeTCompositeGamma0_of_ne_zero`:
+  the divisor-sum formula at positive indices on $`M_k(N, \chi)`.
+* {forward}`HeckeRing.GL2.qExpansion_coeff_heckeRingHomCuspCharSpace_heckeTCompositeGamma0`: its
   cusp-form specialization.
 
 ## Provenance
 
-The statement is the coefficient formula `fourierCoeff_heckeT_n_period_one` from the AINTLIB
-`LeanModularForms` project (Chris Birkbeck, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB> at commit
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`), file
-`LeanModularForms/HeckeRIngs/GL2/FourierHecke.lean`.
+The statement is the coefficient formula
+[fourierCoeff_heckeT_n_period_one][FourierHecke-691] from the AINTLIB
+LeanModularForms project (Chris Birkbeck, Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB` at commit
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f]), file
+[LeanModularForms/HeckeRIngs/GL2/FourierHecke.lean][FourierHecke].
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Proposition 5.3.1.
-* [T. Miyake, *Modular forms*][miyake1989], §4.5.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §4.5.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[FourierHecke]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/FourierHecke.lean
+[FourierHecke-691]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/FourierHecke.lean#L691
 -/
 
 public section
@@ -54,9 +63,9 @@ namespace HeckeRing.GL2
 
 variable {N : ℕ} [NeZero N] {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ}
 
-/-- The first Fourier coefficient of `S_c T_r F`: the scalar generator contributes
-`χ(c) c^{k−2}`, and the first coefficient of `T_r F` is `a_r(F)`. When `c` shares a factor with
-the level both sides vanish, `S_c` being zero and `χ` its zero extension. -/
+/-- The first Fourier coefficient of $`S_c T_r F`: the scalar generator contributes
+$`\chi(c) c^{k-2}`, and the first coefficient of $`T_r F` is $`a_r(F)`. When {lean}`c` shares a
+factor with the level both sides vanish, $`S_c` being zero and {lean}`χ` its zero extension. -/
 private theorem qExpansion_coeff_one_heckeRingHomCharSpace_heckeTScalarGamma0_mul {c r : ℕ}
     (hc : 0 < c) (hr : r ≠ 0) (F : modFormCharSpace k χ) :
     (qExpansion 1 (heckeRingHomCharSpace k χ
@@ -76,13 +85,13 @@ private theorem qExpansion_coeff_one_heckeRingHomCharSpace_heckeTScalarGamma0_mu
         (TauCeti.one_mem_strictPeriods_Gamma1_map _), map_zero, map_zero,
       MulChar.map_nonunit _ hunit, zero_mul, zero_mul]
 
-/-- **The divisor-sum formula for the composite Hecke action on `M_k(N, χ)`.** If `n` is
+/-- *The divisor-sum formula for the composite Hecke action on $`M_k(N, \chi)`.* If {lean}`n` is
 nonzero, then
 
-`a_m(T_n F) = ∑ d ∣ gcd(m,n), χ(d) d^{k−1} a_{mn/d²}(F)`.
+$`a_m(T_n F) = \sum_{d \mid \gcd(m,n)} \chi(d) d^{k-1} a_{mn/d^2}(F)`.
 
-Here `χ(d)` is Mathlib's zero-extension `MulChar.ofUnitHom χ`, which vanishes at a divisor
-sharing a factor with `N`; such divisors contribute nothing to the sum. -/
+Here $`\chi(d)` is Mathlib's zero-extension {lean}`MulChar.ofUnitHom χ`, which vanishes at a divisor
+sharing a factor with {lean}`N`; such divisors contribute nothing to the sum. -/
 theorem qExpansion_coeff_heckeRingHomCharSpace_heckeTCompositeGamma0_of_ne_zero {n : ℕ}
     (hn : n ≠ 0) (F : modFormCharSpace k χ) {m : ℕ} (hm : m ≠ 0) :
     (qExpansion 1 (heckeRingHomCharSpace k χ (heckeTCompositeGamma0 N n) F :
@@ -109,8 +118,8 @@ theorem qExpansion_coeff_heckeRingHomCharSpace_heckeTCompositeGamma0_of_ne_zero 
   rw [hk, zpow_add_one₀ (Nat.cast_ne_zero.mpr hd_pos.ne'), nsmul_eq_mul]
   ring
 
-/-- **The divisor-sum formula on `S_k(N, χ)`.** This is the modular-form formula transported
-along the inclusion `cuspToModFormCharSpace`. -/
+/-- *The divisor-sum formula on $`S_k(N, \chi)`.* This is the modular-form formula transported
+along the inclusion {name}`cuspToModFormCharSpace`. -/
 theorem qExpansion_coeff_heckeRingHomCuspCharSpace_heckeTCompositeGamma0 {n : ℕ}
     (hn : n ≠ 0) (F : cuspFormCharSpace k χ) (m : ℕ) :
     (qExpansion 1 (heckeRingHomCuspCharSpace k χ (heckeTCompositeGamma0 N n) F :

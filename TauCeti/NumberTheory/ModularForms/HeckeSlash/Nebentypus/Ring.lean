@@ -6,48 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `ℤ`-linear extension of the twisted slash sum
+# The $`\mathbb{Z}`-linear extension of the twisted slash sum
 
-`HeckeSlash/Nebentypus/Basic.lean` attaches a `ℂ`-linear endomorphism `twistedHeckeSlashSumEnd` of
-`ℍ → ℂ` to a single double coset of `Γ₀(N)`, weighting each summand by the nebentypus character
-of its own representative. This file extends that assignment `ℤ`-linearly over the basis of the
-Hecke ring `𝕋 Δ₀(N) Γ₀(N) ℤ`, exactly as `HeckeSlash/Ring.lean` does for the untwisted `Γ₁(N)`
-sum: the extension is `Finsupp.linearCombination` at the coefficient ring `ℤ`, so linearity in the
-ring element is inherited rather than reproved — `map_zero` and `map_add` apply directly, and the
-one lemma proved here is the value on a basis element.
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Basic` attaches a
+$`\mathbb{C}`-linear endomorphism {forward_lean (ns := HeckeRing.GL2)}`twistedHeckeSlashSumEnd` of
+$`\mathbb{H} \to \mathbb{C}` to a single double coset of $`\Gamma_0(N)`, weighting each summand by
+the nebentypus character of its own representative. This file extends that assignment
+$`\mathbb{Z}`-linearly over the basis of the Hecke ring
+$`\mathbb{T} \Delta_0(N) \Gamma_0(N) \mathbb{Z}`, exactly as
+{module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Ring` does for the untwisted
+$`\Gamma_1(N)` sum: the extension is {name}`Finsupp.linearCombination` at the coefficient ring
+$`\mathbb{Z}`, so linearity in the ring element is inherited rather than reproved — {name}`map_zero`
+and {name}`map_add` apply directly, and the one lemma proved here is the value on a basis element.
 
 ## This is not yet a ring action, and not yet an operator on the character space
 
 Two things are deliberately absent. Multiplicativity of the extension is Shimura §3.4 and is not
-proved here, so what is delivered is the `ℤ`-linear assignment only. And the twisted sum is *not*
-shown here to preserve the `χ`-invariant functions `TauCeti.functionCharSpace`
-(`ModularForms/DiamondOperators.lean`) — that is the pay-off of the weighting, proved in
-`HeckeSlash/Nebentypus/Invariance.lean`; here the extension lands in `Module.End ℂ (ℍ → ℂ)`,
-endomorphisms of *all* functions.
+proved here, so what is delivered is the $`\mathbb{Z}`-linear assignment only. And the twisted sum
+is _not_ shown here to preserve the $`\chi`-invariant functions
+{name (scope := "TauCeti.NumberTheory.ModularForms.DiamondOperators")}`TauCeti.functionCharSpace`
+({module -checked}`TauCeti.NumberTheory.ModularForms.DiamondOperators`) — that is the pay-off of the
+weighting, proved in
+{module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Invariance`; here the
+extension lands in {forward_lean}`Module.End ℂ (ℍ → ℂ)`, endomorphisms of _all_ functions.
 
 ## Main definitions
 
-* `HeckeRing.GL2.twistedHeckeSlashRingLinearMap`: the `ℤ`-linear extension of
-  `twistedHeckeSlashSumEnd` to the Hecke ring.
+* {forward}`HeckeRing.GL2.twistedHeckeSlashRingLinearMap`: the $`\mathbb{Z}`-linear extension of
+  {forward_lean (ns := HeckeRing.GL2)}`twistedHeckeSlashSumEnd` to the Hecke ring.
 
 ## Main results
 
-* `HeckeRing.GL2.twistedHeckeSlashRingLinearMap_single`: the value on a basis element is the
-  scaled twisted sum of that double coset. With `map_zero`/`map_add` this determines the map.
+* {forward}`HeckeRing.GL2.twistedHeckeSlashRingLinearMap_single`: the value on a basis element is
+  the scaled twisted sum of that double coset. With {name}`map_zero`/{name}`map_add` this determines
+  the map.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.4 (the action of the Hecke ring on automorphic forms).
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.4 (the action of the Hecke ring on automorphic forms).
 
-Adapted from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean`, Chris Birkbeck, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB> @ `2baa76f742bdb4fb8ee323fabba41203bd390e08`), whose
-`twistedHeckeSlashExtGen` this realizes. The source extends by a hand-rolled `Finsupp.sum` and
-proves additivity separately; here the extension is a bundled `Finsupp.linearCombination`, so that
-additivity is `map_add`.
+Adapted from the AINTLIB LeanModularForms project
+([LeanModularForms/HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean][TwistedHeckeRing], Chris Birkbeck,
+Apache-2.0, {url}`https://github.com/CBirkbeck/AINTLIB` @
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f]), whose twistedHeckeSlashExtGen this
+realizes. The source extends by a hand-rolled {name}`Finsupp.sum` and proves additivity separately;
+here the extension is a bundled {name}`Finsupp.linearCombination`, so that additivity is
+{name}`map_add`.
+
+[TwistedHeckeRing]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
 -/
 
 public section
@@ -64,12 +77,14 @@ namespace HeckeRing.GL2
 -- `twistedHeckeSlashSumEnd` needs `[NeZero N]` to know its index type is finite.
 variable [NeZero N]
 
-/-- The `ℤ`-linear extension of `twistedHeckeSlashSumEnd` to formal `ℤ`-combinations of double
-cosets of `Γ₀(N)`: `ℤ`-linear in the ring element, but not known to be multiplicative, so this is
-not yet a ring action.
+/-- The $`\mathbb{Z}`-linear extension of {name}`twistedHeckeSlashSumEnd` to formal
+$`\mathbb{Z}`-combinations of double cosets of $`\Gamma_0(N)`: $`\mathbb{Z}`-linear in the ring
+element, but not known to be multiplicative, so this is not yet a ring action.
 
-`𝕋 Δ H ℤ` unfolds to `HeckeCoset Δ H H →₀ ℤ` carrying the transported module structure, which is
-why `Finsupp.linearCombination` applies at this type. -/
+$`\mathbb{T} \Delta H \mathbb{Z}` unfolds to
+$`\operatorname{HeckeCoset}(\Delta, H, H) \to_0 \mathbb{Z}`, the finitely supported functions on
+{name}`HeckeCoset`, carrying the transported module structure, which is why
+{name}`Finsupp.linearCombination` applies at this type. -/
 noncomputable def twistedHeckeSlashRingLinearMap :
     𝕋 (Delta0 N) ((Gamma0 N).map (mapGL ℚ)) ℤ →ₗ[ℤ] Module.End ℂ (ℍ → ℂ) :=
   -- Eta-expanded on purpose: `Nebentypus.lean` introduces `[NeZero N]` *after* the double

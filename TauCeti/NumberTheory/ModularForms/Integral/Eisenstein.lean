@@ -12,58 +12,65 @@ import TauCeti.Analysis.Fourier.ZMod
 import TauCeti.NumberTheory.LSeries.ZMod
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eisenstein series are integral at every cusp
 
-Let `R ⊆ ℂ` be a subring containing the `N`-th roots of unity, and let `W` be an `R`-valued
-function of residue pairs modulo `N`. For `k ≥ 3`, a nonzero multiple of the weighted Eisenstein
-series `G_W(z) = ∑_{x ∈ ℤ²} W(x mod N) (x₀ z + x₁)^(-k)` has all its `q`-expansion coefficients
-at all cusps in `R` (`TauCeti.EisensteinSeries.exists_smul_mem_integralAtCusps`). Slashing
-by `γ ∈ SL₂(ℤ)` only replaces `W` by another `R`-valued weight, so it suffices to look at the
-expansion at `∞`, read at the period `N`. There, by
-`TauCeti.EisensteinSeries.qExpansion_coeff_of_coe_eq_weightedEisensteinSeries`, the
-nonconstant coefficients are `(-2πi)^k / ((k-1)! N^k)` times sums of discrete Fourier
-coefficients of `R`-valued functions, which lie in `R`. The constant coefficient
-`∑_{d ∈ ℤ} W(0, d) d^(-k)` is, by `ZMod.hasSum_mul_zpow_neg_bernoulli`, `(2πi)^k` times a
-combination of discrete Fourier coefficients with rational coefficients that depend only on `N` and
-`k`, so one denominator clears it for every weight (`ZMod.exists_natCast_mul_tsum_div_mem`). This
-gives one multiplier that works at every cusp at once.
+Let $`R \subseteq \mathbb{C}` be a subring containing the $`N`-th roots of unity, and let $`W` be an
+$`R`-valued function of residue pairs modulo $`N`. For $`k \ge 3`, a nonzero multiple of the
+weighted Eisenstein series $`G_W(z) = \sum_{x \in \mathbb{Z}^2} W(x \bmod N) (x_0 z + x_1)^{-k}` has
+all its $`q`-expansion coefficients at all cusps in $`R`
+({forward}`TauCeti.EisensteinSeries.exists_smul_mem_integralAtCusps`). Slashing by
+$`\gamma \in \operatorname{SL}_2(\mathbb{Z})` only replaces $`W` by another $`R`-valued weight, so
+it suffices to look at the expansion at $`\infty`, read at the period $`N`. There, by
+{name}`TauCeti.EisensteinSeries.qExpansion_coeff_of_coe_eq_weightedEisensteinSeries`, the
+nonconstant coefficients are $`(-2\pi i)^k / ((k-1)! N^k)` times sums of discrete Fourier
+coefficients of $`R`-valued functions, which lie in $`R`. The constant coefficient
+$`\sum_{d \in \mathbb{Z}} W(0, d) d^{-k}` is, by {name}`ZMod.hasSum_mul_zpow_neg_bernoulli`,
+$`(2\pi i)^k` times a combination of discrete Fourier coefficients with rational coefficients that
+depend only on $`N` and $`k`, so one denominator clears it for every weight
+({name}`ZMod.exists_natCast_mul_tsum_div_mem`). This gives one multiplier that works at every cusp
+at once.
 
-The Eisenstein series with character that span the Eisenstein subspace of `M_k(Γ₁(N))` are
-weighted series of this kind, with weights given by character values. Hence, once `R` also
-contains the values of the Dirichlet characters modulo divisors of `N`, the Eisenstein subspace is
-contained in the `ℂ`-span of the forms integral at every cusp
-(`TauCeti.EisensteinSeries.congruenceEisensteinSubspace_le_span_integralAtCusps`). By the
-cusp–Eisenstein decomposition, the forms integral at every cusp then span `M_k(Γ₁(N))` exactly
-when their span contains the cusp forms
-(`TauCeti.ModularForm.span_integralAtCusps_Gamma1_eq_top_iff`). Since the trace carries spans of
-integral forms from `Γ(N)` to `Γ₁(N)`, it is enough that the cusp forms on `Γ(N)` lie in the span
-of the forms on `Γ(N)` integral at every cusp
-(`TauCeti.ModularForm.span_integralAtCusps_Gamma1_eq_top_of_cuspFormSubmodule_le`). Deligne and
-Serre need that spanning statement to make the forms integral at every cusp a lattice carrying the
-Hecke eigenvalues.
+The Eisenstein series with character that span the Eisenstein subspace of $`M_k(\Gamma_1(N))` are
+weighted series of this kind, with weights given by character values. Hence, once $`R` also contains
+the values of the Dirichlet characters modulo divisors of $`N`, the Eisenstein subspace is contained
+in the $`\mathbb{C}`-span of the forms integral at every cusp
+({forward}`TauCeti.EisensteinSeries.congruenceEisensteinSubspace_le_span_integralAtCusps`). By the
+cusp–Eisenstein decomposition, the forms integral at every cusp then span $`M_k(\Gamma_1(N))`
+exactly when their span contains the cusp forms
+({forward}`TauCeti.ModularForm.span_integralAtCusps_Gamma1_eq_top_iff`). Since the trace carries
+spans of integral forms from $`\Gamma(N)` to $`\Gamma_1(N)`, it is enough that the cusp forms on
+$`\Gamma(N)` lie in the span of the forms on $`\Gamma(N)` integral at every cusp
+({forward}`TauCeti.ModularForm.span_integralAtCusps_Gamma1_eq_top_of_cuspFormSubmodule_le`). Deligne
+and Serre need that spanning statement to make the forms integral at every cusp a lattice carrying
+the Hecke eigenvalues.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.exists_smul_mem_integralAtCusps`: a form whose values are
-  those of a weighted Eisenstein series with `R`-valued weight has a nonzero multiple integral
+* {forward}`TauCeti.EisensteinSeries.exists_smul_mem_integralAtCusps`: a form whose values are
+  those of a weighted Eisenstein series with $`R`-valued weight has a nonzero multiple integral
   at every cusp.
-* `TauCeti.EisensteinSeries.CharIndex.exists_smul_form_mem_integralAtCusps`: the same for the
-  normalized raised Eisenstein series with character.
-* `TauCeti.EisensteinSeries.congruenceEisensteinSubspace_le_span_integralAtCusps`: the
-  Eisenstein subspace of `M_k(Γ₁(N))` lies in the span of the forms integral at every cusp.
-* `TauCeti.ModularForm.span_integralAtCusps_Gamma1_eq_top_iff`: in weight `k ≥ 3`, the forms
-  integral at every cusp span `M_k(Γ₁(N))` exactly when their span contains the cusp forms.
-* `TauCeti.ModularForm.span_integralAtCusps_Gamma1_eq_top_of_cuspFormSubmodule_le`: in weight
-  `k ≥ 3`, they span `M_k(Γ₁(N))` once the integral forms on `Γ(N)` span a space containing
-  `S_k(Γ(N))`.
+* {forward}`TauCeti.EisensteinSeries.CharIndex.exists_smul_form_mem_integralAtCusps`: the same for
+  the normalized raised Eisenstein series with character.
+* {forward}`TauCeti.EisensteinSeries.congruenceEisensteinSubspace_le_span_integralAtCusps`: the
+  Eisenstein subspace of $`M_k(\Gamma_1(N))` lies in the span of the forms integral at every cusp.
+* {forward}`TauCeti.ModularForm.span_integralAtCusps_Gamma1_eq_top_iff`: in weight $`k \ge 3`, the
+  forms integral at every cusp span $`M_k(\Gamma_1(N))` exactly when their span contains the cusp
+  forms.
+* {forward}`TauCeti.ModularForm.span_integralAtCusps_Gamma1_eq_top_of_cuspFormSubmodule_le`: in
+  weight $`k \ge 3`, they span $`M_k(\Gamma_1(N))` once the integral forms on $`\Gamma(N)` span a
+  space containing $`S_k(\Gamma(N))`.
 
 ## References
 
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. École Norm. Sup. (4) 7
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Ann. Sci. École Norm. Sup. (4) 7
   (1974), 507–530, §2.7.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.2, §4.5.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.2,
+  §4.5.
 -/
 
 public section
@@ -76,11 +83,12 @@ namespace TauCeti.EisensteinSeries
 
 variable {R : Subring ℂ} {N : ℕ} [NeZero N]
 
-/-- **Weighted Eisenstein series are integral at every cusp, up to a scalar.** Let `k ≥ 3`, let
-`Γ ⊇ Γ(N)`, let `R ⊆ ℂ` be a subring containing the `N`-th roots of unity, and let `f` be a
-modular form on `Γ` whose values are those of the weighted Eisenstein series
-`∑_{x ∈ ℤ²} W(x mod N) (x₀ z + x₁)^(-k)` for an `R`-valued weight `W`. Then a nonzero multiple of
-`f` has all the coefficients of its `q`-expansions at all cusps in `R`. -/
+/-- *Weighted Eisenstein series are integral at every cusp, up to a scalar.* Let $`k \ge 3`, let
+$`\Gamma \supseteq \Gamma(N)`, let $`R \subseteq \mathbb{C}` be a subring containing the
+{lean}`N`-th roots of unity, and let {lean}`f` be a modular form on {lean}`Γ` whose values are those
+of the weighted Eisenstein series $`\sum_{x \in \mathbb{Z}^2} W(x \bmod N) (x_0 z + x_1)^{-k}` for
+an {lean}`R`-valued weight {lean}`W`. Then a nonzero multiple of {lean}`f` has all the coefficients
+of its $`q`-expansions at all cusps in {lean}`R`. -/
 theorem exists_smul_mem_integralAtCusps {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetOne]
     [Γ.IsArithmetic] (hΓ : (Gamma N : Subgroup (GL (Fin 2) ℝ)) ≤ Γ) {k : ℕ} (hk : 3 ≤ k)
     (hR : ∀ ζ : ℂ, ζ ^ N = 1 → ζ ∈ R) {W : (Fin 2 → ZMod N) → ℂ} (hW : ∀ a, W a ∈ R)
@@ -138,11 +146,12 @@ theorem exists_smul_mem_integralAtCusps {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.Has
 
 namespace CharIndex
 
-/-- **The Eisenstein series with character are integral at every cusp, up to a scalar.** If
-the subring `R ⊆ ℂ` contains the roots of unity of order dividing `N φ(N)`, a nonzero multiple of
-each normalized raised Eisenstein series `E_k^(ψ, φ, t)` of level `N` and weight `k ≥ 3` has all
-the coefficients of its `q`-expansions at all cusps in `R`. These roots of unity contain the
-`N`-th roots of unity and all values of Dirichlet characters modulo divisors of `N`. -/
+/-- *The Eisenstein series with character are integral at every cusp, up to a scalar.* If the
+subring $`R \subseteq \mathbb{C}` contains the roots of unity of order dividing $`N \varphi(N)`, a
+nonzero multiple of each normalized raised Eisenstein series $`E_k^{\psi, \varphi, t}` of level
+{lean}`N` and weight $`k \ge 3` has all the coefficients of its $`q`-expansions at all cusps in
+{lean}`R`. These roots of unity contain the {lean}`N`-th roots of unity and all values of Dirichlet
+characters modulo divisors of {lean}`N`. -/
 theorem exists_smul_form_mem_integralAtCusps {k : ℕ} (a : CharIndex N k) (hk : 3 ≤ (k : ℤ))
     (hR : ∀ ζ : ℂ, ζ ^ (N * N.totient) = 1 → ζ ∈ R) :
     ∃ c : ℂ, c ≠ 0 ∧
@@ -183,10 +192,10 @@ theorem exists_smul_form_mem_integralAtCusps {k : ℕ} (a : CharIndex N k) (hk :
 
 end CharIndex
 
-/-- **The Eisenstein subspace is spanned by integral forms.** If the subring `R ⊆ ℂ` contains
-the roots of unity of order dividing `N φ(N)`, then in weight `k ≥ 3` the Eisenstein subspace of
-`M_k(Γ₁(N))` lies in the `ℂ`-span of the forms whose `q`-expansions at all cusps have
-coefficients in `R`. -/
+/-- *The Eisenstein subspace is spanned by integral forms.* If the subring $`R \subseteq \mathbb{C}`
+contains the roots of unity of order dividing $`N \varphi(N)`, then in weight $`k \ge 3` the
+Eisenstein subspace of $`M_k(\Gamma_1(N))` lies in the $`\mathbb{C}`-span of the forms whose
+$`q`-expansions at all cusps have coefficients in {lean}`R`. -/
 theorem congruenceEisensteinSubspace_le_span_integralAtCusps {k : ℕ} (hk : 3 ≤ (k : ℤ))
     (hR : ∀ ζ : ℂ, ζ ^ (N * N.totient) = 1 → ζ ∈ R) :
     congruenceEisensteinSubspace (Gamma_le_Gamma1 N) hk ≤ Submodule.span ℂ
@@ -206,10 +215,11 @@ open TauCeti.EisensteinSeries
 
 variable {R : Subring ℂ} {N : ℕ} [NeZero N]
 
-/-- **Spanning by integral forms reduces to the cusp forms.** If the subring `R ⊆ ℂ` contains the
-roots of unity of order dividing `N φ(N)`, then in weight `k ≥ 3` the forms whose `q`-expansions
-at all cusps have coefficients in `R` span `M_k(Γ₁(N))` over `ℂ` exactly when their span contains
-the cusp forms: the Eisenstein subspace is always in their span. -/
+/-- *Spanning by integral forms reduces to the cusp forms.* If the subring $`R \subseteq \mathbb{C}`
+contains the roots of unity of order dividing $`N \varphi(N)`, then in weight $`k \ge 3` the forms
+whose $`q`-expansions at all cusps have coefficients in {lean}`R` span $`M_k(\Gamma_1(N))` over
+$`\mathbb{C}` exactly when their span contains the cusp forms: the Eisenstein subspace is always in
+their span. -/
 theorem span_integralAtCusps_Gamma1_eq_top_iff {k : ℕ} (hk : 3 ≤ (k : ℤ))
     (hR : ∀ ζ : ℂ, ζ ^ (N * N.totient) = 1 → ζ ∈ R) :
     Submodule.span ℂ (integralAtCusps R ((Gamma1 N).map (mapGL ℝ)) k :
@@ -221,10 +231,11 @@ theorem span_integralAtCusps_Gamma1_eq_top_iff {k : ℕ} (hk : 3 ≤ (k : ℤ))
   rw [← sup_congruenceEisensteinSubspace_cuspFormSubmodule_eq_top (Gamma_le_Gamma1 N) hk]
   exact sup_le (congruenceEisensteinSubspace_le_span_integralAtCusps hk hR) h
 
-/-- **Spanning on `Γ₁(N)` reduces to the cusp forms on `Γ(N)`.** If the subring `R ⊆ ℂ` contains
-the roots of unity of order dividing `N φ(N)` and `k ≥ 3`, then the forms on `Γ₁(N)` whose
-`q`-expansions at all cusps have coefficients in `R` span `M_k(Γ₁(N))` over `ℂ` as soon as the
-cusp forms on `Γ(N)` lie in the `ℂ`-span of the forms on `Γ(N)` with this property. -/
+/-- *Spanning on $`\Gamma_1(N)` reduces to the cusp forms on $`\Gamma(N)`.* If the subring
+$`R \subseteq \mathbb{C}` contains the roots of unity of order dividing $`N \varphi(N)` and
+$`k \ge 3`, then the forms on $`\Gamma_1(N)` whose $`q`-expansions at all cusps have coefficients in
+{lean}`R` span $`M_k(\Gamma_1(N))` over $`\mathbb{C}` as soon as the cusp forms on $`\Gamma(N)` lie
+in the $`\mathbb{C}`-span of the forms on $`\Gamma(N)` with this property. -/
 theorem span_integralAtCusps_Gamma1_eq_top_of_cuspFormSubmodule_le {k : ℕ} (hk : 3 ≤ (k : ℤ))
     (hR : ∀ ζ : ℂ, ζ ^ (N * N.totient) = 1 → ζ ∈ R)
     (h : cuspFormSubmodule Γ(N) k ≤

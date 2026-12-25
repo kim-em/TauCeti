@@ -10,13 +10,16 @@ public import TauCeti.NumberTheory.ModularForms.QExpansion.Positive
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.BadPrime.Eigenvector
 import TauCeti.NumberTheory.ArithmeticFunction.PrimeRecurrence
 
+set_option doc.verso true
+
 /-!
 # The coefficient characterization of normalized modular eigenforms
 
-A modular form of nebentypus `χ` with first Fourier coefficient `1` is an eigenform for every
+A modular form of nebentypus $`\chi` with first Fourier coefficient $`1` is an eigenform for every
 positive-index Hecke operator if and only if its coefficients are multiplicative at coprime
 indices and satisfy the prime-power Hecke recurrence. This includes noncuspidal forms and bad
-primes: the character in the recurrence is Mathlib's zero-extension `MulChar.ofUnitHom χ`.
+primes: the character in the recurrence is Mathlib's zero-extension
+{name}`MulChar.ofUnitHom` of $`\chi`.
 
 Only positive coefficients are used in the converse. Their uniqueness at nonzero weight
 recovers the constant-term equation, rather than adding it as an extra hypothesis. Normalization
@@ -25,7 +28,7 @@ so the statement needs neither a bundled eigenvalue function nor choices of scal
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Proposition 5.8.5.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Proposition 5.8.5.
 -/
 
 public noncomputable section
@@ -105,7 +108,7 @@ private lemma primePower_eq_coeff_smul_of_relations (F : modFormCharSpace k χ)
         map_smul, ← heckeTCompositeGamma0_prime N hp, hprime, smul_smul, hχ]
       rw [mul_comm]
 
-/-- **Diamond–Shurman, Proposition 5.8.5, on `M_k(N, χ)`.** A modular form with `a₁ = 1` is
+/-- *Diamond–Shurman, Proposition 5.8.5, on $`M_k(N, \chi)`.* A modular form with $`a_1 = 1` is
 an eigenform for all positive-index Hecke operators exactly when its Fourier coefficients are
 multiplicative at coprime indices and satisfy the Hecke recurrence at every prime. The character
 is extended by zero at the bad primes; no constant-term condition or cuspidality is assumed. -/

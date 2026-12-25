@@ -16,78 +16,88 @@ import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
 import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Degree
 import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Integral
 import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The level-one modular function field is `ℚ(j)` over the rationals
+# The level-one modular function field is $`\mathbb{Q}(j)` over the rationals
 
-Let `X(1)` be the compactified level-one modular curve, the compactified quotient of the upper
-half-plane by `PSL(2, ℤ)`. The modular invariant `j` is a meromorphic function on `X(1)`
-(`TauCeti.ModularGroup.jMeromorphicFunction`), and since `j : X(1) → ℙ¹(ℂ)` is a biholomorphism
-(`TauCeti.ModularGroup.jBiholomorph`), pulling back the rational functions of the coordinate of the
-Riemann sphere identifies the field of meromorphic functions on `X(1)` with `ℂ(j)`
-(`TauCeti.ModularGroup.jRatFuncEquiv`). In particular `j` is transcendental over `ℂ`.
+Let $`X(1)` be the compactified level-one modular curve, the compactified quotient of the upper
+half-plane by $`\operatorname{PSL}(2, \mathbb{Z})`. The modular invariant $`j` is a meromorphic
+function on $`X(1)` ({forward}`TauCeti.ModularGroup.jMeromorphicFunction`), and since
+$`j : X(1) \to \mathbb{P}^1(\mathbb{C})` is a biholomorphism
+({name}`TauCeti.ModularGroup.jBiholomorph`), pulling back the rational functions of the coordinate
+of the Riemann sphere identifies the field of meromorphic functions on $`X(1)` with $`\mathbb{C}(j)`
+({forward}`TauCeti.ModularGroup.jRatFuncEquiv`). In particular $`j` is transcendental over
+$`\mathbb{C}`.
 
-This file descends this description to the arithmetic function field. For a subfield `K` of `ℂ`,
-`Subgroup.CompactifiedQuotient.coeffSubfield cuspDatumInfty K` consists of the meromorphic
-functions whose Laurent expansion in `q = exp (2 π i τ)` has all its coefficients in `K`. The
-expansion of `j` is `q⁻¹ + 744 + 196884 q + ⋯` with integer coefficients, so `K(j)` lies in this
-subfield. Conversely, write a function `F` with coefficients in `K` as `P(j) / Q(j)` with
-`P, Q ∈ ℂ[X]`. The identity `F Q(j) = P(j)` of Laurent series has all the expansions of `F` and
-of the powers of `j` in `K⸨q⸩`, so applying a `K`-linear functional `ℂ → K` to all coefficients
-turns it into a relation `F Q'(j) = P'(j)` with `P', Q' ∈ K[X]` and `Q' ≠ 0`
-(`HahnSeries.exists_mul_eval₂_C_eq_eval₂_C_of_mapRingHom`). Hence
+This file descends this description to the arithmetic function field. For a subfield $`K` of
+$`\mathbb{C}`,
+{forward_lean (ns := TauCeti.ModularGroup)}`Subgroup.CompactifiedQuotient.coeffSubfield cuspDatumInfty K`
+consists of the meromorphic functions whose Laurent expansion in $`q = \exp(2 \pi i \tau)` has all
+its coefficients in $`K`. The expansion of $`j` is $`q^{-1} + 744 + 196884 q + \cdots` with integer
+coefficients, so $`K(j)` lies in this subfield. Conversely, write a function $`F` with coefficients
+in $`K` as $`P(j) / Q(j)` with $`P, Q \in \mathbb{C}[X]`. The identity $`F \, Q(j) = P(j)` of
+Laurent series has all the expansions of $`F` and of the powers of $`j` in $`K(\!(q)\!)`, so
+applying a $`K`-linear functional $`\mathbb{C} \to K` to all coefficients turns it into a relation
+$`F \, Q'(j) = P'(j)` with $`P', Q' \in K[X]` and $`Q' \ne 0`
+({name}`HahnSeries.exists_mul_eval₂_C_eq_eval₂_C_of_mapRingHom`). Hence
 
-  `coeffSubfield cuspDatumInfty K = K(j)`
+  $`\operatorname{coeffSubfield}(\operatorname{cuspDatumInfty}, K) = K(j)`
 
-(`TauCeti.ModularGroup.coeffSubfield_cuspDatumInfty_eq_closure`). For `K = ℚ`, the prime subfield
-`⊥` of `ℂ`, this is the identity `F₁ = ℚ(j)` for the field of level-one modular functions with
-rational Fourier coefficients (`TauCeti.ModularGroup.coeffSubfield_cuspDatumInfty_bot`).
+({forward}`TauCeti.ModularGroup.coeffSubfield_cuspDatumInfty_eq_closure`). For $`K = \mathbb{Q}`,
+the prime subfield {lean}`(⊥ : Subfield ℂ)` of $`\mathbb{C}`, this is the identity
+$`F_1 = \mathbb{Q}(j)` for the field of level-one modular functions with rational Fourier
+coefficients ({forward}`TauCeti.ModularGroup.coeffSubfield_cuspDatumInfty_bot`).
 
-Finally, for a finite-index subgroup `H` of `SL(2, ℤ)`, a meromorphic function `F` on the
-compactified quotient `X_H` is pulled back from `X(1)` exactly when its value at the orbit of `τ`
-depends only on the `SL(2, ℤ)`-orbit of `τ`
-(`Subgroup.exists_compactifiedQuotientComap_eq_iff`). Composing the map `X_H → X(1)`
-with `j` gives a finite holomorphic map `β : X_H → ℙ¹(ℂ)` whose fibres over the finite points are
-these orbits, so `F` is constant along all but one fibre of `β`, and is therefore the pullback of
-its trace along `β` divided by `deg β`
-(`TauCeti.RiemannSurface.MeromorphicFunction.exists_comap_eq_of_eventually_subsingleton_image`).
-The same map `β` identifies the integral closure of `ℂ[j]` in the meromorphic functions on `X_H`
-with the functions having no poles on the upper half-plane
-(`Subgroup.isIntegral_adjoin_jMeromorphicFunction_iff`).
+Finally, for a finite-index subgroup $`H` of $`\operatorname{SL}(2, \mathbb{Z})`, a meromorphic
+function $`F` on the compactified quotient $`X_H` is pulled back from $`X(1)` exactly when its value
+at the orbit of $`\tau` depends only on the $`\operatorname{SL}(2, \mathbb{Z})`-orbit of $`\tau`
+({forward}`Subgroup.exists_compactifiedQuotientComap_eq_iff`). Composing the map $`X_H \to X(1)`
+with $`j` gives a finite holomorphic map $`\beta : X_H \to \mathbb{P}^1(\mathbb{C})` whose fibres
+over the finite points are these orbits, so $`F` is constant along all but one fibre of $`\beta`,
+and is therefore the pullback of its trace along $`\beta` divided by $`\deg \beta`
+({name}`TauCeti.RiemannSurface.MeromorphicFunction.exists_comap_eq_of_eventually_subsingleton_image`).
+The same map $`\beta` identifies the integral closure of $`\mathbb{C}[j]` in the meromorphic
+functions on $`X_H` with the functions having no poles on the upper half-plane
+({forward}`Subgroup.isIntegral_adjoin_jMeromorphicFunction_iff`).
 
-A function `r(j)` with `r = P / Q` in lowest terms has a pole at every point where `j` takes the
-value of a root of `Q`. Since `j : Y(1) → ℂ` is surjective, the functions on `X(1)` with no pole on
-`Y(1)` are exactly the polynomials `P(j)`.
+A function $`r(j)` with $`r = P / Q` in lowest terms has a pole at every point where $`j` takes the
+value of a root of $`Q`. Since $`j : Y(1) \to \mathbb{C}` is surjective, the functions on $`X(1)`
+with no pole on $`Y(1)` are exactly the polynomials $`P(j)`.
 
 ## Main definitions
 
-* `TauCeti.ModularGroup.jMeromorphicFunction`: the modular invariant `j` as a meromorphic function
-  on the compactified level-one modular curve.
-* `TauCeti.ModularGroup.jRatFuncEquiv`: the isomorphism `ℂ(X) ≃ₐ[ℂ] M(X(1))`, `X ↦ j`.
+* {forward}`TauCeti.ModularGroup.jMeromorphicFunction`: the modular invariant $`j` as a meromorphic
+  function on the compactified level-one modular curve.
+* {forward}`TauCeti.ModularGroup.jRatFuncEquiv`: the isomorphism $`\mathbb{C}(X) \simeq M(X(1))` of
+  $`\mathbb{C}`-algebras, $`X \mapsto j`.
 
 ## Main results
 
-* `TauCeti.ModularGroup.transcendental_jMeromorphicFunction`: `j` is transcendental over `ℂ`.
-* `TauCeti.ModularGroup.laurentQExpansion_jMeromorphicFunction`: the Laurent expansion of `j` at
-  the cusp is the classical `q`-expansion of `j`.
-* `TauCeti.ModularGroup.mem_coeffSubfield_cuspDatumInfty_iff`: a meromorphic function has
-  coefficients in `K` exactly when it is `P(j) / Q(j)` with `P, Q ∈ K[X]`, `Q ≠ 0`.
-* `TauCeti.ModularGroup.coeffSubfield_cuspDatumInfty_eq_closure`: the functions with coefficients
-  in `K` form the field `K(j)`.
-* `TauCeti.ModularGroup.coeffSubfield_cuspDatumInfty_bot`: `F₁ = ℚ(j)`.
-* `Subgroup.exists_compactifiedQuotientComap_eq_iff`: the meromorphic functions on
-  `X_H` pulled back from `X(1)` are those invariant under `SL(2, ℤ)`.
-* `Subgroup.isIntegral_adjoin_jMeromorphicFunction_iff`: a meromorphic function on `X_H` is
-  integral over `ℂ[j]` exactly when it has no poles on the upper half-plane.
-* `TauCeti.ModularGroup.holomorphicSubalgebra_range_ofQuotient_eq_adjoin`: the meromorphic
-  functions on `X(1)` without poles on `Y(1)`, the image of the upper half-plane, are the
-  polynomials in `j`.
+* {forward}`TauCeti.ModularGroup.transcendental_jMeromorphicFunction`: $`j` is transcendental over
+  $`\mathbb{C}`.
+* {forward}`TauCeti.ModularGroup.laurentQExpansion_jMeromorphicFunction`: the Laurent expansion of
+  $`j` at the cusp is the classical $`q`-expansion of $`j`.
+* {forward}`TauCeti.ModularGroup.mem_coeffSubfield_cuspDatumInfty_iff`: a meromorphic function has
+  coefficients in $`K` exactly when it is $`P(j) / Q(j)` with $`P, Q \in K[X]`, $`Q \ne 0`.
+* {forward}`TauCeti.ModularGroup.coeffSubfield_cuspDatumInfty_eq_closure`: the functions with
+  coefficients in $`K` form the field $`K(j)`.
+* {forward}`TauCeti.ModularGroup.coeffSubfield_cuspDatumInfty_bot`: $`F_1 = \mathbb{Q}(j)`.
+* {forward}`Subgroup.exists_compactifiedQuotientComap_eq_iff`: the meromorphic functions on
+  $`X_H` pulled back from $`X(1)` are those invariant under $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`Subgroup.isIntegral_adjoin_jMeromorphicFunction_iff`: a meromorphic function on $`X_H`
+  is integral over $`\mathbb{C}[j]` exactly when it has no poles on the upper half-plane.
+* {forward}`TauCeti.ModularGroup.holomorphicSubalgebra_range_ofQuotient_eq_adjoin`: the meromorphic
+  functions on $`X(1)` without poles on $`Y(1)`, the image of the upper half-plane, are the
+  polynomials in $`j`.
 
 ## References
 
-* Goro Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Princeton
+* Goro Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Princeton
   University Press, 1971, §§2.4, 6.1.
-* Serge Lang, *Elliptic Functions*, 2nd ed., Graduate Texts in Mathematics 112, Springer, 1987,
+* Serge Lang, _Elliptic Functions_, 2nd ed., Graduate Texts in Mathematics 112, Springer, 1987,
   Chapter 6, §3.
 -/
 
@@ -102,87 +112,90 @@ namespace TauCeti.ModularGroup
 
 open MeromorphicFunction
 
-/-- The modular invariant takes the two different values `∞` and `1728` on `X(1)`. -/
+/-- The modular invariant takes the two different values $`\infty` and $`1728` on $`X(1)`. -/
 private theorem exists_jSphere_ne :
     ∃ x₁ x₂ : psl2zToPSL2R.range.CompactifiedQuotient, jSphere x₁ ≠ jSphere x₂ :=
   ⟨ofCusp cuspOrbitInfty, ofQuotient (Quotient.mk _ I), by simp⟩
 
-/-- The inverse of `jBiholomorph` takes different values at `0` and `∞`. -/
+/-- The inverse of {name}`jBiholomorph` takes different values at $`0` and $`\infty`. -/
 private theorem exists_jBiholomorph_symm_ne :
     ∃ y₁ y₂ : OnePoint ℂ, jBiholomorph.symm y₁ ≠ jBiholomorph.symm y₂ :=
   ⟨∞, ((0 : ℂ) : OnePoint ℂ), jBiholomorph.symm.injective.ne (by simp)⟩
 
-/-- **The modular invariant as a meromorphic function** on the compactified level-one modular
-curve: the pullback of the coordinate of the Riemann sphere along `jSphere`. It has the value
-`j τ` at the orbit of `τ` and a simple pole at the cusp. -/
+/-- *The modular invariant as a meromorphic function* on the compactified level-one modular
+curve: the pullback of the coordinate of the Riemann sphere along {name}`jSphere`. It has the value
+$`j \tau` at the orbit of $`\tau` and a simple pole at the cusp. -/
 def jMeromorphicFunction : MeromorphicFunction psl2zToPSL2R.range.CompactifiedQuotient :=
   comap jSphere mdifferentiable_jSphere exists_jSphere_ne coordinate
 
-/-- As a map to the Riemann sphere, `jMeromorphicFunction` is `jSphere`. -/
+/-- As a map to the Riemann sphere, {name}`jMeromorphicFunction` is {name}`jSphere`. -/
 @[simp]
 theorem coe_jMeromorphicFunction : ⇑jMeromorphicFunction = jSphere := by
   ext x
   simp [jMeromorphicFunction, coordinate_apply]
 
-/-- The finite part of `jMeromorphicFunction` at the orbit of `τ` is `j τ`. -/
+/-- The finite part of {name}`jMeromorphicFunction` at the orbit of {lean}`τ` is $`j \tau`. -/
 @[simp]
 theorem finitePart_jMeromorphicFunction_ofQuotient_mk (τ : ℍ) :
     jMeromorphicFunction.finitePart (ofQuotient (Quotient.mk _ τ)) = ModularForm.j τ :=
   finitePart_of_eq_coe (by simp)
 
-/-- Pulling back along `jSphere` is a bijection from the meromorphic functions on the Riemann sphere
-onto those on `X(1)`, with inverse the pullback along the inverse of `jBiholomorph`. -/
+/-- Pulling back along {name}`jSphere` is a bijection from the meromorphic functions on the Riemann
+sphere onto those on $`X(1)`, with inverse the pullback along the inverse of {name}`jBiholomorph`.
+-/
 private theorem bijective_comap_jSphere :
     Bijective (comap jSphere mdifferentiable_jSphere exists_jSphere_ne) := by
   refine ⟨comap_injective _ _ _, fun F ↦ ⟨comap jBiholomorph.symm
     (jBiholomorph.symm.mdifferentiable (by simp)) exists_jBiholomorph_symm_ne F, ext fun x ↦ ?_⟩⟩
   simp [← coe_jBiholomorph]
 
-/-- **The function field of `X(1)` is `ℂ(j)`.** Every meromorphic function on the compactified
-level-one modular curve is a unique rational function of `j`: evaluation at `j` is an isomorphism
-of `ℂ`-algebras from the rational functions over `ℂ`. -/
+/-- *The function field of $`X(1)` is $`\mathbb{C}(j)`.* Every meromorphic function on the
+compactified level-one modular curve is a unique rational function of $`j`: evaluation at $`j` is an
+isomorphism of $`\mathbb{C}`-algebras from the rational functions over $`\mathbb{C}`. -/
 def jRatFuncEquiv :
     RatFunc ℂ ≃ₐ[ℂ] MeromorphicFunction psl2zToPSL2R.range.CompactifiedQuotient :=
   ratFuncEquiv.trans <| AlgEquiv.ofBijective _ bijective_comap_jSphere
 
-/-- On polynomials, `jRatFuncEquiv` is evaluation at `j`. -/
+/-- On polynomials, {name}`jRatFuncEquiv` is evaluation at $`j`. -/
 @[simp]
 theorem jRatFuncEquiv_algebraMap (p : ℂ[X]) :
     jRatFuncEquiv (algebraMap ℂ[X] (RatFunc ℂ) p) = aeval jMeromorphicFunction p := by
   simp [jRatFuncEquiv, ← aeval_algHom_apply, jMeromorphicFunction]
 
-/-- The isomorphism `jRatFuncEquiv` sends the variable `X` to `j`. -/
+/-- The isomorphism {name}`jRatFuncEquiv` sends the variable {name}`X` to $`j`. -/
 @[simp]
 theorem jRatFuncEquiv_X : jRatFuncEquiv RatFunc.X = jMeromorphicFunction := by
   simpa using jRatFuncEquiv_algebraMap Polynomial.X
 
-/-- Every meromorphic function on `X(1)` is `P(j) / Q(j)` for polynomials `P, Q` over `ℂ`. -/
+/-- Every meromorphic function on $`X(1)` is $`P(j) / Q(j)` for polynomials $`P, Q` over
+$`\mathbb{C}`. -/
 theorem jRatFuncEquiv_apply (r : RatFunc ℂ) :
     jRatFuncEquiv r = aeval jMeromorphicFunction r.num / aeval jMeromorphicFunction r.denom := by
   conv_lhs => rw [← RatFunc.num_div_denom r]
   rw [map_div₀, jRatFuncEquiv_algebraMap, jRatFuncEquiv_algebraMap]
 
-/-- **`j` is transcendental over `ℂ`.** -/
+/-- *$`j` is transcendental over $`\mathbb{C}`.* -/
 theorem transcendental_jMeromorphicFunction : Transcendental ℂ jMeromorphicFunction := by
   rintro ⟨p, hp, h⟩
   rw [← jRatFuncEquiv_algebraMap, map_eq_zero_iff _ jRatFuncEquiv.injective] at h
   exact hp ((IsFractionRing.injective ℂ[X] (RatFunc ℂ)).eq_iff' (map_zero _) |>.mp h)
 
-/-- A nonzero polynomial over `ℂ` does not vanish at `j`. -/
+/-- A nonzero polynomial over $`\mathbb{C}` does not vanish at $`j`. -/
 theorem aeval_jMeromorphicFunction_ne_zero {p : ℂ[X]} (hp : p ≠ 0) :
     aeval jMeromorphicFunction p ≠ 0 :=
   fun h ↦ transcendental_jMeromorphicFunction ⟨p, hp, h⟩
 
-/-- **The `q`-expansion of `j` at the cusp.** The Laurent expansion of `jMeromorphicFunction` at
-the normalized level-one cusp datum is the classical `q`-expansion `q⁻¹ + 744 + 196884 q + ⋯` of
-`j`. -/
+/-- *The $`q`-expansion of $`j` at the cusp.* The Laurent expansion of {name}`jMeromorphicFunction`
+at the normalized level-one cusp datum is the classical $`q`-expansion
+$`q^{-1} + 744 + 196884 q + \cdots` of $`j`. -/
 @[simp]
 theorem laurentQExpansion_jMeromorphicFunction :
     laurentQExpansion cuspDatumInfty jMeromorphicFunction =
       TauCeti.UpperHalfPlane.laurentQExpansion 1 ModularForm.j := by
   simp [laurentQExpansion_apply]
 
-/-- The modular invariant has its coefficients in every subfield of `ℂ`: they are integers. -/
+/-- The modular invariant has its coefficients in every subfield of $`\mathbb{C}`: they are
+integers. -/
 @[simp]
 theorem jMeromorphicFunction_mem_coeffSubfield (K : Subfield ℂ) :
     jMeromorphicFunction ∈ coeffSubfield cuspDatumInfty K := by
@@ -191,8 +204,8 @@ theorem jMeromorphicFunction_mem_coeffSubfield (K : Subfield ℂ) :
   rw [laurentQExpansion_jMeromorphicFunction, hm]
   exact intCast_mem K m
 
-/-- A polynomial over `K` evaluated at `j` lies in the subfield generated by `j` and the constants
-in `K`. -/
+/-- A polynomial over {lean}`K` evaluated at $`j` lies in the subfield generated by $`j` and the
+constants in {lean}`K`. -/
 private theorem aeval_map_mem_closure {K : Subfield ℂ} (p : K[X]) :
     aeval jMeromorphicFunction (p.map K.subtype) ∈
       Subfield.closure (insert jMeromorphicFunction (algebraMap ℂ _ '' K)) := by
@@ -203,7 +216,7 @@ private theorem aeval_map_mem_closure {K : Subfield ℂ} (p : K[X]) :
     (Subfield.pow_mem _ (Subfield.subset_closure (Set.mem_insert _ _)) _)
   exact ⟨_, by simp, rfl⟩
 
-/-- `K(j)` is contained in the meromorphic functions with coefficients in `K`. -/
+/-- $`K(j)` is contained in the meromorphic functions with coefficients in {lean}`K`. -/
 private theorem closure_le_coeffSubfield (K : Subfield ℂ) :
     Subfield.closure (insert jMeromorphicFunction (algebraMap ℂ _ '' K)) ≤
       coeffSubfield cuspDatumInfty K := by
@@ -212,8 +225,8 @@ private theorem closure_le_coeffSubfield (K : Subfield ℂ) :
   rintro _ ⟨c, hc, rfl⟩
   exact (algebraMap_mem_coeffSubfield _).mpr hc
 
-/-- The Laurent expansion at the cusp of a polynomial over `K` in `j` is the image of the polynomial
-evaluated at a series `ℓ` over `K` expanding `j`. -/
+/-- The Laurent expansion at the cusp of a polynomial over {lean}`K` in $`j` is the image of the
+polynomial evaluated at a series {lean}`ℓ` over {lean}`K` expanding $`j`. -/
 private theorem laurentQExpansion_aeval_map {K : Subfield ℂ} {ℓ : LaurentSeries K}
     (hℓ : HahnSeries.mapRingHom K.subtype ℓ =
       laurentQExpansion cuspDatumInfty jMeromorphicFunction) (r : K[X]) :
@@ -224,8 +237,8 @@ private theorem laurentQExpansion_aeval_map {K : Subfield ℂ} {ℓ : LaurentSer
   ext c : 1
   simpa [HahnSeries.mapRingHom_apply] using (HahnSeries.map_C (Γ := ℤ) c K.subtype).symm
 
-/-- **Descent of the rational expression in `j`.** A meromorphic function with coefficients in
-`K` satisfies `F Q(j) = P(j)` for polynomials `P, Q` over `K` with `Q ≠ 0`. -/
+/-- *Descent of the rational expression in $`j`.* A meromorphic function with coefficients in
+{lean}`K` satisfies $`F \, Q(j) = P(j)` for polynomials $`P, Q` over {lean}`K` with $`Q \ne 0`. -/
 private theorem exists_mul_aeval_eq_aeval_of_mem_coeffSubfield {K : Subfield ℂ}
     {F : MeromorphicFunction psl2zToPSL2R.range.CompactifiedQuotient}
     (hF : F ∈ coeffSubfield cuspDatumInfty K) :
@@ -254,10 +267,10 @@ private theorem exists_mul_aeval_eq_aeval_of_mem_coeffSubfield {K : Subfield ℂ
   refine ⟨p, q, hq, laurentQExpansion_injective cuspDatumInfty ?_⟩
   simp only [map_mul, ← hφ, laurentQExpansion_aeval_map hℓ, ← hpq]
 
-/-- **The functions with coefficients in `K` are the rational functions of `j` over `K`.** A
-meromorphic function on `X(1)` has all the Laurent coefficients of its expansion at the cusp in a
-subfield `K` of `ℂ` exactly when it is `P(j) / Q(j)` for polynomials `P, Q` over `K` with
-`Q ≠ 0`. -/
+/-- *The functions with coefficients in {lean}`K` are the rational functions of $`j` over
+{lean}`K`.* A meromorphic function on $`X(1)` has all the Laurent coefficients of its expansion at
+the cusp in a subfield {lean}`K` of $`\mathbb{C}` exactly when it is $`P(j) / Q(j)` for polynomials
+$`P, Q` over {lean}`K` with $`Q \ne 0`. -/
 theorem mem_coeffSubfield_cuspDatumInfty_iff {K : Subfield ℂ}
     {F : MeromorphicFunction psl2zToPSL2R.range.CompactifiedQuotient} :
     F ∈ coeffSubfield cuspDatumInfty K ↔ ∃ p q : K[X], q ≠ 0 ∧
@@ -272,9 +285,9 @@ theorem mem_coeffSubfield_cuspDatumInfty_iff {K : Subfield ℂ}
     exact closure_le_coeffSubfield K
       (Subfield.div_mem _ (aeval_map_mem_closure p) (aeval_map_mem_closure q))
 
-/-- **The functions with coefficients in `K` form the field `K(j)`.** For a subfield `K` of `ℂ`,
-the meromorphic functions on `X(1)` whose Laurent expansion at the cusp has all its coefficients
-in `K` form the subfield generated by `j` and the constants in `K`. -/
+/-- *The functions with coefficients in {lean}`K` form the field $`K(j)`.* For a subfield {lean}`K`
+of $`\mathbb{C}`, the meromorphic functions on $`X(1)` whose Laurent expansion at the cusp has all
+its coefficients in {lean}`K` form the subfield generated by $`j` and the constants in {lean}`K`. -/
 theorem coeffSubfield_cuspDatumInfty_eq_closure (K : Subfield ℂ) :
     coeffSubfield cuspDatumInfty K =
       Subfield.closure (insert jMeromorphicFunction (algebraMap ℂ _ '' K)) := by
@@ -282,9 +295,9 @@ theorem coeffSubfield_cuspDatumInfty_eq_closure (K : Subfield ℂ) :
   obtain ⟨p, q, -, rfl⟩ := mem_coeffSubfield_cuspDatumInfty_iff.mp hF
   exact Subfield.div_mem _ (aeval_map_mem_closure p) (aeval_map_mem_closure q)
 
-/-- **`F₁ = ℚ(j)`.** The meromorphic functions on the compactified level-one modular curve whose
-Laurent expansion at the cusp has rational coefficients, that is coefficients in the prime
-subfield `⊥` of `ℂ`, form the subfield generated by `j`. -/
+/-- *$`F_1 = \mathbb{Q}(j)`.* The meromorphic functions on the compactified level-one modular curve
+whose Laurent expansion at the cusp has rational coefficients, that is coefficients in the prime
+subfield {lean}`(⊥ : Subfield ℂ)` of $`\mathbb{C}`, form the subfield generated by $`j`. -/
 theorem coeffSubfield_cuspDatumInfty_bot :
     coeffSubfield cuspDatumInfty ⊥ = Subfield.closure {jMeromorphicFunction} := by
   rw [coeffSubfield_cuspDatumInfty_eq_closure]
@@ -297,12 +310,13 @@ theorem coeffSubfield_cuspDatumInfty_bot :
   rw [Subfield.map_bot] at h
   exact (bot_le : ⊥ ≤ Subfield.closure {jMeromorphicFunction}) h
 
-/-! ### Functions pulled back from `X(1)` -/
+/-! ### Functions pulled back from $`X(1)` -/
 
-/-- **The functions pulled back from `X(1)`.** For a finite-index subgroup `H` of `SL(2, ℤ)`, a
-meromorphic function `F` on the compactified quotient `X_H` is the pullback along `X_H → X(1)` of
-a meromorphic function on `X(1)` exactly when its value at the orbit of `τ` depends only on the
-`SL(2, ℤ)`-orbit of `τ`. -/
+/-- *The functions pulled back from $`X(1)`.* For a finite-index subgroup {lean}`H` of
+$`\operatorname{SL}(2, \mathbb{Z})`, a meromorphic function {lean}`F` on the compactified quotient
+$`X_H` is the pullback along $`X_H \to X(1)` of a meromorphic function on $`X(1)` exactly when its
+value at the orbit of $`\tau` depends only on the $`\operatorname{SL}(2, \mathbb{Z})`-orbit of
+$`\tau`. -/
 theorem _root_.Subgroup.exists_compactifiedQuotientComap_eq_iff (H : _root_.Subgroup SL(2, ℤ))
     [H.FiniteIndex]
     {F : MeromorphicFunction (H.map sl2zToPSL2R).CompactifiedQuotient} :
@@ -346,9 +360,9 @@ theorem _root_.Subgroup.exists_compactifiedQuotientComap_eq_iff (H : _root_.Subg
   rw [← hg, _root_.Subgroup.compactifiedQuotientComap_apply, comap_apply, comap_apply]
   simp [β]
 
-/-- For a finite-index subgroup `H` of `SL(2, ℤ)`, a meromorphic function on `X_H` is integral
-over `ℂ[j]` exactly when it has no poles on the upper half-plane. Poles at the cusps are
-allowed. -/
+/-- For a finite-index subgroup {lean}`H` of $`\operatorname{SL}(2, \mathbb{Z})`, a meromorphic
+function on $`X_H` is integral over $`\mathbb{C}[j]` exactly when it has no poles on the upper
+half-plane. Poles at the cusps are allowed. -/
 theorem _root_.Subgroup.isIntegral_adjoin_jMeromorphicFunction_iff (H : _root_.Subgroup SL(2, ℤ))
     [H.FiniteIndex] (F : MeromorphicFunction (H.map sl2zToPSL2R).CompactifiedQuotient) :
     IsIntegral (Algebra.adjoin ℂ
@@ -374,11 +388,11 @@ theorem _root_.Subgroup.isIntegral_adjoin_jMeromorphicFunction_iff (H : _root_.S
       | h τ => exact h τ
     | ofCusp C => exact (hx (by simp [β])).elim
 
-/-! ### Functions holomorphic on `Y(1)` -/
+/-! ### Functions holomorphic on $`Y(1)` -/
 
-/-- **The modular functions holomorphic on `Y(1)` are the polynomials in `j`.** A meromorphic
-function on `X(1)` has no pole at the orbit of any point of the upper half-plane, that is, its only
-possible pole is the cusp, exactly when it is a polynomial in `j`. -/
+/-- *The modular functions holomorphic on $`Y(1)` are the polynomials in $`j`.* A meromorphic
+function on $`X(1)` has no pole at the orbit of any point of the upper half-plane, that is, its only
+possible pole is the cusp, exactly when it is a polynomial in $`j`. -/
 theorem holomorphicSubalgebra_range_ofQuotient_eq_adjoin :
     holomorphicSubalgebra (Set.range (ofQuotient (Γ := psl2zToPSL2R.range))) =
       Algebra.adjoin ℂ {jMeromorphicFunction} := by

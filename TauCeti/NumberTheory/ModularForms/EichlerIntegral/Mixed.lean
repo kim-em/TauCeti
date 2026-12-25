@@ -10,60 +10,74 @@ public import TauCeti.NumberTheory.ModularForms.EichlerIntegral.Functional
 
 import Mathlib.Analysis.Calculus.FDeriv.Star
 import TauCeti.Analysis.Complex.UpperHalfPlane.Growth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mixed Eichler integrand
 
-Let `f` and `g` be cusp forms of weight `k = w + 2` on an arithmetic subgroup, `E_f` and `E_g`
-their Eichler functionals (`TauCeti.eichlerFunctional`), and `a`, `b` two linear functionals on the
-binary forms `V_w` of degree `w`. Write `Q_u = (X - uY)ʷ`. The **mixed Eichler integrand** is
+Let $`f` and $`g` be cusp forms of weight $`k = w + 2` on an arithmetic subgroup, $`E_f` and $`E_g`
+their Eichler functionals ({name}`TauCeti.eichlerFunctional`), and $`a`, $`b` two linear functionals
+on the binary forms $`V_w` of degree $`w`. Write $`Q_u = (X - uY)^w`. The *mixed Eichler integrand*
+is
 
-`G(τ) = f(τ) · (conj (E_f(τ)(Q_(conj τ)) - a(Q_(conj τ))) + E_g(τ)(Q_τ) - b(Q_τ))`
+$`G(\tau) = f(\tau) \cdot (\operatorname{conj}(E_f(\tau)(Q_{\operatorname{conj}(\tau)}) - a(Q_{\operatorname{conj}(\tau)})) + E_g(\tau)(Q_{\tau}) - b(Q_{\tau}))`
 
-(`TauCeti.mixedEichlerIntegrand f g a b`). The term `E_g(τ)(Q_τ) - b(Q_τ)` is holomorphic, and on
-the monomial basis `conj (E_f(τ)(Q_(conj τ)) - a(Q_(conj τ)))` is a sum of polynomials in `τ` times
-the conjugates of the holomorphic functions `E_f(τ)(M) - a(M)`, `M` a monomial. Only these
-conjugates contribute to the `\bar∂` of the one-form `G(τ) dτ`:
+({forward}`TauCeti.mixedEichlerIntegrand` of $`f`, $`g`, $`a`, $`b`). The term
+$`E_g(\tau)(Q_{\tau}) - b(Q_{\tau})` is holomorphic, and on the monomial basis
+$`\operatorname{conj}(E_f(\tau)(Q_{\operatorname{conj}(\tau)}) - a(Q_{\operatorname{conj}(\tau)}))`
+is a sum of polynomials in $`\tau` times the conjugates of the holomorphic functions
+$`E_f(\tau)(M) - a(M)`, $`M` a monomial. Only these conjugates contribute to the $`\bar\partial` of
+the one-form $`G(\tau)\, d\tau`:
 
-`\bar∂G = -f · conj f · (conj τ - τ)ʷ = -(-2i)ʷ |f(τ)|² (Im τ)ʷ`
+$`\bar\partial G = -f \cdot \operatorname{conj}(f) \cdot (\operatorname{conj}(\tau) - \tau)^w = -(-2i)^w |f(\tau)|^2 (\operatorname{Im} \tau)^w`
 
-(`TauCeti.conjWirtingerDeriv_mixedEichlerIntegrand`): the Petersson density of `f`, up to a
-constant. Under `σ ∈ SL(2, ℤ)`, `G ∣[2] σ` is the mixed integrand of `f ∣[k] σ` and `g ∣[k] σ`,
-with the functionals `a`, `b` corrected by the periods of the transformation law of the Eichler
-functional (`TauCeti.mixedEichlerIntegrand_slash`); in particular it is again real `C¹`, its `\bar∂`
-is the Petersson density of `f ∣[k] σ`, and it tends to `0` at `i∞` on vertical strips, since
-`f ∣[k] σ` decays exponentially while the Eichler functionals grow polynomially.
+({forward}`TauCeti.conjWirtingerDeriv_mixedEichlerIntegrand`): the Petersson density of $`f`, up to
+a constant. Under $`\sigma \in \operatorname{SL}(2, \mathbb{Z})`, $`G \mid[2] \sigma` is the mixed
+integrand of $`f \mid[k] \sigma` and $`g \mid[k] \sigma`, with the functionals $`a`, $`b` corrected
+by the periods of the transformation law of the Eichler functional
+({forward}`TauCeti.mixedEichlerIntegrand_slash`); in particular it is again real $`C^1`, its
+$`\bar\partial` is the Petersson density of $`f \mid[k] \sigma`, and it tends to $`0` at $`i\infty`
+on vertical strips, since $`f \mid[k] \sigma` decays exponentially while the Eichler functionals
+grow polynomially.
 
-For `σ = γ` in the level, `G ∣[2] γ = G` when the conjugate of the period of `f` at `γ`, with
-conjugate coefficients on the binary forms, plus the period of `g` at `γ` is the coboundary of
-`(a, b)` at `γ` (`CuspForm.mixedEichlerIntegrand_slash_of_mem`, in
-`TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Detection`, where the periods are
-defined): this is how Petersson detection of period cocycles reads the cocycle condition.
+For $`\sigma = \gamma` in the level, $`G \mid[2] \gamma = G` when the conjugate of the period of
+$`f` at $`\gamma`, with conjugate coefficients on the binary forms, plus the period of $`g` at
+$`\gamma` is the coboundary of $`(a, b)` at $`\gamma`
+({name (scope := "TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Detection")}`CuspForm.mixedEichlerIntegrand_slash_of_mem`,
+in {module -checked}`TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Detection`, where the
+periods are defined): this is how Petersson detection of period cocycles reads the cocycle
+condition.
 
 ## Main definitions
 
-* `TauCeti.mixedEichlerIntegrand f g a b`: the mixed Eichler integrand.
+* {forward}`TauCeti.mixedEichlerIntegrand` of $`f`, $`g`, $`a`, $`b`: the mixed Eichler integrand.
 
 ## Main results
 
-* `TauCeti.contDiffOn_mixedEichlerIntegrand`: it is real `C¹` on `ℍ`.
-* `TauCeti.conjWirtingerDeriv_mixedEichlerIntegrand`: its `\bar∂` is `-f · conj f · (conj τ - τ)ʷ`.
-* `TauCeti.tendsto_mixedEichlerIntegrand`: it tends to `0` at `i∞` on vertical strips.
-* `TauCeti.mixedEichlerIntegrand_slash_apply`, `TauCeti.mixedEichlerIntegrand_slash`: the
-  transformation law under `SL(2, ℤ)`.
-* `TauCeti.exists_mixedEichlerIntegrand_slash`: its slash by `σ ∈ SL(2, ℤ)` is the mixed
-  integrand of the translates of `f` and `g`, cusp forms on the conjugate subgroup.
-* `TauCeti.contDiffOn_mixedEichlerIntegrand_slash`,
-  `TauCeti.tendsto_mixedEichlerIntegrand_slash`: that slash is real `C¹` on `ℍ` and tends to `0`
-  at `i∞` on vertical strips.
-* `TauCeti.conjWirtingerDeriv_mixedEichlerIntegrand_slash`: the `\bar∂` of that slash is the
-  Petersson density of `f ∣[k] σ`, up to the same factor.
+* {forward}`TauCeti.contDiffOn_mixedEichlerIntegrand`: it is real $`C^1` on $`\mathbb{H}`.
+* {forward}`TauCeti.conjWirtingerDeriv_mixedEichlerIntegrand`: its $`\bar\partial` is
+  $`-f \cdot \operatorname{conj}(f) \cdot (\operatorname{conj}(\tau) - \tau)^w`.
+* {forward}`TauCeti.tendsto_mixedEichlerIntegrand`: it tends to $`0` at $`i\infty` on vertical
+  strips.
+* {forward}`TauCeti.mixedEichlerIntegrand_slash_apply`,
+  {forward}`TauCeti.mixedEichlerIntegrand_slash`: the transformation law under
+  $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.exists_mixedEichlerIntegrand_slash`: its slash by
+  $`\sigma \in \operatorname{SL}(2, \mathbb{Z})` is the mixed integrand of the translates of $`f`
+  and $`g`, cusp forms on the conjugate subgroup.
+* {forward}`TauCeti.contDiffOn_mixedEichlerIntegrand_slash`,
+  {forward}`TauCeti.tendsto_mixedEichlerIntegrand_slash`: that slash is real $`C^1` on $`\mathbb{H}`
+  and tends to $`0` at $`i\infty` on vertical strips.
+* {forward}`TauCeti.conjWirtingerDeriv_mixedEichlerIntegrand_slash`: the $`\bar\partial` of that
+  slash is the Petersson density of $`f \mid[k] \sigma`, up to the same factor.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §8.2.
-* Wiese, *Computational arithmetic of modular forms*, Proposition 6.14, pp. 69–70.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §8.2.
+* Wiese, _Computational arithmetic of modular forms_, Proposition 6.14, pp. 69–70.
 -/
 
 public section
@@ -91,9 +105,9 @@ private theorem sum_choose_mul_neg_pow_mul_pow (u z : ℂ) :
   rw [sub_eq_add_neg, add_pow, ← Fin.sum_univ_eq_sum_range]
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- The algebraic core of the transformation law: if `A' (P ∣ σ) = A P + K P` for every `P`, the
-value of `A - a` at `Q_{σ • u}` is that of `A' - (K + a) ∘ (· ∣ σ⁻¹)` at `Q_u`, divided by
-`(cu + d)ʷ`. -/
+/-- The algebraic core of the transformation law: if $`A' (P \mid \sigma) = A P + K P` for every
+$`P`, the value of $`A - a` at $`Q_{\sigma \cdot u}` is that of
+$`A' - (K + a) \circ (\cdot \mid \sigma^{-1})` at $`Q_u`, divided by $`(cu + d)^w`. -/
 private theorem apply_linearFormPow_sub_eq (σ : SL(2, ℤ))
     (A A' a : homogeneousSubmodule (Fin 2) ℂ w →ₗ[ℂ] ℂ) (K : homogeneousSubmodule (Fin 2) ℂ w → ℂ)
     (hrel : ∀ P, A' (binaryFormRep ℂ w (op (σ : Matrix (Fin 2) (Fin 2) ℤ)) P) = A P + K P)
@@ -124,9 +138,10 @@ variable {𝒢 : Subgroup (GL (Fin 2) ℝ)} {F : Type*} [FunLike F ℍ ℂ] {k :
 section Integrand
 
 variable (w) in
-/-- **The mixed Eichler integrand**
-`f(τ) · (conj (E_f(τ)(Q_(conj τ)) - a(Q_(conj τ))) + E_g(τ)(Q_τ) - b(Q_τ))` of two cusp forms
-`f`, `g` and two functionals `a`, `b` on the binary forms of degree `w`, where `Q_u = (X - uY)ʷ`. -/
+/-- *The mixed Eichler integrand*
+$`f(\tau) \cdot (\operatorname{conj}(E_f(\tau)(Q_{\operatorname{conj}(\tau)}) - a(Q_{\operatorname{conj}(\tau)})) + E_g(\tau)(Q_{\tau}) - b(Q_{\tau}))`
+of two cusp forms {lean}`f`, {lean}`g` and two functionals {lean}`a`, {lean}`b` on the binary forms
+of degree {lean}`w`, where $`Q_u = (X - uY)^w`. -/
 noncomputable def mixedEichlerIntegrand (f g : F)
     (a b : homogeneousSubmodule (Fin 2) ℂ w →ₗ[ℂ] ℂ) (τ : ℍ) : ℂ :=
   f τ * (conj (eichlerFunctional ℂ w f τ (linearFormPow ℂ w (-conj (τ : ℂ)) (-1)) -
@@ -166,9 +181,11 @@ private theorem hasDerivAt_eichlerFunctional_binaryFormMonomialBasis (f : F) {z 
   rw [ofComplex_apply_of_im_pos hz] at h ⊢
   simpa [periodIntegrand_apply] using h
 
-/-- **The `\bar∂` of the mixed integrand** is `-f · conj f · (conj τ - τ)ʷ`: only the conjugate
-of `E_f` is not holomorphic, and its `\bar∂` is the conjugate of
-`-f(τ) Q_(conj τ)(τ, 1) = -f(τ) (τ - conj τ)ʷ`. -/
+/-- *The $`\bar\partial` of the mixed integrand* is
+$`-f \cdot \operatorname{conj}(f) \cdot (\operatorname{conj}(\tau) - \tau)^w`: only the conjugate of
+$`E_f` is not holomorphic, and its $`\bar\partial` is the conjugate of
+$`-f(\tau) Q_{\operatorname{conj}(\tau)}(\tau, 1) = -f(\tau) (\tau - \operatorname{conj}(\tau))^w`.
+-/
 theorem conjWirtingerDeriv_mixedEichlerIntegrand (f g : F)
     (a b : homogeneousSubmodule (Fin 2) ℂ w →ₗ[ℂ] ℂ) {z : ℂ} (hz : 0 < z.im) :
     conjWirtingerDeriv (fun z ↦ mixedEichlerIntegrand w f g a b (ofComplex z)) z 1 =
@@ -208,7 +225,7 @@ theorem conjWirtingerDeriv_mixedEichlerIntegrand (f g : F)
   rw [← sum_choose_mul_neg_pow_mul_pow z (conj z), Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- The mixed integrand is real `C¹` on the upper half-plane. -/
+/-- The mixed integrand is real $`C^1` on the upper half-plane. -/
 theorem contDiffOn_mixedEichlerIntegrand (f g : F)
     (a b : homogeneousSubmodule (Fin 2) ℂ w →ₗ[ℂ] ℂ) :
     ContDiffOn ℝ 1 (fun z ↦ mixedEichlerIntegrand w f g a b (ofComplex z)) {z : ℂ | 0 < z.im} := by
@@ -230,8 +247,8 @@ theorem contDiffOn_mixedEichlerIntegrand (f g : F)
   simp only [mixedEichlerIntegrand_eq_sum, Pi.mul_apply, Function.comp_apply, conjCLE_apply,
     ofComplex_apply_of_im_pos hz]
 
-/-- The mixed integrand tends to `0` at `i∞` on vertical strips: `f` decays exponentially, and
-the Eichler functionals grow at most like `(Im τ)ʷ`. -/
+/-- The mixed integrand tends to $`0` at $`i\infty` on vertical strips: {lean}`f` decays
+exponentially, and the Eichler functionals grow at most like $`(\operatorname{Im} \tau)^w`. -/
 theorem tendsto_mixedEichlerIntegrand (f g : F) (a b : homogeneousSubmodule (Fin 2) ℂ w →ₗ[ℂ] ℂ)
     (x₁ x₂ : ℝ) :
     Tendsto (mixedEichlerIntegrand w f g a b) (atImInfty ⊓ 𝓟 {τ : ℍ | τ.re ∈ Icc x₁ x₂})
@@ -270,10 +287,12 @@ section Slash
 variable {𝒢' : Subgroup (GL (Fin 2) ℝ)} [𝒢'.IsArithmetic] {F' : Type*} [FunLike F' ℍ ℂ]
   [CuspFormClass F' 𝒢' k]
 
-/-- **The transformation law, pointwise.** Let `f' = f ∣[k] σ` and suppose the Eichler functionals
-of `f'` and `g'` transform as `E_{f'}(τ)(P ∣ σ) = E_f(σ • τ)(P) + K_f(P)`, and likewise for `g`.
-Then `(G ∣[2] σ)(τ)` is the mixed integrand of `f'`, `g'` at `τ`, with the functionals
-`(K_f + a) ∘ (· ∣ σ⁻¹)` and `(K_g + b) ∘ (· ∣ σ⁻¹)`. -/
+/-- *The transformation law, pointwise.* Let $`f' = f \mid[k] \sigma` and suppose the Eichler
+functionals of {lean}`f'` and {lean}`g'` transform as
+$`E_{f'}(\tau)(P \mid \sigma) = E_f(\sigma \cdot \tau)(P) + K_f(P)`, and likewise for {lean}`g`.
+Then $`(G \mid[2] \sigma)(\tau)` is the mixed integrand of {lean}`f'`, {lean}`g'` at {lean}`τ`, with
+the functionals $`(K_f + a) \circ (\cdot \mid \sigma^{-1})` and
+$`(K_g + b) \circ (\cdot \mid \sigma^{-1})`. -/
 theorem mixedEichlerIntegrand_slash_apply (hk : k = w + 2) (f g : F)
     (a b : homogeneousSubmodule (Fin 2) ℂ w →ₗ[ℂ] ℂ) (σ : SL(2, ℤ)) (f' g' : F')
     (hf' : ⇑f' = ⇑f ∣[k] σ) (Kf Kg : homogeneousSubmodule (Fin 2) ℂ w → ℂ)
@@ -321,9 +340,10 @@ theorem mixedEichlerIntegrand_slash_apply (hk : k = w + 2) (f g : F)
   simp only [map_mul, map_inv₀, map_pow, conj_conj]
   field_simp
 
-/-- **The transformation law.** For `f' = f ∣[k] σ` and `g' = g ∣[k] σ`, the slash of the mixed
-integrand by `σ ∈ SL(2, ℤ)` is the mixed integrand of `f'` and `g'`, with the functionals `a`, `b`
-corrected by the periods: `a' = E_{f'}(i) - (E_f(σ • i) - a) ∘ (· ∣ σ⁻¹)`, and likewise `b'`. -/
+/-- *The transformation law.* For $`f' = f \mid[k] \sigma` and $`g' = g \mid[k] \sigma`, the slash
+of the mixed integrand by $`\sigma \in \operatorname{SL}(2, \mathbb{Z})` is the mixed integrand of
+{lean}`f'` and {lean}`g'`, with the functionals {lean}`a`, {lean}`b` corrected by the periods:
+$`a' = E_{f'}(i) - (E_f(\sigma \cdot i) - a) \circ (\cdot \mid \sigma^{-1})`, and likewise $`b'`. -/
 theorem mixedEichlerIntegrand_slash (hk : k = w + 2) (f g : F)
     (a b : homogeneousSubmodule (Fin 2) ℂ w →ₗ[ℂ] ℂ) (σ : SL(2, ℤ)) (f' g' : F')
     (hf' : ⇑f' = ⇑f ∣[k] σ) (hg' : ⇑g' = ⇑g ∣[k] σ) :
@@ -362,8 +382,9 @@ end Slash
 
 section Translate
 
-/-- The slash of the mixed integrand by `σ ∈ SL(2, ℤ)` is the mixed integrand of the translates
-`f ∣[k] σ` and `g ∣[k] σ`, cusp forms on the conjugate subgroup, for suitable functionals. -/
+/-- The slash of the mixed integrand by $`\sigma \in \operatorname{SL}(2, \mathbb{Z})` is the mixed
+integrand of the translates $`f \mid[k] \sigma` and $`g \mid[k] \sigma`, cusp forms on the conjugate
+subgroup, for suitable functionals. -/
 theorem exists_mixedEichlerIntegrand_slash (hk : k = w + 2) (f g : F)
     (a b : homogeneousSubmodule (Fin 2) ℂ w →ₗ[ℂ] ℂ) (σ : SL(2, ℤ)) :
     ∃ (𝒢' : Subgroup (GL (Fin 2) ℝ)) (_ : 𝒢'.IsArithmetic) (f' g' : CuspForm 𝒢' k)
@@ -381,7 +402,8 @@ theorem exists_mixedEichlerIntegrand_slash (hk : k = w + 2) (f g : F)
     CuspForm.translate g (σ : GL (Fin 2) ℝ), _, _, hf,
     mixedEichlerIntegrand_slash hk f g a b σ _ _ hf hg⟩
 
-/-- The slash of the mixed integrand by `σ ∈ SL(2, ℤ)` is real `C¹` on the upper half-plane. -/
+/-- The slash of the mixed integrand by $`\sigma \in \operatorname{SL}(2, \mathbb{Z})` is real
+$`C^1` on the upper half-plane. -/
 theorem contDiffOn_mixedEichlerIntegrand_slash (hk : k = w + 2) (f g : F)
     (a b : homogeneousSubmodule (Fin 2) ℂ w →ₗ[ℂ] ℂ) (σ : SL(2, ℤ)) :
     ContDiffOn ℝ 1 (fun z ↦ (mixedEichlerIntegrand w f g a b ∣[(2 : ℤ)] σ) (ofComplex z))
@@ -390,8 +412,8 @@ theorem contDiffOn_mixedEichlerIntegrand_slash (hk : k = w + 2) (f g : F)
   rw [h]
   exact contDiffOn_mixedEichlerIntegrand f' g' a' b'
 
-/-- The slash of the mixed integrand by `σ ∈ SL(2, ℤ)` tends to `0` at `i∞` on vertical
-strips. -/
+/-- The slash of the mixed integrand by $`\sigma \in \operatorname{SL}(2, \mathbb{Z})` tends to $`0`
+at $`i\infty` on vertical strips. -/
 theorem tendsto_mixedEichlerIntegrand_slash (hk : k = w + 2) (f g : F)
     (a b : homogeneousSubmodule (Fin 2) ℂ w →ₗ[ℂ] ℂ) (σ : SL(2, ℤ)) (x₁ x₂ : ℝ) :
     Tendsto (mixedEichlerIntegrand w f g a b ∣[(2 : ℤ)] σ)
@@ -400,8 +422,9 @@ theorem tendsto_mixedEichlerIntegrand_slash (hk : k = w + 2) (f g : F)
   rw [h]
   exact tendsto_mixedEichlerIntegrand f' g' a' b' x₁ x₂
 
-/-- The `\bar∂` of the slash of the mixed integrand by `σ ∈ SL(2, ℤ)` is the Petersson density of
-`f ∣[k] σ`, up to the factor `-(conj τ - τ)ʷ / (Im τ)ʷ`. -/
+/-- The $`\bar\partial` of the slash of the mixed integrand by
+$`\sigma \in \operatorname{SL}(2, \mathbb{Z})` is the Petersson density of $`f \mid[k] \sigma`, up
+to the factor $`-(\operatorname{conj}(\tau) - \tau)^w / (\operatorname{Im} \tau)^w`. -/
 theorem conjWirtingerDeriv_mixedEichlerIntegrand_slash (hk : k = w + 2) (f g : F)
     (a b : homogeneousSubmodule (Fin 2) ℂ w →ₗ[ℂ] ℂ) (σ : SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) :
     conjWirtingerDeriv (fun z ↦ (mixedEichlerIntegrand w f g a b ∣[(2 : ℤ)] σ) (ofComplex z))

@@ -6,54 +6,64 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.HeckeSymbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parity symmetry of the period relation and Hecke equivariance of `r_f^±`
 
-Let `ε = !![-1, 0; 0, 1]`. Conjugation `A ↦ ε A ε` sends a determinant-`n` matrix `(a b; c d)` to
-`(a -b; -c d)`, again of determinant `n`, and descends to an involution of the projective matrix
-module `ℳₙ`. It normalizes the data of Popa and Zagier's period relation
+Let {forward_lean}`ε = !![-1, 0; 0, 1]`. Conjugation $`A \mapsto \varepsilon A \varepsilon` sends a
+determinant-$`n` matrix `(a b; c d)` to `(a -b; -c d)`, again of determinant $`n`, and descends to
+an involution of the projective matrix module $`\mathcal{M}_n`. It normalizes the data of Popa and
+Zagier's period relation
 
-`(A)  (1 - S)·ξ - Tₙ^∞·(1 - S) ∈ (1 - T)·ℛₙ`:
+$`(A) (1 - S)\cdot\xi - T_n^{\infty}\cdot(1 - S) \in (1 - T)\cdot\mathcal{R}_n`:
 
-`ε S ε = -S` acts on `ℳₙ` as `S`, on the left and on the right; `ε T ε = T⁻¹`, so the ideal
-`(1 - T)·ℛₙ` is preserved; and each upper-triangular representative `(a b; 0 d)` of `Γ \ ℳₙ` goes
-to `(a -b; 0 d)`, which lies in the `⟨T⟩`-orbit of another representative, so the conjugate of
-`Tₙ^∞` has the same `⟨T⟩`-orbit sums as `Tₙ^∞`. Hence the conjugate of a solution of (A) is again
-a solution.
+$`\varepsilon S \varepsilon = -S` acts on $`\mathcal{M}_n` as $`S`, on the left and on the right;
+$`\varepsilon T \varepsilon = T^{-1}`, so the ideal $`(1 - T)\cdot\mathcal{R}_n` is preserved; and
+each upper-triangular representative `(a b; 0 d)` of `Γ \ ℳₙ` goes to `(a -b; 0 d)`, which lies in
+the $`\langle T\rangle`-orbit of another representative, so the conjugate of $`T_n^{\infty}` has the
+same $`\langle T\rangle`-orbit sums as $`T_n^{\infty}`. Hence the conjugate of a solution of (A) is
+again a solution.
 
-The conjugate of `ξ` acts on binary forms by `P ↦ ((P ∣ ε) ∣ ξ) ∣ ε`. Every solution of (A) acts
-on the period polynomials of level-one cusp forms as the Hecke operator `Tₙ` (Popa–Zagier,
-Proposition 2). Applying this to `ξ` and to its conjugate shows that the action of `ξ` commutes
-with the parity involution `P(X, Y) ↦ P(-X, Y)` on period polynomials of cusp forms:
-`(r_f ∣ ε) ∣ ξ = r_{Tₙ f} ∣ ε`. Consequently the even and odd period polynomials are
-Hecke-equivariant, `r_f^± ∣ ξ = r_{Tₙ f}^±`: the maps `f ↦ r_f^±` from `S_k(SL(2, ℤ))` to `W_w^±`
-intertwine `Tₙ` with the action of any solution of (A), such as Popa and Zagier's explicit
-element.
+The conjugate of $`\xi` acts on binary forms by
+$`P \mapsto ((P \mid \varepsilon) \mid \xi) \mid \varepsilon`. Every solution of (A) acts on the
+period polynomials of level-one cusp forms as the Hecke operator $`T_n` (Popa–Zagier, Proposition
+2). Applying this to $`\xi` and to its conjugate shows that the action of $`\xi` commutes with the
+parity involution $`P(X, Y) \mapsto P(-X, Y)` on period polynomials of cusp forms:
+$`(r_f \mid \varepsilon) \mid \xi = r_{T_n f} \mid \varepsilon`. Consequently the even and odd
+period polynomials are Hecke-equivariant, `r_f^± ∣ ξ = r_{Tₙ f}^±`: the maps `f ↦ r_f^±` from
+$`S_k(\operatorname{SL}(2, \mathbb{Z}))` to `W_w^±` intertwine $`T_n` with the action of any
+solution of (A), such as Popa and Zagier's explicit element.
 
 ## Main definitions
 
-* `TauCeti.TraceFormulaMatrix.parityConj`: the conjugate `ε A ε` of a determinant-`n` matrix.
-* `TauCeti.TraceFormulaMatrixModule.parityConj`: the induced involution of `ℳₙ`.
+* {forward}`TauCeti.TraceFormulaMatrix.parityConj`: the conjugate $`\varepsilon A \varepsilon` of a
+  determinant-$`n` matrix.
+* {forward}`TauCeti.TraceFormulaMatrixModule.parityConj`: the induced involution of
+  $`\mathcal{M}_n`.
 
 ## Main results
 
-* `TauCeti.TraceFormulaMatrixModule.mapDomainLinearMap_parityConj_upperTriangularSum_sub_mem`:
-  the conjugate of `Tₙ^∞` is congruent to `Tₙ^∞` modulo `(1 - T)·ℛₙ`.
-* `TauCeti.TraceFormulaMatrixModule.PeriodRelation.mapDomainLinearMap_parityConj`: the conjugate
-  of a solution of the period relation (A) is a solution.
-* `TauCeti.TraceFormulaMatrixModule.periodAction_mapDomainLinearMap_parityConj`: the conjugate
-  of `ξ` acts on binary forms by `P ↦ ((P ∣ ε) ∣ ξ) ∣ ε`.
-* `TraceFormulaMatrixModule.PeriodRelation.periodAction_binaryFormRep_parity_periodPolynomial`:
-  `(r_f ∣ ε) ∣ ξ = r_{Tₙ f} ∣ ε` for every solution `ξ` of (A).
-* `TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_evenPeriodPolynomial` and
-  `TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_oddPeriodPolynomial`:
+* {forward}`TauCeti.TraceFormulaMatrixModule.mapDomainLinearMap_parityConj_upperTriangularSum_sub_mem`:
+  the conjugate of $`T_n^{\infty}` is congruent to $`T_n^{\infty}` modulo
+  $`(1 - T)\cdot\mathcal{R}_n`.
+* {forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.mapDomainLinearMap_parityConj`: the
+  conjugate of a solution of the period relation (A) is a solution.
+* {forward}`TauCeti.TraceFormulaMatrixModule.periodAction_mapDomainLinearMap_parityConj`: the
+  conjugate of $`\xi` acts on binary forms by
+  $`P \mapsto ((P \mid \varepsilon) \mid \xi) \mid \varepsilon`.
+* {forward (full := TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_binaryFormRep_parity_periodPolynomial)}`TraceFormulaMatrixModule.PeriodRelation.periodAction_binaryFormRep_parity_periodPolynomial`:
+  $`(r_f \mid \varepsilon) \mid \xi = r_{T_n f} \mid \varepsilon` for every solution $`\xi` of (A).
+* {forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_evenPeriodPolynomial` and
+  {forward}`TauCeti.TraceFormulaMatrixModule.PeriodRelation.periodAction_oddPeriodPolynomial`:
   `r_f^± ∣ ξ = r_{Tₙ f}^±`.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §§1–2. The period relation (A)
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §§1–2. The period relation (A)
   is stated in §1 and Proposition 2 is in §2.
 -/
 
@@ -66,13 +76,15 @@ namespace TauCeti
 
 variable {n : ℤ}
 
-/-- The conjugate `ε A ε` of a determinant-`n` matrix `A = (a b; c d)` by the parity matrix
-`ε = !![-1, 0; 0, 1]`: the matrix `(a -b; -c d)`, again of determinant `n`. -/
+/-- The conjugate $`\varepsilon A \varepsilon` of a determinant-{lean}`n` matrix `A = (a b; c d)` by
+the parity matrix {forward_lean}`ε = !![-1, 0; 0, 1]`: the matrix `(a -b; -c d)`, again of
+determinant {lean}`n`. -/
 def TraceFormulaMatrix.parityConj (A : TraceFormulaMatrix n) : TraceFormulaMatrix n :=
   ⟨!![-1, 0; 0, 1] * A.val * !![-1, 0; 0, 1],
       by rw [det_mul, det_mul, A.property, det_fin_two_of]; ring⟩
 
-/-- The underlying matrix of `TraceFormulaMatrix.parityConj A` is `ε A ε`. -/
+/-- The underlying matrix of {lean}`TraceFormulaMatrix.parityConj A` is
+$`\varepsilon A \varepsilon`. -/
 @[simp]
 theorem TraceFormulaMatrix.val_parityConj (A : TraceFormulaMatrix n) :
     (TraceFormulaMatrix.parityConj A).val = !![-1, 0; 0, 1] * A.val * !![-1, 0; 0, 1] := (rfl)
@@ -86,21 +98,21 @@ theorem TraceFormulaMatrix.parityConj_neg (A : TraceFormulaMatrix n) :
 
 namespace TraceFormulaMatrixModule
 
-/-- The involution of the projective matrix module `ℳₙ` induced by conjugation `A ↦ ε A ε` by the
-parity matrix `ε = !![-1, 0; 0, 1]`. -/
+/-- The involution of the projective matrix module $`\mathcal{M}_n` induced by conjugation
+$`A \mapsto \varepsilon A \varepsilon` by the parity matrix {forward_lean}`ε = !![-1, 0; 0, 1]`. -/
 def parityConj (x : TraceFormulaMatrixModule n) : TraceFormulaMatrixModule n :=
   Quotient.lift (fun A ↦ mk (TraceFormulaMatrix.parityConj A)) (fun A B h ↦ by
     rcases h with rfl | rfl
     · rfl
     · rw [TraceFormulaMatrix.parityConj_neg, mk_neg]) x
 
-/-- On a representative, the involution of `ℳₙ` is conjugation by the parity matrix. -/
+/-- On a representative, the involution of $`\mathcal{M}_n` is conjugation by the parity matrix. -/
 @[simp]
 theorem parityConj_mk (A : TraceFormulaMatrix n) :
     parityConj (mk A) = mk (TraceFormulaMatrix.parityConj A) := by
   rw [parityConj, lift_mk]
 
-/-- Conjugation by the parity matrix is an involution of `ℳₙ`. -/
+/-- Conjugation by the parity matrix is an involution of $`\mathcal{M}_n`. -/
 @[simp]
 theorem parityConj_parityConj (x : TraceFormulaMatrixModule n) : parityConj (parityConj x) = x := by
   induction x using TraceFormulaMatrixModule.induction with | h A => ?_
@@ -111,11 +123,12 @@ theorem parityConj_parityConj (x : TraceFormulaMatrixModule n) : parityConj (par
     Matrix.mul_one]
   rw [← Matrix.mul_assoc, parity_mul_parity, Matrix.one_mul]
 
-/-- Conjugation by the parity matrix is an involution of `ℳₙ`. -/
+/-- Conjugation by the parity matrix is an involution of $`\mathcal{M}_n`. -/
 theorem parityConj_involutive : Function.Involutive (parityConj (n := n)) :=
   parityConj_parityConj
 
-/-- `ε S ε = -S`, so conjugation by the parity matrix commutes with left multiplication by `S`. -/
+/-- $`\varepsilon S \varepsilon = -S`, so conjugation by the parity matrix commutes with left
+multiplication by {name}`S`. -/
 @[simp]
 theorem parityConj_S_smul (x : TraceFormulaMatrixModule n) :
     parityConj (S • x) = S • parityConj x := by
@@ -125,8 +138,8 @@ theorem parityConj_S_smul (x : TraceFormulaMatrixModule n) :
   simp only [TraceFormulaMatrix.val_parityConj, TraceFormulaMatrix.val_neg,
     FixedDetMatrices.smul_coe, ← Matrix.mul_assoc, parity_mul_S, Matrix.neg_mul]
 
-/-- `ε T^m ε = T^(-m)`, so conjugation by the parity matrix turns left multiplication by `T ^ m`
-into left multiplication by `T ^ (-m)`. -/
+/-- $`\varepsilon T^m \varepsilon = T^{-m}`, so conjugation by the parity matrix turns left
+multiplication by $`T^m` into left multiplication by $`T^{-m}`. -/
 @[simp]
 theorem parityConj_T_zpow_smul (m : ℤ) (x : TraceFormulaMatrixModule n) :
     parityConj (T ^ m • x) = T ^ (-m) • parityConj x := by
@@ -137,14 +150,15 @@ theorem parityConj_T_zpow_smul (m : ℤ) (x : TraceFormulaMatrixModule n) :
   simp only [TraceFormulaMatrix.val_parityConj, FixedDetMatrices.smul_coe, ← Matrix.mul_assoc,
     parity_mul_T_zpow]
 
-/-- `ε T ε = T⁻¹`, so conjugation by the parity matrix turns left multiplication by `T` into left
-multiplication by `T⁻¹`. -/
+/-- $`\varepsilon T \varepsilon = T^{-1}`, so conjugation by the parity matrix turns left
+multiplication by {name}`T` into left multiplication by $`T^{-1}`. -/
 @[simp]
 theorem parityConj_T_smul (x : TraceFormulaMatrixModule n) :
     parityConj (T • x) = T⁻¹ • parityConj x := by
   simpa using parityConj_T_zpow_smul 1 x
 
-/-- `ε S ε = -S`, so conjugation by the parity matrix commutes with right multiplication by `S`. -/
+/-- $`\varepsilon S \varepsilon = -S`, so conjugation by the parity matrix commutes with right
+multiplication by {name}`S`. -/
 @[simp]
 theorem parityConj_op_S_smul (x : TraceFormulaMatrixModule n) :
     parityConj (x <• (S : PSL(2, ℤ))) = parityConj x <• (S : PSL(2, ℤ)) := by
@@ -158,10 +172,11 @@ theorem parityConj_op_S_smul (x : TraceFormulaMatrixModule n) :
   simp only [TraceFormulaMatrix.val_parityConj, TraceFormulaMatrix.val_neg,
     val_traceFormulaMatrixRight, inv_inv, Matrix.mul_assoc, hSε, Matrix.mul_neg]
 
-/-! ### The conjugate of `Tₙ^∞` -/
+/-! ### The conjugate of $`T_n^{\infty}` -/
 
-/-- Conjugation by the parity matrix sends an element of `ℳₙ^∞` to the `⟨T⟩`-orbit of an element
-of `ℳₙ^∞`: it keeps matrices upper-triangular. -/
+/-- Conjugation by the parity matrix sends an element of $`\mathcal{M}_n^{\infty}` to the
+$`\langle T\rangle`-orbit of an element of $`\mathcal{M}_n^{\infty}`: it keeps matrices
+upper-triangular. -/
 private theorem exists_T_zpow_smul_parityConj_mem_upperTriangularReps
     {x : TraceFormulaMatrixModule n} (hx : x ∈ upperTriangularReps n) :
     ∃ m : ℤ, T ^ m • parityConj x ∈ upperTriangularReps n := by
@@ -173,9 +188,10 @@ private theorem exists_T_zpow_smul_parityConj_mem_upperTriangularReps
 
 variable {R : Type*} [CommRing R]
 
-/-- **The conjugate of `Tₙ^∞` by the parity matrix is `Tₙ^∞` modulo `(1 - T)·ℛₙ`.** Conjugation
-sends the representative `(a b; 0 d)` of `ℳₙ^∞` to `(a -b; 0 d)`, which lies in the `⟨T⟩`-orbit of
-the representative `(a b'; 0 d)` with `b' ≡ -b mod d`. -/
+/-- *The conjugate of $`T_n^{\infty}` by the parity matrix is $`T_n^{\infty}` modulo
+$`(1 - T)\cdot\mathcal{R}_n`.* Conjugation sends the representative `(a b; 0 d)` of
+$`\mathcal{M}_n^{\infty}` to `(a -b; 0 d)`, which lies in the $`\langle T\rangle`-orbit of the
+representative `(a b'; 0 d)` with `b' ≡ -b mod d`. -/
 theorem mapDomainLinearMap_parityConj_upperTriangularSum_sub_mem :
     mapDomainLinearMap R R parityConj (upperTriangularSum R n) - upperTriangularSum R n ∈
       LinearMap.range (1 - ofMulAction R SL(2, ℤ) (TraceFormulaMatrixModule n) T) := by
@@ -197,8 +213,8 @@ theorem mapDomainLinearMap_parityConj_upperTriangularSum_sub_mem :
   exact Quotient.sound ⟨⟨T ^ (-m x), Subgroup.zpow_mem_zpowers T _⟩, by
     simp [φ, Subgroup.smul_def, smul_smul]⟩
 
-/-- Pushing forward along the parity involution intertwines left multiplication by `g` and `g'`
-on `R[ℳₙ]` when the involution intertwines them on `ℳₙ`. -/
+/-- Pushing forward along the parity involution intertwines left multiplication by {lean}`g` and
+{lean}`g'` on $`R[\mathcal{M}_n]` when the involution intertwines them on $`\mathcal{M}_n`. -/
 private theorem mapDomainLinearMap_parityConj_comp_ofMulAction {G : Type*} [Monoid G]
     [MulAction G (TraceFormulaMatrixModule n)] {g g' : G}
     (h : ∀ x : TraceFormulaMatrixModule n, parityConj (g • x) = g' • parityConj x) :
@@ -207,8 +223,8 @@ private theorem mapDomainLinearMap_parityConj_comp_ofMulAction {G : Type*} [Mono
   ext x : 2
   simp [h]
 
-/-- Pushing forward along the parity involution preserves `(1 - T)·ℛₙ`: it sends `(1 - T)·ζ` to
-`(1 - T⁻¹)·ζ' = (1 - T)·(-T⁻¹·ζ')`. -/
+/-- Pushing forward along the parity involution preserves $`(1 - T)\cdot\mathcal{R}_n`: it sends
+$`(1 - T)\cdot\zeta` to $`(1 - T^{-1})\cdot\zeta' = (1 - T)\cdot(-T^{-1}\cdot\zeta')`. -/
 private theorem mapDomainLinearMap_parityConj_mem_range {y : R[TraceFormulaMatrixModule n]}
     (hy : y ∈ LinearMap.range (1 - ofMulAction R SL(2, ℤ) (TraceFormulaMatrixModule n) T)) :
     mapDomainLinearMap R R parityConj y ∈
@@ -225,7 +241,8 @@ private theorem mapDomainLinearMap_parityConj_mem_range {y : R[TraceFormulaMatri
   simp only [LinearMap.sub_apply, one_apply_eq_self, map_sub, map_neg, hT, hTT]
   abel
 
-/-- Right multiplication preserves `(1 - T)·ℛₙ`, since it commutes with left multiplication. -/
+/-- Right multiplication preserves $`(1 - T)\cdot\mathcal{R}_n`, since it commutes with left
+multiplication. -/
 private theorem ofMulAction_op_mem_range (g : PSL(2, ℤ)) {y : R[TraceFormulaMatrixModule n]}
     (hy : y ∈ LinearMap.range (1 - ofMulAction R SL(2, ℤ) (TraceFormulaMatrixModule n) T)) :
     ofMulAction R PSL(2, ℤ)ᵐᵒᵖ (TraceFormulaMatrixModule n) (op g) y ∈
@@ -234,9 +251,9 @@ private theorem ofMulAction_op_mem_range (g : PSL(2, ℤ)) {y : R[TraceFormulaMa
   exact ⟨_, LinearMap.congr_fun ((Commute.one_left _).sub_left
     (commute_ofMulAction (k := R) (X := TraceFormulaMatrixModule n) T (op g))).eq z⟩
 
-/-- **The parity conjugate of a solution of the period relation is a solution.** If `ξ` satisfies
-Popa–Zagier's period relation (A), then so does its image under conjugation `M ↦ ε M ε` by
-`ε = !![-1, 0; 0, 1]`. -/
+/-- *The parity conjugate of a solution of the period relation is a solution.* If {lean}`ξ`
+satisfies Popa–Zagier's period relation (A), then so does its image under conjugation
+$`M \mapsto \varepsilon M \varepsilon` by {forward_lean}`ε = !![-1, 0; 0, 1]`. -/
 theorem PeriodRelation.mapDomainLinearMap_parityConj {ξ : R[TraceFormulaMatrixModule n]}
     (h : PeriodRelation R n ξ) : PeriodRelation R n (mapDomainLinearMap R R parityConj ξ) := by
   have hS := LinearMap.congr_fun (mapDomainLinearMap_parityConj_comp_ofMulAction (R := R)
@@ -257,8 +274,9 @@ theorem PeriodRelation.mapDomainLinearMap_parityConj {ξ : R[TraceFormulaMatrixM
 
 variable {w : ℕ}
 
-/-- **The parity conjugate acts by conjugating with the parity involution.** The image of `ξ`
-under `M ↦ ε M ε` acts on binary forms of even degree by `P ↦ ((P ∣ ε) ∣ ξ) ∣ ε`. -/
+/-- *The parity conjugate acts by conjugating with the parity involution.* The image of {lean}`ξ`
+under $`M \mapsto \varepsilon M \varepsilon` acts on binary forms of even degree by
+$`P \mapsto ((P \mid \varepsilon) \mid \xi) \mid \varepsilon`. -/
 theorem periodAction_mapDomainLinearMap_parityConj (hw : Even w)
     (ξ : R[TraceFormulaMatrixModule n]) :
     periodAction hw (mapDomainLinearMap R R parityConj ξ) =
@@ -277,10 +295,11 @@ theorem periodAction_mapDomainLinearMap_parityConj (hw : Even w)
 
 /-! ### Hecke equivariance of the even and odd period polynomials -/
 
-/-- **The Hecke action commutes with the parity involution on period polynomials.** Let `n ≥ 1`
-and let `ξ` be a solution of the period relation (A). For every level-one cusp form `f` of weight
-`w + 2`, `(r_f ∣ ε) ∣ ξ = r_{Tₙ f} ∣ ε`, where `ε = !![-1, 0; 0, 1]` acts by
-`P(X, Y) ↦ P(-X, Y)` and `Tₙ = TauCeti.heckeTCuspLevelOne (w + 2) n`. -/
+/-- *The Hecke action commutes with the parity involution on period polynomials.* Let $`n \ge 1` and
+let {lean}`ξ` be a solution of the period relation (A). For every level-one cusp form {lean}`f` of
+weight $`w + 2`, $`(r_f \mid \varepsilon) \mid \xi = r_{T_n f} \mid \varepsilon`, where
+{forward_lean}`ε = !![-1, 0; 0, 1]` acts by $`P(X, Y) \mapsto P(-X, Y)` and
+`Tₙ = TauCeti.heckeTCuspLevelOne (w + 2) n`. -/
 theorem PeriodRelation.periodAction_binaryFormRep_parity_periodPolynomial {k : ℤ}
     (hk : k = w + 2) (hw : Even w) (n : ℕ) [NeZero n] {ξ : ℂ[TraceFormulaMatrixModule n]}
     (h : PeriodRelation ℂ n ξ) (f : CuspForm 𝒮ℒ k) :
@@ -291,8 +310,8 @@ theorem PeriodRelation.periodAction_binaryFormRep_parity_periodPolynomial {k : �
     mul_apply_eq_comp] at h'
   rw [← h', binaryFormRep_parity_involutive]
 
-/-- **Hecke equivariance of the even period polynomial.** Let `n ≥ 1` and let `ξ` be a solution of
-the period relation (A). For every level-one cusp form `f` of weight `w + 2`,
+/-- *Hecke equivariance of the even period polynomial.* Let $`n \ge 1` and let {lean}`ξ` be a
+solution of the period relation (A). For every level-one cusp form {lean}`f` of weight $`w + 2`,
 `r_f^+ ∣ ξ = r_{Tₙ f}^+`, with `Tₙ = TauCeti.heckeTCuspLevelOne (w + 2) n`. -/
 theorem PeriodRelation.periodAction_evenPeriodPolynomial {k : ℤ} (hk : k = w + 2) (hw : Even w)
     (n : ℕ) [NeZero n] {ξ : ℂ[TraceFormulaMatrixModule n]} (h : PeriodRelation ℂ n ξ)
@@ -303,8 +322,8 @@ theorem PeriodRelation.periodAction_evenPeriodPolynomial {k : ℤ} (hk : k = w +
     h.periodAction_periodPolynomial hk hw n f,
     h.periodAction_binaryFormRep_parity_periodPolynomial hk hw n f]
 
-/-- **Hecke equivariance of the odd period polynomial.** Let `n ≥ 1` and let `ξ` be a solution of
-the period relation (A). For every level-one cusp form `f` of weight `w + 2`,
+/-- *Hecke equivariance of the odd period polynomial.* Let $`n \ge 1` and let {lean}`ξ` be a
+solution of the period relation (A). For every level-one cusp form {lean}`f` of weight $`w + 2`,
 `r_f^- ∣ ξ = r_{Tₙ f}^-`, with `Tₙ = TauCeti.heckeTCuspLevelOne (w + 2) n`. -/
 theorem PeriodRelation.periodAction_oddPeriodPolynomial {k : ℤ} (hk : k = w + 2) (hw : Even w)
     (n : ℕ) [NeZero n] {ξ : ℂ[TraceFormulaMatrixModule n]} (h : PeriodRelation ℂ n ξ)

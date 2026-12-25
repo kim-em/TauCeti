@@ -11,72 +11,85 @@ import TauCeti.NumberTheory.ModularForms.Basic
 import TauCeti.NumberTheory.ModularForms.Cusps.ModularGroup
 import TauCeti.NumberTheory.ModularForms.Primitive
 import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals along geodesics between cusps, and their additivity
 
-For `F : ℍ → ℂ` and cusps `a, b ∈ ℙ¹(ℚ)`, this file defines the integral
-`TauCeti.cuspIntegral F a b = ∫_a^b F(z) dz` of the one-form `F(z) dz` along the hyperbolic
-geodesic from `a` to `b`: it is the geodesic integral `g.geodesicIntegral F` of
-`TauCeti.NumberTheory.ModularForms.GeodesicIntegral.Basic` for any rational matrix `g` of positive
-determinant with `g • 0 = a` and `g • ∞ = b`, which only depends on the endpoints.
+For $`F : \mathbb{H} \to \mathbb{C}` and cusps $`a, b \in \mathbb{P}^1(\mathbb{Q})`, this file
+defines the integral {forward_lean}`TauCeti.cuspIntegral F a b`, written $`\int_a^b F(z) dz`, of
+the one-form $`F(z) dz` along the hyperbolic geodesic from $`a` to $`b`: it is the geodesic
+integral {forward_lean}`Matrix.GeneralLinearGroup.geodesicIntegral g F` of
+{module}`TauCeti.NumberTheory.ModularForms.GeodesicIntegral.Basic` for any rational matrix $`g` of
+positive determinant with $`g \cdot 0 = a` and $`g \cdot \infty = b`, which only depends on the
+endpoints.
 
-The main result is **additivity**, `∫_a^b F(z) dz + ∫_b^c F(z) dz = ∫_a^c F(z) dz`: Cauchy's
-theorem for the ideal triangle with vertices `a`, `b`, `c`, all three of which lie on the boundary.
-It holds for holomorphic `F` whose weight-`2` slashes `F ∣[2] g` by rational matrices of positive
-determinant are integrable near `i∞` along the imaginary axis and tend to `0` at `i∞` uniformly on
-vertical strips; the period integrand `f(z) P(z, 1)` of a cusp form satisfies both conditions
-(`TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Integral`). The proof uses a primitive `Φ`
-of `F` on `ℍ` (`TauCeti.Analysis.Complex.UpperHalfPlane.Primitive`), whose composite with `g` is a
-primitive of `F ∣[2] g`. The first condition gives `Φ` a limit at each cusp along each geodesic
-ending there; the second shows that the limit at a cusp does not depend on the geodesic, since
-after moving the cusp to `i∞` two such geodesics become vertical lines, joined by horizontal
-segments on which `F ∣[2] g` is uniformly small. Each geodesic integral is then the difference of
-the values of `Φ` at its endpoints, and additivity follows.
+The main result is *additivity*, $`\int_a^b F(z) dz + \int_b^c F(z) dz = \int_a^c F(z) dz`: Cauchy's
+theorem for the ideal triangle with vertices $`a`, $`b`, $`c`, all three of which lie on the
+boundary. It holds for holomorphic $`F` whose weight-$`2` slashes $`F \mid[2] g` by rational
+matrices of positive determinant are integrable near $`i\infty` along the imaginary axis and tend to
+$`0` at $`i\infty` uniformly on vertical strips; the period integrand $`f(z) P(z, 1)` of a cusp form
+satisfies both conditions
+({module -checked}`TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Integral`). The proof
+uses a primitive $`\Phi` of $`F` on $`\mathbb{H}`
+({module}`TauCeti.Analysis.Complex.UpperHalfPlane.Primitive`), whose composite with $`g` is a
+primitive of $`F \mid[2] g`. The first condition gives $`\Phi` a limit at each cusp along each
+geodesic ending there; the second shows that the limit at a cusp does not depend on the geodesic,
+since after moving the cusp to $`i\infty` two such geodesics become vertical lines, joined by
+horizontal segments on which $`F \mid[2] g` is uniformly small. Each geodesic integral is then the
+difference of the values of $`\Phi` at its endpoints, and additivity follows.
 
 Additivity is what makes the periods of a cusp form a function of degree-zero divisors on the
 cusps, the first step of the period pairing between cusp forms and modular symbols.
 
-The same primitive also computes integrals from a point `τ ∈ ℍ` to `i∞` along the vertical ray
-`z = τ + i t`, as its limit at `i∞` minus its value at `τ`. Comparing this with its values at the
-cusps gives the substitution `z ↦ g • z` in such an integral: the image of the vertical ray from
-`τ` ends at the cusp `g • ∞`, and is replaced by the vertical ray from `g • τ` followed by the
-geodesic from `i∞` to `g • ∞`. This is how the Eichler integral `∫_τ^{i∞} f(z) (z - τ)ⁿ dz` of a
-cusp form transforms under `SL(2, ℤ)` up to periods.
+The same primitive also computes integrals from a point $`\tau \in \mathbb{H}` to $`i\infty` along
+the vertical ray $`z = \tau + i t`, as its limit at $`i\infty` minus its value at $`\tau`. Comparing
+this with its values at the cusps gives the substitution $`z \mapsto g \cdot z` in such an integral:
+the image of the vertical ray from $`\tau` ends at the cusp $`g \cdot \infty`, and is replaced by
+the vertical ray from $`g \cdot \tau` followed by the geodesic from $`i\infty` to $`g \cdot \infty`.
+This is how the Eichler integral $`\int_\tau^{i\infty} f(z) (z - \tau)^n dz` of a cusp form
+transforms under $`\operatorname{SL}(2, \mathbb{Z})` up to periods.
 
 ## Main definitions
 
-* `TauCeti.cuspIntegral F a b`: the integral `∫_a^b F(z) dz` along the geodesic from the cusp `a`
-  to the cusp `b`.
+* {forward_lean}`TauCeti.cuspIntegral F a b`: the integral $`\int_a^b F(z) dz` along the geodesic
+  from the cusp $`a` to the cusp $`b`.
 
 ## Main results
 
-* `TauCeti.cuspIntegral_smul_zero_smul_infty`: `∫_{g • 0}^{g • ∞} F(z) dz = g.geodesicIntegral F`.
-* `TauCeti.cuspIntegral_same`, `TauCeti.cuspIntegral_symm`: `∫_a^a = 0` and `∫_b^a = -∫_a^b`.
-* `TauCeti.cuspIntegral_slash`: the substitution `z ↦ γ • z`,
-  `∫_a^b (F ∣[2] γ)(z) dz = ∫_{γ • a}^{γ • b} F(z) dz`.
-* `TauCeti.cuspIntegral_slash_of_det_neg`: the substitution `z ↦ D • z` for `det D < 0`,
-  `∫_a^b (F ∣[2] D)(z) dz = -conj (∫_{D • a}^{D • b} F(z) dz)`; for the reflection
-  `J = diag(-1, 1)`, `τ ↦ -conj τ`, the cusps `J • a`, `J • b` are `-a`, `-b`.
-* `TauCeti.cuspIntegral_zero`, `TauCeti.cuspIntegral_smul`: the integral of `0` vanishes, and the
-  integral is homogeneous under scalar multiplication of the integrand.
-* `TauCeti.cuspIntegral_add`, `TauCeti.cuspIntegral_sum`: additivity in the integrand, for
-  integrands that are integrable along the geodesic.
-* `TauCeti.cuspIntegral_add_adjacent`: additivity, `∫_a^b + ∫_b^c = ∫_a^c`.
-* `TauCeti.integrableOn_resToImagAxis_Ici_of_integrableOn_ray`: integrability along the vertical
-  ray from `i` is integrability along the imaginary axis near `i∞`.
-* `TauCeti.hasDerivAt_integral_Ioi_ofComplex_add_mul_I`: the integral `τ ↦ ∫_τ^{i∞} F(z) dz`
-  along the vertical ray from `τ` is a primitive of `-F`.
-* `TauCeti.integral_Ioi_slash_eq_add_cuspIntegral`: the substitution `z ↦ g • z` in an integral
-  from a point of `ℍ` to `i∞`,
-  `∫_τ^{i∞} (F ∣[2] g)(z) dz = ∫_{g • τ}^{i∞} F(z) dz + ∫_{i∞}^{g • ∞} F(z) dz`.
+* {forward}`TauCeti.cuspIntegral_smul_zero_smul_infty`:
+  $`\int_{g \cdot 0}^{g \cdot \infty} F(z) dz` equals
+  {forward_lean}`Matrix.GeneralLinearGroup.geodesicIntegral g F`.
+* {forward}`TauCeti.cuspIntegral_same`, {forward}`TauCeti.cuspIntegral_symm`: $`\int_a^a = 0` and
+  $`\int_b^a = -\int_a^b`.
+* {forward}`TauCeti.cuspIntegral_slash`: the substitution $`z \mapsto \gamma \cdot z`,
+  $`\int_a^b (F \mid[2] \gamma)(z) dz = \int_{\gamma \cdot a}^{\gamma \cdot b} F(z) dz`.
+* {forward}`TauCeti.cuspIntegral_slash_of_det_neg`: the substitution $`z \mapsto D \cdot z` for
+  $`\det D < 0`, $`\int_a^b (F \mid[2] D)(z) dz = -\overline{\int_{D \cdot a}^{D \cdot b} F(z) dz}`;
+  for the reflection $`J = \operatorname{diag}(-1, 1)`, $`\tau \mapsto -\overline{\tau}`, the cusps
+  $`J \cdot a`, $`J \cdot b` are $`-a`, $`-b`.
+* {forward}`TauCeti.cuspIntegral_zero`, {forward}`TauCeti.cuspIntegral_smul`: the integral of $`0`
+  vanishes, and the integral is homogeneous under scalar multiplication of the integrand.
+* {forward}`TauCeti.cuspIntegral_add`, {forward}`TauCeti.cuspIntegral_sum`: additivity in the
+  integrand, for integrands that are integrable along the geodesic.
+* {forward}`TauCeti.cuspIntegral_add_adjacent`: additivity, $`\int_a^b + \int_b^c = \int_a^c`.
+* {forward}`TauCeti.integrableOn_resToImagAxis_Ici_of_integrableOn_ray`: integrability along the
+  vertical ray from $`i` is integrability along the imaginary axis near $`i\infty`.
+* {forward}`TauCeti.hasDerivAt_integral_Ioi_ofComplex_add_mul_I`: the integral
+  $`\tau \mapsto \int_\tau^{i\infty} F(z) dz` along the vertical ray from $`\tau` is a primitive of
+  $`-F`.
+* {forward}`TauCeti.integral_Ioi_slash_eq_add_cuspIntegral`: the substitution $`z \mapsto g \cdot z`
+  in an integral from a point of $`\mathbb{H}` to $`i\infty`,
+  $`\int_\tau^{i\infty} (F \mid[2] g)(z) dz = \int_{g \cdot \tau}^{i\infty} F(z) dz + \int_{i\infty}^{g \cdot \infty} F(z) dz`.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §8.2.
-* Y. I. Manin, *Parabolic points and zeta functions of modular curves*, Izv. Akad. Nauk SSSR
-  Ser. Mat. **36** (1972), 19–66, §1.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §8.2.
+* Y. I. Manin, _Parabolic points and zeta functions of modular curves_, Izv. Akad. Nauk SSSR
+  Ser. Mat. *36* (1972), 19–66, §1.
 -/
 
 public section
@@ -94,7 +107,7 @@ section Primitive
 
 variable {F : ℍ → ℂ} {Φ : ℂ → ℂ}
 
-/-- The derivative of a primitive along the line `s ↦ z₀ + w s`. -/
+/-- The derivative of a primitive along the line $`s \mapsto z_0 + w s`. -/
 private theorem hasDerivAt_line {Ψ : ℂ → ℂ} {G : ℍ → ℂ} (hΨ : ∀ τ : ℍ, HasDerivAt Ψ (G τ) τ)
     (z₀ w : ℂ) {t : ℝ} (ht : 0 < (z₀ + w * t).im) :
     HasDerivAt (fun s : ℝ ↦ Ψ (z₀ + w * s)) (G (ofComplex (z₀ + w * t)) * w) t := by
@@ -103,7 +116,7 @@ private theorem hasDerivAt_line {Ψ : ℂ → ℂ} {G : ℍ → ℂ} (hΨ : ∀ 
   rw [ofComplex_apply_of_im_pos ht]
   simpa using h.comp_ofReal
 
-/-- A holomorphic function on `ℍ` has a primitive, the wedge integral from `i`. -/
+/-- A holomorphic function on $`\mathbb{H}` has a primitive, the wedge integral from $`i`. -/
 private theorem exists_primitive (hF : MDiff F) : ∃ Φ : ℂ → ℂ, ∀ τ : ℍ, HasDerivAt Φ (F τ) τ :=
   ⟨fun w ↦ wedgeIntegral (UpperHalfPlane.I : ℂ) w (F ∘ ofComplex), fun τ ↦ by
     simpa [ofComplex_apply] using (UpperHalfPlane.mdifferentiable_iff.mp hF)
@@ -111,14 +124,14 @@ private theorem exists_primitive (hF : MDiff F) : ∃ Φ : ℂ → ℂ, ∀ τ :
 
 end Primitive
 
-/-! ### Limits of a primitive at `i∞` -/
+/-! ### Limits of a primitive at $`i\infty` -/
 
 section Limits
 
 variable {Ψ : ℂ → ℂ} {G : ℍ → ℂ}
 
-/-- A primitive of `G` has a limit at `i∞` along the imaginary axis when the restriction of `G`
-to the axis is integrable near `i∞`. -/
+/-- A primitive of {lean}`G` has a limit at $`i\infty` along the imaginary axis when the restriction
+of {lean}`G` to the axis is integrable near $`i\infty`. -/
 private theorem tendsto_limUnder_I_mul (hΨ : ∀ τ : ℍ, HasDerivAt Ψ (G τ) τ)
     (hG : IntegrableOn (resToImagAxis G) (Ici 1)) :
     Tendsto (fun t : ℝ ↦ Ψ (I * t)) atTop (𝓝 (limUnder atTop fun t : ℝ ↦ Ψ (I * t))) := by
@@ -130,9 +143,11 @@ private theorem tendsto_limUnder_I_mul (hΨ : ∀ τ : ℍ, HasDerivAt Ψ (G τ)
   rw [resToImagAxis_of_pos _ ht0, ← ofComplex_apply_of_im_pos (by simpa using ht0)]
   simpa using h
 
-/-- **The limit at `i∞` does not depend on the vertical line.** If `G` tends to `0` at `i∞`
-uniformly on vertical strips, then the values of a primitive of `G` on two vertical lines at the
-same height become close: the difference is the integral of `G` over a horizontal segment. -/
+/-- *The limit at $`i\infty` does not depend on the vertical line.* If {lean}`G` tends to $`0` at
+$`i\infty` uniformly on vertical strips, then the values of a primitive of {lean}`G` on two vertical
+lines at the same height become close: the difference is the integral of {lean}`G` over a horizontal
+segment.
+-/
 private theorem tendsto_sub_vertical (hΨ : ∀ τ : ℍ, HasDerivAt Ψ (G τ) τ) (hGc : Continuous G)
     (hdecay : ∀ a b : ℝ, Tendsto G (atImInfty ⊓ 𝓟 {τ | τ.re ∈ Icc a b}) (𝓝 0)) (x : ℝ) :
     Tendsto (fun t : ℝ ↦ Ψ (x + I * t) - Ψ (I * t)) atTop (𝓝 0) := by
@@ -175,20 +190,21 @@ section CuspValues
 
 variable {F : ℍ → ℂ} {Φ : ℂ → ℂ}
 
-/-- Composing with `S` keeps the determinant. -/
+/-- Composing with {name}`S` keeps the determinant. -/
 private theorem det_mul_mapGL_S_pos {g : GL (Fin 2) ℚ}
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℚ).det) :
     0 < ((g * mapGL ℚ S : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ).det := by
   rwa [Units.val_mul, Matrix.det_mul, ← Matrix.GeneralLinearGroup.val_det_apply (mapGL ℚ S),
     det_mapGL, Units.val_one, mul_one]
 
-/-- The limit of `Φ` at the cusp `g • ∞` along the image under `g` of the imaginary axis. -/
+/-- The limit of {lean}`Φ` at the cusp $`g \cdot \infty` along the image under {lean}`g` of the
+imaginary axis. -/
 private noncomputable def axisLimit (Φ : ℂ → ℂ) (g : GL (Fin 2) ℚ) : ℂ :=
   limUnder atTop fun t : ℝ ↦
     Φ (Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ) g • ofComplex (I * t) : ℍ)
 
-/-- The composite of a primitive of `F` with a rational matrix `g` of positive determinant has a
-limit at `i∞` along the imaginary axis, which is `axisLimit Φ g`. -/
+/-- The composite of a primitive of {lean}`F` with a rational matrix {lean}`g` of positive
+determinant has a limit at $`i\infty` along the imaginary axis, which is {lean}`axisLimit Φ g`. -/
 private theorem tendsto_axisLimit (hΦ : ∀ τ : ℍ, HasDerivAt Φ (F τ) τ) {g : GL (Fin 2) ℚ}
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℚ).det)
     (hint : IntegrableOn (resToImagAxis (F ∣[(2 : ℤ)] g)) (Ici 1)) :
@@ -197,10 +213,10 @@ private theorem tendsto_axisLimit (hΦ : ∀ τ : ℍ, HasDerivAt Φ (F τ) τ) 
       (𝓝 (axisLimit Φ g)) :=
   tendsto_limUnder_I_mul (hasDerivAt_comp_smul hΦ (ModularForm.det_map_ratCast_pos hg)) hint
 
-/-- **The value of a primitive at a cusp is well defined.** Two rational matrices of positive
-determinant sending `∞` to the same cusp give the same limit: they differ by an upper triangular
-matrix, which carries the imaginary axis to a rescaled vertical line, and on vertical lines the
-limits agree by `tendsto_sub_vertical`. -/
+/-- *The value of a primitive at a cusp is well defined.* Two rational matrices of positive
+determinant sending $`\infty` to the same cusp give the same limit: they differ by an upper
+triangular matrix, which carries the imaginary axis to a rescaled vertical line, and on vertical
+lines the limits agree by {name}`tendsto_sub_vertical`. -/
 private theorem axisLimit_eq_of_smul_infty_eq (hΦ : ∀ τ : ℍ, HasDerivAt Φ (F τ) τ)
     (hF : MDiff F)
     (hint : ∀ g : GL (Fin 2) ℚ, 0 < (g : Matrix (Fin 2) (Fin 2) ℚ).det →
@@ -256,9 +272,10 @@ private theorem axisLimit_eq_of_smul_infty_eq (hΦ : ∀ τ : ℍ, HasDerivAt Φ
     simp [hsmul t ht]
   · simp
 
-/-- **The geodesic integral as a difference of values of a primitive.** For `g` of positive
-determinant, the integral of `F(z) dz` from `g • 0` to `g • ∞` is the limit of the primitive at
-`g • ∞` minus its limit at `g • 0`, the latter read along the reversed axis through `g S`. -/
+/-- *The geodesic integral as a difference of values of a primitive.* For {lean}`g` of positive
+determinant, the integral of $`F(z) dz` from $`g \cdot 0` to $`g \cdot \infty` is the limit of the
+primitive at $`g \cdot \infty` minus its limit at $`g \cdot 0`, the latter read along the reversed
+axis through $`g S`. -/
 private theorem geodesicIntegral_eq_axisLimit_sub (hΦ : ∀ τ : ℍ, HasDerivAt Φ (F τ) τ)
     (hint : ∀ g : GL (Fin 2) ℚ, 0 < (g : Matrix (Fin 2) (Fin 2) ℚ).det →
       IntegrableOn (resToImagAxis (F ∣[(2 : ℤ)] g)) (Ici 1))
@@ -316,19 +333,21 @@ end CuspValues
 /-! ### Integrals between cusps -/
 
 open scoped Classical in
-/-- The integral `∫_a^b F(z) dz` of the one-form `F(z) dz` along the hyperbolic geodesic from the
-cusp `a` to the cusp `b` of `ℙ¹(ℚ)`. For `a ≠ b` it is `g.geodesicIntegral F` for any rational
-matrix `g` of positive determinant with `g • 0 = a` and `g • ∞ = b`, the choice not mattering
-(`cuspIntegral_smul_zero_smul_infty`); for `a = b` it is `0`. Both endpoints are improper, and,
-as for `Matrix.GeneralLinearGroup.geodesicIntegral`, the value is `0` when the integrand is not
-integrable. -/
+/-- The integral $`\int_a^b F(z) dz` of the one-form $`F(z) dz` along the hyperbolic geodesic from
+the cusp {lean}`a` to the cusp {lean}`b` of $`\mathbb{P}^1(\mathbb{Q})`. For $`a \ne b` it is
+{name}`Matrix.GeneralLinearGroup.geodesicIntegral` of $`g` and $`F` for any rational matrix $`g` of
+positive determinant with $`g \cdot 0 = a` and $`g \cdot \infty = b`, the choice not mattering
+({forward}`cuspIntegral_smul_zero_smul_infty`); for $`a = b` it is $`0`. Both endpoints are
+improper, and, as for {name}`Matrix.GeneralLinearGroup.geodesicIntegral`, the value is $`0` when the
+integrand is not integrable. -/
 noncomputable def cuspIntegral (F : ℍ → ℂ) (a b : OnePoint ℚ) : ℂ :=
   if h : ∃ g : GL (Fin 2) ℚ, 0 < (g : Matrix (Fin 2) (Fin 2) ℚ).det ∧
       g • ((0 : ℚ) : OnePoint ℚ) = a ∧ g • (∞ : OnePoint ℚ) = b then
     h.choose.geodesicIntegral F
   else 0
 
-/-- The integral between the cusps `g • 0` and `g • ∞` is the geodesic integral along `g`. -/
+/-- The integral between the cusps $`g \cdot 0` and $`g \cdot \infty` is the geodesic integral along
+{lean}`g`. -/
 theorem cuspIntegral_smul_zero_smul_infty (F : ℍ → ℂ) {g : GL (Fin 2) ℚ}
     (hg : 0 < (g : Matrix (Fin 2) (Fin 2) ℚ).det) :
     cuspIntegral F (g • ((0 : ℚ) : OnePoint ℚ)) (g • ∞) = g.geodesicIntegral F := by
@@ -346,7 +365,7 @@ theorem cuspIntegral_same (F : ℍ → ℂ) (a : OnePoint ℚ) : cuspIntegral F 
   rintro ⟨g, -, h₀, hinf⟩
   exact OnePoint.coe_ne_infty _ (smul_left_cancel g (h₀.trans hinf.symm))
 
-/-- Reversing the orientation changes the sign: `∫_b^a F(z) dz = -∫_a^b F(z) dz`. -/
+/-- Reversing the orientation changes the sign: $`\int_b^a F(z) dz = -\int_a^b F(z) dz`. -/
 theorem cuspIntegral_symm (F : ℍ → ℂ) (a b : OnePoint ℚ) :
     cuspIntegral F b a = -cuspIntegral F a b := by
   rcases eq_or_ne a b with rfl | hab
@@ -360,9 +379,9 @@ theorem cuspIntegral_symm (F : ℍ → ℂ) (a b : OnePoint ℚ) :
   rw [cuspIntegral_smul_zero_smul_infty F hg, ← h₀, ← hinf,
     cuspIntegral_smul_zero_smul_infty F (det_mul_mapGL_S_pos hg), geodesicIntegral_mul_S]
 
-/-- **The substitution `z ↦ γ • z`**: for `γ` of positive determinant, the integral of the
-pulled-back one-form `(F ∣[2] γ)(z) dz` from `a` to `b` is the integral of `F(z) dz` from `γ • a`
-to `γ • b`. -/
+/-- *The substitution $`z \mapsto \gamma \cdot z`*: for {lean}`γ` of positive determinant, the
+integral of the pulled-back one-form $`(F \mid[2] \gamma)(z) dz` from {lean}`a` to {lean}`b` is the
+integral of $`F(z) dz` from $`\gamma \cdot a` to $`\gamma \cdot b`. -/
 theorem cuspIntegral_slash (F : ℍ → ℂ) {γ : GL (Fin 2) ℚ}
     (hγ : 0 < (γ : Matrix (Fin 2) (Fin 2) ℚ).det) (a b : OnePoint ℚ) :
     cuspIntegral (F ∣[(2 : ℤ)] γ) a b = cuspIntegral F (γ • a) (γ • b) := by
@@ -376,15 +395,16 @@ theorem cuspIntegral_slash (F : ℍ → ℂ) {γ : GL (Fin 2) ℚ}
   rw [← mul_smul, ← mul_smul, cuspIntegral_smul_zero_smul_infty _ hg,
     cuspIntegral_smul_zero_smul_infty _ hγg, geodesicIntegral_mul]
 
-/-- **The substitution `z ↦ D • z` for a matrix of negative determinant**: for `D ∈ GL(2, ℚ)` with
-`det D < 0` and all cusps `a`, `b`,
-`∫_a^b (F ∣[2] D)(z) dz = -conj (∫_{D • a}^{D • b} F(z) dz)`.
-For the reflection `J = diag(-1, 1)` (`TauCeti.UpperHalfPlane.ratJ`), which acts on `ℍ` by
-`z ↦ w = -conj z` and on the cusps by `x ↦ -x`, the geodesic from `a` to `b` is carried to the
-geodesic from `J • a` to `J • b`, run through in the same order. The slash
-`(F ∣[2] J)(z) = conj (F (-conj z))` conjugates the integrand, and the minus sign comes from
-`dw = -conj (dz)`. A general `D` is `(D J) J` with `0 < det (D J)`, which reduces it to `J` and
-`TauCeti.cuspIntegral_slash`. No integrability is needed: both sides vanish together. -/
+/-- *The substitution $`z \mapsto D \cdot z` for a matrix of negative determinant*: for
+$`D \in \operatorname{GL}(2, \mathbb{Q})` with $`\det D < 0` and all cusps {lean}`a`, {lean}`b`,
+$`\int_a^b (F \mid[2] D)(z) dz = -\overline{\int_{D \cdot a}^{D \cdot b} F(z) dz}`. For the
+reflection $`J = \operatorname{diag}(-1, 1)` ({name}`TauCeti.UpperHalfPlane.ratJ`), which acts on
+$`\mathbb{H}` by $`z \mapsto w = -\overline{z}` and on the cusps by $`x \mapsto -x`, the geodesic
+from {lean}`a` to {lean}`b` is carried to the geodesic from $`J \cdot a` to $`J \cdot b`, run
+through in the same order. The slash $`(F \mid[2] J)(z) = \overline{F(-\overline{z})}` conjugates
+the integrand, and the minus sign comes from $`dw = -\overline{dz}`. A general {lean}`D` is
+$`(D J) J` with $`0 < \det(D(J))`, which reduces it to {name}`J` and
+{name}`TauCeti.cuspIntegral_slash`. No integrability is needed: both sides vanish together. -/
 theorem cuspIntegral_slash_of_det_neg (F : ℍ → ℂ) {D : GL (Fin 2) ℚ}
     (hD : (D : Matrix (Fin 2) (Fin 2) ℚ).det < 0) (a b : OnePoint ℚ) :
     cuspIntegral (F ∣[(2 : ℤ)] D) a b = -conj (cuspIntegral F (D • a) (D • b)) := by
@@ -403,8 +423,8 @@ theorem cuspIntegral_slash_of_det_neg (F : ℍ → ℂ) {D : GL (Fin 2) ℚ}
   simp [mul_smul]
 
 /-- The integral between cusps is homogeneous under scalar multiplication of the integrand:
-`∫_a^b c F(z) dz = c ∫_a^b F(z) dz`. Additivity in the integrand needs integrability, and holds
-under the hypotheses of `TauCeti.cuspIntegral_add`. -/
+$`\int_a^b c F(z) dz = c \int_a^b F(z) dz`. Additivity in the integrand needs integrability, and
+holds under the hypotheses of {forward}`TauCeti.cuspIntegral_add`. -/
 theorem cuspIntegral_smul (c : ℂ) (F : ℍ → ℂ) (a b : OnePoint ℚ) :
     cuspIntegral (c • F) a b = c * cuspIntegral F a b := by
   rcases eq_or_ne a b with rfl | hab
@@ -419,10 +439,11 @@ theorem cuspIntegral_smul (c : ℂ) (F : ℍ → ℂ) (a b : OnePoint ℚ) :
 theorem cuspIntegral_zero (a b : OnePoint ℚ) : cuspIntegral (0 : ℍ → ℂ) a b = 0 := by
   simpa only [zero_smul, zero_mul] using cuspIntegral_smul 0 (0 : ℍ → ℂ) a b
 
-/-- Every rational matrix `g` can be replaced by one of positive determinant with the same
-cusps `g • 0` and `g • ∞`, namely `g` itself or `g * diag(-1, 1)`, and integrability of the
-restriction of `F ∣[2] g` to the imaginary axis is preserved, because `diag(-1, 1)` acts on it as
-complex conjugation. -/
+/-- Every rational matrix {lean}`g` can be replaced by one of positive determinant with the same
+cusps $`g \cdot 0` and $`g \cdot \infty`, namely {lean}`g` itself or
+$`g \cdot \operatorname{diag}(-1, 1)`, and integrability of the restriction of $`F \mid[2] g` to the
+imaginary axis is preserved, because $`\operatorname{diag}(-1, 1)` acts on it as complex
+conjugation. -/
 private lemma exists_pos_det (g : GL (Fin 2) ℚ) :
     ∃ g' : GL (Fin 2) ℚ, 0 < (g' : Matrix (Fin 2) (Fin 2) ℚ).det ∧
       g' • ((0 : ℚ) : OnePoint ℚ) = g • ((0 : ℚ) : OnePoint ℚ) ∧ g' • (∞ : OnePoint ℚ) = g • ∞ ∧
@@ -441,9 +462,10 @@ private lemma exists_pos_det (g : GL (Fin 2) ℚ) :
     rw [h]
     exact (Complex.conjCLE.integrable_comp_iff).2 hF
 
-/-- The integral between the cusps `g • 0` and `g • ∞` is additive in the integrand when both
-integrands are integrable along the geodesic `g`. The matrix `g` may have negative determinant:
-the integrals only depend on the cusps, which `g * diag(-1, 1)` has as well. -/
+/-- The integral between the cusps $`g \cdot 0` and $`g \cdot \infty` is additive in the integrand
+when both integrands are integrable along the geodesic {lean}`g`. The matrix {lean}`g` may have
+negative determinant: the integrals only depend on the cusps, which
+$`g \cdot \operatorname{diag}(-1, 1)` has as well. -/
 theorem cuspIntegral_add {F G : ℍ → ℂ} {g : GL (Fin 2) ℚ}
     (hF : IntegrableOn (resToImagAxis (F ∣[(2 : ℤ)] g)) (Ioi 0))
     (hG : IntegrableOn (resToImagAxis (G ∣[(2 : ℤ)] g)) (Ioi 0)) :
@@ -454,9 +476,9 @@ theorem cuspIntegral_add {F G : ℍ → ℂ} {g : GL (Fin 2) ℚ}
   rw [← h₀, ← hinf, cuspIntegral_smul_zero_smul_infty _ hg, cuspIntegral_smul_zero_smul_infty _ hg,
     cuspIntegral_smul_zero_smul_infty _ hg, geodesicIntegral_add g' (hint _ hF) (hint _ hG)]
 
-/-- The integral between the cusps `g • 0` and `g • ∞` commutes with finite sums of integrands
-that are integrable along the geodesic `g`. The matrix `g` may have negative determinant, as for
-`TauCeti.cuspIntegral_add`. -/
+/-- The integral between the cusps $`g \cdot 0` and $`g \cdot \infty` commutes with finite sums of
+integrands that are integrable along the geodesic {lean}`g`. The matrix {lean}`g` may have negative
+determinant, as for {name}`TauCeti.cuspIntegral_add`. -/
 theorem cuspIntegral_sum {ι : Type*} (s : Finset ι) {F : ι → ℍ → ℂ} {g : GL (Fin 2) ℚ}
     (hF : ∀ i ∈ s, IntegrableOn (resToImagAxis (F i ∣[(2 : ℤ)] g)) (Ioi 0)) :
     cuspIntegral (∑ i ∈ s, F i) (g • ((0 : ℚ) : OnePoint ℚ)) (g • ∞) =
@@ -470,10 +492,10 @@ theorem cuspIntegral_sum {ι : Type*} (s : Finset ι) {F : ι → ℍ → ℂ} {
   simp only [cuspIntegral_smul_zero_smul_infty _ hg, geodesicIntegral_def, hres, Finset.sum_apply]
   rw [integral_finsetSum s fun i hi ↦ hint (F i) (hF i hi), Finset.mul_sum]
 
-/-- **The values of a primitive at the cusps.** Under the hypotheses of
-`TauCeti.cuspIntegral_add_adjacent`, a primitive `Φ` of `F` has a value `V x` at each cusp `x`,
-its limit along any geodesic ending at `x`, and every integral between cusps is the difference of
-these values at its endpoints. -/
+/-- *The values of a primitive at the cusps.* Under the hypotheses of
+{forward}`TauCeti.cuspIntegral_add_adjacent`, a primitive {lean}`Φ` of {lean}`F` has a value $`V(x)`
+at each cusp $`x`, its limit along any geodesic ending at $`x`, and every integral between cusps is
+the difference of these values at its endpoints. -/
 private theorem exists_cuspValue {F : ℍ → ℂ} {Φ : ℂ → ℂ} (hΦ : ∀ τ : ℍ, HasDerivAt Φ (F τ) τ)
     (hF : MDiff F)
     (hint : ∀ g : GL (Fin 2) ℚ, 0 < (g : Matrix (Fin 2) (Fin 2) ℚ).det →
@@ -498,13 +520,14 @@ private theorem exists_cuspValue {F : ℍ → ℂ} {Φ : ℂ → ℂ} (hΦ : ∀
   rw [cuspIntegral_smul_zero_smul_infty F hg, geodesicIntegral_eq_axisLimit_sub hΦ hint hg,
     hV g hg, hV _ (det_mul_mapGL_S_pos hg), mul_smul, mapGL_S_smul_infty]
 
-/-- **Additivity of integrals between cusps**: `∫_a^b F(z) dz + ∫_b^c F(z) dz = ∫_a^c F(z) dz`
-for a holomorphic `F` whose weight-`2` slashes by rational matrices of positive determinant are
-integrable near `i∞` along the imaginary axis and tend to `0` at `i∞` uniformly on vertical
-strips. These are the conditions under which the integrals along the three sides of the ideal
-triangle with vertices `a`, `b`, `c` are computed by a primitive `Φ` of `F`: each is the difference
-of the limits of `Φ` at its two endpoints, and the limit of `Φ` at a cusp does not depend on the
-geodesic along which the cusp is approached. -/
+/-- *Additivity of integrals between cusps*:
+$`\int_a^b F(z) dz + \int_b^c F(z) dz = \int_a^c F(z) dz` for a holomorphic {lean}`F` whose
+weight-$`2` slashes by rational matrices of positive determinant are integrable near $`i\infty`
+along the imaginary axis and tend to $`0` at $`i\infty` uniformly on vertical strips. These are the
+conditions under which the integrals along the three sides of the ideal triangle with vertices
+{lean}`a`, {lean}`b`, {lean}`c` are computed by a primitive $`\Phi` of {lean}`F`: each is the
+difference of the limits of $`\Phi` at its two endpoints, and the limit of $`\Phi` at a cusp does
+not depend on the geodesic along which the cusp is approached. -/
 theorem cuspIntegral_add_adjacent {F : ℍ → ℂ} (hF : MDiff F)
     (hint : ∀ g : GL (Fin 2) ℚ, 0 < (g : Matrix (Fin 2) (Fin 2) ℚ).det →
       IntegrableOn (resToImagAxis (F ∣[(2 : ℤ)] g)) (Ici 1))
@@ -517,12 +540,12 @@ theorem cuspIntegral_add_adjacent {F : ℍ → ℂ} (hF : MDiff F)
   rw [key, key, key]
   ring
 
-/-! ### Integrals from a point of `ℍ` to `i∞` -/
+/-! ### Integrals from a point of $`\mathbb{H}` to $`i\infty` -/
 
-/-- The integral of `G(z) dz` along the vertical ray from `τ` to `i∞` is the difference of the
-limit `L` of a primitive `Ψ` at `i∞` and its value at `τ`, when `G` is integrable along the ray
-and tends to `0` at `i∞` uniformly on vertical strips, so that the limit of `Ψ` along the ray is
-its limit `L` along the imaginary axis. -/
+/-- The integral of $`G(z) dz` along the vertical ray from {lean}`τ` to $`i\infty` is the difference
+of the limit {lean}`L` of a primitive {lean}`Ψ` at $`i\infty` and its value at {lean}`τ`, when
+{lean}`G` is integrable along the ray and tends to $`0` at $`i\infty` uniformly on vertical strips,
+so that the limit of {lean}`Ψ` along the ray is its limit {lean}`L` along the imaginary axis. -/
 private theorem integral_Ioi_eq_sub {Ψ : ℂ → ℂ} {G : ℍ → ℂ}
     (hΨ : ∀ τ : ℍ, HasDerivAt Ψ (G τ) τ) (hGc : Continuous G)
     (hdecay : ∀ a b : ℝ, Tendsto G (atImInfty ⊓ 𝓟 {τ | τ.re ∈ Icc a b}) (𝓝 0)) {L : ℂ}
@@ -546,8 +569,8 @@ private theorem integral_Ioi_eq_sub {Ψ : ℂ → ℂ} {G : ℍ → ℂ}
     (hray.mul_const I) hlim
   simpa using h
 
-/-- Integrability of `F` along the vertical ray from `i` is integrability along the imaginary axis
-near `i∞`: both are integrals of `t ↦ F(i t)` over `t > 1`. -/
+/-- Integrability of {lean}`F` along the vertical ray from $`i` is integrability along the imaginary
+axis near $`i\infty`: both are integrals of $`t \mapsto F(i t)` over $`t > 1`. -/
 theorem integrableOn_resToImagAxis_Ici_of_integrableOn_ray {F : ℍ → ℂ}
     (h : IntegrableOn (fun t : ℝ ↦ F (ofComplex (UpperHalfPlane.I + t * I))) (Ioi 0)) :
     IntegrableOn (resToImagAxis F) (Ici 1) := by
@@ -566,10 +589,11 @@ theorem integrableOn_resToImagAxis_Ici_of_integrableOn_ray {F : ℍ → ℂ}
   push_cast
   ring
 
-/-- **The integral to `i∞` is a primitive of `-F`.** Let `F` be holomorphic on `ℍ`, integrable along
-every vertical ray, and tending to `0` at `i∞` uniformly on vertical strips. Then
-`τ ↦ ∫_τ^{i∞} F(z) dz`, along the vertical ray from `τ`, has complex derivative `-F(τ)`: it is the
-limit of a primitive of `F` at `i∞` minus its value at `τ`. -/
+/-- *The integral to $`i\infty` is a primitive of $`-F`.* Let {lean}`F` be holomorphic on
+$`\mathbb{H}`, integrable along every vertical ray, and tending to $`0` at $`i\infty` uniformly on
+vertical strips. Then $`\tau \mapsto \int_\tau^{i\infty} F(z) dz`, along the vertical ray from
+{lean}`τ`, has complex derivative $`-F(\tau)`: it is the limit of a primitive of {lean}`F` at
+$`i\infty` minus its value at {lean}`τ`. -/
 theorem hasDerivAt_integral_Ioi_ofComplex_add_mul_I {F : ℍ → ℂ} (hF : MDiff F)
     (hdecay : ∀ a b : ℝ, Tendsto F (atImInfty ⊓ 𝓟 {τ | τ.re ∈ Icc a b}) (𝓝 0))
     (hray : ∀ τ : ℍ, IntegrableOn (fun t : ℝ ↦ F (ofComplex (τ + t * I))) (Ioi 0)) (τ : ℍ) :
@@ -581,17 +605,18 @@ theorem hasDerivAt_integral_Ioi_ofComplex_add_mul_I {F : ℍ → ℂ} (hF : MDif
   filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.coe_im_pos] with z hz
   exact integral_Ioi_eq_sub hΦ hF.continuous hdecay hL ⟨z, hz⟩ (hray ⟨z, hz⟩)
 
-/-- **The substitution `z ↦ g • z` in an integral from a point of `ℍ` to `i∞`.** For `g` a
-rational matrix of positive determinant and `τ ∈ ℍ`,
+/-- *The substitution $`z \mapsto g \cdot z` in an integral from a point of $`\mathbb{H}` to
+$`i\infty`.* For {lean}`g` a rational matrix of positive determinant and $`\tau \in \mathbb{H}`,
 
-`∫_τ^{i∞} (F ∣[2] g)(z) dz = ∫_{g • τ}^{i∞} F(z) dz + ∫_{i∞}^{g • ∞} F(z) dz`,
+$`\int_\tau^{i\infty} (F \mid[2] g)(z) dz = \int_{g \cdot \tau}^{i\infty} F(z) dz + \int_{i\infty}^{g \cdot \infty} F(z) dz`,
 
-the integrals from `τ` and from `g • τ` taken along the vertical rays `z = τ + i t` and
-`z = g • τ + i t`, `t > 0`, and the last along the geodesic between the two cusps. The left side
-is the integral of `F(z) dz` along the image under `g` of the vertical ray from `τ`, which ends at
-the cusp `g • ∞`, and the identity is Cauchy's theorem for the triangle with vertices `g • τ`,
-`g • ∞` and `i∞`. The hypotheses on `F` are those of `TauCeti.cuspIntegral_add_adjacent`, and
-the two vertical integrands are assumed integrable. -/
+the integrals from {lean}`τ` and from $`g \cdot \tau` taken along the vertical rays
+$`z = \tau + i t` and $`z = g \cdot \tau + i t`, $`t > 0`, and the last along the geodesic between
+the two cusps. The left side is the integral of $`F(z) dz` along the image under {lean}`g` of the
+vertical ray from {lean}`τ`, which ends at the cusp $`g \cdot \infty`, and the identity is Cauchy's
+theorem for the triangle with vertices $`g \cdot \tau`, $`g \cdot \infty` and $`i\infty`. The
+hypotheses on {lean}`F` are those of {name}`TauCeti.cuspIntegral_add_adjacent`, and the two vertical
+integrands are assumed integrable. -/
 theorem integral_Ioi_slash_eq_add_cuspIntegral {F : ℍ → ℂ} (hF : MDiff F)
     (hint : ∀ g : GL (Fin 2) ℚ, 0 < (g : Matrix (Fin 2) (Fin 2) ℚ).det →
       IntegrableOn (resToImagAxis (F ∣[(2 : ℤ)] g)) (Ici 1))

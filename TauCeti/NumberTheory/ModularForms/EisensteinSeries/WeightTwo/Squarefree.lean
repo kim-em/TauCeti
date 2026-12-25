@@ -9,15 +9,18 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Bound
 public import TauCeti.NumberTheory.ModularForms.Cusps.Squarefree
 import TauCeti.NumberTheory.ModularForms.SturmBound
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight-two cusp–Eisenstein decomposition at squarefree level
 
-For squarefree `N`, the corrected series `E₂(z) - d E₂(dz)`, indexed by divisors `d > 1`
-of `N`, span a complement to `S₂(Γ₀(N))` in `M₂(Γ₀(N))`. Thus every weight-two form is a
-unique sum of a cusp form and a linear combination of these corrected series, and the
-codimension of the cusp space is the number of divisors of `N` minus one, as stated in
-`TauCeti.finrank_weight_two_Gamma0_of_squarefree`.
+For squarefree $`N`, the corrected series $`E_2(z) - d E_2(dz)`, indexed by divisors $`d > 1` of
+$`N`, span a complement to $`S_2(\Gamma_0(N))` in $`M_2(\Gamma_0(N))`. Thus every weight-two form is
+a unique sum of a cusp form and a linear combination of these corrected series, and the codimension
+of the cusp space is the number of divisors of $`N` minus one, as stated in
+{forward}`TauCeti.finrank_weight_two_Gamma0_of_squarefree`.
 
 The boundary vectors of the corrected series are already known to be independent.
 At squarefree level there is one cusp per divisor, and the residue relation cuts the
@@ -26,10 +29,10 @@ No dimension formula for the compactified modular curve is used.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §4.6.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §4.6.
 
-The construction uses `correctedE2AtLevel`, its boundary independence theorem, and the
-width-weighted weight-two residue relation.
+The construction uses {forward_lean (ns := TauCeti.EisensteinSeries)}`correctedE2AtLevel`, its
+boundary independence theorem, and the width-weighted weight-two residue relation.
 -/
 
 public noncomputable section
@@ -42,7 +45,7 @@ namespace TauCeti.EisensteinSeries
 variable {N : ℕ}
 
 /-- At squarefree level, the corrected weight-two Eisenstein series and the cusp forms are
-complementary in the full modular-form space. This includes `N = 1`, when the Eisenstein span
+complementary in the full modular-form space. This includes $`N = 1`, when the Eisenstein span
 and the entire weight-two space are both zero. -/
 theorem isCompl_span_correctedE2AtLevel_cuspFormSubmodule_of_squarefree (hN : Squarefree N) :
     IsCompl (Submodule.span ℂ (Set.range (correctedE2AtLevel N)))
@@ -75,9 +78,11 @@ end TauCeti.EisensteinSeries
 
 namespace TauCeti
 
-/-- At squarefree level, weight-two modular forms have dimension `τ(N) - 1` more than cusp
-forms, where `τ(N)` is the number of positive divisors of `N`. For prime `N`, this difference
-is one, as in `ModularForm.finrank_weight_two_Gamma0_prime`; for `N = 1`, it is zero. -/
+/-- At squarefree level, weight-two modular forms have dimension $`\tau(N) - 1` more than cusp
+forms, where $`\tau(N)` is the number of positive divisors of {lean}`N`. For prime {lean}`N`, this
+difference is one, as in
+{name (scope := "TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Prime")}`TauCeti.ModularForm.finrank_weight_two_Gamma0_prime`;
+for $`N = 1`, it is zero. -/
 theorem finrank_weight_two_Gamma0_of_squarefree {N : ℕ} (hN : Squarefree N) :
     Module.finrank ℂ (ModularForm ((Gamma0 N).map (mapGL ℝ)) 2) =
       Module.finrank ℂ (CuspForm ((Gamma0 N).map (mapGL ℝ)) 2) +

@@ -16,106 +16,147 @@ import TauCeti.Algebra.Group.Semiconj
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
 import TauCeti.RingTheory.PowerSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diamond operators and modular forms with character
 
-The diamond operators `⟨d⟩` on modular and cusp forms for `Γ₁(N)`, and the nebentypus
-character spaces `M_k(Γ₁(N), χ)` and `S_k(Γ₁(N), χ)` they cut out.
+The diamond operators $`\langle d\rangle` on modular and cusp forms for $`\Gamma_1(N)`, and the
+nebentypus character spaces $`M_k(\Gamma_1(N), \chi)` and $`S_k(\Gamma_1(N), \chi)` they cut out.
 
-Since `Γ₁(N)` is normal in `Γ₀(N)` with quotient `(ZMod N)ˣ` (via the lower-right entry, the
-map `CongruenceSubgroup.Gamma0Map`), slashing by any lift of `d ∈ (ZMod N)ˣ` is a well-defined
-linear endomorphism of `M_k(Γ₁(N))` and of `S_k(Γ₁(N))`: the diamond operator `⟨d⟩`, packaged
-as monoid homomorphisms `diamondOpHom` and `diamondOpCuspHom` into the endomorphism algebras.
-The character space `modFormCharSpace k χ` (resp. `cuspFormCharSpace k χ`) is the simultaneous
-`χ`-eigenspace of the diamond operators, a `Submodule` of Mathlib's `ModularForm` — not a new
-bundled type — and membership in it is equivalent to the classical nebentypus transformation
-law `f ∣[k] γ = χ(d_γ) • f` for `γ ∈ Γ₀(N)` (`mem_modFormCharSpace_iff_nebentypus`).
+Since $`\Gamma_1(N)` is normal in $`\Gamma_0(N)` with quotient {forward_lean}`(ZMod N)ˣ` (via the
+lower-right entry, the map {name}`CongruenceSubgroup.Gamma0Map`), slashing by any lift of $`d` in
+{forward_lean}`(ZMod N)ˣ` is a well-defined linear endomorphism of $`M_k(\Gamma_1(N))` and of
+$`S_k(\Gamma_1(N))`: the diamond operator $`\langle d\rangle`, packaged as monoid homomorphisms
+{forward (full := TauCeti.diamondOpHom)}`diamondOpHom` and
+{forward (full := TauCeti.diamondOpCuspHom)}`diamondOpCuspHom` into the endomorphism algebras. The
+character space {forward_lean (ns := TauCeti.CuspForm)}`modFormCharSpace k χ` (resp.
+{forward_lean (ns := TauCeti.CuspForm)}`cuspFormCharSpace k χ`) is the simultaneous
+$`\chi`-eigenspace of the diamond operators, a {name}`Submodule` of Mathlib's {name}`ModularForm` —
+not a new bundled type — and membership in it is equivalent to the classical nebentypus
+transformation law $`f \mid[k] \gamma = \chi(d_{\gamma}) \cdot f` for $`\gamma \in \Gamma_0(N)`
+({forward (full := TauCeti.mem_modFormCharSpace_iff_nebentypus)}`mem_modFormCharSpace_iff_nebentypus`).
 
 Since the diamond operators preserve the cusp forms, any complement of the cusp forms in
-`M_k(Γ₁(N))` that is stable under the diamond operators has a projection commuting with them,
-and therefore splits each nebentypus space `M_k(N, χ)` against the image of `S_k(N, χ)`.
+$`M_k(\Gamma_1(N))` that is stable under the diamond operators has a projection commuting with them,
+and therefore splits each nebentypus space $`M_k(N, \chi)` against the image of $`S_k(N, \chi)`.
 
-Ported from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/HeckeRIngs/GL2/Gamma1Pair.lean`, Chris Birkbeck). The character spaces are
-eigenspaces inside a `Submodule`, not a re-founded slash action with a built-in character. The
-Hecke pair `(Γ₁(N), Δ₁(N))` from the same source file is not ported here.
+Ported from the AINTLIB LeanModularForms project
+([LeanModularForms/HeckeRIngs/GL2/Gamma1Pair.lean][Gamma1Pair], Chris Birkbeck). The character
+spaces are eigenspaces inside a {name}`Submodule`, not a re-founded slash action with a built-in
+character. The Hecke pair $`(\Gamma_1(N), \Delta_1(N))` from the same source file is not ported
+here.
 
 ## Main definitions
 
-* `(CongruenceSubgroup.Gamma0Map N).toHomUnits` (Mathlib): the lower-right entry as a
-  `Γ₀(N) →* (ZMod N)ˣ`.
-* `diamondOp`/`diamondOpCusp`: the diamond operator `⟨d⟩` for `d : (ZMod N)ˣ`, a linear
-  endomorphism of `ModularForm ((Gamma1 N).map (mapGL ℝ)) k` resp. `CuspForm _ k`, evaluated
-  by `coe_diamondOp`/`coe_diamondOpCusp` as slashing by any representative.
-* `diamondOpHom`/`diamondOpCuspHom`: the diamond operators as monoid homomorphisms into the
-  endomorphism algebras.
-* `diamondOpNat`/`diamondOpCuspNat`: the same operator indexed by a natural number, `⟨n⟩` of
-  Diamond–Shurman §5.3, extended by zero when `n` is not coprime to `N`.
-* `modFormCharSpace`/`cuspFormCharSpace`: the nebentypus character spaces `M_k(Γ₁(N), χ)` and
-  `S_k(Γ₁(N), χ)`, cut out as simultaneous diamond eigenspaces.
-* `functionCharSpace`: the `χ`-invariant functions `ℍ → ℂ` for `Γ₀(N)`, the nebentypus relation
-  on plain functions.
+* {forward_lean}`(CongruenceSubgroup.Gamma0Map N).toHomUnits` (Mathlib): the lower-right entry as a
+  monoid homomorphism from $`\Gamma_0(N)` to {forward_lean}`(ZMod N)ˣ`.
+* {forward (full := TauCeti.diamondOp)}`diamondOp` and
+  {forward (full := TauCeti.diamondOpCusp)}`diamondOpCusp`:
+  the diamond operator $`\langle d\rangle` for $`d` in {forward_lean}`(ZMod N)ˣ`, a linear
+  endomorphism of
+  {forward_lean}`ModularForm ((CongruenceSubgroup.Gamma1 N).map (Matrix.SpecialLinearGroup.mapGL ℝ)) k`
+  resp. {forward_lean}`CuspForm _ k`, evaluated by
+  {forward (full := TauCeti.coe_diamondOp)}`coe_diamondOp` and
+  {forward (full := TauCeti.coe_diamondOpCusp)}`coe_diamondOpCusp`
+  as slashing by any representative.
+* {forward (full := TauCeti.diamondOpHom)}`diamondOpHom` and
+  {forward (full := TauCeti.diamondOpCuspHom)}`diamondOpCuspHom`:
+  the diamond operators as monoid homomorphisms into the endomorphism algebras.
+* {forward (full := TauCeti.diamondOpNat)}`diamondOpNat` and
+  {forward (full := TauCeti.diamondOpCuspNat)}`diamondOpCuspNat`:
+  the same operator indexed by a natural number, $`\langle n\rangle` of Diamond–Shurman §5.3,
+  extended by zero when $`n` is not coprime to $`N`.
+* {forward (full := TauCeti.modFormCharSpace)}`modFormCharSpace` and
+  {forward (full := TauCeti.cuspFormCharSpace)}`cuspFormCharSpace`:
+  the nebentypus character spaces $`M_k(\Gamma_1(N), \chi)` and $`S_k(\Gamma_1(N), \chi)`, cut out
+  as simultaneous diamond eigenspaces.
+* {forward (full := TauCeti.functionCharSpace)}`functionCharSpace`: the $`\chi`-invariant functions
+  $`\mathbb{H} \to \mathbb{C}` for $`\Gamma_0(N)`, the nebentypus relation on plain functions.
 
 ## Main results
 
-* `TauCeti.CuspForm.qExpansion_diamondOpCusp_of_mem_cuspFormCharSpace`: each diamond operator
-  scales the full series of a character eigenform at every positive strict period.
-* `mem_modFormCharSpace_iff_nebentypus`/`mem_cuspFormCharSpace_iff_nebentypus`: membership in the
-  character space is the classical nebentypus relation `f ∣[k] g = χ(d_g) • f` for all
-  `g ∈ Γ₀(N)`.
-* `coe_mem_functionCharSpace_iff`, `coe_mem_functionCharSpace_iff_mem_cuspFormCharSpace`: a
-  modular or cusp form has nebentypus `χ` exactly when its underlying function lies in
-  `functionCharSpace k χ`.
-* `slash_mapGL_eq_smul_of_mem_functionCharSpace`,
-  `slash_mapGL_eq_self_of_mem_functionCharSpace_of_mem_Gamma1`,
-  `slash_eq_self_of_mem_functionCharSpace`,
-  `slash_mapGL_eq_of_mem_functionCharSpace_of_dvd_sub`: a `χ`-invariant function is scaled by
-  `χ(d_g)` under `g ∈ Γ₀(N)`, is invariant under `Γ₁(N)`, also read in `GL(2, ℝ)`, and so has a
-  slash by a matrix of `SL(2, ℤ)` that depends only on the lower row modulo `N`.
-* `slash_mapGL_eq_diamondOpNat`/`slash_mapGL_eq_diamondOpCuspNat`: rational slashing by a
-  suitable `Γ₀(N)` representative is the corresponding natural-indexed diamond operator;
-  `slash_mapGL_gamma0Twist_eq_diamondOpNat` and its cusp counterpart specialize to the explicit
-  Bézout representative.
-* `cuspToModFormCharSpace`: the inclusion `S_k(N, χ) → M_k(N, χ)` that the coercion induces,
-  along which a statement about modular forms specialises to cusp forms.
-* `diamondOp_coe_cuspForm`, `coe_mem_modFormCharSpace_iff`: the diamond operators, and hence the
-  character spaces, commute with the coercion `S_k(Γ₁(N)) → M_k(Γ₁(N))`; a cusp form is a
-  `χ`-form exactly when the modular form underlying it is.
-* `diamondOpNat_apply_of_mem_modFormCharSpace`, `diamondOpCuspNat_apply_of_mem_cuspFormCharSpace`:
-  natural-number diamond operators act by `χ(n)` when `n` is coprime to `N` and vanish otherwise on
-  `M_k(Γ₁(N), χ)` and `S_k(Γ₁(N), χ)`.
-* `eq_of_mem_modFormCharSpace_of_ne_zero`, `eq_of_mem_cuspFormCharSpace_of_ne_zero`: a nonzero
-  modular or cusp form determines its nebentypus.
-* `slash_mapGL_eq_self_of_comp_of_mem_modFormCharSpace`,
-  `slash_mapGL_eq_self_of_comp_of_mem_cuspFormCharSpace`: a matrix of `Γ₀(N)` whose lower-right
-  entry is `1` modulo a divisor `M` acts trivially on a form whose character is pulled back from
-  modulus `M`.
-* `mem_range_cuspToModFormCharSpace_iff`: the image of `S_k(N, χ)` in `M_k(N, χ)` consists of the
-  forms of nebentypus `χ` that are cusp forms.
-* `commute_projection_diamondOp`, `projection_mem_modFormCharSpace`: the projection onto a
-  diamond-stable complement of the cusp forms commutes with the diamond operators, so it
-  preserves each nebentypus space.
-* `isCompl_comap_subtype_range_cuspToModFormCharSpace`: a diamond-stable complement of the cusp
-  forms in `M_k(Γ₁(N))` splits each `M_k(N, χ)` against the image of `S_k(N, χ)`.
+* {forward}`TauCeti.CuspForm.qExpansion_diamondOpCusp_of_mem_cuspFormCharSpace`: each diamond
+  operator scales the full series of a character eigenform at every positive strict period.
+* {forward}`TauCeti.mem_modFormCharSpace_iff_nebentypus` and
+  {forward}`TauCeti.mem_cuspFormCharSpace_iff_nebentypus`:
+  membership in the character space is the classical nebentypus relation
+  $`f \mid[k] g = \chi(d_g) \cdot f` for all $`g \in \Gamma_0(N)`.
+* {forward (full := TauCeti.coe_mem_functionCharSpace_iff)}`coe_mem_functionCharSpace_iff`,
+  {forward (full := TauCeti.coe_mem_functionCharSpace_iff_mem_cuspFormCharSpace)}`coe_mem_functionCharSpace_iff_mem_cuspFormCharSpace`:
+  a modular or cusp form has nebentypus $`\chi` exactly when its underlying function lies in
+  {forward_lean (ns := TauCeti.CuspForm)}`functionCharSpace k χ`.
+* {forward (full := TauCeti.slash_mapGL_eq_smul_of_mem_functionCharSpace)}`slash_mapGL_eq_smul_of_mem_functionCharSpace`,
+  {forward (full := TauCeti.slash_mapGL_eq_self_of_mem_functionCharSpace_of_mem_Gamma1)}`slash_mapGL_eq_self_of_mem_functionCharSpace_of_mem_Gamma1`,
+  {forward (full := TauCeti.slash_eq_self_of_mem_functionCharSpace)}`slash_eq_self_of_mem_functionCharSpace`,
+  {forward (full := TauCeti.slash_mapGL_eq_of_mem_functionCharSpace_of_dvd_sub)}`slash_mapGL_eq_of_mem_functionCharSpace_of_dvd_sub`:
+  a $`\chi`-invariant function is scaled by $`\chi(d_g)` under $`g \in \Gamma_0(N)`, is invariant
+  under $`\Gamma_1(N)`, also read in $`\operatorname{GL}(2, \mathbb{R})`, and so has a slash by a
+  matrix of $`\operatorname{SL}(2, \mathbb{Z})` that depends only on the lower row modulo $`N`.
+* {forward (full := TauCeti.slash_mapGL_eq_diamondOpNat)}`slash_mapGL_eq_diamondOpNat` and
+  {forward (full := TauCeti.slash_mapGL_eq_diamondOpCuspNat)}`slash_mapGL_eq_diamondOpCuspNat`:
+  rational slashing by a suitable $`\Gamma_0(N)` representative is the corresponding natural-indexed
+  diamond operator;
+  {forward (full := TauCeti.slash_mapGL_gamma0Twist_eq_diamondOpNat)}`slash_mapGL_gamma0Twist_eq_diamondOpNat`
+  and its cusp counterpart specialize to the explicit Bézout representative.
+* {forward (full := TauCeti.cuspToModFormCharSpace)}`cuspToModFormCharSpace`: the inclusion
+  $`S_k(N, \chi) \to M_k(N, \chi)` that the coercion induces, along which a statement about modular
+  forms specialises to cusp forms.
+* {forward (full := TauCeti.diamondOp_coe_cuspForm)}`diamondOp_coe_cuspForm`,
+  {forward (full := TauCeti.coe_mem_modFormCharSpace_iff)}`coe_mem_modFormCharSpace_iff`: the
+  diamond operators, and hence the character spaces, commute with the coercion
+  $`S_k(\Gamma_1(N)) \to M_k(\Gamma_1(N))`; a cusp form is a $`\chi`-form exactly when the modular
+  form underlying it is.
+* {forward (full := TauCeti.diamondOpNat_apply_of_mem_modFormCharSpace)}`diamondOpNat_apply_of_mem_modFormCharSpace`,
+  {forward (full := TauCeti.diamondOpCuspNat_apply_of_mem_cuspFormCharSpace)}`diamondOpCuspNat_apply_of_mem_cuspFormCharSpace`:
+  natural-number diamond operators act by $`\chi(n)` when $`n` is coprime to $`N` and vanish
+  otherwise on $`M_k(\Gamma_1(N), \chi)` and $`S_k(\Gamma_1(N), \chi)`.
+* {forward (full := TauCeti.eq_of_mem_modFormCharSpace_of_ne_zero)}`eq_of_mem_modFormCharSpace_of_ne_zero`,
+  {forward (full := TauCeti.eq_of_mem_cuspFormCharSpace_of_ne_zero)}`eq_of_mem_cuspFormCharSpace_of_ne_zero`:
+  a nonzero modular or cusp form determines its nebentypus.
+* {forward (full := TauCeti.slash_mapGL_eq_self_of_comp_of_mem_modFormCharSpace)}`slash_mapGL_eq_self_of_comp_of_mem_modFormCharSpace`,
+  {forward (full := TauCeti.slash_mapGL_eq_self_of_comp_of_mem_cuspFormCharSpace)}`slash_mapGL_eq_self_of_comp_of_mem_cuspFormCharSpace`:
+  a matrix of $`\Gamma_0(N)` whose lower-right entry is $`1` modulo a divisor $`M` acts trivially on
+  a form whose character is pulled back from modulus $`M`.
+* {forward (full := TauCeti.mem_range_cuspToModFormCharSpace_iff)}`mem_range_cuspToModFormCharSpace_iff`:
+  the image of $`S_k(N, \chi)` in $`M_k(N, \chi)` consists of the forms of nebentypus $`\chi` that
+  are cusp forms.
+* {forward (full := TauCeti.commute_projection_diamondOp)}`commute_projection_diamondOp`,
+  {forward (full := TauCeti.projection_mem_modFormCharSpace)}`projection_mem_modFormCharSpace`: the
+  projection onto a diamond-stable complement of the cusp forms commutes with the diamond operators,
+  so it preserves each nebentypus space.
+* {forward (full := TauCeti.isCompl_comap_subtype_range_cuspToModFormCharSpace)}`isCompl_comap_subtype_range_cuspToModFormCharSpace`:
+  a diamond-stable complement of the cusp forms in $`M_k(\Gamma_1(N))` splits each $`M_k(N, \chi)`
+  against the image of $`S_k(N, \chi)`.
 
 ## References
 
-* Miyake, *Modular forms*, §4.5
-* Diamond–Shurman, *A first course in modular forms*, §5.1 and §5.3
-* `diamondOp_coe_cuspForm` and `coe_mem_modFormCharSpace_iff` adapt
+* Miyake, _Modular forms_, §4.5
+* Diamond–Shurman, _A first course in modular forms_, §5.1 and §5.3
+* {forward (full := TauCeti.diamondOp_coe_cuspForm)}`diamondOp_coe_cuspForm` and
+  {forward (full := TauCeti.coe_mem_modFormCharSpace_iff)}`coe_mem_modFormCharSpace_iff` adapt
   [AINTLIB](https://github.com/CBirkbeck/AINTLIB) commit
-  `2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0, Chris Birkbeck,
-  `LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean`, declarations
-  `cuspFormCharSpace_toModularForm'_mem` and `cuspFormCharSpace_of_toModularForm'_mem`. Those
-  are two one-way statements about AINTLIB's own `CuspForm.toModularForm'`; here they are one
-  `iff` through mathlib's coercion, which this repository uses instead.
-* `functionCharSpace` adapts `gamma0TwistedInvariantFunctionSubmodule` from
-  [AINTLIB](https://github.com/CBirkbeck/AINTLIB) commit
-  `2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0, Chris Birkbeck,
-  `LeanModularForms/HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean`. The source's
-  `IsGamma0TwistedInvariant` predicate is not reproduced: its relation is already the right-hand
-  side of `mem_modFormCharSpace_iff_nebentypus`, and it is the carrier here.
+  [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0, Chris Birkbeck,
+  [LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean][NebentypusHeckeRingHom],
+  declarations cuspFormCharSpace\_toModularForm'\_mem and
+  cuspFormCharSpace\_of\_toModularForm'\_mem. Those are two one-way statements about AINTLIB's own
+  CuspForm.toModularForm'; here they are one iff through mathlib's coercion, which this repository
+  uses instead.
+* {forward (full := TauCeti.functionCharSpace)}`functionCharSpace` adapts
+  gamma0TwistedInvariantFunctionSubmodule from [AINTLIB](https://github.com/CBirkbeck/AINTLIB)
+  commit [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f], Apache-2.0, Chris Birkbeck,
+  [LeanModularForms/HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean][TwistedHeckeRing]. The source's
+  IsGamma0TwistedInvariant predicate is not reproduced: its relation is already the right-hand side
+  of
+  {forward (full := TauCeti.mem_modFormCharSpace_iff_nebentypus)}`mem_modFormCharSpace_iff_nebentypus`,
+  and it is the carrier here.
+
+[Gamma1Pair]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Gamma1Pair.lean
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[NebentypusHeckeRingHom]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean
+[TwistedHeckeRing]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Unified/TwistedHeckeRing.lean
 -/
 
 public section
@@ -131,7 +172,7 @@ open CongruenceSubgroup
 namespace TauCeti
 
 /-- Pointwise formula for the translated-and-transported modular form underlying
-`diamondOpAux`. -/
+{forward}`TauCeti.diamondOpAux`. -/
 private lemma mcast_translate_apply (k : ℤ) (g : ↥(Gamma0 N))
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) (z : ℍ) :
     (ModularForm.mcast rfl (ModularForm.translate f (mapGL ℝ (g : SL(2, ℤ))))
@@ -140,7 +181,7 @@ private lemma mcast_translate_apply (k : ℤ) (g : ↥(Gamma0 N))
     (Gamma1_map_inv_conjAct_eq g).symm z).trans (congr_fun (ModularForm.coe_translate f _) z)
 
 /-- Pointwise formula for the translated-and-transported cusp form underlying
-`diamondOpCuspAux`. -/
+{forward}`TauCeti.diamondOpCuspAux`. -/
 private lemma cusp_mcast_translate_apply (k : ℤ) (g : ↥(Gamma0 N))
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) (z : ℍ) :
     (CuspForm.mcast rfl (CuspForm.translate f (mapGL ℝ (g : SL(2, ℤ))))
@@ -165,9 +206,9 @@ private noncomputable def diamondOpAux (k : ℤ) (g : ↥(Gamma0 N)) :
     rw [FunLike.coe_smul, ModularForm.smul_slash]
     simp
 
-/-- Slash-transport for `Γ₁(N)`-invariant functions: if `f` is invariant under
-`(Gamma1 N).map (mapGL ℝ)` and `Gamma0Map N g₁ = Gamma0Map N g₂`, then
-`f ∣[k] g₁ = f ∣[k] g₂`. -/
+/-- Slash-transport for $`\Gamma_1(N)`-invariant functions: if {lean}`f` is invariant under
+{lean}`(Gamma1 N).map (mapGL ℝ)` and {lean}`Gamma0Map N g₁ = Gamma0Map N g₂`, then
+$`f \mid[k] g_1 = f \mid[k] g_2`. -/
 lemma slash_eq_of_Gamma0Map_eq {k : ℤ} {f : UpperHalfPlane → ℂ}
     (hf : ∀ γ ∈ (Gamma1 N).map (mapGL ℝ), f ∣[k] γ = f)
     (g₁ g₂ : ↥(Gamma0 N)) (heq : Gamma0Map N g₁ = Gamma0Map N g₂) :
@@ -184,8 +225,8 @@ private theorem diamondOpAux_eq_of_Gamma0Map_eq (k : ℤ) (g₁ g₂ : ↥(Gamma
   exact congr_fun (slash_eq_of_Gamma0Map_eq
     (fun _ hγ ↦ SlashInvariantFormClass.slash_action_eq f _ hγ) g₁ g₂ heq) z
 
-/-- The diamond operator `⟨d⟩` on modular forms for `Gamma1 N`, indexed by
-`d : (ZMod N)ˣ`. -/
+/-- The diamond operator $`\langle d\rangle` on modular forms for {lean}`Gamma1 N`, indexed by
+{lean}`d : (ZMod N)ˣ`. -/
 noncomputable def diamondOp (k : ℤ) (d : (ZMod N)ˣ) :
     ModularForm ((Gamma1 N).map (mapGL ℝ)) k →ₗ[ℂ] ModularForm ((Gamma1 N).map (mapGL ℝ)) k :=
   diamondOpAux k (Gamma0Map_toHomUnits_surjective d).choose
@@ -196,15 +237,15 @@ private theorem diamondOp_eq_diamondOpAux (k : ℤ) (d : (ZMod N)ˣ) (g : ↥(Ga
   diamondOpAux_eq_of_Gamma0Map_eq k _ g
     (congrArg Units.val ((Gamma0Map_toHomUnits_surjective d).choose_spec.trans hg.symm))
 
-/-- Evaluation of the diamond operator: at any representative `g ∈ Γ₀(N)` with lower-right
-entry `d`, the diamond operator `⟨d⟩` is slashing by `g`. -/
+/-- Evaluation of the diamond operator: at any representative $`g \in \Gamma_0(N)` with lower-right
+entry {lean}`d`, the diamond operator $`\langle d\rangle` is slashing by {lean}`g`. -/
 theorem coe_diamondOp (k : ℤ) (d : (ZMod N)ˣ) (g : ↥(Gamma0 N))
     (hg : (Gamma0Map N).toHomUnits g = d) (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ⇑(diamondOp k d f) = ⇑f ∣[k] mapGL ℝ (g : SL(2, ℤ)) := by
   rw [diamondOp_eq_diamondOpAux k d g hg]
   exact funext (mcast_translate_apply k g f)
 
-/-- The diamond operator at `1` is the identity. -/
+/-- The diamond operator at $`1` is the identity. -/
 @[simp]
 theorem diamondOp_one (k : ℤ) : diamondOp (N := N) k 1 = LinearMap.id := by
   rw [diamondOp_eq_diamondOpAux k 1 1 (map_one _)]
@@ -213,7 +254,8 @@ theorem diamondOp_one (k : ℤ) : diamondOp (N := N) k 1 = LinearMap.id := by
   change (⇑f ∣[k] mapGL ℝ (1 : SL(2, ℤ))) z = f z
   simp only [map_one, SlashAction.slash_one]
 
-/-- Diamond operators compose: `⟨d₁ * d₂⟩ = ⟨d₁⟩ ∘ ⟨d₂⟩`. -/
+/-- Diamond operators compose:
+$`\langle d_1 \cdot d_2\rangle = \langle d_1\rangle \circ \langle d_2\rangle`. -/
 theorem diamondOp_mul (k : ℤ) (d₁ d₂ : (ZMod N)ˣ) :
     diamondOp k (d₁ * d₂) = (diamondOp k d₁).comp (diamondOp k d₂) := by
   obtain ⟨g₁, hg₁⟩ := Gamma0Map_toHomUnits_surjective (N := N) d₁
@@ -226,7 +268,8 @@ theorem diamondOp_mul (k : ℤ) (d₁ d₂ : (ZMod N)ˣ) :
     ((⇑f ∣[k] mapGL ℝ (g₂ : SL(2, ℤ))) ∣[k] mapGL ℝ (g₁ : SL(2, ℤ))) z
   rw [map_mul, SlashAction.slash_mul]
 
-/-- The diamond operator as a monoid homomorphism `(ZMod N)ˣ →* Module.End ℂ (...)`. -/
+/-- The diamond operator as a monoid homomorphism
+{lean}`(ZMod N)ˣ →* Module.End ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k)`. -/
 noncomputable def diamondOpHom (k : ℤ) :
     (ZMod N)ˣ →* Module.End ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k) where
   toFun := diamondOp k
@@ -261,7 +304,7 @@ private theorem diamondOpCuspAux_eq_of_Gamma0Map_eq (k : ℤ) (g₁ g₂ : ↥(G
   exact congr_fun (slash_eq_of_Gamma0Map_eq
     (fun _ hγ ↦ SlashInvariantFormClass.slash_action_eq f _ hγ) g₁ g₂ heq) z
 
-/-- The cusp-form diamond operator indexed by `d : (ZMod N)ˣ`. -/
+/-- The cusp-form diamond operator indexed by {lean}`d : (ZMod N)ˣ`. -/
 noncomputable def diamondOpCusp (k : ℤ) (d : (ZMod N)ˣ) :
     CuspForm ((Gamma1 N).map (mapGL ℝ)) k →ₗ[ℂ] CuspForm ((Gamma1 N).map (mapGL ℝ)) k :=
   diamondOpCuspAux k (Gamma0Map_toHomUnits_surjective d).choose
@@ -273,15 +316,15 @@ private theorem diamondOpCusp_eq_diamondOpCuspAux (k : ℤ) (d : (ZMod N)ˣ) (g 
   diamondOpCuspAux_eq_of_Gamma0Map_eq k _ g
     (congrArg Units.val ((Gamma0Map_toHomUnits_surjective d).choose_spec.trans hg.symm))
 
-/-- Evaluation of the cusp-form diamond operator: at any representative `g ∈ Γ₀(N)` with
-lower-right entry `d`, the diamond operator `⟨d⟩` is slashing by `g`. -/
+/-- Evaluation of the cusp-form diamond operator: at any representative $`g \in \Gamma_0(N)` with
+lower-right entry {lean}`d`, the diamond operator $`\langle d\rangle` is slashing by {lean}`g`. -/
 theorem coe_diamondOpCusp (k : ℤ) (d : (ZMod N)ˣ) (g : ↥(Gamma0 N))
     (hg : (Gamma0Map N).toHomUnits g = d) (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ⇑(diamondOpCusp k d f) = ⇑f ∣[k] mapGL ℝ (g : SL(2, ℤ)) := by
   rw [diamondOpCusp_eq_diamondOpCuspAux k d g hg]
   exact funext (cusp_mcast_translate_apply k g f)
 
-/-- The cusp diamond operator at `1` is the identity. -/
+/-- The cusp diamond operator at $`1` is the identity. -/
 @[simp]
 theorem diamondOpCusp_one (k : ℤ) : diamondOpCusp (N := N) k 1 = LinearMap.id := by
   rw [diamondOpCusp_eq_diamondOpCuspAux k 1 1 (map_one _)]
@@ -315,35 +358,36 @@ noncomputable def diamondOpCuspHom (k : ℤ) :
 lemma diamondOpCuspHom_apply (k : ℤ) (d : (ZMod N)ˣ) :
     diamondOpCuspHom k d = diamondOpCusp k d := (rfl)
 
-/-- The nebentypus character space `S_k(Γ₁(N), χ)`: cusp forms on which every
-diamond operator `⟨d⟩` acts by the scalar `χ(d)`. -/
+/-- The nebentypus character space $`S_k(\Gamma_1(N), \chi)`: cusp forms on which every
+diamond operator $`\langle d\rangle` acts by the scalar $`\chi(d)`. -/
 noncomputable def cuspFormCharSpace (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) :
     Submodule ℂ (CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   ⨅ d : (ZMod N)ˣ, Module.End.eigenspace (diamondOpCuspHom k d) (↑(χ d))
 
-/-- Defining equation for the sealed `cuspFormCharSpace`: it is the joint eigenspace of the
+/-- Defining equation for the sealed {name}`cuspFormCharSpace`: it is the joint eigenspace of the
 diamond operators. -/
 lemma cuspFormCharSpace_def (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) :
     cuspFormCharSpace k χ =
       ⨅ d : (ZMod N)ˣ, Module.End.eigenspace (diamondOpCuspHom k d) (↑(χ d)) := (rfl)
 
-/-- Membership in `S_k(Γ₁(N), χ)`: `f` is in the `χ`-eigenspace iff
-`⟨d⟩ f = χ(d) • f` for every `d ∈ (ZMod N)ˣ`. -/
+/-- Membership in $`S_k(\Gamma_1(N), \chi)`: {lean}`f` is in the {lean}`χ`-eigenspace iff
+$`\langle d\rangle f = \chi(d) \cdot f` for every $`d` in {forward_lean}`(ZMod N)ˣ`. -/
 @[simp]
 theorem mem_cuspFormCharSpace_iff (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) : f ∈ cuspFormCharSpace k χ ↔
     ∀ d : (ZMod N)ˣ, diamondOpCuspHom k d f = (↑(χ d) : ℂ) • f := by
   simp only [cuspFormCharSpace, Submodule.mem_iInf, Module.End.mem_eigenspace_iff]
 
-/-- Diamond operators act by `χ(d)` on elements of `S_k(Γ₁(N), χ)`. Not `@[simp]`: `χ`
-occurs only in the hypothesis and the right-hand side, so `simp` cannot infer it. -/
+/-- Diamond operators act by $`\chi(d)` on elements of $`S_k(\Gamma_1(N), \chi)`. Not
+{attr}`@[simp]`: {lean}`χ` occurs only in the hypothesis and the right-hand side, so {tactic}`simp`
+cannot infer it. -/
 theorem diamondOpCusp_apply_of_mem_cuspFormCharSpace (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
     (d : (ZMod N)ˣ) {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ cuspFormCharSpace k χ) :
     diamondOpCusp k d f = (↑(χ d) : ℂ) • f :=
   (mem_cuspFormCharSpace_iff k χ f).mp hf d
 
-/-- On a character space, a diamond operator scales the whole `q`-expansion by the
+/-- On a character space, a diamond operator scales the whole $`q`-expansion by the
 character value at every positive strict period. -/
 theorem CuspForm.qExpansion_diamondOpCusp_of_mem_cuspFormCharSpace {k : ℤ}
     {χ : (ZMod N)ˣ →* ℂˣ} {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k}
@@ -364,8 +408,12 @@ theorem qExpansion_eq_map_of_diamondOpCusp_eq_map {k : ℤ} {σ : ℂ →+* ℂ}
 /-- If a coefficient map intertwines the expansions of all diamond translates, it transports
 the nebentypus of a cusp form by composition with the induced map on units.
 The argument follows David Kurniadi Angdinata's Apache-2.0
-[LeanBridge](https://github.com/CBirkbeck/LeanBridge) proof in `GaloisAction/Gamma1.lean`,
-commit `ac7c63720660`. -/
+[LeanBridge](https://github.com/CBirkbeck/LeanBridge) proof in [GaloisAction/Gamma1.lean][Gamma1],
+commit [ac7c63720660][LeanBridge-ac7c637].
+
+[Gamma1]: https://github.com/CBirkbeck/LeanBridge/blob/ac7c63720660d7eb627d0436dbf087afd2a1bf5a/LeanBridge/ForMathlib/NumberTheory/ModularForms/GaloisAction/Gamma1.lean
+[LeanBridge-ac7c637]: https://github.com/CBirkbeck/LeanBridge/tree/ac7c63720660d7eb627d0436dbf087afd2a1bf5a
+-/
 theorem mem_cuspFormCharSpace_of_qExpansion_diamond_eq_map {k : ℤ} (σ : ℂ →+* ℂ)
     {χ : (ZMod N)ˣ →* ℂˣ}
     {f F : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ)
@@ -385,8 +433,9 @@ theorem mem_cuspFormCharSpace_of_qExpansion_diamond_eq_map {k : ℤ} (σ : ℂ �
   simp only [diamondOpCuspHom_apply, MonoidHom.comp_apply, Units.coe_map, MonoidHom.coe_ofClass]
   exact CuspForm.qExpansion_injective one_pos hper hQ
 
-/-- **A nonzero cusp form determines its nebentypus**: the character spaces of two distinct
-characters meet only in `0`, since `⟨d⟩ f = χ(d) • f = χ'(d) • f` forces `χ(d) = χ'(d)`. -/
+/-- *A nonzero cusp form determines its nebentypus*: the character spaces of two distinct characters
+meet only in $`0`, since $`\langle d\rangle f = \chi(d) \cdot f = \chi'(d) \cdot f` forces
+$`\chi(d) = \chi'(d)`. -/
 theorem eq_of_mem_cuspFormCharSpace_of_ne_zero {k : ℤ} {χ χ' : (ZMod N)ˣ →* ℂˣ}
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ)
     (hf' : f ∈ cuspFormCharSpace k χ') (h0 : f ≠ 0) : χ = χ' :=
@@ -394,35 +443,37 @@ theorem eq_of_mem_cuspFormCharSpace_of_ne_zero {k : ℤ} {χ χ' : (ZMod N)ˣ �
     (diamondOpCusp_apply_of_mem_cuspFormCharSpace k χ d hf).symm.trans
       (diamondOpCusp_apply_of_mem_cuspFormCharSpace k χ' d hf')
 
-/-- The modular-form nebentypus character space `M_k(Γ₁(N), χ)`. -/
+/-- The modular-form nebentypus character space $`M_k(\Gamma_1(N), \chi)`. -/
 noncomputable def modFormCharSpace (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) :
     Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   ⨅ d : (ZMod N)ˣ, Module.End.eigenspace (diamondOpHom k d) (↑(χ d))
 
-/-- Defining equation for the sealed `modFormCharSpace`: it is the joint eigenspace of the
+/-- Defining equation for the sealed {name}`modFormCharSpace`: it is the joint eigenspace of the
 diamond operators. -/
 lemma modFormCharSpace_def (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) :
     modFormCharSpace k χ =
       ⨅ d : (ZMod N)ˣ, Module.End.eigenspace (diamondOpHom k d) (↑(χ d)) := (rfl)
 
-/-- Membership in `M_k(Γ₁(N), χ)`: `f` is in the `χ`-eigenspace iff `⟨d⟩ f = χ(d) • f`
-for every `d ∈ (ZMod N)ˣ`. -/
+/-- Membership in $`M_k(\Gamma_1(N), \chi)`: {lean}`f` is in the {lean}`χ`-eigenspace iff
+$`\langle d\rangle f = \chi(d) \cdot f` for every $`d` in {forward_lean}`(ZMod N)ˣ`. -/
 @[simp]
 theorem mem_modFormCharSpace_iff (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) : f ∈ modFormCharSpace k χ ↔
     ∀ d : (ZMod N)ˣ, diamondOpHom k d f = (↑(χ d) : ℂ) • f := by
   simp only [modFormCharSpace, Submodule.mem_iInf, Module.End.mem_eigenspace_iff]
 
-/-- Diamond operators act by `χ(d)` on elements of `M_k(Γ₁(N), χ)`. Not `@[simp]`: `χ`
-occurs only in the hypothesis and the right-hand side, so `simp` cannot infer it. -/
+/-- Diamond operators act by $`\chi(d)` on elements of $`M_k(\Gamma_1(N), \chi)`. Not
+{attr}`@[simp]`: {lean}`χ` occurs only in the hypothesis and the right-hand side, so {tactic}`simp`
+cannot infer it. -/
 theorem diamondOp_apply_of_mem_modFormCharSpace (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
     (d : (ZMod N)ˣ) {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ modFormCharSpace k χ) :
     diamondOp k d f = (↑(χ d) : ℂ) • f :=
   (mem_modFormCharSpace_iff k χ f).mp hf d
 
-/-- **A nonzero modular form determines its nebentypus**: the character spaces of two distinct
-characters meet only in `0`, since `⟨d⟩ f = χ(d) • f = χ'(d) • f` forces `χ(d) = χ'(d)`. -/
+/-- *A nonzero modular form determines its nebentypus*: the character spaces of two distinct
+characters meet only in $`0`, since $`\langle d\rangle f = \chi(d) \cdot f = \chi'(d) \cdot f`
+forces $`\chi(d) = \chi'(d)`. -/
 theorem eq_of_mem_modFormCharSpace_of_ne_zero {k : ℤ} {χ χ' : (ZMod N)ˣ →* ℂˣ}
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ modFormCharSpace k χ)
     (hf' : f ∈ modFormCharSpace k χ') (h0 : f ≠ 0) : χ = χ' :=
@@ -430,9 +481,9 @@ theorem eq_of_mem_modFormCharSpace_of_ne_zero {k : ℤ} {χ χ' : (ZMod N)ˣ →
     (diamondOp_apply_of_mem_modFormCharSpace k χ d hf).symm.trans
       (diamondOp_apply_of_mem_modFormCharSpace k χ' d hf')
 
-/-- **Bridge**: for a `Gamma1`-invariant modular form `f`, membership in the
-diamond-eigenspace `modFormCharSpace k χ₀` is equivalent to the classical nebentypus
-relation `f ∣[k] g = χ₀(d_g) • f` for all `g ∈ Γ₀(N)`. -/
+/-- *Bridge*: for a {name}`Gamma1`-invariant modular form {lean}`f`, membership in the
+diamond-eigenspace {lean}`modFormCharSpace k χ₀` is equivalent to the classical nebentypus
+relation $`f \mid[k] g = \chi_0(d_g) \cdot f` for all $`g \in \Gamma_0(N)`. -/
 theorem mem_modFormCharSpace_iff_nebentypus (k : ℤ) (χ₀ : (ZMod N)ˣ →* ℂˣ)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) : f ∈ modFormCharSpace k χ₀ ↔
     ∀ g : ↥(Gamma0 N),
@@ -446,9 +497,10 @@ theorem mem_modFormCharSpace_iff_nebentypus (k : ℤ) (χ₀ : (ZMod N)ˣ →* �
     rw [diamondOpHom_apply, diamondOp_eq_diamondOpAux k d g hg, ← hg]
     exact ModularForm.ext (congr_fun (h g))
 
-/-- **A matrix of `Γ₀(N)` whose lower-right entry is `1` modulo a divisor `M` acts trivially on
-`M_k(Γ₁(N), χ)` when `χ` is pulled back from a character modulo `M`**: its nebentypus value is
-`χ₀` of the lower-right entry modulo `M`, which is `χ₀ 1 = 1`. -/
+/-- *A matrix of $`\Gamma_0(N)` whose lower-right entry is $`1` modulo a divisor {lean}`M` acts
+trivially on $`M_k(\Gamma_1(N), \chi)` when {lean}`χ` is pulled back from a character modulo
+{lean}`M`*: its nebentypus value is {lean}`χ₀` of the lower-right entry modulo {lean}`M`, which is
+{lean}`χ₀ 1 = 1`. -/
 theorem slash_mapGL_eq_self_of_comp_of_mem_modFormCharSpace {k : ℤ} {M N : ℕ} (hMN : M ∣ N)
     {χ : (ZMod N)ˣ →* ℂˣ} {χ₀ : (ZMod M)ˣ →* ℂˣ} (hcomp : χ = χ₀.comp (ZMod.unitsMap hMN))
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ modFormCharSpace k χ)
@@ -462,9 +514,9 @@ theorem slash_mapGL_eq_self_of_comp_of_mem_modFormCharSpace {k : ℤ} {M N : ℕ
     exact hβ11
   rw [h1, map_one, Units.val_one, one_smul]
 
-/-- **Bridge (cusp forms)**: for a `Gamma1`-invariant cusp form `f`, membership in the
-diamond-eigenspace `cuspFormCharSpace k χ₀` is equivalent to the classical nebentypus
-relation `f ∣[k] g = χ₀(d_g) • f` for all `g ∈ Γ₀(N)`. -/
+/-- *Bridge (cusp forms)*: for a {name}`Gamma1`-invariant cusp form {lean}`f`, membership in the
+diamond-eigenspace {lean}`cuspFormCharSpace k χ₀` is equivalent to the classical nebentypus
+relation $`f \mid[k] g = \chi_0(d_g) \cdot f` for all $`g \in \Gamma_0(N)`. -/
 theorem mem_cuspFormCharSpace_iff_nebentypus (k : ℤ) (χ₀ : (ZMod N)ˣ →* ℂˣ)
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) : f ∈ cuspFormCharSpace k χ₀ ↔
     ∀ g : ↥(Gamma0 N),
@@ -478,14 +530,16 @@ theorem mem_cuspFormCharSpace_iff_nebentypus (k : ℤ) (χ₀ : (ZMod N)ˣ →* 
     rw [diamondOpCuspHom_apply, diamondOpCusp_eq_diamondOpCuspAux k d g hg, ← hg]
     exact CuspForm.ext (congr_fun (h g))
 
-/-- **The `χ`-invariant functions for `Γ₀(N)`**: those `f : ℍ → ℂ` with
-`f ∣[k] g = χ(d_g) • f` for every `g ∈ Γ₀(N)`.
+/-- *The {lean}`χ`-invariant functions for $`\Gamma_0(N)`*: those $`f : \mathbb{H} \to \mathbb{C}`
+with $`f \mid[k] g = \chi(d_g) \cdot f` for every $`g \in \Gamma_0(N)`.
 
-This is the nebentypus relation of `mem_modFormCharSpace_iff_nebentypus` read on plain functions
-rather than on bundled modular forms. Constructions that act on functions before modularity is
-known need it in that form: the level-lowering descent (`ModularForms/Degeneracy.lean`), which
-reads the relation off `f ∣[k] diag(l, 1)` for a bare function `f`, and the twisted Hecke slash
-sums (`ModularForms/HeckeSlash/Nebentypus/`), which are endomorphisms of all of `ℍ → ℂ`. -/
+This is the nebentypus relation of {name}`mem_modFormCharSpace_iff_nebentypus` read on plain
+functions rather than on bundled modular forms. Constructions that act on functions before
+modularity is known need it in that form: the level-lowering descent
+({module -checked}`TauCeti.NumberTheory.ModularForms.Degeneracy`), which reads the relation off
+$`f \mid[k] \operatorname{diag}(l, 1)` for a bare function $`f`, and the twisted Hecke slash sums
+(the modules under ModularForms/HeckeSlash/Nebentypus), which are endomorphisms of all of
+$`\mathbb{H} \to \mathbb{C}`. -/
 def functionCharSpace (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) : Submodule ℂ (ℍ → ℂ) where
   carrier := {f | ∀ g : ↥(Gamma0 N),
     f ∣[k] mapGL ℝ (g : SL(2, ℤ)) = (↑(χ ((Gamma0Map N).toHomUnits g)) : ℂ) • f}
@@ -499,43 +553,46 @@ def functionCharSpace (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) : Submodule ℂ (�
       (det_pos_of_mem_slGL (MonoidHom.mem_range.mpr ⟨_, rfl⟩)), hf g]
     exact smul_comm c _ f
 
-/-- Membership in `functionCharSpace` is the nebentypus relation, by definition.
+/-- Membership in {name}`functionCharSpace` is the nebentypus relation, by definition.
 
-The carrier is the right-hand side of `mem_modFormCharSpace_iff_nebentypus` verbatim, and *not* a
-joint eigenspace: unlike `modFormCharSpace`, this is not `⨅ d, eigenspace ...`, because the
-diamond operators are built from the slash as a bundled endomorphism of `ModularForm` and have no
-counterpart on plain functions. `coe_mem_functionCharSpace_iff` and
-`coe_mem_functionCharSpace_iff_mem_cuspFormCharSpace` are what tie the notions together. -/
+The carrier is the right-hand side of {name}`mem_modFormCharSpace_iff_nebentypus` verbatim, and
+_not_ a joint eigenspace: unlike {name}`modFormCharSpace`, this is not
+$`\inf_{d} \operatorname{eigenspace}(\ldots)`, because the diamond operators are built from the
+slash as a bundled endomorphism of {name}`ModularForm` and have no counterpart on plain functions.
+{forward}`coe_mem_functionCharSpace_iff` and
+{forward}`coe_mem_functionCharSpace_iff_mem_cuspFormCharSpace` are what tie the notions together. -/
 @[simp] lemma mem_functionCharSpace_iff (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) (f : ℍ → ℂ) :
     f ∈ functionCharSpace k χ ↔ ∀ g : ↥(Gamma0 N),
       f ∣[k] mapGL ℝ (g : SL(2, ℤ)) = (↑(χ ((Gamma0Map N).toHomUnits g)) : ℂ) • f := Iff.rfl
 
-/-- A `χ`-invariant function for `Γ₀(N)` is scaled by `χ(d_g)` under the slash by `g ∈ Γ₀(N)`.
-Not `@[simp]`: `χ` occurs only in the hypothesis and the right-hand side, so `simp` cannot infer
-it. -/
+/-- A {lean}`χ`-invariant function for $`\Gamma_0(N)` is scaled by $`\chi(d_g)` under the slash by
+$`g \in \Gamma_0(N)`. Not {attr}`@[simp]`: {lean}`χ` occurs only in the hypothesis and the
+right-hand side, so {tactic}`simp` cannot infer it. -/
 theorem slash_mapGL_eq_smul_of_mem_functionCharSpace {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ} {f : ℍ → ℂ}
     (hf : f ∈ functionCharSpace k χ) (g : ↥(Gamma0 N)) :
     f ∣[k] mapGL ℝ (g : SL(2, ℤ)) = (↑(χ ((Gamma0Map N).toHomUnits g)) : ℂ) • f :=
   (mem_functionCharSpace_iff k χ f).mp hf g
 
-/-- A `χ`-invariant function for `Γ₀(N)` is invariant under `Γ₁(N)`, on which `χ(d_g)` is `1`. -/
+/-- A {lean}`χ`-invariant function for $`\Gamma_0(N)` is invariant under $`\Gamma_1(N)`, on which
+$`\chi(d_g)` is $`1`. -/
 lemma slash_mapGL_eq_self_of_mem_functionCharSpace_of_mem_Gamma1 {k : ℤ}
     {χ : (ZMod N)ˣ →* ℂˣ} {f : ℍ → ℂ} (hf : f ∈ functionCharSpace k χ) {γ : SL(2, ℤ)}
     (hγ : γ ∈ Gamma1 N) : f ∣[k] mapGL ℝ γ = f := by
   have h := slash_mapGL_eq_smul_of_mem_functionCharSpace hf ⟨γ, Gamma1_le_Gamma0 N hγ⟩
   rwa [(mem_Gamma1_iff_toHomUnits_eq_one _).mp hγ, map_one, Units.val_one, one_smul] at h
 
-/-- A `χ`-invariant function for `Γ₀(N)` is invariant under the image of `Γ₁(N)` in `GL(2, ℝ)`,
-the form of invariance that `ModularForm.ofSlashInvariant` takes. -/
+/-- A {lean}`χ`-invariant function for $`\Gamma_0(N)` is invariant under the image of $`\Gamma_1(N)`
+in $`\operatorname{GL}(2, \mathbb{R})`, the form of invariance that
+{name}`ModularForm.ofSlashInvariant` takes. -/
 lemma slash_eq_self_of_mem_functionCharSpace {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ} {f : ℍ → ℂ}
     (hf : f ∈ functionCharSpace k χ) : ∀ γ ∈ (Gamma1 N).map (mapGL ℝ), f ∣[k] γ = f := by
   intro _ hγ
   obtain ⟨γ, hγN, rfl⟩ := Subgroup.mem_map.mp hγ
   exact slash_mapGL_eq_self_of_mem_functionCharSpace_of_mem_Gamma1 hf hγN
 
-/-- A `χ`-invariant function for `Γ₀(N)` has the same slash by two matrices of `SL(2, ℤ)` whose
-lower rows agree modulo `N`, since these lie in one right coset of `Γ₁(N)`
-(`CongruenceSubgroup.mul_inv_mem_Gamma1_iff_dvd_sub`). -/
+/-- A {lean}`χ`-invariant function for $`\Gamma_0(N)` has the same slash by two matrices of
+$`\operatorname{SL}(2, \mathbb{Z})` whose lower rows agree modulo {lean}`N`, since these lie in one
+right coset of $`\Gamma_1(N)` ({name}`CongruenceSubgroup.mul_inv_mem_Gamma1_iff_dvd_sub`). -/
 lemma slash_mapGL_eq_of_mem_functionCharSpace_of_dvd_sub {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ}
     {f : ℍ → ℂ} (hf : f ∈ functionCharSpace k χ) {A B : SL(2, ℤ)}
     (h10 : (N : ℤ) ∣ A 1 0 - B 1 0) (h11 : (N : ℤ) ∣ A 1 1 - B 1 1) :
@@ -544,39 +601,45 @@ lemma slash_mapGL_eq_of_mem_functionCharSpace_of_dvd_sub {k : ℤ} {χ : (ZMod N
   rw [map_mul, SlashAction.slash_mul, slash_mapGL_eq_self_of_mem_functionCharSpace_of_mem_Gamma1 hf
     (mul_inv_mem_Gamma1_iff_dvd_sub.mpr ⟨h10, h11⟩)]
 
-/-- **Bridge to the modular-form character space**: a modular form lies in `modFormCharSpace k χ`
-exactly when its underlying function is `χ`-invariant. Both sides are the same relation; this
-records that `functionCharSpace` is not a second notion. -/
+/-- *Bridge to the modular-form character space*: a modular form lies in
+{lean}`modFormCharSpace k χ` exactly when its underlying function is {lean}`χ`-invariant. Both sides
+are the same relation; this records that {name}`functionCharSpace` is not a second notion. -/
 lemma coe_mem_functionCharSpace_iff (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     (⇑f) ∈ functionCharSpace k χ ↔ f ∈ modFormCharSpace k χ :=
   (mem_modFormCharSpace_iff_nebentypus k χ f).symm
 
-/-- **Bridge to the cusp-form character space**: a cusp form lies in `cuspFormCharSpace k χ`
-exactly when its underlying function is `χ`-invariant; the cusp-form counterpart of
-`coe_mem_functionCharSpace_iff`. -/
+/-- *Bridge to the cusp-form character space*: a cusp form lies in {lean}`cuspFormCharSpace k χ`
+exactly when its underlying function is {lean}`χ`-invariant; the cusp-form counterpart of
+{name}`coe_mem_functionCharSpace_iff`. -/
 lemma coe_mem_functionCharSpace_iff_mem_cuspFormCharSpace (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     (⇑f) ∈ functionCharSpace k χ ↔ f ∈ cuspFormCharSpace k χ :=
   (mem_cuspFormCharSpace_iff_nebentypus k χ f).symm
 
-/-- The diamond operator indexed by a natural number: `⟨n⟩` is `diamondOp` at the unit `n mod N`
-when `n` is coprime to `N`, and `0` otherwise.
+/-- The diamond operator indexed by a natural number: $`\langle n\rangle` is {name}`diamondOp` at
+the unit $`n \bmod N` when {lean}`n` is coprime to {lean}`N`, and $`0` otherwise.
 
-This is `⟨n⟩` as Diamond–Shurman §5.3 writes it. Extending the index from `(ZMod N)ˣ` to `ℕ` by
-zero is what lets the Hecke recurrence at a prime power be stated uniformly: the `⟨p⟩` term
-simply vanishes when `p ∣ N`, instead of the recurrence needing a separate case.
+This is $`\langle n\rangle` as Diamond–Shurman §5.3 writes it. Extending the index from
+{lean}`(ZMod N)ˣ` to $`\mathbb{N}` by zero is what lets the Hecke recurrence at a prime power be
+stated uniformly: the $`\langle p\rangle` term simply vanishes when $`p \mid N`, instead of the
+recurrence needing a separate case.
 
-Follows `diamondOp_n` of the AINTLIB `LeanModularForms` project
-(`HeckeRIngs/GL2/HeckeT_n.lean`, <https://github.com/CBirkbeck/AINTLIB>, commit
-`ce76186b5f61c846d770d2f87eb76ba5b9c9117a`, Apache-2.0). -/
+Follows diamondOp\_n of the AINTLIB LeanModularForms project
+([HeckeRIngs/GL2/HeckeT\_n.lean][HeckeT_n], {url}`https://github.com/CBirkbeck/AINTLIB`, commit
+[ce76186b5f61c846d770d2f87eb76ba5b9c9117a][AINTLIB-ce76186], Apache-2.0).
+
+[HeckeT_n]: https://github.com/CBirkbeck/AINTLIB/blob/ce76186b5f61c846d770d2f87eb76ba5b9c9117a/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/HeckeT_n.lean
+[AINTLIB-ce76186]: https://github.com/CBirkbeck/AINTLIB/tree/ce76186b5f61c846d770d2f87eb76ba5b9c9117a
+-/
 -- The statement is that project's; the proofs below are re-derived against the current Mathlib
 -- pin, where `dif_pos`/`dif_neg` are deprecated and the coprime lemma cannot carry `@[simp]`.
 noncomputable def diamondOpNat (k : ℤ) (n : ℕ) :
     ModularForm ((Gamma1 N).map (mapGL ℝ)) k →ₗ[ℂ] ModularForm ((Gamma1 N).map (mapGL ℝ)) k :=
   if h : Nat.Coprime n N then diamondOp k (ZMod.unitOfCoprime n h) else 0
 
-/-- When `n` is coprime to `N`, `⟨n⟩` is the diamond operator at the unit `n mod N`. -/
+/-- When {lean}`n` is coprime to {lean}`N`, $`\langle n\rangle` is the diamond operator at the unit
+$`n \bmod N`. -/
 -- Not a `simp` lemma: the right-hand side mentions the coprimality proof `h`, which `simp`
 -- cannot recover from the left-hand side, so it could never apply. Its negative counterpart is
 -- `simp`-able because that right-hand side is just `0`.
@@ -584,36 +647,39 @@ lemma diamondOpNat_of_coprime (k : ℤ) {n : ℕ} (h : Nat.Coprime n N) :
     diamondOpNat k n = diamondOp k (ZMod.unitOfCoprime n h) :=
   dite_eq_left_of_eq_true (by simpa using h)
 
-/-- When `n` is not coprime to `N`, `⟨n⟩` vanishes. This is the case that lets the prime-power
-Hecke recurrence be stated without splitting on whether `p` divides the level. -/
+/-- When {lean}`n` is not coprime to {lean}`N`, $`\langle n\rangle` vanishes. This is the case that
+lets the prime-power Hecke recurrence be stated without splitting on whether $`p` divides the level.
+-/
 @[simp]
 lemma diamondOpNat_of_not_coprime (k : ℤ) {n : ℕ} (h : ¬ Nat.Coprime n N) :
     diamondOpNat (N := N) k n = 0 :=
   dite_eq_right_of_eq_false (by simpa using h)
 
-/-- The cusp-form diamond operator indexed by a natural number: `⟨n⟩` is `diamondOpCusp` at the
-unit `n mod N` when `n` is coprime to `N`, and `0` otherwise — the cusp-form counterpart of
-`diamondOpNat`, and the reason the prime Hecke operator on `S_k(Γ₁(N))` has one formula at every
-prime rather than one per divisibility case. -/
+/-- The cusp-form diamond operator indexed by a natural number: $`\langle n\rangle` is
+{name}`diamondOpCusp` at the unit $`n \bmod N` when {lean}`n` is coprime to {lean}`N`, and $`0`
+otherwise — the cusp-form counterpart of {name}`diamondOpNat`, and the reason the prime Hecke
+operator on $`S_k(\Gamma_1(N))` has one formula at every prime rather than one per divisibility
+case. -/
 noncomputable def diamondOpCuspNat (k : ℤ) (n : ℕ) :
     CuspForm ((Gamma1 N).map (mapGL ℝ)) k →ₗ[ℂ] CuspForm ((Gamma1 N).map (mapGL ℝ)) k :=
   if h : Nat.Coprime n N then diamondOpCusp k (ZMod.unitOfCoprime n h) else 0
 
-/-- When `n` is coprime to `N`, `⟨n⟩` is the cusp diamond operator at the unit `n mod N`. -/
+/-- When {lean}`n` is coprime to {lean}`N`, $`\langle n\rangle` is the cusp diamond operator at the
+unit $`n \bmod N`. -/
 -- Not a `simp` lemma, for the reason given at `diamondOpNat_of_coprime`.
 lemma diamondOpCuspNat_of_coprime (k : ℤ) {n : ℕ} (h : Nat.Coprime n N) :
     diamondOpCuspNat k n = diamondOpCusp k (ZMod.unitOfCoprime n h) :=
   dite_eq_left_of_eq_true (by simpa using h)
 
-/-- When `n` is not coprime to `N`, `⟨n⟩` vanishes on cusp forms. -/
+/-- When {lean}`n` is not coprime to {lean}`N`, $`\langle n\rangle` vanishes on cusp forms. -/
 @[simp]
 lemma diamondOpCuspNat_of_not_coprime (k : ℤ) {n : ℕ} (h : ¬ Nat.Coprime n N) :
     diamondOpCuspNat (N := N) k n = 0 :=
   dite_eq_right_of_eq_false (by simpa using h)
 
-/-- Natural-number diamond operators act by `χ(n)` when `n` is coprime to `N` and vanish
-otherwise on elements of `M_k(Γ₁(N), χ)`. Not `@[simp]`: `χ` occurs only in the hypothesis and
-the right-hand side, so `simp` cannot infer it. -/
+/-- Natural-number diamond operators act by $`\chi(n)` when {lean}`n` is coprime to {lean}`N` and
+vanish otherwise on elements of $`M_k(\Gamma_1(N), \chi)`. Not {attr}`@[simp]`: {lean}`χ` occurs
+only in the hypothesis and the right-hand side, so {tactic}`simp` cannot infer it. -/
 theorem diamondOpNat_apply_of_mem_modFormCharSpace (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) (n : ℕ)
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ modFormCharSpace k χ) :
     diamondOpNat k n f =
@@ -622,9 +688,9 @@ theorem diamondOpNat_apply_of_mem_modFormCharSpace (k : ℤ) (χ : (ZMod N)ˣ �
   · rw [diamondOpNat_of_coprime k h, diamondOp_apply_of_mem_modFormCharSpace k χ _ hf]
   · rw [diamondOpNat_of_not_coprime k h, LinearMap.zero_apply]
 
-/-- Natural-number diamond operators act by `χ(n)` when `n` is coprime to `N` and vanish
-otherwise on elements of `S_k(Γ₁(N), χ)`. Not `@[simp]`: `χ` occurs only in the hypothesis and
-the right-hand side, so `simp` cannot infer it. -/
+/-- Natural-number diamond operators act by $`\chi(n)` when {lean}`n` is coprime to {lean}`N` and
+vanish otherwise on elements of $`S_k(\Gamma_1(N), \chi)`. Not {attr}`@[simp]`: {lean}`χ` occurs
+only in the hypothesis and the right-hand side, so {tactic}`simp` cannot infer it. -/
 theorem diamondOpCuspNat_apply_of_mem_cuspFormCharSpace (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) (n : ℕ)
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ) :
     diamondOpCuspNat k n f =
@@ -633,15 +699,15 @@ theorem diamondOpCuspNat_apply_of_mem_cuspFormCharSpace (k : ℤ) (χ : (ZMod N)
   · rw [diamondOpCuspNat_of_coprime k h, diamondOpCusp_apply_of_mem_cuspFormCharSpace k χ _ hf]
   · rw [diamondOpCuspNat_of_not_coprime k h, LinearMap.zero_apply]
 
-/-- Slashing by a `Γ₀(N)` representative with lower-right unit `n` is the zero-extended
-diamond operator `⟨n⟩` on modular forms. -/
+/-- Slashing by a $`\Gamma_0(N)` representative with lower-right unit {lean}`n` is the zero-extended
+diamond operator $`\langle n\rangle` on modular forms. -/
 theorem slash_mapGL_eq_diamondOpNat {n : ℕ} (k : ℤ) (h : Nat.Coprime n N)
     (g : ↥(Gamma0 N)) (hg : (Gamma0Map N).toHomUnits g = ZMod.unitOfCoprime n h)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ⇑f ∣[k] (mapGL ℚ (g : SL(2, ℤ)) : GL (Fin 2) ℚ) = ⇑(diamondOpNat k n f) := by
   rw [ModularForm.rat_slash_mapGL, diamondOpNat_of_coprime k h, coe_diamondOp k _ g hg f]
 
-/-- The cusp-form counterpart of `slash_mapGL_eq_diamondOpNat`. -/
+/-- The cusp-form counterpart of {name}`slash_mapGL_eq_diamondOpNat`. -/
 theorem slash_mapGL_eq_diamondOpCuspNat {n : ℕ} (k : ℤ) (h : Nat.Coprime n N)
     (g : ↥(Gamma0 N)) (hg : (Gamma0Map N).toHomUnits g = ZMod.unitOfCoprime n h)
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
@@ -649,16 +715,16 @@ theorem slash_mapGL_eq_diamondOpCuspNat {n : ℕ} (k : ℤ) (h : Nat.Coprime n N
   rw [ModularForm.rat_slash_mapGL, diamondOpCuspNat_of_coprime k h,
     coe_diamondOpCusp k _ g hg f]
 
-/-- **Slashing by the Bézout twist is the diamond operator `⟨p⟩`.** The twist is the `Γ₀(N)`
-element of lower-right entry `p`, so this is `coe_diamondOp` at that representative, transported
-across the `ℚ`/`ℝ` bridge. -/
+/-- *Slashing by the Bézout twist is the diamond operator $`\langle p\rangle`.* The twist is the
+$`\Gamma_0(N)` element of lower-right entry {lean}`p`, so this is {name}`coe_diamondOp` at that
+representative, transported across the $`\mathbb{Q}`/$`\mathbb{R}` bridge. -/
 theorem slash_mapGL_gamma0Twist_eq_diamondOpNat {p : ℕ} (k : ℤ) (h : Nat.Coprime p N)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ⇑f ∣[k] (mapGL ℚ (gamma0Twist N p h) : GL (Fin 2) ℚ) = ⇑(diamondOpNat k p f) :=
   slash_mapGL_eq_diamondOpNat k h ⟨gamma0Twist N p h, gamma0Twist_mem_Gamma0 h⟩
     (Gamma0Map_toHomUnits_gamma0Twist h) f
 
-/-- **Slashing by the Bézout twist is the diamond operator `⟨p⟩`**, on cusp forms. -/
+/-- *Slashing by the Bézout twist is the diamond operator $`\langle p\rangle`*, on cusp forms. -/
 theorem slash_mapGL_gamma0Twist_eq_diamondOpCuspNat {p : ℕ} (k : ℤ) (h : Nat.Coprime p N)
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ⇑f ∣[k] (mapGL ℚ (gamma0Twist N p h) : GL (Fin 2) ℚ) = ⇑(diamondOpCuspNat k p f) :=
@@ -667,8 +733,9 @@ theorem slash_mapGL_gamma0Twist_eq_diamondOpCuspNat {p : ℕ} (k : ℤ) (h : Nat
 
 /-! ### The character spaces under the cusp-form coercion -/
 
-/-- The diamond operator commutes with the coercion `S_k(Γ) → M_k(Γ)`: `⟨d⟩` slashes by a
-representative of `d`, which does not see whether a form vanishes at the cusps. -/
+/-- The diamond operator commutes with the coercion $`S_k(\Gamma) \to M_k(\Gamma)`:
+$`\langle d\rangle` slashes by a representative of {lean}`d`, which does not see whether a form
+vanishes at the cusps. -/
 @[simp]
 theorem diamondOp_coe_cuspForm (k : ℤ) (d : (ZMod N)ˣ)
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
@@ -679,14 +746,14 @@ theorem diamondOp_coe_cuspForm (k : ℤ) (d : (ZMod N)ˣ)
   rw [coe_diamondOp k d g hg, ModularFormClass.coe_modularForm,
     ModularFormClass.coe_modularForm, coe_diamondOpCusp k d g hg]
 
-/-- **A cusp form is a `χ`-form exactly when the modular form underlying it is.** Membership in
+/-- *A cusp form is a {lean}`χ`-form exactly when the modular form underlying it is.* Membership in
 either character space is the same family of diamond eigenvalue equations, and the coercion is
 pointwise, so the two conditions transport across it.
 
-Not `@[simp]`: the left-hand side is itself simp-reducible — `mem_modFormCharSpace_iff` is
-`@[simp]` and rewrites it to the diamond eigenvalue equations — so this lemma could never fire
-as a rewrite rule, and tagging it makes the `simpNF` linter fail. Use it explicitly, as
-`Parity.lean` does. -/
+Not {attr}`@[simp]`: the left-hand side is itself simp-reducible — {name}`mem_modFormCharSpace_iff`
+is {attr}`@[simp]` and rewrites it to the diamond eigenvalue equations — so this lemma could never
+fire as a rewrite rule, and tagging it makes the simpNF linter fail. Use it explicitly, as
+{module -checked}`TauCeti.NumberTheory.ModularForms.Parity` does. -/
 theorem coe_mem_modFormCharSpace_iff (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) ∈ modFormCharSpace k χ ↔
@@ -697,9 +764,10 @@ theorem coe_mem_modFormCharSpace_iff (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
     ⟨fun h ↦ DFunLike.ext _ _ fun τ ↦ DFunLike.congr_fun h τ,
       fun h ↦ DFunLike.ext _ _ fun τ ↦ DFunLike.congr_fun h τ⟩
 
-/-- **A matrix of `Γ₀(N)` whose lower-right entry is `1` modulo a divisor `M` acts trivially on
-`S_k(Γ₁(N), χ)` when `χ` is pulled back from a character modulo `M`**: its nebentypus value is
-`χ₀` of the lower-right entry modulo `M`, which is `χ₀ 1 = 1`. -/
+/-- *A matrix of $`\Gamma_0(N)` whose lower-right entry is $`1` modulo a divisor {lean}`M` acts
+trivially on $`S_k(\Gamma_1(N), \chi)` when {lean}`χ` is pulled back from a character modulo
+{lean}`M`*: its nebentypus value is {lean}`χ₀` of the lower-right entry modulo {lean}`M`, which is
+{lean}`χ₀ 1 = 1`. -/
 theorem slash_mapGL_eq_self_of_comp_of_mem_cuspFormCharSpace {k : ℤ} {M N : ℕ} (hMN : M ∣ N)
     {χ : (ZMod N)ˣ →* ℂˣ} {χ₀ : (ZMod M)ˣ →* ℂˣ} (hcomp : χ = χ₀.comp (ZMod.unitsMap hMN))
     {f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k} (hf : f ∈ cuspFormCharSpace k χ) {β : SL(2, ℤ)}
@@ -707,11 +775,11 @@ theorem slash_mapGL_eq_self_of_comp_of_mem_cuspFormCharSpace {k : ℤ} {M N : �
   slash_mapGL_eq_self_of_comp_of_mem_modFormCharSpace hMN hcomp
     ((coe_mem_modFormCharSpace_iff k χ f).mpr hf) hβ hβ11
 
-/-- **The inclusion of character spaces along `S_k(Γ₁(N)) → M_k(Γ₁(N))`.** A cusp form lies in
-`S_k(N, χ)` exactly when the modular form underlying it lies in `M_k(N, χ)`
-(`coe_mem_modFormCharSpace_iff`), so Mathlib's `CuspForm.toModularFormₗ` restricts to a map
-between the character spaces. This is the map along which a statement about `modFormCharSpace`
-specialises to `cuspFormCharSpace`. -/
+/-- *The inclusion of character spaces along $`S_k(\Gamma_1(N)) \to M_k(\Gamma_1(N))`.* A cusp form
+lies in $`S_k(N, \chi)` exactly when the modular form underlying it lies in $`M_k(N, \chi)`
+({name}`coe_mem_modFormCharSpace_iff`), so Mathlib's {name}`CuspForm.toModularFormₗ` restricts to a
+map between the character spaces. This is the map along which a statement about
+{name}`modFormCharSpace` specialises to {name}`cuspFormCharSpace`. -/
 noncomputable def cuspToModFormCharSpace (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) :
     cuspFormCharSpace k χ →ₗ[ℂ] modFormCharSpace k χ :=
   LinearMap.codRestrict (modFormCharSpace k χ)
@@ -725,13 +793,13 @@ theorem coe_cuspToModFormCharSpace (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) (f : c
         ModularForm ((Gamma1 N).map (mapGL ℝ)) k) := (rfl)
 
 /-- The inclusion of character spaces is injective: it restricts Mathlib's injective
-`CuspForm.toModularFormₗ`. -/
+{name}`CuspForm.toModularFormₗ`. -/
 theorem cuspToModFormCharSpace_injective (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) :
     Function.Injective (cuspToModFormCharSpace k χ) := fun _ _ h ↦
   Subtype.ext (CuspForm.toModularFormₗ_injective (congrArg Subtype.val h))
 
-/-- The image of `S_k(N, χ)` in `M_k(N, χ)` consists of the forms of nebentypus `χ` that are cusp
-forms. -/
+/-- The image of $`S_k(N, \chi)` in $`M_k(N, \chi)` consists of the forms of nebentypus {lean}`χ`
+that are cusp forms. -/
 theorem mem_range_cuspToModFormCharSpace_iff (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
     (f : modFormCharSpace k χ) :
     f ∈ LinearMap.range (cuspToModFormCharSpace k χ) ↔
@@ -747,8 +815,8 @@ theorem mem_range_cuspToModFormCharSpace_iff (k : ℤ) (χ : (ZMod N)ˣ →* ℂ
       exact f.property
     exact ⟨⟨g, (coe_mem_modFormCharSpace_iff k χ g).mp hgmem⟩, Subtype.ext hg⟩
 
-/-- The projection onto a diamond-stable complement of the cusp forms in `M_k(Γ₁(N))` commutes
-with the diamond operator, which also preserves the cusp forms. -/
+/-- The projection onto a diamond-stable complement of the cusp forms in $`M_k(\Gamma_1(N))`
+commutes with the diamond operator, which also preserves the cusp forms. -/
 theorem commute_projection_diamondOp {k : ℤ} {d : (ZMod N)ˣ}
     {F : Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k)}
     (hF : IsCompl F (ModularForm.cuspFormSubmodule ((Gamma1 N).map (mapGL ℝ)) k))
@@ -763,8 +831,8 @@ theorem commute_projection_diamondOp {k : ℤ} {d : (ZMod N)ˣ}
     rw [CuspForm.toModularFormₗ_eq_coe, diamondOp_coe_cuspForm]
     exact ModularForm.CuspForm.isCuspForm_toModularFormₗ _
 
-/-- The projection onto a diamond-stable complement of the cusp forms in `M_k(Γ₁(N))` preserves
-each nebentypus space `M_k(N, χ)`. -/
+/-- The projection onto a diamond-stable complement of the cusp forms in $`M_k(\Gamma_1(N))`
+preserves each nebentypus space $`M_k(N, \chi)`. -/
 theorem projection_mem_modFormCharSpace {k : ℤ}
     {F : Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k)}
     (hF : IsCompl F (ModularForm.cuspFormSubmodule ((Gamma1 N).map (mapGL ℝ)) k))
@@ -776,9 +844,10 @@ theorem projection_mem_modFormCharSpace {k : ℤ}
   rw [diamondOpHom_apply, ← (commute_projection_diamondOp hF (hd d)).apply_apply,
     diamondOp_apply_of_mem_modFormCharSpace k χ d hf, map_smul]
 
-/-- **A diamond-stable complement of the cusp forms splits each nebentypus space.** If `F` is a
-complement of the cusp forms in `M_k(Γ₁(N))` stable under the diamond operators, then its forms of
-nebentypus `χ` form a complement of the image of `S_k(N, χ)` in `M_k(N, χ)`. -/
+/-- *A diamond-stable complement of the cusp forms splits each nebentypus space.* If {lean}`F` is a
+complement of the cusp forms in $`M_k(\Gamma_1(N))` stable under the diamond operators, then its
+forms of nebentypus {lean}`χ` form a complement of the image of $`S_k(N, \chi)` in $`M_k(N, \chi)`.
+-/
 theorem isCompl_comap_subtype_range_cuspToModFormCharSpace {k : ℤ}
     {F : Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k)}
     (hF : IsCompl F (ModularForm.cuspFormSubmodule ((Gamma1 N).map (mapGL ℝ)) k))

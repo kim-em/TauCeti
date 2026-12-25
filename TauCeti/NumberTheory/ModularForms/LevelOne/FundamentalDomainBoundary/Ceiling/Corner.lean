@@ -8,11 +8,13 @@ module
 public import TauCeti.Analysis.Contour.InvSubCPVExistence
 public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Immersion
 
+set_option doc.verso true
+
 /-!
 # The boundary contour at the ceiling corner
 
-The contour passes through the ceiling's left corner `-1/2 + H·i` only at the parameter
-`t = 4`, an interior parameter, so the Cauchy-kernel principal value there exists. The
+The contour passes through the ceiling's left corner $`-\tfrac{1}{2} + H i` only at the parameter
+$`t = 4`, an interior parameter, so the Cauchy-kernel principal value there exists. The
 corner is the junction of the left vertical with the truncation ceiling; it is the one
 non-elliptic point of the contour at which the residue side may place a singular point,
 and unlike the elliptic points its winding contribution is not needed — only the existence
@@ -20,17 +22,19 @@ of the principal value.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.eq_four_of_fdBoundary_eq_ceiling_corner`: the contour reaches the
-  corner only at `t = 4`, at every parameter and for every height off the corner row.
-* `TauCeti.ModularForm.cauchyPVExistsAt_fdBoundary_ceiling_corner`: the Cauchy-kernel
+* {forward}`TauCeti.ModularForm.eq_four_of_fdBoundary_eq_ceiling_corner`: the contour reaches
+  the corner only at $`t = 4`, at every parameter and for every height off the corner row.
+* {forward}`TauCeti.ModularForm.cauchyPVExistsAt_fdBoundary_ceiling_corner`: the Cauchy-kernel
   principal value at the corner exists.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/OnCurvePV/EndpointCorner.lean`) this file ports
-  onto the current Mathlib pin; the principal value itself comes from the contour library's
-  immersion criterion rather than the source's bespoke limit argument.
+* [AINTLIB LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development ([ForMathlib/ValenceFormula/OnCurvePV/EndpointCorner.lean][AINTLIB-EndpointCorner])
+  this file ports onto the current Mathlib pin; the principal value itself comes from the
+  contour library's immersion criterion rather than the source's bespoke limit argument.
+
+[AINTLIB-EndpointCorner]: https://github.com/CBirkbeck/AINTLIB/blob/ab1451487da02cd4483d0e2cdb2cc9e44bbbac17/projects/LeanModularForms/LeanModularForms/ForMathlib/ValenceFormula/OnCurvePV/EndpointCorner.lean
 -/
 
 public section
@@ -43,10 +47,10 @@ namespace ModularForm
 
 variable {H t : ℝ}
 
-/-- **The contour reaches the ceiling corner only at `t = 4`.** Below the corner the real
-part is bounded away from `-1/2` except on the left vertical, where the height differs from
-the ceiling's until the corner itself — it runs monotonically from `√3/2` to `H`, so it
-meets `H` only at the end, whichever of the two heights is the larger; above the corner the
+/-- *The contour reaches the ceiling corner only at $`t = 4`.* Below the corner the real
+part is bounded away from $`-1/2` except on the left vertical, where the height differs from
+the ceiling's until the corner itself — it runs monotonically from $`\sqrt{3}/2` to {lean}`H`, so it
+meets {lean}`H` only at the end, whichever of the two heights is the larger; above the corner the
 height is the ceiling's but the real part increases. -/
 theorem eq_four_of_fdBoundary_eq_ceiling_corner (hH : H ≠ Real.sqrt 3 / 2)
     (heq : fdBoundary H t = -1 / 2 + H * Complex.I) : t = 4 := by
@@ -80,8 +84,8 @@ theorem eq_four_of_fdBoundary_eq_ceiling_corner (hH : H ≠ Real.sqrt 3 / 2)
   · rw [re_fdBoundary_of_gt_four h4] at hre
     linarith
 
-/-- **The Cauchy-kernel principal value at the ceiling corner exists.** The contour is a
-piecewise-`C¹` immersion meeting the corner only at the interior parameter `4`, so the
+/-- *The Cauchy-kernel principal value at the ceiling corner exists.* The contour is a
+piecewise-$`C^1` immersion meeting the corner only at the interior parameter $`4`, so the
 contour library's immersion criterion applies directly. -/
 theorem cauchyPVExistsAt_fdBoundary_ceiling_corner (hH : H ≠ Real.sqrt 3 / 2) :
     Contour.CauchyPVExistsAt (fdBoundary H) 0 5

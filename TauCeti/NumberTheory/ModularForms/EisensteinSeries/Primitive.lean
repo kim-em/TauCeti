@@ -9,43 +9,50 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.ConstantTerm
 import TauCeti.NumberTheory.ModularForms.QExpansion.BigO
 import Mathlib.Analysis.Normed.Group.Tannery
 import TauCeti.Analysis.Complex.UpperHalfPlane.ResToImagAxis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Primitive residue-class Eisenstein series and the cusps of `Γ(N)`
+# Primitive residue-class Eisenstein series and the cusps of $`\Gamma(N)`
 
-Mathlib's `eisensteinSeries` sums over primitive integer pairs in a specified residue class
-modulo `N`. In weight `k ≥ 3` these series span a complement of the cusp forms in `M_k(Γ(N))`
-(Diamond–Shurman, Theorem 4.2.3): this is the cusp–Eisenstein decomposition at level `Γ(N)`,
-`isCompl_primitiveEisensteinSubspace_cuspFormSubmodule`. The span has the generator introduction
-rule `mem_primitiveEisensteinSubspace` and the finite-sum characterization
-`mem_primitiveEisensteinSubspace_iff`.
+Mathlib's {name}`eisensteinSeries` sums over primitive integer pairs in a specified residue class
+modulo $`N`. In weight $`k \ge 3` these series span a complement of the cusp forms in
+$`M_k(\Gamma(N))` (Diamond–Shurman, Theorem 4.2.3): this is the cusp–Eisenstein decomposition at
+level $`\Gamma(N)`,
+{forward (full := TauCeti.EisensteinSeries.isCompl_primitiveEisensteinSubspace_cuspFormSubmodule)}`isCompl_primitiveEisensteinSubspace_cuspFormSubmodule`.
+The span has the generator introduction rule
+{forward (full := TauCeti.EisensteinSeries.mem_primitiveEisensteinSubspace)}`mem_primitiveEisensteinSubspace`
+and the finite-sum characterization
+{forward (full := TauCeti.EisensteinSeries.mem_primitiveEisensteinSubspace_iff)}`mem_primitiveEisensteinSubspace_iff`.
 
-Only the pairs `(0, 1)` and `(0, -1)` survive at infinity. Consequently the constant term of the
-series with residue `a` at the cusp represented by `γ` detects whether `a` is `±` the bottom row
-of `γ⁻¹`, with the sign `(-1)^k` for its negative. Directness follows: every cuspidal element of
-the span is zero. For spanning, the constant term of a modular form `f` on `Γ(N)` at `γ` depends
-only on that bottom row modulo `N` (`ModularForm.constantTermAt_eq_of_vecMul_inv_eq`), so giving
-the series with residue `a` half the constant term of `f` at any `γ` with that bottom row removes
-every constant term of `f`, the factor `1/2` compensating for the two residues `±a` that see each
-cusp.
+Only the pairs $`(0, 1)` and $`(0, -1)` survive at infinity. Consequently the constant term of the
+series with residue $`a` at the cusp represented by $`\gamma` detects whether $`a` is $`\pm` the
+bottom row of $`\gamma^{-1}`, with the sign $`(-1)^k` for its negative. Directness follows: every
+cuspidal element of the span is zero. For spanning, the constant term of a modular form $`f` on
+$`\Gamma(N)` at $`\gamma` depends only on that bottom row modulo $`N`
+({name}`ModularForm.constantTermAt_eq_of_vecMul_inv_eq`), so giving the series with residue $`a`
+half the constant term of $`f` at any $`\gamma` with that bottom row removes every constant term of
+$`f`, the factor $`1/2` compensating for the two residues $`\pm a` that see each cusp.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.constantTermAt_eisensteinSeriesMF`: the constant term of each series
-  at every cusp.
-* `TauCeti.EisensteinSeries.disjoint_primitiveEisensteinSubspace_cuspFormSubmodule`: the span
-  meets the cusp forms only in `0`.
-* `TauCeti.EisensteinSeries.sup_primitiveEisensteinSubspace_cuspFormSubmodule_eq_top`: the span
-  and the cusp forms together span `M_k(Γ(N))`.
-* `TauCeti.EisensteinSeries.isCompl_primitiveEisensteinSubspace_cuspFormSubmodule`: the
-  cusp–Eisenstein decomposition `M_k(Γ(N)) = E_k(Γ(N)) ⊕ S_k(Γ(N))`.
+* {forward}`TauCeti.EisensteinSeries.constantTermAt_eisensteinSeriesMF`: the constant term of each
+  series at every cusp.
+* {forward}`TauCeti.EisensteinSeries.disjoint_primitiveEisensteinSubspace_cuspFormSubmodule`: the
+  span meets the cusp forms only in $`0`.
+* {forward}`TauCeti.EisensteinSeries.sup_primitiveEisensteinSubspace_cuspFormSubmodule_eq_top`: the
+  span and the cusp forms together span $`M_k(\Gamma(N))`.
+* {forward}`TauCeti.EisensteinSeries.isCompl_primitiveEisensteinSubspace_cuspFormSubmodule`: the
+  cusp–Eisenstein decomposition $`M_k(\Gamma(N)) = E_k(\Gamma(N)) \oplus S_k(\Gamma(N))`.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §4.2.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §4.2.
 
 The convergence argument uses Chris Birkbeck's Mathlib Eisenstein-series summability and
-vertical-strip estimates, and the summand limit in `EisensteinSeries.ConstantTerm`.
+vertical-strip estimates, and the summand limit in
+{module}`TauCeti.NumberTheory.ModularForms.EisensteinSeries.ConstantTerm`.
 -/
 
 public noncomputable section
@@ -116,8 +123,8 @@ variable [NeZero N]
 theorem coe_eisensteinSeriesMF (hk : 3 ≤ k) (a : Fin 2 → ZMod N) :
     ⇑(eisensteinSeriesMF hk a) = eisensteinSeries a k := (rfl)
 
-/-- At infinity, a primitive residue-class Eisenstein series has constant term `1` for the
-residue `(0, 1)` and `(-1)^k` for `(0, -1)`, adding both if the residues coincide. -/
+/-- At infinity, a primitive residue-class Eisenstein series has constant term $`1` for the
+residue $`(0, 1)` and $`(-1)^k` for $`(0, -1)`, adding both if the residues coincide. -/
 theorem tendsto_eisensteinSeries_atImInfty (hk : 3 ≤ k) (a : Fin 2 → ZMod N) :
     Tendsto (eisensteinSeries a k) atImInfty
       (𝓝 ((if a = ![0, 1] then 1 else 0) +
@@ -169,7 +176,7 @@ theorem constantTermAt_eisensteinSeriesMF (hk : 3 ≤ k) (a : Fin 2 → ZMod N)
   rw [h]
   rw [eisensteinSeries_slash_apply, valueAtInfty_eisensteinSeries hk]
 
-/-- Negating the residue class multiplies the primitive Eisenstein series by `(-1)^k`. -/
+/-- Negating the residue class multiplies the primitive Eisenstein series by $`(-1)^k`. -/
 @[simp]
 theorem eisensteinSeriesMF_neg (hk : 3 ≤ k) (a : Fin 2 → ZMod N) :
     eisensteinSeriesMF hk (-a) = (-1 : ℂ) ^ k • eisensteinSeriesMF hk a := by
@@ -214,8 +221,8 @@ private lemma coefficient_relation_of_cuspidal (hk : 3 ≤ k)
     hiff, hpos, hneg, smul_eq_mul, mul_add] at H
   simpa [Finset.sum_add_distrib, mul_comm] using H
 
-/-- The span of Mathlib's primitive residue-class Eisenstein series of level `Γ(N)` and
-weight `k ≥ 3`. -/
+/-- The span of Mathlib's primitive residue-class Eisenstein series of level $`\Gamma(N)` and
+weight $`k \ge 3`. -/
 def primitiveEisensteinSubspace (N : ℕ) [NeZero N] (hk : 3 ≤ k) :
     Submodule ℂ (ModularForm Γ(N) k) :=
   Submodule.span ℂ (Set.range (eisensteinSeriesMF hk))
@@ -232,7 +239,7 @@ theorem mem_primitiveEisensteinSubspace (hk : 3 ≤ k) (a : Fin 2 → ZMod N) :
   exact Submodule.subset_span ⟨a, rfl⟩
 
 /-- Membership in the primitive Eisenstein span is equivalent to a finite sum indexed by
-residue pairs modulo `N`. -/
+residue pairs modulo {lean}`N`. -/
 theorem mem_primitiveEisensteinSubspace_iff (hk : 3 ≤ k) (f : ModularForm Γ(N) k) :
     f ∈ primitiveEisensteinSubspace N hk ↔
       ∃ c : (Fin 2 → ZMod N) → ℂ, ∑ a, c a • eisensteinSeriesMF hk a = f := by
@@ -277,9 +284,10 @@ theorem disjoint_primitiveEisensteinSubspace_cuspFormSubmodule (hk : 3 ≤ k) :
   intro f hf hc
   exact eq_zero_of_mem_primitiveEisensteinSubspace_of_cuspidal hk hf hc
 
-/-- Every modular form of weight `k ≥ 3` on `Γ(N)` differs from a linear combination of the
-primitive residue-class Eisenstein series by a cusp form. The coefficient of the residue `a` is
-half the constant term of `f` at any `γ` for which `a` is the bottom row of `γ⁻¹` modulo `N`. -/
+/-- Every modular form of weight $`k \ge 3` on $`\Gamma(N)` differs from a linear combination of the
+primitive residue-class Eisenstein series by a cusp form. The coefficient of the residue $`a` is
+half the constant term of {lean}`f` at any $`\gamma` for which $`a` is the bottom row of
+$`\gamma^{-1}` modulo {lean}`N`. -/
 private theorem exists_sub_sum_smul_eisensteinSeriesMF_mem_cuspFormSubmodule (hk : 3 ≤ k)
     (f : ModularForm Γ(N) k) :
     ∃ c : (Fin 2 → ZMod N) → ℂ,
@@ -309,8 +317,8 @@ private theorem exists_sub_sum_smul_eisensteinSeriesMF_mem_cuspFormSubmodule (hk
     rw [← mul_zpow, neg_one_mul, neg_neg, _root_.one_zpow]
   linear_combination (-(constantTermAt γ f) / 2) * hsq
 
-/-- In weight `k ≥ 3`, the primitive residue-class Eisenstein series and the cusp forms
-together span `M_k(Γ(N))`. -/
+/-- In weight $`k \ge 3`, the primitive residue-class Eisenstein series and the cusp forms
+together span $`M_k(\Gamma(N))`. -/
 theorem sup_primitiveEisensteinSubspace_cuspFormSubmodule_eq_top (hk : 3 ≤ k) :
     primitiveEisensteinSubspace N hk ⊔ cuspFormSubmodule Γ(N) k = ⊤ := by
   refine eq_top_iff.mpr fun f _ ↦ ?_
@@ -319,8 +327,8 @@ theorem sup_primitiveEisensteinSubspace_cuspFormSubmodule_eq_top (hk : 3 ≤ k) 
     (mem_primitiveEisensteinSubspace_iff hk _).mpr ⟨c, rfl⟩
   simpa using Submodule.add_mem_sup hE hc
 
-/-- The cusp–Eisenstein decomposition at level `Γ(N)` in weight `k ≥ 3`: the primitive
-residue-class Eisenstein series span a complement of the cusp forms in `M_k(Γ(N))`. -/
+/-- The cusp–Eisenstein decomposition at level $`\Gamma(N)` in weight $`k \ge 3`: the primitive
+residue-class Eisenstein series span a complement of the cusp forms in $`M_k(\Gamma(N))`. -/
 theorem isCompl_primitiveEisensteinSubspace_cuspFormSubmodule (hk : 3 ≤ k) :
     IsCompl (primitiveEisensteinSubspace N hk) (cuspFormSubmodule Γ(N) k) :=
   ⟨disjoint_primitiveEisensteinSubspace_cuspFormSubmodule hk,

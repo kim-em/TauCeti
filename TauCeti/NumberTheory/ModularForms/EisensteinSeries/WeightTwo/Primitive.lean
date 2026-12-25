@@ -9,56 +9,61 @@ public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Const
 import TauCeti.NumberTheory.ModularForms.Cusps.Residue
 import TauCeti.NumberTheory.ModularForms.EisensteinSeries.GammaSet
 import TauCeti.Analysis.PSeries.RowSums
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weight-two cusp–Eisenstein decomposition at level `Γ(N)`
+# The weight-two cusp–Eisenstein decomposition at level $`\Gamma(N)`
 
-In weight `k ≥ 3` the primitive residue-class Eisenstein series span a complement of the cusp
-forms in `M_k(Γ(N))`
-(`TauCeti.EisensteinSeries.isCompl_primitiveEisensteinSubspace_cuspFormSubmodule`). In weight
-two these series do not converge, and their role is played by the weighted series `G₂^W`
-(`TauCeti.EisensteinSeries.weightedG2MF`) for weights `W` on residue pairs modulo `N` that are
-supported on the residues of coprime integer pairs and have total mass zero
-(`TauCeti.EisensteinSeries.primitiveG2Weights`). This file proves that these series span a
-complement of `S₂(Γ(N))` in `M₂(Γ(N))`.
+In weight $`k \ge 3` the primitive residue-class Eisenstein series span a complement of the cusp
+forms in $`M_k(\Gamma(N))`
+({name (scope := "TauCeti.NumberTheory.ModularForms.EisensteinSeries.Primitive")}`TauCeti.EisensteinSeries.isCompl_primitiveEisensteinSubspace_cuspFormSubmodule`).
+In weight two these series do not converge, and their role is played by the weighted series $`G_2^W`
+({name}`TauCeti.EisensteinSeries.weightedG2MF`) for weights $`W` on residue pairs modulo $`N` that
+are supported on the residues of coprime integer pairs and have total mass zero
+({forward}`TauCeti.EisensteinSeries.primitiveG2Weights`). This file proves that these series span a
+complement of $`S_2(\Gamma(N))` in $`M_2(\Gamma(N))`.
 
-The constant term of `G₂^W` at the cusp represented by `γ`, whose inverse has bottom row `r`
-modulo `N`, is `∑_{n ∈ ℤ} W(n r) n⁻² - N⁻² (∑_x W(x)) · 2 ζ(2)`. On even weights supported on
-the residues of coprime pairs, the row-sum operator `W ↦ (r ↦ ∑_n W(n r) n⁻²)` is injective: its
-diagonal coefficient `2` dominates `∑_{|n| ≥ 2} n⁻² = π² / 3 - 2`
-(`TauCeti.eq_zero_of_forall_tsum_zsmul_mul_zpow_neg_two_eq_zero`). Being an endomorphism of a
+The constant term of $`G_2^W` at the cusp represented by $`\gamma`, whose inverse has bottom row
+$`r` modulo $`N`, is
+$`\sum_{n \in \mathbb{Z}} W(n r) n^{-2} - N^{-2} (\sum_x W(x)) \cdot 2 \zeta(2)`. On even weights
+supported on the residues of coprime pairs, the row-sum operator
+$`W \mapsto (r \mapsto \sum_n W(n r) n^{-2})` is injective: its diagonal coefficient $`2` dominates
+$`\sum_{|n| \ge 2} n^{-2} = \pi^2 / 3 - 2`
+({name}`TauCeti.eq_zero_of_forall_tsum_zsmul_mul_zpow_neg_two_eq_zero`). Being an endomorphism of a
 finite-dimensional space, it is then bijective.
 
-* *Spanning.* The constant terms of `f ∈ M₂(Γ(N))` form such an even weight, the row sums of
-  some even weight `W`. Then `f - G₂^W` has the same constant term `N⁻² (∑_x W(x)) · 2 ζ(2)` at
-  every cusp. By the weight-two residue relation this common value is zero, so `f - G₂^W` is a
-  cusp form and `W` has mass zero.
-* *Directness.* If `G₂^W` is cuspidal, the row sums of the even part of `W` vanish, so the even
-  part is zero; since `G₂^W` only depends on the even part of `W`, it is zero.
+* _Spanning._ The constant terms of $`f \in M_2(\Gamma(N))` form such an even weight, the row sums
+  of some even weight $`W`. Then $`f - G_2^W` has the same constant term
+  $`N^{-2} (\sum_x W(x)) \cdot 2 \zeta(2)` at every cusp. By the weight-two residue relation this
+  common value is zero, so $`f - G_2^W` is a cusp form and $`W` has mass zero.
+* _Directness._ If $`G_2^W` is cuspidal, the row sums of the even part of $`W` vanish, so the even
+  part is zero; since $`G_2^W` only depends on the even part of $`W`, it is zero.
 
 ## Main definitions
 
-* `TauCeti.EisensteinSeries.primitiveG2Weights`: the weights supported on the residues of
+* {forward}`TauCeti.EisensteinSeries.primitiveG2Weights`: the weights supported on the residues of
   coprime integer pairs, of total mass zero.
-* `TauCeti.EisensteinSeries.primitiveG2Subspace`: the subspace of `M₂(Γ(N))` of the series `G₂^W`
-  with such weights.
+* {forward}`TauCeti.EisensteinSeries.primitiveG2Subspace`: the subspace of $`M_2(\Gamma(N))` of the
+  series $`G_2^W` with such weights.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.comp_vecMul_mem_primitiveG2Weights`: right multiplication of the
-  residues by `SL(2, ℤ)` preserves the primitive weights.
-* `TauCeti.EisensteinSeries.disjoint_primitiveG2Subspace_cuspFormSubmodule`: the subspace meets
-  the cusp forms only in `0`.
-* `TauCeti.EisensteinSeries.sup_primitiveG2Subspace_cuspFormSubmodule_eq_top`: together with the
-  cusp forms it spans `M₂(Γ(N))`.
-* `TauCeti.EisensteinSeries.isCompl_primitiveG2Subspace_cuspFormSubmodule`: the cusp–Eisenstein
-  decomposition `M₂(Γ(N)) = E₂(Γ(N)) ⊕ S₂(Γ(N))`.
+* {forward}`TauCeti.EisensteinSeries.comp_vecMul_mem_primitiveG2Weights`: right multiplication of
+  the residues by $`\operatorname{SL}(2, \mathbb{Z})` preserves the primitive weights.
+* {forward}`TauCeti.EisensteinSeries.disjoint_primitiveG2Subspace_cuspFormSubmodule`: the subspace
+  meets the cusp forms only in $`0`.
+* {forward}`TauCeti.EisensteinSeries.sup_primitiveG2Subspace_cuspFormSubmodule_eq_top`: together
+  with the cusp forms it spans $`M_2(\Gamma(N))`.
+* {forward}`TauCeti.EisensteinSeries.isCompl_primitiveG2Subspace_cuspFormSubmodule`: the
+  cusp–Eisenstein decomposition $`M_2(\Gamma(N)) = E_2(\Gamma(N)) \oplus S_2(\Gamma(N))`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.2 and
-  §4.6, where the weight-two Eisenstein space of `Γ(N)` is constructed by Hecke's trick and its
-  dimension is obtained from the dimension formulas instead.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.2
+  and §4.6, where the weight-two Eisenstein space of $`\Gamma(N)` is constructed by Hecke's trick
+  and its dimension is obtained from the dimension formulas instead.
 -/
 
 public noncomputable section
@@ -74,9 +79,9 @@ namespace TauCeti.EisensteinSeries
 variable {N : ℕ} [NeZero N]
 
 variable (N) in
-/-- The weights of the primitive weight-two Eisenstein series: the functions `W` on residue
-pairs modulo `N` supported on the residues of coprime integer pairs (those `a` with
-`gammaSet N 1 a` nonempty), with total mass `∑_a W(a) = 0`. -/
+/-- The weights of the primitive weight-two Eisenstein series: the functions $`W` on residue
+pairs modulo {lean}`N` supported on the residues of coprime integer pairs (those $`a` with
+{forward_lean}`gammaSet N 1 a` nonempty), with total mass $`\sum_a W(a) = 0`. -/
 def primitiveG2Weights : Submodule ℂ ((Fin 2 → ZMod N) → ℂ) where
   carrier := {W | (∀ a, W a ≠ 0 → Nonempty (gammaSet N 1 a)) ∧ ∑ a, W a = 0}
   add_mem' {W W'} hW hW' := by
@@ -88,14 +93,15 @@ def primitiveG2Weights : Submodule ℂ ((Fin 2 → ZMod N) → ℂ) where
   smul_mem' c W hW := ⟨fun a ha ↦ hW.1 a (right_ne_zero_of_mul ha), by
     simp [← Finset.mul_sum, hW.2]⟩
 
-/-- Membership in `primitiveG2Weights`: support on the residues of coprime pairs and mass
+/-- Membership in {name}`primitiveG2Weights`: support on the residues of coprime pairs and mass
 zero. -/
 theorem mem_primitiveG2Weights_iff {W : (Fin 2 → ZMod N) → ℂ} :
     W ∈ primitiveG2Weights N ↔
       (∀ a, W a ≠ 0 → Nonempty (gammaSet N 1 a)) ∧ ∑ a, W a = 0 := Iff.rfl
 
-/-- Right multiplication of the residues by `γ ∈ SL(2, ℤ)` preserves the primitive weight-two
-weights: it permutes the residues of coprime pairs and does not change the total mass. -/
+/-- Right multiplication of the residues by $`\gamma \in \operatorname{SL}(2, \mathbb{Z})` preserves
+the primitive weight-two weights: it permutes the residues of coprime pairs and does not change the
+total mass. -/
 theorem comp_vecMul_mem_primitiveG2Weights {W : (Fin 2 → ZMod N) → ℂ}
     (hW : W ∈ primitiveG2Weights N) (γ : SL(2, ℤ)) :
     (fun a ↦ W (a ᵥ* ((γ : SL(2, ZMod N)) : Matrix (Fin 2) (Fin 2) (ZMod N)))) ∈
@@ -124,7 +130,8 @@ private def evenPrimitiveWeights : Submodule ℂ ((Fin 2 → ZMod N) → ℂ) wh
   smul_mem' c W hW := ⟨fun a ↦ by simp [hW.1], fun a ha ↦ hW.2 a (right_ne_zero_of_mul ha)⟩
 
 variable (N) in
-/-- The row sums `a ↦ ∑ₙ W(n a) n⁻²` at the residues of coprime pairs, extended by zero. -/
+/-- The row sums $`a \mapsto \sum_n W(n a) n^{-2}` at the residues of coprime pairs, extended by
+zero. -/
 private def rowSums : ((Fin 2 → ZMod N) → ℂ) →ₗ[ℂ] ((Fin 2 → ZMod N) → ℂ) where
   toFun W := {a | Nonempty (gammaSet N 1 a)}.indicator fun a ↦
     ∑' n : ℤ, W (n • a) * (n : ℂ) ^ (-2 : ℤ)
@@ -187,7 +194,8 @@ private lemma exists_rowSums_eq {c : (Fin 2 → ZMod N) → ℂ} (hc : c ∈ eve
 
 /-! ### The decomposition -/
 
-/-- The constant term of `G₂^W` at `γ`, in terms of the bottom row of `γ⁻¹` modulo `N`. -/
+/-- The constant term of $`G_2^W` at {lean}`γ`, in terms of the bottom row of $`\gamma^{-1}` modulo
+{lean}`N`. -/
 private lemma constantTermAt_weightedG2MF_eq (W : (Fin 2 → ZMod N) → ℂ) (γ : SL(2, ℤ)) :
     constantTermAt γ (weightedG2MF W) =
       ∑' n : ℤ, W (n • ((![0, 1] : Fin 2 → ZMod N) ᵥ* (γ⁻¹ : SL(2, ℤ)))) *
@@ -196,28 +204,28 @@ private lemma constantTermAt_weightedG2MF_eq (W : (Fin 2 → ZMod N) → ℂ) (�
   simp only [constantTermAt_weightedG2MF, intCast_comp_vecCons_eq_zsmul_vecMul_inv]
 
 variable (N) in
-/-- The primitive weight-two Eisenstein subspace of `M₂(Γ(N))`: the series `G₂^W` for the weights
-`W ∈ primitiveG2Weights N`. It is the weight-two counterpart of the span of the primitive
-residue-class Eisenstein series in weight `k ≥ 3`, and a complement of the cusp forms
-(`isCompl_primitiveG2Subspace_cuspFormSubmodule`). -/
+/-- The primitive weight-two Eisenstein subspace of $`M_2(\Gamma(N))`: the series $`G_2^W` for the
+weights $`W \in \operatorname{primitiveG2Weights}(N)`. It is the weight-two counterpart of the span
+of the primitive residue-class Eisenstein series in weight $`k \ge 3`, and a complement of the cusp
+forms ({forward}`isCompl_primitiveG2Subspace_cuspFormSubmodule`). -/
 def primitiveG2Subspace : Submodule ℂ (ModularForm Γ(N) 2) :=
   (primitiveG2Weights N).map weightedG2MFₗ
 
-/-- The forms in the primitive weight-two Eisenstein subspace are the series `G₂^W` with
-`W ∈ primitiveG2Weights N`. -/
+/-- The forms in the primitive weight-two Eisenstein subspace are the series $`G_2^W` with
+$`W \in \operatorname{primitiveG2Weights}(N)`. -/
 theorem mem_primitiveG2Subspace_iff {f : ModularForm Γ(N) 2} :
     f ∈ primitiveG2Subspace N ↔ ∃ W ∈ primitiveG2Weights N, weightedG2MF W = f := by
   simp only [primitiveG2Subspace, Submodule.mem_map, weightedG2MFₗ_apply]
 
-/-- A subspace containing the series `G₂^W` for all `W ∈ primitiveG2Weights N` contains the
-primitive weight-two Eisenstein subspace. -/
+/-- A subspace containing the series $`G_2^W` for all $`W \in \operatorname{primitiveG2Weights}(N)`
+contains the primitive weight-two Eisenstein subspace. -/
 theorem primitiveG2Subspace_le {V : Submodule ℂ (ModularForm Γ(N) 2)}
     (hV : ∀ W ∈ primitiveG2Weights N, weightedG2MF W ∈ V) : primitiveG2Subspace N ≤ V :=
   Submodule.map_le_iff_le_comap.mpr fun W hW ↦ by
     simpa only [Submodule.mem_comap, weightedG2MFₗ_apply] using hV W hW
 
 /-- The primitive weight-two Eisenstein subspace and the cusp forms of weight two and level
-`Γ(N)` have zero intersection. -/
+$`\Gamma(N)` have zero intersection. -/
 theorem disjoint_primitiveG2Subspace_cuspFormSubmodule :
     Disjoint (primitiveG2Subspace N) (cuspFormSubmodule Γ(N) 2) := by
   rw [Submodule.disjoint_def]
@@ -247,8 +255,8 @@ theorem disjoint_primitiveG2Subspace_cuspFormSubmodule :
   have h2 : (2 : ℂ) • weightedG2MF W = 0 := by rw [← hG, hW', weightedG2MF_zero]
   exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
 
-/-- Every modular form of weight two and level `Γ(N)` is the sum of a series `G₂^W` with
-`W ∈ primitiveG2Weights N` and a cusp form. -/
+/-- Every modular form of weight two and level $`\Gamma(N)` is the sum of a series $`G_2^W` with
+$`W \in \operatorname{primitiveG2Weights}(N)` and a cusp form. -/
 theorem sup_primitiveG2Subspace_cuspFormSubmodule_eq_top :
     primitiveG2Subspace N ⊔ cuspFormSubmodule Γ(N) 2 = ⊤ := by
   classical
@@ -299,8 +307,8 @@ theorem sup_primitiveG2Subspace_cuspFormSubmodule_eq_top :
   simpa using Submodule.add_mem_sup
     (mem_primitiveG2Subspace_iff.mpr ⟨W, ⟨hW.2, hmass⟩, rfl⟩) hcusp
 
-/-- **The weight-two cusp–Eisenstein decomposition at level `Γ(N)`**: the primitive weight-two
-Eisenstein subspace is a complement of the cusp forms in `M₂(Γ(N))`. -/
+/-- *The weight-two cusp–Eisenstein decomposition at level $`\Gamma(N)`*: the primitive weight-two
+Eisenstein subspace is a complement of the cusp forms in $`M_2(\Gamma(N))`. -/
 theorem isCompl_primitiveG2Subspace_cuspFormSubmodule :
     IsCompl (primitiveG2Subspace N) (cuspFormSubmodule Γ(N) 2) :=
   ⟨disjoint_primitiveG2Subspace_cuspFormSubmodule,

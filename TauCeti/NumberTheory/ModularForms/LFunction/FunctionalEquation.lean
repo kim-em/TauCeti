@@ -9,47 +9,53 @@ public import TauCeti.NumberTheory.ModularForms.Fricke.Normalized
 public import TauCeti.NumberTheory.ModularForms.LFunction.Basic
 public import TauCeti.NumberTheory.ModularForms.ResToImagAxis
 import TauCeti.NumberTheory.ModularForms.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fricke functional equation of a cusp form
 
-For a cusp form `f` of positive integral weight, the level-`N` completion is the Mellin
-transform of the restriction of `f` to the rescaled imaginary axis,
+For a cusp form $`f` of positive integral weight, the level-$`N` completion is the Mellin
+transform of the restriction of $`f` to the rescaled imaginary axis,
 
-`Λ_N(s, f) = Mellin (t ↦ f(i t / √N)) s`.
+$`\Lambda_N(s, f) = \operatorname{Mellin}(t \mapsto f(i t / \sqrt{N}))(s)`.
 
-If `g` is the Petersson-normalized Fricke companion
-`g = (√N)^(2-k) • (f ∣[k] W_N)`, then
+If $`g` is the Petersson-normalized Fricke companion
+$`g = (\sqrt{N})^{2-k} \cdot (f \mid[k] W_N)`, then
 
-`Λ_N(k - s, f) = i^k Λ_N(s, g)`.
+$`\Lambda_N(k - s, f) = i^k \Lambda_N(s, g)`.
 
-The rescaling identity for Mellin transforms identifies `Λ_N` with `(√N)^s` times Mathlib's
-entire `ModularForm.Λ`, so the completed function is entire.  On `Γ₁(N)`, Tau Ceti's bundled
-`normalizedFrickeOperatorCusp` supplies the companion without an additional hypothesis.
+The rescaling identity for Mellin transforms identifies $`\Lambda_N` with $`(\sqrt{N})^s` times
+Mathlib's entire {name}`ModularForm.Λ`, so the completed function is entire. On $`\Gamma_1(N)`, Tau
+Ceti's bundled {name (full := TauCeti.normalizedFrickeOperatorCusp)}`normalizedFrickeOperatorCusp`
+supplies the companion without an additional hypothesis.
 
 ## Main results
 
-* `UpperHalfPlane.resToImagAxis_slash_frickeGL`: the Fricke slash on the rescaled imaginary axis.
-* `CuspForm.frickeCompletedL`: the level-`N` completed L-function.
-* `CuspForm.frickeCompletedL_eq_cpow_mul_Λ`: its expression as `N^(s/2) · ModularForm.Λ`.
-* `CuspForm.frickeCompletedL_functional_equation`: the two-form Fricke functional equation
-  `Λ_N(k - s, f) = i^k Λ_N(s, g)` for any Fricke companion `g`, without weight or width
-  hypotheses.
-* `CuspForm.frickeCompletedL_functional_equation_gamma1`: the functional equation on `Γ₁(N)`
-  with the bundled normalized Fricke companion.
+* {forward}`UpperHalfPlane.resToImagAxis_slash_frickeGL`: the Fricke slash on the rescaled imaginary
+  axis.
+* {forward}`CuspForm.frickeCompletedL`: the level-$`N` completed L-function.
+* {forward}`CuspForm.frickeCompletedL_eq_cpow_mul_Λ`: its expression as $`N^{s/2}` times
+  {name}`ModularForm.Λ`.
+* {forward}`CuspForm.frickeCompletedL_functional_equation`: the two-form Fricke functional equation
+  $`\Lambda_N(k - s, f) = i^k \Lambda_N(s, g)` for any Fricke companion $`g`, without weight or
+  width hypotheses.
+* {forward}`CuspForm.frickeCompletedL_functional_equation_gamma1`: the functional equation on
+  $`\Gamma_1(N)` with the bundled normalized Fricke companion.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project (Apache-2.0, commit `112d12d95`),
-`LeanModularForms/Modularforms/LFunctionFEqN.lean`.  This version reuses Mathlib's completed
+Adapted from the AINTLIB LeanModularForms project (Apache-2.0, commit 112d12d95),
+LeanModularForms/Modularforms/LFunctionFEqN.lean.  This version reuses Mathlib's completed
 L-function and Mellin change-of-variables API instead of rebuilding the analytic-continuation
 argument.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, Theorem 5.10.2.
-* G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Section 3.6.
-* T. Miyake, *Modular Forms*, Theorem 4.3.5.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, Theorem 5.10.2.
+* G. Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Section 3.6.
+* T. Miyake, _Modular Forms_, Theorem 4.3.5.
 -/
 
 public section
@@ -63,7 +69,7 @@ namespace UpperHalfPlane
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- The point `i t / √N` in the upper half-plane, for `t > 0`. -/
+/-- The point $`i t / \sqrt{N}` in the upper half-plane, for $`t > 0`. -/
 private noncomputable def scaledImLift {t : ℝ} (ht : 0 < t) : ℍ :=
   ⟨Complex.I * (t / Real.sqrt N : ℝ), by
     have hN : 0 < Real.sqrt N := Real.sqrt_pos.mpr (by exact_mod_cast NeZero.pos N)
@@ -109,12 +115,13 @@ private lemma frickeGL_smul_scaledImLift {t : ℝ} (ht : 0 < t) :
   rw [Complex.I_sq]
   ring
 
-/-- The Fricke slash on the rescaled imaginary axis.  For `t > 0`,
+/-- The Fricke slash on the rescaled imaginary axis.  For $`t > 0`,
 
-`(F ∣[k] W_N)(i t / √N) = (√N)^(k-2) i^(-k) t^(-k) F(i / (t√N))`;
-for `t ≤ 0` both sides vanish.
+$`(F \mid[k] W_N)(i t / \sqrt{N}) = (\sqrt{N})^{k-2} i^{-k} t^{-k} F(i / (t\sqrt{N}))`;
+for $`t \le 0` both sides vanish.
 
-The power of `√N` is exactly cancelled by the Petersson normalization of the Fricke operator. -/
+The power of $`\sqrt{N}` is exactly cancelled by the Petersson normalization of the Fricke operator.
+-/
 theorem resToImagAxis_slash_frickeGL (F : ℍ → ℂ) {t : ℝ} :
     resToImagAxis (F ∣[k] TauCeti.frickeGL ℝ N) (t / Real.sqrt N) =
       (Real.sqrt N : ℂ) ^ (k - 2) * Complex.I ^ (-k) * (t : ℂ) ^ (-k) *
@@ -182,18 +189,20 @@ namespace CuspForm
 variable {N : ℕ} [NeZero N] {k : ℤ}
 variable {Γ : Subgroup (GL (Fin 2) ℝ)}
 
-/-- The level-`N` completed L-function of a cusp form, for a positive level `N`, defined as the
-Mellin transform of its restriction to the rescaled imaginary axis `t ↦ i t / √N`. -/
+/-- The level-{lean}`N` completed L-function of a cusp form, for a positive level {lean}`N`, defined
+as the Mellin transform of its restriction to the rescaled imaginary axis
+$`t \mapsto i t / \sqrt{N}`. -/
 noncomputable def frickeCompletedL (f : CuspForm Γ k) (N : ℕ+) (s : ℂ) : ℂ :=
   mellin (fun t : ℝ ↦ resToImagAxis (f : ℍ → ℂ) (t / Real.sqrt (N : ℕ))) s
 
-/-- The defining equation for the level-`N` completed L-function. -/
+/-- The defining equation for the level-{lean}`N` completed L-function. -/
 @[simp] lemma frickeCompletedL_apply (f : CuspForm Γ k) (N : ℕ+) (s : ℂ) :
     frickeCompletedL f N s =
       mellin (fun t : ℝ ↦ resToImagAxis (f : ℍ → ℂ) (t / Real.sqrt (N : ℕ))) s :=
   (rfl)
 
-/-- The level-`N` completed L-function is linear in the form: `Λ_N(s, c • f) = c Λ_N(s, f)`. -/
+/-- The level-{lean}`N` completed L-function is linear in the form:
+$`\Lambda_N(s, c \cdot f) = c \Lambda_N(s, f)`. -/
 theorem frickeCompletedL_smul [Γ.HasDetOne] (c : ℂ) (f : CuspForm Γ k) (N : ℕ+) (s : ℂ) :
     frickeCompletedL (c • f) N s = c * frickeCompletedL f N s := by
   simp only [frickeCompletedL_apply, FunLike.coe_smul, resToImagAxis_smul, Pi.smul_apply]
@@ -224,9 +233,9 @@ private theorem frickeCompletedL_eq_sqrt_cpow_mul_Λ [Γ.IsArithmetic]
   apply UpperHalfPlane.ext
   rw [ofComplex_apply_of_im_pos (by simpa using ht')]
 
-/-- The level-`N` completed L-function is `N^(s/2)` times Mathlib's completed L-function
-`ModularForm.Λ`.  Thus this definition has the classical completion
-`N^(s/2) (2π)^(-s) Γ(s) L(s, f)` on the Dirichlet-series half-plane. -/
+/-- The level-{lean}`N` completed L-function is $`N^{s/2}` times Mathlib's completed L-function
+{name}`ModularForm.Λ`.  Thus this definition has the classical completion
+$`N^{s/2} (2\pi)^{-s} \Gamma(s) L(s, f)` on the Dirichlet-series half-plane. -/
 theorem frickeCompletedL_eq_cpow_mul_Λ [Γ.IsArithmetic]
     (f : CuspForm Γ k) (N : ℕ+) (hk : 0 < k) (s : ℂ) :
     frickeCompletedL f N s =
@@ -237,8 +246,8 @@ theorem frickeCompletedL_eq_cpow_mul_Λ [Γ.IsArithmetic]
     show s / 2 = ((1 / 2 : ℝ) : ℂ) * s by push_cast; ring,
     Complex.cpow_mul_ofReal_nonneg (Nat.cast_nonneg _), ← Real.sqrt_eq_rpow]
 
-/-- The level-`N` completed L-function of a cusp form is entire (in nonpositive weight the form,
-hence its completed L-function, is zero). -/
+/-- The level-{lean}`N` completed L-function of a cusp form is entire (in nonpositive weight the
+form, hence its completed L-function, is zero). -/
 theorem differentiable_frickeCompletedL [Γ.IsArithmetic]
     (f : CuspForm Γ k) (N : ℕ+) :
     Differentiable ℂ (frickeCompletedL f N) := by
@@ -287,10 +296,10 @@ private lemma scaled_fricke_relation (H G : ℍ → ℂ)
     ← zpow_add₀ Complex.I_ne_zero, ← zpow_add₀ htc, add_neg_cancel, zpow_zero,
     zpow_zero, one_mul, one_mul]
 
-/-- **Hecke's two-form functional equation.**  If `g` is the Petersson-normalized Fricke
-companion of `f`, then `Λ_N(k - s, f) = i^k Λ_N(s, g)`, without weight or width hypotheses; this
-follows from Mellin change of variables alone.  The two forms may live on different carriers, but
-both have weight `k`. -/
+/-- *Hecke's two-form functional equation.* If {lean}`g` is the Petersson-normalized Fricke
+companion of {lean}`f`, then $`\Lambda_N(k - s, f) = i^k \Lambda_N(s, g)`, without weight or width
+hypotheses; this follows from Mellin change of variables alone. The two forms may live on different
+carriers, but both have weight {lean}`k`. -/
 theorem frickeCompletedL_functional_equation
     {Γ₁ Γ₂ : Subgroup (GL (Fin 2) ℝ)}
     (f : CuspForm Γ₁ k) (g : CuspForm Γ₂ k) (N : ℕ) [NeZero N]
@@ -337,7 +346,7 @@ open TauCeti
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- Hecke's functional equation for a cusp form on `Γ₁(N)`, with the normalized
+/-- Hecke's functional equation for a cusp form on $`\Gamma_1(N)`, with the normalized
 Fricke operator providing the companion cusp form. -/
 theorem frickeCompletedL_functional_equation_gamma1
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) (s : ℂ) :

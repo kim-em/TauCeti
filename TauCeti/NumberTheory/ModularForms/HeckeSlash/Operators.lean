@@ -7,68 +7,79 @@ module
 
 public import TauCeti.Algebra.GroupWithZero.Divisibility
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Prime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hecke operators `T_n` on modular forms
+# Hecke operators $`T_n` on modular forms
 
-For a positive integer `n`, the Hecke operator `T_n` at level `Γ₁(N)` here is the slash operator
-attached to the double coset
+For a positive integer $`n`, the Hecke operator $`T_n` at level $`\Gamma_1(N)` here is the slash
+operator attached to the double coset
 
-`Γ₁(N) · diag(1, n) · Γ₁(N)`.
+$`\Gamma_1(N) \cdot \operatorname{diag}(1, n) \cdot \Gamma_1(N)`.
 
-This is the classical Hecke operator `Tₙ` unless `p ^ 2 ∣ n` for some prime `p ∤ N`, so in
-particular at a prime, at a squarefree `n`, and at an `n` whose prime factors all divide `N`.
-Otherwise the classical `Tₙ` is not a single double coset: for a prime `p ∤ N` the classical
-`T_{p²} = T_p² - p^(k-1) ⟨p⟩` (Diamond–Shurman, §5.3) exceeds the operator here at `p ^ 2` by
-`p^(k-2) ⟨p⟩`. The classical `Tₙ` at every `n` is `HeckeRing.GL2.heckeTCompositeGamma0 N n`, an
-element of the `Γ₀(N)` Hecke ring rather than an operator on `M_k(Γ₁(N))`: it acts on each space of
-forms with character `χ` through `heckeRingHomCharSpace k χ`, and on cusp forms through
-`heckeRingHomCuspCharSpace k χ`.
+This is the classical Hecke operator $`T_n` unless $`p^2 \mid n` for some prime $`p \nmid N`, so in
+particular at a prime, at a squarefree $`n`, and at an $`n` whose prime factors all divide $`N`.
+Otherwise the classical $`T_n` is not a single double coset: for a prime $`p \nmid N` the classical
+$`T_{p^2} = T_p^2 - p^{k-1} \langle p\rangle` (Diamond–Shurman, §5.3) exceeds the operator here at
+$`p^2` by $`p^{k-2} \langle p\rangle`. The classical $`T_n` at every $`n` is
+{name (scope := "TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.Composite")}`HeckeRing.GL2.heckeTCompositeGamma0`
+applied to $`N` and $`n`, an element of the $`\Gamma_0(N)` Hecke ring rather than an operator on
+$`M_k(\Gamma_1(N))`: it acts on each space of forms with character $`\chi` through
+$`\operatorname{heckeRingHomCharSpace}(k, \chi)`, and on cusp forms through
+$`\operatorname{heckeRingHomCuspCharSpace}(k, \chi)`.
 
-The double coset and its slash operator already exist as `diagCosetGamma1 N n` and
-`heckeSlashGamma1ModularFormEnd`; this file packages their composite under the uniform name
-`heckeTNat`. The cusp-form operator `heckeTCuspNat` uses the same double coset, so preservation of
-cuspidality is inherited from the general slash construction rather than reproved.
+The double coset and its slash operator already exist as
+{forward_lean (ns := HeckeRing.GL2)}`diagCosetGamma1 N n` and
+{name}`HeckeRing.GL2.heckeSlashGamma1ModularFormEnd`; this file packages their composite under the
+uniform name {forward (full := HeckeRing.GL2.heckeTNat)}`heckeTNat`. The cusp-form operator
+{forward (full := HeckeRing.GL2.heckeTCuspNat)}`heckeTCuspNat` uses the same double coset, so
+preservation of cuspidality is inherited from the general slash construction rather than reproved.
 
-The computation rules identify `T_p` at a prime with the single good-and-bad-prime formula from
-`HeckeSlash/Prime.lean`. When `p ∣ N`, they identify it with the upper-triangular operator, the
-operator modern sources call `U_p`. Thus the normalization is fixed by the abstract double coset
-before the multiplicativity and prime-power recurrences are developed.
+The computation rules identify $`T_p` at a prime with the single good-and-bad-prime formula from
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Prime`. When $`p \mid N`, they identify it
+with the upper-triangular operator, the operator modern sources call $`U_p`. Thus the normalization
+is fixed by the abstract double coset before the multiplicativity and prime-power recurrences are
+developed.
 
 ## Main definitions
 
-* `HeckeRing.GL2.heckeTNat`: `T_n` on `M_k(Γ₁(N))`.
-* `HeckeRing.GL2.heckeTCuspNat`: `T_n` on `S_k(Γ₁(N))`.
+* {forward}`HeckeRing.GL2.heckeTNat`: $`T_n` on $`M_k(\Gamma_1(N))`.
+* {forward}`HeckeRing.GL2.heckeTCuspNat`: $`T_n` on $`S_k(\Gamma_1(N))`.
 
 ## Main results
 
-* `HeckeRing.GL2.coe_heckeTNat`, `HeckeRing.GL2.coe_heckeTCuspNat`: the underlying slash sums.
-* `HeckeRing.GL2.heckeTNat_coe_cuspForm`: `T_n` agrees under the coercion from cusp forms to
-  modular forms.
-* `HeckeRing.GL2.heckeTCuspNat_eq_smul_iff_heckeTNat_eq_smul`: transfer an eigen-relation
+* {forward}`HeckeRing.GL2.coe_heckeTNat`, {forward}`HeckeRing.GL2.coe_heckeTCuspNat`: the underlying
+  slash sums.
+* {forward}`HeckeRing.GL2.heckeTNat_coe_cuspForm`: $`T_n` agrees under the coercion from cusp forms
+  to modular forms.
+* {forward}`HeckeRing.GL2.heckeTCuspNat_eq_smul_iff_heckeTNat_eq_smul`: transfer an eigen-relation
   between a cusp form and its underlying modular form.
-* `HeckeRing.GL2.heckeTNat_congr`, `HeckeRing.GL2.heckeTCuspNat_congr`: transport the index
-  across an equality despite its `NeZero` instance argument.
-* `HeckeRing.GL2.heckeTNat_one`, `HeckeRing.GL2.heckeTCuspNat_one`: `T₁` is the identity.
-* `HeckeRing.GL2.coe_heckeTNat_prime`, `HeckeRing.GL2.coe_heckeTCuspNat_prime`: the classical
-  formula for `T_p` at every prime.
-* `HeckeRing.GL2.heckeTNat_eq_upperTri`, `HeckeRing.GL2.heckeTCuspNat_eq_upperTri`: at a prime
-  dividing the level, `T_p` is the upper-triangular operator.
+* {forward}`HeckeRing.GL2.heckeTNat_congr`, {forward}`HeckeRing.GL2.heckeTCuspNat_congr`: transport
+  the index across an equality despite its {name}`NeZero` instance argument.
+* {forward}`HeckeRing.GL2.heckeTNat_one`, {forward}`HeckeRing.GL2.heckeTCuspNat_one`: $`T_1` is the
+  identity.
+* {forward}`HeckeRing.GL2.coe_heckeTNat_prime`, {forward}`HeckeRing.GL2.coe_heckeTCuspNat_prime`:
+  the classical formula for $`T_p` at every prime.
+* {forward}`HeckeRing.GL2.heckeTNat_eq_upperTri`,
+  {forward}`HeckeRing.GL2.heckeTCuspNat_eq_upperTri`: at a prime dividing the level, $`T_p` is the
+  upper-triangular operator.
 
 ## Provenance
 
-The definition follows `heckeT_n` in the AINTLIB `LeanModularForms` project
-(`HeckeRIngs/GL2/HeckeT_n.lean`, Chris Birkbeck, Apache-2.0, commit
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`). That source assembles prime-power operators first;
+The definition follows the source's definition of $`T_n` in the AINTLIB LeanModularForms project
+(HeckeRIngs/GL2/HeckeT\_n.lean, Chris Birkbeck, Apache-2.0, commit
+2baa76f742bdb4fb8ee323fabba41203bd390e08). That source assembles prime-power operators first;
 here the already-constructed double-coset action gives the equivalent canonical definition
 directly. No proof code is transcribed.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Propositions 5.2.1--5.2.2 and §5.3.
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.5.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.5.
 -/
 
 public section
@@ -81,75 +92,78 @@ namespace HeckeRing.GL2
 
 variable {N p : ℕ} [NeZero N] (k : ℤ)
 
-/-- **The Hecke operator `T_n` on `M_k(Γ₁(N))`.** It is the slash operator of the canonical
-double coset `Γ₁(N) · diag(1, n) · Γ₁(N)`, which is the classical `Tₙ` unless `p ^ 2 ∣ n` for
-some prime `p ∤ N`: see the module documentation, and `HeckeRing.GL2.heckeTCompositeGamma0` for
-the classical `Tₙ` at every `n`, an element of the `Γ₀(N)` Hecke ring acting on each space of forms
-with a character `χ` through `heckeRingHomCharSpace k χ`.
+/-- *The Hecke operator $`T_n` on $`M_k(\Gamma_1(N))`.* It is the slash operator of the canonical
+double coset $`\Gamma_1(N) \cdot \operatorname{diag}(1, n) \cdot \Gamma_1(N)`, which is the
+classical $`T_n` unless $`p^2 \mid n` for some prime $`p \nmid N`: see the module documentation, and
+{name (scope := "TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.Composite")}`HeckeRing.GL2.heckeTCompositeGamma0`
+for the classical $`T_n` at every {lean}`n`, an element of the $`\Gamma_0(N)` Hecke ring acting on
+each space of forms with a character $`\chi` through
+$`\operatorname{heckeRingHomCharSpace}(k, \chi)`.
 
-The `NeZero n` binder records the classical convention that Hecke operators are indexed by
-positive integers, and it is not optional: at `n = 0` the entry tuple `![1, 0]` fails the
-positivity side condition of `natDiagGL`, which then returns its junk value `1`, so the double
-coset degenerates to `Γ₁(N)` itself and the construction would silently be the identity operator
-rather than `T₀`. The binder is `_`-named because only the *statements* below use it — the body
-is the same slash operator either way, and it is the index that is being constrained. -/
+The {lean}`NeZero n` binder records the classical convention that Hecke operators are indexed by
+positive integers, and it is not optional: at $`n = 0` the entry tuple {lean}`![1, 0]` fails the
+positivity side condition of {name (full := HeckeRing.GLn.natDiagGL)}`natDiagGL`, which then returns
+its junk value $`1`, so the double coset degenerates to $`\Gamma_1(N)` itself and the construction
+would silently be the identity operator rather than $`T_0`. The binder is {lean}`_`-named because
+only the _statements_ below use it — the body is the same slash operator either way, and it is the
+index that is being constrained. -/
 noncomputable def heckeTNat (n : ℕ) [_hn : NeZero n] :
     Module.End ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   heckeSlashGamma1ModularFormEnd k (diagCosetGamma1 N n)
 
-/-- **The Hecke operator `T_n` on `S_k(Γ₁(N))`.** This is the cusp-form operator attached to
-the same double coset as `heckeTNat`, and it is the classical `Tₙ` exactly when that one is; in
-particular, it records that `T_n` preserves cuspidality. The index is nonzero for the reason
-explained on `heckeTNat`. -/
+/-- *The Hecke operator $`T_n` on $`S_k(\Gamma_1(N))`.* This is the cusp-form operator attached to
+the same double coset as {name}`heckeTNat`, and it is the classical $`T_n` exactly when that one is;
+in particular, it records that $`T_n` preserves cuspidality. The index is nonzero for the reason
+explained on {name}`heckeTNat`. -/
 noncomputable def heckeTCuspNat (n : ℕ) [_hn : NeZero n] :
     Module.End ℂ (CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   heckeSlashGamma1CuspFormEnd k (diagCosetGamma1 N n)
 
-/-- The defining equation of `heckeTNat`. -/
+/-- The defining equation of {name}`heckeTNat`. -/
 lemma heckeTNat_def (n : ℕ) [NeZero n] :
     heckeTNat (N := N) k n = heckeSlashGamma1ModularFormEnd k (diagCosetGamma1 N n) :=
   (rfl)
 
-/-- The defining equation of `heckeTCuspNat`. -/
+/-- The defining equation of {name}`heckeTCuspNat`. -/
 lemma heckeTCuspNat_def (n : ℕ) [NeZero n] :
     heckeTCuspNat (N := N) k n = heckeSlashGamma1CuspFormEnd k (diagCosetGamma1 N n) :=
   (rfl)
 
-/-- **Transport `T_n` along an equality of indices.** The `NeZero` side condition is a `Prop`, so
-the two operators are the same object; the lemma exists because rewriting the index *inside*
-`heckeTNat` would leave the instance argument stranded at the old index. -/
+/-- *Transport $`T_n` along an equality of indices.* The {name}`NeZero` side condition is a
+{lean}`Prop`, so the two operators are the same object; the lemma exists because rewriting the index
+_inside_ {name}`heckeTNat` would leave the instance argument stranded at the old index. -/
 lemma heckeTNat_congr {n m : ℕ} [NeZero n] [NeZero m] (h : n = m) :
     heckeTNat (N := N) k n = heckeTNat (N := N) k m := by
   subst h
   rfl
 
-/-- **Transport the cusp-form `T_n` along an equality of indices.** -/
+/-- *Transport the cusp-form $`T_n` along an equality of indices.* -/
 lemma heckeTCuspNat_congr {n m : ℕ} [NeZero n] [NeZero m] (h : n = m) :
     heckeTCuspNat (N := N) k n = heckeTCuspNat (N := N) k m := by
   subst h
   rfl
 
-/-- On underlying functions, `T_n` is the slash sum of its defining double coset. -/
+/-- On underlying functions, $`T_n` is the slash sum of its defining double coset. -/
 @[simp] lemma coe_heckeTNat (n : ℕ) [NeZero n]
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ⇑(heckeTNat (N := N) k n f) = heckeSlashSum k (diagCosetGamma1 N n) f := by
   rw [heckeTNat_def, coe_heckeSlashGamma1ModularFormEnd]
 
-/-- On underlying functions, the cusp-form `T_n` is the same slash sum. -/
+/-- On underlying functions, the cusp-form $`T_n` is the same slash sum. -/
 @[simp] lemma coe_heckeTCuspNat (n : ℕ) [NeZero n]
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ⇑(heckeTCuspNat (N := N) k n f) = heckeSlashSum k (diagCosetGamma1 N n) f := by
   rw [heckeTCuspNat_def, coe_heckeSlashGamma1CuspFormEnd]
 
-/-- The modular-form and cusp-form `T_n` operators agree under the coercion
-`S_k(Γ₁(N)) → M_k(Γ₁(N))`. -/
+/-- The modular-form and cusp-form $`T_n` operators agree under the coercion
+$`S_k(\Gamma_1(N)) \to M_k(\Gamma_1(N))`. -/
 @[simp] theorem heckeTNat_coe_cuspForm (n : ℕ) [NeZero n]
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     heckeTNat k n (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) =
       (heckeTCuspNat k n f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) := by
   rw [heckeTNat_def, heckeTCuspNat_def, heckeSlashGamma1ModularFormEnd_coe_cuspForm]
 
-/-- A cusp form satisfies a `T_n` eigen-relation exactly when its underlying modular form does.
+/-- A cusp form satisfies a $`T_n` eigen-relation exactly when its underlying modular form does.
 The two operators are defined by the same slash sum. -/
 theorem heckeTCuspNat_eq_smul_iff_heckeTNat_eq_smul (n : ℕ) [NeZero n]
     (F : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) (c : ℂ) :
@@ -166,7 +180,7 @@ theorem heckeTCuspNat_eq_smul_iff_heckeTNat_eq_smul (n : ℕ) [NeZero n]
     have := DFunLike.congr_fun hT τ
     simpa [CuspForm.toModularFormₗ_eq_coe] using this
 
-/-- **The classical `T_p` formula on modular forms, at every prime.** -/
+/-- *The classical $`T_p` formula on modular forms, at every prime.* -/
 theorem coe_heckeTNat_prime (hp : p.Prime)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ⇑(heckeTNat (N := N) k p (_hn := ⟨hp.ne_zero⟩) f) =
@@ -174,7 +188,7 @@ theorem coe_heckeTNat_prime (hp : p.Prime)
   let _ : NeZero p := ⟨hp.ne_zero⟩
   rw [heckeTNat_def, coe_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_prime k hp]
 
-/-- **The classical `T_p` formula on cusp forms, at every prime.** -/
+/-- *The classical $`T_p` formula on cusp forms, at every prime.* -/
 theorem coe_heckeTCuspNat_prime (hp : p.Prime)
     (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     ⇑(heckeTCuspNat (N := N) k p (_hn := ⟨hp.ne_zero⟩) f) =
@@ -182,8 +196,8 @@ theorem coe_heckeTCuspNat_prime (hp : p.Prime)
   let _ : NeZero p := ⟨hp.ne_zero⟩
   rw [heckeTCuspNat_def, coe_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_prime k hp]
 
-/-- At a positive index dividing the level, `T_p` is the upper-triangular operator. This is the
-operator modern sources denote by `U_p`. -/
+/-- At a positive index dividing the level, $`T_p` is the upper-triangular operator. This is the
+operator modern sources denote by $`U_p`. -/
 theorem heckeTNat_eq_upperTri (hpN : p ∣ N) :
     heckeTNat (N := N) k p
       (_hn := NeZero.of_dvd hpN) =
@@ -191,7 +205,7 @@ theorem heckeTNat_eq_upperTri (hpN : p ∣ N) :
   let _ : NeZero p := NeZero.of_dvd hpN
   rw [heckeTNat_def, heckeSlashGamma1ModularFormEnd_diagCosetGamma1 k hpN]
 
-/-- At a positive index dividing the level, the cusp-form `T_p` is the upper-triangular
+/-- At a positive index dividing the level, the cusp-form $`T_p` is the upper-triangular
 operator. -/
 theorem heckeTCuspNat_eq_upperTri (hpN : p ∣ N) :
     heckeTCuspNat (N := N) k p

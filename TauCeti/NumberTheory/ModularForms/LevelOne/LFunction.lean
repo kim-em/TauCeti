@@ -9,25 +9,34 @@ public import Mathlib.NumberTheory.ModularForms.LFunction
 public import TauCeti.NumberTheory.ModularForms.LevelOne.Eigenbasis
 
 import TauCeti.NumberTheory.ModularForms.LFunction.EulerProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonvanishing of L-functions on the level-one newform basis
 
-At level one, the canonical Hecke eigenbasis `TauCeti.levelOneNewformBasis k` of `CuspForm 𝒮ℒ k`
-transports each `f : Newform 1 k` along `(Gamma1 1).map (mapGL ℝ) = 𝒮ℒ` without changing the
-underlying function on `ℍ`, and the cusp at `∞` has strict width `1`. Consequently, on the
-Euler-product half-plane `Re s > k / 2 + 1`, Mathlib's `ModularForm.L` of
-`levelOneNewformBasis k f` coincides with the `q`-expansion `LSeries` of `f.toCuspForm` and
-therefore does not vanish.
+At level one, the canonical Hecke eigenbasis {forward_lean}`TauCeti.levelOneNewformBasis k` of
+$`\operatorname{CuspForm}(\mathcal{SL}, k)` transports each $`f \in \operatorname{Newform}(1, k)`
+along
+$`\operatorname{map}(\operatorname{mapGL}(\mathbb{R}), \operatorname{Gamma1}(1)) = \mathcal{SL}`
+without changing the underlying function on $`\mathbb{H}`, and the cusp at $`\infty` has strict
+width $`1`. Consequently, on the Euler-product half-plane $`\operatorname{Re} s > k / 2 + 1`,
+Mathlib's {name}`ModularForm.L` of {forward_lean (ns := TauCeti)}`levelOneNewformBasis k f`
+coincides with the $`q`-expansion {name}`LSeries` of the cusp form underlying $`f` and therefore
+does not vanish.
 
 ## Main results
 
-* `TauCeti.L_levelOneNewformBasis_ne_zero`: for `0 < k`, `f : Newform 1 k`, and
-  `(k : ℝ) / 2 + 1 < s.re`, `ModularForm.L hk (levelOneNewformBasis k f) s ≠ 0`.
+* {forward}`TauCeti.L_levelOneNewformBasis_ne_zero`: for $`0 < k`,
+  $`f \in \operatorname{Newform}(1, k)`, and
+  {forward_lean (ns := TauCeti)}`(k : ℝ) / 2 + 1 < (s : ℂ).re`,
+  $`\operatorname{L}(\operatorname{levelOneNewformBasis}(k, f), s) \ne 0` (with $`hk` the proof of
+  $`0 < k`).
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Proposition 5.8.5 and §5.9.
 -/
 
@@ -38,8 +47,8 @@ open scoped MatrixGroups
 
 namespace TauCeti
 
-/-- On the Euler-product half-plane `Re s > k / 2 + 1`, `ModularForm.L` of the level-one newform
-basis vector `levelOneNewformBasis k f` does not vanish. -/
+/-- On the Euler-product half-plane $`\operatorname{Re} s > k / 2 + 1`, {name}`ModularForm.L` of the
+level-one newform basis vector {lean}`levelOneNewformBasis k f` does not vanish. -/
 theorem L_levelOneNewformBasis_ne_zero {k : ℤ} (hk : 0 < k) (f : Newform 1 k) {s : ℂ}
     (hs : (k : ℝ) / 2 + 1 < s.re) :
     ModularForm.L hk (levelOneNewformBasis k f) s ≠ 0 := by

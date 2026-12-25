@@ -33,7 +33,7 @@ the weight-two cusp–Eisenstein decomposition.
 
 ## Main results
 
-The residue relation and cusp-form test are in `TauCeti.ModularForm`.
+The residue relation and cusp-form test are in {forward}`TauCeti.ModularForm`.
 
 * {forward (full := TauCeti.ModularForm.weight_two_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_eq_zero)}`weight_two_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_eq_zero`:
   width-weighted residue relation in weight two.

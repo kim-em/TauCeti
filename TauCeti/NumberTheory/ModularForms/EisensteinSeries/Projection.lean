@@ -7,6 +7,9 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Congruence
 import Mathlib.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Eisenstein projection and nebentypus
@@ -15,26 +18,30 @@ In weight at least three, the congruence Eisenstein subspace is complementary to
 forms. Projection along this complement preserves every cusp constant term and is uniquely
 determined by that property among Eisenstein forms.
 
-For `Γ₁(N)`, the projection commutes with diamond operators: slashing permutes the primitive
+For $`\Gamma_1(N)`, the projection commutes with diamond operators: slashing permutes the primitive
 residue-class Eisenstein series, while diamond operators preserve cusp forms. Consequently the
 Eisenstein and cusp components of a form with prescribed nebentypus have that same nebentypus.
-This gives a complementary decomposition inside `M_k(N, χ)` using the restriction of the
+This gives a complementary decomposition inside $`M_k(N, \chi)` using the restriction of the
 congruence Eisenstein subspace. Identifying this subspace with the span of the prescribed
 primitive-character Eisenstein series is a separate spanning statement.
 
 ## Main results
 
-* `congruenceEisensteinProjection`: projection to the congruence Eisenstein subspace, with
-  range, kernel and idempotence characterizations.
-* `constantTerms_congruenceEisensteinProjection`: projection preserves all cusp constant terms.
-* `congruenceEisensteinProjection_eq_iff_constantTerms_eq`: its constant-term characterization.
-* `congruenceEisensteinProjection_diamondOp`: pointwise equivariance under diamond operators.
-* `isCompl_congruenceEisensteinSubspace_charSpace_range_cuspToModFormCharSpace`: the
-  complementary decomposition with fixed nebentypus.
+* {forward (full := TauCeti.EisensteinSeries.congruenceEisensteinProjection)}`congruenceEisensteinProjection`:
+  projection to the congruence Eisenstein subspace, with range, kernel and idempotence
+  characterizations.
+* {forward (full := TauCeti.EisensteinSeries.constantTerms_congruenceEisensteinProjection)}`constantTerms_congruenceEisensteinProjection`:
+  projection preserves all cusp constant terms.
+* {forward (full := TauCeti.EisensteinSeries.congruenceEisensteinProjection_eq_iff_constantTerms_eq)}`congruenceEisensteinProjection_eq_iff_constantTerms_eq`:
+  its constant-term characterization.
+* {forward (full := TauCeti.EisensteinSeries.congruenceEisensteinProjection_diamondOp)}`congruenceEisensteinProjection_diamondOp`:
+  pointwise equivariance under diamond operators.
+* {forward (full := TauCeti.EisensteinSeries.isCompl_congruenceEisensteinSubspace_charSpace_range_cuspToModFormCharSpace)}`isCompl_congruenceEisensteinSubspace_charSpace_range_cuspToModFormCharSpace`:
+  the complementary decomposition with fixed nebentypus.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Sections 4.2 and 4.5.
 -/
 
@@ -142,8 +149,8 @@ theorem constantTerms_congruenceEisensteinProjection (hΓ : Gamma N ≤ Γ) (hk 
   simp only [constantTerms_apply]
   exact constantTermAt_congruenceEisensteinProjection hΓ hk f γ
 
-/-- Among Eisenstein forms, the projection of `f` is characterized by having all the same
-cusp constant terms as `f`. -/
+/-- Among Eisenstein forms, the projection of {lean}`f` is characterized by having all the same
+cusp constant terms as {lean}`f`. -/
 theorem congruenceEisensteinProjection_eq_iff_constantTerms_eq (hΓ : Gamma N ≤ Γ)
     (hk : 3 ≤ k) (f e : ModularForm (Γ.map (mapGL ℝ)) k)
     (he : e ∈ congruenceEisensteinSubspace hΓ hk) :
@@ -162,7 +169,7 @@ theorem congruenceEisensteinProjection_eq_iff_constantTerms_eq (hΓ : Gamma N �
 
 end ConstantTerms
 
-/-- Diamond operators preserve the congruence Eisenstein subspace of `Γ₁(N)`. -/
+/-- Diamond operators preserve the congruence Eisenstein subspace of $`\Gamma_1(N)`. -/
 theorem diamondOp_mem_congruenceEisensteinSubspace (hk : 3 ≤ k) (d : (ZMod N)ˣ)
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k}
     (hf : f ∈ congruenceEisensteinSubspace (Gamma_le_Gamma1 N) hk) :
@@ -171,7 +178,7 @@ theorem diamondOp_mem_congruenceEisensteinSubspace (hk : 3 ≤ k) (d : (ZMod N)�
   exact diamondOp_mem_comap_restrictₗ
     (fun γ _ _ hg ↦ gammaSlashₗ_mem_primitiveEisensteinSubspace hk γ hg) d hf
 
-/-- The Eisenstein projection on `Γ₁(N)` commutes with every diamond operator. -/
+/-- The Eisenstein projection on $`\Gamma_1(N)` commutes with every diamond operator. -/
 theorem congruenceEisensteinProjection_commute_diamondOp (hk : 3 ≤ k) (d : (ZMod N)ˣ) :
     Commute (congruenceEisensteinProjection (Gamma_le_Gamma1 N) hk) (diamondOp k d) := by
   rw [congruenceEisensteinProjection_def]

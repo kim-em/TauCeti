@@ -11,42 +11,46 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.Complex.Periodic.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.ResToImagAxis
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Eichler integral as an integral
 
-The `(n + 1)`-fold Eichler integral `E_{n+1} f = ∑ (h / m)ⁿ⁺¹ aₘ qᵐ` of
-`TauCeti.NumberTheory.ModularForms.EichlerIntegral.Basic` is defined by its `q`-expansion. When
-the constant term `a₀` of `f` vanishes, it is also the integral
+The $`(n + 1)`-fold Eichler integral $`E_{n+1} f = \sum (h / m)^{n+1} a_m q^m` of
+{module}`TauCeti.NumberTheory.ModularForms.EichlerIntegral.Basic` is defined by its $`q`-expansion.
+When the constant term $`a_0` of $`f` vanishes, it is also the integral
 
-`E_{n+1} f (τ) = (-2πi)ⁿ⁺¹ / n! · ∫_τ^{i∞} f(z) (z - τ)ⁿ dz`
+$`E_{n+1} f(\tau) = \frac{(-2\pi i)^{n+1}}{n!} \int_\tau^{i\infty} f(z) (z - \tau)^n \, dz`
 
-along the vertical ray from `τ` to `i∞`, parametrized as `z = τ + i t` for `t > 0`. Along the
-ray `qᵐ` decays like `e^{-2πmt/h}`, so termwise this is the Gamma integral
-`∫₀^∞ tⁿ e^{-ct} dt = n! / cⁿ⁺¹` at `c = 2πm / h`.
+along the vertical ray from $`\tau` to $`i\infty`, parametrized as $`z = \tau + i t` for $`t > 0`.
+Along the ray $`q^m` decays like $`e^{-2\pi m t/h}`, so termwise this is the Gamma integral
+$`\int_0^\infty t^n e^{-ct} \, dt = n! / c^{n+1}` at $`c = 2\pi m / h`.
 
-For a cusp form `f` of weight `k = n + 2`, the integrand `f(z) (z - τ)ⁿ dz` is the period integrand
-of `f` against the binary form `(X - τY)ⁿ`, so this representation ties the Eichler integral to
-the periods of `f`. It is one input to the transformation law: `E_{k-1} f` transforms in weight
-`2 - k` up to a polynomial in `τ` of degree at most `k - 2` whose coefficients are periods of `f`.
-Proving that law also needs the substitution `z ↦ γz` in this integral and path independence for
-integrals from a point of `ℍ` to a cusp, since `γ` moves the vertical ray to a path with different
-endpoints. Neither is part of this file.
+For a cusp form $`f` of weight $`k = n + 2`, the integrand $`f(z) (z - \tau)^n dz` is the period
+integrand of $`f` against the binary form $`(X - \tau Y)^n`, so this representation ties the Eichler
+integral to the periods of $`f`. It is one input to the transformation law: $`E_{k-1} f` transforms
+in weight $`2 - k` up to a polynomial in $`\tau` of degree at most $`k - 2` whose coefficients are
+periods of $`f`. Proving that law also needs the substitution $`z \mapsto \gamma z` in this integral
+and path independence for integrals from a point of $`\mathbb{H}` to a cusp, since $`\gamma` moves
+the vertical ray to a path with different endpoints. Neither is part of this file.
 
 ## Main results
 
-* `TauCeti.eichlerIntegral_eq_integral`: the integral representation, for a holomorphic periodic
-  function bounded at `i∞` with vanishing constant term.
-* `TauCeti.CuspFormClass.eichlerIntegral_eq_integral`: the integral representation for a cusp
-  form.
-* `TauCeti.integrableOn_eichlerIntegrand`, `TauCeti.CuspFormClass.integrableOn_eichlerIntegrand`:
-  the integrand is integrable along the ray, under the same hypotheses.
+* {forward}`TauCeti.eichlerIntegral_eq_integral`: the integral representation, for a holomorphic
+  periodic function bounded at $`i\infty` with vanishing constant term.
+* {forward}`TauCeti.CuspFormClass.eichlerIntegral_eq_integral`: the integral representation for a
+  cusp form.
+* {forward}`TauCeti.integrableOn_eichlerIntegrand`,
+  {forward}`TauCeti.CuspFormClass.integrableOn_eichlerIntegrand`: the integrand is integrable along
+  the ray, under the same hypotheses.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §8.2.
-* W. Kohnen, D. Zagier, *Modular forms with rational periods*, in *Modular forms (Durham, 1983)*,
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §8.2.
+* W. Kohnen, D. Zagier, _Modular forms with rational periods_, in _Modular forms (Durham, 1983)_,
   Ellis Horwood, 1984, 197–249.
 -/
 
@@ -62,10 +66,10 @@ namespace TauCeti
 
 variable {h : ℝ} {f : ℍ → ℂ}
 
-/-- The `m`-th term of the `q`-expansion of `f(z) (z - τ)ⁿ dz` along the vertical ray from `τ`,
-with coefficient `A = aₘ 𝕢(τ)ᵐ`, is integrable. Its integral is `n! / (-2πi)ⁿ⁺¹` times the `m`-th
-term `(h / m)ⁿ⁺¹ A` of the Eichler series, and its `L¹`-norm is `n! / (2π)ⁿ⁺¹` times the norm of
-that term. -/
+/-- The {lean}`m`-th term of the $`q`-expansion of $`f(z) (z - \tau)^n dz` along the vertical ray
+from $`\tau`, with coefficient $`A = a_m \mathbb{q}(\tau)^m`, is integrable. Its integral is
+$`n! / (-2\pi i)^{n+1}` times the {lean}`m`-th term $`(h / m)^{n+1} A` of the Eichler series, and
+its $`L^1`-norm is $`n! / (2\pi)^{n+1}` times the norm of that term. -/
 private lemma integrable_and_integral_rayTerm (hh : 0 < h) (n : ℕ) {m : ℕ} (hm : 0 < m) (A : ℂ) :
     Integrable (fun t : ℝ ↦ A * I ^ (n + 1) * ((t ^ n * Real.exp (-(2 * π * m / h * t)) : ℝ) : ℂ))
         (volume.restrict (Ioi 0)) ∧
@@ -105,9 +109,9 @@ private lemma integrable_and_integral_rayTerm (hh : 0 < h) (n : ℕ) {m : ℕ} (
     rw [← hmh, mul_pow]
     field_simp
 
-/-- Along the vertical ray from `τ`, the integrand `f(z) (z - τ)ⁿ dz` is the sum of termwise
-integrable functions whose `L¹`-norms are summable and whose integrals sum to
-`n! / (-2πi)ⁿ⁺¹ · E_{n+1} f (τ)`. -/
+/-- Along the vertical ray from {lean}`τ`, the integrand $`f(z) (z - \tau)^n dz` is the sum of
+termwise integrable functions whose $`L^1`-norms are summable and whose integrals sum to
+$`n! / (-2\pi i)^{n+1} \cdot E_{n+1} f(\tau)`. -/
 private lemma exists_hasSum_integral_rayTerm (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f) (h₀ : (qExpansion h f).coeff 0 = 0)
     (n : ℕ) (τ : ℍ) :
@@ -145,9 +149,9 @@ private lemma exists_hasSum_integral_rayTerm (hh : 0 < h) (hfper : Periodic (f �
   push_cast
   ring
 
-/-- If `f` is holomorphic, `h`-periodic and bounded at `i∞` with vanishing constant term `a₀`,
-then the period integrand `f(z) (z - τ)ⁿ dz` is integrable along the vertical ray `z = τ + i t`,
-`t > 0`. -/
+/-- If {lean}`f` is holomorphic, {lean}`h`-periodic and bounded at $`i\infty` with vanishing
+constant term $`a_0`, then the period integrand $`f(z) (z - \tau)^n dz` is integrable along the
+vertical ray $`z = \tau + i t`, $`t > 0`. -/
 theorem integrableOn_eichlerIntegrand (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f) (h₀ : (qExpansion h f).coeff 0 = 0)
     (n : ℕ) (τ : ℍ) :
@@ -171,13 +175,13 @@ theorem integrableOn_eichlerIntegrand (hh : 0 < h) (hfper : Periodic (f ∘ ofCo
         simp only [ofReal_integral_norm_eq_lintegral_eNorm (hint _)]
     _ < ⊤ := ENNReal.ofReal_lt_top
 
-/-- **The Eichler integral as an integral**: if `f` is holomorphic, `h`-periodic and bounded at
-`i∞` with vanishing constant term `a₀`, then
+/-- *The Eichler integral as an integral*: if {lean}`f` is holomorphic, {lean}`h`-periodic and
+bounded at $`i\infty` with vanishing constant term $`a_0`, then
 
-`E_{n+1} f (τ) = (-2πi)ⁿ⁺¹ / n! · ∫_τ^{i∞} f(z) (z - τ)ⁿ dz`,
+$`E_{n+1} f(\tau) = \frac{(-2\pi i)^{n+1}}{n!} \int_\tau^{i\infty} f(z) (z - \tau)^n \, dz`,
 
-the integral taken along the vertical ray `z = τ + i t`, `t > 0`. The integrand is integrable by
-`TauCeti.integrableOn_eichlerIntegrand`. -/
+the integral taken along the vertical ray $`z = \tau + i t`, $`t > 0`. The integrand is integrable
+by {name}`TauCeti.integrableOn_eichlerIntegrand`. -/
 theorem eichlerIntegral_eq_integral (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
     (hfhol : MDiff f) (hfbdd : IsBoundedAtImInfty f) (h₀ : (qExpansion h f).coeff 0 = 0)
     (n : ℕ) (τ : ℍ) :
@@ -192,8 +196,8 @@ theorem eichlerIntegral_eq_integral (hh : 0 < h) (hfper : Periodic (f ∘ ofComp
     (hasSum_integral_of_summable_integral_norm hint hsum).unique hval, ← mul_assoc, ← inv_div,
     inv_mul_cancel₀ hc, one_mul]
 
-/-- For a cusp form `f`, the period integrand `f(z) (z - τ)ⁿ dz` is integrable along the vertical
-ray `z = τ + i t`, `t > 0`. -/
+/-- For a cusp form {lean}`f`, the period integrand $`f(z) (z - \tau)^n dz` is integrable along the
+vertical ray $`z = \tau + i t`, $`t > 0`. -/
 theorem CuspFormClass.integrableOn_eichlerIntegrand {F : Type*} [FunLike F ℍ ℂ]
     {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} [CuspFormClass F Γ k] (f : F) (hh : 0 < h)
     (hΓ : h ∈ Γ.strictPeriods) (n : ℕ) (τ : ℍ) :
@@ -203,12 +207,12 @@ theorem CuspFormClass.integrableOn_eichlerIntegrand {F : Type*} [FunLike F ℍ �
     (SlashInvariantFormClass.periodic_comp_ofComplex f hΓ) (ModularFormClass.holo f)
     (ModularFormClass.bdd_at_infty f) (_root_.CuspFormClass.qExpansion_coeff_zero f hh hΓ) n τ
 
-/-- **The Eichler integral of a cusp form as an integral**: for a cusp form `f`,
+/-- *The Eichler integral of a cusp form as an integral*: for a cusp form {lean}`f`,
 
-`E_{n+1} f (τ) = (-2πi)ⁿ⁺¹ / n! · ∫_τ^{i∞} f(z) (z - τ)ⁿ dz`,
+$`E_{n+1} f(\tau) = \frac{(-2\pi i)^{n+1}}{n!} \int_\tau^{i\infty} f(z) (z - \tau)^n \, dz`,
 
-the integral taken along the vertical ray `z = τ + i t`, `t > 0`. For a cusp form of weight
-`k ≥ 2` and `n = k - 2`, this is the classical integral formula for its Eichler integral. -/
+the integral taken along the vertical ray $`z = \tau + i t`, $`t > 0`. For a cusp form of weight
+$`k \ge 2` and $`n = k - 2`, this is the classical integral formula for its Eichler integral. -/
 theorem CuspFormClass.eichlerIntegral_eq_integral {F : Type*} [FunLike F ℍ ℂ]
     {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} [CuspFormClass F Γ k] (f : F) (hh : 0 < h)
     (hΓ : h ∈ Γ.strictPeriods) (n : ℕ) (τ : ℍ) :
@@ -219,8 +223,8 @@ theorem CuspFormClass.eichlerIntegral_eq_integral {F : Type*} [FunLike F ℍ ℂ
     (SlashInvariantFormClass.periodic_comp_ofComplex f hΓ) (ModularFormClass.holo f)
     (ModularFormClass.bdd_at_infty f) (_root_.CuspFormClass.qExpansion_coeff_zero f hh hΓ) n τ
 
-/-- The integral of `c • f(z) (z - τ)ⁿ dz` along the vertical ray from `τ` is `c` times the integral
-of `f(τ + i t) (i t)ⁿ i dt`. -/
+/-- The integral of $`c \cdot f(z) (z - \tau)^n dz` along the vertical ray from {lean}`τ` is
+{lean}`c` times the integral of $`f(\tau + i t) (i t)^n i dt`. -/
 lemma integral_ray_smul_eichlerIntegrand (f : ℍ → ℂ) (n : ℕ) (τ : ℍ) (c : ℂ) :
     ∫ t in Ioi (0 : ℝ), (c • fun z : ℍ ↦ f z * ((z : ℂ) - τ) ^ n) (ofComplex (τ + t * I)) * I =
       c * ∫ t in Ioi (0 : ℝ), f (ofComplex (τ + t * I)) * (t * I) ^ n * I := by
@@ -229,8 +233,8 @@ lemma integral_ray_smul_eichlerIntegrand (f : ℍ → ℂ) (n : ℕ) (τ : ℍ) 
   simp only [Pi.smul_apply, smul_eq_mul, coe_ofComplex_add_mul_I_sub τ ht]
   ring
 
-/-- The vertical ray integrand `c • f(z) (z - τ)ⁿ` of a cusp form `f` is integrable along the ray
-from `τ`. -/
+/-- The vertical ray integrand $`c \cdot f(z) (z - \tau)^n` of a cusp form {lean}`f` is integrable
+along the ray from {lean}`τ`. -/
 lemma CuspFormClass.integrableOn_ray_smul_eichlerIntegrand {F : Type*} [FunLike F ℍ ℂ]
     {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} [CuspFormClass F Γ k] (f : F) (hh : 0 < h)
     (hΓ : h ∈ Γ.strictPeriods) (n : ℕ) (τ : ℍ) (c : ℂ) :

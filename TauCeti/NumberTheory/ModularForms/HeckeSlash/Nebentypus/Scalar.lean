@@ -8,54 +8,60 @@ module
 public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.Diagonal.PrimePower
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Diagonal.Basic
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar cosets in the nebentypus Hecke action
 
 This file identifies the action of the scalar double coset
-`Γ₀(N) diag(c, c) Γ₀(N)` on functions, modular forms, and cusp forms of nebentypus `χ`.
-Since the scalar matrix
-normalizes `Γ₀(N)`, its double coset has one right coset. The twisting character reads its
-upper-left entry as `χ(c)`, while the weight-`k` slash action contributes `c ^ (k - 2)`.
-Consequently the scalar Hecke generator acts by
+$`\Gamma_0(N) \operatorname{diag}(c, c) \Gamma_0(N)` on functions, modular forms, and cusp forms of
+nebentypus $`\chi`. Since the scalar matrix normalizes $`\Gamma_0(N)`, its double coset has one
+right coset. The twisting character reads its upper-left entry as $`\chi(c)`, while the weight-$`k`
+slash action contributes $`c^{k - 2}`. Consequently the scalar Hecke generator acts by
 
 ```lean
-(χ (ZMod.unitOfCoprime c hcN) : ℂ) * (c : ℂ) ^ (k - 2).
+noncomputable example (N : ℕ) (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ) (c : ℕ) (hcN : Nat.Coprime c N) : ℂ :=
+  (χ (ZMod.unitOfCoprime c hcN) : ℂ) * (c : ℂ) ^ (k - 2)
 ```
 
-The factor is `χ(c)`, not `χ(c)⁻¹`: the twisted slash sum is written using right-coset
-representatives in `Δ₀(N)` and weights them by `delta0NebentypusChar`, whose value on the
-scalar representative is its upper-left unit `c`.
+The factor is $`\chi(c)`, not $`\chi(c)^{-1}`: the twisted slash sum is written using right-coset
+representatives in $`\Delta_0(N)` and weights them by
+{forward_lean (ns := HeckeRing.GL2)}`delta0NebentypusChar`, whose value on the scalar representative
+is its upper-left unit $`c`.
 
-That scalar is what `Prime/Recurrence.lean` spends to turn the Hecke ring's prime-power
-recurrence into a recurrence of operators on the character spaces.
+That scalar is what
+{module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Recurrence` spends
+to turn the Hecke ring's prime-power recurrence into a recurrence of operators on the character
+spaces.
 
 ## Main results
 
-* `HeckeRing.GL2.twistedHeckeSlashSumCharEnd_diagCosetGamma0_const`: the scalar double coset
-  acts by the expected scalar on the function character space.
-* `HeckeRing.GL2.twistedHeckeSlashModularFormCharEnd_diagCosetGamma0_const`: the scalar
+* {forward}`HeckeRing.GL2.twistedHeckeSlashSumCharEnd_diagCosetGamma0_const`: the scalar double
+  coset acts by the expected scalar on the function character space.
+* {forward}`HeckeRing.GL2.twistedHeckeSlashModularFormCharEnd_diagCosetGamma0_const`: the scalar
   double coset acts by the expected scalar on modular forms.
-* `HeckeRing.GL2.twistedHeckeSlashCuspFormCharEnd_diagCosetGamma0_const`: the corresponding
+* {forward}`HeckeRing.GL2.twistedHeckeSlashCuspFormCharEnd_diagCosetGamma0_const`: the corresponding
   statement for cusp forms.
-* `HeckeRing.GL2.heckeRingHomFunctionCharSpace_heckeTScalarGamma0`: the scalar generator under
-  the function-space Hecke-ring action.
-* `HeckeRing.GL2.heckeRingHomCharSpace_heckeTScalarGamma0`: the scalar generator under the
+* {forward}`HeckeRing.GL2.heckeRingHomFunctionCharSpace_heckeTScalarGamma0`: the scalar generator
+  under the function-space Hecke-ring action.
+* {forward}`HeckeRing.GL2.heckeRingHomCharSpace_heckeTScalarGamma0`: the scalar generator under the
   modular-form Hecke-ring action.
-* `HeckeRing.GL2.heckeRingHomCuspCharSpace_heckeTScalarGamma0`: the cusp-form counterpart.
+* {forward}`HeckeRing.GL2.heckeRingHomCuspCharSpace_heckeTScalarGamma0`: the cusp-form counterpart.
 
 ## Provenance
 
-The scalar-slash calculation is adapted from `slash_diag_scalar` in the AINTLIB
-`LeanModularForms` project (Chris Birkbeck, Apache-2.0), file
-`LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean` at commit
-`2baa76f742bdb4fb8ee323fabba41203bd390e08`. The coset decomposition here instead uses Tau
-Ceti's normalizer API and its representative-independent right-coset sum.
+The scalar-slash calculation is adapted from the source's scalar-slash lemma for diagonal scalar
+matrices in the AINTLIB LeanModularForms project (Chris Birkbeck, Apache-2.0), file
+LeanModularForms/HeckeRIngs/GL2/Unified/NebentypusHeckeRingHom.lean at commit
+2baa76f742bdb4fb8ee323fabba41203bd390e08. The coset decomposition here instead uses Tau Ceti's
+normalizer API and its representative-independent right-coset sum.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.3 and §3.5.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.3 and §3.5.
 -/
 
 public section
@@ -72,7 +78,7 @@ variable {N : ℕ} (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
 variable [NeZero N]
 
 /-- The constant diagonal double coset acts on the function character space by
-`χ(c) * c ^ (k - 2)`. -/
+$`\chi(c) \cdot c^{k - 2}`. -/
 theorem twistedHeckeSlashSum_diagCosetGamma0_const (c : ℕ) (hc : 0 < c)
     (hcN : Nat.Coprime c N) (f : ℍ → ℂ) (hf : f ∈ functionCharSpace k χ) :
     twistedHeckeSlashSum k χ
@@ -86,7 +92,7 @@ theorem twistedHeckeSlashSum_diagCosetGamma0_const (c : ℕ) (hc : 0 < c)
   simp [delta0NebentypusChar_natDiagGL N χ ![c, c]
     (fun i ↦ by fin_cases i <;> simpa using hc) hcN, smul_smul]
 
-/-- The constant diagonal double coset acts by `χ(c) * c ^ (k - 2)` as an endomorphism of
+/-- The constant diagonal double coset acts by $`\chi(c) \cdot c^{k - 2}` as an endomorphism of
 the function character space. -/
 theorem twistedHeckeSlashSumCharEnd_diagCosetGamma0_const (c : ℕ) (hc : 0 < c)
     (hcN : Nat.Coprime c N) :
@@ -98,7 +104,7 @@ theorem twistedHeckeSlashSumCharEnd_diagCosetGamma0_const (c : ℕ) (hc : 0 < c)
   exact twistedHeckeSlashSum_diagCosetGamma0_const k χ c hc hcN f f.property
 
 /-- The constant diagonal double coset acts on modular forms by
-`χ(c) * c ^ (k - 2)`. -/
+$`\chi(c) \cdot c^{k - 2}`. -/
 theorem twistedHeckeSlashModularFormCharEnd_diagCosetGamma0_const
     (c : ℕ) (hc : 0 < c) (hcN : Nat.Coprime c N) :
     twistedHeckeSlashModularFormCharEnd k χ
@@ -147,7 +153,7 @@ theorem twistedHeckeSlashCuspFormCharEnd_diagCosetGamma0_const
   exact h
 
 /-- The scalar Hecke generator acts on the function character space by
-`χ(c) * c ^ (k - 2)`. -/
+$`\chi(c) \cdot c^{k - 2}`. -/
 theorem heckeRingHomFunctionCharSpace_heckeTScalarGamma0 (c : ℕ) (hc : 0 < c)
     (hcN : Nat.Coprime c N) :
     heckeRingHomFunctionCharSpace k χ (heckeTScalarGamma0 N c) =
@@ -157,7 +163,7 @@ theorem heckeRingHomFunctionCharSpace_heckeTScalarGamma0 (c : ℕ) (hc : 0 < c)
   exact twistedHeckeSlashSumCharEnd_diagCosetGamma0_const k χ c hc hcN
 
 /-- The scalar Hecke generator acts on modular forms by
-`χ(c) * c ^ (k - 2)`. -/
+$`\chi(c) \cdot c^{k - 2}`. -/
 theorem heckeRingHomCharSpace_heckeTScalarGamma0 (c : ℕ) (hc : 0 < c)
     (hcN : Nat.Coprime c N) :
     heckeRingHomCharSpace k χ (heckeTScalarGamma0 N c) =
@@ -167,7 +173,7 @@ theorem heckeRingHomCharSpace_heckeTScalarGamma0 (c : ℕ) (hc : 0 < c)
   rw [twistedHeckeSlashModularFormCharEnd_diagCosetGamma0_const k χ c hc hcN]
 
 /-- The scalar Hecke generator acts on cusp forms by
-`χ(c) * c ^ (k - 2)`. -/
+$`\chi(c) \cdot c^{k - 2}`. -/
 theorem heckeRingHomCuspCharSpace_heckeTScalarGamma0 (c : ℕ) (hc : 0 < c)
     (hcN : Nat.Coprime c N) :
     heckeRingHomCuspCharSpace k χ (heckeTScalarGamma0 N c) =

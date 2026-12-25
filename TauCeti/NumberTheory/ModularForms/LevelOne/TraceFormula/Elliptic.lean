@@ -7,16 +7,19 @@ module
 
 public import TauCeti.NumberTheory.BinaryQuadraticForm.ConjugacyClass
 public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed-trace elliptic contribution
 
-Let `t² - 4n = -D < 0`.  The integral matrices of trace `t` and determinant `n`, modulo
-`SL(2, ℤ)`-conjugacy, form the elliptic classes occurring in the Eichler--Selberg trace formula.
-Every matrix in this fibre has trace
-`(Polynomial.dickson 2 n w).eval t` on the degree-`w` binary forms.  On the other hand, the sum
-of the automorphism weights `2 / |Z_SL(M)|` of these classes is `2 H(D)`, by the correspondence
-with positive-definite binary quadratic forms.
+Let $`t^2 - 4n = -D < 0`. The integral matrices of trace $`t` and determinant $`n`, modulo
+$`\operatorname{SL}(2, \mathbb{Z})`-conjugacy, form the elliptic classes occurring in the
+Eichler--Selberg trace formula. Every matrix in this fibre has trace {name}`Polynomial.eval` at $`t`
+of {name}`Polynomial.dickson` with parameters $`2`, $`n` and $`w` on the degree-$`w` binary forms.
+On the other hand, the sum of the automorphism weights $`2 / |Z_{\operatorname{SL}}(M)|` of these
+classes is $`2 H(D)`, by the correspondence with positive-definite binary quadratic forms.
 
 This file combines those two results.  It is the fixed-trace class-number contribution needed
 when the ambient trace of Popa--Zagier's element is grouped by elliptic conjugacy classes.  The
@@ -25,14 +28,14 @@ the explicit element.
 
 ## Main result
 
-* `TauCeti.finsum_elliptic_binaryForm_trace`: the automorphism-weighted sum of the traces on
-  binary forms over all elliptic classes of fixed trace `t` and determinant `n` is
-  `2 H(D) P_{w+2}(t,n)`.
+* {forward}`TauCeti.finsum_elliptic_binaryForm_trace`: the automorphism-weighted sum of the traces
+  on binary forms over all elliptic classes of fixed trace $`t` and determinant $`n` is
+  $`2 H(D) P_{w+2}(t,n)`.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler--Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105--122, arXiv:1711.00327, Sections 1 and 4.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler--Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105--122, arXiv:1711.00327, Sections 1 and 4.
 -/
 
 public section
@@ -44,15 +47,15 @@ namespace TauCeti
 
 variable {t n : ℤ} {D : ℕ} [NeZero D]
 
-/-- **The fixed-trace elliptic contribution.** If `t² - 4n = -D < 0`, then the sum over the
-`SL(2, ℤ)`-conjugacy classes of integral matrices of trace `t` and determinant `n` of their
-traces on degree-`w` binary forms, weighted by `2 / |Z_SL(M)|`, is
-`2 H(D) P_{w+2}(t,n)`.
+/-- *The fixed-trace elliptic contribution.* If $`t^2 - 4n = -D < 0`, then the sum over the
+$`\operatorname{SL}(2, \mathbb{Z})`-conjugacy classes of integral matrices of trace {lean}`t` and
+determinant {lean}`n` of their traces on degree-{lean}`w` binary forms, weighted by
+$`2 / |Z_{\operatorname{SL}}(M)|`, is $`2 H(D) P_{w+2}(t,n)`.
 
-The representative chosen by `Quotient.out` does not affect the summand: every representative
+The representative chosen by {name}`Quotient.out` does not affect the summand: every representative
 lies in the fixed trace-and-determinant fibre, so its binary-form trace is the same Dickson value.
-The factor `2 / |Z_SL(M)|` is `1 / |\bar\Gamma_M|` after quotienting the modular group by its
-central signs. -/
+The factor $`2 / |Z_{\operatorname{SL}}(M)|` is $`1 / |\bar\Gamma_M|` after quotienting the modular
+group by its central signs. -/
 theorem finsum_elliptic_binaryForm_trace {K : Type*} [Field K] [CharZero K]
     (w : ℕ) (h : t ^ 2 - 4 * n = -D) :
     ∑ᶠ X : orbitRel.Quotient (ConjAct SL(2, ℤ)) (traceDetFiber (Fin 2) t n),

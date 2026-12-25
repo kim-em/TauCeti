@@ -21,18 +21,19 @@ cusp forms in $`M_k(H)` have codimension at most the number of cusps
 ({name}`TauCeti.ModularForm.finrank_le_card_cuspOrbit_of_disjoint`), and in weight two at most the
 number of cusps minus one. In weight one the codimension is at most *half* the number of cusps:
 
-`2 dim (M₁(H) / S₁(H)) ≤ ε∞`.
+$`2 \dim(M_1(H) / S_1(H)) \le \varepsilon_\infty`.
 
 More precisely, it is at most half the size of any family of cusp representatives meeting every cusp
 at which some weight-one form has a nonzero constant term. Not every cusp is of this kind: in odd
 weight the constant term vanishes at every irregular cusp
 ({name}`ModularForm.constantTermAt_eq_zero_of_odd`), and at every cusp when $`-1 \in H`. Applying
-the bound to representatives of the regular cusps therefore gives `2 dim (M₁(H) / S₁(H)) ≤ ε∞^reg`,
-where `ε∞^reg` is the number of regular cusps. This count can exceed the number of cusps carrying a
-nonzero constant term in weight one, for instance when $`-1 \in H`.
+the bound to representatives of the regular cusps therefore gives
+$`2 \dim(M_1(H) / S_1(H)) \le \varepsilon_\infty^{\mathrm{reg}}`, where
+$`\varepsilon_\infty^{\mathrm{reg}}` is the number of regular cusps. This count can exceed the
+number of cusps carrying a nonzero constant term in weight one, for instance when $`-1 \in H`.
 
 The constant terms of weight-one forms satisfy a quadratic relation. For $`f, g \in M_1(H)` the
-product `f g` has weight two, and the weight-two residue relation for `f g`
+product $`f g` has weight two, and the weight-two residue relation for $`f g`
 ({name (full := TauCeti.ModularForm.weight_two_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_eq_zero)}`weight_two_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_eq_zero`)
 says that the width-weighted sum, over all cusp translation orbits, of the products of the constant
 terms of $`f` and $`g` vanishes. The constant term of a weight-one form at a cusp is determined by
@@ -77,7 +78,7 @@ variable {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsArithmetic] [𝒢.HasDetOne]
 
 /-- *The weight-one quadratic relation between constant terms.* For two weight-one forms {lean}`f`
 and {lean}`g`, the width-weighted sum over all cusp translation orbits of the products of their
-constant terms vanishes: it is the weight-two residue relation for `f g`. -/
+constant terms vanishes: it is the weight-two residue relation for $`f g`. -/
 theorem weight_one_sum_cuspTranslationOrbitWidth_mul_constantTermAtCuspTranslationOrbit_mul_eq_zero
     (f g : ModularForm 𝒢 1) :
     ∑ c : CuspTranslationOrbit 𝒢, (cuspTranslationOrbitWidth c : ℂ) *
@@ -96,11 +97,11 @@ namespace TauCeti.ModularForm
 
 variable {H : Subgroup SL(2, ℤ)} [H.FiniteIndex]
 
-/-- *The quadratic relation at representatives of distinct cusps.* If the `r i` represent
-distinct cusps and meet every cusp carrying a constant term in weight one, then there are positive
-integer weights `w i` with `∑ i, w i aᵢ(f) aᵢ(g) = 0` for all weight-one forms $`f` and $`g`, where
-$`a_i` is the constant term at `r i`. The weight `w i` is the total width of the cusp translation
-orbits lying over the cusp of `r i`. -/
+/-- *The quadratic relation at representatives of distinct cusps.* If the $`r(i)` represent distinct
+cusps and meet every cusp carrying a constant term in weight one, then there are positive integer
+weights $`w(i)` with $`\sum_i w(i) a_i(f) a_i(g) = 0` for all weight-one forms $`f` and $`g`, where
+$`a_i` is the constant term at $`r(i)`. The weight $`w(i)` is the total width of the cusp
+translation orbits lying over the cusp of $`r(i)`. -/
 private lemma exists_sum_mul_constantTermAt_mul_eq_zero {ι : Type*} [Fintype ι]
     (r : ι → SL(2, ℤ))
     (hr : ∀ γ : SL(2, ℤ), (∃ i, H.cuspOrbitOfSL2Z (r i) = H.cuspOrbitOfSL2Z γ) ∨
@@ -188,8 +189,8 @@ private theorem two_mul_finrank_le_natCard_of_disjoint_of_injective {ι : Type*}
   omega
 
 variable (H) in
-/-- *The weight-one cusp codimension bound.* Let `r i` be finitely many cusp representatives such
-that every cusp either is equivalent to some `r i` or carries no constant term in weight one (an
+/-- *The weight-one cusp codimension bound.* Let $`r(i)` be finitely many cusp representatives such
+that every cusp either is equivalent to some $`r(i)` or carries no constant term in weight one (an
 irregular cusp, {name}`ModularForm.constantTermAt_eq_zero_of_odd`). Then a subspace of $`M_1(H)`
 whose intersection with the cusp forms is zero has dimension at most half the number of
 representatives. -/

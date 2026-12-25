@@ -10,28 +10,38 @@ public import TauCeti.NumberTheory.ModularForms.DedekindEta.Quotient
 public import TauCeti.NumberTheory.ModularForms.JacobiTheta.Product
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.Analysis.Complex.Periodic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi theta as a Dedekind eta quotient
 
-This file expresses `jacobiTheta (2 * τ)` on the upper half-plane as the Dedekind eta quotient
-`η(2τ)⁵ / (η(τ)² η(4τ)²)`, i.e., `ModularForm.etaQuotient 4 thetaEtaExp τ` of weight `1 / 2`.
+This file expresses {forward_lean}`jacobiTheta (2 * τ)` on the upper half-plane as the Dedekind eta
+quotient $`\eta(2\tau)^5 / (\eta(\tau)^2 \eta(4\tau)^2)`, i.e.,
+{forward_lean (ns := TauCeti)}`ModularForm.etaQuotient 4 thetaEtaExp τ` of weight $`1 / 2`.
 
 ## Main definitions
 
-* `TauCeti.thetaEtaExp`: the level-4 eta-quotient exponent vector (`ℕ →₀ ℤ`) for
-  `jacobiTheta (2 * z)`, supported on `{1, 2, 4}` with values `-2` at `1` and `4`, and `5` at `2`.
+* {forward}`TauCeti.thetaEtaExp`: the level-4 eta-quotient exponent vector ({lean}`ℕ →₀ ℤ`) for
+  {forward_lean}`jacobiTheta (2 * z)`, supported on {lean}`({1, 2, 4} : Finset ℕ)` with values $`-2`
+  at $`1` and $`4`, and $`5` at $`2`.
 
 ## Main results
 
-* `TauCeti.thetaEtaExp_def`, `TauCeti.support_thetaEtaExp`, `TauCeti.thetaEtaExp_one`,
-  `TauCeti.thetaEtaExp_two`, `TauCeti.thetaEtaExp_four`: values and support of `thetaEtaExp`.
-* `TauCeti.sum_mul_thetaEtaExp`, `TauCeti.sum_thetaEtaExp`, `TauCeti.prod_zpow_thetaEtaExp`:
-  divisor-4 weighted sum, exponent sum (`1`), and `thetaEtaExp`-weighted product expansion.
-* `TauCeti.jacobiTheta_two_mul_eq_eta_div`:
-  `jacobiTheta (2 * τ) = η (2 * τ) ^ 5 / (η τ ^ 2 * η (4 * τ) ^ 2)` for `0 < τ.im`.
-* `TauCeti.jacobiTheta_two_mul_eq_etaQuotient`:
-  `jacobiTheta (2 * τ) = ModularForm.etaQuotient 4 thetaEtaExp τ` for `0 < τ.im`.
+* {forward}`TauCeti.thetaEtaExp_def`, {forward}`TauCeti.support_thetaEtaExp`,
+  {forward}`TauCeti.thetaEtaExp_one`, {forward}`TauCeti.thetaEtaExp_two`,
+  {forward}`TauCeti.thetaEtaExp_four`: values and support of
+  {forward (full := TauCeti.thetaEtaExp)}`thetaEtaExp`.
+* {forward}`TauCeti.sum_mul_thetaEtaExp`, {forward}`TauCeti.sum_thetaEtaExp`,
+  {forward}`TauCeti.prod_zpow_thetaEtaExp`: divisor-4 weighted sum, exponent sum ($`1`), and
+  {forward (full := TauCeti.thetaEtaExp)}`thetaEtaExp`-weighted product expansion.
+* {forward}`TauCeti.jacobiTheta_two_mul_eq_eta_div`:
+  $`\operatorname{jacobiTheta}(2\tau) = \eta(2\tau)^5 / (\eta(\tau)^2 \eta(4\tau)^2)` for
+  {forward_lean}`0 < (τ : ℂ).im`.
+* {forward}`TauCeti.jacobiTheta_two_mul_eq_etaQuotient`:
+  {forward_lean (ns := TauCeti)}`jacobiTheta (2 * τ) = ModularForm.etaQuotient 4 thetaEtaExp τ` for
+  {forward_lean}`0 < (τ : ℂ).im`.
 -/
 
 public section
@@ -42,43 +52,44 @@ open scoped ModularForm Real UpperHalfPlane
 namespace TauCeti
 
 /-- The level-4 eta-quotient exponent vector for
-`θ(z) = jacobiTheta (2 * z) = η(2z)⁵ / (η(z)² η(4z)²)`: the finitely supported map with support
-`{1, 2, 4}` sending `1` and `4` to `-2`, `2` to `5`, and every other natural number to `0`. -/
+$`\theta(z) = \operatorname{jacobiTheta}(2z) = \eta(2z)^5 / (\eta(z)^2 \eta(4z)^2)`: the finitely
+supported map with support {lean}`({1, 2, 4} : Finset ℕ)` sending $`1` and $`4` to $`-2`, $`2` to
+$`5`, and every other natural number to $`0`. -/
 noncomputable def thetaEtaExp : ℕ →₀ ℤ :=
   Finsupp.single 1 (-2) + Finsupp.single 2 5 + Finsupp.single 4 (-2)
 
-/-- Value of `TauCeti.thetaEtaExp` at every natural index `δ : ℕ`: `5` at `δ = 2`, `-2` at
-`δ = 1` or `δ = 4`, and `0` elsewhere. -/
+/-- Value of {name}`TauCeti.thetaEtaExp` at every natural index $`\delta : \mathbb{N}`: $`5` at
+$`\delta = 2`, $`-2` at $`\delta = 1` or $`\delta = 4`, and $`0` elsewhere. -/
 theorem thetaEtaExp_def (δ : ℕ) :
     thetaEtaExp δ = if δ = 2 then 5 else if δ = 1 ∨ δ = 4 then -2 else 0 := by
   simp only [thetaEtaExp, add_apply, Finsupp.single_apply]
   split_ifs <;> omega
 
-/-- The support of `thetaEtaExp` is `{1, 2, 4}`. -/
+/-- The support of {name}`thetaEtaExp` is {lean}`({1, 2, 4} : Finset ℕ)`. -/
 @[simp]
 theorem support_thetaEtaExp : thetaEtaExp.support = {1, 2, 4} := by
   ext δ
   simp only [Finsupp.mem_support_iff, thetaEtaExp_def, Finset.mem_insert, Finset.mem_singleton]
   split_ifs <;> omega
 
-/-- `thetaEtaExp 1 = -2`. -/
+/-- {lean}`thetaEtaExp 1 = -2`. -/
 @[simp]
 theorem thetaEtaExp_one : thetaEtaExp 1 = -2 := by
   simp [thetaEtaExp_def]
 
-/-- `thetaEtaExp 2 = 5`. -/
+/-- {lean}`thetaEtaExp 2 = 5`. -/
 @[simp]
 theorem thetaEtaExp_two : thetaEtaExp 2 = 5 := by
   simp [thetaEtaExp_def]
 
-/-- `thetaEtaExp 4 = -2`. -/
+/-- {lean}`thetaEtaExp 4 = -2`. -/
 @[simp]
 theorem thetaEtaExp_four : thetaEtaExp 4 = -2 := by
   simp [thetaEtaExp_def]
 
 private theorem divisors_four : (4 : ℕ).divisors = {1, 2, 4} := by decide
 
-/-- Expanding a `thetaEtaExp`-weighted sum over the divisors of `4`. -/
+/-- Expanding a {name}`thetaEtaExp`-weighted sum over the divisors of $`4`. -/
 theorem sum_mul_thetaEtaExp {R : Type*} [NonAssocRing R] (f : ℕ → R) :
     ∑ δ ∈ (4 : ℕ).divisors, (thetaEtaExp δ : R) * f δ = 5 * f 2 - 2 * f 1 - 2 * f 4 := by
   rw [divisors_four, Finset.sum_insert (by decide), Finset.sum_pair (by decide)]
@@ -86,12 +97,12 @@ theorem sum_mul_thetaEtaExp {R : Type*} [NonAssocRing R] (f : ℕ → R) :
     neg_mul]
   abel
 
-/-- The values of `thetaEtaExp` over the divisors of `4` sum to `1`, corresponding to weight
-`1 / 2`. -/
+/-- The values of {name}`thetaEtaExp` over the divisors of $`4` sum to $`1`, corresponding to weight
+$`1 / 2`. -/
 theorem sum_thetaEtaExp : ∑ δ ∈ (4 : ℕ).divisors, thetaEtaExp δ = 1 := by
   simpa using sum_mul_thetaEtaExp (fun _ ↦ (1 : ℤ))
 
-/-- Expanding a `thetaEtaExp`-weighted product over the divisors of `4`. -/
+/-- Expanding a {name}`thetaEtaExp`-weighted product over the divisors of $`4`. -/
 theorem prod_zpow_thetaEtaExp {G : Type*} [DivisionCommMonoid G] (f : ℕ → G) :
     ∏ δ ∈ (4 : ℕ).divisors, f δ ^ thetaEtaExp δ = f 2 ^ 5 / (f 1 ^ 2 * f 4 ^ 2) := by
   rw [divisors_four, Finset.prod_insert (by decide), Finset.prod_pair (by decide)]
@@ -99,8 +110,8 @@ theorem prod_zpow_thetaEtaExp {G : Type*} [DivisionCommMonoid G] (f : ℕ → G)
     div_eq_mul_inv, mul_inv]
   ac_rfl
 
-/-- **Theta as a Dedekind eta quotient**: for `τ` in the upper half-plane,
-`jacobiTheta (2 * τ) = η(2τ)⁵ / (η(τ)² η(4τ)²)`. -/
+/-- *Theta as a Dedekind eta quotient*: for {lean}`τ` in the upper half-plane,
+$`\operatorname{jacobiTheta}(2\tau) = \eta(2\tau)^5 / (\eta(\tau)^2 \eta(4\tau)^2)`. -/
 theorem jacobiTheta_two_mul_eq_eta_div {τ : ℂ} (hτ : 0 < τ.im) :
     jacobiTheta (2 * τ) = η (2 * τ) ^ 5 / (η τ ^ 2 * η (4 * τ) ^ 2) := by
   set s := cexp (2 * π * I * τ)
@@ -140,8 +151,8 @@ theorem jacobiTheta_two_mul_eq_eta_div {τ : ℂ} (hτ : 0 < τ.im) :
           (cexp (π * I * τ / 6) * ∏' n : ℕ, (1 - (s ^ 2) ^ (n + 1))) := by rw [← hexp]; ring
     _ = η (2 * τ) ^ 5 := by rw [← hη2, ← hη2_prod]; ring
 
-/-- For `τ` in the upper half-plane, `jacobiTheta (2 * τ)` equals the level-4 eta quotient
-`ModularForm.etaQuotient 4 thetaEtaExp τ`. -/
+/-- For {lean}`τ` in the upper half-plane, {lean}`jacobiTheta (2 * τ)` equals the level-4 eta
+quotient {lean}`ModularForm.etaQuotient 4 thetaEtaExp τ`. -/
 theorem jacobiTheta_two_mul_eq_etaQuotient {τ : ℂ} (hτ : 0 < τ.im) :
     jacobiTheta (2 * τ) = ModularForm.etaQuotient 4 thetaEtaExp τ := by
   rw [jacobiTheta_two_mul_eq_eta_div hτ, ModularForm.etaQuotient_apply, prod_zpow_thetaEtaExp]

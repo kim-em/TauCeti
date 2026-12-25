@@ -10,15 +10,17 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBounda
 
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Deriv
 
+set_option doc.verso true
+
 /-!
 # The vertical integrals of a periodic integrand cancel
 
-The reflection `t ↦ 4 - t` carries the right vertical of the boundary contour onto the
-left vertical through the translation `z ↦ z - 1`, reversing the orientation. For any
-integrand `φ` of period `1` — the level-one situation, where `φ` is the logarithmic
-derivative of the extension of a modular form — the left vertical contour integral of
-`γ' • φ ∘ γ` is therefore the negative of the right one: the values are identified by
-periodicity and the derivatives by the reflection, up to the orientation sign. The
+The reflection $`t \mapsto 4 - t` carries the right vertical of the boundary contour onto the
+left vertical through the translation $`z \mapsto z - 1`, reversing the orientation. For any
+integrand $`\varphi` of period $`1` — the level-one situation, where $`\varphi` is the
+logarithmic derivative of the extension of a modular form — the left vertical contour integral
+of $`\gamma' \cdot (\varphi \circ \gamma)` is therefore the negative of the right one: the values
+are identified by periodicity and the derivatives by the reflection, up to the orientation sign. The
 statement is unconditional: the substitution and the interior congruence need no
 integrability.
 
@@ -26,25 +28,25 @@ The integrability statements require only an algebraic complex module structure 
 additive group. The integral identities additionally need a real normed-space structure; no
 compatibility of the norm with complex scalar multiplication is required.
 
-The cancellation also survives `ε`-excision, which is what the principal-value assembly of
-the valence formula needs: when the form vanishes at a point *on* the contour the integrand
+The cancellation also survives $`\varepsilon`-excision, which is what the principal-value assembly
+of the valence formula needs: when the form vanishes at a point _on_ the contour the integrand
 is not interval-integrable there, so the boundary integral is assembled from an excised
 integrand and the limit taken only after the pieces are combined. The excised cancellation
-holds whenever the excision set is invariant under the reflection `z ↦ -conj z` that
+holds whenever the excision set is invariant under the reflection $`z \mapsto -\overline{z}` that
 exchanges the two verticals — reflection invariance, not translation closure, is the usable
-hypothesis, since a finite set closed under `s ↦ s + 1` is empty.
+hypothesis, since a finite set closed under $`s \mapsto s + 1` is empty.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.intervalIntegral_fdBoundarySegment4_eq_neg_segment1`.
-* `TauCeti.ModularForm.intervalIntegral_excised_fdBoundarySegment4_eq_neg_segment1`: the
-  same cancellation for a reflection-invariantly excised integrand.
+* {forward}`TauCeti.ModularForm.intervalIntegral_fdBoundarySegment4_eq_neg_segment1`.
+* {forward}`TauCeti.ModularForm.intervalIntegral_excised_fdBoundarySegment4_eq_neg_segment1`:
+  the same cancellation for a reflection-invariantly excised integrand.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/ValenceFormula/PVChain/Assembly.lean`, the vertical
-  cancellation) this file ports onto the current Mathlib pin.
+* [AINTLIB, LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development (the vertical cancellation in its file
+  ForMathlib/ValenceFormula/PVChain/Assembly.lean) this file ports onto the current Mathlib pin.
 -/
 
 public section
@@ -55,9 +57,9 @@ namespace TauCeti
 
 namespace ModularForm
 
-/-- The left vertical integral of a period-`1` integrand along the boundary contour is
-the negative of the right vertical integral: the reflection `t ↦ 4 - t` carries the
-right vertical onto the left through the translation `z ↦ z - 1`, which the periodicity
+/-- The left vertical integral of a period-$`1` integrand along the boundary contour is
+the negative of the right vertical integral: the reflection $`t \mapsto 4 - t` carries the
+right vertical onto the left through the translation $`z \mapsto z - 1`, which the periodicity
 absorbs, and reverses the orientation. -/
 theorem intervalIntegral_fdBoundarySegment4_eq_neg_segment1 {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [Module ℂ E] (H : ℝ) {φ : ℂ → E}
@@ -75,7 +77,7 @@ theorem intervalIntegral_fdBoundarySegment4_eq_neg_segment1 {E : Type*}
   rw [fdBoundary_four_sub_vertical H ⟨hu.1.le, hu.2.le⟩,
     deriv_fdBoundary_four_sub_vertical H hu, hφ.sub_eq, neg_smul]
 
-/-- The right-vertical integrability of a period-`1` integrand reflects to the left
+/-- The right-vertical integrability of a period-$`1` integrand reflects to the left
 vertical: the reflection carries the integrand to its negation through the translation
 and the periodicity. -/
 theorem intervalIntegrable_deriv_smul_fdBoundarySegment4 {E : Type*}
@@ -96,14 +98,14 @@ theorem intervalIntegrable_deriv_smul_fdBoundarySegment4 {E : Type*}
   rw [sub_sub_self] at hval hder
   simp only [Pi.neg_apply, hval, hder, hφ.sub_eq, neg_smul]
 
-/-- **The excision test is invariant under the vertical reflection.** On the verticals the
-substitution `t ↦ 4 - t` acts as `z ↦ -conj z`, since there the real part is `±1/2`. That map
-is an isometry of `ℂ`, so it carries the `ε`-ball around a centre to the `ε`-ball around the
-reflected centre; for an excision set closed under the reflection the test therefore reads the
-same at `4 - u` as at `u`.
+/-- *The excision test is invariant under the vertical reflection.* On the verticals the
+substitution $`t \mapsto 4 - t` acts as $`z \mapsto -\operatorname{conj}(z)`, since there the real
+part is $`\pm1/2`. That map is an isometry of $`\mathbb{C}`, so it carries the {lean}`ε`-ball around
+a centre to the {lean}`ε`-ball around the reflected centre; for an excision set closed under the
+reflection the test therefore reads the same at $`4 - u` as at {lean}`u`.
 
 The excision set need not be finite. Reflection invariance is the hypothesis used for finite
-singular sets; a finite set closed under `s ↦ s + 1` would have to be empty. -/
+singular sets; a finite set closed under $`s \mapsto s + 1` would have to be empty. -/
 theorem exists_norm_fdBoundary_four_sub_le_iff {H : ℝ} {S : Set ℂ} {ε : ℝ}
     (hrefl : ∀ s ∈ S, -(starRingEnd ℂ) s ∈ S) {u : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) :
     (∃ s ∈ S, ‖fdBoundary H (4 - u) - s‖ ≤ ε) ↔ ∃ s ∈ S, ‖fdBoundary H u - s‖ ≤ ε := by
@@ -124,10 +126,10 @@ theorem exists_norm_fdBoundary_four_sub_le_iff {H : ℝ} {S : Set ℂ} {ε : ℝ
   exact hle
 
 open Classical in
-/-- **Integrability on the left vertical, excised.** The reflection `t ↦ 4 - t` carries the
-right vertical onto the left and negates the derivative-weighted integrand. The excision test
-is invariant by `exists_norm_fdBoundary_four_sub_le_iff`, and periodicity identifies the values
-of `φ`. The reflection-invariant excision set need not be finite. -/
+/-- *Integrability on the left vertical, excised.* The reflection $`t \mapsto 4 - t` carries the
+right vertical onto the left and negates the derivative-weighted integrand. The excision test is
+invariant by {name}`exists_norm_fdBoundary_four_sub_le_iff`, and periodicity identifies the values
+of {lean}`φ`. The reflection-invariant excision set need not be finite. -/
 theorem intervalIntegrable_excised_deriv_smul_fdBoundarySegment4 {E : Type*}
     [NormedAddCommGroup E] [Module ℂ E] {H : ℝ} {φ : ℂ → E}
     (hφ : Function.Periodic φ 1) {S : Set ℂ} {ε : ℝ}
@@ -156,18 +158,24 @@ theorem intervalIntegrable_excised_deriv_smul_fdBoundarySegment4 {E : Type*}
     simp only [hval, hφ.sub_eq, hder, neg_smul]
 
 open Classical in
-/-- **The vertical cancellation survives excision.** The reflection `t ↦ 4 - t` carries the right
-vertical onto the left by `z ↦ -conj z`, an isometry of `ℂ`, so an integrand excised within `ε`
-of a set invariant under that reflection is excised at matching parameters on the two verticals,
-and the cancellation of the untruncated integrals
-(`TauCeti.ModularForm.intervalIntegral_fdBoundarySegment4_eq_neg_segment1`) persists.
+/-- *The vertical cancellation survives excision.* The reflection $`t \mapsto 4 - t` carries the
+right vertical onto the left by $`z \mapsto -\operatorname{conj}(z)`, an isometry of $`\mathbb{C}`,
+so an integrand excised within {lean}`ε` of a set invariant under that reflection is excised at
+matching parameters on the two verticals, and the cancellation of the untruncated integrals
+({name}`TauCeti.ModularForm.intervalIntegral_fdBoundarySegment4_eq_neg_segment1`) persists.
 
 Reflection invariance, not translation closure, is the right hypothesis: the two verticals are
-exchanged by `z ↦ -conj z`, and being an isometry it moves an `ε`-ball to an `ε`-ball. (A finite set
-closed under the bare translation `s ↦ s + 1` would have to be empty, since a finite set has an
-element of largest real part.) For `TauCeti.ModularForm.verticalSingularSet` the invariance is the
-composite of `re_eq_of_mem_verticalSingularSet` with `sub_one_mem_verticalSingularSet` or
-`add_one_mem_verticalSingularSet`, whose translations are conditional on the real part. -/
+exchanged by $`z \mapsto -\operatorname{conj}(z)`, and being an isometry it moves an {lean}`ε`-ball
+to an {lean}`ε`-ball. (A finite set closed under the bare translation $`s \mapsto s + 1` would have
+to be empty, since a finite set has an element of largest real part.) For
+{name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.SingularSets")}`TauCeti.ModularForm.verticalSingularSet`
+the invariance is the composite of
+{name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.SingularSets")}`TauCeti.ModularForm.re_eq_of_mem_verticalSingularSet`
+with
+{name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.SingularSets")}`TauCeti.ModularForm.sub_one_mem_verticalSingularSet`
+or
+{name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.SingularSets")}`TauCeti.ModularForm.add_one_mem_verticalSingularSet`,
+whose translations are conditional on the real part. -/
 theorem intervalIntegral_excised_fdBoundarySegment4_eq_neg_segment1 {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [Module ℂ E] (H : ℝ) {φ : ℂ → E}
     (hφ : Function.Periodic φ 1) {S : Set ℂ} {ε : ℝ}

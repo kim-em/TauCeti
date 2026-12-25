@@ -9,45 +9,49 @@ public import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
 import TauCeti.Analysis.Complex.Sqrt
 import TauCeti.NumberTheory.ModularForms.JacobiTheta.OneVariable
 import TauCeti.Topology.Algebra.InfiniteSum.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic Gauss sum, from the Jacobi theta function
 
-For every natural number `N`, Gauss's evaluation of the quadratic Gauss sum is
+For every natural number $`N`, Gauss's evaluation of the quadratic Gauss sum is
 
-```text
+```
 ∑_{r = 0}^{N - 1} e^{2πi r² / N} = (1 + i) / 2 · (1 + (-i)^N) · √N,
 ```
 
-that is `√N`, `0`, `i√N` or `(1 + i)√N` according as `N ≡ 1, 2, 3, 0 (mod 4)` (for `N = 0`
-both sides vanish). Mathlib's
-`gaussSum_sq` determines the square of a quadratic Gauss sum, so only its sign is new here, and
-the sign is genuinely archimedean: it depends on the choice of `e^{2πi/N}` among the primitive
-`N`-th roots of unity.
+that is $`\sqrt{N}`, $`0`, $`i\sqrt{N}` or $`(1 + i)\sqrt{N}` according as
+$`N \equiv 1, 2, 3, 0 (\operatorname{mod}(4))` (for $`N = 0` both sides vanish). Mathlib's
+{name (scope := "Mathlib.NumberTheory.GaussSum")}`gaussSum_sq` determines the square of a quadratic
+Gauss sum, so only its sign is new here, and the sign is genuinely archimedean: it depends on the
+choice of $`e^{2\pi i/N}` among the primitive $`N`-th roots of unity.
 
 The proof compares two asymptotic expansions of the Jacobi theta function
-`θ(τ) = ∑_n e^{πi n² τ}` (Mathlib's `jacobiTheta`) as `τ` tends to the cusp `2/N`, along the
-curve `τ = -1 / (iY - N/2)`, `Y → 0⁺`. Splitting `n` into residue classes modulo `N` and applying
-the functional equation `jacobiTheta₂_functional_equation` to each class expresses `θ(τ)` through
-the Gauss sum; splitting `n` by parity and applying the functional equation to
-`θ(-1/τ) = θ(iY - N/2)` expresses it through `θ(iY)` and `θ(4iY)`. The square roots of the two
-functional equations combine to the constant `(1 + i)√N` exactly, so the two expansions give an
-identity for every `Y > 0`. As `Y → 0⁺` the theta arguments in this identity, `i/Y`, `i/(4Y)` and
-the transformed arguments `1/(2N) + i/(4Y)` of the residue-class series, all tend to `i∞`, so
-their theta values tend to `1` (`θ(τ) → 1` as `im τ → ∞`), and the identity becomes the
-evaluation. This is the classical theta-function route of Landsberg and Schaar.
+$`\theta(\tau) = \sum_n e^{\pi i n^2 \tau}` (Mathlib's {name}`jacobiTheta`) as $`\tau` tends to the
+cusp $`2/N`, along the curve $`\tau = -1 / (iY - N/2)`, $`Y \to 0^+`. Splitting $`n` into residue
+classes modulo $`N` and applying the functional equation {name}`jacobiTheta₂_functional_equation` to
+each class expresses $`\theta(\tau)` through the Gauss sum; splitting $`n` by parity and applying
+the functional equation to $`\theta(-1/\tau) = \theta(iY - N/2)` expresses it through $`\theta(iY)`
+and $`\theta(4iY)`. The square roots of the two functional equations combine to the constant
+$`(1 + i)\sqrt{N}` exactly, so the two expansions give an identity for every $`Y > 0`. As
+$`Y \to 0^+` the theta arguments in this identity, $`i/Y`, $`i/(4Y)` and the transformed arguments
+$`1/(2N) + i/(4Y)` of the residue-class series, all tend to $`i\infty`, so their theta values tend
+to $`1` ($`\theta(\tau) \to 1` as $`im \tau \to \infty`), and the identity becomes the evaluation.
+This is the classical theta-function route of Landsberg and Schaar.
 
 ## Main results
 
-* `TauCeti.sum_range_cexp_two_pi_I_sq_div`: Gauss's evaluation of the quadratic Gauss sum.
-* `TauCeti.sum_range_two_mul_cexp_two_pi_I_sq_div_four_mul`: its half for a modulus `4M`, the
-  Gauss sum of the discriminant form of the rank-one lattice `⟨2M⟩`.
+* {forward}`TauCeti.sum_range_cexp_two_pi_I_sq_div`: Gauss's evaluation of the quadratic Gauss sum.
+* {forward}`TauCeti.sum_range_two_mul_cexp_two_pi_I_sq_div_four_mul`: its half for a modulus $`4M`,
+  the Gauss sum of the discriminant form of the rank-one lattice $`\langle2M\rangle`.
 
 ## References
 
-* C. F. Gauss, *Summatio quarumdam serierum singularium* (1811).
-* H. Rademacher, *Topics in Analytic Number Theory*, Chapter 9 (the Landsberg–Schaar relation).
-* B. C. Berndt, R. J. Evans and K. S. Williams, *Gauss and Jacobi Sums*, Chapter 1.
+* C. F. Gauss, _Summatio quarumdam serierum singularium_ (1811).
+* H. Rademacher, _Topics in Analytic Number Theory_, Chapter 9 (the Landsberg–Schaar relation).
+* B. C. Berndt, R. J. Evans and K. S. Williams, _Gauss and Jacobi Sums_, Chapter 1.
 -/
 
 public section
@@ -57,14 +61,16 @@ open scoped Real
 
 namespace TauCeti
 
-/-- Adding an integer multiple of `2πi` does not change `cexp`. -/
+/-- Adding an integer multiple of $`2\pi i` does not change
+{name (full := Filter.Tendsto.cexp)}`cexp`.
+-/
 private theorem cexp_add_int_mul_two_pi_I (x : ℂ) (k : ℤ) :
     cexp (x + k * (2 * π * I)) = cexp x := by
   rw [Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
 
-/-- Splitting `θ(2/N + δ)` into the residue classes of `n` modulo `N`: on the class of `r` the
-factor `e^{πi n² · 2/N}` is the constant `e^{2πi r²/N}`, and the remaining shifted theta series
-in `T = N²δ` is transformed by the functional equation. -/
+/-- Splitting $`\theta(2/N + \delta)` into the residue classes of $`n` modulo {lean}`N`: on the
+class of $`r` the factor $`e^{\pi i n^2 \cdot 2/N}` is the constant $`e^{2\pi i r^2/N}`, and the
+remaining shifted theta series in $`T = N^2\delta` is transformed by the functional equation. -/
 private theorem jacobiTheta_two_div_add (N : ℕ) [NeZero N] {δ : ℂ} (hδ : 0 < δ.im) :
     jacobiTheta (2 / N + δ) = 1 / (-I * (N ^ 2 * δ)) ^ (1 / 2 : ℂ) *
       ∑ r : Fin N, cexp (2 * π * I * (r : ℕ) ^ 2 / N) *
@@ -101,14 +107,14 @@ private theorem jacobiTheta_two_div_add (N : ℕ) [NeZero N] {δ : ℂ} (hδ : 0
   linear_combination (1 / (-I * T) ^ (1 / 2 : ℂ) * cexp (2 * π * I * (r : ℕ) ^ 2 / N) *
     jacobiTheta₂ a (-1 / T)) * hcancel
 
-/-- The principal square root of `w ^ 2` is `w` when `w` lies in the right half-plane. -/
+/-- The principal square root of $`w^2` is {lean}`w` when {lean}`w` lies in the right half-plane. -/
 private theorem cpow_one_div_two_eq_of_sq {w z : ℂ} (h : w ^ 2 = z) (hw : 0 < w.re) :
     z ^ (1 / 2 : ℂ) = w := by
   rw [← h, one_div]
   exact sq_cpow_two_inv hw
 
-/-- If `N² (τ - 2/N) = -2NY / u`, `s² = u`, `0 < re s` and `0 ≤ im s`, then the
-principal square root of `-i · N² (τ - 2/N)` is `(1 + i)√(NY) / s`. -/
+/-- If $`N^2 (\tau - 2/N) = -2NY / u`, $`s^2 = u`, {lean}`0 < re s` and {lean}`0 ≤ im s`, then the
+principal square root of $`-i \cdot N^2 (\tau - 2/N)` is $`(1 + i)\sqrt{NY} / s`. -/
 private theorem cpow_one_div_two_neg_I_mul_sq_mul_sub {N : ℕ} {Y : ℝ} {u s τ : ℂ}
     (hNpos : (0 : ℝ) < N) (hY : 0 < Y) (hs2 : s ^ 2 = u)
     (hsre : 0 < s.re) (hsim : 0 ≤ s.im)
@@ -130,8 +136,8 @@ private theorem cpow_one_div_two_neg_I_mul_sq_mul_sub {N : ℕ} {Y : ℝ} {u s �
     rw [this]
     positivity
 
-/-- For `s² = u` with `s` in the right half-plane, the square root arising
-from the second functional equation at `τ = i / u` is `s⁻¹`. -/
+/-- For $`s^2 = u` with {lean}`s` in the right half-plane, the square root arising
+from the second functional equation at $`\tau = i / u` is $`s^{-1}`. -/
 private theorem cpow_one_div_two_neg_I_mul_eq_inv {u s τ : ℂ} (hs2 : s ^ 2 = u)
     (hsre : 0 < s.re) (hτ : τ = I / u) :
     (-I * τ) ^ (1 / 2 : ℂ) = s⁻¹ := by
@@ -144,8 +150,8 @@ private theorem cpow_one_div_two_neg_I_mul_eq_inv {u s τ : ℂ} (hs2 : s ^ 2 = 
   · rw [inv_re]
     exact div_pos hsre (normSq_pos.2 hs0)
 
-/-- The second expansion of `θ(τ)` at `τ = i / (Y + iN/2)`: the functional equation, with the
-square root `s⁻¹` identified, gives `θ(τ) = s · θ(iY - N/2)`. -/
+/-- The second expansion of $`\theta(\tau)` at $`\tau = i / (Y + iN/2)`: the functional equation,
+with the square root $`s^{-1}` identified, gives $`\theta(\tau) = s \cdot \theta(iY - N/2)`. -/
 private theorem jacobiTheta_eq_mul_jacobiTheta_I_mul_sub {N : ℕ} {Y : ℝ} {u s τ : ℂ}
     (hu : u = Y + I * (N / 2)) (hτ : τ = I / u)
     (hsqrtτ : (-I * τ) ^ (1 / 2 : ℂ) = s⁻¹) :
@@ -158,7 +164,8 @@ private theorem jacobiTheta_eq_mul_jacobiTheta_I_mul_sub {N : ℕ} {Y : ℝ} {u 
     linear_combination (-2 * (Y : ℂ)) * I_sq
   simp [this]
 
-/-- The functional equation `jacobiTheta_I_mul` at `4Y`: `θ(4iY) = θ(i/(4Y)) / (2√Y)`. -/
+/-- The functional equation {name}`jacobiTheta_I_mul` at $`4Y`:
+$`\theta(4iY) = \theta(i/(4Y)) / (2\sqrt{Y})`. -/
 private theorem jacobiTheta_I_mul_four_mul {Y : ℝ} :
     jacobiTheta (I * (4 * Y)) = jacobiTheta (I / (4 * Y)) / (2 * √Y) := by
   have h4 : √(4 * Y) = 2 * √Y := by
@@ -168,9 +175,9 @@ private theorem jacobiTheta_I_mul_four_mul {Y : ℝ} :
   push_cast at h
   exact h
 
-/-- The point `τ = i / u`, `u = Y + i N / 2` with `Y > 0`, at which the two expansions are compared:
-`τ - 2 / N` lies in the upper half-plane, `N² (τ - 2 / N) = -2NY / u`, and the argument
-`-1 / (N² (τ - 2 / N))` of the residue-class series is `1 / (2N) + i / (4Y)`. -/
+/-- The point $`\tau = i / u`, $`u = Y + i N / 2` with $`Y > 0`, at which the two expansions are
+compared: $`\tau - 2 / N` lies in the upper half-plane, $`N^2 (\tau - 2 / N) = -2NY / u`, and the
+argument $`-1 / (N^2 (\tau - 2 / N))` of the residue-class series is $`1 / (2N) + i / (4Y)`. -/
 private theorem im_sub_pos_and_sq_mul_sub_eq (N : ℕ) [NeZero N] {Y : ℝ} (hY : 0 < Y) {u τ : ℂ}
     (hu : u = Y + I * (N / 2)) (hτ : τ = I / u) :
     0 < (τ - 2 / N).im ∧ (N : ℂ) ^ 2 * (τ - 2 / N) = -(2 * N * Y) / u ∧
@@ -195,8 +202,8 @@ private theorem im_sub_pos_and_sq_mul_sub_eq (N : ℕ) [NeZero N] {Y : ℝ} (hY 
     field_simp
     ring
 
-/-- The two expansions of `θ(τ)` at `τ = -1 / (iY - N/2)`, equated. The square roots arising
-from the two functional equations combine to the constant `(1 + i)√N`. -/
+/-- The two expansions of $`\theta(\tau)` at $`\tau = -1 / (iY - N/2)`, equated. The square roots
+arising from the two functional equations combine to the constant $`(1 + i)\sqrt{N}`. -/
 private theorem sum_mul_jacobiTheta₂_eq (N : ℕ) [NeZero N] {Y : ℝ} (hY : 0 < Y) :
     ∑ r : Fin N, cexp (2 * π * I * (r : ℕ) ^ 2 / N) *
         jacobiTheta₂ ((r : ℕ) / N) (1 / (2 * N) + I / (4 * Y)) =
@@ -243,7 +250,7 @@ private theorem sum_mul_jacobiTheta₂_eq (N : ℕ) [NeZero N] {Y : ℝ} (hY : 0
   field_simp at hA
   linear_combination -hA / 2
 
-/-- As `Y → 0⁺`, the point `i / (cY)` tends to `i∞`. -/
+/-- As $`Y \to 0^+`, the point $`i / (cY)` tends to $`i\infty`. -/
 private theorem tendsto_I_div_nhdsGT_zero (c : ℝ) (hc : 0 < c) :
     Tendsto (fun Y : ℝ ↦ I / (c * Y)) (𝓝[>] 0) (comap im atTop) := by
   refine tendsto_comap_iff.2 ?_
@@ -253,8 +260,8 @@ private theorem tendsto_I_div_nhdsGT_zero (c : ℝ) (hc : 0 < c) :
   rw [Function.comp_def, this]
   exact tendsto_inv_nhdsGT_zero.const_mul_atTop (inv_pos.2 hc)
 
-/-- **Gauss's evaluation of the quadratic Gauss sum**: for every natural number `N`,
-`∑_{r < N} e^{2πi r²/N} = (1 + i)/2 · (1 + (-i)^N) · √N`. -/
+/-- *Gauss's evaluation of the quadratic Gauss sum*: for every natural number {lean}`N`,
+$`\sum_{r < N} e^{2\pi i r^2/N} = \frac{1 + i}{2} \cdot (1 + (-i)^N) \cdot \sqrt{N}`. -/
 theorem sum_range_cexp_two_pi_I_sq_div (N : ℕ) :
     ∑ r ∈ Finset.range N, cexp (2 * π * I * r ^ 2 / N) = (1 + I) / 2 * (1 + (-I) ^ N) * √N := by
   rcases eq_or_ne N 0 with rfl | hN
@@ -299,9 +306,9 @@ theorem sum_range_cexp_two_pi_I_sq_div (N : ℕ) :
   rw [heq, ← hω']
   ring
 
-/-- **Half of Gauss's quadratic sum of modulus `4M`**:
-`∑_{k < 2M} e^{2πi k² / (4M)} = (1 + i) √M`. The summand has period `2M`, so this is half of
-the sum over the full range `r < 4M`. -/
+/-- *Half of Gauss's quadratic sum of modulus $`4M`*:
+$`\sum_{k < 2M} e^{2\pi i k^2 / (4M)} = (1 + i) \sqrt{M}`. The summand has period $`2M`, so this is
+half of the sum over the full range $`r < 4M`. -/
 theorem sum_range_two_mul_cexp_two_pi_I_sq_div_four_mul (M : ℕ) :
     ∑ k ∈ Finset.range (2 * M), cexp (2 * π * I * ((k : ℂ) ^ 2 / (4 * M))) =
       (1 + I) * √(M : ℝ) := by

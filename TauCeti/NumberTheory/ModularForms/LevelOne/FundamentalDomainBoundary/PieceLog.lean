@@ -12,32 +12,36 @@ import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On.AbsolutelyContinuous
 import TauCeti.Analysis.Contour.LogDerivFTC
 import TauCeti.Analysis.Contour.Winding.Number.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The winding number of each boundary piece is a principal logarithm
 
 Each smooth piece of the boundary contour of the truncated fundamental domain is confined
-to an axis-aligned half-plane: the verticals have constant real part `±1/2`, the arc stays
-below height `1`, and the truncation ceiling has constant height `H`. About a point `w` on
+to an axis-aligned half-plane: the verticals have constant real part $`\pm1/2`, the arc stays
+below height $`1`, and the truncation ceiling has constant height $`H`. About a point $`w` on
 the far side of the corresponding line, the chord ratios of the piece therefore lie in the
 slit plane, so its index integral is a principal logarithm of the endpoint ratio and the
-winding number of the piece is `(2πi)⁻¹` times that logarithm.
+winding number of the piece is $`(2\pi i)^{-1}` times that logarithm.
 
 Summing the four values over the piece decomposition and pinning with integrality is how
-the interior winding number `-1` of the contour is computed.
+the interior winding number $`-1` of the contour is computed.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.windingNumber_fdBoundarySegment1_eq_log`,
-  `TauCeti.ModularForm.windingNumber_fdBoundary_arc_eq_log`,
-  `TauCeti.ModularForm.windingNumber_fdBoundarySegment4_eq_log` and
-  `TauCeti.ModularForm.windingNumber_fdBoundarySegment5_eq_log` — the four logarithm values.
+* {forward}`TauCeti.ModularForm.windingNumber_fdBoundarySegment1_eq_log`,
+  {forward}`TauCeti.ModularForm.windingNumber_fdBoundary_arc_eq_log`,
+  {forward}`TauCeti.ModularForm.windingNumber_fdBoundarySegment4_eq_log` and
+  {forward}`TauCeti.ModularForm.windingNumber_fdBoundarySegment5_eq_log` — the four logarithm
+  values.
 
 ## References
 
 The piece-logarithm evaluation follows the fundamental-domain boundary development of
-AINTLIB's `LeanModularForms` (`ForMathlib/FDBoundary.lean`, `FDBoundaryH.lean`,
-`FDBoundaryPath.lean`); the logarithm FTC and the slit-plane criteria are Tau Ceti's.
+AINTLIB's LeanModularForms (ForMathlib/FDBoundary.lean, FDBoundaryH.lean,
+FDBoundaryPath.lean); the logarithm FTC and the slit-plane criteria are Tau Ceti's.
 -/
 
 public section
@@ -82,7 +86,7 @@ theorem windingNumber_fdBoundarySegment1_eq_log (hw : w.re < 1 / 2) :
       (fun t ht => div_mem_slitPlane_of_re_pos (hre 0 left_mem_uIcc) (hre t ht)),
     fdBoundary_apply_one, fdBoundary_apply_zero]
 
-/-- The winding number of the arc about a point strictly above height `1` is the principal
+/-- The winding number of the arc about a point strictly above height $`1` is the principal
 logarithm of the endpoint ratio. -/
 theorem windingNumber_fdBoundary_arc_eq_log (hw : 1 < w.im) :
     windingNumber (fdBoundary H) 1 3 w =
@@ -113,7 +117,7 @@ theorem windingNumber_fdBoundarySegment4_eq_log (hw : -(1 / 2) < w.re) :
       (fun t ht => div_mem_slitPlane_of_re_neg (hre 3 left_mem_uIcc) (hre t ht)),
     fdBoundary_apply_four, fdBoundary_apply_three]
 
-/-- The winding number of the truncation ceiling about a point strictly below height `H` is
+/-- The winding number of the truncation ceiling about a point strictly below height {lean}`H` is
 the principal logarithm of the endpoint ratio. -/
 theorem windingNumber_fdBoundarySegment5_eq_log (hw : w.im < H) :
     windingNumber (fdBoundary H) 4 5 w =

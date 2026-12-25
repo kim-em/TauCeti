@@ -12,6 +12,8 @@ public import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.Manifold
 public import TauCeti.NumberTheory.ModularForms.Derivative.SerreIterate
 
+set_option doc.verso true
+
 /-!
 # The normalized derivative in a cusp coordinate
 
@@ -51,8 +53,8 @@ theorem analyticAt_serreDerivative_comp_ofComplex (k : ℂ) {F : ℍ → ℂ} {z
   ext w
   simp only [Function.comp_apply, serreDerivative_apply]
 
-/-- Local holomorphy of `f ∘ ofComplex` propagates to every Serre iterate
-`serreIter k j f`, each on a possibly smaller neighbourhood. -/
+/-- Local holomorphy of {lean}`f ∘ ofComplex` propagates to every Serre iterate
+{lean}`serreIter k j f`, each on a possibly smaller neighbourhood. -/
 theorem eventually_differentiableAt_serreIter_comp_ofComplex
     (k : ℤ) {f : ℍ → ℂ} {z : ℂ} (hz : 0 < z.im)
     (h0 : ∀ᶠ w in 𝓝 z, DifferentiableAt ℂ (f ∘ ofComplex) w) :

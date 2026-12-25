@@ -15,58 +15,66 @@ import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 import TauCeti.NumberTheory.ModularForms.Newforms.NumberField
 import TauCeti.RingTheory.PowerSeries.SubringCoeff
 import Mathlib.RingTheory.Algebraic.Denominator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounded denominators for modular forms with algebraic `q`-expansion
+# Bounded denominators for modular forms with algebraic $`q`-expansion
 
-A modular form `f` for a group containing `Γ(N)`, whose width-`N` `q`-expansion coefficients at
-`∞` are algebraic numbers, has *bounded denominators*: a single positive integer `D` makes every
-`D aₙ(f)` an algebraic integer
-(`ModularForm.exists_integral_multiple_qExpansion_coeff_of_Gamma_le`). If the coefficients are
-rational, every `D aₙ(f)` is then an integer
-(`ModularForm.exists_nsmul_qExpansion_coeff_eq_intCast_of_Gamma_le`). This holds in every weight,
-including weight one, for Eisenstein series as well as cusp forms. `D` is not restricted to any
-set of primes, and some `D > 1` can be needed: `Δ / 11` is a form of level one with first
-coefficient `1 / 11`.
+A modular form $`f` for a group containing $`\Gamma(N)`, whose width-$`N` $`q`-expansion
+coefficients at $`\infty` are algebraic numbers, has _bounded denominators_: a single positive
+integer $`D` makes every $`D a_n(f)` an algebraic integer
+({forward}`ModularForm.exists_integral_multiple_qExpansion_coeff_of_Gamma_le`). If the coefficients
+are rational, every $`D a_n(f)` is then an integer
+({forward}`ModularForm.exists_nsmul_qExpansion_coeff_eq_intCast_of_Gamma_le`). This holds in every
+weight, including weight one, for Eisenstein series as well as cusp forms. $`D` is not restricted to
+any set of primes, and some $`D > 1` can be needed: $`\Delta / 11` is a form of level one with first
+coefficient $`1 / 11`.
 
-For an arbitrary power series, algebraic coefficients do not bound the denominators; for cusp
-forms the bound comes from a spanning set with algebraic-integer coefficients. The engine is
-`ModularForm.exists_integral_multiple_qExpansion_coeff_of_mem_span`: on any finite-index subgroup,
-a modular form with algebraic coefficients in the `ℂ`-span of forms with algebraic-integer
-coefficients is an algebraic combination of finitely many of them, so clearing the denominators
-of these finitely many scalars clears those of all its coefficients. The first coefficients up to
-the Sturm bound determine a modular form, and a vector of algebraic numbers in the `ℂ`-span of
-algebraic vectors is in their span over the algebraic numbers
-(`TauCeti.mem_span_of_mem_span_of_forall_apply_mem_range`).
+For an arbitrary power series, algebraic coefficients do not bound the denominators; for cusp forms
+the bound comes from a spanning set with algebraic-integer coefficients. The engine is
+{forward}`ModularForm.exists_integral_multiple_qExpansion_coeff_of_mem_span`: on any finite-index
+subgroup, a modular form with algebraic coefficients in the $`\mathbb{C}`-span of forms with
+algebraic-integer coefficients is an algebraic combination of finitely many of them, so clearing the
+denominators of these finitely many scalars clears those of all its coefficients. The first
+coefficients up to the Sturm bound determine a modular form, and a vector of algebraic numbers in
+the $`\mathbb{C}`-span of algebraic vectors is in their span over the algebraic numbers
+({name}`TauCeti.mem_span_of_mem_span_of_forall_apply_mem_range`).
 
-In every weight the forms `g(dτ)`, with `g` a newform of level `M` and `d M ∣ N`, span
-`S_k(Γ₁(N))` and have algebraic-integer coefficients. Multiplication by the discriminant
-`Δ = q + ⋯` carries any modular form on `Γ₁(N)` to a cusp form. Its integer coefficients
-and leading coefficient one preserve the denominator bound on division. This gives the bound on
-`M_k(Γ₁(N))`. Finally, if `f` is a form for a group containing `Γ(N)`, then `f(Nτ)` is a form on
-`Γ₁(N²)` whose width-`1` expansion is the width-`N` expansion of `f`.
+In every weight the forms $`g(d\tau)`, with $`g` a newform of level $`M` and $`d M \mid N`, span
+$`S_k(\Gamma_1(N))` and have algebraic-integer coefficients. Multiplication by the discriminant
+$`\Delta = q + \cdots` carries any modular form on $`\Gamma_1(N)` to a cusp form. Its integer
+coefficients and leading coefficient one preserve the denominator bound on division. This gives the
+bound on $`M_k(\Gamma_1(N))`. Finally, if $`f` is a form for a group containing $`\Gamma(N)`, then
+$`f(N\tau)` is a form on $`\Gamma_1(N^2)` whose width-$`1` expansion is the width-$`N` expansion of
+$`f`.
 
 These are the denominator bounds of Deligne–Serre's lattice of weight-one forms: a
-`ℚ`-structure on `S₁(Γ₁(N))` given by forms with rational coefficients spans a lattice of forms
-with integral coefficients once its finitely many basis forms are cleared of denominators.
+$`\mathbb{Q}`-structure on $`S_1(\Gamma_1(N))` given by forms with rational coefficients spans a
+lattice of forms with integral coefficients once its finitely many basis forms are cleared of
+denominators.
 
 ## Main results
 
-* `ModularForm.exists_integral_multiple_qExpansion_coeff_of_mem_span`: a modular form with algebraic
-  coefficients in the span of forms with algebraic-integer coefficients has bounded denominators.
-* `CuspForm.exists_integral_multiple_qExpansion_coeff`,
-  `ModularForm.exists_integral_multiple_qExpansion_coeff`: a cusp form, or a modular form, on
-  `Γ₁(N)` of any weight with algebraic coefficients has bounded denominators.
-* `CuspForm.exists_nsmul_qExpansion_coeff_eq_intCast`,
-  `ModularForm.exists_nsmul_qExpansion_coeff_eq_intCast`: a cusp form, or a modular form, on
-  `Γ₁(N)` with rational coefficients has a nonzero integer multiple with integer coefficients.
-* `ModularForm.exists_integral_multiple_qExpansion_coeff_of_Gamma_le`,
-  `ModularForm.exists_nsmul_qExpansion_coeff_eq_intCast_of_Gamma_le`: the same two statements for a
-  modular form for any group containing `Γ(N)`, read on its width-`N` expansion.
+* {forward}`ModularForm.exists_integral_multiple_qExpansion_coeff_of_mem_span`: a modular form with
+  algebraic coefficients in the span of forms with algebraic-integer coefficients has bounded
+  denominators.
+* {forward}`CuspForm.exists_integral_multiple_qExpansion_coeff`,
+  {forward}`ModularForm.exists_integral_multiple_qExpansion_coeff`: a cusp form, or a modular form,
+  on $`\Gamma_1(N)` of any weight with algebraic coefficients has bounded denominators.
+* {forward}`CuspForm.exists_nsmul_qExpansion_coeff_eq_intCast`,
+  {forward}`ModularForm.exists_nsmul_qExpansion_coeff_eq_intCast`: a cusp form, or a modular form,
+  on $`\Gamma_1(N)` with rational coefficients has a nonzero integer multiple with integer
+  coefficients.
+* {forward}`ModularForm.exists_integral_multiple_qExpansion_coeff_of_Gamma_le`,
+  {forward}`ModularForm.exists_nsmul_qExpansion_coeff_eq_intCast_of_Gamma_le`: the same two
+  statements for a modular form for any group containing $`\Gamma(N)`, read on its width-$`N`
+  expansion.
 
 ## References
 
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. École Norm. Sup. (4) 7
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Ann. Sci. École Norm. Sup. (4) 7
   (1974), 507–530, Proposition 2.7 and Remarque 2.8.
 -/
 
@@ -82,10 +90,11 @@ section Span
 variable {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.HasDetOne] [𝒢.IsFiniteRelIndex 𝒮ℒ]
   [DiscreteTopology 𝒢.strictPeriods] {k : ℤ}
 
-/-- **Bounded denominators from an integral spanning set.** On a subgroup of finite index in
-`SL₂(ℤ)`, let `f` be a modular form in the `ℂ`-span of forms whose `q`-expansion coefficients are
-algebraic integers. If the coefficients of `f` are algebraic numbers, then one positive integer
-`D` makes all the coefficients `D aₙ(f)` algebraic integers. -/
+/-- *Bounded denominators from an integral spanning set.* On a subgroup of finite index in
+$`\operatorname{SL}_2(\mathbb{Z})`, let {lean}`f` be a modular form in the $`\mathbb{C}`-span of
+forms whose $`q`-expansion coefficients are algebraic integers. If the coefficients of {lean}`f` are
+algebraic numbers, then one positive integer $`D` makes all the coefficients $`D a_n(f)` algebraic
+integers. -/
 theorem exists_integral_multiple_qExpansion_coeff_of_mem_span (f : ModularForm 𝒢 k)
     {S : Set (ModularForm 𝒢 k)}
     (hS : ∀ g ∈ S, ∀ n, IsIntegral ℤ ((qExpansion 𝒢.strictWidthInfty g).coeff n))
@@ -152,11 +161,11 @@ end Span
 
 end ModularForm
 
-/-! ### Multiplying and dividing by `Δ` -/
+/-! ### Multiplying and dividing by $`\Delta` -/
 
 section Discriminant
 
-/-- Multiplying by the `q`-expansion of `Δ`, which has integer coefficients, keeps the
+/-- Multiplying by the $`q`-expansion of $`\Delta`, which has integer coefficients, keeps the
 coefficients of a power series algebraic. -/
 private lemma isAlgebraic_coeff_mul_qExpansion_discriminant {F : PowerSeries ℂ}
     (hF : ∀ n, IsAlgebraic ℚ (F.coeff n)) (n : ℕ) :
@@ -166,8 +175,8 @@ private lemma isAlgebraic_coeff_mul_qExpansion_discriminant {F : PowerSeries ℂ
   obtain ⟨z, hz⟩ := TauCeti.ModularForm.exists_discriminant_qExpansion_coeff_eq_intCast i.2
   exact hz ▸ intCast_mem _ z
 
-/-- Dividing by `Δ = q + ⋯`, whose `q`-expansion has integer coefficients, keeps the coefficients
-of `D • F` algebraic integers. -/
+/-- Dividing by $`\Delta = q + \cdots`, whose $`q`-expansion has integer coefficients, keeps the
+coefficients of $`D \cdot F` algebraic integers. -/
 private lemma isIntegral_nsmul_coeff_of_mul_qExpansion_discriminant {F : PowerSeries ℂ} {D : ℕ}
     (hF : ∀ n, IsIntegral ℤ (D • (F * qExpansion 1 ModularForm.discriminant).coeff n))
     (n : ℕ) : IsIntegral ℤ (D • F.coeff n) := by
@@ -190,9 +199,10 @@ section Gamma1
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **Bounded denominators on `Γ₁(N)`.** If every `q`-expansion coefficient of a cusp form `f`
-on `Γ₁(N)` is an algebraic number, then one positive integer `D` makes all the coefficients
-`D aₙ(f)` algebraic integers. This holds in every weight `k`, including weight one. -/
+/-- *Bounded denominators on $`\Gamma_1(N)`.* If every $`q`-expansion coefficient of a cusp form
+{lean}`f` on $`\Gamma_1(N)` is an algebraic number, then one positive integer $`D` makes all the
+coefficients $`D a_n(f)` algebraic integers. This holds in every weight {lean}`k`, including weight
+one. -/
 theorem exists_integral_multiple_qExpansion_coeff (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k)
     (hf : ∀ n, IsAlgebraic ℚ ((qExpansion 1 f).coeff n)) :
     ∃ D : ℕ, D ≠ 0 ∧ ∀ n, IsIntegral ℤ (D • (qExpansion 1 f).coeff n) := by
@@ -219,10 +229,10 @@ section Gamma1
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **Bounded denominators for modular forms on `Γ₁(N)`.** If every `q`-expansion coefficient of
-a modular form `f` on `Γ₁(N)` is an algebraic number, then one positive integer `D` makes all the
-coefficients `D aₙ(f)` algebraic integers. This holds in every weight `k`, Eisenstein series
-included. -/
+/-- *Bounded denominators for modular forms on $`\Gamma_1(N)`.* If every $`q`-expansion coefficient
+of a modular form {lean}`f` on $`\Gamma_1(N)` is an algebraic number, then one positive integer $`D`
+makes all the coefficients $`D a_n(f)` algebraic integers. This holds in every weight {lean}`k`,
+Eisenstein series included. -/
 theorem exists_integral_multiple_qExpansion_coeff
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k)
     (hf : ∀ n, IsAlgebraic ℚ ((qExpansion 1 f).coeff n)) :
@@ -241,9 +251,10 @@ theorem exists_integral_multiple_qExpansion_coeff
     fun n ↦ hΔ ▸ isAlgebraic_coeff_mul_qExpansion_discriminant hf n
   exact ⟨D, hD, isIntegral_nsmul_coeff_of_mul_qExpansion_discriminant fun n ↦ hΔ ▸ hint n⟩
 
-/-- **Rational coefficients have bounded denominators.** If every `q`-expansion coefficient of a
-modular form `f` on `Γ₁(N)` is rational, then one positive integer `D` makes all the coefficients
-`D aₙ(f)` integers. This holds in every weight `k`, Eisenstein series included. -/
+/-- *Rational coefficients have bounded denominators.* If every $`q`-expansion coefficient of a
+modular form {lean}`f` on $`\Gamma_1(N)` is rational, then one positive integer $`D` makes all the
+coefficients $`D a_n(f)` integers. This holds in every weight {lean}`k`, Eisenstein series included.
+-/
 theorem exists_nsmul_qExpansion_coeff_eq_intCast (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k)
     (hf : ∀ n, ∃ r : ℚ, (qExpansion 1 f).coeff n = r) :
     ∃ D : ℕ, D ≠ 0 ∧ ∀ n, ∃ z : ℤ, D • (qExpansion 1 f).coeff n = z := by
@@ -270,9 +281,9 @@ namespace CuspForm
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **Rational coefficients have bounded denominators.** If every `q`-expansion coefficient of a
-cusp form `f` on `Γ₁(N)` is rational, then one positive integer `D` makes all the coefficients
-`D aₙ(f)` integers. This holds in every weight `k`, including weight one. -/
+/-- *Rational coefficients have bounded denominators.* If every $`q`-expansion coefficient of a cusp
+form {lean}`f` on $`\Gamma_1(N)` is rational, then one positive integer $`D` makes all the
+coefficients $`D a_n(f)` integers. This holds in every weight {lean}`k`, including weight one. -/
 theorem exists_nsmul_qExpansion_coeff_eq_intCast (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) k)
     (hf : ∀ n, ∃ r : ℚ, (qExpansion 1 f).coeff n = r) :
     ∃ D : ℕ, D ≠ 0 ∧ ∀ n, ∃ z : ℤ, D • (qExpansion 1 f).coeff n = z := by
@@ -288,10 +299,11 @@ section Gamma
 
 variable {N : ℕ} [NeZero N] {𝒢 : Subgroup (GL (Fin 2) ℝ)} {k : ℤ}
 
-/-- **Bounded denominators for groups containing `Γ(N)`.** Let `f` be a modular form for a group
-`𝒢` containing `Γ(N)`, so that `f` has a `q`-expansion `∑ aₙ e^{2πinτ/N}` of width `N` at `∞`. If
-every `aₙ` is an algebraic number, then one positive integer `D` makes all the coefficients `D aₙ`
-algebraic integers, including at the primes dividing `N`. -/
+/-- *Bounded denominators for groups containing $`\Gamma(N)`.* Let {lean}`f` be a modular form for a
+group {lean}`𝒢` containing $`\Gamma(N)`, so that {lean}`f` has a $`q`-expansion
+$`\sum a_n e^{2\pi i n\tau/N}` of width {lean}`N` at $`\infty`. If every $`a_n` is an algebraic
+number, then one positive integer $`D` makes all the coefficients $`D a_n` algebraic integers,
+including at the primes dividing {lean}`N`. -/
 theorem exists_integral_multiple_qExpansion_coeff_of_Gamma_le (f : ModularForm 𝒢 k)
     (h𝒢 : (Gamma N : Subgroup (GL (Fin 2) ℝ)) ≤ 𝒢)
     (hf : ∀ n, IsAlgebraic ℚ ((qExpansion N f).coeff n)) :
@@ -300,10 +312,11 @@ theorem exists_integral_multiple_qExpansion_coeff_of_Gamma_le (f : ModularForm �
   rw [← hg] at hf ⊢
   exact exists_integral_multiple_qExpansion_coeff g hf
 
-/-- **Rational coefficients have bounded denominators, for groups containing `Γ(N)`.** Let `f` be
-a modular form for a group `𝒢` containing `Γ(N)`, with `q`-expansion `∑ aₙ e^{2πinτ/N}` of width
-`N` at `∞`. If every `aₙ` is rational, then one positive integer `D` makes all the coefficients
-`D aₙ` integers, including at the primes dividing `N`. -/
+/-- *Rational coefficients have bounded denominators, for groups containing $`\Gamma(N)`.* Let
+{lean}`f` be a modular form for a group {lean}`𝒢` containing $`\Gamma(N)`, with $`q`-expansion
+$`\sum a_n e^{2\pi i n\tau/N}` of width {lean}`N` at $`\infty`. If every $`a_n` is rational, then
+one positive integer $`D` makes all the coefficients $`D a_n` integers, including at the primes
+dividing {lean}`N`. -/
 theorem exists_nsmul_qExpansion_coeff_eq_intCast_of_Gamma_le (f : ModularForm 𝒢 k)
     (h𝒢 : (Gamma N : Subgroup (GL (Fin 2) ℝ)) ≤ 𝒢)
     (hf : ∀ n, ∃ r : ℚ, (qExpansion N f).coeff n = r) :

@@ -9,36 +9,42 @@ public import Mathlib.NumberTheory.ModularForms.Derivative
 public import TauCeti.Analysis.Analytic.Wronskian
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Analysis.Complex.CauchyIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wronskian criterion for the normalized derivative on the upper half-plane
 
-The normalized derivative `D = (2πi)⁻¹ d/dτ` of `Derivative.normalizedDerivOfComplex` acts on
-functions `ℍ → ℂ` through their extension `F ∘ ofComplex` to `ℂ`. Its iterates are the rescaled
-ordinary derivatives `D^[j] F = (2πi)^{-j} (F ∘ ofComplex)^{(j)}` on `ℍ`, so the determinant
-`det (D^[j] F_i)` is `(2πi)^{-s(s-1)/2}` times the ordinary Wronskian of the extensions.
+The normalized derivative $`D = (2\pi i)^{-1} \frac{d}{d\tau}` of
+{name}`Derivative.normalizedDerivOfComplex` acts on functions $`\mathbb{H} \to \mathbb{C}` through
+their extension $`F \circ \operatorname{ofComplex}` to $`\mathbb{C}`. Its iterates are the rescaled
+ordinary derivatives $`D^{j} F = (2\pi i)^{-j} (F \circ \operatorname{ofComplex})^{(j)}` on
+$`\mathbb{H}`, so the determinant $`\det (D^j F_i)` is $`(2\pi i)^{-s(s-1)/2}` times the ordinary
+Wronskian of the extensions.
 
-Since the upper half-plane is a connected open subset of `ℂ` on which holomorphic functions are
-analytic, the Wronskian criterion for analytic functions applies: a family `F : Fin s → ℍ → ℂ` of
-holomorphic functions is linearly independent over `ℂ` if and only if `τ ↦ det (D^[j] F_i (τ))`
-is not the zero function. The modular
-Wronskian `det (∂_k^[j] F_i)` built from iterated Serre derivatives differs from this determinant
-by a unit triangular change of columns, so this is the nonvanishing input for the modular
-Wronskian of the components of a vector-valued modular form.
+Since the upper half-plane is a connected open subset of $`\mathbb{C}` on which holomorphic
+functions are analytic, the Wronskian criterion for analytic functions applies: a family
+$`F : \operatorname{Fin}(s) \to \mathbb{H} \to \mathbb{C}` of holomorphic functions is linearly
+independent over $`\mathbb{C}` if and only if $`\tau \mapsto \det (D^j F_i (\tau))` is not the zero
+function. The modular Wronskian $`\det (\partial_k^{j} F_i)` built from iterated Serre derivatives
+differs from this determinant by a unit triangular change of columns, so this is the nonvanishing
+input for the modular Wronskian of the components of a vector-valued modular form.
 
 ## Main results
 
-* `TauCeti.iterate_normalizedDerivOfComplex_apply`:
-  `D^[j] F τ = (2πi)^{-j} (F ∘ ofComplex)^{(j)}(τ)`.
-* `TauCeti.det_iterate_normalizedDerivOfComplex`: `det (D^[j] F_i (τ))` is
-  `(2πi)^{-s(s-1)/2}` times the Wronskian of the `F_i ∘ ofComplex` at `τ`.
-* `TauCeti.linearIndependent_iff_det_iterate_normalizedDerivOfComplex_ne_zero`: a family of
-  holomorphic functions on `ℍ` is linearly independent if and only if `det (D^[j] F_i)` is not
-  identically zero.
+* {forward}`TauCeti.iterate_normalizedDerivOfComplex_apply`:
+  $`D^{j} F (\tau) = (2\pi i)^{-j} (F \circ \operatorname{ofComplex})^{(j)}(\tau)`.
+* {forward}`TauCeti.det_iterate_normalizedDerivOfComplex`: $`\det (D^j F_i (\tau))` is
+  $`(2\pi i)^{-s(s-1)/2}` times the Wronskian of the $`F_i \circ \operatorname{ofComplex}` at
+  $`\tau`.
+* {forward}`TauCeti.linearIndependent_iff_det_iterate_normalizedDerivOfComplex_ne_zero`: a family of
+  holomorphic functions on $`\mathbb{H}` is linearly independent if and only if $`\det (D^j F_i)` is
+  not identically zero.
 
 ## References
 
-* T. Gannon, *The theory of vector-valued modular forms for the modular group*,
+* T. Gannon, _The theory of vector-valued modular forms for the modular group_,
   arXiv:1310.4458, Lemma 2.2(a), p. 7.
 -/
 
@@ -50,8 +56,9 @@ open scoped Manifold Real
 namespace TauCeti
 
 /-- The iterates of the normalized derivative are rescaled ordinary derivatives of the extension
-`F ∘ ofComplex`: `D^[j] F τ = (2πi)^{-j} (F ∘ ofComplex)^{(j)}(τ)`. No regularity of `F` is
-needed. -/
+{lean}`F ∘ ofComplex`:
+$`D^{j} F (\tau) = (2\pi i)^{-j} (F \circ \operatorname{ofComplex})^{(j)}(\tau)`. No regularity of
+{lean}`F` is needed. -/
 theorem iterate_normalizedDerivOfComplex_apply (F : ℍ → ℂ) (j : ℕ) (τ : ℍ) :
     D^[j] F τ = (2 * π * I)⁻¹ ^ j * iteratedDeriv j (F ∘ ofComplex) τ := by
   induction j generalizing F with
@@ -65,8 +72,9 @@ theorem iterate_normalizedDerivOfComplex_apply (F : ℍ → ℂ) (j : ℕ) (τ :
     rw [(h.iteratedDeriv j).eq_of_nhds, iteratedDeriv_const_mul_field, ← iteratedDeriv_succ']
     ring
 
-/-- The determinant of the iterated normalized derivatives of a family `F : Fin s → ℍ → ℂ` is
-`(2πi)^{-s(s-1)/2}` times the ordinary Wronskian of the extensions `F i ∘ ofComplex`. -/
+/-- The determinant of the iterated normalized derivatives of a family {lean}`F : Fin s → ℍ → ℂ` is
+$`(2\pi i)^{-s(s-1)/2}` times the ordinary Wronskian of the extensions
+$`F_i \circ \operatorname{ofComplex}`. -/
 theorem det_iterate_normalizedDerivOfComplex {s : ℕ} (F : Fin s → ℍ → ℂ) (τ : ℍ) :
     (of fun i j : Fin s ↦ D^[j] (F i) τ).det =
       (2 * π * I)⁻¹ ^ (s * (s - 1) / 2) * derivWronskian (fun i ↦ F i ∘ ofComplex) τ := by
@@ -77,9 +85,10 @@ theorem det_iterate_normalizedDerivOfComplex {s : ℕ} (F : Fin s → ℍ → �
   rw [h, ← derivWronskian_apply, Finset.prod_pow_eq_pow_sum,
     Fin.sum_univ_eq_sum_range (fun i ↦ i) s, Finset.sum_range_id]
 
-/-- **Wronskian criterion on the upper half-plane.** A finite family of holomorphic functions
-`F : Fin s → ℍ → ℂ` is linearly independent over `ℂ` if and only if the determinant
-`τ ↦ det (D^[j] F_i (τ))` of its iterated normalized derivatives is not identically zero. -/
+/-- *Wronskian criterion on the upper half-plane.* A finite family of holomorphic functions
+{lean}`F : Fin s → ℍ → ℂ` is linearly independent over $`\mathbb{C}` if and only if the determinant
+$`\tau \mapsto \det (D^j F_i (\tau))` of its iterated normalized derivatives is not identically
+zero. -/
 theorem linearIndependent_iff_det_iterate_normalizedDerivOfComplex_ne_zero {s : ℕ}
     {F : Fin s → ℍ → ℂ} (hF : ∀ i, MDiff (F i)) :
     LinearIndependent ℂ F ↔ (fun τ ↦ (of fun i j : Fin s ↦ D^[j] (F i) τ).det) ≠ 0 := by

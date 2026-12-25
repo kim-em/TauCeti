@@ -10,38 +10,41 @@ public import TauCeti.NumberTheory.ArithmeticFunction.DivisorBounds
 public import Mathlib.NumberTheory.LSeries.Convergence
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient bounds for weight-one Eisenstein series
 
-The positive Fourier coefficients of `E₁^{ψ,φ,t}` are the twisted divisor sums
-`σ₀^{ψ,φ}(n/t)` when `t ∣ n`, and zero otherwise. Their norms are at most the number of
-divisors of `n`, uniformly in the characters and the raising parameter. Consequently, for
-every `ε > 0`, these coefficients are `O(n^ε)`. The same estimate holds on the span of all
-the weight-one Eisenstein series at a fixed level, and its coefficient L-series converges
-absolutely on `Re s > 1`.
+The positive Fourier coefficients of $`E_1^{\psi,\varphi,t}` are the twisted divisor sums
+$`\sigma_0^{\psi,\varphi}(n/t)` when $`t \mid n`, and zero otherwise. Their norms are at most the
+number of divisors of $`n`, uniformly in the characters and the raising parameter. Consequently, for
+every $`\varepsilon > 0`, these coefficients are $`O(n^{\varepsilon})`. The same estimate holds on
+the span of all the weight-one Eisenstein series at a fixed level, and its coefficient L-series
+converges absolutely on $`\operatorname{Re} s > 1`.
 
 These statements concern the Eisenstein span, not arbitrary weight-one modular forms.
 No decomposition of a general modular form into Eisenstein and cuspidal parts is assumed.
 Since the series span a complement of the cusp forms, this is the Eisenstein half of the
-abscissa bound `1` for every form of weight one on `Γ₁(N)`, the weight-one case of
+abscissa bound $`1` for every form of weight one on $`\Gamma_1(N)`, the weight-one case of
 Diamond–Shurman, Proposition 5.9.1
-(`TauCeti.ModularFormClass.abscissaOfAbsConv_qExpansion_coeff_le_of_Gamma1_le`).
+({name (scope := "TauCeti.NumberTheory.ModularForms.LFunction.Abscissa")}`TauCeti.ModularFormClass.abscissaOfAbsConv_qExpansion_coeff_le_of_Gamma1_le`).
 The constant Fourier coefficient does not affect either the asymptotic bound or the
 abscissa of absolute convergence.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.CharIndex.norm_qExpansion_weightOneForm_coeff_le_card_divisors`:
+* {forward}`TauCeti.EisensteinSeries.CharIndex.norm_qExpansion_weightOneForm_coeff_le_card_divisors`:
   the uniform divisor-count bound at positive indices.
-* `TauCeti.EisensteinSeries.isBigO_qExpansion_coeff_of_mem_span_weightOneForm`:
-  coefficients in the Eisenstein span are `O(n^ε)` for every `ε > 0`.
-* `TauCeti.EisensteinSeries.abscissaOfAbsConv_qExpansion_coeff_le_of_mem_span_weightOneForm`:
+* {forward}`TauCeti.EisensteinSeries.isBigO_qExpansion_coeff_of_mem_span_weightOneForm`:
+  coefficients in the Eisenstein span are $`O(n^{\varepsilon})` for every $`\varepsilon > 0`.
+* {forward}`TauCeti.EisensteinSeries.abscissaOfAbsConv_qExpansion_coeff_le_of_mem_span_weightOneForm`:
   the coefficient L-series of a form in that span has abscissa at most one.
 
 ## References
 
-* F. Diamond and J. Shurman, *A First Course in Modular Forms*, §4.8 and Proposition 5.9.1.
+* F. Diamond and J. Shurman, _A First Course in Modular Forms_, §4.8 and Proposition 5.9.1.
 -/
 
 public noncomputable section
@@ -68,8 +71,8 @@ theorem norm_qExpansion_weightOneForm_coeff_le_card_divisors {n : ℕ} (hn : n �
         exact_mod_cast Finset.card_le_card (Nat.divisors_subset_of_dvd hn (Nat.div_dvd_of_dvd ht))
   · simp
 
-/-- The Fourier coefficients of a weight-one Eisenstein series are `O(n^ε)` for every
-positive `ε`. -/
+/-- The Fourier coefficients of a weight-one Eisenstein series are $`O(n^{\varepsilon})` for every
+positive {lean}`ε`. -/
 theorem isBigO_qExpansion_weightOneForm_coeff {ε : ℝ} (hε : 0 < ε) :
     (fun n ↦ (qExpansion 1 a.weightOneForm).coeff n) =O[atTop]
       (fun n : ℕ ↦ (n : ℝ) ^ ε) := by
@@ -83,8 +86,8 @@ end CharIndex
 
 variable {N : ℕ} [NeZero N]
 
-/-- Every linear combination of weight-one Eisenstein series at level `N` has Fourier
-coefficients `O(n^ε)` for every positive `ε`. -/
+/-- Every linear combination of weight-one Eisenstein series at level {lean}`N` has Fourier
+coefficients $`O(n^{\varepsilon})` for every positive {lean}`ε`. -/
 theorem isBigO_qExpansion_coeff_of_mem_span_weightOneForm {ε : ℝ} (hε : 0 < ε)
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) 1}
     (hf : f ∈ Submodule.span ℂ (Set.range (CharIndex.weightOneForm (N := N)))) :
@@ -103,7 +106,7 @@ theorem isBigO_qExpansion_coeff_of_mem_span_weightOneForm {ε : ℝ} (hε : 0 < 
   | smul c g _ hg => simpa using hg.const_mul_left c
 
 /-- The coefficient L-series of any form in the weight-one Eisenstein span converges
-absolutely on `Re s > 1`. -/
+absolutely on $`\operatorname{Re} s > 1`. -/
 theorem abscissaOfAbsConv_qExpansion_coeff_le_of_mem_span_weightOneForm
     {f : ModularForm ((Gamma1 N).map (mapGL ℝ)) 1}
     (hf : f ∈ Submodule.span ℂ (Set.range (CharIndex.weightOneForm (N := N)))) :

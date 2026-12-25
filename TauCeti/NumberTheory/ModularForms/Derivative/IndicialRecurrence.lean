@@ -10,16 +10,22 @@ public import TauCeti.RingTheory.PowerSeries.Basic
 public import TauCeti.RingTheory.PowerSeries.Derivative
 
 import Mathlib.Tactic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal indicial recurrences for iterated Serre-type operators
 
 This file isolates the triangular coefficient calculation for iterated Serre operators. Solutions
-are sought in Frobenius form `q^α · f`, with `f ∈ ℂ⟦X⟧`; consequently, `serreStep` and `operator`
-are the `q^α`-conjugated operators acting on `f`. The intended Serre series is `E₂`, although the
-formal recurrence is stated for any series with constant coefficient one. Modular differential
-operators are the intended special case: `e = formalE2` and each coefficient `b j` is modular
-of weight `2 * (s - j)`. The recurrence itself does not impose these modularity conditions.
+are sought in Frobenius form $`q^{\alpha} \cdot f`, with $`f \in \mathbb{C}[[X]]`; consequently,
+{forward (full := TauCeti.FormalSerre.serreStep)}`serreStep` and
+{forward (full := TauCeti.FormalSerre.operator)}`operator` are the $`q^{\alpha}`-conjugated
+operators acting on $`f`. The intended Serre series is $`E_2`, although the formal recurrence is
+stated for any series with constant coefficient one. Modular differential operators are the intended
+special case: {forward_lean (ns := TauCeti.FormalSerre)}`e = formalE2` and each coefficient $`b(j)`
+is modular of weight $`2 \cdot (s - j)`. The recurrence itself does not impose these modularity
+conditions.
 
 The main results decompose every operator coefficient into its indicial diagonal term and an
 explicit lower-coefficient residual, characterize resonant coefficient equations, and construct
@@ -37,25 +43,27 @@ namespace FormalSerre
 
 open PowerSeries
 
-/-- The weight used by the `j`th Serre step, viewed as a complex scalar and divided by `12`. -/
+/-- The weight used by the {lean}`j`th Serre step, viewed as a complex scalar and divided by $`12`.
+-/
 def serreStepWeight (k : ℤ) (j : ℕ) : ℂ := ((k + 2 * (j : ℤ) : ℤ) : ℂ) / 12
 
 theorem serreStepWeight_def (k : ℤ) (j : ℕ) :
     serreStepWeight k j = ((k + 2 * (j : ℤ) : ℤ) : ℂ) / 12 := by
   rw [serreStepWeight]
 
-/-- The diagonal coefficient of the `j`th Serre step at coefficient number `n`. -/
+/-- The diagonal coefficient of the {lean}`j`th Serre step at coefficient number {lean}`n`. -/
 def serreDiagonal (k : ℤ) (α : ℂ) (j n : ℕ) : ℂ := α + n - serreStepWeight k j
 
 theorem serreDiagonal_def (k : ℤ) (α : ℂ) (j n : ℕ) :
     serreDiagonal k α j n = α + n - serreStepWeight k j := by
   rw [serreDiagonal]
 
-/-- The `q^α`-conjugated formal operator `α + q d/dq - (w/12)e` at weight `w`. -/
+/-- The $`q^{\alpha}`-conjugated formal operator $`\alpha + q d/dq - (w/12)e` at weight {lean}`w`.
+-/
 noncomputable def serreStep (w : ℤ) (α : ℂ) (e f : ℂ⟦X⟧) : ℂ⟦X⟧ :=
   C α * f + X * PowerSeries.derivative f - C ((w : ℂ) / 12) * (e * f)
 
-/-- The formal Serre step as an explicit series expression, without a premise on `e`. -/
+/-- The formal Serre step as an explicit series expression, without a premise on {lean}`e`. -/
 theorem serreStep_def (w : ℤ) (α : ℂ) (e f : ℂ⟦X⟧) :
     serreStep w α e f =
       C α * f + X * PowerSeries.derivative f - C ((w : ℂ) / 12) * (e * f) := by
@@ -71,7 +79,7 @@ theorem coeff_serreStep (w : ℤ) (α : ℂ) (e f : ℂ⟦X⟧) (he : coeff 0 e 
   simp only [one_mul]
   ring
 
-/-- The iterated formal Serre operator, with the weight raised by `2` after every step. -/
+/-- The iterated formal Serre operator, with the weight raised by $`2` after every step. -/
 noncomputable def serreIterate (k : ℤ) (α : ℂ) (e : ℂ⟦X⟧) : ℕ → ℂ⟦X⟧ → ℂ⟦X⟧
   | 0, f => f
   | j + 1, f => serreStep (k + 2 * (j : ℤ)) α e (serreIterate k α e j f)
@@ -86,7 +94,7 @@ theorem serreIterate_succ (k : ℤ) (α : ℂ) (e f : ℂ⟦X⟧) (j : ℕ) :
       serreStep (k + 2 * (j : ℤ)) α e (serreIterate k α e j f) := by
   rw [serreIterate]
 
-/-- The product of the diagonal factors in the first `j` Serre steps. -/
+/-- The product of the diagonal factors in the first $`j` Serre steps. -/
 def indicialFactor (k : ℤ) : ℕ → ℂ → ℂ
   | 0, _ => 1
   | j + 1, z => (z - serreStepWeight k j) * indicialFactor k j z
@@ -100,7 +108,7 @@ theorem indicialFactor_succ (k : ℤ) (j : ℕ) (z : ℂ) :
     indicialFactor k (j + 1) z = (z - serreStepWeight k j) * indicialFactor k j z := by
   rw [indicialFactor]
 
-/-- The explicit finite-convolution residual for the `j`fold iterated Serre operator. -/
+/-- The explicit finite-convolution residual for the $`j`fold iterated Serre operator. -/
 def iterateResidual (k : ℤ) (α : ℂ) (e : ℂ⟦X⟧) : ℕ → ℕ → (ℕ → ℂ) → ℂ
   | 0, _, _ => 0
   | j + 1, n, c =>
@@ -167,21 +175,21 @@ theorem coeff_serreIterate (k : ℤ) (α : ℂ) (e f : ℂ⟦X⟧) (he : coeff 0
       simp only [serreDiagonal, serreStepWeight]
       ring
 
-/-- The `q^α`-conjugate of a monic formal Serre-type operator of order `s`, with arbitrary
-formal coefficients `b`. The modular case takes `e = formalE2` and each `b j` modular of
-weight `2 * (s - j)`; these are not hypotheses of this formal definition. -/
+/-- The $`q^{\alpha}`-conjugate of a monic formal Serre-type operator of order {lean}`s`, with
+arbitrary formal coefficients {lean}`b`. The modular case takes {lean}`e = formalE2` and each
+$`b(j)` modular of weight $`2 \cdot (s - j)`; these are not hypotheses of this formal definition. -/
 noncomputable def operator (k : ℤ) (α : ℂ) (e : ℂ⟦X⟧) (s : ℕ)
     (b : Fin s → ℂ⟦X⟧) (f : ℂ⟦X⟧) : ℂ⟦X⟧ :=
   serreIterate k α e s f + ∑ j : Fin s, b j * serreIterate k α e j f
 
-/-- The formal operator as an explicit series expression, without a premise on `e`. -/
+/-- The formal operator as an explicit series expression, without a premise on {lean}`e`. -/
 theorem operator_def (k : ℤ) (α : ℂ) (e : ℂ⟦X⟧) (s : ℕ)
     (b : Fin s → ℂ⟦X⟧) (f : ℂ⟦X⟧) :
     operator k α e s b f =
       serreIterate k α e s f + ∑ j : Fin s, b j * serreIterate k α e j f := by
   rw [operator]
 
-/-- The indicial polynomial, evaluated at `z`. -/
+/-- The indicial polynomial, evaluated at {lean}`z`. -/
 def indicialPolynomialEval (k : ℤ) (s : ℕ) (b : Fin s → ℂ⟦X⟧) (z : ℂ) : ℂ :=
   indicialFactor k s z + ∑ j : Fin s, coeff 0 (b j) * indicialFactor k j z
 
@@ -268,7 +276,7 @@ theorem coeff_zero_operator (k : ℤ) (α : ℂ) (e f : ℂ⟦X⟧) (he : coeff 
     coeff 0 (operator k α e s b f) = indicialPolynomialEval k s b α * coeff 0 f := by
   simpa using coeff_operator k α e f he s b 0
 
-/-- A formal solution with nonzero constant coefficient has an indicial root at `α`. -/
+/-- A formal solution with nonzero constant coefficient has an indicial root at {lean}`α`. -/
 theorem indicialPolynomialEval_eq_zero_of_solution (k : ℤ) (α : ℂ) (e f : ℂ⟦X⟧)
     (he : coeff 0 e = 1) (s : ℕ) (b : Fin s → ℂ⟦X⟧)
     (hf : operator k α e s b f = 0) (hc : coeff 0 f ≠ 0) :
@@ -326,12 +334,12 @@ theorem solutionCoeff_succ (k : ℤ) (α : ℂ) (e : ℂ⟦X⟧) (s : ℕ)
   intro m hm
   simp [hm]
 
-/-- The formal power series assembled from `solutionCoeff`. -/
+/-- The formal power series assembled from {name}`solutionCoeff`. -/
 noncomputable def formalSolution (k : ℤ) (α : ℂ) (e : ℂ⟦X⟧) (s : ℕ)
     (b : Fin s → ℂ⟦X⟧) (c₀ : ℂ) : ℂ⟦X⟧ :=
   PowerSeries.mk (solutionCoeff k α e s b c₀)
 
-/-- The coefficients of `formalSolution` are the recursively constructed coefficients. -/
+/-- The coefficients of {name}`formalSolution` are the recursively constructed coefficients. -/
 @[simp]
 theorem coeff_formalSolution (k : ℤ) (α : ℂ) (e : ℂ⟦X⟧) (s : ℕ)
     (b : Fin s → ℂ⟦X⟧) (c₀ : ℂ) (n : ℕ) :
@@ -356,7 +364,7 @@ theorem indicialPolynomialEval_mul_solutionCoeff_add_operatorResidual_eq_zero
   field_simp [hn]
   ring
 
-/-- If `α` is an indicial root or `c₀ = 0`, and every positive index is nonresonant,
+/-- If {lean}`α` is an indicial root or $`c_0 = 0`, and every positive index is nonresonant,
 the recursively constructed series solves the formal equation. -/
 theorem operator_formalSolution_eq_zero (k : ℤ) (α : ℂ) (e : ℂ⟦X⟧)
     (he : coeff 0 e = 1) (s : ℕ) (b : Fin s → ℂ⟦X⟧) (c₀ : ℂ)
@@ -405,8 +413,9 @@ theorem formalSolution_unique (k : ℤ) (α : ℂ) (e : ℂ⟦X⟧)
           apply (mul_left_cancel₀ hI)
           linear_combination hfcoeff - hscoeff
 
-/-- Existence and uniqueness of a formal solution with prescribed constant coefficient `c₀`,
-assuming `indicialPolynomialEval k s b α * c₀ = 0` and nonresonance at every positive index. -/
+/-- Existence and uniqueness of a formal solution with prescribed constant coefficient {lean}`c₀`,
+assuming {lean}`indicialPolynomialEval k s b α * c₀ = 0` and nonresonance at every positive index.
+-/
 theorem existsUnique_formalSolution (k : ℤ) (α : ℂ) (e : ℂ⟦X⟧)
     (he : coeff 0 e = 1) (s : ℕ) (b : Fin s → ℂ⟦X⟧) (c₀ : ℂ)
     (h₀ : indicialPolynomialEval k s b α * c₀ = 0)
@@ -418,12 +427,12 @@ theorem existsUnique_formalSolution (k : ℤ) (α : ℂ) (e : ℂ⟦X⟧)
   · intro f hf
     exact formalSolution_unique k α e he s b c₀ hn hf.1 hf.2
 
-/-- With order one and zero lower term, the indicial polynomial is `z - k / 12`. -/
+/-- With order one and zero lower term, the indicial polynomial is $`z - k / 12`. -/
 theorem indicialPolynomialEval_one_zero (k : ℤ) (z : ℂ) :
     indicialPolynomialEval k 1 (fun _ ↦ 0) z = z - (k : ℂ) / 12 := by
   simp [indicialPolynomialEval, indicialFactor, serreStepWeight]
 
-/-- At the indicial root `k / 12`, the order-one formal `E₂` equation has one normalized
+/-- At the indicial root $`k / 12`, the order-one formal $`E_2` equation has one normalized
 solution for every prescribed constant term. -/
 theorem existsUnique_orderOne_indicialRoot (k : ℤ) (c₀ : ℂ) :
     ∃! f : ℂ⟦X⟧, coeff 0 f = c₀ ∧

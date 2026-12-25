@@ -9,64 +9,78 @@ public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Recu
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Recurrence
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.LevelSupported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fourier coefficients of the Hecke operators at a prime power on `M_k(N, χ)`
+# Fourier coefficients of the Hecke operators at a prime power on $`M_k(N, \chi)`
 
-The `Γ₀(N)` Hecke ring acts on `M_k(N, χ)` through `heckeRingHomCharSpace`; at a prime `p`
-the generator acts as the classical `Tₚ` (`HeckeSlash/Nebentypus/Prime/Basic.lean`), whose Fourier
-coefficients are `a_m(Tₚ F) = a_{pm}(F) + χ(p) p^{k−1} a_{m/p}(F)`
-(`HeckeSlash/Recurrence.lean`). Along the powers of a good prime `p ∤ N` the ring elements
-`T_{p^r}` are the recurrence family `heckeTGeneratorRecGamma0`, with
-`T_{p^{r+2}} = Tₚ T_{p^{r+1}} − p S_p T_{p^r}`, which on the character space reads
-`T_{p^{r+2}} = Tₚ ∘ T_{p^{r+1}} − χ(p) p^{k−1} • T_{p^r}`
-(`HeckeSlash/Nebentypus/Prime/Recurrence.lean`). Unwinding that recurrence on
-coefficients gives the classical formula: writing `c = χ(p) p^{k−1}`, for every index `m` prime
-to `p`,
+The $`\Gamma_0(N)` Hecke ring acts on $`M_k(N, \chi)` through
+{forward_lean (ns := HeckeRing.GL2)}`heckeRingHomCharSpace`; at a prime $`p` the generator acts as
+the classical $`T_p`
+({module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Basic`), whose Fourier
+coefficients are $`a_m(T_p F) = a_{pm}(F) + \chi(p) p^{k-1} a_{m/p}(F)`
+({module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Recurrence`). Along the powers of a good
+prime $`p \nmid N` the ring elements $`T_{p^r}` are the recurrence family
+{forward_lean (ns := HeckeRing.GL2)}`heckeTGeneratorRecGamma0`, with
+$`T_{p^{r+2}} = T_p T_{p^{r+1}} - p S_p T_{p^r}`, which on the character space reads
+$`T_{p^{r+2}} = T_p \circ T_{p^{r+1}} - \chi(p) p^{k-1} \bullet T_{p^r}`
+({module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Recurrence`). Unwinding that
+recurrence on coefficients gives the classical formula: writing $`c = \chi(p) p^{k-1}`, for every
+index $`m` prime to $`p`,
 
-`a_{p^j m}(T_{p^r} F) = ∑_{i ≤ min j r} c^i · a_{p^{j+r−2i} m}(F)`,
+$`a_{p^j m}(T_{p^r} F) = \sum_{i \le \min(j, r)} c^i \cdot a_{p^{j+r-2i} m}(F)`,
 
-the two-step recurrence between such sums being `TauCeti.sum_range_min_add_two` and its base
-case `TauCeti.sum_range_min_zero` (`Algebra/BigOperators/Finset/Range.lean`),
+the two-step recurrence between such sums being {name}`TauCeti.sum_range_min_add_two` and its base
+case {name}`TauCeti.sum_range_min_zero` ({module}`TauCeti.Algebra.BigOperators.Finset.Range`),
 
 the prime-power case of Diamond–Shurman Proposition 5.3.1, and in particular
-`a_m(T_{p^r} F) = a_{p^r m}(F)`. At a prime `p ∣ N` dividing the level the block degenerates to
-the `r`-th power of `Tₚ`, and that same shift holds at every index `m`. The composite operators
-are ordered products of these blocks (`heckeTCompositeGamma0`), so the two statements together
-are the input for the coefficient formula of `T_n` read at a Fourier index `m` coprime to `n`.
+$`a_m(T_{p^r} F) = a_{p^r m}(F)`. At a prime $`p \mid N` dividing the level the block degenerates to
+the $`r`-th power of $`T_p`, and that same shift holds at every index $`m`. The composite operators
+are ordered products of these blocks ({forward}`HeckeRing.GL2.heckeTCompositeGamma0`), so the two
+statements together are the input for the coefficient formula of $`T_n` read at a Fourier index $`m`
+coprime to $`n`.
 
 ## Main results
 
-* `HeckeRing.GL2.qExpansion_coeff_prime_pow_mul_heckeRingHomCharSpace_heckeTGeneratorRecGamma0`:
+* {forward}`HeckeRing.GL2.qExpansion_coeff_prime_pow_mul_heckeRingHomCharSpace_heckeTGeneratorRecGamma0`:
   the formula above.
-* `HeckeRing.GL2.qExpansion_coeff_heckeRingHomCharSpace_heckeTGeneratorRecGamma0_of_not_dvd`:
-  `a_m(T_{p^r} F) = a_{p^r m}(F)` at an index `m` prime to `p`.
-* `HeckeRing.GL2.qExpansion_coeff_heckeRingHomCharSpace_heckeTGeneratorRecGamma0_of_dvd_level`: the
-  same shift `a_m(T_{p^r} F) = a_{p^r m}(F)` at a prime `p ∣ N` dividing the level, now at every
-  index `m`.
-* `qExpansion_coeff_prime_pow_succ_mul_heckeRingHomCuspCharSpace_heckeTGeneratorGamma0`: the
-  divisible-index `Tₚ` recurrence on `S_k(N, χ)`, with no hypothesis on the index.
+* {forward}`HeckeRing.GL2.qExpansion_coeff_heckeRingHomCharSpace_heckeTGeneratorRecGamma0_of_not_dvd`:
+  $`a_m(T_{p^r} F) = a_{p^r m}(F)` at an index $`m` prime to $`p`.
+* {forward}`HeckeRing.GL2.qExpansion_coeff_heckeRingHomCharSpace_heckeTGeneratorRecGamma0_of_dvd_level`:
+  the same shift $`a_m(T_{p^r} F) = a_{p^r m}(F)` at a prime $`p \mid N` dividing the level, now at
+  every index $`m`.
+* {forward (full := HeckeRing.GL2.qExpansion_coeff_prime_pow_succ_mul_heckeRingHomCuspCharSpace_heckeTGeneratorGamma0)}`qExpansion_coeff_prime_pow_succ_mul_heckeRingHomCuspCharSpace_heckeTGeneratorGamma0`:
+  the divisible-index $`T_p` recurrence on $`S_k(N, \chi)`, with no hypothesis on the index.
 * their cusp-form specialisations, named after the modular statements with
-  `heckeRingHomCharSpace` replaced by `heckeRingHomCuspCharSpace`, transported along the
-  inclusion of character spaces `cuspToModFormCharSpace`.
+  {forward_lean (ns := HeckeRing.GL2)}`heckeRingHomCharSpace` replaced by
+  {forward_lean (ns := HeckeRing.GL2)}`heckeRingHomCuspCharSpace`, transported along the inclusion
+  of character spaces {name}`TauCeti.cuspToModFormCharSpace`.
 
 ## Provenance
 
-Adapted from the AINTLIB `LeanModularForms` project (Chris Birkbeck, Apache-2.0,
-<https://github.com/CBirkbeck/AINTLIB> @ `2baa76f742bdb4fb8ee323fabba41203bd390e08`),
-`projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/FourierHecke.lean` —
-`fourierCoeff_heckeT_ppow_period_one` and `fourierCoeff_heckeT_p_period_one`, which state the
-divisor-sum form `a_m(T_{p^v} f) = ∑_{d ∣ gcd(m, p^v)} d^{k−1} χ(d) a_{m p^v / d²}(f)` for the
-source's concretely-defined `heckeT_ppow`. Here the operator is the Hecke ring's own recurrence
-family acting through `heckeRingHomCharSpace`, so the formula is proved from the ring
-recurrence and the prime case rather than from coset representatives, and it is stated at the
-indices `p^j m` with `m` prime to `p`, where the divisor sum is the `min` sum above.
+Adapted from the AINTLIB LeanModularForms project (Chris Birkbeck, Apache-2.0,
+{url}`https://github.com/CBirkbeck/AINTLIB` @
+[2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f]),
+[projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/FourierHecke.lean][FourierHecke] — the
+source's prime-power Fourier-coefficient lemma and the source's prime Fourier-coefficient lemma,
+which state the divisor-sum form
+$`a_m(T_{p^v} f) = \sum_{d \mid \gcd(m, p^v)} d^{k-1} \chi(d) a_{m p^v / d^2}(f)` for the source's
+concretely-defined prime-power Hecke operator. Here the operator is the Hecke ring's own recurrence
+family acting through {forward_lean (ns := HeckeRing.GL2)}`heckeRingHomCharSpace`, so the formula is
+proved from the ring recurrence and the prime case rather than from coset representatives, and it is
+stated at the indices $`p^j m` with $`m` prime to $`p`, where the divisor sum is the {name}`min` sum
+above.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Proposition 5.3.1.
-* [T. Miyake, *Modular forms*][miyake1989], §4.5.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], §4.5.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[FourierHecke]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/FourierHecke.lean
 -/
 
 public section
@@ -79,8 +93,8 @@ namespace HeckeRing.GL2
 
 variable {N p : ℕ} [NeZero N] {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ}
 
-/-- **`Tₚ` at an index prime to `p`** reads the coefficient at `p m`: the `p ∣ m` term of the
-recurrence is absent. -/
+/-- *$`T_p` at an index prime to {lean}`p`* reads the coefficient at {lean}`p * m`: the $`p \mid m`
+term of the recurrence is absent. -/
 theorem qExpansion_coeff_heckeRingHomCharSpace_heckeTGeneratorGamma0_of_not_dvd (hp : p.Prime)
     (hpN : Nat.Coprime p N) (G : modFormCharSpace k χ) {m : ℕ} (hpm : ¬ p ∣ m) :
     (qExpansion 1 (heckeRingHomCharSpace k χ (heckeTGeneratorGamma0 N p) G :
@@ -91,8 +105,9 @@ theorem qExpansion_coeff_heckeRingHomCharSpace_heckeTGeneratorGamma0_of_not_dvd 
     qExpansion_coeff_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace k hp
       hpN χ G.property, ite_eq_right hpm, add_zero]
 
-/-- **`Tₚ` at an index divisible by `p`**: `a_{p^{j+1} m}(Tₚ G) = a_{p^{j+2} m}(G) +
-χ(p) p^{k−1} a_{p^j m}(G)`, the recurrence with both terms present. -/
+/-- *$`T_p` at an index divisible by {lean}`p`*:
+$`a_{p^{j+1} m}(T_p G) = a_{p^{j+2} m}(G) + \chi(p) p^{k-1} a_{p^j m}(G)`, the recurrence with both
+terms present. -/
 theorem qExpansion_coeff_prime_pow_succ_mul_heckeRingHomCharSpace_heckeTGeneratorGamma0
     (hp : p.Prime) (hpN : Nat.Coprime p N) (G : modFormCharSpace k χ) (m j : ℕ) :
     (qExpansion 1 (heckeRingHomCharSpace k χ (heckeTGeneratorGamma0 N p) G :
@@ -108,8 +123,8 @@ theorem qExpansion_coeff_prime_pow_succ_mul_heckeRingHomCharSpace_heckeTGenerato
     qExpansion_coeff_heckeSlashGamma1ModularFormEnd_diagCosetGamma1_of_mem_modFormCharSpace k hp
       hpN χ G.property, ite_eq_left hdvd, hdiv, ← mul_assoc, ← pow_succ']
 
-/-- The formula at `r = 1`, where the ring element is the generator `Tₚ` itself: one term at an
-index prime to `p`, two at a multiple of `p`. -/
+/-- The formula at $`r = 1`, where the ring element is the generator $`T_p` itself: one term at an
+index prime to {lean}`p`, two at a multiple of {lean}`p`. -/
 private theorem qExpansion_coeff_prime_pow_mul_heckeRingHomCharSpace_heckeTGeneratorGamma0
     (hp : p.Prime) (hpN : Nat.Coprime p N)
     (F : modFormCharSpace k χ) {m : ℕ} (hpm : ¬ p ∣ m) (j : ℕ) :
@@ -134,10 +149,10 @@ private theorem qExpansion_coeff_prime_pow_mul_heckeRingHomCharSpace_heckeTGener
       Finset.sum_range_succ, Finset.sum_range_one, hidx₁, hidx₂]
     simp
 
-/-- **The prime-power coefficient formula on `M_k(N, χ)`.** For a good prime `p ∤ N`, an index `m`
-prime to `p` and all `j`, `r`, writing `c = χ(p) p^{k−1}`,
-`a_{p^j m}(T_{p^r} F) = ∑_{i ≤ min j r} c^i · a_{p^{j+r−2i} m}(F)`
-(Diamond–Shurman Proposition 5.3.1 at a prime power). -/
+/-- *The prime-power coefficient formula on $`M_k(N, \chi)`.* For a good prime $`p \nmid N`, an
+index {lean}`m` prime to {lean}`p` and all {lean}`j`, {lean}`r`, writing $`c = \chi(p) p^{k-1}`,
+$`a_{p^j m}(T_{p^r} F) = \sum_{i \le \min(j, r)} c^i \cdot a_{p^{j+r-2i} m}(F)` (Diamond–Shurman
+Proposition 5.3.1 at a prime power). -/
 theorem qExpansion_coeff_prime_pow_mul_heckeRingHomCharSpace_heckeTGeneratorRecGamma0 (hp : p.Prime)
     (hpN : Nat.Coprime p N) (F : modFormCharSpace k χ) {m : ℕ} (hpm : ¬ p ∣ m) (r j : ℕ) :
     (qExpansion 1 (heckeRingHomCharSpace k χ (heckeTGeneratorRecGamma0 N p r) F :
@@ -185,8 +200,8 @@ theorem qExpansion_coeff_prime_pow_mul_heckeRingHomCharSpace_heckeTGeneratorRecG
         ((χ (ZMod.unitOfCoprime p hpN) : ℂ) * (p : ℂ) ^ (k - 1)) j r
       linear_combination h
 
-/-- **At an index prime to `p`, `T_{p^r}` reads the coefficient at `p^r m`**:
-`a_m(T_{p^r} F) = a_{p^r m}(F)`, the `j = 0` case of the prime-power formula. -/
+/-- *At an index prime to {lean}`p`, $`T_{p^r}` reads the coefficient at $`p^r m`*:
+$`a_m(T_{p^r} F) = a_{p^r m}(F)`, the $`j = 0` case of the prime-power formula. -/
 theorem qExpansion_coeff_heckeRingHomCharSpace_heckeTGeneratorRecGamma0_of_not_dvd (hp : p.Prime)
     (hpN : Nat.Coprime p N) (F : modFormCharSpace k χ) {m : ℕ} (hpm : ¬ p ∣ m) (r : ℕ) :
     (qExpansion 1 (heckeRingHomCharSpace k χ (heckeTGeneratorRecGamma0 N p r) F :
@@ -197,9 +212,9 @@ theorem qExpansion_coeff_heckeRingHomCharSpace_heckeTGeneratorRecGamma0_of_not_d
   simpa using h
 
 
-/-- **At a prime dividing the level, `T_{p^r}` shifts every Fourier coefficient by `p^r`**:
-`a_m(T_{p^r} F) = a_{p^r m}(F)`, with no hypothesis on `m`. This is the bad-prime counterpart of
-`qExpansion_coeff_heckeRingHomCharSpace_heckeTGeneratorRecGamma0_of_not_dvd`. -/
+/-- *At a prime dividing the level, $`T_{p^r}` shifts every Fourier coefficient by $`p^r`*:
+$`a_m(T_{p^r} F) = a_{p^r m}(F)`, with no hypothesis on {lean}`m`. This is the bad-prime counterpart
+of {name}`qExpansion_coeff_heckeRingHomCharSpace_heckeTGeneratorRecGamma0_of_not_dvd`. -/
 theorem qExpansion_coeff_heckeRingHomCharSpace_heckeTGeneratorRecGamma0_of_dvd_level (hp : p.Prime)
     (hpN : p ∣ N) (F : modFormCharSpace k χ) (m r : ℕ) :
     (qExpansion 1 (heckeRingHomCharSpace k χ (heckeTGeneratorRecGamma0 N p r) F :
@@ -224,9 +239,9 @@ theorem qExpansion_coeff_heckeRingHomCharSpace_heckeTGeneratorRecGamma0_of_dvd_l
 
 /-! ### The cusp-form specialisations -/
 
-/-- **The prime-power coefficient formula on `S_k(N, χ)`**: the case of
-`qExpansion_coeff_prime_pow_mul_heckeRingHomCharSpace_heckeTGeneratorRecGamma0` at a cusp form,
-whose `q`-expansion is that of the modular form underlying it. -/
+/-- *The prime-power coefficient formula on $`S_k(N, \chi)`*: the case of
+{name}`qExpansion_coeff_prime_pow_mul_heckeRingHomCharSpace_heckeTGeneratorRecGamma0` at a cusp
+form, whose $`q`-expansion is that of the modular form underlying it. -/
 theorem qExpansion_coeff_prime_pow_mul_heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0
     (hp : p.Prime) (hpN : Nat.Coprime p N) (F : cuspFormCharSpace k χ) {m : ℕ} (hpm : ¬ p ∣ m)
     (r j : ℕ) :
@@ -243,10 +258,10 @@ theorem qExpansion_coeff_prime_pow_mul_heckeRingHomCuspCharSpace_heckeTGenerator
   simp only [coe_cuspToModFormCharSpace, ModularFormClass.coe_modularForm] at h
   exact h
 
-/-- **The divisible-index recurrence for `Tₚ` on `S_k(N, χ)`**: the cusp-form counterpart of
-`qExpansion_coeff_prime_pow_succ_mul_heckeRingHomCharSpace_heckeTGeneratorGamma0`, with no
-hypothesis on `m`. Stated so that consumers on `cuspFormCharSpace` need neither a coercion nor
-the full prime-power theorem's `¬ p ∣ m`. -/
+/-- *The divisible-index recurrence for $`T_p` on $`S_k(N, \chi)`*: the cusp-form counterpart of
+{name}`qExpansion_coeff_prime_pow_succ_mul_heckeRingHomCharSpace_heckeTGeneratorGamma0`, with no
+hypothesis on {lean}`m`. Stated so that consumers on {name}`cuspFormCharSpace` need neither a
+coercion nor the full prime-power theorem's $`\neg p \mid m`. -/
 theorem qExpansion_coeff_prime_pow_succ_mul_heckeRingHomCuspCharSpace_heckeTGeneratorGamma0
     (hp : p.Prime) (hpN : Nat.Coprime p N) (F : cuspFormCharSpace k χ) (m j : ℕ) :
     (qExpansion 1 (heckeRingHomCuspCharSpace k χ (heckeTGeneratorGamma0 N p) F :
@@ -261,7 +276,8 @@ theorem qExpansion_coeff_prime_pow_succ_mul_heckeRingHomCuspCharSpace_heckeTGene
   simp only [coe_cuspToModFormCharSpace, ModularFormClass.coe_modularForm] at h
   exact h
 
-/-- **At an index prime to `p`, `T_{p^r}` reads the coefficient at `p^r m`**, on `S_k(N, χ)`. -/
+/-- *At an index prime to {lean}`p`, $`T_{p^r}` reads the coefficient at $`p^r m`*, on
+$`S_k(N, \chi)`. -/
 theorem qExpansion_coeff_heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_of_not_dvd
     (hp : p.Prime) (hpN : Nat.Coprime p N) (F : cuspFormCharSpace k χ) {m : ℕ} (hpm : ¬ p ∣ m)
     (r : ℕ) :
@@ -275,8 +291,8 @@ theorem qExpansion_coeff_heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_of_n
     pow_zero, one_mul, zero_le, inf_of_le_left, zero_add, Finset.range_one, Finset.sum_singleton,
     mul_zero, tsub_zero] using h
 
-/-- **At a prime dividing the level, `T_{p^r}` shifts every Fourier coefficient by `p^r`**, on
-`S_k(N, χ)`. -/
+/-- *At a prime dividing the level, $`T_{p^r}` shifts every Fourier coefficient by $`p^r`*, on
+$`S_k(N, \chi)`. -/
 theorem qExpansion_coeff_heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_of_dvd_level
     (hp : p.Prime) (hpN : p ∣ N) (F : cuspFormCharSpace k χ) (m r : ℕ) :
     (qExpansion 1 (heckeRingHomCuspCharSpace k χ (heckeTGeneratorRecGamma0 N p r) F :

@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Quadratic
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Weighted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight-two division values at quadratic points
 
-For an integral quadratic point `τ`, multiplication matrices act on the residue indexing a
-single-residue weight-two Eisenstein series by multiplying its division point in `ℤ τ + ℤ`.
-The formula `TauCeti.EisensteinSeries.weightedG2_single_vecMul_map_periodMulMatrix_apply` expresses
-this action as a value of the Weierstrass function. It supplies the division-value calculation
-for multiplication matrices acting on Fricke functions.
+For an integral quadratic point $`\tau`, multiplication matrices act on the residue indexing a
+single-residue weight-two Eisenstein series by multiplying its division point in
+$`\mathbb{Z} \tau + \mathbb{Z}`. The formula
+{forward}`TauCeti.EisensteinSeries.weightedG2_single_vecMul_map_periodMulMatrix_apply` expresses
+this action as a value of the Weierstrass function. It supplies the division-value calculation for
+multiplication matrices acting on Fricke functions.
 
 ## References
 
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §2, for the
-  multiplication matrices in the basis `(τ, 1)`.
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §2, for the
+  multiplication matrices in the basis $`(\tau, 1)`.
 -/
 
 public noncomputable section
@@ -32,11 +36,12 @@ namespace TauCeti
 
 variable {N : ℕ} [NeZero N]
 
-/-- **Multiplication matrices multiply division points.** Let `τ ∈ ℍ` satisfy
-`τ² + B τ + C = 0` and let `z ∈ QuadraticAlgebra ℤ (-C) (-B)`, with image `s = z.re + z.im τ` in
-`ℤ τ + ℤ`. If `M` is the reduction modulo `N` of the multiplication matrix of `z`, the division
-value of the residue `a M` at `τ` is `N⁻² ℘(s (a₀ τ + a₁) / N; ℤ τ + ℤ)`: the matrix `M` multiplies
-the division point `(a₀ τ + a₁) / N` by `s`. -/
+/-- *Multiplication matrices multiply division points.* Let $`\tau \in \mathbb{H}` satisfy
+$`\tau^2 + B \tau + C = 0` and let {lean}`(z : QuadraticAlgebra ℤ (-C) (-B))`, with image $`s =`
+{lean}`(z.re : ℂ) + z.im * (τ : ℂ)` in $`\mathbb{Z} \tau + \mathbb{Z}`. If $`M` is the reduction
+modulo {lean}`N` of the multiplication matrix of {lean}`z`, the division value of the residue $`a M`
+at {lean}`τ` is $`N^{-2} \wp(s (a_0 \tau + a_1) / N; \mathbb{Z} \tau + \mathbb{Z})`: the matrix $`M`
+multiplies the division point $`(a_0 \tau + a_1) / N` by $`s`. -/
 theorem EisensteinSeries.weightedG2_single_vecMul_map_periodMulMatrix_apply {τ : ℍ} {B C : ℤ}
     (hτ : (τ : ℂ) ^ 2 + B * τ + C = 0) (z : QuadraticAlgebra ℤ (-C) (-B)) (a : Fin 2 → ZMod N) :
     EisensteinSeries.weightedG2

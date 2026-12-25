@@ -8,54 +8,59 @@ module
 public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Primitive
 import TauCeti.Data.ZMod.MulCastHom
 import TauCeti.NumberTheory.ModularForms.EisensteinSeries.GammaSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Every weighted weight-two series is Eisenstein
 
-The primitive weight-two Eisenstein subspace of `M₂(Γ(N))`
-(`TauCeti.EisensteinSeries.primitiveG2Subspace`) consists of the series `G₂^W`
-(`TauCeti.EisensteinSeries.weightedG2MF`) whose weights `W` are supported on the residues of
-coprime pairs and have total mass zero. This file proves that it contains `G₂^W` for every weight
-`W : (Fin 2 → ZMod N) → ℂ`, so that it is the span of all the weighted series. This is the
-weight-two counterpart of
-`TauCeti.EisensteinSeries.weightedEisensteinSeriesMF_mem_primitiveEisensteinSubspace`.
+The primitive weight-two Eisenstein subspace of $`M_2(\Gamma(N))`
+({name}`TauCeti.EisensteinSeries.primitiveG2Subspace`) consists of the series $`G_2^W`
+({name}`TauCeti.EisensteinSeries.weightedG2MF`) whose weights $`W` are supported on the residues of
+coprime pairs and have total mass zero. This file proves that it contains $`G_2^W` for every weight
+$`W` of type {forward_lean}`(Fin 2 → ZMod N) → ℂ`, so that it is the span of all the weighted
+series. This is the weight-two counterpart of
+{name (scope := "TauCeti.NumberTheory.ModularForms.EisensteinSeries.Span")}`TauCeti.EisensteinSeries.weightedEisensteinSeriesMF_mem_primitiveEisensteinSubspace`.
 
-In weight `k ≥ 3` the inclusion follows by sorting the lattice points by their gcd. In weight two
+In weight $`k \ge 3` the inclusion follows by sorting the lattice points by their gcd. In weight two
 the series only converge in blocks, and the argument runs instead through the division values of
-`℘` and three facts from `TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Weighted`.
+{forward_lean}`℘` and three facts from
+{module}`TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Weighted`.
 
-* *Level one.* A weight invariant under `SL(2, ℤ)` gives a level-one modular form of weight two,
-  hence `0` (`TauCeti.EisensteinSeries.weightedG2_eq_zero_of_forall_vecMul_eq`). Applied to the
-  indicator of the residues of coprime pairs, this removes the mass condition: `G₂^W` is primitive
-  for every `W` supported on these residues.
-* *Change of level.* For `M ∣ N`, the series of `W` modulo `M` and of `c ↦ W(c mod M)` modulo
-  `N` agree (`TauCeti.EisensteinSeries.weightedG2_comp_castHom`). For `W` of mass zero, the
-  blocks of residues modulo `N` are unions of blocks modulo `M`; constant weights have the zero
-  series at every level.
-* *Common division points.* If `c = g e` with `N = g M`, the series of the single residues `c`
-  modulo `N` and `e` modulo `M` agree up to `g²`
-  (`TauCeti.EisensteinSeries.weightedG2_single_eq_of_val_eq`).
+* _Level one._ A weight invariant under $`\operatorname{SL}(2, \mathbb{Z})` gives a level-one
+  modular form of weight two, hence $`0`
+  ({name}`TauCeti.EisensteinSeries.weightedG2_eq_zero_of_forall_vecMul_eq`). Applied to the
+  indicator of the residues of coprime pairs, this removes the mass condition: $`G_2^W` is primitive
+  for every $`W` supported on these residues.
+* _Change of level._ For $`M \mid N`, the series of $`W` modulo $`M` and of
+  $`c \mapsto W(c \bmod M)` modulo $`N` agree
+  ({name}`TauCeti.EisensteinSeries.weightedG2_comp_castHom`). For $`W` of mass zero, the blocks of
+  residues modulo $`N` are unions of blocks modulo $`M`; constant weights have the zero series at
+  every level.
+* _Common division points._ If $`c = g e` with $`N = g M`, the series of the single residues $`c`
+  modulo $`N` and $`e` modulo $`M` agree up to $`g^2`
+  ({name}`TauCeti.EisensteinSeries.weightedG2_single_eq_of_val_eq`).
 
-For a prime `p` with `N = M p` and a weight `W` modulo `M` supported on the residues of coprime
-pairs, the lift `c ↦ W(c mod M)` is supported on residues of coprime pairs, except at the residues
-`p e`, which contribute `p⁻²` times the series of `e ↦ W(p e)`. If `p ∣ M` this weight is zero.
-Otherwise multiplication by `p` has finite order `r` on `(ℤ/M)²`, and iterating gives
-`(1 - p^{-2r}) G₂^W` primitive modulo `N`. Raising the level one prime at a time, the same holds
-for every `M ∣ N`.
-Finally, a residue `a` modulo `N` is `g e` with `g = gcd(a₀, a₁, N)` and `e` the residue of a
-coprime pair modulo `N / g`.
+For a prime $`p` with $`N = M p` and a weight $`W` modulo $`M` supported on the residues of coprime
+pairs, the lift $`c \mapsto W(c \bmod M)` is supported on residues of coprime pairs, except at the
+residues $`p e`, which contribute $`p^{-2}` times the series of $`e \mapsto W(p e)`. If $`p \mid M`
+this weight is zero. Otherwise multiplication by $`p` has finite order $`r` on $`(\mathbb{Z}/M)^2`,
+and iterating gives $`(1 - p^{-2r}) G_2^W` primitive modulo $`N`. Raising the level one prime at a
+time, the same holds for every $`M \mid N`. Finally, a residue $`a` modulo $`N` is $`g e` with
+$`g = \gcd(a_0, a_1, N)` and $`e` the residue of a coprime pair modulo $`N / g`.
 
 ## Main results
 
-* `TauCeti.EisensteinSeries.weightedG2MF_mem_primitiveG2Subspace`: every series `G₂^W` lies in
-  the primitive weight-two Eisenstein subspace.
-* `TauCeti.EisensteinSeries.range_weightedG2MFₗ`: the primitive weight-two Eisenstein subspace is
-  the span of all the series `G₂^W`.
+* {forward}`TauCeti.EisensteinSeries.weightedG2MF_mem_primitiveG2Subspace`: every series $`G_2^W`
+  lies in the primitive weight-two Eisenstein subspace.
+* {forward}`TauCeti.EisensteinSeries.range_weightedG2MFₗ`: the primitive weight-two Eisenstein
+  subspace is the span of all the series $`G_2^W`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §4.2 and
-  §4.6, where the weight-two Eisenstein series of level `N` are constructed by Hecke's trick.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §4.2
+  and §4.6, where the weight-two Eisenstein series of level $`N` are constructed by Hecke's trick.
 -/
 
 public noncomputable section
@@ -121,11 +126,11 @@ private lemma weightedG2_mem_g2Span_iff (W : (Fin 2 → ZMod N) → ℂ) :
   obtain ⟨W', hW', h'⟩ := mem_primitiveG2Subspace_iff.mp h
   exact ⟨W', hW', by rw [weightedG2ₗ_apply, ← coe_weightedG2MF, h', coe_weightedG2MF]⟩
 
-/-- **Removing the residues divisible by a prime.** For a prime `p`, `N = M p` and a weight `W`
-modulo `M` supported on the residues of coprime pairs, the series of `W` is that of
-`c ↦ W(c mod M)` of level `N`. The residues `c = p e` contribute `p⁻²` times the series of
-`e ↦ W(p e)` of level `M`, and all other residues `c` with `W(c mod M) ≠ 0` are residues of
-coprime pairs. -/
+/-- *Removing the residues divisible by a prime.* For a prime {lean}`p`, $`N = M p` and a weight
+{lean}`W` modulo {lean}`M` supported on the residues of coprime pairs, the series of {lean}`W` is
+that of $`c \mapsto W(c \bmod M)` of level {lean}`N`. The residues $`c = p e` contribute $`p^{-2}`
+times the series of $`e \mapsto W(p e)` of level {lean}`M`, and all other residues $`c` with
+$`W(c \bmod M) \ne 0` are residues of coprime pairs. -/
 private lemma weightedG2_sub_mem_g2Span {p : ℕ} (hp : p.Prime) (hNM : N = M * p)
     {W : (Fin 2 → ZMod M) → ℂ} (hW : ∀ e, W e ≠ 0 → Nonempty (gammaSet M 1 e)) :
     weightedG2 W - ((p : ℂ) ^ 2)⁻¹ • weightedG2 (fun e ↦ W ((p : ZMod M) • e)) ∈ g2Span N := by
@@ -171,11 +176,12 @@ private lemma weightedG2_sub_mem_g2Span {p : ℕ} (hp : p.Prime) (hNM : N = M * 
   have hlift : weightedG2 Wπ = weightedG2 W := weightedG2_comp_castHom h W
   rwa [← weightedG2ₗ_apply, map_sub, weightedG2ₗ_apply, weightedG2ₗ_apply, hWp, hlift] at hmem
 
-/-- **Raising the level by a prime.** For a prime `p` and `N = M p`, the series of a weight modulo
-`M` supported on the residues of coprime pairs is the series of a primitive weight modulo `N`. If
-`p ∣ M` the residues `p e` carry no weight. Otherwise multiplication by `p` permutes the residues
-modulo `M`, and iterating `weightedG2_sub_mem_g2Span` along its orbit shows that
-`(1 - p^{-2r}) G₂^W` is primitive modulo `N`, for the order `r` of `p` modulo `M`. -/
+/-- *Raising the level by a prime.* For a prime {lean}`p` and $`N = M p`, the series of a weight
+modulo {lean}`M` supported on the residues of coprime pairs is the series of a primitive weight
+modulo {lean}`N`. If $`p \mid M` the residues $`p e` carry no weight. Otherwise multiplication by
+{lean}`p` permutes the residues modulo {lean}`M`, and iterating {name}`weightedG2_sub_mem_g2Span`
+along its orbit shows that $`(1 - p^{-2r}) G_2^W` is primitive modulo {lean}`N`, for the order
+{name}`r` of {lean}`p` modulo {lean}`M`. -/
 private lemma weightedG2_mem_g2Span_of_eq_mul_prime {p : ℕ} (hp : p.Prime) (hNM : N = M * p)
     {W : (Fin 2 → ZMod M) → ℂ} (hW : ∀ e, W e ≠ 0 → Nonempty (gammaSet M 1 e)) :
     weightedG2 W ∈ g2Span N := by
@@ -219,9 +225,9 @@ private lemma weightedG2_mem_g2Span_of_eq_mul_prime {p : ℕ} (hp : p.Prime) (hN
     exact inv_eq_one.mp h1.symm
   exact hp.one_lt.ne' ((Nat.pow_eq_one.mp (by exact_mod_cast h1')).resolve_right (by omega))
 
-/-- **Raising the level.** For `M ∣ N`, the series of a weight modulo `M` supported on the residues
-of coprime pairs is the series of a primitive weight modulo `N`, by raising the level one prime at
-a time. -/
+/-- *Raising the level.* For $`M \mid N`, the series of a weight modulo {lean}`M` supported on the
+residues of coprime pairs is the series of a primitive weight modulo {lean}`N`, by raising the level
+one prime at a time. -/
 private lemma weightedG2_mem_g2Span_of_dvd (h : M ∣ N) {W : (Fin 2 → ZMod M) → ℂ}
     (hW : ∀ e, W e ≠ 0 → Nonempty (gammaSet M 1 e)) : weightedG2 W ∈ g2Span N := by
   induction hk : N / M using Nat.strong_induction_on generalizing M with
@@ -246,10 +252,10 @@ private lemma weightedG2_mem_g2Span_of_dvd (h : M ∣ N) {W : (Fin 2 → ZMod M)
       (mem_primitiveG2Weights_iff.mp hW').1 ?_
     rw [← Nat.div_div_eq_div_mul, hk]
 
-/-- **Every weighted weight-two series lies in the primitive weight-two Eisenstein subspace.**
-Writing a residue pair `a` modulo `N` as `g e` with `g = gcd(a₀, a₁, N)`, the series of the single
-residue `a` is `g⁻²` times that of `e` at level `N / g`, and `e` is the residue of a coprime pair;
-its series is the series of a primitive weight at level `N`. -/
+/-- *Every weighted weight-two series lies in the primitive weight-two Eisenstein subspace.* Writing
+a residue pair $`a` modulo {lean}`N` as $`g e` with $`g = \gcd(a_0, a_1, N)`, the series of the
+single residue $`a` is $`g^{-2}` times that of $`e` at level $`N / g`, and $`e` is the residue of a
+coprime pair; its series is the series of a primitive weight at level {lean}`N`. -/
 theorem weightedG2MF_mem_primitiveG2Subspace (W : (Fin 2 → ZMod N) → ℂ) :
     weightedG2MF W ∈ primitiveG2Subspace N := by
   classical
@@ -276,8 +282,8 @@ theorem weightedG2MF_mem_primitiveG2Subspace (W : (Fin 2 → ZMod N) → ℂ) :
   by_contra hne
   exact hb (Pi.single_eq_of_ne (fun hbe : b = e ↦ hne (by rw [hbe]; exact he)) _)
 
-/-- The primitive weight-two Eisenstein subspace of `M₂(Γ(N))` is spanned by all the weighted
-series `G₂^W`. -/
+/-- The primitive weight-two Eisenstein subspace of $`M_2(\Gamma(N))` is spanned by all the weighted
+series $`G_2^W`. -/
 theorem range_weightedG2MFₗ :
     LinearMap.range (weightedG2MFₗ (N := N)) = primitiveG2Subspace N := by
   refine le_antisymm ?_ fun f hf ↦ ?_

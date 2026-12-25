@@ -20,80 +20,111 @@ import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.AtkinLehner
 import TauCeti.NumberTheory.ModularForms.FiniteDimensional
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.CoefficientCriterion
 import TauCeti.RingTheory.Polynomial.Dickson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hecke eigenbasis and Eisenstein eigenform at level one
 
-At level one, the congruence subgroup `(Gamma1 1).map (mapGL ℝ)` equals the full modular group `𝒮ℒ`
-(`Gamma1_one_map_eq_SL`), there are no oldforms (`cuspFormsNew_one`), and `(ZMod 1)ˣ` is trivial,
-so every form has trivial nebentypus. Transporting the Atkin–Lehner–Miyake–Li newform basis
-`HeckeRing.GL2.Newform.basis 1 k` along this group equality equips `CuspForm 𝒮ℒ k` with a canonical
-basis `levelOneNewformBasis k` indexed by `Newform 1 k`.
+At level one, the congruence subgroup
+{lean}`(CongruenceSubgroup.Gamma1 1).map (Matrix.SpecialLinearGroup.mapGL ℝ)` equals the full
+modular group $`\operatorname{SL}(2, \mathbb{Z})`
+({name (full := TauCeti.Gamma1_one_map_eq_SL)}`Gamma1_one_map_eq_SL`), there are no oldforms
+({name (full := TauCeti.cuspFormsNew_one)}`cuspFormsNew_one`), and {lean}`(ZMod 1)ˣ` is trivial, so
+every form has trivial nebentypus. Transporting the Atkin–Lehner–Miyake–Li newform basis
+{forward_lean}`HeckeRing.GL2.Newform.basis 1 k` along this group equality equips
+$`S_k(\operatorname{SL}(2, \mathbb{Z}))` with a canonical basis
+{forward_lean (ns := TauCeti)}`levelOneNewformBasis k` indexed by
+{forward_lean (ns := HeckeRing.GL2.Newform)}`Newform 1 k`.
 
-Because the level-one Hecke operators `heckeTLevelOne` and `heckeTCuspLevelOne` share the positive
-Fourier-coefficient divisor-sum formula with the composite Hecke-ring elements
-`heckeTCompositeGamma0 1 n` acting at trivial character, the two actions agree across
-`modularFormGamma1OneEquiv` (for `k ≠ 0`) and `cuspFormGamma1OneEquiv` (at every weight). From this
-comparison we obtain:
+Because the level-one Hecke operators {forward_lean (ns := TauCeti)}`heckeTLevelOne` and
+{forward_lean (ns := TauCeti)}`heckeTCuspLevelOne` share the positive Fourier-coefficient
+divisor-sum formula with the composite Hecke-ring elements
+{forward_lean (ns := HeckeRing.GL2.Newform)}`heckeTCompositeGamma0 1 n` acting at trivial character,
+the two actions agree across
+{forward (full := TauCeti.modularFormGamma1OneEquiv)}`modularFormGamma1OneEquiv` (for $`k \ne 0`)
+and {forward (full := TauCeti.cuspFormGamma1OneEquiv)}`cuspFormGamma1OneEquiv` (at every weight).
+From this comparison we obtain:
 
-* commutativity of the level-one Hecke operators `heckeTCuspLevelOne` and `heckeTLevelOne`;
-* simultaneous diagonalization of `heckeTCuspLevelOne k n` on `levelOneNewformBasis k`, with
-  eigenvalue the `n`-th Fourier coefficient `(qExpansion 1 f.toCuspForm).coeff n`, and the trace
-  formula `Tr(Tₙ | S_k) = ∑_{f ∈ Newform 1 k} aₙ(f)`;
-* the identities `T₁ = 1` and `T_{p^{r+2}} = Tₚ T_{p^{r+1}} - p^{k-1} T_{p^r}` between the operators
-  `heckeTCuspLevelOne`, read off on this basis from the normalization `a₁ = 1` and the prime-power
-  recurrence of the coefficients of a newform, and the solution `T_{p^j} = E_j(Tₚ, p^{k-1})` of
-  that recurrence, with `E_j = Polynomial.dickson 2 a j` the Dickson polynomial of the second kind;
-* separation of coordinates in any subspace of `CuspForm 𝒮ℒ k` stable under `Tₚ` for every prime
-  `p` (`levelOneNewformBasis_mem_of_forall_prime`), combining multiplicity one at level one with
-  `Module.Basis.self_mem_of_repr_ne_zero_of_forall`, and the resulting prime-Hecke injectivity
-  criterion `injective_of_heckeTCuspLevelOne_mem_ker`;
-* the Hecke action `Tₙ(E_k) = σ_{k-1}(n) E_k` on the normalized Eisenstein series
-  `ModularForm.E hk` at weight `k ≥ 3` (`heckeTLevelOne_E`; an eigenform equation for even `k`,
-  trivial for odd `k` where `E_k = 0`), deduced from the multiplicativity
-  and prime-power recurrence of `σ_{k-1}` via `forall_heckeTCompositeGamma0_eq_coeff_smul_iff`,
-  together with the direct-sum decomposition `M_k(SL(2, ℤ)) = S_k(SL(2, ℤ)) ⊕ ℂ · E_k` at weight
-  `k ≥ 3`, and, for even `k ≥ 4`, the resulting trace identity
-  `Tr(Tₙ | M_k) = Tr(Tₙ | S_k) + σ_{k-1}(n)`.
+* commutativity of the level-one Hecke operators {forward_lean (ns := TauCeti)}`heckeTCuspLevelOne`
+  and {forward_lean (ns := TauCeti)}`heckeTLevelOne`;
+* simultaneous diagonalization of $`\operatorname{heckeTCuspLevelOne}(k, n)` on
+  {forward_lean (ns := TauCeti)}`levelOneNewformBasis k`, with eigenvalue the $`n`-th Fourier
+  coefficient $`a_n(f)` of the {name (full := UpperHalfPlane.qExpansion)}`qExpansion` with
+  period $`1` of the cusp form underlying $`f`, and the trace formula
+  $`\operatorname{Tr}(T_n \mid S_k) = \sum_{f \in \operatorname{Newform}(1, k)} a_n(f)`;
+* the identities $`T_1 = 1` and $`T_{p^{r+2}} = T_p T_{p^{r+1}} - p^{k-1} T_{p^r}` between the
+  operators {forward_lean (ns := TauCeti)}`heckeTCuspLevelOne`, read off on this basis from the
+  normalization $`a_1 = 1` and the prime-power recurrence of the coefficients of a newform, and the
+  solution $`T_{p^j} = E_j(T_p, p^{k-1})` of that recurrence, with
+  $`E_j = \operatorname{dickson}(2, a, j)` ({name}`Polynomial.dickson`) the Dickson polynomial of
+  the second kind;
+* separation of coordinates in any subspace of $`S_k(\operatorname{SL}(2, \mathbb{Z}))` stable under
+  $`T_p` for every prime $`p`
+  ({forward (full := TauCeti.levelOneNewformBasis_mem_of_forall_prime)}`levelOneNewformBasis_mem_of_forall_prime`),
+  combining multiplicity one at level one with
+  {name}`Module.Basis.self_mem_of_repr_ne_zero_of_forall`, and the resulting prime-Hecke injectivity
+  criterion
+  {forward (full := TauCeti.injective_of_heckeTCuspLevelOne_mem_ker)}`injective_of_heckeTCuspLevelOne_mem_ker`;
+* the Hecke action $`T_n(E_k) = \sigma_{k-1}(n) E_k` on the normalized Eisenstein series
+  {name}`ModularForm.E` (applied to the weight hypothesis hk) at weight $`k \ge 3`
+  ({forward (full := TauCeti.heckeTLevelOne_E)}`heckeTLevelOne_E`; an eigenform equation for even
+  $`k`, trivial for odd $`k` where $`E_k = 0`), deduced from the multiplicativity and prime-power
+  recurrence of $`\sigma_{k-1}` via
+  {name (full := TauCeti.forall_heckeTCompositeGamma0_eq_coeff_smul_iff)}`forall_heckeTCompositeGamma0_eq_coeff_smul_iff`,
+  together with the direct-sum decomposition
+  $`M_k(\operatorname{SL}(2, \mathbb{Z})) = S_k(\operatorname{SL}(2, \mathbb{Z})) \oplus \mathbb{C} \cdot E_k`
+  at weight $`k \ge 3`, and, for even $`k \ge 4`, the resulting trace identity
+  $`\operatorname{Tr}(T_n | M_k) = \operatorname{Tr}(T_n | S_k) + \sigma_{k-1}(n)`.
 
 ## Main definitions
 
-* `TauCeti.modularFormGamma1OneEquiv`, `TauCeti.cuspFormGamma1OneEquiv`: the `ℂ`-linear
-  equivalences `M_k(Γ₁(1)) ≃ₗ[ℂ] M_k(SL(2, ℤ))` and `S_k(Γ₁(1)) ≃ₗ[ℂ] S_k(SL(2, ℤ))` preserving
-  underlying functions on `ℍ`.
-* `TauCeti.levelOneNewformBasis`: the basis of `CuspForm 𝒮ℒ k` indexed by `Newform 1 k`.
+* {forward}`TauCeti.modularFormGamma1OneEquiv`, {forward}`TauCeti.cuspFormGamma1OneEquiv`: the
+  $`\mathbb{C}`-linear equivalences
+  $`M_k(\Gamma_1(1)) \simeq_{\mathbb{C}} M_k(\operatorname{SL}(2, \mathbb{Z}))` and
+  $`S_k(\Gamma_1(1)) \simeq_{\mathbb{C}} S_k(\operatorname{SL}(2, \mathbb{Z}))` preserving
+  underlying functions on $`\mathbb{H}`.
+* {forward}`TauCeti.levelOneNewformBasis`: the basis of $`S_k(\operatorname{SL}(2, \mathbb{Z}))`
+  indexed by {forward_lean (ns := HeckeRing.GL2.Newform)}`Newform 1 k`.
 
 ## Main results
 
-* `TauCeti.heckeTCuspLevelOne_cuspFormGamma1OneEquiv`,
-  `TauCeti.heckeTLevelOne_modularFormGamma1OneEquiv`: compatibility of `heckeTCuspLevelOne` and
-  `heckeTLevelOne` with `heckeTCompositeGamma0 1 n`.
-* `TauCeti.commute_heckeTCuspLevelOne`, `TauCeti.commute_heckeTLevelOne`: level-one Hecke operators
-  commute.
-* `HeckeRing.GL2.Newform.twelve_le_weight`, `TauCeti.heckeTCuspLevelOne_levelOneNewformBasis`,
-  `TauCeti.trace_heckeTCuspLevelOne`, `TauCeti.levelOneNewformBasis_mem_of_forall_prime`,
-  `TauCeti.injective_of_heckeTCuspLevelOne_mem_ker`: the weight bound `12 ≤ k` on level-one
-  newforms, eigenbasis action, trace, prime-Hecke invariant-subspace coordinate extraction, and
-  injectivity criterion on `CuspForm 𝒮ℒ k`.
-* `TauCeti.heckeTCuspLevelOne_one`, `TauCeti.heckeTCuspLevelOne_prime_pow_add_two`,
-  `TauCeti.heckeTCuspLevelOne_prime_pow_eq_aeval_dickson`: `T₁ = 1`, the recurrence
-  `T_{p^{r+2}} = Tₚ T_{p^{r+1}} - p^{k-1} T_{p^r}` on `CuspForm 𝒮ℒ k`, and its solution
-  `T_{p^j} = E_j(Tₚ, p^{k-1})`.
-* `TauCeti.trace_pow_heckeTCuspLevelOne_eq_sum`: the trace of `Tₚᵐ` through those of the
-  `T_{p^j}`.
-* `TauCeti.heckeTCuspLevelOne_twelve_eq_coeff_discriminant_smul_one`,
-  `TauCeti.trace_heckeTCuspLevelOne_twelve_eq_coeff_discriminant`: on `S₁₂(SL(2, ℤ)) = ℂ Δ`, `Tₙ` is
-  multiplication by `τ(n)`, which is therefore its trace.
-* `TauCeti.heckeTLevelOne_E`, `TauCeti.isCompl_cuspFormSubmodule_span_E`,
-  `TauCeti.trace_heckeTLevelOne`: the Hecke action `Tₙ E_k = σ_{k-1}(n) • E_k` on the
-  Eisenstein series (weight `k ≥ 3`; an eigenvalue equation for even `k`, trivial for odd `k`
-  where `E_k = 0`), the cusp/Eisenstein complement (weight `k ≥ 3`), and the trace of `Tₙ` on
-  `ModularForm 𝒮ℒ k` (even weight `k ≥ 4`).
+* {forward}`TauCeti.heckeTCuspLevelOne_cuspFormGamma1OneEquiv`,
+  {forward}`TauCeti.heckeTLevelOne_modularFormGamma1OneEquiv`: compatibility of
+  {forward_lean (ns := TauCeti)}`heckeTCuspLevelOne` and
+  {forward_lean (ns := TauCeti)}`heckeTLevelOne` with
+  {forward_lean (ns := HeckeRing.GL2.Newform)}`heckeTCompositeGamma0 1 n`.
+* {forward}`TauCeti.commute_heckeTCuspLevelOne`, {forward}`TauCeti.commute_heckeTLevelOne`:
+  level-one Hecke operators commute.
+* {forward}`HeckeRing.GL2.Newform.twelve_le_weight`,
+  {forward}`TauCeti.heckeTCuspLevelOne_levelOneNewformBasis`,
+  {forward}`TauCeti.trace_heckeTCuspLevelOne`,
+  {forward}`TauCeti.levelOneNewformBasis_mem_of_forall_prime`,
+  {forward}`TauCeti.injective_of_heckeTCuspLevelOne_mem_ker`: the weight bound $`12 \le k` on
+  level-one newforms, eigenbasis action, trace, prime-Hecke invariant-subspace coordinate
+  extraction, and injectivity criterion on $`S_k(\operatorname{SL}(2, \mathbb{Z}))`.
+* {forward}`TauCeti.heckeTCuspLevelOne_one`,
+  {forward}`TauCeti.heckeTCuspLevelOne_prime_pow_add_two`,
+  {forward}`TauCeti.heckeTCuspLevelOne_prime_pow_eq_aeval_dickson`: $`T_1 = 1`, the recurrence
+  $`T_{p^{r+2}} = T_p T_{p^{r+1}} - p^{k-1} T_{p^r}` on $`S_k(\operatorname{SL}(2, \mathbb{Z}))`,
+  and its solution $`T_{p^j} = E_j(T_p, p^{k-1})`.
+* {forward}`TauCeti.trace_pow_heckeTCuspLevelOne_eq_sum`: the trace of $`T_p^m` through those of the
+  $`T_{p^j}`.
+* {forward}`TauCeti.heckeTCuspLevelOne_twelve_eq_coeff_discriminant_smul_one`,
+  {forward}`TauCeti.trace_heckeTCuspLevelOne_twelve_eq_coeff_discriminant`: on
+  $`S_{12}(\operatorname{SL}(2, \mathbb{Z})) = \mathbb{C} \Delta`, $`T_n` is multiplication by
+  $`\tau(n)`, which is therefore its trace.
+* {forward}`TauCeti.heckeTLevelOne_E`, {forward}`TauCeti.isCompl_cuspFormSubmodule_span_E`,
+  {forward}`TauCeti.trace_heckeTLevelOne`: the Hecke action $`T_n E_k = \sigma_{k-1}(n) \cdot E_k`
+  on the Eisenstein series (weight $`k \ge 3`; an eigenvalue equation for even $`k`, trivial for odd
+  $`k` where $`E_k = 0`), the cusp/Eisenstein complement (weight $`k \ge 3`), and the trace of
+  $`T_n` on $`M_k(\operatorname{SL}(2, \mathbb{Z}))` (even weight $`k \ge 4`).
 
 ## References
 
-* [J.-P. Serre, *A course in arithmetic*][serre1973], Chapter VII, §§4–5.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "serre1973"}[J.-P. Serre, _A course in arithmetic_], Chapter VII, §§4–5.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   Propositions 5.2.3, 5.3.1, and 5.8.5, and Theorem 5.8.2.
 -/
 
@@ -105,10 +136,11 @@ open scoped ArithmeticFunction.sigma MatrixGroups ModularForm
 
 namespace TauCeti
 
-/-! ### Re-reading `Γ₁(1)` forms as `SL(2, ℤ)` forms -/
+/-! ### Re-reading $`\Gamma_1(1)` forms as $`\operatorname{SL}(2, \mathbb{Z})` forms -/
 
-/-- **Modular forms for `Γ₁(1)` and for `SL(2, ℤ)` are canonically linearly isomorphic**, via the
-subgroup equality `Gamma1_one_map_eq_SL`, without changing the underlying function on `ℍ`. -/
+/-- *Modular forms for $`\Gamma_1(1)` and for $`\operatorname{SL}(2, \mathbb{Z})` are canonically
+linearly isomorphic*, via the subgroup equality {name}`Gamma1_one_map_eq_SL`, without changing the
+underlying function on $`\mathbb{H}`. -/
 def modularFormGamma1OneEquiv (k : ℤ) :
     ModularForm ((Gamma1 1).map (mapGL ℝ)) k ≃ₗ[ℂ] ModularForm 𝒮ℒ k where
   toFun f := f.copy f rfl Gamma1_one_map_eq_SL.symm
@@ -118,19 +150,21 @@ def modularFormGamma1OneEquiv (k : ℤ) :
   left_inv _ := ModularForm.ext fun _ ↦ rfl
   right_inv _ := ModularForm.ext fun _ ↦ rfl
 
-/-- `modularFormGamma1OneEquiv` preserves the underlying function on `ℍ`. -/
+/-- {name}`modularFormGamma1OneEquiv` preserves the underlying function on $`\mathbb{H}`. -/
 @[simp]
 theorem _root_.ModularForm.coe_modularFormGamma1OneEquiv_apply {k : ℤ}
     (f : ModularForm ((Gamma1 1).map (mapGL ℝ)) k) :
     ⇑(modularFormGamma1OneEquiv k f) = ⇑f := (rfl)
 
-/-- The inverse of `modularFormGamma1OneEquiv` preserves the underlying function on `ℍ`. -/
+/-- The inverse of {name}`modularFormGamma1OneEquiv` preserves the underlying function on
+$`\mathbb{H}`. -/
 @[simp]
 theorem _root_.ModularForm.coe_modularFormGamma1OneEquiv_symm_apply {k : ℤ} (f : ModularForm 𝒮ℒ k) :
     ⇑((modularFormGamma1OneEquiv k).symm f) = ⇑f := (rfl)
 
-/-- **Cusp forms for `Γ₁(1)` and for `SL(2, ℤ)` are canonically linearly isomorphic**, via the
-subgroup equality `Gamma1_one_map_eq_SL`, without changing the underlying function on `ℍ`. -/
+/-- *Cusp forms for $`\Gamma_1(1)` and for $`\operatorname{SL}(2, \mathbb{Z})` are canonically
+linearly isomorphic*, via the subgroup equality {name}`Gamma1_one_map_eq_SL`, without changing the
+underlying function on $`\mathbb{H}`. -/
 def cuspFormGamma1OneEquiv (k : ℤ) :
     CuspForm ((Gamma1 1).map (mapGL ℝ)) k ≃ₗ[ℂ] CuspForm 𝒮ℒ k where
   toFun f := f.copy f rfl Gamma1_one_map_eq_SL.symm
@@ -140,24 +174,26 @@ def cuspFormGamma1OneEquiv (k : ℤ) :
   left_inv _ := CuspForm.ext fun _ ↦ rfl
   right_inv _ := CuspForm.ext fun _ ↦ rfl
 
-/-- `cuspFormGamma1OneEquiv` preserves the underlying function on `ℍ`. -/
+/-- {name}`cuspFormGamma1OneEquiv` preserves the underlying function on $`\mathbb{H}`. -/
 @[simp]
 theorem _root_.CuspForm.coe_cuspFormGamma1OneEquiv_apply {k : ℤ}
     (f : CuspForm ((Gamma1 1).map (mapGL ℝ)) k) :
     ⇑(cuspFormGamma1OneEquiv k f) = ⇑f := (rfl)
 
-/-- The inverse of `cuspFormGamma1OneEquiv` preserves the underlying function on `ℍ`. -/
+/-- The inverse of {name}`cuspFormGamma1OneEquiv` preserves the underlying function on
+$`\mathbb{H}`. -/
 @[simp]
 theorem _root_.CuspForm.coe_cuspFormGamma1OneEquiv_symm_apply {k : ℤ} (f : CuspForm 𝒮ℒ k) :
     ⇑((cuspFormGamma1OneEquiv k).symm f) = ⇑f := (rfl)
 
-/-- Every `Γ₁(1)` modular form lies in the trivial-character subspace `M_k(Γ₁(1), 1)`. -/
+/-- Every $`\Gamma_1(1)` modular form lies in the trivial-character subspace $`M_k(\Gamma_1(1), 1)`.
+-/
 theorem _root_.ModularForm.mem_modFormCharSpace_one_level_one {k : ℤ}
     (F : ModularForm ((Gamma1 1).map (mapGL ℝ)) k) :
     F ∈ modFormCharSpace k (1 : (ZMod 1)ˣ →* ℂˣ) :=
   (mem_modFormCharSpace_one_iff_diamondOp F).mpr fun d ↦ by simp [Subsingleton.elim d 1]
 
-/-- Every `Γ₁(1)` cusp form lies in the trivial-character subspace `S_k(Γ₁(1), 1)`. -/
+/-- Every $`\Gamma_1(1)` cusp form lies in the trivial-character subspace $`S_k(\Gamma_1(1), 1)`. -/
 theorem _root_.CuspForm.mem_cuspFormCharSpace_one_level_one {k : ℤ}
     (F : CuspForm ((Gamma1 1).map (mapGL ℝ)) k) :
     F ∈ cuspFormCharSpace k (1 : (ZMod 1)ˣ →* ℂˣ) :=
@@ -175,11 +211,13 @@ theorem cuspFormCharSpace_one_level_one (k : ℤ) :
     cuspFormCharSpace (N := 1) k (1 : (ZMod 1)ˣ →* ℂˣ) = ⊤ :=
   eq_top_iff.mpr fun F _ ↦ F.mem_cuspFormCharSpace_one_level_one
 
-/-! ### Compatibility of `heckeTLevelOne` and `heckeTCuspLevelOne` with `heckeTCompositeGamma0 1` -/
+/-! ### Compatibility of {name}`heckeTLevelOne` and {name}`heckeTCuspLevelOne` with
+{lean}`heckeTCompositeGamma0 1` -/
 
-/-- **Compatibility of `heckeTCuspLevelOne` with the composite `Γ₀(1)` Hecke action.** Across
-`cuspFormGamma1OneEquiv`, `heckeTCuspLevelOne k n` agrees with `heckeTCompositeGamma0 1 n` acting on
-`S_k(Γ₁(1), 1)`: both have the same Fourier-coefficient divisor-sum formula at every index. -/
+/-- *Compatibility of {name}`heckeTCuspLevelOne` with the composite $`\Gamma_0(1)` Hecke action.*
+Across {name}`cuspFormGamma1OneEquiv`, {lean}`heckeTCuspLevelOne k n` agrees with
+{lean}`heckeTCompositeGamma0 1 n` acting on $`S_k(\Gamma_1(1), 1)`: both have the same
+Fourier-coefficient divisor-sum formula at every index. -/
 theorem heckeTCuspLevelOne_cuspFormGamma1OneEquiv (k : ℤ) (n : ℕ) [NeZero n]
     (F : CuspForm ((Gamma1 1).map (mapGL ℝ)) k) :
     heckeTCuspLevelOne k n (cuspFormGamma1OneEquiv k F) =
@@ -196,9 +234,9 @@ theorem heckeTCuspLevelOne_cuspFormGamma1OneEquiv (k : ℤ) (n : ℕ) [NeZero n]
   rw [DirichletCharacter.level_one (MulChar.ofUnitHom 1),
     MulChar.one_apply (isUnit_of_subsingleton _), one_mul]
 
-/-- **Compatibility of `heckeTLevelOne` with the composite `Γ₀(1)` Hecke action** at nonzero weight:
-both operators have the same positive Fourier coefficients, which determine a modular form when
-`k ≠ 0`. -/
+/-- *Compatibility of {name}`heckeTLevelOne` with the composite $`\Gamma_0(1)` Hecke action* at
+nonzero weight: both operators have the same positive Fourier coefficients, which determine a
+modular form when $`k \ne 0`. -/
 theorem heckeTLevelOne_modularFormGamma1OneEquiv {k : ℤ} (hk : k ≠ 0) (n : ℕ) [NeZero n]
     (F : ModularForm ((Gamma1 1).map (mapGL ℝ)) k) :
     heckeTLevelOne k n (modularFormGamma1OneEquiv k F) =
@@ -220,7 +258,7 @@ private theorem heckeTCompositeGamma0_level_one_comm (m n : ℕ) :
   HeckeCosetModule.mul_comm_of_antiInvolution ℤ (atkinLehnerAntiInvolution 1)
     (atkinLehnerAntiInvolution_onHeckeCoset_eq_self 1) _ _
 
-/-- **Level-one Hecke operators on cusp forms commute.** -/
+/-- *Level-one Hecke operators on cusp forms commute.* -/
 theorem commute_heckeTCuspLevelOne (k : ℤ) (m n : ℕ) [NeZero m] [NeZero n] :
     Commute (heckeTCuspLevelOne k m) (heckeTCuspLevelOne k n) := by
   rw [commute_iff_eq]
@@ -237,7 +275,7 @@ theorem commute_heckeTCuspLevelOne (k : ℤ) (m n : ℕ) [NeZero m] [NeZero n] :
     heckeTCuspLevelOne_cuspFormGamma1OneEquiv]
   exact congrArg (fun G ↦ cuspFormGamma1OneEquiv k G z) hcomm
 
-/-- **Level-one Hecke operators on modular forms commute.** -/
+/-- *Level-one Hecke operators on modular forms commute.* -/
 theorem commute_heckeTLevelOne (k : ℤ) (m n : ℕ) [NeZero m] [NeZero n] :
     Commute (heckeTLevelOne k m) (heckeTLevelOne k n) := by
   rw [commute_iff_eq]
@@ -268,38 +306,40 @@ theorem commute_heckeTLevelOne (k : ℤ) (m n : ℕ) [NeZero m] [NeZero n] :
       heckeTLevelOne_modularFormGamma1OneEquiv hk]
     exact congrArg (fun G ↦ modularFormGamma1OneEquiv k G z) hcomm
 
-/-! ### The newform eigenbasis of `CuspForm 𝒮ℒ k` -/
+/-! ### The newform eigenbasis of {forward_lean}`CuspForm 𝒮ℒ k` -/
 
-/-- **The canonical basis of `S_k(SL(2, ℤ))` consisting of normalized Hecke eigenforms**, obtained
-by transporting `HeckeRing.GL2.Newform.basis 1 k` along `cuspFormsNew_one` and
-`cuspFormGamma1OneEquiv`. -/
+/-- *The canonical basis of $`S_k(\operatorname{SL}(2, \mathbb{Z}))` consisting of normalized Hecke
+eigenforms*, obtained by transporting {lean}`HeckeRing.GL2.Newform.basis 1 k` along
+{name}`cuspFormsNew_one` and {name}`cuspFormGamma1OneEquiv`. -/
 def levelOneNewformBasis (k : ℤ) : Module.Basis (Newform 1 k) ℂ (CuspForm 𝒮ℒ k) :=
   (Newform.basis 1 k).map
     ((LinearEquiv.ofTop _ (cuspFormsNew_one k)).trans (cuspFormGamma1OneEquiv k))
 
-/-- At a newform `f`, the basis vector `levelOneNewformBasis k f` has the same underlying function
-on `ℍ` as `f.toCuspForm`. -/
+/-- At a newform {lean}`f`, the basis vector {lean}`levelOneNewformBasis k f` has the same
+underlying function on $`\mathbb{H}` as {lean}`f.toCuspForm`. -/
 @[simp]
 theorem coe_levelOneNewformBasis_apply (k : ℤ) (f : Newform 1 k) :
     ⇑(levelOneNewformBasis k f) = ⇑f.toCuspForm := by
   simp [levelOneNewformBasis]
 
-/-- `cuspFormGamma1OneEquiv` carries `f.toCuspForm` to `levelOneNewformBasis k f`. -/
+/-- {name}`cuspFormGamma1OneEquiv` carries {lean}`f.toCuspForm` to {lean}`levelOneNewformBasis k f`.
+-/
 @[simp]
 theorem cuspFormGamma1OneEquiv_toCuspForm (k : ℤ) (f : Newform 1 k) :
     cuspFormGamma1OneEquiv k f.toCuspForm = levelOneNewformBasis k f := by
   ext z
   simp
 
-/-- Every level-one newform has weight `k ≥ 12`, since `S_k(SL(2, ℤ)) = 0` for `k < 12`. -/
+/-- Every level-one newform has weight $`k \ge 12`, since
+$`S_k(\operatorname{SL}(2, \mathbb{Z})) = 0` for $`k < 12`. -/
 theorem _root_.HeckeRing.GL2.Newform.twelve_le_weight {k : ℤ} (f : Newform 1 k) : 12 ≤ k := by
   by_contra! hk
   have hne : levelOneNewformBasis k f ≠ 0 := (levelOneNewformBasis k).ne_zero f
   have hzero : Module.rank ℂ (CuspForm 𝒮ℒ k) = 0 := CuspForm.rank_eq_zero_of_weight_lt_twelve hk
   exact hne (rank_zero_iff_forall_zero.mp hzero _)
 
-/-- **Each basis vector of `levelOneNewformBasis k` is an eigenform of every `heckeTCuspLevelOne`**,
-with eigenvalue equal to its `n`-th Fourier coefficient. -/
+/-- *Each basis vector of {lean}`levelOneNewformBasis k` is an eigenform of every
+{name}`heckeTCuspLevelOne`*, with eigenvalue equal to its {lean}`n`-th Fourier coefficient. -/
 theorem heckeTCuspLevelOne_levelOneNewformBasis (k : ℤ) (n : ℕ) [NeZero n] (f : Newform 1 k) :
     heckeTCuspLevelOne k n (levelOneNewformBasis k f) =
       (qExpansion 1 f.toCuspForm).coeff n • levelOneNewformBasis k f := by
@@ -317,16 +357,17 @@ theorem heckeTCuspLevelOne_levelOneNewformBasis (k : ℤ) (n : ℕ) [NeZero n] (
     exact congrArg Subtype.val (f.isEigen ⟨n, Nat.pos_of_neZero n⟩ (Nat.coprime_one_right n))
   rw [key _ _, map_smul]
 
-/-- **`T₁` is the identity on `S_k(SL(2, ℤ))`**: it fixes each newform, whose first Fourier
-coefficient is `1`. -/
+/-- *$`T_1` is the identity on $`S_k(\operatorname{SL}(2, \mathbb{Z}))`*: it fixes each newform,
+whose first Fourier coefficient is $`1`. -/
 @[simp]
 theorem heckeTCuspLevelOne_one (k : ℤ) : heckeTCuspLevelOne k 1 = 1 :=
   (levelOneNewformBasis k).ext fun f ↦ by
     simp [heckeTCuspLevelOne_levelOneNewformBasis, f.isNorm]
 
-/-- **On `S₁₂(SL(2, ℤ)) = ℂ Δ`, `Tₙ` is multiplication by `τ(n)`**, the `n`-th coefficient of the
-discriminant: `Tₙ Δ` is a multiple of `Δ`, and its first coefficient is `aₙ(Δ)`
-(`qExpansion_coeff_heckeTCuspLevelOne`). -/
+/-- *On $`S_{12}(\operatorname{SL}(2, \mathbb{Z})) = \mathbb{C} \Delta`, $`T_n` is multiplication by
+$`\tau(n)`*, the {lean}`n`-th coefficient of the discriminant: $`T_n \Delta` is a multiple of
+$`\Delta`, and its first coefficient is $`a_n(\Delta)`
+({name}`qExpansion_coeff_heckeTCuspLevelOne`). -/
 theorem heckeTCuspLevelOne_twelve_eq_coeff_discriminant_smul_one (n : ℕ) [NeZero n] :
     heckeTCuspLevelOne 12 n = (qExpansion 1 ModularForm.discriminant).coeff n • 1 := by
   obtain ⟨c, hc⟩ := CuspForm.exists_smul_discriminant_of_weight_eq_twelve
@@ -339,8 +380,8 @@ theorem heckeTCuspLevelOne_twelve_eq_coeff_discriminant_smul_one (n : ℕ) [NeZe
   obtain ⟨b, rfl⟩ := CuspForm.exists_smul_discriminant_of_weight_eq_twelve f
   rw [map_smul, ← hc, h1, LinearMap.smul_apply, one_apply_eq_self, smul_comm]
 
-/-- **The trace of `Tₙ` on `S₁₂(SL(2, ℤ))` is `τ(n)`**: the space is the line `ℂ Δ`, on which `Tₙ`
-is multiplication by `τ(n)`. -/
+/-- *The trace of $`T_n` on $`S_{12}(\operatorname{SL}(2, \mathbb{Z}))` is $`\tau(n)`*: the space is
+the line $`\mathbb{C} \Delta`, on which $`T_n` is multiplication by $`\tau(n)`. -/
 theorem trace_heckeTCuspLevelOne_twelve_eq_coeff_discriminant (n : ℕ) [NeZero n] :
     LinearMap.trace ℂ _ (heckeTCuspLevelOne 12 n) =
       (qExpansion 1 ModularForm.discriminant).coeff n := by
@@ -348,10 +389,10 @@ theorem trace_heckeTCuspLevelOne_twelve_eq_coeff_discriminant (n : ℕ) [NeZero 
     Module.finrank_eq_of_rank_eq CuspForm.rank_eq_one_of_weight_eq_twelve, Nat.cast_one,
     smul_eq_mul, mul_one]
 
-/-- **The prime-power recurrence of the level-one Hecke operators**:
-`T_{p^{r+2}} = Tₚ T_{p^{r+1}} - p^{k-1} T_{p^r}` on `S_k(SL(2, ℤ))` for a prime `p`
-(Diamond–Shurman Proposition 5.3.1). Both sides act on each newform by the corresponding
-combination of its Fourier coefficients, which satisfy this recurrence. -/
+/-- *The prime-power recurrence of the level-one Hecke operators*:
+$`T_{p^{r+2}} = T_p T_{p^{r+1}} - p^{k-1} T_{p^r}` on $`S_k(\operatorname{SL}(2, \mathbb{Z}))` for a
+prime {lean}`p` (Diamond–Shurman Proposition 5.3.1). Both sides act on each newform by the
+corresponding combination of its Fourier coefficients, which satisfy this recurrence. -/
 theorem heckeTCuspLevelOne_prime_pow_add_two (k : ℤ) (p : ℕ) [Fact p.Prime] (r : ℕ) :
     heckeTCuspLevelOne k (p ^ (r + 2)) =
       heckeTCuspLevelOne k p * heckeTCuspLevelOne k (p ^ (r + 1)) -
@@ -365,10 +406,11 @@ theorem heckeTCuspLevelOne_prime_pow_add_two (k : ℤ) (p : ℕ) [Fact p.Prime] 
       one_mul] at h
     simp [heckeTCuspLevelOne_levelOneNewformBasis, h, smul_smul, sub_smul, mul_comm]
 
-/-- **`T_{p^j}` is a Dickson polynomial in `Tₚ`**: `T_{p^j} = E_j(Tₚ, p^{k-1})` on `S_k(SL(2, ℤ))`
-for a prime `p`, where `E_j = Polynomial.dickson 2 a j` is the Dickson polynomial of the second
-kind, `E₀ = 1`, `E₁ = X` and `E_{j+2} = X E_{j+1} - a E_j`. This solves the recurrence
-`heckeTCuspLevelOne_prime_pow_add_two`. -/
+/-- *$`T_{p^j}` is a Dickson polynomial in $`T_p`*: $`T_{p^j} = E_j(T_p, p^{k-1})` on
+$`S_k(\operatorname{SL}(2, \mathbb{Z}))` for a prime {lean}`p`, where
+$`E_j = \operatorname{dickson}(2, a, j)` ({name}`Polynomial.dickson`) is the Dickson polynomial of
+the second kind, $`E_0 = 1`, $`E_1 = X` and $`E_{j+2} = X E_{j+1} - a E_j`. This solves the
+recurrence {name}`heckeTCuspLevelOne_prime_pow_add_two`. -/
 theorem heckeTCuspLevelOne_prime_pow_eq_aeval_dickson (k : ℤ) (p : ℕ) [Fact p.Prime] (j : ℕ) :
     heckeTCuspLevelOne k (p ^ j) =
       Polynomial.aeval (heckeTCuspLevelOne k p) (Polynomial.dickson 2 ((p : ℂ) ^ (k - 1)) j) := by
@@ -379,9 +421,10 @@ theorem heckeTCuspLevelOne_prime_pow_eq_aeval_dickson (k : ℤ) (p : ℕ) [Fact 
     rw [heckeTCuspLevelOne_prime_pow_add_two, ih₀, ih₁]
     simp [Polynomial.dickson_add_two, Algebra.algebraMap_eq_smul_one]
 
-/-- **The trace of a power of `Tₚ`**: for a prime `p`, the trace of `Tₚᵐ` on `S_k(SL(2, ℤ))` is
-`∑_{2i ≤ m} (C(m, i) - C(m, i - 1)) p^{(k-1) i} tr(T_{p^{m-2i}})`, with `C(m, i - 1)` written
-`C(m, m + 1 - i)`, which is `0` at `i = 0`. -/
+/-- *The trace of a power of $`T_p`*: for a prime {lean}`p`, the trace of $`T_p^m` on
+$`S_k(\operatorname{SL}(2, \mathbb{Z}))` is
+$`\sum_{2i \le m} (C(m, i) - C(m, i - 1)) p^{(k-1) i} \operatorname{tr}(T_{p^{m-2i}})`, with
+$`C(m, i - 1)` written $`C(m, m + 1 - i)`, which is $`0` at $`i = 0`. -/
 theorem trace_pow_heckeTCuspLevelOne_eq_sum (k : ℤ) (p : ℕ) [Fact p.Prime] (m : ℕ) :
     LinearMap.trace ℂ _ (heckeTCuspLevelOne k p ^ m) =
       ∑ i ∈ Finset.range (m / 2 + 1), ((m.choose i : ℤ) - m.choose (m + 1 - i)) •
@@ -394,8 +437,8 @@ theorem trace_pow_heckeTCuspLevelOne_eq_sum (k : ℤ) (p : ℕ) [Fact p.Prime] (
   rw [map_zsmul, map_zsmul, map_mul, Polynomial.aeval_C, ← Algebra.smul_def,
     ← heckeTCuspLevelOne_prime_pow_eq_aeval_dickson, map_smul, smul_eq_mul]
 
-/-- **The trace of `Tₙ` on `S_k(SL(2, ℤ))` is the sum of the `n`-th Fourier coefficients of the
-level-one newforms.** -/
+/-- *The trace of $`T_n` on $`S_k(\operatorname{SL}(2, \mathbb{Z}))` is the sum of the {lean}`n`-th
+Fourier coefficients of the level-one newforms.* -/
 theorem trace_heckeTCuspLevelOne (k : ℤ) (n : ℕ) [NeZero n] :
     LinearMap.trace ℂ (CuspForm 𝒮ℒ k) (heckeTCuspLevelOne k n) =
       ∑ᶠ f : Newform 1 k, (qExpansion 1 f.toCuspForm).coeff n := by
@@ -405,11 +448,11 @@ theorem trace_heckeTCuspLevelOne (k : ℤ) (n : ℕ) [NeZero n] :
   refine Finset.sum_congr rfl fun f _ ↦ ?_
   simp [LinearMap.toMatrix_apply, heckeTCuspLevelOne_levelOneNewformBasis]
 
-/-- **Prime-Hecke invariant subspaces of `S_k(SL(2, ℤ))` contain every newform occurring in their
-elements.** Two distinct level-one newforms differ in their eigenvalue at some prime (strong
-multiplicity one, `Newform.eq_of_forall_prime_eigenvalue_eq`), so the joint prime-Hecke weights on
-`levelOneNewformBasis k` are injective and `Module.Basis.self_mem_of_repr_ne_zero_of_forall`
-clears extra coordinates. -/
+/-- *Prime-Hecke invariant subspaces of $`S_k(\operatorname{SL}(2, \mathbb{Z}))` contain every
+newform occurring in their elements.* Two distinct level-one newforms differ in their eigenvalue at
+some prime (strong multiplicity one, {name}`Newform.eq_of_forall_prime_eigenvalue_eq`), so the joint
+prime-Hecke weights on {lean}`levelOneNewformBasis k` are injective and
+{name}`Module.Basis.self_mem_of_repr_ne_zero_of_forall` clears extra coordinates. -/
 theorem levelOneNewformBasis_mem_of_forall_prime {k : ℤ} {W : Submodule ℂ (CuspForm 𝒮ℒ k)}
     (hW : ∀ p : Nat.Primes, ∀ g ∈ W, heckeTCuspLevelOne k p.val g ∈ W) {g : CuspForm 𝒮ℒ k}
     (hg : g ∈ W) {f : Newform 1 k} (hf : (levelOneNewformBasis k).repr g f ≠ 0) :
@@ -426,9 +469,10 @@ theorem levelOneNewformBasis_mem_of_forall_prime {k : ℤ} {W : Submodule ℂ (C
       exact congr_fun h ⟨p, hp⟩
   exact (levelOneNewformBasis k).self_mem_of_repr_ne_zero_of_forall hdiag hinj hW hg hf
 
-/-- **Injectivity criterion on `S_k(SL(2, ℤ))` via prime Hecke operators.** A semilinear map out of
-`CuspForm 𝒮ℒ k` whose kernel is stable under `heckeTCuspLevelOne k p` for every prime `p` and that
-vanishes on no basis vector of `levelOneNewformBasis k` is injective. -/
+/-- *Injectivity criterion on $`S_k(\operatorname{SL}(2, \mathbb{Z}))` via prime Hecke operators.* A
+semilinear map out of {lean}`CuspForm 𝒮ℒ k` whose kernel is stable under
+$`\operatorname{heckeTCuspLevelOne}(k, p)` for every prime $`p` and that vanishes on no basis vector
+of {lean}`levelOneNewformBasis k` is injective. -/
 theorem injective_of_heckeTCuspLevelOne_mem_ker {k : ℤ} {R M : Type*} [Semiring R]
     [AddCommMonoid M] [Module R M] {φ : ℂ →+* R} {L : CuspForm 𝒮ℒ k →ₛₗ[φ] M}
     (hker : ∀ p : Nat.Primes, ∀ g ∈ LinearMap.ker L, heckeTCuspLevelOne k p.val g ∈ LinearMap.ker L)
@@ -487,7 +531,7 @@ theorem qExpansion_coeff_one_ne_zero_of_forall_prime_heckeTCuspLevelOne (hf : f 
 
 include h in
 /-- The prime equations determine the action of every positive-index Hecke operator,
-with eigenvalue `a(n) / a(1)` for a nonzero form. The identity also holds for `f = 0`. -/
+with eigenvalue $`a(n) / a(1)` for a nonzero form. The identity also holds for $`f = 0`. -/
 theorem heckeTCuspLevelOne_eq_div_smul (n : ℕ) [NeZero n] :
     heckeTCuspLevelOne k n f =
       ((qExpansion 1 f).coeff n / (qExpansion 1 f).coeff 1) • f := by
@@ -507,9 +551,9 @@ namespace TauCeti
 
 /-! ### The normalized Eisenstein series as a Hecke eigenform -/
 
-/-- The first Fourier coefficient of `ModularForm.E hk` at even weight `k ≥ 4` is nonzero:
-all positive coefficients are multiples of it (`E_qExpansion_coeff`), and a nonzero modular form of
-nonzero weight cannot have all positive Fourier coefficients equal to zero. -/
+/-- The first Fourier coefficient of {lean}`ModularForm.E hk` at even weight $`k \ge 4` is nonzero:
+all positive coefficients are multiples of it ({name}`E_qExpansion_coeff`), and a nonzero modular
+form of nonzero weight cannot have all positive Fourier coefficients equal to zero. -/
 theorem qExpansion_coeff_one_E_ne_zero {k : ℕ} (hk : 3 ≤ k) (hk2 : Even k) :
     (qExpansion 1 (ModularForm.E hk)).coeff 1 ≠ 0 := by
   intro h1
@@ -519,9 +563,9 @@ theorem qExpansion_coeff_one_E_ne_zero {k : ℕ} (hk : 3 ≤ k) (hk2 : Even k) :
     one_pos one_mem_strictPeriods_SL (by omega) fun m hm ↦ ?_)
   rw [E_qExpansion_coeff hk hk2 m, ite_eq_right hm.ne', h1, zero_mul]
 
-/-- A level-one form `F` whose Fourier coefficients are `σ_{k-1}(m)` for `m ≥ 1` is an eigenvector
-of the Hecke operator `Tₙ` on the trivial-character space, with eigenvalue `σ_{k-1}(n)`: the
-coefficients are multiplicative and satisfy the prime-power recurrence. -/
+/-- A level-one form {lean}`F` whose Fourier coefficients are $`\sigma_{k-1}(m)` for $`m \ge 1` is
+an eigenvector of the Hecke operator $`T_n` on the trivial-character space, with eigenvalue
+$`\sigma_{k-1}(n)`: the coefficients are multiplicative and satisfy the prime-power recurrence. -/
 private lemma heckeRingHomCharSpace_heckeTCompositeGamma0_eq_smul_of_coeff {k : ℕ} (hk : 1 ≤ k)
     (n : ℕ) [NeZero n] (F : modFormCharSpace k (1 : (ZMod 1)ˣ →* ℂˣ))
     (hpos : ∀ {m : ℕ}, m ≠ 0 → (qExpansion 1 F.val).coeff m = (σ (k - 1) m : ℂ)) :
@@ -553,10 +597,11 @@ private lemma heckeRingHomCharSpace_heckeTCompositeGamma0_eq_smul_of_coeff {k : 
       hs (r + 1), hs r, hp1]
     ring
 
-/-- **The Hecke action on the normalized Eisenstein series `E_k`**: `Tₙ E_k = σ_{k-1}(n) • E_k` at
-every `n ≥ 1` (Serre, *A Course in Arithmetic*, VII.5.3; Diamond–Shurman, Proposition 5.2.3). For
-even weight `k` this says that `E_k` is a Hecke eigenform with eigenvalue `σ_{k-1}(n)`; at odd
-weight `E_k = 0`, so both sides vanish and the equation carries no eigenvalue content. -/
+/-- *The Hecke action on the normalized Eisenstein series $`E_k`*:
+$`T_n E_k = \sigma_{k-1}(n) \cdot E_k` at every $`n \ge 1` (Serre, _A Course in Arithmetic_,
+VII.5.3; Diamond–Shurman, Proposition 5.2.3). For even weight {lean}`k` this says that $`E_k` is a
+Hecke eigenform with eigenvalue $`\sigma_{k-1}(n)`; at odd weight $`E_k = 0`, so both sides vanish
+and the equation carries no eigenvalue content. -/
 theorem heckeTLevelOne_E {k : ℕ} (hk : 3 ≤ k) (n : ℕ) [NeZero n] :
     heckeTLevelOne k n (ModularForm.E hk) =
       (σ (k - 1) n : ℂ) • ModularForm.E hk := by
@@ -588,10 +633,11 @@ theorem heckeTLevelOne_E {k : ℕ} (hk : 3 ≤ k) (n : ℕ) [NeZero n] :
   rw [hG, map_smul, heig, Submodule.coe_smul, map_smul, hG] at hTG
   exact smul_right_injective _ (inv_ne_zero hc0) (hTG.trans (smul_comm _ _ _))
 
-/-! ### The cusp/Eisenstein decomposition and trace of `Tₙ` on `ModularForm 𝒮ℒ k` -/
+/-! ### The cusp/Eisenstein decomposition and trace of $`T_n` on {forward_lean}`ModularForm 𝒮ℒ k` -/
 
-/-- **For `k ≥ 3`, `M_k(SL(2, ℤ))` is the internal direct sum of `S_k(SL(2, ℤ))` and `ℂ · E_k`.**
-At odd weight all three spaces vanish. -/
+/-- *For $`k \ge 3`, $`M_k(\operatorname{SL}(2, \mathbb{Z}))` is the internal direct sum of
+$`S_k(\operatorname{SL}(2, \mathbb{Z}))` and $`\mathbb{C} \cdot E_k`.* At odd weight all three
+spaces vanish. -/
 theorem isCompl_cuspFormSubmodule_span_E {k : ℕ} (hk : 3 ≤ k) :
     IsCompl (ModularForm.cuspFormSubmodule 𝒮ℒ k) (ℂ ∙ ModularForm.E hk) := by
   -- at odd weight there are no modular forms, so any two submodules are complements
@@ -614,8 +660,8 @@ theorem isCompl_cuspFormSubmodule_span_E {k : ℕ} (hk : 3 ≤ k) :
         (qExpansion 1 f).coeff 0 • ModularForm.E hk,
         Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _), sub_add_cancel _ _⟩
 
-/-- **The trace of `Tₙ` on `M_k(SL(2, ℤ))` at even weight `k ≥ 4`** is the cusp-form trace plus
-`σ_{k-1}(n)`. -/
+/-- *The trace of $`T_n` on $`M_k(\operatorname{SL}(2, \mathbb{Z}))` at even weight $`k \ge 4`* is
+the cusp-form trace plus $`\sigma_{k-1}(n)`. -/
 theorem trace_heckeTLevelOne {k : ℕ} (hk : 3 ≤ k) (hk2 : Even k) (n : ℕ) [NeZero n] :
     LinearMap.trace ℂ (ModularForm 𝒮ℒ k) (heckeTLevelOne k n) =
       LinearMap.trace ℂ (CuspForm 𝒮ℒ k) (heckeTCuspLevelOne k n) + (σ (k - 1) n : ℂ) := by

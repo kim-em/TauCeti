@@ -16,113 +16,141 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Sqrt
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.ModularForms.DedekindEta.Basic
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Eta quotients: transformation under `Γ₀(N)` and orders at the cusps
+# Eta quotients: transformation under $`\Gamma_0(N)` and orders at the cusps
 
-For a level `N` and integer exponents `r_δ` indexed by the positive divisors `δ ∣ N`, the
-**eta quotient** is `f(τ) = ∏_{δ ∣ N} η(δ τ) ^ r_δ`. This file computes the expansion of `f`
-at every cusp in the local parameter of that cusp. For `σ = (a b; c d) ∈ SL(2, ℤ)`, representing
-the cusp `σ ∞ = a / c` of width `w = N / gcd(N, c²)` for `Γ₀(N)` (`TauCeti.cuspWidthGamma0`), with
-local parameter `q_w = e(τ / w)`,
+For a level $`N` and integer exponents $`r_{\delta}` indexed by the positive divisors
+$`\delta \mid N`, the *eta quotient* is
+$`f(\tau) = \prod_{\delta \mid N} \eta(\delta \tau)^r_{\delta}`. This file computes the expansion of
+$`f` at every cusp in the local parameter of that cusp. For
+$`\sigma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})`,
+representing the cusp $`\sigma \infty = a / c` of width $`w = N / \gcd(N, c^2)` for $`\Gamma_0(N)`
+({name}`TauCeti.cuspWidthGamma0`), with local parameter $`q_w = e(\tau / w)`,
 
-  `f(σ τ) = C · (√(c τ + d)) ^ (∑_δ r_δ) · e(L τ) · g(q_w)`,
+  $`f(\sigma \tau) = C \cdot (\sqrt{c \tau + d})^{\sum_{\delta} r_{\delta}} \cdot e(L \tau) \cdot g(q_w)`,
 
-with `C ≠ 0`, `e(x) = exp(2 π i x)`, the principal square root,
-`L = ∑_{δ ∣ N} gcd(δ, c)² r_δ / (24 δ)`, and `g` holomorphic and nonvanishing on the unit disc
-with `g(0) = 1`. Since `e(L τ) = exp(w L · 2 π i τ / w)` is the power `q_w ^ (w L)`, the order of
-`f` at the cusp `σ ∞` in its local parameter is `w L`. The exponents need not have even sum, so
-the weight `k = ½ ∑_δ r_δ` may be a half-integer, and `w L` need not be an integer. When `k` is an
-integer, `L` is the order at `i ∞` of `f ∣[k] σ`, in Mathlib's normalization
-`UpperHalfPlane.orderAtInfty`, and its sign decides whether `f ∣[k] σ` is bounded, or tends to
-zero, at `i ∞`: these are the cusp conditions that make an eta quotient a modular form or a cusp
-form. Moreover `f ∣[k] σ` is multiplied by `e(w L)` under
-`τ ↦ τ + w`; when `w L = n` is a natural number it has period `w`, and its `q`-expansion in `q_w`
-vanishes to order exactly `n`.
+with $`C \ne 0`, $`e(x) = \exp(2 \pi i x)`, the principal square root,
+$`L = \sum_{\delta \mid N} \gcd(\delta, c)^2 r_{\delta} / (24 \delta)`, and $`g` holomorphic and
+nonvanishing on the unit disc with $`g(0) = 1`. Since
+$`e(L \tau) = \exp(w L \cdot 2 \pi i \tau / w)` is the power $`q_w^{w L}`, the order of $`f` at the
+cusp $`\sigma \infty` in its local parameter is $`w L`. The exponents need not have even sum, so the
+weight $`k = \frac{1}{2} \sum_{\delta} r_{\delta}` may be a half-integer, and $`w L` need not be an
+integer. When $`k` is an integer, $`L` is the order at $`i \infty` of $`f \mid[k] \sigma`, in
+Mathlib's normalization {name}`UpperHalfPlane.orderAtInfty`, and its sign decides whether
+$`f \mid[k] \sigma` is bounded, or tends to zero, at $`i \infty`: these are the cusp conditions that
+make an eta quotient a modular form or a cusp form. Moreover $`f \mid[k] \sigma` is multiplied by
+$`e(w L)` under $`\tau \mapsto \tau + w`; when $`w L = n` is a natural number it has period $`w`,
+and its $`q`-expansion in $`q_w` vanishes to order exactly $`n`.
 
-For a cusp with denominator `d ∣ N` the file proves the arithmetic identity
+For a cusp with denominator $`d \mid N` the file proves the arithmetic identity
 
-  `w L = (N / 24) ∑_{δ ∣ N} gcd(d, δ)² r_δ / (gcd(d, N / d) d δ)`,
+  $`w L = (N / 24) \sum_{\delta \mid N} \gcd(d, \delta)^2 r_{\delta} / (\gcd(d, N / d) d \delta)`,
 
-whose right side is Ligozat's formula for the order of `f` at the cusp.
+whose right side is Ligozat's formula for the order of $`f` at the cusp.
 
-Each factor is treated separately. With `A = gcd(δ, c)`, the first column `(δ a, c)` of
-`diag(δ, 1) σ` has gcd `A`, so `diag(δ, 1) σ = σ' (A B; 0 δ / A)` with `σ' ∈ SL(2, ℤ)`, and the
-transformation law of `η` at `σ'` gives `η(δ σ τ) = C √(c τ + d) η(A (A τ + B) / δ)`. By the
-product formula `η(z) = e(z / 24) ∏_{n ≥ 1} (1 - e(z) ^ n)`, and since `e(A² τ / δ) = q_w ^ m` for
-the positive integer `m = w A² / δ` (`TauCeti.dvd_cuspWidthGamma0_mul_gcd_sq`), the factor
-`η(δ σ τ)` is `C' √(c τ + d) e(A² τ / (24 δ))` times the Euler product
-`∏_{n ≥ 1} (1 - (ζ q_w ^ m) ^ n)` for a constant `ζ` of norm one.
+Each factor is treated separately. With $`A = \gcd(\delta, c)`, the first column $`(\delta a, c)` of
+$`\operatorname{diag}(\delta, 1) \sigma` has gcd $`A`, so
+$`\operatorname{diag}(\delta, 1) \sigma = \sigma' \begin{pmatrix} A & B \\ 0 & \delta / A \end{pmatrix}`
+with $`\sigma' \in \operatorname{SL}(2, \mathbb{Z})`, and the transformation law of $`\eta` at
+$`\sigma'` gives $`\eta(\delta \sigma \tau) = C \sqrt{c \tau + d} \eta(A (A \tau + B) / \delta)`. By
+the product formula $`\eta(z) = e(z / 24) \prod_{n \ge 1} (1 - e(z)^n)`, and since
+$`e(A^2 \tau / \delta) = q_w^m` for the positive integer $`m = w A^2 / \delta`
+({name}`TauCeti.dvd_cuspWidthGamma0_mul_gcd_sq`), the factor $`\eta(\delta \sigma \tau)` is
+$`C' \sqrt{c \tau + d} e(A^2 \tau / (24 \delta))` times the Euler product
+$`\prod_{n \ge 1} (1 - (\zeta q_w^m)^n)` for a constant $`\zeta` of norm one.
 
-The file also proves the transformation of `f` under `Γ₀(N)`. For `γ = (a b; c d) ∈ Γ₀(N)` and
-`δ ∣ N`, the matrix `γ_δ = (a, δ b; c / δ, d) ∈ SL(2, ℤ)` is the conjugate of `γ` by `diag(δ, 1)`
-(`TauCeti.conjScaleGamma0`). It sends `δ τ` to `δ · γ τ` and has the same automorphy factor
-`c τ + d` at `δ τ` as `γ` at `τ`. By the transformation law of `η`,
-`η(δ · γ τ) = ε(γ_δ) √(c τ + d) η(δ τ)` (`TauCeti.ModularForm.eta_natCast_mul_smul`), so
-`f(γ τ) = (∏_δ ε(γ_δ) ^ {r_δ}) · √(c τ + d) ^ {∑_δ r_δ} · f(τ)`.
-When `∑_δ r_δ = 2 k` is even this is the slash relation `f ∣[k] γ = (∏_δ ε(γ_δ) ^ {r_δ}) • f`,
-and the multiplier `γ ↦ ∏_δ ε(γ_δ) ^ {r_δ}` is a character of `Γ₀(N)` with values in the 24th roots
-of unity. Evaluating it as a Kronecker symbol in `d` is the arithmetic half of the criterion of
-Newman, Gordon–Hughes and Ligozat, whose cusp conditions are the orders above.
+The file also proves the transformation of $`f` under $`\Gamma_0(N)`. For
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_0(N)` and $`\delta \mid N`, the
+matrix
+$`\gamma_{\delta} = \begin{pmatrix} a & \delta b \\ c / \delta & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})`
+is the conjugate of $`\gamma` by $`\operatorname{diag}(\delta, 1)`
+({name}`TauCeti.conjScaleGamma0`). It sends $`\delta \tau` to $`\delta \cdot \gamma \tau` and has
+the same automorphy factor $`c \tau + d` at $`\delta \tau` as $`\gamma` at $`\tau`. By the
+transformation law of $`\eta`,
+$`\eta(\delta \cdot \gamma \tau) = \varepsilon(\gamma_{\delta}) \sqrt{c \tau + d} \eta(\delta \tau)`
+({name}`TauCeti.ModularForm.eta_natCast_mul_smul`), so
+$`f(\gamma \tau) = \left(\prod_{\delta} \varepsilon(\gamma_{\delta})^{r_{\delta}}\right) \cdot \left(\sqrt{c \tau + d}\right)^{\sum_{\delta} r_{\delta}} \cdot f(\tau)`.
+When $`\sum_{\delta} r_{\delta} = 2 k` is even this is the slash relation
+$`f \mid[k] \gamma = \left(\prod_{\delta} \varepsilon(\gamma_{\delta})^{r_{\delta}}\right) \cdot f`,
+and the multiplier $`\gamma \mapsto \prod_{\delta} \varepsilon(\gamma_{\delta})^{r_{\delta}}` is a
+character of $`\Gamma_0(N)` with values in the 24th roots of unity. Evaluating it as a Kronecker
+symbol in $`d` is the arithmetic half of the criterion of Newman, Gordon–Hughes and Ligozat, whose
+cusp conditions are the orders above.
 
 ## Main definitions
 
-* `TauCeti.ModularForm.etaQuotient N r`: the eta quotient `∏_{δ ∣ N} η(δ τ) ^ r δ`.
-* `TauCeti.ModularForm.etaQuotientOrder N r c`: the order `L` at a cusp with denominator `c`.
-* `TauCeti.ModularForm.etaQuotientMultiplier N r γ`: the multiplier `∏_{δ ∣ N} ε(γ_δ) ^ {r δ}` at
-  `γ ∈ Γ₀(N)`.
+* {forward_lean}`TauCeti.ModularForm.etaQuotient N r`: the eta quotient
+  $`\prod_{\delta \mid N} \eta(\delta \tau)^r \delta`.
+* {forward_lean}`TauCeti.ModularForm.etaQuotientOrder N r c`: the order $`L` at a cusp with
+  denominator $`c`.
+* {forward_lean}`TauCeti.ModularForm.etaQuotientMultiplier N r γ`: the multiplier
+  $`\prod_{\delta \mid N} \varepsilon(\gamma_{\delta})^{r(\delta)}` at $`\gamma \in \Gamma_0(N)`.
 
 ## Main results
 
-* `TauCeti.ModularForm.etaQuotient_ne_zero`, `TauCeti.ModularForm.mdifferentiable_etaQuotient`:
-  an eta quotient is nonvanishing and holomorphic on the upper half-plane.
-* `TauCeti.ModularForm.exists_eta_natCast_mul_smul_eq`:
-  `η(δ σ τ) = C √(c τ + d) η(A (A τ + B) / δ)` with `A = gcd(δ, c)`.
-* `TauCeti.ModularForm.exists_etaQuotient_smul_eq_mul_comp_qParam`: the expansion of `f(σ τ)` in
-  the local parameter `q_w` of the cusp `σ ∞`.
-* `TauCeti.ModularForm.exists_tendsto_etaQuotient_smul_div`: the leading term of `f(σ τ)`.
-* `TauCeti.ModularForm.orderAtInfty_etaQuotient_slash`: `orderAtInfty (f ∣[k] σ) = L`.
-* `TauCeti.ModularForm.isBoundedAtImInfty_etaQuotient_slash_iff`,
-  `TauCeti.ModularForm.isZeroAtImInfty_etaQuotient_slash_iff`: `f ∣[k] σ` is bounded at `i ∞`
-  exactly when `0 ≤ L`, and tends to zero exactly when `0 < L`.
-* `TauCeti.ModularForm.natCast_div_gcd_mul_etaQuotientOrder`: `w L` equals Ligozat's expression.
-* `TauCeti.ModularForm.etaQuotient_slash_apply_cuspWidthGamma0_vadd`: `f ∣[k] σ` is multiplied by
-  `e(w L)` under `τ ↦ τ + w`.
-* `TauCeti.ModularForm.etaQuotient_slash_qExpansion_order`: when `m w L = n` is a natural
-  number, the `q`-expansion of `f ∣[k] σ` at width `m w` has order exactly `n`.
-* `TauCeti.ModularForm.orderAtCusp_etaQuotient_slash`: `TauCeti.orderAtCusp` equals `w L`
-  when the leading exponent in the doubled-width parameter is a natural number.
-* `TauCeti.ModularForm.orderAtCusp_etaQuotient_slash_of_dvd`: Ligozat’s divisor-sum formula
-  for `TauCeti.orderAtCusp` when the cusp denominator divides `N`.
-* `TauCeti.ModularForm.etaQuotientOrder_gcd`: `L` depends on `c` only through `gcd(N, c)`, so
-  `TauCeti.ModularForm.forall_etaQuotientOrder_iff` reduces a condition at every cusp to the
-  divisors of `N`.
-* `TauCeti.ModularForm.etaQuotient_add_intCast`: the translation law
-  `f(τ + n) = e^{π i n (∑_δ δ r_δ) / 12} f(τ)`.
-* `TauCeti.ModularForm.etaQuotient_smul`: the transformation of `f` under `γ ∈ Γ₀(N)`.
-* `TauCeti.ModularForm.etaQuotient_slash`: `f ∣[k] γ = (∏_δ ε(γ_δ) ^ {r_δ}) • f` when
-  `∑_δ r_δ = 2 k`.
-* `TauCeti.ModularForm.etaQuotientMultiplier_pow_twentyFour`,
-  `TauCeti.ModularForm.etaQuotientMultiplier_one`, `TauCeti.ModularForm.etaQuotientMultiplier_mul`:
-  the multiplier is a 24th root of unity, and multiplicative when `∑_δ r_δ` is even.
-* `TauCeti.ModularForm.etaQuotientMultiplier_negOne`,
-  `TauCeti.ModularForm.etaQuotientMultiplier_T_zpow`: the multiplier at `-1` is
-  `(-i) ^ {∑_δ r_δ}`, and at `Tⁿ` it is the factor of the translation law.
-* `TauCeti.ModularForm.etaQuotientMultiplier_eq_of_etaQuotient_smul_eq`: the multiplier is
-  determined by the transformation law at a single point; `etaQuotientMultiplier_ne_zero` and
-  `norm_etaQuotientMultiplier` record that it is a unit of norm one.
-* `TauCeti.ModularForm.etaQuotientMultiplier_cuspGeneratorGamma0`,
-  `TauCeti.ModularForm.etaQuotientMultiplier_cuspGeneratorGamma0_eq_one_iff`: the multiplier at the
-  generator of the stabilizer of the cusp `σ ∞` is `e(w L)`, so it is `1` exactly when `w L` is
-  an integer.
+* {forward}`TauCeti.ModularForm.etaQuotient_ne_zero`,
+  {forward}`TauCeti.ModularForm.mdifferentiable_etaQuotient`: an eta quotient is nonvanishing and
+  holomorphic on the upper half-plane.
+* {forward}`TauCeti.ModularForm.exists_eta_natCast_mul_smul_eq`:
+  $`\eta(\delta \sigma \tau) = C \sqrt{c \tau + d} \eta(A (A \tau + B) / \delta)` with
+  $`A = \gcd(\delta, c)`.
+* {forward}`TauCeti.ModularForm.exists_etaQuotient_smul_eq_mul_comp_qParam`: the expansion of
+  $`f(\sigma \tau)` in the local parameter $`q_w` of the cusp $`\sigma \infty`.
+* {forward}`TauCeti.ModularForm.exists_tendsto_etaQuotient_smul_div`: the leading term of
+  $`f(\sigma \tau)`.
+* {forward}`TauCeti.ModularForm.orderAtInfty_etaQuotient_slash`:
+  $`\operatorname{orderAtInfty}(f \mid[k] \sigma) = L`.
+* {forward}`TauCeti.ModularForm.isBoundedAtImInfty_etaQuotient_slash_iff`,
+  {forward}`TauCeti.ModularForm.isZeroAtImInfty_etaQuotient_slash_iff`: $`f \mid[k] \sigma` is
+  bounded at $`i \infty` exactly when $`0 \le L`, and tends to zero exactly when $`0 < L`.
+* {forward}`TauCeti.ModularForm.natCast_div_gcd_mul_etaQuotientOrder`: $`w L` equals Ligozat's
+  expression.
+* {forward}`TauCeti.ModularForm.etaQuotient_slash_apply_cuspWidthGamma0_vadd`: $`f \mid[k] \sigma`
+  is multiplied by $`e(w L)` under $`\tau \mapsto \tau + w`.
+* {forward}`TauCeti.ModularForm.etaQuotient_slash_qExpansion_order`: when $`m w L = n` is a natural
+  number, the $`q`-expansion of $`f \mid[k] \sigma` at width $`m w` has order exactly $`n`.
+* {forward}`TauCeti.ModularForm.orderAtCusp_etaQuotient_slash`: {name}`TauCeti.orderAtCusp` equals
+  $`w L` when the leading exponent in the doubled-width parameter is a natural number.
+* {forward}`TauCeti.ModularForm.orderAtCusp_etaQuotient_slash_of_dvd`: Ligozat’s divisor-sum formula
+  for {name}`TauCeti.orderAtCusp` when the cusp denominator divides $`N`.
+* {forward}`TauCeti.ModularForm.etaQuotientOrder_gcd`: $`L` depends on $`c` only through
+  $`\gcd(N, c)`, so {forward}`TauCeti.ModularForm.forall_etaQuotientOrder_iff` reduces a condition
+  at every cusp to the divisors of $`N`.
+* {forward}`TauCeti.ModularForm.etaQuotient_add_intCast`: the translation law
+  $`f(\tau + n) = e^{\pi i n (\sum_{\delta} \delta r_{\delta}) / 12} f(\tau)`.
+* {forward}`TauCeti.ModularForm.etaQuotient_smul`: the transformation of $`f` under
+  $`\gamma \in \Gamma_0(N)`.
+* {forward}`TauCeti.ModularForm.etaQuotient_slash`:
+  $`f \mid[k] \gamma = \left(\prod_{\delta} \varepsilon(\gamma_{\delta})^{r_{\delta}}\right) \cdot f`
+  when $`\sum_{\delta} r_{\delta} = 2 k`.
+* {forward}`TauCeti.ModularForm.etaQuotientMultiplier_pow_twentyFour`,
+  {forward}`TauCeti.ModularForm.etaQuotientMultiplier_one`,
+  {forward}`TauCeti.ModularForm.etaQuotientMultiplier_mul`: the multiplier is a 24th root of unity,
+  and multiplicative when $`\sum_{\delta} r_{\delta}` is even.
+* {forward}`TauCeti.ModularForm.etaQuotientMultiplier_negOne`,
+  {forward}`TauCeti.ModularForm.etaQuotientMultiplier_T_zpow`: the multiplier at $`-1` is
+  $`(-i)^{\sum_{\delta} r_{\delta}}`, and at $`T^n` it is the factor of the translation law.
+* {forward}`TauCeti.ModularForm.etaQuotientMultiplier_eq_of_etaQuotient_smul_eq`: the multiplier is
+  determined by the transformation law at a single point;
+  {forward (full := TauCeti.ModularForm.etaQuotientMultiplier_ne_zero)}`etaQuotientMultiplier_ne_zero`
+  and {forward (full := TauCeti.ModularForm.norm_etaQuotientMultiplier)}`norm_etaQuotientMultiplier`
+  record that it is a unit of norm one.
+* {forward}`TauCeti.ModularForm.etaQuotientMultiplier_cuspGeneratorGamma0`,
+  {forward}`TauCeti.ModularForm.etaQuotientMultiplier_cuspGeneratorGamma0_eq_one_iff`: the
+  multiplier at the generator of the stabilizer of the cusp $`\sigma \infty` is $`e(w L)`, so it is
+  $`1` exactly when $`w L` is an integer.
 
 ## References
 
-* K. Ono, *The Web of Modularity*, Theorems 1.64 and 1.65.
-* G. Ligozat, *Courbes modulaires de genre 1*, Bull. Soc. Math. France Mém. **43** (1975).
-* J. Rouse and J. J. Webb, *On spaces of modular forms spanned by eta-quotients*,
-  Adv. Math. **272** (2015), §1.
-* T. M. Apostol, *Modular Functions and Dirichlet Series in Number Theory*, 2nd ed., GTM 41,
+* K. Ono, _The Web of Modularity_, Theorems 1.64 and 1.65.
+* G. Ligozat, _Courbes modulaires de genre 1_, Bull. Soc. Math. France Mém. *43* (1975).
+* J. Rouse and J. J. Webb, _On spaces of modular forms spanned by eta-quotients_,
+  Adv. Math. *272* (2015), §1.
+* T. M. Apostol, _Modular Functions and Dirichlet Series in Number Theory_, 2nd ed., GTM 41,
   Theorem 3.4.
 -/
 
@@ -134,10 +162,12 @@ open scoped Real ModularForm MatrixGroups UpperHalfPlane Manifold
 
 namespace TauCeti.ModularForm
 
-/-! ### `η(δ τ)` at an arbitrary cusp -/
+/-! ### $`\eta(\delta \tau)` at an arbitrary cusp -/
 
-/-- The integer data of the factorization `diag(δ, 1) σ = σ' (A B; 0 D)`: with `A = gcd(δ, c)`,
-`δ = A D` with `D > 0`, `c = A c'`, and Bézout coefficients `A = δ x + c y`. -/
+/-- The integer data of the factorization
+$`\operatorname{diag}(\delta, 1) \sigma = \sigma' \begin{pmatrix} A & B \\ 0 & D \end{pmatrix}`:
+with $`A = \gcd(\delta, c)`, $`\delta = A D` with $`D > 0`, $`c = A c'`, and Bézout coefficients
+$`A = \delta x + c y`. -/
 private theorem exists_gcd_decomposition (δ : ℕ) [NeZero δ] (c : ℤ) :
     ∃ D c' x y : ℤ, 0 < D ∧ (δ : ℤ) = Nat.gcd δ c.natAbs * D ∧
       c = Nat.gcd δ c.natAbs * c' ∧ (Nat.gcd δ c.natAbs : ℤ) = δ * x + c * y := by
@@ -150,8 +180,9 @@ private theorem exists_gcd_decomposition (δ : ℕ) [NeZero δ] (c : ℤ) :
   rw [hAg]
   exact Int.gcd_eq_gcd_ab δ c
 
-/-- The automorphy factor of `σ' = (D a, x δ b - y; c', x d)` at `w = A (A τ + y d) / δ` is
-`(c τ + d) / D`. -/
+/-- The automorphy factor of
+$`\sigma' = \begin{pmatrix} D a & x \delta b - y \\ c' & x d \end{pmatrix}` at
+$`w = A (A \tau + y d) / \delta` is $`(c \tau + d) / D`. -/
 private theorem denom_eq_of_gcd_decomposition {A D δ c c' d x y τ : ℂ} (hδ : δ = A * D)
     (hc : c = A * c') (hbez : A = δ * x + c * y) (hA : A ≠ 0) (hD : D ≠ 0) :
     c' * (A * (A * τ + y * d) / δ) + x * d = D⁻¹ * (c * τ + d) := by
@@ -159,7 +190,8 @@ private theorem denom_eq_of_gcd_decomposition {A D δ c c' d x y τ : ℂ} (hδ 
   field_simp
   linear_combination (-(τ * c) - d) * hδ + (-(τ * A * D) - D * d * y) * hc - D * d * hbez
 
-/-- `σ' = (D a, x δ b - y; c', x d)` maps `w = A (A τ + y d) / δ` to `δ σ τ`. -/
+/-- $`\sigma' = \begin{pmatrix} D a & x \delta b - y \\ c' & x d \end{pmatrix}` maps
+$`w = A (A \tau + y d) / \delta` to $`\delta \sigma \tau`. -/
 private theorem smul_eq_of_gcd_decomposition {A D δ a b c d x y τ : ℂ} (hδ : δ = A * D)
     (hbez : A = δ * x + c * y) (hdet : a * d - b * c = 1) (hA : A ≠ 0)
     (hD : D ≠ 0) (hj : c * τ + d ≠ 0) :
@@ -171,9 +203,11 @@ private theorem smul_eq_of_gcd_decomposition {A D δ a b c d x y τ : ℂ} (hδ 
   linear_combination (-(a * τ * (δ + A * D)) - δ * b - D * a * y * d) * hδ +
     (D * δ * y) * hdet - (D * δ * b) * hbez
 
-/-- **`η(δ τ)` at the cusp `σ ∞`.** For `δ ≥ 1` and `σ = (a b; c d) ∈ SL(2, ℤ)`, put
-`A = gcd(δ, c)`. Then `η(δ σ τ) = C √(c τ + d) η(A (A τ + B) / δ)` on the upper half-plane, for
-some nonzero constant `C` and integer `B`, with the principal square root. -/
+/-- *$`\eta(\delta \tau)` at the cusp $`\sigma \infty`.* For $`\delta \ge 1` and
+$`\sigma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})`, put
+$`A = \gcd(\delta, c)`. Then
+$`\eta(\delta \sigma \tau) = C \sqrt{c \tau + d} \eta(A (A \tau + B) / \delta)` on the upper
+half-plane, for some nonzero constant $`C` and integer $`B`, with the principal square root. -/
 theorem exists_eta_natCast_mul_smul_eq (δ : ℕ) [NeZero δ] (σ : SL(2, ℤ)) :
     ∃ (C : ℂ) (B : ℤ), C ≠ 0 ∧ ∀ τ : ℍ,
       η (δ * ((σ • τ : ℍ) : ℂ)) = C * Complex.sqrt ((σ 1 0 : ℂ) * τ + σ 1 1) *
@@ -221,11 +255,12 @@ theorem exists_eta_natCast_mul_smul_eq (δ : ℕ) [NeZero δ] (σ : SL(2, ℤ)) 
   rw [← hsmul, eta_smul σ' w, hden, hsqrt, hwC]
   ring
 
-/-- **`η(δ τ)` in the local parameter of the cusp `σ ∞`.** For `δ ∣ N` and
-`σ = (a b; c d) ∈ SL(2, ℤ)`, let `w = cuspWidthGamma0 N σ` be the width of the cusp `σ ∞` of
-`Γ₀(N)`, `q_w = e(τ / w)` its local parameter and `A = gcd(δ, c)`. Then
-`η(δ σ τ) = C √(c τ + d) e(A² τ / (24 δ)) ∏_{n ≥ 1} (1 - (ζ q_w ^ m) ^ n)` for some `C ≠ 0`, some
-`ζ` of norm one and the positive integer `m = w A² / δ`. -/
+/-- *$`\eta(\delta \tau)` in the local parameter of the cusp $`\sigma \infty`.* For $`\delta \mid N`
+and $`\sigma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})`,
+let {forward_lean}`w = cuspWidthGamma0 N σ` be the width of the cusp $`\sigma \infty` of
+$`\Gamma_0(N)`, $`q_w = e(\tau / w)` its local parameter and $`A = \gcd(\delta, c)`. Then
+$`\eta(\delta \sigma \tau) = C \sqrt{c \tau + d} e(A^2 \tau / (24 \delta)) \prod_{n \ge 1} (1 - (\zeta q_w^m)^n)`
+for some $`C \ne 0`, some $`\zeta` of norm one and the positive integer $`m = w A^2 / \delta`. -/
 private theorem exists_eta_natCast_mul_smul_eq_tprod {N δ : ℕ} (hδ : δ ∈ N.divisors)
     (σ : SL(2, ℤ)) :
     ∃ (C ζ : ℂ) (m : ℕ), C ≠ 0 ∧ ‖ζ‖ = 1 ∧ m ≠ 0 ∧ ∀ τ : ℍ,
@@ -274,7 +309,8 @@ private theorem exists_eta_natCast_mul_smul_eq_tprod {N δ : ℕ} (hδ : δ ∈ 
 
 /-! ### Eta quotients -/
 
-/-- The **eta quotient** `∏_{δ ∣ N} η(δ τ) ^ r δ` of level `N` with integer exponents `r δ`. -/
+/-- The *eta quotient* $`\prod_{\delta \mid N} \eta(\delta \tau)^r \delta` of level {lean}`N` with
+integer exponents $`r \delta`. -/
 noncomputable def etaQuotient (N : ℕ) (r : ℕ → ℤ) (τ : ℂ) : ℂ :=
   ∏ δ ∈ N.divisors, η (δ * τ) ^ r δ
 
@@ -303,8 +339,9 @@ theorem mdifferentiable_etaQuotient (N : ℕ) (r : ℕ → ℤ) :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun τ : ℍ ↦ etaQuotient N r τ) := fun τ ↦
   (differentiableAt_etaQuotient N r τ.im_pos).mdifferentiableAt.comp τ τ.mdifferentiable_coe
 
-/-- **The translation law of an eta quotient**:
-`f(τ + n) = e^{π i n (∑_{δ ∣ N} δ r_δ) / 12} f(τ)` for every integer `n`. -/
+/-- *The translation law of an eta quotient*:
+$`f(\tau + n) = e^{\pi i n (\sum_{\delta \mid N} \delta r_{\delta}) / 12} f(\tau)` for every integer
+{lean}`n`. -/
 theorem etaQuotient_add_intCast (N : ℕ) (r : ℕ → ℤ) (τ : ℂ) (n : ℤ) :
     etaQuotient N r (τ + n) =
       cexp (π * I * n * (∑ δ ∈ N.divisors, (δ * r δ : ℤ)) / 12) * etaQuotient N r τ := by
@@ -320,13 +357,16 @@ theorem etaQuotient_add_intCast (N : ℕ) (r : ℕ → ℤ) (τ : ℂ) (n : ℤ)
   simp only [etaQuotient_apply, h, Finset.prod_mul_distrib, ← Complex.exp_sum, Int.cast_sum,
     Finset.mul_sum, Finset.sum_div]
 
-/-- **The order of an eta quotient at a cusp**, `∑_{δ ∣ N} gcd(δ, c)² r δ / (24 δ)`. For
-`σ ∈ SL(2, ℤ)` with lower-left entry `c` it is the order at `i ∞`, in the parameter `e(τ)`, of
-`etaQuotient N r` transported by `σ` (`orderAtInfty_etaQuotient_slash`); this is the order of
-`etaQuotient N r` at the cusp `σ ∞`. With `w = N / gcd(N, c²)` the width of that cusp of `Γ₀(N)`,
-`w` times this is the order in the local parameter `e(τ / w)`
-(`exists_etaQuotient_smul_eq_mul_comp_qParam`, `etaQuotient_slash_qExpansion_order`), and for
-`c ∣ N` it equals Ligozat's expression (`natCast_div_gcd_mul_etaQuotientOrder`). -/
+/-- *The order of an eta quotient at a cusp*,
+$`\sum_{\delta \mid N} \gcd(\delta, c)^2 r \delta / (24 \delta)`. For
+$`\sigma \in \operatorname{SL}(2, \mathbb{Z})` with lower-left entry {lean}`c` it is the order at
+$`i \infty`, in the parameter $`e(\tau)`, of {lean}`etaQuotient N r` transported by $`\sigma`
+({forward}`orderAtInfty_etaQuotient_slash`); this is the order of {lean}`etaQuotient N r` at the
+cusp $`\sigma \infty`. With $`w = N / \gcd(N, c^2)` the width of that cusp of $`\Gamma_0(N)`, $`w`
+times this is the order in the local parameter $`e(\tau / w)`
+({forward}`exists_etaQuotient_smul_eq_mul_comp_qParam`,
+{forward}`etaQuotient_slash_qExpansion_order`), and for $`c \mid N` it equals Ligozat's expression
+({forward}`natCast_div_gcd_mul_etaQuotientOrder`). -/
 def etaQuotientOrder (N : ℕ) (r : ℕ → ℤ) (c : ℤ) : ℚ :=
   ∑ δ ∈ N.divisors, (Nat.gcd δ c.natAbs ^ 2 * r δ : ℚ) / (24 * δ)
 
@@ -334,7 +374,8 @@ theorem etaQuotientOrder_def (N : ℕ) (r : ℕ → ℤ) (c : ℤ) :
     etaQuotientOrder N r c = ∑ δ ∈ N.divisors, (Nat.gcd δ c.natAbs ^ 2 * r δ : ℚ) / (24 * δ) :=
   (rfl)
 
-/-- At the cusp `∞ = 1 / 0`, the order of `∏_{δ ∣ N} η(δ τ) ^ r δ` is `∑_{δ ∣ N} δ r δ / 24`. -/
+/-- At the cusp $`\infty = 1 / 0`, the order of $`\prod_{\delta \mid N} \eta(\delta \tau)^r \delta`
+is $`\sum_{\delta \mid N} \delta r \delta / 24`. -/
 @[simp]
 theorem etaQuotientOrder_zero (N : ℕ) (r : ℕ → ℤ) :
     etaQuotientOrder N r 0 = ∑ δ ∈ N.divisors, (δ * r δ : ℚ) / 24 := by
@@ -343,8 +384,8 @@ theorem etaQuotientOrder_zero (N : ℕ) (r : ℕ → ℤ) :
   rw [Int.natAbs_zero, Nat.gcd_zero_right]
   field_simp
 
-/-- The order of an eta quotient at a cusp depends on its denominator `c` only through
-`gcd(N, c)`, a divisor of `N` when `N ≠ 0`. -/
+/-- The order of an eta quotient at a cusp depends on its denominator {lean}`c` only through
+$`\gcd(N, c)`, a divisor of {lean}`N` when $`N \ne 0`. -/
 theorem etaQuotientOrder_gcd (N : ℕ) (r : ℕ → ℤ) (c : ℤ) :
     etaQuotientOrder N r (N.gcd c.natAbs) = etaQuotientOrder N r c := by
   simp only [etaQuotientOrder_def, Int.natAbs_natCast]
@@ -352,19 +393,22 @@ theorem etaQuotientOrder_gcd (N : ℕ) (r : ℕ → ℤ) (c : ℤ) :
   rw [← Nat.gcd_assoc, Nat.gcd_eq_left (Nat.dvd_of_mem_divisors hδ)]
 
 /-- A property of the order of an eta quotient holds at every cusp exactly when it holds at the
-divisors of `N`, since the order at `c` is the order at `gcd(N, c)` (`etaQuotientOrder_gcd`). -/
+divisors of {lean}`N`, since the order at $`c` is the order at $`\gcd(N, c)`
+({name}`etaQuotientOrder_gcd`). -/
 theorem forall_etaQuotientOrder_iff (N : ℕ) [NeZero N] (r : ℕ → ℤ) {p : ℚ → Prop} :
     (∀ c : ℤ, p (etaQuotientOrder N r c)) ↔ ∀ d ∈ N.divisors, p (etaQuotientOrder N r d) := by
   refine ⟨fun h d _ ↦ h d, fun h c ↦ ?_⟩
   rw [← etaQuotientOrder_gcd]
   exact h _ (Nat.mem_divisors.mpr ⟨Nat.gcd_dvd_left _ _, NeZero.ne N⟩)
 
-/-- **Ligozat's formula**, as an identity in `ℚ`. For `d ∣ N` and `w = N / gcd(N, d²)`,
-`w · etaQuotientOrder N r d = (N / 24) ∑_{δ ∣ N} gcd(d, δ)² r δ / (gcd(d, N / d) d δ)`.
+/-- *Ligozat's formula*, as an identity in $`\mathbb{Q}`. For $`d \mid N` and
+$`w = N / \gcd(N, d^2)`,
+$`w \cdot \operatorname{etaQuotientOrder}(N, r, d) = (N / 24) \sum_{\delta \mid N} \gcd(d, \delta)^2 r(\delta) / (\gcd(d, N / d) d \delta)`.
 
-Here `w` is the width `TauCeti.cuspWidthGamma0` of a cusp `a / d` of `Γ₀(N)`, and the left side
-is the order of `∏_{δ ∣ N} η(δ τ) ^ r δ` at that cusp in its local parameter `e(τ / w)`
-(`exists_etaQuotient_smul_eq_mul_comp_qParam`, `etaQuotient_slash_qExpansion_order`). -/
+Here $`w` is the width {name}`TauCeti.cuspWidthGamma0` of a cusp $`a / d` of $`\Gamma_0(N)`, and the
+left side is the order of $`\prod_{\delta \mid N} \eta(\delta \tau)^r \delta` at that cusp in its
+local parameter $`e(\tau / w)` ({forward}`exists_etaQuotient_smul_eq_mul_comp_qParam`,
+{forward}`etaQuotient_slash_qExpansion_order`). -/
 theorem natCast_div_gcd_mul_etaQuotientOrder (N : ℕ) (r : ℕ → ℤ) {d : ℕ} (hd : d ∣ N) :
     ((N / Nat.gcd N (d ^ 2) : ℕ) : ℚ) * etaQuotientOrder N r d = N / 24 *
       ∑ δ ∈ N.divisors, (Nat.gcd d δ ^ 2 * r δ : ℚ) / (Nat.gcd d (N / d) * d * δ) := by
@@ -385,17 +429,19 @@ theorem natCast_div_gcd_mul_etaQuotientOrder (N : ℕ) (r : ℕ → ℤ) {d : �
   push_cast
   field_simp
 
-/-- **An eta quotient in the local parameter of a cusp.** For `σ = (a b; c d) ∈ SL(2, ℤ)`, let
-`w = cuspWidthGamma0 N σ` be the width of the cusp `σ ∞` of `Γ₀(N)` and `q_w = e(τ / w)` its
-local parameter, where `e(x) = exp(2 π i x)`. Then
+/-- *An eta quotient in the local parameter of a cusp.* For
+$`\sigma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})`, let
+{forward_lean}`w = cuspWidthGamma0 N σ` be the width of the cusp $`\sigma \infty` of $`\Gamma_0(N)`
+and $`q_w = e(\tau / w)` its local parameter, where $`e(x) = \exp(2 \pi i x)`. Then
 
-  `f(σ τ) = C (√(c τ + d)) ^ (∑_δ r δ) e(L τ) g(q_w)`
+  $`f(\sigma \tau) = C (\sqrt{c \tau + d})^{\sum_{\delta} r \delta} e(L \tau) g(q_w)`
 
-for `f = etaQuotient N r`, `L = etaQuotientOrder N r c`, some `C ≠ 0` and some `g` holomorphic and
-nonvanishing on the unit disc with `g(0) = 1`. Since `e(L τ) = exp(w L · 2 π i τ / w)` is the
-power `q_w ^ (w L)`, the order of `f` at `σ ∞` in the local parameter `q_w` is `w L`, which for
-`c ∣ N` is Ligozat's expression of `natCast_div_gcd_mul_etaQuotientOrder`. No parity or congruence
-condition on the exponents is needed, and `w L` need not be an integer. -/
+for {forward_lean}`f = etaQuotient N r`, {forward_lean}`L = etaQuotientOrder N r c`, some $`C \ne 0`
+and some $`g` holomorphic and nonvanishing on the unit disc with $`g(0) = 1`. Since
+$`e(L \tau) = \exp(w L \cdot 2 \pi i \tau / w)` is the power $`q_w^{w L}`, the order of $`f` at
+$`\sigma \infty` in the local parameter $`q_w` is $`w L`, which for $`c \mid N` is Ligozat's
+expression of {name}`natCast_div_gcd_mul_etaQuotientOrder`. No parity or congruence condition on the
+exponents is needed, and $`w L` need not be an integer. -/
 theorem exists_etaQuotient_smul_eq_mul_comp_qParam (N : ℕ) (r : ℕ → ℤ) (σ : SL(2, ℤ)) :
     ∃ (C : ℂ) (g : ℂ → ℂ), C ≠ 0 ∧ DifferentiableOn ℂ g (Metric.ball 0 1) ∧ g 0 = 1 ∧
       (∀ q ∈ Metric.ball (0 : ℂ) 1, g q ≠ 0) ∧ ∀ τ : ℍ,
@@ -438,9 +484,11 @@ theorem exists_etaQuotient_smul_eq_mul_comp_qParam (N : ℕ) (r : ℕ → ℤ) (
   refine Finset.prod_congr rfl fun δ hδ ↦ ?_
   rw [hfac δ hδ τ, mul_zpow, mul_zpow, mul_zpow]
 
-/-- **The leading term of an eta quotient at a cusp.** For `σ = (a b; c d) ∈ SL(2, ℤ)`,
-`f(σ τ) ~ C (√(c τ + d)) ^ (∑_δ r δ) e(L τ)` as `Im τ → ∞` for some `C ≠ 0`, where
-`f = etaQuotient N r`, `e(x) = exp(2 π i x)` and `L = etaQuotientOrder N r c`. -/
+/-- *The leading term of an eta quotient at a cusp.* For
+$`\sigma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{Z})`,
+$`f(\sigma \tau) \sim C \left(\sqrt{c \tau + d}\right)^{\sum_{\delta} r(\delta)} e(L \tau)` as
+$`\operatorname{Im} \tau \to \infty` for some $`C \ne 0`, where {forward_lean}`f = etaQuotient N r`,
+$`e(x) = \exp(2 \pi i x)` and {forward_lean}`L = etaQuotientOrder N r c`. -/
 theorem exists_tendsto_etaQuotient_smul_div (N : ℕ) (r : ℕ → ℤ) (σ : SL(2, ℤ)) :
     ∃ C : ℂ, C ≠ 0 ∧ Tendsto (fun τ : ℍ ↦ etaQuotient N r (σ • τ : ℍ) /
       (Complex.sqrt ((σ 1 0 : ℂ) * τ + σ 1 1) ^ (∑ δ ∈ N.divisors, r δ) *
@@ -462,8 +510,9 @@ theorem exists_tendsto_etaQuotient_smul_div (N : ℕ) (r : ℕ → ℤ) (σ : SL
   rw [Function.comp_apply, h τ]
   field_simp
 
-/-- `τ ↦ f(σ τ) / (√(c τ + d)) ^ (∑_δ r δ)` is comparable to `e^{-2 π L Im τ}` at `i ∞`, where
-`f = etaQuotient N r` and `L = etaQuotientOrder N r c`. -/
+/-- $`\tau \mapsto f(\sigma \tau) / (\sqrt{c \tau + d})^{\sum_{\delta} r \delta}` is comparable to
+$`e^{-2 \pi L \operatorname{Im} \tau}` at $`i \infty`, where {forward_lean}`f = etaQuotient N r` and
+{forward_lean}`L = etaQuotientOrder N r c`. -/
 private theorem isTheta_etaQuotient_smul_div (N : ℕ) (r : ℕ → ℤ) (σ : SL(2, ℤ)) :
     (fun τ : ℍ ↦ etaQuotient N r (σ • τ : ℍ) /
       Complex.sqrt ((σ 1 0 : ℂ) * τ + σ 1 1) ^ (∑ δ ∈ N.divisors, r δ)) =Θ[atImInfty]
@@ -478,8 +527,9 @@ private theorem isTheta_etaQuotient_smul_div (N : ℕ) (r : ℕ → ℤ) (σ : S
     zero_add, UpperHalfPlane.coe_im, zero_sub, neg_inj]
   ring
 
-/-- For integral `k` with `∑_δ r δ = 2 k`, `etaQuotient N r ∣[k] σ` is
-`τ ↦ f(σ τ) / (√(c τ + d)) ^ (∑_δ r δ)`. -/
+/-- For integral {lean}`k` with $`\sum_{\delta} r \delta = 2 k`,
+$`\operatorname{etaQuotient}(N, r) \mid[k] \sigma` is
+$`\tau \mapsto f(\sigma \tau) / (\sqrt{c \tau + d})^{\sum_{\delta} r \delta}`. -/
 private theorem etaQuotient_slash_eq (N : ℕ) (r : ℕ → ℤ) {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (σ : SL(2, ℤ)) :
     (fun τ : ℍ ↦ etaQuotient N r τ) ∣[k] σ = fun τ : ℍ ↦ etaQuotient N r (σ • τ : ℍ) /
@@ -489,9 +539,10 @@ private theorem etaQuotient_slash_eq (N : ℕ) (r : ℕ → ℤ) {k : ℤ}
     div_eq_mul_inv]
   simp [UpperHalfPlane.denom]
 
-/-- **The order of an eta quotient at a cusp.** For integral `k` with `∑_δ r δ = 2 k` and
-`σ ∈ SL(2, ℤ)` with lower-left entry `c`, the order at `i ∞` of `etaQuotient N r ∣[k] σ` is
-`∑_{δ ∣ N} gcd(δ, c)² r δ / (24 δ)`. -/
+/-- *The order of an eta quotient at a cusp.* For integral {lean}`k` with
+$`\sum_{\delta} r \delta = 2 k` and $`\sigma \in \operatorname{SL}(2, \mathbb{Z})` with lower-left
+entry $`c`, the order at $`i \infty` of $`\operatorname{etaQuotient}(N, r) \mid[k] \sigma` is
+$`\sum_{\delta \mid N} \gcd(\delta, c)^2 r \delta / (24 \delta)`. -/
 theorem orderAtInfty_etaQuotient_slash (N : ℕ) (r : ℕ → ℤ) {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (σ : SL(2, ℤ)) :
     orderAtInfty ((fun τ : ℍ ↦ etaQuotient N r τ) ∣[k] σ) =
@@ -499,8 +550,9 @@ theorem orderAtInfty_etaQuotient_slash (N : ℕ) (r : ℕ → ℤ) {k : ℤ}
   rw [etaQuotient_slash_eq N r hk σ]
   exact UpperHalfPlane.orderAtInfty_eq_of_isTheta (isTheta_etaQuotient_smul_div N r σ)
 
-/-- For integral `k` with `∑_δ r δ = 2 k`, `etaQuotient N r ∣[k] σ` is bounded at `i ∞` exactly
-when the order of the eta quotient at the cusp `σ ∞` is nonnegative. -/
+/-- For integral {lean}`k` with $`\sum_{\delta} r \delta = 2 k`,
+$`\operatorname{etaQuotient}(N, r) \mid[k] \sigma` is bounded at $`i \infty` exactly when the order
+of the eta quotient at the cusp $`\sigma \infty` is nonnegative. -/
 theorem isBoundedAtImInfty_etaQuotient_slash_iff (N : ℕ) (r : ℕ → ℤ) {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (σ : SL(2, ℤ)) :
     IsBoundedAtImInfty ((fun τ : ℍ ↦ etaQuotient N r τ) ∣[k] σ) ↔
@@ -515,8 +567,9 @@ theorem isBoundedAtImInfty_etaQuotient_slash_iff (N : ℕ) (r : ℕ → ℤ) {k 
   have := τ.im_pos
   positivity
 
-/-- For integral `k` with `∑_δ r δ = 2 k`, `etaQuotient N r ∣[k] σ` tends to zero at `i ∞`
-exactly when the order of the eta quotient at the cusp `σ ∞` is positive. -/
+/-- For integral {lean}`k` with $`\sum_{\delta} r \delta = 2 k`,
+$`\operatorname{etaQuotient}(N, r) \mid[k] \sigma` tends to zero at $`i \infty` exactly when the
+order of the eta quotient at the cusp $`\sigma \infty` is positive. -/
 theorem isZeroAtImInfty_etaQuotient_slash_iff (N : ℕ) (r : ℕ → ℤ) {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (σ : SL(2, ℤ)) :
     IsZeroAtImInfty ((fun τ : ℍ ↦ etaQuotient N r τ) ∣[k] σ) ↔
@@ -540,11 +593,12 @@ theorem isZeroAtImInfty_etaQuotient_slash_iff (N : ℕ) (r : ℕ → ℤ) {k : �
 
 /-! ### The local parameter of a cusp -/
 
-/-- **The translation law of an eta quotient at a cusp.** For integral `k` with
-`∑_δ r δ = 2 k`, translating by the width `w` of the cusp `σ ∞` of `Γ₀(N)` multiplies
-`etaQuotient N r ∣[k] σ` by `e(w L)`, where `L = etaQuotientOrder N r c` and
-`e(x) = exp(2 π i x)`. In particular `etaQuotient N r ∣[k] σ` has period `w` when the order `w L`
-of the eta quotient in the local parameter `e(τ / w)` is an integer. -/
+/-- *The translation law of an eta quotient at a cusp.* For integral {lean}`k` with
+$`\sum_{\delta} r \delta = 2 k`, translating by the width $`w` of the cusp $`\sigma \infty` of
+$`\Gamma_0(N)` multiplies $`\operatorname{etaQuotient}(N, r) \mid[k] \sigma` by $`e(w L)`, where
+{forward_lean}`L = etaQuotientOrder N r c` and $`e(x) = \exp(2 \pi i x)`. In particular
+$`\operatorname{etaQuotient}(N, r) \mid[k] \sigma` has period $`w` when the order $`w L` of the eta
+quotient in the local parameter $`e(\tau / w)` is an integer. -/
 theorem etaQuotient_slash_apply_cuspWidthGamma0_vadd (N : ℕ) (r : ℕ → ℤ) {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (σ : SL(2, ℤ)) (τ : ℍ) :
     ((fun τ : ℍ ↦ etaQuotient N r τ) ∣[k] σ) ((cuspWidthGamma0 N σ : ℝ) +ᵥ τ) =
@@ -569,7 +623,7 @@ theorem etaQuotient_slash_apply_cuspWidthGamma0_vadd (N : ℕ) (r : ℕ → ℤ)
   rw [h, h, hq, he]
   field_simp
 
-/-- Translating by `j` cusp widths multiplies the slashed eta quotient by the corresponding
+/-- Translating by {lean}`j` cusp widths multiplies the slashed eta quotient by the corresponding
 power of its one-width translation factor. -/
 theorem etaQuotient_slash_apply_natCast_mul_cuspWidthGamma0_vadd (N : ℕ) (r : ℕ → ℤ)
     {k : ℤ} (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (σ : SL(2, ℤ)) (j : ℕ) (τ : ℍ) :
@@ -584,11 +638,13 @@ theorem etaQuotient_slash_apply_natCast_mul_cuspWidthGamma0_vadd (N : ℕ) (r : 
       ih, mul_left_comm]
     exact (mul_assoc _ _ _).symm
 
-/-- **The order of an eta quotient in a local parameter at a cusp.** For integral `k` with
-`∑_δ r δ = 2 k`, let `w` be the width of the cusp `σ ∞` of `Γ₀(N)`. If `m w L = n` is a
-natural number, where `L = etaQuotientOrder N r c`, then the `q`-expansion of
-`etaQuotient N r ∣[k] σ` at width `m w` has order exactly `n`. For `m w > 0`,
-the local parameter is `e(τ / (m w))`. -/
+/-- *The order of an eta quotient in a local parameter at a cusp.* For integral {lean}`k` with
+$`\sum_{\delta} r \delta = 2 k`, let $`w` be the width of the cusp $`\sigma \infty` of
+$`\Gamma_0(N)`. If $`m w L = n` is a natural number, where
+{forward_lean}`L = etaQuotientOrder N r c`, then the $`q`-expansion of
+$`\operatorname{etaQuotient}(N, r) \mid[k] \sigma` at width $`m w` has order exactly {lean}`n`. For
+$`m w > 0`, the local parameter is $`e(\tau / (m w))`.
+-/
 theorem etaQuotient_slash_qExpansion_order (N : ℕ) (r : ℕ → ℤ) {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (σ : SL(2, ℤ)) {m n : ℕ}
     (hn : (m : ℚ) * cuspWidthGamma0 N σ * etaQuotientOrder N r (σ 1 0) = n) :
@@ -622,9 +678,9 @@ theorem etaQuotient_slash_qExpansion_order (N : ℕ) (r : ℕ → ℤ) {k : ℤ}
     (by rw [orderAtInfty_etaQuotient_slash N r hk σ, hL])
   exact_mod_cast hL ▸ div_nonneg n.cast_nonneg hw.le
 
-/-- At any cusp `σ ∞`, if the leading exponent of the weight-`k` slashed eta quotient in the
-doubled-width parameter is natural, `TauCeti.orderAtCusp` is the cusp width times
-`etaQuotientOrder`. -/
+/-- At any cusp $`\sigma \infty`, if the leading exponent of the weight-{lean}`k` slashed eta
+quotient in the doubled-width parameter is natural, {name}`TauCeti.orderAtCusp` is the cusp width
+times {name}`etaQuotientOrder`. -/
 theorem orderAtCusp_etaQuotient_slash (N : ℕ) (r : ℕ → ℤ) {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (σ : SL(2, ℤ)) {n : ℕ}
     (hn : 2 * (cuspWidthGamma0 N σ : ℚ) * etaQuotientOrder N r (σ 1 0) = n) :
@@ -639,9 +695,9 @@ theorem orderAtCusp_etaQuotient_slash (N : ℕ) (r : ℕ → ℤ) {k : ℤ}
   rw [TauCeti.orderAtCusp_def, hc, Int.cast_natCast, ← hn]
   ring
 
-/-- **Ligozat’s formula for `TauCeti.orderAtCusp`.** If the cusp denominator divides `N` and
-the weight-`k` slashed eta quotient has natural leading exponent in the doubled-width parameter,
-the cusp order equals Ligozat’s divisor sum (Rouse–Webb, §1). -/
+/-- *Ligozat’s formula for {name}`TauCeti.orderAtCusp`.* If the cusp denominator divides {lean}`N`
+and the weight-{lean}`k` slashed eta quotient has natural leading exponent in the doubled-width
+parameter, the cusp order equals Ligozat’s divisor sum (Rouse–Webb, §1). -/
 theorem orderAtCusp_etaQuotient_slash_of_dvd (N : ℕ) (r : ℕ → ℤ) {k : ℤ}
     (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (σ : SL(2, ℤ))
     (hd : (σ 1 0).natAbs ∣ N) {n : ℕ}
@@ -654,14 +710,17 @@ theorem orderAtCusp_etaQuotient_slash_of_dvd (N : ℕ) (r : ℕ → ℤ) {k : �
   rw [orderAtCusp_etaQuotient_slash N r hk σ hn, cuspWidthGamma0_def, ← hL]
   exact natCast_div_gcd_mul_etaQuotientOrder N r hd
 
-/-! ### The transformation under `Γ₀(N)` -/
+/-! ### The transformation under $`\Gamma_0(N)` -/
 
 open Finset CongruenceSubgroup
 
-/-- **The multiplier of an eta quotient** at `γ = (a b; c d) ∈ Γ₀(N)`: the product
-`∏_{δ ∣ N} ε(γ_δ) ^ {r δ}` of eta multipliers at the conjugates `γ_δ = (a, δ b; c / δ, d)` of `γ`
-by `diag(δ, 1)` (`conjScaleGamma0`). The eta quotient transforms under `γ` by this root of unity
-(`etaQuotient_smul`, `etaQuotient_slash`). -/
+/-- *The multiplier of an eta quotient* at
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_0(N)`: the product
+$`\prod_{\delta \mid N} \varepsilon(\gamma_{\delta})^{r(\delta)}` of eta multipliers at the
+conjugates $`\gamma_{\delta} = \begin{pmatrix} a & \delta b \\ c / \delta & d \end{pmatrix}` of
+{lean}`γ` by $`\operatorname{diag}(\delta, 1)` ({name}`conjScaleGamma0`). The eta quotient
+transforms under {lean}`γ` by this root of unity ({forward}`etaQuotient_smul`,
+{forward}`etaQuotient_slash`). -/
 noncomputable def etaQuotientMultiplier (N : ℕ) (r : ℕ → ℤ) (γ : Gamma0 N) : ℂ :=
   ∏ δ ∈ N.divisors.attach,
     etaMultiplier (conjScaleGamma0 (Nat.dvd_of_mem_divisors δ.property) γ) ^ r δ
@@ -672,9 +731,10 @@ theorem etaQuotientMultiplier_def (N : ℕ) (r : ℕ → ℤ) (γ : Gamma0 N) :
       ∏ δ ∈ N.divisors.attach,
         etaMultiplier (conjScaleGamma0 (Nat.dvd_of_mem_divisors δ.property) γ) ^ r δ := (rfl)
 
-/-- If `F δ` equals the conjugate eta multiplier
-`etaMultiplier (conjScaleGamma0 (Nat.dvd_of_mem_divisors hδ) γ)` for every `δ ∈ N.divisors`,
-then `etaQuotientMultiplier N r γ = ∏ δ ∈ N.divisors, F δ ^ r δ`. -/
+/-- If $`F \delta` equals the conjugate eta multiplier {name}`etaMultiplier` of
+{name}`conjScaleGamma0` applied to the divisibility proof {name}`Nat.dvd_of_mem_divisors` hδ and
+{lean}`γ` for every $`\delta \in \operatorname{divisors}(N)`, then
+{lean}`etaQuotientMultiplier N r γ = ∏ δ ∈ N.divisors, F δ ^ r δ`. -/
 theorem etaQuotientMultiplier_eq_prod {N : ℕ} (r : ℕ → ℤ) (γ : Gamma0 N) {F : ℕ → ℂ}
     (hF : ∀ δ (hδ : δ ∈ N.divisors),
       etaMultiplier (conjScaleGamma0 (Nat.dvd_of_mem_divisors hδ) γ) = F δ) :
@@ -682,9 +742,10 @@ theorem etaQuotientMultiplier_eq_prod {N : ℕ} (r : ℕ → ℤ) (γ : Gamma0 N
   rw [etaQuotientMultiplier_def, ← Finset.prod_attach N.divisors (fun δ ↦ F δ ^ r δ)]
   exact Finset.prod_congr rfl fun δ _ ↦ by rw [hF δ δ.property]
 
-/-- **The transformation of an eta quotient under `Γ₀(N)`**: for `γ = (a b; c d) ∈ Γ₀(N)`,
-`f(γ τ) = (∏_{δ ∣ N} ε(γ_δ) ^ {r δ}) · √(c τ + d) ^ {∑_{δ ∣ N} r δ} · f(τ)` on the upper
-half-plane, with the principal square root. -/
+/-- *The transformation of an eta quotient under $`\Gamma_0(N)`*: for
+$`\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_0(N)`,
+$`f(\gamma \tau) = \left(\prod_{\delta \mid N} \varepsilon(\gamma_{\delta})^{r(\delta)}\right) \cdot \left(\sqrt{c \tau + d}\right)^{\sum_{\delta \mid N} r(\delta)} \cdot f(\tau)`
+on the upper half-plane, with the principal square root. -/
 theorem etaQuotient_smul (N : ℕ) (r : ℕ → ℤ) (γ : Gamma0 N) (τ : ℍ) :
     etaQuotient N r ((γ : SL(2, ℤ)) • τ : ℍ) =
       etaQuotientMultiplier N r γ *
@@ -710,8 +771,9 @@ theorem etaQuotient_smul (N : ℕ) (r : ℕ → ℤ) (γ : Gamma0 N) (τ : ℍ) 
           sum_attach, prod_attach N.divisors (fun δ ↦ η (δ * τ) ^ r δ), etaQuotient_apply,
           mul_assoc]
 
-/-- **The slash relation of an eta quotient**: if `∑_{δ ∣ N} r δ = 2 k`, then
-`f ∣[k] γ = (∏_{δ ∣ N} ε(γ_δ) ^ {r δ}) • f` for every `γ ∈ Γ₀(N)`. -/
+/-- *The slash relation of an eta quotient*: if $`\sum_{\delta \mid N} r \delta = 2 k`, then
+$`f \mid[k] \gamma = \left(\prod_{\delta \mid N} \varepsilon(\gamma_{\delta})^{r(\delta)}\right) \cdot f`
+for every $`\gamma \in \Gamma_0(N)`. -/
 theorem etaQuotient_slash (N : ℕ) (r : ℕ → ℤ) {k : ℤ} (hk : ∑ δ ∈ N.divisors, r δ = 2 * k)
     (γ : Gamma0 N) :
     (fun τ : ℍ ↦ etaQuotient N r τ) ∣[k] (γ : SL(2, ℤ)) =
@@ -736,14 +798,14 @@ theorem etaQuotientMultiplier_ne_zero (N : ℕ) (r : ℕ → ℤ) (γ : Gamma0 N
   have h24 := etaQuotientMultiplier_pow_twentyFour N r γ
   simp [h] at h24
 
-/-- The eta-quotient multiplier has unit norm, since its 24th power is `1`. -/
+/-- The eta-quotient multiplier has unit norm, since its 24th power is $`1`. -/
 @[simp]
 theorem norm_etaQuotientMultiplier (N : ℕ) (r : ℕ → ℤ) (γ : Gamma0 N) :
     ‖etaQuotientMultiplier N r γ‖ = 1 :=
   norm_eq_one_of_pow_eq_one (etaQuotientMultiplier_pow_twentyFour N r γ) (by decide)
 
-/-- The eta-quotient multiplier is determined by the transformation law `etaQuotient_smul` at a
-single point. -/
+/-- The eta-quotient multiplier is determined by the transformation law {name}`etaQuotient_smul` at
+a single point. -/
 theorem etaQuotientMultiplier_eq_of_etaQuotient_smul_eq {N : ℕ} {r : ℕ → ℤ} {γ : Gamma0 N}
     {ε : ℂ} {τ : ℍ}
     (h : etaQuotient N r ((γ : SL(2, ℤ)) • τ : ℍ) =
@@ -754,13 +816,14 @@ theorem etaQuotientMultiplier_eq_of_etaQuotient_smul_eq {N : ℕ} {r : ℕ → �
   exact mul_right_cancel₀ (zpow_ne_zero _ (sqrt_denom_ne_zero _ τ))
     (mul_right_cancel₀ (etaQuotient_ne_zero N r τ.im_pos) h)
 
-/-- The eta-quotient multiplier is `1` at the identity. -/
+/-- The eta-quotient multiplier is $`1` at the identity. -/
 @[simp]
 theorem etaQuotientMultiplier_one (N : ℕ) (r : ℕ → ℤ) : etaQuotientMultiplier N r 1 = 1 := by
   simp [etaQuotientMultiplier_def]
 
-/-- The eta-quotient multiplier at `-1 ∈ Γ₀(N)` is `(-i) ^ {∑_{δ ∣ N} r δ}`: each conjugate
-`γ_δ` is `-1`, with `ε(-1) = -i`. -/
+/-- The eta-quotient multiplier at $`-1 \in \Gamma_0(N)` is
+$`(-i)^{\sum_{\delta \mid N} r(\delta)}`: each conjugate $`\gamma_{\delta}` is $`-1`, with
+$`\varepsilon(-1) = -i`. -/
 @[simp]
 theorem etaQuotientMultiplier_negOne (N : ℕ) (r : ℕ → ℤ) :
     etaQuotientMultiplier N r (Gamma0.negOne N) = (-I) ^ ∑ δ ∈ N.divisors, r δ := by
@@ -768,8 +831,9 @@ theorem etaQuotientMultiplier_negOne (N : ℕ) (r : ℕ → ℤ) :
     ← prod_zpow_eq_zpow_sum_of_isUnit _ (by simp : IsUnit (-I))]
   simp
 
-/-- The eta-quotient multiplier at a translation `Tⁿ ∈ Γ₀(N)` is
-`e^{π i n (∑_{δ ∣ N} δ r δ) / 12}`, the factor of the translation law `etaQuotient_add_intCast`. -/
+/-- The eta-quotient multiplier at a translation $`T^n \in \Gamma_0(N)` is
+$`e^{\pi i n (\sum_{\delta \mid N} \delta r(\delta)) / 12}`, the factor of the translation law
+{name}`etaQuotient_add_intCast`. -/
 @[simp]
 theorem etaQuotientMultiplier_T_zpow (N : ℕ) (r : ℕ → ℤ) (n : ℤ)
     (h : ModularGroup.T ^ n ∈ Gamma0 N) :
@@ -779,9 +843,10 @@ theorem etaQuotientMultiplier_T_zpow (N : ℕ) (r : ℕ → ℤ) (n : ℤ)
   rw [Subgroup.coe_mk, ModularGroup.coe_T_zpow_smul_eq, etaQuotient_add_intCast]
   simp [ModularGroup.coe_T_zpow]
 
-/-- **The eta-quotient multiplier is a character of `Γ₀(N)`** when `∑_{δ ∣ N} r δ` is even: then
-the eta quotient has integral weight `k = ½ ∑_δ r δ`, and the slash relation `etaQuotient_slash`
-is compatible with the slash action. -/
+/-- *The eta-quotient multiplier is a character of $`\Gamma_0(N)`* when
+$`\sum_{\delta \mid N} r \delta` is even: then the eta quotient has integral weight
+$`k = \frac{1}{2} \sum_{\delta} r(\delta)`, and the slash relation {name}`etaQuotient_slash` is
+compatible with the slash action. -/
 theorem etaQuotientMultiplier_mul (N : ℕ) (r : ℕ → ℤ) (hr : Even (∑ δ ∈ N.divisors, r δ))
     (γ γ' : Gamma0 N) :
     etaQuotientMultiplier N r (γ * γ') =
@@ -800,10 +865,11 @@ theorem etaQuotientMultiplier_mul (N : ℕ) (r : ℕ → ℤ) (hr : Even (∑ δ
   simp only [Pi.smul_apply, smul_eq_mul, f] at hI
   exact mul_right_cancel₀ (etaQuotient_ne_zero N r (by simp)) hI
 
-/-- **The multiplier of an eta quotient at the generator of a cusp stabilizer.** When
-`∑_δ r δ` is even, the multiplier at the generator `σ T^w σ⁻¹` of the stabilizer of the cusp
-`σ ∞` in `Γ₀(N)` (`cuspGeneratorGamma0`) is `e(w L)`, where `w` is the width of the cusp,
-`L = etaQuotientOrder N r c` and `e(x) = exp(2 π i x)`. -/
+/-- *The multiplier of an eta quotient at the generator of a cusp stabilizer.* When
+$`\sum_{\delta} r \delta` is even, the multiplier at the generator $`\sigma T^w \sigma^{-1}` of the
+stabilizer of the cusp $`\sigma \infty` in $`\Gamma_0(N)` ({name}`cuspGeneratorGamma0`) is
+$`e(w L)`, where $`w` is the width of the cusp, {forward_lean}`L = etaQuotientOrder N r c` and
+$`e(x) = \exp(2 \pi i x)`. -/
 theorem etaQuotientMultiplier_cuspGeneratorGamma0 (N : ℕ) (r : ℕ → ℤ)
     (hr : Even (∑ δ ∈ N.divisors, r δ)) (σ : SL(2, ℤ)) :
     etaQuotientMultiplier N r (cuspGeneratorGamma0 N σ) =
@@ -827,10 +893,11 @@ theorem etaQuotientMultiplier_cuspGeneratorGamma0 (N : ℕ) (r : ℕ → ℤ)
   exact div_ne_zero (etaQuotient_ne_zero N r (σ • UpperHalfPlane.I).im_pos)
     (zpow_ne_zero _ (sqrt_denom_ne_zero σ _))
 
-/-- When `∑_δ r δ` is even, the multiplier of an eta quotient at the generator of the
-stabilizer of the cusp `σ ∞` in `Γ₀(N)` is `1`, so that `etaQuotient N r ∣[k] σ` has the period
-`w` of the cusp, exactly when the order `w L` of the eta quotient in the local parameter
-`e(τ / w)` is an integer, where `L = etaQuotientOrder N r c`. -/
+/-- When $`\sum_{\delta} r \delta` is even, the multiplier of an eta quotient at the generator of
+the stabilizer of the cusp $`\sigma \infty` in $`\Gamma_0(N)` is $`1`, so that
+$`\operatorname{etaQuotient}(N, r) \mid[k] \sigma` has the period $`w` of the cusp, exactly when the
+order $`w L` of the eta quotient in the local parameter $`e(\tau / w)` is an integer, where
+{forward_lean}`L = etaQuotientOrder N r c`. -/
 theorem etaQuotientMultiplier_cuspGeneratorGamma0_eq_one_iff (N : ℕ) (r : ℕ → ℤ)
     (hr : Even (∑ δ ∈ N.divisors, r δ)) (σ : SL(2, ℤ)) :
     etaQuotientMultiplier N r (cuspGeneratorGamma0 N σ) = 1 ↔

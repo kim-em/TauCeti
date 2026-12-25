@@ -11,41 +11,45 @@ import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.C
 import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Hyperbolic
 import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Parabolic
 import TauCeti.NumberTheory.Divisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class-number trace formula for Popa–Zagier's explicit element
 
-This file assembles the trace of Popa–Zagier's explicit element `Tₙ` on the ambient space `V_w` of
-even-degree binary forms and, for `w ≠ 0`, on the full period-polynomial space `W_w`. For even `w`
-and `n > 0` over a field of characteristic zero, the trace is
+This file assembles the trace of Popa–Zagier's explicit element $`T_n` on the ambient space $`V_w`
+of even-degree binary forms and, for $`w \ne 0`, on the full period-polynomial space $`W_w`. For
+even $`w` and $`n > 0` over a field of characteristic zero, the trace is
 
-`σ_{w+1}(n) - ∑_{ad=n} min(a,d)^{w+1} - ∑_{t²≤4n} H(4n-t²) P_{w+2}(t,n)`.
+$`\sigma_{w+1}(n) - \sum_{ad=n} \min(a,d)^{w+1} - \sum_{t^2\le4n} H(4n-t^2) P_{w+2}(t,n)`.
 
-Here Popa–Zagier's `P_{w+2}(t,n)` is `(dickson 2 n w).eval t`, the degree-`w`
-second-kind Dickson polynomial evaluated at `t`. The convention `H(0) = -1/12` absorbs the
-repeated-root contribution. For `w > 0`, the trace on `W_w` equals the ambient trace on `V_w` by
-Popa–Zagier's trace reduction; passing to cusp forms uses the Hecke-equivariant Eichler–Shimura
-comparison and subtraction of the Eisenstein eigenvalue `σ_{w+1}(n)`, followed by division by two.
+Here Popa–Zagier's $`P_{w+2}(t,n)` is {forward_lean}`(Polynomial.dickson 2 (n : ℤ) w).eval t`, the degree-$`w` second-kind Dickson
+polynomial evaluated at $`t`. The convention $`H(0) = -1/12` absorbs the repeated-root contribution.
+For $`w > 0`, the trace on $`W_w` equals the ambient trace on $`V_w` by Popa–Zagier's trace
+reduction; passing to cusp forms uses the Hecke-equivariant Eichler–Shimura comparison and
+subtraction of the Eisenstein eigenvalue $`\sigma_{w+1}(n)`, followed by division by two.
 
-The inputs are the fixed-trace assembly in `ExplicitElement.Trace` and the elliptic,
-hyperbolic and repeated-root fibre evaluations. Pairing the fibres of traces `t` and `-t`
+The inputs are the fixed-trace assembly in {module}`TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.ExplicitElement.Trace` and the elliptic,
+hyperbolic and repeated-root fibre evaluations. Pairing the fibres of traces $`t` and $`-t`
 removes the sign asymmetry of the explicit representative. Split hyperbolic traces correspond
-to unordered positive factorizations `n = ad`; the Dickson root formula changes their
-contribution into `d^{w+1} - a^{w+1}`.
+to unordered positive factorizations $`n = ad`; the Dickson root formula changes their
+contribution into $`d^{w+1} - a^{w+1}`.
 
 ## Main results
 
-* `trace_periodAction_popaZagierElement_eq_sigma_sub_min_sub_hurwitzClassNumber` and
-  `trace_periodActionRestrict_popaZagierElement_eq_sigma_sub_min_sub_hurwitzClassNumber`
-  (in `TauCeti.TraceFormulaMatrixModule`): the class-number trace formula on `V_w` (for even `w`)
-  and on `W_w` (for positive even `w`).
+* {forward (full := TauCeti.TraceFormulaMatrixModule.trace_periodAction_popaZagierElement_eq_sigma_sub_min_sub_hurwitzClassNumber)}`trace_periodAction_popaZagierElement_eq_sigma_sub_min_sub_hurwitzClassNumber`
+  and
+  {forward (full := TauCeti.TraceFormulaMatrixModule.trace_periodActionRestrict_popaZagierElement_eq_sigma_sub_min_sub_hurwitzClassNumber)}`trace_periodActionRestrict_popaZagierElement_eq_sigma_sub_min_sub_hurwitzClassNumber`
+  (in {name}`TauCeti.TraceFormulaMatrixModule`): the class-number trace formula on $`V_w` (for even
+  $`w`) and on $`W_w` (for positive even $`w`).
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler–Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105–122, arXiv:1711.00327, §§2, 4.
-* D. Zagier, *The Eichler–Selberg trace formula on SL₂(ℤ)*, appendix to S. Lang,
-  *Introduction to Modular Forms*, for the convention `H(0) = -1/12`.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler–Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105–122, arXiv:1711.00327, §§2, 4.
+* D. Zagier, _The Eichler–Selberg trace formula on SL₂(ℤ)_, appendix to S. Lang,
+  _Introduction to Modular Forms_, for the convention $`H(0) = -1/12`.
 -/
 
 public section
@@ -281,10 +285,10 @@ private lemma sum_fibreWeight (n : ℕ) (hn : 0 < n) (w : ℕ) (hw : Even w) :
   dsimp only [I, P] at hsym'
   linarith
 
-/-- **The class-number trace formula on binary forms.** Over a characteristic-zero field `K`, for
-every even degree `w` (including `w = 0`) and `n > 0`, Popa–Zagier's explicit element `Tₙ` has
-trace `σ_{w+1}(n)` minus the divisor-minimum sum and the Hurwitz-class-number sum on the space
-`V_w` of degree-`w` binary forms, with `H(0) = -1/12` at discriminant zero. -/
+/-- *The class-number trace formula on binary forms.* Over a characteristic-zero field {lean}`K`,
+for every even degree {lean}`w` (including $`w = 0`) and $`n > 0`, Popa–Zagier's explicit element
+$`T_n` has trace $`\sigma_{w+1}(n)` minus the divisor-minimum sum and the Hurwitz-class-number sum
+on the space $`V_w` of degree-{lean}`w` binary forms, with $`H(0) = -1/12` at discriminant zero. -/
 theorem trace_periodAction_popaZagierElement_eq_sigma_sub_min_sub_hurwitzClassNumber
     {K : Type*} [Field K] [CharZero K] (n : ℕ) (hn : 0 < n)
     (w : ℕ) (hw : Even w) :
@@ -306,11 +310,11 @@ theorem trace_periodAction_popaZagierElement_eq_sigma_sub_min_sub_hurwitzClassNu
   rw [trace_periodAction_popaZagierElement_eq_sum_trace_fibres (by exact_mod_cast hn.ne') w hw]
   simpa only [Rat.coe_castHom, Rat.cast_natCast, Int.cast_natCast] using h
 
-/-- **The class-number trace formula on period polynomials.** For positive even degree `w`,
-Popa–Zagier's explicit Hecke element has trace `σ_{w+1}(n)` minus the divisor-minimum sum and
-the Hurwitz-class-number sum, whose weight `P_{w+2}(t,n)` in Popa–Zagier's indexing is
-`(dickson 2 n w).eval t`. The discriminant-zero terms use `H(0) = -1/12`. This is the trace
-on the full space `W_w`, before the Eichler–Shimura transfer to cusp forms. -/
+/-- *The class-number trace formula on period polynomials.* For positive even degree {lean}`w`,
+Popa–Zagier's explicit Hecke element has trace $`\sigma_{w+1}(n)` minus the divisor-minimum sum and
+the Hurwitz-class-number sum, whose weight $`P_{w+2}(t,n)` in Popa–Zagier's indexing is
+{forward_lean}`(Polynomial.dickson 2 (n : ℤ) w).eval t`. The discriminant-zero terms use $`H(0) = -1/12`. This is the trace
+on the full space $`W_w`, before the Eichler–Shimura transfer to cusp forms. -/
 theorem trace_periodActionRestrict_popaZagierElement_eq_sigma_sub_min_sub_hurwitzClassNumber
     {K : Type*} [Field K] [CharZero K] (n : ℕ) (hn : 0 < n)
     (w : ℕ) (hw : Even w) (hw₀ : w ≠ 0) :

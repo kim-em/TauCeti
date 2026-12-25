@@ -13,43 +13,53 @@ import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Cont
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Deriv
 import TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.NonCorner.Basic
 
+set_option doc.verso true
+
 /-!
 # Winding of the boundary contour at the open vertical edges
 
-A point `w` of an open vertical edge is crossed by exactly one straight segment of the
-boundary contour, and the winding number there is `-1/2`: half a clockwise turn. Along the
-crossing segment the shifted contour `γ t - w` is purely imaginary, so the chord distance is
-linear in the parameter and the matched half-width is `δ(ε) = ε / (H - √3/2)`. The adapted
-branch (`Winding/NonCorner/Basic.lean`) negates on the right edge and is the principal one on
-the left; either way the excision endpoints are `±ε·i` and the excised integral is the
-constant `-π·i`.
+A point $`w` of an open vertical edge is crossed by exactly one straight segment of the
+boundary contour, and the winding number there is $`-1/2`: half a clockwise turn. Along the
+crossing segment the shifted contour $`\gamma(t) - w` is purely imaginary, so the chord distance
+is linear in the parameter and the matched half-width is
+$`\delta(\varepsilon) = \varepsilon / (H - \sqrt{3}/2)`. The adapted branch
+({module}`TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.Winding.NonCorner.Basic`)
+negates on the right edge and is the principal one on the left; either way the excision
+endpoints are $`\pm\varepsilon\cdot i` and the excised integral is the constant $`-\pi\cdot i`.
 
-Two spellings recur below: linear bounds enter as inline `show _ by linarith` terms, stating
-each bound at the sign-adjusted operand its consuming `abs` estimate needs, and the log
-evaluations reshape real-cast products by `show _ by push_cast; ring` into the
-`((r : ℝ) : ℂ) * z` operand that `Complex.log_ofReal_mul` splits.
+Two spellings recur below: linear bounds enter as inline {lit}`show _ by linarith` terms,
+stating each bound at the sign-adjusted operand its consuming {name}`abs` estimate needs, and
+the log evaluations reshape real-cast products by {lit}`show _ by push_cast; ring` into the
+$`((r : \mathbb{R}) : \mathbb{C}) \cdot z` operand that {name}`Complex.log_ofReal_mul` splits.
 
 ## Main declarations
 
-* `TauCeti.ModularForm.hasCauchyPVAt_fdBoundary_vertical`,
-  `TauCeti.ModularForm.windingNumber_fdBoundary_vertical`: the principal value `-πi` and the
-  winding number `-1/2` at a point of an open vertical edge.
+* {forward}`TauCeti.ModularForm.hasCauchyPVAt_fdBoundary_vertical`,
+  {forward}`TauCeti.ModularForm.windingNumber_fdBoundary_vertical`: the principal value
+  $`-\pi i` and the winding number $`-1/2` at a point of an open vertical edge.
 
 The hypotheses are spelled the way the singular-set interface provides them
-(`TauCeti.ModularForm.verticalSingularSet`): a vertical point carries
-`w.re = 2⁻¹ ∨ w.re = -(2⁻¹)`, `1 < ‖w‖`, `0 < w.im` and `w.im < H`; no lower height
-hypothesis is needed.
+({name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.FundamentalDomainBoundary.SingularSets")}`TauCeti.ModularForm.verticalSingularSet`):
+a vertical point carries
+$`\operatorname{re}(w) = 2^{-1} \lor \operatorname{re}(w) = -(2^{-1})`, $`1 < \lVert w \rVert`,
+$`0 < \operatorname{im}(w)` and $`\operatorname{im}(w) < H`; no lower height hypothesis is
+needed.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) (commit
-  `2baa76f742bdb4fb8ee323fabba41203bd390e08`, Apache-2.0, Chris Birkbeck) — the statement
-  pair fills the vertical-edge role of that project's `FDWindingDataFull.boundary_winding`,
-  whose vertical inputs are the FTC-provider files `ForMathlib/Seg1FTCProvider.lean` and
-  `ForMathlib/Seg4FTCProvider.lean`. The proof route is Tau Ceti's own rotated-branch
-  telescope.
-* N. Hungerbühler, M. Wasem, *Non-integer valued winding numbers and a generalized
-  Residue Theorem*, arXiv:1808.00997.
+* [AINTLIB LeanModularForms](https://github.com/CBirkbeck/AINTLIB) (commit
+  2baa76f742bdb4fb8ee323fabba41203bd390e08, Apache-2.0, Chris Birkbeck) — the statement
+  pair fills the vertical-edge role of that project's
+  [FDWindingDataFull.boundary\_winding][AINTLIB-77], whose vertical inputs are the FTC-provider
+  files [ForMathlib/Seg1FTCProvider.lean][AINTLIB-Seg1] and
+  [ForMathlib/Seg4FTCProvider.lean][AINTLIB-Seg4]. The proof route is Tau Ceti's own
+  rotated-branch telescope.
+* N. Hungerbühler, M. Wasem, _Non-integer valued winding numbers and a generalized
+  Residue Theorem_, arXiv:1808.00997.
+
+[AINTLIB-77]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/ForMathlib/CoreIdentityProof.lean#L77
+[AINTLIB-Seg1]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/ForMathlib/Seg1FTCProvider.lean
+[AINTLIB-Seg4]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/ForMathlib/Seg4FTCProvider.lean
 -/
 
 public section
@@ -63,18 +73,19 @@ open Contour
 namespace ModularForm
 
 variable {H t s ε : ℝ} {w : ℂ}
-/-! ## The vertical edges
+/-! # The vertical edges
 
-A point `w` of an open vertical edge is crossed by exactly one straight segment. Along it the
-shifted contour `γ t - w` is purely imaginary, so the chord distance is linear in the
-parameter and the matched half-width is `δ(ε) = ε / (H - √3/2)`. The adapted branch negates
-on the right edge and is the principal one on the left; either way the excision endpoints are
-`±ε·i` and the excised integral is the constant `-π·i`.
+A point $`w` of an open vertical edge is crossed by exactly one straight segment. Along it the
+shifted contour $`\gamma t - w` is purely imaginary, so the chord distance is linear in the
+parameter and the matched half-width is $`\delta(\varepsilon) = \varepsilon / (H - \sqrt{3}/2)`. The
+adapted branch negates on the right edge and is the principal one on the left; either way the
+excision endpoints are $`\pm\varepsilon\cdot i` and the excised integral is the constant
+$`-\pi\cdot i`.
 
-Two spellings recur below: linear bounds enter as inline `show _ by linarith` terms, stating
-each bound at the sign-adjusted operand its consuming `abs` estimate needs, and the log
-evaluations reshape real-cast products by `show _ by push_cast; ring` into the
-`((r : ℝ) : ℂ) * z` operand that `Complex.log_ofReal_mul` splits.
+Two spellings recur below: linear bounds enter as inline {lit}`show _ by linarith` terms, stating
+each bound at the sign-adjusted operand its consuming {name}`abs` estimate needs, and the log
+evaluations reshape real-cast products by {lit}`show _ by push_cast; ring` into the
+$`((r : \mathbb{R}) : \mathbb{C}) \cdot z` operand that {name}`Complex.log_ofReal_mul` splits.
 -/
 
 /-- On the right vertical the shifted contour is purely imaginary, with signed height linear
@@ -105,7 +116,7 @@ private lemma fdBoundary_sub_of_mem_Icc_three_four (hre : w.re = -(1 / 2))
     · rw [im_fdBoundary_of_le_four h3 hs.2]
 
 /-- For a right-vertical point, the negated branch is slit-plane-valued wherever the contour
-misses `w`: the whole contour lies weakly left of the edge. -/
+misses {lean}`w`: the whole contour lies weakly left of the edge. -/
 private lemma slit_branch_vertical_right (hre : w.re = 1 / 2) (ht : t ≤ 5)
     (hne : fdBoundary H t ≠ w) : (fdBoundary H t - w) * (-1) ∈ Complex.slitPlane := by
   have hre0 : 0 ≤ (w - fdBoundary H t).re := by
@@ -120,7 +131,7 @@ private lemma slit_branch_vertical_right (hre : w.re = 1 / 2) (ht : t ≤ 5)
   · exact Or.inr him0
 
 /-- For a left-vertical point, the principal branch is slit-plane-valued wherever the contour
-misses `w`: the whole contour lies weakly right of the edge. -/
+misses {lean}`w`: the whole contour lies weakly right of the edge. -/
 private lemma slit_branch_vertical_left (hre : w.re = -(1 / 2)) (ht : t ≤ 5)
     (hne : fdBoundary H t ≠ w) : fdBoundary H t - w ∈ Complex.slitPlane := by
   have hre0 : 0 ≤ (fdBoundary H t - w).re := by
@@ -134,9 +145,9 @@ private lemma slit_branch_vertical_left (hre : w.re = -(1 / 2)) (ht : t ≤ 5)
       exact Complex.ext (by simpa using h.symm) (by simpa using him0)
   · exact Or.inr him0
 
-/-- The endpoint-log difference shared by both vertical edges: the two excision endpoints
-of a straight crossing sit at `∓ε·i` for the adapted branch, and their logarithms differ by
-the straight angle `-π·i` — the log-norm parts cancel exactly. -/
+/-- The endpoint-log difference shared by both vertical edges: the two excision endpoints of a
+straight crossing sit at $`\mp\varepsilon\cdot i` for the adapted branch, and their logarithms
+differ by the straight angle $`-\pi\cdot i` — the log-norm parts cancel exactly. -/
 private lemma log_neg_eps_I_sub_log_eps_I (hε : 0 < ε) :
     Complex.log (((-ε : ℝ) : ℂ) * Complex.I) - Complex.log ((ε : ℂ) * Complex.I) =
       -(Real.pi : ℂ) * Complex.I := by
@@ -146,7 +157,7 @@ private lemma log_neg_eps_I_sub_log_eps_I (hε : 0 < ε) :
   ring
 
 /-- The contour meets a right-vertical point only at the crossing parameter
-`t₀ = (H - w.im) / (H - √3/2)`. -/
+$`t_0 = (H - \operatorname{Im} w) / (H - \sqrt{3}/2)`. -/
 private lemma fdBoundary_ne_right (hre : w.re = 1 / 2) (hnorm : 1 < ‖w‖)
     (him_lo : Real.sqrt 3 / 2 < w.im) (himH : w.im < H)
     (hts : t ≠ (H - w.im) / (H - Real.sqrt 3 / 2)) : fdBoundary H t ≠ w := by
@@ -173,7 +184,7 @@ private lemma fdBoundary_ne_right (hre : w.re = 1 / 2) (hnorm : 1 < ‖w‖)
         linarith
 
 /-- The contour meets a left-vertical point only at the crossing parameter
-`t₀ = 3 + (w.im - √3/2) / (H - √3/2)`. -/
+$`t_0 = 3 + (\operatorname{Im} w - \sqrt{3}/2) / (H - \sqrt{3}/2)`. -/
 private lemma fdBoundary_ne_left (hre : w.re = -(1 / 2)) (hnorm : 1 < ‖w‖)
     (him_lo : Real.sqrt 3 / 2 < w.im) (himH : w.im < H)
     (hts : t ≠ 3 + (w.im - Real.sqrt 3 / 2) / (H - Real.sqrt 3 / 2)) :
@@ -203,7 +214,7 @@ private lemma fdBoundary_ne_left (hre : w.re = -(1 / 2)) (hnorm : 1 < ‖w‖)
         linarith
 
 /-- Away from the right vertical, the contour keeps its distance from a right-vertical
-point: at least `1` on the opposite vertical, `‖w‖ - 1` on the arc, and `H - w.im` on the
+point: at least $`1` on the opposite vertical, $`\|w\| - 1` on the arc, and {lean}`H - w.im` on the
 ceiling. -/
 private lemma lt_norm_sub_right_of_off_segment (hre : w.re = 1 / 2)
     (hε₁ : ε < 1) (hεa : ε < ‖w‖ - 1) (hεc : ε < H - w.im) (h1 : 1 ≤ s) :
@@ -226,7 +237,7 @@ private lemma lt_norm_sub_right_of_off_segment (hre : w.re = 1 / 2)
         _ ≤ ‖fdBoundary H s - w‖ := Complex.abs_im_le_norm _
 
 /-- Away from the left vertical, the contour keeps its distance from a left-vertical point:
-at least `1` on the opposite vertical, `‖w‖ - 1` on the arc, and `H - w.im` on the
+at least $`1` on the opposite vertical, $`\|w\| - 1` on the arc, and {lean}`H - w.im` on the
 ceiling. -/
 private lemma lt_norm_sub_left_of_off_segment (hre : w.re = -(1 / 2))
     (hε₁ : ε < 1) (hεa : ε < ‖w‖ - 1) (hεc : ε < H - w.im)
@@ -254,9 +265,9 @@ private lemma norm_fdBoundary_sub_of_le_one (hre : w.re = 1 / 2) (hs : s ≤ 1) 
   rw [fdBoundary_sub_of_le_one hre hs, norm_mul, Complex.norm_I, mul_one,
     Complex.norm_real, Real.norm_eq_abs]
 
-/-- **The window of a right-vertical crossing**: the chord-matched window around the
+/-- *The window of a right-vertical crossing*: the chord-matched window around the
 crossing parameter sits inside the open segment range, and its endpoints are exactly
-`w ± ε·i`. -/
+$`w \pm \varepsilon\cdot i`. -/
 private lemma right_window_endpoints (hre : w.re = 1 / 2) (hε : 0 < ε)
     (hεc : ε < H - w.im) (hεv : ε < w.im - Real.sqrt 3 / 2) :
     0 < (H - w.im) / (H - Real.sqrt 3 / 2) - ε / (H - Real.sqrt 3 / 2) ∧
@@ -280,8 +291,8 @@ private lemma right_window_endpoints (hre : w.re = 1 / 2) (hε : 0 < ε)
   · exact congrArg (fun r : ℝ ↦ (r : ℂ) * Complex.I) (by rw [sub_mul]; linarith)
   · exact congrArg (fun r : ℝ ↦ (r : ℂ) * Complex.I) (by rw [add_mul]; linarith)
 
-/-- **The distance bounds of a right-vertical crossing**: beyond the chord-matched window
-the contour keeps distance more than `ε` from `w`, and within it at most `ε`. -/
+/-- *The distance bounds of a right-vertical crossing*: beyond the chord-matched window
+the contour keeps distance more than {lean}`ε` from {lean}`w`, and within it at most {lean}`ε`. -/
 private lemma right_window_bounds (hre : w.re = 1 / 2) (hε : 0 < ε) (hε₁ : ε < 1)
     (hεa : ε < ‖w‖ - 1) (hεc : ε < H - w.im) (hεv : ε < w.im - Real.sqrt 3 / 2) :
     (∀ s ∈ Ioo (0 : ℝ) ((H - w.im) / (H - Real.sqrt 3 / 2) - ε / (H - Real.sqrt 3 / 2)),
@@ -317,9 +328,10 @@ private lemma right_window_bounds (hre : w.re = 1 / 2) (hε : 0 < ε) (hε₁ : 
     rw [norm_fdBoundary_sub_of_le_one hre (by linarith [hs.2, hwr])]
     exact abs_le.mpr ⟨by linarith, by linarith⟩
 
-/-- **The excision collapse at a right-vertical point**: for small `ε`, the `ε`-excised
-index integrand of the boundary contour about `w` is interval integrable, and its integral
-is exactly `-πi` — the excision endpoints are `w ± ε·i` and the log-norm parts cancel. -/
+/-- *The excision collapse at a right-vertical point*: for small {lean}`ε`, the {lean}`ε`-excised
+index integrand of the boundary contour about {lean}`w` is interval integrable, and its integral is
+exactly $`-\pi i` — the excision endpoints are $`w \pm \varepsilon\cdot i` and the log-norm parts
+cancel. -/
 private lemma truncated_integral_spec_right (hre : w.re = 1 / 2)
     (him_lo : Real.sqrt 3 / 2 < w.im) (himH : w.im < H) (hε : 0 < ε) (hε₁ : ε < 1)
     (hεa : ε < ‖w‖ - 1) (hεc : ε < H - w.im) (hεv : ε < w.im - Real.sqrt 3 / 2) :
@@ -350,9 +362,9 @@ private lemma norm_fdBoundary_sub_of_mem_Icc_three_four (hre : w.re = -(1 / 2))
   rw [fdBoundary_sub_of_mem_Icc_three_four hre hs, norm_mul, Complex.norm_I, mul_one,
     Complex.norm_real, Real.norm_eq_abs]
 
-/-- **The window of a left-vertical crossing**: the chord-matched window around the
+/-- *The window of a left-vertical crossing*: the chord-matched window around the
 crossing parameter sits inside the open segment range, and its endpoints are exactly
-`w ∓ ε·i`. -/
+$`w \mp \varepsilon\cdot i`. -/
 private lemma left_window_endpoints (hre : w.re = -(1 / 2)) (hε : 0 < ε)
     (hεc : ε < H - w.im) (hεv : ε < w.im - Real.sqrt 3 / 2) :
     ε / (H - Real.sqrt 3 / 2) < (w.im - Real.sqrt 3 / 2) / (H - Real.sqrt 3 / 2) ∧
@@ -379,8 +391,8 @@ private lemma left_window_endpoints (hre : w.re = -(1 / 2)) (hε : 0 < ε)
     rw [add_assoc, add_sub_cancel_left, add_mul]
     linarith
 
-/-- **The near bound of a left-vertical crossing**: within the chord-matched window the
-contour stays within `ε` of `w`. -/
+/-- *The near bound of a left-vertical crossing*: within the chord-matched window the
+contour stays within {lean}`ε` of {lean}`w`. -/
 private lemma left_window_near (hre : w.re = -(1 / 2)) (hε : 0 < ε) (hεc : ε < H - w.im)
     (hεv : ε < w.im - Real.sqrt 3 / 2) :
     ∀ s ∈ Icc (3 + (w.im - Real.sqrt 3 / 2) / (H - Real.sqrt 3 / 2) -
@@ -402,8 +414,8 @@ private lemma left_window_near (hre : w.re = -(1 / 2)) (hε : 0 < ε) (hεc : ε
     ⟨by linarith [hs.1, hwl], by linarith [hs.2, hwr]⟩]
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
-/-- **The far bounds of a left-vertical crossing**: beyond the chord-matched window the
-contour keeps distance more than `ε` from `w`. -/
+/-- *The far bounds of a left-vertical crossing*: beyond the chord-matched window the
+contour keeps distance more than {lean}`ε` from {lean}`w`. -/
 private lemma left_window_bounds (hre : w.re = -(1 / 2)) (hε : 0 < ε) (hε₁ : ε < 1)
     (hεa : ε < ‖w‖ - 1) (hεc : ε < H - w.im) (hεv : ε < w.im - Real.sqrt 3 / 2) :
     (∀ s ∈ Ioo (0 : ℝ) (3 + (w.im - Real.sqrt 3 / 2) / (H - Real.sqrt 3 / 2) -
@@ -435,9 +447,9 @@ private lemma left_window_bounds (hre : w.re = -(1 / 2)) (hε : 0 < ε) (hε₁ 
         (le_abs_self _)
     · exact lt_norm_sub_left_of_off_segment hre hε₁ hεa hεc (Or.inr h4.le)
 
-/-- **The excision collapse at a left-vertical point**: for small `ε`, the `ε`-excised index
-integrand of the boundary contour about `w` is interval integrable, and its integral is
-exactly `-πi`. -/
+/-- *The excision collapse at a left-vertical point*: for small {lean}`ε`, the {lean}`ε`-excised
+index integrand of the boundary contour about {lean}`w` is interval integrable, and its integral is
+exactly $`-\pi i`. -/
 private lemma truncated_integral_spec_left (hre : w.re = -(1 / 2))
     (him_lo : Real.sqrt 3 / 2 < w.im) (himH : w.im < H) (hε : 0 < ε) (hε₁ : ε < 1)
     (hεa : ε < ‖w‖ - 1) (hεc : ε < H - w.im) (hεv : ε < w.im - Real.sqrt 3 / 2) :
@@ -475,9 +487,9 @@ private lemma sqrt_three_div_two_lt_im (hre : w.re = 1 / 2 ∨ w.re = -(1 / 2))
   have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   nlinarith [Real.sqrt_nonneg 3, norm_nonneg w]
 
-/-- **The principal value at a vertical-edge point**: the Cauchy principal value of the
-index integrand of the boundary contour about a point of an open vertical edge is `-πi` —
-half a clockwise turn, as the contour passes straight through `w` along the edge. -/
+/-- *The principal value at a vertical-edge point*: the Cauchy principal value of the
+index integrand of the boundary contour about a point of an open vertical edge is $`-\pi i` —
+half a clockwise turn, as the contour passes straight through {lean}`w` along the edge. -/
 theorem hasCauchyPVAt_fdBoundary_vertical (hre : w.re = 2⁻¹ ∨ w.re = -(2⁻¹))
     (hnorm : 1 < ‖w‖) (him : 0 < w.im) (himH : w.im < H) :
     Contour.HasCauchyPVAt (fdBoundary H) 0 5 (fun z ↦ (z - w)⁻¹) w
@@ -506,7 +518,7 @@ theorem hasCauchyPVAt_fdBoundary_vertical (hre : w.re = 2⁻¹ ∨ w.re = -(2⁻
     · exact truncated_integral_spec_left h him_lo himH hε.1 h1 ha hc hv
   exact Contour.HasCauchyPVAt.of_tendsto tendsto_const_nhds (eventually_of_mem hIoo hspec)
 
-/-- **The winding number of the boundary contour at a vertical-edge point is `-1/2`**: the
+/-- *The winding number of the boundary contour at a vertical-edge point is $`-1/2`*: the
 point sits on an open vertical edge, and the principal-value normalization sees exactly half
 a clockwise turn. -/
 @[simp]

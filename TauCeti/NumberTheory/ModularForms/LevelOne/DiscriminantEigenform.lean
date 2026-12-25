@@ -8,26 +8,30 @@ module
 public import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 public import TauCeti.NumberTheory.ModularForms.Newforms.Eigenform
 public import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant as a full Hecke eigenform
 
-The discriminant `Δ` is a normalized full Hecke eigenform of level one and weight twelve.
+The discriminant $`\Delta` is a normalized full Hecke eigenform of level one and weight twelve.
 Its eigenvalues are its Fourier coefficients, which satisfy coprime multiplicativity and
-the prime-power recurrence. In particular, the classical operator `T₂` acts by `-24`, and
-`τ(4) = τ(2)² - 2¹¹ = -1472` and `τ(6) = τ(2) τ(3) = -6048`.
+the prime-power recurrence. In particular, the classical operator $`T_2` acts by $`-24`, and
+$`\tau(4) = \tau(2)^2 - 2^{11} = -1472` and $`\tau(6) = \tau(2) \tau(3) = -6048`.
 
-The bundled `discriminantEigenform` makes the general Hecke eigenform theory available for `Δ`.
-The eigenvalue identity translates Hecke actions into Fourier coefficients, while multiplicativity
-and the prime-power recurrence reduce coefficient calculations to prime indices. The uniqueness
-results identify any level-one, weight-twelve cusp form with first Fourier coefficient `1` as `Δ`.
+The bundled {forward (full := TauCeti.discriminantEigenform)}`discriminantEigenform` makes the
+general Hecke eigenform theory available for $`\Delta`. The eigenvalue identity translates Hecke
+actions into Fourier coefficients, while multiplicativity and the prime-power recurrence reduce
+coefficient calculations to prime indices. The uniqueness results identify any level-one,
+weight-twelve cusp form with first Fourier coefficient $`1` as $`\Delta`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_],
   §5.8, in particular Proposition 5.8.5.
-* J.-P. Serre, *A Course in Arithmetic*, VII.4.
-* Mathlib, `CuspForm.exists_smul_discriminant_of_weight_eq_twelve`.
+* J.-P. Serre, _A Course in Arithmetic_, VII.4.
+* Mathlib, {name}`CuspForm.exists_smul_discriminant_of_weight_eq_twelve`.
 -/
 
 public noncomputable section
@@ -96,7 +100,7 @@ theorem coe_discriminantEigenform :
 @[simp]
 theorem discriminantEigenform_χ : discriminantEigenform.χ = 1 := (rfl)
 
-/-- Every positive-index Hecke eigenvalue of `Δ` is its Fourier coefficient. -/
+/-- Every positive-index Hecke eigenvalue of $`\Delta` is its Fourier coefficient. -/
 @[simp]
 theorem discriminantEigenform_eigenvalue_eq_qExpansion_coeff (n : ℕ+) :
     discriminantEigenform.eigenvalue n = (qExpansion 1 discriminant).coeff n := (rfl)
@@ -121,14 +125,14 @@ theorem eq_discriminantEigenform_of_coeff_one {f : Eigenform 1 12}
 
 namespace ModularForm
 
-/-- The Fourier coefficients of `Δ` are multiplicative at coprime indices. -/
+/-- The Fourier coefficients of $`\Delta` are multiplicative at coprime indices. -/
 theorem discriminant_qExpansion_coeff_mul {m n : ℕ} (hmn : Nat.Coprime m n) :
     (qExpansion 1 discriminant).coeff (m * n) =
       (qExpansion 1 discriminant).coeff m * (qExpansion 1 discriminant).coeff n := by
   simpa using discriminantEigenform.qExpansion_coeff_mul
     (by simpa using discriminant_qExpansion_coeff_one) hmn
 
-/-- The coefficients of `Δ` satisfy Ramanujan's prime-power recurrence. -/
+/-- The coefficients of $`\Delta` satisfy Ramanujan's prime-power recurrence. -/
 theorem discriminant_qExpansion_coeff_prime_pow_add_two {p : ℕ} (hp : p.Prime) (r : ℕ) :
     (qExpansion 1 discriminant).coeff (p ^ (r + 2)) =
       (qExpansion 1 discriminant).coeff p *
@@ -138,13 +142,15 @@ theorem discriminant_qExpansion_coeff_prime_pow_add_two {p : ℕ} (hp : p.Prime)
     discriminantEigenform.qExpansion_coeff_prime_pow_add_two
       (by simpa using discriminant_qExpansion_coeff_one) hp r
 
-/-- `τ(4) = τ(2)² - 2¹¹ τ(1) = 576 - 2048 = -1472`, by the prime-power recurrence at `2`. -/
+/-- $`\tau(4) = \tau(2)^2 - 2^{11} \tau(1) = 576 - 2048 = -1472`, by the prime-power recurrence at
+$`2`. -/
 theorem discriminant_qExpansion_coeff_four : (qExpansion 1 discriminant).coeff 4 = -1472 := by
   have h := discriminant_qExpansion_coeff_prime_pow_add_two Nat.prime_two 0
   norm_num [discriminant_qExpansion_coeff_one, discriminant_qExpansion_coeff_two] at h
   exact h
 
-/-- `τ(6) = τ(2) τ(3) = -24 · 252 = -6048`, by multiplicativity at the coprime `2` and `3`. -/
+/-- $`\tau(6) = \tau(2) \tau(3) = -24 \cdot 252 = -6048`, by multiplicativity at the coprime $`2`
+and $`3`. -/
 theorem discriminant_qExpansion_coeff_six : (qExpansion 1 discriminant).coeff 6 = -6048 := by
   have h := discriminant_qExpansion_coeff_mul (m := 2) (n := 3) (by norm_num)
   norm_num [discriminant_qExpansion_coeff_two, discriminant_qExpansion_coeff_three] at h
@@ -152,7 +158,7 @@ theorem discriminant_qExpansion_coeff_six : (qExpansion 1 discriminant).coeff 6 
 
 end ModularForm
 
-/-- The classical operator `T₂` acts on the discriminant by `-24`. -/
+/-- The classical operator $`T_2` acts on the discriminant by $`-24`. -/
 theorem heckeTCuspNat_discriminant_two :
     heckeTCuspNat 12 2 discriminantEigenform.toCuspForm =
       (-24 : ℂ) • discriminantEigenform.toCuspForm := by

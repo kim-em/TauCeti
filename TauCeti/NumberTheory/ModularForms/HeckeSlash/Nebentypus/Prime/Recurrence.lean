@@ -7,25 +7,37 @@ module
 
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Scalar
 public import TauCeti.NumberTheory.ModularForms.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prime-power recurrence of the Hecke ring on the character spaces
 
-For `p` coprime to `N` the Hecke ring satisfies `T_{p^{r+2}} = Tₚ T_{p^{r+1}} − p S_p T_{p^r}`
-(`heckeTGeneratorRecGamma0_succ_succ`). The scalar coset `S_p` acts on the character space by
-`χ(p) p^{k−2}` (`heckeRingHomCharSpace_heckeTScalarGamma0`, `Nebentypus/Scalar.lean`), so `p • S_p`
-acts by `χ(p) p^{k−1}` and transporting the recurrence along the ring homomorphism gives
-`T_{p^{r+2}} = Tₚ ∘ T_{p^{r+1}} − χ(p) p^{k−1} • T_{p^r}` on `M_k(N, χ)` and on `S_k(N, χ)`.
+For $`p` coprime to $`N` the Hecke ring satisfies $`T_{p^{r+2}} = T_p T_{p^{r+1}} - p S_p T_{p^r}`
+({name (full := HeckeRing.GL2.heckeTGeneratorRecGamma0_succ_succ)}`heckeTGeneratorRecGamma0_succ_succ`).
+The scalar coset $`S_p` acts on the character space by $`\chi(p) p^{k-2}`
+({name (full := HeckeRing.GL2.heckeRingHomCharSpace_heckeTScalarGamma0)}`heckeRingHomCharSpace_heckeTScalarGamma0`,
+{module}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Scalar`), so $`p \cdot S_p` acts by
+$`\chi(p) p^{k-1}` and transporting the recurrence along the ring homomorphism gives
+$`T_{p^{r+2}} = T_p \circ T_{p^{r+1}} - \chi(p) p^{k-1} \cdot T_{p^r}` on $`M_k(N, \chi)` and on
+$`S_k(N, \chi)`.
 
-`Prime/Power.lean` consumes the pointwise forms to compute Fourier coefficients of `T_{p^r}`, and
-`Newforms/RingEigenvalue.lean` to derive the recurrence for the eigenvalues of a newform.
+{module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Power` consumes the
+pointwise forms to compute Fourier coefficients of $`T_{p^r}`, and
+{module -checked}`TauCeti.NumberTheory.ModularForms.Newforms.RingEigenvalue` to derive the
+recurrence for the eigenvalues of a newform.
 
 ## Main results
 
-* `HeckeRing.GL2.heckeRingHomCharSpace_heckeTGeneratorRecGamma0_succ_succ` and its pointwise form
-  `..._succ_succ_apply`: the two-step recurrence on `M_k(N, χ)`.
-* `HeckeRing.GL2.heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_succ_succ` and its pointwise
-  form `..._succ_succ_apply`: the same recurrence on `S_k(N, χ)`.
+* {forward}`HeckeRing.GL2.heckeRingHomCharSpace_heckeTGeneratorRecGamma0_succ_succ` and its
+  pointwise form
+  {forward}`HeckeRing.GL2.heckeRingHomCharSpace_heckeTGeneratorRecGamma0_succ_succ_apply`:
+  the two-step recurrence on $`M_k(N, \chi)`.
+* {forward}`HeckeRing.GL2.heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_succ_succ` and its
+  pointwise form
+  {forward}`HeckeRing.GL2.heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_succ_succ_apply`:
+  the same recurrence on $`S_k(N, \chi)`.
 -/
 
 public section
@@ -39,12 +51,14 @@ namespace HeckeRing.GL2
 
 variable {N : ℕ} [NeZero N] {p : ℕ} (k : ℤ) (χ : (ZMod N)ˣ →* ℂˣ)
 
-/-- **The recurrence, transported to the character space.** For `p` coprime to `N`,
-`T_{p^{r+2}} = Tₚ ∘ T_{p^{r+1}} − χ(p) p^{k−1} • T_{p^r}` as endomorphisms of `M_k(N, χ)`: the
-image of `heckeTGeneratorRecGamma0_succ_succ` under the ring homomorphism, with the scalar coset
-acting by `χ(p) p^{k−2}` (`heckeRingHomCharSpace_heckeTScalarGamma0`), so that `p • S_p` acts
-by `χ(p) p^{k−1}`. The degenerate index `p = 0` is covered by junk values: it forces `N = 1`, and
-then either `k ≠ 1` and the scalar `0 ^ (k - 1)` vanishes, or `k = 1` and the space is trivial. -/
+/-- *The recurrence, transported to the character space.* For {lean}`p` coprime to {lean}`N`,
+$`T_{p^{r+2}} = T_p \circ T_{p^{r+1}} - \chi(p) p^{k-1} \cdot T_{p^r}` as endomorphisms of
+$`M_k(N, \chi)`: the image of {name}`heckeTGeneratorRecGamma0_succ_succ` under the ring
+homomorphism, with the scalar coset acting by $`\chi(p) p^{k-2}`
+({name}`heckeRingHomCharSpace_heckeTScalarGamma0`), so that $`p \cdot S_p` acts by
+$`\chi(p) p^{k-1}`. The degenerate index $`p = 0` is covered by junk values: it forces $`N = 1`, and
+then either $`k \ne 1` and the scalar $`0^{k - 1}` vanishes, or $`k = 1` and the space is trivial.
+-/
 theorem heckeRingHomCharSpace_heckeTGeneratorRecGamma0_succ_succ
     (hpN : Nat.Coprime p N) (r : ℕ) :
     heckeRingHomCharSpace k χ (heckeTGeneratorRecGamma0 N p (r + 2)) =
@@ -76,9 +90,11 @@ theorem heckeRingHomCharSpace_heckeTGeneratorRecGamma0_succ_succ
   push_cast
   ring
 
-/-- **The recurrence at a form**: `heckeRingHomCharSpace_heckeTGeneratorRecGamma0_succ_succ`
+/-- *The recurrence at a form*: {name}`heckeRingHomCharSpace_heckeTGeneratorRecGamma0_succ_succ`
 evaluated. This is the pointwise interface — the shape the coefficient formula of
-`Prime/Power.lean` and the eigenvalue recurrence of `Newforms/RingEigenvalue.lean` consume. -/
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Power`
+and the eigenvalue recurrence of
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.Newforms.RingEigenvalue` consume. -/
 theorem heckeRingHomCharSpace_heckeTGeneratorRecGamma0_succ_succ_apply
     (hpN : Nat.Coprime p N) (F : modFormCharSpace k χ) (r : ℕ) :
     heckeRingHomCharSpace k χ (heckeTGeneratorRecGamma0 N p (r + 2)) F =
@@ -89,10 +105,10 @@ theorem heckeRingHomCharSpace_heckeTGeneratorRecGamma0_succ_succ_apply
   rw [heckeRingHomCharSpace_heckeTGeneratorRecGamma0_succ_succ k χ hpN r]
   rfl
 
-/-- **The recurrence on `S_k(N, χ)`**, as an equality of endomorphisms:
-`T_{p^{r+2}} = Tₚ ∘ T_{p^{r+1}} − χ(p) p^{k−1} • T_{p^r}` on the cusp-form character space. The
-modular statement transported along the inclusion of character spaces
-(`cuspToModFormCharSpace_twistedHeckeSlashCuspFormCharLinearMap`), which is injective. -/
+/-- *The recurrence on $`S_k(N, \chi)`*, as an equality of endomorphisms:
+$`T_{p^{r+2}} = T_p \circ T_{p^{r+1}} - \chi(p) p^{k-1} \cdot T_{p^r}` on the cusp-form character
+space. The modular statement transported along the inclusion of character spaces
+({name}`cuspToModFormCharSpace_twistedHeckeSlashCuspFormCharLinearMap`), which is injective. -/
 theorem heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_succ_succ
     (hpN : Nat.Coprime p N) (r : ℕ) :
     heckeRingHomCuspCharSpace k χ (heckeTGeneratorRecGamma0 N p (r + 2)) =
@@ -107,10 +123,11 @@ theorem heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_succ_succ
     cuspToModFormCharSpace_twistedHeckeSlashCuspFormCharLinearMap]
     using heckeRingHomCharSpace_heckeTGeneratorRecGamma0_succ_succ_apply k χ hpN _ r
 
-/-- **The recurrence at a cusp form**:
-`heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_succ_succ` evaluated. This is the pointwise
-interface, the shape the coefficient formulas of `Prime/Power.lean` and
-`Newforms/RingEigenvalue.lean` consume. -/
+/-- *The recurrence at a cusp form*:
+{name}`heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_succ_succ` evaluated. This is the
+pointwise interface, the shape the coefficient formulas of
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Power` and
+{Lean.Doc.module -checked}`TauCeti.NumberTheory.ModularForms.Newforms.RingEigenvalue` consume. -/
 theorem heckeRingHomCuspCharSpace_heckeTGeneratorRecGamma0_succ_succ_apply
     (hpN : Nat.Coprime p N) (F : cuspFormCharSpace k χ) (r : ℕ) :
     heckeRingHomCuspCharSpace k χ (heckeTGeneratorRecGamma0 N p (r + 2)) F =

@@ -11,37 +11,40 @@ public import TauCeti.NumberTheory.ModularForms.Order.OfVanishing
 import TauCeti.Analysis.Complex.UpperHalfPlane.Translation
 import TauCeti.NumberTheory.Modular.Orbits
 
+set_option doc.verso true
+
 /-!
 # Pairing the boundary divisor points of the fundamental domain
 
-The boundary of the fundamental domain is identified with itself in pairs: `z ↦ z + 1`
-carries the left vertical edge onto the right one, and `z ↦ -1/z` swaps the two halves of
-the unit arc, fixing `i` and exchanging the two `ρ`-corners. A slash-invariant form has the
-same vanishing order at paired points, so — over a divisor set that is *complete* for the
-closed fundamental domain `𝒟` — each right-half order sum equals its left-half partner, and
-the full non-elliptic boundary sum is twice the sum over left representatives.
+The boundary of the fundamental domain is identified with itself in pairs: $`z \mapsto z + 1`
+carries the left vertical edge onto the right one, and $`z \mapsto -1/z` swaps the two halves of
+the unit arc, fixing $`i` and exchanging the two $`\rho`-corners. A slash-invariant form has the
+same vanishing order at paired points, so — over a divisor set that is _complete_ for the
+closed fundamental domain $`\mathcal{D}` — each right-half order sum equals its left-half
+partner, and the full non-elliptic boundary sum is twice the sum over left representatives.
 
 These are the bookkeeping identities that turn the winding-weighted boundary count of the
-valence formula (each non-elliptic boundary point carries weight `-1/2`) into a sum with one
+valence formula (each non-elliptic boundary point carries weight $`-1/2`) into a sum with one
 full-weight representative per pair.
 
 ## Main results
 
-* `TauCeti.ModularForm.sum_orderOfVanishingAt_rightVertical_eq_leftVertical`: the vertical pairing.
-* `TauCeti.ModularForm.sum_orderOfVanishingAt_rightArc_eq_leftArc`: the arc pairing.
-* `TauCeti.ModularForm.sum_orderOfVanishingAt_rightArc_ne_ρ_add_one_eq_leftArc_ne_ρ`: the arc
-  pairing with the two `ρ`-corners removed.
-* `sum_orderOfVanishingAt_nonEllipticBoundary_eq_verticals_add_arcs`
-  (in `TauCeti.ModularForm`): the order sum over the non-elliptic boundary points splits into
+* {forward}`TauCeti.ModularForm.sum_orderOfVanishingAt_rightVertical_eq_leftVertical`:
+  the vertical pairing.
+* {forward}`TauCeti.ModularForm.sum_orderOfVanishingAt_rightArc_eq_leftArc`: the arc pairing.
+* {forward}`TauCeti.ModularForm.sum_orderOfVanishingAt_rightArc_ne_ρ_add_one_eq_leftArc_ne_ρ`:
+  the arc pairing with the two $`\rho`-corners removed.
+* {forward}`TauCeti.ModularForm.sum_orderOfVanishingAt_nonEllipticBoundary_eq_verticals_add_arcs`:
+  the order sum over the non-elliptic boundary points splits into
   the four half-edge sums.
-* `TauCeti.ModularForm.sum_orderOfVanishingAt_nonEllipticBoundary_eq_two_mul`: the non-elliptic
-  boundary sum is twice the left-representative sum.
+* {forward}`TauCeti.ModularForm.sum_orderOfVanishingAt_nonEllipticBoundary_eq_two_mul`:
+  the non-elliptic boundary sum is twice the left-representative sum.
 
 ## References
 
-* [AINTLIB `LeanModularForms`](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
-  development (`ForMathlib/OrbitPairing.lean` and the partition lemmas of
-  `ForMathlib/CoreIdentityProof.lean`), ported onto the current Mathlib pin.
+* [AINTLIB, LeanModularForms](https://github.com/CBirkbeck/AINTLIB) — the valence-formula
+  development (ForMathlib/OrbitPairing.lean and the partition lemmas of
+  ForMathlib/CoreIdentityProof.lean), ported onto the current Mathlib pin.
 -/
 
 public section
@@ -99,7 +102,7 @@ private theorem sum_orderOfVanishingAt_vertical_aux {a : ℝ} (ha : a = -r / 2)
 
 end Vertical
 
-/-- **The vertical pairing.** Over a divisor set complete for the closed fundamental domain,
+/-- *The vertical pairing.* Over a divisor set complete for the closed fundamental domain,
 the order sum along the right vertical edge equals the order sum along the left one. -/
 theorem sum_orderOfVanishingAt_rightVertical_eq_leftVertical (f : F)
     (hper : Periodic (⇑f ∘ ofComplex) 1) (hS : ∀ p ∈ S, orderOfVanishingAt f p ≠ 0 → p ∈ 𝒟)
@@ -122,8 +125,8 @@ private lemma orderOfVanishingAt_S_smul [SlashInvariantFormClass F Γ k] (f : F)
     (Subgroup.mem_map_of_mem _ hSmem)
     (det_pos_of_mem_slGL (MonoidHom.mem_range.mpr ⟨ModularGroup.S, rfl⟩)) p
 
-/-- Over a divisor set complete for `𝒟`, a nonzero-order point of the unit arc is carried by the
-inversion back into the set, again on the unit arc, with the real part flipped. -/
+/-- Over a divisor set complete for $`\mathcal{D}`, a nonzero-order point of the unit arc is carried
+by the inversion back into the set, again on the unit arc, with the real part flipped. -/
 private lemma S_smul_mem_of_norm_eq_one (hS : ∀ q ∈ S, orderOfVanishingAt g q ≠ 0 → q ∈ 𝒟)
     (hcomp : ∀ q, q ∈ 𝒟 → orderOfVanishingAt g q ≠ 0 → q ∈ S)
     (hord : orderOfVanishingAt g (ModularGroup.S • p) = orderOfVanishingAt g p) (hp : p ∈ S)
@@ -136,9 +139,9 @@ private lemma S_smul_mem_of_norm_eq_one (hS : ∀ q ∈ S, orderOfVanishingAt g 
 
 end Arc
 
-/-- **The arc pairing.** Over a divisor set complete for the closed fundamental domain, the
+/-- *The arc pairing.* Over a divisor set complete for the closed fundamental domain, the
 order sum along the right half of the unit arc equals the order sum along the left half:
-`z ↦ -1/z` matches the two halves point by point — carrying `ρ + 1` to `ρ` — and
+$`z \mapsto -1/z` matches the two halves point by point — carrying $`\rho + 1` to {name}`ρ` — and
 slash-invariance carries the order across. -/
 theorem sum_orderOfVanishingAt_rightArc_eq_leftArc [SlashInvariantFormClass F Γ k] (f : F)
     (hSmem : ModularGroup.S ∈ Γ) (hS : ∀ p ∈ S, orderOfVanishingAt f p ≠ 0 → p ∈ 𝒟)
@@ -162,16 +165,17 @@ theorem sum_orderOfVanishingAt_rightArc_eq_leftArc [SlashInvariantFormClass F Γ
 
 section Corners
 
-/-- The corner `ρ` lies in the left arc family of a divisor set complete for `𝒟`, as soon as its
-order is nonzero. -/
+/-- The corner {name}`ρ` lies in the left arc family of a divisor set complete for $`\mathcal{D}`,
+as soon as its order is nonzero. -/
 private lemma ρ_mem_leftArc {g : ℍ → ℂ}
     (hcomp : ∀ q, q ∈ 𝒟 → orderOfVanishingAt g q ≠ 0 → q ∈ S)
     (h : orderOfVanishingAt g ρ ≠ 0) :
     ρ ∈ S.filter (fun p : ℍ ↦ ‖(p : ℂ)‖ = 1 ∧ (p : ℂ).re < 0) :=
   Finset.mem_filter.mpr ⟨hcomp ρ ModularGroup.ρ_mem_fd h, norm_ρ, by norm_num⟩
 
-/-- The corner `ρ + 1` lies in the right arc family of a divisor set complete for `𝒟`, as soon as
-the order at `ρ` is nonzero — the two corners carry the same order. -/
+/-- The corner $`\rho + 1` lies in the right arc family of a divisor set complete for
+$`\mathcal{D}`, as soon as the order at {name}`ρ` is nonzero — the two corners carry the same order.
+-/
 private lemma vadd_one_ρ_mem_rightArc {g : ℍ → ℂ}
     (hcomp : ∀ q, q ∈ 𝒟 → orderOfVanishingAt g q ≠ 0 → q ∈ S)
     (hordρ : orderOfVanishingAt g ((1 : ℝ) +ᵥ ρ) = orderOfVanishingAt g ρ)
@@ -185,7 +189,7 @@ private lemma vadd_one_ρ_mem_rightArc {g : ℍ → ℂ}
 
 end Corners
 
-/-- The arc pairing with the two `ρ`-corners removed: the pairing map matches them with each
+/-- The arc pairing with the two {name}`ρ`-corners removed: the pairing map matches them with each
 other, so deleting one from each half preserves the identity. This is the shape the valence
 formula consumes, whose arc family excludes the corner it weights separately. -/
 theorem sum_orderOfVanishingAt_rightArc_ne_ρ_add_one_eq_leftArc_ne_ρ
@@ -250,9 +254,9 @@ private lemma notMem_corners_of_half_edge
       fun h ↦ by rw [h, coe_re_ρ_add_one] at hre; norm_num at hre⟩,
       fun h ↦ by rw [hn] at h; exact absurd h.1 (lt_irrefl 1)⟩
 
-/-- A point of `𝒟` that is neither elliptic nor strictly interior lies on one of the four
+/-- A point of $`\mathcal{D}` that is neither elliptic nor strictly interior lies on one of the four
 half-edges: on the unit arc its real part decides which half, and off the arc the failure of
-interiority pins its real part to `±1/2`. -/
+interiority pins its real part to $`\pm1/2`. -/
 private lemma half_edge_of_boundary (hp : p ∈ 𝒟) (hI : (p : ℂ) ≠ Complex.I)
     (hρ : (p : ℂ) ≠ (ρ : ℂ)) (hρ₁ : (p : ℂ) ≠ (ρ : ℂ) + 1)
     (hint : ¬(1 < ‖(p : ℂ)‖ ∧ |(p : ℂ).re| < 1 / 2)) :
@@ -269,8 +273,8 @@ private lemma half_edge_of_boundary (hp : p ∈ 𝒟) (hI : (p : ℂ) ≠ Comple
     · exact Or.inl ⟨h, hgt⟩
     · exact Or.inr (Or.inl ⟨h, hgt⟩)
 
-/-- **The pointwise boundary classification.** A point of `𝒟` avoids the three elliptic points
-and the open fundamental domain exactly when it lies on one of the four half-edges. -/
+/-- *The pointwise boundary classification.* A point of $`\mathcal{D}` avoids the three elliptic
+points and the open fundamental domain exactly when it lies on one of the four half-edges. -/
 lemma mem_boundary_iff (hp : p ∈ 𝒟) :
     ((p : ℂ) ∉ ({Complex.I, (ρ : ℂ), (ρ : ℂ) + 1} : Finset ℂ) ∧
         ¬(1 < ‖(p : ℂ)‖ ∧ |(p : ℂ).re| < 1 / 2)) ↔
@@ -283,7 +287,7 @@ lemma mem_boundary_iff (hp : p ∈ 𝒟) :
 
 end Partition
 
-/-- **The boundary partition.** A non-elliptic point of the closed fundamental domain that is
+/-- *The boundary partition.* A non-elliptic point of the closed fundamental domain that is
 not strictly interior lies on exactly one of the four half-edges — the two verticals and the
 two open arc halves — so the order sum over the non-elliptic boundary splits into the four
 half-edge sums. -/
@@ -329,10 +333,10 @@ theorem sum_orderOfVanishingAt_nonEllipticBoundary_eq_verticals_add_arcs
   rw [← Finset.sum_filter_ne_zero, hunion, Finset.sum_filter_ne_zero,
     Finset.sum_union hd₄, Finset.sum_union hd₃, Finset.sum_union hd₂]
 
-/-- **The boundary sum collapses to left representatives.** Over a divisor set complete for
+/-- *The boundary sum collapses to left representatives.* Over a divisor set complete for
 the closed fundamental domain, the order sum across all non-elliptic boundary points is twice
 the sum over one representative per pair — the left vertical and the left arc half without its
-corner. Each boundary point carries winding weight `-1/2` in the valence count, so this is the
+corner. Each boundary point carries winding weight $`-1/2` in the valence count, so this is the
 step that gives each pair a single full-weight representative. -/
 theorem sum_orderOfVanishingAt_nonEllipticBoundary_eq_two_mul [SlashInvariantFormClass F Γ k]
     (f : F) (hper : Periodic (⇑f ∘ ofComplex) 1) (hSmem : ModularGroup.S ∈ Γ)

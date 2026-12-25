@@ -8,51 +8,56 @@ module
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 public import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Level-one modular forms of weight divisible by `4` are polynomials in `E₄` and `Δ`
+# Level-one modular forms of weight divisible by $`4` are polynomials in $`E_4` and $`\Delta`
 
-A level-one modular form `f` of weight `k` with `4 ∣ k` is a combination
+A level-one modular form $`f` of weight $`k` with $`4 \mid k` is a combination
 
-`f = ∑_{4 a + 12 b = k} c (a, b) • E₄ ^ a * Δ ^ b`
+$`f = \sum_{4 a + 12 b = k} c(a, b) \cdot E_4^a \cdot \Delta^b`
 
-with uniquely determined coefficients `c (a, b) ∈ ℂ`. In other words, the part
-`⨁_{4 ∣ k} M_k(SL(2, ℤ))` of the graded ring of level-one modular forms is `ℂ[E₄, Δ]`. This is the
-shape in which the theta series of an even unimodular lattice, whose weight is divisible by `4`,
-is identified inside the graded ring.
+with uniquely determined coefficients $`c (a, b) \in \mathbb{C}`. In other words, the part
+$`\bigoplus_{4 \mid k} M_k(\operatorname{SL}(2, \mathbb{Z}))` of the graded ring of level-one
+modular forms is $`\mathbb{C}[E_4, \Delta]`. This is the shape in which the theta series of an even
+unimodular lattice, whose weight is divisible by $`4`, is identified inside the graded ring.
 
-Existence is proved by induction on the weight, as in Mathlib's proof that `E₄` and `E₆` generate
-the graded ring (`ModularForm.evalE₄E₆_surjective`), but with `E₄ ^ (k / 4)` in place of a general
-monomial in `E₄` and `E₆`. Subtracting the constant term of `f` times `E₄ ^ (k / 4)` leaves a cusp
-form, which is `Δ` times a form of weight `k - 12` (`CuspForm.discriminantEquiv`); the case of
-weight `k - 12` is the induction hypothesis.
+Existence is proved by induction on the weight, as in Mathlib's proof that $`E_4` and $`E_6`
+generate the graded ring ({name}`ModularForm.evalE₄E₆_surjective`), but with $`E_4^{k / 4}` in place
+of a general monomial in $`E_4` and $`E_6`. Subtracting the constant term of $`f` times
+$`E_4^{k / 4}` leaves a cusp form, which is $`\Delta` times a form of weight $`k - 12`
+({name}`CuspForm.discriminantEquiv`); the case of weight $`k - 12` is the induction hypothesis.
 
-The induction also keeps track of the field of definition of the coefficients. The
-`q`-expansion of `E₄` has rational coefficients, and that of `Δ` has integer coefficients and is
-`q` times a power series with constant term `1`, so dividing by `Δ` preserves the property of
-having all `q`-expansion coefficients in the image of a field `K →+* ℂ`. Hence a form whose
-`q`-expansion has coefficients in the image of `K`, such as a form with rational `q`-expansion,
-has its coefficients `c (a, b)` in `K`.
+The induction also keeps track of the field of definition of the coefficients. The $`q`-expansion of
+$`E_4` has rational coefficients, and that of $`\Delta` has integer coefficients and is $`q` times a
+power series with constant term $`1`, so dividing by $`\Delta` preserves the property of having all
+$`q`-expansion coefficients in the image of a field ring homomorphism from $`K` to $`\mathbb{C}`.
+Hence a form whose $`q`-expansion has coefficients in the image of $`K`, such as a form with
+rational $`q`-expansion, has its coefficients $`c(a, b)` in $`K`.
 
 Uniqueness holds in every weight, and is the linear independence of the functions
-`E₄ ^ a * Δ ^ b` with `4 a + 12 b = k`: in a vanishing combination, divide by the smallest power
-`Δ ^ b₀` that occurs, which is legitimate because `Δ` has no zeros on `ℍ`. As `im τ → ∞`, `E₄`
-tends to `1` and `Δ` to `0`, so the quotient tends to the coefficient of the unique pair
-`(a₀, b₀)` of weight `k`, which therefore vanishes.
+$`E_4^a \cdot \Delta^b` with $`4 a + 12 b = k`: in a vanishing combination, divide by the smallest
+power $`\Delta^b_0` that occurs, which is legitimate because $`\Delta` has no zeros on
+$`\mathbb{H}`. As $`im \tau \to \infty`, $`E_4` tends to $`1` and $`\Delta` to $`0`, so the quotient
+tends to the coefficient of the unique pair $`(a_0, b_0)` of weight $`k`, which therefore vanishes.
 
 ## Main statements
 
-* `ModularForm.linearIndepOn_E₄_pow_mul_discriminant_pow`: the functions `E₄ ^ a * Δ ^ b` with
-  `4 a + 12 b = k` are linearly independent.
-* `ModularForm.existsUnique_finsupp_E₄_discriminant`: a level-one modular form of weight `k` with
-  `4 ∣ k` is a unique combination of the `E₄ ^ a * Δ ^ b` with `4 a + 12 b = k`.
-* `ModularForm.existsUnique_finsupp_E₄_discriminant_of_qExpansion_mem_range`: if the
-  `q`-expansion of such a form has coefficients in the image of a field `K` under `K →+* ℂ`, then
-  so do its coefficients in the `E₄ ^ a * Δ ^ b`.
+* {forward}`ModularForm.linearIndepOn_E₄_pow_mul_discriminant_pow`: the functions
+  $`E_4^a \cdot \Delta^b` with $`4 a + 12 b = k` are linearly independent.
+* {forward}`ModularForm.existsUnique_finsupp_E₄_discriminant`: a level-one modular form of weight
+  $`k` with $`4 \mid k` is a unique combination of the $`E_4^a \cdot \Delta^b` with
+  $`4 a + 12 b = k`.
+* {forward}`ModularForm.existsUnique_finsupp_E₄_discriminant_of_qExpansion_mem_range`: if the
+  $`q`-expansion of such a form has coefficients in the image of a field $`K` under ring
+  homomorphism from $`K` to $`\mathbb{C}`, then so do its coefficients in the
+  $`E_4^a \cdot \Delta^b`.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Ch. VII, §3.2.
+* J.-P. Serre, _A Course in Arithmetic_, Ch. VII, §3.2.
 -/
 
 public section
@@ -62,15 +67,16 @@ open scoped MatrixGroups ArithmeticFunction.sigma
 
 namespace ModularForm
 
-/-- As `im τ → ∞`, `E₄ τ ^ a * Δ τ ^ b` tends to `1` if `b = 0` and to `0` otherwise. -/
+/-- As $`im \tau \to \infty`, $`E_4(\tau)^a \cdot \Delta(\tau)^b` tends to $`1` if $`b = 0` and to
+$`0` otherwise. -/
 private theorem tendsto_E₄_pow_mul_discriminant_pow (a b : ℕ) :
     Tendsto (fun τ : ℍ ↦ E₄ τ ^ a * discriminant τ ^ b) atImInfty
       (𝓝 (if b = 0 then 1 else 0)) := by
   have hΔ : Tendsto discriminant atImInfty (𝓝 0) := discriminant_isZeroAtImInfty
   simpa [zero_pow_eq] using ((tendsto_E_atImInfty (k := 4)).pow a).mul (hΔ.pow b)
 
-/-- A combination of the `E₄ τ ^ a * Δ τ ^ b` over pairs `(a, b)` of a single weight
-`4 a + 12 b = k` that vanishes at every `τ` has zero coefficients. -/
+/-- A combination of the $`E_4(\tau)^a \cdot \Delta(\tau)^b` over pairs $`(a, b)` of a single weight
+$`4 a + 12 b = k` that vanishes at every $`\tau` has zero coefficients. -/
 private theorem eq_zero_of_forall_linearCombination_eq_zero {k : ℤ} {l : ℕ × ℕ →₀ ℂ}
     (hl : ∀ ab ∈ l.support, 4 * (ab.1 : ℤ) + 12 * ab.2 = k)
     (h : ∀ τ : ℍ, Finsupp.linearCombination ℂ
@@ -109,8 +115,8 @@ private theorem eq_zero_of_forall_linearCombination_eq_zero {k : ℤ} {l : ℕ �
     have : ab.2 - b₀ ≠ 0 := by have := hle ab hab; omega
     simp [this]
 
-/-- The functions `E₄ ^ a * Δ ^ b` with `4 a + 12 b = k`, the products of a single weight `k`,
-are linearly independent over `ℂ`. -/
+/-- The functions $`E_4^a \cdot \Delta^b` with $`4 a + 12 b = k`, the products of a single weight
+{lean}`k`, are linearly independent over $`\mathbb{C}`. -/
 theorem linearIndepOn_E₄_pow_mul_discriminant_pow (k : ℤ) :
     LinearIndepOn ℂ (fun ab : ℕ × ℕ ↦ fun τ : ℍ ↦ E₄ τ ^ ab.1 * discriminant τ ^ ab.2)
       {ab | 4 * (ab.1 : ℤ) + 12 * ab.2 = k} := by
@@ -123,15 +129,16 @@ theorem linearIndepOn_E₄_pow_mul_discriminant_pow (k : ℤ) :
 
 variable {K : Type*} [Field K]
 
-/-- The `q`-expansion of `f - a • m` for level-one forms `f` and `m` of the same weight. -/
+/-- The $`q`-expansion of $`f - a \cdot m` for level-one forms {lean}`f` and {lean}`m` of the same
+weight. -/
 private theorem qExpansion_sub_smul {k : ℤ} (f m : ModularForm 𝒮ℒ k) (a : ℂ) :
     qExpansion 1 (⇑f - a • ⇑m) = qExpansion 1 f - PowerSeries.C a * qExpansion 1 m := by
   simpa [PowerSeries.smul_eq_C_mul, ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL]
     using ModularForm.qExpansion_sub one_pos one_mem_strictPeriods_SL f (a • m)
 
-/-- Every level-one modular form of weight `k` with `4 ∣ k` whose `q`-expansion is the image of a
-power series over `K` under `φ : K →+* ℂ` is a combination of the `E₄ ^ a * Δ ^ b` with
-`4 a + 12 b = k`, with coefficients in `K`. -/
+/-- Every level-one modular form of weight {lean}`k` with $`4 \mid k` whose $`q`-expansion is the
+image of a power series over {lean}`K` under {lean}`φ : K →+* ℂ` is a combination of the
+$`E_4^a \cdot \Delta^b` with $`4 a + 12 b = k`, with coefficients in {lean}`K`. -/
 private theorem exists_finsupp_E₄_discriminant (φ : K →+* ℂ) {k : ℤ} (f : ModularForm 𝒮ℒ k)
     (hk : 4 ∣ k) (hf : qExpansion 1 f ∈ (PowerSeries.map φ).range) :
     ∃ c : ℕ × ℕ →₀ K, (∀ ab ∈ c.support, 4 * (ab.1 : ℤ) + 12 * ab.2 = k) ∧
@@ -179,12 +186,13 @@ private theorem exists_finsupp_E₄_discriminant (φ : K →+* ℂ) {k : ℤ} (f
       simp only [pow_zero, mul_one, pow_succ]
       exact congrArg _ (Finsupp.sum_congr fun _ _ ↦ by ring)
 
-/-- **Level-one forms of weight divisible by `4` are polynomials in `E₄` and `Δ`, with
-coefficients in a subfield.** If the `q`-expansion of a level-one modular form `f` of weight `k`
-with `4 ∣ k` is the image of a power series over a field `K` under `φ : K →+* ℂ`, then
-`f = ∑_{4 a + 12 b = k} φ (c (a, b)) • E₄ ^ a * Δ ^ b` for a unique finitely supported family of
-coefficients `c (a, b) ∈ K`. For `K = ℚ` this says that a form with rational `q`-expansion is a
-rational polynomial in `E₄` and `Δ`. -/
+/-- *Level-one forms of weight divisible by $`4` are polynomials in {name}`E₄` and $`\Delta`, with
+coefficients in a subfield.* If the $`q`-expansion of a level-one modular form {lean}`f` of weight
+{lean}`k` with $`4 \mid k` is the image of a power series over a field {lean}`K` under
+{lean}`φ : K →+* ℂ`, then $`f = \sum_{4 a + 12 b = k} \varphi(c(a, b)) \cdot E_4^a \cdot \Delta^b`
+for a unique finitely supported family of coefficients $`c (a, b) \in K`. For $`K = \mathbb{Q}` this
+says that a form with rational $`q`-expansion is a rational polynomial in {name}`E₄` and $`\Delta`.
+-/
 theorem existsUnique_finsupp_E₄_discriminant_of_qExpansion_mem_range (φ : K →+* ℂ) {k : ℤ}
     (f : ModularForm 𝒮ℒ k) (hk : 4 ∣ k) (hf : qExpansion 1 f ∈ (PowerSeries.map φ).range) :
     ∃! c : ℕ × ℕ →₀ K, (∀ ab ∈ c.support, 4 * (ab.1 : ℤ) + 12 * ab.2 = k) ∧
@@ -203,10 +211,10 @@ theorem existsUnique_finsupp_E₄_discriminant_of_qExpansion_mem_range (φ : K �
     exacts [hc' ab (Finsupp.support_mapRange hab), hc ab (Finsupp.support_mapRange hab)]
   · rw [map_sub, ← hsum, ← hsum, ← congrFun hfc' τ, ← hfc τ, sub_self]
 
-/-- **Level-one forms of weight divisible by `4` are polynomials in `E₄` and `Δ`.** A level-one
-modular form `f` of weight `k` with `4 ∣ k` is
-`f = ∑_{4 a + 12 b = k} c (a, b) • E₄ ^ a * Δ ^ b` for a unique finitely supported family of
-coefficients `c (a, b) ∈ ℂ`. -/
+/-- *Level-one forms of weight divisible by $`4` are polynomials in {name}`E₄` and $`\Delta`.* A
+level-one modular form {lean}`f` of weight {lean}`k` with $`4 \mid k` is
+$`f = \sum_{4 a + 12 b = k} c(a, b) \cdot E_4^a \cdot \Delta^b` for a unique finitely supported
+family of coefficients $`c (a, b) \in \mathbb{C}`. -/
 theorem existsUnique_finsupp_E₄_discriminant {k : ℤ} (f : ModularForm 𝒮ℒ k) (hk : 4 ∣ k) :
     ∃! c : ℕ × ℕ →₀ ℂ, (∀ ab ∈ c.support, 4 * (ab.1 : ℤ) + 12 * ab.2 = k) ∧
       ⇑f = fun τ ↦ c.sum fun ab z ↦ z * E₄ τ ^ ab.1 * discriminant τ ^ ab.2 := by

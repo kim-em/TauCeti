@@ -10,12 +10,14 @@ public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.MDifferentia
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
 
+set_option doc.verso true
+
 /-!
 # The width-one cusp germ of the weight-two Eisenstein series
 
-The native germ is the width-one cusp function of `E₂`. Holomorphy, periodicity and
+The native germ is the width-one cusp function of $`E_2`. Holomorphy, periodicity and
 boundedness give analyticity at zero, and the limit at infinity gives its value one there.
-On the unit disc its Fourier expansion is `1 - 24 ∑ₙ₌₁ σ₁(n) qⁿ`.
+On the unit disc its Fourier expansion is $`1 - 24 \sum_{n=1}^{\infty} \sigma_1(n) q^n`.
 -/
 
 public noncomputable section
@@ -40,8 +42,8 @@ theorem analyticAt_cuspFunction_E2_zero :
       analyticAt_cuspFunction_E2_zero _root_.EisensteinSeries.E2_periodic]
   exact _root_.EisensteinSeries.tendsto_E2_atImInfty.limUnder_eq
 
-/-- On the unit disc, the width-one cusp germ of `E₂` equals
-`1 - 24 ∑ₙ₌₁ σ₁(n) qⁿ`. -/
+/-- On the unit disc, the width-one cusp germ of $`E_2` equals
+$`1 - 24 \sum_{n=1}^{\infty} \sigma_1(n) q^n`. -/
 theorem cuspFunction_E2_eq_tsum (q : ℂ) (hq : ‖q‖ < 1) :
     _root_.UpperHalfPlane.cuspFunction 1 _root_.EisensteinSeries.E2 q =
       1 - 24 * ∑' n : ℕ+, ArithmeticFunction.sigma 1 n * q ^ (n : ℕ) := by
