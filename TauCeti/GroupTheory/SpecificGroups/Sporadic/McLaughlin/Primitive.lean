@@ -10,15 +10,17 @@ public import TauCeti.GroupTheory.GroupAction.Primitive.Basic
 import Mathlib.Data.Nat.Bits
 import Mathlib.NumberTheory.Divisors
 
+set_option doc.verso true
+
 /-!
 # Primitivity of the McLaughlin permutation model
 
-The stabilizer of `0` in the canonical degree-275 ATLAS model has orbits of lengths
-`1`, `112` and `162`. The 112-point orbit is supplied by `McLaughlin.Orbits`;
-this file certifies the complementary 162-point orbit by explicit words in the
-same generators. A block through `0` contains any stabilizer orbit it meets.
-Its cardinality divides 275, whose proper divisors are all at most 55, so no
-non-singleton proper block exists. This gives primitivity without assuming an
+The stabilizer of $`0` in the canonical degree-275 ATLAS model has orbits of lengths $`1`, $`112`
+and $`162`. The 112-point orbit is supplied by
+{module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.McLaughlin.Orbits`; this file certifies the
+complementary 162-point orbit by explicit words in the same generators. A block through $`0`
+contains any stabilizer orbit it meets. Its cardinality divides 275, whose proper divisors are all
+at most 55, so no non-singleton proper block exists. This gives primitivity without assuming an
 order or simplicity theorem for the group.
 
 The word witnesses were found by breadth-first search on ordered pairs. Only
@@ -28,9 +30,10 @@ thus list products use Mathlib's right-to-left permutation composition.
 
 ## References
 
-* ATLAS of Finite Group Representations, version 3, representation `McLG1-p275B0`;
-  the generator tables and point numbering are those of `McLaughlin.Basic`.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Springer, 1996, §1.5
+* ATLAS of Finite Group Representations, version 3, representation McLG1-p275B0; the generator
+  tables and point numbering are those of
+  {module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.McLaughlin.Basic`.
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Springer, 1996, §1.5
   (blocks and primitive actions).
 -/
 
@@ -90,7 +93,7 @@ private theorem farWords_apply : ∀ x : Fin 275, x ∈ farPoints →
       farWordValue (farWords x) • (3 : Fin 275) = x := by
   decide +kernel
 
-/-- The third orbit of the stabilizer of `0` is exactly the complement of its fixed point
+/-- The third orbit of the stabilizer of $`0` is exactly the complement of its fixed point
 and its 112-point orbit. In particular, these three orbits exhaust the 275-point set. -/
 theorem orbit_stabilizer_zero_three :
     orbit ↥(McL ⊓ stabilizer (Equiv.Perm (Fin 275)) (0 : Fin 275)) (3 : Fin 275) =

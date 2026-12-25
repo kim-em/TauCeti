@@ -7,43 +7,48 @@ module
 
 public import TauCeti.GroupTheory.FixedPointFree
 public import TauCeti.GroupTheory.Subgroup.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicity from the centralizer of an involution
 
-Let `z` be an involution of a finite group `G` with centralizer `C`, and suppose that there is a
-conjugate `y` of `z` such that `z * y` is again a conjugate of `z`, so that `z`, `y` and `z * y`
-are the involutions of a four-group. Then a normal subgroup of `G` that meets `C` trivially is
-trivial (`Subgroup.eq_bot_of_disjoint_centralizer_of_isConj`), which is the first hypothesis of
-the criterion `TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_forall_exists_conj_notMem`. So `G`
-is simple as soon as the conjugates of `C` generate `G` and no proper nontrivial normal subgroup
-of `C` is closed under fusion in `G`
-(`TauCeti.isSimpleGroup_of_normalClosure_centralizer_eq_top_of_isConj_mul`).
+Let $`z` be an involution of a finite group $`G` with centralizer $`C`, and suppose that there is a
+conjugate $`y` of $`z` such that $`z \cdot y` is again a conjugate of $`z`, so that $`z`, $`y` and
+$`z \cdot y` are the involutions of a four-group. Then a normal subgroup of $`G` that meets $`C`
+trivially is trivial ({name}`Subgroup.eq_bot_of_disjoint_centralizer_of_isConj`), which is the first
+hypothesis of the criterion
+{name}`TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_forall_exists_conj_notMem`. So $`G` is
+simple as soon as the conjugates of $`C` generate $`G` and no proper nontrivial normal subgroup of
+$`C` is closed under fusion in $`G`
+({forward}`TauCeti.isSimpleGroup_of_normalClosure_centralizer_eq_top_of_isConj_mul`).
 
-When the normal subgroups of `C` are known, the last condition is a finite check. The file states
-the case in which they are `⊥`, `Z`, `Q` and `⊤`: it suffices that an element of `Z` has a
-conjugate in `C` outside `Z`, and an element of `Q` a conjugate in `C` outside `Q`
-(`TauCeti.isSimpleGroup_of_normalClosure_centralizer_eq_top_of_forall_normal_eq`).
+When the normal subgroups of $`C` are known, the last condition is a finite check. The file states
+the case in which they are $`\bot`, $`Z`, $`Q` and $`\top`: it suffices that an element of $`Z` has
+a conjugate in $`C` outside $`Z`, and an element of $`Q` a conjugate in $`C` outside $`Q`
+({forward}`TauCeti.isSimpleGroup_of_normalClosure_centralizer_eq_top_of_forall_normal_eq`).
 
-This is the argument proving that the Monster is simple. There `z` is a `2B` involution, `C` is
-its centralizer of shape `2^{1+24}.Co₁`, with `Z` its centre and `Q` its normal extraspecial
-subgroup, and the conjugating elements are powers of the triality element. The normal subgroups
-of such a group `C` are listed by `Subgroup.Normal.eq_bot_or_eq_or_eq_or_eq_top`. The criterion
-also applies to the alternating group on five letters, with `z = (1 2)(3 4)`: its centralizer is a
-four-group, whose three involutions are conjugate.
+This is the argument proving that the Monster is simple. There $`z` is a $`2B` involution, $`C` is
+its centralizer of shape $`2^{1+24}.\operatorname{Co}_1`, with $`Z` its centre and $`Q` its normal
+extraspecial subgroup, and the conjugating elements are powers of the triality element. The normal
+subgroups of such a group $`C` are listed by
+{name (scope := "TauCeti.GroupTheory.NormalSubgroup.Uniserial")}`Subgroup.Normal.eq_bot_or_eq_or_eq_or_eq_top`.
+The criterion also applies to the alternating group on five letters, with $`z = (1\,2)(3\,4)`: its
+centralizer is a four-group, whose three involutions are conjugate.
 
 ## Main results
 
-* `TauCeti.isSimpleGroup_of_normalClosure_centralizer_eq_top_of_isConj_mul`: simplicity of a
-  finite group from the centralizer of an involution in a four-group of conjugate involutions.
-* `TauCeti.isSimpleGroup_of_normalClosure_centralizer_eq_top_of_forall_normal_eq`: the case of a
-  centralizer whose normal subgroups are `⊥`, `Z`, `Q` and `⊤`.
+* {forward}`TauCeti.isSimpleGroup_of_normalClosure_centralizer_eq_top_of_isConj_mul`: simplicity of
+  a finite group from the centralizer of an involution in a four-group of conjugate involutions.
+* {forward}`TauCeti.isSimpleGroup_of_normalClosure_centralizer_eq_top_of_forall_normal_eq`: the case
+  of a centralizer whose normal subgroups are $`\bot`, $`Z`, $`Q` and $`\top`.
 
 ## References
 
-* G. Höhn and M. Seysen, *The order of the Monster finite simple group*, arXiv:2508.01037,
+* G. Höhn and M. Seysen, _The order of the Monster finite simple group_, arXiv:2508.01037,
   Lemma 5.4 and Theorem 5.6.
-* S. Carnahan, *Why do the symmetries of the monster vertex algebra form a finite simple group?*,
+* S. Carnahan, _Why do the symmetries of the monster vertex algebra form a finite simple group?_,
   arXiv:2206.15391, Theorem 4.12.
 -/
 
@@ -55,11 +60,11 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] [Finite G] {z y : G}
 
-/-- **Simplicity from the centralizer of an involution.** Let `z` be an involution of a nontrivial
-finite group `G`, and `y` a conjugate of `z` such that `z * y` is also a conjugate of `z`. Suppose
-that the conjugates of the centralizer `C` of `z` generate `G`, and that every proper nontrivial
-normal subgroup `K` of `C` has an element with a `G`-conjugate that lies in `C` and not in `K`.
-Then `G` is simple. -/
+/-- *Simplicity from the centralizer of an involution.* Let {lean}`z` be an involution of a
+nontrivial finite group {lean}`G`, and {lean}`y` a conjugate of {lean}`z` such that $`z \cdot y` is
+also a conjugate of {lean}`z`. Suppose that the conjugates of the centralizer $`C` of {lean}`z`
+generate {lean}`G`, and that every proper nontrivial normal subgroup $`K` of $`C` has an element
+with a {lean}`G`-conjugate that lies in $`C` and not in $`K`. Then {lean}`G` is simple. -/
 theorem isSimpleGroup_of_normalClosure_centralizer_eq_top_of_isConj_mul [Nontrivial G]
     (hz : z ^ 2 = 1) (hy : IsConj z y) (hzy : IsConj z (z * y))
     (hgen : normalClosure (centralizer {z} : Set G) = ⊤)
@@ -70,11 +75,12 @@ theorem isSimpleGroup_of_normalClosure_centralizer_eq_top_of_isConj_mul [Nontriv
   isSimpleGroup_of_normalClosure_eq_top_of_forall_exists_conj_notMem hgen
     (fun _ _ hN ↦ eq_bot_of_disjoint_centralizer_of_isConj hz (IsConj.refl z) hy hzy hN) hfusion
 
-/-- **Simplicity from an involution centralizer with a normal series of length three.** Let `z`
-be an involution of a finite group `G`, and `y` a conjugate of `z` such that `z * y` is also a
-conjugate of `z`. Suppose that the conjugates of the centralizer `C` of `z` generate `G`, that the
-normal subgroups of `C` are `⊥`, `Z`, `Q` and `⊤`, that some element of `Z` has a `G`-conjugate
-in `C` outside `Z`, and that some element of `Q` has a `G`-conjugate in `C` outside `Q`. Then `G`
+/-- *Simplicity from an involution centralizer with a normal series of length three.* Let {lean}`z`
+be an involution of a finite group {lean}`G`, and {lean}`y` a conjugate of {lean}`z` such that
+$`z \cdot y` is also a conjugate of {lean}`z`. Suppose that the conjugates of the centralizer $`C`
+of {lean}`z` generate {lean}`G`, that the normal subgroups of $`C` are $`\bot`, {lean}`Z`, {lean}`Q`
+and $`\top`, that some element of {lean}`Z` has a {lean}`G`-conjugate in $`C` outside {lean}`Z`, and
+that some element of {lean}`Q` has a {lean}`G`-conjugate in $`C` outside {lean}`Q`. Then {lean}`G`
 is simple. -/
 theorem isSimpleGroup_of_normalClosure_centralizer_eq_top_of_forall_normal_eq
     {Z Q : Subgroup (centralizer {z})} (hz : z ^ 2 = 1) (hy : IsConj z y)

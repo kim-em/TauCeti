@@ -10,40 +10,44 @@ public import TauCeti.GroupTheory.GroupAction.Stabilizer.Chain
 public import Mathlib.GroupTheory.GroupAction.Transitive
 import TauCeti.GroupTheory.Perm.InvariantRelation
 import TauCeti.Logic.Function.Rigidity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic orbits and a base of the Higman--Sims model
 
-The ATLAS permutation model `TauCeti.Sporadic.HS` is transitive on its 100 points. The
-stabilizer of `0` has an orbit of length 77 containing `1`, and the pointwise stabilizer of
-`{0, 1}` has an orbit of length 60 containing `2`. Consequently the order of `HS` is
-462000 times the order of its pointwise stabilizer of `{0, 1, 2}`. These are the first three
-factors in an order calculation along the points `0, 1, 2, 3, 4`.
+The ATLAS permutation model {name}`TauCeti.Sporadic.HS` is transitive on its 100 points. The
+stabilizer of $`0` has an orbit of length 77 containing $`1`, and the pointwise stabilizer of
+$`\{0, 1\}` has an orbit of length 60 containing $`2`. Consequently the order of
+{forward_lean (ns := TauCeti.Sporadic.HS)}`HS` is 462000 times the order of its pointwise stabilizer
+of $`\{0, 1, 2\}`. These are the first three factors in an order calculation along the points
+$`0, 1, 2, 3, 4`.
 
 Explicit words in the ATLAS generators witness the lower bounds. For the upper bounds,
 a binary relation is checked to be invariant under both generators, hence under their closure.
-Its row at `0` gives the second orbit; the intersection of its rows at `0` and `1` gives the
+Its row at $`0` gives the second orbit; the intersection of its rows at $`0` and $`1` gives the
 third. The relation and words are finite proof data; neither the group order nor the orbit
 computation is assumed. All finite checks are performed in the Lean kernel.
 
-The pointwise stabilizer of `0, 1, 2` has a 32-point orbit containing `3`, giving the fourth
+The pointwise stabilizer of $`0, 1, 2` has a 32-point orbit containing $`3`, giving the fourth
 factor in the order calculation. Its upper bound uses the invariant pair of common neighbors
 of the three fixed points: the orbit consists of the points related to all three fixed points
 and to exactly one member of that pair. Explicit words fixing the three points reach every
 point in this set.
 
-The pointwise stabilizer of `{0, 1, 2, 3}` has orbit `{4, 8, 47}` on `4` and order 3.
-Fixing `4` as well makes the stabilizer trivial. To prove this last assertion, relation profiles
-at already fixed points successively determine all other points, except for one possible
-involution. That involution is odd, whereas every element of `HS` is even. This parity step is
-essential: the invariant relation alone admits that additional symmetry.
+The pointwise stabilizer of $`\{0, 1, 2, 3\}` has orbit $`\{4, 8, 47\}` on $`4` and order 3. Fixing
+$`4` as well makes the stabilizer trivial. To prove this last assertion, relation profiles at
+already fixed points successively determine all other points, except for one possible involution.
+That involution is odd, whereas every element of {forward_lean (ns := TauCeti.Sporadic.HS)}`HS` is
+even. This parity step is essential: the invariant relation alone admits that additional symmetry.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, representation `HSG1-p100B0`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/permrep/HSG1-p100B0>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_,
+  version 3, representation HSG1-p100B0,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/permrep/HSG1-p100B0`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1.
 -/
 
@@ -176,7 +180,7 @@ instance : IsPretransitive HS (Fin 100) :=
   (isPretransitive_iff_base (0 : Fin 100)).mpr fun x =>
     ⟨⟨wordValue (orbitWords x), wordValue_mem _⟩, orbitWords_apply x⟩
 
-/-- The point sequence `0, 1, 2, …` (modulo 100) used for the Higman--Sims stabilizer chain.
+/-- The point sequence $`0, 1, 2, \ldots` (modulo 100) used for the Higman--Sims stabilizer chain.
 The first five points are the prescribed points for the order calculation. -/
 def pointSequence (i : ℕ) : Fin 100 := Fin.ofNat 100 i
 
@@ -445,7 +449,7 @@ private theorem stabilizerWords_apply : ∀ x ∈ suborbit,
     wordValue (stabilizerWords x) 0 = 0 ∧ wordValue (stabilizerWords x) 1 = x := by
   decide +kernel
 
-/-- The complete orbit of `1` under the stabilizer of `0` in the ATLAS model. -/
+/-- The complete orbit of $`1` under the stabilizer of $`0` in the ATLAS model. -/
 theorem orbit_stabilizerChain_one :
     orbit (HS.stabilizerChain pointSequence 1) (1 : Fin 100) =
       (↑({1, 2, 3, 5, 6, 7, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 29, 30,
@@ -466,7 +470,7 @@ theorem orbit_stabilizerChain_one :
     exact mem_orbit_iff.mpr
       ⟨⟨wordValue (stabilizerWords x), wordValue_mem _, mem_stabilizer_iff.mpr h0⟩, h1⟩
 
-/-- The second basic orbit along `0, 1` has length 77, not 99. -/
+/-- The second basic orbit along $`0, 1` has length 77, not 99. -/
 @[simp]
 theorem ncard_orbit_stabilizerChain_one :
     (orbit (HS.stabilizerChain pointSequence 1) (1 : Fin 100)).ncard = 77 := by
@@ -610,7 +614,7 @@ private theorem twoPointWords_apply : ∀ x ∈ twoPointOrbit,
       wordValue (twoPointWords x) 2 = x := by
   decide +kernel
 
-/-- The complete orbit of `2` under the pointwise stabilizer of `{0, 1}` in the ATLAS model. -/
+/-- The complete orbit of $`2` under the pointwise stabilizer of $`\{0, 1\}` in the ATLAS model. -/
 theorem orbit_stabilizerChain_two :
     orbit (HS.stabilizerChain pointSequence 2) (2 : Fin 100) =
       (↑({2, 3, 5, 6, 7, 13, 14, 15, 16, 18, 19, 21, 22, 23, 25, 27, 29, 30, 31, 33, 34, 36,
@@ -641,7 +645,7 @@ theorem orbit_stabilizerChain_two :
       · exact h1
     exact mem_orbit_iff.mpr ⟨⟨_, hw⟩, h2⟩
 
-/-- The third basic orbit along `0, 1, 2` has length 60. -/
+/-- The third basic orbit along $`0, 1, 2` has length 60. -/
 @[simp]
 theorem ncard_orbit_stabilizerChain_two :
     (orbit (HS.stabilizerChain pointSequence 2) (2 : Fin 100)).ncard = 60 := by
@@ -834,7 +838,7 @@ private theorem fourthOrbitWords_apply : ∀ x ∈ fourthOrbit,
       wordValue (fourthOrbitWords x) 2 = 2 ∧ wordValue (fourthOrbitWords x) 3 = x := by
   decide +kernel
 
-/-- The complete orbit of `3` under the pointwise stabilizer of `0, 1, 2` in the ATLAS model. -/
+/-- The complete orbit of $`3` under the pointwise stabilizer of $`0, 1, 2` in the ATLAS model. -/
 theorem orbit_stabilizerChain_three :
     orbit (HS.stabilizerChain pointSequence 3) (3 : Fin 100) =
       (↑({3, 13, 14, 15, 19, 22, 23, 25, 31, 33, 36, 48, 53, 56, 58, 60, 62, 63, 64, 65, 72, 77,
@@ -874,7 +878,7 @@ theorem orbit_stabilizerChain_three :
     intro j hj
     interval_cases j <;> assumption
 
-/-- The fourth basic orbit along `0, 1, 2, 3` has length 32. -/
+/-- The fourth basic orbit along $`0, 1, 2, 3` has length 32. -/
 @[simp]
 theorem ncard_orbit_stabilizerChain_three :
     (orbit (HS.stabilizerChain pointSequence 3) (3 : Fin 100)).ncard = 32 := by
@@ -906,7 +910,7 @@ private theorem tailCycle_mem : tailCycle ∈ HS.stabilizerChain pointSequence 4
   apply (Subgroup.mem_stabilizerChain_iff HS pointSequence).mpr
   exact ⟨wordValue_mem _, by decide +kernel⟩
 
-/-- The complete orbit of `4` under the pointwise stabilizer of `{0, 1, 2, 3}`. -/
+/-- The complete orbit of $`4` under the pointwise stabilizer of $`\{0, 1, 2, 3\}`. -/
 theorem orbit_stabilizerChain_four :
     orbit (HS.stabilizerChain pointSequence 4) (4 : Fin 100) =
       (↑({4, 8, 47} : Finset (Fin 100)) : Set (Fin 100)) := by
@@ -929,7 +933,7 @@ theorem orbit_stabilizerChain_four :
         ⟨⟨tailCycle * tailCycle, Subgroup.mul_mem _ tailCycle_mem tailCycle_mem⟩,
           by decide +kernel⟩
 
-/-- The fifth basic orbit along `0, 1, 2, 3, 4` has length 3. -/
+/-- The fifth basic orbit along $`0, 1, 2, 3, 4` has length 3. -/
 @[simp]
 theorem ncard_orbit_stabilizerChain_four :
     (orbit (HS.stabilizerChain pointSequence 4) (4 : Fin 100)).ncard = 3 := by
@@ -1067,14 +1071,14 @@ private theorem eq_one_of_fix_five {g : Equiv.Perm (Fin 100)} (hg : g ∈ HS)
     rw [hgt, sign_oddSymmetry] at hsign
     norm_num at hsign
 
-/-- The points `0, 1, 2, 3, 4` form a base of the exact ATLAS Higman--Sims model. -/
+/-- The points $`0, 1, 2, 3, 4` form a base of the exact ATLAS Higman--Sims model. -/
 theorem stabilizerChain_five_eq_bot : HS.stabilizerChain pointSequence 5 = ⊥ := by
   apply (Subgroup.eq_bot_iff_forall _).mpr
   intro g hg
   obtain ⟨hg, hfix⟩ := (Subgroup.mem_stabilizerChain_iff HS pointSequence).mp hg
   exact eq_one_of_fix_five hg hfix
 
-/-- The pointwise stabilizer of `0, 1, 2, 3` in the ATLAS Higman--Sims model has order 3. -/
+/-- The pointwise stabilizer of $`0, 1, 2, 3` in the ATLAS Higman--Sims model has order 3. -/
 -- Simplify before the subtype's membership predicate expands the stabilizer chain.
 @[simp↓]
 theorem card_stabilizerChain_four : Nat.card (HS.stabilizerChain pointSequence 4) = 3 := by

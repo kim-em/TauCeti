@@ -6,61 +6,66 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.TitsSystem.NormalClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split Tits systems
 
-A **split Tits system** on a group `G` is a Tits system `(B, N)` on `G` together with a solvable
-normal subgroup `U` of `B` complemented by `B ∩ N`:
+A *split Tits system* on a group $`G` is a Tits system $`(B, N)` on $`G` together with a solvable
+normal subgroup $`U` of $`B` complemented by $`B \cap N`:
 
-```text
+```
 U ≤ B,   U ⊴ B,   U solvable,   B = U (B ∩ N),   U ∩ (B ∩ N) = 1.
 ```
 
-This is the split BN-pair of the literature. For `SL_n` over a field, `B` is the upper triangular
-subgroup, `N` the monomial subgroup and `U` the upper unitriangular subgroup; for the finite
-groups of Lie type, `U` is the product of the positive root subgroups and `B ∩ N` is the
-maximal torus.
+This is the split BN-pair of the literature. For $`\operatorname{SL}_n` over a field, $`B` is the
+upper triangular subgroup, $`N` the monomial subgroup and $`U` the upper unitriangular subgroup; for
+the finite groups of Lie type, $`U` is the product of the positive root subgroups and $`B \cap N` is
+the maximal torus.
 
-The structure supplies the hypotheses on `U` of Tits's simplicity criterion
-`TauCeti.TitsSystem.isSimpleGroup_derivedCentralQuotient` other than `Z ∩ U = 1` (solvability,
-`B ≤ N_G(U)` and `B ≤ U (B ∩ N)`), so that a group of Lie type built with a split Tits system
-only has to supply the remaining group-theoretic inputs: an irreducible Weyl group, `Z ∩ U = 1`
-for `Z = ⋂_{g : G} g B g⁻¹`, the equality of the normal closure of `U` with `[G, G]`, and
-perfectness of `[G, G]`. Under these hypotheses the centre of `[G, G]` is `Z ∩ [G, G]`, and the
-derived central quotient `[G, G] / Z([G, G])` is simple as soon as `U ≠ 1`.
+The structure supplies the hypotheses on $`U` of Tits's simplicity criterion
+{name}`TauCeti.TitsSystem.isSimpleGroup_derivedCentralQuotient` other than $`Z \cap U = 1`
+(solvability, $`B \le N_G(U)` and $`B \le U (B \cap N)`), so that a group of Lie type built with a
+split Tits system only has to supply the remaining group-theoretic inputs: an irreducible Weyl
+group, $`Z \cap U = 1` for $`Z = \bigcap_{g \in G} g B g^{-1}`, the equality of the normal closure
+of $`U` with $`[G, G]`, and perfectness of $`[G, G]`. Under these hypotheses the centre of $`[G, G]`
+is $`Z \cap [G, G]`, and the derived central quotient $`[G, G] / Z([G, G])` is simple as soon as
+$`U \ne 1`.
 
-Split Tits systems pull back along multiplicative equivalences, with the same Weyl group and
-simple reflections. Together with `TauCeti.DerivedCentralQuotient.congr` and
-`MulEquiv.isSimpleGroup_congr`, this lets a split Tits system built on a concrete model of a group
-prove simplicity for every group isomorphic to it.
+Split Tits systems pull back along multiplicative equivalences, with the same Weyl group and simple
+reflections. Together with {name}`TauCeti.DerivedCentralQuotient.congr` and
+{name}`MulEquiv.isSimpleGroup_congr`, this lets a split Tits system built on a concrete model of a
+group prove simplicity for every group isomorphic to it.
 
 ## Main definitions
 
-* `TauCeti.SplitTitsSystem`: a Tits system with a solvable normal complement `U` to `B ∩ N` in
-  `B`.
-* `TauCeti.SplitTitsSystem.comap`: the pullback of a split Tits system along a multiplicative
-  equivalence.
+* {forward}`TauCeti.SplitTitsSystem`: a Tits system with a solvable normal complement $`U` to
+  $`B \cap N` in $`B`.
+* {forward}`TauCeti.SplitTitsSystem.comap`: the pullback of a split Tits system along a
+  multiplicative equivalence.
 
 ## Main results
 
-* `TauCeti.SplitTitsSystem.subgroupB_le_normalizer`, `TauCeti.SplitTitsSystem.subgroupB_le_sup`:
-  the hypotheses on `U` of Tits's simplicity criterion.
-* `TauCeti.SplitTitsSystem.isIrreducible_comap_iff`: the pullback is irreducible exactly when the
-  original split Tits system is.
-* `TauCeti.SplitTitsSystem.normalCore_comap_subgroupB_inf_comap_subgroupU_eq_bot_iff` and
-  `TauCeti.SplitTitsSystem.comap_subgroupU_eq_bot_iff`: the conditions `Z ∩ U = 1` and `U ≠ 1`
-  hold for the pullback exactly when they hold for the original split Tits system.
-* `TauCeti.SplitTitsSystem.center_commutator_eq_normalCore_subgroupOf`: the centre of `[G, G]` is
-  `Z ∩ [G, G]`.
-* `TauCeti.SplitTitsSystem.isSimpleGroup_derivedCentralQuotient`: the derived central quotient is
-  simple.
+* {forward}`TauCeti.SplitTitsSystem.subgroupB_le_normalizer`,
+  {forward}`TauCeti.SplitTitsSystem.subgroupB_le_sup`: the hypotheses on $`U` of Tits's simplicity
+  criterion.
+* {forward}`TauCeti.SplitTitsSystem.isIrreducible_comap_iff`: the pullback is irreducible exactly
+  when the original split Tits system is.
+* {forward}`TauCeti.SplitTitsSystem.normalCore_comap_subgroupB_inf_comap_subgroupU_eq_bot_iff` and
+  {forward}`TauCeti.SplitTitsSystem.comap_subgroupU_eq_bot_iff`: the conditions $`Z \cap U = 1` and
+  $`U \ne 1` hold for the pullback exactly when they hold for the original split Tits system.
+* {forward}`TauCeti.SplitTitsSystem.center_commutator_eq_normalCore_subgroupOf`: the centre of
+  $`[G, G]` is $`Z \cap [G, G]`.
+* {forward}`TauCeti.SplitTitsSystem.isSimpleGroup_derivedCentralQuotient`: the derived central
+  quotient is simple.
 
 ## References
 
 * B. Conrad, handout on Tits systems for Math 249B (Stanford, Winter 2016), the definition of a
   split BN-pair and Theorem 2.4.
-* R. W. Carter, *Simple Groups of Lie Type* (1972), Chapters 8 and 11.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), Chapters 8 and 11.
 -/
 
 public section
@@ -69,21 +74,21 @@ namespace TauCeti
 
 universe u v
 
-/-- A **split Tits system** on `G`: a Tits system `(B, N)` together with a solvable subgroup `U`
-of `B`, normal in `B`, of which `B ∩ N` is a complement in `B`. -/
+/-- A *split Tits system* on {lean}`G`: a Tits system $`(B, N)` together with a solvable subgroup
+$`U` of $`B`, normal in $`B`, of which $`B \cap N` is a complement in $`B`. -/
 @[ext]
 structure SplitTitsSystem (G : Type u) [Group G] extends TitsSystem G where
-  /-- The subgroup conventionally denoted `U`, the unipotent radical of `B`. -/
+  /-- The subgroup conventionally denoted $`U`, the unipotent radical of $`B`. -/
   subgroupU : Subgroup G
-  /-- The subgroup `U` lies in `B`. -/
+  /-- The subgroup $`U` lies in $`B`. -/
   subgroupU_le_subgroupB : subgroupU ≤ subgroupB
-  /-- The subgroup `U` is normal in `B`. -/
+  /-- The subgroup $`U` is normal in $`B`. -/
   normal_subgroupU_subgroupOf : (subgroupU.subgroupOf subgroupB).Normal
-  /-- The subgroup `U` is solvable. -/
+  /-- The subgroup $`U` is solvable. -/
   isSolvable_subgroupU : Group.IsSolvable subgroupU
-  /-- The subgroups `U` and `B ∩ N` generate `B`. -/
+  /-- The subgroups $`U` and $`B \cap N` generate $`B`. -/
   subgroupU_sup_eq : subgroupU ⊔ subgroupB ⊓ subgroupN = subgroupB
-  /-- The subgroups `U` and `B ∩ N` meet trivially. -/
+  /-- The subgroups $`U` and $`B \cap N` meet trivially. -/
   subgroupU_inf_eq_bot : subgroupU ⊓ (subgroupB ⊓ subgroupN) = ⊥
 
 namespace SplitTitsSystem
@@ -96,11 +101,11 @@ instance : Group.IsSolvable S.subgroupU :=
 instance : (S.subgroupU.subgroupOf S.subgroupB).Normal :=
   S.normal_subgroupU_subgroupOf
 
-/-- The subgroup `B` normalizes `U`. -/
+/-- The subgroup $`B` normalizes $`U`. -/
 theorem subgroupB_le_normalizer : S.subgroupB ≤ Subgroup.normalizer (S.subgroupU : Set G) :=
   Subgroup.le_normalizer_of_normal_subgroupOf S.subgroupU_le_subgroupB
 
-/-- The subgroup `B` lies in the product of `U` and `B ∩ N`. -/
+/-- The subgroup $`B` lies in the product of $`U` and $`B \cap N`. -/
 theorem subgroupB_le_sup : S.subgroupB ≤ S.subgroupU ⊔ S.subgroupB ⊓ S.subgroupN :=
   S.subgroupU_sup_eq.ge
 
@@ -108,8 +113,9 @@ theorem subgroupB_le_sup : S.subgroupB ≤ S.subgroupU ⊔ S.subgroupB ⊓ S.sub
 
 variable {G' : Type v} [Group G'] (e : G' ≃* G)
 
-/-- The **pullback of a split Tits system** along a multiplicative equivalence `e : G' ≃* G`: the
-preimages of `B`, `N` and `U`, with the simple reflections of `TauCeti.TitsSystem.comap`. -/
+/-- The *pullback of a split Tits system* along a multiplicative equivalence {lean}`e : G' ≃* G`:
+the preimages of $`B`, $`N` and $`U`, with the simple reflections of
+{name}`TauCeti.TitsSystem.comap`. -/
 def comap : SplitTitsSystem G' where
   toTitsSystem :=
     S.toTitsSystem.comap e.toMonoidHom (S.exists_mul_eq_of_surjective e.surjective)
@@ -140,33 +146,33 @@ theorem comap_toTitsSystem :
       S.toTitsSystem.comap e.toMonoidHom (S.exists_mul_eq_of_surjective e.surjective) :=
   (rfl)
 
-/-- The `B` subgroup of the pullback is the preimage of `B`. -/
+/-- The $`B` subgroup of the pullback is the preimage of $`B`. -/
 theorem comap_subgroupB : (S.comap e).subgroupB = S.subgroupB.comap e.toMonoidHom :=
   TitsSystem.comap_subgroupB _ _ _
 
-/-- The `N` subgroup of the pullback is the preimage of `N`. -/
+/-- The $`N` subgroup of the pullback is the preimage of $`N`. -/
 theorem comap_subgroupN : (S.comap e).subgroupN = S.subgroupN.comap e.toMonoidHom :=
   TitsSystem.comap_subgroupN _ _ _
 
-/-- The `U` subgroup of the pullback is the preimage of `U`. -/
+/-- The $`U` subgroup of the pullback is the preimage of $`U`. -/
 @[simp]
 theorem comap_subgroupU : (S.comap e).subgroupU = S.subgroupU.comap e.toMonoidHom :=
   (rfl)
 
-/-- **The pullback of a split Tits system is irreducible exactly when the original one is**: the
+/-- *The pullback of a split Tits system is irreducible exactly when the original one is*: the
 Weyl groups are identified, with their simple reflections, by
-`TauCeti.TitsSystem.comapWeylGroupMulEquiv`. -/
+{name}`TauCeti.TitsSystem.comapWeylGroupMulEquiv`. -/
 theorem isIrreducible_comap_iff :
     (S.comap e).IsIrreducible ↔ S.IsIrreducible :=
   S.toTitsSystem.isIrreducible_comap_iff e.toMonoidHom _
 
-/-- The `U` subgroup of the pullback is trivial exactly when `U` is. -/
+/-- The $`U` subgroup of the pullback is trivial exactly when $`U` is. -/
 theorem comap_subgroupU_eq_bot_iff : (S.comap e).subgroupU = ⊥ ↔ S.subgroupU = ⊥ := by
   rw [comap_subgroupU, Subgroup.comap_equiv_eq_map_symm',
     Subgroup.map_eq_bot_iff_of_injective _ e.symm.injective]
 
-/-- **The condition `Z ∩ U = 1` transports along the pullback**: the normal core of `B` meets `U`
-trivially in the pullback exactly when it does in the original split Tits system. -/
+/-- *The condition $`Z \cap U = 1` transports along the pullback*: the normal core of $`B` meets
+$`U` trivially in the pullback exactly when it does in the original split Tits system. -/
 theorem normalCore_comap_subgroupB_inf_comap_subgroupU_eq_bot_iff :
     (S.comap e).subgroupB.normalCore ⊓ (S.comap e).subgroupU = ⊥ ↔
       S.subgroupB.normalCore ⊓ S.subgroupU = ⊥ := by
@@ -178,9 +184,9 @@ theorem normalCore_comap_subgroupB_inf_comap_subgroupU_eq_bot_iff :
 
 variable {S}
 
-/-- **The centre of the derived subgroup.** For a split Tits system with irreducible Weyl group
-such that `U` meets `Z = ⋂_{g : G} g B g⁻¹` trivially and its normal closure is a perfect derived
-subgroup `[G, G]`, the centre of `[G, G]` is `Z ∩ [G, G]`. -/
+/-- *The centre of the derived subgroup.* For a split Tits system with irreducible Weyl group such
+that $`U` meets $`Z = \bigcap_{g \in G} g B g^{-1}` trivially and its normal closure is a perfect
+derived subgroup $`[G, G]`, the centre of $`[G, G]` is $`Z \cap [G, G]`. -/
 theorem center_commutator_eq_normalCore_subgroupOf (hirr : S.IsIrreducible)
     (hZU : S.subgroupB.normalCore ⊓ S.subgroupU = ⊥)
     (hU : Subgroup.normalClosure (S.subgroupU : Set G) = commutator G)
@@ -194,10 +200,10 @@ theorem center_commutator_eq_normalCore_subgroupOf (hirr : S.IsIrreducible)
   exact S.center_normalClosure_eq_normalCore_subgroupOf hirr S.subgroupB_le_normalizer
     S.subgroupB_le_sup hZU
 
-/-- **Simplicity of the derived central quotient from a split Tits system.** Suppose the Weyl
-group is irreducible, `U ≠ 1` meets `Z = ⋂_{g : G} g B g⁻¹` trivially, the normal closure of `U`
-is the derived subgroup `[G, G]`, and `[G, G]` is perfect. Then the derived central quotient
-`[G, G] / Z([G, G])` is simple. -/
+/-- *Simplicity of the derived central quotient from a split Tits system.* Suppose the Weyl group is
+irreducible, $`U \ne 1` meets $`Z = \bigcap_{g \in G} g B g^{-1}` trivially, the normal closure of
+$`U` is the derived subgroup $`[G, G]`, and $`[G, G]` is perfect. Then the derived central quotient
+$`[G, G] / Z([G, G])` is simple. -/
 theorem isSimpleGroup_derivedCentralQuotient (hirr : S.IsIrreducible)
     (hZU : S.subgroupB.normalCore ⊓ S.subgroupU = ⊥)
     (hU : Subgroup.normalClosure (S.subgroupU : Set G) = commutator G)

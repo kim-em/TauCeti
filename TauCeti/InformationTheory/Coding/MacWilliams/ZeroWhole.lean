@@ -7,19 +7,22 @@ module
 
 public import TauCeti.InformationTheory.Coding.Weight.Enumerator
 
+set_option doc.verso true
+
 /-!
 # MacWilliams checks for the zero and whole-space codes
 
-The zero code has weight enumerator `X^n`, whereas the whole space over a finite semiring of
-cardinality `q` has enumerator `(X + (q - 1)Y)^n`. Substituting the MacWilliams variables
-interchanges these two polynomials, with the factor `q^n` in the whole-space case. These
+The zero code has weight enumerator $`X^n`, whereas the whole space over a finite semiring of
+cardinality $`q` has enumerator $`(X + (q - 1)Y)^n`. Substituting the MacWilliams variables
+interchanges these two polynomials, with the factor $`q^n` in the whole-space case. These
 calculations check the division-free MacWilliams identity at both extremal codes, including
 the empty coordinate type.
 
-The general MacWilliams theorem is in `TauCeti.InformationTheory.Coding.MacWilliams.Basic`.
-The enumerator of the whole space is `TauCeti.weightEnumerator_univ`.
+The general MacWilliams theorem is in
+{module -checked}`TauCeti.InformationTheory.Coding.MacWilliams.Basic`. The enumerator of the whole
+space is {name}`TauCeti.weightEnumerator_univ`.
 
-Reference: F. J. MacWilliams and N. J. A. Sloane, *The Theory of Error-Correcting Codes*,
+Reference: F. J. MacWilliams and N. J. A. Sloane, _The Theory of Error-Correcting Codes_,
 Chapter 5, §2.
 -/
 
@@ -42,7 +45,7 @@ theorem aeval_weightEnumerator_bot :
   rw [weightEnumerator_bot, Submodule.top_coe, weightEnumerator_univ]
   simp
 
-/-- The MacWilliams substitution sends the whole-space enumerator to `q^n` times the
+/-- The MacWilliams substitution sends the whole-space enumerator to $`q^n` times the
 zero-code enumerator. -/
 theorem aeval_weightEnumerator_top :
     aeval ![X 0 + (Nat.card R - 1 : MvPolynomial (Fin 2) ℤ) * X 1, X 0 - X 1]

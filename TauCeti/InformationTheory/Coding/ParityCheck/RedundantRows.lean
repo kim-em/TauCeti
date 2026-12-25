@@ -6,6 +6,9 @@ Authors: Codex
 module
 
 public import TauCeti.InformationTheory.Coding.GeneratorParityCheck
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing redundant parity checks
@@ -21,16 +24,16 @@ the dual code. The row indices are arbitrary finite types, and the alphabet is a
 
 ## Main results
 
-* `Matrix.checkedBy_deleteRow_eq_iff` characterizes redundant checks.
-* `Matrix.linearIndependent_rows_iff_forall_checkedBy_deleteRow_ne` characterizes matrices
+* {forward}`Matrix.checkedBy_deleteRow_eq_iff` characterizes redundant checks.
+* {forward}`Matrix.linearIndependent_rows_iff_forall_checkedBy_deleteRow_ne` characterizes matrices
   without redundant checks.
-* `Matrix.exists_linearIndependent_checkedBy_submatrix` removes all redundant checks.
-* `TauCeti.LinearCode.IsParityCheckMatrix.exists_submatrix` reduces a parity-check
+* {forward}`Matrix.exists_linearIndependent_checkedBy_submatrix` removes all redundant checks.
+* {forward}`TauCeti.LinearCode.IsParityCheckMatrix.exists_submatrix` reduces a parity-check
   presentation to exactly one check per dimension of the dual code.
 
 ## References
 
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
   Press, 2003, §§1.2–1.4.
 -/
 
@@ -102,8 +105,9 @@ theorem _root_.Matrix.exists_linearIndependent_checkedBy_submatrix [Finite ρ]
   obtain ⟨s, hs, hspan⟩ := H.exists_linearIndependent_generatedBy_submatrix
   exact ⟨s, hs, Matrix.checkedBy_eq_of_generatedBy_eq hspan⟩
 
-/-- A given parity-check presentation can be reduced by retaining an independent set of
-exactly `length - dimension` rows. -/
+/-- A given parity-check presentation can be reduced by retaining an independent set of exactly
+$`\operatorname{length} - \operatorname{dimension}`, that is
+{lean}`Fintype.card ι - Module.finrank F C`, rows. -/
 theorem LinearCode.IsParityCheckMatrix.exists_submatrix [Finite ρ] {C : LinearCode F ι}
     {H : Matrix ρ ι F} (hH : C.IsParityCheckMatrix H) :
     ∃ s : Finset ρ, LinearIndependent F (H.submatrix ((↑) : s → ρ) id).row ∧

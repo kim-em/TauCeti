@@ -7,26 +7,30 @@ module
 
 public import TauCeti.GroupTheory.SemidirectProduct
 public import TauCeti.Algebra.Group.Subgroup.Ker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing homomorphisms on a subgroup and a normalizing subgroup
 
-If `K` normalizes `H`, multiplication maps the external semidirect product `H ⋊ K` onto
-`H ⊔ K`. Its kernel consists of the pairs `(a, b)` with `a = b⁻¹` in the ambient group.
-Consequently, equivariant homomorphisms on `H` and `K` descend to their join precisely when
-they agree on `H ⊓ K`. No trivial-intersection hypothesis is needed.
+If $`K` normalizes $`H`, multiplication maps the external semidirect product $`H \rtimes K` onto
+$`H \sqcup K`. Its kernel consists of the pairs $`(a, b)` with $`a = b^{-1}` in the ambient group.
+Consequently, equivariant homomorphisms on $`H` and $`K` descend to their join precisely when
+they agree on $`H \sqcap K`. No trivial-intersection hypothesis is needed.
 
-`Subgroup.liftSupOfRightLeNormalizer` is this descended homomorphism. Its value on a product,
-its restrictions to both factors, and its uniqueness characterize it without choosing a
-factorization. This permits extending a map on an elementary group by a compatible map on
-its torus, even when their intersection is nontrivial.
+{forward}`Subgroup.liftSupOfRightLeNormalizer` is this descended homomorphism. Its value on a
+product, its restrictions to both factors, and its uniqueness characterize it without choosing a
+factorization. This permits extending a map on an elementary group by a compatible map on its torus,
+even when their intersection is nontrivial.
 
-The construction uses Mathlib's `SemidirectProduct.lift` and `MonoidHom.liftOfSurjective`,
-and `SemidirectProduct.range_monoidHomSubgroup` for the image of multiplication.
+The construction uses Mathlib's {name}`SemidirectProduct.lift` and
+{name}`MonoidHom.liftOfSurjective`, and {name}`SemidirectProduct.range_monoidHomSubgroup` for the
+image of multiplication.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 28 and the comparison of
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 28 and the comparison of
   representations following Theorem 4′.
 -/
 
@@ -41,8 +45,8 @@ variable (hconj : ∀ b : K,
     (MulAut.conj (g b)).toMonoidHom.comp f)
 variable (hagree : ∀ a : ↥(H ⊓ K), f ⟨a, a.property.1⟩ = g ⟨a, a.property.2⟩)
 
-/-- Glue equivariant homomorphisms from `H` and `K` to their join, assuming that `K` normalizes
-`H` and that the maps agree on the intersection. -/
+/-- Glue equivariant homomorphisms from {lean}`H` and {lean}`K` to their join, assuming that
+{lean}`K` normalizes {lean}`H` and that the maps agree on the intersection. -/
 noncomputable def liftSupOfRightLeNormalizer : ↥(H ⊔ K) →* D :=
   let m := SemidirectProduct.monoidHomSubgroup hLE
   let l := SemidirectProduct.lift f g hconj
@@ -72,7 +76,7 @@ theorem liftSupOfRightLeNormalizer_mul (a : H) (b : K) :
     htransport, MonoidHom.liftOfSurjective, MonoidHom.liftOfRightInverse_comp_apply]
   exact SemidirectProduct.lift_apply f g hconj x
 
-/-- The restriction of the glued map to `H` is the original map. -/
+/-- The restriction of the glued map to {lean}`H` is the original map. -/
 @[simp]
 theorem liftSupOfRightLeNormalizer_left (a : H) :
     liftSupOfRightLeNormalizer H K hLE f g hconj hagree (inclusion le_sup_left a) = f a := by
@@ -82,7 +86,7 @@ theorem liftSupOfRightLeNormalizer_left (a : H) :
     simp
   rw [hincl, liftSupOfRightLeNormalizer_mul, map_one, mul_one]
 
-/-- The restriction of the glued map to `K` is the original map. -/
+/-- The restriction of the glued map to {lean}`K` is the original map. -/
 @[simp]
 theorem liftSupOfRightLeNormalizer_right (b : K) :
     liftSupOfRightLeNormalizer H K hLE f g hconj hagree (inclusion le_sup_right b) = g b := by
@@ -92,14 +96,14 @@ theorem liftSupOfRightLeNormalizer_right (b : K) :
     simp
   rw [hincl, liftSupOfRightLeNormalizer_mul, map_one, one_mul]
 
-/-- Restricting the glued homomorphism along the left inclusion recovers `f`. -/
+/-- Restricting the glued homomorphism along the left inclusion recovers {lean}`f`. -/
 @[simp]
 theorem liftSupOfRightLeNormalizer_comp_left :
     (liftSupOfRightLeNormalizer H K hLE f g hconj hagree).comp (inclusion le_sup_left) = f := by
   ext a
   exact liftSupOfRightLeNormalizer_left H K hLE f g hconj hagree a
 
-/-- Restricting the glued homomorphism along the right inclusion recovers `g`. -/
+/-- Restricting the glued homomorphism along the right inclusion recovers {lean}`g`. -/
 @[simp]
 theorem liftSupOfRightLeNormalizer_comp_right :
     (liftSupOfRightLeNormalizer H K hLE f g hconj hagree).comp (inclusion le_sup_right) = g := by

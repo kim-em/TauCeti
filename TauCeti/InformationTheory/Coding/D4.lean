@@ -14,48 +14,55 @@ public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Basic
 
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quaternary codes in the `D₄` discriminant alphabet
+# Quaternary codes in the $`D_4` discriminant alphabet
 
-The discriminant quadratic module of the `D₄` root lattice is the Klein four-group whose three
-nonzero classes — the vector class and the two spinor classes — all have half-norm value `1 / 2`.
-Additively this is a field `F₄` of four elements, identified by sending `1` to the vector class
-and the two roots `ω, ω²` of `X² + X + 1` to the spinor and cospinor classes. In these
+The discriminant quadratic module of the $`D_4` root lattice is the Klein four-group whose three
+nonzero classes — the vector class and the two spinor classes — all have half-norm value $`1 / 2`.
+Additively this is a field $`F_4` of four elements, identified by sending $`1` to the vector class
+and the two roots $`\omega, \omega^2` of $`X^2 + X + 1` to the spinor and cospinor classes. In these
 coordinates the half-norm quadratic value and its polar pairing are
 
-```text
+```
 q(x) = 1 / 2 for x ≠ 0,    b(x, y) = Tr_{F₄/F₂}(x y²) / 2    in ℚ/ℤ.
 ```
 
-Neither formula depends on the choice of `ω`. On a coordinate power the quadratic value of a
+Neither formula depends on the choice of $`\omega`. On a coordinate power the quadratic value of a
 quaternary word is its Hamming weight divided by two, and the pairing of two words is
-`Tr(∑ᵢ xᵢ yᵢ²) / 2`.
+$`\operatorname{Tr}(\sum_i x_i y_i^2) / 2`.
 
 This file constructs this quaternary alphabet as a finite quadratic module and identifies it with
-the actual discriminant module of `D₄` (the checkerboard lattice of rank four). The hexacode
-application is in `TauCeti.InformationTheory.Coding.Hexacode.D4`.
+the actual discriminant module of $`D_4` (the checkerboard lattice of rank four). The hexacode
+application is in {module -checked}`TauCeti.InformationTheory.Coding.Hexacode.D4`.
 
 ## Main declarations
 
-* `TauCeti.typeD4QuaternaryQuadraticModule`: a field of four elements with quadratic value `1 / 2`
-  at every nonzero element.
-* `TauCeti.typeD4QuaternaryQuadraticModule_pairing`: its polar pairing is `Tr(x y²) / 2`.
-* `TauCeti.typeD4QuaternaryDiscriminantQuadraticIsometry`: its isometry onto the discriminant
-  quadratic module of `D₄`, sending `1, ω, ω²` to the vector, spinor and cospinor classes.
-* `TauCeti.typeD4QuaternaryMulLeftIsometry`: multiplication by a nonzero scalar is an isometry.
-* `TauCeti.coordinatePower_typeD4QuaternaryQuadraticModule_quadratic` and
-  `TauCeti.coordinatePower_typeD4QuaternaryQuadraticModule_pairing`: the coordinate formulas
-  `q(x) = wt(x) / 2` and `b(x, y) = Tr(∑ᵢ xᵢ yᵢ²) / 2`.
-* `TauCeti.codeInTypeD4Discriminant`: transport a quaternary additive code to a coordinate power
-  of the `D₄` discriminant group.
+* {forward}`TauCeti.typeD4QuaternaryQuadraticModule`: a field of four elements with quadratic value
+  $`1 / 2` at every nonzero element.
+* {forward}`TauCeti.typeD4QuaternaryQuadraticModule_pairing`: its polar pairing is
+  $`\operatorname{Tr}(x y^2) / 2`.
+* {forward}`TauCeti.typeD4QuaternaryDiscriminantQuadraticIsometry`: its isometry onto the
+  discriminant quadratic module of $`D_4`, sending $`1, \omega, \omega^2` to the vector, spinor and
+  cospinor classes.
+* {forward}`TauCeti.typeD4QuaternaryMulLeftIsometry`: multiplication by a nonzero scalar is an
+  isometry.
+* {forward}`TauCeti.coordinatePower_typeD4QuaternaryQuadraticModule_quadratic` and
+  {forward}`TauCeti.coordinatePower_typeD4QuaternaryQuadraticModule_pairing`: the coordinate
+  formulas $`q(x) = \operatorname{wt}(x) / 2` and
+  $`b(x, y) = \operatorname{Tr}(\sum_i x_i y_i^2) / 2`.
+* {forward}`TauCeti.codeInTypeD4Discriminant`: transport a quaternary additive code to a coordinate
+  power of the $`D_4` discriminant group.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §3 for
-  glue coordinates and §7.1 for the lattices `Dₙ`, and Chapter 7, §§8–9 for the nonbinary
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §3 for
+  glue coordinates and §7.1 for the lattices $`D_n`, and Chapter 7, §§8–9 for the nonbinary
   constructions.
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Example 1.3.4, for the
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Example 1.3.4, for the
   hexacode.
 -/
 
@@ -67,7 +74,7 @@ open IntegralLattice
 
 variable {F : Type*} [Field F] [Finite F]
 
-/-! ## The quaternary `D₄` alphabet -/
+/-! ## The quaternary $`D_4` alphabet -/
 
 private theorem two_zsmul_half : (2 : ℤ) • (((1 : ℚ) / 2 : ℚ) : AddCircle (1 : ℚ)) = 0 :=
   AddCircle.zsmul_coe_eq_zero (c := 1) (by norm_num)
@@ -79,7 +86,7 @@ private theorem half_add_half :
     (((1 : ℚ) / 2 : ℚ) : AddCircle (1 : ℚ)) + (((1 : ℚ) / 2 : ℚ) : AddCircle (1 : ℚ)) = 0 := by
   rw [← two_zsmul, two_zsmul_half]
 
-/-- The quadratic map on `(ℤ/2)²` with value `1 / 2` at each nonzero element. -/
+/-- The quadratic map on $`(\mathbb{Z}/2)^2` with value $`1 / 2` at each nonzero element. -/
 private noncomputable def halfKleinFourMap : QuadraticMap ℤ (ZMod 2 × ZMod 2) (AddCircle (1 : ℚ)) :=
   FiniteQuadraticModule.kleinFourMap _ _ _ four_zsmul_half four_zsmul_half two_zsmul_half
 
@@ -104,8 +111,8 @@ private theorem halfKleinFourMap_symm_apply [DecidableEq F] (hF : Nat.card F = 4
   by_cases hx : x = 0 <;> simp [hx]
 
 open Classical in
-/-- The quadratic map of the quaternary `D₄` alphabet: every nonzero element of a field of order
-four has value `1 / 2`. The formula does not depend on the choice of root used to identify the
+/-- The quadratic map of the quaternary $`D_4` alphabet: every nonzero element of a field of order
+four has value $`1 / 2`. The formula does not depend on the choice of root used to identify the
 field with the Klein four-group. -/
 noncomputable def typeD4QuaternaryQuadraticMap (hF : Nat.card F = 4) :
     QuadraticMap ℤ F (AddCircle (1 : ℚ)) :=
@@ -115,13 +122,15 @@ noncomputable def typeD4QuaternaryQuadraticMap (hF : Nat.card F = 4) :
     (fun x ↦ if x = 0 then 0 else (((1 : ℚ) / 2 : ℚ) : AddCircle (1 : ℚ)))
     (funext fun x ↦ (halfKleinFourMap_symm_apply hF hω x).symm)
 
-/-- **The quaternary `D₄` alphabet**: a field of four elements whose nonzero elements all have
-quadratic value `1 / 2` in `ℚ/ℤ`, with the polar form as pairing. It is isometric to the
-discriminant quadratic module of the `D₄` root lattice
-(`typeD4QuaternaryDiscriminantQuadraticIsometry`).
+/-- *The quaternary $`D_4` alphabet*: a field of four elements whose nonzero elements all have
+quadratic value $`1 / 2` in $`\mathbb{Q}/\mathbb{Z}`, with the polar form as pairing. It is
+isometric to the discriminant quadratic module of the $`D_4` root lattice
+({forward}`typeD4QuaternaryDiscriminantQuadraticIsometry`).
 
-Reducible, as `TauCeti.FiniteBilinearModule.zmodStandard` is, so that its carrier is the field
-itself and quaternary additive codes are directly subgroups of its coordinate powers. -/
+Reducible, as
+{name (scope := "TauCeti.LinearAlgebra.FiniteBilinearModule.ZMod.Standard")}`TauCeti.FiniteBilinearModule.zmodStandard`
+is, so that its carrier is the field itself and quaternary additive codes are directly subgroups of
+its coordinate powers. -/
 noncomputable abbrev typeD4QuaternaryQuadraticModule (hF : Nat.card F = 4) :
     FiniteQuadraticModule where
   carrier := F
@@ -131,7 +140,7 @@ noncomputable abbrev typeD4QuaternaryQuadraticModule (hF : Nat.card F = 4) :
   quadratic := typeD4QuaternaryQuadraticMap hF
   polar_eq_pairing' _ _ := (rfl)
 
-/-- Every nonzero element of a field of order four has `D₄` quadratic value `1 / 2`. -/
+/-- Every nonzero element of a field of order four has $`D_4` quadratic value $`1 / 2`. -/
 @[simp]
 theorem typeD4QuaternaryQuadraticMap_apply [DecidableEq F] (hF : Nat.card F = 4) (x : F) :
     typeD4QuaternaryQuadraticMap hF x =
@@ -139,8 +148,9 @@ theorem typeD4QuaternaryQuadraticMap_apply [DecidableEq F] (hF : Nat.card F = 4)
   rw [typeD4QuaternaryQuadraticMap, QuadraticMap.coe_copy]
   congr
 
-/-- **The polar pairing of the quaternary `D₄` alphabet is `b(x, y) = Tr(x y²) / 2`**, where
-`Tr` is the absolute trace to the prime field. -/
+/-- *The polar pairing of the quaternary $`D_4` alphabet is
+$`b(x, y) = \operatorname{Tr}(x y^2) / 2`*, where $`\operatorname{Tr}` is the absolute trace to the
+prime field. -/
 @[simp↓]
 theorem typeD4QuaternaryQuadraticModule_pairing [Algebra (ZMod 2) F] (hF : Nat.card F = 4)
     (x y : F) :
@@ -188,7 +198,7 @@ theorem typeD4QuaternaryQuadraticModule_pairing [Algebra (ZMod 2) F] (hF : Nat.c
     rw [htr, ZMod.toRatAddCircle_one, Nat.cast_ofNat]
     rw [sub_self, zero_sub, neg_eq_iff_add_eq_zero, half_add_half]
 
-/-! ## Identification with the discriminant module of `D₄` -/
+/-! ## Identification with the discriminant module of $`D_4` -/
 
 private theorem typeD4QuaternaryDiscriminantEquiv_apply (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) (x : F) :
@@ -201,9 +211,9 @@ private theorem typeD4QuaternaryDiscriminantEquiv_apply (hF : Nat.card F = 4) {�
         ((zmodTwoProdAddEquiv hF hω).symm x) :=
   rfl
 
-/-- **The quaternary `D₄` alphabet is isometric to the discriminant quadratic module of the `D₄`
-root lattice**, by the identification sending `1` to the vector class and `ω, ω²` to the spinor
-and cospinor classes. -/
+/-- *The quaternary $`D_4` alphabet is isometric to the discriminant quadratic module of the $`D_4`
+root lattice*, by the identification sending $`1` to the vector class and $`\omega, \omega^2` to the
+spinor and cospinor classes. -/
 noncomputable def typeD4QuaternaryDiscriminantQuadraticIsometry (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) :
     FiniteQuadraticModule.Isometry (typeD4QuaternaryQuadraticModule hF)
@@ -237,8 +247,8 @@ noncomputable def typeD4QuaternaryDiscriminantQuadraticIsometry (hF : Nat.card F
         discriminantQuadraticMap_checkerboardCospinorClass, hspin]
       simp
 
-/-- The underlying additive equivalence of the `D₄` identification is the composite of the
-Klein four-group identifications of `F` and of the discriminant group. -/
+/-- The underlying additive equivalence of the $`D_4` identification is the composite of the
+Klein four-group identifications of {lean}`F` and of the discriminant group. -/
 theorem typeD4QuaternaryDiscriminantQuadraticIsometry_toAddEquiv (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) :
     (typeD4QuaternaryDiscriminantQuadraticIsometry hF hω).toAddEquiv =
@@ -246,7 +256,7 @@ theorem typeD4QuaternaryDiscriminantQuadraticIsometry_toAddEquiv (hF : Nat.card 
         (zmodTwoProdAddEquivCheckerboardDiscriminantGroup 4 (by decide)) :=
   (rfl)
 
-/-- The `D₄` identification acts through the two Klein four-group identifications. -/
+/-- The $`D_4` identification acts through the two Klein four-group identifications. -/
 theorem typeD4QuaternaryDiscriminantQuadraticIsometry_apply (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) (x : F) :
     typeD4QuaternaryDiscriminantQuadraticIsometry hF hω x =
@@ -254,7 +264,7 @@ theorem typeD4QuaternaryDiscriminantQuadraticIsometry_apply (hF : Nat.card F = 4
         ((zmodTwoProdAddEquiv hF hω).symm x) :=
   (rfl)
 
-/-- The `D₄` identification sends `1` to the vector class. -/
+/-- The $`D_4` identification sends $`1` to the vector class. -/
 @[simp]
 theorem typeD4QuaternaryDiscriminantQuadraticIsometry_one (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) :
@@ -262,7 +272,7 @@ theorem typeD4QuaternaryDiscriminantQuadraticIsometry_one (hF : Nat.card F = 4) 
   rw [typeD4QuaternaryDiscriminantQuadraticIsometry_apply, zmodTwoProdAddEquiv_symm_one,
     zmodTwoProdAddEquivCheckerboardDiscriminantGroup_apply_one_zero]
 
-/-- The `D₄` identification sends `ω` to the spinor class. -/
+/-- The $`D_4` identification sends {lean}`ω` to the spinor class. -/
 @[simp]
 theorem typeD4QuaternaryDiscriminantQuadraticIsometry_root (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) :
@@ -270,7 +280,7 @@ theorem typeD4QuaternaryDiscriminantQuadraticIsometry_root (hF : Nat.card F = 4)
   rw [typeD4QuaternaryDiscriminantQuadraticIsometry_apply, zmodTwoProdAddEquiv_symm_root,
     zmodTwoProdAddEquivCheckerboardDiscriminantGroup_apply_zero_one]
 
-/-- The `D₄` identification sends `ω²` to the cospinor class. -/
+/-- The $`D_4` identification sends $`\omega^2` to the cospinor class. -/
 @[simp]
 theorem typeD4QuaternaryDiscriminantQuadraticIsometry_root_sq (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) :
@@ -279,16 +289,17 @@ theorem typeD4QuaternaryDiscriminantQuadraticIsometry_root_sq (hF : Nat.card F =
   rw [typeD4QuaternaryDiscriminantQuadraticIsometry_apply, zmodTwoProdAddEquiv_symm_root_sq,
     zmodTwoProdAddEquivCheckerboardDiscriminantGroup_apply_one_one]
 
-/-- The quaternary `D₄` alphabet is nondegenerate. -/
+/-- The quaternary $`D_4` alphabet is nondegenerate. -/
 theorem isNondegenerate_typeD4QuaternaryQuadraticModule (hF : Nat.card F = 4) :
     (typeD4QuaternaryQuadraticModule hF).IsNondegenerate :=
   (typeD4QuaternaryDiscriminantQuadraticIsometry hF
       (exists_sq_add_self_add_one_eq_zero_of_natCard_eq_four hF).choose_spec).isNondegenerate_iff
     |>.mpr (isNondegenerate_discriminantQuadraticModule _ _)
 
-/-- **Multiplication by a nonzero scalar is an isometry of the quaternary `D₄` alphabet**, since
-the quadratic value of an element only records whether it is zero. In particular it preserves the
-pairing `Tr(x y²) / 2`, as `u³ = 1` for every nonzero `u` in a field of order four. -/
+/-- *Multiplication by a nonzero scalar is an isometry of the quaternary $`D_4` alphabet*, since the
+quadratic value of an element only records whether it is zero. In particular it preserves the
+pairing $`\operatorname{Tr}(x y^2) / 2`, as $`u^3 = 1` for every nonzero {lean}`u` in a field of
+order four. -/
 noncomputable def typeD4QuaternaryMulLeftIsometry (hF : Nat.card F = 4) (u : F) (hu : u ≠ 0) :
     FiniteQuadraticModule.Isometry (typeD4QuaternaryQuadraticModule hF)
       (typeD4QuaternaryQuadraticModule hF) where
@@ -297,7 +308,7 @@ noncomputable def typeD4QuaternaryMulLeftIsometry (hF : Nat.card F = 4) (u : F) 
     classical
     simp [hu]
 
-/-- The scaling isometry of the quaternary `D₄` alphabet multiplies by its scalar. -/
+/-- The scaling isometry of the quaternary $`D_4` alphabet multiplies by its scalar. -/
 @[simp]
 theorem typeD4QuaternaryMulLeftIsometry_apply (hF : Nat.card F = 4) (u : F) (hu : u ≠ 0)
     (x : F) : typeD4QuaternaryMulLeftIsometry hF u hu x = u * x :=
@@ -307,7 +318,7 @@ theorem typeD4QuaternaryMulLeftIsometry_apply (hF : Nat.card F = 4) (u : F) (hu 
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The `D₄` quadratic value of a quaternary word is its Hamming weight divided by two.** -/
+/-- *The $`D_4` quadratic value of a quaternary word is its Hamming weight divided by two.* -/
 @[simp↓]
 theorem coordinatePower_typeD4QuaternaryQuadraticModule_quadratic [DecidableEq F]
     (hF : Nat.card F = 4) (x : ι → F) :
@@ -326,7 +337,7 @@ theorem coordinatePower_typeD4QuaternaryQuadraticModule_quadratic [DecidableEq F
         simp only [Finset.sum_boole, hammingNorm]
       rw [← Finset.sum_div, hsum]
 
-/-- **The `D₄` pairing of two quaternary words is `Tr(∑ᵢ xᵢ yᵢ²) / 2`.** -/
+/-- *The $`D_4` pairing of two quaternary words is $`\operatorname{Tr}(\sum_i x_i y_i^2) / 2`.* -/
 @[simp↓]
 theorem coordinatePower_typeD4QuaternaryQuadraticModule_pairing [Algebra (ZMod 2) F]
     (hF : Nat.card F = 4) (x y : ι → F) :
@@ -335,7 +346,7 @@ theorem coordinatePower_typeD4QuaternaryQuadraticModule_pairing [Algebra (ZMod 2
   rw [FiniteQuadraticModule.coordinatePower_pairing, map_sum, map_sum]
   exact Finset.sum_congr rfl fun i _ ↦ typeD4QuaternaryQuadraticModule_pairing hF (x i) (y i)
 
-/-- A quaternary additive code is quadratic-isotropic in the `D₄` coordinate alphabet exactly
+/-- A quaternary additive code is quadratic-isotropic in the $`D_4` coordinate alphabet exactly
 when all of its Hamming weights are even. -/
 @[simp high]
 theorem isIsotropic_coordinatePower_typeD4QuaternaryQuadraticModule_iff [DecidableEq F]
@@ -353,18 +364,18 @@ theorem isIsotropic_coordinatePower_typeD4QuaternaryQuadraticModule_iff [Decidab
   rw [FiniteQuadraticModule.isIsotropic_def]
   exact forall₂_congr fun x _ ↦ hpoint x
 
-/-! ## Transport to the discriminant groups of `D₄` -/
+/-! ## Transport to the discriminant groups of $`D_4` -/
 
 /-- A quaternary additive code transported coordinatewise to the discriminant groups of copies of
-the `D₄` root lattice. In every coordinate `1, ω, ω²` are sent to the vector, spinor and cospinor
-classes. -/
+the $`D_4` root lattice. In every coordinate $`1, \omega, \omega^2` are sent to the vector, spinor
+and cospinor classes. -/
 noncomputable def codeInTypeD4Discriminant (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) (C : AdditiveCode F ι) :
     AddSubgroup (ι → (checkerboardLattice 4).DiscriminantGroup) :=
   let f := (typeD4QuaternaryDiscriminantQuadraticIsometry hF hω).coordinatePower ι
   C.map f.toAddEquiv.toAddMonoidHom
 
-/-- Membership in the transported `D₄` discriminant subgroup is detected by applying the inverse
+/-- Membership in the transported $`D_4` discriminant subgroup is detected by applying the inverse
 identification. -/
 @[simp]
 theorem mem_codeInTypeD4Discriminant_iff (hF : Nat.card F = 4) {ω : F}
@@ -376,7 +387,7 @@ theorem mem_codeInTypeD4Discriminant_iff (hF : Nat.card F = 4) {ω : F}
   AddSubgroup.mem_map_equiv
     (f := ((typeD4QuaternaryDiscriminantQuadraticIsometry hF hω).coordinatePower ι).toAddEquiv)
 
-/-- Transport to the `D₄` discriminant groups preserves and reflects quadratic isotropy. -/
+/-- Transport to the $`D_4` discriminant groups preserves and reflects quadratic isotropy. -/
 @[simp]
 theorem isIsotropic_codeInTypeD4Discriminant_iff (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) (C : AdditiveCode F ι) :
@@ -388,7 +399,7 @@ theorem isIsotropic_codeInTypeD4Discriminant_iff (hF : Nat.card F = 4) {ω : F}
   exact FiniteQuadraticModule.Isometry.isIsotropic_map_iff
     ((typeD4QuaternaryDiscriminantQuadraticIsometry hF hω).coordinatePower ι) C
 
-/-- Transport to the `D₄` discriminant groups preserves and reflects the quadratic Lagrangian
+/-- Transport to the $`D_4` discriminant groups preserves and reflects the quadratic Lagrangian
 condition. -/
 @[simp]
 theorem isLagrangian_codeInTypeD4Discriminant_iff (hF : Nat.card F = 4) {ω : F}

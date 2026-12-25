@@ -12,97 +12,109 @@ public import TauCeti.LinearAlgebra.BilinearForm.Isometry
 import Mathlib.Algebra.Group.Equiv.TypeTags
 import TauCeti.Algebra.Group.TypeTags.Hom
 import TauCeti.LinearAlgebra.BilinearForm.Polarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Heisenberg group of a bilinear form
 
 The Heisenberg group of a symplectic space is the central extension of the additive group of that
-space by its coefficient group, with factor set the half-form `ω / 2` when `2` is invertible. This
-file builds the extension of an arbitrary bilinear map in the library's factor-set coordinates, and
-computes the group law, the inverse, the commutator and the centre in those coordinates. The
+space by its coefficient group, with factor set the half-form $`\omega / 2` when $`2` is invertible.
+This file builds the extension of an arbitrary bilinear map in the library's factor-set coordinates,
+and computes the group law, the inverse, the commutator and the centre in those coordinates. The
 development is deliberately coordinate-level: no alternating, nondegeneracy or invertibility
 hypothesis is used unless a theorem states it, so one API serves both the integral bilinear
 extensions and the half-alternating convention of the metaplectic cover. In general the copy of the
-coefficient group supplied by `TauCeti.FactorSet.inl` is only a subgroup of the centre; it is the
-whole centre exactly when the skew part `B - Bᵀ` has trivial left radical, i.e. is left-separating.
-For the half-form extension `E_{ω/2}` of an alternating `ω` with `2` invertible, the skew part is
-`ω` itself (`LinearMap.IsAlt.invOf_two_smul_sub_flip`), so the centre is `inl.range` exactly when
-`ω` is left-separating, and in particular when `ω` is nondegenerate. When the skew part is
-left-separating, the quotient of the extension by its centre is the space itself
-(`TauCeti.HeisenbergGroup.Bilinear.quotientCenterEquiv`).
+coefficient group supplied by {name}`TauCeti.FactorSet.inl` is only a subgroup of the centre; it is
+the whole centre exactly when the skew part $`B - B^T` has trivial left radical, i.e. is
+left-separating. For the half-form extension $`E_{\omega/2}` of an alternating $`\omega` with $`2`
+invertible, the skew part is $`\omega` itself ({name}`LinearMap.IsAlt.invOf_two_smul_sub_flip`), so
+the centre is the range of {name}`TauCeti.FactorSet.inl` exactly when $`\omega` is left-separating,
+and in particular when $`\omega` is nondegenerate. When the skew part is left-separating, the
+quotient of the extension by its centre is the space itself
+({forward}`TauCeti.HeisenbergGroup.Bilinear.quotientCenterEquiv`).
 
-The extension of `B : W × W → C` is the `TauCeti.FactorSet.Extension` of
-`B.bilinearFactorSet`: its elements are pairs `(t, w)` with the coefficient written first, its
-identity is `(0, 0)`, and its multiplication is
+The extension of $`B : W \times W \to C` is the {name}`TauCeti.FactorSet.Extension` of the
+factor set {forward (full := LinearMap.BilinMap.bilinearFactorSet)}`bilinearFactorSet` of $`B`:
+its elements are pairs $`(t, w)` with the coefficient written first, its identity is $`(0, 0)`,
+and its multiplication is
 
-`(t, w) * (s, v) = (t + s + B w v, w + v)`.
+$`(t, w) \cdot (s, v) = (t + s + B(w, v), w + v)`.
 
-The `n`-th power of `(t, w)` is `(n t + \binom{n}{2} B(w, w), n w)`
-(`TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_pow`), and the order of the extension is the
-product of the orders of `C` and of `W`
-(`TauCeti.HeisenbergGroup.Bilinear.natCard_bilinearExtension`).
+The $`n`-th power of $`(t, w)` is $`(n t + \binom{n}{2} B(w, w), n w)`
+({forward}`TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_pow`), and the order of the extension
+is the product of the orders of $`C` and of $`W`
+({forward}`TauCeti.HeisenbergGroup.Bilinear.natCard_bilinearExtension`).
 
 Because the action of the space on the coefficients is trivial, the copy of the coefficient group
-supplied by `TauCeti.FactorSet.inl` is central (`TauCeti.FactorSet.range_inl_le_center_iff`), and
-the commutator of two elements measures the failure of `B` to be symmetric
-(`TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_commutatorElement_eq_inl`). Halving an
+supplied by {name}`TauCeti.FactorSet.inl` is central
+({name}`TauCeti.FactorSet.range_inl_le_center_iff`), and the commutator of two elements measures the
+failure of $`B` to be symmetric
+({forward}`TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_commutatorElement_eq_inl`). Halving an
 alternating form is what makes the commutator recover the form itself
-(`LinearMap.IsAlt.halfForm_commutatorElement_eq_inl`), and the centre of the extension of `ω / 2`
-is the copy of the coefficient group exactly when `ω` is left-separating
-(`LinearMap.IsAlt.halfForm_center_eq_range_iff`), in particular when `ω` is nondegenerate.
+({forward}`LinearMap.IsAlt.halfForm_commutatorElement_eq_inl`), and the centre of the extension of
+$`\omega / 2` is the copy of the coefficient group exactly when $`\omega` is left-separating
+({forward}`LinearMap.IsAlt.halfForm_center_eq_range_iff`), in particular when $`\omega` is
+nondegenerate.
 
-Choosing instead a non-alternating `B` with `B - Bᵀ = ω` (for instance `B(x + y, x' + y') =
-ω(x, y')` on a polarization `W = X ⊕ Y`) gives an isomorphic group in different coordinates, the
-isomorphism correcting the coefficient by the quadratic form `½B(w, w)`
-(`LinearMap.BilinMap.polarizationEquiv`). An isometry of scalar bilinear forms induces an
-isomorphism of their extensions, so the isometry group of `B` acts faithfully on the extension of
-`B` (`LinearMap.BilinForm.isometryGroupToMulAut`). Homomorphisms out of the extension that read off
-the coefficient, such as the central characters `(t, w) ↦ ψ(t)` of a character `ψ` killing every
-value of `B`, are `TauCeti.FactorSet.extendHom`.
+Choosing instead a non-alternating $`B` with $`B - B^T = \omega` (for instance
+$`B(x + y, x' + y') = \omega(x, y')` on a polarization $`W = X \oplus Y`) gives an isomorphic group
+in different coordinates, the isomorphism correcting the coefficient by the quadratic form
+$`\tfrac{1}{2}B(w, w)` ({forward}`LinearMap.BilinMap.polarizationEquiv`). An isometry of scalar
+bilinear forms induces an isomorphism of their extensions, so the isometry group of $`B` acts
+faithfully on the extension of $`B` ({forward}`LinearMap.BilinForm.isometryGroupToMulAut`).
+Homomorphisms out of the extension that read off the coefficient, such as the central characters
+$`(t, w) \mapsto \psi(t)` of a character $`\psi` killing every value of $`B`, are
+{name}`TauCeti.FactorSet.extendHom`.
 
 ## Main definitions
 
-* `LinearMap.BilinMap.bilinearFactorSet`: the factor set `(w, v) ↦ B w v` of a bilinear map, for
-  the trivial action, written multiplicatively on the space and on the coefficients.
-* `TauCeti.HeisenbergGroup.Bilinear.quotientCenterEquiv`: the isomorphism of `E_B` modulo its
-  centre with `W`, when `B - Bᵀ` is left-separating.
-* `LinearMap.BilinMap.polarizationEquiv`: the equivalence of extensions
-  `E_{½(B - Bᵀ)} ≃ E_B`, `(t, w) ↦ (t + ½B(w, w), w)`.
-* `LinearMap.BilinForm.IsometryEquiv.extensionCongr`: the isomorphism `E_B ≃* E_D`,
-  `(t, w) ↦ (t, e w)`, induced by an isometry `e : B ≃ D` of scalar bilinear forms.
-* `LinearMap.BilinForm.isometryGroupToMulAut`: the action of the isometry group of `B` on `E_B`.
+* {forward}`LinearMap.BilinMap.bilinearFactorSet`: the factor set $`(w, v) \mapsto B w v` of a
+  bilinear map, for the trivial action, written multiplicatively on the space and on the
+  coefficients.
+* {forward}`TauCeti.HeisenbergGroup.Bilinear.quotientCenterEquiv`: the isomorphism of $`E_B` modulo
+  its centre with $`W`, when $`B - B^T` is left-separating.
+* {forward}`LinearMap.BilinMap.polarizationEquiv`: the equivalence of extensions
+  $`E_{\frac{1}{2}(B - B^T)} \simeq E_B`, $`(t, w) \mapsto (t + \tfrac{1}{2}B(w, w), w)`.
+* {forward}`LinearMap.BilinForm.IsometryEquiv.extensionCongr`: the isomorphism
+  $`E_B \simeq_{*} E_D`, $`(t, w) \mapsto (t, e w)`, induced by an isometry $`e : B \simeq D` of
+  scalar bilinear forms.
+* {forward}`LinearMap.BilinForm.isometryGroupToMulAut`: the action of the isometry group of $`B` on
+  $`E_B`.
 
 ## Main results
 
-* `LinearMap.BilinMap.bilinearFactorSet_apply`: the value of the factor set is `B`.
-* `TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_toAdd_mul_left`: the coefficient coordinate
-  of `(t, w) * (s, v)` is `t + s + B w v`.
-* `TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_inv`: the inverse of `(t, w)` is
-  `(B w w - t, -w)`.
-* `TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_pow`: the `n`-th power of `(t, w)` is
-  `(n t + \binom{n}{2} B(w, w), n w)`.
-* `TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_commutatorElement_eq_inl`: the commutator of
-  `(t, w)` and `(s, v)` is `inl (B w v - B v w)`.
-* `TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_mem_center_iff`: `(t, w)` is central exactly
-  when `B w ·` and `B · w` agree.
-* `TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_center_eq_range_iff`: the coefficient
-  subgroup is the whole centre exactly when `B - Bᵀ` is left-separating.
-* `TauCeti.HeisenbergGroup.Bilinear.natCard_bilinearExtension`: the order of `E_B` is the product
-  of the orders of `C` and of `W`.
-* `LinearMap.IsAlt.halfForm_commutatorElement_eq_inl` and
-  `LinearMap.IsAlt.halfForm_center_eq_range_iff`: the commutator and centre formulas for the
-  half-alternating convention.
-* `LinearMap.BilinMap.polarization_cocycle` (in
-  `TauCeti.LinearAlgebra.BilinearForm.Polarization`): the quadratic correction `q x = B x x / 2`
-  converts the cocycle of `B` into the cocycle of `ω / 2` for `ω = B - Bᵀ`; its factor-set form
-  is `LinearMap.BilinMap.bilinearFactorSet_invOf_two_smul_sub_flip_mul`.
-* `LinearMap.BilinForm.isometryGroupToMulAut_injective`: the isometry action is faithful.
+* {forward}`LinearMap.BilinMap.bilinearFactorSet_apply`: the value of the factor set is $`B`.
+* {forward}`TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_toAdd_mul_left`: the coefficient
+  coordinate of $`(t, w) \cdot (s, v)` is $`t + s + B(w, v)`.
+* {forward}`TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_inv`: the inverse of $`(t, w)` is
+  $`(B(w, w) - t, -w)`.
+* {forward}`TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_pow`: the $`n`-th power of $`(t, w)`
+  is $`(n t + \binom{n}{2} B(w, w), n w)`.
+* {forward}`TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_commutatorElement_eq_inl`: the
+  commutator of $`(t, w)` and $`(s, v)` is $`\operatorname{inl}(B(w, v) - B(v, w))`.
+* {forward}`TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_mem_center_iff`: $`(t, w)` is central
+  exactly when $`B w \cdot` and $`B \cdot w` agree.
+* {forward}`TauCeti.HeisenbergGroup.Bilinear.bilinearExtension_center_eq_range_iff`: the coefficient
+  subgroup is the whole centre exactly when $`B - B^T` is left-separating.
+* {forward}`TauCeti.HeisenbergGroup.Bilinear.natCard_bilinearExtension`: the order of $`E_B` is the
+  product of the orders of $`C` and of $`W`.
+* {forward}`LinearMap.IsAlt.halfForm_commutatorElement_eq_inl` and
+  {forward}`LinearMap.IsAlt.halfForm_center_eq_range_iff`: the commutator and centre formulas for
+  the half-alternating convention.
+* {name}`LinearMap.BilinMap.polarization_cocycle` (in
+  {module}`TauCeti.LinearAlgebra.BilinearForm.Polarization`): the quadratic correction
+  $`q(x) = B(x, x) / 2` converts the cocycle of $`B` into the cocycle of $`\omega / 2` for
+  $`\omega = B - B^T`; its factor-set form is
+  {forward}`LinearMap.BilinMap.bilinearFactorSet_invOf_two_smul_sub_flip_mul`.
+* {forward}`LinearMap.BilinForm.isometryGroupToMulAut_injective`: the isometry action is faithful.
 
 ## References
 
-* S. Kudla, *Notes on the local theta correspondence* (1996), I.1, and I.2 for the polarized
+* S. Kudla, _Notes on the local theta correspondence_ (1996), I.1, and I.2 for the polarized
   coordinates and central characters.
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), I.§3.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), I.§3.
 -/
 
 public section
@@ -117,12 +129,13 @@ namespace LinearMap.BilinMap
 variable {R : Type*} [CommSemiring R] {W C : Type*} [AddCommGroup W] [Module R W]
   [AddCommGroup C] [Module R C]
 
-/-- **The factor set of a bilinear map**, specializing `TauCeti.FactorSet.ofBimultiplicative`: for
-`B : W × W → C`, it is the normalized factor set `(w, v) ↦ ofAdd (B w.toAdd v.toAdd)` (additively
-`(w, v) ↦ B w v`) on `Multiplicative W` with coefficients in `Multiplicative C` and the trivial
-action of `Multiplicative W` on `Multiplicative C`. The associated extension
-`TauCeti.FactorSet.Extension (B.bilinearFactorSet)` is the **Heisenberg group of `B`**; its law is
-`(t, w) * (s, v) = (t + s + B w v, w + v)`. -/
+/-- *The factor set of a bilinear map*, specializing {name}`TauCeti.FactorSet.ofBimultiplicative`:
+for $`B : W \times W \to C`, it is the normalized factor set
+{lean}`fun ((w, v) : Multiplicative W × Multiplicative W) => ofAdd (B w.toAdd v.toAdd)` (additively
+$`(w, v) \mapsto B w v`) on {lean}`Multiplicative W` with coefficients in {lean}`Multiplicative C`
+and the trivial action of {lean}`Multiplicative W` on {lean}`Multiplicative C`. The associated
+extension {lean}`TauCeti.FactorSet.Extension (B.bilinearFactorSet)` is the *Heisenberg group of
+{lean}`B`*; its law is $`(t, w) \cdot (s, v) = (t + s + B(w, v), w + v)`. -/
 def bilinearFactorSet (B : LinearMap.BilinMap R W C) :
     FactorSet (Multiplicative W) (Multiplicative C) :=
   FactorSet.ofBimultiplicative
@@ -133,9 +146,9 @@ def bilinearFactorSet (B : LinearMap.BilinMap R W C) :
           (AddEquiv.additiveMultiplicative C).symm.toAddMonoidHom)))
     TauCeti.trivialMulDistribMulAction_smul
 
-/-- The value of the factor set of `B` at two multiplicatively written space coordinates is the
-image under `ofAdd` of the value of `B` at the corresponding additive coordinates: the additive
-value of the factor set is `B` itself. -/
+/-- The value of the factor set of {lean}`B` at two multiplicatively written space coordinates is
+the image under {name}`ofAdd` of the value of {lean}`B` at the corresponding additive coordinates:
+the additive value of the factor set is {lean}`B` itself. -/
 @[simp]
 theorem bilinearFactorSet_apply (B : LinearMap.BilinMap R W C) (w v : Multiplicative W) :
     B.bilinearFactorSet (w, v) = ofAdd (B w.toAdd v.toAdd) := by
@@ -159,15 +172,15 @@ section
 
 variable {B : LinearMap.BilinMap R W C} {p q : (bilinearFactorSet B).Extension}
 
-/-- **The group law in the Heisenberg group of `B`**: the coefficient coordinate of
-`(t, w) * (s, v)` is `t + s + B w v`; the space coordinate is `w + v`. -/
+/-- *The group law in the Heisenberg group of {lean}`B`*: the coefficient coordinate of
+$`(t, w) \cdot (s, v)` is $`t + s + B(w, v)`; the space coordinate is $`w + v`. -/
 theorem bilinearExtension_toAdd_mul_left :
     (p * q).left.toAdd = p.left.toAdd + q.left.toAdd + B p.right.toAdd q.right.toAdd := by
   simp
 
-/-- **The inverse in the Heisenberg group of `B`** is `(t, w)⁻¹ = (B w w - t, -w)`. In particular,
-the inverse of `(0, w)` is `(0, -w)` exactly when `B w w = 0`; this holds for every `w` when `B` is
-alternating. -/
+/-- *The inverse in the Heisenberg group of {lean}`B`* is $`(t, w)^{-1} = (B w w - t, -w)`. In
+particular, the inverse of $`(0, w)` is $`(0, -w)` exactly when $`B(w, w) = 0`; this holds for every
+$`w` when {lean}`B` is alternating. -/
 theorem bilinearExtension_inv :
     p⁻¹ = ⟨ofAdd (-p.left.toAdd + B p.right.toAdd p.right.toAdd), ofAdd (-p.right.toAdd)⟩ := by
   refine FactorSet.Extension.ext (toAdd.injective ?_) (toAdd.injective ?_)
@@ -176,8 +189,8 @@ theorem bilinearExtension_inv :
     abel
   · simp only [FactorSet.Extension.inv_right, toAdd_inv, toAdd_ofAdd]
 
-/-- **Powers in the Heisenberg group of `B`**: the `n`-th power of `(t, w)` is
-`(n • t + n.choose 2 • B w w, n • w)`. -/
+/-- *Powers in the Heisenberg group of {lean}`B`*: the {lean}`n`-th power of $`(t, w)` is
+$`(n \cdot t + \binom{n}{2} \cdot B(w, w), n \cdot w)`. -/
 theorem bilinearExtension_pow (x : (bilinearFactorSet B).Extension) (n : ℕ) :
     x ^ n = ⟨ofAdd (n • x.left.toAdd + n.choose 2 • B x.right.toAdd x.right.toAdd),
       ofAdd (n • x.right.toAdd)⟩ := by
@@ -192,10 +205,10 @@ theorem bilinearExtension_pow (x : (bilinearFactorSet B).Extension) (n : ℕ) :
       abel
     · simp [succ_nsmul]
 
-/-- **The commutator in the Heisenberg group of `B`**, with the convention
-`⁅p, q⁆ = p * q * p⁻¹ * q⁻¹`, is a central element determined by the two space coordinates: it
-records the failure of `B` to be symmetric. This is the additive form, for the factor set of a
-bilinear map, of `TauCeti.FactorSet.commutatorElement_eq_inl`. -/
+/-- *The commutator in the Heisenberg group of {lean}`B`*, with the convention
+{lean}`⁅p, q⁆ = p * q * p⁻¹ * q⁻¹`, is a central element determined by the two space coordinates: it
+records the failure of {lean}`B` to be symmetric. This is the additive form, for the factor set of a
+bilinear map, of {name}`TauCeti.FactorSet.commutatorElement_eq_inl`. -/
 theorem bilinearExtension_commutatorElement_eq_inl :
     ⁅p, q⁆ = FactorSet.inl (bilinearFactorSet B)
       (ofAdd (B p.right.toAdd q.right.toAdd - B q.right.toAdd p.right.toAdd)) := by
@@ -203,9 +216,9 @@ theorem bilinearExtension_commutatorElement_eq_inl :
     TauCeti.trivialMulDistribMulAction_smul]
   simp only [bilinearFactorSet_apply, ← ofAdd_sub]
 
-/-- **The centre criterion for the Heisenberg group of `B`**: `(t, w)` is central exactly when the
-two maps `B w ·` and `B · w` agree. No nondegeneracy is assumed, so a degenerate `B` can have a
-larger centre than the copy of the coefficient group. -/
+/-- *The centre criterion for the Heisenberg group of {lean}`B`*: $`(t, w)` is central exactly when
+the two maps $`B w \cdot` and $`B \cdot w` agree. No nondegeneracy is assumed, so a degenerate
+{lean}`B` can have a larger centre than the copy of the coefficient group. -/
 theorem bilinearExtension_mem_center_iff :
     p ∈ Subgroup.center _ ↔ ∀ v : W, B p.right.toAdd v = B v p.right.toAdd := by
   rw [Subgroup.mem_center_iff]
@@ -222,22 +235,22 @@ theorem bilinearExtension_mem_center_iff :
       rw [hv q.right.toAdd, sub_self]
     simp only [h0, ofAdd_zero, map_one]
 
-/-- The order of the Heisenberg group of `B : W × W → C` is the product of the orders of `C` and
-of `W`. -/
+/-- The order of the Heisenberg group of $`B : W \times W \to C` is the product of the orders of
+{lean}`C` and of {lean}`W`. -/
 theorem natCard_bilinearExtension :
     Nat.card (bilinearFactorSet B).Extension = Nat.card C * Nat.card W := by
   rw [FactorSet.Extension.natCard, Nat.card_congr toAdd, Nat.card_congr toAdd]
 
-/-- The coefficient group `C`, embedded in the Heisenberg group of `B : W × W → C`, has the order
-of `C`. -/
+/-- The coefficient group {lean}`C`, embedded in the Heisenberg group of $`B : W \times W \to C`,
+has the order of {lean}`C`. -/
 theorem natCard_range_inl_bilinearFactorSet :
     Nat.card (FactorSet.inl (bilinearFactorSet B)).range = Nat.card C :=
   (Nat.card_range_of_injective (FactorSet.inl_injective _)).trans (Nat.card_congr toAdd)
 
 end
 
-/-- **When the coefficient subgroup is the whole centre.** For the Heisenberg group of `B`, the
-range of `TauCeti.FactorSet.inl` is the whole centre exactly when the skew part `B - Bᵀ` is
+/-- *When the coefficient subgroup is the whole centre.* For the Heisenberg group of {lean}`B`, the
+range of {name}`TauCeti.FactorSet.inl` is the whole centre exactly when the skew part $`B - B^T` is
 left-separating. This specializes to the familiar nondegenerate alternating criterion for the
 half-form extension. -/
 theorem bilinearExtension_center_eq_range_iff {B : LinearMap.BilinMap R W C} :
@@ -267,9 +280,9 @@ theorem bilinearExtension_center_eq_range_iff {B : LinearMap.BilinMap R W C} :
     intro p hp
     exact (hmem_range p).mpr (h_sep p.right.toAdd ((hmem_center p).mp hp))
 
-/-- **The quotient of the Heisenberg group of `B` by its centre is `W`**, when the skew part
-`B - Bᵀ` is left-separating: the isomorphism is induced by the projection `(t, w) ↦ w`, and its
-inverse sends `w` to the class of `(0, w)`. -/
+/-- *The quotient of the Heisenberg group of {lean}`B` by its centre is {lean}`W`*, when the skew
+part $`B - B^T` is left-separating: the isomorphism is induced by the projection
+$`(t, w) \mapsto w`, and its inverse sends $`w` to the class of $`(0, w)`. -/
 def quotientCenterEquiv {B : LinearMap.BilinMap R W C} (hB : (B - B.flip).SeparatingLeft) :
     (bilinearFactorSet B).Extension ⧸ Subgroup.center (bilinearFactorSet B).Extension ≃*
       Multiplicative W :=
@@ -302,9 +315,10 @@ open LinearMap.BilinMap TauCeti
 variable {R : Type*} [CommSemiring R] {W C : Type*} [AddCommGroup W] [Module R W]
   [AddCommGroup C] [Module R C] [Invertible (2 : R)] {ω : LinearMap.BilinMap R W C}
 
-/-- **The commutator in the half-alternating Heisenberg group**: for an alternating `ω` with `2`
-invertible, the commutator of two elements of the extension of `ω / 2` is the central element
-`inl (ω w v)`. The halving is what makes the commutator recover `ω` itself, rather than twice `ω`.
+/-- *The commutator in the half-alternating Heisenberg group*: for an alternating {lean}`ω` with
+$`2` invertible, the commutator of two elements of the extension of $`\omega / 2` is the central
+element $`\operatorname{inl}(\omega(w, v))`. The halving is what makes the commutator recover
+{lean}`ω` itself, rather than twice {lean}`ω`.
 -/
 theorem halfForm_commutatorElement_eq_inl (hω : ω.IsAlt)
     (p q : (bilinearFactorSet (⅟(2 : R) • ω)).Extension) :
@@ -316,11 +330,11 @@ theorem halfForm_commutatorElement_eq_inl (hω : ω.IsAlt)
   simp only [LinearMap.sub_apply, LinearMap.flip_apply] at key
   rw [key]
 
-/-- **The centre of the half-alternating Heisenberg group**: for an alternating `ω` with `2`
-invertible, the centre of the extension of `ω / 2` is the range of `TauCeti.FactorSet.inl`
-exactly when `ω` is left-separating. In particular, for a nondegenerate alternating `ω`
-(`hωn : ω.Nondegenerate`), the reverse implication applied to `hωn.1` gives the standard centre
-equality. -/
+/-- *The centre of the half-alternating Heisenberg group*: for an alternating {lean}`ω` with $`2`
+invertible, the centre of the extension of $`\omega / 2` is the range of
+{name}`TauCeti.FactorSet.inl` exactly when {lean}`ω` is left-separating. In particular, for a
+nondegenerate alternating {lean}`ω` ({lean}`ω.Nondegenerate`, say hωn), the reverse implication
+applied to the first component of hωn gives the standard centre equality. -/
 theorem halfForm_center_eq_range_iff (hω : ω.IsAlt) :
     Subgroup.center ((bilinearFactorSet (⅟(2 : R) • ω)).Extension) =
       (FactorSet.inl (bilinearFactorSet (⅟(2 : R) • ω))).range ↔
@@ -336,9 +350,9 @@ namespace LinearMap.BilinMap
 variable {R : Type*} [CommSemiring R] {W C : Type*} [AddCommGroup W] [Module R W]
   [AddCommGroup C] [Module R C] [Invertible (2 : R)] (B : LinearMap.BilinMap R W C)
 
-/-- **The quadratic correction between Heisenberg cocycles**: the factor sets of `½(B - Bᵀ)` and of
-`B` differ by the coboundary of `q(w) = ½B(w, w)`. This is the factor-set form of
-`LinearMap.BilinMap.polarization_cocycle`. -/
+/-- *The quadratic correction between Heisenberg cocycles*: the factor sets of
+$`\tfrac{1}{2}(B - B^T)` and of {lean}`B` differ by the coboundary of $`q(w) = \tfrac{1}{2}B(w, w)`.
+This is the factor-set form of {name}`LinearMap.BilinMap.polarization_cocycle`. -/
 theorem bilinearFactorSet_invOf_two_smul_sub_flip_mul (w v : Multiplicative W) :
     (⅟(2 : R) • (B - B.flip)).bilinearFactorSet (w, v) *
         ofAdd (⅟(2 : R) • B (w * v).toAdd (w * v).toAdd) =
@@ -348,9 +362,10 @@ theorem bilinearFactorSet_invOf_two_smul_sub_flip_mul (w v : Multiplicative W) :
   simp only [bilinearFactorSet_apply, toAdd_mul, toAdd_ofAdd, polarization_cocycle]
   abel
 
-/-- **Polarized Heisenberg coordinates**: the equivalence of extensions `E_{½(B - Bᵀ)} ≃ E_B`,
-`(t, w) ↦ (t + ½B(w, w), w)`, rescaling the canonical section by the quadratic form `½B(w, w)`. It
-fixes the coefficient group and the projection to `W` by construction. -/
+/-- *Polarized Heisenberg coordinates*: the equivalence of extensions
+$`E_{\frac{1}{2}(B - B^T)} \simeq E_B`, $`(t, w) \mapsto (t + \tfrac{1}{2}B(w, w), w)`, rescaling
+the canonical section by the quadratic form $`\tfrac{1}{2}B(w, w)`. It fixes the coefficient group
+and the projection to {lean}`W` by construction. -/
 def polarizationEquiv :
     (⅟(2 : R) • (B - B.flip)).bilinearFactorSet.groupExtension.Equiv
       B.bilinearFactorSet.groupExtension :=
@@ -383,9 +398,9 @@ variable {R W W' W'' : Type*} [CommRing R] [AddCommGroup W] [Module R W] [AddCom
 
 namespace IsometryEquiv
 
-/-- **The isomorphism of extensions induced by an isometry**: an isometry `e : B ≃ D` of scalar
-bilinear forms gives `E_B ≃* E_D`, `(t, w) ↦ (t, e w)`, fixing the coefficient group
-(`LinearMap.BilinForm.IsometryEquiv.extensionCongr_inl`). -/
+/-- *The isomorphism of extensions induced by an isometry*: an isometry $`e : B \simeq D` of scalar
+bilinear forms gives $`E_B \simeq_{*} E_D`, $`(t, w) \mapsto (t, e w)`, fixing the coefficient group
+({forward}`LinearMap.BilinForm.IsometryEquiv.extensionCongr_inl`). -/
 def extensionCongr (e : B.IsometryEquiv D) :
     B.bilinearFactorSet.Extension ≃* D.bilinearFactorSet.Extension where
   toFun p := ⟨p.left, ofAdd (e p.right.toAdd)⟩
@@ -408,8 +423,8 @@ theorem extensionCongr_symm (e : B.IsometryEquiv D) :
 theorem extensionCongr_refl : (IsometryEquiv.refl B).extensionCongr = MulEquiv.refl _ := by
   ext p <;> simp
 
-/-- The isomorphism induced by a composite isometry `e.trans f`, which applies `e` first, is the
-composite of the induced isomorphisms in the same order. -/
+/-- The isomorphism induced by a composite isometry {lean}`e.trans f`, which applies {lean}`e`
+first, is the composite of the induced isomorphisms in the same order. -/
 @[simp]
 theorem extensionCongr_trans (e : B.IsometryEquiv D) (f : D.IsometryEquiv D') :
     (e.trans f).extensionCongr = e.extensionCongr.trans f.extensionCongr := by
@@ -424,8 +439,8 @@ end IsometryEquiv
 
 variable (B)
 
-/-- **The isometry action on the Heisenberg extension**: the isometry group of a scalar bilinear
-form `B` acts on `E_B` by `(t, w) ↦ (t, g w)`. -/
+/-- *The isometry action on the Heisenberg extension*: the isometry group of a scalar bilinear
+form {lean}`B` acts on $`E_B` by $`(t, w) \mapsto (t, g w)`. -/
 def isometryGroupToMulAut : isometryGroup B →* MulAut B.bilinearFactorSet.Extension where
   toFun g := (isometryGroupEquivIsometryEquiv B g).extensionCongr
   map_one' := by ext p <;> simp
@@ -436,13 +451,13 @@ theorem isometryGroupToMulAut_apply (g : isometryGroup B) (p : B.bilinearFactorS
     isometryGroupToMulAut B g p = ⟨p.left, ofAdd ((g : W ≃ₗ[R] W) p.right.toAdd)⟩ := by
   simp [isometryGroupToMulAut]
 
-/-- Every isometry fixes the coefficient group of `E_B`. -/
+/-- Every isometry fixes the coefficient group of $`E_B`. -/
 theorem isometryGroupToMulAut_inl (g : isometryGroup B) (t : Multiplicative R) :
     isometryGroupToMulAut B g (FactorSet.inl _ t) = FactorSet.inl _ t := by
   ext <;> simp
 
-/-- **The isometry action on `E_B` is faithful**: an isometry is determined by its action on the
-elements `(0, w)`. -/
+/-- *The isometry action on $`E_B` is faithful*: an isometry is determined by its action on the
+elements $`(0, w)`. -/
 theorem isometryGroupToMulAut_injective : Function.Injective (isometryGroupToMulAut B) := by
   intro g h hgh
   ext w

@@ -9,11 +9,13 @@ public import TauCeti.InformationTheory.CondExpPartitionEntropy.Countable
 import TauCeti.InformationTheory.CondExpPartitionEntropy.Convergence
 import TauCeti.Probability.Martingale.Convergence
 
+set_option doc.verso true
+
 /-!
 # Conditional entropy along decreasing σ-algebras
 
-For a decreasing sequence of σ-algebras `m n`, conditional entropy converges to its value
-conditioned on `⨅ n, m n`. The conditional atom probabilities converge by Lévy's downward
+For a decreasing sequence of σ-algebras $`m(n)`, conditional entropy converges to its value
+conditioned on $`\inf_n m(n)`. The conditional atom probabilities converge by Lévy's downward
 theorem. For a countable label of finite entropy the unconditional atom entropies dominate the
 conditional terms. Since the sequence of entropies increases, the limit equals its supremum.
 -/
@@ -28,9 +30,9 @@ namespace TauCeti
 variable {X ι : Type*} {mX : MeasurableSpace X} {μ : Measure X}
   {m : ℕ → MeasurableSpace X}
 
-/-- **Continuity along decreasing σ-algebras.** For a probability measure, a decreasing
+/-- *Continuity along decreasing σ-algebras.* For a probability measure, a decreasing
 sequence of σ-algebras and a countable label of finite entropy,
-`H(P | m n) → H(P | ⨅ n, m n)`. -/
+$`H(P \mid m(n)) \to H(P \mid \inf_n m(n))`. -/
 theorem tendsto_condExpCountablePartitionEntropy_iInf [IsProbabilityMeasure μ] [Countable ι]
     (hm : Antitone m) (hmX : m 0 ≤ mX) {a : X → ι} (ha : countablePartitionEntropy μ a ≠ ∞) :
     Tendsto (fun n ↦ condExpCountablePartitionEntropy μ (m n) a) atTop

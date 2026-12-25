@@ -8,29 +8,32 @@ module
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Mathieu.TwentyTwo.Basic
 public import TauCeti.GroupTheory.GroupAction.Simple.Basic
 
+set_option doc.verso true
+
 /-!
-# Simplicity of the canonical permutation model of `M₂₂`
+# Simplicity of the canonical permutation model of $`M_{22}`
 
-The canonical `TauCeti.Sporadic.M22` permutation model is simple. Its faithful doubly transitive
-action on `22` points is primitive, and `11` divides its order `443520` exactly once. Thus every
-nontrivial normal subgroup has index coprime to `11` and contains the element `a * b` of order
-`11`. Normal generation by this element then forces that subgroup to be the whole model.
+The canonical {name}`TauCeti.Sporadic.M22` permutation model is simple. Its faithful doubly
+transitive action on $`22` points is primitive, and $`11` divides its order $`443520` exactly once.
+Thus every nontrivial normal subgroup has index coprime to $`11` and contains the element
+$`a \cdot b` of order $`11`. Normal generation by this element then forces that subgroup to be the
+whole model.
 
-Normal generation is certified by a short identity: `a` is a product of two conjugates of
-`a * b` by words in the canonical ATLAS generators. Then `b = a⁻¹ * (a * b)` also belongs to
-its normal closure. The identity is checked in the actual permutation model, with Mathlib's
-composition convention. This proves simplicity of that model, not recognition of an abstract
-presentation.
+Normal generation is certified by a short identity: $`a` is a product of two conjugates of
+$`a \cdot b` by words in the canonical ATLAS generators. Then $`b = a^{-1} \cdot (a \cdot b)` also
+belongs to its normal closure. The identity is checked in the actual permutation model, with
+Mathlib's composition convention. This proves simplicity of that model, not recognition of an
+abstract presentation.
 
-The proof follows the primitive-action normal-generation argument used for the native `M11`
-model and applies `TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_prime_dvd_card`.
+The proof follows the primitive-action normal-generation argument used for the native $`M_{11}`
+model and applies {name}`TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_prime_dvd_card`.
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, §1.6, for normal subgroups of primitive
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, §1.6, for normal subgroups of primitive
   permutation groups.
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  representation `M22G1-p22B0`, for the canonical generators documented in the basic module.
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_,
+  representation M22G1-p22B0, for the canonical generators documented in the basic module.
 -/
 
 public section
@@ -39,7 +42,7 @@ namespace TauCeti.Sporadic
 
 namespace M22
 
-/-- The first ATLAS generator is a product of two conjugates of `a * b` in the model. -/
+/-- The first ATLAS generator is a product of two conjugates of $`a \cdot b` in the model. -/
 private theorem a_eq_mul_conj : ∃ c₁ c₂ : M22, (⟨a, a_mem⟩ : M22) =
     c₁ * ⟨a * b, mul_mem a_mem b_mem⟩ * c₁⁻¹ *
       (c₂ * ⟨a * b, mul_mem a_mem b_mem⟩ * c₂⁻¹) := by
@@ -49,7 +52,7 @@ private theorem a_eq_mul_conj : ∃ c₁ c₂ : M22, (⟨a, a_mem⟩ : M22) =
   rw [a_def, b_def]
   decide +kernel
 
-/-- The element `a * b` of order `11` generates the model as a normal subgroup. -/
+/-- The element $`a \cdot b` of order $`11` generates the model as a normal subgroup. -/
 theorem normalClosure_a_mul_b_eq_top :
     Subgroup.normalClosure {(⟨a * b, mul_mem a_mem b_mem⟩ : M22)} = ⊤ := by
   set N := Subgroup.normalClosure {(⟨a * b, mul_mem a_mem b_mem⟩ : M22)}
@@ -68,7 +71,7 @@ theorem normalClosure_a_mul_b_eq_top :
 
 end M22
 
-/-- The canonical `22`-point permutation model of `M₂₂` is simple. -/
+/-- The canonical $`22`-point permutation model of $`M_{22}` is simple. -/
 instance isSimpleGroup_M22 : IsSimpleGroup M22 := by
   exact TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_prime_dvd_card (X := Fin 22)
     Nat.prime_eleven (by simp) (by rw [card_M22]; norm_num) _

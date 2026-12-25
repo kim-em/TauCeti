@@ -12,61 +12,64 @@ public import TauCeti.LinearAlgebra.FiniteBilinearModule.CoordinatePower
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.ZMod.Standard
 
 import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Codes over `ℤ/m` as subgroups of a discriminant module
+# Codes over $`\mathbb{Z}/m` as subgroups of a discriminant module
 
-Words over `ℤ/m` are elements of the coordinate power of the standard alphabet
-`TauCeti.FiniteBilinearModule.zmodStandard`, whose pairing is `xy / m`.  Summing that pairing
+Words over $`\mathbb{Z}/m` are elements of the coordinate power of the standard alphabet
+{name}`TauCeti.FiniteBilinearModule.zmodStandard`, whose pairing is $`xy / m`.  Summing that pairing
 over the coordinates gives
 
-```text
+```
 b(x, y) = (x ⬝ᵥ y) / m,
 ```
 
-so an additive code and the codes orthogonal to it for the `ℤ/m` dot product are literally a
-subgroup of a finite bilinear module and its orthogonal complement.  In particular a code is
+so an additive code and the codes orthogonal to it for the $`\mathbb{Z}/m` dot product are literally
+a subgroup of a finite bilinear module and its orthogonal complement. In particular a code is
 self-orthogonal exactly when it is isotropic, and self-dual exactly when it is Lagrangian.
 
-When `m` is even the coordinate power of the quadratic alphabet adds the value
+When $`m` is even the coordinate power of the quadratic alphabet adds the value
 
-```text
+```
 q(x) = (∑ i, lift (xᵢ)²) / (2m),
 ```
 
-independent of the chosen integer lifts because each coordinate value is.  At `m = 2` each
-canonical representative is `0` or `1`, hence equals its square, so `q(x)` is a quarter of the
+independent of the chosen integer lifts because each coordinate value is.  At $`m = 2` each
+canonical representative is $`0` or $`1`, hence equals its square, so $`q(x)` is a quarter of the
 Hamming weight and quadratic isotropy of a binary code is exactly double evenness.  These are the
 identifications through which a code becomes an isotropic subgroup of the discriminant module of
 a lattice.
 
 ## Main declarations
 
-* `TauCeti.coordinatePower_zmodStandard_pairing` and
-  `TauCeti.coordinatePower_zmodStandard_pairing_intCast`: the coordinate pairing over `ℤ/m` is
-  the dot product divided by `m`, including for arbitrary integer lifts.
-* `TauCeti.orthogonalComplement_coordinatePower_zmodStandard`: the orthogonal complement of a
-  code is its Euclidean dual.
-* `TauCeti.isIsotropic_coordinatePower_zmodStandard_iff_le_euclideanDual` and
-  `TauCeti.isLagrangian_coordinatePower_zmodStandard_iff`: isotropy is self-orthogonality and
-  the Lagrangian condition is self-duality.
-* `TauCeti.coordinatePower_zmodStandard_quadratic`: the coordinate quadratic value over an even
-  `ℤ/m` is the sum of the squares of the coordinate lifts divided by `2m`.
-* `TauCeti.coordinatePower_zmodStandard_quadratic_intCast_eq_zero_iff` and
-  `TauCeti.isIsotropic_coordinatePower_zmodStandard_quadratic_intCast_iff`: the same values and
-  isotropy read off any coordinatewise integer lift.
-* `TauCeti.isIsotropic_coordinatePower_zmodStandard_quadratic_iff`: quadratic isotropy over an
-  even `ℤ/m` is divisibility of the sum of squared canonical representatives by `2m`.
-* `TauCeti.isIsotropic_coordinatePower_zmodStandard_quadratic_iff_euclideanWeight`: equivalently,
-  divisibility of every Euclidean weight by `2m`.
-* `TauCeti.isIsotropic_coordinatePower_zmodStandard_two_iff_isDoublyEven`: over `ℤ/2` quadratic
-  isotropy is double evenness.
+* {forward}`TauCeti.coordinatePower_zmodStandard_pairing` and
+  {forward}`TauCeti.coordinatePower_zmodStandard_pairing_intCast`: the coordinate pairing over
+  $`\mathbb{Z}/m` is the dot product divided by $`m`, including for arbitrary integer lifts.
+* {forward}`TauCeti.orthogonalComplement_coordinatePower_zmodStandard`: the orthogonal complement of
+  a code is its Euclidean dual.
+* {forward}`TauCeti.isIsotropic_coordinatePower_zmodStandard_iff_le_euclideanDual` and
+  {forward}`TauCeti.isLagrangian_coordinatePower_zmodStandard_iff`: isotropy is self-orthogonality
+  and the Lagrangian condition is self-duality.
+* {forward}`TauCeti.coordinatePower_zmodStandard_quadratic`: the coordinate quadratic value over an
+  even $`\mathbb{Z}/m` is the sum of the squares of the coordinate lifts divided by $`2m`.
+* {forward}`TauCeti.coordinatePower_zmodStandard_quadratic_intCast_eq_zero_iff` and
+  {forward}`TauCeti.isIsotropic_coordinatePower_zmodStandard_quadratic_intCast_iff`: the same values
+  and isotropy read off any coordinatewise integer lift.
+* {forward}`TauCeti.isIsotropic_coordinatePower_zmodStandard_quadratic_iff`: quadratic isotropy over
+  an even $`\mathbb{Z}/m` is divisibility of the sum of squared canonical representatives by $`2m`.
+* {forward}`TauCeti.isIsotropic_coordinatePower_zmodStandard_quadratic_iff_euclideanWeight`:
+  equivalently, divisibility of every Euclidean weight by $`2m`.
+* {forward}`TauCeti.isIsotropic_coordinatePower_zmodStandard_two_iff_isDoublyEven`: over
+  $`\mathbb{Z}/2` quadratic isotropy is double evenness.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, §§1.2–1.3, for binary codes, their weights, and the
-  quadratic form `wt / 4` modulo `ℤ`.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §3 and
+* W. Ebeling, _Lattices and Codes_, §§1.2–1.3, for binary codes, their weights, and the
+  quadratic form $`\operatorname{wt} / 4` modulo $`\mathbb{Z}`.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §3 and
   Chapter 7, §§8–9, for codes as glue groups in discriminant coordinates.
 -/
 
@@ -80,14 +83,15 @@ variable {ι : Type*} [Fintype ι] (m : ℕ) [NeZero m]
 
 /-! ## The bilinear coordinate power -/
 
-/-- The pairing of two words over `ℤ/m` is their dot product, divided by `m`. -/
+/-- The pairing of two words over $`\mathbb{Z}/m` is their dot product, divided by {lean}`m`. -/
 theorem coordinatePower_zmodStandard_pairing (x y : ι → ZMod m) :
     ((FiniteBilinearModule.zmodStandard m).coordinatePower ι).pairing x y =
       ZMod.toRatAddCircle m (x ⬝ᵥ y) := by
   rw [FiniteBilinearModule.coordinatePower_pairing, dotProduct, map_sum]
   exact Finset.sum_congr rfl fun i _ ↦ FiniteBilinearModule.zmodStandard_pairing m (x i) (y i)
 
-/-- The pairing of two words over `ℤ/m`, computed using arbitrary coordinatewise integer lifts. -/
+/-- The pairing of two words over $`\mathbb{Z}/m`, computed using arbitrary coordinatewise integer
+lifts. -/
 theorem coordinatePower_zmodStandard_pairing_intCast (a b : ι → ℤ) :
     ((FiniteBilinearModule.zmodStandard m).coordinatePower ι).pairing
         (fun i ↦ (a i : ZMod m)) (fun i ↦ (b i : ZMod m)) =
@@ -100,7 +104,7 @@ theorem coordinatePower_zmodStandard_pairing_intCast (a b : ι → ℤ) :
     _ = _ := (map_sum (QuotientAddGroup.mk' (AddSubgroup.zmultiples (1 : ℚ)))
       (fun i ↦ (a i : ℚ) * (b i : ℚ) / m) Finset.univ).symm
 
-/-- Two words over `ℤ/m` are orthogonal for the coordinate pairing exactly when their dot
+/-- Two words over $`\mathbb{Z}/m` are orthogonal for the coordinate pairing exactly when their dot
 product vanishes. -/
 -- Not a `simp` lemma: the coordinate power and the alphabet are both reducible, so `simp` takes
 -- the left-hand side apart into the summed coordinate pairings before this could fire.
@@ -108,8 +112,8 @@ theorem coordinatePower_zmodStandard_pairing_eq_zero_iff (x y : ι → ZMod m) :
     ((FiniteBilinearModule.zmodStandard m).coordinatePower ι).pairing x y = 0 ↔ x ⬝ᵥ y = 0 := by
   rw [coordinatePower_zmodStandard_pairing, ZMod.toRatAddCircle_eq_zero]
 
-/-- The orthogonal complement of an additive code over `ℤ/m` consists of the words with zero dot
-product against every codeword. -/
+/-- The orthogonal complement of an additive code over $`\mathbb{Z}/m` consists of the words with
+zero dot product against every codeword. -/
 theorem mem_orthogonalComplement_coordinatePower_zmodStandard_iff (C : AdditiveCode (ZMod m) ι)
     (x : ι → ZMod m) :
     x ∈ ((FiniteBilinearModule.zmodStandard m).coordinatePower ι).orthogonalComplement C ↔
@@ -117,7 +121,7 @@ theorem mem_orthogonalComplement_coordinatePower_zmodStandard_iff (C : AdditiveC
   rw [FiniteBilinearModule.mem_orthogonalComplement_iff]
   exact forall₂_congr fun y _ ↦ coordinatePower_zmodStandard_pairing_eq_zero_iff m x y
 
-/-- **The orthogonal complement of an additive code over `ℤ/m` is its Euclidean dual.** -/
+/-- *The orthogonal complement of an additive code over $`\mathbb{Z}/m` is its Euclidean dual.* -/
 @[simp]
 theorem orthogonalComplement_coordinatePower_zmodStandard (C : AdditiveCode (ZMod m) ι) :
     ((FiniteBilinearModule.zmodStandard m).coordinatePower ι).orthogonalComplement C =
@@ -128,7 +132,7 @@ theorem orthogonalComplement_coordinatePower_zmodStandard (C : AdditiveCode (ZMo
   exact ⟨fun h y hy ↦ (dotProduct_comm x y) ▸ h y hy,
     fun h y hy ↦ (dotProduct_comm y x) ▸ h y hy⟩
 
-/-- An additive code over `ℤ/m` is isotropic exactly when any two of its words are
+/-- An additive code over $`\mathbb{Z}/m` is isotropic exactly when any two of its words are
 orthogonal. -/
 theorem isIsotropic_coordinatePower_zmodStandard_iff (C : AdditiveCode (ZMod m) ι) :
     ((FiniteBilinearModule.zmodStandard m).coordinatePower ι).IsIsotropic C ↔
@@ -137,7 +141,7 @@ theorem isIsotropic_coordinatePower_zmodStandard_iff (C : AdditiveCode (ZMod m) 
   exact forall₂_congr fun x _ ↦ forall₂_congr fun y _ ↦
     coordinatePower_zmodStandard_pairing_eq_zero_iff m x y
 
-/-- **Isotropy of a code over `ℤ/m` is self-orthogonality.** -/
+/-- *Isotropy of a code over $`\mathbb{Z}/m` is self-orthogonality.* -/
 @[simp]
 theorem isIsotropic_coordinatePower_zmodStandard_iff_le_euclideanDual
     (C : AdditiveCode (ZMod m) ι) :
@@ -148,7 +152,7 @@ theorem isIsotropic_coordinatePower_zmodStandard_iff_le_euclideanDual
   simp only [IsMemLE.le_iff_mem_imp_mem, Submodule.mem_toAddSubgroup,
       AddSubgroup.mem_toZModSubmodule]
 
-/-- **The Lagrangian condition for a code over `ℤ/m` is self-duality.** -/
+/-- *The Lagrangian condition for a code over $`\mathbb{Z}/m` is self-duality.* -/
 @[simp]
 theorem isLagrangian_coordinatePower_zmodStandard_iff (C : AdditiveCode (ZMod m) ι) :
     ((FiniteBilinearModule.zmodStandard m).coordinatePower ι).IsLagrangian C ↔
@@ -168,8 +172,8 @@ theorem isLagrangian_coordinatePower_zmodStandard_iff (C : AdditiveCode (ZMod m)
 
 variable (hm : Even m)
 
-/-- The quadratic value of a word over an even `ℤ/m` is the sum of the squares of its coordinate
-representatives, divided by `2m`. -/
+/-- The quadratic value of a word over an even $`\mathbb{Z}/m` is the sum of the squares of its
+coordinate representatives, divided by $`2m`. -/
 theorem coordinatePower_zmodStandard_quadratic (x : ι → ZMod m) :
     ((FiniteQuadraticModule.zmodStandard m hm).coordinatePower ι).quadratic x =
       (((∑ i, ((x i).val : ℚ) ^ 2) / (2 * m) : ℚ) : AddCircle (1 : ℚ)) := by
@@ -180,8 +184,8 @@ theorem coordinatePower_zmodStandard_quadratic (x : ι → ZMod m) :
     _ = _ := (map_sum (QuotientAddGroup.mk' (AddSubgroup.zmultiples (1 : ℚ)))
       (fun i ↦ ((x i).val : ℚ) ^ 2 / (2 * m)) Finset.univ).symm
 
-/-- The quadratic value of a word over an even `ℤ/m` is computed by any coordinatewise integer
-lift: the sum of the squares of the lifts, divided by `2m`. -/
+/-- The quadratic value of a word over an even $`\mathbb{Z}/m` is computed by any coordinatewise
+integer lift: the sum of the squares of the lifts, divided by $`2m`. -/
 theorem coordinatePower_zmodStandard_quadratic_intCast (z : ι → ℤ) :
     ((FiniteQuadraticModule.zmodStandard m hm).coordinatePower ι).quadratic
         (fun i ↦ ((z i : ZMod m))) =
@@ -193,8 +197,8 @@ theorem coordinatePower_zmodStandard_quadratic_intCast (z : ι → ℤ) :
     _ = _ := (map_sum (QuotientAddGroup.mk' (AddSubgroup.zmultiples (1 : ℚ)))
       (fun i ↦ ((z i : ℤ) : ℚ) ^ 2 / (2 * m)) Finset.univ).symm
 
-/-- The quadratic value of a word over an even `ℤ/m` vanishes exactly when `2m` divides the sum
-of the squares of a coordinatewise integer lift. -/
+/-- The quadratic value of a word over an even $`\mathbb{Z}/m` vanishes exactly when $`2m` divides
+the sum of the squares of a coordinatewise integer lift. -/
 theorem coordinatePower_zmodStandard_quadratic_intCast_eq_zero_iff (z : ι → ℤ) :
     ((FiniteQuadraticModule.zmodStandard m hm).coordinatePower ι).quadratic
         (fun i ↦ ((z i : ZMod m))) = 0 ↔ (2 * m : ℤ) ∣ ∑ i, z i ^ 2 := by
@@ -205,8 +209,8 @@ theorem coordinatePower_zmodStandard_quadratic_intCast_eq_zero_iff (z : ι → �
   push_cast
   rfl
 
-/-- Quadratic isotropy of an additive code over an even `ℤ/m` means that `2m` divides the sum of
-the squares of every coordinatewise integer lift of a codeword. -/
+/-- Quadratic isotropy of an additive code over an even $`\mathbb{Z}/m` means that $`2m` divides the
+sum of the squares of every coordinatewise integer lift of a codeword. -/
 theorem isIsotropic_coordinatePower_zmodStandard_quadratic_intCast_iff
     (C : AdditiveCode (ZMod m) ι) :
     ((FiniteQuadraticModule.zmodStandard m hm).coordinatePower ι).IsIsotropic C ↔
@@ -222,8 +226,8 @@ theorem isIsotropic_coordinatePower_zmodStandard_quadratic_intCast_iff
       (fun i ↦ ((x i).val : ℤ))).mpr (h _ (by rw [hlift]; exact hx))
     rwa [hlift] at hq
 
-/-- Quadratic isotropy of an additive code over an even `ℤ/m` means that the sum of the squares
-of the canonical representatives of every codeword is divisible by `2m`. -/
+/-- Quadratic isotropy of an additive code over an even $`\mathbb{Z}/m` means that the sum of the
+squares of the canonical representatives of every codeword is divisible by $`2m`. -/
 theorem isIsotropic_coordinatePower_zmodStandard_quadratic_iff
     (C : AdditiveCode (ZMod m) ι) :
     ((FiniteQuadraticModule.zmodStandard m hm).coordinatePower ι).IsIsotropic C ↔
@@ -240,8 +244,8 @@ theorem isIsotropic_coordinatePower_zmodStandard_quadratic_iff
       (Nat.mul_ne_zero (by norm_num) (NeZero.ne m))]
   exact Int.natCast_dvd_natCast
 
-/-- Quadratic isotropy of an additive code over an even `ℤ/m` means that every codeword has
-Euclidean weight divisible by `2m`. -/
+/-- Quadratic isotropy of an additive code over an even $`\mathbb{Z}/m` means that every codeword
+has Euclidean weight divisible by $`2m`. -/
 theorem isIsotropic_coordinatePower_zmodStandard_quadratic_iff_euclideanWeight
     (C : AdditiveCode (ZMod m) ι) :
     ((FiniteQuadraticModule.zmodStandard m hm).coordinatePower ι).IsIsotropic C ↔
@@ -270,7 +274,7 @@ theorem coordinatePower_zmodStandard_two_quadratic (x : ι → ZMod 2) :
   rw [this]
   norm_num
 
-/-- **Quadratic isotropy of a binary code is double evenness of its Hamming weights.** -/
+/-- *Quadratic isotropy of a binary code is double evenness of its Hamming weights.* -/
 -- Not a `simp` lemma: `FiniteQuadraticModule.isIsotropic_coordinatePower_iff` already simplifies
 -- the left-hand side, so the `simpNF` linter rejects this declaration as a simp lemma.
 theorem isIsotropic_coordinatePower_zmodStandard_two_iff (C : AdditiveCode (ZMod 2) ι) :

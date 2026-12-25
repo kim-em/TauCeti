@@ -7,78 +7,104 @@ module
 
 import Mathlib.Tactic.Group
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Thompson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of the Havas–Soicher–Wilson generators in the matrix model of the Thompson group
 
-The presentation selected for the Thompson group `Th` (`TauCeti.Sporadic.Thompson.presentation`)
-is that of Havas, Soicher and Wilson, on eight generators `a, b, c, d, e, s, t, u`. This file
-defines the eight matrices of `GL (Fin 248) (ZMod 2)` to which these generators are sent in the
-matrix model `TauCeti.Sporadic.Th` and shows that they lie in the model. The module
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.Thompson.Presentation` checks that they satisfy the
-relators and generate exactly the model.
+The presentation selected for the Thompson group {forward_lean (ns := TauCeti.Sporadic.Th)}`Th`
+({name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Thompson")}`TauCeti.Sporadic.Thompson.presentation`)
+is that of Havas, Soicher and Wilson, on eight generators $`a, b, c, d, e, s, t, u`. This file
+defines the eight matrices of {lean}`GL (Fin 248) (ZMod 2)` to which these generators are sent in
+the matrix model {name}`TauCeti.Sporadic.Th` and shows that they lie in the model. The module
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Thompson.Presentation` checks that
+they satisfy the relators and generate exactly the model.
 
-The source provides eight matrices of dimension `248` over the field with two elements satisfying
+The source provides eight matrices of dimension $`248` over the field with two elements satisfying
 its relators, in a basis of its own. The images used here are those matrices in the basis of the
-ATLAS representation `ThG1-f2r248B0`: the base change was found by computer, from the observation
-that the image of `b` and the conjugate `(s e d u)⁻¹ t (s e d u)` of the image of `t` are an
-involution and an element of order `3` with product of order `19`, and it carries this pair to the
-generators `Th.a` and `Th.b` of the model. Nothing about that computation is used. Accordingly
+ATLAS representation
+[ThG1-f2r248B0](https://brauer.maths.qmul.ac.uk/Atlas/v3/matrep/ThG1-f2r248B0): the base change
+was found by computer, from the observation that the image of $`b` and the conjugate
+$`(s e d u)^{-1} t (s e d u)` of the image of $`t` are an involution and an element of order
+$`3` with product of order $`19`, and it carries this pair to the generators
+{forward_lean (ns := TauCeti.Sporadic.Th)}`Th.a` and
+{forward_lean (ns := TauCeti.Sporadic.Th)}`Th.b` of the model. Nothing about that computation is
+used. Accordingly
 
-* the image of `b` is the generator `Th.a` of the model;
-* the images of `c`, `d`, `e`, `s` and `u` are given by tables (`Th.imageC`, `Th.imageD`,
-  `Th.imageE`, `Th.imageS`, `Th.imageU`);
-* the image of `a` is `Th.imageA = (imageC * imageD) ^ 4`, as the relator `a = (cd)⁴` requires;
-* the image of `t` is the conjugate `Th.imageT` of `Th.b` by `imageS * imageE * imageD * imageU`,
-  so that `Th.b = (s e d u)⁻¹ t (s e d u)` at the images (`Th.b_eq`).
+* the image of $`b` is the generator {forward_lean (ns := TauCeti.Sporadic.Th)}`Th.a` of the model;
+* the images of $`c`, $`d`, $`e`, $`s` and $`u` are given by tables
+  ({forward (full := TauCeti.Sporadic.Th.imageC)}`Th.imageC`,
+  {forward (full := TauCeti.Sporadic.Th.imageD)}`Th.imageD`,
+  {forward (full := TauCeti.Sporadic.Th.imageE)}`Th.imageE`,
+  {forward (full := TauCeti.Sporadic.Th.imageS)}`Th.imageS`,
+  {forward (full := TauCeti.Sporadic.Th.imageU)}`Th.imageU`);
+* the image of $`a` is
+  {forward_lean (ns := TauCeti.Sporadic.Th)}`Th.imageA = (imageC * imageD) ^ 4`, as the relator
+  $`a = (cd)^4` requires;
+* the image of $`t` is the conjugate {forward (full := TauCeti.Sporadic.Th.imageT)}`Th.imageT` of
+  {forward_lean (ns := TauCeti.Sporadic.Th)}`Th.b` by
+  {forward_lean (ns := TauCeti.Sporadic.Th)}`imageS * imageE * imageD * imageU`, so that
+  {forward_lean (ns := TauCeti.Sporadic.Th)}`Th.b = (imageS * imageE * imageD * imageU)⁻¹ * imageT * (imageS * imageE * imageD * imageU)`
+  ({forward (full := TauCeti.Sporadic.Th.b_eq)}`Th.b_eq`).
 
 ## Membership in the model
 
-The images lie in the model. The involutions `imageC`, `imageD`, `imageE` and the two further
-involutions `imageS * imageD` and `imageD * imageE * imageC * imageD * imageC * imageE * imageD *
-imageU` are conjugates of `Th.a`, written here as words in `Th.a` and `Th.b` (`Th.imageC_eq`,
-`Th.imageD_eq`, `Th.imageE_eq`, and private lemmas for the last two, whose solved forms are
-`Th.imageS_eq` and `Th.imageU_eq`); these words were found by computer, by a search through the
-conjugates of the two involutions concerned. The images of `s` and `u` are quotients of these, and
-those of `a` and `t` are words in the others.
+The images lie in the model. The involutions {forward (full := TauCeti.Sporadic.Th.imageC)}`imageC`,
+{forward (full := TauCeti.Sporadic.Th.imageD)}`imageD`,
+{forward (full := TauCeti.Sporadic.Th.imageE)}`imageE` and the two further involutions
+{forward_lean (ns := TauCeti.Sporadic.Th)}`imageS * imageD` and
+{forward_lean (ns := TauCeti.Sporadic.Th)}`imageD * imageE * imageC * imageD * imageC * imageE * imageD * imageU`
+are conjugates of {forward_lean (ns := TauCeti.Sporadic.Th)}`Th.a`, written here as words in
+{forward_lean (ns := TauCeti.Sporadic.Th)}`Th.a` and
+{forward_lean (ns := TauCeti.Sporadic.Th)}`Th.b`
+({forward (full := TauCeti.Sporadic.Th.imageC_eq)}`Th.imageC_eq`,
+{forward (full := TauCeti.Sporadic.Th.imageD_eq)}`Th.imageD_eq`,
+{forward (full := TauCeti.Sporadic.Th.imageE_eq)}`Th.imageE_eq`, and private lemmas for the last
+two, whose solved forms are {forward (full := TauCeti.Sporadic.Th.imageS_eq)}`Th.imageS_eq` and
+{forward (full := TauCeti.Sporadic.Th.imageU_eq)}`Th.imageU_eq`); these words were found by
+computer, by a search through the conjugates of the two involutions concerned. The images of $`s`
+and $`u` are quotients of these, and those of $`a` and $`t` are words in the others.
 
-These equations are computed on the packed matrices of `TauCeti.BitMatrix`: an equation between
-words is decided on the packed side and transported along `TauCeti.BitMatrix.toGL`.
+These equations are computed on the packed matrices of {name}`TauCeti.BitMatrix`: an equation
+between words is decided on the packed side and transported along {name}`TauCeti.BitMatrix.toGL`.
 
 No relator is checked in this file, and no order of the model is asserted.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Th.imageA`, `TauCeti.Sporadic.Th.imageC`, `TauCeti.Sporadic.Th.imageD`,
-  `TauCeti.Sporadic.Th.imageE`, `TauCeti.Sporadic.Th.imageS`, `TauCeti.Sporadic.Th.imageT`,
-  `TauCeti.Sporadic.Th.imageU`: the images of the generators `a, c, d, e, s, t, u`.
-* `TauCeti.Sporadic.Th.b_eq`: the second generator of the model as a word in the images.
-* `TauCeti.Sporadic.Th.imageC_eq`, `TauCeti.Sporadic.Th.imageD_eq`, `TauCeti.Sporadic.Th.imageE_eq`,
-  `TauCeti.Sporadic.Th.imageS_eq`, `TauCeti.Sporadic.Th.imageU_eq`: images as words in the
-  generators of the model.
-* `TauCeti.Sporadic.Th.imageA_mem`, …, `TauCeti.Sporadic.Th.imageU_mem`: the images lie in the
-  model.
+* {forward}`TauCeti.Sporadic.Th.imageA`, {forward}`TauCeti.Sporadic.Th.imageC`,
+  {forward}`TauCeti.Sporadic.Th.imageD`, {forward}`TauCeti.Sporadic.Th.imageE`,
+  {forward}`TauCeti.Sporadic.Th.imageS`, {forward}`TauCeti.Sporadic.Th.imageT`,
+  {forward}`TauCeti.Sporadic.Th.imageU`: the images of the generators $`a, c, d, e, s, t, u`.
+* {forward}`TauCeti.Sporadic.Th.b_eq`: the second generator of the model as a word in the images.
+* {forward}`TauCeti.Sporadic.Th.imageC_eq`, {forward}`TauCeti.Sporadic.Th.imageD_eq`,
+  {forward}`TauCeti.Sporadic.Th.imageE_eq`, {forward}`TauCeti.Sporadic.Th.imageS_eq`,
+  {forward}`TauCeti.Sporadic.Th.imageU_eq`: images as words in the generators of the model.
+* {forward}`TauCeti.Sporadic.Th.imageA_mem`, …, {forward}`TauCeti.Sporadic.Th.imageU_mem`: the
+  images lie in the model.
 
 ## References
 
-* G. Havas, L. H. Soicher and R. A. Wilson, *A presentation for the Thompson sporadic simple
-  group*, in *Groups and Computation III* (Columbus, OH, 1999), Ohio State University Mathematical
-  Research Institute Publications **8**, de Gruyter, Berlin, 2001, 193--200,
-  <https://webspace.maths.qmul.ac.uk/r.a.wilson/pubs_files/Thpres2web.pdf>, Section 4 for the
-  construction of the eight matrices. The matrices were read from the files `a.g`, …, `u.g` that
-  the paper cites at `http://www.mat.bham.ac.uk/atlas/gap/Th/`, as archived at
-  <https://web.archive.org/web/2005/http://www.mat.bham.ac.uk/atlas/gap/Th/>, with SHA-256 digests
-  `7a639333ea84806556381f62290aa7676751bb33209f32fa3707b029542c5460` (`a.g`),
-  `2bbdadc56f49fb7ebcc357d9191dd6b0b8905c1d53dc3d275419bd390fa7d18a` (`b.g`),
-  `6344991fb1306629e5f40d51634ddbecc481978501818450f2d4f6cf7add5e69` (`c.g`),
-  `e96e2533c9c7fc3315ca9e81d0acfc05538065ce1e627638d684b6224bed142d` (`d.g`),
-  `157519f719728f9b31bc7e2f33927701b321bff3c34869a7f09c723aa339ab2a` (`e.g`),
-  `532ae904b0d915d442d2bb1c2fedb6ff1c2fc3985512ca4556f61641920095f2` (`s.g`),
-  `341774166a0897f999fc70365765fa1047402591e1eba747a6eb11f6c935d1e3` (`t.g`) and
-  `2af3da1250c92d4d2e1e14855d32a365c96c647f6b07833af233cecffafd969c` (`u.g`).
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, representation `ThG1-f2r248B0`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/matrep/ThG1-f2r248B0>.
+* G. Havas, L. H. Soicher and R. A. Wilson, *A presentation for the Thompson sporadic simple group*,
+  in _Groups and Computation III_ (Columbus, OH, 1999), Ohio State University Mathematical Research
+  Institute Publications *8*, de Gruyter, Berlin, 2001, 193--200,
+  {url}`https://webspace.maths.qmul.ac.uk/r.a.wilson/pubs_files/Thpres2web.pdf`, Section 4 for the
+  construction of the eight matrices. The matrices were read from the files a.g, …, u.g that the
+  paper cites at {url}`http://www.mat.bham.ac.uk/atlas/gap/Th/`, as archived at
+  {url}`https://web.archive.org/web/2005/http://www.mat.bham.ac.uk/atlas/gap/Th/`, with SHA-256
+  digests 7a639333ea84806556381f62290aa7676751bb33209f32fa3707b029542c5460 (a.g),
+  2bbdadc56f49fb7ebcc357d9191dd6b0b8905c1d53dc3d275419bd390fa7d18a (b.g),
+  6344991fb1306629e5f40d51634ddbecc481978501818450f2d4f6cf7add5e69 (c.g),
+  e96e2533c9c7fc3315ca9e81d0acfc05538065ce1e627638d684b6224bed142d (d.g),
+  157519f719728f9b31bc7e2f33927701b321bff3c34869a7f09c723aa339ab2a (e.g),
+  532ae904b0d915d442d2bb1c2fedb6ff1c2fc3985512ca4556f61641920095f2 (s.g),
+  341774166a0897f999fc70365765fa1047402591e1eba747a6eb11f6c935d1e3 (t.g) and
+  2af3da1250c92d4d2e1e14855d32a365c96c647f6b07833af233cecffafd969c (u.g).
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_,
+  version 3, representation ThG1-f2r248B0,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/matrep/ThG1-f2r248B0`.
 -/
 
 public section
@@ -95,7 +121,7 @@ hexadecimal rows, least significant first. The inverse of an involution is the m
 the inverses of the matrices of orders `7` and `4` are their sixth power and their cube. The bodies
 are exposed so that importing modules can compute with the packed matrices. -/
 
-/-- The packed matrix of the image of the generator `c` of the presentation of `Th`, an
+/-- The packed matrix of the image of the generator $`c` of the presentation of {name}`Th`, an
 involution. -/
 @[expose] def packedC : (BitMatrix 248)ˣ :=
   let m : BitMatrix 248 := BitMatrix.ofNat 248 <| Nat.ofDigits (2 ^ 368)
@@ -269,7 +295,7 @@ involution. -/
      0xdfc95946e32a]
   ⟨m, m, by decide +kernel, by decide +kernel⟩
 
-/-- The packed matrix of the image of the generator `d` of the presentation of `Th`, an
+/-- The packed matrix of the image of the generator $`d` of the presentation of {name}`Th`, an
 involution. -/
 @[expose] def packedD : (BitMatrix 248)ˣ :=
   let m : BitMatrix 248 := BitMatrix.ofNat 248 <| Nat.ofDigits (2 ^ 368)
@@ -443,7 +469,7 @@ involution. -/
      0x149d39d2a250]
   ⟨m, m, by decide +kernel, by decide +kernel⟩
 
-/-- The packed matrix of the image of the generator `e` of the presentation of `Th`, an
+/-- The packed matrix of the image of the generator $`e` of the presentation of {name}`Th`, an
 involution. -/
 @[expose] def packedE : (BitMatrix 248)ˣ :=
   let m : BitMatrix 248 := BitMatrix.ofNat 248 <| Nat.ofDigits (2 ^ 368)
@@ -617,8 +643,8 @@ involution. -/
      0xb1dc4c8945bf]
   ⟨m, m, by decide +kernel, by decide +kernel⟩
 
-/-- The packed matrix of the image of the generator `s` of the presentation of `Th`, of order
-`7`. Its inverse is its sixth power. -/
+/-- The packed matrix of the image of the generator $`s` of the presentation of {name}`Th`, of order
+$`7`. Its inverse is its sixth power. -/
 @[expose] def packedS : (BitMatrix 248)ˣ :=
   let m : BitMatrix 248 := BitMatrix.ofNat 248 <| Nat.ofDigits (2 ^ 368)
     [0x5fed111349925df97e36003d9cea655e997fd352fd66a42b6f33e3568bd01bffd420c09f9306f19b532231564bde,
@@ -791,8 +817,8 @@ involution. -/
      0x9e80213bd20b]
   ⟨m, m * m * m * m * m * m, by decide +kernel, by decide +kernel⟩
 
-/-- The packed matrix of the image of the generator `u` of the presentation of `Th`, of order
-`4`. Its inverse is its cube. -/
+/-- The packed matrix of the image of the generator $`u` of the presentation of {name}`Th`, of order
+$`4`. Its inverse is its cube. -/
 @[expose] def packedU : (BitMatrix 248)ˣ :=
   let m : BitMatrix 248 := BitMatrix.ofNat 248 <| Nat.ofDigits (2 ^ 368)
     [0x668790041633a42b7e2c9f6f5a743da0b70e61c6aac75b4afe85bd4e42aff18abfdff14edd0de3df4840cb33eaa8,
@@ -967,59 +993,63 @@ involution. -/
 
 /-! ### The images -/
 
-/-- The image of the generator `c` of the presentation of `Th`, of index two: an involution. -/
+/-- The image of the generator $`c` of the presentation of {name}`Th`, of index two: an involution.
+-/
 def imageC : GL (Fin 248) (ZMod 2) := BitMatrix.toGL (ZMod 2) packedC
 
-/-- The image of the generator `d` of the presentation of `Th`, of index three: an involution. -/
+/-- The image of the generator $`d` of the presentation of {name}`Th`, of index three: an
+involution. -/
 def imageD : GL (Fin 248) (ZMod 2) := BitMatrix.toGL (ZMod 2) packedD
 
-/-- The image of the generator `e` of the presentation of `Th`, of index four: an involution. -/
+/-- The image of the generator $`e` of the presentation of {name}`Th`, of index four: an involution.
+-/
 def imageE : GL (Fin 248) (ZMod 2) := BitMatrix.toGL (ZMod 2) packedE
 
-/-- The image of the generator `s` of the presentation of `Th`, of index five: a matrix of order
-`7`. -/
+/-- The image of the generator $`s` of the presentation of {name}`Th`, of index five: a matrix of
+order $`7`. -/
 def imageS : GL (Fin 248) (ZMod 2) := BitMatrix.toGL (ZMod 2) packedS
 
-/-- The image of the generator `u` of the presentation of `Th`, of index seven: a matrix of order
-`4`. -/
+/-- The image of the generator $`u` of the presentation of {name}`Th`, of index seven: a matrix of
+order $`4`. -/
 def imageU : GL (Fin 248) (ZMod 2) := BitMatrix.toGL (ZMod 2) packedU
 
-/-- The image of the generator `a` of the presentation of `Th`, of index zero: the fourth power of
-the product of the images of `c` and `d`, as the relator `a = (cd)⁴` requires. The image of the
-generator `b`, of index one, is the generator `Th.a` of the model. -/
+/-- The image of the generator {name}`a` of the presentation of {name}`Th`, of index zero: the
+fourth power of the product of the images of $`c` and $`d`, as the relator $`a = (cd)^4` requires.
+The image of the generator {name}`b`, of index one, is the generator {name}`Th.a` of the model. -/
 def imageA : GL (Fin 248) (ZMod 2) := (imageC * imageD) ^ 4
 
-/-- The image of the generator `t` of the presentation of `Th`, of index six: the conjugate of the
-generator `Th.b` of the model by the product of the images of `s`, `e`, `d` and `u`. -/
+/-- The image of the generator $`t` of the presentation of {name}`Th`, of index six: the conjugate
+of the generator {name}`Th.b` of the model by the product of the images of $`s`, $`e`, $`d` and
+$`u`. -/
 def imageT : GL (Fin 248) (ZMod 2) :=
   imageS * imageE * imageD * imageU * b * (imageS * imageE * imageD * imageU)⁻¹
 
-/-- The image of `c` is the invertible matrix of `packedC`. -/
+/-- The image of $`c` is the invertible matrix of {name}`packedC`. -/
 theorem imageC_def : imageC = BitMatrix.toGL (ZMod 2) packedC := (rfl)
 
-/-- The image of `d` is the invertible matrix of `packedD`. -/
+/-- The image of $`d` is the invertible matrix of {name}`packedD`. -/
 theorem imageD_def : imageD = BitMatrix.toGL (ZMod 2) packedD := (rfl)
 
-/-- The image of `e` is the invertible matrix of `packedE`. -/
+/-- The image of $`e` is the invertible matrix of {name}`packedE`. -/
 theorem imageE_def : imageE = BitMatrix.toGL (ZMod 2) packedE := (rfl)
 
-/-- The image of `s` is the invertible matrix of `packedS`. -/
+/-- The image of $`s` is the invertible matrix of {name}`packedS`. -/
 theorem imageS_def : imageS = BitMatrix.toGL (ZMod 2) packedS := (rfl)
 
-/-- The image of `u` is the invertible matrix of `packedU`. -/
+/-- The image of $`u` is the invertible matrix of {name}`packedU`. -/
 theorem imageU_def : imageU = BitMatrix.toGL (ZMod 2) packedU := (rfl)
 
-/-- The image of `a` is the fourth power of the product of the images of `c` and `d`. -/
+/-- The image of {name}`a` is the fourth power of the product of the images of $`c` and $`d`. -/
 theorem imageA_def : imageA = (imageC * imageD) ^ 4 := (rfl)
 
-/-- The image of `t` is the conjugate of `Th.b` by the product of the images of `s`, `e`, `d` and
-`u`. -/
+/-- The image of $`t` is the conjugate of {name}`Th.b` by the product of the images of $`s`, $`e`,
+$`d` and $`u`. -/
 theorem imageT_def :
     imageT = imageS * imageE * imageD * imageU * b * (imageS * imageE * imageD * imageU)⁻¹ :=
   (rfl)
 
-/-- The second generator of the model as a word in the images: the conjugate of the image of `t`
-by the inverse of the product of the images of `s`, `e`, `d` and `u`. -/
+/-- The second generator of the model as a word in the images: the conjugate of the image of $`t`
+by the inverse of the product of the images of $`s`, $`e`, $`d` and $`u`. -/
 theorem b_eq :
     b = (imageS * imageE * imageD * imageU)⁻¹ * imageT * (imageS * imageE * imageD * imageU) := by
   rw [imageT_def]
@@ -1031,7 +1061,7 @@ theorem b_eq :
 model is pulled back along `BitMatrix.toGL` to the packed matrices, where the kernel evaluates the
 word. Each of the five words below is a conjugate of the involution `a`. -/
 
-/-- The image of `c` as a word of 105 letters in the generators of the model: a conjugate of
+/-- The image of $`c` as a word of 105 letters in the generators of the model: a conjugate of
 the first generator. -/
 theorem imageC_eq :
     imageC = a * b * a * b⁻¹ * a * b⁻¹ * a * b * a * b * a * b⁻¹ * a * b * a * b * a * b * a *
@@ -1043,7 +1073,7 @@ theorem imageC_eq :
   simp only [imageC_def, a_def, b_def, ← map_inv, ← map_mul]
   exact congrArg _ (by decide +kernel)
 
-/-- The image of `d` as a word of 123 letters in the generators of the model: a conjugate of
+/-- The image of $`d` as a word of 123 letters in the generators of the model: a conjugate of
 the first generator. -/
 theorem imageD_eq :
     imageD = b⁻¹ * a * b⁻¹ * a * b * a * b⁻¹ * a * b * a * b * a * b⁻¹ * a * b⁻¹ * a * b⁻¹ *
@@ -1056,7 +1086,7 @@ theorem imageD_eq :
   simp only [imageD_def, a_def, b_def, ← map_inv, ← map_mul]
   exact congrArg _ (by decide +kernel)
 
-/-- The image of `e` as a word of 115 letters in the generators of the model: a conjugate of
+/-- The image of $`e` as a word of 115 letters in the generators of the model: a conjugate of
 the first generator. -/
 theorem imageE_eq :
     imageE = b⁻¹ * a * b⁻¹ * a * b * a * b⁻¹ * a * b * a * b⁻¹ * a * b⁻¹ * a * b⁻¹ * a * b⁻¹ *
@@ -1068,7 +1098,7 @@ theorem imageE_eq :
   simp only [imageE_def, a_def, b_def, ← map_inv, ← map_mul]
   exact congrArg _ (by decide +kernel)
 
-/-- The product of the images of `s` and `d`, an involution by the relator `(sd)²`, as a word of
+/-- The product of the images of $`s` and $`d`, an involution by the relator $`(sd)^2`, as a word of
 119 letters in the generators of the model: a conjugate of the first generator. -/
 private theorem imageS_mul_imageD_eq :
     imageS * imageD = b⁻¹ * a * b⁻¹ * a * b * a * b * a * b⁻¹ * a * b * a * b * a * b⁻¹ * a *
@@ -1081,10 +1111,10 @@ private theorem imageS_mul_imageD_eq :
   simp only [imageS_def, imageD_def, a_def, b_def, ← map_inv, ← map_mul]
   exact congrArg _ (by decide +kernel)
 
-/-- The image of `s` as a word in the image of `d` and the generators of the model: a word of 119
-letters in the generators of the model that is a conjugate of the first generator, times the
-inverse of the image of `d`. With `imageD_eq` this writes the image of `s` in the generators of
-the model. -/
+/-- The image of $`s` as a word in the image of $`d` and the generators of the model: a word of 119
+letters in the generators of the model that is a conjugate of the first generator, times the inverse
+of the image of $`d`. With {name}`imageD_eq` this writes the image of $`s` in the generators of the
+model. -/
 theorem imageS_eq :
     imageS = (b⁻¹ * a * b⁻¹ * a * b * a * b * a * b⁻¹ * a * b * a * b * a * b⁻¹ * a *
       b * a * b * a * b * a * b * a * b * a * b * a * b * a * b⁻¹ * a * b * a * b * a * b⁻¹ *
@@ -1095,8 +1125,8 @@ theorem imageS_eq :
       b⁻¹ * a * b⁻¹ * a * b * a * b) * imageD⁻¹ := by
   rw [← imageS_mul_imageD_eq, mul_inv_cancel_right]
 
-/-- The product of the involution `d e c d c e d` at the images, which inverts the image of `u`,
-with the image of `u`: an involution, as a word of 119 letters in the generators of the
+/-- The product of the involution $`d e c d c e d` at the images, which inverts the image of $`u`,
+with the image of $`u`: an involution, as a word of 119 letters in the generators of the
 model, a conjugate of the first generator. -/
 private theorem involution_mul_imageU_eq :
     imageD * imageE * imageC * imageD * imageC * imageE * imageD * imageU =
@@ -1110,10 +1140,11 @@ private theorem involution_mul_imageU_eq :
   simp only [imageC_def, imageD_def, imageE_def, imageU_def, a_def, b_def, ← map_inv, ← map_mul]
   exact congrArg _ (by decide +kernel)
 
-/-- The image of `u` as a word in the images of `c`, `d` and `e` and the generators of the model:
-the inverse of the involution `d e c d c e d` at the images, times a word of 119 letters in the
-generators of the model that is a conjugate of the first generator. With `imageC_eq`, `imageD_eq`
-and `imageE_eq` this writes the image of `u` in the generators of the model. -/
+/-- The image of $`u` as a word in the images of $`c`, $`d` and $`e` and the generators of the
+model: the inverse of the involution $`d e c d c e d` at the images, times a word of 119 letters in
+the generators of the model that is a conjugate of the first generator. With {name}`imageC_eq`,
+{name}`imageD_eq` and {name}`imageE_eq` this writes the image of $`u` in the generators of the
+model. -/
 theorem imageU_eq :
     imageU = (imageD * imageE * imageC * imageD * imageC * imageE * imageD)⁻¹ *
       (b * a * b * a * b⁻¹ * a * b⁻¹ * a * b * a * b⁻¹ * a * b * a * b⁻¹ * a * b⁻¹ * a * b⁻¹ *
@@ -1125,26 +1156,26 @@ theorem imageU_eq :
       a * b⁻¹ * a * b⁻¹) := by
   rw [← involution_mul_imageU_eq, inv_mul_cancel_left]
 
-/-- The image of `c` lies in the model. -/
+/-- The image of $`c` lies in the model. -/
 @[simp]
 theorem imageC_mem : imageC ∈ Th := by
   simp only [imageC_eq, mul_mem_cancel_right a_mem, mul_mem_cancel_right b_mem,
     mul_mem_cancel_right (inv_mem b_mem), a_mem]
 
-/-- The image of `d` lies in the model. -/
+/-- The image of $`d` lies in the model. -/
 @[simp]
 theorem imageD_mem : imageD ∈ Th := by
   simp only [imageD_eq, mul_mem_cancel_right a_mem, mul_mem_cancel_right b_mem,
     mul_mem_cancel_right (inv_mem b_mem), b_mem, inv_mem_iff]
 
-/-- The image of `e` lies in the model. -/
+/-- The image of $`e` lies in the model. -/
 @[simp]
 theorem imageE_mem : imageE ∈ Th := by
   simp only [imageE_eq, mul_mem_cancel_right a_mem, mul_mem_cancel_right b_mem,
     mul_mem_cancel_right (inv_mem b_mem), b_mem, inv_mem_iff]
 
-/-- The image of `s` lies in the model: it is the quotient of the involution `imageS * imageD`
-by `imageD`. -/
+/-- The image of $`s` lies in the model: it is the quotient of the involution
+{lean}`imageS * imageD` by {name}`imageD`. -/
 @[simp]
 theorem imageS_mem : imageS ∈ Th := by
   have h : imageS * imageD ∈ Th := by
@@ -1152,7 +1183,7 @@ theorem imageS_mem : imageS ∈ Th := by
       mul_mem_cancel_right (inv_mem b_mem), b_mem, inv_mem_iff]
   exact (mul_mem_cancel_right imageD_mem).1 h
 
-/-- The image of `u` lies in the model: the product of a word in the images of `c`, `d` and `e`
+/-- The image of $`u` lies in the model: the product of a word in the images of $`c`, $`d` and $`e`
 with it does. -/
 @[simp]
 theorem imageU_mem : imageU ∈ Th := by
@@ -1162,13 +1193,13 @@ theorem imageU_mem : imageU ∈ Th := by
   exact (mul_mem_cancel_left (mul_mem (mul_mem (mul_mem (mul_mem (mul_mem (mul_mem imageD_mem
     imageE_mem) imageC_mem) imageD_mem) imageC_mem) imageE_mem) imageD_mem)).1 h
 
-/-- The image of `a` lies in the model. -/
+/-- The image of {name}`a` lies in the model. -/
 @[simp]
 theorem imageA_mem : imageA ∈ Th := by
   rw [imageA_def]
   exact pow_mem (mul_mem imageC_mem imageD_mem) 4
 
-/-- The image of `t` lies in the model. -/
+/-- The image of {lean}`t` lies in the model. -/
 @[simp]
 theorem imageT_mem : imageT ∈ Th := by
   rw [imageT_def]

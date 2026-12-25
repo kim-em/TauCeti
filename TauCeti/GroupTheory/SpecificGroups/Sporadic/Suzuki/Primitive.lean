@@ -9,53 +9,58 @@ public import Mathlib.GroupTheory.GroupAction.Primitive
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Basic
 import all TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Transversal
 import TauCeti.GroupTheory.GroupAction.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitivity of the permutation model of the Suzuki sporadic group
 
-The permutation model `TauCeti.Sporadic.Suz` of the Suzuki sporadic group acts primitively on its
-`1782` points.
+The permutation model {name}`TauCeti.Sporadic.Suz` of the Suzuki sporadic group acts primitively on
+its $`1782` points.
 
-In the numbering of the model, the stabilizer of the point `0` joins any two of the points `1`, …,
-`416`, and any two of the points `417`, …, `1781`. A block containing `0` and another point `x`
-contains the orbit of `x` under that stabilizer, so it consists of `0` and of all the points of
-one of the two ranges, or of both: it has `417`, `1366` or `1782` elements. The size of a block of
-a transitive action divides the degree `1782 = 2 · 3⁴ · 11`, which neither `417 = 3 · 139` nor
-`1366 = 2 · 683` does, so the block is everything
-(`MulAction.IsPreprimitive.of_forall_mem_orbit_stabilizer_of_ncard_eq`). Only these inclusions in
-orbits are used. The two ranges are the suborbits of lengths `416` and `1365` of the action of
-rank three of the Suzuki group on the cosets of `G₂(4)`, but that they are different orbits of the
-stabilizer of `0` is not shown here.
+In the numbering of the model, the stabilizer of the point $`0` joins any two of the points $`1`, …,
+$`416`, and any two of the points $`417`, …, $`1781`. A block containing $`0` and another point $`x`
+contains the orbit of $`x` under that stabilizer, so it consists of $`0` and of all the points of
+one of the two ranges, or of both: it has $`417`, $`1366` or $`1782` elements. The size of a block
+of a transitive action divides the degree $`1782 = 2 \cdot 3^4 \cdot 11`, which neither
+$`417 = 3 \cdot 139` nor $`1366 = 2 \cdot 683` does, so the block is everything
+({name}`MulAction.IsPreprimitive.of_forall_mem_orbit_stabilizer_of_ncard_eq`). Only these inclusions
+in orbits are used. The two ranges are the suborbits of lengths $`416` and $`1365` of the action of
+rank three of the Suzuki group on the cosets of $`G_2(4)`, but that they are different orbits of the
+stabilizer of $`0` is not shown here.
 
-The points `1`, …, `416` lie in the orbit of `1` under the stabilizer of `0` by
-`TauCeti.Sporadic.Suz.mem_orbit_stabilizer_zero_one`, which comes from the second level of the
-transversal of `TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Transversal`. For each point
-`x` with `416 < x` there is an explicit word in the generators `Suz.a`, …, `Suz.f` that fixes `0`
-and sends `417` to `x`. These `1365` words were found by a breadth-first search on ordered pairs
-of points. This file reads them with the private evaluation of words of that module, and reads
-none of its tables. The words are private computation data: only their kernel-checked evaluations
-at the points `0` and `417` enter the proofs. Neither the order of the model nor its simplicity
-is asserted here.
+The points $`1`, …, $`416` lie in the orbit of $`1` under the stabilizer of $`0` by
+{name}`TauCeti.Sporadic.Suz.mem_orbit_stabilizer_zero_one`, which comes from the second level of the
+transversal of {module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Transversal`. For each
+point $`x` with $`416 < x` there is an explicit word in the generators
+{name (full := TauCeti.Sporadic.Suz.a)}`Suz.a`, …, {name (full := TauCeti.Sporadic.Suz.f)}`Suz.f`
+that fixes $`0` and sends $`417` to $`x`. These $`1365` words were found by a breadth-first search
+on ordered pairs of points. This file reads them with the private evaluation of words of that
+module, and reads none of its tables. The words are private computation data: only their
+kernel-checked evaluations at the points $`0` and $`417` enter the proofs. Neither the order of the
+model nor its simplicity is asserted here.
 
-The argument is that of `TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.Tits.Primitive`
-for the model of the Tits group, with one word for each point in place of a table of depths.
+The argument is that of
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.Tits.Primitive` for the
+model of the Tits group, with one word for each point in place of a table of depths.
 
 Primitivity is what the action contributes to the simplicity of the model: a nontrivial normal
 subgroup of a primitive group is transitive, so its order is divisible by the degree.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Suz.instIsPreprimitive`: the model is primitive on its `1782` points.
+* {forward}`TauCeti.Sporadic.Suz.instIsPreprimitive`: the model is primitive on its $`1782` points.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the page of `Suz`, for the maximal subgroup `G₂(4)` of index `1782`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Suz/>.
-* M. Suzuki, *A simple group of order 448,345,497,600*, in *Theory of Finite Groups* (Harvard
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  the page of {forward_lean (ns := TauCeti.Sporadic.Suz)}`Suz`, for the maximal subgroup $`G_2(4)`
+  of index $`1782`, {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Suz/`.
+* M. Suzuki, _A simple group of order 448,345,497,600_, in _Theory of Finite Groups_ (Harvard
   Symposium), Benjamin, New York, 1969, 113–119, for the action of rank three with suborbits of
-  lengths `1`, `416` and `1365`.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163,
+  lengths $`1`, $`416` and $`1365`.
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163,
   Springer, 1996, §1.5, for blocks and primitivity.
 -/
 
@@ -65,13 +70,14 @@ open MulAction
 
 namespace TauCeti.Sporadic.Suz
 
-/-! ### Words in the stabilizer of the point `0` -/
+/-! ### Words in the stabilizer of the point $`0` -/
 
-/-- The words for the points `417`, …, `1781`: field `i` of width `21`, that is seven octal
-digits, encodes a word, read by `word`, that fixes the point `0` and sends the point `417` to the
-point `417 + i`. The fields are packed as in `firstWords`: each entry of the list holds thirteen
-consecutive fields, the first of them in its lowest seven octal digits, and is one digit in base
-`8 ^ 91` of the number. -/
+/-- The words for the points $`417`, …, $`1781`: field $`i` of width $`21`, that is seven octal
+digits, encodes a word, read by {forward}`TauCeti.Sporadic.Suz.word`, that fixes the point $`0` and
+sends the point $`417` to the point $`417 + i`. The fields are packed as in
+{forward}`TauCeti.Sporadic.Suz.firstWords`: each entry of the list holds thirteen consecutive
+fields, the first of them in its lowest seven octal digits, and is one digit in base $`8^{91}` of
+the number. -/
 private noncomputable def farWords : ℕ :=
   Nat.ofDigits (8 ^ 91)
     [0o0004125001214300022430214324000054500553450221243004441304543430052234003534401444130000000,
@@ -180,31 +186,32 @@ private noncomputable def farWords : ℕ :=
      0o0000253053245300311540135243034445300535350025133054421300532450035424000335400434540354153,
      0o0415424032513303253430543253054252304151330031453000045400022550415354025152300031530005343]
 
-/-- The set of a point other than `0`: `true` for the points `1`, …, `416` and `false` for the
-points `417`, …, `1781`. -/
+/-- The set of a point other than $`0`: {name}`true` for the points $`1`, …, $`416` and
+{name}`false` for the points $`417`, …, $`1781`. -/
 private def suborbit (x : Fin 1782) : Bool := decide (x ≤ 416)
 
-/-- The representatives `1` and `417` of the two sets. -/
+/-- The representatives $`1` and $`417` of the two sets. -/
 private def suborbitRep (t : Bool) : Fin 1782 := if t then 1 else 417
 
-/-- The word of a point `x` of `417`, …, `1781`: the word of index `x - 417` of `farWords`. -/
+/-- The word of a point {lean}`x` of $`417`, …, $`1781`: the word of index $`x - 417` of
+{name}`farWords`. -/
 private noncomputable def farWord (x : Fin 1782) : ℕ :=
   Nat.bitField 21 farWords (x.val - 417)
 
-/-- The finite check: the word of a point `x` of `417`, …, `1781` fixes the point `0` and sends
-the point `417` to `x`. -/
+/-- The finite check: the word of a point {lean}`x` of $`417`, …, $`1781` fixes the point $`0` and
+sends the point $`417` to {lean}`x`. -/
 private theorem word_farWord_apply : ∀ x : Fin 1782, 416 < x →
     word (farWord x) 0 = 0 ∧ word (farWord x) 417 = x := by
   decide +kernel
 
-/-- The two sets have `416` and `1365` points. -/
+/-- The two sets have $`416` and $`1365` points. -/
 private theorem ncard_suborbit_eq (t : Bool) :
     {x : Fin 1782 | x ≠ 0 ∧ suborbit x = t}.ncard = if t then 416 else 1365 := by
   rw [Set.ncard_eq_toFinset_card', Set.toFinset_ofPred]
   revert t
   decide +kernel
 
-/-- One more than a sum of some of the sizes of the two sets divides `1782` only for the empty
+/-- One more than a sum of some of the sizes of the two sets divides $`1782` only for the empty
 sum and for the full sum. -/
 private theorem eq_empty_or_eq_univ_of_dvd : ∀ s : Finset Bool,
     1 + ∑ t ∈ s, (if t then 416 else 1365) ∣ 1782 → s = ∅ ∨ s = Finset.univ := by
@@ -212,8 +219,8 @@ private theorem eq_empty_or_eq_univ_of_dvd : ∀ s : Finset Bool,
 
 /-! ### Primitivity -/
 
-/-- Each of the points `417`, …, `1781` lies in the orbit of the point `417` under the stabilizer
-of the point `0`. -/
+/-- Each of the points $`417`, …, $`1781` lies in the orbit of the point $`417` under the stabilizer
+of the point $`0`. -/
 private theorem mem_orbit_stabilizer_zero_of_lt {x : Fin 1782} (hlt : 416 < x) :
     x ∈ orbit (stabilizer Suz (0 : Fin 1782)) 417 := by
   obtain ⟨h0, h417⟩ := word_farWord_apply x hlt
@@ -221,8 +228,8 @@ private theorem mem_orbit_stabilizer_zero_of_lt {x : Fin 1782} (hlt : 416 < x) :
   · simpa only [Subgroup.mk_smul, Equiv.Perm.smul_def] using h0
   · simpa only [Subgroup.mk_smul, Equiv.Perm.smul_def] using h417
 
-/-- Every point other than `0` lies in the orbit of the representative of its set under the
-stabilizer of `0`. -/
+/-- Every point other than $`0` lies in the orbit of the representative of its set under the
+stabilizer of $`0`. -/
 private theorem mem_orbit_suborbitRep {x : Fin 1782} (hx : x ≠ 0) :
     x ∈ orbit (stabilizer Suz (0 : Fin 1782)) (suborbitRep (suborbit x)) := by
   by_cases hle : x ≤ 416
@@ -231,7 +238,7 @@ private theorem mem_orbit_suborbitRep {x : Fin 1782} (hx : x ≠ 0) :
   · simpa only [suborbit, suborbitRep, decide_eq_false hle, Bool.false_eq_true, ite_false] using
       mem_orbit_stabilizer_zero_of_lt (not_le.mp hle)
 
-/-- **The permutation model of the Suzuki sporadic group is primitive** on its `1782` points. -/
+/-- *The permutation model of the Suzuki sporadic group is primitive* on its $`1782` points. -/
 instance instIsPreprimitive : IsPreprimitive Suz (Fin 1782) :=
   IsPreprimitive.of_forall_mem_orbit_stabilizer_of_ncard_eq 0 suborbit suborbitRep _
     (fun _ ↦ mem_orbit_suborbitRep) ncard_suborbit_eq fun s hs ↦ by

@@ -7,58 +7,71 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Presentation
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Two.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The presentation of the second Conway group holds in its permutation model
 
-The presentation selected for `Co₂` is Bray's presentation on the standard generators, an
-involution `a` and an element `b` of order `5` whose product has order `28`, with ten relators
-(`TauCeti.Sporadic.co2Presentation`). The generators `Co2.a` and `Co2.b` of the degree-2300 model
-`TauCeti.Sporadic.Co2` both have order `23`, so they are not such a pair. This file gives two
-permutations `Co2.imageA` and `Co2.imageB` of the `2300` points, of orders `2` and `5` with
-product of order `28`, that satisfy all ten relators and generate exactly the model `Co2`, and
-deduces that the presented group `SporadicName.Co2.Group` maps onto the model. In particular the
-presented group is nontrivial.
+The presentation selected for $`\mathrm{Co}_2` is Bray's presentation on the standard generators, an
+involution $`a` and an element $`b` of order $`5` whose product has order $`28`, with ten relators
+({name}`TauCeti.Sporadic.co2Presentation`). The generators
+{name (full := TauCeti.Sporadic.Co2.a)}`Co2.a` and {name (full := TauCeti.Sporadic.Co2.b)}`Co2.b` of
+the degree-2300 model {name}`TauCeti.Sporadic.Co2` both have order $`23`, so they are not such a
+pair. This file gives two permutations {forward (full := TauCeti.Sporadic.Co2.imageA)}`Co2.imageA`
+and {forward (full := TauCeti.Sporadic.Co2.imageB)}`Co2.imageB` of the $`2300` points, of orders
+$`2` and $`5` with product of order $`28`, that satisfy all ten relators and generate exactly the
+model {forward_lean (ns := TauCeti.Sporadic.Co2)}`Co2`, and deduces that the presented group
+{forward_lean (ns := TauCeti.Sporadic.Co2)}`SporadicName.Co2.Group` maps onto the model. In
+particular the presented group is nontrivial.
 
 Each image is given by its table of images, so that the relators compute directly. Both are also
-written as words in the generators of the model (`Co2.imageA_eq`, `Co2.imageB_eq`), which puts
-them in the model; conversely `Co2.a_eq` and `Co2.b_eq` write the two generators of the model as
+written as words in the generators of the model
+({forward (full := TauCeti.Sporadic.Co2.imageA_eq)}`Co2.imageA_eq`,
+{forward (full := TauCeti.Sporadic.Co2.imageB_eq)}`Co2.imageB_eq`), which puts them in the model;
+conversely {forward (full := TauCeti.Sporadic.Co2.a_eq)}`Co2.a_eq` and
+{forward (full := TauCeti.Sporadic.Co2.b_eq)}`Co2.b_eq` write the two generators of the model as
 words in the two images, so the images generate the whole model.
 
-The two permutations were found by a computer search in the model: a random involution with `284`
-fixed points and random conjugates of a fixed-point-free element of order `5` were tried until the
-product had order `28`, and the four words come from a search in the Cayley graphs. Nothing about
+The two permutations were found by a computer search in the model: a random involution with $`284`
+fixed points and random conjugates of a fixed-point-free element of order $`5` were tried until the
+product had order $`28`, and the four words come from a search in the Cayley graphs. Nothing about
 that search is used: the relators and both directions of generation are checked here. Products
-follow Mathlib's convention `(σ * τ) x = σ (τ x)`, and it is in this convention that the relators
-are evaluated.
+follow Mathlib's convention $`(\sigma \cdot \tau)(x) = \sigma(\tau(x))`, and it is in this
+convention that the relators are evaluated.
 
 No order of the model or of the presented group is asserted here, and the surjection is not shown
 to be injective.
 
-The lift and range arguments use `GroupPresentation.homEquiv` and
-`GroupPresentation.exists_surjective_of_closure_range_eq`.
+The lift and range arguments use
+{name (full := TauCeti.GroupPresentation.homEquiv)}`GroupPresentation.homEquiv` and
+{name (full := TauCeti.GroupPresentation.exists_surjective_of_closure_range_eq)}`GroupPresentation.exists_surjective_of_closure_range_eq`.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Co2.imageA`, `TauCeti.Sporadic.Co2.imageB`: the images of the two generators,
-  with `TauCeti.Sporadic.Co2.presentationImage` the resulting assignment.
-* `TauCeti.Sporadic.Co2.orderOf_imageA`, `TauCeti.Sporadic.Co2.orderOf_imageB`,
-  `TauCeti.Sporadic.Co2.orderOf_imageA_mul_imageB`: the orders `2`, `5` and `28`.
-* `TauCeti.Sporadic.Co2.lift_presentationImage_toFreeGroup_eq_one`: the ten relators hold.
-* `TauCeti.Sporadic.Co2.closure_range_presentationImage`: the images generate the model.
-* `TauCeti.Sporadic.Co2.presentationHom`, `TauCeti.Sporadic.Co2.range_presentationHom`: the
-  homomorphism from the presented group and its range.
-* `TauCeti.Sporadic.exists_surjective_Co2`: the presented group maps onto the model.
+* {forward}`TauCeti.Sporadic.Co2.imageA`, {forward}`TauCeti.Sporadic.Co2.imageB`: the images of the
+  two generators, with {forward}`TauCeti.Sporadic.Co2.presentationImage` the resulting assignment.
+* {forward}`TauCeti.Sporadic.Co2.orderOf_imageA`, {forward}`TauCeti.Sporadic.Co2.orderOf_imageB`,
+  {forward}`TauCeti.Sporadic.Co2.orderOf_imageA_mul_imageB`: the orders $`2`, $`5` and $`28`.
+* {forward}`TauCeti.Sporadic.Co2.lift_presentationImage_toFreeGroup_eq_one`: the ten relators hold.
+* {forward}`TauCeti.Sporadic.Co2.closure_range_presentationImage`: the images generate the model.
+* {forward}`TauCeti.Sporadic.Co2.presentationHom`,
+  {forward}`TauCeti.Sporadic.Co2.range_presentationHom`: the homomorphism from the presented group
+  and its range.
+* {forward}`TauCeti.Sporadic.exists_surjective_Co2`: the presented group maps onto the model.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, presentation `Co2G1-P1`, contributed by John Bray,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/pres/Co2G1-P1>.
-* KitaKen1 (Kenta), *FiniteSimpleGroups*, `Co2` construction at commit
-  `7f09e33a9ceef6b59ce03e34cd4f0558c763e325`,
-  <https://github.com/KitaKen1/finite-simple-groups-lean>, for the model in whose point numbering
-  the images are given.
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_,
+  version 3, presentation Co2G1-P1, contributed by John Bray,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/pres/Co2G1-P1`.
+* KitaKen1 (Kenta), _FiniteSimpleGroups_, {forward_lean (ns := TauCeti.Sporadic.Co2)}`Co2`
+  construction at commit [7f09e33a9ceef6b59ce03e34cd4f0558c763e325][finitesimplegroupslean-7f09e33],
+  {url}`https://github.com/KitaKen1/finite-simple-groups-lean`, for the model in whose point
+  numbering the images are given.
+
+[finitesimplegroupslean-7f09e33]: https://github.com/KitaKen1/finite-simple-groups-lean/tree/7f09e33a9ceef6b59ce03e34cd4f0558c763e325
 -/
 
 public section
@@ -76,8 +89,8 @@ image also has the table of its preimages. The definitions are `noncomputable` f
 given in the model file, and their bodies are exposed so that importing modules can compute with
 the two permutations. -/
 
-/-- The table of images of `imageA`: its field `i` of width `12` is the image of
-the point `i`. -/
+/-- The table of images of {forward}`imageA`: its field $`i` of width $`12` is the image of
+the point $`i`. -/
 @[expose] noncomputable def imageATable : ℕ :=
   Nat.ofDigits 4096
     [[37, 14, 2, 3, 4, 36, 43, 38, 8, 10, 9, 28, 12, 17],
@@ -246,8 +259,8 @@ the point `i`. -/
      [1534, 1533, 2295, 2285, 2293, 2287, 2290, 2296, 2288, 2298, 2292, 2286, 2294, 2284],
      [2289, 2299, 2291, 2297]].flatten
 
-/-- The image of the generator `a` of the presentation of `Co₂`, of index zero: an involution of
-the `2300` points, with the images of the table `imageATable`. -/
+/-- The image of the generator {name}`a` of the presentation of $`\mathrm{Co}_2`, of index zero: an
+involution of the $`2300` points, with the images of the table {name}`imageATable`. -/
 @[expose] noncomputable def imageA : Equiv.Perm (Fin 2300) :=
   let f (i : Fin 2300) : Fin 2300 := Fin.ofNat 2300 (Nat.bitField 12 imageATable i)
   { toFun := f
@@ -255,8 +268,8 @@ the `2300` points, with the images of the table `imageATable`. -/
     left_inv := by decide +kernel
     right_inv := by decide +kernel }
 
-/-- The table of images of `imageB`: its field `i` of width `12` is the image of
-the point `i`. -/
+/-- The table of images of {forward}`imageB`: its field $`i` of width $`12` is the image of
+the point $`i`. -/
 @[expose] noncomputable def imageBTable : ℕ :=
   Nat.ofDigits 4096
     [[1648, 1768, 1353, 302, 1760, 916, 820, 1708, 599, 100, 410, 630, 2, 1783],
@@ -425,8 +438,8 @@ the point `i`. -/
      [198, 705, 991, 1607, 1977, 1475, 1886, 1523, 2091, 775, 1971, 1485, 2041, 751],
      [2277, 782, 1031, 702]].flatten
 
-/-- The table of preimages of `imageB`: its field `i` of width `12` is the preimage of
-the point `i`. -/
+/-- The table of preimages of {forward}`imageB`: its field $`i` of width $`12` is the preimage of
+the point $`i`. -/
 @[expose] noncomputable def imageBInvTable : ℕ :=
   Nat.ofDigits 4096
     [[1843, 1251, 12, 992, 1885, 973, 1923, 460, 1579, 850, 2056, 1284, 1102, 1115],
@@ -595,9 +608,9 @@ the point `i`. -/
      [1817, 1465, 1389, 1234, 186, 1171, 362, 1366, 328, 64, 1694, 570, 1753, 1634],
      [1463, 2003, 738, 2171]].flatten
 
-/-- The image of the generator `b` of the presentation of `Co₂`, of index one: a permutation of
-order `5` of the `2300` points, with the images of the table `imageBTable` and the preimages of
-the table `imageBInvTable`. -/
+/-- The image of the generator {name}`b` of the presentation of $`\mathrm{Co}_2`, of index one: a
+permutation of order $`5` of the $`2300` points, with the images of the table {name}`imageBTable`
+and the preimages of the table {name}`imageBInvTable`. -/
 @[expose] noncomputable def imageB : Equiv.Perm (Fin 2300) :=
   let f (i : Fin 2300) : Fin 2300 := Fin.ofNat 2300 (Nat.bitField 12 imageBTable i)
   let g (i : Fin 2300) : Fin 2300 := Fin.ofNat 2300 (Nat.bitField 12 imageBInvTable i)
@@ -664,24 +677,25 @@ theorem b_eq :
 
 /-! ### The assignment and the relators -/
 
-/-- The images in the permutation model of the generators of the presentation of `Co₂`: `imageA`
-for the generator of index `0` and `imageB` for the generator of index `1`. -/
+/-- The images in the permutation model of the generators of the presentation of $`\mathrm{Co}_2`:
+{name}`imageA` for the generator of index $`0` and {name}`imageB` for the generator of index $`1`.
+-/
 noncomputable def presentationImage (i : Fin SporadicName.Co2.presentation.generatorCount) :
     Equiv.Perm (Fin 2300) :=
   if (i : ℕ) = 0 then imageA else imageB
 
-/-- The assignment unfolded: `imageA` at index `0` and `imageB` otherwise. -/
+/-- The assignment unfolded: {name}`imageA` at index $`0` and {name}`imageB` otherwise. -/
 theorem presentationImage_def (i : Fin SporadicName.Co2.presentation.generatorCount) :
     presentationImage i = if (i : ℕ) = 0 then imageA else imageB :=
   (rfl)
 
-/-- The generator of index `0` goes to `imageA`. -/
+/-- The generator of index $`0` goes to {name}`imageA`. -/
 @[simp]
 theorem presentationImage_zero (h : 0 < SporadicName.Co2.presentation.generatorCount) :
     presentationImage ⟨0, h⟩ = imageA := by
   simp [presentationImage]
 
-/-- The generator of index `1` goes to `imageB`. -/
+/-- The generator of index $`1` goes to {name}`imageB`. -/
 @[simp]
 theorem presentationImage_one (h : 1 < SporadicName.Co2.presentation.generatorCount) :
     presentationImage ⟨1, h⟩ = imageB := by
@@ -692,8 +706,8 @@ theorem range_presentationImage : Set.range presentationImage = {imageA, imageB}
   have h : SporadicName.Co2.presentation.generatorCount = 2 := by simp
   exact Set.range_ite_const ⟨⟨0, by omega⟩, rfl⟩ ⟨⟨1, by omega⟩, one_ne_zero⟩
 
-/-- **The relators of `Co₂` hold in the model.** All ten transcribed relators of the presentation
-of `Co₂` evaluate to `1` at `presentationImage`. -/
+/-- *The relators of $`\mathrm{Co}_2` hold in the model.* All ten transcribed relators of the
+presentation of $`\mathrm{Co}_2` evaluate to $`1` at {name}`presentationImage`. -/
 theorem lift_presentationImage_toFreeGroup_eq_one :
     ∀ t ∈ SporadicName.Co2.presentation.transcribed,
       FreeGroup.lift presentationImage t.toFreeGroup = 1 := by
@@ -711,8 +725,8 @@ theorem lift_presentationImage_toFreeGroup_eq_one :
 
 /-! ### Generation and the surjection -/
 
-/-- **The images generate the model.** The subgroup generated by the images `imageA` and `imageB`
-of the presentation generators is the permutation model `Co2`. -/
+/-- *The images generate the model.* The subgroup generated by the images {name}`imageA` and
+{name}`imageB` of the presentation generators is the permutation model {name}`Co2`. -/
 theorem closure_range_presentationImage :
     Subgroup.closure (Set.range presentationImage) = Co2 := by
   rw [range_presentationImage, Co2_def]
@@ -733,14 +747,14 @@ theorem closure_range_presentationImage :
     · simp only [SetLike.mem_coe, a_eq, b_eq, mul_mem_cancel_right hA, mul_mem_cancel_right hB,
         mul_mem_cancel_right (inv_mem hB), inv_mem_iff, hA, hB]
 
-/-- The homomorphism from the group presented by the presentation of `Co₂` to
-`Equiv.Perm (Fin 2300)` sending the presentation generators to `presentationImage`. -/
+/-- The homomorphism from the group presented by the presentation of $`\mathrm{Co}_2` to
+{lean}`Equiv.Perm (Fin 2300)` sending the presentation generators to {name}`presentationImage`. -/
 noncomputable def presentationHom : SporadicName.Co2.Group →* Equiv.Perm (Fin 2300) :=
   SporadicName.Co2.presentation.homEquiv.symm
     ⟨presentationImage, lift_presentationImage_toFreeGroup_eq_one⟩
 
-/-- The homomorphism unfolded: the extension of `presentationImage` given by
-`GroupPresentation.homEquiv`. -/
+/-- The homomorphism unfolded: the extension of {name}`presentationImage` given by
+{name}`GroupPresentation.homEquiv`. -/
 theorem presentationHom_def :
     presentationHom = SporadicName.Co2.presentation.homEquiv.symm
       ⟨presentationImage, lift_presentationImage_toFreeGroup_eq_one⟩ :=
@@ -752,23 +766,23 @@ theorem presentationHom_of (i : Fin SporadicName.Co2.presentation.generatorCount
     presentationHom (PresentedGroup.of i) = presentationImage i :=
   GroupPresentation.homEquiv_symm_apply_of _ _ i
 
-/-- The range of `presentationHom` is the permutation model `Co2`. -/
+/-- The range of {name}`presentationHom` is the permutation model {name}`Co2`. -/
 theorem range_presentationHom : presentationHom.range = Co2 :=
   (GroupPresentation.range_homEquiv_symm _ _).trans closure_range_presentationImage
 
 end Co2
 
-/-- **The presented group of `Co₂` maps onto the permutation model.** The group defined by the
-presentation of `Co₂` carried by `TauCeti.SporadicName.presentation` has a surjective homomorphism
-onto `Co2`. -/
+/-- *The presented group of $`\mathrm{Co}_2` maps onto the permutation model.* The group defined by
+the presentation of $`\mathrm{Co}_2` carried by {name}`TauCeti.SporadicName.presentation` has a
+surjective homomorphism onto {name}`Co2`. -/
 theorem exists_surjective_Co2 :
     ∃ f : SporadicName.Co2.Group →* Co2, Function.Surjective f :=
   SporadicName.Co2.presentation.exists_surjective_of_closure_range_eq
     ⟨Co2.presentationImage, Co2.lift_presentationImage_toFreeGroup_eq_one⟩
     Co2.closure_range_presentationImage
 
-/-- The group presented by the presentation of `Co₂` is nontrivial, since it maps onto the
-nontrivial permutation model `Co2`. -/
+/-- The group presented by the presentation of $`\mathrm{Co}_2` is nontrivial, since it maps onto
+the nontrivial permutation model {name}`Co2`. -/
 instance : Nontrivial SporadicName.Co2.Group :=
   exists_surjective_Co2.choose_spec.nontrivial
 

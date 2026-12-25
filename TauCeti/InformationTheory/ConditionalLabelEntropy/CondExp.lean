@@ -10,6 +10,8 @@ public import TauCeti.InformationTheory.ConditionalLabelEntropy.Countable
 public import TauCeti.InformationTheory.CondExpPartitionEntropy.Kernel
 import TauCeti.InformationTheory.PartitionEntropy.Kernel
 
+set_option doc.verso true
+
 /-!
 # Conditional entropy given the sigma algebra of a label
 

@@ -13,62 +13,73 @@ import TauCeti.GroupTheory.GroupAction.Closure
 import TauCeti.GroupTheory.GroupAction.CommutePrimeOrder
 import TauCeti.GroupTheory.Perm.InvariantRelation
 import TauCeti.GroupTheory.Sylow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sylow `19`-subgroups of the permutation model of the third Janko group
+# The Sylow $`19`-subgroups of the permutation model of the third Janko group
 
-The square of `19` does not divide the order of the permutation model `TauCeti.Sporadic.J3` of
-the third Janko group `J₃` on `6156` points (`TauCeti.Sporadic.not_nineteen_sq_dvd_natCard_J3`).
-Since `J3.a * J3.b` has order `19`, the Sylow `19`-subgroups of the model have order `19`
-(`TauCeti.Sporadic.natCard_eq_nineteen_of_sylow_J3`). The order of the model is not used, and is
-not determined here. Instead, an element of the model whose order is a power of `19` and that
-commutes with `J3.a * J3.b` is a power of `J3.a * J3.b`
-(`TauCeti.Sporadic.J3.mem_zpowers_a_mul_b_of_commute`), and a subgroup of order `19 ^ 2` that
-contains `J3.a * J3.b` would be commutative
-(`TauCeti.not_sq_dvd_natCard_of_forall_commute_mem_zpowers`).
+The square of $`19` does not divide the order of the permutation model {name}`TauCeti.Sporadic.J3`
+of the third Janko group $`J_3` on $`6156` points
+({forward}`TauCeti.Sporadic.not_nineteen_sq_dvd_natCard_J3`). Since
+{forward_lean (ns := TauCeti.Sporadic.J3)}`J3.a * J3.b` has order $`19`, the Sylow $`19`-subgroups
+of the model have order $`19` ({forward}`TauCeti.Sporadic.natCard_eq_nineteen_of_sylow_J3`). The
+order of the model is not used, and is not determined here. Instead, an element of the model whose
+order is a power of $`19` and that commutes with
+{forward_lean (ns := TauCeti.Sporadic.J3)}`J3.a * J3.b` is a power of
+{forward_lean (ns := TauCeti.Sporadic.J3)}`J3.a * J3.b`
+({forward}`TauCeti.Sporadic.J3.mem_zpowers_a_mul_b_of_commute`), and a subgroup of order $`19^2`
+that contains {forward_lean (ns := TauCeti.Sporadic.J3)}`J3.a * J3.b` would be commutative
+({name}`TauCeti.not_sq_dvd_natCard_of_forall_commute_mem_zpowers`).
 
-That the square of a prime `p` dividing the degree does not divide the order is the condition on
+That the square of a prime $`p` dividing the degree does not divide the order is the condition on
 the order of a group in the simplicity criterion
-`TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_prime_dvd_card`; here `6156 = 19 * 324`.
+{name (scope := "TauCeti.GroupTheory.GroupAction.Simple.Basic")}`TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_prime_dvd_card`;
+here $`6156 = 19 \cdot 324`.
 
 ## The proof
 
-Write `c` for `J3.a * J3.b`, which fixes no point, and let `h` be an element of the model whose
-order is a power of `19` and that commutes with `c`. The model preserves a graph on the `6156`
-points, in which the neighbours of a point are listed in a row of `85` entries.
+Write $`c` for {forward_lean (ns := TauCeti.Sporadic.J3)}`J3.a * J3.b`, which fixes no point, and
+let $`h` be an element of the model whose order is a power of $`19` and that commutes with $`c`. The
+model preserves a graph on the $`6156` points, in which the neighbours of a point are listed in a
+row of $`85` entries.
 
-* For a point `y` and `i = 1, 2, 3, 4, 6, 7`, whether `y` and its image under `c ^ i` have a
-  common neighbour does not change when `h` or `c` is applied to `y`. Fewer than `19 ^ 2` points
-  share the six truth values of a given point, so `h` maps every orbit of `c` to itself
-  (`Commute.exists_smul_eq_pow_smul_of_ncard_lt`).
-* If the orbit of a point `z` under `c` contains a neighbour of a point `y` and a point that is
-  not a neighbour of `y`, then `h` moves `y` and `z` along their orbits by the same power of `c`
-  (`Commute.smul_eq_pow_smul_of_rel`). Chains of such pairs join the point `0` to every point, so
-  `h` acts as a single power of `c`, and is that power
-  (`Commute.mem_zpowers_of_reflTransGen`).
+* For a point $`y` and $`i = 1, 2, 3, 4, 6, 7`, whether $`y` and its image under $`c^i` have a
+  common neighbour does not change when $`h` or $`c` is applied to $`y`. Fewer than $`19^2` points
+  share the six truth values of a given point, so $`h` maps every orbit of $`c` to itself
+  ({name}`Commute.exists_smul_eq_pow_smul_of_ncard_lt`).
+* If the orbit of a point $`z` under $`c` contains a neighbour of a point $`y` and a point that is
+  not a neighbour of $`y`, then $`h` moves $`y` and $`z` along their orbits by the same power of
+  $`c` ({name}`Commute.smul_eq_pow_smul_of_rel`). Chains of such pairs join the point $`0` to every
+  point, so $`h` acts as a single power of $`c`, and is that power
+  ({name}`Commute.mem_zpowers_of_reflTransGen`).
 
 ## The certificate
 
-The graph is recorded by the `85` neighbours of the point `0` and by a tree on the points whose
-edges lead from a point to its image under `J3.a` or `J3.b`: the neighbours of a point are the
-images of the neighbours of the point `0` along the path of the tree. The kernel computes them
-for every point and checks, by `decide +kernel`, that `J3.a` and `J3.b` map neighbours of a point
-to neighbours of its image, that `c` fixes no point, that fewer than `19 ^ 2` points share six
-truth values, and that the pairs above with `z` itself adjacent to `y` and the image of `z` under
-`c` not adjacent to `y` reach every point from the point `0` in three rounds.
+The graph is recorded by the $`85` neighbours of the point $`0` and by a tree on the points whose
+edges lead from a point to its image under {forward_lean (ns := TauCeti.Sporadic.J3)}`J3.a` or
+{forward_lean (ns := TauCeti.Sporadic.J3)}`J3.b`: the neighbours of a point are the images of the
+neighbours of the point $`0` along the path of the tree. The kernel computes them for every point
+and checks, by {tactic}`decide +kernel`, that {forward_lean (ns := TauCeti.Sporadic.J3)}`J3.a` and
+{forward_lean (ns := TauCeti.Sporadic.J3)}`J3.b` map neighbours of a point to neighbours of its
+image, that $`c` fixes no point, that fewer than $`19^2` points share six truth values, and that the
+pairs above with $`z` itself adjacent to $`y` and the image of $`z` under $`c` not adjacent to $`y`
+reach every point from the point $`0` in three rounds.
 
-The neighbours of the point `0` and the tree were found by a computer search. They are private
+The neighbours of the point $`0` and the tree were found by a computer search. They are private
 computation data: only the kernel-checked facts enter the proofs, so nothing depends on how they
 were found.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.J3.mem_zpowers_a_mul_b_of_commute`: an element of the model of `19`-power
-  order that commutes with `J3.a * J3.b` is a power of `J3.a * J3.b`.
-* `TauCeti.Sporadic.not_nineteen_sq_dvd_natCard_J3`: the square of `19` does not divide the order
-  of the model.
-* `TauCeti.Sporadic.natCard_eq_nineteen_of_sylow_J3`: the Sylow `19`-subgroups of the model have
-  order `19`.
+* {forward}`TauCeti.Sporadic.J3.mem_zpowers_a_mul_b_of_commute`: an element of the model of
+  $`19`-power order that commutes with {forward_lean (ns := TauCeti.Sporadic.J3)}`J3.a * J3.b` is a
+  power of {forward_lean (ns := TauCeti.Sporadic.J3)}`J3.a * J3.b`.
+* {forward}`TauCeti.Sporadic.not_nineteen_sq_dvd_natCard_J3`: the square of $`19` does not divide
+  the order of the model.
+* {forward}`TauCeti.Sporadic.natCard_eq_nineteen_of_sylow_J3`: the Sylow $`19`-subgroups of the
+  model have order $`19`.
 -/
 
 public section
@@ -79,7 +90,7 @@ namespace J3
 
 /-! ### The data -/
 
-/-- The row of the point `0`: the `85` points adjacent to it, as fields of width `13`. -/
+/-- The row of the point $`0`: the $`85` points adjacent to it, as fields of width $`13`. -/
 private noncomputable def rowZero : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x73579a94cba64b2ec9754b905a32c29564a9e4fd270936092a4412098f446f236d17a8b2435218e0b8008c02e00f,
@@ -87,10 +98,11 @@ private noncomputable def rowZero : ℕ :=
      0x7feb665aeed2d65ab1f57febf1570ab753d6955464a014fe678b2fb8ffc59628f13988ec4061cf0dd862c101f94f,
      0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001]
 
-/-- A tree on the points, rooted at the point `0`, each of whose edges leads from a point to its
-image under the generator `a` or `b`. Field `x` of width `7` is `2 * (n + 1) + t`, where `n` is
-the number of edges from the point `0` to the point `x` and the last of them, when `x ≠ 0`, is an
-edge of the generator `a` if `t = 0` and of the generator `b` if `t = 1`. -/
+/-- A tree on the points, rooted at the point $`0`, each of whose edges leads from a point to its
+image under the generator {name}`a` or {name}`b`. Field $`x` of width $`7` is
+$`2 \cdot (n + 1) + t`, where $`n` is the number of edges from the point $`0` to the point $`x` and
+the last of them, when $`x \ne 0`, is an edge of the generator {name}`a` if $`t = 0` and of the
+generator {name}`b` if $`t = 1`. -/
 private noncomputable def treeTable : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x272b9b3974bd9c260a992a5e81aba48bda366aad8a868c19b07091bc076b9cb562ddd345ced7b57ad16b660e9c82,
@@ -214,35 +226,35 @@ private noncomputable def treeTable : ℕ :=
 
 /-! ### The graph -/
 
-/-- The image of the point `k` under the generator `a`, read from its table. The index is forced
-first, so that the kernel shifts the table once for each point. -/
+/-- The image of the point {lean}`k` under the generator {name}`a`, read from its table. The index
+is forced first, so that the kernel shifts the table once for each point. -/
 private noncomputable def aAt (k : ℕ) : ℕ :=
   Nat.force k fun k ↦ Nat.mod (Nat.readField 16 aTable k) 6156
 
-/-- The image of the point `k` under the generator `b`, read from its table. -/
+/-- The image of the point {lean}`k` under the generator {name}`b`, read from its table. -/
 private noncomputable def bAt (k : ℕ) : ℕ :=
   Nat.force k fun k ↦ Nat.mod (Nat.readField 16 bTable k) 6156
 
-/-- The image of the point `k` under the product `a * b`. -/
+/-- The image of the point {lean}`k` under the product $`a \cdot b`. -/
 private noncomputable def cAt (k : ℕ) : ℕ :=
   aAt (bAt k)
 
-/-- Field `x` of `treeTable`. -/
+/-- Field {lean}`x` of {name}`treeTable`. -/
 private noncomputable def info (x : ℕ) : ℕ :=
   Nat.force x (Nat.readField 7 treeTable)
 
-/-- The row of `85` fields of width `13` whose entries are the images under `g` of the entries of
-the row `r`. -/
+/-- The row of $`85` fields of width $`13` whose entries are the images under {lean}`g` of the
+entries of the row {lean}`r`. -/
 private noncomputable def mapRow (g : ℕ → ℕ) (r : ℕ) : ℕ :=
   Nat.rec (motive := fun _ ↦ ℕ) 0
     (fun j acc ↦ Nat.lor acc (Nat.shiftLeft (g (Nat.readField 13 r j)) (Nat.mul 13 j))) 85
 
-/-- The rows of the points, by recursion on the number of steps from the point `0` in the tree of
-`treeTable`: with `n` steps left, the row of a point `y < 6156` is the image, under the generator
-on the edge of the tree that ends at `y`, of the row of the point where that edge begins. An
-argument `x + 6156` stands for the point `x` with one step fewer left. It is there so that the
-kernel meets the row of a point as the same term, whether the row is wanted for itself or for
-the rows of the points after it in the tree, and so computes it once. -/
+/-- The rows of the points, by recursion on the number of steps from the point $`0` in the tree of
+{name}`treeTable`: with $`n` steps left, the row of a point $`y < 6156` is the image, under the
+generator on the edge of the tree that ends at $`y`, of the row of the point where that edge begins.
+An argument $`x + 6156` stands for the point $`x` with one step fewer left. It is there so that the
+kernel meets the row of a point as the same term, whether the row is wanted for itself or for the
+rows of the points after it in the tree, and so computes it once. -/
 private noncomputable def rowRec : ℕ → ℕ → ℕ :=
   Nat.rec (motive := fun _ ↦ ℕ → ℕ) (fun _ ↦ rowZero) fun _ ih y ↦
     Nat.rec (motive := fun _ ↦ ℕ)
@@ -252,18 +264,20 @@ private noncomputable def rowRec : ℕ → ℕ → ℕ :=
         (Nat.mod (info y) 2))
       (fun m _ ↦ Nat.force m fun x ↦ Nat.force (ih x) fun r ↦ r) (Nat.sub y 6155)
 
-/-- The row of the point `x`, as `85` fields of width `13`: the points adjacent to `x`. -/
+/-- The row of the point {lean}`x`, as $`85` fields of width $`13`: the points adjacent to
+{lean}`x`. -/
 private noncomputable def row (x : ℕ) : ℕ :=
   Nat.force (Nat.div (info x) 2) fun n ↦ rowRec n (Nat.add x 6156)
 
-/-- The points adjacent to the point `x`, as a bit mask. -/
+/-- The points adjacent to the point {lean}`x`, as a bit mask. -/
 private noncomputable def mask (x : ℕ) : ℕ :=
   Nat.force (row x) fun r ↦ Nat.rec (motive := fun _ ↦ ℕ) 0
     (fun j acc ↦ Nat.lor acc (Nat.shiftLeft 1 (Nat.readField 13 r j))) 85
 
-/-- The check that the generators `a` and `b` map the points adjacent to the point `x` to points
-adjacent to the image of `x`: for every entry `e` of the row of `x`, the bit `aAt e` of the mask
-of `aAt x` and the bit `bAt e` of the mask of `bAt x` are set. Each bit is read as bit `0` of the
+/-- The check that the generators {name}`a` and {name}`b` map the points adjacent to the point
+{lean}`x` to points adjacent to the image of {lean}`x`: for every entry $`e` of the row of
+{lean}`x`, the bit $`\operatorname{aAt}(e)` of the mask of {lean}`aAt x` and the bit
+$`\operatorname{bAt}(e)` of the mask of {lean}`bAt x` are set. Each bit is read as bit $`0` of the
 shifted mask, and the conjunction of the shifted masks is accumulated. -/
 private noncomputable def rowCheck (x : ℕ) : Bool :=
   Nat.force x fun x ↦ Nat.force (row x) fun r ↦ Nat.force (aAt x) fun ax ↦
@@ -274,41 +288,41 @@ private noncomputable def rowCheck (x : ℕ) : Bool :=
 
 /-! ### The invariant of the points and the chains -/
 
-/-- Whether one of the `6156` points is adjacent to both of the points `y` and `z`. -/
+/-- Whether one of the $`6156` points is adjacent to both of the points {lean}`y` and {lean}`z`. -/
 private noncomputable def joined (y z : ℕ) : Bool :=
   !Nat.beq (Nat.readField 6156 (Nat.land (mask y) (mask z)) 0) 0
 
-/-- The number below `64` whose binary digits are the six truth values of `l`. -/
+/-- The number below $`64` whose binary digits are the six truth values of {lean}`l`. -/
 private def keyOf (l : List Bool) : ℕ :=
   l.foldl (fun n t ↦ Nat.add (Nat.mul 2 n) t.toNat) 0
 
-/-- The invariant of the point `y`: whether `y` has a common neighbour with its image under the
-`i`-th power of `a * b`, for `i = 1, 2, 3, 4, 6, 7`, as a number below `64`. -/
+/-- The invariant of the point {lean}`y`: whether {lean}`y` has a common neighbour with its image
+under the $`i`-th power of $`a \cdot b`, for $`i = 1, 2, 3, 4, 6, 7`, as a number below $`64`. -/
 private noncomputable def key (y : ℕ) : ℕ :=
   Nat.force y fun y ↦ Nat.force (cAt y) fun c₁ ↦ Nat.force (cAt c₁) fun c₂ ↦
     Nat.force (cAt c₂) fun c₃ ↦ Nat.force (cAt c₃) fun c₄ ↦ Nat.force (cAt (cAt c₄)) fun c₆ ↦
       Nat.force (cAt c₆) fun c₇ ↦
         keyOf [joined y c₁, joined y c₂, joined y c₃, joined y c₄, joined y c₆, joined y c₇]
 
-/-- Whether the point `z` is in the set with bit mask `D`, or some point of that set is adjacent
-to `z` and not to the image of `z` under `a * b`. -/
+/-- Whether the point {lean}`z` is in the set with bit mask {lean}`D`, or some point of that set is
+adjacent to {lean}`z` and not to the image of {lean}`z` under $`a \cdot b`. -/
 private noncomputable def linkTest (D z : ℕ) : Bool :=
   Nat.force z fun z ↦ Nat.force (cAt z) fun cz ↦
     !Nat.beq (Nat.land 1 (Nat.shiftRight D z)) 0 ||
       !Nat.beq (Nat.land (mask z) (Nat.xor D (Nat.land D (mask cz)))) 0
 
-/-- The bit mask of the points that pass `linkTest` for the set with bit mask `D`. -/
+/-- The bit mask of the points that pass {name}`linkTest` for the set with bit mask {lean}`D`. -/
 private noncomputable def next (D : ℕ) : ℕ :=
   Nat.force D fun D ↦ Nat.packBitFields 1 (fun z ↦ (linkTest D z).toNat) 6156 0
 
-/-- The bit masks of the sets obtained from the point `0` by `k` applications of `next`. -/
+/-- The bit masks of the sets obtained from the point $`0` by $`k` applications of {name}`next`. -/
 private noncomputable def stages : ℕ → ℕ :=
   Nat.rec 1 fun _ D ↦ next D
 
 /-- The kernel-checked facts: the generators map adjacent points to adjacent points, the product
-`a * b` fixes no point, the invariant of a point is below `64` and fewer than `19 ^ 2` points
-have a given invariant, and three applications of `next` reach every point from the point `0`.
-They are one declaration because they read the same computed rows. -/
+$`a \cdot b` fixes no point, the invariant of a point is below $`64` and fewer than $`19^2` points
+have a given invariant, and three applications of {name}`next` reach every point from the point
+$`0`. They are one declaration because they read the same computed rows. -/
 private theorem certificate :
     ((List.range 6156).all fun x ↦
         rowCheck x && !Nat.beq (cAt x) x && Nat.blt (key x) 64) = true ∧
@@ -318,9 +332,9 @@ private theorem certificate :
         !Nat.beq (Nat.land 1 (Nat.shiftRight (stages 3) z)) 0) = true := by
   decide +kernel
 
-/-- The kernel-checked facts about the point `x`: the generators map the points adjacent to `x`
-to points adjacent to its image, the product `a * b` moves `x`, and the invariant of `x` is below
-`64`. -/
+/-- The kernel-checked facts about the point {lean}`x`: the generators map the points adjacent to
+{lean}`x` to points adjacent to its image, the product $`a \cdot b` moves {lean}`x`, and the
+invariant of {lean}`x` is below $`64`. -/
 private theorem certificate_apply (x : Fin 6156) :
     rowCheck x = true ∧ cAt x ≠ x ∧ key x < 64 := by
   have h := List.all_eq_true.mp certificate.1 x (List.mem_range.mpr x.isLt)
@@ -354,7 +368,7 @@ private theorem testBit_mask (x m : ℕ) :
   refine exists_congr fun j ↦ and_congr_right fun _ ↦ ?_
   rw [Nat.shiftLeft_eq', Nat.one_shiftLeft, Nat.testBit_two_pow, decide_eq_true_eq]
 
-/-- The graph on the `6156` points that the model preserves: the point `x` is adjacent to the
+/-- The graph on the $`6156` points that the model preserves: the point {lean}`x` is adjacent to the
 points named by its row. -/
 private noncomputable def adj (x y : Fin 6156) : Bool :=
   (mask x).testBit y
@@ -372,13 +386,13 @@ private theorem adj_a_and_adj_b_of_adj {x y : Fin 6156} (h : adj x y = true) :
   rw [adj, adj, coe_a_apply, coe_a_apply, coe_b_apply, coe_b_apply]
   exact hbit
 
-/-- The generator `a` permutes finitely many points, so it preserves a graph that it maps into
+/-- The generator {name}`a` permutes finitely many points, so it preserves a graph that it maps into
 itself. -/
 private theorem adj_a (x y : Fin 6156) : adj (a x) (a y) = adj x y :=
   Bool.eq_iff_iff.mpr (a.rel_apply_iff_of_imp (R := fun x y ↦ adj x y = true)
     (fun _ _ h ↦ (adj_a_and_adj_b_of_adj h).1) x y)
 
-/-- The generator `b` permutes finitely many points, so it preserves a graph that it maps into
+/-- The generator {name}`b` permutes finitely many points, so it preserves a graph that it maps into
 itself. -/
 private theorem adj_b (x y : Fin 6156) : adj (b x) (b y) = adj x y :=
   Bool.eq_iff_iff.mpr (b.rel_apply_iff_of_imp (R := fun x y ↦ adj x y = true)
@@ -419,14 +433,15 @@ private theorem joined_apply {g : Equiv.Perm (Fin 6156)} (hg : g ∈ J3) (y z : 
   · rw [adj_apply hg]
     exact h2
 
-/-- An element of the model that commutes with `a * b` preserves the invariant of the points. -/
+/-- An element of the model that commutes with $`a \cdot b` preserves the invariant of the points.
+-/
 private theorem key_apply {g : Equiv.Perm (Fin 6156)} (hg : g ∈ J3) (hc : Commute g (a * b))
     (y : Fin 6156) : key (g y) = key y := by
   have hgc (w : Fin 6156) : (a * b) (g w) = g ((a * b) w) := by
     rw [← Equiv.Perm.mul_apply, ← hc.eq, Equiv.Perm.mul_apply]
   simp only [key, Nat.force_eq, ← coe_a_mul_b_apply, hgc, joined_apply hg]
 
-/-- Fewer than `19 ^ 2` points have the same invariant as a given point. -/
+/-- Fewer than $`19^2` points have the same invariant as a given point. -/
 private theorem ncard_setOf_key_eq_lt (z : Fin 6156) :
     {x : Fin 6156 | key x = key z}.ncard < 19 ^ 2 := by
   have hc := List.all_eq_true.mp certificate.2.1 (key z)
@@ -438,7 +453,7 @@ private theorem ncard_setOf_key_eq_lt (z : Fin 6156) :
       rw [decide_eq_true_eq, Nat.beq_eq]]
   exact hc
 
-/-- The product `a * b` fixes no point. -/
+/-- The product $`a \cdot b` fixes no point. -/
 private theorem a_mul_b_apply_ne (x : Fin 6156) : (a * b) x ≠ x := by
   have hx := (certificate_apply x).2.1
   rw [← coe_a_mul_b_apply] at hx
@@ -446,8 +461,8 @@ private theorem a_mul_b_apply_ne (x : Fin 6156) : (a * b) x ≠ x := by
 
 /-! ### The chains -/
 
-/-- The relation that joins two orbits of `a * b`: the orbit of `z` contains a point adjacent to
-`y` and a point not adjacent to `y`. -/
+/-- The relation that joins two orbits of $`a \cdot b`: the orbit of {lean}`z` contains a point
+adjacent to {lean}`y` and a point not adjacent to {lean}`y`. -/
 private def Linked (y z : Fin 6156) : Prop :=
   (∃ i : ℕ, adj ((a * b) ^ i • z) y = true) ∧ ∃ i : ℕ, ¬ adj ((a * b) ^ i • z) y = true
 
@@ -464,7 +479,7 @@ private theorem linkTest_iff (D z : ℕ) :
     Bool.not_not, Nat.not_beq_zero_eq_true_iff_exists_testBit]
   exact or_congr Iff.rfl (exists_congr hbit)
 
-/-- The bits of `next D` are the points that pass `linkTest`. -/
+/-- The bits of {lean}`next D` are the points that pass {name}`linkTest`. -/
 private theorem testBit_next (D m : ℕ) :
     (next D).testBit m = true ↔ m < 6156 ∧ linkTest D m = true := by
   have h : (next D).testBit m = (Nat.bitField 1 (next D) m).testBit 0 := by
@@ -475,11 +490,12 @@ private theorem testBit_next (D m : ℕ) :
   · cases linkTest D m <;> simp [hm]
   · simp [hm]
 
-/-- One application of `next` leads from a set of `stages` to the following one. -/
+/-- One application of {name}`next` leads from a set of {name}`stages` to the following one. -/
 private theorem stages_succ (k : ℕ) : stages (k + 1) = next (stages k) := by
   simp only [stages]
 
-/-- Every point of a set of `stages` is joined to the point `0` by a chain of linked points. -/
+/-- Every point of a set of {name}`stages` is joined to the point $`0` by a chain of linked points.
+-/
 private theorem reflTransGen_of_testBit_stages (k : ℕ) {m : ℕ}
     (h : (stages k).testBit m = true) :
     ∃ hm : m < 6156, Relation.ReflTransGen Linked 0 ⟨m, hm⟩ := by
@@ -499,7 +515,7 @@ private theorem reflTransGen_of_testBit_stages (k : ℕ) {m : ℕ}
       · rw [pow_one, Equiv.Perm.smul_def, adj, coe_a_mul_b_apply, h2]
         exact Bool.false_ne_true
 
-/-- Every point is joined to the point `0` by a chain of linked points. -/
+/-- Every point is joined to the point $`0` by a chain of linked points. -/
 private theorem reflTransGen_linked (z : Fin 6156) : Relation.ReflTransGen Linked 0 z := by
   have h := List.all_eq_true.mp certificate.2.2 z (List.mem_range.mpr z.isLt)
   rw [Nat.beq_land_one_shiftRight_zero, Bool.not_not] at h
@@ -507,8 +523,8 @@ private theorem reflTransGen_linked (z : Fin 6156) : Relation.ReflTransGen Linke
 
 /-! ### The subgroup of order nineteen -/
 
-/-- An element of the model of `J₃` whose order is a power of `19` and that commutes with
-`a * b`, an element of order `19`, is a power of `a * b`. -/
+/-- An element of the model of $`J_3` whose order is a power of $`19` and that commutes with
+$`a \cdot b`, an element of order $`19`, is a power of $`a \cdot b`. -/
 theorem mem_zpowers_a_mul_b_of_commute {g : Equiv.Perm (Fin 6156)} (hg : g ∈ J3)
     (hc : Commute g (a * b)) {n : ℕ} (hn : g ^ 19 ^ n = 1) : g ∈ Subgroup.zpowers (a * b) := by
   have hp : Nat.Prime 19 := by decide
@@ -525,7 +541,7 @@ theorem mem_zpowers_a_mul_b_of_commute {g : Equiv.Perm (Fin 6156)} (hg : g ∈ J
 
 end J3
 
-/-- The square of `19` does not divide the order of the permutation model of the third Janko
+/-- The square of $`19` does not divide the order of the permutation model of the third Janko
 group. -/
 theorem not_nineteen_sq_dvd_natCard_J3 : ¬ 19 ^ 2 ∣ Nat.card J3 := by
   have : Fact (Nat.Prime 19) := ⟨by decide⟩
@@ -538,7 +554,7 @@ theorem not_nineteen_sq_dvd_natCard_J3 : ¬ 19 ^ 2 ∣ Nat.card J3 := by
     (J3.mem_zpowers_a_mul_b_of_commute g.property (hg.map J3.subtype) hg2')
   exact Subgroup.mem_zpowers_iff.mpr ⟨k, Subtype.ext (by rw [Subgroup.coe_zpow]; exact hk)⟩
 
-/-- The Sylow `19`-subgroups of the permutation model of the third Janko group have order `19`. -/
+/-- The Sylow $`19`-subgroups of the permutation model of the third Janko group have order $`19`. -/
 theorem natCard_eq_nineteen_of_sylow_J3 (P : Sylow 19 J3) : Nat.card P = 19 :=
   have : Fact (Nat.Prime 19) := ⟨by decide⟩
   P.card_eq_of_dvd_of_not_sq_dvd

@@ -11,40 +11,43 @@ public import Mathlib.GroupTheory.IsPerfect
 import Mathlib.Algebra.Group.Subgroup.Pointwise
 import TauCeti.GroupTheory.QuotientGroup.Simple
 import TauCeti.GroupTheory.Solvable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal subgroups of a group with a Tits system, and Tits's simplicity theorem
 
-Let `G` carry a Tits system `(B, N)` with simple reflections `S` in the Weyl group `W`. For a
-normal subgroup `H` of `G`, the subgroup `H ⊔ B = H B` contains `B`, so it is a standard
-parabolic `P_J`. **Tits's theorem on normal subgroups** says that `J` and its complement in `S`
-commute elementwise. Consequently, if the Coxeter system `(W, S)` is irreducible, either `H` lies
-in `B`, hence in the normal core `Z = ⋂ g B g⁻¹` of `B`, or `H B = G`.
+Let $`G` carry a Tits system $`(B, N)` with simple reflections $`S` in the Weyl group $`W`. For a
+normal subgroup $`H` of $`G`, the subgroup $`H \sqcup B = H B` contains $`B`, so it is a standard
+parabolic $`P_J`. *Tits's theorem on normal subgroups* says that $`J` and its complement in $`S`
+commute elementwise. Consequently, if the Coxeter system $`(W, S)` is irreducible, either $`H` lies
+in $`B`, hence in the normal core $`Z = \bigcap g B g^{-1}` of $`B`, or $`H B = G`.
 
-Combined with a solvable subgroup `U` normalized by `B` whose conjugates generate a perfect group
-`G`, this gives **Tits's simplicity theorem**: every normal subgroup of `G` lies in `Z` or is all
-of `G`, so `G / Z` is simple as soon as `S` is nonempty. This is the abstract simplicity
+Combined with a solvable subgroup $`U` normalized by $`B` whose conjugates generate a perfect group
+$`G`, this gives *Tits's simplicity theorem*: every normal subgroup of $`G` lies in $`Z` or is all
+of $`G`, so $`G / Z` is simple as soon as $`S` is nonempty. This is the abstract simplicity
 criterion behind the simplicity of the finite groups of Lie type.
 
-Irreducibility is `TauCeti.TitsSystem.IsIrreducible`, defined with the Coxeter system of a Tits
-system.
+Irreducibility is {name}`TauCeti.TitsSystem.IsIrreducible`, defined with the Coxeter system of a
+Tits system.
 
 ## Main results
 
-* `TauCeti.TitsSystem.simple_mul_comm_of_bruhatCell_subset_sup`: if `H` is normal, a simple
-  reflection whose cell lies in `H B` commutes with one whose cell does not.
-* `TauCeti.TitsSystem.exists_standardParabolic_eq_sup_of_normal`: Tits's theorem on normal
+* {forward}`TauCeti.TitsSystem.simple_mul_comm_of_bruhatCell_subset_sup`: if $`H` is normal, a
+  simple reflection whose cell lies in $`H B` commutes with one whose cell does not.
+* {forward}`TauCeti.TitsSystem.exists_standardParabolic_eq_sup_of_normal`: Tits's theorem on normal
   subgroups.
-* `TauCeti.TitsSystem.le_normalCore_or_sup_eq_top_of_normal`: the irreducible dichotomy
-  `H ≤ Z` or `H B = G`.
-* `TauCeti.TitsSystem.le_normalCore_or_eq_top_of_normal`: Tits's simplicity theorem for normal
-  subgroups.
-* `TauCeti.TitsSystem.isSimpleGroup_quotient_normalCore`: the quotient `G / Z` is simple.
+* {forward}`TauCeti.TitsSystem.le_normalCore_or_sup_eq_top_of_normal`: the irreducible dichotomy
+  $`H \le Z` or $`H B = G`.
+* {forward}`TauCeti.TitsSystem.le_normalCore_or_eq_top_of_normal`: Tits's simplicity theorem for
+  normal subgroups.
+* {forward}`TauCeti.TitsSystem.isSimpleGroup_quotient_normalCore`: the quotient $`G / Z` is simple.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter IV, §2, no. 7.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Section 29.5.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter IV, §2, no. 7.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Section 29.5.
 -/
 
 public section
@@ -57,7 +60,7 @@ universe u
 
 variable {G : Type u} [Group G] (T : TitsSystem G)
 
-/-- If `H` is normal, every Bruhat cell contained in `H ⊔ B` meets `H`. -/
+/-- If {lean}`H` is normal, every Bruhat cell contained in $`H \sqcup B` meets {lean}`H`. -/
 private theorem exists_mem_bruhatCell_of_subset_sup {H : Subgroup G} [H.Normal]
     {w : T.WeylGroup} (hw : T.bruhatCell w ⊆ (H ⊔ T.subgroupB : Subgroup G)) :
     ∃ h ∈ H, h ∈ T.bruhatCell w := by
@@ -68,8 +71,9 @@ private theorem exists_mem_bruhatCell_of_subset_sup {H : Subgroup G} [H.Normal]
   rw [← T.bruhatCell_mul_subgroupB w]
   exact ⟨n, hn, b⁻¹, inv_mem hb, by simp only [← hhb, mul_inv_cancel_right]⟩
 
-/-- **The key step of Tits's theorem on normal subgroups.** If `H` is normal, a simple reflection
-whose Bruhat cell lies in `H ⊔ B` commutes with every simple reflection whose cell does not. -/
+/-- *The key step of Tits's theorem on normal subgroups.* If {lean}`H` is normal, a simple
+reflection whose Bruhat cell lies in $`H \sqcup B` commutes with every simple reflection whose cell
+does not. -/
 theorem simple_mul_comm_of_bruhatCell_subset_sup {H : Subgroup G} [H.Normal]
     {s t : T.WeylGroup} (hs : s ∈ T.simple) (ht : t ∈ T.simple)
     (hsH : T.bruhatCell s ⊆ (H ⊔ T.subgroupB : Subgroup G))
@@ -95,18 +99,18 @@ theorem simple_mul_comm_of_bruhatCell_subset_sup {H : Subgroup G} [H.Normal]
   exact htH (T.bruhatCell_subset_of_mem_reduced_word (by simp [hs, ht])
     (by rw [hword, h3]; rfl) (hword ▸ hcell) t (by simp))
 
-/-- **Tits's theorem on normal subgroups.** For a normal subgroup `H`, the subgroup `H ⊔ B` is a
-standard parabolic `P_J` for a set `J` of simple reflections that commutes elementwise with its
-complement. -/
+/-- *Tits's theorem on normal subgroups.* For a normal subgroup {lean}`H`, the subgroup
+$`H \sqcup B` is a standard parabolic $`P_J` for a set $`J` of simple reflections that commutes
+elementwise with its complement. -/
 theorem exists_standardParabolic_eq_sup_of_normal (H : Subgroup G) [H.Normal] :
     ∃ J : Set T.simple, T.standardParabolic J = H ⊔ T.subgroupB ∧
       ∀ s ∈ J, ∀ t ∉ J, (s : T.WeylGroup) * t = t * s :=
   ⟨_, T.standardParabolic_eq_of_subgroupB_le le_sup_right,
     fun s hs t ht ↦ T.simple_mul_comm_of_bruhatCell_subset_sup s.property t.property hs ht⟩
 
-/-- **Normal subgroups for an irreducible Weyl group.** If every set of simple reflections
-commuting elementwise with its complement is empty or everything, then a normal subgroup `H`
-either lies in the normal core `⋂ g B g⁻¹` of `B` or satisfies `H ⊔ B = G`. -/
+/-- *Normal subgroups for an irreducible Weyl group.* If every set of simple reflections
+commuting elementwise with its complement is empty or everything, then a normal subgroup {lean}`H`
+either lies in the normal core $`\bigcap g B g^{-1}` of $`B` or satisfies $`H \sqcup B = G`. -/
 theorem le_normalCore_or_sup_eq_top_of_normal (hirr : T.IsIrreducible)
     (H : Subgroup G) [H.Normal] : H ≤ T.subgroupB.normalCore ∨ H ⊔ T.subgroupB = ⊤ := by
   obtain ⟨J, hJ, hcomm⟩ := T.exists_standardParabolic_eq_sup_of_normal H
@@ -115,9 +119,10 @@ theorem le_normalCore_or_sup_eq_top_of_normal (hirr : T.IsIrreducible)
       (sup_eq_right.mp (hJ.symm.trans T.standardParabolic_empty)))
   · exact Or.inr (hJ.symm.trans T.standardParabolic_univ)
 
-/-- **Tits's simplicity theorem, for normal subgroups.** Suppose the Weyl group is irreducible,
-`G` is perfect, and `U` is a solvable subgroup normalized by `B` whose conjugates generate `G`.
-Then every normal subgroup of `G` either lies in the normal core `⋂ g B g⁻¹` of `B` or is `G`. -/
+/-- *Tits's simplicity theorem, for normal subgroups.* Suppose the Weyl group is irreducible,
+{lean}`G` is perfect, and {lean}`U` is a solvable subgroup normalized by $`B` whose conjugates
+generate {lean}`G`. Then every normal subgroup of {lean}`G` either lies in the normal core
+$`\bigcap g B g^{-1}` of $`B` or is {lean}`G`. -/
 theorem le_normalCore_or_eq_top_of_normal (hirr : T.IsIrreducible)
     [Group.IsPerfect G] {U : Subgroup G} [Group.IsSolvable U]
     (hBU : T.subgroupB ≤ Subgroup.normalizer (U : Set G))
@@ -126,9 +131,10 @@ theorem le_normalCore_or_eq_top_of_normal (hirr : T.IsIrreducible)
   (T.le_normalCore_or_sup_eq_top_of_normal hirr H).imp_right
     (Subgroup.Normal.eq_top_of_self_sup_eq_top_of_le_normalizer hBU hU)
 
-/-- **Tits's simplicity theorem.** Suppose there is at least one simple reflection, the Weyl group
-is irreducible, `G` is perfect, and `U` is a solvable subgroup normalized by `B` whose conjugates
-generate `G`. Then the quotient of `G` by the normal core `⋂ g B g⁻¹` of `B` is simple. -/
+/-- *Tits's simplicity theorem.* Suppose there is at least one simple reflection, the Weyl group is
+irreducible, {lean}`G` is perfect, and {lean}`U` is a solvable subgroup normalized by $`B` whose
+conjugates generate {lean}`G`. Then the quotient of {lean}`G` by the normal core
+$`\bigcap g B g^{-1}` of $`B` is simple. -/
 theorem isSimpleGroup_quotient_normalCore (hS : T.simple.Nonempty) (hirr : T.IsIrreducible)
     [Group.IsPerfect G] {U : Subgroup G} [Group.IsSolvable U]
     (hBU : T.subgroupB ≤ Subgroup.normalizer (U : Set G))

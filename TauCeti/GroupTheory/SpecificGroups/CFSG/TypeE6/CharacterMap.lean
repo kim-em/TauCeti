@@ -9,24 +9,27 @@ public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeE6.Basic
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.Assembly
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
 
+set_option doc.verso true
+
 /-!
 # Character pullback of the untwisted E₆ Steinberg map
 
 The 27-dimensional minuscule carrier has the full E₆ weight lattice. Its Frobenius acts on
-its weight torus by raising every parameter to the field order `q`. Consequently the pullback
-on characters is multiplication by `q`, agreeing with the native datum Steinberg map.
+its weight torus by raising every parameter to the field order $`q`. Consequently the pullback
+on characters is multiplication by $`q`, agreeing with the native datum Steinberg map.
 
 The torus below uses the validated index's own fundamental-weight coordinates. The rank
 identification changes no node. This computes the character action of the represented model;
 it does not identify that model with an independently constructed canonical group.
 
-The comparison follows `TauCeti.TypeCLieIndex.isCharacterMap_steinberg`, using
-`TauCeti.E6Minuscule.frobenius_weightTorusPoints` on the minuscule carrier.
+The comparison follows
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.TypeC.CharacterMap")}`TauCeti.TypeCLieIndex.isCharacterMap_steinberg`,
+using {name}`TauCeti.E6Minuscule.frobenius_weightTorusPoints` on the minuscule carrier.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
 -/
 
 public section
@@ -49,7 +52,7 @@ theorem weightTorus_apply (s : Fin d.val.rank → d.val.Closureˣ) :
       (fun i => s ((finCongr d.rank_eq_six).symm i)) :=
   (rfl)
 
-/-- The untwisted Steinberg map raises every fundamental-weight torus parameter to `q`. -/
+/-- The untwisted Steinberg map raises every fundamental-weight torus parameter to $`q`. -/
 @[simp]
 theorem steinberg_weightTorus (s : Fin d.val.rank → d.val.Closureˣ) :
     d.steinberg (d.weightTorus s) = d.weightTorus (s ^ d.val.fieldOrder) := by

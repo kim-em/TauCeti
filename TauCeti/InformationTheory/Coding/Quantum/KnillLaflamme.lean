@@ -12,55 +12,65 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detectable errors, correctable error families and the Knill–Laflamme theorem
 
-A quantum code is a complex subspace `Q` of the state space `ι → ℂ` of a finite quantum system,
-with the inner product `⟨ψ, φ⟩ = star ψ ⬝ᵥ φ`, and an error is an operator `E : Matrix ι ι ℂ`,
-acting by `Matrix.mulVec`. Writing `P` for the orthogonal projection onto `Q`:
+A quantum code is a complex subspace $`Q` of the state space $`\iota \to \mathbb{C}` of a finite
+quantum system, with the inner product
+$`\langle\psi, \varphi\rangle = \operatorname{star}(\psi) \cdot \varphi`, and an error is an
+operator $`E`, a {name}`Matrix` indexed by $`\iota` and $`\iota` with entries in $`\mathbb{C}`,
+acting by {name}`Matrix.mulVec`. Writing $`P` for the orthogonal projection onto $`Q`:
 
-* `E` is **detectable** by `Q` when `P E P = c P` for a scalar `c`, that is, when
-  `⟨ψ, E φ⟩ = c ⟨ψ, φ⟩` for all `ψ, φ ∈ Q`: measuring whether a state lies in the code after the
-  error reveals nothing about the encoded state.
-* A family of errors `E k` is **correctable** by `Q` when there is a recovery channel, given by
-  finitely many Kraus operators `R r` with `∑ r, (R r)ᴴ * R r = 1`, such that every `R r (E k ψ)`
-  is a scalar multiple `l r k • ψ` of `ψ`, with a scalar independent of `ψ ∈ Q`. Then the channel
-  `ρ ↦ ∑ r, R r ρ (R r)ᴴ` sends the state `ψ ψᴴ` of the code, corrupted by `E k`, to the scalar
-  multiple `(∑ r, |l r k|²) ψ ψᴴ` of itself, so it recovers `ψ ψᴴ` after normalization whenever
-  `E k ψ ≠ 0`.
+* $`E` is *detectable* by $`Q` when $`P E P = c P` for a scalar $`c`, that is, when
+  $`\langle\psi, E \varphi\rangle = c \langle\psi, \varphi\rangle` for all $`\psi, \varphi \in Q`:
+  measuring whether a state lies in the code after the error reveals nothing about the encoded
+  state.
+* A family of errors $`E k` is *correctable* by $`Q` when there is a recovery channel, given by
+  finitely many Kraus operators $`R r` with $`\sum_r (R r)^{\mathsf{H}} R r = 1`, such that every
+  $`R r (E k \psi)` is a scalar multiple $`l r k \cdot \psi` of $`\psi`, with a scalar independent
+  of $`\psi \in Q`. Then the channel $`\rho \mapsto \sum_r R r \rho (R r)^{\mathsf{H}}` sends the
+  state $`\psi \psi^{\mathsf{H}}` of the code, corrupted by $`E k`, to the scalar multiple
+  $`(\sum_r |l r k|^2) \psi \psi^{\mathsf{H}}` of itself, so it recovers $`\psi \psi^{\mathsf{H}}`
+  after normalization whenever $`E k \psi \ne 0`.
 
-The Knill–Laflamme theorem (`Submodule.isCorrectable_iff`) characterizes correctability by
-inner products alone: the family `E` is correctable if and only if there are scalars `c k l` with
-`⟨E k ψ, E l φ⟩ = c k l ⟨ψ, φ⟩` for all `ψ, φ ∈ Q`, that is, if and only if every product
-`(E k)ᴴ * E l` is detectable (`Submodule.isCorrectable_iff_isDetectable`).
+The Knill–Laflamme theorem ({forward}`Submodule.isCorrectable_iff`) characterizes correctability by
+inner products alone: the family $`E` is correctable if and only if there are scalars $`c k l` with
+$`\langle E k \psi, E l \varphi\rangle = c k l \langle\psi, \varphi\rangle` for all
+$`\psi, \varphi \in Q`, that is, if and only if every product $`(E k)^{\mathsf{H}} E l` is
+detectable ({forward}`Submodule.isCorrectable_iff_isDetectable`).
 
 ## Implementation notes
 
-For the converse direction we choose errors `F i` in the span of the family that are orthonormal
-for the form `(F, G) ↦ ⟨F ψ₀, G ψ₀⟩`, for a unit vector `ψ₀` of the code. Each `F i` maps `Q`
-isometrically onto a subspace `F i Q`, these subspaces are mutually orthogonal, and every error
-of the family acts on `Q` as a combination of the `F i`. The Kraus operators are `P (F i)ᴴ`,
-which undo `F i` and annihilate the other `F j Q`, together with `1 - Π`, where
-`Π = ∑ i, F i P (F i)ᴴ` is the orthogonal projection onto the sum of the `F i Q`.
+For the converse direction we choose errors $`F i` in the span of the family that are orthonormal
+for the form $`(F, G) \mapsto \langle F \psi_0, G \psi_0\rangle`, for a unit vector $`\psi_0` of the
+code. Each $`F i` maps $`Q` isometrically onto a subspace $`F i Q`, these subspaces are mutually
+orthogonal, and every error of the family acts on $`Q` as a combination of the $`F i`. The Kraus
+operators are $`P (F i)^{\mathsf{H}}`, which undo $`F i` and annihilate the other $`F j Q`, together
+with $`1 - \Pi`, where $`\Pi = \sum_i F i P (F i)^{\mathsf{H}}` is the orthogonal projection onto
+the sum of the $`F i Q`.
 
 ## Main definitions
 
-* `Submodule.IsDetectable Q E`: the code `Q` detects the error `E`.
-* `Submodule.detectableOperators Q`: the subspace of the errors detected by `Q`.
-* `Submodule.IsCorrectable Q E`: the code `Q` corrects the family of errors `E`.
+* {forward}`Submodule.IsDetectable` $`Q` $`E`: the code $`Q` detects the error $`E`.
+* {forward}`Submodule.detectableOperators` $`Q`: the subspace of the errors detected by $`Q`.
+* {forward}`Submodule.IsCorrectable` $`Q` $`E`: the code $`Q` corrects the family of errors $`E`.
 
 ## Main results
 
-* `Submodule.isCorrectable_iff_isDetectable`, `Submodule.isCorrectable_iff`: the Knill–Laflamme
-  theorem.
-* `Submodule.isCorrectable_span_iff`: a family is correctable exactly when its span is.
-* `Submodule.isDetectable_of_finrank_le_one`, `Submodule.isCorrectable_of_finrank_le_one`: a code
-  of dimension at most one detects every error and corrects every family.
+* {forward}`Submodule.isCorrectable_iff_isDetectable`, {forward}`Submodule.isCorrectable_iff`: the
+  Knill–Laflamme theorem.
+* {forward}`Submodule.isCorrectable_span_iff`: a family is correctable exactly when its span is.
+* {forward}`Submodule.isDetectable_of_finrank_le_one`,
+  {forward}`Submodule.isCorrectable_of_finrank_le_one`: a code of dimension at most one detects
+  every error and corrects every family.
 
 ## References
 
-* E. Knill and R. Laflamme, *A theory of quantum error-correcting codes*, Physical Review A 55
+* E. Knill and R. Laflamme, _A theory of quantum error-correcting codes_, Physical Review A 55
   (1997), §3, Theorems 3.1 and 3.2; arXiv:quant-ph/9604034.
 * D. Gottesman, *An introduction to quantum error correction and fault-tolerant quantum
   computation*, Proceedings of Symposia in Applied Mathematics 68 (2010), §2, Theorem 3;
@@ -77,13 +87,13 @@ namespace Submodule
 
 variable {ι κ : Type*} [Fintype ι] (Q : Submodule ℂ (ι → ℂ))
 
-/-- The code `Q` **detects** the error `E` when there is a scalar `c` with
-`⟨ψ, E φ⟩ = c ⟨ψ, φ⟩` for all `ψ, φ ∈ Q`; for the orthogonal projection `P` onto `Q` this says
-`P E P = c P`. -/
+/-- The code {lean}`Q` *detects* the error {lean}`E` when there is a scalar $`c` with
+$`\langle\psi, E \varphi\rangle = c \langle\psi, \varphi\rangle` for all $`\psi, \varphi \in Q`; for
+the orthogonal projection $`P` onto {lean}`Q` this says $`P E P = c P`. -/
 def IsDetectable (E : Matrix ι ι ℂ) : Prop :=
   ∃ c : ℂ, ∀ ψ ∈ Q, ∀ φ ∈ Q, star ψ ⬝ᵥ (E *ᵥ φ) = c * (star ψ ⬝ᵥ φ)
 
-/-- The subspace of the errors detected by the code `Q`. -/
+/-- The subspace of the errors detected by the code {lean}`Q`. -/
 def detectableOperators : Submodule ℂ (Matrix ι ι ℂ) where
   carrier := {E | Q.IsDetectable E}
   add_mem' := by
@@ -136,7 +146,7 @@ theorem IsDetectable.conjTranspose {E : Matrix ι ι ℂ} (hE : Q.IsDetectable E
 theorem isDetectable_conjTranspose {E : Matrix ι ι ℂ} : Q.IsDetectable Eᴴ ↔ Q.IsDetectable E :=
   ⟨fun h ↦ by simpa using h.conjTranspose, IsDetectable.conjTranspose⟩
 
-/-- The scalar of a detectable error is read off from any unit vector `ψ₀` of the code. -/
+/-- The scalar of a detectable error is read off from any unit vector {lean}`ψ₀` of the code. -/
 theorem IsDetectable.dotProduct_mulVec_eq {E : Matrix ι ι ℂ} (hE : Q.IsDetectable E)
     {ψ₀ : ι → ℂ} (hψ₀ : ψ₀ ∈ Q) (hψ₀1 : star ψ₀ ⬝ᵥ ψ₀ = 1) {ψ φ : ι → ℂ} (hψ : ψ ∈ Q)
     (hφ : φ ∈ Q) : star ψ ⬝ᵥ (E *ᵥ φ) = (star ψ₀ ⬝ᵥ (E *ᵥ ψ₀)) * (star ψ ⬝ᵥ φ) := by
@@ -161,8 +171,8 @@ theorem isDetectable_of_finrank_le_one (hQ : finrank ℂ Q ≤ 1) (E : Matrix ι
 
 section Auxiliary
 
-/-- Every subspace of `ι → ℂ` has a finite family of vectors, orthonormal for
-`(x, y) ↦ star x ⬝ᵥ y`, in which each of its vectors expands. -/
+/-- Every subspace of $`\iota \to \mathbb{C}` has a finite family of vectors, orthonormal for
+$`(x, y) \mapsto \operatorname{star}(x) \cdot y`, in which each of its vectors expands. -/
 private theorem exists_orthonormal_expansion (W : Submodule ℂ (ι → ℂ)) :
     ∃ (m : ℕ) (w : Fin m → ι → ℂ), (∀ i, w i ∈ W) ∧
       (∀ i j, star (w i) ⬝ᵥ w j = if i = j then 1 else 0) ∧
@@ -181,8 +191,8 @@ private theorem exists_orthonormal_expansion (W : Submodule ℂ (ι → ℂ)) :
 
 variable {K : ℕ} {q : Fin K → ι → ℂ}
 
-/-- The matrix `∑ a, q a (q a)ᴴ` of an orthonormal family `q`; when `q` spans `Q` it is the
-orthogonal projection onto `Q`. -/
+/-- The matrix $`\sum_a q a (q a)^{\mathsf{H}}` of an orthonormal family {lean}`q`; when {lean}`q`
+spans $`Q` it is the orthogonal projection onto $`Q`. -/
 private noncomputable def projOf (q : Fin K → ι → ℂ) : Matrix ι ι ℂ :=
   ∑ a, vecMulVec (q a) (star (q a))
 
@@ -194,8 +204,9 @@ omit [Fintype ι] in
 private theorem conjTranspose_projOf : (projOf q)ᴴ = projOf q := by
   simp [projOf, conjTranspose_sum]
 
-/-- If `q` is an orthonormal family of `Q` in which the vectors of `Q` expand, `P = projOf q`
-and `M` acts on `Q` as `c`, then `P (M y) = c • y` for `y ∈ Q`. -/
+/-- If {lean}`q` is an orthonormal family of {lean}`Q` in which the vectors of {lean}`Q` expand,
+$`P = \operatorname{projOf}(q)` and {lean}`M` acts on {lean}`Q` as {lean}`c`, then
+$`P (M y) = c \cdot y` for $`y \in Q`. -/
 private theorem projOf_mulVec_mulVec (hq : ∀ a, q a ∈ Q)
     (hqe : ∀ x ∈ Q, ∑ a, (star (q a) ⬝ᵥ x) • q a = x) {M : Matrix ι ι ℂ} {c : ℂ}
     (hM : ∀ ψ ∈ Q, ∀ φ ∈ Q, star ψ ⬝ᵥ (M *ᵥ φ) = c * (star ψ ⬝ᵥ φ)) {y : ι → ℂ} (hy : y ∈ Q) :
@@ -216,8 +227,8 @@ private theorem projOf_mul_projOf (hq : ∀ a, q a ∈ Q)
   ext_iff_mulVec.mpr fun x ↦ by
     rw [← mulVec_mulVec, projOf_mulVec_of_mem hqe (projOf_mulVec_mem hq x)]
 
-/-- If every `(E k)ᴴ * E l` is detectable, so is `Fᴴ * G` for `F, G` in the span of the family:
-the condition is conjugate-linear in `F` and linear in `G`. -/
+/-- If every $`(E k)^{\mathsf{H}} E l` is detectable, so is {lean}`Fᴴ * G` for $`F, G` in the span
+of the family: the condition is conjugate-linear in {lean}`F` and linear in {lean}`G`. -/
 private theorem isDetectable_conjTranspose_mul_of_mem_span {E : κ → Matrix ι ι ℂ}
     (hD : ∀ k l, Q.IsDetectable ((E k)ᴴ * E l)) {F G : Matrix ι ι ℂ}
     (hF : F ∈ span ℂ (Set.range E)) (hG : G ∈ span ℂ (Set.range E)) :
@@ -236,9 +247,9 @@ end Auxiliary
 variable [DecidableEq ι]
 
 variable (Q) in
-/-- The code `Q` **corrects** the family of errors `E` when there are finitely many Kraus
-operators `R r` of a recovery channel, `∑ r, (R r)ᴴ * R r = 1`, and scalars `l r k` with
-`R r (E k ψ) = l r k • ψ` for every `ψ ∈ Q`. -/
+/-- The code {lean}`Q` *corrects* the family of errors {lean}`E` when there are finitely many Kraus
+operators $`R r` of a recovery channel, $`\sum_r (R r)^{\mathsf{H}} R r = 1`, and scalars $`l r k`
+with $`R r (E k \psi) = l r k \cdot \psi` for every $`\psi \in Q`. -/
 def IsCorrectable (E : κ → Matrix ι ι ℂ) : Prop :=
   ∃ (m : ℕ) (R : Fin m → Matrix ι ι ℂ) (l : Fin m → κ → ℂ),
     ∑ r, (R r)ᴴ * R r = 1 ∧ ∀ r k, ∀ ψ ∈ Q, R r *ᵥ (E k *ᵥ ψ) = l r k • ψ
@@ -253,8 +264,8 @@ theorem IsCorrectable.of_kraus {E : κ → Matrix ι ι ℂ} {ρ : Type*} [Finty
   rw [← hR]
   exact e.symm.sum_comp fun r ↦ (R r)ᴴ * R r
 
-/-- A correctable family comes with the Kraus operators `R r` of a recovery channel and the
-scalars `l r k` with `R r (E k ψ) = l r k • ψ` for `ψ ∈ Q`. -/
+/-- A correctable family comes with the Kraus operators $`R r` of a recovery channel and the
+scalars $`l r k` with $`R r (E k \psi) = l r k \cdot \psi` for $`\psi \in Q`. -/
 theorem IsCorrectable.exists_kraus {E : κ → Matrix ι ι ℂ} (hE : Q.IsCorrectable E) :
     ∃ (m : ℕ) (R : Fin m → Matrix ι ι ℂ) (l : Fin m → κ → ℂ),
       ∑ r, (R r)ᴴ * R r = 1 ∧ ∀ r k, ∀ ψ ∈ Q, R r *ᵥ (E k *ᵥ ψ) = l r k • ψ :=
@@ -266,8 +277,9 @@ theorem IsCorrectable.comp {κ' : Type*} {E : κ → Matrix ι ι ℂ} (hE : Q.I
   obtain ⟨m, R, l, hR, h⟩ := hE
   exact ⟨m, R, fun r k ↦ l r (f k), hR, fun r k ↦ h r (f k)⟩
 
-/-- The easy direction of the Knill–Laflamme theorem: inserting `1 = ∑ r, (R r)ᴴ * R r` between
-`(E k)ᴴ` and `E l` shows that `(E k)ᴴ * E l` acts on the code as `∑ r, star (l r k) * l r l`. -/
+/-- The easy direction of the Knill–Laflamme theorem: inserting $`1 = \sum_r (R r)^{\mathsf{H}} R r`
+between {lean}`(E k)ᴴ` and {lean}`E l` shows that {lean}`(E k)ᴴ * E l` acts on the code as
+$`\sum_r \operatorname{star}(l r k) \, l r l`. -/
 theorem IsCorrectable.isDetectable_conjTranspose_mul {E : κ → Matrix ι ι ℂ}
     (hE : Q.IsCorrectable E) (k l : κ) : Q.IsDetectable ((E k)ᴴ * E l) := by
   obtain ⟨m, R, c, hR, h⟩ := hE
@@ -288,11 +300,14 @@ section Converse
 
 variable {K : ℕ} {q : Fin K → ι → ℂ}
 
-/-- The recovery construction of the Knill–Laflamme theorem. Let `q` be an orthonormal family
-of `Q` in which the vectors of `Q` expand, and let `F i` be errors that map `Q` isometrically onto
-mutually orthogonal subspaces, `⟨F i ψ, F j φ⟩ = δ i j ⟨ψ, φ⟩`. If each error `E k` acts on `Q`
-as `∑ i, c i k • F i`, with `⟨F i ψ, E k φ⟩ = c i k ⟨ψ, φ⟩`, then the Kraus operators
-`P (F i)ᴴ` and `1 - ∑ i, F i P (F i)ᴴ`, for `P = projOf q`, correct the family `E`. -/
+/-- The recovery construction of the Knill–Laflamme theorem. Let {lean}`q` be an orthonormal family
+of {lean}`Q` in which the vectors of {lean}`Q` expand, and let $`F i` be errors that map {lean}`Q`
+isometrically onto mutually orthogonal subspaces,
+$`\langle F i \psi, F j \varphi\rangle = \delta i j \langle\psi, \varphi\rangle`. If each error
+$`E k` acts on {lean}`Q` as $`\sum_i c i k \cdot F i`, with
+$`\langle F i \psi, E k \varphi\rangle = c i k \langle\psi, \varphi\rangle`, then the Kraus
+operators $`P (F i)^{\mathsf{H}}` and $`1 - \sum_i F i P (F i)^{\mathsf{H}}`, for
+$`P = \operatorname{projOf}(q)`, correct the family {lean}`E`. -/
 private theorem isCorrectable_of_orthonormal (hq : ∀ a, q a ∈ Q)
     (hqe : ∀ x ∈ Q, ∑ a, (star (q a) ⬝ᵥ x) • q a = x) {m : ℕ} {F : Fin m → Matrix ι ι ℂ}
     (hFF : ∀ i j, ∀ ψ ∈ Q, ∀ φ ∈ Q,
@@ -337,9 +352,10 @@ private theorem isCorrectable_of_orthonormal (hq : ∀ a, q a ∈ Q)
     · simpa [mulVec_mulVec, Matrix.mul_assoc] using projOf_mulVec_mulVec hq hqe (hFE i k) hψ
 
 /-- The converse direction of the Knill–Laflamme theorem for a nonzero code. For a unit vector
-`ψ₀` of the code, every `Fᴴ * G` with `F, G` in the span `V` of the family acts on the code as
-the scalar `⟨F ψ₀, G ψ₀⟩`. An orthonormal basis `u i` of the subspace `V ψ₀` lifts to errors `F i`
-in `V` with `F i ψ₀ = u i`, and these satisfy the hypotheses of the recovery construction. -/
+$`\psi_0` of the code, every $`F^{\mathsf{H}} G` with $`F, G` in the span $`V` of the family acts on
+the code as the scalar $`\langle F \psi_0, G \psi_0\rangle`. An orthonormal basis $`u i` of the
+subspace $`V \psi_0` lifts to errors $`F i` in $`V` with $`F i \psi_0 = u i`, and these satisfy the
+hypotheses of the recovery construction. -/
 private theorem isCorrectable_of_isDetectable_of_ne_bot (hQ : Q ≠ ⊥) {E : κ → Matrix ι ι ℂ}
     (hD : ∀ k l, Q.IsDetectable ((E k)ᴴ * E l)) : Q.IsCorrectable E := by
   obtain ⟨K, q, hq, hqo, hqe⟩ := exists_orthonormal_expansion Q
@@ -382,8 +398,8 @@ private theorem isCorrectable_of_isDetectable_of_ne_bot (hQ : Q ≠ ⊥) {E : κ
 
 end Converse
 
-/-- **The Knill–Laflamme theorem**: a code corrects a family of errors if and only if every
-product `(E k)ᴴ * E l` is detectable. -/
+/-- *The Knill–Laflamme theorem*: a code corrects a family of errors if and only if every
+product $`(E k)^{\mathsf{H}} E l` is detectable. -/
 theorem isCorrectable_iff_isDetectable {E : κ → Matrix ι ι ℂ} :
     Q.IsCorrectable E ↔ ∀ k l, Q.IsDetectable ((E k)ᴴ * E l) := by
   refine ⟨IsCorrectable.isDetectable_conjTranspose_mul, fun hD ↦ ?_⟩
@@ -393,8 +409,10 @@ theorem isCorrectable_iff_isDetectable {E : κ → Matrix ι ι ℂ} :
     simp [(mem_bot ℂ).mp hψ]
   · exact isCorrectable_of_isDetectable_of_ne_bot hQ hD
 
-/-- **The Knill–Laflamme theorem**: a code `Q` corrects a family of errors `E` if and only if
-there are scalars `c k l` with `⟨E k ψ, E l φ⟩ = c k l ⟨ψ, φ⟩` for all `ψ, φ ∈ Q`. -/
+/-- *The Knill–Laflamme theorem*: a code {lean}`Q` corrects a family of errors {lean}`E` if and only
+if there are scalars $`c k l` with
+$`\langle E k \psi, E l \varphi\rangle = c k l \langle\psi, \varphi\rangle` for all
+$`\psi, \varphi \in Q`. -/
 theorem isCorrectable_iff {E : κ → Matrix ι ι ℂ} :
     Q.IsCorrectable E ↔ ∃ c : κ → κ → ℂ, ∀ k l, ∀ ψ ∈ Q, ∀ φ ∈ Q,
       star (E k *ᵥ ψ) ⬝ᵥ (E l *ᵥ φ) = c k l * (star ψ ⬝ᵥ φ) := by

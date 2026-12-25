@@ -8,6 +8,9 @@ module
 public import TauCeti.GroupTheory.GraphOfGroups.OneEdge
 public import TauCeti.GroupTheory.SurfaceGroup.Gluing
 public import TauCeti.GroupTheory.SurfaceGroup.HNN
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surface groups as fundamental groups of one-edge graphs of groups
@@ -15,73 +18,79 @@ public import TauCeti.GroupTheory.SurfaceGroup.HNN
 Cutting a compact surface along an essential two-sided simple closed curve splits its fundamental
 group over the infinite cyclic subgroup of the curve: the surface group is the fundamental group
 of a graph of groups with one edge, whose vertex groups are the fundamental groups of the pieces,
-whose edge group `ℤ` is the boundary subgroup of the cut curve in each piece, and whose
+whose edge group $`\mathbb{Z}` is the boundary subgroup of the cut curve in each piece, and whose
 peripheral structure is formed by the remaining boundary subgroups of the pieces. This file
 records these one-edge graphs of groups for the standard presentations of
-`TauCeti.GroupTheory.SurfaceGroup.Basic`.
+{module}`TauCeti.GroupTheory.SurfaceGroup.Basic`.
 
-* A separating curve on `S⁺(g₁ + g₂, m₁ + m₂)` gives the segment of groups
-  `TauCeti.SurfaceGroup.Orientable.separatingSegment` with vertex groups `S⁺(g₁, m₁ + 1)` and
-  `S⁺(g₂, m₂ + 1)`; the edge group `ℤ` goes to the last peripheral elements `q₁` and `q₂⁻¹` (the
-  two sides of the curve carry opposite orientations). Its fundamental group is the amalgam of
-  `TauCeti.SurfaceGroup.Orientable.equivPushoutI`.
-* A non-separating curve on `S⁺(g + 1, m)` gives the loop of groups
-  `TauCeti.SurfaceGroup.Orientable.nonseparatingLoop` with vertex group `S⁺(g, m + 2)`; its
-  fundamental group is the HNN extension of `TauCeti.SurfaceGroup.Orientable.equivHNNExtension`.
-* A separating curve on the nonorientable surface `S⁻(g₁ + g₂, m₁ + m₂)` gives the segment of
-  groups `TauCeti.SurfaceGroup.Nonorientable.separatingSegment` with vertex groups
-  `S⁻(g₁, m₁ + 1)` and `S⁻(g₂, m₂ + 1)`, glued as in the orientable case. A piece with `gᵢ = 0`
-  is a sphere with holes.
+* A separating curve on $`S^+(g_1 + g_2, m_1 + m_2)` gives the segment of groups
+  {forward}`TauCeti.SurfaceGroup.Orientable.separatingSegment` with vertex groups
+  $`S^+(g_1, m_1 + 1)` and $`S^+(g_2, m_2 + 1)`; the edge group $`\mathbb{Z}` goes to the last
+  peripheral elements $`q_1` and $`q_2^{-1}` (the two sides of the curve carry opposite
+  orientations). Its fundamental group is the amalgam of
+  {name}`TauCeti.SurfaceGroup.Orientable.equivPushoutI`.
+* A non-separating curve on $`S^+(g + 1, m)` gives the loop of groups
+  {forward}`TauCeti.SurfaceGroup.Orientable.nonseparatingLoop` with vertex group $`S^+(g, m + 2)`;
+  its fundamental group is the HNN extension of
+  {name}`TauCeti.SurfaceGroup.Orientable.equivHNNExtension`.
+* A separating curve on the nonorientable surface $`S^-(g_1 + g_2, m_1 + m_2)` gives the segment of
+  groups {forward}`TauCeti.SurfaceGroup.Nonorientable.separatingSegment` with vertex groups
+  $`S^-(g_1, m_1 + 1)` and $`S^-(g_2, m_2 + 1)`, glued as in the orientable case. A piece with
+  $`g_i = 0` is a sphere with holes.
 
-The vertex groups are required not to be discs, `gᵢ ≠ 0 ∨ mᵢ ≠ 0`: exactly then the boundary maps
-from `ℤ` are injective (`TauCeti.SurfaceGroup.Orientable.isOfFinOrder_peripheral_iff`), as the
-edge maps of a graph of groups must be. Gluing a disc is a quotient by a boundary element, not an
-amalgam over `ℤ`.
+The vertex groups are required not to be discs, $`g_i \ne 0 \lor m_i \ne 0`: exactly then the
+boundary maps from $`\mathbb{Z}` are injective
+({name}`TauCeti.SurfaceGroup.Orientable.isOfFinOrder_peripheral_iff`), as the edge maps of a graph
+of groups must be. Gluing a disc is a quotient by a boundary element, not an amalgam over
+$`\mathbb{Z}`.
 
 For the nonorientable separating curve the isomorphism is a Tietze transformation, as for
-`TauCeti.SurfaceGroup.Orientable.equivPushoutI`: the relations `W₁ q₁ = 1` and `W₂ q₂ = 1` of the
-pieces, with the amalgamation `q₁ = q₂⁻¹`, become the single relation `W₁ W₂ = 1`, which is the
-relation of `S⁻(g₁ + g₂, m₁ + m₂)` once the crosscap generators of the second piece are
-conjugated by `P = p₁ ⋯ p_{m₁}` (`TauCeti.SurfaceGroup.nonorientableWord_mul_nonorientableWord`).
+{name}`TauCeti.SurfaceGroup.Orientable.equivPushoutI`: the relations $`W_1 q_1 = 1` and
+$`W_2 q_2 = 1` of the pieces, with the amalgamation $`q_1 = q_2^{-1}`, become the single relation
+$`W_1 W_2 = 1`, which is the relation of $`S^-(g_1 + g_2, m_1 + m_2)` once the crosscap generators
+of the second piece are conjugated by $`P = p_1 \cdots p_{m_1}`
+({name}`TauCeti.SurfaceGroup.nonorientableWord_mul_nonorientableWord`).
 
 The fundamental groups are taken relative to a nonempty set of darts for the segment and to the
-empty set (its maximal tree) for the loop, as in `TauCeti.GraphOfGroups.π₁Tree.equivPushoutI` and
-`TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension`.
+empty set (its maximal tree) for the loop, as in {name}`TauCeti.GraphOfGroups.π₁Tree.equivPushoutI`
+and {name}`TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension`.
 
 ## Main definitions
 
-* `TauCeti.SurfaceGroup.Orientable.separatingSegment`,
-  `TauCeti.SurfaceGroup.Orientable.nonseparatingLoop` and
-  `TauCeti.SurfaceGroup.Nonorientable.separatingSegment`: the one-edge graphs of groups.
-* `TauCeti.SurfaceGroup.Orientable.equivπ₁TreeSeparatingSegment`,
-  `TauCeti.SurfaceGroup.Orientable.equivπ₁TreeNonseparatingLoop` and
-  `TauCeti.SurfaceGroup.Nonorientable.equivπ₁TreeSeparatingSegment`: the surface groups as their
-  fundamental groups.
+* {forward}`TauCeti.SurfaceGroup.Orientable.separatingSegment`,
+  {forward}`TauCeti.SurfaceGroup.Orientable.nonseparatingLoop` and
+  {forward}`TauCeti.SurfaceGroup.Nonorientable.separatingSegment`: the one-edge graphs of groups.
+* {forward}`TauCeti.SurfaceGroup.Orientable.equivπ₁TreeSeparatingSegment`,
+  {forward}`TauCeti.SurfaceGroup.Orientable.equivπ₁TreeNonseparatingLoop` and
+  {forward}`TauCeti.SurfaceGroup.Nonorientable.equivπ₁TreeSeparatingSegment`: the surface groups as
+  their fundamental groups.
 
 ## Main results
 
-* `TauCeti.SurfaceGroup.Orientable.range_map_zpowers_peripheral_equivπ₁TreeSeparatingSegment`,
-  `TauCeti.SurfaceGroup.Orientable.range_map_zpowers_peripheral_equivπ₁TreeNonseparatingLoop` and
-  `TauCeti.SurfaceGroup.Nonorientable.range_map_zpowers_peripheral_equivπ₁TreeSeparatingSegment`:
+* {forward}`TauCeti.SurfaceGroup.Orientable.range_map_zpowers_peripheral_equivπ₁TreeSeparatingSegment`,
+  {forward}`TauCeti.SurfaceGroup.Orientable.range_map_zpowers_peripheral_equivπ₁TreeNonseparatingLoop`
+  and
+  {forward}`TauCeti.SurfaceGroup.Nonorientable.range_map_zpowers_peripheral_equivπ₁TreeSeparatingSegment`:
   the boundary subgroups of the surface group are the cyclic subgroups generated by the images of
   the boundary elements of the vertex groups other than the sides of the cut curve.
-* `TauCeti.SurfaceGroup.Orientable.π₁Tree_of_false_inv_a_mul_inv_b_mul_a_mul_b_genusTwo` and
-  `TauCeti.SurfaceGroup.Orientable.edge_mul_of_peripheral_mul_inv_edge_genusTwo`: the closed
-  surface group `S⁺(2, 0)` as the fundamental group of the segment `S⁺(1, 1) — ℤ — S⁺(1, 1)` with
-  `[a₁, b₁] = [b₂, a₂]`, and of the loop on `S⁺(1, 2) ≅ F₃` with `t p₁ t⁻¹ = [a, b] p₁`.
-* `TauCeti.SurfaceGroup.Nonorientable.π₁Tree_of_true_c_sq_kleinBottle`: the Klein bottle
-  `S⁻(2, 0)` as the fundamental group of the segment of two Möbius bands `S⁻(1, 1)`, with
-  `c₂² = c₁⁻²`.
+* {forward}`TauCeti.SurfaceGroup.Orientable.π₁Tree_of_false_inv_a_mul_inv_b_mul_a_mul_b_genusTwo`
+  and {forward}`TauCeti.SurfaceGroup.Orientable.edge_mul_of_peripheral_mul_inv_edge_genusTwo`: the
+  closed surface group $`S^+(2, 0)` as the fundamental group of the segment
+  $`S^+(1, 1) \text{ --- } \mathbb{Z} \text{ --- } S^+(1, 1)` with $`[a_1, b_1] = [b_2, a_2]`, and
+  of the loop on $`S^+(1, 2) \cong F_3` with $`t p_1 t^{-1} = [a, b] p_1`.
+* {forward}`TauCeti.SurfaceGroup.Nonorientable.π₁Tree_of_true_c_sq_kleinBottle`: the Klein bottle
+  $`S^-(2, 0)` as the fundamental group of the segment of two Möbius bands $`S^-(1, 1)`, with
+  $`c_2^2 = c_1^{-2}`.
 
 ## References
 
-* V. Guirardel, G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §5.1.2 (an
+* V. Guirardel, G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §5.1.2 (an
   essential two-sided simple closed curve on a surface defines a cyclic splitting of its
   fundamental group relative to the boundary subgroups).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Cambridge University Press, 2002, §1.B, Example 1B.14 (closed surfaces cut along a circle as
   graphs of groups; the Klein bottle from two Möbius bands).
-* J.-P. Serre, *Trees*, Springer, 1980, Chapter I, §4.1 and §5.1 (amalgams and HNN extensions as
+* J.-P. Serre, _Trees_, Springer, 1980, Chapter I, §4.1 and §5.1 (amalgams and HNN extensions as
   fundamental groups of segments and loops of groups).
 -/
 
@@ -99,19 +108,19 @@ namespace Orientable
 
 variable (g₁ m₁ g₂ m₂ : ℕ) (h₁ : g₁ ≠ 0 ∨ m₁ ≠ 0) (h₂ : g₂ ≠ 0 ∨ m₂ ≠ 0)
 
-/-- The segment of groups of a separating curve on the orientable surface of genus `g₁ + g₂` with
-`m₁ + m₂` boundary components: vertex groups `S⁺(g₁, m₁ + 1)` at `false` and `S⁺(g₂, m₂ + 1)` at
-`true`, edge group `ℤ`, and boundary maps `n ↦ q₁ ^ n` and `n ↦ q₂ ^ (-n)` onto the boundary
-subgroups of the last peripheral elements `q₁` and `q₂` of the two pieces. Neither piece is a disc,
-so that both maps are injective. -/
+/-- The segment of groups of a separating curve on the orientable surface of genus $`g_1 + g_2` with
+$`m_1 + m_2` boundary components: vertex groups $`S^+(g_1, m_1 + 1)` at {name}`false` and
+$`S^+(g_2, m_2 + 1)` at {name}`true`, edge group $`\mathbb{Z}`, and boundary maps $`n \mapsto q_1^n`
+and $`n \mapsto q_2^{-n}` onto the boundary subgroups of the last peripheral elements $`q_1` and
+$`q_2` of the two pieces. Neither piece is a disc, so that both maps are injective. -/
 abbrev separatingSegment : GraphOfGroups.{0, 0, 0, 0} SerreGraph.segment :=
   segment (zpowersHom _ (peripheral g₁ (m₁ + 1) (Fin.last m₁)))
     (zpowersHom _ (peripheral g₂ (m₂ + 1) (Fin.last m₂))⁻¹)
     (zpowersHom_peripheral_injective (h₁.imp_right fun _ ↦ by omega) _)
     (zpowersHom_inv_peripheral_injective (h₂.imp_right fun _ ↦ by omega) _)
 
-/-- The boundary maps `segmentMaps` of `separatingSegment` are the maps `gluingMaps` amalgamated
-by `equivPushoutI`. -/
+/-- The boundary maps {name}`segmentMaps` of {name}`separatingSegment` are the maps
+{name}`gluingMaps` amalgamated by {name}`equivPushoutI`. -/
 private theorem segmentMaps_eq_gluingMaps :
     segmentMaps (zpowersHom _ (peripheral g₁ (m₁ + 1) (Fin.last m₁)))
         (zpowersHom _ (peripheral g₂ (m₂ + 1) (Fin.last m₂))⁻¹)
@@ -125,14 +134,14 @@ private theorem segmentMaps_eq_gluingMaps :
 
 variable {T : Set SerreGraph.segment.E}
 
-/-- `TauCeti.GraphOfGroups.π₁Tree.equivPushoutI` for `separatingSegment`, transported along
-`segmentMaps_eq_gluingMaps` to the amalgam of `equivPushoutI`. -/
+/-- {name}`TauCeti.GraphOfGroups.π₁Tree.equivPushoutI` for {name}`separatingSegment`, transported
+along {name}`segmentMaps_eq_gluingMaps` to the amalgam of {name}`equivPushoutI`. -/
 private noncomputable def π₁TreeEquivPushoutI (hT : T.Nonempty) :
     π₁Tree (separatingSegment g₁ m₁ g₂ m₂ h₁ h₂) T ≃* Monoid.PushoutI (gluingMaps g₁ m₁ g₂ m₂) :=
   (π₁Tree.equivPushoutI _ _ _ _ hT).trans
     (MulEquiv.cast (M := Monoid.PushoutI) (segmentMaps_eq_gluingMaps g₁ m₁ g₂ m₂ h₁ h₂))
 
-/-- `π₁TreeEquivPushoutI` is the identity on the vertex groups. -/
+/-- {name}`π₁TreeEquivPushoutI` is the identity on the vertex groups. -/
 @[simp]
 private theorem π₁TreeEquivPushoutI_symm_of (hT : T.Nonempty) (b : Bool)
     (x : GluingFactor g₁ m₁ g₂ m₂ b) :
@@ -145,11 +154,11 @@ private theorem π₁TreeEquivPushoutI_symm_of (hT : T.Nonempty) (b : Bool)
   exact (congrArg (MulEquiv.cast (M := Monoid.PushoutI) h) (π₁Tree.equivPushoutI_of hT b x)).trans
     ((cast_eq_iff_heq ..).2 (congr_arg_heq (fun φ ↦ Monoid.PushoutI.of (φ := φ) b x) h))
 
-/-- **Cutting along a separating curve, as a graph of groups.** The orientable surface group
-`S⁺(g₁ + g₂, m₁ + m₂)` is the fundamental group of the segment of groups `separatingSegment`,
-relative to any nonempty set of darts. It is `equivPushoutI` followed by the identification
-`TauCeti.GraphOfGroups.π₁Tree.equivPushoutI` of the amalgam `S⁺(g₁, m₁ + 1) ∗_ℤ S⁺(g₂, m₂ + 1)`
-with the fundamental group of the segment. -/
+/-- *Cutting along a separating curve, as a graph of groups.* The orientable surface group
+$`S^+(g_1 + g_2, m_1 + m_2)` is the fundamental group of the segment of groups
+{name}`separatingSegment`, relative to any nonempty set of darts. It is {name}`equivPushoutI`
+followed by the identification {name}`TauCeti.GraphOfGroups.π₁Tree.equivPushoutI` of the amalgam
+$`S^+(g_1, m_1 + 1) *_{\mathbb{Z}} S^+(g_2, m_2 + 1)` with the fundamental group of the segment. -/
 noncomputable def equivπ₁TreeSeparatingSegment (hT : T.Nonempty) :
     Orientable (g₁ + g₂) (m₁ + m₂) ≃* π₁Tree (separatingSegment g₁ m₁ g₂ m₂ h₁ h₂) T :=
   (equivPushoutI g₁ m₁ g₂ m₂).trans (π₁TreeEquivPushoutI g₁ m₁ g₂ m₂ h₁ h₂ hT).symm
@@ -172,9 +181,9 @@ theorem equivπ₁TreeSeparatingSegment_b_castAdd (i : Fin g₁) :
       π₁Tree.of (𝔸 := separatingSegment g₁ m₁ g₂ m₂ h₁ h₂) T false (b g₁ (m₁ + 1) i) := by
   simp [equivπ₁TreeSeparatingSegment]
 
-/-- The handle generator `a_{g₁ + i}` goes to `P a''ᵢ P⁻¹`, where `a''ᵢ` is the generator of the
-second piece and `P = p'₁ ⋯ p'_{m₁}` is the product of the remaining peripheral elements of the
-first piece. -/
+/-- The handle generator $`a_{g_1 + i}` goes to $`P a''_i P^{-1}`, where $`a''_i` is the generator
+of the second piece and $`P = p'_1 \cdots p'_{m_1}` is the product of the remaining peripheral
+elements of the first piece. -/
 @[simp]
 theorem equivπ₁TreeSeparatingSegment_a_natAdd (i : Fin g₂) :
     DFunLike.coe (F := no_index _) (α := no_index _)
@@ -187,8 +196,8 @@ theorem equivπ₁TreeSeparatingSegment_a_natAdd (i : Fin g₂) :
           (List.ofFn fun j : Fin m₁ ↦ peripheral g₁ (m₁ + 1) j.castSucc).prod)⁻¹ := by
   simp [equivπ₁TreeSeparatingSegment]
 
-/-- The handle generator `b_{g₁ + i}` goes to `P b''ᵢ P⁻¹`, where `b''ᵢ` is the generator of the
-second piece and `P = p'₁ ⋯ p'_{m₁}`. -/
+/-- The handle generator $`b_{g_1 + i}` goes to $`P b''_i P^{-1}`, where $`b''_i` is the generator
+of the second piece and $`P = p'_1 \cdots p'_{m_1}`. -/
 @[simp]
 theorem equivπ₁TreeSeparatingSegment_b_natAdd (i : Fin g₂) :
     DFunLike.coe (F := no_index _) (α := no_index _)
@@ -201,7 +210,7 @@ theorem equivπ₁TreeSeparatingSegment_b_natAdd (i : Fin g₂) :
           (List.ofFn fun j : Fin m₁ ↦ peripheral g₁ (m₁ + 1) j.castSucc).prod)⁻¹ := by
   simp [equivπ₁TreeSeparatingSegment]
 
-/-- The first `m₁` peripheral elements are the remaining peripheral elements of the first
+/-- The first {lean}`m₁` peripheral elements are the remaining peripheral elements of the first
 piece. -/
 @[simp]
 theorem equivπ₁TreeSeparatingSegment_peripheral_castAdd (j : Fin m₁) :
@@ -212,7 +221,7 @@ theorem equivπ₁TreeSeparatingSegment_peripheral_castAdd (j : Fin m₁) :
         (peripheral g₁ (m₁ + 1) j.castSucc) := by
   simp [equivπ₁TreeSeparatingSegment]
 
-/-- The last `m₂` peripheral elements are the remaining peripheral elements of the second
+/-- The last {lean}`m₂` peripheral elements are the remaining peripheral elements of the second
 piece. -/
 @[simp]
 theorem equivπ₁TreeSeparatingSegment_peripheral_natAdd (j : Fin m₂) :
@@ -223,8 +232,12 @@ theorem equivπ₁TreeSeparatingSegment_peripheral_natAdd (j : Fin m₂) :
         (peripheral g₂ (m₂ + 1) j.castSucc) := by
   simp [equivπ₁TreeSeparatingSegment]
 
-/-- On the first vertex group the inverse isomorphism is that of `equivPushoutI`, whose values on
-the generators are given by the `equivPushoutI_symm_of_false_*` lemmas. -/
+/-- On the first vertex group the inverse isomorphism is that of {name}`equivPushoutI`, whose values
+on the generators are given by
+{name}`equivPushoutI_symm_of_false_a`,
+{name}`equivPushoutI_symm_of_false_b`,
+{name}`equivPushoutI_symm_of_false_peripheral_castSucc` and
+{name}`equivPushoutI_symm_of_false_peripheral_last`. -/
 @[simp]
 theorem equivπ₁TreeSeparatingSegment_symm_of_false (x : Orientable g₁ (m₁ + 1)) :
     DFunLike.coe (F := no_index _)
@@ -235,8 +248,12 @@ theorem equivπ₁TreeSeparatingSegment_symm_of_false (x : Orientable g₁ (m₁
   rw [MulEquiv.symm_apply_eq]
   simp [equivπ₁TreeSeparatingSegment]
 
-/-- On the second vertex group the inverse isomorphism is that of `equivPushoutI`, whose values on
-the generators are given by the `equivPushoutI_symm_of_true_*` lemmas. -/
+/-- On the second vertex group the inverse isomorphism is that of {name}`equivPushoutI`, whose
+values on the generators are given by
+{name}`equivPushoutI_symm_of_true_a`,
+{name}`equivPushoutI_symm_of_true_b`,
+{name}`equivPushoutI_symm_of_true_peripheral_castSucc` and
+{name}`equivPushoutI_symm_of_true_peripheral_last`. -/
 @[simp]
 theorem equivπ₁TreeSeparatingSegment_symm_of_true (x : Orientable g₂ (m₂ + 1)) :
     DFunLike.coe (F := no_index _)
@@ -247,10 +264,10 @@ theorem equivπ₁TreeSeparatingSegment_symm_of_true (x : Orientable g₂ (m₂ 
   rw [MulEquiv.symm_apply_eq]
   simp [equivπ₁TreeSeparatingSegment]
 
-/-- **The peripheral structure of a surface cut along a separating curve.** The boundary
-subgroups `⟨pⱼ⟩` of `S⁺(g₁ + g₂, m₁ + m₂)` correspond, under `equivπ₁TreeSeparatingSegment`, to
-the cyclic subgroups of the fundamental group generated by the remaining boundary elements of the
-two vertex groups, all but the two sides of the cut curve. -/
+/-- *The peripheral structure of a surface cut along a separating curve.* The boundary subgroups
+$`\langle p_j\rangle` of $`S^+(g_1 + g_2, m_1 + m_2)` correspond, under
+{name}`equivπ₁TreeSeparatingSegment`, to the cyclic subgroups of the fundamental group generated by
+the remaining boundary elements of the two vertex groups, all but the two sides of the cut curve. -/
 theorem range_map_zpowers_peripheral_equivπ₁TreeSeparatingSegment :
     Set.range (fun j ↦ (Subgroup.zpowers (peripheral (g₁ + g₂) (m₁ + m₂) j)).map
         (equivπ₁TreeSeparatingSegment g₁ m₁ g₂ m₂ h₁ h₂ hT).toMonoidHom) =
@@ -271,9 +288,10 @@ theorem range_map_zpowers_peripheral_equivπ₁TreeSeparatingSegment :
     · exact ⟨Fin.castAdd m₂ j, by simp⟩
     · exact ⟨Fin.natAdd m₁ j, by simp⟩
 
-/-- **`S⁺(2, 0)` as the fundamental group of the segment `S⁺(1, 1) — ℤ — S⁺(1, 1)`.** The boundary
-curve of the first one-holed torus, the image of the edge group, is the separating curve
-`[b₁, a₁]` of the closed surface of genus two. -/
+/-- *$`S^+(2, 0)` as the fundamental group of the segment
+$`S^+(1, 1) \text{ --- } \mathbb{Z} \text{ --- } S^+(1, 1)`.* The boundary curve of the first
+one-holed torus, the image of the edge group, is the separating curve $`[b_1, a_1]` of the closed
+surface of genus two. -/
 theorem equivπ₁TreeSeparatingSegment_symm_of_false_peripheral_genusTwo (hT : T.Nonempty) :
     (equivπ₁TreeSeparatingSegment 1 0 1 0 (.inl one_ne_zero) (.inl one_ne_zero) hT).symm
         (π₁Tree.of T false (peripheral 1 1 0)) =
@@ -282,9 +300,10 @@ theorem equivπ₁TreeSeparatingSegment_symm_of_false_peripheral_genusTwo (hT : 
     ← Monoid.PushoutI.of_apply_eq_base _ false]
   simp
 
-/-- **`S⁺(2, 0)` along `[a₁, b₁] = [b₂, a₂]`.** In the fundamental group of the segment of two
-one-holed tori `S⁺(1, 1)`, glued along their boundary curves with opposite orientations, the
-commutator `[a₁, b₁]` of the first vertex group equals the commutator `[b₂, a₂]` of the second. -/
+/-- *$`S^+(2, 0)` along $`[a_1, b_1] = [b_2, a_2]`.* In the fundamental group of the segment of two
+one-holed tori $`S^+(1, 1)`, glued along their boundary curves with opposite orientations, the
+commutator $`[a_1, b_1]` of the first vertex group equals the commutator $`[b_2, a_2]` of the
+second. -/
 theorem π₁Tree_of_false_inv_a_mul_inv_b_mul_a_mul_b_genusTwo (hT : T.Nonempty) :
     π₁Tree.of (𝔸 := separatingSegment 1 0 1 0 (.inl one_ne_zero) (.inl one_ne_zero)) T false
         ((a 1 1 0)⁻¹ * (b 1 1 0)⁻¹ * a 1 1 0 * b 1 1 0) =
@@ -297,31 +316,31 @@ theorem π₁Tree_of_false_inv_a_mul_inv_b_mul_a_mul_b_genusTwo (hT : T.Nonempty
 
 variable (g m : ℕ)
 
-/-- The loop of groups of a non-separating curve on the orientable surface of genus `g + 1` with
-`m` boundary components: vertex group `S⁺(g, m + 2)`, edge group `ℤ`, and boundary maps
-`curveFst` and `curveSnd` onto the boundary subgroups of the last two peripheral elements, the
-two sides of the curve. -/
+/-- The loop of groups of a non-separating curve on the orientable surface of genus $`g + 1` with
+{lean}`m` boundary components: vertex group $`S^+(g, m + 2)`, edge group $`\mathbb{Z}`, and boundary
+maps {name}`curveFst` and {name}`curveSnd` onto the boundary subgroups of the last two peripheral
+elements, the two sides of the curve. -/
 abbrev nonseparatingLoop : GraphOfGroups.{0, 0, 0, 0} (SerreGraph.rose Unit) :=
   loop (curveFst g m) (curveSnd g m) (curveFst_injective g m) (curveSnd_injective g m)
 
-/-- **Cutting along a non-separating curve, as a graph of groups.** The orientable surface group
-`S⁺(g + 1, m)` is the fundamental group of the loop of groups `nonseparatingLoop`, relative to
-its maximal tree `∅`: `equivHNNExtension` followed by the identification of the HNN extension
-with the fundamental group of the loop. -/
+/-- *Cutting along a non-separating curve, as a graph of groups.* The orientable surface group
+$`S^+(g + 1, m)` is the fundamental group of the loop of groups {name}`nonseparatingLoop`, relative
+to its maximal tree $`\emptyset`: {name}`equivHNNExtension` followed by the identification of the
+HNN extension with the fundamental group of the loop. -/
 noncomputable def equivπ₁TreeNonseparatingLoop :
     Orientable (g + 1) m ≃* π₁Tree (nonseparatingLoop g m) ∅ :=
   (equivHNNExtension g m).trans (π₁Tree.equivHNNExtension _ _ _ _).symm
 
 variable {g m}
 
-/-- The first generator `a₁` of the cut handle goes to the dart `((), false)`, the stable letter of
-the HNN extension. -/
+/-- The first generator $`a_1` of the cut handle goes to the dart {lean}`((), false)`, the stable
+letter of the HNN extension. -/
 @[simp]
 theorem equivπ₁TreeNonseparatingLoop_a_zero :
     equivπ₁TreeNonseparatingLoop g m (a (g + 1) m 0) = π₁Tree.edge ∅ ((), false) := by
   simp [equivπ₁TreeNonseparatingLoop]
 
-/-- The second generator `b₁` of the cut handle, the non-separating curve, goes to the last
+/-- The second generator $`b_1` of the cut handle, the non-separating curve, goes to the last
 peripheral element of the vertex group. -/
 @[simp]
 theorem equivπ₁TreeNonseparatingLoop_b_zero :
@@ -341,7 +360,7 @@ theorem equivπ₁TreeNonseparatingLoop_b_succ (i : Fin g) :
       π₁Tree.of (𝔸 := nonseparatingLoop g m) ∅ () (b g (m + 2) i) := by
   simp [equivπ₁TreeNonseparatingLoop]
 
-/-- The peripheral elements of `S⁺(g + 1, m)` are the remaining peripheral elements of the vertex
+/-- The peripheral elements of $`S^+(g + 1, m)` are the remaining peripheral elements of the vertex
 group. -/
 @[simp]
 theorem equivπ₁TreeNonseparatingLoop_peripheral (j : Fin m) :
@@ -349,8 +368,13 @@ theorem equivπ₁TreeNonseparatingLoop_peripheral (j : Fin m) :
       π₁Tree.of (𝔸 := nonseparatingLoop g m) ∅ () (peripheral g (m + 2) j.castSucc.castSucc) := by
   simp [equivπ₁TreeNonseparatingLoop]
 
-/-- On the vertex group the inverse isomorphism is that of `equivHNNExtension`, whose values on
-the generators are given by the `equivHNNExtension_symm_of_*` lemmas. -/
+/-- On the vertex group the inverse isomorphism is that of {name}`equivHNNExtension`, whose values
+on the generators are given by
+{name}`equivHNNExtension_symm_of_a`,
+{name}`equivHNNExtension_symm_of_b`,
+{name}`equivHNNExtension_symm_of_peripheral_castSucc_castSucc`,
+{name}`equivHNNExtension_symm_of_peripheral_castSucc_last` and
+{name}`equivHNNExtension_symm_of_peripheral_last`. -/
 @[simp]
 theorem equivπ₁TreeNonseparatingLoop_symm_of (x : Orientable g (m + 2)) :
     (equivπ₁TreeNonseparatingLoop g m).symm (π₁Tree.of (𝔸 := nonseparatingLoop g m) ∅ () x) =
@@ -362,10 +386,10 @@ theorem equivπ₁TreeNonseparatingLoop_symm_edge_false :
     (equivπ₁TreeNonseparatingLoop g m).symm (π₁Tree.edge ∅ ((), false)) = a (g + 1) m 0 := by
   simp [equivπ₁TreeNonseparatingLoop]
 
-/-- **The peripheral structure of a surface cut along a non-separating curve.** The boundary
-subgroups `⟨pⱼ⟩` of `S⁺(g + 1, m)` correspond, under `equivπ₁TreeNonseparatingLoop`, to the cyclic
-subgroups generated by the boundary elements of the vertex group other than the two sides of the
-cut curve. -/
+/-- *The peripheral structure of a surface cut along a non-separating curve.* The boundary subgroups
+$`\langle p_j\rangle` of $`S^+(g + 1, m)` correspond, under {name}`equivπ₁TreeNonseparatingLoop`, to
+the cyclic subgroups generated by the boundary elements of the vertex group other than the two sides
+of the cut curve. -/
 theorem range_map_zpowers_peripheral_equivπ₁TreeNonseparatingLoop :
     Set.range (fun j ↦ (Subgroup.zpowers (peripheral (g + 1) m j)).map
         (equivπ₁TreeNonseparatingLoop g m).toMonoidHom) =
@@ -375,10 +399,10 @@ theorem range_map_zpowers_peripheral_equivπ₁TreeNonseparatingLoop :
   ext H
   simp [MonoidHom.map_zpowers]
 
-/-- **`S⁺(2, 0)` as the fundamental group of a loop on `S⁺(1, 2) ≅ F₃`.** In the fundamental group
-of `nonseparatingLoop 1 0`, onto which `equivπ₁TreeNonseparatingLoop 1 0` maps `S⁺(2, 0)`, the
-dart `((), false)` conjugates `p₁` to `[a, b] p₁`; the vertex group `S⁺(1, 2)` is free on
-`a, b, p₁` (`TauCeti.SurfaceGroup.Orientable.freeBasis`). -/
+/-- *$`S^+(2, 0)` as the fundamental group of a loop on $`S^+(1, 2) \cong F_3`.* In the fundamental
+group of {lean}`nonseparatingLoop 1 0`, onto which {lean}`equivπ₁TreeNonseparatingLoop 1 0` maps
+$`S^+(2, 0)`, the dart {lean}`((), false)` conjugates $`p_1` to $`[a, b] p_1`; the vertex group
+$`S^+(1, 2)` is free on $`a, b, p_1` ({name}`TauCeti.SurfaceGroup.Orientable.freeBasis`). -/
 theorem edge_mul_of_peripheral_mul_inv_edge_genusTwo :
     π₁Tree.edge ∅ ((), false) * π₁Tree.of (𝔸 := nonseparatingLoop 1 0) ∅ () (peripheral 1 2 0) *
         (π₁Tree.edge ∅ ((), false))⁻¹ =
@@ -397,11 +421,11 @@ namespace Nonorientable
 
 variable (g₁ m₁ g₂ m₂ : ℕ) (h₁ : g₁ ≠ 0 ∨ m₁ ≠ 0) (h₂ : g₂ ≠ 0 ∨ m₂ ≠ 0)
 
-/-- The segment of groups of a separating curve on the nonorientable surface `S⁻(g₁ + g₂, m₁ + m₂)`:
-vertex groups `S⁻(g₁, m₁ + 1)` at `false` and `S⁻(g₂, m₂ + 1)` at `true`, edge group `ℤ`, and
-boundary maps `n ↦ q₁ ^ n` and `n ↦ q₂ ^ (-n)` onto the boundary subgroups of the last
-peripheral elements `q₁` and `q₂` of the two pieces. Neither piece is a disc, so that both maps
-are injective. -/
+/-- The segment of groups of a separating curve on the nonorientable surface
+$`S^-(g_1 + g_2, m_1 + m_2)`: vertex groups $`S^-(g_1, m_1 + 1)` at {name}`false` and
+$`S^-(g_2, m_2 + 1)` at {name}`true`, edge group $`\mathbb{Z}`, and boundary maps $`n \mapsto q_1^n`
+and $`n \mapsto q_2^{-n}` onto the boundary subgroups of the last peripheral elements $`q_1` and
+$`q_2` of the two pieces. Neither piece is a disc, so that both maps are injective. -/
 abbrev separatingSegment : GraphOfGroups.{0, 0, 0, 0} SerreGraph.segment :=
   segment (zpowersHom _ (peripheral g₁ (m₁ + 1) (Fin.last m₁)))
     (zpowersHom _ (peripheral g₂ (m₂ + 1) (Fin.last m₂))⁻¹)
@@ -410,12 +434,12 @@ abbrev separatingSegment : GraphOfGroups.{0, 0, 0, 0} SerreGraph.segment :=
 
 variable {T : Set SerreGraph.segment.E}
 
-/-- The vertex group `S⁻(g₁, m₁ + 1)` of `separatingSegment` in its fundamental group. -/
+/-- The vertex group $`S^-(g_1, m_1 + 1)` of {name}`separatingSegment` in its fundamental group. -/
 private noncomputable def ofFst :
     Nonorientable g₁ (m₁ + 1) →* π₁Tree (separatingSegment g₁ m₁ g₂ m₂ h₁ h₂) T :=
   π₁Tree.of (𝔸 := separatingSegment g₁ m₁ g₂ m₂ h₁ h₂) T false
 
-/-- The vertex group `S⁻(g₂, m₂ + 1)` of `separatingSegment` in its fundamental group. -/
+/-- The vertex group $`S^-(g_2, m_2 + 1)` of {name}`separatingSegment` in its fundamental group. -/
 private noncomputable def ofSnd :
     Nonorientable g₂ (m₂ + 1) →* π₁Tree (separatingSegment g₁ m₁ g₂ m₂ h₁ h₂) T :=
   π₁Tree.of (𝔸 := separatingSegment g₁ m₁ g₂ m₂ h₁ h₂) T true
@@ -436,38 +460,38 @@ private theorem ofSnd_inv_peripheral_last (hT : T.Nonempty) :
     π₁Tree.of_true_eq_of_false hT _
   simpa using h
 
-/-- The product `p₁ ⋯ p_{m₁}` of the peripheral elements of the first piece other than the cut
-one. -/
+/-- The product $`p_1 \cdots p_{m_1}` of the peripheral elements of the first piece other than the
+cut one. -/
 private abbrev boundaryProd : Nonorientable g₁ (m₁ + 1) :=
   (List.ofFn fun j : Fin m₁ ↦ peripheral g₁ (m₁ + 1) j.castSucc).prod
 
-/-- The product `p₁ ⋯ p_{m₁}` of the peripheral elements of `S⁻(g₁ + g₂, m₁ + m₂)` coming from the
-first piece. -/
+/-- The product $`p_1 \cdots p_{m_1}` of the peripheral elements of $`S^-(g_1 + g_2, m_1 + m_2)`
+coming from the first piece. -/
 private abbrev boundaryProd' : Nonorientable (g₁ + g₂) (m₁ + m₂) :=
   (List.ofFn fun j : Fin m₁ ↦ peripheral (g₁ + g₂) (m₁ + m₂) (Fin.castAdd m₂ j)).prod
 
-/-- The word `c₁² ⋯ c_{g₁}² p₁ ⋯ p_{m₁}` of the first piece in `S⁻(g₁ + g₂, m₁ + m₂)`: the inverse
-of the separating curve. -/
+/-- The word $`c_1^2 \cdots c_{g_1}^2 p_1 \cdots p_{m_1}` of the first piece in
+$`S^-(g_1 + g_2, m_1 + m_2)`: the inverse of the separating curve. -/
 private abbrev firstWord : Nonorientable (g₁ + g₂) (m₁ + m₂) :=
   nonorientableWord (fun i ↦ c (g₁ + g₂) (m₁ + m₂) (Fin.castAdd g₂ i))
     fun j ↦ peripheral (g₁ + g₂) (m₁ + m₂) (Fin.castAdd m₂ j)
 
-/-- The word of the second piece in `S⁻(g₁ + g₂, m₁ + m₂)`, in the crosscap elements
-`P⁻¹ c_{g₁ + i} P` for `P = p₁ ⋯ p_{m₁}`. -/
+/-- The word of the second piece in $`S^-(g_1 + g_2, m_1 + m_2)`, in the crosscap elements
+$`P^{-1} c_{g_1 + i} P` for $`P = p_1 \cdots p_{m_1}`. -/
 private abbrev secondWord : Nonorientable (g₁ + g₂) (m₁ + m₂) :=
   nonorientableWord
     (fun i ↦ (boundaryProd' g₁ m₁ g₂ m₂)⁻¹ * c (g₁ + g₂) (m₁ + m₂) (Fin.natAdd g₁ i) *
       boundaryProd' g₁ m₁ g₂ m₂)
     fun j ↦ peripheral (g₁ + g₂) (m₁ + m₂) (Fin.natAdd m₁ j)
 
-/-- The relation of `S⁻(g₁ + g₂, m₁ + m₂)` is the product of the words of the two pieces. -/
+/-- The relation of $`S^-(g_1 + g_2, m_1 + m_2)` is the product of the words of the two pieces. -/
 private theorem firstWord_mul_secondWord :
     firstWord g₁ m₁ g₂ m₂ * secondWord g₁ m₁ g₂ m₂ = 1 := by
   rw [firstWord, secondWord, nonorientableWord_mul_nonorientableWord]
   simp only [mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one, Fin.append_castAdd_natAdd]
   exact nonorientableWord_c_peripheral _ _
 
-/-- The map `S⁻(g₁ + g₂, m₁ + m₂) → π₁(separatingSegment)`. -/
+/-- The map $`S^-(g_1 + g_2, m_1 + m_2) \to \pi_1` of {name}`separatingSegment`. -/
 private noncomputable def toπ₁Tree (hT : T.Nonempty) :
     Nonorientable (g₁ + g₂) (m₁ + m₂) →* π₁Tree (separatingSegment g₁ m₁ g₂ m₂ h₁ h₂) T :=
   lift
@@ -485,27 +509,28 @@ private noncomputable def toπ₁Tree (hT : T.Nonempty) :
       nonorientableWord_peripheral_castSucc, ofSnd_inv_peripheral_last g₁ m₁ g₂ m₂ h₁ h₂ hT,
       ← map_mul, inv_mul_cancel, map_one]
 
-/-- The map `S⁻(g₁, m₁ + 1) → S⁻(g₁ + g₂, m₁ + m₂)` of the first piece. -/
+/-- The map $`S^-(g_1, m_1 + 1) \to S^-(g_1 + g_2, m_1 + m_2)` of the first piece. -/
 private def ofFirst : Nonorientable g₁ (m₁ + 1) →* Nonorientable (g₁ + g₂) (m₁ + m₂) :=
   lift (fun i ↦ c _ _ (Fin.castAdd g₂ i))
     (Fin.snoc (α := fun _ ↦ Nonorientable (g₁ + g₂) (m₁ + m₂))
       (fun j ↦ peripheral _ _ (Fin.castAdd m₂ j)) (firstWord g₁ m₁ g₂ m₂)⁻¹)
     (by rw [nonorientableWord_snoc, mul_inv_cancel])
 
-/-- The map `S⁻(g₂, m₂ + 1) → S⁻(g₁ + g₂, m₁ + m₂)` of the second piece. -/
+/-- The map $`S^-(g_2, m_2 + 1) \to S^-(g_1 + g_2, m_1 + m_2)` of the second piece. -/
 private def ofSecond : Nonorientable g₂ (m₂ + 1) →* Nonorientable (g₁ + g₂) (m₁ + m₂) :=
   lift (fun i ↦ (boundaryProd' g₁ m₁ g₂ m₂)⁻¹ * c _ _ (Fin.natAdd g₁ i) * boundaryProd' g₁ m₁ g₂ m₂)
     (Fin.snoc (α := fun _ ↦ Nonorientable (g₁ + g₂) (m₁ + m₂))
       (fun j ↦ peripheral _ _ (Fin.natAdd m₁ j)) (secondWord g₁ m₁ g₂ m₂)⁻¹)
     (by rw [nonorientableWord_snoc, mul_inv_cancel])
 
-/-- The two sides of the cut curve agree in `S⁻(g₁ + g₂, m₁ + m₂)`. -/
+/-- The two sides of the cut curve agree in $`S^-(g_1 + g_2, m_1 + m_2)`. -/
 private theorem ofSecond_zpowersHom_inv (n : Multiplicative ℤ) :
     ofSecond g₁ m₁ g₂ m₂ (zpowersHom _ (peripheral g₂ (m₂ + 1) (Fin.last m₂))⁻¹ n) =
       ofFirst g₁ m₁ g₂ m₂ (zpowersHom _ (peripheral g₁ (m₁ + 1) (Fin.last m₁)) n) := by
   simp [ofFirst, ofSecond, ← eq_inv_of_mul_eq_one_left (firstWord_mul_secondWord g₁ m₁ g₂ m₂)]
 
-/-- The map `π₁(separatingSegment) → S⁻(g₁ + g₂, m₁ + m₂)`, trivial on the darts. -/
+/-- The map $`\pi_1` of {name}`separatingSegment` $`\to S^-(g_1 + g_2, m_1 + m_2)`, trivial on the
+darts. -/
 private noncomputable def ofπ₁Tree :
     π₁Tree (separatingSegment g₁ m₁ g₂ m₂ h₁ h₂) T →* Nonorientable (g₁ + g₂) (m₁ + m₂) :=
   π₁Tree.lift
@@ -599,14 +624,14 @@ private theorem toπ₁Tree_comp_ofSecond (hT : T.Nonempty) :
 
 variable (g₁ m₁ g₂ m₂ h₁ h₂)
 
-/-- **Cutting a nonorientable surface along a separating curve, as a graph of groups.** The
-nonorientable surface group `S⁻(g₁ + g₂, m₁ + m₂)` is the fundamental group of the segment of
-groups `separatingSegment`, relative to any nonempty set of darts.
+/-- *Cutting a nonorientable surface along a separating curve, as a graph of groups.* The
+nonorientable surface group $`S^-(g_1 + g_2, m_1 + m_2)` is the fundamental group of the segment of
+groups {name}`separatingSegment`, relative to any nonempty set of darts.
 
-Write `c, p` for the generators of `S⁻(g₁ + g₂, m₁ + m₂)`, `c', p'` for those of the first piece
-and `c'', p''` for those of the second. The isomorphism sends `cᵢ` to `c'ᵢ` for `i ≤ g₁`,
-`c_{g₁ + i}` to `P c''ᵢ P⁻¹` with `P = p'₁ ⋯ p'_{m₁}`, and the peripheral elements `pⱼ` and
-`p_{m₁ + j}` to `p'ⱼ` and `p''ⱼ`. -/
+Write $`c, p` for the generators of $`S^-(g_1 + g_2, m_1 + m_2)`, $`c', p'` for those of the first
+piece and $`c'', p''` for those of the second. The isomorphism sends $`c_i` to $`c'_i` for
+$`i \le g_1`, $`c_{g_1 + i}` to $`P c''_i P^{-1}` with $`P = p'_1 \cdots p'_{m_1}`, and the
+peripheral elements $`p_j` and $`p_{m_1 + j}` to $`p'_j` and $`p''_j`. -/
 noncomputable def equivπ₁TreeSeparatingSegment (hT : T.Nonempty) :
     Nonorientable (g₁ + g₂) (m₁ + m₂) ≃* π₁Tree (separatingSegment g₁ m₁ g₂ m₂ h₁ h₂) T :=
   MonoidHom.toMulEquiv (toπ₁Tree g₁ m₁ g₂ m₂ h₁ h₂ hT) (ofπ₁Tree g₁ m₁ g₂ m₂ h₁ h₂)
@@ -631,8 +656,8 @@ theorem equivπ₁TreeSeparatingSegment_c_castAdd (i : Fin g₁) :
       π₁Tree.of (𝔸 := separatingSegment g₁ m₁ g₂ m₂ h₁ h₂) T false (c g₁ (m₁ + 1) i) :=
   toπ₁Tree_c_castAdd hT i
 
-/-- The crosscap generator `c_{g₁ + i}` goes to `P c''ᵢ P⁻¹`, where `c''ᵢ` is the generator of the
-second piece and `P = p'₁ ⋯ p'_{m₁}`. -/
+/-- The crosscap generator $`c_{g_1 + i}` goes to $`P c''_i P^{-1}`, where $`c''_i` is the generator
+of the second piece and $`P = p'_1 \cdots p'_{m_1}`. -/
 @[simp]
 theorem equivπ₁TreeSeparatingSegment_c_natAdd (i : Fin g₂) :
     DFunLike.coe (F := no_index _) (α := no_index _)
@@ -680,8 +705,8 @@ theorem equivπ₁TreeSeparatingSegment_symm_of_false_peripheral_castSucc (j : F
       peripheral (g₁ + g₂) (m₁ + m₂) (Fin.castAdd m₂ j) :=
   (ofπ₁Tree_ofFst _ _ _ _ _ _ _).trans (by simp [ofFirst])
 
-/-- The crosscap generator `c''ᵢ` of the second piece is `P⁻¹ c_{g₁ + i} P` with
-`P = p₁ ⋯ p_{m₁}`. -/
+/-- The crosscap generator $`c''_i` of the second piece is $`P^{-1} c_{g_1 + i} P` with
+$`P = p_1 \cdots p_{m_1}`. -/
 @[simp]
 theorem equivπ₁TreeSeparatingSegment_symm_of_true_c (i : Fin g₂) :
     DFunLike.coe (F := no_index _)
@@ -713,8 +738,9 @@ theorem equivπ₁TreeSeparatingSegment_symm_of_true_peripheral_last :
   (ofπ₁Tree_ofSnd _ _ _ _ _ _ _).trans <| by
     simp [ofSecond, inv_eq_of_mul_eq_one_left (firstWord_mul_secondWord g₁ m₁ g₂ m₂)]
 
-/-- **The edge group is the separating curve.** The last boundary element of the first piece is
-the separating curve `(c₁² ⋯ c_{g₁}² p₁ ⋯ p_{m₁})⁻¹` of `S⁻(g₁ + g₂, m₁ + m₂)`. -/
+/-- *The edge group is the separating curve.* The last boundary element of the first piece is the
+separating curve $`(c_1^2 \cdots c_{g_1}^2 p_1 \cdots p_{m_1})^{-1}` of
+$`S^-(g_1 + g_2, m_1 + m_2)`. -/
 @[simp]
 theorem equivπ₁TreeSeparatingSegment_symm_of_false_peripheral_last :
     DFunLike.coe (F := no_index _)
@@ -725,9 +751,9 @@ theorem equivπ₁TreeSeparatingSegment_symm_of_false_peripheral_last :
         fun j ↦ peripheral (g₁ + g₂) (m₁ + m₂) (Fin.castAdd m₂ j))⁻¹ :=
   (ofπ₁Tree_ofFst _ _ _ _ _ _ _).trans (by simp [ofFirst])
 
-/-- **The peripheral structure of a nonorientable surface cut along a separating curve.** The
-boundary subgroups `⟨pⱼ⟩` of `S⁻(g₁ + g₂, m₁ + m₂)` correspond, under
-`equivπ₁TreeSeparatingSegment`, to the cyclic subgroups generated by the remaining boundary
+/-- *The peripheral structure of a nonorientable surface cut along a separating curve.* The
+boundary subgroups $`\langle p_j\rangle` of $`S^-(g_1 + g_2, m_1 + m_2)` correspond, under
+{name}`equivπ₁TreeSeparatingSegment`, to the cyclic subgroups generated by the remaining boundary
 elements of the two vertex groups. -/
 theorem range_map_zpowers_peripheral_equivπ₁TreeSeparatingSegment :
     Set.range (fun j ↦ (Subgroup.zpowers (peripheral (g₁ + g₂) (m₁ + m₂) j)).map
@@ -749,10 +775,10 @@ theorem range_map_zpowers_peripheral_equivπ₁TreeSeparatingSegment :
     · exact ⟨Fin.castAdd m₂ j, by simp⟩
     · exact ⟨Fin.natAdd m₁ j, by simp⟩
 
-/-- **The Klein bottle from two Möbius bands.** In the fundamental group of the segment of two
-Möbius bands `S⁻(1, 1)` (onto which `equivπ₁TreeSeparatingSegment 1 0 1 0` maps the Klein bottle
-group `S⁻(2, 0)`), the square of the core curve of the second band is the inverse of that of the
-first: `c₂² = c₁⁻²`. -/
+/-- *The Klein bottle from two Möbius bands.* In the fundamental group of the segment of two Möbius
+bands $`S^-(1, 1)` (onto which {lean}`equivπ₁TreeSeparatingSegment 1 0 1 0` maps the Klein bottle
+group $`S^-(2, 0)`), the square of the core curve of the second band is the inverse of that of the
+first: $`c_2^2 = c_1^{-2}`. -/
 theorem π₁Tree_of_true_c_sq_kleinBottle (hT : T.Nonempty) :
     π₁Tree.of (𝔸 := separatingSegment 1 0 1 0 (.inl one_ne_zero) (.inl one_ne_zero)) T true
         (c 1 1 0 ^ 2 : Nonorientable 1 1) =

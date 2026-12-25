@@ -9,20 +9,22 @@ public import TauCeti.InformationTheory.Coding.A2
 public import TauCeti.InformationTheory.Coding.Hexacode.D4
 public import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.CoordinatePower
 
+set_option doc.verso true
+
 /-!
 # Named codes in root-lattice discriminant groups
 
 The tetracode and ternary Golay code give quadratic Lagrangians in the discriminant groups of
-four and twelve orthogonal copies of the `A₂` root lattice. The hexacode gives one in the
-discriminant group of six orthogonal copies of the `D₄` root lattice. These subgroups live in
+four and twelve orthogonal copies of the $`A_2` root lattice. The hexacode gives one in the
+discriminant group of six orthogonal copies of the $`D_4` root lattice. These subgroups live in
 the actual discriminant groups of the lattice powers.
 
-The coordinate isometries are the composites of the root-alphabet identifications with the
-canonical discriminant isometry for a coordinate power. Thus ternary `1` maps to the
-fundamental-weight class, while quaternary `1`, `ω`, and `ω²` map to the vector, spinor, and
-cospinor classes respectively.
+The coordinate isometries are the composites of the root-alphabet identifications with the canonical
+discriminant isometry for a coordinate power. Thus ternary $`1` maps to the fundamental-weight
+class, while quaternary $`1`, $`\omega`, and $`\omega^2` map to the vector, spinor, and cospinor
+classes respectively.
 
-The coordinate conventions follow Conway and Sloane, *Sphere Packings, Lattices and Groups*,
+The coordinate conventions follow Conway and Sloane, _Sphere Packings, Lattices and Groups_,
 Chapter 4, §3 and Chapter 7, §§8–9.
 -/
 
@@ -35,7 +37,7 @@ open IntegralLattice
 variable {ι : Type*} [Fintype ι]
 
 /-- Transport a ternary additive code into the discriminant group of the orthogonal power
-of `A₂`. -/
+of $`A_2`. -/
 noncomputable def codeInTypeA2CoordinatePowerDiscriminant (C : AdditiveCode (ZMod 3) ι) :
     AddSubgroup ((typeARootLattice 2).coordinatePower ι).DiscriminantGroup :=
   C.map
@@ -52,7 +54,7 @@ theorem mem_codeInTypeA2CoordinatePowerDiscriminant_iff
   AddSubgroup.mem_map_equiv
     (f := ((typeADiscriminantQuadraticIsometry 2).coordinatePowerDiscriminant ι).toAddEquiv)
 
-/-- Transport to the `A₂` coordinate-power discriminant group preserves and reflects
+/-- Transport to the $`A_2` coordinate-power discriminant group preserves and reflects
 quadratic isotropy. -/
 @[simp]
 theorem isIsotropic_codeInTypeA2CoordinatePowerDiscriminant_iff
@@ -81,7 +83,7 @@ theorem isLagrangian_codeInTypeA2CoordinatePowerDiscriminant_iff
 namespace Tetracode
 
 /-- The tetracode gives a quadratic Lagrangian in the discriminant group of four
-orthogonal copies of the `A₂` root lattice. -/
+orthogonal copies of the $`A_2` root lattice. -/
 theorem isLagrangian_codeInTypeA2CoordinatePowerDiscriminant :
     (((typeARootLattice 2).coordinatePower (Fin 4)).discriminantQuadraticModule
       ((isEven_typeARootLattice 2).coordinatePower (Fin 4))).IsLagrangian
@@ -94,7 +96,7 @@ end Tetracode
 namespace TernaryGolay
 
 /-- The extended ternary Golay code gives a quadratic Lagrangian in the discriminant
-group of twelve orthogonal copies of the `A₂` root lattice. -/
+group of twelve orthogonal copies of the $`A_2` root lattice. -/
 theorem isLagrangian_codeInTypeA2CoordinatePowerDiscriminant :
     (((typeARootLattice 2).coordinatePower (Fin 12)).discriminantQuadraticModule
       ((isEven_typeARootLattice 2).coordinatePower (Fin 12))).IsLagrangian
@@ -107,7 +109,7 @@ end TernaryGolay
 variable {F : Type*} [Field F] [Finite F]
 
 /-- Transport a quaternary additive code into the discriminant group of an orthogonal
-power of the `D₄` root lattice. -/
+power of the $`D_4` root lattice. -/
 noncomputable def codeInTypeD4CoordinatePowerDiscriminant (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) (C : AdditiveCode F ι) :
     AddSubgroup ((checkerboardLattice 4).coordinatePower ι).DiscriminantGroup :=
@@ -128,7 +130,7 @@ theorem mem_codeInTypeD4CoordinatePowerDiscriminant_iff (hF : Nat.card F = 4) {�
     (f := ((typeD4QuaternaryDiscriminantQuadraticIsometry hF hω).coordinatePowerDiscriminant
       ι).toAddEquiv)
 
-/-- Transport to the `D₄` coordinate-power discriminant group preserves and reflects
+/-- Transport to the $`D_4` coordinate-power discriminant group preserves and reflects
 quadratic isotropy. -/
 @[simp]
 theorem isIsotropic_codeInTypeD4CoordinatePowerDiscriminant_iff
@@ -142,7 +144,7 @@ theorem isIsotropic_codeInTypeD4CoordinatePowerDiscriminant_iff
   exact FiniteQuadraticModule.Isometry.isIsotropic_map_iff
     ((typeD4QuaternaryDiscriminantQuadraticIsometry hF hω).coordinatePowerDiscriminant ι) C
 
-/-- A quaternary code is a quadratic Lagrangian in the actual `D₄` coordinate-power discriminant
+/-- A quaternary code is a quadratic Lagrangian in the actual $`D_4` coordinate-power discriminant
 group exactly when it is one in the quaternary coordinate alphabet. -/
 @[simp]
 theorem isLagrangian_codeInTypeD4CoordinatePowerDiscriminant_iff
@@ -159,7 +161,7 @@ theorem isLagrangian_codeInTypeD4CoordinatePowerDiscriminant_iff
 namespace Hexacode
 
 /-- The hexacode gives a quadratic Lagrangian in the discriminant group of six
-orthogonal copies of the `D₄` root lattice. The root used for the coordinate isometry
+orthogonal copies of the $`D_4` root lattice. The root used for the coordinate isometry
 may differ from the root used to define the code. -/
 theorem isLagrangian_codeInTypeD4CoordinatePowerDiscriminant (hF : Nat.card F = 4) {ω ω' : F}
     (hω : ω ^ 2 + ω + 1 = 0) (hω' : ω' ^ 2 + ω' + 1 = 0) :

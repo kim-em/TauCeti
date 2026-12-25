@@ -6,33 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.InformationTheory.Coding.Elementary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates of the single-parity-check code
 
-A word of the single-parity-check code `TauCeti.singleParityCheckCode R ι` is determined by its
-coordinates other than one coordinate `q`: the coordinate at `q` is minus the sum of the others.
-Over a ring, restriction to the coordinates other than `q` is a linear equivalence of the code
-onto `{i // i ≠ q} → R`. A relabelling of the coordinates carries the code onto the code.
+A word of the single-parity-check code {forward_lean}`TauCeti.singleParityCheckCode R ι` is
+determined by its coordinates other than one coordinate $`q`: the coordinate at $`q` is minus the
+sum of the others.
+Over a ring, restriction to the coordinates other than $`q` is a linear equivalence of the code onto
+{forward_lean}`{i // i ≠ q} → R`. A relabelling of the coordinates carries the code onto the code.
 
 ## Main definitions
 
-* `TauCeti.singleParityCheckCodeEquiv`: restriction to the coordinates other than `q`, as a
-  linear equivalence onto `{i // i ≠ q} → R`.
+* {forward}`TauCeti.singleParityCheckCodeEquiv`: restriction to the coordinates other than $`q`, as
+  a linear equivalence onto {forward_lean}`{i // i ≠ q} → R`.
 
 ## Main statements
 
-* `TauCeti.singleParityCheckCodeEquiv_symm_apply_self` and
-  `TauCeti.singleParityCheckCodeEquiv_symm_apply_of_ne`: the inverse of
-  `TauCeti.singleParityCheckCodeEquiv` puts minus the sum of the supplied coordinates at `q` and
-  keeps the supplied coordinate at `i ≠ q`.
+* {forward}`TauCeti.singleParityCheckCodeEquiv_symm_apply_self` and
+  {forward}`TauCeti.singleParityCheckCodeEquiv_symm_apply_of_ne`: the inverse of
+  {forward}`TauCeti.singleParityCheckCodeEquiv` puts minus the sum of the supplied coordinates at
+  $`q` and keeps the supplied coordinate at $`i \ne q`.
 
-* `TauCeti.map_funCongrLeft_singleParityCheckCode`: a relabelling of the coordinates carries the
-  single-parity-check code onto the single-parity-check code.
+* {forward}`TauCeti.map_funCongrLeft_singleParityCheckCode`: a relabelling of the coordinates
+  carries the single-parity-check code onto the single-parity-check code.
 
 ## References
 
-W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
 Press (2003), §§1.2–1.4, for the single-parity-check code.
 -/
 
@@ -44,8 +48,9 @@ open Finset
 
 variable (R : Type*) {ι κ : Type*} [Fintype ι]
 
-/-- Relabelling the coordinates along a bijection `e : ι ≃ κ` carries the single-parity-check
-code of length `ι` onto the single-parity-check code of length `κ`. -/
+/-- Relabelling the coordinates along a bijection $`e : \iota \simeq \kappa` carries the
+single-parity-check code of length {lean}`ι` onto the single-parity-check code of length {lean}`κ`.
+-/
 theorem map_funCongrLeft_singleParityCheckCode [Semiring R] [Fintype κ] (e : ι ≃ κ) :
     (singleParityCheckCode R ι).map
         (LinearEquiv.funCongrLeft R R e.symm : (ι → R) →ₗ[R] κ → R) =
@@ -56,9 +61,9 @@ theorem map_funCongrLeft_singleParityCheckCode [Semiring R] [Fintype κ] (e : ι
 
 variable [Ring R] [DecidableEq ι]
 
-/-- Restriction to the coordinates other than `q` is a linear equivalence of the
-single-parity-check code onto `{i // i ≠ q} → R`. The inverse puts minus the sum of the other
-coordinates at `q`. -/
+/-- Restriction to the coordinates other than {lean}`q` is a linear equivalence of the
+single-parity-check code onto {lean}`{i // i ≠ q} → R`. The inverse puts minus the sum of the other
+coordinates at {lean}`q`. -/
 def singleParityCheckCodeEquiv (q : ι) : singleParityCheckCode R ι ≃ₗ[R] ({i // i ≠ q} → R) where
   toFun z i := (z : ι → R) i
   map_add' z w := by
@@ -82,20 +87,22 @@ def singleParityCheckCodeEquiv (q : ι) : singleParityCheckCode R ι ≃ₗ[R] (
     ext i
     simp [i.property]
 
-/-- `singleParityCheckCodeEquiv R q` restricts a word to the coordinates other than `q`. -/
+/-- {lean}`singleParityCheckCodeEquiv R q` restricts a word to the coordinates other than {lean}`q`.
+-/
 @[simp]
 theorem singleParityCheckCodeEquiv_apply (q : ι) (z : singleParityCheckCode R ι)
     (i : {i // i ≠ q}) : singleParityCheckCodeEquiv R q z i = (z : ι → R) i := by
   simp [singleParityCheckCodeEquiv]
 
-/-- The inverse of `singleParityCheckCodeEquiv R q` puts minus the sum of the supplied
-coordinates at `q`. -/
+/-- The inverse of {lean}`singleParityCheckCodeEquiv R q` puts minus the sum of the supplied
+coordinates at {lean}`q`. -/
 @[simp]
 theorem singleParityCheckCodeEquiv_symm_apply_self (q : ι) (y : {i // i ≠ q} → R) :
     ((singleParityCheckCodeEquiv R q).symm y : ι → R) q = -∑ j, y j := by
   simp [singleParityCheckCodeEquiv]
 
-/-- The inverse of `singleParityCheckCodeEquiv R q` keeps the supplied coordinate at `i ≠ q`. -/
+/-- The inverse of {lean}`singleParityCheckCodeEquiv R q` keeps the supplied coordinate at
+$`i \ne q`. -/
 @[simp]
 theorem singleParityCheckCodeEquiv_symm_apply_of_ne {q i : ι} (y : {i // i ≠ q} → R)
     (h : i ≠ q) : ((singleParityCheckCodeEquiv R q).symm y : ι → R) i = y ⟨i, h⟩ := by

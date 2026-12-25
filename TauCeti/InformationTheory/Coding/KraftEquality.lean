@@ -10,30 +10,35 @@ public import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Stream.Init
 import TauCeti.Algebra.BigOperators.Finset.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kraft's equality for complete prefix codes
 
-Let `P` be a finite set of words over an alphabet `ι` such that every infinite sequence
-`ω : ℕ → ι` has exactly one prefix in `P`, that is, exactly one word `w ∈ P` with
-`List.ofFn (fun k : Fin w.length ↦ ω k) = w`: a complete prefix code. If weights `p i` in a
-semiring sum to `1`, then the weights `p i₁ * ⋯ * p iₙ` of the words `[i₁, …, iₙ]` of
-`P` also sum to `1` (`TauCeti.sum_prod_map_eq_one_of_existsUnique_prefix`).
+Let $`P` be a finite set of words over an alphabet $`\iota` such that every infinite sequence
+$`\omega : \mathbb{N} \to \iota` has exactly one prefix in $`P`, that is, exactly one word
+$`w \in P` with $`[\omega(0), \ldots, \omega(|w| - 1)] = w`: a complete prefix code. If weights
+$`p(i)` in a semiring sum to $`1`, then the weights $`p(i_1) \cdot \cdots \cdot p(i_n)` of the words
+$`[i_1, \ldots, i_n]` of $`P` also sum to $`1`
+({forward}`TauCeti.sum_prod_map_eq_one_of_existsUnique_prefix`).
 
-With the weights `p i = 1 / #ι` this is the case of equality in Kraft's inequality for prefix-free
-codes, `InformationTheory.IsPrefixFree.finsetSum_one_div_card_pow_length_le_one`. With the weights
-`p i = r i ^ s`, where `r i` are the ratios of an iterated function system and `s` its similarity
-dimension, it says that `∑ r_w ^ s = 1` over every such set of words `w`, the identity behind
-the covering and measure estimates for self-similar sets.
+With the weights $`p(i) = 1 / \#\iota` this is the case of equality in Kraft's inequality for
+prefix-free codes,
+{name (scope := "Mathlib.InformationTheory.Coding.Kraft")}`InformationTheory.IsPrefixFree.finsetSum_one_div_card_pow_length_le_one`.
+With the weights $`p i = r i^s`, where $`r(i)` are the ratios of an iterated function system and
+$`s` its similarity dimension, it says that $`\sum r_w^s = 1` over every such set of words $`w`, the
+identity behind the covering and measure estimates for self-similar sets.
 
-The proof is by induction on the length of the longest word of `P`. A code containing the empty
-word is `{[]}`. Otherwise, for each letter `i`, the words of `P` beginning with `i`, with that
-letter removed, form a complete prefix code with shorter words, and a sum over `P` splits along
-these codes (`TauCeti.sum_eq_sum_sum_preimage_cons`).
+The proof is by induction on the length of the longest word of $`P`. A code containing the empty
+word is $`\{[\,]\}`. Otherwise, for each letter $`i`, the words of $`P` beginning with $`i`, with
+that letter removed, form a complete prefix code with shorter words, and a sum over $`P` splits
+along these codes ({name}`TauCeti.sum_eq_sum_sum_preimage_cons`).
 
 ## References
 
-* C. J. Bishop and Y. Peres, *Fractals in Probability and Analysis*, Lemma 2.2.4(i).
+* C. J. Bishop and Y. Peres, _Fractals in Probability and Analysis_, Lemma 2.2.4(i).
 -/
 
 public section
@@ -44,24 +49,26 @@ namespace TauCeti
 
 variable {ι R : Type*}
 
-/-- The word `j :: w` is a prefix of the sequence `i, ω 0, ω 1, …` exactly when `j = i` and `w` is a
-prefix of `ω`. -/
+/-- The word $`j :: w` is a prefix of the sequence $`i, \omega 0, \omega 1, \ldots` exactly when
+$`j = i` and {lean}`w` is a prefix of {lean}`ω`. -/
 private theorem ofFn_cons_eq_cons_iff (i j : ι) (w : List ι) (ω : ℕ → ι) :
     List.ofFn (fun k : Fin (j :: w).length ↦ Stream'.cons i ω k) = j :: w ↔
       i = j ∧ List.ofFn (fun k : Fin w.length ↦ ω k) = w := by
   simp [List.ofFn_succ, Stream'.cons]
 
 /-- In a finite set of words in which every sequence has exactly one prefix, a code containing the
-empty word is `{[]}`: every word is a prefix of some sequence, which also has the prefix `[]`. -/
+empty word is $`\{[\,]\}`: every word is a prefix of some sequence, which also has the prefix
+{lean}`[]`.
+-/
 private theorem eq_singleton_nil_of_existsUnique_prefix [Nonempty ι] {P : Finset (List ι)}
     (hP : ∀ ω : ℕ → ι, ∃! w, w ∈ P ∧ List.ofFn (fun k : Fin w.length ↦ ω k) = w)
     (hnil : [] ∈ P) : P = {[]} := by
   refine eq_singleton_iff_unique_mem.2 ⟨hnil, fun w hw ↦ ?_⟩
   exact (hP fun k ↦ w.getD k (Classical.arbitrary ι)).unique ⟨hw, by simp⟩ ⟨hnil, by simp⟩
 
-/-- **Kraft's equality.** Let `P` be a finite set of words such that every sequence `ω : ℕ → ι` has
-exactly one prefix in `P`. If the weights `p i` sum to `1`, then the products of the weights along
-the words of `P` sum to `1`. -/
+/-- *Kraft's equality.* Let {lean}`P` be a finite set of words such that every sequence
+$`\omega : \mathbb{N} \to \iota` has exactly one prefix in {lean}`P`. If the weights $`p(i)` sum to
+$`1`, then the products of the weights along the words of {lean}`P` sum to $`1`. -/
 theorem sum_prod_map_eq_one_of_existsUnique_prefix [Fintype ι] [Semiring R] {p : ι → R}
     (hp : ∑ i, p i = 1) {P : Finset (List ι)}
     (hP : ∀ ω : ℕ → ι, ∃! w, w ∈ P ∧ List.ofFn (fun k : Fin w.length ↦ ω k) = w) :

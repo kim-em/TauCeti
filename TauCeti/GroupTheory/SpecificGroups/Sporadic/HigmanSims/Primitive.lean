@@ -7,12 +7,15 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.HigmanSims.Orbits
 public import Mathlib.GroupTheory.GroupAction.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitivity of the Higman--Sims action
 
 The canonical ATLAS Higman--Sims model acts primitively on its 100 points. The stabilizer of
-`0` has three orbits, of lengths 1, 22 and 77. A block containing `0` is a union of these
+$`0` has three orbits, of lengths 1, 22 and 77. A block containing $`0` is a union of these
 orbits, so its size is 1, 23, 78 or 100. Since a block size divides the degree, only the
 trivial blocks occur. This supplies the primitive action used in studying normal subgroups
 of the model; it does not identify the abstract Higman--Sims presentation with this model.
@@ -21,25 +24,26 @@ The 22-point orbit is certified by explicit words in the existing ATLAS generato
 Mathlib's convention that the last letter acts first. Its upper bound follows from the
 already established 77-point orbit and disjointness of orbits.
 
-The stabilizer of `0` acts doubly transitively on the 22-point orbit: further explicit words fix
-`0` and `4` and carry `8` to each of the other 20 points of the orbit.
+The stabilizer of $`0` acts doubly transitively on the 22-point orbit: further explicit words fix
+$`0` and $`4` and carry $`8` to each of the other 20 points of the orbit.
 
 ## Main results
 
-* `TauCeti.Sporadic.HS.orbit_stabilizerChain_one_four`: the 22-point orbit of the stabilizer
-  of `0`.
-* `TauCeti.Sporadic.HS.isPreprimitive`: the action of the model on its 100 points is primitive.
-* `TauCeti.Sporadic.HS.isMultiplyPretransitive_stabilizer_orbit`: the stabilizer of `0` acts
-  doubly transitively on its 22-point orbit.
+* {forward}`TauCeti.Sporadic.HS.orbit_stabilizerChain_one_four`: the 22-point orbit of the
+  stabilizer of $`0`.
+* {forward}`TauCeti.Sporadic.HS.isPreprimitive`: the action of the model on its 100 points is
+  primitive.
+* {forward}`TauCeti.Sporadic.HS.isMultiplyPretransitive_stabilizer_orbit`: the stabilizer of $`0`
+  acts doubly transitively on its 22-point orbit.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, representation `HSG1-p100B0`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/permrep/HSG1-p100B0>.
-* D. G. Higman and C. C. Sims, *A simple group of order 44,352,000*, Math. Z. **105** (1968),
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_,
+  version 3, representation HSG1-p100B0,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/permrep/HSG1-p100B0`.
+* D. G. Higman and C. C. Sims, _A simple group of order 44,352,000_, Math. Z. *105* (1968),
   110–113, for the rank-three action with suborbits of lengths 1, 22 and 77.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, §1.5 (blocks and primitivity).
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, §1.5 (blocks and primitivity).
 -/
 
 public section
@@ -126,14 +130,14 @@ private theorem orbit_stabilizerChain_one_four_eq :
     · exact mem_stabilizerChain_one_iff.mpr ⟨(orbitWords i).prod.property, h0⟩
     · simpa only [Subgroup.mk_smul, Equiv.Perm.smul_def] using h4
 
-/-- The other nontrivial orbit of the stabilizer of `0` in the canonical Higman--Sims model. -/
+/-- The other nontrivial orbit of the stabilizer of $`0` in the canonical Higman--Sims model. -/
 theorem orbit_stabilizerChain_one_four :
     orbit S (4 : Fin 100) =
       (↑({4, 8, 9, 10, 11, 12, 26, 28, 32, 38, 39, 40, 44, 47, 49, 50, 52, 66, 67, 70,
         71, 91} : Finset (Fin 100)) : Set (Fin 100)) := by
   simpa only [smallOrbit] using orbit_stabilizerChain_one_four_eq
 
-/-- The stabilizer of `0` has a 22-point orbit containing `4`. -/
+/-- The stabilizer of $`0` has a 22-point orbit containing $`4`. -/
 @[simp]
 theorem ncard_orbit_stabilizerChain_one_four :
     (orbit S (4 : Fin 100)).ncard = 22 := by
@@ -259,8 +263,8 @@ private theorem exists_restPoints_eq : ∀ x ∈ ({4, 8, 9, 10, 11, 12, 26, 28, 
     47, 49, 50, 52, 66, 67, 70, 71, 91} : Finset (Fin 100)), x ≠ 4 → ∃ i, restPoints i = x := by
   decide +kernel
 
-/-- The stabilizer of `0` in the Higman--Sims model has the same orbits as the second member of
-the stabilizer chain of the model along `pointSequence`. -/
+/-- The stabilizer of $`0` in the Higman--Sims model has the same orbits as the second member of
+the stabilizer chain of the model along {name}`pointSequence`. -/
 theorem orbit_stabilizer_zero (x : Fin 100) :
     orbit (stabilizer HS (0 : Fin 100)) x = orbit S x := by
   have h0 : pointSequence 0 = 0 := by
@@ -268,8 +272,8 @@ theorem orbit_stabilizer_zero (x : Fin 100) :
     decide
   rw [Subgroup.orbit_stabilizerChain_succ, Subgroup.stabilizerChain_zero, h0]
 
-/-- The stabilizer of `0` in the Higman--Sims model acts doubly transitively on its 22-point
-orbit, the orbit of `4`. -/
+/-- The stabilizer of $`0` in the Higman--Sims model acts doubly transitively on its 22-point
+orbit, the orbit of $`4`. -/
 instance isMultiplyPretransitive_stabilizer_orbit :
     IsMultiplyPretransitive (stabilizer HS (0 : Fin 100))
       (orbit (stabilizer HS (0 : Fin 100)) (4 : Fin 100)) 2 := by

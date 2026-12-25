@@ -8,36 +8,45 @@ module
 public import TauCeti.GroupTheory.GroupExtension.Quotient.Cohomology
 public import TauCeti.GroupTheory.GroupExtension.Quotient.Inversion
 public import TauCeti.GroupTheory.SpecificGroups.Dihedral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second cohomology class of the dihedral rotation extension
 
-Through `Subgroup.exists_complement_iff_cohomologyClass_eq_zero` and the semidirect decomposition
-`DihedralGroup n = C_n ⋊ C₂` (`TauCeti.isComplement'_dihedralRotations_zpowers_sr`), the quotient
-extension class of `TauCeti.dihedralRotations n` in
-`H²(DihedralGroup n ⧸ dihedralRotations n, dihedralRotations n)` vanishes at every `n : ℕ`
-(including the infinite dihedral group at `n = 0`, `V₄` at `n = 2`, and `D₈` at `n = 4`).
+Through {name}`Subgroup.exists_complement_iff_cohomologyClass_eq_zero` and the semidirect
+decomposition $`\operatorname{DihedralGroup}(n) = C_n \rtimes C_2`
+({name}`TauCeti.isComplement'_dihedralRotations_zpowers_sr`), the quotient extension class of
+{forward_lean}`TauCeti.dihedralRotations n` in
+$`H^2(\operatorname{DihedralGroup}(n) / \operatorname{dihedralRotations}(n), \operatorname{dihedralRotations}(n))`
+vanishes at every $`n : \mathbb{N}` (including the infinite dihedral group at $`n = 0`, $`V_4` at
+$`n = 2`, and $`D_8` at $`n = 4`).
 
-Every reflection inverts the rotations, so through `DihedralGroup n ⧸ C_n ≃* C₂` and the rotation
-coordinate `C_n ≃* ZMod n` this cohomology is that of `C₂` acting on `ZMod n` by negation
-(`TauCeti.dihedralRotationsGroupCohomologyIsoNeg`), and there too the class is zero.
+Every reflection inverts the rotations, so through
+$`\operatorname{DihedralGroup}(n) / C_n \simeq_{*} C_2` and the rotation coordinate
+$`C_n \simeq_{*} \operatorname{ZMod}(n)` this cohomology is that of $`C_2` acting on
+{forward_lean}`ZMod n` by negation ({forward}`TauCeti.dihedralRotationsGroupCohomologyIsoNeg`), and
+there too the class is zero.
 
-This is separated from `TauCeti.GroupTheory.SpecificGroups.Dihedral.Basic` so the subgroup and
-recognition API of `DihedralGroup` does not pull in group cohomology.
+This is separated from {module}`TauCeti.GroupTheory.SpecificGroups.Dihedral.Basic` so the subgroup
+and recognition API of {name}`DihedralGroup` does not pull in group cohomology.
 
 ## Main definitions
 
-* `TauCeti.dihedralRotationsGroupCohomologyIsoNeg`: the cohomology of the rotation quotient
-  module of `DihedralGroup n`, identified with that of `C₂` acting on `ZMod n` by negation.
+* {forward}`TauCeti.dihedralRotationsGroupCohomologyIsoNeg`: the cohomology of the rotation quotient
+  module of {forward_lean}`DihedralGroup n`, identified with that of $`C_2` acting on
+  {forward_lean}`ZMod n` by negation.
 
 ## Main results
 
-* `TauCeti.cohomologyClass_dihedralRotations_eq_zero`: the quotient extension class of
-  `dihedralRotations n` vanishes in `H²` for every `n : ℕ`.
-* `TauCeti.dihedralRotationsGroupCohomologyIsoNeg_def`: that identification is
-  `Subgroup.quotientGroupCohomologyIsoNeg` for a reflection and the rotation coordinate.
-* `TauCeti.dihedralRotationsGroupCohomologyIsoNeg_hom_cohomologyClass_eq_zero`: the class also
-  vanishes in `H²(C₂, ZMod n)`.
+* {forward}`TauCeti.cohomologyClass_dihedralRotations_eq_zero`: the quotient extension class of
+  {forward_lean (ns := TauCeti)}`dihedralRotations n` vanishes in $`H^2` for every
+  $`n : \mathbb{N}`.
+* {forward}`TauCeti.dihedralRotationsGroupCohomologyIsoNeg_def`: that identification is
+  {name}`Subgroup.quotientGroupCohomologyIsoNeg` for a reflection and the rotation coordinate.
+* {forward}`TauCeti.dihedralRotationsGroupCohomologyIsoNeg_hom_cohomologyClass_eq_zero`: the class
+  also vanishes in $`H^2(C_2, \operatorname{ZMod}(n))`.
 -/
 
 public section
@@ -50,9 +59,9 @@ namespace TauCeti
 
 attribute [local instance] Subgroup.quotientConjugationAction
 
-/-- The quotient extension class of the cyclic rotation subgroup in `DihedralGroup n` vanishes in
-`H²` at every `n : ℕ` (including `D₈` at `n = 4` and `V₄` at `n = 2`), reflecting the semidirect
-decomposition `DihedralGroup n = C_n ⋊ C₂`. -/
+/-- The quotient extension class of the cyclic rotation subgroup in {lean}`DihedralGroup n` vanishes
+in $`H^2` at every $`n : \mathbb{N}` (including $`D_8` at $`n = 4` and $`V_4` at $`n = 2`),
+reflecting the semidirect decomposition $`\operatorname{DihedralGroup}(n) = C_n \rtimes C_2`. -/
 theorem cohomologyClass_dihedralRotations_eq_zero (n : ℕ)
     (σ : (dihedralRotations n).quotientExtension.Section) (hσ : σ 1 = 1) :
     (GroupExtension.factorSet σ hσ
@@ -60,9 +69,10 @@ theorem cohomologyClass_dihedralRotations_eq_zero (n : ℕ)
   ((dihedralRotations n).exists_complement_iff_cohomologyClass_eq_zero σ hσ).mp
     ⟨_, isComplement'_dihedralRotations_zpowers_sr 0⟩
 
-/-- The cohomology of the quotient module of `DihedralGroup m` on its rotations, identified with
-the cohomology of `C₂` acting on `ZMod m` by negation through `DihedralGroup m ⧸ C_m ≃* C₂` and
-the rotation coordinate `C_m ≃* ZMod m`. -/
+/-- The cohomology of the quotient module of {lean}`DihedralGroup m` on its rotations, identified
+with the cohomology of $`C_2` acting on {lean}`ZMod m` by negation through
+$`\operatorname{DihedralGroup}(m) / C_m \simeq_{*} C_2` and the rotation coordinate
+$`C_m \simeq_{*} \operatorname{ZMod}(m)`. -/
 noncomputable def dihedralRotationsGroupCohomologyIsoNeg (m k : ℕ) :
     groupCohomology (Rep.ofMulDistribMulAction (DihedralGroup m ⧸ dihedralRotations m)
         (dihedralRotations m)) k ≅
@@ -72,8 +82,9 @@ noncomputable def dihedralRotationsGroupCohomologyIsoNeg (m k : ℕ) :
     (fun _ hx ↦ conj_eq_inv_of_notMem_dihedralRotations (sr_notMem_dihedralRotations 0) hx)
     (dihedralRotationsMulEquiv m) k
 
-/-- `TauCeti.dihedralRotationsGroupCohomologyIsoNeg` is `Subgroup.quotientGroupCohomologyIsoNeg`
-for the reflection `sr 0` and the rotation coordinate `dihedralRotationsMulEquiv m`. -/
+/-- {name}`TauCeti.dihedralRotationsGroupCohomologyIsoNeg` is
+{name}`Subgroup.quotientGroupCohomologyIsoNeg` for the reflection $`\operatorname{sr}(0)` and the
+rotation coordinate {lean}`dihedralRotationsMulEquiv m`. -/
 theorem dihedralRotationsGroupCohomologyIsoNeg_def (m k : ℕ) :
     dihedralRotationsGroupCohomologyIsoNeg m k =
       Subgroup.quotientGroupCohomologyIsoNeg (index_dihedralRotations m)
@@ -82,8 +93,8 @@ theorem dihedralRotationsGroupCohomologyIsoNeg_def (m k : ℕ) :
         (dihedralRotationsMulEquiv m) k :=
   (rfl)
 
-/-- The class of the dihedral extension `C_m → DihedralGroup m → C₂` is zero in
-`H²(C₂, ZMod m)`. -/
+/-- The class of the dihedral extension $`C_m \to \operatorname{DihedralGroup}(m) \to C_2` is zero
+in $`H^2(C_2, \operatorname{ZMod}(m))`. -/
 theorem dihedralRotationsGroupCohomologyIsoNeg_hom_cohomologyClass_eq_zero (m : ℕ)
     (σ : (dihedralRotations m).quotientExtension.Section) (hσ : σ 1 = 1) :
     (dihedralRotationsGroupCohomologyIsoNeg m 2).hom (GroupExtension.factorSet σ hσ

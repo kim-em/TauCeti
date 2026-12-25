@@ -10,21 +10,24 @@ public import TauCeti.InformationTheory.PartitionEntropy
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 import TauCeti.Probability.Kernel.CondDistrib
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional entropy of standard-Borel labels on countable labels
 
-For measurable labels `a : X → ι` and `b : X → κ` into countable types, the conditional entropy
-`TauCeti.conditionalLabelEntropy μ a b`, defined by integrating the information of the atom of
-`a` under the conditional distribution given `b`, agrees with the countable formula
+For measurable labels $`a : X \to \iota` and $`b : X \to \kappa` into countable types, the
+conditional entropy `TauCeti.conditionalLabelEntropy μ a b`, defined by integrating the information
+of the atom of $`a` under the conditional distribution given $`b`, agrees with the countable formula
 `TauCeti.conditionalPartitionEntropy μ a b = ∑ p_ij log (p_j / p_ij)`.
 
 ## Main results
 
-* `TauCeti.lintegral_atomInformation_eq_countablePartitionEntropy` identifies mean information
-  with countable partition entropy.
-* `TauCeti.conditionalLabelEntropy_eq_conditionalPartitionEntropy`: the two conditional entropies
-  agree on countable measurable labels, under a finite measure.
+* {forward}`TauCeti.lintegral_atomInformation_eq_countablePartitionEntropy` identifies mean
+  information with countable partition entropy.
+* {forward}`TauCeti.conditionalLabelEntropy_eq_conditionalPartitionEntropy`: the two conditional
+  entropies agree on countable measurable labels, under a finite measure.
 
 ## References
 
@@ -58,8 +61,8 @@ theorem lintegral_atomInformation_eq_countablePartitionEntropy
 variable [IsFiniteMeasure μ] [MeasurableSpace ι] [StandardBorelSpace ι] [Nonempty ι] [Countable κ]
   [MeasurableSpace κ] [MeasurableSingletonClass κ]
 
-/-- The per-cell identity: the information of a cell of mass `m` inside an atom of mass `q`,
-weighted by `m`, is `m * log (q / m)`. -/
+/-- The per-cell identity: the information of a cell of mass {lean}`m` inside an atom of mass
+{lean}`q`, weighted by {lean}`m`, is $`m \cdot \log (q / m)`. -/
 private theorem atomInformation_mul_eq {m q : ℝ≥0∞} (hmq : m ≤ q) (hq : q ≠ ∞) :
     atomInformation (q⁻¹ * m) * m = ENNReal.ofReal (m.toReal * log (q.toReal / m.toReal)) := by
   rcases eq_or_ne m 0 with rfl | hm
@@ -71,9 +74,9 @@ private theorem atomInformation_mul_eq {m q : ℝ≥0∞} (hmq : m ≤ q) (hq : 
     ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal (ne_top_of_le_ne_top hq hmq),
     mul_comm]
 
-/-- **Agreement with the countable formula.** On countable measurable labels, the conditional
+/-- *Agreement with the countable formula.* On countable measurable labels, the conditional
 entropy defined through the conditional distribution is the countable conditional entropy
-`∑ p_ij log (p_j / p_ij)`. -/
+$`\sum p_{ij} \log(p_j / p_{ij})`. -/
 theorem conditionalLabelEntropy_eq_conditionalPartitionEntropy [Countable ι] {a : X → ι}
     {b : X → κ} (ha : Measurable a) (hb : Measurable b) :
     conditionalLabelEntropy μ a b = conditionalPartitionEntropy μ a b := by

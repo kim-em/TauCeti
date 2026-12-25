@@ -8,6 +8,8 @@ module
 public import TauCeti.InformationTheory.Coding.DirectSum
 public import TauCeti.InformationTheory.Coding.Additive.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Direct sums of additive codes
 
@@ -18,17 +20,18 @@ multiply. This supplies the disjoint-coordinate construction used in additive-co
 calculations.
 
 Hamming weight and distance split as sums over the two coordinate blocks. Canonical reindexings
-by the commutativity and associativity equivalences for `Sum` give the corresponding code
-identities, using `TauCeti.AdditiveCode.reindex`. Relabelling the two coordinate blocks
+by the commutativity and associativity equivalences for {name}`Sum` give the corresponding code
+identities, using {name}`TauCeti.AdditiveCode.reindex`. Relabelling the two coordinate blocks
 separately relabels the two constituent codes, so permutation equivalence is compatible with
 direct sums, and the direct sum is commutative and associative up to permutation equivalence.
 
-The alphabet is an arbitrary additive group, with no finiteness or field assumption.
-The construction transports Mathlib's `AddSubgroup.prod` along `Equiv.sumArrowEquivProdArrow`,
-and its product equivalence uses `AddSubgroup.prodEquiv`. For commutative
-alphabets, the construction agrees with the direct sum of the corresponding integer submodules.
+The alphabet is an arbitrary additive group, with no finiteness or field assumption. The
+construction transports Mathlib's {name}`AddSubgroup.prod` along
+{name}`Equiv.sumArrowEquivProdArrow`, and its product equivalence uses
+{name}`AddSubgroup.prodEquiv`. For commutative alphabets, the construction agrees with the direct
+sum of the corresponding integer submodules.
 
-The conventions follow Huffman and Pless, *Fundamentals of Error-Correcting Codes*, §1.6.
+The conventions follow Huffman and Pless, _Fundamentals of Error-Correcting Codes_, §1.6.
 -/
 
 public section

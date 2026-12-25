@@ -11,39 +11,42 @@ public import TauCeti.LinearAlgebra.FiniteBilinearModule.CoordinatePower
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Basic
 
 import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ternary codes in the `A₂` discriminant alphabet
+# Ternary codes in the $`A_2` discriminant alphabet
 
-The discriminant quadratic module of the `A₂` root lattice is cyclic of order three. Under
-the canonical identification which sends `1 : ZMod 3` to the first fundamental-weight class, its
+The discriminant quadratic module of the $`A_2` root lattice is cyclic of order three. Under the
+canonical identification which sends {lean}`1 : ZMod 3` to the first fundamental-weight class, its
 half-norm quadratic value and polar pairing are
 
-```text
+```
 q(a) = a² / 3,    b(a, b) = 2ab / 3    in ℚ/ℤ.
 ```
 
 Consequently, the quadratic value of a ternary word is its Hamming weight divided by three.
 This file uses that formula to place the tetracode and the extended ternary Golay code as
-quadratic-isotropic Lagrangian subgroups in coordinate powers of the actual `A₂` discriminant
+quadratic-isotropic Lagrangian subgroups in coordinate powers of the actual $`A_2` discriminant
 module. These are the glue subgroups used by lattice constructions based on orthogonal sums of
-`A₂` root lattices.
+$`A_2` root lattices.
 
 ## Main declarations
 
-* `TauCeti.coordinatePower_typeAStandardQuadraticModule_two_quadratic`: the `A₂` quadratic
-  value of a ternary word is its Hamming weight divided by three.
-* `TauCeti.codeInTypeA2Discriminant`: transport a ternary additive code to a coordinate power of
-  the `A₂` discriminant group.
-* `TauCeti.Tetracode.isLagrangian_codeInTypeA2Discriminant` and
-  `TauCeti.TernaryGolay.isLagrangian_codeInTypeA2Discriminant`: the two named ternary codes give
-  quadratic Lagrangians.
+* {forward}`TauCeti.coordinatePower_typeAStandardQuadraticModule_two_quadratic`: the $`A_2`
+  quadratic value of a ternary word is its Hamming weight divided by three.
+* {forward}`TauCeti.codeInTypeA2Discriminant`: transport a ternary additive code to a coordinate
+  power of the $`A_2` discriminant group.
+* {forward}`TauCeti.Tetracode.isLagrangian_codeInTypeA2Discriminant` and
+  {forward}`TauCeti.TernaryGolay.isLagrangian_codeInTypeA2Discriminant`: the two named ternary codes
+  give quadratic Lagrangians.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §3 and
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §3 and
   Chapter 7, §8.
-* W. Ebeling, *Lattices and Codes*, §§3.3 and 5.4.
+* W. Ebeling, _Lattices and Codes_, §§3.3 and 5.4.
 -/
 
 public section
@@ -52,9 +55,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-! ## The `A₂` coordinate quadratic form -/
+/-! ## The $`A_2` coordinate quadratic form -/
 
-/-- The quadratic value of a ternary word in the `A₂` coordinate alphabet is its Hamming
+/-- The quadratic value of a ternary word in the $`A_2` coordinate alphabet is its Hamming
 weight divided by three. -/
 @[simp↓]
 theorem coordinatePower_typeAStandardQuadraticModule_two_quadratic (x : ι → ZMod 3) :
@@ -78,7 +81,7 @@ theorem coordinatePower_typeAStandardQuadraticModule_two_quadratic (x : ι → Z
       congr 1
       rw [← Finset.sum_div, hsum]
 
-/-- A ternary additive code is quadratic-isotropic in the `A₂` coordinate alphabet exactly
+/-- A ternary additive code is quadratic-isotropic in the $`A_2` coordinate alphabet exactly
 when all of its Hamming weights are divisible by three. -/
 @[simp]
 theorem isIsotropic_coordinatePower_typeAStandardQuadraticModule_two_iff
@@ -102,16 +105,16 @@ theorem isIsotropic_coordinatePower_typeAStandardQuadraticModule_two_iff
     apply ((IntegralLattice.typeAStandardQuadraticModule 2).coordinatePower ι).isIsotropic_def.mpr
     exact fun x hx ↦ (hpoint x).mpr (h x hx)
 
-/-! ## Transport to the discriminant groups of `A₂` -/
+/-! ## Transport to the discriminant groups of $`A_2` -/
 
 /-- Coordinatewise reduction from ternary symbols to the corresponding fundamental-weight
-classes in the `A₂` discriminant groups. -/
+classes in the $`A_2` discriminant groups. -/
 noncomputable def typeA2CoordinateDiscriminantEquiv :
     (ι → ZMod 3) ≃+ (ι → (IntegralLattice.typeARootLattice 2).DiscriminantGroup) :=
   AddEquiv.piCongrRight fun _ ↦ IntegralLattice.typeADiscriminantGroupEquiv 2
 
 omit [Fintype ι] in
-/-- The coordinatewise `A₂` discriminant equivalence applies the scalar equivalence in each
+/-- The coordinatewise $`A_2` discriminant equivalence applies the scalar equivalence in each
 coordinate. -/
 @[simp]
 theorem typeA2CoordinateDiscriminantEquiv_apply (x : ι → ZMod 3) (i : ι) :
@@ -120,7 +123,7 @@ theorem typeA2CoordinateDiscriminantEquiv_apply (x : ι → ZMod 3) (i : ι) :
   rw [typeA2CoordinateDiscriminantEquiv, AddEquiv.piCongrRight_apply]
 
 omit [Fintype ι] in
-/-- The inverse coordinatewise `A₂` discriminant equivalence applies the inverse scalar
+/-- The inverse coordinatewise $`A_2` discriminant equivalence applies the inverse scalar
 equivalence in each coordinate. -/
 @[simp]
 theorem typeA2CoordinateDiscriminantEquiv_symm_apply
@@ -130,7 +133,7 @@ theorem typeA2CoordinateDiscriminantEquiv_symm_apply
   rfl
 
 omit [Fintype ι] in
-/-- The constant word with symbol `1` maps coordinatewise to the first fundamental-weight
+/-- The constant word with symbol $`1` maps coordinatewise to the first fundamental-weight
 class. -/
 @[simp]
 theorem typeA2CoordinateDiscriminantEquiv_one :
@@ -139,7 +142,7 @@ theorem typeA2CoordinateDiscriminantEquiv_one :
   ext i
   simp
 
-/-- The additive equivalence underlying the canonical coordinatewise `A₂` quadratic isometry
+/-- The additive equivalence underlying the canonical coordinatewise $`A_2` quadratic isometry
 is the explicit coordinatewise discriminant-group equivalence. -/
 @[simp]
 theorem typeA2CoordinateDiscriminantQuadraticIsometry_toAddEquiv :
@@ -150,13 +153,13 @@ theorem typeA2CoordinateDiscriminantQuadraticIsometry_toAddEquiv :
   rfl
 
 /-- A ternary additive code transported coordinatewise to the discriminant groups of copies of
-the `A₂` root lattice. The symbol `1` is sent to the first fundamental-weight class in every
+the $`A_2` root lattice. The symbol $`1` is sent to the first fundamental-weight class in every
 coordinate. -/
 noncomputable def codeInTypeA2Discriminant (C : AdditiveCode (ZMod 3) ι) :
     AddSubgroup (ι → (IntegralLattice.typeARootLattice 2).DiscriminantGroup) :=
   C.map (typeA2CoordinateDiscriminantEquiv (ι := ι))
 
-/-- Membership in the transported `A₂` discriminant subgroup is detected by applying the
+/-- Membership in the transported $`A_2` discriminant subgroup is detected by applying the
 inverse coordinate isometry. -/
 @[simp] theorem mem_codeInTypeA2Discriminant_iff {κ : Type*} (C : AdditiveCode (ZMod 3) κ)
     (x : κ → (IntegralLattice.typeARootLattice 2).DiscriminantGroup) :
@@ -165,7 +168,7 @@ inverse coordinate isometry. -/
   exact AddSubgroup.mem_map_equiv
     (f := typeA2CoordinateDiscriminantEquiv (ι := κ)) (K := C) (x := x)
 
-/-- Transport to the `A₂` discriminant groups preserves and reflects quadratic isotropy. -/
+/-- Transport to the $`A_2` discriminant groups preserves and reflects quadratic isotropy. -/
 @[simp]
 theorem isIsotropic_codeInTypeA2Discriminant_iff (C : AdditiveCode (ZMod 3) ι) :
     (((IntegralLattice.typeARootLattice 2).discriminantQuadraticModule
@@ -176,7 +179,7 @@ theorem isIsotropic_codeInTypeA2Discriminant_iff (C : AdditiveCode (ZMod 3) ι) 
   exact FiniteQuadraticModule.Isometry.isIsotropic_map_iff
     ((IntegralLattice.typeADiscriminantQuadraticIsometry 2).coordinatePower ι) C
 
-/-- Transport to the `A₂` discriminant groups preserves and reflects the quadratic
+/-- Transport to the $`A_2` discriminant groups preserves and reflects the quadratic
 Lagrangian condition. -/
 @[simp]
 theorem isLagrangian_codeInTypeA2Discriminant_iff (C : AdditiveCode (ZMod 3) ι) :
@@ -190,7 +193,7 @@ theorem isLagrangian_codeInTypeA2Discriminant_iff (C : AdditiveCode (ZMod 3) ι)
 
 namespace Tetracode
 
-/-- The tetracode is quadratic-isotropic in the `A₂` coordinate alphabet. -/
+/-- The tetracode is quadratic-isotropic in the $`A_2` coordinate alphabet. -/
 theorem isIsotropic_typeA2 :
     ((IntegralLattice.typeAStandardQuadraticModule 2).coordinatePower (Fin 4)).IsIsotropic
       tetracode.toAddSubgroup := by
@@ -200,7 +203,7 @@ theorem isIsotropic_typeA2 :
   · simp [hx0]
   · rw [hammingNorm_eq_three_of_mem_tetracode_of_ne_zero hx hx0]
 
-/-- The tetracode is a quadratic Lagrangian in the `A₂` coordinate alphabet. -/
+/-- The tetracode is a quadratic Lagrangian in the $`A_2` coordinate alphabet. -/
 theorem isLagrangian_typeA2 :
     ((IntegralLattice.typeAStandardQuadraticModule 2).coordinatePower (Fin 4)).IsLagrangian
       tetracode.toAddSubgroup := by
@@ -214,7 +217,7 @@ theorem isLagrangian_typeA2 :
   rw [hcard]
   norm_num [Nat.card_pi]
 
-/-- The tetracode, transported to four copies of the actual `A₂` discriminant group, is a
+/-- The tetracode, transported to four copies of the actual $`A_2` discriminant group, is a
 quadratic-isotropic Lagrangian subgroup. -/
 theorem isLagrangian_codeInTypeA2Discriminant :
     (((IntegralLattice.typeARootLattice 2).discriminantQuadraticModule
@@ -227,14 +230,14 @@ end Tetracode
 
 namespace TernaryGolay
 
-/-- The extended ternary Golay code is quadratic-isotropic in the `A₂` coordinate alphabet. -/
+/-- The extended ternary Golay code is quadratic-isotropic in the $`A_2` coordinate alphabet. -/
 theorem isIsotropic_typeA2 :
     ((IntegralLattice.typeAStandardQuadraticModule 2).coordinatePower (Fin 12)).IsIsotropic
       code.toAddSubgroup := by
   rw [isIsotropic_coordinatePower_typeAStandardQuadraticModule_two_iff]
   exact fun _ hx => three_dvd_hammingNorm hx
 
-/-- The extended ternary Golay code is a quadratic Lagrangian in the `A₂` coordinate
+/-- The extended ternary Golay code is a quadratic Lagrangian in the $`A_2` coordinate
 alphabet. -/
 theorem isLagrangian_typeA2 :
     ((IntegralLattice.typeAStandardQuadraticModule 2).coordinatePower (Fin 12)).IsLagrangian
@@ -249,7 +252,7 @@ theorem isLagrangian_typeA2 :
   rw [hcard]
   norm_num [Nat.card_pi]
 
-/-- The extended ternary Golay code, transported to twelve copies of the actual `A₂`
+/-- The extended ternary Golay code, transported to twelve copies of the actual $`A_2`
 discriminant group, is a quadratic-isotropic Lagrangian subgroup. -/
 theorem isLagrangian_codeInTypeA2Discriminant :
     (((IntegralLattice.typeARootLattice 2).discriminantQuadraticModule

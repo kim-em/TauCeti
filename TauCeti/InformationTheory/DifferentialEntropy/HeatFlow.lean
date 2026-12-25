@@ -15,46 +15,53 @@ import TauCeti.InformationTheory.KullbackLeibler.Variational
 import TauCeti.MeasureTheory.Group.Convolution.Integrable
 import TauCeti.Probability.Distributions.Gaussian.Continuity
 import TauCeti.Probability.Distributions.Gaussian.Multivariate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential entropy at the two ends of the heat flow
 
-For a probability measure `μ` on `EuclideanSpace ℝ ι` and `t ≥ 0`, the heat flow of `μ` at time `t`
-is `μ ∗ N(0, t • 1)`, the law of `X + √t Z` for `X ∼ μ` and an independent standard Gaussian `Z`.
-When `μ` has a finite second moment, write `h_t = h(μ ∗ N(0, t • 1))` for its differential entropy
-and `d` for the dimension. This file proves that `h_t` tends to the entropy `h(μ)` of the initial
-law as `t → 0⁺` and behaves like the entropy `(d / 2) log (2πe t)` of the Gaussian noise alone as
-`t → ∞`:
+For a probability measure $`\mu` on {forward_lean}`EuclideanSpace ℝ ι` and $`t \ge 0`, the heat flow
+of $`\mu` at time $`t` is $`\mu * N(0, t \cdot 1)`, the law of $`X + \sqrt{t} Z` for $`X \sim \mu`
+and an independent standard Gaussian $`Z`. When $`\mu` has a finite second moment, write
+$`h_t = h(\mu * N(0, t \cdot 1))` for its differential entropy and $`d` for the dimension. This file
+proves that $`h_t` tends to the entropy $`h(\mu)` of the initial law as $`t \to 0^+` and behaves
+like the entropy $`(d / 2) \log(2 \pi e t)` of the Gaussian noise alone as $`t \to \infty`:
 
-* `TauCeti.tendsto_differentialEntropy_conv_nhdsGT_zero`: `h_t → h(μ)` in `EReal` as `t → 0⁺`,
-  including when `h(μ) = ⊥`, for instance when `μ` has no density;
-* `TauCeti.tendsto_differentialEntropy_conv_sub_atTop`: `h_t - (d / 2) log (2πe t) → 0` in `EReal`
-  as `t → ∞`.
+* {forward}`TauCeti.tendsto_differentialEntropy_conv_nhdsGT_zero`: $`h_t \to h(\mu)` in
+  {name}`EReal` as $`t \to 0^+`, including when $`h(\mu) = \bot`, for instance when $`\mu` has no
+  density;
+* {forward}`TauCeti.tendsto_differentialEntropy_conv_sub_atTop`:
+  $`h_t - (d / 2) \log(2 \pi e t) \to 0` in {name}`EReal` as $`t \to \infty`.
 
 These limits are the boundary values needed to integrate de Bruijn's identity along the heat flow,
 as in Stam's proof of the entropy power inequality.
 
-For small times, `h(μ) ≤ h_t` because adding an independent summand does not decrease the
-entropy (`TauCeti.differentialEntropy_le_conv_left`). Conversely, against the standard Gaussian law
-`γ = N(0, 1)`, `h(ρ) = (d log (2π) + ∫ ‖x‖² dρ) / 2 - klDiv ρ γ` for every `ρ` with a finite second
-moment (`TauCeti.klDiv_multivariateGaussian_zero_one`). Along the heat flow the second moment is
-`∫ ‖x‖² dμ + t d` (`TauCeti.Probability.integral_norm_sq_conv_multivariateGaussian_smul_one`),
-which tends to `∫ ‖x‖² dμ`, while `μ ∗ N(0, t • 1)` tends weakly to `μ`
-(`MeasureTheory.ProbabilityMeasure.tendsto_conv_multivariateGaussian_smul_one_nhdsGE_zero`), so
-the lower semicontinuity of the divergence (`TauCeti.lowerSemicontinuous_klDiv_probabilityMeasure`)
-bounds the limit superior of `h_t` by `h(μ)`.
+For small times, $`h(\mu) \le h_t` because adding an independent summand does not decrease the
+entropy ({name}`TauCeti.differentialEntropy_le_conv_left`). Conversely, against the standard
+Gaussian law $`\gamma = N(0, 1)`,
+$`h(\rho) = (d \log(2\pi) + \int \|x\|^2 \, d\rho) / 2 - \operatorname{klDiv}(\rho, \gamma)` for
+every $`\rho` with a finite second moment ({name}`TauCeti.klDiv_multivariateGaussian_zero_one`).
+Along the heat flow the second moment is $`\int \|x\|^2 \, d\mu + t d`
+({name}`TauCeti.Probability.integral_norm_sq_conv_multivariateGaussian_smul_one`), which tends to
+$`\int \|x\|^2 \, d\mu`, while $`\mu * N(0, t \cdot 1)` tends weakly to $`\mu`
+({name}`MeasureTheory.ProbabilityMeasure.tendsto_conv_multivariateGaussian_smul_one_nhdsGE_zero`),
+so the lower semicontinuity of the divergence
+({name}`TauCeti.lowerSemicontinuous_klDiv_probabilityMeasure`) bounds the limit superior of $`h_t`
+by $`h(\mu)`.
 
-For large times, `(d / 2) log (2πe t) = h(N(0, t • 1)) ≤ h_t`, again because adding an independent
-summand does not decrease the entropy. In the other direction the maximum entropy bound under a
-second moment constraint (`TauCeti.differentialEntropy_le_of_integral_norm_sq_le`) gives
-`h_t ≤ (d / 2) log (2πe (∫ ‖x‖² dμ + t d) / d)`, which exceeds `(d / 2) log (2πe t)` by
-`(d / 2) log (1 + ∫ ‖x‖² dμ / (t d)) → 0`.
+For large times, $`(d / 2) \log(2 \pi e t) = h(N(0, t \cdot 1)) \le h_t`, again because adding an
+independent summand does not decrease the entropy. In the other direction the maximum entropy bound
+under a second moment constraint ({name}`TauCeti.differentialEntropy_le_of_integral_norm_sq_le`)
+gives $`h_t \le (d / 2) \log(2 \pi e (\int \|x\|^2 \, d\mu + t d) / d)`, which exceeds
+$`(d / 2) \log(2 \pi e t)` by $`(d / 2) \log(1 + \int \|x\|^2 \, d\mu / (t d)) \to 0`.
 
 ## References
 
-* O. Rioul, *Information theoretic proofs of entropy power inequalities*, IEEE Trans. Inform.
+* O. Rioul, _Information theoretic proofs of entropy power inequalities_, IEEE Trans. Inform.
   Theory 57 (2011), 33–55, Lemma 3 and its proof, and §II-E1.
-* Y. Polyanskiy and Y. Wu, *Information Theory: From Coding to Learning*, Cambridge University
+* Y. Polyanskiy and Y. Wu, _Information Theory: From Coding to Learning_, Cambridge University
   Press, 2024, proof of Theorem 3.16.
 -/
 
@@ -66,7 +73,7 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {μ : Measure (EuclideanSpace ℝ ι)}
 
-/-- The differential entropy is the Gaussian bound minus the divergence from `N(0, 1)`. -/
+/-- The differential entropy is the Gaussian bound minus the divergence from $`N(0, 1)`. -/
 private theorem differentialEntropy_eq_sub_klDiv {ρ : Measure (EuclideanSpace ℝ ι)}
     [IsProbabilityMeasure ρ] (hρ : MemLp id 2 ρ) :
     differentialEntropy ρ =
@@ -79,8 +86,8 @@ private theorem differentialEntropy_eq_sub_klDiv {ρ : Measure (EuclideanSpace �
   | top => simp
   | coe e => norm_cast; ring
 
-/-- The divergence from a fixed probability measure `ν` is lower semicontinuous along the heat
-flow at time zero, which tends weakly to `μ`. -/
+/-- The divergence from a fixed probability measure {lean}`ν` is lower semicontinuous along the heat
+flow at time zero, which tends weakly to {lean}`μ`. -/
 private theorem eventually_lt_klDiv_conv_multivariateGaussian [IsProbabilityMeasure μ]
     {ν : Measure (EuclideanSpace ℝ ι)} [IsProbabilityMeasure ν] {y : EReal}
     (hy : y < klDiv μ ν) :
@@ -94,9 +101,10 @@ private theorem eventually_lt_klDiv_conv_multivariateGaussian [IsProbabilityMeas
     (tendsto_const_nhds (x := ν.toProbabilityMeasure))
   simpa using hT.eventually (hl y (by simpa using hy))
 
-/-- **Differential entropy for small times along the heat flow.** For a probability measure `μ`
-with a finite second moment, `h(μ ∗ N(0, t • 1)) → h(μ)` in `EReal` as `t → 0⁺`, including when
-`h(μ) = ⊥` (Rioul, Lemma 3; Polyanskiy–Wu, proof of Theorem 3.16). -/
+/-- *Differential entropy for small times along the heat flow.* For a probability measure {lean}`μ`
+with a finite second moment, $`h(\mu * N(0, t \cdot 1)) \to h(\mu)` in {name}`EReal` as
+$`t \to 0^+`, including when $`h(\mu) = \bot` (Rioul, Lemma 3; Polyanskiy–Wu, proof of Theorem
+3.16). -/
 theorem tendsto_differentialEntropy_conv_nhdsGT_zero [IsProbabilityMeasure μ]
     (hμ : MemLp id 2 μ) :
     Tendsto (fun t : ℝ ↦ differentialEntropy (μ ∗ multivariateGaussian 0 (t • 1))) (𝓝[>] 0)
@@ -143,10 +151,10 @@ theorem tendsto_differentialEntropy_conv_nhdsGT_zero [IsProbabilityMeasure μ]
       _ < r := by norm_cast; linarith
       _ < b := hrb
 
-/-- **Differential entropy for large times along the heat flow.** For a probability measure `μ`
-with a finite second moment, `h(μ ∗ N(0, t • 1)) - (d / 2) log (2πe t) → 0` in `EReal` as
-`t → ∞`, where `d` is the dimension: for large times the entropy is that of the Gaussian noise
-`N(0, t • 1)` alone (Rioul, §II-E1). -/
+/-- *Differential entropy for large times along the heat flow.* For a probability measure {lean}`μ`
+with a finite second moment, $`h(\mu * N(0, t \cdot 1)) - (d / 2) \log(2 \pi e t) \to 0` in
+{name}`EReal` as $`t \to \infty`, where $`d` is the dimension: for large times the entropy is that
+of the Gaussian noise $`N(0, t \cdot 1)` alone (Rioul, §II-E1). -/
 theorem tendsto_differentialEntropy_conv_sub_atTop [IsProbabilityMeasure μ] (hμ : MemLp id 2 μ) :
     Tendsto (fun t : ℝ ↦ differentialEntropy (μ ∗ multivariateGaussian 0 (t • 1)) -
       ((Fintype.card ι / 2 * Real.log (2 * π * exp 1 * t) : ℝ) : EReal)) atTop (𝓝 0) := by

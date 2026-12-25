@@ -9,25 +9,29 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.CharacterMap
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeD.Basic
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.Assembly
 
+set_option doc.verso true
+
 /-!
 # Character pullbacks of the represented D and twisted-D Steinberg maps
 
-The full-weight spin carrier has fundamental-weight torus coordinates indexed by the same
-Bourbaki nodes as the native simply connected root datum. This file equips its validated-index
-interface with that torus and identifies the character maps of Frobenius and the fork exchange.
-Contravariant composition then identifies the represented Steinberg maps of `Dₙ(q)` and
-`²Dₙ(q)` with the weight map of `ValidLieTypeIndex.datumSteinberg`.
+The full-weight spin carrier has fundamental-weight torus coordinates indexed by the same Bourbaki
+nodes as the native simply connected root datum. This file equips its validated-index interface with
+that torus and identifies the character maps of Frobenius and the fork exchange. Contravariant
+composition then identifies the represented Steinberg maps of $`D_n(q)` and $`{}^2D_n(q)` with the
+weight map of
+{name (full := TauCeti.ValidLieTypeIndex.datumSteinberg)}`ValidLieTypeIndex.datumSteinberg`.
 
-The graph factor is the independently constructed spin automorphism, not a map transported from
-the root datum. Its pullback is the inverse of `GraphTwistedIndex.datumGraphAut`; the involutive
-fork exchange makes that inverse invisible on the coordinate permutation. No comparison with a
-canonical ambient group is asserted. The triality branch uses a different, tripled carrier and
-is not covered by the Steinberg comparisons here.
+The graph factor is the independently constructed spin automorphism, not a map transported from the
+root datum. Its pullback is the inverse of
+{name (full := TauCeti.GraphTwistedIndex.datumGraphAut)}`GraphTwistedIndex.datumGraphAut`; the
+involutive fork exchange makes that inverse invisible on the coordinate permutation. No comparison
+with a canonical ambient group is asserted. The triality branch uses a different, tripled carrier
+and is not covered by the Steinberg comparisons here.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 29, and Chapter 11.
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 29, and Chapter 11.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
 -/
 
 public section
@@ -88,7 +92,7 @@ theorem isCharacterMap_graphAut (d : TypeTwistedDLieIndex) :
   exact TypeDSpinCarrier.isCharacterMap_graphAutPoints _ _ _
 
 /-- The represented graph-twisted spin Steinberg map pulls characters back by the native
-root-datum Steinberg map, with the small-field Frobenius parameter `q`. -/
+root-datum Steinberg map, with the small-field Frobenius parameter $`q`. -/
 theorem isCharacterMap_steinberg (d : TypeTwistedDLieIndex) :
     IsCharacterMap d.toTypeDDiagramLieIndex.weightTorus d.steinberg
       d.val.datumSteinberg.weightMap := by

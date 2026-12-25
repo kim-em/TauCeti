@@ -8,12 +8,14 @@ module
 public import TauCeti.InformationTheory.Coding.Krawtchouk.Basic
 public import TauCeti.InformationTheory.Coding.MacWilliams.Basic
 
+set_option doc.verso true
+
 /-!
 # The Krawtchouk form of the MacWilliams identity
 
 Taking coefficients in the MacWilliams identity for a linear code over a finite field gives
 
-`#C * A_w(C⊥) = ∑ j, A_j(C) * krawtchouk q n w j`.
+$`\#C \cdot A_w(C^\perp) = \sum_j A_j(C) \cdot \operatorname{krawtchouk}(q, n, w, j)`.
 
 Thus the weight distribution of the dual can be computed directly from that of the code,
 using an explicit finite sum of binomial coefficients. The coefficient identity is integral;
@@ -21,9 +23,9 @@ the normalized version has rational coefficients.
 
 ## References
 
-F. J. MacWilliams and N. J. A. Sloane, *The Theory of Error-Correcting Codes*,
+F. J. MacWilliams and N. J. A. Sloane, _The Theory of Error-Correcting Codes_,
 North-Holland (1977), Chapter 5, §2; W. C. Huffman and V. Pless,
-*Fundamentals of Error-Correcting Codes*, Cambridge University Press (2003), §7.2.
+_Fundamentals of Error-Correcting Codes_, Cambridge University Press (2003), §7.2.
 -/
 
 public section

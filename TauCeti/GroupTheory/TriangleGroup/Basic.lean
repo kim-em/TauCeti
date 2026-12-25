@@ -9,61 +9,74 @@ public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.PresentedGroup
 public import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented triangle groups
 
-For natural numbers `a b c`, the (oriented, von Dyck) triangle group `Δ(a, b, c)` is the group
-presented by three generators `x, y, z` subject to
+For natural numbers $`a, b, c`, the (oriented, von Dyck) triangle group $`\Delta(a, b, c)` is the
+group presented by three generators $`x, y, z` subject to
 
-`x ^ a = 1`, `y ^ b = 1`, `z ^ c = 1`, `z * y * x = 1`.
+$`x^a = 1`, $`y^b = 1`, $`z^c = 1`, $`z \cdot y \cdot x = 1`.
 
-The product relator is written in the display order `z * y * x`, the same order as the relation
-`σinf * σ1 * σ0 = 1` of `TauCeti.PermutationTriple`. By the universal property
-`TauCeti.TriangleGroup.lift`, a permutation triple whose components have orders dividing `a`, `b`,
-`c` therefore determines a homomorphism `Δ(a, b, c) →* Equiv.Perm (Fin n)` sending `x, y, z` to
-`σ0, σ1, σinf`; these finite permutation representations are how triangle groups enter the
-combinatorics of three-point covers.
+The product relator is written in the display order $`z \cdot y \cdot x`, the same order as the
+relation $`\sigma_\infty \cdot \sigma_1 \cdot \sigma_0 = 1` of
+{name (scope := "TauCeti.Combinatorics.PermutationTriple.Basic")}`TauCeti.PermutationTriple`. By the
+universal property {forward}`TauCeti.TriangleGroup.lift`, a permutation triple whose components have
+orders dividing $`a`, $`b`, $`c` therefore determines a homomorphism from $`\Delta(a, b, c)` to
+{forward_lean (ns := TauCeti)}`Equiv.Perm (Fin n)` sending $`x, y, z` to
+$`\sigma_0, \sigma_1, \sigma_\infty`; these finite permutation representations are how triangle
+groups enter the combinatorics of three-point covers.
 
 The presentation is taken as the definition. No identification with a group of isometries of the
 sphere, the Euclidean plane or the hyperbolic plane is made here.
 
-A parameter `0` is allowed: the relator `x ^ 0 = 1` is trivial, so it imposes no condition on the
-corresponding generator. In particular `Δ(0, 0, 0)` is free of rank **two**, not three, because the
-product relator determines `z` from `x` and `y` (`TauCeti.TriangleGroup.equivFreeGroup`).
+A parameter $`0` is allowed: the relator $`x^0 = 1` is trivial, so it imposes no condition on the
+corresponding generator. In particular $`\Delta(0, 0, 0)` is free of rank *two*, not three, because
+the product relator determines {forward (full := TauCeti.TriangleGroup.z)}`z` from
+{forward (full := TauCeti.TriangleGroup.x)}`x` and {forward (full := TauCeti.TriangleGroup.y)}`y`
+({forward}`TauCeti.TriangleGroup.equivFreeGroup`).
 
 ## Main definitions
 
-* `TauCeti.triangleRelators a b c`: the four relators, in `FreeGroup (Fin 3)`.
-* `TauCeti.TriangleGroup a b c`: the presented group.
-* `TauCeti.TriangleGroup.x`, `TauCeti.TriangleGroup.y`, `TauCeti.TriangleGroup.z`: the three
-  distinguished generators.
-* `TauCeti.TriangleGroup.lift`: the universal property, and `TauCeti.TriangleGroup.homEquiv`, the
-  bijection between homomorphisms out of `Δ(a, b, c)` and triples of elements satisfying the
-  relations.
-* `TauCeti.TriangleGroup.rotate`: the isomorphism `Δ(a, b, c) ≃* Δ(b, c, a)` rotating the
+* {forward_lean}`TauCeti.triangleRelators a b c`: the four relators, in {lean}`FreeGroup (Fin 3)`.
+* {forward_lean}`TauCeti.TriangleGroup a b c`: the presented group.
+* {forward}`TauCeti.TriangleGroup.x`, {forward}`TauCeti.TriangleGroup.y`,
+  {forward}`TauCeti.TriangleGroup.z`: the three distinguished generators.
+* {forward}`TauCeti.TriangleGroup.lift`: the universal property, and
+  {forward}`TauCeti.TriangleGroup.homEquiv`, the bijection between homomorphisms out of
+  $`\Delta(a, b, c)` and triples of elements satisfying the relations.
+* {forward}`TauCeti.TriangleGroup.rotate`: the isomorphism
+  $`\Delta(a, b, c) \simeq_{*} \Delta(b, c, a)` rotating the generators.
+* {forward}`TauCeti.TriangleGroup.mirror`: the involutive automorphism sending $`x, y, z` to
+  $`y \cdot x^{-1} \cdot y^{-1}`, $`y^{-1}`, $`z^{-1}`.
+* {forward}`TauCeti.twoGeneratorTriangleRelators` and
+  {forward}`TauCeti.TriangleGroup.equivTwoGenerator`: the isomorphism with the two-generator
+  presentation $`\langle x, y \mid x^a, y^b, (y \cdot x)^c \rangle`.
+* {forward}`TauCeti.TriangleGroup.equivFreeGroup`: $`\Delta(0, 0, 0)` is the free group on two
   generators.
-* `TauCeti.TriangleGroup.mirror`: the involutive automorphism sending `x, y, z` to
-  `y * x⁻¹ * y⁻¹`, `y⁻¹`, `z⁻¹`.
-* `TauCeti.twoGeneratorTriangleRelators` and `TauCeti.TriangleGroup.equivTwoGenerator`: the
-  isomorphism with the two-generator presentation `⟨x, y | x ^ a, y ^ b, (y * x) ^ c⟩`.
-* `TauCeti.TriangleGroup.equivFreeGroup`: `Δ(0, 0, 0)` is the free group on two generators.
 
 ## Main results
 
-* `TauCeti.TriangleGroup.z_eq`: the third generator is `(y * x)⁻¹`.
-* `TauCeti.TriangleGroup.closure_x_y`: the generators `x` and `y` alone generate `Δ(a, b, c)`.
-* `TauCeti.TriangleGroup.hom_ext`: a homomorphism out of `Δ(a, b, c)` is determined by its values
-  on `x` and `y`.
-* `TauCeti.TriangleGroup.range_eq_closure`: the range of a homomorphism out of `Δ(a, b, c)` is
-  generated by the images of `x` and `y`.
+* {forward}`TauCeti.TriangleGroup.z_eq`: the third generator is $`(y \cdot x)^{-1}`.
+* {forward}`TauCeti.TriangleGroup.closure_x_y`: the generators
+  {forward (full := TauCeti.TriangleGroup.x)}`x` and {forward (full := TauCeti.TriangleGroup.y)}`y`
+  alone generate $`\Delta(a, b, c)`.
+* {forward}`TauCeti.TriangleGroup.hom_ext`: a homomorphism out of $`\Delta(a, b, c)` is determined
+  by its values on {forward (full := TauCeti.TriangleGroup.x)}`x` and
+  {forward (full := TauCeti.TriangleGroup.y)}`y`.
+* {forward}`TauCeti.TriangleGroup.range_eq_closure`: the range of a homomorphism out of
+  $`\Delta(a, b, c)` is generated by the images of {forward (full := TauCeti.TriangleGroup.x)}`x`
+  and {forward (full := TauCeti.TriangleGroup.y)}`y`.
 
 ## References
 
-* E. Girondo, G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+* E. Girondo, G. González-Diez, _Introduction to Compact Riemann Surfaces and Dessins d'Enfants_,
   LMS Student Texts 79, Cambridge University Press, 2012, Definition 2.28 and the presentation
   following it.
-* S. K. Lando, A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando, A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer, 2004.
 -/
 
@@ -73,16 +86,19 @@ namespace TauCeti
 
 open FreeGroup (of)
 
-/-- The relators of the `(a, b, c)` triangle group in `FreeGroup (Fin 3)`: the powers
-`of 0 ^ a`, `of 1 ^ b`, `of 2 ^ c` and the product relator `of 2 * of 1 * of 0`. -/
+/-- The relators of the $`(a, b, c)` triangle group in {lean}`FreeGroup (Fin 3)`: the powers
+{lean}`of 0 ^ a`, {lean}`of 1 ^ b`, {lean}`of 2 ^ c` and the product relator
+{lean}`of 2 * of 1 * of 0`. -/
 def triangleRelators (a b c : ℕ) : Set (FreeGroup (Fin 3)) :=
   {of 0 ^ a, of 1 ^ b, of 2 ^ c, of 2 * of 1 * of 0}
 
-/-- The oriented triangle group `Δ(a, b, c) = ⟨x, y, z | x ^ a, y ^ b, z ^ c, z * y * x⟩`. -/
+/-- The oriented triangle group
+$`\Delta(a, b, c) = \langle x, y, z \mid x^a, y^b, z^c, z \cdot y \cdot x \rangle`. -/
 abbrev TriangleGroup (a b c : ℕ) : Type := PresentedGroup (triangleRelators a b c)
 
-/-- The relators of the two-generator presentation `⟨x, y | x ^ a, y ^ b, (y * x) ^ c⟩` of the
-triangle group, in `FreeGroup (Fin 2)`. -/
+/-- The relators of the two-generator presentation
+$`\langle x, y \mid x^a, y^b, (y \cdot x)^c \rangle` of the triangle group, in
+{lean}`FreeGroup (Fin 2)`. -/
 def twoGeneratorTriangleRelators (a b c : ℕ) : Set (FreeGroup (Fin 2)) :=
   {of 0 ^ a, of 1 ^ b, (of 1 * of 0) ^ c}
 
@@ -90,14 +106,14 @@ namespace TriangleGroup
 
 variable (a b c : ℕ) {G : Type*} [Group G]
 
-/-- The first distinguished generator of `Δ(a, b, c)`, of order dividing `a`. -/
+/-- The first distinguished generator of $`\Delta(a, b, c)`, of order dividing {lean}`a`. -/
 def x : TriangleGroup a b c := PresentedGroup.of 0
 
-/-- The second distinguished generator of `Δ(a, b, c)`, of order dividing `b`. -/
+/-- The second distinguished generator of $`\Delta(a, b, c)`, of order dividing {lean}`b`. -/
 def y : TriangleGroup a b c := PresentedGroup.of 1
 
-/-- The third distinguished generator of `Δ(a, b, c)`, of order dividing `c`; it equals
-`(y * x)⁻¹` (`TauCeti.TriangleGroup.z_eq`). -/
+/-- The third distinguished generator of $`\Delta(a, b, c)`, of order dividing {lean}`c`; it equals
+$`(y \cdot x)^{-1}` ({forward}`TauCeti.TriangleGroup.z_eq`). -/
 def z : TriangleGroup a b c := PresentedGroup.of 2
 
 /-- The first distinguished generator satisfies the first power relation. -/
@@ -118,7 +134,7 @@ theorem z_pow : z a b c ^ c = 1 := by
   rw [z, PresentedGroup.of, ← map_pow]
   exact PresentedGroup.one_of_mem (by simp [triangleRelators])
 
-/-- The product relation of `Δ(a, b, c)`, in the display order of the presentation. -/
+/-- The product relation of $`\Delta(a, b, c)`, in the display order of the presentation. -/
 @[simp]
 theorem z_mul_y_mul_x : z a b c * y a b c * x a b c = 1 := by
   simp only [x, y, z, PresentedGroup.of]
@@ -129,21 +145,21 @@ theorem z_mul_y_mul_x : z a b c * y a b c * x a b c = 1 := by
 theorem z_eq : z a b c = (y a b c * x a b c)⁻¹ :=
   eq_inv_of_mul_eq_one_left (by rw [← mul_assoc, z_mul_y_mul_x])
 
-/-- The product `y * x` has order dividing `c`. -/
+/-- The product $`y \cdot x` has order dividing {lean}`c`. -/
 @[simp]
 theorem y_mul_x_pow : (y a b c * x a b c) ^ c = 1 := by
   rw [← inv_inj, ← inv_pow, ← z_eq, z_pow, inv_one]
 
-/-- The order of the first distinguished generator divides `a`. -/
+/-- The order of the first distinguished generator divides {lean}`a`. -/
 theorem orderOf_x_dvd : orderOf (x a b c) ∣ a := orderOf_dvd_of_pow_eq_one (x_pow a b c)
 
-/-- The order of the second distinguished generator divides `b`. -/
+/-- The order of the second distinguished generator divides {lean}`b`. -/
 theorem orderOf_y_dvd : orderOf (y a b c) ∣ b := orderOf_dvd_of_pow_eq_one (y_pow a b c)
 
-/-- The order of the third distinguished generator divides `c`. -/
+/-- The order of the third distinguished generator divides {lean}`c`. -/
 theorem orderOf_z_dvd : orderOf (z a b c) ∣ c := orderOf_dvd_of_pow_eq_one (z_pow a b c)
 
-/-- The generators `x` and `y` alone generate `Δ(a, b, c)`. -/
+/-- The generators {name}`x` and {name}`y` alone generate $`\Delta(a, b, c)`. -/
 @[simp]
 theorem closure_x_y : Subgroup.closure {x a b c, y a b c} = ⊤ := by
   refine eq_top_iff.2 fun g _ ↦ PresentedGroup.generated_by _ _ (fun j ↦ ?_) g
@@ -157,22 +173,24 @@ theorem closure_x_y : Subgroup.closure {x a b c, y a b c} = ⊤ := by
   · -- `PresentedGroup.of 2` is `z` by definition
     exact (z_eq a b c ▸ inv_mem (mul_mem hy hx) : z a b c ∈ Subgroup.closure {x a b c, y a b c})
 
-/-- A monoid homomorphism out of `Δ(a, b, c)` is determined by its values on `x` and `y`. -/
+/-- A monoid homomorphism out of $`\Delta(a, b, c)` is determined by its values on {name}`x` and
+{name}`y`. -/
 @[ext]
 theorem hom_ext {M : Type*} [Monoid M] {f g : TriangleGroup a b c →* M}
     (hx : f (x a b c) = g (x a b c)) (hy : f (y a b c) = g (y a b c)) : f = g :=
   MonoidHom.eq_of_eqOn_dense (closure_x_y a b c) <| by rintro _ (rfl | rfl) <;> assumption
 
-/-- The range of a homomorphism out of `Δ(a, b, c)` is generated by the images of `x` and `y`. -/
+/-- The range of a homomorphism out of $`\Delta(a, b, c)` is generated by the images of {name}`x`
+and {name}`y`. -/
 theorem range_eq_closure (f : TriangleGroup a b c →* G) :
     f.range = Subgroup.closure {f (x a b c), f (y a b c)} := by
   rw [MonoidHom.range_eq_map, ← closure_x_y, MonoidHom.map_closure, Set.image_pair]
 
 variable {a b c}
 
-/-- **The universal property of the triangle group.** Elements `p q r` of a group with
-`p ^ a = 1`, `q ^ b = 1`, `r ^ c = 1` and `r * q * p = 1` define a homomorphism out of `Δ(a, b, c)`
-sending `x, y, z` to `p, q, r`. -/
+/-- *The universal property of the triangle group.* Elements {lean}`p`, {lean}`q`, {lean}`r` of a
+group with $`p^a = 1`, $`q^b = 1`, $`r^c = 1` and $`r \cdot q \cdot p = 1` define a homomorphism out
+of $`\Delta(a, b, c)` sending $`x, y, z` to $`p, q, r`. -/
 def lift (p q r : G) (hp : p ^ a = 1) (hq : q ^ b = 1) (hr : r ^ c = 1) (h : r * q * p = 1) :
     TriangleGroup a b c →* G :=
   PresentedGroup.toGroup (f := ![p, q, r]) <| by
@@ -193,8 +211,9 @@ theorem lift_z (p q r : G) (hp : p ^ a = 1) (hq : q ^ b = 1) (hr : r ^ c = 1)
     (h : r * q * p = 1) : lift p q r hp hq hr h (z a b c) = r :=
   PresentedGroup.toGroup.of _
 
-/-- Homomorphisms `Δ(a, b, c) →* G` correspond to triples `(p, q, r)` of elements of `G` with
-`p ^ a = 1`, `q ^ b = 1`, `r ^ c = 1` and `r * q * p = 1`, by evaluation at `(x, y, z)`. -/
+/-- Homomorphisms from $`\Delta(a, b, c)` to {lean}`G` correspond to triples $`(p, q, r)` of
+elements of {lean}`G` with $`p^a = 1`, $`q^b = 1`, $`r^c = 1` and $`r \cdot q \cdot p = 1`, by
+evaluation at $`(x, y, z)`. -/
 def homEquiv :
     (TriangleGroup a b c →* G) ≃
       {g : G × G × G // g.1 ^ a = 1 ∧ g.2.1 ^ b = 1 ∧ g.2.2 ^ c = 1 ∧ g.2.2 * g.2.1 * g.1 = 1} where
@@ -216,9 +235,9 @@ theorem homEquiv_symm_apply
     homEquiv.symm g = lift g.val.1 g.val.2.1 g.val.2.2 g.property.1 g.property.2.1 g.property.2.2.1
         g.property.2.2.2 := (rfl)
 
-/-- The rotation isomorphism `Δ(a, b, c) ≃* Δ(b, c, a)`, sending `x, y, z` to the generators
-`z, x, y` of `Δ(b, c, a)`. The product relator `z * y * x` of the source becomes the cyclic
-rotation `y * x * z` of the product relator of the target. -/
+/-- The rotation isomorphism $`\Delta(a, b, c) \simeq_{*} \Delta(b, c, a)`, sending $`x, y, z` to
+the generators $`z, x, y` of $`\Delta(b, c, a)`. The product relator $`z \cdot y \cdot x` of the
+source becomes the cyclic rotation $`y \cdot x \cdot z` of the product relator of the target. -/
 def rotate : TriangleGroup a b c ≃* TriangleGroup b c a :=
   MonoidHom.toMulEquiv
     (lift (z b c a) (x b c a) (y b c a) (z_pow b c a) (x_pow b c a) (y_pow b c a)
@@ -252,7 +271,7 @@ theorem rotate_symm_y : rotate.symm (y b c a) = z a b c :=
 theorem rotate_symm_z : rotate.symm (z b c a) = x a b c :=
   rotate.symm_apply_eq.2 (rotate_x ..).symm
 
-/-- The endomorphism of `Δ(a, b, c)` underlying `TauCeti.TriangleGroup.mirror`. -/
+/-- The endomorphism of $`\Delta(a, b, c)` underlying {forward}`TauCeti.TriangleGroup.mirror`. -/
 private def mirrorHom : TriangleGroup a b c →* TriangleGroup a b c :=
   lift (y a b c * (x a b c)⁻¹ * (y a b c)⁻¹) (y a b c)⁻¹ (z a b c)⁻¹
     (by rw [conj_pow, inv_pow, x_pow, inv_one, mul_one, mul_inv_cancel])
@@ -263,24 +282,25 @@ private theorem mirrorHom_comp_mirrorHom :
     (mirrorHom (a := a) (b := b) (c := c)).comp mirrorHom = MonoidHom.id _ := by
   ext <;> simp [mirrorHom, mul_assoc]
 
-/-- The mirror automorphism of `Δ(a, b, c)`, sending `x, y, z` to `y * x⁻¹ * y⁻¹`, `y⁻¹` and
-`z⁻¹`. It is an involution (`TauCeti.TriangleGroup.mirror_mirror`). On the images of the
-generators it is the mirror `(σ0, σ1, σinf) ↦ (σ1 σ0⁻¹ σ1⁻¹, σ1⁻¹, σinf⁻¹)` of permutation
-triples. -/
+/-- The mirror automorphism of $`\Delta(a, b, c)`, sending $`x, y, z` to
+$`y \cdot x^{-1} \cdot y^{-1}`, $`y^{-1}` and $`z^{-1}`. It is an involution
+({forward}`TauCeti.TriangleGroup.mirror_mirror`). On the images of the generators it is the mirror
+$`(\sigma_0, \sigma_1, \sigma_\infty) \mapsto (\sigma_1 \sigma_0^{-1} \sigma_1^{-1}, \sigma_1^{-1}, \sigma_\infty^{-1})`
+of permutation triples. -/
 def mirror : TriangleGroup a b c ≃* TriangleGroup a b c :=
   MonoidHom.toMulEquiv mirrorHom mirrorHom mirrorHom_comp_mirrorHom mirrorHom_comp_mirrorHom
 
-/-- The mirror automorphism sends `x` to `y * x⁻¹ * y⁻¹`. -/
+/-- The mirror automorphism sends {name}`x` to $`y \cdot x^{-1} \cdot y^{-1}`. -/
 @[simp]
 theorem mirror_x : mirror (x a b c) = y a b c * (x a b c)⁻¹ * (y a b c)⁻¹ := by
   simp [mirror, mirrorHom]
 
-/-- The mirror automorphism sends `y` to `y⁻¹`. -/
+/-- The mirror automorphism sends {name}`y` to $`y^{-1}`. -/
 @[simp]
 theorem mirror_y : mirror (y a b c) = (y a b c)⁻¹ := by
   simp [mirror, mirrorHom]
 
-/-- The mirror automorphism sends `z` to `z⁻¹`. -/
+/-- The mirror automorphism sends {name}`z` to $`z^{-1}`. -/
 @[simp]
 theorem mirror_z : mirror (z a b c) = (z a b c)⁻¹ := by
   simp [mirror, mirrorHom]
@@ -321,8 +341,9 @@ theorem twoGenerator_mul_pow :
   rw [PresentedGroup.of, PresentedGroup.of, ← map_mul, ← map_pow]
   exact PresentedGroup.one_of_mem (by simp [twoGeneratorTriangleRelators])
 
-/-- The isomorphism of `Δ(a, b, c)` with the two-generator presentation
-`⟨x, y | x ^ a, y ^ b, (y * x) ^ c⟩` obtained by eliminating `z = (y * x)⁻¹`. -/
+/-- The isomorphism of $`\Delta(a, b, c)` with the two-generator presentation
+$`\langle x, y \mid x^a, y^b, (y \cdot x)^c \rangle` obtained by eliminating
+$`z = (y \cdot x)^{-1}`. -/
 def equivTwoGenerator :
     TriangleGroup a b c ≃* PresentedGroup (twoGeneratorTriangleRelators a b c) :=
   MonoidHom.toMulEquiv
@@ -360,8 +381,9 @@ theorem equivTwoGenerator_symm_of_one :
     (equivTwoGenerator (a := a) (b := b) (c := c)).symm (PresentedGroup.of 1) = y a b c :=
   equivTwoGenerator.symm_apply_eq.2 equivTwoGenerator_y.symm
 
-/-- The triangle group `Δ(0, 0, 0)` is the free group on the two generators `x` and `y`: every
-power relator is trivial, and the product relator only determines `z = (y * x)⁻¹`. -/
+/-- The triangle group $`\Delta(0, 0, 0)` is the free group on the two generators {name}`x` and
+{name}`y`: every power relator is trivial, and the product relator only determines
+$`z = (y \cdot x)^{-1}`. -/
 def equivFreeGroup : TriangleGroup 0 0 0 ≃* FreeGroup (Fin 2) :=
   MonoidHom.toMulEquiv
     (lift (of 0) (of 1) (of 1 * of 0)⁻¹ (pow_zero _) (pow_zero _) (pow_zero _)

@@ -7,91 +7,100 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Monster.ShortElements.Operator
 import TauCeti.Algebra.MonoidAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The even part of the Griess algebra
 
-Conway's construction of the Monster realizes the centralizer `G_x0` of an involution, of shape
-`2^{1+24}.Co₁`, on the rational space `300_x ⊕ 98280_x ⊕ 98304_x` of dimension `196884`, which
-carries the Griess algebra, a commutative nonassociative algebra with an invariant form. The
-central involution `x_{-1}` of `G_x0` acts trivially on the first two summands and by `-1` on
-the third, and the product of two vectors of `300_x ⊕ 98280_x` lies again in this sum. This file
-constructs the algebra `300_x ⊕ 98280_x`, the *even part* of the Griess algebra, by Conway's
-formulas: its product, its invariant form, its identity, and the axes of the involutions `x_r`
-of the Monster, which all lie in it.
+Conway's construction of the Monster realizes the centralizer $`G_{x0}` of an involution, of shape
+$`2^{1+24}.\mathrm{Co}_1`, on the rational space $`300_x \oplus 98280_x \oplus 98304_x` of dimension
+$`196884`, which carries the Griess algebra, a commutative nonassociative algebra with an invariant
+form. The central involution $`x_{-1}` of $`G_{x0}` acts trivially on the first two summands and by
+$`-1` on the third, and the product of two vectors of $`300_x \oplus 98280_x` lies again in this
+sum. This file constructs the algebra $`300_x \oplus 98280_x`, the _even part_ of the Griess
+algebra, by Conway's formulas: its product, its invariant form, its identity, and the axes of the
+involutions $`x_r` of the Monster, which all lie in it.
 
-The summand `300_x` is the symmetric square of the rational space of the Leech lattice `Λ`. It is
-realized here as the space of the endomorphisms that are self-adjoint for the form `B` of the
-lattice, the square `v ⊗ v` of a vector being the operator `x ↦ B(v, x) v`. The summand
-`98280_x` is the module `TauCeti.BinaryGolay.shortModule`, with Conway's vector `X_r`
-(`TauCeti.BinaryGolay.shortVector`) for each short element `r` of Conway's group `Q_x` and
-`X_{x_{-1} r} = -X_r`. A short element `r` lies above the class modulo `2Λ` of a minimal vector
-`λ_r` of the Leech lattice. The vector `λ_r` is determined up to sign, so the operator
-`λ_r ⊗ λ_r` is determined by `r` (`TauCeti.BinaryGolay.shortOperator`); it has trace `4`, the
-norm of `λ_r`.
+The summand $`300_x` is the symmetric square of the rational space of the Leech lattice $`\Lambda`.
+It is realized here as the space of the endomorphisms that are self-adjoint for the form $`B` of the
+lattice, the square $`v \otimes v` of a vector being the operator $`x \mapsto B(v, x) v`. The
+summand $`98280_x` is the module {name}`TauCeti.BinaryGolay.shortModule`, with Conway's vector
+$`X_r` ({name}`TauCeti.BinaryGolay.shortVector`) for each short element $`r` of Conway's group
+$`Q_x` and $`X_{x_{-1} r} = -X_r`. A short element $`r` lies above the class modulo $`2\Lambda` of a
+minimal vector $`\lambda_r` of the Leech lattice. The vector $`\lambda_r` is determined up to sign,
+so the operator $`\lambda_r \otimes \lambda_r` is determined by $`r`
+({name}`TauCeti.BinaryGolay.shortOperator`); it has trace $`4`, the norm of $`\lambda_r`.
 
-The product `TauCeti.BinaryGolay.griessEvenMul` is the commutative bilinear map with
+The product {forward}`TauCeti.BinaryGolay.griessEvenMul` is the commutative bilinear map with
 
-* `A * B = 2 (A B + B A)` for self-adjoint endomorphisms `A` and `B`;
-* `A * X_r = tr(A (λ_r ⊗ λ_r)) X_r`, where `tr(A (λ_r ⊗ λ_r)) = B(λ_r, A λ_r)`;
-* `X_r * X_r = λ_r ⊗ λ_r`;
-* `X_r * X_s = X_{r s}` when `r s` is short, and `X_r * X_s = 0` when `r s` is not short and `s`
-  is neither `r` nor `x_{-1} r`.
+* $`A \cdot B = 2 (A B + B A)` for self-adjoint endomorphisms $`A` and $`B`;
+* $`A \cdot X_r = \operatorname{tr}(A (\lambda_r \otimes \lambda_r)) X_r`, where
+  $`\operatorname{tr}(A (\lambda_r \otimes \lambda_r)) = B(\lambda_r, A \lambda_r)`;
+* $`X_r \cdot X_r = \lambda_r \otimes \lambda_r`;
+* $`X_r \cdot X_s = X_{r s}` when $`r s` is short, and $`X_r \cdot X_s = 0` when $`r s` is not short
+  and $`s` is neither $`r` nor $`x_{-1} r`.
 
-The form `TauCeti.BinaryGolay.griessEvenForm` is `(A, B) = tr(A B)` on `300_x`, and the form of
-Conway's vector `X_r` with a vector `(A, f)` is `f(r)`
-(`TauCeti.BinaryGolay.griessEvenForm_shortVector`): the vectors `X_r` have norm `1`, the vector
-`X_r` is orthogonal to `X_s` unless `s` is `r` or `x_{-1} r`, and the two summands are
-orthogonal. The form is invariant: `(a * b, c) = (a, b * c)`
-(`TauCeti.BinaryGolay.griessEvenForm_griessEvenMul`). The identity of the algebra is the identity
-endomorphism divided by `4`, of norm `3 / 2`.
+The form {forward}`TauCeti.BinaryGolay.griessEvenForm` is $`(A, B) = \operatorname{tr}(A B)` on
+$`300_x`, and the form of Conway's vector $`X_r` with a vector $`(A, f)` is $`f(r)`
+({forward}`TauCeti.BinaryGolay.griessEvenForm_shortVector`): the vectors $`X_r` have norm $`1`, the
+vector $`X_r` is orthogonal to $`X_s` unless $`s` is $`r` or $`x_{-1} r`, and the two summands are
+orthogonal. The form is invariant: $`(a \cdot b, c) = (a, b \cdot c)`
+({forward}`TauCeti.BinaryGolay.griessEvenForm_griessEvenMul`). The identity of the algebra is the
+identity endomorphism divided by $`4`, of norm $`3 / 2`.
 
-The *axis* of a short element `r` is the vector `v = 1 / 2 (λ_r ⊗ λ_r) - 2 X_r`
-(`TauCeti.BinaryGolay.griessAxis`), which the Monster attaches to its involution `x_r`. It
-satisfies `v * v = 16 v` and `(v, v) = 8`
-(`TauCeti.BinaryGolay.griessEvenMul_griessAxis_self`,
-`TauCeti.BinaryGolay.griessEvenForm_griessAxis_self`): the vector `v / 16` is an idempotent of
-the Griess algebra. Distinct short elements have distinct axes
-(`TauCeti.BinaryGolay.griessAxis_injective`).
+The _axis_ of a short element $`r` is the vector
+$`v = \frac{1}{2} (\lambda_r \otimes \lambda_r) - 2 X_r`
+({forward}`TauCeti.BinaryGolay.griessAxis`), which the Monster attaches to its involution $`x_r`. It
+satisfies $`v \cdot v = 16 v` and $`(v, v) = 8`
+({forward}`TauCeti.BinaryGolay.griessEvenMul_griessAxis_self`,
+{forward}`TauCeti.BinaryGolay.griessEvenForm_griessAxis_self`): the vector $`v / 16` is an
+idempotent of the Griess algebra. Distinct short elements have distinct axes
+({forward}`TauCeti.BinaryGolay.griessAxis_injective`).
 
-The elements of `98280_x` are functions on the finite group `Q_x`. The product of two functions
-`f` and `g` has the component `1 / 2 ∑ f(s) g(s) (λ_s ⊗ λ_s)` in `300_x`, and its component in
-`98280_x` is half the convolution `t ↦ ∑ f(r) g(r⁻¹ t)` restricted to the short elements; the
-form of `f` and `g` is `1 / 2 ∑ f(s) g(s)`. The convolution is the product of the group algebra
-of `Q_x`, and the product is defined through it, so that the definitions depend on no
-enumeration of `Q_x`. The formulas with sums over `Q_x`
-(`TauCeti.BinaryGolay.coe_fst_griessEvenMul`, `TauCeti.BinaryGolay.snd_griessEvenMul_apply`,
-`TauCeti.BinaryGolay.griessEvenForm_apply`) hold for every `Fintype` instance on `Q_x`.
+The elements of $`98280_x` are functions on the finite group $`Q_x`. The product of two functions
+$`f` and $`g` has the component $`\frac{1}{2} \sum f(s) g(s) (\lambda_s \otimes \lambda_s)` in
+$`300_x`, and its component in $`98280_x` is half the convolution $`t \mapsto \sum f(r) g(r^{-1} t)`
+restricted to the short elements; the form of $`f` and $`g` is $`\frac{1}{2} \sum f(s) g(s)`. The
+convolution is the product of the group algebra of $`Q_x`, and the product is defined through it, so
+that the definitions depend on no enumeration of $`Q_x`. The formulas with sums over $`Q_x`
+({forward}`TauCeti.BinaryGolay.coe_fst_griessEvenMul`,
+{forward}`TauCeti.BinaryGolay.snd_griessEvenMul_apply`,
+{forward}`TauCeti.BinaryGolay.griessEvenForm_apply`) hold for every {name}`Fintype` instance on
+$`Q_x`.
 
 ## Main definitions
 
-* `TauCeti.BinaryGolay.GriessEven`: the space `300_x ⊕ 98280_x`.
-* `TauCeti.BinaryGolay.griessEvenMul`: the product of the even part of the Griess algebra.
-* `TauCeti.BinaryGolay.griessEvenForm`: the invariant form.
-* `TauCeti.BinaryGolay.griessEvenOne`: the identity.
-* `TauCeti.BinaryGolay.griessAxis`: the axis of a short element.
+* {forward}`TauCeti.BinaryGolay.GriessEven`: the space $`300_x \oplus 98280_x`.
+* {forward}`TauCeti.BinaryGolay.griessEvenMul`: the product of the even part of the Griess algebra.
+* {forward}`TauCeti.BinaryGolay.griessEvenForm`: the invariant form.
+* {forward}`TauCeti.BinaryGolay.griessEvenOne`: the identity.
+* {forward}`TauCeti.BinaryGolay.griessAxis`: the axis of a short element.
 
 ## Main results
 
-* `TauCeti.BinaryGolay.griessEvenMul_comm`: the product is commutative.
-* `TauCeti.BinaryGolay.griessEvenForm_griessEvenMul`: the form is invariant.
-* `TauCeti.BinaryGolay.griessEvenMul_griessEvenOne_left`: the identity.
-* `TauCeti.BinaryGolay.coe_fst_griessEvenMul_operator_operator`,
-  `TauCeti.BinaryGolay.griessEvenMul_operator_shortVector`,
-  `TauCeti.BinaryGolay.griessEvenMul_shortVector_self`,
-  `TauCeti.BinaryGolay.griessEvenMul_shortVector_shortVector_of_mul_mem_shortElements`: the
-  products `A * B`, `A * X_r`, `X_r * X_r`, and `X_r * X_s = X_{r s}` when `r s` is short.
-* `TauCeti.BinaryGolay.griessEvenForm_shortVector`: the form of `X_r` with `(A, f)` is `f(r)`.
-* `TauCeti.BinaryGolay.griessEvenMul_griessAxis_self`,
-  `TauCeti.BinaryGolay.griessEvenForm_griessAxis_self`: an axis `v` satisfies `v * v = 16 v` and
-  `(v, v) = 8`.
-* `TauCeti.BinaryGolay.griessAxis_injective`: distinct short elements have distinct axes.
+* {forward}`TauCeti.BinaryGolay.griessEvenMul_comm`: the product is commutative.
+* {forward}`TauCeti.BinaryGolay.griessEvenForm_griessEvenMul`: the form is invariant.
+* {forward}`TauCeti.BinaryGolay.griessEvenMul_griessEvenOne_left`: the identity.
+* {forward}`TauCeti.BinaryGolay.coe_fst_griessEvenMul_operator_operator`,
+  {forward}`TauCeti.BinaryGolay.griessEvenMul_operator_shortVector`,
+  {forward}`TauCeti.BinaryGolay.griessEvenMul_shortVector_self`,
+  {forward}`TauCeti.BinaryGolay.griessEvenMul_shortVector_shortVector_of_mul_mem_shortElements`: the
+  products $`A \cdot B`, $`A \cdot X_r`, $`X_r \cdot X_r`, and $`X_r \cdot X_s = X_{r s}` when
+  $`r s` is short.
+* {forward}`TauCeti.BinaryGolay.griessEvenForm_shortVector`: the form of $`X_r` with $`(A, f)` is
+  $`f(r)`.
+* {forward}`TauCeti.BinaryGolay.griessEvenMul_griessAxis_self`,
+  {forward}`TauCeti.BinaryGolay.griessEvenForm_griessAxis_self`: an axis $`v` satisfies
+  $`v \cdot v = 16 v` and $`(v, v) = 8`.
+* {forward}`TauCeti.BinaryGolay.griessAxis_injective`: distinct short elements have distinct axes.
 
 ## References
 
-* J. H. Conway, *A simple construction for the Fischer–Griess monster group*, Invent. Math.
-  **79** (1985), 513–540, §12.
-* G. Höhn and M. Seysen, *The order of the Monster finite simple group*, arXiv:2508.01037,
+* J. H. Conway, _A simple construction for the Fischer–Griess monster group_, Invent. Math.
+  *79* (1985), 513–540, §12.
+* G. Höhn and M. Seysen, _The order of the Monster finite simple group_, arXiv:2508.01037,
   §2.1, Definition 2.3 and Lemma 2.4.
 -/
 
@@ -109,40 +118,40 @@ variable {θ : LoopFactorSet code}
 /-! ### The product -/
 
 variable (θ) in
-/-- **The even part of the Griess algebra**: the sum `300_x ⊕ 98280_x` of the self-adjoint
+/-- *The even part of the Griess algebra*: the sum $`300_x \oplus 98280_x` of the self-adjoint
 endomorphisms of the rational space of the Leech lattice and the module of the short elements of
-Conway's group `Q_x`. -/
+Conway's group $`Q_x`. -/
 abbrev GriessEven : Type :=
   leechLattice.form.selfAdjointSubmodule × shortModule ℚ θ
 
 variable (θ) in
-/-- **The identity of the Griess algebra**: the identity endomorphism of the rational space of
-the Leech lattice divided by `4`, a vector of the summand `300_x`. -/
+/-- *The identity of the Griess algebra*: the identity endomorphism of the rational space of
+the Leech lattice divided by $`4`, a vector of the summand $`300_x`. -/
 def griessEvenOne : GriessEven θ :=
   (⟨(1 / 4 : ℚ) • 1, Submodule.smul_mem _ _ LinearMap.isAdjointPair_one⟩, 0)
 
-/-- The component in `300_x` of the identity of the Griess algebra is the identity endomorphism
-divided by `4`. -/
+/-- The component in $`300_x` of the identity of the Griess algebra is the identity endomorphism
+divided by $`4`. -/
 @[simp]
 theorem coe_fst_griessEvenOne :
     ((griessEvenOne θ).1 : Module.End ℚ (Fin 24 → ℚ)) = (1 / 4 : ℚ) • 1 :=
   (rfl)
 
-/-- The component in `98280_x` of the identity of the Griess algebra is zero. -/
+/-- The component in $`98280_x` of the identity of the Griess algebra is zero. -/
 @[simp]
 theorem snd_griessEvenOne : (griessEvenOne θ).2 = 0 :=
   (rfl)
 
 variable (θ) in
 /-- The pairs of an endomorphism of the rational space of the Leech lattice and a function on
-`Q_x`. The even part of the Griess algebra consists of the pairs of a self-adjoint endomorphism
-and a function of `98280_x`. -/
+$`Q_x`. The even part of the Griess algebra consists of the pairs of a self-adjoint endomorphism
+and a function of $`98280_x`. -/
 private abbrev GriessEvenAmbient : Type :=
   Module.End ℚ (Fin 24 → ℚ) × (DiagonalExtension θ → ℚ)
 
 variable (θ) in
 /-- The inclusion of the even part of the Griess algebra in the pairs of an endomorphism and a
-function on `Q_x`. -/
+function on $`Q_x`. -/
 private def griessEvenSubtype : GriessEven θ →ₗ[ℚ] GriessEvenAmbient θ :=
   leechLattice.form.selfAdjointSubmodule.subtype.prodMap (shortModule ℚ θ).subtype
 
@@ -152,9 +161,9 @@ private theorem griessEvenSubtype_apply (a : GriessEven θ) :
   rfl
 
 variable (θ) in
-/-- The component in `300_x` of the product of the even part of the Griess algebra, as a bilinear
-map on the pairs of an endomorphism and a function on `Q_x`: the pairs `(A, f)` and `(B, g)` have
-the product `2 (A B + B A) + 1 / 2 ∑ f(s) g(s) (λ_s ⊗ λ_s)`. -/
+/-- The component in $`300_x` of the product of the even part of the Griess algebra, as a bilinear
+map on the pairs of an endomorphism and a function on $`Q_x`: the pairs $`(A, f)` and $`(B, g)` have
+the product $`2 (A B + B A) + \frac{1}{2} \sum f(s) g(s) (\lambda_s \otimes \lambda_s)`. -/
 private def mulOperator :
     GriessEvenAmbient θ →ₗ[ℚ] GriessEvenAmbient θ →ₗ[ℚ] Module.End ℚ (Fin 24 → ℚ) :=
   letI := Fintype.ofFinite (DiagonalExtension θ)
@@ -174,11 +183,12 @@ private theorem mulOperator_apply [Fintype (DiagonalExtension θ)]
   simp [mulOperator, Fintype.linearCombination_apply]
 
 variable (θ) in
-/-- The component in `98280_x` of the product of the even part of the Griess algebra, as a
-bilinear map on the pairs of an endomorphism and a function on `Q_x`: the product of the pairs
-`(A, f)` and `(B, g)` has the value `tr(A (λ_t ⊗ λ_t)) g(t) + tr(B (λ_t ⊗ λ_t)) f(t)` at `t`
-plus, when `t` is short, half the coefficient at `t` of the product of `f` and `g` in the group
-algebra of `Q_x`. -/
+/-- The component in $`98280_x` of the product of the even part of the Griess algebra, as a bilinear
+map on the pairs of an endomorphism and a function on $`Q_x`: the product of the pairs $`(A, f)` and
+$`(B, g)` has the value
+$`\operatorname{tr}(A (\lambda_t \otimes \lambda_t)) g(t) + \operatorname{tr}(B (\lambda_t \otimes \lambda_t)) f(t)`
+at $`t` plus, when $`t` is short, half the coefficient at $`t` of the product of $`f` and $`g` in
+the group algebra of $`Q_x`. -/
 private def mulFunction :
     GriessEvenAmbient θ →ₗ[ℚ] GriessEvenAmbient θ →ₗ[ℚ] DiagonalExtension θ → ℚ :=
   -- The bilinear map carrying `(A, f)` and `(B, g)` to the function `t ↦ tr(A (λ_t ⊗ λ_t)) g(t)`.
@@ -203,7 +213,7 @@ private theorem mulFunction_apply (A B : Module.End ℚ (Fin 24 → ℚ))
           t := by
   by_cases ht : t ∈ shortElements θ <;> simp [mulFunction, ht]
 
-/-- The product in the group algebra of `Q_x` of two functions of `98280_x` has the same
+/-- The product in the group algebra of $`Q_x` of two functions of $`98280_x` has the same
 coefficients at the short elements for both orders of the functions. -/
 private theorem indicator_coeff_mul_comm {f g : DiagonalExtension θ → ℚ}
     (hf : f ∈ shortModule ℚ θ) (hg : g ∈ shortModule ℚ θ) :
@@ -223,9 +233,9 @@ private theorem indicator_coeff_mul_comm {f g : DiagonalExtension θ → ℚ}
   rw [mul_comm, apply_mul_comm_of_mem_shortModule_of_mem_shortElements hg
     (inv_mem_shortElements_iff.mpr hr') ht]
 
-/-- The coefficients at the short elements of the product in the group algebra of `Q_x` of an
-element with a function of `98280_x` change sign under multiplication of the short element by
-the central element `x_{-1}`. -/
+/-- The coefficients at the short elements of the product in the group algebra of $`Q_x` of an
+element with a function of $`98280_x` change sign under multiplication of the short element by
+the central element $`x_{-1}`. -/
 private theorem indicator_coeff_mul_ofLoop_neg_one_mul
     (x : MonoidAlgebra ℚ (DiagonalExtension θ)) {g : DiagonalExtension θ → ℚ}
     (hg : g ∈ shortModule ℚ θ) (t : DiagonalExtension θ) :
@@ -242,10 +252,10 @@ private theorem indicator_coeff_mul_ofLoop_neg_one_mul
   · rw [Set.indicator_of_notMem (ofLoop_neg_one_mul_mem_shortElements_iff.not.mpr ht),
       Set.indicator_of_notMem ht, neg_zero]
 
-/-- The convolution term of the form of a product: for functions `f`, `h` of `98280_x` the sum
-of `(f * g)(t) h(t)` equals the sum of `f(t) (g * h)(t)`, for the products in the group algebra
-of `Q_x` restricted to the short elements. Both sums are the coefficient at the identity of the
-product of the three functions. -/
+/-- The convolution term of the form of a product: for functions {lean}`f`, {lean}`h` of $`98280_x`
+the sum of $`(f \cdot g)(t) h(t)` equals the sum of $`f(t) (g \cdot h)(t)`, for the products in the
+group algebra of $`Q_x` restricted to the short elements. Both sums are the coefficient at the
+identity of the product of the three functions. -/
 private theorem sum_indicator_coeff_mul_mul [Fintype (DiagonalExtension θ)]
     {f h : DiagonalExtension θ → ℚ} (hf : f ∈ shortModule ℚ θ) (hh : h ∈ shortModule ℚ θ)
     (g : DiagonalExtension θ → ℚ) :
@@ -275,9 +285,9 @@ private theorem sum_indicator_coeff_mul_mul [Fintype (DiagonalExtension θ)]
     · rw [apply_eq_zero_of_mem_oddSupported hf ht, zero_mul, zero_mul]
   rw [← h1, ← h2, mul_assoc]
 
-/-- The product in the group algebra of `Q_x` of the functions with value `1` at `r` and `-1` at
-`x_{-1} r`, and with value `1` at `s` and `-1` at `x_{-1} s`, is twice the function with value
-`1` at `r s` and `-1` at `x_{-1} r s`. -/
+/-- The product in the group algebra of $`Q_x` of the functions with value $`1` at {lean}`r` and
+$`-1` at $`x_{-1} r`, and with value $`1` at {lean}`s` and $`-1` at $`x_{-1} s`, is twice the
+function with value $`1` at $`r s` and $`-1` at $`x_{-1} r s`. -/
 private theorem coeffFunLinearEquiv_symm_oddSingle_mul [DecidableEq (DiagonalExtension θ)]
     (r s : DiagonalExtension θ) :
     (coeffFunLinearEquiv ℚ).symm (oddSingle (DiagonalExtension.ofLoop (-1) * ·) r (1 : ℚ)) *
@@ -322,7 +332,7 @@ private theorem mulFunction_mem (a b : GriessEven θ) :
 
 variable (θ) in
 /-- The product of the even part of the Griess algebra, as a bilinear map on the pairs of an
-endomorphism and a function on `Q_x`. -/
+endomorphism and a function on $`Q_x`. -/
 private def mulAmbient :
     GriessEvenAmbient θ →ₗ[ℚ] GriessEvenAmbient θ →ₗ[ℚ] GriessEvenAmbient θ :=
   (mulOperator θ).compr₂ (LinearMap.inl ℚ _ _) + (mulFunction θ).compr₂ (LinearMap.inr ℚ _ _)
@@ -342,11 +352,12 @@ private theorem mulAmbient_mem_range (a b : GriessEven θ) :
   exact ⟨(⟨_, mulOperator_mem a b⟩, ⟨_, mulFunction_mem a b⟩), rfl⟩
 
 variable (θ) in
-/-- **The product of the even part `300_x ⊕ 98280_x` of the Griess algebra**, as a bilinear map.
-For self-adjoint endomorphisms `A`, `B` and Conway's vectors `X_r`, `X_s` of short elements it
-is given by `A * B = 2 (A B + B A)`, `A * X_r = tr(A (λ_r ⊗ λ_r)) X_r`,
-`X_r * X_r = λ_r ⊗ λ_r` and `X_r * X_s = X_{r s}` when `r s` is short, while `X_r * X_s = 0` when
-`r s` is not short and `s` is neither `r` nor `x_{-1} r`. -/
+/-- *The product of the even part $`300_x \oplus 98280_x` of the Griess algebra*, as a bilinear map.
+For self-adjoint endomorphisms $`A`, $`B` and Conway's vectors $`X_r`, $`X_s` of short elements it
+is given by $`A \cdot B = 2 (A B + B A)`,
+$`A \cdot X_r = \operatorname{tr}(A (\lambda_r \otimes \lambda_r)) X_r`,
+$`X_r \cdot X_r = \lambda_r \otimes \lambda_r` and $`X_r \cdot X_s = X_{r s}` when $`r s` is short,
+while $`X_r \cdot X_s = 0` when $`r s` is not short and $`s` is neither $`r` nor $`x_{-1} r`. -/
 def griessEvenMul : GriessEven θ →ₗ[ℚ] GriessEven θ →ₗ[ℚ] GriessEven θ :=
   LinearMap.codRestrict₂ ((mulAmbient θ).compl₁₂ (griessEvenSubtype θ) (griessEvenSubtype θ))
     (griessEvenSubtype θ) griessEvenSubtype_injective mulAmbient_mem_range
@@ -358,9 +369,9 @@ private theorem griessEvenSubtype_griessEvenMul (a b : GriessEven θ) :
   rw [← griessEvenSubtype_apply, ← griessEvenSubtype_apply a, ← griessEvenSubtype_apply b,
     griessEvenMul, LinearMap.codRestrict₂_apply, LinearMap.compl₁₂_apply, mulAmbient_apply]
 
-/-- The component in `300_x` of a product in the even part of the Griess algebra: for
-`a = (A, f)` and `b = (B, g)` it is `2 (A B + B A) + 1 / 2 ∑ f(s) g(s) (λ_s ⊗ λ_s)`, the sum over
-the elements `s` of `Q_x`. -/
+/-- The component in $`300_x` of a product in the even part of the Griess algebra: for $`a = (A, f)`
+and $`b = (B, g)` it is $`2 (A B + B A) + \frac{1}{2} \sum f(s) g(s) (\lambda_s \otimes \lambda_s)`,
+the sum over the elements $`s` of $`Q_x`. -/
 theorem coe_fst_griessEvenMul [Fintype (DiagonalExtension θ)] (a b : GriessEven θ) :
     ((griessEvenMul θ a b).1 : Module.End ℚ (Fin 24 → ℚ)) =
       (2 : ℚ) • ((a.1 : Module.End ℚ (Fin 24 → ℚ)) * b.1 + b.1 * a.1) +
@@ -368,8 +379,8 @@ theorem coe_fst_griessEvenMul [Fintype (DiagonalExtension θ)] (a b : GriessEven
           (b.2 : DiagonalExtension θ → ℚ) s) • (shortOperator θ s : Module.End ℚ (Fin 24 → ℚ)) :=
   (Prod.mk.inj (griessEvenSubtype_griessEvenMul a b)).1.trans (mulOperator_apply _ _ _ _)
 
-/-- The component in `98280_x` of a product in the even part of the Griess algebra, with the
-convolution written as a product in the group algebra of `Q_x`. -/
+/-- The component in $`98280_x` of a product in the even part of the Griess algebra, with the
+convolution written as a product in the group algebra of $`Q_x`. -/
 private theorem snd_griessEvenMul_apply_coeff (a b : GriessEven θ) (t : DiagonalExtension θ) :
     ((griessEvenMul θ a b).2 : DiagonalExtension θ → ℚ) t =
       LinearMap.trace ℚ (Fin 24 → ℚ) (a.1 * shortOperator θ t) *
@@ -382,10 +393,11 @@ private theorem snd_griessEvenMul_apply_coeff (a b : GriessEven θ) (t : Diagona
   (congr_fun (Prod.mk.inj (griessEvenSubtype_griessEvenMul a b)).2 t).trans
     (mulFunction_apply _ _ _ _ t)
 
-/-- The component in `98280_x` of a product in the even part of the Griess algebra: for
-`a = (A, f)` and `b = (B, g)` its value at `t` is
-`tr(A (λ_t ⊗ λ_t)) g(t) + tr(B (λ_t ⊗ λ_t)) f(t)` plus, when `t` is short, half the convolution
-`∑ f(r) g(r⁻¹ t)` over the elements `r` of `Q_x`. -/
+/-- The component in $`98280_x` of a product in the even part of the Griess algebra: for
+$`a = (A, f)` and $`b = (B, g)` its value at {lean}`t` is
+$`\operatorname{tr}(A (\lambda_t \otimes \lambda_t)) g(t) + \operatorname{tr}(B (\lambda_t \otimes \lambda_t)) f(t)`
+plus, when {lean}`t` is short, half the convolution $`\sum f(r) g(r^{-1} t)` over the elements $`r`
+of $`Q_x`. -/
 theorem snd_griessEvenMul_apply [Fintype (DiagonalExtension θ)] (a b : GriessEven θ)
     (t : DiagonalExtension θ) :
     ((griessEvenMul θ a b).2 : DiagonalExtension θ → ℚ) t =
@@ -398,7 +410,7 @@ theorem snd_griessEvenMul_apply [Fintype (DiagonalExtension θ)] (a b : GriessEv
   simp only [snd_griessEvenMul_apply_coeff, MonoidAlgebra.coeff_mul_eq_sum,
     MonoidAlgebra.coeff_coeffFunLinearEquiv_symm_apply]
 
-/-- **The product of the even part of the Griess algebra is commutative.** -/
+/-- *The product of the even part of the Griess algebra is commutative.* -/
 theorem griessEvenMul_comm (a b : GriessEven θ) : griessEvenMul θ a b = griessEvenMul θ b a := by
   have := Fintype.ofFinite (DiagonalExtension θ)
   refine Prod.ext (Subtype.ext ?_) (Subtype.ext (funext fun t ↦ ?_))
@@ -410,9 +422,10 @@ theorem griessEvenMul_comm (a b : GriessEven θ) : griessEvenMul θ a b = griess
 /-! ### The invariant form -/
 
 variable (θ) in
-/-- **The invariant form of the even part of the Griess algebra**: for `a = (A, f)` and
-`b = (B, g)` it is `tr(A B) + 1 / 2 ∑ f(s) g(s)`, the sum over the elements `s` of `Q_x`.
-Conway's vectors `X_r` have norm `1` and the operators `λ_r ⊗ λ_r` have norm `16`. -/
+/-- *The invariant form of the even part of the Griess algebra*: for $`a = (A, f)` and $`b = (B, g)`
+it is $`\operatorname{tr}(A B) + \frac{1}{2} \sum f(s) g(s)`, the sum over the elements $`s` of
+$`Q_x`. Conway's vectors $`X_r` have norm $`1` and the operators $`\lambda_r \otimes \lambda_r` have
+norm $`16`. -/
 def griessEvenForm : LinearMap.BilinForm ℚ (GriessEven θ) :=
   letI := Fintype.ofFinite (DiagonalExtension θ)
   (((LinearMap.mul ℚ (Module.End ℚ (Fin 24 → ℚ))).compr₂
@@ -420,8 +433,8 @@ def griessEvenForm : LinearMap.BilinForm ℚ (GriessEven θ) :=
       (1 / 2 : ℚ) • (dotProductBilin ℚ ℚ).compl₁₂ (LinearMap.snd ℚ _ _)
         (LinearMap.snd ℚ _ _)).compl₁₂ (griessEvenSubtype θ) (griessEvenSubtype θ)
 
-/-- The invariant form of the even part of the Griess algebra: for `a = (A, f)` and
-`b = (B, g)` it is `tr(A B) + 1 / 2 ∑ f(s) g(s)`. -/
+/-- The invariant form of the even part of the Griess algebra: for $`a = (A, f)` and
+$`b = (B, g)` it is $`\operatorname{tr}(A B) + \frac{1}{2} \sum f(s) g(s)`. -/
 theorem griessEvenForm_apply [Fintype (DiagonalExtension θ)] (a b : GriessEven θ) :
     griessEvenForm θ a b =
       LinearMap.trace ℚ (Fin 24 → ℚ) ((a.1 : Module.End ℚ (Fin 24 → ℚ)) * b.1) +
@@ -437,8 +450,8 @@ theorem isSymm_griessEvenForm : (griessEvenForm θ).IsSymm :=
     rw [griessEvenForm_apply, griessEvenForm_apply, LinearMap.trace_mul_comm]
     simp only [mul_comm]⟩
 
-/-- The trace of the product of an endomorphism `C` with the component in `300_x` of a product
-in the even part of the Griess algebra. -/
+/-- The trace of the product of an endomorphism {lean}`C` with the component in $`300_x` of a
+product in the even part of the Griess algebra. -/
 private theorem trace_mul_coe_fst_griessEvenMul [Fintype (DiagonalExtension θ)]
     (C : Module.End ℚ (Fin 24 → ℚ)) (a b : GriessEven θ) :
     LinearMap.trace ℚ (Fin 24 → ℚ) (C * (griessEvenMul θ a b).1) =
@@ -449,8 +462,8 @@ private theorem trace_mul_coe_fst_griessEvenMul [Fintype (DiagonalExtension θ)]
   simp only [mul_add, mul_smul_comm, Finset.mul_sum, map_add, map_smul, map_sum, smul_eq_mul,
     mul_comm (LinearMap.trace ℚ (Fin 24 → ℚ) _)]
 
-/-- The sum of the products of the values of the component in `98280_x` of a product in the
-even part of the Griess algebra with the values of a function `h`. -/
+/-- The sum of the products of the values of the component in $`98280_x` of a product in the
+even part of the Griess algebra with the values of a function {lean}`h`. -/
 private theorem sum_snd_griessEvenMul_mul [Fintype (DiagonalExtension θ)] (a b : GriessEven θ)
     (h : DiagonalExtension θ → ℚ) :
     ∑ t, ((griessEvenMul θ a b).2 : DiagonalExtension θ → ℚ) t * h t =
@@ -466,8 +479,8 @@ private theorem sum_snd_griessEvenMul_mul [Fintype (DiagonalExtension θ)] (a b 
   rw [snd_griessEvenMul_apply_coeff]
   ring
 
-/-- The sum of the products of the values of a function `h` with the values of the component in
-`98280_x` of a product in the even part of the Griess algebra. -/
+/-- The sum of the products of the values of a function {lean}`h` with the values of the component
+in $`98280_x` of a product in the even part of the Griess algebra. -/
 private theorem sum_mul_snd_griessEvenMul [Fintype (DiagonalExtension θ)]
     (h : DiagonalExtension θ → ℚ) (a b : GriessEven θ) :
     ∑ t, h t * ((griessEvenMul θ a b).2 : DiagonalExtension θ → ℚ) t =
@@ -480,8 +493,9 @@ private theorem sum_mul_snd_griessEvenMul [Fintype (DiagonalExtension θ)]
             (coeffFunLinearEquiv ℚ).symm (b.2 : DiagonalExtension θ → ℚ)).coeff t) t := by
   simpa only [mul_comm (h _)] using sum_snd_griessEvenMul_mul a b h
 
-/-- **The form of the even part of the Griess algebra is invariant**: `(a * b, c) = (a, b * c)`,
-so that the multiplication by a vector is a self-adjoint operator. -/
+/-- *The form of the even part of the Griess algebra is invariant*:
+$`(a \cdot b, c) = (a, b \cdot c)`, so that the multiplication by a vector is a self-adjoint
+operator. -/
 theorem griessEvenForm_griessEvenMul (a b c : GriessEven θ) :
     griessEvenForm θ (griessEvenMul θ a b) c = griessEvenForm θ a (griessEvenMul θ b c) := by
   have := Fintype.ofFinite (DiagonalExtension θ)
@@ -503,8 +517,8 @@ theorem griessEvenForm_griessEvenMul (a b c : GriessEven θ) :
 
 /-! ### The identity -/
 
-/-- **The vector `TauCeti.BinaryGolay.griessEvenOne` is an identity** for the product of the even
-part of the Griess algebra. -/
+/-- *The vector {name}`TauCeti.BinaryGolay.griessEvenOne` is an identity* for the product of the
+even part of the Griess algebra. -/
 @[simp]
 theorem griessEvenMul_griessEvenOne_left (a : GriessEven θ) :
     griessEvenMul θ (griessEvenOne θ) a = a := by
@@ -519,14 +533,14 @@ theorem griessEvenMul_griessEvenOne_left (a : GriessEven θ) :
     · simp [coe_fst_griessEvenOne, snd_griessEvenOne, ht,
         apply_eq_zero_of_mem_oddSupported a.2.property ht]
 
-/-- The vector `TauCeti.BinaryGolay.griessEvenOne` is an identity for the product of the even part
-of the Griess algebra, on the right. -/
+/-- The vector {name}`TauCeti.BinaryGolay.griessEvenOne` is an identity for the product of the even
+part of the Griess algebra, on the right. -/
 @[simp]
 theorem griessEvenMul_griessEvenOne_right (a : GriessEven θ) :
     griessEvenMul θ a (griessEvenOne θ) = a := by
   rw [griessEvenMul_comm, griessEvenMul_griessEvenOne_left]
 
-/-- The identity of the Griess algebra has norm `3 / 2`. -/
+/-- The identity of the Griess algebra has norm $`3 / 2`. -/
 @[simp]
 theorem griessEvenForm_griessEvenOne_self :
     griessEvenForm θ (griessEvenOne θ) (griessEvenOne θ) = 3 / 2 := by
@@ -537,8 +551,8 @@ theorem griessEvenForm_griessEvenOne_self :
 
 /-! ### Products of the operators and of Conway's vectors -/
 
-/-- The product of two self-adjoint endomorphisms `A` and `B` in the Griess algebra has the
-component `2 (A B + B A)` in `300_x`. -/
+/-- The product of two self-adjoint endomorphisms {lean}`A` and {lean}`B` in the Griess algebra has
+the component $`2 (A B + B A)` in $`300_x`. -/
 theorem coe_fst_griessEvenMul_operator_operator (A B : leechLattice.form.selfAdjointSubmodule) :
     ((griessEvenMul θ (A, 0) (B, 0)).1 : Module.End ℚ (Fin 24 → ℚ)) =
       (2 : ℚ) • ((A : Module.End ℚ (Fin 24 → ℚ)) * B + B * A) := by
@@ -547,7 +561,7 @@ theorem coe_fst_griessEvenMul_operator_operator (A B : leechLattice.form.selfAdj
   simp
 
 /-- The product of two self-adjoint endomorphisms in the Griess algebra has no component in
-`98280_x`. -/
+$`98280_x`. -/
 theorem snd_griessEvenMul_operator_operator (A B : leechLattice.form.selfAdjointSubmodule) :
     (griessEvenMul θ (A, 0) (B, 0)).2 = 0 := by
   have := Fintype.ofFinite (DiagonalExtension θ)
@@ -555,7 +569,8 @@ theorem snd_griessEvenMul_operator_operator (A B : leechLattice.form.selfAdjoint
   rw [snd_griessEvenMul_apply]
   simp
 
-/-- The square of the operator `λ_r ⊗ λ_r` in the Griess algebra is `16 (λ_r ⊗ λ_r)`. -/
+/-- The square of the operator $`\lambda_r \otimes \lambda_r` in the Griess algebra is
+$`16 (\lambda_r \otimes \lambda_r)`. -/
 @[simp]
 theorem griessEvenMul_shortOperator_self (x : DiagonalExtension θ) :
     griessEvenMul θ (shortOperator θ x, 0) (shortOperator θ x, 0) =
@@ -565,8 +580,8 @@ theorem griessEvenMul_shortOperator_self (x : DiagonalExtension θ) :
     smul_smul, Submodule.coe_smul]
   norm_num
 
-/-- The product of a self-adjoint endomorphism `A` with Conway's vector `X_r` is
-`tr(A (λ_r ⊗ λ_r)) X_r`. -/
+/-- The product of a self-adjoint endomorphism {lean}`A` with Conway's vector $`X_r` is
+$`\operatorname{tr}(A (\lambda_r \otimes \lambda_r)) X_r`. -/
 theorem griessEvenMul_operator_shortVector (A : leechLattice.form.selfAdjointSubmodule)
     (r : shortElements θ) :
     griessEvenMul θ (A, 0) (0, shortVector ℚ θ r) =
@@ -585,9 +600,9 @@ theorem griessEvenMul_operator_shortVector (A : leechLattice.form.selfAdjointSub
     · simp [h2]
     · simp [coe_shortVector, oddSingle_apply_of_ne_of_ne h1 h2]
 
-/-- The component in `300_x` of the product of Conway's vectors `X_r` and `X_s` is
-`X_s(r) (λ_r ⊗ λ_r)`: it is `λ_r ⊗ λ_r` for `s = r`, its negative for `s = x_{-1} r`, and zero
-otherwise. -/
+/-- The component in $`300_x` of the product of Conway's vectors $`X_r` and $`X_s` is
+$`X_s(r) (\lambda_r \otimes \lambda_r)`: it is $`\lambda_r \otimes \lambda_r` for $`s = r`, its
+negative for $`s = x_{-1} r`, and zero otherwise. -/
 theorem coe_fst_griessEvenMul_shortVector_shortVector (r s : shortElements θ) :
     ((griessEvenMul θ (0, shortVector ℚ θ r) (0, shortVector ℚ θ s)).1 :
         Module.End ℚ (Fin 24 → ℚ)) =
@@ -605,9 +620,9 @@ theorem coe_fst_griessEvenMul_shortVector_shortVector (r s : shortElements θ) :
     coe_shortVector r, hsum]
   module
 
-/-- The component in `98280_x` of the product of Conway's vectors `X_r` and `X_s` is the
-restriction to the short elements of the function with value `1` at `r s` and `-1` at
-`x_{-1} r s`: it is `X_{r s}` when `r s` is short and zero otherwise. -/
+/-- The component in $`98280_x` of the product of Conway's vectors $`X_r` and $`X_s` is the
+restriction to the short elements of the function with value $`1` at $`r s` and $`-1` at
+$`x_{-1} r s`: it is $`X_{r s}` when $`r s` is short and zero otherwise. -/
 theorem snd_griessEvenMul_shortVector_shortVector_apply [DecidableEq (DiagonalExtension θ)]
     (r s : shortElements θ) (t : DiagonalExtension θ) :
     ((griessEvenMul θ (0, shortVector ℚ θ r) (0, shortVector ℚ θ s)).2 :
@@ -622,8 +637,8 @@ theorem snd_griessEvenMul_shortVector_shortVector_apply [DecidableEq (DiagonalEx
   · rw [Set.indicator_of_notMem ht, Set.indicator_of_notMem ht]
     simp
 
-/-- **The square of Conway's vector `X_r` in the Griess algebra is the operator
-`λ_r ⊗ λ_r`.** -/
+/-- *The square of Conway's vector $`X_r` in the Griess algebra is the operator
+$`\lambda_r \otimes \lambda_r`.* -/
 @[simp]
 theorem griessEvenMul_shortVector_self (r : shortElements θ) :
     griessEvenMul θ (0, shortVector ℚ θ r) (0, shortVector ℚ θ r) = (shortOperator θ r, 0) := by
@@ -638,7 +653,7 @@ theorem griessEvenMul_shortVector_self (r : shortElements θ) :
         (ofLoop_neg_one_mul_mem_shortElements_iff.not.mpr h1),
       ZeroMemClass.coe_zero]
 
-/-- **The product of Conway's vectors `X_r` and `X_s` is `X_{r s}` when `r s` is short.** -/
+/-- *The product of Conway's vectors $`X_r` and $`X_s` is $`X_{r s}` when $`r s` is short.* -/
 theorem griessEvenMul_shortVector_shortVector_of_mul_mem_shortElements (r s : shortElements θ)
     (hrs : (r : DiagonalExtension θ) * s ∈ shortElements θ) :
     griessEvenMul θ (0, shortVector ℚ θ r) (0, shortVector ℚ θ s) =
@@ -660,8 +675,8 @@ theorem griessEvenMul_shortVector_shortVector_of_mul_mem_shortElements (r s : sh
     · rw [Set.indicator_of_notMem ht,
         apply_eq_zero_of_mem_oddSupported (oddSingle_mem_shortModule hrs 1) ht]
 
-/-- **The product of Conway's vectors `X_r` and `X_s` is zero when `r s` is not short** and `r`
-is neither `s` nor `x_{-1} s`. -/
+/-- *The product of Conway's vectors $`X_r` and $`X_s` is zero when $`r s` is not short* and
+{lean}`r` is neither {lean}`s` nor $`x_{-1} s`. -/
 theorem griessEvenMul_shortVector_shortVector_eq_zero_of_mul_notMem_of_ne_of_ne_ofLoop_neg_one_mul
     (r s : shortElements θ) (hrs : (r : DiagonalExtension θ) * s ∉ shortElements θ)
     (h1 : (r : DiagonalExtension θ) ≠ s)
@@ -676,9 +691,9 @@ theorem griessEvenMul_shortVector_shortVector_eq_zero_of_mul_notMem_of_ne_of_ne_
         (ofLoop_neg_one_mul_mem_shortElements_iff.not.mpr hrs),
       Prod.snd_zero, ZeroMemClass.coe_zero]
 
-/-- **The form of Conway's vector `X_r` with a vector `(A, f)` of the even part of the Griess
-algebra is `f(r)`.** So `X_r` is orthogonal to the summand `300_x` and to the vectors `X_s` with
-`s` neither `r` nor `x_{-1} r`. -/
+/-- *The form of Conway's vector $`X_r` with a vector $`(A, f)` of the even part of the Griess
+algebra is $`f(r)`.* So $`X_r` is orthogonal to the summand $`300_x` and to the vectors $`X_s` with
+$`s` neither {lean}`r` nor $`x_{-1} r`. -/
 @[simp]
 theorem griessEvenForm_shortVector (r : shortElements θ) (a : GriessEven θ) :
     griessEvenForm θ (0, shortVector ℚ θ r) a = (a.2 : DiagonalExtension θ → ℚ) r := by
@@ -691,7 +706,7 @@ theorem griessEvenForm_shortVector (r : shortElements θ) (a : GriessEven θ) :
   simp
   ring
 
-/-- Conway's vector `X_r` has norm `1`. -/
+/-- Conway's vector $`X_r` has norm $`1`. -/
 theorem griessEvenForm_shortVector_self (r : shortElements θ) :
     griessEvenForm θ (0, shortVector ℚ θ r) (0, shortVector ℚ θ r) = 1 := by
   rw [griessEvenForm_shortVector, shortVector_apply_self]
@@ -699,43 +714,44 @@ theorem griessEvenForm_shortVector_self (r : shortElements θ) :
 /-! ### The axes -/
 
 variable (θ) in
-/-- **The axis of a short element `r` of Conway's group `Q_x`**: the vector
-`1 / 2 (λ_r ⊗ λ_r) - 2 X_r` of the Griess algebra. It is the axis of the `2A` involution `x_r`
-of the Monster. -/
+/-- *The axis of a short element {lean}`r` of Conway's group $`Q_x`*: the vector
+$`\frac{1}{2} (\lambda_r \otimes \lambda_r) - 2 X_r` of the Griess algebra. It is the axis of the
+$`2A` involution $`x_r` of the Monster. -/
 def griessAxis (r : shortElements θ) : GriessEven θ :=
   ((1 / 2 : ℚ) • shortOperator θ r, (-2 : ℚ) • shortVector ℚ θ r)
 
-/-- The component in `300_x` of the axis of a short element `r` is `1 / 2 (λ_r ⊗ λ_r)`. -/
+/-- The component in $`300_x` of the axis of a short element {lean}`r` is
+$`\frac{1}{2} (\lambda_r \otimes \lambda_r)`. -/
 @[simp]
 theorem fst_griessAxis (r : shortElements θ) :
     (griessAxis θ r).1 = (1 / 2 : ℚ) • shortOperator θ r :=
   (rfl)
 
-/-- The component in `98280_x` of the axis of a short element `r` is `-2 X_r`. -/
+/-- The component in $`98280_x` of the axis of a short element {lean}`r` is $`-2 X_r`. -/
 @[simp]
 theorem snd_griessAxis (r : shortElements θ) :
     (griessAxis θ r).2 = (-2 : ℚ) • shortVector ℚ θ r :=
   (rfl)
 
-/-- The axis of a short element is `1 / 2 (λ_r ⊗ λ_r) - 2 X_r`. -/
+/-- The axis of a short element is $`\frac{1}{2} (\lambda_r \otimes \lambda_r) - 2 X_r`. -/
 theorem griessAxis_eq (r : shortElements θ) :
     griessAxis θ r = (1 / 2 : ℚ) • ((shortOperator θ r, 0) : GriessEven θ) +
       (-2 : ℚ) • ((0, shortVector ℚ θ r) : GriessEven θ) := by
   simp [Prod.ext_iff]
 
-/-- **The axes of distinct short elements are distinct**: the component in `98280_x` of the axis
-of `r` is `-2 X_r`, which determines `r`. -/
+/-- *The axes of distinct short elements are distinct*: the component in $`98280_x` of the axis
+of $`r` is $`-2 X_r`, which determines $`r`. -/
 theorem griessAxis_injective : Function.Injective (griessAxis θ) := fun r s h ↦ by
   have h2 := congr_arg Prod.snd h
   rw [snd_griessAxis, snd_griessAxis] at h2
   exact shortVector_injective (smul_right_injective _ (by norm_num : (-2 : ℚ) ≠ 0) h2)
 
-/-- The axes of the short elements `r` and `s` are equal exactly when `r = s`. -/
+/-- The axes of the short elements {lean}`r` and {lean}`s` are equal exactly when $`r = s`. -/
 @[simp]
 theorem griessAxis_inj {r s : shortElements θ} : griessAxis θ r = griessAxis θ s ↔ r = s :=
   griessAxis_injective.eq_iff
 
-/-- **The square of an axis `v` of the Griess algebra is `16 v`**, so that `v / 16` is an
+/-- *The square of an axis $`v` of the Griess algebra is $`16 v`*, so that $`v / 16` is an
 idempotent. -/
 @[simp]
 theorem griessEvenMul_griessAxis_self (r : shortElements θ) :
@@ -749,7 +765,7 @@ theorem griessEvenMul_griessAxis_self (r : shortElements θ) :
     griessEvenMul_shortVector_self, griessEvenMul_comm (0, shortVector ℚ θ r)]
   refine Prod.ext ?_ ?_ <;> simp [smul_smul] <;> module
 
-/-- **An axis of the Griess algebra has norm `8`.** -/
+/-- *An axis of the Griess algebra has norm $`8`.* -/
 @[simp]
 theorem griessEvenForm_griessAxis_self (r : shortElements θ) :
     griessEvenForm θ (griessAxis θ r) (griessAxis θ r) = 8 := by

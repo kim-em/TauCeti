@@ -9,11 +9,13 @@ public import TauCeti.InformationTheory.Coding.Binary.Golay.Basic
 public import TauCeti.InformationTheory.Coding.MinimumDistance.Operations
 public import TauCeti.InformationTheory.Coding.ParityExtension
 
+set_option doc.verso true
+
 /-!
 # The binary Golay code of length twenty-three
 
 Deleting one coordinate from the extended binary Golay code leaves the binary Golay code with
-parameters `[23, 12, 7]`. The dimension is unchanged because the extended code has minimum
+parameters $`[23, 12, 7]`. The dimension is unchanged because the extended code has minimum
 distance eight, and the minimum distance drops by exactly one because every coordinate is met
 by an octad, whose restriction is then a codeword of weight seven.
 
@@ -22,7 +24,7 @@ parity extension of a punctured Golay code is the extended Golay code with its c
 relabelled, hence permutation equivalent to it. This is the exact sense in which the length-23
 code determines the length-24 one.
 
-The conventions are those of Huffman and Pless, *Fundamentals of Error-Correcting Codes*,
+The conventions are those of Huffman and Pless, _Fundamentals of Error-Correcting Codes_,
 §1.5 and Chapter 9.
 -/
 
@@ -54,7 +56,7 @@ theorem hammingMinDist_punctureAt_code :
   rw [hammingMinDist_code] at h
   omega
 
-/-- A punctured binary Golay code has parameters `[23, 12, 7]`: length twenty-three,
+/-- A punctured binary Golay code has parameters $`[23, 12, 7]`: length twenty-three,
 dimension twelve, and minimum distance seven. -/
 theorem parameters_punctureAt_code :
     (Fintype.card ({i}ᶜ : Set (Fin 24)), Module.finrank (ZMod 2) (punctureAt code i),
@@ -64,7 +66,7 @@ theorem parameters_punctureAt_code :
   simp
 
 /-- Restoring the parity coordinate to a punctured binary Golay code gives back the extended
-binary Golay code, with the deleted coordinate reinstated at `none`. -/
+binary Golay code, with the deleted coordinate reinstated at {name}`none`. -/
 @[simp]
 theorem parityExtension_punctureAt_code :
     parityExtension (punctureAt code i) = reindex code (Equiv.optionSubtypeNe i) :=

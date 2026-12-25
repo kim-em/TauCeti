@@ -8,12 +8,14 @@ module
 public import TauCeti.GroupTheory.TitsSystem.Parabolic.Basic
 import TauCeti.GroupTheory.TitsSystem.Bruhat.Subword
 
+set_option doc.verso true
+
 /-!
 # Double cosets of standard parabolics
 
-For a Tits system, the double cosets of standard parabolics `P_J` and `P_K` are indexed
-by the Weyl double cosets `W_J \ W / W_K`. More precisely, `P_J n P_K` is the union of
-the Bruhat cells whose indices lie in `W_J w W_K`, where `n` represents `w`.
+For a Tits system, the double cosets of standard parabolics $`P_J` and $`P_K` are indexed
+by the Weyl double cosets $`W_J \backslash W / W_K`. More precisely, $`P_J n P_K` is the union of
+the Bruhat cells whose indices lie in $`W_J w W_K`, where $`n` represents $`w`.
 This computes relative positions of partial flags from the Weyl group.
 
 The intermediate one-sided decompositions describe multiplication of a Bruhat cell by a
@@ -22,11 +24,11 @@ or algebraic-group assumptions.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter IV, §2, no. 5.
-* T. A. Springer, *Linear Algebraic Groups*, second edition (1998), §8.3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter IV, §2, no. 5.
+* T. A. Springer, _Linear Algebraic Groups_, second edition (1998), §8.3.
 
 The proofs use the rank-one multiplication laws and the standard-parabolic Bruhat
-decomposition in `TauCeti.GroupTheory.TitsSystem.Parabolic.Basic`.
+decomposition in {module}`TauCeti.GroupTheory.TitsSystem.Parabolic.Basic`.
 -/
 
 public section
@@ -78,8 +80,8 @@ private theorem exists_mem_weylClosure_bruhatCell_mul {J : Set T.simple} {a : G}
           simpa only [T.inv_bruhatCell, T.inv_simple s.property] using
             Set.inv_mem_inv.mpr has⟩)
 
-/-- Left multiplication by `P_J` collects exactly the Bruhat cells in the Weyl left coset
-`W_J w`. -/
+/-- Left multiplication by $`P_J` collects exactly the Bruhat cells in the Weyl left coset
+$`W_J w`. -/
 theorem mem_standardParabolic_mul_bruhatCell_iff (J : Set T.simple) (w : T.WeylGroup)
     (g : G) :
     g ∈ (T.standardParabolic J : Set G) * T.bruhatCell w ↔
@@ -117,8 +119,8 @@ theorem mem_standardParabolic_mul_bruhatCell_iff (J : Set T.simple) (w : T.WeylG
         intro g hg
         exact step hs (fun {g} ↦ ih) hg
 
-/-- Right multiplication by `P_K` collects exactly the Bruhat cells in the Weyl right coset
-`w W_K`. -/
+/-- Right multiplication by $`P_K` collects exactly the Bruhat cells in the Weyl right coset
+$`w W_K`. -/
 theorem mem_bruhatCell_mul_standardParabolic_iff (K : Set T.simple) (w : T.WeylGroup)
     (g : G) :
     g ∈ T.bruhatCell w * (T.standardParabolic K : Set G) ↔
@@ -194,8 +196,9 @@ theorem doubleCosetMk_standardParabolic_eq_iff (J K : Set T.simple)
   rw [doubleCosetMk_eq_mk_iff_mem, doubleCosetMk_eq_mk_iff_mem]
   exact T.mem_doubleCoset_standardParabolic_iff_of_mem_bruhatCell J K hn hg
 
-/-- The Weyl double cosets `W_J \ W / W_K` classify standard-parabolic double cosets
-`P_J \ G / P_K`. The image of a Weyl class is the class of any element of its Bruhat cell. -/
+/-- The Weyl double cosets $`W_J \backslash W / W_K` classify standard-parabolic double cosets
+$`P_J \backslash G / P_K`. The image of a Weyl class is the class of any element of its Bruhat cell.
+-/
 noncomputable def parabolicDoubleCosetEquiv (J K : Set T.simple) :
     DoubleCoset.Quotient (Subgroup.closure (Subtype.val '' J) : Set T.WeylGroup)
         (Subgroup.closure (Subtype.val '' K)) ≃

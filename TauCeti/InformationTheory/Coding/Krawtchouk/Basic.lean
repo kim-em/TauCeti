@@ -8,27 +8,31 @@ module
 public import TauCeti.Algebra.Polynomial.Binomial
 public import TauCeti.InformationTheory.Hamming
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krawtchouk values on Hamming space
 
-The integer `krawtchouk q n w j` is the q-ary Krawtchouk value `K_w(j)` for
-words of length `n`. For `j ≤ n`, its generating function is
-`(1 + (q - 1) Z)^(n-j) (1 - Z)^j`.
+The integer {forward_lean (ns := TauCeti)}`krawtchouk q n w j` is the q-ary Krawtchouk value
+$`K_w(j)` for words of length $`n`. For $`j \le n`, its generating function is
+$`(1 + (q - 1) Z)^{n-j} (1 - Z)^j`.
 
-`TauCeti.krawtchouk_hammingDist_eq_sum` expresses `krawtchouk q n k (hammingDist x y)` as a
-sum over `k`-subsets of coordinates. Each product has a factor `q - 1` for each agreement
-and `-1` for each disagreement in the subset. `Coding/Krawtchouk/Kernel.lean` uses this
-expansion to prove that the Krawtchouk kernel is positive semidefinite. On words over
-`q ≥ 2` letters and for `k ≤ n`, this is the entry formula for the degree-`k` Hamming
-scheme idempotent scaled by `q ^ n`; see C. Godsil, *Generalized Hamming Schemes*
-(arXiv:1011.1044), §4, equation (4.2), for the projection decomposition.
+{forward}`TauCeti.krawtchouk_hammingDist_eq_sum` expresses
+$`\operatorname{krawtchouk}(q, n, k, \operatorname{hammingDist}(x, y))` as a sum over $`k`-subsets
+of coordinates. Each product has a factor $`q - 1` for each agreement and $`-1` for each
+disagreement in the subset. {module -checked}`TauCeti.InformationTheory.Coding.Krawtchouk.Kernel`
+uses this expansion to prove that the Krawtchouk kernel is positive semidefinite. On words over
+$`q \ge 2` letters and for $`k \le n`, this is the entry formula for the degree-$`k` Hamming scheme
+idempotent scaled by $`q^n`; see C. Godsil, _Generalized Hamming Schemes_ (arXiv:1011.1044), §4,
+equation (4.2), for the projection decomposition.
 
 ## References
 
-F. J. MacWilliams and N. J. A. Sloane, *The Theory of Error-Correcting Codes*,
+F. J. MacWilliams and N. J. A. Sloane, _The Theory of Error-Correcting Codes_,
 North-Holland (1977), Chapter 5, §2; W. C. Huffman and V. Pless,
-*Fundamentals of Error-Correcting Codes*, Cambridge University Press (2003), §7.2.
+_Fundamentals of Error-Correcting Codes_, Cambridge University Press (2003), §7.2.
 -/
 
 public section
@@ -37,8 +41,8 @@ namespace TauCeti
 
 open Finset Polynomial
 
-/-- The q-ary Krawtchouk value `K_w(j)` for length `n`, as an integer binomial sum.
-The coding-theoretic range is `2 ≤ q` and `j ≤ n`; the sum is defined for all indices. -/
+/-- The q-ary Krawtchouk value $`K_w(j)` for length {lean}`n`, as an integer binomial sum.
+The coding-theoretic range is $`2 \le q` and $`j \le n`; the sum is defined for all indices. -/
 def krawtchouk (q n w j : ℕ) : ℤ :=
   ∑ a ∈ range (w + 1),
     (-1 : ℤ) ^ a * (q - 1 : ℤ) ^ (w - a) * (j.choose a : ℤ) *
@@ -82,9 +86,9 @@ theorem krawtchouk_eq_zero_of_lt (q n w j : ℕ) (hj : j ≤ n) (hw : n < w) :
   · have hnj : n - j < w - a := by omega
     simp [Nat.choose_eq_zero_of_lt hnj]
 
-/-- The Krawtchouk value at the distance of two words is a sum over `k`-subsets of
-coordinates. Each agreement in the subset contributes a factor `q - 1`, each disagreement
-a factor `-1`. This gives the coordinate decomposition of the kernel in Delsarte's bound. -/
+/-- The Krawtchouk value at the distance of two words is a sum over {lean}`k`-subsets of
+coordinates. Each agreement in the subset contributes a factor $`q - 1`, each disagreement
+a factor $`-1`. This gives the coordinate decomposition of the kernel in Delsarte's bound. -/
 theorem krawtchouk_hammingDist_eq_sum {ι : Type*} {β : ι → Type*} [Fintype ι]
     [∀ i, DecidableEq (β i)] (x y : ∀ i, β i) (q k : ℕ) :
     krawtchouk q (Fintype.card ι) k (hammingDist x y) =

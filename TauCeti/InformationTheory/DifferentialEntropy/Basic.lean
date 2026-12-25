@@ -11,37 +11,45 @@ import TauCeti.Analysis.Calculus.FDeriv.Measurable
 import TauCeti.Data.EReal.Operations
 import TauCeti.MeasureTheory.Function.Jacobian
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential entropy
 
-`TauCeti.differentialEntropy` is the negative of `TauCeti.boltzmannEntropy` relative to `volume`,
-which is Lebesgue measure on finite-dimensional real Euclidean spaces. The codomain `EReal`
-retains both infinite values; a measure without a density has entropy `⊥`
-(`TauCeti.differentialEntropy_of_not_absolutelyContinuous`).
-`TauCeti.differentialEntropy_map_of_measurePreserving` gives
-invariance under volume-preserving measurable equivalences via internal energy.
-`TauCeti.differentialEntropy_map_add_right` specializes this to right translation.
+{forward}`TauCeti.differentialEntropy` is the negative of {name}`TauCeti.boltzmannEntropy` relative
+to {name (full := MeasureTheory.MeasureSpace.volume)}`volume`, which is Lebesgue measure on
+finite-dimensional real Euclidean spaces. The codomain {name}`EReal` retains both infinite values; a
+measure without a density has entropy {lean}`(⊥ : EReal)`
+({forward}`TauCeti.differentialEntropy_of_not_absolutelyContinuous`).
+{forward}`TauCeti.differentialEntropy_map_of_measurePreserving` gives invariance under
+volume-preserving measurable equivalences via internal energy.
+{forward}`TauCeti.differentialEntropy_map_add_right` specializes this to right translation.
 
-On a finite-dimensional real normed space `E` whose `volume` is an additive Haar measure, an
-invertible affine map `x ↦ c + A x` shifts the differential entropy of a finite measure `μ` by
-`μ(E) log |det A|`, again including the infinite values
-(`TauCeti.differentialEntropy_map_affine`); for a probability measure the shift is
-`log |det A|`. Scaling by `a ≠ 0` shifts it by `μ(E) d log |a|` with `d` the dimension
-(`TauCeti.differentialEntropy_map_smul`). The proof transports the entropy to the pushed-forward
-reference `|det A|⁻¹ • volume` and rescales it with `TauCeti.boltzmannEntropy_smul_left`.
+On a finite-dimensional real normed space $`E` whose
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` is an additive Haar measure, an
+invertible affine map $`x \mapsto c + A x` shifts the differential entropy of a finite measure
+$`\mu` by $`\mu(E) \log |\det A|`, again including the infinite values
+({forward}`TauCeti.differentialEntropy_map_affine`); for a probability measure the shift is
+$`\log |\det A|`. Scaling by $`a \ne 0` shifts it by $`\mu(E) d \log |a|` with $`d` the dimension
+({forward}`TauCeti.differentialEntropy_map_smul`). The proof transports the entropy to the
+pushed-forward reference $`|\det A|^{-1} \cdot \operatorname{volume}` and rescales it with
+{name}`TauCeti.boltzmannEntropy_smul_left`.
 
-More generally, a differentiable measurable equivalence `e` of `E` whose Jacobian determinant
-`J = det De` is nonzero almost everywhere shifts the differential entropy of a σ-finite measure
-`μ` by `∫ log |J| dμ`, provided this integral converges
-(`TauCeti.differentialEntropy_map_of_differentiable`). The change of variables formula says that
-`e` pushes `|J| volume` forward to `volume`, so the entropy of `e₊μ` against `volume` is the entropy
-of `μ` against the reference `|J| volume`, which is
-`TauCeti.boltzmannEntropy_withDensity_ofReal_left`.
+More generally, a differentiable measurable equivalence $`e` of $`E` whose Jacobian determinant
+$`J = \det De` is nonzero almost everywhere shifts the differential entropy of a σ-finite measure
+$`\mu` by $`\int \log |J| \, d\mu`, provided this integral converges
+({forward}`TauCeti.differentialEntropy_map_of_differentiable`). The change of variables formula says
+that $`e` pushes $`|J| \operatorname{volume}` forward to
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`, so the entropy of $`e_+\mu` against
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` is the entropy of $`\mu` against the
+reference $`|J| \operatorname{volume}`, which is
+{name}`TauCeti.boltzmannEntropy_withDensity_ofReal_left`.
 
 ## References
 
-* Y. Polyanskiy and Y. Wu, *Information Theory: From Coding to Learning*, Cambridge University
+* Y. Polyanskiy and Y. Wu, _Information Theory: From Coding to Learning_, Cambridge University
   Press, 2024, Definition 2.6 and Theorem 2.7 (b).
 -/
 
@@ -51,25 +59,25 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- The differential entropy of `μ` relative to the canonical measure `volume`, with values
-in `EReal`. For probability densities `p` on Euclidean space with `p log p` integrable this
-agrees with Polyanskiy–Wu, Definition 2.6. -/
+/-- The differential entropy of {lean}`μ` relative to the canonical measure {name}`volume`, with
+values in {name}`EReal`. For probability densities $`p` on Euclidean space with $`p \log p`
+integrable this agrees with Polyanskiy–Wu, Definition 2.6. -/
 noncomputable def differentialEntropy {X : Type*} [MeasureSpace X] (μ : Measure X) : EReal :=
   -boltzmannEntropy volume μ
 
-/-- Differential entropy is the negative of Boltzmann entropy relative to `volume`. -/
+/-- Differential entropy is the negative of Boltzmann entropy relative to {name}`volume`. -/
 theorem differentialEntropy_eq_neg_boltzmannEntropy {X : Type*} [MeasureSpace X]
     {μ : Measure X} : differentialEntropy μ = -boltzmannEntropy volume μ := (rfl)
 
-/-- A measure that is not absolutely continuous with respect to `volume`, for instance a point
-mass on Euclidean space of positive dimension, has differential entropy `⊥`. -/
+/-- A measure that is not absolutely continuous with respect to {name}`volume`, for instance a point
+mass on Euclidean space of positive dimension, has differential entropy {lean}`(⊥ : EReal)`. -/
 theorem differentialEntropy_of_not_absolutelyContinuous {X : Type*} [MeasureSpace X]
     {μ : Measure X} [μ.HaveLebesgueDecomposition volume] (h : ¬ μ ≪ volume) :
     differentialEntropy μ = ⊥ := by
   rw [differentialEntropy_eq_neg_boltzmannEntropy,
     boltzmannEntropy_of_not_absolutelyContinuous h, EReal.neg_top]
 
-/-- A measurable equivalence preserving σ-finite `volume` preserves differential entropy,
+/-- A measurable equivalence preserving σ-finite {name}`volume` preserves differential entropy,
 including infinite values. -/
 theorem differentialEntropy_map_of_measurePreserving {X : Type*} [MeasureSpace X]
     [SigmaFinite (volume : Measure X)] (e : X ≃ᵐ X)
@@ -80,7 +88,7 @@ theorem differentialEntropy_map_of_measurePreserving {X : Type*} [MeasureSpace X
   rw [he.map_eq] at h
   simp only [differentialEntropy_eq_neg_boltzmannEntropy, boltzmannEntropy_def, h]
 
-/-- Right translation preserves differential entropy for a σ-finite right-invariant `volume`,
+/-- Right translation preserves differential entropy for a σ-finite right-invariant {name}`volume`,
 in particular Lebesgue measure on finite-dimensional Euclidean space, without any finiteness
 assumption on the entropy (Polyanskiy–Wu, Theorem 2.7 (b)). -/
 theorem differentialEntropy_map_add_right {G : Type*} [AddGroup G] [MeasureSpace G]
@@ -96,10 +104,10 @@ section Affine
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasureSpace E] [BorelSpace E] [(volume : Measure E).IsAddHaarMeasure]
 
-/-- **Affine change of variables for the differential entropy.** The image of a finite measure
-`μ` under an invertible affine map `x ↦ c + A x` has differential entropy
-`h(μ) + μ(E) log |det A|`, including the infinite values `±∞`. For a probability measure the
-shift is `log |det A|` (Polyanskiy–Wu, Theorem 2.7 (b)). -/
+/-- *Affine change of variables for the differential entropy.* The image of a finite measure
+{lean}`μ` under an invertible affine map $`x \mapsto c + A x` has differential entropy
+$`h(\mu) + \mu(E) \log |\det A|`, including the infinite values $`\pm\infty`. For a probability
+measure the shift is $`\log |\det A|` (Polyanskiy–Wu, Theorem 2.7 (b)). -/
 theorem differentialEntropy_map_affine (μ : Measure E) [IsFiniteMeasure μ] (A : E ≃L[ℝ] E)
     (c : E) :
     differentialEntropy (μ.map fun x ↦ c + A x) = differentialEntropy μ +
@@ -125,9 +133,9 @@ theorem differentialEntropy_map_affine (μ : Measure E) [IsFiniteMeasure μ] (A 
   rw [differentialEntropy_eq_neg_boltzmannEntropy, differentialEntropy_eq_neg_boltzmannEntropy]
   exact EReal.add_coe_eq_iff_neg_eq_neg_add_coe.mp h
 
-/-- **Scaling the differential entropy.** For `a ≠ 0`, the image of a finite measure `μ` under
-`x ↦ a • x` has differential entropy `h(μ) + μ(E) d log |a|`, with `d` the dimension of `E`,
-including the infinite values (Polyanskiy–Wu, Theorem 2.7 (b)). -/
+/-- *Scaling the differential entropy.* For $`a \ne 0`, the image of a finite measure {lean}`μ`
+under $`x \mapsto a \cdot x` has differential entropy $`h(\mu) + \mu(E) d \log |a|`, with $`d` the
+dimension of {lean}`E`, including the infinite values (Polyanskiy–Wu, Theorem 2.7 (b)). -/
 theorem differentialEntropy_map_smul (μ : Measure E) [IsFiniteMeasure μ] {a : ℝ} (ha : a ≠ 0) :
     differentialEntropy (μ.map fun x ↦ a • x) = differentialEntropy μ +
       ((μ.real univ * (Module.finrank ℝ E * Real.log |a|) : ℝ) : EReal) := by
@@ -141,10 +149,11 @@ theorem differentialEntropy_map_smul (μ : Measure E) [IsFiniteMeasure μ] {a : 
   have h := differentialEntropy_map_affine μ A 0
   rwa [hf, hA, LinearMap.det_smul, LinearMap.det_id, mul_one, abs_pow, Real.log_pow] at h
 
-/-- **Change of variables for the differential entropy.** Let `e` be a differentiable measurable
-equivalence of `E` whose Jacobian determinant is nonzero almost everywhere. If `log |det De|` is
-integrable against a σ-finite measure `μ`, the image of `μ` under `e` has differential entropy
-`h(μ) + ∫ log |det De x| dμ(x)`, including the infinite values `±∞`. -/
+/-- *Change of variables for the differential entropy.* Let {lean}`e` be a differentiable measurable
+equivalence of {lean}`E` whose Jacobian determinant is nonzero almost everywhere. If
+$`\log |\det De|` is integrable against a σ-finite measure {lean}`μ`, the image of {lean}`μ` under
+{lean}`e` has differential entropy $`h(\mu) + \int \log |\det De(x)| \, d\mu(x)`, including the
+infinite values $`\pm\infty`. -/
 theorem differentialEntropy_map_of_differentiable (μ : Measure E) [SigmaFinite μ] (e : E ≃ᵐ E)
     (he : Differentiable ℝ e) (hdet : ∀ᵐ x, (fderiv ℝ e x).det ≠ 0)
     (hμ : Integrable (fun x ↦ Real.log |(fderiv ℝ e x).det|) μ) :

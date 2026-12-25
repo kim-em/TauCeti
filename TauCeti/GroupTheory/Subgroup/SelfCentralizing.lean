@@ -8,23 +8,27 @@ module
 public import Mathlib.GroupTheory.GroupAction.ConjAct
 public import Mathlib.GroupTheory.Index
 import Mathlib.Data.Finite.Perm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of a group with a self-centralizing finite normal subgroup
 
-Conjugation by an element of a group `G` restricts to an automorphism of a normal subgroup `A`,
-and the elements acting trivially are those of the centralizer of `A`. When that centralizer lies
-in `A`, the kernel of the conjugation action is a subgroup of `A`, while its image consists of
-permutations of `A` fixing `1`. If `A` is finite with `n` elements, this bounds `G` by
-`n * (n - 1)! = n!`.
+Conjugation by an element of a group $`G` restricts to an automorphism of a normal subgroup $`A`,
+and the elements acting trivially are those of the centralizer of $`A`. When that centralizer lies
+in $`A`, the kernel of the conjugation action is a subgroup of $`A`, while its image consists of
+permutations of $`A` fixing $`1`. If $`A` is finite with $`n` elements, this bounds $`G` by
+$`n \cdot (n - 1)! = n!`.
 
-This is the `N/C` argument used to bound finite subgroups of `PGL₂` that normalize a Klein four
-group: the Klein four group is self-centralizing there, so the group has order dividing `4! = 24`.
+This is the $`N/C` argument used to bound finite subgroups of $`\operatorname{PGL}_2` that normalize
+a Klein four group: the Klein four group is self-centralizing there, so the group has order dividing
+$`4! = 24`.
 
 ## Main statements
 
-* `Subgroup.natCard_dvd_factorial_of_centralizer_le`: if a finite normal subgroup `A` of `G`
-  contains its own centralizer, then the order of `G` divides `|A|!`.
+* {forward}`Subgroup.natCard_dvd_factorial_of_centralizer_le`: if a finite normal subgroup $`A` of
+  $`G` contains its own centralizer, then the order of $`G` divides $`|A|!`.
 -/
 
 public section
@@ -33,9 +37,9 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- **The `N/C` bound.** If a finite normal subgroup `A` of a group `G` contains its own
-centralizer, then `G` is finite of order dividing `|A|!`: conjugation maps `G` to the
-permutations of `A` fixing `1`, with kernel the centralizer of `A`. -/
+/-- *The $`N/C` bound.* If a finite normal subgroup {lean}`A` of a group {lean}`G` contains its own
+centralizer, then {lean}`G` is finite of order dividing $`|A|!`: conjugation maps {lean}`G` to the
+permutations of {lean}`A` fixing $`1`, with kernel the centralizer of {lean}`A`. -/
 theorem natCard_dvd_factorial_of_centralizer_le (A : Subgroup G) [A.Normal] [Finite A]
     (hA : centralizer (A : Set G) ≤ A) : Nat.card G ∣ (Nat.card A).factorial := by
   -- Conjugation on `A`, as a permutation of the underlying set.

@@ -8,45 +8,52 @@ module
 public import TauCeti.GroupTheory.TitsSystem.Coxeter
 import TauCeti.Algebra.Group.Subgroup.Map
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling a Tits system back along a homomorphism
 
-Let `(B, N)` be a Tits system in `G` and write `T = B ∩ N`. If `f : H →* G` is a group
-homomorphism with `G = f(H) T`, that is, every element of `G` is `f x * t` for some `x : H` and
-some `t ∈ B ∩ N`, then the preimages `f⁻¹(B)` and `f⁻¹(N)` form a Tits system in `H`. Its Weyl
-group is canonically the Weyl group of `(B, N)`, and its simple reflections are the preimages of
-the simple reflections of `(B, N)`.
+Let $`(B, N)` be a Tits system in $`G` and write $`T = B \cap N`. If $`f \colon H \to G` is a group
+homomorphism with $`G = f(H) T`, that is, every element of $`G` is $`f(x) \cdot t` for some $`x : H`
+and some $`t \in B \cap N`, then the preimages $`f^{-1}(B)` and $`f^{-1}(N)` form a Tits system in
+$`H`. Its Weyl group is canonically the Weyl group of $`(B, N)`, and its simple reflections are the
+preimages of the simple reflections of $`(B, N)`.
 
-The main example is a normal subgroup `H` of `G` with `G = H T`, such as the special linear group
+The main example is a normal subgroup $`H` of $`G` with $`G = H T`, such as the special linear group
 inside the general linear group, where the diagonal torus supplies the missing determinants. The
 homomorphism need not be injective: pulling back along a surjection also gives a Tits system.
 
-The key step is that Bruhat cells pull back to Bruhat cells: for `w : H` with `f w ∈ N`, the
-preimage of `B f(w) B` is the double coset `f⁻¹(B) w f⁻¹(B)`
-(`TauCeti.TitsSystem.preimage_doubleCoset`). This is where the hypothesis `G = f(H) T` enters,
-only through its consequence `B ⊆ f(H) T`: it lets the factors from `B` be replaced by factors
-from `f⁻¹(B)`, with the leftover element of `T` moved past `f w`, which normalizes `T`.
+The key step is that Bruhat cells pull back to Bruhat cells: for $`w : H` with $`f w \in N`, the
+preimage of $`B f(w) B` is the double coset $`f^{-1}(B) w f^{-1}(B)`
+({forward}`TauCeti.TitsSystem.preimage_doubleCoset`). This is where the hypothesis $`G = f(H) T`
+enters, only through its consequence $`B \subseteq f(H) T`: it lets the factors from $`B` be
+replaced by factors from $`f^{-1}(B)`, with the leftover element of $`T` moved past $`f(w)`, which
+normalizes $`T`.
 
 ## Main declarations
 
-* `TauCeti.TitsSystem.preimage_doubleCoset`: the preimage of a Bruhat cell is a Bruhat cell.
-* `TauCeti.TitsSystem.comap`: the Tits system `(f⁻¹(B), f⁻¹(N))` in `H`.
-* `TauCeti.TitsSystem.exists_mul_eq_of_surjective`: a surjective homomorphism satisfies the
-  hypothesis of `TauCeti.TitsSystem.comap`.
-* `TauCeti.TitsSystem.comapWeylGroupMulEquiv`: its Weyl group is the Weyl group of `(B, N)`.
-* `TauCeti.TitsSystem.comap_simple`: its simple reflections correspond to those of `(B, N)`.
-* `TauCeti.TitsSystem.comap_bruhatCell`: Weyl-indexed Bruhat cells pull back under this
+* {forward}`TauCeti.TitsSystem.preimage_doubleCoset`: the preimage of a Bruhat cell is a Bruhat
+  cell.
+* {forward}`TauCeti.TitsSystem.comap`: the Tits system $`(f^{-1}(B), f^{-1}(N))` in $`H`.
+* {forward}`TauCeti.TitsSystem.exists_mul_eq_of_surjective`: a surjective homomorphism satisfies the
+  hypothesis of {forward}`TauCeti.TitsSystem.comap`.
+* {forward}`TauCeti.TitsSystem.comapWeylGroupMulEquiv`: its Weyl group is the Weyl group of
+  $`(B, N)`.
+* {forward}`TauCeti.TitsSystem.comap_simple`: its simple reflections correspond to those of
+  $`(B, N)`.
+* {forward}`TauCeti.TitsSystem.comap_bruhatCell`: Weyl-indexed Bruhat cells pull back under this
   identification.
-* `TauCeti.TitsSystem.normalCore_comap_subgroupB`: the normal core of `f⁻¹(B)` is the preimage of
-  the normal core of `B`.
-* `TauCeti.TitsSystem.isIrreducible_comap_iff`: the pulled-back Tits system is irreducible
+* {forward}`TauCeti.TitsSystem.normalCore_comap_subgroupB`: the normal core of $`f^{-1}(B)` is the
+  preimage of the normal core of $`B`.
+* {forward}`TauCeti.TitsSystem.isIrreducible_comap_iff`: the pulled-back Tits system is irreducible
   exactly when the original one is.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Chapter IV, §2.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Section 29.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Chapter IV, §2.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Section 29.1.
 -/
 
 public section
@@ -57,16 +64,16 @@ universe u v
 
 variable {G : Type u} [Group G] (T : TitsSystem G) {H : Type v} [Group H] (f : H →* G)
 
-/-- Conjugation by an element of `N` preserves `B ∩ N`, read in `G`. -/
+/-- Conjugation by an element of $`N` preserves $`B \cap N`, read in {lean}`G`. -/
 private theorem conj_mem_subgroupB {n t : G} (hn : n ∈ T.subgroupN)
     (ht : t ∈ T.subgroupB ⊓ T.subgroupN) : n * t * n⁻¹ ∈ T.subgroupB :=
   Subgroup.mem_subgroupOf.mp (T.intersection_normal.conj_mem ⟨t, ht.2⟩ ht.1 ⟨n, hn⟩)
 
 variable {f}
 
-/-- **Bruhat cells pull back to Bruhat cells.** If `B ⊆ f(H) (B ∩ N)`, then for every `w : H`
-with `f w ∈ N`, the preimage of the double coset `B f(w) B` is the double coset
-`f⁻¹(B) w f⁻¹(B)`. -/
+/-- *Bruhat cells pull back to Bruhat cells.* If $`B \subseteq f(H) (B \cap N)`, then for every
+$`w : H` with $`f w \in N`, the preimage of the double coset $`B f(w) B` is the double coset
+$`f^{-1}(B) w f^{-1}(B)`. -/
 theorem preimage_doubleCoset
     (hfB : ∀ b ∈ T.subgroupB, ∃ x : H, ∃ t ∈ T.subgroupB ⊓ T.subgroupN, f x * t = b)
     {w : H} (hw : f w ∈ T.subgroupN) :
@@ -91,8 +98,8 @@ theorem preimage_doubleCoset
   · rintro ⟨x, hx, y, hy, rfl⟩
     exact ⟨f x, hx, f y, hy, by rw [map_mul, map_mul]⟩
 
-/-- An element of `N` differs from the image of an element of `f⁻¹(N)` by an element of
-`B ∩ N`. -/
+/-- An element of $`N` differs from the image of an element of $`f^{-1}(N)` by an element of
+$`B \cap N`. -/
 private theorem exists_mem_subgroupN_mul_eq
     (hf : ∀ g : G, ∃ x : H, ∃ t ∈ T.subgroupB ⊓ T.subgroupN, f x * t = g)
     {n : G} (hn : n ∈ T.subgroupN) :
@@ -102,7 +109,8 @@ private theorem exists_mem_subgroupN_mul_eq
   rw [eq_mul_inv_of_mul_eq hxt]
   exact mul_mem hn (inv_mem ht.2)
 
-/-- The intersection `f⁻¹(B) ∩ f⁻¹(N)`, read inside `f⁻¹(N)`, is the preimage of `B ∩ N`. -/
+/-- The intersection $`f^{-1}(B) \cap f^{-1}(N)`, read inside $`f^{-1}(N)`, is the preimage of
+$`B \cap N`. -/
 private theorem comap_subgroupOf_eq :
     (T.subgroupB.comap f).subgroupOf (T.subgroupN.comap f) =
       T.intersection.comap (f.subgroupComap T.subgroupN) := by
@@ -114,7 +122,7 @@ private instance :
   rw [comap_subgroupOf_eq]
   exact Subgroup.Normal.comap inferInstance _
 
-/-- The homomorphism of Weyl groups induced by `f`. -/
+/-- The homomorphism of Weyl groups induced by {lean}`f`. -/
 private def comapWeylGroupHom :
     T.subgroupN.comap f ⧸ (T.subgroupB.comap f).subgroupOf (T.subgroupN.comap f) →*
       T.WeylGroup :=
@@ -124,7 +132,8 @@ private theorem comapWeylGroupHom_mk (n : T.subgroupN.comap f) :
     comapWeylGroupHom T (QuotientGroup.mk n) = QuotientGroup.mk (f.subgroupComap T.subgroupN n) :=
   QuotientGroup.map_mk _ _ _ _ _
 
-/-- If `f x * t = n ∈ N` with `t ∈ B`, the class of `x` maps to the class of `n`. -/
+/-- If $`f(x) \cdot t = n \in N` with $`t \in B`, the class of {lean}`x` maps to the class of
+{lean}`n`. -/
 private theorem comapWeylGroupHom_mk_of_mul_eq {x : H} (hx : f x ∈ T.subgroupN)
     {n : T.subgroupN} {t : G} (ht : t ∈ T.subgroupB) (hxt : f x * t = n) :
     comapWeylGroupHom T (QuotientGroup.mk ⟨x, hx⟩) = QuotientGroup.mk n := by
@@ -156,17 +165,18 @@ private theorem closure_preimage_comapWeylGroupHom
   rw [he, ← MulEquiv.coe_toMonoidHom, ← MonoidHom.map_closure, T.closure_simple]
   exact Subgroup.map_top_of_surjective _ e.symm.surjective
 
-/-- A surjective homomorphism `f : H →* G` satisfies `G = f(H) (B ∩ N)`, the hypothesis of
-`TauCeti.TitsSystem.comap`. -/
+/-- A surjective homomorphism {lean}`f : H →* G` satisfies $`G = f(H) (B \cap N)`, the hypothesis of
+{forward}`TauCeti.TitsSystem.comap`. -/
 theorem exists_mul_eq_of_surjective (hf : Function.Surjective f) (g : G) :
     ∃ x : H, ∃ t ∈ T.subgroupB ⊓ T.subgroupN, f x * t = g :=
   (hf g).imp fun _ hx ↦ ⟨1, one_mem _, by rw [mul_one, hx]⟩
 
 variable (f)
 
-/-- The **pullback of a Tits system** along a homomorphism `f : H →* G` with `G = f(H) (B ∩ N)`:
-the subgroups `f⁻¹(B)` and `f⁻¹(N)` of `H`, with the simple reflections corresponding to those of
-`(B, N)` under the identification of Weyl groups `TauCeti.TitsSystem.comapWeylGroupMulEquiv`. -/
+/-- The *pullback of a Tits system* along a homomorphism {lean}`f : H →* G` with
+$`G = f(H) (B \cap N)`: the subgroups $`f^{-1}(B)` and $`f^{-1}(N)` of {lean}`H`, with the simple
+reflections corresponding to those of $`(B, N)` under the identification of Weyl groups
+{forward}`TauCeti.TitsSystem.comapWeylGroupMulEquiv`. -/
 def comap (hf : ∀ g : G, ∃ x : H, ∃ t ∈ T.subgroupB ⊓ T.subgroupN, f x * t = g) :
     TitsSystem H where
   subgroupB := T.subgroupB.comap f
@@ -244,23 +254,23 @@ def comap (hf : ∀ g : G, ∃ x : H, ∃ t ∈ T.subgroupB ⊓ T.subgroupN, f x
 
 variable (hf : ∀ g : G, ∃ x : H, ∃ t ∈ T.subgroupB ⊓ T.subgroupN, f x * t = g)
 
-/-- The `B` subgroup of the pulled-back Tits system is the preimage of `B`. -/
+/-- The $`B` subgroup of the pulled-back Tits system is the preimage of $`B`. -/
 @[simp]
 theorem comap_subgroupB : (T.comap f hf).subgroupB = T.subgroupB.comap f :=
   (rfl)
 
-/-- The `N` subgroup of the pulled-back Tits system is the preimage of `N`. -/
+/-- The $`N` subgroup of the pulled-back Tits system is the preimage of $`N`. -/
 @[simp]
 theorem comap_subgroupN : (T.comap f hf).subgroupN = T.subgroupN.comap f :=
   (rfl)
 
 /-- The Weyl group of the pulled-back Tits system is the Weyl group of the original one: the
-class of `n ∈ f⁻¹(N)` corresponds to the class of `f n`. -/
+class of $`n \in f^{-1}(N)` corresponds to the class of $`f(n)`. -/
 noncomputable def comapWeylGroupMulEquiv : (T.comap f hf).WeylGroup ≃* T.WeylGroup :=
   MulEquiv.ofBijective (comapWeylGroupHom T (f := f))
     ⟨comapWeylGroupHom_injective T, comapWeylGroupHom_surjective T hf⟩
 
-/-- The Weyl-group identification sends the class of `n` to the class of `f n`. -/
+/-- The Weyl-group identification sends the class of {lean}`n` to the class of {lean}`f n`. -/
 @[simp]
 theorem comapWeylGroupMulEquiv_mk (n : (T.comap f hf).subgroupN) :
     T.comapWeylGroupMulEquiv f hf (QuotientGroup.mk n) =
@@ -285,8 +295,9 @@ theorem comap_bruhatCell (w : (T.comap f hf).WeylGroup) :
     comap_subgroupB]
   exact (T.preimage_doubleCoset (fun b _ ↦ hf b) (by simpa using n.property)).symm
 
-/-- The normal core `⋂ x f⁻¹(B) x⁻¹` of the pulled-back `B` is the preimage of the normal core
-`⋂ g B g⁻¹` of `B`: every `g : G` is `f y * t` with `t ∈ B ∩ N`, and `t` normalizes `B`. -/
+/-- The normal core $`\bigcap x f^{-1}(B) x^{-1}` of the pulled-back $`B` is the preimage of the
+normal core $`\bigcap g B g^{-1}` of $`B`: every $`g : G` is $`f(y) \cdot t` with $`t \in B \cap N`,
+and $`t` normalizes $`B`. -/
 theorem normalCore_comap_subgroupB :
     (T.comap f hf).subgroupB.normalCore = T.subgroupB.normalCore.comap f := by
   rw [comap_subgroupB]
@@ -294,7 +305,7 @@ theorem normalCore_comap_subgroupB :
     let ⟨x, t, ht, h⟩ := hf g
     ⟨x, t, Subgroup.le_normalizer ht.1, h⟩
 
-/-- **A pulled-back Tits system is irreducible exactly when the original one is**, since the two
+/-- *A pulled-back Tits system is irreducible exactly when the original one is*, since the two
 Weyl groups are identified together with their simple reflections. -/
 @[simp]
 theorem isIrreducible_comap_iff : (T.comap f hf).IsIrreducible ↔ T.IsIrreducible := by

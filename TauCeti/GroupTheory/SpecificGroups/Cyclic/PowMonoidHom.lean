@@ -8,48 +8,53 @@ module
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import TauCeti.GroupTheory.Coset.Fiber
 import TauCeti.GroupTheory.OrderOfElement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `d`-th power criterion in a finite cyclic group
+# The $`d`-th power criterion in a finite cyclic group
 
-Let `G` be a finite cyclic commutative group of order `N` and let `d` be any natural number, not
-assumed to divide `N`. Write `g = gcd(N, d)`. The `d`-th powers of `G` are exactly the elements
-killed by the `(N / g)`-th power map, and they form the unique subgroup of order `N / g`. In
-particular `a` is a `d`-th power exactly when `a ^ (N / g) = 1`. For `d = 0` the exponent is
-`N / N = 1` and the criterion reads `a = 1`; for `d` dividing `N` it is the familiar
-`a ^ (N / d) = 1`, which for the units modulo an odd prime and `d = 2` is Euler's criterion.
+Let $`G` be a finite cyclic commutative group of order $`N` and let $`d` be any natural number, not
+assumed to divide $`N`. Write $`g = \gcd(N, d)`. The $`d`-th powers of $`G` are exactly the elements
+killed by the $`(N / g)`-th power map, and they form the unique subgroup of order $`N / g`. In
+particular $`a` is a $`d`-th power exactly when $`a^{N / g} = 1`. For $`d = 0` the exponent is
+$`N / N = 1` and the criterion reads $`a = 1`; for $`d` dividing $`N` it is the familiar
+$`a^{N / d} = 1`, which for the units modulo an odd prime and $`d = 2` is Euler's criterion.
 
-This is the group theory behind the `n`-th power residue criteria: applied to the cyclic unit group
-of a finite field it decides which elements are `n`-th powers, and the kernel of the `d`-th power
-map (of order `g`, Mathlib's `IsCyclic.card_powMonoidHom_ker`) counts their roots: `y ^ d = a`
-has `g` roots if `a ^ (N / g) = 1`, and no root otherwise. The count needs only a group structure,
-because a cyclic group is commutative (Mathlib's `IsCyclic.commGroup`).
+This is the group theory behind the $`n`-th power residue criteria: applied to the cyclic unit group
+of a finite field it decides which elements are $`n`-th powers, and the kernel of the $`d`-th power
+map (of order $`g`, Mathlib's {name}`IsCyclic.card_powMonoidHom_ker`) counts their roots: $`y^d = a`
+has $`g` roots if $`a^{N / g} = 1`, and no root otherwise. The count needs only a group structure,
+because a cyclic group is commutative (Mathlib's {name}`IsCyclic.commGroup`).
 
-The inclusion of the image in the kernel holds in any group of order `N`, indeed for any `x` with
-`x ^ N = 1` in a monoid; it is `TauCeti.pow_pow_div_gcd_eq_one` in
-`TauCeti.GroupTheory.OrderOfElement.Basic`. That the `d`-th powers are the `gcd(N, d)`-th powers
-holds in any commutative group of order `N`, indeed of exponent dividing `N`; it is
-`TauCeti.range_powMonoidHom_gcd` in `TauCeti.Algebra.Group.PowMonoidHom`.
+The inclusion of the image in the kernel holds in any group of order $`N`, indeed for any $`x` with
+$`x^N = 1` in a monoid; it is {name}`TauCeti.pow_pow_div_gcd_eq_one` in
+{module}`TauCeti.GroupTheory.OrderOfElement.Basic`. That the $`d`-th powers are the $`\gcd(N, d)`-th
+powers holds in any commutative group of order $`N`, indeed of exponent dividing $`N`; it is
+{name (scope := "TauCeti.Algebra.Group.PowMonoidHom")}`TauCeti.range_powMonoidHom_gcd` in
+{module -checked}`TauCeti.Algebra.Group.PowMonoidHom`.
 
 ## Main results
 
-* `IsCyclic.range_powMonoidHom_eq_ker`: in a finite cyclic group the image of the `d`-th power
-  map is the kernel of the `(N / gcd(N, d))`-th power map.
-* `IsCyclic.mem_range_powMonoidHom_iff`: `a` is a `d`-th power iff `a ^ (N / gcd(N, d)) = 1`.
-* `IsCyclic.natCard_pow_eq`: `y ^ d = a` has `gcd(N, d)` roots if `a ^ (N / gcd(N, d)) = 1`, and
-  no root otherwise.
+* {forward}`IsCyclic.range_powMonoidHom_eq_ker`: in a finite cyclic group the image of the $`d`-th
+  power map is the kernel of the $`(N / \gcd(N, d))`-th power map.
+* {forward}`IsCyclic.mem_range_powMonoidHom_iff`: $`a` is a $`d`-th power iff
+  $`a^{N / \gcd(N, d)} = 1`.
+* {forward}`IsCyclic.natCard_pow_eq`: $`y^d = a` has $`\gcd(N, d)` roots if
+  $`a^{N / \gcd(N, d)} = 1`, and no root otherwise.
 
-Each result has an additive version, stated for `nsmulAddMonoidHom` or `d • y` in an additive
-cyclic group (`IsAddCyclic.range_nsmulAddMonoidHom_eq_ker`,
-`IsAddCyclic.mem_range_nsmulAddMonoidHom_iff`, `IsAddCyclic.natCard_nsmul_eq`).
+Each result has an additive version, stated for {name}`nsmulAddMonoidHom` or $`d \cdot y` in an
+additive cyclic group ({forward}`IsAddCyclic.range_nsmulAddMonoidHom_eq_ker`,
+{forward}`IsAddCyclic.mem_range_nsmulAddMonoidHom_iff`, {forward}`IsAddCyclic.natCard_nsmul_eq`).
 
-That the `d`-th powers form the unique subgroup of order `N / gcd(N, d)` is already Mathlib's
-`IsCyclic.subgroup_eq_iff_card_eq` combined with `IsCyclic.card_powMonoidHom_range`; an example
-below applies it.
+That the $`d`-th powers form the unique subgroup of order $`N / \gcd(N, d)` is already Mathlib's
+{name}`IsCyclic.subgroup_eq_iff_card_eq` combined with {name}`IsCyclic.card_powMonoidHom_range`; an
+example below applies it.
 
 ## References
 
-* Victor Shoup, *A Computational Introduction to Number Theory and Algebra* (2nd ed.),
+* Victor Shoup, _A Computational Introduction to Number Theory and Algebra_ (2nd ed.),
   Theorem 6.32 (iii) and (vi), and Example 7.61.
 -/
 
@@ -61,11 +66,11 @@ namespace IsCyclic
 
 variable [CommGroup G] [IsCyclic G] [Finite G]
 
-/-- **The `d`-th power criterion in a finite cyclic group**, as an equality of subgroups: the image
-of the `d`-th power map of a finite cyclic group of order `N` is the kernel of the
-`(N / gcd(N, d))`-th power map. -/
+/-- *The {lean}`d`-th power criterion in a finite cyclic group*, as an equality of subgroups: the
+image of the {lean}`d`-th power map of a finite cyclic group of order $`N` is the kernel of the
+$`(N / \gcd(N, d))`-th power map. -/
 @[to_additive
-/-- **The `d`-th multiple criterion in a finite additive cyclic group**, as an equality of
+/-- *The `d`-th multiple criterion in a finite additive cyclic group*, as an equality of
 subgroups: the image of multiplication by `d` on a finite additive cyclic group of order `N` is
 the kernel of multiplication by `N / gcd(N, d)`. -/]
 theorem range_powMonoidHom_eq_ker (d : ℕ) :
@@ -78,12 +83,12 @@ theorem range_powMonoidHom_eq_ker (d : ℕ) :
   · rw [card_powMonoidHom_ker, card_powMonoidHom_range,
       Nat.gcd_eq_right (Nat.div_dvd_of_dvd (Nat.gcd_dvd_left _ _))]
 
-/-- **The `d`-th power criterion in a finite cyclic group.** In a finite cyclic group of order
-`N`, an element `x` is a `d`-th power exactly when `x ^ (N / gcd(N, d)) = 1`. The natural number
-`d` is arbitrary: when `d ∣ N` the exponent is `N / d`, and when `d = 0` the criterion reads
-`x = 1`. -/
+/-- *The {lean}`d`-th power criterion in a finite cyclic group.* In a finite cyclic group of order
+$`N`, an element {lean}`x` is a {lean}`d`-th power exactly when $`x^{N / \gcd(N, d)} = 1`. The
+natural number {lean}`d` is arbitrary: when $`d \mid N` the exponent is $`N / d`, and when $`d = 0`
+the criterion reads $`x = 1`. -/
 @[to_additive
-/-- **The `d`-th multiple criterion in a finite additive cyclic group.** In a finite additive
+/-- *The `d`-th multiple criterion in a finite additive cyclic group.* In a finite additive
 cyclic group of order `N`, an element `x` is a `d`-th multiple exactly when
 `(N / gcd(N, d)) • x = 0`. -/]
 theorem mem_range_powMonoidHom_iff (d : ℕ) (x : G) :
@@ -96,12 +101,12 @@ namespace IsCyclic
 
 variable [Group G] [IsCyclic G] [Finite G] [DecidableEq G]
 
-/-- **The number of `d`-th roots in a finite cyclic group.** In a finite cyclic group of order `N`,
-the equation `y ^ d = a` has `gcd(N, d)` roots if `a ^ (N / gcd(N, d)) = 1`, and no root
-otherwise. The natural number `d` is arbitrary: for `d = 0` the equation has `N` roots if `a = 1`
-and none otherwise. -/
+/-- *The number of {lean}`d`-th roots in a finite cyclic group.* In a finite cyclic group of order
+$`N`, the equation $`y^d = a` has $`\gcd(N, d)` roots if $`a^{N / \gcd(N, d)} = 1`, and no root
+otherwise. The natural number {lean}`d` is arbitrary: for $`d = 0` the equation has $`N` roots if
+$`a = 1` and none otherwise. -/
 @[to_additive
-/-- **The number of solutions of `d • y = a` in a finite additive cyclic group.** In a finite
+/-- *The number of solutions of `d • y = a` in a finite additive cyclic group.* In a finite
 additive cyclic group of order `N`, the equation `d • y = a` has `gcd(N, d)` solutions if
 `(N / gcd(N, d)) • a = 0`, and no solution otherwise. -/]
 theorem natCard_pow_eq (d : ℕ) (a : G) :

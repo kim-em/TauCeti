@@ -14,16 +14,17 @@ set_option doc.verso true
 # A transcribed presentation of the Thompson sporadic simple group
 
 This file carries one row of the sporadic presentation manifest: the finite presentation of the
-Thompson group `Th` on eight generators determined by Havas, Soicher and Wilson, transcribed into
-the auditable format of {name}`TauCeti.GroupPresentation`. The row records the generator and relator
-counts and the relator expressions. Its docstring records the generator names, source and locator,
-generator and commutator conventions, and transcription notes.
+Thompson group $`\mathrm{Th}` on eight generators determined by Havas, Soicher and Wilson,
+transcribed into the auditable format of {name}`TauCeti.GroupPresentation`. The row records the
+generator and relator counts and the relator expressions. Its docstring records the generator names,
+source and locator, generator and commutator conventions, and transcription notes.
 
 The source gives a full presentation of the abstract group, not a semi-presentation for recognizing
-generators inside an already constructed group, and it is _proved_ there to define `Th`. The proof
-is Theorem 3.1 of the source, whose final step is a coset enumeration of the `143 127 000` cosets of
-the maximal subgroup `³D₄(2):3`. Until that paper appeared, `Th` was the only sporadic simple group
-with no published presentation for it or for its automorphism group.
+generators inside an already constructed group, and it is _proved_ there to define $`\mathrm{Th}`.
+The proof is Theorem 3.1 of the source, whose final step is a coset enumeration of the
+$`143\,127\,000` cosets of the maximal subgroup $`{}^3D_4(2):3`. Until that paper appeared,
+$`\mathrm{Th}` was the only sporadic simple group with no published presentation for it or for its
+automorphism group.
 
 ## The relator groups
 
@@ -40,13 +41,13 @@ rather than typographical.
 | {forward (full := TauCeti.Sporadic.Thompson.relatorsThree)}`relatorsThree` | 7 | adjoining $`t`, groups (1) to (3) present `³D₄(2):3` |
 | {forward (full := TauCeti.Sporadic.Thompson.relatorsFour)}`relatorsFour` | 7 | with generators $`a, b, c, d, e, u`, groups (1) and (4) present $`G_2(3):2` |
 | {forward (full := TauCeti.Sporadic.Thompson.relatorsFive)}`relatorsFive` | 1 | $`u` inverts $`t`, so $`u` lies outside the subgroup presented so far |
-| {forward (full := TauCeti.Sporadic.Thompson.relatorsSix)}`relatorsSix` | 4 | the remaining relators, which cut the group down to `Th` |
+| {forward (full := TauCeti.Sporadic.Thompson.relatorsSix)}`relatorsSix` | 4 | the remaining relators, which cut the group down to $`\mathrm{Th}` |
 ```
 
 ## The transcription conventions
 
 The source writes an equation $`w_1 = w_2` for the relator $`w_1 w_2^{-1}`, which is
-{name}`TauCeti.Relator.div`; it writes `w₁ ^ w₂` for $`w_2^{-1} w_1 w_2`, which is
+{name}`TauCeti.Relator.div`; it writes $`w_1^{w_2}` for $`w_2^{-1} w_1 w_2`, which is
 {name}`TauCeti.Relator.conj`; and it writes $`[w_1, w_2]` for $`w_1^{-1} w_2^{-1} w_1 w_2`, which is
 {name}`TauCeti.Relator.commInvInv`, that is, Mathlib's commutator applied to the two inverses. The
 three conventions are pinned by {name}`TauCeti.Relator.toFreeGroup_div` (with Mathlib's
@@ -82,14 +83,14 @@ which is what makes the reduced figure the one comparable with a published prese
 since such a length is measured after free and cyclic reduction.
 
 This row records no such length: none is transcribed from the source into the documentation below,
-and Bray's presentation page for `Th`, which in any case describes a different two-generator
-presentation, prints `Length ??`. The figures below therefore state the transcribed data for a
-reviewer to compare with the source, rather than checking it against a recorded number.
+and Bray's presentation page for $`\mathrm{Th}`, which in any case describes a different
+two-generator presentation, prints “Length ??”. The figures below therefore state the transcribed
+data for a reviewer to compare with the source, rather than checking it against a recorded number.
 
 ## Independent source-to-Lean read-through
 
 An independent read-through used the PDF whose SHA-256 digest is
-`4701d82bcba1f9b2db8793af9170d97269cc2a18aa3265fd92406879b0ce160e`. Theorem 3.1 displays the
+4701d82bcba1f9b2db8793af9170d97269cc2a18aa3265fd92406879b0ce160e. Theorem 3.1 displays the
 following six groups of relators:
 
 ```
@@ -108,8 +109,10 @@ Reading each source line against
 {forward (full := TauCeti.Sporadic.Thompson.relatorsOne)}`relatorsOne` through
 {forward (full := TauCeti.Sporadic.Thompson.relatorsSix)}`relatorsSix` found the same letters,
 order, exponents, equations, conjugations, and commutators. In particular, the chained equality in
-(6) becomes its two equations and no extra relation. The translation uses `.pow` for powers, `.div`
-for the source's equation $`w_1 = w_2`, `.conj` for `w₁ ^ w₂`, and
+(6) becomes its two equations and no extra relation. The translation uses
+{name (full := TauCeti.Relator.pow)}`Relator.pow` for powers,
+{name (full := TauCeti.Relator.div)}`Relator.div` for the source's equation $`w_1 = w_2`,
+{name (full := TauCeti.Relator.conj)}`Relator.conj` for $`w_1^{w_2}`, and
 {name (full := TauCeti.Relator.commInvInv)}`Relator.commInvInv` for the source convention
 $`[w_1,w_2] = w_1^{-1}w_2^{-1}w_1w_2`; the characteristic free-group lemmas cited above check those
 three nontrivial notation choices.
@@ -117,7 +120,7 @@ three nontrivial notation choices.
 groups in order, and their checked lengths give $`14 + 6 + 7 + 7 + 1 + 4 = 39`, with none dropped or
 duplicated. This closes the row's source-to-Lean read-through.
 
-The independent `FiniteSimpleGroups` development does not cover `Th`, so the additional
+The independent FiniteSimpleGroups development does not cover $`\mathrm{Th}`, so the additional
 explicit-construction comparison does not apply to this row. The source states that some relators
 are redundant, kept for clarity or to help the enumeration, so the list is deliberately not minimal.
 
@@ -153,11 +156,11 @@ The source is
   {url}`https://webspace.maths.qmul.ac.uk/r.a.wilson/pubs_files/Thpres2web.pdf`.
 
 Theorem 3.1 there states the presentation as relators (1) to (6) and proves that the group it
-presents is `Th`.
+presents is $`\mathrm{Th}`.
 
 * J. N. Bray, presentation page for the Thompson group,
   {url}`https://webspace.maths.qmul.ac.uk/j.n.bray/web/Pres/Th.html`, which records
-  `Length ??, 2-generator, ?-relator` and so publishes no letter count.
+  “Length ??, 2-generator, ?-relator” and so publishes no letter count.
 -/
 
 public section
@@ -187,10 +190,12 @@ abbrev genE : Relator (Fin 8) := .gen 4
 /-- The generator printed $`s` by the source, of order seven. -/
 abbrev genS : Relator (Fin 8) := .gen 5
 
-/-- The generator printed $`t` by the source, of order three; it is a $`3C`-element of `Th`. -/
+/-- The generator printed $`t` by the source, of order three; it is a $`3C`-element of
+$`\mathrm{Th}`. -/
 abbrev genT : Relator (Fin 8) := .gen 6
 
-/-- The generator printed $`u` by the source; it inverts $`t` and so lies outside `³D₄(2):3`. -/
+/-- The generator printed $`u` by the source; it inverts $`t` and so lies outside $`{}^3D_4(2):3`.
+-/
 abbrev genU : Relator (Fin 8) := .gen 7
 
 @[inherit_doc Relator.mul]
@@ -199,9 +204,9 @@ local infixl:70 " ⬝ " => Relator.mul
 /-! ### The six relator groups of Theorem 3.1 -/
 
 /-- Relators (1) of the source:
-`a², b², c², d², e², (ab)³, (ae)², (bc)³, (bd)², (be)², a = (cd)⁴, (ce)², (de)³, (bcde)⁸`.
+$`a^2, b^2, c^2, d^2, e^2, (ab)^3, (ae)^2, (bc)^3, (bd)^2, (be)^2, a = (cd)^4, (ce)^2, (de)^3, (bcde)^8`.
 
-On the generators $`a, b, c, d, e` alone these present $`U_3(3):2`, a group of order `12 096`; the
+On the generators $`a, b, c, d, e` alone these present $`U_3(3):2`, a group of order $`12\,096`; the
 source records this as essentially the presentation of $`U_3(3):2` in Soicher's earlier paper. -/
 @[expose]
 def relatorsOne : List (Relator (Fin 8)) :=
@@ -222,7 +227,7 @@ def relatorsOne : List (Relator (Fin 8)) :=
 
 /-- Relators (2) of the source: $`s^7, [s, a], [s, b], [s, c], (sd)^2, [e, s] = e^{s^3}`.
 
-Together with relators (1), on the generators $`a, b, c, d, e, s`, these present `³D₄(2)`. -/
+Together with relators (1), on the generators $`a, b, c, d, e, s`, these present $`{}^3D_4(2)`. -/
 @[expose]
 def relatorsTwo : List (Relator (Fin 8)) :=
   [genS.pow 7,
@@ -234,8 +239,8 @@ def relatorsTwo : List (Relator (Fin 8)) :=
 
 /-- Relators (3) of the source: $`t^3, [t, a], [t, b], [t, c], [t, d], [t, e], s^t = s^2`.
 
-Together with relators (1) and (2) these present `³D₄(2):3`, the maximal subgroup of `Th` over
-which the final coset enumeration is run. -/
+Together with relators (1) and (2) these present $`{}^3D_4(2):3`, the maximal subgroup of
+$`\mathrm{Th}` over which the final coset enumeration is run. -/
 @[expose]
 def relatorsThree : List (Relator (Fin 8)) :=
   [genT.pow 3,
@@ -247,11 +252,11 @@ def relatorsThree : List (Relator (Fin 8)) :=
     (genS.conj genT).div (genS.pow 2)]
 
 /-- Relators (4) of the source:
-`u² = ac, \[u, a\], \[u, c\], \[u, e\], (d e d ^ u)², \[u, (ac) ^ b\] = e, \[u ^ d, (ac) ^ b\] = u e (ac) ^ b u ^ d e c`.
+$`u^2 = ac, [u, a], [u, c], [u, e], (d e d^u)^2, [u, (ac)^b] = e, [u^d, (ac)^b] = u e (ac)^b u^d e c`.
 
 Together with relators (1), on the generators $`a, b, c, d, e, u`, these present $`G_2(3):2`. The
 last relator is the one the source singles out as the crucial one, found with GAP's
-`PresentationViaCosetTable`. -/
+PresentationViaCosetTable. -/
 @[expose]
 def relatorsFour : List (Relator (Fin 8)) :=
   [(genU.pow 2).div (genA ⬝ genC),
@@ -265,8 +270,9 @@ def relatorsFour : List (Relator (Fin 8)) :=
 
 /-- Relator (5) of the source: $`t^u = t^{-1}`.
 
-This is the relator from which the source concludes that $`u` lies outside the subgroup `³D₄(2):3`
-presented by relators (1) to (3), so that the eight generators generate the whole of `Th`. -/
+This is the relator from which the source concludes that $`u` lies outside the subgroup
+$`{}^3D_4(2):3` presented by relators (1) to (3), so that the eight generators generate the whole of
+$`\mathrm{Th}`. -/
 @[expose]
 def relatorsFive : List (Relator (Fin 8)) :=
   [(genT.conj genU).div (Relator.inv genT)]
@@ -274,8 +280,8 @@ def relatorsFive : List (Relator (Fin 8)) :=
 /-- Relators (6) of the source: $`[e, u^{s^2}]`, the chain $`ac = (us)^3 = [u, s]^4` read as its two
 equations, and $`(d u^{s^2})^4 = a c c^d c^{d e s^{-1}} c^{d e s^2}`.
 
-The source obtained these last relators from explicit $`248`-dimensional matrices over `GF(2)`
-generating `Th` and satisfying relators (1) to (5). -/
+The source obtained these last relators from explicit $`248`-dimensional matrices over
+$`\operatorname{GF}(2)` generating $`\mathrm{Th}` and satisfying relators (1) to (5). -/
 @[expose]
 def relatorsSix : List (Relator (Fin 8)) :=
   [Relator.commInvInv genE (genU.conj (genS.pow 2)),
@@ -296,8 +302,8 @@ def relatorList : List (Relator (Fin 8)) :=
 
 /-! ### The transcribed row -/
 
-/-- The finite presentation of the Thompson sporadic simple group `Th` given by Theorem 3.1 of
-Havas--Soicher--Wilson.
+/-- The finite presentation of the Thompson sporadic simple group $`\mathrm{Th}` given by Theorem
+3.1 of Havas--Soicher--Wilson.
 
 The relators are the six displayed groups of that theorem, concatenated in the printed order.
 
@@ -311,7 +317,7 @@ Source locator: Theorem 3.1, relators (1) to (6), Section 3 (pp. 193-194)
 
 Generator convention: The generators a, b, c, d, e, s, t, u of the source, in that order, so index 0
 is a and index 7 is u. The source writes $`w_1 = w_2` for the relator $`w_1 \cdot w_2^{-1}`,
-`w1 ^ w2` for $`w_2^{-1} \cdot w_1 \cdot w_2`, and $`[w_1, w_2]` for
+$`w_1^{w_2}` for $`w_2^{-1} \cdot w_1 \cdot w_2`, and $`[w_1, w_2]` for
 $`w_1^{-1} \cdot w_2^{-1} \cdot w_1 \cdot w_2`.
 
 Transcription notes: The source proves that these relators present Th (Theorem 3.1), the final
@@ -405,8 +411,8 @@ theorem cosetTableColumns :
 
 /-! ### The letter counts of the compiled words -/
 
-/-- The lengths of the thirty-nine compiled relator words for `Th`, in the order of the source's six
-displayed groups.
+/-- The lengths of the thirty-nine compiled relator words for $`\mathrm{Th}`, in the order of the
+source's six displayed groups.
 
 Reading the counts off one relator at a time is what lets a reviewer locate a discrepancy, rather
 than only observe one in the total of {forward}`TauCeti.Sporadic.Thompson.totalLength_presentation`.
@@ -426,14 +432,14 @@ theorem map_length_relators_presentation :
     Relator.toWord_comm]
   decide
 
-/-- The compiled relator words for `Th` have $`300` letters in total. Three of them are not reduced,
-so {forward}`TauCeti.Sporadic.Thompson.reducedTotalLength_presentation` and not this figure is the
-one to compare with a published presentation length. -/
+/-- The compiled relator words for $`\mathrm{Th}` have $`300` letters in total. Three of them are
+not reduced, so {forward}`TauCeti.Sporadic.Thompson.reducedTotalLength_presentation` and not this
+figure is the one to compare with a published presentation length. -/
 theorem totalLength_presentation : presentation.totalLength = 300 := by
   rw [GroupPresentation.totalLength_def, map_length_relators_presentation]
   decide
 
-/-- The lengths of the thirty-nine compiled relator words for `Th` after free reduction.
+/-- The lengths of the thirty-nine compiled relator words for $`\mathrm{Th}` after free reduction.
 
 Three entries differ from {name}`TauCeti.Sporadic.Thompson.map_length_relators_presentation`: the
 last relator of group (2) and the last two of group (6), each an equation whose two sides cancel
@@ -453,15 +459,15 @@ theorem map_length_reduce_relators_presentation :
     Relator.toWord_comm]
   decide
 
-/-- The freely reduced relator words for `Th` have $`290` letters in total. No length is recorded
-for this presentation to compare it with, so this figure states the transcribed data for a reviewer
-to check against the source rather than against a published number. -/
+/-- The freely reduced relator words for $`\mathrm{Th}` have $`290` letters in total. No length is
+recorded for this presentation to compare it with, so this figure states the transcribed data for a
+reviewer to check against the source rather than against a published number. -/
 theorem reducedTotalLength_presentation :
     (presentation.relators.map fun w => (FreeGroup.reduce w).length).sum = 290 := by
   rw [map_length_reduce_relators_presentation]
   decide
 
-/-- Free reduction makes every compiled relator word for `Th` cyclically reduced.
+/-- Free reduction makes every compiled relator word for $`\mathrm{Th}` cyclically reduced.
 
 This is what makes the letter count of
 {name}`TauCeti.Sporadic.Thompson.reducedTotalLength_presentation` comparable with a published

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Klein four-groups: transport along isomorphisms
@@ -15,8 +18,8 @@ isomorphism.
 
 ## Main results
 
-* `MulEquiv.isKleinFour_congr`: of two isomorphic groups, one is a Klein four-group if and only
-  if the other is.
+* {forward}`MulEquiv.isKleinFour_congr`: of two isomorphic groups, one is a Klein four-group if and
+  only if the other is.
 -/
 
 public section

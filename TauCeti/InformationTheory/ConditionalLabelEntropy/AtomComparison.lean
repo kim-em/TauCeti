@@ -8,17 +8,19 @@ module
 public import TauCeti.MeasureTheory.Integral.Lebesgue.Coboundary
 public import TauCeti.InformationTheory.ConditionalLabelEntropy
 
+set_option doc.verso true
+
 /-!
 # Entropy comparison by the logarithm inequality
 
-Here `p` is the probability of the observed atom and `q` is its comparison
+Here $`p` is the probability of the observed atom and $`q` is its comparison
 weight. We assume that the ratio has mean at most one. If the mean comparison
 information is finite, equality holds
 exactly when the weights agree almost everywhere. A zero probability has
 infinite information.
 
 The comparison and the volume calculation follow G. A. Margulis and G. M. Tomanov,
-*Invariant measures for actions of unipotent groups over local fields on homogeneous spaces*,
+_Invariant measures for actions of unipotent groups over local fields on homogeneous spaces_,
 Invent. Math. 116 (1994), Lemmas 9.4–9.5 and Proposition 9.6, pp. 383–385.
 -/
 
@@ -93,7 +95,7 @@ theorem ae_ne_zero_of_lintegral_atomInformation_ne_top (hQ : AEMeasurable Q μ)
 variable [IsProbabilityMeasure μ]
 
 /-- Integrated logarithm inequality. The comparison weights can leave
-some probability unassigned. If the mean information of `Q` is finite, equality
+some probability unassigned. If the mean information of {lean}`Q` is finite, equality
 forces agreement almost everywhere. -/
 theorem lintegral_atomInformation_le_and_eq_iff
     (hP : AEMeasurable P μ) (hQ : AEMeasurable Q μ)
@@ -135,8 +137,8 @@ theorem lintegral_atomInformation_le_and_eq_iff
   · exact fun he ↦ lintegral_congr_ae (he.fun_comp atomInformation)
 
 /-- Suppose that T preserves a probability measure and w is positive and
-finite almost everywhere. If Q = (w ∘ T) / (a * w) and Q ≤ 1 almost everywhere
-for a finite constant a, then Q is nonzero almost everywhere and its mean
+finite almost everywhere. If $`Q = (w \circ T) / (a \cdot w)` and Q ≤ 1 almost
+everywhere for a finite constant a, then Q is nonzero almost everywhere and its mean
 information is log a. The logarithm of w need not be integrable. -/
 theorem lintegral_atomInformation_eq_of_volume_ratio
     {T : X → X} (hT : MeasurePreserving T μ μ)

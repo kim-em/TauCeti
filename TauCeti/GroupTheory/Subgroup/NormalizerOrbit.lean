@@ -8,21 +8,26 @@ module
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient.Map
 public import TauCeti.GroupTheory.GroupAction.ConjAct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizer orbits and conjugacy classes
 
-The normalizer `N(H)` of a subgroup `H` of a group `G` acts on `H` by conjugation, so elements of
-`H` in one `N(H)`-orbit are conjugate in `G`. This gives a map from the `N(H)`-orbits on `H` to the
-orbits of `G` on itself under conjugation. The map is injective exactly when elements of `H`
-conjugate in `G` are already conjugate in `N(H)`, and surjective exactly when the conjugates of `H`
-cover `G`. For a maximal torus of a compact connected Lie group both conditions hold.
+The normalizer $`N(H)` of a subgroup $`H` of a group $`G` acts on $`H` by conjugation, so elements
+of $`H` in one $`N(H)`-orbit are conjugate in $`G`. This gives a map from the $`N(H)`-orbits on $`H`
+to the orbits of $`G` on itself under conjugation. The map is injective exactly when elements of
+$`H` conjugate in $`G` are already conjugate in $`N(H)`, and surjective exactly when the conjugates
+of $`H` cover $`G`. For a maximal torus of a compact connected Lie group both conditions hold.
 
 ## Main declarations
 
-* `Subgroup.normalizerOrbitMap`: the map from `N(H)`-orbits on `H` to conjugation orbits on `G`.
-* `Subgroup.normalizerOrbitMap_injective_iff`, `Subgroup.normalizerOrbitMap_surjective_iff`: the
-  group-theoretic meaning of injectivity and surjectivity.
+* {forward}`Subgroup.normalizerOrbitMap`: the map from $`N(H)`-orbits on $`H` to conjugation orbits
+  on $`G`.
+* {forward}`Subgroup.normalizerOrbitMap_injective_iff`,
+  {forward}`Subgroup.normalizerOrbitMap_surjective_iff`: the group-theoretic meaning of injectivity
+  and surjectivity.
 -/
 
 public section
@@ -33,7 +38,8 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- The map sending the `N(H)`-orbit of an element of `H` to its conjugation orbit in `G`. -/
+/-- The map sending the $`N(H)`-orbit of an element of {lean}`H` to its conjugation orbit in
+{lean}`G`. -/
 def normalizerOrbitMap (H : Subgroup G) :
     orbitRel.Quotient (normalizer (H : Set G)) H → orbitRel.Quotient (ConjAct G) G :=
   MulActionHom.orbitRelQuotientMap (σ := fun n ↦ ConjAct.toConjAct (n : G))
@@ -44,8 +50,8 @@ theorem normalizerOrbitMap_mk (H : Subgroup G) (h : H) :
     H.normalizerOrbitMap (Quotient.mk'' h) = Quotient.mk'' (h : G) :=
   MulActionHom.orbitRelQuotientMap_mk _ h
 
-/-- The map from `N(H)`-orbits to conjugation orbits is injective exactly when elements of `H`
-that are conjugate in `G` are conjugate by an element of `N(H)`. -/
+/-- The map from $`N(H)`-orbits to conjugation orbits is injective exactly when elements of
+{lean}`H` that are conjugate in {lean}`G` are conjugate by an element of $`N(H)`. -/
 theorem normalizerOrbitMap_injective_iff (H : Subgroup G) :
     Function.Injective H.normalizerOrbitMap ↔
       ∀ t ∈ H, ∀ u ∈ H, IsConj t u → ∃ n ∈ normalizer (H : Set G), n * t * n⁻¹ = u := by
@@ -62,8 +68,8 @@ theorem normalizerOrbitMap_injective_iff (H : Subgroup G) :
     obtain ⟨n, hn, e⟩ := h a a.property b b.property hab
     exact (Quotient.eq''.mpr (orbitRel_apply.mpr ⟨⟨n, hn⟩, Subtype.ext e⟩)).symm
 
-/-- The map from `N(H)`-orbits to conjugation orbits is surjective exactly when the conjugates of
-`H` cover `G`. -/
+/-- The map from $`N(H)`-orbits to conjugation orbits is surjective exactly when the conjugates of
+{lean}`H` cover {lean}`G`. -/
 theorem normalizerOrbitMap_surjective_iff (H : Subgroup G) :
     Function.Surjective H.normalizerOrbitMap ↔
       ⋃ a : G, (H.map (MulAut.conj a).toMonoidHom : Set G) = Set.univ := by

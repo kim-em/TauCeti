@@ -8,30 +8,33 @@ module
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import TauCeti.InformationTheory.Coding.Basic
 public import TauCeti.InformationTheory.Coding.MinimumDistance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Singleton bound
 
-A code `C` of length `n` with at least two words and minimum distance `d` over an alphabet of
-`q` letters has at most `q ^ (n - d + 1)` words. A linear code of rank `k` over a semiring with
-the strong rank condition, for instance a field, has `k + d ≤ n + 1`. Both follow from one
-observation: if fewer than `d` coordinates lie outside a set `s` of coordinates, then two distinct
-words of `C` differ somewhere in `s`, so restriction to `s` is injective on `C`
-(`Set.injOn_restrict_of_card_sub_card_lt_hammingMinDist`) and `|C|` is at most the product of
-the alphabet sizes on `s` (`Set.natCard_le_prod_of_card_sub_card_lt_hammingMinDist`).
+A code $`C` of length $`n` with at least two words and minimum distance $`d` over an alphabet of
+$`q` letters has at most $`q^{n - d + 1}` words. A linear code of rank $`k` over a semiring with
+the strong rank condition, for instance a field, has $`k + d \le n + 1`. Both follow from one
+observation: if fewer than $`d` coordinates lie outside a set $`s` of coordinates, then two distinct
+words of $`C` differ somewhere in $`s`, so restriction to $`s` is injective on $`C`
+({name}`Set.injOn_restrict_of_card_sub_card_lt_hammingMinDist`) and $`|C|` is at most the product of
+the alphabet sizes on $`s` ({name}`Set.natCard_le_prod_of_card_sub_card_lt_hammingMinDist`).
 
 ## Main results
 
-* `Set.natCard_le_pow_card_sub_hammingMinDist_add_one`: **the Singleton bound**
-  `|C| ≤ q ^ (n - d + 1)` for a code with at least two words.
-* `TauCeti.finrank_add_hammingMinDist_le`: **the Singleton bound for linear codes**,
-  `k + d ≤ n + 1`, over any semiring with the strong rank condition, in particular over any
+* {forward}`Set.natCard_le_pow_card_sub_hammingMinDist_add_one`: *the Singleton bound*
+  $`|C| \le q^{n - d + 1}` for a code with at least two words.
+* {forward}`TauCeti.finrank_add_hammingMinDist_le`: *the Singleton bound for linear codes*,
+  $`k + d \le n + 1`, over any semiring with the strong rank condition, in particular over any
   field.
 
 ## References
 
-* V. Guruswami, A. Rudra and M. Sudan, *Essential Coding Theory*, Theorem 4.3.1.
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+* V. Guruswami, A. Rudra and M. Sudan, _Essential Coding Theory_, Theorem 4.3.1.
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
   Press, 2003, Theorem 2.4.1.
 -/
 
@@ -43,8 +46,8 @@ namespace Set
 
 variable {ι : Type*} {β : ι → Type*} [Fintype ι] [∀ i, DecidableEq (β i)] {C : Set (∀ i, β i)}
 
-/-- If `C` has at least two words, some set `s` of `n - d(C) + 1` coordinates leaves fewer than
-`d(C)` coordinates outside. -/
+/-- If {lean}`C` has at least two words, some set $`s` of $`n - d(C) + 1` coordinates leaves fewer
+than $`d(C)` coordinates outside. -/
 private theorem exists_finset_card_eq_card_sub_card_lt_hammingMinDist (hC : C.Nontrivial) :
     ∃ s : Finset ι, #s = Fintype.card ι - C.hammingMinDist + 1 ∧
       Fintype.card ι - #s < C.hammingMinDist := by
@@ -54,8 +57,8 @@ private theorem exists_finset_card_eq_card_sub_card_lt_hammingMinDist (hC : C.No
     (n := Fintype.card ι - C.hammingMinDist + 1) (by rw [Finset.card_univ]; omega)
   exact ⟨s, hs, by omega⟩
 
-/-- **The Singleton bound.** A code `C` of length `n` with at least two words and minimum
-distance `d` over an alphabet of `q` letters has `|C| ≤ q ^ (n - d + 1)`. -/
+/-- *The Singleton bound.* A code {lean}`C` of length $`n` with at least two words and minimum
+distance $`d` over an alphabet of $`q` letters has $`|C| \le q^{n - d + 1}`. -/
 theorem natCard_le_pow_card_sub_hammingMinDist_add_one {α : Type*} [Finite α] [DecidableEq α]
     (C : Set (ι → α)) (hC : C.Nontrivial) :
     Nat.card C ≤ Nat.card α ^ (Fintype.card ι - C.hammingMinDist + 1) := by
@@ -68,9 +71,9 @@ namespace TauCeti
 
 open Set
 
-/-- **The Singleton bound for linear codes.** A linear code of length `n`, rank `k` and minimum
-distance `d` has `k + d ≤ n + 1`. The scalars form a semiring with the strong rank condition, for
-instance a field, and `k` is `Module.finrank R C`. The zero code has `k = d = 0`. -/
+/-- *The Singleton bound for linear codes.* A linear code of length $`n`, rank $`k` and minimum
+distance $`d` has $`k + d \le n + 1`. The scalars form a semiring with the strong rank condition,
+for instance a field, and $`k` is {lean}`Module.finrank R C`. The zero code has $`k = d = 0`. -/
 theorem finrank_add_hammingMinDist_le {R ι : Type*} [Semiring R] [StrongRankCondition R]
     [Fintype ι] [DecidableEq R] (C : LinearCode R ι) :
     Module.finrank R C + (C : Set (ι → R)).hammingMinDist ≤ Fintype.card ι + 1 := by

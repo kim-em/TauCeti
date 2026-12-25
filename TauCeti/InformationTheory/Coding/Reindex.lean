@@ -10,31 +10,35 @@ public import Mathlib.Algebra.Module.Submodule.Map
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import TauCeti.InformationTheory.Coding.Basic
 public import TauCeti.InformationTheory.Coding.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabelling the coordinates of a linear code
 
-Relabelling the coordinate set of a linear code along an equivalence is the most basic operation
-on codes, and every further construction is expected to commute with it. This file defines
-`TauCeti.reindex` as the image of the code under coordinate transport, and records membership,
-functoriality, the order and lattice laws, and invariance of the dimension and minimum distance.
+Relabelling the coordinate set of a linear code along an equivalence is the most basic operation on
+codes, and every further construction is expected to commute with it. This file defines
+{forward}`TauCeti.reindex` as the image of the code under coordinate transport, and records
+membership, functoriality, the order and lattice laws, and invariance of the dimension and minimum
+distance.
 
 The field is never assumed finite, and the coordinate types are finite only where minimum
 distance is involved.
 
 ## Main declarations
 
-* `TauCeti.reindex`: transport of a code along a coordinate equivalence.
-* `TauCeti.mem_reindex`: membership characterization, with the direction of the equivalence
+* {forward}`TauCeti.reindex`: transport of a code along a coordinate equivalence.
+* {forward}`TauCeti.mem_reindex`: membership characterization, with the direction of the equivalence
   explicit.
-* `TauCeti.finrank_reindex`: relabelling coordinates preserves the dimension.
-* `TauCeti.hammingMinDist_reindex`: relabelling coordinates preserves the minimum distance.
-* `TauCeti.isPermutationEquivalent_reindex`: a reindexed code is permutation equivalent to the
-  original one.
+* {forward}`TauCeti.finrank_reindex`: relabelling coordinates preserves the dimension.
+* {forward}`TauCeti.hammingMinDist_reindex`: relabelling coordinates preserves the minimum distance.
+* {forward}`TauCeti.isPermutationEquivalent_reindex`: a reindexed code is permutation equivalent to
+  the original one.
 
 ## References
 
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
   Press, 2003, Chapter 1.
 -/
 
@@ -45,7 +49,7 @@ namespace TauCeti
 variable {F : Type*} [Field F] {ι κ : Type*}
 
 /-- Reindex a linear code along a coordinate equivalence. The equivalence points from the new
-coordinate type to the old one, so the transported word has value `x (e j)` at `j`. -/
+coordinate type to the old one, so the transported word has value $`x(e(j))` at $`j`. -/
 noncomputable def reindex (C : LinearCode F ι) (e : κ ≃ ι) : LinearCode F κ :=
   C.map (LinearEquiv.funCongrLeft F F e).toLinearMap
 

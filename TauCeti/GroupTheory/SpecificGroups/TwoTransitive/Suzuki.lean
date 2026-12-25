@@ -9,27 +9,32 @@ public import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Suzuki.Simple
 import TauCeti.GroupTheory.GroupAction.Quotient.Basic
 import TauCeti.GroupTheory.GroupAction.TwoTransitive.DoubleCoset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Suzuki groups are doubly transitive
 
-Let `q = 2^(2m+1)` with `m ≠ 0`, let `Sz(q)` be `TauCeti.suzukiGroup m` and `B` its Borel
-subgroup `TauCeti.Suzuki.borelSubgroupOf m`. The Bruhat decomposition `Sz(q) = B ∪ B w B`
-(`TauCeti.Suzuki.mem_borelSubgroupOf_or_mem_doubleCoset`) says that the elements outside `B` form
-a single double coset of `B`, so by the double coset criterion
-(`Subgroup.isMultiplyPretransitive_two_quotient_of_mem_or_mem_doubleCoset`) `Sz(q)` is doubly
-transitive on the cosets of `B`. The normal core of `B` is trivial
-(`TauCeti.Suzuki.normalCore_borelSubgroupOf`), so the action is faithful.
+Let $`q = 2^{2m+1}` with $`m \ne 0`, let $`\operatorname{Sz}(q)` be
+{forward_lean}`TauCeti.suzukiGroup m` and $`B` its Borel subgroup
+{forward_lean}`TauCeti.Suzuki.borelSubgroupOf m`. The Bruhat decomposition
+$`\operatorname{Sz}(q) = B \cup B w B`
+({name}`TauCeti.Suzuki.mem_borelSubgroupOf_or_mem_doubleCoset`) says that the elements outside $`B`
+form a single double coset of $`B`, so by the double coset criterion
+({name}`Subgroup.isMultiplyPretransitive_two_quotient_of_mem_or_mem_doubleCoset`)
+$`\operatorname{Sz}(q)` is doubly transitive on the cosets of $`B`. The normal core of $`B` is
+trivial ({name}`TauCeti.Suzuki.normalCore_borelSubgroupOf`), so the action is faithful.
 
 ## Main results
 
-* `TauCeti.Suzuki.isMultiplyPretransitive_two_suzukiGroup`: `Sz(q)` is doubly transitive on the
-  cosets of its Borel subgroup.
-* `TauCeti.Suzuki.faithfulSMul_suzukiGroup`: this action is faithful.
+* {forward}`TauCeti.Suzuki.isMultiplyPretransitive_two_suzukiGroup`: $`\operatorname{Sz}(q)` is
+  doubly transitive on the cosets of its Borel subgroup.
+* {forward}`TauCeti.Suzuki.faithfulSMul_suzukiGroup`: this action is faithful.
 
 ## References
 
-* P. J. Cameron, *Notes on classical groups*, §7.2, Theorem 7.4 and the remarks after it.
+* P. J. Cameron, _Notes on classical groups_, §7.2, Theorem 7.4 and the remarks after it.
 -/
 
 public section
@@ -38,8 +43,8 @@ namespace TauCeti.Suzuki
 
 variable {m : ℕ}
 
-/-- The Suzuki group `Sz(2^(2m+1))`, `m ≠ 0`, is doubly transitive on the cosets of its Borel
-subgroup. -/
+/-- The Suzuki group $`\operatorname{Sz}(2^{2m+1})`, $`m \ne 0`, is doubly transitive on the cosets
+of its Borel subgroup. -/
 theorem isMultiplyPretransitive_two_suzukiGroup (hm : m ≠ 0) :
     MulAction.IsMultiplyPretransitive (suzukiGroup m) (suzukiGroup m ⧸ borelSubgroupOf m) 2 :=
   Subgroup.isMultiplyPretransitive_two_quotient_of_mem_or_mem_doubleCoset le_rfl

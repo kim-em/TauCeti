@@ -8,50 +8,59 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 public import TauCeti.InformationTheory.Coding.EuclideanDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character sums over linear codes
 
-Let `ψ` be a primitive additive character of a finite commutative ring `R`, with values in a
-domain. For a linear code `C ≤ ι → R`, the character `c ↦ ψ (c ⬝ᵥ y)` of `C` is trivial exactly
-when `y` lies in the Euclidean dual of `C`, so
+Let $`\psi` be a primitive additive character of a finite commutative ring $`R`, with values in a
+domain. For a linear code $`C \le \iota \to R`, the character $`c \mapsto \psi(c \cdot y)` of $`C`
+is trivial exactly when $`y` lies in the Euclidean dual of $`C`, so
 
-  `∑ c ∈ C, ψ (c ⬝ᵥ y) = if y ∈ C⊥ then #C else 0`.
+  $`\sum_{c \in C} \psi(c \cdot y) = \begin{cases} \#C & \text{if } y \in C^\perp \\ 0 & \text{otherwise} \end{cases}`.
 
-Summing this orthogonality relation against an arbitrary function `f` on words gives the
-Poisson summation formula for the finite Fourier transform `𝓕 f x = ∑ y, ψ (x ⬝ᵥ y) • f y`:
+Summing this orthogonality relation against an arbitrary function $`f` on words gives the Poisson
+summation formula for the finite Fourier transform
+$`\mathcal{F} f(x) = \sum_{y} \psi(x \cdot y) \bullet f(y)`:
 
-  `∑ c ∈ C, 𝓕 f c = #C • ∑ y ∈ C⊥, f y`.
+  $`\sum_{c \in C} \mathcal{F} f(c) = \#C \bullet \sum_{y \in C^\perp} f(y)`.
 
-This is the analytic input of the MacWilliams identity; it is stated for an arbitrary
-`f` with values in a module over the target of `ψ` so that it applies to polynomial-valued
-weight monomials. Every finite field carries a primitive character with values in a field of
-characteristic zero (`AddChar.FiniteField.primitiveChar`), and so does every `ZMod m`
-(`AddChar.primitiveZModChar`).
+This is the analytic input of the MacWilliams identity; it is stated for an arbitrary $`f` with
+values in a module over the target of $`\psi` so that it applies to polynomial-valued weight
+monomials. Every finite field carries a primitive character with values in a field of characteristic
+zero ({name}`AddChar.FiniteField.primitiveChar`), and so does every {forward_lean}`ZMod m`
+({name}`AddChar.primitiveZModChar`).
 
 ## Main statements
 
-* `Submodule.sum_addChar_dotProduct`: the orthogonality relation for a code and its dual.
-* `Submodule.sum_sum_addChar_dotProduct_smul`: the Poisson summation formula.
-* `AddChar.sum_apply_dotProduct`: the orthogonality relation for the full space `ι → R`.
-* `AddChar.pi_single_eq_sum_dotProduct`: finite Fourier inversion for the point masses on
-  `ι → R`.
-* `AddChar.orthonormal_dotProduct`: for a complex-valued primitive `ψ`, the normalised Fourier
-  vectors `ζ ↦ ψ (-(x ⬝ᵥ ζ)) / √(#R ^ #ι)`, `x : ι → R`, are orthonormal in
-  `EuclideanSpace ℂ (ι → R)`.
+* {forward}`Submodule.sum_addChar_dotProduct`: the orthogonality relation for a code and its dual.
+* {forward}`Submodule.sum_sum_addChar_dotProduct_smul`: the Poisson summation formula.
+* {forward}`AddChar.sum_apply_dotProduct`: the orthogonality relation for the full space
+  $`\iota \to R`.
+* {forward}`AddChar.pi_single_eq_sum_dotProduct`: finite Fourier inversion for the point masses on
+  $`\iota \to R`.
+* {forward}`AddChar.orthonormal_dotProduct`: for a complex-valued primitive $`\psi`, the normalised
+  Fourier vectors $`\zeta \mapsto \psi(-(x \cdot \zeta)) / \sqrt{\#R^{\#\iota}}`,
+  $`x : \iota \to R`, are orthonormal in $`\operatorname{EuclideanSpace}(\mathbb{C}, \iota \to R)`.
 
 ## References
 
-F. J. MacWilliams and N. J. A. Sloane, *The Theory of Error-Correcting Codes*, North-Holland
+F. J. MacWilliams and N. J. A. Sloane, _The Theory of Error-Correcting Codes_, North-Holland
 (1977), Chapter 5, §2, Lemmas 2 and 11; W. C. Huffman and V. Pless, *Fundamentals of
 Error-Correcting Codes*, Cambridge University Press (2003), §7.2.
 
 ## Provenance
 
-`AddChar.orthonormal_dotProduct` is adapted from grh-lean (https://github.com/lsernau/grh-lean at
-commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/New/Spanning/SecondMoment/PositiveType.lean`, declaration `New.orthonormal_addChar_div_sqrt`.
-Here it is stated for a primitive character of any finite commutative ring.
+{forward}`AddChar.orthonormal_dotProduct` is adapted from grh-lean
+(https://github.com/lsernau/grh-lean at commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright
+2026 Anthropic, PBC), file [src/New/Spanning/SecondMoment/PositiveType.lean][PositiveType],
+declaration the source's orthonormality lemma for additive characters divided by a square root. Here
+it is stated for a primitive character of any finite commutative ring.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PositiveType]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/PositiveType.lean
 -/
 
 public section
@@ -64,8 +73,8 @@ variable {ι R S : Type*} [Fintype ι] [CommRing R] [CommRing S] [IsDomain S]
   {ψ : AddChar R S} {C : Submodule R (ι → R)}
 
 /-- The orthogonality relation for a linear code and its Euclidean dual: summing a primitive
-additive character over the values `c ⬝ᵥ y`, `c ∈ C`, gives `#C` when `y` is dual to `C` and
-zero otherwise. -/
+additive character over the values $`c \cdot y`, $`c \in C`, gives {forward_lean}`#C` when {lean}`y`
+is dual to {lean}`C` and zero otherwise. -/
 theorem sum_addChar_dotProduct [Fintype C] [DecidablePred (· ∈ euclideanDual C)]
     (hψ : ψ.IsPrimitive) (y : ι → R) :
     ∑ c : C, ψ ((c : ι → R) ⬝ᵥ y) = if y ∈ euclideanDual C then (Fintype.card C : S) else 0 := by
@@ -83,8 +92,9 @@ theorem sum_addChar_dotProduct [Fintype C] [DecidablePred (· ∈ euclideanDual 
     simpa [φ, smul_dotProduct, mul_comm] using ht
 
 /-- The Poisson summation formula for a linear code: the finite Fourier transform
-`𝓕 f x = ∑ y, ψ (x ⬝ᵥ y) • f y` of a function on words, summed over the code `C`, is `#C` times
-the sum of `f` over the Euclidean dual of `C`. -/
+$`\mathcal{F} f(x) = \sum_{y} \psi(x \cdot y) \bullet f(y)` of a function on words, summed over the
+code {lean}`C`, is {forward_lean}`#C` times the sum of {lean}`f` over the Euclidean dual of
+{lean}`C`. -/
 theorem sum_sum_addChar_dotProduct_smul [DecidableEq ι] [Fintype R] [Fintype C]
     [Fintype (euclideanDual C)] {M : Type*} [AddCommMonoid M] [Module S M] (hψ : ψ.IsPrimitive)
     (f : (ι → R) → M) :
@@ -103,9 +113,11 @@ namespace AddChar
 variable {ι R S : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] [Fintype R] [DecidableEq R]
   [CommRing S] [IsDomain S] {ψ : AddChar R S}
 
-/-- The orthogonality relation for the full space `ι → R`: summing a primitive additive character
-over the values `v ⬝ᵥ z`, `z : ι → R`, gives `#R ^ #ι` when `v = 0` and zero otherwise. This is
-the case of the full code in `Submodule.sum_addChar_dotProduct`. -/
+/-- The orthogonality relation for the full space $`\iota \to R`: summing a primitive additive
+character over the values $`v \cdot z`, $`z : \iota \to R`, gives {forward_lean}`#R ^ #ι` when
+$`v = 0` and zero otherwise. This is the case of the full code in
+{name}`Submodule.sum_addChar_dotProduct`.
+-/
 theorem sum_apply_dotProduct (hψ : ψ.IsPrimitive) (v : ι → R) :
     ∑ z : ι → R, ψ (v ⬝ᵥ z) = if v = 0 then (Fintype.card R : S) ^ Fintype.card ι else 0 := by
   classical
@@ -119,9 +131,9 @@ theorem sum_apply_dotProduct (hψ : ψ.IsPrimitive) (v : ι → R) :
   simp
 
 omit [DecidableEq R] in
-/-- **Finite Fourier inversion.** For a primitive additive character `ψ` of a finite ring `R` with
-values in a field of characteristic zero, the point mass at `a : ι → R` is
-`y ↦ ∑ b, #(ι → R)⁻¹ * ψ (-(a ⬝ᵥ b)) * ψ (y ⬝ᵥ b)`. -/
+/-- *Finite Fourier inversion.* For a primitive additive character {lean}`ψ` of a finite ring
+{lean}`R` with values in a field of characteristic zero, the point mass at $`a : \iota \to R` is
+$`y \mapsto \sum_{b} \#(\iota \to R)^{-1} \, \psi(-(a \cdot b)) \, \psi(y \cdot b)`. -/
 theorem pi_single_eq_sum_dotProduct {K : Type*} [Field K] [CharZero K] [DecidableEq (ι → R)]
     {ψ : AddChar R K} (hψ : ψ.IsPrimitive) (a y : ι → R) :
     (Pi.single a 1 : (ι → R) → K) y =
@@ -132,9 +144,9 @@ theorem pi_single_eq_sum_dotProduct {K : Type*} [Field K] [CharZero K] [Decidabl
   split_ifs <;> simp_all
 
 omit [DecidableEq R] in
-/-- For a primitive additive character `ψ` of a finite ring `R` with complex values, the
-functions `ζ ↦ ψ (-(x ⬝ᵥ ζ)) / √(#R ^ #ι)`, one for each `x : ι → R`, are orthonormal: they are
-the Fourier transforms of the point masses. -/
+/-- For a primitive additive character {lean}`ψ` of a finite ring {lean}`R` with complex values, the
+functions $`\zeta \mapsto \psi(-(x \cdot \zeta)) / \sqrt{\#R^{\#\iota}}`, one for each
+$`x : \iota \to R`, are orthonormal: they are the Fourier transforms of the point masses. -/
 theorem orthonormal_dotProduct {ψ : AddChar R ℂ} (hψ : ψ.IsPrimitive) :
     Orthonormal ℂ fun x : ι → R ↦ (WithLp.toLp 2 fun ζ : ι → R ↦
       ψ (-(x ⬝ᵥ ζ)) / √((Fintype.card R : ℝ) ^ Fintype.card ι) : EuclideanSpace ℂ (ι → R)) := by

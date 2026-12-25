@@ -10,15 +10,18 @@ public import Mathlib.Algebra.Group.Subgroup.Map
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import TauCeti.Algebra.Module.Equiv.Basic
 public import TauCeti.InformationTheory.Coding.Semilinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semilinear monomial group and the semilinear automorphism group of a code
 
-A semilinear monomial transformation of the word space `ι → R` applies a ring automorphism of
+A semilinear monomial transformation of the word space $`\iota \to R` applies a ring automorphism of
 the alphabet to every coordinate, rescales by coordinate units, and relabels the coordinates.
 When there is at least one coordinate and the alphabet automorphism is not the identity, such a
-transformation is not `R`-linear, so the semilinear transformations do not in general form a
-subgroup of the `R`-linear automorphisms of the word space, as the monomial and permutation
+transformation is not $`R`-linear, so the semilinear transformations do not in general form a
+subgroup of the $`R`-linear automorphisms of the word space, as the monomial and permutation
 transformations do. They are all bijections of the word space, so this file collects them as a
 subgroup of its permutation group, and defines the semilinear automorphism group of a code as the
 stabilizer of the code inside it. Its elements are additive and preserve all Hamming data, and
@@ -26,33 +29,38 @@ the group acts on codewords.
 
 ## Main definitions
 
-* `TauCeti.semilinearMonomialGroup R ι`: the group of semilinear monomial transformations of
-  `ι → R`, as a subgroup of the permutation group `Equiv.Perm (ι → R)` of the word space.
-* `TauCeti.semilinearAut C`: the semilinear automorphism group of a code `C`, the subgroup of
-  `TauCeti.semilinearMonomialGroup R ι` stabilizing the set of codewords, acting on the codewords.
+* {forward}`TauCeti.semilinearMonomialGroup` $`R` $`\iota`: the group of semilinear monomial
+  transformations of $`\iota \to R`, as a subgroup of the permutation group
+  {forward_lean}`Equiv.Perm (ι → R)` of the word space.
+* {forward}`TauCeti.semilinearAut` $`C`: the semilinear automorphism group of a code $`C`, the
+  subgroup of {forward}`TauCeti.semilinearMonomialGroup` $`R` $`\iota` stabilizing the set of
+  codewords, acting on the codewords.
 
 ## Main statements
 
-* `TauCeti.semilinearMonomialEquiv_toEquiv_mem_semilinearAut_iff`: a semilinear monomial
-  transformation is a semilinear automorphism of `C` exactly when its semilinear image of `C`
-  is `C`, the condition appearing in `TauCeti.IsSemilinearEquivalent`.
-* `TauCeti.map_monomialAut_le_semilinearAut`: monomial automorphisms of a code are semilinear
-  automorphisms, through the permutation of the word space underlying a linear automorphism.
-* `TauCeti.semilinearMonomialEquiv_toEquiv_not_mem_map_of_ne_refl`: when the coordinate set is
-  nonempty, a semilinear monomial transformation with a nontrivial alphabet automorphism is not
-  induced by any `R`-linear automorphism, so the semilinear groups can be strictly larger than
-  the images of the monomial ones.
-* `TauCeti.semilinearMonomialGroup_eq_map_monomialGroup`,
-  `TauCeti.semilinearAut_eq_map_monomialAut`: when the identity is the only ring automorphism
-  of the alphabet, as for `ZMod n`, the semilinear groups are the images of the monomial ones.
+* {forward}`TauCeti.semilinearMonomialEquiv_toEquiv_mem_semilinearAut_iff`: a semilinear monomial
+  transformation is a semilinear automorphism of $`C` exactly when its semilinear image of $`C`
+  is $`C`, the condition appearing in {name}`TauCeti.IsSemilinearEquivalent`.
+* {forward}`TauCeti.map_monomialAut_le_semilinearAut`: monomial automorphisms of a code are
+  semilinear automorphisms, through the permutation of the word space underlying a linear
+  automorphism.
+* {forward}`TauCeti.semilinearMonomialEquiv_toEquiv_not_mem_map_of_ne_refl`: when the coordinate set
+  is nonempty, a semilinear monomial transformation with a nontrivial alphabet automorphism is not
+  induced by any $`R`-linear automorphism, so the semilinear groups can be strictly larger than the
+  images of the monomial ones.
+* {forward}`TauCeti.semilinearMonomialGroup_eq_map_monomialGroup`,
+  {forward}`TauCeti.semilinearAut_eq_map_monomialAut`: when the identity is the only ring
+  automorphism of the alphabet, as for {forward_lean}`ZMod n`, the semilinear groups are the images
+  of the monomial ones.
 
 Linear automorphisms of the word space are sent to permutations by
-`MulAction.toPermHom ((ι → R) ≃ₗ[R] (ι → R)) (ι → R)`; this is the map along which the monomial
-groups of `TauCeti.InformationTheory.Coding.Equivalence` are compared with the groups here.
+{lean}`fun (R ι : Type) [CommSemiring R] => MulAction.toPermHom ((ι → R) ≃ₗ[R] (ι → R)) (ι → R)`;
+this is the map along which the monomial groups of
+{module}`TauCeti.InformationTheory.Coding.Equivalence` are compared with the groups here.
 
 ## References
 
-W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
 Press (2003), §1.7.
 -/
 
@@ -70,7 +78,7 @@ variable {R ι : Type*}
 
 section SemilinearMonomialGroup
 
-/-- The group of semilinear monomial transformations of the word space `ι → R`, as a subgroup
+/-- The group of semilinear monomial transformations of the word space $`\iota \to R`, as a subgroup
 of its permutation group. -/
 def semilinearMonomialGroup (R ι : Type*) [CommSemiring R] : Subgroup (Equiv.Perm (ι → R)) where
   carrier := {f | ∃ (σ : R ≃+* R) (u : ι → Rˣ) (e : Equiv.Perm ι),
@@ -94,7 +102,7 @@ def semilinearMonomialGroup (R ι : Type*) [CommSemiring R] : Subgroup (Equiv.Pe
 variable [CommSemiring R]
 
 /-- The semilinear monomial group consists exactly of the semilinear monomial transformations of
-`ι → R`. -/
+$`\iota \to R`. -/
 @[simp]
 theorem mem_semilinearMonomialGroup {f : Equiv.Perm (ι → R)} :
     f ∈ semilinearMonomialGroup R ι ↔ ∃ (σ : R ≃+* R) (u : ι → Rˣ) (e : Equiv.Perm ι),
@@ -159,7 +167,7 @@ def semilinearAut : Subgroup (Equiv.Perm (ι → R)) :=
 
 variable {C}
 
-/-- The semilinear automorphism group of `C` consists exactly of the semilinear monomial
+/-- The semilinear automorphism group of {lean}`C` consists exactly of the semilinear monomial
 transformations mapping the set of codewords onto itself. -/
 @[simp]
 theorem mem_semilinearAut {f : Equiv.Perm (ι → R)} :
@@ -186,8 +194,8 @@ theorem semilinearMonomialEquiv_toEquiv_smul_coe (u : ι → Rˣ) (e : Equiv.Per
   simp only [Set.mem_smul_set, SetLike.mem_coe, Submodule.mem_map, Equiv.Perm.smul_def,
     LinearEquiv.coe_toEquiv, LinearEquiv.coe_toLinearMap]
 
-/-- A semilinear monomial transformation is a semilinear automorphism of `C` exactly when its
-semilinear image of `C` is `C`. -/
+/-- A semilinear monomial transformation is a semilinear automorphism of {lean}`C` exactly when its
+semilinear image of {lean}`C` is {lean}`C`. -/
 theorem semilinearMonomialEquiv_toEquiv_mem_semilinearAut_iff (u : ι → Rˣ) (e : Equiv.Perm ι)
     (σ : R ≃+* R) :
     (semilinearMonomialEquiv u e σ).toEquiv ∈ semilinearAut C ↔
@@ -283,7 +291,7 @@ theorem map_monomialAut_le_semilinearAut :
       by rw [LinearEquiv.toPermHom_smul_coe, hgC]⟩
 
 /-- A semilinear monomial transformation whose alphabet automorphism is not the identity is not
-the permutation underlying any `R`-linear automorphism of the word space. -/
+the permutation underlying any {lean}`R`-linear automorphism of the word space. -/
 theorem semilinearMonomialEquiv_toEquiv_not_mem_map_of_ne_refl [Nonempty ι] (u : ι → Rˣ)
     (e : Equiv.Perm ι) {σ : R ≃+* R} (hσ : σ ≠ RingEquiv.refl R)
     (H : Subgroup ((ι → R) ≃ₗ[R] (ι → R))) :
@@ -308,8 +316,8 @@ section TrivialAutomorphisms
 
 variable [Subsingleton (R ≃+* R)]
 
-/-- When the identity is the only ring automorphism of the alphabet, as for `ZMod n`, the
-semilinear monomial group is the image of the monomial group. -/
+/-- When the identity is the only ring automorphism of the alphabet, as for {forward_lean}`ZMod n`,
+the semilinear monomial group is the image of the monomial group. -/
 @[simp]
 theorem semilinearMonomialGroup_eq_map_monomialGroup :
     semilinearMonomialGroup R ι =

@@ -10,32 +10,35 @@ public import Mathlib.Topology.MetricSpace.Infsep
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.SetTheory.Cardinal.Finite
 import TauCeti.InformationTheory.Hamming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimum Hamming distance
 
 The minimum distance of a set of words is the least Hamming distance between distinct
-words, with value zero for a set containing at most one word. It agrees with `Set.infsep`
-after transport to Mathlib's `Hamming` metric space. For an additive code it is also the
+words, with value zero for a set containing at most one word. It agrees with {name}`Set.infsep`
+after transport to Mathlib's {name}`Hamming` metric space. For an additive code it is also the
 least weight of a nonzero word, so the same API applies to linear codes through their
 underlying additive subgroups.
 
 The coordinate type is finite; the alphabets may depend on the coordinate and need not be
 finite, nor does the code. The attained minimum and its lower-bound characterization support
 parameter computations for explicit codes, while invariance under distance-preserving maps
-handles changes of coordinates. If fewer than `d(C)` coordinates lie outside a set `s`, then
-restriction to `s` is injective on `C`, so `|C|` is at most the product of the alphabet sizes
-on `s`.
+handles changes of coordinates. If fewer than $`d(C)` coordinates lie outside a set $`s`, then
+restriction to $`s` is injective on $`C`, so $`|C|` is at most the product of the alphabet sizes
+on $`s`.
 
-Use `C.hammingMinDist`, or `Set.hammingMinDist C`, for a set of words `C`.
-Its defining equation is `Set.hammingMinDist_def C`.
+Use {forward}`Set.hammingMinDist` of $`C`, or {forward}`Set.hammingMinDist` applied to $`C`, for a
+set of words $`C`. Its defining equation is {forward}`Set.hammingMinDist_def` applied to $`C`.
 
-The conventions follow Huffman and Pless, *Fundamentals of Error-Correcting Codes*,
-§§1.2–1.6.
-The unbundled minimum-distance design follows Cristina Dueñas Navarro's
-[Mathlib PR #38014](https://github.com/leanprover-community/mathlib4/pull/38014).
-This module generalizes its `Fin n`/Hamming-space interface to arbitrary finite coordinate
-types and dependent alphabets, with `hammingMinDist_eq_infsep` providing the explicit bridge.
+The conventions follow Huffman and Pless, _Fundamentals of Error-Correcting Codes_, §§1.2–1.6. The
+unbundled minimum-distance design follows Cristina Dueñas Navarro's [Mathlib PR
+#38014](https://github.com/leanprover-community/mathlib4/pull/38014). This module generalizes its
+{forward_lean}`Fin n`/Hamming-space interface to arbitrary finite coordinate types and dependent
+alphabets, with {forward (full := Set.hammingMinDist_eq_infsep)}`hammingMinDist_eq_infsep` providing
+the explicit bridge.
 -/
 
 public section
@@ -45,7 +48,7 @@ namespace Set
 variable {ι κ : Type*} {β : ι → Type*} {γ : κ → Type*}
   [Fintype ι] [∀ i, DecidableEq (β i)]
 
-/-- The least distance between distinct words of `C`, or zero if there are no such words. -/
+/-- The least distance between distinct words of {lean}`C`, or zero if there are no such words. -/
 noncomputable def hammingMinDist (C : Set (∀ i, β i)) : ℕ :=
   sInf {d | ∃ x ∈ C, ∃ y ∈ C, x ≠ y ∧ hammingDist x y = d}
 
@@ -75,8 +78,8 @@ theorem hammingMinDist_le {x y : ∀ i, β i} (hx : x ∈ C) (hy : y ∈ C) (hxy
   rw [hammingMinDist_def]
   exact Nat.sInf_le ⟨x, hx, y, hy, hxy, rfl⟩
 
-/-- If fewer than `d(C)` coordinates lie outside `s`, then two distinct words of `C` differ
-somewhere in `s`: restriction to `s` is injective on `C`. -/
+/-- If fewer than $`d(C)` coordinates lie outside {lean}`s`, then two distinct words of {lean}`C`
+differ somewhere in {lean}`s`: restriction to {lean}`s` is injective on {lean}`C`. -/
 theorem injOn_restrict_of_card_sub_card_lt_hammingMinDist (C : Set (∀ i, β i)) (s : Finset ι)
     (hs : Fintype.card ι - s.card < C.hammingMinDist) : C.InjOn s.restrict := by
   intro x hx y hy hxy
@@ -84,8 +87,9 @@ theorem injOn_restrict_of_card_sub_card_lt_hammingMinDist (C : Set (∀ i, β i)
   exact absurd hs (not_lt.2 ((hammingMinDist_le hx hy hne).trans
     (TauCeti.hammingDist_le_card_sub_card_of_restrict_eq hxy)))
 
-/-- If fewer than `d(C)` coordinates lie outside `s`, then `|C| ≤ ∏_{i ∈ s} |β i|`. Only the
-alphabets at the coordinates in `s` need to be finite. -/
+/-- If fewer than $`d(C)` coordinates lie outside {lean}`s`, then
+$`|C| \le \prod_{i \in s} |\beta i|`. Only the alphabets at the coordinates in {lean}`s` need to be
+finite. -/
 theorem natCard_le_prod_of_card_sub_card_lt_hammingMinDist (C : Set (∀ i, β i)) (s : Finset ι)
     [∀ i : s, Finite (β i)] (hs : Fintype.card ι - s.card < C.hammingMinDist) :
     Nat.card C ≤ ∏ i : s, Nat.card (β i) :=

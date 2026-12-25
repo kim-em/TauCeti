@@ -10,57 +10,65 @@ public import Mathlib.Algebra.Group.Center
 import Mathlib.Algebra.CharP.Two
 import Mathlib.Algebra.Module.ZMod
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Code loops
 
-Let `θ` be a factor set of a binary linear code `C` (`TauCeti.BinaryCode.LoopFactorSet`). The
-*code loop* of `θ` is the set `𝔽₂ × C` with the product
+Let $`\theta` be a factor set of a binary linear code $`C`
+({name}`TauCeti.BinaryCode.LoopFactorSet`). The _code loop_ of $`\theta` is the set
+$`\mathbb{F}_2 \times C` with the product
 
-`⟨a, d⟩ * ⟨b, e⟩ = ⟨a + b + θ(d, e), d + e⟩`.
+$`\langle a, d\rangle \cdot \langle b, e\rangle = \langle a + b + \theta(d, e), d + e\rangle`.
 
-It is a central extension of the elementary abelian group `C` by the two signs `±1`, and it is a
-loop that is not a group unless the triple intersections of `C` are all even. The three
-invariants of a factor set are its squares, commutators and associators: for elements `x`, `y`
-and `z` above the codewords `d`, `e` and `f`,
+It is a central extension of the elementary abelian group $`C` by the two signs $`\pm1`, and it is a
+loop that is not a group unless the triple intersections of $`C` are all even. The three
+invariants of a factor set are its squares, commutators and associators: for elements $`x`, $`y`
+and $`z` above the codewords $`d`, $`e` and $`f`,
 
-* `x * x = (-1) ^ (|d| / 4)`,
-* `x * y = (-1) ^ (|d ∩ e| / 2) * (y * x)`,
-* `x * y * z = (-1) ^ |d ∩ e ∩ f| * (x * (y * z))`.
+* $`x \cdot x = (-1)^{|d| / 4}`,
+* $`x \cdot y = (-1)^{|d \cap e| / 2} \cdot (y \cdot x)`,
+* $`x \cdot y \cdot z = (-1)^{|d \cap e \cap f|} \cdot (x \cdot (y \cdot z))`.
 
 This file proves these three formulas, the loop axioms in the form of two-sided cancellation by
 inverses, and the Moufang identities. An element of the code loop that commutes with every
 element also associates with every two elements, so it is central; the elements above the
 all-ones word are central. For the extended binary Golay code this is the Parker loop of order
-`2 ^ 13`, from which Conway builds the Monster.
+$`2^{13}`, from which Conway builds the Monster.
 
 ## Main definitions
 
-* `TauCeti.BinaryCode.CodeLoop`: the code loop of a factor set, with its product, identity,
+* {forward}`TauCeti.BinaryCode.CodeLoop`: the code loop of a factor set, with its product, identity,
   inverse and negation.
-* `TauCeti.BinaryCode.CodeLoop.ofSign`: the central element `(-1) ^ a` of the code loop, for
-  `a : 𝔽₂`.
+* {forward}`TauCeti.BinaryCode.CodeLoop.ofSign`: the central element $`(-1)^a` of the code loop, for
+  $`a : \mathbb{F}_2`.
 
 ## Main results
 
-* `TauCeti.BinaryCode.CodeLoop.natCard`: the code loop has twice as many elements as the code.
-* `TauCeti.BinaryCode.CodeLoop.inv_mul_cancel_left`,
-  `TauCeti.BinaryCode.CodeLoop.mul_inv_cancel_right`: the inverse properties, which make the
-  code loop a loop.
-* `TauCeti.BinaryCode.CodeLoop.mul_self`, `TauCeti.BinaryCode.CodeLoop.mul_eq_ofSign_mul_swap`,
-  `TauCeti.BinaryCode.CodeLoop.mul_mul_eq_ofSign_mul`: squares, commutators and associators.
-* `TauCeti.BinaryCode.CodeLoop.isMulCentral_iff_forall_commute`,
-  `TauCeti.BinaryCode.CodeLoop.isMulCentral_of_coe_word_eq_one`,
-  `TauCeti.BinaryCode.CodeLoop.mul_self_eq_one_of_coe_word_eq_one`: an element commuting with every
-  element is central, the elements above the all-ones word are central, and they are involutions
-  when the length of the code is divisible by eight.
-* `TauCeti.BinaryCode.CodeLoop.moufang_left`, `TauCeti.BinaryCode.CodeLoop.moufang_right`,
-  `TauCeti.BinaryCode.CodeLoop.moufang_middle`: the Moufang identities.
+* {forward}`TauCeti.BinaryCode.CodeLoop.natCard`: the code loop has twice as many elements as the
+  code.
+* {forward}`TauCeti.BinaryCode.CodeLoop.inv_mul_cancel_left`,
+  {forward}`TauCeti.BinaryCode.CodeLoop.mul_inv_cancel_right`: the inverse properties, which make
+  the code loop a loop.
+* {forward}`TauCeti.BinaryCode.CodeLoop.mul_self`,
+  {forward}`TauCeti.BinaryCode.CodeLoop.mul_eq_ofSign_mul_swap`,
+  {forward}`TauCeti.BinaryCode.CodeLoop.mul_mul_eq_ofSign_mul`: squares, commutators and
+  associators.
+* {forward}`TauCeti.BinaryCode.CodeLoop.isMulCentral_iff_forall_commute`,
+  {forward}`TauCeti.BinaryCode.CodeLoop.isMulCentral_of_coe_word_eq_one`,
+  {forward}`TauCeti.BinaryCode.CodeLoop.mul_self_eq_one_of_coe_word_eq_one`: an element commuting
+  with every element is central, the elements above the all-ones word are central, and they are
+  involutions when the length of the code is divisible by eight.
+* {forward}`TauCeti.BinaryCode.CodeLoop.moufang_left`,
+  {forward}`TauCeti.BinaryCode.CodeLoop.moufang_right`,
+  {forward}`TauCeti.BinaryCode.CodeLoop.moufang_middle`: the Moufang identities.
 
 ## References
 
-* R. L. Griess, *Code loops*, J. Algebra 100 (1986), 224–234.
-* J. H. Conway, *A simple construction for the Fischer–Griess monster group*, Invent. Math. 79
+* R. L. Griess, _Code loops_, J. Algebra 100 (1986), 224–234.
+* J. H. Conway, _A simple construction for the Fischer–Griess monster group_, Invent. Math. 79
   (1985), 513–540.
 -/
 
@@ -72,11 +80,12 @@ open Finset Matrix
 
 variable {ι : Type*} [Fintype ι] {C : LinearCode (ZMod 2) ι}
 
-/-- The **code loop** of a factor set `θ` of a binary linear code `C`: the set `𝔽₂ × C` with
-product `⟨a, d⟩ * ⟨b, e⟩ = ⟨a + b + θ(d, e), d + e⟩`. -/
+/-- The *code loop* of a factor set {lean}`θ` of a binary linear code {lean}`C`: the set
+$`\mathbb{F}_2 \times C` with product
+$`\langle a, d\rangle \cdot \langle b, e\rangle = \langle a + b + \theta(d, e), d + e\rangle`. -/
 @[ext]
 structure CodeLoop (θ : LoopFactorSet C) where
-  /-- The sign of an element of the code loop, as an exponent of `-1`. -/
+  /-- The sign of an element of the code loop, as an exponent of $`-1`. -/
   sign : ZMod 2
   /-- The codeword below an element of the code loop. -/
   word : C
@@ -85,8 +94,8 @@ namespace CodeLoop
 
 variable {θ : LoopFactorSet C}
 
-/-- The code loop is `𝔽₂ × C` as a type: the factor set twists the product, not the underlying
-set. -/
+/-- The code loop is $`\mathbb{F}_2 \times C` as a type: the factor set twists the product, not the
+underlying set. -/
 def equivProd (θ : LoopFactorSet C) : CodeLoop θ ≃ ZMod 2 × C where
   toFun x := (x.sign, x.word)
   invFun p := ⟨p.1, p.2⟩
@@ -175,14 +184,14 @@ protected theorem inv_mul_cancel (x : CodeLoop θ) : x⁻¹ * x = 1 := by
   · simp only [mul_sign, inv_sign, inv_word, one_sign]; grind
   · simp [ZModModule.add_self]
 
-/-- **The left inverse property** of a code loop. -/
+/-- *The left inverse property* of a code loop. -/
 @[simp]
 protected theorem inv_mul_cancel_left (x y : CodeLoop θ) : x⁻¹ * (x * y) = y := by
   ext : 1
   · simp only [mul_sign, inv_sign, inv_word, mul_word, θ.apply_self_add]; grind
   · simp [← add_assoc, ZModModule.add_self]
 
-/-- **The right inverse property** of a code loop. -/
+/-- *The right inverse property* of a code loop. -/
 @[simp]
 protected theorem mul_inv_cancel_right (x y : CodeLoop θ) : x * y * y⁻¹ = x := by
   ext : 1
@@ -239,8 +248,8 @@ protected theorem inv_neg (x : CodeLoop θ) : (-x)⁻¹ = -x⁻¹ := by
 
 /-! ### The central signs -/
 
-/-- The central element `(-1) ^ a` of the code loop, for `a : 𝔽₂`: the element of sign `a` above
-the zero codeword. -/
+/-- The central element $`(-1)^a` of the code loop, for $`a : \mathbb{F}_2`: the element of sign
+{lean}`a` above the zero codeword. -/
 def ofSign (a : ZMod 2) : CodeLoop θ := ⟨a, 0⟩
 
 @[simp] theorem ofSign_sign (a : ZMod 2) : (ofSign a : CodeLoop θ).sign = a := (rfl)
@@ -306,22 +315,22 @@ theorem word_eq_word_iff {x y : CodeLoop θ} : x.word = y.word ↔ x = y ∨ x =
   · exact .inl (CodeLoop.ext h' h)
   · exact .inr (CodeLoop.ext h' h)
 
-/-- The elements of the code loop above the zero codeword are the two signs `1` and `-1`. -/
+/-- The elements of the code loop above the zero codeword are the two signs $`1` and $`-1`. -/
 theorem word_eq_zero_iff {x : CodeLoop θ} : x.word = 0 ↔ x = 1 ∨ x = -1 :=
   word_eq_word_iff (y := 1)
 
 /-! ### Squares, commutators and associators -/
 
-/-- **Squares in a code loop**: the square of an element above the codeword `d` is the sign
-`(-1) ^ (|d| / 4)`. -/
+/-- *Squares in a code loop*: the square of an element above the codeword $`d` is the sign
+$`(-1)^{|d| / 4}`. -/
 theorem mul_self (x : CodeLoop θ) :
     x * x = ofSign ((hammingNorm (x.word : ι → ZMod 2) / 4 : ℕ) : ZMod 2) := by
   ext : 1
   · simp [θ.apply_self, CharTwo.add_self_eq_zero]
   · simp [ZModModule.add_self]
 
-/-- **Commutators in a code loop**: elements above the codewords `d` and `e` commute up to the
-sign `(-1) ^ (|d ∩ e| / 2)`. -/
+/-- *Commutators in a code loop*: elements above the codewords $`d` and $`e` commute up to the
+sign $`(-1)^{|d \cap e| / 2}`. -/
 theorem mul_eq_ofSign_mul_swap (x y : CodeLoop θ) :
     x * y = ofSign ((#{i | (x.word : ι → ZMod 2) i ≠ 0 ∧ (y.word : ι → ZMod 2) i ≠ 0} / 2 : ℕ) :
       ZMod 2) * (y * x) := by
@@ -331,8 +340,8 @@ theorem mul_eq_ofSign_mul_swap (x y : CodeLoop θ) :
     grind
   · simp [add_comm]
 
-/-- **Conjugation in a code loop**: conjugating an element above the codeword `e` by an element
-above `d` multiplies it by the sign `(-1) ^ (|d ∩ e| / 2)`. -/
+/-- *Conjugation in a code loop*: conjugating an element above the codeword $`e` by an element
+above $`d` multiplies it by the sign $`(-1)^{|d \cap e| / 2}`. -/
 theorem mul_mul_inv_eq_ofSign_mul (x y : CodeLoop θ) :
     x * y * x⁻¹ =
       ofSign ((#{i | (x.word : ι → ZMod 2) i ≠ 0 ∧ (y.word : ι → ZMod 2) i ≠ 0} / 2 : ℕ) :
@@ -340,22 +349,22 @@ theorem mul_mul_inv_eq_ofSign_mul (x y : CodeLoop θ) :
   rw [mul_eq_ofSign_mul_swap x y, ofSign_mul_mul, CodeLoop.mul_inv_cancel_right]
 
 /-- Conjugation in a code loop, by the inverse of an element: it multiplies an element above the
-codeword `e` by the same sign `(-1) ^ (|d ∩ e| / 2)` as conjugation by the element itself. -/
+codeword $`e` by the same sign $`(-1)^{|d \cap e| / 2}` as conjugation by the element itself. -/
 theorem inv_mul_mul_eq_ofSign_mul (x y : CodeLoop θ) :
     x⁻¹ * y * x =
       ofSign ((#{i | (x.word : ι → ZMod 2) i ≠ 0 ∧ (y.word : ι → ZMod 2) i ≠ 0} / 2 : ℕ) :
         ZMod 2) * y := by
   simpa only [inv_inv, inv_word] using mul_mul_inv_eq_ofSign_mul x⁻¹ y
 
-/-- Two elements of a code loop above the codewords `d` and `e` commute exactly when
-`|d ∩ e| / 2` is even. -/
+/-- Two elements of a code loop above the codewords $`d` and $`e` commute exactly when
+$`|d \cap e| / 2` is even. -/
 theorem mul_eq_mul_swap_iff {x y : CodeLoop θ} : x * y = y * x ↔
     ((#{i | (x.word : ι → ZMod 2) i ≠ 0 ∧ (y.word : ι → ZMod 2) i ≠ 0} / 2 : ℕ) : ZMod 2) = 0 := by
   rw [mul_eq_ofSign_mul_swap x y, ofSign_mul_eq_self_iff]
 
-/-- **Associators in a code loop**: elements above the codewords `d`, `e` and `f` associate up to
-the sign `(-1) ^ |d ∩ e ∩ f|`, the exponent being written as the dot product of the
-coordinatewise product of `d` and `e` with `f`. -/
+/-- *Associators in a code loop*: elements above the codewords $`d`, $`e` and $`f` associate up to
+the sign $`(-1)^{|d \cap e \cap f|}`, the exponent being written as the dot product of the
+coordinatewise product of $`d` and $`e` with $`f`. -/
 theorem mul_mul_eq_ofSign_mul (x y z : CodeLoop θ) :
     x * y * z = ofSign ((x.word * y.word : ι → ZMod 2) ⬝ᵥ z.word) * (x * (y * z)) := by
   ext : 1
@@ -363,15 +372,15 @@ theorem mul_mul_eq_ofSign_mul (x y z : CodeLoop θ) :
     grind
   · simp [add_assoc]
 
-/-- Three elements of a code loop above the codewords `d`, `e` and `f` associate exactly when
-`|d ∩ e ∩ f|` is even. -/
+/-- Three elements of a code loop above the codewords $`d`, $`e` and $`f` associate exactly when
+$`|d \cap e \cap f|` is even. -/
 theorem mul_mul_eq_mul_mul_iff {x y z : CodeLoop θ} :
     x * y * z = x * (y * z) ↔ (x.word * y.word : ι → ZMod 2) ⬝ᵥ z.word = 0 := by
   rw [mul_mul_eq_ofSign_mul x y z, ofSign_mul_eq_self_iff]
 
 /-! ### Central elements -/
 
-/-- **The centre of a code loop**: an element of a code loop is central as soon as it commutes
+/-- *The centre of a code loop*: an element of a code loop is central as soon as it commutes
 with every element. It then also associates with every two elements, because the commutators of
 a code loop are additive in each variable up to the associators. -/
 theorem isMulCentral_iff_forall_commute {w : CodeLoop θ} :
@@ -425,7 +434,7 @@ theorem mul_self_eq_one_of_coe_word_eq_one {w : CodeLoop θ} (hw : (w.word : ι 
 
 variable (x y z : CodeLoop θ)
 
-/-- **The left alternative law** of a code loop. -/
+/-- *The left alternative law* of a code loop. -/
 theorem left_alternative : x * x * y = x * (x * y) := by
   ext : 1
   · simp only [mul_sign, mul_word, θ.apply_self_add, ZModModule.add_self, θ.apply_zero_left]
@@ -433,19 +442,19 @@ theorem left_alternative : x * x * y = x * (x * y) := by
   · simp [add_assoc]
 
 /-- An element of a code loop whose square is the identity cancels from the left of a product:
-`x * (x * y) = y`. -/
+$`x \cdot (x \cdot y) = y`. -/
 theorem mul_mul_cancel_left_of_mul_self_eq_one {x : CodeLoop θ} (hx : x * x = 1) (y : CodeLoop θ) :
     x * (x * y) = y := by
   rw [← left_alternative, hx, one_mul]
 
-/-- **The right alternative law** of a code loop. -/
+/-- *The right alternative law* of a code loop. -/
 theorem right_alternative : x * y * y = x * (y * y) := by
   ext : 1
   · simp only [mul_sign, mul_word, θ.apply_add_self, ZModModule.add_self, θ.apply_zero_right]
     grind
   · simp [add_assoc]
 
-/-- **The flexible law** of a code loop. -/
+/-- *The flexible law* of a code loop. -/
 theorem flexible : x * y * x = x * (y * x) := by
   ext : 1
   · have h := θ.cocycle x.word y.word x.word
@@ -459,7 +468,8 @@ brackets. -/
 theorem flexible_inv : x * y * x⁻¹ = x * (y * x⁻¹) := by
   simp [mul_mul_eq_ofSign_mul x y, mul_dotProduct_left, θ.dotProduct_eq_zero]
 
-/-- **The left Moufang identity** of a code loop: `(z * x * z) * y = z * (x * (z * y))`. -/
+/-- *The left Moufang identity* of a code loop:
+$`(z \cdot x \cdot z) \cdot y = z \cdot (x \cdot (z \cdot y))`. -/
 theorem moufang_left : z * x * z * y = z * (x * (z * y)) := by
   ext : 1
   · -- Two instances of the cocycle identity, whose associators agree because the parity of a
@@ -473,13 +483,15 @@ theorem moufang_left : z * x * z * y = z * (x * (z * y)) := by
     grind
   · simp only [mul_word]; abel
 
-/-- **The right Moufang identity** of a code loop: `x * (z * y * z) = ((x * z) * y) * z`. -/
+/-- *The right Moufang identity* of a code loop:
+$`x \cdot (z \cdot y \cdot z) = ((x \cdot z) \cdot y) \cdot z`. -/
 theorem moufang_right : x * (z * y * z) = x * z * y * z := by
   -- Inversion reverses products, so this is the left Moufang identity of the inverses.
   rw [flexible]
   simpa only [CodeLoop.mul_inv_rev, inv_inv] using congrArg (·⁻¹) (moufang_left y⁻¹ x⁻¹ z⁻¹)
 
-/-- **The middle Moufang identity** of a code loop: `(z * x) * (y * z) = (z * (x * y)) * z`. -/
+/-- *The middle Moufang identity* of a code loop:
+$`(z \cdot x) \cdot (y \cdot z) = (z \cdot (x \cdot y)) \cdot z`. -/
 theorem moufang_middle : z * x * (y * z) = z * (x * y) * z := by
   -- Write `x` as `x * z⁻¹ * z`, then apply the left and the right Moufang identities.
   have hx : x * z⁻¹ * z = x := CodeLoop.inv_mul_cancel_right x z

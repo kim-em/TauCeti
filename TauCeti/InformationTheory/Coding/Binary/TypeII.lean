@@ -12,12 +12,14 @@ public import TauCeti.InformationTheory.Coding.TwoPowTypeII
 
 import Mathlib.RingTheory.RootsOfUnity.Complex
 
+set_option doc.verso true
+
 /-!
 # Type II binary codes
 
 A Type II binary code is a doubly-even Euclidean self-dual code. Its length is divisible
 by eight. The two weight-enumerator symmetries underlying this restriction are the
-MacWilliams substitution and invariance under multiplying the second variable by `I`.
+MacWilliams substitution and invariance under multiplying the second variable by $`I`.
 The latter symmetry is stated for any fourth root of unity in a commutative ring, so it
 applies both to evaluation at complex numbers and to polynomials with complex coefficients.
 
@@ -26,7 +28,7 @@ property is invariant under coordinate permutations, monomial equivalences, and 
 equivalences. Over the binary field the latter two are coordinate permutations.
 
 The argument follows the classical weight-enumerator proof of the length restriction;
-see Huffman and Pless, *Fundamentals of Error-Correcting Codes*, Chapter 9.
+see Huffman and Pless, _Fundamentals of Error-Correcting Codes_, Chapter 9.
 -/
 
 public section
@@ -53,14 +55,14 @@ theorem IsTypeII.isDoublyEven (hC : IsTypeII C) : IsDoublyEven C :=
 theorem IsTypeII.isSelfDual (hC : IsTypeII C) : C.IsSelfDual :=
   hC.2
 
-/-- Over `ℤ/2 = ℤ/2^1`, the Type II condition for codes over `ℤ/2^r` is the binary Type II
-condition: binary Euclidean weights are Hamming weights. -/
+/-- Over $`\mathbb{Z}/2 = \mathbb{Z}/2^1`, the Type II condition for codes over $`\mathbb{Z}/2^r` is
+the binary Type II condition: binary Euclidean weights are Hamming weights. -/
 theorem _root_.TauCeti.TwoPowCode.isTypeII_one_iff :
     TwoPowCode.IsTypeII 1 C.toAddSubgroup ↔ IsTypeII C := by
   rw [TwoPowCode.isTypeII_iff, IsTypeII, isDoublyEven_iff, Submodule.isSelfDual_iff, and_comm]
   simp
 
-/-! ### Direct sums and equivalences -/
+/-! ## Direct sums and equivalences -/
 
 section Operations
 

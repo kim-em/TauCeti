@@ -14,45 +14,52 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.LinearAlgebra.Pi
 import TauCeti.GroupTheory.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abelianizations of closed surface groups
 
 The abelianization of the closed orientable surface group
-`S⁺(g, 0) = ⟨a₁, b₁, …, a_g, b_g | [a₁, b₁] ⋯ [a_g, b_g]⟩` is free abelian of rank `2 g`, on the
-classes of the generators: the relator is a product of commutators, so it imposes no relation in
-the abelianization.
+$`S^+(g, 0) = \langle a_1, b_1, \ldots, a_g, b_g | [a_1, b_1] \cdots [a_g, b_g]\rangle` is free
+abelian of rank $`2 g`, on the classes of the generators: the relator is a product of commutators,
+so it imposes no relation in the abelianization.
 
 The abelianization of the closed nonorientable surface group
-`S⁻(g + 1, 0) = ⟨c₁, …, c_{g+1} | c₁ ^ 2 ⋯ c_{g+1} ^ 2⟩` is `ℤ ^ g × ℤ / 2`. In the abelianization
-the generators may be rechosen to be `c₁, …, c_g` and `d = c₁ + ⋯ + c_{g+1}`, subject only to
-`2 d = 0`.
+$`S^-(g + 1, 0) = \langle c_1, \ldots, c_{g+1} | c_1^2 \cdots c_{g+1}^2\rangle` is
+$`\mathbb{Z}^g \times \mathbb{Z} / 2`. In the abelianization the generators may be rechosen to be
+$`c_1, \ldots, c_g` and $`d = c_1 + \cdots + c_{g+1}`, subject only to $`2 d = 0`.
 
-Since `ℤ ^ (2 h)` has no element of order two, no closed nonorientable surface group is isomorphic
-to a closed orientable one. For instance the Klein bottle group `S⁻(2, 0)`, with abelianization
-`ℤ × ℤ / 2`, is not isomorphic to the torus group `S⁺(1, 0)`, although both surfaces have Euler
-characteristic zero.
+Since $`\mathbb{Z}^{2 h}` has no element of order two, no closed nonorientable surface group is
+isomorphic to a closed orientable one. For instance the Klein bottle group $`S^-(2, 0)`, with
+abelianization $`\mathbb{Z} \times \mathbb{Z} / 2`, is not isomorphic to the torus group
+$`S^+(1, 0)`, although both surfaces have Euler characteristic zero.
 
 ## Main definitions
 
-* `TauCeti.SurfaceGroup.Orientable.closedAbelianizationEquiv`:
-  `Group.Abelianization S⁺(g, 0) ≃* ℤ ^ (Fin g ⊕ Fin g)`, sending the classes of `aᵢ` and `bᵢ`
-  to the standard basis vectors at `Sum.inl i` and `Sum.inr i`.
-* `TauCeti.SurfaceGroup.Nonorientable.closedAbelianizationEquiv`:
-  `Group.Abelianization S⁻(g + 1, 0) ≃* ℤ ^ g × ℤ / 2`, sending the class of `cᵢ` to the standard
-  basis vector `(eᵢ, 0)` for `i ≤ g` and the class of `c_{g+1}` to `(-(e₁ + ⋯ + e_g), 1)`.
+* {forward}`TauCeti.SurfaceGroup.Orientable.closedAbelianizationEquiv`:
+  a multiplicative isomorphism $`\operatorname{Abelianization}(S^+(g, 0)) \simeq_*
+  \mathbb{Z}^{\operatorname{Fin} g \oplus \operatorname{Fin} g}`, sending the classes of $`a_i`
+  and $`b_i` to the standard basis vectors at {forward_lean}`Sum.inl i` and
+  {forward_lean}`Sum.inr i`.
+* {forward}`TauCeti.SurfaceGroup.Nonorientable.closedAbelianizationEquiv`:
+  a multiplicative isomorphism
+  $`\operatorname{Abelianization}(S^-(g + 1, 0)) \simeq_* \mathbb{Z}^g \times \mathbb{Z} / 2`,
+  sending the class of $`c_i` to the standard basis vector $`(e_i, 0)` for $`i \le g` and the
+  class of $`c_{g+1}` to $`(-(e_1 + \cdots + e_g), 1)`.
 
 ## Main results
 
-* `TauCeti.SurfaceGroup.isEmpty_nonorientable_succ_zero_mulEquiv_orientable_zero`: the closed
-  nonorientable surface group `S⁻(g + 1, 0)` is not isomorphic to any closed orientable surface
-  group `S⁺(h, 0)`.
+* {forward}`TauCeti.SurfaceGroup.isEmpty_nonorientable_succ_zero_mulEquiv_orientable_zero`: the
+  closed nonorientable surface group $`S^-(g + 1, 0)` is not isomorphic to any closed orientable
+  surface group $`S^+(h, 0)`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Cambridge University Press, 2002, Section 1.2, pp. 51–52 (Corollary 1.27 and the following
-  paragraph: the abelianizations of the fundamental groups of the closed surfaces `M_g` and `N_g`).
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Cambridge
+  University Press, 2002, Section 1.2, pp. 51–52 (Corollary 1.27 and the following paragraph: the
+  abelianizations of the fundamental groups of the closed surfaces $`M_g` and $`N_g`).
 -/
 
 public section
@@ -63,9 +70,10 @@ namespace SurfaceGroup
 
 namespace Orientable
 
-/-- **The abelianization of a closed orientable surface group is free abelian of rank `2 g`.**
-The abelianization of `S⁺(g, 0)` is `ℤ ^ (Fin g ⊕ Fin g)`, written multiplicatively, with the
-classes of `aᵢ` and `bᵢ` as the standard basis vectors at `Sum.inl i` and `Sum.inr i`. -/
+/-- *The abelianization of a closed orientable surface group is free abelian of rank $`2 g`.* The
+abelianization of $`S^+(g, 0)` is $`\mathbb{Z}^{\operatorname{Fin} g \oplus \operatorname{Fin} g}`,
+written multiplicatively, with the classes of $`a_i` and $`b_i` as the standard basis vectors at
+{forward_lean}`Sum.inl i` and {forward_lean}`Sum.inr i`. -/
 def closedAbelianizationEquiv (g : ℕ) :
     Group.Abelianization (Orientable g 0) ≃* Multiplicative (Fin g ⊕ Fin g → ℤ) :=
   MonoidHom.toMulEquiv
@@ -105,8 +113,9 @@ end Orientable
 
 namespace Nonorientable
 
-/-- The class of `cᵢ` in `ℤ ^ g × ℤ / 2` under the abelianization of `S⁻(g + 1, 0)`: the standard
-basis vector `(eᵢ, 0)` for `i ≤ g`, and `(-(e₁ + ⋯ + e_g), 1)` for `i = g + 1`. -/
+/-- The class of $`c_i` in $`\mathbb{Z}^g \times \mathbb{Z} / 2` under the abelianization of
+$`S^-(g + 1, 0)`: the standard basis vector $`(e_i, 0)` for $`i \le g`, and
+$`(-(e_1 + \cdots + e_g), 1)` for $`i = g + 1`. -/
 private def crosscapClass (g : ℕ) : Fin (g + 1) → Multiplicative ((Fin g → ℤ) × ZMod 2) :=
   Fin.lastCases (.ofAdd (-1, 1)) fun i ↦ .ofAdd (Pi.single i 1, 0)
 
@@ -119,11 +128,11 @@ private theorem crosscapClass_castSucc (g : ℕ) (i : Fin g) :
 private theorem crosscapClass_last (g : ℕ) : crosscapClass g (Fin.last g) = .ofAdd (-1, 1) :=
   Fin.lastCases_last ..
 
-/-- Twice the element `(0, 1)` of `ℤ ^ g × ℤ / 2` is zero. -/
+/-- Twice the element $`(0, 1)` of $`\mathbb{Z}^g \times \mathbb{Z} / 2` is zero. -/
 private theorem two_nsmul_zero_one (g : ℕ) : 2 • ((0, 1) : (Fin g → ℤ) × ZMod 2) = 0 :=
   Prod.ext (by simp) rfl
 
-/-- The classes of all the crosscaps add up to the torsion element `(0, 1)`. -/
+/-- The classes of all the crosscaps add up to the torsion element $`(0, 1)`. -/
 private theorem prod_crosscapClass (g : ℕ) : ∏ i, crosscapClass g i = .ofAdd (0, 1) := by
   simp only [Fin.prod_univ_castSucc, crosscapClass_castSucc, crosscapClass_last, ← ofAdd_sum,
     ← ofAdd_add]
@@ -135,7 +144,7 @@ private theorem nonorientableWord_crosscapClass (g : ℕ) :
   rw [nonorientableWord_def, List.ofFn_zero, List.prod_nil, mul_one, List.prod_ofFn,
     Finset.prod_pow, prod_crosscapClass, ← ofAdd_nsmul, two_nsmul_zero_one, ofAdd_zero]
 
-/-- In the abelianization of `S⁻(g, 0)` twice the sum of the classes of the crosscaps is zero. -/
+/-- In the abelianization of $`S^-(g, 0)` twice the sum of the classes of the crosscaps is zero. -/
 private theorem two_nsmul_sum_of_c (g : ℕ) :
     2 • ∑ i, Additive.ofMul (Group.Abelianization.of (c g 0 i)) = 0 := by
   simpa [nonorientableWord_def, map_list_prod, List.map_ofFn, Function.comp_def, List.prod_ofFn,
@@ -143,8 +152,8 @@ private theorem two_nsmul_sum_of_c (g : ℕ) :
     congrArg (fun x ↦ Additive.ofMul (Group.Abelianization.of x))
       (nonorientableWord_c_peripheral g 0)
 
-/-- The homomorphism from `ℤ / 2` to the abelianization of `S⁻(g, 0)` sending the generator to the
-sum of the classes of the crosscaps, which has order dividing two. -/
+/-- The homomorphism from $`\mathbb{Z} / 2` to the abelianization of $`S^-(g, 0)` sending the
+generator to the sum of the classes of the crosscaps, which has order dividing two. -/
 private def torsionHom (g : ℕ) : ZMod 2 →+ Additive (Group.Abelianization (Nonorientable g 0)) :=
   ZMod.lift 2 ⟨zmultiplesHom _ (∑ i, .ofMul (.of (c g 0 i))), by
     rw [zmultiplesHom_apply, natCast_zsmul, two_nsmul_sum_of_c]⟩
@@ -156,11 +165,12 @@ private theorem torsionHom_intCast (g : ℕ) (k : ℤ) :
 private theorem torsionHom_one (g : ℕ) : torsionHom g 1 = ∑ i, .ofMul (.of (c g 0 i)) := by
   simpa using torsionHom_intCast g 1
 
-/-- **The abelianization of a closed nonorientable surface group is `ℤ ^ g × ℤ / 2`.** The
-abelianization of `S⁻(g + 1, 0)` is `(Fin g → ℤ) × ZMod 2`, written multiplicatively. The class of
-`cᵢ` for `i ≤ g` is the standard basis vector `(eᵢ, 0)`, and the class of the last generator
-`c_{g+1}` is `(-(e₁ + ⋯ + e_g), 1)`; the torsion element `(0, 1)` is the class of
-`c₁ ⋯ c_{g+1}`. -/
+/-- *The abelianization of a closed nonorientable surface group is
+$`\mathbb{Z}^g \times \mathbb{Z} / 2`.* The abelianization of $`S^-(g + 1, 0)` is
+{lean}`(Fin g → ℤ) × ZMod 2`, written multiplicatively. The class of $`c_i` for $`i \le g` is the
+standard basis vector $`(e_i, 0)`, and the class of the last generator $`c_{g+1}` is
+$`(-(e_1 + \cdots + e_g), 1)`; the torsion element $`(0, 1)` is the class of $`c_1 \cdots c_{g+1}`.
+-/
 def closedAbelianizationEquiv (g : ℕ) :
     Group.Abelianization (Nonorientable (g + 1) 0) ≃* Multiplicative ((Fin g → ℤ) × ZMod 2) :=
   MonoidHom.toMulEquiv
@@ -199,8 +209,8 @@ theorem closedAbelianizationEquiv_symm_ofAdd_single_zero {g : ℕ} (i : Fin g) (
       .of (c (g + 1) 0 i.castSucc) ^ n := by
   simp [MulEquiv.symm_apply_eq, ← ofAdd_zsmul, ← Pi.single_mul_right]
 
-/-- The torsion element `(0, 1)` of `ℤ ^ g × ℤ / 2` is the class of the product of the
-crosscaps. -/
+/-- The torsion element $`(0, 1)` of $`\mathbb{Z}^g \times \mathbb{Z} / 2` is the class of the
+product of the crosscaps. -/
 @[simp]
 theorem closedAbelianizationEquiv_symm_ofAdd_zero_one (g : ℕ) :
     (closedAbelianizationEquiv g).symm (.ofAdd (0, 1)) = ∏ i, .of (c (g + 1) 0 i) := by
@@ -209,11 +219,12 @@ theorem closedAbelianizationEquiv_symm_ofAdd_zero_one (g : ℕ) :
 
 end Nonorientable
 
-/-- **Closed nonorientable and orientable surface groups are not isomorphic.** No closed
-nonorientable surface group `S⁻(g + 1, 0)` is isomorphic to a closed orientable surface group
-`S⁺(h, 0)`: the abelianization `ℤ ^ g × ℤ / 2` of the former has an element of order two, while the
-abelianization `ℤ ^ (2 h)` of the latter has none. For `g = h = 1` the Klein bottle group `S⁻(2, 0)`
-is not the torus group `S⁺(1, 0)`, although both surfaces have Euler characteristic zero. -/
+/-- *Closed nonorientable and orientable surface groups are not isomorphic.* No closed nonorientable
+surface group $`S^-(g + 1, 0)` is isomorphic to a closed orientable surface group $`S^+(h, 0)`: the
+abelianization $`\mathbb{Z}^g \times \mathbb{Z} / 2` of the former has an element of order two,
+while the abelianization $`\mathbb{Z}^{2 h}` of the latter has none. For $`g = h = 1` the Klein
+bottle group $`S^-(2, 0)` is not the torus group $`S^+(1, 0)`, although both surfaces have Euler
+characteristic zero. -/
 theorem isEmpty_nonorientable_succ_zero_mulEquiv_orientable_zero (g h : ℕ) :
     IsEmpty (Nonorientable (g + 1) 0 ≃* Orientable h 0) :=
   ⟨fun e ↦ not_subsingleton (ZMod 2) <| subsingleton_of_mulEquiv isAddTorsion_of_finite <|

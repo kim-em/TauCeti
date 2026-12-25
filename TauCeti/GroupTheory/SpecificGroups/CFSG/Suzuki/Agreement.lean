@@ -16,9 +16,9 @@ set_option doc.verso true
 
 This file extends the shared rank-two $`B_2` carrier comparison with the data specific to a
 {name}`TauCeti.SuzukiLieIndex`. On the standard symplectic matrix group it uses the existing
-characteristic-two special isogeny, defines its odd power, and transports both maps independently
-to the pinned `Sp₄/ℤ` scheme points. It then proves that the shared carrier equivalence intertwines
-both maps.
+characteristic-two special isogeny, defines its odd power, and transports both maps independently to
+the pinned $`\operatorname{Sp}_4/\mathbb{Z}` scheme points. It then proves that the shared carrier
+equivalence intertwines both maps.
 
 The pinned half-Frobenius is the matrix special isogeny {name}`TauCeti.specialIsogeny`, rather than
 a map transported from the explicit carrier. Its odd power is therefore an independently built

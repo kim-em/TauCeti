@@ -10,48 +10,52 @@ public import TauCeti.GroupTheory.SurfaceGroup.Basic
 import TauCeti.GroupTheory.CSA
 import TauCeti.GroupTheory.FreeGroup.CSA
 import TauCeti.GroupTheory.SurfaceGroup.Boundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebraic pure mapping class group of a surface group
 
-For the orientable surface group `S⁺(g, m)` and its peripheral elements, the subgroup
-`TauCeti.autFixingConjClasses` of automorphisms fixing the conjugacy class of every peripheral
+For the orientable surface group $`S^+(g, m)` and its peripheral elements, the subgroup
+{name}`TauCeti.autFixingConjClasses` of automorphisms fixing the conjugacy class of every peripheral
 element is the algebraic pure mapping class group
-`TauCeti.SurfaceGroup.Orientable.pureMappingClassAut g m`: the automorphisms sending each
-peripheral element `pⱼ` to a conjugate of `pⱼ`. It contains every inner automorphism, and for a
-closed surface it is the whole automorphism group. The based action of the pure mapping class
+{forward_lean}`TauCeti.SurfaceGroup.Orientable.pureMappingClassAut g m`: the automorphisms sending
+each peripheral element $`p_j` to a conjugate of $`p_j`. It contains every inner automorphism, and
+for a closed surface it is the whole automorphism group. The based action of the pure mapping class
 group of a punctured surface on its fundamental group lands in this subgroup, under the standard
-presentation of the fundamental group [Farb–Margalit, §8.2].
+presentation of the fundamental group \[Farb–Margalit, §8.2\].
 
 Unless the surface is the disc, no peripheral element is conjugate to its inverse: the group
-`S⁺(g, m)` is free for `m ≥ 1`, free groups are commutative-transitive and torsion-free, and the
-peripheral elements are nontrivial. Hence no element of the pure group sends `pⱼ` to a conjugate of
-`pⱼ⁻¹`.
+$`S^+(g, m)` is free for $`m \ge 1`, free groups are commutative-transitive and torsion-free, and
+the peripheral elements are nontrivial. Hence no element of the pure group sends $`p_j` to a
+conjugate of $`p_j^{-1}`.
 
 ## Main definitions
 
-* `TauCeti.SurfaceGroup.Orientable.pureMappingClassAut`: the algebraic pure mapping class group
-  of `S⁺(g, m)`.
+* {forward}`TauCeti.SurfaceGroup.Orientable.pureMappingClassAut`: the algebraic pure mapping class
+  group of $`S^+(g, m)`.
 
 ## Main results
 
-* `TauCeti.SurfaceGroup.Orientable.range_conj_le_pureMappingClassAut`: the pure group contains
-  every inner automorphism.
-* `TauCeti.SurfaceGroup.Orientable.pureMappingClassAut_zero`: without peripheral elements the
-  pure group is the whole automorphism group.
-* `TauCeti.SurfaceGroup.Orientable.not_isConj_peripheral_inv`: away from the disc, `pⱼ` is not
-  conjugate to `pⱼ⁻¹`.
-* `TauCeti.SurfaceGroup.Orientable.not_isConj_apply_peripheral_inv`: away from the disc, no
-  element of the pure group sends `pⱼ` to a conjugate of `pⱼ⁻¹`.
-* `TauCeti.SurfaceGroup.Orientable.annulusInversion_not_mem_pureMappingClassAut`: the inversion
-  of the annulus group `S⁺(0, 2) ≅ ℤ` is an automorphism outside the pure group.
+* {forward}`TauCeti.SurfaceGroup.Orientable.range_conj_le_pureMappingClassAut`: the pure group
+  contains every inner automorphism.
+* {forward}`TauCeti.SurfaceGroup.Orientable.pureMappingClassAut_zero`: without peripheral elements
+  the pure group is the whole automorphism group.
+* {forward}`TauCeti.SurfaceGroup.Orientable.not_isConj_peripheral_inv`: away from the disc, $`p_j`
+  is not conjugate to $`p_j^{-1}`.
+* {forward}`TauCeti.SurfaceGroup.Orientable.not_isConj_apply_peripheral_inv`: away from the disc, no
+  element of the pure group sends $`p_j` to a conjugate of $`p_j^{-1}`.
+* {forward}`TauCeti.SurfaceGroup.Orientable.annulusInversion_not_mem_pureMappingClassAut`: the
+  inversion of the annulus group $`S^+(0, 2) \cong \mathbb{Z}` is an automorphism outside the pure
+  group.
 
 ## References
 
-* B. Farb and D. Margalit, *A Primer on Mapping Class Groups*, Princeton University Press (2012),
+* B. Farb and D. Margalit, _A Primer on Mapping Class Groups_, Princeton University Press (2012),
   §8.2, for the action of the pure mapping class group on the fundamental group and the
   algebraic pure mapping class group.
-* A. Landesman and D. Litt, *Canonical representations of surface groups*, Annals of Mathematics
+* A. Landesman and D. Litt, _Canonical representations of surface groups_, Annals of Mathematics
   199 (2024), Definition 1.1.1, where MCG-finiteness is defined through the action of the
   mapping class group on conjugacy classes of representations of the surface group.
 -/
@@ -66,8 +70,9 @@ namespace Orientable
 
 variable {g m : ℕ}
 
-/-- **The algebraic pure mapping class group** of the orientable surface group `S⁺(g, m)`: the
-automorphisms sending each peripheral element `pⱼ` to a conjugate of `pⱼ` (Farb–Margalit, §8.2). -/
+/-- *The algebraic pure mapping class group* of the orientable surface group $`S^+(g, m)`: the
+automorphisms sending each peripheral element $`p_j` to a conjugate of $`p_j` (Farb–Margalit, §8.2).
+-/
 abbrev pureMappingClassAut (g m : ℕ) : Subgroup (MulAut (Orientable g m)) :=
   autFixingConjClasses (peripheral g m)
 
@@ -85,8 +90,9 @@ theorem range_conj_le_pureMappingClassAut :
 theorem pureMappingClassAut_zero (g : ℕ) : pureMappingClassAut g 0 = ⊤ :=
   autFixingConjClasses_of_isEmpty _
 
-/-- **Peripheral elements are not conjugate to their inverses.** Unless the surface is the disc
-`S⁺(0, 1)`, where `p₁ = 1`, no peripheral element of `S⁺(g, m)` is conjugate to its inverse. -/
+/-- *Peripheral elements are not conjugate to their inverses.* Unless the surface is the disc
+$`S^+(0, 1)`, where $`p_1 = 1`, no peripheral element of $`S^+(g, m)` is conjugate to its inverse.
+-/
 theorem not_isConj_peripheral_inv (h : g ≠ 0 ∨ m ≠ 1) (j : Fin m) :
     ¬IsConj (peripheral g m j) (peripheral g m j)⁻¹ := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero j.pos.ne'
@@ -95,7 +101,7 @@ theorem not_isConj_peripheral_inv (h : g ≠ 0 ∨ m ≠ 1) (j : Fin m) :
   exact IsFreeGroup.isCommTransitive.not_isConj_inv hne
 
 /-- Unless the surface is the disc, no element of the pure mapping class group sends a peripheral
-element `pⱼ` to a conjugate of `pⱼ⁻¹`. -/
+element $`p_j` to a conjugate of $`p_j^{-1}`. -/
 theorem not_isConj_apply_peripheral_inv (h : g ≠ 0 ∨ m ≠ 1) {φ : MulAut (Orientable g m)}
     (hφ : φ ∈ pureMappingClassAut g m) (j : Fin m) :
     ¬IsConj (φ (peripheral g m j)) (peripheral g m j)⁻¹ := fun hj ↦
@@ -115,7 +121,8 @@ private theorem orientableWord_inv_peripheral_annulus :
   rw [← mul_inv_rev, inv_eq_one]
   exact mul_eq_one_comm.1 h
 
-/-- The endomorphism of the annulus group `S⁺(0, 2) ≅ ℤ` inverting both peripheral elements. -/
+/-- The endomorphism of the annulus group $`S^+(0, 2) \cong \mathbb{Z}` inverting both peripheral
+elements. -/
 private def annulusInversionHom : Orientable 0 2 →* Orientable 0 2 :=
   lift finZeroElim finZeroElim (fun j ↦ (peripheral 0 2 j)⁻¹)
     orientableWord_inv_peripheral_annulus
@@ -127,7 +134,8 @@ private theorem annulusInversionHom_comp_self :
   · exact j.elim0
   · simp [annulusInversionHom]
 
-/-- The automorphism of the annulus group `S⁺(0, 2) ≅ ℤ` inverting both peripheral elements. -/
+/-- The automorphism of the annulus group $`S^+(0, 2) \cong \mathbb{Z}` inverting both peripheral
+elements. -/
 def annulusInversion : MulAut (Orientable 0 2) :=
   MonoidHom.toMulEquiv annulusInversionHom annulusInversionHom annulusInversionHom_comp_self
     annulusInversionHom_comp_self
@@ -138,7 +146,7 @@ theorem annulusInversion_peripheral (j : Fin 2) :
   simp [annulusInversion, annulusInversionHom]
 
 /-- The automorphism of the annulus group inverting the peripheral elements is not pure: in
-`S⁺(0, 2) ≅ ℤ` a peripheral element is conjugate only to itself. -/
+$`S^+(0, 2) \cong \mathbb{Z}` a peripheral element is conjugate only to itself. -/
 theorem annulusInversion_not_mem_pureMappingClassAut :
     annulusInversion ∉ pureMappingClassAut 0 2 := fun h ↦
   not_isConj_apply_peripheral_inv (by decide) h 0 (by

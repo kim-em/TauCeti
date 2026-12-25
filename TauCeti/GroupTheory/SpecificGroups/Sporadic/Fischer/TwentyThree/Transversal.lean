@@ -7,64 +7,75 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Transitive
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Sift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A lower bound for the order of the permutation model of the Fischer group `Fi₂₃`
+# A lower bound for the order of the permutation model of the Fischer group $`\mathrm{Fi}_{23}`
 
-The permutation model `TauCeti.Sporadic.Fi23` of the Fischer group `Fi₂₃` on `31671` points has
-at least `4089470473293004800 = 2¹⁸ · 3¹³ · 5² · 7 · 11 · 13 · 17 · 23` elements, the order of
-`Fi₂₃` (`TauCeti.Sporadic.le_natCard_Fi23`).
+The permutation model {name}`TauCeti.Sporadic.Fi23` of the Fischer group $`\mathrm{Fi}_{23}` on
+$`31671` points has at least
+$`4089470473293004800 = 2^{18} \cdot 3^{13} \cdot 5^2 \cdot 7 \cdot 11 \cdot 13 \cdot 17 \cdot 23`
+elements, the order of $`\mathrm{Fi}_{23}` ({forward}`TauCeti.Sporadic.le_natCard_Fi23`).
 
 The bound is the easy half of the Schreier–Sims order computation. Along the eleven points
-`0, 5, 14, 27, 66, 44, 1, 6, 15, 28, 45` the stabilizer chain of the model has basic orbits of
-lengths at least `31671, 3510, 693, 180, 3, 48, 32, 8, 2, 2, 2`, whose product is
-`4089470473293004800`. The first length is the transitivity of the model
-(`TauCeti.Sporadic.Fi23.instIsPretransitive`). For each later point `p` of the sequence and each
-of the listed number of points `x`, there is an explicit word in the generators `Fi23.a` and
-`Fi23.b` that fixes the earlier points of the sequence and sends `p` to `x`. The words of a level
-are listed in increasing order of the points `x`, and one kernel-checked evaluation verifies both
-conditions, by evaluating every word at the points of the sequence and comparing consecutive
-images. The words of a level thus lie in the corresponding member of the stabilizer chain and move
-`p` to distinct points, and `Subgroup.prod_length_le_natCard` bounds the order of the stabilizer
-of the point `0` below by the product `129123503308800` of their numbers.
+$`0, 5, 14, 27, 66, 44, 1, 6, 15, 28, 45` the stabilizer chain of the model has basic orbits of
+lengths at least $`31671, 3510, 693, 180, 3, 48, 32, 8, 2, 2, 2`, whose product is
+$`4089470473293004800`. The first length is the transitivity of the model
+({name}`TauCeti.Sporadic.Fi23.instIsPretransitive`). For each later point $`p` of the sequence and
+each of the listed number of points $`x`, there is an explicit word in the generators
+{name (full := TauCeti.Sporadic.Fi23.a)}`Fi23.a` and
+{name (full := TauCeti.Sporadic.Fi23.b)}`Fi23.b` that fixes the earlier points of the sequence and
+sends $`p` to $`x`. The words of a level are listed in increasing order of the points $`x`, and one
+kernel-checked evaluation verifies both conditions, by evaluating every word at the points of the
+sequence and comparing consecutive images. The words of a level thus lie in the corresponding member
+of the stabilizer chain and move $`p` to distinct points, and
+{name}`Subgroup.prod_length_le_natCard` bounds the order of the stabilizer of the point $`0` below
+by the product $`129123503308800` of their numbers.
 
 The words were found by a computer search in the Cayley graph of the model. They are private
 computation data: only the kernel-checked evaluations of the words at the eleven points enter the
 proof, so nothing depends on how the words were found.
 
-That the model has at most `4089470473293004800` elements is not shown here, and neither is
-anything about a presentation of `Fi₂₃`.
+That the model has at most $`4089470473293004800` elements is not shown here, and neither is
+anything about a presentation of $`\mathrm{Fi}_{23}`.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.le_natCard_Fi23`: the model has at least `4089470473293004800` elements.
+* {forward}`TauCeti.Sporadic.le_natCard_Fi23`: the model has at least $`4089470473293004800`
+  elements.
 
 ## Implementation notes
 
 The statement and the argument follow
-`TauCeti/GroupTheory/SpecificGroups/Sporadic/Fischer/TwentyTwo/Transversal.lean`
-(module `TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Transversal`), which proves
-the same bound for the permutation model `TauCeti.Sporadic.Fi22` of the Fischer group `Fi₂₂`: the
-words of a level are the fields of one natural number, listed in increasing order of the images.
-Three things differ here.
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Transversal` (module
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Transversal`), which
+proves the same bound for the permutation model
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Basic")}`TauCeti.Sporadic.Fi22`
+of the Fischer group $`\mathrm{Fi}_{22}`: the words of a level are the fields of one natural number,
+listed in increasing order of the images. Three things differ here.
 
-* The first basic orbit is not bounded by a level of words: the transitivity of the model is
-  already proved in `TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Transitive`,
-  and `Subgroup.ncard_orbit_mul_card_stabilizerChain_succ` reduces the bound to the stabilizer of
-  the point `0`.
-* A word is a product of the two elements `Fi23.a * Fi23.b` and `Fi23.a * Fi23.b * Fi23.b`, and
-  is encoded by the binary digits of a natural number below its leading digit, so that no
-  inverses of the generators occur.
+* The first basic orbit is not bounded by a level of words: the transitivity of the model is already
+  proved in {module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Transitive`,
+  and {name}`Subgroup.ncard_orbit_mul_card_stabilizerChain_succ` reduces the bound to the stabilizer
+  of the point $`0`.
+* A word is a product of the two elements
+  {forward_lean (ns := TauCeti.Sporadic.Fi23)}`Fi23.a * Fi23.b` and
+  {forward_lean (ns := TauCeti.Sporadic.Fi23)}`Fi23.a * Fi23.b * Fi23.b`, and is encoded by the
+  binary digits of a natural number below its leading digit, so that no inverses of the generators
+  occur.
 * The words are evaluated on the numbers of the points, in the manner of the powers of
-  `Fi23.a * Fi23.b` in `TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic`,
-  and not as permutations through `TauCeti.sortedTransversalCheck`. The terms that the kernel
-  reduces are then natural numbers, which it reduces to numerals between the steps of a word.
+  {forward_lean (ns := TauCeti.Sporadic.Fi23)}`Fi23.a * Fi23.b` in
+  {module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic`, and not as
+  permutations through {name}`TauCeti.sortedTransversalCheck`. The terms that the kernel reduces are
+  then natural numbers, which it reduces to numerals between the steps of a word.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the page of `Fi₂₃`, <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/F23/>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  the page of $`\mathrm{Fi}_{23}`, {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/F23/`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1.
 -/
 
@@ -78,8 +89,8 @@ namespace Fi23
 
 /-! ### Words in the generators -/
 
-/-- The two syllables of the words: `a * b` for the digit `0`, and `a * b * b` for every other
-digit. -/
+/-- The two syllables of the words: $`a \cdot b` for the digit $`0`, and $`a \cdot b \cdot b` for
+every other digit. -/
 private def syllable (c : ℕ) : Equiv.Perm (Fin 31671) :=
   if c = 0 then a * b else a * b * b
 
@@ -89,9 +100,9 @@ private theorem syllable_mem (c : ℕ) : syllable c ∈ Fi23 := by
   · exact mul_mem a_mem b_mem
   · exact mul_mem (mul_mem a_mem b_mem) b_mem
 
-/-- The image of the number `n` of a point under the syllable of the digit `c`, in the form the
-kernel evaluates: a case distinction on `c`, with the images under `a` and `b` read from the
-tables of `a_apply` and `b_apply`. -/
+/-- The image of the number {lean}`n` of a point under the syllable of the digit {lean}`c`, in the
+form the kernel evaluates: a case distinction on {lean}`c`, with the images under {name}`a` and
+{name}`b` read from the tables of {name}`a_apply` and {name}`b_apply`. -/
 private noncomputable def syllableImage (c n : ℕ) : ℕ :=
   Nat.rec (blockField aBlock (blockField bBlock n % 31671) % 31671)
     (fun _ _ ↦
@@ -101,12 +112,12 @@ private theorem syllable_apply_val (c : ℕ) (x : Fin 31671) :
     (syllable c x : ℕ) = syllableImage c x := by
   cases c <;> simp [syllable, syllableImage, a_apply, b_apply]
 
-/-- The element of `Equiv.Perm (Fin 31671)` given by a word in the two syllables. The word is
-encoded by a natural number `w`: its binary digits below the leading one, read from the most
-significant one, are the digits of the syllables, so that `0b1011` encodes
-`syllable 0 * syllable 1 * syllable 1`, and `1` and `0` encode the empty word. The element is the
-product of the syllables in that order, so the syllable of the lowest digit acts first. The first
-argument bounds the number of syllables that are read. -/
+/-- The element of {lean}`Equiv.Perm (Fin 31671)` given by a word in the two syllables. The word is
+encoded by a natural number $`w`: its binary digits below the leading one, read from the most
+significant one, are the digits of the syllables, so that $`0b_{1011}` encodes
+{lean}`syllable 0 * syllable 1 * syllable 1`, and $`1` and $`0` encode the empty word. The element
+is the product of the syllables in that order, so the syllable of the lowest digit acts first. The
+first argument bounds the number of syllables that are read. -/
 private def word : ℕ → ℕ → Equiv.Perm (Fin 31671)
   | 0, _ => 1
   | f + 1, w => if w ≤ 1 then 1 else word f (w / 2) * syllable (w % 2)
@@ -122,9 +133,10 @@ private theorem word_mem (f w : ℕ) : word f w ∈ Fi23 := by
     · exact one_mem _
     · exact mul_mem (ih _) (syllable_mem _)
 
-/-- The image of the number `n` of a point under the word `w`, read with at most `f` syllables,
-in the form the kernel evaluates: `wordImage f w n`. The word and the image are passed through
-`Nat.force`, so that the kernel reduces them to numerals before the next syllable is read. -/
+/-- The image of the number $`n` of a point under the word $`w`, read with at most $`f` syllables,
+in the form the kernel evaluates: {name}`wordImage` applied to $`f`, $`w` and $`n`. The word and the
+image are passed through {name}`Nat.force`, so that the kernel reduces them to numerals before the
+next syllable is read. -/
 private noncomputable def wordImage : ℕ → ℕ → ℕ → ℕ :=
   Nat.rec (fun _ n ↦ n) fun _ ih w n ↦
     Nat.rec n (fun _ _ ↦ Nat.force (Nat.div w 2) fun v ↦
@@ -163,22 +175,22 @@ private theorem word_apply_val (f w : ℕ) (x : Fin 31671) :
 
 /-! ### The points and the words of the levels -/
 
-/-- The sequence of points `0, 5, 14, 27, 66, 44, 1, 6, 15, 28, 45` along which the stabilizer
-chain is taken, continued by `0`. -/
+/-- The sequence of points $`0, 5, 14, 27, 66, 44, 1, 6, 15, 28, 45` along which the stabilizer
+chain is taken, continued by $`0`. -/
 private def basePoint (i : ℕ) : Fin 31671 :=
   Fin.ofNat 31671 ([0, 5, 14, 27, 66, 44, 1, 6, 15, 28, 45].getD i 0)
 
-/-- The number of words of level `i`: the words of level `i` fix the points `basePoint 0`, …,
-`basePoint i` and move the point `basePoint (i + 1)`. -/
+/-- The number of words of level {lean}`i`: the words of level {lean}`i` fix the points
+{lean}`basePoint 0`, …, {lean}`basePoint i` and move the point {lean}`basePoint (i + 1)`. -/
 private def levelCount (i : ℕ) : ℕ :=
   [3510, 693, 180, 3, 48, 32, 8, 2, 2, 2].getD i 0
 
-/-- The width of the fields that hold the words of level `i`. It exceeds the number of syllables
-of every word of the level. -/
+/-- The width of the fields that hold the words of level {lean}`i`. It exceeds the number of
+syllables of every word of the level. -/
 private def levelWidth (i : ℕ) : ℕ :=
   [35, 43, 53, 99, 271, 212, 263, 244, 270, 397].getD i 0
 
-/-- Rows `0` to `119` of the words of level `0`. -/
+/-- Rows $`0` to $`119` of the words of level $`0`. -/
 private def wordRows0 : List ℕ :=
   [0xf260419dcfc4e017601cfd00aa209f2005d00f0406a0909500a067613001d83dc80a2239e0401c0c224000000001,
    0x08c19e044035bf03901b04398401a1f3065011cdb80e00055103202107d9543a191078002cdb4b5074607b8010f0,
@@ -301,7 +313,7 @@ private def wordRows0 : List ℕ :=
    0xf0006a9de0418923bc40b0984191021c321800207cce701630e326029da490202a80e03202e06cc745c902100808,
    0x07083800003e47a05469040a00dbce2201740004e02a817e7908093922c01cf7b0b005c8f6030021a32ff01b1082]
 
-/-- Rows `120` to `239` of the words of level `0`. -/
+/-- Rows $`120` to $`239` of the words of level $`0`. -/
 private def wordRows1 : List ℕ :=
   [0x9502fc302440b26920c424d8400680de7b60e321d18200150dfcf000023cc8d01540319b00acd181e0447e0b6414,
    0xc444dd8017a7de500c0e9d88061a092ea0669241740358420300118076006c868c820e204436004184413829a325,
@@ -424,7 +436,7 @@ private def wordRows1 : List ℕ :=
    0x00611de301e2113000199f809402aec85e011c30b670c0046eec01fbe921c274c107a8018e63b800426384400709,
    0x124405c4e96e001002c4681661dec00018c63f0069c9920000163bed827cddb6100aa166f205033184c058e62cd8]
 
-/-- Rows `240` to `333` of the words of level `0`. -/
+/-- Rows $`240` to $`333` of the words of level $`0`. -/
 private def wordRows2 : List ℕ :=
   [0x055732cd80a88b17c0006813da00550fc441a8247dc001a3ddfc071fb0010011cc4dc80015633e8731a3c6005dc2,
    0xe4430892204920134cd32c31b0f64201782301b0239a24240553007180a0604b8870810c4e0e000d81a0b824e040,
@@ -521,7 +533,7 @@ private def wordRows2 : List ℕ :=
    0xb20177ec83214041f2040011d865806f126ce004dc9e3802341b87c124010c0c30f1841080e7bd04e0340e19ca06,
    0x0000000000000000206903218206c90200108ce2f80840727c00982121286404016100113a03e01ec92470059877]
 
-/-- Rows `0` to `80` of the words of level `1`. -/
+/-- Rows $`0` to $`80` of the words of level $`1`. -/
 private def wordRows3 : List ℕ :=
   [0xe6fc090ec904664160dbfbc203a86f000c7e2500001ba784a0238f99c67001def06031c0cf740248400000000001,
    0x501a6081044a00b4e19be44001aa6010880d50860776006804cc7ca06d3269f022000c3019ee808fa73264b00061,
@@ -605,7 +617,7 @@ private def wordRows3 : List ℕ :=
    0xfc3239a6f03e30088811c1109e7c0159f411ff69da0fc4b22200003478114002e9d3b9281a861f0799201c921cb8,
    0x0000618807f8a076e7c661c42603110437c0707a308c19ac820816070d1f1b862547a44e12c0846180cc60450370]
 
-/-- Rows `0` to `25` of the words of level `2`. -/
+/-- Rows $`0` to $`25` of the words of level $`2`. -/
 private def wordRows4 : List ℕ :=
   [0x33f66f809001406bcc9a25c660053907a1208ba071fe43e1b8070004c24624b32e03908184419b80000000000001,
    0x0a19ba6045d8000edb44b93aa006befd8e408d0c060801e3058c004fcfe177cb80351926d26d9202c0d1b4401c70,
@@ -634,11 +646,11 @@ private def wordRows4 : List ℕ :=
    0x80f33b3e0403b00cc87ba0d60301fc080300aba3b7c12244069d11e84bb1400aafa30cf25b06cd8e4c210bf00fbc,
    0x000000006c323789c849800158f3844c58006af7c19f04c00fcfb98831aa0005571a0b97d807c1a33fc5858004e3]
 
-/-- The row of the words of level `3`. -/
+/-- The row of the words of level $`3`. -/
 private def wordRows5 : List ℕ :=
   [0x00000000000000000139c9200084401ce490004220000000000000139c9200084400000000000000000000000001]
 
-/-- Rows `0` to `35` of the words of level `4`. -/
+/-- Rows $`0` to $`35` of the words of level $`4`. -/
 private def wordRows6 : List ℕ :=
   [0x08006a8e21c3bc0aa720fb0500000000000000000000000000000000000000000000000000000000000000000001,
    0x1088039c9200084405989c8c2f0c39c92000844053907d82800000000000000000000000000000000000061b2680,
@@ -677,7 +689,7 @@ private def wordRows6 : List ℕ :=
    0x88039c92000844053907d828e724800211000000000000000000000139c9200084405989c8c2f0c39c9200084401,
    0x000000000000000000000000000000000000000000000000000000000000000000000001b3139185e18739240010]
 
-/-- Rows `0` to `18` of the words of level `5`. -/
+/-- Rows $`0` to $`18` of the words of level $`5`. -/
 private def wordRows7 : List ℕ :=
   [0x40c8cc3b12a9c83ec150d93400400354e41f60a00000000000000000000000000000000000000000000000000001,
    0x000000000000003032330ec4a00000000000061b268008006a9c83ec150d93400400354e41f60a00c364d001000d,
@@ -699,7 +711,7 @@ private def wordRows7 : List ℕ :=
    0x400354e41f60a0000000000000000000000000000000000000000186c9a002001a00000000000000000000000000,
    0x000000000000000000000000000000000000000000000000000000000000000000c0c8cc3b12a9c83ec150d93400]
 
-/-- Rows `0` to `5` of the words of level `6`. -/
+/-- Rows $`0` to $`5` of the words of level $`6`. -/
 private def wordRows8 : List ℕ :=
   [0x11007392400108808191987625000000000000000000000000000000000000000000000000000000000000000001,
    0x8e21c3bc0a72334c32cc54710e1de053919a619662a38870ef0280000000000000000009ce4900042200e7248002,
@@ -708,25 +720,25 @@ private def wordRows8 : List ℕ :=
    0x000000000000001b3139185e194710e1de0540c8cc3b12a9c83ec156627230bc30000000000b919a61966286c9a0,
    0x000000000000000000000000000000000000000000000000000000000003786e73b0f668e21c3bc0abc3739d87b2]
 
-/-- Rows `0` to `1` of the words of level `7`. -/
+/-- Rows $`0` to $`1` of the words of level $`7`. -/
 private def wordRows9 : List ℕ :=
   [0x004003473924001088086c9a002001a0000000000000000000000000000000000000000000000000000000000001,
    0x000000000000000000000000000000000000000000000000000000000000009ce4900042200e724800211010d934]
 
-/-- Rows `0` to `1` of the words of level `8`. -/
+/-- Rows $`0` to $`1` of the words of level $`8`. -/
 private def wordRows10 : List ℕ :=
   [0x088039c92000844053907d8280000000000000000000000000000000000000000000000000000000000000000001,
    0x0000000000000000000000000000000000000000000000000a834ec82f94e724800211010d934004003473924001]
 
-/-- Rows `0` to `2` of the words of level `9`. -/
+/-- Rows $`0` to $`2` of the words of level $`9`. -/
 private def wordRows11 : List ℕ :=
   [0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001,
    0x200084404364d001000d1ce49000422028e21c3bc0ab3139185e194710e1de051ce49000422029c83ec140000000,
    0x000000000000000000000000000000000000000000000000000000000000000000000000000002a0d3b20be539c9]
 
-/-- The words of level `i`, packed into one natural number: its field `j` of width
-`levelWidth i` encodes the `j`-th word of the level. The number is written as its digits in base
-`2 ^ 368`, the rows above, each a hexadecimal numeral of `92` digits. -/
+/-- The words of level $`i`, packed into one natural number: its field $`j` of width
+{name}`levelWidth` of $`i` encodes the $`j`-th word of the level. The number is written as its
+digits in base $`2^{368}`, the rows above, each a hexadecimal numeral of $`92` digits. -/
 private def levelTable : ℕ → ℕ
   | 0 => Nat.ofDigits (2 ^ 368) (wordRows0 ++ wordRows1 ++ wordRows2)
   | 1 => Nat.ofDigits (2 ^ 368) wordRows3
@@ -740,8 +752,8 @@ private def levelTable : ℕ → ℕ
   | 9 => Nat.ofDigits (2 ^ 368) wordRows11
   | _ => 0
 
-/-- The words of level `i`, in the order of their fields. The table and the width are passed
-through `Nat.force`, so that the kernel builds the table once. -/
+/-- The words of level {lean}`i`, in the order of their fields. The table and the width are passed
+through {name}`Nat.force`, so that the kernel builds the table once. -/
 private def levelWords (i : ℕ) : List ℕ :=
   Nat.force (levelTable i) fun t ↦ Nat.force (levelWidth i) fun w ↦
     (List.range (levelCount i)).map fun j ↦ Nat.readField w t j
@@ -749,9 +761,9 @@ private def levelWords (i : ℕ) : List ℕ :=
 private theorem length_levelWords (i : ℕ) : (levelWords i).length = levelCount i := by
   simp [levelWords]
 
-/-- The check of level `i`, on the numbers of the points: every word of the level fixes the points
-`basePoint 0`, …, `basePoint i`, and the images of `basePoint (i + 1)` under the words increase
-strictly along the level. -/
+/-- The check of level {lean}`i`, on the numbers of the points: every word of the level fixes the
+points {lean}`basePoint 0`, …, {lean}`basePoint i`, and the images of {lean}`basePoint (i + 1)`
+under the words increase strictly along the level. -/
 private noncomputable def levelCheck (i : ℕ) : Bool :=
   ((levelWords i).all fun w ↦ (List.range (i + 1)).all fun j ↦
       Nat.beq (wordImage (levelWidth i) w (basePoint j).val) (basePoint j).val) &&
@@ -759,13 +771,13 @@ private noncomputable def levelCheck (i : ℕ) : Bool :=
       wordImage (levelWidth i) w (basePoint (i + 1)).val).SortedLT)
 
 /-- The finite check: the checks of the ten levels hold. The words are evaluated on the numbers
-of the points, as the powers of `a * b` are in
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic`, and not as
+of the points, as the powers of $`a \cdot b` are in
+{module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic`, and not as
 permutations. -/
 private theorem levelCheck_eq_true : ∀ i < 10, levelCheck i = true := by
   decide +kernel
 
-/-- The words of level `i` fix the points `basePoint 0`, …, `basePoint i`. -/
+/-- The words of level {lean}`i` fix the points {lean}`basePoint 0`, …, {lean}`basePoint i`. -/
 private theorem word_smul_basePoint {i : ℕ} (hi : i < 10) {w : ℕ} (hw : w ∈ levelWords i)
     {j : ℕ} (hj : j < i + 1) : word (levelWidth i) w • basePoint j = basePoint j := by
   have h := levelCheck_eq_true i hi
@@ -773,7 +785,7 @@ private theorem word_smul_basePoint {i : ℕ} (hi : i < 10) {w : ℕ} (hw : w �
   rw [Equiv.Perm.smul_def]
   exact Fin.ext ((word_apply_val _ _ _).trans (Nat.eq_of_beq_eq_true (h.1 w hw j hj)))
 
-/-- The words of level `i` send the point `basePoint (i + 1)` to distinct points. -/
+/-- The words of level {lean}`i` send the point {lean}`basePoint (i + 1)` to distinct points. -/
 private theorem nodup_map_word_smul_basePoint {i : ℕ} (hi : i < 10) :
     (((levelWords i).map (word (levelWidth i))).map (· • basePoint (i + 1))).Nodup := by
   have h := levelCheck_eq_true i hi
@@ -791,11 +803,12 @@ end Fi23
 
 /-! ### The lower bound -/
 
-/-- **The permutation model of the Fischer group `Fi₂₃` has at least `4089470473293004800`
-elements**, the product `31671 * 3510 * 693 * 180 * 3 * 48 * 32 * 8 * 2 * 2 * 2` of lower bounds
-for its basic orbits along the points `0, 5, 14, 27, 66, 44, 1, 6, 15, 28, 45`. The first factor
-is the transitivity of the model, and the product of the others bounds the order of the
-stabilizer of the point `0` below. -/
+/-- *The permutation model of the Fischer group $`\mathrm{Fi}_{23}` has at least
+$`4089470473293004800` elements*, the product
+$`31671 \cdot 3510 \cdot 693 \cdot 180 \cdot 3 \cdot 48 \cdot 32 \cdot 8 \cdot 2 \cdot 2 \cdot 2` of
+lower bounds for its basic orbits along the points $`0, 5, 14, 27, 66, 44, 1, 6, 15, 28, 45`. The
+first factor is the transitivity of the model, and the product of the others bounds the order of the
+stabilizer of the point $`0` below. -/
 theorem le_natCard_Fi23 : 4089470473293004800 ≤ Nat.card Fi23 := by
   have h₀ : 31671 * Nat.card (Fi23.stabilizerChain Fi23.basePoint 1) = Nat.card Fi23 := by
     have h := Fi23.ncard_orbit_mul_card_stabilizerChain_succ Fi23.basePoint 0

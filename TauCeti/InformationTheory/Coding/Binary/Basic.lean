@@ -11,6 +11,9 @@ public import Mathlib.InformationTheory.Hamming
 public import Mathlib.Algebra.Field.ZMod
 
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Even and doubly-even binary codes
@@ -18,8 +21,8 @@ import Mathlib.Tactic.FinCases
 Binary Hamming weights detect Euclidean orthogonality: the dot product is the parity of the
 intersection of supports, and the weight of a sum subtracts twice that intersection. Consequently,
 a binary linear code whose weights are all divisible by four is self-orthogonal, and two codewords
-in a binary additive code of minimum nonzero weight at least `d` coincide whenever they share
-enough nonzero coordinates (`TauCeti.eq_of_mem_of_hammingNorm_add_lt`).
+in a binary additive code of minimum nonzero weight at least $`d` coincide whenever they share
+enough nonzero coordinates ({forward}`TauCeti.eq_of_mem_of_hammingNorm_add_lt`).
 
 An even code is characterized by membership of the all-ones word in its dual. In particular,
 a binary self-dual code is even and contains the all-ones word. These facts supply the elementary
@@ -27,13 +30,13 @@ parity constraints used in the study of doubly-even self-dual codes.
 
 In a doubly-even code a quarter of the weight is a function of degree three modulo two: its second
 polarization is half the size of the intersection of two supports
-(`TauCeti.BinaryCode.IsDoublyEven.natCast_hammingNorm_add_div_four`), and its third polarization is
-the parity of the intersection of three supports, the dot product of the coordinatewise product
-of two words with the third
-(`TauCeti.BinaryCode.IsDoublyEven.mul_dotProduct_eq_sum_hammingNorm_div_four`).
+({forward}`TauCeti.BinaryCode.IsDoublyEven.natCast_hammingNorm_add_div_four`), and its third
+polarization is the parity of the intersection of three supports, the dot product of the
+coordinatewise product of two words with the third
+({forward}`TauCeti.BinaryCode.IsDoublyEven.mul_dotProduct_eq_sum_hammingNorm_div_four`).
 
 The conventions and weight-intersection argument follow Huffman and Pless,
-*Fundamentals of Error-Correcting Codes*, Chapters 1 and 9.
+_Fundamentals of Error-Correcting Codes_, Chapters 1 and 9.
 -/
 
 public section
@@ -98,7 +101,7 @@ product of the two words. -/
 theorem mul_self_dotProduct (x y : ι → ZMod 2) : (x * x) ⬝ᵥ y = x ⬝ᵥ y :=
   Finset.sum_congr rfl fun i _ ↦ (by decide : ∀ a b : ZMod 2, a * a * b = a * b) (x i) (y i)
 
-/-- The coordinates of the `0`/`1` lift of a binary word sum to its weight. -/
+/-- The coordinates of the $`0`/$`1` lift of a binary word sum to its weight. -/
 theorem sum_val_eq_hammingNorm (x : ι → ZMod 2) : ∑ i, (x i).val = hammingNorm x := by
   simp only [hammingNorm, Finset.card_filter]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
@@ -115,9 +118,9 @@ theorem four_dvd_hammingNorm_add_iff {x y : ι → ZMod 2}
   have h := hammingNorm_add_add_two_mul_card_support_inter x y
   omega
 
-/-- In a binary additive code whose nonzero codewords have Hamming weight at least `d`, two
-codewords whose supports both contain `s` are equal whenever the sum of their weights is strictly
-less than `d + 2 * s.card`. -/
+/-- In a binary additive code whose nonzero codewords have Hamming weight at least {lean}`d`, two
+codewords whose supports both contain {lean}`s` are equal whenever the sum of their weights is
+strictly less than {lean}`d + 2 * s.card`. -/
 theorem eq_of_mem_of_hammingNorm_add_lt {S : Type*} [SetLike S (ι → ZMod 2)]
     [AddSubgroupClass S (ι → ZMod 2)] {C : S} {d : ℕ}
     (hd : ∀ z ∈ C, z ≠ 0 → d ≤ hammingNorm z) {x y : ι → ZMod 2} (hx : x ∈ C) (hy : y ∈ C)

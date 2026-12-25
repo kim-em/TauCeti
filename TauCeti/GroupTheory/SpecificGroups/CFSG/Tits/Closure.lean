@@ -8,20 +8,23 @@ module
 public import Mathlib.Algebra.Algebra.ZMod
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Closure
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Tits.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebraic closure for the Tits construction
 
 This file records that the algebraic closure attached to the validated Tits index has
 characteristic two, and equips it with the resulting structure of an algebra over the field of two
-elements. These are the structures through which the index reaches the explicit type-`F₄` carrier
+elements. These are the structures through which the index reaches the explicit type-$`F_4` carrier
 and its exceptional isogeny.
 
 ## Main results
 
-* `TauCeti.TitsLieIndex.charP_closure_two`: the algebraic closure attached to the Tits index has
-  characteristic two.
-* `TauCeti.TitsLieIndex.algebraZModTwo`: the resulting `ZMod 2`-algebra structure.
+* {forward}`TauCeti.TitsLieIndex.charP_closure_two`: the algebraic closure attached to the Tits
+  index has characteristic two.
+* {forward}`TauCeti.TitsLieIndex.algebraZModTwo`: the resulting {lean}`ZMod 2`-algebra structure.
 -/
 
 -- Adapted from `TauCeti.GroupTheory.SpecificGroups.CFSG.ReeG2.Closure`.

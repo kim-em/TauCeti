@@ -10,52 +10,56 @@ public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Transversa
 import all TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Transversal
 import TauCeti.Data.Nat.Bit.Field
 import TauCeti.GroupTheory.GroupAction.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitivity of the permutation model of the third Janko group
 
-The permutation model `TauCeti.Sporadic.J3` of the third Janko group `J₃` acts primitively on its
-`6156` points.
+The permutation model {name}`TauCeti.Sporadic.J3` of the third Janko group $`J_3` acts primitively
+on its $`6156` points.
 
-The points other than `0` are divided into seven sets, of `510`, `1360`, `1360`, `680`, `2040`,
-`85` and `120` points, with the representatives `1`, `2`, `3`, `10`, `12`, `15` and `43`, and the
-stabilizer of the point `0` joins any two points of one set. A block containing `0` and another
-point `x` contains the orbit of `x` under that stabilizer, so it consists of `0` and of all the
-points of some of the seven sets: its size is `1` plus a sum of some of the seven numbers. The
-size of a block of a transitive action divides the degree `6156 = 2² · 3⁴ · 19`, and the only such
-sum doing so is the full one, so the block is everything
-(`MulAction.IsPreprimitive.of_forall_mem_orbit_stabilizer_of_ncard_eq`). Only these inclusions in
-orbits are used. The seven sets are the suborbits of the action of rank eight of `J₃` on the
-cosets of `L₂(16):2`, but that they are different orbits of the stabilizer of `0` is not shown
-here.
+The points other than $`0` are divided into seven sets, of $`510`, $`1360`, $`1360`, $`680`,
+$`2040`, $`85` and $`120` points, with the representatives $`1`, $`2`, $`3`, $`10`, $`12`, $`15` and
+$`43`, and the stabilizer of the point $`0` joins any two points of one set. A block containing $`0`
+and another point $`x` contains the orbit of $`x` under that stabilizer, so it consists of $`0` and
+of all the points of some of the seven sets: its size is $`1` plus a sum of some of the seven
+numbers. The size of a block of a transitive action divides the degree
+$`6156 = 2^2 \cdot 3^4 \cdot 19`, and the only such sum doing so is the full one, so the block is
+everything ({name}`MulAction.IsPreprimitive.of_forall_mem_orbit_stabilizer_of_ncard_eq`). Only these
+inclusions in orbits are used. The seven sets are the suborbits of the action of rank eight of
+$`J_3` on the cosets of $`L_2(16):2`, but that they are different orbits of the stabilizer of $`0`
+is not shown here.
 
 None of the seven sets is an interval in the numbering of the model, so the set of each point is
-recorded in a table. For each point `x` other than `0` there is an explicit word in the elements
-`J3.a * J3.b` and `J3.a * J3.b⁻¹` that fixes `0` and sends the representative of the set of `x` to
-`x`. The `6155` words were found by a breadth-first search on ordered pairs of points, and are
-read with the private evaluation of words of the module
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Transversal`. They are private
-computation data: only their kernel-checked evaluations at two points enter the proofs. Neither
-the order of the model nor its simplicity is asserted here.
+recorded in a table. For each point $`x` other than $`0` there is an explicit word in the elements
+{forward_lean (ns := TauCeti.Sporadic.J3)}`J3.a * J3.b` and
+{forward_lean (ns := TauCeti.Sporadic.J3)}`J3.a * J3.b⁻¹` that fixes $`0` and sends the
+representative of the set of $`x` to $`x`. The $`6155` words were found by a breadth-first search on
+ordered pairs of points, and are read with the private evaluation of words of the module
+{module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Transversal`. They are private
+computation data: only their kernel-checked evaluations at two points enter the proofs. Neither the
+order of the model nor its simplicity is asserted here.
 
 The formalization follows the proof of primitivity of the model of the Held group in the module
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Primitive`, whose construction it adapts to the
-model of `J₃`: a table of the sets of the points, one word in the stabilizer of the point `0` for
-each point, and the count of the points of each set.
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Primitive`, whose construction it
+adapts to the model of $`J_3`: a table of the sets of the points, one word in the stabilizer of the
+point $`0` for each point, and the count of the points of each set.
 
 Primitivity is what the action contributes to the simplicity of the model: a nontrivial normal
 subgroup of a primitive group is transitive, so its order is divisible by the degree.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.J3.instIsPreprimitive`: the model is primitive on its `6156` points.
+* {forward}`TauCeti.Sporadic.J3.instIsPreprimitive`: the model is primitive on its $`6156` points.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the page of `J3`, for the maximal subgroup `L₂(16):2` of index `6156`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/J3/>.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_,
+  version 3, the page of $`J_3`, for the maximal subgroup $`L_2(16):2` of index $`6156`,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/J3/`.
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163,
   Springer, 1996, §1.5, for blocks and primitivity.
 -/
 
@@ -65,11 +69,11 @@ open MulAction
 
 namespace TauCeti.Sporadic.J3
 
-/-! ### The seven sets of points and the words in the stabilizer of the point `0` -/
+/-! ### The seven sets of points and the words in the stabilizer of the point $`0` -/
 
-/-- The table of the sets: field `x` of width `3` is the index, from `0` to `6`, of the set of
-the point `x`, and `0` for the point `0`. Each entry of the list holds `120` consecutive fields,
-the first of them in its lowest three bits, and is one digit in base `2 ^ 360` of the number. -/
+/-- The table of the sets: field $`x` of width $`3` is the index, from $`0` to $`6`, of the set of
+the point $`x`, and $`0` for the point $`0`. Each entry of the list holds $`120` consecutive fields,
+the first of them in its lowest three bits, and is one digit in base $`2^{360}` of the number. -/
 private noncomputable def suborbitTable : ℕ :=
   Nat.ofDigits (2 ^ 360)
     [0x80a00b33191c50a2d229b8d131a49898265b85190c26170c8a4301909ce02a1aa18dc324b12110b1c4c928a440,
@@ -125,10 +129,10 @@ private noncomputable def suborbitTable : ℕ :=
      0x04c24a72145129c8a490c8509105265246943222617a265129391c2a36948019228d871989251a31c8e4509708,
      0x0000000000000000000000000000000000000000000000000000000000000004c94d04c834c721442113c1b48c]
 
-/-- The words for the points `0` to `2053`: each entry of the list holds `13` consecutive words,
-each in a field of `28` bits, the first of them in its lowest bits. A word is stored as in
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Transversal`, its factors one binary
-digit each below a leading digit `1`; the field of the point `0` is unused. -/
+/-- The words for the points $`0` to $`2053`: each entry of the list holds $`13` consecutive words,
+each in a field of $`28` bits, the first of them in its lowest bits. A word is stored as in
+{module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Transversal`, its factors one
+binary digit each below a leading digit $`1`; the field of the point $`0` is unused. -/
 private noncomputable def stabilizerWordsA : List ℕ :=
     [0x00000010617a6d00000010c48fb301ee6110a5f7ea0ca6f070ab84d307ef7600000001000000100000010000000,
      0x02e69ff05ccd5b015046d061041609459aa19bbb34059989769fba3020e5f560e76192000000104481400434df5,
@@ -289,7 +293,7 @@ private noncomputable def stabilizerWordsA : List ℕ :=
      0x1aa63840466c75020fdad0698eb72fd06000ba856d00bee710537ce90728e0509380bd045a3b40bb71e2023c7d6,
      0x038dc60015b47b02323130aa9e0203b95df1dcda8c03efa9600db9d217e8684043953502d747c00c57db02e69ff]
 
-/-- The words for the points `2054` to `4107`, stored as in `stabilizerWordsA`. -/
+/-- The words for the points $`2054` to $`4107`, stored as in {name}`stabilizerWordsA`. -/
 private noncomputable def stabilizerWordsB : List ℕ :=
     [0x0d286b70439b5c0631d880434df508e518205998972dc81a801f34de01160ad026ba611aecbce167cb8c002a5d6,
      0x07e91df007b53f024ed970336c8102de2e4098739821974d73ad8b0e06b6628082275c021afd601f34de005a705,
@@ -450,7 +454,7 @@ private noncomputable def stabilizerWordsB : List ℕ :=
      0x15cfd2b15dcae403c485901ca3c5057869f112176319a434603ea0d512b8cd9030ec9105b8dc401728be12f9403,
      0x2845b380fe292700cd9ef016b23c01a9634003db73000fa46105ca9500db9d209ae734079cf39084c091254bf65]
 
-/-- The words for the points `4108` to `6155`, stored as in `stabilizerWordsA`. -/
+/-- The words for the points $`4108` to $`6155`, stored as in {name}`stabilizerWordsA`. -/
 private noncomputable def stabilizerWordsC : List ℕ :=
     [0x00d4b910a885df002a5d600a4db7053646e031ebe901e1599029424b111fc6b08924dd01080e60d29f77018ac53,
      0x2862b2303a419900b5d0c03706c70138bb0156cf2b061584d18a6a1d0149bdc083e2361e193c33d027a96bb4621,
@@ -611,28 +615,28 @@ private noncomputable def stabilizerWordsC : List ℕ :=
      0x03e69fe040f7be060ea201ebb7d300340a02185d3100012730231d821cf73ad07d00d5077f7e5026ced00c990cb,
      0x0000000000000000000000000000000000000000000bfd6c404481402f4650a0249f5d01e750c07bb565000083f]
 
-/-- The table of the words: field `x` of width `28` is the word for the point `x`. The entries of
-the three lists are the digits in base `2 ^ 364` of the number. -/
+/-- The table of the words: field $`x` of width $`28` is the word for the point $`x`. The entries of
+the three lists are the digits in base $`2^{364}` of the number. -/
 private noncomputable def stabilizerWords : ℕ :=
   Nat.ofDigits (2 ^ 364) (stabilizerWordsA ++ stabilizerWordsB ++ stabilizerWordsC)
 
-/-- The index of the set of a point other than `0`. -/
+/-- The index of the set of a point other than $`0`. -/
 private noncomputable def suborbit (x : Fin 6156) : Fin 7 :=
   Fin.ofNat 7 (Nat.bitField 3 suborbitTable x)
 
 /-- The representatives of the seven sets. -/
 private def suborbitRep (i : Fin 7) : Fin 6156 := ![1, 2, 3, 10, 12, 15, 43] i
 
-/-- The finite check: the word of a point `x` other than `0` fixes `0` and sends the representative
-of the set of `x` to `x`. The points are run through as pairs, which keeps the recursion of the
-check shallow. -/
+/-- The finite check: the word of a point {lean}`x` other than $`0` fixes $`0` and sends the
+representative of the set of {lean}`x` to {lean}`x`. The points are run through as pairs, which
+keeps the recursion of the check shallow. -/
 private theorem word_stabilizerWords_apply : ∀ x : Fin 6156, x ≠ 0 →
     word (Nat.bitField 28 stabilizerWords x) 0 = 0 ∧
       word (Nat.bitField 28 stabilizerWords x) (suborbitRep (suborbit x)) = x :=
   (finProdFinEquiv (m := 76) (n := 81)).forall_congr_right.mp <|
     Prod.forall.mpr (by decide +kernel)
 
-/-- The seven sets have `510`, `1360`, `1360`, `680`, `2040`, `85` and `120` points. -/
+/-- The seven sets have $`510`, $`1360`, $`1360`, $`680`, $`2040`, $`85` and $`120` points. -/
 private theorem ncard_suborbit_eq (i : Fin 7) :
     {x : Fin 6156 | x ≠ 0 ∧ suborbit x = i}.ncard = ![510, 1360, 1360, 680, 2040, 85, 120] i := by
   rw [Set.ncard_eq_toFinset_card', Set.toFinset_ofPred, Finset.card_filter,
@@ -640,7 +644,7 @@ private theorem ncard_suborbit_eq (i : Fin 7) :
   revert i
   decide +kernel
 
-/-- One more than a sum of some of the sizes of the seven sets divides `6156` only for the empty
+/-- One more than a sum of some of the sizes of the seven sets divides $`6156` only for the empty
 sum and for the full sum. -/
 private theorem eq_empty_or_eq_univ_of_dvd : ∀ s : Finset (Fin 7),
     1 + ∑ i ∈ s, ![510, 1360, 1360, 680, 2040, 85, 120] i ∣ 6156 → s = ∅ ∨ s = Finset.univ := by
@@ -648,8 +652,8 @@ private theorem eq_empty_or_eq_univ_of_dvd : ∀ s : Finset (Fin 7),
 
 /-! ### Primitivity -/
 
-/-- Every point other than `0` lies in the orbit of the representative of its set under the
-stabilizer of `0`. -/
+/-- Every point other than $`0` lies in the orbit of the representative of its set under the
+stabilizer of $`0`. -/
 private theorem mem_orbit_suborbitRep {x : Fin 6156} (hx : x ≠ 0) :
     x ∈ orbit (stabilizer J3 (0 : Fin 6156)) (suborbitRep (suborbit x)) := by
   obtain ⟨h0, hw⟩ := word_stabilizerWords_apply x hx
@@ -658,7 +662,7 @@ private theorem mem_orbit_suborbitRep {x : Fin 6156} (hx : x ≠ 0) :
   · rw [Subgroup.mk_smul, Equiv.Perm.smul_def, h0]
   · rw [Subgroup.mk_smul, Subgroup.mk_smul, Equiv.Perm.smul_def, hw]
 
-/-- **The permutation model of the third Janko group is primitive** on its `6156` points. -/
+/-- *The permutation model of the third Janko group is primitive* on its $`6156` points. -/
 instance instIsPreprimitive : IsPreprimitive J3 (Fin 6156) :=
   IsPreprimitive.of_forall_mem_orbit_stabilizer_of_ncard_eq 0 suborbit suborbitRep _
     (fun _ ↦ mem_orbit_suborbitRep) ncard_suborbit_eq fun s hs ↦ by

@@ -9,43 +9,47 @@ public import TauCeti.InformationTheory.Coding.Bounds.Singleton
 public import TauCeti.InformationTheory.Coding.EuclideanDual
 public import TauCeti.InformationTheory.Coding.InformationSet
 import TauCeti.InformationTheory.Hamming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximum distance separable codes
 
-A linear code of length `n`, dimension `k` and minimum distance `d` satisfies the Singleton bound
-`k + d ≤ n + 1` (`TauCeti.finrank_add_hammingMinDist_le`). It is *maximum distance separable*
-(MDS) when equality holds. The zero code has `k = d = 0` and is not MDS.
+A linear code of length $`n`, dimension $`k` and minimum distance $`d` satisfies the Singleton bound
+$`k + d \le n + 1` ({name}`TauCeti.finrank_add_hammingMinDist_le`). It is _maximum distance
+separable_ (MDS) when equality holds. The zero code has $`k = d = 0` and is not MDS.
 
-A nonzero code is MDS exactly when every nonzero codeword has weight greater than `n - k`. Over a
-field it is MDS exactly when every set of `k` coordinates is an information set: a set of `k`
+A nonzero code is MDS exactly when every nonzero codeword has weight greater than $`n - k`. Over a
+field it is MDS exactly when every set of $`k` coordinates is an information set: a set of $`k`
 coordinates fails to be one precisely when some nonzero codeword vanishes on it. The Euclidean
-dual of an MDS code of dimension `k < n` is again MDS. If a nonzero dual word `y` had weight at
-most `k`, its support would extend to an information set `s` of `k` coordinates, and a codeword
-equal to `1` at one point of the support of `y` and to `0` on the rest of `s` would have nonzero
-dot product with `y`.
+dual of an MDS code of dimension $`k < n` is again MDS. If a nonzero dual word $`y` had weight at
+most $`k`, its support would extend to an information set $`s` of $`k` coordinates, and a codeword
+equal to $`1` at one point of the support of $`y` and to $`0` on the rest of $`s` would have nonzero
+dot product with $`y`.
 
 ## Main definitions
 
-* `TauCeti.IsMDS C`: the linear code `C` attains the Singleton bound.
+* {forward}`TauCeti.IsMDS` $`C`: the linear code $`C` attains the Singleton bound.
 
 ## Main results
 
-* `TauCeti.isMDS_iff_card_add_one_le`: a code is MDS exactly when `n + 1 ≤ k + d`.
-* `TauCeti.IsMDS.ne_bot`: an MDS code is nonzero.
-* `TauCeti.isMDS_iff_forall_hammingNorm`: a nonzero code is MDS exactly when every nonzero
-  codeword has weight greater than `n - k`.
-* `TauCeti.isMDS_iff_forall_isInformationSet`: a nonzero code over a field is MDS exactly when
-  every set of `k` coordinates is an information set.
-* `TauCeti.IsMDS.euclideanDual`: the Euclidean dual of an MDS code of dimension `k < n` is MDS.
-* `TauCeti.isMDS_euclideanDual_iff`: for `0 < k < n` a code is MDS exactly when its Euclidean
-  dual is.
+* {forward}`TauCeti.isMDS_iff_card_add_one_le`: a code is MDS exactly when $`n + 1 \le k + d`.
+* {forward}`TauCeti.IsMDS.ne_bot`: an MDS code is nonzero.
+* {forward}`TauCeti.isMDS_iff_forall_hammingNorm`: a nonzero code is MDS exactly when every nonzero
+  codeword has weight greater than $`n - k`.
+* {forward}`TauCeti.isMDS_iff_forall_isInformationSet`: a nonzero code over a field is MDS exactly
+  when every set of $`k` coordinates is an information set.
+* {forward}`TauCeti.IsMDS.euclideanDual`: the Euclidean dual of an MDS code of dimension $`k < n` is
+  MDS.
+* {forward}`TauCeti.isMDS_euclideanDual_iff`: for $`0 < k < n` a code is MDS exactly when its
+  Euclidean dual is.
 
 ## References
 
-* V. Guruswami, A. Rudra and M. Sudan, *Essential Coding Theory*, Definition 5.3.1 and
+* V. Guruswami, A. Rudra and M. Sudan, _Essential Coding Theory_, Definition 5.3.1 and
   Proposition 5.3.3.
-* F. J. MacWilliams and N. J. A. Sloane, *The Theory of Error-Correcting Codes*, North-Holland,
+* F. J. MacWilliams and N. J. A. Sloane, _The Theory of Error-Correcting Codes_, North-Holland,
   1977, Chapter 11 (the information-set characterization and the dual of an MDS code).
 -/
 
@@ -59,9 +63,9 @@ section Semiring
 
 variable {R ι : Type*} [Semiring R] [Fintype ι] [DecidableEq R] {C : LinearCode R ι}
 
-/-- A linear code of length `n`, rank `k` and minimum distance `d` is *maximum distance separable*
-(MDS) when it attains the Singleton bound: `k + d = n + 1`. The zero code has `k = d = 0` and is
-not MDS. -/
+/-- A linear code of length $`n`, rank $`k` and minimum distance $`d` is _maximum distance
+separable_ (MDS) when it attains the Singleton bound: $`k + d = n + 1`. The zero code has
+$`k = d = 0` and is not MDS. -/
 def IsMDS (C : LinearCode R ι) : Prop :=
   Module.finrank R C + (C : Set (ι → R)).hammingMinDist = Fintype.card ι + 1
 
@@ -70,12 +74,12 @@ theorem isMDS_def :
     IsMDS C ↔ Module.finrank R C + (C : Set (ι → R)).hammingMinDist = Fintype.card ι + 1 :=
   Iff.rfl
 
-/-- By the Singleton bound, a code is MDS exactly when `n + 1 ≤ k + d`. -/
+/-- By the Singleton bound, a code is MDS exactly when $`n + 1 \le k + d`. -/
 theorem isMDS_iff_card_add_one_le [StrongRankCondition R] :
     IsMDS C ↔ Fintype.card ι + 1 ≤ Module.finrank R C + (C : Set (ι → R)).hammingMinDist :=
   ⟨Eq.ge, (finrank_add_hammingMinDist_le C).antisymm⟩
 
-/-- The minimum distance of an MDS code of length `n` and rank `k` is `n + 1 - k`. -/
+/-- The minimum distance of an MDS code of length $`n` and rank $`k` is $`n + 1 - k`. -/
 theorem IsMDS.hammingMinDist_eq (h : IsMDS C) :
     (C : Set (ι → R)).hammingMinDist = Fintype.card ι + 1 - Module.finrank R C := by
   rw [isMDS_def] at h
@@ -98,8 +102,8 @@ section Ring
 variable {R ι : Type*} [Ring R] [StrongRankCondition R] [Fintype ι] [DecidableEq R]
   {C : LinearCode R ι}
 
-/-- A nonzero linear code of length `n` and rank `k` is MDS exactly when every nonzero codeword
-has weight greater than `n - k`. -/
+/-- A nonzero linear code of length $`n` and rank $`k` is MDS exactly when every nonzero codeword
+has weight greater than $`n - k`. -/
 theorem isMDS_iff_forall_hammingNorm (hC : C ≠ ⊥) :
     IsMDS C ↔ ∀ x ∈ C, x ≠ 0 → Fintype.card ι + 1 ≤ Module.finrank R C + hammingNorm x := by
   have hE : C.toAddSubgroup ≠ ⊥ := (Submodule.toAddSubgroup_eq_bot (p := C)).not.2 hC
@@ -113,7 +117,7 @@ section Field
 
 variable {F ι : Type*} [Field F] [Fintype ι] [DecidableEq F] {C : LinearCode F ι}
 
-/-- In an MDS code of dimension `k`, every set of `k` coordinates is an information set. -/
+/-- In an MDS code of dimension $`k`, every set of $`k` coordinates is an information set. -/
 theorem IsMDS.isInformationSet (h : IsMDS C) {s : Set ι} (hs : s.ncard = Module.finrank F C) :
     IsInformationSet C s := by
   rw [isInformationSet_iff_forall_eq_zero_of_ncard_eq hs]
@@ -127,7 +131,7 @@ theorem IsMDS.isInformationSet (h : IsMDS C) {s : Set ι} (hs : s.ncard = Module
   have := card_filter_eq_zero_add_hammingNorm x
   omega
 
-/-- A nonzero linear code of dimension `k` is MDS exactly when every set of `k` coordinates is an
+/-- A nonzero linear code of dimension $`k` is MDS exactly when every set of $`k` coordinates is an
 information set. -/
 theorem isMDS_iff_forall_isInformationSet (hC : C ≠ ⊥) :
     IsMDS C ↔ ∀ s : Set ι, s.ncard = Module.finrank F C → IsInformationSet C s := by
@@ -142,7 +146,7 @@ theorem isMDS_iff_forall_isInformationSet (hC : C ≠ ⊥) :
   exact hx0 <| (isInformationSet_iff_forall_eq_zero_of_ncard_eq hs).1 (h _ hs) x hx
     fun i hi ↦ (Finset.mem_filter.1 (hzt hi)).2
 
-/-- The Euclidean dual of an MDS code of length `n` and dimension `k < n` is MDS. -/
+/-- The Euclidean dual of an MDS code of length $`n` and dimension $`k < n` is MDS. -/
 theorem IsMDS.euclideanDual (h : IsMDS C) (hk : Module.finrank F C < Fintype.card ι) :
     IsMDS C.euclideanDual := by
   classical
@@ -176,7 +180,7 @@ theorem IsMDS.euclideanDual (h : IsMDS C) (hk : Module.finrank F C < Fintype.car
     · simp [hxj j (hTs hj), hji]
   · simp
 
-/-- A linear code of length `n` and dimension `0 < k < n` is MDS exactly when its Euclidean dual
+/-- A linear code of length $`n` and dimension $`0 < k < n` is MDS exactly when its Euclidean dual
 is MDS. -/
 theorem isMDS_euclideanDual_iff (hk₀ : 0 < Module.finrank F C)
     (hk : Module.finrank F C < Fintype.card ι) :

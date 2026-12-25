@@ -10,6 +10,9 @@ public import TauCeti.InformationTheory.Coding.Equivalence
 public import TauCeti.InformationTheory.Coding.EuclideanDual
 public import TauCeti.InformationTheory.Coding.Puncture.Basic
 public import TauCeti.InformationTheory.Coding.Reindex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euclidean duals of derived codes
@@ -19,15 +22,16 @@ constructions: puncturing, shortening, direct sums, reindexing, and linear (in p
 monomial) equivalences of the coordinate space, and compares the automorphism groups of a code
 and of its dual.
 
-For a set `s` of *retained* coordinates, puncturing and shortening are exchanged by duality:
-`(puncture C s)^⊥ = shorten C^⊥ s` and `(shorten C s)^⊥ = puncture C^⊥ s`. The dual of a direct
-sum is the direct sum of the duals. A linear equivalence of the coordinate space acts on the
-dual through its contragredient for the dot product. The contragredient of a monomial
-transformation which rescales coordinates by units `u` rescales by the inverse units `u⁻¹` and
-relabels the coordinates in the same way; in particular, monomially (respectively permutation)
-equivalent codes have monomially (respectively permutation) equivalent duals, and a coordinate
-permutation preserves self-orthogonality and self-duality. A direct sum is self-orthogonal
-(respectively self-dual) exactly when both summands are.
+For a set $`s` of _retained_ coordinates, puncturing and shortening are exchanged by duality:
+$`(\operatorname{puncture}(C, s))^{\perp} = \operatorname{shorten}(C^{\perp}, s)` and
+$`(\operatorname{shorten}(C, s))^{\perp} = \operatorname{puncture}(C^{\perp}, s)`. The dual of a
+direct sum is the direct sum of the duals. A linear equivalence of the coordinate space acts on the
+dual through its contragredient for the dot product. The contragredient of a monomial transformation
+which rescales coordinates by units $`u` rescales by the inverse units $`u^{-1}` and relabels the
+coordinates in the same way; in particular, monomially (respectively permutation) equivalent codes
+have monomially (respectively permutation) equivalent duals, and a coordinate permutation preserves
+self-orthogonality and self-duality. A direct sum is self-orthogonal (respectively self-dual)
+exactly when both summands are.
 
 Taking contragredients carries the monomial automorphisms of a code to those of its dual, and
 fixes every coordinate permutation. Over a field, where the dual of the dual is the code itself,
@@ -36,23 +40,25 @@ monomial automorphism groups.
 
 ## Main statements
 
-* `TauCeti.euclideanDual_puncture`, `TauCeti.euclideanDual_shorten`: duality exchanges
-  puncturing and shortening.
-* `Submodule.euclideanDual_directSum`: the dual of a direct sum.
-* `Submodule.isSelfDual_directSum_iff`: a direct sum is self-dual exactly when both summands are.
-* `TauCeti.euclideanDual_reindex`: duality commutes with a change of coordinates.
-* `Submodule.euclideanDual_map_linearEquiv`: the dual of the image of a code under a linear
+* {forward}`TauCeti.euclideanDual_puncture`, {forward}`TauCeti.euclideanDual_shorten`: duality
+  exchanges puncturing and shortening.
+* {forward}`Submodule.euclideanDual_directSum`: the dual of a direct sum.
+* {forward}`Submodule.isSelfDual_directSum_iff`: a direct sum is self-dual exactly when both
+  summands are.
+* {forward}`TauCeti.euclideanDual_reindex`: duality commutes with a change of coordinates.
+* {forward}`Submodule.euclideanDual_map_linearEquiv`: the dual of the image of a code under a linear
   equivalence is the image of the dual under the contragredient.
-* `TauCeti.euclideanDual_map_monomialEquiv`: the contragredient action of a monomial
+* {forward}`TauCeti.euclideanDual_map_monomialEquiv`: the contragredient action of a monomial
   transformation on the dual.
-* `TauCeti.permutationAut_euclideanDual`: a code and its dual have the same permutation
+* {forward}`TauCeti.permutationAut_euclideanDual`: a code and its dual have the same permutation
   automorphisms.
-* `TauCeti.mem_monomialAut_euclideanDual_iff`, `TauCeti.monomialAutEquivEuclideanDual`: taking
-  contragredients identifies the monomial automorphism groups of a code and of its dual.
+* {forward}`TauCeti.mem_monomialAut_euclideanDual_iff`,
+  {forward}`TauCeti.monomialAutEquivEuclideanDual`: taking contragredients identifies the monomial
+  automorphism groups of a code and of its dual.
 
 ## References
 
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
   Press, 2003, Sections 1.5, 1.6 and 1.7.
 -/
 
@@ -157,13 +163,13 @@ theorem euclideanDual_shorten (C : LinearCode F ι) :
 
 variable [DecidableEq ι]
 
-/-- The Euclidean dual of the code punctured at `i` is the dual shortened at `i`. -/
+/-- The Euclidean dual of the code punctured at {lean}`i` is the dual shortened at {lean}`i`. -/
 @[simp]
 theorem euclideanDual_punctureAt (C : LinearCode F ι) (i : ι) :
     euclideanDual (punctureAt C i) = shortenAt (euclideanDual C) i := by
   rw [punctureAt_def, shortenAt_def, euclideanDual_puncture]
 
-/-- The Euclidean dual of the code shortened at `i` is the dual punctured at `i`. -/
+/-- The Euclidean dual of the code shortened at {lean}`i` is the dual punctured at {lean}`i`. -/
 @[simp]
 theorem euclideanDual_shortenAt (C : LinearCode F ι) (i : ι) :
     euclideanDual (shortenAt C i) = punctureAt (euclideanDual C) i := by

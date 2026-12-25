@@ -14,55 +14,67 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 -- Private: `fin_cases` is used only inside proofs.
 import Mathlib.Tactic.FinCases
 import TauCeti.GroupTheory.Abelianization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Heisenberg group over a ring
 
-The **Heisenberg group** `HeisenbergGroup R` over a ring `R` is the group of unipotent
-upper triangular `3 × 3` matrices over `R`, written in the coordinates `(x, y, z)` of the strictly
-upper triangle, so that
+The *Heisenberg group* {forward_lean (ns := TauCeti.HeisenbergGroup)}`HeisenbergGroup R` over a ring
+$`R` is the group of unipotent upper triangular $`3 \times 3` matrices over $`R`, written in the
+coordinates $`(x, y, z)` of the strictly upper triangle, so that
 
-  `(x, y, z) * (x', y', z') = (x + x', y + y', z + z' + x * y')`.
+  $`(x, y, z) \cdot (x', y', z') = (x + x', y + y', z + z' + x \cdot y')`.
 
-It is nilpotent of class at most two: every commutator lies on the `z`-axis, which is central, and
-the commutator of `(x, y, z)` and `(x', y', z')` is `(0, 0, x * y' - x' * y)`. Every element of the
-`z`-axis is such a commutator, so the commutator subgroup is the `z`-axis and the abelianization is
-the additive group `R × R`, through `(x, y, z) ↦ (x, y)`. Over a ring of
-characteristic `p` the `p`-th power of every element lies on the `z`-axis as well, so the second
-term of the lower `p`-central series is trivial. Over `𝔽_p`, for a prime `p`, the group is
-nonabelian of order `p ^ 3`, hence the smallest nonabelian `p`-group, and has `p`-class exactly
-two; it detects brackets in the degree-one graded piece of the lower `p`-series of a free pro-`p`
-group.
+It is nilpotent of class at most two: every commutator lies on the
+{forward (full := TauCeti.HeisenbergGroup.z)}`z`-axis, which is central, and the commutator of
+$`(x, y, z)` and $`(x', y', z')` is $`(0, 0, x \cdot y' - x' \cdot y)`. Every element of the
+{forward (full := TauCeti.HeisenbergGroup.z)}`z`-axis is such a commutator, so the commutator
+subgroup is the {forward (full := TauCeti.HeisenbergGroup.z)}`z`-axis and the abelianization is the
+additive group $`R \times R`, through $`(x, y, z) \mapsto (x, y)`. Over a ring of characteristic
+$`p` the $`p`-th power of every element lies on the
+{forward (full := TauCeti.HeisenbergGroup.z)}`z`-axis as well, so the second term of the lower
+$`p`-central series is trivial. Over $`\mathbb{F}_p`, for a prime $`p`, the group is nonabelian of
+order $`p^3`, hence the smallest nonabelian $`p`-group, and has $`p`-class exactly two; it detects
+brackets in the degree-one graded piece of the lower $`p`-series of a free pro-$`p` group.
 
 ## Main definitions
 
-* `TauCeti.HeisenbergGroup`: the Heisenberg group over a ring, with its group structure.
-* `TauCeti.HeisenbergGroup.zAxis`: the central subgroup of elements `(0, 0, z)`.
-* `TauCeti.HeisenbergGroup.map`: the homomorphism induced by a ring homomorphism, with
-  `map_id` and `map_comp`; it is injective or surjective along with the ring homomorphism
-  (`map_injective`, `map_surjective`).
-* `TauCeti.HeisenbergGroup.toMatrix`: the unipotent upper triangular matrix
-  `!![1, x, z; 0, 1, y; 0, 0, 1]` of `(x, y, z)`, an injective monoid homomorphism
-  (`TauCeti.HeisenbergGroup.toMatrix_injective`).
-* `TauCeti.HeisenbergGroup.projXY`: the projection `(x, y, z) ↦ (x, y)` onto `R × R`.
-* `TauCeti.HeisenbergGroup.abelianizationMulEquiv`: the abelianization is `R × R`.
-* `TauCeti.HeisenbergGroup.opMulEquiv`: over a commutative ring, the group is isomorphic to its
-  opposite by `(x, y, z) ↦ (x, y, x * y - z)`.
+* {forward}`TauCeti.HeisenbergGroup`: the Heisenberg group over a ring, with its group structure.
+* {forward}`TauCeti.HeisenbergGroup.zAxis`: the central subgroup of elements $`(0, 0, z)`.
+* {forward}`TauCeti.HeisenbergGroup.map`: the homomorphism induced by a ring homomorphism, with
+  {forward (full := TauCeti.HeisenbergGroup.map_id)}`map_id` and
+  {forward (full := TauCeti.HeisenbergGroup.map_comp)}`map_comp`; it is injective or surjective
+  along with the ring homomorphism
+  ({forward (full := TauCeti.HeisenbergGroup.map_injective)}`map_injective`,
+  {forward (full := TauCeti.HeisenbergGroup.map_surjective)}`map_surjective`).
+* {forward}`TauCeti.HeisenbergGroup.toMatrix`: the unipotent upper triangular matrix
+  {forward_lean}`!![1, x, z; 0, 1, y; 0, 0, 1]` of $`(x, y, z)`, an injective monoid homomorphism
+  ({forward}`TauCeti.HeisenbergGroup.toMatrix_injective`).
+* {forward}`TauCeti.HeisenbergGroup.projXY`: the projection $`(x, y, z) \mapsto (x, y)` onto
+  $`R \times R`.
+* {forward}`TauCeti.HeisenbergGroup.abelianizationMulEquiv`: the abelianization is $`R \times R`.
+* {forward}`TauCeti.HeisenbergGroup.opMulEquiv`: over a commutative ring, the group is isomorphic to
+  its opposite by $`(x, y, z) \mapsto (x, y, x \cdot y - z)`.
 
 ## Main results
 
-* `TauCeti.HeisenbergGroup.commutatorElement_eq`: the commutator formula.
-* `TauCeti.HeisenbergGroup.center_eq_zAxis`: the centre is the `z`-axis.
-* `TauCeti.HeisenbergGroup.commutator_eq_zAxis`: the commutator subgroup is the `z`-axis.
-* The Heisenberg group is nilpotent (`Group.IsNilpotent` instance).
-* `TauCeti.HeisenbergGroup.pow_eq`: the power formula
-  `(x, y, z) ^ n = (n • x, n • y, n • z + (n choose 2) • (x * y))`.
-* `TauCeti.HeisenbergGroup.pLowerCentralSeries_top_two_eq_bot`: over a ring of characteristic
-  `p`, the second term of the lower `p`-central series is trivial.
-* `TauCeti.HeisenbergGroup.isPGroup_zmod`: over `ZMod p` the Heisenberg group is a `p`-group.
-* `TauCeti.HeisenbergGroup.pairwise_commute_map_of_commutatorElement_eq_pow`: over a ring of
-  characteristic `n ≠ 0`, a homomorphism from a group with torsion-free abelianization sends a
-  solution of `⁅x, y⁆ = z ^ n` to pairwise commuting elements.
+* {forward}`TauCeti.HeisenbergGroup.commutatorElement_eq`: the commutator formula.
+* {forward}`TauCeti.HeisenbergGroup.center_eq_zAxis`: the centre is the
+  {forward (full := TauCeti.HeisenbergGroup.z)}`z`-axis.
+* {forward}`TauCeti.HeisenbergGroup.commutator_eq_zAxis`: the commutator subgroup is the
+  {forward (full := TauCeti.HeisenbergGroup.z)}`z`-axis.
+* The Heisenberg group is nilpotent ({name}`Group.IsNilpotent` instance).
+* {forward}`TauCeti.HeisenbergGroup.pow_eq`: the power formula
+  $`(x, y, z)^n = (n \cdot x, n \cdot y, n \cdot z + \binom{n}{2} \cdot (x y))`.
+* {forward}`TauCeti.HeisenbergGroup.pLowerCentralSeries_top_two_eq_bot`: over a ring of
+  characteristic $`p`, the second term of the lower $`p`-central series is trivial.
+* {forward}`TauCeti.HeisenbergGroup.isPGroup_zmod`: over {forward_lean}`ZMod p` the Heisenberg group
+  is a $`p`-group.
+* {forward}`TauCeti.HeisenbergGroup.pairwise_commute_map_of_commutatorElement_eq_pow`: over a ring
+  of characteristic $`n \ne 0`, a homomorphism from a group with torsion-free abelianization sends a
+  solution of $`[x, y] = z^n` to pairwise commuting elements.
 -/
 
 public section
@@ -72,23 +84,23 @@ open scoped commutatorElement Matrix
 
 namespace TauCeti
 
-/-- The **Heisenberg group** over a ring `R`: triples `(x, y, z)` with the
-multiplication `(x, y, z) * (x', y', z') = (x + x', y + y', z + z' + x * y')`, the group of
-unipotent upper triangular `3 × 3` matrices in the coordinates of the strictly upper triangle. -/
+/-- The *Heisenberg group* over a ring {lean}`R`: triples $`(x, y, z)` with the multiplication
+$`(x, y, z) \cdot (x', y', z') = (x + x', y + y', z + z' + x \cdot y')`, the group of unipotent
+upper triangular $`3 \times 3` matrices in the coordinates of the strictly upper triangle. -/
 @[ext]
 structure HeisenbergGroup (R : Type*) where
-  /-- The `(1, 2)` matrix entry. -/
+  /-- The $`(1, 2)` matrix entry. -/
   x : R
-  /-- The `(2, 3)` matrix entry. -/
+  /-- The $`(2, 3)` matrix entry. -/
   y : R
-  /-- The `(1, 3)` matrix entry. -/
+  /-- The $`(1, 3)` matrix entry. -/
   z : R
 
 namespace HeisenbergGroup
 
 variable {R : Type*}
 
-/-- The Heisenberg group is the product `R × R × R` as a type. -/
+/-- The Heisenberg group is the product $`R \times R \times R` as a type. -/
 def equivProd : HeisenbergGroup R ≃ R × R × R where
   toFun a := (a.x, a.y, a.z)
   invFun a := ⟨a.1, a.2.1, a.2.2⟩
@@ -112,8 +124,8 @@ instance [Finite R] : Finite (HeisenbergGroup R) := Finite.of_equiv _ equivProd.
 /-- The Heisenberg group over a countable ring is countable. -/
 instance [Countable R] : Countable (HeisenbergGroup R) := equivProd.injective.countable
 
-/-- The Heisenberg group over `R` has cardinality `(Nat.card R) ^ 3`; over `𝔽_p` its order is
-`p ^ 3`. -/
+/-- The Heisenberg group over {lean}`R` has cardinality {lean}`(Nat.card R) ^ 3`; over
+$`\mathbb{F}_p` its order is $`p^3`. -/
 theorem card_eq : Nat.card (HeisenbergGroup R) = Nat.card R ^ 3 := by
   rw [Nat.card_congr equivProd, Nat.card_prod, Nat.card_prod]
   ring
@@ -140,13 +152,14 @@ instance : Group (HeisenbergGroup R) where
   mul_one a := by ext <;> simp
   inv_mul_cancel a := by ext <;> simp
 
-/-- **The commutator formula**: `⁅(x, y, z), (x', y', z')⁆ = (0, 0, x * y' - x' * y)`. -/
+/-- *The commutator formula*: $`[(x, y, z), (x', y', z')] = (0, 0, x y' - x' y)`. -/
 theorem commutatorElement_eq (a b : HeisenbergGroup R) :
     ⁅a, b⁆ = ⟨0, 0, a.x * b.y - b.x * a.y⟩ := by
   ext <;> simp [commutatorElement_def, add_mul]
   abel
 
-/-- **The power formula**: `(x, y, z) ^ n = (n • x, n • y, n • z + (n choose 2) • (x * y))`. -/
+/-- *The power formula*:
+$`(x, y, z)^n = (n \cdot x, n \cdot y, n \cdot z + \binom{n}{2} \cdot (x y))`. -/
 theorem pow_eq (a : HeisenbergGroup R) (n : ℕ) :
     a ^ n = ⟨n • a.x, n • a.y, n • a.z + n.choose 2 • (a.x * a.y)⟩ := by
   induction n with
@@ -156,7 +169,7 @@ theorem pow_eq (a : HeisenbergGroup R) (n : ℕ) :
     ext <;> simp [add_smul, nsmul_eq_mul, mul_assoc]
     abel
 
-/-- The **`z`-axis** `{(0, 0, z)}`, a central subgroup. -/
+/-- The *{name}`z`-axis* $`\{(0, 0, z)\}`, a central subgroup. -/
 def zAxis : Subgroup (HeisenbergGroup R) where
   carrier := {a | a.x = 0 ∧ a.y = 0}
   mul_mem' := by
@@ -170,34 +183,34 @@ def zAxis : Subgroup (HeisenbergGroup R) where
 @[simp]
 theorem mem_zAxis_iff {a : HeisenbergGroup R} : a ∈ zAxis ↔ a.x = 0 ∧ a.y = 0 := Iff.rfl
 
-/-- The `z`-axis is central. -/
+/-- The {name}`z`-axis is central. -/
 theorem zAxis_le_center : zAxis ≤ center (HeisenbergGroup R) := by
   rintro a ⟨hax, hay⟩
   rw [Subgroup.mem_center_iff]
   intro b
   ext <;> simp [hax, hay, add_comm]
 
-/-- **The centre of the Heisenberg group is the `z`-axis**: an element commuting with `(0, 1, 0)`
-and `(1, 0, 0)` has `x = 0` and `y = 0`. -/
+/-- *The centre of the Heisenberg group is the {name}`z`-axis*: an element commuting with
+$`(0, 1, 0)` and $`(1, 0, 0)` has $`x = 0` and $`y = 0`. -/
 theorem center_eq_zAxis : center (HeisenbergGroup R) = zAxis := by
   refine le_antisymm (fun a ha ↦ ⟨?_, ?_⟩) zAxis_le_center
   · simpa using congrArg z (Subgroup.mem_center_iff.mp ha ⟨0, 1, 0⟩)
   · simpa using (congrArg z (Subgroup.mem_center_iff.mp ha ⟨1, 0, 0⟩)).symm
 
-/-- Every commutator lies on the `z`-axis: the Heisenberg group is nilpotent of class at most
+/-- Every commutator lies on the {name}`z`-axis: the Heisenberg group is nilpotent of class at most
 two. -/
 theorem commutatorElement_mem_zAxis (a b : HeisenbergGroup R) : ⁅a, b⁆ ∈ zAxis := by
   rw [commutatorElement_eq]
   exact ⟨rfl, rfl⟩
 
-/-- The commutator of an element of the `z`-axis with any element is trivial. -/
+/-- The commutator of an element of the {name}`z`-axis with any element is trivial. -/
 theorem commutatorElement_eq_one_of_mem_zAxis {a : HeisenbergGroup R} (ha : a ∈ zAxis)
     (b : HeisenbergGroup R) : ⁅a, b⁆ = 1 :=
   commutatorElement_eq_one_iff_mul_comm.mpr
     ((Subgroup.mem_center_iff.mp (zAxis_le_center ha) b).symm)
 
-/-- A ring homomorphism `f : R →+* S` induces the group homomorphism
-`HeisenbergGroup R →* HeisenbergGroup S` applying `f` to each coordinate. -/
+/-- A ring homomorphism {lean}`f : R →+* S` induces the group homomorphism
+{lean}`HeisenbergGroup R →* HeisenbergGroup S` applying {lean}`f` to each coordinate. -/
 def map {S : Type*} [Ring S] (f : R →+* S) : HeisenbergGroup R →* HeisenbergGroup S where
   toFun a := ⟨f a.x, f a.y, f a.z⟩
   map_one' := by ext <;> simp
@@ -234,8 +247,9 @@ theorem map_injective {S : Type*} [Ring S] {f : R →+* S} (hf : Function.Inject
   simp only [map_apply, mk.injEq] at h
   exact HeisenbergGroup.ext (hf h.1) (hf h.2.1) (hf h.2.2)
 
-/-- The **unipotent upper triangular matrix** `!![1, x, z; 0, 1, y; 0, 0, 1]` of `(x, y, z)`. The
-group law of the Heisenberg group is the matrix product, so this is a monoid homomorphism. -/
+/-- The *unipotent upper triangular matrix*
+{forward_lean (ns := TauCeti)}`!![1, x, z; 0, 1, y; 0, 0, 1]` of $`(x, y, z)`. The group law of the
+Heisenberg group is the matrix product, so this is a monoid homomorphism. -/
 def toMatrix : HeisenbergGroup R →* Matrix (Fin 3) (Fin 3) R where
   toFun a := !![1, a.x, a.z; 0, 1, a.y; 0, 0, 1]
   map_one' := by
@@ -268,8 +282,8 @@ theorem toMatrix_injective : Function.Injective (toMatrix : HeisenbergGroup R �
 
 /-! ### The commutator subgroup and the abelianization -/
 
-/-- **The commutator subgroup of the Heisenberg group is its `z`-axis**: every commutator lies on
-the `z`-axis, and `(0, 0, c)` is the commutator of `(c, 0, 0)` and `(0, 1, 0)`. -/
+/-- *The commutator subgroup of the Heisenberg group is its {name}`z`-axis*: every commutator lies
+on the {name}`z`-axis, and $`(0, 0, c)` is the commutator of $`(c, 0, 0)` and $`(0, 1, 0)`. -/
 theorem commutator_eq_zAxis : commutator (HeisenbergGroup R) = zAxis := by
   refine le_antisymm (commutator_le.mpr fun a _ b _ ↦ commutatorElement_mem_zAxis a b)
     fun a ha ↦ ?_
@@ -280,8 +294,9 @@ theorem commutator_eq_zAxis : commutator (HeisenbergGroup R) = zAxis := by
   rw [← h]
   exact commutator_mem_commutator (Subgroup.mem_top _) (Subgroup.mem_top _)
 
-/-- The projection `(x, y, z) ↦ (x, y)` of the Heisenberg group onto the additive group `R × R`,
-written multiplicatively. Its kernel is the `z`-axis (`TauCeti.HeisenbergGroup.ker_projXY`). -/
+/-- The projection $`(x, y, z) \mapsto (x, y)` of the Heisenberg group onto the additive group
+$`R \times R`, written multiplicatively. Its kernel is the {name}`z`-axis
+({forward}`TauCeti.HeisenbergGroup.ker_projXY`). -/
 def projXY : HeisenbergGroup R →* Multiplicative (R × R) where
   toFun a := .ofAdd (a.x, a.y)
   map_one' := rfl
@@ -291,18 +306,18 @@ def projXY : HeisenbergGroup R →* Multiplicative (R × R) where
 theorem projXY_apply (a : HeisenbergGroup R) : projXY a = .ofAdd (a.x, a.y) :=
   (rfl)
 
-/-- The kernel of the projection `(x, y, z) ↦ (x, y)` is the `z`-axis. -/
+/-- The kernel of the projection $`(x, y, z) \mapsto (x, y)` is the {name}`z`-axis. -/
 theorem ker_projXY : (projXY : HeisenbergGroup R →* _).ker = zAxis := by
   ext a
   simp [MonoidHom.mem_ker, Prod.ext_iff]
 
-/-- **The Heisenberg group is nilpotent**: the kernel of the projection onto the abelian group
-`R × R` is the central `z`-axis. -/
+/-- *The Heisenberg group is nilpotent*: the kernel of the projection onto the abelian group
+$`R \times R` is the central {name}`z`-axis. -/
 instance : Group.IsNilpotent (HeisenbergGroup R) :=
   isNilpotent_of_ker_le_center projXY (ker_projXY.trans_le zAxis_le_center)
 
-/-- **The abelianization of the Heisenberg group** is the additive group `R × R`, through the
-projection `(x, y, z) ↦ (x, y)`. -/
+/-- *The abelianization of the Heisenberg group* is the additive group $`R \times R`, through the
+projection $`(x, y, z) \mapsto (x, y)`. -/
 def abelianizationMulEquiv : Group.Abelianization (HeisenbergGroup R) ≃* Multiplicative (R × R) :=
   (QuotientGroup.quotientMulEquivOfEq (commutator_eq_zAxis.trans ker_projXY.symm)).trans
     (QuotientGroup.quotientKerEquivOfRightInverse (projXY : HeisenbergGroup R →* _)
@@ -320,7 +335,8 @@ theorem abelianizationMulEquiv_symm_apply (v : Multiplicative (R × R)) :
   (rfl)
 
 /-- The Heisenberg group over a commutative ring is isomorphic to its opposite group by
-`(x, y, z) ↦ (x, y, x * y - z)`, an anti-automorphism fixing the first two coordinates. -/
+$`(x, y, z) \mapsto (x, y, x \cdot y - z)`, an anti-automorphism fixing the first two coordinates.
+-/
 def opMulEquiv {R : Type*} [CommRing R] : HeisenbergGroup R ≃* (HeisenbergGroup R)ᵐᵒᵖ where
   toFun a := .op ⟨a.x, a.y, a.x * a.y - a.z⟩
   invFun a := ⟨a.unop.x, a.unop.y, a.unop.x * a.unop.y - a.unop.z⟩
@@ -342,25 +358,28 @@ section CharP
 
 variable (p : ℕ) [CharP R p]
 
-/-- In characteristic `p`, the `p`-th power of every element lies on the `z`-axis. -/
+/-- In characteristic {lean}`p`, the {lean}`p`-th power of every element lies on the {name}`z`-axis.
+-/
 theorem pow_char_mem_zAxis (a : HeisenbergGroup R) : a ^ p ∈ zAxis := by
   rw [pow_eq, mem_zAxis_iff]
   simp [nsmul_eq_mul, CharP.cast_eq_zero]
 
-/-- In characteristic `p`, the `p`-th power of an element of the `z`-axis is trivial. -/
+/-- In characteristic {lean}`p`, the {lean}`p`-th power of an element of the {name}`z`-axis is
+trivial. -/
 theorem pow_char_eq_one_of_mem_zAxis {a : HeisenbergGroup R} (ha : a ∈ zAxis) : a ^ p = 1 := by
   obtain ⟨hax, hay⟩ := mem_zAxis_iff.mp ha
   rw [pow_eq]
   ext <;> simp [hax, hay, nsmul_eq_mul, CharP.cast_eq_zero]
 
-/-- In characteristic `p`, the first term of the lower `p`-central series lies on the `z`-axis. -/
+/-- In characteristic {lean}`p`, the first term of the lower {lean}`p`-central series lies on the
+{name}`z`-axis. -/
 theorem pLowerCentralSeries_top_one_le_zAxis :
     (⊤ : Subgroup (HeisenbergGroup R)).pLowerCentralSeries p 1 ≤ zAxis :=
   Subgroup.pLowerCentralSeries_succ_le_iff.mpr
     ⟨fun a _ => pow_char_mem_zAxis p a, fun a _ b _ => commutatorElement_mem_zAxis a b⟩
 
-/-- **The Heisenberg group has `p`-class at most two** in characteristic `p`: the second term of
-its lower `p`-central series is trivial. -/
+/-- *The Heisenberg group has {lean}`p`-class at most two* in characteristic {lean}`p`: the second
+term of its lower {lean}`p`-central series is trivial. -/
 theorem pLowerCentralSeries_top_two_eq_bot :
     (⊤ : Subgroup (HeisenbergGroup R)).pLowerCentralSeries p 2 = ⊥ := by
   refine le_bot_iff.mp (Subgroup.pLowerCentralSeries_succ_le_iff.mpr ⟨fun a ha => ?_, ?_⟩)
@@ -373,7 +392,7 @@ theorem pLowerCentralSeries_top_two_eq_bot :
 end CharP
 
 /-- In a group with torsion-free abelianization, every homomorphism to the Heisenberg group over a
-ring of characteristic `n ≠ 0` sends a solution of `⁅x, y⁆ = z ^ n` to pairwise commuting
+ring of characteristic $`n \ne 0` sends a solution of $`[x, y] = z^n` to pairwise commuting
 elements. -/
 theorem pairwise_commute_map_of_commutatorElement_eq_pow {n : ℕ} [CharP R n] (hn : n ≠ 0)
     {G : Type*} [Group G] [IsMulTorsionFree (Group.Abelianization G)] {x y z : G}
@@ -394,7 +413,8 @@ theorem pairwise_commute_map_of_commutatorElement_eq_pow {n : ℕ} [CharP R n] (
     rw [← map_commutatorElement, h, map_pow, pow_char_eq_one_of_mem_zAxis n hπz]
   simp [Set.pairwise_insert, hxy, hxz, hyz, hxy.symm, hxz.symm, hyz.symm]
 
-/-- The Heisenberg group over `ZMod p` is a `p`-group; for `p > 0` it has order `p ^ 3`. -/
+/-- The Heisenberg group over {lean}`ZMod p` is a {lean}`p`-group; for $`p > 0` it has order $`p^3`.
+-/
 theorem isPGroup_zmod (p : ℕ) : IsPGroup p (HeisenbergGroup (ZMod p)) :=
   IsPGroup.of_card (n := 3) (by rw [card_eq, Nat.card_zmod])
 

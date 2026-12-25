@@ -7,29 +7,33 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.Sporadic.Suzuki.Perfect
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Perfectness of the permutation model of `Suz`
+# Perfectness of the permutation model of {forward_lean (ns := TauCeti.Sporadic)}`Suz`
 
-The permutation model `TauCeti.Sporadic.Suz` of the sporadic Suzuki group on `1782` points is
-perfect, because the exact presented group `TauCeti.SporadicName.Suz.Group` is
-(`TauCeti.Sporadic.isPerfect_group_Suz`) and maps onto it
-(`TauCeti.Sporadic.exists_surjective_Suz`). Neither the order of the model nor the injectivity of
-that map is used.
+The permutation model {name}`TauCeti.Sporadic.Suz` of the sporadic Suzuki group on $`1782` points is
+perfect, because the exact presented group {lean}`TauCeti.SporadicName.Suz.Group` is
+({name}`TauCeti.Sporadic.isPerfect_group_Suz`) and maps onto it
+({name}`TauCeti.Sporadic.exists_surjective_Suz`). Neither the order of the model nor the injectivity
+of that map is used.
 
-The argument is that of `TauCeti.Sporadic.isPerfect_McL` in
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.McLaughlin.Perfect`.
+The argument is that of
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.McLaughlin.Perfect")}`TauCeti.Sporadic.isPerfect_McL`
+in {module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.McLaughlin.Perfect`.
 
 ## Main results
 
-* `TauCeti.Sporadic.isPerfect_Suz`: the permutation model on `1782` points is perfect.
+* {forward}`TauCeti.Sporadic.isPerfect_Suz`: the permutation model on $`1782` points is perfect.
 -/
 
 public section
 
 namespace TauCeti.Sporadic
 
-/-- The permutation model of the sporadic Suzuki group on `1782` points is perfect. -/
+/-- The permutation model of the sporadic Suzuki group on $`1782` points is perfect. -/
 instance isPerfect_Suz : Group.IsPerfect Suz := by
   obtain ⟨f, hf⟩ := exists_surjective_Suz
   exact Group.IsPerfect.ofSurjective hf

@@ -9,6 +9,8 @@ public import TauCeti.InformationTheory.Coding.EuclideanDual
 public import Mathlib.InformationTheory.Hamming
 public import Mathlib.Algebra.Field.ZMod
 
+set_option doc.verso true
+
 /-!
 # Weight divisibility for ternary codes
 

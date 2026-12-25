@@ -10,46 +10,50 @@ public import TauCeti.InformationTheory.Hamming.Ball
 import Mathlib.Algebra.Field.ZMod
 import TauCeti.InformationTheory.Hamming
 import TauCeti.LinearAlgebra.Matrix.VecMulFiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gilbert–Varshamov bounds
 
-Consider codes of words of length `n` over an alphabet of `q` letters, and write `V_q(n, r)` for
-the volume of a Hamming ball of radius `r` (`Nat.hammingBallVolume`). For every `r` there is a code
-whose distinct words are at Hamming distance more than `r` and which has at least `q^n / V_q(n, r)`
-words. A code that is maximal among those with this separation covers with radius `r`: every word
-is within distance `r` of one of its words, since otherwise the word could be added. The balls of
-radius `r` about its words then cover all `q^n` words, so `q^n ≤ |C| · V_q(n, r)`; this counting
-step is the sphere-covering bound.
+Consider codes of words of length $`n` over an alphabet of $`q` letters, and write $`V_q(n, r)` for
+the volume of a Hamming ball of radius $`r` ({name}`Nat.hammingBallVolume`). For every $`r` there is
+a code whose distinct words are at Hamming distance more than $`r` and which has at least
+$`q^n / V_q(n, r)` words. A code that is maximal among those with this separation covers with radius
+$`r`: every word is within distance $`r` of one of its words, since otherwise the word could be
+added. The balls of radius $`r` about its words then cover all $`q^n` words, so
+$`q^n \le |C| \cdot V_q(n, r)`; this counting step is the sphere-covering bound.
 
-Over a finite field with `q` elements, if `(q^k - 1) · V_q(n, r) < q^n`, some linear code of
-dimension `k` has all its nonzero words of weight more than `r`. For a fixed nonzero message `m`,
-the word `m ᵥ* G` is equidistributed as `G` runs over the `k × n` matrices
-(`Matrix.card_filter_vecMul_mem`), so at most
-`(q^k - 1) q^((k - 1) n) V_q(n, r)` matrices send some nonzero message to a word of weight at
-most `r`. That is fewer than all `q^(k n)` matrices, and any other matrix generates a code as
-required.
+Over a finite field with $`q` elements, if $`(q^k - 1) \cdot V_q(n, r) < q^n`, some linear code of
+dimension $`k` has all its nonzero words of weight more than $`r`. For a fixed nonzero message $`m`,
+the word $`m G` (the vector–matrix product {name}`Matrix.vecMul`) is equidistributed as $`G` runs
+over the $`k \times n` matrices ({name}`Matrix.card_filter_vecMul_mem`), so at most
+$`(q^k - 1) q^{(k - 1) n} V_q(n, r)` matrices send some nonzero message to a word of weight at most
+$`r`. That is fewer than all $`q^{k n}` matrices, and any other matrix generates a code as required.
 
 ## Main results
 
-* `Finset.card_pow_card_le_card_mul_hammingBallVolume`: the sphere-covering bound. If every word
-  is within distance `r` of a word of a code `C`, then `q^n ≤ |C| · V_q(n, r)`.
-* `TauCeti.exists_card_mul_hammingBallVolume_ge`: the Gilbert–Varshamov bound. For every `r` there
-  is a code `C` whose distinct words are at distance more than `r` and with
-  `q^n ≤ |C| · V_q(n, r)`.
-* `TauCeti.exists_linearCode_finrank_eq`: the Gilbert–Varshamov bound for linear codes. Over a
-  finite field with `q` elements, if `(q^k - 1) · V_q(n, r) < q^n`, some linear code of dimension
-  `k` has all its nonzero words of weight more than `r`.
+* {forward}`Finset.card_pow_card_le_card_mul_hammingBallVolume`: the sphere-covering bound. If every
+  word is within distance $`r` of a word of a code $`C`, then $`q^n \le |C| \cdot V_q(n, r)`.
+* {forward}`TauCeti.exists_card_mul_hammingBallVolume_ge`: the Gilbert–Varshamov bound. For every
+  $`r` there is a code $`C` whose distinct words are at distance more than $`r` and with
+  $`q^n \le |C| \cdot V_q(n, r)`.
+* {forward}`TauCeti.exists_linearCode_finrank_eq`: the Gilbert–Varshamov bound for linear codes.
+  Over a finite field with $`q` elements, if $`(q^k - 1) \cdot V_q(n, r) < q^n`, some linear code of
+  dimension $`k` has all its nonzero words of weight more than $`r`.
 
-The binary bound for lengths `m ≥ 8` and radius `⌊m / 8⌋` used in nonparametric estimation is
-`TauCeti.exists_finset_varshamovGilbert`, in `TauCeti.InformationTheory.Hamming.VarshamovGilbert`.
+The binary bound for lengths $`m \ge 8` and radius $`\lfloor m / 8\rfloor` used in nonparametric
+estimation is
+{name (scope := "TauCeti.InformationTheory.Hamming.VarshamovGilbert")}`TauCeti.exists_finset_varshamovGilbert`,
+in {module -checked}`TauCeti.InformationTheory.Hamming.VarshamovGilbert`.
 
 ## References
 
-* V. Guruswami, A. Rudra and M. Sudan, *Essential Coding Theory*, Lemma 4.2.2 and §4.2.1; the
+* V. Guruswami, A. Rudra and M. Sudan, _Essential Coding Theory_, Lemma 4.2.2 and §4.2.1; the
   proof of Theorem 4.2.1 in §4.2.2.
-* E. N. Gilbert, *A comparison of signalling alphabets*, Bell System Technical Journal 31 (1952).
-* R. R. Varshamov, *Estimate of the number of signals in error correcting codes*, Doklady
+* E. N. Gilbert, _A comparison of signalling alphabets_, Bell System Technical Journal 31 (1952).
+* R. R. Varshamov, _Estimate of the number of signals in error correcting codes_, Doklady
   Akademii Nauk SSSR 117 (1957).
 -/
 
@@ -61,8 +65,8 @@ variable {ι α : Type*} [Fintype ι] [Fintype α] [DecidableEq α]
 
 namespace Finset
 
-/-- **The sphere-covering bound.** If every word of length `n` over an alphabet of `q` letters is
-within Hamming distance `r` of a word of `C`, then `q^n ≤ |C| · V_q(n, r)`. -/
+/-- *The sphere-covering bound.* If every word of length $`n` over an alphabet of $`q` letters is
+within Hamming distance {lean}`r` of a word of {lean}`C`, then $`q^n \le |C| \cdot V_q(n, r)`. -/
 theorem card_pow_card_le_card_mul_hammingBallVolume (C : Finset (ι → α)) (r : ℕ)
     (hC : ∀ y, ∃ x ∈ C, hammingDist y x ≤ r) :
     Fintype.card α ^ Fintype.card ι ≤
@@ -80,9 +84,9 @@ end Finset
 
 namespace TauCeti
 
-/-- **The Gilbert–Varshamov bound.** For every radius `r` there is a code of words of length `n`
-over an alphabet of `q` letters whose distinct words are at Hamming distance more than `r` and
-which has `q^n ≤ |C| · V_q(n, r)`. -/
+/-- *The Gilbert–Varshamov bound.* For every radius {lean}`r` there is a code of words of length
+$`n` over an alphabet of $`q` letters whose distinct words are at Hamming distance more than
+{lean}`r` and which has $`q^n \le |C| \cdot V_q(n, r)`. -/
 theorem exists_card_mul_hammingBallVolume_ge (r : ℕ) :
     ∃ C : Finset (ι → α),
       Fintype.card α ^ Fintype.card ι ≤
@@ -101,9 +105,9 @@ open Matrix
 
 variable {F : Type*} [Field F] [DecidableEq F]
 
-/-- **The Gilbert–Varshamov bound for linear codes.** Over a finite field with `q` elements, if
-`(q^k - 1) · V_q(n, r) < q^n`, then some linear code of length `n` and dimension `k` has all its
-nonzero words of weight more than `r`. -/
+/-- *The Gilbert–Varshamov bound for linear codes.* Over a finite field with $`q` elements, if
+$`(q^k - 1) \cdot V_q(n, r) < q^n`, then some linear code of length $`n` and dimension {lean}`k` has
+all its nonzero words of weight more than {lean}`r`. -/
 theorem exists_linearCode_finrank_eq [Finite F] {k r : ℕ}
     (h : (Nat.card F ^ k - 1) * (Nat.card F).hammingBallVolume (Fintype.card ι) r <
       Nat.card F ^ Fintype.card ι) :

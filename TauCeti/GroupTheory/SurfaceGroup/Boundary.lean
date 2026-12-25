@@ -11,42 +11,46 @@ public import TauCeti.GroupTheory.SurfaceGroup.Free
 import Mathlib.GroupTheory.Perm.Fin
 import TauCeti.GroupTheory.FreeGroup.Centralizer
 import TauCeti.GroupTheory.SurfaceGroup.LowGenus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary elements of surface groups have infinite order
 
-Let `S±(g, m)` be one of the surface groups of `TauCeti.GroupTheory.SurfaceGroup.Basic`, with
-peripheral elements `p₁, …, p_m`. Each `pⱼ` is represented by a loop around a boundary circle of
-the compact surface, and the boundary subgroup it generates is infinite cyclic, except on the disc
-`S⁺(0, 1)`, where the defining relation reads `p₁ = 1`. Equivalently, unless the surface is a
-disc, every boundary map `ℤ → S±(g, m)`, `n ↦ pⱼ ^ n`, is injective. This holds for every surface
-with boundary other than the disc, including those of Euler characteristic zero (the annulus and
-the Möbius band), and it is what makes the boundary subgroups usable as the infinite cyclic edge
-groups along which surface groups are cut and glued into amalgams and HNN extensions.
+Let $`S\pm(g, m)` be one of the surface groups of {module}`TauCeti.GroupTheory.SurfaceGroup.Basic`,
+with peripheral elements $`p_1, \ldots, p_m`. Each $`p_j` is represented by a loop around a boundary
+circle of the compact surface, and the boundary subgroup it generates is infinite cyclic, except on
+the disc $`S^+(0, 1)`, where the defining relation reads $`p_1 = 1`. Equivalently, unless the
+surface is a disc, every boundary map $`\mathbb{Z} \to S\pm(g, m)`, $`n \mapsto p_j^n`, is
+injective. This holds for every surface with boundary other than the disc, including those of Euler
+characteristic zero (the annulus and the Möbius band), and it is what makes the boundary subgroups
+usable as the infinite cyclic edge groups along which surface groups are cut and glued into amalgams
+and HNN extensions.
 
 A surface group with nonempty boundary is free
-(`TauCeti.SurfaceGroup.Orientable.instIsFreeGroupSucc`), and free groups are torsion-free, so
-every nontrivial element has infinite order; a boundary element `pⱼ` is nontrivial unless the
+({name}`TauCeti.SurfaceGroup.Orientable.instIsFreeGroupSucc`), and free groups are torsion-free, so
+every nontrivial element has infinite order; a boundary element $`p_j` is nontrivial unless the
 surface is the disc.
 
 ## Main results
 
-* `TauCeti.SurfaceGroup.Orientable.not_isOfFinOrder_peripheral` and
-  `TauCeti.SurfaceGroup.Nonorientable.not_isOfFinOrder_peripheral`: the peripheral elements of
-  `S⁺(g, m)` and `S⁻(g, m)` have infinite order unless `g = 0` and `m = 1`.
-* `TauCeti.SurfaceGroup.Orientable.isOfFinOrder_peripheral_iff` and
-  `TauCeti.SurfaceGroup.Nonorientable.isOfFinOrder_peripheral_iff`: a peripheral element has
-  finite order exactly on the disc.
-* `TauCeti.SurfaceGroup.Orientable.zpowersHom_peripheral_injective` and
-  `TauCeti.SurfaceGroup.Nonorientable.zpowersHom_peripheral_injective`: the boundary maps
-  `ℤ → S±(g, m)` are injective unless the surface is the disc; so are the boundary maps of the
-  opposite orientation, `n ↦ pⱼ ^ (-n)`
-  (`TauCeti.SurfaceGroup.Orientable.zpowersHom_inv_peripheral_injective` and
-  `TauCeti.SurfaceGroup.Nonorientable.zpowersHom_inv_peripheral_injective`).
+* {forward}`TauCeti.SurfaceGroup.Orientable.not_isOfFinOrder_peripheral` and
+  {forward}`TauCeti.SurfaceGroup.Nonorientable.not_isOfFinOrder_peripheral`: the peripheral elements
+  of $`S^+(g, m)` and $`S^-(g, m)` have infinite order unless $`g = 0` and $`m = 1`.
+* {forward}`TauCeti.SurfaceGroup.Orientable.isOfFinOrder_peripheral_iff` and
+  {forward}`TauCeti.SurfaceGroup.Nonorientable.isOfFinOrder_peripheral_iff`: a peripheral element
+  has finite order exactly on the disc.
+* {forward}`TauCeti.SurfaceGroup.Orientable.zpowersHom_peripheral_injective` and
+  {forward}`TauCeti.SurfaceGroup.Nonorientable.zpowersHom_peripheral_injective`: the boundary maps
+  $`\mathbb{Z} \to S\pm(g, m)` are injective unless the surface is the disc; so are the boundary
+  maps of the opposite orientation, $`n \mapsto p_j^{-n}`
+  ({forward}`TauCeti.SurfaceGroup.Orientable.zpowersHom_inv_peripheral_injective` and
+  {forward}`TauCeti.SurfaceGroup.Nonorientable.zpowersHom_inv_peripheral_injective`).
 
 ## References
 
-* V. Guirardel, G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §5.1.1
+* V. Guirardel, G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §5.1.1
   (for a compact hyperbolic surface, the boundary subgroups are the fundamental groups of the
   boundary circles, infinite cyclic) and §5.1.2 (cyclic splittings dual to simple closed curves).
 -/
@@ -63,8 +67,8 @@ namespace Orientable
 
 variable {g m : ℕ}
 
-/-- **Boundary elements have infinite order.** Unless the surface is the disc `S⁺(0, 1)`, every
-peripheral element `pⱼ` of the orientable surface group `S⁺(g, m)` has infinite order. -/
+/-- *Boundary elements have infinite order.* Unless the surface is the disc $`S^+(0, 1)`, every
+peripheral element $`p_j` of the orientable surface group $`S^+(g, m)` has infinite order. -/
 theorem not_isOfFinOrder_peripheral (h : g ≠ 0 ∨ m ≠ 1) (j : Fin m) :
     ¬IsOfFinOrder (peripheral g m j) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero j.pos.ne'
@@ -87,8 +91,8 @@ theorem not_isOfFinOrder_peripheral (h : g ≠ 0 ∨ m ≠ 1) (j : Fin m) :
       simp [Finset.prod_mul_distrib]
     simpa [hk.symm] using congrArg (lift _ _ _ hw) hj
 
-/-- A peripheral element of the orientable surface group `S⁺(g, m)` has finite order exactly
-when the surface is the disc `S⁺(0, 1)`, where `p₁ = 1`. -/
+/-- A peripheral element of the orientable surface group $`S^+(g, m)` has finite order exactly
+when the surface is the disc $`S^+(0, 1)`, where $`p_1 = 1`. -/
 @[simp]
 theorem isOfFinOrder_peripheral_iff (j : Fin m) :
     IsOfFinOrder (peripheral g m j) ↔ g = 0 ∧ m = 1 := by
@@ -97,16 +101,16 @@ theorem isOfFinOrder_peripheral_iff (j : Fin m) :
   -- The disc group `S⁺(0, 1)` is trivial.
   exact isOfFinOrder_of_finite _
 
-/-- Unless the surface is the disc, the boundary map `ℤ → S⁺(g, m)`, `n ↦ pⱼ ^ n`, is
-injective. -/
+/-- Unless the surface is the disc, the boundary map $`\mathbb{Z} \to S^+(g, m)`,
+$`n \mapsto p_j^n`, is injective. -/
 theorem zpowersHom_peripheral_injective (h : g ≠ 0 ∨ m ≠ 1) (j : Fin m) :
     Function.Injective (zpowersHom (Orientable g m) (peripheral g m j)) := fun x y hxy ↦
   Multiplicative.toAdd.injective <|
     injective_zpow_iff_not_isOfFinOrder.2 (not_isOfFinOrder_peripheral h j) <| by
       simpa using hxy
 
-/-- Unless the surface is the disc, the boundary map `ℤ → S⁺(g, m)` of the opposite orientation,
-`n ↦ pⱼ ^ (-n)`, is injective. -/
+/-- Unless the surface is the disc, the boundary map $`\mathbb{Z} \to S^+(g, m)` of the opposite
+orientation, $`n \mapsto p_j^{-n}`, is injective. -/
 theorem zpowersHom_inv_peripheral_injective (h : g ≠ 0 ∨ m ≠ 1) (j : Fin m) :
     Function.Injective (zpowersHom (Orientable g m) (peripheral g m j)⁻¹) := fun x y hxy ↦
   Multiplicative.toAdd.injective <| injective_zpow_iff_not_isOfFinOrder.2
@@ -118,8 +122,8 @@ namespace Nonorientable
 
 variable {g m : ℕ}
 
-/-- **Boundary elements have infinite order.** Unless `g = 0` and `m = 1` (the presentation of
-the disc), every peripheral element `pⱼ` of the nonorientable surface group `S⁻(g, m)` has
+/-- *Boundary elements have infinite order.* Unless $`g = 0` and $`m = 1` (the presentation of
+the disc), every peripheral element $`p_j` of the nonorientable surface group $`S^-(g, m)` has
 infinite order. -/
 theorem not_isOfFinOrder_peripheral (h : g ≠ 0 ∨ m ≠ 1) (j : Fin m) :
     ¬IsOfFinOrder (peripheral g m j) := by
@@ -141,8 +145,8 @@ theorem not_isOfFinOrder_peripheral (h : g ≠ 0 ∨ m ≠ 1) (j : Fin m) :
       simp [Finset.prod_mul_distrib]
     simpa [hk.symm] using congrArg (lift _ _ hw) hj
 
-/-- A peripheral element of `S⁻(g, m)` has finite order exactly when `g = 0` and `m = 1`, where
-the presentation is that of the disc and `p₁ = 1`. -/
+/-- A peripheral element of $`S^-(g, m)` has finite order exactly when $`g = 0` and $`m = 1`, where
+the presentation is that of the disc and $`p_1 = 1`. -/
 @[simp]
 theorem isOfFinOrder_peripheral_iff (j : Fin m) :
     IsOfFinOrder (peripheral g m j) ↔ g = 0 ∧ m = 1 := by
@@ -153,15 +157,16 @@ theorem isOfFinOrder_peripheral_iff (j : Fin m) :
     simpa [nonorientableWord_def, Fin.fin_one_eq_zero j] using nonorientableWord_c_peripheral 0 1
   exact this ▸ IsOfFinOrder.one
 
-/-- Unless `g = 0` and `m = 1`, the boundary map `ℤ → S⁻(g, m)`, `n ↦ pⱼ ^ n`, is injective. -/
+/-- Unless $`g = 0` and $`m = 1`, the boundary map $`\mathbb{Z} \to S^-(g, m)`, $`n \mapsto p_j^n`,
+is injective. -/
 theorem zpowersHom_peripheral_injective (h : g ≠ 0 ∨ m ≠ 1) (j : Fin m) :
     Function.Injective (zpowersHom (Nonorientable g m) (peripheral g m j)) := fun x y hxy ↦
   Multiplicative.toAdd.injective <|
     injective_zpow_iff_not_isOfFinOrder.2 (not_isOfFinOrder_peripheral h j) <| by
       simpa using hxy
 
-/-- Unless `g = 0` and `m = 1`, the boundary map `ℤ → S⁻(g, m)` of the opposite orientation,
-`n ↦ pⱼ ^ (-n)`, is injective. -/
+/-- Unless $`g = 0` and $`m = 1`, the boundary map $`\mathbb{Z} \to S^-(g, m)` of the opposite
+orientation, $`n \mapsto p_j^{-n}`, is injective. -/
 theorem zpowersHom_inv_peripheral_injective (h : g ≠ 0 ∨ m ≠ 1) (j : Fin m) :
     Function.Injective (zpowersHom (Nonorientable g m) (peripheral g m j)⁻¹) := fun x y hxy ↦
   Multiplicative.toAdd.injective <| injective_zpow_iff_not_isOfFinOrder.2

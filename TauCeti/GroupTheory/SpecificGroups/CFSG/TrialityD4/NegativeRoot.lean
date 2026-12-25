@@ -7,23 +7,28 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TrialityD4.Basic
 
+set_option doc.verso true
+
 /-!
 # Negative simple roots of the triality Steinberg map
 
-On the tripled D₄ carrier, triality sends the negative simple root subgroup at `i` to the one
-at `σ i`, for the native source-node cycle `σ = (0 2 3)`. The Steinberg composite sends its
-additive parameter `u` to `u^q`, with `q` the small-field parameter. The node action here is the
+On the tripled D₄ carrier, triality sends the negative simple root subgroup at $`i` to the one at
+$`\sigma i`, for the native source-node cycle $`\sigma = (0 2 3)`. The Steinberg composite sends its
+additive parameter $`u` to $`u^q`, with $`q` the small-field parameter. The node action here is the
 forward permutation, not the inverse permutation used for character pullback.
 
-These equations complement the positive-root equations in `TrialityD4.Basic`, supplying both
-signs for root-compatible Steinberg comparisons. They specialize the existing signed-root
-triality and Frobenius equations of `D4Tripled`, retaining its 24-dimensional carrier and the
-native rank identification. No ambient-group comparison is assumed or asserted.
+These equations complement the positive-root equations in
+{module}`TauCeti.GroupTheory.SpecificGroups.CFSG.TrialityD4.Basic`, supplying both signs for
+root-compatible Steinberg comparisons. They specialize the existing signed-root triality and
+Frobenius equations {name}`TauCeti.D4Tripled.trialityPoints_rootSubgroupPoints` and
+{name}`TauCeti.D4Tripled.frobenius_rootSubgroupPoints` of the tripled D₄ construction, retaining
+its 24-dimensional carrier and the native rank identification. No ambient-group
+comparison is assumed or asserted.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.2 and 14.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 10–11.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.2 and 14.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 10–11.
 -/
 
 public section
@@ -46,8 +51,8 @@ theorem graphAut_rootSubgroupPoints_inr :
     diagramPerm_toGraphTwistedIndex]
   simp only [finCongr, Equiv.coe_fn_mk, Fin.cast_cast, Fin.cast_eq_self]
 
-/-- The `³D₄(q)` Steinberg map applies the selected forward triality cycle to negative simple
-roots and raises their additive parameters to the small-field order `q`. -/
+/-- The $`{}^3D_4(q)` Steinberg map applies the selected forward triality cycle to negative simple
+roots and raises their additive parameters to the small-field order $`q`. -/
 @[simp]
 theorem steinberg_rootSubgroupPoints_inr :
     d.steinberg (D4Tripled.rootSubgroupPoints (.inr j) d.val.Closure u) =

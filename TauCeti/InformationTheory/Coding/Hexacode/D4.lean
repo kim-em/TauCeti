@@ -7,26 +7,29 @@ module
 
 public import TauCeti.InformationTheory.Coding.D4
 public import TauCeti.InformationTheory.Coding.Hexacode.WeightEnumerator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The hexacode in the `D₄` discriminant alphabet
+# The hexacode in the $`D_4` discriminant alphabet
 
-The hexacode has only weights `0`, `4`, and `6`, so its image in six copies of the `D₄`
+The hexacode has only weights $`0`, $`4`, and $`6`, so its image in six copies of the $`D_4`
 discriminant alphabet is quadratic-isotropic. Its cardinality makes it a Lagrangian both in the
 quaternary model and in the actual discriminant module.
 
 ## Main declarations
 
-* `TauCeti.Hexacode.isIsotropic_typeD4`: isotropy in the quaternary coordinate alphabet.
-* `TauCeti.Hexacode.isLagrangian_typeD4`: the hexacode is a quadratic Lagrangian there.
-* `TauCeti.Hexacode.isLagrangian_codeInTypeD4Discriminant`: the transported hexacode is a
-  quadratic Lagrangian in six copies of the `D₄` discriminant group.
+* {forward}`TauCeti.Hexacode.isIsotropic_typeD4`: isotropy in the quaternary coordinate alphabet.
+* {forward}`TauCeti.Hexacode.isLagrangian_typeD4`: the hexacode is a quadratic Lagrangian there.
+* {forward}`TauCeti.Hexacode.isLagrangian_codeInTypeD4Discriminant`: the transported hexacode is a
+  quadratic Lagrangian in six copies of the $`D_4` discriminant group.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §3 and
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §3 and
   Chapter 7, §§8–9.
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Example 1.3.4.
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Example 1.3.4.
 -/
 
 public section
@@ -42,8 +45,8 @@ namespace Hexacode
 variable (hF : Nat.card F = 4) {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
 include hF hω
 
-/-- The hexacode is quadratic-isotropic in the `D₄` coordinate alphabet, since its weights
-`0, 4, 6` are even. -/
+/-- The hexacode is quadratic-isotropic in the $`D_4` coordinate alphabet, since its weights
+$`0, 4, 6` are even. -/
 theorem isIsotropic_typeD4 :
     ((typeD4QuaternaryQuadraticModule hF).coordinatePower (Fin 6)).IsIsotropic
       (code ω).toAddSubgroup := by
@@ -55,7 +58,7 @@ theorem isIsotropic_typeD4 :
       (Nat.card_eq_fintype_card.symm.trans hF) hω hx with h | h | h <;>
     rw [h] <;> norm_num
 
-/-- **The hexacode is a quadratic Lagrangian in the `D₄` coordinate alphabet.** -/
+/-- *The hexacode is a quadratic Lagrangian in the $`D_4` coordinate alphabet.* -/
 theorem isLagrangian_typeD4 :
     ((typeD4QuaternaryQuadraticModule hF).coordinatePower (Fin 6)).IsLagrangian
       (code ω).toAddSubgroup := by
@@ -65,9 +68,9 @@ theorem isLagrangian_typeD4 :
   rw [hcard, Nat.card_pi, Finset.prod_const, Finset.card_univ, Fintype.card_fin, hF]
   norm_num
 
-/-- **The hexacode, transported to six copies of the actual `D₄` discriminant group, is a
-quadratic-isotropic Lagrangian subgroup.** The coordinate identification may use either root of
-`X² + X + 1`, independently of the root defining the hexacode. -/
+/-- *The hexacode, transported to six copies of the actual $`D_4` discriminant group, is a
+quadratic-isotropic Lagrangian subgroup.* The coordinate identification may use either root of
+$`X^2 + X + 1`, independently of the root defining the hexacode. -/
 theorem isLagrangian_codeInTypeD4Discriminant {ω' : F} (hω' : ω' ^ 2 + ω' + 1 = 0) :
     (((checkerboardLattice 4).discriminantQuadraticModule
         (isEven_checkerboardLattice 4)).coordinatePower (Fin 6)).IsLagrangian

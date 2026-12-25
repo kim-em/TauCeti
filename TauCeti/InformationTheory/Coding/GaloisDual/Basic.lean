@@ -8,26 +8,31 @@ module
 public import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois duals of linear codes
 
 A code is a submodule of a finite coordinate space. Its Galois dual uses the form
-`h(x,y) = ∑ i, x i * σ (y i)`, with a specified semiring automorphism `σ`. A generator
-matrix becomes a parity-check matrix for the dual after applying `σ.symm` entrywise;
-for involutive `σ`, this is `σ` itself. Over a field, the dimensions of a code and its dual
-add to the length. Galois duality with `σ` and with `σ.symm` form a Galois connection with
-the order dual (`RingEquiv.galoisDual_gc`); over a field they are mutually inverse, so
-`σ.galoisDual` is an inclusion-reversing bijection of codes (`RingEquiv.galoisDualOrderIso`). For
-involutive `σ`, this is Hermitian double duality.
-The field need not be finite.
+$`h(x,y) = \sum_{i} x(i) \cdot \sigma(y(i))`, with a specified semiring automorphism $`\sigma`. A
+generator matrix becomes a parity-check matrix for the dual after applying $`\sigma^{-1}` entrywise;
+for involutive $`\sigma`, this is $`\sigma` itself. Over a field, the dimensions of a code and its
+dual add to the length. Galois duality with $`\sigma` and with $`\sigma^{-1}` form a Galois
+connection with the order dual ({forward}`RingEquiv.galoisDual_gc`); over a field they are mutually
+inverse, so {forward}`RingEquiv.galoisDual` with $`\sigma` is an inclusion-reversing bijection of
+codes ({forward}`RingEquiv.galoisDualOrderIso`). For involutive $`\sigma`, this is Hermitian double
+duality. The field need not be finite.
 
-The API is in `RingEquiv`: use `σ.galoisDual C`, or `RingEquiv.galoisDual σ C`.
+The API is in {name}`RingEquiv`: the dual of $`C` is {forward}`RingEquiv.galoisDual` applied to
+$`\sigma` and $`C`, usually written with dot notation on $`\sigma`.
 
-The matrix convention is row generators (`range G.vecMulLinear`) and column syndromes
-(`ker H.mulVecLin`). In particular, omitting the conjugation can compute a different dual.
+The matrix convention is row generators (the range of {name}`Matrix.vecMulLinear` of $`G`) and
+column syndromes (the kernel of {name}`Matrix.mulVecLin` of $`H`). In particular, omitting the
+conjugation can compute a different dual.
 
-The conventions follow Huffman and Pless, *Fundamentals of Error-Correcting Codes*,
+The conventions follow Huffman and Pless, _Fundamentals of Error-Correcting Codes_,
 §§1.3–1.4.
 -/
 
@@ -57,8 +62,9 @@ theorem mem_galoisDual (σ : R ≃+* R) (C : Submodule R (ι → R)) (y : ι →
   simp [galoisDual]
 
 variable (ι) in
-/-- Galois duality with `σ` and with `σ.symm` form a Galois connection between codes and codes
-ordered by reverse inclusion: `D ≤ galoisDual σ C` exactly when `C ≤ galoisDual σ.symm D`. -/
+/-- Galois duality with {lean}`σ` and with {lean}`σ.symm` form a Galois connection between codes and
+codes ordered by reverse inclusion: $`D \le \operatorname{galoisDual}(\sigma, C)` exactly when
+$`C \le \operatorname{galoisDual}(\sigma^{-1}, D)`. -/
 theorem galoisDual_gc (σ : R ≃+* R) :
     @GaloisConnection (Submodule R (ι → R)) (Submodule R (ι → R))ᵒᵈ _ _
       (galoisDual σ) (galoisDual σ.symm) := fun _ _ ↦
@@ -166,8 +172,8 @@ theorem galoisDual_galoisDual (σ : K ≃+* K) (hσ : Function.Involutive σ)
 
 variable (ι) in
 open OrderDual in
-/-- Over a field, Galois duality with `σ` is an inclusion-reversing bijection of codes, with
-inverse Galois duality with `σ.symm`. -/
+/-- Over a field, Galois duality with {lean}`σ` is an inclusion-reversing bijection of codes, with
+inverse Galois duality with {lean}`σ.symm`. -/
 noncomputable def galoisDualOrderIso (σ : K ≃+* K) :
     Submodule K (ι → K) ≃o (Submodule K (ι → K))ᵒᵈ where
   toFun C := toDual (galoisDual σ C)
@@ -188,7 +194,7 @@ theorem galoisDualOrderIso_apply (σ : K ≃+* K) (C : Submodule K (ι → K)) :
     galoisDualOrderIso ι σ C = OrderDual.toDual (galoisDual σ C) := by
   rfl
 
-/-- The inverse of the order isomorphism is Galois duality with `σ.symm`. -/
+/-- The inverse of the order isomorphism is Galois duality with {lean}`σ.symm`. -/
 @[simp]
 theorem galoisDualOrderIso_symm_apply (σ : K ≃+* K) (C : (Submodule K (ι → K))ᵒᵈ) :
     (galoisDualOrderIso ι σ).symm C = galoisDual σ.symm (OrderDual.ofDual C) := by

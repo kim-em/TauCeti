@@ -9,27 +9,30 @@ public import TauCeti.InformationTheory.Coding.MinimumDistance.Basic
 public import TauCeti.InformationTheory.Coding.Puncture.Basic
 import TauCeti.InformationTheory.Coding.MinimumDistance.Residual
 import TauCeti.InformationTheory.Hamming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Griesmer bound
 
-A linear code of dimension `k` and minimum distance `d` over a division ring `F`
-has length at least the sum of the ceilings of `d / q^i` for `0 ≤ i < k`, where
-`q = Nat.card F`. For infinite `F`, `q = 0` and rational division by zero gives zero,
-so all positive-index summands vanish.
+A linear code of dimension $`k` and minimum distance $`d` over a division ring $`F` has length at
+least the sum of the ceilings of $`d / q^i` for $`0 \le i < k`, where
+{forward_lean}`q = Nat.card F`. For infinite $`F`, $`q = 0` and rational division by zero gives
+zero, so all positive-index summands vanish.
 
 Deleting the support of a word of minimum nonzero weight gives the residual code.
 Shortening on that support has dimension one by the Singleton bound, so retaining
-its complement reduces dimension by one. Over a finite field of order `q`, each
-nonzero residual word has weight at least `⌈d / q⌉`. Some translate of a lift by a
+its complement reduces dimension by one. Over a finite field of order $`q`, each
+nonzero residual word has weight at least $`\lceil d / q\rceil`. Some translate of a lift by a
 scalar multiple of the deleted word vanishes on at least this many deleted coordinates.
 The resulting distance bound lets us compare the tail of the sum with the sum for
 the residual code and apply induction on dimension.
 
 ## References
 
-* V. Guruswami, A. Rudra and M. Sudan, *Essential Coding Theory*, Exercise 4.18.
-* J. H. Griesmer, *A bound for error-correcting codes*, IBM J. Res. Dev. 4 (1960).
+* V. Guruswami, A. Rudra and M. Sudan, _Essential Coding Theory_, Exercise 4.18.
+* J. H. Griesmer, _A bound for error-correcting codes_, IBM J. Res. Dev. 4 (1960).
 -/
 
 public section
@@ -40,10 +43,10 @@ open Function Set Finset Module
 
 variable {F ι : Type*} [DivisionRing F] [DecidableEq F] [Fintype ι]
 
-/-- **The Griesmer bound.** The length of a linear code of dimension `k` and minimum
-distance `d` over a division ring `F` is at least the sum of `⌈d / q^i⌉` for `0 ≤ i < k`,
-where `q = Nat.card F`. For infinite `F`, `q = 0`, so rational division by zero makes
-every positive-index summand zero. -/
+/-- *The Griesmer bound.* The length of a linear code of dimension $`k` and minimum distance $`d`
+over a division ring {lean}`F` is at least the sum of $`\lceil d / q^i\rceil` for $`0 \le i < k`,
+where {forward_lean}`q = Nat.card F`. For infinite {lean}`F`, $`q = 0`, so rational division by zero
+makes every positive-index summand zero. -/
 theorem sum_ceil_div_pow_le (C : LinearCode F ι) :
     ∑ i ∈ range (finrank F C), ⌈((C : Set (ι → F)).hammingMinDist : ℚ) / Nat.card F ^ i⌉₊ ≤
       Fintype.card ι := by

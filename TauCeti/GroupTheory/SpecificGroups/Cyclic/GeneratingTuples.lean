@@ -10,31 +10,36 @@ public import TauCeti.NumberTheory.ArithmeticFunction.JordanTotient
 
 import TauCeti.Data.ZMod.GCD
 import TauCeti.Data.ZMod.MulCastHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Generating tuples of `ZMod N`
+# Generating tuples of {forward_lean}`ZMod N`
 
-A family `y : ι → ZMod N` generates `ZMod N` as an additive group exactly when no divisor `d > 1`
-of `N` divides every representative `(y i).val`. Counting, by Möbius inversion over the divisors
-of `N`, the families all of whose representatives a given divisor divides shows that, for a finite
-index type of cardinality `k`, exactly `J_k(N)` families generate, where `J_k` is Jordan's totient
-function. Together with `ArithmeticFunction.pow_le_two_mul_jordanTotient`, at least half of all
-`k`-tuples generate `ZMod N` once `k ≥ 2`.
+A family {forward_lean}`(y : ι → ZMod N)` generates {forward_lean}`ZMod N` as an additive group
+exactly when no divisor $`d > 1` of $`N` divides every representative $`\operatorname{val}(y(i))`.
+Counting, by Möbius inversion over the divisors of $`N`, the families all of whose representatives a
+given divisor divides shows that, for a finite index type of cardinality $`k`, exactly $`J_k(N)`
+families generate, where $`J_k` is Jordan's totient function. Together with
+{name}`ArithmeticFunction.pow_le_two_mul_jordanTotient`, at least half of all $`k`-tuples generate
+{forward_lean}`ZMod N` once $`k \ge 2`.
 
-The count is the number of surjections from a free abelian group of rank `k` onto `ZMod N`; for
-`k = 2g` these are the surjections from the fundamental group of a closed surface of genus `g`
-onto `ZMod N`, which is how Lawrence and Venkatesh use it.
+The count is the number of surjections from a free abelian group of rank $`k` onto
+{forward_lean}`ZMod N`; for $`k = 2g` these are the surjections from the fundamental group of a
+closed surface of genus $`g` onto {forward_lean}`ZMod N`, which is how Lawrence and Venkatesh use
+it.
 
 ## Main results
 
-* `ZMod.closure_range_eq_top_iff`: `y` generates `ZMod N` iff `1` is the only divisor of `N`
-  dividing every `(y i).val`.
-* `ZMod.natCard_closure_range_eq_top_eq_jordanTotient`: there are `J_k(N)` generating families
-  indexed by a finite type of cardinality `k`.
+* {forward}`ZMod.closure_range_eq_top_iff`: $`y` generates {forward_lean}`ZMod N` iff $`1` is the
+  only divisor of $`N` dividing every $`\operatorname{val}(y(i))`.
+* {forward}`ZMod.natCard_closure_range_eq_top_eq_jordanTotient`: there are $`J_k(N)` generating
+  families indexed by a finite type of cardinality $`k`.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and `p`-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and $`p`-adic period mappings_,
   Invent. Math. 221 (2020), proof of Theorem 5.4.
 -/
 
@@ -47,8 +52,8 @@ namespace ZMod
 
 variable {N : ℕ}
 
-/-- A family of residues generates `ZMod N` as an additive group exactly when `1` is the only
-divisor of `N` that divides the representative of every member. -/
+/-- A family of residues generates {lean}`ZMod N` as an additive group exactly when $`1` is the only
+divisor of {lean}`N` that divides the representative of every member. -/
 theorem closure_range_eq_top_iff [NeZero N] {ι : Type*} (y : ι → ZMod N) :
     AddSubgroup.closure (Set.range y) = ⊤ ↔ ∀ d, d ∣ N → (∀ i, d ∣ (y i).val) → d = 1 := by
   constructor
@@ -78,9 +83,9 @@ theorem closure_range_eq_top_iff [NeZero N] {ι : Type*} (y : ι → ZMod N) :
     rw [natCast_eq_zero_iff] at hc
     exact Nat.dvd_of_mul_dvd_mul_left Nat.card_pos ((dvd_of_eq hN).trans hc)
 
-/-- **Counting generating tuples of `ZMod N`.** The families of residues modulo `N` indexed by a
-finite type of cardinality `k` that generate `ZMod N` as an additive group are counted by
-Jordan's totient function `J_k(N) = N ^ k ∏_{p ∣ N} (1 - p⁻ᵏ)`. -/
+/-- *Counting generating tuples of {lean}`ZMod N`.* The families of residues modulo {lean}`N`
+indexed by a finite type of cardinality $`k` that generate {lean}`ZMod N` as an additive group are
+counted by Jordan's totient function $`J_k(N) = N^k \prod_{p \mid N} (1 - p^{-k})`. -/
 theorem natCard_closure_range_eq_top_eq_jordanTotient (ι : Type*) [Finite ι] (N : ℕ) [NeZero N] :
     (Nat.card {y : ι → ZMod N // AddSubgroup.closure (Set.range y) = ⊤} : ℤ) =
       jordanTotient (Nat.card ι) N := by

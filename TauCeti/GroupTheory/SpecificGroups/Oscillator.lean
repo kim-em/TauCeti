@@ -10,18 +10,20 @@ public import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic
 import Mathlib.Analysis.InnerProductSpace.TwoDim
 import Mathlib.GroupTheory.SemidirectProduct
 import TauCeti.GroupTheory.SpecificGroups.Heisenberg.HalfForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oscillator group
 
-The oscillator group is the semidirect product of the Heisenberg group of the complex plane
-and the additive group of real angles acting by rotations. The construction uses the
-bilinear-form Heisenberg group `LinearMap.BilinForm.Heisenberg` for a scaled complex area form,
-and `SemidirectProduct`.
-We use the coordinates of Miller,
-*Lie Theory and Special Functions*, §4-11, (4.95)–(4.96), with the angle not reduced modulo
-`2π`. The homomorphism `heisenbergToOscillator` identifies the real unitriangular Heisenberg
-group with the zero-angle subgroup.
+The oscillator group is the semidirect product of the Heisenberg group of the complex plane and the
+additive group of real angles acting by rotations. The construction uses the bilinear-form
+Heisenberg group {name}`LinearMap.BilinForm.Heisenberg` for a scaled complex area form, and
+{name}`SemidirectProduct`. We use the coordinates of Miller, _Lie Theory and Special Functions_,
+§4-11, (4.95)–(4.96), with the angle not reduced modulo $`2\pi`. The homomorphism
+{forward (full := TauCeti.heisenbergToOscillator)}`heisenbergToOscillator` identifies the real
+unitriangular Heisenberg group with the zero-angle subgroup.
 -/
 
 public section
@@ -32,7 +34,7 @@ open Complex
 open scoped ComplexConjugate
 
 /-- An element of the oscillator group, in complex displacement, real angle and central
-coordinates. The angle is not taken modulo `2π`. -/
+coordinates. The angle is not taken modulo $`2\pi`. -/
 @[ext]
 structure Oscillator where
   /-- The complex displacement. -/
@@ -173,7 +175,7 @@ first angle. -/
 end Oscillator
 
 /-- The real unitriangular Heisenberg group embeds into the oscillator group. The central shift
-`z - x * y / 2` changes the asymmetric Heisenberg cocycle into the alternating one. -/
+$`z - x \cdot y / 2` changes the asymmetric Heisenberg cocycle into the alternating one. -/
 noncomputable def heisenbergToOscillator : HeisenbergGroup ℝ →* Oscillator where
   toFun g := ⟨⟨g.x, g.y⟩, 0, -(g.z - g.x * g.y / 2) / 2⟩
   map_one' := by
@@ -220,7 +222,7 @@ theorem heisenbergToOscillator_injective : Function.Injective heisenbergToOscill
   linarith
 
 /-- The image of the Heisenberg embedding consists of the oscillator elements with zero angle.
-Use this lemma explicitly: `MonoidHom.mem_range` already simplifies the left-hand side. -/
+Use this lemma explicitly: {name}`MonoidHom.mem_range` already simplifies the left-hand side. -/
 theorem mem_range_heisenbergToOscillator_iff {g : Oscillator} :
     g ∈ heisenbergToOscillator.range ↔ g.angle = 0 := by
   constructor

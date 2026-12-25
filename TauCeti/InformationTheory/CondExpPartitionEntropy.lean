@@ -9,41 +9,48 @@ public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional entropy of a finite partition given a sub-σ-algebra
 
-Let `μ` be a measure on `X` and `a : X → ι` a label into a finite type, representing the finite
-partition of `X` into the atoms `a ⁻¹' {i}` (empty atoms included). For a σ-algebra `m` on `X`,
-the conditional probability of the atom `a ⁻¹' {i}` is the conditional expectation
-`condAtomProb μ m a i = μ[(a ⁻¹' {i}).indicator 1 | m]`, and the conditional entropy of the
-partition given `m` is
+Let $`\mu` be a measure on $`X` and $`a : X \to \iota` a label into a finite type, representing the
+finite partition of $`X` into the atoms {forward_lean}`a ⁻¹' {i}` (empty atoms included). For a
+σ-algebra $`m` on $`X`, the conditional probability of the atom {forward_lean}`a ⁻¹' {i}` is the
+conditional expectation
+{forward_lean (ns := TauCeti)}`condAtomProb μ m a i = MeasureTheory.condExp m μ ((a ⁻¹' {i}).indicator 1)`,
+and the conditional entropy of the partition given $`m` is
 
-`condExpPartitionEntropy μ m a = ∫ x, ∑ i, negMulLog (condAtomProb μ m a i x) ∂μ`,
+$`\operatorname{condExpPartitionEntropy}(\mu, m, a) = \int \sum_i \operatorname{negMulLog}(\operatorname{condAtomProb}(\mu, m, a, i, x)) \, d\mu(x)`,
 
-in natural units. The conditional probabilities lie in `[0, 1]` almost everywhere, so for a finite
+in natural units. The conditional probabilities lie in $`[0, 1]` almost everywhere, so for a finite
 measure this is the integral of a bounded function. No standard-Borel or countable-generation
-hypothesis is placed on `X`.
+hypothesis is placed on $`X`.
 
 ## Main results
 
-* `TauCeti.condExpPartitionEntropy_congr`: the value does not depend on the representatives of
-  the conditional probabilities.
-* `TauCeti.condExpPartitionEntropy_nonneg` and `TauCeti.condExpPartitionEntropy_le`:
-  `0 ≤ H(P | m)`, and for a probability measure
-  `H(P | m) ≤ H(P) = ∑ i, negMulLog (μ.real (a ⁻¹' {i}))`.
-* `TauCeti.condExpPartitionEntropy_anti`: enlarging the σ-algebra decreases the conditional
-  entropy, by the conditional Jensen inequality; `TauCeti.integral_negMulLog_condAtomProb_anti`
-  and `TauCeti.integral_negMulLog_condAtomProb_le` are the bounds for one atom.
-* `TauCeti.condExpPartitionEntropy_bot`: conditioning on the trivial σ-algebra gives `H(P)`.
-* `TauCeti.condExpPartitionEntropy_eq_zero_of_measurableSet`: conditioning on a σ-algebra for
-  which the atoms are measurable, in particular on the ambient σ-algebra, gives zero.
-* `TauCeti.setIntegral_condAtomProb` and `TauCeti.sum_condAtomProb_ae_eq_one`: the conditional
-  probabilities integrate to the masses of the atoms over `m`-measurable sets and sum to `1`.
+* {forward}`TauCeti.condExpPartitionEntropy_congr`: the value does not depend on the representatives
+  of the conditional probabilities.
+* {forward}`TauCeti.condExpPartitionEntropy_nonneg` and
+  {forward}`TauCeti.condExpPartitionEntropy_le`: $`0 \le H(P | m)`, and for a probability measure
+  $`H(P \mid m) \le H(P) = \sum_i \operatorname{negMulLog}(\mu(a^{-1}(\{i\})))`.
+* {forward}`TauCeti.condExpPartitionEntropy_anti`: enlarging the σ-algebra decreases the conditional
+  entropy, by the conditional Jensen inequality;
+  {forward}`TauCeti.integral_negMulLog_condAtomProb_anti` and
+  {forward}`TauCeti.integral_negMulLog_condAtomProb_le` are the bounds for one atom.
+* {forward}`TauCeti.condExpPartitionEntropy_bot`: conditioning on the trivial σ-algebra gives
+  $`H(P)`.
+* {forward}`TauCeti.condExpPartitionEntropy_eq_zero_of_measurableSet`: conditioning on a σ-algebra
+  for which the atoms are measurable, in particular on the ambient σ-algebra, gives zero.
+* {forward}`TauCeti.setIntegral_condAtomProb` and {forward}`TauCeti.sum_condAtomProb_ae_eq_one`: the
+  conditional probabilities integrate to the masses of the atoms over $`m`-measurable sets and sum
+  to $`1`.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory* (author notes dated 3 April 2023), Definition 4.2,
+* O. Sarig, _Lecture Notes on Ergodic Theory_ (author notes dated 3 April 2023), Definition 4.2,
   with natural logarithms.
 -/
 
@@ -56,8 +63,8 @@ namespace TauCeti
 
 variable {X ι : Type*} {m m₁ m₂ : MeasurableSpace X} {mX : MeasurableSpace X} {μ : Measure X}
 
-/-- The conditional probability `μ[1_{a = i} | m]` of the atom `a ⁻¹' {i}` given the σ-algebra
-`m`. -/
+/-- The conditional probability $`\mu[1_{a = i} | m]` of the atom {lean}`a ⁻¹' {i}` given the
+σ-algebra {lean}`m`. -/
 noncomputable def condAtomProb (μ : Measure X) (m : MeasurableSpace X) (a : X → ι) (i : ι) :
     X → ℝ :=
   μ[(a ⁻¹' {i}).indicator 1 | m]
@@ -76,8 +83,8 @@ theorem stronglyMeasurable_condAtomProb (a : X → ι) (i : ι) :
 theorem integrable_condAtomProb (a : X → ι) (i : ι) : Integrable (condAtomProb μ m a i) μ :=
   integrable_condExp
 
-/-- **Degenerate cases.** The conditional probability of an atom is `0` unless `m` is a
-sub-σ-algebra on which `μ` is σ-finite and the indicator of the atom is integrable. -/
+/-- *Degenerate cases.* The conditional probability of an atom is $`0` unless {lean}`m` is a
+sub-σ-algebra on which {lean}`μ` is σ-finite and the indicator of the atom is integrable. -/
 theorem condAtomProb_eq_zero_or (a : X → ι) (i : ι) :
     condAtomProb μ m a i = 0 ∨ ∃ hm : m ≤ mX, SigmaFinite (μ.trim hm) ∧
       Integrable ((a ⁻¹' {i}).indicator (1 : X → ℝ)) μ := by
@@ -91,15 +98,15 @@ theorem condAtomProb_eq_zero_or (a : X → ι) (i : ι) :
   · exact .inr ⟨hm, hσ, hi⟩
   · exact .inl (condExp_of_not_integrable hi)
 
-/-- Given a sub-σ-algebra `m`, the conditional probability of an `m`-measurable atom with
-integrable indicator is its indicator. -/
+/-- Given a sub-σ-algebra {lean}`m`, the conditional probability of an {lean}`m`-measurable atom
+with integrable indicator is its indicator. -/
 theorem condAtomProb_of_measurableSet (hm : m ≤ mX) [SigmaFinite (μ.trim hm)] {a : X → ι}
     {i : ι} (hi : Integrable ((a ⁻¹' {i}).indicator (1 : X → ℝ)) μ)
     (hs : MeasurableSet[m] (a ⁻¹' {i})) :
     condAtomProb μ m a i = (a ⁻¹' {i}).indicator 1 :=
   condExp_of_stronglyMeasurable hm (stronglyMeasurable_one.indicator hs) hi
 
-/-- The conditional probability of an `m`-measurable atom is its indicator, or `0` in the
+/-- The conditional probability of an {lean}`m`-measurable atom is its indicator, or $`0` in the
 degenerate cases. -/
 theorem condAtomProb_eq_indicator_or_zero_of_measurableSet {a : X → ι} {i : ι}
     (hs : MeasurableSet[m] (a ⁻¹' {i})) :
@@ -108,8 +115,9 @@ theorem condAtomProb_eq_indicator_or_zero_of_measurableSet {a : X → ι} {i : �
   · exact .inr h
   · exact .inl (condAtomProb_of_measurableSet hm hi hs)
 
-/-- `negMulLog` of the conditional probability of an `m`-measurable atom vanishes everywhere:
-the conditional probability is the indicator of the atom, or `0` in the degenerate cases. -/
+/-- {name}`negMulLog` of the conditional probability of an {lean}`m`-measurable atom vanishes
+everywhere: the conditional probability is the indicator of the atom, or $`0` in the degenerate
+cases. -/
 theorem negMulLog_condAtomProb_eq_zero_of_measurableSet {a : X → ι} {i : ι}
     (hs : MeasurableSet[m] (a ⁻¹' {i})) (x : X) :
     negMulLog (condAtomProb μ m a i x) = 0 := by
@@ -117,9 +125,9 @@ theorem negMulLog_condAtomProb_eq_zero_of_measurableSet {a : X → ι} {i : ι}
   · by_cases hx : x ∈ a ⁻¹' {i} <;> simp [h, hx]
   · simp [h]
 
-/-- `negMulLog` of the conditional probability of an atom that is `μ`-a.e. equal to an
-`m`-measurable set vanishes almost everywhere. This is the a.e. form of
-`TauCeti.negMulLog_condAtomProb_eq_zero_of_measurableSet`. -/
+/-- {name}`negMulLog` of the conditional probability of an atom that is {lean}`μ`-a.e. equal to an
+{lean}`m`-measurable set vanishes almost everywhere. This is the a.e. form of
+{name}`TauCeti.negMulLog_condAtomProb_eq_zero_of_measurableSet`. -/
 theorem negMulLog_condAtomProb_ae_eq_zero_of_ae_eq {a : X → ι} {i : ι} {t : Set X}
     (ht : MeasurableSet[m] t) (hat : a ⁻¹' {i} =ᵐ[μ] t) :
     ∀ᵐ x ∂μ, negMulLog (condAtomProb μ m a i x) = 0 := by
@@ -133,8 +141,8 @@ theorem negMulLog_condAtomProb_ae_eq_zero_of_ae_eq {a : X → ι} {i : ι} {t : 
   filter_upwards [hp] with x hx
   by_cases hxt : x ∈ t <;> simp [hx, hxt]
 
-/-- The conditional probabilities of the atoms lie in `[0, 1]` almost everywhere. No hypothesis is
-needed: in the degenerate cases the conditional expectation is `0`. -/
+/-- The conditional probabilities of the atoms lie in $`[0, 1]` almost everywhere. No hypothesis is
+needed: in the degenerate cases the conditional expectation is $`0`. -/
 theorem condAtomProb_mem_Icc (a : X → ι) (i : ι) :
     ∀ᵐ x ∂μ, condAtomProb μ m a i x ∈ Icc (0 : ℝ) 1 := by
   rcases condAtomProb_eq_zero_or (μ := μ) (m := m) a i with h | ⟨hm, hσ, hi⟩
@@ -143,7 +151,7 @@ theorem condAtomProb_mem_Icc (a : X → ι) (i : ι) :
     (Eventually.of_forall fun x ↦ ?_)
   by_cases hx : x ∈ a ⁻¹' {i} <;> simp [hx]
 
-/-- `negMulLog` of the conditional probability of an atom has norm at most `1` almost
+/-- {name}`negMulLog` of the conditional probability of an atom has norm at most $`1` almost
 everywhere. -/
 theorem norm_negMulLog_condAtomProb_le_one (a : X → ι) (i : ι) :
     ∀ᵐ x ∂μ, ‖negMulLog (condAtomProb μ m a i x)‖ ≤ 1 := by
@@ -151,7 +159,7 @@ theorem norm_negMulLog_condAtomProb_le_one (a : X → ι) (i : ι) :
   rw [Real.norm_of_nonneg (negMulLog_nonneg hx.1 hx.2)]
   exact (negMulLog_le_one_sub_self hx.1).trans (by linarith [hx.1])
 
-/-- The integral of `negMulLog` of the conditional probability of an atom is nonnegative. -/
+/-- The integral of {name}`negMulLog` of the conditional probability of an atom is nonnegative. -/
 theorem integral_negMulLog_condAtomProb_nonneg (m : MeasurableSpace X) (a : X → ι) (i : ι) :
     0 ≤ ∫ x, negMulLog (condAtomProb μ m a i x) ∂μ :=
   integral_nonneg_of_ae <| (condAtomProb_mem_Icc a i).mono fun _ hx ↦ negMulLog_nonneg hx.1 hx.2
@@ -164,8 +172,8 @@ theorem integral_condAtomProb (hm : m ≤ mX) [SigmaFinite (μ.trim hm)] {a : X 
   rw [condAtomProb_def, integral_condExp hm, integral_indicator₀ hs]
   simp
 
-/-- Over an `m`-measurable set `s`, the integral of the conditional probability of an atom with
-integrable indicator is the mass of the part of the atom in `s`. -/
+/-- Over an {lean}`m`-measurable set {lean}`s`, the integral of the conditional probability of an
+atom with integrable indicator is the mass of the part of the atom in {lean}`s`. -/
 theorem setIntegral_condAtomProb (hm : m ≤ mX) [SigmaFinite (μ.trim hm)] {a : X → ι} {i : ι}
     (hi : Integrable ((a ⁻¹' {i}).indicator (1 : X → ℝ)) μ) {s : Set X}
     (hs : MeasurableSet[m] s) :
@@ -176,7 +184,7 @@ theorem setIntegral_condAtomProb (hm : m ≤ mX) [SigmaFinite (μ.trim hm)] {a :
   simp [measureReal_restrict_apply₀ ha, inter_comm]
 
 /-- For a probability measure, the conditional probability of a null-measurable atom given the
-trivial σ-algebra `⊥` is the constant mass of the atom. -/
+trivial σ-algebra {lean}`(⊥ : MeasurableSpace X)` is the constant mass of the atom. -/
 theorem condAtomProb_bot [IsProbabilityMeasure μ] {a : X → ι} {i : ι}
     (hs : NullMeasurableSet (a ⁻¹' {i}) μ) :
     condAtomProb μ ⊥ a i = fun _ ↦ μ.real (a ⁻¹' {i}) := by
@@ -185,10 +193,11 @@ theorem condAtomProb_bot [IsProbabilityMeasure μ] {a : X → ι} {i : ι}
 
 variable [Fintype ι]
 
-/-- The conditional entropy of the finite partition given by `a`, given the σ-algebra `m`: the
-integral of `∑ i, negMulLog pᵢ` for the conditional probabilities `pᵢ` of the atoms. It is
-meaningful for a sub-σ-algebra `m ≤ mX` on which `μ` is σ-finite; otherwise every conditional
-probability is `0`, as for `condExp`, and the value is `0`. -/
+/-- The conditional entropy of the finite partition given by {lean}`a`, given the σ-algebra
+{lean}`m`: the integral of $`\sum_i \operatorname{negMulLog}(p_i)` for the conditional probabilities
+$`p_i` of the atoms. It is meaningful for a sub-σ-algebra {lean}`m ≤ mX` on which {lean}`μ` is
+σ-finite; otherwise every conditional probability is $`0`, as for {name}`condExp`, and the value is
+$`0`. -/
 noncomputable def condExpPartitionEntropy (μ : Measure X) (m : MeasurableSpace X) (a : X → ι) :
     ℝ :=
   ∫ x, ∑ i, negMulLog (condAtomProb μ m a i x) ∂μ
@@ -197,7 +206,7 @@ theorem condExpPartitionEntropy_def (μ : Measure X) (m : MeasurableSpace X) (a 
     condExpPartitionEntropy μ m a = ∫ x, ∑ i, negMulLog (condAtomProb μ m a i x) ∂μ :=
   (rfl)
 
-/-- **Independence of representatives.** Any almost-everywhere representatives of the conditional
+/-- *Independence of representatives.* Any almost-everywhere representatives of the conditional
 probabilities give the same conditional entropy. -/
 theorem condExpPartitionEntropy_congr {a : X → ι} {p : ι → X → ℝ}
     (hp : ∀ i, p i =ᵐ[μ] condAtomProb μ m a i) :
@@ -218,7 +227,7 @@ section Finite
 variable [IsFiniteMeasure μ]
 
 omit [Fintype ι] in
-/-- For a finite measure, `negMulLog` of a conditional atom probability is integrable. -/
+/-- For a finite measure, {name}`negMulLog` of a conditional atom probability is integrable. -/
 theorem integrable_negMulLog_condAtomProb (a : X → ι) (i : ι) :
     Integrable (fun x ↦ negMulLog (condAtomProb μ m a i x)) μ := by
   rcases condAtomProb_eq_zero_or (μ := μ) (m := m) a i with h | ⟨hm, -, -⟩
@@ -227,13 +236,14 @@ theorem integrable_negMulLog_condAtomProb (a : X → ι) (i : ι) :
     ((stronglyMeasurable_condAtomProb a i).mono hm).aestronglyMeasurable) 1
     (norm_negMulLog_condAtomProb_le_one a i)
 
-/-- The conditional entropy is the sum over the atoms of the integrals of `negMulLog pᵢ`. -/
+/-- The conditional entropy is the sum over the atoms of the integrals of
+{forward_lean}`negMulLog pᵢ`. -/
 theorem condExpPartitionEntropy_eq_sum (m : MeasurableSpace X) (a : X → ι) :
     condExpPartitionEntropy μ m a = ∑ i, ∫ x, negMulLog (condAtomProb μ m a i x) ∂μ :=
   integral_finsetSum _ fun i _ ↦ integrable_negMulLog_condAtomProb a i
 
 omit [Fintype ι] in
-/-- **Monotonicity, one atom.** Enlarging the σ-algebra decreases the integral of `negMulLog` of
+/-- *Monotonicity, one atom.* Enlarging the σ-algebra decreases the integral of {name}`negMulLog` of
 the conditional probability of an atom, by the conditional Jensen inequality. -/
 theorem integral_negMulLog_condAtomProb_anti (h₁₂ : m₁ ≤ m₂) (a : X → ι) (i : ι) :
     ∫ x, negMulLog (condAtomProb μ m₂ a i x) ∂μ ≤ ∫ x, negMulLog (condAtomProb μ m₁ a i x) ∂μ := by
@@ -256,14 +266,14 @@ theorem integral_negMulLog_condAtomProb_anti (h₁₂ : m₁ ≤ m₂) (a : X �
         filter_upwards [hJ, htower] with x hx hx'
         simpa [Function.comp_def, hx'] using hx
 
-/-- **Monotonicity.** Enlarging the σ-algebra decreases the conditional entropy:
-`H(P | m₂) ≤ H(P | m₁)` for `m₁ ≤ m₂`. -/
+/-- *Monotonicity.* Enlarging the σ-algebra decreases the conditional entropy:
+$`H(P | m_2) \le H(P | m_1)` for $`m_1 \le m_2`. -/
 theorem condExpPartitionEntropy_anti (h₁₂ : m₁ ≤ m₂) (a : X → ι) :
     condExpPartitionEntropy μ m₂ a ≤ condExpPartitionEntropy μ m₁ a := by
   rw [condExpPartitionEntropy_eq_sum, condExpPartitionEntropy_eq_sum]
   exact Finset.sum_le_sum fun i _ ↦ integral_negMulLog_condAtomProb_anti h₁₂ a i
 
-/-- The conditional probabilities of null-measurable atoms sum to `1` almost everywhere. -/
+/-- The conditional probabilities of null-measurable atoms sum to $`1` almost everywhere. -/
 theorem sum_condAtomProb_ae_eq_one (hm : m ≤ mX) {a : X → ι}
     (ha : ∀ i, NullMeasurableSet (a ⁻¹' {i}) μ) :
     ∑ i, condAtomProb μ m a i =ᵐ[μ] 1 := by
@@ -280,8 +290,9 @@ theorem sum_condAtomProb_ae_eq_one (hm : m ≤ mX) {a : X → ι}
 end Finite
 
 omit [Fintype ι] in
-/-- **Upper bound, one atom.** For a probability measure, the integral of `negMulLog` of the
-conditional probability of an atom is at most `negMulLog` of its mass, by Jensen's inequality. -/
+/-- *Upper bound, one atom.* For a probability measure, the integral of {name}`negMulLog` of the
+conditional probability of an atom is at most {name}`negMulLog` of its mass, by Jensen's inequality.
+-/
 theorem integral_negMulLog_condAtomProb_le [IsProbabilityMeasure μ] (a : X → ι) (i : ι) :
     ∫ x, negMulLog (condAtomProb μ m a i x) ∂μ ≤ negMulLog (μ.real (a ⁻¹' {i})) := by
   have hR : 0 ≤ negMulLog (μ.real (a ⁻¹' {i})) :=
@@ -295,15 +306,16 @@ theorem integral_negMulLog_condAtomProb_le [IsProbabilityMeasure μ] (a : X → 
     ((condAtomProb_mem_Icc a i).mono fun x hx ↦ hx.1) integrable_condExp
     (integrable_negMulLog_condAtomProb a i)
 
-/-- **Upper bound.** For a probability measure the conditional entropy is at most the entropy
-`∑ i, negMulLog (μ.real (a ⁻¹' {i}))` of the partition, by Jensen's inequality. -/
+/-- *Upper bound.* For a probability measure the conditional entropy is at most the entropy
+{lean}`∑ i, negMulLog (μ.real (a ⁻¹' {i}))` of the partition, by Jensen's inequality. -/
 theorem condExpPartitionEntropy_le [IsProbabilityMeasure μ] (a : X → ι) :
     condExpPartitionEntropy μ m a ≤ ∑ i, negMulLog (μ.real (a ⁻¹' {i})) := by
   rw [condExpPartitionEntropy_eq_sum]
   exact Finset.sum_le_sum fun i _ ↦ integral_negMulLog_condAtomProb_le a i
 
-/-- **Trivial σ-algebra.** For a probability measure and null-measurable atoms, conditioning on
-`⊥` gives the entropy `∑ i, negMulLog (μ.real (a ⁻¹' {i}))` of the partition. -/
+/-- *Trivial σ-algebra.* For a probability measure and null-measurable atoms, conditioning on
+{lean}`(⊥ : MeasurableSpace X)` gives the entropy {lean}`∑ i, negMulLog (μ.real (a ⁻¹' {i}))` of the
+partition. -/
 theorem condExpPartitionEntropy_bot [IsProbabilityMeasure μ] {a : X → ι}
     (ha : ∀ i, NullMeasurableSet (a ⁻¹' {i}) μ) :
     condExpPartitionEntropy μ ⊥ a = ∑ i, negMulLog (μ.real (a ⁻¹' {i})) := by
@@ -312,8 +324,8 @@ theorem condExpPartitionEntropy_bot [IsProbabilityMeasure μ] {a : X → ι}
   rw [condAtomProb_bot (ha i)]
   simp
 
-/-- **Measurable atoms.** If the atoms are measurable for `m`, they are known given `m`, and the
-conditional entropy is zero. In particular conditioning on the ambient σ-algebra, or on the
+/-- *Measurable atoms.* If the atoms are measurable for {lean}`m`, they are known given {lean}`m`,
+and the conditional entropy is zero. In particular conditioning on the ambient σ-algebra, or on the
 label itself, gives zero. -/
 theorem condExpPartitionEntropy_eq_zero_of_measurableSet {a : X → ι}
     (ha : ∀ i, MeasurableSet[m] (a ⁻¹' {i})) :

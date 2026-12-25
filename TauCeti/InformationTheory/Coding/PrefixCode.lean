@@ -14,52 +14,58 @@ import Mathlib.InformationTheory.Coding.Kraft
 import Mathlib.Tactic.Positivity
 import TauCeti.Data.List.PrefixCount
 import TauCeti.Logic.Function.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prefix codes and the converse of Kraft's inequality
 
-A prefix code is a family of words `c : ι → List α` that is injective and whose set of codewords
-is prefix-free in the sense of `InformationTheory.IsPrefixFree`. Let `α` be a nonempty finite
-alphabet with `D` letters and let `ι` be a finite type. Kraft's inequality
-(`InformationTheory.IsPrefixFree.finsetSum_one_div_card_pow_length_le_one`) is a statement about
-a finite prefix-free set of words. Since a prefix code `c` is injective, the sum over the finite
-set of codewords is the sum over the indices, so `∑ i, (1 / D) ^ (c i).length ≤ 1`
-(`TauCeti.IsPrefixCode.sum_one_div_card_pow_length_le_one`). This file also proves the converse:
-lengths `ℓ : ι → ℕ` with `∑ i, (1 / D) ^ ℓ i ≤ 1` are the lengths of a prefix code over `α`.
+A prefix code is a family of words $`c : \iota \to \operatorname{List}(\alpha)` that is injective
+and whose set of codewords is prefix-free in the sense of {name}`InformationTheory.IsPrefixFree`.
+Let $`\alpha` be a nonempty finite alphabet with $`D` letters and let $`\iota` be a finite type.
+Kraft's inequality ({name}`InformationTheory.IsPrefixFree.finsetSum_one_div_card_pow_length_le_one`)
+is a statement about a finite prefix-free set of words. Since a prefix code $`c` is injective, the
+sum over the finite set of codewords is the sum over the indices, so
+$`\sum_i (1 / D)^{\operatorname{length}(c(i))} \le 1`
+({forward}`TauCeti.IsPrefixCode.sum_one_div_card_pow_length_le_one`). This file also proves the
+converse: lengths $`\mathcal{l} : \iota \to \mathbb{N}` with $`\sum_i (1 / D)^{\ell(i)} \le 1` are
+the lengths of a prefix code over $`\alpha`.
 
 ## Main definitions
 
-* `TauCeti.IsPrefixCode c`: the family of words `c` is injective and its set of codewords is
-  prefix-free.
+* {forward_lean}`TauCeti.IsPrefixCode c`: the family of words $`c` is injective and its set of
+  codewords is prefix-free.
 
 ## Main statements
 
-* `TauCeti.isPrefixCode_iff`: `c` is a prefix code exactly when `c i <+: c j` implies `i = j`.
-* `TauCeti.IsPrefixCode.comp`: a prefix code composed with an injective map of indices is a
+* {forward}`TauCeti.isPrefixCode_iff`: $`c` is a prefix code exactly when $`c(i) \mathrel{<+:} c(j)`
+  implies $`i = j`.
+* {forward}`TauCeti.IsPrefixCode.comp`: a prefix code composed with an injective map of indices is a
   prefix code.
-* `TauCeti.IsPrefixCode.sum_one_div_card_pow_length_le_one`: Kraft's inequality for a prefix code
-  on a finite index type over a finite alphabet.
-* `TauCeti.exists_length_eq_forall_not_prefix_of_sum_lt_one`: over a nonempty finite alphabet, if
-  the words of length at most `m` in a finite set have Kraft sum less than `1`, then some word of
-  length `m` has no prefix in the set.
-* `TauCeti.exists_isPrefixCode_length_eq`: the converse of Kraft's inequality over a nonempty
-  finite alphabet.
+* {forward}`TauCeti.IsPrefixCode.sum_one_div_card_pow_length_le_one`: Kraft's inequality for a
+  prefix code on a finite index type over a finite alphabet.
+* {forward}`TauCeti.exists_length_eq_forall_not_prefix_of_sum_lt_one`: over a nonempty finite
+  alphabet, if the words of length at most $`m` in a finite set have Kraft sum less than $`1`, then
+  some word of length $`m` has no prefix in the set.
+* {forward}`TauCeti.exists_isPrefixCode_length_eq`: the converse of Kraft's inequality over a
+  nonempty finite alphabet.
 
 ## Implementation notes
 
-The proof of the converse gives the codewords in order of increasing length, as the cited proofs
-do. In place of the base-`D` digits of the partial Kraft sums, it counts words: the words of
-length `m` with a prefix among the earlier codewords are fewer than all `D ^ m` words of length
-`m` (`TauCeti.exists_length_eq_forall_not_prefix_of_sum_lt_card_pow`), so one of the other words
+The proof of the converse gives the codewords in order of increasing length, as the cited proofs do.
+In place of the base-$`D` digits of the partial Kraft sums, it counts words: the words of length
+$`m` with a prefix among the earlier codewords are fewer than all $`D^m` words of length $`m`
+({name}`TauCeti.exists_length_eq_forall_not_prefix_of_sum_lt_card_pow`), so one of the other words
 is the next codeword.
 
 ## References
 
-* Robert G. Gallager, *Principles of Digital Communication I*, course notes for MIT 6.450,
+* Robert G. Gallager, _Principles of Digital Communication I_, course notes for MIT 6.450,
   Fall 2006, Chapter 2, Coding for discrete sources, MIT OpenCourseWare; Theorem 2.3.1, p. 22,
-  states the converse of Kraft's inequality for `D = 2`.
-* Yury Polyanskiy and Yihong Wu, *Information Theory: From Coding to Learning*, prepublication
-  version of 16 August 2024; Theorem 10.9, part 2, pp. 207-208, states it for `D = 2` and
+  states the converse of Kraft's inequality for $`D = 2`.
+* Yury Polyanskiy and Yihong Wu, _Information Theory: From Coding to Learning_, prepublication
+  version of 16 August 2024; Theorem 10.9, part 2, pp. 207-208, states it for $`D = 2` and
   countable alphabets.
 -/
 
@@ -71,7 +77,7 @@ namespace TauCeti
 
 variable {ι α : Type*}
 
-/-- A prefix code: a family of words `c : ι → List α` that is injective and whose set of
+/-- A prefix code: a family of words {lean}`c : ι → List α` that is injective and whose set of
 codewords is prefix-free. -/
 def IsPrefixCode (c : ι → List α) : Prop :=
   Function.Injective c ∧ IsPrefixFree (Set.range c)
@@ -81,8 +87,8 @@ theorem isPrefixCode_def {c : ι → List α} :
     IsPrefixCode c ↔ Function.Injective c ∧ IsPrefixFree (Set.range c) :=
   Iff.rfl
 
-/-- A family of words is a prefix code exactly when `c i` is a prefix of `c j` only for
-`i = j`. -/
+/-- A family of words is a prefix code exactly when $`c(i)` is a prefix of $`c(j)` only for
+$`i = j`. -/
 @[grind =]
 theorem isPrefixCode_iff {c : ι → List α} : IsPrefixCode c ↔ ∀ i j, c i <+: c j → i = j := by
   simp only [isPrefixCode_def, IsPrefixFree, Set.forall_mem_range]
@@ -109,8 +115,10 @@ theorem IsPrefixCode.comp {κ : Type*} {c : ι → List α} (hc : IsPrefixCode c
     (hf : Function.Injective f) : IsPrefixCode (c ∘ f) :=
   isPrefixCode_iff.2 fun _ _ hij ↦ hf (isPrefixCode_iff.1 hc _ _ hij)
 
-/-- **Kraft's inequality** for a prefix code `c : ι → List α` on a finite index type. Let `D` be
-the number of letters of the finite alphabet `α`. Then `∑ i, (1 / D) ^ (c i).length ≤ 1`. -/
+/-- *Kraft's inequality* for a prefix code {lean}`c : ι → List α` on a finite index type. Let $`D`
+be the number of letters of the finite alphabet {lean}`α`. Then
+$`\sum_i (1 / D)^{\operatorname{length}(c(i))} \le 1`.
+-/
 theorem IsPrefixCode.sum_one_div_card_pow_length_le_one [Fintype α] [Fintype ι]
     {c : ι → List α} (hc : IsPrefixCode c) :
     ∑ i, (1 / (Fintype.card α : ℝ)) ^ (c i).length ≤ 1 := by
@@ -135,9 +143,10 @@ theorem IsPrefixCode.sum_one_div_card_pow_length_le_one [Fintype α] [Fintype ι
 
 variable [Fintype α] [Nonempty α]
 
-/-- Let `D` be the number of letters of the nonempty finite alphabet `α`. If the words of length
-at most `m` of a finite set `S` satisfy `∑ u ∈ S with u.length ≤ m, (1 / D) ^ u.length < 1`, then
-some word of length `m` has no prefix in `S`. -/
+/-- Let $`D` be the number of letters of the nonempty finite alphabet {lean}`α`. If the words of
+length at most {lean}`m` of a finite set {lean}`S` satisfy
+$`\sum_{u \in S,\ \operatorname{length}(u) \le m} (1 / D)^{\operatorname{length}(u)} < 1`, then some
+word of length {lean}`m` has no prefix in {lean}`S`. -/
 theorem exists_length_eq_forall_not_prefix_of_sum_lt_one {S : Finset (List α)} (m : ℕ)
     (h : ∑ u ∈ S with u.length ≤ m, (1 / (Fintype.card α : ℝ)) ^ u.length < 1) :
     ∃ w : List α, w.length = m ∧ ∀ u ∈ S, ¬u <+: w := by
@@ -156,9 +165,9 @@ theorem exists_length_eq_forall_not_prefix_of_sum_lt_one {S : Finset (List α)} 
     exact mul_lt_of_lt_one_right (by positivity) h
   exact exists_length_eq_forall_not_prefix_of_sum_lt_card_pow (by exact_mod_cast hlt)
 
-/-- Let `D` be the number of letters of the nonempty finite alphabet `α`. Lengths on a finite set
-`s` of indices with Kraft sum at most `1` are the lengths of words `c i`, `i ∈ s`, such that no
-`c i` is a prefix of an other `c j`. -/
+/-- Let $`D` be the number of letters of the nonempty finite alphabet {lean}`α`. Lengths on a finite
+set {lean}`s` of indices with Kraft sum at most $`1` are the lengths of words $`c(i)`, $`i \in s`,
+such that no $`c(i)` is a prefix of an other $`c(j)`. -/
 private theorem exists_length_eq_pairwise_not_prefix (ℓ : ι → ℕ) (s : Finset ι) :
     ∑ i ∈ s, (1 / (Fintype.card α : ℝ)) ^ ℓ i ≤ 1 →
       ∃ c : ι → List α, (∀ i ∈ s, (c i).length = ℓ i) ∧
@@ -198,9 +207,10 @@ private theorem exists_length_eq_pairwise_not_prefix (ℓ : ι → ℕ) (s : Fin
     rw [hw, hlen j hj']
     exact hmax j hj'
 
-/-- **The converse of Kraft's inequality.** Let `D` be the number of letters of the nonempty
-finite alphabet `α`. Lengths `ℓ : ι → ℕ` on a finite type with `∑ i, (1 / D) ^ ℓ i ≤ 1` are the
-lengths of a prefix code `c : ι → List α`. -/
+/-- *The converse of Kraft's inequality.* Let $`D` be the number of letters of the nonempty finite
+alphabet {lean}`α`. Lengths $`\mathcal{l} : \iota \to \mathbb{N}` on a finite type with
+$`\sum_i (1 / D)^{\ell(i)} \le 1` are the lengths of a prefix code
+$`c : \iota \to \operatorname{List}(\alpha)`. -/
 theorem exists_isPrefixCode_length_eq [Fintype ι] (ℓ : ι → ℕ)
     (h : ∑ i, (1 / (Fintype.card α : ℝ)) ^ ℓ i ≤ 1) :
     ∃ c : ι → List α, IsPrefixCode c ∧ ∀ i, (c i).length = ℓ i := by

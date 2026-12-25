@@ -9,33 +9,39 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 public import TauCeti.InformationTheory.Hellinger.Integral
 import Mathlib.Algebra.BigOperators.WithTop
 import TauCeti.MeasureTheory.Measure.PiWithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chi-squared divergence
 
-For measures `P` and `Q` on a measurable space, the *chi-squared divergence* `chiSqDiv P Q` is
-`∫⁻ (dP/dQ)² dQ - 1` when `P ≪ Q`, and `∞` otherwise, with values in `ℝ≥0∞`. For probability
-measures the truncated subtraction loses nothing, since then `∫⁻ (dP/dQ)² dQ ≥ 1`, and
-`1 + chiSqDiv P Q` is the Hellinger integral of order `2`. Without the absolute continuity branch,
-`P = (δ₀ + δ₁)/2` and `Q = δ₀` would give `(1/2)² - 1`, truncated to `0`, for two different laws.
+For measures $`P` and $`Q` on a measurable space, the _chi-squared divergence_
+$`\operatorname{chiSqDiv}(P, Q)` is $`\int (dP/dQ)^2 \, dQ - 1` when $`P \ll Q`, and $`\infty`
+otherwise, with values in $`\mathbb{R}\ge0\infty`. For probability measures the truncated
+subtraction loses nothing, since then $`\int (dP/dQ)^2 \, dQ \ge 1`, and
+$`1 + \operatorname{chiSqDiv}(P, Q)` is the Hellinger integral of order $`2`. Without the absolute
+continuity branch, $`P = (\delta_0 + \delta_1)/2` and $`Q = \delta_0` would give $`(1/2)^2 - 1`,
+truncated to $`0`, for two different laws.
 
 ## Main definitions
 
-* `TauCeti.chiSqDiv P Q`: the chi-squared divergence of `P` from `Q`.
+* {forward}`TauCeti.chiSqDiv` of $`P` and $`Q`: the chi-squared divergence of $`P` from $`Q`.
 
 ## Main results
 
-* `TauCeti.one_add_chiSqDiv_of_absolutelyContinuous`: for probability measures with `P ≪ Q`,
-  `1 + chiSqDiv P Q = ∫⁻ (dP/dQ)² dQ`.
-* `TauCeti.one_add_chiSqDiv_eq_hellingerIntegral`: for probability measures,
-  `1 + chiSqDiv P Q = hellingerIntegral 2 P Q`.
-* `TauCeti.chiSqDiv_eq_zero_iff`: for probability measures, `chiSqDiv P Q = 0 ↔ P = Q`.
-* `TauCeti.one_add_chiSqDiv_pi`: tensorization,
-  `1 + chiSqDiv (Measure.pi P) (Measure.pi Q) = ∏ i, (1 + chiSqDiv (P i) (Q i))`.
+* {forward}`TauCeti.one_add_chiSqDiv_of_absolutelyContinuous`: for probability measures with
+  $`P \ll Q`, $`1 + \operatorname{chiSqDiv}(P, Q) = \int (dP/dQ)^2 \, dQ`.
+* {forward}`TauCeti.one_add_chiSqDiv_eq_hellingerIntegral`: for probability measures,
+  $`1 + \operatorname{chiSqDiv}(P, Q) = \operatorname{hellingerIntegral}(2, P, Q)`.
+* {forward}`TauCeti.chiSqDiv_eq_zero_iff`: for probability measures,
+  $`\operatorname{chiSqDiv}(P, Q) = 0 \iff P = Q`.
+* {forward}`TauCeti.one_add_chiSqDiv_pi`: tensorization,
+  $`1 + \operatorname{chiSqDiv}(\prod_i P_i, \prod_i Q_i) = \prod_i (1 + \operatorname{chiSqDiv}(P_i, Q_i))`.
 
 ## References
 
-* A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer, 2009, Section 2.4,
+* A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer, 2009, Section 2.4,
   p. 86, property (ii) (tensorization).
 -/
 
@@ -49,8 +55,9 @@ namespace TauCeti
 variable {X : Type*} [MeasurableSpace X]
 
 open scoped Classical in
-/-- The chi-squared divergence `∫⁻ (dP/dQ)² dQ - 1` of `P` from `Q`, with values in `ℝ≥0∞`, when
-`P` is absolutely continuous with respect to `Q`, and `∞` otherwise. -/
+/-- The chi-squared divergence $`\int (dP/dQ)^2 \, dQ - 1` of {lean}`P` from {lean}`Q`, with values
+in $`\mathbb{R}\ge0\infty`, when {lean}`P` is absolutely continuous with respect to {lean}`Q`, and
+$`\infty` otherwise. -/
 noncomputable def chiSqDiv (P Q : Measure X) : ℝ≥0∞ :=
   if P ≪ Q then (∫⁻ x, P.rnDeriv Q x ^ 2 ∂Q) - 1 else ∞
 
@@ -60,13 +67,13 @@ theorem chiSqDiv_def (P Q : Measure X) :
     chiSqDiv P Q = if P ≪ Q then (∫⁻ x, P.rnDeriv Q x ^ 2 ∂Q) - 1 else ∞ :=
   (rfl)
 
-/-- The chi-squared divergence is `∞` unless `P ≪ Q`. -/
+/-- The chi-squared divergence is $`\infty` unless $`P \ll Q`. -/
 theorem chiSqDiv_of_not_absolutelyContinuous {P Q : Measure X} (h : ¬P ≪ Q) :
     chiSqDiv P Q = ∞ := by
   simp [chiSqDiv, h]
 
-/-- For probability measures with `P ≪ Q`, `1 + chiSqDiv P Q` is `∫⁻ (dP/dQ)² dQ`: the integral is
-at least `1`, so the truncated subtraction in the definition loses nothing. -/
+/-- For probability measures with $`P \ll Q`, {lean}`1 + chiSqDiv P Q` is $`\int (dP/dQ)^2 \, dQ`:
+the integral is at least $`1`, so the truncated subtraction in the definition loses nothing. -/
 theorem one_add_chiSqDiv_of_absolutelyContinuous {P Q : Measure X} [IsProbabilityMeasure P]
     [IsProbabilityMeasure Q] (h : P ≪ Q) :
     1 + chiSqDiv P Q = ∫⁻ x, P.rnDeriv Q x ^ 2 ∂Q := by
@@ -75,7 +82,7 @@ theorem one_add_chiSqDiv_of_absolutelyContinuous {P Q : Measure X} [IsProbabilit
     simpa [hellingerIntegral_eq_lintegral_rnDeriv_rpow (Or.inr h), ENNReal.rpow_two] using this
   simp only [chiSqDiv, h, ite_true, add_tsub_cancel_of_le h1]
 
-/-- For probability measures, `1 + chiSqDiv P Q` is the Hellinger integral of order `2`. -/
+/-- For probability measures, {lean}`1 + chiSqDiv P Q` is the Hellinger integral of order $`2`. -/
 theorem one_add_chiSqDiv_eq_hellingerIntegral (P Q : Measure X) [IsProbabilityMeasure P]
     [IsProbabilityMeasure Q] : 1 + chiSqDiv P Q = hellingerIntegral 2 P Q := by
   by_cases h : P ≪ Q
@@ -95,14 +102,14 @@ theorem chiSqDiv_eq_zero_iff (P Q : Measure X) [IsProbabilityMeasure P]
   · intro h
     simpa using h
 
-/-- The chi-squared divergence of a probability measure from itself is `0`. -/
+/-- The chi-squared divergence of a probability measure from itself is $`0`. -/
 @[simp]
 theorem chiSqDiv_self (P : Measure X) [IsProbabilityMeasure P] : chiSqDiv P P = 0 :=
   (chiSqDiv_eq_zero_iff P P).2 rfl
 
-/-- **Tensorization of `1 + χ²`**: for finitely many probability measures `P i` and `Q i`,
-`1 + chiSqDiv (Measure.pi P) (Measure.pi Q) = ∏ i, (1 + chiSqDiv (P i) (Q i))`. If some `P i` is
-not absolutely continuous with respect to `Q i`, both sides are `∞`. -/
+/-- *Tensorization of $`1 + \chi^2`*: for finitely many probability measures $`P(i)` and $`Q(i)`,
+{lean}`1 + chiSqDiv (Measure.pi P) (Measure.pi Q) = ∏ i, (1 + chiSqDiv (P i) (Q i))`. If some
+$`P(i)` is not absolutely continuous with respect to $`Q(i)`, both sides are $`\infty`. -/
 theorem one_add_chiSqDiv_pi {ι : Type*} [Fintype ι] {X : ι → Type*}
     [∀ i, MeasurableSpace (X i)] (P Q : ∀ i, Measure (X i)) [∀ i, IsProbabilityMeasure (P i)]
     [∀ i, IsProbabilityMeasure (Q i)] :

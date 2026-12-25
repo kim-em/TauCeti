@@ -6,40 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.McLaughlin.Orbits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of the McLaughlin permutation model
 
-The exact ATLAS model `TauCeti.Sporadic.McL` has order `898128000` (`TauCeti.Sporadic.card_McL`).
-Along the points `0, 1, 2, 3, 4, 5` its basic orbits have lengths `275, 112, 81, 36, 5, 2` and the
-final pointwise stabilizer is trivial. `McLaughlin.Orbits` establishes all of these but the fifth,
-which this file supplies: the orbit of `4` under the pointwise stabilizer of `{0, 1, 2, 3}` is
-`{4, 37, 40, 102, 119}`, so that this stabilizer has order `10`. Through the surjection
-`exists_surjective_McL`, the presented McLaughlin group has at least `898128000` elements whenever
-it is finite (`TauCeti.Sporadic.le_natCard_group_McL`).
+The exact ATLAS model {name}`TauCeti.Sporadic.McL` has order $`898128000`
+({forward}`TauCeti.Sporadic.card_McL`). Along the points $`0, 1, 2, 3, 4, 5` its basic orbits have
+lengths $`275, 112, 81, 36, 5, 2` and the final pointwise stabilizer is trivial.
+{module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.McLaughlin.Orbits` establishes all of these but
+the fifth, which this file supplies: the orbit of $`4` under the pointwise stabilizer of
+$`\{0, 1, 2, 3\}` is $`\{4, 37, 40, 102, 119\}`, so that this stabilizer has order $`10`. Through
+the surjection {name (full := TauCeti.Sporadic.exists_surjective_McL)}`exists_surjective_McL`, the
+presented McLaughlin group has at least $`898128000` elements whenever it is finite
+({forward}`TauCeti.Sporadic.le_natCard_group_McL`).
 
-The orbit contains the five points because an explicit word of order five fixes `0, 1, 2, 3` and
+The orbit contains the five points because an explicit word of order five fixes $`0, 1, 2, 3` and
 cycles them. That it contains no other point cannot be read off the McLaughlin graph, whose
-automorphism group `McL:2` is twice as large; it needs an invariant of `McL` that the outer
-automorphism does not preserve. The invariant used is a family of `2025` sets of `22` points,
-listed as the images of one seed set under words in the generators, and a kernel computation
-checks that each generator permutes the family, so that every element of `McL` does. (These sets
-are one of the two `McL`-orbits of `22`-point cocliques of the graph, the fixed sets of one class
-of subgroups `M₂₂`; the proof does not use this.) For `p < 4`, the number of points of a set
-adjacent to `p` does not change when an element of `McL` fixing `p` moves the set. Every point
-other than `0, 1, 2, 3, 4, 37, 40, 102, 119` lies on a set of the family whose four adjacency
-counts occur on no set through `4`, so no element of `McL` fixing `0, 1, 2, 3` sends `4` there.
+automorphism group $`\mathrm{McL}{:}2` is twice as large; it needs an invariant of
+{forward_lean (ns := TauCeti.Sporadic.McL)}`McL` that the outer automorphism does not preserve. The
+invariant used is a family of $`2025` sets of $`22` points, listed as the images of one seed set
+under words in the generators, and a kernel computation checks that each generator permutes the
+family, so that every element of {forward_lean (ns := TauCeti.Sporadic.McL)}`McL` does. (These sets
+are one of the two {forward_lean (ns := TauCeti.Sporadic.McL)}`McL`-orbits of $`22`-point cocliques
+of the graph, the fixed sets of one class of subgroups $`M_{22}`; the proof does not use this.) For
+$`p < 4`, the number of points of a set adjacent to $`p` does not change when an element of
+{forward_lean (ns := TauCeti.Sporadic.McL)}`McL` fixing $`p` moves the set. Every point other than
+$`0, 1, 2, 3, 4, 37, 40, 102, 119` lies on a set of the family whose four adjacency counts occur on
+no set through $`4`, so no element of {forward_lean (ns := TauCeti.Sporadic.McL)}`McL` fixing
+$`0, 1, 2, 3` sends $`4` there.
 
-Adjacency is the relation `related` of `McLaughlin.Orbits`, whose invariance under `McL` is
-proved there. The words, tables and witnesses were found by computer search; only their
-kernel-checked evaluations enter the proofs.
+Adjacency is the relation {forward_lean (ns := TauCeti.Sporadic.McL)}`related` of
+{module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.McLaughlin.Orbits`, whose invariance under
+{forward_lean (ns := TauCeti.Sporadic.McL)}`McL` is proved there. The words, tables and witnesses
+were found by computer search; only their kernel-checked evaluations enter the proofs.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, representation `McLG1-p275B0` and the maximal subgroups of `McL`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/McL/>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  representation McLG1-p275B0 and the maximal subgroups of
+  {forward_lean (ns := TauCeti.Sporadic.McL)}`McL`,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/McL/`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1.
 -/
 
@@ -193,7 +203,7 @@ private theorem wordPerm_three_mul_add {w l : ℕ} (hw : 1 ≤ w) (hw' : w < 3 ^
   · rw [show (3 * w + l) % 3 = l by omega, show (3 * w + l) / 3 = w by omega,
       wordPerm_succ_of_lt 31 w hw']
 
-/-! ### A family of cocliques permuted by `McL` -/
+/-! ### A family of cocliques permuted by {name}`McL` -/
 
 /- The seed coclique, as a list of points and as a bit mask. -/
 private def seedList : List (Fin 275) :=
@@ -729,7 +739,7 @@ private theorem cycleWord_spec : ((List.range 4).all (fun p ↦ wordN 32 cycleWo
     wordN 32 cycleWord 37 == 119 && wordN 32 cycleWord 119 == 40) = true := by
   decide +kernel
 
-/-- The exact orbit of `4` under the pointwise stabilizer of `{0, 1, 2, 3}` in the ATLAS
+/-- The exact orbit of $`4` under the pointwise stabilizer of $`\{0, 1, 2, 3\}` in the ATLAS
 model. -/
 theorem orbit_fixing_zero_one_two_three_four :
     orbit ↥(McL ⊓ fixingSubgroup (Equiv.Perm (Fin 275)) ({0, 1, 2, 3} : Set (Fin 275)))
@@ -769,7 +779,7 @@ theorem orbit_fixing_zero_one_two_three_four :
   rw [orbit_fixing_zero_one_two_three_four, Set.ncard_coe_finset]
   decide
 
-/-- The pointwise stabilizer of `{0, 1, 2, 3}` in the exact ATLAS model has order ten. -/
+/-- The pointwise stabilizer of $`\{0, 1, 2, 3\}` in the exact ATLAS model has order ten. -/
 -- Simplify the subgroup's order before its membership predicate expands the intersection.
 @[simp↓] theorem card_fixing_zero_one_two_three :
     Nat.card ↥(McL ⊓ fixingSubgroup (Equiv.Perm (Fin 275)) ({0, 1, 2, 3} : Set (Fin 275))) =
@@ -791,14 +801,14 @@ end TauCeti.Sporadic.McL
 namespace TauCeti.Sporadic
 
 /-- The ATLAS McLaughlin permutation model has order
-`898128000 = 275 * 112 * 81 * 36 * 5 * 2`. -/
+$`898128000 = 275 \cdot 112 \cdot 81 \cdot 36 \cdot 5 \cdot 2`. -/
 @[simp]
 theorem card_McL : Nat.card McL = 898128000 := by
   rw [McL.card_eq_89812800_mul_card_fixingSubgroup, McL.card_fixing_zero_one_two_three]
 
 /-- The group presented by the transcribed McLaughlin presentation, when finite, has at least
-`898128000` elements, since it maps onto the model `McL`. Finiteness is a hypothesis: with the
-junk value `Nat.card = 0` for infinite types, a surjection alone gives no lower bound. -/
+$`898128000` elements, since it maps onto the model {name}`McL`. Finiteness is a hypothesis: with
+the junk value {lean}`Nat.card = 0` for infinite types, a surjection alone gives no lower bound. -/
 theorem le_natCard_group_McL (h : 0 < Nat.card SporadicName.McL.Group) :
     898128000 ≤ Nat.card SporadicName.McL.Group := by
   have := Nat.finite_of_card_ne_zero h.ne'

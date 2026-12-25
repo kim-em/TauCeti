@@ -9,28 +9,32 @@ public import Mathlib.GroupTheory.DoubleCoset
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 
 import Mathlib.Algebra.Group.Subgroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tits systems
 
-A **Tits system**, or **BN-pair**, in a group `G` consists of two subgroups `B` and `N` and a
-set of simple reflections in `W = N / (B ∩ N)`.  The subgroups generate `G`, the intersection
-`B ∩ N` is normal in `N`, the simple reflections generate `W` and are involutions, and the
+A *Tits system*, or *BN-pair*, in a group $`G` consists of two subgroups $`B` and $`N` and a
+set of simple reflections in $`W = N / (B \cap N)`.  The subgroups generate $`G`, the intersection
+$`B \cap N` is normal in $`N`, the simple reflections generate $`W` and are involutions, and the
 double cosets satisfy the Tits multiplication and nondegeneracy axioms.
 
 ## Main definitions
 
-* `TauCeti.TitsSystem`: a Tits system with its simple reflections in the Weyl quotient.
-* `TauCeti.TitsSystem.intersection`: the subgroup `B ∩ N`, regarded as a subgroup of `N`.
-* `TauCeti.TitsSystem.WeylGroup`: the quotient `N / (B ∩ N)`.
-* `TauCeti.TitsSystem.simple`: the simple reflections in the Weyl group.
-* `TauCeti.TitsSystem.simple_mul_simple_self`, `TauCeti.TitsSystem.inv_simple` and
-  `TauCeti.TitsSystem.simple_ne_one`: the simple reflections are nontrivial involutions.
+* {forward}`TauCeti.TitsSystem`: a Tits system with its simple reflections in the Weyl quotient.
+* {forward}`TauCeti.TitsSystem.intersection`: the subgroup $`B \cap N`, regarded as a subgroup of
+  $`N`.
+* {forward}`TauCeti.TitsSystem.WeylGroup`: the quotient $`N / (B \cap N)`.
+* {forward}`TauCeti.TitsSystem.simple`: the simple reflections in the Weyl group.
+* {forward}`TauCeti.TitsSystem.simple_mul_simple_self`, {forward}`TauCeti.TitsSystem.inv_simple` and
+  {forward}`TauCeti.TitsSystem.simple_ne_one`: the simple reflections are nontrivial involutions.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Sections 29.1--29.2.
-* T. A. Springer, *Linear Algebraic Groups*, second edition (1998), Section 8.3.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Sections 29.1--29.2.
+* T. A. Springer, _Linear Algebraic Groups_, second edition (1998), Section 8.3.
 -/
 
 public section
@@ -39,29 +43,30 @@ open scoped Pointwise
 
 namespace TauCeti
 
-/-- A **Tits system** (or **BN-pair**) in `G`.
+/-- A *Tits system* (or *BN-pair*) in {lean}`G`.
 
-The field `mul_doubleCoset_subset` is the usual axiom
-`B s B w B ⊆ B (s w) B ∪ B w B`.  Its representative is supplied existentially so the
-structure records only the representation-independent simple set in `N / (B ∩ N)`. -/
+The field {forward (full := TauCeti.TitsSystem.mul_doubleCoset_subset)}`mul_doubleCoset_subset` is
+the usual axiom $`B s B w B \subseteq B (s w) B \cup B w B`. Its representative is supplied
+existentially so the structure records only the representation-independent simple set in
+$`N / (B \cap N)`. -/
 @[ext]
 structure TitsSystem (G : Type*) [Group G] where
-  /-- The subgroup conventionally denoted `B`. -/
+  /-- The subgroup conventionally denoted $`B`. -/
   subgroupB : Subgroup G
-  /-- The subgroup conventionally denoted `N`. -/
+  /-- The subgroup conventionally denoted $`N`. -/
   subgroupN : Subgroup G
-  /-- The subgroups `B` and `N` generate the ambient group. -/
+  /-- The subgroups $`B` and $`N` generate the ambient group. -/
   closure_subgroupB_union_subgroupN :
     Subgroup.closure ((subgroupB : Set G) ∪ subgroupN) = ⊤
-  /-- The intersection `B ∩ N`, regarded inside `N`, is normal. -/
+  /-- The intersection $`B \cap N`, regarded inside $`N`, is normal. -/
   intersection_normal : (subgroupB.subgroupOf subgroupN).Normal
-  /-- The simple reflections in the Weyl quotient `N / (B ∩ N)`. -/
+  /-- The simple reflections in the Weyl quotient $`N / (B \cap N)`. -/
   simple : Set (subgroupN ⧸ subgroupB.subgroupOf subgroupN)
   /-- The simple reflections generate the Weyl quotient. -/
   closure_simple :
     let _ := intersection_normal
     Subgroup.closure simple = ⊤
-  /-- Every simple reflection has a representative whose square lies in `B ∩ N`. -/
+  /-- Every simple reflection has a representative whose square lies in $`B \cap N`. -/
   exists_simpleRep_mul_self_mem
       (s : subgroupN ⧸ subgroupB.subgroupOf subgroupN) (hs : s ∈ simple) :
     ∃ r : subgroupN,
@@ -78,7 +83,7 @@ structure TitsSystem (G : Type*) [Group G] where
               DoubleCoset.doubleCoset (w : G) subgroupB subgroupB ⊆
             DoubleCoset.doubleCoset ((r * w : subgroupN) : G) subgroupB subgroupB ∪
               DoubleCoset.doubleCoset (w : G) subgroupB subgroupB
-  /-- No simple reflection conjugates `B` into `B`. -/
+  /-- No simple reflection conjugates $`B` into $`B`. -/
   exists_conj_not_mem
       (s : subgroupN ⧸ subgroupB.subgroupOf subgroupN) (hs : s ∈ simple) :
     ∃ r : subgroupN,
@@ -89,18 +94,18 @@ namespace TitsSystem
 
 variable {G : Type*} [Group G] (T : TitsSystem G)
 
-/-- The intersection `B ∩ N`, regarded as a subgroup of `N`. -/
+/-- The intersection $`B \cap N`, regarded as a subgroup of $`N`. -/
 abbrev intersection : Subgroup T.subgroupN :=
   T.subgroupB.subgroupOf T.subgroupN
 
-/-- Membership in the intersection means membership in `B` after forgetting the `N` subtype. -/
+/-- Membership in the intersection means membership in $`B` after forgetting the $`N` subtype. -/
 theorem mem_intersection (n : T.subgroupN) : n ∈ T.intersection ↔ (n : G) ∈ T.subgroupB :=
   Iff.rfl
 
 instance intersectionNormal : T.intersection.Normal :=
   T.intersection_normal
 
-/-- The Weyl group `W = N / (B ∩ N)` of a Tits system. -/
+/-- The Weyl group $`W = N / (B \cap N)` of a Tits system. -/
 abbrev WeylGroup :=
   T.subgroupN ⧸ T.intersection
 

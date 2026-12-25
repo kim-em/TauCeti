@@ -13,12 +13,14 @@ import TauCeti.MeasureTheory.MeasurableSpace.Sup
 import TauCeti.MeasureTheory.Function.ConditionalLExpectation
 import TauCeti.InformationTheory.CondExpPartitionEntropy.ChainRule
 
+set_option doc.verso true
+
 /-!
 # The conditional chain rule for countable labels
 
-For a finite measure and countable labels, the entropy of a pair given `m` is the entropy of
-the first label given `m` plus the entropy of the second given `m ⊔ σ(a)`. This identity holds
-in `ℝ≥0∞`, including infinite entropies.
+For a finite measure and countable labels, the entropy of a pair given $`m` is the entropy of the
+first label given $`m` plus the entropy of the second given $`m \sqcup \sigma(a)`. This identity
+holds in $`\mathbb{R}\ge0\infty`, including infinite entropies.
 -/
 
 public section
@@ -144,10 +146,10 @@ private theorem condExpCountablePartitionEntropy_sup_comap_eq_tsum [Countable ι
   rw [lintegral_congr_ae hgj, lintegral_tsum fun i ↦ ((hg i j).indicator (ha i)).aemeasurable]
   exact tsum_congr fun i ↦ lintegral_indicator (ha i) _
 
-/-- **Countable conditional chain rule.** For a finite measure and countable labels, the
+/-- *Countable conditional chain rule.* For a finite measure and countable labels, the
 conditional entropy of the pair is the sum of the conditional entropy of the first label
 and that of the second after adjoining the first label's σ-algebra to the conditioning
-σ-algebra. The equality is in `ℝ≥0∞`. -/
+σ-algebra. The equality is in $`\mathbb{R}\ge0\infty`. -/
 theorem condExpCountablePartitionEntropy_pair [Countable ι] [Countable κ]
     (hm : m ≤ mX) (ha : ∀ i, MeasurableSet (a ⁻¹' {i}))
     (hb : ∀ j, NullMeasurableSet (b ⁻¹' {j}) μ) :

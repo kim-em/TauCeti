@@ -9,60 +9,66 @@ public import Mathlib.GroupTheory.Torsion
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.Algebra.Group.Equiv.TypeTags
 import Mathlib.GroupTheory.Perm.Cycle.Type
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion subgroup under a product decomposition
 
-Let `A` be an abelian group isomorphic to `Multiplicative (M × T)`, where `M` is a torsion-free
-additive group and `T` is a torsion additive group. Then the torsion subgroup of `A` is exactly the
-preimage of the factor `T`, and the quotient `A ⧸ torsion A` is identified with `M`.
-The torsion-factor identification needs only additive monoid structures on the factors; the
-quotient construction additionally uses an additive group structure on `M`.
+Let $`A` be an abelian group isomorphic to {forward_lean}`Multiplicative (M × T)`, where $`M` is a
+torsion-free additive group and $`T` is a torsion additive group. Then the torsion subgroup of $`A`
+is exactly the preimage of the factor $`T`, and the quotient $`A / \operatorname{torsion}(A)` is
+identified with $`M`. The torsion-factor identification needs only additive monoid structures on the
+factors; the quotient construction additionally uses an additive group structure on $`M`.
 
 These are the statements behind the uniqueness clauses of the structure theorems for finitely
-generated abelian groups and for topologically finitely generated abelian pro-`p` groups: in a
-decomposition `A ≅ M × T` of this shape the factor `T` is the torsion subgroup and `M` is the
-torsion-free quotient, so both are determined by `A` up to isomorphism. The topological version
-of the quotient identification is `TauCeti.quotientTorsionContinuousMulEquiv` in
-`TauCeti.Topology.Algebra.Group.Torsion`.
+generated abelian groups and for topologically finitely generated abelian pro-$`p` groups: in a
+decomposition $`A \cong M \times T` of this shape the factor $`T` is the torsion subgroup and $`M`
+is the torsion-free quotient, so both are determined by $`A` up to isomorphism. The topological
+version of the quotient identification is
+{name (scope := "TauCeti.Topology.Algebra.Group.Torsion")}`TauCeti.quotientTorsionContinuousMulEquiv`
+in {module -checked}`TauCeti.Topology.Algebra.Group.Torsion`.
 
 ## Main definitions
 
-* `TauCeti.subsingleton_of_mulEquiv`: if `A` is torsion-free, the factor `T` is trivial (this
-  needs no torsion-freeness hypothesis on `M`).
-* `TauCeti.mem_torsion_iff_of_mulEquiv`: an element is torsion exactly when its `M`-coordinate
-  vanishes.
-* `TauCeti.torsionMulEquiv`: the torsion subgroup of `A` is isomorphic to `T`.
-* `TauCeti.natCard_torsion_of_mulEquiv`, `TauCeti.finite_torsion_of_mulEquiv`,
-  `TauCeti.isCyclic_torsion_of_mulEquiv`: the torsion subgroup of `A` has the cardinality of `T`,
-  and it is finite, respectively cyclic, when `T` is.
-* `TauCeti.torsionFactorAddEquiv`: two decompositions of `A` have isomorphic torsion factors.
-* `TauCeti.quotientTorsionMulEquiv`: the quotient of `A` by its torsion subgroup is isomorphic to
-  `M`.
+* {forward}`TauCeti.subsingleton_of_mulEquiv`: if $`A` is torsion-free, the factor $`T` is trivial
+  (this needs no torsion-freeness hypothesis on $`M`).
+* {forward}`TauCeti.mem_torsion_iff_of_mulEquiv`: an element is torsion exactly when its
+  $`M`-coordinate vanishes.
+* {forward}`TauCeti.torsionMulEquiv`: the torsion subgroup of $`A` is isomorphic to $`T`.
+* {forward}`TauCeti.natCard_torsion_of_mulEquiv`, {forward}`TauCeti.finite_torsion_of_mulEquiv`,
+  {forward}`TauCeti.isCyclic_torsion_of_mulEquiv`: the torsion subgroup of $`A` has the cardinality
+  of $`T`, and it is finite, respectively cyclic, when $`T` is.
+* {forward}`TauCeti.torsionFactorAddEquiv`: two decompositions of $`A` have isomorphic torsion
+  factors.
+* {forward}`TauCeti.quotientTorsionMulEquiv`: the quotient of $`A` by its torsion subgroup is
+  isomorphic to $`M`.
 -/
 
 /-!
-# `p`-primary torsion abelian groups
+# $`p`-primary torsion abelian groups
 
-An additive commutative group `M` is `p`-primary torsion when every element is annihilated by
-some power of `p`: this is Mathlib's `IsAddPGroup p M`, and it says that Mathlib's `p`-primary
-component `AddCommGroup.primaryComponent M p` is all of `M`. It is the class of coefficient
-modules that cohomological dimension at `p` is tested on.
+An additive commutative group $`M` is $`p`-primary torsion when every element is annihilated by some
+power of $`p`: this is Mathlib's {name}`IsAddPGroup` for $`p` and $`M`, and it says that Mathlib's
+$`p`-primary component {name}`AddCommGroup.primaryComponent` of $`M` at $`p` is all of $`M`. It is
+the class of coefficient modules that cohomological dimension at $`p` is tested on.
 
-Unlike a bound on the exponent, the condition is elementwise: for prime `p`,
-`⨁ₖ ZMod (p ^ k)` is `p`-primary torsion but is killed by no single power of `p`.
+Unlike a bound on the exponent, the condition is elementwise: for prime $`p`,
+$`\bigoplus_k \operatorname{ZMod}(p^k)` is $`p`-primary torsion but is killed by no single power of
+$`p`.
 
 ## Main results
 
-* `TauCeti.isAddPGroup_iff_primaryComponent_eq_top`: `M` is `p`-primary torsion exactly when its
-  `p`-primary component is all of `M`.
-* `TauCeti.primaryComponent_eq_bot_of_injective_nsmul`: injective multiplication by `p`
-  makes the `p`-primary component trivial.
-* `AddEquiv.primaryComponent_eq_bot_iff`: an additive equivalence preserves the triviality of
-  the `p`-primary component.
-* `IsAddPGroup.isAddTorsion`: a `p`-primary torsion group is torsion when `p ≠ 0`.
-* `TauCeti.AddCommGroup.prime_dvd_natCard_torsion_iff`: a prime `p` divides the order of a finite
-  torsion subgroup exactly when some nonzero element is killed by `p`.
+* {forward}`TauCeti.isAddPGroup_iff_primaryComponent_eq_top`: $`M` is $`p`-primary torsion exactly
+  when its $`p`-primary component is all of $`M`.
+* {forward}`TauCeti.primaryComponent_eq_bot_of_injective_nsmul`: injective multiplication by $`p`
+  makes the $`p`-primary component trivial.
+* {forward}`AddEquiv.primaryComponent_eq_bot_iff`: an additive equivalence preserves the triviality
+  of the $`p`-primary component.
+* {forward}`IsAddPGroup.isAddTorsion`: a $`p`-primary torsion group is torsion when $`p \ne 0`.
+* {forward}`TauCeti.AddCommGroup.prime_dvd_natCard_torsion_iff`: a prime $`p` divides the order of a
+  finite torsion subgroup exactly when some nonzero element is killed by $`p`.
 -/
 
 public section
@@ -85,8 +91,9 @@ section Monoid
 
 variable [AddMonoid M] [AddMonoid T]
 
-/-- Under an isomorphism `A ≃* Multiplicative (M × T)` with `T` torsion, if `A` is torsion-free
-then the factor `T` is trivial: every element of `T` embeds as a torsion element of `A`. -/
+/-- Under an isomorphism {lean}`A ≃* Multiplicative (M × T)` with {lean}`T` torsion, if {lean}`A` is
+torsion-free then the factor {lean}`T` is trivial: every element of {lean}`T` embeds as a torsion
+element of {lean}`A`. -/
 theorem subsingleton_of_mulEquiv [Monoid A] [IsMulTorsionFree A] (hT : IsAddTorsion T)
     (e : A ≃* Multiplicative (M × T)) : Subsingleton T :=
   subsingleton_of_forall_eq 0 fun t ↦ by
@@ -96,16 +103,17 @@ theorem subsingleton_of_mulEquiv [Monoid A] [IsMulTorsionFree A] (hT : IsAddTors
 
 variable [CommGroup A] [IsAddTorsionFree M]
 
-/-- Under an isomorphism `A ≃* Multiplicative (M × T)` with `M` torsion-free and `T` torsion, an
-element of `A` is torsion exactly when its `M`-coordinate vanishes. -/
+/-- Under an isomorphism {lean}`A ≃* Multiplicative (M × T)` with {lean}`M` torsion-free and
+{lean}`T` torsion, an element of {lean}`A` is torsion exactly when its {lean}`M`-coordinate
+vanishes. -/
 theorem mem_torsion_iff_of_mulEquiv (hT : IsAddTorsion T) (e : A ≃* Multiplicative (M × T))
     {x : A} : x ∈ torsion A ↔ (e x).toAdd.1 = 0 := by
   rw [CommGroup.mem_torsion, ← e.injective.isOfFinOrder_iff (f := e.toMonoidHom),
     MulEquiv.coe_toMonoidHom, ← ofAdd_toAdd (e x), isOfFinOrder_ofAdd_iff]
   simp [IsOfFinAddOrder.prod_iff, isOfFinAddOrder_iff_eq_zero, hT (e x).toAdd.2]
 
-/-- Under an isomorphism `A ≃* Multiplicative (M × T)` with `M` torsion-free and `T` torsion, the
-torsion subgroup of `A` is the factor `T`. -/
+/-- Under an isomorphism {lean}`A ≃* Multiplicative (M × T)` with {lean}`M` torsion-free and
+{lean}`T` torsion, the torsion subgroup of {lean}`A` is the factor {lean}`T`. -/
 def torsionMulEquiv (hT : IsAddTorsion T) (e : A ≃* Multiplicative (M × T)) :
     torsion A ≃* Multiplicative T where
   toFun x := ofAdd (e x).toAdd.2
@@ -126,8 +134,8 @@ theorem coe_torsionMulEquiv_symm_apply (hT : IsAddTorsion T) (e : A ≃* Multipl
     (t : Multiplicative T) : ((torsionMulEquiv hT e).symm t : A) = e.symm (ofAdd (0, t.toAdd)) :=
   (rfl)
 
-/-- Two decompositions of `A` as torsion-free times torsion have isomorphic torsion factors: both
-are the torsion subgroup of `A`. -/
+/-- Two decompositions of {lean}`A` as torsion-free times torsion have isomorphic torsion factors:
+both are the torsion subgroup of {lean}`A`. -/
 def torsionFactorAddEquiv {M' T' : Type*} [AddMonoid M'] [IsAddTorsionFree M']
     [AddMonoid T'] (hT : IsAddTorsion T) (hT' : IsAddTorsion T')
     (e : A ≃* Multiplicative (M × T)) (e' : A ≃* Multiplicative (M' × T')) : T ≃+ T' :=
@@ -147,8 +155,8 @@ theorem torsionFactorAddEquiv_symm_apply {M' T' : Type*} [AddMonoid M'] [IsAddTo
     (torsionFactorAddEquiv hT hT' e e').symm t' = (e (e'.symm (ofAdd (0, t')))).toAdd.2 :=
   (rfl)
 
-/-- Under an isomorphism `A ≃* Multiplicative (M × T)` with `M` torsion-free and `T` torsion, the
-torsion subgroup of `A` has the cardinality of `T`. -/
+/-- Under an isomorphism {lean}`A ≃* Multiplicative (M × T)` with {lean}`M` torsion-free and
+{lean}`T` torsion, the torsion subgroup of {lean}`A` has the cardinality of {lean}`T`. -/
 theorem natCard_torsion_of_mulEquiv (hT : IsAddTorsion T) (e : A ≃* Multiplicative (M × T)) :
     Nat.card (torsion A) = Nat.card T := by
   rw [Nat.card_congr (torsionMulEquiv hT e).toEquiv, Nat.card_congr toAdd]
@@ -159,14 +167,14 @@ section AddGroup
 
 variable [CommGroup A] [AddMonoid M] [AddGroup T] [IsAddTorsionFree M]
 
-/-- Under an isomorphism `A ≃* Multiplicative (M × T)` with `M` torsion-free and `T` finite, the
-torsion subgroup of `A` is finite. -/
+/-- Under an isomorphism {lean}`A ≃* Multiplicative (M × T)` with {lean}`M` torsion-free and
+{lean}`T` finite, the torsion subgroup of {lean}`A` is finite. -/
 theorem finite_torsion_of_mulEquiv [Finite T] (e : A ≃* Multiplicative (M × T)) :
     Finite (torsion A) :=
   Finite.of_equiv _ (torsionMulEquiv isAddTorsion_of_finite e).symm.toEquiv
 
-/-- Under an isomorphism `A ≃* Multiplicative (M × T)` with `M` torsion-free and `T` cyclic, the
-torsion subgroup of `A` is cyclic. -/
+/-- Under an isomorphism {lean}`A ≃* Multiplicative (M × T)` with {lean}`M` torsion-free and
+{lean}`T` cyclic, the torsion subgroup of {lean}`A` is cyclic. -/
 theorem isCyclic_torsion_of_mulEquiv [IsAddCyclic T] (e : A ≃* Multiplicative (M × T)) :
     IsCyclic (torsion A) := by
   refine isCyclic_of_injective
@@ -188,8 +196,8 @@ section Quotient
 
 variable [CommGroup A] [AddGroup M] [AddMonoid T] [IsAddTorsionFree M]
 
-/-- Under an isomorphism `A ≃* Multiplicative (M × T)` with `M` torsion-free and `T` torsion, the
-quotient of `A` by its torsion subgroup is the factor `M`. -/
+/-- Under an isomorphism {lean}`A ≃* Multiplicative (M × T)` with {lean}`M` torsion-free and
+{lean}`T` torsion, the quotient of {lean}`A` by its torsion subgroup is the factor {lean}`M`. -/
 noncomputable def quotientTorsionMulEquiv (hT : IsAddTorsion T)
     (e : A ≃* Multiplicative (M × T)) : A ⧸ torsion A ≃* Multiplicative M :=
   QuotientGroup.liftEquiv (torsion A)
@@ -215,12 +223,13 @@ end Quotient
 
 variable {p : ℕ} {M : Type*} [AddCommGroup M]
 
-/-- A group is `p`-primary torsion exactly when its `p`-primary component is everything. -/
+/-- A group is {lean}`p`-primary torsion exactly when its {lean}`p`-primary component is everything.
+-/
 theorem isAddPGroup_iff_primaryComponent_eq_top :
     IsAddPGroup p M ↔ AddCommGroup.primaryComponent M p = ⊤ :=
   (AddSubgroup.eq_top_iff' (AddCommGroup.primaryComponent M p)).symm
 
-/-- If multiplication by `p` is injective, the `p`-primary component is trivial. -/
+/-- If multiplication by {lean}`p` is injective, the {lean}`p`-primary component is trivial. -/
 theorem primaryComponent_eq_bot_of_injective_nsmul
     (hp : Function.Injective fun x : M => p • x) :
     AddCommGroup.primaryComponent M p = ⊥ := by
@@ -232,22 +241,22 @@ theorem primaryComponent_eq_bot_of_injective_nsmul
     exact hp.iterate m
   exact hpPow (by simpa using hm)
 
-/-- An additive equivalence preserves the triviality of the `p`-primary component: the
-`p`-primary component of `M` is trivial exactly when that of `N` is. -/
+/-- An additive equivalence preserves the triviality of the {lean}`p`-primary component: the
+{lean}`p`-primary component of {lean}`M` is trivial exactly when that of {lean}`N` is. -/
 theorem _root_.AddEquiv.primaryComponent_eq_bot_iff {N : Type*} [AddCommGroup N] (e : M ≃+ N) :
     AddCommGroup.primaryComponent M p = ⊥ ↔ AddCommGroup.primaryComponent N p = ⊥ := by
   simp only [AddSubgroup.eq_bot_iff_forall, AddCommGroup.mem_primaryComponent, e.surjective.forall,
     ← map_nsmul, map_eq_zero_iff e e.injective]
 
-/-- A `p`-primary torsion group is torsion, for `p ≠ 0`: the power of `p` killing an element is a
-positive natural number. The hypothesis is used, since `0 ^ k • m = 0` holds for `k = 1` and
-every `m`. -/
+/-- A {lean}`p`-primary torsion group is torsion, for $`p \ne 0`: the power of {lean}`p` killing an
+element is a positive natural number. The hypothesis is used, since $`0^k \cdot m = 0` holds for
+$`k = 1` and every $`m`. -/
 theorem _root_.IsAddPGroup.isAddTorsion {M : Type*} [AddGroup M] (h : IsAddPGroup p M)
     (hp : p ≠ 0) : IsAddTorsion M := fun m ↦ h.isOfFinAddOrder hp m
 
-/-- **Cauchy's theorem for the torsion subgroup.** For a prime `p` and an abelian group whose
-torsion subgroup is finite, `p` divides the order of the torsion subgroup exactly when some
-nonzero element is killed by `p`. -/
+/-- *Cauchy's theorem for the torsion subgroup.* For a prime {lean}`p` and an abelian group whose
+torsion subgroup is finite, {lean}`p` divides the order of the torsion subgroup exactly when some
+nonzero element is killed by {lean}`p`. -/
 theorem AddCommGroup.prime_dvd_natCard_torsion_iff [Finite (AddCommGroup.torsion M)]
     (hp : p.Prime) : p ∣ Nat.card (AddCommGroup.torsion M) ↔ ∃ g : M, g ≠ 0 ∧ p • g = 0 := by
   have := Fact.mk hp
@@ -269,19 +278,19 @@ end TauCeti
 /-!
 # Elements of prime order in torsion groups
 
-* `IsMulTorsion.exists_prime_orderOf_mem`: a nontrivial subgroup of a torsion group contains an
-  element of prime order.
-* `MonoidHom.injective_domRestrict_of_isMulTorsion`: a homomorphism with torsion-free kernel is
-  injective on every torsion subgroup, in particular on every finite subgroup.
+* {forward}`IsMulTorsion.exists_prime_orderOf_mem`: a nontrivial subgroup of a torsion group
+  contains an element of prime order.
+* {forward}`MonoidHom.injective_domRestrict_of_isMulTorsion`: a homomorphism with torsion-free
+  kernel is injective on every torsion subgroup, in particular on every finite subgroup.
 -/
 
 section PrimeOrder
 
 variable {G : Type*} [Group G]
 
-/-- **Elements of prime order in a nontrivial subgroup.** A nontrivial subgroup of a torsion group
-contains an element of prime order: if `g ≠ 1` has order `n` and the prime `p` divides `n`, then
-`g ^ (n / p)` has order `p`. For a finite group this is a weak form of Cauchy's theorem. -/
+/-- *Elements of prime order in a nontrivial subgroup.* A nontrivial subgroup of a torsion group
+contains an element of prime order: if $`g \ne 1` has order $`n` and the prime $`p` divides $`n`,
+then $`g^{n / p}` has order $`p`. For a finite group this is a weak form of Cauchy's theorem. -/
 theorem IsMulTorsion.exists_prime_orderOf_mem (hG : IsMulTorsion G) {H : Subgroup G}
     (hH : H ≠ ⊥) : ∃ g ∈ H, (orderOf g).Prime := by
   obtain ⟨g, hgH, hg⟩ := H.bot_or_exists_ne_one.resolve_left hH
@@ -289,7 +298,7 @@ theorem IsMulTorsion.exists_prime_orderOf_mem (hG : IsMulTorsion G) {H : Subgrou
   refine ⟨g ^ (orderOf g / p), H.pow_mem hgH _, ?_⟩
   rwa [orderOf_pow_orderOf_div (hG g).orderOf_pos.ne' hpg]
 
-/-- **Injectivity on torsion subgroups.** A group homomorphism whose kernel is torsion-free is
+/-- *Injectivity on torsion subgroups.* A group homomorphism whose kernel is torsion-free is
 injective on every torsion subgroup: two elements with the same image differ by an element of the
 kernel, which has finite order when the subgroup is torsion. -/
 @[to_additive /-- An additive group homomorphism whose kernel is torsion-free is injective on

@@ -69,7 +69,7 @@ published presentation length, since such a length is measured after free and cy
 No length is recorded to compare it with: none of the five
 [tcenum](https://github.com/lhsoicher/tcenum) sections described above carries a letter count, and
 Bray's presentation page for $`\operatorname{Ru}`, which in any case describes a different
-two-generator presentation, prints `Length ??`. The figures below therefore state the transcribed
+two-generator presentation, prints "Length ??". The figures below therefore state the transcribed
 data for a reviewer to compare with the source, rather than checking it against a recorded number.
 
 ## Main definitions and results
@@ -98,7 +98,7 @@ data for a reviewer to compare with the source, rather than checking it against 
   commit [fb9dd89130fca8ad7dc4a92537c96ce7b30b62f1][tcenum-fb9dd89],
   {url}`https://github.com/lhsoicher/tcenum/blob/fb9dd89130fca8ad7dc4a92537c96ce7b30b62f1/presentations/Ru`.
 * J. N. Bray, presentation page for the Rudvalis group,
-  {url}`https://webspace.maths.qmul.ac.uk/j.n.bray/web/Pres/Ru.html`, which records `Length ??` and
+  {url}`https://webspace.maths.qmul.ac.uk/j.n.bray/web/Pres/Ru.html`, which records "Length ??" and
   so publishes no letter count.
 
 [tcenum-fb9dd89]: https://github.com/lhsoicher/tcenum/tree/fb9dd89130fca8ad7dc4a92537c96ce7b30b62f1

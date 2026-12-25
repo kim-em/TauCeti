@@ -9,40 +9,45 @@ public import TauCeti.GroupTheory.SurfaceGroup.Basic
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.GroupTheory.SurfaceGroup.Boundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surface groups of either orientability and their peripheral subgroups
 
-The surface groups `S⁺(g, m)` and `S⁻(g, m)` of `TauCeti.GroupTheory.SurfaceGroup.Basic` are
-collected into one family `TauCeti.SurfaceGroup.Signed o g m`, indexed by the orientability
-`o : Bool`, so that a surface can be recorded by the triple `(o, g, m)`. A subgroup of `S±(g, m)`
-is *peripheral* when it is trivial or contained in a conjugate of a boundary subgroup `⟨pⱼ⟩`.
+The surface groups $`S^+(g, m)` and $`S^-(g, m)` of {module}`TauCeti.GroupTheory.SurfaceGroup.Basic`
+are collected into one family {forward_lean}`TauCeti.SurfaceGroup.Signed o g m`, indexed by the
+orientability {forward_lean}`(o : Bool)`, so that a surface can be recorded by the triple
+$`(o, g, m)`. A subgroup of $`S\pm(g, m)` is _peripheral_ when it is trivial or contained in a
+conjugate of a boundary subgroup $`\langle p_j\rangle`.
 
 The fundamental group of a compact surface of negative Euler characteristic is not abelian; in
-particular the whole group is not peripheral. The peripheral elements `pⱼ` are nontrivial except
+particular the whole group is not peripheral. The peripheral elements $`p_j` are nontrivial except
 on the disc.
 
 ## Main definitions
 
-* `TauCeti.SurfaceGroup.Signed o g m`: the surface group `S⁺(g, m)` when `o = true` and `S⁻(g, m)`
-  when `o = false`, with its peripheral elements `TauCeti.SurfaceGroup.Signed.peripheral` and the
-  Euler characteristic `TauCeti.SurfaceGroup.Signed.eulerChar`.
-* `TauCeti.SurfaceGroup.Signed.IsPeripheral`: trivial subgroups and subgroups of conjugates of
-  the boundary subgroups.
+* {forward_lean}`TauCeti.SurfaceGroup.Signed o g m`: the surface group $`S^+(g, m)` when
+  {forward_lean}`o = true` and $`S^-(g, m)` when {forward_lean}`o = false`, with its peripheral
+  elements {forward}`TauCeti.SurfaceGroup.Signed.peripheral` and the Euler characteristic
+  {forward}`TauCeti.SurfaceGroup.Signed.eulerChar`.
+* {forward}`TauCeti.SurfaceGroup.Signed.IsPeripheral`: trivial subgroups and subgroups of conjugates
+  of the boundary subgroups.
 
 ## Main results
 
-* `TauCeti.SurfaceGroup.Signed.not_isMulCommutative_of_eulerChar_neg`: surface groups of negative
-  Euler characteristic are not abelian.
-* `TauCeti.SurfaceGroup.Signed.not_isPeripheral_top`: the whole group of a surface of negative
-  Euler characteristic is not peripheral.
-* `TauCeti.SurfaceGroup.Signed.peripheral_ne_one`: the peripheral elements are nontrivial unless
-  the surface is a disc, in particular when the Euler characteristic is negative
-  (`TauCeti.SurfaceGroup.Signed.peripheral_ne_one_of_eulerChar_neg`).
+* {forward}`TauCeti.SurfaceGroup.Signed.not_isMulCommutative_of_eulerChar_neg`: surface groups of
+  negative Euler characteristic are not abelian.
+* {forward}`TauCeti.SurfaceGroup.Signed.not_isPeripheral_top`: the whole group of a surface of
+  negative Euler characteristic is not peripheral.
+* {forward}`TauCeti.SurfaceGroup.Signed.peripheral_ne_one`: the peripheral elements are nontrivial
+  unless the surface is a disc, in particular when the Euler characteristic is negative
+  ({forward}`TauCeti.SurfaceGroup.Signed.peripheral_ne_one_of_eulerChar_neg`).
 
 ## References
 
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §5.1 and
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §5.1 and
   Definition 5.13 (boundary subgroups and extended boundary subgroups).
 -/
 
@@ -56,23 +61,24 @@ namespace SurfaceGroup
 
 /-! ### The family of surface groups -/
 
-/-- The surface group `S⁺(g, m)` when `o = true` and `S⁻(g, m)` when `o = false`. A
-nonorientable surface has genus at least one; for `g = 0` both presentations give the group of
-the sphere with `m` holes. The body is exposed so that `Signed true g m` and
-`Signed false g m` are the groups `Orientable g m` and `Nonorientable g m` themselves. -/
+/-- The surface group $`S^+(g, m)` when {forward_lean}`o = true` and $`S^-(g, m)` when
+{forward_lean}`o = false`. A nonorientable surface has genus at least one; for $`g = 0` both
+presentations give the group of the sphere with $`m` holes. The body is exposed so that
+{forward_lean}`Signed true g m` and {forward_lean}`Signed false g m` are the groups
+{forward_lean}`Orientable g m` and {forward_lean}`Nonorientable g m` themselves. -/
 @[expose] def Signed : Bool → ℕ → ℕ → Type
   | true, g, m => Orientable g m
   | false, g, m => Nonorientable g m
 
 namespace Signed
 
-/-- The group structure of `S±(g, m)`: that of `S⁺(g, m)` or of `S⁻(g, m)`, according as `o` is
-`true` or `false`. -/
+/-- The group structure of $`S\pm(g, m)`: that of $`S^+(g, m)` or of $`S^-(g, m)`, according as
+{lean}`o` is {name}`true` or {name}`false`. -/
 instance : ∀ (o : Bool) (g m : ℕ), Group (Signed o g m)
   | true, g, m => inferInstanceAs (Group (Orientable g m))
   | false, g, m => inferInstanceAs (Group (Nonorientable g m))
 
-/-- The peripheral (boundary) element `pⱼ` of `S±(g, m)`. -/
+/-- The peripheral (boundary) element $`p_j` of $`S\pm(g, m)`. -/
 def peripheral : (o : Bool) → (g m : ℕ) → Fin m → Signed o g m
   | true, g, m, j => Orientable.peripheral g m j
   | false, g, m, j => Nonorientable.peripheral g m j
@@ -85,7 +91,7 @@ theorem peripheral_true (g m : ℕ) (j : Fin m) :
 theorem peripheral_false (g m : ℕ) (j : Fin m) :
     peripheral false g m j = Nonorientable.peripheral g m j := (rfl)
 
-/-- The Euler characteristic of the surface of `S±(g, m)`: `2 - 2g - m` or `2 - g - m`. -/
+/-- The Euler characteristic of the surface of $`S\pm(g, m)`: $`2 - 2g - m` or $`2 - g - m`. -/
 def eulerChar : Bool → ℕ → ℕ → ℤ
   | true, g, m => Orientable.eulerChar g m
   | false, g, m => Nonorientable.eulerChar g m
@@ -98,7 +104,7 @@ theorem eulerChar_false (g m : ℕ) : eulerChar false g m = Nonorientable.eulerC
 
 variable {o : Bool} {g m : ℕ}
 
-/-- The Euler characteristic of `S±(g, m)` is `2 - 2g - m` or `2 - g - m`, according as the
+/-- The Euler characteristic of $`S\pm(g, m)` is $`2 - 2g - m` or $`2 - g - m`, according as the
 surface is orientable or not. -/
 theorem eulerChar_def : eulerChar o g m = 2 - (if o then 2 else 1) * g - m := by
   cases o <;> simp [Orientable.eulerChar_def, Nonorientable.eulerChar_def]
@@ -111,7 +117,7 @@ theorem not_isMulCommutative_of_eulerChar_neg (h : eulerChar o g m < 0) :
   · exact Nonorientable.not_isMulCommutative (.inr h)
   · exact Orientable.not_isMulCommutative_of_eulerChar_neg h
 
-/-- The peripheral elements of `S±(g, m)` are nontrivial unless the surface is the disc. -/
+/-- The peripheral elements of $`S\pm(g, m)` are nontrivial unless the surface is the disc. -/
 theorem peripheral_ne_one (h : g ≠ 0 ∨ m ≠ 1) (j : Fin m) : peripheral o g m j ≠ 1 := by
   intro hj
   cases o
@@ -128,8 +134,8 @@ theorem peripheral_ne_one_of_eulerChar_neg (h : eulerChar o g m < 0) (j : Fin m)
 
 /-! ### Peripheral subgroups -/
 
-/-- A subgroup of `S±(g, m)` is peripheral when it is trivial or contained in a conjugate of a
-boundary subgroup `⟨pⱼ⟩`. -/
+/-- A subgroup of $`S\pm(g, m)` is peripheral when it is trivial or contained in a conjugate of a
+boundary subgroup $`\langle p_j\rangle`. -/
 def IsPeripheral (K : Subgroup (Signed o g m)) : Prop :=
   K = ⊥ ∨ ∃ (j : Fin m) (s : Signed o g m),
     K ≤ (zpowers (peripheral o g m j)).map (MulAut.conj s).toMonoidHom
@@ -141,18 +147,18 @@ theorem isPeripheral_iff {K : Subgroup (Signed o g m)} :
 @[simp]
 theorem isPeripheral_bot : IsPeripheral (⊥ : Subgroup (Signed o g m)) := .inl rfl
 
-/-- The boundary subgroup `⟨pⱼ⟩` is peripheral. -/
+/-- The boundary subgroup $`\langle p_j\rangle` is peripheral. -/
 @[simp]
 theorem isPeripheral_zpowers_peripheral (j : Fin m) :
     IsPeripheral (zpowers (peripheral o g m j)) := .inr ⟨j, 1, by simp⟩
 
-/-- The boundary subgroup `⟨pⱼ⟩` of `S⁺(g, m)` is peripheral. -/
+/-- The boundary subgroup $`\langle p_j\rangle` of $`S^+(g, m)` is peripheral. -/
 @[simp]
 theorem isPeripheral_zpowers_orientable_peripheral (j : Fin m) :
     IsPeripheral (o := true) (zpowers (Orientable.peripheral g m j)) :=
   isPeripheral_zpowers_peripheral j
 
-/-- The boundary subgroup `⟨pⱼ⟩` of `S⁻(g, m)` is peripheral. -/
+/-- The boundary subgroup $`\langle p_j\rangle` of $`S^-(g, m)` is peripheral. -/
 @[simp]
 theorem isPeripheral_zpowers_nonorientable_peripheral (j : Fin m) :
     IsPeripheral (o := false) (zpowers (Nonorientable.peripheral g m j)) :=

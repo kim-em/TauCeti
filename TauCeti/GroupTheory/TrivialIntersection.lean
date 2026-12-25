@@ -11,95 +11,103 @@ public import Mathlib.GroupTheory.GroupAction.ConjAct
 public import Mathlib.GroupTheory.Index
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivial-intersection subgroups and Frobenius complements
 
-A subgroup `H` of `G` is a **trivial-intersection subgroup** when it meets each of its distinct
-conjugates trivially: `H ⊓ g H g⁻¹ = ⊥` whenever `g ∉ H`.  Equivalently `H` is *malnormal*: a
-nonidentity element of `H` is conjugated out of `H` by every `g ∉ H`.  A **Frobenius complement**
-is such a subgroup that is in addition proper and nontrivial, and `G` is then called a Frobenius
-group with complement `H`.
+A subgroup $`H` of $`G` is a *trivial-intersection subgroup* when it meets each of its distinct
+conjugates trivially: $`H \sqcap g H g^{-1} = \bot` whenever $`g \notin H`. Equivalently $`H` is
+_malnormal_: a nonidentity element of $`H` is conjugated out of $`H` by every $`g \notin H`. A
+*Frobenius complement* is such a subgroup that is in addition proper and nontrivial, and $`G` is
+then called a Frobenius group with complement $`H`.
 
 The elementwise form is the definition taken here, because it is what every proof uses; the
-lattice form is `TauCeti.isTISubgroup_iff_inf_conj_smul_eq_bot`.
+lattice form is {forward}`TauCeti.isTISubgroup_iff_inf_conj_smul_eq_bot`.
 
-Alongside the subgroup notion there is a set-level one.  A **trivial-intersection set** for `H` is
-a subset `S ⊆ H` normalized by `H` whose distinct `G`-conjugates are pairwise disjoint.  The
-example that matters is the nonidentity part `H# = (H : Set G) \ {1}` of a Frobenius complement
-(`TauCeti.IsFrobeniusComplement.isTISet_diff_one`).  Because the conjugates of such an `S` depend
-only on the coset of the conjugator and distinct cosets give disjoint conjugates, the elements they
-cover between them are indexed bijectively by the pairs (a coset of `H`, an element of `S`).  That
-bijection is the `Set.ncard` identity `(Group.conjugatesOfSet S).ncard = |G : H| · |S|`
-(`TauCeti.IsTISet.ncard_conjugatesOfSet`), which counts the covered elements when the parametrizing
-sets are finite — `H` of finite index and `S` finite — and reads `0` on an infinite side otherwise;
-that count is what makes the Frobenius kernel of `TauCeti/GroupTheory/FrobeniusKernel.lean` come
-out with `|G : H|` elements.
+Alongside the subgroup notion there is a set-level one. A *trivial-intersection set* for $`H` is a
+subset $`S \subseteq H` normalized by $`H` whose distinct $`G`-conjugates are pairwise disjoint. The
+example that matters is the nonidentity part $`H^{\#} = H \setminus \{1\}` of a Frobenius complement
+({forward}`TauCeti.IsFrobeniusComplement.isTISet_diff_one`). Because the conjugates of such an $`S`
+depend only on the coset of the conjugator and distinct cosets give disjoint conjugates, the
+elements they cover between them are indexed bijectively by the pairs (a coset of $`H`, an element
+of $`S`). That bijection is the {name}`Set.ncard` identity
+{name}`Group.conjugatesOfSet` of $`S` has {name}`Set.ncard` equal to $`|G : H| \cdot |S|`
+({forward}`TauCeti.IsTISet.ncard_conjugatesOfSet`), which counts the covered elements when the
+parametrizing sets are finite — $`H` of finite index and $`S` finite — and reads $`0` on an infinite
+side otherwise; that count is what makes the Frobenius kernel of
+{module -checked}`TauCeti.GroupTheory.FrobeniusKernel` come out with $`|G : H|` elements.
 
-A class function on `H` supported on such an `S` induces to `G` without changing its norm, as long
-as the order of `G` is invertible in the coefficient field `k` (`IsUnit (Nat.card G : k)`, as
-everywhere in this theory, because induction divides by that order).  That is the input to the
-exceptional-character argument for Frobenius's theorem.  That induction statement is
-`TauCeti.characterPairing_ind_ind_of_isTISet`, in
-`TauCeti/RepresentationTheory/Induction/TrivialIntersection.lean`.
+A class function on $`H` supported on such an $`S` induces to $`G` without changing its norm, as
+long as the order of $`G` is invertible in the coefficient field $`k` ({name}`IsUnit` of
+{name}`Nat.card` $`G` in $`k`, as everywhere in this theory, because induction divides by that
+order). That is the input to the exceptional-character argument for Frobenius's theorem. That
+induction statement is
+{name (scope := "TauCeti.RepresentationTheory.Induction.TrivialIntersection")}`TauCeti.characterPairing_ind_ind_of_isTISet`,
+in {module -checked}`TauCeti.RepresentationTheory.Induction.TrivialIntersection`.
 
 A concrete Frobenius group is normally presented the other way round, as a semidirect product
-`G = N ⋊ H` with `H` acting on `N` without nonidentity fixed points, and that presentation is
-enough: `TauCeti.isTISubgroup_of_sup_eq_top_of_fixedPointFree` reads the trivial-intersection
-condition off it, needing only `N ⊔ H = ⊤`, since the fixed-point hypothesis already forces
-`N ⊓ H = ⊥`.
-Conjugation by an element `g = n · t` outside `H` is conjugation by its `H`-part `t`, which stays
-inside `H`, followed by conjugation by its `N`-part `n`; so an element of `H` conjugated back into
-`H` commutes with `n`, and the fixed-point hypothesis leaves only the identity.  That is the
-recognition criterion a concrete Frobenius group is checked with, and
-`TauCeti.IsTISubgroup.coe_eq_frobeniusKernel_of_isComplement'` completes it by identifying `N`
-with the Frobenius kernel.
+$`G = N \rtimes H` with $`H` acting on $`N` without nonidentity fixed points, and that presentation
+is enough: {forward}`TauCeti.isTISubgroup_of_sup_eq_top_of_fixedPointFree` reads the
+trivial-intersection condition off it, needing only $`N \sqcup H = \top`, since the fixed-point
+hypothesis already forces $`N \sqcap H = \bot`. Conjugation by an element $`g = n \cdot t` outside
+$`H` is conjugation by its $`H`-part $`t`, which stays inside $`H`, followed by conjugation by its
+$`N`-part $`n`; so an element of $`H` conjugated back into $`H` commutes with $`n`, and the
+fixed-point hypothesis leaves only the identity. That is the recognition criterion a concrete
+Frobenius group is checked with, and
+{name (scope := "TauCeti.GroupTheory.FrobeniusKernel")}`TauCeti.IsTISubgroup.coe_eq_frobeniusKernel_of_isComplement'`
+completes it by identifying $`N` with the Frobenius kernel.
 
 ## Main definitions
 
-* `TauCeti.IsTISubgroup`: `H` meets each of its distinct conjugates trivially.
-* `TauCeti.IsTISet`: `S` is a trivial-intersection set relative to `H`.
-* `TauCeti.IsFrobeniusComplement`: `H` is a proper nontrivial trivial-intersection subgroup.
+* {forward}`TauCeti.IsTISubgroup`: $`H` meets each of its distinct conjugates trivially.
+* {forward}`TauCeti.IsTISet`: $`S` is a trivial-intersection set relative to $`H`.
+* {forward}`TauCeti.IsFrobeniusComplement`: $`H` is a proper nontrivial trivial-intersection
+  subgroup.
 
 ## Main results
 
-* `TauCeti.isTISubgroup_iff_inf_conj_smul_eq_bot`: the lattice form of the definition.
-* `TauCeti.isTISubgroup_stabilizer_iff`: a point stabilizer is a trivial-intersection subgroup
-  exactly when only the identity fixes the point and another point of its orbit.
-* `TauCeti.IsTISubgroup.normalizer_eq_self`: a nontrivial trivial-intersection subgroup is
+* {forward}`TauCeti.isTISubgroup_iff_inf_conj_smul_eq_bot`: the lattice form of the definition.
+* {forward}`TauCeti.isTISubgroup_stabilizer_iff`: a point stabilizer is a trivial-intersection
+  subgroup exactly when only the identity fixes the point and another point of its orbit.
+* {forward}`TauCeti.IsTISubgroup.normalizer_eq_self`: a nontrivial trivial-intersection subgroup is
   self-normalizing.
-* `TauCeti.IsTISubgroup.index_eq_zero_or_one_of_infinite`: in an infinite group a
-  trivial-intersection subgroup has index `0` or `1`.
-* `TauCeti.IsTISubgroup.mem_of_conj_eq_self` and
-  `TauCeti.IsTISubgroup.centralizer_singleton_le`: the centralizer of a nonidentity element of a
-  trivial-intersection subgroup is contained in that subgroup.
-* `TauCeti.IsTISubgroup.isTISet`: an `H`-invariant subset of `H` avoiding the identity is a
-  trivial-intersection set, and in particular so is the nonidentity part of `H`.
-* `TauCeti.IsTISet.one_notMem`: conversely, a trivial-intersection set for a proper subgroup
-  avoids the identity.
-* `TauCeti.IsTISet.normalizer_eq`: a nonempty trivial-intersection set has normalizer its
+* {forward}`TauCeti.IsTISubgroup.index_eq_zero_or_one_of_infinite`: in an infinite group a
+  trivial-intersection subgroup has index $`0` or $`1`.
+* {forward}`TauCeti.IsTISubgroup.mem_of_conj_eq_self` and
+  {forward}`TauCeti.IsTISubgroup.centralizer_singleton_le`: the centralizer of a nonidentity element
+  of a trivial-intersection subgroup is contained in that subgroup.
+* {forward}`TauCeti.IsTISubgroup.isTISet`: an $`H`-invariant subset of $`H` avoiding the identity is
+  a trivial-intersection set, and in particular so is the nonidentity part of $`H`.
+* {forward}`TauCeti.IsTISet.one_notMem`: conversely, a trivial-intersection set for a proper
+  subgroup avoids the identity.
+* {forward}`TauCeti.IsTISet.normalizer_eq`: a nonempty trivial-intersection set has normalizer its
   subgroup.
-* `TauCeti.IsTISet.ncard_conjugatesOfSet`: the `Set.ncard` identity
-  `(Group.conjugatesOfSet S).ncard = |G : H| · |S|`, an actual count of the elements the conjugates
-  of a trivial-intersection set cover when `H` has finite index and `S` is finite.
-* `TauCeti.isTISubgroup_of_sup_eq_top_of_fixedPointFree`: **a supplement to a normal subgroup
-  on which it acts without nonidentity fixed points is a trivial-intersection subgroup**, with
-  `TauCeti.isFrobeniusComplement_of_sup_eq_top_of_fixedPointFree` its bundled form for a proper
-  nontrivial `H`.
+* {forward}`TauCeti.IsTISet.ncard_conjugatesOfSet`: the {name}`Set.ncard` identity
+  {name}`Group.conjugatesOfSet` of $`S` has {name}`Set.ncard` equal to $`|G : H| \cdot |S|`, an
+  actual count of the elements the conjugates of a trivial-intersection set cover when $`H` has
+  finite index and $`S` is finite.
+* {forward}`TauCeti.isTISubgroup_of_sup_eq_top_of_fixedPointFree`: *a supplement to a normal
+  subgroup on which it acts without nonidentity fixed points is a trivial-intersection subgroup*,
+  with {forward}`TauCeti.isFrobeniusComplement_of_sup_eq_top_of_fixedPointFree` its bundled form for
+  a proper nontrivial $`H`.
 
 ## Implementation notes
 
-The count `TauCeti.IsTISet.ncard_conjugatesOfSet` is proved through a map *into* `G` out of
-`(G ⧸ H) × S`, rather than through an `Equiv` onto `Group.conjugatesOfSet S`, because the two facts
-it is used through are cleaner apart than bundled: that its range is the set of conjugates uses only
-that `S` is normalized by `H`, while its injectivity is exactly the disjointness of the distinct
-conjugates.  The coset representatives are `Quotient.out`, so the map is noncomputable and needs no
-well-definedness argument; the price is that hitting a conjugate has to move a witness `x` to
-`(x H).out` by `QuotientGroup.mk_out_eq_mul`, conjugating the element of `S` along the way.
+The count {forward}`TauCeti.IsTISet.ncard_conjugatesOfSet` is proved through a map _into_ $`G` out
+of $`(G / H) \times S`, rather than through an {name}`Equiv` onto {name}`Group.conjugatesOfSet` of
+$`S`, because the two facts it is used through are cleaner apart than bundled: that its range is the
+set of conjugates uses only that $`S` is normalized by $`H`, while its injectivity is exactly the
+disjointness of the distinct conjugates. The coset representatives are {name}`Quotient.out`, so the
+map is noncomputable and needs no well-definedness argument; the price is that hitting a conjugate
+has to move a witness $`x` to the representative {name}`Quotient.out` of the coset $`xH` by
+{name}`QuotientGroup.mk_out_eq_mul`, conjugating the element of $`S` along the way.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 7.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 7.
 -/
 
 public section
@@ -112,10 +120,11 @@ variable {G : Type*} [Group G] {H : Subgroup G} {S : Set G}
 
 /-! ### Trivial-intersection subgroups -/
 
-/-- **A trivial-intersection subgroup**: `H` meets each of its distinct conjugates trivially.
-Stated elementwise, as the malnormality condition that only the identity of `H` can be conjugated
-back into `H` by an element outside `H`; `TauCeti.isTISubgroup_iff_inf_conj_smul_eq_bot` is the
-equivalent statement `H ⊓ g H g⁻¹ = ⊥` about the subgroup lattice. -/
+/-- *A trivial-intersection subgroup*: {lean}`H` meets each of its distinct conjugates trivially.
+Stated elementwise, as the malnormality condition that only the identity of {lean}`H` can be
+conjugated back into {lean}`H` by an element outside {lean}`H`;
+{forward}`TauCeti.isTISubgroup_iff_inf_conj_smul_eq_bot` is the equivalent statement
+$`H \sqcap g H g^{-1} = \bot` about the subgroup lattice. -/
 def IsTISubgroup (H : Subgroup G) : Prop :=
   ∀ ⦃g x : G⦄, g ∉ H → x ∈ H → g * x * g⁻¹ ∈ H → x = 1
 
@@ -146,9 +155,9 @@ theorem conj_notMem (hH : IsTISubgroup H) {g x : G} (hg : g ∉ H) (hx : x ∈ H
     g * x * g⁻¹ ∉ H :=
   fun h => hx1 (hH hg hx h)
 
-/-- **A nontrivial trivial-intersection subgroup is self-normalizing.**  An element of the
-normalizer conjugates a chosen nonidentity element of `H` back into `H`, so it cannot lie outside
-`H`. -/
+/-- *A nontrivial trivial-intersection subgroup is self-normalizing.* An element of the normalizer
+conjugates a chosen nonidentity element of {lean}`H` back into {lean}`H`, so it cannot lie outside
+{lean}`H`. -/
 theorem normalizer_eq_self (hH : IsTISubgroup H) (hne : H ≠ ⊥) :
     Subgroup.normalizer (H : Set G) = H := by
   refine le_antisymm (fun g hg => ?_) Subgroup.le_normalizer
@@ -156,9 +165,9 @@ theorem normalizer_eq_self (hH : IsTISubgroup H) (hne : H ≠ ⊥) :
   by_contra hgH
   exact hx1 (Subtype.ext (hH hgH hx ((Subgroup.mem_normalizer_iff.mp hg x).mp hx)))
 
-/-- **An element commuting with a nonidentity element of a trivial-intersection subgroup lies in
-that subgroup**, in conjugation form; the inclusion form is
-`TauCeti.IsTISubgroup.centralizer_singleton_le`. -/
+/-- *An element commuting with a nonidentity element of a trivial-intersection subgroup lies in
+that subgroup*, in conjugation form; the inclusion form is
+{forward}`TauCeti.IsTISubgroup.centralizer_singleton_le`. -/
 theorem mem_of_conj_eq_self (hH : IsTISubgroup H) {g x : G} (hx : x ∈ H) (hx1 : x ≠ 1)
     (hgx : g * x * g⁻¹ = x) : g ∈ H := by
   by_contra hg
@@ -166,10 +175,10 @@ theorem mem_of_conj_eq_self (hH : IsTISubgroup H) {g x : G} (hx : x ∈ H) (hx1 
   rw [hgx]
   exact hx
 
-/-- **The centralizer of a nonidentity element of a trivial-intersection subgroup is contained in
-it**, the inclusion form of `TauCeti.IsTISubgroup.mem_of_conj_eq_self`.  So the centralizers of the
-nonidentity elements of `H` are as small as `H` itself allows, which is what makes the conjugation
-action of `H` on the nonidentity part of its Frobenius kernel free. -/
+/-- *The centralizer of a nonidentity element of a trivial-intersection subgroup is contained in
+it*, the inclusion form of {name}`TauCeti.IsTISubgroup.mem_of_conj_eq_self`. So the centralizers of
+the nonidentity elements of {lean}`H` are as small as {lean}`H` itself allows, which is what makes
+the conjugation action of {lean}`H` on the nonidentity part of its Frobenius kernel free. -/
 theorem centralizer_singleton_le (hH : IsTISubgroup H) {x : G} (hx : x ∈ H) (hx1 : x ≠ 1) :
     Subgroup.centralizer {x} ≤ H := by
   intro g hg
@@ -189,8 +198,9 @@ theorem comap {K : Type*} [Group K] (hH : IsTISubgroup H) (f : K →* G)
     simpa only [Subgroup.mem_comap, map_mul, map_inv] using hgx
   simpa only [map_one] using hH hfg hfx hfgx
 
-/-- If `y⁻¹ * h * y` and `y'⁻¹ * h * y'` both lie in a malnormal subgroup `H` for the same
-nonidentity element `h`, then `y` and `y'` lie in the same left coset of `H`. -/
+/-- If $`y^{-1} \cdot h \cdot y` and $`y'^{-1} \cdot h \cdot y'` both lie in a malnormal subgroup
+{lean}`H` for the same nonidentity element {lean}`h`, then {lean}`y` and {lean}`y'` lie in the same
+left coset of {lean}`H`. -/
 theorem inv_mul_mem_of_inv_mul_mul_mem (hH : IsTISubgroup H) {h y y' : G} (hh : h ≠ 1)
     (hy : y⁻¹ * h * y ∈ H) (hy' : y'⁻¹ * h * y' ∈ H) : y⁻¹ * y' ∈ H := by
   by_contra hnot
@@ -209,11 +219,11 @@ theorem eq_of_inv_zpow_mul_zpow_mem (hH : IsTISubgroup H) {v : G} (hv : v ∉ H)
   exact hv (hH.centralizer_singleton_le h hd
     (Subgroup.mem_centralizer_singleton_iff.2 (Commute.self_zpow v _).eq))
 
-/-- Let `v` be an element of infinite order outside a malnormal subgroup `H`. On a finite index
-set `s`, for a finite set `T` of prescribed elements, powers `v ^ m x` can be chosen so that
-`(v ^ m x)⁻¹ * h * v ^ m x' ∉ H` for all `x, x' ∈ s` and every nonidentity `h ∈ T`, and also
-for `h = 1` whenever `x ≠ x'`; the latter says that distinct indices give distinct left cosets
-of `H`. -/
+/-- Let {lean}`v` be an element of infinite order outside a malnormal subgroup {lean}`H`. On a
+finite index set {lean}`s`, for a finite set {lean}`T` of prescribed elements, powers $`v^m x` can
+be chosen so that $`(v^{m(x)})^{-1} h \, v^{m(x')} \notin H` for all $`x, x' \in s` and every
+nonidentity $`h \in T`, and also for $`h = 1` whenever $`x \ne x'`; the latter says that distinct
+indices give distinct left cosets of {lean}`H`. -/
 theorem exists_inv_pow_mul_mul_pow_notMem (hH : IsTISubgroup H) {ι : Type*} {v : G}
     (hv : v ∉ H) (hvo : ¬IsOfFinOrder v) (s : Finset ι) (T : Set G) (hT : T.Finite) :
     ∃ m : ι → ℕ, ∀ x ∈ s, ∀ x' ∈ s, ∀ h : G, (h = 1 ∧ x ≠ x' ∨ h ∈ T ∧ h ≠ 1) →
@@ -262,7 +272,7 @@ theorem exists_inv_pow_mul_mul_pow_notMem (hH : IsTISubgroup H) {ι : Type*} {v 
     · simpa [hxa x hx] using hn₂ x hx h hT'
     · simpa [hxa x hx, hxa x' hx'] using hm x hx x' hx' h hh
 
-/-- **A trivial-intersection subgroup of an infinite group has index `0` or `1`.**  A proper
+/-- *A trivial-intersection subgroup of an infinite group has index $`0` or $`1`.*  A proper
 subgroup of finite index meets each of its conjugates in a subgroup of finite index, which is
 infinite in an infinite group and so cannot be trivial. -/
 theorem index_eq_zero_or_one_of_infinite [Infinite G] (hH : IsTISubgroup H) :
@@ -285,9 +295,9 @@ theorem index_eq_zero_or_one_of_infinite [Infinite G] (hH : IsTISubgroup H) :
 
 end IsTISubgroup
 
-/-- **The lattice form of the trivial-intersection condition**: `H` meets each conjugate
-`g H g⁻¹` with `g ∉ H` in the trivial subgroup.  This is how the condition is usually written; the
-elementwise `TauCeti.IsTISubgroup` is the form the proofs use. -/
+/-- *The lattice form of the trivial-intersection condition*: {lean}`H` meets each conjugate
+$`g H g^{-1}` with $`g \notin H` in the trivial subgroup. This is how the condition is usually
+written; the elementwise {name}`TauCeti.IsTISubgroup` is the form the proofs use. -/
 theorem isTISubgroup_iff_inf_conj_smul_eq_bot :
     IsTISubgroup H ↔ ∀ g : G, g ∉ H → H ⊓ MulAut.conj g • H = ⊥ := by
   have key : ∀ g y : G, y ∈ MulAut.conj g • H ↔ g⁻¹ * y * g ∈ H := by
@@ -305,9 +315,9 @@ theorem isTISubgroup_iff_inf_conj_smul_eq_bot :
     have h1 : g * x * g⁻¹ = 1 := (Subgroup.eq_bot_iff_forall _).mp (hH g hg) _ hmem
     exact mul_eq_left.mp (mul_inv_eq_one.mp h1)
 
-/-- **Point stabilizers as trivial-intersection subgroups.** For a group acting on a type, the
-stabilizer of a point `a` is a trivial-intersection subgroup if and only if the identity is the
-only element fixing both `a` and another point of the orbit of `a`. -/
+/-- *Point stabilizers as trivial-intersection subgroups.* For a group acting on a type, the
+stabilizer of a point {lean}`a` is a trivial-intersection subgroup if and only if the identity is
+the only element fixing both {lean}`a` and another point of the orbit of {lean}`a`. -/
 theorem isTISubgroup_stabilizer_iff {α : Type*} [MulAction G α] {a : α} :
     IsTISubgroup (MulAction.stabilizer G a) ↔
       ∀ ⦃g : G⦄ ⦃x : α⦄, x ∈ MulAction.orbit G a → x ≠ a → g • a = a → g • x = x → g = 1 := by
@@ -321,13 +331,13 @@ theorem isTISubgroup_stabilizer_iff {α : Type*} [MulAction G α] {a : α} :
 
 /-! ### Trivial-intersection sets -/
 
-/-- **A trivial-intersection set** for `H`: a subset of `H`, normalized by `H`, whose
-`G`-conjugates by elements outside `H` are disjoint from it.  Since conjugation by an element of
-`H` fixes `S`, the conjugates of `S` are indexed by the cosets of `H`, and the condition says that
-the distinct ones are pairwise disjoint.
+/-- *A trivial-intersection set* for {lean}`H`: a subset of {lean}`H`, normalized by {lean}`H`,
+whose {lean}`G`-conjugates by elements outside {lean}`H` are disjoint from it. Since conjugation by
+an element of {lean}`H` fixes {lean}`S`, the conjugates of {lean}`S` are indexed by the cosets of
+{lean}`H`, and the condition says that the distinct ones are pairwise disjoint.
 
-The motivating example is the nonidentity part `(H : Set G) \ {1}` of a trivial-intersection
-subgroup (`TauCeti.IsTISubgroup.isTISet_diff_one`). -/
+The motivating example is the nonidentity part {lean}`(H : Set G) \ {1}` of a trivial-intersection
+subgroup ({forward}`TauCeti.IsTISubgroup.isTISet_diff_one`). -/
 structure IsTISet (S : Set G) (H : Subgroup G) : Prop where
   /-- A trivial-intersection set is contained in its subgroup. -/
   subset : S ⊆ (H : Set G)
@@ -340,7 +350,8 @@ structure IsTISet (S : Set G) (H : Subgroup G) : Prop where
 namespace IsTISet
 
 /-- The image of a trivial-intersection set under conjugation by an element of its subgroup is the
-set itself; the two inclusions come from `TauCeti.IsTISet.conj_mem` at `h` and at `h⁻¹`. -/
+set itself; the two inclusions come from {name}`TauCeti.IsTISet.conj_mem` at {lean}`h` and at
+$`h^{-1}`. -/
 theorem conj_image_eq (hS : IsTISet S H) {h : G} (hh : h ∈ H) :
     (fun x => h * x * h⁻¹) '' S = S := by
   apply Set.Subset.antisymm
@@ -351,7 +362,7 @@ theorem conj_image_eq (hS : IsTISet S H) {h : G} (hh : h ∈ H) :
     · simpa using hS.conj_mem h⁻¹ (H.inv_mem hh) x hx
     · group
 
-/-- **Distinct conjugates of a trivial-intersection set are disjoint**, in the form the name of the
+/-- *Distinct conjugates of a trivial-intersection set are disjoint*, in the form the name of the
 notion refers to. -/
 theorem disjoint_conj_image (hS : IsTISet S H) {g : G} (hg : g ∉ H) :
     Disjoint ((fun x => g * x * g⁻¹) '' S) S :=
@@ -359,7 +370,7 @@ theorem disjoint_conj_image (hS : IsTISet S H) {g : G} (hg : g ∉ H) :
     rintro _ ⟨x, hx, rfl⟩
     exact hS.disjoint_conj g hg x hx
 
-/-- **A trivial-intersection set for a proper subgroup avoids the identity.**  The identity is
+/-- *A trivial-intersection set for a proper subgroup avoids the identity.*  The identity is
 fixed by every conjugation, so it could not be moved off the set. -/
 theorem one_notMem (hS : IsTISet S H) (hH : H ≠ ⊤) : (1 : G) ∉ S := by
   obtain ⟨g, hg⟩ : ∃ g : G, g ∉ H := by
@@ -368,9 +379,9 @@ theorem one_notMem (hS : IsTISet S H) (hH : H ≠ ⊤) : (1 : G) ∉ S := by
   intro h1
   exact hS.disjoint_conj g hg 1 h1 (by simpa using h1)
 
-/-- **A nonempty trivial-intersection set has normalizer its subgroup.**  The subgroup normalizes
-the set by `TauCeti.IsTISet.conj_image_eq`, and an element outside it moves any point of the set
-off the set.  Nonemptiness is needed: every element normalizes `∅`. -/
+/-- *A nonempty trivial-intersection set has normalizer its subgroup.* The subgroup normalizes the
+set by {name}`TauCeti.IsTISet.conj_image_eq`, and an element outside it moves any point of the set
+off the set. Nonemptiness is needed: every element normalizes {lean}`(∅ : Set G)`. -/
 theorem normalizer_eq (hS : IsTISet S H) (hS0 : S.Nonempty) : Subgroup.normalizer S = H := by
   refine le_antisymm (fun g hg => ?_) fun h hh =>
     Subgroup.mem_normalizer_iff_conj_image_eq.2 (hS.conj_image_eq hh)
@@ -380,9 +391,9 @@ theorem normalizer_eq (hS : IsTISet S H) (hS0 : S.Nonempty) : Subgroup.normalize
 
 end IsTISet
 
-/-- **An `H`-invariant subset of `H` avoiding the identity is a trivial-intersection set.**  This
-is where the trivial-intersection condition on the subgroup does the work: an element of `S`
-conjugated by some `g ∉ H` back into `H` would have to be the identity. -/
+/-- *An {lean}`H`-invariant subset of {lean}`H` avoiding the identity is a trivial-intersection
+set.* This is where the trivial-intersection condition on the subgroup does the work: an element of
+{lean}`S` conjugated by some $`g \notin H` back into {lean}`H` would have to be the identity. -/
 theorem IsTISubgroup.isTISet (hH : IsTISubgroup H) (hS : S ⊆ (H : Set G)) (h1 : (1 : G) ∉ S)
     (hconj : ∀ h ∈ H, ∀ x ∈ S, h * x * h⁻¹ ∈ S) : IsTISet S H where
   subset := hS
@@ -390,8 +401,8 @@ theorem IsTISubgroup.isTISet (hH : IsTISubgroup H) (hS : S ⊆ (H : Set G)) (h1 
   disjoint_conj _g hg _x hx hmem :=
     hH.conj_notMem hg (hS hx) (fun h => h1 (h ▸ hx)) (hS hmem)
 
-/-- **The nonidentity part of a trivial-intersection subgroup is a trivial-intersection set.**
-This is the set `H#` the exceptional-character argument induces from. -/
+/-- *The nonidentity part of a trivial-intersection subgroup is a trivial-intersection set.*
+This is the set $`H^{\#}` the exceptional-character argument induces from. -/
 theorem IsTISubgroup.isTISet_diff_one (hH : IsTISubgroup H) :
     IsTISet ((H : Set G) \ {1}) H := by
   refine hH.isTISet Set.sdiff_subset (by simp) fun h hh x hx => ⟨?_, ?_⟩
@@ -402,14 +413,14 @@ theorem IsTISubgroup.isTISet_diff_one (hH : IsTISubgroup H) :
 
 /-! ### Counting the conjugates of a trivial-intersection set -/
 
-/-- The parametrization of the conjugates of a subset `S` of `H` by a coset of `H` together with an
-element of `S`: the coset picks a conjugator through the representative `Quotient.out`, and the
-element of `S` is transported along it.  For a trivial-intersection set its range is
-`Group.conjugatesOfSet S` (`TauCeti.IsTISet.range_conjugatesOfSetParam`, which uses only that `S`
-is normalized by `H`) and it is injective
-(`TauCeti.IsTISet.conjugatesOfSetParam_injective`, which is exactly the disjointness of the
-distinct conjugates); together those give the count
-`TauCeti.IsTISet.ncard_conjugatesOfSet`. -/
+/-- The parametrization of the conjugates of a subset {lean}`S` of {lean}`H` by a coset of {lean}`H`
+together with an element of {lean}`S`: the coset picks a conjugator through the representative
+{name}`Quotient.out`, and the element of {lean}`S` is transported along it. For a
+trivial-intersection set its range is {lean}`Group.conjugatesOfSet S`
+({forward}`TauCeti.IsTISet.range_conjugatesOfSetParam`, which uses only that {lean}`S` is normalized
+by {lean}`H`) and it is injective ({forward}`TauCeti.IsTISet.conjugatesOfSetParam_injective`, which
+is exactly the disjointness of the distinct conjugates); together those give the count
+{forward}`TauCeti.IsTISet.ncard_conjugatesOfSet`. -/
 private noncomputable def conjugatesOfSetParam (H : Subgroup G) (S : Set G) :
     (G ⧸ H) × S → G :=
   fun p => p.1.out * (p.2 : G) * p.1.out⁻¹
@@ -450,14 +461,16 @@ private theorem IsTISet.conjugatesOfSetParam_injective (hS : IsTISet S H) :
   subst hss
   rfl
 
-/-- **The conjugates of a trivial-intersection set have `Set.ncard` equal to `|G : H| · |S|`.**  The
-conjugate `g S g⁻¹` depends only on the coset `g H`, because `S` is normalized by `H`, and distinct
-cosets give disjoint conjugates, so the elements covered are indexed bijectively by the pairs (a
-coset of `H`, an element of `S`).  The parametrization argument is uniform, so no finiteness is
-assumed — but this is an `ncard` identity, and it counts elements only when the parametrizing sets
-are finite, `H` of finite index and `S` finite: an infinite side otherwise reads as the junk value
-`0` that `Set.ncard` and `Subgroup.index` take on infinite arguments.  The Frobenius kernel count
-`TauCeti.IsTISubgroup.ncard_compl_frobeniusKernel` is the case `S = H \ {1}`. -/
+/-- *The conjugates of a trivial-intersection set have {name}`Set.ncard` equal to
+$`|G : H| \cdot |S|`.* The conjugate $`g S g^{-1}` depends only on the coset $`gH`, because
+{lean}`S` is normalized by {lean}`H`, and distinct cosets give disjoint conjugates, so the elements
+covered are indexed bijectively by the pairs (a coset of {lean}`H`, an element of {lean}`S`). The
+parametrization argument is uniform, so no finiteness is assumed — but this is an {name}`Set.ncard`
+identity, and it counts elements only when the parametrizing sets are finite, {lean}`H` of finite
+index and {lean}`S` finite: an infinite side otherwise reads as the junk value $`0` that
+{name}`Set.ncard` and {name}`Subgroup.index` take on infinite arguments. The Frobenius kernel count
+{name (scope := "TauCeti.GroupTheory.FrobeniusKernel")}`TauCeti.IsTISubgroup.ncard_compl_frobeniusKernel`
+is the case {lean}`S = (H : Set G) \ {1}`. -/
 theorem IsTISet.ncard_conjugatesOfSet (hS : IsTISet S H) :
     (Group.conjugatesOfSet S).ncard = H.index * S.ncard := by
   rw [← hS.range_conjugatesOfSetParam,
@@ -466,10 +479,10 @@ theorem IsTISet.ncard_conjugatesOfSet (hS : IsTISet S H) :
 
 /-! ### Frobenius complements -/
 
-/-- **A Frobenius complement**: a proper, nontrivial trivial-intersection subgroup.  A group with
-such a subgroup is a *Frobenius group* with complement `H`; Frobenius's theorem says that the
-elements lying in no conjugate of `H`, together with the identity, form a normal complement to
-`H`. -/
+/-- *A Frobenius complement*: a proper, nontrivial trivial-intersection subgroup.  A group with
+such a subgroup is a _Frobenius group_ with complement {lean}`H`; Frobenius's theorem says that the
+elements lying in no conjugate of {lean}`H`, together with the identity, form a normal complement to
+{lean}`H`. -/
 structure IsFrobeniusComplement (H : Subgroup G) : Prop where
   /-- A Frobenius complement is nontrivial. -/
   ne_bot : H ≠ ⊥
@@ -489,7 +502,7 @@ theorem normalizer_eq_self (hH : IsFrobeniusComplement H) :
 theorem isTISet_diff_one (hH : IsFrobeniusComplement H) : IsTISet ((H : Set G) \ {1}) H :=
   hH.isTISubgroup.isTISet_diff_one
 
-/-- **A Frobenius complement is not normal.**  It is self-normalizing and proper, so its
+/-- *A Frobenius complement is not normal.*  It is self-normalizing and proper, so its
 normalizer is not the whole group. -/
 theorem not_normal (hH : IsFrobeniusComplement H) : ¬H.Normal := by
   intro hnorm
@@ -504,16 +517,16 @@ section Semidirect
 
 variable {N : Subgroup G}
 
-/-- **A supplement to a normal subgroup that acts on it without nonidentity fixed points is a
-trivial-intersection subgroup.**  This is the elementary converse direction of Frobenius's
-theorem: where Frobenius's theorem *produces* a normal complement out of the trivial-intersection
-condition, here a normal subgroup `N` with `N ⊔ H = ⊤` is given and the trivial-intersection
-condition is read off the action of `H` on it.  Disjointness of `N` and `H` is not assumed: it
-follows from the fixed-point hypothesis, since an element of `N ⊓ H` is fixed by its own
-conjugation, so `H` is automatically a complement to `N`.  It is the criterion a concrete Frobenius
-group, presented as a semidirect product `G = N ⋊ H`, is recognized by;
-`TauCeti.IsTISubgroup.coe_eq_frobeniusKernel_of_isComplement'` then identifies `N` as the
-Frobenius kernel. -/
+/-- *A supplement to a normal subgroup that acts on it without nonidentity fixed points is a
+trivial-intersection subgroup.* This is the elementary converse direction of Frobenius's theorem:
+where Frobenius's theorem _produces_ a normal complement out of the trivial-intersection condition,
+here a normal subgroup {lean}`N` with $`N \sqcup H = \top` is given and the trivial-intersection
+condition is read off the action of {lean}`H` on it. Disjointness of {lean}`N` and {lean}`H` is not
+assumed: it follows from the fixed-point hypothesis, since an element of $`N \sqcap H` is fixed by
+its own conjugation, so {lean}`H` is automatically a complement to {lean}`N`. It is the criterion a
+concrete Frobenius group, presented as a semidirect product $`G = N \rtimes H`, is recognized by;
+{name (scope := "TauCeti.GroupTheory.FrobeniusKernel")}`TauCeti.IsTISubgroup.coe_eq_frobeniusKernel_of_isComplement'`
+then identifies {lean}`N` as the Frobenius kernel. -/
 theorem isTISubgroup_of_sup_eq_top_of_fixedPointFree [N.Normal] (hNH : N ⊔ H = ⊤)
     (hfpf : ∀ h : H, h ≠ 1 → MonoidHom.FixedPointFree (MulAut.conjNormal (h : G) : MulAut N)) :
     IsTISubgroup H := by
@@ -544,10 +557,10 @@ theorem isTISubgroup_of_sup_eq_top_of_fixedPointFree [N.Normal] (hNH : N ⊔ H =
   · exact conj_eq_one_iff.mp h1
   · exact absurd (by rw [h1, one_mul]; exact ht) hg
 
-/-- **A proper nontrivial fixed-point-free supplement to a normal subgroup is a Frobenius
-complement.**  The trivial-intersection condition is
-`TauCeti.isTISubgroup_of_sup_eq_top_of_fixedPointFree`; properness and nontriviality are exactly
-what the bundled predicate adds. -/
+/-- *A proper nontrivial fixed-point-free supplement to a normal subgroup is a Frobenius
+complement.* The trivial-intersection condition is
+{name}`TauCeti.isTISubgroup_of_sup_eq_top_of_fixedPointFree`; properness and nontriviality are
+exactly what the bundled predicate adds. -/
 theorem isFrobeniusComplement_of_sup_eq_top_of_fixedPointFree [N.Normal]
     (hNH : N ⊔ H = ⊤) (hbot : H ≠ ⊥) (htop : H ≠ ⊤)
     (hfpf : ∀ h : H, h ≠ 1 → MonoidHom.FixedPointFree (MulAut.conjNormal (h : G) : MulAut N)) :

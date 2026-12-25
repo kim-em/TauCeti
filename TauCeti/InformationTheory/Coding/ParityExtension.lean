@@ -10,20 +10,23 @@ public import TauCeti.InformationTheory.Coding.Puncture.Basic
 public import TauCeti.InformationTheory.Coding.Reindex
 public import Mathlib.Logic.Equiv.Option
 
+set_option doc.verso true
+
 /-!
 # Parity extension and recovery of punctured codes
 
 Parity extension adds one coordinate, the negative sum of the original coordinates, so that
-every extended word has coordinate sum zero. The original coordinates are indexed by `some`
-and the new coordinate by `none`. The extension preserves dimension and cardinality.
+every extended word has coordinate sum zero. The original coordinates are indexed by {name}`some`
+and the new coordinate by {name}`none`. The extension preserves dimension and cardinality.
 
 A code with zero coordinate sums can be recovered after puncturing any coordinate by parity
-extension, with the original coordinate order restored by `Equiv.optionSubtypeNe`. The binary
-evenness specializations are in `TauCeti.InformationTheory.Coding.Binary.ParityExtension`.
+extension, with the original coordinate order restored by {name}`Equiv.optionSubtypeNe`. The binary
+evenness specializations are in
+{module -checked}`TauCeti.InformationTheory.Coding.Binary.ParityExtension`.
 
 ## References
 
-W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
 Press (2003), §1.5.
 -/
 
@@ -37,7 +40,7 @@ section Ring
 
 variable [Ring F]
 
-/-- Add the negative coordinate sum as a new parity coordinate at `none`. -/
+/-- Add the negative coordinate sum as a new parity coordinate at {name}`none`. -/
 def parityExtend : (ι → F) →ₗ[F] (Option ι → F) where
   toFun x := fun j ↦ j.elim (-∑ i, x i) x
   map_add' x y := by
@@ -71,7 +74,7 @@ theorem parityExtend_comp_some {x : Option ι → F} (hx : ∑ j, x j = 0) :
     simpa [Fintype.sum_option, Function.comp_def, neg_eq_iff_add_eq_zero, add_comm] using hx
   | some i => simp
 
-/-- The parity extension of a linear code, with the new coordinate indexed by `none`. -/
+/-- The parity extension of a linear code, with the new coordinate indexed by {name}`none`. -/
 def parityExtension (C : Submodule F (ι → F)) : Submodule F (Option ι → F) :=
   C.map parityExtend
 
@@ -178,7 +181,7 @@ end Ring
 variable [Field F]
 
 /-- Deleting a coordinate of a zero-sum code and adding a parity coordinate recovers the code,
-with `none` placed at the deleted coordinate by the displayed equivalence. -/
+with {name}`none` placed at the deleted coordinate by the displayed equivalence. -/
 theorem parityExtension_punctureAt [DecidableEq ι] (C : LinearCode F ι) (i : ι)
     (hC : C ≤ singleParityCheckCode F ι) :
     parityExtension (punctureAt C i) = reindex C (Equiv.optionSubtypeNe i) := by

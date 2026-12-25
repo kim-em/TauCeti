@@ -10,100 +10,120 @@ public import Mathlib.GroupTheory.PGroup
 public import Mathlib.GroupTheory.SpecificGroups.Quaternion
 import Mathlib.Algebra.Group.TypeTags.Finite
 import Mathlib.Data.ZMod.QuotientGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quaternion-group infrastructure
 
-Mathlib equips `QuaternionGroup n` with a `Fintype` instance when `n` is nonzero, but converting
-that instance to a list is noncomputable.  The Dixon--Schneider character-table algorithm needs a
-list whose reduction can be evaluated by the kernel.  `TauCeti.quaternionElements` lists the two
-constructors at every index and `TauCeti.mem_quaternionElements` proves that the list is exhaustive.
+Mathlib equips {forward_lean}`QuaternionGroup n` with a {name}`Fintype` instance when $`n` is
+nonzero, but converting that instance to a list is noncomputable. The Dixon--Schneider
+character-table algorithm needs a list whose reduction can be evaluated by the kernel.
+{forward}`TauCeti.quaternionElements` lists the two constructors at every index and
+{forward}`TauCeti.mem_quaternionElements` proves that the list is exhaustive.
 
-Two elements `r` and `s` of a group `G` satisfying `s ^ 2 = r ^ n` and `s * r * s⁻¹ = r⁻¹`
-automatically satisfy `r ^ (2 * n) = 1` and determine a homomorphism
-`TauCeti.quaternionHom : QuaternionGroup n →* G` sending `a i` to `r ^ i` and `xa i` to
-`s * r ^ i` (modeled on `TauCeti.dihedralGroupMulEquiv`), injective as soon as
-`orderOf r = 2 * n` (`TauCeti.quaternionHom_injective`) and an isomorphism onto `G` when `r` and
-`s` generate `G` (`TauCeti.quaternionGroupMulEquiv`).
+Two elements $`r` and $`s` of a group $`G` satisfying $`s^2 = r^n` and
+$`s \cdot r \cdot s^{-1} = r^{-1}` automatically satisfy $`r^{2 \cdot n} = 1` and determine a
+homomorphism {forward}`TauCeti.quaternionHom` from {forward_lean}`QuaternionGroup n` to $`G` sending
+{forward_lean (ns := QuaternionGroup)}`a i` to $`r^i` and
+{forward_lean (ns := QuaternionGroup)}`xa i` to $`s \cdot r^i` (modeled on
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Dihedral.Basic")}`TauCeti.dihedralGroupMulEquiv`),
+injective as soon as $`\operatorname{orderOf}(r) = 2 \cdot n`
+({forward}`TauCeti.quaternionHom_injective`) and an isomorphism onto $`G` when $`r` and $`s`
+generate $`G` ({forward}`TauCeti.quaternionGroupMulEquiv`).
 
-The elements `a i` form the cyclic rotation subgroup of index two.  Its coordinate equivalence with
-`Multiplicative (ZMod (2 * n))` supplies its cyclicity, and conjugation by every `xa i` inverts it.
-This is the subgroup from which the two-dimensional representations of a generalized quaternion
-group are induced.
+The elements {forward_lean (ns := QuaternionGroup)}`a i` form the cyclic rotation subgroup of index
+two. Its coordinate equivalence with {forward_lean}`Multiplicative (ZMod (2 * n))` supplies its
+cyclicity, and conjugation by every {forward_lean (ns := QuaternionGroup)}`xa i` inverts it. This is
+the subgroup from which the two-dimensional representations of a generalized quaternion group are
+induced.
 
-For nonzero `n`, `QuaternionGroup.a n` is the unique element of order two
-(`TauCeti.orderOf_eq_two_quaternionGroup_iff`), and for `n ≠ 1` the centre is
-`Subgroup.zpowers (QuaternionGroup.a n)` (`TauCeti.center_quaternionGroup_eq_zpowers`).  When
-`n = 2 ^ k`, `QuaternionGroup (2 ^ k)` is a `2`-group in which every nontrivial subgroup contains
-`QuaternionGroup.a (2 ^ k)` (`TauCeti.quaternionGroup_a_two_pow_mem_of_ne_bot`), so no proper
-nontrivial subgroup has a complement (`TauCeti.isComplement'_quaternionGroup_two_pow_iff`).  The
-file also records the exponent of `QuaternionGroup 2`, the quaternion group of order eight, in the
-form used by its explicit Dixon-prime certificate.
+For nonzero $`n`, {forward_lean}`QuaternionGroup.a n` is the unique element of order two
+({forward}`TauCeti.orderOf_eq_two_quaternionGroup_iff`), and for $`n \ne 1` the centre is
+{forward_lean}`Subgroup.zpowers (QuaternionGroup.a n)`
+({forward}`TauCeti.center_quaternionGroup_eq_zpowers`). When $`n = 2^k`,
+{forward_lean}`QuaternionGroup (2 ^ k)` is a $`2`-group in which every nontrivial subgroup contains
+{forward_lean}`QuaternionGroup.a (2 ^ k)`
+({forward}`TauCeti.quaternionGroup_a_two_pow_mem_of_ne_bot`), so no proper nontrivial subgroup has a
+complement ({forward}`TauCeti.isComplement'_quaternionGroup_two_pow_iff`). The file also records the
+exponent of {lean}`QuaternionGroup 2`, the quaternion group of order eight, in the form used by its
+explicit Dixon-prime certificate.
 
 ## Main definitions
 
-* `TauCeti.quaternionElements`: a computable enumeration of `QuaternionGroup n`.
-* `TauCeti.quaternionHom`, `TauCeti.quaternionGroupMulEquiv`: the homomorphism and isomorphism
-  out of `QuaternionGroup n` determined by generators `r` and `s` with `s ^ 2 = r ^ n` and
-  `s * r * s⁻¹ = r⁻¹`.
-* `TauCeti.quaternionRotations`: the cyclic subgroup consisting of the elements `a i`.
-* `TauCeti.quaternionRotationsMulEquiv`: its coordinate equivalence with
-  `Multiplicative (ZMod (2 * n))`.
+* {forward}`TauCeti.quaternionElements`: a computable enumeration of
+  {forward_lean}`QuaternionGroup n`.
+* {forward}`TauCeti.quaternionHom`, {forward}`TauCeti.quaternionGroupMulEquiv`: the homomorphism and
+  isomorphism out of {forward_lean}`QuaternionGroup n` determined by generators $`r` and $`s` with
+  $`s^2 = r^n` and $`s \cdot r \cdot s^{-1} = r^{-1}`.
+* {forward}`TauCeti.quaternionRotations`: the cyclic subgroup consisting of the elements
+  {forward_lean (ns := QuaternionGroup)}`a i`.
+* {forward}`TauCeti.quaternionRotationsMulEquiv`: its coordinate equivalence with
+  {forward_lean}`Multiplicative (ZMod (2 * n))`.
 
 ## Main results
 
-* `TauCeti.mem_quaternionElements`: the enumeration contains every group element.
-* `TauCeti.pow_two_mul_eq_one_of_sq_eq_pow_of_conj_eq_inv`, `TauCeti.quaternionHom_injective`,
-  `TauCeti.range_quaternionHom`: `s ^ 2 = r ^ n` and `s * r * s⁻¹ = r⁻¹` force `r ^ (2 * n) = 1`,
-  `quaternionHom` is injective when `orderOf r = 2 * n`, and its image is `Subgroup.closure {r, s}`.
-* `TauCeti.index_quaternionRotations`, `TauCeti.natCard_quaternionRotations`: the rotation subgroup
-  has index `2` and cardinality `2 * n`.
-* `TauCeti.conj_eq_inv_of_notMem_quaternionRotations`: an element outside the rotation subgroup
-  conjugates every rotation to its inverse.
-* `TauCeti.sq_eq_one_quaternionGroup_iff`, `TauCeti.orderOf_eq_two_quaternionGroup_iff`: for
-  nonzero `n`, `QuaternionGroup.a n` is the unique element of order two.
-* `TauCeti.center_quaternionGroup_eq_zpowers`,
-  `TauCeti.center_quaternionGroup_le_quaternionRotations`,
-  `TauCeti.isMulCommutative_quaternionGroup_iff`: for `n ≠ 1` the centre is
-  `Subgroup.zpowers (QuaternionGroup.a n)`, it lies in the rotation subgroup, and
-  `QuaternionGroup n` is non-commutative.
-* `TauCeti.natCard_center_quaternionGroup`, `TauCeti.index_center_quaternionGroup`: for
-  `n ≠ 1` the centre has index `2 * n`, and for nonzero `n ≠ 1` it has order two.
-* `TauCeti.not_exists_isComplement'_zpowers_quaternionGroup_a`,
-  `TauCeti.not_exists_isComplement'_center_quaternionGroup`,
-  `TauCeti.not_exists_isComplement'_quaternionRotations`: for nonzero `n`, neither
-  `Subgroup.zpowers (QuaternionGroup.a n)`, nor the centre (when `n ≠ 1`), nor the rotation
-  subgroup admits a complement in `QuaternionGroup n`.
-* `TauCeti.quaternionGroup_a_two_pow_mem_of_ne_bot`,
-  `TauCeti.disjoint_subgroup_quaternionGroup_two_pow_iff`,
-  `TauCeti.isComplement'_quaternionGroup_two_pow_iff`: every nontrivial subgroup of
-  `QuaternionGroup (2 ^ k)` contains `QuaternionGroup.a (2 ^ k)`, so only `⊥` and `⊤` admit
-  complements.
-* `TauCeti.exponent_quaternionGroup_two`: `QuaternionGroup 2` has exponent four.
-* `TauCeti.commutatorElement_quaternionGroup_a_xa`,
-  `TauCeti.quaternionGroup_a_two_mul_mem_commutator`: `⁅a i, xa j⁆ = a (2 * i)`, so `a (2 * i)`
-  is a commutator; in `QuaternionGroup 2`, so is `-1 = a 2`.
-* `QuaternionGroup.semiconjBy_of_generators`, `QuaternionGroup.monoidHom_ext`: for nonzero `n`,
-  homomorphisms out of `QuaternionGroup n` are determined by their values on `a 1` and `xa 0`.
+* {forward}`TauCeti.mem_quaternionElements`: the enumeration contains every group element.
+* {forward}`TauCeti.pow_two_mul_eq_one_of_sq_eq_pow_of_conj_eq_inv`,
+  {forward}`TauCeti.quaternionHom_injective`, {forward}`TauCeti.range_quaternionHom`: $`s^2 = r^n`
+  and $`s \cdot r \cdot s^{-1} = r^{-1}` force $`r^{2 \cdot n} = 1`,
+  {forward (full := TauCeti.quaternionHom)}`quaternionHom` is injective when
+  $`\operatorname{orderOf}(r) = 2 \cdot n`, and its image is {name}`Subgroup.closure` of
+  $`\{r, s\}`.
+* {forward}`TauCeti.index_quaternionRotations`, {forward}`TauCeti.natCard_quaternionRotations`: the
+  rotation subgroup has index $`2` and cardinality $`2 \cdot n`.
+* {forward}`TauCeti.conj_eq_inv_of_notMem_quaternionRotations`: an element outside the rotation
+  subgroup conjugates every rotation to its inverse.
+* {forward}`TauCeti.sq_eq_one_quaternionGroup_iff`,
+  {forward}`TauCeti.orderOf_eq_two_quaternionGroup_iff`: for nonzero $`n`,
+  {forward_lean}`QuaternionGroup.a n` is the unique element of order two.
+* {forward}`TauCeti.center_quaternionGroup_eq_zpowers`,
+  {forward}`TauCeti.center_quaternionGroup_le_quaternionRotations`,
+  {forward}`TauCeti.isMulCommutative_quaternionGroup_iff`: for $`n \ne 1` the centre is
+  {forward_lean}`Subgroup.zpowers (QuaternionGroup.a n)`, it lies in the rotation subgroup, and
+  {forward_lean}`QuaternionGroup n` is non-commutative.
+* {forward}`TauCeti.natCard_center_quaternionGroup`,
+  {forward}`TauCeti.index_center_quaternionGroup`: for $`n \ne 1` the centre has index $`2 \cdot n`,
+  and for nonzero $`n \ne 1` it has order two.
+* {forward}`TauCeti.not_exists_isComplement'_zpowers_quaternionGroup_a`,
+  {forward}`TauCeti.not_exists_isComplement'_center_quaternionGroup`,
+  {forward}`TauCeti.not_exists_isComplement'_quaternionRotations`: for nonzero $`n`, neither
+  {forward_lean}`Subgroup.zpowers (QuaternionGroup.a n)`, nor the centre (when $`n \ne 1`), nor the
+  rotation subgroup admits a complement in {forward_lean}`QuaternionGroup n`.
+* {forward}`TauCeti.quaternionGroup_a_two_pow_mem_of_ne_bot`,
+  {forward}`TauCeti.disjoint_subgroup_quaternionGroup_two_pow_iff`,
+  {forward}`TauCeti.isComplement'_quaternionGroup_two_pow_iff`: every nontrivial subgroup of
+  {forward_lean}`QuaternionGroup (2 ^ k)` contains {forward_lean}`QuaternionGroup.a (2 ^ k)`, so
+  only $`\bot` and $`\top` admit complements.
+* {forward}`TauCeti.exponent_quaternionGroup_two`: {lean}`QuaternionGroup 2` has exponent four.
+* {forward}`TauCeti.commutatorElement_quaternionGroup_a_xa`,
+  {forward}`TauCeti.quaternionGroup_a_two_mul_mem_commutator`: $`[a(i), xa(j)] = a(2 \cdot i)`, so
+  {forward_lean (ns := QuaternionGroup)}`a (2 * i)` is a commutator; in {lean}`QuaternionGroup 2`,
+  so is $`-1 = a(2)`.
+* {forward}`QuaternionGroup.semiconjBy_of_generators`, {forward}`QuaternionGroup.monoidHom_ext`: for
+  nonzero $`n`, homomorphisms out of {forward_lean}`QuaternionGroup n` are determined by their
+  values on {forward_lean (ns := QuaternionGroup)}`a 1` and
+  {forward_lean (ns := QuaternionGroup)}`xa 0`.
 
 ## References
 
-* K. Conrad, *Generalized quaternion groups*, expository notes.
+* K. Conrad, _Generalized quaternion groups_, expository notes.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The elements `a 0, xa 0, ..., a (2n-1), xa (2n-1)` of `QuaternionGroup n`.  For nonzero
-`n` this lists all `4 * n` elements.  The body is exposed so downstream class-data computations
-can reduce it in the kernel. -/
+/-- The elements $`a(0), xa(0), \ldots, a(2n-1), xa(2n-1)` of {lean}`QuaternionGroup n`. For nonzero
+{lean}`n` this lists all $`4 \cdot n` elements. The body is exposed so downstream class-data
+computations can reduce it in the kernel. -/
 @[expose] def quaternionElements (n : ℕ) : List (QuaternionGroup n) :=
   (List.range (2 * n)).flatMap fun i : ℕ =>
     [QuaternionGroup.a (i : ZMod (2 * n)), QuaternionGroup.xa (i : ZMod (2 * n))]
 
-/-- The enumeration `TauCeti.quaternionElements` exhausts `QuaternionGroup n` when `n` is
-nonzero. -/
+/-- The enumeration {name}`TauCeti.quaternionElements` exhausts {lean}`QuaternionGroup n` when
+{lean}`n` is nonzero. -/
 theorem mem_quaternionElements {n : ℕ} [NeZero n] (g : QuaternionGroup n) :
     g ∈ quaternionElements n := by
   cases g with
@@ -113,8 +133,9 @@ theorem mem_quaternionElements {n : ℕ} [NeZero n] (g : QuaternionGroup n) :
 
 variable {n : ℕ}
 
-/-- The parity of a quaternion-group element: `0` on `a i` and `1` on `xa i`. Written
-multiplicatively so its kernel is the rotation subgroup. -/
+/-- The parity of a quaternion-group element: $`0` on {forward_lean (ns := QuaternionGroup)}`a i`
+and $`1` on {forward_lean (ns := QuaternionGroup)}`xa i`. Written multiplicatively so its kernel is
+the rotation subgroup. -/
 def quaternionCosetParity (n : ℕ) : QuaternionGroup n →* Multiplicative (ZMod 2) where
   toFun
     | QuaternionGroup.a _ => 1
@@ -143,18 +164,19 @@ theorem quaternionCosetParity_surjective (n : ℕ) :
   fin_cases y
   exacts [⟨QuaternionGroup.a 0, rfl⟩, ⟨QuaternionGroup.xa 0, rfl⟩]
 
-/-- The cyclic subgroup of `QuaternionGroup n` consisting of the elements `a i`, the kernel of
-the coset parity. It is normal of index `2`, and `TauCeti.quaternionRotationsMulEquiv` identifies
-it with `Multiplicative (ZMod (2 * n))`. -/
+/-- The cyclic subgroup of {lean}`QuaternionGroup n` consisting of the elements
+{forward_lean (ns := QuaternionGroup)}`a i`, the kernel of the coset parity. It is normal of index
+$`2`, and {forward}`TauCeti.quaternionRotationsMulEquiv` identifies it with
+{lean}`Multiplicative (ZMod (2 * n))`. -/
 def quaternionRotations (n : ℕ) : Subgroup (QuaternionGroup n) :=
   (quaternionCosetParity n).ker
 
 instance quaternionRotations_normal (n : ℕ) : (quaternionRotations n).Normal :=
   (quaternionCosetParity n).normal_ker
 
-/-- Membership in the quaternion rotation subgroup is being an element `a i`. Use this
-characterization explicitly; the constructor membership lemmas simplify without expanding the
-carrier of the subgroup. -/
+/-- Membership in the quaternion rotation subgroup is being an element
+{forward_lean (ns := QuaternionGroup)}`a i`. Use this characterization explicitly; the constructor
+membership lemmas simplify without expanding the carrier of the subgroup. -/
 theorem mem_quaternionRotations_iff {g : QuaternionGroup n} :
     g ∈ quaternionRotations n ↔ ∃ i : ZMod (2 * n), g = QuaternionGroup.a i := by
   cases g with
@@ -164,13 +186,15 @@ theorem mem_quaternionRotations_iff {g : QuaternionGroup n} :
     rintro ⟨j, hj⟩
     simp at hj
 
-/-- Every element `a i` belongs to the quaternion rotation subgroup. -/
+/-- Every element {forward_lean (ns := QuaternionGroup)}`a i` belongs to the quaternion rotation
+subgroup. -/
 @[simp]
 theorem a_mem_quaternionRotations (i : ZMod (2 * n)) :
     QuaternionGroup.a i ∈ quaternionRotations n :=
   mem_quaternionRotations_iff.mpr ⟨i, rfl⟩
 
-/-- No element `xa i` belongs to the quaternion rotation subgroup. -/
+/-- No element {forward_lean (ns := QuaternionGroup)}`xa i` belongs to the quaternion rotation
+subgroup. -/
 @[simp]
 theorem xa_notMem_quaternionRotations (i : ZMod (2 * n)) :
     QuaternionGroup.xa i ∉ quaternionRotations n := fun h => by
@@ -184,8 +208,8 @@ theorem index_quaternionRotations (n : ℕ) : (quaternionRotations n).index = 2 
     MonoidHom.range_eq_top.mpr (quaternionCosetParity_surjective n)]
   simp
 
-/-- The rotation subgroup has finite index, for every `n` -- including `n = 0`, where
-`QuaternionGroup n` is infinite. -/
+/-- The rotation subgroup has finite index, for every {lean}`n` -- including $`n = 0`, where
+{lean}`QuaternionGroup n` is infinite. -/
 instance finiteIndex_quaternionRotations (n : ℕ) : (quaternionRotations n).FiniteIndex :=
   ⟨by simp⟩
 
@@ -210,9 +234,11 @@ theorem conjNormal_eq_inv_of_notMem_quaternionRotations {s : QuaternionGroup n}
     rw [MulAut.conjNormal_apply]
     simpa using conj_eq_inv_of_notMem_quaternionRotations hs x.property)
 
-/-- The rotation index of a quaternion-group element: the index `i` of `a i`, and the junk value
-`0` on `xa i`. The interface is `TauCeti.quaternionRotationsMulEquiv`, which reads the index off
-an element of the rotation subgroup and so never meets the junk value. -/
+/-- The rotation index of a quaternion-group element: the index $`i` of
+{forward_lean (ns := QuaternionGroup)}`a i`, and the junk value $`0` on
+{forward_lean (ns := QuaternionGroup)}`xa i`. The interface is
+{forward}`TauCeti.quaternionRotationsMulEquiv`, which reads the index off an element of the rotation
+subgroup and so never meets the junk value. -/
 private def quaternionRotationIndex : QuaternionGroup n → ZMod (2 * n)
   | QuaternionGroup.a i => i
   | QuaternionGroup.xa _ => 0
@@ -231,7 +257,7 @@ private theorem quaternionRotationIndex_mul {g h : QuaternionGroup n}
   rw [QuaternionGroup.a_mul_a]
   rfl
 
-/-- The quaternion rotation subgroup is `ZMod (2 * n)` written multiplicatively. -/
+/-- The quaternion rotation subgroup is {lean}`ZMod (2 * n)` written multiplicatively. -/
 def quaternionRotationsMulEquiv (n : ℕ) :
     quaternionRotations n ≃* Multiplicative (ZMod (2 * n)) where
   toFun x := Multiplicative.ofAdd (quaternionRotationIndex (x : QuaternionGroup n))
@@ -252,7 +278,7 @@ theorem coe_quaternionRotationsMulEquiv_symm (i : Multiplicative (ZMod (2 * n)))
       QuaternionGroup.a (Multiplicative.toAdd i) :=
   (rfl)
 
-/-- The rotation subgroup is cyclic, `Multiplicative (ZMod (2 * n))` being so. -/
+/-- The rotation subgroup is cyclic, {lean}`Multiplicative (ZMod (2 * n))` being so. -/
 instance isCyclic_quaternionRotations (n : ℕ) : IsCyclic (quaternionRotations n) :=
   isCyclic_of_surjective _ (quaternionRotationsMulEquiv n).symm.surjective
 
@@ -266,20 +292,22 @@ open scoped IsMulCommutative
 
 /-! ## Involutions, centre, and subgroup complements -/
 
-/-- The inverse of a rotation `QuaternionGroup.a i` is `QuaternionGroup.a (-i)`. -/
+/-- The inverse of a rotation {lean}`QuaternionGroup.a i` is {lean}`QuaternionGroup.a (-i)`. -/
 @[simp]
 theorem inv_quaternionGroup_a (i : ZMod (2 * n)) :
     (QuaternionGroup.a i : QuaternionGroup n)⁻¹ = QuaternionGroup.a (-i) :=
   inv_eq_of_mul_eq_one_left (by simp)
 
-/-- The inverse of `QuaternionGroup.xa i` is `QuaternionGroup.xa (n + i)`. -/
+/-- The inverse of {lean}`QuaternionGroup.xa i` is {forward_lean}`QuaternionGroup.xa (n + i)`. -/
 @[simp]
 theorem inv_quaternionGroup_xa (i : ZMod (2 * n)) :
     (QuaternionGroup.xa i : QuaternionGroup n)⁻¹ = QuaternionGroup.xa ((n : ZMod (2 * n)) + i) :=
   inv_eq_of_mul_eq_one_left (by simp [sub_self])
 
 open scoped commutatorElement in
-/-- The commutator of `a i` and `xa j` is `a (2 * i)`. -/
+/-- The commutator of {forward_lean (ns := QuaternionGroup)}`a i` and
+{forward_lean (ns := QuaternionGroup)}`xa j` is {forward_lean (ns := QuaternionGroup)}`a (2 * i)`.
+-/
 theorem commutatorElement_quaternionGroup_a_xa (i j : ZMod (2 * n)) :
     ⁅(QuaternionGroup.a i : QuaternionGroup n), (QuaternionGroup.xa j : QuaternionGroup n)⁆ =
       QuaternionGroup.a (2 * i) := by
@@ -292,15 +320,18 @@ theorem commutatorElement_quaternionGroup_a_xa (i j : ZMod (2 * n)) :
   rw [← add_assoc, hn]
   ring
 
-/-- The rotation `a (2 * i)` is the commutator of `a i` and `xa 0`; for `n = 2` and `i = 1` this is
-`-1 = a 2` as the commutator of `i = a 1` and `j = xa 0`. -/
+/-- The rotation {forward_lean (ns := QuaternionGroup)}`a (2 * i)` is the commutator of
+{forward_lean (ns := QuaternionGroup)}`a i` and {forward_lean (ns := QuaternionGroup)}`xa 0`; for
+$`n = 2` and $`i = 1` this is $`-1 = a(2)` as the commutator of
+{forward_lean (ns := QuaternionGroup)}`i = a 1` and
+{forward_lean (ns := QuaternionGroup)}`j = xa 0`. -/
 theorem quaternionGroup_a_two_mul_mem_commutator (i : ZMod (2 * n)) :
     (QuaternionGroup.a (2 * i) : QuaternionGroup n) ∈ commutator (QuaternionGroup n) := by
   rw [commutator_def, ← commutatorElement_quaternionGroup_a_xa i 0]
   exact Subgroup.commutator_mem_commutator (Subgroup.mem_top _) (Subgroup.mem_top _)
 
-/-- `QuaternionGroup n` has cardinality `4 * n` for every `n : ℕ`, including `n = 0` where both
-sides are zero. -/
+/-- {lean}`QuaternionGroup n` has cardinality $`4 \cdot n` for every $`n : \mathbb{N}`, including
+$`n = 0` where both sides are zero. -/
 @[simp]
 theorem natCard_quaternionGroup (n : ℕ) : Nat.card (QuaternionGroup n) = 4 * n := by
   rcases eq_zero_or_neZero n with rfl | hn
@@ -309,15 +340,16 @@ theorem natCard_quaternionGroup (n : ℕ) : Nat.card (QuaternionGroup n) = 4 * n
     rfl
   · rw [Nat.card_eq_fintype_card, QuaternionGroup.card]
 
-/-- The quaternion rotation subgroup has cardinality `2 * n` for every `n : ℕ` (including `n = 0`,
-where both sides are zero). -/
+/-- The quaternion rotation subgroup has cardinality $`2 \cdot n` for every $`n : \mathbb{N}`
+(including $`n = 0`, where both sides are zero). -/
 @[simp]
 theorem natCard_quaternionRotations (n : ℕ) : Nat.card (quaternionRotations n) = 2 * n := by
   have h := (quaternionRotations n).card_mul_index
   rw [index_quaternionRotations, natCard_quaternionGroup] at h
   omega
 
-/-- For nonzero `n`, the half-turn rotation `QuaternionGroup.a n` is not the identity. -/
+/-- For nonzero {lean}`n`, the half-turn rotation {lean}`QuaternionGroup.a n` is not the identity.
+-/
 theorem quaternionGroup_a_self_ne_one [NeZero n] :
     (QuaternionGroup.a n : QuaternionGroup n) ≠ 1 := by
   intro h
@@ -327,21 +359,22 @@ theorem quaternionGroup_a_self_ne_one [NeZero n] :
   rw [ZMod.val_natCast, ZMod.val_zero, Nat.mod_eq_of_lt (by omega)] at hv
   exact NeZero.ne n hv
 
-/-- The half-turn rotation `QuaternionGroup.a n` squares to the identity for every `n : ℕ`. -/
+/-- The half-turn rotation {lean}`QuaternionGroup.a n` squares to the identity for every
+$`n : \mathbb{N}`. -/
 @[simp]
 theorem quaternionGroup_a_self_sq (n : ℕ) :
     (QuaternionGroup.a n : QuaternionGroup n) ^ 2 = 1 := by
   rw [← QuaternionGroup.xa_sq (0 : ZMod (2 * n)), ← pow_mul, QuaternionGroup.xa_pow_four]
 
-/-- For nonzero `n`, the half-turn rotation `QuaternionGroup.a n` has order two. -/
+/-- For nonzero {lean}`n`, the half-turn rotation {lean}`QuaternionGroup.a n` has order two. -/
 @[simp]
 theorem orderOf_quaternionGroup_a_self [NeZero n] :
     orderOf (QuaternionGroup.a n : QuaternionGroup n) = 2 := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   exact orderOf_eq_prime (quaternionGroup_a_self_sq n) quaternionGroup_a_self_ne_one
 
-/-- In `QuaternionGroup n` with `n ≠ 0`, the solutions of `g ^ 2 = 1` are `1` and
-`QuaternionGroup.a n`. -/
+/-- In {lean}`QuaternionGroup n` with $`n \ne 0`, the solutions of $`g^2 = 1` are $`1` and
+{lean}`QuaternionGroup.a n`. -/
 theorem sq_eq_one_quaternionGroup_iff [NeZero n] {g : QuaternionGroup n} :
     g ^ 2 = 1 ↔ g = 1 ∨ g = QuaternionGroup.a n := by
   refine ⟨fun hg => ?_, ?_⟩
@@ -360,8 +393,8 @@ theorem sq_eq_one_quaternionGroup_iff [NeZero n] {g : QuaternionGroup n} :
     · exact one_pow 2
     · exact quaternionGroup_a_self_sq n
 
-/-- **Unique involution.** For nonzero `n`, `QuaternionGroup.a n` is the unique element of order
-two in `QuaternionGroup n`. -/
+/-- *Unique involution.* For nonzero {lean}`n`, {lean}`QuaternionGroup.a n` is the unique element of
+order two in {lean}`QuaternionGroup n`. -/
 theorem orderOf_eq_two_quaternionGroup_iff [NeZero n] {g : QuaternionGroup n} :
     orderOf g = 2 ↔ g = QuaternionGroup.a n := by
   refine ⟨fun h => ?_, fun h => h ▸ orderOf_quaternionGroup_a_self⟩
@@ -369,7 +402,8 @@ theorem orderOf_eq_two_quaternionGroup_iff [NeZero n] {g : QuaternionGroup n} :
   · simp at h
   · rfl
 
-/-- The element `QuaternionGroup.a n` is central in `QuaternionGroup n` for every `n : ℕ`. -/
+/-- The element {lean}`QuaternionGroup.a n` is central in {lean}`QuaternionGroup n` for every
+$`n : \mathbb{N}`. -/
 theorem quaternionGroup_a_self_mem_center (n : ℕ) :
     (QuaternionGroup.a n : QuaternionGroup n) ∈ Subgroup.center (QuaternionGroup n) := by
   rw [Subgroup.mem_center_iff]
@@ -381,8 +415,8 @@ theorem quaternionGroup_a_self_mem_center (n : ℕ) :
         = i - (n : ZMod (2 * n)) + ((2 * n : ℕ) : ZMod (2 * n)) := by push_cast; ring
       _ = i - (n : ZMod (2 * n)) := by rw [ZMod.natCast_self, add_zero]
 
-/-- For `n ≠ 1`, the centre of `QuaternionGroup n` is generated by `QuaternionGroup.a n` (trivial
-at `n = 0`, and of order two for `n ≥ 2`). -/
+/-- For $`n \ne 1`, the centre of {lean}`QuaternionGroup n` is generated by
+{lean}`QuaternionGroup.a n` (trivial at $`n = 0`, and of order two for $`n \ge 2`). -/
 theorem center_quaternionGroup_eq_zpowers {n : ℕ} (hn : n ≠ 1) :
     Subgroup.center (QuaternionGroup n) = Subgroup.zpowers (QuaternionGroup.a n) := by
   refine le_antisymm (fun g hg => ?_)
@@ -412,18 +446,18 @@ theorem center_quaternionGroup_eq_zpowers {n : ℕ} (hn : n ≠ 1) :
         rw [← i.natCast_zmod_val, hval]
         exact Subgroup.mem_zpowers _
 
-/-- For `n ≠ 1`, the centre of `QuaternionGroup n` lies in the rotation subgroup. -/
+/-- For $`n \ne 1`, the centre of {lean}`QuaternionGroup n` lies in the rotation subgroup. -/
 theorem center_quaternionGroup_le_quaternionRotations {n : ℕ} (hn : n ≠ 1) :
     Subgroup.center (QuaternionGroup n) ≤ quaternionRotations n := by
   rw [center_quaternionGroup_eq_zpowers hn, Subgroup.zpowers_le]
   exact a_mem_quaternionRotations _
 
-/-- For nonzero `n ≠ 1`, the centre of `QuaternionGroup n` has order two. -/
+/-- For nonzero $`n \ne 1`, the centre of {lean}`QuaternionGroup n` has order two. -/
 theorem natCard_center_quaternionGroup [NeZero n] (hn : n ≠ 1) :
     Nat.card (Subgroup.center (QuaternionGroup n)) = 2 := by
   rw [center_quaternionGroup_eq_zpowers hn, Nat.card_zpowers, orderOf_quaternionGroup_a_self]
 
-/-- For `n ≠ 1`, the centre of `QuaternionGroup n` has index `2 * n`. -/
+/-- For $`n \ne 1`, the centre of {lean}`QuaternionGroup n` has index $`2 \cdot n`. -/
 theorem index_center_quaternionGroup {n : ℕ} (hn : n ≠ 1) :
     (Subgroup.center (QuaternionGroup n)).index = 2 * n := by
   rcases eq_zero_or_neZero n with rfl | _
@@ -433,7 +467,8 @@ theorem index_center_quaternionGroup {n : ℕ} (hn : n ≠ 1) :
   rw [natCard_center_quaternionGroup hn, natCard_quaternionGroup] at h
   omega
 
-/-- `QuaternionGroup n` is commutative if and only if `n = 1` (where it is cyclic of order four). -/
+/-- {lean}`QuaternionGroup n` is commutative if and only if $`n = 1` (where it is cyclic of order
+four). -/
 @[simp]
 theorem isMulCommutative_quaternionGroup_iff {n : ℕ} :
     IsMulCommutative (QuaternionGroup n) ↔ n = 1 := by
@@ -448,13 +483,13 @@ theorem isMulCommutative_quaternionGroup_iff {n : ℕ} :
   · rintro rfl
     exact QuaternionGroup.quaternionGroup_one_isCyclic.isMulCommutative
 
-/-- For `n ≠ 1`, `QuaternionGroup n` is not commutative. -/
+/-- For $`n \ne 1`, {lean}`QuaternionGroup n` is not commutative. -/
 theorem not_isMulCommutative_quaternionGroup {n : ℕ} (hn : n ≠ 1) :
     ¬ IsMulCommutative (QuaternionGroup n) :=
   mt isMulCommutative_quaternionGroup_iff.mp hn
 
-/-- For nonzero `n`, the subgroup of order two generated by `QuaternionGroup.a n` has no complement
-in `QuaternionGroup n`. -/
+/-- For nonzero {lean}`n`, the subgroup of order two generated by {lean}`QuaternionGroup.a n` has no
+complement in {lean}`QuaternionGroup n`. -/
 theorem not_exists_isComplement'_zpowers_quaternionGroup_a (n : ℕ) [NeZero n] :
     ¬ ∃ K : Subgroup (QuaternionGroup n),
       (Subgroup.zpowers (QuaternionGroup.a n)).IsComplement' K := by
@@ -467,16 +502,16 @@ theorem not_exists_isComplement'_zpowers_quaternionGroup_a (n : ℕ) [NeZero n] 
   exact quaternionGroup_a_self_ne_one
     (Subgroup.disjoint_def.mp hK.disjoint (Subgroup.mem_zpowers _) (hk ▸ k.property))
 
-/-- For `n ≠ 0` and `n ≠ 1`, the centre of `QuaternionGroup n` has no complement in
-`QuaternionGroup n`. -/
+/-- For $`n \ne 0` and $`n \ne 1`, the centre of {lean}`QuaternionGroup n` has no complement in
+{lean}`QuaternionGroup n`. -/
 theorem not_exists_isComplement'_center_quaternionGroup {n : ℕ} [NeZero n] (hn : n ≠ 1) :
     ¬ ∃ K : Subgroup (QuaternionGroup n),
       (Subgroup.center (QuaternionGroup n)).IsComplement' K := by
   rw [center_quaternionGroup_eq_zpowers hn]
   exact not_exists_isComplement'_zpowers_quaternionGroup_a n
 
-/-- For nonzero `n`, the cyclic rotation subgroup of index two in `QuaternionGroup n` has no
-complement. -/
+/-- For nonzero {lean}`n`, the cyclic rotation subgroup of index two in {lean}`QuaternionGroup n`
+has no complement. -/
 theorem not_exists_isComplement'_quaternionRotations (n : ℕ) [NeZero n] :
     ¬ ∃ K : Subgroup (QuaternionGroup n),
       (quaternionRotations n).IsComplement' K := by
@@ -490,19 +525,21 @@ theorem not_exists_isComplement'_quaternionRotations (n : ℕ) [NeZero n] :
     exact quaternionGroup_a_self_ne_one
       (Subgroup.disjoint_def.mp hK.disjoint (a_mem_quaternionRotations n) haK)
 
-/-- The generalized quaternion group `QuaternionGroup (2 ^ k)` has cardinality `2 ^ (k + 2)`. -/
+/-- The generalized quaternion group {lean}`QuaternionGroup (2 ^ k)` has cardinality $`2^{k + 2}`.
+-/
 theorem natCard_quaternionGroup_two_pow (k : ℕ) :
     Nat.card (QuaternionGroup (2 ^ k)) = 2 ^ (k + 2) := by
   rw [natCard_quaternionGroup]
   ring
 
-/-- The generalized quaternion group `QuaternionGroup (2 ^ k)` is a `2`-group. -/
+/-- The generalized quaternion group {lean}`QuaternionGroup (2 ^ k)` is a $`2`-group. -/
 theorem isPGroup_quaternionGroup_two_pow (k : ℕ) : IsPGroup 2 (QuaternionGroup (2 ^ k)) :=
   IsPGroup.of_card (natCard_quaternionGroup_two_pow k)
 
-/-- **Every nontrivial subgroup of `QuaternionGroup (2 ^ k)` contains `a ((2 ^ k : ℕ) : _)`.** Thus
-`Subgroup.zpowers (QuaternionGroup.a ((2 ^ k : ℕ) : _))` is the unique minimal nontrivial subgroup
-of `QuaternionGroup (2 ^ k)`. -/
+/-- *Every nontrivial subgroup of {lean}`QuaternionGroup (2 ^ k)` contains
+{forward_lean (ns := QuaternionGroup)}`a ((2 ^ k : ℕ) : _)`.* Thus
+{lean}`Subgroup.zpowers (QuaternionGroup.a ((2 ^ k : ℕ) : _))` is the unique minimal nontrivial
+subgroup of {lean}`QuaternionGroup (2 ^ k)`. -/
 theorem quaternionGroup_a_two_pow_mem_of_ne_bot {k : ℕ}
     {H : Subgroup (QuaternionGroup (2 ^ k))} (hH : H ≠ ⊥) :
     QuaternionGroup.a ((2 ^ k : ℕ) : ZMod (2 * 2 ^ k)) ∈ H := by
@@ -514,8 +551,8 @@ theorem quaternionGroup_a_two_pow_mem_of_ne_bot {k : ℕ}
   rw [← Subgroup.orderOf_coe, orderOf_eq_two_quaternionGroup_iff] at hx
   exact hx ▸ x.property
 
-/-- Two subgroups of `QuaternionGroup (2 ^ k)` are disjoint if and only if at least one of them is
-trivial. -/
+/-- Two subgroups of {lean}`QuaternionGroup (2 ^ k)` are disjoint if and only if at least one of
+them is trivial. -/
 theorem disjoint_subgroup_quaternionGroup_two_pow_iff {k : ℕ}
     {H K : Subgroup (QuaternionGroup (2 ^ k))} :
     Disjoint H K ↔ H = ⊥ ∨ K = ⊥ := by
@@ -526,8 +563,8 @@ theorem disjoint_subgroup_quaternionGroup_two_pow_iff {k : ℕ}
       (quaternionGroup_a_two_pow_mem_of_ne_bot hne.2))
   · rintro (rfl | rfl) <;> simp
 
-/-- **Subgroup complements in `QuaternionGroup (2 ^ k)`.** Only `⊥` and `⊤` have complements in
-`QuaternionGroup (2 ^ k)`. -/
+/-- *Subgroup complements in {lean}`QuaternionGroup (2 ^ k)`.* Only $`\bot` and $`\top` have
+complements in {lean}`QuaternionGroup (2 ^ k)`. -/
 theorem isComplement'_quaternionGroup_two_pow_iff {k : ℕ}
     {H K : Subgroup (QuaternionGroup (2 ^ k))} :
     H.IsComplement' K ↔ (H = ⊥ ∧ K = ⊤) ∨ (H = ⊤ ∧ K = ⊥) := by
@@ -545,8 +582,8 @@ section Recognition
 
 variable {G : Type*} [Group G] {r s : G}
 
-/-- In any group, the dicyclic relations `s ^ 2 = r ^ n` and `s * r * s⁻¹ = r⁻¹` force
-`r ^ (2 * n) = 1`. -/
+/-- In any group, the dicyclic relations $`s^2 = r^n` and $`s \cdot r \cdot s^{-1} = r^{-1}` force
+$`r^{2 \cdot n} = 1`. -/
 theorem pow_two_mul_eq_one_of_sq_eq_pow_of_conj_eq_inv
     (hs : s ^ 2 = r ^ n) (hconj : s * r * s⁻¹ = r⁻¹) : r ^ (2 * n) = 1 := by
   -- Conjugating `r ^ n = s ^ 2` by `s` both inverts and fixes `r ^ n`.
@@ -618,28 +655,33 @@ private theorem quaternionFun_mul (hs : s ^ 2 = r ^ n) (hconj : s * r * s⁻¹ =
       _ = s * (r ^ (ZMod.cast i : ℤ) * s) * r ^ (ZMod.cast j : ℤ) := by rw [hmove]
       _ = s * r ^ (ZMod.cast i : ℤ) * (s * r ^ (ZMod.cast j : ℤ)) := by group
 
-/-- **The homomorphism out of `QuaternionGroup n` determined by dicyclic generators.** Given `r, s`
-in a group `G` satisfying `s ^ 2 = r ^ n` and `s * r * s⁻¹ = r⁻¹`, this sends `a i` to
-`r ^ (ZMod.cast i : ℤ)` and `xa i` to `s * r ^ (ZMod.cast i : ℤ)`. No separate hypothesis
-`r ^ (2 * n) = 1` is needed, as it follows from the two relations; the construction covers `n = 0`
-as well. -/
+/-- *The homomorphism out of {lean}`QuaternionGroup n` determined by dicyclic generators.* Given
+$`r, s` in a group {lean}`G` satisfying $`s^2 = r^n` and $`s \cdot r \cdot s^{-1} = r^{-1}`, this
+sends {forward_lean (ns := QuaternionGroup)}`a i` to $`r^i` and
+{forward_lean (ns := QuaternionGroup)}`xa i` to $`s \cdot r^i`, the exponent $`i` being cast to
+{lean}`ℤ` by {name}`ZMod.cast`. No separate hypothesis
+$`r^{2 \cdot n} = 1` is needed, as it follows from the two relations; the construction covers
+$`n = 0` as well. -/
 def quaternionHom (hs : s ^ 2 = r ^ n) (hconj : s * r * s⁻¹ = r⁻¹) :
     QuaternionGroup n →* G where
   toFun := quaternionFun r s
   map_one' := by simp only [QuaternionGroup.one_def, quaternionFun_a, ZMod.cast_zero, zpow_zero]
   map_mul' := quaternionFun_mul hs hconj
 
-/-- `TauCeti.quaternionHom` sends the rotation `a i` to `r ^ (ZMod.cast i : ℤ)`. -/
+/-- {name}`TauCeti.quaternionHom` sends the rotation {forward_lean (ns := QuaternionGroup)}`a i` to
+{lean}`r ^ (ZMod.cast i : ℤ)`. -/
 @[simp]
 theorem quaternionHom_a (hs : s ^ 2 = r ^ n) (hconj : s * r * s⁻¹ = r⁻¹) (i : ZMod (2 * n)) :
     quaternionHom hs hconj (.a i) = r ^ (ZMod.cast i : ℤ) := (rfl)
 
-/-- `TauCeti.quaternionHom` sends `xa i` to `s * r ^ (ZMod.cast i : ℤ)`. -/
+/-- {name}`TauCeti.quaternionHom` sends {forward_lean (ns := QuaternionGroup)}`xa i` to
+{lean}`s * r ^ (ZMod.cast i : ℤ)`. -/
 @[simp]
 theorem quaternionHom_xa (hs : s ^ 2 = r ^ n) (hconj : s * r * s⁻¹ = r⁻¹) (i : ZMod (2 * n)) :
     quaternionHom hs hconj (.xa i) = s * r ^ (ZMod.cast i : ℤ) := (rfl)
 
-/-- The image of `TauCeti.quaternionHom` is the subgroup generated by `r` and `s`. -/
+/-- The image of {name}`TauCeti.quaternionHom` is the subgroup generated by {lean}`r` and {lean}`s`.
+-/
 theorem range_quaternionHom (hs : s ^ 2 = r ^ n) (hconj : s * r * s⁻¹ = r⁻¹) :
     (quaternionHom hs hconj).range = Subgroup.closure {r, s} := by
   have hr2n : r ^ (2 * n) = 1 := pow_two_mul_eq_one_of_sq_eq_pow_of_conj_eq_inv hs hconj
@@ -656,8 +698,9 @@ theorem range_quaternionHom (hs : s ^ 2 = r ^ n) (hconj : s * r * s⁻¹ = r⁻�
     · exact ⟨QuaternionGroup.a 1, by rw [quaternionHom_a, hone]⟩
     · exact ⟨QuaternionGroup.xa 0, by simp⟩
 
-/-- **Injectivity of `TauCeti.quaternionHom`.** When `r` has exact order `2 * n`, the homomorphism
-`TauCeti.quaternionHom hs hconj` is injective (including at `n = 0` and `n = 1`). -/
+/-- *Injectivity of {name}`TauCeti.quaternionHom`.* When {lean}`r` has exact order $`2 \cdot n`, the
+homomorphism {lean}`TauCeti.quaternionHom hs hconj` is injective (including at $`n = 0` and
+$`n = 1`). -/
 theorem quaternionHom_injective (hs : s ^ 2 = r ^ n) (hconj : s * r * s⁻¹ = r⁻¹)
     (hr : orderOf r = 2 * n) : Function.Injective (quaternionHom hs hconj) := by
   rw [injective_iff_map_eq_one]
@@ -689,22 +732,24 @@ theorem quaternionHom_injective (hs : s ^ 2 = r ^ n) (hconj : s * r * s⁻¹ = r
     rw [hr1, orderOf_one] at hr
     omega
 
-/-- When `r` and `s` generate `G` and `orderOf r = 2 * n`, `TauCeti.quaternionHom` is bijective. -/
+/-- When {lean}`r` and {lean}`s` generate {lean}`G` and {lean}`orderOf r = 2 * n`,
+{name}`TauCeti.quaternionHom` is bijective. -/
 theorem quaternionHom_bijective (hs : s ^ 2 = r ^ n) (hconj : s * r * s⁻¹ = r⁻¹)
     (hr : orderOf r = 2 * n) (hgen : Subgroup.closure ({r, s} : Set G) = ⊤) :
     Function.Bijective (quaternionHom hs hconj) :=
   ⟨quaternionHom_injective hs hconj hr,
     MonoidHom.range_eq_top.mp (by rw [range_quaternionHom, hgen])⟩
 
-/-- **Recognizing a generalized quaternion group.** A group generated by `r` and `s` satisfying
-`s ^ 2 = r ^ n`, `s * r * s⁻¹ = r⁻¹`, and `orderOf r = 2 * n` is isomorphic to
-`QuaternionGroup n` via `TauCeti.quaternionHom`. -/
+/-- *Recognizing a generalized quaternion group.* A group generated by {lean}`r` and {lean}`s`
+satisfying $`s^2 = r^n`, $`s \cdot r \cdot s^{-1} = r^{-1}`, and {lean}`orderOf r = 2 * n` is
+isomorphic to {lean}`QuaternionGroup n` via {name}`TauCeti.quaternionHom`. -/
 noncomputable def quaternionGroupMulEquiv (hs : s ^ 2 = r ^ n) (hconj : s * r * s⁻¹ = r⁻¹)
     (hr : orderOf r = 2 * n) (hgen : Subgroup.closure ({r, s} : Set G) = ⊤) :
     QuaternionGroup n ≃* G :=
   MulEquiv.ofBijective (quaternionHom hs hconj) (quaternionHom_bijective hs hconj hr hgen)
 
-/-- `TauCeti.quaternionGroupMulEquiv` agrees with `TauCeti.quaternionHom` on elements. -/
+/-- {name}`TauCeti.quaternionGroupMulEquiv` agrees with {name}`TauCeti.quaternionHom` on elements.
+-/
 @[simp]
 theorem quaternionGroupMulEquiv_apply (hs : s ^ 2 = r ^ n) (hconj : s * r * s⁻¹ = r⁻¹)
     (hr : orderOf r = 2 * n) (hgen : Subgroup.closure ({r, s} : Set G) = ⊤)
@@ -712,7 +757,7 @@ theorem quaternionGroupMulEquiv_apply (hs : s ^ 2 = r ^ n) (hconj : s * r * s⁻
     quaternionGroupMulEquiv hs hconj hr hgen x = quaternionHom hs hconj x :=
   MulEquiv.ofBijective_apply _ _ x
 
-/-- Existential form of `TauCeti.quaternionGroupMulEquiv`. -/
+/-- Existential form of {name}`TauCeti.quaternionGroupMulEquiv`. -/
 theorem nonempty_quaternionGroup_mulEquiv (hs : s ^ 2 = r ^ n) (hconj : s * r * s⁻¹ = r⁻¹)
     (hr : orderOf r = 2 * n) (hgen : Subgroup.closure ({r, s} : Set G) = ⊤) :
     Nonempty (QuaternionGroup n ≃* G) :=
@@ -726,8 +771,9 @@ namespace QuaternionGroup
 
 variable {n : ℕ} [NeZero n] {M : Type*} [Monoid M] {f g : QuaternionGroup n →* M}
 
-/-- If `x` semiconjugates `f (a 1)` to `g (a 1)` and `f (xa 0)` to `g (xa 0)`, then it
-semiconjugates `f h` to `g h` for every `h : QuaternionGroup n`. -/
+/-- If {lean}`x` semiconjugates {lean}`f (a 1)` to {lean}`g (a 1)` and {lean}`f (xa 0)` to
+{lean}`g (xa 0)`, then it semiconjugates {lean}`f h` to {lean}`g h` for every
+{lean}`h : QuaternionGroup n`. -/
 theorem semiconjBy_of_generators {x : M} (ha : SemiconjBy x (f (a 1)) (g (a 1)))
     (hxa : SemiconjBy x (f (xa 0)) (g (xa 0))) (h : QuaternionGroup n) :
     SemiconjBy x (f h) (g h) := by
@@ -739,7 +785,8 @@ theorem semiconjBy_of_generators {x : M} (ha : SemiconjBy x (f (a 1)) (g (a 1)))
   · simpa only [← map_mul, xa_mul_a, zero_add, ZMod.natCast_zmod_val] using
       hxa.mul_right (hpow i.val)
 
-/-- Two homomorphisms out of `QuaternionGroup n` that agree on `a 1` and `xa 0` are equal. -/
+/-- Two homomorphisms out of {lean}`QuaternionGroup n` that agree on {lean}`a 1` and {lean}`xa 0`
+are equal. -/
 theorem monoidHom_ext (ha : f (a 1) = g (a 1)) (hxa : f (xa 0) = g (xa 0)) : f = g :=
   MonoidHom.ext fun h ↦ by
     simpa only [SemiconjBy, one_mul, mul_one] using

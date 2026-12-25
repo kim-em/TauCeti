@@ -18,79 +18,90 @@ public import TauCeti.GroupTheory.GroupAction.ConjAct
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.GroupTheory.SpecificGroups.Dihedral
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surface groups with boundary
 
-For natural numbers `g` and `m`, the orientable surface group `S⁺(g, m)` is the group presented by
-generators `a₁, b₁, …, a_g, b_g, p₁, …, p_m` subject to the single relation
+For natural numbers $`g` and $`m`, the orientable surface group $`S^+(g, m)` is the group presented
+by generators $`a_1, b_1, \ldots, a_g, b_g, p_1, \ldots, p_m` subject to the single relation
 
-`[a₁, b₁] ⋯ [a_g, b_g] p₁ ⋯ p_m = 1`,
+$`[a_1, b_1] \cdots [a_g, b_g] p_1 \cdots p_m = 1`,
 
-with the commutator convention `[x, y] = x⁻¹ * y⁻¹ * x * y`. The nonorientable surface group
-`S⁻(g, m)` is presented by generators `c₁, …, c_g, p₁, …, p_m` subject to
+with the commutator convention $`[x, y] = x^{-1} \cdot y^{-1} \cdot x \cdot y`. The nonorientable
+surface group $`S^-(g, m)` is presented by generators $`c_1, \ldots, c_g, p_1, \ldots, p_m` subject
+to
 
-`c₁ ^ 2 ⋯ c_g ^ 2 p₁ ⋯ p_m = 1`.
+$`c_1^2 \cdots c_g^2 p_1 \cdots p_m = 1`.
 
-These are the fundamental groups of the compact surfaces of genus `g` with `m` boundary
-components, orientable and nonorientable respectively. The generators `p_j` are the *peripheral*
+These are the fundamental groups of the compact surfaces of genus $`g` with $`m` boundary
+components, orientable and nonorientable respectively. The generators $`p_j` are the _peripheral_
 elements: each is represented by a loop around one boundary component, and the cyclic subgroups
 they generate, with their conjugates, are the boundary subgroups. Closed surfaces are the case
-`m = 0`. The nonorientable presentation is meant for `g ≥ 1`; for `g = 0` it agrees with the
+$`m = 0`. The nonorientable presentation is meant for $`g \ge 1`; for $`g = 0` it agrees with the
 orientable one.
 
 The presentations are taken as definitions. The word on the left of each defining relation is
-available in an arbitrary group (`TauCeti.SurfaceGroup.orientableWord` and
-`TauCeti.SurfaceGroup.nonorientableWord`), so that the universal properties read: homomorphisms
-out of a surface group correspond to tuples of elements at which the surface word is trivial.
-The product of two orientable surface words is again an orientable surface word once the handle
-elements of the second are conjugated (`TauCeti.SurfaceGroup.orientableWord_mul_orientableWord`),
-and likewise for nonorientable surface words and crosscap elements
-(`TauCeti.SurfaceGroup.nonorientableWord_mul_nonorientableWord`): this is the relation of a
+available in an arbitrary group ({forward}`TauCeti.SurfaceGroup.orientableWord` and
+{forward}`TauCeti.SurfaceGroup.nonorientableWord`), so that the universal properties read:
+homomorphisms out of a surface group correspond to tuples of elements at which the surface word is
+trivial. The product of two orientable surface words is again an orientable surface word once the
+handle elements of the second are conjugated
+({forward}`TauCeti.SurfaceGroup.orientableWord_mul_orientableWord`), and likewise for nonorientable
+surface words and crosscap elements
+({forward}`TauCeti.SurfaceGroup.nonorientableWord_mul_nonorientableWord`): this is the relation of a
 surface glued from two pieces along a boundary curve.
 
 ## Main definitions
 
-* `TauCeti.SurfaceGroup.Orientable g m`: the orientable surface group `S⁺(g, m)`, with generators
-  `TauCeti.SurfaceGroup.Orientable.a`, `TauCeti.SurfaceGroup.Orientable.b` and peripheral elements
-  `TauCeti.SurfaceGroup.Orientable.peripheral`.
-* `TauCeti.SurfaceGroup.Nonorientable g m`: the nonorientable surface group `S⁻(g, m)`, with
-  generators `TauCeti.SurfaceGroup.Nonorientable.c` and peripheral elements
-  `TauCeti.SurfaceGroup.Nonorientable.peripheral`.
-* `TauCeti.SurfaceGroup.Orientable.eulerChar` and `TauCeti.SurfaceGroup.Nonorientable.eulerChar`:
-  the Euler characteristics `2 - 2g - m` and `2 - g - m` of the underlying surfaces.
-* `TauCeti.SurfaceGroup.Orientable.lift` and `TauCeti.SurfaceGroup.Nonorientable.lift`: the
-  universal properties, and `TauCeti.SurfaceGroup.Orientable.homEquiv` and
-  `TauCeti.SurfaceGroup.Nonorientable.homEquiv`, the bijections between homomorphisms out of a
-  surface group and the tuples satisfying its relation.
-* `TauCeti.SurfaceGroup.OrientableGenerator.equivSum` and
-  `TauCeti.SurfaceGroup.NonorientableGenerator.equivSum`: the generators of the presentations as
-  sums of finite types, and `TauCeti.SurfaceGroup.OrientableGenerator.piLinearEquiv`, a family of
-  module elements indexed by the generators of `S⁺(g, m)` as its pairs of values at `aᵢ`, `bᵢ`
-  and its values at the peripheral generators.
+* {forward_lean}`TauCeti.SurfaceGroup.Orientable g m`: the orientable surface group $`S^+(g, m)`,
+  with generators {forward}`TauCeti.SurfaceGroup.Orientable.a`,
+  {forward}`TauCeti.SurfaceGroup.Orientable.b` and peripheral elements
+  {forward}`TauCeti.SurfaceGroup.Orientable.peripheral`.
+* {forward_lean}`TauCeti.SurfaceGroup.Nonorientable g m`: the nonorientable surface group
+  $`S^-(g, m)`, with generators {forward}`TauCeti.SurfaceGroup.Nonorientable.c` and peripheral
+  elements {forward}`TauCeti.SurfaceGroup.Nonorientable.peripheral`.
+* {forward}`TauCeti.SurfaceGroup.Orientable.eulerChar` and
+  {forward}`TauCeti.SurfaceGroup.Nonorientable.eulerChar`: the Euler characteristics $`2 - 2g - m`
+  and $`2 - g - m` of the underlying surfaces.
+* {forward}`TauCeti.SurfaceGroup.Orientable.lift` and
+  {forward}`TauCeti.SurfaceGroup.Nonorientable.lift`: the universal properties, and
+  {forward}`TauCeti.SurfaceGroup.Orientable.homEquiv` and
+  {forward}`TauCeti.SurfaceGroup.Nonorientable.homEquiv`, the bijections between homomorphisms out
+  of a surface group and the tuples satisfying its relation.
+* {forward}`TauCeti.SurfaceGroup.OrientableGenerator.equivSum` and
+  {forward}`TauCeti.SurfaceGroup.NonorientableGenerator.equivSum`: the generators of the
+  presentations as sums of finite types, and
+  {forward}`TauCeti.SurfaceGroup.OrientableGenerator.piLinearEquiv`, a family of module elements
+  indexed by the generators of $`S^+(g, m)` as its pairs of values at $`a_i`, $`b_i` and its values
+  at the peripheral generators.
 
 ## Main results
 
-* `TauCeti.SurfaceGroup.card_orientableGenerator`: the presentation of `S⁺(g, m)` has `2g + m`
-  generators.
-* `TauCeti.SurfaceGroup.orientableWord_inv_eq_commutatorProduct`: the closed orientable surface
-  word of the inverses of a tuple of pairs is its ordered commutator product.
-* `TauCeti.SurfaceGroup.orientableRelator_mem_commutator`: the relator `[a₁, b₁] ⋯ [a_g, b_g]` of
-  the closed orientable surface group `S⁺(g, 0)` lies in the commutator subgroup of the free group.
-* `TauCeti.SurfaceGroup.Orientable.homEquiv_conjAct_smul`: evaluation at the generators of
-  `S⁺(g, m)` is equivariant for conjugation in the target.
-* `TauCeti.SurfaceGroup.Nonorientable.commute_c_iff`: two generators `cᵢ` and `cⱼ` of `S⁻(g, m)`
-  commute only when they are equal.
-* `TauCeti.SurfaceGroup.Orientable.not_isMulCommutative_of_eulerChar_neg` and
-  `TauCeti.SurfaceGroup.Nonorientable.not_isMulCommutative`: the surface groups of compact surfaces
-  of negative Euler characteristic are not abelian, and neither is `S⁻(g, m)` for `g ≥ 2`.
+* {forward}`TauCeti.SurfaceGroup.card_orientableGenerator`: the presentation of $`S^+(g, m)` has
+  $`2g + m` generators.
+* {forward}`TauCeti.SurfaceGroup.orientableWord_inv_eq_commutatorProduct`: the closed orientable
+  surface word of the inverses of a tuple of pairs is its ordered commutator product.
+* {forward}`TauCeti.SurfaceGroup.orientableRelator_mem_commutator`: the relator
+  $`[a_1, b_1] \cdots [a_g, b_g]` of the closed orientable surface group $`S^+(g, 0)` lies in the
+  commutator subgroup of the free group.
+* {forward}`TauCeti.SurfaceGroup.Orientable.homEquiv_conjAct_smul`: evaluation at the generators of
+  $`S^+(g, m)` is equivariant for conjugation in the target.
+* {forward}`TauCeti.SurfaceGroup.Nonorientable.commute_c_iff`: two generators $`c_i` and $`c_j` of
+  $`S^-(g, m)` commute only when they are equal.
+* {forward}`TauCeti.SurfaceGroup.Orientable.not_isMulCommutative_of_eulerChar_neg` and
+  {forward}`TauCeti.SurfaceGroup.Nonorientable.not_isMulCommutative`: the surface groups of compact
+  surfaces of negative Euler characteristic are not abelian, and neither is $`S^-(g, m)` for
+  $`g \ge 2`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Cambridge University Press, 2002, Section 1.2 (the fundamental groups of the closed surfaces
-  `M_g` and `N_g` from their polygon presentations).
-* V. Guirardel, G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §5.1
+  $`M_g` and $`N_g` from their polygon presentations).
+* V. Guirardel, G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §5.1
   (fundamental groups of compact surfaces with their boundary subgroups).
 -/
 
@@ -108,9 +119,10 @@ section Words
 
 variable {g m : ℕ}
 
-/-- The orientable surface word `[α₁, β₁] ⋯ [α_g, β_g] γ₁ ⋯ γ_m` in a group, with the commutator
-convention `[x, y] = x⁻¹ * y⁻¹ * x * y`. Its vanishing is the defining relation of the orientable
-surface group `S⁺(g, m)`. -/
+/-- The orientable surface word
+$`[\alpha_1, \beta_1] \cdots [\alpha_g, \beta_g] \gamma_1 \cdots \gamma_m` in a group, with the
+commutator convention $`[x, y] = x^{-1} \cdot y^{-1} \cdot x \cdot y`. Its vanishing is the defining
+relation of the orientable surface group $`S^+(g, m)`. -/
 def orientableWord (α β : Fin g → G) (γ : Fin m → G) : G :=
   (List.ofFn fun i ↦ (α i)⁻¹ * (β i)⁻¹ * α i * β i).prod * (List.ofFn γ).prod
 
@@ -118,8 +130,8 @@ theorem orientableWord_def (α β : Fin g → G) (γ : Fin m → G) :
     orientableWord α β γ =
       (List.ofFn fun i ↦ (α i)⁻¹ * (β i)⁻¹ * α i * β i).prod * (List.ofFn γ).prod := (rfl)
 
-/-- If each `α i` commutes with `β i`, the commutators in the orientable surface word are trivial
-and only the product of the boundary elements remains. -/
+/-- If each $`\alpha i` commutes with $`\beta i`, the commutators in the orientable surface word are
+trivial and only the product of the boundary elements remains. -/
 theorem orientableWord_of_commute {α β : Fin g → G} (h : ∀ i, Commute (α i) (β i))
     (γ : Fin m → G) : orientableWord α β γ = (List.ofFn γ).prod := by
   have (i : Fin g) : (α i)⁻¹ * (β i)⁻¹ * α i * β i = 1 := by
@@ -133,14 +145,16 @@ theorem map_orientableWord (f : G →* H) (α β : Fin g → G) (γ : Fin m → 
   simp [orientableWord, map_list_prod, List.map_ofFn, Function.comp_def]
 
 open scoped commutatorElement in
-/-- The orientable surface word of the inverses `x₁⁻¹, y₁⁻¹, …, x_g⁻¹, y_g⁻¹` of a tuple of pairs,
-with no boundary elements, is the ordered commutator product `⁅x₁, y₁⁆ ⋯ ⁅x_g, y_g⁆` of the tuple
-in Mathlib's convention `⁅x, y⁆ = x y x⁻¹ y⁻¹`. -/
+/-- The orientable surface word of the inverses $`x_1^{-1}, y_1^{-1}, \ldots, x_g^{-1}, y_g^{-1}` of
+a tuple of pairs, with no boundary elements, is the ordered commutator product
+$`[x_1, y_1] \cdots [x_g, y_g]` of the tuple in Mathlib's convention
+{lean}`∀ x y : G, ⁅x, y⁆ = x * y * x⁻¹ * y⁻¹`. -/
 theorem orientableWord_inv_eq_commutatorProduct (x : Fin g → G × G) :
     orientableWord (fun j ↦ (x j).1⁻¹) (fun j ↦ (x j).2⁻¹) Fin.elim0 = commutatorProduct g x := by
   simp [orientableWord_def, commutatorProduct_apply, commutatorElement_def]
 
-/-- Replacing `βᵢ` by `αᵢ ^ k * βᵢ` does not change the orientable surface word. -/
+/-- Replacing $`\beta_i` by $`\alpha_i^k \cdot \beta_i` does not change the orientable surface word.
+-/
 theorem orientableWord_update_right (α β : Fin g → G) (γ : Fin m → G) (i : Fin g) (k : ℤ) :
     orientableWord α (Function.update β i (α i ^ k * β i)) γ = orientableWord α β γ := by
   simp only [orientableWord_def]
@@ -151,7 +165,8 @@ theorem orientableWord_update_right (α β : Fin g → G) (γ : Fin m → G) (i 
     group
   · rw [Function.update_of_ne hl]
 
-/-- Replacing `αᵢ` by `βᵢ ^ k * αᵢ` does not change the orientable surface word. -/
+/-- Replacing $`\alpha_i` by $`\beta_i^k \cdot \alpha_i` does not change the orientable surface
+word. -/
 theorem orientableWord_update_left (α β : Fin g → G) (γ : Fin m → G) (i : Fin g) (k : ℤ) :
     orientableWord (Function.update α i (β i ^ k * α i)) β γ = orientableWord α β γ := by
   simp only [orientableWord_def]
@@ -169,10 +184,12 @@ theorem orientableWord_snoc (α β : Fin g → G) (γ : Fin m → G) (x : G) :
   rw [orientableWord_def, List.ofFn_succ', List.prod_concat]
   simp [orientableWord_def, mul_assoc]
 
-/-- **The surface word of a glued surface.** The product of the orientable surface words of two
-pieces is the orientable surface word of the concatenated families, once the handle elements of
-the second piece are conjugated by the product `P = (List.ofFn γ₁).prod` of the boundary elements
-of the first: `W(α₁, β₁, γ₁) * W(α₂, β₂, γ₂) = W(α₁ ++ P α₂ P⁻¹, β₁ ++ P β₂ P⁻¹, γ₁ ++ γ₂)`. -/
+/-- *The surface word of a glued surface.* The product of the orientable surface words of two pieces
+is the orientable surface word of the concatenated families, once the handle elements of the second
+piece are conjugated by the product $`P`, namely {lean}`(List.ofFn γ₁).prod` of the boundary
+elements of the first:
+$`W(\alpha_1, \beta_1, \gamma_1) \cdot W(\alpha_2, \beta_2, \gamma_2) = W(\alpha_1 ++ P(\alpha_2, P^{-1}), \beta_1 ++ P(\beta_2, P^{-1}), \gamma_1 ++ \gamma_2)`.
+-/
 theorem orientableWord_mul_orientableWord {g₁ g₂ m₁ m₂ : ℕ} (α₁ β₁ : Fin g₁ → G)
     (γ₁ : Fin m₁ → G) (α₂ β₂ : Fin g₂ → G) (γ₂ : Fin m₂ → G) :
     orientableWord α₁ β₁ γ₁ * orientableWord α₂ β₂ γ₂ =
@@ -195,8 +212,8 @@ section Nonorientable
 
 variable {M N : Type*} [Monoid M] [Monoid N]
 
-/-- The nonorientable surface word `κ₁ ^ 2 ⋯ κ_g ^ 2 γ₁ ⋯ γ_m` in a monoid. Its vanishing is the
-defining relation of the nonorientable surface group `S⁻(g, m)`. -/
+/-- The nonorientable surface word $`\kappa_1^2 \cdots \kappa_g^2 \gamma_1 \cdots \gamma_m` in a
+monoid. Its vanishing is the defining relation of the nonorientable surface group $`S^-(g, m)`. -/
 def nonorientableWord (κ : Fin g → M) (γ : Fin m → M) : M :=
   (List.ofFn fun i ↦ κ i ^ 2).prod * (List.ofFn γ).prod
 
@@ -221,10 +238,12 @@ theorem nonorientableWord_snoc (κ : Fin g → M) (γ : Fin m → M) (x : M) :
   rw [nonorientableWord_def, List.ofFn_succ', List.prod_concat]
   simp [nonorientableWord_def, mul_assoc]
 
-/-- **The nonorientable surface word of a glued surface.** The product of the nonorientable
-surface words of two pieces is the nonorientable surface word of the concatenated families, once
-the crosscap elements of the second piece are conjugated by the product `P = (List.ofFn γ₁).prod`
-of the boundary elements of the first: `W(κ₁, γ₁) * W(κ₂, γ₂) = W(κ₁ ++ P κ₂ P⁻¹, γ₁ ++ γ₂)`. -/
+/-- *The nonorientable surface word of a glued surface.* The product of the nonorientable surface
+words of two pieces is the nonorientable surface word of the concatenated families, once the
+crosscap elements of the second piece are conjugated by the product $`P`, namely
+{lean}`(List.ofFn γ₁).prod` of the boundary elements of the first:
+$`W(\kappa_1, \gamma_1) \cdot W(\kappa_2, \gamma_2) = W(\kappa_1 ++ P(\kappa_2, P^{-1}), \gamma_1 ++ \gamma_2)`.
+-/
 theorem nonorientableWord_mul_nonorientableWord {g₁ g₂ m₁ m₂ : ℕ} (κ₁ : Fin g₁ → G)
     (γ₁ : Fin m₁ → G) (κ₂ : Fin g₂ → G) (γ₂ : Fin m₂ → G) :
     nonorientableWord κ₁ γ₁ * nonorientableWord κ₂ γ₂ =
@@ -242,27 +261,28 @@ end Nonorientable
 
 end Words
 
-/-- The generators `a₁, b₁, …, a_g, b_g, p₁, …, p_m` of the orientable surface group
-`S⁺(g, m)`. -/
+/-- The generators $`a_1, b_1, \ldots, a_g, b_g, p_1, \ldots, p_m` of the orientable surface group
+$`S^+(g, m)`. -/
 inductive OrientableGenerator (g m : ℕ) : Type
-  /-- The generator `aᵢ`, the first curve of the `i`-th handle. -/
+  /-- The generator $`a_i`, the first curve of the {lean}`i`-th handle. -/
   | a (i : Fin g) : OrientableGenerator g m
-  /-- The generator `bᵢ`, the second curve of the `i`-th handle. -/
+  /-- The generator $`b_i`, the second curve of the {lean}`i`-th handle. -/
   | b (i : Fin g) : OrientableGenerator g m
-  /-- The peripheral generator `pⱼ`, a loop around the `j`-th boundary component. -/
+  /-- The peripheral generator $`p_j`, a loop around the {lean}`j`-th boundary component. -/
   | peripheral (j : Fin m) : OrientableGenerator g m
   deriving DecidableEq, Fintype
 
-/-- The generators `c₁, …, c_g, p₁, …, p_m` of the nonorientable surface group `S⁻(g, m)`. -/
+/-- The generators $`c_1, \ldots, c_g, p_1, \ldots, p_m` of the nonorientable surface group
+$`S^-(g, m)`. -/
 inductive NonorientableGenerator (g m : ℕ) : Type
-  /-- The generator `cᵢ`, the core of the `i`-th crosscap. -/
+  /-- The generator $`c_i`, the core of the {lean}`i`-th crosscap. -/
   | c (i : Fin g) : NonorientableGenerator g m
-  /-- The peripheral generator `pⱼ`, a loop around the `j`-th boundary component. -/
+  /-- The peripheral generator $`p_j`, a loop around the {lean}`j`-th boundary component. -/
   | peripheral (j : Fin m) : NonorientableGenerator g m
   deriving DecidableEq, Fintype
 
-/-- The generators of `S⁺(g, m)` are the two families `a₁, …, a_g` and `b₁, …, b_g` together with
-the peripheral generators `p₁, …, p_m`. -/
+/-- The generators of $`S^+(g, m)` are the two families $`a_1, \ldots, a_g` and $`b_1, \ldots, b_g`
+together with the peripheral generators $`p_1, \ldots, p_m`. -/
 def OrientableGenerator.equivSum (g m : ℕ) :
     OrientableGenerator g m ≃ (Fin g ⊕ Fin g) ⊕ Fin m where
   toFun
@@ -273,8 +293,8 @@ def OrientableGenerator.equivSum (g m : ℕ) :
   left_inv := by rintro (i | i | j) <;> rfl
   right_inv := by rintro ((i | i) | j) <;> rfl
 
-/-- The generators of `S⁻(g, m)` are the family `c₁, …, c_g` together with the peripheral
-generators `p₁, …, p_m`. -/
+/-- The generators of $`S^-(g, m)` are the family $`c_1, \ldots, c_g` together with the peripheral
+generators $`p_1, \ldots, p_m`. -/
 def NonorientableGenerator.equivSum (g m : ℕ) : NonorientableGenerator g m ≃ Fin g ⊕ Fin m where
   toFun
     | .c i => .inl i
@@ -307,8 +327,8 @@ theorem equivSum_symm_inr (j : Fin m) : (equivSum g m).symm (.inr j) = .peripher
 
 variable (R M : Type*) [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- A family of elements of a module indexed by the generators of `S⁺(g, m)` is the tuple of its
-pairs of values at `aᵢ` and `bᵢ`, together with its values at the peripheral generators. -/
+/-- A family of elements of a module indexed by the generators of $`S^+(g, m)` is the tuple of its
+pairs of values at $`a_i` and $`b_i`, together with its values at the peripheral generators. -/
 def piLinearEquiv (g m : ℕ) :
     (OrientableGenerator g m → M) ≃ₗ[R] (Fin g → M × M) × (Fin m → M) where
   toFun v := (fun i ↦ (v (.a i), v (.b i)), fun j ↦ v (.peripheral j))
@@ -348,7 +368,7 @@ theorem piLinearEquiv_symm_apply_peripheral (w : (Fin g → M × M) × (Fin m �
 
 end OrientableGenerator
 
-/-- The presentation of `S⁺(g, m)` has `2g + m` generators. -/
+/-- The presentation of $`S^+(g, m)` has $`2g + m` generators. -/
 theorem card_orientableGenerator (g m : ℕ) :
     Fintype.card (OrientableGenerator g m) = 2 * g + m := by
   rw [Fintype.card_congr (OrientableGenerator.equivSum g m)]
@@ -372,8 +392,8 @@ theorem equivSum_symm_inr (j : Fin m) : (equivSum g m).symm (.inr j) = .peripher
 
 end NonorientableGenerator
 
-/-- The defining relator `[a₁, b₁] ⋯ [a_g, b_g] p₁ ⋯ p_m` of `S⁺(g, m)` in the free group on its
-generators. -/
+/-- The defining relator $`[a_1, b_1] \cdots [a_g, b_g] p_1 \cdots p_m` of $`S^+(g, m)` in the free
+group on its generators. -/
 def orientableRelator (g m : ℕ) : FreeGroup (OrientableGenerator g m) :=
   orientableWord (fun i ↦ of (.a i)) (fun i ↦ of (.b i)) fun j ↦ of (.peripheral j)
 
@@ -381,8 +401,8 @@ theorem orientableRelator_def (g m : ℕ) :
     orientableRelator g m =
       orientableWord (fun i ↦ of (.a i)) (fun i ↦ of (.b i)) fun j ↦ of (.peripheral j) := (rfl)
 
-/-- The `i`-th handle commutator `aᵢ⁻¹ bᵢ⁻¹ aᵢ bᵢ` of the relator of `S⁺(g, m)`, in the free group
-on its generators. -/
+/-- The {lean}`i`-th handle commutator $`a_i^{-1} b_i^{-1} a_i b_i` of the relator of $`S^+(g, m)`,
+in the free group on its generators. -/
 def orientableHandle (g m : ℕ) (i : Fin g) : FreeGroup (OrientableGenerator g m) :=
   (of (.a i))⁻¹ * (of (.b i))⁻¹ * of (.a i) * of (.b i)
 
@@ -390,33 +410,34 @@ theorem orientableHandle_def (g m : ℕ) (i : Fin g) :
     orientableHandle g m i =
       (of (.a i))⁻¹ * (of (.b i))⁻¹ * of (.a i) * of (.b i) := (rfl)
 
-/-- The image of the `i`-th handle commutator under a homomorphism out of the free group. -/
+/-- The image of the {lean}`i`-th handle commutator under a homomorphism out of the free group. -/
 theorem map_orientableHandle {g m : ℕ} (φ : FreeGroup (OrientableGenerator g m) →* G) (i : Fin g) :
     φ (orientableHandle g m i) =
       (φ (of (.a i)))⁻¹ * (φ (of (.b i)))⁻¹ * φ (of (.a i)) * φ (of (.b i)) := by
   simp [orientableHandle_def]
 
-/-- The image of the `i`-th handle commutator under `FreeGroup.lift`. -/
+/-- The image of the {lean}`i`-th handle commutator under {name}`FreeGroup.lift`. -/
 @[simp]
 theorem lift_orientableHandle {g m : ℕ} (f : OrientableGenerator g m → G) (i : Fin g) :
     FreeGroup.lift f (orientableHandle g m i) =
       (f (.a i))⁻¹ * (f (.b i))⁻¹ * f (.a i) * f (.b i) := by
   simp [map_orientableHandle]
 
-/-- The relator of `S⁺(g, m)` is the product of its handle commutators, followed by the
+/-- The relator of $`S^+(g, m)` is the product of its handle commutators, followed by the
 peripheral generators. -/
 theorem orientableRelator_eq_prod_mul_prod (g m : ℕ) :
     orientableRelator g m =
       (List.ofFn (orientableHandle g m)).prod * (List.ofFn fun j ↦ of (.peripheral j)).prod :=
   (rfl)
 
-/-- The relator of the closed surface group `S⁺(g, 0)` is the product of its handle commutators. -/
+/-- The relator of the closed surface group $`S^+(g, 0)` is the product of its handle commutators.
+-/
 theorem orientableRelator_zero_eq_prod (g : ℕ) :
     orientableRelator g 0 = (List.ofFn (orientableHandle g 0)).prod := by
   rw [orientableRelator_eq_prod_mul_prod, List.ofFn_zero, List.prod_nil, mul_one]
 
-/-- The relator `[a₁, b₁] ⋯ [a_g, b_g]` of the closed orientable surface group `S⁺(g, 0)` is a
-product of commutators. -/
+/-- The relator $`[a_1, b_1] \cdots [a_g, b_g]` of the closed orientable surface group $`S^+(g, 0)`
+is a product of commutators. -/
 theorem orientableRelator_mem_commutator (g : ℕ) :
     orientableRelator g 0 ∈ commutator (FreeGroup (OrientableGenerator g 0)) := by
   rw [orientableRelator_zero_eq_prod, commutator_def]
@@ -426,8 +447,8 @@ theorem orientableRelator_mem_commutator (g : ℕ) :
     (Subgroup.mem_top (of (OrientableGenerator.a i : OrientableGenerator g 0))⁻¹)
     (Subgroup.mem_top (of (OrientableGenerator.b i : OrientableGenerator g 0))⁻¹)
 
-/-- The defining relator `c₁ ^ 2 ⋯ c_g ^ 2 p₁ ⋯ p_m` of `S⁻(g, m)` in the free group on its
-generators. -/
+/-- The defining relator $`c_1^2 \cdots c_g^2 p_1 \cdots p_m` of $`S^-(g, m)` in the free group on
+its generators. -/
 def nonorientableRelator (g m : ℕ) : FreeGroup (NonorientableGenerator g m) :=
   nonorientableWord (fun i ↦ of (.c i)) fun j ↦ of (.peripheral j)
 
@@ -436,32 +457,35 @@ theorem nonorientableRelator_def (g m : ℕ) :
       nonorientableWord (fun i ↦ of (.c i)) fun j ↦ of (.peripheral j) := (rfl)
 
 /-- The orientable surface group
-`S⁺(g, m) = ⟨a₁, b₁, …, a_g, b_g, p₁, …, p_m | [a₁, b₁] ⋯ [a_g, b_g] p₁ ⋯ p_m⟩`, the fundamental
-group of the compact orientable surface of genus `g` with `m` boundary components. -/
+$`S^+(g, m) = \langle a_1, b_1, \ldots, a_g, b_g, p_1, \ldots, p_m | [a_1, b_1] \cdots [a_g, b_g] p_1 \cdots p_m\rangle`,
+the fundamental group of the compact orientable surface of genus {lean}`g` with {lean}`m` boundary
+components. -/
 abbrev Orientable (g m : ℕ) : Type := PresentedGroup {orientableRelator g m}
 
 /-- The nonorientable surface group
-`S⁻(g, m) = ⟨c₁, …, c_g, p₁, …, p_m | c₁ ^ 2 ⋯ c_g ^ 2 p₁ ⋯ p_m⟩`, for `g ≥ 1` the fundamental
-group of the compact nonorientable surface of genus `g` with `m` boundary components. -/
+$`S^-(g, m) = \langle c_1, \ldots, c_g, p_1, \ldots, p_m | c_1^2 \cdots c_g^2 p_1 \cdots p_m\rangle`,
+for $`g \ge 1` the fundamental group of the compact nonorientable surface of genus {lean}`g` with
+{lean}`m` boundary components. -/
 abbrev Nonorientable (g m : ℕ) : Type := PresentedGroup {nonorientableRelator g m}
 
 namespace Orientable
 
 variable (g m : ℕ)
 
-/-- The Euler characteristic `χ = 2 - 2g - m` of the compact orientable surface of genus `g` with
-`m` boundary components, whose fundamental group is `S⁺(g, m)`. -/
+/-- The Euler characteristic $`\chi = 2 - 2g - m` of the compact orientable surface of genus
+{lean}`g` with {lean}`m` boundary components, whose fundamental group is $`S^+(g, m)`. -/
 def eulerChar : ℤ := 2 - 2 * g - m
 
 theorem eulerChar_def : eulerChar g m = 2 - 2 * g - m := (rfl)
 
-/-- The generator `aᵢ` of `S⁺(g, m)`. -/
+/-- The generator $`a_i` of $`S^+(g, m)`. -/
 def a (i : Fin g) : Orientable g m := PresentedGroup.of (.a i)
 
-/-- The generator `bᵢ` of `S⁺(g, m)`. -/
+/-- The generator $`b_i` of $`S^+(g, m)`. -/
 def b (i : Fin g) : Orientable g m := PresentedGroup.of (.b i)
 
-/-- The peripheral element `pⱼ` of `S⁺(g, m)`, a loop around the `j`-th boundary component. -/
+/-- The peripheral element $`p_j` of $`S^+(g, m)`, a loop around the {lean}`j`-th boundary
+component. -/
 def peripheral (j : Fin m) : Orientable g m := PresentedGroup.of (.peripheral j)
 
 theorem a_def (i : Fin g) : a g m i = PresentedGroup.of (.a i) := (rfl)
@@ -470,20 +494,21 @@ theorem b_def (i : Fin g) : b g m i = PresentedGroup.of (.b i) := (rfl)
 
 theorem peripheral_def (j : Fin m) : peripheral g m j = PresentedGroup.of (.peripheral j) := (rfl)
 
-/-- The image in `S⁺(g, m)` of the `i`-th handle commutator is `aᵢ⁻¹ bᵢ⁻¹ aᵢ bᵢ`. -/
+/-- The image in $`S^+(g, m)` of the {lean}`i`-th handle commutator is $`a_i^{-1} b_i^{-1} a_i b_i`.
+-/
 @[simp]
 theorem mk_orientableHandle (i : Fin g) :
     PresentedGroup.mk _ (orientableHandle g m i) = (a g m i)⁻¹ * (b g m i)⁻¹ * a g m i * b g m i :=
   map_orientableHandle _ i
 
-/-- The defining relation `[a₁, b₁] ⋯ [a_g, b_g] p₁ ⋯ p_m = 1` of `S⁺(g, m)`. -/
+/-- The defining relation $`[a_1, b_1] \cdots [a_g, b_g] p_1 \cdots p_m = 1` of $`S^+(g, m)`. -/
 @[simp]
 theorem orientableWord_a_b_peripheral : orientableWord (a g m) (b g m) (peripheral g m) = 1 :=
   (map_orientableWord (PresentedGroup.mk _) _ _ _).symm.trans <|
     PresentedGroup.one_of_mem (Set.mem_singleton _)
 
-/-- In `S⁺(g, m + 1)` the last peripheral element is determined by the other generators:
-`p_{m+1} = ([a₁, b₁] ⋯ [a_g, b_g] p₁ ⋯ p_m)⁻¹`. -/
+/-- In $`S^+(g, m + 1)` the last peripheral element is determined by the other generators:
+$`p_{m+1} = ([a_1, b_1] \cdots [a_g, b_g] p_1 \cdots p_m)^{-1}`. -/
 theorem peripheral_last :
     peripheral g (m + 1) (Fin.last m) =
       ((List.ofFn fun i ↦
@@ -493,7 +518,7 @@ theorem peripheral_last :
   have h := orientableWord_a_b_peripheral g (m + 1)
   rwa [orientableWord, List.ofFn_succ', List.prod_concat, ← mul_assoc] at h
 
-/-- In `S⁺(g, m + 1)` the surface word of the generators other than the last peripheral element is
+/-- In $`S^+(g, m + 1)` the surface word of the generators other than the last peripheral element is
 the inverse of the last peripheral element. -/
 theorem orientableWord_peripheral_castSucc :
     orientableWord (a g (m + 1)) (b g (m + 1)) (fun j ↦ peripheral g (m + 1) j.castSucc) =
@@ -502,9 +527,9 @@ theorem orientableWord_peripheral_castSucc :
 
 variable {g m}
 
-/-- **The universal property of the orientable surface group.** Families `α β : Fin g → G` and
-`γ : Fin m → G` whose surface word is trivial define a homomorphism out of `S⁺(g, m)` sending
-`aᵢ, bᵢ, pⱼ` to `α i, β i, γ j`. -/
+/-- *The universal property of the orientable surface group.* Families $`\alpha, \beta` of type
+{lean}`Fin g → G` and {lean}`γ : Fin m → G` whose surface word is trivial define a homomorphism out
+of $`S^+(g, m)` sending $`a_i, b_i, p_j` to $`\alpha i, \beta i, \gamma j`. -/
 def lift (α β : Fin g → G) (γ : Fin m → G) (h : orientableWord α β γ = 1) :
     Orientable g m →* G :=
   PresentedGroup.toGroup
@@ -528,7 +553,7 @@ theorem lift_peripheral (α β : Fin g → G) (γ : Fin m → G) (h : orientable
     (j : Fin m) : lift α β γ h (peripheral g m j) = γ j :=
   PresentedGroup.toGroup.of _
 
-/-- A homomorphism out of `S⁺(g, m)` is determined by its values on the generators. -/
+/-- A homomorphism out of $`S^+(g, m)` is determined by its values on the generators. -/
 @[ext]
 theorem hom_ext {f f' : Orientable g m →* G} (ha : ∀ i, f (a g m i) = f' (a g m i))
     (hb : ∀ i, f (b g m i) = f' (b g m i))
@@ -538,8 +563,9 @@ theorem hom_ext {f f' : Orientable g m →* G} (ha : ∀ i, f (a g m i) = f' (a 
     | .b i => hb i
     | .peripheral j => hp j
 
-/-- Homomorphisms `S⁺(g, m) →* G` correspond to the triples of families `(α, β, γ)` in `G` whose
-surface word is trivial, by evaluation at the generators. -/
+/-- Homomorphisms from $`S^+(g, m)` to {lean}`G` correspond to the triples of families
+$`(\alpha, \beta, \gamma)` in {lean}`G` whose surface word is trivial, by evaluation at the
+generators. -/
 def homEquiv :
     (Orientable g m →* G) ≃
       {t : (Fin g → G) × (Fin g → G) × (Fin m → G) // orientableWord t.1 t.2.1 t.2.2 = 1} where
@@ -559,7 +585,7 @@ theorem homEquiv_symm_apply
     (t : {t : (Fin g → G) × (Fin g → G) × (Fin m → G) // orientableWord t.1 t.2.1 t.2.2 = 1}) :
     homEquiv.symm t = lift t.val.1 t.val.2.1 t.val.2.2 t.property := (rfl)
 
-/-- Evaluation at the generators of `S⁺(g, m)` is equivariant for conjugation in `G`. -/
+/-- Evaluation at the generators of $`S^+(g, m)` is equivariant for conjugation in {lean}`G`. -/
 theorem homEquiv_conjAct_smul (k : ConjAct G) (f : Orientable g m →* G) :
     (homEquiv (k • f) : (Fin g → G) × (Fin g → G) × (Fin m → G)) =
       k • (homEquiv f : (Fin g → G) × (Fin g → G) × (Fin m → G)) := by
@@ -605,30 +631,31 @@ namespace Nonorientable
 
 variable (g m : ℕ)
 
-/-- The Euler characteristic `χ = 2 - g - m` of the compact nonorientable surface of genus `g`
-with `m` boundary components, whose fundamental group is `S⁻(g, m)`. -/
+/-- The Euler characteristic $`\chi = 2 - g - m` of the compact nonorientable surface of genus
+{lean}`g` with {lean}`m` boundary components, whose fundamental group is $`S^-(g, m)`. -/
 def eulerChar : ℤ := 2 - g - m
 
 theorem eulerChar_def : eulerChar g m = 2 - g - m := (rfl)
 
-/-- The generator `cᵢ` of `S⁻(g, m)`. -/
+/-- The generator $`c_i` of $`S^-(g, m)`. -/
 def c (i : Fin g) : Nonorientable g m := PresentedGroup.of (.c i)
 
-/-- The peripheral element `pⱼ` of `S⁻(g, m)`, a loop around the `j`-th boundary component. -/
+/-- The peripheral element $`p_j` of $`S^-(g, m)`, a loop around the {lean}`j`-th boundary
+component. -/
 def peripheral (j : Fin m) : Nonorientable g m := PresentedGroup.of (.peripheral j)
 
 theorem c_def (i : Fin g) : c g m i = PresentedGroup.of (.c i) := (rfl)
 
 theorem peripheral_def (j : Fin m) : peripheral g m j = PresentedGroup.of (.peripheral j) := (rfl)
 
-/-- The defining relation `c₁ ^ 2 ⋯ c_g ^ 2 p₁ ⋯ p_m = 1` of `S⁻(g, m)`. -/
+/-- The defining relation $`c_1^2 \cdots c_g^2 p_1 \cdots p_m = 1` of $`S^-(g, m)`. -/
 @[simp]
 theorem nonorientableWord_c_peripheral : nonorientableWord (c g m) (peripheral g m) = 1 :=
   (map_nonorientableWord (PresentedGroup.mk _) _ _).symm.trans <|
     PresentedGroup.one_of_mem (Set.mem_singleton _)
 
-/-- In `S⁻(g, m + 1)` the last peripheral element is determined by the other generators:
-`p_{m+1} = (c₁ ^ 2 ⋯ c_g ^ 2 p₁ ⋯ p_m)⁻¹`. -/
+/-- In $`S^-(g, m + 1)` the last peripheral element is determined by the other generators:
+$`p_{m+1} = (c_1^2 \cdots c_g^2 p_1 \cdots p_m)^{-1}`. -/
 theorem peripheral_last :
     peripheral g (m + 1) (Fin.last m) =
       ((List.ofFn fun i ↦ c g (m + 1) i ^ 2).prod *
@@ -637,7 +664,7 @@ theorem peripheral_last :
   have h := nonorientableWord_c_peripheral g (m + 1)
   rwa [nonorientableWord, List.ofFn_succ', List.prod_concat, ← mul_assoc] at h
 
-/-- In `S⁻(g, m + 1)` the surface word of the generators other than the last peripheral element is
+/-- In $`S^-(g, m + 1)` the surface word of the generators other than the last peripheral element is
 the inverse of the last peripheral element. -/
 theorem nonorientableWord_peripheral_castSucc :
     nonorientableWord (c g (m + 1)) (fun j ↦ peripheral g (m + 1) j.castSucc) =
@@ -646,9 +673,9 @@ theorem nonorientableWord_peripheral_castSucc :
 
 variable {g m}
 
-/-- **The universal property of the nonorientable surface group.** Families `κ : Fin g → G` and
-`γ : Fin m → G` whose surface word is trivial define a homomorphism out of `S⁻(g, m)` sending
-`cᵢ, pⱼ` to `κ i, γ j`. -/
+/-- *The universal property of the nonorientable surface group.* Families {lean}`κ : Fin g → G` and
+{lean}`γ : Fin m → G` whose surface word is trivial define a homomorphism out of $`S^-(g, m)`
+sending $`c_i, p_j` to $`\kappa i, \gamma j`. -/
 def lift (κ : Fin g → G) (γ : Fin m → G) (h : nonorientableWord κ γ = 1) :
     Nonorientable g m →* G :=
   PresentedGroup.toGroup (f := fun | .c i => κ i | .peripheral j => γ j) <| by
@@ -666,7 +693,7 @@ theorem lift_peripheral (κ : Fin g → G) (γ : Fin m → G) (h : nonorientable
     (j : Fin m) : lift κ γ h (peripheral g m j) = γ j :=
   PresentedGroup.toGroup.of _
 
-/-- A homomorphism out of `S⁻(g, m)` is determined by its values on the generators. -/
+/-- A homomorphism out of $`S^-(g, m)` is determined by its values on the generators. -/
 @[ext]
 theorem hom_ext {f f' : Nonorientable g m →* G} (hc : ∀ i, f (c g m i) = f' (c g m i))
     (hp : ∀ j, f (peripheral g m j) = f' (peripheral g m j)) : f = f' :=
@@ -674,8 +701,8 @@ theorem hom_ext {f f' : Nonorientable g m →* G} (hc : ∀ i, f (c g m i) = f' 
     | .c i => hc i
     | .peripheral j => hp j
 
-/-- Homomorphisms `S⁻(g, m) →* G` correspond to the pairs of families `(κ, γ)` in `G` whose
-surface word is trivial, by evaluation at the generators. -/
+/-- Homomorphisms from $`S^-(g, m)` to {lean}`G` correspond to the pairs of families
+$`(\kappa, \gamma)` in {lean}`G` whose surface word is trivial, by evaluation at the generators. -/
 def homEquiv :
     (Nonorientable g m →* G) ≃
       {t : (Fin g → G) × (Fin m → G) // nonorientableWord t.1 t.2 = 1} where
@@ -695,8 +722,8 @@ theorem homEquiv_symm_apply
     (t : {t : (Fin g → G) × (Fin m → G) // nonorientableWord t.1 t.2 = 1}) :
     homEquiv.symm t = lift t.val.1 t.val.2 t.property := (rfl)
 
-/-- Two generators `cᵢ` and `cⱼ` of the nonorientable surface group `S⁻(g, m)` commute only when
-they are equal. In particular `S⁻(g, m)` is not commutative for `g ≥ 2`. -/
+/-- Two generators $`c_i` and $`c_j` of the nonorientable surface group $`S^-(g, m)` commute only
+when they are equal. In particular $`S^-(g, m)` is not commutative for $`g \ge 2`. -/
 @[simp]
 theorem commute_c_iff {i j : Fin g} : Commute (c g m i) (c g m j) ↔ i = j := by
   classical
@@ -713,7 +740,7 @@ theorem commute_c_iff {i j : Fin g} : Commute (c g m i) (c g m j) ↔ i = j := b
   exact hne (by simpa [κ, Ne.symm hij] using this)
 
 open Equiv in
-/-- The nonorientable surface group `S⁻(g, m)` is not abelian when the surface has negative
+/-- The nonorientable surface group $`S^-(g, m)` is not abelian when the surface has negative
 Euler characteristic or genus at least two. -/
 theorem not_isMulCommutative (h : 2 ≤ g ∨ eulerChar g m < 0) :
     ¬IsMulCommutative (Nonorientable g m) := by

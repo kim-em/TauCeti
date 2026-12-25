@@ -9,21 +9,25 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.CharacterMap
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeB.Basic
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.Assembly
 
+set_option doc.verso true
+
 /-!
 # The type-B Steinberg map on characters
 
 For every valid untwisted type-B index, the represented spin-carrier Steinberg map has character
-pullback equal to the weight map of `ValidLieTypeIndex.datumSteinberg`. Both are multiplication
-by the recorded field order. The torus is the actual spin weight torus, reindexed by the native
-rank equality, not an adjoint torus or an independently chosen parametrization.
+pullback equal to the weight map of
+{name (full := TauCeti.ValidLieTypeIndex.datumSteinberg)}`ValidLieTypeIndex.datumSteinberg`. Both
+are multiplication by the recorded field order. The torus is the actual spin weight torus, reindexed
+by the native rank equality, not an adjoint torus or an independently chosen parametrization.
 
 This supplies character compatibility of the represented model. It does not construct or
 identify a canonical simply connected group scheme, or an equivalence with its points.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* The Geck-carrier comparison in `TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.CharacterMap`.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* The Geck-carrier comparison in
+  {module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.CharacterMap`.
 -/
 
 public section
@@ -34,8 +38,9 @@ noncomputable section
 
 variable (d : TypeBLieIndex)
 
-/-- The full-weight spin torus in the index's fundamental-weight coordinates. The carrier
-numbers its nodes by `Fin (carrierRank + 1)`; the index numbers the same nodes by `Fin rank`. -/
+/-- The full-weight spin torus in the index's fundamental-weight coordinates. The carrier numbers
+its nodes by {lean}`Fin (d.carrierRank + 1)`; the index numbers the same nodes by
+{lean}`Fin d.val.rank`. -/
 def weightTorus : (Fin d.val.rank → d.val.Closureˣ) →* d.AmbientGroup :=
   (TypeBSpinCarrier.weightTorusPoints d.carrierRank d.val.Closure).comp
     (MonoidHom.pi fun j =>

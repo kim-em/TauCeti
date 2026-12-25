@@ -9,23 +9,26 @@ public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeE7.Frobenius
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.Assembly
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
 
+set_option doc.verso true
+
 /-!
 # Character pullback of the E₇ Steinberg map
 
 The 56-dimensional minuscule carrier has the full E₇ weight lattice, rather than only the
 root lattice of the adjoint representation. Its Frobenius raises every weight-torus parameter
-to the field order `q`, and its character pullback is therefore multiplication by `q`.
+to the field order $`q`, and its character pullback is therefore multiplication by $`q`.
 This file identifies that pullback with the uniform native datum Steinberg map.
 
-The torus uses the validated index's own numbered fundamental-weight coordinates. No
-identification of the represented carrier with an independently constructed canonical group
-is asserted. The comparison follows `TauCeti.TypeCLieIndex.isCharacterMap_steinberg`, using
-`TauCeti.TypeE7LieIndex.steinberg_weightTorusPoints` on the minuscule carrier.
+The torus uses the validated index's own numbered fundamental-weight coordinates. No identification
+of the represented carrier with an independently constructed canonical group is asserted. The
+comparison follows
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.TypeC.CharacterMap")}`TauCeti.TypeCLieIndex.isCharacterMap_steinberg`,
+using {name}`TauCeti.TypeE7LieIndex.steinberg_weightTorusPoints` on the minuscule carrier.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
 -/
 
 public section

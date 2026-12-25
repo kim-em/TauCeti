@@ -9,57 +9,60 @@ public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import TauCeti.Data.ZMod.Count
 public import TauCeti.GroupTheory.OrderOfElement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting the elements of a cyclic group by a condition on their order
 
-In a finite cyclic group, the number of elements whose order satisfies a predicate `p` is the sum
-of `φ d` over the divisors `d` of the group order that satisfy `p`.
+In a finite cyclic group, the number of elements whose order satisfies a predicate $`p` is the sum
+of $`\varphi d` over the divisors $`d` of the group order that satisfy $`p`.
 
-Mathlib counts elements of an *exact* order: `IsCyclic.card_orderOf_eq_totient` says there are
-`φ d` of them for each `d` dividing the group order. Summing that over the divisors selected by
-`p` is the whole content here.
+Mathlib counts elements of an _exact_ order: {name}`IsCyclic.card_orderOf_eq_totient` says there are
+$`\varphi d` of them for each $`d` dividing the group order. Summing that over the divisors selected
+by $`p` is the whole content here.
 
 The point of stating it for a predicate is that it turns a count defined by a condition on orders
-into an arithmetic sum over divisors, where the group has disappeared. Whatever `p` is, the answer
-is a totient sum over `{d ∣ #α | p d}`, so it can then be evaluated or estimated by number theory
-alone.
+into an arithmetic sum over divisors, where the group has disappeared. Whatever $`p` is, the answer
+is a totient sum over $`\{\, d \mid \#\alpha : p(d) \,\}`, so it can then be evaluated or estimated
+by number theory alone.
 
 ## Main results
 
-* `IsCyclic.card_filter_orderOf_eq_sum_totient`, and its additive counterpart: the count of
-  elements whose order satisfies `p` is `∑ φ d` over the divisors `d` of the group order with
-  `p d`.
-* `IsCyclic.card_filter_dvd_orderOf_eq_sum_totient`: the case `p = (f ∣ ·)`.
-* `IsCyclic.card_filter_dvd_orderOf_mul_prod_primeFactors`, and its additive counterpart: that
-  case in closed form, in `ℕ`.
-* `IsCyclic.card_filter_dvd_orderOf_eq_mul_prod_primeFactors`, and its additive counterpart: the
-  closed form as a product over `ℚ`.
-* `IsCyclic.le_card_filter_dvd_orderOf`, and its additive counterpart: the uniform lower bound
-  `(1 - 2 ^ -r) ^ #f.primeFactors` for the proportion of elements of order divisible by `f`, when
-  `f ^ r ∣ #α`.
+* {forward}`IsCyclic.card_filter_orderOf_eq_sum_totient`, and its additive counterpart: the count of
+  elements whose order satisfies $`p` is $`\sum \varphi(d)` over the divisors $`d` of the group
+  order with $`p(d)`.
+* {forward}`IsCyclic.card_filter_dvd_orderOf_eq_sum_totient`: the case $`p = (f \mid \cdot)`.
+* {forward}`IsCyclic.card_filter_dvd_orderOf_mul_prod_primeFactors`, and its additive counterpart:
+  that case in closed form, in $`\mathbb{N}`.
+* {forward}`IsCyclic.card_filter_dvd_orderOf_eq_mul_prod_primeFactors`, and its additive
+  counterpart: the closed form as a product over $`\mathbb{Q}`.
+* {forward}`IsCyclic.le_card_filter_dvd_orderOf`, and its additive counterpart: the uniform lower
+  bound $`(1 - 2^{-r})^{\#\operatorname{primeFactors}(f)}` for the proportion of elements of order
+  divisible by $`f`, when $`f^r \mid \#\alpha`.
 
-## The elements of order divisible by `f`, in closed form
+## The elements of order divisible by $`f`, in closed form
 
-Let `α` have order `h` and let `f` divide `h`. The elements of `α` whose order is a multiple of
-`f` are counted exactly:
+Let $`\alpha` have order $`h` and let $`f` divide $`h`. The elements of $`\alpha` whose order is a
+multiple of $`f` are counted exactly:
 
-`#{τ | f ∣ orderOf τ} = h * ∏ p ∣ f, (1 - p ^ -(v_p h - v_p f + 1))`,
+$`\#\{\tau : f \mid \operatorname{orderOf}(\tau)\} = h \cdot \prod_{p \mid f} \left(1 - p^{-(v_p(h) - v_p(f) + 1)}\right)`,
 
-the product running over the primes of `f`. Writing `τ = g ^ k` for a generator `g`, `f` divides
-the order of `τ` exactly when `p ^ (v_p h - v_p f + 1)` fails to divide `k` for every prime `p` of
-`f` (`IsOfFinOrder.dvd_orderOf_pow_iff`). Those conditions constrain `k` modulo coprime prime
-powers, so they are independent and the count is a product.
+the product running over the primes of $`f`. Writing $`\tau = g^k` for a generator $`g`, $`f`
+divides the order of $`\tau` exactly when $`p^{v_p h - v_p f + 1}` fails to divide $`k` for every
+prime $`p` of $`f` ({name}`IsOfFinOrder.dvd_orderOf_pow_iff`). Those conditions constrain $`k`
+modulo coprime prime powers, so they are independent and the count is a product.
 
-Two forms of the count are recorded: an identity in `ℕ`, cleared of denominators, and the
-displayed product over `ℚ`. At `f = h` every exponent is `1` and the count becomes Euler's
-product formula `Nat.totient_mul_prod_primeFactors`, since the elements whose order is a multiple
-of `h` are the `φ h` generators.
+Two forms of the count are recorded: an identity in $`\mathbb{N}`, cleared of denominators, and the
+displayed product over $`\mathbb{Q}`. At $`f = h` every exponent is $`1` and the count becomes
+Euler's product formula {name}`Nat.totient_mul_prod_primeFactors`, since the elements whose order is
+a multiple of $`h` are the $`\varphi h` generators.
 
-The third result is the estimate that makes the count usable when `f` is fixed and `h` is
-divisible by a high power of `f`: if `f ^ r ∣ h` with `1 ≤ r`, every factor of the product is at
-least `1 - 2 ^ -r`, so the proportion of elements of order divisible by `f` is at least
-`(1 - 2 ^ -r) ^ #f.primeFactors`, which tends to `1` as `r` grows.
+The third result is the estimate that makes the count usable when $`f` is fixed and $`h` is
+divisible by a high power of $`f`: if $`f^r \mid h` with $`1 \le r`, every factor of the product is
+at least $`1 - 2^{-r}`, so the proportion of elements of order divisible by $`f` is at least
+$`(1 - 2^{-r})^{\#\operatorname{primeFactors}(f)}`, which tends to $`1` as $`r` grows.
 -/
 
 public section
@@ -70,12 +73,12 @@ open scoped Function -- for the `on` notation in `Pairwise (Nat.Coprime on a)`
 
 variable {α : Type*} [Group α] [Fintype α] [IsCyclic α]
 
-/-- **The elements of a cyclic group whose order satisfies `p`, counted by order.**
-Each divisor `d` of the group order contributes its `φ d` elements of order exactly `d`, and the
-condition `p (orderOf τ)` keeps precisely the divisors satisfying `p`. -/
+/-- *The elements of a cyclic group whose order satisfies {lean}`p`, counted by order.* Each divisor
+$`d` of the group order contributes its $`\varphi d` elements of order exactly $`d`, and the
+condition $`p(\operatorname{orderOf}(\tau))` keeps precisely the divisors satisfying {lean}`p`. -/
 @[to_additive
-/-- **The elements of a finite additive cyclic group whose order satisfies `p`, counted by
-order.** Each divisor `d` of the group order contributes its `φ d` elements of `addOrderOf`
+/-- *The elements of a finite additive cyclic group whose order satisfies `p`, counted by
+order.* Each divisor `d` of the group order contributes its `φ d` elements of `addOrderOf`
 exactly `d`, and the condition `p (addOrderOf τ)` keeps precisely the divisors satisfying
 `p`. -/]
 theorem IsCyclic.card_filter_orderOf_eq_sum_totient (p : ℕ → Prop) [DecidablePred p] :
@@ -97,11 +100,11 @@ theorem IsCyclic.card_filter_orderOf_eq_sum_totient (p : ℕ → Prop) [Decidabl
         rw [mem_filter, Nat.mem_divisors] at hd
         exact IsCyclic.card_orderOf_eq_totient hd.1.1
 
-/-- **The elements of a cyclic group whose order is a multiple of `f`, counted by order.**
-The divisibility case of `IsCyclic.card_filter_orderOf_eq_sum_totient`. -/
+/-- *The elements of a cyclic group whose order is a multiple of {lean}`f`, counted by order.*
+The divisibility case of {name}`IsCyclic.card_filter_orderOf_eq_sum_totient`. -/
 @[to_additive
-/-- **The elements of a finite additive cyclic group whose order is a multiple of `f`, counted by
-order.** The divisibility case of
+/-- *The elements of a finite additive cyclic group whose order is a multiple of `f`, counted by
+order.* The divisibility case of
 `IsAddCyclic.card_filter_addOrderOf_eq_sum_totient`. -/]
 theorem IsCyclic.card_filter_dvd_orderOf_eq_sum_totient (f : ℕ) :
     #{τ : α | f ∣ orderOf τ} =
@@ -112,9 +115,9 @@ namespace IsCyclic
 
 variable {f : ℕ}
 
-/-- Reindexing the elements of a cyclic group of order `h` by `ZMod h`, through a generator: the
-elements of order divisible by `f` correspond to the residues avoiding a prime power at each prime
-of `f`. -/
+/-- Reindexing the elements of a cyclic group of order $`h` by {forward_lean}`ZMod h`, through a
+generator: the elements of order divisible by {lean}`f` correspond to the residues avoiding a prime
+power at each prime of {lean}`f`. -/
 @[to_additive]
 private theorem card_filter_dvd_orderOf_eq_card_zmod [NeZero (Fintype.card α)]
     (hf : f ∣ Fintype.card α) :
@@ -148,16 +151,17 @@ private theorem card_filter_dvd_orderOf_eq_card_zmod [NeZero (Fintype.card α)]
       rwa [ZMod.val_natCast, ← hg, pow_mod_orderOf, hk]
     · rw [ZMod.val_natCast, ← hg, pow_mod_orderOf, hk]
 
-/-- **The number of elements of a cyclic group whose order is a multiple of `f`.** For `f`
-dividing the order `h` of a cyclic group, the elements of order divisible by `f` number
-`h * ∏ p ∣ f, (1 - p ^ -(v_p h - v_p f + 1))`, stated here cleared of denominators.
+/-- *The number of elements of a cyclic group whose order is a multiple of {lean}`f`.* For {lean}`f`
+dividing the order $`h` of a cyclic group, the elements of order divisible by {lean}`f` number
+$`h \cdot \prod_{p \mid f} \left(1 - p^{-(v_p(h) - v_p(f) + 1)}\right)`, stated here cleared of
+denominators.
 
-At `f = h` every exponent is `1` and this is Euler's product formula
-`Nat.totient_mul_prod_primeFactors`, the elements of order divisible by `h` being the `φ h`
-generators. -/
+At $`f = h` every exponent is $`1` and this is Euler's product formula
+{name}`Nat.totient_mul_prod_primeFactors`, the elements of order divisible by $`h` being the
+$`\varphi h` generators. -/
 @[to_additive
-/-- **The number of elements of an additive cyclic group whose additive order is a multiple of
-`f`.** This is the additive counterpart of
+/-- *The number of elements of an additive cyclic group whose additive order is a multiple of
+`f`.* This is the additive counterpart of
 `IsCyclic.card_filter_dvd_orderOf_mul_prod_primeFactors`. -/]
 theorem card_filter_dvd_orderOf_mul_prod_primeFactors (hf : f ∣ Fintype.card α) :
     #{τ : α | f ∣ orderOf τ} *
@@ -224,12 +228,12 @@ theorem card_filter_dvd_orderOf_mul_prod_primeFactors (hf : f ∣ Fintype.card �
     _ = Fintype.card α * #{y : ZMod (∏ i, a i) | ∀ p ∈ f.primeFactors, ¬p ^ e p ∣ y.val} := hstep2
     _ = Fintype.card α * ∏ p ∈ f.primeFactors, (p ^ e p - 1) := by rw [hstep3]
 
-/-- **Euler's product formula for the elements of order divisible by `f`.** For `f` dividing the
-order `h` of a cyclic group, the elements of order divisible by `f` are a proportion
-`∏ p ∣ f, (1 - p ^ -(v_p h - v_p f + 1))` of the group, the product running over the primes of
-`f`. -/
+/-- *Euler's product formula for the elements of order divisible by {lean}`f`.* For {lean}`f`
+dividing the order $`h` of a cyclic group, the elements of order divisible by {lean}`f` are a
+proportion $`\prod_{p \mid f} \left(1 - p^{-(v_p(h) - v_p(f) + 1)}\right)` of the group, the product
+running over the primes of {lean}`f`. -/
 @[to_additive
-/-- **Euler's product formula for the elements of additive order divisible by `f`.** This is the
+/-- *Euler's product formula for the elements of additive order divisible by `f`.* This is the
 additive counterpart of `IsCyclic.card_filter_dvd_orderOf_eq_mul_prod_primeFactors`. -/]
 theorem card_filter_dvd_orderOf_eq_mul_prod_primeFactors (hf : f ∣ Fintype.card α) :
     (#{τ : α | f ∣ orderOf τ} : ℚ) = Fintype.card α *
@@ -264,16 +268,17 @@ theorem card_filter_dvd_orderOf_eq_mul_prod_primeFactors (hf : f ∣ Fintype.car
     _ = (Fintype.card α : ℚ) * (∏ p ∈ f.primeFactors, (1 - ((p : ℚ) ^ e p)⁻¹)) *
           ∏ p ∈ f.primeFactors, ((p : ℚ) ^ e p) := by rw [hfactor]; ring
 
-/-- **A uniform lower bound for the elements of order divisible by `f`.** If the order of the
-cyclic group is divisible by `f ^ r` with `1 ≤ r`, then at least a proportion
-`(1 - 2 ^ -r) ^ #f.primeFactors` of its elements have order divisible by `f`.
+/-- *A uniform lower bound for the elements of order divisible by {lean}`f`.* If the order of the
+cyclic group is divisible by $`f^r` with $`1 \le r`, then at least a proportion
+$`(1 - 2^{-r})^{\#\operatorname{primeFactors}(f)}` of its elements have order divisible by
+{lean}`f`.
 
-Each factor of `card_filter_dvd_orderOf_eq_mul_prod_primeFactors` is bounded below by `1 - 2 ^ -r`
-because `f ^ r ∣ h` forces the exponent `v_p h - v_p f + 1` to be at least `r` at every prime `p`
-of `f`, and `p` is at least `2`. The bound depends on `f` only through its number of prime
-factors, so it tends to `1` as `r` grows. -/
+Each factor of {name}`card_filter_dvd_orderOf_eq_mul_prod_primeFactors` is bounded below by
+$`1 - 2^{-r}` because $`f^r \mid h` forces the exponent $`v_p h - v_p f + 1` to be at least
+{lean}`r` at every prime $`p` of {lean}`f`, and $`p` is at least $`2`. The bound depends on
+{lean}`f` only through its number of prime factors, so it tends to $`1` as {lean}`r` grows. -/
 @[to_additive
-/-- **A uniform lower bound for the elements of additive order divisible by `f`.** This is the
+/-- *A uniform lower bound for the elements of additive order divisible by `f`.* This is the
 additive counterpart of `IsCyclic.le_card_filter_dvd_orderOf`. -/]
 theorem le_card_filter_dvd_orderOf {r : ℕ} (hr : 1 ≤ r) (hfr : f ^ r ∣ Fintype.card α) :
     (1 - (2 : ℚ)⁻¹ ^ r) ^ f.primeFactors.card * Fintype.card α

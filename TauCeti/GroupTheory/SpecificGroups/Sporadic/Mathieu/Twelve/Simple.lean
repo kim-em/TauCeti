@@ -11,6 +11,8 @@ import TauCeti.GroupTheory.Presentation.NormalGeneration
 import TauCeti.GroupTheory.Sylow.Simple
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Simplicity of the canonical permutation model of M₁₂
 

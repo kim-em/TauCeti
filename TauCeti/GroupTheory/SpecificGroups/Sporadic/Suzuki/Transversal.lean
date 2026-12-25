@@ -8,57 +8,65 @@ module
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Presentation
 public import Mathlib.GroupTheory.GroupAction.Transitive
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Sift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A lower bound for the order of the permutation model of the Suzuki sporadic group
 
-The permutation model `TauCeti.Sporadic.Suz` of the Suzuki sporadic group on `1782` points is
-transitive and has at least `448345497600 = 2¹³ · 3⁷ · 5² · 7 · 11 · 13` elements, the order of the
-Suzuki group (`TauCeti.Sporadic.Suz.instIsPretransitive`, `TauCeti.Sporadic.le_natCard_Suz`).
-Through the surjection `TauCeti.Sporadic.exists_surjective_Suz`, the group presented by the
-presentation of the Suzuki group has at least as many elements whenever it is finite
-(`TauCeti.Sporadic.le_natCard_group_Suz`).
+The permutation model {name}`TauCeti.Sporadic.Suz` of the Suzuki sporadic group on $`1782` points is
+transitive and has at least $`448345497600 = 2^{13} \cdot 3^7 \cdot 5^2 \cdot 7 \cdot 11 \cdot 13`
+elements, the order of the Suzuki group ({forward}`TauCeti.Sporadic.Suz.instIsPretransitive`,
+{forward}`TauCeti.Sporadic.le_natCard_Suz`). Through the surjection
+{name}`TauCeti.Sporadic.exists_surjective_Suz`, the group presented by the presentation of the
+Suzuki group has at least as many elements whenever it is finite
+({forward}`TauCeti.Sporadic.le_natCard_group_Suz`).
 
 The bound is the easy half of the Schreier–Sims order computation. Along the seven points
-`0, 1, 2, 3, 4, 7, 13` the stabilizer chain of the model has basic orbits of lengths at least
-`1782, 416, 100, 36, 21, 2, 4`, whose product is `448345497600`: for the `i`-th point `p` and each
-of the listed number of points `x`, there is an explicit word in the generators `Suz.a`, …,
-`Suz.f` that fixes the earlier points of the sequence and sends `p` to `x`. The words of a level
-are listed in increasing order of the points `x`, and `TauCeti.sortedTransversalCheck` verifies
+$`0, 1, 2, 3, 4, 7, 13` the stabilizer chain of the model has basic orbits of lengths at least
+$`1782, 416, 100, 36, 21, 2, 4`, whose product is $`448345497600`: for the $`i`-th point $`p` and
+each of the listed number of points $`x`, there is an explicit word in the generators
+{name (full := TauCeti.Sporadic.Suz.a)}`Suz.a`, …, {name (full := TauCeti.Sporadic.Suz.f)}`Suz.f`
+that fixes the earlier points of the sequence and sends $`p` to $`x`. The words of a level are
+listed in increasing order of the points $`x`, and {name}`TauCeti.sortedTransversalCheck` verifies
 both conditions by evaluating every word at the points of the sequence and comparing consecutive
 images. The words of a level thus lie in the corresponding member of the stabilizer chain and move
-`p` to distinct points, and `Subgroup.prod_length_le_natCard_of_transversalCheck` bounds the order
-below by the product of their numbers. The first level has `1782` words, which send the point `0`
-to every point; this is the transitivity of the model. The second level has `416` words, which
-fix the point `0` and send the point `1` to the points `1`, …, `416`, so these points lie in one
-orbit of the stabilizer of the point `0` (`TauCeti.Sporadic.Suz.mem_orbit_stabilizer_zero_one`).
+$`p` to distinct points, and {name}`Subgroup.prod_length_le_natCard_of_transversalCheck` bounds the
+order below by the product of their numbers. The first level has $`1782` words, which send the point
+$`0` to every point; this is the transitivity of the model. The second level has $`416` words, which
+fix the point $`0` and send the point $`1` to the points $`1`, …, $`416`, so these points lie in one
+orbit of the stabilizer of the point $`0`
+({forward}`TauCeti.Sporadic.Suz.mem_orbit_stabilizer_zero_one`).
 
 The words were found by a computer search in the Cayley graph of the model. They are private
 computation data: only the kernel-checked evaluations of the words at the seven points enter the
 proofs, so nothing depends on how the words were found.
 
-That the model has at most `448345497600` elements is not shown here. The lower bound is the half
-of the comparison with the presented group that concerns the model: a surjection from a finite
-group with at most `448345497600` elements onto the model is injective, so a proof of
-`Finite SporadicName.Suz.Group` together with a bound
-`Nat.card SporadicName.Suz.Group ≤ 448345497600` would identify the presented group with the model
-and give the exact order of both. The finiteness is needed separately, because `Nat.card` of an
-infinite group is `0`.
+That the model has at most $`448345497600` elements is not shown here. The lower bound is the half
+of the comparison with the presented group that concerns the model: a surjection from a finite group
+with at most $`448345497600` elements onto the model is injective, so a proof of
+{forward_lean (ns := TauCeti.Sporadic.Suz)}`Finite SporadicName.Suz.Group` together with a bound
+{forward_lean (ns := TauCeti.Sporadic.Suz)}`Nat.card SporadicName.Suz.Group ≤ 448345497600` would
+identify the presented group with the model and give the exact order of both. The finiteness is
+needed separately, because {name}`Nat.card` of an infinite group is $`0`.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Suz.instIsPretransitive`: the model is transitive on its `1782` points.
-* `TauCeti.Sporadic.Suz.mem_orbit_stabilizer_zero_one`: the points `1`, …, `416` lie in the orbit
-  of the point `1` under the stabilizer of the point `0`.
-* `TauCeti.Sporadic.le_natCard_Suz`: the model has at least `448345497600` elements.
-* `TauCeti.Sporadic.le_natCard_group_Suz`: the presented group, when finite, has at least
-  `448345497600` elements.
+* {forward}`TauCeti.Sporadic.Suz.instIsPretransitive`: the model is transitive on its $`1782`
+  points.
+* {forward}`TauCeti.Sporadic.Suz.mem_orbit_stabilizer_zero_one`: the points $`1`, …, $`416` lie in
+  the orbit of the point $`1` under the stabilizer of the point $`0`.
+* {forward}`TauCeti.Sporadic.le_natCard_Suz`: the model has at least $`448345497600` elements.
+* {forward}`TauCeti.Sporadic.le_natCard_group_Suz`: the presented group, when finite, has at least
+  $`448345497600` elements.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the page of `Suz`, <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Suz/>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  the page of {forward_lean (ns := TauCeti.Sporadic.Suz)}`Suz`,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Suz/`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1.
 -/
 
@@ -72,8 +80,8 @@ namespace Suz
 
 /-! ### Words in the generators -/
 
-/-- The letters of the words: `1`, …, `6` stand for the generators `a`, …, `f`. No other number
-occurs in a word; it is read as the identity. -/
+/-- The letters of the words: $`1`, …, $`6` stand for the generators {name}`a`, …, {name}`f`. No
+other number occurs in a word; it is read as the identity. -/
 private noncomputable def letter : ℕ → Equiv.Perm (Fin 1782)
   | 1 => a
   | 2 => b
@@ -87,10 +95,10 @@ private theorem letter_mem (t : ℕ) : letter t ∈ Suz := by
   unfold letter
   split <;> simp [a_mem, b_mem, c_mem, d_mem, e_mem, f_mem]
 
-/-- The element of `Equiv.Perm (Fin 1782)` given by a word in `a`, …, `f`. The word is encoded by
-a natural number whose octal digits, read from the most significant one, are its letters: `0o4212`
-encodes `d * b * a * b`. The element is the product of the letters in that order, so the last
-letter acts first, and `0` encodes the empty word. -/
+/-- The element of {lean}`Equiv.Perm (Fin 1782)` given by a word in {name}`a`, …, {name}`f`. The
+word is encoded by a natural number whose octal digits, read from the most significant one, are its
+letters: $`0o_{4212}` encodes $`d \cdot b \cdot a \cdot b`. The element is the product of the
+letters in that order, so the last letter acts first, and $`0` encodes the empty word. -/
 private noncomputable def word (w : ℕ) : Equiv.Perm (Fin 1782) :=
   ((Nat.digits 8 w).reverse.map letter).prod
 
@@ -101,19 +109,19 @@ private theorem word_mem (w : ℕ) : word w ∈ Suz :=
 
 /-! ### The points and the words of the seven levels -/
 
-/-- The sequence of points `0, 1, 2, 3, 4, 7, 13` along which the stabilizer chain is taken,
-continued by `0`. -/
+/-- The sequence of points $`0, 1, 2, 3, 4, 7, 13` along which the stabilizer chain is taken,
+continued by $`0`. -/
 private def basePoint (i : ℕ) : Fin 1782 :=
   Fin.ofNat 1782 ([0, 1, 2, 3, 4, 7, 13].getD i 0)
 
 private theorem basePoint_zero : basePoint 0 = 0 :=
   rfl
 
-/-- The words of the first level: field `x` of width `21`, that is seven octal digits, encodes a
-word sending the point `0` to the point `x`. As for the tables of the generators, the fields are
+/-- The words of the first level: field $`x` of width $`21`, that is seven octal digits, encodes a
+word sending the point $`0` to the point $`x`. As for the tables of the generators, the fields are
 packed into one natural number, which the kernel reads by binary arithmetic. Each entry of the
 list below holds thirteen consecutive fields, the first of them in its lowest seven octal digits,
-and is one digit in base `8 ^ 91` of that number. -/
+and is one digit in base $`8^{91}` of that number. -/
 private noncomputable def firstWords : ℕ :=
   Nat.ofDigits (8 ^ 91)
     [0o0316316316321606413460363216006441602644160006316011631600163160226316002631600362660000000,
@@ -255,8 +263,8 @@ private noncomputable def firstWords : ℕ :=
      0o0062566006554604644460452416005423600315560054356046244603514160615266002534605411360034656,
      0o0000000000000000000000000000000000000000000000000000000000000000000000000000000000000035336]
 
-/-- The words of the second level, packed as in `firstWords`: field `j` encodes a word fixing the
-point `0` and sending the point `1` to the `j`-th of `416` points, in increasing order. -/
+/-- The words of the second level, packed as in {name}`firstWords`: field $`j` encodes a word fixing
+the point $`0` and sending the point $`1` to the $`j`-th of $`416` points, in increasing order. -/
 private noncomputable def secondWords : ℕ :=
   Nat.ofDigits (8 ^ 91)
     [0o0012231000032200003410001341000332100134110003411000002100000020000022000000100000110000000,
@@ -292,8 +300,8 @@ private noncomputable def secondWords : ℕ :=
      0o0014452004523400044540014355002345500005420000532003315400254220034451024532100354310033252,
      0o0662632055332100554320044351000554204514220024541051552100145410002545003545100125450005431]
 
-/-- The words of level `i`. Every word of level `i` fixes `basePoint j` for `j < i`, and the
-words are listed in increasing order of the points to which they send `basePoint i`. -/
+/-- The words of level $`i`. Every word of level $`i` fixes {name}`basePoint` $`j` for $`j < i`, and
+the words are listed in increasing order of the points to which they send {name}`basePoint` $`i`. -/
 private noncomputable def levelWords : ℕ → List ℕ
   | 0 => (List.range 1782).map (Nat.bitField 21 firstWords)
   | 1 => (List.range 416).map (Nat.bitField 21 secondWords)
@@ -327,7 +335,7 @@ private noncomputable def levelWords : ℕ → List ℕ
     [0o0, 0o2121, 0o55212521525, 0o133145421344]
   | _ => []
 
-/-- The elements of the model given by the words of level `i`. -/
+/-- The elements of the model given by the words of level {lean}`i`. -/
 private noncomputable def transversal (i : ℕ) : List (Equiv.Perm (Fin 1782)) :=
   (levelWords i).map word
 
@@ -338,8 +346,8 @@ private theorem mem_of_mem_transversal {i : ℕ} {r : Equiv.Perm (Fin 1782)}
 
 /-! ### The check of the levels -/
 
-/-- The finite check: the elements of level `i` fix the earlier points of the sequence, and the
-points to which they send `basePoint i` are strictly increasing. -/
+/-- The finite check: the elements of level $`i` fix the earlier points of the sequence, and the
+points to which they send {name}`basePoint` $`i` are strictly increasing. -/
 private theorem sortedTransversalCheck_eq_true :
     TauCeti.sortedTransversalCheck basePoint transversal 7 = true := by
   decide +kernel
@@ -350,7 +358,7 @@ private theorem length_transversal :
 
 /-! ### Transitivity and the lower bound -/
 
-/-- The permutation model of the Suzuki sporadic group is transitive on its `1782` points. -/
+/-- The permutation model of the Suzuki sporadic group is transitive on its $`1782` points. -/
 instance instIsPretransitive : IsPretransitive Suz (Fin 1782) :=
   (isPretransitive_iff_base (0 : Fin 1782)).mpr fun x ↦ by
     have hnodup := (sortedTransversalCheck_eq_true_iff.1
@@ -363,14 +371,14 @@ instance instIsPretransitive : IsPretransitive Suz (Fin 1782) :=
 
 /-! ### The second basic orbit -/
 
-/-- The finite check: the elements of the second level send the point `1` to the points `1`, …,
-`416`, in this order. -/
+/-- The finite check: the elements of the second level send the point $`1` to the points $`1`, …,
+$`416`, in this order. -/
 private theorem map_transversal_one_apply_one :
     (transversal 1).map (fun r ↦ (r 1).val) = List.range' 1 416 := by
   decide +kernel
 
-/-- Each of the points `1`, …, `416` lies in the orbit of the point `1` under the stabilizer of
-the point `0` in the permutation model of the Suzuki sporadic group. -/
+/-- Each of the points $`1`, …, $`416` lies in the orbit of the point $`1` under the stabilizer of
+the point $`0` in the permutation model of the Suzuki sporadic group. -/
 theorem mem_orbit_stabilizer_zero_one {x : Fin 1782} (hx : x ≠ 0) (hle : x ≤ 416) :
     x ∈ orbit (stabilizer Suz (0 : Fin 1782)) 1 := by
   have hmem : x.val ∈ (transversal 1).map fun r ↦ (r 1).val := by
@@ -386,9 +394,9 @@ theorem mem_orbit_stabilizer_zero_one {x : Fin 1782} (hx : x ≠ 0) (hle : x ≤
 
 end Suz
 
-/-- **The permutation model of the Suzuki sporadic group has at least `448345497600` elements**,
-the product `1782 * 416 * 100 * 36 * 21 * 2 * 4` of lower bounds for its basic orbits along the
-points `0, 1, 2, 3, 4, 7, 13`. -/
+/-- *The permutation model of the Suzuki sporadic group has at least $`448345497600` elements*, the
+product $`1782 \cdot 416 \cdot 100 \cdot 36 \cdot 21 \cdot 2 \cdot 4` of lower bounds for its basic
+orbits along the points $`0, 1, 2, 3, 4, 7, 13`. -/
 theorem le_natCard_Suz : 448345497600 ≤ Nat.card Suz := by
   have h := Subgroup.prod_length_le_natCard_of_transversalCheck
     (fun _ _ _ hr ↦ Suz.mem_of_mem_transversal hr)
@@ -396,9 +404,9 @@ theorem le_natCard_Suz : 448345497600 ≤ Nat.card Suz := by
   rw [Finset.prod_congr rfl fun i hi ↦ Suz.length_transversal i (Finset.mem_range.1 hi)] at h
   simpa [Finset.prod_range_succ] using h
 
-/-- When finite, the group presented by `SporadicName.Suz.presentation` has at least
-`448345497600` elements. The positivity hypothesis excludes infinite groups, for which `Nat.card`
-takes the junk value `0`. -/
+/-- When finite, the group presented by {lean}`SporadicName.Suz.presentation` has at least
+$`448345497600` elements. The positivity hypothesis excludes infinite groups, for which
+{name}`Nat.card` takes the junk value $`0`. -/
 theorem le_natCard_group_Suz (h : 0 < Nat.card SporadicName.Suz.Group) :
     448345497600 ≤ Nat.card SporadicName.Suz.Group := by
   have := Nat.finite_of_card_ne_zero h.ne'

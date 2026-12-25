@@ -7,21 +7,26 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.Sporadic.McLaughlin.Perfect
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.McLaughlin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfectness of the McLaughlin permutation model
 
-The canonical ATLAS permutation model `TauCeti.Sporadic.McL` is perfect, because the exact
-presented group `TauCeti.SporadicName.McL.Group` is (`TauCeti.Sporadic.isPerfect_group_McL`) and
-surjects onto it (`TauCeti.Sporadic.exists_surjective_McL`). This does not assume finiteness or
-simplicity of the presented group.
+The canonical ATLAS permutation model {name}`TauCeti.Sporadic.McL` is perfect, because the exact
+presented group {lean}`TauCeti.SporadicName.McL.Group` is
+({name}`TauCeti.Sporadic.isPerfect_group_McL`) and surjects onto it
+({name}`TauCeti.Sporadic.exists_surjective_McL`). This does not assume finiteness or simplicity of
+the presented group.
 
-The argument is that of `TauCeti.Sporadic.isPerfect_HS` in
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.HigmanSims.Perfect`.
+The argument is that of
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.HigmanSims.Perfect")}`TauCeti.Sporadic.isPerfect_HS`
+in {module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.HigmanSims.Perfect`.
 
 ## Main results
 
-* `TauCeti.Sporadic.isPerfect_McL`: the degree-275 permutation model is perfect.
+* {forward}`TauCeti.Sporadic.isPerfect_McL`: the degree-275 permutation model is perfect.
 -/
 
 public section

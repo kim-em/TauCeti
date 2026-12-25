@@ -9,38 +9,41 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.GroupTheory.Index
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.GroupTheory.GroupAction.FixedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan's covering lemma
 
-A proper subgroup of finite index misses a whole conjugacy class: if every element of a group `G`
-is conjugate to an element of a finite-index subgroup `H`, then `H = G`. In Mathlib's language, the
-union of the conjugates of `H`, `Group.conjugatesOfSet (H : Set G)`, is all of `G` exactly when
-`H = ⊤`. No normality of `H` is assumed.
+A proper subgroup of finite index misses a whole conjugacy class: if every element of a group $`G`
+is conjugate to an element of a finite-index subgroup $`H`, then $`H = G`. In Mathlib's language,
+the union of the conjugates of $`H`, {name}`Group.conjugatesOfSet` applied to $`H` as a {name}`Set`
+in $`G`, is all of $`G` exactly when $`H = \top`. No normality of $`H` is assumed.
 
-The proof is Burnside's count for the action of `G` on `G ⧸ H`: an element conjugate into `H`
-fixes a coset, the identity fixes all `[G : H]` cosets, and the action is transitive, so the
-average number of fixed cosets is one. This forces `[G : H] = 1`. For an infinite group `G`, the
-argument runs in the finite quotient of `G` by the normal core of `H`.
+The proof is Burnside's count for the action of $`G` on $`G / H`: an element conjugate into $`H`
+fixes a coset, the identity fixes all $`[G : H]` cosets, and the action is transitive, so the
+average number of fixed cosets is one. This forces $`[G : H] = 1`. For an infinite group $`G`, the
+argument runs in the finite quotient of $`G` by the normal core of $`H`.
 
 This is the group-theoretic input of the Chebotarev arguments that recognise a number field
 from its local behaviour: if the Frobenius class of almost every prime meets the subgroup fixing
 a subfield, Chebotarev makes every class meet it, and the lemma makes the subgroup everything.
 
-Finite index is needed: every element of `GL₂(ℂ)` is conjugate into the proper subgroup of upper
-triangular matrices, which has infinite index.
+Finite index is needed: every element of $`\operatorname{GL}_2(\mathbb{C})` is conjugate into the
+proper subgroup of upper triangular matrices, which has infinite index.
 
 ## Main results
 
-* `Subgroup.conjugatesOfSet_eq_univ_iff`: the conjugates of a finite-index subgroup `H` cover
-  the group if and only if `H = ⊤`.
-* `Group.mem_conjugatesOfSet_smul_iff`: the conjugates of a coset `a • K` are the conjugates of
-  the elements `a * u`, `u ∈ K`.
+* {forward}`Subgroup.conjugatesOfSet_eq_univ_iff`: the conjugates of a finite-index subgroup $`H`
+  cover the group if and only if $`H = \top`.
+* {forward}`Group.mem_conjugatesOfSet_smul_iff`: the conjugates of a coset $`a \cdot K` are the
+  conjugates of the elements $`a \cdot u`, $`u \in K`.
 
 ## References
 
-* C. Jordan, *Recherches sur les substitutions*, J. Math. Pures Appl. 17 (1872), 351–367.
-* J.-P. Serre, *On a theorem of Jordan*, Bull. Amer. Math. Soc. 40 (2003), 429–440, Theorem 1.
+* C. Jordan, _Recherches sur les substitutions_, J. Math. Pures Appl. 17 (1872), 351–367.
+* J.-P. Serre, _On a theorem of Jordan_, Bull. Amer. Math. Soc. 40 (2003), 429–440, Theorem 1.
 -/
 
 public section
@@ -49,7 +52,8 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- The finite-group case of `Subgroup.conjugatesOfSet_eq_univ_iff`, by Burnside's count. -/
+/-- The finite-group case of {forward}`Subgroup.conjugatesOfSet_eq_univ_iff`, by Burnside's count.
+-/
 private theorem eq_top_of_conjugatesOfSet_eq_univ [Finite G] {H : Subgroup G}
     (h : Group.conjugatesOfSet (H : Set G) = Set.univ) : H = ⊤ := by
   classical
@@ -79,9 +83,9 @@ private theorem eq_top_of_conjugatesOfSet_eq_univ [Finite G] {H : Subgroup G}
   have := H.index_ne_zero_of_finite
   exact index_eq_one.mp (by omega)
 
-/-- **Jordan's covering lemma.** The conjugates of a finite-index subgroup `H` of a group `G`
-cover `G` if and only if `H = ⊤`: a proper subgroup of finite index misses some conjugacy class.
-Finite index is needed. -/
+/-- *Jordan's covering lemma.* The conjugates of a finite-index subgroup {lean}`H` of a group
+{lean}`G` cover {lean}`G` if and only if $`H = \top`: a proper subgroup of finite index misses some
+conjugacy class. Finite index is needed. -/
 @[simp]
 theorem conjugatesOfSet_eq_univ_iff {H : Subgroup G} [H.FiniteIndex] :
     Group.conjugatesOfSet (H : Set G) = Set.univ ↔ H = ⊤ := by
@@ -104,7 +108,8 @@ open scoped Pointwise
 
 variable {G : Type*} [Group G]
 
-/-- An element of the conjugates of a coset `a • K` is a conjugate of some `a * u`, `u ∈ K`. -/
+/-- An element of the conjugates of a coset $`a \cdot K` is a conjugate of some $`a \cdot u`,
+$`u \in K`. -/
 theorem mem_conjugatesOfSet_smul_iff {a x : G} {K : Subgroup G} :
     x ∈ conjugatesOfSet (a • (K : Set G)) ↔ ∃ u ∈ K, IsConj (a * u) x := by
   simp [mem_conjugatesOfSet_iff, Set.mem_smul_set]

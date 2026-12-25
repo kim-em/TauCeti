@@ -9,105 +9,120 @@ public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.TwistedFrobenius
 public import TauCeti.GroupTheory.FixedPointCandidate
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Closure
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.GraphTwisted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-A families in the CFSG list
 
-The full-weight type-`A_r` Chevalley carrier, its Frobenius endomorphism, and its pinned graph
+The full-weight type-$`A_r` Chevalley carrier, its Frobenius endomorphism, and its pinned graph
 automorphism are already available in Tau Ceti. This file connects that construction to the
 validated indices for the two type-A families in the classification list:
 
-```text
+```
 A_r(q),       ²A_r(q).
 ```
 
-`TauCeti.TypeALieIndex`, the subtype of `TauCeti.ValidLieTypeIndex` consisting of exactly these two
-constructors, is supplied by `CFSG/TypeA/Index.lean`. Thus every group-valued definition below still
-takes a validated Lie-type index: excluded ranks and duplicate representatives cannot reach a
-carrier or Steinberg map.
+{name}`TauCeti.TypeALieIndex`, the subtype of {name}`TauCeti.ValidLieTypeIndex` consisting of
+exactly these two constructors, is supplied by
+{module}`TauCeti.GroupTheory.SpecificGroups.CFSG.TypeA.Index`. Thus every group-valued definition
+below still takes a validated Lie-type index: excluded ranks and duplicate representatives cannot
+reach a carrier or Steinberg map.
 
-For an index `d`, `TauCeti.TypeALieIndex.AmbientGroup d` is the group of
-`d.Closure`-valued points of the explicit type-A carrier. Its positive simple-root subgroup at
-the Bourbaki node `i` is `TauCeti.TypeALieIndex.simpleRootSubgroup d i`. The Steinberg map is the
-entrywise `q`-power Frobenius on `A_r(q)` and the graph automorphism composed with that Frobenius
-on `²A_r(q)`. The uniform pinned equation is
+For an index $`d`, {forward_lean}`TauCeti.TypeALieIndex.AmbientGroup d` is the group of
+$`\operatorname{Closure}(d)`-valued points of the explicit type-A carrier. Its positive simple-root
+subgroup at the Bourbaki node $`i` is {forward_lean}`TauCeti.TypeALieIndex.simpleRootSubgroup d i`.
+The Steinberg map is the entrywise $`q`-power Frobenius on $`A_r(q)` and the graph automorphism
+composed with that Frobenius on $`{}^2A_r(q)`. The uniform pinned equation is
 
-```text
+```
 F (x_i(u)) = x_{γ i}(u ^ q),
 ```
 
-where `γ` is the diagram permutation already attached to the index: the identity on `A_r(q)`, and
-on `²A_r(q)` the reversal `i ↦ i.rev` of the zero-based Bourbaki numbering. Finally,
-`TauCeti.TypeALieIndex.Group d` applies the fixed-points, derived-subgroup, and
-central-quotient recipe to this endomorphism.
+where $`\gamma` is the diagram permutation already attached to the index: the identity on $`A_r(q)`,
+and on $`{}^2A_r(q)` the reversal $`i \mapsto \operatorname{rev}(i)` of the zero-based Bourbaki
+numbering. Finally, {forward_lean}`TauCeti.TypeALieIndex.Group d` applies the fixed-points,
+derived-subgroup, and central-quotient recipe to this endomorphism.
 
-The Steinberg map is also split back into its two factors. `TauCeti.TypeALieIndex.frobenius` is the
-`q`-power Frobenius, which is the same map on both families, and
-`TauCeti.TypeALieIndex.graphAut` is the pinned graph automorphism realizing the index's diagram
-permutation: the identity on `A_r(q)` and signed reverse inverse transpose on `²A_r(q)`. Their
-pinned equations are `Frob_q (x_i(u)) = x_i(u ^ q)` and the sign-free `γ (x_i(u)) = x_{γ i}(u)`,
-and the two factorizations
-```text
+The Steinberg map is also split back into its two factors.
+{forward}`TauCeti.TypeALieIndex.frobenius` is the $`q`-power Frobenius, which is the same map on
+both families, and {forward}`TauCeti.TypeALieIndex.graphAut` is the pinned graph automorphism
+realizing the index's diagram permutation: the identity on $`A_r(q)` and signed reverse inverse
+transpose on $`{}^2A_r(q)`. Their pinned equations are $`\operatorname{Frob}_q(x_i(u)) = x_i(u^q)`
+and the sign-free $`\gamma (x_i(u)) = x_{\gamma i}(u)`, and the two factorizations
+```
 F = γ ∘ Frob_q = Frob_q ∘ γ
 ```
-carry the relations of a graph-twisted Steinberg map: the twist order of the
-diagram permutation `γ` realizes annihilates `γ`, that is `γ = 1` on `A_r(q)` and `γ ^ 2 = 1` on
-`²A_r(q)`, and `γ` commutes with the Frobenius. Its exact order is not proved here.
+carry the relations of a graph-twisted Steinberg map: the twist order of the diagram permutation
+$`\gamma` realizes annihilates $`\gamma`, that is $`\gamma = 1` on $`A_r(q)` and $`\gamma^2 = 1` on
+$`{}^2A_r(q)`, and $`\gamma` commutes with the Frobenius. Its exact order is not proved here.
 
-The branch equations `steinberg_ofA` and `steinberg_ofTwistedA` name the Steinberg map of each
-family as `TauCeti.SlStd.frobenius` and `TauCeti.SlStd.twistedFrobenius` outright, so the upstream
-results about those maps apply to `d.steinberg` directly and are not restated here. The upstream
-lemmas include the commutation `TauCeti.SlStd.graphAutomorphismPoints_comp_frobenius` and the
-involution equation `TauCeti.SlStd.graphAutomorphismPoints_graphAutomorphismPoints` of the graph
-factor. Separately, `TauCeti.SlStd.twistedFrobenius_comp_self` supplies the square relation
-for the composite Steinberg map. The fixed-point identification
-`TauCeti.SlStd.map_subtype_fixedSubgroup_frobenius_eq` and the containment
-`TauCeti.SlStd.map_subtype_fixedSubgroup_twistedFrobenius_le` are available in the same way. The
-lemma `simpleRootSubgroup_def` plays this role for the root subgroups.
+The branch equations {forward (full := TauCeti.TypeALieIndex.steinberg_ofA)}`steinberg_ofA` and
+{forward (full := TauCeti.TypeALieIndex.steinberg_ofTwistedA)}`steinberg_ofTwistedA` name the
+Steinberg map of each family as {name}`TauCeti.SlStd.frobenius` and
+{name}`TauCeti.SlStd.twistedFrobenius` outright, so the upstream results about those maps apply to
+{forward_lean (ns := TauCeti.TypeALieIndex)}`(d : TypeALieIndex).steinberg` directly and are not
+restated here. The upstream lemmas include the commutation
+{name}`TauCeti.SlStd.graphAutomorphismPoints_comp_frobenius` and the involution equation
+{name}`TauCeti.SlStd.graphAutomorphismPoints_graphAutomorphismPoints` of the graph factor.
+Separately, {name}`TauCeti.SlStd.twistedFrobenius_comp_self` supplies the square relation for the
+composite Steinberg map. The fixed-point identification
+{name}`TauCeti.SlStd.map_subtype_fixedSubgroup_frobenius_eq` and the containment
+{name}`TauCeti.SlStd.map_subtype_fixedSubgroup_twistedFrobenius_le` are available in the same way.
+The lemma {forward (full := TauCeti.TypeALieIndex.simpleRootSubgroup_def)}`simpleRootSubgroup_def`
+plays this role for the root subgroups.
 
-The definitions in this file are specific to `TypeALieIndex`. Their uniform
-`ValidLieTypeIndex.AmbientGroup` and `ValidLieTypeIndex.frobenius` counterparts are assembled from
-the family constructions in `TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.AmbientGroup`. The
-uniform `GraphTwistedIndex.graphAut` is assembled from the family graph automorphisms in
-`TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.GraphTwisted`. Nothing here asserts that a
-constructed group is finite or simple.
+The definitions in this file are specific to
+{forward_lean (ns := TauCeti.TypeALieIndex)}`TypeALieIndex`. Their uniform
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.AmbientGroup")}`TauCeti.ValidLieTypeIndex.AmbientGroup`
+and
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.AmbientGroup")}`TauCeti.ValidLieTypeIndex.frobenius`
+counterparts are assembled from the family constructions in
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.AmbientGroup`. The uniform
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.GraphTwisted")}`TauCeti.GraphTwistedIndex.graphAut`
+is assembled from the family graph automorphisms in
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.GraphTwisted`. Nothing here
+asserts that a constructed group is finite or simple.
 
 ## Main declarations
 
-* `TauCeti.TypeALieIndex.AmbientGroup`: the algebraic-closure-valued points of the full-weight
-  type-A carrier.
-* `TauCeti.TypeALieIndex.simpleRootSubgroup` and `TauCeti.TypeALieIndex.simpleRootSubgroup_def`:
-  the positive simple-root subgroup at a Bourbaki node, and its identification with the carrier's
-  numbered root subgroup.
-* `TauCeti.TypeALieIndex.steinberg`, with `TauCeti.TypeALieIndex.steinberg_ofA` and
-  `TauCeti.TypeALieIndex.steinberg_ofTwistedA`: Frobenius on `A_r(q)` and graph-twisted Frobenius
-  on `²A_r(q)`.
-* `TauCeti.TypeALieIndex.steinberg_simpleRootSubgroup`: the pinned simple-root-subgroup equation.
-* `TauCeti.TypeALieIndex.frobenius`, `TauCeti.TypeALieIndex.coe_frobenius_apply` and
-  `TauCeti.TypeALieIndex.frobenius_simpleRootSubgroup`: the `q`-power Frobenius factor, its
-  entrywise description, and its pinned equation.
-* `TauCeti.TypeALieIndex.graphAut`, with `TauCeti.TypeALieIndex.graphAut_ofA` and
-  `TauCeti.TypeALieIndex.graphAut_ofTwistedA`: the pinned graph automorphism factor.
-* `TauCeti.TypeALieIndex.graphAut_simpleRootSubgroup`: its pinned simple-root-subgroup equation
-  `γ (x_i(u)) = x_{γ i}(u)`, with no field power and no sign.
-* `TauCeti.TypeALieIndex.graphAut_pow_twistOrder` and
-  `TauCeti.TypeALieIndex.graphAut_comp_frobenius`: the order relation on the graph factor, and its
-  commutation with the Frobenius.
-* `TauCeti.TypeALieIndex.steinberg_eq_graphAut_comp_frobenius` and
-  `TauCeti.TypeALieIndex.steinberg_eq_frobenius_comp_graphAut`: the Steinberg map is the composite
-  of the two factors, in either order.
-* `TauCeti.TypeALieIndex.FixedPoints` and `TauCeti.TypeALieIndex.Group`: the fixed group and its
-  derived central quotient.
+* {forward}`TauCeti.TypeALieIndex.AmbientGroup`: the algebraic-closure-valued points of the
+  full-weight type-A carrier.
+* {forward}`TauCeti.TypeALieIndex.simpleRootSubgroup` and
+  {forward}`TauCeti.TypeALieIndex.simpleRootSubgroup_def`: the positive simple-root subgroup at a
+  Bourbaki node, and its identification with the carrier's numbered root subgroup.
+* {forward}`TauCeti.TypeALieIndex.steinberg`, with {forward}`TauCeti.TypeALieIndex.steinberg_ofA`
+  and {forward}`TauCeti.TypeALieIndex.steinberg_ofTwistedA`: Frobenius on $`A_r(q)` and
+  graph-twisted Frobenius on $`{}^2A_r(q)`.
+* {forward}`TauCeti.TypeALieIndex.steinberg_simpleRootSubgroup`: the pinned simple-root-subgroup
+  equation.
+* {forward}`TauCeti.TypeALieIndex.frobenius`, {forward}`TauCeti.TypeALieIndex.coe_frobenius_apply`
+  and {forward}`TauCeti.TypeALieIndex.frobenius_simpleRootSubgroup`: the $`q`-power Frobenius
+  factor, its entrywise description, and its pinned equation.
+* {forward}`TauCeti.TypeALieIndex.graphAut`, with {forward}`TauCeti.TypeALieIndex.graphAut_ofA` and
+  {forward}`TauCeti.TypeALieIndex.graphAut_ofTwistedA`: the pinned graph automorphism factor.
+* {forward}`TauCeti.TypeALieIndex.graphAut_simpleRootSubgroup`: its pinned simple-root-subgroup
+  equation $`\gamma (x_i(u)) = x_{\gamma i}(u)`, with no field power and no sign.
+* {forward}`TauCeti.TypeALieIndex.graphAut_pow_twistOrder` and
+  {forward}`TauCeti.TypeALieIndex.graphAut_comp_frobenius`: the order relation on the graph factor,
+  and its commutation with the Frobenius.
+* {forward}`TauCeti.TypeALieIndex.steinberg_eq_graphAut_comp_frobenius` and
+  {forward}`TauCeti.TypeALieIndex.steinberg_eq_frobenius_comp_graphAut`: the Steinberg map is the
+  composite of the two factors, in either order.
+* {forward}`TauCeti.TypeALieIndex.FixedPoints` and {forward}`TauCeti.TypeALieIndex.Group`: the fixed
+  group and its derived central quotient.
 
-* `TauCeti.TypeALieIndex.primeFrobenius`, with
-  `TauCeti.TypeALieIndex.primeFrobenius_simpleRootSubgroup` and
-  `TauCeti.TypeALieIndex.frobenius_eq_primeFrobenius_pow`: the prime-field Frobenius, its pinned
-  equation `Frob_p (x_i(u)) = x_i(u ^ p)`, and the `q`-power Frobenius as its `e`-th power.
+* {forward}`TauCeti.TypeALieIndex.primeFrobenius`, with
+  {forward}`TauCeti.TypeALieIndex.primeFrobenius_simpleRootSubgroup` and
+  {forward}`TauCeti.TypeALieIndex.frobenius_eq_primeFrobenius_pow`: the prime-field Frobenius, its
+  pinned equation $`\operatorname{Frob}_p(x_i(u)) = x_i(u^p)`, and the $`q`-power Frobenius as its
+  $`e`-th power.
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Chapters 2 and 14.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS **80** (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapters 2 and 14.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS *80* (1968), §11.
 -/
 
 public section
@@ -120,25 +135,27 @@ namespace TypeALieIndex
 noncomputable abbrev AmbientGroup (d : TypeALieIndex) : Type :=
   SlStd.points d.val.rank d.val.Closure
 
-/-- The positive simple-root subgroup at the Bourbaki-numbered node `i` of a type-A carrier. -/
+/-- The positive simple-root subgroup at the Bourbaki-numbered node {lean}`i` of a type-A carrier.
+-/
 noncomputable def simpleRootSubgroup (d : TypeALieIndex) (i : Fin d.val.rank) :
     Multiplicative d.val.Closure →* d.AmbientGroup :=
   SlStd.rootSubgroupPoints d.val.rank (.inl i) d.val.Closure
 
 /-- The simple-root subgroup is the carrier's numbered root subgroup at the positive simple root
-`i`. This is the equation through which the upstream root-subgroup API reaches
-`simpleRootSubgroup`. It is not a `simp` lemma: `steinberg_simpleRootSubgroup` is the normal form
-the pinned equations of this file are stated against, and unfolding to
-`TauCeti.SlStd.rootSubgroupPoints` would keep it from firing. -/
+{lean}`i`. This is the equation through which the upstream root-subgroup API reaches
+{name}`simpleRootSubgroup`. It is not a {tactic}`simp` lemma:
+{forward}`steinberg_simpleRootSubgroup` is the normal form the pinned equations of this file are
+stated against, and unfolding to {name}`TauCeti.SlStd.rootSubgroupPoints` would keep it from firing.
+-/
 theorem simpleRootSubgroup_def (d : TypeALieIndex) (i : Fin d.val.rank) :
     d.simpleRootSubgroup i = SlStd.rootSubgroupPoints d.val.rank (.inl i) d.val.Closure :=
   (rfl)
 
-/-- **The Steinberg endomorphism of a validated type-A index.** It is the `q`-power Frobenius on
-`A_r(q)` and the reversal graph automorphism composed with that Frobenius on `²A_r(q)`.
+/-- *The Steinberg endomorphism of a validated type-A index.* It is the $`q`-power Frobenius on
+$`A_r(q)` and the reversal graph automorphism composed with that Frobenius on $`{}^2A_r(q)`.
 
-The two branch equations `steinberg_ofA` and `steinberg_ofTwistedA` name the selected upstream map
-on each family, so no consumer needs this body. -/
+The two branch equations {forward}`steinberg_ofA` and {forward}`steinberg_ofTwistedA` name the
+selected upstream map on each family, so no consumer needs this body. -/
 noncomputable def steinberg (d : TypeALieIndex) : d.AmbientGroup →* d.AmbientGroup :=
   -- Matching on `d.1.1` rather than destructuring `d` keeps the validated index `d.1` a variable,
   -- which is what lets `Fin d.1.rank`, `d.1.Closure` and its `ExpChar` instance be found uniformly
@@ -151,7 +168,7 @@ noncomputable def steinberg (d : TypeALieIndex) : d.AmbientGroup →* d.AmbientG
   | .twistedE6 _ | .trialityD4 _ | .suzuki _ | .reeG2 _ | .reeF4 _ | .tits =>
       absurd d.property (by rw [LieTypeIndex.isTypeA_iff, h]; exact not_false)
 
-/-- On `A_r(q)` the Steinberg map is the `q`-power Frobenius of the standard carrier. -/
+/-- On $`A_r(q)` the Steinberg map is the {lean}`q`-power Frobenius of the standard carrier. -/
 theorem steinberg_ofA (rank : ℕ) (q : PrimePower)
     (hvalid : (LieTypeIndex.A rank q).Valid) :
     (ofA rank q hvalid).steinberg =
@@ -159,8 +176,8 @@ theorem steinberg_ofA (rank : ℕ) (q : PrimePower)
         (ofA rank q hvalid).val.fieldExponent (ofA rank q hvalid).val.Closure := by
   simp only [steinberg]
 
-/-- On `²A_r(q)` the Steinberg map is the graph-twisted `q`-power Frobenius of the standard
-carrier, that is, the pinned reversal graph automorphism composed with the Frobenius. -/
+/-- On $`{}^2A_r(q)` the Steinberg map is the graph-twisted {lean}`q`-power Frobenius of the
+standard carrier, that is, the pinned reversal graph automorphism composed with the Frobenius. -/
 theorem steinberg_ofTwistedA (rank : ℕ) (q : PrimePower)
     (hvalid : (LieTypeIndex.twistedA rank q).Valid) :
     (ofTwistedA rank q hvalid).steinberg =
@@ -169,9 +186,9 @@ theorem steinberg_ofTwistedA (rank : ℕ) (q : PrimePower)
         (ofTwistedA rank q hvalid).val.Closure := by
   simp only [steinberg]
 
-/-- **The Steinberg map has the pinned action on every positive simple-root subgroup.** It sends
-`x_i(u)` to `x_{γ i}(u ^ q)`, where `γ` is the diagram permutation of the index and `q` is its
-recorded field order. -/
+/-- *The Steinberg map has the pinned action on every positive simple-root subgroup.* It sends
+$`x_i(u)` to $`x_{\gamma i}(u^q)`, where $`\gamma` is the diagram permutation of the index and $`q`
+is its recorded field order. -/
 @[simp]
 theorem steinberg_simpleRootSubgroup (d : TypeALieIndex) (i : Fin d.val.rank)
     (u : Multiplicative d.val.Closure) :
@@ -200,10 +217,10 @@ theorem steinberg_simpleRootSubgroup (d : TypeALieIndex) (i : Fin d.val.rank)
 
 /-! ## The two factors of the Steinberg map -/
 
-/-- **The `q`-power Frobenius endomorphism of a type-A ambient group**, for `q` the Frobenius
+/-- *The $`q`-power Frobenius endomorphism of a type-A ambient group*, for $`q` the Frobenius
 parameter recorded by the index. It is the same map on both type-A families: what distinguishes
-`²A_r(q)` from `A_r(q)` is the graph automorphism `TauCeti.TypeALieIndex.graphAut` its Steinberg
-map composes with this one. -/
+$`{}^2A_r(q)` from $`A_r(q)` is the graph automorphism {forward}`TauCeti.TypeALieIndex.graphAut` its
+Steinberg map composes with this one. -/
 noncomputable def frobenius (d : TypeALieIndex) : d.AmbientGroup →* d.AmbientGroup :=
   SlStd.frobenius d.val.rank d.val.characteristic d.val.fieldExponent d.val.Closure
 
@@ -230,8 +247,8 @@ theorem coe_frobenius_apply (d : TypeALieIndex) (g : d.AmbientGroup)
   rw [frobenius_def, d.val.fieldOrder_eq_characteristic_pow]
   exact SlStd.coe_frobenius_apply _ _ _ _ g i j
 
-/-- **The Frobenius fixes the Bourbaki numbering of a positive simple-root subgroup and raises its
-parameter to the `q`-th power**, that is, `Frob_q (x_i(u)) = x_i(u ^ q)`. -/
+/-- *The Frobenius fixes the Bourbaki numbering of a positive simple-root subgroup and raises its
+parameter to the $`q`-th power*, that is, $`\operatorname{Frob}_q(x_i(u)) = x_i(u^q)`. -/
 @[simp]
 theorem frobenius_simpleRootSubgroup (d : TypeALieIndex) (i : Fin d.val.rank)
     (u : Multiplicative d.val.Closure) :
@@ -241,10 +258,10 @@ theorem frobenius_simpleRootSubgroup (d : TypeALieIndex) (i : Fin d.val.rank)
   rw [TypeALieIndex.frobenius, simpleRootSubgroup_def, SlStd.frobenius_rootSubgroupPoints,
     ValidLieTypeIndex.fieldOrder_eq_characteristic_pow]
 
-/-- **The prime-field Frobenius endomorphism of a type-A ambient group**, the `p`-power map for `p`
-the defining characteristic. The `q`-power Frobenius `TauCeti.TypeALieIndex.frobenius` is its
-`e`-th power, for `e` the field exponent the index records, by `frobenius_eq_primeFrobenius_pow`.
-The two agree when the index has prime field order. -/
+/-- *The prime-field Frobenius endomorphism of a type-A ambient group*, the $`p`-power map for $`p`
+the defining characteristic. The $`q`-power Frobenius {name}`TauCeti.TypeALieIndex.frobenius` is its
+$`e`-th power, for $`e` the field exponent the index records, by
+{forward}`frobenius_eq_primeFrobenius_pow`. The two agree when the index has prime field order. -/
 noncomputable def primeFrobenius (d : TypeALieIndex) : d.AmbientGroup →* d.AmbientGroup :=
   SlStd.frobenius d.val.rank d.val.characteristic 1 d.val.Closure
 
@@ -255,8 +272,8 @@ theorem primeFrobenius_def (d : TypeALieIndex) :
     d.primeFrobenius = SlStd.frobenius d.val.rank d.val.characteristic 1 d.val.Closure :=
   (rfl)
 
-/-- **The prime-field Frobenius fixes the Bourbaki numbering of a positive simple-root subgroup and
-raises its parameter to the `p`-th power**, that is, `Frob_p (x_i(u)) = x_i(u ^ p)`. -/
+/-- *The prime-field Frobenius fixes the Bourbaki numbering of a positive simple-root subgroup and
+raises its parameter to the $`p`-th power*, that is, $`\operatorname{Frob}_p(x_i(u)) = x_i(u^p)`. -/
 @[simp]
 theorem primeFrobenius_simpleRootSubgroup (d : TypeALieIndex) (i : Fin d.val.rank)
     (u : Multiplicative d.val.Closure) :
@@ -268,19 +285,19 @@ theorem primeFrobenius_simpleRootSubgroup (d : TypeALieIndex) (i : Fin d.val.ran
 -- The `show` reads the prime-field Frobenius in the endomorphism monoid of the ambient group,
 -- there being no power operation on `MonoidHom` itself; this is the form
 -- `TauCeti.SlStd.frobenius_pow` states the carrier's iteration law in.
-/-- **The `q`-power Frobenius is the `e`-th power of the prime-field Frobenius**, for `e` the field
+/-- *The $`q`-power Frobenius is the $`e`-th power of the prime-field Frobenius*, for $`e` the field
 exponent the index records. -/
 theorem frobenius_eq_primeFrobenius_pow (d : TypeALieIndex) :
     d.frobenius = (show Monoid.End _ from d.primeFrobenius) ^ d.val.fieldExponent := by
   rw [primeFrobenius_def, TypeALieIndex.frobenius, SlStd.frobenius_pow, Nat.one_mul]
 
-/-- **The pinned graph automorphism of a validated type-A index.** It realizes on the ambient group
-the diagram permutation `TauCeti.GraphTwistedIndex.diagramPerm` already attached to the index: it is
-the identity on `A_r(q)`, whose diagram permutation is trivial, and signed reverse inverse transpose
-on `²A_r(q)`, which reverses the Bourbaki numbering.
+/-- *The pinned graph automorphism of a validated type-A index.* It realizes on the ambient group
+the diagram permutation {name}`TauCeti.GraphTwistedIndex.diagramPerm` already attached to the index:
+it is the identity on $`A_r(q)`, whose diagram permutation is trivial, and signed reverse inverse
+transpose on $`{}^2A_r(q)`, which reverses the Bourbaki numbering.
 
-The two branch equations `graphAut_ofA` and `graphAut_ofTwistedA` name the selected map on each
-family, so no consumer needs this body. -/
+The two branch equations {forward}`graphAut_ofA` and {forward}`graphAut_ofTwistedA` name the
+selected map on each family, so no consumer needs this body. -/
 noncomputable def graphAut (d : TypeALieIndex) : MulAut d.AmbientGroup :=
   -- As in `steinberg`, matching on `d.1.1` rather than destructuring `d` keeps the validated index
   -- `d.1` a variable, which is what lets `d.1.rank` and `d.1.Closure` be found uniformly in every
@@ -292,14 +309,14 @@ noncomputable def graphAut (d : TypeALieIndex) : MulAut d.AmbientGroup :=
   | .twistedE6 _ | .trialityD4 _ | .suzuki _ | .reeG2 _ | .reeF4 _ | .tits =>
       absurd d.property (by rw [LieTypeIndex.isTypeA_iff, h]; exact not_false)
 
-/-- On `A_r(q)` the graph automorphism is trivial: the `A_r` diagram symmetry is not used by the
+/-- On $`A_r(q)` the graph automorphism is trivial: the $`A_r` diagram symmetry is not used by the
 untwisted family. -/
 theorem graphAut_ofA (rank : ℕ) (q : PrimePower) (hvalid : (LieTypeIndex.A rank q).Valid) :
     (ofA rank q hvalid).graphAut = 1 := by
   simp only [graphAut]
 
-/-- On `²A_r(q)` the graph automorphism is the standard carrier's pinned graph automorphism, signed
-reverse inverse transpose. -/
+/-- On $`{}^2A_r(q)` the graph automorphism is the standard carrier's pinned graph automorphism,
+signed reverse inverse transpose. -/
 theorem graphAut_ofTwistedA (rank : ℕ) (q : PrimePower)
     (hvalid : (LieTypeIndex.twistedA rank q).Valid) :
     (ofTwistedA rank q hvalid).graphAut =
@@ -307,10 +324,10 @@ theorem graphAut_ofTwistedA (rank : ℕ) (q : PrimePower)
         (ofTwistedA rank q hvalid).val.Closure := by
   simp only [graphAut]
 
-/-- **The graph automorphism has the pinned action on every positive simple-root subgroup**: it
-sends `x_i(u)` to `x_{γ i}(u)`, where `γ` is the diagram permutation of the index. The parameter is
-carried across unchanged, with neither a field power nor a sign; on a general root the equation
-would acquire a sign forced by the Chevalley structure constants. -/
+/-- *The graph automorphism has the pinned action on every positive simple-root subgroup*: it sends
+$`x_i(u)` to $`x_{\gamma i}(u)`, where $`\gamma` is the diagram permutation of the index. The
+parameter is carried across unchanged, with neither a field power nor a sign; on a general root the
+equation would acquire a sign forced by the Chevalley structure constants. -/
 @[simp]
 theorem graphAut_simpleRootSubgroup (d : TypeALieIndex) (i : Fin d.val.rank)
     (u : Multiplicative d.val.Closure) :
@@ -331,7 +348,7 @@ theorem graphAut_simpleRootSubgroup (d : TypeALieIndex) (i : Fin d.val.rank)
       SlStd.rootSubgroupPoints rank (.inl (graphPermA rank i)) _ _
     rw [SlStd.graphRootPerm_inl, graphPermA_apply]
 
-/-- **The graph automorphism of a type-A index is an involution.** -/
+/-- *The graph automorphism of a type-A index is an involution.* -/
 @[simp]
 theorem graphAut_graphAut (d : TypeALieIndex) (g : d.AmbientGroup) :
     d.graphAut (d.graphAut g) = g := by
@@ -344,10 +361,10 @@ theorem graphAut_graphAut (d : TypeALieIndex) (g : d.AmbientGroup) :
 theorem graphAut_mul_self (d : TypeALieIndex) : d.graphAut * d.graphAut = 1 :=
   MulEquiv.ext fun g => by rw [MulAut.mul_apply, graphAut_graphAut, MulAut.one_apply]
 
-/-- **The twist order of a type-A index annihilates its graph automorphism**, so `γ = 1` on
-`A_r(q)` and `γ ^ 2 = 1` on `²A_r(q)`. This is the order relation of the graph factor of a
-Steinberg map, and it matches `TauCeti.GraphTwistedIndex.diagramPerm_pow_twistOrder` on
-the diagram permutation that `γ` realizes. -/
+/-- *The twist order of a type-A index annihilates its graph automorphism*, so $`\gamma = 1` on
+$`A_r(q)` and $`\gamma^2 = 1` on $`{}^2A_r(q)`. This is the order relation of the graph factor of a
+Steinberg map, and it matches {name}`TauCeti.GraphTwistedIndex.diagramPerm_pow_twistOrder` on
+the diagram permutation that $`\gamma` realizes. -/
 @[simp]
 theorem graphAut_pow_twistOrder (d : TypeALieIndex) :
     d.graphAut ^ d.toGraphTwistedIndex.twistOrder = 1 := by
@@ -356,7 +373,7 @@ theorem graphAut_pow_twistOrder (d : TypeALieIndex) :
   · rw [graphAut_ofA, one_pow]
   · rw [GraphTwistedIndex.twistOrder_twistedA, pow_two, graphAut_mul_self]
 
-/-- **The graph automorphism commutes with the Frobenius.** -/
+/-- *The graph automorphism commutes with the Frobenius.* -/
 theorem graphAut_frobenius (d : TypeALieIndex) (g : d.AmbientGroup) :
     d.graphAut (d.frobenius g) = d.frobenius (d.graphAut g) := by
   rcases d.exists_eq_ofA_or_exists_eq_ofTwistedA with
@@ -364,16 +381,17 @@ theorem graphAut_frobenius (d : TypeALieIndex) (g : d.AmbientGroup) :
   · rw [graphAut_ofA, MulAut.one_apply, MulAut.one_apply]
   · rw [graphAut_ofTwistedA, TypeALieIndex.frobenius, SlStd.graphAutomorphismPoints_frobenius]
 
-/-- The graph automorphism commutes with the Frobenius, as an identity of endomorphisms. This is
-the relation `γ ∘ Frob_q = Frob_q ∘ γ` of the graph-twisted families. -/
+/-- The graph automorphism commutes with the Frobenius, as an identity of endomorphisms. This is the
+relation $`\gamma \circ \operatorname{Frob}_q = \operatorname{Frob}_q \circ \gamma` of the
+graph-twisted families. -/
 theorem graphAut_comp_frobenius (d : TypeALieIndex) :
     d.graphAut.toMonoidHom.comp d.frobenius = d.frobenius.comp d.graphAut.toMonoidHom :=
   MonoidHom.ext fun g => by
     simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
     exact d.graphAut_frobenius g
 
-/-- **The Steinberg map of a type-A index is its graph automorphism composed with its Frobenius**,
-uniformly on both families. On `A_r(q)` the graph factor is trivial, so the composite is the
+/-- *The Steinberg map of a type-A index is its graph automorphism composed with its Frobenius*,
+uniformly on both families. On $`A_r(q)` the graph factor is trivial, so the composite is the
 Frobenius itself. -/
 theorem steinberg_eq_graphAut_comp_frobenius (d : TypeALieIndex) :
     d.steinberg = d.graphAut.toMonoidHom.comp d.frobenius := by
@@ -397,7 +415,7 @@ theorem steinberg_eq_frobenius_comp_graphAut (d : TypeALieIndex) :
 abbrev FixedPoints (d : TypeALieIndex) : Type :=
   ↥(fixedSubgroup d.steinberg)
 
-/-- **The finite-simple-group candidate attached to a type-A index**: the derived subgroup of
+/-- *The finite-simple-group candidate attached to a type-A index*: the derived subgroup of
 the Steinberg fixed points, modulo the centre of that derived subgroup. No finiteness or
 simplicity assertion is part of this definition. -/
 abbrev Group (d : TypeALieIndex) : Type :=

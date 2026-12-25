@@ -7,27 +7,30 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.Algebra.Group.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranges of conjugate homomorphisms
 
-If two group homomorphisms `f : G →* K` and `g : H →* K` agree up to conjugation by `c : K`
-after reparametrising the source along a surjective homomorphism `e : G →* H`, that is
-`f z = c * g (e z) * c⁻¹` for all `z`, then the range of `f` is the conjugate of the range of `g`
-by `c`.
+If two group homomorphisms $`f` from $`G` to $`K` and $`g` from $`H` to $`K` agree up to conjugation
+by $`c : K` after reparametrising the source along a surjective homomorphism $`e` from $`G` to $`H`,
+that is $`f(z) = c \cdot g(e(z)) \cdot c^{-1}` for all $`z`, then the range of $`f` is the conjugate
+of the range of $`g` by $`c`.
 
 ## Main results
 
-* `MonoidHom.range_eq_map_conj`: the range of `f` is the image of the range of `g` under
-  conjugation by `c`.
+* {forward}`MonoidHom.range_eq_map_conj`: the range of $`f` is the image of the range of $`g` under
+  conjugation by $`c`.
 -/
 
 public section
 
 namespace MonoidHom
 
-/-- If `f z = c * g (e z) * c⁻¹` for a surjective homomorphism `e`, then the range of `f` is the
-conjugate of the range of `g` by `c`. -/
+/-- If $`f(z) = c \cdot g(e(z)) \cdot c^{-1}` for a surjective homomorphism {lean}`e`, then the
+range of {lean}`f` is the conjugate of the range of {lean}`g` by {lean}`c`. -/
 theorem range_eq_map_conj {G H K : Type*} [Group G] [Group H] [Group K] (f : G →* K)
     (g : H →* K) (e : G →* H) (he : Function.Surjective e) (c : K)
     (h : ∀ z, f z = c * g (e z) * c⁻¹) :

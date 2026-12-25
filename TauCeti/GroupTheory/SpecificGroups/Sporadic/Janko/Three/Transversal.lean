@@ -9,55 +9,62 @@ public import Mathlib.GroupTheory.GroupAction.Transitive
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Basic
 import TauCeti.Data.Nat.Bit.Field
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Sift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A lower bound for the order of the permutation model of the third Janko group
 
-The permutation model `TauCeti.Sporadic.J3` of the third Janko group `J₃` on `6156` points has at
-least `50232960 = 2⁷ · 3⁵ · 5 · 17 · 19` elements, the order of `J₃`
-(`TauCeti.Sporadic.le_natCard_J3`). Through the surjection `TauCeti.Sporadic.exists_surjective_J3`,
-the group presented by the presentation of `J₃` has at least as many elements whenever it is
-finite (`TauCeti.Sporadic.le_natCard_group_J3`).
+The permutation model {name}`TauCeti.Sporadic.J3` of the third Janko group $`J_3` on $`6156` points
+has at least $`50232960 = 2^7 \cdot 3^5 \cdot 5 \cdot 17 \cdot 19` elements, the order of $`J_3`
+({forward}`TauCeti.Sporadic.le_natCard_J3`). Through the surjection
+{name}`TauCeti.Sporadic.exists_surjective_J3`, the group presented by the presentation of $`J_3` has
+at least as many elements whenever it is finite ({forward}`TauCeti.Sporadic.le_natCard_group_J3`).
 
 The bound is the easy half of the Schreier–Sims order computation. Along the three points
-`0, 15, 2` the stabilizer chain of the model has basic orbits of lengths at least `6156, 85, 96`,
-whose product is `50232960`: for the `i`-th point `p` and each of the listed number of points `x`,
-there is an explicit word in the generators `J3.a` and `J3.b` and the inverse of `J3.b` that fixes
-the earlier points of the sequence and sends `p` to `x`. The words of a level are listed in
-increasing order of the points `x`, and `TauCeti.sortedTransversalCheck` verifies both conditions
-by evaluating every word at the points of the sequence and comparing consecutive images. The words
-of a level thus lie in the corresponding member of the stabilizer chain and move `p` to distinct
-points, and `Subgroup.prod_length_le_natCard_of_transversalCheck` bounds the order below by the
-product of their numbers. The first level has `6156` words, which send the point `0` to every
-point; this is the transitivity of the model (`TauCeti.Sporadic.J3.instIsPretransitive`), by
-`Subgroup.isPretransitive_of_transversalCheck`.
+$`0, 15, 2` the stabilizer chain of the model has basic orbits of lengths at least $`6156, 85, 96`,
+whose product is $`50232960`: for the $`i`-th point $`p` and each of the listed number of points
+$`x`, there is an explicit word in the generators {forward_lean (ns := TauCeti.Sporadic.J3)}`J3.a`
+and {forward_lean (ns := TauCeti.Sporadic.J3)}`J3.b` and the inverse of
+{forward_lean (ns := TauCeti.Sporadic.J3)}`J3.b` that fixes the earlier points of the sequence and
+sends $`p` to $`x`. The words of a level are listed in increasing order of the points $`x`, and
+{name}`TauCeti.sortedTransversalCheck` verifies both conditions by evaluating every word at the
+points of the sequence and comparing consecutive images. The words of a level thus lie in the
+corresponding member of the stabilizer chain and move $`p` to distinct points, and
+{name}`Subgroup.prod_length_le_natCard_of_transversalCheck` bounds the order below by the product of
+their numbers. The first level has $`6156` words, which send the point $`0` to every point; this is
+the transitivity of the model ({forward}`TauCeti.Sporadic.J3.instIsPretransitive`), by
+{name}`Subgroup.isPretransitive_of_transversalCheck`.
 
-The words are products of the two elements `J3.a * J3.b` and `J3.a * J3.b⁻¹`, and a word is
-stored as the sequence of its factors, one binary digit for each.
+The words are products of the two elements {forward_lean (ns := TauCeti.Sporadic.J3)}`J3.a * J3.b`
+and {forward_lean (ns := TauCeti.Sporadic.J3)}`J3.a * J3.b⁻¹`, and a word is stored as the sequence
+of its factors, one binary digit for each.
 
 The words were found by a computer search in the Cayley graph of the model. They are private
 computation data: only the kernel-checked evaluations of the words at the three points enter the
 proofs, so nothing depends on how the words were found.
 
-That the model has at most `50232960` elements is not shown here. The lower bound is the half of
+That the model has at most $`50232960` elements is not shown here. The lower bound is the half of
 the comparison with the presented group that concerns the model: a surjection from a finite group
-with at most `50232960` elements onto the model is injective, so a proof of
-`Finite SporadicName.J3.Group` together with a bound `Nat.card SporadicName.J3.Group ≤ 50232960`
-would identify the presented group with the model and give the exact order of both. The
-finiteness is needed separately, because `Nat.card` of an infinite group is `0`.
+with at most $`50232960` elements onto the model is injective, so a proof of
+{forward_lean (ns := TauCeti.Sporadic.J3)}`Finite SporadicName.J3.Group` together with a bound
+{forward_lean (ns := TauCeti.Sporadic.J3)}`Nat.card SporadicName.J3.Group ≤ 50232960` would identify
+the presented group with the model and give the exact order of both. The finiteness is needed
+separately, because {name}`Nat.card` of an infinite group is $`0`.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.J3.instIsPretransitive`: the model is transitive on its `6156` points.
-* `TauCeti.Sporadic.le_natCard_J3`: the model has at least `50232960` elements.
-* `TauCeti.Sporadic.le_natCard_group_J3`: the presented group, when finite, has at least
-  `50232960` elements.
+* {forward}`TauCeti.Sporadic.J3.instIsPretransitive`: the model is transitive on its $`6156` points.
+* {forward}`TauCeti.Sporadic.le_natCard_J3`: the model has at least $`50232960` elements.
+* {forward}`TauCeti.Sporadic.le_natCard_group_J3`: the presented group, when finite, has at least
+  $`50232960` elements.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the page of `J₃`, <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/J3/>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_,
+  version 3, the page of $`J_3`, {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/J3/`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1.
 -/
 
@@ -69,8 +76,8 @@ namespace J3
 
 /-! ### Words in the generators -/
 
-/-- The letters of the words: `0` stands for the product `a * b` and every other number, of which
-only `1` occurs in a word, for the product `a * b⁻¹`. -/
+/-- The letters of the words: $`0` stands for the product $`a \cdot b` and every other number, of
+which only $`1` occurs in a word, for the product $`a \cdot b^{-1}`. -/
 private noncomputable def letter : ℕ → Equiv.Perm (Fin 6156)
   | 0 => a * b
   | _ => a * b⁻¹
@@ -79,11 +86,11 @@ private theorem letter_mem (t : ℕ) : letter t ∈ J3 := by
   unfold letter
   split <;> simp [mul_mem, a_mem, b_mem]
 
-/-- The element of `Equiv.Perm (Fin 6156)` given by a word in `a * b` and `a * b⁻¹`. The word is
-encoded by a natural number whose binary digits after the leading one, read from the most
-significant one, are its letters: `0b1011` encodes `(a * b) * (a * b⁻¹) * (a * b⁻¹)`. The element
-is the product of the letters in that order, so the last letter acts first, and `1` encodes the
-empty word. -/
+/-- The element of {lean}`Equiv.Perm (Fin 6156)` given by a word in $`a \cdot b` and
+$`a \cdot b^{-1}`. The word is encoded by a natural number whose binary digits after the leading
+one, read from the most significant one, are its letters: $`0b_{1011}` encodes
+$`(a \cdot b) \cdot (a \cdot b^{-1}) \cdot (a \cdot b^{-1})`. The element is the product of the
+letters in that order, so the last letter acts first, and $`1` encodes the empty word. -/
 private noncomputable def word (w : ℕ) : Equiv.Perm (Fin 6156) :=
   ((Nat.digits 2 w).reverse.tail.map letter).prod
 
@@ -94,16 +101,16 @@ private theorem word_mem (w : ℕ) : word w ∈ J3 :=
 
 /-! ### The points and the words of the three levels -/
 
-/-- The sequence of points `0, 15, 2` along which the stabilizer chain is taken, continued by
-`0`. -/
+/-- The sequence of points $`0, 15, 2` along which the stabilizer chain is taken, continued by
+$`0`. -/
 private def basePoint (i : ℕ) : Fin 6156 :=
   Fin.ofNat 6156 ([0, 15, 2].getD i 0)
 
-/-- The words of the first level for the points `0, …, 3086`: field `x` of width `17` encodes a
-word sending the point `0` to the point `x`. As for the tables of the generators, the fields are
-packed into one natural number, which the kernel reads by binary arithmetic. Each entry of the
-list below holds twenty-one consecutive fields, the first of them in its lowest seventeen bits,
-and is one digit in base `2 ^ 357` of that number. -/
+/-- The words of the first level for the points $`0, \ldots, 3086`: field $`x` of width $`17`
+encodes a word sending the point $`0` to the point $`x`. As for the tables of the generators, the
+fields are packed into one natural number, which the kernel reads by binary arithmetic. Each entry
+of the list below holds twenty-one consecutive fields, the first of them in its lowest seventeen
+bits, and is one digit in base $`2^{357}` of that number. -/
 private noncomputable def firstWordsLow : ℕ :=
   Nat.ofDigits (2 ^ 357)
     [0x0127d1f47811101ec61b1002a78734ce290102001589cd102bb40c6f092f81b44c8aa0f04034804548379a0001,
@@ -254,8 +261,8 @@ private noncomputable def firstWordsLow : ℕ :=
      0x0019f0976815d008f40ec1013001aa8080638391c3282e684f4c03b400e4949a81ebe5d5f068c8018c0434d982,
      0x0c9b00320a0bf5dc90005714a90f1a4f5660f386b898593430525c16024a83f749a8043ba06d3893b87584056e]
 
-/-- The words of the first level for the points `3087, …, 6155`, packed as in `firstWordsLow`:
-field `x` encodes a word sending the point `0` to the point `3087 + x`. -/
+/-- The words of the first level for the points $`3087, \ldots, 6155`, packed as in
+{name}`firstWordsLow`: field $`x` encodes a word sending the point $`0` to the point $`3087 + x`. -/
 private noncomputable def firstWordsHigh : ℕ :=
   Nat.ofDigits (2 ^ 357)
     [0x0021600528286c25a212d20c30078d42d620e493f9604a8c82943c070da8899b4994c02095c328172828e80bd1,
@@ -406,8 +413,9 @@ private noncomputable def firstWordsHigh : ℕ :=
      0x00c16228b002c81c345980190814d0437580b8003be86484bce01b520f2685d14123a118903ee876b815f201e6,
      0x000000000000000000000000000000000000000000000000000000000000000000000000000000fda87f4c6145]
 
-/-- The words of level `i`. Every word of level `i` fixes `basePoint j` for `j < i`, and the
-words are listed in increasing order of the points to which they send `basePoint i`. -/
+/-- The words of level $`i`. Every word of level $`i` fixes $`\operatorname{basePoint}(j)` for
+$`j < i`, and the words are listed in increasing order of the points to which they send
+$`\operatorname{basePoint}(i)`. -/
 private noncomputable def levelWords : ℕ → List ℕ
   | 0 => (List.range 3087).map (Nat.bitField 17 firstWordsLow) ++
       (List.range 3069).map (Nat.bitField 17 firstWordsHigh)
@@ -436,7 +444,7 @@ private noncomputable def levelWords : ℕ → List ℕ
      0x121e21e]
   | _ => []
 
-/-- The elements of the model given by the words of level `i`. -/
+/-- The elements of the model given by the words of level {lean}`i`. -/
 private noncomputable def transversal (i : ℕ) : List (Equiv.Perm (Fin 6156)) :=
   (levelWords i).map word
 
@@ -447,8 +455,8 @@ private theorem mem_of_mem_transversal {i : ℕ} {r : Equiv.Perm (Fin 6156)}
 
 /-! ### The check of the levels -/
 
-/-- The finite check: the elements of level `i` fix the earlier points of the sequence, and the
-points to which they send `basePoint i` are strictly increasing. -/
+/-- The finite check: the elements of level $`i` fix the earlier points of the sequence, and the
+points to which they send $`\operatorname{basePoint}(i)` are strictly increasing. -/
 private theorem sortedTransversalCheck_eq_true :
     TauCeti.sortedTransversalCheck basePoint transversal 3 = true := by
   decide +kernel
@@ -459,7 +467,7 @@ private theorem length_transversal :
 
 /-! ### Transitivity and the lower bound -/
 
-/-- The permutation model of the third Janko group is transitive on its `6156` points. -/
+/-- The permutation model of the third Janko group is transitive on its $`6156` points. -/
 instance instIsPretransitive : MulAction.IsPretransitive J3 (Fin 6156) :=
   Subgroup.isPretransitive_of_transversalCheck (by decide) (fun _ hr ↦ mem_of_mem_transversal hr)
     (transversalCheck_eq_true_of_sortedTransversalCheck sortedTransversalCheck_eq_true)
@@ -467,8 +475,8 @@ instance instIsPretransitive : MulAction.IsPretransitive J3 (Fin 6156) :=
 
 end J3
 
-/-- **The permutation model of the third Janko group has at least `50232960` elements**, the
-product `6156 * 85 * 96` of lower bounds for its basic orbits along the points `0, 15, 2`. -/
+/-- *The permutation model of the third Janko group has at least $`50232960` elements*, the product
+$`6156 \cdot 85 \cdot 96` of lower bounds for its basic orbits along the points $`0, 15, 2`. -/
 theorem le_natCard_J3 : 50232960 ≤ Nat.card J3 := by
   have h := Subgroup.prod_length_le_natCard_of_transversalCheck
     (fun _ _ _ hr ↦ J3.mem_of_mem_transversal hr)
@@ -476,9 +484,9 @@ theorem le_natCard_J3 : 50232960 ≤ Nat.card J3 := by
   rw [Finset.prod_congr rfl fun i hi ↦ J3.length_transversal i (Finset.mem_range.1 hi)] at h
   simpa [Finset.prod_range_succ] using h
 
-/-- When finite, the group presented by `SporadicName.J3.presentation` has at least `50232960`
-elements. The positivity hypothesis excludes infinite groups, for which `Nat.card` takes the junk
-value `0`. -/
+/-- When finite, the group presented by {lean}`SporadicName.J3.presentation` has at least
+$`50232960` elements. The positivity hypothesis excludes infinite groups, for which {name}`Nat.card`
+takes the junk value $`0`. -/
 theorem le_natCard_group_J3 (h : 0 < Nat.card SporadicName.J3.Group) :
     50232960 ≤ Nat.card SporadicName.J3.Group := by
   have := Nat.finite_of_card_ne_zero h.ne'

@@ -8,6 +8,8 @@ module
 public import TauCeti.InformationTheory.Coding.Additive.Equivalence
 public import TauCeti.InformationTheory.Coding.Weight.Enumerator
 
+set_option doc.verso true
+
 /-!
 # Weight enumerators under permutation equivalence of additive codes
 
@@ -15,7 +17,7 @@ Relabelling coordinates preserves the weight distribution and both weight enumer
 additive code. These invariants apply to arbitrary group alphabets, including discriminant
 alphabets without a field structure. The enumerators are the existing set-of-words invariants.
 
-Permutation equivalence follows Huffman and Pless, *Fundamentals of Error-Correcting Codes*, §1.6.
+Permutation equivalence follows Huffman and Pless, _Fundamentals of Error-Correcting Codes_, §1.6.
 For weight enumerators see their §7.2 and MacWilliams and Sloane, *The Theory of Error-Correcting
 Codes*, Chapter 5, §2, as in the set-level enumerator module.
 -/

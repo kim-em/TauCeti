@@ -9,35 +9,41 @@ public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.ModTwo
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.ModTwo
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 import Mathlib.Algebra.Group.Action.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice Conway quotient and its faithful actions
 
-`Co0` is the full isometry group of the canonical Leech lattice. The quotient `Co1` by
-negation is finite and acts faithfully on the 98280 antipodal pairs of minimal vectors.
-The kernel calculation uses the actual lattice action, rather than a presumed Conway
-generating set. No identification with a sporadic presentation, order formula or simplicity
-result is asserted here.
+{forward (full := TauCeti.Sporadic.Co0)}`Co0` is the full isometry group of the canonical Leech
+lattice. The quotient {forward (full := TauCeti.Sporadic.Co1)}`Co1` by negation is finite and acts
+faithfully on the 98280 antipodal pairs of minimal vectors. The kernel calculation uses the actual
+lattice action, rather than a presumed Conway generating set. No identification with a sporadic
+presentation, order formula or simplicity result is asserted here.
 
-Reduction modulo two induces an action of `Co1` on the mod-two Leech module `Λ / 2Λ`, since
-negation acts trivially there. This action is faithful as well: by
-`TauCeti.congruenceSubgroup_two_leechLattice`, only identity and negation act trivially on
-`Λ / 2Λ`. The action permutes the type-2 classes, and the identification
-`TauCeti.leechAntipodalPairsEquivModTwo` of minimal pairs with type-2 classes is
-`Co1`-equivariant, so a minimal pair and its type-2 class have the same stabilizer in `Co1`.
+Reduction modulo two induces an action of {forward (full := TauCeti.Sporadic.Co1)}`Co1` on the
+mod-two Leech module $`\Lambda / 2\Lambda`, since negation acts trivially there. This action is
+faithful as well: by {name}`TauCeti.congruenceSubgroup_two_leechLattice`, only identity and negation
+act trivially on $`\Lambda / 2\Lambda`. The action permutes the type-2 classes, and the
+identification {name}`TauCeti.leechAntipodalPairsEquivModTwo` of minimal pairs with type-2 classes
+is {forward (full := TauCeti.Sporadic.Co1)}`Co1`-equivariant, so a minimal pair and its type-2 class
+have the same stabilizer in {forward (full := TauCeti.Sporadic.Co1)}`Co1`.
 
-The action on `Λ / 2Λ` is linear over `ZMod 2` and preserves the quadratic form
-`Q₂(x mod 2Λ) = B(x, x) / 2 mod 2`
-(`TauCeti.Sporadic.Co1.reduceModTwo_quadraticForm_smul`), so it is a faithful homomorphism
-`TauCeti.Sporadic.Co1.reductionModTwoHom` from `Co1` to the orthogonal group of the quadratic
-space `Λ / 2Λ`, which has dimension `24` and Arf invariant `0`
-(`TauCeti.arf_reduceModTwo_quadraticForm_leechLattice`). The space `Λ / 2Λ` is irreducible under
-this action, which is proved in `TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Irreducible`.
+The action on $`\Lambda / 2\Lambda` is linear over {lean}`ZMod 2` and preserves the quadratic form
+$`Q_2(x \bmod 2\Lambda) = B(x, x) / 2 \bmod 2`
+({forward}`TauCeti.Sporadic.Co1.reduceModTwo_quadraticForm_smul`), so it is a faithful homomorphism
+{forward}`TauCeti.Sporadic.Co1.reductionModTwoHom` from
+{forward (full := TauCeti.Sporadic.Co1)}`Co1` to the orthogonal group of the quadratic space
+$`\Lambda / 2\Lambda`, which has dimension $`24` and Arf invariant $`0`
+({name (scope := "TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.Arf")}`TauCeti.arf_reduceModTwo_quadraticForm_leechLattice`).
+The space $`\Lambda / 2\Lambda` is irreducible under this action, which is proved in
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Irreducible`.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 10.
-* R. A. Wilson, *The Finite Simple Groups*, §5.4.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 10.
+* R. A. Wilson, _The Finite Simple Groups_, §5.4.
 -/
 
 public section
@@ -94,8 +100,8 @@ instance Co1.instFaithfulSMul : FaithfulSMul Co1 (leechLattice.antipodalPairs 4)
 
 /-! ### The action on the mod-two Leech module -/
 
-/-- The first Conway lattice group's action on the mod-two Leech module `Λ / 2Λ`, induced by
-reduction of lattice isometries modulo two. -/
+/-- The first Conway lattice group's action on the mod-two Leech module $`\Lambda / 2\Lambda`,
+induced by reduction of lattice isometries modulo two. -/
 noncomputable def Co1.reductionHom : Co1 →* Module.End ℤ (QuotSMulTop (2 : ℤ) leechLattice) :=
   QuotientGroup.lift _ (Isometry.reductionHom leechLattice 2)
     ((Isometry.zpowers_neg_le_congruenceSubgroup_two leechLattice).trans_eq
@@ -107,7 +113,7 @@ theorem Co1.reductionHom_mk (e : Co0) :
     Co1.reductionHom (e : Co1) = Isometry.reductionHom leechLattice 2 e :=
   QuotientGroup.lift_mk _ _ e
 
-/-- The action of the first Conway lattice group on `Λ / 2Λ` is faithful. -/
+/-- The action of the first Conway lattice group on $`\Lambda / 2\Lambda` is faithful. -/
 theorem Co1.reductionHom_injective : Function.Injective Co1.reductionHom :=
   (QuotientGroup.injective_lift_iff _ _ _).mpr <|
     congruenceSubgroup_two_leechLattice.symm.trans (Isometry.ker_reductionHom leechLattice 2).symm
@@ -117,32 +123,35 @@ noncomputable instance Co1.instDistribMulActionModTwo :
     DistribMulAction Co1 (QuotSMulTop (2 : ℤ) leechLattice) :=
   DistribMulAction.compHom _ Co1.reductionHom
 
-/-- The Conway action on `Λ / 2Λ` is given by the mod-two representation. -/
+/-- The Conway action on $`\Lambda / 2\Lambda` is given by the mod-two representation. -/
 theorem Co1.smul_modTwo_def (g : Co1) (c : QuotSMulTop (2 : ℤ) leechLattice) :
     g • c = Co1.reductionHom g c := (rfl)
 
-/-- A quotient representative acts on `Λ / 2Λ` by the reduction of its lattice isometry. -/
+/-- A quotient representative acts on $`\Lambda / 2\Lambda` by the reduction of its lattice
+isometry. -/
 @[simp]
 theorem Co1.mk_smul_modTwo (e : Co0) (c : QuotSMulTop (2 : ℤ) leechLattice) :
     (e : Co1) • c = Isometry.reductionHom leechLattice 2 e c := by
   rw [Co1.smul_modTwo_def, Co1.reductionHom_mk]
 
-/-- The action of the first Conway lattice group on `Λ / 2Λ` preserves the type-2 classes. -/
+/-- The action of the first Conway lattice group on $`\Lambda / 2\Lambda` preserves the type-2
+classes. -/
 @[simp]
 theorem Co1.smul_mem_normClassesModTwo_four_iff (g : Co1) (c : QuotSMulTop (2 : ℤ) leechLattice) :
     g • c ∈ leechLattice.normClassesModTwo 4 ↔ c ∈ leechLattice.normClassesModTwo 4 := by
   induction g using QuotientGroup.induction_on with
   | H e => rw [Co1.mk_smul_modTwo, Isometry.reductionHom_mem_normClassesModTwo_iff]
 
-/-- The action of the first Conway lattice group on `Λ / 2Λ` is faithful. -/
+/-- The action of the first Conway lattice group on $`\Lambda / 2\Lambda` is faithful. -/
 instance Co1.instFaithfulSMulModTwo : FaithfulSMul Co1 (QuotSMulTop (2 : ℤ) leechLattice) where
   eq_of_smul_eq_smul h := Co1.reductionHom_injective (LinearMap.ext h)
 
 /-! ### The action by isometries of the mod-two quadratic form -/
 
-/-- The first Conway lattice group acts on `Λ / 2Λ` by isometries of the quadratic form
-`Q₂(x mod 2Λ) = B(x, x) / 2 mod 2` over `ZMod 2`: the homomorphism from `Co1` to the orthogonal
-group of `Q₂` induced by reduction of lattice isometries modulo two. -/
+/-- The first Conway lattice group acts on $`\Lambda / 2\Lambda` by isometries of the quadratic form
+$`Q_2(x \bmod 2\Lambda) = B(x, x) / 2 \bmod 2` over {lean}`ZMod 2`: the homomorphism from
+{name}`Co1` to the orthogonal group of $`Q_2` induced by reduction of lattice isometries modulo two.
+-/
 noncomputable def Co1.reductionModTwoHom : Co1 →* QuadraticMap.orthogonalGroup
     (leechLattice.quadraticForm isEven_leechLattice).reduceModTwo :=
   QuotientGroup.lift _ (Isometry.reductionModTwoHom isEven_leechLattice)
@@ -156,8 +165,8 @@ theorem Co1.reductionModTwoHom_mk (e : Co0) :
     Co1.reductionModTwoHom (e : Co1) = Isometry.reductionModTwoHom isEven_leechLattice e :=
   QuotientGroup.lift_mk _ _ e
 
-/-- The orthogonal transformation of `Λ / 2Λ` attached to an element of the first Conway lattice
-group is its action on `Λ / 2Λ`. -/
+/-- The orthogonal transformation of $`\Lambda / 2\Lambda` attached to an element of the first
+Conway lattice group is its action on $`\Lambda / 2\Lambda`. -/
 @[simp]
 theorem Co1.coe_reductionModTwoHom_apply (g : Co1) (c : QuotSMulTop (2 : ℤ) leechLattice) :
     (Co1.reductionModTwoHom g :
@@ -166,16 +175,16 @@ theorem Co1.coe_reductionModTwoHom_apply (g : Co1) (c : QuotSMulTop (2 : ℤ) le
   | H e =>
     rw [Co1.reductionModTwoHom_mk, Isometry.coe_reductionModTwoHom_apply, Co1.mk_smul_modTwo]
 
-/-- **The first Conway lattice group embeds in the orthogonal group of `Λ / 2Λ`.** Only identity
-and negation act trivially on `Λ / 2Λ`, so the action of `Co1` by isometries of the mod-two
-quadratic form is faithful. -/
+/-- *The first Conway lattice group embeds in the orthogonal group of $`\Lambda / 2\Lambda`.* Only
+identity and negation act trivially on $`\Lambda / 2\Lambda`, so the action of {name}`Co1` by
+isometries of the mod-two quadratic form is faithful. -/
 theorem Co1.reductionModTwoHom_injective : Function.Injective Co1.reductionModTwoHom :=
   (QuotientGroup.injective_lift_iff _ _ _).mpr <|
     congruenceSubgroup_two_leechLattice.symm.trans
       (Isometry.ker_reductionModTwoHom isEven_leechLattice).symm
 
-/-- The action of the first Conway lattice group on `Λ / 2Λ` preserves the quadratic form
-`B(x, x) / 2` modulo two. -/
+/-- The action of the first Conway lattice group on $`\Lambda / 2\Lambda` preserves the quadratic
+form $`B(x, x) / 2` modulo two. -/
 @[simp]
 theorem Co1.reduceModTwo_quadraticForm_smul (g : Co1) (c : QuotSMulTop (2 : ℤ) leechLattice) :
     (leechLattice.quadraticForm isEven_leechLattice).reduceModTwo (g • c) =
@@ -183,8 +192,8 @@ theorem Co1.reduceModTwo_quadraticForm_smul (g : Co1) (c : QuotSMulTop (2 : ℤ)
   rw [← Co1.coe_reductionModTwoHom_apply]
   exact QuadraticMap.mem_orthogonalGroup_iff.mp (Co1.reductionModTwoHom g).property c
 
-/-- The action of the first Conway lattice group on `Λ / 2Λ` preserves the polar form of the
-quadratic form `B(x, x) / 2` modulo two, which is the reduction of `B`. -/
+/-- The action of the first Conway lattice group on $`\Lambda / 2\Lambda` preserves the polar form
+of the quadratic form $`B(x, x) / 2` modulo two, which is the reduction of $`B`. -/
 @[simp]
 theorem Co1.polar_reduceModTwo_quadraticForm_smul_smul (g : Co1)
     (c d : QuotSMulTop (2 : ℤ) leechLattice) :
@@ -194,8 +203,8 @@ theorem Co1.polar_reduceModTwo_quadraticForm_smul_smul (g : Co1)
   rw [← Co1.coe_reductionModTwoHom_apply, ← Co1.coe_reductionModTwoHom_apply]
   exact QuadraticMap.polar_apply_of_mem_orthogonalGroup (Co1.reductionModTwoHom g).property c d
 
-/-- The action of the first Conway lattice group on `Λ / 2Λ` commutes with the scalars of
-`ZMod 2`, so it is a linear representation over `ZMod 2`. -/
+/-- The action of the first Conway lattice group on $`\Lambda / 2\Lambda` commutes with the scalars
+of {lean}`ZMod 2`, so it is a linear representation over {lean}`ZMod 2`. -/
 instance Co1.instSMulCommClassModTwo :
     SMulCommClass Co1 (ZMod 2) (QuotSMulTop (2 : ℤ) leechLattice) where
   smul_comm g a c := by
@@ -212,8 +221,8 @@ theorem Co1.coe_leechAntipodalPairsEquivModTwo_smul (g : Co1)
     rw [Co1.mk_smul, Co1.mk_smul_modTwo, Isometry.antipodalPairsHom_apply]
     exact coe_leechAntipodalPairsEquivModTwo_antipodalPairsEquiv e p
 
-/-- A minimal pair and its type-2 class in `Λ / 2Λ` have the same stabilizer in the first Conway
-lattice group. -/
+/-- A minimal pair and its type-2 class in $`\Lambda / 2\Lambda` have the same stabilizer in the
+first Conway lattice group. -/
 theorem Co1.stabilizer_leechAntipodalPairsEquivModTwo (p : leechLattice.antipodalPairs 4) :
     MulAction.stabilizer Co1
         (leechAntipodalPairsEquivModTwo p : QuotSMulTop (2 : ℤ) leechLattice) =

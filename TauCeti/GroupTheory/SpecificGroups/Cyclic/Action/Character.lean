@@ -7,36 +7,45 @@ module
 
 public import Mathlib.Data.ZMod.Aut
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character of an action on a cyclic group
 
-Let a group `G` act by additive automorphisms on a cyclic group `A` of order `n`. Every
-automorphism of `A` is multiplication by a unit of `ℤ/n`, so the action is recorded by a character
+Let a group $`G` act by additive automorphisms on a cyclic group $`A` of order $`n`. Every
+automorphism of $`A` is multiplication by a unit of $`\mathbb{Z}/n`, so the action is recorded by a
+character
 
-```text
+```
 TauCeti.cyclicActionCharacter hA : G →* (ZMod n)ˣ,      g • a = χ(g) • a,
 ```
 
-where `hA : Nat.card A = n`. It is Mathlib's identification `ZMod.AddAutEquivUnits` of the
-automorphisms of `ℤ/n` with `(ℤ/n)ˣ`, read on `A` through an isomorphism `A ≃+ ℤ/n`; no generator
-of `A` is singled out, as the defining equation `TauCeti.smul_eq_cyclicActionCharacter_nsmul` shows.
-The kernel of the character is the kernel of the action (`TauCeti.ker_cyclicActionCharacter`).
+where $`hA`, a proof of {forward_lean (ns := TauCeti)}`Nat.card A = n`. It is Mathlib's
+identification {name}`ZMod.AddAutEquivUnits` of the automorphisms of $`\mathbb{Z}/n` with
+$`(\mathbb{Z}/n)^x`, read on $`A` through an isomorphism $`A \simeq_{+} \mathbb{Z}/n`; no generator
+of $`A` is singled out, as the defining equation
+{forward}`TauCeti.smul_eq_cyclicActionCharacter_nsmul` shows. The kernel of the character is the
+kernel of the action ({forward}`TauCeti.ker_cyclicActionCharacter`).
 
-A Galois group acting on the `n`-th roots of unity, or on a Galois-stable cyclic subgroup of the
+A Galois group acting on the $`n`-th roots of unity, or on a Galois-stable cyclic subgroup of the
 torsion of an elliptic curve and on the quotient by it, is an instance; the characters of these
 actions are the Galois characters of number theory.
 
 ## Main definitions
 
-* `TauCeti.cyclicActionCharacter`: the character by which `G` acts on a cyclic group of order `n`.
+* {forward}`TauCeti.cyclicActionCharacter`: the character by which $`G` acts on a cyclic group of
+  order $`n`.
 
 ## Main results
 
-* `TauCeti.smul_eq_cyclicActionCharacter_nsmul`: `g • a = χ(g) • a` for every `a`, `n ≠ 0`.
-* `TauCeti.cyclicActionCharacter_eq_of_smul_eq`: the value is read off any element of order `n`.
-* `TauCeti.ker_cyclicActionCharacter`, `TauCeti.cyclicActionCharacter_eq_one_iff`: the kernel of the
-  character is the kernel of the action.
+* {forward}`TauCeti.smul_eq_cyclicActionCharacter_nsmul`: $`g \cdot a = \chi(g) \cdot a` for every
+  $`a`, $`n \ne 0`.
+* {forward}`TauCeti.cyclicActionCharacter_eq_of_smul_eq`: the value is read off any element of order
+  $`n`.
+* {forward}`TauCeti.ker_cyclicActionCharacter`, {forward}`TauCeti.cyclicActionCharacter_eq_one_iff`:
+  the kernel of the character is the kernel of the action.
 -/
 
 public section
@@ -46,15 +55,17 @@ namespace TauCeti
 variable {G : Type*} [Group G] {A : Type*} [AddGroup A] [DistribMulAction G A] [IsAddCyclic A]
   {n : ℕ}
 
-/-- **The character of an action on a cyclic group.** If `G` acts by additive automorphisms on a
-cyclic group `A` with `n` elements, each `g` acts as multiplication by a unit `χ(g)` of `ℤ/n`
-(`TauCeti.smul_eq_cyclicActionCharacter_nsmul`). It is `DistribMulAction.toAddAut` followed by
-Mathlib's `ZMod.AddAutEquivUnits`, transported along an isomorphism `A ≃+ ℤ/n`. -/
+/-- *The character of an action on a cyclic group.* If {lean}`G` acts by additive automorphisms on a
+cyclic group {lean}`A` with {lean}`n` elements, each $`g` acts as multiplication by a unit
+$`\chi(g)` of $`\mathbb{Z}/n` ({forward}`TauCeti.smul_eq_cyclicActionCharacter_nsmul`). It is
+{name}`DistribMulAction.toAddAut` followed by Mathlib's {name}`ZMod.AddAutEquivUnits`, transported
+along an isomorphism $`A \simeq_{+} \mathbb{Z}/n`. -/
 noncomputable def cyclicActionCharacter (hA : Nat.card A = n) : G →* (ZMod n)ˣ :=
   ((AddAut.congr (addEquivOfAddCyclicCardEq (hA.trans (Nat.card_zmod n).symm))).trans
     (ZMod.AddAutEquivUnits n)).toMultiplicativeLeft.toMonoidHom.comp (DistribMulAction.toAddAut G A)
 
-/-- The value of the character, through the isomorphism `A ≃+ ℤ/n` used to define it. -/
+/-- The value of the character, through the isomorphism $`A \simeq_{+} \mathbb{Z}/n` used to define
+it. -/
 private theorem coe_cyclicActionCharacter (hA : Nat.card A = n) (g : G) :
     ((cyclicActionCharacter hA g : (ZMod n)ˣ) : ZMod n) =
       addEquivOfAddCyclicCardEq (hA.trans (Nat.card_zmod n).symm)
@@ -67,8 +78,8 @@ private theorem coe_cyclicActionCharacter (hA : Nat.card A = n) (g : G) :
   -- definition of `DistribMulAction.toAddAut`, for which Mathlib has no rewrite lemma.
   rfl
 
-/-- **The defining equation of the character**: `g` acts on `A` as multiplication by the
-representative of `χ(g)`. -/
+/-- *The defining equation of the character*: {lean}`g` acts on {lean}`A` as multiplication by the
+representative of $`\chi(g)`. -/
 theorem smul_eq_cyclicActionCharacter_nsmul [NeZero n] (hA : Nat.card A = n) (g : G) (a : A) :
     g • a = ((cyclicActionCharacter hA g : (ZMod n)ˣ) : ZMod n).val • a := by
   rw [coe_cyclicActionCharacter]
@@ -82,8 +93,9 @@ theorem smul_eq_cyclicActionCharacter_nsmul [NeZero n] (hA : Nat.card A = n) (g 
     _ = (e (g • e.symm 1)).val • (e a).val • e.symm 1 := smul_comm _ _ _
     _ = (e (g • e.symm 1)).val • a := by rw [← he a]
 
-/-- **The character is read off any element of order `n`**: if `g • a = c • a` for an element `a`
-of order `n` and a unit `c` of `ℤ/n`, then `χ(g) = c`. -/
+/-- *The character is read off any element of order {lean}`n`*: if $`g \cdot a = c \cdot a` for an
+element {lean}`a` of order {lean}`n` and a unit {lean}`c` of $`\mathbb{Z}/n`, then $`\chi(g) = c`.
+-/
 theorem cyclicActionCharacter_eq_of_smul_eq [NeZero n] (hA : Nat.card A = n) {g : G} {a : A}
     (ha : addOrderOf a = n) {c : (ZMod n)ˣ} (h : g • a = (c : ZMod n).val • a) :
     cyclicActionCharacter hA g = c := by
@@ -91,7 +103,7 @@ theorem cyclicActionCharacter_eq_of_smul_eq [NeZero n] (hA : Nat.card A = n) {g 
     ← ZMod.natCast_eq_natCast_iff, ZMod.natCast_zmod_val, ZMod.natCast_zmod_val] at h
   exact Units.ext h
 
-/-- **The kernel of the character is the kernel of the action.** -/
+/-- *The kernel of the character is the kernel of the action.* -/
 theorem ker_cyclicActionCharacter (hA : Nat.card A = n) :
     (cyclicActionCharacter (G := G) hA).ker = (MulAction.toPermHom G A).ker := by
   rw [cyclicActionCharacter, MonoidHom.ker_comp_of_injective _ _ (MulEquiv.injective _)]
@@ -105,7 +117,7 @@ theorem ker_cyclicActionCharacter (hA : Nat.card A = n) :
   · intro h
     exact Multiplicative.toAdd.injective (AddEquiv.ext h)
 
-/-- The character is trivial at `g` exactly when `g` acts trivially on `A`. -/
+/-- The character is trivial at {lean}`g` exactly when {lean}`g` acts trivially on {lean}`A`. -/
 theorem cyclicActionCharacter_eq_one_iff (hA : Nat.card A = n) {g : G} :
     cyclicActionCharacter hA g = 1 ↔ ∀ a : A, g • a = a := by
   rw [← MonoidHom.mem_ker, ker_cyclicActionCharacter, MonoidHom.mem_ker, Equiv.ext_iff]

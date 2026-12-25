@@ -7,64 +7,70 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.MinimalVectors
 import TauCeti.Algebra.Ring.Int.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Co₀` on pairs of minimal vectors of the Leech lattice
+# $`\operatorname{Co}_0` on pairs of minimal vectors of the Leech lattice
 
-The minimal vectors of the Leech lattice `Λ` are its `196560` vectors of norm `4`. Two of them
-have inner product `0`, `±1`, `±2` or `±4`, and the inner product `4` occurs only for equal
-vectors. This file proves that the inner product is the only invariant of an ordered pair of
-minimal vectors under `Co₀ = Aut(Λ)`: two pairs `(x, y)` and `(x', y')` of minimal vectors are
-carried to each other by an isometry of `Λ` exactly when `⟨x, y⟩ = ⟨x', y'⟩`.
+The minimal vectors of the Leech lattice $`\Lambda` are its $`196560` vectors of norm $`4`. Two of
+them have inner product $`0`, $`\pm1`, $`\pm2` or $`\pm4`, and the inner product $`4` occurs only
+for equal vectors. This file proves that the inner product is the only invariant of an ordered pair
+of minimal vectors under $`\operatorname{Co}_0 = \operatorname{Aut}(\Lambda)`: two pairs $`(x, y)`
+and $`(x', y')` of minimal vectors are carried to each other by an isometry of $`\Lambda` exactly
+when $`\langle x, y\rangle = \langle x', y'\rangle`.
 
-In Conway's terminology a pair of minimal vectors `x`, `y` with inner product `2`, `1` or `0`
-spans a triangle `0, x, y` of type `222`, `322` or `422`, the third side `x - y` having norm `4`,
-`6` or `8`. So `Co₀` is transitive on the triangles of each of these three types based at the
-origin. Classically, for a fixed minimal vector `x` the numbers of minimal vectors `y` with inner
-product `2`, `1` and `0` are `4600`, `47104` and `93150`, and the pointwise stabilizers of the
-three triangles are `U₆(2)`, the McLaughlin group and `2¹⁰ : M₂₂`. Neither the counts nor these
-identifications are proved here.
+In Conway's terminology a pair of minimal vectors $`x`, $`y` with inner product $`2`, $`1` or $`0`
+spans a triangle $`0, x, y` of type $`222`, $`322` or $`422`, the third side $`x - y` having norm
+$`4`, $`6` or $`8`. So $`\operatorname{Co}_0` is transitive on the triangles of each of these three
+types based at the origin. Classically, for a fixed minimal vector $`x` the numbers of minimal
+vectors $`y` with inner product $`2`, $`1` and $`0` are $`4600`, $`47104` and $`93150`, and the
+pointwise stabilizers of the three triangles are $`U_6(2)`, the McLaughlin group and
+$`2^{10} : M_{22}`. Neither the counts nor these identifications are proved here.
 
 ## Proof
 
-Since `Co₀` is transitive on the minimal vectors
-(`TauCeti.Sporadic.Co0.exists_apply_eq_of_mem_vectorsOfNorm_four`), it suffices to show that the
-stabilizer of `x = 2e₀ + 2e₁`, the vector `(4, 4, 0, …, 0)` in the congruence coordinates
-`x = b / 2`, is transitive on the minimal vectors `y = b / 2` with a given value of
-`⟨x, y⟩ = (b₀ + b₁) / 2`. Negating both vectors, the inner product may be taken nonnegative. The
-stabilizer contains
+Since $`\operatorname{Co}_0` is transitive on the minimal vectors
+({name}`TauCeti.Sporadic.Co0.exists_apply_eq_of_mem_vectorsOfNorm_four`), it suffices to show that
+the stabilizer of $`x = 2e_0 + 2e_1`, the vector $`(4, 4, 0, \ldots, 0)` in the congruence
+coordinates $`x = b / 2`, is transitive on the minimal vectors $`y = b / 2` with a given value of
+$`\langle x, y\rangle = (b_0 + b_1) / 2`. Negating both vectors, the inner product may be taken
+nonnegative. The stabilizer contains
 
-* the elements of the monomial subgroup `2¹² : M₂₄` fixing `x`, among them, by the
+* the elements of the monomial subgroup $`2^{12} : M_{24}` fixing $`x`, among them, by the
   5-transitivity of the automorphism group of the Golay code, elements moving any two coordinates
-  other than `0` and `1` to `2` and `3` with prescribed signs, and an element exchanging `0` and
-  `1`;
-* the conjugate of Conway's isometry `ξ` of the standard sextet by the coordinate permutation
-  exchanging `0, 1` with `2, 3`. On its negated tetrad `{0, 1, 2, 3}` the isometry `ξ` replaces
-  the coordinate `vᵢ` by `(v₀ + v₁ + v₂ + v₃) / 2 - vᵢ`.
+  other than $`0` and $`1` to $`2` and $`3` with prescribed signs, and an element exchanging $`0`
+  and $`1`;
+* the conjugate of Conway's isometry $`\xi` of the standard sextet by the coordinate permutation
+  exchanging $`0, 1` with $`2, 3`. On its negated tetrad $`\{0, 1, 2, 3\}` the isometry $`\xi`
+  replaces the coordinate $`v_i` by $`(v_0 + v_1 + v_2 + v_3) / 2 - v_i`.
 
 Each minimal vector with a given inner product is brought by a chain of such isometries to one
-canonical vector: `2e₀ + 2e₂` for the inner product `2`, the vector `(3, -1, …, -1) / 2` for the
-inner product `1`, and `2e₀ - 2e₁` for the inner product `0`. The chain is found from the
-coordinates `(b₀, b₁)` and the shape of the vector, `(±4², 0²²)`, `(±2⁸, 0¹⁶)` or `(∓3, ±1²³)`.
-For example a vector with `(b₀, b₁) = (2, 2)` has the second shape; with two further points of
-its octad moved to `2`, `3` with the signs making the coordinates `(2, 2, 2, -2)`, the conjugate
-of `ξ` gives the coordinates `(0, 4)` at `0`, `1`, so the image is `2e₁ ± 2eⱼ`, which the
-monomial subgroup carries to `2e₀ + 2e₂`.
+canonical vector: $`2e_0 + 2e_2` for the inner product $`2`, the vector $`(3, -1, \ldots, -1) / 2`
+for the inner product $`1`, and $`2e_0 - 2e_1` for the inner product $`0`. The chain is found from
+the coordinates $`(b_0, b_1)` and the shape of the vector, $`(\pm4^2, 0^{22})`, $`(\pm2^8, 0^{16})`
+or $`(\mp3, \pm1^{23})`. For example a vector with $`(b_0, b_1) = (2, 2)` has the second shape; with
+two further points of its octad moved to $`2`, $`3` with the signs making the coordinates
+$`(2, 2, 2, -2)`, the conjugate of $`\xi` gives the coordinates $`(0, 4)` at $`0`, $`1`, so the
+image is $`2e_1 \pm 2e_j`, which the monomial subgroup carries to $`2e_0 + 2e_2`.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Co0.exists_apply_eq_and_apply_eq_of_integralForm_eq`: `Co₀` is transitive on
-  the ordered pairs of minimal vectors with a given inner product.
-* `TauCeti.Sporadic.Co0.exists_apply_eq_and_apply_eq_iff_integralForm_eq`: the orbits of `Co₀` on
-  the ordered pairs of minimal vectors are the level sets of the inner product.
+* {forward}`TauCeti.Sporadic.Co0.exists_apply_eq_and_apply_eq_of_integralForm_eq`:
+  $`\operatorname{Co}_0` is transitive on the ordered pairs of minimal vectors with a given inner
+  product.
+* {forward}`TauCeti.Sporadic.Co0.exists_apply_eq_and_apply_eq_iff_integralForm_eq`: the orbits of
+  $`\operatorname{Co}_0` on the ordered pairs of minimal vectors are the level sets of the inner
+  product.
 
 ## References
 
-* J. H. Conway, *A group of order 8,315,553,613,086,720,000*, Bull. London Math. Soc. **1**
+* J. H. Conway, _A group of order 8,315,553,613,086,720,000_, Bull. London Math. Soc. *1*
   (1969), 79–88.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, third edition,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, third edition,
   Springer, 1999, Chapter 10, §3.3.
-* R. A. Wilson, *The Finite Simple Groups*, Graduate Texts in Mathematics 251, Springer, 2009,
+* R. A. Wilson, _The Finite Simple Groups_, Graduate Texts in Mathematics 251, Springer, 2009,
   §5.4.
 -/
 
@@ -76,10 +82,10 @@ open IntegralLattice BinaryGolay
 
 namespace Co0
 
-/-! ### Isometries fixing `2e₀ + 2e₁` -/
+/-! ### Isometries fixing $`2e_0 + 2e_1` -/
 
-/-- An isometry of the Leech lattice fixes `2e₀ + 2e₁` as soon as the image has the coordinates
-`2` at `0` and `1`. -/
+/-- An isometry of the Leech lattice fixes $`2e_0 + 2e_1` as soon as the image has the coordinates
+$`2` at $`0` and $`1`. -/
 private theorem apply_leechPairVector_div_two_eq_self (g : Co0)
     (h0 : g (fun k ↦ (leechPairVector 0 1 1 1 k : ℚ) / 2) 0 = 2)
     (h1 : g (fun k ↦ (leechPairVector 0 1 1 1 k : ℚ) / 2) 1 = 2) :
@@ -90,15 +96,16 @@ private theorem apply_leechPairVector_div_two_eq_self (g : Co0)
     (leechPairVector_mem (by decide) 1 1).2]
   norm_num
 
-/-- `MovesTo y c` says that some isometry of the Leech lattice fixing the minimal vector
-`2e₀ + 2e₁` carries `y` to `c`. -/
+/-- {lean}`MovesTo y c` says that some isometry of the Leech lattice fixing the minimal vector
+$`2e_0 + 2e_1` carries {lean}`y` to {lean}`c`. -/
 private def MovesTo (y c : Fin 24 → ℚ) : Prop :=
   ∃ g : Co0, g (fun k ↦ (leechPairVector 0 1 1 1 k : ℚ) / 2) =
         (fun k ↦ (leechPairVector 0 1 1 1 k : ℚ) / 2) ∧ g y = c
 
-/-- To carry a minimal vector `b / 2` to `c` it suffices to carry its image under an isometry
-`g` fixing `2e₀ + 2e₁`, again a minimal vector `b' / 2`, to `c`. The coordinates of `b'` are read
-off from those of the image: a coordinate `n / 2` of the image gives the coordinate `n` of `b'`. -/
+/-- To carry a minimal vector $`b / 2` to {lean}`c` it suffices to carry its image under an isometry
+{lean}`g` fixing $`2e_0 + 2e_1`, again a minimal vector $`b' / 2`, to {lean}`c`. The coordinates of
+$`b'` are read off from those of the image: a coordinate $`n / 2` of the image gives the coordinate
+$`n` of $`b'`. -/
 private theorem MovesTo.of_apply {b : Fin 24 → ℤ} {c : Fin 24 → ℚ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors) (g : Co0)
     (hgx : g (fun k ↦ (leechPairVector 0 1 1 1 k : ℚ) / 2) =
@@ -111,7 +118,7 @@ private theorem MovesTo.of_apply {b : Fin 24 → ℤ} {c : Fin 24 → ℚ}
   obtain ⟨g', hg'x, hg'y⟩ := h b' hb' hb'k
   exact ⟨g' * g, by rw [Isometry.mul_apply, hgx, hg'x], by rw [Isometry.mul_apply, hgb', hg'y]⟩
 
-/-- Two vectors carried to the same vector by isometries fixing `2e₀ + 2e₁` are carried to
+/-- Two vectors carried to the same vector by isometries fixing $`2e_0 + 2e_1` are carried to
 each other by such an isometry. -/
 private theorem MovesTo.exists_apply_eq {y y' c : Fin 24 → ℚ} (h : MovesTo y c)
     (h' : MovesTo y' c) :
@@ -124,8 +131,8 @@ private theorem MovesTo.exists_apply_eq {y y' c : Fin 24 → ℚ} (h : MovesTo y
     exact (congrArg g'.symm hg'x).symm.trans (g'.symm_apply_apply _)
   · rw [Isometry.mul_apply, hgy, ← hg'y, Isometry.inv_apply, Isometry.symm_apply_apply]
 
-/-- An element of the monomial subgroup fixing `2e₀ + 2e₁` and the coordinate `0`, and moving
-the coordinate `j` to the coordinate `2` with the sign `t`. -/
+/-- An element of the monomial subgroup fixing $`2e_0 + 2e_1` and the coordinate $`0`, and moving
+the coordinate {lean}`j` to the coordinate $`2` with the sign {lean}`t`. -/
 private theorem exists_apply_zero_eq_and_apply_two_eq {j : Fin 24} (hj0 : j ≠ 0) (hj1 : j ≠ 1)
     (t : ℤˣ) :
     ∃ g : Co0, g (fun k ↦ (leechPairVector 0 1 1 1 k : ℚ) / 2) =
@@ -145,8 +152,8 @@ private theorem exists_apply_zero_eq_and_apply_two_eq {j : Fin 24} (hj0 : j ≠ 
   · rw [h1]
     norm_num
 
-/-- An element of the monomial subgroup fixing `2e₀ + 2e₁` and exchanging the coordinates `0`
-and `1`. -/
+/-- An element of the monomial subgroup fixing $`2e_0 + 2e_1` and exchanging the coordinates $`0`
+and $`1`. -/
 private theorem exists_apply_zero_eq_apply_one :
     ∃ g : Co0, g (fun k ↦ (leechPairVector 0 1 1 1 k : ℚ) / 2) =
         (fun k ↦ (leechPairVector 0 1 1 1 k : ℚ) / 2) ∧
@@ -161,9 +168,9 @@ private theorem exists_apply_zero_eq_apply_one :
   · rw [h1]
     norm_num
 
-/-- To carry a minimal vector `b / 2` with the coordinates `(m, n)` at `0` and `1`, in congruence
-coordinates, to `c` it suffices to carry every minimal vector with the coordinates `(n, m)` there
-to `c`: exchange the coordinates `0` and `1`. -/
+/-- To carry a minimal vector $`b / 2` with the coordinates $`(m, n)` at $`0` and $`1`, in
+congruence coordinates, to {lean}`c` it suffices to carry every minimal vector with the coordinates
+$`(n, m)` there to {lean}`c`: exchange the coordinates $`0` and $`1`. -/
 private theorem MovesTo.of_swap {b : Fin 24 → ℤ} {c : Fin 24 → ℚ} {m n : ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors)
     (h0 : b 0 = m) (h1 : b 1 = n)
@@ -175,11 +182,11 @@ private theorem MovesTo.of_swap {b : Fin 24 → ℤ} {c : Fin 24 → ℚ} {m n :
   · rw [(hg _).1, h1]
   · rw [(hg _).2, h0]
 
-/-- **Conway's isometry between two monomial elements.** For coordinates `p ≠ q` other than `0`
-and `1` and signs `s`, `t`, move the coordinates `0, 1, p, q` onto the tetrad `{0, 1, 2, 3}` with
-the signs `1, 1, s, t`, apply Conway's isometry of the standard sextet, and exchange the
-coordinates `0, 1` with `2, 3`. The composite fixes `2e₀ + 2e₁`, and its coordinates at
-`0, 1, 2, 3` are those of Conway's isometry on its negated tetrad. -/
+/-- *Conway's isometry between two monomial elements.* For coordinates $`p \ne q` other than $`0`
+and $`1` and signs {lean}`s`, {lean}`t`, move the coordinates $`0, 1, p, q` onto the tetrad
+$`\{0, 1, 2, 3\}` with the signs $`1, 1, s, t`, apply Conway's isometry of the standard sextet, and
+exchange the coordinates $`0, 1` with $`2, 3`. The composite fixes $`2e_0 + 2e_1`, and its
+coordinates at $`0, 1, 2, 3` are those of Conway's isometry on its negated tetrad. -/
 private theorem exists_apply_eq_sextetIsometry {p q : Fin 24} (hp0 : p ≠ 0) (hp1 : p ≠ 1)
     (hq0 : q ≠ 0) (hq1 : q ≠ 1) (hpq : p ≠ q) (s t : ℤˣ) :
     ∃ g : Co0, g (fun k ↦ (leechPairVector 0 1 1 1 k : ℚ) / 2) =
@@ -228,10 +235,10 @@ private theorem exists_apply_eq_sextetIsometry {p q : Fin 24} (hp0 : p ≠ 0) (h
   · rw [(key _).2.1]
     norm_num [hp0, hp1, hq0, hq1]
 
-/-! ### Coordinates and points relative to `0` and `1` -/
+/-! ### Coordinates and points relative to $`0` and $`1` -/
 
-/-- The coordinates at `0` and `1` of a vector of the third shape: one of them is `±3` when it
-is the distinguished coordinate, and the others are `±1`. -/
+/-- The coordinates at $`0` and $`1` of a vector of the third shape: one of them is $`\pm3` when it
+is the distinguished coordinate, and the others are $`\pm1`. -/
 private theorem leechOddVector_zero_one (c : Fin 24 → ZMod 2) (j : Fin 24) :
     (j = 0 ∧ (leechOddVector c j 0 = 3 ∨ leechOddVector c j 0 = -3) ∧
         (leechOddVector c j 1 = 1 ∨ leechOddVector c j 1 = -1)) ∨
@@ -257,7 +264,7 @@ private theorem leechOddVector_zero_one (c : Fin 24 → ZMod 2) (j : Fin 24) :
     have hδ₁' := Int.units_natAbs δ₁
     exact Or.inr (Or.inr ⟨hj0, hj1, by omega, by omega⟩)
 
-/-- An octad has two distinct points other than `0` and `1`. -/
+/-- An octad has two distinct points other than $`0` and $`1`. -/
 private theorem exists_ne_zero_of_hammingNorm_eq_eight {c : Fin 24 → ZMod 2}
     (hc8 : hammingNorm c = 8) :
     ∃ p q : Fin 24, p ≠ 0 ∧ p ≠ 1 ∧ q ≠ 0 ∧ q ≠ 1 ∧ p ≠ q ∧ c p ≠ 0 ∧ c q ≠ 0 := by
@@ -266,7 +273,7 @@ private theorem exists_ne_zero_of_hammingNorm_eq_eight {c : Fin 24 → ZMod 2}
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hp hq
   exact ⟨p, q, hp.1, hp.2, hq.1, hq.2, h⟩
 
-/-- The complement of an octad has two distinct points other than `0` and `1`. -/
+/-- The complement of an octad has two distinct points other than $`0` and $`1`. -/
 private theorem exists_eq_zero_of_hammingNorm_eq_eight {c : Fin 24 → ZMod 2}
     (hc8 : hammingNorm c = 8) :
     ∃ p q : Fin 24, p ≠ 0 ∧ p ≠ 1 ∧ q ≠ 0 ∧ q ≠ 1 ∧ p ≠ q ∧ c p = 0 ∧ c q = 0 := by
@@ -276,16 +283,16 @@ private theorem exists_eq_zero_of_hammingNorm_eq_eight {c : Fin 24 → ZMod 2}
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hp hq
   exact ⟨p, q, hp.1, hp.2, hq.1, hq.2, h⟩
 
-/-- There is a coordinate other than `0`, `1` and a given one. -/
+/-- There is a coordinate other than $`0`, $`1` and a given one. -/
 private theorem exists_ne_zero_ne_one_ne (j : Fin 24) : ∃ r : Fin 24, r ≠ 0 ∧ r ≠ 1 ∧ r ≠ j := by
   obtain ⟨r, -, hr⟩ := Finset.exists_mem_notMem_of_card_lt_card (s := {0, 1, j})
     (t := Finset.univ) (Finset.card_le_three.trans_lt (by simp))
   exact ⟨r, by simpa [not_or] using hr⟩
 
-/-! ### Inner product `2` -/
+/-! ### Inner product $`2` -/
 
-/-- The minimal vectors `2e₀ ± 2eⱼ` are carried to `2e₀ + 2e₂` by an element of the monomial
-subgroup fixing `2e₀ + 2e₁`. -/
+/-- The minimal vectors $`2e_0 \pm 2e_j` are carried to $`2e_0 + 2e_2` by an element of the monomial
+subgroup fixing $`2e_0 + 2e_1`. -/
 private theorem movesTo_of_apply_zero_eq_four {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors)
     (h0 : b 0 = 4) (h1 : b 1 = 0) :
@@ -312,18 +319,18 @@ private theorem movesTo_of_apply_zero_eq_four {b : Fin 24 → ℤ}
     push_cast
     linear_combination 2 * htt
 
-/-- The minimal vectors `2e₁ ± 2eⱼ` are carried to `2e₀ + 2e₂` by an element of the monomial
-subgroup fixing `2e₀ + 2e₁`: exchange the coordinates `0` and `1`. -/
+/-- The minimal vectors $`2e_1 \pm 2e_j` are carried to $`2e_0 + 2e_2` by an element of the monomial
+subgroup fixing $`2e_0 + 2e_1`: exchange the coordinates $`0` and $`1`. -/
 private theorem movesTo_of_apply_one_eq_four {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors)
     (h0 : b 0 = 0) (h1 : b 1 = 4) :
     MovesTo (fun k ↦ (b k : ℚ) / 2) fun k ↦ (leechPairVector 0 2 1 1 k : ℚ) / 2 :=
   MovesTo.of_swap hb h0 h1 fun _ hb' ↦ movesTo_of_apply_zero_eq_four hb'
 
-/-- A minimal vector with the coordinates `(2, 2)` at `0` and `1`, in congruence coordinates,
-is carried to `2e₀ + 2e₂` by an isometry fixing `2e₀ + 2e₁`. It has the second shape. With two
-further points `p`, `q` of its octad moved to `2`, `3` with the signs making the coordinates
-`(2, 2, 2, -2)`, Conway's isometry gives the coordinates `(0, 0, 0, 4)`. -/
+/-- A minimal vector with the coordinates $`(2, 2)` at $`0` and $`1`, in congruence coordinates,
+is carried to $`2e_0 + 2e_2` by an isometry fixing $`2e_0 + 2e_1`. It has the second shape. With two
+further points $`p`, $`q` of its octad moved to $`2`, $`3` with the signs making the coordinates
+$`(2, 2, 2, -2)`, Conway's isometry gives the coordinates $`(0, 0, 0, 4)`. -/
 private theorem movesTo_of_apply_zero_eq_two_of_apply_one_eq_two {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors)
     (h0 : b 0 = 2) (h1 : b 1 = 2) :
@@ -347,10 +354,10 @@ private theorem movesTo_of_apply_zero_eq_two_of_apply_one_eq_two {b : Fin 24 →
     push_cast
     linear_combination hss / 2 + htt / 2
 
-/-- A minimal vector whose coordinates at `0` and `1` add up to `4` and whose coordinates at `2`
-and `3` are `±1`, in congruence coordinates, is carried to `2e₀ + 2e₂` by an isometry fixing
-`2e₀ + 2e₁`. With the signs making the coordinates at `2` and `3` equal to `1`, Conway's isometry
-gives the coordinates `(2, 2)` at `2` and `3`. -/
+/-- A minimal vector whose coordinates at $`0` and $`1` add up to $`4` and whose coordinates at $`2`
+and $`3` are $`\pm1`, in congruence coordinates, is carried to $`2e_0 + 2e_2` by an isometry fixing
+$`2e_0 + 2e_1`. With the signs making the coordinates at $`2` and $`3` equal to $`1`, Conway's
+isometry gives the coordinates $`(2, 2)` at $`2` and $`3`. -/
 private theorem movesTo_of_apply_two_eq_units {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors) (h01 : b 0 + b 1 = 4)
     (s t : ℤˣ) (h2 : b 2 = (s : ℤ)) (h3 : b 3 = (t : ℤ)) :
@@ -369,9 +376,10 @@ private theorem movesTo_of_apply_two_eq_units {b : Fin 24 → ℤ}
     push_cast
     linear_combination h01' / 4 + hss / 4 - htt / 4
 
-/-- **The minimal vectors pairing to `2` with `2e₀ + 2e₁`** are carried to `2e₀ + 2e₂` by
-isometries fixing `2e₀ + 2e₁`. In congruence coordinates `b` the pair `(b₀, b₁)` is `(4, 0)` or
-`(0, 4)` for the first shape, `(2, 2)` for the second, and `(3, 1)` or `(1, 3)` for the third. -/
+/-- *The minimal vectors pairing to $`2` with $`2e_0 + 2e_1`* are carried to $`2e_0 + 2e_2` by
+isometries fixing $`2e_0 + 2e_1`. In congruence coordinates {lean}`b` the pair $`(b_0, b_1)` is
+$`(4, 0)` or $`(0, 4)` for the first shape, $`(2, 2)` for the second, and $`(3, 1)` or $`(1, 3)` for
+the third. -/
 private theorem movesTo_of_add_eq_four {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors) (h01 : b 0 + b 1 = 4) :
     MovesTo (fun k ↦ (b k : ℚ) / 2) fun k ↦ (leechPairVector 0 2 1 1 k : ℚ) / 2 := by
@@ -400,12 +408,12 @@ private theorem movesTo_of_add_eq_four {b : Fin 24 → ℤ}
       (by rcases hj with rfl | rfl <;> decide)
     exact movesTo_of_apply_two_eq_units hb h01 s t hs ht
 
-/-! ### Inner product `1` -/
+/-! ### Inner product $`1` -/
 
-/-- A minimal vector with the coordinates `(3, -1)` at `0` and `1`, in congruence coordinates,
-is carried to `(3, -1, …, -1) / 2` by a sign change fixing `2e₀ + 2e₁`: it is the vector of the
-third shape of a Golay codeword `c` containing `0` and `1`, and the sign change is the one by the
-complement of `c`. -/
+/-- A minimal vector with the coordinates $`(3, -1)` at $`0` and $`1`, in congruence coordinates, is
+carried to $`(3, -1, \ldots, -1) / 2` by a sign change fixing $`2e_0 + 2e_1`: it is the vector of
+the third shape of a Golay codeword $`c` containing $`0` and $`1`, and the sign change is the one by
+the complement of $`c`. -/
 private theorem movesTo_of_apply_zero_eq_three {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors)
     (h0 : b 0 = 3) (h1 : b 1 = -1) :
@@ -445,20 +453,20 @@ private theorem movesTo_of_apply_zero_eq_three {b : Fin 24 → ℤ}
       norm_num [h, hk, ZMod.val_one]
     · simp [h, h2, ZMod.val_one]
 
-/-- A minimal vector with the coordinates `(-1, 3)` at `0` and `1`, in congruence coordinates,
-is carried to `(3, -1, …, -1) / 2` by an isometry fixing `2e₀ + 2e₁`: exchange the coordinates
-`0` and `1`. -/
+/-- A minimal vector with the coordinates $`(-1, 3)` at $`0` and $`1`, in congruence coordinates, is
+carried to $`(3, -1, \ldots, -1) / 2` by an isometry fixing $`2e_0 + 2e_1`: exchange the coordinates
+$`0` and $`1`. -/
 private theorem movesTo_of_apply_one_eq_three {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors)
     (h0 : b 0 = -1) (h1 : b 1 = 3) :
     MovesTo (fun k ↦ (b k : ℚ) / 2) fun k ↦ (leechOddVector 1 0 k : ℚ) / 2 :=
   MovesTo.of_swap hb h0 h1 fun _ hb' ↦ movesTo_of_apply_zero_eq_three hb'
 
-/-- A minimal vector with the coordinates `(1, 1)` at `0` and `1`, in congruence coordinates,
-is carried to `(3, -1, …, -1) / 2` by an isometry fixing `2e₀ + 2e₁`. It has the third shape,
-with distinguished coordinate `j`. With `j` and a further point moved to `2`, `3` with the signs
-making the coordinates `(1, 1, -3, 1)`, Conway's isometry gives the coordinates
-`(-1, -1, 3, -1)`. -/
+/-- A minimal vector with the coordinates $`(1, 1)` at $`0` and $`1`, in congruence coordinates, is
+carried to $`(3, -1, \ldots, -1) / 2` by an isometry fixing $`2e_0 + 2e_1`. It has the third shape,
+with distinguished coordinate $`j`. With $`j` and a further point moved to $`2`, $`3` with the signs
+making the coordinates $`(1, 1, -3, 1)`, Conway's isometry gives the coordinates $`(-1, -1, 3, -1)`.
+-/
 private theorem movesTo_of_apply_zero_eq_one_of_apply_one_eq_one {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors)
     (h0 : b 0 = 1) (h1 : b 1 = 1) :
@@ -483,9 +491,9 @@ private theorem movesTo_of_apply_zero_eq_one_of_apply_one_eq_one {b : Fin 24 →
     push_cast
     linear_combination -3 / 4 * hss - 1 / 4 * htt
 
-/-- A minimal vector of the second shape pairing to `1` with `2e₀ + 2e₁` is carried to
-`(3, -1, …, -1) / 2` by an isometry fixing `2e₀ + 2e₁`. With two points off its octad moved to
-`2`, `3`, Conway's isometry gives the coordinates `(1, 1)` at `2` and `3`. -/
+/-- A minimal vector of the second shape pairing to $`1` with $`2e_0 + 2e_1` is carried to
+$`(3, -1, \ldots, -1) / 2` by an isometry fixing $`2e_0 + 2e_1`. With two points off its octad moved
+to $`2`, $`3`, Conway's isometry gives the coordinates $`(1, 1)` at $`2` and $`3`. -/
 private theorem movesTo_of_leechOctadVector_of_add_eq_two {c d : Fin 24 → ZMod 2}
     (hb : leechOctadVector c d ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors)
     (hc8 : hammingNorm c = 8) (h01 : leechOctadVector c d 0 + leechOctadVector c d 1 = 2) :
@@ -506,10 +514,10 @@ private theorem movesTo_of_leechOctadVector_of_add_eq_two {c d : Fin 24 → ZMod
     push_cast
     linear_combination h01' / 4
 
-/-- **The minimal vectors pairing to `1` with `2e₀ + 2e₁`** are carried to
-`(3, -1, …, -1) / 2` by isometries fixing `2e₀ + 2e₁`. In congruence coordinates `b` the pair
-`(b₀, b₁)` is `(2, 0)` or `(0, 2)` for the second shape and `(3, -1)`, `(-1, 3)` or `(1, 1)` for
-the third; the first shape does not occur. -/
+/-- *The minimal vectors pairing to $`1` with $`2e_0 + 2e_1`* are carried to
+$`(3, -1, \ldots, -1) / 2` by isometries fixing $`2e_0 + 2e_1`. In congruence coordinates {lean}`b`
+the pair $`(b_0, b_1)` is $`(2, 0)` or $`(0, 2)` for the second shape and $`(3, -1)`, $`(-1, 3)` or
+$`(1, 1)` for the third; the first shape does not occur. -/
 private theorem movesTo_of_add_eq_two {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors) (h01 : b 0 + b 1 = 2) :
     MovesTo (fun k ↦ (b k : ℚ) / 2) fun k ↦ (leechOddVector 1 0 k : ℚ) / 2 := by
@@ -527,10 +535,10 @@ private theorem movesTo_of_add_eq_two {b : Fin 24 → ℤ}
     · exact movesTo_of_apply_one_eq_three hb (by omega) (by omega)
     · exact movesTo_of_apply_zero_eq_one_of_apply_one_eq_one hb (by omega) (by omega)
 
-/-! ### Inner product `0` -/
+/-! ### Inner product $`0` -/
 
-/-- A minimal vector with the coordinates `(4, -4)` at `0` and `1`, in congruence coordinates,
-is `2e₀ - 2e₁`. -/
+/-- A minimal vector with the coordinates $`(4, -4)` at $`0` and $`1`, in congruence coordinates,
+is $`2e_0 - 2e_1`. -/
 private theorem movesTo_of_apply_zero_eq_four_of_apply_one_eq_neg_four {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors)
     (h0 : b 0 = 4) (h1 : b 1 = -4) :
@@ -540,19 +548,19 @@ private theorem movesTo_of_apply_zero_eq_four_of_apply_one_eq_neg_four {b : Fin 
     exact eq_leechPairVector_div_two (leechLattice_norm_intCast_div_two_eq_four hb) (by decide)
       (by norm_num [h0]) (by norm_num [h1])⟩
 
-/-- A minimal vector with the coordinates `(-4, 4)` at `0` and `1`, in congruence coordinates,
-is carried to `2e₀ - 2e₁` by an isometry fixing `2e₀ + 2e₁`: exchange the coordinates `0` and
-`1`. -/
+/-- A minimal vector with the coordinates $`(-4, 4)` at $`0` and $`1`, in congruence coordinates,
+is carried to $`2e_0 - 2e_1` by an isometry fixing $`2e_0 + 2e_1`: exchange the coordinates $`0` and
+$`1`. -/
 private theorem movesTo_of_apply_zero_eq_neg_four_of_apply_one_eq_four {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors)
     (h0 : b 0 = -4) (h1 : b 1 = 4) :
     MovesTo (fun k ↦ (b k : ℚ) / 2) fun k ↦ (leechPairVector 0 1 1 (-1) k : ℚ) / 2 :=
   MovesTo.of_swap hb h0 h1 fun _ hb' ↦ movesTo_of_apply_zero_eq_four_of_apply_one_eq_neg_four hb'
 
-/-- A minimal vector of the first shape vanishing at `0` and `1` is carried to `2e₀ - 2e₁` by an
-isometry fixing `2e₀ + 2e₁`. It is `2s eᵢ + 2t eⱼ` with `i`, `j` other than `0` and `1`. With
-`i`, `j` moved to `2`, `3` with the signs making the coordinates `(0, 0, -4, 4)`, Conway's
-isometry gives the coordinates `(0, 0, 4, -4)`. -/
+/-- A minimal vector of the first shape vanishing at $`0` and $`1` is carried to $`2e_0 - 2e_1` by
+an isometry fixing $`2e_0 + 2e_1`. It is $`2s e_i + 2t e_j` with $`i`, $`j` other than $`0` and
+$`1`. With $`i`, $`j` moved to $`2`, $`3` with the signs making the coordinates $`(0, 0, -4, 4)`,
+Conway's isometry gives the coordinates $`(0, 0, 4, -4)`. -/
 private theorem movesTo_of_mem_leechPairVectors_of_apply_zero_eq_zero {b : Fin 24 → ℤ}
     (hp : b ∈ leechPairVectors) (h0 : b 0 = 0) (h1 : b 1 = 0) :
     MovesTo (fun k ↦ (b k : ℚ) / 2) fun k ↦ (leechPairVector 0 1 1 (-1) k : ℚ) / 2 := by
@@ -586,10 +594,10 @@ private theorem movesTo_of_mem_leechPairVectors_of_apply_zero_eq_zero {b : Fin 2
     push_cast
     linear_combination -hss - htt
 
-/-- A minimal vector with the coordinates `(2, -2)` at `0` and `1`, in congruence coordinates,
-is carried to `2e₀ - 2e₁` by an isometry fixing `2e₀ + 2e₁`. It has the second shape. With two
-further points of its octad moved to `2`, `3` with the signs making the coordinates
-`(2, -2, 2, 2)`, Conway's isometry gives the coordinates `(0, 4, 0, 0)`, so the image has the
+/-- A minimal vector with the coordinates $`(2, -2)` at $`0` and $`1`, in congruence coordinates,
+is carried to $`2e_0 - 2e_1` by an isometry fixing $`2e_0 + 2e_1`. It has the second shape. With two
+further points of its octad moved to $`2`, $`3` with the signs making the coordinates
+$`(2, -2, 2, 2)`, Conway's isometry gives the coordinates $`(0, 4, 0, 0)`, so the image has the
 first shape. -/
 private theorem movesTo_of_apply_zero_eq_two_of_apply_one_eq_neg_two {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors)
@@ -621,19 +629,19 @@ private theorem movesTo_of_apply_zero_eq_two_of_apply_one_eq_neg_two {b : Fin 24
     push_cast
     linear_combination hss / 2 - htt / 2
 
-/-- A minimal vector with the coordinates `(-2, 2)` at `0` and `1`, in congruence coordinates,
-is carried to `2e₀ - 2e₁` by an isometry fixing `2e₀ + 2e₁`: exchange the coordinates `0` and
-`1`. -/
+/-- A minimal vector with the coordinates $`(-2, 2)` at $`0` and $`1`, in congruence coordinates,
+is carried to $`2e_0 - 2e_1` by an isometry fixing $`2e_0 + 2e_1`: exchange the coordinates $`0` and
+$`1`. -/
 private theorem movesTo_of_apply_zero_eq_neg_two_of_apply_one_eq_two {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors)
     (h0 : b 0 = -2) (h1 : b 1 = 2) :
     MovesTo (fun k ↦ (b k : ℚ) / 2) fun k ↦ (leechPairVector 0 1 1 (-1) k : ℚ) / 2 :=
   MovesTo.of_swap hb h0 h1 fun _ hb' ↦ movesTo_of_apply_zero_eq_two_of_apply_one_eq_neg_two hb'
 
-/-- A minimal vector of the second shape vanishing at `0` and `1` is carried to `2e₀ - 2e₁` by
-an isometry fixing `2e₀ + 2e₁`. With two points of its octad moved to `2`, `3` with the signs
-making the coordinates `(0, 0, -2, 2)`, Conway's isometry gives the coordinates
-`(0, 0, 2, -2)`. -/
+/-- A minimal vector of the second shape vanishing at $`0` and $`1` is carried to $`2e_0 - 2e_1` by
+an isometry fixing $`2e_0 + 2e_1`. With two points of its octad moved to $`2`, $`3` with the signs
+making the coordinates $`(0, 0, -2, 2)`, Conway's isometry gives the coordinates
+$`(0, 0, 2, -2)`. -/
 private theorem movesTo_of_leechOctadVector_of_apply_zero_eq_zero {c d : Fin 24 → ZMod 2}
     (hb : leechOctadVector c d ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors)
     (hc8 : hammingNorm c = 8) (h0 : leechOctadVector c d 0 = 0)
@@ -656,10 +664,10 @@ private theorem movesTo_of_leechOctadVector_of_apply_zero_eq_zero {c d : Fin 24 
     push_cast
     linear_combination -hss / 2 - htt / 2
 
-/-- A minimal vector of the third shape pairing to `0` with `2e₀ + 2e₁` is carried to
-`2e₀ - 2e₁` by an isometry fixing `2e₀ + 2e₁`. With its distinguished coordinate `j` and a
-further point moved to `2`, `3` with the signs making the coordinates `(-3, 1)` there, Conway's
-isometry gives the coordinates `(2, -2)` at `2`, `3`. -/
+/-- A minimal vector of the third shape pairing to $`0` with $`2e_0 + 2e_1` is carried to
+$`2e_0 - 2e_1` by an isometry fixing $`2e_0 + 2e_1`. With its distinguished coordinate {lean}`j` and
+a further point moved to $`2`, $`3` with the signs making the coordinates $`(-3, 1)` there, Conway's
+isometry gives the coordinates $`(2, -2)` at $`2`, $`3`. -/
 private theorem movesTo_of_leechOddVector_of_add_eq_zero {c : Fin 24 → ZMod 2} {j : Fin 24}
     (hb : leechOddVector c j ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors)
     (hj0 : j ≠ 0) (hj1 : j ≠ 1) (h01 : leechOddVector c j 0 + leechOddVector c j 1 = 0) :
@@ -681,10 +689,10 @@ private theorem movesTo_of_leechOddVector_of_add_eq_zero {c : Fin 24 → ZMod 2}
     push_cast
     linear_combination h01' / 4 - 3 / 4 * hss - 1 / 4 * htt
 
-/-- **The minimal vectors orthogonal to `2e₀ + 2e₁`** are carried to `2e₀ - 2e₁` by isometries
-fixing `2e₀ + 2e₁`. In congruence coordinates `b` the pair `(b₀, b₁)` is `(4, -4)`, `(-4, 4)` or
-`(0, 0)` for the first shape, `(2, -2)`, `(-2, 2)` or `(0, 0)` for the second, and `(1, -1)` or
-`(-1, 1)` for the third. -/
+/-- *The minimal vectors orthogonal to $`2e_0 + 2e_1`* are carried to $`2e_0 - 2e_1` by isometries
+fixing $`2e_0 + 2e_1`. In congruence coordinates {lean}`b` the pair $`(b_0, b_1)` is $`(4, -4)`,
+$`(-4, 4)` or $`(0, 0)` for the first shape, $`(2, -2)`, $`(-2, 2)` or $`(0, 0)` for the second, and
+$`(1, -1)` or $`(-1, 1)` for the third. -/
 private theorem movesTo_of_add_eq_zero {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors) (h01 : b 0 + b 1 = 0) :
     MovesTo (fun k ↦ (b k : ℚ) / 2) fun k ↦ (leechPairVector 0 1 1 (-1) k : ℚ) / 2 := by
@@ -715,11 +723,11 @@ private theorem movesTo_of_add_eq_zero {b : Fin 24 → ℤ}
     · omega
     · exact movesTo_of_leechOddVector_of_add_eq_zero hb hj0 hj1 h01
 
-/-! ### The stabilizer of `2e₀ + 2e₁` on the minimal vectors -/
+/-! ### The stabilizer of $`2e_0 + 2e_1` on the minimal vectors -/
 
-/-- **The inner products of the minimal vectors with `2e₀ + 2e₁`**: in congruence coordinates
-`b`, the sum `b₀ + b₁`, twice the pairing with `2e₀ + 2e₁`, is `0`, `±2`, `±4` or `±8`, and the
-value `8` occurs only for `(b₀, b₁) = (4, 4)`. -/
+/-- *The inner products of the minimal vectors with $`2e_0 + 2e_1`*: in congruence coordinates
+{lean}`b`, the sum $`b_0 + b_1`, twice the pairing with $`2e_0 + 2e_1`, is $`0`, $`\pm2`, $`\pm4` or
+$`\pm8`, and the value $`8` occurs only for $`(b_0, b_1) = (4, 4)`. -/
 private theorem apply_zero_add_apply_one_eq {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors) :
     b 0 + b 1 = 0 ∨ b 0 + b 1 = 2 ∨ b 0 + b 1 = 4 ∨ (b 0 = 4 ∧ b 1 = 4) ∨
@@ -737,7 +745,7 @@ private theorem apply_zero_add_apply_one_eq {b : Fin 24 → ℤ}
     rcases leechOddVector_zero_one c j with ⟨-, h0, h1⟩ | ⟨-, h0, h1⟩ | ⟨-, -, h0, h1⟩ <;>
       omega
 
-/-- A minimal vector `b / 2` pairing to `4` with `2e₀ + 2e₁` is `2e₀ + 2e₁`. -/
+/-- A minimal vector $`b / 2` pairing to $`4` with $`2e_0 + 2e_1` is $`2e_0 + 2e_1`. -/
 private theorem intCast_div_two_eq_of_add_eq_eight {b : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors) (h : b 0 + b 1 = 8) :
     (fun k ↦ (b k : ℚ) / 2) = fun k ↦ (leechPairVector 0 1 1 1 k : ℚ) / 2 := by
@@ -747,7 +755,7 @@ private theorem intCast_div_two_eq_of_add_eq_eight {b : Fin 24 → ℤ}
   exact eq_leechPairVector_div_two (leechLattice_norm_intCast_div_two_eq_four hb) (by decide)
     (by norm_num [h4.1]) (by norm_num [h4.2])
 
-/-- The stabilizer of `2e₀ + 2e₁` is transitive on the minimal vectors with a given nonnegative
+/-- The stabilizer of $`2e_0 + 2e_1` is transitive on the minimal vectors with a given nonnegative
 inner product with it, in congruence coordinates. -/
 private theorem exists_apply_intCast_div_two_eq_of_add_eq {b b' : Fin 24 → ℤ}
     (hb : b ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors)
@@ -769,7 +777,7 @@ private theorem exists_apply_intCast_div_two_eq_of_add_eq {b b' : Fin 24 → ℤ
         intCast_div_two_eq_of_add_eq_eight hb' (h.symm.trans hk8)]⟩
   all_goals omega
 
-/-- The stabilizer of `2e₀ + 2e₁` is transitive on the minimal vectors with a given nonnegative
+/-- The stabilizer of $`2e_0 + 2e_1` is transitive on the minimal vectors with a given nonnegative
 inner product with it. -/
 private theorem exists_apply_eq_of_add_eq_of_nonneg {y y' : leechLattice}
     (hy : y ∈ leechLattice.vectorsOfNorm 4) (hy' : y' ∈ leechLattice.vectorsOfNorm 4)
@@ -790,8 +798,8 @@ private theorem exists_apply_eq_of_add_eq_of_nonneg {y y' : leechLattice}
     (by exact_mod_cast (by linarith : (b 0 : ℚ) + b 1 = b' 0 + b' 1))
     (by exact_mod_cast (by linarith : (0 : ℚ) ≤ (b 0 : ℚ) + b 1))
 
-/-- **The stabilizer of `2e₀ + 2e₁` is transitive on the minimal vectors with a given inner
-product with it.** A negative inner product is reduced to a positive one by negating both
+/-- *The stabilizer of $`2e_0 + 2e_1` is transitive on the minimal vectors with a given inner
+product with it.* A negative inner product is reduced to a positive one by negating both
 vectors. -/
 private theorem exists_apply_eq_of_add_eq {y y' : leechLattice}
     (hy : y ∈ leechLattice.vectorsOfNorm 4) (hy' : y' ∈ leechLattice.vectorsOfNorm 4)
@@ -817,17 +825,19 @@ private theorem exists_apply_eq_of_add_eq {y y' : leechLattice}
 
 /-! ### Transitivity on the pairs with a given inner product -/
 
-/-- An isometry carrying the minimal vector `x` to `2e₀ + 2e₁` turns the inner product of `x`
-and `y` into the sum of the coordinates of the image of `y` at `0` and `1`. -/
+/-- An isometry carrying the minimal vector {lean}`x` to $`2e_0 + 2e_1` turns the inner product of
+{lean}`x` and {lean}`y` into the sum of the coordinates of the image of {lean}`y` at $`0` and $`1`.
+-/
 private theorem apply_zero_add_apply_one_eq_integralForm {x y : leechLattice} (f : Co0)
     (hf : f (x : Fin 24 → ℚ) = fun k ↦ (leechPairVector 0 1 1 1 k : ℚ) / 2) :
     f (y : Fin 24 → ℚ) 0 + f (y : Fin 24 → ℚ) 1 = (leechLattice.integralForm x y : ℚ) := by
   rw [integralForm_cast, ← f.map_app, hf, leechLattice_form_leechPairVector_div_two (by decide)]
   simp
 
-/-- **`Co₀` is transitive on the ordered pairs of minimal vectors of the Leech lattice with a
-given inner product**: if `x`, `y` and `x'`, `y'` are vectors of norm `4` with
-`⟨x, y⟩ = ⟨x', y'⟩`, then some isometry of the lattice carries `x` to `x'` and `y` to `y'`. -/
+/-- *$`\operatorname{Co}_0` is transitive on the ordered pairs of minimal vectors of the Leech
+lattice with a given inner product*: if {lean}`x`, {lean}`y` and {lean}`x'`, {lean}`y'` are vectors
+of norm $`4` with $`\langle x, y\rangle = \langle x', y'\rangle`, then some isometry of the lattice
+carries {lean}`x` to {lean}`x'` and {lean}`y` to {lean}`y'`. -/
 theorem exists_apply_eq_and_apply_eq_of_integralForm_eq {x y x' y' : leechLattice}
     (hx : x ∈ leechLattice.vectorsOfNorm 4) (hy : y ∈ leechLattice.vectorsOfNorm 4)
     (hx' : x' ∈ leechLattice.vectorsOfNorm 4) (hy' : y' ∈ leechLattice.vectorsOfNorm 4)
@@ -850,9 +860,10 @@ theorem exists_apply_eq_and_apply_eq_of_integralForm_eq {x y x' y' : leechLattic
   · rw [Isometry.mul_apply, Isometry.mul_apply, ← f.coe_carrierEquiv_apply, hgy,
       f'.coe_carrierEquiv_apply, Isometry.inv_apply, Isometry.symm_apply_apply]
 
-/-- **The orbits of `Co₀` on the ordered pairs of minimal vectors of the Leech lattice are the
-level sets of the inner product**: for vectors `x`, `y`, `x'`, `y'` of norm `4`, some isometry of
-the lattice carries `x` to `x'` and `y` to `y'` exactly when `⟨x, y⟩ = ⟨x', y'⟩`. -/
+/-- *The orbits of $`\operatorname{Co}_0` on the ordered pairs of minimal vectors of the Leech
+lattice are the level sets of the inner product*: for vectors {lean}`x`, {lean}`y`, {lean}`x'`,
+{lean}`y'` of norm $`4`, some isometry of the lattice carries {lean}`x` to {lean}`x'` and {lean}`y`
+to {lean}`y'` exactly when $`\langle x, y\rangle = \langle x', y'\rangle`. -/
 theorem exists_apply_eq_and_apply_eq_iff_integralForm_eq {x y x' y' : leechLattice}
     (hx : x ∈ leechLattice.vectorsOfNorm 4) (hy : y ∈ leechLattice.vectorsOfNorm 4)
     (hx' : x' ∈ leechLattice.vectorsOfNorm 4) (hy' : y' ∈ leechLattice.vectorsOfNorm 4) :

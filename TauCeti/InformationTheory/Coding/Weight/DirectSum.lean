@@ -8,6 +8,8 @@ module
 public import TauCeti.InformationTheory.Coding.Weight.Enumerator
 public import TauCeti.InformationTheory.Coding.Additive.DirectSum
 
+set_option doc.verso true
+
 /-!
 # Weight enumerators of concatenated codes
 
@@ -18,8 +20,8 @@ No additive or scalar closure, or finiteness of the alphabet, is needed. Thus th
 to additive codes as well as linear codes: the direct-sum formulas for finite additive codes over
 an arbitrary group alphabet and for finite linear codes are both specializations.
 
-The conventions follow Huffman and Pless, *Fundamentals of Error-Correcting Codes*, §1.6 and §7.2,
-and MacWilliams and Sloane, *The Theory of Error-Correcting Codes*, Chapter 5, §2.
+The conventions follow Huffman and Pless, _Fundamentals of Error-Correcting Codes_, §1.6 and §7.2,
+and MacWilliams and Sloane, _The Theory of Error-Correcting Codes_, Chapter 5, §2.
 -/
 
 public section
@@ -46,8 +48,8 @@ private theorem weightEnumerator_sumElim_eq_sum {ι κ A : Type*}
   rw [Finset.sum_image (fun _ _ _ _ h ↦ e.injective h), Finset.sum_product]
   simp only [← he]
 
-/-- A set of words on `ι ⊕ κ` determined by membership of its two restrictions in `C` and `D` is
-the concatenation image of `C ×ˢ D`. -/
+/-- A set of words on $`\iota \oplus \kappa` determined by membership of its two restrictions in
+{name}`C` and {lean}`D` is the concatenation image of {lean}`C ×ˢ D`. -/
 private theorem image_sumElim_prod_eq {ι κ A : Type*} {C : Set (ι → A)} {D : Set (κ → A)}
     {S : Set (ι ⊕ κ → A)}
     (hS : ∀ x, x ∈ S ↔ (fun i ↦ x (.inl i)) ∈ C ∧ (fun j ↦ x (.inr j)) ∈ D) :
@@ -125,7 +127,7 @@ theorem weightPolynomial_directSum (C : Submodule R (ι → R)) (D : Submodule R
   simp only [← Set.aeval_weightEnumerator, weightEnumerator_directSum, map_mul]
 
 /-- The weight distribution of a direct sum of codes is the convolution of their weight
-distributions: `A_w(C ⊕ D) = ∑_{i + j = w} A_i(C) A_j(D)`. -/
+distributions: $`A_w(C \oplus D) = \sum_{i + j = w} A_i(C) A_j(D)`. -/
 theorem weightDistribution_directSum (C : Submodule R (ι → R)) (D : Submodule R (κ → R))
     [Finite C] [Finite D] (w : ℕ) :
     (directSum C D : Set (ι ⊕ κ → R)).weightDistribution w =
@@ -160,7 +162,7 @@ theorem weightPolynomial_directSum (C : AddSubgroup (ι → A)) (D : AddSubgroup
   simp only [← Set.aeval_weightEnumerator, weightEnumerator_directSum, map_mul]
 
 /-- The weight distribution of a direct sum of finite additive codes is the convolution of their
-weight distributions: `A_w(C ⊕ D) = ∑_{i + j = w} A_i(C) A_j(D)`. -/
+weight distributions: $`A_w(C \oplus D) = \sum_{i + j = w} A_i(C) A_j(D)`. -/
 theorem weightDistribution_directSum (C : AddSubgroup (ι → A)) (D : AddSubgroup (κ → A))
     [Finite C] [Finite D] (w : ℕ) :
     (C.directSum D : Set (ι ⊕ κ → A)).weightDistribution w =

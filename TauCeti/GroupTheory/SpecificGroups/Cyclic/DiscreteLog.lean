@@ -9,36 +9,45 @@ public import Mathlib.Data.Nat.Prime.Defs
 public import Mathlib.Data.ZMod.Defs
 import Mathlib.FieldTheory.Finite.Basic
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Discrete logarithms on `(ℤ/p)ˣ`
+# Discrete logarithms on $`(\mathbb{Z}/p)^x`
 
-Specialising `IsCyclic.exists_monoidHom_apply_eq_of_orderOf_dvd_natCard` to the cyclic unit group
-`(ℤ/p)ˣ` of a prime `p ≡ 1 [MOD k]` and `y = Multiplicative.ofAdd (1 : ZMod k)` produces a
-surjective homomorphism `(ℤ/p)ˣ →* Multiplicative (ZMod k)`, i.e. a discrete logarithm modulo `k`.
+Specialising {name}`IsCyclic.exists_monoidHom_apply_eq_of_orderOf_dvd_natCard` to the cyclic unit
+group $`(\mathbb{Z}/p)^x` of a prime {forward_lean}`p ≡ 1 [MOD k]` and
+{forward_lean}`(y : Multiplicative (ZMod k)) = Multiplicative.ofAdd 1` produces a surjective
+homomorphism from $`(\mathbb{Z}/p)^\times` to {forward_lean}`Multiplicative (ZMod k)`, i.e. a
+discrete logarithm modulo $`k`.
 
 ## Main results
 
-* `ZMod.exists_monoidHom_units_eq_ofAdd_one`: for a prime `p ≡ 1 [MOD k]`, there exist a
-  homomorphism `L : (ZMod p)ˣ →* Multiplicative (ZMod k)` and a unit `g : (ZMod p)ˣ` with
-  `L g = Multiplicative.ofAdd 1`.
+* {forward}`ZMod.exists_monoidHom_units_eq_ofAdd_one`: for a prime {forward_lean}`p ≡ 1 [MOD k]`,
+  there exist a homomorphism $`L` of type {forward_lean}`(ZMod p)ˣ →* Multiplicative (ZMod k)` and a
+  unit $`g` in {forward_lean}`(ZMod p)ˣ` with
+  {forward_lean}`(L : (ZMod p)ˣ →* Multiplicative (ZMod k)) g = Multiplicative.ofAdd 1`.
 
 ## Provenance
 
 Adapted from grh-lean
 (https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
 Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Cyclotomic/Kolyvagin/DerivativeCocycles.lean`
-(`New.exists_monoidHom_units_zmod_eq_ofAdd_one`).
+[src/Lib/Cyclotomic/Kolyvagin/DerivativeCocycles.lean][DerivativeCocycles]
+(the source's corresponding lemma).
+
+[DerivativeCocycles]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cyclotomic/Kolyvagin/DerivativeCocycles.lean
 -/
 
 public section
 
 namespace ZMod
 
-/-- Discrete logarithm modulo `k`: for a prime `p ≡ 1 [MOD k]`, there exist a group homomorphism
-`L : (ZMod p)ˣ →* Multiplicative (ZMod k)` and a unit `g : (ZMod p)ˣ` with
-`L g = Multiplicative.ofAdd 1`. -/
+/-- Discrete logarithm modulo {lean}`k`: for a prime {lean}`p ≡ 1 [MOD k]`, there exist a group
+homomorphism $`L` of type {forward_lean}`(ZMod p)ˣ →* Multiplicative (ZMod k)` and a unit $`g` in
+{forward_lean}`(ZMod p)ˣ` with
+{forward_lean}`(L : (ZMod p)ˣ →* Multiplicative (ZMod k)) g = Multiplicative.ofAdd 1`. -/
 theorem exists_monoidHom_units_eq_ofAdd_one {p k : ℕ} (hp : p.Prime) (hpk : p ≡ 1 [MOD k]) :
     ∃ (L : (ZMod p)ˣ →* Multiplicative (ZMod k)) (g : (ZMod p)ˣ),
       L g = Multiplicative.ofAdd 1 := by

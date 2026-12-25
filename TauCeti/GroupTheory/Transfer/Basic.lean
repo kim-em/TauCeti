@@ -9,51 +9,57 @@ public import Mathlib.GroupTheory.Transfer
 public import TauCeti.GroupTheory.Index.Basic
 public import TauCeti.GroupTheory.TransversalWord
 public import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity of the transfer homomorphism
 
-Let `H` be a subgroup of finite index of a group `G` and let `ϕ : H →* A` be a homomorphism to a
-commutative group. This file complements Mathlib's `MonoidHom.transfer` with the three structural
-properties of the transfer `V_ϕ : G →* A`:
+Let $`H` be a subgroup of finite index of a group $`G` and let $`\phi` from $`H` to $`A` be a
+homomorphism to a commutative group. This file complements Mathlib's {name}`MonoidHom.transfer` with
+the three structural properties of the transfer $`V_\phi`, from $`G` to $`A`,:
 
 * it can be computed from any family of coset representatives indexed by a finite type, with any
-  compatible labelling of the permutation action of `g`:
-  `V_ϕ(g) = ∏ᵢ ϕ(t_{π i}⁻¹ g tᵢ)` whenever `g tᵢ H = t_{π i} H`;
+  compatible labelling of the permutation action of $`g`:
+  $`V_\phi(g) = \prod_i \phi(t_{\pi i}^{-1} g t_i)` whenever $`g t_i H = t_{\pi i} H`;
 * it is natural in the commutative target and invariant under isomorphisms of the ambient group;
-* it is **transitive**: for subgroups `K ≤ H ≤ G` with `K` of finite index, the transfer from `G`
-  to `K` is the transfer from `G` to `H` followed by the transfer from `H` to `K`.
+* it is *transitive*: for subgroups $`K \le H \le G` with $`K` of finite index, the transfer from
+  $`G` to $`K` is the transfer from $`G` to $`H` followed by the transfer from $`H` to $`K`.
 
 Finite indices that follow from the other hypotheses are not assumed: in the first property the
-index of `H` is finite because the family is finite, an isomorphism carries a subgroup of finite
-index to one of finite index, and in a tower `K ≤ H` the index of `H` divides that of `K`.
+index of $`H` is finite because the family is finite, an isomorphism carries a subgroup of finite
+index to one of finite index, and in a tower $`K \le H` the index of $`H` divides that of $`K`.
 
 ## Main results
 
-* `MonoidHom.transfer_eq_prod_of_bijective`: the transfer computed from an arbitrary indexed
-  family of coset representatives.
-* `MonoidHom.transfer_eq_prod_mul_out`: for a normal subgroup, computation by right
+* {forward}`MonoidHom.transfer_eq_prod_of_bijective`: the transfer computed from an arbitrary
+  indexed family of coset representatives.
+* {forward}`MonoidHom.transfer_eq_prod_mul_out`: for a normal subgroup, computation by right
   multiplication of quotient representatives, matching the factor-set convention.
-* `MonoidHom.transfer_eq_prod_out`: computation with the chosen representatives `q.out`, as a
-  product of the values at the cocycle `QuotientGroup.outCocycle`.
-* `MonoidHom.transfer_comp`: the transfer is natural in the commutative target, and
-  `MonoidHom.transfer_one`: the transfer of the trivial homomorphism is trivial.
-* `MonoidHom.transfer_apply_of_mulEquiv`: the transfer is invariant under an isomorphism of
+* {forward}`MonoidHom.transfer_eq_prod_out`: computation with the chosen representatives
+  {name}`Quotient.out` of $`q`, as a product of the values at the cocycle
+  {name}`QuotientGroup.outCocycle`.
+* {forward}`MonoidHom.transfer_comp`: the transfer is natural in the commutative target, and
+  {forward}`MonoidHom.transfer_one`: the transfer of the trivial homomorphism is trivial.
+* {forward}`MonoidHom.transfer_apply_of_mulEquiv`: the transfer is invariant under an isomorphism of
   ambient groups carrying one subgroup onto the other.
-* `MonoidHom.apply_transfer_eq_self_of_conj`: for a normal subgroup, an endomorphism of the
-  target intertwining `ϕ` with a conjugation fixes the values of the transfer, and
-  `MonoidHom.transfer_apply_of_mem`: on the subgroup, the transfer is the product of `ϕ` over the
-  conjugates by quotient representatives.
-* `MonoidHom.transfer_top`: the transfer to the improper subgroup `⊤` is `ϕ` itself.
-* `MonoidHom.transfer_comp_subtype`: the transfer of the restriction of `ψ : G →* A` to `H` is
-  `g ↦ ψ g ^ [G : H]`.
-* `MonoidHom.transfer_transfer`: transitivity of the transfer along a tower `K ≤ H ≤ G`.
-* `TauCeti.transfer_eq_prod_lWord`: computation with the transversal words used by
+* {forward}`MonoidHom.apply_transfer_eq_self_of_conj`: for a normal subgroup, an endomorphism of the
+  target intertwining $`\phi` with a conjugation fixes the values of the transfer, and
+  {forward}`MonoidHom.transfer_apply_of_mem`: on the subgroup, the transfer is the product of
+  $`\phi` over the conjugates by quotient representatives.
+* {forward}`MonoidHom.transfer_top`: the transfer to the improper subgroup $`\top` is $`\phi`
+  itself.
+* {forward}`MonoidHom.transfer_comp_subtype`: the transfer of the restriction of a homomorphism
+  $`\psi : G \to A` to $`H` is $`g \mapsto \psi(g)^{[G : H]}`.
+* {forward}`MonoidHom.transfer_transfer`: transitivity of the transfer along a tower
+  $`K \le H \le G`.
+* {forward}`TauCeti.transfer_eq_prod_lWord`: computation with the transversal words used by
   cohomological corestriction.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9.
 -/
 
 public section
@@ -69,11 +75,13 @@ section
 
 variable (ϕ : H →* A)
 
-/-- The transfer computed from coset representatives indexed by a finite type: if `i ↦ f i H` is a
-bijection onto `G ⧸ H` and `π` labels the action of `g`, in the sense that `g (f i) H = f (π i) H`,
-then `transfer ϕ g = ∏ᵢ ϕ ((f (π i))⁻¹ g (f i))`. Unlike `transfer_def`, which is phrased with
-a `LeftTransversal` indexed by `G ⧸ H` itself, the index type `ι` here is arbitrary; such a `π` is
-automatically a permutation of `ι`. The index of `H` is finite because `ι` is. -/
+/-- The transfer computed from coset representatives indexed by a finite type: if $`i \mapsto f i H`
+is a bijection onto $`G / H` and {lean}`π` labels the action of {lean}`g`, in the sense that
+{lean}`∀ i, ((g * f i : G) : G ⧸ H) = (f (π i) : G ⧸ H)`, then
+$`\operatorname{transfer}(\phi, g) = \prod_i \phi(f(\pi(i))^{-1} g f(i))`. Unlike
+{name}`transfer_def`, which is phrased with a {name}`LeftTransversal` indexed by $`G / H` itself,
+the index type {lean}`ι` here is arbitrary; such a {lean}`π` is automatically a permutation of
+{lean}`ι`. The index of {lean}`H` is finite because {lean}`ι` is. -/
 theorem transfer_eq_prod_of_bijective {ι : Type*} [Fintype ι] (f : ι → G)
     (hf : Function.Bijective fun i ↦ (f i : G ⧸ H)) (g : G) (π : ι → ι)
     (hπ : ∀ i, (f (π i) : G ⧸ H) = (g * f i : G)) :
@@ -117,8 +125,9 @@ theorem transfer_eq_prod_mul_out [H.Normal] [H.FiniteIndex] (g : G) :
   apply Subtype.ext
   simp [mul_assoc]
 
-/-- The transfer of `ϕ` at `g` is the product of `ϕ` at the cocycle `outCocycle g q`, the element
-of `H` with `g * q.out = (g • q).out * outCocycle g q`, over the cosets `q`. -/
+/-- The transfer of {lean}`ϕ` at {lean}`g` is the product of {lean}`ϕ` at the cocycle
+$`\operatorname{outCocycle}(g, q)`, the element of {lean}`H` with
+{lean}`∀ q : G ⧸ H, g * q.out = (g • q).out * outCocycle g q`, over the cosets $`q`. -/
 theorem transfer_eq_prod_out [H.FiniteIndex] [Fintype (G ⧸ H)] (g : G) :
     transfer ϕ g = ∏ q : G ⧸ H, ϕ (outCocycle g q) := by
   rw [transfer_eq_prod_of_bijective ϕ _ (by simp) g _ (mk_out_smul g)]
@@ -132,9 +141,10 @@ theorem transfer_comp [H.FiniteIndex] {B : Type*} [CommGroup B] (χ : A →* B) 
   ext
   simp [transfer_eq_prod_out]
 
-/-- The transfer is invariant under an isomorphism `e : G ≃* G'` carrying `H` onto `H'` (which
-then also has finite index): if `ϕ' : H' →* A` corresponds to `ϕ : H →* A` along `e`, then
-`transfer ϕ' (e g) = transfer ϕ g`. -/
+/-- The transfer is invariant under an isomorphism {lean}`e : G ≃* G'` carrying {lean}`H` onto
+{lean}`H'` (which then also has finite index): if {lean}`ϕ' : H' →* A` corresponds to
+{lean}`ϕ : H →* A` along {lean}`e`, then
+$`\operatorname{transfer}(\phi', e(g)) = \operatorname{transfer}(\phi, g)`. -/
 theorem transfer_apply_of_mulEquiv {G' : Type*} [Group G'] (e : G ≃* G') {H' : Subgroup G'}
     [H.FiniteIndex] (he : H.map (e : G →* G') = H') (ϕ' : H' →* A)
     (hϕ : ∀ h : H, ϕ' ⟨e h, he ▸ mem_map_of_mem _ h.property⟩ = ϕ h) (g : G) :
@@ -156,9 +166,9 @@ theorem transfer_one [H.FiniteIndex] : transfer (1 : H →* A) = 1 := by
   ext
   simp [transfer_eq_prod_out]
 
-/-- **Conjugation invariance of the transfer.** For a normal subgroup `H` and `a : G`, an
-endomorphism `χ` of `A` that intertwines `ϕ` with conjugation by `a` on `H` fixes every value of
-the transfer of `ϕ`. -/
+/-- *Conjugation invariance of the transfer.* For a normal subgroup {lean}`H` and $`a : G`, an
+endomorphism {lean}`χ` of {lean}`A` that intertwines {lean}`ϕ` with conjugation by {lean}`a` on
+{lean}`H` fixes every value of the transfer of {lean}`ϕ`. -/
 theorem apply_transfer_eq_self_of_conj [H.Normal] [H.FiniteIndex] (a : G) (χ : A →* A)
     (hχ : ∀ h : H, χ (ϕ h) = ϕ (MulAut.conjNormal a h)) (g : G) :
     χ (transfer ϕ g) = transfer ϕ g := by
@@ -171,16 +181,16 @@ theorem apply_transfer_eq_self_of_conj [H.Normal] [H.FiniteIndex] (a : G) (χ : 
   · rw [comp_apply, hχ]
     exact congrArg ϕ (Subtype.ext (by simp [MulAut.conjNormal_apply, mul_assoc]))
 
-/-- **On a normal subgroup the transfer is the norm.** For a normal subgroup `H` and `h ∈ H`, the
-transfer of `ϕ` at `h` is the product of `ϕ` at the conjugates of `h` by the representatives
-`q.out` of the cosets `q ∈ G ⧸ H`. -/
+/-- *On a normal subgroup the transfer is the norm.* For a normal subgroup {lean}`H` and $`h \in H`,
+the transfer of {lean}`ϕ` at {lean}`h` is the product of {lean}`ϕ` at the conjugates of {lean}`h` by
+the chosen representatives ({name}`Quotient.out`) of the cosets $`q \in G / H`. -/
 theorem transfer_apply_of_mem [H.Normal] [H.FiniteIndex] (h : H) :
     transfer ϕ h = ∏ q : G ⧸ H, ϕ (MulAut.conjNormal q.out h) := by
   rw [transfer_eq_prod_mul_out]
   refine Finset.prod_congr rfl fun q _ ↦ congrArg ϕ (Subtype.ext ?_)
   simp [MulAut.conjNormal_apply, (QuotientGroup.eq_one_iff (h : G)).mpr h.property]
 
-/-- The transfer to the improper subgroup `⊤ ≤ G` is `ϕ` itself, read on `G`. -/
+/-- The transfer to the improper subgroup $`\top \le G` is {lean}`ϕ` itself, read on {lean}`G`. -/
 @[simp]
 theorem transfer_top (ϕ : (⊤ : Subgroup G) →* A) (g : G) : transfer ϕ g = ϕ ⟨g, mem_top g⟩ := by
   have : Subsingleton (G ⧸ (⊤ : Subgroup G)) := QuotientGroup.subsingleton_quotient_top
@@ -193,8 +203,8 @@ theorem transfer_top (ϕ : (⊤ : Subgroup G) →* A) (g : G) : transfer ϕ g = 
 
 end
 
-/-- **The transfer of a restriction is a power.** For a homomorphism `ψ : G →* A`, the transfer
-of its restriction to a finite-index subgroup `H` sends `g` to `ψ g ^ [G : H]`. -/
+/-- *The transfer of a restriction is a power.* For a homomorphism {lean}`ψ : G →* A`, the transfer
+of its restriction to a finite-index subgroup {lean}`H` sends {lean}`g` to $`\psi(g)^{[G : H]}`. -/
 @[simp]
 theorem transfer_comp_subtype [H.FiniteIndex] (ψ : G →* A) (g : G) :
     transfer (ψ.comp H.subtype) g = ψ g ^ H.index := by
@@ -204,10 +214,10 @@ theorem transfer_comp_subtype [H.FiniteIndex] (ψ : G →* A) (g : G) :
   simp only [comp_apply, coe_subtype, map_mul, map_inv, map_pow, inv_mul_cancel_comm,
     Finset.prod_pow_eq_pow_sum, ← index_eq_sum_minimalPeriod H g]
 
-/-- **Transitivity of the transfer.** For subgroups `K ≤ H ≤ G` with `K` of finite index (so that
-`H` has finite index too), the transfer from `G` to `K` is the transfer from `G` to `H` of the
-transfer from `H` to `K`; the inner transfer is that of `ϕ` viewed on `K.subgroupOf H` via
-`subgroupOfEquivOfLe`. -/
+/-- *Transitivity of the transfer.* For subgroups $`K \le H \le G` with {lean}`K` of finite index
+(so that {lean}`H` has finite index too), the transfer from {lean}`G` to {lean}`K` is the transfer
+from {lean}`G` to {lean}`H` of the transfer from {lean}`H` to {lean}`K`; the inner transfer is that
+of {lean}`ϕ` viewed on {lean}`K.subgroupOf H` via {name}`subgroupOfEquivOfLe`. -/
 @[simp]
 theorem transfer_transfer {K : Subgroup G} (hKH : K ≤ H) [K.FiniteIndex] (ϕ : K →* A) :
     haveI := finiteIndex_of_le hKH

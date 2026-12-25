@@ -7,31 +7,36 @@ module
 
 public import TauCeti.InformationTheory.CondExpPartitionEntropy
 public import TauCeti.Probability.Martingale.MaximalInequality.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A maximal inequality for conditional information
 
-Let `a : X → ι` be a label with finitely many values and measurable atoms, and let `ℱ` be a
-filtration. The conditional information of `a` at `x` given `ℱ n` is
-`-log condAtomProb μ (ℱ n) a (a x) x`. It exceeds `λ` at some time only if
-`condAtomProb μ (ℱ n) a (a x) x < exp (-λ)` for some `n`, and the measure of this event is at most
-`card ι * exp (-λ) * μ univ`, uniformly in the filtration. For each value `i` this is the maximal
-inequality `TauCeti.measure_inter_setOf_exists_condExp_indicator_lt_le` for the atom `a ⁻¹' {i}`;
-summing over the finitely many values gives the bound. This uniform bound on the supremum of the
-conditional information is the input of the martingale proof of the Shannon–McMillan–Breiman
-theorem.
+Let $`a : X \to \iota` be a label with finitely many values and measurable atoms, and let
+$`\mathcal{F}` be a filtration. The conditional information of $`a` at $`x` given $`\mathcal{F} n`
+is $`-\log \operatorname{condAtomProb}(\mu, \mathcal{F}(n), a, a(x), x)`. It exceeds $`\lambda` at
+some time only if $`\operatorname{condAtomProb}(\mu, \mathcal{F}(n), a, a(x), x) < \exp(-\lambda)`
+for some $`n`, and the measure of this event is at most
+$`\operatorname{card}(\iota) \cdot \exp(-\lambda) \cdot \mu(\operatorname{univ})`, uniformly in the
+filtration. For each value $`i` this is the maximal inequality
+{name}`TauCeti.measure_inter_setOf_exists_condExp_indicator_lt_le` for the atom
+{forward_lean}`a ⁻¹' {i}`; summing over the finitely many values gives the bound. This uniform bound
+on the supremum of the conditional information is the input of the martingale proof of the
+Shannon–McMillan–Breiman theorem.
 
 ## Main results
 
-* `TauCeti.measure_setOf_exists_condAtomProb_lt_le`: the conditional probability of the atom of
-  `a` containing `x` drops below `t` at some time on a set of measure at most
-  `card ι * t * μ univ`.
+* {forward}`TauCeti.measure_setOf_exists_condAtomProb_lt_le`: the conditional probability of the
+  atom of $`a` containing $`x` drops below $`t` at some time on a set of measure at most
+  $`\operatorname{card}(\iota) \cdot t \cdot \mu(\operatorname{univ})`.
 
 ## References
 
-* K. L. Chung, *A note on the ergodic theorem of information theory*, Ann. Math. Statist. 32
+* K. L. Chung, _A note on the ergodic theorem of information theory_, Ann. Math. Statist. 32
   (1961), 612–614, the maximal lemma.
-* O. Sarig, *Lecture Notes on Ergodic Theory* (author notes dated 3 April 2023), proof of
+* O. Sarig, _Lecture Notes on Ergodic Theory_ (author notes dated 3 April 2023), proof of
   Theorem 4.3.
 -/
 
@@ -44,11 +49,14 @@ namespace TauCeti
 
 variable {X ι : Type*} {mX : MeasurableSpace X} {μ : Measure X}
 
-/-- **A maximal inequality for conditional information.** Let `a : X → ι` be a label with finitely
-many values and measurable atoms, and let `ℱ` be a filtration. The set of points `x` at which the
-conditional probability of the atom of `a` containing `x` drops below `t` at some time has measure
-at most `card ι * t * μ univ`. With `t = exp (-λ)`, this bounds the measure of the set where the
-conditional information `-log condAtomProb μ (ℱ n) a (a x) x` exceeds `λ` at some time. -/
+/-- *A maximal inequality for conditional information.* Let $`a : X \to \iota` be a label with
+finitely many values and measurable atoms, and let {lean}`ℱ` be a filtration. The set of points $`x`
+at which the conditional probability of the atom of {lean}`a` containing $`x` drops below {lean}`t`
+at some time has measure at most
+$`\operatorname{card}(\iota) \cdot t \cdot \mu(\operatorname{univ})`. With $`t = \exp(-\lambda)`,
+this bounds the measure of the set where the conditional information
+$`-\log \operatorname{condAtomProb}(\mu, \mathcal{F}(n), a, a(x), x)` exceeds $`\lambda` at some
+time. -/
 theorem measure_setOf_exists_condAtomProb_lt_le [IsFiniteMeasure μ] [Fintype ι] {a : X → ι}
     (ha : ∀ i, MeasurableSet (a ⁻¹' {i})) (ℱ : Filtration ℕ mX) (t : ℝ) :
     μ {x | ∃ n, condAtomProb μ (ℱ n) a (a x) x < t} ≤

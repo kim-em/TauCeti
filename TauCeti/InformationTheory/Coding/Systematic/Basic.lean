@@ -8,22 +8,25 @@ module
 public import TauCeti.InformationTheory.Coding.InformationSet
 public import TauCeti.InformationTheory.Coding.Matrix
 
+set_option doc.verso true
+
 /-!
 # Systematic matrices from an information set
 
 A chosen information set determines a unique generator matrix whose information columns are
 an identity matrix. Its rows encode the unit messages. Splitting the coordinates into the
-information set and its complement puts this matrix in the form `[I | A]`; the matrix
-`[-Aᵀ | I]`, returned to the original coordinate order, checks the same code.
+information set and its complement puts this matrix in the form $`[I \mid A]`; the matrix
+$`[-A^T | I]`, returned to the original coordinate order, checks the same code.
 
-The constructions use the restriction equivalence `IsInformationSet.equiv` and the existing
-systematic block-matrix identity. They retain arbitrary coordinate types and require only the
-information set to be finite for the generator theorem. The parity-check theorem assumes
-finite length. No information set is chosen canonically.
+The constructions use the restriction equivalence
+{name (full := TauCeti.IsInformationSet.equiv)}`IsInformationSet.equiv` and the existing systematic
+block-matrix identity. They retain arbitrary coordinate types and require only the information set
+to be finite for the generator theorem. The parity-check theorem assumes finite length. No
+information set is chosen canonically.
 
 ## References
 
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
   Press, 2003, Sections 1.2–1.4.
 -/
 
@@ -139,7 +142,7 @@ theorem generatorMatrix_reindex {κ : Type*} (e : κ ≃ ι) :
   exact congrArg (fun z : TauCeti.reindex C e ↦ (z : κ → F) i) hy
 
 open Classical in
-/-- Splitting off the information coordinates displays the generator as `[I | A]`. -/
+/-- Splitting off the information coordinates displays the generator as $`[I \mid A]`. -/
 @[simp]
 theorem generatorMatrix_submatrix_sumCompl :
     h.generatorMatrix.submatrix id (Equiv.Set.sumCompl s) =
@@ -159,14 +162,14 @@ theorem linearIndependent_generatorMatrix : LinearIndependent F h.generatorMatri
   exact congrFun (congrFun h.generatorMatrix_submatrix_sumCompl r) i
 
 open Classical in
-/-- The systematic parity-check matrix `[-Aᵀ | I]`, in the original coordinate order. -/
+/-- The systematic parity-check matrix $`[-A^T | I]`, in the original coordinate order. -/
 def parityCheckMatrix : Matrix ↥(sᶜ) ι F :=
   (fromCols (-(h.generatorMatrix.submatrix id (Subtype.val : ↥(sᶜ) → ι))ᵀ)
     (1 : Matrix ↥(sᶜ) ↥(sᶜ) F)).submatrix id (Equiv.Set.sumCompl s).symm
 
 open Classical in
-/-- The systematic check matrix is `[-Aᵀ | I]` transported to the original coordinates,
-where `A` is the complementary block of the systematic generator. -/
+/-- The systematic check matrix is $`[-A^T | I]` transported to the original coordinates,
+where $`A` is the complementary block of the systematic generator. -/
 theorem parityCheckMatrix_def [DecidableEq ↥sᶜ] [DecidablePred (· ∈ s)] :
     h.parityCheckMatrix =
       (fromCols (-(h.generatorMatrix.submatrix id (Subtype.val : ↥(sᶜ) → ι))ᵀ)
@@ -198,7 +201,7 @@ theorem parityCheckMatrix_apply_compl (r i : ↥(sᶜ)) :
   simp [parityCheckMatrix]
 
 open Classical in
-/-- Splitting off the information coordinates displays the check matrix as `[-Aᵀ | I]`. -/
+/-- Splitting off the information coordinates displays the check matrix as $`[-A^T | I]`. -/
 @[simp]
 theorem parityCheckMatrix_submatrix_sumCompl :
     h.parityCheckMatrix.submatrix id (Equiv.Set.sumCompl s) =

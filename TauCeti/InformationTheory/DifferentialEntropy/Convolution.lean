@@ -14,40 +14,46 @@ import TauCeti.Data.EReal.Operations
 import TauCeti.InformationTheory.DifferentialEntropy.Gaussian
 import TauCeti.InformationTheory.KullbackLeibler.Convolution
 import TauCeti.MeasureTheory.Group.Convolution.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential entropy of a convolution
 
-Adding an independent summand does not decrease the differential entropy: for probability
-measures `μ` and `ν` on `EuclideanSpace ℝ ι` with finite second moments,
-`max (h(μ), h(ν)) ≤ h(μ ∗ ν)` in `EReal` (`TauCeti.max_differentialEntropy_le_conv`). In terms of
-independent random vectors `X ∼ μ` and `Y ∼ ν`, `h(X + Y) ≥ h(X)` and `h(X + Y) ≥ h(Y)`. When
-`h(μ) = ⊥`, for instance when `μ` has no density, the bound by `h(μ)` is empty; the bound by
-`h(ν)` still says that `h(μ ∗ ν) ≥ h(ν)`.
+Adding an independent summand does not decrease the differential entropy: for probability measures
+$`\mu` and $`\nu` on {forward_lean}`EuclideanSpace ℝ ι` with finite second moments,
+$`\max (h(\mu), h(\nu)) \le h(\mu * \nu)` in {name}`EReal`
+({forward}`TauCeti.max_differentialEntropy_le_conv`). In terms of independent random vectors
+$`X \sim \mu` and $`Y \sim \nu`, $`h(X + Y) \ge h(X)` and $`h(X + Y) \ge h(Y)`. When
+$`h(\mu) = \bot`, for instance when $`\mu` has no density, the bound by $`h(\mu)` is empty; the
+bound by $`h(\nu)` still says that $`h(\mu * \nu) \ge h(\nu)`.
 
-The convolution `μ ∗ ν` is the mixture of the translates `ν.map (x + ·)` over `x ∼ μ`. Against
-the standard Gaussian law `γ = N(0, 1)`, each translate has divergence
-`klDiv (ν.map (x + ·)) γ = (d log (2π) + ∫ ‖x + y‖² dν(y)) / 2 - h(ν)`, since translation does not
-change the differential entropy (`TauCeti.differentialEntropy_map_of_measurePreserving`) and by
-the formula for the divergence from a Gaussian law
-(`TauCeti.klDiv_multivariateGaussian_eq_sub_differentialEntropy`), with `d` the dimension. The
-divergence of a mixture is at most the average divergence of its components
-(`TauCeti.klDiv_conv_le_lintegral`), and the quadratic terms average to `∫ ‖z‖² d(μ ∗ ν)(z)`,
-which is the quadratic term in the same formula for `μ ∗ ν`. Comparing the two formulas gives
-`h(ν) ≤ h(μ ∗ ν)`, and `μ ∗ ν = ν ∗ μ` gives `h(μ) ≤ h(μ ∗ ν)`.
+The convolution $`\mu * \nu` is the mixture of the translates $`\nu.\operatorname{map}(x + \cdot)`
+over $`x \sim \mu`. Against the standard Gaussian law $`\gamma = N(0, 1)`, each translate has
+divergence
+$`\operatorname{klDiv}(\operatorname{map}(x + \cdot)(\nu), \gamma) = (d \log(2\pi) + \int \|x + y\|^2 \, d\nu(y)) / 2 - h(\nu)`,
+since translation does not change the differential entropy
+({name}`TauCeti.differentialEntropy_map_of_measurePreserving`) and by the formula for the divergence
+from a Gaussian law ({name}`TauCeti.klDiv_multivariateGaussian_eq_sub_differentialEntropy`), with
+$`d` the dimension. The divergence of a mixture is at most the average divergence of its components
+({name}`TauCeti.klDiv_conv_le_lintegral`), and the quadratic terms average to
+$`\int \|z\|^2 \, d(\mu * \nu)(z)`, which is the quadratic term in the same formula for
+$`\mu * \nu`. Comparing the two formulas gives $`h(\nu) \le h(\mu * \nu)`, and
+$`\mu * \nu = \nu * \mu` gives $`h(\mu) \le h(\mu * \nu)`.
 
 ## Main statements
 
-* `TauCeti.differentialEntropy_le_conv_right`: `h(ν) ≤ h(μ ∗ ν)`.
-* `TauCeti.differentialEntropy_le_conv_left`: `h(μ) ≤ h(μ ∗ ν)`.
-* `TauCeti.max_differentialEntropy_le_conv`: `max (h(μ), h(ν)) ≤ h(μ ∗ ν)`.
+* {forward}`TauCeti.differentialEntropy_le_conv_right`: $`h(\nu) \le h(\mu * \nu)`.
+* {forward}`TauCeti.differentialEntropy_le_conv_left`: $`h(\mu) \le h(\mu * \nu)`.
+* {forward}`TauCeti.max_differentialEntropy_le_conv`: $`\max (h(\mu), h(\nu)) \le h(\mu * \nu)`.
 
 ## References
 
-* Y. Polyanskiy and Y. Wu, *Information Theory: From Coding to Learning*, Cambridge University
+* Y. Polyanskiy and Y. Wu, _Information Theory: From Coding to Learning_, Cambridge University
   Press, 2024, Theorem 2.7 (b) and (c).
 * M. Madiman, J. Melbourne and P. Xu, *Forward and reverse entropy power inequalities in convex
-  geometry*, in *Convexity and Concentration*, IMA Vol. Math. Appl. 161, Springer, 2017,
+  geometry*, in _Convexity and Concentration_, IMA Vol. Math. Appl. 161, Springer, 2017,
   Theorem 2.1.
 -/
 
@@ -59,7 +65,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] {μ ν : Measure (EuclideanSpace ℝ ι)}
 
-/-- The divergence of a translate `ν.map (x + ·)` from the standard Gaussian law `N(0, 1)`. -/
+/-- The divergence of a translate {lean}`ν.map (x + ·)` from the standard Gaussian law $`N(0, 1)`.
+-/
 private theorem klDiv_map_add_multivariateGaussian_zero_one [DecidableEq ι]
     [IsProbabilityMeasure ν] (hν : MemLp id 2 ν) (x : EuclideanSpace ℝ ι) :
     (klDiv (ν.map (x + ·)) (multivariateGaussian 0 (1 : Matrix ι ι ℝ)) : EReal) =
@@ -73,9 +80,9 @@ private theorem klDiv_map_add_multivariateGaussian_zero_one [DecidableEq ι]
       (measurePreserving_add_left volume x) ν
   rw [klDiv_multivariateGaussian_zero_one hm, he, integral_map (by fun_prop) (by fun_prop)]
 
-/-- **Adding an independent summand does not decrease the differential entropy.** For
-probability measures `μ` and `ν` with finite second moments, `h(ν) ≤ h(μ ∗ ν)` in `EReal`
-(Polyanskiy–Wu, Theorem 2.7 (b) and (c); Madiman–Melbourne–Xu, Theorem 2.1). -/
+/-- *Adding an independent summand does not decrease the differential entropy.* For probability
+measures {lean}`μ` and {lean}`ν` with finite second moments, $`h(\nu) \le h(\mu * \nu)` in
+{name}`EReal` (Polyanskiy–Wu, Theorem 2.7 (b) and (c); Madiman–Melbourne–Xu, Theorem 2.1). -/
 theorem differentialEntropy_le_conv_right [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hμ : MemLp id 2 μ) (hν : MemLp id 2 ν) :
     differentialEntropy ν ≤ differentialEntropy (μ ∗ ν : Measure (EuclideanSpace ℝ ι)) := by
@@ -125,17 +132,18 @@ theorem differentialEntropy_le_conv_right [IsProbabilityMeasure μ] [IsProbabili
       ENNReal.ofReal_le_ofReal_iff (hI ▸ integral_nonneg fun x ↦ (hk x).1)] at hdp
     exact EReal.coe_le_coe_iff.2 (by linarith)
 
-/-- **Adding an independent summand does not decrease the differential entropy.** For
-probability measures `μ` and `ν` with finite second moments, `h(μ) ≤ h(μ ∗ ν)` in `EReal`. -/
+/-- *Adding an independent summand does not decrease the differential entropy.* For probability
+measures {lean}`μ` and {lean}`ν` with finite second moments, $`h(\mu) \le h(\mu * \nu)` in
+{name}`EReal`. -/
 theorem differentialEntropy_le_conv_left [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hμ : MemLp id 2 μ) (hν : MemLp id 2 ν) :
     differentialEntropy μ ≤ differentialEntropy (μ ∗ ν : Measure (EuclideanSpace ℝ ι)) := by
   rw [Measure.conv_comm]
   exact differentialEntropy_le_conv_right hν hμ
 
-/-- **Adding an independent summand does not decrease the differential entropy.** For
-probability measures `μ` and `ν` with finite second moments,
-`max (h(μ), h(ν)) ≤ h(μ ∗ ν)` in `EReal` (Madiman–Melbourne–Xu, Theorem 2.1). -/
+/-- *Adding an independent summand does not decrease the differential entropy.* For
+probability measures {lean}`μ` and {lean}`ν` with finite second moments,
+$`\max (h(\mu), h(\nu)) \le h(\mu * \nu)` in {name}`EReal` (Madiman–Melbourne–Xu, Theorem 2.1). -/
 theorem max_differentialEntropy_le_conv [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hμ : MemLp id 2 μ) (hν : MemLp id 2 ν) :
     max (differentialEntropy μ) (differentialEntropy ν) ≤

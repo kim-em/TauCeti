@@ -9,46 +9,51 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import TauCeti.InformationTheory.Coding.Equivalence
 public import TauCeti.InformationTheory.Coding.MinimumDistance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight distributions and weight enumerators
 
-For a set of words `C` on a finite coordinate type `ι` of size `n`, the *weight distribution*
-`A_w(C)` counts the words of Hamming weight `w`, and the *homogeneous weight enumerator* is
+For a set of words $`C` on a finite coordinate type $`\iota` of size $`n`, the _weight distribution_
+$`A_w(C)` counts the words of Hamming weight $`w`, and the _homogeneous weight enumerator_ is
 
-  `W_C(X, Y) = ∑_w A_w(C) X^(n-w) Y^w`,
+  $`W_C(X, Y) = \sum_w A_w(C) X^{n-w} Y^w`,
 
-which for finite `C` equals the sum over codewords `∑_{c ∈ C} X^(n - wt c) Y^(wt c)`. It is
-a homogeneous polynomial of degree `n` with integer coefficients, with the variables `0, 1` of
-`MvPolynomial (Fin 2) ℤ` playing the roles of `X, Y`. Its one-variable specialization at `X = 1`
-is the *weight polynomial* `∑_w A_w(C) Y^w`, of degree at most `n`.
+which for finite $`C` equals the sum over codewords $`\sum_{c \in C} X^{n - wt c} Y^{wt c}`. It is a
+homogeneous polynomial of degree $`n` with integer coefficients, with the variables $`0, 1` of
+{lean}`MvPolynomial (Fin 2) ℤ` playing the roles of $`X, Y`. Its one-variable specialization at
+$`X = 1` is the _weight polynomial_ $`\sum_w A_w(C) Y^w`, of degree at most $`n`.
 
 These invariants carry the Hamming data of a finite code in the form used by the MacWilliams
-identity `#C · W_{C⊥}(X, Y) = W_C(X + (q - 1) Y, X - Y)`: they are unchanged by monomial
+identity $`\#C \cdot W_{C^\perp}(X, Y) = W_C(X + (q - 1) Y, X - Y)`: they are unchanged by monomial
 equivalence and recover the cardinality and minimum distance of a finite additive code.
 
 ## Main definitions
 
-* `Set.weightDistribution C w`: the number of words of `C` of Hamming weight `w`.
-* `Set.weightEnumerator C`: the homogeneous weight enumerator `W_C(X, Y)`.
-* `Set.weightPolynomial C`: the one-variable weight enumerator `W_C(1, Y)`.
+* {forward}`Set.weightDistribution` $`C` $`w`: the number of words of $`C` of Hamming weight $`w`.
+* {forward}`Set.weightEnumerator` $`C`: the homogeneous weight enumerator $`W_C(X, Y)`.
+* {forward}`Set.weightPolynomial` $`C`: the one-variable weight enumerator $`W_C(1, Y)`.
 
 ## Main statements
 
-* `Set.weightEnumerator_eq_sum`: `W_C` is the sum over codewords of `X^(n - wt c) Y^(wt c)`.
-* `Set.weightPolynomial_eq_sum`: the weight polynomial is the sum over codewords of `Y^(wt c)`.
-* `Set.coeff_weightEnumerator`, `Set.coeff_weightPolynomial`: the coefficients are the weight
-  distribution.
-* `Set.isHomogeneous_weightEnumerator`, `Set.eval_one_weightEnumerator`: `W_C` is homogeneous of
-  degree `n`, and `W_C(1, 1) = #C`.
-* `Set.hammingMinDist_eq_sInf_weightDistribution`: the minimum distance of a finite additive
-  code is its least positive weight with nonzero multiplicity.
-* `TauCeti.IsMonomialEquivalent.weightEnumerator_eq`: monomially equivalent codes have the same
-  weight enumerator.
+* {forward}`Set.weightEnumerator_eq_sum`: $`W_C` is the sum over codewords of
+  $`X^{n - wt c} Y^{wt c}`.
+* {forward}`Set.weightPolynomial_eq_sum`: the weight polynomial is the sum over codewords of
+  $`Y^{wt c}`.
+* {forward}`Set.coeff_weightEnumerator`, {forward}`Set.coeff_weightPolynomial`: the coefficients are
+  the weight distribution.
+* {forward}`Set.isHomogeneous_weightEnumerator`, {forward}`Set.eval_one_weightEnumerator`: $`W_C` is
+  homogeneous of degree $`n`, and $`W_C(1, 1) = \#C`.
+* {forward}`Set.hammingMinDist_eq_sInf_weightDistribution`: the minimum distance of a finite
+  additive code is its least positive weight with nonzero multiplicity.
+* {forward}`TauCeti.IsMonomialEquivalent.weightEnumerator_eq`: monomially equivalent codes have the
+  same weight enumerator.
 
 ## References
 
-W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
 Press (2003), §7.2; F. J. MacWilliams and N. J. A. Sloane, *The Theory of Error-Correcting
 Codes*, North-Holland (1977), Chapter 5, §2.
 -/
@@ -64,8 +69,8 @@ variable {ι : Type*} {β : ι → Type*} [Fintype ι] [∀ i, Zero (β i)] [∀
 
 /-! ### The weight distribution -/
 
-/-- The weight distribution of a set of words: the number of words of Hamming weight `w`.
-It is meaningful for finite sets of words; for an infinite fibre `Nat.card` is zero. -/
+/-- The weight distribution of a set of words: the number of words of Hamming weight {lean}`w`.
+It is meaningful for finite sets of words; for an infinite fibre {name}`Nat.card` is zero. -/
 noncomputable def weightDistribution (C : Set (∀ i, β i)) (w : ℕ) : ℕ :=
   Nat.card {x : ∀ i, β i // x ∈ C ∧ hammingNorm x = w}
 
@@ -111,8 +116,8 @@ theorem sum_weightDistribution (hC : C.Finite) :
 
 /-! ### The homogeneous weight enumerator -/
 
-/-- The homogeneous Hamming weight enumerator `W_C(X, Y) = ∑_w A_w(C) X^(n-w) Y^w`, where `n`
-is the length, `A_w(C)` is the weight distribution, and the variables `0, 1` are `X, Y`. -/
+/-- The homogeneous Hamming weight enumerator $`W_C(X, Y) = \sum_w A_w(C) X^{n-w} Y^w`, where $`n`
+is the length, $`A_w(C)` is the weight distribution, and the variables $`0, 1` are $`X, Y`. -/
 noncomputable def weightEnumerator (C : Set (∀ i, β i)) : MvPolynomial (Fin 2) ℤ :=
   ∑ w ∈ Finset.range (Fintype.card ι + 1),
     MvPolynomial.C (C.weightDistribution w : ℤ) * X 0 ^ (Fintype.card ι - w) * X 1 ^ w
@@ -122,8 +127,8 @@ theorem weightEnumerator_def (C : Set (∀ i, β i)) :
       MvPolynomial.C (C.weightDistribution w : ℤ) * X 0 ^ (Fintype.card ι - w) * X 1 ^ w :=
   (rfl)
 
-/-- The weight enumerator of a finite set of words is the sum over its words `c` of
-`X^(n - wt c) Y^(wt c)`. -/
+/-- The weight enumerator of a finite set of words is the sum over its words $`c` of
+$`X^{n - wt c} Y^{wt c}`. -/
 theorem weightEnumerator_eq_sum (hC : C.Finite) :
     C.weightEnumerator =
       ∑ c ∈ hC.toFinset, X 0 ^ (Fintype.card ι - hammingNorm c) * X 1 ^ hammingNorm c := by
@@ -144,7 +149,7 @@ theorem weightEnumerator_eq_sum_monomial (C : Set (∀ i, β i)) :
     mul_one]
 
 /-- The coefficients of the weight enumerator are the weight distribution: the coefficient of
-`X^a Y^b` is `A_b(C)` when `a + b` is the length, and zero otherwise. -/
+$`X^a Y^b` is $`A_b(C)` when $`a + b` is the length, and zero otherwise. -/
 @[simp]
 theorem coeff_weightEnumerator (C : Set (∀ i, β i)) (d : Fin 2 →₀ ℕ) :
     C.weightEnumerator.coeff d =
@@ -179,7 +184,7 @@ theorem isHomogeneous_weightEnumerator (C : Set (∀ i, β i)) :
   exact h
 
 /-- The weight enumerator of a finite set of words evaluates to its cardinality at
-`X = Y = 1`. -/
+$`X = Y = 1`. -/
 @[simp]
 theorem eval_one_weightEnumerator (hC : C.Finite) :
     eval 1 C.weightEnumerator = Nat.card C := by
@@ -187,8 +192,8 @@ theorem eval_one_weightEnumerator (hC : C.Finite) :
 
 /-! ### The one-variable weight enumerator -/
 
-/-- The one-variable weight enumerator `∑_w A_w(C) Y^w`, the specialization of the homogeneous
-weight enumerator at `X = 1`. -/
+/-- The one-variable weight enumerator $`\sum_w A_w(C) Y^w`, the specialization of the homogeneous
+weight enumerator at $`X = 1`. -/
 noncomputable def weightPolynomial (C : Set (∀ i, β i)) : Polynomial ℤ :=
   ∑ w ∈ Finset.range (Fintype.card ι + 1), Polynomial.monomial w (C.weightDistribution w : ℤ)
 
@@ -208,21 +213,21 @@ theorem coeff_weightPolynomial (C : Set (∀ i, β i)) (w : ℕ) :
   rw [weightDistribution_eq_zero_of_card_lt (by simpa [Nat.lt_succ_iff] using hw),
     Nat.cast_zero]
 
-/-- The one-variable weight enumerator is the homogeneous one evaluated at `X = 1`. -/
+/-- The one-variable weight enumerator is the homogeneous one evaluated at $`X = 1`. -/
 theorem aeval_weightEnumerator (C : Set (∀ i, β i)) :
     aeval ![1, Polynomial.X] C.weightEnumerator = C.weightPolynomial := by
   simp only [weightEnumerator_def, weightPolynomial_def, map_sum]
   refine sum_congr rfl fun w _ ↦ ?_
   simp [← Polynomial.C_mul_X_pow_eq_monomial]
 
-/-- The one-variable weight enumerator of a finite set of words is the sum over its words `c` of
-`Y^(wt c)`. -/
+/-- The one-variable weight enumerator of a finite set of words is the sum over its words $`c` of
+$`Y^{wt c}`. -/
 theorem weightPolynomial_eq_sum (hC : C.Finite) :
     C.weightPolynomial = ∑ c ∈ hC.toFinset, Polynomial.X ^ hammingNorm c := by
   simp [← aeval_weightEnumerator, weightEnumerator_eq_sum hC]
 
 /-- The one-variable weight enumerator of a finite set of words evaluates to its cardinality at
-`Y = 1`. -/
+$`Y = 1`. -/
 @[simp]
 theorem eval_one_weightPolynomial (hC : C.Finite) :
     C.weightPolynomial.eval 1 = Nat.card C := by
@@ -271,9 +276,10 @@ theorem weightDistribution_image (C : Set (∀ i, β i)) (f : (∀ i, β i) ≃ 
 
 end WeightPreservingEquivalence
 
-/-- A finite set containing zero whose nonzero words all have weight `d` has one word of
-weight zero and no words of any weight other than zero and `d`. For `d ≠ 0` it has `Nat.card C - 1`
-words of weight `d`. For `d = 0` the set is the singleton `{0}`, whose one word has weight zero. -/
+/-- A finite set containing zero whose nonzero words all have weight {lean}`d` has one word of
+weight zero and no words of any weight other than zero and {lean}`d`. For $`d \ne 0` it has
+{lean}`Nat.card C - 1` words of weight {lean}`d`. For $`d = 0` the set is the singleton
+{lean}`({0} : Set (∀ i, β i))`, whose one word has weight zero. -/
 theorem weightDistribution_eq_of_constant_weight {ι : Type*} {β : ι → Type*} [Fintype ι]
     [∀ i, Zero (β i)] [∀ i, DecidableEq (β i)] {C : Set (∀ i, β i)} {d : ℕ}
     (hC : C.Finite) (h0 : 0 ∈ C)
@@ -343,8 +349,8 @@ theorem weightEnumerator_bot {ι R : Type*} [Fintype ι] [Semiring R] [Decidable
 
 variable {ι R : Type*} [Fintype ι] [Zero R] [DecidableEq R]
 
-/-- Summing the coordinate factor of a weight monomial, `X` at a zero letter and `Y` at a nonzero
-one, over an alphabet with `q` letters gives `X + (q - 1) Y`. -/
+/-- Summing the coordinate factor of a weight monomial, {name}`X` at a zero letter and $`Y` at a
+nonzero one, over an alphabet with $`q` letters gives $`X + (q - 1) Y`. -/
 @[simp]
 theorem sum_ite_eq_zero_X_zero_X_one [Fintype R] :
     (∑ a : R, if a = 0 then (X 0 : MvPolynomial (Fin 2) ℤ) else X 1) =
@@ -353,7 +359,7 @@ theorem sum_ite_eq_zero_X_zero_X_one [Fintype R] :
   rw [Fintype.sum_eq_add_sum_compl 0, sum_congr rfl fun a ha ↦ ite_eq_right (by simpa using ha)]
   simp [card_compl, Nat.card_eq_fintype_card, Nat.cast_sub Fintype.card_pos]
 
-/-- The whole word space has weight enumerator `(X + (q - 1) Y)^n`. -/
+/-- The whole word space has weight enumerator $`(X + (q - 1) Y)^n`. -/
 @[simp]
 theorem weightEnumerator_univ [Finite R] :
     (Set.univ : Set (ι → R)).weightEnumerator =

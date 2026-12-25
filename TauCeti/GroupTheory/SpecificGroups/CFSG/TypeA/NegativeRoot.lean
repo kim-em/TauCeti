@@ -7,6 +7,8 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeA.Basic
 
+set_option doc.verso true
+
 /-!
 # Negative simple roots of the type-A Steinberg maps
 
@@ -15,16 +17,17 @@ subgroups by the index's diagram permutation. The additive parameter is unchange
 factor and raised to the field order by the Steinberg map. This includes both the untwisted and
 twisted families, with the identity and chain reversal respectively.
 
-These equations complement the positive-simple-root equations in `TypeA.Basic`. Together they
-supply the signed simple-root values needed to compare the represented Steinberg map with an
-independently constructed map. We use `SlStd.rootSubgroupPoints` directly, without introducing
-another family of root maps. The proof uses the standard carrier's signed graph and Frobenius
-formulas and the native index's diagram permutation.
+These equations complement the positive-simple-root equations in
+{module}`TauCeti.GroupTheory.SpecificGroups.CFSG.TypeA.Basic`. Together they supply the signed
+simple-root values needed to compare the represented Steinberg map with an independently constructed
+map. We use {name (full := TauCeti.SlStd.rootSubgroupPoints)}`SlStd.rootSubgroupPoints` directly,
+without introducing another family of root maps. The proof uses the standard carrier's signed graph
+and Frobenius formulas and the native index's diagram permutation.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type*, §§1.15–1.17.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 10–11.
+* R. W. Carter, _Finite Groups of Lie Type_, §§1.15–1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 10–11.
 -/
 
 public section
@@ -33,7 +36,7 @@ namespace TauCeti.TypeALieIndex
 
 variable (d : TypeALieIndex) (i : Fin d.val.rank) (u : Multiplicative d.val.Closure)
 
-/-- The type-A graph factor sends the lowering subgroup at `i` to the lowering subgroup at the
+/-- The type-A graph factor sends the lowering subgroup at {lean}`i` to the lowering subgroup at the
 selected diagram image, with no sign or change of additive parameter. -/
 @[simp]
 theorem graphAut_rootSubgroupPoints_inr :

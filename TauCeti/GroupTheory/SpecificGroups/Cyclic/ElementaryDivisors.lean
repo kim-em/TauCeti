@@ -8,23 +8,26 @@ module
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 import TauCeti.Algebra.Order.BigOperators.Sum.Min
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of elementary divisors with a fixed base
 
-An additive equivalence between finite products of `ZMod (b ^ e i)`, with `b > 1` and positive
-exponents, determines the exponents up to reindexing. For a prime `b = p` the exponents are the
-elementary divisors of a finite abelian `p`-group, so this is the uniqueness clause of the
-classification of finite abelian `p`-groups; it also identifies the finite factor of a topologically
-finitely generated abelian pro-`p` group up to reindexing of its cyclic summands.
+An additive equivalence between finite products of {name}`ZMod` $`(b^{e(i)})`, with $`b > 1` and
+positive exponents, determines the exponents up to reindexing. For a prime $`b = p` the exponents
+are the elementary divisors of a finite abelian $`p`-group, so this is the uniqueness clause of the
+classification of finite abelian $`p`-groups; it also identifies the finite factor of a
+topologically finitely generated abelian pro-$`p` group up to reindexing of its cyclic summands.
 
-The exponents are required to be positive because a factor `ZMod (b ^ 0)` is trivial and leaves
-the product unchanged.
+The exponents are required to be positive because a factor {forward_lean}`ZMod (b ^ 0)` is trivial
+and leaves the product unchanged.
 
 ## Main results
 
-* `ZMod.exists_equiv_exponents_of_pi_pow_addEquiv`: two such products have the same exponents
-  after a bijection of their finite index types.
+* {forward}`ZMod.exists_equiv_exponents_of_pi_pow_addEquiv`: two such products have the same
+  exponents after a bijection of their finite index types.
 -/
 
 public section
@@ -70,7 +73,7 @@ private theorem sum_min_eq_of_pi_pow_addEquiv {b : ℕ} (hb : 1 < b)
   simp only [AddMonoidHom.mem_ker, nsmulAddMonoidHom_apply, AddEquiv.toEquiv_eq_coe,
     EquivLike.coe_coe, ← map_nsmul f, map_eq_zero_iff f f.injective]
 
-/-- Finite products of nontrivial cyclic groups with orders powers of the same base `b > 1`
+/-- Finite products of nontrivial cyclic groups with orders powers of the same base $`b > 1`
 have uniquely determined exponents up to reindexing. Primality of the base is not needed, and the
 second index type is finite as soon as the first one is. -/
 theorem exists_equiv_exponents_of_pi_pow_addEquiv {b : ℕ} (hb : 1 < b)

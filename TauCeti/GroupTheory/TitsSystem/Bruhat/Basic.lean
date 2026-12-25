@@ -8,59 +8,64 @@ module
 public import TauCeti.GroupTheory.DoubleCoset.Basic
 public import TauCeti.GroupTheory.DoubleCoset.Identity
 public import TauCeti.GroupTheory.TitsSystem.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bruhat decomposition of a Tits system
 
-For a Tits system `(B, N)`, every element of the ambient group belongs to a double coset
-`B n B` represented by an element `n ∈ N`. Thus the canonical map from `N` to `B \ G / B`
-is surjective, and the union of the Bruhat cells is the whole group.
+For a Tits system $`(B, N)`, every element of the ambient group belongs to a double coset $`B n B`
+represented by an element $`n \in N`. Thus the canonical map from $`N` to $`B \backslash G / B` is
+surjective, and the union of the Bruhat cells is the whole group.
 
-The file also establishes the left rank-one multiplication law. If `s` is simple and `w` belongs to
-the Weyl group, then `(B s B)(B w B)` is either `B (s w) B` or
-`B (s w) B ∪ B w B`. This sharpens the subset appearing among the Tits-system axioms: the
-adjacent cell always occurs, and the product can acquire only the original cell in addition.
+The file also establishes the left rank-one multiplication law. If $`s` is simple and $`w` belongs
+to the Weyl group, then $`(B s B)(B w B)` is either $`B (s w) B` or $`B (s w) B \cup B w B`. This
+sharpens the subset appearing among the Tits-system axioms: the adjacent cell always occurs, and the
+product can acquire only the original cell in addition.
 
 The proof uses the multiplication axiom first for a simple reflection. Since the simple
-reflections generate `W = N / (B ∩ N)` and are involutions, induction in `W` shows that left
+reflections generate $`W = N / (B \cap N)` and are involutions, induction in $`W` shows that left
 multiplication by any Bruhat cell preserves the union of the cells. That union is consequently a
-subgroup containing both `B` and `N`, hence is all of `G` by the generation axiom.
+subgroup containing both $`B` and $`N`, hence is all of $`G` by the generation axiom.
 
 Inversion, the corresponding right multiplication law, and the subword expansion of a product of
-simple cells are developed in `TauCeti.GroupTheory.TitsSystem.Bruhat.Subword`.
+simple cells are developed in {module -checked}`TauCeti.GroupTheory.TitsSystem.Bruhat.Subword`.
 
 ## Main declarations
 
-* `TauCeti.TitsSystem.bruhatCells`: the union of the double cosets `B n B`, for `n ∈ N`.
-* `TauCeti.TitsSystem.bruhatCell`: the Bruhat cell indexed by an element of the Weyl group.
-* `TauCeti.TitsSystem.mem_bruhatCell_iff`: membership in a Weyl-indexed Bruhat cell in terms of
-  a representative in `N`.
-* `TauCeti.TitsSystem.exists_mem_bruhatCell`: every Weyl-indexed Bruhat cell contains a
-  representative from `N`.
-* `TauCeti.TitsSystem.subgroupB_mul_bruhatCell` and `TauCeti.TitsSystem.bruhatCell_mul_subgroupB`:
-  the identity cell `B` is absorbed by every cell.
-* `TauCeti.TitsSystem.subgroupB_le_of_bruhatCell_subset`: a subgroup containing a Bruhat cell
-  contains `B`.
-* `TauCeti.TitsSystem.bruhatCells_eq_univ`: the Bruhat cells cover the ambient group.
-* `TauCeti.TitsSystem.bruhatCell_mul_eq_or_eq_union_of_mem_simple`: multiplication on the left by
-  a simple Bruhat cell gives either the adjacent cell or its union with the original cell.
-* `TauCeti.TitsSystem.subset_bruhatCell_mul_of_mem_simple` and
-  `TauCeti.TitsSystem.bruhatCell_mul_subset_union_of_mem_simple`: the adjacent cell always occurs
-  in the product with a simple cell on the left, and nothing beyond the adjacent and the original
-  cell does.
-* `TauCeti.TitsSystem.bruhatCell_mul_self_eq_union_of_mem_simple`: the square of a simple cell is
-  its union with the identity cell.
-* `TauCeti.TitsSystem.subset_bruhatCell_mul_right`: the adjacent cell always occurs in the product
-  of cells on the right.
-* `TauCeti.TitsSystem.exists_mem_doubleCoset`: every group element lies in a cell represented
-  by `N`.
-* `TauCeti.TitsSystem.doubleCosetMk_surjective`: the induced map `N → B \ G / B` is
-  surjective.
+* {forward}`TauCeti.TitsSystem.bruhatCells`: the union of the double cosets $`B n B`, for
+  $`n \in N`.
+* {forward}`TauCeti.TitsSystem.bruhatCell`: the Bruhat cell indexed by an element of the Weyl group.
+* {forward}`TauCeti.TitsSystem.mem_bruhatCell_iff`: membership in a Weyl-indexed Bruhat cell in
+  terms of a representative in $`N`.
+* {forward}`TauCeti.TitsSystem.exists_mem_bruhatCell`: every Weyl-indexed Bruhat cell contains a
+  representative from $`N`.
+* {forward}`TauCeti.TitsSystem.subgroupB_mul_bruhatCell` and
+  {forward}`TauCeti.TitsSystem.bruhatCell_mul_subgroupB`: the identity cell $`B` is absorbed by
+  every cell.
+* {forward}`TauCeti.TitsSystem.subgroupB_le_of_bruhatCell_subset`: a subgroup containing a Bruhat
+  cell contains $`B`.
+* {forward}`TauCeti.TitsSystem.bruhatCells_eq_univ`: the Bruhat cells cover the ambient group.
+* {forward}`TauCeti.TitsSystem.bruhatCell_mul_eq_or_eq_union_of_mem_simple`: multiplication on the
+  left by a simple Bruhat cell gives either the adjacent cell or its union with the original cell.
+* {forward}`TauCeti.TitsSystem.subset_bruhatCell_mul_of_mem_simple` and
+  {forward}`TauCeti.TitsSystem.bruhatCell_mul_subset_union_of_mem_simple`: the adjacent cell always
+  occurs in the product with a simple cell on the left, and nothing beyond the adjacent and the
+  original cell does.
+* {forward}`TauCeti.TitsSystem.bruhatCell_mul_self_eq_union_of_mem_simple`: the square of a simple
+  cell is its union with the identity cell.
+* {forward}`TauCeti.TitsSystem.subset_bruhatCell_mul_right`: the adjacent cell always occurs in the
+  product of cells on the right.
+* {forward}`TauCeti.TitsSystem.exists_mem_doubleCoset`: every group element lies in a cell
+  represented by $`N`.
+* {forward}`TauCeti.TitsSystem.doubleCosetMk_surjective`: the induced map
+  $`N \to B \backslash G / B` is surjective.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Sections 29.1--29.2.
-* T. A. Springer, *Linear Algebraic Groups*, second edition (1998), Section 8.3.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Sections 29.1--29.2.
+* T. A. Springer, _Linear Algebraic Groups_, second edition (1998), Section 8.3.
 -/
 
 public section
@@ -73,20 +78,21 @@ universe u
 
 variable {G : Type u} [Group G] (T : TitsSystem G)
 
-/-- The union of the Bruhat cells `B n B` represented by elements `n` of `N`. -/
+/-- The union of the Bruhat cells $`B n B` represented by elements $`n` of $`N`. -/
 def bruhatCells : Set G :=
   ⋃ n : T.subgroupN,
     DoubleCoset.doubleCoset (n : G) T.subgroupB T.subgroupB
 
 /-- An element lies in the union of Bruhat cells exactly when it lies in a cell represented by
-an element of `N`. -/
+an element of $`N`. -/
 theorem mem_bruhatCells_iff (g : G) :
     g ∈ T.bruhatCells ↔
       ∃ n : T.subgroupN,
         g ∈ DoubleCoset.doubleCoset (n : G) T.subgroupB T.subgroupB := by
   simp only [bruhatCells, Set.mem_iUnion]
 
-/-- Representatives of the same class modulo `B ∩ N` determine the same `B`-double coset. -/
+/-- Representatives of the same class modulo $`B \cap N` determine the same {lean}`B`-double coset.
+-/
 private theorem doubleCoset_eq_of_mk_eq (B N : Subgroup G) [(B.subgroupOf N).Normal]
     {n m : N}
     (h : (QuotientGroup.mk n : N ⧸ (B.subgroupOf N)) = QuotientGroup.mk m) :
@@ -98,20 +104,20 @@ private theorem doubleCoset_eq_of_mk_eq (B N : Subgroup G) [(B.subgroupOf N).Nor
   simpa only [one_mul, Subgroup.coe_mul, Subgroup.coe_inv] using
     congrArg Subtype.val (eq_mul_inv_of_mul_eq hnz)
 
-/-- The Bruhat cell `B w B` indexed by an element `w` of the Weyl group. -/
+/-- The Bruhat cell $`B w B` indexed by an element {lean}`w` of the Weyl group. -/
 noncomputable def bruhatCell (w : T.WeylGroup) : Set G :=
   w.liftOn' (fun n : T.subgroupN ↦
     DoubleCoset.doubleCoset (n : G) T.subgroupB T.subgroupB) fun _n _m h ↦
       doubleCoset_eq_of_mk_eq T.subgroupB T.subgroupN (Quotient.sound h)
 
-/-- The Bruhat cell at the class of `n ∈ N` is the double coset `B n B`. -/
+/-- The Bruhat cell at the class of $`n \in N` is the double coset $`B n B`. -/
 @[simp]
 theorem bruhatCell_mk (n : T.subgroupN) :
     T.bruhatCell (QuotientGroup.mk n) =
       DoubleCoset.doubleCoset (n : G) T.subgroupB T.subgroupB :=
   Quotient.liftOn'_mk'' _ _ _
 
-/-- Membership in a Weyl-indexed Bruhat cell is witnessed by some representative in `N`. -/
+/-- Membership in a Weyl-indexed Bruhat cell is witnessed by some representative in $`N`. -/
 theorem mem_bruhatCell_iff {g : G} {w : T.WeylGroup} :
     g ∈ T.bruhatCell w ↔
       ∃ n : T.subgroupN, QuotientGroup.mk n = w ∧
@@ -140,7 +146,7 @@ theorem exists_mem_bruhatCell (w : T.WeylGroup) :
   rw [← hn, QuotientGroup.mk'_apply, T.bruhatCell_mk]
   exact DoubleCoset.mem_doubleCoset_self _ _ _
 
-/-- The Bruhat cell indexed by the identity of the Weyl group is `B`. -/
+/-- The Bruhat cell indexed by the identity of the Weyl group is $`B`. -/
 @[simp]
 theorem bruhatCell_one : T.bruhatCell 1 = (T.subgroupB : Set G) := by
   calc
@@ -149,8 +155,8 @@ theorem bruhatCell_one : T.bruhatCell 1 = (T.subgroupB : Set G) := by
     _ = DoubleCoset.doubleCoset (1 : G) T.subgroupB T.subgroupB := T.bruhatCell_mk 1
     _ = T.subgroupB := doubleCoset_one_self T.subgroupB
 
-/-- The identity cell `B` (see `TauCeti.TitsSystem.bruhatCell_one`) is absorbed on the left:
-`B (B w B) = B w B`. -/
+/-- The identity cell $`B` (see {name}`TauCeti.TitsSystem.bruhatCell_one`) is absorbed on the left:
+$`B (B w B) = B w B`. -/
 @[simp]
 theorem subgroupB_mul_bruhatCell (w : T.WeylGroup) :
     (T.subgroupB : Set G) * T.bruhatCell w = T.bruhatCell w := by
@@ -158,8 +164,8 @@ theorem subgroupB_mul_bruhatCell (w : T.WeylGroup) :
   simp only [QuotientGroup.mk'_apply, bruhatCell_mk, DoubleCoset.doubleCoset]
   rw [← mul_assoc, ← mul_assoc, coe_mul_coe]
 
-/-- The identity cell `B` (see `TauCeti.TitsSystem.bruhatCell_one`) is absorbed on the right:
-`(B w B) B = B w B`. -/
+/-- The identity cell $`B` (see {name}`TauCeti.TitsSystem.bruhatCell_one`) is absorbed on the right:
+$`(B w B) B = B w B`. -/
 @[simp]
 theorem bruhatCell_mul_subgroupB (w : T.WeylGroup) :
     T.bruhatCell w * (T.subgroupB : Set G) = T.bruhatCell w := by
@@ -167,7 +173,7 @@ theorem bruhatCell_mul_subgroupB (w : T.WeylGroup) :
   simp only [QuotientGroup.mk'_apply, bruhatCell_mk, DoubleCoset.doubleCoset]
   rw [mul_assoc, coe_mul_coe]
 
-/-- A subgroup containing a Bruhat cell contains `B`. -/
+/-- A subgroup containing a Bruhat cell contains $`B`. -/
 theorem subgroupB_le_of_bruhatCell_subset {P : Subgroup G} {w : T.WeylGroup}
     (hw : T.bruhatCell w ⊆ P) : T.subgroupB ≤ P := by
   obtain ⟨n, _, hn⟩ := T.exists_mem_bruhatCell w
@@ -177,8 +183,8 @@ theorem subgroupB_le_of_bruhatCell_subset {P : Subgroup G} {w : T.WeylGroup}
     exact Set.mul_mem_mul hn hb
   simpa using P.mul_mem (P.inv_mem (hw hn)) (hw hnb)
 
-/-- The union over `N` defining `bruhatCells` can equivalently be indexed canonically by the Weyl
-group. -/
+/-- The union over $`N` defining {name}`bruhatCells` can equivalently be indexed canonically by the
+Weyl group. -/
 theorem bruhatCells_eq_iUnion_bruhatCell :
     T.bruhatCells = ⋃ w : T.WeylGroup, T.bruhatCell w := by
   rw [bruhatCells, ← (QuotientGroup.mk'_surjective T.intersection).iUnion_comp]
@@ -209,11 +215,11 @@ theorem subset_bruhatCell_mul_right (w s : T.WeylGroup) :
   exact DoubleCoset.doubleCoset_mul_subset_mul_doubleCoset (M := G) T.subgroupB T.subgroupB
     T.subgroupB T.subgroupB.one_mem _ _
 
-/-- **Multiplication by a simple Bruhat cell.** If `r` represents a simple reflection and `w`
-lies in `N`, then `(B r B)(B w B)` is either the adjacent cell `B (r w) B` or the union of that
-cell with `B w B`.
+/-- *Multiplication by a simple Bruhat cell.* If {lean}`r` represents a simple reflection and
+{lean}`w` lies in $`N`, then $`(B r B)(B w B)` is either the adjacent cell $`B (r w) B` or the union
+of that cell with $`B w B`.
 
-The conclusion is independent of the chosen representative `r` of the simple reflection. -/
+The conclusion is independent of the chosen representative {lean}`r` of the simple reflection. -/
 private theorem mul_doubleCoset_eq_or_eq_union_of_mem_simple {s : T.WeylGroup}
     (hs : s ∈ T.simple)
     (r : T.subgroupN) (hr : (QuotientGroup.mk r : T.WeylGroup) = s)
@@ -264,9 +270,9 @@ private theorem mul_doubleCoset_eq_or_eq_union_of_mem_simple {s : T.WeylGroup}
         exact DoubleCoset.mem_doubleCoset_self T.subgroupB T.subgroupB (w : G)
     · exact hC
 
-/-- **Weyl-indexed multiplication by a simple Bruhat cell.** For a simple reflection `s` and a
-Weyl-group element `w`, the product of their cells is either the cell at `s * w` or its union
-with the cell at `w`. -/
+/-- *Weyl-indexed multiplication by a simple Bruhat cell.* For a simple reflection {lean}`s` and a
+Weyl-group element {lean}`w`, the product of their cells is either the cell at $`s \cdot w` or its
+union with the cell at {lean}`w`. -/
 theorem bruhatCell_mul_eq_or_eq_union_of_mem_simple {s : T.WeylGroup} (hs : s ∈ T.simple)
     (w : T.WeylGroup) :
     T.bruhatCell s * T.bruhatCell w = T.bruhatCell (s * w) ∨
@@ -296,10 +302,10 @@ theorem bruhatCell_mul_subset_union_of_mem_simple {s : T.WeylGroup} (hs : s ∈ 
   · rw [h]
 
 /-- The square of a simple Bruhat cell is the union of that cell with the identity cell:
-`(B s B)(B s B) = B ∪ B s B`.
+$`(B s B)(B s B) = B \cup B s B`.
 
 The nondegeneracy axiom rules out the smaller alternative in
-`TauCeti.TitsSystem.bruhatCell_mul_eq_or_eq_union_of_mem_simple`. -/
+{name}`TauCeti.TitsSystem.bruhatCell_mul_eq_or_eq_union_of_mem_simple`. -/
 @[simp]
 theorem bruhatCell_mul_self_eq_union_of_mem_simple {s : T.WeylGroup} (hs : s ∈ T.simple) :
     T.bruhatCell s * T.bruhatCell s = T.bruhatCell 1 ∪ T.bruhatCell s := by
@@ -461,14 +467,14 @@ private theorem bruhatCells_inv_mem {x : G} (hx : x ∈ T.bruhatCells) :
     (congrArg (fun H : Subgroup G ↦ (H : Set G)) htop).trans Subgroup.coe_top
 
 /-- Every element of the ambient group belongs to a Bruhat cell represented by an element of
-`N`. -/
+$`N`. -/
 theorem exists_mem_doubleCoset (g : G) :
     ∃ n : T.subgroupN,
       g ∈ DoubleCoset.doubleCoset (n : G) T.subgroupB T.subgroupB := by
   rw [← T.mem_bruhatCells_iff, T.bruhatCells_eq_univ]
   exact Set.mem_univ g
 
-/-- The canonical map from `N` to the double-coset quotient `B \ G / B` is surjective. -/
+/-- The canonical map from $`N` to the double-coset quotient $`B \backslash G / B` is surjective. -/
 theorem doubleCosetMk_surjective :
     Function.Surjective
       (fun n : T.subgroupN ↦

@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.SurfaceGroup.Prym.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deck transformations on algebraic Prym cohomology
 
 This module proves that the conjugation and descended deck actions from
-`TauCeti.RepresentationTheory.InversePullback` preserve `compactPrymCohomology φ R`, and defines
-`compactPrymDeckRepresentation` by restricting the deck action to this subspace. It also proves
-that the Prym stabilizer normalizes the deck action by target conjugation, both on all kernel
-characters and on the compact subspace. This compatibility is used to preserve deck-isotypic
-components.
+{module}`TauCeti.RepresentationTheory.InversePullback` preserve
+$`\operatorname{compactPrymCohomology}(\varphi, R)`, and defines
+{forward (full := TauCeti.SurfaceGroup.Orientable.compactPrymDeckRepresentation)}`compactPrymDeckRepresentation`
+by restricting the deck action to this subspace. It also proves that the Prym stabilizer normalizes
+the deck action by target conjugation, both on all kernel characters and on the compact subspace.
+This compatibility is used to preserve deck-isotypic components.
 
 ## References
 
-* A. Landesman and D. Litt, *Canonical representations of surface groups*, Annals of Mathematics
+* A. Landesman and D. Litt, _Canonical representations of surface groups_, Annals of Mathematics
   199 (2024), Notation 7.1.1 and §7.2.
 -/
 

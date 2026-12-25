@@ -10,44 +10,50 @@ public import TauCeti.InformationTheory.Coding.EuclideanDual
 public import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.Algebra.Module.ZMod
 import TauCeti.LinearAlgebra.QuadraticForm.CubicDiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factor sets of code loops
 
-Let `C` be a binary linear code. Griess's *code loop* of `C` is a loop structure on `𝔽₂ × C` with
-product `(a, d)(b, e) = (a + b + θ(d, e), d + e)`, where the *factor set* `θ : C → C → 𝔽₂`
-records the three invariants of the loop in terms of the weights of the code:
+Let $`C` be a binary linear code. Griess's _code loop_ of $`C` is a loop structure on
+$`\mathbb{F}_2 \times C` with product $`(a, d)(b, e) = (a + b + \theta(d, e), d + e)`, where the
+_factor set_ $`\theta : C \to C \to \mathbb{F}_2` records the three invariants of the loop in terms
+of the weights of the code:
 
-* `θ(d, d) = |d| / 4`, the square of an element above `d`;
-* `θ(d, e) + θ(e, d) = |d ∩ e| / 2`, the commutator of elements above `d` and `e`;
-* `θ(d, e) + θ(d + e, f) + θ(e, f) + θ(d, e + f) = |d ∩ e ∩ f|`, their associator.
+* $`\theta(d, d) = |d| / 4`, the square of an element above $`d`;
+* $`\theta(d, e) + \theta(e, d) = |d \cap e| / 2`, the commutator of elements above $`d` and $`e`;
+* $`\theta(d, e) + \theta(d + e, f) + \theta(e, f) + \theta(d, e + f) = |d \cap e \cap f|`, their
+  associator.
 
 This file defines such factor sets and proves that they exist exactly for doubly even codes. A
 factor set forces the code to be doubly even, and for a doubly even code a quarter of the weight
-is a function of degree three on `C` whose polarizations are the other two invariants, so that
-`TauCeti.exists_map_add_eq_and_apply_self_eq` produces a factor set that is moreover linear in
+is a function of degree three on $`C` whose polarizations are the other two invariants, so that
+{name}`TauCeti.exists_map_add_eq_and_apply_self_eq` produces a factor set that is moreover linear in
 its second variable.
 
 ## Main definitions
 
-* `TauCeti.BinaryCode.associatorForm`: the trilinear form `(d, e, f) ↦ |d ∩ e ∩ f|` of a binary
-  linear code, as a bilinear map from the code to its dual.
-* `TauCeti.BinaryCode.LoopFactorSet`: the factor sets of a binary linear code.
+* {forward}`TauCeti.BinaryCode.associatorForm`: the trilinear form
+  $`(d, e, f) \mapsto |d \cap e \cap f|` of a binary linear code, as a bilinear map from the code to
+  its dual.
+* {forward}`TauCeti.BinaryCode.LoopFactorSet`: the factor sets of a binary linear code.
 
 ## Main results
 
-* `TauCeti.BinaryCode.LoopFactorSet.isDoublyEven`: a code with a factor set is doubly even.
-* `TauCeti.BinaryCode.LoopFactorSet.apply_self_add`,
-  `TauCeti.BinaryCode.LoopFactorSet.apply_add_self`: the two identities behind the alternative
-  laws of the code loop.
-* `TauCeti.BinaryCode.IsDoublyEven.nonempty_loopFactorSet`,
-  `TauCeti.BinaryCode.nonempty_loopFactorSet_iff`: a binary linear code has a factor set if and
-  only if it is doubly even.
+* {forward}`TauCeti.BinaryCode.LoopFactorSet.isDoublyEven`: a code with a factor set is doubly even.
+* {forward}`TauCeti.BinaryCode.LoopFactorSet.apply_self_add`,
+  {forward}`TauCeti.BinaryCode.LoopFactorSet.apply_add_self`: the two identities behind the
+  alternative laws of the code loop.
+* {forward}`TauCeti.BinaryCode.IsDoublyEven.nonempty_loopFactorSet`,
+  {forward}`TauCeti.BinaryCode.nonempty_loopFactorSet_iff`: a binary linear code has a factor set if
+  and only if it is doubly even.
 
 ## References
 
-* R. L. Griess, *Code loops*, J. Algebra 100 (1986), 224–234.
-* T. Hsu, *Explicit constructions of code loops as centrally twisted products*, Math. Proc.
+* R. L. Griess, _Code loops_, J. Algebra 100 (1986), 224–234.
+* T. Hsu, _Explicit constructions of code loops as centrally twisted products_, Math. Proc.
   Cambridge Philos. Soc. 128 (2000), 223–232.
 -/
 
@@ -59,11 +65,11 @@ open Finset Matrix
 
 variable {ι : Type*} [Fintype ι] {C : LinearCode (ZMod 2) ι}
 
-/-- The **associator form** of a binary linear code `C`: the trilinear form
-`(d, e, f) ↦ |d ∩ e ∩ f|` on `C`, the parity of the number of coordinates in which three codewords
-are all nonzero, as a bilinear map from `C` to its dual. It is the coboundary of every factor set
-of `C` (`TauCeti.BinaryCode.LoopFactorSet.cocycle`), and so measures the failure of associativity
-in the code loops of `C`. -/
+/-- The *associator form* of a binary linear code {lean}`C`: the trilinear form
+$`(d, e, f) \mapsto |d \cap e \cap f|` on {lean}`C`, the parity of the number of coordinates in
+which three codewords are all nonzero, as a bilinear map from {lean}`C` to its dual. It is the
+coboundary of every factor set of {lean}`C` ({forward}`TauCeti.BinaryCode.LoopFactorSet.cocycle`),
+and so measures the failure of associativity in the code loops of {lean}`C`. -/
 def associatorForm (C : LinearCode (ZMod 2) ι) :
     C →ₗ[ZMod 2] C →ₗ[ZMod 2] Module.Dual (ZMod 2) C :=
   (((LinearMap.mul (ZMod 2) (ι → ZMod 2)).compr₂
@@ -99,22 +105,22 @@ theorem associatorForm_self (hC : C.IsSelfOrthogonal) (d : C) : associatorForm C
   rw [associatorForm_apply, mul_self_dotProduct, LinearMap.zero_apply]
   exact Submodule.isSelfOrthogonal_iff.mp hC d d.property f f.property
 
-/-- A *factor set* of a binary linear code `C`, in the sense of Griess: a function
-`θ : C → C → 𝔽₂` whose diagonal is a quarter of the weight, whose symmetrization is half the size
-of the intersection of two supports, and whose coboundary is the parity of the intersection of
-three supports. It is the cocycle defining the code loop of `C`. -/
+/-- A _factor set_ of a binary linear code {lean}`C`, in the sense of Griess: a function
+$`\theta : C \to C \to \mathbb{F}_2` whose diagonal is a quarter of the weight, whose symmetrization
+is half the size of the intersection of two supports, and whose coboundary is the parity of the
+intersection of three supports. It is the cocycle defining the code loop of {lean}`C`. -/
 structure LoopFactorSet (C : LinearCode (ZMod 2) ι) where
   /-- The underlying function of a factor set. -/
   toFun : C → C → ZMod 2
   /-- The diagonal of a factor set is a quarter of the weight. Use
-  `TauCeti.BinaryCode.LoopFactorSet.apply_self` instead. -/
+  {forward}`TauCeti.BinaryCode.LoopFactorSet.apply_self` instead. -/
   apply_self' (d : C) : toFun d d = ((hammingNorm (d : ι → ZMod 2) / 4 : ℕ) : ZMod 2)
   /-- The symmetrization of a factor set is half the size of the intersection of the supports.
-  Use `TauCeti.BinaryCode.LoopFactorSet.apply_add_apply_swap` instead. -/
+  Use {forward}`TauCeti.BinaryCode.LoopFactorSet.apply_add_apply_swap` instead. -/
   apply_add_apply_swap' (d e : C) : toFun d e + toFun e d =
     ((#{i | (d : ι → ZMod 2) i ≠ 0 ∧ (e : ι → ZMod 2) i ≠ 0} / 2 : ℕ) : ZMod 2)
   /-- The coboundary of a factor set is the parity of the intersection of the three supports.
-  Use `TauCeti.BinaryCode.LoopFactorSet.cocycle` instead. -/
+  Use {forward}`TauCeti.BinaryCode.LoopFactorSet.cocycle` instead. -/
   cocycle' (d e f : C) : toFun d e + toFun (d + e) f + toFun e f + toFun d (e + f) =
     (d * e : ι → ZMod 2) ⬝ᵥ f
 
@@ -217,7 +223,7 @@ theorem apply_add_add_apply_add_swap (d e f : C) :
 
 end LoopFactorSet
 
-/-- **Every doubly even binary code has a factor set** (Griess). -/
+/-- *Every doubly even binary code has a factor set* (Griess). -/
 theorem IsDoublyEven.nonempty_loopFactorSet (hC : IsDoublyEven C) :
     Nonempty (LoopFactorSet C) := by
   -- A quarter of the weight is a function of degree three on the code. It is the diagonal of a

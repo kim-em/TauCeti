@@ -7,47 +7,56 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Bessel.Zonal.PositiveDefinite
 public import TauCeti.GroupTheory.SpecificGroups.MotionGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zonal Bessel functions on the motion group
 
-For `λ ∈ ℂ` define the radial formula `φ_λ(a, k) = Ω_n(λ, |a|)` on the motion group
-`M(n) = ℝⁿ ⋊ SO(n)`, with `Ω_n` the zonal Bessel function `TauCeti.besselZonal`. For `n ≥ 2`,
-this is the spherical function of the Gel'fand pair `(M(n), SO(n))` with parameter `λ`
-(Dieudonné, §16, (188)–(192), pp. 55–56, and
-Vilenkin–Klimyk, Vol. 2, §9.3.2 (8)–(10), p. 48). It depends only on the length of the
-translation part and equals `1` at the identity for `n ≥ 1`. For `n ≥ 1`, the parameter is
-determined up to sign. `φ_λ = φ_μ` exactly when `λ² = μ²`, since `Ω_n(λ, ·)` has second
-derivative `-λ²/n` at `0`.
+For $`\lambda \in \mathbb{C}` define the radial formula
+$`\varphi_\lambda(a, k) = \Omega_n(\lambda, |a|)` on the motion group
+$`M(n) = \mathbb{R}^n \rtimes \operatorname{SO}(n)`, with $`\Omega_n` the zonal Bessel function
+{name}`TauCeti.besselZonal`. For $`n \ge 2`, this is the spherical function of the Gel'fand pair
+$`(M(n), \operatorname{SO}(n))` with parameter $`\lambda` (Dieudonné, §16, (188)–(192), pp. 55–56,
+and Vilenkin–Klimyk, Vol. 2, §9.3.2 (8)–(10), p. 48). It depends only on the length of the
+translation part and equals $`1` at the identity for $`n \ge 1`. For $`n \ge 1`, the parameter is
+determined up to sign. $`\varphi_\lambda = \varphi_\mu` exactly when $`\lambda^2 = \mu^2`, since
+$`\Omega_n(\lambda, \cdot)` has second derivative $`-\lambda^2/n` at $`0`.
 
 ## Main definitions
 
-* `TauCeti.motionSphericalFunction n λ`: the function `φ_λ(a, k) = Ω_n(λ, |a|)` on `M(n)`.
+* $`\operatorname{motionSphericalFunction}(n, \lambda)`: the function
+  $`\varphi_\lambda(a, k) = \Omega_n(\lambda, |a|)` on $`M(n)`.
 
 ## Main results
 
-* `TauCeti.motionSphericalFunction_inl`: `φ_λ(a, 1) = Ω_n(λ, |a|)`.
-* `TauCeti.motionSphericalFunction_one`: `φ_λ(1) = 1` for `n ≥ 1`.
-* `TauCeti.motionSphericalFunction_inv`, `TauCeti.motionSphericalFunction_inr_mul`,
-  `TauCeti.motionSphericalFunction_mul_inr`: `φ_λ` is invariant under inversion and under
-  multiplication by rotations on either side.
-* `TauCeti.motionSphericalFunction_eq_iff_sq_eq`: for `n ≥ 1`, `φ_λ = φ_μ` exactly when `λ² = μ²`.
-* `TauCeti.posSemidef_motionSphericalFunction_iff_isBounded`: the kernel
-  `(g, h) ↦ φ_λ(g⁻¹ h)` is positive semidefinite exactly when `φ_λ` is bounded. In positive
-  dimension this is equivalent to reality of the frequency, by
-  `TauCeti.isBounded_range_motionSphericalFunction_iff`.
+* {forward}`TauCeti.motionSphericalFunction_inl`: $`\varphi_\lambda(a, 1) = \Omega_n(\lambda, |a|)`.
+* {forward}`TauCeti.motionSphericalFunction_one`: $`\varphi_\lambda(1) = 1` for $`n \ge 1`.
+* {forward}`TauCeti.motionSphericalFunction_inv`,
+  {forward}`TauCeti.motionSphericalFunction_inr_mul`,
+  {forward}`TauCeti.motionSphericalFunction_mul_inr`: $`\varphi_\lambda` is invariant under
+  inversion and under multiplication by rotations on either side.
+* {forward}`TauCeti.motionSphericalFunction_eq_iff_sq_eq`: for $`n \ge 1`,
+  $`\varphi_\lambda = \varphi_\mu` exactly when $`\lambda^2 = \mu^2`.
+* {forward}`TauCeti.posSemidef_motionSphericalFunction_iff_isBounded`: the kernel
+  $`(g, h) \mapsto \varphi_\lambda(g^{-1} h)` is positive semidefinite exactly when
+  $`\varphi_\lambda` is bounded. In positive dimension this is equivalent to reality of the
+  frequency, by {forward}`TauCeti.isBounded_range_motionSphericalFunction_iff`.
 
 ## References
 
-* J. Dieudonné, *Special Functions and Linear Representations of Lie Groups*, CBMS 42, AMS, 1980,
+* J. Dieudonné, _Special Functions and Linear Representations of Lie Groups_, CBMS 42, AMS, 1980,
   §16, pp. 55–57.
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   Kluwer, 1993, §9.3.2, p. 48.
 
-The definition and the parameter comparison are adapted from B. Braams, `lean-SFVK`, file
-`SFVK/MotionGroups/Spherical.lean` (`motionSphericalFunction`, `motionSphericalFunction_inj`)
-(<https://github.com/bjbraams/lean-SFVK>). The evaluation and parameter lemmas are adapted
-from the Tau Ceti contributors, <https://github.com/TauCetiProject/TauCeti/pull/54071>.
+The definition and the parameter comparison are adapted from B. Braams,
+[bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK), file SFVK/MotionGroups/Spherical.lean
+({forward (full := TauCeti.motionSphericalFunction)}`motionSphericalFunction` and the source's
+injectivity lemma for it) ({url}`https://github.com/bjbraams/lean-SFVK`). The evaluation and
+parameter lemmas are adapted from the Tau Ceti contributors,
+{url}`https://github.com/TauCetiProject/TauCeti/pull/54071`.
 -/
 
 public section
@@ -56,35 +65,35 @@ namespace TauCeti
 
 open scoped ComplexOrder
 
-/-- The radial formula `φ_λ(a, k) = Ω_n(λ, |a|)` on the motion group `M(n)` with parameter
-`λ ∈ ℂ`, where `Ω_n` is the zonal Bessel function. For `n ≥ 2`, this is a spherical function
-of `(M(n), SO(n))`. -/
+/-- The radial formula $`\varphi_\lambda(a, k) = \Omega_n(\lambda, |a|)` on the motion group $`M(n)`
+with parameter $`\lambda \in \mathbb{C}`, where $`\Omega_n` is the zonal Bessel function. For
+$`n \ge 2`, this is a spherical function of $`(M(n), \operatorname{SO}(n))`. -/
 noncomputable def motionSphericalFunction (n : ℕ) (lam : ℂ) (g : MotionGroup n) : ℂ :=
   besselZonal n lam ‖g.left.toAdd‖
 
-/-- Unfolding `motionSphericalFunction`. -/
+/-- Unfolding {name}`motionSphericalFunction`. -/
 theorem motionSphericalFunction_def (n : ℕ) (lam : ℂ) (g : MotionGroup n) :
     motionSphericalFunction n lam g = besselZonal n lam ‖g.left.toAdd‖ := (rfl)
 
-/-- `φ_λ = 0` in dimension zero. -/
+/-- $`\varphi_\lambda = 0` in dimension zero. -/
 @[simp]
 theorem motionSphericalFunction_zero (lam : ℂ) (g : MotionGroup 0) :
     motionSphericalFunction 0 lam g = 0 := by
   simp only [motionSphericalFunction_def, besselZonal_zero]
 
-/-- `φ_0(g) = 1` for `n ≥ 1`. -/
+/-- $`\varphi_0(g) = 1` for $`n \ge 1`. -/
 @[simp]
 theorem motionSphericalFunction_zero_left {n : ℕ} (hn : 1 ≤ n) (g : MotionGroup n) :
     motionSphericalFunction n 0 g = 1 := by
   simp only [motionSphericalFunction_def, besselZonal_zero_left hn]
 
-/-- The radial formula is even in the frequency. `φ_{-λ}(g) = φ_λ(g)`. -/
+/-- The radial formula is even in the frequency. $`\varphi_{-\lambda}(g) = \varphi_\lambda(g)`. -/
 @[simp]
 theorem motionSphericalFunction_neg (n : ℕ) (lam : ℂ) (g : MotionGroup n) :
     motionSphericalFunction n (-lam) g = motionSphericalFunction n lam g := by
   simp only [motionSphericalFunction_def, besselZonal_neg_left]
 
-/-- `φ_λ(a, 1) = Ω_n(λ, |a|)` at a pure translation. -/
+/-- $`\varphi_\lambda(a, 1) = \Omega_n(\lambda, |a|)` at a pure translation. -/
 @[simp]
 theorem motionSphericalFunction_inl (n : ℕ) (lam : ℂ) (a : EuclideanSpace ℝ (Fin n)) :
     motionSphericalFunction n lam (SemidirectProduct.inl (Multiplicative.ofAdd a)) =
@@ -98,14 +107,14 @@ theorem motionSphericalFunction_inv_mul (n : ℕ) (lam : ℂ) (g h : MotionGroup
       besselZonal n lam ‖g.left.toAdd - h.left.toAdd‖ := by
   rw [motionSphericalFunction_def, MotionGroup.norm_inv_mul_left_toAdd, norm_sub_rev]
 
-/-- `φ_λ(g⁻¹) = φ_λ(g)`. -/
+/-- $`\varphi_\lambda(g^{-1}) = \varphi_\lambda(g)`. -/
 @[simp]
 theorem motionSphericalFunction_inv (n : ℕ) (lam : ℂ) (g : MotionGroup n) :
     motionSphericalFunction n lam g⁻¹ = motionSphericalFunction n lam g := by
   simpa only [mul_one, MotionGroup.one_left_toAdd, sub_zero, motionSphericalFunction_def] using
     motionSphericalFunction_inv_mul n lam g 1
 
-/-- `φ_λ(k g) = φ_λ(g)` for a rotation `k`. -/
+/-- $`\varphi_\lambda(k g) = \varphi_\lambda(g)` for a rotation {lean}`k`. -/
 @[simp]
 theorem motionSphericalFunction_inr_mul (n : ℕ) (lam : ℂ)
     (k : Matrix.specialOrthogonalGroup (Fin n) ℝ) (g : MotionGroup n) :
@@ -115,7 +124,7 @@ theorem motionSphericalFunction_inr_mul (n : ℕ) (lam : ℂ)
     motionSphericalFunction_def] using
     motionSphericalFunction_inv_mul n lam (SemidirectProduct.inr k⁻¹) g
 
-/-- `φ_λ(g k) = φ_λ(g)` for a rotation `k`. -/
+/-- $`\varphi_\lambda(g k) = \varphi_\lambda(g)` for a rotation {lean}`k`. -/
 @[simp]
 theorem motionSphericalFunction_mul_inr (n : ℕ) (lam : ℂ) (g : MotionGroup n)
     (k : Matrix.specialOrthogonalGroup (Fin n) ℝ) :
@@ -123,14 +132,14 @@ theorem motionSphericalFunction_mul_inr (n : ℕ) (lam : ℂ) (g : MotionGroup n
       motionSphericalFunction n lam g := by
   simp [motionSphericalFunction_def]
 
-/-- `φ_λ(1) = 1` for `n ≥ 1`. -/
+/-- $`\varphi_\lambda(1) = 1` for $`n \ge 1`. -/
 @[simp]
 theorem motionSphericalFunction_one {n : ℕ} (hn : 1 ≤ n) (lam : ℂ) :
     motionSphericalFunction n lam 1 = 1 := by
   rw [motionSphericalFunction_def, MotionGroup.one_left_toAdd, norm_zero,
     besselZonal_zero_right hn]
 
-/-- `φ_λ(k) = 1` for a pure rotation in dimension `n ≥ 1`. -/
+/-- $`\varphi_\lambda(k) = 1` for a pure rotation in dimension $`n \ge 1`. -/
 @[simp]
 theorem motionSphericalFunction_inr {n : ℕ} (hn : 1 ≤ n) (lam : ℂ)
     (k : Matrix.specialOrthogonalGroup (Fin n) ℝ) :
@@ -138,8 +147,8 @@ theorem motionSphericalFunction_inr {n : ℕ} (hn : 1 ≤ n) (lam : ℂ)
   simpa only [one_mul, motionSphericalFunction_one hn] using
     motionSphericalFunction_mul_inr n lam 1 k
 
-/-- The parameter is determined up to sign. for `n ≥ 1`, `φ_λ = φ_μ` exactly when
-`λ² = μ²`. -/
+/-- The parameter is determined up to sign. for $`n \ge 1`, $`\varphi_\lambda = \varphi_\mu` exactly
+when $`\lambda^2 = \mu^2`. -/
 @[simp]
 theorem motionSphericalFunction_eq_iff_sq_eq {n : ℕ} (hn : 1 ≤ n) (lam μ : ℂ) :
     motionSphericalFunction n lam = motionSphericalFunction n μ ↔ lam ^ 2 = μ ^ 2 := by
@@ -171,9 +180,9 @@ theorem isBounded_range_motionSphericalFunction_iff {n : ℕ} (hn : 1 ≤ n) (la
     rw [motionSphericalFunction_def]
     exact h _ (norm_nonneg _)
 
-/-- Within the family `φ_λ`, the positive-definite functions are exactly the bounded ones.
-The kernel on the motion group is the Euclidean distance kernel on the translation coordinates,
-and restricting to translations recovers the whole Euclidean kernel. -/
+/-- Within the family $`\varphi_\lambda`, the positive-definite functions are exactly the bounded
+ones. The kernel on the motion group is the Euclidean distance kernel on the translation
+coordinates, and restricting to translations recovers the whole Euclidean kernel. -/
 theorem posSemidef_motionSphericalFunction_iff_isBounded (n : ℕ) (lam : ℂ) :
     (Matrix.of fun g h : MotionGroup n => motionSphericalFunction n lam (g⁻¹ * h)).PosSemidef ↔
       Bornology.IsBounded (Set.range (motionSphericalFunction n lam)) := by

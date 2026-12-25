@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.GroupTheory.Subgroup.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms with central range
@@ -16,8 +19,8 @@ every element of the target.
 
 ## Main results
 
-* `TauCeti.commute_of_range_le_center`: a value of a homomorphism with central range commutes with
-  every element.
+* {forward}`TauCeti.commute_of_range_le_center`: a value of a homomorphism with central range
+  commutes with every element.
 -/
 
 public section

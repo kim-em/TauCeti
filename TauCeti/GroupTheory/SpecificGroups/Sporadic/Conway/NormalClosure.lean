@@ -7,59 +7,70 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Mathieu.TwentyFour.Octad
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.NormEightVectors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal subgroups of the Conway group meeting the monomial subgroup
 
-Let `N = 2¹² : M₂₄` be the monomial subgroup `TauCeti.Sporadic.Co0.monomialSubgroup` of the
-isometry group `Co₀` of the Leech lattice. This file proves that a normal subgroup `K` of `Co₀`
-containing a monomial isometry other than `±1` is all of `Co₀`. Consequently `Co₀` and `Co₁` are
-perfect, and every nontrivial element of `Co₁` that fixes one of the classes of norm `8` of
-`Λ / 2Λ` normally generates `Co₁`: these classes form the orbit of the frame class, whose
-stabilizer is the image `2¹¹ : M₂₄` of `N`.
+Let $`N = 2^{12} : M_{24}` be the monomial subgroup {name}`TauCeti.Sporadic.Co0.monomialSubgroup` of
+the isometry group $`\operatorname{Co}_0` of the Leech lattice. This file proves that a normal
+subgroup $`K` of $`\operatorname{Co}_0` containing a monomial isometry other than $`\pm1` is all of
+$`\operatorname{Co}_0`. Consequently $`\operatorname{Co}_0` and $`\operatorname{Co}_1` are perfect,
+and every nontrivial element of $`\operatorname{Co}_1` that fixes one of the classes of norm $`8` of
+$`\Lambda / 2\Lambda` normally generates $`\operatorname{Co}_1`: these classes form the orbit of the
+frame class, whose stabilizer is the image $`2^{11} : M_{24}` of $`N`.
 
 ## The argument
 
-Write `ε_c` for the sign change on a Golay codeword `c`, `π_σ` for the coordinate permutation by
-a Golay automorphism `σ`, and `ξ` for Conway's isometry of the standard sextet.
+Write $`\varepsilon_c` for the sign change on a Golay codeword $`c`, $`\pi_{\sigma}` for the
+coordinate permutation by a Golay automorphism $`\sigma`, and $`\xi` for Conway's isometry of the
+standard sextet.
 
-* If `K` contains a sign change `ε_c` with `c ≠ 0, 1`, move two points of the support of `c` and
-  two points off it to `0, 1` and `2, 3`. Then `ξ ε_c ξ ∈ K` carries `4 e₀` to `4 e₁`, so it is a
-  monomial isometry with a nontrivial permutation part
-  (`TauCeti.Sporadic.Co0.mem_monomialSubgroup_of_apply_single_four`).
-* If `K` contains `ε_c π_σ` with `σ ≠ 1`, the permutation parts of the monomial elements of `K`
-  form a nontrivial normal subgroup of the simple group `M₂₄`, so every `σ` occurs. The
-  commutators `[ε_d π_σ, ε_c] = ε_(σ • c - c)` lie in `K`, and these codewords generate the Golay
-  code (`TauCeti.BinaryGolay.closure_range_smul_sub_eq_top`), so `K` contains every sign change,
-  and then every `π_σ`: it contains `N`.
-* The braid relation `ξ ε ξ = ε ξ ε`
-  (`TauCeti.Sporadic.Co0.sextetIsometry_mul_signChangeHom_mul_sextetIsometry`), for the sign
-  change `ε` on an octad meeting the negated tetrad in three points and the other tetrads in one,
-  puts `ξ = ε⁻¹ (ξ ε ξ⁻¹) ε⁻¹` in `K`. On each tetrad `ξ` and `ε` are, up to a common sign, the
-  reflections in `(1, 1, 1, 1)` and in a coordinate vector, which make an angle of `π / 3`.
-* Finally `N` and `ξ` generate `Co₀`
-  (`TauCeti.Sporadic.Co0.eq_top_of_monomialSubgroup_le_of_sextetIsometry_mem`).
+* If $`K` contains a sign change $`\varepsilon_c` with $`c \ne 0, 1`, move two points of the support
+  of $`c` and two points off it to $`0, 1` and $`2, 3`. Then $`\xi \varepsilon_c \xi \in K` carries
+  $`4 e_0` to $`4 e_1`, so it is a monomial isometry with a nontrivial permutation part
+  ({name}`TauCeti.Sporadic.Co0.mem_monomialSubgroup_of_apply_single_four`).
+* If $`K` contains $`\varepsilon_c \pi_{\sigma}` with $`\sigma \ne 1`, the permutation parts of the
+  monomial elements of $`K` form a nontrivial normal subgroup of the simple group $`M_{24}`, so
+  every $`\sigma` occurs. The commutators
+  $`[\varepsilon_d \pi_{\sigma}, \varepsilon_c] = \varepsilon_{\sigma \cdot c - c}` lie in $`K`, and
+  these codewords generate the Golay code
+  ({name}`TauCeti.BinaryGolay.closure_range_smul_sub_eq_top`), so $`K` contains every sign change,
+  and then every $`\pi_{\sigma}`: it contains $`N`.
+* The braid relation $`\xi \varepsilon \xi = \varepsilon \xi \varepsilon`
+  ({name}`TauCeti.Sporadic.Co0.sextetIsometry_mul_signChangeHom_mul_sextetIsometry`), for the sign
+  change $`\varepsilon` on an octad meeting the negated tetrad in three points and the other tetrads
+  in one, puts $`\xi = \varepsilon^{-1} (\xi \varepsilon \xi^{-1}) \varepsilon^{-1}` in $`K`. On
+  each tetrad $`\xi` and $`\varepsilon` are, up to a common sign, the reflections in $`(1, 1, 1, 1)`
+  and in a coordinate vector, which make an angle of $`\pi / 3`.
+* Finally $`N` and $`\xi` generate $`\operatorname{Co}_0`
+  ({name}`TauCeti.Sporadic.Co0.eq_top_of_monomialSubgroup_le_of_sextetIsometry_mem`).
 
 ## Main results
 
-* `TauCeti.Sporadic.Co0.eq_top_of_normal_of_mem_monomialSubgroup`: a normal subgroup of `Co₀`
-  containing a monomial isometry other than `±1` is `⊤`.
-* `TauCeti.Sporadic.Co0.normalClosure_singleton_eq_top_of_mem_monomialSubgroup`: such an isometry
-  normally generates `Co₀`.
-* `TauCeti.Sporadic.Co0.instIsPerfect`: `Co₀` is perfect, and hence so is `Co₁`.
-* `TauCeti.Sporadic.Co1.eq_top_of_normal_of_mem_map_monomialSubgroup`: a normal subgroup of `Co₁`
-  containing a nontrivial element of the image of the monomial subgroup is `⊤`.
-* `TauCeti.Sporadic.Co1.eq_top_of_normal_of_smul_eq`,
-  `TauCeti.Sporadic.Co1.normalClosure_singleton_eq_top_of_smul_eq`: a nontrivial element of `Co₁`
-  fixing a class of norm `8` of `Λ / 2Λ` normally generates `Co₁`.
-* `TauCeti.Sporadic.Co1.normalClosure_singleton_eq_top_of_orderOf_eq_prime_pow`: so does a
+* {forward}`TauCeti.Sporadic.Co0.eq_top_of_normal_of_mem_monomialSubgroup`: a normal subgroup of
+  $`\operatorname{Co}_0` containing a monomial isometry other than $`\pm1` is $`\top`.
+* {forward}`TauCeti.Sporadic.Co0.normalClosure_singleton_eq_top_of_mem_monomialSubgroup`: such an
+  isometry normally generates $`\operatorname{Co}_0`.
+* {forward}`TauCeti.Sporadic.Co0.instIsPerfect`: $`\operatorname{Co}_0` is perfect, and hence so is
+  $`\operatorname{Co}_1`.
+* {forward}`TauCeti.Sporadic.Co1.eq_top_of_normal_of_mem_map_monomialSubgroup`: a normal subgroup of
+  $`\operatorname{Co}_1` containing a nontrivial element of the image of the monomial subgroup is
+  $`\top`.
+* {forward}`TauCeti.Sporadic.Co1.eq_top_of_normal_of_smul_eq`,
+  {forward}`TauCeti.Sporadic.Co1.normalClosure_singleton_eq_top_of_smul_eq`: a nontrivial element of
+  $`\operatorname{Co}_1` fixing a class of norm $`8` of $`\Lambda / 2\Lambda` normally generates
+  $`\operatorname{Co}_1`.
+* {forward}`TauCeti.Sporadic.Co1.normalClosure_singleton_eq_top_of_orderOf_eq_prime_pow`: so does a
   nontrivial element of order a power of a prime not dividing the number of these classes.
 
 ## References
 
-* J. H. Conway, *A group of order 8,315,553,613,086,720,000*, Bull. London Math. Soc. **1**
+* J. H. Conway, _A group of order 8,315,553,613,086,720,000_, Bull. London Math. Soc. *1*
   (1969), 79–88.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, third edition,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, third edition,
   Springer, 1999, Chapter 10, §3.
 -/
 
@@ -76,11 +87,11 @@ namespace Co0
 /-! ### Conway's isometry in a normal subgroup containing the sign changes -/
 
 /-- An octad meeting the first tetrad of the standard sextet in three points and every other
-tetrad in one point: its support is `{0, 1, 2, 13, 16, 17, 19, 20}`. -/
+tetrad in one point: its support is $`\{0, 1, 2, 13, 16, 17, 19, 20\}`. -/
 private def braidOctad : Fin 24 → ZMod 2 :=
   ![1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0]
 
-/-- The octad `braidOctad` is the sum of the first three rows of the systematic generator. -/
+/-- The octad {name}`braidOctad` is the sum of the first three rows of the systematic generator. -/
 private theorem braidOctad_mem_code : braidOctad ∈ BinaryGolay.code := by
   have h : braidOctad = generator 0 + generator 1 + generator 2 := by
     rw [generator_def, funext₂ block_apply]
@@ -89,8 +100,10 @@ private theorem braidOctad_mem_code : braidOctad ∈ BinaryGolay.code := by
   exact add_mem (add_mem (Matrix.row_mem_generatedBy generator 0)
     (Matrix.row_mem_generatedBy generator 1)) (Matrix.row_mem_generatedBy generator 2)
 
-/-- **A normal subgroup of `Co₀` containing the sign changes contains Conway's isometry** `ξ` of
-the standard sextet: the braid relation `ξ ε ξ = ε ξ ε` writes `ξ` as `ε⁻¹ (ξ ε ξ⁻¹) ε⁻¹`. -/
+/-- *A normal subgroup of $`\operatorname{Co}_0` containing the sign changes contains Conway's
+isometry* $`\xi` of the standard sextet: the braid relation
+$`\xi \varepsilon \xi = \varepsilon \xi \varepsilon` writes $`\xi` as
+$`\varepsilon^{-1} (\xi \varepsilon \xi^{-1}) \varepsilon^{-1}`. -/
 theorem sextetIsometry_mem_of_forall_signChangeHom_mem {K : Subgroup Co0} [hK : K.Normal]
     (h : ∀ c, signChangeHom c ∈ K) : sextetIsometry isSextet_standardSextet 0 ∈ K := by
   set ξ := sextetIsometry isSextet_standardSextet 0
@@ -106,8 +119,8 @@ theorem sextetIsometry_mem_of_forall_signChangeHom_mem {K : Subgroup Co0} [hK : 
 
 /-! ### Monomial isometries moving a frame vector -/
 
-/-- A monomial isometry `ε_c π_σ` moving the frame vector `4 eᵢ` to another frame vector `4 eⱼ`
-has a nontrivial permutation part. -/
+/-- A monomial isometry $`\varepsilon_c \pi_{\sigma}` moving the frame vector $`4 e_i` to another
+frame vector $`4 e_j` has a nontrivial permutation part. -/
 private theorem right_ne_one_of_monomialHom_apply_single_four
     {p : Multiplicative BinaryGolay.code.toAddSubgroup ⋊[AdditiveCode.permutationAutToMulAut _]
       AdditiveCode.permutationAut BinaryGolay.code.toAddSubgroup} {i j : Fin 24} (hij : i ≠ j)
@@ -117,8 +130,8 @@ private theorem right_ne_one_of_monomialHom_apply_single_four
   rw [monomialHom_apply, hp, map_one, mul_one, signChangeHom_apply] at hj
   simp [Pi.single_eq_of_ne hij.symm] at hj
 
-/-- Conjugating by Conway's isometry a sign change which negates the coordinates `0` and `1` but
-not `2` and `3` gives an isometry carrying `4 e₀` to `4 e₁`. -/
+/-- Conjugating by Conway's isometry a sign change which negates the coordinates $`0` and $`1` but
+not $`2` and $`3` gives an isometry carrying $`4 e_0` to $`4 e_1`. -/
 private theorem sextetIsometry_mul_signChangeHom_mul_sextetIsometry_apply_single
     {c : Multiplicative BinaryGolay.code.toAddSubgroup}
     (h0 : (c.toAdd : Fin 24 → ZMod 2) 0 ≠ 0) (h1 : (c.toAdd : Fin 24 → ZMod 2) 1 ≠ 0)
@@ -140,8 +153,9 @@ section Normal
 
 variable {K : Subgroup Co0} [hK : K.Normal]
 
-/-- The commutator of a monomial element `ε_d π_σ` of a normal subgroup with the sign change
-`ε_c` is the sign change `ε_(σ • c - c)`, which therefore lies in the subgroup. -/
+/-- The commutator of a monomial element $`\varepsilon_d \pi_{\sigma}` of a normal subgroup with the
+sign change $`\varepsilon_c` is the sign change $`\varepsilon_{\sigma \cdot c - c}`, which therefore
+lies in the subgroup. -/
 private theorem signChangeHom_smul_sub_mem
     {p : Multiplicative BinaryGolay.code.toAddSubgroup ⋊[AdditiveCode.permutationAutToMulAut _]
       AdditiveCode.permutationAut BinaryGolay.code.toAddSubgroup} (hp : monomialHom p ∈ K)
@@ -155,9 +169,9 @@ private theorem signChangeHom_smul_sub_mem
     mul_assoc (monomialHom p)]
   exact K.mul_mem hp (hK.conj_mem _ (K.inv_mem hp) _)
 
-/-- **A normal subgroup of `Co₀` containing a monomial isometry with a nontrivial permutation
-part is the whole group.** Its monomial elements map onto `M₂₄`, which is simple, so their
-commutators with the sign changes exhaust the sign changes; it then contains the monomial
+/-- *A normal subgroup of $`\operatorname{Co}_0` containing a monomial isometry with a nontrivial
+permutation part is the whole group.* Its monomial elements map onto $`M_{24}`, which is simple, so
+their commutators with the sign changes exhaust the sign changes; it then contains the monomial
 subgroup and Conway's isometry. -/
 theorem eq_top_of_normal_of_monomialHom_mem
     {p : Multiplicative BinaryGolay.code.toAddSubgroup ⋊[AdditiveCode.permutationAutToMulAut _]
@@ -198,10 +212,10 @@ theorem eq_top_of_normal_of_monomialHom_mem
   rw [monomialHom_apply]
   exact K.mul_mem (hsign _) (hperm _)
 
-/-- A normal subgroup of `Co₀` containing the sign change on a Golay codeword other than `0` and
-the all-ones word is the whole group: after a coordinate permutation the codeword contains `0`
-and `1` but not `2` and `3`, and conjugating its sign change by Conway's isometry gives a monomial
-isometry with a nontrivial permutation part. -/
+/-- A normal subgroup of $`\operatorname{Co}_0` containing the sign change on a Golay codeword other
+than $`0` and the all-ones word is the whole group: after a coordinate permutation the codeword
+contains $`0` and $`1` but not $`2` and $`3`, and conjugating its sign change by Conway's isometry
+gives a monomial isometry with a nontrivial permutation part. -/
 private theorem eq_top_of_normal_of_signChangeHom_mem
     {c : Multiplicative BinaryGolay.code.toAddSubgroup} (hc : signChangeHom c ∈ K)
     (h0 : (c.toAdd : Fin 24 → ZMod 2) ≠ 0) (h1 : (c.toAdd : Fin 24 → ZMod 2) ≠ 1) : K = ⊤ := by
@@ -252,8 +266,8 @@ private theorem eq_top_of_normal_of_signChangeHom_mem
   rw [hp]
   simpa using hK.conj_mem _ hcK (sextetIsometry isSextet_standardSextet 0)
 
-/-- **A normal subgroup of `Co₀` containing a monomial isometry other than `±1` is the whole
-group.** -/
+/-- *A normal subgroup of $`\operatorname{Co}_0` containing a monomial isometry other than $`\pm1`
+is the whole group.* -/
 theorem eq_top_of_normal_of_mem_monomialSubgroup {g : Co0} (hgK : g ∈ K)
     (hg : g ∈ monomialSubgroup) (hone : g ≠ 1) (hneg : g ≠ Isometry.neg leechLattice) :
     K = ⊤ := by
@@ -272,16 +286,16 @@ theorem eq_top_of_normal_of_mem_monomialSubgroup {g : Co0} (hgK : g ∈ K)
 
 end Normal
 
-/-- **A monomial isometry other than `±1` normally generates `Co₀`.** -/
+/-- *A monomial isometry other than $`\pm1` normally generates $`\operatorname{Co}_0`.* -/
 theorem normalClosure_singleton_eq_top_of_mem_monomialSubgroup {g : Co0}
     (hg : g ∈ monomialSubgroup) (hone : g ≠ 1) (hneg : g ≠ Isometry.neg leechLattice) :
     Subgroup.normalClosure {g} = ⊤ :=
   eq_top_of_normal_of_mem_monomialSubgroup
     (Subgroup.subset_normalClosure (Set.mem_singleton g)) hg hone hneg
 
-/-- **The isometry group `Co₀` of the Leech lattice is perfect**: its commutator subgroup is
-normal and contains the coordinate permutations by the perfect group `M₂₄`. Hence the quotient
-`Co₁` is perfect too. -/
+/-- *The isometry group $`\operatorname{Co}_0` of the Leech lattice is perfect*: its commutator
+subgroup is normal and contains the coordinate permutations by the perfect group $`M_{24}`. Hence
+the quotient $`\operatorname{Co}_1` is perfect too. -/
 instance instIsPerfect : Group.IsPerfect Co0 := by
   obtain ⟨σ, hσ⟩ := exists_ne (1 : AdditiveCode.permutationAut BinaryGolay.code.toAddSubgroup)
   have hmem : coordPermHom σ ∈ commutator Co0 :=
@@ -296,8 +310,8 @@ end Co0
 
 namespace Co1
 
-/-- **A normal subgroup of `Co₁` containing a nontrivial element of the image `2¹¹ : M₂₄` of the
-monomial subgroup is the whole group.** -/
+/-- *A normal subgroup of $`\operatorname{Co}_1` containing a nontrivial element of the image
+$`2^{11} : M_{24}` of the monomial subgroup is the whole group.* -/
 theorem eq_top_of_normal_of_mem_map_monomialSubgroup {K : Subgroup Co1} [K.Normal] {g : Co1}
     (hgK : g ∈ K) (hg : g ∈ Co0.monomialSubgroup.map (QuotientGroup.mk' _)) (hone : g ≠ 1) :
     K = ⊤ := by
@@ -309,10 +323,10 @@ theorem eq_top_of_normal_of_mem_map_monomialSubgroup {K : Subgroup Co1} [K.Norma
   · rw [h, map_one]
   · exact (QuotientGroup.eq_one_iff _).mpr (h ▸ Subgroup.mem_zpowers _)
 
-/-- **A normal subgroup of `Co₁` containing a nontrivial element that fixes a class of norm `8`
-of `Λ / 2Λ` is the whole group.** The classes of norm `8` form one orbit, that of the frame
-class, whose stabilizer is the image of the monomial subgroup; so a conjugate of the element lies
-in that image. -/
+/-- *A normal subgroup of $`\operatorname{Co}_1` containing a nontrivial element that fixes a class
+of norm $`8` of $`\Lambda / 2\Lambda` is the whole group.* The classes of norm $`8` form one orbit,
+that of the frame class, whose stabilizer is the image of the monomial subgroup; so a conjugate of
+the element lies in that image. -/
 theorem eq_top_of_normal_of_smul_eq {K : Subgroup Co1} [hK : K.Normal] {g : Co1} (hgK : g ∈ K)
     (hone : g ≠ 1) {c : QuotSMulTop (2 : ℤ) leechLattice}
     (hc : c ∈ leechLattice.normClassesModTwo 8) (hg : g • c = c) : K = ⊤ := by
@@ -324,18 +338,20 @@ theorem eq_top_of_normal_of_smul_eq {K : Subgroup Co1} [hK : K.Normal] {g : Co1}
       inv_smul_smul]
   · exact hone (conj_eq_one_iff.mp (by simpa using h1 : h⁻¹ * g * h⁻¹⁻¹ = 1))
 
-/-- **A nontrivial element of `Co₁` fixing a class of norm `8` of `Λ / 2Λ` normally generates
-`Co₁`.** In particular this holds for the nontrivial elements of the image `2¹¹ : M₂₄` of the
-monomial subgroup, which fix the frame class. -/
+/-- *A nontrivial element of $`\operatorname{Co}_1` fixing a class of norm $`8` of
+$`\Lambda / 2\Lambda` normally generates $`\operatorname{Co}_1`.* In particular this holds for the
+nontrivial elements of the image $`2^{11} : M_{24}` of the monomial subgroup, which fix the frame
+class. -/
 theorem normalClosure_singleton_eq_top_of_smul_eq {g : Co1} (hone : g ≠ 1)
     {c : QuotSMulTop (2 : ℤ) leechLattice} (hc : c ∈ leechLattice.normClassesModTwo 8)
     (hg : g • c = c) : Subgroup.normalClosure {g} = ⊤ :=
   eq_top_of_normal_of_smul_eq (Subgroup.subset_normalClosure (Set.mem_singleton g)) hone hc hg
 
-/-- **A nontrivial element of `Co₁` of prime power order `p ^ n` normally generates `Co₁` when `p`
-does not divide the number of classes of norm `8` of `Λ / 2Λ`**: it then fixes one of these
-classes. There are `8292375 = 3⁶ · 5³ · 7 · 13` such classes, so this applies to the primes
-`2`, `11` and `23`. -/
+/-- *A nontrivial element of $`\operatorname{Co}_1` of prime power order $`p^n` normally generates
+$`\operatorname{Co}_1` when {lean}`p` does not divide the number of classes of norm $`8` of
+$`\Lambda / 2\Lambda`*: it then fixes one of these classes. There are
+$`8292375 = 3^6 \cdot 5^3 \cdot 7 \cdot 13` such classes, so this applies to the primes $`2`, $`11`
+and $`23`. -/
 theorem normalClosure_singleton_eq_top_of_orderOf_eq_prime_pow {g : Co1} {p n : ℕ}
     [Fact p.Prime] (hg : orderOf g = p ^ n) (hone : g ≠ 1)
     (hp : ¬p ∣ (leechLattice.normClassesModTwo 8).ncard) : Subgroup.normalClosure {g} = ⊤ := by

@@ -8,21 +8,23 @@ module
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Suzuki.Generated
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Suzuki.MatrixEquations
 
+set_option doc.verso true
+
 /-!
 # Standard generators inside the Suzuki fixed points
 
-The generator presentation of `Sz(2^(2m+1))` and its Steinberg fixed-point construction use
-different coefficient fields. This file chooses an embedding of the generator field into the
-algebraic closure of a valid Suzuki index and proves that the standard generators belong to the
-Steinberg fixed subgroup. Consequently scalar extension maps the generated Suzuki group into that
-fixed subgroup.
+The generator presentation of $`\operatorname{Sz}(2^{2m+1})` and its Steinberg fixed-point
+construction use different coefficient fields. This file chooses an embedding of the generator field
+into the algebraic closure of a valid Suzuki index and proves that the standard generators belong to
+the Steinberg fixed subgroup. Consequently scalar extension maps the generated Suzuki group into
+that fixed subgroup.
 
 This is the inclusion half of the comparison. It does not assert that the standard generators
 exhaust the fixed points, nor identify the derived central quotient with the generated group.
 
 ## References
 
-* M. Suzuki, *On a class of doubly transitive groups*, Annals of Mathematics **75** (1962),
+* M. Suzuki, _On a class of doubly transitive groups_, Annals of Mathematics *75* (1962),
   105--145.
 -/
 
@@ -44,12 +46,12 @@ def coordinateSwap : Fin 4 ≃ Fin 4 := Equiv.swap 2 3
 theorem coordinateSwap_def : coordinateSwap = Equiv.swap 2 3 := (rfl)
 
 /-- Simultaneous row and column reindexing from the standard generator coordinates to the
-coordinates used by `SpStd`. -/
+coordinates used by $`\operatorname{SpStd}`. -/
 abbrev coordinateEquiv (R : Type*) [CommSemiring R] : GL (Fin 4) R ≃* GL (Fin 4) R :=
   Equiv.reindexGL coordinateSwap R
 
 /-- After the standard coordinate change, every unipotent Suzuki generator preserves the
-alternating form used by `SpStd`. -/
+alternating form used by $`\operatorname{SpStd}`. -/
 theorem coordinateEquiv_unipotent_mul_jFin_mul_transpose
     (a b : GaloisField 2 (2 * m + 1)) :
     ((coordinateEquiv (GaloisField 2 (2 * m + 1)) (unipotent m a b) :
@@ -76,7 +78,7 @@ theorem coordinateEquiv_unipotent_mul_jFin_mul_transpose
   all_goals simp [htwo, hfour]
 
 /-- After the standard coordinate change, the Weyl generator preserves the alternating form
-used by `SpStd`. -/
+used by $`\operatorname{SpStd}`. -/
 theorem coordinateEquiv_weyl_mul_jFin_mul_transpose :
     ((coordinateEquiv (GaloisField 2 (2 * m + 1)) (weyl m) :
           GL (Fin 4) (GaloisField 2 (2 * m + 1))) :
@@ -96,7 +98,7 @@ theorem coordinateEquiv_weyl_mul_jFin_mul_transpose :
       coordinateSwap, Equiv.symm_swap, Equiv.swap_apply_def]
 
 /-- After the standard coordinate change, the special isogeny sends a unipotent generator to
-its entrywise `2^(m+1)`-st power. -/
+its entrywise $`2^{m+1}`-st power. -/
 theorem symplecticSpecialIsogeny_coordinateEquiv_unipotent
     (a b : GaloisField 2 (2 * m + 1)) :
     Matrix.symplecticSpecialIsogeny
@@ -239,8 +241,8 @@ theorem generatorEmbedding_weyl_mem_map_fixedSubgroup (m : ℕ)
     (Suzuki.coordinateEquiv_weyl_mul_jFin_mul_transpose m)
     (Suzuki.symplecticSpecialIsogeny_coordinateEquiv_weyl m)
 
-/-- The coordinate-changed standard generator model embeds into the image in `GL₄` of the
-Suzuki Steinberg fixed subgroup. -/
+/-- The coordinate-changed standard generator model embeds into the image in $`\operatorname{GL}_4`
+of the Suzuki Steinberg fixed subgroup. -/
 theorem map_suzukiGroup_le_map_fixedSubgroup (m : ℕ)
     (hvalid : (LieTypeIndex.suzuki m).Valid) :
     (suzukiGroup m).map (generatorEmbedding m hvalid) ≤

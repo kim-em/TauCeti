@@ -8,73 +8,82 @@ module
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Two.Presentation
 public import Mathlib.GroupTheory.GroupAction.Transitive
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Sift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A lower bound for the order of the permutation model of the second Conway group
 
-The permutation model `TauCeti.Sporadic.Co2` of the second Conway group on `2300` points is
-transitive and has at least `42305421312000 = 2¹⁸ · 3⁶ · 5³ · 7 · 11 · 23` elements, the order of
-the second Conway group (`TauCeti.Sporadic.Co2.instIsPretransitive`,
-`TauCeti.Sporadic.le_natCard_Co2`). Through the surjection `TauCeti.Sporadic.exists_surjective_Co2`,
-the group presented by the presentation of the second Conway group has at least as many elements
-whenever it is finite (`TauCeti.Sporadic.le_natCard_group_Co2`).
+The permutation model {name}`TauCeti.Sporadic.Co2` of the second Conway group on $`2300` points is
+transitive and has at least $`42305421312000 = 2^{18} \cdot 3^6 \cdot 5^3 \cdot 7 \cdot 11 \cdot 23`
+elements, the order of the second Conway group ({forward}`TauCeti.Sporadic.Co2.instIsPretransitive`,
+{forward}`TauCeti.Sporadic.le_natCard_Co2`). Through the surjection
+{name}`TauCeti.Sporadic.exists_surjective_Co2`, the group presented by the presentation of the
+second Conway group has at least as many elements whenever it is finite
+({forward}`TauCeti.Sporadic.le_natCard_group_Co2`).
 
 The bound is the easy half of the Schreier–Sims order computation. Along the six points
-`0, 1, 2, 3, 1180, 44` the stabilizer chain of the model has basic orbits of lengths at least
-`2300, 891, 336, 160, 96, 4`, whose product is `42305421312000`: for the `i`-th point `p` and each
-of the listed number of points `x`, there is an explicit word in the generators `Co2.a`, `Co2.b`
-and their inverses that fixes the earlier points of the sequence and sends `p` to `x`. The words
-of a level are listed in increasing order of the points `x`, and
-`TauCeti.sortedTransversalCheck` verifies both conditions by evaluating every word at the points
-of the sequence and comparing consecutive images. The words of a level thus lie in the
-corresponding member of the stabilizer chain and move `p` to distinct points, and
-`Subgroup.prod_length_le_natCard_of_transversalCheck` bounds the order below by the product of
-their numbers. The first level has `2300` words, which send the point `0` to every point; this
-is the transitivity of the model, by `Subgroup.isPretransitive_of_transversalCheck`. The second
-level has `891` words, which fix the point `0` and send the point `1` to the points `1`, …, `555`
-and `1068`, …, `1403`, so these points lie in one orbit of the stabilizer of the point `0`
-(`TauCeti.Sporadic.Co2.mem_orbit_stabilizer_zero_one`).
+$`0, 1, 2, 3, 1180, 44` the stabilizer chain of the model has basic orbits of lengths at least
+$`2300, 891, 336, 160, 96, 4`, whose product is $`42305421312000`: for the $`i`-th point $`p` and
+each of the listed number of points $`x`, there is an explicit word in the generators
+{name (full := TauCeti.Sporadic.Co2.a)}`Co2.a`, {name (full := TauCeti.Sporadic.Co2.b)}`Co2.b` and
+their inverses that fixes the earlier points of the sequence and sends $`p` to $`x`. The words of a
+level are listed in increasing order of the points $`x`, and {name}`TauCeti.sortedTransversalCheck`
+verifies both conditions by evaluating every word at the points of the sequence and comparing
+consecutive images. The words of a level thus lie in the corresponding member of the stabilizer
+chain and move $`p` to distinct points, and
+{name}`Subgroup.prod_length_le_natCard_of_transversalCheck` bounds the order below by the product of
+their numbers. The first level has $`2300` words, which send the point $`0` to every point; this is
+the transitivity of the model, by {name}`Subgroup.isPretransitive_of_transversalCheck`. The second
+level has $`891` words, which fix the point $`0` and send the point $`1` to the points $`1`, …,
+$`555` and $`1068`, …, $`1403`, so these points lie in one orbit of the stabilizer of the point $`0`
+({forward}`TauCeti.Sporadic.Co2.mem_orbit_stabilizer_zero_one`).
 
 The words were found by a computer search in the Cayley graph of the model. They are private
 computation data: only the kernel-checked evaluations of the words at the six points enter the
 proofs, so nothing depends on how the words were found.
 
-The formalization follows the lower bound for the permutation model of the Suzuki sporadic group
-in the module `TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Transversal`, whose construction
-it adapts to the model of the second Conway group: the encoding of the words in the generators,
-the levels of words along a sequence of points, their check by `TauCeti.sortedTransversalCheck`,
-and the three main declarations, which are the counterparts of
-`TauCeti.Sporadic.Suz.instIsPretransitive`, `TauCeti.Sporadic.le_natCard_Suz` and
-`TauCeti.Sporadic.le_natCard_group_Suz`.
+The formalization follows the lower bound for the permutation model of the Suzuki sporadic group in
+the module {module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Transversal`, whose
+construction it adapts to the model of the second Conway group: the encoding of the words in the
+generators, the levels of words along a sequence of points, their check by
+{name}`TauCeti.sortedTransversalCheck`, and the three main declarations, which are the counterparts
+of
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Transversal")}`TauCeti.Sporadic.Suz.instIsPretransitive`,
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Transversal")}`TauCeti.Sporadic.le_natCard_Suz`
+and
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Transversal")}`TauCeti.Sporadic.le_natCard_group_Suz`.
 
-That the model has at most `42305421312000` elements, and hence exactly that many, is shown in
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Two.Order`. The lower bound is what
-a comparison of the model with a group of at most that order needs. A surjection from a finite
-group with at most `42305421312000` elements onto the model is injective, so a proof of
-`Finite SporadicName.Co2.Group` together with a bound
-`Nat.card SporadicName.Co2.Group ≤ 42305421312000` would identify the presented group with the
-model and give the exact order of both; the finiteness is needed separately, because `Nat.card`
-of an infinite group is `0`. In the other direction, an injective homomorphism from the model
-into a finite group with at most `42305421312000` elements is surjective. This is the form in
-which the bound serves a comparison of the model with the stabilizer of a minimal vector in the
-automorphism group of the Leech lattice: by the provenance recorded in the module
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Two.Basic`, the points of the model stand
-for pairs of minimal vectors of that lattice.
+That the model has at most $`42305421312000` elements, and hence exactly that many, is shown in
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Two.Order`. The lower bound is
+what a comparison of the model with a group of at most that order needs. A surjection from a finite
+group with at most $`42305421312000` elements onto the model is injective, so a proof of
+{forward_lean (ns := TauCeti.Sporadic.Co2)}`Finite SporadicName.Co2.Group` together with a bound
+{forward_lean (ns := TauCeti.Sporadic.Co2)}`Nat.card SporadicName.Co2.Group ≤ 42305421312000` would
+identify the presented group with the model and give the exact order of both; the finiteness is
+needed separately, because {name}`Nat.card` of an infinite group is $`0`. In the other direction, an
+injective homomorphism from the model into a finite group with at most $`42305421312000` elements is
+surjective. This is the form in which the bound serves a comparison of the model with the stabilizer
+of a minimal vector in the automorphism group of the Leech lattice: by the provenance recorded in
+the module {module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Two.Basic`, the points of the
+model stand for pairs of minimal vectors of that lattice.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Co2.instIsPretransitive`: the model is transitive on its `2300` points.
-* `TauCeti.Sporadic.Co2.mem_orbit_stabilizer_zero_one`: the points `1`, …, `555` and `1068`, …,
-  `1403` lie in the orbit of the point `1` under the stabilizer of the point `0`.
-* `TauCeti.Sporadic.le_natCard_Co2`: the model has at least `42305421312000` elements.
-* `TauCeti.Sporadic.le_natCard_group_Co2`: the presented group, when finite, has at least
-  `42305421312000` elements.
+* {forward}`TauCeti.Sporadic.Co2.instIsPretransitive`: the model is transitive on its $`2300`
+  points.
+* {forward}`TauCeti.Sporadic.Co2.mem_orbit_stabilizer_zero_one`: the points $`1`, …, $`555` and
+  $`1068`, …, $`1403` lie in the orbit of the point $`1` under the stabilizer of the point $`0`.
+* {forward}`TauCeti.Sporadic.le_natCard_Co2`: the model has at least $`42305421312000` elements.
+* {forward}`TauCeti.Sporadic.le_natCard_group_Co2`: the presented group, when finite, has at least
+  $`42305421312000` elements.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the page of `Co₂`, <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Co2/>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  the page of $`\mathrm{Co}_2`, {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Co2/`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1.
 -/
 
@@ -88,8 +97,8 @@ namespace Co2
 
 /-! ### Words in the generators -/
 
-/-- The letters of the words: `1` and `2` stand for the generators `a` and `b`, and `3` and `4`
-for their inverses. No other number occurs in a word; it is read as the identity. -/
+/-- The letters of the words: $`1` and $`2` stand for the generators {name}`a` and {name}`b`, and
+$`3` and $`4` for their inverses. No other number occurs in a word; it is read as the identity. -/
 private noncomputable def letter : ℕ → Equiv.Perm (Fin 2300)
   | 1 => a
   | 2 => b
@@ -101,10 +110,11 @@ private theorem letter_mem (t : ℕ) : letter t ∈ Co2 := by
   unfold letter
   split <;> simp [a_mem, b_mem]
 
-/-- The element of `Equiv.Perm (Fin 2300)` given by a word in `a`, `b` and their inverses. The
-word is encoded by a natural number whose octal digits, read from the most significant one, are
-its letters: `0o4123` encodes `b⁻¹ * a * b * a⁻¹`. The element is the product of the letters in
-that order, so the last letter acts first, and `0` encodes the empty word. -/
+/-- The element of {lean}`Equiv.Perm (Fin 2300)` given by a word in {name}`a`, {name}`b` and their
+inverses. The word is encoded by a natural number whose octal digits, read from the most significant
+one, are its letters: $`0o_{4123}` encodes $`b^{-1} \cdot a \cdot b \cdot a^{-1}`. The element is
+the product of the letters in that order, so the last letter acts first, and $`0` encodes the empty
+word. -/
 private noncomputable def word (w : ℕ) : Equiv.Perm (Fin 2300) :=
   ((Nat.digits 8 w).reverse.map letter).prod
 
@@ -115,19 +125,19 @@ private theorem word_mem (w : ℕ) : word w ∈ Co2 :=
 
 /-! ### The points and the words of the six levels -/
 
-/-- The sequence of points `0, 1, 2, 3, 1180, 44` along which the stabilizer chain is taken,
-continued by `0`. -/
+/-- The sequence of points $`0, 1, 2, 3, 1180, 44` along which the stabilizer chain is taken,
+continued by $`0`. -/
 private def basePoint (i : ℕ) : Fin 2300 :=
   Fin.ofNat 2300 ([0, 1, 2, 3, 1180, 44].getD i 0)
 
 private theorem basePoint_zero : basePoint 0 = 0 :=
   rfl
 
-/-- The words of the first level for the points `0, …, 1149`: field `x` of width `27`, that is
-nine octal digits, encodes a word sending the point `0` to the point `x`. As for the tables of the
-generators, the fields are packed into one natural number, which the kernel reads by binary
+/-- The words of the first level for the points $`0, \ldots, 1149`: field $`x` of width $`27`, that
+is nine octal digits, encodes a word sending the point $`0` to the point $`x`. As for the tables of
+the generators, the fields are packed into one natural number, which the kernel reads by binary
 arithmetic. Each entry of the list below holds ten consecutive fields, the first of them in its
-lowest nine octal digits, and is one digit in base `8 ^ 90` of that number. -/
+lowest nine octal digits, and is one digit in base $`8^{90}` of that number. -/
 private noncomputable def firstWordsLow : ℕ :=
   Nat.ofDigits (8 ^ 90)
     [0o022122112043211221000234114002343221043411121000414443000232233003232322002214121000000000,
@@ -246,8 +256,8 @@ private noncomputable def firstWordsLow : ℕ :=
      0o003414323001411222000043341000023332000221122003414322000000211003341221043232211003321221,
      0o004122123000221212000041412000214114044441111000004333022332321003222141023322111000002223]
 
-/-- The words of the first level for the points `1150, …, 2299`, packed as in `firstWordsLow`:
-field `x` encodes a word sending the point `0` to the point `1150 + x`. -/
+/-- The words of the first level for the points $`1150, \ldots, 2299`, packed as in
+{name}`firstWordsLow`: field $`x` encodes a word sending the point $`0` to the point $`1150 + x`. -/
 private noncomputable def firstWordsHigh : ℕ :=
   Nat.ofDigits (8 ^ 90)
     [0o000441414001212344011432234000414143000444143002344122023334321000433341000233444000332122,
@@ -366,9 +376,9 @@ private noncomputable def firstWordsHigh : ℕ :=
      0o012112211004121221000434143000004412000032322032343432001212112000000434002321221000021211,
      0o000023443000234121000444141000432332000432321003211434022323211004332141002111143000014344]
 
-/-- The words of the second level, packed as in `firstWordsLow` with fields of fifteen octal
-digits, six to an entry: field `j` encodes a word fixing the point `0` and sending the point `1`
-to the `j`-th of `891` points, in increasing order. -/
+/-- The words of the second level, packed as in {name}`firstWordsLow` with fields of fifteen octal
+digits, six to an entry: field $`j` encodes a word fixing the point $`0` and sending the point $`1`
+to the $`j`-th of $`891` points, in increasing order. -/
 private noncomputable def secondWords : ℕ :=
   Nat.ofDigits (8 ^ 90)
     [0o000143233223334000032222333222001444441233321000343222214323000444144441221000000000000000,
@@ -521,9 +531,9 @@ private noncomputable def secondWords : ℕ :=
      0o002122234143323000043414411111003234111432341000044122321123003432234411214000000434333211,
      0o000000000000000000000000000000000000000000000000000334111212000234111143343000032122323214]
 
-/-- The words of the third level, packed as in `firstWordsLow` with fields of twenty octal
-digits, four to an entry: field `j` encodes a word fixing the points `0` and `1` and sending the
-point `2` to the `j`-th of `336` points, in increasing order. -/
+/-- The words of the third level, packed as in {name}`firstWordsLow` with fields of twenty octal
+digits, four to an entry: field $`j` encodes a word fixing the points $`0` and $`1` and sending the
+point $`2` to the $`j`-th of $`336` points, in increasing order. -/
 private noncomputable def thirdWords : ℕ :=
   Nat.ofDigits (8 ^ 80)
     [0o00001444341212212223002144112123211114440322222114322341412300000000000000000000,
@@ -611,9 +621,9 @@ private noncomputable def thirdWords : ℕ :=
      0o00333441434111123233003432334434141144410112111434411432211100233411114344441114,
      0o00000211121433432141000003234121123433340023334334441234432101211111441433412111]
 
-/-- The words of the fourth level, packed as in `firstWordsLow` with fields of twenty-five octal
-digits, three to an entry: field `j` encodes a word fixing the points `0`, `1` and `2` and
-sending the point `3` to the `j`-th of `160` points, in increasing order. -/
+/-- The words of the fourth level, packed as in {name}`firstWordsLow` with fields of twenty-five
+octal digits, three to an entry: field $`j` encodes a word fixing the points $`0`, $`1` and $`2` and
+sending the point $`3` to the $`j`-th of $`160` points, in increasing order. -/
 private noncomputable def fourthWords : ℕ :=
   Nat.ofDigits (8 ^ 75)
     [0o000033223343414444334443400033323414321443222121220000000000000000000000000,
@@ -671,8 +681,8 @@ private noncomputable def fourthWords : ℕ :=
      0o003214434144111444121222300041143343432144434321440022111212222144111214343,
      0o000000000000000000000000000000000000000000000000000002144344123443234411234]
 
-/-- The words of level `i`. Every word of level `i` fixes `basePoint j` for `j < i`, and the
-words are listed in increasing order of the points to which they send `basePoint i`. -/
+/-- The words of level $`i`. Every word of level $`i` fixes {name}`basePoint` $`j` for $`j < i`, and
+the words are listed in increasing order of the points to which they send {name}`basePoint` $`i`. -/
 private noncomputable def levelWords : ℕ → List ℕ
   | 0 => (List.range 1150).map (Nat.bitField 27 firstWordsLow) ++
       (List.range 1150).map (Nat.bitField 27 firstWordsHigh)
@@ -718,7 +728,7 @@ private noncomputable def levelWords : ℕ → List ℕ
      0o111122332221412322334441434332]
   | _ => []
 
-/-- The elements of the model given by the words of level `i`. -/
+/-- The elements of the model given by the words of level {lean}`i`. -/
 private noncomputable def transversal (i : ℕ) : List (Equiv.Perm (Fin 2300)) :=
   (levelWords i).map word
 
@@ -729,8 +739,8 @@ private theorem mem_of_mem_transversal {i : ℕ} {r : Equiv.Perm (Fin 2300)}
 
 /-! ### The check of the levels -/
 
-/-- The finite check: the elements of level `i` fix the earlier points of the sequence, and the
-points to which they send `basePoint i` are strictly increasing. -/
+/-- The finite check: the elements of level $`i` fix the earlier points of the sequence, and the
+points to which they send {name}`basePoint` $`i` are strictly increasing. -/
 private theorem sortedTransversalCheck_eq_true :
     TauCeti.sortedTransversalCheck basePoint transversal 6 = true := by
   decide +kernel
@@ -741,7 +751,7 @@ private theorem length_transversal :
 
 /-! ### Transitivity and the lower bound -/
 
-/-- The permutation model of the second Conway group is transitive on its `2300` points. -/
+/-- The permutation model of the second Conway group is transitive on its $`2300` points. -/
 instance instIsPretransitive : IsPretransitive Co2 (Fin 2300) :=
   Subgroup.isPretransitive_of_transversalCheck (by decide) (fun _ hr ↦ mem_of_mem_transversal hr)
     (transversalCheck_eq_true_of_sortedTransversalCheck sortedTransversalCheck_eq_true)
@@ -749,14 +759,14 @@ instance instIsPretransitive : IsPretransitive Co2 (Fin 2300) :=
 
 /-! ### The second basic orbit -/
 
-/-- The finite check: the elements of the second level send the point `1` to the points `1`, …,
-`555` and `1068`, …, `1403`, in this order. -/
+/-- The finite check: the elements of the second level send the point $`1` to the points $`1`, …,
+$`555` and $`1068`, …, $`1403`, in this order. -/
 private theorem map_transversal_one_apply_one :
     (transversal 1).map (fun r ↦ (r 1).val) = List.range' 1 555 ++ List.range' 1068 336 := by
   decide +kernel
 
-/-- Each of the points `1`, …, `555` and `1068`, …, `1403` lies in the orbit of the point `1`
-under the stabilizer of the point `0` in the permutation model of the second Conway group. -/
+/-- Each of the points $`1`, …, $`555` and $`1068`, …, $`1403` lies in the orbit of the point $`1`
+under the stabilizer of the point $`0` in the permutation model of the second Conway group. -/
 theorem mem_orbit_stabilizer_zero_one {x : Fin 2300} (hx : x ≠ 0)
     (h : x ≤ 555 ∨ 1068 ≤ x ∧ x ≤ 1403) :
     x ∈ orbit (stabilizer Co2 (0 : Fin 2300)) 1 := by
@@ -774,9 +784,9 @@ theorem mem_orbit_stabilizer_zero_one {x : Fin 2300} (hx : x ≠ 0)
 
 end Co2
 
-/-- **The permutation model of the second Conway group has at least `42305421312000`
-elements**, the product `2300 * 891 * 336 * 160 * 96 * 4` of lower bounds for its basic orbits
-along the points `0, 1, 2, 3, 1180, 44`. -/
+/-- *The permutation model of the second Conway group has at least $`42305421312000` elements*, the
+product $`2300 \cdot 891 \cdot 336 \cdot 160 \cdot 96 \cdot 4` of lower bounds for its basic orbits
+along the points $`0, 1, 2, 3, 1180, 44`. -/
 theorem le_natCard_Co2 : 42305421312000 ≤ Nat.card Co2 := by
   have h := Subgroup.prod_length_le_natCard_of_transversalCheck
     (fun _ _ _ hr ↦ Co2.mem_of_mem_transversal hr)
@@ -784,9 +794,9 @@ theorem le_natCard_Co2 : 42305421312000 ≤ Nat.card Co2 := by
   rw [Finset.prod_congr rfl fun i hi ↦ Co2.length_transversal i (Finset.mem_range.1 hi)] at h
   simpa [Finset.prod_range_succ] using h
 
-/-- When finite, the group presented by `SporadicName.Co2.presentation` has at least
-`42305421312000` elements. The positivity hypothesis excludes infinite groups, for which
-`Nat.card` takes the junk value `0`. -/
+/-- When finite, the group presented by {lean}`SporadicName.Co2.presentation` has at least
+$`42305421312000` elements. The positivity hypothesis excludes infinite groups, for which
+{name}`Nat.card` takes the junk value $`0`. -/
 theorem le_natCard_group_Co2 (h : 0 < Nat.card SporadicName.Co2.Group) :
     42305421312000 ≤ Nat.card SporadicName.Co2.Group := by
   have := Nat.finite_of_card_ne_zero h.ne'

@@ -10,6 +10,9 @@ public import Mathlib.GroupTheory.Torsion
 
 import TauCeti.Algebra.Module.Torsion.PrimaryComponent
 import Mathlib.RingTheory.Ideal.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primary decomposition of torsion abelian groups
@@ -20,8 +23,8 @@ its prime-primary components.
 
 ## Main results
 
-* `IsAddTorsion.primaryComponent_isInternal`: a torsion abelian group is the internal direct sum
-  of its primary components indexed by the natural primes.
+* {forward}`IsAddTorsion.primaryComponent_isInternal`: a torsion abelian group is the internal
+  direct sum of its primary components indexed by the natural primes.
 
 -/
 

@@ -8,22 +8,24 @@ module
 public import TauCeti.InformationTheory.Coding.Puncture.Basic
 public import TauCeti.InformationTheory.Coding.Additive.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Commuting puncturing and shortening
 
 Puncturing and shortening on disjoint deleted coordinate sets commute. Both orders retain
-`s ∩ t`, where `s` is retained by puncturing and `t` by shortening. The canonical subtype
+$`s \cap t`, where $`s` is retained by puncturing and $`t` by shortening. The canonical subtype
 flattening equivalences put their results on this common coordinate type.
 
 Without disjointness, puncturing after shortening is contained in shortening after puncturing:
-the latter imposes zero only on `s \ t`, while the former imposes zero on all of `tᶜ`.
+the latter imposes zero only on $`s \setminus t`, while the former imposes zero on all of $`t^c`.
 The membership criteria make this distinction explicit. These identities allow mixed coordinate
 deletions to be reordered without changing the code when no coordinate is deleted twice.
 They apply to additive codes over arbitrary abelian alphabets and specialize to linear codes.
 
 ## References
 
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
   Press, 2003, Sections 1.5 and 1.7.
 -/
 
@@ -37,8 +39,9 @@ variable {A ι : Type*} [AddCommGroup A]
 -- These composite criteria are not simp lemmas: the individual membership rules already
 -- simplify their left-hand sides. Use `rw` to obtain the single-lift formulations.
 
-/-- After puncturing to `s` and shortening to `t`, a word on `s ∩ t` has a lift in the original
-code which vanishes on `s \ t`. Coordinates outside `s` are unrestricted. -/
+/-- After puncturing to {lean}`s` and shortening to {lean}`t`, a word on $`s \cap t` has a lift in
+the original code which vanishes on {lean}`s \ t`. Coordinates outside {lean}`s` are unrestricted.
+-/
 theorem mem_reindex_shorten_puncture_iff (C : AdditiveCode A ι) (s t : Set ι)
     (y : {i // i ∈ s ∧ i ∈ t} → A) :
     y ∈ reindex (shorten (puncture C s) (Subtype.val ⁻¹' t))
@@ -57,8 +60,8 @@ theorem mem_reindex_shorten_puncture_iff (C : AdditiveCode A ι) (s t : Set ι)
     intro j
     exact hxy ⟨j.val, j.val.property, j.property⟩
 
-/-- After shortening to `t` and puncturing to `s`, a word on `s ∩ t` has a lift in the original
-code which vanishes everywhere outside `t`. -/
+/-- After shortening to {lean}`t` and puncturing to {lean}`s`, a word on $`s \cap t` has a lift in
+the original code which vanishes everywhere outside {lean}`t`. -/
 theorem mem_reindex_puncture_shorten_iff (C : AdditiveCode A ι) (s t : Set ι)
     (y : {i // i ∈ s ∧ i ∈ t} → A) :
     y ∈ reindex (puncture (shorten C t) (Subtype.val ⁻¹' s))
@@ -76,7 +79,7 @@ theorem mem_reindex_puncture_shorten_iff (C : AdditiveCode A ι) (s t : Set ι)
     exact hxy ⟨j.val, j.property, j.val.property⟩
 
 /-- Puncturing after shortening imposes at least the conditions imposed in the opposite order.
-Both codes are transported to the retained coordinates `s ∩ t`. -/
+Both codes are transported to the retained coordinates $`s \cap t`. -/
 theorem reindex_puncture_shorten_le (C : AdditiveCode A ι) (s t : Set ι) :
     reindex (puncture (shorten C t) (Subtype.val ⁻¹' s))
         ((Equiv.subtypeEquivRight (fun _ ↦ and_comm)).trans
@@ -89,7 +92,7 @@ theorem reindex_puncture_shorten_le (C : AdditiveCode A ι) (s t : Set ι) :
     ⟨x, hx, fun i _ hit ↦ hx0 i hit, hxy⟩
 
 /-- Puncturing and shortening commute when their deleted sets are disjoint, equivalently when
-the retained sets cover all coordinates. Both orders are transported to `s ∩ t`. -/
+the retained sets cover all coordinates. Both orders are transported to $`s \cap t`. -/
 theorem reindex_shorten_puncture_eq (C : AdditiveCode A ι) (s t : Set ι)
     (hst : s ∪ t = Set.univ) :
     reindex (shorten (puncture C s) (Subtype.val ⁻¹' t))
@@ -111,7 +114,7 @@ end AdditiveCode
 variable {F ι : Type*} [Field F]
 
 /-- For linear codes, puncturing after shortening is contained in shortening after puncturing,
-after identifying both retained coordinate types with `s ∩ t`. -/
+after identifying both retained coordinate types with $`s \cap t`. -/
 theorem reindex_puncture_shorten_le (C : LinearCode F ι) (s t : Set ι) :
     reindex (puncture (shorten C t) (Subtype.val ⁻¹' s))
         ((Equiv.subtypeEquivRight (fun _ ↦ and_comm)).trans

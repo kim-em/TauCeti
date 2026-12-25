@@ -8,10 +8,12 @@ module
 public import TauCeti.InformationTheory.ConditionalLabelEntropy.Mass
 import TauCeti.MeasureTheory.MeasurableSpace.FiniteLabels
 
+set_option doc.verso true
+
 /-!
 # Approximating entropy by finite observations
 
-The first `n` bits of a measurable injection into Cantor space give
+The first $`n` bits of a measurable injection into Cantor space give
 finite observations. Their atoms decrease to the exact observed atom.
 Fatou's lemma transfers any common upper bound to the full entropy.
 -/

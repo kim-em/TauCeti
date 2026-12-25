@@ -8,16 +8,18 @@ module
 public import Mathlib.Analysis.Quaternion
 public import Mathlib.GroupTheory.SpecificGroups.Quaternion
 
+set_option doc.verso true
+
 /-!
 # The quaternion group in Hamilton's quaternions
 
-The standard homomorphism from `QuaternionGroup 2` to Hamilton's quaternions sends the
+The standard homomorphism from {lean}`QuaternionGroup 2` to Hamilton's quaternions sends the
 rotation generator to i and the other generator to j. Its images span ℍ over ℝ, providing
 concrete operators for real representations of the quaternion group.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §13.2.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §13.2.
 -/
 
 public section
@@ -48,7 +50,7 @@ private theorem quaternionValue_mul (g h : Q₈) :
 
 
 /-- The standard homomorphism from Q₈ to the multiplicative monoid of Hamilton's quaternions,
-sending `a 1` to i and `xa 0` to j. -/
+sending {lean}`(QuaternionGroup.a 1 : QuaternionGroup 2)` to i and $`\operatorname{xa}(0)` to j. -/
 noncomputable def quaternionGroupTwoToQuaternion : Q₈ →* ℍ where
   toFun := quaternionValue
   map_one' := by
@@ -68,8 +70,10 @@ theorem quaternionGroupTwoToQuaternion_xa (i : ZMod (2 * 2)) :
     quaternionGroupTwoToQuaternion (QuaternionGroup.xa i) =
       (⟨0, 0, 1, 0⟩ : ℍ) * Quaternion.ofComplex (Complex.I ^ i.val) := (rfl)
 
-/-- Every quaternion is a real combination of the images of `a 0`, `a 1`, `xa 0` and `xa 3`,
-namely `1`, `i`, `j` and `k`. -/
+/-- Every quaternion is a real combination of the images of
+{lean}`(QuaternionGroup.a 0 : QuaternionGroup 2)`,
+{lean}`(QuaternionGroup.a 1 : QuaternionGroup 2)`, $`\operatorname{xa}(0)` and
+$`\operatorname{xa}(3)`, namely $`1`, $`i`, $`j` and $`k`. -/
 theorem quaternion_eq_combination_quaternionGroupTwoToQuaternion (v : ℍ) :
     v = v.re • quaternionGroupTwoToQuaternion (.a 0) +
       v.imI • quaternionGroupTwoToQuaternion (.a 1) +

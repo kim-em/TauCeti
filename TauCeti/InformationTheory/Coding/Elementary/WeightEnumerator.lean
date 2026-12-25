@@ -8,6 +8,8 @@ module
 public import TauCeti.InformationTheory.Coding.Elementary.Basic
 public import TauCeti.InformationTheory.Coding.Weight.Enumerator
 
+set_option doc.verso true
+
 /-!
 # Weight enumerators of repetition and single-parity-check codes
 
@@ -16,24 +18,24 @@ words whose coordinate sum is zero. They are Euclidean duals. Their homogeneous 
 enumerators give explicit examples of the MacWilliams transform, alongside the zero code and
 the whole word space.
 
-For a coordinate type of cardinality `n` over a finite alphabet with `q` letters, the
-positive-length repetition enumerator is `X^n + (q - 1) Y^n`, and the parity-check enumerator
-satisfies `q W(X,Y) = (X + (q - 1) Y)^n + (q - 1) (X - Y)^n` over the integers at every length.
+For a coordinate type of cardinality $`n` over a finite alphabet with $`q` letters, the
+positive-length repetition enumerator is $`X^n + (q - 1) Y^n`, and the parity-check enumerator
+satisfies $`q W(X,Y) = (X + (q - 1) Y)^n + (q - 1) (X - Y)^n` over the integers at every length.
 The nonempty hypothesis for the repetition formula matters: at length zero the repetition code
-has one word, rather than `q` words.
+has one word, rather than $`q` words.
 
 Together, the repetition and parity-check enumerators give an independent check of the
-MacWilliams identity. More generally, over a finite additive group `A` with `q` elements,
-the words with coordinate sum `a` have enumerator
+MacWilliams identity. More generally, over a finite additive group $`A` with $`q` elements,
+the words with coordinate sum $`a` have enumerator
 
-```text
+```
 q W(X,Y) = (X + (q - 1) Y)^n + (q - 1) (X - Y)^n    if a = 0,
 q W(X,Y) = (X + (q - 1) Y)^n - (X - Y)^n            if a ≠ 0.
 ```
 
 ## References
 
-W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
 Press (2003), §§1.2–1.4 and §7.2.
 -/
 
@@ -49,7 +51,7 @@ section Enumerators
 
 variable [Fintype ι] [Semiring R] [DecidableEq R]
 
-/-- The positive-length repetition code has enumerator `X^n + (q - 1) Y^n`. -/
+/-- The positive-length repetition code has enumerator $`X^n + (q - 1) Y^n`. -/
 @[simp]
 theorem weightEnumerator_repetitionCode [Finite R] [Nonempty ι] :
     (repetitionCode R ι : Set (ι → R)).weightEnumerator =
@@ -80,8 +82,8 @@ section CosetEnumerators
 
 variable [Fintype ι] {A : Type*} [AddCommGroup A] [DecidableEq A]
 
-/-- Fixing the letter `c` at the new coordinate, the words on `Option α` with sum `a` correspond to
-the words on `α` with sum `a - c`. -/
+/-- Fixing the letter {lean}`c` at the new coordinate, the words on {lean}`Option α` with sum
+{lean}`a` correspond to the words on {lean}`α` with sum $`a - c`. -/
 private theorem sum_ite_add_sum_eq [Fintype A] {α : Type*} [Fintype α] [DecidableEq α]
     (a c : A) :
     (∑ y : α → A, if c + ∑ i, y i = a then
@@ -93,7 +95,7 @@ private theorem sum_ite_add_sum_eq [Fintype A] {α : Type*} [Fintype α] [Decida
   refine sum_congr rfl fun y _ ↦ ?_
   simp only [eq_sub_iff_add_eq', mul_ite, mul_zero]
 
-/-- Only the letter `c = a` contributes the correction term `q (X or Y) (X - Y)^n`. -/
+/-- Only the letter $`c = a` contributes the correction term $`q (X or Y) (X - Y)^n`. -/
 private theorem letter_mul_coset_eq (n : ℕ) (a c : A) :
     (if c = 0 then (X 0 : MvPolynomial (Fin 2) ℤ) else X 1) *
         ((X 0 + (Nat.card A - 1 : MvPolynomial (Fin 2) ℤ) * X 1) ^ n +
@@ -111,7 +113,7 @@ private theorem letter_mul_coset_eq (n : ℕ) (a c : A) :
   · simp only [sub_eq_zero, hac, ite_false]
     ring
 
-/-- The inductive step of `card_mul_sum_ite_sum_eq`: adding one coordinate. -/
+/-- The inductive step of {forward}`TauCeti.card_mul_sum_ite_sum_eq`: adding one coordinate. -/
 private theorem card_mul_sum_ite_sum_eq_option [Fintype A] {α : Type*} [Fintype α]
     [DecidableEq α] [DecidableEq (Option α)]
     (h : ∀ a : A, (Nat.card A : MvPolynomial (Fin 2) ℤ) *
@@ -137,9 +139,9 @@ private theorem card_mul_sum_ite_sum_eq_option [Fintype A] {α : Type*} [Fintype
   split_ifs <;> ring
 
 
-/-- The coset enumerator in summed form: over a finite additive group with `q`
-elements, `q` times the sum of the weight monomials `∏ i, (X or Y)` of the words with coordinate
-sum `a` is `(X + (q - 1) Y)^n + (q [a = 0] - 1) (X - Y)^n`. -/
+/-- The coset enumerator in summed form: over a finite additive group with $`q` elements, $`q` times
+the sum of the weight monomials $`\prod_i (X \text{ or } Y)` of the words with coordinate sum
+{lean}`a` is $`(X + (q - 1) Y)^n + (q [a = 0] - 1) (X - Y)^n`. -/
 private theorem card_mul_sum_ite_sum_eq [Fintype A] [DecidableEq ι] (a : A) :
     (Nat.card A : MvPolynomial (Fin 2) ℤ) *
         ∑ x : ι → A, (if ∑ i, x i = a then ∏ i, (if x i = 0 then X 0 else X 1) else 0) =
@@ -172,10 +174,10 @@ private theorem card_mul_sum_ite_sum_eq [Fintype A] [DecidableEq ι] (a : A) :
     classical
     exact card_mul_sum_ite_sum_eq_option (fun a ↦ h a) a
 
-/-- **The weight enumerator of a coset of the parity-check code.** Over a finite additive group
-with `q` elements, the words of length `n` with coordinate sum `a` have enumerator `W` with
-`q W(X,Y) = (X + (q - 1) Y)^n + (q - 1) (X - Y)^n` when `a = 0`, and
-`q W(X,Y) = (X + (q - 1) Y)^n - (X - Y)^n` otherwise. -/
+/-- *The weight enumerator of a coset of the parity-check code.* Over a finite additive group
+with $`q` elements, the words of length $`n` with coordinate sum {lean}`a` have enumerator $`W` with
+$`q W(X,Y) = (X + (q - 1) Y)^n + (q - 1) (X - Y)^n` when $`a = 0`, and
+$`q W(X,Y) = (X + (q - 1) Y)^n - (X - Y)^n` otherwise. -/
 theorem natCard_mul_weightEnumerator_setOf_sum_eq [Finite A] (a : A) :
     (Nat.card A : MvPolynomial (Fin 2) ℤ) * {x : ι → A | ∑ i, x i = a}.weightEnumerator =
       (X 0 + (Nat.card A - 1 : MvPolynomial (Fin 2) ℤ) * X 1) ^ Fintype.card ι +

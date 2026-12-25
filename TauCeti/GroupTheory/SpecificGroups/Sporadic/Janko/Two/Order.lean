@@ -6,22 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Two.Orbits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of the second Janko permutation model
 
-The exact ATLAS model `TauCeti.Sporadic.J2` has order `604800`. Its stabilizer chain
-along `0, 1, 2, 3` has basic-orbit lengths `100, 63, 24, 4` and trivial final stabilizer.
-The order theorem concerns this permutation model, not the abstract presented group.
-Through the surjection `exists_surjective_J2`, the presented second Janko group has at
-least `604800` elements whenever it is finite (`TauCeti.Sporadic.le_natCard_group_J2`).
+The exact ATLAS model {name}`TauCeti.Sporadic.J2` has order $`604800`. Its stabilizer chain along
+$`0, 1, 2, 3` has basic-orbit lengths $`100, 63, 24, 4` and trivial final stabilizer. The order
+theorem concerns this permutation model, not the abstract presented group. Through the surjection
+{name (full := TauCeti.Sporadic.exists_surjective_J2)}`exists_surjective_J2`, the presented second
+Janko group has at least $`604800` elements whenever it is finite
+({forward}`TauCeti.Sporadic.le_natCard_group_J2`).
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, representation `J2G1-p100B0`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/permrep/J2G1-p100B0>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_,
+  version 3, representation J2G1-p100B0,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/permrep/J2G1-p100B0`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1.
 -/
 
@@ -29,14 +33,14 @@ public section
 
 namespace TauCeti.Sporadic
 
-/-- The ATLAS second Janko permutation model has order `604800 = 100 * 63 * 24 * 4`. -/
+/-- The ATLAS second Janko permutation model has order $`604800 = 100 \cdot 63 \cdot 24 \cdot 4`. -/
 @[simp]
 theorem card_J2 : Nat.card J2 = 604800 := by
   rw [J2.card_eq_mul_card_stabilizer_zero_one_two, J2.card_stabilizerChain_three]
 
-/-- When finite, the group presented by `SporadicName.J2.presentation` has at least `604800`
-elements. The positivity hypothesis excludes infinite groups, for which `Nat.card` takes the junk
-value `0`. -/
+/-- When finite, the group presented by {lean}`SporadicName.J2.presentation` has at least $`604800`
+elements. The positivity hypothesis excludes infinite groups, for which {name}`Nat.card` takes the
+junk value $`0`. -/
 theorem le_natCard_group_J2 (h : 0 < Nat.card SporadicName.J2.Group) :
     604800 ≤ Nat.card SporadicName.J2.Group := by
   have := Nat.finite_of_card_ne_zero h.ne'

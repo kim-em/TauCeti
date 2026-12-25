@@ -11,23 +11,25 @@ import TauCeti.GroupTheory.OrderOfElement.Basic
 import TauCeti.GroupTheory.Subgroup.Centralizer
 import TauCeti.GroupTheory.Sylow.Basic
 
+set_option doc.verso true
+
 /-!
 # Isolated involutions and fusion
 
 An isolated involution is the only member of its conjugacy class commuting with it.
-This is the hypothesis of Glauberman's Z* theorem. In a finite group the product of an
+This is the hypothesis of Glauberman's $`Z^*` theorem. In a finite group the product of an
 isolated involution with any conjugate has odd order. If the second factor is instead an
 involution in another class, the order is twice an odd number.
 
 The odd order criterion yields fusion in overgroups, descent to quotients and the
-equivalence with weak closure in a Sylow `2`-subgroup (`Sylow.isIsolatedInvolution_iff`).
-In particular, fusion lets us test membership in `Z*` in a normal subgroup containing
-the involution (`TauCeti.IsIsolatedInvolution.mem_zStar_subgroup_iff`).
+equivalence with weak closure in a Sylow $`2`-subgroup ({forward}`Sylow.isIsolatedInvolution_iff`).
+In particular, fusion lets us test membership in $`Z^*` in a normal subgroup containing
+the involution ({forward}`TauCeti.IsIsolatedInvolution.mem_zStar_subgroup_iff`).
 
 ## References
 
-* G. Glauberman, *Central elements in core-free groups*, J. Algebra 4 (1966), Theorem 1.
-* R. Waldecker, *Isolated Involutions in Finite Groups*, Chapter 1 and Lemma 3.1.
+* G. Glauberman, _Central elements in core-free groups_, J. Algebra 4 (1966), Theorem 1.
+* R. Waldecker, _Isolated Involutions in Finite Groups_, Chapter 1 and Lemma 3.1.
 * R. M. Guralnick, H. P. Tong-Viet and G. Tracey, *Weakly subnormal subgroups and variations
   of the Baer–Suzuki theorem*, Theorem 5.1 (i)–(ii).
 -/
@@ -40,7 +42,7 @@ namespace TauCeti
 
 variable {G H : Type*} [Group G] [Group H] {t x : G}
 
-/-- An **isolated involution** is an element of order two which commutes with no other
+/-- An *isolated involution* is an element of order two which commutes with no other
 member of its conjugacy class. -/
 structure IsIsolatedInvolution (t : G) : Prop where
   /-- The element is an involution. -/
@@ -92,7 +94,7 @@ namespace IsIsolatedInvolution
 theorem mul_self_eq_one (h : IsIsolatedInvolution t) : t * t = 1 :=
   mul_self_eq_one_of_orderOf_eq_two h.orderOf_eq
 
-/-- For an isolated involution and a second involution with product of order `2 * k ≠ 0`,
+/-- For an isolated involution and a second involution with product of order $`2 \cdot k \ne 0`,
 the half-order is odd and the involutions are in different conjugacy classes. -/
 theorem odd_and_not_isConj_of_orderOf_mul_eq_two_mul (h : IsIsolatedInvolution t)
     (hx : x * x = 1) {k : ℕ} (hk : orderOf (t * x) = 2 * k) (hk0 : k ≠ 0) :
@@ -142,10 +144,11 @@ theorem exists_odd_orderOf_mul_eq_two_mul (h : IsIsolatedInvolution t) (hx : x *
   have := orderOf_pos (t * x)
   exact ⟨k, (h.odd_and_not_isConj_of_orderOf_mul_eq_two_mul hx hk (by omega)).1, hk⟩
 
-/-! ## Fusion -/
+/-! # Fusion -/
 
-/-- A conjugate `x` of `t` can be conjugated back to `t` inside any subgroup containing
-`t * x`. This applies both to overgroups of the pair and to kernels identifying them. -/
+/-- A conjugate {lean}`x` of {lean}`t` can be conjugated back to {lean}`t` inside any subgroup
+containing $`t \cdot x`. This applies both to overgroups of the pair and to kernels identifying
+them. -/
 theorem exists_mem_conj_eq (h : IsIsolatedInvolution t) (hx : IsConj t x)
     {K : Subgroup G} (hK : t * x ∈ K) :
     ∃ c ∈ K, c * x * c⁻¹ = t := by
@@ -183,7 +186,7 @@ theorem isConj_mul_left_iff (h : IsIsolatedInvolution t) {a b : G}
   simpa only [← mul_assoc, h.mul_self_eq_one, one_mul] using
     step ((Commute.refl t).mul_left ha) ((Commute.refl t).mul_left hb) hab
 
-/-! ## Quotients -/
+/-! # Quotients -/
 
 /-- The nonidentity image of an isolated involution under a surjection is isolated
 (Waldecker, Lemma 3.1 (7)). -/
@@ -240,14 +243,14 @@ theorem isIsolatedInvolution_quotient_iff [Finite G] {N : Subgroup G} [N.Normal]
     intro htN
     exact hN.not_two_dvd_nat (ht ▸ N.orderOf_dvd_natCard htN)
 
-/-! ## Weak closure in Sylow subgroups -/
+/-! # Weak closure in Sylow subgroups -/
 
 namespace IsIsolatedInvolution
 
 variable {P : Subgroup G}
 
 /-- An isolated involution coincides with a conjugate if their product belongs to a
-`2`-subgroup. In particular, it is weakly closed in every `2`-subgroup containing it. -/
+$`2`-subgroup. In particular, it is weakly closed in every $`2`-subgroup containing it. -/
 theorem eq_of_mul_mem (h : IsIsolatedInvolution t) (hx : IsConj t x)
     (hP : IsPGroup 2 P) (hm : t * x ∈ P) : x = t := by
   have he : (⟨t * x, hm⟩ : P) = 1 := by
@@ -259,7 +262,7 @@ theorem eq_of_mul_mem (h : IsIsolatedInvolution t) (hx : IsConj t x)
   have he' : t * x = 1 := congrArg Subtype.val he
   exact (inv_eq_of_mul_eq_one_right he').symm.trans (inv_eq_self_of_orderOf_eq_two h.orderOf_eq)
 
-/-- Every `2`-subgroup normalized by an isolated involution is centralized by it
+/-- Every $`2`-subgroup normalized by an isolated involution is centralized by it
 (Waldecker, Lemma 3.1 (2)). -/
 theorem le_centralizer (h : IsIsolatedInvolution t) (hP : IsPGroup 2 P)
     (ht : t ∈ normalizer P) : P ≤ centralizer {t} := by
@@ -271,14 +274,14 @@ theorem le_centralizer (h : IsIsolatedInvolution t) (hP : IsPGroup 2 P)
   exact mem_centralizer_singleton_iff_mul_mul_inv_eq.mpr
     (h.eq_of_mul_mem (isConj_iff.mpr ⟨g, rfl⟩) hP hm)
 
-/-- An isolated involution is central in each `2`-subgroup containing it. -/
+/-- An isolated involution is central in each $`2`-subgroup containing it. -/
 theorem mem_center (h : IsIsolatedInvolution t) (hP : IsPGroup 2 P) (ht : t ∈ P) :
     (⟨t, ht⟩ : P) ∈ center P := by
   have hc := h.le_centralizer hP (le_normalizer ht)
   exact mem_center_iff.mpr fun g ↦
     Subtype.ext (mem_centralizer_singleton_iff.mp (hc g.property)).eq
 
-/-- The centralizer of an isolated involution contains a Sylow `2`-subgroup containing it. -/
+/-- The centralizer of an isolated involution contains a Sylow $`2`-subgroup containing it. -/
 theorem exists_sylow_le_centralizer (h : IsIsolatedInvolution t) :
     ∃ S : Sylow 2 G, t ∈ S ∧ (S : Subgroup G) ≤ centralizer {t} := by
   have hp : IsPGroup 2 (zpowers t) :=
@@ -289,7 +292,7 @@ theorem exists_sylow_le_centralizer (h : IsIsolatedInvolution t) :
 
 end IsIsolatedInvolution
 
-/-- **Isolation is equivalent to weak closure of the singleton in a Sylow `2`-subgroup**
+/-- *Isolation is equivalent to weak closure of the singleton in a Sylow $`2`-subgroup*
 (Guralnick–Tong-Viet–Tracey, Theorem 5.1 (i)–(ii)). -/
 theorem _root_.Sylow.isIsolatedInvolution_iff [Finite (Sylow 2 (centralizer {t}))]
     (S : Sylow 2 G) (ht : orderOf t = 2) (htS : t ∈ S) :
@@ -321,8 +324,8 @@ theorem _root_.Sylow.isIsolatedInvolution_iff [Finite (Sylow 2 (centralizer {t})
   have hfix := mem_centralizer_singleton_iff_mul_mul_inv_eq.mp c.property
   simpa only [coe_mul, coe_inv, he, hfix, z] using (congrArg Subtype.val hc').symm
 
-/-- **Lifting from a normal subgroup.** For an isolated involution in a normal subgroup,
-membership in `Z*` can be tested in that subgroup. This allows reduction to the group
+/-- *Lifting from a normal subgroup.* For an isolated involution in a normal subgroup,
+membership in $`Z^*` can be tested in that subgroup. This allows reduction to the group
 generated by the conjugates of the involution. -/
 theorem IsIsolatedInvolution.mem_zStar_subgroup_iff [Finite G] (h : IsIsolatedInvolution t)
     {N : Subgroup G} [hN : N.Normal] (ht : t ∈ N) :

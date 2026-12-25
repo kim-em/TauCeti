@@ -6,38 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.TitsSystem.Bruhat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subword expansion of products of Bruhat cells
 
-For a Tits system, inversion carries the Bruhat cell indexed by `w` to the cell indexed by
-`w⁻¹`. Consequently the left-handed rank-one multiplication law also holds on the right: if `s`
-is simple, then `(B w B)(B s B)` is either `B (w s) B` or its union with `B w B`.
+For a Tits system, inversion carries the Bruhat cell indexed by $`w` to the cell indexed by
+$`w^{-1}`. Consequently the left-handed rank-one multiplication law also holds on the right: if $`s`
+is simple, then $`(B w B)(B s B)` is either $`B (w s) B` or its union with $`B w B`.
 
 Iterating the rank-one law gives the subword expansion needed for the uniqueness part of Bruhat
-decomposition. If `s₁, …, sₙ` are simple, every element of
+decomposition. If $`s_1, \ldots, s_n` are simple, every element of
 
-```text
-(B s₁ B) ⋯ (B sₙ B)
-```
+$$`(B s_1 B) \cdots (B s_n B)`
 
-lies in the cell indexed by the product of some subword of `s₁, …, sₙ`. No reducedness
+lies in the cell indexed by the product of some subword of $`s_1, \ldots, s_n`. No reducedness
 hypothesis is needed for this upper bound.
 
 ## Main results
 
-* `TauCeti.TitsSystem.inv_bruhatCell`: inversion of a Weyl-indexed cell.
-* `TauCeti.TitsSystem.bruhatCell_mul_eq_or_eq_union_of_mem_simple_right`: right multiplication
-  by a simple cell.
-* `TauCeti.TitsSystem.bruhatCell_mul_subset_union_of_mem_simple_right`: for a simple cell, the
-  product on the right contains nothing beyond the adjacent and the original cell.
-* `TauCeti.TitsSystem.exists_sublist_of_mem_prod_bruhatCell`: the subword expansion for a product
-  of simple cells.
+* {forward}`TauCeti.TitsSystem.inv_bruhatCell`: inversion of a Weyl-indexed cell.
+* {forward}`TauCeti.TitsSystem.bruhatCell_mul_eq_or_eq_union_of_mem_simple_right`: right
+  multiplication by a simple cell.
+* {forward}`TauCeti.TitsSystem.bruhatCell_mul_subset_union_of_mem_simple_right`: for a simple cell,
+  the product on the right contains nothing beyond the adjacent and the original cell.
+* {forward}`TauCeti.TitsSystem.exists_sublist_of_mem_prod_bruhatCell`: the subword expansion for a
+  product of simple cells.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Sections 29.1--29.2.
-* T. A. Springer, *Linear Algebraic Groups*, second edition (1998), Section 8.3.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Sections 29.1--29.2.
+* T. A. Springer, _Linear Algebraic Groups_, second edition (1998), Section 8.3.
 -/
 
 public section
@@ -50,7 +51,7 @@ universe u
 
 variable {G : Type u} [Group G] (T : TitsSystem G)
 
-/-- Inversion carries the Bruhat cell indexed by `w` to the cell indexed by `w⁻¹`. -/
+/-- Inversion carries the Bruhat cell indexed by {lean}`w` to the cell indexed by $`w^{-1}`. -/
 @[simp]
 theorem inv_bruhatCell (w : T.WeylGroup) : (T.bruhatCell w)⁻¹ = T.bruhatCell w⁻¹ := by
   obtain ⟨n, rfl⟩ := QuotientGroup.mk'_surjective T.intersection w
@@ -58,9 +59,9 @@ theorem inv_bruhatCell (w : T.WeylGroup) : (T.bruhatCell w)⁻¹ = T.bruhatCell 
   simp only [DoubleCoset.doubleCoset, mul_inv_rev, Set.inv_singleton, inv_coe_set,
     Subgroup.coe_inv, mul_assoc]
 
-/-- **Right multiplication by a simple Bruhat cell.** For a Weyl-group element `w` and a simple
-reflection `s`, the product of their cells is either the cell at `w * s` or its union with the
-cell at `w`. -/
+/-- *Right multiplication by a simple Bruhat cell.* For a Weyl-group element {lean}`w` and a simple
+reflection {lean}`s`, the product of their cells is either the cell at $`w \cdot s` or its union
+with the cell at {lean}`w`. -/
 theorem bruhatCell_mul_eq_or_eq_union_of_mem_simple_right (w : T.WeylGroup)
     {s : T.WeylGroup} (hs : s ∈ T.simple) :
     T.bruhatCell w * T.bruhatCell s = T.bruhatCell (w * s) ∨

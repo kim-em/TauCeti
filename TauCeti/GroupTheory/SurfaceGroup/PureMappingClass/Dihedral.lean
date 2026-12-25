@@ -11,64 +11,72 @@ public import TauCeti.GroupTheory.SurfaceGroup.PureMappingClass
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Dihedral
 public import TauCeti.RepresentationTheory.Irreducible.Absolute.OfGL
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dihedral representations of punctured torus groups
 
-The orientable surface group `S⁺(1, m + 1)` of a torus with `m + 1` punctures is free on `a`, `b`
-and the first `m` peripheral elements. For a unit `u` of a commutative ring `R`, the special
-dihedral representation `TauCeti.SurfaceGroup.Orientable.dihedralRep m u` sends `a` to
-`diag(u, u⁻¹)`, `b` to `J = !![0, 1; -1, 0]` and the first `m` peripheral elements to `1`; the last
-peripheral element goes to `diag(u², u⁻²)`. Its image is the special dihedral group
-`TauCeti.dihedralGL ⟨u⟩`, so it lands in `SL₂(R)`, and it is infinite exactly when `u` has infinite
-order. Over a field it is absolutely irreducible as soon as `u² ≠ 1`.
+The orientable surface group $`S^+(1, m + 1)` of a torus with $`m + 1` punctures is free on $`a`,
+$`b` and the first $`m` peripheral elements. For a unit $`u` of a commutative ring $`R`, the special
+dihedral representation {forward}`TauCeti.SurfaceGroup.Orientable.dihedralRep` applied to $`m` and
+$`u` sends $`a` to $`\operatorname{diag}(u, u^{-1})`, $`b` to {forward_lean}`J = !![0, 1; -1, 0]`
+and the first $`m` peripheral elements to $`1`; the last peripheral element goes to
+$`\operatorname{diag}(u^2, u^{-2})`. Its image is the special dihedral group
+{name}`TauCeti.dihedralGL` of $`\langle u \rangle`, so it lands in $`\operatorname{SL}_2(R)`, and it
+is infinite exactly when $`u` has infinite order. Over a field it is absolutely irreducible as soon
+as $`u^2 \ne 1`.
 
 Its conjugacy class has finite orbit under every group of automorphisms sending each of the first
-`m` peripheral elements to a conjugate, in particular under the pure mapping class group, and for
-the once-punctured torus under all automorphisms of the free group `S⁺(1, 1) ≅ F₂`. Indeed, if
-`φ` is such an automorphism, the twisted representation `ρ ∘ φ` has the same image as `ρ` and
-still kills the first `m` peripheral elements, so it is determined by the pair `(ρ(φ a), ρ(φ b))`,
-which generates the image of `ρ`. When `u` has infinite order, the pairs generating
-`dihedralGL ⟨u⟩` form finitely many classes under simultaneous conjugation
-(`TauCeti.exists_conj_eq_of_closure_pair_eq_dihedralGL`); when `u` has finite order the image is
-finite.
+$`m` peripheral elements to a conjugate, in particular under the pure mapping class group, and for
+the once-punctured torus under all automorphisms of the free group $`S^+(1, 1) \cong F_2`. Indeed,
+if $`\varphi` is such an automorphism, the twisted representation $`\rho \circ \varphi` has the same
+image as $`\rho` and still kills the first $`m` peripheral elements, so it is determined by the pair
+$`(\rho(\varphi a), \rho(\varphi b))`, which generates the image of $`\rho`. When $`u` has infinite
+order, the pairs generating {name}`TauCeti.dihedralGL` of $`\langle u \rangle` form finitely many
+classes under simultaneous conjugation
+({name}`TauCeti.exists_conj_eq_of_closure_pair_eq_dihedralGL`); when $`u` has finite order the image
+is finite.
 
-So in genus one, rank two already allows representations with finite orbit under the mapping
-class group and infinite image, irreducible and with values in `SL₂`. In rank one this cannot
-happen in positive genus
-(`TauCeti.SurfaceGroup.Orientable.finite_range_of_hasFiniteConjugacyOrbitUnder`).
+So in genus one, rank two already allows representations with finite orbit under the mapping class
+group and infinite image, irreducible and with values in $`\operatorname{SL}_2`. In rank one this
+cannot happen in positive genus
+({name (scope := "TauCeti.GroupTheory.SurfaceGroup.PureMappingClass.Character")}`TauCeti.SurfaceGroup.Orientable.finite_range_of_hasFiniteConjugacyOrbitUnder`).
 
 ## Main definitions
 
-* `TauCeti.SurfaceGroup.Orientable.dihedralRep`: the special dihedral representation of
-  `S⁺(1, m + 1)`.
+* {forward}`TauCeti.SurfaceGroup.Orientable.dihedralRep`: the special dihedral representation of
+  $`S^+(1, m + 1)`.
 
 ## Main results
 
-* `TauCeti.SurfaceGroup.Orientable.range_dihedralRep`: its image is `dihedralGL ⟨u⟩`.
-* `TauCeti.SurfaceGroup.Orientable.finite_range_dihedralRep_iff`: the image is finite exactly when
-  `u` has finite order.
-* `TauCeti.SurfaceGroup.Orientable.isAbsolutelyIrreducible_ofGL_dihedralRep`: over a field and
-  for `u² ≠ 1` it is absolutely irreducible.
-* `TauCeti.SurfaceGroup.Orientable.hasFiniteConjugacyOrbitUnder_dihedralRep`: its class has
-  finite orbit under every group of automorphisms fixing the classes of the first `m` peripheral
+* {forward}`TauCeti.SurfaceGroup.Orientable.range_dihedralRep`: its image is
+  {name}`TauCeti.dihedralGL` of $`\langle u \rangle`.
+* {forward}`TauCeti.SurfaceGroup.Orientable.finite_range_dihedralRep_iff`: the image is finite
+  exactly when $`u` has finite order.
+* {forward}`TauCeti.SurfaceGroup.Orientable.isAbsolutelyIrreducible_ofGL_dihedralRep`: over a field
+  and for $`u^2 \ne 1` it is absolutely irreducible.
+* {forward}`TauCeti.SurfaceGroup.Orientable.hasFiniteConjugacyOrbitUnder_dihedralRep`: its class has
+  finite orbit under every group of automorphisms fixing the classes of the first $`m` peripheral
   elements.
-* `TauCeti.SurfaceGroup.Orientable.hasFiniteConjugacyOrbitUnder_pureMappingClassAut_dihedralRep`:
+* {forward}`TauCeti.SurfaceGroup.Orientable.hasFiniteConjugacyOrbitUnder_pureMappingClassAut_dihedralRep`:
   in particular under the pure mapping class group, and
-  `TauCeti.SurfaceGroup.Orientable.hasFiniteConjugacyOrbitUnder_top_dihedralRep`: for the
+  {forward}`TauCeti.SurfaceGroup.Orientable.hasFiniteConjugacyOrbitUnder_top_dihedralRep`: for the
   once-punctured torus under all automorphisms.
-* `Orientable.exists_hasFiniteConjugacyOrbitUnder_isAbsolutelyIrreducible_not_finite_range`:
+* {forward (full := TauCeti.SurfaceGroup.Orientable.exists_hasFiniteConjugacyOrbitUnder_isAbsolutelyIrreducible_not_finite_range)}`Orientable.exists_hasFiniteConjugacyOrbitUnder_isAbsolutelyIrreducible_not_finite_range`:
   over a field of characteristic zero, every punctured torus group has an absolutely irreducible
-  representation into `SL₂` with finite orbit under the pure mapping class group and infinite
-  image.
+  representation into $`\operatorname{SL}_2` with finite orbit under the pure mapping class group
+  and infinite image.
 
 ## References
 
-* A. Landesman and D. Litt, *Canonical representations of surface groups*, Annals of Mathematics
+* A. Landesman and D. Litt, _Canonical representations of surface groups_, Annals of Mathematics
   199 (2024), Remark 10.2.1 and Remark 10.2.7.
-* I. Biswas, S. Gupta, M. Mj and J. P. Whang, *Surface group representations in `SL₂(ℂ)` with
-  finite mapping class orbits*, Geometry & Topology 26 (2022), Theorem B, on representations of
-  punctured torus groups in `SL₂(ℂ)` with finite mapping class orbits.
+* I. Biswas, S. Gupta, M. Mj and J. P. Whang, *Surface group representations in
+  $`\operatorname{SL}_2(\mathbb{C})` with finite mapping class orbits*, Geometry & Topology 26
+  (2022), Theorem B, on representations of punctured torus groups in
+  $`\operatorname{SL}_2(\mathbb{C})` with finite mapping class orbits.
 -/
 
 public section
@@ -83,8 +91,8 @@ open Subgroup
 
 variable {R : Type*} [CommRing R] {m : ℕ}
 
-/-- The homomorphism from `S⁺(1, m + 1)` sending `a` to `X`, `b` to `Y` and the first `m`
-peripheral elements to `1`. -/
+/-- The homomorphism from $`S^+(1, m + 1)` sending {name}`a` to {lean}`X`, {name}`b` to {lean}`Y`
+and the first {lean}`m` peripheral elements to $`1`. -/
 private def pairHom {G : Type*} [Group G] (m : ℕ) (X Y : G) : Orientable 1 (m + 1) →* G :=
   (freeBasis 1 m).lift (Sum.elim (fun _ ↦ X) (Sum.elim (fun _ ↦ Y) fun _ ↦ 1))
 
@@ -110,8 +118,8 @@ private theorem pairHom_peripheral_castSucc (X Y : G) (j : Fin m) :
     pairHom m X Y (peripheral 1 (m + 1) j.castSucc) = 1 := by
   simpa using pairHom_freeBasis (m := m) X Y (.inr (.inr j))
 
-/-- A homomorphism killing the first `m` peripheral elements is determined by its values on `a`
-and `b`. -/
+/-- A homomorphism killing the first {lean}`m` peripheral elements is determined by its values on
+{name}`a` and {name}`b`. -/
 private theorem eq_pairHom {σ : Orientable 1 (m + 1) →* G}
     (hσ : ∀ j : Fin m, σ (peripheral 1 (m + 1) j.castSucc) = 1) :
     σ = pairHom m (σ (a 1 (m + 1) 0)) (σ (b 1 (m + 1) 0)) :=
@@ -142,9 +150,9 @@ private theorem range_pairHom (X Y : G) : (pairHom m X Y).range = closure {X, Y}
 
 end pairHom
 
-/-- **The special dihedral representation** of the punctured torus group `S⁺(1, m + 1)`: `a`
-goes to `diag(u, u⁻¹)`, `b` to `J = !![0, 1; -1, 0]`, and the first `m` peripheral elements to
-`1` (Landesman–Litt, Remark 10.2.1). -/
+/-- *The special dihedral representation* of the punctured torus group $`S^+(1, m + 1)`: {name}`a`
+goes to $`\operatorname{diag}(u, u^{-1})`, {name}`b` to {forward_lean}`J = !![0, 1; -1, 0]`, and the
+first {lean}`m` peripheral elements to $`1` (Landesman–Litt, Remark 10.2.1). -/
 def dihedralRep (m : ℕ) (u : Rˣ) : Orientable 1 (m + 1) →* GL (Fin 2) R :=
   pairHom m (diagInvGL u) (transvectionWeylElement zero_ne_one)
 
@@ -164,7 +172,7 @@ theorem dihedralRep_peripheral_castSucc (j : Fin m) :
     dihedralRep m u (peripheral 1 (m + 1) j.castSucc) = 1 :=
   pairHom_peripheral_castSucc _ _ j
 
-/-- The last peripheral element goes to `diag(u², u⁻²)`. -/
+/-- The last peripheral element goes to $`\operatorname{diag}(u^2, u^{-2})`. -/
 @[simp]
 theorem dihedralRep_peripheral_last :
     dihedralRep m u (peripheral 1 (m + 1) (Fin.last m)) = diagInvGL (u ^ 2) := by
@@ -174,16 +182,16 @@ theorem dihedralRep_peripheral_last :
     congrArg (· * diagInvGL u) (transvectionWeylElement_inv_mul_diagInvGL_mul (R := R) u⁻¹)
 
 /-- The image of the special dihedral representation is the special dihedral group
-`dihedralGL ⟨u⟩`. -/
+{name}`TauCeti.dihedralGL` of $`\langle u \rangle`. -/
 theorem range_dihedralRep : (dihedralRep m u).range = dihedralGL (zpowers u) := by
   rw [dihedralRep, range_pairHom, closure_pair_diagInvGL_transvectionWeylElement]
 
-/-- The special dihedral representation takes values in `SL₂(R)`. -/
+/-- The special dihedral representation takes values in $`\operatorname{SL}_2(R)`. -/
 theorem det_dihedralRep (γ : Orientable 1 (m + 1)) :
     Matrix.GeneralLinearGroup.det (dihedralRep m u γ) = 1 :=
   det_of_mem_dihedralGL (S := zpowers u) (by rw [← range_dihedralRep (m := m)]; exact ⟨γ, rfl⟩)
 
-/-- The special dihedral representation has finite image exactly when `u` has finite order. -/
+/-- The special dihedral representation has finite image exactly when {lean}`u` has finite order. -/
 theorem finite_range_dihedralRep_iff : Finite (dihedralRep m u).range ↔ IsOfFinOrder u := by
   rw [range_dihedralRep]
   refine ⟨fun _ ↦ ?_, fun hu ↦ ?_⟩
@@ -195,9 +203,10 @@ theorem finite_range_dihedralRep_iff : Finite (dihedralRep m u).range ↔ IsOfFi
   · have : Finite (zpowers u) := finite_zpowers.2 hu
     exact finite_dihedralGL
 
-/-- **Finite orbits of the special dihedral representations.** The conjugacy class of
-`dihedralRep m u` has finite orbit under every group `H` of automorphisms of `S⁺(1, m + 1)`
-sending each of the first `m` peripheral elements to a conjugate of itself. -/
+/-- *Finite orbits of the special dihedral representations.* The conjugacy class of
+{lean}`dihedralRep m u` has finite orbit under every group {lean}`H` of automorphisms of
+$`S^+(1, m + 1)` sending each of the first {lean}`m` peripheral elements to a conjugate of itself.
+-/
 theorem hasFiniteConjugacyOrbitUnder_dihedralRep (u : Rˣ)
     {H : Subgroup (MulAut (Orientable 1 (m + 1)))}
     (hH : ∀ φ ∈ H, ∀ j : Fin m,
@@ -238,14 +247,14 @@ theorem hasFiniteConjugacyOrbitUnder_dihedralRep (u : Rˣ)
     rw [hσ, h.1, h.2, pairHom_conj] <;>
     refine ⟨_, ⟨(_, _), Set.mem_biUnion (x := μ) (by simpa using hμ) (by simp), rfl⟩, P, rfl⟩
 
-/-- The conjugacy class of `dihedralRep m u` has finite orbit under the pure mapping class group
-of `S⁺(1, m + 1)`. -/
+/-- The conjugacy class of {lean}`dihedralRep m u` has finite orbit under the pure mapping class
+group of $`S^+(1, m + 1)`. -/
 theorem hasFiniteConjugacyOrbitUnder_pureMappingClassAut_dihedralRep (u : Rˣ) :
     HasFiniteConjugacyOrbitUnder (pureMappingClassAut 1 (m + 1)) (dihedralRep m u) :=
   hasFiniteConjugacyOrbitUnder_dihedralRep u fun _ hφ _ ↦ mem_pureMappingClassAut.1 hφ _
 
-/-- For the once-punctured torus, whose group `S⁺(1, 1)` is free of rank two, the conjugacy class
-of `dihedralRep 0 u` has finite orbit under all automorphisms. -/
+/-- For the once-punctured torus, whose group $`S^+(1, 1)` is free of rank two, the conjugacy class
+of {lean}`dihedralRep 0 u` has finite orbit under all automorphisms. -/
 theorem hasFiniteConjugacyOrbitUnder_top_dihedralRep (u : Rˣ) :
     HasFiniteConjugacyOrbitUnder ⊤ (dihedralRep 0 u) :=
   hasFiniteConjugacyOrbitUnder_dihedralRep u fun _ _ j ↦ j.elim0
@@ -254,7 +263,7 @@ section Field
 
 variable {K : Type*} [Field K] {u : Kˣ}
 
-/-- For `u² ≠ 1` the special dihedral representation is absolutely irreducible. -/
+/-- For $`u^2 \ne 1` the special dihedral representation is absolutely irreducible. -/
 theorem isAbsolutelyIrreducible_ofGL_dihedralRep (hu : u ^ 2 ≠ 1) :
     (Representation.ofGL (dihedralRep m u)).IsAbsolutelyIrreducible := by
   by_contra h
@@ -268,10 +277,11 @@ theorem isAbsolutelyIrreducible_ofGL_dihedralRep (hu : u ^ 2 ≠ 1) :
   exact Units.map_injective (algebraMap K (AlgebraicClosure K)).injective
     (h1.trans (map_one _).symm)
 
-/-- **Rank two allows infinite image in genus one.** Over a field of characteristic zero, the
-group of a torus with `m + 1` punctures has an absolutely irreducible representation into `SL₂`
-with finite orbit under the pure mapping class group and infinite image: `dihedralRep m 2`
-(Landesman–Litt, Remark 10.2.1). -/
+/-- *Rank two allows infinite image in genus one.* Over a field of characteristic zero, the group of
+a torus with $`m + 1` punctures has an absolutely irreducible representation into
+$`\operatorname{SL}_2` with finite orbit under the pure mapping class group and infinite image:
+{name}`TauCeti.SurfaceGroup.Orientable.dihedralRep` with $`m` and $`u = 2` (Landesman–Litt, Remark
+10.2.1). -/
 theorem exists_hasFiniteConjugacyOrbitUnder_isAbsolutelyIrreducible_not_finite_range
     [CharZero K] (m : ℕ) :
     ∃ ρ : Orientable 1 (m + 1) →* GL (Fin 2) K,

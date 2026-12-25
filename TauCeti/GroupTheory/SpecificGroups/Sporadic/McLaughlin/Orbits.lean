@@ -11,37 +11,40 @@ public import Mathlib.GroupTheory.Index
 public import Mathlib.GroupTheory.GroupAction.Transitive
 import Mathlib.Data.Nat.Bits
 import TauCeti.Logic.Function.Rigidity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic orbits and a base of the McLaughlin permutation model
 
-The ATLAS degree-275 model is transitive, the orbit of point `1` under the
-stabilizer of `0` has length `112`, the orbit of `2` under the pointwise
-stabilizer of `{0, 1}` has length `81`, and the orbit of `3` under the pointwise
-stabilizer of `{0, 1, 2}` has length `36`. Thus its order is `89812800` times the
-order of the pointwise stabilizer of `{0, 1, 2, 3}`. The explicit orbits supply
+The ATLAS degree-275 model is transitive, the orbit of point $`1` under the
+stabilizer of $`0` has length $`112`, the orbit of $`2` under the pointwise
+stabilizer of $`\{0, 1\}` has length $`81`, and the orbit of $`3` under the pointwise
+stabilizer of $`\{0, 1, 2\}` has length $`36`. Thus its order is $`89812800` times the
+order of the pointwise stabilizer of $`\{0, 1, 2, 3\}`. The explicit orbits supply
 both membership witnesses and obstructions to membership in the stabilizers.
 
 Private words in the two file generators witness reachability. A binary relation,
 encoded by bit rows, bounds the second orbit: both generators preserve the relation,
-and its row at `0` is precisely the displayed second orbit. The third orbit consists
-of the points in that row, other than `1`, absent from the row at `1`. The fourth
-orbit consists of the points in the row at `2` absent from both rows at `0` and `1`.
-The six points `0, …, 5` form a base, and the stabilizer of `0, …, 4` has order two:
-its orbit of `5` is exactly `{5, 215}`.
+and its row at $`0` is precisely the displayed second orbit. The third orbit consists
+of the points in that row, other than $`1`, absent from the row at $`1`. The fourth
+orbit consists of the points in the row at $`2` absent from both rows at $`0` and $`1`.
+The six points $`0, \ldots, 5` form a base, and the stabilizer of $`0, \ldots, 4` has order two:
+its orbit of $`5` is exactly $`\{5, 215\}`.
 
-Rigidity uses the rank-and-anchor method also used in `HigmanSims.Orbits`: adjacency to
+Rigidity uses the rank-and-anchor method also used in the Higman–Sims orbit file: adjacency to
 short lists of already determined vertices uniquely determines the next vertex. Starting with five
-fixed points determines 35 vertices and restricts the image of `5` to two possibilities;
-fixing `5` as well determines
+fixed points determines 35 vertices and restricts the image of $`5` to two possibilities;
+fixing $`5` as well determines
 all 275 vertices. Every finite equation is checked in the kernel; the word and relation data
 carry no unproved group-theoretic assumptions.
 
 ## References
 
-* ATLAS of Finite Group Representations, version 3, representation `McLG1-p275B0`,
-  whose generator tables are defined in `McLaughlin.Basic`.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge University Press, 2003, §4.1.
+* ATLAS of Finite Group Representations, version 3, representation McLG1-p275B0, whose generator
+  tables are defined in {module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.McLaughlin.Basic`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge University Press, 2003, §4.1.
 -/
 
 public section
@@ -101,8 +104,8 @@ instance : IsPretransitive McL (Fin 275) :=
 @[simp] theorem ncard_orbit_zero : (orbit McL (0 : Fin 275)).ncard = 275 := by
   simp [orbit_eq_univ]
 
-/-- Rows `0` to `149` of `relationRows`, in blocks of `25`: entry `j` of block `k` is row
-`25 * k + j`. -/
+/-- Rows $`0` to $`149` of {forward}`relationRows`, in blocks of $`25`: entry $`j` of block $`k` is
+row $`25 \cdot k + j`. -/
 @[expose] def relationRowsLow : Array (Array ℕ) :=
   #[
     #[57347658333748854904318151527101342462346717087454097495025530293495526549434338550,
@@ -256,8 +259,8 @@ instance : IsPretransitive McL (Fin 275) :=
       42170571338682809164004356990887963639173015162049909759617299050513773414485986222,
       35609151906125507449808990412112898980768104755734431359782121507563978416383890245]]
 
-/-- Rows `150` to `274` of `relationRows`, in blocks of `25`: entry `j` of block `k` is row
-`150 + 25 * k + j`. -/
+/-- Rows $`150` to $`274` of {forward}`relationRows`, in blocks of $`25`: entry $`j` of block $`k`
+is row $`150 + 25 \cdot k + j`. -/
 @[expose] def relationRowsHigh : Array (Array ℕ) :=
   #[
     #[15492686941662489186772731974685745072748059951183176143727216823378984857348942864,
@@ -386,14 +389,15 @@ instance : IsPretransitive McL (Fin 275) :=
       15045026755379500780881247987297632141001019588858358042415832408920957855434703205,
       3108006644572839549249217888431789148710983913469688627653727727281338532305331233]]
 
-/-- Row `x` of the adjacency relation of the McLaughlin graph, as a bit mask: bit `y` is set
-exactly when `y` is adjacent to `x`. Its row at `0` is the orbit `orbit_stabilizer_zero_one`. -/
+/-- Row $`x` of the adjacency relation of the McLaughlin graph, as a bit mask: bit $`y` is set
+exactly when $`y` is adjacent to $`x`. Its row at $`0` is the orbit
+{forward}`orbit_stabilizer_zero_one`. -/
 @[expose] def relationRows : Fin 275 → ℕ := fun i ↦
   if i.val < 150 then (relationRowsLow.getD (i.val / 25) #[]).getD (i.val % 25) 0
   else (relationRowsHigh.getD (i.val / 25 - 6) #[]).getD (i.val % 25) 0
 
-/-- Adjacency in the McLaughlin graph on the 275 points of the ATLAS model, read off the bit
-rows `relationRows`. Every element of `McL` preserves it (`related_apply_apply`). -/
+/-- Adjacency in the McLaughlin graph on the 275 points of the ATLAS model, read off the bit rows
+{name}`relationRows`. Every element of {name}`McL` preserves it ({forward}`related_apply_apply`). -/
 @[expose] def related (x y : Fin 275) : Bool := (relationRows x).testBit y.val
 
 private theorem related_a : ∀ x y : Fin 275, related (a x) (a y) = related x y := by
@@ -402,7 +406,7 @@ private theorem related_a : ∀ x y : Fin 275, related (a x) (a y) = related x y
 private theorem related_b : ∀ x y : Fin 275, related (b x) (b y) = related x y := by
   decide +kernel
 
-/-- Every element of the McLaughlin model preserves the adjacency relation `related`. -/
+/-- Every element of the McLaughlin model preserves the adjacency relation {name}`related`. -/
 theorem related_apply_apply {g : Equiv.Perm (Fin 275)} (hg : g ∈ McL) :
     ∀ x y, related (g x) (g y) = related x y := by
   rw [McL_def] at hg
@@ -419,7 +423,7 @@ theorem related_apply_apply {g : Equiv.Perm (Fin 275)} (hg : g ∈ McL) :
     intro x y
     simpa using (hg (g⁻¹ x) (g⁻¹ y)).symm
 
-/-- An element of the McLaughlin model fixing `s` preserves adjacency to `s`. -/
+/-- An element of the McLaughlin model fixing {lean}`s` preserves adjacency to {lean}`s`. -/
 theorem related_apply_of_apply_eq {g : Equiv.Perm (Fin 275)} {s : Fin 275}
     (hg : g ∈ McL) (hs : g s = s) (x : Fin 275) :
     related s (g x) = related s x := by
@@ -470,7 +474,7 @@ private theorem mem_orbit_stabilizer_iff (x : Fin 275) :
     obtain ⟨h0, h1⟩ := stabilizerWords_apply x hx
     exact ⟨⟨wordValue (stabilizerWords x), wordValue_mem _, h0⟩, h1⟩
 
-/-- The exact orbit of `1` under the stabilizer of `0` in the ATLAS model. -/
+/-- The exact orbit of $`1` under the stabilizer of $`0` in the ATLAS model. -/
 theorem orbit_stabilizer_zero_one :
     orbit ↥(McL ⊓ stabilizer (Equiv.Perm (Fin 275)) (0 : Fin 275)) (1 : Fin 275) =
   (({1, 2, 4, 5, 6, 7, 10, 11, 16, 17, 23, 24, 31, 33, 36, 37, 38, 40, 41, 45, 49, 51, 54,
@@ -536,7 +540,7 @@ private theorem stabilizerChain_three :
   rw [pointSequence_two, Set.insert_comm (2 : Fin 275) 0, Set.pair_comm (2 : Fin 275) 1] at h
   exact h
 
-/-- The first two basic orbits contribute the factor `275 * 112 = 30800` to the order. -/
+/-- The first two basic orbits contribute the factor $`275 \cdot 112 = 30800` to the order. -/
 theorem card_eq_30800_mul_card_fixingSubgroup :
     Nat.card McL = 30800 * Nat.card
       ↥(McL ⊓ fixingSubgroup (Equiv.Perm (Fin 275)) ({0, 1} : Set (Fin 275))) := by
@@ -610,7 +614,7 @@ private theorem mem_orbit_fixing_zero_one_iff (x : Fin 275) :
       simpa [mem_fixingSubgroup_iff] using And.intro hg0 hg1
     exact ⟨⟨wordValue (twoPointWords x), wordValue_mem _, hfix⟩, hg2⟩
 
-/-- The exact orbit of `2` under the pointwise stabilizer of `{0, 1}` in the ATLAS model. -/
+/-- The exact orbit of $`2` under the pointwise stabilizer of $`\{0, 1\}` in the ATLAS model. -/
 theorem orbit_fixing_zero_one_two :
     orbit ↥(McL ⊓ fixingSubgroup (Equiv.Perm (Fin 275)) ({0, 1} : Set (Fin 275)))
       (2 : Fin 275) =
@@ -631,7 +635,8 @@ theorem orbit_fixing_zero_one_two :
   rw [orbit_fixing_zero_one_two, Set.ncard_coe_finset]
   decide +kernel
 
-/-- The first three basic orbits contribute the factor `275 * 112 * 81 = 2494800` to the order. -/
+/-- The first three basic orbits contribute the factor $`275 \cdot 112 \cdot 81 = 2494800` to the
+order. -/
 theorem card_eq_2494800_mul_card_fixingSubgroup :
     Nat.card McL = 2494800 * Nat.card
       ↥(McL ⊓ fixingSubgroup (Equiv.Perm (Fin 275)) ({0, 1, 2} : Set (Fin 275))) := by
@@ -700,7 +705,7 @@ private theorem mem_orbit_fixing_zero_one_two_iff (x : Fin 275) :
     refine ⟨⟨wordValue (threePointWords x), wordValue_mem _, hfix⟩, ?_⟩
     simpa only [subgroup_smul_def, Equiv.Perm.smul_def] using hg3
 
-/-- The exact orbit of `3` under the pointwise stabilizer of `{0, 1, 2}` in the ATLAS model. -/
+/-- The exact orbit of $`3` under the pointwise stabilizer of $`\{0, 1, 2\}` in the ATLAS model. -/
 theorem orbit_fixing_zero_one_two_three :
     orbit ↥(McL ⊓ fixingSubgroup (Equiv.Perm (Fin 275)) ({0, 1, 2} : Set (Fin 275)))
       (3 : Fin 275) =
@@ -727,7 +732,8 @@ private theorem stabilizerChain_four :
     Set.insert_comm (3 : Fin 275) 1, Set.pair_comm (3 : Fin 275) 2] at h
   exact h
 
-/-- The first four basic orbits contribute `275 * 112 * 81 * 36 = 89812800` to the order. -/
+/-- The first four basic orbits contribute $`275 \cdot 112 \cdot 81 \cdot 36 = 89812800` to the
+order. -/
 theorem card_eq_89812800_mul_card_fixingSubgroup :
     Nat.card McL = 89812800 * Nat.card
       ↥(McL ⊓ fixingSubgroup (Equiv.Perm (Fin 275)) ({0, 1, 2, 3} : Set (Fin 275))) := by
@@ -948,7 +954,7 @@ private theorem eq_one_of_fix_six {g : Equiv.Perm (Fin 275)} (hg : g ∈ McL)
   have : ∀ x, rigidRank x < 275 := by decide +kernel
   exact this x
 
-/-- The points `0, 1, 2, 3, 4, 5` form a base of the exact ATLAS McLaughlin model. -/
+/-- The points $`0, 1, 2, 3, 4, 5` form a base of the exact ATLAS McLaughlin model. -/
 theorem stabilizerChain_six_eq_bot : McL.stabilizerChain (Fin.ofNat 275) 6 = ⊥ := by
   apply (Subgroup.eq_bot_iff_forall _).mpr
   intro g hg
@@ -965,7 +971,7 @@ private theorem tailWord_spec :
     (∀ x : Fin 275, x.val < 5 → tailWord x = x) ∧ tailWord 5 = 215 := by
   decide +kernel
 
-/-- The orbit of `5` under the pointwise stabilizer of `{0, 1, 2, 3, 4}` is `{5, 215}`. -/
+/-- The orbit of $`5` under the pointwise stabilizer of $`\{0, 1, 2, 3, 4\}` is $`\{5, 215\}`. -/
 theorem orbit_fixing_zero_one_two_three_four_five :
     orbit ↥(McL ⊓ fixingSubgroup (Equiv.Perm (Fin 275)) ({0, 1, 2, 3, 4} : Set (Fin 275)))
       (5 : Fin 275) = ({5, 215} : Set (Fin 275)) := by
@@ -1003,7 +1009,7 @@ private theorem stabilizerChain_five :
   simp only [pointSequence_four, Set.mem_insert_iff, Set.mem_singleton_iff]
   tauto
 
-/-- The pointwise stabilizer of `{0, 1, 2, 3, 4}` in the exact ATLAS model has order two. -/
+/-- The pointwise stabilizer of $`\{0, 1, 2, 3, 4\}` in the exact ATLAS model has order two. -/
 -- Simplify the subgroup's order before its membership predicate expands the intersection.
 @[simp↓] theorem card_fixing_zero_one_two_three_four :
     Nat.card ↥(McL ⊓ fixingSubgroup (Equiv.Perm (Fin 275))

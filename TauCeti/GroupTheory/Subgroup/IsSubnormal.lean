@@ -12,39 +12,42 @@ import Mathlib.GroupTheory.QuotientGroup.Simple
 import TauCeti.Algebra.Group.Equiv.Pi
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
 import TauCeti.GroupTheory.QuotientGroup.Subquotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subnormal sections and simple composition factors of groups
 
-A *subnormal section* of a group `G` is a quotient `H ⧸ K.subgroupOf H` with `H` subnormal in `G`
-and `K ≤ H` normal in `H`. When this quotient is a simple group, it is a composition factor of any
-subnormal series passing through `K` and `H`. For finite or infinite groups alike, simple subnormal
-sections satisfy the Schreier–Jordan–Hölder dichotomy across any normal subgroup `N ⊴ G`: every
-simple subnormal section of `G` is isomorphic either to a simple subnormal section of `N` or to a
-simple subnormal section of `G ⧸ N`.
+A _subnormal section_ of a group $`G` is a quotient $`H / K` with $`H` subnormal in $`G` and
+$`K \le H` normal in $`H`. When this quotient is a simple group, it is a composition factor of any
+subnormal series passing through $`K` and $`H`. For finite or infinite groups alike, simple
+subnormal sections satisfy the Schreier–Jordan–Hölder dichotomy across any normal subgroup
+$`N \trianglelefteq G`: every simple subnormal section of $`G` is isomorphic either to a simple
+subnormal section of $`N` or to a simple subnormal section of $`G / N`.
 
-This file develops the predicate `TauCeti.HasSubnormalSection` and the subnormal-section
+This file develops the predicate {forward}`TauCeti.HasSubnormalSection` and the subnormal-section
 isomorphisms needed to classify simple subnormal sections of quotients, extensions, and finite
 direct products without assuming the ambient group has finite composition length.
 
 ## Main definitions
 
-* `Subgroup.IsSubnormal.quotientMulEquivOfIsSimpleGroup`: in a simple group `G`, any nontrivial
-  subnormal section `H ⧸ K.subgroupOf H` (`K ≤ H`) is canonically isomorphic to `G`.
-* `TauCeti.HasSubnormalSection`: `S` is isomorphic to `H ⧸ K.subgroupOf H` for some
-  subnormal subgroup `H` of `G` and `K ≤ H` normal in `H`.
+* {forward}`Subgroup.IsSubnormal.quotientMulEquivOfIsSimpleGroup`: in a simple group $`G`, any
+  nontrivial subnormal section $`H / K` ($`K \le H`) is canonically isomorphic to $`G`.
+* {forward}`TauCeti.HasSubnormalSection`: $`S` is isomorphic to $`H / K` for some
+  subnormal subgroup $`H` of $`G` and $`K \le H` normal in $`H`.
 
 ## Main results
 
-* `TauCeti.HasSubnormalSection.or_of_normal`: across `N ⊴ G`, any simple subnormal
-  section of `G` occurs as a subnormal section of `N` or of `G ⧸ N`.
-* `TauCeti.HasSubnormalSection.or_of_prod` and
-  `TauCeti.HasSubnormalSection.exists_of_pi`: any simple subnormal section of a binary or
+* {forward}`TauCeti.HasSubnormalSection.or_of_normal`: across $`N \trianglelefteq G`, any simple
+  subnormal section of $`G` occurs as a subnormal section of $`N` or of $`G / N`.
+* {forward}`TauCeti.HasSubnormalSection.or_of_prod` and
+  {forward}`TauCeti.HasSubnormalSection.exists_of_pi`: any simple subnormal section of a binary or
   finite direct product occurs in one of the factors.
 
 ## References
 
-* J. J. Rotman, *An Introduction to the Theory of Groups*, 4th ed., Graduate Texts in Mathematics
+* J. J. Rotman, _An Introduction to the Theory of Groups_, 4th ed., Graduate Texts in Mathematics
   148, Springer, 1995, §5.1 (subnormal series and the Zassenhaus/Jordan–Hölder butterfly).
 -/
 
@@ -60,8 +63,8 @@ namespace IsSubnormal
 
 variable {G : Type*} [Group G] {H K : Subgroup G}
 
-/-- In a simple group `G`, any subnormal subgroup `H` that admits a nontrivial quotient
-`H ⧸ K.subgroupOf H` is `⊤`. -/
+/-- In a simple group {lean}`G`, any subnormal subgroup {lean}`H` that admits a nontrivial quotient
+{lean}`H ⧸ K.subgroupOf H` is {lean}`(⊤ : Subgroup G)`. -/
 @[to_additive]
 theorem eq_top_of_nontrivial_quotient [IsSimpleGroup G] (hH : H.IsSubnormal) (K : Subgroup G)
     [(K.subgroupOf H).Normal] [Nontrivial (H ⧸ K.subgroupOf H)] : H = ⊤ := by
@@ -70,8 +73,8 @@ theorem eq_top_of_nontrivial_quotient [IsSimpleGroup G] (hH : H.IsSubnormal) (K 
       (not_subsingleton ((⊥ : Subgroup G) ⧸ K.subgroupOf ⊥))
   · exact htop
 
-/-- In a simple group `G`, if `H` is subnormal, `K ≤ H` is normal in `H`, and `H ⧸ K.subgroupOf H`
-is nontrivial, then `K = ⊥`. -/
+/-- In a simple group {lean}`G`, if {lean}`H` is subnormal, $`K \le H` is normal in {lean}`H`, and
+{lean}`H ⧸ K.subgroupOf H` is nontrivial, then $`K = \bot`. -/
 @[to_additive]
 theorem eq_bot_of_nontrivial_quotient [IsSimpleGroup G] (hH : H.IsSubnormal) (hKH : K ≤ H)
     [hKN : (K.subgroupOf H).Normal] [Nontrivial (H ⧸ K.subgroupOf H)] : K = ⊥ := by
@@ -83,19 +86,19 @@ theorem eq_bot_of_nontrivial_quotient [IsSimpleGroup G] (hH : H.IsSubnormal) (hK
       exact QuotientGroup.subsingleton_quotient_top
     exact absurd this (not_subsingleton _)
 
-/-- **A nontrivial subnormal section of a simple group is the group itself.** -/
-@[to_additive /-- **A nontrivial subnormal section of a simple additive group is the group
-itself.** -/]
+/-- *A nontrivial subnormal section of a simple group is the group itself.* -/
+@[to_additive /-- *A nontrivial subnormal section of a simple additive group is the group
+itself.* -/]
 noncomputable def quotientMulEquivOfIsSimpleGroup [IsSimpleGroup G] (hH : H.IsSubnormal)
     (hKH : K ≤ H) [(K.subgroupOf H).Normal] [Nontrivial (H ⧸ K.subgroupOf H)] :
     (H ⧸ K.subgroupOf H) ≃* G :=
   subquotientEquivOfEqTopOfEqBot (hH.eq_top_of_nontrivial_quotient K)
     (hH.eq_bot_of_nontrivial_quotient hKH)
 
-/-- Evaluation of `Subgroup.IsSubnormal.quotientMulEquivOfIsSimpleGroup` on coset
+/-- Evaluation of {name}`Subgroup.IsSubnormal.quotientMulEquivOfIsSimpleGroup` on coset
 representatives. -/
 @[to_additive (attr := simp) /-- Evaluation of
-`AddSubgroup.IsSubnormal.quotientAddEquivOfIsSimpleAddGroup` on coset representatives. -/]
+{name}`AddSubgroup.IsSubnormal.quotientAddEquivOfIsSimpleAddGroup` on coset representatives. -/]
 theorem quotientMulEquivOfIsSimpleGroup_mk [IsSimpleGroup G] (hH : H.IsSubnormal)
     (hKH : K ≤ H) [(K.subgroupOf H).Normal] [Nontrivial (H ⧸ K.subgroupOf H)] (x : H) :
     hH.quotientMulEquivOfIsSimpleGroup hKH (QuotientGroup.mk x) = (x : G) :=
@@ -111,14 +114,15 @@ namespace TauCeti
 
 open Subgroup
 
-/-- `TauCeti.HasSubnormalSection G S` means that `S` is multiplicatively isomorphic to a section
-`H ⧸ K.subgroupOf H` of `G` with `H` subnormal in `G` and `K ≤ H` normal in `H`. When `S` is
-simple, these sections are the composition factors appearing in subnormal chains of `G`. -/
+/-- {lean}`TauCeti.HasSubnormalSection G S` means that {lean}`S` is multiplicatively isomorphic to a
+section $`H / K` of {lean}`G` with $`H` subnormal in {lean}`G` and $`K \le H` normal in
+$`H`. When {lean}`S` is simple, these sections are the composition factors appearing in subnormal
+chains of {lean}`G`. -/
 def HasSubnormalSection (G : Type*) (S : Type*) [Group G] [Group S] : Prop :=
   ∃ H K : Subgroup G, H.IsSubnormal ∧ K ≤ H ∧
     ∃ (_ : (K.subgroupOf H).Normal), Nonempty ((H ⧸ K.subgroupOf H) ≃* S)
 
-/-- Unfolding characterization of `TauCeti.HasSubnormalSection`. -/
+/-- Unfolding characterization of {name}`TauCeti.HasSubnormalSection`. -/
 theorem hasSubnormalSection_def (G : Type*) (S : Type*) [Group G] [Group S] :
     HasSubnormalSection G S ↔
       ∃ H K : Subgroup G, H.IsSubnormal ∧ K ≤ H ∧
@@ -129,13 +133,14 @@ namespace HasSubnormalSection
 
 variable {G G₁ G₂ Q S S' : Type*} [Group G] [Group G₁] [Group G₂] [Group Q] [Group S] [Group S']
 
-/-- Any subnormal subgroup `H` and normal subgroup `K ≤ H` exhibit `H ⧸ K.subgroupOf H` as a
-subnormal section of `G`. -/
+/-- Any subnormal subgroup {lean}`H` and normal subgroup $`K \le H` exhibit
+{lean}`H ⧸ K.subgroupOf H` as a subnormal section of {lean}`G`. -/
 theorem mk_quotient {H K : Subgroup G} (hH : H.IsSubnormal) (hKH : K ≤ H)
     [(K.subgroupOf H).Normal] : HasSubnormalSection G (H ⧸ K.subgroupOf H) :=
   ⟨H, K, hH, hKH, inferInstance, ⟨MulEquiv.refl _⟩⟩
 
-/-- Every group is a subnormal section of itself via `⊤ ⧸ ⊥`. -/
+/-- Every group is a subnormal section of itself via
+{lean}`(⊤ : Subgroup G) ⧸ (⊥ : Subgroup (⊤ : Subgroup G))`. -/
 @[simp]
 theorem refl (G : Type*) [Group G] : HasSubnormalSection G G :=
   ⟨⊤, ⊥, IsSubnormal.top, bot_le, inferInstance, ⟨subquotientEquivOfEqTopOfEqBot rfl rfl⟩⟩
@@ -156,8 +161,8 @@ theorem of_surjective {f : G →* Q} (hf : Function.Surjective f) (h : HasSubnor
 theorem congr_left (e : G ≃* Q) (h : HasSubnormalSection G S) : HasSubnormalSection Q S :=
   h.of_surjective (f := e.symm.toMonoidHom) e.symm.surjective
 
-/-- Transitivity: a subnormal section of a subnormal subgroup `M` of `G` is a subnormal section of
-`G`. -/
+/-- Transitivity: a subnormal section of a subnormal subgroup {lean}`M` of {lean}`G` is a subnormal
+section of {lean}`G`. -/
 theorem of_isSubnormal {M : Subgroup G} (hM : M.IsSubnormal) (h : HasSubnormalSection M S) :
     HasSubnormalSection G S :=
   let ⟨H, K, hH, hKH, _, ⟨e₀⟩⟩ := h
@@ -178,8 +183,9 @@ theorem nonempty_mulEquiv_of_isSimpleGroup [IsSimpleGroup G] [Nontrivial S]
   have := e.symm.injective.nontrivial
   exact ⟨e.symm.trans (hH.quotientMulEquivOfIsSimpleGroup hKH)⟩
 
-/-- When `N ⊴ G` meets `H` inside `K`, the subnormal section `H ⧸ K.subgroupOf H` descends
-unaltered to `(H.map (mk' N)) ⧸ (K.map (mk' N)).subgroupOf (H.map (mk' N))` in `G ⧸ N`. -/
+/-- When $`N \trianglelefteq G` meets {lean}`H` inside {lean}`K`, the subnormal section
+{lean}`H ⧸ K.subgroupOf H` descends unaltered to
+{lean}`(H.map (mk' N)) ⧸ (K.map (mk' N)).subgroupOf (H.map (mk' N))` in $`G / N`. -/
 private theorem of_normal_map_eq_bot {H K N : Subgroup G} [N.Normal] (hH : H.IsSubnormal)
     (hKH : K ≤ H) [hKN : (K.subgroupOf H).Normal] (e : (H ⧸ K.subgroupOf H) ≃* S)
     (hbot : (N.subgroupOf H).map (QuotientGroup.mk' (K.subgroupOf H)) = ⊥) :
@@ -203,8 +209,8 @@ private theorem of_normal_map_eq_bot {H K N : Subgroup G} [N.Normal] (hH : H.IsS
       ((QuotientGroup.quotientQuotientEquivQuotient
         (N.subgroupOf H) (K.subgroupOf H) hker_le).trans e)⟩⟩
 
-/-- When `(N ∩ H)` surjects onto `H ⧸ K.subgroupOf H`, the section is realized inside `N` via
-`H.subgroupOf N` and `K.subgroupOf N`. -/
+/-- When $`(N \cap H)` surjects onto {lean}`H ⧸ K.subgroupOf H`, the section is realized inside
+{lean}`N` via {lean}`H.subgroupOf N` and {lean}`K.subgroupOf N`. -/
 private theorem of_normal_map_eq_top {H K N : Subgroup G} (hH : H.IsSubnormal)
     (hKH : K ≤ H) [(K.subgroupOf H).Normal] (e : (H ⧸ K.subgroupOf H) ≃* S)
     (htop : (N.subgroupOf H).map (QuotientGroup.mk' (K.subgroupOf H)) = ⊤) :
@@ -221,9 +227,10 @@ private theorem of_normal_map_eq_top {H K N : Subgroup G} (hH : H.IsSubnormal)
   exact ⟨H.subgroupOf N, K.subgroupOf N, hH.subgroupOf, subgroupOf_mono N hKH, hKNN,
     ⟨(QuotientGroup.liftEquiv _ (φ := ω) hω_surj hker.symm).trans e⟩⟩
 
-/-- **Schreier–Jordan–Hölder dichotomy across a normal subgroup.** Let `N` be a normal subgroup of
-`G` and `S` a simple group. Every subnormal section of `G` isomorphic to `S` arises either as a
-subnormal section of `N` or as a subnormal section of `G ⧸ N`. -/
+/-- *Schreier–Jordan–Hölder dichotomy across a normal subgroup.* Let {lean}`N` be a normal subgroup
+of {lean}`G` and {lean}`S` a simple group. Every subnormal section of {lean}`G` isomorphic to
+{lean}`S` arises either as a subnormal section of {lean}`N` or as a subnormal section of $`G / N`.
+-/
 theorem or_of_normal [IsSimpleGroup S] (h : HasSubnormalSection G S) (N : Subgroup G)
     [N.Normal] : HasSubnormalSection N S ∨ HasSubnormalSection (G ⧸ N) S := by
   rcases h with ⟨H, K, hH, hKH, _, ⟨e⟩⟩
@@ -234,8 +241,8 @@ theorem or_of_normal [IsSimpleGroup S] (h : HasSubnormalSection G S) (N : Subgro
   · exact Or.inr (of_normal_map_eq_bot hH hKH e hbot)
   · exact Or.inl (of_normal_map_eq_top hH hKH e htop)
 
-/-- Every simple subnormal section of `G₁ × G₂` occurs as a subnormal section of `G₁` or of
-`G₂`. -/
+/-- Every simple subnormal section of $`G_1 \times G_2` occurs as a subnormal section of {lean}`G₁`
+or of {lean}`G₂`. -/
 theorem or_of_prod [IsSimpleGroup S] (h : HasSubnormalSection (G₁ × G₂) S) :
     HasSubnormalSection G₁ S ∨ HasSubnormalSection G₂ S := by
   let N := (MonoidHom.snd G₁ G₂).ker
@@ -246,8 +253,8 @@ theorem or_of_prod [IsSimpleGroup S] (h : HasSubnormalSection (G₁ × G₂) S) 
   · exact Or.inr <| h₂.congr_left <|
       QuotientGroup.quotientKerEquivOfSurjective (MonoidHom.snd G₁ G₂) Prod.snd_surjective
 
-/-- Every simple subnormal section of a finite direct product `∀ i, G i` occurs in at least one
-factor `G i`. -/
+/-- Every simple subnormal section of a finite direct product {lean}`∀ i, G i` occurs in at least
+one factor $`G(i)`. -/
 theorem exists_of_pi {ι : Type*} [Finite ι] {G : ι → Type*} [∀ i, Group (G i)] [IsSimpleGroup S]
     (h : HasSubnormalSection (∀ i, G i) S) : ∃ i : ι, HasSubnormalSection (G i) S := by
   induction ι using Finite.induction_empty_option with

@@ -11,21 +11,23 @@ public import Mathlib.Algebra.Field.ZMod
 
 import Mathlib.LinearAlgebra.Matrix.Notation
 
+set_option doc.verso true
+
 /-!
 # The ternary tetracode
 
-The tetracode is the row space over `ZMod 3` of the matrix with rows `(1,0,1,1)` and
-`(0,1,1,-1)`. It is a Euclidean self-dual code of length four and dimension two, and all
+The tetracode is the row space over {lean}`ZMod 3` of the matrix with rows $`(1,0,1,1)` and
+$`(0,1,1,-1)`. It is a Euclidean self-dual code of length four and dimension two, and all
 eight nonzero words have weight three. Its homogeneous weight enumerator is
-`X^4 + 8XY^3`.
+$`X^4 + 8XY^3`.
 
-The membership criterion identifies its words with `(a,b,a+b,a-b)`. The displayed generator
+The membership criterion identifies its words with $`(a,b,a+b,a-b)`. The displayed generator
 is also a parity-check matrix, independently verifying self-duality through the matrix API.
 These explicit parameters and weights make the code usable in ternary lattice constructions.
 
 ## References
 
-W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
 Press (2003), Example 1.3.3.
 -/
 
@@ -135,7 +137,7 @@ theorem weightDistribution_tetracode (w : ℕ) :
       (fun _ hx hx0 ↦
         hammingNorm_eq_three_of_mem_tetracode_of_ne_zero hx hx0) w
 
-/-- The homogeneous weight enumerator of the tetracode is `X^4 + 8XY^3`. -/
+/-- The homogeneous weight enumerator of the tetracode is $`X^4 + 8XY^3`. -/
 @[simp]
 theorem weightEnumerator_tetracode :
     (tetracode : Set (Fin 4 → ZMod 3)).weightEnumerator =

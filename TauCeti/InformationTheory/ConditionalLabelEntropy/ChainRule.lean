@@ -7,20 +7,23 @@ module
 
 public import TauCeti.InformationTheory.ConditionalLabelEntropy
 import TauCeti.Probability.Kernel.CondDistrib
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chain rule for the conditional entropy of standard-Borel labels
 
-For standard-Borel labels `a`, `a'` and a label `b`, the conditional distribution of the pair
-`(a, a')` given `b` is the composition-product of the conditional distribution of `a` given `b`
-with that of `a'` given `(b, a)` (`ProbabilityTheory.condDistrib_pair_ae_eq_compProd`).
-Evaluated at the atom `{(a x, a' x)}` it is the product of the two atom probabilities, and
-information is additive on products (`TauCeti.atomInformation_mul`), so
+For standard-Borel labels $`a`, $`a'` and a label $`b`, the conditional distribution of the pair
+$`(a, a')` given $`b` is the composition-product of the conditional distribution of $`a` given $`b`
+with that of $`a'` given $`(b, a)` ({name}`ProbabilityTheory.condDistrib_pair_ae_eq_compProd`).
+Evaluated at the atom $`\{(a(x), a'(x))\}` it is the product of the two atom probabilities, and
+information is additive on products ({name}`TauCeti.atomInformation_mul`), so
 
-`H((a, a') | b) = H(a | b) + H(a' | (b, a))`
+$`H((a, a') \mid b) = H(a \mid b) + H(a' \mid (b, a))`
 
-(`TauCeti.conditionalLabelEntropy_pair_eq_add`), in `[0, ∞]`, with zero-probability atoms counted
-as infinite information on both sides.
+({forward}`TauCeti.conditionalLabelEntropy_pair_eq_add`), in $`[0, \infty]`, with zero-probability
+atoms counted as infinite information on both sides.
 
 ## References
 
@@ -40,8 +43,8 @@ variable {X Y Y' Z : Type*} {mX : MeasurableSpace X} [MeasurableSpace Y] [Standa
   [Nonempty Y] [MeasurableSpace Y'] [StandardBorelSpace Y'] [Nonempty Y'] [MeasurableSpace Z]
   {μ : Measure X} [IsFiniteMeasure μ] {a : X → Y} {a' : X → Y'} {b : X → Z}
 
-/-- **Chain rule.** For standard-Borel labels `a`, `a'` and a label `b`,
-`H((a, a') | b) = H(a | b) + H(a' | (b, a))`. -/
+/-- *Chain rule.* For standard-Borel labels {lean}`a`, {lean}`a'` and a label {lean}`b`,
+$`H((a, a') \mid b) = H(a \mid b) + H(a' \mid (b, a))`. -/
 theorem conditionalLabelEntropy_pair_eq_add (ha : AEMeasurable a μ) (ha' : AEMeasurable a' μ)
     (hb : AEMeasurable b μ) :
     conditionalLabelEntropy μ (fun x ↦ (a x, a' x)) b =

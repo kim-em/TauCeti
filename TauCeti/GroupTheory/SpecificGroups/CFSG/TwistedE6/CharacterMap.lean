@@ -9,23 +9,27 @@ public import TauCeti.Algebra.Lie.E6.DoubledMinuscule.CharacterMap
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TwistedE6.Basic
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.Assembly
 
+set_option doc.verso true
+
 /-!
 # The character map of the represented ²E₆ Steinberg endomorphism
 
 On the full-weight torus of the doubled minuscule E₆ carrier, the independently defined graph
 and Frobenius maps induce precisely the native root-datum character maps. Their composite
-therefore has character pullback `ValidLieTypeIndex.datumSteinberg.weightMap`. The torus
-coordinates use the index's own Bourbaki-numbered fundamental weights.
+therefore has character pullback the
+{name (full := TauCeti.RootPairingIsogeny.weightMap)}`weightMap` of
+{name}`TauCeti.ValidLieTypeIndex.datumSteinberg`. The torus coordinates use the index's own
+Bourbaki-numbered fundamental weights.
 
 This compares endomorphisms and character lattices on the represented carrier; it does not
 identify that carrier with a canonical Chevalley–Demazure group.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 29.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 29.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
 * The indexed comparison follows
-  `TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.CharacterMap`.
+  {module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.CharacterMap`.
 -/
 
 public section

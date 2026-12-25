@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Algebra.Lie.E7.Minuscule.ScalarCenter
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeE7.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The centre of the derived Steinberg fixed points of `E₇(q)`
+# The centre of the derived Steinberg fixed points of $`E_7(q)`
 
-`TauCeti.TypeE7LieIndex.Group`, the candidate group `FixedPointCandidate d.steinberg` attached to
-an `E₇` index `d`, is the derived subgroup of the Steinberg fixed points modulo the centre of that
-derived subgroup. This file identifies that centre: its members have scalar matrices, and the
-scalar lies in the field of definition. No order, perfectness, simplicity, or identification of
-the minuscule carrier with the pinned Chevalley group is asserted.
+{name}`TauCeti.TypeE7LieIndex.Group`, the candidate group
+{forward_lean (ns := TauCeti)}`FixedPointCandidate (d : TypeE7LieIndex).steinberg` attached to an
+$`E_7` index $`d`, is the derived subgroup of the Steinberg fixed points modulo the centre of that
+derived subgroup. This file identifies that centre: its members have scalar matrices, and the scalar
+lies in the field of definition. No order, perfectness, simplicity, or identification of the
+minuscule carrier with the pinned Chevalley group is asserted.
 
 ## Main results
 
-* `TauCeti.TypeE7LieIndex.mem_center_commutator_fixedSubgroup_steinberg_iff`: the centre of the
-  derived subgroup of the Steinberg fixed points consists exactly of its scalar elements.
-* `exists_scalar_mem_fixedField_of_mem_center_commutator_fixedSubgroup_steinberg`, in the same
-  namespace: such a scalar lies in the field of definition.
+* {forward}`TauCeti.TypeE7LieIndex.mem_center_commutator_fixedSubgroup_steinberg_iff`: the centre of
+  the derived subgroup of the Steinberg fixed points consists exactly of its scalar elements.
+* {forward (full := TauCeti.TypeE7LieIndex.exists_scalar_mem_fixedField_of_mem_center_commutator_fixedSubgroup_steinberg)}`exists_scalar_mem_fixedField_of_mem_center_commutator_fixedSubgroup_steinberg`,
+  in the same namespace: such a scalar lies in the field of definition.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Chapter 11, for the centre and perfectness of the
+* R. W. Carter, _Simple Groups of Lie Type_, Chapter 11, for the centre and perfectness of the
   Chevalley groups.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3.
+* R. Steinberg, _Lectures on Chevalley Groups_, §3.
 -/
 
 public section
@@ -38,7 +42,7 @@ namespace TauCeti.TypeE7LieIndex
 variable (d : TypeE7LieIndex)
 
 /-- The centre of the derived subgroup of the Steinberg fixed points, the subgroup
-`TauCeti.TypeE7LieIndex.Group` quotients by, consists exactly of its scalar elements. -/
+{name}`TauCeti.TypeE7LieIndex.Group` quotients by, consists exactly of its scalar elements. -/
 theorem mem_center_commutator_fixedSubgroup_steinberg_iff
     (g : commutator (fixedSubgroup d.steinberg)) :
     g ∈ Subgroup.center (commutator (fixedSubgroup d.steinberg)) ↔

@@ -10,60 +10,72 @@ public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import TauCeti.GroupTheory.WildInertialParameter.Basic
 
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted centralizers of wild inertial parameters
 
-Let `π : L →* W` be a homomorphism of groups, `P` a normal subgroup of `W` and `ρ : P →* L` a
-homomorphism. The **twisted centralizer** of `ρ` is the subgroup of the `x ∈ L` with
+Let $`\pi \colon L \to W` be a homomorphism of groups, $`P` a normal subgroup of $`W` and
+$`\rho \colon P \to L` a homomorphism. The *twisted centralizer* of $`\rho` is the subgroup of the
+$`x \in L` with
 
-`x * ρ (w⁻¹ * p * w) * x⁻¹ = ρ p` for all `p ∈ P`, where `w = π x`,
+$`x \cdot \rho(w^{-1} \cdot p \cdot w) \cdot x^{-1} = \rho(p)` for all $`p \in P`, where
+$`w = \pi x`,
 
-equivalently `x * ρ p * x⁻¹ = ρ (w * p * w⁻¹)`: conjugation by `x` intertwines `ρ` with its twist
-by conjugation by `π x` on `P`. For `L = G^∨ ⋊ W_F` and `P = P_F` the wild inertia subgroup of the
-Weil group, this is the group `C_{ᴸG}(ρ)` of Kurinczuk, Skodlerack and Stevens, whose centre enters
-the definition of the wild enhancement group `S_ρ`.
+equivalently $`x \cdot \rho(p) \cdot x^{-1} = \rho(w \cdot p \cdot w^{-1})`: conjugation by $`x`
+intertwines $`\rho` with its twist by conjugation by $`\pi x` on $`P`. For $`L = G^\vee \rtimes W_F`
+and $`P = P_F` the wild inertia subgroup of the Weil group, this is the group $`C_{{}^L G}(\rho)` of
+Kurinczuk, Skodlerack and Stevens, whose centre enters the definition of the wild enhancement group
+$`S_{\rho}`.
 
-The twisted centralizer is defined from `ρ` alone, but its structure is read off from any section
-`φ : W →* L` of `π` extending `ρ`, that is, when `ρ` is a wild inertial parameter
-(`TauCeti.WildInertialParameter`):
+The twisted centralizer is defined from $`\rho` alone, but its structure is read off from any
+section $`\varphi \colon W \to L` of $`\pi` extending $`\rho`, that is, when $`\rho` is a wild
+inertial parameter ({name}`TauCeti.WildInertialParameter`):
 
-* the values of `φ` lie in the twisted centralizer, so its projection to `W` is surjective;
-* the elements over `1` are the centralizer `C(ρ)` of the image of `ρ` in the kernel of `π`;
-* hence the twisted centralizer is an extension of `W` by `C(ρ)`, split by `φ`, and so is
-  isomorphic to the semidirect product `C(ρ) ⋊ W` for the action of `w` by conjugation by `φ w`.
+* the values of $`\varphi` lie in the twisted centralizer, so its projection to $`W` is surjective;
+* the elements over $`1` are the centralizer $`C(\rho)` of the image of $`\rho` in the kernel of
+  $`\pi`;
+* hence the twisted centralizer is an extension of $`W` by $`C(\rho)`, split by $`\varphi`, and so
+  is isomorphic to the semidirect product $`C(\rho) \rtimes W` for the action of $`w` by conjugation
+  by $`\varphi w`.
 
-Only this splitting, not the subgroup, depends on `φ`. The twisted centralizer is generally not
-the ordinary centralizer of `ρ(P)` in `L`: for `L = H ⋊[α] W` and `ρ = inr ∘ P.subtype` it consists
-of the `x` whose first coordinate is fixed by `α(P)`, so it is all of `L` when `P` acts trivially,
-although `inr w` commutes with `inr p` only when `w` and `p` commute.
+Only this splitting, not the subgroup, depends on $`\varphi`. The twisted centralizer is generally
+not the ordinary centralizer of $`\rho(P)` in $`L`: for $`L = H \rtimes[\alpha] W` and $`\rho` =
+{name}`SemidirectProduct.inr` ∘ {name}`Subgroup.subtype` of $`P` it consists of the $`x` whose first
+coordinate is fixed by $`\alpha(P)`, so it is all of $`L` when $`P` acts trivially, although
+{forward_lean (ns := MonoidHom)}`inr w` commutes with {forward_lean (ns := MonoidHom)}`inr p` only
+when $`w` and $`p` commute.
 
 ## Main definitions
 
-* `MonoidHom.twistedCentralizer ρ π`: the twisted centralizer of `ρ : P →* L` for `π : L →* W`.
-* `TauCeti.WildInertialParameter.twistedCentralizerExtension`: for a wild inertial parameter, the
-  twisted centralizer as an extension of `W` by `C(ρ)`.
-* `TauCeti.WildInertialParameter.twistedCentralizerSplitting`: its splitting by a section `φ`
-  extending `ρ`.
-* `TauCeti.WildInertialParameter.twistedCentralizerMulEquiv`: the resulting isomorphism
-  `C(ρ) ⋊ W ≃* C_L(ρ)`, `(c, w) ↦ c * φ w`.
+* {forward}`MonoidHom.twistedCentralizer` ρ π: the twisted centralizer of $`\rho \colon P \to L` for
+  $`\pi \colon L \to W`.
+* {forward}`TauCeti.WildInertialParameter.twistedCentralizerExtension`: for a wild inertial
+  parameter, the twisted centralizer as an extension of $`W` by $`C(\rho)`.
+* {forward}`TauCeti.WildInertialParameter.twistedCentralizerSplitting`: its splitting by a section
+  $`\varphi` extending $`\rho`.
+* {forward}`TauCeti.WildInertialParameter.twistedCentralizerMulEquiv`: the resulting isomorphism
+  $`C(\rho) \rtimes W \simeq_{*} C_L(\rho)`, $`(c, w) \mapsto c \cdot \varphi(w)`.
 
 ## Main results
 
-* `MonoidHom.twistedCentralizer_inf_ker`: the elements of the twisted centralizer over `1` are the
-  centralizer of the image of `ρ` in the kernel of `π`.
-* `MonoidHom.apply_mem_twistedCentralizer` and `MonoidHom.map_twistedCentralizer_eq_top`: a
-  section extending `ρ` takes values in the twisted centralizer, which therefore projects onto
-  `W`.
-* `MonoidHom.mem_twistedCentralizer_inr_comp_subtype_iff`: the twisted centralizer of
-  `inr ∘ P.subtype` in `H ⋊[α] W`.
+* {forward}`MonoidHom.twistedCentralizer_inf_ker`: the elements of the twisted centralizer over $`1`
+  are the centralizer of the image of $`\rho` in the kernel of $`\pi`.
+* {forward}`MonoidHom.apply_mem_twistedCentralizer` and
+  {forward}`MonoidHom.map_twistedCentralizer_eq_top`: a section extending $`\rho` takes values in
+  the twisted centralizer, which therefore projects onto $`W`.
+* {forward}`MonoidHom.mem_twistedCentralizer_inr_comp_subtype_iff`: the twisted centralizer of
+  $`\operatorname{inr} \circ \operatorname{subtype}_P` in $`H \rtimes[\alpha] W`.
 
-* `TauCeti.WildInertialParameter.map_center_twistedCentralizer`: when `W` has trivial centre,
-  the centre of the twisted centralizer inside `L` is the centre of `C(ρ)` fixed by `φ(W)`.
+* {forward}`TauCeti.WildInertialParameter.map_center_twistedCentralizer`: when $`W` has trivial
+  centre, the centre of the twisted centralizer inside $`L` is the centre of $`C(\rho)` fixed by
+  $`\varphi(W)`.
 
 ## References
 
-* R. Kurinczuk, D. Skodlerack, S. Stevens, *Endo-parameters for p-adic classical groups*,
+* R. Kurinczuk, D. Skodlerack, S. Stevens, _Endo-parameters for p-adic classical groups_,
   Invent. Math. 223 (2021), §1.21.
 -/
 
@@ -75,9 +87,11 @@ namespace MonoidHom
 
 variable {L W : Type*} [Group L] [Group W] {P : Subgroup W} [P.Normal]
 
-/-- The **twisted centralizer** of `ρ : P →* L` for `π : L →* W`: the subgroup of the `x : L`
-with `x * ρ p * x⁻¹ = ρ (π x * p * (π x)⁻¹)` for every `p ∈ P`, equivalently
-`x * ρ ((π x)⁻¹ * p * π x) * x⁻¹ = ρ p` (`MonoidHom.mem_twistedCentralizer_iff_conj_inv`). -/
+/-- The *twisted centralizer* of {lean}`ρ : P →* L` for {lean}`π : L →* W`: the subgroup of the
+$`x : L` with $`x \cdot \rho(p) \cdot x^{-1} = \rho(\pi(x) \cdot p \cdot \pi(x)^{-1})` for every
+$`p \in P`, equivalently $`x \cdot \rho(\pi(x)^{-1} \cdot p \cdot \pi(x)) \cdot x^{-1} = \rho(p)`
+({forward}`MonoidHom.mem_twistedCentralizer_iff_conj_inv`).
+-/
 def twistedCentralizer (ρ : P →* L) (π : L →* W) : Subgroup L where
   carrier := {x | ∀ p : P, x * ρ p * x⁻¹ = ρ (MulAut.conjNormal (π x) p)}
   one_mem' p := by simp
@@ -96,15 +110,16 @@ theorem mem_twistedCentralizer :
     x ∈ ρ.twistedCentralizer π ↔ ∀ p : P, x * ρ p * x⁻¹ = ρ (MulAut.conjNormal (π x) p) :=
   Iff.rfl
 
-/-- Membership in the twisted centralizer in the form `x ρ(w⁻¹ p w) x⁻¹ = ρ(p)`, with `w = π x`. -/
+/-- Membership in the twisted centralizer in the form $`x \rho(w^{-1} p w) x^{-1} = \rho(p)`, with
+$`w = \pi x`. -/
 theorem mem_twistedCentralizer_iff_conj_inv :
     x ∈ ρ.twistedCentralizer π ↔ ∀ p : P, x * ρ (MulAut.conjNormal (π x)⁻¹ p) * x⁻¹ = ρ p := by
   refine ⟨fun hx p ↦ ?_, fun hx p ↦ ?_⟩
   · rw [hx, map_inv, MulAut.apply_inv_self]
   · rw [← hx (MulAut.conjNormal (π x) p), map_inv, MulAut.inv_apply_self]
 
-/-- The elements of the twisted centralizer over `1` are the elements of the kernel of `π`
-centralizing the image of `ρ`. -/
+/-- The elements of the twisted centralizer over $`1` are the elements of the kernel of {lean}`π`
+centralizing the image of {lean}`ρ`. -/
 theorem twistedCentralizer_inf_ker :
     ρ.twistedCentralizer π ⊓ π.ker = Subgroup.centralizer (Set.range ρ) ⊓ π.ker := by
   ext x
@@ -117,7 +132,8 @@ theorem centralizer_inf_ker_le_twistedCentralizer :
     Subgroup.centralizer (Set.range ρ) ⊓ π.ker ≤ ρ.twistedCentralizer π :=
   twistedCentralizer_inf_ker (ρ := ρ).ge.trans inf_le_left
 
-/-- The values of a section of `π` extending `ρ` lie in the twisted centralizer of `ρ`. -/
+/-- The values of a section of {lean}`π` extending {lean}`ρ` lie in the twisted centralizer of
+{lean}`ρ`. -/
 theorem apply_mem_twistedCentralizer {φ : W →* L} (hφ : π.comp φ = MonoidHom.id W)
     (hρ : φ.comp P.subtype = ρ) (w : W) : φ w ∈ ρ.twistedCentralizer π := by
   have hw : π (φ w) = w := DFunLike.congr_fun hφ w
@@ -125,14 +141,16 @@ theorem apply_mem_twistedCentralizer {φ : W →* L} (hφ : π.comp φ = MonoidH
   rw [← hρ, hw]
   simp [MulAut.conjNormal_apply]
 
-/-- If `ρ` extends to a section of `π`, the twisted centralizer of `ρ` projects onto `W`. -/
+/-- If {lean}`ρ` extends to a section of {lean}`π`, the twisted centralizer of {lean}`ρ` projects
+onto {lean}`W`. -/
 theorem map_twistedCentralizer_eq_top {φ : W →* L} (hφ : π.comp φ = MonoidHom.id W)
     (hρ : φ.comp P.subtype = ρ) : (ρ.twistedCentralizer π).map π = ⊤ :=
   eq_top_iff.mpr fun w _ ↦
     ⟨φ w, apply_mem_twistedCentralizer hφ hρ w, DFunLike.congr_fun hφ w⟩
 
-/-- In a semidirect product `H ⋊[α] W`, the twisted centralizer of `inr ∘ P.subtype` consists of
-the elements whose first coordinate is fixed by every element of `P`. -/
+/-- In a semidirect product $`H \rtimes[\alpha] W`, the twisted centralizer of
+$`\operatorname{inr} \circ \operatorname{subtype}_P` consists of the elements whose first coordinate
+is fixed by every element of {lean}`P`. -/
 theorem mem_twistedCentralizer_inr_comp_subtype_iff {H : Type*} [Group H] {α : W →* MulAut H}
     {x : H ⋊[α] W} :
     x ∈ ((SemidirectProduct.inr : W →* H ⋊[α] W).comp P.subtype).twistedCentralizer rightHom ↔
@@ -148,8 +166,8 @@ theorem mem_twistedCentralizer_inr_comp_subtype_iff {H : Type*} [Group H] {α : 
   have hq' : x.right⁻¹ * q * x.right ∈ P := by simpa using ‹P.Normal›.conj_mem _ hq x.right⁻¹
   simpa [mul_assoc] using (h ⟨_, hq'⟩).symm
 
-/-- If `P` acts trivially on `H`, the twisted centralizer of `inr ∘ P.subtype` is all of
-`H ⋊[α] W`. -/
+/-- If {lean}`P` acts trivially on {lean}`H`, the twisted centralizer of
+$`\operatorname{inr} \circ \operatorname{subtype}_P` is all of $`H \rtimes[\alpha] W`. -/
 theorem twistedCentralizer_inr_comp_subtype_eq_top {H : Type*} [Group H] {α : W →* MulAut H}
     (hα : P ≤ α.ker) :
     ((SemidirectProduct.inr : W →* H ⋊[α] W).comp P.subtype).twistedCentralizer rightHom = ⊤ :=
@@ -165,13 +183,13 @@ open MonoidHom
 variable {L W : Type*} [Group L] [Group W] {P : Subgroup W} [P.Normal] {π : L →* W}
   (ρ : WildInertialParameter π P.subtype)
 
-/-- The twisted centralizer of a wild inertial parameter projects onto `W`. -/
+/-- The twisted centralizer of a wild inertial parameter projects onto {lean}`W`. -/
 theorem map_twistedCentralizer_eq_top : (ρ.toMonoidHom.twistedCentralizer π).map π = ⊤ := by
   obtain ⟨φ, hφ, hρ⟩ := ρ.exists_section
   exact MonoidHom.map_twistedCentralizer_eq_top hφ hρ
 
-/-- The twisted centralizer of a wild inertial parameter `ρ` as an extension of `W` by the
-centralizer of the image of `ρ` in the kernel of `π`. -/
+/-- The twisted centralizer of a wild inertial parameter {lean}`ρ` as an extension of {lean}`W` by
+the centralizer of the image of {lean}`ρ` in the kernel of {lean}`π`. -/
 def twistedCentralizerExtension :
     GroupExtension ↥(Subgroup.centralizer (Set.range ρ.toMonoidHom) ⊓ π.ker)
       ↥(ρ.toMonoidHom.twistedCentralizer π) W where
@@ -203,7 +221,7 @@ theorem twistedCentralizerExtension_rightHom_apply (x : ρ.toMonoidHom.twistedCe
     ρ.twistedCentralizerExtension.rightHom x = π x :=
   (rfl)
 
-/-- The conjugation action in the twisted centralizer extension is conjugation in `L`. -/
+/-- The conjugation action in the twisted centralizer extension is conjugation in {lean}`L`. -/
 @[simp]
 theorem coe_twistedCentralizerExtension_conjAct_apply (x : ρ.toMonoidHom.twistedCentralizer π)
     (c : ↥(Subgroup.centralizer (Set.range ρ.toMonoidHom) ⊓ π.ker)) :
@@ -213,8 +231,8 @@ theorem coe_twistedCentralizerExtension_conjAct_apply (x : ρ.toMonoidHom.twiste
 
 variable {φ : W →* L} (hφ : π.comp φ = MonoidHom.id W) (hρ : φ.comp P.subtype = ρ.toMonoidHom)
 
-/-- A section `φ` of `π` extending the wild inertial parameter `ρ` splits the twisted centralizer
-extension. -/
+/-- A section {lean}`φ` of {lean}`π` extending the wild inertial parameter {lean}`ρ` splits the
+twisted centralizer extension. -/
 def twistedCentralizerSplitting : ρ.twistedCentralizerExtension.Splitting where
   toMonoidHom := φ.codRestrict _ (apply_mem_twistedCentralizer hφ hρ)
   rightInverse_rightHom w := DFunLike.congr_fun hφ w
@@ -224,16 +242,16 @@ theorem coe_twistedCentralizerSplitting_apply (w : W) :
     (ρ.twistedCentralizerSplitting hφ hρ w : L) = φ w :=
   (rfl)
 
-/-- The action of `W` on the centralizer of `ρ` defined by the splitting `φ` is conjugation by
-`φ w`. -/
+/-- The action of {lean}`W` on the centralizer of {lean}`ρ` defined by the splitting {lean}`φ` is
+conjugation by {lean}`φ w`. -/
 theorem coe_twistedCentralizerSplitting_conjAct_apply (w : W)
     (c : ↥(Subgroup.centralizer (Set.range ρ.toMonoidHom) ⊓ π.ker)) :
     ((ρ.twistedCentralizerSplitting hφ hρ).conjAct w c : L) = φ w * c * (φ w)⁻¹ :=
   congrArg Subtype.val ((ρ.twistedCentralizerSplitting hφ hρ).inl_conjAct w c)
 
-/-- The twisted centralizer of a wild inertial parameter `ρ` is the semidirect product of the
-centralizer of `ρ` in the kernel of `π` by `W`, acting through conjugation by a section `φ`
-extending `ρ`: `(c, w) ↦ c * φ w`. -/
+/-- The twisted centralizer of a wild inertial parameter {lean}`ρ` is the semidirect product of the
+centralizer of {lean}`ρ` in the kernel of {lean}`π` by {lean}`W`, acting through conjugation by a
+section {lean}`φ` extending {lean}`ρ`: $`(c, w) \mapsto c \cdot \varphi(w)`. -/
 noncomputable def twistedCentralizerMulEquiv :
     SemidirectProduct ↥(Subgroup.centralizer (Set.range ρ.toMonoidHom) ⊓ π.ker) W
       (ρ.twistedCentralizerSplitting hφ hρ).conjAct ≃* ρ.toMonoidHom.twistedCentralizer π :=
@@ -261,9 +279,9 @@ theorem coe_twistedCentralizerMulEquiv_symm_apply_left (x : ρ.toMonoidHom.twist
     ((ρ.twistedCentralizerSplitting hφ hρ).inl_semidirectProductMulEquiv_symm_left x)
 
 include hφ hρ in
-/-- If `W` has trivial centre, the centre of the twisted centralizer is the part of the centre
-of `C(ρ)` fixed by conjugation by an extension `φ`. Both sides are subgroups of `L`, given
-as images under the subgroup inclusions. -/
+/-- If {lean}`W` has trivial centre, the centre of the twisted centralizer is the part of the centre
+of $`C(\rho)` fixed by conjugation by an extension {lean}`φ`. Both sides are subgroups of {lean}`L`,
+given as images under the subgroup inclusions. -/
 theorem map_center_twistedCentralizer (hW : Subgroup.center W = ⊥) :
     (Subgroup.center (ρ.toMonoidHom.twistedCentralizer π)).map
         (ρ.toMonoidHom.twistedCentralizer π).subtype =

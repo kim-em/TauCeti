@@ -10,12 +10,16 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.Algebra.Ring.Periodic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.GroupTheory.GroupAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The image of a one-parameter group
 
-`AddChar.oneParameterRange` is the image of a character `u : AddChar ℝ G`
-of the additive group of real numbers. Each orbit is the range of its trajectory.
+{forward}`AddChar.oneParameterRange` is the image of a character
+$`u : \operatorname{AddChar}(\mathbb{R}, G)` of the additive group of real numbers. Each orbit is
+the range of its trajectory.
 -/
 
 public section

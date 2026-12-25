@@ -8,51 +8,63 @@ module
 public import TauCeti.GroupTheory.FixedSubgroup
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.FieldCoordinates
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-field descent of the symplectic group
 
-Let `d` be a valid Lie-type index, so that `d.Closure` is the algebraic closure of the prime field
-of characteristic `d.characteristic` and `d.fieldOrder = d.characteristic ^ d.fieldExponent` is the
+Let $`d` be a valid Lie-type index, so that {name}`TauCeti.ValidLieTypeIndex.Closure` of $`d` is the
+algebraic closure of the prime field of characteristic
+{name}`TauCeti.ValidLieTypeIndex.characteristic` of $`d` and
+{lean}`∀ d : TauCeti.ValidLieTypeIndex, d.fieldOrder = d.characteristic ^ d.fieldExponent` is the
 order of the field of definition attached to the index. This file identifies the points of the
-symplectic group `TauCeti.GLSymplecticFin m` over the closure that are fixed by the entrywise
-`d.fieldOrder`-power Frobenius with the symplectic group `Sp_{2m}(𝔽_q)` over Mathlib's
-`GaloisField d.characteristic d.fieldExponent`.
+symplectic group {forward_lean}`TauCeti.GLSymplecticFin m` over the closure that are fixed by the
+entrywise {name}`TauCeti.ValidLieTypeIndex.fieldOrder` of $`d`-power Frobenius with the symplectic
+group $`\operatorname{Sp}_{2m}(\mathbb{F}_q)` over Mathlib's
+{lean}`fun d : TauCeti.ValidLieTypeIndex => GaloisField d.characteristic d.fieldExponent`.
 
 The characterization is entrywise. A symplectic matrix over the closure is fixed by the entrywise
-Frobenius exactly when each of its entries satisfies `x ^ d.fieldOrder = x`, which by
-`Matrix.GeneralLinearGroup.mem_range_map_galoisFieldEmbedding_iff` says that it is the image of an
-invertible matrix over the finite field. That finite-field matrix is again symplectic, because the
-entrywise coefficient embedding is injective and carries the alternating form `JFin m` to itself.
-So the fixed subgroup of the entrywise Frobenius is the range of the coefficient embedding of the
-finite symplectic group, and the embedding restricts to an isomorphism onto it.
+Frobenius exactly when each of its entries satisfies
+{lean}`∀ (d : TauCeti.ValidLieTypeIndex) (x : d.Closure), x ^ d.fieldOrder = x`, which by
+{name}`Matrix.GeneralLinearGroup.mem_range_map_galoisFieldEmbedding_iff` says that it is the image
+of an invertible matrix over the finite field. That finite-field matrix is again symplectic, because
+the entrywise coefficient embedding is injective and carries the alternating form
+{forward_lean (ns := TauCeti.ValidLieTypeIndex)}`JFin m` to itself. So the fixed subgroup of the
+entrywise Frobenius is the range of the coefficient embedding of the finite symplectic group, and
+the embedding restricts to an isomorphism onto it.
 
-The results hold for every `m`, so they apply to any family whose carrier is identified with a
-symplectic matrix group over the closure, such as the type-`C` carrier. Composing with
-`TauCeti.GLSymplecticFin.mulEquivGLSymplectic` and `TauCeti.GLSymplectic.mulEquivSymplecticGroup`
-reaches Mathlib's `Matrix.symplecticGroup (Fin m) (GaloisField _ _)`.
+The results hold for every $`m`, so they apply to any family whose carrier is identified with a
+symplectic matrix group over the closure, such as the type-$`C` carrier. Composing with
+{name}`TauCeti.GLSymplecticFin.mulEquivGLSymplectic` and
+{name}`TauCeti.GLSymplectic.mulEquivSymplecticGroup` reaches Mathlib's
+{forward_lean}`Matrix.symplecticGroup (Fin m) (GaloisField _ _)`.
 
 ## Main definition
 
-* `TauCeti.ValidLieTypeIndex.symplecticEquivFrobeniusFixedPoints`: the isomorphism between the
-  finite symplectic group and the Frobenius fixed points of the symplectic group over the closure.
+* {forward}`TauCeti.ValidLieTypeIndex.symplecticEquivFrobeniusFixedPoints`: the isomorphism between
+  the finite symplectic group and the Frobenius fixed points of the symplectic group over the
+  closure.
 
 ## Main results
 
-* `TauCeti.ValidLieTypeIndex.symplectic_mem_range_galoisFieldEmbedding_iff` and
-  `TauCeti.ValidLieTypeIndex.symplectic_mem_fixedSubgroup_frobenius_iff`: the two entrywise
+* {forward}`TauCeti.ValidLieTypeIndex.symplectic_mem_range_galoisFieldEmbedding_iff` and
+  {forward}`TauCeti.ValidLieTypeIndex.symplectic_mem_fixedSubgroup_frobenius_iff`: the two entrywise
   characterizations of the finite-field points.
-* `TauCeti.ValidLieTypeIndex.symplectic_range_galoisFieldEmbedding_eq_fixedSubgroup`: the range of
-  the coefficient embedding is the fixed subgroup of the entrywise Frobenius.
-* `TauCeti.ValidLieTypeIndex.finite_fixedSubgroup_symplectic`: that fixed subgroup is finite.
+* {forward}`TauCeti.ValidLieTypeIndex.symplectic_range_galoisFieldEmbedding_eq_fixedSubgroup`: the
+  range of the coefficient embedding is the fixed subgroup of the entrywise Frobenius.
+* {forward}`TauCeti.ValidLieTypeIndex.finite_fixedSubgroup_symplectic`: that fixed subgroup is
+  finite.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§1.2 and 11.3, where the symplectic group over
-  `𝔽_q` is the group of Frobenius fixed points of the symplectic group over the closure.
+* R. W. Carter, _Simple Groups of Lie Type_, §§1.2 and 11.3, where the symplectic group over
+  $`\mathbb{F}_q` is the group of Frobenius fixed points of the symplectic group over the closure.
 
-The organization follows `TauCeti.GroupTheory.SpecificGroups.CFSG.SpecialLinearFrobenius`, the same
-descent for the special linear group.
+The organization follows
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.SpecialLinearFrobenius`, the same descent
+for the special linear group.
 -/
 
 public section
@@ -66,7 +78,7 @@ namespace TauCeti.ValidLieTypeIndex
 variable (d : ValidLieTypeIndex) {m : ℕ}
 
 /-- A symplectic matrix over the closure has finite-field coordinates exactly when every entry is
-fixed by the `q`-power Frobenius. -/
+fixed by the $`q`-power Frobenius. -/
 theorem symplectic_mem_range_galoisFieldEmbedding_iff (g : GLSymplecticFin m d.Closure) :
     g ∈ (GLSymplecticFin.map m _ d.galoisFieldEmbedding).range ↔
       ∀ i j, ((g : GL (Fin (m + m)) d.Closure) i j) ^ d.fieldOrder =
@@ -90,7 +102,7 @@ theorem symplectic_mem_range_galoisFieldEmbedding_iff (g : GLSymplecticFin m d.C
       exact GLSymplecticFin.mem_iff.mp g.property
     exact ⟨⟨g₀, hsymp⟩, Subtype.ext ((GLSymplecticFin.coe_map m _ _ _).trans hg₀)⟩
 
-/-- A symplectic matrix over the closure is fixed by the entrywise `q`-power Frobenius exactly when
+/-- A symplectic matrix over the closure is fixed by the entrywise $`q`-power Frobenius exactly when
 every entry is. -/
 theorem symplectic_mem_fixedSubgroup_frobenius_iff (g : GLSymplecticFin m d.Closure) :
     g ∈ fixedSubgroup (GLSymplecticFin.map m d.Closure
@@ -103,7 +115,7 @@ theorem symplectic_mem_fixedSubgroup_frobenius_iff (g : GLSymplecticFin m d.Clos
     d.fieldOrder_eq_characteristic_pow]
 
 /-- The range of the coefficient embedding of the symplectic group is the fixed subgroup of the
-entrywise `q`-power Frobenius. -/
+entrywise $`q`-power Frobenius. -/
 theorem symplectic_range_galoisFieldEmbedding_eq_fixedSubgroup :
     (GLSymplecticFin.map m _ d.galoisFieldEmbedding).range =
       fixedSubgroup (GLSymplecticFin.map m d.Closure
@@ -114,8 +126,8 @@ theorem symplectic_range_galoisFieldEmbedding_eq_fixedSubgroup :
 
 variable (m)
 
-/-- **The finite symplectic group is the group of Frobenius fixed points of the symplectic group
-over the closure.** The entrywise coefficient extension is injective and its range is that fixed
+/-- *The finite symplectic group is the group of Frobenius fixed points of the symplectic group
+over the closure.* The entrywise coefficient extension is injective and its range is that fixed
 subgroup, so it restricts to an isomorphism onto the fixed points. -/
 def symplecticEquivFrobeniusFixedPoints :
     GLSymplecticFin m (GaloisField d.characteristic d.fieldExponent) ≃*

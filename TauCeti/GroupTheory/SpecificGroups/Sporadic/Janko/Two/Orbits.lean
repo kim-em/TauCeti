@@ -14,31 +14,37 @@ import Mathlib.Algebra.Group.Action.Prod
 import Mathlib.GroupTheory.GroupAction.Transitive
 import Mathlib.Algebra.Group.Submonoid.BigOperators
 import Mathlib.Data.Nat.Bits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic orbits and a base of the second Janko group
 
-The degree-100 ATLAS model `TauCeti.Sporadic.J2` has basic-orbit lengths `100, 63, 24, 4` along
-the base `0, 1, 2, 3`, and its four-point stabilizer is trivial (`stabilizerChain_four_eq_bot`).
-Together these reduce `Nat.card J2` along the stabilizer chain and determine the orders of its
-three-point stabilizer (`4`) and two-point stabilizer (`96`).
+The degree-100 ATLAS model {name}`TauCeti.Sporadic.J2` has basic-orbit lengths $`100, 63, 24, 4`
+along the base $`0, 1, 2, 3`, and its four-point stabilizer is trivial
+({forward (full := TauCeti.Sporadic.J2.stabilizerChain_four_eq_bot)}`stabilizerChain_four_eq_bot`).
+Together these reduce {forward_lean}`Nat.card J2` along the stabilizer chain and determine the
+orders of its three-point stabilizer ($`4`) and two-point stabilizer ($`96`).
 
-Explicit words in the two ATLAS generators witness the orbit lower bounds, including an
-order-four element generating the three-point stabilizer. For the upper bounds and base rigidity,
-a binary relation `orbital` on the 100 points is checked to be invariant under both generators.
-Its row at `0` bounds the second orbit (`63`), the points other than `1` in that row and outside
-the row at `1` bound the third orbit (`24`), and iterative anchor profiles show that every
-`orbital`-preserving permutation fixing `0, 1, 2, 3` is trivial. Common-neighbor counts with
-`{0, 1, 2}` restrict the image of `3` under the three-point stabilizer to eight points; the four
-candidates outside `{3, 6, 41, 56}` are excluded by composing with an explicit odd involution of
-`orbital` fixing `0, 1, 2`, since every element of `J2` is an even permutation
-(`le_alternatingGroup`). All finite tables are private proof data checked in the Lean kernel.
+Explicit words in the two ATLAS generators witness the orbit lower bounds, including an order-four
+element generating the three-point stabilizer. For the upper bounds and base rigidity, a binary
+relation {forward}`TauCeti.Sporadic.J2.orbital` on the 100 points is checked to be invariant under
+both generators. Its row at $`0` bounds the second orbit ($`63`), the points other than $`1` in that
+row and outside the row at $`1` bound the third orbit ($`24`), and iterative anchor profiles show
+that every {forward}`TauCeti.Sporadic.J2.orbital`-preserving permutation fixing $`0, 1, 2, 3` is
+trivial. Common-neighbor counts with $`\{0, 1, 2\}` restrict the image of $`3` under the three-point
+stabilizer to eight points; the four candidates outside $`\{3, 6, 41, 56\}` are excluded by
+composing with an explicit odd involution of {forward}`TauCeti.Sporadic.J2.orbital` fixing
+$`0, 1, 2`, since every element of $`J_2` is an even permutation
+({name (full := TauCeti.Sporadic.J2.le_alternatingGroup)}`le_alternatingGroup`). All finite tables
+are private proof data checked in the Lean kernel.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, representation `J2G1-p100B0`, <https://brauer.maths.qmul.ac.uk/Atlas/v3/>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_,
+  version 3, representation J2G1-p100B0, {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1 (basic orbits and the order formula).
 -/
 
@@ -48,7 +54,7 @@ namespace TauCeti.Sporadic.J2
 
 open MulAction
 
-/-- The ordered points `0, 1, 2, …`, reduced modulo 100, used for the stabilizer chain. -/
+/-- The ordered points $`0, 1, 2, \ldots`, reduced modulo 100, used for the stabilizer chain. -/
 def basePoint (i : ℕ) : Fin 100 := Fin.ofNat 100 i
 
 /-- The stabilizer-chain base is the natural-number sequence reduced modulo 100. -/
@@ -182,7 +188,7 @@ private theorem pointWord_spec (x : Fin 100) : word (pointWord x) 0 = x := by
   revert x
   decide +kernel
 
-/-- The ATLAS model of `J₂` is transitive on its 100 points. -/
+/-- The ATLAS model of $`J_2` is transitive on its 100 points. -/
 instance : IsPretransitive J2 (Fin 100) := by
   apply (isPretransitive_iff_base (0 : Fin 100)).2
   intro x
@@ -467,8 +473,8 @@ private theorem orbit_stabilizer_eq_secondOrbit :
     refine mem_orbit_iff.mpr ⟨⟨word (pairWord x), word_mem _, hfix⟩, ?_⟩
     simpa only [Subgroup.smul_def, Equiv.Perm.smul_def] using hw.2
 
-/-- The orbit of `1` under the point stabilizer of `0` in the ATLAS model of `J₂`.
-It has only 63 points rather than all 99 points different from `0`. -/
+/-- The orbit of $`1` under the point stabilizer of $`0` in the ATLAS model of $`J_2`.
+It has only 63 points rather than all 99 points different from $`0`. -/
 theorem orbit_stabilizer_zero_one :
     orbit (J2.stabilizerChain basePoint 1) (basePoint 1) =
       ({1, 2, 3, 6, 8, 9, 12, 13, 14, 15, 17, 19, 22, 23, 24, 25, 27, 28, 29, 30, 31, 32, 34,
@@ -477,14 +483,14 @@ theorem orbit_stabilizer_zero_one :
         Finset (Fin 100)) := by
   simpa only [secondOrbit] using orbit_stabilizer_eq_secondOrbit
 
-/-- The second basic orbit, for the ordered base beginning `0, 1`, has length 63. -/
+/-- The second basic orbit, for the ordered base beginning $`0, 1`, has length 63. -/
 @[simp]
 theorem ncard_orbit_stabilizer_zero_one :
     (orbit (J2.stabilizerChain basePoint 1) (basePoint 1)).ncard = 63 := by
   rw [orbit_stabilizer_eq_secondOrbit, Set.ncard_coe_finset]
   decide +kernel
 
-/-- The first two basic orbits reduce the order of `J₂` to that of its two-point stabilizer.
+/-- The first two basic orbits reduce the order of $`J_2` to that of its two-point stabilizer.
 No order for the remaining stabilizer is assumed. -/
 theorem card_eq_mul_card_stabilizer_zero_one :
     Nat.card J2 = 6300 * Nat.card (J2.stabilizerChain basePoint 2) := by
@@ -537,8 +543,8 @@ private theorem tripleWord_spec : ∀ x ∈ thirdOrbit,
     word (tripleWord x) 0 = 0 ∧ word (tripleWord x) 1 = 1 ∧ word (tripleWord x) 2 = x := by
   decide +kernel
 
-/-- The third basic orbit of the ATLAS model of `J₂`: the points reachable from `2` while
-fixing `0` and `1`. -/
+/-- The third basic orbit of the ATLAS model of $`J_2`: the points reachable from $`2` while
+fixing $`0` and $`1`. -/
 theorem orbit_stabilizer_zero_one_two :
     orbit (J2.stabilizerChain basePoint 2) (basePoint 2) =
       ({2, 3, 6, 15, 19, 23, 30, 31, 32, 35, 37, 39, 41, 49, 56, 63, 64, 69, 74, 76, 85, 90, 95,
@@ -574,14 +580,14 @@ theorem orbit_stabilizer_zero_one_two :
     · simpa only [h0, Equiv.Perm.smul_def] using hw0
     · simpa only [h1, Equiv.Perm.smul_def] using hw1
 
-/-- The third basic orbit, for the ordered base beginning `0, 1, 2`, has length 24. -/
+/-- The third basic orbit, for the ordered base beginning $`0, 1, 2`, has length 24. -/
 @[simp]
 theorem ncard_orbit_stabilizer_zero_one_two :
     (orbit (J2.stabilizerChain basePoint 2) (basePoint 2)).ncard = 24 := by
   rw [orbit_stabilizer_zero_one_two, Set.ncard_coe_finset]
   decide +kernel
 
-/-- The first three basic orbits reduce the order of `J₂` to `151200` times the order of its
+/-- The first three basic orbits reduce the order of $`J_2` to $`151200` times the order of its
 three-point stabilizer. No order or triviality of that stabilizer is assumed. -/
 theorem card_eq_mul_card_stabilizer_zero_one_two :
     Nat.card J2 = 151200 * Nat.card (J2.stabilizerChain basePoint 3) := by
@@ -655,7 +661,7 @@ private theorem apply_eq_self_of_mem_stabilizerChain {g : Equiv.Perm (Fin 100)} 
   obtain ⟨_, hfix⟩ := (Subgroup.mem_stabilizerChain_iff J2 basePoint).mp hg
   simpa only [basePoint_coe, Equiv.Perm.smul_def] using hfix x.val hx
 
-/-- The points `0, 1, 2, 3` form a base of the ATLAS model of `J₂`. -/
+/-- The points $`0, 1, 2, 3` form a base of the ATLAS model of $`J_2`. -/
 theorem stabilizerChain_four_eq_bot : J2.stabilizerChain basePoint 4 = ⊥ := by
   apply (Subgroup.eq_bot_iff_forall _).mpr
   intro g hg
@@ -744,7 +750,8 @@ private theorem not_mem_oddCandidates {g : Equiv.Perm (Fin 100)}
   · exact not_eq_oddSymmetry_three (pow_mem tailCycle_mem 2) hg (by rw [h3]; decide +kernel)
   · exact not_eq_oddSymmetry_three tailCycle_mem hg (by rw [h3]; decide +kernel)
 
-/-- The orbit of `3` under the pointwise stabilizer of `{0, 1, 2}` in the ATLAS model of `J₂`. -/
+/-- The orbit of $`3` under the pointwise stabilizer of $`\{0, 1, 2\}` in the ATLAS model of $`J_2`.
+-/
 theorem orbit_stabilizerChain_three :
     orbit (J2.stabilizerChain basePoint 3) (basePoint 3) =
       ({3, 6, 41, 56} : Finset (Fin 100)) := by
@@ -771,14 +778,14 @@ theorem orbit_stabilizerChain_three :
     · exact mem_orbit_iff.mpr ⟨⟨tailCycle ^ 2, pow_mem tailCycle_mem 2⟩, by decide +kernel⟩
     · exact mem_orbit_iff.mpr ⟨⟨tailCycle, tailCycle_mem⟩, by decide +kernel⟩
 
-/-- The fourth basic orbit along the base `0, 1, 2, 3` has length 4. -/
+/-- The fourth basic orbit along the base $`0, 1, 2, 3` has length 4. -/
 @[simp]
 theorem ncard_orbit_stabilizerChain_three :
     (orbit (J2.stabilizerChain basePoint 3) (basePoint 3)).ncard = 4 := by
   rw [orbit_stabilizerChain_three, Set.ncard_coe_finset]
   decide +kernel
 
-/-- The pointwise stabilizer of `{0, 1, 2}` in the ATLAS model of `J₂` has order 4. -/
+/-- The pointwise stabilizer of $`\{0, 1, 2\}` in the ATLAS model of $`J_2` has order 4. -/
 -- Simplify before the subtype's membership predicate expands the stabilizer chain.
 @[simp↓]
 theorem card_stabilizerChain_three : Nat.card (J2.stabilizerChain basePoint 3) = 4 := by
@@ -786,7 +793,7 @@ theorem card_stabilizerChain_three : Nat.card (J2.stabilizerChain basePoint 3) =
     stabilizerChain_four_eq_bot, Subgroup.card_bot, mul_one] using
     (J2.ncard_orbit_mul_card_stabilizerChain_succ basePoint 3).symm
 
-/-- The pointwise stabilizer of `{0, 1}` in the ATLAS model of `J₂` has order 96. -/
+/-- The pointwise stabilizer of $`\{0, 1\}` in the ATLAS model of $`J_2` has order 96. -/
 -- Simplify before the subtype's membership predicate expands the stabilizer chain.
 @[simp↓]
 theorem card_stabilizerChain_two : Nat.card (J2.stabilizerChain basePoint 2) = 96 := by

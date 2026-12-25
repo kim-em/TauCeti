@@ -7,6 +7,8 @@ module
 
 public import TauCeti.InformationTheory.Coding.Puncture.Basic
 
+set_option doc.verso true
+
 /-!
 # Deleting one coordinate of an additive code
 
@@ -18,7 +20,7 @@ linearity.
 
 ## References
 
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, §1.5 and Chapter 9.
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, §1.5 and Chapter 9.
 -/
 
 public section
@@ -29,7 +31,7 @@ namespace AdditiveCode
 
 variable {A ι : Type*} [AddCommGroup A]
 
-/-- Puncturing an additive code at `i` deletes that coordinate and retains all the others. -/
+/-- Puncturing an additive code at {lean}`i` deletes that coordinate and retains all the others. -/
 def punctureAt (C : AdditiveCode A ι) (i : ι) : AdditiveCode A ({i}ᶜ : Set ι) :=
   puncture C {i}ᶜ
 
@@ -37,7 +39,8 @@ def punctureAt (C : AdditiveCode A ι) (i : ι) : AdditiveCode A ({i}ᶜ : Set �
 theorem punctureAt_def (C : AdditiveCode A ι) (i : ι) :
     punctureAt C i = puncture C {i}ᶜ := (rfl)
 
-/-- Shortening an additive code at `i` imposes zero there and retains all other coordinates. -/
+/-- Shortening an additive code at {lean}`i` imposes zero there and retains all other coordinates.
+-/
 noncomputable def shortenAt (C : AdditiveCode A ι) (i : ι) : AdditiveCode A ({i}ᶜ : Set ι) :=
   shorten C {i}ᶜ
 
@@ -45,7 +48,7 @@ noncomputable def shortenAt (C : AdditiveCode A ι) (i : ι) : AdditiveCode A ({
 theorem shortenAt_def (C : AdditiveCode A ι) (i : ι) :
     shortenAt C i = shorten C {i}ᶜ := (rfl)
 
-/-- A punctured word is the restriction of a codeword to the coordinates other than `i`. -/
+/-- A punctured word is the restriction of a codeword to the coordinates other than {lean}`i`. -/
 @[simp]
 theorem mem_punctureAt {C : AdditiveCode A ι} {i : ι} {y : ({i}ᶜ : Set ι) → A} :
     y ∈ punctureAt C i ↔ ∃ x ∈ C, ∀ j : ({i}ᶜ : Set ι), x j = y j := by

@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Module.Equiv.Basic
 public import TauCeti.InformationTheory.Coding.Puncture.Basic
 public import TauCeti.InformationTheory.Coding.Reindex
 
+set_option doc.verso true
+
 /-!
 # Coordinate coherence of puncturing and shortening
 
@@ -18,14 +20,14 @@ either operation twice retains the flattened subset of the original coordinates.
 use the canonical equivalences between the coordinate types, so no identification of function
 types is implicit. In every statement, the specified sets are the coordinates retained.
 
-The additive results use `AddEquiv.arrowCongr` for coordinate transport and require no scalar
-closure or finiteness. Their linear-code specializations use `TauCeti.reindex`.
+The additive results use {name}`AddEquiv.arrowCongr` for coordinate transport and require no scalar
+closure or finiteness. Their linear-code specializations use {name}`TauCeti.reindex`.
 These identities combine repeated puncturings or repeated shortenings and make both operations
 independent of coordinate labels.
 
 ## References
 
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
   Press, 2003, Sections 1.5 and 1.7.
 -/
 

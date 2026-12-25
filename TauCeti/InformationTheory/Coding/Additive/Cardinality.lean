@@ -8,14 +8,16 @@ module
 public import Mathlib.GroupTheory.Index
 public import TauCeti.InformationTheory.Coding.Puncture.Basic
 
+set_option doc.verso true
+
 /-!
 # Cardinalities under additive coordinate deletion
 
-Restriction of an additive code to a retained coordinate set is a surjective homomorphism
-onto its puncture. Its kernel consists of the codewords supported on the complementary set,
-and restriction identifies that kernel with the complementary shortening. Consequently
-`#shorten(C,s) * #puncture(C,sᶜ) = #C`. This is the cardinality analogue of rank–nullity,
-applicable to additive alphabets without a field structure.
+Restriction of an additive code to a retained coordinate set is a surjective homomorphism onto its
+puncture. Its kernel consists of the codewords supported on the complementary set, and restriction
+identifies that kernel with the complementary shortening. Consequently
+$`\#\operatorname{shorten}(C,s) \cdot \#\operatorname{puncture}(C,s^c) = \#C`. This is the
+cardinality analogue of rank–nullity, applicable to additive alphabets without a field structure.
 
 Both shortened and punctured codes have cardinality dividing the original code's cardinality.
 For a finite code, neither operation increases cardinality. Deleting finitely many coordinates
@@ -24,7 +26,7 @@ words on those coordinates.
 
 ## References
 
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, §§1.5–1.6,
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, §§1.5–1.6,
   for puncturing and shortening, and Chapter 9 for additive codes.
 -/
 
@@ -58,8 +60,8 @@ theorem punctureHom_eq_zero (C : AdditiveCode A ι) (s : Set ι) (x : C) :
   simp only [Subtype.ext_iff, funext_iff,
     punctureHom_apply, ZeroMemClass.coe_zero, Pi.zero_apply]
 
-/-- Restricting the kernel of puncturing on `sᶜ` to `s` identifies it with shortening on `s`.
-The inverse extends the shortened word by zero. -/
+/-- Restricting the kernel of puncturing on $`s^c` to {lean}`s` identifies it with shortening on
+{lean}`s`. The inverse extends the shortened word by zero. -/
 noncomputable def kerPunctureEquivShorten (C : AdditiveCode A ι) (s : Set ι) :
     (punctureHom C sᶜ).ker ≃+ shorten C s where
   toFun x := ⟨fun i ↦ x.val.val i, mem_shorten.mpr
@@ -97,8 +99,9 @@ theorem coe_kerPunctureEquivShorten_symm_apply (C : AdditiveCode A ι) (s : Set 
     (y : shorten C s) :
     ((kerPunctureEquivShorten C s).symm y).val.val = Subtype.val.extend y.val 0 := (rfl)
 
-/-- The cardinalities of shortening on `s` and puncturing on `sᶜ` multiply to that of the code.
-The coordinates in each set are retained. No finiteness assumption is needed for `Nat.card`. -/
+/-- The cardinalities of shortening on {lean}`s` and puncturing on $`s^c` multiply to that of the
+code. The coordinates in each set are retained. No finiteness assumption is needed for
+{name}`Nat.card`. -/
 theorem natCard_shorten_mul_natCard_puncture_compl (C : AdditiveCode A ι) (s : Set ι) :
     Nat.card (shorten C s) * Nat.card (puncture C sᶜ) = Nat.card C := by
   -- The kernel identification uses extension by zero; the counting argument uses Mathlib's
@@ -106,7 +109,8 @@ theorem natCard_shorten_mul_natCard_puncture_compl (C : AdditiveCode A ι) (s : 
   rw [← Nat.card_congr (kerPunctureEquivShorten C s).toEquiv]
   exact AddSubgroup.card_ker_mul_card_of_surjective (punctureHom_surjective C sᶜ)
 
-/-- Puncturing on `s` and shortening on its complement give the complementary counting formula. -/
+/-- Puncturing on {lean}`s` and shortening on its complement give the complementary counting
+formula. -/
 theorem natCard_puncture_mul_natCard_shorten_compl (C : AdditiveCode A ι) (s : Set ι) :
     Nat.card (puncture C s) * Nat.card (shorten C sᶜ) = Nat.card C := by
   have h := natCard_shorten_mul_natCard_puncture_compl C sᶜ

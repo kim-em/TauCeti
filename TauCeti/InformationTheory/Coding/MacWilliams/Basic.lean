@@ -9,60 +9,63 @@ public import TauCeti.InformationTheory.Coding.CharacterSum
 public import TauCeti.InformationTheory.Coding.Weight.Enumerator
 public import TauCeti.InformationTheory.Hamming
 public import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The MacWilliams identity
 
-For a linear code `C` of length `n` over a finite field `F` with `q` elements, the MacWilliams
-identity expresses the homogeneous weight enumerator of the Euclidean dual through that of `C`:
+For a linear code $`C` of length $`n` over a finite field $`F` with $`q` elements, the MacWilliams
+identity expresses the homogeneous weight enumerator of the Euclidean dual through that of $`C`:
 
-  `#C · W_{C⊥}(X, Y) = W_C(X + (q - 1) Y, X - Y)`.
+  $`\#C \cdot W_{C^\perp}(X, Y) = W_C(X + (q - 1) Y, X - Y)`.
 
-It is stated here in this division-free form, as an identity in `ℤ[X, Y]`.
+It is stated here in this division-free form, as an identity in $`\mathbb{Z}[X, Y]`.
 
-The proof is the classical character-sum argument. Fix a primitive additive character `ψ` of
+The proof is the classical character-sum argument. Fix a primitive additive character $`\psi` of
 the alphabet with values in a domain of characteristic zero. The finite Fourier transform of
-the weight monomial `X^(n - wt y) Y^(wt y)` factors over the coordinates, and each factor is
-`X + (q - 1) Y` or `X - Y` according as the coordinate vanishes, so the transform is
-`(X + (q - 1) Y)^(n - wt x) (X - Y)^(wt x)`. Summing over `C` and applying the Poisson
-summation formula `Submodule.sum_sum_addChar_dotProduct_smul` gives the identity with
-coefficients in the target of `ψ`, which descends to `ℤ`.
+the weight monomial $`X^{n - wt y} Y^{wt y}` factors over the coordinates, and each factor is
+$`X + (q - 1) Y` or $`X - Y` according as the coordinate vanishes, so the transform is
+$`(X + (q - 1) Y)^{n - wt x} (X - Y)^{wt x}`. Summing over $`C` and applying the Poisson
+summation formula {name}`Submodule.sum_sum_addChar_dotProduct_smul` gives the identity with
+coefficients in the target of $`\psi`, which descends to $`\mathbb{Z}`.
 
-The argument only uses the primitive character, so the identity is proved for linear codes over
-any finite commutative ring carrying a primitive additive character with values in a
-characteristic zero domain, such as `ZMod m`; the finite-field statement is the specialization
-to `AddChar.FiniteField.primitiveChar`.
+The argument only uses the primitive character, so the identity is proved for linear codes over any
+finite commutative ring carrying a primitive additive character with values in a characteristic zero
+domain, such as {forward_lean}`ZMod m`; the finite-field statement is the specialization to
+{name}`AddChar.FiniteField.primitiveChar`.
 
-Over a field of characteristic zero the identity can be divided by `#C`, giving the normalized
-form `W_{C⊥}(X, Y) = (#C)⁻¹ W_C(X + (q - 1) Y, X - Y)`. For a self-dual code of length `n`,
-`#C = q^(n/2)`, so the MacWilliams substitution multiplies `W_C` by `q^(n/2)`. Since `W_C` is
-homogeneous of degree `n`, this says that `W_C` is invariant under the normalized transform
-`(X, Y) ↦ ((X + (q - 1) Y) / √q, (X - Y) / √q)`.
+Over a field of characteristic zero the identity can be divided by $`\#C`, giving the normalized
+form $`W_{C^\perp}(X, Y) = (\#C)^{-1} W_C(X + (q - 1) Y, X - Y)`. For a self-dual code of length
+$`n`, $`\#C = q^{n/2}`, so the MacWilliams substitution multiplies $`W_C` by $`q^{n/2}`. Since
+$`W_C` is homogeneous of degree $`n`, this says that $`W_C` is invariant under the normalized
+transform $`(X, Y) \mapsto ((X + (q - 1) Y) / \sqrt{q}, (X - Y) / \sqrt{q})`.
 
 ## Main statements
 
-* `Submodule.sum_addChar_dotProduct_smul_weightMonomial`: the Fourier transform of the weight
-  monomial.
-* `Submodule.natCard_mul_weightEnumerator_euclideanDual_of_isPrimitive`: the MacWilliams
+* {forward}`Submodule.sum_addChar_dotProduct_smul_weightMonomial`: the Fourier transform of the
+  weight monomial.
+* {forward}`Submodule.natCard_mul_weightEnumerator_euclideanDual_of_isPrimitive`: the MacWilliams
   identity over a finite commutative ring with a primitive additive character.
-* `Submodule.natCard_mul_weightEnumerator_euclideanDual`: the MacWilliams identity over a finite
-  field.
-* `TauCeti.aeval_macWilliams_identity`: evaluation of a division-free MacWilliams identity
+* {forward}`Submodule.natCard_mul_weightEnumerator_euclideanDual`: the MacWilliams identity over a
+  finite field.
+* {forward}`TauCeti.aeval_macWilliams_identity`: evaluation of a division-free MacWilliams identity
   in any commutative ring.
-* `Submodule.natCard_mul_weightEnumerator_of_isSelfDual`: the division-free MacWilliams
+* {forward}`Submodule.natCard_mul_weightEnumerator_of_isSelfDual`: the division-free MacWilliams
   identity for a self-dual code.
-* `Submodule.map_weightEnumerator_euclideanDual`: the normalized MacWilliams identity, with
+* {forward}`Submodule.map_weightEnumerator_euclideanDual`: the normalized MacWilliams identity, with
   coefficients in a field of characteristic zero.
-* `Submodule.aeval_weightEnumerator_of_isSelfDual`: the integral MacWilliams symmetry
-  `W_C(X + (q - 1) Y, X - Y) = q^(n/2) W_C(X, Y)` of a self-dual code.
+* {forward}`Submodule.aeval_weightEnumerator_of_isSelfDual`: the integral MacWilliams symmetry
+  $`W_C(X + (q - 1) Y, X - Y) = q^{n/2} W_C(X, Y)` of a self-dual code.
 
 The normalized forms of both identities live in
-`TauCeti.InformationTheory.Coding.MacWilliams.Normalized`, which states them over an arbitrary
-commutative ring and is the canonical home for them.
+{module -checked}`TauCeti.InformationTheory.Coding.MacWilliams.Normalized`, which states them over
+an arbitrary commutative ring and is the canonical home for them.
 
 ## References
 
-F. J. MacWilliams and N. J. A. Sloane, *The Theory of Error-Correcting Codes*, North-Holland
+F. J. MacWilliams and N. J. A. Sloane, _The Theory of Error-Correcting Codes_, North-Holland
 (1977), Chapter 5, §2, Theorem 1; W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting
 Codes*, Cambridge University Press (2003), §7.2, Theorem 7.2.3.
 -/
@@ -76,9 +79,9 @@ namespace Submodule
 variable {ι R S : Type*} [Fintype ι] [CommRing R] [DecidableEq R] [CommRing S] [IsDomain S]
   {ψ : AddChar R S}
 
-/-- The finite Fourier transform of the weight monomial `X^(n - wt y) Y^(wt y)` with respect to
-a primitive additive character `ψ` is `(X + (q - 1) Y)^(n - wt x) (X - Y)^(wt x)`, where `q` is
-the size of the alphabet. -/
+/-- The finite Fourier transform of the weight monomial $`X^{n - wt y} Y^{wt y}` with respect to a
+primitive additive character {lean}`ψ` is $`(X + (q - 1) Y)^{n - wt x} (X - Y)^{wt x}`, where $`q`
+is the size of the alphabet. -/
 theorem sum_addChar_dotProduct_smul_weightMonomial [DecidableEq ι] [Fintype R]
     (hψ : ψ.IsPrimitive) (x : ι → R) :
     ∑ y : ι → R, ψ (x ⬝ᵥ y) •
@@ -103,9 +106,10 @@ theorem sum_addChar_dotProduct_smul_weightMonomial [DecidableEq ι] [Fintype R]
   rw [← Fintype.prod_sum (fun i a ↦ C (ψ (x i * a)) * if a = 0 then X 0 else X 1)]
   simp_rw [hcoord]
 
-/-- **The MacWilliams identity** over a finite commutative ring `R` with `q` elements which
-carries a primitive additive character with values in a domain of characteristic zero: for a
-linear code `C`, `#C · W_{C⊥}(X, Y) = W_C(X + (q - 1) Y, X - Y)` in `ℤ[X, Y]`. -/
+/-- *The MacWilliams identity* over a finite commutative ring {lean}`R` with $`q` elements which
+carries a primitive additive character with values in a domain of characteristic zero: for a linear
+code {name}`C`, $`\#C \cdot W_{C^\perp}(X, Y) = W_C(X + (q - 1) Y, X - Y)` in $`\mathbb{Z}[X, Y]`.
+-/
 theorem natCard_mul_weightEnumerator_euclideanDual_of_isPrimitive [Finite R] [CharZero S]
     (hψ : ψ.IsPrimitive) (C : Submodule R (ι → R)) :
     (Nat.card C : MvPolynomial (Fin 2) ℤ) * (euclideanDual C : Set (ι → R)).weightEnumerator =
@@ -125,8 +129,8 @@ theorem natCard_mul_weightEnumerator_euclideanDual_of_isPrimitive [Finite R] [Ch
   simp_rw [Nat.card_eq_fintype_card, ← sum_addChar_dotProduct_smul_weightMonomial hψ]
   rw [sum_sum_addChar_dotProduct_smul hψ, nsmul_eq_mul]
 
-/-- **The MacWilliams identity**: for a linear code `C` over a finite field `F` with `q`
-elements, `#C · W_{C⊥}(X, Y) = W_C(X + (q - 1) Y, X - Y)` in `ℤ[X, Y]`. -/
+/-- *The MacWilliams identity*: for a linear code {name}`C` over a finite field {lean}`F` with $`q`
+elements, $`\#C \cdot W_{C^\perp}(X, Y) = W_C(X + (q - 1) Y, X - Y)` in $`\mathbb{Z}[X, Y]`. -/
 theorem natCard_mul_weightEnumerator_euclideanDual {F : Type*} [Field F] [Finite F]
     [DecidableEq F] (C : Submodule F (ι → F)) :
     (Nat.card C : MvPolynomial (Fin 2) ℤ) * (euclideanDual C : Set (ι → F)).weightEnumerator =
@@ -140,7 +144,8 @@ section Normalized
 
 variable {F : Type*} [Field F] [Finite F] [DecidableEq F]
 
-/-- The MacWilliams substitution commutes with changing the coefficients from `ℤ` to `K`. -/
+/-- The MacWilliams substitution commutes with changing the coefficients from $`\mathbb{Z}` to
+{lean}`K`. -/
 private theorem aeval_macWilliams_eq_map_aeval (K : Type*) [CommRing K] (q : ℕ)
     (W : MvPolynomial (Fin 2) ℤ) :
     aeval ![X 0 + (q - 1 : MvPolynomial (Fin 2) K) * X 1, X 0 - X 1] W =
@@ -151,9 +156,9 @@ private theorem aeval_macWilliams_eq_map_aeval (K : Type*) [CommRing K] (q : ℕ
   refine ringHom_ext (fun r ↦ by simp) fun i ↦ ?_
   fin_cases i <;> simp
 
-/-- **The normalized MacWilliams identity**: for a linear code `C` over a finite field with `q`
-elements, `W_{C⊥}(X, Y) = (#C)⁻¹ W_C(X + (q - 1) Y, X - Y)`, with coefficients in any field `K` of
-characteristic zero. -/
+/-- *The normalized MacWilliams identity*: for a linear code {name}`C` over a finite field with $`q`
+elements, $`W_{C^\perp}(X, Y) = (\#C)^{-1} W_C(X + (q - 1) Y, X - Y)`, with coefficients in any
+field {lean}`K` of characteristic zero. -/
 theorem map_weightEnumerator_euclideanDual (K : Type*) [Field K] [CharZero K]
     (C : Submodule F (ι → F)) :
     MvPolynomial.map (Int.castRingHom K) (euclideanDual C : Set (ι → F)).weightEnumerator =
@@ -163,9 +168,9 @@ theorem map_weightEnumerator_euclideanDual (K : Type*) [Field K] [CharZero K]
     ← natCard_mul_weightEnumerator_euclideanDual, map_mul, map_natCast, smul_eq_C_mul,
     map_natCast]
 
-/-- The weight enumerator of a Euclidean self-dual code over a field with `q` elements is fixed by
-the MacWilliams substitution up to the factor `q^(n/2)`, where `n` is the length:
-`W_C(X + (q - 1) Y, X - Y) = q^(n/2) W_C(X, Y)` in `ℤ[X, Y]`. -/
+/-- The weight enumerator of a Euclidean self-dual code over a field with $`q` elements is fixed by
+the MacWilliams substitution up to the factor $`q^{n/2}`, where $`n` is the length:
+$`W_C(X + (q - 1) Y, X - Y) = q^{n/2} W_C(X, Y)` in $`\mathbb{Z}[X, Y]`. -/
 theorem aeval_weightEnumerator_of_isSelfDual {C : Submodule F (ι → F)}
     (hC : C.IsSelfDual) :
     aeval ![X 0 + (Nat.card F - 1 : MvPolynomial (Fin 2) ℤ) * X 1, X 0 - X 1]
@@ -183,7 +188,7 @@ end Submodule
 namespace TauCeti
 
 /-- Evaluating an integral MacWilliams identity in any commutative ring preserves its
-cardinality factor and the substitution `(X, Y) ↦ (X + (q - 1) Y, X - Y)`. -/
+cardinality factor and the substitution $`(X, Y) \mapsto (X + (q - 1) Y, X - Y)`. -/
 theorem aeval_macWilliams_identity
     {p p' : MvPolynomial (Fin 2) ℤ} {m q : ℕ}
     (h : (m : MvPolynomial (Fin 2) ℤ) * p' =
@@ -203,7 +208,7 @@ end TauCeti
 namespace Submodule
 
 /-- A self-dual code over a finite commutative ring carrying a primitive additive character
-satisfies the division-free MacWilliams identity in `ℤ[X, Y]`. -/
+satisfies the division-free MacWilliams identity in $`\mathbb{Z}[X, Y]`. -/
 theorem natCard_mul_weightEnumerator_of_isSelfDual_of_isPrimitive
     {ι R S : Type*} [Fintype ι] [CommRing R] [Finite R] [DecidableEq R]
     [CommRing S] [IsDomain S] [CharZero S] {ψ : AddChar R S}
@@ -215,7 +220,7 @@ theorem natCard_mul_weightEnumerator_of_isSelfDual_of_isPrimitive
     natCard_mul_weightEnumerator_euclideanDual_of_isPrimitive hψ C
 
 /-- A self-dual code over a finite field satisfies the division-free MacWilliams identity
-in `ℤ[X, Y]`. -/
+in $`\mathbb{Z}[X, Y]`. -/
 theorem natCard_mul_weightEnumerator_of_isSelfDual
     {ι F : Type*} [Fintype ι] [Field F] [Finite F] [DecidableEq F]
     (C : Submodule F (ι → F)) (hC : C.IsSelfDual) :

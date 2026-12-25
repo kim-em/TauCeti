@@ -7,40 +7,43 @@ module
 
 public import Mathlib.GroupTheory.Sylow
 import TauCeti.Algebra.Group.Subgroup.ZPowers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sylow subgroups and conjugacy of prime-power order elements
 
-When a prime `p` divides the order of a group exactly once, its Sylow `p`-subgroups have
-order `p`. This is the form in which Sylow's theorems are applied to groups such as `S₅`, whose
-order `120` is divisible by `5` but not by `25`, and to their subgroups.
+When a prime $`p` divides the order of a group exactly once, its Sylow $`p`-subgroups have
+order $`p`. This is the form in which Sylow's theorems are applied to groups such as $`S_5`, whose
+order $`120` is divisible by $`5` but not by $`25`, and to their subgroups.
 
-The file also records that `p` times the number of Sylow `p`-subgroups divides the order of the
-group whenever `p` does. When `p ^ 2` does not divide the order, any two elements of order `p`
+The file also records that $`p` times the number of Sylow $`p`-subgroups divides the order of the
+group whenever $`p` does. When $`p^2` does not divide the order, any two elements of order $`p`
 generate conjugate subgroups. More generally, every element of prime-power order is conjugate
-to an element of any chosen Sylow subgroup for that prime. For `p = 2`: when `4` does not
-divide the order, all elements of order `2` are conjugate and so form a single conjugacy class.
+to an element of any chosen Sylow subgroup for that prime. For $`p = 2`: when $`4` does not
+divide the order, all elements of order $`2` are conjugate and so form a single conjugacy class.
 
 ## Main results
 
-* `Sylow.exists_isConj_of_orderOf_dvd_pow`: an element of prime-power order has a conjugate
+* {forward}`Sylow.exists_isConj_of_orderOf_dvd_pow`: an element of prime-power order has a conjugate
   in any chosen Sylow subgroup.
-* `Sylow.card_eq_of_dvd_of_not_sq_dvd`: a Sylow `p`-subgroup has order `p` when `p` divides the
-  order of the group but `p ^ 2` does not.
-* `Sylow.mul_card_sylow_dvd_card`: if `p` divides the order of the group, then so does `p` times
-  the number of Sylow `p`-subgroups.
-* `TauCeti.exists_mul_mul_inv_mem_zpowers_of_not_sq_dvd`: if `p ^ 2` does not divide the order of
-  the group, some conjugate of an element of order `p` is a power of any other element of
-  order `p`.
-* `TauCeti.not_sq_dvd_natCard_of_forall_commute_mem_zpowers`: if the elements of `p`-power order
-  that commute with an element `c` of order `p` are powers of `c`, then `p ^ 2` does not divide
-  the order of the group.
-* `TauCeti.isConj_of_orderOf_eq_two_of_not_four_dvd`: if `4` does not divide the order of the
-  group, any two elements of order `2` are conjugate.
-* `TauCeti.carrier_mk_eq_setOf_orderOf_eq_two`: if `4` does not divide the order of the group,
-  the elements of order `2` form a single conjugacy class.
-* `TauCeti.subsingleton_sylow_of_forall_dvd_natCard_modEq_one`: the Sylow `p`-subgroup is unique
-  when no divisor of the group order other than `1` is congruent to `1` modulo `p`.
+* {forward}`Sylow.card_eq_of_dvd_of_not_sq_dvd`: a Sylow $`p`-subgroup has order $`p` when $`p`
+  divides the order of the group but $`p^2` does not.
+* {forward}`Sylow.mul_card_sylow_dvd_card`: if $`p` divides the order of the group, then so does
+  $`p` times the number of Sylow $`p`-subgroups.
+* {forward}`TauCeti.exists_mul_mul_inv_mem_zpowers_of_not_sq_dvd`: if $`p^2` does not divide the
+  order of the group, some conjugate of an element of order $`p` is a power of any other element of
+  order $`p`.
+* {forward}`TauCeti.not_sq_dvd_natCard_of_forall_commute_mem_zpowers`: if the elements of $`p`-power
+  order that commute with an element $`c` of order $`p` are powers of $`c`, then $`p^2` does not
+  divide the order of the group.
+* {forward}`TauCeti.isConj_of_orderOf_eq_two_of_not_four_dvd`: if $`4` does not divide the order of
+  the group, any two elements of order $`2` are conjugate.
+* {forward}`TauCeti.carrier_mk_eq_setOf_orderOf_eq_two`: if $`4` does not divide the order of the
+  group, the elements of order $`2` form a single conjugacy class.
+* {forward}`TauCeti.subsingleton_sylow_of_forall_dvd_natCard_modEq_one`: the Sylow $`p`-subgroup is
+  unique when no divisor of the group order other than $`1` is congruent to $`1` modulo $`p`.
 -/
 
 public section
@@ -63,7 +66,8 @@ theorem exists_isConj_of_orderOf_dvd_pow [Finite (Sylow p G)]
     exact Subgroup.smul_mem_pointwise_smul _ _ _ (hQ (Subgroup.mem_zpowers g))
   exact ⟨⟨c * g * c⁻¹, hmem⟩, (isConj_iff.mpr ⟨c, rfl⟩).symm⟩
 
-/-- A Sylow `p`-subgroup has order `p` when `p` divides the order of the group exactly once. -/
+/-- A Sylow {lean}`p`-subgroup has order {lean}`p` when {lean}`p` divides the order of the group
+exactly once. -/
 theorem card_eq_of_dvd_of_not_sq_dvd (P : Sylow p G) (hdvd : p ∣ Nat.card G)
     (hsq : ¬ p ^ 2 ∣ Nat.card G) : Nat.card P = p := by
   have hG : Nat.card G ≠ 0 := fun h0 => hsq (h0 ▸ dvd_zero _)
@@ -74,8 +78,8 @@ theorem card_eq_of_dvd_of_not_sq_dvd (P : Sylow p G) (hdvd : p ∣ Nat.card G)
   have hfac : (Nat.card G).factorization p = 1 := by omega
   rw [P.card_eq_multiplicity, hfac, pow_one]
 
-/-- If a prime `p` divides the order of a group, then so does `p` times the number of
-Sylow `p`-subgroups. -/
+/-- If a prime {lean}`p` divides the order of a group, then so does {lean}`p` times the number of
+Sylow {lean}`p`-subgroups. -/
 theorem mul_card_sylow_dvd_card (hdvd : p ∣ Nat.card G) :
     p * Nat.card (Sylow p G) ∣ Nat.card G := by
   obtain ⟨P⟩ : Nonempty (Sylow p G) := inferInstance
@@ -98,9 +102,9 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] {p : ℕ} [hp : Fact p.Prime]
 
-/-- If `p ^ 2` does not divide the order of a group, then the subgroups generated by two
-elements of order `p` are Sylow `p`-subgroups, hence conjugate: some conjugate of `h` is a power
-of `g`. -/
+/-- If $`p^2` does not divide the order of a group, then the subgroups generated by two elements of
+order {lean}`p` are Sylow {lean}`p`-subgroups, hence conjugate: some conjugate of {lean}`h` is a
+power of {lean}`g`. -/
 theorem exists_mul_mul_inv_mem_zpowers_of_not_sq_dvd (hsq : ¬ p ^ 2 ∣ Nat.card G) {g h : G}
     (hg : orderOf g = p) (hh : orderOf h = p) : ∃ y : G, y * h * y⁻¹ ∈ Subgroup.zpowers g := by
   have : Finite G := Nat.finite_of_card_ne_zero fun h0 => hsq (h0 ▸ dvd_zero _)
@@ -114,9 +118,9 @@ theorem exists_mul_mul_inv_mem_zpowers_of_not_sq_dvd (hsq : ¬ p ^ 2 ∣ Nat.car
   simp only [Pg, Sylow.coe_ofCard] at hmem
   exact ⟨y, hy ▸ hmem⟩
 
-/-- If `c` has order `p` and every element with `g ^ p ^ 2 = 1` that commutes with `c` is a power
-of `c`, then `p ^ 2` does not divide the order of the group: a subgroup of order `p ^ 2` that
-contains `c` would be commutative. -/
+/-- If {lean}`c` has order {lean}`p` and every element with $`g^{p^2} = 1` that commutes with
+{lean}`c` is a power of {lean}`c`, then $`p^2` does not divide the order of the group: a subgroup of
+order $`p^2` that contains {lean}`c` would be commutative. -/
 theorem not_sq_dvd_natCard_of_forall_commute_mem_zpowers [Finite G] {c : G} (hc : orderOf c = p)
     (h : ∀ g : G, Commute g c → g ^ p ^ 2 = 1 → g ∈ Subgroup.zpowers c) :
     ¬ p ^ 2 ∣ Nat.card G := by
@@ -131,7 +135,7 @@ theorem not_sq_dvd_natCard_of_forall_commute_mem_zpowers [Finite G] {c : G} (hc 
   rw [hK, Nat.card_zpowers, hc] at hcard
   exact hcard.not_gt (lt_self_pow₀ hp.out.one_lt one_lt_two)
 
-/-- If `4` does not divide the order of a group, any two elements of order `2` are conjugate. For
+/-- If $`4` does not divide the order of a group, any two elements of order $`2` are conjugate. For
 a finite group this applies exactly when the order is odd or twice an odd number. -/
 theorem isConj_of_orderOf_eq_two_of_not_four_dvd (h4 : ¬ 4 ∣ Nat.card G) {g h : G}
     (hg : orderOf g = 2) (hh : orderOf h = 2) : IsConj g h := by
@@ -140,7 +144,7 @@ theorem isConj_of_orderOf_eq_two_of_not_four_dvd (h4 : ¬ 4 ∣ Nat.card G) {g h
   · simp_all
   · exact (isConj_iff.mpr ⟨y, hgy⟩).symm
 
-/-- If `4` does not divide the order of a group, the elements of order `2` form a single conjugacy
+/-- If $`4` does not divide the order of a group, the elements of order $`2` form a single conjugacy
 class, the class of any one of them. -/
 theorem carrier_mk_eq_setOf_orderOf_eq_two (h4 : ¬ 4 ∣ Nat.card G) {g : G} (hg : orderOf g = 2) :
     (ConjClasses.mk g).carrier = {x : G | orderOf x = 2} := by
@@ -150,9 +154,9 @@ theorem carrier_mk_eq_setOf_orderOf_eq_two (h4 : ¬ 4 ∣ Nat.card G) {g : G} (h
   obtain ⟨y, rfl⟩ := isConj_iff.mp hx.symm
   rw [← MulAut.conj_apply, MulEquiv.orderOf_eq, hg]
 
-/-- A group has a unique Sylow `p`-subgroup when `1` is the only divisor of its order congruent
-to `1` modulo `p`. The hypothesis forces the group to be finite, since every number divides
-`Nat.card G = 0`. -/
+/-- A group has a unique Sylow {lean}`p`-subgroup when $`1` is the only divisor of its order
+congruent to $`1` modulo {lean}`p`. The hypothesis forces the group to be finite, since every number
+divides {lean}`Nat.card G = 0`. -/
 theorem subsingleton_sylow_of_forall_dvd_natCard_modEq_one
     (h : ∀ d, d ∣ Nat.card G → d ≡ 1 [MOD p] → d = 1) : Subsingleton (Sylow p G) := by
   have : Finite G := Nat.finite_of_card_ne_zero fun h0 ↦

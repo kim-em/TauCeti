@@ -9,24 +9,28 @@ public import Mathlib.Algebra.Group.Subgroup.Map
 public import TauCeti.InformationTheory.Coding.Reindex
 public import TauCeti.InformationTheory.Coding.MinimumDistance.Basic
 public import TauCeti.LinearAlgebra.LinearEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation equivalence of additive codes
 
-Coordinate relabelling transports additive codes over an arbitrary group alphabet. It requires
-no scalar closure, and restricts to an additive equivalence of codewords. Permutation equivalence
+Coordinate relabelling transports additive codes over an arbitrary group alphabet. It requires no
+scalar closure, and restricts to an additive equivalence of codewords. Permutation equivalence
 preserves cardinality and minimum distance, including the zero-code convention. The permutation
 automorphism group acts additively on codewords by the same coordinate relabelling
-(`permutationAutToMulAut`, written multiplicatively for semidirect products), and coordinate
-relabelling induces a conjugation isomorphism between permutation automorphism groups
-(`reindexPermutationAutEquiv`).
+({forward (full := TauCeti.AdditiveCode.permutationAutToMulAut)}`permutationAutToMulAut`, written
+multiplicatively for semidirect products), and coordinate relabelling induces a conjugation
+isomorphism between permutation automorphism groups
+({forward (full := TauCeti.AdditiveCode.reindexPermutationAutEquiv)}`reindexPermutationAutEquiv`).
 
 These constructions permit coordinate changes for codes over discriminant alphabets. For linear
 codes, forgetting scalar closure commutes with reindexing, preserves permutation equivalence, and
 identifies the additive and linear permutation automorphism groups over any nontrivial ring
-(`permutationAutToAddSubgroupMulEquiv`).
+({forward (full := TauCeti.AdditiveCode.permutationAutToAddSubgroupMulEquiv)}`permutationAutToAddSubgroupMulEquiv`).
 
-The conventions follow Huffman and Pless, *Fundamentals of Error-Correcting Codes*, §1.6.
+The conventions follow Huffman and Pless, _Fundamentals of Error-Correcting Codes_, §1.6.
 -/
 
 public section
@@ -36,7 +40,7 @@ namespace TauCeti.AdditiveCode
 variable {A ι κ μ : Type*} [AddGroup A]
 
 /-- Relabel an additive code along an equivalence from the new coordinates to the old ones.
-The transported word has value `x (e j)` at coordinate `j`. -/
+The transported word has value $`x(e(j))` at coordinate $`j`. -/
 def reindex (C : AddSubgroup (ι → A)) (e : κ ≃ ι) : AddSubgroup (κ → A) :=
   C.map (AddEquiv.arrowCongr e.symm (AddEquiv.refl A)).toAddMonoidHom
 
@@ -135,10 +139,10 @@ theorem natCard_reindex (C : AddSubgroup (ι → A)) (e : κ ≃ ι) :
     Nat.card (reindex C e) = Nat.card C :=
   Nat.card_congr (reindexEquiv C e).symm.toEquiv
 
-/-- Two additive codes are permutation equivalent when coordinate relabelling carries one
-onto the other. The witness `e : κ ≃ ι` points from `D`'s coordinates to `C`'s,
-opposite to the witness of `TauCeti.IsPermutationEquivalent`.
-No change of the alphabet is allowed. -/
+/-- Two additive codes are permutation equivalent when coordinate relabelling carries one onto the
+other. The witness $`e : \kappa \simeq \iota` points from {lean}`D`'s coordinates to {lean}`C`'s,
+opposite to the witness of {name}`TauCeti.IsPermutationEquivalent`. No change of the alphabet is
+allowed. -/
 def IsPermutationEquivalent (C : AddSubgroup (ι → A)) (D : AddSubgroup (κ → A)) : Prop :=
   ∃ e : κ ≃ ι, reindex C e = D
 
@@ -187,7 +191,7 @@ theorem IsPermutationEquivalent.hammingMinDist_eq [Fintype ι] [Fintype κ] [Dec
   exact (hammingMinDist_reindex C e).symm
 
 /-- The coordinate permutations preserving an additive code. Their action on words is
-`x ↦ x ∘ e.symm`. -/
+$`x \mapsto x \circ e^{-1}`. -/
 def permutationAut (C : AddSubgroup (ι → A)) : Subgroup (Equiv.Perm ι) where
   carrier := {e | reindex C e.symm = C}
   one_mem' := by simp [Equiv.Perm.one_def]
@@ -235,8 +239,8 @@ instance instDistribMulActionPermutationAut (C : AddSubgroup (ι → A)) :
   smul_zero e := Subtype.ext (by ext; simp)
   smul_add e x y := Subtype.ext (by ext; simp)
 
-/-- The action of the permutation automorphisms on the codewords, `e • x = x ∘ e⁻¹`, as a
-homomorphism to the automorphisms of the code written multiplicatively. This is the action
+/-- The action of the permutation automorphisms on the codewords, $`e \cdot x = x \circ e^{-1}`, as
+a homomorphism to the automorphisms of the code written multiplicatively. This is the action
 defining the semidirect product of a code by its permutation automorphism group. -/
 def permutationAutToMulAut (C : AddSubgroup (ι → A)) :
     permutationAut C →* MulAut (Multiplicative C) where
@@ -244,7 +248,8 @@ def permutationAutToMulAut (C : AddSubgroup (ι → A)) :
   map_one' := MulEquiv.ext fun x ↦ by simp
   map_mul' e f := MulEquiv.ext fun x ↦ by simp [mul_smul]
 
-/-- A permutation automorphism acts on a codeword written multiplicatively by `x ↦ e • x`. -/
+/-- A permutation automorphism acts on a codeword written multiplicatively by
+$`x \mapsto e \cdot x`. -/
 @[simp]
 theorem permutationAutToMulAut_apply (C : AddSubgroup (ι → A)) (e : permutationAut C)
     (x : Multiplicative C) :
@@ -274,7 +279,7 @@ theorem reindex_eq_reindex_iff {C D : AddSubgroup (ι → A)} (e : κ ≃ ι) :
   rw [le_antisymm_iff, le_antisymm_iff, reindex_le_reindex_iff, reindex_le_reindex_iff]
 
 /-- Permutation automorphisms of a reindexed additive code correspond to those of the original code
-by conjugation along `e`. -/
+by conjugation along {lean}`e`. -/
 theorem mem_permutationAut_reindex {C : AddSubgroup (ι → A)} {e : κ ≃ ι} {σ : Equiv.Perm κ} :
     σ ∈ permutationAut (reindex C e) ↔ e.permCongr σ ∈ permutationAut C := by
   have hcomp : e.trans (e.permCongr σ).symm = σ.symm.trans e := by
@@ -283,7 +288,8 @@ theorem mem_permutationAut_reindex {C : AddSubgroup (ι → A)} {e : κ ≃ ι} 
   rw [mem_permutationAut, reindex_reindex, ← hcomp, ← reindex_reindex, reindex_eq_reindex_iff,
     mem_permutationAut]
 
-/-- Coordinate relabelling maps the permutation automorphism group along `e.symm.permCongrHom`. -/
+/-- Coordinate relabelling maps the permutation automorphism group along
+{lean}`e.symm.permCongrHom`. -/
 theorem permutationAut_reindex (C : AddSubgroup (ι → A)) (e : κ ≃ ι) :
     permutationAut (reindex C e) = (permutationAut C).map e.symm.permCongrHom.toMonoidHom := by
   rw [Subgroup.map_equiv_eq_comap_symm', ← Equiv.permCongrHom_symm, MulEquiv.symm_symm]
@@ -296,14 +302,14 @@ def reindexPermutationAutEquiv (C : AddSubgroup (ι → A)) (e : κ ≃ ι) :
   (e.symm.permCongrHom.subgroupMap (permutationAut C)).trans
     (MulEquiv.subgroupCongr (permutationAut_reindex C e).symm)
 
-/-- The forward isomorphism conjugates underlying permutations along `e.symm`. -/
+/-- The forward isomorphism conjugates underlying permutations along {lean}`e.symm`. -/
 @[simp]
 theorem coe_reindexPermutationAutEquiv_apply (C : AddSubgroup (ι → A)) (e : κ ≃ ι)
     (g : permutationAut C) :
     (reindexPermutationAutEquiv C e g : Equiv.Perm κ) = e.symm.permCongr (g : Equiv.Perm ι) :=
   (rfl)
 
-/-- The inverse isomorphism conjugates underlying permutations along `e`. -/
+/-- The inverse isomorphism conjugates underlying permutations along {lean}`e`. -/
 @[simp]
 theorem coe_reindexPermutationAutEquiv_symm_apply (C : AddSubgroup (ι → A)) (e : κ ≃ ι)
     (g : permutationAut (reindex C e)) :
@@ -362,8 +368,9 @@ theorem mem_permutationAut_toAddSubgroup_iff (C : Submodule R (ι → R)) (e : E
   simp only [TauCeti.funCongrLeft_mem_permutationGroup, true_and,
     Submodule.toAddSubgroup_injective.eq_iff]
 
-/-- Over a nontrivial ring, the additive permutation automorphism group of `C.toAddSubgroup` is
-canonically isomorphic to the linear permutation automorphism group `TauCeti.permutationAut C`. -/
+/-- Over a nontrivial ring, the additive permutation automorphism group of {lean}`C.toAddSubgroup`
+is canonically isomorphic to the linear permutation automorphism group
+{lean}`TauCeti.permutationAut C`. -/
 noncomputable def permutationAutToAddSubgroupMulEquiv (C : Submodule R (ι → R)) [Nontrivial R] :
     permutationAut C.toAddSubgroup ≃* TauCeti.permutationAut C :=
   MulEquiv.ofBijective
@@ -381,8 +388,8 @@ noncomputable def permutationAutToAddSubgroupMulEquiv (C : Submodule R (ι → R
         exact ⟨⟨e, (mem_permutationAut_toAddSubgroup_iff C e).mpr (he.symm ▸ f.property)⟩,
           Subtype.ext he⟩⟩
 
-/-- `permutationAutToAddSubgroupMulEquiv` sends a coordinate permutation `e` to the linear
-equivalence `LinearEquiv.funCongrLeft R R e.symm`. -/
+/-- {name}`permutationAutToAddSubgroupMulEquiv` sends a coordinate permutation {lean}`e` to the
+linear equivalence {lean}`LinearEquiv.funCongrLeft R R (e : Equiv.Perm ι).symm`. -/
 @[simp]
 theorem coe_permutationAutToAddSubgroupMulEquiv_apply (C : Submodule R (ι → R)) [Nontrivial R]
     (e : permutationAut C.toAddSubgroup) :
@@ -390,8 +397,8 @@ theorem coe_permutationAutToAddSubgroupMulEquiv_apply (C : Submodule R (ι → R
       LinearEquiv.funCongrLeft R R (e : Equiv.Perm ι).symm :=
   (rfl)
 
-/-- Reconstructing the linear equivalence from the inverse of `permutationAutToAddSubgroupMulEquiv`
-recovers the original automorphism. -/
+/-- Reconstructing the linear equivalence from the inverse of
+{name}`permutationAutToAddSubgroupMulEquiv` recovers the original automorphism. -/
 @[simp]
 theorem funCongrLeft_symm_permutationAutToAddSubgroupMulEquiv_symm
     (C : Submodule R (ι → R)) [Nontrivial R] (f : TauCeti.permutationAut C) :
@@ -400,8 +407,8 @@ theorem funCongrLeft_symm_permutationAutToAddSubgroupMulEquiv_symm
       (f : (ι → R) ≃ₗ[R] (ι → R)) := by
   rw [← coe_permutationAutToAddSubgroupMulEquiv_apply, MulEquiv.apply_symm_apply]
 
-/-- The action of `permutationAutToAddSubgroupMulEquiv C e` on codewords agrees with coordinate
-composition by `e.symm`. -/
+/-- The action of {lean}`permutationAutToAddSubgroupMulEquiv C e` on codewords agrees with
+coordinate composition by {lean}`(e : Equiv.Perm ι).symm`. -/
 theorem coe_smul_permutationAutToAddSubgroupMulEquiv (C : Submodule R (ι → R)) [Nontrivial R]
     (e : permutationAut C.toAddSubgroup) (x : C) :
     ((permutationAutToAddSubgroupMulEquiv C e • x : C) : ι → R) =
@@ -428,7 +435,7 @@ theorem reindex_toAddSubgroup (C : LinearCode F ι) (e : κ ≃ ι) :
   rw [TauCeti.reindex_def]
   exact reindex_toAddSubgroup_eq_map C e
 
-/-- Coordinate permutation automorphisms of a reindexed linear code conjugate along `e`. -/
+/-- Coordinate permutation automorphisms of a reindexed linear code conjugate along {lean}`e`. -/
 theorem mem_permutationAut_reindex_toAddSubgroup {C : LinearCode F ι} {e : κ ≃ ι}
     {σ : Equiv.Perm κ} :
     σ ∈ permutationAut (TauCeti.reindex C e).toAddSubgroup ↔

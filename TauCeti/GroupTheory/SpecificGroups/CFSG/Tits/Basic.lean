@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.QuotientSpecialIsogeny
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Tits.Carrier
 public import TauCeti.GroupTheory.FixedPointCandidate
 
+set_option doc.verso true
+
 /-!
 # The Tits Steinberg map and candidate group
 
@@ -18,12 +20,11 @@ modulo the centre of that derived subgroup.
 
 The ambient group consists of algebraic-closure points of the explicit prime-field short-root
 carrier. A comparison with the pinned simply connected F4 group scheme requires an isomorphism
-preserving the root subgroups and exceptional endomorphism.
-No finiteness, perfectness, or simplicity
-is assumed or proved here.
-See Carter, *Simple Groups of Lie Type*, §14. The equations on both signs of the simple roots
-specialize `F4ShortRoot.PrimeField.specialIsogeny_rootSubgroupPoints` using the indexed numbering
-and source-root exponents.
+preserving the root subgroups and exceptional endomorphism. No finiteness, perfectness, or
+simplicity is assumed or proved here. See Carter, _Simple Groups of Lie Type_, §14. The equations on
+both signs of the simple roots specialize
+{name (full := TauCeti.F4ShortRoot.PrimeField.specialIsogeny_rootSubgroupPoints)}`F4ShortRoot.PrimeField.specialIsogeny_rootSubgroupPoints`
+using the indexed numbering and source-root exponents.
 -/
 
 public section
@@ -77,7 +78,7 @@ two on short roots, matching the validated index. -/
   simp only [F4ShortRoot.isogenyReverse, Sum.map_inl]
 
 /-- The Tits Steinberg map reverses negative simple roots with the indexed source-root exponent.
-The separate Tits index has the exceptional parameter `m = 0`. -/
+The separate Tits index has the exceptional parameter $`m = 0`. -/
 @[simp]
 theorem steinberg_negativeSimpleRootSubgroup (i : Fin d.val.rank)
     (u : Multiplicative d.val.Closure) :

@@ -10,38 +10,43 @@ import TauCeti.Data.Nat.Bitwise
 import TauCeti.GroupTheory.GroupAction.Closure
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Chain
 import TauCeti.Logic.Function.Rigidity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of the Held permutation model
 
-The permutation model `TauCeti.Sporadic.He` of the Held group on `2058` points has order
-`4030387200 = 2¹⁰ · 3³ · 5² · 7³ · 17` (`TauCeti.Sporadic.card_He`). That it has at least this
-many elements is `TauCeti.Sporadic.le_natCard_He`; this file proves that it has at most this
-many, which is the harder half of the Schreier–Sims order computation.
+The permutation model {name}`TauCeti.Sporadic.He` of the Held group on $`2058` points has order
+$`4030387200 = 2^{10} \cdot 3^3 \cdot 5^2 \cdot 7^3 \cdot 17` ({forward}`TauCeti.Sporadic.card_He`).
+That it has at least this many elements is {name}`TauCeti.Sporadic.le_natCard_He`; this file proves
+that it has at most this many, which is the harder half of the Schreier–Sims order computation.
 
-The upper bound comes from a digraph on the `2058` points that the model preserves. The
-stabilizer of a point has two orbits of length `136`, and the digraph `adj` has an arc `x → y`
-when `y` lies in one of the two for `x`; its reverse is the digraph of the other orbit. Only the
-invariance of the digraph is used below, not this description of it. Three facts about the
-digraph, each checked by kernel evaluation, give the bound.
+The upper bound comes from a digraph on the $`2058` points that the model preserves. The stabilizer
+of a point has two orbits of length $`136`, and the digraph {forward}`TauCeti.Sporadic.He.adj` has
+an arc $`x \to y` when $`y` lies in one of the two for $`x`; its reverse is the digraph of the other
+orbit. Only the invariance of the digraph is used below, not this description of it. Three facts
+about the digraph, each checked by kernel evaluation, give the bound.
 
-* *Invariance.* The two generators `He.a` and `He.b` map the out-neighbours of every point `x`
-  onto the out-neighbours of the image of `x`, so every element of the model preserves `adj`.
-* *Rigidity.* The points are ranked so that every point other than the seven seeds
-  `0, 33, 78, 91, 658, 31, 7` is the only common out-neighbour of at most five points of smaller
-  rank, apart from at most two points of smaller rank. By `Function.apply_eq_self_of_rank`, an
-  element of the model that fixes the first `i` seeds therefore fixes every point ranked before
+* _Invariance._ The two generators {forward_lean (ns := TauCeti.Sporadic.He)}`He.a` and
+  {forward_lean (ns := TauCeti.Sporadic.He)}`He.b` map the out-neighbours of every point $`x` onto
+  the out-neighbours of the image of $`x`, so every element of the model preserves
+  {forward}`TauCeti.Sporadic.He.adj`.
+* _Rigidity._ The points are ranked so that every point other than the seven seeds
+  $`0, 33, 78, 91, 658, 31, 7` is the only common out-neighbour of at most five points of smaller
+  rank, apart from at most two points of smaller rank. By {name}`Function.apply_eq_self_of_rank`, an
+  element of the model that fixes the first $`i` seeds therefore fixes every point ranked before
   the next seed, and an element that fixes all seven seeds is the identity: the seeds form a
   base.
-* *Basic orbits.* An element of the `i`-th member of the stabilizer chain along the seeds fixes
-  the points ranked before the `i`-th seed, so it sends that seed to a point with the same
+* _Basic orbits._ An element of the $`i`-th member of the stabilizer chain along the seeds fixes
+  the points ranked before the $`i`-th seed, so it sends that seed to a point with the same
   relations to those points: the same arcs in both directions and the same paths of two arcs.
-  The points with the same relations as the `i`-th seed to a few chosen witnesses form a class
-  of `136, 36, 10, 4, 5, 2` points for `i = 1, …, 6`, which contains the `i`-th basic orbit.
+  The points with the same relations as the $`i`-th seed to a few chosen witnesses form a class
+  of $`136, 36, 10, 4, 5, 2` points for $`i = 1, \ldots, 6`, which contains the $`i`-th basic orbit.
 
-The first basic orbit has at most `2058` points, so by the order formula
-`Subgroup.prod_ncard_orbit_stabilizerChain_eq_card` the model has at most
-`2058 * 136 * 36 * 10 * 4 * 5 * 2 = 4030387200` elements.
+The first basic orbit has at most $`2058` points, so by the order formula
+{name}`Subgroup.prod_ncard_orbit_stabilizerChain_eq_card` the model has at most
+$`2058 \cdot 136 \cdot 36 \cdot 10 \cdot 4 \cdot 5 \cdot 2 = 4030387200` elements.
 
 The ranks, the anchors, the witnesses and the classes were found by a computer search. They are
 private computation data: only the kernel-checked facts about them enter the proofs, so nothing
@@ -49,27 +54,31 @@ depends on how they were found.
 
 ## Implementation notes
 
-The rows of out-neighbours are not stored. They are computed from the row of the point `0` by a
-walk through the points that applies `He.b` at each step, preceded by `He.a` at some steps, and
-carries the row along; `hopBits` and `posTable` describe the walk. No property of the walk is
-proved: the invariance check is run on the rows it produces, whatever they are.
+The rows of out-neighbours are not stored. They are computed from the row of the point $`0` by a
+walk through the points that applies {forward_lean (ns := TauCeti.Sporadic.He)}`He.b` at each step,
+preceded by {forward_lean (ns := TauCeti.Sporadic.He)}`He.a` at some steps, and carries the row
+along; {forward}`TauCeti.Sporadic.He.hopBits` and {forward}`TauCeti.Sporadic.He.posTable` describe
+the walk. No property of the walk is proved: the invariance check is run on the rows it produces,
+whatever they are.
 
 The tables are natural numbers whose fields are read by binary arithmetic, as the tables of the
 generators are. The loops that the kernel runs about a million times are written with the binary
-operations `Nat.land`, `Nat.lor`, `Nat.shiftLeft` and `Nat.shiftRight` themselves rather than
-their notation, which the kernel evaluates several times faster. The checks that read the
-computed rows form one declaration, because the kernel computes the rows again for each
-declaration that reads them.
+operations {name}`Nat.land`, {name}`Nat.lor`, {name}`Nat.shiftLeft` and {name}`Nat.shiftRight`
+themselves rather than their notation, which the kernel evaluates several times faster. The checks
+that read the computed rows form one declaration, because the kernel computes the rows again for
+each declaration that reads them.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.card_He`: the permutation model `He` has order `4030387200`.
+* {forward}`TauCeti.Sporadic.card_He`: the permutation model
+  {forward_lean (ns := TauCeti.Sporadic.He)}`He` has order $`4030387200`.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the Held group `He`, <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/He>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  the Held group {forward_lean (ns := TauCeti.Sporadic.He)}`He`,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/He`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1.
 -/
 
@@ -83,8 +92,8 @@ namespace He
 
 /-! ### The data of the certificate -/
 
-/-- The walk of `nbrs`: bit `e` tells whether the generator `a` is applied before the generator
-`b` at step `e`. -/
+/-- The walk of {forward}`TauCeti.Sporadic.He.nbrs`: bit $`e` tells whether the generator {name}`a`
+is applied before the generator {name}`b` at step $`e`. -/
 private noncomputable def hopBits : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x233816703430c99106c2547c90dabe7e2ed8ee2b37de6e2af8dfb5bbffcf5d7f4fe56ba79fffad77eebf7f7edfee,
@@ -94,7 +103,8 @@ private noncomputable def hopBits : ℕ :=
      0x41041042082108210820820820820820820822082088410421042110410410411082082082084208210820822082,
      0x00000000000000000000000000000000000000104108208208208210420820820841041041042082082084208210]
 
-/-- The `136` out-neighbours of the point `0` in the digraph `adj`, as fields of width `12`. -/
+/-- The $`136` out-neighbours of the point $`0` in the digraph {forward}`TauCeti.Sporadic.He.adj`,
+as fields of width $`12`. -/
 private noncomputable def nbrZero : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0xd31c21c116e14213d12f12e1261251171160ff0e50e409e09d09509409008b08808306905705603f027026025021,
@@ -103,7 +113,9 @@ private noncomputable def nbrZero : ℕ :=
      0x527467437347127116fe6f66f56e46e36df6a468568467d64c61161060f60e6066055fa5f45e85e35e25e15d95d6,
      0x00000000000000000000000000000000000000000000000000007f97ce7cc7ca7c87c77c67a17a077876b7677537]
 
-/-- Field `x` of width `12` is the step of the walk of `nbrs` at which the point `x` is reached. -/
+/-- Field $`x` of width $`12` is the step of the walk of {forward}`TauCeti.Sporadic.He.nbrs` at
+which the point $`x` is reached.
+-/
 private noncomputable def posTable : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x040037f70027fd0018030d349f0d24a05145137b77b80101f31f42021f57be00e7bd00f806805804000807808809,
@@ -175,7 +187,7 @@ private noncomputable def posTable : ℕ :=
      0x2e33034323406165722f65c65b15a1c13424b34b24b134c34d5d51c045f1931bf4da4d95661a44b40cb4bd24a5e3,
      0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000602fb6562]
 
-/-- Field `x` of width `12` is the rank of the point `x` in the rigidity order. -/
+/-- Field $`x` of width $`12` is the rank of the point $`x` in the rigidity order. -/
 private noncomputable def rankTable : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x9709609509409309209109008f08e08d08c08b08a08908808708608508408308208100808007f78807e07d07c000,
@@ -247,8 +259,8 @@ private noncomputable def rankTable : ℕ :=
      0x8580978407a78378278178077f77e77d80877c77b77a77977877777677577477377277177076f76e76d76c76b76a,
      0x000000000000000000000000000000000000000000000000000000000000000000000000000000000007b7877867]
 
-/-- The anchors of the points `0 ≤ x < 686`: field `x - 0` of width `84` holds seven points
-as fields of width `12`, five positive anchors followed by two excluded points. -/
+/-- The anchors of the points $`0 \le x < 686`: field $`x - 0` of width $`84` holds seven points
+as fields of width $`12`, five positive anchors followed by two excluded points. -/
 private noncomputable def anchorsLow : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x935d679a2211892212211e639a22141741741741744c4374173823823823827bd437382000000000000000000000,
@@ -409,8 +421,8 @@ private noncomputable def anchorsLow : ℕ :=
      0x4907431ec76f1b476f76f5fc05b76f7de7de7de7de6ea30d7de3f13f13f13f10467da3f10000000000001b46ee00,
      0x0000000000000000000000000000000000000002102102102107c46502138238238238238c30d3821ec1ec1ec1ec]
 
-/-- The anchors of the points `686 ≤ x < 1372`: field `x - 686` of width `84` holds seven points
-as fields of width `12`, five positive anchors followed by two excluded points. -/
+/-- The anchors of the points $`686 \le x < 1372`: field $`x - 686` of width $`84` holds seven
+points as fields of width $`12`, five positive anchors followed by two excluded points. -/
 private noncomputable def anchorsMid : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x5f7ce3f102102102102155700702159559559559543341759522122122122107e7bd2215955955955957bd3f3595,
@@ -571,8 +583,8 @@ private noncomputable def anchorsMid : ℕ :=
      0x4b01c52f902302302302317c0c00237da59505b05b3be29205b29229229229221850e2925e05e05e05e007e5d25e,
      0x000000000000000000000000000000000000007da7da7da7da13f38c7da3603603603603d843d3602f92f92f92f9]
 
-/-- The anchors of the points `1372 ≤ x < 2058`: field `x - 1372` of width `84` holds seven points
-as fields of width `12`, five positive anchors followed by two excluded points. -/
+/-- The anchors of the points $`1372 \le x < 2058`: field $`x - 1372` of width $`84` holds seven
+points as fields of width $`12`, five positive anchors followed by two excluded points. -/
 private noncomputable def anchorsHigh : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0xae1e65e01171171171173606161175d25d25d25d207c39a5d208808808808817c0c00885e05e05e05e004617c5e0,
@@ -733,7 +745,7 @@ private noncomputable def anchorsHigh : ℕ :=
      0x0234964173be3be3be3be2180ee3be1ae1ae1ae1ae0030981ae09809809809804e21809876f76f76f5e03f13f376,
      0x000000000000000000000000000000000000003be2921171171d104e1174604604604602187ce460417417417417]
 
-/-- The class of level `i`, for `1 ≤ i ≤ 6`: a list of points that contains the `i`-th
+/-- The class of level $`i`, for $`1 \le i \le 6`: a list of points that contains the $`i`-th
 basic orbit. -/
 private def levelClass : ℕ → List ℕ
   | 1 =>
@@ -759,8 +771,9 @@ private def levelClass : ℕ → List ℕ
     [7, 43]
   | _ => []
 
-/-- The witnesses of level `i`, for `1 ≤ i ≤ 6`: pairs of the index of a relation of `rel` and a
-point fixed by the `i`-th member of the stabilizer chain. -/
+/-- The witnesses of level $`i`, for $`1 \le i \le 6`: pairs of the index of a relation of
+{forward}`TauCeti.Sporadic.He.rel` and a point fixed by the $`i`-th member of the stabilizer chain.
+-/
 private def witnesses : ℕ → List (ℕ × ℕ)
   | 1 => [(0, 0)]
   | 2 => [(1, 0), (0, 33)]
@@ -772,22 +785,23 @@ private def witnesses : ℕ → List (ℕ × ℕ)
 
 /-! ### The rows of out-neighbours -/
 
-/-- Field `i` of width `12` of the table `t`, reduced modulo `2058`: the image of the point `i`
-under the permutation with table `t`, or entry `i` of the row `t`. It is written with the binary
-operations of `ℕ` themselves, which the kernel evaluates fastest. -/
+/-- Field {lean}`i` of width $`12` of the table {lean}`t`, reduced modulo $`2058`: the image of the
+point {lean}`i` under the permutation with table {lean}`t`, or entry {lean}`i` of the row {lean}`t`.
+It is written with the binary operations of $`\mathbb{N}` themselves, which the kernel evaluates
+fastest. -/
 private noncomputable def entry (t i : ℕ) : ℕ :=
   Nat.mod (Nat.land (Nat.shiftRight t (Nat.mul 12 i)) 4095) 2058
 
-/-- The row of `136` fields of width `12` whose entries are the images under the table `t` of the
-entries of the row `r`. -/
+/-- The row of $`136` fields of width $`12` whose entries are the images under the table {lean}`t`
+of the entries of the row {lean}`r`. -/
 private noncomputable def mapRow (t r : ℕ) : ℕ :=
   Nat.rec (motive := fun _ ↦ ℕ) 0
     (fun j acc ↦ Nat.lor acc (Nat.shiftLeft (entry t (entry r j)) (Nat.mul 12 j))) 136
 
-/-- One step of the walk. The state `z` holds the current point in its lowest `12` bits, then the
-row of its out-neighbours in `1632` bits, then the rows recorded so far in the current block. The
-step applies `a` when bit `e` of `hopBits` is set, then applies `b`, and records the new row as
-field `i` of the block. -/
+/-- One step of the walk. The state {lean}`z` holds the current point in its lowest $`12` bits, then
+the row of its out-neighbours in $`1632` bits, then the rows recorded so far in the current block.
+The step applies {name}`a` when bit {lean}`e` of {name}`hopBits` is set, then applies {name}`b`, and
+records the new row as field {lean}`i` of the block. -/
 private noncomputable def walkStep (e i z : ℕ) : ℕ :=
   let y := bif hopBits.testBit e then
       entry aTable (z % 4096) ||| mapRow aTable (z / 2 ^ 12 % 2 ^ 1632) <<< 12
@@ -795,50 +809,50 @@ private noncomputable def walkStep (e i z : ℕ) : ℕ :=
   let y' := entry bTable (y % 4096) ||| mapRow bTable (y / 2 ^ 12) <<< 12
   y' ||| (z / 2 ^ 1644 ||| (y' / 2 ^ 12) <<< (1632 * i)) <<< 1644
 
-/-- The state of the walk after `c` blocks of `49` steps, with the rows recorded in the last
-block: the walk starts at the point `0` with the row `nbrZero`. -/
+/-- The state of the walk after {lean}`c` blocks of $`49` steps, with the rows recorded in the last
+block: the walk starts at the point $`0` with the row {name}`nbrZero`. -/
 private noncomputable def walkEnd (c : ℕ) : ℕ :=
   Nat.rec (motive := fun _ ↦ ℕ) (nbrZero <<< 12)
     (fun c z ↦
       Nat.rec (motive := fun _ ↦ ℕ) (z % 2 ^ 1644) (fun i z ↦ walkStep (49 * c + i) i z) 49) c
 
-/-- The rows recorded by the walk, in `42` blocks of `49` rows. The blocks keep the numbers that
+/-- The rows recorded by the walk, in $`42` blocks of $`49` rows. The blocks keep the numbers that
 the kernel handles small. -/
 private noncomputable def nbrChunks : List ℕ :=
   (List.range 42).map fun c ↦ walkEnd (c + 1) / 2 ^ 1644
 
-/-- The row of out-neighbours recorded for the point `x`, as `136` fields of width `12`. The
-recursion on `x`, which returns the identity in both cases, keeps the walk from being evaluated
-before `x` is a numeral. -/
+/-- The row of out-neighbours recorded for the point {lean}`x`, as $`136` fields of width $`12`. The
+recursion on {lean}`x`, which returns the identity in both cases, keeps the walk from being
+evaluated before {lean}`x` is a numeral. -/
 private noncomputable def nbrs (x : ℕ) : ℕ :=
   Nat.rec (motive := fun _ ↦ ℕ → ℕ) id (fun _ _ ↦ id) x
     (Nat.bitField 1632 (nbrChunks.getD (Nat.bitField 12 posTable x / 49) 0)
       (Nat.bitField 12 posTable x % 49))
 
-/-- The set of the values of `g` at the entries of the row `r`, as a bit mask. -/
+/-- The set of the values of {lean}`g` at the entries of the row {lean}`r`, as a bit mask. -/
 private noncomputable def mask (g : ℕ → ℕ) (r : ℕ) : ℕ :=
   Nat.rec (motive := fun _ ↦ ℕ) 0 (fun j acc ↦ Nat.lor acc (Nat.shiftLeft 1 (g (entry r j)))) 136
 
-/-- The bit masks of the rows of out-neighbours, in `42` blocks of `49` masks of width `2058`. -/
+/-- The bit masks of the rows of out-neighbours, in $`42` blocks of $`49` masks of width $`2058`. -/
 private noncomputable def bitChunks : List ℕ :=
   (List.range 42).map fun c ↦
     (List.range 49).foldl (fun acc i ↦ acc ||| mask id (nbrs (49 * c + i)) <<< (2058 * i)) 0
 
-/-- The out-neighbours of the point `x` as a bit mask: bit `y` tells whether there is an arc
-`x → y`. As in `nbrs`, the recursion on `x` keeps the table from being evaluated before `x` is a
-numeral. -/
+/-- The out-neighbours of the point {lean}`x` as a bit mask: bit $`y` tells whether there is an arc
+$`x \to y`. As in {name}`nbrs`, the recursion on {lean}`x` keeps the table from being evaluated
+before {lean}`x` is a numeral. -/
 private noncomputable def outRow (x : ℕ) : ℕ :=
   Nat.rec (motive := fun _ ↦ ℕ → ℕ) id (fun _ _ ↦ id) x
     (Nat.bitField 2058 (bitChunks.getD (x / 49) 0) (x % 49))
 
 /-! ### The rigidity order and the relations -/
 
-/-- The rank of the point `x` in the rigidity order. -/
+/-- The rank of the point {lean}`x` in the rigidity order. -/
 private noncomputable def rank (x : ℕ) : ℕ :=
   Nat.bitField 12 rankTable x
 
-/-- The `j`-th anchor of the point `x`: for `j < 5` a point with an arc to `x`, for `j = 5, 6` an
-excluded point. -/
+/-- The {lean}`j`-th anchor of the point {lean}`x`: for $`j < 5` a point with an arc to {lean}`x`,
+for $`j = 5, 6` an excluded point. -/
 private noncomputable def anchor (x j : ℕ) : ℕ :=
   Nat.bitField 12
     (Nat.bitField 84 (match x / 686 with | 0 => anchorsLow | 1 => anchorsMid | _ => anchorsHigh)
@@ -848,23 +862,24 @@ private noncomputable def anchor (x j : ℕ) : ℕ :=
 rank. -/
 private def seeds : List ℕ := [0, 33, 78, 91, 658, 31, 7]
 
-/-- The sequence of the seeds `0, 33, 78, 91, 658, 31, 7`, along which the stabilizer chain is
-taken, continued by `0`. -/
+/-- The sequence of the seeds $`0, 33, 78, 91, 658, 31, 7`, along which the stabilizer chain is
+taken, continued by $`0`. -/
 private def base (i : ℕ) : Fin 2058 :=
   Fin.ofNat 2058 (seeds.getD i 0)
 
-/-- The rank below which the `i`-th member of the stabilizer chain along `base` fixes every
-point: the rank of the `i`-th seed for `i < 7`, and a bound for all ranks for `i ≥ 7`. -/
+/-- The rank below which the {lean}`i`-th member of the stabilizer chain along {name}`base` fixes
+every point: the rank of the {lean}`i`-th seed for $`i < 7`, and a bound for all ranks for
+$`i \ge 7`. -/
 private def rankBound (i : ℕ) : ℕ :=
   [0, 1, 2, 3, 4, 5, 8].getD i 4096
 
-/-- The points reached from `f` by a path of two arcs, as a bit mask. -/
+/-- The points reached from {lean}`f` by a path of two arcs, as a bit mask. -/
 private noncomputable def twoRow (f : ℕ) : ℕ :=
   (List.range 136).foldl (fun acc j ↦ acc ||| outRow (entry (nbrs f) j)) 0
 
-/-- The four relations between a point `f` and a point `y` used to bound the basic orbits, by
-their indices `0, 1, 2` and any other: an arc `f → y`, an arc `y → f`, a path of two arcs from
-`f` to `y`, and `f = y`. -/
+/-- The four relations between a point $`f` and a point $`y` used to bound the basic orbits, by
+their indices $`0, 1, 2` and any other: an arc $`f \to y`, an arc $`y \to f`, a path of two arcs
+from $`f` to $`y`, and $`f = y`. -/
 private noncomputable def rel : ℕ → ℕ → ℕ → Bool
   | 0, f, y => (outRow f).testBit y
   | 1, f, y => (outRow y).testBit f
@@ -873,14 +888,16 @@ private noncomputable def rel : ℕ → ℕ → ℕ → Bool
 
 /-! ### The certificate -/
 
-/-- The check, at the point `x`, that the recorded row consists of the out-neighbours of `x` and
-that each of the two generators maps it onto the out-neighbours of the image of `x`. -/
+/-- The check, at the point {lean}`x`, that the recorded row consists of the out-neighbours of
+{lean}`x` and that each of the two generators maps it onto the out-neighbours of the image of
+{lean}`x`. -/
 private noncomputable def invCheck (x : ℕ) : Bool :=
   outRow x == mask id (nbrs x) && outRow (entry aTable x) == mask (entry aTable) (nbrs x) &&
     outRow (entry bTable x) == mask (entry bTable) (nbrs x)
 
-/-- The check that the point `x` is a seed, or that its anchors have smaller rank and that `x` is
-the only common out-neighbour of its five positive anchors other than its two excluded points. -/
+/-- The check that the point {lean}`x` is a seed, or that its anchors have smaller rank and that
+{lean}`x` is the only common out-neighbour of its five positive anchors other than its two excluded
+points. -/
 private noncomputable def rigidCheck (x : ℕ) : Bool :=
   seeds.contains x ||
     ((List.range 7).all fun j ↦ decide (rank (anchor x j) < rank x)) &&
@@ -888,8 +905,9 @@ private noncomputable def rigidCheck (x : ℕ) : Bool :=
         outRow (anchor x 3) &&& outRow (anchor x 4)) ||| 2 ^ anchor x 5 ||| 2 ^ anchor x 6 ==
         2 ^ x ||| 2 ^ anchor x 5 ||| 2 ^ anchor x 6
 
-/-- The check that the witnesses of level `i` have rank below `rankBound i` and that every point
-with the same relations to them as the `i`-th seed lies in `levelClass i`. -/
+/-- The check that the witnesses of level {lean}`i` have rank below {lean}`rankBound i` and that
+every point with the same relations to them as the {lean}`i`-th seed lies in {lean}`levelClass i`.
+-/
 private noncomputable def levelCheck (i : ℕ) : Bool :=
   ((witnesses i).all fun w ↦ decide (rank (w.2 % 2058) < rankBound i)) &&
     (List.range 2058).all fun y ↦
@@ -920,7 +938,8 @@ private theorem coe_a_apply (x : Fin 2058) : (a x : ℕ) = entry aTable x := by
 private theorem coe_b_apply (x : Fin 2058) : (b x : ℕ) = entry bTable x := by
   simp only [b, Equiv.coe_fn_mk, Fin.val_ofNat, entry_eq]
 
-/-- The bits of `mask g r` are the values of `g` at the `136` entries of the row `r`. -/
+/-- The bits of {lean}`mask g r` are the values of {lean}`g` at the $`136` entries of the row
+{lean}`r`. -/
 private theorem testBit_mask (g : ℕ → ℕ) (r p : ℕ) :
     (mask g r).testBit p = true ↔ ∃ j < 136, g (entry r j) = p := by
   have key : ∀ n, (Nat.rec (motive := fun _ ↦ ℕ) 0
@@ -936,7 +955,7 @@ private theorem testBit_mask (g : ℕ → ℕ) (r p : ℕ) :
         Bool.or_eq_true, ih, Nat.testBit_two_pow, decide_eq_true_eq, Nat.exists_lt_succ_right]
   exact key 136
 
-/-- The facts checked by `invCheck` at the point `x`. -/
+/-- The facts checked by {name}`invCheck` at the point {lean}`x`. -/
 private theorem outRow_eq (x : Fin 2058) :
     outRow x = mask id (nbrs x) ∧ outRow (entry aTable x) = mask (entry aTable) (nbrs x) ∧
       outRow (entry bTable x) = mask (entry bTable) (nbrs x) := by
@@ -944,8 +963,8 @@ private theorem outRow_eq (x : Fin 2058) :
     (List.all_eq_true.mp certificate.1 x (List.mem_range.mpr x.isLt))).1
   simpa only [invCheck, Bool.and_eq_true, beq_iff_eq, and_assoc] using h
 
-/-- The digraph on the `2058` points that the model preserves: `adj x y` tells whether there is
-an arc `x → y`. -/
+/-- The digraph on the $`2058` points that the model preserves: {lean}`adj x y` tells whether there
+is an arc $`x \to y`. -/
 private noncomputable def adj (x y : Fin 2058) : Bool :=
   (outRow x).testBit y
 
@@ -998,8 +1017,8 @@ private theorem lt_of_rank_base_lt :
     ∀ i ∈ List.range 8, ∀ j ∈ List.range 7, rank (base j) < rankBound i → j < i := by
   decide +kernel
 
-/-- A point `x` other than a seed is determined by its relations to the points of smaller rank:
-it is the only common out-neighbour of its five positive anchors other than its two excluded
+/-- A point {lean}`x` other than a seed is determined by its relations to the points of smaller
+rank: it is the only common out-neighbour of its five positive anchors other than its two excluded
 points. -/
 private theorem eq_of_forall_rank_lt {x y : Fin 2058} (hx : (x : ℕ) ∉ seeds)
     (h : ∀ z : Fin 2058, rank z < rank x →
@@ -1028,8 +1047,8 @@ private theorem eq_of_forall_rank_lt {x y : Fin 2058} (hx : (x : ℕ) ∉ seeds)
   rw [hkx] at hky
   exact (Fin.ext (of_decide_eq_true hky.symm)).symm
 
-/-- An element of the `i`-th member of the stabilizer chain along the seeds fixes every point of
-rank below `rankBound i`. -/
+/-- An element of the {lean}`i`-th member of the stabilizer chain along the seeds fixes every point
+of rank below {lean}`rankBound i`. -/
 private theorem apply_eq_self_of_rank_lt {g : Equiv.Perm (Fin 2058)} {i : ℕ} (hi : i ≤ 7)
     (hg : g ∈ He.stabilizerChain base i) (x : Fin 2058) (hx : rank x < rankBound i) : g x = x := by
   obtain ⟨hgHe, hfix⟩ := (Subgroup.mem_stabilizerChain_iff He base).mp hg
@@ -1069,7 +1088,8 @@ private theorem rel_apply {g : Equiv.Perm (Fin 2058)} (hg : g ∈ He) (k : ℕ) 
     simp only [adj_apply hg]
   | _ + 3 => simp [rel, Fin.val_inj]
 
-/-- The `i`-th basic orbit lies in the class `levelClass i`, so it has at most as many points. -/
+/-- The {lean}`i`-th basic orbit lies in the class {lean}`levelClass i`, so it has at most as many
+points. -/
 private theorem ncard_orbit_le {i : ℕ} (h1 : 1 ≤ i) (h7 : i < 7) :
     (orbit (He.stabilizerChain base i) (base i)).ncard ≤ (levelClass i).length := by
   have hc := List.all_eq_true.mp certificate.2 (i - 1) (List.mem_range.mpr (by omega))
@@ -1093,8 +1113,8 @@ private theorem ncard_orbit_le {i : ℕ} (h1 : 1 ≤ i) (h7 : i < 7) :
 
 end He
 
-/-- The permutation model of the Held group on `2058` points has order
-`4030387200 = 2058 * 136 * 36 * 10 * 4 * 5 * 2`. -/
+/-- The permutation model of the Held group on $`2058` points has order
+$`4030387200 = 2058 \cdot 136 \cdot 36 \cdot 10 \cdot 4 \cdot 5 \cdot 2`. -/
 theorem card_He : Nat.card He = 4030387200 := by
   refine le_antisymm ?_ le_natCard_He
   rw [← He.prod_ncard_orbit_stabilizerChain_eq_card He.base He.stabilizerChain_seven_eq_bot]

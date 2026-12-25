@@ -8,6 +8,8 @@ module
 public import TauCeti.InformationTheory.Coding.Binary.Basic
 public import TauCeti.InformationTheory.Coding.ParityExtension
 
+set_option doc.verso true
+
 /-!
 # Parity extension of binary codes
 
@@ -17,7 +19,7 @@ mechanism for punctured even codes, including extended binary Golay codes.
 
 ## References
 
-W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
 Press (2003), §1.5.
 -/
 

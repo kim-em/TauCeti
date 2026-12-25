@@ -7,41 +7,52 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Basic
 import TauCeti.GroupTheory.Perm.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The standard generators of `Fi₂₂` in its permutation model
+# The standard generators of $`\mathrm{Fi}_{22}` in its permutation model
 
-This file gives two permutations `Fi22.imageA` and `Fi22.imageB` of the `3510` points of the
-degree-3510 model `TauCeti.Sporadic.Fi22`, which are the images of the standard generators of
-`Fi₂₂` in `TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Presentation`. Each image
-is given by its table of images, so that words in the images compute directly.
+This file gives two permutations {forward (full := TauCeti.Sporadic.Fi22.imageA)}`Fi22.imageA` and
+{forward (full := TauCeti.Sporadic.Fi22.imageB)}`Fi22.imageB` of the $`3510` points of the
+degree-3510 model {name}`TauCeti.Sporadic.Fi22`, which are the images of the standard generators of
+$`\mathrm{Fi}_{22}` in
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Presentation`. Each
+image is given by its table of images, so that words in the images compute directly.
 
-Both images are written as words in the generators of the model (`Fi22.imageA_eq`,
-`Fi22.imageB_eq`), which puts them in the model; conversely `Fi22.a_eq` and `Fi22.b_eq` write the
-two generators of the model as words in the two images, so the images generate the whole model.
-Each of these equations is checked by the kernel one row of `270` points at a time through
-`Equiv.Perm.eq_one_of_rows`, which keeps every kernel decision and its cache small.
+Both images are written as words in the generators of the model
+({forward (full := TauCeti.Sporadic.Fi22.imageA_eq)}`Fi22.imageA_eq`,
+{forward (full := TauCeti.Sporadic.Fi22.imageB_eq)}`Fi22.imageB_eq`), which puts them in the model;
+conversely {forward (full := TauCeti.Sporadic.Fi22.a_eq)}`Fi22.a_eq` and
+{forward (full := TauCeti.Sporadic.Fi22.b_eq)}`Fi22.b_eq` write the two generators of the model as
+words in the two images, so the images generate the whole model. Each of these equations is checked
+by the kernel one row of $`270` points at a time through {name}`Equiv.Perm.eq_one_of_rows`, which
+keeps every kernel decision and its cache small.
 
-The two permutations were found by a computer search in the model: a random involution with `694`
-fixed points and random conjugates of the powers of `Fi22.a` and `Fi22.b` were tried until the
-product had order `11` and the relators held, and the four words come from a search in the Cayley
-graphs. Nothing about that search is used. Products follow Mathlib's convention
-`(σ * τ) x = σ (τ x)`.
+The two permutations were found by a computer search in the model: a random involution with $`694`
+fixed points and random conjugates of the powers of {name (full := TauCeti.Sporadic.Fi22.a)}`Fi22.a`
+and {name (full := TauCeti.Sporadic.Fi22.b)}`Fi22.b` were tried until the product had order $`11`
+and the relators held, and the four words come from a search in the Cayley graphs. Nothing about
+that search is used. Products follow Mathlib's convention
+$`(\sigma \cdot \tau)(x) = \sigma(\tau(x))`.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Fi22.imageA`, `TauCeti.Sporadic.Fi22.imageB`: the two images.
-* `TauCeti.Sporadic.Fi22.imageA_eq`, `TauCeti.Sporadic.Fi22.imageB_eq`: the images as words in
-  the generators of the model.
-* `TauCeti.Sporadic.Fi22.a_eq`, `TauCeti.Sporadic.Fi22.b_eq`: the generators of the model as words
-  in the images.
+* {forward}`TauCeti.Sporadic.Fi22.imageA`, {forward}`TauCeti.Sporadic.Fi22.imageB`: the two images.
+* {forward}`TauCeti.Sporadic.Fi22.imageA_eq`, {forward}`TauCeti.Sporadic.Fi22.imageB_eq`: the images
+  as words in the generators of the model.
+* {forward}`TauCeti.Sporadic.Fi22.a_eq`, {forward}`TauCeti.Sporadic.Fi22.b_eq`: the generators of
+  the model as words in the images.
 
 ## References
 
-* KitaKen1 (Kenta), *FiniteSimpleGroups*, `Fi22` construction at commit
-  `7f09e33a9ceef6b59ce03e34cd4f0558c763e325`,
-  <https://github.com/KitaKen1/finite-simple-groups-lean>, for the model in whose point numbering
-  the images are given.
+* KitaKen1 (Kenta), _FiniteSimpleGroups_, {forward_lean (ns := TauCeti.Sporadic.Fi22)}`Fi22`
+  construction at commit [7f09e33a9ceef6b59ce03e34cd4f0558c763e325][finitesimplegroupslean-7f09e33],
+  {url}`https://github.com/KitaKen1/finite-simple-groups-lean`, for the model in whose point
+  numbering the images are given.
+
+[finitesimplegroupslean-7f09e33]: https://github.com/KitaKen1/finite-simple-groups-lean/tree/7f09e33a9ceef6b59ce03e34cd4f0558c763e325
 -/
 
 public section
@@ -64,8 +75,8 @@ statement of `Function.Involutive` there exceeds its recursion depth. The kernel
 left inverse law of the second image; the right one follows by counting. The bodies are exposed
 so that importing modules can compute with the two permutations. -/
 
-/-- The table of images of `imageA`: its field `i` of width `12` is the image of
-the point `i`. -/
+/-- The table of images of {forward}`imageA`: its field $`i` of width $`12` is the image of
+the point $`i`. -/
 @[expose] def imageATable : ℕ :=
   Nat.ofDigits (2 ^ 360)
     [0x92d5a833b3cc7fa73866950679d014013a1cac66a993763abd000c00b00a0096de949b1bb2d56ea4daf593f348,
@@ -186,8 +197,9 @@ the point `i`. -/
      0x45b78b1d8d945c14a7d9128895b37ca34809ac031142f8b1cab55a4fe98f73c5313c0bfe28bd7e783d5fd7b215,
      0x576439aff97d424795109dae93a66e51a5085bdb1cda71f41aada402dda2ae48c015ed9eb7c5d23287ffd99262]
 
-/-- The image of the generator `a` of the presentation of `Fi₂₂`, of index zero: an involution of
-the `3510` points, with the images of the table `imageATable`, which are also its preimages. -/
+/-- The image of the generator {name}`a` of the presentation of $`\mathrm{Fi}_{22}`, of index zero:
+an involution of the $`3510` points, with the images of the table {name}`imageATable`, which are
+also its preimages. -/
 @[expose] def imageA : Equiv.Perm (Fin 3510) :=
   let f (i : Fin 3510) : Fin 3510 := Fin.ofNat 3510 (Nat.bitField 12 imageATable i)
   have hl : Function.LeftInverse f f := by decide +kernel
@@ -196,8 +208,8 @@ the `3510` points, with the images of the table `imageATable`, which are also it
     left_inv := hl
     right_inv := hl }
 
-/-- The table of images of `imageB`: its field `i` of width `12` is the image of
-the point `i`. -/
+/-- The table of images of {forward}`imageB`: its field $`i` of width $`12` is the image of
+the point $`i`. -/
 @[expose] def imageBTable : ℕ :=
   Nat.ofDigits (2 ^ 360)
     [0x19ad9459784f0a75fabb87820b895e9d6d8217d15f1d7476ba9024882b9a06d2f558512990ea005d44c022921c,
@@ -318,8 +330,8 @@ the point `i`. -/
      0x1780b29c892c5f4be7b4ccfd5d73ad8458d038f8956d975d18604b6aaa3a0ba0739cc83cd267d253b8f674ccd4,
      0xc5bc1604211045497f1db1ba843b957949733eb58d0401a22b11908f837456ab025488a55f9d050f51583646a6]
 
-/-- The table of preimages of `imageB`: its field `i` of width `12` is the preimage of
-the point `i`. -/
+/-- The table of preimages of {forward}`imageB`: its field $`i` of width $`12` is the preimage of
+the point $`i`. -/
 @[expose] def imageBInvTable : ℕ :=
   Nat.ofDigits (2 ^ 360)
     [0x0b5d30d1d4310b18fbb2f4813520d988639c816b3a85f23aa7121075237225041d5a880b5c11b134a0f0559259,
@@ -440,9 +452,9 @@ the point `i`. -/
      0x993cfb26f01c0581b3cb730353e9c51db048421c313f86a3a9d95128b24023201250dc1702d2898848e2a47d35,
      0x21f0c0572b1ec563cc6533191451c87a58b99f1ccc98bcf932036c1da0e5afb64ba219876aaa6d99a72ba455be]
 
-/-- The image of the generator `b` of the presentation of `Fi₂₂`, of index one: a permutation of
-order `13` of the `3510` points, with the images of the table `imageBTable` and the preimages of
-the table `imageBInvTable`. -/
+/-- The image of the generator {name}`b` of the presentation of $`\mathrm{Fi}_{22}`, of index one: a
+permutation of order $`13` of the $`3510` points, with the images of the table {name}`imageBTable`
+and the preimages of the table {name}`imageBInvTable`. -/
 @[expose] def imageB : Equiv.Perm (Fin 3510) :=
   let f (i : Fin 3510) : Fin 3510 := Fin.ofNat 3510 (Nat.bitField 12 imageBTable i)
   let g (i : Fin 3510) : Fin 3510 := Fin.ofNat 3510 (Nat.bitField 12 imageBInvTable i)

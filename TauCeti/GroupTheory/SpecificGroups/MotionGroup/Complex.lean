@@ -7,21 +7,25 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.MotionGroup.Polar
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.FinTwo.Angle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex coordinates for plane motions
 
 Every plane motion has polar coordinates with radius equal to the length of its translation
-(`TauCeti.MotionGroup.exists_planePolar`). The argument of the complex translation and the
+({forward}`TauCeti.MotionGroup.exists_planePolar`). The argument of the complex translation and the
 principal rotation angle give an explicit choice, even when the translation vanishes.
 
 The complex form of the product law relates multiplication in the motion group to the
 addition of two complex vectors in Graf's addition theorem. The first rotation acts on
 the second vector before addition.
 
-See Vilenkin and Klimyk, *Representation of Lie Groups and Special Functions*, vol. 1,
-§4.1.1 (1)–(5), p. 165, and Miller, *Lie Theory and Special Functions*, §3-5, p. 65.
-For a prior formalization see B. Braams, *lean-SFVK*, `SFVK/MotionGroups/Polar.lean`.
+See Vilenkin and Klimyk, _Representation of Lie Groups and Special Functions_, vol. 1,
+§4.1.1 (1)–(5), p. 165, and Miller, _Lie Theory and Special Functions_, §3-5, p. 65.
+For a prior formalization see B. Braams, _lean-SFVK_, file
+[SFVK/MotionGroups/Polar.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/MotionGroups/Polar.lean).
 -/
 
 public section
@@ -31,7 +35,7 @@ namespace TauCeti.MotionGroup
 open Complex Matrix.SpecialOrthogonalGroup
 
 /-- A motion has the given polar coordinates exactly when its complex translation is
-`r exp(iφ)` and its rotation angle is `α` modulo `2π`. The radius may be signed. -/
+$`r \exp(i\varphi)` and its rotation angle is {lean}`α` modulo $`2\pi`. The radius may be signed. -/
 theorem eq_planePolar_iff {g : MotionGroup 2} {r φ α : ℝ} :
     g = planePolar r φ α ↔
       orthonormalBasisOneI.repr.symm g.left.toAdd = r * exp (φ * I) ∧

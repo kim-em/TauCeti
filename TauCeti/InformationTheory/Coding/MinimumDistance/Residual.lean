@@ -11,15 +11,17 @@ import Mathlib.Combinatorics.Pigeonhole
 import TauCeti.InformationTheory.Coding.Bounds.Singleton
 import TauCeti.InformationTheory.Coding.MinimumDistance.Operations
 
+set_option doc.verso true
+
 /-!
 # Residual codes
 
-Deleting the support of a codeword `c` gives its residual code. For a nonzero word of
+Deleting the support of a codeword $`c` gives its residual code. For a nonzero word of
 minimum weight the dimension drops by one. Over a finite division ring, the ratios of
-a lift to `c` on its support determine how many coordinates each translate cancels.
-This bounds the minimum distance of the residual code in terms of the weight of `c`.
+a lift to $`c` on its support determine how many coordinates each translate cancels.
+This bounds the minimum distance of the residual code in terms of the weight of $`c`.
 
-The argument follows V. Guruswami, A. Rudra and M. Sudan, *Essential Coding Theory*,
+The argument follows V. Guruswami, A. Rudra and M. Sudan, _Essential Coding Theory_,
 Exercise 4.18.
 -/
 
@@ -57,9 +59,9 @@ theorem finrank_puncture_compl_support_add_one (hc : c ∈ C) (hc₀ : c ≠ 0)
   omega
 
 open Classical in
-/-- If deleting the support of a word of weight `m` leaves a nonzero code of minimum
-distance `d'`, then `q * d + m ≤ q * (m + d')`, where `d` is the original minimum distance
-and `q` is the order of the finite division ring. -/
+/-- If deleting the support of a word of weight $`m` leaves a nonzero code of minimum distance
+$`d'`, then $`q \cdot d + m \le q \cdot (m + d')`, where $`d` is the original minimum distance and
+$`q` is the order of the finite division ring. -/
 theorem natCard_mul_hammingMinDist_add_hammingNorm_le_natCard_mul_hammingNorm_add_hammingMinDist
     [Finite F] (hc : c ∈ C) (hD : puncture C (support c)ᶜ ≠ ⊥) :
     Nat.card F * (C : Set (ι → F)).hammingMinDist + hammingNorm c ≤
@@ -103,9 +105,9 @@ theorem natCard_mul_hammingMinDist_add_hammingNorm_le_natCard_mul_hammingNorm_ad
   omega
 
 open Classical in
-/-- Over a finite division ring of order `q`, deleting the support of a minimum-weight
-word leaves a code of minimum distance at least `⌈d / q⌉` if the residual code is nonzero.
-Here `d` is the original minimum distance. -/
+/-- Over a finite division ring of order $`q`, deleting the support of a minimum-weight word leaves
+a code of minimum distance at least $`\lceil d / q\rceil` if the residual code is nonzero. Here $`d`
+is the original minimum distance. -/
 theorem hammingMinDist_le_natCard_mul_hammingMinDist_puncture_compl_support [Finite F]
     (hc : c ∈ C) (hw : hammingNorm c = (C : Set (ι → F)).hammingMinDist)
     (hD : puncture C (support c)ᶜ ≠ ⊥) :

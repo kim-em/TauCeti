@@ -7,34 +7,37 @@ module
 
 public import TauCeti.InformationTheory.Coding.Elementary.Operations
 public import TauCeti.InformationTheory.Coding.MinimumDistance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimum distance of repetition codes
 
 Two distinct constant words differ in every coordinate, so over a nontrivial alphabet the
-repetition code of length `n` has minimum distance `n`. The puncturing and shortening identities
-used here are in `TauCeti.InformationTheory.Coding.Elementary.Operations`.
+repetition code of length $`n` has minimum distance $`n`. The puncturing and shortening identities
+used here are in {module}`TauCeti.InformationTheory.Coding.Elementary.Operations`.
 
 These computations test the hypotheses of the general minimum-distance bounds for coordinate
 operations. The repetition code attains the deleted-coordinate bound for puncturing
-(`TauCeti.hammingMinDist_le_hammingMinDist_puncture_add_card_compl`) with equality, and it shows
-that the nonvanishing hypothesis in the shortening bound
-(`TauCeti.hammingMinDist_le_hammingMinDist_shorten`) cannot be dropped. Already the binary
-repetition code `{00, 11}` has minimum distance two, while retaining only its first coordinate
-leaves the zero code, of minimum distance zero.
+({name (scope := "TauCeti.InformationTheory.Coding.MinimumDistance.Operations")}`TauCeti.hammingMinDist_le_hammingMinDist_puncture_add_card_compl`)
+with equality, and it shows that the nonvanishing hypothesis in the shortening bound
+({name (scope := "TauCeti.InformationTheory.Coding.MinimumDistance.Operations")}`TauCeti.hammingMinDist_le_hammingMinDist_shorten`)
+cannot be dropped. Already the binary repetition code $`\{00, 11\}` has minimum distance two, while
+retaining only its first coordinate leaves the zero code, of minimum distance zero.
 
 ## Main declarations
 
-* `TauCeti.hammingMinDist_repetitionCode`: the repetition code has minimum distance equal to its
-  length.
-* `TauCeti.hammingMinDist_puncture_repetitionCode_add_card_compl`: sharpness of the puncturing
-  bound.
-* `TauCeti.hammingMinDist_shorten_repetitionCode_lt`: shortening can decrease minimum distance
-  once the shortened code collapses.
+* {forward}`TauCeti.hammingMinDist_repetitionCode`: the repetition code has minimum distance equal
+  to its length.
+* {forward}`TauCeti.hammingMinDist_puncture_repetitionCode_add_card_compl`: sharpness of the
+  puncturing bound.
+* {forward}`TauCeti.hammingMinDist_shorten_repetitionCode_lt`: shortening can decrease minimum
+  distance once the shortened code collapses.
 
 ## References
 
-W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
 Press (2003), §§1.4–1.5.
 -/
 
@@ -80,8 +83,8 @@ theorem hammingMinDist_puncture_repetitionCode_add_card_compl (s : Set ι)
 
 /-- Shortening a positive-length repetition code at a proper retained set strictly decreases its
 minimum distance, since the shortened code is zero. Hence the bound
-`TauCeti.hammingMinDist_le_hammingMinDist_shorten` needs its hypothesis that the shortened code is
-nonzero. -/
+{name (scope := "TauCeti.InformationTheory.Coding.MinimumDistance.Operations")}`TauCeti.hammingMinDist_le_hammingMinDist_shorten`
+needs its hypothesis that the shortened code is nonzero. -/
 theorem hammingMinDist_shorten_repetitionCode_lt {s : Set ι}
     [DecidablePred (· ∈ s)] (hs : s ≠ Set.univ) :
     Set.hammingMinDist (shorten (repetitionCode R ι) s : Set (s → R)) <

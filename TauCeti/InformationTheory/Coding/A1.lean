@@ -8,32 +8,36 @@ module
 public import TauCeti.InformationTheory.Coding.Discriminant
 public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Code.Golay
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Binary codes in the `A₁` discriminant alphabet
+# Binary codes in the $`A_1` discriminant alphabet
 
-The standard `A₁` discriminant module is the binary standard quadratic alphabet: both have
-carrier `ZMod 2` and half-norm quadratic value `a² / 4`. The identity isometry
-`TauCeti.IntegralLattice.typeAOneZModStandardIsometry` therefore transfers the binary coding
-formulas to the `A₁` alphabet. A word has quadratic value one quarter of its Hamming weight, and
+The standard $`A_1` discriminant module is the binary standard quadratic alphabet: both have
+carrier {lean}`ZMod 2` and half-norm quadratic value $`a^2 / 4`. The identity isometry
+{name}`TauCeti.IntegralLattice.typeAOneZModStandardIsometry` therefore transfers the binary coding
+formulas to the $`A_1` alphabet. A word has quadratic value one quarter of its Hamming weight, and
 an additive code is isotropic exactly when every weight is divisible by four.
 
-The extended binary Golay code is consequently a quadratic Lagrangian in the `A₁²⁴` coordinate
+The extended binary Golay code is consequently a quadratic Lagrangian in the $`A_1^{24}` coordinate
 module. These facts concern the code itself and do not depend on a lattice glue-table row.
 
 ## Main declarations
 
-* `TauCeti.coordinatePower_typeAStandardQuadraticModule_one_quadratic`: the quadratic value of
-  a binary word in the `A₁` alphabet.
-* `TauCeti.isIsotropic_coordinatePower_typeAStandardQuadraticModule_one_iff`: the divisibility
-  criterion for quadratic isotropy.
-* `TauCeti.BinaryGolay.isIsotropic_typeA1` and `TauCeti.BinaryGolay.isLagrangian_typeA1`: the
-  Golay code in the `A₁` coordinate module.
+* {forward}`TauCeti.coordinatePower_typeAStandardQuadraticModule_one_quadratic`: the quadratic value
+  of a binary word in the $`A_1` alphabet.
+* {forward}`TauCeti.isIsotropic_coordinatePower_typeAStandardQuadraticModule_one_iff`: the
+  divisibility criterion for quadratic isotropy.
+* {forward}`TauCeti.BinaryGolay.isIsotropic_typeA1` and
+  {forward}`TauCeti.BinaryGolay.isLagrangian_typeA1`: the Golay code in the $`A_1` coordinate
+  module.
 
 ## References
 
-* W. Ebeling, *Lattices and Codes*, §§1.3 and 3.3.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 4, §3.
+* W. Ebeling, _Lattices and Codes_, §§1.3 and 3.3.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 4, §3.
 -/
 
 public section
@@ -60,7 +64,7 @@ private theorem map_typeAOneZModStandardIsometry_coordinatePower
   rw [hid]
   exact C.map_id
 
-/-- The quadratic value of a binary word in the `A₁` coordinate alphabet is a quarter of its
+/-- The quadratic value of a binary word in the $`A_1` coordinate alphabet is a quarter of its
 Hamming weight. -/
 @[simp↓]
 theorem coordinatePower_typeAStandardQuadraticModule_one_quadratic (x : ι → ZMod 2) :
@@ -74,7 +78,7 @@ theorem coordinatePower_typeAStandardQuadraticModule_one_quadratic (x : ι → Z
   rw [hx] at h
   exact h.symm.trans (coordinatePower_zmodStandard_two_quadratic x)
 
-/-- A binary additive code is quadratically isotropic in the `A₁` coordinate alphabet exactly
+/-- A binary additive code is quadratically isotropic in the $`A_1` coordinate alphabet exactly
 when all of its Hamming weights are divisible by four. -/
 @[simp]
 theorem isIsotropic_coordinatePower_typeAStandardQuadraticModule_one_iff
@@ -88,7 +92,7 @@ theorem isIsotropic_coordinatePower_typeAStandardQuadraticModule_one_iff
 
 namespace BinaryGolay
 
-/-- The extended binary Golay code is quadratically isotropic in the `A₁` alphabet, through
+/-- The extended binary Golay code is quadratically isotropic in the $`A_1` alphabet, through
 the identity comparison with the standard binary discriminant alphabet. -/
 theorem isIsotropic_typeA1 :
     ((typeAStandardQuadraticModule 1).coordinatePower (Fin 24)).IsIsotropic
@@ -98,7 +102,7 @@ theorem isIsotropic_typeA1 :
   rw [map_typeAOneZModStandardIsometry_coordinatePower (ι := Fin 24) code.toAddSubgroup] at h
   exact h.mp isIsotropic_code
 
-/-- The extended binary Golay code is a quadratic Lagrangian in the `A₁²⁴` coordinate module.
+/-- The extended binary Golay code is a quadratic Lagrangian in the $`A_1^{24}` coordinate module.
 Its quadratic isotropy and bilinear Lagrangian property are transported from the standard binary
 alphabet. -/
 theorem isLagrangian_typeA1 :

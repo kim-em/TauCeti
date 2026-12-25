@@ -10,46 +10,52 @@ import TauCeti.Data.Nat.Bitwise
 import TauCeti.GroupTheory.GroupAction.Closure
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Chain
 import TauCeti.GroupTheory.Perm.InvariantRelation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of the permutation model of the second Conway group
 
-The permutation model `TauCeti.Sporadic.Co2` of the second Conway group on `2300` points has
-order `42305421312000 = 2¹⁸ · 3⁶ · 5³ · 7 · 11 · 23` (`TauCeti.Sporadic.card_Co2`). That it has
-at least this many elements is `TauCeti.Sporadic.le_natCard_Co2`; this file proves that it has at
-most this many, which is the harder half of the Schreier–Sims order computation.
+The permutation model {name}`TauCeti.Sporadic.Co2` of the second Conway group on $`2300` points has
+order $`42305421312000 = 2^{18} \cdot 3^6 \cdot 5^3 \cdot 7 \cdot 11 \cdot 23`
+({forward}`TauCeti.Sporadic.card_Co2`). That it has at least this many elements is
+{name}`TauCeti.Sporadic.le_natCard_Co2`; this file proves that it has at most this many, which is
+the harder half of the Schreier–Sims order computation.
 
-The upper bound comes from a graph on the `2300` points that the model preserves. The stabilizer
-of a point has orbits of lengths `1`, `891` and `1408`, and the graph `adj` joins a point to the
-`891` points of the second orbit. Only the invariance of the graph is used below, not this
-description of it.
+The upper bound comes from a graph on the $`2300` points that the model preserves. The stabilizer of
+a point has orbits of lengths $`1`, $`891` and $`1408`, and the graph
+{forward}`TauCeti.Sporadic.Co2.adj` joins a point to the $`891` points of the second orbit. Only the
+invariance of the graph is used below, not this description of it.
 
-* *Invariance.* The points are relabelled so that the generator `Co2.b`, which has `100` cycles
-  of length `23`, adds `1` to the residue modulo `23` of every label. The graph is given by the
-  row of the labels adjacent to the first label of each cycle, and a label of residue `i` is
-  adjacent to the labels of that row with `i` added to their residues. So `Co2.b` preserves the
-  graph by construction. The generator `Co2.a` maps the labels adjacent to a label to labels
-  adjacent to its image, which is checked row by row; since `Co2.a` has finite order, it
-  preserves the graph as well.
-* *Refinement.* Let `g` be an element of the `ℓ`-th member of the stabilizer chain along the base
-  points `0, 556, 11, 48, 62, 82, 13, 1`. It fixes the first `ℓ` base points and preserves the
-  graph, so it preserves the function `profile ℓ` that records which of these points a point is
-  equal or adjacent to. If `g` preserves a function `φ` on the points, it preserves the function
-  that adds to a multiple of `φ x` the sum of the values of `φ` at the points adjacent to `x`,
-  because it permutes these points. Starting from `profile ℓ`, a few rounds of this refinement
-  give functions preserved by `g`; this is colour refinement, as graph isomorphism programs
-  use it (McKay and Piperno), with hashed colours. The functions are stored as tables, with
-  values reduced modulo `4096` and sums reduced modulo `4095`; the reductions can only merge
-  classes, so they do not affect the argument.
-* *Basic orbits.* The element `g` maps the `ℓ`-th base point to a point with the same values in
-  all tables of level `ℓ`. The points with the same values as the `ℓ`-th base point form a class
-  of `1408, 567, 96, 10, 4, 3, 2` points for `ℓ = 1, …, 7`, which contains the `ℓ`-th basic
-  orbit. At level `8` the tables separate all points, so only the identity fixes the eight base
-  points: they form a base.
+* _Invariance._ The points are relabelled so that the generator
+  {name (full := TauCeti.Sporadic.Co2.b)}`Co2.b`, which has $`100` cycles of length $`23`, adds $`1`
+  to the residue modulo $`23` of every label. The graph is given by the row of the labels adjacent
+  to the first label of each cycle, and a label of residue $`i` is adjacent to the labels of that
+  row with $`i` added to their residues. So {name (full := TauCeti.Sporadic.Co2.b)}`Co2.b` preserves
+  the graph by construction. The generator {name (full := TauCeti.Sporadic.Co2.a)}`Co2.a` maps the
+  labels adjacent to a label to labels adjacent to its image, which is checked row by row; since
+  {name (full := TauCeti.Sporadic.Co2.a)}`Co2.a` has finite order, it preserves the graph as well.
+* _Refinement._ Let $`g` be an element of the $`\mathcal{l}`-th member of the stabilizer chain along
+  the base points $`0, 556, 11, 48, 62, 82, 13, 1`. It fixes the first $`\mathcal{l}` base points
+  and preserves the graph, so it preserves the function $`\operatorname{profile}(\mathcal{l})` that
+  records which of these points a point is equal or adjacent to. If $`g` preserves a function
+  $`\varphi` on the points, it preserves the function that adds to a multiple of $`\varphi x` the
+  sum of the values of $`\varphi` at the points adjacent to $`x`, because it permutes these points.
+  Starting from $`\operatorname{profile}(\mathcal{l})`, a few rounds of this refinement give
+  functions preserved by $`g`; this is colour refinement, as graph isomorphism programs use it
+  (McKay and Piperno), with hashed colours. The functions are stored as tables, with values reduced
+  modulo $`4096` and sums reduced modulo $`4095`; the reductions can only merge classes, so they do
+  not affect the argument.
+* _Basic orbits._ The element $`g` maps the $`\mathcal{l}`-th base point to a point with the same
+  values in all tables of level $`\mathcal{l}`. The points with the same values as the
+  $`\mathcal{l}`-th base point form a class of $`1408, 567, 96, 10, 4, 3, 2` points for
+  $`\mathcal{l} = 1, \ldots, 7`, which contains the $`\mathcal{l}`-th basic orbit. At level $`8` the
+  tables separate all points, so only the identity fixes the eight base points: they form a base.
 
-The first basic orbit has at most `2300` points, so by the order formula
-`Subgroup.prod_ncard_orbit_stabilizerChain_eq_card` the model has at most
-`2300 * 1408 * 567 * 96 * 10 * 4 * 3 * 2 = 42305421312000` elements.
+The first basic orbit has at most $`2300` points, so by the order formula
+{name}`Subgroup.prod_ncard_orbit_stabilizerChain_eq_card` the model has at most
+$`2300 \cdot 1408 \cdot 567 \cdot 96 \cdot 10 \cdot 4 \cdot 3 \cdot 2 = 42305421312000` elements.
 
 The labelling, the base points and the numbers of rounds were found by a computer search. They
 are private computation data: only the kernel-checked facts about them enter the proofs, so
@@ -57,36 +63,39 @@ nothing depends on how they were found.
 
 ## Implementation notes
 
-A label `23 * c + i`, with `i < 23`, has the two *positions* `46 * c + i` and `46 * c + 23 + i`.
-A table holds the value of a function at a label in the fields at both positions of the label,
-so that the labels of a cycle of `Co2.b`, read from any residue on, are at consecutive
-positions. The rows hold first positions. To add `i` to the residue of a label is then to add
-`i` to its first position, and the sum over the labels adjacent to a label of residue `i` is
-computed in three operations on natural numbers: the table is shifted by `i` fields, masked by
-the fields of the row, and reduced modulo `2 ^ 12 - 1`, which adds up its fields of width `12`
-(`Nat.mod_two_pow_sub_one_eq_sum_bitField_mod`).
+A label $`23 \cdot c + i`, with $`i < 23`, has the two _positions_ $`46 \cdot c + i` and
+$`46 \cdot c + 23 + i`. A table holds the value of a function at a label in the fields at both
+positions of the label, so that the labels of a cycle of
+{name (full := TauCeti.Sporadic.Co2.b)}`Co2.b`, read from any residue on, are at consecutive
+positions. The rows hold first positions. To add $`i` to the residue of a label is then to add $`i`
+to its first position, and the sum over the labels adjacent to a label of residue $`i` is computed
+in three operations on natural numbers: the table is shifted by $`i` fields, masked by the fields of
+the row, and reduced modulo $`2^{12} - 1`, which adds up its fields of width $`12`
+({name}`Nat.mod_two_pow_sub_one_eq_sum_bitField_mod`).
 
-Only the row of the label `0` is stored. The rows of the first labels of the other cycles are
-computed from it through the generator `Co2.a`, as described by `hopTable`. No property of this
-computation is proved: the checks are run on the rows it produces, whatever they are.
+Only the row of the label $`0` is stored. The rows of the first labels of the other cycles are
+computed from it through the generator {name (full := TauCeti.Sporadic.Co2.a)}`Co2.a`, as described
+by {forward}`TauCeti.Sporadic.Co2.hopTable`. No property of this computation is proved: the checks
+are run on the rows it produces, whatever they are.
 
 The loops that the kernel runs about two million times are written with the binary operations
-`Nat.land`, `Nat.lor`, `Nat.shiftLeft` and `Nat.shiftRight` themselves rather than their
-notation, which the kernel evaluates several times faster, and values that are used repeatedly
-pass through `Nat.force`. The checks form one declaration, because the kernel computes the rows
-again for each declaration that reads them.
+{name}`Nat.land`, {name}`Nat.lor`, {name}`Nat.shiftLeft` and {name}`Nat.shiftRight` themselves
+rather than their notation, which the kernel evaluates several times faster, and values that are
+used repeatedly pass through {name}`Nat.force`. The checks form one declaration, because the kernel
+computes the rows again for each declaration that reads them.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.card_Co2`: the permutation model `Co2` has order `42305421312000`.
+* {forward}`TauCeti.Sporadic.card_Co2`: the permutation model
+  {forward_lean (ns := TauCeti.Sporadic.Co2.IsInvariant)}`Co2` has order $`42305421312000`.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the page of `Co₂`, <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Co2/>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  the page of $`\mathrm{Co}_2`, {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Co2/`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1.
-* B. D. McKay, A. Piperno, *Practical graph isomorphism, II*, J. Symbolic Comput. 60 (2014),
+* B. D. McKay, A. Piperno, _Practical graph isomorphism, II_, J. Symbolic Comput. 60 (2014),
   94–112.
 -/
 
@@ -100,8 +109,8 @@ namespace Co2
 
 /-! ### The data of the certificate -/
 
-/-- Field `x` of width `12` is the label of the point `x`. The points are relabelled so that the
-generator `b` adds `1` to the residue modulo `23` of every label. -/
+/-- Field $`x` of width $`12` is the label of the point $`x`. The points are relabelled so that the
+generator {name}`b` adds $`1` to the residue modulo $`23` of every label. -/
 private noncomputable def labelTable : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x4f65546a3a26e81457053090456de70c28000c01730a66915083e0247c023f11370d1cb13b64a8f704b71a18c000,
@@ -180,8 +189,8 @@ private noncomputable def labelTable : ℕ :=
      0xc55874f0703ef0fd61404c45a02555a27d0da4e55fd70a1ea16708274d5793817f003723622f24067a0ad88a2656,
      0x6241f622b12e0c16db46e2fc1be1273f88c702104371686287619b35884e5667627f66b48db87a7992cd12b64728]
 
-/-- Field `p` of width `12` is the label of the image under the generator `a` of the point with
-the label `p`. -/
+/-- Field $`p` of width $`12` is the label of the image under the generator {name}`a` of the point
+with the label $`p`. -/
 private noncomputable def aLabelTable : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0xe326d25624623f2282111fa1e30621cc1b509a19e18717015914212b1140fd0e60cf0b80a108a07305c04502e017,
@@ -260,8 +269,8 @@ private noncomputable def aLabelTable : ℕ :=
      0x01ce3565903665fe7f96fc6bf8f04556606a80c17598ef2002427797692342eb72070902650665f10c5ca1976d14,
      0x1f26697aa53a82a6e34ae4cb70e7c725f87c72651336e6c741956212606b4620bc7da2315226e85517c912a5574c]
 
-/-- Field `c` of width `12`, for `c < 99`, is a label below `23 * (c + 1)` whose image under
-`aLabelTable` is the label `23 * (c + 1)`. -/
+/-- Field $`c` of width $`12`, for $`c < 99`, is a label below $`23 \cdot (c + 1)` whose image under
+{name}`aLabelTable` is the label $`23 \cdot (c + 1)`. -/
 private noncomputable def hopTable : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x2302102001f01d01c01a01901801701601401301101000f00e00d00c00b00a009008007006005004003002001000,
@@ -269,8 +278,9 @@ private noncomputable def hopTable : ℕ :=
      0x0ff0f50f00e90d40d30d20bb0b60b50b30ab0a80a30a20a009b08a08808608207b07807407106c06b06906506105,
      0x000000000000000000000000000000000000000000000000000000000000000000000001b21a017d17b162144111]
 
-/-- The row of the label `0`: the first positions `46 * c + i` of the `891` labels `23 * c + i`
-adjacent to the label `0` in the graph `adjLabel`, as fields of width `13`. -/
+/-- The row of the label $`0`: the first positions $`46 \cdot c + i` of the $`891` labels
+$`23 \cdot c + i` adjacent to the label $`0` in the graph {name}`adjLabel`, as fields of width
+$`13`. -/
 private noncomputable def rowZero : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0xd03601a80d006403181880c005e02e011007c03d01d80e406c03101780b802a011008003801800b004801c00c002,
@@ -308,166 +318,170 @@ private noncomputable def rowZero : ℕ :=
 
 /-! ### The labels and the invariant graph -/
 
-/-- Field `i` of width `12` of the table `t`, reduced modulo `2300`: the image of the point `i`
-under the permutation with table `t`, or the label at the index `i` of a table of labels. -/
+/-- Field {lean}`i` of width $`12` of the table {lean}`t`, reduced modulo $`2300`: the image of the
+point {lean}`i` under the permutation with table {lean}`t`, or the label at the index {lean}`i` of a
+table of labels. -/
 private noncomputable def entry (t i : ℕ) : ℕ :=
   Nat.mod (Nat.readField 12 t i) 2300
 
-/-- The label `q` with `i` added to its residue modulo `23`, within the residues. -/
+/-- The label {lean}`q` with {lean}`i` added to its residue modulo $`23`, within the residues. -/
 private def addResidue (i q : ℕ) : ℕ :=
   Nat.add (Nat.mul 23 (Nat.div q 23)) (Nat.mod (Nat.add (Nat.mod q 23) i) 23)
 
-/-- The index of the first of the two fields that hold the value at the label `q` in a table of
-`table`. -/
+/-- The index of the first of the two fields that hold the value at the label {lean}`q` in a table
+of {forward}`TauCeti.Sporadic.Co2.table`. -/
 private def firstPos (q : ℕ) : ℕ :=
   Nat.add (Nat.mul 46 (Nat.div q 23)) (Nat.mod q 23)
 
-/-- The label whose value is held by field `k` of a table of `table`. -/
+/-- The label whose value is held by field {lean}`k` of a table of
+{forward}`TauCeti.Sporadic.Co2.table`. -/
 private def labelAt (k : ℕ) : ℕ :=
   Nat.add (Nat.mul 23 (Nat.div k 46)) (Nat.mod (Nat.mod k 46) 23)
 
-/-- The table of the function `h` on the labels, with fields of width `w`: fields `46 * c + i`
-and `46 * c + 23 + i` both hold `h (23 * c + i) % 2 ^ w`, for `c < 100` and `i < 23`. Each value
-is stored twice so that the `23` values of a cycle of the generator `b`, read from any residue
-on, are consecutive fields. -/
+/-- The table of the function {lean}`h` on the labels, with fields of width {lean}`w`: fields
+$`46 \cdot c + i` and $`46 \cdot c + 23 + i` both hold $`h(23 \cdot c + i) \bmod 2^w`, for
+$`c < 100` and $`i < 23`. Each value is stored twice so that the $`23` values of a cycle of the
+generator {name}`b`, read from any residue on, are consecutive fields. -/
 private noncomputable def table (w : ℕ) (h : ℕ → ℕ) : ℕ :=
   Nat.packBitFields w (fun k ↦ h (labelAt k) % 2 ^ w) 4600 0
 
-/-- The table of positions of the generator `a`: field `k` of width `13` is the first position of
-the image under `aLabelTable` of the label at the position `k`. -/
+/-- The table of positions of the generator {name}`a`: field $`k` of width $`13` is the first
+position of the image under {name}`aLabelTable` of the label at the position $`k`. -/
 private noncomputable def aPosTable : ℕ :=
   table 13 fun q ↦ firstPos (entry aLabelTable q)
 
-/-- Field `k` of `aPosTable`: the first position of the image under `aLabelTable` of the label at
-the position `k`. The index is forced first, so that the kernel meets the same term at every
-read of the field `k` and shifts the table once for each `k`. -/
+/-- Field {lean}`k` of {name}`aPosTable`: the first position of the image under {name}`aLabelTable`
+of the label at the position {lean}`k`. The index is forced first, so that the kernel meets the same
+term at every read of the field {lean}`k` and shifts the table once for each {lean}`k`. -/
 private noncomputable def aPos (k : ℕ) : ℕ :=
   Nat.force k (Nat.readField 13 aPosTable)
 
-/-- The row of `891` fields of width `13` whose entries are the images under `aPos` of the
-entries of the row `r` moved on by `i` positions. -/
+/-- The row of $`891` fields of width $`13` whose entries are the images under {name}`aPos` of the
+entries of the row {lean}`r` moved on by {lean}`i` positions. -/
 private noncomputable def hopRow (i r : ℕ) : ℕ :=
   Nat.rec (motive := fun _ ↦ ℕ) 0
     (fun j acc ↦
       Nat.lor acc (Nat.shiftLeft (aPos (Nat.add (Nat.readField 13 r j) i)) (Nat.mul 13 j))) 891
 
-/-- The rows of the labels `0, 23, …, 2277`, as `100` fields of width `11583`: the row of the
-label `0` is `rowZero`, and the row of the label `23 * (c + 1)` is computed from the row of the
-earlier label named by field `c` of `hopTable`. -/
+/-- The rows of the labels $`0, 23, \ldots, 2277`, as $`100` fields of width $`11583`: the row of
+the label $`0` is {name}`rowZero`, and the row of the label $`23 \cdot (c + 1)` is computed from the
+row of the earlier label named by field $`c` of {name}`hopTable`. -/
 private noncomputable def rowTable : ℕ :=
   Nat.rec (motive := fun _ ↦ ℕ) rowZero
     (fun c z ↦ Nat.force z fun z ↦ Nat.force (entry hopTable c) fun s ↦
       Nat.force (Nat.readField 11583 z (Nat.div s 23)) fun r ↦
         Nat.lor z (Nat.shiftLeft (hopRow (Nat.mod s 23) r) (Nat.mul 11583 (Nat.succ c)))) 99
 
-/-- The row recorded for the label `23 * c`, as `891` fields of width `13`: the first positions
-of the labels adjacent to it. -/
+/-- The row recorded for the label $`23 \cdot c`, as $`891` fields of width $`13`: the first
+positions of the labels adjacent to it. -/
 private noncomputable def row (c : ℕ) : ℕ :=
   Nat.force c (Nat.readField 11583 rowTable)
 
-/-- The two positions of each label named by the row `r`, as a bit mask: bits `k` and `k + 23`
-are set for every entry `k` of `r`. -/
+/-- The two positions of each label named by the row {lean}`r`, as a bit mask: bits $`k` and
+$`k + 23` are set for every entry $`k` of {lean}`r`. -/
 private noncomputable def rowMask (r : ℕ) : ℕ :=
   Nat.force r fun r ↦ Nat.rec (motive := fun _ ↦ ℕ) 0
     (fun j acc ↦ Nat.lor acc (Nat.shiftLeft 8388609 (Nat.readField 13 r j))) 891
 
-/-- The positions of the labels adjacent to the label `23 * c`, as a bit mask. -/
+/-- The positions of the labels adjacent to the label $`23 \cdot c`, as a bit mask. -/
 private noncomputable def adjMask (c : ℕ) : ℕ :=
   Nat.force c fun c ↦ rowMask (row c)
 
-/-- The mask of the fields of width `12` named by the entries of the row `r`: field `k` is
-`4095` for every entry `k` of `r`, and the other fields are zero. -/
+/-- The mask of the fields of width $`12` named by the entries of the row {lean}`r`: field $`k` is
+$`4095` for every entry $`k` of {lean}`r`, and the other fields are zero. -/
 private noncomputable def rowFieldMask (r : ℕ) : ℕ :=
   Nat.force r fun r ↦ Nat.rec (motive := fun _ ↦ ℕ) 0
     (fun j acc ↦ Nat.lor acc (Nat.shiftLeft 4095 (Nat.mul 12 (Nat.readField 13 r j)))) 891
 
-/-- The mask of the fields of width `12` at the first positions of the labels adjacent to the
-label `23 * c`. -/
+/-- The mask of the fields of width $`12` at the first positions of the labels adjacent to the
+label $`23 \cdot c`. -/
 private noncomputable def adjFieldMask (c : ℕ) : ℕ :=
   Nat.force c fun c ↦ rowFieldMask (row c)
 
-/-- The graph on the labels: the label `p`, of residue `i` modulo `23`, is adjacent to the label
-`q` when the bit `23 - i` positions after the first position of `q` is set in the mask of the
-label `p - i`. -/
+/-- The graph on the labels: the label {lean}`p`, of residue $`i` modulo $`23`, is adjacent to the
+label {lean}`q` when the bit $`23 - i` positions after the first position of {lean}`q` is set in the
+mask of the label $`p - i`. -/
 private noncomputable def adjLabel (p q : ℕ) : Bool :=
   !Nat.beq (Nat.land 1 (Nat.shiftRight (adjMask (Nat.div p 23))
     (Nat.add (firstPos q) (Nat.sub 23 (Nat.mod p 23))))) 0
 
 /-! ### The refinement tables -/
 
-/-- The value at the label `q` in the table `T`. -/
+/-- The value at the label {lean}`q` in the table {lean}`T`. -/
 private noncomputable def value (T q : ℕ) : ℕ :=
   Nat.readField 12 T (firstPos q)
 
-/-- The sum of the values in the table `T` at the labels adjacent to the label `q`, modulo
-`4095`. The table is shifted by the residue of `q`, masked by the fields of the row of the cycle
-of `q`, and the fields of the result are added up by reduction modulo `2 ^ 12 - 1`. -/
+/-- The sum of the values in the table {lean}`T` at the labels adjacent to the label {lean}`q`,
+modulo $`4095`. The table is shifted by the residue of {lean}`q`, masked by the fields of the row of
+the cycle of {lean}`q`, and the fields of the result are added up by reduction modulo $`2^{12} - 1`.
+-/
 private noncomputable def neighborSum (T q : ℕ) : ℕ :=
   Nat.mod (Nat.land (Nat.shiftRight T (Nat.mul 12 (Nat.mod q 23)))
     (adjFieldMask (Nat.div q 23))) 4095
 
-/-- One round of refinement: the table whose value at a label combines the value of `T` there
-with the sum of the values of `T` at the adjacent labels. -/
+/-- One round of refinement: the table whose value at a label combines the value of {lean}`T` there
+with the sum of the values of {lean}`T` at the adjacent labels. -/
 private noncomputable def stepTable (T : ℕ) : ℕ :=
   table 12 fun q ↦ Nat.add (Nat.mul (value T q) 31) (neighborSum T q)
 
-/-- The table `T` followed by the tables of `n` rounds of refinement. -/
+/-- The table $`T` followed by the tables of $`n` rounds of refinement. -/
 private noncomputable def refinements : ℕ → ℕ → List ℕ
   | 0, T => [T]
   | n + 1, T => T :: Nat.force (stepTable T) (refinements n)
 
-/-- The base points `0, 556, 11, 48, 62, 82, 13, 1`, along which the stabilizer chain is taken. -/
+/-- The base points $`0, 556, 11, 48, 62, 82, 13, 1`, along which the stabilizer chain is taken. -/
 private def seeds : List ℕ := [0, 556, 11, 48, 62, 82, 13, 1]
 
-/-- The sequence of the base points, continued by `0`. -/
+/-- The sequence of the base points, continued by $`0`. -/
 private def base (i : ℕ) : Fin 2300 :=
   Fin.ofNat 2300 (seeds.getD i 0)
 
-/-- The label of the base point `base j`. -/
+/-- The label of the base point {lean}`base j`. -/
 private noncomputable def baseLabel (j : ℕ) : ℕ :=
   entry labelTable (base j)
 
-/-- The relations of the label `q` to the first `ℓ` base points: bit `j` tells whether the label
-of `base j` is adjacent to `q`, and `256 * (j + 1)` is added when `q` is that label. -/
+/-- The relations of the label {lean}`q` to the first {lean}`ℓ` base points: bit $`j` tells whether
+the label of {name}`base` $`j` is adjacent to {lean}`q`, and $`256 \cdot (j + 1)` is added when
+{lean}`q` is that label. -/
 private noncomputable def profile (ℓ q : ℕ) : ℕ :=
   Nat.rec (motive := fun _ ↦ ℕ) 0
     (fun j acc ↦ Nat.add acc (Nat.add (cond (adjLabel (baseLabel j) q) (Nat.shiftLeft 1 j) 0)
       (cond (Nat.beq q (baseLabel j)) (Nat.mul 256 (Nat.succ j)) 0))) ℓ
 
-/-- The number of rounds of refinement used at level `ℓ`. -/
+/-- The number of rounds of refinement used at level {lean}`ℓ`. -/
 private def rounds (ℓ : ℕ) : ℕ :=
   [0, 0, 0, 3, 4, 3, 3, 3, 4].getD ℓ 0
 
-/-- The tables of level `ℓ`: the table of `profile ℓ` and its refinements. -/
+/-- The tables of level {lean}`ℓ`: the table of {lean}`profile ℓ` and its refinements. -/
 private noncomputable def tables (ℓ : ℕ) : List ℕ :=
   Nat.force ℓ fun ℓ ↦ Nat.force (table 12 (profile ℓ)) (refinements (rounds ℓ))
 
 /-! ### The certificate -/
 
-/-- The check that the generators `a` and `b` act on the label of the point `x` as `aLabelTable`
-and as the addition of `1` to the residue. -/
+/-- The check that the generators {name}`a` and {name}`b` act on the label of the point {lean}`x` as
+{name}`aLabelTable` and as the addition of $`1` to the residue. -/
 private noncomputable def labelCheck (x : ℕ) : Bool :=
   Nat.beq (entry labelTable (entry aTable x)) (entry aLabelTable (entry labelTable x)) &&
     Nat.beq (entry labelTable (entry bTable x)) (addResidue 1 (entry labelTable x))
 
-/-- The first positions of the labels, as a bit mask: the bits `46 * c + i` with `c < 100` and
-`i < 23`. -/
+/-- The first positions of the labels, as a bit mask: the bits $`46 \cdot c + i` with $`c < 100` and
+$`i < 23`. -/
 private noncomputable def firstMask : ℕ :=
   Nat.rec (motive := fun _ ↦ ℕ) 0
     (fun c acc ↦ Nat.lor acc (Nat.shiftLeft 8388607 (Nat.mul 46 c))) 100
 
-/-- The check that the entries of the row of the label `23 * c` are first positions of labels:
-bit `0` of the conjunction of `firstMask` shifted down by each of the entries is set. -/
+/-- The check that the entries of the row of the label $`23 \cdot c` are first positions of labels:
+bit $`0` of the conjunction of {name}`firstMask` shifted down by each of the entries is set. -/
 private noncomputable def canonCheck (c : ℕ) : Bool :=
   Nat.force (row c) fun r ↦ Nat.force firstMask fun m ↦
     !Nat.beq (Nat.land 1 (Nat.shiftRight (Nat.rec (motive := fun _ ↦ ℕ) 1
       (fun j acc ↦ Nat.land acc (Nat.shiftRight m (Nat.readField 13 r j))) 891) 0)) 0
 
-/-- The check that `aLabelTable` maps the labels adjacent to the label `p` to labels adjacent to
-the image of `p`: for every entry `k` of the row of the cycle of `p`, the image under `aPos` of
-the position `k + p % 23` names a bit of the mask of the cycle of the image of `p`, once it is
-moved on by the residue of that image. The bit is read as bit `0` of the shifted mask, and the
-conjunction of the shifted masks is accumulated. -/
+/-- The check that {name}`aLabelTable` maps the labels adjacent to the label {lean}`p` to labels
+adjacent to the image of {lean}`p`: for every entry $`k` of the row of the cycle of {lean}`p`, the
+image under {name}`aPos` of the position {forward_lean}`k + p % 23` names a bit of the mask of the
+cycle of the image of {lean}`p`, once it is moved on by the residue of that image. The bit is read
+as bit $`0` of the shifted mask, and the conjunction of the shifted masks is accumulated. -/
 private noncomputable def rowCheck (p : ℕ) : Bool :=
   Nat.force (row (Nat.div p 23)) fun r ↦ Nat.force (Nat.mod p 23) fun i ↦
     Nat.force (entry aLabelTable p) fun p' ↦ Nat.force (adjMask (Nat.div p' 23)) fun d ↦
@@ -476,24 +490,25 @@ private noncomputable def rowCheck (p : ℕ) : Bool :=
           (fun j acc ↦ Nat.land acc
             (Nat.shiftRight d (Nat.add (aPos (Nat.add (Nat.readField 13 r j) i)) u))) 891) 0)) 0
 
-/-- Whether the label `q` has the same value as the label of `base ℓ` in every table of level
-`ℓ`. -/
+/-- Whether the label {lean}`q` has the same value as the label of {lean}`base ℓ` in every table of
+level {lean}`ℓ`. -/
 private noncomputable def sameClass (ℓ q : ℕ) : Bool :=
   (tables ℓ).all fun T ↦ Nat.beq (value T q) (value T (baseLabel ℓ))
 
-/-- The bound for the `ℓ`-th basic orbit. -/
+/-- The bound for the {lean}`ℓ`-th basic orbit. -/
 private def classSize (ℓ : ℕ) : ℕ :=
   [2300, 1408, 567, 96, 10, 4, 3, 2].getD ℓ 0
 
-/-- A number below `2 ^ 19` computed from the values at the label `q` in the tables of level
-`8`. -/
+/-- A number below $`2^{19}` computed from the values at the label {lean}`q` in the tables of level
+$`8`. -/
 private noncomputable def key (q : ℕ) : ℕ :=
   Nat.mod ((tables 8).foldl (fun acc T ↦ Nat.add (Nat.mul acc 74) (value T q)) 0) 524288
 
-/-- The kernel-checked facts: the checks of the labels and of the rows hold at every point and
-the rows consist of first positions, the class of the label of `base ℓ` at level `ℓ` has
-`classSize ℓ` labels for `1 ≤ ℓ ≤ 7`, the points have distinct labels, and the labels have
-distinct keys. They are one declaration because they read the same computed rows. -/
+/-- The kernel-checked facts: the checks of the labels and of the rows hold at every point and the
+rows consist of first positions, the class of the label of $`\operatorname{base}(\mathcal{l})` at
+level $`\mathcal{l}` has $`\operatorname{classSize}(\mathcal{l})` labels for
+$`1 \le \mathcal{l} \le 7`, the points have distinct labels, and the labels have distinct keys. They
+are one declaration because they read the same computed rows. -/
 private theorem certificate :
     ((List.range 2300).all fun x ↦ labelCheck x && rowCheck x) = true ∧
       ((List.range 100).all canonCheck) = true ∧
@@ -528,7 +543,7 @@ private theorem firstPos_eq (q : ℕ) : firstPos q = 46 * (q / 23) + q % 23 :=
 private theorem labelAt_eq (k : ℕ) : labelAt k = 23 * (k / 46) + k % 46 % 23 :=
   rfl
 
-/-- The label of the point `x`. -/
+/-- The label of the point {lean}`x`. -/
 private noncomputable def label (x : Fin 2300) : ℕ :=
   entry labelTable x
 
@@ -539,14 +554,14 @@ private theorem labelCheck_eq_true (x : Fin 2300) : labelCheck x = true :=
   (Bool.and_eq_true_iff.mp
     (List.all_eq_true.mp certificate.1 x (List.mem_range.mpr x.isLt))).1
 
-/-- The generator `a` acts on the labels as `aLabelTable`. -/
+/-- The generator {name}`a` acts on the labels as {name}`aLabelTable`. -/
 private theorem label_a (x : Fin 2300) : label (a x) = entry aLabelTable (label x) := by
   have h := labelCheck_eq_true x
   simp only [labelCheck, Bool.and_eq_true, Nat.beq_eq] at h
   rw [label, coe_a_apply]
   exact h.1
 
-/-- The generator `b` adds `1` to the residue modulo `23` of every label. -/
+/-- The generator {name}`b` adds $`1` to the residue modulo $`23` of every label. -/
 private theorem label_b (x : Fin 2300) : label (b x) = addResidue 1 (label x) := by
   have h := labelCheck_eq_true x
   simp only [labelCheck, Bool.and_eq_true, Nat.beq_eq] at h
@@ -560,7 +575,7 @@ private theorem label_injective : Function.Injective label := by
   exact Fin.ext (List.inj_on_of_nodup_map hnodup (List.mem_range.mpr x.isLt)
     (List.mem_range.mpr y.isLt) h)
 
-/-- The labelling, as a permutation of `Fin 2300`: an injective map of a finite type to itself
+/-- The labelling, as a permutation of {lean}`Fin 2300`: an injective map of a finite type to itself
 is bijective. -/
 private noncomputable def labelEquiv : Fin 2300 ≃ Fin 2300 :=
   Equiv.ofBijective (fun x ↦ ⟨label x, label_lt x⟩)
@@ -574,7 +589,7 @@ private theorem sum_range_eq_sum_label (F : ℕ → ℕ) :
 
 /-! ### The rows and the graph on the labels -/
 
-/-- The bits of `firstMask` are first positions of labels. -/
+/-- The bits of {name}`firstMask` are first positions of labels. -/
 private theorem lt_of_testBit_firstMask {m : ℕ} (h : firstMask.testBit m = true) :
     m < 4600 ∧ m % 46 < 23 := by
   rw [firstMask, Nat.testBit_rec_lor] at h
@@ -595,7 +610,8 @@ private theorem readField_row_lt {c j : ℕ} (hc : c < 100) (hj : j < 891) :
   rw [Nat.shiftRight_eq', Nat.testBit_shiftRight, Nat.add_zero] at hbit
   exact lt_of_testBit_firstMask hbit
 
-/-- The bits of the mask of the label `23 * c` are the two positions of each entry of its row. -/
+/-- The bits of the mask of the label $`23 \cdot c` are the two positions of each entry of its row.
+-/
 private theorem testBit_adjMask (c m : ℕ) :
     (adjMask c).testBit m = true ↔
       ∃ j < 891, Nat.readField 13 (row c) j = m ∨ Nat.readField 13 (row c) j + 23 = m := by
@@ -613,8 +629,8 @@ private theorem adjLabel_eq (p q : ℕ) :
   -- the two sides differ only in that `adjLabel` calls the functions behind `/`, `%`, `+`, `-`
   rfl
 
-/-- The labels adjacent to the label `p` are the labels at the positions named by the entries of
-the row of the cycle of `p`, moved on by the residue of `p`. -/
+/-- The labels adjacent to the label {lean}`p` are the labels at the positions named by the entries
+of the row of the cycle of {lean}`p`, moved on by the residue of {lean}`p`. -/
 private theorem adjLabel_iff (p q : ℕ) :
     adjLabel p q = true ↔ ∃ j < 891, Nat.readField 13 (row (p / 23)) j + p % 23 = firstPos q ∨
       Nat.readField 13 (row (p / 23)) j + p % 23 = firstPos q + 23 := by
@@ -631,21 +647,22 @@ private theorem adjLabel_iff_labelAt {p : ℕ} (hp : p < 2300) (q : ℕ) :
   rw [labelAt_eq, firstPos_eq]
   omega
 
-/-- The fields of `table w h`. -/
+/-- The fields of {lean}`table w h`. -/
 private theorem bitField_table (w : ℕ) (h : ℕ → ℕ) (k : ℕ) :
     Nat.bitField w (table w h) k = if k < 4600 then h (labelAt k) % 2 ^ w else 0 := by
   rw [table, Nat.bitField_packBitFields, Nat.bitField_zero]
   simp [Nat.mod_lt _ (Nat.two_pow_pos w)]
 
-/-- The image under `aPos` of a position is the first position of the image under `aLabelTable`
-of its label. -/
+/-- The image under {name}`aPos` of a position is the first position of the image under
+{name}`aLabelTable` of its label. -/
 private theorem aPos_eq {k : ℕ} (hk : k < 4600) :
     aPos k = firstPos (entry aLabelTable (labelAt k)) := by
   rw [aPos, Nat.force_eq, Nat.readField_eq_bitField, aPosTable, bitField_table, ite_eq_left hk]
   have := entry_lt aLabelTable (labelAt k)
   exact Nat.mod_eq_of_lt (by rw [firstPos_eq]; omega)
 
-/-- The fact checked by `rowCheck` at the label `p` and the entry `j` of its row. -/
+/-- The fact checked by {name}`rowCheck` at the label {lean}`p` and the entry {lean}`j` of its row.
+-/
 private theorem testBit_adjMask_aPos {p : ℕ} (hp : p < 2300) {j : ℕ} (hj : j < 891) :
     (adjMask (entry aLabelTable p / 23)).testBit
       (aPos (Nat.readField 13 (row (p / 23)) j + p % 23) +
@@ -659,7 +676,7 @@ private theorem testBit_adjMask_aPos {p : ℕ} (hp : p < 2300) {j : ℕ} (hj : j
   -- `rowCheck` calls the functions behind `/`, `%`, `+`, `-`, which is all that differs
   exact hbit
 
-/-- The table `aLabelTable` maps adjacent labels to adjacent labels. -/
+/-- The table {name}`aLabelTable` maps adjacent labels to adjacent labels. -/
 private theorem adjLabel_aLabel {p q : ℕ} (hp : p < 2300) (hq : q < 2300)
     (h : adjLabel p q = true) :
     adjLabel (entry aLabelTable p) (entry aLabelTable q) = true := by
@@ -674,7 +691,7 @@ private theorem adjLabel_aLabel {p q : ℕ} (hp : p < 2300) (hq : q < 2300)
 
 /-! ### The invariant graph -/
 
-/-- The graph on the `2300` points that the model preserves: two points are adjacent when their
+/-- The graph on the $`2300` points that the model preserves: two points are adjacent when their
 labels are. -/
 private noncomputable def adj (x y : Fin 2300) : Bool :=
   adjLabel (label x) (label y)
@@ -695,7 +712,7 @@ private theorem adj_a_of_adj {x y : Fin 2300} (h : adj x y = true) : adj (a x) (
   rw [adj, label_a, label_a]
   exact adjLabel_aLabel (label_lt x) (label_lt y) h
 
-/-- The generator `a` permutes finitely many points, so it preserves a graph that it maps into
+/-- The generator {name}`a` permutes finitely many points, so it preserves a graph that it maps into
 itself. -/
 private theorem adj_a (x y : Fin 2300) : adj (a x) (a y) = adj x y :=
   Bool.eq_iff_iff.mpr (a.rel_apply_iff_of_imp (R := fun x y ↦ adj x y = true)
@@ -733,8 +750,8 @@ private theorem value_table (h : ℕ → ℕ) {q : ℕ} (hq : q < 2300) :
   -- `2 ^ 12` is the numeral `4096`
   rfl
 
-/-- Whether `k` is an entry of the row of the label `23 * c`, read from the mask
-`adjFieldMask c`. -/
+/-- Whether {lean}`k` is an entry of the row of the label $`23 \cdot c`, read from the mask
+{lean}`adjFieldMask c`. -/
 private noncomputable def isEntry (c k : ℕ) : Bool :=
   (adjFieldMask c).testBit (12 * k)
 
@@ -752,7 +769,7 @@ private theorem isEntry_iff (c k : ℕ) :
     isEntry c k = true ↔ ∃ j < 891, Nat.readField 13 (row c) j = k := by
   rw [isEntry, testBit_adjFieldMask, Nat.mul_div_cancel_left k (by norm_num)]
 
-/-- The fields of the mask of the label `23 * c`. -/
+/-- The fields of the mask of the label $`23 \cdot c`. -/
 private theorem bitField_adjFieldMask (c k : ℕ) :
     Nat.bitField 12 (adjFieldMask c) k = if isEntry c k then 4095 else 0 := by
   apply Nat.eq_of_testBit_eq
@@ -773,9 +790,9 @@ private theorem lt_of_isEntry {c k : ℕ} (hc : c < 100) (h : isEntry c k = true
   obtain ⟨j, hj, rfl⟩ := (isEntry_iff c k).mp h
   exact readField_row_lt hc hj
 
-/-- The fields of the table of a function on the labels, shifted by `i` fields and masked by the
-fields of the row of the label `23 * c`: at an entry `k` of the row, the value of the function
-at the label at the position `i + k`. -/
+/-- The fields of the table of a function on the labels, shifted by {lean}`i` fields and masked by
+the fields of the row of the label $`23 \cdot c`: at an entry {lean}`k` of the row, the value of the
+function at the label at the position $`i + k`. -/
 private theorem bitField_table_div_and_adjFieldMask (h : ℕ → ℕ) {c i : ℕ} (hc : c < 100)
     (hi : i < 23) (k : ℕ) :
     Nat.bitField 12 (table 12 h / 2 ^ (12 * i) &&& adjFieldMask c) k =
@@ -788,9 +805,9 @@ private theorem bitField_table_div_and_adjFieldMask (h : ℕ → ℕ) {c i : ℕ
     exact Nat.mod_mod _ _
   · rw [ite_eq_right h1, ite_eq_right h1, Nat.and_zero]
 
-/-- A sum over the entries of the row of the cycle of the label `p`, of a function of the label
-at the position of the entry moved on by the residue of `p`, is the sum of the function over the
-labels adjacent to `p`. -/
+/-- A sum over the entries of the row of the cycle of the label {lean}`p`, of a function of the
+label at the position of the entry moved on by the residue of {lean}`p`, is the sum of the function
+over the labels adjacent to {lean}`p`. -/
 private theorem sum_isEntry_eq_sum_adjLabel (F : ℕ → ℕ) {p : ℕ} (hp : p < 2300) :
     ∑ k ∈ Finset.range 4600, (if isEntry (p / 23) k then F (labelAt (p % 23 + k)) else 0) =
       ∑ q ∈ Finset.range 2300, if adjLabel p q then F q else 0 := by
@@ -826,8 +843,8 @@ private theorem sum_isEntry_eq_sum_adjLabel (F : ℕ → ℕ) {p : ℕ} (hp : p 
     simp only [labelAt_eq, firstPos_eq]
     omega
 
-/-- The sum computed by `neighborSum` in the table of a function on the labels is the sum of the
-values of the function at the labels adjacent to the given one. -/
+/-- The sum computed by {name}`neighborSum` in the table of a function on the labels is the sum of
+the values of the function at the labels adjacent to the given one. -/
 private theorem neighborSum_table (h : ℕ → ℕ) {p : ℕ} (hp : p < 2300) :
     neighborSum (table 12 h) p =
       (∑ q ∈ Finset.range 2300, if adjLabel p q then h q % 4096 else 0) % 4095 := by
@@ -850,14 +867,14 @@ private theorem neighborSum_table (h : ℕ → ℕ) {p : ℕ} (hp : p < 2300) :
   -- `2 ^ 12 - 1` is the numeral `4095`
   rfl
 
-/-- A table is invariant at level `ℓ` when it is the table of a function on the labels that the
-`ℓ`-th member of the stabilizer chain along the base points preserves. -/
+/-- A table is invariant at level {lean}`ℓ` when it is the table of a function on the labels that
+the {lean}`ℓ`-th member of the stabilizer chain along the base points preserves. -/
 private def IsInvariant (ℓ T : ℕ) : Prop :=
   ∃ h : ℕ → ℕ, T = table 12 h ∧
     ∀ g ∈ Co2.stabilizerChain base ℓ, ∀ x : Fin 2300, h (label (g x)) = h (label x)
 
-/-- An element of the `ℓ`-th member of the stabilizer chain preserves the values in a table that
-is invariant at level `ℓ`. -/
+/-- An element of the {lean}`ℓ`-th member of the stabilizer chain preserves the values in a table
+that is invariant at level {lean}`ℓ`. -/
 private theorem IsInvariant.value_apply {ℓ T : ℕ} (hT : IsInvariant ℓ T)
     {g : Equiv.Perm (Fin 2300)} (hg : g ∈ Co2.stabilizerChain base ℓ) (x : Fin 2300) :
     value T (label (g x)) = value T (label x) := by
@@ -888,8 +905,8 @@ private theorem isInvariant_of_mem_refinements {ℓ : ℕ} (n : ℕ) {T : ℕ} (
 private theorem baseLabel_eq (j : ℕ) : baseLabel j = label (base j) :=
   rfl
 
-/-- The profile of level `ℓ` is preserved by the `ℓ`-th member of the stabilizer chain, whose
-elements fix the first `ℓ` base points. -/
+/-- The profile of level {lean}`ℓ` is preserved by the {lean}`ℓ`-th member of the stabilizer chain,
+whose elements fix the first {lean}`ℓ` base points. -/
 private theorem profile_apply {ℓ : ℕ} {g : Equiv.Perm (Fin 2300)}
     (hg : g ∈ Co2.stabilizerChain base ℓ) (x : Fin 2300) :
     profile ℓ (label (g x)) = profile ℓ (label x) := by
@@ -915,15 +932,15 @@ private theorem profile_apply {ℓ : ℕ} {g : Equiv.Perm (Fin 2300)}
       rw [ih (by omega), hadj, hbeq]
   exact key ℓ le_rfl
 
-/-- Every table of level `ℓ` is invariant at level `ℓ`. -/
+/-- Every table of level {lean}`ℓ` is invariant at level {lean}`ℓ`. -/
 private theorem isInvariant_of_mem_tables {ℓ T : ℕ} (hT : T ∈ tables ℓ) : IsInvariant ℓ T := by
   rw [tables, Nat.force_eq, Nat.force_eq] at hT
   exact isInvariant_of_mem_refinements _ ⟨profile ℓ, rfl, fun g hg x ↦ profile_apply hg x⟩ T hT
 
 /-! ### The basic orbits -/
 
-/-- The `ℓ`-th basic orbit is mapped by the labelling into the class of the label of `base ℓ`,
-so it has at most `classSize ℓ` points. -/
+/-- The {lean}`ℓ`-th basic orbit is mapped by the labelling into the class of the label of
+{lean}`base ℓ`, so it has at most {lean}`classSize ℓ` points. -/
 private theorem ncard_orbit_le {ℓ : ℕ} (h1 : 1 ≤ ℓ) (h8 : ℓ < 8) :
     (orbit (Co2.stabilizerChain base ℓ) (base ℓ)).ncard ≤ classSize ℓ := by
   have hc := List.all_eq_true.mp certificate.2.2.1 (ℓ - 1) (List.mem_range.mpr (by omega))
@@ -955,8 +972,8 @@ private theorem stabilizerChain_eight_eq_bot : Co2.stabilizerChain base 8 = ⊥ 
 
 end Co2
 
-/-- The permutation model of the second Conway group on `2300` points has order
-`42305421312000 = 2300 * 1408 * 567 * 96 * 10 * 4 * 3 * 2`. -/
+/-- The permutation model of the second Conway group on $`2300` points has order
+$`42305421312000 = 2300 \cdot 1408 \cdot 567 \cdot 96 \cdot 10 \cdot 4 \cdot 3 \cdot 2`. -/
 theorem card_Co2 : Nat.card Co2 = 42305421312000 := by
   refine le_antisymm ?_ le_natCard_Co2
   rw [← Co2.prod_ncard_orbit_stabilizerChain_eq_card Co2.base Co2.stabilizerChain_eight_eq_bot]

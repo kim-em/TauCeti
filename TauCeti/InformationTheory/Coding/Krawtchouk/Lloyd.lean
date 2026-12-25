@@ -16,50 +16,53 @@ import Mathlib.Data.Matrix.Mul
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.InformationTheory.Coding.Krawtchouk.Kernel
 import TauCeti.InformationTheory.Hamming.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lloyd's theorem for perfect codes in Hamming space
 
-A perfect code of radius `t` in the Hamming scheme `H(n, q)` is a `{0, …, t}`-perfect set of the
-Hamming classes `TauCeti.hammingRel` (`TauCeti.isPerfectSet_hammingRel_iff`): every word is within
-distance `t` of exactly one codeword. Lloyd's theorem says that the Lloyd polynomial
-`Ψ_t(j) = ∑_(i ≤ t) K_i(j)`, a sum of Krawtchouk values, vanishes at every index `j ≥ 1` at which
-the Krawtchouk transform `∑_i A_i K_j(i)` of the distance distribution of the code is nonzero, and
-that, when `t ≤ n` and `q ≥ 2`, there are at least `t` such indices among `1, …, n`. It is the
-classical obstruction to the existence of perfect codes.
+A perfect code of radius $`t` in the Hamming scheme $`H(n, q)` is a $`\{0, \ldots, t\}`-perfect set
+of the Hamming classes {name}`TauCeti.hammingRel` ({name}`TauCeti.isPerfectSet_hammingRel_iff`):
+every word is within distance $`t` of exactly one codeword. Lloyd's theorem says that the Lloyd
+polynomial $`\Psi_t(j) = \sum_{i \le t} K_i(j)`, a sum of Krawtchouk values, vanishes at every index
+$`j \ge 1` at which the Krawtchouk transform $`\sum_i A_i K_j(i)` of the distance distribution of
+the code is nonzero, and that, when $`t \le n` and $`q \ge 2`, there are at least $`t` such indices
+among $`1, \ldots, n`. It is the classical obstruction to the existence of perfect codes.
 
-The matrix `(K_j(d(x, y)))_(x, y)` of the Krawtchouk kernel is `q ^ n` times the primitive
-idempotent `E_j` of the Hamming scheme. We do not use the idempotents themselves, only the
-identities they satisfy, proved in `Krawtchouk/Kernel.lean` from the generating function of the
-Krawtchouk values:
+The matrix $`(K_j(d(x, y)))_{x, y}` of the Krawtchouk kernel is $`q^n` times the primitive
+idempotent $`E_j` of the Hamming scheme. We do not use the idempotents themselves, only the
+identities they satisfy, proved in {module}`TauCeti.InformationTheory.Coding.Krawtchouk.Kernel` from
+the generating function of the Krawtchouk values:
 
 * the Hamming spheres act on the kernel by scalars,
-  `∑_(d(z, y) = i) K_j(d(x, z)) = K_i(j) K_j(d(x, y))`
-  (`TauCeti.sum_filter_hammingDist_eq_krawtchouk`), so the Hamming balls act by the Lloyd
-  polynomial (`TauCeti.sum_filter_hammingDist_le_eq_krawtchouk`);
+  $`\sum_{d(z, y) = i} K_j(d(x, z)) = K_i(j) K_j(d(x, y))`
+  ({name}`TauCeti.sum_filter_hammingDist_eq_krawtchouk`), so the Hamming balls act by the Lloyd
+  polynomial ({name}`TauCeti.sum_filter_hammingDist_le_eq_krawtchouk`);
 * the kernels of positive degree have zero row sums
-  (`TauCeti.sum_krawtchouk_hammingDist_eq_zero`), and the kernels of all degrees sum to `q ^ n`
-  times the identity (`TauCeti.sum_range_krawtchouk_hammingDist`);
+  ({name}`TauCeti.sum_krawtchouk_hammingDist_eq_zero`), and the kernels of all degrees sum to $`q^n`
+  times the identity ({name}`TauCeti.sum_range_krawtchouk_hammingDist`);
 * by positive semidefiniteness, a vanishing transform kills the projection of the characteristic
-  vector of the code (`TauCeti.sum_krawtchouk_hammingDist_eq_zero_of_sum_sum_eq_zero`).
+  vector of the code ({name}`TauCeti.sum_krawtchouk_hammingDist_eq_zero_of_sum_sum_eq_zero`).
 
-For the count, if fewer than `t` indices had a nonzero transform, a monic polynomial of degree
-`s < t` in the adjacency matrix of the Hamming graph, vanishing at their eigenvalues `K_1(j)`,
+For the count, if fewer than $`t` indices had a nonzero transform, a monic polynomial of degree
+$`s < t` in the adjacency matrix of the Hamming graph, vanishing at their eigenvalues $`K_1(j)`,
 would map the characteristic vector of the code to a constant vector. Counting walks, its value is
-positive at a word at distance `s` from a codeword and zero at a word at distance `s + 1`.
+positive at a word at distance $`s` from a codeword and zero at a word at distance $`s + 1`.
 
 ## Main results
 
-* `TauCeti.sum_krawtchouk_eq_zero_of_isPerfect`: **Lloyd's theorem**, the Lloyd polynomial of a
-  perfect code of radius `t` vanishes at every `j ≥ 1` with nonzero transform.
-* `TauCeti.card_lloyd_zeros_of_isPerfect`: for `t ≤ n` and `q ≥ 2`, at least `t` indices
-  `1 ≤ j ≤ n` have nonzero transform, and hence the Lloyd polynomial has at least `t` zeros
-  among `1, …, n`.
+* {forward}`TauCeti.sum_krawtchouk_eq_zero_of_isPerfect`: *Lloyd's theorem*, the Lloyd polynomial of
+  a perfect code of radius $`t` vanishes at every $`j \ge 1` with nonzero transform.
+* {forward}`TauCeti.card_lloyd_zeros_of_isPerfect`: for $`t \le n` and $`q \ge 2`, at least $`t`
+  indices $`1 \le j \le n` have nonzero transform, and hence the Lloyd polynomial has at least $`t`
+  zeros among $`1, \ldots, n`.
 
 ## References
 
-* S. P. Lloyd, *Binary block coding*, Bell System Tech. J. 36 (1957), 517–535.
-* A. E. Brouwer, A. M. Cohen, A. Neumaier, *Distance-Regular Graphs*, Ergebnisse der Mathematik
+* S. P. Lloyd, _Binary block coding_, Bell System Tech. J. 36 (1957), 517–535.
+* A. E. Brouwer, A. M. Cohen, A. Neumaier, _Distance-Regular Graphs_, Ergebnisse der Mathematik
   und ihrer Grenzgebiete (3) 18, Springer, 1989, §2.5, Corollary 2.5.4 and Proposition 2.5.5,
   p. 56.
 -/
@@ -72,10 +75,10 @@ namespace TauCeti
 
 variable {ι α : Type*} [Fintype ι] [Fintype α] [DecidableEq α]
 
-/-- **Lloyd's theorem for perfect codes in Hamming space.** Let `C` be a perfect code of radius
-`t` in `H(n, q)`, and let `j ≥ 1` be such that the Krawtchouk transform `∑_i A_i K_j(i)` of the
-distance distribution of `C` is nonzero. Then the Lloyd polynomial `Ψ_t = ∑_(i ≤ t) K_i`
-vanishes at `j`. -/
+/-- *Lloyd's theorem for perfect codes in Hamming space.* Let {lean}`C` be a perfect code of radius
+{lean}`t` in $`H(n, q)`, and let $`j \ge 1` be such that the Krawtchouk transform
+$`\sum_i A_i K_j(i)` of the distance distribution of {lean}`C` is nonzero. Then the Lloyd polynomial
+$`\Psi_t = \sum_{i \le t} K_i` vanishes at {lean}`j`. -/
 theorem sum_krawtchouk_eq_zero_of_isPerfect {C : Finset (ι → α)} {t : ℕ}
     (hC : IsPerfectSet hammingRel {i | (i : ℕ) ≤ t} C) {j : ℕ} (hj : 1 ≤ j)
     (htr : ∑ i ∈ range (Fintype.card ι + 1), (C.distanceDistribution i : ℤ) *
@@ -109,16 +112,16 @@ open Matrix Polynomial
 
 variable [DecidableEq ι]
 
-/-- The integer matrix of the Krawtchouk kernel of degree `k` on the words. -/
+/-- The integer matrix of the Krawtchouk kernel of degree {lean}`k` on the words. -/
 private def kernelMat (k : ℕ) : Matrix (ι → α) (ι → α) ℤ :=
   Matrix.of fun x y ↦ krawtchouk (Fintype.card α) (Fintype.card ι) k (hammingDist x y)
 
-/-- The adjacency matrix of the Hamming graph: the integer matrix of the words at distance `1`. -/
+/-- The adjacency matrix of the Hamming graph: the integer matrix of the words at distance $`1`. -/
 private def adjOne : Matrix (ι → α) (ι → α) ℤ :=
   Matrix.of fun x y ↦ if hammingDist x y = 1 then 1 else 0
 
-/-- The adjacency matrix of the Hamming graph acts on the Krawtchouk kernel of degree `k` as the
-scalar `K_1(k)`. -/
+/-- The adjacency matrix of the Hamming graph acts on the Krawtchouk kernel of degree {lean}`k` as
+the scalar $`K_1(k)`. -/
 private theorem kernelMat_mul_adjOne (k : ℕ) :
     kernelMat (ι := ι) (α := α) k * adjOne =
       krawtchouk (Fintype.card α) (Fintype.card ι) 1 k • kernelMat k := by
@@ -127,8 +130,8 @@ private theorem kernelMat_mul_adjOne (k : ℕ) :
     ← sum_filter_hammingDist_eq_krawtchouk 1 k x y, sum_filter]
   simp only [Matrix.of_apply, mul_ite, mul_one, mul_zero]
 
-/-- A polynomial in the adjacency matrix acts on the Krawtchouk kernel of degree `k` as its value
-at `K_1(k)`. -/
+/-- A polynomial in the adjacency matrix acts on the Krawtchouk kernel of degree {lean}`k` as its
+value at $`K_1(k)`. -/
 private theorem kernelMat_mul_aeval_adjOne (k : ℕ) (P : ℤ[X]) :
     kernelMat (ι := ι) (α := α) k * aeval adjOne P =
       P.eval (krawtchouk (Fintype.card α) (Fintype.card ι) 1 k) • kernelMat k := by
@@ -142,8 +145,8 @@ private theorem kernelMat_mul_aeval_adjOne (k : ℕ) (P : ℤ[X]) :
   simp only [aeval_eq_sum_range, eval_eq_sum_range, mul_sum, Matrix.mul_smul, hpow, smul_smul,
     sum_smul]
 
-/-- A power `A ^ m` of the adjacency matrix vanishes on the pairs of words at distance more
-than `m`, as no walk of length `m` joins them. -/
+/-- A power $`A^m` of the adjacency matrix vanishes on the pairs of words at distance more
+than {lean}`m`, as no walk of length {lean}`m` joins them. -/
 private theorem adjOne_pow_apply_eq_zero :
     ∀ (m : ℕ) (x y : ι → α), m < hammingDist x y → (adjOne (α := α) ^ m) x y = 0
   | 0, x, y, h => by
@@ -156,7 +159,7 @@ private theorem adjOne_pow_apply_eq_zero :
       rw [adjOne_pow_apply_eq_zero m z y (by omega), mul_zero]
     · simp [adjOne, hxz]
 
-/-- A power `A ^ m` of the adjacency matrix is positive on the pairs of words at distance `m`,
+/-- A power $`A^m` of the adjacency matrix is positive on the pairs of words at distance {lean}`m`,
 which are joined by a geodesic. -/
 private theorem adjOne_pow_apply_pos :
     ∀ (m : ℕ) (x y : ι → α), hammingDist x y = m → 0 < (adjOne (α := α) ^ m) x y
@@ -175,16 +178,16 @@ private theorem adjOne_pow_apply_pos :
     simp only [adjOne, Matrix.of_apply, h1, ite_true, one_mul]
     exact adjOne_pow_apply_pos m _ y (by omega)
 
-/-- A polynomial of degree `s` in the adjacency matrix vanishes on the pairs of words at distance
-more than `s`. -/
+/-- A polynomial of degree $`s` in the adjacency matrix vanishes on the pairs of words at distance
+more than $`s`. -/
 private theorem aeval_adjOne_apply_eq_zero {P : ℤ[X]} {x y : ι → α}
     (h : P.natDegree < hammingDist x y) : aeval (adjOne (α := α)) P x y = 0 := by
   rw [aeval_eq_sum_range, Matrix.sum_apply]
   refine sum_eq_zero fun i hi ↦ ?_
   rw [Matrix.smul_apply, adjOne_pow_apply_eq_zero i x y (by rw [mem_range] at hi; omega), smul_zero]
 
-/-- A monic polynomial of degree `s` in the adjacency matrix is positive on the pairs of words at
-distance `s`. -/
+/-- A monic polynomial of degree $`s` in the adjacency matrix is positive on the pairs of words at
+distance $`s`. -/
 private theorem aeval_adjOne_apply_pos {P : ℤ[X]} (hP : P.Monic) {x y : ι → α}
     (h : hammingDist x y = P.natDegree) : 0 < aeval (adjOne (α := α)) P x y := by
   rw [aeval_eq_sum_range, Matrix.sum_apply, sum_range_succ, hP.coeff_natDegree, one_smul,
@@ -196,8 +199,8 @@ private theorem aeval_adjOne_apply_pos {P : ℤ[X]} (hP : P.Monic) {x y : ι →
 end Walks
 
 open Matrix in
-/-- A vector all of whose projections of positive degree vanish is constant: `q ^ n h(x)` is the
-sum of the entries of `h`. -/
+/-- A vector all of whose projections of positive degree vanish is constant: $`q^n h(x)` is the
+sum of the entries of {lean}`h`. -/
 private theorem pow_mul_eq_sum_of_kernelMat_mulVec_eq_zero [DecidableEq ι] {h : (ι → α) → ℤ}
     (hproj : ∀ k, 1 ≤ k → k ≤ Fintype.card ι → ∀ x, (kernelMat k *ᵥ h) x = 0) (x : ι → α) :
     (Fintype.card α : ℤ) ^ Fintype.card ι * h x = ∑ z, h z := by
@@ -212,10 +215,10 @@ private theorem pow_mul_eq_sum_of_kernelMat_mulVec_eq_zero [DecidableEq ι] {h :
   simp [kernelMat, mulVec, dotProduct]
 
 open Polynomial in
-/-- For a perfect code `C` of radius `t ≤ n` and a monic polynomial `P` of degree less than `t`,
-the vector `x ↦ ∑_(c ∈ C) P(A)_(x, c)` is positive at a word at distance `deg P` from a codeword
-and zero at a word at distance `deg P + 1` from it, which are both farther than `t` from every
-other codeword. -/
+/-- For a perfect code {name}`C` of radius $`t \le n` and a monic polynomial {lean}`P` of degree
+less than {lean}`t`, the vector $`x \mapsto \sum_{c \in C} P(A)_{x, c}` is positive at a word at
+distance $`\deg P` from a codeword and zero at a word at distance $`\deg P + 1` from it, which are
+both farther than {lean}`t` from every other codeword. -/
 private theorem exists_sum_aeval_adjOne_apply_pos_and_eq_zero [DecidableEq ι] [Nontrivial α]
     {C : Finset (ι → α)} {t : ℕ} (hC : IsPerfectSet hammingRel {i | (i : ℕ) ≤ t} C) {P : ℤ[X]}
     (hPm : P.Monic) (hPt : P.natDegree < t) (ht : t ≤ Fintype.card ι) :
@@ -240,8 +243,9 @@ private theorem exists_sum_aeval_adjOne_apply_pos_and_eq_zero [DecidableEq ι] [
       omega
 
 open Matrix Polynomial in
-/-- For a perfect code of radius `t ≤ n` in `H(n, q)`, `q ≥ 2`, at least `t` indices
-`1 ≤ j ≤ n` have nonzero Krawtchouk transform `∑_i A_i K_j(i)` of the distance distribution. -/
+/-- For a perfect code of radius $`t \le n` in $`H(n, q)`, $`q \ge 2`, at least {lean}`t` indices
+$`1 \le j \le n` have nonzero Krawtchouk transform $`\sum_i A_i K_j(i)` of the distance
+distribution. -/
 private theorem le_card_krawtchouk_transform_ne_zero_of_isPerfect [Nontrivial α]
     {C : Finset (ι → α)} {t : ℕ} (hC : IsPerfectSet hammingRel {i | (i : ℕ) ≤ t} C)
     (ht : t ≤ Fintype.card ι) :
@@ -282,10 +286,10 @@ private theorem le_card_krawtchouk_transform_ne_zero_of_isPerfect [Nontrivial α
   rw [hzero, mul_zero] at this
   exact (mul_pos (pow_pos (by exact_mod_cast Fintype.card_pos) _) hpos).ne' this
 
-/-- **The zeros of the Lloyd polynomial.** For a perfect code of radius `t ≤ n` in `H(n, q)`,
-`q ≥ 2`, at least `t` indices `1 ≤ j ≤ n` have nonzero Krawtchouk transform of the distance
-distribution, and the Lloyd polynomial `Ψ_t = ∑_(i ≤ t) K_i` has at least `t` zeros among
-`1, …, n`. -/
+/-- *The zeros of the Lloyd polynomial.* For a perfect code of radius $`t \le n` in $`H(n, q)`,
+$`q \ge 2`, at least {lean}`t` indices $`1 \le j \le n` have nonzero Krawtchouk transform of the
+distance distribution, and the Lloyd polynomial $`\Psi_t = \sum_{i \le t} K_i` has at least
+{lean}`t` zeros among $`1, \ldots, n`. -/
 theorem card_lloyd_zeros_of_isPerfect [Nontrivial α] {C : Finset (ι → α)} {t : ℕ}
     (hC : IsPerfectSet hammingRel {i | (i : ℕ) ≤ t} C) (ht : t ≤ Fintype.card ι) :
     t ≤ #{j ∈ Icc 1 (Fintype.card ι) | ∑ i ∈ range (Fintype.card ι + 1),

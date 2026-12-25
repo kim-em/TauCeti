@@ -10,49 +10,54 @@ public import TauCeti.GroupTheory.FreeGroup.Nielsen.PositiveOrbit
 public import TauCeti.GroupTheory.SpecificGroups.Dihedral.GeneratingPair
 import Mathlib.Data.Nat.Totient
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coarse Nielsen orbits of odd dihedral groups
 
-Let `n` be odd. This file computes the coarse Nielsen orbits of pairs of elements of
-`DihedralGroup n` that are not both rotations, in particular of its generating pairs: the images of
-the positive Nielsen orbits in the orbit space of simultaneous conjugation and of
-`γ₋ᵢ : (u, v) ↦ (u⁻¹, v⁻¹)` (`TauCeti.coarseNielsenOrbit`).
+Let $`n` be odd. This file computes the coarse Nielsen orbits of pairs of elements of
+{forward_lean}`DihedralGroup n` that are not both rotations, in particular of its generating pairs:
+the images of the positive Nielsen orbits in the orbit space of simultaneous conjugation and of
+$`\gamma_{-i} : (u, v) \mapsto (u^{-1}, v^{-1})` ({name}`TauCeti.coarseNielsenOrbit`).
 
-Simultaneous conjugation by rotations moves a reflection `sr b` to every `sr (b - 2 * m)`, which
-for odd `n` is every reflection. So every such pair is, up to simultaneous conjugation, one of
-`(r c, sr 0)`, `(sr c, sr 0)` and `(sr 0, r c)`, and replacing `c` by `-c` does not change the
-class. The two positive Nielsen moves permute these three classes for a fixed `c`, and the
-commutator `r (± 2 * c)` remembers `±c`. Hence:
+Simultaneous conjugation by rotations moves a reflection $`\operatorname{sr}(b)` to every
+$`\operatorname{sr}(b - 2 \cdot m)`, which for odd $`n` is every reflection. So every such pair is,
+up to simultaneous conjugation, one of $`(r(c), \operatorname{sr}(0))`,
+$`(\operatorname{sr}(c), \operatorname{sr}(0))` and $`(\operatorname{sr}(0), r(c))`, and replacing
+$`c` by $`-c` does not change the class. The two positive Nielsen moves permute these three classes
+for a fixed $`c`, and the commutator $`r(\pm 2 \cdot c)` remembers $`\pm c`. Hence:
 
 * the coarse Nielsen orbit of such a pair consists of exactly three classes;
 * two such pairs have the same coarse Nielsen orbit exactly when their commutators are conjugate;
-* the generating pairs of `DihedralGroup n` fall into `φ(n) / 2` coarse Nielsen orbits for
-  `n ≠ 1`, one for each pair `±c` of units of `ZMod n`.
+* the generating pairs of {forward_lean}`DihedralGroup n` fall into $`\varphi(n) / 2` coarse Nielsen
+  orbits for $`n \ne 1`, one for each pair $`\pm c` of units of {forward_lean}`ZMod n`.
 
 In W. Chen's theory of nonabelian level structures on elliptic curves, the coarse Nielsen orbits of
-generating pairs correspond to the components of the moduli of elliptic `G`-level structures over an
-algebraically closed field of characteristic zero, and the size of an orbit to the degree of the
-coarse component over the `j`-line. For odd `n ≥ 3` the commutator of a generating pair has order
-`n`, its ramification index over the cusp at infinity, while every orbit has size `3`; so the
-ramification index need not divide the degree. That geometric reading is not formalized here.
+generating pairs correspond to the components of the moduli of elliptic $`G`-level structures over
+an algebraically closed field of characteristic zero, and the size of an orbit to the degree of the
+coarse component over the $`j`-line. For odd $`n \ge 3` the commutator of a generating pair has
+order $`n`, its ramification index over the cusp at infinity, while every orbit has size $`3`; so
+the ramification index need not divide the degree. That geometric reading is not formalized here.
 
 ## Main results
 
-* `TauCeti.coarseNielsenOrbit_dihedralR_dihedralSr_zero`: the coarse Nielsen orbit of
-  `(r c, sr 0)` is the set of classes of `(r c, sr 0)`, `(sr c, sr 0)` and `(sr 0, r c)`.
-* `TauCeti.ncard_coarseNielsenOrbit_dihedralGroup`: a coarse Nielsen orbit of a pair that is not
-  two rotations has three elements.
-* `TauCeti.coarseNielsenOrbit_eq_iff_isConj_commutatorElement_dihedralGroup`: for such pairs
-  the conjugacy class of the commutator is a complete invariant of the coarse Nielsen orbit.
-* `TauCeti.ncard_setOf_coarseNielsenOrbit_of_closure_eq_top_dihedralGroup`: there are
-  `φ(n) / 2` coarse Nielsen orbits of generating pairs.
+* {forward}`TauCeti.coarseNielsenOrbit_dihedralR_dihedralSr_zero`: the coarse Nielsen orbit of
+  $`(r(c), \operatorname{sr}(0))` is the set of classes of $`(r(c), \operatorname{sr}(0))`,
+  $`(\operatorname{sr}(c), \operatorname{sr}(0))` and $`(\operatorname{sr}(0), r(c))`.
+* {forward}`TauCeti.ncard_coarseNielsenOrbit_dihedralGroup`: a coarse Nielsen orbit of a pair that
+  is not two rotations has three elements.
+* {forward}`TauCeti.coarseNielsenOrbit_eq_iff_isConj_commutatorElement_dihedralGroup`: for such
+  pairs the conjugacy class of the commutator is a complete invariant of the coarse Nielsen orbit.
+* {forward}`TauCeti.ncard_setOf_coarseNielsenOrbit_of_closure_eq_top_dihedralGroup`: there are
+  $`\varphi(n) / 2` coarse Nielsen orbits of generating pairs.
 
 ## References
 
-* W. Y. Chen, *Nonabelian level structures, Nielsen equivalence, and Markoff triples*,
+* W. Y. Chen, _Nonabelian level structures, Nielsen equivalence, and Markoff triples_,
   Ann. of Math. (2) 199 (2024), 301–443; §4.11.
-* W. Y. Chen, *Moduli interpretations for noncongruence modular curves*, Math. Ann. 371 (2018),
+* W. Y. Chen, _Moduli interpretations for noncongruence modular curves_, Math. Ann. 371 (2018),
   41–126; Theorem 4.2.2.
 -/
 
@@ -95,8 +100,9 @@ private theorem mk_dihedralSr_dihedralR (hn : Odd n) (a b : ZMod n) :
     Prod.mk.injEq, r.injEq, sr.injEq]
   constructor <;> ring
 
-/-- The three exterior classes `(r c, sr 0)`, `(sr c, sr 0)` and `(sr 0, r c)` do not change when
-`c` is replaced by `-c`: inverting both entries, respectively conjugating by `sr 0`. -/
+/-- The three exterior classes {lean}`(r c, sr 0)`, {lean}`(sr c, sr 0)` and {lean}`(sr 0, r c)` do
+not change when {lean}`c` is replaced by $`-c`: inverting both entries, respectively conjugating by
+{lean}`sr 0`. -/
 private theorem dihedralClasses_neg (c : ZMod n) :
     ({Quotient.mk _ (r (-c), sr 0), Quotient.mk _ (sr (-c), sr 0), Quotient.mk _ (sr 0, r (-c))} :
         Set (orbitRel.Quotient (exteriorInversionGroup (DihedralGroup n)) _)) =
@@ -130,8 +136,9 @@ private theorem mem_dihedralRotations_iff_of_mk_eq_mk {x y : DihedralGroup n × 
     simp only [Prod.smul_def, ConjAct.toConjAct_smul, Prod.fst_inv, Prod.snd_inv] <;>
     simp [hconj]
 
-/-- For odd `n`, a pair that is not two rotations has the exterior class of `(r c, sr 0)`,
-`(sr c, sr 0)` or `(sr 0, r c)`, for some `c` with commutator conjugate to `r (2 * c)`. -/
+/-- For odd {lean}`n`, a pair that is not two rotations has the exterior class of
+{forward_lean}`(r c, sr 0)`, {forward_lean}`(sr c, sr 0)` or {forward_lean}`(sr 0, r c)`, for some
+$`c` with commutator conjugate to {forward_lean}`r (2 * c)`. -/
 private theorem exists_mk_mem_dihedralClasses (hn : Odd n) {u v : DihedralGroup n}
     (h : u ∉ dihedralRotations n ∨ v ∉ dihedralRotations n) :
     ∃ c : ZMod n, IsConj ⁅u, v⁆ (r (2 * c)) ∧
@@ -151,7 +158,8 @@ private theorem exists_mk_mem_dihedralClasses (hn : Odd n) {u v : DihedralGroup 
       exact isConj_dihedralR_iff.mpr (Or.inr (by ring))
     · simp [mk_dihedralSr_dihedralSr hn a b]
 
-/-- For odd `n`, conjugate rotations `r (2 * c)` and `r (2 * d)` have `d = ± c`. -/
+/-- For odd {lean}`n`, conjugate rotations {lean}`r (2 * c)` and {lean}`r (2 * d)` have
+$`d = \pm c`. -/
 private theorem eq_or_eq_neg_of_isConj (hn : Odd n) {c d : ZMod n}
     (h : IsConj (r (2 * c)) (r (2 * d))) : d = c ∨ d = -c := by
   have h2 := ZMod.isUnit_two_iff.mpr hn
@@ -161,8 +169,8 @@ private theorem eq_or_eq_neg_of_isConj (hn : Odd n) {c d : ZMod n}
 
 /-! ### Coarse Nielsen orbits -/
 
-/-- **The coarse Nielsen orbit of `(r c, sr 0)`** for odd `n` consists of the exterior classes of
-`(r c, sr 0)`, `(sr c, sr 0)` and `(sr 0, r c)`. -/
+/-- *The coarse Nielsen orbit of {lean}`(r c, sr 0)`* for odd {lean}`n` consists of the exterior
+classes of {lean}`(r c, sr 0)`, {lean}`(sr c, sr 0)` and {lean}`(sr 0, r c)`. -/
 theorem coarseNielsenOrbit_dihedralR_dihedralSr_zero (hn : Odd n) (c : ZMod n) :
     coarseNielsenOrbit (r c) (sr 0) =
       {Quotient.mk _ (r c, sr 0), Quotient.mk _ (sr c, sr 0), Quotient.mk _ (sr 0, r c)} := by
@@ -199,8 +207,8 @@ theorem coarseNielsenOrbit_dihedralR_dihedralSr_zero (hn : Odd n) (c : ZMod n) :
     rw [mk_dihedralSr_dihedralR hn]
     exact mk_eq_mk_exteriorInversionGroup_iff.mpr ⟨1, Or.inr (by simp)⟩
 
-/-- For odd `n`, the coarse Nielsen orbit of a pair that is not two rotations is that of
-`(r c, sr 0)` for some `c` with commutator conjugate to `r (2 * c)`. -/
+/-- For odd {lean}`n`, the coarse Nielsen orbit of a pair that is not two rotations is that of
+{forward_lean}`(r c, sr 0)` for some $`c` with commutator conjugate to {forward_lean}`r (2 * c)`. -/
 private theorem exists_coarseNielsenOrbit_eq (hn : Odd n) {u v : DihedralGroup n}
     (h : u ∉ dihedralRotations n ∨ v ∉ dihedralRotations n) :
     ∃ c : ZMod n, IsConj ⁅u, v⁆ (r (2 * c)) ∧
@@ -209,9 +217,9 @@ private theorem exists_coarseNielsenOrbit_eq (hn : Odd n) {u v : DihedralGroup n
   rw [← coarseNielsenOrbit_dihedralR_dihedralSr_zero hn] at hmem
   exact ⟨c, hc, coarseNielsenOrbit_eq_iff.mpr hmem⟩
 
-/-- **For odd `n`, a coarse Nielsen orbit of `DihedralGroup n` has three elements**, for every
-pair that is not two rotations, in particular for every generating pair
-(`TauCeti.notMem_dihedralRotations_or_of_closure_eq_top`). -/
+/-- *For odd {lean}`n`, a coarse Nielsen orbit of {lean}`DihedralGroup n` has three elements*, for
+every pair that is not two rotations, in particular for every generating pair
+({name}`TauCeti.notMem_dihedralRotations_or_of_closure_eq_top`). -/
 theorem ncard_coarseNielsenOrbit_dihedralGroup (hn : Odd n) {u v : DihedralGroup n}
     (h : u ∉ dihedralRotations n ∨ v ∉ dihedralRotations n) :
     (coarseNielsenOrbit u v).ncard = 3 := by
@@ -229,8 +237,8 @@ theorem ncard_coarseNielsenOrbit_dihedralGroup (hn : Odd n) {u v : DihedralGroup
     fun h => by simpa using (mem_dihedralRotations_iff_of_mk_eq_mk h).2
   rw [Set.ncard_insert_of_notMem (by simp [hRS, hRS']), Set.ncard_pair hSS]
 
-/-- **For odd `n`, the commutator class is a complete invariant of coarse Nielsen orbits** of
-pairs in `DihedralGroup n` that are not two rotations, in particular of generating pairs. -/
+/-- *For odd {lean}`n`, the commutator class is a complete invariant of coarse Nielsen orbits* of
+pairs in {lean}`DihedralGroup n` that are not two rotations, in particular of generating pairs. -/
 theorem coarseNielsenOrbit_eq_iff_isConj_commutatorElement_dihedralGroup (hn : Odd n)
     {u v u' v' : DihedralGroup n}
     (h : u ∉ dihedralRotations n ∨ v ∉ dihedralRotations n)
@@ -246,8 +254,8 @@ theorem coarseNielsenOrbit_eq_iff_isConj_commutatorElement_dihedralGroup (hn : O
   · rfl
   · exact (dihedralClasses_neg c).symm
 
-/-- For odd `n`, the pairs `(r c, sr 0)` and `(r d, sr 0)` have the same coarse Nielsen orbit
-exactly when `d = ± c`. -/
+/-- For odd {lean}`n`, the pairs {lean}`(r c, sr 0)` and {lean}`(r d, sr 0)` have the same coarse
+Nielsen orbit exactly when $`d = \pm c`. -/
 private theorem coarseNielsenOrbit_dihedralR_dihedralSr_zero_eq_iff (hn : Odd n) {c d : ZMod n} :
     coarseNielsenOrbit (r c) (sr 0) = coarseNielsenOrbit (r d) (sr 0) ↔ d = c ∨ d = -c := by
   have hsr : r c ∉ dihedralRotations n ∨ sr (0 : ZMod n) ∉ dihedralRotations n :=
@@ -261,8 +269,8 @@ private theorem coarseNielsenOrbit_dihedralR_dihedralSr_zero_eq_iff (hn : Odd n)
   · exact IsConj.refl _
   · exact isConj_dihedralR_iff.mpr (Or.inr (mul_neg _ _))
 
-/-- For odd `n`, the coarse Nielsen orbits of generating pairs of `DihedralGroup n` are those of
-the pairs `(r c, sr 0)` with `c` a unit of `ZMod n`. -/
+/-- For odd {lean}`n`, the coarse Nielsen orbits of generating pairs of {lean}`DihedralGroup n` are
+those of the pairs {forward_lean}`(r c, sr 0)` with $`c` a unit of {lean}`ZMod n`. -/
 private theorem setOf_coarseNielsenOrbit_eq_range (hn : Odd n) :
     {O | ∃ u v : DihedralGroup n, closure {u, v} = ⊤ ∧ coarseNielsenOrbit u v = O} =
       Set.range fun c : (ZMod n)ˣ => coarseNielsenOrbit (r (c : ZMod n)) (sr 0) := by
@@ -280,8 +288,8 @@ private theorem setOf_coarseNielsenOrbit_eq_range (hn : Odd n) :
   · rintro ⟨c, rfl⟩
     exact ⟨_, _, closure_dihedralR_dihedralSr_eq_top_iff.mpr c.isUnit, rfl⟩
 
-/-- **For odd `n ≠ 1`, the generating pairs of `DihedralGroup n` have `φ(n) / 2` coarse Nielsen
-orbits**, one for each pair `± c` of units of `ZMod n`. -/
+/-- *For odd $`n \ne 1`, the generating pairs of {lean}`DihedralGroup n` have $`\varphi(n) / 2`
+coarse Nielsen orbits*, one for each pair $`\pm c` of units of {lean}`ZMod n`. -/
 theorem ncard_setOf_coarseNielsenOrbit_of_closure_eq_top_dihedralGroup (hn : Odd n) (hn1 : n ≠ 1) :
     {O | ∃ u v : DihedralGroup n, closure {u, v} = ⊤ ∧ coarseNielsenOrbit u v = O}.ncard =
       n.totient / 2 := by

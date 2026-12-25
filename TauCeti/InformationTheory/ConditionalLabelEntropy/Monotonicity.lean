@@ -7,6 +7,8 @@ module
 
 public import TauCeti.InformationTheory.ConditionalLabelEntropy.Comparison
 
+set_option doc.verso true
+
 /-!
 # Comparing measurable labels up to null sets
 
@@ -29,8 +31,8 @@ variable {X Y Z W R : Type*} [MeasurableSpace X] [StandardBorelSpace X]
   {a : X → Y} {b : X → Z} {c : X → W} {d : X → R}
 
 omit [MeasurableEq W] in
-/-- If the conditional law on `a` stays in the same `c`-atom, then the
-conditional entropy given `a` is at most that given `c`. -/
+/-- If the conditional law on {lean}`a` stays in the same {lean}`c`-atom, then the
+conditional entropy given {lean}`a` is at most that given {lean}`c`. -/
 theorem conditionalLabelEntropy_anti_of_ae
     (ha : Measurable a) (hb : Measurable b)
     (hc : Measurable c)

@@ -7,18 +7,22 @@ module
 
 public import TauCeti.InformationTheory.Coding.Hexacode.Basic
 public import TauCeti.InformationTheory.Coding.Semilinear.Aut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A semilinear automorphism of the hexacode
 
-Coordinatewise Frobenius carries the hexacode `H` with root `ω` onto the conjugate hexacode with
-root `ω²`, and the coordinate ordering `(1,2,4,6,3,5)` carries the conjugate code back to `H`.
-The composite is therefore a semilinear automorphism of `H`. It is not a monomial automorphism:
-no `F`-linear automorphism of the word space induces it, because Frobenius moves `ω`. So the
-semilinear automorphism group of the hexacode is strictly larger than the image of its monomial
-automorphism group (`TauCeti.Hexacode.map_monomialAut_code_lt_semilinearAut_code`).
+Coordinatewise Frobenius carries the hexacode $`H` with root $`\omega` onto the conjugate hexacode
+with root $`\omega^2`, and the coordinate ordering $`(1,2,4,6,3,5)` carries the conjugate code back
+to $`H`. The composite is therefore a semilinear automorphism of $`H`. It is not a monomial
+automorphism: no $`F`-linear automorphism of the word space induces it, because Frobenius moves
+$`\omega`. So the semilinear automorphism group of the hexacode is strictly larger than the image of
+its monomial automorphism group
+({forward}`TauCeti.Hexacode.map_monomialAut_code_lt_semilinearAut_code`).
 
-The construction follows Huffman and Pless, *Fundamentals of Error-Correcting Codes*, §1.7 and
+The construction follows Huffman and Pless, _Fundamentals of Error-Correcting Codes_, §1.7 and
 Example 1.3.4.
 -/
 
@@ -32,7 +36,7 @@ variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2] {ω : F} (hω : ω 
 
 include hω
 
-/-- Coordinatewise Frobenius followed by the coordinate ordering `(1,2,4,6,3,5)` is a semilinear
+/-- Coordinatewise Frobenius followed by the coordinate ordering $`(1,2,4,6,3,5)` is a semilinear
 automorphism of the hexacode. -/
 theorem semilinearMonomialEquiv_frobeniusEquiv_conjugatePerm_mem_semilinearAut :
     (semilinearMonomialEquiv 1 conjugatePerm.symm (frobeniusEquiv F 2)).toEquiv ∈
@@ -45,7 +49,7 @@ theorem semilinearMonomialEquiv_frobeniusEquiv_conjugatePerm_mem_semilinearAut :
   simp [← frobenius_def, frobenius_apply_frobeniusEquiv_symm]
 
 /-- The semilinear automorphism of the hexacode given by coordinatewise Frobenius and the
-coordinate ordering `(1,2,4,6,3,5)` is not induced by any monomial automorphism. -/
+coordinate ordering $`(1,2,4,6,3,5)` is not induced by any monomial automorphism. -/
 theorem semilinearMonomialEquiv_frobeniusEquiv_conjugatePerm_not_mem_map_monomialAut :
     (semilinearMonomialEquiv 1 conjugatePerm.symm (frobeniusEquiv F 2)).toEquiv ∉
       (monomialAut (code ω)).map

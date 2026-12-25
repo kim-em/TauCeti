@@ -11,70 +11,77 @@ import TauCeti.GroupTheory.GroupAction.Orbit.Closure
 import TauCeti.GroupTheory.GroupAction.Primitive.Basic
 import TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Transitive
 import TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Word
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Primitivity of the permutation model of the Fischer group `Fi₂₃`
+# Primitivity of the permutation model of the Fischer group $`\mathrm{Fi}_{23}`
 
-The permutation model `TauCeti.Sporadic.Fi23` of the Fischer group `Fi₂₃` acts primitively on its
-`31671` points.
+The permutation model {name}`TauCeti.Sporadic.Fi23` of the Fischer group $`\mathrm{Fi}_{23}` acts
+primitively on its $`31671` points.
 
-The points other than the point `30368` are divided into two sets, of `28160` and of `3510`
-points, with the representatives `0` and `5`, and the stabilizer of the point `30368` joins any
-two points of one set. A block containing `30368` and another point `x` contains the orbit of `x`
-under that stabilizer, so it consists of `30368` and of all the points of one of the two sets, or
-of both: it has `28161`, `3511` or `31671` elements. The size of a block of a transitive action
-divides the degree `31671 = 3⁴ · 17 · 23`, which neither `28161 = 3³ · 7 · 149` nor the prime
-`3511` does, so the block is everything
-(`MulAction.IsPreprimitive.of_forall_mem_orbit_stabilizer_of_ncard_eq`). What is certified is
-only that each of the two sets is contained in the orbit of its representative under the
-stabilizer of `30368` (`TauCeti.Sporadic.Fi23.exists_ncard_eq_and_subset_orbit_stabilizer`). The
-sizes of the two sets are the lengths `28160` and `3510` of the suborbits of the classical action
-of rank three of `Fi₂₃` on the cosets of `2.Fi₂₂`, that is, on its `31671` transpositions; that
-the two sets are whole orbits, or that the orbits of `0` and `5` are different, is not shown here.
+The points other than the point $`30368` are divided into two sets, of $`28160` and of $`3510`
+points, with the representatives $`0` and $`5`, and the stabilizer of the point $`30368` joins any
+two points of one set. A block containing $`30368` and another point $`x` contains the orbit of $`x`
+under that stabilizer, so it consists of $`30368` and of all the points of one of the two sets, or
+of both: it has $`28161`, $`3511` or $`31671` elements. The size of a block of a transitive action
+divides the degree $`31671 = 3^4 \cdot 17 \cdot 23`, which neither $`28161 = 3^3 \cdot 7 \cdot 149`
+nor the prime $`3511` does, so the block is everything
+({name}`MulAction.IsPreprimitive.of_forall_mem_orbit_stabilizer_of_ncard_eq`). What is certified is
+only that each of the two sets is contained in the orbit of its representative under the stabilizer
+of $`30368` ({forward}`TauCeti.Sporadic.Fi23.exists_ncard_eq_and_subset_orbit_stabilizer`). The
+sizes of the two sets are the lengths $`28160` and $`3510` of the suborbits of the classical action
+of rank three of $`\mathrm{Fi}_{23}` on the cosets of $`2.\mathrm{Fi}_{22}`, that is, on its
+$`31671` transpositions; that the two sets are whole orbits, or that the orbits of $`0` and $`5` are
+different, is not shown here.
 
 The inclusions in orbits are certified by a descent
-(`MulAction.subset_orbit_closure_of_forall_exists_lt`). The point `30368` is fixed by the
-involution `a = Fi23.a` and by its conjugates `u⁻¹ * a * u` for `u = b * a * b * a * b⁻¹ * a * b`
-and for `u = (b * a) ^ 4 * b⁻¹`, where `b = Fi23.b`. Neither set is an interval in the numbering
-of the model, so a table records, for each point other than `30368`, the index of its set and the
-length of a shortest word in these three involutions taking the point to the representative of
-its set, which is at most `20`. The point `30368` lies in neither set: its entry is `0`, a
-placeholder that is neither an index nor a length. Each point other than `30368` and the two
-representatives is mapped by one of the three involutions to a point of the same set with a
-shorter such word. The two conjugates and the table are private computation data: only the
-kernel-checked comparisons enter the proofs. Neither the order of the model nor its simplicity is
-asserted here.
+({name}`MulAction.subset_orbit_closure_of_forall_exists_lt`). The point $`30368` is fixed by the
+involution {forward_lean (ns := TauCeti.Sporadic.Fi23)}`a = Fi23.a` and by its conjugates
+$`u^{-1} \cdot a \cdot u` for $`u = b \cdot a \cdot b \cdot a \cdot b^{-1} \cdot a \cdot b` and for
+$`u = (b \cdot a)^4 \cdot b^{-1}`, where {forward_lean (ns := TauCeti.Sporadic.Fi23)}`b = Fi23.b`.
+Neither set is an interval in the numbering of the model, so a table records, for each point other
+than $`30368`, the index of its set and the length of a shortest word in these three involutions
+taking the point to the representative of its set, which is at most $`20`. The point $`30368` lies
+in neither set: its entry is $`0`, a placeholder that is neither an index nor a length. Each point
+other than $`30368` and the two representatives is mapped by one of the three involutions to a point
+of the same set with a shorter such word. The two conjugates and the table are private computation
+data: only the kernel-checked comparisons enter the proofs. Neither the order of the model nor its
+simplicity is asserted here.
 
 The formalization follows the proof of primitivity of the model of the third Janko group in the
-module `TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Primitive`, whose construction it
-adapts to the model of `Fi₂₃`: a table of the sets of the points, the count of the points of each
-set, and the same criterion. The certificate of the inclusions in orbits of the stabilizer is the
-one of the proof of primitivity of the model of the Tits group in the module
-`TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.Tits.Primitive`: elements of the
-stabilizer given as lists of letters, a table packing the set of each point with a depth, and a
-descent inside one set in place of one word in the stabilizer for each point. The descent is
-checked on the numbers of the points, as the one by which the module
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Transitive` proves transitivity.
+module {module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Primitive`, whose
+construction it adapts to the model of $`\mathrm{Fi}_{23}`: a table of the sets of the points, the
+count of the points of each set, and the same criterion. The certificate of the inclusions in orbits
+of the stabilizer is the one of the proof of primitivity of the model of the Tits group in the
+module {module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.Tits.Primitive`:
+elements of the stabilizer given as lists of letters, a table packing the set of each point with a
+depth, and a descent inside one set in place of one word in the stabilizer for each point. The
+descent is checked on the numbers of the points, as the one by which the module
+{module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Transitive` proves
+transitivity.
 
 Primitivity is what the action contributes to the simplicity of the model: a nontrivial normal
 subgroup of a primitive group is transitive, so its order is divisible by the degree.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Fi23.exists_ncard_eq_and_subset_orbit_stabilizer`: the points other than
-  `30368` are the disjoint union of a set of `28160` points inside the orbit of `0` under the
-  stabilizer of `30368` and a set of `3510` points inside the orbit of `5`.
-* `TauCeti.Sporadic.Fi23.instIsPreprimitive`: the model is primitive on its `31671` points.
+* {forward}`TauCeti.Sporadic.Fi23.exists_ncard_eq_and_subset_orbit_stabilizer`: the points other
+  than $`30368` are the disjoint union of a set of $`28160` points inside the orbit of $`0` under
+  the stabilizer of $`30368` and a set of $`3510` points inside the orbit of $`5`.
+* {forward}`TauCeti.Sporadic.Fi23.instIsPreprimitive`: the model is primitive on its $`31671`
+  points.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the page of `Fi₂₃`, for the maximal subgroup `2.Fi₂₂` of index `31671`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/F23/>.
-* C. E. Praeger and L. H. Soicher, *Low Rank Representations and Graphs for Sporadic Groups*,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  the page of $`\mathrm{Fi}_{23}`, for the maximal subgroup $`2.\mathrm{Fi}_{22}` of index $`31671`,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/F23/`.
+* C. E. Praeger and L. H. Soicher, _Low Rank Representations and Graphs for Sporadic Groups_,
   Australian Mathematical Society Lecture Series 8, Cambridge University Press, 1997, for the
-  action of rank three with suborbits of lengths `1`, `3510` and `28160`.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163,
+  action of rank three with suborbits of lengths $`1`, $`3510` and $`28160`.
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163,
   Springer, 1996, §1.5, for blocks and primitivity.
 -/
 
@@ -84,38 +91,44 @@ open MulAction
 
 namespace TauCeti.Sporadic.Fi23
 
-/-! ### Three involutions fixing the point `30368`
+/-! ### Three involutions fixing the point $`30368`
 
-Write `a = Fi23.a` and `b = Fi23.b`. The two conjugates of `a` are given once, as words in the
-letters `a` and `b`. A word is the list of its letters, `false` for `a` and `true` for `b`; the
-inverse of `b` is spelled `b * b`. The element of the model (the product of `Fi23.letter` along
-the list) and the function that the kernel evaluates on the numbers of the points
-(`Fi23.wordImage`) are both read from that list. -/
+Write {lean}`a = Fi23.a` and {lean}`b = Fi23.b`. The two conjugates of {name}`a` are given once, as
+words in the letters {name}`a` and {name}`b`. A word is the list of its letters, {name}`false` for
+{name}`a` and {name}`true` for {name}`b`; the inverse of {name}`b` is spelled $`b \cdot b`. The
+element of the model (the product of {name}`Fi23.letter` along the list) and the function that the
+kernel evaluates on the numbers of the points ({name}`Fi23.wordImage`) are both read from that list.
+-/
 
-/-- The word of the conjugate `u⁻¹ * a * u` of `a` by `u = b * a * b * a * b⁻¹ * a * b`: the
-`19` letters of `b⁻¹ * a * b * a * b⁻¹ * a * b⁻¹ * a * b * a * b * a * b⁻¹ * a * b`. -/
+/-- The word of the conjugate $`u^{-1} \cdot a \cdot u` of {name}`a` by
+$`u = b \cdot a \cdot b \cdot a \cdot b^{-1} \cdot a \cdot b`: the $`19` letters of
+$`b^{-1} \cdot a \cdot b \cdot a \cdot b^{-1} \cdot a \cdot b^{-1} \cdot a \cdot b \cdot a \cdot b \cdot a \cdot b^{-1} \cdot a \cdot b`.
+-/
 private def conjOne : List Bool :=
   [true, true, false, true, false, true, true, false, true, true, false, true, false, true, false,
     true, true, false, true]
 
-/-- The word of the conjugate `u⁻¹ * a * u` of `a` by `u = (b * a) ^ 4 * b⁻¹`: the `24` letters
-of `b * a * b⁻¹ * a * b⁻¹ * a * b⁻¹ * a * b⁻¹ * a * b * a * b * a * b * a * b * a * b⁻¹`. -/
+/-- The word of the conjugate $`u^{-1} \cdot a \cdot u` of {name}`a` by
+$`u = (b \cdot a)^4 \cdot b^{-1}`: the $`24` letters of
+$`b \cdot a \cdot b^{-1} \cdot a \cdot b^{-1} \cdot a \cdot b^{-1} \cdot a \cdot b^{-1} \cdot a \cdot b \cdot a \cdot b \cdot a \cdot b \cdot a \cdot b \cdot a \cdot b^{-1}`.
+-/
 private def conjTwo : List Bool :=
   [true, false, true, true, false, true, true, false, true, true, false, true, true, false, true,
     false, true, false, true, false, true, false, true, true]
 
 /-! ### The two sets of points
 
-The key of a point other than `30368` is `32 * i + d`, for `i` the index, `0` or `1`, of the set
-of the point and `d` the length of a shortest word in the three involutions, `a` and the products
-of the letters of `conjOne` and of `conjTwo`, taking the point to the representative of its set.
-The point `30368` lies in neither set, and its key is the placeholder `0`, which is neither an
-index nor a length. The keys are less than `64` and are kept as fields of width `6` of one
-natural number, `keyTable`: the key of the point `i` is its field `i`. The number is written as
-its digits in base `2 ^ 366`, the rows, each a hexadecimal numeral of `92` digits holding the keys
-of `61` consecutive points; the `520` rows are split into four lists. -/
+The key of a point other than $`30368` is $`32 \cdot i + d`, for $`i` the index, $`0` or $`1`, of
+the set of the point and $`d` the length of a shortest word in the three involutions, {name}`a` and
+the products of the letters of {name}`conjOne` and of {name}`conjTwo`, taking the point to the
+representative of its set. The point $`30368` lies in neither set, and its key is the placeholder
+$`0`, which is neither an index nor a length. The keys are less than $`64` and are kept as fields of
+width $`6` of one natural number, {forward}`TauCeti.Sporadic.Fi23.keyTable`: the key of the point
+$`i` is its field $`i`. The number is written as its digits in base $`2^{366}`, the rows, each a
+hexadecimal numeral of $`92` digits holding the keys of $`61` consecutive points; the $`520` rows
+are split into four lists. -/
 
-/-- Rows `0` to `129` of the keys: the keys of the points `0` to `7929`. -/
+/-- Rows $`0` to $`129` of the keys: the keys of the points $`0` to $`7929`. -/
 private def keyRows0 : List ℕ :=
   [0x0e41242e3ec4104073503d244740c39044e310b0d44f38f2cd39044e310392bcd3cb3ce3cf3ef3ca40e80e44f380,
    0x0eba93cd40e38f39039146ebef40e3113cfb4a40f4513d034620f32aa8d3103cf2cb38f490c2c98f34d38f38f2ce,
@@ -248,7 +261,7 @@ private def keyRows0 : List ℕ :=
    0x0e3ce34c40e3cf3ce34d3d23ce3ce34f3d03ce40f41241141130e3aa3cea2846e3d13113cfc1138f36c3cc28e3cc,
    0x0b2913ceb0f38f38c42e311391a8dbcd3afbd140b3922ed31040ec0e2c84cb26b36fbcf3ab2ea40f30e3ae30d38f]
 
-/-- Rows `130` to `259` of the keys: the keys of the points `7930` to `15859`. -/
+/-- Rows $`130` to $`259` of the keys: the keys of the points $`7930` to $`15859`. -/
 private def keyRows1 : List ℕ :=
   [0x0c28931130a39040f28d34d3ce34d3ca40d3cc3c741048e34f3cf30d391b113d230bbd048d44b3ce38f4513503d0,
    0x1148c38a46e39040c44d39132d24e3d138b28e3ccbd03c940fb0e34f40f2ce38e34e34c40c34bb0d2ce40cb8f310,
@@ -381,7 +394,7 @@ private def keyRows1 : List ℕ :=
    0x0f34e3d030a34d3ce49041238d34f2ce39140e351c8a34f3d034f34d24f40e38b40f3cb44da8f30b390b4f2ca410,
    0x0e40a44a40c40e41034e4113c83d140d44f29140c3103cec0e40dc1342f38b38e44e42935140e41035139034e2d1]
 
-/-- Rows `260` to `389` of the keys: the keys of the points `15860` to `23789`. -/
+/-- Rows $`260` to $`389` of the keys: the keys of the points $`15860` to $`23789`. -/
 private def keyRows2 : List ℕ :=
   [0x0d30e42b3903503aa29134f4113cf48e4103702d134f310a0f3ee3cf44f40f41042a3d091044bad144b3d038f38a,
    0x0f4504cd3d140b41038ec0f30c40e40f4912cf4513c434f40c30a3cc40f3d33ca38c3cd3ce3cf4503914523cda8f,
@@ -514,7 +527,7 @@ private def keyRows2 : List ℕ :=
    0x0e3503503433a438d30b3ef2cf4503d229134dc0f38f40facf3ce40db5138f3d041045144d40cb5144e4cc3aa48f,
    0x0c40e20d3d140da0f45044e30f30c3ce36d48f38f42c30930e38f30f44f2d145139035038e40d35035245024d311]
 
-/-- Rows `390` to `519` of the keys: the keys of the points `23790` to `31670`. -/
+/-- Rows $`390` to $`519` of the keys: the keys of the points $`23790` to $`31670`. -/
 private def keyRows3 : List ℕ :=
   [0x0f28d40f40d2d03ae3ce38d3ec38dbec3903d1c0c21026b4123d03cf3d145230f35134f2cf44ac5045044eb8f2f0,
    0x123b034d30f45042c32f2503c63d146c349b0e28e391a1128f45134e2d038e2ce44f3cf40f44e3cf30e2903cc38c,
@@ -647,33 +660,35 @@ private def keyRows3 : List ℕ :=
    0x0a311ad12ac2d12ce45146d3ce42a40c3cf38dace39130f3ea38ca87393b0f390b4b41030b291a0f44c3ad30c30f,
    0x00000000000000000000000000000000000000000000000000000000000000000000000000311251bcb3cf46820e]
 
-/-- The table of the keys: its field `i` of width `6` is the key of the point `i`. -/
+/-- The table of the keys: its field $`i` of width $`6` is the key of the point $`i`. -/
 private def keyTable : ℕ :=
   Nat.ofDigits (2 ^ 366) (keyRows0 ++ keyRows1 ++ keyRows2 ++ keyRows3)
 
-/-- The key of the point of number `m`, read from `keyTable` in the form the kernel evaluates.
-For a point other than `30368` it is `32` times the index of the set of the point, plus the length
-of a shortest word in the three involutions, `a` and the products of the letters of `conjOne` and
-of `conjTwo`, taking the point to the representative of its set. For the point `30368`, which lies
-in neither set, it is the placeholder `0`, which is neither an index nor a length. -/
+/-- The key of the point of number {lean}`m`, read from {name}`keyTable` in the form the kernel
+evaluates. For a point other than $`30368` it is $`32` times the index of the set of the point, plus
+the length of a shortest word in the three involutions, {name}`a` and the products of the letters of
+{name}`conjOne` and of {name}`conjTwo`, taking the point to the representative of its set. For the
+point $`30368`, which lies in neither set, it is the placeholder $`0`, which is neither an index nor
+a length. -/
 private def key (m : ℕ) : ℕ :=
   Nat.force m (Nat.readField 6 keyTable)
 
-/-- The index of the set of a point other than `30368`: `0` for the set of `28160` points and `1`
-for the set of `3510` points. The value at `30368`, which lies in neither set, has no meaning.
-The two sets are only shown to lie in orbits of the stabilizer of `30368`, not to be orbits. -/
+/-- The index of the set of a point other than $`30368`: $`0` for the set of $`28160` points and
+$`1` for the set of $`3510` points. The value at $`30368`, which lies in neither set, has no
+meaning. The two sets are only shown to lie in orbits of the stabilizer of $`30368`, not to be
+orbits. -/
 private def orbitLabel (x : Fin 31671) : Fin 2 :=
   Fin.ofNat 2 (key x / 32)
 
 /-- The representatives of the two sets. -/
 private def orbitLabelRep (i : Fin 2) : Fin 31671 := ![0, 5] i
 
-/-- The point of number `y` has the index of the set of the point of number `x`, and a smaller
-key. -/
+/-- The point of number {lean}`y` has the index of the set of the point of number {lean}`x`, and a
+smaller key. -/
 private abbrev KeyLT (y x : ℕ) : Prop :=
   key y / 32 = key x / 32 ∧ key y < key x
 
-/-- The three involutions fix the point `30368`. -/
+/-- The three involutions fix the point $`30368`. -/
 private theorem image_base :
     aImage 30368 = 30368 ∧ wordImage conjOne 30368 = 30368 ∧ wordImage conjTwo 30368 = 30368 := by
   decide +kernel
@@ -682,14 +697,14 @@ private theorem image_base :
 `TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic`, the statement about all
 the points is therefore checked for the point `207 * q + r` with `q : Fin 153` and `r : Fin 207`,
 and transported along `finProdFinEquiv`. -/
-/-- The finite check: every point other than `30368` and the representative of its set is mapped
+/-- The finite check: every point other than $`30368` and the representative of its set is mapped
 by one of the three involutions to a point of the same set with a smaller key. -/
 private theorem keyLT_image : ∀ x : Fin 31671, x = 30368 ∨ x = orbitLabelRep (orbitLabel x) ∨
     KeyLT (aImage x) x ∨ KeyLT (wordImage conjOne x) x ∨ KeyLT (wordImage conjTwo x) x :=
   (finProdFinEquiv (m := 153) (n := 207)).forall_congr_right.mp <|
     Prod.forall.mpr (by decide +kernel)
 
-/-- The two sets have `28160` and `3510` points. -/
+/-- The two sets have $`28160` and $`3510` points. -/
 private theorem ncard_orbitLabel_eq (i : Fin 2) :
     {x : Fin 31671 | x ≠ 30368 ∧ orbitLabel x = i}.ncard = ![28160, 3510] i := by
   rw [Set.ncard_eq_toFinset_card', Set.toFinset_ofPred, Finset.card_filter,
@@ -698,7 +713,7 @@ private theorem ncard_orbitLabel_eq (i : Fin 2) :
   revert i
   decide +kernel
 
-/-- One more than a sum of some of the sizes of the two sets divides `31671` only for the empty
+/-- One more than a sum of some of the sizes of the two sets divides $`31671` only for the empty
 sum and for the full sum. -/
 private theorem eq_empty_or_eq_univ_of_dvd : ∀ s : Finset (Fin 2),
     1 + ∑ i ∈ s, ![28160, 3510] i ∣ 31671 → s = ∅ ∨ s = Finset.univ := by
@@ -706,10 +721,10 @@ private theorem eq_empty_or_eq_univ_of_dvd : ∀ s : Finset (Fin 2),
 
 /-! ### Primitivity -/
 
-/-- An element `s` of the model that fixes the point `30368`, with its images read by `f`, gives
-an element of the stabilizer of `30368`: if `s` maps a point `x` other than `30368` to a point of
-the same set with a smaller key, then that element maps `x` to a point other than `30368`, of the
-same set and with a smaller key. -/
+/-- An element {lean}`s` of the model that fixes the point $`30368`, with its images read by
+{lean}`f`, gives an element of the stabilizer of $`30368`: if {lean}`s` maps a point {lean}`x` other
+than $`30368` to a point of the same set with a smaller key, then that element maps {lean}`x` to a
+point other than $`30368`, of the same set and with a smaller key. -/
 private theorem exists_stabilizer_smul_keyLT {s : Equiv.Perm (Fin 31671)} (hs : s ∈ Fi23)
     {f : ℕ → ℕ} (hf : ∀ x : Fin 31671, (s x : ℕ) = f x) (hbase : f 30368 = 30368)
     {x : Fin 31671} (hx : x ≠ 30368) (h : KeyLT (f x) x) :
@@ -724,8 +739,8 @@ private theorem exists_stabilizer_smul_keyLT {s : Equiv.Perm (Fin 31671)} (hs : 
   · rw [hg, hf]
     exact h.2
 
-/-- Every point other than `30368` lies in the orbit of the representative of its set under the
-stabilizer of `30368`. -/
+/-- Every point other than $`30368` lies in the orbit of the representative of its set under the
+stabilizer of $`30368`. -/
 private theorem mem_orbit_orbitLabelRep {x : Fin 31671} (hx : x ≠ 30368) :
     x ∈ orbit (stabilizer Fi23 (30368 : Fin 31671)) (orbitLabelRep (orbitLabel x)) := by
   -- Descend along the keys inside the set of `x`, by elements of the stabilizer.
@@ -743,9 +758,9 @@ private theorem mem_orbit_orbitLabelRep {x : Fin 31671} (hx : x ≠ 30368) :
         (prod_map_letter_mem conjTwo) (prod_map_letter_apply_val conjTwo) image_base.2.2 hy.1 h
   exact ⟨g, Set.mem_univ g, ⟨hg, hsub.trans hy.2⟩, hlt⟩
 
-/-- The points other than `30368` are the disjoint union of a set of `28160` points contained in
-the orbit of the point `0` under the stabilizer of the point `30368` in the model, and of a set of
-`3510` points contained in the orbit of the point `5`. Whether these two orbits are different is
+/-- The points other than $`30368` are the disjoint union of a set of $`28160` points contained in
+the orbit of the point $`0` under the stabilizer of the point $`30368` in the model, and of a set of
+$`3510` points contained in the orbit of the point $`5`. Whether these two orbits are different is
 not decided here. -/
 theorem exists_ncard_eq_and_subset_orbit_stabilizer :
     ∃ s t : Set (Fin 31671), Disjoint s t ∧ s ∪ t = {30368}ᶜ ∧ s.ncard = 28160 ∧
@@ -762,7 +777,8 @@ theorem exists_ncard_eq_and_subset_orbit_stabilizer :
   · simpa [orbitLabelRep, hx.2] using mem_orbit_orbitLabelRep hx.1
   · simpa [orbitLabelRep, hx.2] using mem_orbit_orbitLabelRep hx.1
 
-/-- **The permutation model of the Fischer group `Fi₂₃` is primitive** on its `31671` points. -/
+/-- *The permutation model of the Fischer group $`\mathrm{Fi}_{23}` is primitive* on its $`31671`
+points. -/
 instance instIsPreprimitive : IsPreprimitive Fi23 (Fin 31671) :=
   IsPreprimitive.of_forall_mem_orbit_stabilizer_of_ncard_eq 30368 orbitLabel orbitLabelRep _
     (fun _ ↦ mem_orbit_orbitLabelRep) ncard_orbitLabel_eq fun s hs ↦ by

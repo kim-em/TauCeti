@@ -8,29 +8,32 @@ module
 public import TauCeti.GroupTheory.IsPerfect
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Basic
 import TauCeti.Algebra.Group.Subgroup.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfectness of the Held permutation model
 
-The permutation model `TauCeti.Sporadic.He` on `2058` points is perfect. Its two generators `a`
-and `b` and their product have the pairwise coprime orders `2`, `7` and `17`
-(`TauCeti.Sporadic.He.orderOf_a`, `TauCeti.Sporadic.He.orderOf_b` and
-`TauCeti.Sporadic.He.orderOf_a_mul_b`), so in the abelianization both generators are trivial
-(`TauCeti.isPerfect_of_coprime_pow_eq_one`).
+The permutation model {name}`TauCeti.Sporadic.He` on $`2058` points is perfect. Its two generators
+$`a` and $`b` and their product have the pairwise coprime orders $`2`, $`7` and $`17`
+({name}`TauCeti.Sporadic.He.orderOf_a`, {name}`TauCeti.Sporadic.He.orderOf_b` and
+{name}`TauCeti.Sporadic.He.orderOf_a_mul_b`), so in the abelianization both generators are trivial
+({name}`TauCeti.isPerfect_of_coprime_pow_eq_one`).
 
-This concerns the permutation model. It uses neither the abstract presented group of `He` nor
-the order of the model.
+This concerns the permutation model. It uses neither the abstract presented group of
+{forward_lean (ns := TauCeti.Sporadic)}`He` nor the order of the model.
 
 ## Main results
 
-* `TauCeti.Sporadic.isPerfect_He`: the degree-2058 permutation model is perfect.
+* {forward}`TauCeti.Sporadic.isPerfect_He`: the degree-2058 permutation model is perfect.
 -/
 
 public section
 
 namespace TauCeti.Sporadic
 
-/-- The permutation model of the Held group on `2058` points is perfect. -/
+/-- The permutation model of the Held group on $`2058` points is perfect. -/
 instance isPerfect_He : Group.IsPerfect He :=
   isPerfect_of_coprime_pow_eq_one (a := 2) (b := 7) (c := 17)
     (Subgroup.closure_pair_eq_top_of_eq_closure He.a_mem He.b_mem He_def)

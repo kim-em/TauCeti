@@ -7,16 +7,20 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.MotionGroup.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.FinTwo.RealRotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polar product law for plane motions
 
-`TauCeti.MotionGroup.planePolar` gives a motion with translation in polar coordinates
-and rotation given by `Matrix.SpecialOrthogonalGroup.planeRotation`.
-The product coordinates are `TauCeti.MotionGroup.planePolar_mul_planePolar_left_toAdd`
-and `TauCeti.MotionGroup.planePolar_mul_planePolar_right`, using the `SemidirectProduct` convention.
+{forward}`TauCeti.MotionGroup.planePolar` gives a motion with translation in polar coordinates and
+rotation given by {name}`Matrix.SpecialOrthogonalGroup.planeRotation`. The product coordinates are
+{forward}`TauCeti.MotionGroup.planePolar_mul_planePolar_left_toAdd` and
+{forward}`TauCeti.MotionGroup.planePolar_mul_planePolar_right`, using the {name}`SemidirectProduct`
+convention.
 
-See Vilenkin and Klimyk, *Representation of Lie Groups and Special Functions*, vol. 1,
+See Vilenkin and Klimyk, _Representation of Lie Groups and Special Functions_, vol. 1,
 §4.1.1 (4), p. 165.
 -/
 
@@ -26,8 +30,8 @@ namespace TauCeti.MotionGroup
 
 open Matrix.SpecialOrthogonalGroup
 
-/-- The plane motion translating by `r • planePoint φ` after counterclockwise rotation
-by `α`. The real parameter `r` may be signed. -/
+/-- The plane motion translating by {lean}`r • planePoint φ` after counterclockwise rotation
+by {lean}`α`. The real parameter {lean}`r` may be signed. -/
 noncomputable def planePolar (r φ α : ℝ) : MotionGroup 2 :=
   ⟨Multiplicative.ofAdd (r • planePoint φ), planeRotation α⟩
 

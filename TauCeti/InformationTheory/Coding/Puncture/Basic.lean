@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import TauCeti.InformationTheory.Coding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Puncturing and shortening additive and linear codes
@@ -16,33 +19,44 @@ An additive code is an additive subgroup of the word space; its puncture is the 
 restriction, and its shortening is the inverse image under extension by zero. These operations
 require only an abelian alphabet. Forgetting scalar closure commutes with both operations.
 
-A linear code on coordinates `ι` is a submodule of the word space `ι → F`, as defined in
-`TauCeti/InformationTheory/Coding/Basic.lean`. Given a set `s` of coordinates to retain,
-puncturing restricts every codeword to `s`. Shortening first restricts to the codewords which
-vanish outside `s`, and then forgets those zero coordinates.
+A linear code on coordinates $`\iota` is a submodule of the word space $`\iota \to F`, as defined in
+{module}`TauCeti.InformationTheory.Coding.Basic`. Given a set $`s` of coordinates to retain,
+puncturing restricts every codeword to $`s`. Shortening first restricts to the codewords which
+vanish outside $`s`, and then forgets those zero coordinates.
 
 Neither the scalar ring nor the coordinate type is assumed finite; finiteness enters only in the
 dimension bounds. The API records membership, order preservation, the zero and whole-space cases,
 the comparison between shortening and puncturing, and dimension control. Restriction to the deleted
-coordinates has the shortened code as its kernel, so `dim shorten C s + dim puncture C sᶜ = dim C`.
-For a single deleted coordinate `i` this gives the exact dimensions: shortening at `i` drops the
-dimension by one precisely when some codeword is nonzero at `i`, and puncturing at `i` drops it by
-one precisely when the unit word at `i` is a codeword.
+coordinates has the shortened code as its kernel, so
+$`\dim \operatorname{shorten}(C, s) + \dim \operatorname{puncture}(C, s^c) = \dim C`. For a single
+deleted coordinate $`i` this gives the exact dimensions: shortening at $`i` drops the dimension by
+one precisely when some codeword is nonzero at $`i`, and puncturing at $`i` drops it by one
+precisely when the unit word at $`i` is a codeword.
 
 ## Main declarations
 
-* `puncture`: restriction of a code to a retained coordinate set.
-* `shorten`: restriction after imposing zero outside the retained coordinate set.
-* `punctureAt` and `shortenAt`: the corresponding operations deleting one coordinate.
-* `mem_puncture` and `mem_shorten`: membership characterizations.
-* `finrank_puncture_le`, `finrank_puncture_eq`, and `finrank_shorten_eq`: dimension control.
-* `finrank_shorten_add_finrank_puncture_compl`: rank–nullity for shortening and puncturing.
-* `finrank_shortenAt_add_one_of_exists_ne_zero` and `finrank_punctureAt_add_one_of_single_mem`:
+* {forward (full := TauCeti.puncture)}`puncture`: restriction of a code to a retained coordinate
+  set.
+* {forward (full := TauCeti.shorten)}`shorten`: restriction after imposing zero outside the retained
+  coordinate set.
+* {forward (full := TauCeti.punctureAt)}`punctureAt` and
+  {forward (full := TauCeti.shortenAt)}`shortenAt`: the corresponding operations deleting one
+  coordinate.
+* {forward (full := TauCeti.mem_puncture)}`mem_puncture` and
+  {forward (full := TauCeti.mem_shorten)}`mem_shorten`: membership characterizations.
+* {forward (full := TauCeti.finrank_puncture_le)}`finrank_puncture_le`,
+  {forward (full := TauCeti.finrank_puncture_eq)}`finrank_puncture_eq`, and
+  {forward (full := TauCeti.finrank_shorten_eq)}`finrank_shorten_eq`: dimension control.
+* {forward (full := TauCeti.finrank_shorten_add_finrank_puncture_compl)}`finrank_shorten_add_finrank_puncture_compl`:
+  rank–nullity for shortening and puncturing.
+* {forward (full := TauCeti.finrank_shortenAt_add_one_of_exists_ne_zero)}`finrank_shortenAt_add_one_of_exists_ne_zero`
+  and
+  {forward (full := TauCeti.finrank_punctureAt_add_one_of_single_mem)}`finrank_punctureAt_add_one_of_single_mem`:
   the exact dimension drop when deleting one coordinate.
 
 ## References
 
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
   Press, 2003, Sections 1.5 and 1.6.
 -/
 
@@ -54,7 +68,7 @@ namespace AdditiveCode
 
 variable {A ι : Type*} [AddCommGroup A]
 
-/-- Puncturing an additive code retains precisely the coordinates in `s`. -/
+/-- Puncturing an additive code retains precisely the coordinates in {lean}`s`. -/
 def puncture (C : AdditiveCode A ι) (s : Set ι) : AdditiveCode A s :=
   C.map (AddMonoidHom.pi fun i : s ↦ Pi.evalAddMonoidHom (fun _ : ι ↦ A) i)
 
@@ -151,7 +165,7 @@ section
 
 variable [Semiring F]
 
-/-- Puncturing a code at `s` retains precisely the coordinates in `s`. -/
+/-- Puncturing a code at {lean}`s` retains precisely the coordinates in {lean}`s`. -/
 noncomputable def puncture (C : LinearCode F ι) (s : Set ι) : LinearCode F s :=
   C.map (LinearMap.funLeft F F (Subtype.val : s → ι))
 
@@ -159,8 +173,8 @@ noncomputable def puncture (C : LinearCode F ι) (s : Set ι) : LinearCode F s :
 theorem puncture_def (C : LinearCode F ι) (s : Set ι) :
     puncture C s = C.map (LinearMap.funLeft F F (Subtype.val : s → ι)) := (rfl)
 
-/-- Shortening a code at `s` first imposes zero outside `s`, then retains the coordinates in
-`s`. -/
+/-- Shortening a code at {lean}`s` first imposes zero outside {lean}`s`, then retains the
+coordinates in {lean}`s`. -/
 noncomputable def shorten (C : LinearCode F ι) (s : Set ι) : LinearCode F s :=
   (C ⊓ Submodule.pi sᶜ fun _ ↦ (⊥ : Submodule F F)).map
     (LinearMap.funLeft F F (Subtype.val : s → ι))
@@ -247,7 +261,7 @@ theorem mem_shorten_singleton {C : LinearCode F ι} {i : ι} {y : ({i} : Set ι)
     refine ⟨x, hxC, fun j hj ↦ hx0 j (by simpa using hj), fun j ↦ ?_⟩
     simpa only [Subsingleton.elim j ⟨i, Set.mem_singleton i⟩] using hxy
 
-/-- Puncturing at `i` deletes that coordinate and retains all the others. -/
+/-- Puncturing at {lean}`i` deletes that coordinate and retains all the others. -/
 noncomputable def punctureAt (C : LinearCode F ι) (i : ι) :
     LinearCode F ({i}ᶜ : Set ι) :=
   puncture C {i}ᶜ
@@ -256,7 +270,7 @@ noncomputable def punctureAt (C : LinearCode F ι) (i : ι) :
 theorem punctureAt_def (C : LinearCode F ι) (i : ι) :
     punctureAt C i = puncture C {i}ᶜ := (rfl)
 
-/-- Shortening at `i` imposes zero there and retains all the other coordinates. -/
+/-- Shortening at {lean}`i` imposes zero there and retains all the other coordinates. -/
 noncomputable def shortenAt (C : LinearCode F ι) (i : ι) :
     LinearCode F ({i}ᶜ : Set ι) :=
   shorten C {i}ᶜ
@@ -265,15 +279,15 @@ noncomputable def shortenAt (C : LinearCode F ι) (i : ι) :
 theorem shortenAt_def (C : LinearCode F ι) (i : ι) :
     shortenAt C i = shorten C {i}ᶜ := (rfl)
 
-/-- A word belongs to the code punctured at `i` exactly when it is the restriction of a
+/-- A word belongs to the code punctured at {lean}`i` exactly when it is the restriction of a
 codeword to the other coordinates. -/
 @[simp]
 theorem mem_punctureAt {C : LinearCode F ι} {i : ι} {y : ({i}ᶜ : Set ι) → F} :
     y ∈ punctureAt C i ↔ ∃ x ∈ C, ∀ j : ({i}ᶜ : Set ι), x j = y j := by
   rw [punctureAt, mem_puncture]
 
-/-- A word belongs to the code shortened at `i` exactly when it extends to a codeword which is
-zero at `i`. -/
+/-- A word belongs to the code shortened at {lean}`i` exactly when it extends to a codeword which is
+zero at {lean}`i`. -/
 @[simp]
 theorem mem_shortenAt {C : LinearCode F ι} {i : ι} {y : ({i}ᶜ : Set ι) → F} :
     y ∈ shortenAt C i ↔ ∃ x ∈ C, x i = 0 ∧ ∀ j : ({i}ᶜ : Set ι), x j = y j := by
@@ -340,8 +354,8 @@ theorem shorten_top (s : Set ι) : shorten (⊤ : LinearCode F ι) s = ⊤ := by
   simp only [LinearCode.shorten_toAddSubgroup, Submodule.top_toAddSubgroup,
     AdditiveCode.shorten_top]
 
-/-- Puncturing to a single retained coordinate `i` gives the whole word space on `{i}` exactly when
-some codeword is nonzero at `i`. -/
+/-- Puncturing to a single retained coordinate {lean}`i` gives the whole word space on
+{lean}`({i} : Set ι)` exactly when some codeword is nonzero at {lean}`i`. -/
 theorem puncture_singleton_eq_top_iff {C : LinearCode F ι} {i : ι} :
     puncture C {i} = ⊤ ↔ ∃ x ∈ C, x i ≠ 0 := by
   constructor
@@ -357,8 +371,8 @@ theorem puncture_singleton_eq_top_iff {C : LinearCode F ι} {i : ι} :
     obtain rfl : j = ⟨i, rfl⟩ := Subsingleton.elim _ _
     simp [hxi]
 
-/-- Shortening to a single retained coordinate `i` gives the whole word space on `{i}` exactly when
-the unit word at `i` is a codeword. -/
+/-- Shortening to a single retained coordinate {lean}`i` gives the whole word space on
+{lean}`({i} : Set ι)` exactly when the unit word at {lean}`i` is a codeword. -/
 theorem shorten_singleton_eq_top_iff [DecidableEq ι] {C : LinearCode F ι} {i : ι} :
     shorten C {i} = ⊤ ↔ Pi.single i 1 ∈ C := by
   constructor
@@ -450,9 +464,9 @@ theorem finrank_shorten_le (C : LinearCode F ι) [FiniteDimensional F C] (s : Se
   apply Submodule.finrank_mono
   exact inf_le_left
 
-/-- **Rank–nullity for shortening and puncturing.** Restricting a code to the deleted coordinates
-`sᶜ` has kernel the words vanishing off `s`, which is the shortened code; so the dimensions of
-`shorten C s` and `puncture C sᶜ` add up to the dimension of `C`. -/
+/-- *Rank–nullity for shortening and puncturing.* Restricting a code to the deleted coordinates
+$`s^c` has kernel the words vanishing off {lean}`s`, which is the shortened code; so the dimensions
+of {lean}`shorten C s` and {lean}`puncture C sᶜ` add up to the dimension of {lean}`C`. -/
 theorem finrank_shorten_add_finrank_puncture_compl (C : LinearCode F ι) [FiniteDimensional F C]
     (s : Set ι) :
     Module.finrank F (shorten C s) + Module.finrank F (puncture C sᶜ) = Module.finrank F C := by
@@ -470,7 +484,8 @@ theorem finrank_shorten_add_finrank_puncture_compl (C : LinearCode F ι) [Finite
   rw [hrange, hkerdim] at hrn
   exact (add_comm _ _).trans hrn
 
-/-- The dimensions of `puncture C s` and `shorten C sᶜ` add up to the dimension of `C`. -/
+/-- The dimensions of {lean}`puncture C s` and {lean}`shorten C sᶜ` add up to the dimension of
+{lean}`C`. -/
 theorem finrank_puncture_add_finrank_shorten_compl (C : LinearCode F ι) [FiniteDimensional F C]
     (s : Set ι) :
     Module.finrank F (puncture C s) + Module.finrank F (shorten C sᶜ) = Module.finrank F C := by
@@ -521,7 +536,8 @@ theorem finrank_le_finrank_puncture_add_ncard_compl [Finite ι]
 
 /-! ### Deleting one coordinate -/
 
-/-- Shortening at `i` lowers the dimension by exactly one when some codeword is nonzero at `i`. -/
+/-- Shortening at {lean}`i` lowers the dimension by exactly one when some codeword is nonzero at
+{lean}`i`. -/
 theorem finrank_shortenAt_add_one_of_exists_ne_zero (C : LinearCode F ι) [FiniteDimensional F C]
     {i : ι} (h : ∃ x ∈ C, x i ≠ 0) :
     Module.finrank F (shortenAt C i) + 1 = Module.finrank F C := by
@@ -529,7 +545,7 @@ theorem finrank_shortenAt_add_one_of_exists_ne_zero (C : LinearCode F ι) [Finit
   rwa [compl_compl, puncture_singleton_eq_top_iff.mpr h, finrank_top,
     Module.finrank_fintype_fun_eq_card, Fintype.card_unique] at hdim
 
-/-- Shortening at `i` preserves the dimension when every codeword vanishes at `i`. -/
+/-- Shortening at {lean}`i` preserves the dimension when every codeword vanishes at {lean}`i`. -/
 theorem finrank_shortenAt_of_forall_eq_zero (C : LinearCode F ι) {i : ι}
     (h : ∀ x ∈ C, x i = 0) :
     Module.finrank F (shortenAt C i) = Module.finrank F C := by
@@ -539,7 +555,7 @@ theorem finrank_shortenAt_of_forall_eq_zero (C : LinearCode F ι) {i : ι}
   obtain rfl : j = i := by simpa using hj
   exact h x hx
 
-/-- Puncturing at `i` lowers the dimension by exactly one when the unit word at `i` is a
+/-- Puncturing at {lean}`i` lowers the dimension by exactly one when the unit word at {lean}`i` is a
 codeword. -/
 theorem finrank_punctureAt_add_one_of_single_mem [DecidableEq ι] (C : LinearCode F ι)
     [FiniteDimensional F C] {i : ι} (h : Pi.single i 1 ∈ C) :
@@ -548,7 +564,8 @@ theorem finrank_punctureAt_add_one_of_single_mem [DecidableEq ι] (C : LinearCod
   rwa [compl_compl, shorten_singleton_eq_top_iff.mpr h, finrank_top,
     Module.finrank_fintype_fun_eq_card, Fintype.card_unique] at hdim
 
-/-- Puncturing at `i` preserves the dimension when the unit word at `i` is not a codeword. -/
+/-- Puncturing at {lean}`i` preserves the dimension when the unit word at {lean}`i` is not a
+codeword. -/
 theorem finrank_punctureAt_of_single_notMem [DecidableEq ι] (C : LinearCode F ι) {i : ι}
     (h : Pi.single i 1 ∉ C) :
     Module.finrank F (punctureAt C i) = Module.finrank F C := by

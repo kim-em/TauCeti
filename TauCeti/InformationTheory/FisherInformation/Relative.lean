@@ -9,31 +9,36 @@ public import TauCeti.InformationTheory.FisherInformation.Basic
 
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative Fisher information
 
-For a measure `μ` on a real inner product space `F` and a function `h : F → ℝ`, the *relative
-Fisher information* is
+For a measure $`\mu` on a real inner product space $`F` and a function $`h : F \to \mathbb{R}`, the
+*relative Fisher information* is
 
 `I(h μ ‖ μ) = ∫⁻ x, ‖∇h(x)‖² / h(x) ∂μ`,
 
-valued in `[0, ∞]`. For a positive differentiable probability density `h` against `μ`, it is the
-Fisher information of the law `h μ` relative to `μ`, the second moment `∫ ‖∇ log h‖² d(h μ)` of
-the relative score (`MeasureTheory.Measure.relativeFisherInformation_eq_lintegral_gradient_log`).
-For a probability measure `μ`, it is the right side of the logarithmic Sobolev inequality written
-in divergence form, `KL(h μ ‖ μ) ≤ (C/2) I(h μ ‖ μ)`. For `μ = e^{-V} dx` it is also, under
-suitable regularity assumptions, the rate at which the relative entropy with respect to `μ` decays
-along the Langevin diffusion `dX = -∇V(X) dt + √2 dB` with unit diffusion coefficient.
+valued in $`[0, \infty]`. For a positive differentiable probability density $`h` against $`\mu`, it
+is the Fisher information of the law $`h \mu` relative to $`\mu`, the second moment
+`∫ ‖∇ log h‖² d(h μ)` of the relative score
+({forward}`MeasureTheory.Measure.relativeFisherInformation_eq_lintegral_gradient_log`). For a
+probability measure $`\mu`, it is the right side of the logarithmic Sobolev inequality written in
+divergence form, `KL(h μ ‖ μ) ≤ (C/2) I(h μ ‖ μ)`. For $`\mu = e^{-V} dx` it is also, under suitable
+regularity assumptions, the rate at which the relative entropy with respect to $`\mu` decays along
+the Langevin diffusion `dX = -∇V(X) dt + √2 dB` with unit diffusion coefficient.
 
 With `μ = volume` the definition is the location Fisher information of a Lebesgue density
-(`MeasureTheory.Measure.relativeFisherInformation_volume`), but for a probability reference it is
-a different object: the relative information of `μ` itself vanishes
-(`MeasureTheory.Measure.relativeFisherInformation_const`), whereas the Fisher information of the
-Lebesgue density of the one-dimensional standard Gaussian law is `1` (and `d` in dimension `d`).
+({forward}`MeasureTheory.Measure.relativeFisherInformation_volume`), but for a probability reference
+it is a different object: the relative information of $`\mu` itself vanishes
+({forward}`MeasureTheory.Measure.relativeFisherInformation_const`), whereas the Fisher information
+of the Lebesgue density of the one-dimensional standard Gaussian law is $`1` (and $`d` in dimension
+$`d`).
 
 As for the location Fisher information, the definition is meant for positive differentiable
-densities; at a point where `h = 0` the integrand is `0` by the convention `a / 0 = 0`.
+densities; at a point where $`h = 0` the integrand is $`0` by the convention $`a / 0 = 0`.
 
 ## Main definitions
 
@@ -42,18 +47,18 @@ densities; at a point where `h = 0` the integrand is `0` by the convention `a / 
 
 ## Main results
 
-* `MeasureTheory.Measure.relativeFisherInformation_eq_lintegral_gradient_log`: for a
-  differentiable `h`, the score form `I(h μ ‖ μ) = ∫⁻ ‖∇ log h‖² d(h μ)`.
-* `MeasureTheory.Measure.relativeFisherInformation_sq`: for `f` differentiable and nonzero
+* {forward}`MeasureTheory.Measure.relativeFisherInformation_eq_lintegral_gradient_log`: for a
+  differentiable $`h`, the score form `I(h μ ‖ μ) = ∫⁻ ‖∇ log h‖² d(h μ)`.
+* {forward}`MeasureTheory.Measure.relativeFisherInformation_sq`: for $`f` differentiable and nonzero
   almost everywhere, `I(f² μ ‖ μ) = 4 ∫⁻ ‖∇f‖² dμ`, the form in which the logarithmic Sobolev
   inequality is usually stated.
-* `TauCeti.locationFisherInformation_eq_lintegral_gradient_log`: the score form of the location
-  Fisher information, the case `μ = volume`.
+* {forward}`TauCeti.locationFisherInformation_eq_lintegral_gradient_log`: the score form of the
+  location Fisher information, the case `μ = volume`.
 
 ## References
 
-* D. Bakry, I. Gentil, M. Ledoux, *Analysis and Geometry of Markov Diffusion Operators*,
-  Grundlehren **348**, Springer, 2014, Chapter 5 (the Fisher information
+* D. Bakry, I. Gentil, M. Ledoux, _Analysis and Geometry of Markov Diffusion Operators_,
+  Grundlehren *348*, Springer, 2014, Chapter 5 (the Fisher information
   `I_μ(f) = ∫ Γ(f)/f dμ`).
 -/
 
@@ -72,11 +77,11 @@ section Measurable
 
 variable [MeasurableSpace F]
 
-/-- The **relative Fisher information** `I(h μ ‖ μ) = ∫⁻ ‖∇h(x)‖² / h(x) dμ` of a density `h`
-against a measure `μ`, in `[0, ∞]`. It is meant for positive differentiable densities, for which it
-is the second moment of the relative score `∇ log h` against `h μ`
-(`MeasureTheory.Measure.relativeFisherInformation_eq_lintegral_gradient_log`); on other functions
-the junk values of `gradient` and of division make it meaningless. -/
+/-- The *relative Fisher information* `I(h μ ‖ μ) = ∫⁻ ‖∇h(x)‖² / h(x) dμ` of a density {lean}`h`
+against a measure {lean}`μ`, in $`[0, \infty]`. It is meant for positive differentiable densities,
+for which it is the second moment of the relative score $`\nabla \log h` against $`h \mu`
+({forward}`MeasureTheory.Measure.relativeFisherInformation_eq_lintegral_gradient_log`); on other
+functions the junk values of {name}`gradient` and of division make it meaningless. -/
 def relativeFisherInformation (μ : Measure F) (h : F → ℝ) : ℝ≥0∞ :=
   ∫⁻ x, ENNReal.ofReal (‖∇ h x‖ ^ 2 / h x) ∂μ
 
@@ -85,17 +90,17 @@ theorem relativeFisherInformation_def (μ : Measure F) (h : F → ℝ) :
     μ.relativeFisherInformation h = ∫⁻ x, ENNReal.ofReal (‖∇ h x‖ ^ 2 / h x) ∂μ :=
   (rfl)
 
-/-- A constant density has relative Fisher information `0`: a law has no information relative to
+/-- A constant density has relative Fisher information $`0`: a law has no information relative to
 itself. -/
 @[simp]
 theorem relativeFisherInformation_const (μ : Measure F) (c : ℝ) :
     μ.relativeFisherInformation (fun _ ↦ c) = 0 := by
   simp [relativeFisherInformation_def]
 
-/-- **The score form of the relative Fisher information.** For a differentiable `h`, the relative
-Fisher information is the second moment of the relative score `∇ log h` against `h μ`:
-`I(h μ ‖ μ) = ∫⁻ ‖∇ log h‖² d(h μ)`. Where `h ≤ 0` both integrands vanish, so no positivity is
-needed. -/
+/-- *The score form of the relative Fisher information.* For a differentiable {lean}`h`, the
+relative Fisher information is the second moment of the relative score $`\nabla \log h` against
+$`h \mu`: `I(h μ ‖ μ) = ∫⁻ ‖∇ log h‖² d(h μ)`. Where $`h \le 0` both integrands vanish, so no
+positivity is needed. -/
 theorem relativeFisherInformation_eq_lintegral_gradient_log [OpensMeasurableSpace F]
     (μ : Measure F) {h : F → ℝ} (hh : Differentiable ℝ h) :
     μ.relativeFisherInformation h =
@@ -116,9 +121,9 @@ theorem relativeFisherInformation_eq_lintegral_gradient_log [OpensMeasurableSpac
   congr 1
   field_simp
 
-/-- **The relative Fisher information of a square.** If `f` is differentiable and nonzero
-`μ`-almost everywhere, then `I(f² μ ‖ μ) = 4 ∫⁻ ‖∇f‖² dμ`. This is the form in which, for a
-probability measure `μ`, the logarithmic Sobolev inequality `Ent_μ(f²) ≤ 2C ∫ ‖∇f‖² dμ` reads
+/-- *The relative Fisher information of a square.* If {lean}`f` is differentiable and nonzero
+{lean}`μ`-almost everywhere, then `I(f² μ ‖ μ) = 4 ∫⁻ ‖∇f‖² dμ`. This is the form in which, for a
+probability measure {lean}`μ`, the logarithmic Sobolev inequality `Ent_μ(f²) ≤ 2C ∫ ‖∇f‖² dμ` reads
 `KL(f² μ ‖ μ) ≤ (C/2) I(f² μ ‖ μ)` when `∫ f² dμ = 1`. -/
 theorem relativeFisherInformation_sq (μ : Measure F) {f : F → ℝ}
     (hf : ∀ᵐ x ∂μ, DifferentiableAt ℝ f x) (hf0 : ∀ᵐ x ∂μ, f x ≠ 0) :
@@ -140,8 +145,8 @@ theorem relativeFisherInformation_sq (μ : Measure F) {f : F → ℝ}
 
 end Measurable
 
-/-- Against Lebesgue measure (or any reference measure `volume`), the relative Fisher information
-is the location Fisher information `J(p) = ∫⁻ ‖∇p‖² / p`. -/
+/-- Against Lebesgue measure (or any reference measure {name}`volume`), the relative Fisher
+information is the location Fisher information `J(p) = ∫⁻ ‖∇p‖² / p`. -/
 theorem relativeFisherInformation_volume [MeasureSpace F] (p : F → ℝ) :
     (volume : Measure F).relativeFisherInformation p = TauCeti.locationFisherInformation p := by
   rw [relativeFisherInformation_def, TauCeti.locationFisherInformation_def]
@@ -150,11 +155,11 @@ end MeasureTheory.Measure
 
 namespace TauCeti
 
-/-- **The score form of the Fisher information.** For a differentiable `p`, the Fisher information
-is the second moment of the score `∇ log p` against the measure with density `p`:
-`J(p) = ∫⁻ ‖∇ log p‖² p`. Where `p ≤ 0` both integrands vanish, so no positivity is needed. This is
-`MeasureTheory.Measure.relativeFisherInformation_eq_lintegral_gradient_log` for the reference
-measure `volume`. -/
+/-- *The score form of the Fisher information.* For a differentiable {lean}`p`, the Fisher
+information is the second moment of the score $`\nabla \log p` against the measure with density
+{lean}`p`: `J(p) = ∫⁻ ‖∇ log p‖² p`. Where $`p \le 0` both integrands vanish, so no positivity is
+needed. This is {name}`MeasureTheory.Measure.relativeFisherInformation_eq_lintegral_gradient_log`
+for the reference measure {name}`volume`. -/
 theorem locationFisherInformation_eq_lintegral_gradient_log [MeasureSpace F]
     [OpensMeasurableSpace F] {p : F → ℝ} (hp : Differentiable ℝ p) :
     locationFisherInformation p =

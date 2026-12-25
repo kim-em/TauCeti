@@ -9,57 +9,63 @@ public import Mathlib.GroupTheory.GroupAction.Primitive
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Rudvalis.Basic
 import all TauCeti.GroupTheory.SpecificGroups.Sporadic.Rudvalis.Transversal
 import TauCeti.GroupTheory.GroupAction.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitivity of the permutation model of the Rudvalis group
 
-The permutation model `TauCeti.Sporadic.Ru` of the Rudvalis group acts primitively on its `4060`
-points.
+The permutation model {name}`TauCeti.Sporadic.Ru` of the Rudvalis group acts primitively on its
+$`4060` points.
 
-The points other than `0` are divided into two sets, of `1755` and of `2304` points, with the
-representatives `1` and `6`, and the stabilizer of the point `0` joins any two points of one set.
-A block containing `0` and another point `x` contains the orbit of `x` under that stabilizer, so
-it consists of `0` and of all the points of one of the two sets, or of both: it has `1756`, `2305`
-or `4060` elements. The size of a block of a transitive action divides the degree
-`4060 = 2² · 5 · 7 · 29`, which neither `1756 = 2² · 439` nor `2305 = 5 · 461` does, so the block
-is everything (`MulAction.IsPreprimitive.of_forall_mem_orbit_stabilizer`). Only these inclusions
-in orbits are used. The two sets are the suborbits of lengths `1755` and `2304` of the action of
-rank three of the Rudvalis group on the cosets of `²F₄(2)`, but that they are different orbits of
-the stabilizer of `0` is not shown here.
+The points other than $`0` are divided into two sets, of $`1755` and of $`2304` points, with the
+representatives $`1` and $`6`, and the stabilizer of the point $`0` joins any two points of one set.
+A block containing $`0` and another point $`x` contains the orbit of $`x` under that stabilizer, so
+it consists of $`0` and of all the points of one of the two sets, or of both: it has $`1756`,
+$`2305` or $`4060` elements. The size of a block of a transitive action divides the degree
+$`4060 = 2^2 \cdot 5 \cdot 7 \cdot 29`, which neither $`1756 = 2^2 \cdot 439` nor
+$`2305 = 5 \cdot 461` does, so the block is everything
+({name}`MulAction.IsPreprimitive.of_forall_mem_orbit_stabilizer`). Only these inclusions in orbits
+are used. The two sets are the suborbits of lengths $`1755` and $`2304` of the action of rank three
+of the Rudvalis group on the cosets of $`{}^2F_4(2)`, but that they are different orbits of the
+stabilizer of $`0` is not shown here.
 
-The two sets are not intervals in the numbering of the model, so the set of `1755` points is
-recorded by a table with one bit for each point. Its points are the points to which the elements
-of the second level of the transversal of
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.Rudvalis.Transversal` send the point `1`; these
-elements fix the point `0` by the check made in that module, which is not repeated here. For each
-of the other `2304` points `x` there is an explicit word in the elements `Ru.a * Ru.b`,
-`Ru.a * Ru.b ^ 2` and `Ru.a * Ru.b⁻¹` that fixes `0` and sends `6` to `x`. These `2304` words were
-found by a breadth-first search on ordered pairs of points, and are read with the private
-evaluation of words of that module. They are private computation data: only their kernel-checked
-evaluations at the points `0` and `6` enter the proofs. Neither the order of the model nor its
-simplicity is asserted here.
+The two sets are not intervals in the numbering of the model, so the set of $`1755` points is
+recorded by a table with one bit for each point. Its points are the points to which the elements of
+the second level of the transversal of
+{module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Rudvalis.Transversal` send the point $`1`;
+these elements fix the point $`0` by the check made in that module, which is not repeated here. For
+each of the other $`2304` points $`x` there is an explicit word in the elements
+{forward_lean (ns := TauCeti.Sporadic.Ru)}`Ru.a * Ru.b`,
+{forward_lean (ns := TauCeti.Sporadic.Ru)}`Ru.a * Ru.b ^ 2` and
+{forward_lean (ns := TauCeti.Sporadic.Ru)}`Ru.a * Ru.b⁻¹` that fixes $`0` and sends $`6` to $`x`.
+These $`2304` words were found by a breadth-first search on ordered pairs of points, and are read
+with the private evaluation of words of that module. They are private computation data: only their
+kernel-checked evaluations at the points $`0` and $`6` enter the proofs. Neither the order of the
+model nor its simplicity is asserted here.
 
 The formalization follows the proof of primitivity of the model of the Held group in the module
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Primitive`, whose construction it adapts to the
-model of the Rudvalis group: a table of the sets of the points, one word in the stabilizer of the
-point `0` for each point, and the count of the points of each set.
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Primitive`, whose construction it
+adapts to the model of the Rudvalis group: a table of the sets of the points, one word in the
+stabilizer of the point $`0` for each point, and the count of the points of each set.
 
 Primitivity is what the action contributes to the simplicity of the model: a nontrivial normal
 subgroup of a primitive group is transitive, so its order is divisible by the degree.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Ru.instIsPreprimitive`: the model is primitive on its `4060` points.
+* {forward}`TauCeti.Sporadic.Ru.instIsPreprimitive`: the model is primitive on its $`4060` points.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the page of `Ru`, for the maximal subgroup `²F₄(2)` of index `4060`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Ru/>.
-* C. E. Praeger and L. H. Soicher, *Low Rank Representations and Graphs for Sporadic Groups*,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  the page of {forward_lean (ns := TauCeti.Sporadic.Ru)}`Ru`, for the maximal subgroup $`{}^2F_4(2)`
+  of index $`4060`, {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Ru/`.
+* C. E. Praeger and L. H. Soicher, _Low Rank Representations and Graphs for Sporadic Groups_,
   Australian Mathematical Society Lecture Series 8, Cambridge University Press, 1997, for the
-  action of rank three with suborbits of lengths `1`, `1755` and `2304`.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163,
+  action of rank three with suborbits of lengths $`1`, $`1755` and $`2304`.
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163,
   Springer, 1996, §1.5, for blocks and primitivity.
 -/
 
@@ -71,9 +77,9 @@ namespace TauCeti.Sporadic.Ru
 
 /-! ### The two sets of points -/
 
-/-- The table of the set of `1755` points: bit `x` is set exactly when the point `x` belongs to
-it. Each entry of the list holds `368` consecutive bits, the first of them in its lowest bit, and
-is one digit in base `2 ^ 368` of the number. -/
+/-- The table of the set of $`1755` points: bit $`x` is set exactly when the point $`x` belongs to
+it. Each entry of the list holds $`368` consecutive bits, the first of them in its lowest bit, and
+is one digit in base $`2^{368}` of the number. -/
 private noncomputable def suborbitTable : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x10aae722981002d6861dba618c80f40d975d6c4e9eeac09d7a4360a09d4407c18a54271a3fc71a560089c8a61cbe,
@@ -89,21 +95,21 @@ private noncomputable def suborbitTable : ℕ :=
      0x0df0b3a53a4912d63c47011654584caa2570418fe6a13f170247171b8802c390c5f210313ef09160de11a3e548db,
      0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000262]
 
-/-- The set of a point other than `0`: `true` for the `1755` points of `suborbitTable`, and
-`false` for the other `2304` points. -/
+/-- The set of a point other than $`0`: {name}`true` for the $`1755` points of
+{name}`suborbitTable`, and {name}`false` for the other $`2304` points. -/
 private noncomputable def suborbit (x : Fin 4060) : Bool := suborbitTable.testBit x
 
-/-- The representatives `1` and `6` of the two sets. -/
+/-- The representatives $`1` and $`6` of the two sets. -/
 private def suborbitRep (t : Bool) : Fin 4060 := if t then 1 else 6
 
-/-! ### Words in the stabilizer of the point `0` -/
+/-! ### Words in the stabilizer of the point $`0` -/
 
-/-- The words for the first `1150` of the `2304` points outside `suborbitTable`, in increasing
-order of the points: field `i` of width `34`, that is seventeen digits in base four, encodes a
-word, read by `word`, that fixes the point `0` and sends the point `6` to the `i`-th of these
-points. The fields are packed as in `secondWords`: each entry of the list holds ten consecutive
-fields, the first of them in its lowest `34` bits, and is one digit in base `2 ^ 340` of the
-number. -/
+/-- The words for the first $`1150` of the $`2304` points outside {name}`suborbitTable`, in
+increasing order of the points: field $`i` of width $`34`, that is seventeen digits in base four,
+encodes a word, read by {forward}`TauCeti.Sporadic.Ru.word`, that fixes the point $`0` and sends the
+point $`6` to the $`i`-th of these points. The fields are packed as in
+{forward}`TauCeti.Sporadic.Ru.secondWords`: each entry of the list holds ten consecutive fields, the
+first of them in its lowest $`34` bits, and is one digit in base $`2^{340}` of the number. -/
 private noncomputable def farWordsLow : ℕ :=
   Nat.ofDigits (2 ^ 340)
     [0x075e96ba839fb65ee01f5bab742bf6599a00bbed6d8199ba5ab06bab55f8035bed6d0ff99697400000000,
@@ -222,8 +228,8 @@ private noncomputable def farWordsLow : ℕ :=
      0x029ff7db40169eeb505ebed7541d95bfaa0ef6babe417f97df72ae5e7e743e9659f7003767564ddedeaa6,
      0x07dbeaee4367a9fae069a9ebbc07be6a9f3fdb955f81fb569ed009f7f99801b5f96f0d7bfdf5801a79e99]
 
-/-- The words for the last `1154` of the `2304` points outside `suborbitTable`, packed as in
-`farWordsLow`. -/
+/-- The words for the last $`1154` of the $`2304` points outside {name}`suborbitTable`, packed as in
+{name}`farWordsLow`. -/
 private noncomputable def farWordsHigh : ℕ :=
   Nat.ofDigits (2 ^ 340)
     [0x2e7ee99a456ba9aa50bf9fa69815f5fe5501efa56a43565ae7b07b557eec166eb96b000aa67f809aa5666,
@@ -343,30 +349,30 @@ private noncomputable def farWordsHigh : ℕ :=
      0x0d695b6a45bafb66b17a5faf6c09bab9bf03fa5f9980256ba9d05e797b9800d6b966035fe66745f69579a,
      0x000000000000000000000000000000000000000000000000000003beeb785d7ffaf7003bf5af80bee6597]
 
-/-- The words for the `2304` points other than `0` outside `suborbitTable`, in increasing order of
-the points. -/
+/-- The words for the $`2304` points other than $`0` outside {name}`suborbitTable`, in increasing
+order of the points. -/
 private noncomputable def farWords : List ℕ :=
   (List.range 1150).map (Nat.bitField 34 farWordsLow) ++
     (List.range 1154).map (Nat.bitField 34 farWordsHigh)
 
-/-- The finite check for the set of `1`: the elements of the second level of the transversal send
-the point `1` to the points of `suborbitTable`, in increasing order. -/
+/-- The finite check for the set of $`1`: the elements of the second level of the transversal send
+the point $`1` to the points of {name}`suborbitTable`, in increasing order. -/
 private theorem map_transversal_one_apply_one :
     (transversal 1).map (fun r ↦ (r 1).val) =
       (List.range 4060).filter fun x ↦ suborbitTable.testBit x := by
   decide +kernel
 
-/-- The finite check for the set of `6`: the words of `farWords` fix the point `0` and send the
-point `6` to the points other than `0` outside `suborbitTable`, in increasing order. -/
+/-- The finite check for the set of $`6`: the words of {name}`farWords` fix the point $`0` and send
+the point $`6` to the points other than $`0` outside {name}`suborbitTable`, in increasing order. -/
 private theorem map_word_farWords :
     farWords.map (fun w ↦ ((word w 0).val, (word w 6).val)) =
       ((List.range 4060).filter fun x ↦ x ≠ 0 && !suborbitTable.testBit x).map fun x ↦ (0, x) := by
   decide +kernel
 
-/-! ### Orbits of the stabilizer of the point `0` -/
+/-! ### Orbits of the stabilizer of the point $`0` -/
 
-/-- Each point of `suborbitTable` lies in the orbit of the point `1` under the stabilizer of the
-point `0`. -/
+/-- Each point of {name}`suborbitTable` lies in the orbit of the point $`1` under the stabilizer of
+the point $`0`. -/
 private theorem mem_orbit_stabilizer_zero_one {x : Fin 4060} (h : suborbit x = true) :
     x ∈ orbit (stabilizer Ru (0 : Fin 4060)) 1 := by
   have hmem : x.val ∈ (transversal 1).map fun r ↦ (r 1).val := by
@@ -375,8 +381,8 @@ private theorem mem_orbit_stabilizer_zero_one {x : Fin 4060} (h : suborbit x = t
   obtain ⟨r, hr, hrx⟩ := List.mem_map.1 hmem
   exact Fin.ext hrx ▸ apply_one_mem_orbit_stabilizer_zero hr
 
-/-- Each point other than `0` outside `suborbitTable` lies in the orbit of the point `6` under the
-stabilizer of the point `0`. -/
+/-- Each point other than $`0` outside {name}`suborbitTable` lies in the orbit of the point $`6`
+under the stabilizer of the point $`0`. -/
 private theorem mem_orbit_stabilizer_zero_six {x : Fin 4060} (hx : x ≠ 0)
     (h : suborbit x = false) : x ∈ orbit (stabilizer Ru (0 : Fin 4060)) 6 := by
   have hmem : (0, x.val) ∈ farWords.map fun w ↦ ((word w 0).val, (word w 6).val) := by
@@ -390,15 +396,15 @@ private theorem mem_orbit_stabilizer_zero_six {x : Fin 4060} (hx : x ≠ 0)
   · simpa only [Subgroup.mk_smul, Equiv.Perm.smul_def] using Fin.val_eq_zero_iff.1 h0
   · simpa only [Subgroup.mk_smul, Equiv.Perm.smul_def] using hwx
 
-/-- Every point other than `0` lies in the orbit of the representative of its set under the
-stabilizer of `0`. -/
+/-- Every point other than $`0` lies in the orbit of the representative of its set under the
+stabilizer of $`0`. -/
 private theorem mem_orbit_suborbitRep {x : Fin 4060} (hx : x ≠ 0) :
     x ∈ orbit (stabilizer Ru (0 : Fin 4060)) (suborbitRep (suborbit x)) := by
   cases h : suborbit x
   · exact mem_orbit_stabilizer_zero_six hx h
   · exact mem_orbit_stabilizer_zero_one h
 
-/-- Two points other than `0` in the same set lie in one orbit of the stabilizer of `0`. -/
+/-- Two points other than $`0` in the same set lie in one orbit of the stabilizer of $`0`. -/
 private theorem mem_orbit_stabilizer {x y : Fin 4060} (hx : x ≠ 0) (hy : y ≠ 0)
     (h : suborbit x = suborbit y) : y ∈ orbit (stabilizer Ru (0 : Fin 4060)) x := by
   rw [orbit_eq_iff.mpr (mem_orbit_suborbitRep hx), h]
@@ -406,7 +412,7 @@ private theorem mem_orbit_stabilizer {x y : Fin 4060} (hx : x ≠ 0) (hy : y ≠
 
 /-! ### Primitivity -/
 
-/-- **The permutation model of the Rudvalis group is primitive** on its `4060` points. -/
+/-- *The permutation model of the Rudvalis group is primitive* on its $`4060` points. -/
 instance instIsPreprimitive : IsPreprimitive Ru (Fin 4060) := by
   refine IsPreprimitive.of_forall_mem_orbit_stabilizer 0 suborbit
     (fun x y hx hy h ↦ mem_orbit_stabilizer hx hy h) fun s ↦ ?_

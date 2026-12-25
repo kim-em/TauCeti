@@ -8,6 +8,8 @@ module
 public import TauCeti.InformationTheory.Coding.Elementary.Basic
 public import TauCeti.InformationTheory.Coding.Puncture.Basic
 
+set_option doc.verso true
+
 /-!
 # Coordinate operations on repetition codes
 
@@ -17,7 +19,7 @@ coordinate vanishes everywhere.
 
 ## References
 
-W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
 Press (2003), §§1.4–1.5.
 -/
 

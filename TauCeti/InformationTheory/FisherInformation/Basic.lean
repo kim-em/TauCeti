@@ -9,23 +9,27 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import TauCeti.MeasureTheory.Integral.Dilation
 import TauCeti.Analysis.Calculus.Gradient.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fisher information of a density
 
-For a function `p : F → ℝ` on a real inner product space `F` with a reference measure `volume`,
-the *location Fisher information* is
+For a function $`p : F \to \mathbb{R}` on a real inner product space $`F` with a reference measure
+`volume`, the _location Fisher information_ is
 
 `J(p) = ∫⁻ y, ‖∇p(y)‖² / p(y)`,
 
-valued in `[0, ∞]`. For a positive differentiable probability density `p`, it is the second
-moment `∫ ‖∇ log p‖² p` of the score `∇ log p` of the law with density `p`; on the line it is the
-Fisher information at `θ = 0` of the location family `p(· - θ)`. This is a different object from
-`TauCeti.fisherInformation`, the Fisher information of a real-parameter family of laws.
+valued in $`[0, \infty]`. For a positive differentiable probability density $`p`, it is the second
+moment `∫ ‖∇ log p‖² p` of the score $`\nabla \log p` of the law with density $`p`; on the line it
+is the Fisher information at $`\theta = 0` of the location family $`p(\cdot - \theta)`. This is a
+different object from `TauCeti.fisherInformation`, the Fisher information of a real-parameter family
+of laws.
 
-The definition is meant for positive differentiable densities. On other functions the junk values
-of `gradient` and of division make it meaningless: the indicator function of `[0, 1]` gets the
-value `0`, although the uniform law on `[0, 1]` has infinite Fisher information in the sense of
+The definition is meant for positive differentiable densities. On other functions the junk values of
+{name}`gradient` and of division make it meaningless: the indicator function of $`[0, 1]` gets the
+value $`0`, although the uniform law on $`[0, 1]` has infinite Fisher information in the sense of
 absolutely continuous densities.
 
 The Fisher information is the derivative of the differential entropy along the heat flow
@@ -34,20 +38,20 @@ power inequality.
 
 ## Main definitions
 
-* `TauCeti.locationFisherInformation p`: the Fisher information `∫⁻ ‖∇p‖² / p` of `p`.
+* `TauCeti.locationFisherInformation p`: the Fisher information `∫⁻ ‖∇p‖² / p` of $`p`.
 
 ## Main results
 
-* `TauCeti.locationFisherInformation_const_mul`: `J(k p) = k J(p)` for `k ≥ 0`.
-* `TauCeti.locationFisherInformation_comp_smul`: `J(p(a • ·)) = a² |a|⁻ⁿ J(p)` on a space of
-  dimension `n` with an additive Haar measure.
+* {forward}`TauCeti.locationFisherInformation_const_mul`: `J(k p) = k J(p)` for $`k \ge 0`.
+* {forward}`TauCeti.locationFisherInformation_comp_smul`: `J(p(a • ·)) = a² |a|⁻ⁿ J(p)` on a space
+  of dimension $`n` with an additive Haar measure.
 
 ## References
 
 * A. J. Stam, *Some inequalities satisfied by the quantities of information of Fisher and
-  Shannon*, Information and Control **2** (1959), 101–112.
-* O. Rioul, *Information theoretic proofs of entropy power inequalities*, IEEE Trans. Inform.
-  Theory **57** (2011), 33–55, arXiv:0704.1751v2, equations (13) and (14), p. 8.
+  Shannon*, Information and Control *2* (1959), 101–112.
+* O. Rioul, _Information theoretic proofs of entropy power inequalities_, IEEE Trans. Inform.
+  Theory *57* (2011), 33–55, arXiv:0704.1751v2, equations (13) and (14), p. 8.
 -/
 
 public section
@@ -62,11 +66,11 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
   [MeasureSpace F]
 
-/-- The **location Fisher information** `J(p) = ∫⁻ ‖∇p(y)‖² / p(y) dy` of a function `p`, in
-`[0, ∞]`. It is meant for positive differentiable densities, for which it is the second moment of
-the score `∇ log p` (`TauCeti.locationFisherInformation_eq_lintegral_gradient_log` in
-`TauCeti.InformationTheory.FisherInformation.Relative`); on other
-functions the junk values of `gradient` and of division make it meaningless. -/
+/-- The *location Fisher information* `J(p) = ∫⁻ ‖∇p(y)‖² / p(y) dy` of a function {lean}`p`, in
+$`[0, \infty]`. It is meant for positive differentiable densities, for which it is the second moment
+of the score $`\nabla \log p` (`TauCeti.locationFisherInformation_eq_lintegral_gradient_log` in
+{module -checked}`TauCeti.InformationTheory.FisherInformation.Relative`); on other functions the
+junk values of {name}`gradient` and of division make it meaningless. -/
 def locationFisherInformation (p : F → ℝ) : ℝ≥0∞ :=
   ∫⁻ y, ENNReal.ofReal (‖∇ p y‖ ^ 2 / p y)
 
@@ -75,7 +79,7 @@ theorem locationFisherInformation_def (p : F → ℝ) :
     locationFisherInformation p = ∫⁻ y, ENNReal.ofReal (‖∇ p y‖ ^ 2 / p y) :=
   (rfl)
 
-/-- **Homogeneity of the Fisher information:** `J(k p) = k J(p)` for `k ≥ 0`. -/
+/-- *Homogeneity of the Fisher information:* `J(k p) = k J(p)` for $`k \ge 0`. -/
 theorem locationFisherInformation_const_mul {k : ℝ} (hk : 0 ≤ k) (p : F → ℝ) :
     locationFisherInformation (fun y ↦ k * p y) =
       ENNReal.ofReal k * locationFisherInformation p := by
@@ -94,8 +98,8 @@ theorem locationFisherInformation_const_mul {k : ℝ} (hk : 0 ≤ k) (p : F → 
   simp_rw [locationFisherInformation_def, hint]
   exact lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
 
-/-- **Dilation of the Fisher information.** On a space of dimension `n` with an additive Haar
-measure, `J(p(a • ·)) = a² |a|⁻ⁿ J(p)`. For `a = 0` both sides vanish. -/
+/-- *Dilation of the Fisher information.* On a space of dimension $`n` with an additive Haar
+measure, `J(p(a • ·)) = a² |a|⁻ⁿ J(p)`. For $`a = 0` both sides vanish. -/
 theorem locationFisherInformation_comp_smul [BorelSpace F] [FiniteDimensional ℝ F]
     [(volume : Measure F).IsAddHaarMeasure] (p : F → ℝ) (a : ℝ) :
     locationFisherInformation (fun y ↦ p (a • y)) =

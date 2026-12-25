@@ -7,67 +7,76 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Presentation
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Sift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A lower bound for the order of the permutation model of the Fischer group `Fi₂₂`
+# A lower bound for the order of the permutation model of the Fischer group $`\mathrm{Fi}_{22}`
 
-The permutation model `TauCeti.Sporadic.Fi22` of the Fischer group `Fi₂₂` on `3510` points has at
-least `64561751654400 = 2¹⁷ · 3⁹ · 5² · 7 · 11 · 13` elements, the order of `Fi₂₂`
-(`TauCeti.Sporadic.le_natCard_Fi22`). Through the surjection
-`TauCeti.Sporadic.exists_surjective_Fi22`, the group presented by the presentation of `Fi₂₂` has
-at least as many elements whenever it is finite (`TauCeti.Sporadic.le_natCard_group_Fi22`).
+The permutation model {name}`TauCeti.Sporadic.Fi22` of the Fischer group $`\mathrm{Fi}_{22}` on
+$`3510` points has at least $`64561751654400 = 2^{17} \cdot 3^9 \cdot 5^2 \cdot 7 \cdot 11 \cdot 13`
+elements, the order of $`\mathrm{Fi}_{22}` ({forward}`TauCeti.Sporadic.le_natCard_Fi22`). Through
+the surjection {name}`TauCeti.Sporadic.exists_surjective_Fi22`, the group presented by the
+presentation of $`\mathrm{Fi}_{22}` has at least as many elements whenever it is finite
+({forward}`TauCeti.Sporadic.le_natCard_group_Fi22`).
 
 The bound is the easy half of the Schreier–Sims order computation. Along the seven points
-`0, 1, 2, 4, 10, 46, 694` the stabilizer chain of the model has basic orbits of lengths at least
-`3510, 693, 512, 120, 36, 6, 2`, whose product is `64561751654400`: for the `i`-th point `p` and
-each of the listed number of points `x`, there is an explicit word in the generators `Fi22.a`,
-`Fi22.b` and their inverses that fixes the earlier points of the sequence and sends `p` to `x`.
-The words of a level are listed in increasing order of the points `x`, and
-`TauCeti.sortedTransversalCheck` verifies both conditions by evaluating every word at the points
-of the sequence and comparing consecutive images. The words of a level thus lie in the
-corresponding member of the stabilizer chain and move `p` to distinct points, and
-`Subgroup.prod_length_le_natCard_of_transversalCheck` bounds the order below by the product of
-their numbers. The first level has `3510` words, which send the point `0` to every point; this is
-the transitivity of the model, by `Subgroup.isPretransitive_of_transversalCheck`. The second level
-has `693` words, which fix the point `0` and send the point `1` to the points `1`, …, `693`, so
-these points lie in one orbit of the stabilizer of the point `0`
-(`TauCeti.Sporadic.Fi22.mem_orbit_stabilizer_zero_one`).
+$`0, 1, 2, 4, 10, 46, 694` the stabilizer chain of the model has basic orbits of lengths at least
+$`3510, 693, 512, 120, 36, 6, 2`, whose product is $`64561751654400`: for the $`i`-th point $`p` and
+each of the listed number of points $`x`, there is an explicit word in the generators
+{name (full := TauCeti.Sporadic.Fi22.a)}`Fi22.a`, {name (full := TauCeti.Sporadic.Fi22.b)}`Fi22.b`
+and their inverses that fixes the earlier points of the sequence and sends $`p` to $`x`. The words
+of a level are listed in increasing order of the points $`x`, and
+{name}`TauCeti.sortedTransversalCheck` verifies both conditions by evaluating every word at the
+points of the sequence and comparing consecutive images. The words of a level thus lie in the
+corresponding member of the stabilizer chain and move $`p` to distinct points, and
+{name}`Subgroup.prod_length_le_natCard_of_transversalCheck` bounds the order below by the product of
+their numbers. The first level has $`3510` words, which send the point $`0` to every point; this is
+the transitivity of the model, by {name}`Subgroup.isPretransitive_of_transversalCheck`. The second
+level has $`693` words, which fix the point $`0` and send the point $`1` to the points $`1`, …,
+$`693`, so these points lie in one orbit of the stabilizer of the point $`0`
+({forward}`TauCeti.Sporadic.Fi22.mem_orbit_stabilizer_zero_one`).
 
 The words were found by a computer search in the Cayley graph of the model. They are private
 computation data: only the kernel-checked evaluations of the words at the seven points enter the
 proofs, so nothing depends on how the words were found.
 
-That the model has at most `64561751654400` elements is not shown here. The lower bound is the
-half of the comparison with the presented group that concerns the model: a surjection from a
-finite group with at most `64561751654400` elements onto the model is injective, so a proof of
-`Finite SporadicName.Fi22.Group` together with a bound
-`Nat.card SporadicName.Fi22.Group ≤ 64561751654400` would identify the presented group with the
-model and give the exact order of both. The finiteness is needed separately, because `Nat.card`
-of an infinite group is `0`.
+That the model has at most $`64561751654400` elements is not shown here. The lower bound is the half
+of the comparison with the presented group that concerns the model: a surjection from a finite group
+with at most $`64561751654400` elements onto the model is injective, so a proof of
+{forward_lean (ns := TauCeti.Sporadic.Fi22)}`Finite SporadicName.Fi22.Group` together with a bound
+{forward_lean (ns := TauCeti.Sporadic.Fi22)}`Nat.card SporadicName.Fi22.Group ≤ 64561751654400`
+would identify the presented group with the model and give the exact order of both. The finiteness
+is needed separately, because {name}`Nat.card` of an infinite group is $`0`.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Fi22.instIsPretransitive`: the model is transitive on its `3510` points.
-* `TauCeti.Sporadic.Fi22.mem_orbit_stabilizer_zero_one`: the points `1`, …, `693` lie in the orbit
-  of the point `1` under the stabilizer of the point `0`.
-* `TauCeti.Sporadic.le_natCard_Fi22`: the model has at least `64561751654400` elements.
-* `TauCeti.Sporadic.le_natCard_group_Fi22`: the presented group, when finite, has at least
-  `64561751654400` elements.
+* {forward}`TauCeti.Sporadic.Fi22.instIsPretransitive`: the model is transitive on its $`3510`
+  points.
+* {forward}`TauCeti.Sporadic.Fi22.mem_orbit_stabilizer_zero_one`: the points $`1`, …, $`693` lie in
+  the orbit of the point $`1` under the stabilizer of the point $`0`.
+* {forward}`TauCeti.Sporadic.le_natCard_Fi22`: the model has at least $`64561751654400` elements.
+* {forward}`TauCeti.Sporadic.le_natCard_group_Fi22`: the presented group, when finite, has at least
+  $`64561751654400` elements.
 
 ## Implementation notes
 
-This file is adapted from `TauCeti/GroupTheory/SpecificGroups/Sporadic/Suzuki/Transversal.lean`
-(module `TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Transversal`), which proves the same
-bounds for the permutation model `TauCeti.Sporadic.Suz` of the Suzuki group. The layout of the
-file, the encoding of a word by the octal digits of a natural number, the packing of the words of
-a level into the fields of one natural number, and the proofs of the two bounds are taken from
-that file; the generators, the points and the words are those of the model of `Fi₂₂`.
+This file is adapted from
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Transversal` (module
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Transversal`), which proves the
+same bounds for the permutation model
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Basic")}`TauCeti.Sporadic.Suz`
+of the Suzuki group. The layout of the file, the encoding of a word by the octal digits of a natural
+number, the packing of the words of a level into the fields of one natural number, and the proofs of
+the two bounds are taken from that file; the generators, the points and the words are those of the
+model of $`\mathrm{Fi}_{22}`.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the page of `Fi₂₂`, <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/F22/>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  the page of $`\mathrm{Fi}_{22}`, {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/F22/`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1.
 -/
 
@@ -81,8 +90,8 @@ namespace Fi22
 
 /-! ### Words in the generators -/
 
-/-- The letters of the words: `1` and `2` stand for the generators `a` and `b`, and `3` and `4`
-for their inverses. No other number occurs in a word; it is read as the identity. -/
+/-- The letters of the words: $`1` and $`2` stand for the generators {name}`a` and {name}`b`, and
+$`3` and $`4` for their inverses. No other number occurs in a word; it is read as the identity. -/
 private noncomputable def letter : ℕ → Equiv.Perm (Fin 3510)
   | 1 => a
   | 2 => b
@@ -94,10 +103,11 @@ private theorem letter_mem (t : ℕ) : letter t ∈ Fi22 := by
   unfold letter
   split <;> simp [a_mem, b_mem]
 
-/-- The element of `Equiv.Perm (Fin 3510)` given by a word in `a`, `b` and their inverses. The
-word is encoded by a natural number whose octal digits, read from the most significant one, are
-its letters: `0o4123` encodes `b⁻¹ * a * b * a⁻¹`. The element is the product of the letters in
-that order, so the last letter acts first, and `0` encodes the empty word. -/
+/-- The element of {lean}`Equiv.Perm (Fin 3510)` given by a word in {name}`a`, {name}`b` and their
+inverses. The word is encoded by a natural number whose octal digits, read from the most significant
+one, are its letters: $`0o_{4123}` encodes $`b^{-1} \cdot a \cdot b \cdot a^{-1}`. The element is
+the product of the letters in that order, so the last letter acts first, and $`0` encodes the empty
+word. -/
 private noncomputable def word (w : ℕ) : Equiv.Perm (Fin 3510) :=
   ((Nat.digits 8 w).reverse.map letter).prod
 
@@ -106,19 +116,19 @@ private theorem word_mem (w : ℕ) : word w ∈ Fi22 :=
 
 /-! ### The points and the words of the seven levels -/
 
-/-- The sequence of points `0, 1, 2, 4, 10, 46, 694` along which the stabilizer chain is taken,
-continued by `0`. -/
+/-- The sequence of points $`0, 1, 2, 4, 10, 46, 694` along which the stabilizer chain is taken,
+continued by $`0`. -/
 private def basePoint (i : ℕ) : Fin 3510 :=
   Fin.ofNat 3510 ([0, 1, 2, 4, 10, 46, 694].getD i 0)
 
 private theorem basePoint_zero : basePoint 0 = 0 :=
   rfl
 
-/-- The words of the first level for the points `0, …, 1169`: field `x` of width `27`, that is
-nine octal digits, encodes a word sending the point `0` to the point `x`. As for the tables of the
-generators, the fields are packed into one natural number, which the kernel reads by binary
+/-- The words of the first level for the points $`0, \ldots, 1169`: field $`x` of width $`27`, that
+is nine octal digits, encodes a word sending the point $`0` to the point $`x`. As for the tables of
+the generators, the fields are packed into one natural number, which the kernel reads by binary
 arithmetic. Each entry of the list below holds ten consecutive fields, the first of them in its
-lowest nine octal digits, and is one digit in base `8 ^ 90` of that number. -/
+lowest nine octal digits, and is one digit in base $`8^{90}` of that number. -/
 private noncomputable def firstWordsLow : ℕ :=
   Nat.ofDigits (8 ^ 90)
     [0o034434322233333411000044112043223441001414112212344112003441144012234121000011112000000000,
@@ -239,8 +249,8 @@ private noncomputable def firstWordsLow : ℕ :=
      0o004414414001412332000034343003232323001214332000143432002321444001112322003443441041221211,
      0o021411221003434122002343321001443323022223211002114433004333322000033341043443433034322211]
 
-/-- The words of the first level for the points `1170, …, 2339`, packed as in `firstWordsLow`:
-field `x` encodes a word sending the point `0` to the point `1170 + x`. -/
+/-- The words of the first level for the points $`1170, \ldots, 2339`, packed as in
+{name}`firstWordsLow`: field $`x` encodes a word sending the point $`0` to the point $`1170 + x`. -/
 private noncomputable def firstWordsMid : ℕ :=
   Nat.ofDigits (8 ^ 90)
     [0o002321441000411114001432343002114141002114114004144112044122111002143341002232322000014323,
@@ -361,8 +371,8 @@ private noncomputable def firstWordsMid : ℕ :=
      0o000023321012332212003222344000003321000322222002232122000041144001214141004411141003322211,
      0o022322111004433412041411121000221123043444122001212322000121111001441111011232144001222212]
 
-/-- The words of the first level for the points `2340, …, 3509`, packed as in `firstWordsLow`:
-field `x` encodes a word sending the point `0` to the point `2340 + x`. -/
+/-- The words of the first level for the points $`2340, \ldots, 3509`, packed as in
+{name}`firstWordsLow`: field $`x` encodes a word sending the point $`0` to the point $`2340 + x`. -/
 private noncomputable def firstWordsHigh : ℕ :=
   Nat.ofDigits (8 ^ 90)
     [0o000000043012143412043412121002141443002333412004333214000233232000000323001232114002343211,
@@ -483,9 +493,9 @@ private noncomputable def firstWordsHigh : ℕ :=
      0o000414144000044143000002332000432332011434121000434322001144432004412121000022223032333341,
      0o002332121001233333004343441001412111012111223004333321000434434000001223001211144000344412]
 
-/-- The words of the second level, packed as in `firstWordsLow` with fields of fifteen octal
-digits, six to an entry: field `j` encodes a word fixing the point `0` and sending the point `1`
-to the `j`-th of `693` points, in increasing order. -/
+/-- The words of the second level, packed as in {name}`firstWordsLow` with fields of fifteen octal
+digits, six to an entry: field $`j` encodes a word fixing the point $`0` and sending the point $`1`
+to the $`j`-th of $`693` points, in increasing order. -/
 private noncomputable def secondWords : ℕ :=
   Nat.ofDigits (8 ^ 90)
     [0o003433233332211000344411214343001434111232222000441443223221021433411432321000000000000000,
@@ -605,9 +615,9 @@ private noncomputable def secondWords : ℕ :=
      0o034411112233441004333321222323000023214122234000112123333321021214343334412000014434144121,
      0o000000000000000000000000000000000000000000000023412144414323000432322344411000212344411433]
 
-/-- The words of the third level, packed as in `firstWordsLow` with fields of twenty-one octal
-digits, four to an entry: field `j` encodes a word fixing the points `0` and `1` and sending the
-point `2` to the `j`-th of `512` points, in increasing order. -/
+/-- The words of the third level, packed as in {name}`firstWordsLow` with fields of twenty-one octal
+digits, four to an entry: field $`j` encodes a word fixing the points $`0` and $`1` and sending the
+point $`2` to the $`j`-th of $`512` points, in increasing order. -/
 private noncomputable def thirdWords : ℕ :=
   Nat.ofDigits (8 ^ 84)
     [0o000334322333321123343012344333212333341444000012141434334141143000000000000000000000,
@@ -739,9 +749,9 @@ private noncomputable def thirdWords : ℕ :=
      0o000033344112211443322000004341443412211434000333433333232114334004344443414332233321,
      0o001143334112232111434003211121141212121214012223414334444122141012141114141143323414]
 
-/-- The words of the fourth level, packed as in `firstWordsLow` with fields of twenty-five octal
-digits, three to an entry: field `j` encodes a word fixing the points `0`, `1` and `2` and
-sending the point `4` to the `j`-th of `120` points, in increasing order. -/
+/-- The words of the fourth level, packed as in {name}`firstWordsLow` with fields of twenty-five
+octal digits, three to an entry: field $`j` encodes a word fixing the points $`0`, $`1` and $`2` and
+sending the point $`4` to the $`j`-th of $`120` points, in increasing order. -/
 private noncomputable def fourthWords : ℕ :=
   Nat.ofDigits (8 ^ 75)
     [0o000112212334441414434343200041212122323222114344330000000000000000000000000,
@@ -785,8 +795,9 @@ private noncomputable def fourthWords : ℕ :=
      0o000044443414112322333441111412211234322223234432340122343334443334123234112,
      0o044343343443221114123443403341412334343214141141230023414334344322343214143]
 
-/-- The words of level `i`. Every word of level `i` fixes `basePoint j` for `j < i`, and the
-words are listed in increasing order of the points to which they send `basePoint i`. -/
+/-- The words of level $`i`. Every word of level $`i` fixes {lean}`fun j : ℕ => basePoint j` at $`j`
+for $`j < i`, and the words are listed in increasing order of the points to which they send
+{name}`basePoint` applied to $`i`. -/
 private noncomputable def levelWords : ℕ → List ℕ
   | 0 => (List.range 1170).map (Nat.bitField 27 firstWordsLow) ++
       (List.range 1170).map (Nat.bitField 27 firstWordsMid) ++
@@ -814,41 +825,42 @@ private noncomputable def levelWords : ℕ → List ℕ
     [0o0, 0o1141212221234414143443222233]
   | _ => []
 
-/-- The elements of the model given by the words of level `i`. -/
+/-- The elements of the model given by the words of level {lean}`i`. -/
 private noncomputable def transversal (i : ℕ) : List (Equiv.Perm (Fin 3510)) :=
   (levelWords i).map word
 
 /-! ### The check of the levels -/
 
-/-- The finite check: the elements of level `i` fix the earlier points of the sequence, and the
-points to which they send `basePoint i` are strictly increasing. -/
+/-- The finite check: the elements of level $`i` fix the earlier points of the sequence, and the
+points to which they send {name}`basePoint` applied to $`i` are strictly increasing. -/
 private theorem sortedTransversalCheck_eq_true :
     TauCeti.sortedTransversalCheck basePoint transversal 7 = true := by
   decide +kernel
 
 /-- The product of the numbers of elements of the seven levels, which are
-`3510, 693, 512, 120, 36, 6, 2`, is `64561751654400`. -/
+$`3510, 693, 512, 120, 36, 6, 2`, is $`64561751654400`. -/
 private theorem prod_length_transversal :
     ∏ i ∈ Finset.range 7, (transversal i).length = 64561751654400 := by
   decide +kernel
 
 /-! ### Transitivity and the second basic orbit -/
 
-/-- The permutation model of the Fischer group `Fi₂₂` is transitive on its `3510` points. -/
+/-- The permutation model of the Fischer group $`\mathrm{Fi}_{22}` is transitive on its $`3510`
+points. -/
 instance instIsPretransitive : IsPretransitive Fi22 (Fin 3510) :=
   Subgroup.isPretransitive_of_transversalCheck (by decide)
     (List.forall_mem_map.2 fun w _ ↦ word_mem w)
     (transversalCheck_eq_true_of_sortedTransversalCheck sortedTransversalCheck_eq_true)
     (by simp [transversal, levelWords])
 
-/-- The finite check: the elements of the second level send the point `1` to the points `1`, …,
-`693`, in this order. -/
+/-- The finite check: the elements of the second level send the point $`1` to the points $`1`, …,
+$`693`, in this order. -/
 private theorem map_transversal_one_apply_one :
     (transversal 1).map (fun r ↦ (r 1).val) = List.range' 1 693 := by
   decide +kernel
 
-/-- Each of the points `1`, …, `693` lies in the orbit of the point `1` under the stabilizer of
-the point `0` in the permutation model of the Fischer group `Fi₂₂`. -/
+/-- Each of the points $`1`, …, $`693` lies in the orbit of the point $`1` under the stabilizer of
+the point $`0` in the permutation model of the Fischer group $`\mathrm{Fi}_{22}`. -/
 theorem mem_orbit_stabilizer_zero_one {x : Fin 3510} (hx : x ≠ 0) (h : x ≤ 693) :
     x ∈ orbit (stabilizer Fi22 (0 : Fin 3510)) 1 := by
   have hmem : x.val ∈ (transversal 1).map fun r ↦ (r 1).val := by
@@ -868,17 +880,17 @@ end Fi22
 
 /-! ### The lower bound -/
 
-/-- **The permutation model of the Fischer group `Fi₂₂` has at least `64561751654400`
-elements**, the product `3510 * 693 * 512 * 120 * 36 * 6 * 2` of lower bounds for its basic
-orbits along the points `0, 1, 2, 4, 10, 46, 694`. -/
+/-- *The permutation model of the Fischer group $`\mathrm{Fi}_{22}` has at least $`64561751654400`
+elements*, the product $`3510 \cdot 693 \cdot 512 \cdot 120 \cdot 36 \cdot 6 \cdot 2` of lower
+bounds for its basic orbits along the points $`0, 1, 2, 4, 10, 46, 694`. -/
 theorem le_natCard_Fi22 : 64561751654400 ≤ Nat.card Fi22 :=
   Fi22.prod_length_transversal.ge.trans <| Subgroup.prod_length_le_natCard_of_transversalCheck
     (fun _ _ ↦ List.forall_mem_map.2 fun w _ ↦ Fi22.word_mem w)
     (transversalCheck_eq_true_of_sortedTransversalCheck Fi22.sortedTransversalCheck_eq_true)
 
-/-- When finite, the group presented by `SporadicName.Fi22.presentation` has at least
-`64561751654400` elements. The positivity hypothesis excludes infinite groups, for which
-`Nat.card` takes the junk value `0`. -/
+/-- When finite, the group presented by {lean}`SporadicName.Fi22.presentation` has at least
+$`64561751654400` elements. The positivity hypothesis excludes infinite groups, for which
+{name}`Nat.card` takes the junk value $`0`. -/
 theorem le_natCard_group_Fi22 (h : 0 < Nat.card SporadicName.Fi22.Group) :
     64561751654400 ≤ Nat.card SporadicName.Fi22.Group := by
   have := Nat.finite_of_card_ne_zero h.ne'

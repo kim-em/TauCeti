@@ -7,16 +7,19 @@ module
 
 public import Mathlib.InformationTheory.Hamming
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distance distribution of a code
 
 The distance distribution counts ordered pairs at each Hamming distance, including pairs
 of equal words. We do not divide by the size of the code, so these counts are natural
-numbers even for the empty code. `Finset.sum_distanceDistribution_nsmul` turns a linear
+numbers even for the empty code. {forward}`Finset.sum_distanceDistribution_nsmul` turns a linear
 functional of the distribution into a sum over pairs, as used in Delsarte's inequalities.
 
-See Guruswami, Rudra and Sudan, *Essential Coding Theory* (August 2025), §8.2, for the
+See Guruswami, Rudra and Sudan, _Essential Coding Theory_ (August 2025), §8.2, for the
 normalized distribution of a binary code.
 -/
 
@@ -26,7 +29,8 @@ namespace Finset
 
 variable {ι : Type*} {β : ι → Type*} [Fintype ι] [∀ i, DecidableEq (β i)] (C : Finset (∀ i, β i))
 
-/-- The unnormalized distance distribution: the number of ordered pairs in `C` at distance `i`. -/
+/-- The unnormalized distance distribution: the number of ordered pairs in {lean}`C` at distance
+{lean}`i`. -/
 def distanceDistribution (i : ℕ) : ℕ :=
   #{p ∈ C ×ˢ C | hammingDist p.1 p.2 = i}
 

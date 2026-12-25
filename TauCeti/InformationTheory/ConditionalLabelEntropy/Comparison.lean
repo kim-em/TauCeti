@@ -8,6 +8,9 @@ module
 public import TauCeti.MeasureTheory.Integral.Lebesgue.FiberRatio
 public import TauCeti.InformationTheory.ConditionalLabelEntropy.AtomComparison
 public import TauCeti.InformationTheory.ConditionalLabelEntropy.Mass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional entropy for labels with uncountably many values
@@ -19,16 +22,22 @@ laws almost everywhere. When the comparison masses are ratios of weights
 along a measure preserving transformation, the bound is the logarithm of
 the scale factor.
 
-The module `ConditionalLabelEntropy.Mass` supplies `conditionalMeasure`, `conditionalMass`
-and the information formula `conditionalLabelEntropy_eq_lintegral_mass`.
+The module {module}`TauCeti.InformationTheory.ConditionalLabelEntropy.Mass` supplies
+{name (full := TauCeti.conditionalMeasure)}`conditionalMeasure`,
+{name (full := TauCeti.conditionalMass)}`conditionalMass` and the information formula
+{name (full := TauCeti.conditionalLabelEntropy_eq_lintegral_mass)}`conditionalLabelEntropy_eq_lintegral_mass`.
 
-* `conditionalLabelEntropy_le_and_eq_iff` compares entropy with mean comparison information.
-* `lintegral_conditionalMass_ratio_le` bounds the integral of the mass ratio.
-* `conditionalMass_ae_eq_iff_map` identifies equality of label laws from the masses.
-* `conditionalLabelEntropy_le_log_and_eq_iff` gives the bound and its equality case.
+* {forward (full := TauCeti.conditionalLabelEntropy_le_and_eq_iff)}`conditionalLabelEntropy_le_and_eq_iff`
+  compares entropy with mean comparison information.
+* {forward (full := TauCeti.lintegral_conditionalMass_ratio_le)}`lintegral_conditionalMass_ratio_le`
+  bounds the integral of the mass ratio.
+* {forward (full := TauCeti.conditionalMass_ae_eq_iff_map)}`conditionalMass_ae_eq_iff_map`
+  identifies equality of label laws from the masses.
+* {forward (full := TauCeti.conditionalLabelEntropy_le_log_and_eq_iff)}`conditionalLabelEntropy_le_log_and_eq_iff`
+  gives the bound and its equality case.
 
 The comparison follows G. A. Margulis and G. M. Tomanov,
-*Invariant measures for actions of unipotent groups over local fields on homogeneous spaces*,
+_Invariant measures for actions of unipotent groups over local fields on homogeneous spaces_,
 Invent. Math. 116 (1994), §9.3 and Proposition 9.6, pp. 381–385.
 -/
 
@@ -118,7 +127,7 @@ theorem conditionalLabelEntropy_le_and_eq_iff [StandardBorelSpace Z] [Nonempty Z
     (Filter.Eventually.of_forall conditionalMass_le_one) hratio hfin
 
 omit [MeasurableEq Z] in
-/-- If the comparison masses are w(T x) / (c * w(x)), then H(b | a) ≤ log c.
+/-- If the comparison masses are $`w(T x) / (c \cdot w(x))`, then $`H(b \mid a) \le \log c`.
 Equality holds exactly when the conditional distribution of b agrees almost everywhere
 with the image of the comparison law under b. -/
 theorem conditionalLabelEntropy_le_log_and_eq_iff [StandardBorelSpace Z] [Nonempty Z]

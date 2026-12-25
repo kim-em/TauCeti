@@ -11,6 +11,8 @@ public import TauCeti.InformationTheory.Coding.Equivalence
 public import TauCeti.InformationTheory.Hamming
 public import TauCeti.LinearAlgebra.Submodule.Prod.Basic
 
+set_option doc.verso true
+
 /-!
 # Direct sums of linear codes
 
@@ -23,7 +25,7 @@ The direct sum is identified linearly with the product of the two codes. Consequ
 is the sum of the dimensions and its cardinality is the product of the cardinalities. Hamming weight
 and distance are additive across the two coordinate summands; consequently a natural number
 divides all weights of a direct sum exactly when it divides all weights of both summands.
-Canonical reindexings by the commutativity and associativity equivalences for `Sum` give the
+Canonical reindexings by the commutativity and associativity equivalences for {name}`Sum` give the
 corresponding code identities. Relabelling, or monomially transforming, the two coordinate blocks
 separately acts on the two constituent codes separately. Hence permutation and monomial
 equivalence are compatible with direct sums, and the direct sum is commutative and associative up
@@ -251,7 +253,7 @@ theorem hammingNorm_directSumEquivProd_symm (C : Submodule R (ι → A))
   funext i
   cases i <;> simp
 
-/-- All weights of a direct sum are divisible by `k` exactly when this holds in both
+/-- All weights of a direct sum are divisible by {lean}`k` exactly when this holds in both
 constituent codes. -/
 theorem forall_dvd_hammingNorm_directSum_iff (C : Submodule R (ι → A))
     (D : Submodule R (κ → A)) (k : ℕ) :

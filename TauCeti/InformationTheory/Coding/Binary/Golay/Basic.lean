@@ -13,26 +13,29 @@ import TauCeti.Data.ZMod.Two
 import TauCeti.InformationTheory.Coding.MinimumDistance.Operations
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extended binary Golay code
 
-The extended binary Golay code is the row space of the systematic matrix `[I₁₂ | B]`,
-where `B` is the bordered reverse-circulant matrix over `ZMod 2`. The first twelve
+The extended binary Golay code is the row space of the systematic matrix $`[I_{12} | B]`,
+where $`B` is the bordered reverse-circulant matrix over {lean}`ZMod 2`. The first twelve
 coordinates recover the message. The generator is also a parity-check matrix.
 
-This doubly-even self-dual binary code has parameters `[24, 12, 8]`. Its self-duality and
+This doubly-even self-dual binary code has parameters $`[24, 12, 8]`. Its self-duality and
 divisibility of weights by four make it an input to Construction A, which associates an even
 unimodular lattice to such a code. The weight distribution and homogeneous weight enumerator
 describe the numbers of codewords of each weight, and every one of the twenty-four coordinates
-is met by a codeword of weight eight, an *octad*. The octads generate the code.
+is met by a codeword of weight eight, an _octad_. The octads generate the code.
 
 The matrix convention is that of Huffman and Pless, *Fundamentals of Error-Correcting
 Codes*, §1.9.1 and Chapter 9.
 
 Since the code is its own dual and has minimum distance eight, any seven coordinates are
 independent: the code punctured to them is the whole word space
-(`TauCeti.BinaryGolay.puncture_code_eq_top`).
+({forward}`TauCeti.BinaryGolay.puncture_code_eq_top`).
 -/
 
 public section
@@ -42,7 +45,7 @@ namespace TauCeti.BinaryGolay
 open Matrix
 
 /-- The bordered reverse-circulant block in the binary Golay generator. Its interior is
-indexed by sums modulo eleven in `{0, 1, 3, 4, 5, 9}`. -/
+indexed by sums modulo eleven in {lean}`({0, 1, 3, 4, 5, 9} : Finset (ZMod 11))`. -/
 def block : Matrix (Fin 12) (Fin 12) (ZMod 2) :=
   !![0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1;
      1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0;
@@ -64,7 +67,7 @@ theorem block_apply (i j : Fin 12) :
       if (i.val + j.val - 2) % 11 ∈ ({0, 1, 3, 4, 5, 9} : Finset ℕ) then 1 else 0 := by
   fin_cases i <;> fin_cases j <;> decide +kernel
 
-/-- The systematic generator `[I₁₂ | B]`, in the conventional coordinate order. -/
+/-- The systematic generator $`[I_{12} | B]`, in the conventional coordinate order. -/
 def generator : Matrix (Fin 12) (Fin 24) (ZMod 2) :=
   fun i ↦ Fin.append ((1 : Matrix (Fin 12) (Fin 12) (ZMod 2)) i) (block i)
 
@@ -74,7 +77,7 @@ noncomputable def code : LinearCode (ZMod 2) (Fin 24) := generator.generatedBy
 /-- The code is the row space of its displayed generator. -/
 theorem code_def : code = generator.generatedBy := (rfl)
 
-/-- The generator has the systematic block form `[I₁₂ | B]`. -/
+/-- The generator has the systematic block form $`[I_{12} | B]`. -/
 theorem generator_def : generator = fun i ↦
     Fin.append ((1 : Matrix (Fin 12) (Fin 12) (ZMod 2)) i) (block i) := (rfl)
 
@@ -84,14 +87,14 @@ theorem generator_castAdd (i j : Fin 12) :
     generator i (j.castAdd 12) = if i = j then 1 else 0 := by
   simp [generator, Matrix.one_apply]
 
-/-- The last twelve columns of the generator form `block`. -/
+/-- The last twelve columns of the generator form {name}`block`. -/
 @[simp]
 theorem generator_addNat (i j : Fin 12) : generator i (j.addNat 12) = block i j := by
   simpa only [generator, Fin.natAdd_eq_addNat] using
     (Fin.append_right ((1 : Matrix (Fin 12) (Fin 12) (ZMod 2)) i) (block i) j)
 
 /-- Encoding a message keeps it in the first twelve coordinates and appends its product with
-`block`. -/
+{name}`block`. -/
 @[simp]
 theorem vecMul_generator (a : Fin 12 → ZMod 2) :
     a ᵥ* generator = Fin.append a (a ᵥ* block) := by
@@ -569,7 +572,7 @@ private theorem weightTable_correct (i : Fin 16) :
   · exact weightTable_correct_14
   · exact weightTable_correct_15
 
-/-- The only weights of the extended binary Golay code are `0`, `8`, `12`, `16`, and `24`. -/
+/-- The only weights of the extended binary Golay code are $`0`, $`8`, $`12`, $`16`, and $`24`. -/
 theorem hammingNorm_mem {x : Fin 24 → ZMod 2} (hx : x ∈ code) :
     hammingNorm x ∈ ({0, 8, 12, 16, 24} : Finset ℕ) := by
   obtain ⟨a, rfl⟩ := Matrix.mem_generatedBy_iff.mp (code_def ▸ hx)
@@ -625,7 +628,7 @@ theorem weightDistribution_code (w : ℕ) :
     simp only [h0, h24, h8, h16, h12, or_self, ite_false]
 
 /-- The homogeneous weight enumerator is
-`X²⁴ + 759 X¹⁶Y⁸ + 2576 X¹²Y¹² + 759 X⁸Y¹⁶ + Y²⁴`. -/
+$`X^{24} + 759 X^{16}Y^8 + 2576 X^{12}Y^{12} + 759 X^8Y^{16} + Y^{24}`. -/
 @[simp]
 theorem weightEnumerator_code :
     (code : Set (Fin 24 → ZMod 2)).weightEnumerator =
@@ -634,9 +637,9 @@ theorem weightEnumerator_code :
       759 * MvPolynomial.X 0 ^ 8 * MvPolynomial.X 1 ^ 16 + MvPolynomial.X 1 ^ 24 := by
   simp [Set.weightEnumerator_def, Finset.sum_range_succ]
 
-/-- Row `i` is a message whose systematic encoding is a codeword of weight eight which is
-nonzero at coordinate `i`. Every row but the first is a standard basis vector, selecting a
-single row of `generator`; coordinate `0` needs the sum of the first two rows. -/
+/-- Row $`i` is a message whose systematic encoding is a codeword of weight eight which is
+nonzero at coordinate $`i`. Every row but the first is a standard basis vector, selecting a
+single row of {name}`generator`; coordinate $`0` needs the sum of the first two rows. -/
 private def octadMessage : Matrix (Fin 24) (Fin 12) (ZMod 2) :=
   !![1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
      0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
@@ -668,22 +671,22 @@ private theorem octadMessage_spec : ∀ i : Fin 24,
   simp only [vecMul_generator]
   decide +kernel
 
-/-- Every coordinate of the extended binary Golay code is met by an *octad*, a codeword of
+/-- Every coordinate of the extended binary Golay code is met by an _octad_, a codeword of
 weight eight. -/
 theorem exists_mem_code_hammingNorm_eq_eight_and_apply_ne_zero (i : Fin 24) :
     ∃ x ∈ code, hammingNorm x = 8 ∧ x i ≠ 0 :=
   ⟨octadMessage i ᵥ* generator, code_def ▸ Matrix.mem_generatedBy_iff.mpr ⟨_, rfl⟩,
     octadMessage_spec i⟩
 
-/-- The messages `octadMessage i` include every standard basis vector but the first, and the sum
-of the first two. -/
+/-- The messages {name}`octadMessage` $`i` include every standard basis vector but the first, and
+the sum of the first two. -/
 private theorem octadMessage_eq :
     (∀ i : Fin 12, i ≠ 0 → octadMessage (i.castAdd 12) = Pi.single i 1) ∧
       octadMessage 0 = Pi.single 0 1 + Pi.single 1 1 := by
   decide +kernel
 
 /-- Every row of the systematic generator but the first is an octad, and so is the sum of the
-first two rows: these are the codewords of `octadMessage_spec`. -/
+first two rows: these are the codewords of {name}`octadMessage_spec`. -/
 private theorem hammingNorm_generator_aux :
     (∀ i : Fin 12, i ≠ 0 → hammingNorm (generator i) = 8) ∧
       hammingNorm (generator 0 + generator 1) = 8 := by
@@ -694,7 +697,7 @@ private theorem hammingNorm_generator_aux :
     rwa [octadMessage_eq.2, Matrix.add_vecMul, Matrix.single_one_vecMul,
       Matrix.single_one_vecMul] at h
 
-/-- **Some octad of the extended binary Golay code is a difference of two octads.** -/
+/-- *Some octad of the extended binary Golay code is a difference of two octads.* -/
 theorem exists_mem_code_hammingNorm_eq_eight_and_hammingNorm_sub_eq_eight :
     ∃ x ∈ code, ∃ y ∈ code, hammingNorm x = 8 ∧ hammingNorm y = 8 ∧ hammingNorm (x - y) = 8 := by
   have hrow (i : Fin 12) : generator i ∈ code := code_def ▸ Matrix.row_mem_generatedBy generator i
@@ -705,7 +708,7 @@ theorem exists_mem_code_hammingNorm_eq_eight_and_hammingNorm_sub_eq_eight :
   exact ⟨generator 1, hrow 1, generator 2, hrow 2, hammingNorm_generator_aux.1 _ (by decide),
     hammingNorm_generator_aux.1 _ (by decide), hsub⟩
 
-/-- **The octads generate the extended binary Golay code**: eleven rows of the systematic generator
+/-- *The octads generate the extended binary Golay code*: eleven rows of the systematic generator
 are octads, and the remaining row is a difference of two octads. -/
 theorem closure_setOf_hammingNorm_eq_eight :
     AddSubgroup.closure {x : Fin 24 → ZMod 2 | x ∈ code ∧ hammingNorm x = 8} =
@@ -752,14 +755,14 @@ theorem eight_le_hammingNorm {x : Fin 24 → ZMod 2} (hx : x ∈ code) (hx0 : x 
     8 ≤ hammingNorm x := by
   simpa using Set.hammingMinDist_le_hammingNorm code.zero_mem hx hx0
 
-/-- **Any seven coordinates of the extended binary Golay code are independent**: the code
+/-- *Any seven coordinates of the extended binary Golay code are independent*: the code
 punctured to a set of at most seven coordinates is the whole word space, because the code is its
 own dual and has minimum distance eight. -/
 theorem puncture_code_eq_top {s : Set (Fin 24)} (hs : s.ncard ≤ 7) : puncture code s = ⊤ :=
   puncture_eq_top_of_ncard_lt_hammingMinDist_euclideanDual code s
     (by rw [euclideanDual_code, hammingMinDist_code]; omega)
 
-/-- Distinct coordinates of `Fin 24` are separated by some codeword of `code`. -/
+/-- Distinct coordinates of {lean}`Fin 24` are separated by some codeword of {name}`code`. -/
 theorem eq_of_forall_mem_code_apply_eq {i j : Fin 24} (h : ∀ c ∈ code, c i = c j) : i = j := by
   by_contra hij
   -- The two coordinates are independent, so some codeword is `1` at `i` and `0` at `j`.

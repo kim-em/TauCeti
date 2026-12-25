@@ -7,22 +7,28 @@ module
 
 public import TauCeti.GroupTheory.TriangleGroup.Basic
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic triangle groups
 
-For natural numbers `m` and `n`, the triangle group `TriangleGroup 1 m n` is cyclic. The first
-relator makes `x` trivial, the product relation makes `z = y⁻¹`, and the remaining presentation
-is the cyclic group of order `Nat.gcd m n` when that gcd is positive. When `m = n = 0`, it is
-infinite cyclic. In particular, taking `n = m` identifies `TriangleGroup 1 m m` with the cyclic
-group of order `m`. A positive gcd makes the group finite for arbitrary parameters
-(`TauCeti.TriangleGroup.finite_one`); under the signature condition `1 ≤ m ≤ n` this is the cyclic
-row of the spherical triangle-group classification, where the order of the sorted parameter row
-`(1, m, n)` is `Nat.gcd m n`, and the order of the reduced exact row `(1, m, m)` is `m`.
+For natural numbers $`m` and $`n`, the triangle group
+{forward_lean (ns := TauCeti.TriangleGroup)}`TriangleGroup 1 m n` is cyclic. The first relator makes
+$`x` trivial, the product relation makes $`z = y^{-1}`, and the remaining presentation is the cyclic
+group of order {forward_lean}`Nat.gcd m n` when that gcd is positive. When $`m = n = 0`, it is
+infinite cyclic. In particular, taking $`n = m` identifies
+{forward_lean (ns := TauCeti.TriangleGroup)}`TriangleGroup 1 m m` with the cyclic group of order
+$`m`. A positive gcd makes the group finite for arbitrary parameters
+({forward}`TauCeti.TriangleGroup.finite_one`); under the signature condition $`1 \le m \le n` this
+is the cyclic row of the spherical triangle-group classification, where the order of the sorted
+parameter row $`(1, m, n)` is {forward_lean}`Nat.gcd m n`, and the order of the reduced exact row
+$`(1, m, m)` is $`m`.
 
-The equivalence is stated with the usual Mathlib multiplicative tag on `ZMod (Nat.gcd m n)`;
-it is a group because the additive group `ZMod (Nat.gcd m n)` is being reinterpreted
-multiplicatively.
+The equivalence is stated with the usual Mathlib multiplicative tag on
+{forward_lean}`ZMod (Nat.gcd m n)`; it is a group because the additive group
+{forward_lean}`ZMod (Nat.gcd m n)` is being reinterpreted multiplicatively.
 -/
 
 public section
@@ -92,29 +98,30 @@ private theorem cyclic_order_y (m n : ℕ) :
   have h₁' : Nat.gcd m n ∣ orderOf (y 1 m n) := by simpa [hmap] using h₁
   exact Nat.dvd_antisymm h₂ h₁'
 
-/-- The triangle group `TriangleGroup 1 m n` has cardinality `Nat.gcd m n`.
-For `m = n = 0`, it is infinite cyclic and its `Nat.card` is `0`. -/
+/-- The triangle group {lean}`TriangleGroup 1 m n` has cardinality {lean}`Nat.gcd m n`.
+For $`m = n = 0`, it is infinite cyclic and its {name}`Nat.card` is $`0`. -/
 @[simp]
 theorem natCard_one (m n : ℕ) : Nat.card (TriangleGroup 1 m n) = Nat.gcd m n := by
   exact (orderOf_eq_card_of_zpowers_eq_top (cyclic_zpowers_eq_top m n)).symm.trans
     (cyclic_order_y m n)
 
-/-- For `m > 0`, the triangle group `TriangleGroup 1 m m` has cardinality `m`.
-For `m = 0`, it is infinite cyclic and its `Nat.card` is `0`. -/
+/-- For $`m > 0`, the triangle group {lean}`TriangleGroup 1 m m` has cardinality {lean}`m`.
+For $`m = 0`, it is infinite cyclic and its {name}`Nat.card` is $`0`. -/
 theorem natCard_one_self_self (m : ℕ) : Nat.card (TriangleGroup 1 m m) = m := by
   simpa only [Nat.gcd_self] using natCard_one m m
 
-/-- For arbitrary parameters `m` and `n`, a positive `Nat.gcd m n` makes the triangle group
-`TriangleGroup 1 m n` finite, of order `Nat.gcd m n`. The parameters are unrestricted here, so this
-is a finiteness statement about any pair `(m, n)`; under the signature condition `1 ≤ m ≤ n` it is
-the cyclic row of the spherical classification, where the order of the sorted parameter row
-`(1, m, n)` is `Nat.gcd m n`, and the order of the reduced exact row `(1, m, m)` is `m`. -/
+/-- For arbitrary parameters {lean}`m` and {lean}`n`, a positive {lean}`Nat.gcd m n` makes the
+triangle group {lean}`TriangleGroup 1 m n` finite, of order {lean}`Nat.gcd m n`. The parameters are
+unrestricted here, so this is a finiteness statement about any pair $`(m, n)`; under the signature
+condition $`1 \le m \le n` it is the cyclic row of the spherical classification, where the order of
+the sorted parameter row $`(1, m, n)` is {lean}`Nat.gcd m n`, and the order of the reduced exact row
+$`(1, m, m)` is {lean}`m`. -/
 theorem finite_one {m n : ℕ} (h : 0 < Nat.gcd m n) : Finite (TriangleGroup 1 m n) := by
   have hcard : 0 < Nat.card (TriangleGroup 1 m n) := by simpa only [natCard_one] using h
   exact Nat.card_pos_iff.mp hcard |>.2
 
-/-- If `Nat.gcd m n > 0`, the signature `(1, m, n)` has cyclic triangle group of order
-`Nat.gcd m n`. If `m = n = 0`, it is infinite cyclic. -/
+/-- If {lean}`Nat.gcd m n > 0`, the signature $`(1, m, n)` has cyclic triangle group of order
+{lean}`Nat.gcd m n`. If $`m = n = 0`, it is infinite cyclic. -/
 noncomputable def equivCyclic (m n : ℕ) :
     TriangleGroup 1 m n ≃* Multiplicative (ZMod (Nat.gcd m n)) :=
   (zmodMulEquivOfGenerator (G := TriangleGroup 1 m n) (g := y 1 m n)
@@ -124,20 +131,21 @@ noncomputable def equivCyclic (m n : ℕ) :
       exact Subgroup.mem_top q)
     (by exact natCard_one m n)).symm
 
-/-- `equivCyclic` sends the trivial generator `x` to the identity. -/
+/-- {name}`equivCyclic` sends the trivial generator {name}`x` to the identity. -/
 @[simp]
 theorem equivCyclic_x (m n : ℕ) :
     equivCyclic m n (x 1 m n) = 1 := by
   have hx : x 1 m n = 1 := by simpa using (x_pow 1 m n)
   simp [hx, equivCyclic]
 
-/-- `equivCyclic` sends `y` to the generator `Multiplicative.ofAdd 1`. -/
+/-- {name}`equivCyclic` sends {name}`y` to the generator {lean}`Multiplicative.ofAdd 1`. -/
 @[simp]
 theorem equivCyclic_y (m n : ℕ) :
     equivCyclic m n (y 1 m n) = Multiplicative.ofAdd (1 : ZMod (Nat.gcd m n)) := by
   simp [equivCyclic]
 
-/-- `equivCyclic` sends `z` to the inverse generator `Multiplicative.ofAdd (-1)`. -/
+/-- {name}`equivCyclic` sends {name}`z` to the inverse generator {lean}`Multiplicative.ofAdd (-1)`.
+-/
 @[simp]
 theorem equivCyclic_z (m n : ℕ) :
     equivCyclic m n (z 1 m n) = Multiplicative.ofAdd (-1 : ZMod (Nat.gcd m n)) := by
@@ -145,7 +153,7 @@ theorem equivCyclic_z (m n : ℕ) :
   rw [z_eq, hx]
   simp [equivCyclic]
 
-/-- The inverse of `equivCyclic` sends `Multiplicative.ofAdd 1` to `y`. -/
+/-- The inverse of {name}`equivCyclic` sends {lean}`Multiplicative.ofAdd 1` to {name}`y`. -/
 @[simp]
 theorem equivCyclic_symm_ofAdd_one (m n : ℕ) :
     (equivCyclic m n).symm (Multiplicative.ofAdd (1 : ZMod (Nat.gcd m n))) = y 1 m n := by

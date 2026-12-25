@@ -7,37 +7,44 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.FieldCoordinates
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Suzuki.GeneratorInclusion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of Suzuki fixed points to the finite field
 
-The Steinberg fixed-point construction of the Suzuki groups lives in a general linear group over
-an algebraic closure, whereas the standard generators live over `GaloisField 2 (2 * m + 1)`.
-This file proves that the embedding chosen for the generators has exactly the Frobenius-fixed
-field as its image. Consequently every Steinberg fixed point has finite-field coordinates for
-that same embedding.
+The Steinberg fixed-point construction of the Suzuki groups lives in a general linear group over an
+algebraic closure, whereas the standard generators live over
+{forward_lean}`GaloisField 2 (2 * m + 1)`. This file proves that the embedding chosen for the
+generators has exactly the Frobenius-fixed field as its image. Consequently every Steinberg fixed
+point has finite-field coordinates for that same embedding.
 
-The subgroup `finiteFixedSubgroup` is the exact finite-field preimage of the Steinberg fixed
-points. Scalar extension identifies it with the fixed-point subgroup in the ambient general
-linear group. Equality with `Suzuki.suzukiGroup` is the finite-field generation theorem that
-identifies the two constructions; it is not asserted here.
+The subgroup {forward (full := TauCeti.SuzukiLieIndex.finiteFixedSubgroup)}`finiteFixedSubgroup` is
+the exact finite-field preimage of the Steinberg fixed points. Scalar extension identifies it with
+the fixed-point subgroup in the ambient general linear group. Equality with
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Suzuki.Generated")}`TauCeti.Suzuki.suzukiGroup`
+is the finite-field generation theorem that identifies the two constructions; it is not asserted
+here.
 
 ## Main results
 
-* `SuzukiLieIndex.fieldRange_generatorFieldEmbedding`: the generator field embeds onto the
-  Frobenius-fixed field.
-* `SuzukiLieIndex.map_fixedSubgroup_le_range_generatorEmbedding`: every Suzuki fixed point has
-  finite-field coordinates under the generator embedding.
-* `SuzukiLieIndex.mem_finiteFixedSubgroup_iff`: membership in the finite-field fixed subgroup is
-  the alternating-form equation together with the isogeny equation over the generator field.
-* `SuzukiLieIndex.suzukiGroup_le_finiteFixedSubgroup`: the standard generated group lies in the
-  exact finite-field preimage.
-* `SuzukiLieIndex.finiteFixedSubgroupEquiv`: scalar extension identifies the finite-field
-  preimage with the Suzuki fixed-point subgroup in the algebraic-closure model.
+* {forward (full := TauCeti.SuzukiLieIndex.fieldRange_generatorFieldEmbedding)}`SuzukiLieIndex.fieldRange_generatorFieldEmbedding`:
+  the generator field embeds onto the Frobenius-fixed field.
+* {forward (full := TauCeti.SuzukiLieIndex.map_fixedSubgroup_le_range_generatorEmbedding)}`SuzukiLieIndex.map_fixedSubgroup_le_range_generatorEmbedding`:
+  every Suzuki fixed point has finite-field coordinates under the generator embedding.
+* {forward (full := TauCeti.SuzukiLieIndex.mem_finiteFixedSubgroup_iff)}`SuzukiLieIndex.mem_finiteFixedSubgroup_iff`:
+  membership in the finite-field fixed subgroup is the alternating-form equation together with the
+  isogeny equation over the generator field.
+* {forward (full := TauCeti.SuzukiLieIndex.suzukiGroup_le_finiteFixedSubgroup)}`SuzukiLieIndex.suzukiGroup_le_finiteFixedSubgroup`:
+  the standard generated group lies in the exact finite-field preimage.
+* {forward (full := TauCeti.SuzukiLieIndex.finiteFixedSubgroupEquiv)}`SuzukiLieIndex.finiteFixedSubgroupEquiv`:
+  scalar extension identifies the finite-field preimage with the Suzuki fixed-point subgroup in the
+  algebraic-closure model.
 
 ## References
 
-* M. Suzuki, *On a class of doubly transitive groups*, Annals of Mathematics **75** (1962),
+* M. Suzuki, _On a class of doubly transitive groups_, Annals of Mathematics *75* (1962),
   105--145.
 -/
 
@@ -125,7 +132,8 @@ theorem map_fixedSubgroup_le_range_generatorEmbedding (m : ℕ)
     ((of m hvalid).coe_mem_fixedField_of_mem_fixedSubgroup_steinberg x hx i j)
 
 /-- The exact finite-field preimage of the Suzuki Steinberg fixed-point subgroup. Equality with
-`Suzuki.suzukiGroup` is the associated finite-field generation theorem. -/
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Suzuki.Generated")}`TauCeti.Suzuki.suzukiGroup`
+is the associated finite-field generation theorem. -/
 def finiteFixedSubgroup (m : ℕ) (hvalid : (LieTypeIndex.suzuki m).Valid) :
     Subgroup (GL (Fin 4) (GaloisField 2 (2 * m + 1))) :=
   ((fixedSubgroup (of m hvalid).steinberg).map
@@ -145,7 +153,7 @@ theorem mem_finiteFixedSubgroup (m : ℕ) (hvalid : (LieTypeIndex.suzuki m).Vali
 
 /-- Over the generator field, a matrix is a Steinberg fixed point exactly when its coordinate
 change preserves the alternating form and has special isogeny equal to its entrywise
-`2^(m+1)`-st power. -/
+$`2^{m+1}`-st power. -/
 theorem mem_finiteFixedSubgroup_iff (m : ℕ) (hvalid : (LieTypeIndex.suzuki m).Valid)
     {g : GL (Fin 4) (GaloisField 2 (2 * m + 1))} :
     g ∈ finiteFixedSubgroup m hvalid ↔

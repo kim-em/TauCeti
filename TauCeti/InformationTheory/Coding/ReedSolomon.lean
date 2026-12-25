@@ -14,59 +14,69 @@ public import TauCeti.InformationTheory.Coding.MDS
 public import TauCeti.InformationTheory.Coding.MinimumDistance.Basic
 import TauCeti.InformationTheory.Hamming
 import TauCeti.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized Reed–Solomon codes
 
-For a commutative semiring `F`, evaluation points `a : ι → F`, multipliers `v : ι → F` and
-`k : ℕ`, the generalized Reed–Solomon code `grsCode a v k` is the image of the polynomials of
-degree less than `k` under `p ↦ (v i * p(a i))_i`. The Reed–Solomon code is the case `v = 1`.
+For a commutative semiring $`F`, evaluation points $`a : \iota \to F`, multipliers
+$`v : \iota \to F` and $`k : \mathbb{N}`, the generalized Reed–Solomon code
+{forward}`TauCeti.grsCode` applied to $`a`, $`v` and $`k` (grsCode a v k) is the image of the
+polynomials of degree less than $`k` under $`p \mapsto (v(i) \cdot p(a(i)))_i`. The Reed–Solomon
+code is the case $`v = 1`.
 
-Let `F` be a domain. If the points are distinct and the multipliers nonzero, a nonzero polynomial
-of degree less than `k` vanishes at fewer than `k` of the points. So the evaluation is injective
-on these polynomials when some `k` coordinates have distinct points and nonzero multipliers, and
-for `1 ≤ k ≤ n` every nonzero word of the code has weight at least `n - k + 1`. With the Singleton
-bound the code is then MDS, of minimum distance exactly `n - k + 1`. Over a field the code with
-`n ≤ k` is the whole space.
+Let $`F` be a domain. If the points are distinct and the multipliers nonzero, a nonzero polynomial
+of degree less than $`k` vanishes at fewer than $`k` of the points. So the evaluation is injective
+on these polynomials when some $`k` coordinates have distinct points and nonzero multipliers, and
+for $`1 \le k \le n` every nonzero word of the code has weight at least $`n - k + 1`. With the
+Singleton bound the code is then MDS, of minimum distance exactly $`n - k + 1`. Over a field the
+code with $`n \le k` is the whole space.
 
-Over a field, with distinct points and nonzero multipliers, the Euclidean dual of `grsCode a v k`
-is the generalized Reed–Solomon code on the same points with parameter `n - k` and multipliers
-`u i = (v i * ∏_{j ≠ i} (a i - a j))⁻¹`, that is `(v i)⁻¹` times the nodal weight
-`Lagrange.nodalWeight univ a i`. For `p` of degree less than `k` and `r` of degree less than
-`n - k` the coefficient of `X ^ (n - 1)` in `p * r` vanishes, and by Lagrange interpolation
-(`Lagrange.coeff_eq_sum`) it is the dot product of the two words; the dimensions then agree.
+Over a field, with distinct points and nonzero multipliers, the Euclidean dual of
+{forward}`TauCeti.grsCode` applied to $`a`, $`v` and $`k` (grsCode a v k) is the generalized
+Reed–Solomon code on the same points with parameter $`n - k` and multipliers
+$`u(i) = \left(v(i) \cdot \prod_{j \ne i} (a(i) - a(j))\right)^{-1}`, that is $`(v i)^{-1}` times
+the nodal weight {name}`Lagrange.nodalWeight` of $`\operatorname{univ}`, $`a` and $`i`. For $`p` of
+degree less than $`k` and $`r` of degree less than $`n - k` the coefficient of $`X^{n - 1}` in
+$`p \cdot r` vanishes, and by Lagrange interpolation ({name}`Lagrange.coeff_eq_sum`) it is the dot
+product of the two words; the dimensions then agree.
 
 ## Main results
 
-* `TauCeti.grsEval a v`: the evaluation map `p ↦ (v i * p(a i))_i`.
-* `TauCeti.grsCode a v k`: the generalized Reed–Solomon code.
-* `TauCeti.eq_zero_of_grsEval_eq_zero`: a polynomial of degree less than `k` whose word vanishes
-  on a set of at least `k` coordinates with distinct points and nonzero multipliers is zero.
-* `TauCeti.injOn_grsEval`: under the same hypotheses the evaluation map is injective on the
-  polynomials of degree less than `k`.
-* `TauCeti.card_filter_grsEval_eq_zero_lt`: the word of a nonzero polynomial of degree less than
-  `k` vanishes at fewer than `k` coordinates of such a set.
-* `TauCeti.grsCode_zero`: with parameter `0` the code is zero.
-* `TauCeti.grsCode_mono`: the code grows with the parameter `k`.
-* `TauCeti.finrank_grsCode_of_injOn`: the code has dimension `k` when a set of at least `k`
-  coordinates has distinct points and nonzero multipliers.
-* `TauCeti.finrank_grsCode`: for `k ≤ n` the code has dimension `k`.
-* `TauCeti.card_sub_hammingNorm_grsEval_lt`: the word of a nonzero polynomial of degree less than
-  `k` has fewer than `k` zero coordinates, so for `k ≤ n` weight greater than `n - k`.
-* `TauCeti.le_hammingMinDist_grsCode`: for `1 ≤ k ≤ n` the minimum distance is at least
-  `n - k + 1`.
-* `TauCeti.isMDS_grsCode`: for `1 ≤ k ≤ n` the code is MDS.
-* `TauCeti.hammingMinDist_grsCode`: for `1 ≤ k ≤ n` the minimum distance is `n - k + 1`.
-* `TauCeti.grsCode_eq_top`: over a field, for `n ≤ k` the code is the whole space.
-* `TauCeti.grsCode_le_euclideanDual`: the code with parameter `n - k` and the dual multipliers is
-  orthogonal to the code with parameter `k`.
-* `TauCeti.euclideanDual_grsCode`: the Euclidean dual of a generalized Reed–Solomon code is the
-  generalized Reed–Solomon code on the same points with parameter `n - k` and the dual
+* {forward}`TauCeti.grsEval` $`a` $`v`: the evaluation map $`p \mapsto (v(i) \cdot p(a(i)))_i`.
+* {forward}`TauCeti.grsCode` $`a` $`v` $`k`: the generalized Reed–Solomon code.
+* {forward}`TauCeti.eq_zero_of_grsEval_eq_zero`: a polynomial of degree less than $`k` whose word
+  vanishes on a set of at least $`k` coordinates with distinct points and nonzero multipliers is
+  zero.
+* {forward}`TauCeti.injOn_grsEval`: under the same hypotheses the evaluation map is injective on the
+  polynomials of degree less than $`k`.
+* {forward}`TauCeti.card_filter_grsEval_eq_zero_lt`: the word of a nonzero polynomial of degree less
+  than $`k` vanishes at fewer than $`k` coordinates of such a set.
+* {forward}`TauCeti.grsCode_zero`: with parameter $`0` the code is zero.
+* {forward}`TauCeti.grsCode_mono`: the code grows with the parameter $`k`.
+* {forward}`TauCeti.finrank_grsCode_of_injOn`: the code has dimension $`k` when a set of at least
+  $`k` coordinates has distinct points and nonzero multipliers.
+* {forward}`TauCeti.finrank_grsCode`: for $`k \le n` the code has dimension $`k`.
+* {forward}`TauCeti.card_sub_hammingNorm_grsEval_lt`: the word of a nonzero polynomial of degree
+  less than $`k` has fewer than $`k` zero coordinates, so for $`k \le n` weight greater than
+  $`n - k`.
+* {forward}`TauCeti.le_hammingMinDist_grsCode`: for $`1 \le k \le n` the minimum distance is at
+  least $`n - k + 1`.
+* {forward}`TauCeti.isMDS_grsCode`: for $`1 \le k \le n` the code is MDS.
+* {forward}`TauCeti.hammingMinDist_grsCode`: for $`1 \le k \le n` the minimum distance is
+  $`n - k + 1`.
+* {forward}`TauCeti.grsCode_eq_top`: over a field, for $`n \le k` the code is the whole space.
+* {forward}`TauCeti.grsCode_le_euclideanDual`: the code with parameter $`n - k` and the dual
+  multipliers is orthogonal to the code with parameter $`k`.
+* {forward}`TauCeti.euclideanDual_grsCode`: the Euclidean dual of a generalized Reed–Solomon code is
+  the generalized Reed–Solomon code on the same points with parameter $`n - k` and the dual
   multipliers.
 
 ## References
 
-* V. Guruswami, A. Rudra and M. Sudan, *Essential Coding Theory*, Definition 5.2.1,
+* V. Guruswami, A. Rudra and M. Sudan, _Essential Coding Theory_, Definition 5.2.1,
   Theorem 5.2.4 and Exercise 5.10 (part 1 for the distance, part 2 for the dual).
 -/
 
@@ -80,40 +90,42 @@ section CommSemiring
 
 variable {F ι : Type*} [CommSemiring F]
 
-/-- The evaluation map `p ↦ (v i * p(a i))_i` of the generalized Reed–Solomon code. -/
+/-- The evaluation map $`p \mapsto (v(i) \cdot p(a(i)))_i` of the generalized Reed–Solomon code. -/
 noncomputable def grsEval (a v : ι → F) : F[X] →ₗ[F] ι → F :=
   LinearMap.pi fun i ↦ v i • leval (a i)
 
-/-- The coordinate `i` of the word of `p` is `v i * p(a i)`. -/
+/-- The coordinate {lean}`i` of the word of {lean}`p` is $`v(i) \cdot p(a(i))`. -/
 @[simp]
 theorem grsEval_apply (a v : ι → F) (p : F[X]) (i : ι) :
     grsEval a v p i = v i * p.eval (a i) := by
   simp only [grsEval, LinearMap.pi_apply, LinearMap.smul_apply, leval_apply, smul_eq_mul]
 
-/-- The generalized Reed–Solomon code with evaluation points `a`, multipliers `v` and dimension
-parameter `k`: the words `(v i * p(a i))_i` for the polynomials `p` of degree less than `k`. -/
+/-- The generalized Reed–Solomon code with evaluation points {lean}`a`, multipliers {lean}`v` and
+dimension parameter {lean}`k`: the words $`(v(i) \cdot p(a(i)))_i` for the polynomials $`p` of
+degree less than {lean}`k`. -/
 noncomputable def grsCode (a v : ι → F) (k : ℕ) : LinearCode F ι :=
   (degreeLT F k).map (grsEval a v)
 
-/-- The code is the image of the polynomials of degree less than `k` under `grsEval a v`. -/
+/-- The code is the image of the polynomials of degree less than {lean}`k` under
+{lean}`grsEval a v`. -/
 theorem grsCode_def (a v : ι → F) (k : ℕ) : grsCode a v k = (degreeLT F k).map (grsEval a v) :=
   (rfl)
 
 variable {a v : ι → F}
 
 /-- A word is in the code if and only if it is the word of a polynomial of degree less than
-`k`. -/
+{lean}`k`. -/
 @[simp]
 theorem mem_grsCode_iff {k : ℕ} {x : ι → F} :
     x ∈ grsCode a v k ↔ ∃ p ∈ degreeLT F k, grsEval a v p = x := by
   rw [grsCode_def, Submodule.mem_map]
 
-/-- With parameter `0` the code is zero: the only polynomial of degree less than `0` is `0`. -/
+/-- With parameter $`0` the code is zero: the only polynomial of degree less than $`0` is $`0`. -/
 @[simp]
 theorem grsCode_zero (a v : ι → F) : grsCode a v 0 = ⊥ := by
   ext x; simp [mem_degreeLT, eq_comm (a := (0 : ι → F))]
 
-/-- The code grows with the parameter `k`. -/
+/-- The code grows with the parameter {lean}`k`. -/
 @[gcongr]
 theorem grsCode_mono {k l : ℕ} (h : k ≤ l) : grsCode a v k ≤ grsCode a v l :=
   Submodule.map_mono (degreeLT_mono h)
@@ -124,8 +136,8 @@ section IsDomain
 
 variable {F ι : Type*} [CommRing F] [IsDomain F] {a v : ι → F}
 
-/-- A polynomial of degree less than `k` is zero if its word vanishes on a set `s` of at least `k`
-coordinates with distinct points and nonzero multipliers. -/
+/-- A polynomial of degree less than {lean}`k` is zero if its word vanishes on a set {lean}`s` of at
+least {lean}`k` coordinates with distinct points and nonzero multipliers. -/
 theorem eq_zero_of_grsEval_eq_zero {s : Finset ι} (ha : Set.InjOn a s) (hv : ∀ i ∈ s, v i ≠ 0)
     {k : ℕ} {p : F[X]} (hp : p ∈ degreeLT F k) (hk : k ≤ s.card)
     (h : ∀ i ∈ s, grsEval a v p i = 0) : p = 0 := by
@@ -135,8 +147,8 @@ theorem eq_zero_of_grsEval_eq_zero {s : Finset ι} (ha : Set.InjOn a s) (hv : �
   rw [grsEval_apply] at this
   exact (mul_eq_zero.1 this).resolve_left (hv i hi)
 
-/-- The evaluation map is injective on the polynomials of degree less than `k`, when a set `s` of
-at least `k` coordinates has distinct points and nonzero multipliers. -/
+/-- The evaluation map is injective on the polynomials of degree less than {lean}`k`, when a set
+{lean}`s` of at least {lean}`k` coordinates has distinct points and nonzero multipliers. -/
 theorem injOn_grsEval {s : Finset ι} (ha : Set.InjOn a s) (hv : ∀ i ∈ s, v i ≠ 0) {k : ℕ}
     (hk : k ≤ s.card) : Set.InjOn (grsEval a v) (degreeLT F k) := by
   intro p hp q hq hpq
@@ -145,8 +157,8 @@ theorem injOn_grsEval {s : Finset ι} (ha : Set.InjOn a s) (hv : ∀ i ∈ s, v 
     ((mem_degreeLT.1 hq).trans_le hks) fun i hi ↦ mul_left_cancel₀ (hv i hi) <| by
       simpa only [grsEval_apply] using congrFun hpq i
 
-/-- The word of a nonzero polynomial of degree less than `k` vanishes at fewer than `k`
-coordinates of a set `s` with distinct points and nonzero multipliers. -/
+/-- The word of a nonzero polynomial of degree less than {lean}`k` vanishes at fewer than {lean}`k`
+coordinates of a set {lean}`s` with distinct points and nonzero multipliers. -/
 theorem card_filter_grsEval_eq_zero_lt [DecidableEq F] {s : Finset ι} (ha : Set.InjOn a s)
     (hv : ∀ i ∈ s, v i ≠ 0) {k : ℕ} {p : F[X]} (hp : p ∈ degreeLT F k) (hp0 : p ≠ 0) :
     Finset.card {i ∈ s | grsEval a v p i = 0} < k :=
@@ -154,8 +166,8 @@ theorem card_filter_grsEval_eq_zero_lt [DecidableEq F] {s : Finset ι} (ha : Set
     (ha.mono (Finset.coe_subset.2 (Finset.filter_subset _ _)))
     (fun i hi ↦ hv i (Finset.mem_filter.1 hi).1) hp hk fun _ hi ↦ (Finset.mem_filter.1 hi).2
 
-/-- The generalized Reed–Solomon code has dimension `k`, when a set `s` of at least `k` coordinates
-has distinct points and nonzero multipliers. -/
+/-- The generalized Reed–Solomon code has dimension {lean}`k`, when a set {lean}`s` of at least
+{lean}`k` coordinates has distinct points and nonzero multipliers. -/
 theorem finrank_grsCode_of_injOn {s : Finset ι} (ha : Set.InjOn a s) (hv : ∀ i ∈ s, v i ≠ 0)
     {k : ℕ} (hk : k ≤ s.card) : Module.finrank F (grsCode a v k) = k := by
   rw [grsCode_def, ← LinearMap.range_domRestrict, LinearMap.finrank_range_of_inj, finrank_degreeLT]
@@ -163,15 +175,16 @@ theorem finrank_grsCode_of_injOn {s : Finset ι} (ha : Set.InjOn a s) (hv : ∀ 
 
 variable [Fintype ι]
 
-/-- For `k ≤ n` the generalized Reed–Solomon code has dimension `k`, when the points are distinct
-and the multipliers nonzero. -/
+/-- For $`k \le n` the generalized Reed–Solomon code has dimension {lean}`k`, when the points are
+distinct and the multipliers nonzero. -/
 theorem finrank_grsCode (ha : Function.Injective a) (hv : ∀ i, v i ≠ 0) {k : ℕ}
     (hk : k ≤ Fintype.card ι) : Module.finrank F (grsCode a v k) = k :=
   finrank_grsCode_of_injOn (s := Finset.univ) ha.injOn (fun i _ ↦ hv i) hk
 
-/-- The word of a nonzero polynomial of degree less than `k` has fewer than `k` zero coordinates,
-that is `n - wt < k` where `wt` is its weight, when the points are distinct and the multipliers
-nonzero. So for `k ≤ n` its weight is greater than `n - k`. -/
+/-- The word of a nonzero polynomial of degree less than {lean}`k` has fewer than {lean}`k` zero
+coordinates, that is $`n - \operatorname{wt} < k` where $`\operatorname{wt}` is its weight, when the
+points are distinct and the multipliers nonzero. So for $`k \le n` its weight is greater than
+$`n - k`. -/
 theorem card_sub_hammingNorm_grsEval_lt [DecidableEq F] (ha : Function.Injective a)
     (hv : ∀ i, v i ≠ 0) {k : ℕ} {p : F[X]} (hp : p ∈ degreeLT F k) (hp0 : p ≠ 0) :
     Fintype.card ι - hammingNorm (grsEval a v p) < k := by
@@ -180,8 +193,8 @@ theorem card_sub_hammingNorm_grsEval_lt [DecidableEq F] (ha : Function.Injective
   have h := card_filter_eq_zero_add_hammingNorm (grsEval a v p)
   omega
 
-/-- For `1 ≤ k ≤ n` every nonzero word of the generalized Reed–Solomon code has weight at least
-`n - k + 1`, so its minimum distance is at least `n - k + 1`, when the points are distinct and the
+/-- For $`1 \le k \le n` every nonzero word of the generalized Reed–Solomon code has weight at least
+$`n - k + 1`, so its minimum distance is at least $`n - k + 1`, when the points are distinct and the
 multipliers nonzero. -/
 theorem le_hammingMinDist_grsCode [DecidableEq F] (ha : Function.Injective a)
     (hv : ∀ i, v i ≠ 0) {k : ℕ} (hk : 1 ≤ k) (hkn : k ≤ Fintype.card ι) :
@@ -198,16 +211,16 @@ theorem le_hammingMinDist_grsCode [DecidableEq F] (ha : Function.Injective a)
   have := card_sub_hammingNorm_grsEval_lt ha hv hp fun h ↦ hx0 (by rw [h, map_zero])
   omega
 
-/-- For `1 ≤ k ≤ n` the generalized Reed–Solomon code is MDS, when the points are distinct and the
-multipliers nonzero. -/
+/-- For $`1 \le k \le n` the generalized Reed–Solomon code is MDS, when the points are distinct and
+the multipliers nonzero. -/
 theorem isMDS_grsCode [DecidableEq F] (ha : Function.Injective a) (hv : ∀ i, v i ≠ 0) {k : ℕ}
     (hk : 1 ≤ k) (hkn : k ≤ Fintype.card ι) : IsMDS (grsCode a v k) := by
   have := le_hammingMinDist_grsCode ha hv hk hkn
   rw [isMDS_iff_card_add_one_le, finrank_grsCode ha hv hkn]
   omega
 
-/-- For `1 ≤ k ≤ n` the minimum distance of the generalized Reed–Solomon code is `n - k + 1`, when
-the points are distinct and the multipliers nonzero. -/
+/-- For $`1 \le k \le n` the minimum distance of the generalized Reed–Solomon code is $`n - k + 1`,
+when the points are distinct and the multipliers nonzero. -/
 theorem hammingMinDist_grsCode [DecidableEq F] (ha : Function.Injective a) (hv : ∀ i, v i ≠ 0)
     {k : ℕ} (hk : 1 ≤ k) (hkn : k ≤ Fintype.card ι) :
     (grsCode a v k : Set (ι → F)).hammingMinDist = Fintype.card ι - k + 1 := by
@@ -216,7 +229,7 @@ theorem hammingMinDist_grsCode [DecidableEq F] (ha : Function.Injective a) (hv :
 
 end IsDomain
 
-/-- Over a field, for `n ≤ k` the generalized Reed–Solomon code is the whole space, when the
+/-- Over a field, for $`n \le k` the generalized Reed–Solomon code is the whole space, when the
 points are distinct and the multipliers nonzero. -/
 theorem grsCode_eq_top {F ι : Type*} [Field F] [Fintype ι] {a v : ι → F}
     (ha : Function.Injective a) (hv : ∀ i, v i ≠ 0) {k : ℕ} (hk : Fintype.card ι ≤ k) :
@@ -230,10 +243,10 @@ section Dual
 
 variable {F ι : Type*} [Field F] [Fintype ι] [DecidableEq ι] {a v : ι → F}
 
-/-- The generalized Reed–Solomon code with points `a`, parameter `n - k` and multipliers
-`u i = (v i)⁻¹ * Lagrange.nodalWeight univ a i = (v i * ∏_{j ≠ i} (a i - a j))⁻¹` is orthogonal
-to the code with points `a`, parameter `k` and multipliers `v`, when the points are distinct and
-the multipliers `v i` nonzero. -/
+/-- The generalized Reed–Solomon code with points {lean}`a`, parameter $`n - k` and multipliers
+$`u(i) = v(i)^{-1} \cdot \operatorname{nodalWeight}(\operatorname{univ}, a, i) = \left(v(i) \cdot \prod_{j \ne i} (a(i) - a(j))\right)^{-1}`
+is orthogonal to the code with points {lean}`a`, parameter {lean}`k` and multipliers {lean}`v`, when
+the points are distinct and the multipliers $`v(i)` nonzero. -/
 theorem grsCode_le_euclideanDual (ha : Function.Injective a) (hv : ∀ i, v i ≠ 0) (k : ℕ) :
     grsCode a (fun i ↦ (v i)⁻¹ * Lagrange.nodalWeight Finset.univ a i) (Fintype.card ι - k) ≤
       (grsCode a v k).euclideanDual := by
@@ -261,10 +274,11 @@ theorem grsCode_le_euclideanDual (ha : Function.Injective a) (hv : ∀ i, v i �
   rw [grsEval_apply, grsEval_apply, eval_mul, Lagrange.nodalWeight, Finset.prod_inv_distrib]
   field_simp [hv i]
 
-/-- The Euclidean dual of the generalized Reed–Solomon code with distinct points `a`, nonzero
-multipliers `v` and parameter `k` is the generalized Reed–Solomon code with the same points,
-parameter `n - k` and multipliers
-`u i = (v i)⁻¹ * Lagrange.nodalWeight univ a i = (v i * ∏_{j ≠ i} (a i - a j))⁻¹`. -/
+/-- The Euclidean dual of the generalized Reed–Solomon code with distinct points {lean}`a`, nonzero
+multipliers {lean}`v` and parameter {lean}`k` is the generalized Reed–Solomon code with the same
+points, parameter $`n - k` and multipliers
+$`u(i) = v(i)^{-1} \cdot \operatorname{nodalWeight}(\operatorname{univ}, a, i) = \left(v(i) \cdot \prod_{j \ne i} (a(i) - a(j))\right)^{-1}`.
+-/
 theorem euclideanDual_grsCode (ha : Function.Injective a) (hv : ∀ i, v i ≠ 0) (k : ℕ) :
     (grsCode a v k).euclideanDual =
       grsCode a (fun i ↦ (v i)⁻¹ * Lagrange.nodalWeight Finset.univ a i) (Fintype.card ι - k) := by

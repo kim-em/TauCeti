@@ -16,44 +16,50 @@ import TauCeti.Data.Fintype.BigOperators
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Krawtchouk kernel on Hamming space
 
-The Krawtchouk kernel of degree `j` on the words `ι → α` is `K_j(d(x, y))`, where `d` is the
-Hamming distance. For `q ≥ 2` letters and `j ≤ n`, its matrix is `q ^ n` times the primitive
-idempotent `E_j` of the Hamming scheme.
+The Krawtchouk kernel of degree $`j` on the words $`\iota \to \alpha` is $`K_j(d(x, y))`, where $`d`
+is the Hamming distance. For $`q \ge 2` letters and $`j \le n`, its matrix is $`q^n` times the
+primitive idempotent $`E_j` of the Hamming scheme.
 
-The one-coordinate factor in `TauCeti.krawtchouk_hammingDist_eq_sum` is the Laplacian of the
-complete graph on the alphabet. By `SimpleGraph.orientedIncMatrix_mul_transpose` it has an
-integral Gram factorization. `Matrix.kroneckerPi_mul` gives a Gram factorization for the
-product over each `k`-subset of coordinates. Pulling back along word restriction gives the
+The one-coordinate factor in {name}`TauCeti.krawtchouk_hammingDist_eq_sum` is the Laplacian of the
+complete graph on the alphabet. By {name}`SimpleGraph.orientedIncMatrix_mul_transpose` it has an
+integral Gram factorization. {name}`Matrix.kroneckerPi_mul` gives a Gram factorization for the
+product over each $`k`-subset of coordinates. Pulling back along word restriction gives the
 summands of the kernel, even for an empty alphabet.
 
-For the projection decomposition see C. Godsil, *Generalized Hamming Schemes*
-(arXiv:1011.1044), §4, equation (4.2). For `q ≥ 2`, scaling the one-coordinate projections
-`J/q` and `I - J/q` by `q` gives the all-ones matrix and the complete-graph Laplacian.
+For the projection decomposition see C. Godsil, _Generalized Hamming Schemes_
+(arXiv:1011.1044), §4, equation (4.2). For $`q \ge 2`, scaling the one-coordinate projections
+$`J/q` and $`I - J/q` by $`q` gives the all-ones matrix and the complete-graph Laplacian.
 
 The same coordinate expansion, together with the generating function
-`TauCeti.coeff_krawtchouk_generating`, gives the identities of the idempotents without naming
+{name}`TauCeti.coeff_krawtchouk_generating`, gives the identities of the idempotents without naming
 them: the Hamming spheres act on the kernel by Krawtchouk values, the kernels of positive degree
-have zero row sums, and the kernels of all degrees sum to `q ^ n` times the identity.
+have zero row sums, and the kernels of all degrees sum to $`q^n` times the identity.
 
 ## Main results
 
-* `TauCeti.posSemidef_krawtchouk_hammingDist`: the Krawtchouk kernel is positive semidefinite in
-  every degree.
-* `TauCeti.sum_krawtchouk_hammingDist_mul_pow_hammingDist`: summing `K_j(d(x, z)) W ^ d(z, y)`
-  over the words `z` gives `(1 + (q - 1) W) ^ (n - j) (1 - W) ^ j K_j(d(x, y))`.
-* `TauCeti.sum_filter_hammingDist_eq_krawtchouk`: the Hamming spheres act on the kernel by
-  scalars, `∑_(d(z, y) = i) K_j(d(x, z)) = K_i(j) K_j(d(x, y))`.
-* `TauCeti.sum_filter_hammingDist_le_eq_krawtchouk`: the Hamming balls act on the kernel by the
-  Lloyd polynomial, `∑_(d(z, y) ≤ t) K_j(d(x, z)) = (∑_(i ≤ t) K_i(j)) K_j(d(x, y))`.
-* `TauCeti.sum_krawtchouk_hammingDist_eq_zero`: the kernels of positive degree have zero row sums.
-* `TauCeti.sum_range_krawtchouk_hammingDist`: the kernels of all degrees sum to `q ^ n` times the
-  identity.
-* `TauCeti.sum_krawtchouk_hammingDist_eq_zero_of_sum_sum_eq_zero`: if `∑_(x, y ∈ C) K_k(d(x, y))`
-  vanishes, then so does `∑_(c ∈ C) K_k(d(x, c))` for every word `x`.
+* {forward}`TauCeti.posSemidef_krawtchouk_hammingDist`: the Krawtchouk kernel is positive
+  semidefinite in every degree.
+* {forward}`TauCeti.sum_krawtchouk_hammingDist_mul_pow_hammingDist`: summing
+  $`K_j(d(x, z)) W^d(z, y)` over the words $`z` gives
+  $`(1 + (q - 1) W)^{n - j} (1 - W)^j K_j(d(x, y))`.
+* {forward}`TauCeti.sum_filter_hammingDist_eq_krawtchouk`: the Hamming spheres act on the kernel by
+  scalars, $`\sum_{d(z, y) = i} K_j(d(x, z)) = K_i(j) K_j(d(x, y))`.
+* {forward}`TauCeti.sum_filter_hammingDist_le_eq_krawtchouk`: the Hamming balls act on the kernel by
+  the Lloyd polynomial, $`\sum_{d(z, y) \le t} K_j(d(x, z)) = (\sum_{i \le t} K_i(j)) K_j(d(x, y))`.
+* {forward}`TauCeti.sum_krawtchouk_hammingDist_eq_zero`: the kernels of positive degree have zero
+  row sums.
+* {forward}`TauCeti.sum_range_krawtchouk_hammingDist`: the kernels of all degrees sum to $`q^n`
+  times the identity.
+* {forward}`TauCeti.sum_krawtchouk_hammingDist_eq_zero_of_sum_sum_eq_zero`: if
+  $`\sum_{x, y \in C} K_k(d(x, y))` vanishes, then so does $`\sum_{c \in C} K_k(d(x, c))` for every
+  word $`x`.
 -/
 
 public section
@@ -106,7 +112,7 @@ section Generating
 
 variable [DecidableEq ι]
 
-/-- The factor of `krawtchouk_hammingDist_eq_sum` attached to one coordinate. -/
+/-- The factor of {name}`krawtchouk_hammingDist_eq_sum` attached to one coordinate. -/
 private theorem sum_ite_mul_ite {R : Type*} [CommRing R] (b e : α) (W : R) :
     ∑ a : α, (if b = a then (Fintype.card α : R) - 1 else -1) * (if a = e then 1 else W) =
       (1 - W) * (if b = e then (Fintype.card α : R) - 1 else -1) := by
@@ -117,8 +123,8 @@ private theorem sum_ite_mul_ite {R : Type*} [CommRing R] (b e : α) (W : R) :
   simp only [h', sum_sub_distrib, sum_ite_eq, mem_univ, ite_true, sum_const, card_univ,
     nsmul_eq_mul, mul_one, sub_self, mul_zero, zero_add]
 
-/-- Summing one coordinate factor of `krawtchouk_hammingDist_eq_sum` over the words, against the
-power `W ^ d(z, y)`. -/
+/-- Summing one coordinate factor of {name}`krawtchouk_hammingDist_eq_sum` over the words, against
+the power $`W^d(z, y)`. -/
 private theorem sum_prod_mul_pow_hammingDist {R : Type*} [CommRing R] (S : Finset ι)
     (x y : ι → α) (W : R) :
     ∑ z : ι → α, (∏ s ∈ S, if x s = z s then (Fintype.card α : R) - 1 else -1) *
@@ -151,9 +157,9 @@ private theorem sum_prod_mul_pow_hammingDist {R : Type*} [CommRing R] (S : Finse
   rw [prod_ite, prod_mul_distrib, prod_const, prod_const, filter_mem_eq_inter, univ_inter, hc]
   ring
 
-/-- **The Krawtchouk kernel against powers of the distance.** Summing the degree-`j` Krawtchouk
-kernel `K_j(d(x, z))` over the words `z` against `W ^ d(z, y)` gives the Krawtchouk generating
-function `(1 + (q - 1) W) ^ (n - j) (1 - W) ^ j` times `K_j(d(x, y))`. -/
+/-- *The Krawtchouk kernel against powers of the distance.* Summing the degree-{lean}`j` Krawtchouk
+kernel $`K_j(d(x, z))` over the words $`z` against $`W^d(z, y)` gives the Krawtchouk generating
+function $`(1 + (q - 1) W)^{n - j} (1 - W)^j` times $`K_j(d(x, y))`. -/
 theorem sum_krawtchouk_hammingDist_mul_pow_hammingDist {R : Type*} [CommRing R] (j : ℕ)
     (x y : ι → α) (W : R) :
     ∑ z : ι → α, (krawtchouk (Fintype.card α) (Fintype.card ι) j (hammingDist x z) : R) *
@@ -167,10 +173,10 @@ theorem sum_krawtchouk_hammingDist_mul_pow_hammingDist {R : Type*} [CommRing R] 
   rw [(mem_powersetCard.1 hS).2.symm]
   exact sum_prod_mul_pow_hammingDist S x y W
 
-/-- **The Hamming spheres act on the Krawtchouk kernel by Krawtchouk values.** Summing
-`K_j(d(x, z))` over the words `z` at distance `i` from `y` gives `K_i(j) K_j(d(x, y))`: the
-distance-`i` matrix of the Hamming scheme acts on the degree-`j` Krawtchouk kernel as the
-scalar `K_i(j)`. -/
+/-- *The Hamming spheres act on the Krawtchouk kernel by Krawtchouk values.* Summing $`K_j(d(x, z))`
+over the words $`z` at distance {lean}`i` from {lean}`y` gives $`K_i(j) K_j(d(x, y))`: the
+distance-{lean}`i` matrix of the Hamming scheme acts on the degree-{lean}`j` Krawtchouk kernel as
+the scalar $`K_i(j)`. -/
 theorem sum_filter_hammingDist_eq_krawtchouk (i j : ℕ) (x y : ι → α) :
     ∑ z with hammingDist z y = i,
         krawtchouk (Fintype.card α) (Fintype.card ι) j (hammingDist x z) =
@@ -184,9 +190,9 @@ theorem sum_filter_hammingDist_eq_krawtchouk (i j : ℕ) (x y : ι → α) :
   simp_rw [eq_comm (a := hammingDist _ y)]
   rw [h, coeff_krawtchouk_generating]
 
-/-- **The Hamming balls act on the Krawtchouk kernel by the Lloyd polynomial.** Summing
-`K_j(d(x, z))` over the words `z` within distance `t` of `y` gives `Ψ_t(j) K_j(d(x, y))`, where
-`Ψ_t(j) = ∑_(i ≤ t) K_i(j)` is the Lloyd polynomial. -/
+/-- *The Hamming balls act on the Krawtchouk kernel by the Lloyd polynomial.* Summing
+$`K_j(d(x, z))` over the words $`z` within distance {lean}`t` of {lean}`y` gives
+$`\Psi_t(j) K_j(d(x, y))`, where $`\Psi_t(j) = \sum_{i \le t} K_i(j)` is the Lloyd polynomial. -/
 theorem sum_filter_hammingDist_le_eq_krawtchouk (t j : ℕ) (x y : ι → α) :
     ∑ z with hammingDist z y ≤ t,
         krawtchouk (Fintype.card α) (Fintype.card ι) j (hammingDist x z) =
@@ -202,8 +208,8 @@ theorem sum_filter_hammingDist_le_eq_krawtchouk (t j : ℕ) (x y : ι → α) :
   · rintro rfl
     exact ⟨Nat.le_of_lt_succ (mem_range.1 hi), rfl⟩
 
-/-- In every positive degree the Krawtchouk kernel has zero row sums: `∑_z K_j(d(x, z)) = 0`
-for `j ≥ 1`. -/
+/-- In every positive degree the Krawtchouk kernel has zero row sums: $`\sum_z K_j(d(x, z)) = 0`
+for $`j \ge 1`. -/
 theorem sum_krawtchouk_hammingDist_eq_zero {j : ℕ} (hj : 1 ≤ j) (x : ι → α) :
     ∑ z : ι → α, krawtchouk (Fintype.card α) (Fintype.card ι) j (hammingDist x z) = 0 := by
   simpa [zero_pow (Nat.one_le_iff_ne_zero.1 hj)] using
@@ -211,8 +217,8 @@ theorem sum_krawtchouk_hammingDist_eq_zero {j : ℕ} (hj : 1 ≤ j) (x : ι → 
 
 end Generating
 
-/-- **The Krawtchouk kernels sum to a multiple of the identity.** Summing `K_k(d(x, y))` over
-the degrees `0 ≤ k ≤ n` gives `q ^ n` if `x = y` and `0` otherwise. -/
+/-- *The Krawtchouk kernels sum to a multiple of the identity.* Summing $`K_k(d(x, y))` over
+the degrees $`0 \le k \le n` gives $`q^n` if $`x = y` and $`0` otherwise. -/
 theorem sum_range_krawtchouk_hammingDist (x y : ι → α) :
     ∑ k ∈ range (Fintype.card ι + 1),
         krawtchouk (Fintype.card α) (Fintype.card ι) k (hammingDist x y) =
@@ -230,9 +236,10 @@ theorem sum_range_krawtchouk_hammingDist (x y : ι → α) :
   · simp [hxy]
   · simp [hxy, zero_pow (hammingDist_ne_zero.2 hxy)]
 
-/-- If the Krawtchouk transform of degree `k` of the distance distribution of a code `C`
-vanishes, then so does `∑_(c ∈ C) K_k(d(x, c))` for every word `x`: the projection of the
-characteristic vector of `C` onto the `k`-th eigenspace of the Hamming scheme is zero. -/
+/-- If the Krawtchouk transform of degree {lean}`k` of the distance distribution of a code {lean}`C`
+vanishes, then so does $`\sum_{c \in C} K_k(d(x, c))` for every word {lean}`x`: the projection of
+the characteristic vector of {lean}`C` onto the {lean}`k`-th eigenspace of the Hamming scheme is
+zero. -/
 theorem sum_krawtchouk_hammingDist_eq_zero_of_sum_sum_eq_zero {C : Finset (ι → α)} {k : ℕ}
     (hC : ∑ x ∈ C, ∑ y ∈ C, krawtchouk (Fintype.card α) (Fintype.card ι) k (hammingDist x y) = 0)
     (x : ι → α) :

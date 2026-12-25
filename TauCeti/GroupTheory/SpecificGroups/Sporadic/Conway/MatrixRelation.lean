@@ -9,31 +9,34 @@ public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.One
 public import TauCeti.LinearAlgebra.Matrix.PackedMatrix
 import TauCeti.Data.ZMod.IntCast
 import TauCeti.LinearAlgebra.IntegralLattice.Isometry.CoordinateMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Relations in `Co₀` checked on packed integer matrices
+# Relations in $`\mathrm{Co}_0` checked on packed integer matrices
 
-An isometry of the Leech lattice is determined by its rational matrix in the standard coordinates
-of `ℚ²⁴`. For the isometries that occur in practice, products of sign changes, coordinate
-permutations and Conway's sextet isometries, four times the matrix is integral. This file gives
-the criterion by which a relation `g₁ ⋯ g_L = ε` with `ε = ±1` between such isometries is checked
-by a computation with machine integers.
+An isometry of the Leech lattice is determined by its rational matrix in the standard coordinates of
+$`\mathbb{Q}^{24}`. For the isometries that occur in practice, products of sign changes, coordinate
+permutations and Conway's sextet isometries, four times the matrix is integral. This file gives the
+criterion by which a relation $`g_1 \cdots g_L = \varepsilon` with $`\varepsilon = \pm1` between
+such isometries is checked by a computation with machine integers.
 
-The relation is equivalent to the identity `A₁ ⋯ A_L = ε 4 ^ L` between the integer matrices
-`Aᵢ = 4 gᵢ`. This identity is checked modulo a number `m`, on the packed matrices of
-`TauCeti.PackedMatrix`, whose products the kernel evaluates. The check modulo `m` is conclusive
-when `2 * 4 ^ L < m`: the image of a coordinate vector under an isometry has the norm of that
-vector, so the entries of the matrix of an isometry have absolute value at most `1`, and those of
-`A₁ ⋯ A_L` at most `4 ^ L`. Two integers of absolute value at most `4 ^ L` that are congruent
-modulo `m` are equal.
+The relation is equivalent to the identity $`A_1 \cdots A_L = \varepsilon 4^L` between the integer
+matrices $`A_i = 4 g_i`. This identity is checked modulo a number $`m`, on the packed matrices of
+{name}`TauCeti.PackedMatrix`, whose products the kernel evaluates. The check modulo $`m` is
+conclusive when $`2 \cdot 4^L < m`: the image of a coordinate vector under an isometry has the norm
+of that vector, so the entries of the matrix of an isometry have absolute value at most $`1`, and
+those of $`A_1 \cdots A_L` at most $`4^L`. Two integers of absolute value at most $`4^L` that are
+congruent modulo $`m` are equal.
 
 ## Main results
 
-* `TauCeti.Sporadic.Co0.abs_apply_single_le_one`: the entries of the matrix of an isometry of the
-  Leech lattice have absolute value at most `1`.
-* `TauCeti.Sporadic.Co0.list_prod_eq_unitsSMul`: a product of isometries of the Leech lattice is
-  `ε = ±1` as soon as the product of the packed matrices of four times their matrices is the
-  scalar `ε * 4 ^ L` modulo `m`, for `2 * 4 ^ L < m`.
+* {forward}`TauCeti.Sporadic.Co0.abs_apply_single_le_one`: the entries of the matrix of an isometry
+  of the Leech lattice have absolute value at most $`1`.
+* {forward}`TauCeti.Sporadic.Co0.list_prod_eq_unitsSMul`: a product of isometries of the Leech
+  lattice is $`\varepsilon = \pm1` as soon as the product of the packed matrices of four times their
+  matrices is the scalar $`\varepsilon \cdot 4^L` modulo $`m`, for $`2 \cdot 4^L < m`.
 -/
 
 public section
@@ -42,9 +45,9 @@ namespace TauCeti.Sporadic.Co0
 
 open IntegralLattice
 
-/-- **The entries of the matrix of an isometry of the Leech lattice** in the standard coordinates
-have absolute value at most `1`: the image of the coordinate vector `eⱼ` has the same norm as
-`eⱼ`, so the squares of its coordinates add up to `1`. -/
+/-- *The entries of the matrix of an isometry of the Leech lattice* in the standard coordinates
+have absolute value at most $`1`: the image of the coordinate vector $`e_j` has the same norm as
+$`e_j`, so the squares of its coordinates add up to $`1`. -/
 theorem abs_apply_single_le_one (g : Co0) (j i : Fin 24) : |g (Pi.single j 1) i| ≤ 1 := by
   have h := g.map_app (Pi.single j 1) (Pi.single j 1)
   rw [leechLattice_form, ConstructionA.form_apply, ConstructionA.form_apply,
@@ -56,7 +59,7 @@ theorem abs_apply_single_le_one (g : Co0) (j i : Fin 24) : |g (Pi.single j 1) i|
 
 variable {α : Type*} {φ : α → Co0} {M : α → ℕ → ℕ → ℤ}
 
-/-- The product of the integer matrices `4 gᵢ` of a word in isometries is `4 ^ L` times the
+/-- The product of the integer matrices $`4 g_i` of a word in isometries is $`4^L` times the
 matrix of the product of the word. -/
 private theorem mapMatrix_list_prod_eq_smul
     (hM : ∀ a (j i : Fin 24), φ a (Pi.single j 1) i = (M a j i : ℚ) / 4) (l : List α) :
@@ -74,8 +77,8 @@ private theorem mapMatrix_list_prod_eq_smul
     rw [List.map_cons, List.prod_cons, map_mul, ih, ha, List.map_cons, List.prod_cons, map_mul,
       List.length_cons, pow_succ, smul_mul_smul_comm, mul_comm]
 
-/-- The entries of the product of the integer matrices `4 gᵢ` of a word of length `L` in
-isometries have absolute value at most `4 ^ L`. -/
+/-- The entries of the product of the integer matrices $`4 g_i` of a word of length $`L` in
+isometries have absolute value at most $`4^L`. -/
 private theorem abs_list_prod_apply_le
     (hM : ∀ a (j i : Fin 24), φ a (Pi.single j 1) i = (M a j i : ℚ) / 4) (l : List α)
     (i j : Fin 24) :
@@ -89,8 +92,8 @@ private theorem abs_list_prod_apply_le
     exact mul_le_of_le_one_right (by positivity) (abs_apply_single_le_one _ j i)
   exact_mod_cast h1
 
-/-- The matrix modulo `m` of the product of the packed matrices of a word is the reduction of the
-product of the integer matrices. -/
+/-- The matrix modulo {lean}`m` of the product of the packed matrices of a word is the reduction of
+the product of the integer matrices. -/
 private theorem toMatrixHom_list_prod (M : α → ℕ → ℕ → ℤ) (m : ℕ) [NeZero m] (l : List α) :
     PackedMatrix.toMatrixHom (ZMod m)
         (l.map fun a ↦ PackedMatrix.ofFn m 24 fun i j ↦ (M a j i % m).toNat).prod =
@@ -103,11 +106,12 @@ private theorem toMatrixHom_list_prod (M : α → ℕ → ℕ → ℤ) (m : ℕ)
     PackedMatrix.toMatrix_ofFn_apply, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
     eq_intCast, ZMod.natCast_toNat_emod]
 
-/-- **A relation in `Co₀` from a computation with packed matrices.** Let `φ a` be isometries
-of the Leech lattice for which four times the matrix is the integer matrix `M a`, with
-`M a j i` the coordinate `i` of the image of `4 eⱼ`. If the packed matrices of the `M a` modulo
-`m`, multiplied along a word `l`, give the scalar matrix `ε * 4 ^ l.length` modulo `m`, and
-`2 * 4 ^ l.length < m`, then the product of the isometries along `l` is `ε`. -/
+/-- *A relation in $`\mathrm{Co}_0` from a computation with packed matrices.* Let $`\varphi a` be
+isometries of the Leech lattice for which four times the matrix is the integer matrix {lean}`M`
+$`a`, with $`M(a, j, i)` the coordinate $`i` of the image of $`4 e_j`. If the packed matrices of the
+{lean}`M` $`a` modulo {lean}`m`, multiplied along a word {lean}`l`, give the scalar matrix
+{lean}`(ε : ℤ) * 4 ^ l.length` modulo {lean}`m`, and {lean}`2 * 4 ^ l.length < m`, then the product
+of the isometries along {lean}`l` is {lean}`ε`. -/
 theorem list_prod_eq_unitsSMul
     (hM : ∀ a (j i : Fin 24), φ a (Pi.single j 1) i = (M a j i : ℚ) / 4)
     {m : ℕ} [NeZero m] {l : List α} (hm : 2 * 4 ^ l.length < m) {ε : ℤˣ}

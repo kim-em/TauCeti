@@ -6,63 +6,72 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Sextet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Co₀` is transitive on the minimal vectors of the Leech lattice
+# $`\mathrm{Co}_0` is transitive on the minimal vectors of the Leech lattice
 
-The Leech lattice `Λ` has `196560` vectors of norm `4`, of three shapes in the congruence
-coordinates `x = a / 2`: the shape `(±4², 0²²)`, the shape `(±2⁸, 0¹⁶)` on an octad, and the
-shape `(∓3, ±1²³)`. The monomial subgroup `2¹² : M₂₄` of `Co₀ = Aut(Λ)` preserves each shape.
-This file proves that the monomial subgroup together with Conway's isometry `ξ` of the sextet
-`BinaryGolay.standardSextet` fuses the three shapes: any subgroup of `Co₀` containing them acts
-transitively on the minimal vectors. Hence `Co₀` is transitive on the `196560` minimal vectors,
-and `Co₁ = Co₀ / {±1}` is transitive on the `98280` antipodal pairs of minimal vectors and on the
-`98280` classes of type 2 in `Λ / 2Λ`. By the orbit–stabilizer theorem the stabilizer in `Co₁` of
-a minimal pair, or of a class of type 2, has index `98280`. Classically this stabilizer is the
-second Conway group `Co₂`; its identification with the model `TauCeti.Sporadic.Co2` is not proved
-here.
+The Leech lattice $`\Lambda` has $`196560` vectors of norm $`4`, of three shapes in the congruence
+coordinates $`x = a / 2`: the shape $`(\pm4^2, 0^{22})`, the shape $`(\pm2^8, 0^{16})` on an octad,
+and the shape $`(\mp3, \pm1^{23})`. The monomial subgroup $`2^{12} : M_{24}` of
+$`\mathrm{Co}_0 = \operatorname{Aut}(\Lambda)` preserves each shape. This file proves that the
+monomial subgroup together with Conway's isometry $`\xi` of the sextet
+{name (full := TauCeti.BinaryGolay.standardSextet)}`BinaryGolay.standardSextet` fuses the three
+shapes: any subgroup of $`\mathrm{Co}_0` containing them acts transitively on the minimal vectors.
+Hence $`\mathrm{Co}_0` is transitive on the $`196560` minimal vectors, and
+$`\mathrm{Co}_1 = \mathrm{Co}_0 / \{\pm 1\}` is transitive on the $`98280` antipodal pairs of
+minimal vectors and on the $`98280` classes of type 2 in $`\Lambda / 2\Lambda`. By the
+orbit–stabilizer theorem the stabilizer in $`\mathrm{Co}_1` of a minimal pair, or of a class of type
+2, has index $`98280`. Classically this stabilizer is the second Conway group $`\mathrm{Co}_2`; its
+identification with the model
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Two.Basic")}`TauCeti.Sporadic.Co2`
+is not proved here.
 
-The argument uses that the automorphism group of the Golay code is 5-transitive on the
-coordinates (`TauCeti.BinaryGolay.isMultiplyPretransitive_permutationAut_five`), and the value of
-`ξ` at the coordinate `0`, whose tetrad is `{0, 1, 2, 3}`:
+The argument uses that the automorphism group of the Golay code is 5-transitive on the coordinates
+({name}`TauCeti.BinaryGolay.isMultiplyPretransitive_permutationAut_five`), and the value of $`\xi`
+at the coordinate $`0`, whose tetrad is $`\{0, 1, 2, 3\}`:
 
-```text
+```
 (ξ y)₀ = (-y₀ + y₁ + y₂ + y₃) / 2.
 ```
 
 * The vectors of the third shape form one orbit of the monomial subgroup: a sign change by a
-  Golay codeword and a coordinate permutation carry any of them to `(-3, 1, …, 1) / 2`.
+  Golay codeword and a coordinate permutation carry any of them to $`(-3, 1, \ldots, 1) / 2`.
 * For a vector of the second shape, on an octad, a coordinate permutation moves three points of
-  the octad and one point off it onto the tetrad `{0, 1, 2, 3}`. The image under `ξ` then has
-  the coordinate `m / 2` with `m` odd in congruence coordinates, so it has the third shape.
+  the octad and one point off it onto the tetrad $`\{0, 1, 2, 3\}`. The image under $`\xi` then has
+  the coordinate $`m / 2` with $`m` odd in congruence coordinates, so it has the third shape.
 * For a vector of the first shape, a coordinate permutation moves its two nonzero coordinates to
-  `0` and `4`, which lie in different tetrads. The image under `ξ` has the coordinate `±2` in
-  congruence coordinates, so it has the second shape.
+  $`0` and $`4`, which lie in different tetrads. The image under $`\xi` has the coordinate $`\pm2`
+  in congruence coordinates, so it has the second shape.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Co0.exists_apply_intCast_div_two_eq`: an isometry of the Leech lattice carries
-  a minimal vector `a / 2` to a minimal vector `a' / 2`, in congruence coordinates.
-* `TauCeti.Sporadic.Co0.exists_mem_apply_eq_of_mem_vectorsOfNorm_four`: a subgroup of `Co₀`
-  containing the monomial subgroup and Conway's isometry is transitive on the minimal vectors.
-* `TauCeti.Sporadic.Co0.exists_apply_eq_of_mem_vectorsOfNorm_four` and
-  `TauCeti.Sporadic.Co0.exists_normShellHom_apply_eq`: `Co₀` is transitive on the minimal vectors.
-* `TauCeti.Sporadic.Co1.instIsPretransitiveAntipodalPairs`: `Co₁` is transitive on the antipodal
-  pairs of minimal vectors.
-* `TauCeti.Sporadic.Co1.index_stabilizer_antipodalPairs` and
-  `TauCeti.Sporadic.Co1.natCard_eq_mul_natCard_stabilizer_antipodalPairs`: the stabilizer of a
-  minimal pair has index `98280` in `Co₁`.
-* `TauCeti.Sporadic.Co1.exists_smul_eq_of_mem_normClassesModTwo_four` and
-  `TauCeti.Sporadic.Co1.index_stabilizer_of_mem_normClassesModTwo_four`: the same for the classes
-  of type 2 in `Λ / 2Λ`.
+* {forward}`TauCeti.Sporadic.Co0.exists_apply_intCast_div_two_eq`: an isometry of the Leech lattice
+  carries a minimal vector $`a / 2` to a minimal vector $`a' / 2`, in congruence coordinates.
+* {forward}`TauCeti.Sporadic.Co0.exists_mem_apply_eq_of_mem_vectorsOfNorm_four`: a subgroup of
+  $`\mathrm{Co}_0` containing the monomial subgroup and Conway's isometry is transitive on the
+  minimal vectors.
+* {forward}`TauCeti.Sporadic.Co0.exists_apply_eq_of_mem_vectorsOfNorm_four` and
+  {forward}`TauCeti.Sporadic.Co0.exists_normShellHom_apply_eq`: $`\mathrm{Co}_0` is transitive on
+  the minimal vectors.
+* {forward}`TauCeti.Sporadic.Co1.instIsPretransitiveAntipodalPairs`: $`\mathrm{Co}_1` is transitive
+  on the antipodal pairs of minimal vectors.
+* {forward}`TauCeti.Sporadic.Co1.index_stabilizer_antipodalPairs` and
+  {forward}`TauCeti.Sporadic.Co1.natCard_eq_mul_natCard_stabilizer_antipodalPairs`: the stabilizer
+  of a minimal pair has index $`98280` in $`\mathrm{Co}_1`.
+* {forward}`TauCeti.Sporadic.Co1.exists_smul_eq_of_mem_normClassesModTwo_four` and
+  {forward}`TauCeti.Sporadic.Co1.index_stabilizer_of_mem_normClassesModTwo_four`: the same for the
+  classes of type 2 in $`\Lambda / 2\Lambda`.
 
 ## References
 
-* J. H. Conway, *A group of order 8,315,553,613,086,720,000*, Bull. London Math. Soc. **1**
+* J. H. Conway, _A group of order 8,315,553,613,086,720,000_, Bull. London Math. Soc. *1*
   (1969), 79–88.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 10, §3.3,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 10, §3.3,
   Theorem 27.
-* R. A. Wilson, *The Finite Simple Groups*, §5.4.
+* R. A. Wilson, _The Finite Simple Groups_, §5.4.
 -/
 
 public section
@@ -75,8 +84,8 @@ namespace Co0
 
 /-! ### Conway's isometry after a coordinate permutation -/
 
-/-- The value at the coordinate `0` of Conway's isometry of the standard sextet applied after a
-coordinate permutation: the tetrad of `0` is `{0, 1, 2, 3}`, and it is the negated one. -/
+/-- The value at the coordinate $`0` of Conway's isometry of the standard sextet applied after a
+coordinate permutation: the tetrad of $`0` is $`\{0, 1, 2, 3\}`, and it is the negated one. -/
 private theorem sextetIsometry_mul_coordPermHom_inv_apply_zero
     (σ : AdditiveCode.permutationAut BinaryGolay.code.toAddSubgroup) (x : Fin 24 → ℚ) :
     (sextetIsometry isSextet_standardSextet 0 * coordPermHom σ⁻¹) x 0 =
@@ -87,10 +96,10 @@ private theorem sextetIsometry_mul_coordPermHom_inv_apply_zero
 
 /-! ### The three shapes of minimal vectors -/
 
-/-- **Isometries of the Leech lattice permute the minimal vectors**, in congruence coordinates:
-this is the action `Isometry.normShellHom` on the vectors of norm `4`. The image of `a / 2` is
-`a' / 2` for an integer vector `a'` of one of the three shapes, and each coordinate of the image
-known to be `n / 2` for an integer `n` gives the coordinate `n` of `a'`. -/
+/-- *Isometries of the Leech lattice permute the minimal vectors*, in congruence coordinates: this
+is the action {name}`Isometry.normShellHom` on the vectors of norm $`4`. The image of $`a / 2` is
+$`a' / 2` for an integer vector $`a'` of one of the three shapes, and each coordinate of the image
+known to be $`n / 2` for an integer $`n` gives the coordinate $`n` of $`a'`. -/
 theorem exists_apply_intCast_div_two_eq (g : Co0) {a : Fin 24 → ℤ}
     (ha : a ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors) :
     ∃ a' ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors,
@@ -107,9 +116,9 @@ theorem exists_apply_intCast_div_two_eq (g : Co0) {a : Fin 24 → ℤ}
   rw [hga'] at hn
   exact_mod_cast (div_left_inj₀ (two_ne_zero' ℚ)).mp hn
 
-/-- **The minimal vectors of the third shape form one orbit of the monomial subgroup**: a sign
+/-- *The minimal vectors of the third shape form one orbit of the monomial subgroup*: a sign
 change by a Golay codeword followed by a coordinate permutation carries the vector of the Golay
-codeword `c` with distinguished coordinate `j` to `(-3, 1, …, 1) / 2`. -/
+codeword {lean}`c` with distinguished coordinate {lean}`j` to $`(-3, 1, \ldots, 1) / 2`. -/
 private theorem exists_mem_monomialSubgroup_apply_leechOddVector {c : Fin 24 → ZMod 2}
     (hc : c ∈ BinaryGolay.code) (j : Fin 24) :
     ∃ g ∈ monomialSubgroup, g (fun i ↦ (leechOddVector c j i : ℚ) / 2) =
@@ -131,7 +140,7 @@ private theorem exists_mem_monomialSubgroup_apply_leechOddVector {c : Fin 24 →
 
 /-- A minimal vector of the second shape is carried to one with an odd coordinate in congruence
 coordinates: a coordinate permutation moves three points of its octad and one point off it onto
-the tetrad `{0, 1, 2, 3}`, and Conway's isometry then halves the sum of three odd integers. -/
+the tetrad $`\{0, 1, 2, 3\}`, and Conway's isometry then halves the sum of three odd integers. -/
 private theorem exists_apply_zero_eq_odd_div_two {K : Subgroup Co0}
     (hN : monomialSubgroup ≤ K) (hξ : sextetIsometry isSextet_standardSextet 0 ∈ K)
     {a : Fin 24 → ℤ} (ha : a ∈ leechOctadVectors) :
@@ -168,10 +177,10 @@ private theorem exists_apply_zero_eq_odd_div_two {K : Subgroup Co0}
   push_cast
   ring
 
-/-- A minimal vector of the first shape is carried to one with the coordinate `±2` in congruence
-coordinates: a coordinate permutation moves its two nonzero coordinates to `0` and `4`, which lie
+/-- A minimal vector of the first shape is carried to one with the coordinate $`\pm2` in congruence
+coordinates: a coordinate permutation moves its two nonzero coordinates to $`0` and $`4`, which lie
 in different tetrads of the standard sextet, and Conway's isometry then halves the coordinate at
-`0`. -/
+$`0`. -/
 private theorem exists_apply_zero_eq_units {K : Subgroup Co0}
     (hN : monomialSubgroup ≤ K) (hξ : sextetIsometry isSextet_standardSextet 0 ∈ K)
     {a : Fin 24 → ℤ} (ha : a ∈ leechPairVectors) :
@@ -199,7 +208,7 @@ private theorem exists_apply_zero_eq_units {K : Subgroup Co0}
 
 variable {K : Subgroup Co0}
 
-/-- A minimal vector of the second shape lies in the orbit of `(-3, 1, …, 1) / 2` under any
+/-- A minimal vector of the second shape lies in the orbit of $`(-3, 1, \ldots, 1) / 2` under any
 subgroup containing the monomial subgroup and Conway's isometry. -/
 private theorem exists_mem_apply_eq_of_mem_leechOctadVectors
     (hN : monomialSubgroup ≤ K) (hξ : sextetIsometry isSextet_standardSextet 0 ∈ K)
@@ -213,8 +222,8 @@ private theorem exists_mem_apply_eq_of_mem_leechOctadVectors
   exact ⟨g₂ * g₁, K.mul_mem (hN hg₂) hg₁, by rw [Isometry.mul_apply, hga', hg₂v]⟩
 
 /-- Every minimal vector of the Leech lattice, in congruence coordinates, lies in the orbit of
-`(-3, 1, …, 1) / 2` under any subgroup of `Co₀` containing the monomial subgroup and Conway's
-isometry of the standard sextet. -/
+$`(-3, 1, \ldots, 1) / 2` under any subgroup of $`\mathrm{Co}_0` containing the monomial subgroup
+and Conway's isometry of the standard sextet. -/
 private theorem exists_mem_apply_eq_leechOddVector
     (hN : monomialSubgroup ≤ K) (hξ : sextetIsometry isSextet_standardSextet 0 ∈ K)
     {a : Fin 24 → ℤ} (ha : a ∈ leechPairVectors ∪ leechOctadVectors ∪ leechOddVectors) :
@@ -236,9 +245,10 @@ private theorem exists_mem_apply_eq_leechOddVector
     obtain ⟨g, hg, hgv⟩ := exists_mem_monomialSubgroup_apply_leechOddVector hc j
     exact ⟨g, hN hg, hgv⟩
 
-/-- **The monomial subgroup and Conway's isometry act transitively on the minimal vectors of the
-Leech lattice**: any subgroup `K` of `Co₀` containing the monomial subgroup `2¹² : M₂₄` and
-Conway's isometry of the standard sextet carries any vector of norm `4` to any other. -/
+/-- *The monomial subgroup and Conway's isometry act transitively on the minimal vectors of the
+Leech lattice*: any subgroup {lean}`K` of $`\mathrm{Co}_0` containing the monomial subgroup
+$`2^{12} : M_{24}` and Conway's isometry of the standard sextet carries any vector of norm $`4` to
+any other. -/
 theorem exists_mem_apply_eq_of_mem_vectorsOfNorm_four
     (hN : monomialSubgroup ≤ K) (hξ : sextetIsometry isSextet_standardSextet 0 ∈ K)
     {x y : leechLattice} (hx : x ∈ leechLattice.vectorsOfNorm 4)
@@ -251,8 +261,8 @@ theorem exists_mem_apply_eq_of_mem_vectorsOfNorm_four
   refine ⟨g'⁻¹ * g, K.mul_mem (K.inv_mem hg') hg, ?_⟩
   rw [Isometry.mul_apply, hxa, hgv, ← hgv', ← hya, Isometry.inv_apply, Isometry.symm_apply_apply]
 
-/-- **`Co₀` is transitive on the minimal vectors of the Leech lattice**: any vector of norm `4`
-is carried to any other by an isometry of the lattice. -/
+/-- *$`\mathrm{Co}_0` is transitive on the minimal vectors of the Leech lattice*: any vector of norm
+$`4` is carried to any other by an isometry of the lattice. -/
 theorem exists_apply_eq_of_mem_vectorsOfNorm_four {x y : leechLattice}
     (hx : x ∈ leechLattice.vectorsOfNorm 4) (hy : y ∈ leechLattice.vectorsOfNorm 4) :
     ∃ g : Co0, g (x : Fin 24 → ℚ) = y := by
@@ -260,8 +270,8 @@ theorem exists_apply_eq_of_mem_vectorsOfNorm_four {x y : leechLattice}
     (Subgroup.mem_top _) hx hy
   exact ⟨g, hg⟩
 
-/-- **`Co₀` is transitive on the minimal vectors of the Leech lattice**, in terms of its
-permutation representation `Isometry.normShellHom` on the vectors of norm `4`. -/
+/-- *$`\mathrm{Co}_0` is transitive on the minimal vectors of the Leech lattice*, in terms of its
+permutation representation {name}`Isometry.normShellHom` on the vectors of norm $`4`. -/
 theorem exists_normShellHom_apply_eq (x y : leechLattice.vectorsOfNorm 4) :
     ∃ g : Co0, Isometry.normShellHom leechLattice 4 g x = y := by
   obtain ⟨g, hg⟩ := exists_apply_eq_of_mem_vectorsOfNorm_four x.property y.property
@@ -273,7 +283,7 @@ end Co0
 
 namespace Co1
 
-/-- **`Co₁` is transitive on the `98280` antipodal pairs of minimal vectors** of the Leech
+/-- *$`\mathrm{Co}_1` is transitive on the $`98280` antipodal pairs of minimal vectors* of the Leech
 lattice. -/
 instance instIsPretransitiveAntipodalPairs :
     IsPretransitive Co1 (leechLattice.antipodalPairs 4) where
@@ -285,20 +295,20 @@ instance instIsPretransitiveAntipodalPairs :
     refine ⟨(g : Co1), Subtype.ext ?_⟩
     rw [Co1.mk_smul, Isometry.coe_antipodalPairsHom_apply, ← hp, ← hq, Sym2.map_mk, map_neg, hgx]
 
-/-- **The stabilizer of a minimal pair has index `98280` in `Co₁`.** -/
+/-- *The stabilizer of a minimal pair has index $`98280` in $`\mathrm{Co}_1`.* -/
 theorem index_stabilizer_antipodalPairs (p : leechLattice.antipodalPairs 4) :
     (stabilizer Co1 p).index = 98280 := by
   rw [index_stabilizer_of_transitive, Nat.card_coe_set_eq,
     ncard_antipodalPairs_four_leechLattice]
 
-/-- **The orbit–stabilizer formula for `Co₁` on minimal pairs**: the order of `Co₁` is `98280`
-times the order of the stabilizer of a minimal pair. -/
+/-- *The orbit–stabilizer formula for $`\mathrm{Co}_1` on minimal pairs*: the order of
+$`\mathrm{Co}_1` is $`98280` times the order of the stabilizer of a minimal pair. -/
 theorem natCard_eq_mul_natCard_stabilizer_antipodalPairs (p : leechLattice.antipodalPairs 4) :
     Nat.card Co1 = 98280 * Nat.card (stabilizer Co1 p) := by
   rw [← index_stabilizer_antipodalPairs p, Subgroup.index_mul_card]
 
-/-- **`Co₁` is transitive on the classes of type 2 in `Λ / 2Λ`**, the classes of the minimal
-vectors of the Leech lattice. -/
+/-- *$`\mathrm{Co}_1` is transitive on the classes of type 2 in $`\Lambda / 2\Lambda`*, the classes
+of the minimal vectors of the Leech lattice. -/
 theorem exists_smul_eq_of_mem_normClassesModTwo_four {c c' : QuotSMulTop (2 : ℤ) leechLattice}
     (hc : c ∈ leechLattice.normClassesModTwo 4) (hc' : c' ∈ leechLattice.normClassesModTwo 4) :
     ∃ g : Co1, g • c = c' := by
@@ -311,7 +321,8 @@ theorem exists_smul_eq_of_mem_normClassesModTwo_four {c c' : QuotSMulTop (2 : �
   obtain ⟨g, rfl⟩ := exists_smul_eq Co1 p p'
   exact ⟨g, by rw [← hpc, ← hpc', Co1.coe_leechAntipodalPairsEquivModTwo_smul]⟩
 
-/-- **The stabilizer of a class of type 2 in `Λ / 2Λ` has index `98280` in `Co₁`.** -/
+/-- *The stabilizer of a class of type 2 in $`\Lambda / 2\Lambda` has index $`98280` in
+$`\mathrm{Co}_1`.* -/
 theorem index_stabilizer_of_mem_normClassesModTwo_four {c : QuotSMulTop (2 : ℤ) leechLattice}
     (hc : c ∈ leechLattice.normClassesModTwo 4) : (stabilizer Co1 c).index = 98280 := by
   obtain ⟨p, hp⟩ := leechAntipodalPairsEquivModTwo.surjective ⟨c, hc⟩

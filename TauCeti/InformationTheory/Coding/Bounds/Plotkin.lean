@@ -9,27 +9,30 @@ public import Mathlib.InformationTheory.Hamming
 import Mathlib.Algebra.Order.Chebyshev
 import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
 import TauCeti.InformationTheory.Hamming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Plotkin bound
 
-Let `C` be a code of length `n` over an alphabet of `q` letters whose distinct words are at
-Hamming distance at least `d`. If `(q - 1) n < q d`, then `|C| ≤ q d / (q d - (q - 1) n)`.
+Let $`C` be a code of length $`n` over an alphabet of $`q` letters whose distinct words are at
+Hamming distance at least $`d`. If $`(q - 1) n < q d`, then $`|C| \le q d / (q d - (q - 1) n)`.
 
-The proof sums the distance over the ordered pairs of words of `C`: the total `T` is at least
-`|C| (|C| - 1) d`, because each pair of distinct words contributes at least `d`. In a coordinate
-where the letter `a` occurs `m_a` times, the pairs that agree number `∑_a m_a²`, and
-`|C|² ≤ q ∑_a m_a²` by the Cauchy–Schwarz inequality. With the counting identity
-`Finset.sum_sum_hammingDist_add_sum_sum_sq`, summed over the `n` coordinates this gives
-`q T ≤ (q - 1) n |C|²`.
+The proof sums the distance over the ordered pairs of words of $`C`: the total $`T` is at least
+$`|C| (|C| - 1) d`, because each pair of distinct words contributes at least $`d`. In a coordinate
+where the letter $`a` occurs $`m_a` times, the pairs that agree number $`\sum_a m_a^2`, and
+$`|C|^2 \le q \sum_a m_a^2` by the Cauchy–Schwarz inequality. With the counting identity
+{name}`Finset.sum_sum_hammingDist_add_sum_sum_sq`, summed over the $`n` coordinates this gives
+$`q T \le (q - 1) n |C|^2`.
 
 ## Main results
 
-* `Finset.card_le_plotkin`: **the Plotkin bound**.
+* {forward}`Finset.card_le_plotkin`: *the Plotkin bound*.
 
 ## References
 
-* V. Guruswami, A. Rudra and M. Sudan, *Essential Coding Theory*, Theorem 4.4.1, part 2, and
+* V. Guruswami, A. Rudra and M. Sudan, _Essential Coding Theory_, Theorem 4.4.1, part 2, and
   Exercise 4.17.
 -/
 
@@ -39,9 +42,9 @@ namespace Finset
 
 variable {ι α : Type*} [Fintype ι] [Fintype α] [DecidableEq α]
 
-/-- **The Plotkin bound.** If the distinct words of a code `C` of length `n` over an alphabet of
-`q` letters are at Hamming distance at least `d`, and `(q - 1) n < q d`, then
-`|C| ≤ q d / (q d - (q - 1) n)`. -/
+/-- *The Plotkin bound.* If the distinct words of a code {lean}`C` of length $`n` over an alphabet
+of $`q` letters are at Hamming distance at least {lean}`d`, and $`(q - 1) n < q d`, then
+$`|C| \le q d / (q d - (q - 1) n)`. -/
 theorem card_le_plotkin (C : Finset (ι → α)) {d : ℕ}
     (hd : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → d ≤ hammingDist x y)
     (h : ((Fintype.card α : ℝ) - 1) * Fintype.card ι < Fintype.card α * d) :

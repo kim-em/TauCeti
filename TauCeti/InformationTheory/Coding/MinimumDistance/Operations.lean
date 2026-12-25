@@ -10,6 +10,8 @@ public import TauCeti.InformationTheory.Coding.Additive.SingleCoordinate
 public import TauCeti.InformationTheory.Coding.Additive.DirectSum
 public import TauCeti.InformationTheory.Coding.Duality
 
+set_option doc.verso true
+
 /-!
 # Minimum distance under coordinate operations
 
@@ -32,7 +34,7 @@ that shortening to fewer coordinates than the minimum distance is treated direct
 codes over any semiring.
 These formulas connect coordinate operations
 to the distance parameters of codes.
-They follow Huffman and Pless, *Fundamentals of Error-Correcting Codes*, §§1.5–1.6.
+They follow Huffman and Pless, _Fundamentals of Error-Correcting Codes_, §§1.5–1.6.
 -/
 
 public section
@@ -51,7 +53,7 @@ variable [DecidableEq A] [Fintype ι] (C : AdditiveCode A ι) (s : Set ι)
   [DecidablePred (· ∈ s)]
 
 /-- Puncturing reduces minimum distance by at most the number of deleted coordinates,
-including when the punctured code collapses to zero. The set `s` is retained. -/
+including when the punctured code collapses to zero. The set {lean}`s` is retained. -/
 theorem hammingMinDist_le_hammingMinDist_puncture_add_card_compl :
     hammingMinDist (C : Set (ι → A)) ≤
       hammingMinDist (puncture C s : Set (s → A)) + Fintype.card ↥sᶜ := by
@@ -158,8 +160,8 @@ section CoordinateSets
 variable {F ι : Type*} [Ring F] [DecidableEq F] [Fintype ι]
   (C : LinearCode F ι) (s : Set ι) [DecidablePred (· ∈ s)]
 
-/-- Puncturing loses at most one unit of minimum distance per deleted coordinate, including
-when the punctured code collapses to zero. The set `s` consists of the retained coordinates. -/
+/-- Puncturing loses at most one unit of minimum distance per deleted coordinate, including when the
+punctured code collapses to zero. The set {lean}`s` consists of the retained coordinates. -/
 theorem hammingMinDist_le_hammingMinDist_puncture_add_card_compl :
     hammingMinDist (C : Set (ι → F)) ≤
       hammingMinDist (puncture C s : Set (s → F)) + Fintype.card ↥sᶜ := by
@@ -206,7 +208,7 @@ section DualDistance
 variable {F ι : Type*} [Field F] [DecidableEq F] [Fintype ι]
   (C : LinearCode F ι) (s : Set ι)
 
-/-- **Fewer coordinates than the dual distance are independent.** Puncturing a linear code to
+/-- *Fewer coordinates than the dual distance are independent.* Puncturing a linear code to
 fewer coordinates than the minimum distance of its Euclidean dual gives the whole word space: the
 dual of the punctured code is the shortened dual code, which is zero. -/
 theorem puncture_eq_top_of_ncard_lt_hammingMinDist_euclideanDual

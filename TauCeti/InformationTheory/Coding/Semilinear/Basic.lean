@@ -7,6 +7,9 @@ module
 
 public import TauCeti.InformationTheory.Coding.Equivalence
 public import TauCeti.InformationTheory.Coding.MinimumDistance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear equivalence of codes
@@ -16,21 +19,22 @@ coordinate, rescales by coordinate units, and permutes coordinates. Its induced 
 of codes preserves dimension, cardinality, and Hamming data. This
 allows conjugate codes over a finite field to be compared without treating field
 conjugation as a linear map over that field. Over an alphabet whose only ring automorphism is
-the identity, such as `ZMod n`, semilinear equivalence is just monomial equivalence.
+the identity, such as {forward_lean}`ZMod n`, semilinear equivalence is just monomial equivalence.
 
-Use `TauCeti.semilinearMonomialEquiv u e σ` for the word transformation and
-`TauCeti.IsSemilinearEquivalent C D` for the induced relation on codes.
-The restriction to codewords is `TauCeti.semilinearCodeEquiv u e σ h`. Invariance of
+Use {forward_lean (ns := TauCeti)}`semilinearMonomialEquiv u e σ` for the word
+transformation and {forward_lean (ns := TauCeti)}`IsSemilinearEquivalent C D` for the
+induced relation on codes. The restriction to codewords is
+{forward_lean (ns := TauCeti)}`semilinearCodeEquiv u e σ h`. Invariance of
 weight distributions and enumerators is in
-`TauCeti.InformationTheory.Coding.Semilinear.WeightEnumerator`.
+{module -checked}`TauCeti.InformationTheory.Coding.Semilinear.WeightEnumerator`.
 
-The conventions extend `TauCeti.monomialEquiv`: the units are applied after the alphabet
+The conventions extend {name}`TauCeti.monomialEquiv`: the units are applied after the alphabet
 automorphism and before relabelling. Codes remain ordinary submodules, and their images
-are formed with Mathlib's semilinear `Submodule.map`. When using the semilinear
-map projections, make `RingHomInvPair.of_ringEquiv` and
-`RingHomInvPair.of_ringEquiv_symm` local instances, as in this file.
+are formed with Mathlib's semilinear {name}`Submodule.map`. When using the semilinear
+map projections, make {name}`RingHomInvPair.of_ringEquiv` and
+{name}`RingHomInvPair.of_ringEquiv_symm` local instances, as in this file.
 
-The conventions follow Huffman and Pless, *Fundamentals of Error-Correcting Codes*, §1.7.
+The conventions follow Huffman and Pless, _Fundamentals of Error-Correcting Codes_, §1.7.
 -/
 
 public section
@@ -43,7 +47,8 @@ attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEqu
 
 variable {R ι κ μ : Type*} [CommSemiring R]
 
-/-- Apply `σ` to the alphabet, multiply coordinate `i` by `u i`, then move it to `e i`. -/
+/-- Apply {lean}`σ` to the alphabet, multiply coordinate $`i` by $`u(i)`, then move it to $`e(i)`.
+-/
 def semilinearMonomialEquiv (u : ι → Rˣ) (e : ι ≃ κ) (σ : R ≃+* R) :
     (ι → R) ≃ₛₗ[(σ : R →+* R)] (κ → R) :=
   { (AddEquiv.piCongrRight fun _ ↦ σ.toAddEquiv).trans (monomialEquiv u e).toAddEquiv with
@@ -52,7 +57,7 @@ def semilinearMonomialEquiv (u : ι → Rˣ) (e : ι ≃ κ) (σ : R ≃+* R) :
       ext j
       simp [mul_left_comm] }
 
-/-- At coordinate `j`, apply the alphabet automorphism at `e.symm j`, then multiply by
+/-- At coordinate {lean}`j`, apply the alphabet automorphism at {lean}`e.symm j`, then multiply by
 the unit at that source coordinate. -/
 @[simp]
 theorem semilinearMonomialEquiv_apply (u : ι → Rˣ) (e : ι ≃ κ) (σ : R ≃+* R)
@@ -60,7 +65,7 @@ theorem semilinearMonomialEquiv_apply (u : ι → Rˣ) (e : ι ≃ κ) (σ : R �
     semilinearMonomialEquiv u e σ x j = (u (e.symm j) : R) * σ (x (e.symm j)) := by
   simp [semilinearMonomialEquiv]
 
-/-- To recover coordinate `i`, read coordinate `e i`, undo its unit scaling, then apply
+/-- To recover coordinate {lean}`i`, read coordinate {lean}`e i`, undo its unit scaling, then apply
 the inverse alphabet automorphism. -/
 @[simp]
 theorem semilinearMonomialEquiv_symm_apply (u : ι → Rˣ) (e : ι ≃ κ) (σ : R ≃+* R)
@@ -242,8 +247,8 @@ section TrivialAutomorphisms
 
 variable [Subsingleton (R ≃+* R)]
 
-/-- When the identity is the only ring automorphism of the alphabet, as for `ZMod n`, semilinear
-equivalence is monomial equivalence. -/
+/-- When the identity is the only ring automorphism of the alphabet, as for {forward_lean}`ZMod n`,
+semilinear equivalence is monomial equivalence. -/
 @[simp]
 theorem isSemilinearEquivalent_iff_isMonomialEquivalent :
     IsSemilinearEquivalent C D ↔ IsMonomialEquivalent C D := by

@@ -7,41 +7,47 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Rudvalis.Transversal
 import TauCeti.GroupTheory.Perm.InvariantRelation.BitMask
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of the Rudvalis permutation model
 
-The permutation model `TauCeti.Sporadic.Ru` of the Rudvalis group on `4060` points has order
-`145926144000 = 2¹⁴ · 3³ · 5³ · 7 · 13 · 29` (`TauCeti.Sporadic.card_Ru`). That it has at least
-this many elements is `TauCeti.Sporadic.le_natCard_Ru`; this file proves that it has at most this
-many, which is the harder half of the Schreier–Sims order computation.
+The permutation model {name}`TauCeti.Sporadic.Ru` of the Rudvalis group on $`4060` points has order
+$`145926144000 = 2^{14} \cdot 3^3 \cdot 5^3 \cdot 7 \cdot 13 \cdot 29`
+({forward}`TauCeti.Sporadic.card_Ru`). That it has at least this many elements is
+{name}`TauCeti.Sporadic.le_natCard_Ru`; this file proves that it has at most this many, which is the
+harder half of the Schreier–Sims order computation.
 
-The upper bound comes from a graph on the `4060` points that the model preserves: the stabilizer
-of a point has an orbit of length `1755`, and two points are adjacent in the graph when one lies
+The upper bound comes from a graph on the $`4060` points that the model preserves: the stabilizer
+of a point has an orbit of length $`1755`, and two points are adjacent in the graph when one lies
 in this orbit for the other. Only the invariance of the graph is used below, not this description
-of it. The row of a point is the set of its neighbours, kept as a bit mask of `4060` bits, and the
-bound is the one of `TauCeti.natCard_le_prod_bitRowCellSizes`, in
-`TauCeti/GroupTheory/Perm/InvariantRelation/BitMask.lean`, for a group of permutations that
+of it. The row of a point is the set of its neighbours, kept as a bit mask of $`4060` bits, and the
+bound is the one of {name}`TauCeti.natCard_le_prod_bitRowCellSizes`, in
+{module}`TauCeti.GroupTheory.Perm.InvariantRelation.BitMask`, for a group of permutations that
 preserve a relation kept as bit masks. Three facts about the rows, each checked by kernel
 evaluation, are its input.
 
-* *Invariance.* Each of the two generators `Ru.a` and `Ru.b` maps the row of every point onto
-  the row of its image, so every element of the model preserves the graph.
-* *Cells.* An element of the model that fixes the first `i` of the base points `0, 1, 14, 275`
-  sends the base point `i` to a point that the sets of `TauCeti.bitRowPlanes` do not tell apart
-  from it, and such points form a cell of `4060, 1755, 1024, 20` points for `i = 0, 1, 2, 3`,
-  which contains the `i`-th basic orbit.
-* *Base.* For an element of the model that fixes all four base points, twenty points are alone in
+* _Invariance._ Each of the two generators {forward_lean (ns := TauCeti.Sporadic.Ru)}`Ru.a` and
+  {forward_lean (ns := TauCeti.Sporadic.Ru)}`Ru.b` maps the row of every point onto the row of its
+  image, so every element of the model preserves the graph.
+* _Cells._ An element of the model that fixes the first $`i` of the base points $`0, 1, 14, 275`
+  sends the base point $`i` to a point that the sets of {name}`TauCeti.bitRowPlanes` do not tell
+  apart from it, and such points form a cell of $`4060, 1755, 1024, 20` points for
+  $`i = 0, 1, 2, 3`, which contains the $`i`-th basic orbit.
+* _Base._ For an element of the model that fixes all four base points, twenty points are alone in
   their cells, so it fixes them and preserves their rows; and no two points lie in exactly the
   same of these twenty rows (the rows tell all the points apart), so it fixes every point.
 
-So the model has at most `4060 * 1755 * 1024 * 20 = 145926144000` elements.
+So the model has at most $`4060 \cdot 1755 \cdot 1024 \cdot 20 = 145926144000` elements.
 
-The proof follows the plan of the order theorem `TauCeti.Sporadic.card_He` for the Held model,
-in `TauCeti/GroupTheory/SpecificGroups/Sporadic/Held/Order.lean`: a graph that the generators
-preserve, bounds for the basic orbits from sets that the members of the stabilizer chain preserve,
-and the order formula along a base. The lists of neighbours kept there are replaced here by bit
-masks, because a point has `1755` neighbours.
+The proof follows the plan of the order theorem
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Order")}`TauCeti.Sporadic.card_He`
+for the Held model, in {module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Order`: a
+graph that the generators preserve, bounds for the basic orbits from sets that the members of the
+stabilizer chain preserve, and the order formula along a base. The lists of neighbours kept there
+are replaced here by bit masks, because a point has $`1755` neighbours.
 
 The base points and the twenty points were found by a computer search. They are private
 computation data: only the kernel-checked facts about them enter the proofs, so nothing depends
@@ -49,34 +55,38 @@ on how they were found.
 
 ## Implementation notes
 
-A generator permutes the points, hence the bits of a row. The kernel applies such a permutation
-of `4060` bits in `23` steps, as a network of delta swaps (`Nat.benesDeltaSwaps`) with the
-shifts `2048, 1024, …, 2, 1, 2, …, 1024, 2048`, whose masks route the permutation through a
-Beneš network; the four tables `swapMasksALow`, …, `swapMasksBHigh` hold the masks. No property
-of the routing is proved: by `TauCeti.testBit_bitRow_apply_apply_of_all_bitRowCheck` it is enough
-that the network sends the bit of every point to the bit of its image and the row of every point
-to the row of its image, and the kernel checks this for each of the `4060` points.
+A generator permutes the points, hence the bits of a row. The kernel applies such a permutation of
+$`4060` bits in $`23` steps, as a network of delta swaps ({name}`Nat.benesDeltaSwaps`) with the
+shifts $`2048, 1024, \ldots, 2, 1, 2, \ldots, 1024, 2048`, whose masks route the permutation through
+a Beneš network; the four tables {forward}`TauCeti.Sporadic.Ru.swapMasksALow`, …,
+{forward}`TauCeti.Sporadic.Ru.swapMasksBHigh` hold the masks. No property of the routing is proved:
+by {name}`TauCeti.testBit_bitRow_apply_apply_of_all_bitRowCheck` it is enough that the network sends
+the bit of every point to the bit of its image and the row of every point to the row of its image,
+and the kernel checks this for each of the $`4060` points.
 
-The rows are not stored. They are computed from the row of the point `0` by the walk
-`TauCeti.bitRowWalk` through the points, which applies one of the two networks at each step;
-`walkTable` and `posTable` describe the walk. No property of the walk is proved either: the
-invariance check is run on the rows it produces, whatever they are.
+The rows are not stored. They are computed from the row of the point $`0` by the walk
+{name}`TauCeti.bitRowWalk` through the points, which applies one of the two networks at each step;
+{forward}`TauCeti.Sporadic.Ru.walkTable` and {forward}`TauCeti.Sporadic.Ru.posTable` describe the
+walk. No property of the walk is proved either: the invariance check is run on the rows it produces,
+whatever they are.
 
-The numbers of neighbours are counted modulo `64`, which is enough to tell the cells apart. The
+The numbers of neighbours are counted modulo $`64`, which is enough to tell the cells apart. The
 checks form one declaration, because the kernel computes the rows again for each declaration
 that reads them.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.card_Ru`: the permutation model `Ru` has order `145926144000`.
+* {forward}`TauCeti.Sporadic.card_Ru`: the permutation model
+  {forward_lean (ns := TauCeti.Sporadic.Ru)}`Ru` has order $`145926144000`.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the Rudvalis group `Ru`, <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Ru>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  the Rudvalis group {forward_lean (ns := TauCeti.Sporadic.Ru)}`Ru`,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Ru`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1.
-* D. E. Knuth, *The Art of Computer Programming*, Volume 4A, Addison-Wesley, 2011, §7.1.3.
+* D. E. Knuth, _The Art of Computer Programming_, Volume 4A, Addison-Wesley, 2011, §7.1.3.
 -/
 
 public section
@@ -87,8 +97,8 @@ namespace Ru
 
 /-! ### The data of the certificate -/
 
-/-- The masks of the first `12` of the `23` delta swaps that permute the bits of a bit mask as the
-generator `a` permutes the points, as fields of width `4096`. -/
+/-- The masks of the first $`12` of the $`23` delta swaps that permute the bits of a bit mask as the
+generator {name}`a` permutes the points, as fields of width $`4096`. -/
 private noncomputable def swapMasksALow : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x8b2c3548fcd88b77a2b75c0a62ae16aca3837dabe19a3ed230c3c09c546d2baaca5394cbe844d5fd2196b3b24404,
@@ -226,8 +236,8 @@ private noncomputable def swapMasksALow : ℕ :=
      0x44445414450540514114404150500114101040444544504155444144101414144111155100441144414404115114,
      0x00000000000000000000000000000000000000001111115404455115541044040514541144015545100151041054]
 
-/-- The masks of the last `11` of the `23` delta swaps that permute the bits of a bit mask as the
-generator `a` permutes the points, as fields of width `4096`. -/
+/-- The masks of the last $`11` of the $`23` delta swaps that permute the bits of a bit mask as the
+generator {name}`a` permutes the points, as fields of width $`4096`. -/
 private noncomputable def swapMasksAHigh : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x30012020011012213202230321213300321003220323321011200023312123021131003303112223311012301133,
@@ -348,8 +358,8 @@ private noncomputable def swapMasksAHigh : ℕ :=
      0x92704fa12902175434958591b58dba37eaba5ba2c27b1a4df9e936e8509c5b2f9e30009d2e4e58d1adc033442cee,
      0x00000000000090a847f16ae1a854ebf3c08a0ec45d9624d9f9d4e773e7e032f415e98a1ed7d095438c222eda49a3]
 
-/-- The masks of the first `12` of the `23` delta swaps that permute the bits of a bit mask as the
-generator `b` permutes the points, as fields of width `4096`. -/
+/-- The masks of the first $`12` of the $`23` delta swaps that permute the bits of a bit mask as the
+generator {name}`b` permutes the points, as fields of width $`4096`. -/
 private noncomputable def swapMasksBLow : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x54292b895b1cbecf75cdb815683cb0ea4d726a2a32ddb118ab2ec9eb75c30415bee898674078256068d890fa8a14,
@@ -487,8 +497,8 @@ private noncomputable def swapMasksBLow : ℕ :=
      0x01141451541054511404041144111114541514414541511054445401145445514044104101144515510104540411,
      0x00000000000000000000000000000000000000004410151454514111410451414141145041144141400110450515]
 
-/-- The masks of the last `11` of the `23` delta swaps that permute the bits of a bit mask as the
-generator `b` permutes the points, as fields of width `4096`. -/
+/-- The masks of the last $`11` of the $`23` delta swaps that permute the bits of a bit mask as the
+generator {name}`b` permutes the points, as fields of width $`4096`. -/
 private noncomputable def swapMasksBHigh : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x11220312002223100103001132110303011221031202002332130232233232100022120133232002201112110313,
@@ -609,7 +619,7 @@ private noncomputable def swapMasksBHigh : ℕ :=
      0xef0fb0bc7a99d5cd84a314a13ebdc81c3ce4f0f0dcec7278b56ccb1b727903ed682bcae2ab555ad2bd3f69d91ad0,
      0x0000000000003b2d9c3d58ee6a450b830ac6975fd999cf1a36c8bae67fa65b778e53c899fd9582ab76b8a8324029]
 
-/-- The `1755` neighbours of the point `0` in the graph, as a bit mask. -/
+/-- The $`1755` neighbours of the point $`0` in the graph, as a bit mask. -/
 private noncomputable def nbrZero : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x10aae722981002d6861dba618c80f40d975d6c4e9eeac09d7a4360a09d4407c18a54271a3fc71a560089c8a61cbe,
@@ -625,8 +635,9 @@ private noncomputable def nbrZero : ℕ :=
      0x0df0b3a53a4912d63c47011654584caa2570418fe6a13f170247171b8802c390c5f210313ef09160de11a3e548db,
      0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000262]
 
-/-- The walk of `rowChunks`, as `7967` fields of width `2`: the field `0` steps back to the
-previous point, and the fields `1` and `2` step forward along the generators `a` and `b`. -/
+/-- The walk of {name}`rowChunks`, as $`7967` fields of width $`2`: the field $`0` steps back to the
+previous point, and the fields $`1` and $`2` step forward along the generators {name}`a` and
+{name}`b`. -/
 private noncomputable def walkTable : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x9a92a6a6a6a6a6a6a6a6a6a6a4a9a9a9a9a9a9a9a9a9a92a6a6a6a6a6a6a6a6a6a6a4a9a9a9a9a9a9a9a9a9a906a,
@@ -674,8 +685,8 @@ private noncomputable def walkTable : ℕ :=
      0x00000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000,
      0x00000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000]
 
-/-- Field `x` of width `12` is `128 * c + j` when the row of the point `x` is the field `j` of
-width `4060` of the entry `c` of `rowChunks`. -/
+/-- Field $`x` of width $`12` is $`128 \cdot c + j` when the row of the point $`x` is the field $`j`
+of width $`4060` of the entry $`c` of {name}`rowChunks`. -/
 private noncomputable def posTable : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0xb0f3788cd2de9c3f3c5fbd57f39c46a48c4fdd58cc05c2210c0e1344674ac828556d3694f8050b810d983f9b6f80,
@@ -812,7 +823,7 @@ private noncomputable def posTable : ℕ :=
      0x5238af150be040f97f2df8c88fa5fd60043a1a11689e6fd79fb2554fde2d44eedcbe79ad8949562c9e73e316eff2,
      0x000000000000000000000000000000000000000000000000000000006327ac0cf64662f9c87efa2175f472c78693]
 
-/-- The base points `0, 1, 14, 275`. -/
+/-- The base points $`0, 1, 14, 275`. -/
 private def seeds : List (Fin 4060) := [0, 1, 14, 275]
 
 /-- Twenty points that the stabilizer of the base points fixes, and whose rows tell all the
@@ -823,35 +834,35 @@ private def fixedPts : List (Fin 4060) :=
 
 /-! ### The rows of the graph -/
 
-/-- The network of delta swaps for the generator `a`: `23` delta swaps, which exchange bits at
-the distances `2048, 1024, …, 2, 1` and then `2, 4, …, 2048`. -/
+/-- The network of delta swaps for the generator {name}`a`: $`23` delta swaps, which exchange bits
+at the distances $`2048, 1024, \ldots, 2, 1` and then $`2, 4, \ldots, 2048`. -/
 private noncomputable def networkA : List (ℕ × ℕ) :=
   Nat.benesDeltaSwaps 12 swapMasksALow swapMasksAHigh
 
-/-- The network of delta swaps for the generator `b`, of the same shape. -/
+/-- The network of delta swaps for the generator {name}`b`, of the same shape. -/
 private noncomputable def networkB : List (ℕ × ℕ) :=
   Nat.benesDeltaSwaps 12 swapMasksBLow swapMasksBHigh
 
-/-- The rows recorded by the walk `TauCeti.bitRowWalk` from the point `0`, in `32` chunks of at
-most `128` rows of width `4060`: a step `1` or `2` of the walk goes on to the image of the current
-point under `a` or `b`. -/
+/-- The rows recorded by the walk {name}`TauCeti.bitRowWalk` from the point $`0`, in $`32` chunks of
+at most $`128` rows of width $`4060`: a step $`1` or $`2` of the walk goes on to the image of the
+current point under {name}`a` or {name}`b`. -/
 private noncomputable def rowChunks : List ℕ :=
   Nat.force nbrZero fun r ↦
     bitRowWalk 4060 128 networkA networkB [r] r 1 [] ((List.range 7967).map
       (Nat.readField 2 walkTable))
 
-/-- The row of the point `x` in the graph, as a bit mask: bit `y` tells whether `x` and `y` are
-adjacent. -/
+/-- The row of the point {lean}`x` in the graph, as a bit mask: bit $`y` tells whether {lean}`x` and
+$`y` are adjacent. -/
 private noncomputable def row (x : ℕ) : ℕ :=
   bitRowWalkRow 4060 128 12 rowChunks posTable x
 
 /-! ### The certificate -/
 
-/-- The kernel-checked facts about the graph: the check `TauCeti.bitRowCheck` holds at every point
-for the two generators and their networks; the cells of the four base points have `4060`, `1755`,
-`1024` and `20` points; the cell of each of the points `fixedPts`, with respect to the four base
-points, is that point alone; and the rows of these points tell all the points apart. They are one
-declaration because they read the same computed rows. -/
+/-- The kernel-checked facts about the graph: the check {name}`TauCeti.bitRowCheck` holds at every
+point for the two generators and their networks; the cells of the four base points have $`4060`,
+$`1755`, $`1024` and $`20` points; the cell of each of the points {name}`fixedPts`, with respect to
+the four base points, is that point alone; and the rows of these points tell all the points apart.
+They are one declaration because they read the same computed rows. -/
 private theorem certificate :
     (((List.range 4060).all (bitRowCheck row networkA a)) = true ∧
       ((List.range 4060).all (bitRowCheck row networkB b)) = true) ∧
@@ -890,8 +901,8 @@ private theorem eq_one_of_forall_mem_seeds {g : Equiv.Perm (Fin 4060)} (hg : g �
 
 end Ru
 
-/-- The permutation model of the Rudvalis group on `4060` points has order
-`145926144000 = 4060 * 1755 * 1024 * 20`. -/
+/-- The permutation model of the Rudvalis group on $`4060` points has order
+$`145926144000 = 4060 \cdot 1755 \cdot 1024 \cdot 20`. -/
 theorem card_Ru : Nat.card Ru = 145926144000 := by
   refine le_antisymm ?_ le_natCard_Ru
   refine (natCard_le_prod_bitRowCellSizes (fun g hg ↦ Ru.testBit_row_apply_apply hg)

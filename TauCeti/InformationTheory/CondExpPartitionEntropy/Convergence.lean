@@ -9,6 +9,8 @@ public import TauCeti.InformationTheory.CondExpPartitionEntropy.Countable
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Conditional entropy from atomwise convergence
 

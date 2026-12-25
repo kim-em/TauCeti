@@ -6,59 +6,66 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Suzuki.Generated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torus of the Suzuki group
 
-The standard generators of `TauCeti.suzukiGroup m` are the lower unitriangular matrices `u(a, b)`
-and the antidiagonal Weyl element `w`. This file adds the diagonal torus
+The standard generators of {forward_lean}`TauCeti.suzukiGroup m` are the lower unitriangular
+matrices $`u(a, b)` and the antidiagonal Weyl element $`w`. This file adds the diagonal torus
 
-```text
+```
 h(κ) = diag (κ, κ^θ / κ, κ / κ^θ, κ⁻¹),      θ = 2^(m+1),
 ```
 
-as a homomorphism `TauCeti.Suzuki.torus` from the multiplicative group of the generator field,
-computes its conjugation action on the unipotent generators, and proves that its image lies in
-the generated group. The torus is not a generator, so its membership is a computation: the
+as a homomorphism {forward}`TauCeti.Suzuki.torus` from the multiplicative group of the generator
+field, computes its conjugation action on the unipotent generators, and proves that its image lies
+in the generated group. The torus is not a generator, so its membership is a computation: the
 rank-one Bruhat relation
 
-```text
+```
 w u(0, b) w = u(b^(1-θ), b⁻¹) · h(b^θ) · w · u(b^(1-θ), 0)      (b ≠ 0)
 ```
 
-exhibits `h(b^θ) w` as a product of generators, and since `x ↦ x^θ` is a bijection of the finite
-generator field every torus element is some `h(b^θ)`. The Bruhat decomposition of the Suzuki group
-with respect to the point at infinity, and the identification of the group with the Steinberg
-fixed points, consume the torus in `TauCeti.GroupTheory.SpecificGroups.CFSG.Suzuki.Generation`.
+exhibits $`h(b^{\theta}) w` as a product of generators, and since $`x \mapsto x^{\theta}` is a
+bijection of the finite generator field every torus element is some $`h(b^{\theta})`. The Bruhat
+decomposition of the Suzuki group with respect to the point at infinity, and the identification of
+the group with the Steinberg fixed points, consume the torus in
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.Suzuki.Generation`.
 
 ## Main definitions
 
-* `TauCeti.Suzuki.torusMatrix`: the diagonal torus matrix `h(κ)`.
-* `TauCeti.Suzuki.torus`: the torus as a homomorphism `𝔽_q^× →* GL₄(𝔽_q)`.
-* `TauCeti.Suzuki.borelSubgroup`: the Borel subgroup `B = H U`, the join of the range of the torus
-  and the unipotent subgroup, and `TauCeti.Suzuki.borelSubgroupOf`, the same subgroup inside the
-  Suzuki group.
+* {forward}`TauCeti.Suzuki.torusMatrix`: the diagonal torus matrix $`h(\kappa)`.
+* {forward}`TauCeti.Suzuki.torus`: the torus as a homomorphism from $`\mathbb{F}_q^\times` to
+  $`\operatorname{GL}_4(\mathbb{F}_q)`.
+* {forward}`TauCeti.Suzuki.borelSubgroup`: the Borel subgroup $`B = H U`, the join of the range of
+  the torus and the unipotent subgroup, and {forward}`TauCeti.Suzuki.borelSubgroupOf`, the same
+  subgroup inside the Suzuki group.
 
 ## Main results
 
-* `TauCeti.Suzuki.torus_mul_unipotent_mul_torus_inv`: the torus normalizes the unipotent
-  generators, `h(κ) u(a, b) h(κ)⁻¹ = u(κ^θ κ⁻² a, κ^(-θ) b)`.
-* `TauCeti.Suzuki.commutatorElement_torus_unipotent`: the commutator of a torus element with a
-  unipotent generator, read off the conjugation formula.
-* `TauCeti.Suzuki.weyl_mul_unipotent_zero_mul_weyl`: the rank-one Bruhat relation.
-* `TauCeti.Suzuki.torus_mem_suzukiGroup`: every torus element is a product of the standard
+* {forward}`TauCeti.Suzuki.torus_mul_unipotent_mul_torus_inv`: the torus normalizes the unipotent
+  generators,
+  $`h(\kappa) u(a, b) h(\kappa)^{-1} = u(\kappa^{\theta} \kappa^{-2} a, \kappa^{-\theta} b)`.
+* {forward}`TauCeti.Suzuki.commutatorElement_torus_unipotent`: the commutator of a torus element
+  with a unipotent generator, read off the conjugation formula.
+* {forward}`TauCeti.Suzuki.weyl_mul_unipotent_zero_mul_weyl`: the rank-one Bruhat relation.
+* {forward}`TauCeti.Suzuki.torus_mem_suzukiGroup`: every torus element is a product of the standard
   generators.
-* `TauCeti.Suzuki.mem_borelSubgroup`: the Borel subgroup consists of the products `h(κ) u(a, b)`.
-* `TauCeti.Suzuki.weyl_mul_unipotent_mul_weyl_mem_borelSubgroup_iff`: the Weyl element
-  conjugates `u(a, b)` into the Borel subgroup only when `u(a, b) = 1`.
-* `TauCeti.Suzuki.normalClosure_unipotentSubgroupOf`: the conjugates of the unipotent subgroup
-  generate the Suzuki group.
+* {forward}`TauCeti.Suzuki.mem_borelSubgroup`: the Borel subgroup consists of the products
+  $`h(\kappa) u(a, b)`.
+* {forward}`TauCeti.Suzuki.weyl_mul_unipotent_mul_weyl_mem_borelSubgroup_iff`: the Weyl element
+  conjugates $`u(a, b)` into the Borel subgroup only when $`u(a, b) = 1`.
+* {forward}`TauCeti.Suzuki.normalClosure_unipotentSubgroupOf`: the conjugates of the unipotent
+  subgroup generate the Suzuki group.
 
 ## References
 
-* M. Suzuki, *On a class of doubly transitive groups*, Annals of Mathematics **75** (1962),
+* M. Suzuki, _On a class of doubly transitive groups_, Annals of Mathematics *75* (1962),
   105--145.
-* R. A. Wilson, *The Finite Simple Groups*, Springer GTM 251 (2009), §4.2.
+* R. A. Wilson, _The Finite Simple Groups_, Springer GTM 251 (2009), §4.2.
 -/
 
 public section
@@ -76,10 +83,12 @@ variable (m : ℕ)
 
 /-! ## The torus -/
 
-/-- The torus matrix of the Suzuki group at the parameter `κ`, `diag (κ, κ^θ / κ, κ / κ^θ, κ⁻¹)`
-with `θ = 2^(m+1)`. Writing `κ = λ^(2^m + 1)`, which is possible since `2^m + 1` is prime to
-`2^(2m+1) - 1`, this is the usual diagonal matrix `diag (λ^(2^m+1), λ^(2^m), λ^(-2^m), λ^(-2^m-1))`
-of the literature. -/
+/-- The torus matrix of the Suzuki group at the parameter {lean}`κ`,
+$`\operatorname{diag}(\kappa, \kappa^{\theta} / \kappa, \kappa / \kappa^{\theta}, \kappa^{-1})` with
+$`\theta = 2^{m+1}`. Writing $`\kappa = \lambda^{2^m + 1}`, which is possible since $`2^m + 1` is
+prime to $`2^{2m+1} - 1`, this is the usual diagonal matrix
+$`\operatorname{diag}(\lambda^{2^m+1}, \lambda^{2^m}, \lambda^{-2^m}, \lambda^{-2^m-1})` of the
+literature. -/
 def torusMatrix (κ : (GaloisField 2 (2 * m + 1))ˣ) :
     Matrix (Fin 4) (Fin 4) (GaloisField 2 (2 * m + 1)) :=
   Matrix.diagonal ![κ, κ ^ 2 ^ (m + 1) * κ⁻¹, κ * (κ ^ 2 ^ (m + 1))⁻¹, κ⁻¹]
@@ -103,7 +112,7 @@ theorem det_torusMatrix (κ : (GaloisField 2 (2 * m + 1))ˣ) : (torusMatrix m κ
     Units.val_inv_eq_inv_val]
   field_simp
 
-/-- The torus matrix at `1` is the identity. -/
+/-- The torus matrix at $`1` is the identity. -/
 @[simp]
 theorem torusMatrix_one : torusMatrix m 1 = 1 := by
   rw [torusMatrix, ← Matrix.diagonal_one]
@@ -119,8 +128,9 @@ theorem torusMatrix_mul (κ μ : (GaloisField 2 (2 * m + 1))ˣ) :
   ext i
   fin_cases i <;> simp [mul_pow] <;> ring
 
-/-- The torus of the Suzuki group: the homomorphism `κ ↦ h(κ)` from the multiplicative group
-of the generator field into the general linear group, with `h(κ)` the matrix `torusMatrix m κ`. -/
+/-- The torus of the Suzuki group: the homomorphism $`\kappa \mapsto h(\kappa)` from the
+multiplicative group of the generator field into the general linear group, with $`h(\kappa)` the
+matrix {forward_lean}`torusMatrix m κ`. -/
 def torus : (GaloisField 2 (2 * m + 1))ˣ →* GL (Fin 4) (GaloisField 2 (2 * m + 1)) where
   toFun κ := Matrix.GeneralLinearGroup.mk'' (torusMatrix m κ) (by simp)
   map_one' := Matrix.GeneralLinearGroup.ext fun i j ↦ by
@@ -130,7 +140,7 @@ def torus : (GaloisField 2 (2 * m + 1))ˣ →* GL (Fin 4) (GaloisField 2 (2 * m 
     rw [Units.val_mul, Matrix.GeneralLinearGroup.val_mk'', Matrix.GeneralLinearGroup.val_mk'',
       Matrix.GeneralLinearGroup.val_mk'', torusMatrix_mul]
 
-/-- The underlying matrix of `torus m κ` is `torusMatrix m κ`. -/
+/-- The underlying matrix of {lean}`torus m κ` is {lean}`torusMatrix m κ`. -/
 @[simp]
 theorem coe_torus (κ : (GaloisField 2 (2 * m + 1))ˣ) :
     (torus m κ : Matrix (Fin 4) (Fin 4) (GaloisField 2 (2 * m + 1))) = torusMatrix m κ :=
@@ -138,8 +148,9 @@ theorem coe_torus (κ : (GaloisField 2 (2 * m + 1))ˣ) :
 
 /-! ## The action of the torus on the unipotent generators -/
 
-/-- **The torus normalizes the unipotent generators**:
-`h(κ) u(a, b) h(κ)⁻¹ = u(κ^θ κ⁻² a, κ^(-θ) b)`, with `θ = 2^(m+1)`. -/
+/-- *The torus normalizes the unipotent generators*:
+$`h(\kappa) u(a, b) h(\kappa)^{-1} = u(\kappa^{\theta} \kappa^{-2} a, \kappa^{-\theta} b)`, with
+$`\theta = 2^{m+1}`. -/
 @[simp]
 theorem torus_mul_unipotent_mul_torus_inv (κ : (GaloisField 2 (2 * m + 1))ˣ)
     (a b : GaloisField 2 (2 * m + 1)) :
@@ -157,9 +168,9 @@ theorem torus_mul_unipotent_mul_torus_inv (κ : (GaloisField 2 (2 * m + 1))ˣ)
   all_goals field_simp
   all_goals ring
 
-/-- **The commutator of a torus element with a unipotent generator** is again a unipotent
-generator: writing `λ = κ^θ κ⁻²` and `μ = κ^(-θ)`,
-`[h(κ), u(a, b)] = u((λ + 1) a, (μ + 1) b + (λ + 1) a^(1+θ))`. -/
+/-- *The commutator of a torus element with a unipotent generator* is again a unipotent
+generator: writing $`\lambda = \kappa^{\theta} \kappa^{-2}` and $`\mu = \kappa^{-\theta}`,
+$`[h(\kappa), u(a, b)] = u((\lambda + 1) a, (\mu + 1) b + (\lambda + 1) a^{1+\theta})`. -/
 @[simp]
 theorem commutatorElement_torus_unipotent (κ : (GaloisField 2 (2 * m + 1))ˣ)
     (a b : GaloisField 2 (2 * m + 1)) :
@@ -177,8 +188,8 @@ theorem commutatorElement_torus_unipotent (κ : (GaloisField 2 (2 * m + 1))ˣ)
 /-! ## The rank-one Bruhat relation and the torus -/
 
 /-- The rank-one Bruhat relation of the Suzuki group: conjugating the long-root generator
-`u(0, b)` by the Weyl element lands in the big cell, `w u(0, b) w = u' h(b^θ) w u''` with
-`u' = u(b^(1-θ), b⁻¹)` and `u'' = u(b^(1-θ), 0)`. -/
+$`u(0, b)` by the Weyl element lands in the big cell, $`w u(0, b) w = u' h(b^{\theta}) w u''` with
+$`u' = u(b^{1-\theta}, b^{-1})` and $`u'' = u(b^{1-\theta}, 0)`. -/
 theorem weyl_mul_unipotent_zero_mul_weyl (b : GaloisField 2 (2 * m + 1)) (hb : b ≠ 0) :
     weyl m * unipotent m 0 b * weyl m =
       unipotent m (b / b ^ 2 ^ (m + 1)) b⁻¹ *
@@ -200,7 +211,7 @@ theorem weyl_mul_unipotent_zero_mul_weyl (b : GaloisField 2 (2 * m + 1)) (hb : b
   all_goals simp [htwo, hthree, hfour, hsix]
 
 /-- Every torus element of the Suzuki group is a product of the standard generators: it is
-read off the rank-one Bruhat relation at a `θ`-th root of its parameter. -/
+read off the rank-one Bruhat relation at a $`\theta`-th root of its parameter. -/
 theorem torus_mem_suzukiGroup (κ : (GaloisField 2 (2 * m + 1))ˣ) :
     torus m κ ∈ suzukiGroup m := by
   obtain ⟨b, hb⟩ :=
@@ -241,9 +252,9 @@ theorem range_torus_le_normalizer :
     ⟨torus_mul_mul_inv_mem_unipotentSubgroup m κ, fun hg ↦ ?_⟩
   simpa [map_inv, mul_assoc] using torus_mul_mul_inv_mem_unipotentSubgroup m κ⁻¹ hg
 
-/-- The Borel subgroup `B = H U` of `GL₄(𝔽_(2^(2m+1)))`, the join of the range of the torus and
-the unipotent subgroup. Since the torus normalizes the unipotent subgroup, it consists of the
-products `h(κ) u(a, b)` (`TauCeti.Suzuki.mem_borelSubgroup`). -/
+/-- The Borel subgroup $`B = H U` of $`\operatorname{GL}_4(\mathbb{F}_{2^{2m+1}})`, the join of the
+range of the torus and the unipotent subgroup. Since the torus normalizes the unipotent subgroup, it
+consists of the products $`h(\kappa) u(a, b)` ({forward}`TauCeti.Suzuki.mem_borelSubgroup`). -/
 def borelSubgroup : Subgroup (GL (Fin 4) (GaloisField 2 (2 * m + 1))) :=
   (torus m).range ⊔ unipotentSubgroup m
 
@@ -267,12 +278,12 @@ theorem borelSubgroup_le_suzukiGroup : borelSubgroup m ≤ suzukiGroup m := by
   rintro _ ⟨κ, rfl⟩
   exact torus_mem_suzukiGroup m κ
 
-/-- **The Borel subgroup normalizes the unipotent subgroup.** -/
+/-- *The Borel subgroup normalizes the unipotent subgroup.* -/
 theorem borelSubgroup_le_normalizer :
     borelSubgroup m ≤ Subgroup.normalizer (unipotentSubgroup m : Set _) :=
   sup_le (range_torus_le_normalizer m) Subgroup.le_normalizer
 
-/-- **The Weyl element conjugates `u(a, b)` into the Borel subgroup only when `u(a, b) = 1`.** -/
+/-- *The Weyl element conjugates $`u(a, b)` into the Borel subgroup only when $`u(a, b) = 1`.* -/
 theorem weyl_mul_unipotent_mul_weyl_mem_borelSubgroup_iff {a b : GaloisField 2 (2 * m + 1)} :
     weyl m * unipotent m a b * weyl m ∈ borelSubgroup m ↔ a = 0 ∧ b = 0 := by
   refine ⟨fun h ↦ ?_, fun ⟨ha, hb⟩ ↦ mem_borelSubgroup.mpr ⟨1, 0, 0, by simp [ha, hb]⟩⟩
@@ -289,7 +300,7 @@ theorem weyl_mul_unipotent_mul_weyl_mem_borelSubgroup_iff {a b : GaloisField 2 (
   refine ⟨h23.symm, ?_⟩
   simpa [← h23] using h13.symm
 
-/-- The Borel subgroup `B = H U`, inside the Suzuki group. -/
+/-- The Borel subgroup $`B = H U`, inside the Suzuki group. -/
 abbrev borelSubgroupOf : Subgroup (suzukiGroup m) :=
   (borelSubgroup m).subgroupOf (suzukiGroup m)
 
@@ -300,8 +311,9 @@ theorem borelSubgroupOf_le_normalizer :
     simpa [Subgroup.mem_subgroupOf] using
       Subgroup.mem_normalizer_iff.mp (borelSubgroup_le_normalizer m hx) g
 
-/-- **The conjugates of the unipotent subgroup generate the Suzuki group.** The Weyl element is
-`u(1, 1)⁻¹ (w u(0, 1) w⁻¹) u(1, 0)⁻¹`, by the rank-one Bruhat relation at the parameter `1`. -/
+/-- *The conjugates of the unipotent subgroup generate the Suzuki group.* The Weyl element is
+$`u(1, 1)^{-1} (w u(0, 1) w^{-1}) u(1, 0)^{-1}`, by the rank-one Bruhat relation at the parameter
+$`1`. -/
 theorem normalClosure_unipotentSubgroupOf :
     Subgroup.normalClosure (unipotentSubgroupOf m : Set (suzukiGroup m)) = ⊤ := by
   set X := Subgroup.normalClosure (unipotentSubgroupOf m : Set (suzukiGroup m))

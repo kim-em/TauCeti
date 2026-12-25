@@ -7,22 +7,26 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeD.Basic
 
+set_option doc.verso true
+
 /-!
 # Negative simple roots of the graph-twisted type-D Steinberg map
 
-The fork-exchange graph factor and Steinberg map of `²Dₙ(q)` act on the spin carrier's lowering
+The fork-exchange graph factor and Steinberg map of $`{}^2D_n(q)` act on the spin carrier's lowering
 subgroups through the selected diagram permutation. The graph factor preserves the additive
-parameter; the Steinberg map raises it to the small-field order `q`.
+parameter; the Steinberg map raises it to the small-field order $`q`.
 
-These are the negative-simple-root counterparts of the equations in `TypeD.Basic`, needed when
-identifying Steinberg maps by their values on both signs of the simple roots. The root maps are
-the existing `TypeDSpinCarrier.rootSubgroupPoints`; the formulas specialize the carrier's signed
-graph and Frobenius equations without asserting a comparison with a different ambient group.
+These are the negative-simple-root counterparts of the equations in
+{module}`TauCeti.GroupTheory.SpecificGroups.CFSG.TypeD.Basic`, needed when identifying Steinberg
+maps by their values on both signs of the simple roots. The root maps are the existing
+{name (full := TauCeti.TypeDSpinCarrier.rootSubgroupPoints)}`TypeDSpinCarrier.rootSubgroupPoints`;
+the formulas specialize the carrier's signed graph and Frobenius equations without asserting a
+comparison with a different ambient group.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type*, §§1.15–1.17.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 10–11.
+* R. W. Carter, _Finite Groups of Lie Type_, §§1.15–1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 10–11.
 -/
 
 public section
@@ -42,8 +46,8 @@ theorem graphAut_rootSubgroupPoints_inr :
   rw [graphAut_def, TypeDSpinCarrier.graphAutPoints_rootSubgroupPoints,
     TypeDSpinCarrier.graphRootPerm_inr, diagramPerm_toGraphTwistedIndex]
 
-/-- The `²Dₙ(q)` Steinberg map exchanges the fork nodes on negative simple roots and raises
-their additive parameters to `q`. -/
+/-- The $`{}^2D_n(q)` Steinberg map exchanges the fork nodes on negative simple roots and raises
+their additive parameters to $`q`. -/
 @[simp]
 theorem steinberg_rootSubgroupPoints_inr :
     d.steinberg (TypeDSpinCarrier.rootSubgroupPoints d.val.rank

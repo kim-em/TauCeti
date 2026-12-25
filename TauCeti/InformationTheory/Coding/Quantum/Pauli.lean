@@ -18,63 +18,72 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 import TauCeti.Algebra.Module.ZMod.Sign
 import TauCeti.Data.ZMod.Two
 import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pauli operators on qubits
 
-A register of qubits indexed by a finite type `ι` has the configurations `s : ι → ZMod 2` as its
-classical states. Its state space is the space `(ι → ZMod 2) → ℂ` of complex functions on the
-configurations, and its operators are the matrices indexed by configurations, acting by
-`Matrix.mulVec`.
+A register of qubits indexed by a finite type $`\iota` has the configurations
+$`s : \iota \to \operatorname{ZMod} 2` as its classical states. Its state space is the space
+{forward_lean}`(ι → ZMod 2) → ℂ` of complex functions on the configurations, and its operators are
+the matrices indexed by configurations, acting by {name}`Matrix.mulVec`.
 
-For `a b : ι → ZMod 2`, the **Pauli operator** `pauliOp a b = X(a) Z(b)` sends the basis vector of
-the configuration `s` to `(-1) ^ (b ⬝ᵥ s)` times the basis vector of `s + a`: the phase flip
-`Z(b)` multiplies by the sign of `b ⬝ᵥ s`, and the bit flip `X(a)` shifts by `a`. On one qubit,
-`X(1)` and `Z(1)` are the Pauli matrices `σₓ` and `σ_z`, and `X(1) Z(1)` is `-i σ_y`; on several
-qubits the Pauli operators are, up to the phases `±1, ±i`, the tensor products of `1, σₓ, σ_y, σ_z`.
-These are the errors against which quantum error-correcting codes are measured, and their algebra
-is governed by the binary symplectic form
+For $`a, b : \iota \to \operatorname{ZMod} 2`, the *Pauli operator* {forward}`TauCeti.pauliOp` $`a`
+$`b` $`= X(a) Z(b)` sends the basis vector of the configuration $`s` to $`(-1)^{b \cdot s}` times
+the basis vector of $`s + a`: the phase flip $`Z(b)` multiplies by the sign of $`b \cdot s`, and the
+bit flip $`X(a)` shifts by $`a`. On one qubit, $`X(1)` and $`Z(1)` are the Pauli matrices
+$`\sigma_x` and $`\sigma_z`, and $`X(1) Z(1)` is $`-i \sigma_y`; on several qubits the Pauli
+operators are, up to the phases $`\pm1, \pm i`, the tensor products of
+$`1, \sigma_x, \sigma_y, \sigma_z`. These are the errors against which quantum error-correcting
+codes are measured, and their algebra is governed by the binary symplectic form
 
-  `ω((a, b), (a', b')) = a ⬝ᵥ b' + b ⬝ᵥ a'`
+  $`\omega((a, b), (a', b')) = a \cdot b' + b \cdot a'`
 
-on `(ι → ZMod 2) × (ι → ZMod 2)`:
+on $`(\iota \to \operatorname{ZMod} 2) \times (\iota \to \operatorname{ZMod} 2)`:
 
-* the product rule `X(a) Z(b) · X(a') Z(b') = (-1) ^ (b ⬝ᵥ a') X(a + a') Z(b + b')`;
-* two Pauli operators commute when `ω` vanishes on their labels and anticommute otherwise;
-* trace orthogonality: `tr ((X(a) Z(b))ᴴ X(a') Z(b'))` is `2 ^ |ι|` when `(a, b) = (a', b')` and `0`
-  otherwise, so the `4 ^ |ι|` Pauli operators form a basis of the operators, and the coordinates
-  of an operator in this basis are normalized traces.
+* the product rule $`X(a) Z(b) \cdot X(a') Z(b') = (-1)^{b \cdot a'} X(a + a') Z(b + b')`;
+* two Pauli operators commute when $`\omega` vanishes on their labels and anticommute otherwise;
+* trace orthogonality: $`\operatorname{tr}((X(a) Z(b))^{\mathsf{H}} X(a') Z(b'))` is $`2^{|\iota|}`
+  when $`(a, b) = (a', b')` and $`0` otherwise, so the $`4^{|\iota|}` Pauli operators form a basis
+  of the operators, and the coordinates of an operator in this basis are normalized traces.
 
-The symplectic form is the skew part of the polarized form `((a, b), (a', b')) ↦ a ⬝ᵥ b'` of the
-dot product (`LinearMap.polarizedForm`), and the Pauli operators are, up to the sign
-`(-1) ^ (a ⬝ᵥ b)`, the operators of the polarized Schrödinger representation
-(`LinearMap.polarizedSchroedinger`) of the Heisenberg group of this pairing for the sign
-character `p ↦ (-1) ^ p` of `ZMod 2`; their trace is the character of that representation.
+The symplectic form is the skew part of the polarized form $`((a, b), (a', b')) \mapsto a \cdot b'`
+of the dot product ({name}`LinearMap.polarizedForm`), and the Pauli operators are, up to the sign
+$`(-1)^{a \cdot b}`, the operators of the polarized Schrödinger representation
+({name}`LinearMap.polarizedSchroedinger`) of the Heisenberg group of this pairing for the sign
+character $`p \mapsto (-1)^p` of {lean}`ZMod 2`; their trace is the character of that
+representation.
 
 ## Main definitions
 
-* `TauCeti.pauliOp a b`: the Pauli operator `X(a) Z(b)`.
-* `TauCeti.symplecticForm`: the binary symplectic form on `(ι → ZMod 2) × (ι → ZMod 2)`.
-* `TauCeti.pauliBasis`: the Pauli operators as a basis of the operators.
+* {forward}`TauCeti.pauliOp` $`a` $`b`: the Pauli operator $`X(a) Z(b)`.
+* {forward}`TauCeti.symplecticForm`: the binary symplectic form on
+  $`(\iota \to \operatorname{ZMod} 2) \times (\iota \to \operatorname{ZMod} 2)`.
+* {forward}`TauCeti.pauliBasis`: the Pauli operators as a basis of the operators.
 
 ## Main results
 
-* `TauCeti.pauliOp_mulVec_single`: the action of `X(a) Z(b)` on basis vectors.
-* `TauCeti.pauliOp_eq_smul_toMatrix'_polarizedSchroedinger`: `X(a) Z(b)` is `(-1) ^ (a ⬝ᵥ b)`
-  times the polarized Schrödinger operator of `(0, (a, b))`.
-* `TauCeti.pauliOp_mul_pauliOp`: the product rule.
-* `TauCeti.conjTranspose_pauliOp`: `(X(a) Z(b))ᴴ = (-1) ^ (a ⬝ᵥ b) X(a) Z(b)`; so Pauli operators
-  are unitary (`TauCeti.pauliOp_mem_unitaryGroup`), Hermitian exactly when `a ⬝ᵥ b = 0`
-  (`TauCeti.isHermitian_pauliOp_iff`), and `i ^ (a ⬝ᵥ b) X(a) Z(b)` is a Hermitian involution
-  (`TauCeti.isHermitian_I_pow_smul_pauliOp`, `TauCeti.I_pow_smul_pauliOp_mul_self`).
-* `TauCeti.commute_pauliOp_iff`: `X(a) Z(b)` and `X(a') Z(b')` commute if and only if
-  `ω((a, b), (a', b')) = 0`, and `TauCeti.pauliOp_mul_pauliOp_eq_neg_iff`: they anticommute
-  otherwise.
-* `TauCeti.trace_pauliOp`, `TauCeti.trace_conjTranspose_pauliOp_mul_pauliOp`: trace orthogonality,
-  and `TauCeti.trace_conjTranspose_pauliOp_mul_sum`: it extracts the coefficients of a linear
-  combination of Pauli operators.
-* `TauCeti.linearIndependent_pauliOp`, `TauCeti.span_pauliOp_eq_top`: the Pauli operators are a
-  basis, and `TauCeti.pauliBasis_repr_apply` gives the coordinates as traces.
+* {forward}`TauCeti.pauliOp_mulVec_single`: the action of $`X(a) Z(b)` on basis vectors.
+* {forward}`TauCeti.pauliOp_eq_smul_toMatrix'_polarizedSchroedinger`: $`X(a) Z(b)` is
+  $`(-1)^{a \cdot b}` times the polarized Schrödinger operator of $`(0, (a, b))`.
+* {forward}`TauCeti.pauliOp_mul_pauliOp`: the product rule.
+* {forward}`TauCeti.conjTranspose_pauliOp`:
+  $`(X(a) Z(b))^{\mathsf{H}} = (-1)^{a \cdot b} X(a) Z(b)`; so Pauli operators are unitary
+  ({forward}`TauCeti.pauliOp_mem_unitaryGroup`), Hermitian exactly when $`a \cdot b = 0`
+  ({forward}`TauCeti.isHermitian_pauliOp_iff`), and $`i^{a \cdot b} X(a) Z(b)` is a Hermitian
+  involution ({forward}`TauCeti.isHermitian_I_pow_smul_pauliOp`,
+  {forward}`TauCeti.I_pow_smul_pauliOp_mul_self`).
+* {forward}`TauCeti.commute_pauliOp_iff`: $`X(a) Z(b)` and $`X(a') Z(b')` commute if and only if
+  $`\omega((a, b), (a', b')) = 0`, and {forward}`TauCeti.pauliOp_mul_pauliOp_eq_neg_iff`: they
+  anticommute otherwise.
+* {forward}`TauCeti.trace_pauliOp`, {forward}`TauCeti.trace_conjTranspose_pauliOp_mul_pauliOp`:
+  trace orthogonality, and {forward}`TauCeti.trace_conjTranspose_pauliOp_mul_sum`: it extracts the
+  coefficients of a linear combination of Pauli operators.
+* {forward}`TauCeti.linearIndependent_pauliOp`, {forward}`TauCeti.span_pauliOp_eq_top`: the Pauli
+  operators are a basis, and {forward}`TauCeti.pauliBasis_repr_apply` gives the coordinates as
+  traces.
 
 ## References
 
@@ -95,58 +104,58 @@ attribute [local instance] trivialMulDistribMulAction
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The sign `(-1) ^ p.val` on `ZMod 2` is the additive character `AddChar.zmodChar 2` at `-1`,
-so it is multiplicative in `p`. -/
+/-- The sign {lean}`(-1) ^ p.val` on {lean}`ZMod 2` is the additive character
+{name}`AddChar.zmodChar` $`2` at $`-1`, so it is multiplicative in {lean}`p`. -/
 private theorem neg_one_pow_val_add (p q : ZMod 2) :
     (-1 : ℂ) ^ (p + q).val = (-1) ^ p.val * (-1) ^ q.val :=
   (AddChar.zmodChar 2 (neg_one_sq (R := ℂ))).map_add_eq_mul p q
 
-/-- The sign `(-1) ^ p.val` on `ZMod 2` squares to `1`. -/
+/-- The sign {lean}`(-1) ^ p.val` on {lean}`ZMod 2` squares to $`1`. -/
 private theorem neg_one_pow_val_mul_self (p : ZMod 2) : (-1 : ℂ) ^ p.val * (-1) ^ p.val = 1 := by
   rw [← neg_one_pow_val_add, ZModModule.add_self, ZMod.val_zero, pow_zero]
 
-/-- The sign `(-1) ^ p.val` on `ZMod 2` is `1` exactly when `p = 0`. -/
+/-- The sign {lean}`(-1) ^ p.val` on {lean}`ZMod 2` is $`1` exactly when $`p = 0`. -/
 private theorem neg_one_pow_val_eq_one_iff (p : ZMod 2) : (-1 : ℂ) ^ p.val = 1 ↔ p = 0 := by
   rcases p.eq_zero_or_eq_one with rfl | rfl <;> norm_num [ZMod.val_one]
 
-/-- For `p : ZMod 2`, conjugating the phase `i ^ p.val` and multiplying by the sign `(-1) ^ p.val`
-gives the phase back. -/
+/-- For {lean}`p : ZMod 2`, conjugating the phase $`i^{p}` and multiplying by the sign
+{lean}`(-1) ^ p.val` gives the phase back. -/
 private theorem star_I_pow_val_mul_neg_one_pow_val (p : ZMod 2) :
     star (Complex.I ^ p.val) * (-1) ^ p.val = Complex.I ^ p.val := by
   rcases p.eq_zero_or_eq_one with rfl | rfl <;> simp [ZMod.val_one]
 
-/-- For `p : ZMod 2`, the phase `i ^ p.val` squares to the sign `(-1) ^ p.val`. -/
+/-- For {lean}`p : ZMod 2`, the phase $`i^{p}` squares to the sign {lean}`(-1) ^ p.val`. -/
 private theorem I_pow_val_mul_self_mul_neg_one_pow_val (p : ZMod 2) :
     Complex.I ^ p.val * Complex.I ^ p.val * (-1) ^ p.val = 1 := by
   rcases p.eq_zero_or_eq_one with rfl | rfl <;> simp [ZMod.val_one]
 
 /-! ### Pauli operators and the product rule -/
 
-/-- The **Pauli operator** `X(a) Z(b)` on the qubits indexed by `ι`: its entry in row `s` and
-column `t` is `(-1) ^ (b ⬝ᵥ t)` when `s = t + a` and `0` otherwise. It sends the basis vector of
-`t` to `(-1) ^ (b ⬝ᵥ t)` times the basis vector of `t + a`. -/
+/-- The *Pauli operator* $`X(a) Z(b)` on the qubits indexed by {lean}`ι`: its entry in row $`s` and
+column $`t` is $`(-1)^{b \cdot t}` when $`s = t + a` and $`0` otherwise. It sends the basis vector
+of $`t` to $`(-1)^{b \cdot t}` times the basis vector of $`t + a`. -/
 noncomputable def pauliOp (a b : ι → ZMod 2) : Matrix (ι → ZMod 2) (ι → ZMod 2) ℂ :=
   Matrix.of fun s t ↦ if s = t + a then (-1) ^ (b ⬝ᵥ t).val else 0
 
-/-- The entries of `X(a) Z(b)`. -/
+/-- The entries of $`X(a) Z(b)`. -/
 theorem pauliOp_apply (a b s t : ι → ZMod 2) :
     pauliOp a b s t = if s = t + a then (-1) ^ (b ⬝ᵥ t).val else 0 := (rfl)
 
-/-- `X(0) Z(0)` is the identity. -/
+/-- $`X(0) Z(0)` is the identity. -/
 @[simp]
 theorem pauliOp_zero_zero : pauliOp (0 : ι → ZMod 2) 0 = 1 := by
   ext s t
   simp [pauliOp_apply, Matrix.one_apply]
 
-/-- The Pauli operator `X(a) Z(b)` sends the basis vector of `s` to `(-1) ^ (b ⬝ᵥ s)` times the
-basis vector of `s + a`. -/
+/-- The Pauli operator $`X(a) Z(b)` sends the basis vector of {lean}`s` to $`(-1)^{b \cdot s}` times
+the basis vector of $`s + a`. -/
 theorem pauliOp_mulVec_single [DecidableEq ι] (a b s : ι → ZMod 2) :
     pauliOp a b *ᵥ Pi.single s 1 = (-1 : ℂ) ^ (b ⬝ᵥ s).val • Pi.single (s + a) 1 := by
   ext u
   simp only [mulVec_single_one, col_apply, pauliOp_apply, Pi.smul_apply, Pi.single_apply,
     smul_eq_mul, mul_ite, mul_one, mul_zero]
 
-/-- The value of `X(a) Z(b) ψ` at `s` is `(-1) ^ (b ⬝ᵥ (s + a)) ψ (s + a)`. -/
+/-- The value of $`X(a) Z(b) \psi` at {lean}`s` is $`(-1)^{b \cdot (s + a)} \psi(s + a)`. -/
 theorem pauliOp_mulVec_apply [DecidableEq ι] (a b : ι → ZMod 2) (ψ : (ι → ZMod 2) → ℂ)
     (s : ι → ZMod 2) :
     (pauliOp a b *ᵥ ψ) s = (-1) ^ (b ⬝ᵥ (s + a)).val * ψ (s + a) := by
@@ -155,10 +164,10 @@ theorem pauliOp_mulVec_apply [DecidableEq ι] (a b : ι → ZMod 2) (ψ : (ι �
     simp [pauliOp_apply, h]]
   simp [pauliOp_apply, add_assoc, ZModModule.add_self]
 
-/-- **Pauli operators are Schrödinger operators.** `X(a) Z(b)` is `(-1) ^ (a ⬝ᵥ b)` times the
-matrix of the operator of `(0, (a, b))` in the polarized Schrödinger representation of the
-Heisenberg group of the dot product on `ι → ZMod 2`, for the sign character `p ↦ (-1) ^ p` of
-`ZMod 2`. -/
+/-- *Pauli operators are Schrödinger operators.* $`X(a) Z(b)` is $`(-1)^{a \cdot b}` times the
+matrix of the operator of $`(0, (a, b))` in the polarized Schrödinger representation of the
+Heisenberg group of the dot product on {lean}`ι → ZMod 2`, for the sign character
+$`p \mapsto (-1)^p` of {lean}`ZMod 2`. -/
 theorem pauliOp_eq_smul_toMatrix'_polarizedSchroedinger [DecidableEq ι] (a b : ι → ZMod 2) :
     pauliOp a b = (-1 : ℂ) ^ (a ⬝ᵥ b).val • LinearMap.toMatrix'
       ((dotProductBilin (ZMod 2) (ZMod 2)).polarizedSchroedinger
@@ -175,8 +184,8 @@ theorem pauliOp_eq_smul_toMatrix'_polarizedSchroedinger [DecidableEq ι] (a b : 
   · have h' : s + a ≠ t := mt ZModModule.add_eq_iff_eq_add.mp h
     simp [h, h']
 
-/-- **The product rule** for Pauli operators:
-`X(a) Z(b) · X(a') Z(b') = (-1) ^ (b ⬝ᵥ a') X(a + a') Z(b + b')`. -/
+/-- *The product rule* for Pauli operators:
+$`X(a) Z(b) \cdot X(a') Z(b') = (-1)^{b \cdot a'} X(a + a') Z(b + b')`. -/
 @[simp]
 theorem pauliOp_mul_pauliOp [DecidableEq ι] (a b a' b' : ι → ZMod 2) :
     pauliOp a b * pauliOp a' b' = (-1 : ℂ) ^ (b ⬝ᵥ a').val • pauliOp (a + a') (b + b') := by
@@ -186,13 +195,13 @@ theorem pauliOp_mul_pauliOp [DecidableEq ι] (a b a' b' : ι → ZMod 2) :
     neg_one_pow_val_add, add_comm a a', ← add_assoc]
   split_ifs <;> ring
 
-/-- A Pauli operator squares to `(-1) ^ (a ⬝ᵥ b)`. -/
+/-- A Pauli operator squares to $`(-1)^{a \cdot b}`. -/
 theorem pauliOp_mul_self [DecidableEq ι] (a b : ι → ZMod 2) :
     pauliOp a b * pauliOp a b = (-1 : ℂ) ^ (a ⬝ᵥ b).val • 1 := by
   rw [pauliOp_mul_pauliOp, ZModModule.add_self, ZModModule.add_self, pauliOp_zero_zero,
     dotProduct_comm]
 
-/-- The conjugate transpose of `X(a) Z(b)` is `(-1) ^ (a ⬝ᵥ b) X(a) Z(b)`. -/
+/-- The conjugate transpose of $`X(a) Z(b)` is $`(-1)^{a \cdot b} X(a) Z(b)`. -/
 @[simp]
 theorem conjTranspose_pauliOp (a b : ι → ZMod 2) :
     (pauliOp a b)ᴴ = (-1 : ℂ) ^ (a ⬝ᵥ b).val • pauliOp a b := by
@@ -211,13 +220,13 @@ theorem conjTranspose_pauliOp (a b : ι → ZMod 2) :
 theorem pauliOp_ne_zero (a b : ι → ZMod 2) : pauliOp a b ≠ 0 := fun h ↦ by
   simpa [pauliOp_apply] using congrFun (congrFun h a) 0
 
-/-- `X(a) Z(b)` is unitary: `(X(a) Z(b))ᴴ X(a) Z(b) = 1`. -/
+/-- $`X(a) Z(b)` is unitary: $`(X(a) Z(b))^{\mathsf{H}} X(a) Z(b) = 1`. -/
 theorem conjTranspose_pauliOp_mul_self [DecidableEq ι] (a b : ι → ZMod 2) :
     (pauliOp a b)ᴴ * pauliOp a b = 1 := by
   rw [conjTranspose_pauliOp, smul_mul_assoc, pauliOp_mul_self, smul_smul,
     neg_one_pow_val_mul_self, one_smul]
 
-/-- `X(a) Z(b)` is unitary: `X(a) Z(b) (X(a) Z(b))ᴴ = 1`. -/
+/-- $`X(a) Z(b)` is unitary: $`X(a) Z(b) (X(a) Z(b))^{\mathsf{H}} = 1`. -/
 theorem pauliOp_mul_conjTranspose_self [DecidableEq ι] (a b : ι → ZMod 2) :
     pauliOp a b * (pauliOp a b)ᴴ = 1 := by
   rw [conjTranspose_pauliOp, mul_smul_comm, pauliOp_mul_self, smul_smul,
@@ -228,20 +237,20 @@ theorem pauliOp_mem_unitaryGroup [DecidableEq ι] (a b : ι → ZMod 2) :
     pauliOp a b ∈ unitaryGroup (ι → ZMod 2) ℂ :=
   mem_unitaryGroup_iff'.mpr (conjTranspose_pauliOp_mul_self a b)
 
-/-- `X(a) Z(b)` is Hermitian exactly when `a ⬝ᵥ b = 0`. -/
+/-- $`X(a) Z(b)` is Hermitian exactly when {lean}`a ⬝ᵥ b = 0`. -/
 theorem isHermitian_pauliOp_iff (a b : ι → ZMod 2) :
     (pauliOp a b).IsHermitian ↔ a ⬝ᵥ b = 0 := by
   rw [IsHermitian, conjTranspose_pauliOp,
     (smul_left_injective ℂ (pauliOp_ne_zero a b)).eq_iff' (one_smul ℂ _),
     neg_one_pow_val_eq_one_iff]
 
-/-- The rescaled Pauli operator `i ^ (a ⬝ᵥ b) X(a) Z(b)` is Hermitian. -/
+/-- The rescaled Pauli operator $`i^{a \cdot b} X(a) Z(b)` is Hermitian. -/
 theorem isHermitian_I_pow_smul_pauliOp (a b : ι → ZMod 2) :
     (Complex.I ^ (a ⬝ᵥ b).val • pauliOp a b).IsHermitian := by
   rw [IsHermitian, conjTranspose_smul, conjTranspose_pauliOp, smul_smul,
     star_I_pow_val_mul_neg_one_pow_val]
 
-/-- The rescaled Pauli operator `i ^ (a ⬝ᵥ b) X(a) Z(b)` squares to `1`. -/
+/-- The rescaled Pauli operator $`i^{a \cdot b} X(a) Z(b)` squares to $`1`. -/
 theorem I_pow_smul_pauliOp_mul_self [DecidableEq ι] (a b : ι → ZMod 2) :
     (Complex.I ^ (a ⬝ᵥ b).val • pauliOp a b) * (Complex.I ^ (a ⬝ᵥ b).val • pauliOp a b) = 1 := by
   rw [smul_mul_smul_comm, pauliOp_mul_self, smul_smul, I_pow_val_mul_self_mul_neg_one_pow_val,
@@ -249,11 +258,11 @@ theorem I_pow_smul_pauliOp_mul_self [DecidableEq ι] (a b : ι → ZMod 2) :
 
 /-! ### The symplectic form and commutation -/
 
-/-- The **binary symplectic form** on `(ι → ZMod 2) × (ι → ZMod 2)`:
-`ω((a, b), (a', b')) = a ⬝ᵥ b' + b ⬝ᵥ a'`, the skew part of the polarized form
-`((a, b), (a', b')) ↦ a ⬝ᵥ b'` of the dot product (signs do not matter in characteristic `2`).
-It decides whether the Pauli operators `X(a) Z(b)` and `X(a') Z(b')` commute
-(`TauCeti.commute_pauliOp_iff`). -/
+/-- The *binary symplectic form* on {lean}`(ι → ZMod 2) × (ι → ZMod 2)`:
+$`\omega((a, b), (a', b')) = a \cdot b' + b \cdot a'`, the skew part of the polarized form
+$`((a, b), (a', b')) \mapsto a \cdot b'` of the dot product (signs do not matter in characteristic
+$`2`). It decides whether the Pauli operators $`X(a) Z(b)` and $`X(a') Z(b')` commute
+({forward}`TauCeti.commute_pauliOp_iff`). -/
 noncomputable def symplecticForm : LinearMap.BilinForm (ZMod 2) ((ι → ZMod 2) × (ι → ZMod 2)) :=
   (dotProductBilin (ZMod 2) (ZMod 2)).polarizedForm -
     (dotProductBilin (ZMod 2) (ZMod 2)).polarizedForm.flip
@@ -280,8 +289,8 @@ theorem isSymm_symplecticForm :
     rw [symplecticForm_apply, symplecticForm_apply, dotProduct_comm u.1, dotProduct_comm u.2,
       add_comm]
 
-/-- **The commutation rule** for Pauli operators:
-`X(a) Z(b) · X(a') Z(b') = (-1) ^ ω((a, b), (a', b')) X(a') Z(b') · X(a) Z(b)`. -/
+/-- *The commutation rule* for Pauli operators:
+$`X(a) Z(b) \cdot X(a') Z(b') = (-1)^{\omega}((a, b), (a', b')) X(a') Z(b') \cdot X(a) Z(b)`. -/
 theorem pauliOp_mul_pauliOp_comm [DecidableEq ι] (a b a' b' : ι → ZMod 2) :
     pauliOp a b * pauliOp a' b' =
       (-1 : ℂ) ^ (symplecticForm (a, b) (a', b')).val • (pauliOp a' b' * pauliOp a b) := by
@@ -295,7 +304,7 @@ private theorem pauliOp_mul_pauliOp_ne_zero [DecidableEq ι] (a b a' b' : ι →
   rw [pauliOp_mul_pauliOp]
   exact smul_ne_zero (pow_ne_zero _ (by norm_num)) (pauliOp_ne_zero _ _)
 
-/-- Two Pauli operators `X(a) Z(b)` and `X(a') Z(b')` commute if and only if the symplectic form
+/-- Two Pauli operators $`X(a) Z(b)` and $`X(a') Z(b')` commute if and only if the symplectic form
 vanishes on their labels. -/
 theorem commute_pauliOp_iff [DecidableEq ι] (a b a' b' : ι → ZMod 2) :
     Commute (pauliOp a b) (pauliOp a' b') ↔ symplecticForm (a, b) (a', b') = 0 := by
@@ -303,9 +312,9 @@ theorem commute_pauliOp_iff [DecidableEq ι] (a b a' b' : ι → ZMod 2) :
     (smul_left_injective ℂ (pauliOp_mul_pauliOp_ne_zero a' b' a b)).eq_iff' (one_smul ℂ _),
     neg_one_pow_val_eq_one_iff]
 
-/-- Two Pauli operators `X(a) Z(b)` and `X(a') Z(b')` anticommute if and only if the symplectic
-form is `1` on their labels. Together with `TauCeti.commute_pauliOp_iff`, any two Pauli operators
-either commute or anticommute. -/
+/-- Two Pauli operators $`X(a) Z(b)` and $`X(a') Z(b')` anticommute if and only if the symplectic
+form is $`1` on their labels. Together with {name}`TauCeti.commute_pauliOp_iff`, any two Pauli
+operators either commute or anticommute. -/
 theorem pauliOp_mul_pauliOp_eq_neg_iff [DecidableEq ι] (a b a' b' : ι → ZMod 2) :
     pauliOp a b * pauliOp a' b' = -(pauliOp a' b' * pauliOp a b) ↔
       symplecticForm (a, b) (a', b') = 1 := by
@@ -316,10 +325,10 @@ theorem pauliOp_mul_pauliOp_eq_neg_iff [DecidableEq ι] (a b a' b' : ι → ZMod
 
 /-! ### Trace orthogonality and the Pauli basis -/
 
-/-- The trace of `X(a) Z(b)` is `2 ^ |ι|` when `a = 0` and `b = 0`, and `0` otherwise. This is
-the character of the finite Schrödinger representation
-(`LinearMap.character_polarizedSchroedinger_eq_ite`), transported along
-`TauCeti.pauliOp_eq_smul_toMatrix'_polarizedSchroedinger`. -/
+/-- The trace of $`X(a) Z(b)` is $`2^{|\iota|}` when $`a = 0` and $`b = 0`, and $`0` otherwise. This
+is the character of the finite Schrödinger representation
+({name}`LinearMap.character_polarizedSchroedinger_eq_ite`), transported along
+{name}`TauCeti.pauliOp_eq_smul_toMatrix'_polarizedSchroedinger`. -/
 @[simp]
 theorem trace_pauliOp [DecidableEq ι] (a b : ι → ZMod 2) :
     trace (pauliOp a b) = if a = 0 ∧ b = 0 then 2 ^ Fintype.card ι else 0 := by
@@ -339,8 +348,9 @@ theorem trace_pauliOp [DecidableEq ι] (a b : ι → ZMod 2) :
   · rw [hab.1, zero_dotProduct, ZMod.val_zero, pow_zero, one_smul]
   · rw [smul_zero]
 
-/-- **Trace orthogonality** of the Pauli operators: `tr ((X(a) Z(b))ᴴ X(a') Z(b'))` is `2 ^ |ι|`
-when `(a, b) = (a', b')` and `0` otherwise. -/
+/-- *Trace orthogonality* of the Pauli operators:
+$`\operatorname{tr}((X(a) Z(b))^{\mathsf{H}} X(a') Z(b'))` is $`2^{|\iota|}` when
+$`(a, b) = (a', b')` and $`0` otherwise. -/
 theorem trace_conjTranspose_pauliOp_mul_pauliOp [DecidableEq ι] (a b a' b' : ι → ZMod 2) :
     trace ((pauliOp a b)ᴴ * pauliOp a' b') =
       if a = a' ∧ b = b' then 2 ^ Fintype.card ι else 0 := by
@@ -353,8 +363,9 @@ theorem trace_conjTranspose_pauliOp_mul_pauliOp [DecidableEq ι] (a b a' b' : ι
   · rw [smul_zero]
 
 /-- Trace orthogonality extracts coefficients: for a linear combination
-`M = ∑ g (a', b') X(a') Z(b')` of Pauli operators, `tr ((X(a) Z(b))ᴴ M)` is `2 ^ |ι|` times the
-coefficient `g (a, b)`. -/
+$`M = \sum g(a', b') X(a') Z(b')` of Pauli operators,
+$`\operatorname{tr}((X(a) Z(b))^{\mathsf{H}} M)` is $`2^{|\iota|}` times the coefficient $`g(a, b)`.
+-/
 theorem trace_conjTranspose_pauliOp_mul_sum [DecidableEq ι]
     (g : (ι → ZMod 2) × (ι → ZMod 2) → ℂ) (w : (ι → ZMod 2) × (ι → ZMod 2)) :
     trace ((pauliOp w.1 w.2)ᴴ * ∑ v, g v • pauliOp v.1 v.2) = g w * 2 ^ Fintype.card ι := by
@@ -362,7 +373,7 @@ theorem trace_conjTranspose_pauliOp_mul_sum [DecidableEq ι]
     trace_conjTranspose_pauliOp_mul_pauliOp, ← Prod.ext_iff, smul_eq_mul, mul_ite, mul_zero,
     Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
-/-- The `4 ^ |ι|` Pauli operators are linearly independent. -/
+/-- The $`4^{|\iota|}` Pauli operators are linearly independent. -/
 theorem linearIndependent_pauliOp :
     LinearIndependent ℂ fun v : (ι → ZMod 2) × (ι → ZMod 2) ↦ pauliOp v.1 v.2 := by
   classical
@@ -377,8 +388,8 @@ theorem pauliOp_injective :
     Function.Injective fun v : (ι → ZMod 2) × (ι → ZMod 2) ↦ pauliOp v.1 v.2 :=
   linearIndependent_pauliOp.injective
 
-/-- For `c ≠ 0`, the rescaled Pauli operators `c X(a) Z(b)` and `c' X(a') Z(b')` are equal exactly
-when `c = c'`, `a = a'` and `b = b'`. -/
+/-- For $`c \ne 0`, the rescaled Pauli operators $`c X(a) Z(b)` and $`c' X(a') Z(b')` are equal
+exactly when $`c = c'`, $`a = a'` and $`b = b'`. -/
 theorem smul_pauliOp_eq_smul_pauliOp_iff {c c' : ℂ} (hc : c ≠ 0) {a b a' b' : ι → ZMod 2} :
     c • pauliOp a b = c' • pauliOp a' b' ↔ c = c' ∧ a = a' ∧ b = b' := by
   refine ⟨fun h ↦ ?_, fun ⟨hc', ha, hb⟩ ↦ by rw [hc', ha, hb]⟩
@@ -392,20 +403,20 @@ theorem span_pauliOp_eq_top :
   classical
   exact linearIndependent_pauliOp.span_eq_top_of_card_eq_finrank (by simp [finrank_matrix])
 
-/-- The **Pauli basis**: the Pauli operators `X(a) Z(b)`, indexed by the pairs `(a, b)`, as a basis
-of the operators on the qubits indexed by `ι`. -/
+/-- The *Pauli basis*: the Pauli operators $`X(a) Z(b)`, indexed by the pairs $`(a, b)`, as a basis
+of the operators on the qubits indexed by {lean}`ι`. -/
 noncomputable def pauliBasis :
     Basis ((ι → ZMod 2) × (ι → ZMod 2)) ℂ (Matrix (ι → ZMod 2) (ι → ZMod 2) ℂ) :=
   .mk linearIndependent_pauliOp span_pauliOp_eq_top.ge
 
-/-- The basis vector of `pauliBasis` at `(a, b)` is `X(a) Z(b)`. -/
+/-- The basis vector of {name}`pauliBasis` at $`(a, b)` is $`X(a) Z(b)`. -/
 @[simp]
 theorem pauliBasis_apply (v : (ι → ZMod 2) × (ι → ZMod 2)) :
     pauliBasis v = pauliOp v.1 v.2 :=
   Basis.mk_apply _ _ _
 
-/-- The coordinate of an operator `M` along `X(a) Z(b)` in the Pauli basis is the normalized trace
-`tr ((X(a) Z(b))ᴴ M) / 2 ^ |ι|`. -/
+/-- The coordinate of an operator {lean}`M` along $`X(a) Z(b)` in the Pauli basis is the normalized
+trace $`\operatorname{tr}((X(a) Z(b))^{\mathsf{H}} M) / 2^{|\iota|}`. -/
 theorem pauliBasis_repr_apply [DecidableEq ι] (M : Matrix (ι → ZMod 2) (ι → ZMod 2) ℂ)
     (v : (ι → ZMod 2) × (ι → ZMod 2)) :
     pauliBasis.repr M v = trace ((pauliOp v.1 v.2)ᴴ * M) / 2 ^ Fintype.card ι := by

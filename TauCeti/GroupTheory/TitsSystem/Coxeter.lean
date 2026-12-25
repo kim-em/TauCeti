@@ -7,6 +7,9 @@ module
 
 public import TauCeti.GroupTheory.TitsSystem.Bruhat.Exchange
 public import TauCeti.GroupTheory.Coxeter.ExchangeCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Coxeter system of a Tits system
@@ -17,28 +20,30 @@ representing infinite order. The Coxeter length agrees with the word length alre
 control multiplication of Bruhat cells. Consequently the Coxeter-group API applies to the
 Weyl quotient of any BN-pair, without finiteness assumptions.
 
-The construction combines `TitsSystem.exists_eraseIdx_prod_eq_of_wordLength_lt_right`, the
-exchange condition obtained from Bruhat cells, with `CoxeterSystem.ofExchange`, the recognition
-theorem for Coxeter presentations. No additional relations or exchange axioms are assumed.
+The construction combines
+{name (full := TauCeti.TitsSystem.exists_eraseIdx_prod_eq_of_wordLength_lt_right)}`TitsSystem.exists_eraseIdx_prod_eq_of_wordLength_lt_right`,
+the exchange condition obtained from Bruhat cells, with {name}`CoxeterSystem.ofExchange`, the
+recognition theorem for Coxeter presentations. No additional relations or exchange axioms are
+assumed.
 
-The Weyl group is **irreducible**, `TauCeti.TitsSystem.IsIrreducible`, if every subset `J` of
-the simple reflections `S` that commutes elementwise with its complement is empty or all of `S`.
-For nonempty `S` this says exactly that the Coxeter graph of `(W, S)` is connected.
+The Weyl group is *irreducible*, {forward}`TauCeti.TitsSystem.IsIrreducible`, if every subset $`J`
+of the simple reflections $`S` that commutes elementwise with its complement is empty or all of
+$`S`. For nonempty $`S` this says exactly that the Coxeter graph of $`(W, S)` is connected.
 
 ## Main definitions
 
-* `TauCeti.TitsSystem.coxeterMatrix`: the Coxeter matrix of the simple reflections.
-* `TauCeti.TitsSystem.coxeterSystem`: the Coxeter system on the Weyl group.
-* `TauCeti.TitsSystem.IsIrreducible`: every set of simple reflections commuting elementwise with
-  its complement is empty or everything.
-* `TauCeti.TitsSystem.isIrreducible_of_subsingleton_simple`: a Tits system with at most one simple
-  reflection is irreducible.
+* {forward}`TauCeti.TitsSystem.coxeterMatrix`: the Coxeter matrix of the simple reflections.
+* {forward}`TauCeti.TitsSystem.coxeterSystem`: the Coxeter system on the Weyl group.
+* {forward}`TauCeti.TitsSystem.IsIrreducible`: every set of simple reflections commuting elementwise
+  with its complement is empty or everything.
+* {forward}`TauCeti.TitsSystem.isIrreducible_of_subsingleton_simple`: a Tits system with at most one
+  simple reflection is irreducible.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter IV, §2, no. 4,
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter IV, §2, no. 4,
   Theorem 2, and §1, no. 6.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Section 29.3.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Section 29.3.
 -/
 
 public section
@@ -51,7 +56,7 @@ variable {G : Type u} [Group G] (T : TitsSystem G)
 
 noncomputable section
 
-/-- The Coxeter matrix of a Tits system: the entry at `s, t` is the order of `s * t` in
+/-- The Coxeter matrix of a Tits system: the entry at $`s, t` is the order of $`s \cdot t` in
 its Weyl group. An entry zero denotes infinite order. -/
 def coxeterMatrix : CoxeterMatrix T.simple where
   M := Matrix.of fun s t ↦ orderOf ((s : T.WeylGroup) * t)
@@ -76,13 +81,13 @@ theorem coxeterMatrix_apply (s t : T.simple) :
     T.coxeterMatrix s t = orderOf ((s : T.WeylGroup) * t) :=
   (rfl)
 
-/-- The Weyl group of a Tits system is **irreducible** if every set `J` of simple reflections that
-commutes elementwise with its complement is empty or all of `S`. For nonempty `S` this says exactly
-that the Coxeter graph of `(W, S)` is connected. -/
+/-- The Weyl group of a Tits system is *irreducible* if every set $`J` of simple reflections that
+commutes elementwise with its complement is empty or all of $`S`. For nonempty $`S` this says
+exactly that the Coxeter graph of $`(W, S)` is connected. -/
 def IsIrreducible : Prop :=
   ∀ J : Set T.simple, (∀ s ∈ J, ∀ t ∉ J, (s : T.WeylGroup) * t = t * s) → J = ∅ ∨ J = Set.univ
 
-/-- Unfolds `TauCeti.TitsSystem.IsIrreducible`. -/
+/-- Unfolds {name}`TauCeti.TitsSystem.IsIrreducible`. -/
 theorem isIrreducible_iff : T.IsIrreducible ↔
     ∀ J : Set T.simple, (∀ s ∈ J, ∀ t ∉ J, (s : T.WeylGroup) * t = t * s) →
       J = ∅ ∨ J = Set.univ :=

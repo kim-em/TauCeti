@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Geometry.Group.WordMetric
 public import TauCeti.GroupTheory.TitsSystem.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The length function on the Weyl group of a Tits system
 
-The simple reflections of a Tits system generate its Weyl group `W = N / (B ∩ N)`, so they form a
-generating family `TauCeti.TitsSystem.simpleGenerators` in the sense of `Group.Generators`.
-Mathlib's word length `Group.Generators.wordLength` with respect to that family is the length
-function `ℓ` of the Weyl group: the least number of simple reflections whose product is a given
-element.
+The simple reflections of a Tits system generate its Weyl group $`W = N / (B \cap N)`, so they form
+a generating family {forward}`TauCeti.TitsSystem.simpleGenerators` in the sense of
+{name}`Group.Generators`. Mathlib's word length {name}`Group.Generators.wordLength` with respect to
+that family is the length function $`\mathcal{l}` of the Weyl group: the least number of simple
+reflections whose product is a given element.
 
 Because every simple reflection is an involution, a word in the generators and their inverses
 evaluates to the product of the underlying list of simple reflections. This file records that
@@ -25,24 +28,24 @@ reflection has length one, and multiplying by one changes the length by at most 
 
 ## Main declarations
 
-* `TauCeti.TitsSystem.simpleGenerators`: the simple reflections as a generating family of the
-  Weyl group.
-* `TauCeti.TitsSystem.wordLength_le_iff`: the length is at most `n` exactly when the element is
-  the product of at most `n` simple reflections.
-* `TauCeti.TitsSystem.exists_prod_eq_of_wordLength`: every element is the product of a list of
-  simple reflections whose length is its word length, that is, of a reduced word.
-* `TauCeti.TitsSystem.wordLength_simple`: a simple reflection has length one.
-* `TauCeti.TitsSystem.wordLength_simple_mul_le` and
-  `TauCeti.TitsSystem.wordLength_le_wordLength_simple_mul_add_one`: multiplication by a simple
-  reflection changes the length by at most one.
-* `TauCeti.TitsSystem.wordLength_mul_simple_eq_wordLength_simple_mul_inv`: since the length is
-  invariant under inversion, right multiplication by a simple reflection is governed by left
+* {forward}`TauCeti.TitsSystem.simpleGenerators`: the simple reflections as a generating family of
+  the Weyl group.
+* {forward}`TauCeti.TitsSystem.wordLength_le_iff`: the length is at most $`n` exactly when the
+  element is the product of at most $`n` simple reflections.
+* {forward}`TauCeti.TitsSystem.exists_prod_eq_of_wordLength`: every element is the product of a list
+  of simple reflections whose length is its word length, that is, of a reduced word.
+* {forward}`TauCeti.TitsSystem.wordLength_simple`: a simple reflection has length one.
+* {forward}`TauCeti.TitsSystem.wordLength_simple_mul_le` and
+  {forward}`TauCeti.TitsSystem.wordLength_le_wordLength_simple_mul_add_one`: multiplication by a
+  simple reflection changes the length by at most one.
+* {forward}`TauCeti.TitsSystem.wordLength_mul_simple_eq_wordLength_simple_mul_inv`: since the length
+  is invariant under inversion, right multiplication by a simple reflection is governed by left
   multiplication on the inverse.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter IV, §1, no. 1 and §2, no. 4.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Section 29.3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter IV, §1, no. 1 and §2, no. 4.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Section 29.3.
 -/
 
 public section
@@ -57,7 +60,7 @@ variable {G : Type u} [Group G] (T : TitsSystem G)
 noncomputable def simpleGenerators : Group.Generators T.WeylGroup T.simple :=
   Group.Generators.ofSet T.closure_simple
 
-/-- The generating family of simple reflections is the inclusion of `T.simple`. -/
+/-- The generating family of simple reflections is the inclusion of {lean}`T.simple`. -/
 @[simp]
 theorem simpleGenerators_val : T.simpleGenerators.val = Subtype.val :=
   Group.Generators.ofSet_val _
@@ -82,8 +85,8 @@ theorem prod_reverse_eq_inv_prod {l : List T.WeylGroup} (hl : ∀ s ∈ l, s ∈
   rw [List.prod_inv_reverse, List.map_congr_left (f := fun x ↦ x⁻¹) (g := fun x ↦ x)
     fun s hs ↦ T.inv_simple (hl s hs), List.map_id']
 
-/-- **Length through lists of simple reflections.** The length of `w` is at most `n` exactly when
-`w` is the product of a list of at most `n` simple reflections. -/
+/-- *Length through lists of simple reflections.* The length of {lean}`w` is at most {lean}`n`
+exactly when {lean}`w` is the product of a list of at most {lean}`n` simple reflections. -/
 theorem wordLength_le_iff {w : T.WeylGroup} {n : ℕ} :
     ℓ w ≤ n ↔
       ∃ l : List T.WeylGroup, (∀ s ∈ l, s ∈ T.simple) ∧ l.length ≤ n ∧ l.prod = w := by
@@ -143,7 +146,7 @@ theorem wordLength_le_wordLength_mul_simple_add_one (w : T.WeylGroup) {s : T.Wey
     (hs : s ∈ T.simple) : ℓ w ≤ ℓ (w * s) + 1 := by
   simpa only [T.simple_mul_simple_cancel_right w hs] using T.wordLength_mul_simple_le (w * s) hs
 
-/-- The length of `w s` is the length of `s w⁻¹`. -/
+/-- The length of {lean}`w * s` is the length of $`s w^{-1}`. -/
 theorem wordLength_mul_simple_eq_wordLength_simple_mul_inv (w : T.WeylGroup) {s : T.WeylGroup}
     (hs : s ∈ T.simple) : ℓ (w * s) = ℓ (s * w⁻¹) := by
   rw [← Group.Generators.wordLength_inv _ (w * s), mul_inv_rev, T.inv_simple hs]

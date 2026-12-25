@@ -7,30 +7,33 @@ module
 
 public import TauCeti.GroupTheory.Perm.AdjacentSwap.Commute
 public import TauCeti.GroupTheory.TitsSystem.Coxeter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tits systems of type `A` are irreducible
+# Tits systems of type $`A` are irreducible
 
-A Tits system has *type `A_n`* when its Weyl group is the symmetric group on `n + 1` letters and
-its simple reflections are the adjacent transpositions `(i i+1)`. The Coxeter graph of such a
-system is the path on `n` vertices: the transpositions `(i i+1)` and `(i+1 i+2)` do not commute.
-A path is connected, so the Weyl group is irreducible in the sense of
-`TauCeti.TitsSystem.IsIrreducible`.
+A Tits system has _type $`A_n`_ when its Weyl group is the symmetric group on $`n + 1` letters and
+its simple reflections are the adjacent transpositions $`(i\ i{+}1)`. The Coxeter graph of such a
+system is the path on $`n` vertices: the transpositions $`(i\ i{+}1)` and $`(i{+}1\ i{+}2)` do not
+commute. A path is connected, so the Weyl group is irreducible in the sense of
+{name}`TauCeti.TitsSystem.IsIrreducible`.
 
-The combinatorial input is `TauCeti.eq_empty_or_eq_univ_of_swap_castSucc_succ_mul_comm`: a set
-`J` of indices whose adjacent transpositions commute with those of the complement of `J` is empty
-or everything. The standard Tits systems of the general and special linear groups have type `A`.
+The combinatorial input is {name}`TauCeti.eq_empty_or_eq_univ_of_swap_castSucc_succ_mul_comm`: a set
+$`J` of indices whose adjacent transpositions commute with those of the complement of $`J` is empty
+or everything. The standard Tits systems of the general and special linear groups have type $`A`.
 
 ## Main results
 
-* `TauCeti.TitsSystem.isIrreducible_of_simple_eq_preimage_range_swap`: a Tits system whose Weyl
-  group is a symmetric group, with the adjacent transpositions as simple reflections, is
+* {forward}`TauCeti.TitsSystem.isIrreducible_of_simple_eq_preimage_range_swap`: a Tits system whose
+  Weyl group is a symmetric group, with the adjacent transpositions as simple reflections, is
   irreducible.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Chapter IV, §1.9 and §2.2.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups* (1990), Chapter 2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Chapter IV, §1.9 and §2.2.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_ (1990), Chapter 2.
 -/
 
 public section
@@ -39,9 +42,9 @@ namespace TauCeti.TitsSystem
 
 variable {G : Type*} [Group G] (T : TitsSystem G)
 
-/-- **A Tits system of type `A` is irreducible.** If the Weyl group is identified with the
-symmetric group on `n + 1` letters in such a way that the simple reflections are the adjacent
-transpositions `(i i+1)`, then the Weyl group is irreducible: its Coxeter graph is a path. -/
+/-- *A Tits system of type $`A` is irreducible.* If the Weyl group is identified with the
+symmetric group on $`n + 1` letters in such a way that the simple reflections are the adjacent
+transpositions $`(i\ i{+}1)`, then the Weyl group is irreducible: its Coxeter graph is a path. -/
 theorem isIrreducible_of_simple_eq_preimage_range_swap {n : ℕ}
     (e : T.WeylGroup ≃* Equiv.Perm (Fin (n + 1)))
     (he : T.simple = e ⁻¹' Set.range fun i : Fin n ↦ Equiv.swap i.castSucc i.succ) :

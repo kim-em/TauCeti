@@ -15,61 +15,68 @@ import TauCeti.Data.ZMod.Two
 import TauCeti.GroupTheory.GroupExtension.Commutator
 import TauCeti.GroupTheory.GroupExtension.FactorSetOfSection
 import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Extraspecial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Central extensions of elementary abelian `2`-groups are Heisenberg groups
+# Central extensions of elementary abelian $`2`-groups are Heisenberg groups
 
-Let `V` be a finite-dimensional vector space over the field with two elements and `C` a module
-over that field. A bilinear map `B : V × V → C` defines the central extension `E_B` of `V` by `C`
-on the pairs `(t, w)`, with multiplication `(t, w) * (s, v) = (t + s + B w v, w + v)` (see
-`TauCeti.GroupTheory.SpecificGroups.Heisenberg.Bilinear`). This file proves that *every* central
-extension `1 → C → E → V → 1` arises in this way, up to equivalence of extensions: a section of
-`E → V` can be chosen so that its factor set is bilinear.
+Let $`V` be a finite-dimensional vector space over the field with two elements and $`C` a module
+over that field. A bilinear map $`B : V \times V \to C` defines the central extension $`E_B` of $`V`
+by $`C` on the pairs $`(t, w)`, with multiplication
+$`(t, w) \cdot (s, v) = (t + s + B(w, v), w + v)` (see
+{module}`TauCeti.GroupTheory.SpecificGroups.Heisenberg.Bilinear`). This file proves that _every_
+central extension $`1 \to C \to E \to V \to 1` arises in this way, up to equivalence of extensions:
+a section of $`E \to V` can be chosen so that its factor set is bilinear.
 
-The section is built one generator of `V` at a time. Suppose a section `s` with bilinear factor set
-`B` is given over a subspace `W`, let `x ∉ W`, and choose a lift `g` of `x`. Squares in `E` lie in
-the kernel, so `g * g` is an element `σ` of `C`; and, the extension being central, the commutator
-of `g` with an element of `E` is a linear function `κ` of the image of that element in `V`. Then
-`w + a x ↦ s(w) * g ^ a` is a section over `W + ⟨x⟩` whose factor set
+The section is built one generator of $`V` at a time. Suppose a section $`s` with bilinear factor
+set $`B` is given over a subspace $`W`, let $`x \notin W`, and choose a lift $`g` of $`x`. Squares
+in $`E` lie in the kernel, so $`g \cdot g` is an element $`\sigma` of $`C`; and, the extension being
+central, the commutator of $`g` with an element of $`E` is a linear function $`\kappa` of the image
+of that element in $`V`. Then $`w + a x \mapsto s(w) \cdot g^{a}` is a section over
+$`W + \langle x\rangle` whose factor set
 
-`(w + a x, w' + b x) ↦ a κ(w') + B(w, w') + a b σ`
+$`(w + a x, w' + b x) \mapsto a \kappa(w') + B(w, w') + a b \sigma`
 
-is again bilinear. The statement is special to the prime two: for an odd prime `p`, the cyclic
-group of order `p ^ 2` is a central extension of a group of order `p` by a group of order `p` in
-which the `p`-th powers are not trivial, as they are in every `E_B`. The space `V` is assumed
+is again bilinear. The statement is special to the prime two: for an odd prime $`p`, the cyclic
+group of order $`p^2` is a central extension of a group of order $`p` by a group of order $`p` in
+which the $`p`-th powers are not trivial, as they are in every $`E_B`. The space $`V` is assumed
 finite-dimensional because the section is built by induction on a finite spanning set.
 
-For scalar coefficients, `C = ZMod 2`, every extension is central, and the result combines with the
-dependence of `E_B` on the diagonal of `B` only
-(`TauCeti.GroupTheory.SpecificGroups.Heisenberg.Quadratic`): the squaring map of an extension of
-`V` by a group of order two is a quadratic form on `V`, it determines the extension up to
-equivalence, and the linear automorphisms of `V` that lift to automorphisms of the extension are
-exactly the isometries of this form. For an extraspecial `2`-group `E`, with `V` the quotient of
-`E` by its centre, this is the classical statement that the automorphisms of `E` induce on `V` the
-orthogonal group of the squaring form.
+For scalar coefficients, {forward_lean}`C = ZMod 2`, every extension is central, and the result
+combines with the dependence of $`E_B` on the diagonal of $`B` only
+({module}`TauCeti.GroupTheory.SpecificGroups.Heisenberg.Quadratic`): the squaring map of an
+extension of $`V` by a group of order two is a quadratic form on $`V`, it determines the extension
+up to equivalence, and the linear automorphisms of $`V` that lift to automorphisms of the extension
+are exactly the isometries of this form. For an extraspecial $`2`-group $`E`, with $`V` the quotient
+of $`E` by its centre, this is the classical statement that the automorphisms of $`E` induce on $`V`
+the orthogonal group of the squaring form.
 
 ## Main results
 
-* `GroupExtension.exists_bilinearFactorSet`: a central extension of a finite-dimensional space
-  over `ZMod 2` by a module over `ZMod 2` is equivalent to the extension of a bilinear map.
-* `GroupExtension.Equiv.mul_self_eq_inl`: in characteristic two, squaring in an extension
-  equivalent to the extension of a bilinear map `B` is the diagonal of `B`.
-* `GroupExtension.exists_quadraticForm_mul_self_eq`: the squaring map of an extension of a
-  finite-dimensional space over `ZMod 2` by a group of order two is a quadratic form.
-* `GroupExtension.nonempty_bilinearFactorSet_equiv_iff_toQuadraticMap_eq`: such an extension is
-  equivalent to the extension of a bilinear form `B` exactly when its squaring form is the
-  diagonal of `B`.
-* `GroupExtension.nonempty_equiv_iff_mul_self_eq`: two such extensions are equivalent exactly
-  when they have the same squaring form.
-* `GroupExtension.exists_mulAut_rightHom_eq_iff_mem_orthogonalGroup`: a linear automorphism of `V`
-  is induced by an automorphism of the extension exactly when it preserves the squaring form.
+* {forward}`GroupExtension.exists_bilinearFactorSet`: a central extension of a finite-dimensional
+  space over {lean}`ZMod 2` by a module over {lean}`ZMod 2` is equivalent to the extension of a
+  bilinear map.
+* {forward}`GroupExtension.Equiv.mul_self_eq_inl`: in characteristic two, squaring in an extension
+  equivalent to the extension of a bilinear map $`B` is the diagonal of $`B`.
+* {forward}`GroupExtension.exists_quadraticForm_mul_self_eq`: the squaring map of an extension of a
+  finite-dimensional space over {lean}`ZMod 2` by a group of order two is a quadratic form.
+* {forward}`GroupExtension.nonempty_bilinearFactorSet_equiv_iff_toQuadraticMap_eq`: such an
+  extension is equivalent to the extension of a bilinear form $`B` exactly when its squaring form is
+  the diagonal of $`B`.
+* {forward}`GroupExtension.nonempty_equiv_iff_mul_self_eq`: two such extensions are equivalent
+  exactly when they have the same squaring form.
+* {forward}`GroupExtension.exists_mulAut_rightHom_eq_iff_mem_orthogonalGroup`: a linear automorphism
+  of $`V` is induced by an automorphism of the extension exactly when it preserves the squaring
+  form.
 
 ## References
 
-* M. Aschbacher, *Finite Group Theory*, 2nd ed., Cambridge Studies in Advanced Mathematics 10
+* M. Aschbacher, _Finite Group Theory_, 2nd ed., Cambridge Studies in Advanced Mathematics 10
   (2000), §23.
-* D. L. Winter, *The automorphism group of an extraspecial `p`-group*, Rocky Mountain J. Math.
-  **2** (1972), 159--168.
+* D. L. Winter, _The automorphism group of an extraspecial $`p`-group_, Rocky Mountain J. Math.
+  *2* (1972), 159--168.
 -/
 
 public section
@@ -89,12 +96,12 @@ variable {V C E : Type*} [AddCommGroup V] [Module (ZMod 2) V] [AddCommGroup C]
 
 /-! ### Extending a section with bilinear factor set -/
 
-/-- **The factor set of the extended section**: if a map `s : V → E` has the bilinear factor set
-`B` at `v` and `w`, then the map `(w, a) ↦ s w * g ^ a` of
-`GroupExtension.exists_bilinMap_sup_span_singleton` has the factor set
-`a • k + (a * b) • σ + B v w` at `(v, a)` and `(w, b)`. Here the square of `g` is the element `σ`
-of the kernel, the commutator of `g` with `s w` is the element `k` of the kernel, and the
-exponents are read off from `ZMod 2`. -/
+/-- *The factor set of the extended section*: if a map $`s : V \to E` has the bilinear factor set
+{lean}`B` at {lean}`v` and {lean}`w`, then the map $`(w, a) \mapsto s(w) \cdot g^{a}` of
+{forward}`GroupExtension.exists_bilinMap_sup_span_singleton` has the factor set
+{lean}`a • k + (a * b) • σ + B v w` at $`(v, a)` and $`(w, b)`. Here the square of {lean}`g` is the
+element {lean}`σ` of the kernel, the commutator of {lean}`g` with {lean}`s w` is the element
+{lean}`k` of the kernel, and the exponents are read off from {lean}`ZMod 2`. -/
 private theorem mul_pow_val_mul_mul_pow_val (hS : S.inl.range ≤ Subgroup.center E) {s : V → E}
     {B : LinearMap.BilinMap (ZMod 2) V C} {v w : V}
     (hB : s v * s w = S.inl (ofAdd (B v w)) * s (v + w)) {g : E} {σ k : C}
@@ -123,9 +130,10 @@ private theorem mul_pow_val_mul_mul_pow_val (hS : S.inl.range ≤ Subgroup.cente
       rw [hgg, (hc _ (s v * s w)).left_comm, hB]
     _ = _ := by simp only [ofAdd_add, map_mul, mul_assoc]
 
-/-- **Extending a section with bilinear factor set by one vector**: a section of a central
-extension over a subspace `W`, with bilinear factor set there, extends to such a section over
-`W ⊔ span {x}`. The new section is `w + a • x ↦ s w * g ^ a` for a lift `g` of `x`. -/
+/-- *Extending a section with bilinear factor set by one vector*: a section of a central extension
+over a subspace {lean}`W`, with bilinear factor set there, extends to such a section over
+{lean}`W ⊔ Submodule.span (ZMod 2) {x}`. The new section is
+$`w + a \cdot x \mapsto s(w) \cdot g^{a}` for a lift $`g` of {lean}`x`. -/
 private theorem exists_bilinMap_sup_span_singleton (hS : S.inl.range ≤ Subgroup.center E)
     {W : Submodule (ZMod 2) V} {s : V → E} {B : LinearMap.BilinMap (ZMod 2) V C}
     (hs : ∀ v ∈ W, S.rightHom (s v) = ofAdd v)
@@ -190,9 +198,9 @@ private theorem exists_bilinMap_span (hS : S.inl.range ≤ Subgroup.center E) (t
       exact ⟨s, B, hs, hB⟩
     · exact exists_bilinMap_sup_span_singleton S hS hs hB hx
 
-/-- **A central extension of an elementary abelian `2`-group is a Heisenberg group**: a central
-extension of a finite-dimensional vector space `V` over `ZMod 2` by a module `C` over `ZMod 2` is
-equivalent to the extension of a bilinear map `V × V → C`. -/
+/-- *A central extension of an elementary abelian $`2`-group is a Heisenberg group*: a central
+extension of a finite-dimensional vector space {lean}`V` over {lean}`ZMod 2` by a module {lean}`C`
+over {lean}`ZMod 2` is equivalent to the extension of a bilinear map $`V \times V \to C`. -/
 theorem exists_bilinearFactorSet [Module.Finite (ZMod 2) V]
     (hS : S.inl.range ≤ Subgroup.center E) :
     ∃ B : LinearMap.BilinMap (ZMod 2) V C,
@@ -218,7 +226,7 @@ end Central
 /-! ### Squares in an extension equivalent to a Heisenberg group -/
 
 /-- In characteristic two, squaring in a group extension equivalent to the extension of a bilinear
-map `B` is the diagonal of `B`, evaluated at the image in the quotient. -/
+map {lean}`B` is the diagonal of {lean}`B`, evaluated at the image in the quotient. -/
 theorem Equiv.mul_self_eq_inl {R W C E : Type*} [CommSemiring R] [CharP R 2] [AddCommGroup W]
     [Module R W] [AddCommGroup C] [Module R C] [Group E] {B : LinearMap.BilinMap R W C}
     {S : GroupExtension (Multiplicative C) E (Multiplicative W)}
@@ -241,7 +249,7 @@ variable {V E : Type*} [AddCommGroup V] [Module (ZMod 2) V] [Group E]
 
 variable {S} in
 /-- An extension by a group of order two that is equivalent to the extension of a bilinear form
-`B` has the diagonal of `B` as its squaring form. -/
+{lean}`B` has the diagonal of {lean}`B` as its squaring form. -/
 private theorem toQuadraticMap_eq_of_equiv {B : LinearMap.BilinForm (ZMod 2) V}
     (F : B.bilinearFactorSet.groupExtension.Equiv S) {Q : QuadraticForm (ZMod 2) V}
     (hQ : ∀ X : E, X * X = S.inl (ofAdd (Q (S.rightHom X).toAdd))) : B.toQuadraticMap = Q := by
@@ -254,9 +262,9 @@ private theorem toQuadraticMap_eq_of_equiv {B : LinearMap.BilinForm (ZMod 2) V}
 
 variable [Module.Finite (ZMod 2) V]
 
-/-- **The squaring map of an extension by a group of order two is a quadratic form**: for an
-extension of a finite-dimensional vector space `V` over `ZMod 2` by a group of order two, the
-square of an element is the value of a quadratic form on `V` at its image. -/
+/-- *The squaring map of an extension by a group of order two is a quadratic form*: for an extension
+of a finite-dimensional vector space {lean}`V` over {lean}`ZMod 2` by a group of order two, the
+square of an element is the value of a quadratic form on {lean}`V` at its image. -/
 theorem exists_quadraticForm_mul_self_eq :
     ∃ Q : QuadraticForm (ZMod 2) V, ∀ X : E, X * X = S.inl (ofAdd (Q (S.rightHom X).toAdd)) := by
   obtain ⟨B, ⟨F⟩⟩ := S.exists_bilinearFactorSet S.range_inl_le_center_of_subsingleton_mulAut
@@ -264,9 +272,10 @@ theorem exists_quadraticForm_mul_self_eq :
 
 variable {S} {Q : QuadraticForm (ZMod 2) V}
 
-/-- **Recognition of a Heisenberg group by its squaring form**: an extension of a
-finite-dimensional vector space over `ZMod 2` by a group of order two, with squaring form `Q`, is
-equivalent to the extension of a bilinear form `B` exactly when `Q` is the diagonal of `B`. -/
+/-- *Recognition of a Heisenberg group by its squaring form*: an extension of a finite-dimensional
+vector space over {lean}`ZMod 2` by a group of order two, with squaring form {lean}`Q`, is
+equivalent to the extension of a bilinear form {lean}`B` exactly when {lean}`Q` is the diagonal of
+{lean}`B`. -/
 theorem nonempty_bilinearFactorSet_equiv_iff_toQuadraticMap_eq
     (hQ : ∀ X : E, X * X = S.inl (ofAdd (Q (S.rightHom X).toAdd)))
     {B : LinearMap.BilinForm (ZMod 2) V} :
@@ -277,9 +286,9 @@ theorem nonempty_bilinearFactorSet_equiv_iff_toQuadraticMap_eq
     (h.trans (toQuadraticMap_eq_of_equiv F hQ).symm)
   exact ⟨F'.trans F⟩
 
-/-- **The squaring form determines the extension**: an extension of a finite-dimensional vector
-space over `ZMod 2` by a group of order two, with squaring form `Q`, is equivalent to another such
-extension exactly when the latter has squaring form `Q` as well. -/
+/-- *The squaring form determines the extension*: an extension of a finite-dimensional vector space
+over {lean}`ZMod 2` by a group of order two, with squaring form {lean}`Q`, is equivalent to another
+such extension exactly when the latter has squaring form {lean}`Q` as well. -/
 theorem nonempty_equiv_iff_mul_self_eq
     (hQ : ∀ X : E, X * X = S.inl (ofAdd (Q (S.rightHom X).toAdd))) {E' : Type*} [Group E']
     {S' : GroupExtension (Multiplicative (ZMod 2)) E' (Multiplicative V)} :
@@ -293,10 +302,10 @@ theorem nonempty_equiv_iff_mul_self_eq
     obtain ⟨F'⟩ := (nonempty_bilinearFactorSet_equiv_iff_toQuadraticMap_eq hQ').mpr rfl
     exact ⟨F.symm.trans F'⟩
 
-/-- **The automorphisms of an extension by a group of order two induce the orthogonal group of
-its squaring form**: for an extension of a finite-dimensional vector space `V` over `ZMod 2` by a
-group of order two, with squaring form `Q`, a linear automorphism `γ` of `V` is induced by an
-automorphism of the extension exactly when `γ` preserves `Q`. -/
+/-- *The automorphisms of an extension by a group of order two induce the orthogonal group of its
+squaring form*: for an extension of a finite-dimensional vector space {lean}`V` over {lean}`ZMod 2`
+by a group of order two, with squaring form {lean}`Q`, a linear automorphism {lean}`γ` of {lean}`V`
+is induced by an automorphism of the extension exactly when {lean}`γ` preserves {lean}`Q`. -/
 theorem exists_mulAut_rightHom_eq_iff_mem_orthogonalGroup
     (hQ : ∀ X : E, X * X = S.inl (ofAdd (Q (S.rightHom X).toAdd))) (γ : V ≃ₗ[ZMod 2] V) :
     (∃ α : MulAut E, ∀ X, S.rightHom (α X) = ofAdd (γ (S.rightHom X).toAdd)) ↔

@@ -8,35 +8,38 @@ module
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeC.Basic
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.Assembly
 public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character pullback of the type-C Steinberg map
 
 The standard symplectic carrier uses fundamental-weight coordinates for its torus. On these
-coordinates the represented Frobenius raises each parameter to the field order `q`, so its
-character pullback is multiplication by `q`. This file identifies that pullback with the
+coordinates the represented Frobenius raises each parameter to the field order $`q`, so its
+character pullback is multiplication by $`q`. This file identifies that pullback with the
 uniform datum Steinberg map for every validated type-C index. This family is untwisted: its
 native diagram permutation is the identity, so the datum Steinberg map equals the datum Frobenius.
 
-The torus is `TauCeti.TypeCLieIndex.weightTorus`, using the index's own numbered rank rather than
-the predecessor rank parameter of the symplectic carrier. No identification with a canonical
+The torus is {name}`TauCeti.TypeCLieIndex.weightTorus`, using the index's own numbered rank rather
+than the predecessor rank parameter of the symplectic carrier. No identification with a canonical
 Chevalley–Demazure carrier is asserted here.
 
 ## Main results
 
-* `TauCeti.TypeCLieIndex.isCharacterMap_frobenius`: the represented Frobenius has the
+* {forward}`TauCeti.TypeCLieIndex.isCharacterMap_frobenius`: the represented Frobenius has the
   uniform native datum Frobenius map as character map.
-* `TauCeti.TypeCLieIndex.isCharacterMap_steinberg`: the represented Steinberg map has the
+* {forward}`TauCeti.TypeCLieIndex.isCharacterMap_steinberg`: the represented Steinberg map has the
   uniform native datum Steinberg map as character map.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
 
 The character-map comparison follows the existing Geck-carrier comparison in
-`TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.CharacterMap`, using the standard symplectic
-torus and Frobenius equations instead of the adjoint representation.
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.CharacterMap`, using the standard
+symplectic torus and Frobenius equations instead of the adjoint representation.
 -/
 
 public section

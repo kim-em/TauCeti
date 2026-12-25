@@ -8,27 +8,31 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Dual.Basic
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.FieldTheory.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euclidean duals of linear codes
 
-A linear code on a finite coordinate type is a submodule of the corresponding function space.
-Its Euclidean dual consists of the words whose dot product with every codeword vanishes. This
-file gives that construction its order-theoretic API: Euclidean duality is a Galois connection
-with the order dual (`Submodule.euclideanDual_gc`), and over a field it is an inclusion-reversing
-involution (`Submodule.euclideanDualOrderIso`). The dimensions of a code and its dual add to the
-number of coordinates, and over a finite field their cardinalities multiply to the cardinality of
-the whole word space; in particular, the Euclidean dual of a hyperplane is spanned by any nonzero
-orthogonal vector (`Submodule.euclideanDual_eq_span_singleton`), which cuts out the hyperplane by a
-single dot-product equation (`Submodule.mem_iff_dotProduct_eq_zero_of_finrank_add_one`).
+A linear code on a finite coordinate type is a submodule of the corresponding function space. Its
+Euclidean dual consists of the words whose dot product with every codeword vanishes. This file gives
+that construction its order-theoretic API: Euclidean duality is a Galois connection with the order
+dual ({forward}`Submodule.euclideanDual_gc`), and over a field it is an inclusion-reversing
+involution ({forward}`Submodule.euclideanDualOrderIso`). The dimensions of a code and its dual add
+to the number of coordinates, and over a finite field their cardinalities multiply to the
+cardinality of the whole word space; in particular, the Euclidean dual of a hyperplane is spanned by
+any nonzero orthogonal vector ({forward}`Submodule.euclideanDual_eq_span_singleton`), which cuts out
+the hyperplane by a single dot-product equation
+({forward}`Submodule.mem_iff_dotProduct_eq_zero_of_finrank_add_one`).
 
-A code is self-orthogonal when it lies in its Euclidean dual and self-dual when it equals it.
-These are predicates on the code itself rather than a new bundled type, so the full `Submodule`
-API stays available. Over a field, a self-orthogonal code has at most half the ambient dimension,
-with equality exactly for self-dual codes.
+A code is self-orthogonal when it lies in its Euclidean dual and self-dual when it equals it. These
+are predicates on the code itself rather than a new bundled type, so the full {name}`Submodule` API
+stays available. Over a field, a self-orthogonal code has at most half the ambient dimension, with
+equality exactly for self-dual codes.
 
 The dot-product convention and the resulting Euclidean dual follow Huffman and Pless,
-*Fundamentals of Error-Correcting Codes*, §§1.2–1.4.
+_Fundamentals of Error-Correcting Codes_, §§1.2–1.4.
 -/
 
 public section
@@ -52,7 +56,7 @@ theorem mem_euclideanDual {C : _root_.Submodule R (ι → R)} {y : ι → R} :
   simp only [euclideanDual, LinearMap.BilinForm.mem_orthogonal_iff,
     dotProductBilin_apply_apply]
 
-/-- The Euclidean dual is the orthogonal complement `orthogonalBilin` for the dot-product
+/-- The Euclidean dual is the orthogonal complement {name}`orthogonalBilin` for the dot-product
 bilinear form. -/
 theorem euclideanDual_eq_orthogonalBilin (C : _root_.Submodule R (ι → R)) :
     euclideanDual C = C.orthogonalBilin (dotProductBilin R R) := by
@@ -115,14 +119,14 @@ theorem euclideanDual_sup (C D : Submodule R (ι → R)) :
     euclideanDual (C ⊔ D) = euclideanDual C ⊓ euclideanDual D :=
   (euclideanDual_gc R ι).l_sup
 
-/-! ### Self-orthogonal and self-dual codes -/
+/-! ## Self-orthogonal and self-dual codes -/
 
-/-- A linear code is *self-orthogonal* when it is contained in its Euclidean dual, that is, when
+/-- A linear code is _self-orthogonal_ when it is contained in its Euclidean dual, that is, when
 any two of its codewords have zero dot product. -/
 def IsSelfOrthogonal (C : Submodule R (ι → R)) : Prop :=
   C ≤ euclideanDual C
 
-/-- A linear code is *self-dual* when it equals its Euclidean dual. -/
+/-- A linear code is _self-dual_ when it equals its Euclidean dual. -/
 def IsSelfDual (C : Submodule R (ι → R)) : Prop :=
   C = euclideanDual C
 
@@ -275,15 +279,15 @@ theorem natCard_mul_natCard_euclideanDual (C : Submodule K (ι → K)) :
     _ = Nat.card K ^ Fintype.card ι := by
       rw [← pow_add, finrank_add_finrank_euclideanDual]
 
-/-- A self-dual code over a field with `q` elements has `q^(n/2)` words, where `n` is its
+/-- A self-dual code over a field with $`q` elements has $`q^{n/2}` words, where $`n` is its
 length. -/
 theorem IsSelfDual.natCard_eq {C : Submodule K (ι → K)} (hC : IsSelfDual C) :
     Nat.card C = Nat.card K ^ (Fintype.card ι / 2) := by
   rw [Module.natCard_eq_pow_finrank (K := K), ← hC.two_mul_finrank_eq_card,
     Nat.mul_div_cancel_left _ two_pos]
 
-/-- The Euclidean dual of a hyperplane in `ι → K` is spanned by any nonzero vector orthogonal to
-every vector in the hyperplane. -/
+/-- The Euclidean dual of a hyperplane in $`\iota \to K` is spanned by any nonzero vector orthogonal
+to every vector in the hyperplane. -/
 theorem euclideanDual_eq_span_singleton {C : Submodule K (ι → K)}
     (hC : finrank K C + 1 = Fintype.card ι) {a : ι → K} (ha : a ≠ 0)
     (hCa : ∀ x ∈ C, x ⬝ᵥ a = 0) : euclideanDual C = K ∙ a := by
@@ -292,8 +296,8 @@ theorem euclideanDual_eq_span_singleton {C : Submodule K (ι → K)}
     omega
   exact eq_span_singleton_of_mem_of_finrank_eq_one hdim (mem_euclideanDual.mpr hCa) ha
 
-/-- A hyperplane in `ι → K` consists of the vectors having dot product zero with any fixed nonzero
-vector orthogonal to it. -/
+/-- A hyperplane in $`\iota \to K` consists of the vectors having dot product zero with any fixed
+nonzero vector orthogonal to it. -/
 theorem mem_iff_dotProduct_eq_zero_of_finrank_add_one {C : Submodule K (ι → K)}
     (hC : finrank K C + 1 = Fintype.card ι) {a : ι → K} (ha : a ≠ 0)
     (hCa : ∀ x ∈ C, x ⬝ᵥ a = 0) {x : ι → K} :
@@ -301,8 +305,8 @@ theorem mem_iff_dotProduct_eq_zero_of_finrank_add_one {C : Submodule K (ι → K
   conv_lhs => rw [← euclideanDual_euclideanDual C, euclideanDual_eq_span_singleton hC ha hCa]
   simp [dotProduct_comm]
 
-/-- Any vector orthogonal to a hyperplane in `ι → K` is a scalar multiple of any fixed nonzero
-vector orthogonal to it. -/
+/-- Any vector orthogonal to a hyperplane in $`\iota \to K` is a scalar multiple of any fixed
+nonzero vector orthogonal to it. -/
 theorem exists_smul_eq_of_forall_dotProduct_eq_zero {C : Submodule K (ι → K)}
     (hC : finrank K C + 1 = Fintype.card ι) {a b : ι → K} (ha : a ≠ 0)
     (hCa : ∀ x ∈ C, x ⬝ᵥ a = 0) (hCb : ∀ x ∈ C, x ⬝ᵥ b = 0) :

@@ -10,11 +10,14 @@ public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import TauCeti.LinearAlgebra.Matrix.Triangular
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # The Heisenberg group in the special linear group
 
-The standard upper unitriangular realization of the Heisenberg group has determinant one.
-Its lift to `SL₃` lets subgroups defined in Heisenberg coordinates be used as matrix root groups.
+The standard upper unitriangular realization of the Heisenberg group has determinant one. Its lift
+to $`\operatorname{SL}_3` lets subgroups defined in Heisenberg coordinates be used as matrix root
+groups.
 -/
 
 public section
@@ -59,7 +62,7 @@ end MatrixRealization
 
 variable {R : Type*} [CommRing R]
 
-/-- The upper unitriangular realization of the Heisenberg group in `SL₃`. -/
+/-- The upper unitriangular realization of the Heisenberg group in $`\operatorname{SL}_3`. -/
 def toSpecialLinear : HeisenbergGroup R →* Matrix.SpecialLinearGroup (Fin 3) R where
   toFun a := ⟨toMatrix a, by simp [toMatrix_apply, Matrix.det_fin_three]⟩
   map_one' := Subtype.ext (map_one toMatrix)

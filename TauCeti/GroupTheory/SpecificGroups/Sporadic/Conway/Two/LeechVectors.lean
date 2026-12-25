@@ -10,32 +10,40 @@ public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Two.Basic
 import TauCeti.Data.Int.Digits
 import TauCeti.GroupTheory.GroupAction.Primitive.Basic
 import TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Two.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The permutation model of `Co₂` acting on the Leech lattice
+# The permutation model of $`\mathrm{Co}_2` acting on the Leech lattice
 
-Let `v = (2, 2, 0, …, 0)`, a minimal vector of the Leech lattice `Λ`. Conway's second group is,
-by its original definition, the stabilizer of `v` in the isometry group `Co₀` of `Λ`, and it
-permutes the `2300` pairs `{w, v - w}` of minimal vectors of `Λ` with sum `v`. This file connects
-the permutation model `TauCeti.Sporadic.Co2` on `2300` points with the lattice along these lines.
-It gives
+Let $`v = (2, 2, 0, \ldots, 0)`, a minimal vector of the Leech lattice $`\Lambda`. Conway's second
+group is, by its original definition, the stabilizer of $`v` in the isometry group $`\mathrm{Co}_0`
+of $`\Lambda`, and it permutes the $`2300` pairs $`\{w, v - w\}` of minimal vectors of $`\Lambda`
+with sum $`v`. This file connects the permutation model {name}`TauCeti.Sporadic.Co2` on $`2300`
+points with the lattice along these lines. It gives
 
-* two isometries `Co2.leechIsometryA` and `Co2.leechIsometryB` of `Λ` that fix `v`, and
-* a family `Co2.leechVector` of `2300` vectors of the ambient space, indexed by the points of the
-  model,
+* two isometries {forward (full := TauCeti.Sporadic.Co2.leechIsometryA)}`Co2.leechIsometryA` and
+  {forward (full := TauCeti.Sporadic.Co2.leechIsometryB)}`Co2.leechIsometryB` of $`\Lambda` that fix
+  $`v`, and
+* a family {forward (full := TauCeti.Sporadic.Co2.leechVector)}`Co2.leechVector` of $`2300` vectors
+  of the ambient space, indexed by the points of the model,
 
-such that the two isometries permute the vectors up to sign in the way the generators `Co2.a`
-and `Co2.b` of the model permute the points: `leechIsometryA (leechVector k)` is
-`leechVector (a k)` or its negative, and likewise for `b`. Vectors of distinct points are neither
-equal nor opposite, so the pairs `±leechVector k` are `2300` objects permuted by the two
-isometries as the points are permuted by the generators.
+such that the two isometries permute the vectors up to sign in the way the generators
+{name (full := TauCeti.Sporadic.Co2.a)}`Co2.a` and {name (full := TauCeti.Sporadic.Co2.b)}`Co2.b` of
+the model permute the points:
+{forward_lean (ns := TauCeti.Sporadic.Co2)}`leechIsometryA (leechVector k)` is
+{forward_lean (ns := TauCeti.Sporadic.Co2)}`leechVector (a k)` or its negative, and likewise for
+$`b`. Vectors of distinct points are neither equal nor opposite, so the pairs
+$`\pm\operatorname{leechVector}(k)` are $`2300` objects permuted by the two isometries as the points
+are permuted by the generators.
 
 ## The data
 
-Each isometry is the product `ξ ξ' ε π` of two of Conway's sextet isometries
-(`TauCeti.Sporadic.Co0.sextetIsometry`), the sign change on a Golay codeword and a coordinate
+Each isometry is the product $`\xi \xi' \varepsilon \pi` of two of Conway's sextet isometries
+({name}`TauCeti.Sporadic.Co0.sextetIsometry`), the sign change on a Golay codeword and a coordinate
 permutation by an automorphism of the Golay code. The vectors were computed as the differences
-`w - (v - w)` of the two members of the pairs above, in one of the two orders, numbered by an
+$`w - (v - w)` of the two members of the pairs above, in one of the two orders, numbered by an
 isomorphism between an orbital graph of the model and the corresponding graph on the pairs; the
 isometries were found from the permutations they have to induce on these pairs. None of this is
 needed for the proofs, which only use the properties stated above.
@@ -43,42 +51,44 @@ needed for the proofs, which only use the properties stated above.
 ## The verification
 
 Four times each isometry has an integer matrix with small entries, which the kernel computes by
-evaluating the four factors on the coordinate vectors. The vectors have integer coordinates
-between `-4` and `3`, stored in a table. That the image of the vector of the
-point `k` is, up to sign, the vector of the image of `k` is then a statement about integer
-vectors, and the kernel checks it for all `k` after packing each vector `c` into the single
-integer `∑ i, c i * 4096 ^ i`; signed digits of absolute value below `4096` determine the integer
-(`Int.sum_mul_eq_mul_of_sum_mul_sum_range_mul_pow_eq`).
+evaluating the four factors on the coordinate vectors. The vectors have integer coordinates between
+$`-4` and $`3`, stored in a table. That the image of the vector of the point $`k` is, up to sign,
+the vector of the image of $`k` is then a statement about integer vectors, and the kernel checks it
+for all $`k` after packing each vector $`c` into the single integer $`\sum_i c(i) \cdot 4096^i`;
+signed digits of absolute value below $`4096` determine the integer
+({name}`Int.sum_mul_eq_mul_of_sum_mul_sum_range_mul_pow_eq`).
 
 That vectors of distinct points are neither equal nor opposite needs no computation beyond one
 coordinate: being equal or opposite is an equivalence relation on the points that the generators
-of the model preserve, the model is primitive, and the vectors of the points `0` and `1` are
+of the model preserve, the model is primitive, and the vectors of the points $`0` and $`1` are
 neither equal nor opposite.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Co2.fixedVector`: the minimal vector `(2, 2, 0, …, 0)` of the Leech lattice.
-* `TauCeti.Sporadic.Co2.leechIsometryA`, `TauCeti.Sporadic.Co2.leechIsometryB`: the two
-  isometries.
-* `TauCeti.Sporadic.Co2.leechVector`: the `2300` vectors.
-* `TauCeti.Sporadic.Co2.matrixA`, `TauCeti.Sporadic.Co2.matrixB`: four times the matrices of the
-  two isometries, with `TauCeti.Sporadic.Co2.leechIsometryA_apply_single` and
-  `TauCeti.Sporadic.Co2.leechIsometryB_apply_single` the evaluation of the isometries on the
-  coordinate vectors.
-* `TauCeti.Sporadic.Co2.leechIsometryA_apply_fixedVector`,
-  `TauCeti.Sporadic.Co2.leechIsometryB_apply_fixedVector`: the isometries fix `(2, 2, 0, …, 0)`.
-* `TauCeti.Sporadic.Co2.leechIsometryA_apply_leechVector`,
-  `TauCeti.Sporadic.Co2.leechIsometryB_apply_leechVector`: they permute the vectors up to sign as
-  the generators of the model permute the points.
-* `TauCeti.Sporadic.Co2.leechVector_eq_or_eq_neg_iff`: vectors of distinct points are neither
-  equal nor opposite.
+* {forward}`TauCeti.Sporadic.Co2.fixedVector`: the minimal vector $`(2, 2, 0, \ldots, 0)` of the
+  Leech lattice.
+* {forward}`TauCeti.Sporadic.Co2.leechIsometryA`, {forward}`TauCeti.Sporadic.Co2.leechIsometryB`:
+  the two isometries.
+* {forward}`TauCeti.Sporadic.Co2.leechVector`: the $`2300` vectors.
+* {forward}`TauCeti.Sporadic.Co2.matrixA`, {forward}`TauCeti.Sporadic.Co2.matrixB`: four times the
+  matrices of the two isometries, with {forward}`TauCeti.Sporadic.Co2.leechIsometryA_apply_single`
+  and {forward}`TauCeti.Sporadic.Co2.leechIsometryB_apply_single` the evaluation of the isometries
+  on the coordinate vectors.
+* {forward}`TauCeti.Sporadic.Co2.leechIsometryA_apply_fixedVector`,
+  {forward}`TauCeti.Sporadic.Co2.leechIsometryB_apply_fixedVector`: the isometries fix
+  $`(2, 2, 0, \ldots, 0)`.
+* {forward}`TauCeti.Sporadic.Co2.leechIsometryA_apply_leechVector`,
+  {forward}`TauCeti.Sporadic.Co2.leechIsometryB_apply_leechVector`: they permute the vectors up to
+  sign as the generators of the model permute the points.
+* {forward}`TauCeti.Sporadic.Co2.leechVector_eq_or_eq_neg_iff`: vectors of distinct points are
+  neither equal nor opposite.
 
 ## References
 
-* J. H. Conway, *A group of order 8,315,553,613,086,720,000*, Bull. London Math. Soc. **1**
+* J. H. Conway, _A group of order 8,315,553,613,086,720,000_, Bull. London Math. Soc. *1*
   (1969), 79–88.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 10, §3.3.
-* R. A. Wilson, *The Finite Simple Groups*, §5.4.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 10, §3.3.
+* R. A. Wilson, _The Finite Simple Groups_, §5.4.
 -/
 
 public section
@@ -91,26 +101,26 @@ noncomputable section
 
 /-! ### The fixed vector -/
 
-/-- **The fixed vector** `(2, 2, 0, …, 0)`, a minimal vector of the Leech lattice. The two
-isometries `Co2.leechIsometryA` and `Co2.leechIsometryB` fix it. -/
+/-- *The fixed vector* $`(2, 2, 0, \ldots, 0)`, a minimal vector of the Leech lattice. The two
+isometries {forward}`Co2.leechIsometryA` and {forward}`Co2.leechIsometryB` fix it. -/
 def fixedVector : leechLattice :=
   ⟨fun k ↦ (leechPairVector 0 1 1 1 k : ℚ) / 2, (leechPairVector_mem (by decide) 1 1).1⟩
 
-/-- The fixed vector is `2 e₀ + 2 e₁`. -/
+/-- The fixed vector is $`2 e_0 + 2 e_1`. -/
 theorem coe_fixedVector :
     (fixedVector : Fin 24 → ℚ) = (2 : ℚ) • (Pi.single 0 1 + Pi.single 1 1) := by
   funext k
   rw [fixedVector]
   by_cases hk : k = 0 <;> by_cases hk' : k = 1 <;> norm_num [leechPairVector_apply, hk, hk']
 
-/-- The inner product of the fixed vector `(2, 2, 0, …, 0)` with a vector `y` is the sum of the
-first two coordinates of `y`. -/
+/-- The inner product of the fixed vector $`(2, 2, 0, \ldots, 0)` with a vector {lean}`y` is the sum
+of the first two coordinates of {lean}`y`. -/
 theorem leechLattice_form_fixedVector (y : Fin 24 → ℚ) :
     leechLattice.form (fixedVector : Fin 24 → ℚ) y = y 0 + y 1 := by
   rw [fixedVector, leechLattice_form_leechPairVector_div_two (by decide)]
   simp
 
-/-- The fixed vector has norm `4`: it is a minimal vector of the Leech lattice. -/
+/-- The fixed vector has norm $`4`: it is a minimal vector of the Leech lattice. -/
 theorem fixedVector_mem_vectorsOfNorm : fixedVector ∈ leechLattice.vectorsOfNorm 4 := by
   have h01 : (0 : Fin 24) ≠ 1 := by decide
   obtain ⟨v, hv, hve⟩ := leechPairVector_mem_image_vectorsOfNorm h01 1 1
@@ -121,13 +131,13 @@ theorem fixedVector_mem_vectorsOfNorm : fixedVector ∈ leechLattice.vectorsOfNo
 
 /-! ### Integer vectors as signed digits -/
 
-/-- The integer with the signed digits `x 0, …, x 23` in base `4096`. -/
+/-- The integer with the signed digits $`x 0, \ldots, x 23` in base $`4096`. -/
 private def pack (x : ℕ → ℤ) : ℤ :=
   ∑ i ∈ Finset.range 24, x i * 4096 ^ i
 
-/-- An isometry `g` of the Leech lattice for which `4 g` has the integer matrix `m` maps an
-integer vector `x` to `s / 4` times an integer vector `y` as soon as the packed product of `m`
-and `x` is `s` times the packed vector `y`. -/
+/-- An isometry {lean}`g` of the Leech lattice for which $`4 g` has the integer matrix {lean}`m`
+maps an integer vector {lean}`x` to $`s / 4` times an integer vector {lean}`y` as soon as the packed
+product of {lean}`m` and {lean}`x` is {lean}`s` times the packed vector {lean}`y`. -/
 private theorem apply_intCast_eq_of_sum_mul_pack_eq {g : Co0} {m : ℕ → ℕ → ℤ} {x y : ℕ → ℤ}
     {s : ℤ} (hg : ∀ j i : Fin 24, g (Pi.single j 1) i = (m j i : ℚ) / 4)
     (hm : ∀ j i, |m j i| ≤ 4) (hx : ∀ j, |x j| ≤ 4) (hy : ∀ i, |y i| ≤ 4) (hs : |s| ≤ 4)
@@ -154,7 +164,7 @@ tetrads. -/
 private def sextetA₁ : Fin 24 → Fin 6 :=
   ![0, 0, 1, 2, 3, 2, 3, 2, 1, 3, 1, 4, 5, 2, 4, 5, 3, 4, 4, 5, 0, 0, 1, 5]
 
-/-- The labelling `sextetA₁` is a sextet of the Golay code. -/
+/-- The labelling {name}`sextetA₁` is a sextet of the Golay code. -/
 private theorem isSextet_sextetA₁ : IsSextet sextetA₁ := by
   decide +kernel
 
@@ -162,7 +172,7 @@ private theorem isSextet_sextetA₁ : IsSextet sextetA₁ := by
 private def sextetA₂ : Fin 24 → Fin 6 :=
   ![0, 1, 2, 0, 2, 1, 0, 3, 4, 2, 3, 4, 2, 3, 4, 3, 1, 1, 0, 4, 5, 5, 5, 5]
 
-/-- The labelling `sextetA₂` is a sextet of the Golay code. -/
+/-- The labelling {name}`sextetA₂` is a sextet of the Golay code. -/
 private theorem isSextet_sextetA₂ : IsSextet sextetA₂ := by
   decide +kernel
 
@@ -170,7 +180,7 @@ private theorem isSextet_sextetA₂ : IsSextet sextetA₂ := by
 private def signsA : Fin 24 → ZMod 2 :=
   ![1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1]
 
-/-- The word `signsA` is a Golay codeword: it satisfies the parity checks of the code. -/
+/-- The word {name}`signsA` is a Golay codeword: it satisfies the parity checks of the code. -/
 private theorem signsA_mem : signsA ∈ BinaryGolay.code := by
   rw [← checkedBy_generator, Matrix.mem_checkedBy_iff, generator_def, funext₂ block_apply]
   decide +kernel
@@ -182,24 +192,24 @@ private def permA : Equiv.Perm (Fin 24) where
   left_inv := by decide
   right_inv := by decide
 
-/-- The permutation `permA` preserves the Golay code. -/
+/-- The permutation {name}`permA` preserves the Golay code. -/
 private theorem permA_mem :
     permA ∈ AdditiveCode.permutationAut BinaryGolay.code.toAddSubgroup := by
   decide +kernel
 
-/-- **The isometry of the Leech lattice realizing `Co2.a`**: the product of two of Conway's
+/-- *The isometry of the Leech lattice realizing {name}`Co2.a`*: the product of two of Conway's
 sextet isometries, the sign change on a Golay codeword and a coordinate permutation. It fixes
-`Co2.fixedVector` (`Co2.leechIsometryA_apply_fixedVector`) and permutes the vectors
-`Co2.leechVector k` up to sign as `Co2.a` permutes the points `k`
-(`Co2.leechIsometryA_apply_leechVector`). -/
+{name}`Co2.fixedVector` ({forward}`Co2.leechIsometryA_apply_fixedVector`) and permutes the vectors
+{forward_lean}`Co2.leechVector k` up to sign as {name}`Co2.a` permutes the points $`k`
+({forward}`Co2.leechIsometryA_apply_leechVector`). -/
 def leechIsometryA : Co0 :=
   sextetIsometry isSextet_sextetA₁ 0 * sextetIsometry isSextet_sextetA₂ 0 *
     signChangeHom (Multiplicative.ofAdd ⟨signsA, signsA_mem⟩) *
     coordPermHom ⟨permA, permA_mem⟩
 
-/-- The matrix of `4 • leechIsometryA`, packed: field `24 * j + i` of width `3` is the
-coordinate `i` of the image of `4 eⱼ`, plus `4`. The body is exposed because the exposed body of
-`Co2.matrixA` reads it. -/
+/-- The matrix of $`4` times {name}`Co2.leechIsometryA`, packed: field $`24 \cdot j + i` of width
+$`3` is the coordinate $`i` of the image of $`4 e_j`, plus $`4`. The body is exposed because the
+exposed body of {forward}`Co2.matrixA` reads it. -/
 @[expose] def matrixATable : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x64b64b24b239559268e4764724b238e5914564ae47b4b258e59248e4ae4724723965924976764b24b258e39248f6,
@@ -208,20 +218,21 @@ coordinate `i` of the image of `4 eⱼ`, plus `4`. The body is exposed because t
      0x2cb5db1d764bb4723963924964b727247238e39248e492d95d95cb1c6eb71d92d8ed96cb2caed72b6e4724b33963,
      0x000000000000000000000000000091b8ed95cb2c6ddb1db64b24b239759228e4b567247238e39248e492d95b96cb]
 
-/-- **Four times the matrix of `Co2.leechIsometryA`**: `matrixA j i` is the coordinate `i` of the
-image of `4 eⱼ` (`Co2.leechIsometryA_apply_single`), an integer read from `Co2.matrixATable`.
-The body is exposed so that importing modules can compute with the matrix. -/
+/-- *Four times the matrix of {name}`Co2.leechIsometryA`*: {lean}`matrixA j i` is the coordinate
+{lean}`i` of the image of $`4 e_j` ({forward}`Co2.leechIsometryA_apply_single`), an integer read
+from {name}`Co2.matrixATable`. The body is exposed so that importing modules can compute with the
+matrix. -/
 @[expose] def matrixA (j i : ℕ) : ℤ :=
   (Nat.readField 3 matrixATable (24 * j + i) : ℤ) - 4
 
-/-- The entries of `matrixA` have absolute value at most `4`. -/
+/-- The entries of {name}`matrixA` have absolute value at most $`4`. -/
 private theorem abs_matrixA_le (j i : ℕ) : |matrixA j i| ≤ 4 := by
   rw [matrixA, Nat.readField_eq_bitField]
   exact Nat.abs_bitField_sub_le (by norm_num) _ _
 
-/-- **The matrix of `Co2.leechIsometryA`**: the coordinate `i` of the image of the coordinate
-vector `eⱼ` is `matrixA j i / 4`. The kernel evaluates the four factors of the isometry on the
-coordinate vectors. -/
+/-- *The matrix of {name}`Co2.leechIsometryA`*: the coordinate {lean}`i` of the image of the
+coordinate vector $`e_j` is {lean}`matrixA j i / 4`. The kernel evaluates the four factors of the
+isometry on the coordinate vectors. -/
 theorem leechIsometryA_apply_single (j i : Fin 24) :
     leechIsometryA (Pi.single j 1) i = (matrixA j i : ℚ) / 4 := by
   revert j i
@@ -229,7 +240,7 @@ theorem leechIsometryA_apply_single (j i : Fin 24) :
     coordPermHom_apply]
   decide +kernel
 
-/-- The isometry `Co2.leechIsometryA` fixes the minimal vector `(2, 2, 0, …, 0)`. -/
+/-- The isometry {name}`Co2.leechIsometryA` fixes the minimal vector $`(2, 2, 0, \ldots, 0)`. -/
 @[simp]
 theorem leechIsometryA_apply_fixedVector :
     leechIsometryA (fixedVector : Fin 24 → ℚ) = fixedVector := by
@@ -245,7 +256,7 @@ tetrads. -/
 private def sextetB₁ : Fin 24 → Fin 6 :=
   ![0, 0, 1, 2, 3, 0, 4, 2, 4, 5, 5, 1, 3, 2, 4, 1, 1, 5, 3, 5, 2, 0, 3, 4]
 
-/-- The labelling `sextetB₁` is a sextet of the Golay code. -/
+/-- The labelling {name}`sextetB₁` is a sextet of the Golay code. -/
 private theorem isSextet_sextetB₁ : IsSextet sextetB₁ := by
   decide +kernel
 
@@ -253,7 +264,7 @@ private theorem isSextet_sextetB₁ : IsSextet sextetB₁ := by
 private def sextetB₂ : Fin 24 → Fin 6 :=
   ![0, 1, 2, 3, 4, 4, 1, 1, 5, 3, 2, 1, 5, 0, 0, 2, 0, 4, 3, 5, 3, 4, 2, 5]
 
-/-- The labelling `sextetB₂` is a sextet of the Golay code. -/
+/-- The labelling {name}`sextetB₂` is a sextet of the Golay code. -/
 private theorem isSextet_sextetB₂ : IsSextet sextetB₂ := by
   decide +kernel
 
@@ -261,7 +272,7 @@ private theorem isSextet_sextetB₂ : IsSextet sextetB₂ := by
 private def signsB : Fin 24 → ZMod 2 :=
   ![1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0]
 
-/-- The word `signsB` is a Golay codeword: it satisfies the parity checks of the code. -/
+/-- The word {name}`signsB` is a Golay codeword: it satisfies the parity checks of the code. -/
 private theorem signsB_mem : signsB ∈ BinaryGolay.code := by
   rw [← checkedBy_generator, Matrix.mem_checkedBy_iff, generator_def, funext₂ block_apply]
   decide +kernel
@@ -273,24 +284,24 @@ private def permB : Equiv.Perm (Fin 24) where
   left_inv := by decide
   right_inv := by decide
 
-/-- The permutation `permB` preserves the Golay code. -/
+/-- The permutation {name}`permB` preserves the Golay code. -/
 private theorem permB_mem :
     permB ∈ AdditiveCode.permutationAut BinaryGolay.code.toAddSubgroup := by
   decide +kernel
 
-/-- **The isometry of the Leech lattice realizing `Co2.b`**: the product of two of Conway's
+/-- *The isometry of the Leech lattice realizing {name}`Co2.b`*: the product of two of Conway's
 sextet isometries, the sign change on a Golay codeword and a coordinate permutation. It fixes
-`Co2.fixedVector` (`Co2.leechIsometryB_apply_fixedVector`) and permutes the vectors
-`Co2.leechVector k` up to sign as `Co2.b` permutes the points `k`
-(`Co2.leechIsometryB_apply_leechVector`). -/
+{name}`Co2.fixedVector` ({forward}`Co2.leechIsometryB_apply_fixedVector`) and permutes the vectors
+{forward_lean}`Co2.leechVector k` up to sign as {name}`Co2.b` permutes the points $`k`
+({forward}`Co2.leechIsometryB_apply_leechVector`). -/
 def leechIsometryB : Co0 :=
   sextetIsometry isSextet_sextetB₁ 0 * sextetIsometry isSextet_sextetB₂ 0 *
     signChangeHom (Multiplicative.ofAdd ⟨signsB, signsB_mem⟩) *
     coordPermHom ⟨permB, permB_mem⟩
 
-/-- The matrix of `4 • leechIsometryB`, packed: field `24 * j + i` of width `3` is the
-coordinate `i` of the image of `4 eⱼ`, plus `4`. The body is exposed because the exposed body of
-`Co2.matrixB` reads it. -/
+/-- The matrix of $`4` times {name}`Co2.leechIsometryB`, packed: field $`24 \cdot j + i` of width
+$`3` is the coordinate $`i` of the image of $`4 e_j`, plus $`4`. The body is exposed because the
+exposed body of {forward}`Co2.matrixB` reads it. -/
 @[expose] def matrixBTable : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x24966aec92595c92552472b923b6cb236ec76b964aea9234ec92392496476c9258dc9239368e4adc92396c925936,
@@ -299,20 +310,21 @@ coordinate `i` of the image of `4 eⱼ`, plus `4`. The body is exposed because t
      0x23b5c6eb962aec92595c925d24b2b9256ec72576c6ebb2b92375cb25aec6dd8e4b6c91395c5239248e475a92555c,
      0x0000000000000000000000000000974b5c92596c91392456476c92396e925924964b5c9a38dc9a592471b9236dcb]
 
-/-- **Four times the matrix of `Co2.leechIsometryB`**: `matrixB j i` is the coordinate `i` of the
-image of `4 eⱼ` (`Co2.leechIsometryB_apply_single`), an integer read from `Co2.matrixBTable`.
-The body is exposed so that importing modules can compute with the matrix. -/
+/-- *Four times the matrix of {name}`Co2.leechIsometryB`*: {lean}`matrixB j i` is the coordinate
+{lean}`i` of the image of $`4 e_j` ({forward}`Co2.leechIsometryB_apply_single`), an integer read
+from {name}`Co2.matrixBTable`. The body is exposed so that importing modules can compute with the
+matrix. -/
 @[expose] def matrixB (j i : ℕ) : ℤ :=
   (Nat.readField 3 matrixBTable (24 * j + i) : ℤ) - 4
 
-/-- The entries of `matrixB` have absolute value at most `4`. -/
+/-- The entries of {name}`matrixB` have absolute value at most $`4`. -/
 private theorem abs_matrixB_le (j i : ℕ) : |matrixB j i| ≤ 4 := by
   rw [matrixB, Nat.readField_eq_bitField]
   exact Nat.abs_bitField_sub_le (by norm_num) _ _
 
-/-- **The matrix of `Co2.leechIsometryB`**: the coordinate `i` of the image of the coordinate
-vector `eⱼ` is `matrixB j i / 4`. The kernel evaluates the four factors of the isometry on the
-coordinate vectors. -/
+/-- *The matrix of {name}`Co2.leechIsometryB`*: the coordinate {lean}`i` of the image of the
+coordinate vector $`e_j` is {lean}`matrixB j i / 4`. The kernel evaluates the four factors of the
+isometry on the coordinate vectors. -/
 theorem leechIsometryB_apply_single (j i : Fin 24) :
     leechIsometryB (Pi.single j 1) i = (matrixB j i : ℚ) / 4 := by
   revert j i
@@ -320,7 +332,7 @@ theorem leechIsometryB_apply_single (j i : Fin 24) :
     coordPermHom_apply]
   decide +kernel
 
-/-- The isometry `Co2.leechIsometryB` fixes the minimal vector `(2, 2, 0, …, 0)`. -/
+/-- The isometry {name}`Co2.leechIsometryB` fixes the minimal vector $`(2, 2, 0, \ldots, 0)`. -/
 @[simp]
 theorem leechIsometryB_apply_fixedVector :
     leechIsometryB (fixedVector : Fin 24 → ℚ) = fixedVector := by
@@ -333,7 +345,7 @@ theorem leechIsometryB_apply_fixedVector :
 
 /-! ### The vectors -/
 
-/-- The digits `0, …, 149` in base `2 ^ 368` of the table of the vectors. -/
+/-- The digits $`0, \ldots, 149` in base $`2^{368}` of the table of the vectors. -/
 private def vectorDigits₀ : List ℕ :=
   [0xa4926924ca49249a4ca4926924ca49248a44a4d24924d149225248a49a45245249349269a4924924924924924832,
    0x4ca49249b45229a49249a4924994d269a49248a4934922d24d249348a4934922d245249148a4934926d24d249148,
@@ -486,7 +498,7 @@ private def vectorDigits₀ : List ℕ :=
    0x49a69a49246dbaddaedb6bb5badd924d34d24d24d24d246edaedb6daed76baddd248a45245248a6924b6bb5daeda,
    0xd248a69a4924adb6dd6ebaeb6dd76b924926512924926524924926d32924922d2475daddb5baddb5badd924d26d2]
 
-/-- The digits `150, …, 299` in base `2 ^ 368` of the table of the vectors. -/
+/-- The digits $`150, \ldots, 299` in base $`2^{368}` of the table of the vectors. -/
 private def vectorDigits₁ : List ℕ :=
   [0x5d75daeb6ed76bd249a4524d248a6924b6b6ed6ddadbaed76b924d14d24524d24d24b5d6dd75db5d6dd76b924d22,
    0xbaeb6dbb6d6dd76b924924d22914db49246db6dbaebadd76baddda49245248a4914524addadbb6db5db6dadd6ed7,
@@ -639,7 +651,7 @@ private def vectorDigits₁ : List ℕ :=
    0x49249a49249249265a65249a4924924922da6524d245249349349a4524d24d249349148a4d2475d76b76bb6b6dda,
    0x5249249265249a4932d24924da29248b4924926924ca69249b4924922924926d249a4912d24924926d249a491652]
 
-/-- The digits `300, …, 449` in base `2 ^ 368` of the table of the vectors. -/
+/-- The digits $`300, \ldots, 449` in base $`2^{368}` of the table of the vectors. -/
 private def vectorDigits₂ : List ℕ :=
   [0x22ca6d24d245249349348a4d24d24d249349149a4524da69249b4924926924ca29248b49249229249265249a4936,
    0xdaeb75d6dd6ddb6bb6bb5b6dbb6baddb6b75bb5dadbaddb5b6dbaddaedb5d76b9a49249249264a6d249a49249249,
@@ -792,39 +804,40 @@ private def vectorDigits₂ : List ℕ :=
    0xd76b76dadbb5d6ddb5dadb76bb6bb5b6dd75db6b75daed75b6ddb5db6bb6daebb5b76b75dadbb5bb6d75b76b6dd7,
    0x75bb6baddaed6dbb6bb5badbaebb6badbb6badb76baedadbaddb6b6db6dbadbb5d6ddb6b6dd6db75bb5d75d6ddad]
 
-/-- The table of the `2300` vectors: field `24 * k + i` of width `3` is the coordinate `i` of the
-vector of the point `k`, plus `4`. Its digits in base `2 ^ 368` are listed in three parts. -/
+/-- The table of the $`2300` vectors: field $`24 \cdot k + i` of width $`3` is the coordinate $`i`
+of the vector of the point $`k`, plus $`4`. Its digits in base $`2^{368}` are listed in three parts.
+-/
 private def vectorTable : ℕ :=
   Nat.ofDigits (2 ^ 368) (vectorDigits₀ ++ vectorDigits₁ ++ vectorDigits₂)
 
-/-- The coordinates of the vectors, read from `vectorTable`: `entry k i` is the coordinate `i`
-of the vector of the point `k`. The row of the point is read first, so that the kernel shifts the
-whole table once for each point. -/
+/-- The coordinates of the vectors, read from {name}`vectorTable`: {lean}`entry k i` is the
+coordinate {lean}`i` of the vector of the point {lean}`k`. The row of the point is read first, so
+that the kernel shifts the whole table once for each point. -/
 private def entry (k i : ℕ) : ℤ :=
   (Nat.readField 3 (Nat.readField 72 vectorTable k) i : ℤ) - 4
 
-/-- The coordinates of the vectors have absolute value at most `4`. -/
+/-- The coordinates of the vectors have absolute value at most $`4`. -/
 private theorem abs_entry_le (k i : ℕ) : |entry k i| ≤ 4 := by
   rw [entry, Nat.readField_eq_bitField]
   exact Nat.abs_bitField_sub_le (by norm_num) _ _
 
-/-- **The vectors permuted by the model of `Co₂`**: a family of `2300` integer vectors of the
-ambient space of the Leech lattice, indexed by the points of the model `Co2`. The isometries
-`Co2.leechIsometryA` and `Co2.leechIsometryB` permute them up to sign as `Co2.a` and `Co2.b`
-permute the points (`Co2.leechIsometryA_apply_leechVector`,
-`Co2.leechIsometryB_apply_leechVector`), and the vectors of distinct points are neither equal nor
-opposite (`Co2.leechVector_eq_or_eq_neg_iff`). -/
+/-- *The vectors permuted by the model of $`\mathrm{Co}_2`*: a family of $`2300` integer vectors of
+the ambient space of the Leech lattice, indexed by the points of the model {name}`Co2`. The
+isometries {name}`Co2.leechIsometryA` and {name}`Co2.leechIsometryB` permute them up to sign as
+{name}`Co2.a` and {name}`Co2.b` permute the points ({forward}`Co2.leechIsometryA_apply_leechVector`,
+{forward}`Co2.leechIsometryB_apply_leechVector`), and the vectors of distinct points are neither
+equal nor opposite ({forward}`Co2.leechVector_eq_or_eq_neg_iff`). -/
 def leechVector (k : Fin 2300) : Fin 24 → ℚ :=
   fun i ↦ (entry k i : ℚ)
 
-/-- The coordinates of `leechVector k` are the integers `entry k i`. -/
+/-- The coordinates of {lean}`leechVector k` are the integers $`\operatorname{entry}(k, i)`. -/
 private theorem leechVector_eq (k : Fin 2300) :
     leechVector k = fun i : Fin 24 ↦ (entry k i : ℚ) :=
   rfl
 
-/-- An isometry `g` for which `4 g` has the integer matrix `m` maps the vector of the point `k`
-to plus or minus the vector of the point `l` as soon as the packed product of `m` and the first
-vector is plus or minus four times the packed second vector. -/
+/-- An isometry {lean}`g` for which $`4 g` has the integer matrix {lean}`m` maps the vector of the
+point {lean}`k` to plus or minus the vector of the point {lean}`l` as soon as the packed product of
+{lean}`m` and the first vector is plus or minus four times the packed second vector. -/
 private theorem apply_leechVector_of_sum_mul_pack_eq {g : Co0} {m : ℕ → ℕ → ℤ}
     (hg : ∀ j i : Fin 24, g (Pi.single j 1) i = (m j i : ℚ) / 4) (hm : ∀ j i, |m j i| ≤ 4)
     {k l : Fin 2300}
@@ -841,8 +854,8 @@ private theorem apply_leechVector_of_sum_mul_pack_eq {g : Co0} {m : ℕ → ℕ 
     funext i
     norm_num
 
-/-- The kernel checks that four times `leechIsometryA` maps each vector to plus or minus four
-times the vector of the image point under `Co2.a`, on packed vectors. -/
+/-- The kernel checks that four times {name}`leechIsometryA` maps each vector to plus or minus four
+times the vector of the image point under {name}`Co2.a`, on packed vectors. -/
 private theorem sum_entry_mul_pack_matrixA :
     ∀ k ∈ List.range 2300,
       ∑ j ∈ Finset.range 24, entry k j * pack (matrixA j) =
@@ -851,8 +864,8 @@ private theorem sum_entry_mul_pack_matrixA :
           -4 * pack (entry (a (Fin.ofNat 2300 k))) := by
   decide +kernel
 
-/-- The kernel checks that four times `leechIsometryB` maps each vector to plus or minus four
-times the vector of the image point under `Co2.b`, on packed vectors. -/
+/-- The kernel checks that four times {name}`leechIsometryB` maps each vector to plus or minus four
+times the vector of the image point under {name}`Co2.b`, on packed vectors. -/
 private theorem sum_entry_mul_pack_matrixB :
     ∀ k ∈ List.range 2300,
       ∑ j ∈ Finset.range 24, entry k j * pack (matrixB j) =
@@ -861,7 +874,7 @@ private theorem sum_entry_mul_pack_matrixB :
           -4 * pack (entry (b (Fin.ofNat 2300 k))) := by
   decide +kernel
 
-/-- **The first isometry acts on the vectors as `Co2.a` acts on the points**, up to sign. -/
+/-- *The first isometry acts on the vectors as {name}`Co2.a` acts on the points*, up to sign. -/
 theorem leechIsometryA_apply_leechVector (k : Fin 2300) :
     leechIsometryA (leechVector k) = leechVector (a k) ∨
       leechIsometryA (leechVector k) = -leechVector (a k) := by
@@ -869,7 +882,7 @@ theorem leechIsometryA_apply_leechVector (k : Fin 2300) :
   rw [Fin.ofNat_eq_cast, Fin.cast_val_eq_self] at h
   exact apply_leechVector_of_sum_mul_pack_eq leechIsometryA_apply_single abs_matrixA_le h
 
-/-- **The second isometry acts on the vectors as `Co2.b` acts on the points**, up to sign. -/
+/-- *The second isometry acts on the vectors as {name}`Co2.b` acts on the points*, up to sign. -/
 theorem leechIsometryB_apply_leechVector (k : Fin 2300) :
     leechIsometryB (leechVector k) = leechVector (b k) ∨
       leechIsometryB (leechVector k) = -leechVector (b k) := by
@@ -894,8 +907,8 @@ private theorem pairSet_eq_iff {k l : Fin 2300} :
     · exact Or.inl ⟨h, congrArg Neg.neg h⟩
     · exact Or.inr ⟨h, by rw [h, neg_neg]⟩
 
-/-- An isometry mapping the vector of `k` to plus or minus the vector of `l` maps the pair of `k`
-onto the pair of `l`. -/
+/-- An isometry mapping the vector of {lean}`k` to plus or minus the vector of {lean}`l` maps the
+pair of {lean}`k` onto the pair of {lean}`l`. -/
 private theorem image_pairSet {g : Co0} {k l : Fin 2300}
     (h : g (leechVector k) = leechVector l ∨ g (leechVector k) = -leechVector l) :
     g '' pairSet k = pairSet l := by
@@ -905,7 +918,8 @@ private theorem image_pairSet {g : Co0} {k l : Fin 2300}
   · rw [h, neg_neg, Set.pair_comm]
 
 /-- Having equal or opposite vectors is a relation on the points that the model preserves: its
-generators act on the pairs `±leechVector k` as two injective maps of the ambient space do. -/
+generators act on the pairs $`\pm\operatorname{leechVector}(k)` as two injective maps of the ambient
+space do. -/
 private theorem pairSet_apply_eq_iff {ρ : Equiv.Perm (Fin 2300)} (hρ : ρ ∈ Co2)
     (k l : Fin 2300) : pairSet (ρ k) = pairSet (ρ l) ↔ pairSet k = pairSet l := by
   rw [Co2_def] at hρ
@@ -927,14 +941,14 @@ private theorem pairSet_smul_eq_iff (ρ : Co2) (k l : Fin 2300) :
     pairSet (ρ • k) = pairSet (ρ • l) ↔ pairSet k = pairSet l :=
   pairSet_apply_eq_iff ρ.property k l
 
-/-- The vectors of the points `0` and `1` differ, up to sign, in the coordinate `0`. -/
+/-- The vectors of the points $`0` and $`1` differ, up to sign, in the coordinate $`0`. -/
 private theorem leechVector_one_apply_zero_ne :
     leechVector 1 0 ≠ leechVector 0 0 ∧ leechVector 1 0 ≠ -leechVector 0 0 := by
   decide +kernel
 
-/-- **Vectors of distinct points are neither equal nor opposite.** Having equal or opposite
-vectors is an equivalence relation on the points preserved by the model `Co2`; the model is
-primitive and the relation does not hold between the points `0` and `1`, so it is equality. -/
+/-- *Vectors of distinct points are neither equal nor opposite.* Having equal or opposite
+vectors is an equivalence relation on the points preserved by the model {name}`Co2`; the model is
+primitive and the relation does not hold between the points $`0` and $`1`, so it is equality. -/
 theorem leechVector_eq_or_eq_neg_iff {k l : Fin 2300} :
     leechVector k = leechVector l ∨ leechVector k = -leechVector l ↔ k = l := by
   refine ⟨fun h ↦ ?_, fun h ↦ Or.inl (h ▸ rfl)⟩

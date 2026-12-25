@@ -8,25 +8,30 @@ module
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.CharacterMap
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeA.Basic
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.Assembly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-A Steinberg maps and their root-datum character pullbacks
 
-For both validated type-A families, the represented Steinberg map acts on the full-weight
-standard carrier's torus through the weight map of the native root-datum Steinberg isogeny.
-The untwisted family has pullback `q • id`; the unitary family has `q` times the inverse diagram
-action. Here the chosen diagram permutation is an involution, but the statement retains the
-inverse required by contravariance.
+For both validated type-A families, the represented Steinberg map acts on the full-weight standard
+carrier's torus through the weight map of the native root-datum Steinberg isogeny. The untwisted
+family has pullback $`q \cdot id`; the unitary family has $`q` times the inverse diagram action.
+Here the chosen diagram permutation is an involution, but the statement retains the inverse required
+by contravariance.
 
-`TypeALieIndex.weightTorus` uses the carrier's fundamental-weight coordinates, without changing
-its torus parametrization. The graph and Frobenius character equations are proved separately,
-and `TypeALieIndex.isCharacterMap_steinberg` combines them by contravariant composition. These
-are computations on the represented carrier, not an identification with canonical points.
+{forward (full := TauCeti.TypeALieIndex.weightTorus)}`TypeALieIndex.weightTorus` uses the carrier's
+fundamental-weight coordinates, without changing its torus parametrization. The graph and Frobenius
+character equations are proved separately, and
+{forward (full := TauCeti.TypeALieIndex.isCharacterMap_steinberg)}`TypeALieIndex.isCharacterMap_steinberg`
+combines them by contravariant composition. These are computations on the represented carrier, not
+an identification with canonical points.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 29.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 29.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
 -/
 
 public section

@@ -8,11 +8,13 @@ module
 public import TauCeti.GroupTheory.Sylow.Basic
 public import TauCeti.GroupTheory.Subgroup.Simple
 
+set_option doc.verso true
+
 /-!
 # Sylow-local certificates for simplicity
 
 To cover the prime-order elements of a finite group up to conjugacy, it suffices to cover the
-order-`p` elements of one Sylow `p`-subgroup for each prime divisor `p` of the group order.
+order-$`p` elements of one Sylow $`p`-subgroup for each prime divisor $`p` of the group order.
 Conjugacy here is always conjugacy in the ambient group: distinct classes inside a Sylow
 subgroup may fuse in that group.
 
@@ -23,7 +25,7 @@ Thus neither an enumeration of the ambient group nor a complete conjugacy classi
 needed. Normal-generation proofs can, for example, come from checked straight-line programs.
 
 The underlying group-theoretic inputs are Mathlib's Sylow containment and conjugacy theorems,
-and `IsMulTorsion.isSimpleGroup_of_isConj_of_normalClosure_eq_top`.
+and {name}`IsMulTorsion.isSimpleGroup_of_isConj_of_normalClosure_eq_top`.
 -/
 
 public section
@@ -32,9 +34,9 @@ variable {G : Type*} [Group G] {p : ℕ}
 
 namespace Sylow
 
-/-- A set covers all order-`p` elements up to ambient conjugacy if and only if it covers the
-order-`p` elements of a single Sylow `p`-subgroup. The representatives need not lie in that
-Sylow subgroup. -/
+/-- A set covers all order-{lean}`p` elements up to ambient conjugacy if and only if it covers the
+order-{lean}`p` elements of a single Sylow {lean}`p`-subgroup. The representatives need not lie in
+that Sylow subgroup. -/
 theorem forall_orderOf_eq_exists_isConj_iff [Fact p.Prime] [Finite (Sylow p G)]
     (P : Sylow p G) (s : Set G) :
     (∀ g : G, orderOf g = p → ∃ x ∈ s, IsConj x g) ↔
@@ -51,8 +53,8 @@ end Sylow
 
 namespace Subgroup
 
-/-- A subgroup of the full `p`-part order can be used in place of a bundled Sylow subgroup when
-checking coverage of order-`p` elements up to ambient conjugacy. -/
+/-- A subgroup of the full {lean}`p`-part order can be used in place of a bundled Sylow subgroup
+when checking coverage of order-{lean}`p` elements up to ambient conjugacy. -/
 theorem forall_orderOf_eq_exists_isConj_iff_of_card_eq [Finite G] [Fact p.Prime]
     (P : Subgroup G) (hP : Nat.card P = p ^ (Nat.card G).factorization p) (s : Set G) :
     (∀ g : G, orderOf g = p → ∃ x ∈ s, IsConj x g) ↔
@@ -64,10 +66,10 @@ end Subgroup
 
 namespace TauCeti
 
-/-- **Simplicity from Sylow-local conjugacy coverage and normal generation.** For each prime
-divisor `p` of the order of a nontrivial finite group, choose a subgroup `P p` with order equal
-to the full `p`-part. If its order-`p` elements are covered up to ambient conjugacy by a set `s`
-of elements, each of which generates the whole group as a normal subgroup, the group is simple.
+/-- *Simplicity from Sylow-local conjugacy coverage and normal generation.* For each prime divisor
+$`p` of the order of a nontrivial finite group, choose a subgroup $`P(p)` with order equal to the
+full $`p`-part. If its order-$`p` elements are covered up to ambient conjugacy by a set {lean}`s` of
+elements, each of which generates the whole group as a normal subgroup, the group is simple.
 
 The subgroup orders, local coverage, and normal generation are separate proof obligations.
 In particular, a subgroup with merely a prime-power order need not suffice. -/

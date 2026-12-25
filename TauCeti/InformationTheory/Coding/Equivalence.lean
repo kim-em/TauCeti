@@ -12,12 +12,15 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import TauCeti.InformationTheory.Hamming
 public import TauCeti.InformationTheory.Coding.MinimumDistance.Basic
 public import TauCeti.GroupTheory.Perm.WreathProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomial and permutation equivalences of linear codes
 
-A *monomial* transformation of the coordinate space `ι → R` rescales each coordinate by a unit
-of `R` and then relabels the coordinates along an equivalence of index types; a *permutation*
+A _monomial_ transformation of the coordinate space $`\iota \to R` rescales each coordinate by a
+unit of $`R` and then relabels the coordinates along an equivalence of index types; a _permutation_
 transformation only relabels. Two linear codes — unbundled submodules of coordinate spaces — are
 monomially, respectively permutation, equivalent when such a transformation carries one onto the
 other. These are the transformations preserving all Hamming data of a code, so weights, weight
@@ -25,46 +28,52 @@ distributions, pairwise Hamming distances and minimum distance are invariants of
 equivalence classes.
 
 The coordinate transformations and their ambient monomial and permutation groups are defined
-in `TauCeti.LinearAlgebra.Monomial`. This file develops their Hamming invariants and their
+in {module}`TauCeti.LinearAlgebra.Monomial`. This file develops their Hamming invariants and their
 actions on codes.
 
 ## Main definitions
 
-* `TauCeti.signedEquiv u e`: the monomial equivalence induced by integer signs and a coordinate
-  relabelling, available over every commutative ring.
-* `TauCeti.IsMonomialEquivalent`, `TauCeti.IsPermutationEquivalent`: the two resulting
-  equivalence relations on linear codes.
-* `TauCeti.monomialAut C`: the monomial automorphism group of a code, acting on its codewords.
-* `TauCeti.permutationAut C`: the coordinate-permutation automorphism group of a code.
+* {forward}`TauCeti.signedEquiv` applied to $`u` and $`e`: the monomial equivalence induced by
+  integer signs and a coordinate relabelling, available over every commutative ring.
+* {forward}`TauCeti.IsMonomialEquivalent`, {forward}`TauCeti.IsPermutationEquivalent`: the two
+  resulting equivalence relations on linear codes.
+* {forward}`TauCeti.monomialAut` of $`C`: the monomial automorphism group of a code, acting on its
+  codewords.
+* {forward}`TauCeti.permutationAut` of $`C`: the coordinate-permutation automorphism group of a
+  code.
 
 ## Main statements
 
-* `TauCeti.hammingNorm_monomialEquiv`, `TauCeti.hammingDist_monomialEquiv`: a monomial
-  equivalence preserves Hamming weight and Hamming distance.
-* `TauCeti.hammingNorm_signedEquiv`: so does a signed coordinate change, for Hamming weight.
-* `TauCeti.WreathProduct.smul_eq_signedEquiv`: a signed permutation in `WreathProduct ℤˣ ι` acts
-  on coordinates as the signed coordinate change `TauCeti.signedEquiv`.
-* `TauCeti.IsMonomialEquivalent.finrank_eq`, `TauCeti.IsMonomialEquivalent.card_eq`:
-  monomially equivalent codes have the same dimension and the same number of codewords.
-* `TauCeti.IsPermutationEquivalent.finrank_eq`, `TauCeti.IsPermutationEquivalent.card_eq`: the
-  corresponding invariants for permutation-equivalent codes.
-* `TauCeti.IsMonomialEquivalent.hammingMinDist_eq`,
-  `TauCeti.IsPermutationEquivalent.hammingMinDist_eq`: equivalent codes have the same minimum
-  distance, including under the zero-code convention.
-* `TauCeti.faithfulSMul_permutationAut`: the permutation automorphisms of a code act faithfully
-  on its codewords when the codewords separate the coordinates.
-* `TauCeti.monomialGroup_eq_permutationGroup`,
-  `TauCeti.isMonomialEquivalent_iff_isPermutationEquivalent`,
-  `TauCeti.monomialAut_eq_permutationAut`: over a ring whose only unit is one — the binary field
-  in particular — monomial transformations are exactly coordinate permutations, so the two
+* {forward}`TauCeti.hammingNorm_monomialEquiv`, {forward}`TauCeti.hammingDist_monomialEquiv`: a
+  monomial equivalence preserves Hamming weight and Hamming distance.
+* {forward}`TauCeti.hammingNorm_signedEquiv`: so does a signed coordinate change, for Hamming
+  weight.
+* {forward}`TauCeti.WreathProduct.smul_eq_signedEquiv`: a signed permutation in
+  {forward_lean (ns := TauCeti.WreathProduct)}`WreathProduct ℤˣ ι` acts on coordinates as the signed
+  coordinate change {forward}`TauCeti.signedEquiv`.
+* {forward}`TauCeti.IsMonomialEquivalent.finrank_eq`,
+  {forward}`TauCeti.IsMonomialEquivalent.card_eq`: monomially equivalent codes have the same
+  dimension and the same number of codewords.
+* {forward}`TauCeti.IsPermutationEquivalent.finrank_eq`,
+  {forward}`TauCeti.IsPermutationEquivalent.card_eq`: the corresponding invariants for
+  permutation-equivalent codes.
+* {forward}`TauCeti.IsMonomialEquivalent.hammingMinDist_eq`,
+  {forward}`TauCeti.IsPermutationEquivalent.hammingMinDist_eq`: equivalent codes have the same
+  minimum distance, including under the zero-code convention.
+* {forward}`TauCeti.faithfulSMul_permutationAut`: the permutation automorphisms of a code act
+  faithfully on its codewords when the codewords separate the coordinates.
+* {name}`TauCeti.monomialGroup_eq_permutationGroup`,
+  {forward}`TauCeti.isMonomialEquivalent_iff_isPermutationEquivalent`,
+  {forward}`TauCeti.monomialAut_eq_permutationAut`: over a ring whose only unit is one — the binary
+  field in particular — monomial transformations are exactly coordinate permutations, so the two
   notions of equivalence and the two automorphism groups agree.
 
 Invariance of the weight distribution and weight enumerator is in
-`TauCeti.InformationTheory.Coding.Weight.Enumerator`.
+{module -checked}`TauCeti.InformationTheory.Coding.Weight.Enumerator`.
 
 ## References
 
-W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
 Press (2003), §1.6.
 -/
 
@@ -171,8 +180,8 @@ underlying function. -/
 theorem signedEquiv_restrictScalars_apply (u : ι → ℤˣ) (e : ι ≃ κ) (x : ι → ℚ) :
     (signedEquiv (R := ℚ) u e).restrictScalars ℤ x = signedEquiv u e x := rfl
 
-/-- A signed permutation acts on the coordinates of `ι → R` as the signed coordinate change which
-relabels by its top permutation and carries its signs along it. -/
+/-- A signed permutation acts on the coordinates of $`\iota \to R` as the signed coordinate change
+which relabels by its top permutation and carries its signs along it. -/
 theorem WreathProduct.smul_eq_signedEquiv (w : WreathProduct ℤˣ ι) (x : ι → R) :
     w • x = signedEquiv (w.left ∘ w.right) w.right x := by
   funext k
@@ -193,7 +202,7 @@ theorem hammingNorm_signedEquiv [Fintype ι] [Fintype κ] [DecidableEq R] (u : �
   hammingNorm_monomialEquiv _ _ _
 
 /-- A monomial map over a commutative ring is a signed coordinate change exactly when
-each multiplier is `1` or `-1`. -/
+each multiplier is $`1` or $`-1`. -/
 theorem exists_signed_monomialEquiv_iff (u : ι → Rˣ) (e : ι ≃ κ) :
     (∃ v : ι → ℤˣ, monomialEquiv u e = signedEquiv v e) ↔
       ∀ i, u i = 1 ∨ u i = -1 := by
@@ -257,7 +266,7 @@ section PermutationEquivalence
 variable [Semiring R] {C : Submodule R (ι → R)} {D : Submodule R (κ → R)}
   {E : Submodule R (μ → R)}
 
-/-- Two linear codes are *permutation equivalent* when a relabelling of the coordinates carries
+/-- Two linear codes are _permutation equivalent_ when a relabelling of the coordinates carries
 one onto the other. -/
 def IsPermutationEquivalent (C : Submodule R (ι → R)) (D : Submodule R (κ → R)) : Prop :=
   ∃ e : ι ≃ κ, C.map (LinearEquiv.funCongrLeft R R e.symm : (ι → R) →ₗ[R] (κ → R)) = D
@@ -276,15 +285,16 @@ def permutationCodeEquiv (e : ι ≃ κ)
     C ≃ₗ[R] D :=
   (LinearEquiv.funCongrLeft R R e.symm).ofSubmodules C D h
 
-/-- `permutationCodeEquiv` acts on codewords by the ambient relabelling
-`LinearEquiv.funCongrLeft R R e.symm`, in its simp normal form `LinearMap.funLeft R R e.symm`. -/
+/-- {name}`permutationCodeEquiv` acts on codewords by the ambient relabelling
+{lean}`LinearEquiv.funCongrLeft R R e.symm`, in its simp normal form
+{lean}`LinearMap.funLeft R R e.symm`. -/
 @[simp]
 theorem coe_permutationCodeEquiv_apply (e : ι ≃ κ)
     (h : C.map (LinearEquiv.funCongrLeft R R e.symm : (ι → R) →ₗ[R] (κ → R)) = D) (x : C) :
     (permutationCodeEquiv e h x : κ → R) = LinearMap.funLeft R R e.symm x :=
   (rfl)
 
-/-- The inverse of `permutationCodeEquiv` acts on codewords by the inverse relabelling. -/
+/-- The inverse of {name}`permutationCodeEquiv` acts on codewords by the inverse relabelling. -/
 @[simp]
 theorem coe_permutationCodeEquiv_symm_apply (e : ι ≃ κ)
     (h : C.map (LinearEquiv.funCongrLeft R R e.symm : (ι → R) →ₗ[R] (κ → R)) = D) (y : D) :
@@ -342,7 +352,7 @@ section MonomialEquivalence
 variable [CommSemiring R] {C : Submodule R (ι → R)} {D : Submodule R (κ → R)}
   {E : Submodule R (μ → R)}
 
-/-- Two linear codes are *monomially equivalent* when some monomial transformation of the
+/-- Two linear codes are _monomially equivalent_ when some monomial transformation of the
 coordinate spaces carries one onto the other. -/
 def IsMonomialEquivalent (C : Submodule R (ι → R)) (D : Submodule R (κ → R)) : Prop :=
   ∃ (u : ι → Rˣ) (e : ι ≃ κ), C.map (monomialEquiv u e : (ι → R) →ₗ[R] (κ → R)) = D
@@ -360,14 +370,14 @@ def monomialCodeEquiv (u : ι → Rˣ) (e : ι ≃ κ)
     (h : C.map (monomialEquiv u e : (ι → R) →ₗ[R] (κ → R)) = D) : C ≃ₗ[R] D :=
   (monomialEquiv u e).ofSubmodules C D h
 
-/-- `monomialCodeEquiv` acts on codewords by the ambient monomial transformation. -/
+/-- {name}`monomialCodeEquiv` acts on codewords by the ambient monomial transformation. -/
 @[simp]
 theorem coe_monomialCodeEquiv_apply (u : ι → Rˣ) (e : ι ≃ κ)
     (h : C.map (monomialEquiv u e : (ι → R) →ₗ[R] (κ → R)) = D) (x : C) :
     (monomialCodeEquiv u e h x : κ → R) = monomialEquiv u e x :=
   (rfl)
 
-/-- The inverse of `monomialCodeEquiv` acts on codewords by the inverse monomial
+/-- The inverse of {name}`monomialCodeEquiv` acts on codewords by the inverse monomial
 transformation. -/
 @[simp]
 theorem coe_monomialCodeEquiv_symm_apply (u : ι → Rˣ) (e : ι ≃ κ)
@@ -483,8 +493,8 @@ def monomialAut : Subgroup ((ι → R) ≃ₗ[R] (ι → R)) where
 
 variable {C}
 
-/-- The monomial automorphism group of `C` consists exactly of the monomial transformations
-mapping `C` onto itself. -/
+/-- The monomial automorphism group of {lean}`C` consists exactly of the monomial transformations
+mapping {lean}`C` onto itself. -/
 @[simp]
 theorem mem_monomialAut {f : (ι → R) ≃ₗ[R] (ι → R)} :
     f ∈ monomialAut C ↔ f ∈ monomialGroup R ι ∧ C.map (f : (ι → R) →ₗ[R] (ι → R)) = C :=
@@ -512,13 +522,13 @@ instance instDistribMulActionMonomialAut : DistribMulAction (monomialAut C) C wh
   smul_zero _ := Subtype.ext (by simp)
   smul_add _ _ _ := Subtype.ext (by simp)
 
-/-- Monomial automorphisms act by `R`-linear maps, so their action on codewords commutes with
+/-- Monomial automorphisms act by {lean}`R`-linear maps, so their action on codewords commutes with
 the scalar action. -/
 instance instSMulCommClassMonomialAut : SMulCommClass R (monomialAut C) C where
   smul_comm _ _ _ := Subtype.ext (by simp)
 
-/-- The converse orientation of `TauCeti.instSMulCommClassMonomialAut`: the monomial
-automorphism action on codewords commutes with the scalar action of `R`. -/
+/-- The converse orientation of {name}`TauCeti.instSMulCommClassMonomialAut`: the monomial
+automorphism action on codewords commutes with the scalar action of {lean}`R`. -/
 instance instSMulCommClassMonomialAut' : SMulCommClass (monomialAut C) R C :=
   SMulCommClass.symm _ _ _
 
@@ -577,8 +587,8 @@ def permutationAut : Subgroup ((ι → R) ≃ₗ[R] (ι → R)) where
 
 variable {C}
 
-/-- The permutation automorphism group of `C` consists exactly of the coordinate permutations
-mapping `C` onto itself. -/
+/-- The permutation automorphism group of {lean}`C` consists exactly of the coordinate permutations
+mapping {lean}`C` onto itself. -/
 @[simp]
 theorem mem_permutationAut {f : (ι → R) ≃ₗ[R] (ι → R)} :
     f ∈ permutationAut C ↔ f ∈ permutationGroup R ι ∧ C.map (f : (ι → R) →ₗ[R] (ι → R)) = C :=
@@ -606,13 +616,13 @@ instance instDistribMulActionPermutationAut : DistribMulAction (permutationAut C
   smul_zero _ := Subtype.ext (by simp)
   smul_add _ _ _ := Subtype.ext (by simp)
 
-/-- Permutation automorphisms act by `R`-linear maps, so their action on codewords commutes with
-the scalar action. -/
+/-- Permutation automorphisms act by {lean}`R`-linear maps, so their action on codewords commutes
+with the scalar action. -/
 instance instSMulCommClassPermutationAut : SMulCommClass R (permutationAut C) C where
   smul_comm _ _ _ := Subtype.ext (by simp)
 
-/-- The converse orientation of `TauCeti.instSMulCommClassPermutationAut`: the permutation
-automorphism action on codewords commutes with the scalar action of `R`. -/
+/-- The converse orientation of {name}`TauCeti.instSMulCommClassPermutationAut`: the permutation
+automorphism action on codewords commutes with the scalar action of {lean}`R`. -/
 instance instSMulCommClassPermutationAut' : SMulCommClass (permutationAut C) R C :=
   SMulCommClass.symm _ _ _
 

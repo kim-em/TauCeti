@@ -9,53 +9,58 @@ public import Mathlib.GroupTheory.GroupAction.Primitive
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Transversal
 import all TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Transversal
 import TauCeti.GroupTheory.GroupAction.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitivity of the permutation model of the Held group
 
-The permutation model `TauCeti.Sporadic.He` of the Held group acts primitively on its `2058`
+The permutation model {name}`TauCeti.Sporadic.He` of the Held group acts primitively on its $`2058`
 points.
 
-The points other than `0` are divided into four sets, of `136`, `425`, `1360` and `136` points,
-with the representatives `33`, `1`, `2` and `78`, and the stabilizer of the point `0` joins any two
-points of one set. A block containing `0` and another point `x` contains the orbit of `x` under
-that stabilizer, so it consists of `0` and of all the points of some of the four sets: its size is
-`1` plus a sum of some of the numbers `136`, `425`, `1360`, `136`. The size of a block of a
-transitive action divides the degree `2058 = 2 · 3 · 7³`, and the only such sum doing so is the
-full one, so the block is everything
-(`MulAction.IsPreprimitive.of_forall_mem_orbit_stabilizer_of_ncard_eq`). Only these inclusions in
-orbits are used. The four sets are the suborbits of the action of rank five of the Held group on
-the cosets of `S₄(4):2`, but that they are different orbits of the stabilizer of `0` is not shown
+The points other than $`0` are divided into four sets, of $`136`, $`425`, $`1360` and $`136` points,
+with the representatives $`33`, $`1`, $`2` and $`78`, and the stabilizer of the point $`0` joins any
+two points of one set. A block containing $`0` and another point $`x` contains the orbit of $`x`
+under that stabilizer, so it consists of $`0` and of all the points of some of the four sets: its
+size is $`1` plus a sum of some of the numbers $`136`, $`425`, $`1360`, $`136`. The size of a block
+of a transitive action divides the degree $`2058 = 2 \cdot 3 \cdot 7^3`, and the only such sum doing
+so is the full one, so the block is everything
+({name}`MulAction.IsPreprimitive.of_forall_mem_orbit_stabilizer_of_ncard_eq`). Only these inclusions
+in orbits are used. The four sets are the suborbits of the action of rank five of the Held group on
+the cosets of $`S_4(4):2`, but that they are different orbits of the stabilizer of $`0` is not shown
 here.
 
-For each point `x` other than `0` there is an explicit word in the generators `He.a` and `He.b`
-that fixes `0` and sends the representative of the set of `x` to `x`. For the set of `33` these
-are the words of the second level of the transversal of
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Transversal`, with the check made there; this
-file reads that private table and the evaluation of words from there. The `1921` words for the
-other three sets are new, and were found by a breadth-first search on ordered pairs of points. All
-of them are private computation data: only the kernel-checked evaluations of the words at two
-points enter the proofs. Neither the order of the model nor its simplicity is asserted here.
+For each point $`x` other than $`0` there is an explicit word in the generators
+{forward_lean (ns := TauCeti.Sporadic.He)}`He.a` and
+{forward_lean (ns := TauCeti.Sporadic.He)}`He.b` that fixes $`0` and sends the representative of the
+set of $`x` to $`x`. For the set of $`33` these are the words of the second level of the transversal
+of {module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Transversal`, with the check made
+there; this file reads that private table and the evaluation of words from there. The $`1921` words
+for the other three sets are new, and were found by a breadth-first search on ordered pairs of
+points. All of them are private computation data: only the kernel-checked evaluations of the words
+at two points enter the proofs. Neither the order of the model nor its simplicity is asserted here.
 
-The argument is that of `TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.Tits.Primitive`
-for the model of the Tits group, with one word for each point in place of a table of depths.
+The argument is that of
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.Tits.Primitive` for the
+model of the Tits group, with one word for each point in place of a table of depths.
 
 Primitivity is what the action contributes to the simplicity of the model: a nontrivial normal
 subgroup of a primitive group is transitive, so its order is divisible by the degree.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.He.instIsPreprimitive`: the model is primitive on its `2058` points.
+* {forward}`TauCeti.Sporadic.He.instIsPreprimitive`: the model is primitive on its $`2058` points.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the page of `He`, for the maximal subgroup `S₄(4):2` of index `2058`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/He/>.
-* C. E. Praeger and L. H. Soicher, *Low Rank Representations and Graphs for Sporadic Groups*,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  the page of {forward_lean (ns := TauCeti.Sporadic.He)}`He`, for the maximal subgroup $`S_4(4):2`
+  of index $`2058`, {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/He/`.
+* C. E. Praeger and L. H. Soicher, _Low Rank Representations and Graphs for Sporadic Groups_,
   Australian Mathematical Society Lecture Series 8, Cambridge University Press, 1997, for the
   representations of rank at most five of the sporadic groups.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163,
   Springer, 1996, §1.5, for blocks and primitivity.
 -/
 
@@ -65,11 +70,11 @@ open MulAction
 
 namespace TauCeti.Sporadic.He
 
-/-! ### The four sets of points and the words in the stabilizer of the point `0` -/
+/-! ### The four sets of points and the words in the stabilizer of the point $`0` -/
 
-/-- The table of the sets: field `x` of width `2` is the index, from `0` to `3`, of the set of
-the point `x`, and `0` for the point `0`. Each entry of the list holds `180` consecutive fields,
-the first of them in its lowest two bits, and is one digit in base `2 ^ 360` of the number. -/
+/-- The table of the sets: field $`x` of width $`2` is the index, from $`0` to $`3`, of the set of
+the point $`x`, and $`0` for the point $`0`. Each entry of the list holds $`180` consecutive fields,
+the first of them in its lowest two bits, and is one digit in base $`2^{360}` of the number. -/
 private noncomputable def suborbitTable : ℕ :=
   Nat.ofDigits (2 ^ 360)
     [0x55a55a5baa829aa0a89628962a96aaaaaa55a2a9aaaaa50956ba95a5aa2556a555555a02a1696955555aaa6a64,
@@ -85,7 +90,8 @@ private noncomputable def suborbitTable : ℕ :=
      0xabeaaaa6babfa0aa5aaaaaaaaeaaafea58a95aa52a2aa656afba0aba9a863a9aaaa86aaa9a5e5a9afaaa82aeae,
      0x000000000000000000000000000000000000000000000000000b5a6aaea2abdaaa95bbbebaaa6bad8884056e9f]
 
-/-- The first half of the table of words `stabilizerWords`, for the points `0`, …, `1034`. -/
+/-- The first half of the table of words {forward}`TauCeti.Sporadic.He.stabilizerWords`, for the
+points $`0`, …, $`1034`. -/
 private noncomputable def stabilizerWordsLow : List ℕ :=
     [0x00fb7756bb00000000020001abb5ba036bef5ef600007bdef7001ddb7dbe000000000100000000010000000000,
      0x0000d6aab50016aab7d5002d556faa000fdd6d5d001bbbd6b7003777ad6e00ddb6baaa006edb5d5500fbbafb6f,
@@ -203,7 +209,8 @@ private noncomputable def stabilizerWordsLow : List ℕ :=
      0x001ab7b6dd00fefb555500f6d757af03db6dbbae00000b7dbe003f76ab750036f755af0036b7dbdd00dded56b7,
      0x0000dbdbbe007db55adb00fb6ab5b6006b5d7eb500077df7be0003befbdf0007dafdf7000fb5fbee000d6db7b5]
 
-/-- The second half of the table of words `stabilizerWords`, for the points `1035`, …, `2057`. -/
+/-- The second half of the table of words {forward}`TauCeti.Sporadic.He.stabilizerWords`, for the
+points $`1035`, …, $`2057`. -/
 private noncomputable def stabilizerWordsHigh : List ℕ :=
     [0x006f5aeeed03deab5b77000ead6f6b001d5aded600000000000000000000006d57d5f601b7bb6d5f00006deddf,
      0x000df57dae0006fabed7001bdb7bbe0035f55afb00fabaaead00dd7eef5703deaeaad600f75ebb7e007baf5dbf,
@@ -320,20 +327,20 @@ private noncomputable def stabilizerWordsHigh : List ℕ :=
      0x000f56bdab006aef57ee003577abf700feedabd5001fb6ef7601fb56aab5001bab6bbb01aeebb5aa00d775dad5,
      0x0000000000000000000000000000000d5aaedbb50007f7ef7500036b5ebb000016ef7600fb6daaeb01aeaaeafb]
 
-/-- The words for the points of the sets of `1`, `2` and `78`: field `x` of width `40` encodes a
-word, read by `word`, that fixes the point `0` and sends the representative of the set of `x` to
-the point `x`. The field is `0` for the point `0` and for the points of the set of `33`, whose
-words are those of the second level of the transversal. Each entry of the two lists holds nine
-consecutive fields, the first of them in its lowest `40` bits, and is one digit in base `2 ^ 360`
-of the number. -/
+/-- The words for the points of the sets of $`1`, $`2` and $`78`: field $`x` of width $`40` encodes
+a word, read by {forward}`TauCeti.Sporadic.He.word`, that fixes the point $`0` and sends the
+representative of the set of $`x` to the point $`x`. The field is $`0` for the point $`0` and for
+the points of the set of $`33`, whose words are those of the second level of the transversal. Each
+entry of the two lists holds nine consecutive fields, the first of them in its lowest $`40` bits,
+and is one digit in base $`2^{360}` of the number. -/
 private noncomputable def stabilizerWords : ℕ :=
   Nat.ofDigits (2 ^ 360) (stabilizerWordsLow ++ stabilizerWordsHigh)
 
-/-- The index of the set of a point other than `0`. -/
+/-- The index of the set of a point other than $`0`. -/
 private noncomputable def suborbit (x : Fin 2058) : Fin 4 :=
   Fin.ofNat 4 (Nat.bitField 2 suborbitTable x)
 
-/-- The representatives `33`, `1`, `2` and `78` of the four sets. -/
+/-- The representatives $`33`, $`1`, $`2` and $`78` of the four sets. -/
 private def suborbitRep (i : Fin 4) : Fin 2058 := ![33, 1, 2, 78] i
 
 /-- The representative of the first set is the second point of the sequence along which the
@@ -341,23 +348,23 @@ transversal is taken. -/
 private theorem suborbitRep_zero : suborbitRep 0 = basePoint 1 :=
   rfl
 
-/-- The finite check for the set of `33`: its points are the points of the second level of the
-transversal. The points are run through as the pairs of `Fin 42 × Fin 49`, which keeps the
+/-- The finite check for the set of $`33`: its points are the points of the second level of the
+transversal. The points are run through as the pairs of {lean}`Fin 42 × Fin 49`, which keeps the
 recursion of the kernel shallow. -/
 private theorem mem_map_fst_levelWords_one : ∀ x : Fin 2058, x ≠ 0 → suborbit x = 0 →
     (x : ℕ) ∈ (levelWords 1).map Prod.fst :=
   (finProdFinEquiv (m := 42) (n := 49)).forall_congr_right.mp <|
     Prod.forall.mpr (by decide +kernel)
 
-/-- The finite check for the other three sets: the word of a point `x` fixes the point `0` and
-sends the representative of the set of `x` to `x`. -/
+/-- The finite check for the other three sets: the word of a point {lean}`x` fixes the point $`0`
+and sends the representative of the set of {lean}`x` to {lean}`x`. -/
 private theorem word_stabilizerWords_apply : ∀ x : Fin 2058, x ≠ 0 → suborbit x ≠ 0 →
     word (Nat.bitField 40 stabilizerWords x) 0 = 0 ∧
       word (Nat.bitField 40 stabilizerWords x) (suborbitRep (suborbit x)) = x :=
   (finProdFinEquiv (m := 42) (n := 49)).forall_congr_right.mp <|
     Prod.forall.mpr (by decide +kernel)
 
-/-- The four sets have `136`, `425`, `1360` and `136` points. -/
+/-- The four sets have $`136`, $`425`, $`1360` and $`136` points. -/
 private theorem ncard_suborbit_eq (i : Fin 4) :
     {x : Fin 2058 | x ≠ 0 ∧ suborbit x = i}.ncard = ![136, 425, 1360, 136] i := by
   rw [Set.ncard_eq_toFinset_card', Set.toFinset_ofPred, Finset.card_filter,
@@ -365,7 +372,7 @@ private theorem ncard_suborbit_eq (i : Fin 4) :
   revert i
   decide +kernel
 
-/-- One more than a sum of some of the sizes of the four sets divides `2058` only for the empty
+/-- One more than a sum of some of the sizes of the four sets divides $`2058` only for the empty
 sum and for the full sum. -/
 private theorem eq_empty_or_eq_univ_of_dvd : ∀ s : Finset (Fin 4),
     1 + ∑ i ∈ s, ![136, 425, 1360, 136] i ∣ 2058 → s = ∅ ∨ s = Finset.univ := by
@@ -373,8 +380,8 @@ private theorem eq_empty_or_eq_univ_of_dvd : ∀ s : Finset (Fin 4),
 
 /-! ### Primitivity -/
 
-/-- Every point other than `0` is the image of the representative of its set under a word that
-fixes the point `0`. -/
+/-- Every point other than $`0` is the image of the representative of its set under a word that
+fixes the point $`0`. -/
 private theorem exists_word_apply {x : Fin 2058} (hx : x ≠ 0) :
     ∃ w, word w 0 = 0 ∧ word w (suborbitRep (suborbit x)) = x := by
   by_cases h : suborbit x = 0
@@ -389,8 +396,8 @@ private theorem exists_word_apply {x : Fin 2058} (hx : x ≠ 0) :
       exact Fin.ext (h1.trans hpx)
   · exact ⟨_, word_stabilizerWords_apply x hx h⟩
 
-/-- Every point other than `0` lies in the orbit of the representative of its set under the
-stabilizer of `0`. -/
+/-- Every point other than $`0` lies in the orbit of the representative of its set under the
+stabilizer of $`0`. -/
 private theorem mem_orbit_suborbitRep {x : Fin 2058} (hx : x ≠ 0) :
     x ∈ orbit (stabilizer He (0 : Fin 2058)) (suborbitRep (suborbit x)) := by
   obtain ⟨w, h0, hw⟩ := exists_word_apply hx
@@ -398,7 +405,7 @@ private theorem mem_orbit_suborbitRep {x : Fin 2058} (hx : x ≠ 0) :
   · rw [Subgroup.mk_smul, Equiv.Perm.smul_def, h0]
   · rw [Subgroup.mk_smul, Subgroup.mk_smul, Equiv.Perm.smul_def, hw]
 
-/-- **The permutation model of the Held group is primitive** on its `2058` points. -/
+/-- *The permutation model of the Held group is primitive* on its $`2058` points. -/
 instance instIsPreprimitive : IsPreprimitive He (Fin 2058) :=
   IsPreprimitive.of_forall_mem_orbit_stabilizer_of_ncard_eq 0 suborbit suborbitRep _
     (fun _ ↦ mem_orbit_suborbitRep) ncard_suborbit_eq fun s hs ↦ by

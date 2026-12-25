@@ -7,57 +7,66 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Rudvalis.Presentation
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Sift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A lower bound for the order of the permutation model of the Rudvalis group
 
-The permutation model `TauCeti.Sporadic.Ru` of the Rudvalis group on `4060` points has at least
-`145926144000 = 2¹⁴ · 3³ · 5³ · 7 · 13 · 29` elements, the order of the Rudvalis group
-(`TauCeti.Sporadic.le_natCard_Ru`). Through the surjection `TauCeti.Sporadic.exists_surjective_Ru`,
-the group presented by the presentation of the Rudvalis group has at least as many elements
-whenever it is finite (`TauCeti.Sporadic.le_natCard_group_Ru`).
+The permutation model {name}`TauCeti.Sporadic.Ru` of the Rudvalis group on $`4060` points has at
+least $`145926144000 = 2^{14} \cdot 3^3 \cdot 5^3 \cdot 7 \cdot 13 \cdot 29` elements, the order of
+the Rudvalis group ({forward}`TauCeti.Sporadic.le_natCard_Ru`). Through the surjection
+{name}`TauCeti.Sporadic.exists_surjective_Ru`, the group presented by the presentation of the
+Rudvalis group has at least as many elements whenever it is finite
+({forward}`TauCeti.Sporadic.le_natCard_group_Ru`).
 
 The bound is the easy half of the Schreier–Sims order computation. Along the four points
-`0, 1, 2, 4` the stabilizer chain of the model has basic orbits of lengths at least
-`4060, 1755, 1024, 20`, whose product is `145926144000`: for the `i`-th point `p` and each of the
-listed number of points `x`, there is an explicit word in the generators `Ru.a` and `Ru.b` and the
-inverse of `Ru.b` that fixes the earlier points of the sequence and sends `p` to `x`. The words of
-a level are listed in increasing order of the points `x`, and `TauCeti.sortedTransversalCheck`
-verifies both conditions by evaluating every word at the points of the sequence and comparing
-consecutive images. The words of a level thus lie in the corresponding member of the stabilizer
-chain and move `p` to distinct points, and `Subgroup.prod_length_le_natCard_of_transversalCheck`
-bounds the order below by the product of their numbers. The first level has `4060` words, which
-send the point `0` to every point; this is the transitivity of the model, by
-`Subgroup.isPretransitive_of_transversalCheck`.
+$`0, 1, 2, 4` the stabilizer chain of the model has basic orbits of lengths at least
+$`4060, 1755, 1024, 20`, whose product is $`145926144000`: for the $`i`-th point $`p` and each of
+the listed number of points $`x`, there is an explicit word in the generators
+{forward_lean (ns := TauCeti.Sporadic.Ru)}`Ru.a` and
+{forward_lean (ns := TauCeti.Sporadic.Ru)}`Ru.b` and the inverse of
+{forward_lean (ns := TauCeti.Sporadic.Ru)}`Ru.b` that fixes the earlier points of the sequence and
+sends $`p` to $`x`. The words of a level are listed in increasing order of the points $`x`, and
+{name}`TauCeti.sortedTransversalCheck` verifies both conditions by evaluating every word at the
+points of the sequence and comparing consecutive images. The words of a level thus lie in the
+corresponding member of the stabilizer chain and move $`p` to distinct points, and
+{name}`Subgroup.prod_length_le_natCard_of_transversalCheck` bounds the order below by the product of
+their numbers. The first level has $`4060` words, which send the point $`0` to every point; this is
+the transitivity of the model, by {name}`Subgroup.isPretransitive_of_transversalCheck`.
 
-The words are products of the three elements `Ru.a * Ru.b`, `Ru.a * Ru.b ^ 2` and
-`Ru.a * Ru.b⁻¹`, and a word is stored as the sequence of its factors, one digit in base four for
-each.
+The words are products of the three elements
+{forward_lean (ns := TauCeti.Sporadic.Ru)}`Ru.a * Ru.b`,
+{forward_lean (ns := TauCeti.Sporadic.Ru)}`Ru.a * Ru.b ^ 2` and
+{forward_lean (ns := TauCeti.Sporadic.Ru)}`Ru.a * Ru.b⁻¹`, and a word is stored as the sequence of
+its factors, one digit in base four for each.
 
 The words were found by a computer search in the Cayley graph of the model. They are private
 computation data: only the kernel-checked evaluations of the words at the four points enter the
 proofs, so nothing depends on how the words were found.
 
-That the model has at most `145926144000` elements is not shown here. The lower bound is the half
-of the comparison with the presented group that concerns the model: a surjection from a finite
-group with at most `145926144000` elements onto the model is injective, so a proof of
-`Finite SporadicName.Ru.Group` together with a bound
-`Nat.card SporadicName.Ru.Group ≤ 145926144000` would identify the presented group with the model
-and give the exact order of both. The finiteness is needed separately, because `Nat.card` of an
-infinite group is `0`.
+That the model has at most $`145926144000` elements is not shown here. The lower bound is the half
+of the comparison with the presented group that concerns the model: a surjection from a finite group
+with at most $`145926144000` elements onto the model is injective, so a proof of
+{forward_lean (ns := TauCeti.Sporadic.Ru)}`Finite SporadicName.Ru.Group` together with a bound
+{forward_lean (ns := TauCeti.Sporadic.Ru)}`Nat.card SporadicName.Ru.Group ≤ 145926144000` would
+identify the presented group with the model and give the exact order of both. The finiteness is
+needed separately, because {name}`Nat.card` of an infinite group is $`0`.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Ru.instIsPretransitive`: the model is transitive on its `4060` points.
-* `TauCeti.Sporadic.le_natCard_Ru`: the model has at least `145926144000` elements.
-* `TauCeti.Sporadic.le_natCard_group_Ru`: the presented group, when finite, has at least
-  `145926144000` elements.
+* {forward}`TauCeti.Sporadic.Ru.instIsPretransitive`: the model is transitive on its $`4060` points.
+* {forward}`TauCeti.Sporadic.le_natCard_Ru`: the model has at least $`145926144000` elements.
+* {forward}`TauCeti.Sporadic.le_natCard_group_Ru`: the presented group, when finite, has at least
+  $`145926144000` elements.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the page of `Ru`, <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Ru/>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  the page of {forward_lean (ns := TauCeti.Sporadic.Ru)}`Ru`,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Ru/`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1.
 -/
 
@@ -71,8 +80,9 @@ namespace Ru
 
 /-! ### Words in the generators -/
 
-/-- The letters of the words: `1` stands for the product `a * b`, `2` for `a * b ^ 2`, written
-`a * b * b`, and every other number, of which only `3` occurs in a word, for `a * b⁻¹`. -/
+/-- The letters of the words: $`1` stands for the product $`a \cdot b`, $`2` for $`a \cdot b^2`,
+written $`a \cdot b \cdot b`, and every other number, of which only $`3` occurs in a word, for
+$`a \cdot b^{-1}`. -/
 private noncomputable def letter : ℕ → Equiv.Perm (Fin 4060)
   | 1 => a * b
   | 2 => a * b * b
@@ -82,11 +92,11 @@ private theorem letter_mem (t : ℕ) : letter t ∈ Ru := by
   unfold letter
   split <;> simp [mul_mem, a_mem, b_mem]
 
-/-- The element of `Equiv.Perm (Fin 4060)` given by a word in `a * b`, `a * b ^ 2` and
-`a * b⁻¹`. The word is encoded by a natural number whose digits in base four, read from the most
-significant one, are its letters: `0x1e`, with the digits `1, 3, 2`, encodes
-`(a * b) * (a * b⁻¹) * (a * b ^ 2)`. The element is the product of the letters in that order, so
-the last letter acts first, and `0` encodes the empty word. -/
+/-- The element of {lean}`Equiv.Perm (Fin 4060)` given by a word in $`a \cdot b`, $`a \cdot b^2` and
+$`a \cdot b^{-1}`. The word is encoded by a natural number whose digits in base four, read from the
+most significant one, are its letters: {lean}`0x1e`, with the digits $`1, 3, 2`, encodes
+$`(a \cdot b) \cdot (a \cdot b^{-1}) \cdot (a \cdot b^2)`. The element is the product of the letters
+in that order, so the last letter acts first, and $`0` encodes the empty word. -/
 private noncomputable def word (w : ℕ) : Equiv.Perm (Fin 4060) :=
   ((Nat.digits 4 w).reverse.map letter).prod
 
@@ -97,19 +107,19 @@ private theorem word_mem (w : ℕ) : word w ∈ Ru :=
 
 /-! ### The points and the words of the four levels -/
 
-/-- The sequence of points `0, 1, 2, 4` along which the stabilizer chain is taken, continued by
-`0`. -/
+/-- The sequence of points $`0, 1, 2, 4` along which the stabilizer chain is taken, continued by
+$`0`. -/
 private def basePoint (i : ℕ) : Fin 4060 :=
   Fin.ofNat 4060 ([0, 1, 2, 4].getD i 0)
 
 private theorem basePoint_zero : basePoint 0 = 0 :=
   rfl
 
-/-- The words of the first level for the points `0, …, 2031`: field `x` of width `22`, that is
-eleven digits in base four, encodes a word sending the point `0` to the point `x`. As for the
+/-- The words of the first level for the points $`0, \ldots, 2031`: field $`x` of width $`22`, that
+is eleven digits in base four, encodes a word sending the point $`0` to the point $`x`. As for the
 tables of the generators, the fields are packed into one natural number, which the kernel reads by
-binary arithmetic. Each entry of the list below holds sixteen consecutive fields, the first of
-them in its lowest twenty-two bits, and is one digit in base `2 ^ 352` of that number. -/
+binary arithmetic. Each entry of the list below holds sixteen consecutive fields, the first of them
+in its lowest twenty-two bits, and is one digit in base $`2^{352}` of that number. -/
 private noncomputable def firstWordsLow : ℕ :=
   Nat.ofDigits (2 ^ 352)
     [0x0367d81a7b601b6a41e75d0357943a6e901d5b8059a502b9f4037d600b9a435579003fe4019fd001ea800000,
@@ -240,8 +250,8 @@ private noncomputable def firstWordsLow : ℕ :=
      0x0035980b6b603aa7406eb60036d419ea506b5a40d9a601b95403fdd00da58000be0357f40edfe02b9540df55,
      0x015598057fa0adbb407ed50575541af65016b5817ba500ebd80a5b500a65c09bd7000ab83ed6902d9980a997]
 
-/-- The words of the first level for the points `2032, …, 4059`, packed as in `firstWordsLow`:
-field `x` encodes a word sending the point `0` to the point `2032 + x`. -/
+/-- The words of the first level for the points $`2032, \ldots, 4059`, packed as in
+{name}`firstWordsLow`: field $`x` encodes a word sending the point $`0` to the point $`2032 + x`. -/
 private noncomputable def firstWordsHigh : ℕ :=
   Nat.ofDigits (2 ^ 352)
     [0x02e7b403e5d01aea40096e027a5c1ba7d03de740655e0d97d40065d03f7e40f6b900aad402f95001be802bdd,
@@ -372,9 +382,9 @@ private noncomputable def firstWordsHigh : ℕ :=
      0x00fde800a5d00edf800697039fd406e6d005af40007a00e75805b5a0b6f940d56a017968007e6007a742ff66,
      0x00000000000000000000000059680ab5e009a58097f5019fe809a960155f400b5e009db80079705fa741edf9]
 
-/-- The words of the second level, packed as in `firstWordsLow` with fields of width `34`, ten to
-an entry: field `j` encodes a word fixing the point `0` and sending the point `1` to the `j`-th of
-`1755` points, in increasing order. -/
+/-- The words of the second level, packed as in {name}`firstWordsLow` with fields of width $`34`,
+ten to an entry: field $`j` encodes a word fixing the point $`0` and sending the point $`1` to the
+$`j`-th of $`1755` points, in increasing order. -/
 private noncomputable def secondWords : ℕ :=
   Nat.ofDigits (2 ^ 340)
     [0x05beba5a8deffb5a5039a969e82deb6e5d009bbf7a415adb6af02ae9d764afef6afe0003767a400000000,
@@ -554,9 +564,9 @@ private noncomputable def secondWords : ℕ :=
      0x056b6da9c3695e7be015ffa9e4065d59bd03b5795bc01fe76b5003d6fab8559f6db939e97eea82fed9a5a,
      0x0000000000000000000000000000000000000000000fbb9fb590676bda740f6ef565065eb95d416d5fe7d]
 
-/-- The words of the third level, packed as in `firstWordsLow` with fields of width `46`, eight to
-an entry: field `j` encodes a word fixing the points `0` and `1` and sending the point `2` to the
-`j`-th of `1024` points, in increasing order. -/
+/-- The words of the third level, packed as in {name}`firstWordsLow` with fields of width $`46`,
+eight to an entry: field $`j` encodes a word fixing the points $`0` and $`1` and sending the point
+$`2` to the $`j`-th of $`1024` points, in increasing order. -/
 private noncomputable def thirdWords : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x0a96bb5fbeecd6fade6d9bd05be59f95a940666f6e957d06f6afb55e7c3bbe6bad7da056bafef9ab800000000000,
@@ -688,8 +698,9 @@ private noncomputable def thirdWords : ℕ :=
      0x002afebfdaec026bbfb6da601e6b9ad795867d7af9ad660ea9d9b9ee583ba6957b6ef176b5ad7b6f42eaa75a6faa,
      0x3ea55b9ad5bc17e6aabe66b1f6969e6ebac2a96d9b9db7275ebd966fec09babe6d65e3b96ad6ff698266faefaf6d]
 
-/-- The words of level `i`. Every word of level `i` fixes `basePoint j` for `j < i`, and the
-words are listed in increasing order of the points to which they send `basePoint i`. -/
+/-- The words of level $`i`. Every word of level $`i` fixes {name}`basePoint` of $`j` for $`j < i`,
+and the words are listed in increasing order of the points to which they send {name}`basePoint` of
+$`i`. -/
 private noncomputable def levelWords : ℕ → List ℕ
   | 0 => (List.range 2032).map (Nat.bitField 22 firstWordsLow) ++
       (List.range 2028).map (Nat.bitField 22 firstWordsHigh)
@@ -702,7 +713,7 @@ private noncomputable def levelWords : ℕ → List ℕ
      0x27a96a97596a, 0x39656ff966fbf, 0xa99befea966e]
   | _ => []
 
-/-- The elements of the model given by the words of level `i`. -/
+/-- The elements of the model given by the words of level {lean}`i`. -/
 private noncomputable def transversal (i : ℕ) : List (Equiv.Perm (Fin 4060)) :=
   (levelWords i).map word
 
@@ -713,8 +724,8 @@ private theorem mem_of_mem_transversal {i : ℕ} {r : Equiv.Perm (Fin 4060)}
 
 /-! ### The check of the levels -/
 
-/-- The finite check: the elements of level `i` fix the earlier points of the sequence, and the
-points to which they send `basePoint i` are strictly increasing. -/
+/-- The finite check: the elements of level $`i` fix the earlier points of the sequence, and the
+points to which they send {name}`basePoint` of $`i` are strictly increasing. -/
 private theorem sortedTransversalCheck_eq_true :
     TauCeti.sortedTransversalCheck basePoint transversal 4 = true := by
   decide +kernel
@@ -725,14 +736,14 @@ private theorem length_transversal :
 
 /-! ### Transitivity and the second level -/
 
-/-- The permutation model of the Rudvalis group is transitive on its `4060` points. -/
+/-- The permutation model of the Rudvalis group is transitive on its $`4060` points. -/
 instance instIsPretransitive : IsPretransitive Ru (Fin 4060) :=
   Subgroup.isPretransitive_of_transversalCheck (by decide) (fun _ hr ↦ mem_of_mem_transversal hr)
     (transversalCheck_eq_true_of_sortedTransversalCheck sortedTransversalCheck_eq_true)
     (by simp [length_transversal 0 (by decide)])
 
-/-- An element of the second level fixes the point `0`, so it sends the point `1` to a point of
-the orbit of `1` under the stabilizer of `0`. -/
+/-- An element of the second level fixes the point $`0`, so it sends the point $`1` to a point of
+the orbit of $`1` under the stabilizer of $`0`. -/
 private theorem apply_one_mem_orbit_stabilizer_zero {r : Equiv.Perm (Fin 4060)}
     (hr : r ∈ transversal 1) : r 1 ∈ orbit (stabilizer Ru (0 : Fin 4060)) 1 := by
   have hfix := (sortedTransversalCheck_eq_true_iff.1 sortedTransversalCheck_eq_true 1
@@ -746,9 +757,9 @@ end Ru
 
 /-! ### The lower bound -/
 
-/-- **The permutation model of the Rudvalis group has at least `145926144000` elements**, the
-product `4060 * 1755 * 1024 * 20` of lower bounds for its basic orbits along the points
-`0, 1, 2, 4`. -/
+/-- *The permutation model of the Rudvalis group has at least $`145926144000` elements*, the
+product $`4060 \cdot 1755 \cdot 1024 \cdot 20` of lower bounds for its basic orbits along the points
+$`0, 1, 2, 4`. -/
 theorem le_natCard_Ru : 145926144000 ≤ Nat.card Ru := by
   have h := Subgroup.prod_length_le_natCard_of_transversalCheck
     (fun _ _ _ hr ↦ Ru.mem_of_mem_transversal hr)
@@ -756,9 +767,9 @@ theorem le_natCard_Ru : 145926144000 ≤ Nat.card Ru := by
   rw [Finset.prod_congr rfl fun i hi ↦ Ru.length_transversal i (Finset.mem_range.1 hi)] at h
   simpa [Finset.prod_range_succ] using h
 
-/-- When finite, the group presented by `SporadicName.Ru.presentation` has at least
-`145926144000` elements. The positivity hypothesis excludes infinite groups, for which `Nat.card`
-takes the junk value `0`. -/
+/-- When finite, the group presented by {lean}`SporadicName.Ru.presentation` has at least
+$`145926144000` elements. The positivity hypothesis excludes infinite groups, for which
+{name}`Nat.card` takes the junk value $`0`. -/
 theorem le_natCard_group_Ru (h : 0 < Nat.card SporadicName.Ru.Group) :
     145926144000 ≤ Nat.card SporadicName.Ru.Group := by
   have := Nat.finite_of_card_ne_zero h.ne'

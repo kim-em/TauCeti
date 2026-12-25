@@ -10,20 +10,22 @@ public import TauCeti.InformationTheory.Coding.Weight.Divisibility
 public import TauCeti.InformationTheory.Coding.Weight.Enumerator
 public import TauCeti.LinearAlgebra.Matrix.Rank
 
+set_option doc.verso true
+
 /-!
 # The extended ternary Golay code
 
-The extended ternary Golay code is the row space of the systematic matrix `[I₆ | A]`
-over `ZMod 3` displayed below. Its first six coordinates recover the message, and the same
-matrix is a parity-check matrix. The code is Euclidean self-dual with parameters `[12,6,6]`.
+The extended ternary Golay code is the row space of the systematic matrix $`[I_6 | A]`
+over {lean}`ZMod 3` displayed below. Its first six coordinates recover the message, and the same
+matrix is a parity-check matrix. The code is Euclidean self-dual with parameters $`[12,6,6]`.
 Its weight distribution is 1, 264, 440, and 24 at weights 0, 6, 9, and 12, respectively.
 Every weight is divisible by three, and its homogeneous enumerator is
-`X^12 + 264 X^6 Y^6 + 440 X^3 Y^9 + 24 Y^12`.
+$`X^{12} + 264 X^6 Y^6 + 440 X^3 Y^9 + 24 Y^{12}`.
 Self-duality and divisibility of the weights by three provide the code data for constructing
-quadratic-isotropic Lagrangian subgroups over the standard `A₂` discriminant alphabet.
+quadratic-isotropic Lagrangian subgroups over the standard $`A_2` discriminant alphabet.
 
 The matrix convention and code are those of Huffman and Pless,
-*Fundamentals of Error-Correcting Codes* (2003), §1.9 and Chapter 9.
+_Fundamentals of Error-Correcting Codes_ (2003), §1.9 and Chapter 9.
 -/
 
 public section

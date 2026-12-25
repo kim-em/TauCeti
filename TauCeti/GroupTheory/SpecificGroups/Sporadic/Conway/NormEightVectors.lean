@@ -8,42 +8,48 @@ module
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Frame
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Sextet
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.NormEightVectors.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Co₀` is transitive on the vectors of norm eight, and Conway's generators
+# $`\mathrm{Co}_0` is transitive on the vectors of norm eight, and Conway's generators
 
-The Leech lattice `Λ` has vectors of norm `8` of eight shapes in the congruence coordinates
-`x = a / 2` (`TauCeti.mem_vectorsOfNorm_eight_leechLattice_iff`), and the monomial subgroup
-`2¹² : M₂₄` of `Co₀ = Aut(Λ)` preserves each shape. This file proves that the monomial subgroup
-together with Conway's isometry `ξ` of the sextet `BinaryGolay.standardSextet` fuses the eight
-shapes: any subgroup `K` of `Co₀` containing them acts transitively on the vectors of norm `8`.
+The Leech lattice $`\Lambda` has vectors of norm $`8` of eight shapes in the congruence coordinates
+$`x = a / 2` ({name}`TauCeti.mem_vectorsOfNorm_eight_leechLattice_iff`), and the monomial subgroup
+$`2^{12} : M_{24}` of $`\mathrm{Co}_0 = \operatorname{Aut}(\Lambda)` preserves each shape. This file
+proves that the monomial subgroup together with Conway's isometry $`\xi` of the sextet
+{name (full := TauCeti.BinaryGolay.standardSextet)}`BinaryGolay.standardSextet` fuses the eight
+shapes: any subgroup $`K` of $`\mathrm{Co}_0` containing them acts transitively on the vectors of
+norm $`8`.
 
 Two consequences follow, because the monomial subgroup is the stabilizer of the frame class of
-`Λ / 2Λ`, the class of the vectors `±4 eᵢ` of norm `8`:
+$`\Lambda / 2\Lambda`, the class of the vectors $`\pm4 e_i` of norm $`8`:
 
-* such a subgroup `K` is all of `Co₀`, so *the monomial subgroup and `ξ` generate the isometry
-  group of the Leech lattice*;
-* the orbit of the frame class under `Co₁ = Co₀ / {±1}` consists of all the classes represented by
-  vectors of norm `8`, so the index of the monomial subgroup in `Co₀` is the number of these
-  classes (`TauCeti.Sporadic.Co0.index_monomialSubgroup_eq_ncard_orbit_leechFrameClass`). That
-  number is not computed here.
+* such a subgroup $`K` is all of $`\mathrm{Co}_0`, so *the monomial subgroup and $`\xi` generate the
+  isometry group of the Leech lattice*;
+* the orbit of the frame class under $`\mathrm{Co}_1 = \mathrm{Co}_0 / \{\pm 1\}` consists of all
+  the classes represented by vectors of norm $`8`, so the index of the monomial subgroup in
+  $`\mathrm{Co}_0` is the number of these classes
+  ({name}`TauCeti.Sporadic.Co0.index_monomialSubgroup_eq_ncard_orbit_leechFrameClass`). That number
+  is not computed here.
 
 ## The fusion
 
-For four distinct coordinates `q, p₁, p₂, p₃`, a coordinate permutation in `M₂₄`, which is
-5-transitive, moves them to `0, 1, 2, 3`, the negated tetrad of `ξ`. A sign change by a Golay
+For four distinct coordinates $`q, p_1, p_2, p_3`, a coordinate permutation in $`M_{24}`, which is
+5-transitive, moves them to $`0, 1, 2, 3`, the negated tetrad of $`\xi`. A sign change by a Golay
 codeword, which can be prescribed on the twelve information coordinates, then makes the
-coordinate at `0` nonpositive and those at `1, 2, 3` nonnegative, and
+coordinate at $`0` nonpositive and those at $`1, 2, 3` nonnegative, and
 
-```text
+```
 (ξ y)₀ = (-y₀ + y₁ + y₂ + y₃) / 2
 ```
 
-becomes half the sum of the four absolute values. So a vector `a` of norm `8` with `|a q| = v`
-and with `|a p| = w` at three further coordinates is carried by `K` to a vector of norm `8` whose
-coordinate at `0` is `(v + 3 w) / 2`, and that coordinate determines the new shape:
+becomes half the sum of the four absolute values. So a vector $`a` of norm $`8` with $`|a(q)| = v`
+and with $`|a(p)| = w` at three further coordinates is carried by $`K` to a vector of norm $`8`
+whose coordinate at $`0` is $`(v + 3 w) / 2`, and that coordinate determines the new shape:
 
-```text
+```
 (∓3⁵, ±1¹⁹)       1 + 3 · 3 = 10    ↦  ±5 : (±5, ∓3², ±1²¹)
 (±2⁸, ±4², 0¹⁴)   4 + 3 · 2 = 10    ↦  ±5 : (±5, ∓3², ±1²¹)
 (±2¹², ±4, 0¹¹)   4 + 3 · 2 = 10    ↦  ±5 : (±5, ∓3², ±1²¹)
@@ -53,26 +59,27 @@ coordinate at `0` is `(v + 3 w) / 2`, and that coordinate determines the new sha
 (±8, 0²³)         8 + 3 · 0 = 8     ↦  ±4 : (±4⁴, 0²⁰), (±2⁸, ±4², 0¹⁴) or (±2¹², ±4, 0¹¹)
 ```
 
-Every shape is thus fused into the shape `(±5, ∓3², ±1²¹)`, which is a single orbit of the
-monomial subgroup, since `M₂₄` is 3-transitive.
+Every shape is thus fused into the shape $`(\pm5, \mp3^2, \pm1^{21})`, which is a single orbit of
+the monomial subgroup, since $`M_{24}` is 3-transitive.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Co0.eq_top_of_monomialSubgroup_le_of_sextetIsometry_mem` and
-  `TauCeti.Sporadic.Co0.monomialSubgroup_sup_zpowers_sextetIsometry`: the monomial subgroup and
-  Conway's isometry generate `Co₀`.
-* `TauCeti.Sporadic.Co0.exists_apply_eq_of_mem_vectorsOfNorm_eight`: `Co₀` is transitive on the
-  vectors of norm `8`.
-* `TauCeti.Sporadic.Co1.orbit_leechFrameClass`: the orbit of the frame class under `Co₁` is the
-  set of classes of `Λ / 2Λ` represented by vectors of norm `8`.
+* {forward}`TauCeti.Sporadic.Co0.eq_top_of_monomialSubgroup_le_of_sextetIsometry_mem` and
+  {forward}`TauCeti.Sporadic.Co0.monomialSubgroup_sup_zpowers_sextetIsometry`: the monomial subgroup
+  and Conway's isometry generate $`\mathrm{Co}_0`.
+* {forward}`TauCeti.Sporadic.Co0.exists_apply_eq_of_mem_vectorsOfNorm_eight`: $`\mathrm{Co}_0` is
+  transitive on the vectors of norm $`8`.
+* {forward}`TauCeti.Sporadic.Co1.orbit_leechFrameClass`: the orbit of the frame class under
+  $`\mathrm{Co}_1` is the set of classes of $`\Lambda / 2\Lambda` represented by vectors of norm
+  $`8`.
 
 ## References
 
-* J. H. Conway, *A group of order 8,315,553,613,086,720,000*, Bull. London Math. Soc. **1**
+* J. H. Conway, _A group of order 8,315,553,613,086,720,000_, Bull. London Math. Soc. *1*
   (1969), 79–88.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 10, §3.3,
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 10, §3.3,
   Theorems 26 and 27.
-* R. A. Wilson, *The Finite Simple Groups*, §5.4.
+* R. A. Wilson, _The Finite Simple Groups_, §5.4.
 -/
 
 public section
@@ -89,11 +96,11 @@ variable {K : Subgroup Co0}
 
 /-! ### Conway's isometry after a signed coordinate permutation -/
 
-/-- For four distinct coordinates `q, p₁, p₂, p₃`, a subgroup of `Co₀` containing the monomial
-subgroup and Conway's isometry of the standard sextet has an element carrying `x` to a vector
-whose coordinate at `0` is half the sum of the absolute values of the four coordinates of `x`: a
-signed coordinate permutation in the monomial subgroup moves them onto the tetrad `{0, 1, 2, 3}`
-with the signs for which Conway's isometry adds them up. -/
+/-- For four distinct coordinates $`q, p_1, p_2, p_3`, a subgroup of $`\mathrm{Co}_0` containing the
+monomial subgroup and Conway's isometry of the standard sextet has an element carrying {lean}`x` to
+a vector whose coordinate at $`0` is half the sum of the absolute values of the four coordinates of
+{lean}`x`: a signed coordinate permutation in the monomial subgroup moves them onto the tetrad
+$`\{0, 1, 2, 3\}` with the signs for which Conway's isometry adds them up. -/
 private theorem exists_mem_apply_zero_eq (hN : monomialSubgroup ≤ K)
     (hξ : sextetIsometry isSextet_standardSextet 0 ∈ K) (x : Fin 24 → ℚ) {q p₁ p₂ p₃ : Fin 24}
     (hp : [q, p₁, p₂, p₃].Nodup) :
@@ -118,7 +125,7 @@ private theorem exists_mem_apply_zero_eq (hN : monomialSubgroup ≤ K)
 
 /-! ### The fusion step -/
 
-/-- Isometries of the Leech lattice permute the vectors of norm `8`, in congruence
+/-- Isometries of the Leech lattice permute the vectors of norm $`8`, in congruence
 coordinates. -/
 private theorem exists_apply_intCast_div_two_eq (g : Co0) {a : Fin 24 → ℤ}
     (ha : a ∈ leechNormEightVectors) :
@@ -130,11 +137,11 @@ private theorem exists_apply_intCast_div_two_eq (g : Co0) {a : Fin 24 → ℤ}
   simpa only [Isometry.coe_carrierEquiv_apply] using
     (mem_vectorsOfNorm_eight_leechLattice_iff _).mp hnorm
 
-/-- **The fusion step.** Let `a` be a vector of norm `8` in congruence coordinates, `q` a
-coordinate with `|a q| = v`, and `S` a set of at least three other coordinates on which the
-coordinates of `a` have absolute value `w`. Then a subgroup of `Co₀` containing the monomial
-subgroup and Conway's isometry carries `a` to a vector of norm `8` whose coordinate at `0` is
-`(v + 3 w) / 2`. -/
+/-- *The fusion step.* Let {lean}`a` be a vector of norm $`8` in congruence coordinates, {lean}`q` a
+coordinate with {lean}`|a q| = v`, and {lean}`S` a set of at least three other coordinates on which
+the coordinates of {lean}`a` have absolute value {lean}`w`. Then a subgroup of $`\mathrm{Co}_0`
+containing the monomial subgroup and Conway's isometry carries {lean}`a` to a vector of norm $`8`
+whose coordinate at $`0` is $`(v + 3 w) / 2`. -/
 private theorem exists_two_mul_apply_zero_eq (hN : monomialSubgroup ≤ K)
     (hξ : sextetIsometry isSextet_standardSextet 0 ∈ K) {a : Fin 24 → ℤ}
     (ha : a ∈ leechNormEightVectors) {S : Finset (Fin 24)} (hS : 2 < #S) {q : Fin 24}
@@ -155,16 +162,16 @@ private theorem exists_two_mul_apply_zero_eq (hN : monomialSubgroup ≤ K)
     linarith
   exact_mod_cast h
 
-/-! ### The base vector and the shape `(±5, ∓3², ±1²¹)` -/
+/-! ### The base vector and the shape $`(\pm5, \mp3^2, \pm1^{21})` -/
 
-/-- The vector `(5, -3, -3, 1, …, 1) / 2` of norm `8` of the Leech lattice, the base point into
-whose orbit the fusion carries every vector of norm `8`. -/
+/-- The vector $`(5, -3, -3, 1, \ldots, 1) / 2` of norm $`8` of the Leech lattice, the base point
+into whose orbit the fusion carries every vector of norm $`8`. -/
 private def baseVector : Fin 24 → ℚ :=
   fun i ↦ ((if i = 0 then 5 else if i = 1 ∨ i = 2 then -3 else 1 : ℤ) : ℚ) / 2
 
-/-- **The vectors of shape `(±5, ∓3², ±1²¹)` form one orbit of the monomial subgroup**: a sign
-change by a Golay codeword followed by a coordinate permutation carries any of them to
-`(5, -3, -3, 1, …, 1) / 2`. -/
+/-- *The vectors of shape $`(\pm5, \mp3^2, \pm1^{21})` form one orbit of the monomial subgroup*: a
+sign change by a Golay codeword followed by a coordinate permutation carries any of them to
+$`(5, -3, -3, 1, \ldots, 1) / 2`. -/
 private theorem exists_mem_monomialSubgroup_apply_eq_baseVector {a : Fin 24 → ℤ}
     (ha : a ∈ leechOddTriadVectors) :
     ∃ g ∈ monomialSubgroup, g (fun i ↦ (a i : ℚ) / 2) = baseVector := by
@@ -196,7 +203,7 @@ private theorem exists_mem_monomialSubgroup_apply_eq_baseVector {a : Fin 24 → 
     push_cast
     ring
 
-/-- A vector of norm `8` lies in the orbit of the base vector as soon as some element of the
+/-- A vector of norm $`8` lies in the orbit of the base vector as soon as some element of the
 subgroup carries it to a vector of that orbit. -/
 private theorem exists_mem_apply_eq_baseVector_of_apply_eq {a a' : Fin 24 → ℤ} {g : Co0}
     (hg : g ∈ K) (hga' : g (fun i ↦ (a i : ℚ) / 2) = fun i ↦ (a' i : ℚ) / 2)
@@ -205,7 +212,7 @@ private theorem exists_mem_apply_eq_baseVector_of_apply_eq {a a' : Fin 24 → �
   obtain ⟨g', hg', h⟩ := ha'
   exact ⟨g' * g, K.mul_mem hg' hg, by rw [Isometry.mul_apply, hga', h]⟩
 
-/-- A vector of shape `(±5, ∓3², ±1²¹)` lies in the orbit of the base vector. -/
+/-- A vector of shape $`(\pm5, \mp3^2, \pm1^{21})` lies in the orbit of the base vector. -/
 private theorem exists_mem_apply_eq_baseVector_of_mem_leechOddTriadVectors
     (hN : monomialSubgroup ≤ K) {a : Fin 24 → ℤ} (ha : a ∈ leechOddTriadVectors) :
     ∃ g ∈ K, g (fun i ↦ (a i : ℚ) / 2) = baseVector := by
@@ -217,9 +224,10 @@ private theorem exists_mem_apply_eq_baseVector_of_mem_leechOddTriadVectors
 variable (hN : monomialSubgroup ≤ K) (hξ : sextetIsometry isSextet_standardSextet 0 ∈ K)
 include hN hξ
 
-/-- A vector of norm `8` with a coordinate of absolute value `v` and three further coordinates of
-absolute value `w`, where `v + 3 w = 10`, lies in the orbit of the base vector: the fusion step
-carries it to a vector with the coordinate `5`, which has the shape `(±5, ∓3², ±1²¹)`. -/
+/-- A vector of norm $`8` with a coordinate of absolute value {lean}`v` and three further
+coordinates of absolute value {lean}`w`, where {lean}`v + 3 * w = 10`, lies in the orbit of the base
+vector: the fusion step carries it to a vector with the coordinate $`5`, which has the shape
+$`(\pm5, \mp3^2, \pm1^{21})`. -/
 private theorem exists_mem_apply_eq_baseVector_of_add_eq_ten {a : Fin 24 → ℤ}
     (ha : a ∈ leechNormEightVectors) {S : Finset (Fin 24)} (hS : 2 < #S) {q : Fin 24}
     (hq : q ∉ S) {v w : ℤ} (hv : |a q| = v) (hw : ∀ p ∈ S, |a p| = w) (h : v + 3 * w = 10) :
@@ -230,7 +238,7 @@ private theorem exists_mem_apply_eq_baseVector_of_add_eq_ten {a : Fin 24 → ℤ
     (exists_mem_apply_eq_baseVector_of_mem_leechOddTriadVectors hN
       (mem_leechOddTriadVectors_of_abs_apply_eq_five ha' h5))
 
-/-- A vector of shape `(∓3⁵, ±1¹⁹)` lies in the orbit of the base vector. -/
+/-- A vector of shape $`(\mp3^5, \pm1^{19})` lies in the orbit of the base vector. -/
 private theorem exists_mem_apply_eq_baseVector_of_mem_leechOddPentadVectors {a : Fin 24 → ℤ}
     (ha : a ∈ leechOddPentadVectors) :
     ∃ g ∈ K, g (fun i ↦ (a i : ℚ) / 2) = baseVector := by
@@ -243,7 +251,7 @@ private theorem exists_mem_apply_eq_baseVector_of_mem_leechOddPentadVectors {a :
   · rcases (c q).eq_zero_or_eq_one with h | h <;> simp [hq, h, ZMod.val_one]
   · rcases (c p).eq_zero_or_eq_one with h | h <;> simp [hp, h, ZMod.val_one]
 
-/-- A vector of shape `(±2⁸, ±4², 0¹⁴)` lies in the orbit of the base vector. -/
+/-- A vector of shape $`(\pm2^8, \pm4^2, 0^{14})` lies in the orbit of the base vector. -/
 private theorem exists_mem_apply_eq_baseVector_of_mem_leechOctadPairVectors {a : Fin 24 → ℤ}
     (ha : a ∈ leechOctadPairVectors) :
     ∃ g ∈ K, g (fun i ↦ (a i : ℚ) / 2) = baseVector := by
@@ -261,7 +269,7 @@ private theorem exists_mem_apply_eq_baseVector_of_mem_leechOctadPairVectors {a :
     simp only [hpi, hpj, ↓reduceIte, add_zero]
     exact abs_leechOctadVector_of_ne_zero d hp0
 
-/-- A vector of shape `(±2¹², ±4, 0¹¹)` lies in the orbit of the base vector. -/
+/-- A vector of shape $`(\pm2^{12}, \pm4, 0^{11})` lies in the orbit of the base vector. -/
 private theorem exists_mem_apply_eq_baseVector_of_mem_leechDodecadVectors {a : Fin 24 → ℤ}
     (ha : a ∈ leechDodecadVectors) :
     ∃ g ∈ K, g (fun i ↦ (a i : ℚ) / 2) = baseVector := by
@@ -277,8 +285,8 @@ private theorem exists_mem_apply_eq_baseVector_of_mem_leechDodecadVectors {a : F
     rw [Pi.add_apply, Pi.single_eq_of_ne hpj, add_zero]
     exact abs_leechOctadVector_of_ne_zero d hp0
 
-/-- A vector of norm `8` with a vanishing coordinate and three further coordinates `±2` lies in
-the orbit of the base vector: the fusion step carries it to a vector with the coordinate `3`,
+/-- A vector of norm $`8` with a vanishing coordinate and three further coordinates $`\pm2` lies in
+the orbit of the base vector: the fusion step carries it to a vector with the coordinate $`3`,
 which has one of the two odd shapes. -/
 private theorem exists_mem_apply_eq_baseVector_of_abs_eq_two {a : Fin 24 → ℤ}
     (ha : a ∈ leechNormEightVectors) {S : Finset (Fin 24)} (hS : 2 < #S) {q : Fin 24}
@@ -292,7 +300,7 @@ private theorem exists_mem_apply_eq_baseVector_of_abs_eq_two {a : Fin 24 → ℤ
   · exact exists_mem_apply_eq_baseVector_of_mem_leechOddPentadVectors hN hξ h
   · exact exists_mem_apply_eq_baseVector_of_mem_leechOddTriadVectors hN h
 
-/-- A vector of shape `(±6, ±2⁷, 0¹⁶)` lies in the orbit of the base vector. -/
+/-- A vector of shape $`(\pm6, \pm2^7, 0^{16})` lies in the orbit of the base vector. -/
 private theorem exists_mem_apply_eq_baseVector_of_mem_leechTripledOctadVectors {a : Fin 24 → ℤ}
     (ha : a ∈ leechTripledOctadVectors) :
     ∃ g ∈ K, g (fun i ↦ (a i : ℚ) / 2) = baseVector := by
@@ -313,7 +321,7 @@ private theorem exists_mem_apply_eq_baseVector_of_mem_leechTripledOctadVectors {
   · rw [abs_mul, abs_leechOctadVector_of_ne_zero d (mem_filter.mp (mem_of_mem_erase hp)).2]
     simp [ne_of_mem_erase hp]
 
-/-- A vector of shape `(±2¹⁶, 0⁸)` lies in the orbit of the base vector. -/
+/-- A vector of shape $`(\pm2^{16}, 0^8)` lies in the orbit of the base vector. -/
 private theorem exists_mem_apply_eq_baseVector_of_mem_leechHexadecadVectors {a : Fin 24 → ℤ}
     (ha : a ∈ leechHexadecadVectors) :
     ∃ g ∈ K, g (fun i ↦ (a i : ℚ) / 2) = baseVector := by
@@ -329,8 +337,8 @@ private theorem exists_mem_apply_eq_baseVector_of_mem_leechHexadecadVectors {a :
     rw [leechOctadVector_eq_zero_iff.mpr (hq (mem_univ q)), abs_zero]
   · exact abs_leechOctadVector_of_ne_zero d (mem_filter.mp hp).2
 
-/-- A vector of shape `(±4⁴, 0²⁰)` lies in the orbit of the base vector: the fusion step carries
-it to a vector with the coordinate `6`, which has the shape `(±6, ±2⁷, 0¹⁶)`. -/
+/-- A vector of shape $`(\pm4^4, 0^{20})` lies in the orbit of the base vector: the fusion step
+carries it to a vector with the coordinate $`6`, which has the shape $`(\pm6, \pm2^7, 0^{16})`. -/
 private theorem exists_mem_apply_eq_baseVector_of_mem_leechTetradVectors {a : Fin 24 → ℤ}
     (ha : a ∈ leechTetradVectors) :
     ∃ g ∈ K, g (fun i ↦ (a i : ℚ) / 2) = baseVector := by
@@ -354,8 +362,8 @@ private theorem exists_mem_apply_eq_baseVector_of_mem_leechTetradVectors {a : Fi
     (exists_mem_apply_eq_baseVector_of_mem_leechTripledOctadVectors hN hξ
       (mem_leechTripledOctadVectors_of_abs_apply_eq_six ha' h6))
 
-/-- A vector of shape `(±8, 0²³)` lies in the orbit of the base vector: the fusion step carries
-it to a vector with the coordinate `4`, which has one of the three shapes with such a
+/-- A vector of shape $`(\pm8, 0^{23})` lies in the orbit of the base vector: the fusion step
+carries it to a vector with the coordinate $`4`, which has one of the three shapes with such a
 coordinate. -/
 private theorem exists_mem_apply_eq_baseVector_of_mem_leechAxisVectors {a : Fin 24 → ℤ}
     (ha : a ∈ leechAxisVectors) :
@@ -382,9 +390,9 @@ private theorem exists_mem_apply_eq_baseVector_of_mem_leechAxisVectors {a : Fin 
 
 /-! ### Transitivity on the vectors of norm eight -/
 
-/-- Every vector of norm `8` of the Leech lattice, in congruence coordinates, lies in the orbit
-of `(5, -3, -3, 1, …, 1) / 2` under any subgroup of `Co₀` containing the monomial subgroup and
-Conway's isometry of the standard sextet. -/
+/-- Every vector of norm $`8` of the Leech lattice, in congruence coordinates, lies in the orbit of
+$`(5, -3, -3, 1, \ldots, 1) / 2` under any subgroup of $`\mathrm{Co}_0` containing the monomial
+subgroup and Conway's isometry of the standard sextet. -/
 private theorem exists_mem_apply_eq_baseVector {a : Fin 24 → ℤ}
     (ha : a ∈ leechNormEightVectors) :
     ∃ g ∈ K, g (fun i ↦ (a i : ℚ) / 2) = baseVector := by
@@ -398,11 +406,12 @@ private theorem exists_mem_apply_eq_baseVector {a : Fin 24 → ℤ}
     exists_mem_apply_eq_baseVector_of_mem_leechOddPentadVectors hN hξ h,
     exists_mem_apply_eq_baseVector_of_mem_leechOddTriadVectors hN h]
 
-/-- **The monomial subgroup and Conway's isometry act transitively on the vectors of norm eight
-of the Leech lattice**: any subgroup `K` of `Co₀` containing the monomial subgroup `2¹² : M₂₄` and
-Conway's isometry of the standard sextet carries any vector of norm `8` to any other. Such a
-subgroup is all of `Co₀`, by `eq_top_of_monomialSubgroup_le_of_sextetIsometry_mem` below, which
-this theorem serves to prove. -/
+/-- *The monomial subgroup and Conway's isometry act transitively on the vectors of norm eight of
+the Leech lattice*: any subgroup {lean}`K` of $`\mathrm{Co}_0` containing the monomial subgroup
+$`2^{12} : M_{24}` and Conway's isometry of the standard sextet carries any vector of norm $`8` to
+any other. Such a subgroup is all of $`\mathrm{Co}_0`, by
+{forward}`eq_top_of_monomialSubgroup_le_of_sextetIsometry_mem` below, which this theorem serves to
+prove. -/
 private theorem exists_mem_apply_eq_of_mem_vectorsOfNorm_eight {x y : leechLattice}
     (hx : x ∈ leechLattice.vectorsOfNorm 8) (hy : y ∈ leechLattice.vectorsOfNorm 8) :
     ∃ g ∈ K, g (x : Fin 24 → ℚ) = y := by
@@ -415,9 +424,9 @@ private theorem exists_mem_apply_eq_of_mem_vectorsOfNorm_eight {x y : leechLatti
 
 /-! ### Conway's generators -/
 
-/-- **The monomial subgroup and Conway's isometry generate `Co₀`**: a subgroup of the isometry
-group of the Leech lattice containing the monomial subgroup `2¹² : M₂₄` and Conway's isometry of
-the standard sextet is the whole group. -/
+/-- *The monomial subgroup and Conway's isometry generate $`\mathrm{Co}_0`*: a subgroup of the
+isometry group of the Leech lattice containing the monomial subgroup $`2^{12} : M_{24}` and Conway's
+isometry of the standard sextet is the whole group. -/
 theorem eq_top_of_monomialSubgroup_le_of_sextetIsometry_mem : K = ⊤ := by
   refine eq_top_of_monomialSubgroup_le hN fun g ↦ ?_
   have h0 : leechFrameVector 0 ∈ leechLattice.vectorsOfNorm 8 :=
@@ -430,15 +439,15 @@ theorem eq_top_of_monomialSubgroup_le_of_sextetIsometry_mem : K = ⊤ := by
 
 omit hN hξ
 
-/-- **Conway's generators of `Co₀`**: the isometry group of the Leech lattice is generated by the
-monomial subgroup `2¹² : M₂₄` and Conway's isometry `ξ` of the standard sextet. -/
+/-- *Conway's generators of $`\mathrm{Co}_0`*: the isometry group of the Leech lattice is generated
+by the monomial subgroup $`2^{12} : M_{24}` and Conway's isometry $`\xi` of the standard sextet. -/
 theorem monomialSubgroup_sup_zpowers_sextetIsometry :
     monomialSubgroup ⊔ Subgroup.zpowers (sextetIsometry isSextet_standardSextet 0) = ⊤ :=
   eq_top_of_monomialSubgroup_le_of_sextetIsometry_mem le_sup_left
     (Subgroup.mem_sup_right (Subgroup.mem_zpowers _))
 
-/-- **`Co₀` is transitive on the vectors of norm eight of the Leech lattice**: any vector of norm
-`8` is carried to any other by an isometry of the lattice. -/
+/-- *$`\mathrm{Co}_0` is transitive on the vectors of norm eight of the Leech lattice*: any vector
+of norm $`8` is carried to any other by an isometry of the lattice. -/
 theorem exists_apply_eq_of_mem_vectorsOfNorm_eight {x y : leechLattice}
     (hx : x ∈ leechLattice.vectorsOfNorm 8) (hy : y ∈ leechLattice.vectorsOfNorm 8) :
     ∃ g : Co0, g (x : Fin 24 → ℚ) = y := by
@@ -448,8 +457,8 @@ theorem exists_apply_eq_of_mem_vectorsOfNorm_eight {x y : leechLattice}
 
 end Co0
 
-/-- **The orbit of the frame class under `Co₁`** consists of all the classes of `Λ / 2Λ`
-represented by vectors of norm `8` of the Leech lattice. -/
+/-- *The orbit of the frame class under $`\mathrm{Co}_1`* consists of all the classes of
+$`\Lambda / 2\Lambda` represented by vectors of norm $`8` of the Leech lattice. -/
 theorem Co1.orbit_leechFrameClass :
     orbit Co1 leechFrameClass = leechLattice.normClassesModTwo 8 := by
   refine Co1.orbit_leechFrameClass_subset_normClassesModTwo.antisymm fun c hc ↦ ?_

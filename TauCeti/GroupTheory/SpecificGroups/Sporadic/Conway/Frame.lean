@@ -8,46 +8,51 @@ module
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Monomial
 public import TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.Frame
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stabilizer of the coordinate frame of the Leech lattice
 
-The forty-eight vectors `±4 eᵢ` of the Leech lattice `Λ ⊆ ℚ^(Fin 24)` are the vectors of norm `8`
-in one class of `Λ / 2Λ`, the *frame class* `TauCeti.leechFrameClass`
-(`TauCeti.mem_vectorsOfNorm_and_mk_eq_leechFrameClass_iff`).
+The forty-eight vectors $`\pm4 e_i` of the Leech lattice
+$`\Lambda \subseteq \mathbb{Q}^{\operatorname{Fin}(24)}` are the vectors of norm $`8` in one class
+of $`\Lambda / 2\Lambda`, the _frame class_ {name}`TauCeti.leechFrameClass`
+({name}`TauCeti.mem_vectorsOfNorm_and_mk_eq_leechFrameClass_iff`).
 
-An isometry of `Λ` fixing the frame class permutes the coordinate frame, so it is a signed
-coordinate change, and by `TauCeti.Sporadic.Co0.mem_monomialSubgroup_iff` it lies in the monomial
-subgroup `2¹² : M₂₄`. Hence the monomial subgroup is the full stabilizer of the frame class in
-`Co₀ = Aut(Λ)`, and its image is the stabilizer in `Co₁`. Two consequences reduce the structure of
-`Co₀` to the orbit of the frame class, which consists of classes represented by vectors of norm
-`8`:
+An isometry of $`\Lambda` fixing the frame class permutes the coordinate frame, so it is a signed
+coordinate change, and by {name}`TauCeti.Sporadic.Co0.mem_monomialSubgroup_iff` it lies in the
+monomial subgroup $`2^{12} : M_{24}`. Hence the monomial subgroup is the full stabilizer of the
+frame class in $`\mathrm{Co}_0 = \operatorname{Aut}(\Lambda)`, and its image is the stabilizer in
+$`\mathrm{Co}_1`. Two consequences reduce the structure of $`\mathrm{Co}_0` to the orbit of the
+frame class, which consists of classes represented by vectors of norm $`8`:
 
-* the order of `Co₀` is `1002795171840 = 2¹² · |M₂₄|` times the length of that orbit;
-* a subgroup of `Co₀` that contains the monomial subgroup and moves the frame class to each class
-  of that orbit is all of `Co₀`.
+* the order of $`\mathrm{Co}_0` is $`1002795171840 = 2^{12} \cdot |M_{24}|` times the length of that
+  orbit;
+* a subgroup of $`\mathrm{Co}_0` that contains the monomial subgroup and moves the frame class to
+  each class of that orbit is all of $`\mathrm{Co}_0`.
 
-Neither the length of the orbit nor a generating set of `Co₀` is determined here.
+Neither the length of the orbit nor a generating set of $`\mathrm{Co}_0` is determined here.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Co0.reductionHom_apply_leechFrameClass_eq_iff`: an isometry of the Leech
-  lattice fixes the frame class exactly when it lies in the monomial subgroup.
-* `TauCeti.Sporadic.Co1.stabilizer_leechFrameClass`: the stabilizer of the frame class in `Co₁` is
-  the image of the monomial subgroup.
-* `TauCeti.Sporadic.Co0.index_monomialSubgroup_eq_ncard_orbit_leechFrameClass` and
-  `TauCeti.Sporadic.Co0.natCard_eq_mul_ncard_orbit_leechFrameClass`: the index of the monomial
-  subgroup and the order of `Co₀` in terms of the orbit of the frame class.
-* `TauCeti.Sporadic.Co0.eq_top_of_monomialSubgroup_le`: the generation criterion.
-* `TauCeti.Sporadic.Co0.mem_monomialSubgroup_of_apply_single_four`: an isometry carrying one
-  frame vector `4 eᵢ` to a frame vector is monomial.
+* {forward}`TauCeti.Sporadic.Co0.reductionHom_apply_leechFrameClass_eq_iff`: an isometry of the
+  Leech lattice fixes the frame class exactly when it lies in the monomial subgroup.
+* {forward}`TauCeti.Sporadic.Co1.stabilizer_leechFrameClass`: the stabilizer of the frame class in
+  $`\mathrm{Co}_1` is the image of the monomial subgroup.
+* {forward}`TauCeti.Sporadic.Co0.index_monomialSubgroup_eq_ncard_orbit_leechFrameClass` and
+  {forward}`TauCeti.Sporadic.Co0.natCard_eq_mul_ncard_orbit_leechFrameClass`: the index of the
+  monomial subgroup and the order of $`\mathrm{Co}_0` in terms of the orbit of the frame class.
+* {forward}`TauCeti.Sporadic.Co0.eq_top_of_monomialSubgroup_le`: the generation criterion.
+* {forward}`TauCeti.Sporadic.Co0.mem_monomialSubgroup_of_apply_single_four`: an isometry carrying
+  one frame vector $`4 e_i` to a frame vector is monomial.
 
 ## References
 
-* J. H. Conway, *A group of order 8,315,553,613,086,720,000*, Bull. London Math. Soc. **1**
+* J. H. Conway, _A group of order 8,315,553,613,086,720,000_, Bull. London Math. Soc. *1*
   (1969), 79–88.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 10, §3.
-* R. A. Wilson, *The Finite Simple Groups*, §5.4.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 10, §3.
+* R. A. Wilson, _The Finite Simple Groups_, §5.4.
 -/
 
 public section
@@ -58,7 +63,8 @@ open IntegralLattice
 
 namespace Co0
 
-/-- An isometry of the Leech lattice fixing the frame class sends each `4 eᵢ` to some `±4 eⱼ`. -/
+/-- An isometry of the Leech lattice fixing the frame class sends each $`4 e_i` to some $`\pm4 e_j`.
+-/
 private theorem exists_apply_single_four_eq {g : Co0}
     (hg : Isometry.reductionHom leechLattice 2 g leechFrameClass = leechFrameClass) (i : Fin 24) :
     ∃ (j : Fin 24) (u : ℤˣ), g (Pi.single i 4) = (u : ℚ) • (Pi.single j 4 : Fin 24 → ℚ) := by
@@ -72,9 +78,10 @@ private theorem exists_apply_single_four_eq {g : Co0}
   · exact ⟨j, 1, by simpa [coe_leechFrameVector] using congrArg Subtype.val h⟩
   · exact ⟨j, -1, by simpa [coe_leechFrameVector] using congrArg Subtype.val h⟩
 
-/-- **The monomial subgroup is the stabilizer of the frame class.** An isometry of the Leech
-lattice fixes the class of the coordinate frame in `Λ / 2Λ` exactly when it lies in the monomial
-subgroup `2¹² : M₂₄`: it then permutes the vectors `±4 eᵢ`, so it is a signed coordinate change. -/
+/-- *The monomial subgroup is the stabilizer of the frame class.* An isometry of the Leech lattice
+fixes the class of the coordinate frame in $`\Lambda / 2\Lambda` exactly when it lies in the
+monomial subgroup $`2^{12} : M_{24}`: it then permutes the vectors $`\pm4 e_i`, so it is a signed
+coordinate change. -/
 theorem reductionHom_apply_leechFrameClass_eq_iff (g : Co0) :
     Isometry.reductionHom leechLattice 2 g leechFrameClass = leechFrameClass ↔
       g ∈ monomialSubgroup := by
@@ -115,8 +122,8 @@ theorem reductionHom_apply_leechFrameClass_eq_iff (g : Co0) :
     rw [leechFrameClass_def, Isometry.reductionHom_apply_mk, ← leechFrameClass_def]
     exact (mem_vectorsOfNorm_and_mk_eq_leechFrameClass_iff.mpr ⟨σ 0, h0⟩).2
 
-/-- **An isometry of the Leech lattice carrying a frame vector `4 eᵢ` to a frame vector `4 eⱼ` is
-monomial**: it fixes the frame class of `Λ / 2Λ`. -/
+/-- *An isometry of the Leech lattice carrying a frame vector $`4 e_i` to a frame vector $`4 e_j` is
+monomial*: it fixes the frame class of $`\Lambda / 2\Lambda`. -/
 theorem mem_monomialSubgroup_of_apply_single_four {g : Co0} {i j : Fin 24}
     (h : g (Pi.single i 4) = Pi.single j 4) : g ∈ monomialSubgroup := by
   have hg : g.carrierEquiv (leechFrameVector i) = leechFrameVector j :=
@@ -126,9 +133,9 @@ theorem mem_monomialSubgroup_of_apply_single_four {g : Co0} {i j : Fin 24}
   rw [← mk_leechFrameVector i, Isometry.reductionHom_apply_mk, hg, mk_leechFrameVector,
     mk_leechFrameVector]
 
-/-- **The generation criterion for `Co₀`.** A subgroup of the isometry group of the Leech lattice
-that contains the monomial subgroup and moves the frame class to every class of its orbit is the
-whole group. -/
+/-- *The generation criterion for $`\mathrm{Co}_0`.* A subgroup of the isometry group of the Leech
+lattice that contains the monomial subgroup and moves the frame class to every class of its orbit is
+the whole group. -/
 theorem eq_top_of_monomialSubgroup_le {H : Subgroup Co0} (hH : monomialSubgroup ≤ H)
     (h : ∀ g : Co0, ∃ k ∈ H, Isometry.reductionHom leechLattice 2 k leechFrameClass =
       Isometry.reductionHom leechLattice 2 g leechFrameClass) : H = ⊤ := by
@@ -147,8 +154,8 @@ end Co0
 
 namespace Co1
 
-/-- **The stabilizer of the frame class in `Co₁`** is the image of the monomial subgroup
-`2¹² : M₂₄` of `Co₀`. -/
+/-- *The stabilizer of the frame class in $`\mathrm{Co}_1`* is the image of the monomial subgroup
+$`2^{12} : M_{24}` of $`\mathrm{Co}_0`. -/
 theorem stabilizer_leechFrameClass :
     MulAction.stabilizer Co1 leechFrameClass =
       Co0.monomialSubgroup.map (QuotientGroup.mk' _) := by
@@ -164,8 +171,8 @@ theorem stabilizer_leechFrameClass :
       ⟨k⁻¹ * e, QuotientGroup.eq.mp hke, by group⟩
     exact mul_mem hk (Subgroup.zpowers_le.mpr Co0.neg_mem_monomialSubgroup hz)
 
-/-- The orbit of the frame class under `Co₁` consists of classes represented by vectors of norm
-`8`. -/
+/-- The orbit of the frame class under $`\mathrm{Co}_1` consists of classes represented by vectors
+of norm $`8`. -/
 theorem orbit_leechFrameClass_subset_normClassesModTwo :
     MulAction.orbit Co1 leechFrameClass ⊆ leechLattice.normClassesModTwo 8 := by
   intro c hc
@@ -179,16 +186,17 @@ end Co1
 
 namespace Co0
 
-/-- The index of the monomial subgroup `2¹² : M₂₄` in `Co₀` is the length of the orbit of the
-frame class. -/
+/-- The index of the monomial subgroup $`2^{12} : M_{24}` in $`\mathrm{Co}_0` is the length of the
+orbit of the frame class. -/
 theorem index_monomialSubgroup_eq_ncard_orbit_leechFrameClass :
     monomialSubgroup.index = (MulAction.orbit Co1 leechFrameClass).ncard := by
   rw [← MulAction.index_stabilizer, Co1.stabilizer_leechFrameClass,
     Subgroup.index_map_eq _ (QuotientGroup.mk'_surjective _)
       ((QuotientGroup.ker_mk' _).trans_le (Subgroup.zpowers_le.mpr neg_mem_monomialSubgroup))]
 
-/-- **The order of `Co₀` through the frame class.** The isometry group of the Leech lattice has
-order `1002795171840 = 2¹² · |M₂₄|` times the length of the orbit of the frame class. -/
+/-- *The order of $`\mathrm{Co}_0` through the frame class.* The isometry group of the Leech lattice
+has order $`1002795171840 = 2^{12} \cdot |M_{24}|` times the length of the orbit of the frame class.
+-/
 theorem natCard_eq_mul_ncard_orbit_leechFrameClass :
     Nat.card Co0 = 1002795171840 * (MulAction.orbit Co1 leechFrameClass).ncard := by
   rw [← index_monomialSubgroup_eq_ncard_orbit_leechFrameClass, ← natCard_monomialSubgroup,

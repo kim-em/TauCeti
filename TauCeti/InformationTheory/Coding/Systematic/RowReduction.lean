@@ -8,6 +8,8 @@ module
 public import TauCeti.InformationTheory.Coding.Systematic.Basic
 public import TauCeti.InformationTheory.Coding.RowOperations
 
+set_option doc.verso true
+
 /-!
 # Systematic row reduction of a given generator
 
@@ -23,7 +25,7 @@ information set before taking the inverse. The information-set criterion and gen
 normalization need only finitely many rows. The explicit check-matrix formula does not require
 finite length; only kernel recovery does.
 
-The conventions follow Huffman and Pless, *Fundamentals of Error-Correcting Codes*,
+The conventions follow Huffman and Pless, _Fundamentals of Error-Correcting Codes_,
 Sections 1.2–1.4 (systematic generators and parity checks).
 -/
 
@@ -129,8 +131,8 @@ theorem generatorMatrix_eq_inv_mul_submatrix {G : Matrix ρ ι F}
 variable [DecidableEq ↥sᶜ] [DecidablePred (· ∈ s)]
 
 open Classical in
-/-- The check matrix calculated from a given generator has redundancy block `-Aᵀ`, where
-`A` is the complementary block after systematic row reduction. -/
+/-- The check matrix calculated from a given generator has redundancy block $`-A^T`, where
+$`A` is the complementary block after systematic row reduction. -/
 theorem parityCheckMatrix_eq_fromCols_inv_mul {G : Matrix ρ ι F}
     (hG : C.IsGeneratorMatrix G) (e : s ≃ ρ) :
     h.parityCheckMatrix =

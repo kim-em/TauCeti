@@ -12,43 +12,51 @@ import Mathlib.Probability.Distributions.Gaussian.Fernique
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Probability.Distributions.Gaussian.Multivariate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential entropy and Gaussian laws
 
-For a probability measure `μ` on `EuclideanSpace ℝ ι` with a finite second moment and a
-nondegenerate Gaussian law `N(m, S)`, the divergence of `μ` from `N(m, S)` is
+For a probability measure $`\mu` on {forward_lean}`EuclideanSpace ℝ ι` with a finite second moment
+and a nondegenerate Gaussian law $`N(m, S)`, the divergence of $`\mu` from $`N(m, S)` is
 
-`klDiv μ N(m, S) = (1/2) log ((2π)^d det S) + (1/2) ∫ ⟪x - m, S⁻¹ (x - m)⟫ dμ(x) - h(μ)`
+$`\operatorname{klDiv}(\mu, N(m, S)) = \frac{1}{2} \log((2\pi)^d \det S) + \frac{1}{2} \int \langle x - m, S^{-1}(x - m) \rangle \, d\mu(x) - h(\mu)`
 
-in `EReal`, with `d` the dimension and `h` the differential entropy
-(`TauCeti.klDiv_multivariateGaussian_eq_sub_differentialEntropy`). Both sides are `⊤` exactly when
-`h(μ) = ⊥`, for instance when `μ` has no density
-(`TauCeti.differentialEntropy_of_not_absolutelyContinuous`). Since the divergence is nonnegative,
-`h(μ) ≤ (1/2) log ((2π)^d det S) + (1/2) ∫ ⟪x - m, S⁻¹ (x - m)⟫ dμ(x)`
-(`TauCeti.differentialEntropy_le_log_det_add_integral_inner`). The identity comes from writing
-`N(m, S)` as Lebesgue measure tilted by `x ↦ -⟪x - m, S⁻¹ (x - m)⟫ / 2`
-(`TauCeti.Probability.multivariateGaussian_eq_tilted`) and changing the reference measure of the
-Boltzmann entropy (`TauCeti.klDiv_tilted_eq_boltzmannEntropy`). Against the standard Gaussian it
-reads `klDiv μ N(0, 1) = (d log (2π) + ∫ ‖x‖² dμ) / 2 - h(μ)`
-(`TauCeti.klDiv_multivariateGaussian_zero_one`).
+in {name}`EReal`, with $`d` the dimension and $`h` the differential entropy
+({forward}`TauCeti.klDiv_multivariateGaussian_eq_sub_differentialEntropy`). Both sides are $`\top`
+exactly when $`h(\mu) = \bot`, for instance when $`\mu` has no density
+({name}`TauCeti.differentialEntropy_of_not_absolutelyContinuous`). Since the divergence is
+nonnegative,
+$`h(\mu) \le \frac{1}{2} \log((2\pi)^d \det S) + \frac{1}{2} \int \langle x - m, S^{-1}(x - m) \rangle \, d\mu(x)`
+({forward}`TauCeti.differentialEntropy_le_log_det_add_integral_inner`). The identity comes from
+writing $`N(m, S)` as Lebesgue measure tilted by
+$`x \mapsto -\langle x - m, S^{-1}(x - m) \rangle / 2`
+({name}`TauCeti.Probability.multivariateGaussian_eq_tilted`) and changing the reference measure of
+the Boltzmann entropy ({name}`TauCeti.klDiv_tilted_eq_boltzmannEntropy`). Against the standard
+Gaussian it reads
+$`\operatorname{klDiv}(\mu, N(0, 1)) = (d \log(2\pi) + \int \|x\|^2 \, d\mu) / 2 - h(\mu)`
+({forward}`TauCeti.klDiv_multivariateGaussian_zero_one`).
 
-Taking for `m` the mean of `μ` and for `S` its covariance matrix `Σ`, the quadratic term is
-`d / 2`, so the divergence from the Gaussian with the same first two moments is the gap
-`(1/2) log ((2πe)^d det Σ) - h(μ)` (`TauCeti.klDiv_multivariateGaussian_covMatrix`). Since
-the divergence is nonnegative and vanishes only between equal laws, this gives the **Gaussian
-maximum entropy** theorem: `h(μ) ≤ (1/2) log ((2πe)^d det Σ)`, with equality exactly when
-`μ = N(∫ x dμ, Σ)` (`TauCeti.differentialEntropy_le_of_covMatrix`,
-`TauCeti.differentialEntropy_eq_iff_eq_multivariateGaussian`). In particular
-`h(N(m, S)) = (1/2) log ((2πe)^d det S)` (`TauCeti.differentialEntropy_multivariateGaussian`),
-and a bound `∫ ‖x‖² dμ ≤ a` gives `h(μ) ≤ (d/2) log (2πe a / d)`
-(`TauCeti.differentialEntropy_le_of_integral_norm_sq_le`).
+Taking for $`m` the mean of $`\mu` and for $`S` its covariance matrix $`\Sigma`, the quadratic term
+is $`d / 2`, so the divergence from the Gaussian with the same first two moments is the gap
+$`\frac{1}{2} \log((2\pi e)^d \det \Sigma) - h(\mu)`
+({forward}`TauCeti.klDiv_multivariateGaussian_covMatrix`). Since the divergence is nonnegative and
+vanishes only between equal laws, this gives the *Gaussian maximum entropy* theorem:
+$`h(\mu) \le \frac{1}{2} \log((2\pi e)^d \det \Sigma)`, with equality exactly when
+$`\mu = N(\int x \, d\mu, \Sigma)` ({forward}`TauCeti.differentialEntropy_le_of_covMatrix`,
+{forward}`TauCeti.differentialEntropy_eq_iff_eq_multivariateGaussian`). In particular
+$`h(N(m, S)) = \frac{1}{2} \log((2\pi e)^d \det S)`
+({forward}`TauCeti.differentialEntropy_multivariateGaussian`), and a bound
+$`\int \|x\|^2 \, d\mu \le a` gives $`h(\mu) \le \frac{d}{2} \log(2\pi e a / d)`
+({forward}`TauCeti.differentialEntropy_le_of_integral_norm_sq_le`).
 
 ## References
 
-* Y. Polyanskiy and Y. Wu, *Information Theory: From Coding to Learning*, Cambridge University
+* Y. Polyanskiy and Y. Wu, _Information Theory: From Coding to Learning_, Cambridge University
   Press, 2024, Theorem 2.8 and its proof, and (2.18)–(2.20).
-* O. Rioul, *Information theoretic proofs of entropy power inequalities*, IEEE Trans. Inform.
+* O. Rioul, _Information theoretic proofs of entropy power inequalities_, IEEE Trans. Inform.
   Theory 57 (2011), 33–55, (6) and (7).
 -/
 
@@ -62,11 +70,11 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {μ : Measure (EuclideanSpace ℝ ι)}
   {S : Matrix ι ι ℝ}
 
-/-- **Divergence from a Gaussian law.** For a probability measure `μ` with a finite second
-moment and a positive definite `S`,
-`klDiv μ N(m, S) = (1/2) log ((2π)^d det S) + (1/2) ∫ ⟪x - m, S⁻¹ (x - m)⟫ dμ - h(μ)` in `EReal`,
-where `d` is the dimension; both sides are `⊤` exactly when `h(μ) = ⊥`, in particular when `μ`
-has no density (Polyanskiy–Wu, proof of Theorem 2.8). -/
+/-- *Divergence from a Gaussian law.* For a probability measure {lean}`μ` with a finite second
+moment and a positive definite {lean}`S`,
+$`\operatorname{klDiv}(\mu, N(m, S)) = \frac{1}{2} \log((2\pi)^d \det S) + \frac{1}{2} \int \langle x - m, S^{-1}(x - m) \rangle \, d\mu - h(\mu)`
+in {name}`EReal`, where $`d` is the dimension; both sides are $`\top` exactly when $`h(\mu) = \bot`,
+in particular when {lean}`μ` has no density (Polyanskiy–Wu, proof of Theorem 2.8). -/
 theorem klDiv_multivariateGaussian_eq_sub_differentialEntropy [IsProbabilityMeasure μ]
     (hμ : MemLp id 2 μ) (hS : S.PosDef) (m : EuclideanSpace ℝ ι) :
     (klDiv μ (multivariateGaussian m S) : EReal) =
@@ -100,10 +108,10 @@ theorem klDiv_multivariateGaussian_eq_sub_differentialEntropy [IsProbabilityMeas
     simp
   | coe e => norm_cast; ring
 
-/-- **Gibbs bound against a Gaussian law.** For a probability measure `μ` with a finite second
-moment and a positive definite `S`,
-`h(μ) ≤ (1/2) log ((2π)^d det S) + (1/2) ∫ ⟪x - m, S⁻¹ (x - m)⟫ dμ`, where `d` is the dimension,
-since `klDiv μ N(m, S)` is nonnegative. -/
+/-- *Gibbs bound against a Gaussian law.* For a probability measure {lean}`μ` with a finite second
+moment and a positive definite {lean}`S`,
+$`h(\mu) \le \frac{1}{2} \log((2\pi)^d \det S) + \frac{1}{2} \int \langle x - m, S^{-1}(x - m) \rangle \, d\mu`,
+where $`d` is the dimension, since $`\operatorname{klDiv}(\mu, N(m, S))` is nonnegative. -/
 theorem differentialEntropy_le_log_det_add_integral_inner [IsProbabilityMeasure μ]
     (hμ : MemLp id 2 μ) (hS : S.PosDef) (m : EuclideanSpace ℝ ι) :
     differentialEntropy μ ≤
@@ -113,9 +121,10 @@ theorem differentialEntropy_le_log_det_add_integral_inner [IsProbabilityMeasure 
   rwa [klDiv_multivariateGaussian_eq_sub_differentialEntropy hμ hS m,
     EReal.sub_nonneg (.inl (EReal.coe_ne_top _)) (.inl (EReal.coe_ne_bot _))] at h
 
-/-- **Divergence from the standard Gaussian law.** For a probability measure `μ` with a finite
-second moment, `klDiv μ N(0, 1) = (d log (2π) + ∫ ‖x‖² dμ) / 2 - h(μ)` in `EReal`, where `d` is
-the dimension. -/
+/-- *Divergence from the standard Gaussian law.* For a probability measure {lean}`μ` with a finite
+second moment,
+$`\operatorname{klDiv}(\mu, N(0, 1)) = (d \log(2\pi) + \int \|x\|^2 \, d\mu) / 2 - h(\mu)` in
+{name}`EReal`, where $`d` is the dimension. -/
 theorem klDiv_multivariateGaussian_zero_one [IsProbabilityMeasure μ] (hμ : MemLp id 2 μ) :
     (klDiv μ (multivariateGaussian 0 (1 : Matrix ι ι ℝ)) : EReal) =
       (((Fintype.card ι * Real.log (2 * π) + ∫ x, ‖x‖ ^ 2 ∂μ) / 2 : ℝ) : EReal) -
@@ -123,8 +132,8 @@ theorem klDiv_multivariateGaussian_zero_one [IsProbabilityMeasure μ] (hμ : Mem
   rw [klDiv_multivariateGaussian_eq_sub_differentialEntropy hμ Matrix.PosDef.one 0]
   simp [Real.log_pow, add_div]
 
-/-- At the mean and covariance matrix `Σ` of `μ`, the quadratic term is `tr (Σ⁻¹ Σ) / 2 = d / 2`,
-which turns `2π` into `2πe`. -/
+/-- At the mean and covariance matrix $`\Sigma` of {lean}`μ`, the quadratic term is
+$`tr(\Sigma^{-1}(\Sigma)) / 2 = d / 2`, which turns $`2\pi` into $`2\pi e`. -/
 private theorem log_det_add_integral_inner_covMatrix [IsProbabilityMeasure μ]
     (hμ : MemLp id 2 μ) (hcov : (covMatrix μ).PosDef) :
     Real.log ((2 * π) ^ Fintype.card ι * (covMatrix μ).det) / 2 +
@@ -145,10 +154,10 @@ private theorem log_det_add_integral_inner_covMatrix [IsProbabilityMeasure μ]
   rw [htr, hsplit, Real.log_mul (Real.exp_pos _).ne' hpos.ne', Real.log_exp]
   ring
 
-/-- **The entropy gap to the Gaussian with the same moments.** For a probability measure `μ`
-with a finite second moment and a positive definite covariance matrix `Σ`, the divergence of
-`μ` from `N(∫ x dμ, Σ)` is `(1/2) log ((2πe)^d det Σ) - h(μ)` (Polyanskiy–Wu, proof of
-Theorem 2.8). -/
+/-- *The entropy gap to the Gaussian with the same moments.* For a probability measure {lean}`μ`
+with a finite second moment and a positive definite covariance matrix $`\Sigma`, the divergence of
+{lean}`μ` from $`N(\int x \, d\mu, \Sigma)` is $`\frac{1}{2} \log((2\pi e)^d \det \Sigma) - h(\mu)`
+(Polyanskiy–Wu, proof of Theorem 2.8). -/
 theorem klDiv_multivariateGaussian_covMatrix [IsProbabilityMeasure μ] (hμ : MemLp id 2 μ)
     (hcov : (covMatrix μ).PosDef) :
     (klDiv μ (multivariateGaussian (∫ x, x ∂μ) (covMatrix μ)) : EReal) =
@@ -157,9 +166,9 @@ theorem klDiv_multivariateGaussian_covMatrix [IsProbabilityMeasure μ] (hμ : Me
   rw [klDiv_multivariateGaussian_eq_sub_differentialEntropy hμ hcov,
     log_det_add_integral_inner_covMatrix hμ hcov]
 
-/-- **Gaussian maximum entropy.** A probability measure `μ` with a finite second moment and a
-positive definite covariance matrix `Σ` has differential entropy at most
-`(1/2) log ((2πe)^d det Σ)` (Polyanskiy–Wu, Theorem 2.8, (2.19); Rioul, (6)). -/
+/-- *Gaussian maximum entropy.* A probability measure {lean}`μ` with a finite second moment and a
+positive definite covariance matrix $`\Sigma` has differential entropy at most
+$`\frac{1}{2} \log((2\pi e)^d \det \Sigma)` (Polyanskiy–Wu, Theorem 2.8, (2.19); Rioul, (6)). -/
 theorem differentialEntropy_le_of_covMatrix [IsProbabilityMeasure μ] (hμ : MemLp id 2 μ)
     (hcov : (covMatrix μ).PosDef) :
     differentialEntropy μ ≤
@@ -167,10 +176,10 @@ theorem differentialEntropy_le_of_covMatrix [IsProbabilityMeasure μ] (hμ : Mem
   have h := differentialEntropy_le_log_det_add_integral_inner hμ hcov (∫ x, x ∂μ)
   rwa [log_det_add_integral_inner_covMatrix hμ hcov] at h
 
-/-- **Equality in the Gaussian maximum entropy theorem.** A probability measure `μ` with a finite
-second moment and a positive definite covariance matrix `Σ` has differential entropy
-`(1/2) log ((2πe)^d det Σ)` if and only if it is the Gaussian law `N(∫ x dμ, Σ)`
-(Polyanskiy–Wu, Theorem 2.8; Rioul, (7)). -/
+/-- *Equality in the Gaussian maximum entropy theorem.* A probability measure {lean}`μ` with a
+finite second moment and a positive definite covariance matrix $`\Sigma` has differential entropy
+$`\frac{1}{2} \log((2\pi e)^d \det \Sigma)` if and only if it is the Gaussian law
+$`N(\int x \, d\mu, \Sigma)` (Polyanskiy–Wu, Theorem 2.8; Rioul, (7)). -/
 theorem differentialEntropy_eq_iff_eq_multivariateGaussian [IsProbabilityMeasure μ]
     (hμ : MemLp id 2 μ) (hcov : (covMatrix μ).PosDef) :
     differentialEntropy μ =
@@ -186,8 +195,8 @@ theorem differentialEntropy_eq_iff_eq_multivariateGaussian [IsProbabilityMeasure
     norm_cast
     rw [sub_eq_zero, eq_comm]
 
-/-- **Differential entropy of a Gaussian law.** For positive definite `S`,
-`h(N(m, S)) = (1/2) log ((2πe)^d det S)` (Polyanskiy–Wu, (2.18)). -/
+/-- *Differential entropy of a Gaussian law.* For positive definite {lean}`S`,
+$`h(N(m, S)) = \frac{1}{2} \log((2\pi e)^d \det S)` (Polyanskiy–Wu, (2.18)). -/
 theorem differentialEntropy_multivariateGaussian (hS : S.PosDef) (m : EuclideanSpace ℝ ι) :
     differentialEntropy (multivariateGaussian m S) =
       ((Real.log ((2 * π * exp 1) ^ Fintype.card ι * S.det) / 2 : ℝ) : EReal) := by
@@ -199,10 +208,10 @@ theorem differentialEntropy_multivariateGaussian (hS : S.PosDef) (m : EuclideanS
   rwa [hS'] at h
 
 omit [DecidableEq ι] in
-/-- **Maximum entropy under a second moment bound.** A probability measure `μ` with
-`∫ ‖x‖² dμ ≤ a` has differential entropy at most `(d/2) log (2πe a / d)`, with `d` the dimension
-(Polyanskiy–Wu, (2.20)). When `a ≤ 0` and `d ≥ 1` the measure is the point mass at `0`, whose
-entropy is `⊥`; when `d = 0` both sides are `0`. -/
+/-- *Maximum entropy under a second moment bound.* A probability measure {lean}`μ` with
+$`\int \|x\|^2 \, d\mu \le a` has differential entropy at most $`\frac{d}{2} \log(2\pi e a / d)`,
+with $`d` the dimension (Polyanskiy–Wu, (2.20)). When $`a \le 0` and $`d \ge 1` the measure is the
+point mass at $`0`, whose entropy is $`\bot`; when $`d = 0` both sides are $`0`. -/
 theorem differentialEntropy_le_of_integral_norm_sq_le [IsProbabilityMeasure μ]
     (hμ : MemLp id 2 μ) {a : ℝ} (h : ∫ x, ‖x‖ ^ 2 ∂μ ≤ a) :
     differentialEntropy μ ≤

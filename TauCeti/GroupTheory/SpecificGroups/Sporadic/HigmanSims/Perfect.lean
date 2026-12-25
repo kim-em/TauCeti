@@ -8,18 +8,20 @@ module
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.HigmanSims.Basic
 public import TauCeti.GroupTheory.Presentation.Perfect
 
+set_option doc.verso true
+
 /-!
 # Perfectness of the Higman--Sims presentation and permutation model
 
 The exact Higman--Sims presentation is perfect, already from its first three relations
-`a² = b⁵ = (ab)¹¹ = 1`, whose exponents are pairwise coprime.
+$`a^2 = b^5 = (ab)^{11} = 1`, whose exponents are pairwise coprime.
 The canonical ATLAS permutation model is consequently perfect through the existing presentation
 surjection. Neither statement assumes finiteness or simplicity of the presented group.
 
 ## References
 
-* J. N. Bray, ATLAS presentation `HSG1-P1`, demonstration of correctness,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/pres/HSG1-P1>.
+* J. N. Bray, ATLAS presentation HSG1-P1, demonstration of correctness,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/pres/HSG1-P1`.
 -/
 
 public section

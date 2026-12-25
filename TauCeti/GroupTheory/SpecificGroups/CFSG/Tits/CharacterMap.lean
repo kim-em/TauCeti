@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.CharacterMap
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Tits.Basic
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.HalfFrobenius
 
+set_option doc.verso true
+
 /-!
 # Character pullback at the Tits index
 
@@ -20,8 +22,8 @@ of the index's own rank-four lattice.
 
 This is a comparison of the represented point endomorphism with its root-datum shadow, not a
 comparison of ambient group schemes or a simplicity theorem. The exceptional-map convention is
-that of Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 28; the separate Tits
-candidate convention follows Carter, *Simple Groups of Lie Type*, §14.
+that of Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 28; the separate Tits
+candidate convention follows Carter, _Simple Groups of Lie Type_, §14.
 -/
 
 public section

@@ -12,50 +12,55 @@ import TauCeti.Algebra.Module.ZMod.Exponent
 import TauCeti.Data.ZMod.Two
 import TauCeti.RepresentationTheory.PGroupInvariants
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leech lattice modulo two is an irreducible module for the first Conway group
 
-The first Conway group `Co₁ = Aut(Λ) / {±1}` acts faithfully on `Λ / 2Λ`, a space of dimension
-`24` over `ZMod 2`, by isometries of the nonsingular quadratic form `B(x, x) / 2 mod 2`. This
-file proves that the action is irreducible: the only `Co₁`-invariant subspaces of `Λ / 2Λ` are
-`0` and `Λ / 2Λ`.
+The first Conway group $`\operatorname{Co}_1 = \operatorname{Aut}(\Lambda) / \{\pm 1\}` acts
+faithfully on $`\Lambda / 2\Lambda`, a space of dimension $`24` over {lean}`ZMod 2`, by isometries
+of the nonsingular quadratic form $`B(x, x) / 2 \bmod 2`. This file proves that the action is
+irreducible: the only $`\operatorname{Co}_1`-invariant subspaces of $`\Lambda / 2\Lambda` are $`0`
+and $`\Lambda / 2\Lambda`.
 
-The proof needs neither the order of `Co₁` nor its orbits on `Λ / 2Λ`.
+The proof needs neither the order of $`\operatorname{Co}_1` nor its orbits on $`\Lambda / 2\Lambda`.
 
-* The sign changes `ε_d` at the Golay codewords `d` form an elementary abelian `2`-group, so they
-  fix a nonzero vector of every nonzero subspace that they preserve.
-* A class fixed by all sign changes is `0` or the frame class `λ₀`, the class of the vectors
-  `±4 eᵢ`. Indeed, if `x` represents such a class then `ε_d x - x` lies in `2Λ`, so the vector
-  `x_d` that agrees with `x` on the support of `d` and vanishes elsewhere lies in `Λ`. Taking `d`
-  an octad shows that `x` is an integer vector; the reductions of the `x_d` modulo two are then
-  the products of the reduction of `x` with the codewords, so the coordinates of `x` have
-  constant parity (`TauCeti.BinaryGolay.apply_eq_of_forall_mul_mem_code`), and the coordinate
-  sums of the `x_d` are divisible by four. Together these make every pairing of `x` with an
-  integer vector of `Λ` even, and such a class is `0` or `λ₀`
-  (`TauCeti.mk_eq_zero_or_eq_leechFrameClass_iff`).
-* Hence a nonzero invariant subspace `W` contains `λ₀`. If `W` is proper, its orthogonal
-  complement is a nonzero invariant subspace as well, so it also contains `λ₀`, and then all
-  `Co₁`-translates of `λ₀` are pairwise orthogonal. But three of Conway's sextet isometries
-  produce two translates of `4 e₀` with pairing `3`.
+* The sign changes $`\varepsilon_d` at the Golay codewords $`d` form an elementary abelian
+  $`2`-group, so they fix a nonzero vector of every nonzero subspace that they preserve.
+* A class fixed by all sign changes is $`0` or the frame class $`\lambda_0`, the class of the
+  vectors $`\pm4 e_i`. Indeed, if $`x` represents such a class then $`\varepsilon_d x - x` lies in
+  $`2\Lambda`, so the vector $`x_d` that agrees with $`x` on the support of $`d` and vanishes
+  elsewhere lies in $`\Lambda`. Taking $`d` an octad shows that $`x` is an integer vector; the
+  reductions of the $`x_d` modulo two are then the products of the reduction of $`x` with the
+  codewords, so the coordinates of $`x` have constant parity
+  ({name}`TauCeti.BinaryGolay.apply_eq_of_forall_mul_mem_code`), and the coordinate sums of the
+  $`x_d` are divisible by four. Together these make every pairing of $`x` with an integer vector of
+  $`\Lambda` even, and such a class is $`0` or $`\lambda_0`
+  ({name}`TauCeti.mk_eq_zero_or_eq_leechFrameClass_iff`).
+* Hence a nonzero invariant subspace $`W` contains $`\lambda_0`. If $`W` is proper, its orthogonal
+  complement is a nonzero invariant subspace as well, so it also contains $`\lambda_0`, and then all
+  $`\operatorname{Co}_1`-translates of $`\lambda_0` are pairwise orthogonal. But three of Conway's
+  sextet isometries produce two translates of $`4 e_0` with pairing $`3`.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Co0.forall_reductionHom_signChangeHom_apply_eq_iff`: the classes of `Λ / 2Λ`
-  fixed by every sign change at a Golay codeword are `0` and the frame class.
-* `TauCeti.Sporadic.Co0.leechFrameClass_mem_of_forall_signChangeHom_mem`: the frame class lies in
-  every nonzero subspace of `Λ / 2Λ` preserved by the sign changes.
-* `TauCeti.Sporadic.Co1.eq_bot_or_eq_top_of_forall_smul_mem`: a `Co₁`-invariant subspace of
-  `Λ / 2Λ` is `0` or everything.
-* `TauCeti.Sporadic.Co1.instIsIrreducibleModTwo`: the representation of `Co₁` on `Λ / 2Λ` over
-  `ZMod 2` is irreducible.
+* {forward}`TauCeti.Sporadic.Co0.forall_reductionHom_signChangeHom_apply_eq_iff`: the classes of
+  $`\Lambda / 2\Lambda` fixed by every sign change at a Golay codeword are $`0` and the frame class.
+* {forward}`TauCeti.Sporadic.Co0.leechFrameClass_mem_of_forall_signChangeHom_mem`: the frame class
+  lies in every nonzero subspace of $`\Lambda / 2\Lambda` preserved by the sign changes.
+* {forward}`TauCeti.Sporadic.Co1.eq_bot_or_eq_top_of_forall_smul_mem`: a
+  $`\operatorname{Co}_1`-invariant subspace of $`\Lambda / 2\Lambda` is $`0` or everything.
+* {forward}`TauCeti.Sporadic.Co1.instIsIrreducibleModTwo`: the representation of
+  $`\operatorname{Co}_1` on $`\Lambda / 2\Lambda` over {lean}`ZMod 2` is irreducible.
 
 ## References
 
-* J. H. Conway, *A group of order 8,315,553,613,086,720,000*, Bull. London Math. Soc. **1**
+* J. H. Conway, _A group of order 8,315,553,613,086,720,000_, Bull. London Math. Soc. *1*
   (1969), 79–88.
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapter 10.
-* R. A. Wilson, *The Finite Simple Groups*, §5.4.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapter 10.
+* R. A. Wilson, _The Finite Simple Groups_, §5.4.
 -/
 
 public section
@@ -68,9 +73,9 @@ namespace Co0
 
 /-! ### Classes fixed by the sign changes -/
 
-/-- If the sign change at a Golay codeword `d` fixes the class of `x` in `Λ / 2Λ`, then the vector
-that agrees with `x` on the support of `d` and vanishes elsewhere lies in the Leech lattice: it
-is half of `x - ε_d x`. -/
+/-- If the sign change at a Golay codeword {lean}`d` fixes the class of {lean}`x` in
+$`\Lambda / 2\Lambda`, then the vector that agrees with {lean}`x` on the support of {lean}`d` and
+vanishes elsewhere lies in the Leech lattice: it is half of $`x - \varepsilon_d x`. -/
 private theorem ite_mem_leechLattice_carrier {x : leechLattice}
     {d : Multiplicative BinaryGolay.code.toAddSubgroup}
     (h : Isometry.reductionHom leechLattice 2 (signChangeHom d) (Submodule.Quotient.mk x) =
@@ -88,9 +93,9 @@ private theorem ite_mem_leechLattice_carrier {x : leechLattice}
   rw [Submodule.coe_neg, Pi.neg_apply]
   split_ifs at hi ⊢ <;> linarith
 
-/-- Integer vectors `z` with coordinates of constant parity and `y` reducing to a Golay codeword
-have dot product divisible by four, as soon as the coordinate sum of `y` and the sum of the
-coordinates of `z` over the support of `y` modulo two are divisible by four. -/
+/-- Integer vectors {lean}`z` with coordinates of constant parity and {lean}`y` reducing to a Golay
+codeword have dot product divisible by four, as soon as the coordinate sum of {lean}`y` and the sum
+of the coordinates of {lean}`z` over the support of {lean}`y` modulo two are divisible by four. -/
 private theorem four_dvd_sum_mul {z y : Fin 24 → ℤ}
     (hz : ∀ i, (z i : ZMod 2) = (z 0 : ZMod 2))
     (hy : (fun i ↦ (y i : ZMod 2)) ∈ BinaryGolay.code) (hsum : 4 ∣ ∑ i, y i)
@@ -156,9 +161,9 @@ private theorem exists_intCast_eq_of_forall_ite_mem {x : Fin 24 → ℚ}
   · simp [hi]
   · simp [ZMod.ne_zero_iff_eq_one.mp hi]
 
-/-- **The classes of `Λ / 2Λ` fixed by the sign changes.** A class of the Leech lattice modulo
-two is fixed by the sign change at every Golay codeword exactly when it is `0` or the frame class,
-the class of the vectors `±4 eᵢ`. -/
+/-- *The classes of $`\Lambda / 2\Lambda` fixed by the sign changes.* A class of the Leech lattice
+modulo two is fixed by the sign change at every Golay codeword exactly when it is $`0` or the frame
+class, the class of the vectors $`\pm4 e_i`. -/
 theorem forall_reductionHom_signChangeHom_apply_eq_iff {c : QuotSMulTop (2 : ℤ) leechLattice} :
     (∀ d, Isometry.reductionHom leechLattice 2 (signChangeHom d) c = c) ↔
       c = 0 ∨ c = leechFrameClass := by
@@ -191,10 +196,9 @@ theorem forall_reductionHom_signChangeHom_apply_eq_iff {c : QuotSMulTop (2 : ℤ
 
 /-! ### The frame class lies in every invariant subspace -/
 
-/-- **The frame class lies in every nonzero subspace of `Λ / 2Λ` preserved by the sign changes.**
-The sign changes at the Golay codewords form an elementary abelian `2`-group, so they fix a
-nonzero vector of such a subspace, and the frame class is the only nonzero class that they
-fix. -/
+/-- *The frame class lies in every nonzero subspace of $`\Lambda / 2\Lambda` preserved by the sign
+changes.* The sign changes at the Golay codewords form an elementary abelian $`2`-group, so they fix
+a nonzero vector of such a subspace, and the frame class is the only nonzero class that they fix. -/
 theorem leechFrameClass_mem_of_forall_signChangeHom_mem
     {W : Submodule (ZMod 2) (QuotSMulTop (2 : ℤ) leechLattice)}
     (hW : ∀ d, ∀ c ∈ W, Isometry.reductionHom leechLattice 2 (signChangeHom d) c ∈ W)
@@ -223,36 +227,37 @@ theorem leechFrameClass_mem_of_forall_signChangeHom_mem
 
 /-- The labelling of the coordinates by the six tetrads
 
-```text
+```
 {0, 1, 2, 4}, {3, 17, 21, 23}, {8, 14, 16, 18}, {9, 15, 19, 22}, {5, 6, 10, 13}, {7, 11, 12, 20}
 ```
 
-of the sextet of the extended binary Golay code containing the tetrad `{0, 1, 2, 4}`. -/
+of the sextet of the extended binary Golay code containing the tetrad $`\{0, 1, 2, 4\}`. -/
 private def sextet0124 : Fin 24 → Fin 6 :=
   ![0, 0, 0, 1, 0, 4, 4, 5, 2, 3, 4, 5, 5, 4, 2, 3, 2, 1, 2, 3, 5, 1, 3, 1]
 
 /-- The labelling of the coordinates by the six tetrads
 
-```text
+```
 {0, 5, 6, 7}, {4, 14, 18, 20}, {8, 13, 17, 19}, {10, 16, 21, 22}, {2, 3, 11, 23}, {1, 9, 12, 15}
 ```
 
-of the sextet of the extended binary Golay code containing the tetrad `{0, 5, 6, 7}`. -/
+of the sextet of the extended binary Golay code containing the tetrad $`\{0, 5, 6, 7\}`. -/
 private def sextet0567 : Fin 24 → Fin 6 :=
   ![0, 5, 4, 4, 1, 0, 0, 0, 2, 5, 3, 4, 5, 2, 1, 5, 3, 2, 1, 2, 1, 3, 3, 4]
 
-/-- The six tetrads of `sextet0124` form a sextet of the extended binary Golay code. -/
+/-- The six tetrads of {name}`sextet0124` form a sextet of the extended binary Golay code. -/
 private theorem isSextet_sextet0124 : IsSextet sextet0124 := by
   decide +kernel
 
-/-- The six tetrads of `sextet0567` form a sextet of the extended binary Golay code. -/
+/-- The six tetrads of {name}`sextet0567` form a sextet of the extended binary Golay code. -/
 private theorem isSextet_sextet0567 : IsSextet sextet0567 := by
   decide +kernel
 
-/-- Conway's isometries of the three sextets containing the tetrads `{0, 1, 2, 3}`,
-`{0, 1, 2, 4}` and `{0, 5, 6, 7}` carry the frame vector `4 e₀` to the vectors
-`(3, -1, -1, -1, 1, 0, …)`, with three further coordinates `1`, and `(2, 0, 0, 0, 0, -2, -2, -2,
-0, …)`, whose pairing is `3`. -/
+/-- Conway's isometries of the three sextets containing the tetrads $`\{0, 1, 2, 3\}`,
+$`\{0, 1, 2, 4\}` and $`\{0, 5, 6, 7\}` carry the frame vector $`4 e_0` to the vectors
+$`(3, -1, -1, -1, 1, 0, \ldots)`, with three further coordinates $`1`, and
+$`(2, 0, 0, 0, 0, -2, -2, -2, 0, \ldots)`, whose pairing is $`3`.
+-/
 private theorem form_sextetIsometry_single_four :
     leechLattice.form (sextetIsometry isSextet_sextet0567 1 (Pi.single 0 4))
       (sextetIsometry isSextet_sextet0124 2
@@ -266,7 +271,7 @@ end Co0
 namespace Co1
 
 /-- Two translates of the frame class under the first Conway group are not orthogonal for the
-polar form of `Λ / 2Λ`. -/
+polar form of $`\Lambda / 2\Lambda`. -/
 private theorem exists_polar_smul_leechFrameClass_ne_zero :
     ∃ g h : Co1, QuadraticMap.polar (leechLattice.quadraticForm isEven_leechLattice).reduceModTwo
       (g • leechFrameClass) (h • leechFrameClass) ≠ 0 := by
@@ -287,8 +292,9 @@ private theorem exists_polar_smul_leechFrameClass_ne_zero :
 
 /-! ### Irreducibility -/
 
-/-- **The Leech lattice modulo two is irreducible under the first Conway group.** A subspace of
-`Λ / 2Λ` over `ZMod 2` that is invariant under `Co₁` is `0` or all of `Λ / 2Λ`. -/
+/-- *The Leech lattice modulo two is irreducible under the first Conway group.* A subspace of
+$`\Lambda / 2\Lambda` over {lean}`ZMod 2` that is invariant under $`\operatorname{Co}_1` is $`0` or
+all of $`\Lambda / 2\Lambda`. -/
 theorem eq_bot_or_eq_top_of_forall_smul_mem
     {W : Submodule (ZMod 2) (QuotSMulTop (2 : ℤ) leechLattice)}
     (hW : ∀ g : Co1, ∀ c ∈ W, g • c ∈ W) : W = ⊥ ∨ W = ⊤ := by
@@ -324,8 +330,8 @@ theorem eq_bot_or_eq_top_of_forall_smul_mem
   exact hgh (LinearMap.BilinForm.mem_orthogonal_iff.mp (horth h _ (hmem _ horth hne')) _
     (hW g _ (hmem W hW hne.1)))
 
-/-- **The representation of the first Conway group on the Leech lattice modulo two is
-irreducible** over `ZMod 2`. -/
+/-- *The representation of the first Conway group on the Leech lattice modulo two is
+irreducible* over {lean}`ZMod 2`. -/
 instance instIsIrreducibleModTwo :
     (Representation.ofDistribMulAction (ZMod 2) Co1
       (QuotSMulTop (2 : ℤ) leechLattice)).IsIrreducible := by

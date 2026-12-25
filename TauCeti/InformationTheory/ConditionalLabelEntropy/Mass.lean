@@ -7,14 +7,20 @@ module
 
 public import TauCeti.InformationTheory.ConditionalLabelEntropy
 public import TauCeti.Dynamics.Ergodic.Action.Factor.Disintegration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional measures and masses of labels
 
-* `conditionalMeasure` evaluates the disintegration at the observed label.
-* `conditionalMass` is the probability of the observed atom under this measure.
-* `conditionalLabelEntropy_eq_lintegral_mass` computes conditional entropy as the mean
-  information of that mass. It applies to labels with uncountably many values.
+* {forward (full := TauCeti.conditionalMeasure)}`conditionalMeasure` evaluates the disintegration at
+  the observed label.
+* {forward (full := TauCeti.conditionalMass)}`conditionalMass` is the probability of the observed
+  atom under this measure.
+* {forward (full := TauCeti.conditionalLabelEntropy_eq_lintegral_mass)}`conditionalLabelEntropy_eq_lintegral_mass`
+  computes conditional entropy as the mean information of that mass. It applies to labels with
+  uncountably many values.
 -/
 
 public section
@@ -71,7 +77,7 @@ theorem ae_ae_conditionalMeasure_eq [MeasurableEq Y] (ha : Measurable a) (μ : M
   simp_rw [conditionalMeasure_def]
   exact ae_of_ae_map ha.aemeasurable (ae_ae_factorDisintegration h)
 
-/-- The probability of the observed atom of `b` given `a`. -/
+/-- The probability of the observed atom of {lean}`b` given {lean}`a`. -/
 noncomputable def conditionalMass (μ : Measure X) [IsFiniteMeasure μ] (b : X → Z)
     (a : X → Y) (x : X) : ℝ≥0∞ :=
   conditionalMeasure μ a x (b ⁻¹' {b x})

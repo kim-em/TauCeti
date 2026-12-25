@@ -9,30 +9,34 @@ public import TauCeti.InformationTheory.Coding.Additive.DirectSum
 public import TauCeti.InformationTheory.Coding.Puncture.Basic
 public import TauCeti.LinearAlgebra.FiniteBilinearModule.CoordinatePower
 
+set_option doc.verso true
+
 /-!
 # Puncturing, shortening, direct sums, and duality for additive codes
 
-An additive code over a finite bilinear alphabet has a dual given by the orthogonal complement
-for the summed coordinate pairing. For a set `s` of retained coordinates,
-`(puncture C s)ᗮ = shorten Cᗮ s`. If the alphabet pairing is nondegenerate, also
-`(shorten C s)ᗮ = puncture Cᗮ s`.
+An additive code over a finite bilinear alphabet has a dual given by the orthogonal complement for
+the summed coordinate pairing. For a set $`s` of retained coordinates,
+$`(\operatorname{puncture}(C, s))^\perp = \operatorname{shorten}(C^\perp, s)`. If the alphabet
+pairing is nondegenerate, also
+$`(\operatorname{shorten}(C, s))^\perp = \operatorname{puncture}(C^\perp, s)`.
 
 These identities apply to arbitrary additive subgroups, including codes over discriminant
 alphabets without a field structure. The first identity holds even for degenerate pairings;
 the second uses nondegeneracy. The coordinate sets may be empty and the code may be zero.
 
 The summed pairing on a disjoint union of coordinate types has no cross terms between the two
-coordinate blocks, so `(C ⊕ D)ᗮ = Cᗮ ⊕ Dᗮ`, again with no nondegeneracy assumption. Hence
-bilinear isotropy and the Lagrangian condition hold for a direct sum exactly when they hold for
-both summands. For a finite quadratic alphabet the quadratic value of a word is also summed
-blockwise, so quadratic isotropy and the quadratic Lagrangian condition are likewise
+coordinate blocks, so $`(C \oplus D)^\perp = C^\perp \oplus D^\perp`, again with no nondegeneracy
+assumption. Hence bilinear isotropy and the Lagrangian condition hold for a direct sum exactly when
+they hold for both summands. For a finite quadratic alphabet the quadratic value of a word is also
+summed blockwise, so quadratic isotropy and the quadratic Lagrangian condition are likewise
 componentwise. These are the code-level counterparts of the orthogonal-direct-sum laws
-`TauCeti.FiniteBilinearModule.orthogonalComplement_prod` and
-`TauCeti.FiniteQuadraticModule.isLagrangian_prod_iff`.
+{name (scope := "TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Prod")}`TauCeti.FiniteBilinearModule.orthogonalComplement_prod`
+and
+{name (scope := "TauCeti.LinearAlgebra.FiniteBilinearModule.Orthogonal.Prod")}`TauCeti.FiniteQuadraticModule.isLagrangian_prod_iff`.
 
 ## References
 
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, §§1.4–1.5 and
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, §§1.4–1.5 and
   Chapter 9, for duality, coordinate deletion, and direct sums of linear and additive codes.
 -/
 

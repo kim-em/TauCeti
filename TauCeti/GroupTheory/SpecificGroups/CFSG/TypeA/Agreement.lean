@@ -8,53 +8,63 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.RootSubgroup.Basic
 public import TauCeti.Algebra.Lie.SpecialLinear.StandardCarrier.Equivalence
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeA.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-A carrier in the standard special linear model
 
 The type-A families are constructed on the explicit full-weight carrier. Their pinned reference
 group is the group of algebraic-closure-valued points of the special linear group scheme over
-`ℤ`. This file records the comparison together with all of the pinned data used in the
+$`\mathbb{Z}`. This file records the comparison together with all of the pinned data used in the
 construction.
 
-For both `A_r(q)` and `²A_r(q)`, `carrierEquivSpecialLinear` is the identity on underlying
-matrices. It sends each positive simple-root subgroup to its elementary transvection and
-intertwines the carrier Frobenius with entrywise Frobenius. On the twisted family it also
-intertwines the carrier graph automorphism with signed reverse inverse transpose. Thus the
+For both $`A_r(q)` and $`{}^2A_r(q)`,
+{forward (full := TauCeti.TypeALieIndex.carrierEquivSpecialLinear)}`carrierEquivSpecialLinear` is
+the identity on underlying matrices. It sends each positive simple-root subgroup to its elementary
+transvection and intertwines the carrier Frobenius with entrywise Frobenius. On the twisted family
+it also intertwines the carrier graph automorphism with signed reverse inverse transpose. Thus the
 carrier Steinberg map agrees with the independently defined pinned scheme-point composite.
 
 ## Main declarations
 
-* `TauCeti.TypeALieIndex.StandardGroup`: the standard `SL_{r+1}` matrix group over the index's
-  algebraic closure.
-* `TauCeti.TypeALieIndex.PinnedGroup` and
-  `TauCeti.TypeALieIndex.pinnedEquivSpecialLinear`: the algebraic-closure-valued points of the
-  pinned `SL_{r+1}/ℤ` group scheme and their canonical matrix realization.
-* `TauCeti.TypeALieIndex.carrierEquivSpecialLinear`: the equivalence from the explicit carrier.
-* `TauCeti.TypeALieIndex.specialLinearFrobenius`,
-  `TauCeti.TypeALieIndex.specialLinearGraphAut`, and
-  `TauCeti.TypeALieIndex.specialLinearSteinberg`: the standard matrix maps.
-* `TauCeti.TypeALieIndex.specialLinearGraphAut_ofA` and
-  `TauCeti.TypeALieIndex.specialLinearGraphAut_ofTwistedA`: the graph-factor branch equations.
-* `TauCeti.TypeALieIndex.specialLinearSteinberg_ofA`: on `A_r(q)` the standard Steinberg map is the
-  entrywise `q`-power Frobenius.
-* `TauCeti.TypeALieIndex.specialLinearSteinberg_ofTwistedA`: on `²A_r(q)` it is signed reverse
-  inverse transpose after the entrywise `q`-power Frobenius.
-* `TauCeti.TypeALieIndex.pinnedSimpleRootSubgroup`, `TauCeti.TypeALieIndex.pinnedFrobenius`,
-  `TauCeti.TypeALieIndex.pinnedGraphAut`, and `TauCeti.TypeALieIndex.pinnedSteinberg`: the pinning
-  and Steinberg data on the pinned scheme points.
-* `TauCeti.TypeALieIndex.carrierEquivSpecialLinear_simpleRootSubgroup`: agreement of the pinning.
-* `TauCeti.TypeALieIndex.carrierEquivSpecialLinear_steinberg`: agreement of the Steinberg maps.
-* `TauCeti.TypeALieIndex.carrierEquivPinned`,
-  `TauCeti.TypeALieIndex.carrierEquivPinned_simpleRootSubgroup`, and
-  `TauCeti.TypeALieIndex.carrierEquivPinned_steinberg`: the corresponding comparison with the
-  pinned scheme points.
+* {forward}`TauCeti.TypeALieIndex.StandardGroup`: the standard $`\operatorname{SL}_{r+1}` matrix
+  group over the index's algebraic closure.
+* {forward}`TauCeti.TypeALieIndex.PinnedGroup` and
+  {forward}`TauCeti.TypeALieIndex.pinnedEquivSpecialLinear`: the algebraic-closure-valued points of
+  the pinned $`\operatorname{SL}_{r+1}/\mathbb{Z}` group scheme and their canonical matrix
+  realization.
+* {forward}`TauCeti.TypeALieIndex.carrierEquivSpecialLinear`: the equivalence from the explicit
+  carrier.
+* {forward}`TauCeti.TypeALieIndex.specialLinearFrobenius`,
+  {forward}`TauCeti.TypeALieIndex.specialLinearGraphAut`, and
+  {forward}`TauCeti.TypeALieIndex.specialLinearSteinberg`: the standard matrix maps.
+* {forward}`TauCeti.TypeALieIndex.specialLinearGraphAut_ofA` and
+  {forward}`TauCeti.TypeALieIndex.specialLinearGraphAut_ofTwistedA`: the graph-factor branch
+  equations.
+* {forward}`TauCeti.TypeALieIndex.specialLinearSteinberg_ofA`: on $`A_r(q)` the standard Steinberg
+  map is the entrywise $`q`-power Frobenius.
+* {forward}`TauCeti.TypeALieIndex.specialLinearSteinberg_ofTwistedA`: on $`{}^2A_r(q)` it is signed
+  reverse inverse transpose after the entrywise $`q`-power Frobenius.
+* {forward}`TauCeti.TypeALieIndex.pinnedSimpleRootSubgroup`,
+  {forward}`TauCeti.TypeALieIndex.pinnedFrobenius`, {forward}`TauCeti.TypeALieIndex.pinnedGraphAut`,
+  and {forward}`TauCeti.TypeALieIndex.pinnedSteinberg`: the pinning and Steinberg data on the pinned
+  scheme points.
+* {forward}`TauCeti.TypeALieIndex.carrierEquivSpecialLinear_simpleRootSubgroup`: agreement of the
+  pinning.
+* {forward}`TauCeti.TypeALieIndex.carrierEquivSpecialLinear_steinberg`: agreement of the Steinberg
+  maps.
+* {forward}`TauCeti.TypeALieIndex.carrierEquivPinned`,
+  {forward}`TauCeti.TypeALieIndex.carrierEquivPinned_simpleRootSubgroup`, and
+  {forward}`TauCeti.TypeALieIndex.carrierEquivPinned_steinberg`: the corresponding comparison with
+  the pinned scheme points.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Chapters 2 and 14.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS **80** (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, Chapters 2 and 14.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS *80* (1968), §11.
 -/
 
 public section
@@ -68,7 +78,8 @@ namespace TauCeti.TypeALieIndex
 noncomputable abbrev StandardGroup (d : TypeALieIndex) :=
   Matrix.SpecialLinearGroup (Fin (d.val.rank + 1)) d.val.Closure
 
-/-- The algebraic-closure-valued points of the pinned special linear group scheme over `ℤ`. -/
+/-- The algebraic-closure-valued points of the pinned special linear group scheme over
+$`\mathbb{Z}`. -/
 noncomputable abbrev PinnedGroup (d : TypeALieIndex) :=
   ((Spec (CommRingCat.of d.val.Closure)).asOver (Spec (CommRingCat.of ℤ)) ⟶
     (SpecialLinear.groupScheme ℤ (d.val.rank + 1)).X)
@@ -78,26 +89,26 @@ noncomputable def pinnedEquivSpecialLinear (d : TypeALieIndex) :
     d.PinnedGroup ≃* d.StandardGroup :=
   SpecialLinear.schemePointsMulEquiv (R := ℤ) (d.val.rank + 1) d.val.Closure
 
-/-- **The explicit type-A carrier is equivalent to the standard special linear matrix group.**
+/-- *The explicit type-A carrier is equivalent to the standard special linear matrix group.*
 The equivalence preserves the underlying matrix. -/
 noncomputable def carrierEquivSpecialLinear (d : TypeALieIndex) :
     d.AmbientGroup ≃* d.StandardGroup :=
   SlStd.specialLinearMulEquiv d.val.rank
 
-/-- **The explicit type-A carrier is equivalent to the points of the pinned `SL_{r+1}/ℤ`
-group scheme.** -/
+/-- *The explicit type-A carrier is equivalent to the points of the pinned
+$`\operatorname{SL}_{r+1}/\mathbb{Z}` group scheme.* -/
 noncomputable def carrierEquivPinned (d : TypeALieIndex) :
     d.AmbientGroup ≃* d.PinnedGroup :=
   d.carrierEquivSpecialLinear.trans d.pinnedEquivSpecialLinear.symm
 
-/-- Entrywise `q`-power Frobenius on the standard special linear matrix group. -/
+/-- Entrywise $`q`-power Frobenius on the standard special linear matrix group. -/
 noncomputable def specialLinearFrobenius (d : TypeALieIndex) :
     d.StandardGroup →* d.StandardGroup :=
   Matrix.SpecialLinearGroup.map
     (iterateFrobenius d.val.Closure d.val.characteristic d.val.fieldExponent)
 
-/-- The graph factor on the standard special linear matrix group: the identity for `A_r(q)` and
-signed reverse inverse transpose for `²A_r(q)`. -/
+/-- The graph factor on the standard special linear matrix group: the identity for $`A_r(q)` and
+signed reverse inverse transpose for $`{}^2A_r(q)`. -/
 noncomputable def specialLinearGraphAut (d : TypeALieIndex) : MulAut d.StandardGroup :=
   match h : d.val.val with
   | .A _ _ => 1
@@ -107,13 +118,13 @@ noncomputable def specialLinearGraphAut (d : TypeALieIndex) : MulAut d.StandardG
   | .twistedE6 _ | .trialityD4 _ | .suzuki _ | .reeG2 _ | .reeF4 _ | .tits =>
       absurd d.property (by rw [LieTypeIndex.isTypeA_iff, h]; exact not_false)
 
-/-- On `A_r(q)`, the standard special-linear graph factor is trivial. -/
+/-- On $`A_r(q)`, the standard special-linear graph factor is trivial. -/
 theorem specialLinearGraphAut_ofA (rank : ℕ) (q : PrimePower)
     (hvalid : (LieTypeIndex.A rank q).Valid) :
     (ofA rank q hvalid).specialLinearGraphAut = 1 := by
   simp only [specialLinearGraphAut]
 
-/-- On `²A_r(q)`, the standard special-linear graph factor is signed reverse inverse
+/-- On $`{}^2A_r(q)`, the standard special-linear graph factor is signed reverse inverse
 transpose. -/
 theorem specialLinearGraphAut_ofTwistedA (rank : ℕ) (q : PrimePower)
     (hvalid : (LieTypeIndex.twistedA rank q).Valid) :
@@ -122,13 +133,13 @@ theorem specialLinearGraphAut_ofTwistedA (rank : ℕ) (q : PrimePower)
         (ofTwistedA rank q hvalid).val.rank (ofTwistedA rank q hvalid).val.Closure := by
   simp only [specialLinearGraphAut]
 
-/-- **The standard matrix Steinberg map**: the graph factor composed with entrywise `q`-power
+/-- *The standard matrix Steinberg map*: the graph factor composed with entrywise $`q`-power
 Frobenius. -/
 noncomputable def specialLinearSteinberg (d : TypeALieIndex) :
     d.StandardGroup →* d.StandardGroup :=
   d.specialLinearGraphAut.toMonoidHom.comp d.specialLinearFrobenius
 
-/-- **On `A_r(q)` the standard matrix Steinberg map is the entrywise `q`-power Frobenius**: the
+/-- *On $`A_r(q)` the standard matrix Steinberg map is the entrywise {lean}`q`-power Frobenius*: the
 graph factor of the standard Steinberg map is trivial on the untwisted family. -/
 theorem specialLinearSteinberg_ofA (rank : ℕ) (q : PrimePower)
     (hvalid : (LieTypeIndex.A rank q).Valid) :
@@ -140,8 +151,8 @@ theorem specialLinearSteinberg_ofA (rank : ℕ) (q : PrimePower)
   rw [specialLinearGraphAut_ofA]
   rfl
 
-/-- **On `²A_r(q)` the standard matrix Steinberg map is signed reverse inverse transpose after the
-entrywise `q`-power Frobenius.** -/
+/-- *On $`{}^2A_r(q)` the standard matrix Steinberg map is signed reverse inverse transpose after
+the entrywise {lean}`q`-power Frobenius.* -/
 theorem specialLinearSteinberg_ofTwistedA (rank : ℕ) (q : PrimePower)
     (hvalid : (LieTypeIndex.twistedA rank q).Valid) :
     (ofTwistedA rank q hvalid).specialLinearSteinberg =
@@ -167,7 +178,7 @@ noncomputable def pinnedSimpleRootSubgroup (d : TypeALieIndex) (i : Fin d.val.ra
       rw [map_mul]
       apply MonObj.mul_comp }
 
-/-- Entrywise `q`-power Frobenius on the pinned special linear scheme points. This is defined from
+/-- Entrywise $`q`-power Frobenius on the pinned special linear scheme points. This is defined from
 the canonical matrix realization, independently of the explicit carrier. -/
 noncomputable def pinnedFrobenius (d : TypeALieIndex) :
     d.PinnedGroup →* d.PinnedGroup :=
@@ -180,7 +191,7 @@ noncomputable def pinnedGraphAut (d : TypeALieIndex) : MulAut d.PinnedGroup :=
   (d.pinnedEquivSpecialLinear.trans d.specialLinearGraphAut).trans
     d.pinnedEquivSpecialLinear.symm
 
-/-- **The independently defined Steinberg map on the pinned special linear scheme points.** It is
+/-- *The independently defined Steinberg map on the pinned special linear scheme points.* It is
 the pinned graph factor composed with entrywise Frobenius. -/
 noncomputable def pinnedSteinberg (d : TypeALieIndex) :
     d.PinnedGroup →* d.PinnedGroup :=
@@ -231,8 +242,8 @@ theorem pinnedEquivSpecialLinear_pinnedSteinberg (d : TypeALieIndex) (g : d.Pinn
     pinnedEquivSpecialLinear_pinnedFrobenius]
   rfl
 
-/-- **The carrier equivalence identifies each positive simple-root subgroup with its elementary
-transvection in the standard special linear group.** -/
+/-- *The carrier equivalence identifies each positive simple-root subgroup with its elementary
+transvection in the standard special linear group.* -/
 @[simp]
 theorem carrierEquivSpecialLinear_simpleRootSubgroup (d : TypeALieIndex)
     (i : Fin d.val.rank) (u : Multiplicative d.val.Closure) :
@@ -243,7 +254,7 @@ theorem carrierEquivSpecialLinear_simpleRootSubgroup (d : TypeALieIndex)
   rw [carrierEquivSpecialLinear, simpleRootSubgroup_def,
     SlStd.specialLinearMulEquiv_rootSubgroupPoints]
 
-/-- **The carrier-to-pinned equivalence matches the positive simple-root subgroups.** -/
+/-- *The carrier-to-pinned equivalence matches the positive simple-root subgroups.* -/
 @[simp]
 theorem carrierEquivPinned_simpleRootSubgroup (d : TypeALieIndex)
     (i : Fin d.val.rank) (u : Multiplicative d.val.Closure) :
@@ -254,7 +265,7 @@ theorem carrierEquivPinned_simpleRootSubgroup (d : TypeALieIndex)
     carrierEquivSpecialLinear_simpleRootSubgroup,
     pinnedEquivSpecialLinear_pinnedSimpleRootSubgroup]
 
-/-- **The carrier equivalence intertwines the two entrywise Frobenius maps.** -/
+/-- *The carrier equivalence intertwines the two entrywise Frobenius maps.* -/
 @[simp]
 theorem carrierEquivSpecialLinear_frobenius (d : TypeALieIndex)
     (g : d.AmbientGroup) :
@@ -275,8 +286,8 @@ theorem carrierEquivPinned_frobenius (d : TypeALieIndex) (g : d.AmbientGroup) :
     carrierEquivSpecialLinear_frobenius]
   rw [MulEquiv.trans_apply, MulEquiv.coe_toMonoidHom, MulEquiv.apply_symm_apply]
 
-/-- **The carrier equivalence intertwines the two graph factors.** This is trivial on `A_r(q)`
-and compares the two signed reverse-inverse-transpose maps on `²A_r(q)`. -/
+/-- *The carrier equivalence intertwines the two graph factors.* This is trivial on $`A_r(q)`
+and compares the two signed reverse-inverse-transpose maps on $`{}^2A_r(q)`. -/
 @[simp]
 theorem carrierEquivSpecialLinear_graphAut (d : TypeALieIndex)
     (g : d.AmbientGroup) :
@@ -300,9 +311,9 @@ theorem carrierEquivPinned_graphAut (d : TypeALieIndex) (g : d.AmbientGroup) :
     MulEquiv.apply_symm_apply, carrierEquivSpecialLinear_graphAut]
   rw [MulEquiv.trans_apply, MulEquiv.apply_symm_apply]
 
-/-- **The carrier Steinberg map agrees with the standard matrix Steinberg map.** This covers
-entrywise Frobenius on `A_r(q)` and signed reverse inverse transpose after Frobenius on
-`²A_r(q)`. -/
+/-- *The carrier Steinberg map agrees with the standard matrix Steinberg map.* This covers
+entrywise Frobenius on $`A_r(q)` and signed reverse inverse transpose after Frobenius on
+$`{}^2A_r(q)`. -/
 @[simp]
 theorem carrierEquivSpecialLinear_steinberg (d : TypeALieIndex)
     (g : d.AmbientGroup) :
@@ -314,8 +325,8 @@ theorem carrierEquivSpecialLinear_steinberg (d : TypeALieIndex)
     carrierEquivSpecialLinear_graphAut, carrierEquivSpecialLinear_frobenius]
   rfl
 
-/-- **The explicit carrier Steinberg map agrees with the independently defined Steinberg map on
-the pinned special linear scheme points.** -/
+/-- *The explicit carrier Steinberg map agrees with the independently defined Steinberg map on
+the pinned special linear scheme points.* -/
 @[simp]
 theorem carrierEquivPinned_steinberg (d : TypeALieIndex) (g : d.AmbientGroup) :
     d.carrierEquivPinned (d.steinberg g) =

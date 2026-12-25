@@ -7,33 +7,37 @@ module
 
 public import Mathlib.GroupTheory.Transfer
 public import TauCeti.GroupTheory.ZStar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Z*_p(G)` for groups with a normal `p`-complement
+# $`Z^*_p(G)` for groups with a normal $`p`-complement
 
-If a Sylow `p`-subgroup `P` of a finite group `G` is commutative and has a normal complement `K`,
-then `K` is the `p'`-core `O_{p'}(G)` (`Subgroup.IsComplement'.piCore_compl_singleton_eq`) and
-`G ⧸ O_{p'}(G) ≅ P` is commutative, so every element of `G` is central modulo `O_{p'}(G)`:
-`Z*_p(G) = G` (`Subgroup.IsComplement'.zStar_eq_top`).
+If a Sylow $`p`-subgroup $`P` of a finite group $`G` is commutative and has a normal complement
+$`K`, then $`K` is the $`p'`-core $`O_{p'}(G)`
+({name}`Subgroup.IsComplement'.piCore_compl_singleton_eq`) and $`G / O_{p'}(G) \cong P` is
+commutative, so every element of $`G` is central modulo $`O_{p'}(G)`: $`Z^*_p(G) = G`
+({forward}`Subgroup.IsComplement'.zStar_eq_top`).
 
-By Burnside's transfer theorem a cyclic Sylow `p`-subgroup for the smallest prime divisor `p` of
-`|G|` has a normal complement (Mathlib's `IsCyclic.isComplement'`). Hence, when `p` is at most
-every prime divisor of `|G|` and a Sylow `p`-subgroup is cyclic, `Z*_p(G) = G`
-(`IsCyclic.zStar_eq_top`). For `p = 2` the condition on `p` is automatic: if a Sylow
-`2`-subgroup of a finite group is cyclic, then `Z*(G) = Z*_2(G) = G`
-(`IsCyclic.zStar_two_eq_top`), and in particular the involution of a cyclic Sylow
-`2`-subgroup is central modulo the largest normal subgroup of odd order. This is the cyclic case
-of the Brauer–Suzuki theorem; the other case of a Sylow `2`-subgroup with a unique involution is
-the generalized quaternion one.
+By Burnside's transfer theorem a cyclic Sylow $`p`-subgroup for the smallest prime divisor $`p` of
+$`|G|` has a normal complement (Mathlib's {name}`IsCyclic.isComplement'`). Hence, when $`p` is at
+most every prime divisor of $`|G|` and a Sylow $`p`-subgroup is cyclic, $`Z^*_p(G) = G`
+({forward}`IsCyclic.zStar_eq_top`). For $`p = 2` the condition on $`p` is automatic: if a Sylow
+$`2`-subgroup of a finite group is cyclic, then $`Z^*(G) = Z^*_2(G) = G`
+({forward}`IsCyclic.zStar_two_eq_top`), and in particular the involution of a cyclic Sylow
+$`2`-subgroup is central modulo the largest normal subgroup of odd order. This is the cyclic case of
+the Brauer–Suzuki theorem; the other case of a Sylow $`2`-subgroup with a unique involution is the
+generalized quaternion one.
 
-The condition on `p` cannot be dropped: in the symmetric group `S₃` the Sylow `3`-subgroup is
-cyclic, but `O_{3'}(S₃) = 1` and the centre of `S₃` is trivial, so `Z*_3(S₃) = 1`.
+The condition on $`p` cannot be dropped: in the symmetric group $`S_3` the Sylow $`3`-subgroup is
+cyclic, but $`O_{3'}(S_3) = 1` and the centre of $`S_3` is trivial, so $`Z^*_3(S_3) = 1`.
 
 ## References
 
-* R. Waldecker, *Isolated Involutions in Finite Groups*, Mem. Amer. Math. Soc. 226 (2013),
+* R. Waldecker, _Isolated Involutions in Finite Groups_, Mem. Amer. Math. Soc. 226 (2013),
   Theorem 2.19.
-* M. Suzuki, *Group Theory II*, Springer, 1986, Chapter VI, §2.
+* M. Suzuki, _Group Theory II_, Springer, 1986, Chapter VI, §2.
 -/
 
 public section
@@ -42,8 +46,8 @@ open Subgroup TauCeti
 
 variable {G : Type*} [Group G] [Finite G] {p : ℕ} [Fact p.Prime]
 
-/-- If a Sylow `p`-subgroup of a finite group is commutative and has a normal complement, then
-`Z*_p(G) = G`. -/
+/-- If a Sylow {lean}`p`-subgroup of a finite group is commutative and has a normal complement, then
+$`Z^*_p(G) = G`. -/
 theorem Subgroup.IsComplement'.zStar_eq_top {P : Sylow p G} [IsMulCommutative P] {K : Subgroup G}
     [K.Normal] (h : K.IsComplement' P) : zStar p G = ⊤ := by
   refine eq_top_iff.mpr fun t _ ↦ mem_zStar_iff.mpr fun g ↦ ?_
@@ -54,8 +58,8 @@ theorem Subgroup.IsComplement'.zStar_eq_top {P : Sylow p G} [IsMulCommutative P]
     exact Std.Commutative.comm _ _
   simp only [QuotientGroup.mk_mul, QuotientGroup.mk_inv, hc, mul_inv_cancel_right, mul_inv_cancel]
 
-/-- **Cyclic Sylow subgroups.** If `p` is at most every prime divisor of `|G|` and a Sylow
-`p`-subgroup of the finite group `G` is cyclic, then `Z*_p(G) = G`. -/
+/-- *Cyclic Sylow subgroups.* If {lean}`p` is at most every prime divisor of $`|G|` and a Sylow
+{lean}`p`-subgroup of the finite group {lean}`G` is cyclic, then $`Z^*_p(G) = G`. -/
 theorem IsCyclic.zStar_eq_top {P : Sylow p G} (hP : IsCyclic P)
     (hp : ∀ q : ℕ, q.Prime → q ∣ Nat.card G → p ≤ q) : zStar p G = ⊤ := by
   have hpp : p.Prime := Fact.out
@@ -72,8 +76,8 @@ theorem IsCyclic.zStar_eq_top {P : Sylow p G} (hP : IsCyclic P)
     refine eq_top_iff.mpr (le_trans ?_ piCore_le_zStar)
     exact (piCore_eq_top_iff.mpr ((isPiGroup_compl_singleton_iff hpp).mpr hpG)).ge
 
-/-- **The cyclic case of the Brauer–Suzuki theorem.** If a Sylow `2`-subgroup of a finite group
-`G` is cyclic, then `Z*(G) = G`: every element of `G`, in particular the involution of the Sylow
-subgroup, is central modulo the largest normal subgroup of odd order. -/
+/-- *The cyclic case of the Brauer–Suzuki theorem.* If a Sylow $`2`-subgroup of a finite group
+{lean}`G` is cyclic, then $`Z\cdot(G) = G`: every element of {lean}`G`, in particular the involution
+of the Sylow subgroup, is central modulo the largest normal subgroup of odd order. -/
 theorem IsCyclic.zStar_two_eq_top {P : Sylow 2 G} (hP : IsCyclic P) : zStar 2 G = ⊤ :=
   hP.zStar_eq_top fun _ hq _ ↦ hq.two_le

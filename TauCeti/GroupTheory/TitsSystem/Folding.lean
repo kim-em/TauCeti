@@ -8,21 +8,25 @@ module
 public import TauCeti.GroupTheory.TitsSystem.Coxeter
 public import TauCeti.GroupTheory.Coxeter.Parabolic.Commute
 public import Mathlib.GroupTheory.Perm.Cycle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility of a folded Weyl group
 
-In the Tits system of Steinberg fixed points, each simple reflection maps to the longest
-Weyl element of the standard parabolic subgroup on an orbit of simple reflections. These
-are the generators of the fixed Weyl group in `CoxeterSystem.fixedSubgroup_diagramAut`.
+In the Tits system of Steinberg fixed points, each simple reflection maps to the longest Weyl
+element of the standard parabolic subgroup on an orbit of simple reflections. These are the
+generators of the fixed Weyl group in
+{name (scope := "TauCeti.GroupTheory.Coxeter.DiagramAutomorphism.FixedSubgroup")}`CoxeterSystem.fixedSubgroup_diagramAut`.
 
-`TauCeti.TitsSystem.IsIrreducible.of_folding` transfers irreducibility through precisely this
-identification of the simple reflections. It does not require the reflections in a single
-orbit to commute, so it also applies to the middle pair of adjacent nodes in type `A₂ₙ`.
-Only the orbit parabolic subgroups need to be finite, not the whole Weyl group.
+{forward}`TauCeti.TitsSystem.IsIrreducible.of_folding` transfers irreducibility through precisely
+this identification of the simple reflections. It does not require the reflections in a single orbit
+to commute, so it also applies to the middle pair of adjacent nodes in type $`A_{2n}`. Only the
+orbit parabolic subgroups need to be finite, not the whole Weyl group.
 
 For the description of the simple reflections in the twisted case, see R. Steinberg,
-*Lectures on Chevalley Groups*, Chapter 11.
+_Lectures on Chevalley Groups_, Chapter 11.
 -/
 
 public section
@@ -31,9 +35,10 @@ namespace TauCeti.TitsSystem
 
 variable {G H : Type*} [Group G] [Group H] {T : TitsSystem G} {T' : TitsSystem H}
 
-/-- **Irreducibility descends under folding.** Suppose a homomorphism of Weyl groups maps
-the simple reflections of `T'` bijectively onto the longest elements of the finite standard
-parabolic subgroups on the orbits of `σ` in `T`. If `T` is irreducible then so is `T'`. -/
+/-- *Irreducibility descends under folding.* Suppose a homomorphism of Weyl groups maps the simple
+reflections of {lean}`T'` bijectively onto the longest elements of the finite standard parabolic
+subgroups on the orbits of {lean}`σ` in {lean}`T`. If {lean}`T` is irreducible then so is
+{lean}`T'`. -/
 theorem IsIrreducible.of_folding (hirr : T.IsIrreducible) (σ : Equiv.Perm T.simple)
     (hfin : ∀ i, Finite (T.coxeterSystem.parabolic {j | σ.SameCycle i j}))
     (f : T'.WeylGroup →* T.WeylGroup) (hinj : Set.InjOn f T'.simple)

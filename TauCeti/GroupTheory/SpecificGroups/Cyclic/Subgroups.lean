@@ -7,12 +7,14 @@ module
 
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
+set_option doc.verso true
+
 /-!
 # Counting and classifying the subgroups of a finite cyclic group
 
 A finite cyclic group has exactly one subgroup of each order dividing its cardinality, so its
 subgroups are counted by the divisors of that cardinality. When the cardinality is the square of a
-prime `p`, every subgroup is trivial, the unique subgroup of order `p`, or the whole group. These
+prime $`p`, every subgroup is trivial, the unique subgroup of order $`p`, or the whole group. These
 finite classifications are useful when the Galois correspondence turns subgroups into
 intermediate fields.
 -/
@@ -37,8 +39,8 @@ theorem card_subgroups_eq_card_divisors [Finite G] :
   exact ⟨Subgroup.zpowers (g ^ (orderOf g / d)), Subtype.ext <| (Nat.card_zpowers _).trans <|
     orderOf_pow_orderOf_div (orderOf_pos g).ne' hdg⟩
 
-/-- In a cyclic group of order `p ^ 2` for a prime `p`, the subgroup of order `p` is the only
-proper nontrivial subgroup. -/
+/-- In a cyclic group of order $`p^2` for a prime {lean}`p`, the subgroup of order {lean}`p` is the
+only proper nontrivial subgroup. -/
 theorem subgroup_eq_bot_or_eq_or_eq_top_of_card_eq_prime_sq {p : ℕ} (hp : p.Prime)
     (hG : Nat.card G = p ^ 2) (H : Subgroup G) (hH : Nat.card H = p) (S : Subgroup G) :
     S = ⊥ ∨ S = H ∨ S = ⊤ := by

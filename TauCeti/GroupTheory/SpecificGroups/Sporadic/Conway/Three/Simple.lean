@@ -8,50 +8,54 @@ module
 public import TauCeti.GroupTheory.GroupAction.Simple.Basic
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Three.Order
 import TauCeti.Algebra.Group.Subgroup.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicity of the third Conway permutation model
 
-The canonical ATLAS model `TauCeti.Sporadic.Co3` on `276` points is simple.
+The canonical ATLAS model {name}`TauCeti.Sporadic.Co3` on $`276` points is simple.
 
-Its action on the `276 = 2² * 3 * 23` points is faithful, and primitive because it is
-`2`-transitive (`TauCeti.Sporadic.Co3.instIsPreprimitive`); the prime `23` divides the order
-`495766656000 = 2¹⁰ * 3⁷ * 5³ * 7 * 11 * 23` of the model exactly once
-(`TauCeti.Sporadic.card_Co3`). A nontrivial normal subgroup of a primitive group acts
-transitively, so its order is divisible by `23`, and then its index is not: it contains every
-element whose `23`-rd power is `1`. So the model is simple as soon as such elements generate it
-(`TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_prime_dvd_card_of_forall_pow_eq_one`).
+Its action on the $`276 = 2^2 \cdot 3 \cdot 23` points is faithful, and primitive because it is
+$`2`-transitive ({name}`TauCeti.Sporadic.Co3.instIsPreprimitive`); the prime $`23` divides the order
+$`495766656000 = 2^{10} \cdot 3^7 \cdot 5^3 \cdot 7 \cdot 11 \cdot 23` of the model exactly once
+({name}`TauCeti.Sporadic.card_Co3`). A nontrivial normal subgroup of a primitive group acts
+transitively, so its order is divisible by $`23`, and then its index is not: it contains every
+element whose $`23`-rd power is $`1`. So the model is simple as soon as such elements generate it
+({name}`TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_prime_dvd_card_of_forall_pow_eq_one`).
 
-With `a` and `b` the two ATLAS generators, of orders `3` and `4`, and
+With $`a` and $`b` the two ATLAS generators, of orders $`3` and $`4`, and
 
-```text
+```
 u = a b² a b a b² a² b a² b²,
 ```
 
-each of `u`, `a * u` and `b * u` has `23`-rd power `1`. An element of the model is determined by
-its values at the six points `0, …, 5` of a base
-(`TauCeti.Sporadic.Co3.stabilizerChain_six_eq_bot`), so the kernel checks the three identities on
-those six points only. As `u` is one of the three elements, `a` and `b` lie in the subgroup they
-generate, which is therefore the whole model. Perfectness of the model is not used.
+each of $`u`, $`a \cdot u` and $`b \cdot u` has $`23`-rd power $`1`. An element of the model is
+determined by its values at the six points $`0, \ldots, 5` of a base
+({name}`TauCeti.Sporadic.Co3.stabilizerChain_six_eq_bot`), so the kernel checks the three identities
+on those six points only. As $`u` is one of the three elements, $`a` and $`b` lie in the subgroup
+they generate, which is therefore the whole model. Perfectness of the model is not used.
 
-The word `u` was found by a search over the positive words in `a` and `b`. Only the
+The word $`u` was found by a search over the positive words in $`a` and $`b`. Only the
 kernel-checked identities are used.
 
 This proves simplicity of the permutation model, not recognition of the abstract presentation of
-`Co₃`, whose order is not bounded here.
+$`\mathrm{Co}_3`, whose order is not bounded here.
 
 ## Main results
 
-* `TauCeti.Sporadic.isSimpleGroup_Co3`: the ATLAS permutation model of `Co₃` is simple.
+* {forward}`TauCeti.Sporadic.isSimpleGroup_Co3`: the ATLAS permutation model of $`\mathrm{Co}_3` is
+  simple.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, representation `Co3G1-p276B0`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/permrep/Co3G1-p276B0>.
-* J. H. Conway, *A group of order 8,315,553,613,086,720,000*, Bull. London Math. Soc. **1**
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_,
+  version 3, representation Co3G1-p276B0,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/permrep/Co3G1-p276B0`.
+* J. H. Conway, _A group of order 8,315,553,613,086,720,000_, Bull. London Math. Soc. *1*
   (1969), 79–88.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, §1.6, for normal subgroups of primitive groups.
 -/
 
@@ -61,7 +65,7 @@ namespace TauCeti.Sporadic
 
 namespace Co3
 
-/-- The word `a b² a b a b² a² b a² b²` in the two ATLAS generators. -/
+/-- The word $`a b^2 a b a b^2 a^2 b a^2 b^2` in the two ATLAS generators. -/
 private def u : Equiv.Perm (Fin 276) :=
   a * b * b * a * b * a * b * b * a * a * b * a * a * b * b
 
@@ -84,7 +88,7 @@ private theorem b_mul_u_pow : (b * u) ^ 23 = 1 :=
   Co3.eq_of_forall_smul_eq_of_stabilizerChain_eq_bot basePoint stabilizerChain_six_eq_bot
     (pow_mem (mul_mem b_mem u_mem) 23) (one_mem Co3) (by simp only [basePoint_def]; decide +kernel)
 
-/-- The three elements `u`, `a * u` and `b * u` of the model. -/
+/-- The three elements {name}`u`, $`a \cdot u` and $`b \cdot u` of the model. -/
 private def generators : Set Co3 :=
   {⟨u, u_mem⟩, ⟨a, a_mem⟩ * ⟨u, u_mem⟩, ⟨b, b_mem⟩ * ⟨u, u_mem⟩}
 
@@ -96,7 +100,7 @@ private theorem pow_eq_one_of_mem_generators : ∀ x ∈ generators, x ^ 23 = 1 
   · exact Subtype.ext a_mul_u_pow
   · exact Subtype.ext b_mul_u_pow
 
-/-- The model is generated by the three elements `u`, `a * u` and `b * u`. -/
+/-- The model is generated by the three elements {name}`u`, $`a \cdot u` and $`b \cdot u`. -/
 private theorem closure_generators : Subgroup.closure generators = ⊤ := by
   set C := Subgroup.closure generators
   have hu : (⟨u, u_mem⟩ : Co3) ∈ C := Subgroup.subset_closure (by simp [generators])

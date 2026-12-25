@@ -9,56 +9,60 @@ public import Mathlib.GroupTheory.GroupAction.Primitive
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Two.Basic
 import all TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Two.Transversal
 import TauCeti.GroupTheory.GroupAction.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitivity of the permutation model of the second Conway group
 
-The permutation model `TauCeti.Sporadic.Co2` of the second Conway group acts primitively on its
-`2300` points.
+The permutation model {name}`TauCeti.Sporadic.Co2` of the second Conway group acts primitively on
+its $`2300` points.
 
-In the numbering of the model, the points other than `0` are divided into two sets: the points
-`1`, …, `555` and `1068`, …, `1403`, which are `891` points, and the points `556`, …, `1067` and
-`1404`, …, `2299`, which are `1408` points. The stabilizer of the point `0` joins any two points of
-one set. A block containing `0` and another point `x` contains the orbit of `x` under that
-stabilizer, so it consists of `0` and of all the points of one of the two sets, or of both: it
-has `892`, `1409` or `2300` elements. The size of a block of a transitive action divides the
-degree `2300 = 2² · 5² · 23`, which neither `892 = 2² · 223` nor `1409`, a prime, does, so the
-block is everything (`MulAction.IsPreprimitive.of_forall_mem_orbit_stabilizer`). Only these
-inclusions in orbits are used. The two sets are the suborbits of lengths `891` and `1408` of the
-action of rank three of the second Conway group on the cosets of `U₆(2):2`, but that they are
-different orbits of the stabilizer of `0` is not shown here.
+In the numbering of the model, the points other than $`0` are divided into two sets: the points
+$`1`, …, $`555` and $`1068`, …, $`1403`, which are $`891` points, and the points $`556`, …, $`1067`
+and $`1404`, …, $`2299`, which are $`1408` points. The stabilizer of the point $`0` joins any two
+points of one set. A block containing $`0` and another point $`x` contains the orbit of $`x` under
+that stabilizer, so it consists of $`0` and of all the points of one of the two sets, or of both: it
+has $`892`, $`1409` or $`2300` elements. The size of a block of a transitive action divides the
+degree $`2300 = 2^2 \cdot 5^2 \cdot 23`, which neither $`892 = 2^2 \cdot 223` nor $`1409`, a prime,
+does, so the block is everything ({name}`MulAction.IsPreprimitive.of_forall_mem_orbit_stabilizer`).
+Only these inclusions in orbits are used. The two sets are the suborbits of lengths $`891` and
+$`1408` of the action of rank three of the second Conway group on the cosets of $`U_6(2):2`, but
+that they are different orbits of the stabilizer of $`0` is not shown here.
 
-The points of the first set lie in the orbit of `1` under the stabilizer of `0` by
-`TauCeti.Sporadic.Co2.mem_orbit_stabilizer_zero_one`, which comes from the second level of the
-transversal of `TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Two.Transversal`. For each
-point `x` of the second set there is an explicit word in the generators `Co2.a`, `Co2.b` and their
-inverses that fixes `0` and sends `556` to `x`. These `1408` words were found by a breadth-first
-search on ordered pairs of points. This file reads them with the private evaluation of words of
-that module, and reads none of its tables. The words are private computation data: only their
-kernel-checked evaluations at the points `0` and `556` enter the proofs. Neither the order of the
-model nor its simplicity is asserted here.
+The points of the first set lie in the orbit of $`1` under the stabilizer of $`0` by
+{name}`TauCeti.Sporadic.Co2.mem_orbit_stabilizer_zero_one`, which comes from the second level of the
+transversal of {module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Two.Transversal`. For
+each point $`x` of the second set there is an explicit word in the generators
+{name (full := TauCeti.Sporadic.Co2.a)}`Co2.a`, {name (full := TauCeti.Sporadic.Co2.b)}`Co2.b` and
+their inverses that fixes $`0` and sends $`556` to $`x`. These $`1408` words were found by a
+breadth-first search on ordered pairs of points. This file reads them with the private evaluation of
+words of that module, and reads none of its tables. The words are private computation data: only
+their kernel-checked evaluations at the points $`0` and $`556` enter the proofs. Neither the order
+of the model nor its simplicity is asserted here.
 
 The formalization follows the proof of primitivity of the model of the Held group in the module
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Primitive`, whose construction it adapts to the
-model of the second Conway group: one word in the stabilizer of the point `0` for each point, a
-label for the set of a point, and the count of the points with a given label.
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Primitive`, whose construction it
+adapts to the model of the second Conway group: one word in the stabilizer of the point $`0` for
+each point, a label for the set of a point, and the count of the points with a given label.
 
 Primitivity is what the action contributes to the simplicity of the model: a nontrivial normal
 subgroup of a primitive group is transitive, so its order is divisible by the degree.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Co2.instIsPreprimitive`: the model is primitive on its `2300` points.
+* {forward}`TauCeti.Sporadic.Co2.instIsPreprimitive`: the model is primitive on its $`2300` points.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the page of `Co₂`, for the maximal subgroup `U₆(2):2` of index `2300`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Co2/>.
-* C. E. Praeger and L. H. Soicher, *Low Rank Representations and Graphs for Sporadic Groups*,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  the page of $`\operatorname{Co}_2`, for the maximal subgroup $`U_6(2):2` of index $`2300`,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/Co2/`.
+* C. E. Praeger and L. H. Soicher, _Low Rank Representations and Graphs for Sporadic Groups_,
   Australian Mathematical Society Lecture Series 8, Cambridge University Press, 1997, for the
-  action of rank three with suborbits of lengths `1`, `891` and `1408`.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163,
+  action of rank three with suborbits of lengths $`1`, $`891` and $`1408`.
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163,
   Springer, 1996, §1.5, for blocks and primitivity.
 -/
 
@@ -68,13 +72,14 @@ open MulAction
 
 namespace TauCeti.Sporadic.Co2
 
-/-! ### Words in the stabilizer of the point `0` -/
+/-! ### Words in the stabilizer of the point $`0` -/
 
-/-- The words for the points `556`, …, `1067`: field `i` of width `45`, that is fifteen octal
-digits, encodes a word, read by `word`, that fixes the point `0` and sends the point `556` to the
-point `556 + i`. The fields are packed as in `secondWords`: each entry of the list holds six
-consecutive fields, the first of them in its lowest fifteen octal digits, and is one digit in base
-`8 ^ 90` of the number. -/
+/-- The words for the points $`556`, …, $`1067`: field $`i` of width $`45`, that is fifteen octal
+digits, encodes a word, read by {forward}`TauCeti.Sporadic.Co2.word`, that fixes the point $`0` and
+sends the point $`556` to the point $`556 + i`. The fields are packed as in
+{forward}`TauCeti.Sporadic.Co2.secondWords`: each entry of the list holds six consecutive fields,
+the first of them in its lowest fifteen octal digits, and is one digit in base $`8^{90}` of the
+number. -/
 private noncomputable def farWordsLow : ℕ :=
   Nat.ofDigits (8 ^ 90)
     [0o004121211411223001222123443221011412341214411001432344432112012234441214412000000000000000,
@@ -164,9 +169,9 @@ private noncomputable def farWordsLow : ℕ :=
      0o000223223321443011112111144344000332344344443011221211233322114114121114321000233334414111,
      0o000000000000000000000000000000000000000000000000000000000000001144122222122000232334122114]
 
-/-- The words for the points `1404`, …, `2299`: field `i` of width `45` encodes a word, read by
-`word`, that fixes the point `0` and sends the point `556` to the point `1404 + i`. The fields are
-packed as in `farWordsLow`. -/
+/-- The words for the points $`1404`, …, $`2299`: field $`i` of width $`45` encodes a word, read by
+{forward}`TauCeti.Sporadic.Co2.word`, that fixes the point $`0` and sends the point $`556` to the
+point $`1404 + i`. The fields are packed as in {name}`farWordsLow`. -/
 private noncomputable def farWordsHigh : ℕ :=
   Nat.ofDigits (8 ^ 90)
     [0o000341123223344032223412214144011441232143232000032214143443000111411411221000121211232343,
@@ -320,13 +325,13 @@ private noncomputable def farWordsHigh : ℕ :=
      0o002112322144433002143341144444034322334333234002122232234443032111441443432022223414414432,
      0o000000000000000000000000000000000000000000000000000000000000014333232234332122234333443344]
 
-/-- The words for the points `556`, …, `1067` and `1404`, …, `2299`, in this order. -/
+/-- The words for the points $`556`, …, $`1067` and $`1404`, …, $`2299`, in this order. -/
 private noncomputable def farWords : List ℕ :=
   (List.range 512).map (Nat.bitField 45 farWordsLow) ++
     (List.range 896).map (Nat.bitField 45 farWordsHigh)
 
-/-- The finite check: the words of `farWords` fix the point `0` and send the point `556` to the
-points `556`, …, `1067` and `1404`, …, `2299`, in this order. -/
+/-- The finite check: the words of {name}`farWords` fix the point $`0` and send the point $`556` to
+the points $`556`, …, $`1067` and $`1404`, …, $`2299`, in this order. -/
 private theorem map_word_farWords :
     farWords.map (fun w ↦ ((word w 0).val, (word w 556).val)) =
       (List.range' 556 512 ++ List.range' 1404 896).map fun x ↦ (0, x) := by
@@ -334,15 +339,15 @@ private theorem map_word_farWords :
 
 /-! ### The two sets of points -/
 
-/-- The set of a point other than `0`: `true` for the points `1`, …, `555` and `1068`, …, `1403`,
-and `false` for the points `556`, …, `1067` and `1404`, …, `2299`. -/
+/-- The set of a point other than $`0`: {name}`true` for the points $`1`, …, $`555` and $`1068`, …,
+$`1403`, and {name}`false` for the points $`556`, …, $`1067` and $`1404`, …, $`2299`. -/
 private def suborbit (x : Fin 2300) : Bool := decide (x ≤ 555 ∨ 1068 ≤ x ∧ x ≤ 1403)
 
-/-- The representatives `1` and `556` of the two sets. -/
+/-- The representatives $`1` and $`556` of the two sets. -/
 private def suborbitRep (t : Bool) : Fin 2300 := if t then 1 else 556
 
-/-- Each of the points `556`, …, `1067` and `1404`, …, `2299` lies in the orbit of the point `556`
-under the stabilizer of the point `0`. -/
+/-- Each of the points $`556`, …, $`1067` and $`1404`, …, $`2299` lies in the orbit of the point
+$`556` under the stabilizer of the point $`0`. -/
 private theorem mem_orbit_stabilizer_zero_of_not {x : Fin 2300}
     (h : ¬(x ≤ 555 ∨ 1068 ≤ x ∧ x ≤ 1403)) :
     x ∈ orbit (stabilizer Co2 (0 : Fin 2300)) 556 := by
@@ -358,8 +363,8 @@ private theorem mem_orbit_stabilizer_zero_of_not {x : Fin 2300}
   · simpa only [Subgroup.mk_smul, Equiv.Perm.smul_def] using Fin.val_eq_zero_iff.1 h0
   · simpa only [Subgroup.mk_smul, Equiv.Perm.smul_def] using hx
 
-/-- Every point other than `0` lies in the orbit of the representative of its set under the
-stabilizer of `0`. -/
+/-- Every point other than $`0` lies in the orbit of the representative of its set under the
+stabilizer of $`0`. -/
 private theorem mem_orbit_suborbitRep {x : Fin 2300} (hx : x ≠ 0) :
     x ∈ orbit (stabilizer Co2 (0 : Fin 2300)) (suborbitRep (suborbit x)) := by
   by_cases h : x ≤ 555 ∨ 1068 ≤ x ∧ x ≤ 1403
@@ -368,7 +373,7 @@ private theorem mem_orbit_suborbitRep {x : Fin 2300} (hx : x ≠ 0) :
   · simpa only [suborbit, suborbitRep, decide_eq_false h, Bool.false_eq_true, ite_false] using
       mem_orbit_stabilizer_zero_of_not h
 
-/-- Two points other than `0` in the same set lie in one orbit of the stabilizer of `0`. -/
+/-- Two points other than $`0` in the same set lie in one orbit of the stabilizer of $`0`. -/
 private theorem mem_orbit_stabilizer {x y : Fin 2300} (hx : x ≠ 0) (hy : y ≠ 0)
     (h : suborbit x = suborbit y) : y ∈ orbit (stabilizer Co2 (0 : Fin 2300)) x := by
   rw [orbit_eq_iff.mpr (mem_orbit_suborbitRep hx), h]
@@ -376,7 +381,7 @@ private theorem mem_orbit_stabilizer {x y : Fin 2300} (hx : x ≠ 0) (hy : y ≠
 
 /-! ### Primitivity -/
 
-/-- **The permutation model of the second Conway group is primitive** on its `2300` points. -/
+/-- *The permutation model of the second Conway group is primitive* on its $`2300` points. -/
 instance instIsPreprimitive : IsPreprimitive Co2 (Fin 2300) := by
   refine IsPreprimitive.of_forall_mem_orbit_stabilizer 0 suborbit
     (fun x y hx hy h ↦ mem_orbit_stabilizer hx hy h) fun s ↦ ?_

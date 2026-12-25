@@ -8,60 +8,66 @@ module
 public import TauCeti.Combinatorics.PermutationTriple.Orders.Basic
 public import TauCeti.Combinatorics.PermutationTriple.Regular
 public import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular triples and normal subgroups of triangle groups
 
-A permutation triple `t` of degree `n` whose components have orders dividing `a`, `b`, `c` is a
-permutation representation `TauCeti.TriangleGroup.toPerm t : Δ(a, b, c) →* Equiv.Perm (Fin n)`.
-The preimage of the stabilizer of a sheet `i` is the point stabilizer of this action.
+A permutation triple $`t` of degree $`n` whose components have orders dividing $`a`, $`b`, $`c` is a
+permutation representation
+{forward_lean (ns := TauCeti.TriangleGroup)}`(toPerm t _ _ _ : TriangleGroup a b c →* Equiv.Perm (Fin n))`.
+The preimage of the stabilizer of a sheet $`i` is the point stabilizer of this action.
 
-This file proves the *normality criterion*: for a connected triple, the point stabilizer is a
-normal subgroup of `Δ(a, b, c)` exactly when the triple is regular. In that case the point
+This file proves the _normality criterion_: for a connected triple, the point stabilizer is a
+normal subgroup of $`\Delta(a, b, c)` exactly when the triple is regular. In that case the point
 stabilizer is the kernel of the representation, a normal subgroup whose index is the degree
-`n`, the order of the monodromy group.
+$`n`, the order of the monodromy group.
 
-Conversely the action of `Δ(a, b, c)` on the cosets of a normal subgroup `N` of index `n` is a
-regular triple, the coset triple of `N`, and a regular triple is the coset triple of its kernel.
+Conversely the action of $`\Delta(a, b, c)` on the cosets of a normal subgroup $`N` of index $`n` is
+a regular triple, the coset triple of $`N`, and a regular triple is the coset triple of its kernel.
 So regular triples up to relabeling are the same thing as finite-index normal subgroups of the
 triangle group, the quotient by the subgroup being the monodromy group of the triple (the image of
-the representation, `TauCeti.TriangleGroup.range_toPerm`).
+the representation, {name}`TauCeti.TriangleGroup.range_toPerm`).
 
 ## Main definitions
 
-* `TauCeti.TriangleGroup.regularIsoClasses`: the isomorphism classes of regular triples of degree
-  `n` with component orders dividing `a`, `b`, `c`.
-* `TauCeti.TriangleGroup.regularIsoClassEquiv`: for `n ≠ 0`, the bijection between these classes
-  and the normal subgroups of index `n` of `Δ(a, b, c)`.
-* `TauCeti.TriangleGroup.automorphismGroupMulEquivQuotientKer`: the automorphism group of a regular
-  triple is the opposite of the triangle group modulo the kernel of its representation.
+* {forward}`TauCeti.TriangleGroup.regularIsoClasses`: the isomorphism classes of regular triples of
+  degree $`n` with component orders dividing $`a`, $`b`, $`c`.
+* {forward}`TauCeti.TriangleGroup.regularIsoClassEquiv`: for $`n \ne 0`, the bijection between these
+  classes and the normal subgroups of index $`n` of $`\Delta(a, b, c)`.
+* {forward}`TauCeti.TriangleGroup.automorphismGroupMulEquivQuotientKer`: the automorphism group of a
+  regular triple is the opposite of the triangle group modulo the kernel of its representation.
 
 ## Main results
 
-* `TauCeti.TriangleGroup.normal_comap_stabilizer_toPerm_iff`: for a connected triple, the point
-  stabilizer of its representation is normal exactly when the triple is regular.
-* `TauCeti.TriangleGroup.comap_stabilizer_toPerm_eq_ker`: when a sheet has trivial monodromy
-  stabilizer (e.g. for a regular triple), its point stabilizer is the kernel of the representation.
-* `TauCeti.TriangleGroup.index_ker_toPerm`: the kernel of the representation has index the order
-  of the monodromy group, and `TauCeti.TriangleGroup.index_ker_toPerm_of_isRegular`: for a
-  regular triple this is the degree.
-* `TauCeti.TriangleGroup.isRegular_cosetTriple_iff`: the coset triple of a subgroup is regular
-  exactly when the subgroup is normal, and `TauCeti.TriangleGroup.ker_toPerm_cosetTriple_of_normal`:
-  the kernel of its representation is then the subgroup itself.
-* `TauCeti.TriangleGroup.equivalent_cosetTriple_ker_toPerm`: a regular triple is isomorphic to the
-  coset triple of its kernel.
-* `TauCeti.TriangleGroup.coe_regularIsoClassEquiv_mk` and
-  `TauCeti.TriangleGroup.coe_regularIsoClassEquiv_symm_apply`: the two directions of
-  `TauCeti.TriangleGroup.regularIsoClassEquiv`.
-* `TauCeti.TriangleGroup.kerLift_automorphismGroupMulEquivQuotientKer_apply`: the coset that
-  `TauCeti.TriangleGroup.automorphismGroupMulEquivQuotientKer` assigns to an automorphism `τ` moves
-  the sheet `0` to `τ 0`.
+* {forward}`TauCeti.TriangleGroup.normal_comap_stabilizer_toPerm_iff`: for a connected triple, the
+  point stabilizer of its representation is normal exactly when the triple is regular.
+* {forward}`TauCeti.TriangleGroup.comap_stabilizer_toPerm_eq_ker`: when a sheet has trivial
+  monodromy stabilizer (e.g. for a regular triple), its point stabilizer is the kernel of the
+  representation.
+* {forward}`TauCeti.TriangleGroup.index_ker_toPerm`: the kernel of the representation has index the
+  order of the monodromy group, and {forward}`TauCeti.TriangleGroup.index_ker_toPerm_of_isRegular`:
+  for a regular triple this is the degree.
+* {forward}`TauCeti.TriangleGroup.isRegular_cosetTriple_iff`: the coset triple of a subgroup is
+  regular exactly when the subgroup is normal, and
+  {forward}`TauCeti.TriangleGroup.ker_toPerm_cosetTriple_of_normal`: the kernel of its
+  representation is then the subgroup itself.
+* {forward}`TauCeti.TriangleGroup.equivalent_cosetTriple_ker_toPerm`: a regular triple is isomorphic
+  to the coset triple of its kernel.
+* {forward}`TauCeti.TriangleGroup.coe_regularIsoClassEquiv_mk` and
+  {forward}`TauCeti.TriangleGroup.coe_regularIsoClassEquiv_symm_apply`: the two directions of
+  {forward}`TauCeti.TriangleGroup.regularIsoClassEquiv`.
+* {forward}`TauCeti.TriangleGroup.kerLift_automorphismGroupMulEquivQuotientKer_apply`: the coset
+  that {forward}`TauCeti.TriangleGroup.automorphismGroupMulEquivQuotientKer` assigns to an
+  automorphism $`\tau` moves the sheet $`0` to $`\tau 0`.
 
 ## References
 
-* E. Girondo, G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+* E. Girondo, G. González-Diez, _Introduction to Compact Riemann Surfaces and Dessins d'Enfants_,
   LMS Student Texts 79, Cambridge University Press, 2012, Definition 2.64 and Proposition 2.66.
-* G. A. Jones, D. Singerman, *Belyi functions, hypermaps and Galois groups*, Bull. London Math.
+* G. A. Jones, D. Singerman, _Belyi functions, hypermaps and Galois groups_, Bull. London Math.
   Soc. 28 (1996), 561–590.
 -/
 
@@ -86,7 +92,7 @@ theorem comap_stabilizer_toPerm_eq_ker (i : Fin n)
     rw [range_toPerm]
     exact hi)
 
-/-- **The normality criterion.** For a connected triple, the point stabilizer of a sheet under the
+/-- *The normality criterion.* For a connected triple, the point stabilizer of a sheet under the
 representation of the triangle group is a normal subgroup exactly when the triple is regular. -/
 theorem normal_comap_stabilizer_toPerm_iff (ht : t.IsConnected) (i : Fin n) :
     ((MulAction.stabilizer (Perm (Fin n)) i).comap (toPerm t ha hb hc)).Normal ↔ t.IsRegular := by
@@ -111,7 +117,7 @@ open PermutationTriple
 
 variable (H : Subgroup (TriangleGroup a b c)) (e : TriangleGroup a b c ⧸ H ≃ Fin n)
 
-/-- The components of a coset triple have orders dividing `a`, `b`, `c`. -/
+/-- The components of a coset triple have orders dividing {lean}`a`, {lean}`b`, {lean}`c`. -/
 theorem hasDividingOrders_cosetTriple : (cosetTriple H e).HasDividingOrders a b c :=
   (hasDividingOrders_iff _).mpr
     ⟨cosetTriple_σ0_pow H e, cosetTriple_σ1_pow H e, cosetTriple_σinf_pow H e⟩
@@ -128,7 +134,7 @@ theorem ker_toPerm_cosetTriple_of_normal [H.Normal] {ha hb hc} :
     (toPerm (cosetTriple H e) ha hb hc).ker = H := by
   rw [ker_toPerm_cosetTriple, Subgroup.normalCore_eq_self]
 
-/-- **A regular triple is the coset triple of its kernel**: the action of `Δ(a, b, c)` on the
+/-- *A regular triple is the coset triple of its kernel*: the action of $`\Delta(a, b, c)` on the
 sheets of a regular triple is its action on the cosets of the kernel of the representation. -/
 theorem equivalent_cosetTriple_ker_toPerm (ht : t.IsRegular)
     (e : TriangleGroup a b c ⧸ (toPerm t ha hb hc).ker ≃ Fin n) :
@@ -139,13 +145,13 @@ theorem equivalent_cosetTriple_ker_toPerm (ht : t.IsRegular)
     (comap_stabilizer_toPerm_eq_ker _ _ _ _ 0 (ht.isCancelSMul.stabilizer_eq_bot 0))
 
 variable (a b c n) in
-/-- The isomorphism classes of regular triples of degree `n` whose component orders divide `a`,
-`b` and `c`. -/
+/-- The isomorphism classes of regular triples of degree {lean}`n` whose component orders divide
+{lean}`a`, {lean}`b` and {lean}`c`. -/
 def regularIsoClasses : Set (IsoClass n) :=
   IsoClass.mk '' {t | t.IsRegular ∧ t.HasDividingOrders a b c}
 
-/-- The class of a triple is in `regularIsoClasses a b c n` exactly when the triple is regular
-with component orders dividing `a`, `b`, `c`. -/
+/-- The class of a triple is in {lean}`regularIsoClasses a b c n` exactly when the triple is regular
+with component orders dividing {lean}`a`, {lean}`b`, {lean}`c`. -/
 @[simp]
 theorem mk_mem_regularIsoClasses_iff {t : PermutationTriple n} :
     IsoClass.mk t ∈ regularIsoClasses a b c n ↔ t.IsRegular ∧ t.HasDividingOrders a b c := by
@@ -154,7 +160,7 @@ theorem mk_mem_regularIsoClasses_iff {t : PermutationTriple n} :
   obtain ⟨τ, rfl⟩ := equivalent_iff_exists_smul_eq.mp (IsoClass.mk_eq_mk_iff.mp h)
   exact ⟨(isRegular_smul_iff τ t').mpr hr, by simpa [hasDividingOrders_iff] using hd⟩
 
-/-- A numbering of the cosets of a subgroup of index `n ≠ 0`. -/
+/-- A numbering of the cosets of a subgroup of index $`n \ne 0`. -/
 private noncomputable def cosetEquivFin [NeZero n] (N : Subgroup (TriangleGroup a b c))
     (hN : N.index = n) : TriangleGroup a b c ⧸ N ≃ Fin n :=
   have hN : Nat.card (TriangleGroup a b c ⧸ N) = n := (Subgroup.index_eq_card _).symm.trans hN
@@ -162,7 +168,7 @@ private noncomputable def cosetEquivFin [NeZero n] (N : Subgroup (TriangleGroup 
     Nat.finite_of_card_ne_zero (by rw [hN]; exact NeZero.ne n)
   Finite.equivFinOfCardEq hN
 
-/-- The class of the coset triple of a normal subgroup of index `n`. -/
+/-- The class of the coset triple of a normal subgroup of index {lean}`n`. -/
 private noncomputable def cosetRegularIsoClass [NeZero n]
     (N : {N : Subgroup (TriangleGroup a b c) // N.Normal ∧ N.index = n}) :
     regularIsoClasses a b c n :=
@@ -199,27 +205,28 @@ private theorem bijective_cosetRegularIsoClass [NeZero n] :
     rw [coe_cosetRegularIsoClass N (cosetEquivFin N.val N.property.2), ← hC, IsoClass.mk_eq_mk_iff]
     exact equivalent_cosetTriple_ker_toPerm t ha hb hc hr _
 
-/-- **Regular triples are finite-index normal subgroups of the triangle group.** For `n ≠ 0`, the
-isomorphism classes of regular triples of degree `n` with component orders dividing `a`, `b`, `c`
-correspond to the normal subgroups of index `n` of `Δ(a, b, c)`. A class goes to the kernel of the
-representation of any of its triples (`TauCeti.TriangleGroup.coe_regularIsoClassEquiv_mk`), and a
-normal subgroup `N` to the class of the coset triple of `N`, the action of `Δ(a, b, c)` on
-`Δ(a, b, c) ⧸ N` (`TauCeti.TriangleGroup.coe_regularIsoClassEquiv_symm_apply`). -/
+/-- *Regular triples are finite-index normal subgroups of the triangle group.* For $`n \ne 0`, the
+isomorphism classes of regular triples of degree {lean}`n` with component orders dividing {lean}`a`,
+{lean}`b`, {lean}`c` correspond to the normal subgroups of index {lean}`n` of $`\Delta(a, b, c)`. A
+class goes to the kernel of the representation of any of its triples
+({forward}`TauCeti.TriangleGroup.coe_regularIsoClassEquiv_mk`), and a normal subgroup $`N` to the
+class of the coset triple of $`N`, the action of $`\Delta(a, b, c)` on $`\Delta(a, b, c) / N`
+({forward}`TauCeti.TriangleGroup.coe_regularIsoClassEquiv_symm_apply`). -/
 noncomputable def regularIsoClassEquiv [NeZero n] :
     regularIsoClasses a b c n ≃
       {N : Subgroup (TriangleGroup a b c) // N.Normal ∧ N.index = n} :=
   (Equiv.ofBijective _ bijective_cosetRegularIsoClass).symm
 
-/-- The class of a normal subgroup `N` of index `n` is the class of its coset triple, for any
-numbering `e` of the cosets. -/
+/-- The class of a normal subgroup {lean}`N` of index {lean}`n` is the class of its coset triple,
+for any numbering {lean}`e` of the cosets. -/
 theorem coe_regularIsoClassEquiv_symm_apply [NeZero n]
     (N : {N : Subgroup (TriangleGroup a b c) // N.Normal ∧ N.index = n})
     (e : TriangleGroup a b c ⧸ N.val ≃ Fin n) :
     (regularIsoClassEquiv.symm N : IsoClass n) = IsoClass.mk (cosetTriple N.val e) := by
   rw [regularIsoClassEquiv, Equiv.symm_symm, Equiv.ofBijective_apply, coe_cosetRegularIsoClass]
 
-/-- The normal subgroup of the class of a regular triple `t` is the kernel of the representation
-of `t`. -/
+/-- The normal subgroup of the class of a regular triple {lean}`t` is the kernel of the
+representation of {lean}`t`. -/
 @[simp]
 theorem coe_regularIsoClassEquiv_mk [NeZero n] (h : IsoClass.mk t ∈ regularIsoClasses a b c n) :
     (regularIsoClassEquiv ⟨IsoClass.mk t, h⟩ : Subgroup (TriangleGroup a b c)) =
@@ -236,11 +243,11 @@ theorem coe_regularIsoClassEquiv_mk [NeZero n] (h : IsoClass.mk t ∈ regularIso
 
 /-- The automorphism group of a regular triple is the opposite of the triangle group modulo the
 kernel of its representation. This kernel is the normal subgroup selected by
-`TauCeti.TriangleGroup.regularIsoClassEquiv`, by
-`TauCeti.TriangleGroup.coe_regularIsoClassEquiv_mk`. The opposite occurs because automorphisms act
-on the right of the regular monodromy action. An automorphism `τ` goes to the coset of the elements
-moving the sheet `0` to `τ 0`
-(`TauCeti.TriangleGroup.kerLift_automorphismGroupMulEquivQuotientKer_apply`). -/
+{name}`TauCeti.TriangleGroup.regularIsoClassEquiv`, by
+{name}`TauCeti.TriangleGroup.coe_regularIsoClassEquiv_mk`. The opposite occurs because automorphisms
+act on the right of the regular monodromy action. An automorphism $`\tau` goes to the coset of the
+elements moving the sheet $`0` to $`\tau 0`
+({forward}`TauCeti.TriangleGroup.kerLift_automorphismGroupMulEquivQuotientKer_apply`). -/
 noncomputable def automorphismGroupMulEquivQuotientKer (ht : t.IsRegular) :
     t.automorphismGroup ≃* (TriangleGroup a b c ⧸ (toPerm t ha hb hc).ker)ᵐᵒᵖ := by
   let i : Fin n := ⟨0, Nat.pos_of_ne_zero ht.isConnected.ne_zero⟩
@@ -250,8 +257,9 @@ noncomputable def automorphismGroupMulEquivQuotientKer (ht : t.IsRegular) :
   exact (PermutationTriple.automorphismGroupMulEquivMonodromyGroupMulOpposite ht i).trans <|
     (MulEquiv.op quotientKerMulEquivMonodromyGroup).symm
 
-/-- The characteristic property of `TauCeti.TriangleGroup.automorphismGroupMulEquivQuotientKer`:
-the coset that an automorphism `τ` goes to moves the sheet `0` to `τ 0`. -/
+/-- The characteristic property of
+{name}`TauCeti.TriangleGroup.automorphismGroupMulEquivQuotientKer`: the coset that an automorphism
+{lean}`τ` goes to moves the sheet $`0` to $`\tau 0`. -/
 @[simp]
 theorem kerLift_automorphismGroupMulEquivQuotientKer_apply (ht : t.IsRegular)
     (τ : t.automorphismGroup) :

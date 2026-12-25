@@ -8,34 +8,38 @@ module
 public import Mathlib.GroupTheory.PGroup
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Data.Nat.Factorization.Induction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclicity from the elements of prime order
 
-A finite commutative group is cyclic as soon as, for every prime `p`, at most `p` of its elements
-satisfy `a ^ p = 1`, that is, it has at most one subgroup of order `p`
-(`TauCeti.isCyclic_of_card_ker_powMonoidHom_le`). Mathlib's `isCyclic_of_card_pow_eq_one_le`
-asks for the bound `#{a | a ^ n = 1} ≤ n` at every `n`; for commutative groups the prime exponents
-suffice, because the number of solutions of `a ^ (m * n) = 1` is at most the product of the
-numbers of solutions of `a ^ m = 1` and of `a ^ n = 1` (`TauCeti.card_ker_powMonoidHom_mul_le`).
+A finite commutative group is cyclic as soon as, for every prime $`p`, at most $`p` of its elements
+satisfy $`a^p = 1`, that is, it has at most one subgroup of order $`p`
+({forward}`TauCeti.isCyclic_of_card_ker_powMonoidHom_le`). Mathlib's
+{name}`isCyclic_of_card_pow_eq_one_le` asks for the bound $`\#\{a \mid a^n = 1\} \le n` at every
+$`n`; for commutative groups the prime exponents suffice, because the number of solutions of
+$`a^{m \cdot n} = 1` is at most the product of the numbers of solutions of $`a^m = 1` and of
+$`a^n = 1` ({forward}`TauCeti.card_ker_powMonoidHom_mul_le`).
 
-For a finite commutative `p`-group only the prime `p` matters
-(`IsPGroup.isCyclic_of_card_ker_powMonoidHom_le`). At `p = 2` the condition reads: there is at
-most one involution. So a finite commutative `2`-group with at most one involution is cyclic
-(`IsPGroup.isCyclic_of_subsingleton_orderOf_eq_two`), and in a group with at most one involution
-every finite commutative `2`-subgroup is cyclic
-(`IsPGroup.isCyclic_subgroup_of_subsingleton_orderOf_eq_two`). This is the step that reduces a
-`2`-group with a unique involution to the classification of `2`-groups all of whose abelian
-subgroups are cyclic: such a group is cyclic or generalized quaternion.
+For a finite commutative $`p`-group only the prime $`p` matters
+({forward}`IsPGroup.isCyclic_of_card_ker_powMonoidHom_le`). At $`p = 2` the condition reads: there
+is at most one involution. So a finite commutative $`2`-group with at most one involution is cyclic
+({forward}`IsPGroup.isCyclic_of_subsingleton_orderOf_eq_two`), and in a group with at most one
+involution every finite commutative $`2`-subgroup is cyclic
+({forward}`IsPGroup.isCyclic_subgroup_of_subsingleton_orderOf_eq_two`). This is the step that
+reduces a $`2`-group with a unique involution to the classification of $`2`-groups all of whose
+abelian subgroups are cyclic: such a group is cyclic or generalized quaternion.
 
 Commutativity is needed: the quaternion group of order eight has a unique involution and is not
-cyclic. So is the restriction to `2`-groups in the last two statements: the group `C₃ × C₃` has
-no involution and is not cyclic.
+cyclic. So is the restriction to $`2`-groups in the last two statements: the group $`C_3 \times C_3`
+has no involution and is not cyclic.
 
 ## References
 
-* D. Gorenstein, *Finite Groups*, Chapter 5, Theorem 4.10 (a `p`-group with a unique subgroup of
-  order `p` is cyclic or generalized quaternion).
+* D. Gorenstein, _Finite Groups_, Chapter 5, Theorem 4.10 (a $`p`-group with a unique subgroup of
+  order $`p` is cyclic or generalized quaternion).
 -/
 
 public section
@@ -44,9 +48,9 @@ namespace TauCeti
 
 variable {α : Type*} [CommGroup α]
 
-/-- In a finite commutative group, the number of solutions of `a ^ (m * n) = 1` is at most the
-product of the numbers of solutions of `a ^ m = 1` and of `a ^ n = 1`: the `m`-th power map sends
-the first set into the third, with fibres of the size of the second. -/
+/-- In a finite commutative group, the number of solutions of $`a^{m \cdot n} = 1` is at most the
+product of the numbers of solutions of $`a^m = 1` and of $`a^n = 1`: the {lean}`m`-th power map
+sends the first set into the third, with fibres of the size of the second. -/
 theorem card_ker_powMonoidHom_mul_le [Finite α] (m n : ℕ) :
     Nat.card (powMonoidHom (m * n) : α →* α).ker ≤
       Nat.card (powMonoidHom m : α →* α).ker * Nat.card (powMonoidHom n : α →* α).ker := by
@@ -64,8 +68,8 @@ theorem card_ker_powMonoidHom_mul_le [Finite α] (m n : ℕ) :
   calc Nat.card K = Nat.card f.ker * Nat.card f.range := (Subgroup.card_ker_mul_card_range f).symm
     _ ≤ _ := Nat.mul_le_mul hker hrange
 
-/-- **A finite commutative group with at most `p` solutions of `a ^ p = 1` for every prime `p` is
-cyclic.** Equivalently, it has at most one subgroup of order `p` for every prime `p`. -/
+/-- *A finite commutative group with at most $`p` solutions of $`a^p = 1` for every prime $`p` is
+cyclic.* Equivalently, it has at most one subgroup of order $`p` for every prime $`p`. -/
 theorem isCyclic_of_card_ker_powMonoidHom_le [Finite α]
     (h : ∀ p : ℕ, p.Prime → Nat.card (powMonoidHom p : α →* α).ker ≤ p) : IsCyclic α := by
   classical
@@ -98,8 +102,9 @@ open TauCeti
 
 variable {α : Type*} [CommGroup α] [Finite α]
 
-/-- **A finite commutative `p`-group with at most `p` solutions of `a ^ p = 1` is cyclic.**
-Equivalently, a finite commutative `p`-group with at most one subgroup of order `p` is cyclic. -/
+/-- *A finite commutative {lean}`p`-group with at most {lean}`p` solutions of $`a^p = 1` is cyclic.*
+Equivalently, a finite commutative {lean}`p`-group with at most one subgroup of order {lean}`p` is
+cyclic. -/
 theorem isCyclic_of_card_ker_powMonoidHom_le {p : ℕ} [Fact p.Prime] (hα : IsPGroup p α)
     (h : Nat.card (powMonoidHom p : α →* α).ker ≤ p) : IsCyclic α := by
   refine TauCeti.isCyclic_of_card_ker_powMonoidHom_le fun q hq ↦ ?_
@@ -111,7 +116,7 @@ theorem isCyclic_of_card_ker_powMonoidHom_le {p : ℕ} [Fact p.Prime] (hα : IsP
   refine eq_bot_iff.mpr fun x hx ↦ ?_
   exact hinj (by simpa [powEquiv_apply] using hx)
 
-/-- **A finite commutative `2`-group with at most one involution is cyclic.** -/
+/-- *A finite commutative $`2`-group with at most one involution is cyclic.* -/
 theorem isCyclic_of_subsingleton_orderOf_eq_two (hα : IsPGroup 2 α)
     (h : {a : α | orderOf a = 2}.Subsingleton) : IsCyclic α := by
   refine hα.isCyclic_of_card_ker_powMonoidHom_le ?_
@@ -130,7 +135,7 @@ theorem isCyclic_of_subsingleton_orderOf_eq_two (hα : IsPGroup 2 α)
         omega
 
 open scoped IsMulCommutative in
-/-- **In a group with at most one involution, every finite commutative `2`-subgroup is cyclic.** -/
+/-- *In a group with at most one involution, every finite commutative $`2`-subgroup is cyclic.* -/
 theorem isCyclic_subgroup_of_subsingleton_orderOf_eq_two {G : Type*} [Group G]
     {A : Subgroup G} [IsMulCommutative A] [Finite A] (hA : IsPGroup 2 A)
     (h : {g : G | orderOf g = 2}.Subsingleton) : IsCyclic A := by

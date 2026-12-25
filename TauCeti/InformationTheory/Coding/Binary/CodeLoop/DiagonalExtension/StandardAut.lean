@@ -6,78 +6,87 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.InformationTheory.Coding.Binary.CodeLoop.DiagonalExtension.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard automorphisms of a code loop on the monomial module of its diagonal extension
 
-Let `θ` be a factor set of a binary linear code `C`, with code loop `P = CodeLoop θ`, and let `Q`
-be the diagonal extension of `P`, with its monomial representation on the functions on `C`
-(`TauCeti.BinaryCode.CodeLoop.DiagonalExtension.representation`). In that representation the
-basis function `e_c` at the codeword `c` stands for the loop element `(+, c)` above `c`, and
-`-e_c` for the loop element `(-, c)`, so that the module is spanned by the loop, with the sign of
-the loop identified with the scalar `-1`. An automorphism of the loop that fixes the signs
-therefore acts on the module. This file constructs that action for the standard automorphisms of
-the loop (`TauCeti.BinaryCode.CodeLoop.standardAut`), the automorphisms `f` above a coordinate
-permutation `e` preserving the code: the operator of `f` sends
+Let $`\theta` be a factor set of a binary linear code $`C`, with code loop
+$`P = \operatorname{CodeLoop}(\theta)`, and let $`Q` be the diagonal extension of $`P`, with its
+monomial representation on the functions on $`C`
+({name}`TauCeti.BinaryCode.CodeLoop.DiagonalExtension.representation`). In that representation the
+basis function $`e_c` at the codeword $`c` stands for the loop element $`(+, c)` above $`c`, and
+$`-e_c` for the loop element $`(-, c)`, so that the module is spanned by the loop, with the sign of
+the loop identified with the scalar $`-1`. An automorphism of the loop that fixes the signs
+therefore acts on the module. This file constructs that action for the standard automorphisms of the
+loop ({name}`TauCeti.BinaryCode.CodeLoop.standardAut`), the automorphisms $`f` above a coordinate
+permutation $`e` preserving the code: the operator of $`f` sends
 
-`e_c ↦ (-1) ^ s • e_{e • c}`, where `f (+, c) = (s, e • c)`.
+$`e_c \mapsto (-1)^s \cdot e_{e \cdot c}`, where $`f (+, c) = (s, e \cdot c)`.
 
-The operators form a representation of the group of standard automorphisms by signed
-permutations of the basis functions (the signed coordinate changes `TauCeti.signedEquiv` of the
-functions on the code), and they intertwine the monomial representation of `Q` with
-its twist by the action of the standard automorphisms on `Q`: writing `T_p` for the operator of a
-standard automorphism `p` and `ρ` for the monomial representation,
+The operators form a representation of the group of standard automorphisms by signed permutations of
+the basis functions (the signed coordinate changes {name}`TauCeti.signedEquiv` of the functions on
+the code), and they intertwine the monomial representation of $`Q` with its twist by the action of
+the standard automorphisms on $`Q`: writing $`T_p` for the operator of a standard automorphism $`p`
+and $`\rho` for the monomial representation,
 
-`T_p * ρ g = ρ (p • g) * T_p` for every `g` in `Q`.
+$`T_p \cdot \rho(g) = \rho(p \cdot g) \cdot T_p` for every $`g` in $`Q`.
 
-When `2` is not a zero divisor this property determines `T_p` up to a scalar. The diagonal
-automorphism of a linear form `δ`, which acts on `Q` as conjugation by `x_δ`, has the operator of
-`x_δ`. Suppose that the coordinate permutations preserving the code act faithfully on the
-codewords. Then the representation is faithful when `2 ≠ 0` in the coefficient ring, and when the
-coefficient ring is nontrivial the diagonal automorphisms are the only standard automorphisms
-whose operator is an operator of `Q`.
+When $`2` is not a zero divisor this property determines $`T_p` up to a scalar. The diagonal
+automorphism of a linear form $`\delta`, which acts on $`Q` as conjugation by $`x_{\delta}`, has the
+operator of $`x_{\delta}`. Suppose that the coordinate permutations preserving the code act
+faithfully on the codewords. Then the representation is faithful when $`2 \ne 0` in the coefficient
+ring, and when the coefficient ring is nontrivial the diagonal automorphisms are the only standard
+automorphisms whose operator is an operator of $`Q`.
 
 For the Parker loop, the code loop of the extended binary Golay code, the monomial module is the
-module `4096_x` of Conway's group `Q_x`, and the operators of this file are the action on it of
-the group `2 ^ 12 . M₂₄` of standard automorphisms: the action of Conway's elements `x_π` on
-that module.
+module $`4096_x` of Conway's group $`Q_x`, and the operators of this file are the action on it of
+the group $`2^{12} . M_{24}` of standard automorphisms: the action of Conway's elements $`x_{\pi}`
+on that module.
 
 ## Main definitions
 
-* `TauCeti.BinaryCode.CodeLoop.standardAutRepresentation`: the representation of the standard
-  automorphisms of a code loop on the functions on the code.
+* {forward}`TauCeti.BinaryCode.CodeLoop.standardAutRepresentation`: the representation of the
+  standard automorphisms of a code loop on the functions on the code.
 
 ## Main results
 
-The following are in the namespace `TauCeti.BinaryCode.CodeLoop`.
+The following are in the namespace {name}`TauCeti.BinaryCode.CodeLoop`.
 
-* `standardAutRepresentation_eq_signedEquiv`: the operator of a standard automorphism is a signed
-  coordinate change of the functions on the code.
-* `standardAutRepresentation_single`: the action on the basis functions.
-* `standardAutRepresentation_mul_representation`, `DiagonalExtension.representation_smul`: the
-  operator of a standard automorphism `p` intertwines the monomial representation of the diagonal
-  extension with its twist by `p`.
-* `exists_smul_standardAutRepresentation_eq_of_forall_mul_representation_eq`: an operator with
-  that intertwining property is a scalar multiple of the operator of `p`, when `2` is not a zero
-  divisor.
-* `standardAutRepresentation_diagonalStandardAut`: the diagonal automorphism of a linear form `δ`
-  has the operator of the element `x_δ`.
-* `standardAutRepresentation_dotProduct_standardAutRepresentation`: the standard bilinear form is
-  invariant.
-* `standardAutRepresentation_injective`: the representation is faithful when `2 ≠ 0` and the
-  coordinate permutations preserving the code act faithfully on the codewords.
-* `standardAutRepresentation_mem_range_representation_iff`: over a nontrivial ring and when the
-  coordinate permutations preserving the code act faithfully on the codewords, the operator of a
-  standard automorphism is an operator of the diagonal extension exactly for the diagonal
-  automorphisms.
+* {forward (full := TauCeti.BinaryCode.CodeLoop.standardAutRepresentation_eq_signedEquiv)}`standardAutRepresentation_eq_signedEquiv`:
+  the operator of a standard automorphism is a signed coordinate change of the functions on the
+  code.
+* {forward (full := TauCeti.BinaryCode.CodeLoop.standardAutRepresentation_single)}`standardAutRepresentation_single`:
+  the action on the basis functions.
+* {forward (full := TauCeti.BinaryCode.CodeLoop.standardAutRepresentation_mul_representation)}`standardAutRepresentation_mul_representation`,
+  {forward (full := TauCeti.BinaryCode.CodeLoop.DiagonalExtension.representation_smul)}`DiagonalExtension.representation_smul`:
+  the operator of a standard automorphism $`p` intertwines the monomial representation of the
+  diagonal extension with its twist by $`p`.
+* {forward (full := TauCeti.BinaryCode.CodeLoop.exists_smul_standardAutRepresentation_eq_of_forall_mul_representation_eq)}`exists_smul_standardAutRepresentation_eq_of_forall_mul_representation_eq`:
+  an operator with that intertwining property is a scalar multiple of the operator of $`p`, when
+  $`2` is not a zero divisor.
+* {forward (full := TauCeti.BinaryCode.CodeLoop.standardAutRepresentation_diagonalStandardAut)}`standardAutRepresentation_diagonalStandardAut`:
+  the diagonal automorphism of a linear form $`\delta` has the operator of the element
+  $`x_{\delta}`.
+* {forward (full := TauCeti.BinaryCode.CodeLoop.standardAutRepresentation_dotProduct_standardAutRepresentation)}`standardAutRepresentation_dotProduct_standardAutRepresentation`:
+  the standard bilinear form is invariant.
+* {forward (full := TauCeti.BinaryCode.CodeLoop.standardAutRepresentation_injective)}`standardAutRepresentation_injective`:
+  the representation is faithful when $`2 \ne 0` and the coordinate permutations preserving the code
+  act faithfully on the codewords.
+* {forward (full := TauCeti.BinaryCode.CodeLoop.standardAutRepresentation_mem_range_representation_iff)}`standardAutRepresentation_mem_range_representation_iff`:
+  over a nontrivial ring and when the coordinate permutations preserving the code act faithfully on
+  the codewords, the operator of a standard automorphism is an operator of the diagonal extension
+  exactly for the diagonal automorphisms.
 
 ## References
 
-* J. H. Conway, *A simple construction for the Fischer–Griess monster group*, Invent. Math. 79
-  (1985), 513–540, for the elements `x_π` of the standard automorphisms `π` of the Parker loop and
-  their action on the module spanned by the loop.
-* M. Seysen, *A computer-friendly construction of the monster*, arXiv:2002.10921, for the action
-  of the generators `x_π` on the module `4096_x`.
+* J. H. Conway, _A simple construction for the Fischer–Griess monster group_, Invent. Math. 79
+  (1985), 513–540, for the elements $`x_{\pi}` of the standard automorphisms $`\pi` of the Parker
+  loop and their action on the module spanned by the loop.
+* M. Seysen, _A computer-friendly construction of the monster_, arXiv:2002.10921, for the action
+  of the generators $`x_{\pi}` on the module $`4096_x`.
 -/
 
 public section
@@ -92,13 +101,14 @@ section CommRing
 
 variable (R : Type*) [CommRing R] (θ : LoopFactorSet C)
 
-/-- The **representation of the standard automorphisms** of a code loop on the functions on the
-code. The basis function `e_c` at the codeword `c` stands for the loop element `(+, c)`, and a
-standard automorphism `f` above the coordinate permutation `e` sends it to the basis function at
-`e • c` with the sign of `f (+, c)`: a function `φ` on the code goes to the function
-`c ↦ (-1) ^ s • φ (e⁻¹ • c)`, for `s` the sign of `f (+, e⁻¹ • c)`. The operator is the signed
-coordinate change `TauCeti.signedEquiv` along `e` with these signs. For the Parker loop this is
-the action of Conway's elements `x_π` on the module `4096_x`. -/
+/-- The *representation of the standard automorphisms* of a code loop on the functions on the code.
+The basis function $`e_c` at the codeword $`c` stands for the loop element $`(+, c)`, and a standard
+automorphism $`f` above the coordinate permutation $`e` sends it to the basis function at
+$`e \cdot c` with the sign of $`f(+, c)`: a function $`\varphi` on the code goes to the function
+$`c \mapsto (-1)^s \cdot \varphi (e^{-1} \cdot c)`, for $`s` the sign of $`f (+, e^{-1} \cdot c)`.
+The operator is the signed coordinate change {name}`TauCeti.signedEquiv` along $`e` with these
+signs. For the Parker loop this is the action of Conway's elements $`x_{\pi}` on the module
+$`4096_x`. -/
 def standardAutRepresentation : Representation R (standardAut θ) (C → R) where
   toFun p := (signedEquiv (R := R) (fun c ↦ (-1 : ℤˣ) ^ (p.val.1 ⟨0, c⟩).sign)
     (MulAction.toPerm p.val.2)).toLinearMap
@@ -114,9 +124,9 @@ def standardAutRepresentation : Representation R (standardAut θ) (C → R) wher
     exact mul_left_comm _ _ _
 
 variable {θ} in
-/-- The operator of a standard automorphism `f` above the coordinate permutation `e` is the
-signed coordinate change of the functions on the code that relabels the codewords along `e`, with
-the sign of the image under `f` of the element of sign zero above each codeword. -/
+/-- The operator of a standard automorphism $`f` above the coordinate permutation $`e` is the
+signed coordinate change of the functions on the code that relabels the codewords along $`e`, with
+the sign of the image under $`f` of the element of sign zero above each codeword. -/
 theorem standardAutRepresentation_eq_signedEquiv (p : standardAut θ) :
     standardAutRepresentation R θ p =
       (signedEquiv (R := R) (fun c ↦ (-1 : ℤˣ) ^ (p.val.1 ⟨0, c⟩).sign)
@@ -124,9 +134,10 @@ theorem standardAutRepresentation_eq_signedEquiv (p : standardAut θ) :
   (rfl)
 
 variable {θ} in
-/-- The operator of a standard automorphism `f` above the coordinate permutation `e` sends a
-function `φ` on the code to the function `c ↦ (-1) ^ s • φ (e⁻¹ • c)`, where `s` is the sign of
-the image under `f` of the element of sign zero above `e⁻¹ • c`. -/
+/-- The operator of a standard automorphism $`f` above the coordinate permutation $`e` sends a
+function {lean}`φ` on the code to the function $`c \mapsto (-1)^s \cdot \varphi (e^{-1} \cdot c)`,
+where $`s` is the sign of the image under $`f` of the element of sign zero above $`e^{-1} \cdot c`.
+-/
 theorem standardAutRepresentation_apply (p : standardAut θ) (φ : C → R) (c : C) :
     standardAutRepresentation R θ p φ c =
       (-1 : ℤˣ) ^ (p.val.1 ⟨0, p.val.2⁻¹ • c⟩).sign • φ (p.val.2⁻¹ • c) := by
@@ -134,10 +145,10 @@ theorem standardAutRepresentation_apply (p : standardAut θ) (φ : C → R) (c :
     MulAction.toPerm_symm_apply, Units.smul_def, zsmul_eq_mul]
 
 variable {θ} in
-/-- **The standard automorphisms on the basis functions**: the operator of a standard
-automorphism `f` above the coordinate permutation `e` sends the basis function at the codeword
-`c` to the basis function at `e • c`, with the sign of the image under `f` of the element of sign
-zero above `c`. -/
+/-- *The standard automorphisms on the basis functions*: the operator of a standard automorphism
+$`f` above the coordinate permutation $`e` sends the basis function at the codeword {lean}`c` to the
+basis function at $`e \cdot c`, with the sign of the image under $`f` of the element of sign zero
+above {lean}`c`. -/
 theorem standardAutRepresentation_single [DecidableEq C] (p : standardAut θ) (c : C) (r : R) :
     standardAutRepresentation R θ p (Pi.single c r) =
       Pi.single (p.val.2 • c) ((-1 : ℤˣ) ^ (p.val.1 ⟨0, c⟩).sign • r) := by
@@ -150,9 +161,10 @@ theorem standardAutRepresentation_single [DecidableEq C] (p : standardAut θ) (c
         (fun _ ↦ smul_zero _), Pi.single_comp_equiv, Equiv.symm_symm, MulAction.toPerm_apply]
 
 variable {θ} in
-/-- **The operator of a standard automorphism intertwines the monomial representation of the
-diagonal extension with its twist by the automorphism**: for a standard automorphism `p` with
-operator `T_p` and an element `g` of the diagonal extension, `T_p * ρ g = ρ (p • g) * T_p`. -/
+/-- *The operator of a standard automorphism intertwines the monomial representation of the diagonal
+extension with its twist by the automorphism*: for a standard automorphism {lean}`p` with operator
+$`T_p` and an element {lean}`g` of the diagonal extension,
+$`T_p \cdot \rho(g) = \rho(p \cdot g) \cdot T_p`. -/
 theorem standardAutRepresentation_mul_representation (p : standardAut θ)
     (g : DiagonalExtension θ) :
     standardAutRepresentation R θ p * representation R θ g =
@@ -174,9 +186,9 @@ theorem standardAutRepresentation_mul_representation (p : standardAut θ)
   grind
 
 variable {θ} in
-/-- **The twist of the monomial representation by a standard automorphism**: the operator of the
-image `p • g` of an element `g` of the diagonal extension under a standard automorphism `p` is
-the conjugate of the operator of `g` by the operator of `p`. -/
+/-- *The twist of the monomial representation by a standard automorphism*: the operator of the image
+$`p \cdot g` of an element {lean}`g` of the diagonal extension under a standard automorphism
+{lean}`p` is the conjugate of the operator of {lean}`g` by the operator of {lean}`p`. -/
 theorem DiagonalExtension.representation_smul (p : standardAut θ) (g : DiagonalExtension θ) :
     representation R θ (p • g) = standardAutRepresentation R θ p * representation R θ g *
       standardAutRepresentation R θ p⁻¹ := by
@@ -184,10 +196,11 @@ theorem DiagonalExtension.representation_smul (p : standardAut θ) (g : Diagonal
     mul_one]
 
 variable {θ} in
-/-- **The operator of a standard automorphism is determined up to a scalar by its intertwining
-property**, over a commutative ring in which `2` is not a zero divisor: an endomorphism `T` of
-the functions on the code with `T * ρ g = ρ (p • g) * T` for every element `g` of the diagonal
-extension is a scalar multiple of the operator of the standard automorphism `p`. -/
+/-- *The operator of a standard automorphism is determined up to a scalar by its intertwining
+property*, over a commutative ring in which $`2` is not a zero divisor: an endomorphism {lean}`T` of
+the functions on the code with $`T \cdot \rho(g) = \rho(p \cdot g) \cdot T` for every element $`g`
+of the diagonal extension is a scalar multiple of the operator of the standard automorphism
+{lean}`p`. -/
 theorem exists_smul_standardAutRepresentation_eq_of_forall_mul_representation_eq
     (h2 : IsLeftRegular (2 : R)) (p : standardAut θ) {T : Module.End R (C → R)}
     (hT : ∀ g, T * representation R θ g = representation R θ (p • g) * T) :
@@ -203,9 +216,9 @@ theorem exists_smul_standardAutRepresentation_eq_of_forall_mul_representation_eq
   refine ⟨a, ?_⟩
   rw [← one_mul T, ← hp, mul_assoc, ← ha, mul_smul_comm, mul_one]
 
-/-- **The diagonal automorphism of a linear form `δ` has the operator of the element `x_δ`** of
-the diagonal extension: both multiply a function on the code by the sign `(-1) ^ δ(c)` at the
-codeword `c`. -/
+/-- *The diagonal automorphism of a linear form $`\delta` has the operator of the element
+$`x_{\delta}`* of the diagonal extension: both multiply a function on the code by the sign
+$`(-1)^{\delta}(c)` at the codeword $`c`. -/
 @[simp]
 theorem standardAutRepresentation_diagonalStandardAut
     (χ : Multiplicative (Module.Dual (ZMod 2) C)) :
@@ -221,8 +234,8 @@ theorem standardAutRepresentation_dotProduct_standardAutRepresentation [Fintype 
     standardAutRepresentation R θ p φ₁ ⬝ᵥ standardAutRepresentation R θ p φ₂ = φ₁ ⬝ᵥ φ₂ := by
   rw [standardAutRepresentation_eq_signedEquiv, LinearEquiv.coe_toLinearMap, dotProduct_signedEquiv]
 
-/-- **The representation of the standard automorphisms of a code loop is faithful** over a
-commutative ring in which `2 ≠ 0`, when the coordinate permutations preserving the code act
+/-- *The representation of the standard automorphisms of a code loop is faithful* over a
+commutative ring in which $`2 \ne 0`, when the coordinate permutations preserving the code act
 faithfully on the codewords. -/
 theorem standardAutRepresentation_injective [NeZero (2 : R)]
     [FaithfulSMul (permutationAut C) C] :
@@ -237,8 +250,8 @@ theorem standardAutRepresentation_injective [NeZero (2 : R)]
   exact (representation_injective R θ h).symm
 
 variable {θ} in
-/-- **The standard automorphisms whose operator is an operator of the diagonal extension are the
-diagonal automorphisms**, over a nontrivial commutative ring and when the coordinate permutations
+/-- *The standard automorphisms whose operator is an operator of the diagonal extension are the
+diagonal automorphisms*, over a nontrivial commutative ring and when the coordinate permutations
 preserving the code act faithfully on the codewords: an operator of the diagonal extension
 translates the basis functions by a codeword, and a coordinate permutation that translates the
 codewords is the identity. -/

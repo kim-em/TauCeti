@@ -7,21 +7,26 @@ module
 
 public import Mathlib.Data.Nat.Notation
 
-/-!
-# Blocks 0 to 7 of the images of the second generator of the Fischer group `Fi₂₃`
+set_option doc.verso true
 
-The images of the second permutation of the ATLAS representation `F23G1-p31671B0` are kept as
-`1267` rows of `25` images, each row a hexadecimal numeral of `94` digits, in `14` blocks of at
-most `91` rows. This file holds the blocks `0` to `7`. The layout and the source are described
-in `TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic`, which reads the blocks
-through `TauCeti.Sporadic.Fi23.bBlock`.
+/-!
+# Blocks 0 to 7 of the images of the second generator of the Fischer group $`\mathrm{Fi}_{23}`
+
+The images of the second permutation of the ATLAS representation F23G1-p31671B0 are kept as
+$`1267` rows of $`25` images, each row a hexadecimal numeral of $`94` digits, in $`14` blocks of at
+most $`91` rows. This file holds the blocks $`0` to $`7`. The layout and the source are described in
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic`, which
+reads the blocks through
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic")}`TauCeti.Sporadic.Fi23.bBlock`.
 -/
 
 public section
 
 namespace TauCeti.Sporadic
 
-/-- The rows of block `0` of `Fi23.b`: the images of the points `0` to `2274`. -/
+/-- The rows of block $`0` of
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic")}`TauCeti.Sporadic.Fi23.b`:
+the images of the points $`0` to $`2274`. -/
 @[expose] def Fi23.bRows0 : List ℕ :=
   [0x54773ae0953b12498caa41f1dc70213af6ba5a6a172cda9ee668eeba2d501d78950294c10499d8e36a54a7254b24fd,
    0x3ac9517668cb174b2fba8771c68db1628152a6daeddaed6e84240e98d16c20586f9092c7393aa734de0d5792d99d6c,
@@ -115,7 +120,9 @@ namespace TauCeti.Sporadic
    0x7255895e3950d79c83581dfd0c4ea59ab87d84280279ffb605680c9edf9bcbd139aaa0441e75ae4688cecc770bd63c,
    0x566d80b587c75afb7a3f3cc678415b2a220f7cf61344b11744b94054f75b09ea7dcb2b7fd0784a5c925bd2f415de4e]
 
-/-- The rows of block `1` of `Fi23.b`: the images of the points `2275` to `4549`. -/
+/-- The rows of block $`1` of
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic")}`TauCeti.Sporadic.Fi23.b`:
+the images of the points $`2275` to $`4549`. -/
 @[expose] def Fi23.bRows1 : List ℕ :=
   [0x3df3a6b01a0d008ae9f6e21872aca2ccc2e7f162895c1b5f7ed3811bb50b877a46b32f2623ed50e650497d5b61c936,
    0x36d9dbfb478b25fd8aa52289b81976fb903936933dc1dc9c889eb986bad509048aed92ee8d8081eee77531f5a35cc3,
@@ -209,7 +216,9 @@ namespace TauCeti.Sporadic
    0x0a62206f20020659b3945968ac0db4ca9bd52b2a8a7e26d483b6de93a24ad06ea65b8f7cba2ae54d2bf9ecf0a0f077,
    0x69f4e2eea9a9ec9932058772843042b725980b4d02a81a455ece5b1cc37aafd74ee71a775cbf0fb17b65cd14d6ad9b]
 
-/-- The rows of block `2` of `Fi23.b`: the images of the points `4550` to `6824`. -/
+/-- The rows of block $`2` of
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic")}`TauCeti.Sporadic.Fi23.b`:
+the images of the points $`4550` to $`6824`. -/
 @[expose] def Fi23.bRows2 : List ℕ :=
   [0x1acc632182ff9c75ee583c9369025265d8e30228fb8936476cdce301d75444e97a4521e5434f615c12ad8c8d01c4ed,
    0x4988026d2c35424787bb24b90f64a2bae2ccdf3b7e73932e4624998139a4bc2f2183662a3bbf927864b7c0764089ae,
@@ -303,7 +312,9 @@ namespace TauCeti.Sporadic
    0x75a65480431306c85d261e767c8b1b6b09c92ef700847a01864bf3118d5d0d0ed494e02358d2d53f131988c0b6a8b9,
    0x036e7e13a553927f9c6516ae4a58f10efb758da0d2db1d6032124e944759527d0372a3eb5b208fd755aae9610cf17d]
 
-/-- The rows of block `3` of `Fi23.b`: the images of the points `6825` to `9099`. -/
+/-- The rows of block $`3` of
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic")}`TauCeti.Sporadic.Fi23.b`:
+the images of the points $`6825` to $`9099`. -/
 @[expose] def Fi23.bRows3 : List ℕ :=
   [0x0b3eb0d4035e57059ce20e7847ed783f204b1f9d937a0016e6ab7b9862d44961af4c5b8ce6b165d769fcc0457ee04d,
    0x0dad53fec0bb89ad73db7c52fe1f52fa09a07334c2e879f66998101e593a3d406360360a378914acf1c159282fa27e,
@@ -397,7 +408,9 @@ namespace TauCeti.Sporadic
    0x0c224c23bf7a988227f1677064ee002bf7f57da41f2a3515aab40c7d16c9f9784d6ab80e35f4d7d24ef6f81e58c06c,
    0x430f3e9e70c06879d4909855da352ee1109a59d3cace09cff7c27200d9e992b1adf1593e34183985230ce705fdee29]
 
-/-- The rows of block `4` of `Fi23.b`: the images of the points `9100` to `11374`. -/
+/-- The rows of block $`4` of
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic")}`TauCeti.Sporadic.Fi23.b`:
+the images of the points $`9100` to $`11374`. -/
 @[expose] def Fi23.bRows4 : List ℕ :=
   [0x72db1e4a7027daa9e180ad2995eacedfe50615eba8fc554b93bdeda4de0314d9650e1ea3b0bdeab4acae1002697a6c,
    0x12148518dae37cddea36a168f71ed595dd877b20ab2cb02f181653cc4cd5a23ae87172d7c23962a3bfac2508db9a8b,
@@ -491,7 +504,9 @@ namespace TauCeti.Sporadic
    0x0a2bc160c2143a86fd2baad5c95a06f22b6094f5e302d7b707c2cc727aba297b1272853f31ada236327bf944d49efe,
    0x41305fdfe8ea4198a565b41588a73a176e14abae669c7008582007c988c848216ebdb9d20cc7a42b5b17286148d674]
 
-/-- The rows of block `5` of `Fi23.b`: the images of the points `11375` to `13649`. -/
+/-- The rows of block $`5` of
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic")}`TauCeti.Sporadic.Fi23.b`:
+the images of the points $`11375` to $`13649`. -/
 @[expose] def Fi23.bRows5 : List ℕ :=
   [0x2a464d0c05a1363262405aca8644a9ba2886609d0f6ccd8181b7dd1304f74ccce4fedfd2eb8acf9108d3ff29e5f896,
    0x72e20a50fc109669d0983fa1b7910785568298a93b15ba18919dc77cd99e7a8d6ed96f3f0a06524d1db40d19a2459a,
@@ -585,7 +600,9 @@ namespace TauCeti.Sporadic
    0x23931193a6ee1fb39123d121577c25ac2aef49a060cdea7c221cf8cda5cbc8ac5ff45526f7ae1e109c6d48b150162c,
    0x53fe1e1d4446666846aabbdb9c2284ec532056e4ee9c691d9b0d37134e6f5cee70c36809cbefaed7586a4bb0bf2c1b]
 
-/-- The rows of block `6` of `Fi23.b`: the images of the points `13650` to `15924`. -/
+/-- The rows of block $`6` of
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic")}`TauCeti.Sporadic.Fi23.b`:
+the images of the points $`13650` to $`15924`. -/
 @[expose] def Fi23.bRows6 : List ℕ :=
   [0x59dd4ca8a775ed16c4373131c51b1092e4843759713dc3f932fbad0fc28d1018e18eaa22fd89c3178b115038dc3024,
    0x7b45833ba4f5dde2240bac781043db560b969eae40fabd5065dab66689bdc55187f43a4f8e3894b7ae27f4fd82963a,
@@ -679,7 +696,9 @@ namespace TauCeti.Sporadic
    0x1398bfc4191939fd37e19da618e84f188a2ccc924bd20a203199db2e8401cce30cb7541c7e325e0b120716e203e835,
    0x65dcb6b4cf837d0e611530053596a88ea370e3032a75b6e930eef021bc0b339fb9a09ec67a266f4bd4245fd886af61]
 
-/-- The rows of block `7` of `Fi23.b`: the images of the points `15925` to `18199`. -/
+/-- The rows of block $`7` of
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyThree.Basic")}`TauCeti.Sporadic.Fi23.b`:
+the images of the points $`15925` to $`18199`. -/
 @[expose] def Fi23.bRows7 : List ℕ :=
   [0x0a7ab83aa1d413948970b6d9a299311fb69f9432a9b38f832d2212feeccddbd321c8b20f896baa873efe29bdbdc4f2,
    0x75f6764aed3a9a7a976006051d1bf3a347d448f2c0dff3ddab49987a91cbcc574f8e379ebfb26b9879d1796ae846f5,

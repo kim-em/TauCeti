@@ -7,26 +7,29 @@ module
 
 public import TauCeti.InformationTheory.Coding.Elementary.WeightEnumerator
 
+set_option doc.verso true
+
 /-!
 # MacWilliams checks for the repetition and single-parity-check codes
 
 The repetition and single-parity-check codes are Euclidean duals, and both enumerators are known
-in closed form: the positive-length repetition enumerator is `X^n + (q - 1) Y^n`, and the
-parity-check enumerator satisfies `q W(X,Y) = (X + (q - 1) Y)^n + (q - 1) (X - Y)^n`. Substituting
-the MacWilliams variables `(X + (q - 1) Y, X - Y)` into either enumerator therefore gives the
+in closed form: the positive-length repetition enumerator is $`X^n + (q - 1) Y^n`, and the
+parity-check enumerator satisfies $`q W(X,Y) = (X + (q - 1) Y)^n + (q - 1) (X - Y)^n`. Substituting
+the MacWilliams variables $`(X + (q - 1) Y, X - Y)` into either enumerator therefore gives the
 cardinality of that code times the enumerator of the other one, which is the MacWilliams identity
 for each code of the pair, checked from the explicit formulas without the general character-sum
 argument.
 
-For the repetition code the substitution turns `X^n + (q - 1) Y^n` directly into the right-hand
+For the repetition code the substitution turns $`X^n + (q - 1) Y^n` directly into the right-hand
 side of the parity-check formula, so this check holds over every finite ring. The parity-check
 side applies the substitution twice, using that it squares to multiplication of both variables by
 the alphabet size, and is stated over a finite field. Both checks include the empty coordinate
 type, where the repetition code is zero and the parity-check code is the whole word space.
 
-The general theorem is `Submodule.natCard_mul_weightEnumerator_euclideanDual`.
+The general theorem is
+{name (scope := "TauCeti.InformationTheory.Coding.MacWilliams.Basic")}`Submodule.natCard_mul_weightEnumerator_euclideanDual`.
 
-Reference: W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, §7.2.
+Reference: W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, §7.2.
 -/
 
 public section
@@ -38,9 +41,9 @@ open MvPolynomial
 /-- The MacWilliams substitution of the repetition enumerator is its cardinality times the
 single-parity-check enumerator.
 
-This is a pre-simp lemma (`simp↓`): its left-hand side contains the repetition enumerator, which
-the `simp` lemma `weightEnumerator_repetitionCode` rewrites first whenever `ι` is nonempty, so a
-plain `simp` attribute would not fire at positive length. -/
+This is a pre-simp lemma ({attr}`simp↓`): its left-hand side contains the repetition enumerator,
+which the {tactic}`simp` lemma {name}`weightEnumerator_repetitionCode` rewrites first whenever
+{lean}`ι` is nonempty, so a plain {tactic}`simp` attribute would not fire at positive length. -/
 @[simp↓]
 theorem aeval_weightEnumerator_repetitionCode (R ι : Type*) [Ring R] [Finite R] [DecidableEq R]
     [Fintype ι] :

@@ -9,13 +9,15 @@ public import TauCeti.GroupTheory.SurfaceGroup.PureMappingClass
 public import TauCeti.GroupTheory.Automorphism.ConjugacyStabilizer
 import TauCeti.GroupTheory.PresentedGroup
 
+set_option doc.verso true
+
 /-!
 # Algebraic higher Prym cohomology
 
-For a homomorphism `φ` from an orientable surface group,
-`prymStabilizer φ` is the subgroup of pure automorphisms
-preserving `φ` up to conjugacy in its target. It acts on the additive
-characters of `ker φ` by inverse pullback. The subspace `compactPrymCohomology φ R` consists of
+For a homomorphism $`\varphi` from an orientable surface group,
+$`\operatorname{prymStabilizer}(\varphi)` is the subgroup of pure automorphisms preserving
+$`\varphi` up to conjugacy in its target. It acts on the additive characters of $`\ker \varphi` by
+inverse pullback. The subspace $`\operatorname{compactPrymCohomology}(\varphi, R)` consists of
 characters vanishing on all kernel elements conjugate in the surface group to integer powers of
 peripheral loops. This subspace is invariant under the stabilizer.
 
@@ -26,7 +28,7 @@ compactified-cover interpretation. Coefficients may be any semiring.
 
 ## References
 
-* A. Landesman and D. Litt, *Canonical representations of surface groups*, Annals of Mathematics
+* A. Landesman and D. Litt, _Canonical representations of surface groups_, Annals of Mathematics
   199 (2024), Notation 7.1.1 and §7.2.
 -/
 

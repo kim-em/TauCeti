@@ -9,14 +9,16 @@ public import TauCeti.InformationTheory.Coding.Basic
 public import TauCeti.InformationTheory.Coding.MinimumDistance.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Linear codes in Hamming space
 
-A linear code uses the function space `ι → F`, while Mathlib's `Hamming` type synonym equips
-the same words with their Hamming metric. Transporting a code through the canonical linear
-equivalence gives a submodule of Hamming space with exactly the original codewords. This
-bridge lets metric statements such as `Set.infsep` apply directly to the transported code,
-while preserving the linear structure and dimension.
+A linear code uses the function space $`\iota \to F`, while Mathlib's {name}`Hamming` type synonym
+equips the same words with their Hamming metric. Transporting a code through the canonical linear
+equivalence gives a submodule of Hamming space with exactly the original codewords. This bridge lets
+metric statements such as {name}`Set.infsep` apply directly to the transported code, while
+preserving the linear structure and dimension.
 
 The Hamming-space convention and minimum-distance comparison follow Cristina Dueñas Navarro's
 [Mathlib coding-theory PR #38014](https://github.com/leanprover-community/mathlib4/pull/38014).

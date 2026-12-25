@@ -8,6 +8,8 @@ module
 public import TauCeti.InformationTheory.Coding.Binary.Basic
 public import TauCeti.InformationTheory.Coding.GeneratorParityCheck
 
+set_option doc.verso true
+
 /-!
 # Generator criteria for doubly-even binary codes
 
@@ -23,7 +25,7 @@ by four exactly when their dot product vanishes.
 
 ## References
 
-W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Chapter 9.
+W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Chapter 9.
 -/
 
 public section

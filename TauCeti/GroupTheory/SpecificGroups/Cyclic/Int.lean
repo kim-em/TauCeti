@@ -8,12 +8,14 @@ module
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.Algebra.Order.Monoid.Submonoid
 
+set_option doc.verso true
+
 /-!
 # Ordered integer coordinates on the range of a homomorphism
 
-The range of a nonzero homomorphism to `ℤ` is order-additively isomorphic to `ℤ`.
-The inverse image of one is its positive generator. We choose the equivalence supplied by
-`LinearOrderedAddCommGroup.isAddCyclic_iff_nonempty_equiv_int`.
+The range of a nonzero homomorphism to $`\mathbb{Z}` is order-additively isomorphic to
+$`\mathbb{Z}`. The inverse image of one is its positive generator. We choose the equivalence
+supplied by {name}`LinearOrderedAddCommGroup.isAddCyclic_iff_nonempty_equiv_int`.
 -/
 
 public section
@@ -22,7 +24,7 @@ namespace AddMonoidHom
 
 variable {S : Type*} [AddGroup S] (c : S →+ ℤ)
 
-/-- Ordered integer coordinates on the range of a nonzero homomorphism to `ℤ`. -/
+/-- Ordered integer coordinates on the range of a nonzero homomorphism to $`\mathbb{Z}`. -/
 noncomputable def rangeOrderAddEquivInt (hc : c ≠ 0) : c.range ≃+o ℤ := by
   haveI : Nontrivial c.range := (AddSubgroup.nontrivial_iff_ne_bot _).mpr
     (fun h => hc (AddMonoidHom.range_eq_bot_iff.mp h))

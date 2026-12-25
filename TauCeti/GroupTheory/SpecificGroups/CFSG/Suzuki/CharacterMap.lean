@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Symplectic.StandardCarrier.CharacterMap
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Suzuki.Basic
 
+set_option doc.verso true
+
 /-!
 # The character map of the represented Suzuki Steinberg endomorphism
 
@@ -19,8 +21,8 @@ with a canonical Chevalley–Demazure group.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §13.4.
-* A.-C. Radu, *On the cohomology of the Ree groups and kernels of exceptional isogenies*,
+* R. W. Carter, _Simple Groups of Lie Type_, §13.4.
+* A.-C. Radu, _On the cohomology of the Ree groups and kernels of exceptional isogenies_,
   arXiv:2108.06291v2, §2.2, for the odd-power construction.
 -/
 

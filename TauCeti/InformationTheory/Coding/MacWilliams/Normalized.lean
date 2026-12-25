@@ -8,25 +8,27 @@ module
 public import TauCeti.InformationTheory.Coding.MacWilliams.Basic
 public import Mathlib.Analysis.Real.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Normalized MacWilliams identities
 
 The weight enumerator of a dual code is the MacWilliams substitution divided by the
-cardinality of the code. For a self-dual code over a field of size `q`, homogeneity absorbs
+cardinality of the code. For a self-dual code over a field of size $`q`, homogeneity absorbs
 this factor into the variables: the enumerator is fixed by
-`(X, Y) ↦ ((X + (q - 1) Y) / √q, (X - Y) / √q)`.
+$`(X, Y) \mapsto ((X + (q - 1) Y) / \sqrt{q}, (X - Y) / \sqrt{q})`.
 
 The statements allow values in arbitrary algebras, so they apply to polynomial variables
-as well as numerical evaluations. The coefficient normalization is over `ℚ`, whereas
-the variable normalization only requires an invertible square root of `q`. The real-algebra
+as well as numerical evaluations. The coefficient normalization is over $`\mathbb{Q}`, whereas
+the variable normalization only requires an invertible square root of $`q`. The real-algebra
 corollary uses the positive square root.
 The rational identity also holds over a finite commutative ring carrying a primitive
 additive character with values in a characteristic zero domain.
 
 ## References
 
-F. J. MacWilliams and N. J. A. Sloane, *The Theory of Error-Correcting Codes*, North-Holland
-(1977), Chapter 5, §2; W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*,
+F. J. MacWilliams and N. J. A. Sloane, _The Theory of Error-Correcting Codes_, North-Holland
+(1977), Chapter 5, §2; W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_,
 Cambridge University Press (2003), §7.2.
 -/
 
@@ -40,7 +42,7 @@ variable {ι : Type*} [Fintype ι]
 
 /-- The rational normalized MacWilliams identity over a finite commutative ring
 carrying a primitive additive character into a characteristic zero domain, evaluated
-in any commutative `ℚ`-algebra. -/
+in any commutative $`\mathbb{Q}`-algebra. -/
 theorem aeval_weightEnumerator_euclideanDual_of_isPrimitive
     {R S : Type*} [CommRing R] [Finite R] [DecidableEq R]
     [CommRing S] [IsDomain S] [CharZero S] {ψ : AddChar R S}
@@ -56,9 +58,9 @@ theorem aeval_weightEnumerator_euclideanDual_of_isPrimitive
 variable {F : Type*} [Field F] [Finite F] [DecidableEq F]
   (C : Submodule F (ι → F))
 
-/-- The rational normalized MacWilliams identity for a linear code over a finite
-field `F` with `q` elements: `W_{C⊥}(x, y) = (1/#C) · W_C(x + (q-1)y, x - y)`.
-The variables may lie in any commutative `ℚ`-algebra, including `ℚ[X, Y]`. -/
+/-- The rational normalized MacWilliams identity for a linear code over a finite field {lean}`F`
+with $`q` elements: $`W_{C^\perp}(x, y) = \frac{1}{\#C} \cdot W_C(x + (q-1)y, x - y)`. The variables
+may lie in any commutative $`\mathbb{Q}`-algebra, including $`\mathbb{Q}[X, Y]`. -/
 theorem aeval_weightEnumerator_euclideanDual {A : Type*} [CommRing A] [Algebra ℚ A]
     (x y : A) :
     aeval ![x, y] (Submodule.euclideanDual C : Set (ι → F)).weightEnumerator =
@@ -69,7 +71,7 @@ theorem aeval_weightEnumerator_euclideanDual {A : Type*} [CommRing A] [Algebra �
       (by simpa [ringChar.eq_zero] using (CharP.ringChar_ne_zero_of_finite F).symm)).prim x y
 
 /-- A self-dual code's weight enumerator is fixed by the MacWilliams substitution
-normalized by any invertible square root `s` of the alphabet size, with inverse `t`.
+normalized by any invertible square root {lean}`s` of the alphabet size, with inverse {lean}`t`.
 This holds over any commutative ring containing such a square root. -/
 theorem aeval_weightEnumerator_normalized_of_isSelfDual_of_mul_self
     {A : Type*} [CommRing A] (hC : C.IsSelfDual)
@@ -110,7 +112,7 @@ theorem aeval_weightEnumerator_normalized_of_isSelfDual_of_mul_self
 
 /-- A self-dual code's weight enumerator is fixed by the normalized MacWilliams
 substitution. The variables may lie in any commutative real algebra; in particular
-this is an identity in `ℝ[X, Y]`. -/
+this is an identity in $`\mathbb{R}[X, Y]`. -/
 theorem aeval_weightEnumerator_normalized_of_isSelfDual
     {A : Type*} [CommRing A] [Algebra ℝ A] (hC : C.IsSelfDual)
     (x y : A) :

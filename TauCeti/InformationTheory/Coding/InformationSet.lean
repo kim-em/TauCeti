@@ -8,6 +8,9 @@ module
 public import TauCeti.InformationTheory.Coding.Puncture.Coherence
 
 import TauCeti.LinearAlgebra.Dual.EvaluationBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Information sets of linear codes
@@ -17,20 +20,20 @@ isomorphism from the code to the full word space. Thus every message on these co
 extends to exactly one codeword. The inverse is a systematic encoder, without making a
 canonical choice of information coordinates.
 
-This file characterizes information sets by puncturing and shortening, constructs the
-restriction equivalence and the dual basis of the code (`TauCeti.IsInformationSet.basis`), and
-proves that every finite-length linear code has an information set of cardinality equal to its
-dimension. A set of that many coordinates is an information set
-exactly when no nonzero codeword vanishes on it. Information sets are preserved by coordinate
-reindexing. These results provide the intrinsic input for systematic matrix presentations.
+This file characterizes information sets by puncturing and shortening, constructs the restriction
+equivalence and the dual basis of the code ({forward}`TauCeti.IsInformationSet.basis`), and proves
+that every finite-length linear code has an information set of cardinality equal to its dimension. A
+set of that many coordinates is an information set exactly when no nonzero codeword vanishes on it.
+Information sets are preserved by coordinate reindexing. These results provide the intrinsic input
+for systematic matrix presentations.
 
-Applied in coordinates, they show that every subspace of a module with a finite basis `e` has a
-basis indexed by some of the indices of `e` whose coordinates are the matching `e`-coordinates
-(`Module.Basis.exists_basis_submodule_repr_eq`).
+Applied in coordinates, they show that every subspace of a module with a finite basis $`e` has a
+basis indexed by some of the indices of $`e` whose coordinates are the matching $`e`-coordinates
+({forward}`Module.Basis.exists_basis_submodule_repr_eq`).
 
 ## References
 
-* W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+* W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
   Press, 2003, Sections 1.2–1.4.
 -/
 
@@ -210,9 +213,9 @@ theorem exists_isInformationSet (C : LinearCode F ι) [FiniteDimensional F C] :
   rw [isInformationSet_def, ← funext he]
   exact e.bijective
 
-/-- The basis of a code dual to a finite information set `s`: its `j`-th vector is the codeword
-whose restriction to `s` is the `j`-th standard basis vector. Its coordinates are the
-coordinates at `s`. -/
+/-- The basis of a code dual to a finite information set {lean}`s`: its $`j`-th vector is the
+codeword whose restriction to {lean}`s` is the $`j`-th standard basis vector. Its coordinates are
+the coordinates at {lean}`s`. -/
 noncomputable def IsInformationSet.basis {C : LinearCode F ι} {s : Set ι} [Finite s]
     (h : IsInformationSet C s) : Module.Basis s F C :=
   (Pi.basisFun F s).map h.equiv.symm
@@ -255,9 +258,9 @@ namespace Module.Basis
 
 variable {F ι : Type*} [Field F]
 
-/-- Every subspace `W` of a module with a finite basis `e` has a basis indexed by a set `s` of
-indices of `e`, whose coordinate functionals are the `e`-coordinates at `s`: the basis dual to an
-information set of the image of `W` in coordinates. -/
+/-- Every subspace {lean}`W` of a module with a finite basis {lean}`e` has a basis indexed by a set
+$`s` of indices of {lean}`e`, whose coordinate functionals are the {lean}`e`-coordinates at $`s`:
+the basis dual to an information set of the image of {lean}`W` in coordinates. -/
 theorem exists_basis_submodule_repr_eq [Finite ι] {N : Type*} [AddCommGroup N] [Module F N]
     (e : Basis ι F N) (W : Submodule F N) :
     ∃ (s : Set ι) (b : Basis s F W), ∀ (x : W) (j : s), b.repr x j = e.repr x j := by

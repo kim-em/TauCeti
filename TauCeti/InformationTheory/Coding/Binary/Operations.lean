@@ -9,20 +9,22 @@ public import TauCeti.InformationTheory.Coding.Binary.Basic
 public import TauCeti.InformationTheory.Coding.DirectSum
 public import TauCeti.InformationTheory.Coding.Semilinear.Basic
 
+set_option doc.verso true
+
 /-!
 # Operations on even and doubly-even binary codes
 
 Evenness and double evenness are preserved by direct sums and by monomial equivalence, hence
 also by coordinate permutations. Over the binary field every unit is one and the only field
 automorphism is the identity, so semilinear, monomial, and permutation equivalence all agree, by
-`TauCeti.isSemilinearEquivalent_iff_isMonomialEquivalent` and
-`TauCeti.isMonomialEquivalent_iff_isPermutationEquivalent`; in particular both properties are
+{name}`TauCeti.isSemilinearEquivalent_iff_isMonomialEquivalent` and
+{name}`TauCeti.isMonomialEquivalent_iff_isPermutationEquivalent`; in particular both properties are
 also invariant under semilinear equivalence.
 
 These results provide the closure properties used to build larger self-orthogonal binary codes
 from smaller ones without changing the divisibility conditions on their Hamming weights.
 
-The conventions follow Huffman and Pless, *Fundamentals of Error-Correcting Codes*, Chapters 1
+The conventions follow Huffman and Pless, _Fundamentals of Error-Correcting Codes_, Chapters 1
 and 9.
 -/
 
@@ -35,7 +37,7 @@ namespace BinaryCode
 variable {ι κ : Type*} {C : LinearCode (ZMod 2) ι} {D : LinearCode (ZMod 2) κ}
   [Fintype ι] [Fintype κ]
 
-/-! ### Direct sums -/
+/-! ## Direct sums -/
 
 /-- A direct sum of binary codes is even exactly when both summands are even. -/
 @[simp]

@@ -8,61 +8,65 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.Frobenius
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Frobenius
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Tits.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ambient group of the Tits construction
 
-The Tits group `²F₄(2)'` is built inside the group of algebraic-closure-valued points of the
-short-root type-`F₄` carrier over `𝔽₂`. This is the closed subgroup scheme of `GL₂₆` generated
-over `𝔽₂` by the reductions of the numbered simple root subgroups and the weight torus of the
-Kostant toral closure of the twenty-six-dimensional module `V(ϖ₄)`. This file attaches that
-carrier to the validated Tits index and supplies its numbered simple root subgroups and prime-field
-Frobenius.
+The Tits group $`{}^2F_4(2)'` is built inside the group of algebraic-closure-valued points of the
+short-root type-$`F_4` carrier over $`\mathbb{F}_2`. This is the closed subgroup scheme of
+$`\operatorname{GL}_{26}` generated over $`\mathbb{F}_2` by the reductions of the numbered simple
+root subgroups and the weight torus of the Kostant toral closure of the twenty-six-dimensional
+module $`V(\varpi_4)`. This file attaches that carrier to the validated Tits index and supplies its
+numbered simple root subgroups and prime-field Frobenius.
 
-The carrier is taken over `𝔽₂` because the exceptional isogeny used by the Tits construction
-exists in characteristic two. Carrying that isogeny from matrices to the carrier requires the
-defining Hopf ideal to be the largest one killed by the generator coordinate maps over `𝔽₂`;
-the base change of the integral toral closure is only known to contain this carrier, since new
-equations can appear under a non-flat base change.
+The carrier is taken over $`\mathbb{F}_2` because the exceptional isogeny used by the Tits
+construction exists in characteristic two. Carrying that isogeny from matrices to the carrier
+requires the defining Hopf ideal to be the largest one killed by the generator coordinate maps over
+$`\mathbb{F}_2`; the base change of the integral toral closure is only known to contain this
+carrier, since new equations can appear under a non-flat base change.
 
 The Frobenius below squares matrix entries. It is not the Steinberg endomorphism of the Tits
 construction: the latter is the characteristic-two exceptional isogeny itself, whose square is
 this Frobenius. The fixed-point candidate is formed only after that exceptional isogeny has been
 attached to the carrier.
 
-The carrier uses the Bourbaki numbering of the `F₄` diagram carried by the index. The character
-by which its split torus rescales the parameter of the `i`-th raising subgroup is the `i`-th simple
-root of `TauCeti.DynkinType.simplyConnectedRootDatum`, so no reindexing adapter is needed.
+The carrier uses the Bourbaki numbering of the $`F_4` diagram carried by the index. The character by
+which its split torus rescales the parameter of the $`i`-th raising subgroup is the $`i`-th simple
+root of {name}`TauCeti.DynkinType.simplyConnectedRootDatum`, so no reindexing adapter is needed.
 
 This explicit carrier is not identified here with the pinned simply connected group scheme of
-type `F₄`. Constructions on it transfer to the pinned group only along such an identification,
+type $`F_4`. Constructions on it transfer to the pinned group only along such an identification,
 once one is proved. Nothing here asserts that the carrier is reductive, that its weight torus is
 maximal, or that any group is finite, perfect, or simple.
 
 ## Main definitions
 
-* `TauCeti.TitsLieIndex.AmbientGroup`: the algebraic-closure-valued points of the short-root
-  type-`F₄` carrier.
-* `TauCeti.TitsLieIndex.simpleRootSubgroup`: its positive simple-root subgroup at a numbered node.
-* `TauCeti.TitsLieIndex.negativeSimpleRootSubgroup`: its negative simple-root subgroup at a
+* {forward}`TauCeti.TitsLieIndex.AmbientGroup`: the algebraic-closure-valued points of the
+  short-root type-$`F_4` carrier.
+* {forward}`TauCeti.TitsLieIndex.simpleRootSubgroup`: its positive simple-root subgroup at a
   numbered node.
-* `TauCeti.TitsLieIndex.frobenius`: the prime-field Frobenius of the ambient group.
+* {forward}`TauCeti.TitsLieIndex.negativeSimpleRootSubgroup`: its negative simple-root subgroup at a
+  numbered node.
+* {forward}`TauCeti.TitsLieIndex.frobenius`: the prime-field Frobenius of the ambient group.
 
 ## Main results
 
-* `TauCeti.TitsLieIndex.rootGeneratorWeight_eq_root_simpleIndex` identifies the carrier's
-  numbered root characters with the simple roots of the pinned `F₄` root datum.
-* `TauCeti.TitsLieIndex.frobenius_simpleRootSubgroup` states
-  `Frob₂ (x_i(u)) = x_i(u²)`.
-* `TauCeti.TitsLieIndex.mem_fixedSubgroup_frobenius_iff` characterizes the Frobenius-fixed points
-  by their matrix entries.
+* {forward}`TauCeti.TitsLieIndex.rootGeneratorWeight_eq_root_simpleIndex` identifies the carrier's
+  numbered root characters with the simple roots of the pinned $`F_4` root datum.
+* {forward}`TauCeti.TitsLieIndex.frobenius_simpleRootSubgroup` states
+  $`\operatorname{Frob}_2(x_i(u)) = x_i(u^2)`.
+* {forward}`TauCeti.TitsLieIndex.mem_fixedSubgroup_frobenius_iff` characterizes the Frobenius-fixed
+  points by their matrix entries.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§14.1--14.2.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS **80** (1968), §11.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate VIII.
+* R. W. Carter, _Simple Groups of Lie Type_, §§14.1--14.2.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS *80* (1968), §11.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate VIII.
 -/
 
 -- The declaration order and Frobenius API follow the type-`F₄` Ree-family attachment in
@@ -78,19 +82,20 @@ variable (d : TitsLieIndex)
 
 /-! ## The ambient group and its simple root subgroups -/
 
-/-- **The ambient group of the Tits construction**: the algebraic-closure-valued points of the
-short-root type-`F₄` carrier over `𝔽₂`, as a subgroup of `GL₂₆`.
+/-- *The ambient group of the Tits construction*: the algebraic-closure-valued points of the
+short-root type-$`F_4` carrier over $`\mathbb{F}_2`, as a subgroup of $`\operatorname{GL}_{26}`.
 
 This ambient group is generally infinite. No finiteness, reductivity, pinning, or maximality
 statement is attached to it, and it is not identified here with the points of the pinned simply
-connected group scheme of type `F₄`. -/
+connected group scheme of type $`F_4`. -/
 abbrev AmbientGroup : Type := F4ShortRoot.PrimeField.points d.val.Closure
 
 /-- The Tits fixed-point construction takes place in a group. The carrier inherits this structure
 as a subgroup of a general linear group. -/
 example : Group d.AmbientGroup := inferInstance
 
-/-- The positive simple-root subgroup at the Bourbaki-numbered node `i` of the `F₄` diagram. -/
+/-- The positive simple-root subgroup at the Bourbaki-numbered node {lean}`i` of the $`F_4` diagram.
+-/
 def simpleRootSubgroup (i : Fin d.val.rank) : Multiplicative d.val.Closure →* d.AmbientGroup :=
   F4ShortRoot.PrimeField.rootSubgroupPoints (.inl (finCongr d.rank_eq_four i)) d.val.Closure
 
@@ -102,7 +107,8 @@ theorem simpleRootSubgroup_def (i : Fin d.val.rank) :
       F4ShortRoot.PrimeField.rootSubgroupPoints (.inl (finCongr d.rank_eq_four i)) d.val.Closure :=
   (rfl)
 
-/-- The negative simple-root subgroup at the Bourbaki-numbered node `i` of the `F₄` diagram. -/
+/-- The negative simple-root subgroup at the Bourbaki-numbered node {lean}`i` of the $`F_4` diagram.
+-/
 def negativeSimpleRootSubgroup (i : Fin d.val.rank) : Multiplicative d.val.Closure →* d.AmbientGroup
     :=
   F4ShortRoot.PrimeField.rootSubgroupPoints (.inr (finCongr d.rank_eq_four i)) d.val.Closure
@@ -114,9 +120,9 @@ theorem negativeSimpleRootSubgroup_def (i : Fin d.val.rank) :
       F4ShortRoot.PrimeField.rootSubgroupPoints (.inr (finCongr d.rank_eq_four i)) d.val.Closure :=
   (rfl)
 
-/-- **The carrier's numbered root characters are the simple roots of the `F₄` root datum.**
-Thus `simpleRootSubgroup i` uses the Bourbaki node represented by `i`, rather than a separately
-chosen numbering of the explicit carrier. -/
+/-- *The carrier's numbered root characters are the simple roots of the $`F_4` root datum.* Thus
+{forward_lean}`simpleRootSubgroup i` uses the Bourbaki node represented by {lean}`i`, rather than a
+separately chosen numbering of the explicit carrier. -/
 theorem rootGeneratorWeight_eq_root_simpleIndex (i : Fin d.val.rank) :
     DynkinType.F4.rootGeneratorWeight DynkinType.valid_F4 (.inl (finCongr d.rank_eq_four i)) =
       (DynkinType.F4.simplyConnectedRootDatum DynkinType.valid_F4).root
@@ -127,7 +133,7 @@ theorem rootGeneratorWeight_eq_root_simpleIndex (i : Fin d.val.rank) :
 
 /-! ## The prime-field Frobenius -/
 
-/-- **The prime-field Frobenius of the Tits ambient group**, which squares every matrix entry.
+/-- *The prime-field Frobenius of the Tits ambient group*, which squares every matrix entry.
 
 This is not the Steinberg endomorphism. The Tits Steinberg endomorphism is the exceptional
 isogeny whose square is this map. -/
@@ -149,8 +155,8 @@ theorem coe_frobenius_apply (g : d.AmbientGroup) (r c : Fin 26) :
         Matrix (Fin 26) (Fin 26) d.val.Closure) r c ^ 2 := by
   rw [frobenius_def, F4ShortRoot.PrimeField.coe_frobenius_apply, pow_one]
 
-/-- **The Frobenius fixes the numbered simple-root subgroup and squares its parameter**:
-`Frob₂ (x_i(u)) = x_i(u²)`. -/
+/-- *The Frobenius fixes the numbered simple-root subgroup and squares its parameter*:
+$`\operatorname{Frob}_2(x_i(u)) = x_i(u^2)`. -/
 @[simp]
 theorem frobenius_simpleRootSubgroup (i : Fin d.val.rank) (u : Multiplicative d.val.Closure) :
     d.frobenius (d.simpleRootSubgroup i u) =
@@ -170,8 +176,8 @@ theorem frobenius_negativeSimpleRootSubgroup (i : Fin d.val.rank) (u : Multiplic
 
 -- This is not a simp lemma because `simp` already rewrites fixed-subgroup membership to an
 -- equality by `MonoidHom.mem_eqLocus`.
-/-- **A carrier point is fixed by the prime-field Frobenius exactly when all matrix entries lie
-in the index's field of definition**, the copy of `𝔽₂` inside its algebraic closure. -/
+/-- *A carrier point is fixed by the prime-field Frobenius exactly when all matrix entries lie
+in the index's field of definition*, the copy of $`\mathbb{F}_2` inside its algebraic closure. -/
 theorem mem_fixedSubgroup_frobenius_iff (g : d.AmbientGroup) :
     g ∈ fixedSubgroup d.frobenius ↔
       ∀ r c, ((g : Matrix.GeneralLinearGroup (Fin 26) d.val.Closure) :

@@ -9,48 +9,57 @@ public import TauCeti.GroupTheory.Cusp.ObstructionPair
 public import TauCeti.GroupTheory.SpecificGroups.Dihedral.GeneratingPair
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cusp invariants of odd dihedral groups
 
-Let `n` be odd. This file computes Chen's cusp invariants for `DihedralGroup n`. For a rotation
-`u = r i` with `i ≠ 0` and a reflection `h = sr j`, the cusp automorphism group `A(G, u, h)` is the
-cyclic group `⟨u⟩`, it equals its marked stabilizer `A(G, u, h) ∩ ⟨⁅u⁻¹, h⁻¹⁆⟩`, and the twist
-period `k_(u, h)` is `1` (the last two for every rotation `u`). For the obstruction pair this
-gives, for a rotation `c = r a`:
+Let $`n` be odd. This file computes Chen's cusp invariants for {forward_lean}`DihedralGroup n`. For
+a rotation {forward_lean (ns := DihedralGroup)}`u = r i` with $`i \ne 0` and a reflection
+$`h = \operatorname{sr}(j)`, the cusp automorphism group $`A(G, u, h)` is the cyclic group
+$`\langle u\rangle`, it equals its marked stabilizer
+$`A(G, u, h) \cap \langle [u^{-1}, h^{-1}] \rangle`, and the twist period $`k_{u, h}` is $`1` (the
+last two for every rotation $`u`). For the obstruction pair this gives, for a rotation
+{forward_lean (ns := DihedralGroup)}`c = r a`:
 
-* the cusp vertical exponent `m′_c` is `n` when `a` is a unit of `ZMod n`, and `1` otherwise, and
-  it is `1` for every reflection, since no commutator of a generating pair is conjugate to `c`;
-* the centralizer quotient order `d′_c` is `1` when `a` is a unit and `n ≠ 1`, since the
-  centralizer of `c` is the rotation subgroup `⟨c⟩`.
+* the cusp vertical exponent $`m'_c` is $`n` when $`a` is a unit of {forward_lean}`ZMod n`, and $`1`
+  otherwise, and it is $`1` for every reflection, since no commutator of a generating pair is
+  conjugate to $`c`;
+* the centralizer quotient order $`d'_c` is $`1` when $`a` is a unit and $`n \ne 1`, since the
+  centralizer of $`c` is the rotation subgroup $`\langle c\rangle`.
 
-As the commutator of every generating pair is a rotation `r a` with `a` a unit
-(`TauCeti.exists_isUnit_commutatorElement_eq_dihedralR`), for a generating pair with commutator
-`c` this gives `m′_c = |c| = n` and, for `n ≠ 1`, `d′_c = 1`. So the modulus
-`|c| / gcd(|c|, m′_c d′_c)` of Chen's combinatorial congruence is `1`, while `|c| = n`: the
-congruence predicts nothing for odd dihedral groups, and indeed the coarse Nielsen orbits of their
-generating pairs all have three elements (`TauCeti.ncard_coarseNielsenOrbit_dihedralGroup`).
+As the commutator of every generating pair is a rotation {forward_lean (ns := DihedralGroup)}`r a`
+with $`a` a unit ({name}`TauCeti.exists_isUnit_commutatorElement_eq_dihedralR`), for a generating
+pair with commutator $`c` this gives $`m'_c = |c| = n` and, for $`n \ne 1`, $`d'_c = 1`. So the
+modulus $`|c| / \gcd(|c|, m'_c d'_c)` of Chen's combinatorial congruence is $`1`, while $`|c| = n`:
+the congruence predicts nothing for odd dihedral groups, and indeed the coarse Nielsen orbits of
+their generating pairs all have three elements
+({name (scope := "TauCeti.GroupTheory.SpecificGroups.Dihedral.NielsenOrbit")}`TauCeti.ncard_coarseNielsenOrbit_dihedralGroup`).
 
-Chen's text gives `d′_c = 2` here; that is the order of the quotient of the normalizer of `⟨c⟩`
-by `⟨c⟩`, not of its centralizer, which is `⟨c⟩` itself.
+Chen's text gives $`d'_c = 2` here; that is the order of the quotient of the normalizer of
+$`\langle c\rangle` by $`\langle c\rangle`, not of its centralizer, which is $`\langle c\rangle`
+itself.
 
 ## Main results
 
-* `TauCeti.cuspAutomorphismGroup_dihedralR_dihedralSr`,
-  `TauCeti.cuspMarkedStabilizer_dihedralR_dihedralSr` and
-  `TauCeti.cuspTwistPeriod_dihedralR_dihedralSr`: `A(G, u, h)`, its marked stabilizer and
-  `k_(u, h)` for a rotation `u` and a reflection `h`.
-* `TauCeti.cuspVerticalExponent_dihedralR_of_isUnit`,
-  `TauCeti.cuspVerticalExponent_dihedralR_of_not_isUnit` and
-  `TauCeti.cuspVerticalExponent_dihedralSr`: `m′_c` for every `c`.
-* `TauCeti.centralizerQuotientOrder_dihedralR_of_isUnit`: `d′_c = 1` for a rotation by a unit.
-* `TauCeti.cuspVerticalExponent_commutatorElement_dihedralGroup` and
-  `TauCeti.centralizerQuotientOrder_commutatorElement_dihedralGroup`: `m′_c = n` and `d′_c = 1`
-  for the commutator `c` of a generating pair.
+* {forward}`TauCeti.cuspAutomorphismGroup_dihedralR_dihedralSr`,
+  {forward}`TauCeti.cuspMarkedStabilizer_dihedralR_dihedralSr` and
+  {forward}`TauCeti.cuspTwistPeriod_dihedralR_dihedralSr`: $`A(G, u, h)`, its marked stabilizer and
+  $`k_{u, h}` for a rotation $`u` and a reflection $`h`.
+* {forward}`TauCeti.cuspVerticalExponent_dihedralR_of_isUnit`,
+  {forward}`TauCeti.cuspVerticalExponent_dihedralR_of_not_isUnit` and
+  {forward}`TauCeti.cuspVerticalExponent_dihedralSr`: $`m'_c` for every $`c`.
+* {forward}`TauCeti.centralizerQuotientOrder_dihedralR_of_isUnit`: $`d'_c = 1` for a rotation by a
+  unit.
+* {forward}`TauCeti.cuspVerticalExponent_commutatorElement_dihedralGroup` and
+  {forward}`TauCeti.centralizerQuotientOrder_commutatorElement_dihedralGroup`: $`m'_c = n` and
+  $`d'_c = 1` for the commutator $`c` of a generating pair.
 
 ## References
 
-* W. Y. Chen, *Nonabelian level structures, Nielsen equivalence, and Markoff triples*,
+* W. Y. Chen, _Nonabelian level structures, Nielsen equivalence, and Markoff triples_,
   Ann. of Math. (2) 199 (2024), 301–443; §4.11.
 -/
 
@@ -66,9 +75,10 @@ variable {n : ℕ}
 
 /-! ### The cusp automorphism group and the twist period -/
 
-/-- **For odd `n`, the cusp automorphism group of a nontrivial rotation and a reflection is the
-cyclic group generated by the rotation.** A reflection does not commute with `r i`, and a rotation
-`r m` has commutator `r (2 * m)` with `sr j`, a power of `r i` exactly when `r m` is. -/
+/-- *For odd {lean}`n`, the cusp automorphism group of a nontrivial rotation and a reflection is the
+cyclic group generated by the rotation.* A reflection does not commute with {lean}`r i`, and a
+rotation {forward_lean}`r m` has commutator $`r(2 \cdot m)` with {lean}`sr j`, a power of
+{lean}`r i` exactly when {forward_lean}`r m` is. -/
 theorem cuspAutomorphismGroup_dihedralR_dihedralSr (hn : Odd n) {i : ZMod n} (hi : i ≠ 0)
     (j : ZMod n) : cuspAutomorphismGroup (r i) (sr j) = zpowers (r i) := by
   have h2 := ZMod.isUnit_two_iff.mpr hn
@@ -87,9 +97,10 @@ theorem cuspAutomorphismGroup_dihedralR_dihedralSr (hn : Odd n) {i : ZMod n} (hi
     simp only [sr_mul_r, r_mul_sr, sr.injEq] at h'
     exact h2.mul_right_eq_zero.mp (by linear_combination h')
 
-/-- For odd `n`, the marked cusp stabilizer of a rotation `r i` and a reflection is `⟨r i⟩`. For
-`i ≠ 0` it is the whole cusp automorphism group, since `⁅(r i)⁻¹, (sr j)⁻¹⁆ = r (-(2 * i))`
-generates `⟨r i⟩`; for `i = 0` both sides are trivial. -/
+/-- For odd {lean}`n`, the marked cusp stabilizer of a rotation {lean}`r i` and a reflection is
+$`\langle r i\rangle`. For $`i \ne 0` it is the whole cusp automorphism group, since
+{lean}`⁅(r i)⁻¹, (sr j)⁻¹⁆ = r (-(2 * i))` generates $`\langle r i\rangle`; for $`i = 0` both sides
+are trivial. -/
 theorem cuspMarkedStabilizer_dihedralR_dihedralSr (hn : Odd n) (i j : ZMod n) :
     cuspMarkedStabilizer (r i) (sr j) = zpowers (r i) := by
   rcases eq_or_ne i 0 with rfl | hi
@@ -99,8 +110,8 @@ theorem cuspMarkedStabilizer_dihedralR_dihedralSr (hn : Odd n) (i j : ZMod n) :
     inv_r, inv_sr, commutatorElement_dihedralR_dihedralSr, zpowers_le, mem_zpowers_dihedralR_iff]
   exact ⟨-t, by linear_combination (-i) * ht⟩
 
-/-- **For odd `n`, the twist period of a rotation and a reflection is `1`**: conjugating by the
-rotation `r (i / 2)` fixes `r i` and carries `sr j` to `r i * sr j`. -/
+/-- *For odd {lean}`n`, the twist period of a rotation and a reflection is $`1`*: conjugating by the
+rotation $`r(i / 2)` fixes {lean}`r i` and carries {lean}`sr j` to {lean}`r i * sr j`. -/
 theorem cuspTwistPeriod_dihedralR_dihedralSr (hn : Odd n) (i j : ZMod n) :
     cuspTwistPeriod (r i) (sr j) = 1 := by
   obtain ⟨t, ht⟩ := even_iff_two_dvd.mp (Even.of_isUnit_two (ZMod.isUnit_two_iff.mpr hn) i)
@@ -109,11 +120,11 @@ theorem cuspTwistPeriod_dihedralR_dihedralSr (hn : Odd n) (i j : ZMod n) :
   rw [dihedralR_mul_sr_mul_inv, pow_one, r_mul_sr, sr.injEq]
   linear_combination ht
 
-/-! ### The cusp vertical exponent `m′_c` -/
+/-! ### The cusp vertical exponent $`m'_c` -/
 
-/-- **For odd `n` and a unit `c`, the cusp vertical exponent of the rotation `r c` is `n`.** The
-generating pair `(r (c / 2), sr 0)` has commutator `r c`, and its marked cusp stabilizer is the
-whole of `⟨r c⟩`. -/
+/-- *For odd {lean}`n` and a unit {lean}`c`, the cusp vertical exponent of the rotation {lean}`r c`
+is {lean}`n`.* The generating pair $`(r(c / 2), \operatorname{sr}(0))` has commutator {lean}`r c`,
+and its marked cusp stabilizer is the whole of $`\langle r c\rangle`. -/
 theorem cuspVerticalExponent_dihedralR_of_isUnit [NeZero n] (hn : Odd n) {c : ZMod n}
     (hc : IsUnit c) : cuspVerticalExponent (r c) = n := by
   obtain ⟨t, ht⟩ := even_iff_two_dvd.mp (Even.of_isUnit_two (ZMod.isUnit_two_iff.mpr hn) c)
@@ -128,8 +139,8 @@ theorem cuspVerticalExponent_dihedralR_of_isUnit [NeZero n] (hn : Odd n) {c : ZM
   rw [cuspVerticalExponent_eq_orderOf hgen (hcomm ▸ IsConj.refl _) hmem,
     orderOf_dihedralR_of_isUnit hc]
 
-/-- For odd `n` and a non-unit `c`, the cusp vertical exponent of the rotation `r c` is `1`: no
-commutator of a generating pair is conjugate to `r c`. -/
+/-- For odd {lean}`n` and a non-unit {lean}`c`, the cusp vertical exponent of the rotation
+{lean}`r c` is $`1`: no commutator of a generating pair is conjugate to {lean}`r c`. -/
 theorem cuspVerticalExponent_dihedralR_of_not_isUnit [NeZero n] (hn : Odd n) {c : ZMod n}
     (hc : ¬IsUnit c) : cuspVerticalExponent (r c) = 1 := by
   refine cuspVerticalExponent_eq_one_iff.mpr fun u h hgen hconj => absurd ?_ hc
@@ -138,7 +149,7 @@ theorem cuspVerticalExponent_dihedralR_of_not_isUnit [NeZero n] (hn : Odd n) {c 
   rcases hconj with rfl | rfl
   exacts [hd, hd.neg]
 
-/-- The cusp vertical exponent of a reflection is `1`: every commutator is a rotation, so none is
+/-- The cusp vertical exponent of a reflection is $`1`: every commutator is a rotation, so none is
 conjugate to a reflection. -/
 theorem cuspVerticalExponent_dihedralSr [NeZero n] (c : ZMod n) :
     cuspVerticalExponent (sr c) = 1 := by
@@ -148,24 +159,25 @@ theorem cuspVerticalExponent_dihedralSr [NeZero n] (c : ZMod n) :
   rw [← hg]
   exact (dihedralRotations_normal n).conj_mem _ (commutatorElement_mem_dihedralRotations u h) g
 
-/-- For odd `n`, the cusp vertical exponent of the commutator of a generating pair of
-`DihedralGroup n` is `n`. -/
+/-- For odd {lean}`n`, the cusp vertical exponent of the commutator of a generating pair of
+{lean}`DihedralGroup n` is {lean}`n`. -/
 theorem cuspVerticalExponent_commutatorElement_dihedralGroup [NeZero n] (hn : Odd n)
     {u v : DihedralGroup n} (h : closure {u, v} = ⊤) : cuspVerticalExponent ⁅u, v⁆ = n := by
   obtain ⟨c, hc, hcomm⟩ := exists_isUnit_commutatorElement_eq_dihedralR hn h
   rw [hcomm, cuspVerticalExponent_dihedralR_of_isUnit hn hc]
 
-/-! ### The centralizer quotient order `d′_c` -/
+/-! ### The centralizer quotient order $`d'_c` -/
 
-/-- For a unit `c` with `2 * c ≠ 0`, the centralizer quotient order of the rotation `r c` is `1`:
-everything commuting with `r c` is a rotation, hence a power of `r c`. -/
+/-- For a unit {lean}`c` with $`2 \cdot c \ne 0`, the centralizer quotient order of the rotation
+{lean}`r c` is $`1`: everything commuting with {lean}`r c` is a rotation, hence a power of
+{lean}`r c`. -/
 theorem centralizerQuotientOrder_dihedralR_of_isUnit {c : ZMod n} (hc : IsUnit c)
     (h2c : 2 * c ≠ 0) : centralizerQuotientOrder (r c) = 1 := by
   rw [centralizerQuotientOrder_eq_one_iff, centralizer_dihedralR h2c,
     zpowers_dihedralR_eq_dihedralRotations_of_isUnit hc]
 
-/-- For odd `n ≠ 1`, the centralizer quotient order of the commutator of a generating pair of
-`DihedralGroup n` is `1`. -/
+/-- For odd $`n \ne 1`, the centralizer quotient order of the commutator of a generating pair of
+{lean}`DihedralGroup n` is $`1`. -/
 theorem centralizerQuotientOrder_commutatorElement_dihedralGroup (hn : Odd n) (hn1 : n ≠ 1)
     {u v : DihedralGroup n} (h : closure {u, v} = ⊤) : centralizerQuotientOrder ⁅u, v⁆ = 1 := by
   have : Nontrivial (ZMod n) := ZMod.nontrivial_iff.mpr hn1

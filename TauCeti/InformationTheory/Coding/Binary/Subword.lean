@@ -10,32 +10,37 @@ public import Mathlib.InformationTheory.Hamming
 public import Mathlib.SetTheory.Cardinal.Finite
 import TauCeti.Data.Finset.Basic
 import TauCeti.InformationTheory.Hamming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary words as subsets, and the subwords of a binary word
 
-A binary word `d : ι → ZMod 2` is the indicator of its support, and its Hamming weight is the
-cardinality of that support. This file records the correspondence as an equivalence
-`TauCeti.binaryWordEquivFinset` with the subsets of `ι`, and uses it to count binary words.
+A binary word $`d : \iota \to \operatorname{ZMod}(2)` is the indicator of its support, and its
+Hamming weight is the cardinality of that support. This file records the correspondence as an
+equivalence {forward}`TauCeti.binaryWordEquivFinset` with the subsets of $`\iota`, and uses it to
+count binary words.
 
-A *subword* of a binary word `c` is a word `d` vanishing wherever `c` does, that is a word whose
-support lies in the support of `c`. The subwords of `c` correspond to the subsets of the support
-of `c` (`TauCeti.binarySubwordEquiv`), so there are `2 ^ wt c` of them, of which `2 ^ (wt c - 1)`
-have even weight, and as many have odd weight when `c ≠ 0`. These counts are what is needed to
-count sign patterns with a prescribed parity on the support of a codeword, as in the enumeration
-of the short vectors of lattices built from binary codes.
+A _subword_ of a binary word $`c` is a word $`d` vanishing wherever $`c` does, that is a word whose
+support lies in the support of $`c`. The subwords of $`c` correspond to the subsets of the support
+of $`c` ({forward}`TauCeti.binarySubwordEquiv`), so there are $`2^{\operatorname{wt}(c)}` of them,
+of which $`2^{wt c - 1}` have even weight, and as many have odd weight when $`c \ne 0`. These counts
+are what is needed to count sign patterns with a prescribed parity on the support of a codeword, as
+in the enumeration of the short vectors of lattices built from binary codes.
 
 ## Main definitions
 
-* `TauCeti.binaryWordEquivFinset`: binary words on `ι` as subsets of `ι`.
-* `TauCeti.binarySubwordEquiv`: the subwords of `c` as subsets of the support of `c`.
+* {forward}`TauCeti.binaryWordEquivFinset`: binary words on $`\iota` as subsets of $`\iota`.
+* {forward}`TauCeti.binarySubwordEquiv`: the subwords of $`c` as subsets of the support of $`c`.
 
 ## Main results
 
-* `TauCeti.natCard_hammingNorm_eq`: there are `(card ι).choose n` binary words of weight `n`.
-* `TauCeti.natCard_binarySubword`, `TauCeti.natCard_binarySubword_even`,
-  `TauCeti.natCard_binarySubword_odd`: the numbers of subwords of `c`, of its subwords of even
-  weight and of its subwords of odd weight.
+* {forward}`TauCeti.natCard_hammingNorm_eq`: there are $`\binom{\operatorname{card}(\iota)}{n}`
+  binary words of weight $`n`.
+* {forward}`TauCeti.natCard_binarySubword`, {forward}`TauCeti.natCard_binarySubword_even`,
+  {forward}`TauCeti.natCard_binarySubword_odd`: the numbers of subwords of $`c`, of its subwords of
+  even weight and of its subwords of odd weight.
 -/
 
 public section
@@ -50,8 +55,8 @@ section Equiv
 
 variable [DecidableEq ι]
 
-/-- A binary word on `ι` is the indicator of its support: the equivalence sends a word to the set
-of coordinates where it is nonzero, and a subset to its indicator. -/
+/-- A binary word on {lean}`ι` is the indicator of its support: the equivalence sends a word to the
+set of coordinates where it is nonzero, and a subset to its indicator. -/
 def binaryWordEquivFinset : (ι → ZMod 2) ≃ Finset ι where
   toFun d := {k | d k ≠ 0}
   invFun t := fun k ↦ if k ∈ t then 1 else 0
@@ -82,8 +87,8 @@ theorem card_binaryWordEquivFinset (d : ι → ZMod 2) :
     #(binaryWordEquivFinset d) = hammingNorm d := by
   simp [hammingNorm, binaryWordEquivFinset]
 
-/-- The subwords of a binary word `c`, the words vanishing wherever `c` does, correspond to the
-subsets of the support of `c`: a subword is sent to its own support. -/
+/-- The subwords of a binary word {lean}`c`, the words vanishing wherever {lean}`c` does, correspond
+to the subsets of the support of {lean}`c`: a subword is sent to its own support. -/
 def binarySubwordEquiv (c : ι → ZMod 2) :
     {d : ι → ZMod 2 // ∀ k, c k = 0 → d k = 0} ≃ Finset {k // c k ≠ 0} where
   toFun d := (binaryWordEquivFinset d.val).subtype fun k ↦ c k ≠ 0
@@ -101,16 +106,16 @@ def binarySubwordEquiv (c : ι → ZMod 2) :
     ext ⟨k, hk⟩
     simp [hk]
 
-/-- The subword attached to a subset `S` of the support of `c` is the indicator of `S`, read in
-`ι`. -/
+/-- The subword attached to a subset {lean}`S` of the support of {lean}`c` is the indicator of
+{lean}`S`, read in {lean}`ι`. -/
 @[simp]
 theorem binarySubwordEquiv_symm_apply_coe (c : ι → ZMod 2) (S : Finset {k // c k ≠ 0}) (k : ι) :
     ((binarySubwordEquiv c).symm S : ι → ZMod 2) k =
       if k ∈ S.map (Function.Embedding.subtype _) then 1 else 0 :=
   (rfl)
 
-/-- A coordinate of the support of `c` lies in the subset attached to a subword `d` exactly when
-`d` is nonzero there. -/
+/-- A coordinate of the support of {lean}`c` lies in the subset attached to a subword {lean}`d`
+exactly when {lean}`d` is nonzero there. -/
 @[simp]
 theorem mem_binarySubwordEquiv {c : ι → ZMod 2} {d : {d : ι → ZMod 2 // ∀ k, c k = 0 → d k = 0}}
     {k : {k // c k ≠ 0}} : k ∈ binarySubwordEquiv c d ↔ d.val k ≠ 0 := by
@@ -129,21 +134,21 @@ theorem card_binarySubwordEquiv (c : ι → ZMod 2)
 
 end Equiv
 
-/-- **There are `(card ι).choose n` binary words of weight `n`.** -/
+/-- *There are {forward_lean}`(card ι).choose n` binary words of weight {lean}`n`.* -/
 theorem natCard_hammingNorm_eq (n : ℕ) :
     Nat.card {d : ι → ZMod 2 // hammingNorm d = n} = (Fintype.card ι).choose n := by
   classical
   rw [Nat.card_congr (binaryWordEquivFinset.subtypeEquiv (q := fun t : Finset ι ↦ #t = n)
     fun d ↦ by rw [card_binaryWordEquivFinset]), Nat.card_eq_fintype_card, Fintype.card_finset_len]
 
-/-- **A binary word `c` has `2 ^ wt c` subwords.** -/
+/-- *A binary word {lean}`c` has $`2^{\operatorname{wt}(c)}` subwords.* -/
 theorem natCard_binarySubword (c : ι → ZMod 2) :
     Nat.card {d : ι → ZMod 2 // ∀ k, c k = 0 → d k = 0} = 2 ^ hammingNorm c := by
   classical
   rw [Nat.card_congr (binarySubwordEquiv c), Nat.card_eq_fintype_card, Fintype.card_finset,
     ← Nat.card_eq_fintype_card, natCard_subtype_apply_ne_zero]
 
-/-- **A binary word `c` has `2 ^ (wt c - 1)` subwords of even weight.** For `c = 0` this counts
+/-- *A binary word {lean}`c` has $`2^{wt c - 1}` subwords of even weight.* For $`c = 0` this counts
 the zero word. -/
 theorem natCard_binarySubword_even (c : ι → ZMod 2) :
     Nat.card {d : ι → ZMod 2 // (∀ k, c k = 0 → d k = 0) ∧ Even (hammingNorm d)} =
@@ -154,7 +159,7 @@ theorem natCard_binarySubword_even (c : ι → ZMod 2) :
       (q := fun S ↦ Even #S) fun d ↦ by rw [card_binarySubwordEquiv])),
     card_even_card_finset, natCard_subtype_apply_ne_zero]
 
-/-- **A nonzero binary word `c` has `2 ^ (wt c - 1)` subwords of odd weight.** -/
+/-- *A nonzero binary word {lean}`c` has $`2^{wt c - 1}` subwords of odd weight.* -/
 theorem natCard_binarySubword_odd {c : ι → ZMod 2} (hc : c ≠ 0) :
     Nat.card {d : ι → ZMod 2 // (∀ k, c k = 0 → d k = 0) ∧ Odd (hammingNorm d)} =
       2 ^ (hammingNorm c - 1) := by

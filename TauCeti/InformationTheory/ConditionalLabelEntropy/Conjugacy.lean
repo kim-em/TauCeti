@@ -8,16 +8,19 @@ module
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import TauCeti.InformationTheory.ConditionalLabelEntropy
 import Mathlib.MeasureTheory.Integral.Lebesgue.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy invariance of the conditional entropy of labels
 
-The conditional entropy `TauCeti.conditionalLabelEntropy μ a b` of standard-Borel labels is
-unchanged when both labels are pulled back along a measure-preserving map
-(`TauCeti.conditionalLabelEntropy_comp_of_measurePreserving`). For a measure-preserving
-equivalence `s` of `(X, μ)`, the translate of the partition with label `a` by `s` has label
-`a ∘ s⁻¹`, and pulling back along `s` gives the inverse formula
-`H(a ∘ s⁻¹ | a) = H(a | a ∘ s)` (`TauCeti.conditionalLabelEntropy_comp_symm`).
+The conditional entropy {name}`TauCeti.conditionalLabelEntropy` $`H(a | b)` of standard-Borel labels
+is unchanged when both labels are pulled back along a measure-preserving map
+({forward}`TauCeti.conditionalLabelEntropy_comp_of_measurePreserving`). For a measure-preserving
+equivalence $`s` of $`(X, \mu)`, the translate of the partition with label $`a` by $`s` has label
+$`a \circ s^{-1}`, and pulling back along $`s` gives the inverse formula
+$`H(a \circ s^{-1} | a) = H(a | a \circ s)` ({forward}`TauCeti.conditionalLabelEntropy_comp_symm`).
 
 ## References
 
@@ -36,7 +39,7 @@ namespace TauCeti
 variable {X X' Y Z : Type*} {mX : MeasurableSpace X} [MeasurableSpace X'] [MeasurableSpace Y]
   [StandardBorelSpace Y] [Nonempty Y] [MeasurableSpace Z] {μ : Measure X} [IsFiniteMeasure μ]
 
-/-- **Conjugacy invariance.** Pulling both labels back along a measure-preserving map does not
+/-- *Conjugacy invariance.* Pulling both labels back along a measure-preserving map does not
 change the conditional entropy. -/
 theorem conditionalLabelEntropy_comp_of_measurePreserving {μ' : Measure X'} [IsFiniteMeasure μ']
     {φ : X' → X} (hφ : MeasurePreserving φ μ' μ) {a : X → Y} {b : X → Z}
@@ -50,9 +53,9 @@ theorem conditionalLabelEntropy_comp_of_measurePreserving {μ' : Measure X'} [Is
   · rfl
   · exact aemeasurable_atomInformation_condDistrib ha hb
 
-/-- **The inverse formula.** For a measure-preserving measurable equivalence `s` of `(X, μ)`, the
-conditional entropy of the translated label `a ∘ s⁻¹` given `a` equals that of `a` given
-`a ∘ s`. -/
+/-- *The inverse formula.* For a measure-preserving measurable equivalence {lean}`s` of $`(X, \mu)`,
+the conditional entropy of the translated label $`a \circ s^{-1}` given {lean}`a` equals that of
+{lean}`a` given $`a \circ s`. -/
 theorem conditionalLabelEntropy_comp_symm (s : X ≃ᵐ X) (hs : MeasurePreserving s μ μ)
     {a : X → Y} (ha : AEMeasurable a μ) :
     conditionalLabelEntropy μ (a ∘ s.symm) a = conditionalLabelEntropy μ a (a ∘ s) := by

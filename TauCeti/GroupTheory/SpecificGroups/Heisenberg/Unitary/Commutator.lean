@@ -9,22 +9,24 @@ public import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Unitary.Basic
 public import TauCeti.FieldTheory.Finite.PowAddSelf
 import TauCeti.FieldTheory.Finite.Frobenius
 
+set_option doc.verso true
+
 /-!
 # The centre and derived subgroup of a unitary root group
 
-For an involution `σ` of a commutative ring admitting an element of trace one, the derived
+For an involution $`\sigma` of a commutative ring admitting an element of trace one, the derived
 subgroup of the unitary Heisenberg group consists exactly of the elements on the central
-`z`-axis. In fact every such element is a single commutator. Over an integral domain with
+$`z`-axis. In fact every such element is a single commutator. Over an integral domain with
 nonidentity involution this subgroup is the whole centre.
 
-These results apply to the upper root group of `SU₃(q)` over a field of order `q²`, including
-characteristic two. They identify its central root subgroup without division by two, as needed
-in the root calculus for the rank-one unitary group.
+These results apply to the upper root group of $`\operatorname{SU}_3(q)` over a field of order
+$`q^2`, including characteristic two. They identify its central root subgroup without division by
+two, as needed in the root calculus for the rank-one unitary group.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Wiley (1972), Chapter 13.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 11.
+* R. W. Carter, _Simple Groups of Lie Type_, Wiley (1972), Chapter 13.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 11.
 -/
 
 public section

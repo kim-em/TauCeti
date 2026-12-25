@@ -9,56 +9,62 @@ public import Mathlib.GroupTheory.GroupAction.Primitive
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Basic
 import all TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Transversal
 import TauCeti.GroupTheory.GroupAction.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Primitivity of the permutation model of the Fischer group `Fi₂₂`
+# Primitivity of the permutation model of the Fischer group $`\mathrm{Fi}_{22}`
 
-The permutation model `TauCeti.Sporadic.Fi22` of the Fischer group `Fi₂₂` acts primitively on its
-`3510` points.
+The permutation model {name}`TauCeti.Sporadic.Fi22` of the Fischer group $`\mathrm{Fi}_{22}` acts
+primitively on its $`3510` points.
 
-In the numbering of the model, the points other than `0` are divided into two sets: the points
-`1`, …, `693` and the points `694`, …, `3509`, which are `2816` points. The stabilizer of the
-point `0` joins any two points of one set. A block containing `0` and another point `x` contains
-the orbit of `x` under that stabilizer, so it consists of `0` and of all the points of one of the
-two sets, or of both: it has `694`, `2817` or `3510` elements. The size of a block of a transitive
-action divides the degree `3510 = 2 · 3³ · 5 · 13`, which neither `694 = 2 · 347` nor
-`2817 = 3² · 313` does, so the block is everything
-(`MulAction.IsPreprimitive.of_forall_mem_orbit_stabilizer`). Only these inclusions in orbits are
-used. The two sets are the suborbits of lengths `693` and `2816` of the action of rank three of
-`Fi₂₂` on the cosets of `2·U₆(2)`, that is, on its `3510` transpositions, but that they are
-different orbits of the stabilizer of `0` is not shown here.
+In the numbering of the model, the points other than $`0` are divided into two sets: the points
+$`1`, …, $`693` and the points $`694`, …, $`3509`, which are $`2816` points. The stabilizer of the
+point $`0` joins any two points of one set. A block containing $`0` and another point $`x` contains
+the orbit of $`x` under that stabilizer, so it consists of $`0` and of all the points of one of the
+two sets, or of both: it has $`694`, $`2817` or $`3510` elements. The size of a block of a
+transitive action divides the degree $`3510 = 2 \cdot 3^3 \cdot 5 \cdot 13`, which neither
+$`694 = 2 \cdot 347` nor $`2817 = 3^2 \cdot 313` does, so the block is everything
+({name}`MulAction.IsPreprimitive.of_forall_mem_orbit_stabilizer`). Only these inclusions in orbits
+are used. The two sets are the suborbits of lengths $`693` and $`2816` of the action of rank three
+of $`\mathrm{Fi}_{22}` on the cosets of $`2\cdot U_6(2)`, that is, on its $`3510` transpositions,
+but that they are different orbits of the stabilizer of $`0` is not shown here.
 
-The points of the first set lie in the orbit of `1` under the stabilizer of `0` by
-`TauCeti.Sporadic.Fi22.mem_orbit_stabilizer_zero_one`, which comes from the second level of the
-transversal of `TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Transversal`. For
-each point `x` of the second set there is an explicit word in the generators `Fi22.a`, `Fi22.b`
-and their inverses that fixes `0` and sends `694` to `x`. These `2816` words were found by a
-breadth-first search on ordered pairs of points. This file reads them with the private evaluation
-of words of that module, and reads none of its tables. The words are private computation data:
-only their kernel-checked evaluations at the points `0` and `694` enter the proofs. Neither the
-order of the model nor its simplicity is asserted here.
+The points of the first set lie in the orbit of $`1` under the stabilizer of $`0` by
+{name}`TauCeti.Sporadic.Fi22.mem_orbit_stabilizer_zero_one`, which comes from the second level of
+the transversal of
+{module}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Fischer.TwentyTwo.Transversal`. For each point
+$`x` of the second set there is an explicit word in the generators
+{name (full := TauCeti.Sporadic.Fi22.a)}`Fi22.a`, {name (full := TauCeti.Sporadic.Fi22.b)}`Fi22.b`
+and their inverses that fixes $`0` and sends $`694` to $`x`. These $`2816` words were found by a
+breadth-first search on ordered pairs of points. This file reads them with the private evaluation of
+words of that module, and reads none of its tables. The words are private computation data: only
+their kernel-checked evaluations at the points $`0` and $`694` enter the proofs. Neither the order
+of the model nor its simplicity is asserted here.
 
-The formalization follows the proof of primitivity of the model of the Suzuki sporadic group in
-the module `TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Primitive`, whose construction it
-adapts to the model of `Fi₂₂`: one word in the stabilizer of the point `0` for each point of the
-second set, a label for the set of a point, and the count of the points with a given label.
+The formalization follows the proof of primitivity of the model of the Suzuki sporadic group in the
+module {module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Suzuki.Primitive`, whose
+construction it adapts to the model of $`\mathrm{Fi}_{22}`: one word in the stabilizer of the point
+$`0` for each point of the second set, a label for the set of a point, and the count of the points
+with a given label.
 
 Primitivity is what the action contributes to the simplicity of the model: a nontrivial normal
 subgroup of a primitive group is transitive, so its order is divisible by the degree.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Fi22.instIsPreprimitive`: the model is primitive on its `3510` points.
+* {forward}`TauCeti.Sporadic.Fi22.instIsPreprimitive`: the model is primitive on its $`3510` points.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the page of `Fi₂₂`, for the maximal subgroup `2·U₆(2)` of index `3510`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/F22/>.
-* C. E. Praeger and L. H. Soicher, *Low Rank Representations and Graphs for Sporadic Groups*,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  the page of $`\mathrm{Fi}_{22}`, for the maximal subgroup $`2\cdot U_6(2)` of index $`3510`,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/F22/`.
+* C. E. Praeger and L. H. Soicher, _Low Rank Representations and Graphs for Sporadic Groups_,
   Australian Mathematical Society Lecture Series 8, Cambridge University Press, 1997, for the
-  action of rank three with suborbits of lengths `1`, `693` and `2816`.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163,
+  action of rank three with suborbits of lengths $`1`, $`693` and $`2816`.
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163,
   Springer, 1996, §1.5, for blocks and primitivity.
 -/
 
@@ -68,13 +74,14 @@ open MulAction
 
 namespace TauCeti.Sporadic.Fi22
 
-/-! ### Words in the stabilizer of the point `0` -/
+/-! ### Words in the stabilizer of the point $`0` -/
 
-/-- The words for the points `694`, …, `1397`: field `i` of width `51`, that is seventeen octal
-digits, encodes a word, read by `word`, that fixes the point `0` and sends the point `694` to the
-point `694 + i`. The fields are packed as in `secondWords`: each entry of the list holds five
-consecutive fields, the first of them in its lowest seventeen octal digits, and is one digit in
-base `8 ^ 85` of the number. -/
+/-- The words for the points $`694`, …, $`1397`: field $`i` of width $`51`, that is seventeen octal
+digits, encodes a word, read by {forward}`TauCeti.Sporadic.Fi22.word`, that fixes the point $`0` and
+sends the point $`694` to the point $`694 + i`. The fields are packed as in
+{forward}`TauCeti.Sporadic.Fi22.secondWords`: each entry of the list holds five consecutive fields,
+the first of them in its lowest seventeen octal digits, and is one digit in base $`8^{85}` of the
+number. -/
 private noncomputable def farWordsFirst : ℕ :=
   Nat.ofDigits (8 ^ 85)
     [0o0004141121414143400143214414432343000111232214344340211411233234121400000000000000000,
@@ -219,9 +226,9 @@ private noncomputable def farWordsFirst : ℕ :=
      0o0000411233322222100221211141434123000000002112122340000433322343232100041232122343414,
      0o0000000000000000002232343434412321000234343343432210001212322323333300122122321144411]
 
-/-- The words for the points `1398`, …, `2101`: field `i` of width `51` encodes a word, read by
-`word`, that fixes the point `0` and sends the point `694` to the point `1398 + i`. The fields are
-packed as in `farWordsFirst`. -/
+/-- The words for the points $`1398`, …, $`2101`: field $`i` of width $`51` encodes a word, read by
+{forward}`TauCeti.Sporadic.Fi22.word`, that fixes the point $`0` and sends the point $`694` to the
+point $`1398 + i`. The fields are packed as in {name}`farWordsFirst`. -/
 private noncomputable def farWordsSecond : ℕ :=
   Nat.ofDigits (8 ^ 85)
     [0o0001434141211412100114334143332233001121223414123210014434114122211400023344114144122,
@@ -366,9 +373,9 @@ private noncomputable def farWordsSecond : ℕ :=
      0o0033322323343411200000023434432234000343441444333230000004332334412100023434111432232,
      0o0000000000000000000121432332223341000211141212234410004323411221443300044144341444341]
 
-/-- The words for the points `2102`, …, `2805`: field `i` of width `51` encodes a word, read by
-`word`, that fixes the point `0` and sends the point `694` to the point `2102 + i`. The fields are
-packed as in `farWordsFirst`. -/
+/-- The words for the points $`2102`, …, $`2805`: field $`i` of width $`51` encodes a word, read by
+{forward}`TauCeti.Sporadic.Fi22.word`, that fixes the point $`0` and sends the point $`694` to the
+point $`2102 + i`. The fields are packed as in {name}`farWordsFirst`. -/
 private noncomputable def farWordsThird : ℕ :=
   Nat.ofDigits (8 ^ 85)
     [0o0002343341412332200112141141434414000212332344333220000414434334433200043333341143212,
@@ -513,9 +520,9 @@ private noncomputable def farWordsThird : ℕ :=
      0o0012341144411111200001434112143334000033221234112120002333323323233400011233321433233,
      0o0000000000000000000021444111441122000222323234322110011212141111123200143444141234344]
 
-/-- The words for the points `2806`, …, `3509`: field `i` of width `51` encodes a word, read by
-`word`, that fixes the point `0` and sends the point `694` to the point `2806 + i`. The fields are
-packed as in `farWordsFirst`. -/
+/-- The words for the points $`2806`, …, $`3509`: field $`i` of width $`51` encodes a word, read by
+{forward}`TauCeti.Sporadic.Fi22.word`, that fixes the point $`0` and sends the point $`694` to the
+point $`2806 + i`. The fields are packed as in {name}`farWordsFirst`. -/
 private noncomputable def farWordsFourth : ℕ :=
   Nat.ofDigits (8 ^ 85)
     [0o0011441443321444100222111232143233000001144414433410003334441221411200000432322344411,
@@ -660,14 +667,14 @@ private noncomputable def farWordsFourth : ℕ :=
      0o0001412144111411200014434341232344000222344344433430000003233222323300043234322234412,
      0o0000000000000000000033344122114441000341443432343440032144443333443300033333234144321]
 
-/-- The words for the points `694`, …, `3509`, in this order: the `704` fields of each of the
+/-- The words for the points $`694`, …, $`3509`, in this order: the $`704` fields of each of the
 four tables. -/
 private noncomputable def farWords : List ℕ :=
   [farWordsFirst, farWordsSecond, farWordsThird, farWordsFourth].flatMap fun t ↦
     (List.range 704).map (Nat.bitField 51 t)
 
-/-- The finite check: the words of `farWords` fix the point `0` and send the point `694` to the
-points `694`, …, `3509`, in this order. -/
+/-- The finite check: the words of {name}`farWords` fix the point $`0` and send the point $`694` to
+the points $`694`, …, $`3509`, in this order. -/
 private theorem map_word_farWords :
     farWords.map (fun w ↦ ((word w 0).val, (word w 694).val)) =
       (List.range' 694 2816).map fun x ↦ (0, x) := by
@@ -675,15 +682,15 @@ private theorem map_word_farWords :
 
 /-! ### The two sets of points -/
 
-/-- The set of a point other than `0`: `true` for the points `1`, …, `693` and `false` for the
-points `694`, …, `3509`. -/
+/-- The set of a point other than $`0`: {name}`true` for the points $`1`, …, $`693` and
+{name}`false` for the points $`694`, …, $`3509`. -/
 private def suborbit (x : Fin 3510) : Bool := decide (x ≤ 693)
 
-/-- The representatives `1` and `694` of the two sets. -/
+/-- The representatives $`1` and $`694` of the two sets. -/
 private def suborbitRep (t : Bool) : Fin 3510 := if t then 1 else 694
 
-/-- Each of the points `694`, …, `3509` lies in the orbit of the point `694` under the stabilizer
-of the point `0`. -/
+/-- Each of the points $`694`, …, $`3509` lies in the orbit of the point $`694` under the stabilizer
+of the point $`0`. -/
 private theorem mem_orbit_stabilizer_zero_of_lt {x : Fin 3510} (h : 693 < x) :
     x ∈ orbit (stabilizer Fi22 (0 : Fin 3510)) 694 := by
   have hmem : (0, x.val) ∈ farWords.map fun w ↦ ((word w 0).val, (word w 694).val) := by
@@ -698,8 +705,8 @@ private theorem mem_orbit_stabilizer_zero_of_lt {x : Fin 3510} (h : 693 < x) :
   · simpa only [Subgroup.mk_smul, Equiv.Perm.smul_def] using Fin.val_eq_zero_iff.1 h0
   · simpa only [Subgroup.mk_smul, Equiv.Perm.smul_def] using hx
 
-/-- Every point other than `0` lies in the orbit of the representative of its set under the
-stabilizer of `0`. -/
+/-- Every point other than $`0` lies in the orbit of the representative of its set under the
+stabilizer of $`0`. -/
 private theorem mem_orbit_suborbitRep {x : Fin 3510} (hx : x ≠ 0) :
     x ∈ orbit (stabilizer Fi22 (0 : Fin 3510)) (suborbitRep (suborbit x)) := by
   by_cases h : x ≤ 693
@@ -710,7 +717,8 @@ private theorem mem_orbit_suborbitRep {x : Fin 3510} (hx : x ≠ 0) :
 
 /-! ### Primitivity -/
 
-/-- **The permutation model of the Fischer group `Fi₂₂` is primitive** on its `3510` points. -/
+/-- *The permutation model of the Fischer group $`\mathrm{Fi}_{22}` is primitive* on its $`3510`
+points. -/
 instance instIsPreprimitive : IsPreprimitive Fi22 (Fin 3510) := by
   refine IsPreprimitive.of_forall_mem_orbit_stabilizer 0 suborbit (fun x y hx hy h ↦ ?_) fun s ↦ ?_
   · -- Two points other than `0` of one set lie in the orbit of the representative of the set.

@@ -8,57 +8,76 @@ module
 public import TauCeti.Data.Nat.Bit.Field
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Presentation
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Three.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Djoković's presentation of the third Conway group holds in the ATLAS model
 
-The presentation selected for `Co₃` is Djoković's presentation (13.1) on seven involutions
-`a, b, c, d, e, f, g` with twenty-four relators (`TauCeti.Sporadic.co3Presentation`). It is not on
-the ATLAS standard generators: the file generators `Co3.a` and `Co3.b` of the degree-276 model
-have orders `3` and `4`. This file gives seven involutions `Co3.imageA`, …, `Co3.imageG` of the
-276 points that satisfy all twenty-four relators and generate exactly the model `Co3`, and
-deduces that the presented group `SporadicName.Co3.Group` maps onto the model. In particular
-the presented group is nontrivial.
+The presentation selected for $`\mathrm{Co}_3` is Djoković's presentation (13.1) on seven
+involutions $`a, b, c, d, e, f, g` with twenty-four relators
+({name}`TauCeti.Sporadic.co3Presentation`). It is not on the ATLAS standard generators: the file
+generators {name (full := TauCeti.Sporadic.Co3.a)}`Co3.a` and
+{name (full := TauCeti.Sporadic.Co3.b)}`Co3.b` of the degree-276 model have orders $`3` and $`4`.
+This file gives seven involutions {forward (full := TauCeti.Sporadic.Co3.imageA)}`Co3.imageA`, …,
+{forward (full := TauCeti.Sporadic.Co3.imageG)}`Co3.imageG` of the 276 points that satisfy all
+twenty-four relators and generate exactly the model
+{forward_lean (ns := TauCeti.Sporadic.Co3)}`Co3`, and deduces that the presented group
+{forward_lean (ns := TauCeti.Sporadic.Co3)}`SporadicName.Co3.Group` maps onto the model. In
+particular the presented group is nontrivial.
 
-Each image is given by its table of forward images, so that the relators compute directly. Five
-of them are also written as words in the file generators (`Co3.imageA_eq`, `Co3.imageB_eq`,
-`Co3.imageC_eq`, `Co3.imageD_eq`, `Co3.imageG_eq`), and the other two are determined by these
-through the relators `e(abc)³` and `f(ag)³` (`Co3.imageE_eq`, `Co3.imageF_eq`); this puts all seven
-in the model. Conversely `Co3.a_eq` and `Co3.b_eq` write the two file generators as words in the
-seven images, so the images generate the whole model.
+Each image is given by its table of forward images, so that the relators compute directly. Five of
+them are also written as words in the file generators
+({forward (full := TauCeti.Sporadic.Co3.imageA_eq)}`Co3.imageA_eq`,
+{forward (full := TauCeti.Sporadic.Co3.imageB_eq)}`Co3.imageB_eq`,
+{forward (full := TauCeti.Sporadic.Co3.imageC_eq)}`Co3.imageC_eq`,
+{forward (full := TauCeti.Sporadic.Co3.imageD_eq)}`Co3.imageD_eq`,
+{forward (full := TauCeti.Sporadic.Co3.imageG_eq)}`Co3.imageG_eq`), and the other two are determined
+by these through the relators $`e(abc)^3` and $`f(ag)^3`
+({forward (full := TauCeti.Sporadic.Co3.imageE_eq)}`Co3.imageE_eq`,
+{forward (full := TauCeti.Sporadic.Co3.imageF_eq)}`Co3.imageF_eq`); this puts all seven in the
+model. Conversely {forward (full := TauCeti.Sporadic.Co3.a_eq)}`Co3.a_eq` and
+{forward (full := TauCeti.Sporadic.Co3.b_eq)}`Co3.b_eq` write the two file generators as words in
+the seven images, so the images generate the whole model.
 
 The seven permutations were found by a computer search in the model, along the lines of the
-comparison recorded in the module `TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Conway.Three`:
-`a`, `b`, `c`, `e`, `f` and `g` among the involutions centralizing an involution with 36 fixed
-points, and `d` among the involutions commuting with `a`, `b` and `g`. Nothing about that search
-is used: the relators and both directions of generation are checked here. Products follow
-Mathlib's convention `(σ * τ) x = σ (τ x)`. Because the seven images are involutions, reading a
+comparison recorded in the module
+{module}`TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Conway.Three`: $`a`, $`b`, $`c`, $`e`,
+$`f` and $`g` among the involutions centralizing an involution with 36 fixed points, and $`d` among
+the involutions commuting with $`a`, $`b` and $`g`. Nothing about that search is used: the relators
+and both directions of generation are checked here. Products follow Mathlib's convention
+$`(\sigma \cdot \tau)(x) = \sigma(\tau(x))`. Because the seven images are involutions, reading a
 relator in the other direction gives the inverse permutation, so the relators hold in either
 convention.
 
 No order of the model or of the presented group is asserted here, and the surjection is not
 shown to be injective.
 
-The lift and range arguments use `GroupPresentation.homEquiv` and
-`GroupPresentation.exists_surjective_of_closure_range_eq`.
+The lift and range arguments use
+{name (full := TauCeti.GroupPresentation.homEquiv)}`GroupPresentation.homEquiv` and
+{name (full := TauCeti.GroupPresentation.exists_surjective_of_closure_range_eq)}`GroupPresentation.exists_surjective_of_closure_range_eq`.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Co3.imageA`, …, `TauCeti.Sporadic.Co3.imageG`: the images of the seven
-  generators, with `TauCeti.Sporadic.Co3.presentationImage` the resulting assignment.
-* `TauCeti.Sporadic.Co3.lift_presentationImage_toFreeGroup_eq_one`: the twenty-four relators hold.
-* `TauCeti.Sporadic.Co3.closure_range_presentationImage`: the images generate the model.
-* `TauCeti.Sporadic.Co3.presentationHom`, `TauCeti.Sporadic.Co3.range_presentationHom`: the
-  homomorphism from the presented group and its range.
-* `TauCeti.Sporadic.exists_surjective_Co3`: the presented group maps onto the model.
+* {forward}`TauCeti.Sporadic.Co3.imageA`, …, {forward}`TauCeti.Sporadic.Co3.imageG`: the images of
+  the seven generators, with {forward}`TauCeti.Sporadic.Co3.presentationImage` the resulting
+  assignment.
+* {forward}`TauCeti.Sporadic.Co3.lift_presentationImage_toFreeGroup_eq_one`: the twenty-four
+  relators hold.
+* {forward}`TauCeti.Sporadic.Co3.closure_range_presentationImage`: the images generate the model.
+* {forward}`TauCeti.Sporadic.Co3.presentationHom`,
+  {forward}`TauCeti.Sporadic.Co3.range_presentationHom`: the homomorphism from the presented group
+  and its range.
+* {forward}`TauCeti.Sporadic.exists_surjective_Co3`: the presented group maps onto the model.
 
 ## References
 
-* D. Ž. Djoković, *Presentations of some finite simple groups*, J. Austral. Math. Soc. Ser. A
-  **45** (1988), 143--168, presentation (13.1), p. 162,
-  <https://doi.org/10.1017/S1446788700030068>.
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, representation `Co3G1-p276B0`, <https://brauer.maths.qmul.ac.uk/Atlas/v3/>.
+* D. Ž. Djoković, _Presentations of some finite simple groups_, J. Austral. Math. Soc. Ser. A
+  *45* (1988), 143--168, presentation (13.1), p. 162,
+  {url}`https://doi.org/10.1017/S1446788700030068`.
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_,
+  version 3, representation Co3G1-p276B0, {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/`.
 -/
 
 public section
@@ -76,8 +95,8 @@ having these entries as its digits in base `512`, so that the image of `i` is fi
 lookup in a list or an array costs one reduction for every position passed. The bodies are
 exposed so that importing modules can compute with the seven permutations. -/
 
-/-- The image of the generator `a` of presentation (13.1), of index zero.
-Entry `i` of the table is the image of the point `i`. -/
+/-- The image of the generator {name}`a` of presentation (13.1), of index zero.
+Entry $`i` of the table is the image of the point $`i`. -/
 @[expose] def imageA : Equiv.Perm (Fin 276) :=
   let t : ℕ := Nat.ofDigits 512
     [[0, 1, 73, 159, 55, 33, 38, 188, 118, 260, 124, 107],
@@ -106,8 +125,8 @@ Entry `i` of the table is the image of the point `i`. -/
   Function.Involutive.toPerm (fun i : Fin 276 ↦ Fin.ofNat 276 (Nat.bitField 9 t i))
     (by unfold Function.Involutive; decide +kernel)
 
-/-- The image of the generator `b` of presentation (13.1), of index one.
-Entry `i` of the table is the image of the point `i`. -/
+/-- The image of the generator {name}`b` of presentation (13.1), of index one.
+Entry $`i` of the table is the image of the point $`i`. -/
 @[expose] def imageB : Equiv.Perm (Fin 276) :=
   let t : ℕ := Nat.ofDigits 512
     [[34, 234, 32, 214, 170, 46, 206, 175, 223, 271, 138, 11],
@@ -136,8 +155,8 @@ Entry `i` of the table is the image of the point `i`. -/
   Function.Involutive.toPerm (fun i : Fin 276 ↦ Fin.ofNat 276 (Nat.bitField 9 t i))
     (by unfold Function.Involutive; decide +kernel)
 
-/-- The image of the generator `c` of presentation (13.1), of index two.
-Entry `i` of the table is the image of the point `i`. -/
+/-- The image of the generator $`c` of presentation (13.1), of index two.
+Entry $`i` of the table is the image of the point $`i`. -/
 @[expose] def imageC : Equiv.Perm (Fin 276) :=
   let t : ℕ := Nat.ofDigits 512
     [[1, 0, 73, 52, 18, 175, 160, 254, 118, 208, 259, 16],
@@ -166,8 +185,8 @@ Entry `i` of the table is the image of the point `i`. -/
   Function.Involutive.toPerm (fun i : Fin 276 ↦ Fin.ofNat 276 (Nat.bitField 9 t i))
     (by unfold Function.Involutive; decide +kernel)
 
-/-- The image of the generator `d` of presentation (13.1), of index three.
-Entry `i` of the table is the image of the point `i`. -/
+/-- The image of the generator $`d` of presentation (13.1), of index three.
+Entry $`i` of the table is the image of the point $`i`. -/
 @[expose] def imageD : Equiv.Perm (Fin 276) :=
   let t : ℕ := Nat.ofDigits 512
     [[42, 178, 73, 159, 12, 19, 6, 7, 67, 192, 246, 131],
@@ -196,8 +215,8 @@ Entry `i` of the table is the image of the point `i`. -/
   Function.Involutive.toPerm (fun i : Fin 276 ↦ Fin.ofNat 276 (Nat.bitField 9 t i))
     (by unfold Function.Involutive; decide +kernel)
 
-/-- The image of the generator `e` of presentation (13.1), of index four.
-Entry `i` of the table is the image of the point `i`. -/
+/-- The image of the generator $`e` of presentation (13.1), of index four.
+Entry $`i` of the table is the image of the point $`i`. -/
 @[expose] def imageE : Equiv.Perm (Fin 276) :=
   let t : ℕ := Nat.ofDigits 512
     [[17, 51, 262, 97, 69, 203, 40, 139, 172, 140, 124, 11],
@@ -226,8 +245,8 @@ Entry `i` of the table is the image of the point `i`. -/
   Function.Involutive.toPerm (fun i : Fin 276 ↦ Fin.ofNat 276 (Nat.bitField 9 t i))
     (by unfold Function.Involutive; decide +kernel)
 
-/-- The image of the generator `f` of presentation (13.1), of index five.
-Entry `i` of the table is the image of the point `i`. -/
+/-- The image of the generator $`f` of presentation (13.1), of index five.
+Entry $`i` of the table is the image of the point $`i`. -/
 @[expose] def imageF : Equiv.Perm (Fin 276) :=
   let t : ℕ := Nat.ofDigits 512
     [[0, 51, 73, 138, 153, 171, 41, 44, 152, 13, 105, 11],
@@ -256,8 +275,8 @@ Entry `i` of the table is the image of the point `i`. -/
   Function.Involutive.toPerm (fun i : Fin 276 ↦ Fin.ofNat 276 (Nat.bitField 9 t i))
     (by unfold Function.Involutive; decide +kernel)
 
-/-- The image of the generator `g` of presentation (13.1), of index six.
-Entry `i` of the table is the image of the point `i`. -/
+/-- The image of the generator $`g` of presentation (13.1), of index six.
+Entry $`i` of the table is the image of the point $`i`. -/
 @[expose] def imageG : Equiv.Perm (Fin 276) :=
   let t : ℕ := Nat.ofDigits 512
     [[216, 51, 53, 68, 105, 55, 41, 44, 114, 201, 153, 11],
@@ -288,43 +307,43 @@ Entry `i` of the table is the image of the point `i`. -/
 
 /-! ### The images as words in the file generators, and conversely -/
 
-/-- The image of the generator `a` as a word in the file generators. -/
+/-- The image of the generator {name}`a` as a word in the file generators. -/
 theorem imageA_eq :
     imageA = a * b⁻¹ * a * b * a * b⁻¹ * a * b * b * a * b⁻¹ * a⁻¹ * b⁻¹ * a * b * b * a⁻¹ * b * a *
       b * a⁻¹ * b * b * a⁻¹ * b * a⁻¹ * b⁻¹ * a⁻¹ * b * a⁻¹ := by
   decide +kernel
 
-/-- The image of the generator `b` as a word in the file generators. -/
+/-- The image of the generator {name}`b` as a word in the file generators. -/
 theorem imageB_eq :
     imageB = a * b⁻¹ * a⁻¹ * b * a⁻¹ * b * a * b⁻¹ * a⁻¹ * b⁻¹ * a⁻¹ * b⁻¹ * a⁻¹ * b⁻¹ * a * b *
       a⁻¹ * b * a * b⁻¹ * a⁻¹ * b * a * b * b * a⁻¹ * b⁻¹ * a * b * a * b * b * a⁻¹ := by
   decide +kernel
 
-/-- The image of the generator `c` as a word in the file generators. -/
+/-- The image of the generator $`c` as a word in the file generators. -/
 theorem imageC_eq :
     imageC = b * a * b * a * b * a * b * b * a * b * a * b * a⁻¹ * b * b * a * b⁻¹ * a⁻¹ * b⁻¹ *
       a⁻¹ * b * b * a⁻¹ * b⁻¹ * a⁻¹ * b⁻¹ * a⁻¹ * b⁻¹ := by
   decide +kernel
 
-/-- The image of the generator `d` as a word in the file generators. -/
+/-- The image of the generator $`d` as a word in the file generators. -/
 theorem imageD_eq :
     imageD = b⁻¹ * a * b * a⁻¹ * b⁻¹ * a⁻¹ * b⁻¹ * a⁻¹ * b * a * b⁻¹ * a * b⁻¹ * a * b⁻¹ * a * b *
       b * a⁻¹ * b * a⁻¹ * b * a⁻¹ * b * a⁻¹ * b⁻¹ * a * b * a * b * a * b⁻¹ * a⁻¹ * b := by
   decide +kernel
 
-/-- The image of the generator `g` as a word in the file generators. -/
+/-- The image of the generator $`g` as a word in the file generators. -/
 theorem imageG_eq :
     imageG = b * a⁻¹ * b * a * b * a⁻¹ * b * b * a⁻¹ * b⁻¹ * a * b⁻¹ * a⁻¹ * b * b * a * b * a⁻¹ *
       b * a⁻¹ * b⁻¹ * a * b⁻¹ * a⁻¹ * b * a * b⁻¹ * a⁻¹ * b⁻¹ * a⁻¹ * b := by
   decide +kernel
 
-/-- The image of the generator `e` in terms of the images of `a`, `b` and `c`: the relator
-`e(abc)³` of presentation (13.1), solved for the involution `e`. -/
+/-- The image of the generator $`e` in terms of the images of {name}`a`, {name}`b` and $`c`: the
+relator $`e(abc)^3` of presentation (13.1), solved for the involution $`e`. -/
 theorem imageE_eq : imageE = (imageA * imageB * imageC) ^ 3 := by
   decide +kernel
 
-/-- The image of the generator `f` in terms of the images of `a` and `g`: the relator `f(ag)³` of
-presentation (13.1), solved for the involution `f`. -/
+/-- The image of the generator $`f` in terms of the images of {name}`a` and $`g`: the relator
+$`f(ag)^3` of presentation (13.1), solved for the involution $`f`. -/
 theorem imageF_eq : imageF = (imageA * imageG) ^ 3 := by
   decide +kernel
 
@@ -344,13 +363,13 @@ theorem b_eq :
 
 /-! ### The assignment and the relators -/
 
-/-- The seven-generator assignment for presentation (13.1): the generators of index `0`, …, `6`
-go to `imageA`, …, `imageG`. -/
+/-- The seven-generator assignment for presentation (13.1): the generators of index $`0`, …, $`6`
+go to {name}`imageA`, …, {name}`imageG`. -/
 def presentationImage (i : Fin SporadicName.Co3.presentation.generatorCount) :
     Equiv.Perm (Fin 276) :=
   [imageA, imageB, imageC, imageD, imageE, imageF, imageG].getD i 1
 
-/-- The explicit assignment underlying `presentationImage`. -/
+/-- The explicit assignment underlying {name}`presentationImage`. -/
 @[simp]
 theorem presentationImage_apply (i : Fin SporadicName.Co3.presentation.generatorCount) :
     presentationImage i = [imageA, imageB, imageC, imageD, imageE, imageF, imageG].getD i 1 :=

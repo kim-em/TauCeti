@@ -7,18 +7,20 @@ module
 
 public import TauCeti.GroupTheory.TitsSystem.Bruhat.Separation
 
+set_option doc.verso true
+
 /-!
 # Uniqueness in Bruhat decomposition
 
 The Bruhat cells of a Tits system are indexed injectively by its Weyl group. Together with
-the covering theorem, this gives the disjoint decomposition `G = ⨆ w ∈ W, B w B`: every
+the covering theorem, this gives the disjoint decomposition $`G = \bigsqcup_{w \in W} B w B`: every
 element belongs to exactly one Weyl-indexed cell. Consequently containment of cells is equality
 of their indices, and a cell contained in a union of two cells is one of the two.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Sections 29.1--29.2.
-* T. A. Springer, *Linear Algebraic Groups*, second edition (1998), Section 8.3.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Sections 29.1--29.2.
+* T. A. Springer, _Linear Algebraic Groups_, second edition (1998), Section 8.3.
 -/
 
 public section
@@ -94,8 +96,8 @@ theorem eq_or_eq_of_bruhatCell_subset_union {w u v : T.WeylGroup}
   obtain ⟨n, _, hn⟩ := T.exists_mem_bruhatCell w
   exact (h hn).imp (T.eq_of_mem_bruhatCell_of_mem hn) (T.eq_of_mem_bruhatCell_of_mem hn)
 
-/-- Left-multiplying the Weyl index by a nonidentity element changes the cell, so `B (u w) B`
-never absorbs `B w B` in a union. -/
+/-- Left-multiplying the Weyl index by a nonidentity element changes the cell, so $`B (u w) B`
+never absorbs $`B w B` in a union. -/
 theorem bruhatCell_mul_ne_union_of_ne_one {u : T.WeylGroup} (hu : u ≠ 1) (w : T.WeylGroup) :
     T.bruhatCell (u * w) ≠ T.bruhatCell (u * w) ∪ T.bruhatCell w := by
   intro h
@@ -115,7 +117,7 @@ theorem disjoint_bruhatCell_iff {w v : T.WeylGroup} :
     intro g hw hv
     exact h (T.eq_of_mem_bruhatCell_of_mem hw hv)
 
-/-- **Bruhat decomposition:** every group element belongs to a unique Weyl-indexed cell. -/
+/-- *Bruhat decomposition:* every group element belongs to a unique Weyl-indexed cell. -/
 theorem existsUnique_mem_bruhatCell (g : G) :
     ∃! w : T.WeylGroup, g ∈ T.bruhatCell w := by
   obtain ⟨n, hn⟩ := T.exists_mem_doubleCoset g

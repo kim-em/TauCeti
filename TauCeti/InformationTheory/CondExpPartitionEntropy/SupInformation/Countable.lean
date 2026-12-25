@@ -10,39 +10,45 @@ public import TauCeti.InformationTheory.PartitionEntropy
 import TauCeti.Analysis.SpecialFunctions.Exp.ENNReal.Geometric
 import TauCeti.MeasureTheory.Integral.Lebesgue.Encard
 import TauCeti.Probability.Martingale.MaximalInequality.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chung's maximal inequality for countable labels
 
-Let `a : X → ι` be a label with countably many values and measurable atoms on a probability
-space, and let `ℱ` be a filtration. On the atom `a ⁻¹' {i}`, the conditional information given
-`ℱ n` exceeds `λ` only where the conditional probability of that atom drops below `exp (-λ)`, and
-by the maximal inequality for conditional probabilities
-(`TauCeti.measure_inter_setOf_exists_condExp_indicator_lt_le`) this happens at some time on a
-subset of the atom of measure at most `min (μ (a ⁻¹' {i})) (exp (-λ))`. Summing these tails over
-`λ ∈ ℕ` bounds the lower integral of the supremum of the conditional informations over the atom by
-`-p log p + C p`, where `p = μ (a ⁻¹' {i})` and `C = 1 + (1 - exp (-1))⁻¹`
-(`TauCeti.tsum_min_exp_neg_pow_le`). Summing over the atoms gives Chung's bound
+Let $`a : X \to \iota` be a label with countably many values and measurable atoms on a probability
+space, and let $`\mathcal{F}` be a filtration. On the atom {forward_lean}`a ⁻¹' {i}`, the
+conditional information given $`\mathcal{F} n` exceeds $`\lambda` only where the conditional
+probability of that atom drops below $`\exp(-\lambda)`, and by the maximal inequality for
+conditional probabilities ({name}`TauCeti.measure_inter_setOf_exists_condExp_indicator_lt_le`) this
+happens at some time on a subset of the atom of measure at most
+$`\min(\mu(a^{-1}(\{i\})), \exp(-\lambda))`. Summing these tails over $`\lambda \in \mathbb{N}`
+bounds the lower integral of the supremum of the conditional informations over the atom by
+$`-p \log p + C p`, where $`p = \mu(a^{-1}(\{i\}))` and $`C = 1 + (1 - \exp (-1))^{-1}`
+({name}`TauCeti.tsum_min_exp_neg_pow_le`). Summing over the atoms gives Chung's bound
 
-`∫⁻ x, ⨆ n, I(a | ℱ n)(x) ∂μ ≤ H_μ(a) + C`
+$`\int^{-} \sup_n I(a \mid \mathcal{F} n)(x) \, d\mu(x) \le H_\mu(a) + C`
 
-(`TauCeti.lintegral_iSup_condInformation_le_countablePartitionEntropy_add`). For a label of finite
-entropy the supremum therefore has finite lower integral, so it is integrable and dominates every
-conditional information (`TauCeti.integrable_toReal_iSup_condInformation`,
-`TauCeti.ae_norm_toReal_condInformation_le_iSup`), the domination needed by the martingale proof
-of the Shannon–McMillan–Breiman theorem for countable labels. For finite labels the uniform bound
-of `TauCeti.lintegral_iSup_condInformation_le` needs no entropy hypothesis.
+({forward}`TauCeti.lintegral_iSup_condInformation_le_countablePartitionEntropy_add`). For a label of
+finite entropy the supremum therefore has finite lower integral, so it is integrable and dominates
+every conditional information
+({name (scope := "TauCeti.InformationTheory.CondExpPartitionEntropy.Information")}`TauCeti.integrable_toReal_iSup_condInformation`,
+{name (scope := "TauCeti.InformationTheory.CondExpPartitionEntropy.Information")}`TauCeti.ae_norm_toReal_condInformation_le_iSup`),
+the domination needed by the martingale proof of the Shannon–McMillan–Breiman theorem for countable
+labels. For finite labels the uniform bound of {name}`TauCeti.lintegral_iSup_condInformation_le`
+needs no entropy hypothesis.
 
 ## Main results
 
-* `TauCeti.lintegral_iSup_condInformation_le_countablePartitionEntropy_add`: Chung's maximal
-  inequality.
-* `TauCeti.lintegral_iSup_condInformation_lt_top_of_countablePartitionEntropy_ne_top`: for a
-  label of finite entropy the supremum has finite lower integral.
+* {forward}`TauCeti.lintegral_iSup_condInformation_le_countablePartitionEntropy_add`: Chung's
+  maximal inequality.
+* {forward}`TauCeti.lintegral_iSup_condInformation_lt_top_of_countablePartitionEntropy_ne_top`: for
+  a label of finite entropy the supremum has finite lower integral.
 
 ## References
 
-* K. L. Chung, *A note on the ergodic theorem of information theory*, Ann. Math. Statist. 32
+* K. L. Chung, _A note on the ergodic theorem of information theory_, Ann. Math. Statist. 32
   (1961), 612–614, the maximal lemma.
 -/
 
@@ -55,10 +61,10 @@ namespace TauCeti
 
 variable {X ι : Type*} {mX : MeasurableSpace X} {μ : Measure X}
 
-/-- **Chung's maximal inequality.** For a label `a` with countably many values and measurable
-atoms on a probability space and a filtration `ℱ`, the supremum over `n` of the conditional
-information given `ℱ n` has lower integral at most `H_μ(a) + 1 + (1 - exp (-1))⁻¹`. No
-measurability of the supremum is claimed or needed. -/
+/-- *Chung's maximal inequality.* For a label {lean}`a` with countably many values and measurable
+atoms on a probability space and a filtration {lean}`ℱ`, the supremum over $`n` of the conditional
+information given $`\mathcal{F} n` has lower integral at most
+$`H_{\mu}(a) + 1 + (1 - \exp (-1))^{-1}`. No measurability of the supremum is claimed or needed. -/
 theorem lintegral_iSup_condInformation_le_countablePartitionEntropy_add [IsProbabilityMeasure μ]
     [Countable ι] {a : X → ι} (ha : ∀ i, MeasurableSet (a ⁻¹' {i})) (ℱ : Filtration ℕ mX) :
     ∫⁻ x, ⨆ n, condInformation μ (ℱ n) a x ∂μ ≤

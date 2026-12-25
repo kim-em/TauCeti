@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.InformationTheory.Coding.EuclideanDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Repetition and single-parity-check codes
@@ -13,16 +16,16 @@ public import TauCeti.InformationTheory.Coding.EuclideanDual
 The repetition code consists of constant words, and the single-parity-check code consists of
 words whose coordinate sum is zero. They are Euclidean duals. A positive-length repetition
 code has as many words as its alphabet; at length zero it has only one word.
-Over a finite field with `q` elements, the parity-check code has `q^(n - 1)` words at length `n`,
+Over a finite field with $`q` elements, the parity-check code has $`q^{n - 1}` words at length $`n`,
 including length zero, where the natural-number subtraction gives exponent zero. Over any
-division ring it has dimension `n - 1`.
+division ring it has dimension $`n - 1`.
 
 Their weight enumerators are computed in
-`TauCeti.InformationTheory.Coding.Elementary.WeightEnumerator`.
+{module -checked}`TauCeti.InformationTheory.Coding.Elementary.WeightEnumerator`.
 
 ## References
 
-W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University
+W. C. Huffman and V. Pless, _Fundamentals of Error-Correcting Codes_, Cambridge University
 Press (2003), §§1.2–1.4.
 -/
 
@@ -61,7 +64,8 @@ theorem single_sub_single_mem_singleParityCheckCode [Ring R] [Fintype ι] [Decid
   simp [mem_singleParityCheckCode, sum_sub_distrib]
 
 /-- With at most one coordinate, the single-parity-check code is zero. Lower priority lets
-`singleParityCheckCode_eq_top_of_isEmpty` retain the normal form for an empty index type. -/
+{forward}`singleParityCheckCode_eq_top_of_isEmpty` retain the normal form for an empty index type.
+-/
 @[simp low]
 theorem singleParityCheckCode_eq_bot_of_subsingleton [Semiring R] [Fintype ι] [Subsingleton ι] :
     singleParityCheckCode R ι = ⊥ := by
@@ -116,7 +120,7 @@ theorem natCard_repetitionCode [Semiring R] [Nonempty ι] :
   unfold repetitionCode
   exact Nat.card_range_of_injective (Function.const_injective (α := ι) (β := R))
 
-/-- Over a finite field, the parity-check code has `q^(n - 1)` words, including at length zero. -/
+/-- Over a finite field, the parity-check code has $`q^{n - 1}` words, including at length zero. -/
 @[simp↓]
 theorem natCard_singleParityCheckCode [Field R] [Finite R] [Fintype ι] :
     Nat.card (singleParityCheckCode R ι) = Nat.card R ^ (Fintype.card ι - 1) := by
@@ -128,7 +132,7 @@ theorem natCard_singleParityCheckCode [Field R] [Finite R] [Fintype ι] :
     simpa only [natCard_repetitionCode, euclideanDual_repetitionCode] using
       Submodule.natCard_mul_natCard_euclideanDual (repetitionCode R ι)
 
-/-- Over a division ring, the parity-check code has dimension `n - 1` at length `n`, including at
+/-- Over a division ring, the parity-check code has dimension $`n - 1` at length $`n`, including at
 length zero, where the natural-number subtraction gives dimension zero. -/
 @[simp]
 theorem finrank_singleParityCheckCode [DivisionRing R] [Fintype ι] :

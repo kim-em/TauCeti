@@ -8,6 +8,8 @@ module
 public import TauCeti.InformationTheory.Coding.Semilinear.Basic
 public import TauCeti.InformationTheory.Coding.Weight.Enumerator
 
+set_option doc.verso true
+
 /-!
 # Weight enumerators of semilinearly equivalent codes
 
@@ -15,7 +17,7 @@ Semilinearly equivalent codes have the same weight distribution, homogeneous wei
 and one-variable weight polynomial. These invariants allow comparison of codes after uniform
 alphabet conjugation, coordinate scaling, and relabelling.
 
-The conventions follow Huffman and Pless, *Fundamentals of Error-Correcting Codes*, §1.7.
+The conventions follow Huffman and Pless, _Fundamentals of Error-Correcting Codes_, §1.7.
 -/
 
 public section

@@ -10,15 +10,17 @@ public import TauCeti.InformationTheory.Coding.Weight.Enumerator
 
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Hexacode weights
 
 Exact enumeration of the 64 messages gives the hexacode weight distribution:
 one word of weight zero, 45 of weight four, and 18 of weight six. Consequently its
-minimum distance is four and its homogeneous enumerator is `X⁶ + 45X²Y⁴ + 18Y⁶`.
+minimum distance is four and its homogeneous enumerator is $`X^6 + 45X^2Y^4 + 18Y^6`.
 
-The calculations use the alphabet labelling `0, 1, ω, ω²` in any field of four elements.
-The reference is Huffman and Pless, *Fundamentals of Error-Correcting Codes*,
+The calculations use the alphabet labelling $`0, 1, \omega, \omega^2` in any field of four elements.
+The reference is Huffman and Pless, _Fundamentals of Error-Correcting Codes_,
 Example 1.3.4.
 -/
 

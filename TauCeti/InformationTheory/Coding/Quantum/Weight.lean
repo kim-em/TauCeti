@@ -8,29 +8,33 @@ module
 public import Mathlib.InformationTheory.Hamming
 public import TauCeti.InformationTheory.Coding.Quantum.Pauli
 import TauCeti.InformationTheory.Hamming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight of a Pauli operator
 
-The weight of the Pauli operator `X(a) Z(b)` on qubits indexed by `ι` is the number of qubits `i`
-with `a i ≠ 0` or `b i ≠ 0`, the qubits on which it does not act as the identity. It is the
-Hamming weight of the word `i ↦ (a i, b i)` over the alphabet `ZMod 2 × ZMod 2`, not the sum of
-the Hamming weights of `a` and `b`: on one qubit, `X(1) Z(1)` has weight `1`.
+The weight of the Pauli operator $`X(a) Z(b)` on qubits indexed by $`\iota` is the number of qubits
+$`i` with $`a i \ne 0` or $`b i \ne 0`, the qubits on which it does not act as the identity. It is
+the Hamming weight of the word $`i \mapsto (a i, b i)` over the alphabet {lean}`ZMod 2 × ZMod 2`,
+not the sum of the Hamming weights of $`a` and $`b`: on one qubit, $`X(1) Z(1)` has weight $`1`.
 
 ## Main definitions
 
-* `TauCeti.pauliWeight a b`: the weight of `X(a) Z(b)`.
+* {forward}`TauCeti.pauliWeight` applied to $`a` and $`b`: the weight of $`X(a) Z(b)`.
 
 ## Main statements
 
-* `TauCeti.pauliWeight_eq_hammingNorm`: the weight is the Hamming weight of `i ↦ (a i, b i)`.
-* `TauCeti.pauliWeight_eq_zero_iff`, `TauCeti.pauliWeight_le_card`: the weight is zero exactly for
-  the identity, and is at most the number of qubits.
-* `TauCeti.pauliWeight_add_le`: the weight of `X(a + a') Z(b + b')`, which is the product of
-  `X(a) Z(b)` and `X(a') Z(b')` up to a sign, is at most the sum of their weights.
-* `TauCeti.exists_pauliOp_eq_smul_mul_of_pauliWeight_le_add`: a Pauli operator of weight at most
-  `t₁ + t₂` is, up to a sign, the product of one of weight at most `t₁` and one of weight at most
-  `t₂`.
+* {forward}`TauCeti.pauliWeight_eq_hammingNorm`: the weight is the Hamming weight of
+  $`i \mapsto (a i, b i)`.
+* {forward}`TauCeti.pauliWeight_eq_zero_iff`, {forward}`TauCeti.pauliWeight_le_card`: the weight is
+  zero exactly for the identity, and is at most the number of qubits.
+* {forward}`TauCeti.pauliWeight_add_le`: the weight of $`X(a + a') Z(b + b')`, which is the product
+  of $`X(a) Z(b)` and $`X(a') Z(b')` up to a sign, is at most the sum of their weights.
+* {forward}`TauCeti.exists_pauliOp_eq_smul_mul_of_pauliWeight_le_add`: a Pauli operator of weight at
+  most $`t_1 + t_2` is, up to a sign, the product of one of weight at most $`t_1` and one of weight
+  at most $`t_2`.
 
 ## References
 
@@ -46,28 +50,28 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The weight of the Pauli operator `X(a) Z(b)`: the number of qubits `i` with `a i ≠ 0` or
-`b i ≠ 0`. -/
+/-- The weight of the Pauli operator $`X(a) Z(b)`: the number of qubits $`i` with $`a i \ne 0` or
+$`b i \ne 0`. -/
 def pauliWeight (a b : ι → ZMod 2) : ℕ :=
   (Finset.univ.filter fun i ↦ a i ≠ 0 ∨ b i ≠ 0).card
 
-/-- The defining formula of `TauCeti.pauliWeight`. -/
+/-- The defining formula of {name}`TauCeti.pauliWeight`. -/
 theorem pauliWeight_def (a b : ι → ZMod 2) :
     pauliWeight a b = (Finset.univ.filter fun i ↦ a i ≠ 0 ∨ b i ≠ 0).card := by
   rw [pauliWeight]
 
-/-- The weight of `X(a) Z(b)` is the Hamming weight of the word `i ↦ (a i, b i)`. -/
+/-- The weight of $`X(a) Z(b)` is the Hamming weight of the word $`i \mapsto (a i, b i)`. -/
 theorem pauliWeight_eq_hammingNorm (a b : ι → ZMod 2) :
     pauliWeight a b = hammingNorm fun i ↦ (a i, b i) := by
   simp only [pauliWeight_def, hammingNorm, ne_eq, Prod.mk_eq_zero, not_and_or]
 
-/-- The weight of `X(a) Z(b)` is zero exactly when `a = 0` and `b = 0`. -/
+/-- The weight of $`X(a) Z(b)` is zero exactly when $`a = 0` and $`b = 0`. -/
 @[simp]
 theorem pauliWeight_eq_zero_iff {a b : ι → ZMod 2} : pauliWeight a b = 0 ↔ a = 0 ∧ b = 0 := by
   rw [pauliWeight_eq_hammingNorm, hammingNorm_eq_zero]
   simp [funext_iff, forall_and]
 
-/-- The identity `X(0) Z(0)` has weight zero. -/
+/-- The identity $`X(0) Z(0)` has weight zero. -/
 theorem pauliWeight_zero_zero : pauliWeight (0 : ι → ZMod 2) 0 = 0 :=
   pauliWeight_eq_zero_iff.2 ⟨rfl, rfl⟩
 
@@ -76,38 +80,39 @@ theorem pauliWeight_le_card (a b : ι → ZMod 2) : pauliWeight a b ≤ Fintype.
   rw [pauliWeight_eq_hammingNorm]
   exact hammingNorm_le_card_fintype
 
-/-- The weight of the pure X operator `X(a) Z(0)` is the Hamming weight of `a`. -/
+/-- The weight of the pure X operator $`X(a) Z(0)` is the Hamming weight of {lean}`a`. -/
 @[simp]
 theorem pauliWeight_zero_right (a : ι → ZMod 2) : pauliWeight a 0 = hammingNorm a := by
   simp [pauliWeight_def, hammingNorm]
 
-/-- The weight of the pure Z operator `X(0) Z(b)` is the Hamming weight of `b`. -/
+/-- The weight of the pure Z operator $`X(0) Z(b)` is the Hamming weight of {lean}`b`. -/
 @[simp]
 theorem pauliWeight_zero_left (b : ι → ZMod 2) : pauliWeight 0 b = hammingNorm b := by
   simp [pauliWeight_def, hammingNorm]
 
-/-- The Hamming weight of `a` is at most the weight of `X(a) Z(b)`. -/
+/-- The Hamming weight of {lean}`a` is at most the weight of $`X(a) Z(b)`. -/
 theorem hammingNorm_le_pauliWeight_left (a b : ι → ZMod 2) :
     hammingNorm a ≤ pauliWeight a b := by
   rw [pauliWeight_def, hammingNorm]
   exact Finset.card_le_card (Finset.monotone_filter_right _ fun _ _ ↦ Or.inl)
 
-/-- The Hamming weight of `b` is at most the weight of `X(a) Z(b)`. -/
+/-- The Hamming weight of {lean}`b` is at most the weight of $`X(a) Z(b)`. -/
 theorem hammingNorm_le_pauliWeight_right (a b : ι → ZMod 2) :
     hammingNorm b ≤ pauliWeight a b := by
   rw [pauliWeight_def, hammingNorm]
   exact Finset.card_le_card (Finset.monotone_filter_right _ fun _ _ ↦ Or.inr)
 
-/-- The weight of `X(a + a') Z(b + b')` is at most the sum of the weights of `X(a) Z(b)` and
-`X(a') Z(b')`. By `TauCeti.pauliOp_mul_pauliOp`, `X(a + a') Z(b + b')` is the product of these
-two operators up to a sign, so this bounds the weight of the product. -/
+/-- The weight of $`X(a + a') Z(b + b')` is at most the sum of the weights of $`X(a) Z(b)` and
+$`X(a') Z(b')`. By {name}`TauCeti.pauliOp_mul_pauliOp`, $`X(a + a') Z(b + b')` is the product of
+these two operators up to a sign, so this bounds the weight of the product. -/
 theorem pauliWeight_add_le (a b a' b' : ι → ZMod 2) :
     pauliWeight (a + a') (b + b') ≤ pauliWeight a b + pauliWeight a' b' := by
   simpa only [pauliWeight_eq_hammingNorm, Pi.add_def, Prod.mk_add_mk] using
     hammingNorm_add_le (fun i ↦ (a i, b i)) fun i ↦ (a' i, b' i)
 
-/-- If the weight of `X(a) Z(b)` is at most `t₁ + t₂`, then `a = a₁ + a₂` and `b = b₁ + b₂` with
-`X(a₁) Z(b₁)` of weight at most `t₁` and `X(a₂) Z(b₂)` of weight at most `t₂`. -/
+/-- If the weight of $`X(a) Z(b)` is at most $`t_1 + t_2`, then $`a = a_1 + a_2` and
+$`b = b_1 + b_2` with $`X(a_1) Z(b_1)` of weight at most {lean}`t₁` and $`X(a_2) Z(b_2)` of weight
+at most {lean}`t₂`. -/
 theorem exists_add_eq_and_pauliWeight_le_of_pauliWeight_le_add {a b : ι → ZMod 2} {t₁ t₂ : ℕ}
     (h : pauliWeight a b ≤ t₁ + t₂) :
     ∃ a₁ b₁ a₂ b₂ : ι → ZMod 2, a₁ + a₂ = a ∧ b₁ + b₂ = b ∧
@@ -121,8 +126,8 @@ theorem exists_add_eq_and_pauliWeight_le_of_pauliWeight_le_add {a b : ι → ZMo
   · simpa only [pauliWeight_eq_hammingNorm, Prod.mk.eta] using hy
   · simpa only [pauliWeight_eq_hammingNorm, Prod.mk.eta] using hz
 
-/-- A Pauli operator of weight at most `t₁ + t₂` is, up to a sign, the product of a Pauli operator
-of weight at most `t₁` and a Pauli operator of weight at most `t₂`. -/
+/-- A Pauli operator of weight at most $`t_1 + t_2` is, up to a sign, the product of a Pauli
+operator of weight at most {lean}`t₁` and a Pauli operator of weight at most {lean}`t₂`. -/
 theorem exists_pauliOp_eq_smul_mul_of_pauliWeight_le_add [DecidableEq ι] {a b : ι → ZMod 2}
     {t₁ t₂ : ℕ} (h : pauliWeight a b ≤ t₁ + t₂) :
     ∃ a₁ b₁ a₂ b₂ : ι → ZMod 2, pauliWeight a₁ b₁ ≤ t₁ ∧ pauliWeight a₂ b₂ ≤ t₂ ∧

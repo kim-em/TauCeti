@@ -8,50 +8,60 @@ module
 public import TauCeti.GroupTheory.TitsSystem.Length
 public import TauCeti.GroupTheory.TitsSystem.Bruhat.Subword
 public import TauCeti.GroupTheory.TitsSystem.Bruhat.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bruhat cell multiplication and the length function
 
-Let `(B, N)` be a Tits system with Weyl group `W` and length function `ℓ`, the word length with
-respect to the simple reflections. The rank-one multiplication law leaves two possibilities for the
-product of a simple cell with an arbitrary cell:
+Let $`(B, N)` be a Tits system with Weyl group $`W` and length function $`\mathcal{l}`, the word
+length with respect to the simple reflections. The rank-one multiplication law leaves two
+possibilities for the product of a simple cell with an arbitrary cell:
 
-```text
+```
 (B s B)(B w B) = B (s w) B    or    (B s B)(B w B) = B (s w) B ∪ B w B.
 ```
 
 This file decides between them by the length function: the first alternative holds exactly when
-`ℓ (s w) > ℓ w`, the second exactly when `ℓ (s w) < ℓ w` (Bourbaki, Chapter IV, §2, no. 4,
-Theorem 2). Multiplication of Bruhat cells by simple cells is thereby governed entirely by the
+$`\ell(sw) > \ell(w)`, the second exactly when $`\ell(sw) < \ell(w)` (Bourbaki, Chapter IV, §2, no.
+4, Theorem 2). Multiplication of Bruhat cells by simple cells is thereby governed entirely by the
 length function on the Weyl group, which is the input for the exchange condition in
-`TauCeti.GroupTheory.TitsSystem.Bruhat.Exchange`.
+{module -checked}`TauCeti.GroupTheory.TitsSystem.Bruhat.Exchange`.
 
 Conversely the cells control the length: since one of the two alternatives always holds, a simple
-reflection never preserves the length, `ℓ (s w) = ℓ w ± 1`.
+reflection never preserves the length, $`\ell(sw) = \ell(w) \pm 1`.
 
-Every statement has a `_right` variant for multiplication by a simple cell on the right, because
-inversion carries the cell at `w` to the cell at `w⁻¹` and preserves the length.
+Every statement has a {lit}`_right` variant for multiplication by a simple cell on the right,
+because inversion carries the cell at $`w` to the cell at $`w^{-1}` and preserves the length.
 
 ## Main declarations
 
-* `TauCeti.TitsSystem.bruhatCell_mul_eq_of_wordLength_le`: **length-increasing multiplication**,
-  `(B s B)(B w B) = B (s w) B` when `ℓ w ≤ ℓ (s w)`.
-* `TauCeti.TitsSystem.bruhatCell_mul_eq_union_of_wordLength_lt`: **length-decreasing
-  multiplication**, `(B s B)(B w B) = B (s w) B ∪ B w B` when `ℓ (s w) < ℓ w`.
-* `TauCeti.TitsSystem.wordLength_simple_mul_ne` and `TauCeti.TitsSystem.wordLength_simple_mul`:
-  a simple reflection changes the length by exactly one.
-* `TauCeti.TitsSystem.wordLength_simple_mul_simple_of_ne`: the product of two distinct simple
-  reflections has length two.
-* `TauCeti.TitsSystem.bruhatCell_mul_eq_iff_wordLength_lt` and
-  `TauCeti.TitsSystem.bruhatCell_mul_eq_union_iff_wordLength_lt`: the two alternatives of the
-  rank-one law are characterized by the length function.
-* The `_right` variants of the above, for multiplication by a simple cell on the right.
+* {forward}`TauCeti.TitsSystem.bruhatCell_mul_eq_of_wordLength_le`: *length-increasing
+  multiplication*, $`(BsB)(BwB) = B(sw)B` when $`\ell(w) \le \ell(sw)`.
+* {forward}`TauCeti.TitsSystem.bruhatCell_mul_eq_union_of_wordLength_lt`: *length-decreasing
+  multiplication*, $`(BsB)(BwB) = B(sw)B \cup BwB` when $`\ell(sw) < \ell(w)`.
+* {forward}`TauCeti.TitsSystem.wordLength_simple_mul_ne` and
+  {forward}`TauCeti.TitsSystem.wordLength_simple_mul`: a simple reflection changes the length by
+  exactly one.
+* {forward}`TauCeti.TitsSystem.wordLength_simple_mul_simple_of_ne`: the product of two distinct
+  simple reflections has length two.
+* {forward}`TauCeti.TitsSystem.bruhatCell_mul_eq_iff_wordLength_lt` and
+  {forward}`TauCeti.TitsSystem.bruhatCell_mul_eq_union_iff_wordLength_lt`: the two alternatives of
+  the rank-one law are characterized by the length function.
+* {forward}`TauCeti.TitsSystem.bruhatCell_mul_eq_of_wordLength_le_right`,
+  {forward}`TauCeti.TitsSystem.bruhatCell_mul_eq_union_of_wordLength_lt_right`,
+  {forward}`TauCeti.TitsSystem.wordLength_mul_simple_ne`,
+  {forward}`TauCeti.TitsSystem.wordLength_mul_simple`,
+  {forward}`TauCeti.TitsSystem.bruhatCell_mul_eq_iff_wordLength_lt_right` and
+  {forward}`TauCeti.TitsSystem.bruhatCell_mul_eq_union_iff_wordLength_lt_right`: the variants of
+  the above for multiplication by a simple cell on the right.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter IV, §2, no. 4, Theorem 2.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Section 29.3.
-* T. A. Springer, *Linear Algebraic Groups*, second edition (1998), Section 8.3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter IV, §2, no. 4, Theorem 2.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Section 29.3.
+* T. A. Springer, _Linear Algebraic Groups_, second edition (1998), Section 8.3.
 -/
 
 public section
@@ -68,7 +78,7 @@ local prefix:100 "ℓ " => T.simpleGenerators.wordLength
 
 /-! ### The rank-one law decided by the length function -/
 
-/-- **Length-increasing multiplication.** If `ℓ w ≤ ℓ (s w)`, then `(B s B)(B w B) = B (s w) B`. -/
+/-- *Length-increasing multiplication.* If $`\ell(w) \le \ell(sw)`, then $`(BsB)(BwB) = B(sw)B`. -/
 @[simp]
 theorem bruhatCell_mul_eq_of_wordLength_le {s : T.WeylGroup} (hs : s ∈ T.simple)
     {w : T.WeylGroup} (hw : ℓ w ≤ ℓ (s * w)) :
@@ -125,8 +135,8 @@ theorem bruhatCell_mul_eq_of_wordLength_le {s : T.WeylGroup} (hs : s ∈ T.simpl
       rw [h2] at hw
       omega
 
-/-- **Length-decreasing multiplication.** If `ℓ (s w) < ℓ w`, then
-`(B s B)(B w B) = B (s w) B ∪ B w B`. -/
+/-- *Length-decreasing multiplication.* If $`\ell(sw) < \ell(w)`, then
+$`(BsB)(BwB) = B(sw)B \cup BwB`. -/
 @[simp]
 theorem bruhatCell_mul_eq_union_of_wordLength_lt {s : T.WeylGroup} (hs : s ∈ T.simple)
     {w : T.WeylGroup} (hw : ℓ (s * w) < ℓ w) :
@@ -179,8 +189,8 @@ theorem wordLength_simple_mul_simple_of_ne {s t : T.WeylGroup} (hs : s ∈ T.sim
     rw [T.wordLength_simple ht, Nat.add_eq_right, Group.Generators.wordLength_eq_zero_iff] at h
     exact absurd ((eq_inv_of_mul_eq_one_left h).trans (T.inv_simple ht)) hst
 
-/-- The two alternatives of the rank-one law are decided by the length: `(B s B)(B w B)` is the
-single cell `B (s w) B` exactly when `s` increases the length of `w`. -/
+/-- The two alternatives of the rank-one law are decided by the length: $`(BsB)(BwB)` is the
+single cell $`B(sw)B` exactly when {lean}`s` increases the length of {lean}`w`. -/
 @[simp]
 theorem bruhatCell_mul_eq_iff_wordLength_lt {s : T.WeylGroup} (hs : s ∈ T.simple)
     (w : T.WeylGroup) :
@@ -194,8 +204,8 @@ theorem bruhatCell_mul_eq_iff_wordLength_lt {s : T.WeylGroup} (hs : s ∈ T.simp
   have h3 : T.bruhatCell w ⊆ T.bruhatCell (s * w) := h2 ▸ Set.subset_union_right
   exact T.simple_ne_one hs (by simpa using T.bruhatCell_subset_iff.mp h3)
 
-/-- The two alternatives of the rank-one law are decided by the length: `(B s B)(B w B)` is the
-union `B (s w) B ∪ B w B` exactly when `s` decreases the length of `w`. -/
+/-- The two alternatives of the rank-one law are decided by the length: $`(BsB)(BwB)` is the
+union $`B(sw)B \cup BwB` exactly when {lean}`s` decreases the length of {lean}`w`. -/
 @[simp]
 theorem bruhatCell_mul_eq_union_iff_wordLength_lt {s : T.WeylGroup} (hs : s ∈ T.simple)
     (w : T.WeylGroup) :
@@ -225,8 +235,8 @@ theorem wordLength_mul_simple (w : T.WeylGroup) {s : T.WeylGroup} (hs : s ∈ T.
     ← Group.Generators.wordLength_inv _ w]
   exact T.wordLength_simple_mul hs w⁻¹
 
-/-- **Length-increasing multiplication on the right.** If `ℓ w ≤ ℓ (w s)`, then
-`(B w B)(B s B) = B (w s) B`. -/
+/-- *Length-increasing multiplication on the right.* If $`\ell(w) \le \ell(ws)`, then
+$`(BwB)(BsB) = B(ws)B`. -/
 @[simp]
 theorem bruhatCell_mul_eq_of_wordLength_le_right (w : T.WeylGroup) {s : T.WeylGroup}
     (hs : s ∈ T.simple) (hw : ℓ w ≤ ℓ (w * s)) :
@@ -237,8 +247,8 @@ theorem bruhatCell_mul_eq_of_wordLength_le_right (w : T.WeylGroup) {s : T.WeylGr
   have h := congrArg Inv.inv (T.bruhatCell_mul_eq_of_wordLength_le hs hw')
   simpa only [mul_inv_rev, inv_bruhatCell, inv_inv, T.inv_simple hs] using h
 
-/-- **Length-decreasing multiplication on the right.** If `ℓ (w s) < ℓ w`, then
-`(B w B)(B s B) = B (w s) B ∪ B w B`. -/
+/-- *Length-decreasing multiplication on the right.* If $`\ell(ws) < \ell(w)`, then
+$`(BwB)(BsB) = B(ws)B \cup BwB`. -/
 @[simp]
 theorem bruhatCell_mul_eq_union_of_wordLength_lt_right (w : T.WeylGroup) {s : T.WeylGroup}
     (hs : s ∈ T.simple) (hw : ℓ (w * s) < ℓ w) :
@@ -249,8 +259,8 @@ theorem bruhatCell_mul_eq_union_of_wordLength_lt_right (w : T.WeylGroup) {s : T.
   have h := congrArg Inv.inv (T.bruhatCell_mul_eq_union_of_wordLength_lt hs hw')
   simpa only [mul_inv_rev, inv_bruhatCell, inv_inv, T.inv_simple hs, Set.union_inv] using h
 
-/-- On the right, `(B w B)(B s B)` is the single cell `B (w s) B` exactly when `s` increases the
-length of `w`. -/
+/-- On the right, $`(BwB)(BsB)` is the single cell $`B(ws)B` exactly when {lean}`s` increases
+the length of {lean}`w`. -/
 @[simp]
 theorem bruhatCell_mul_eq_iff_wordLength_lt_right (w : T.WeylGroup) {s : T.WeylGroup}
     (hs : s ∈ T.simple) :
@@ -264,8 +274,8 @@ theorem bruhatCell_mul_eq_iff_wordLength_lt_right (w : T.WeylGroup) {s : T.WeylG
   have h3 : T.bruhatCell w ⊆ T.bruhatCell (w * s) := h2 ▸ Set.subset_union_right
   exact T.simple_ne_one hs (by simpa using T.bruhatCell_subset_iff.mp h3)
 
-/-- On the right, `(B w B)(B s B)` is the union `B (w s) B ∪ B w B` exactly when `s` decreases the
-length of `w`. -/
+/-- On the right, $`(BwB)(BsB)` is the union $`B(ws)B \cup BwB` exactly when {lean}`s` decreases
+the length of {lean}`w`. -/
 @[simp]
 theorem bruhatCell_mul_eq_union_iff_wordLength_lt_right (w : T.WeylGroup) {s : T.WeylGroup}
     (hs : s ∈ T.simple) :

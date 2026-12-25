@@ -9,47 +9,57 @@ public import TauCeti.InformationTheory.Coding.Additive.Equivalence
 public import TauCeti.InformationTheory.Coding.Binary.Golay.Basic
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sextets of the extended binary Golay code
 
-A *sextet* of the extended binary Golay code is a partition of the twenty-four coordinates into
-six *tetrads*, sets of four coordinates, such that the union of any two of them is an octad, the
+A _sextet_ of the extended binary Golay code is a partition of the twenty-four coordinates into
+six _tetrads_, sets of four coordinates, such that the union of any two of them is an octad, the
 support of a codeword of weight eight. Sextets are the cosets of the code of minimum weight four,
 and every set of four coordinates lies in exactly one of them; neither fact is proved here.
 
-A sextet is recorded by a labelling `τ : Fin 24 → Fin 6` of the coordinates by their tetrads, and
-`TauCeti.BinaryGolay.IsSextet τ` says that the six fibres of `τ` form a sextet. Two properties of
-sextets are what the constructions built on them use. Since the code is self-dual and contains
-the union of any two tetrads, a codeword meets all six tetrads in the same parity. And since the
-sum of two tetrads is a codeword, so is the union of any even number of tetrads.
+A sextet is recorded by a labelling $`\tau : \operatorname{Fin}(24) \to \operatorname{Fin}(6)` of
+the coordinates by their tetrads, and {forward_lean}`TauCeti.BinaryGolay.IsSextet τ` says that the
+six fibres of $`\tau` form a sextet. Two properties of sextets are what the constructions built on
+them use. Since the code is self-dual and contains the union of any two tetrads, a codeword meets
+all six tetrads in the same parity. And since the sum of two tetrads is a codeword, so is the union
+of any even number of tetrads.
 
 Conway's isometry of the Leech lattice attached to a sextet, defined in
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Sextet`, rests on these two properties.
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Sextet`, rests on these two
+properties.
 
 ## Main declarations
 
-* `TauCeti.BinaryGolay.IsSextet`: a labelling of the coordinates whose fibres form a sextet.
-* `TauCeti.BinaryGolay.IsSextet.sum_filter_eq`: a codeword meets all tetrads in the same parity.
-* `TauCeti.BinaryGolay.IsSextet.comp_mem_code`: a word constant on the tetrads, with values
+* {forward}`TauCeti.BinaryGolay.IsSextet`: a labelling of the coordinates whose fibres form a
+  sextet.
+* {forward}`TauCeti.BinaryGolay.IsSextet.sum_filter_eq`: a codeword meets all tetrads in the same
+  parity.
+* {forward}`TauCeti.BinaryGolay.IsSextet.comp_mem_code`: a word constant on the tetrads, with values
   summing to zero, is a codeword.
-* `TauCeti.BinaryGolay.IsSextet.sum_comp`: a function constant on the tetrads sums to four times
-  the sum of its six values.
-* `TauCeti.BinaryGolay.IsSextet.comp_symm`: a permutation automorphism of the code carries a
-  sextet to a sextet.
-* `TauCeti.BinaryGolay.IsSextet.perm_comp` and `TauCeti.BinaryGolay.isSextet_perm_comp_iff`:
-  renaming the six tetrads does not change whether a labelling is a sextet.
-* `TauCeti.BinaryGolay.instDecidableIsSextet`: whether a labelling is a sextet is decidable, by
-  the parity checks of `TauCeti.BinaryGolay.isSextet_iff_generator_mulVec_eq_zero`.
-* `TauCeti.BinaryGolay.standardSextet` and `TauCeti.BinaryGolay.isSextet_standardSextet`: the
-  sextet containing the tetrad `{0, 1, 2, 3}`.
-* `TauCeti.BinaryGolay.apply_eq_of_forall_mul_mem_code`: a binary word whose coordinatewise
+* {forward}`TauCeti.BinaryGolay.IsSextet.sum_comp`: a function constant on the tetrads sums to four
+  times the sum of its six values.
+* {forward}`TauCeti.BinaryGolay.IsSextet.comp_symm`: a permutation automorphism of the code carries
+  a sextet to a sextet.
+* {forward}`TauCeti.BinaryGolay.IsSextet.perm_comp` and
+  {forward}`TauCeti.BinaryGolay.isSextet_perm_comp_iff`: renaming the six tetrads does not change
+  whether a labelling is a sextet.
+* {forward}`TauCeti.BinaryGolay.instDecidableIsSextet`: whether a labelling is a sextet is
+  decidable, by the parity checks of
+  {forward}`TauCeti.BinaryGolay.isSextet_iff_generator_mulVec_eq_zero`.
+* {forward}`TauCeti.BinaryGolay.standardSextet` and
+  {forward}`TauCeti.BinaryGolay.isSextet_standardSextet`: the sextet containing the tetrad
+  {lean}`({0, 1, 2, 3} : Finset (Fin 24))`.
+* {forward}`TauCeti.BinaryGolay.apply_eq_of_forall_mul_mem_code`: a binary word whose coordinatewise
   product with every codeword is a codeword is constant.
 
 ## References
 
-* J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups*, Chapters 10 and 11.
-* R. A. Wilson, *The Finite Simple Groups*, §5.2.
+* J. H. Conway and N. J. A. Sloane, _Sphere Packings, Lattices and Groups_, Chapters 10 and 11.
+* R. A. Wilson, _The Finite Simple Groups_, §5.2.
 -/
 
 public section
@@ -58,8 +68,8 @@ namespace TauCeti.BinaryGolay
 
 open Finset Matrix
 
-/-- A labelling `τ` of the twenty-four coordinates by six labels is a **sextet** of the extended
-binary Golay code when each of its six fibres, the *tetrads*, has four elements and the union of
+/-- A labelling {lean}`τ` of the twenty-four coordinates by six labels is a *sextet* of the extended
+binary Golay code when each of its six fibres, the _tetrads_, has four elements and the union of
 any two distinct tetrads is the support of a codeword, necessarily an octad. -/
 structure IsSextet (τ : Fin 24 → Fin 6) : Prop where
   /-- Each tetrad has four elements. -/
@@ -72,8 +82,8 @@ namespace IsSextet
 
 variable {τ : Fin 24 → Fin 6}
 
-/-- **A Golay codeword meets the six tetrads of a sextet in the same parity**: the sums in `ZMod 2`
-of the coordinates of a codeword over any two tetrads are equal. -/
+/-- *A Golay codeword meets the six tetrads of a sextet in the same parity*: the sums in
+{lean}`ZMod 2` of the coordinates of a codeword over any two tetrads are equal. -/
 theorem sum_filter_eq (hτ : IsSextet τ) {c : Fin 24 → ZMod 2} (hc : c ∈ code) (k l : Fin 6) :
     ∑ i with τ i = k, c i = ∑ i with τ i = l, c i := by
   obtain rfl | hkl := eq_or_ne k l
@@ -87,7 +97,7 @@ theorem sum_filter_eq (hτ : IsSextet τ) {c : Fin 24 → ZMod 2} (hc : c ∈ co
   simp only [mul_ite, mul_one, mul_zero] at h
   rwa [← sum_filter, filter_or, sum_union hdisj, CharTwo.add_eq_zero] at h
 
-/-- **The union of an even number of tetrads of a sextet is a Golay codeword**: a binary word
+/-- *The union of an even number of tetrads of a sextet is a Golay codeword*: a binary word
 which is constant on the tetrads, with values summing to zero, lies in the code. -/
 theorem comp_mem_code (hτ : IsSextet τ) {a : Fin 6 → ZMod 2} (ha : ∑ k, a k = 0) :
     a ∘ τ ∈ code := by
@@ -120,8 +130,8 @@ theorem comp_symm (hτ : IsSextet τ) {σ : Equiv.Perm (Fin 24)}
   ite_mem_code k l hkl :=
     AdditiveCode.comp_symm_mem_of_mem_permutationAut hσ (hτ.ite_mem_code k l hkl)
 
-/-- Renaming the six tetrads of a sextet gives a sextet: the labelling `ρ ∘ τ` has the same
-fibres as `τ`, with the fibre of `k` now labelled `ρ k`. -/
+/-- Renaming the six tetrads of a sextet gives a sextet: the labelling $`\rho \circ \tau` has the
+same fibres as {lean}`τ`, with the fibre of $`k` now labelled $`\rho k`. -/
 theorem perm_comp (hτ : IsSextet τ) (ρ : Equiv.Perm (Fin 6)) : IsSextet (ρ ∘ τ) where
   card_filter_eq k := by
     simpa only [Function.comp_apply, Equiv.eq_symm_apply] using hτ.card_filter_eq (ρ.symm k)
@@ -160,8 +170,9 @@ theorem apply_eq_of_mul_ite_mem_code (hτ : IsSextet τ) {w : Fin 24 → ZMod 2}
 
 end IsSextet
 
-/-- Whether a labelling is a sextet does not depend on the names of its six tetrads: `ρ ∘ τ` is a
-sextet exactly when `τ` is, for every permutation `ρ` of the labels. -/
+/-- Whether a labelling is a sextet does not depend on the names of its six tetrads:
+$`\rho \circ \tau` is a sextet exactly when {lean}`τ` is, for every permutation {lean}`ρ` of the
+labels. -/
 @[simp]
 theorem isSextet_perm_comp_iff {τ : Fin 24 → Fin 6} (ρ : Equiv.Perm (Fin 6)) :
     IsSextet (ρ ∘ τ) ↔ IsSextet τ := by
@@ -170,7 +181,8 @@ theorem isSextet_perm_comp_iff {τ : Fin 24 → Fin 6} (ρ : Equiv.Perm (Fin 6))
   rwa [← Function.comp_assoc, Equiv.symm_comp_self, Function.id_comp] at h'
 
 /-- A labelling is a sextet exactly when each of its fibres has four elements and the union of any
-two distinct fibres satisfies the parity checks of the code, given by the matrix `generator`. -/
+two distinct fibres satisfies the parity checks of the code, given by the matrix {name}`generator`.
+-/
 theorem isSextet_iff_generator_mulVec_eq_zero {τ : Fin 24 → Fin 6} :
     IsSextet τ ↔ (∀ k, #{i | τ i = k} = 4) ∧ ∀ k l, k ≠ l →
       generator *ᵥ (fun i ↦ if τ i = k ∨ τ i = l then (1 : ZMod 2) else 0) = 0 := by
@@ -192,25 +204,26 @@ instance instDecidableIsSextet (τ : Fin 24 → Fin 6) : Decidable (IsSextet τ)
 
 /-- The labelling of the coordinates by the six tetrads
 
-```text
+```
 {0, 1, 2, 3}, {4, 17, 21, 23}, {5, 8, 12, 19}, {6, 14, 15, 20}, {7, 9, 10, 16}, {11, 13, 18, 22}
 ```
 
-of the sextet of the extended binary Golay code containing the tetrad `{0, 1, 2, 3}`. -/
+of the sextet of the extended binary Golay code containing the tetrad
+{lean}`({0, 1, 2, 3} : Finset (Fin 24))`. -/
 def standardSextet : Fin 24 → Fin 6 :=
   ![0, 0, 0, 0, 1, 2, 3, 4, 2, 4, 4, 5, 2, 5, 3, 3, 4, 1, 5, 2, 3, 1, 5, 1]
 
-/-- The labelling `standardSextet`, listed coordinate by coordinate. -/
+/-- The labelling {name}`standardSextet`, listed coordinate by coordinate. -/
 theorem standardSextet_def : standardSextet =
     ![0, 0, 0, 0, 1, 2, 3, 4, 2, 4, 4, 5, 2, 5, 3, 3, 4, 1, 5, 2, 3, 1, 5, 1] := (rfl)
 
-/-- **The six tetrads of `standardSextet` form a sextet** of the extended binary Golay code: each
-fibre of the labelling has four coordinates, and the union of any two distinct fibres is the
+/-- *The six tetrads of {name}`standardSextet` form a sextet* of the extended binary Golay code:
+each fibre of the labelling has four coordinates, and the union of any two distinct fibres is the
 support of a Golay codeword. -/
 theorem isSextet_standardSextet : IsSextet standardSextet := by
   decide +kernel
 
-/-- **Only the constant words stabilise the Golay code under coordinatewise multiplication.** A
+/-- *Only the constant words stabilise the Golay code under coordinatewise multiplication.* A
 binary word whose coordinatewise product with every codeword of the extended binary Golay code is
 again a codeword is constant: any two coordinates lie in an octad that is the union of two tetrads
 of a sextet. -/

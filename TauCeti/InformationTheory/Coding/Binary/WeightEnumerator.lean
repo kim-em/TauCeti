@@ -9,24 +9,28 @@ public import TauCeti.InformationTheory.Coding.Binary.Basic
 public import TauCeti.InformationTheory.Coding.MacWilliams.Basic
 
 import Mathlib.Basic.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight-enumerator symmetries of binary codes
 
 The weight enumerator of a doubly-even code is invariant under multiplying its second argument
 by a fourth root of unity. For a self-dual binary code, the MacWilliams substitution gives
-`W_C(X + Y, X - Y) = 2^(n/2) W_C(X, Y)` in `ℤ[X, Y]`. Together these symmetries give the
+$`W_C(X + Y, X - Y) = 2^{n/2} W_C(X, Y)` in $`\mathbb{Z}[X, Y]`. Together these symmetries give the
 length restriction for Type II codes.
 
 ## Main statements
 
-* `IsDoublyEven.aeval_weightEnumerator_mul_second`: the fourth-root symmetry over any
-  commutative ring.
-* `IsDoublyEven.aeval_weightEnumerator_mul_I`: its polynomial identity over `ℂ`.
-* `aeval_weightEnumerator_add_sub_of_isSelfDual`: the integral self-dual MacWilliams
-  symmetry.
+* {forward (full := TauCeti.BinaryCode.IsDoublyEven.aeval_weightEnumerator_mul_second)}`IsDoublyEven.aeval_weightEnumerator_mul_second`:
+  the fourth-root symmetry over any commutative ring.
+* {forward (full := TauCeti.BinaryCode.IsDoublyEven.aeval_weightEnumerator_mul_I)}`IsDoublyEven.aeval_weightEnumerator_mul_I`:
+  its polynomial identity over $`\mathbb{C}`.
+* {forward (full := TauCeti.BinaryCode.aeval_weightEnumerator_add_sub_of_isSelfDual)}`aeval_weightEnumerator_add_sub_of_isSelfDual`:
+  the integral self-dual MacWilliams symmetry.
 
-See Huffman and Pless, *Fundamentals of Error-Correcting Codes*, Chapters 7 and 9.
+See Huffman and Pless, _Fundamentals of Error-Correcting Codes_, Chapters 7 and 9.
 -/
 
 public section
@@ -37,8 +41,8 @@ open MvPolynomial
 
 variable {ι : Type*} [Fintype ι] {C : LinearCode (ZMod 2) ι}
 
-/-- The weight enumerator of a doubly-even code is unchanged when its second argument is
-multiplied by a fourth root of unity. Taking `R = ℂ[X,Y]` gives the polynomial symmetry. -/
+/-- The weight enumerator of a doubly-even code is unchanged when its second argument is multiplied
+by a fourth root of unity. Taking $`R = \mathbb{C}[X,Y]` gives the polynomial symmetry. -/
 @[simp]
 theorem IsDoublyEven.aeval_weightEnumerator_mul_second {R : Type*} [CommRing R]
     (hC : IsDoublyEven C) {ζ : R} (hζ : ζ ^ 4 = 1) (x y : R) :
@@ -52,8 +56,8 @@ theorem IsDoublyEven.aeval_weightEnumerator_mul_second {R : Type*} [CommRing R]
   obtain ⟨k, hk⟩ := isDoublyEven_iff.mp hC c (by simpa using hc)
   simp [hk, mul_pow, pow_mul, hζ]
 
-/-- Replacing `Y` by `iY` leaves the homogeneous weight enumerator of a doubly-even code
-unchanged, as a polynomial identity over `ℂ`. -/
+/-- Replacing $`Y` by $`iY` leaves the homogeneous weight enumerator of a doubly-even code
+unchanged, as a polynomial identity over $`\mathbb{C}`. -/
 theorem IsDoublyEven.aeval_weightEnumerator_mul_I (hC : IsDoublyEven C) :
     aeval ![(X 0 : MvPolynomial (Fin 2) ℂ),
       (MvPolynomial.C Complex.I : MvPolynomial (Fin 2) ℂ) * X 1]

@@ -8,13 +8,15 @@ module
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Two.Orbits
 public import TauCeti.GroupTheory.GroupAction.Primitive.Basic
 
+set_option doc.verso true
+
 /-!
 # Primitivity of the second Janko group's canonical action
 
-The canonical ATLAS model `TauCeti.Sporadic.J2` acts primitively on its 100 points.
-The stabilizer of `0` has orbits of sizes `1`, `63` and `36`. A block containing `0`
-is a union of these orbits, so has size `1`, `64`, `37` or `100`. Since its size
-must divide `100`, it is trivial.
+The canonical ATLAS model {name}`TauCeti.Sporadic.J2` acts primitively on its 100 points.
+The stabilizer of $`0` has orbits of sizes $`1`, $`63` and $`36`. A block containing $`0`
+is a union of these orbits, so has size $`1`, $`64`, $`37` or $`100`. Since its size
+must divide $`100`, it is trivial.
 
 The 36-point orbit is certified by explicit words in the canonical generators. Their
 point images are checked by the kernel. This concerns the permutation model, not
@@ -22,9 +24,9 @@ recognition of an abstract presentation.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  representation `J2G1-p100B0`, <https://brauer.maths.qmul.ac.uk/Atlas/v3/>.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, §1.5, for blocks and primitivity.
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_,
+  representation J2G1-p100B0, {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/`.
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, §1.5, for blocks and primitivity.
 -/
 
 public section
@@ -127,7 +129,7 @@ private theorem orbit_four_eq :
     exact (by decide : (4 : Fin 100) ≠ 0) ((MulAction.injective g) (hg.trans hz.symm))
   · exact mem_orbit_trans (mem_orbit_symm.mp hx) h
 
-/-- The complementary nontrivial orbit of the stabilizer of `0` in the canonical model. -/
+/-- The complementary nontrivial orbit of the stabilizer of $`0` in the canonical model. -/
 theorem orbit_stabilizer_zero_four :
     orbit (J2.stabilizerChain basePoint 1) (4 : Fin 100) =
       ({4, 5, 7, 10, 11, 16, 18, 20, 21, 26, 33, 36, 38, 44, 46, 48, 50, 51, 52, 53, 54, 55,

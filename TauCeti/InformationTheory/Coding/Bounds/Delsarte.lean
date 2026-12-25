@@ -9,24 +9,27 @@ public import TauCeti.InformationTheory.Coding.DistanceDistribution
 public import TauCeti.InformationTheory.Coding.Krawtchouk.Kernel
 import Mathlib.Algebra.Order.Star.Int
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Delsarte's inequalities and linear-programming bound
 
-For each degree `k`, `TauCeti.posSemidef_krawtchouk_hammingDist` gives a positive semidefinite
-integer matrix with entries `Kₖ(d(x,y))` on words. Summing its entries on a code gives
-`Finset.sum_distanceDistribution_mul_krawtchouk_nonneg`.
-For a nonempty code with separation at least `d`, `Finset.card_nsmul_le_of_krawtchouk`
-bounds `#C • f 0` by the value at zero of a feasible Krawtchouk expansion. Over the reals,
-a positive constant coefficient `f 0` lets us divide to obtain an upper bound on `#C`.
+For each degree $`k`, {name}`TauCeti.posSemidef_krawtchouk_hammingDist` gives a positive
+semidefinite integer matrix with entries $`K_k(d(x,y))` on words. Summing its entries on a code
+gives {forward}`Finset.sum_distanceDistribution_mul_krawtchouk_nonneg`. For a nonempty code with
+separation at least $`d`, {forward}`Finset.card_nsmul_le_of_krawtchouk` bounds $`\#C \cdot f(0)` by
+the value at zero of a feasible Krawtchouk expansion. Over the reals, a positive constant
+coefficient $`f(0)` lets us divide to obtain an upper bound on $`\#C`.
 
 ## References
 
 For the projection decomposition of the Hamming scheme, see C. Godsil,
-*Generalized Hamming Schemes* (arXiv:1011.1044), §4, equation (4.2).
+_Generalized Hamming Schemes_ (arXiv:1011.1044), §4, equation (4.2).
 
 These inequalities and the linear-programming method are due to Philippe Delsarte. For the
-binary case see Guruswami, Rudra and Sudan, *Essential Coding Theory* (August 2025), §8.2,
+binary case see Guruswami, Rudra and Sudan, _Essential Coding Theory_ (August 2025), §8.2,
 constraint (8.4) and inequalities (8.8)–(8.10), pp. 165–166.
 -/
 
@@ -38,7 +41,7 @@ namespace Finset
 
 variable {ι α : Type*} [Fintype ι] [Fintype α] [DecidableEq α] (C : Finset (ι → α))
 
-/-- **Delsarte's inequalities**: every Krawtchouk transform coefficient of a code's
+/-- *Delsarte's inequalities*: every Krawtchouk transform coefficient of a code's
 unnormalized distance distribution is nonnegative. -/
 theorem sum_distanceDistribution_mul_krawtchouk_nonneg (k : ℕ) :
     0 ≤ ∑ i ∈ range (Fintype.card ι + 1),
@@ -48,10 +51,10 @@ theorem sum_distanceDistribution_mul_krawtchouk_nonneg (k : ℕ) :
   simpa only [Matrix.submatrix_apply, Matrix.of_apply, Int.cast_id] using
     ((posSemidef_krawtchouk_hammingDist ι α ℤ k).submatrix (fun x : C ↦ x.val)).sum_entries_nonneg
 
-/-- **Delsarte's linear-programming bound** in dual form. Let `C` be a nonempty code whose
-distinct words have Hamming distance at least `d`. If the Krawtchouk expansion with coefficients
-`f` is nonpositive at distances from `d` to the length and its positive-degree coefficients are
-nonnegative, then its value at zero bounds `#C • f 0`. -/
+/-- *Delsarte's linear-programming bound* in dual form. Let {lean}`C` be a nonempty code whose
+distinct words have Hamming distance at least {lean}`d`. If the Krawtchouk expansion with
+coefficients {lean}`f` is nonpositive at distances from {lean}`d` to the length and its
+positive-degree coefficients are nonnegative, then its value at zero bounds {lean}`#C • f 0`. -/
 theorem card_nsmul_le_of_krawtchouk {R : Type*} [AddCommGroup R] [PartialOrder R]
     [IsOrderedAddMonoid R] [PosSMulReflectLE ℕ R]
     (hC : C.Nonempty) {d : ℕ} (hd : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → d ≤ hammingDist x y)

@@ -10,51 +10,58 @@ public import Mathlib.GroupTheory.GroupAction.Transitive
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Sift
 import Mathlib.Data.List.Sort
 import Mathlib.Data.Nat.Bits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A lower bound for the order of the Held permutation model
 
-The permutation model `TauCeti.Sporadic.He` of the Held group on `2058` points is transitive and
-has at least `4030387200 = 2¹⁰ · 3³ · 5² · 7³ · 17` elements, the order of the Held group
-(`TauCeti.Sporadic.He.instIsPretransitive`, `TauCeti.Sporadic.le_natCard_He`). Through the
-surjection `TauCeti.Sporadic.exists_surjective_He`, the group presented by the presentation of the
-Held group has at least as many elements whenever it is finite
-(`TauCeti.Sporadic.le_natCard_group_He`).
+The permutation model {name}`TauCeti.Sporadic.He` of the Held group on $`2058` points is transitive
+and has at least $`4030387200 = 2^{10} \cdot 3^3 \cdot 5^2 \cdot 7^3 \cdot 17` elements, the order
+of the Held group ({forward}`TauCeti.Sporadic.He.instIsPretransitive`,
+{forward}`TauCeti.Sporadic.le_natCard_He`). Through the surjection
+{name}`TauCeti.Sporadic.exists_surjective_He`, the group presented by the presentation of the Held
+group has at least as many elements whenever it is finite
+({forward}`TauCeti.Sporadic.le_natCard_group_He`).
 
 The bound is the easy half of the Schreier–Sims order computation. Along the seven points
-`0, 33, 78, 91, 658, 7, 1` the stabilizer chain of the model has basic orbits of lengths at least
-`2058, 136, 36, 10, 4, 5, 2`, whose product is `4030387200`: for the `i`-th point `p` and each of
-the listed number of points `x`, there is an explicit word in the generators `He.a` and `He.b`
-that fixes the earlier points of the sequence and sends `p` to `x`. The words at one level thus
-lie in the corresponding member of the stabilizer chain and move `p` to distinct points, and
-`Subgroup.prod_length_le_natCard` bounds the order below by the product of their numbers. The
-first level consists of a word for every one of the `2058` points, which is the transitivity of
-the model.
+$`0, 33, 78, 91, 658, 7, 1` the stabilizer chain of the model has basic orbits of lengths at least
+$`2058, 136, 36, 10, 4, 5, 2`, whose product is $`4030387200`: for the $`i`-th point $`p` and each
+of the listed number of points $`x`, there is an explicit word in the generators
+{forward_lean (ns := TauCeti.Sporadic.He)}`He.a` and
+{forward_lean (ns := TauCeti.Sporadic.He)}`He.b` that fixes the earlier points of the sequence and
+sends $`p` to $`x`. The words at one level thus lie in the corresponding member of the stabilizer
+chain and move $`p` to distinct points, and {name}`Subgroup.prod_length_le_natCard` bounds the order
+below by the product of their numbers. The first level consists of a word for every one of the
+$`2058` points, which is the transitivity of the model.
 
 The words were found by a computer search in the Cayley graph of the model. They are private
 computation data: only the kernel-checked evaluations of the words at the seven points enter the
 proofs, so nothing depends on how the words were found.
 
-That the model has at most `4030387200` elements, and hence exactly that many, is shown in
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Order`. The lower bound is the half of the
-comparison with the presented group that concerns the model: a surjection from a finite group
-with at most `4030387200` elements onto the model is injective, so a proof of
-`Finite SporadicName.He.Group` together with a bound `Nat.card SporadicName.He.Group ≤ 4030387200`
-would identify the presented group with the model and give the exact order of both. The
-finiteness is needed separately, because `Nat.card` of an infinite group is `0`.
+That the model has at most $`4030387200` elements, and hence exactly that many, is shown in
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Held.Order`. The lower bound is the
+half of the comparison with the presented group that concerns the model: a surjection from a finite
+group with at most $`4030387200` elements onto the model is injective, so a proof of
+{forward_lean (ns := TauCeti.Sporadic.He)}`Finite SporadicName.He.Group` together with a bound
+{forward_lean (ns := TauCeti.Sporadic.He)}`Nat.card SporadicName.He.Group ≤ 4030387200` would
+identify the presented group with the model and give the exact order of both. The finiteness is
+needed separately, because {name}`Nat.card` of an infinite group is $`0`.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.He.instIsPretransitive`: the model is transitive on its `2058` points.
-* `TauCeti.Sporadic.le_natCard_He`: the model has at least `4030387200` elements.
-* `TauCeti.Sporadic.le_natCard_group_He`: the presented group, when finite, has at least
-  `4030387200` elements.
+* {forward}`TauCeti.Sporadic.He.instIsPretransitive`: the model is transitive on its $`2058` points.
+* {forward}`TauCeti.Sporadic.le_natCard_He`: the model has at least $`4030387200` elements.
+* {forward}`TauCeti.Sporadic.le_natCard_group_He`: the presented group, when finite, has at least
+  $`4030387200` elements.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, the Held group `He`, <https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/He>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_, version 3,
+  the Held group {forward_lean (ns := TauCeti.Sporadic.He)}`He`,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/He`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1.
 -/
 
@@ -68,10 +75,10 @@ namespace He
 
 /-! ### Words in the generators -/
 
-/-- The element of `Equiv.Perm (Fin 2058)` given by a word in `a` and `b`. The word is encoded by
-a natural number: its binary digits, least significant first, are the letters (`0` for `a`, `1`
-for `b`), followed by a terminal digit `1`. The element is the product of the letters in that
-order, so the last letter acts first. -/
+/-- The element of {lean}`Equiv.Perm (Fin 2058)` given by a word in {name}`a` and {name}`b`. The
+word is encoded by a natural number: its binary digits, least significant first, are the letters
+($`0` for {name}`a`, $`1` for {name}`b`), followed by a terminal digit $`1`. The element is the
+product of the letters in that order, so the last letter acts first. -/
 private noncomputable def word (w : ℕ) : Equiv.Perm (Fin 2058) :=
   (w.bits.dropLast.map fun t ↦ if t then b else a).prod
 
@@ -83,19 +90,19 @@ private theorem word_mem (w : ℕ) : word w ∈ He := by
 
 /-! ### The points and the words of the seven levels -/
 
-/-- The sequence of points `0, 33, 78, 91, 658, 7, 1` along which the stabilizer chain is taken,
-continued by `0`. -/
+/-- The sequence of points $`0, 33, 78, 91, 658, 7, 1` along which the stabilizer chain is taken,
+continued by $`0`. -/
 private def basePoint (i : ℕ) : Fin 2058 :=
   Fin.ofNat 2058 ([0, 33, 78, 91, 658, 7, 1].getD i 0)
 
 private theorem basePoint_zero : basePoint 0 = 0 :=
   rfl
 
-/-- The words of the first level: field `x` of width `24` encodes a word sending the point `0`
-to the point `x`. As for the tables of the generators, the fields are packed into one natural
+/-- The words of the first level: field $`x` of width $`24` encodes a word sending the point $`0`
+to the point $`x`. As for the tables of the generators, the fields are packed into one natural
 number, which the kernel reads by binary arithmetic. Each entry of the list below holds fifteen
-consecutive fields, the first of them in its lowest `24` bits, and is one digit in base
-`2 ^ 360` of that number. -/
+consecutive fields, the first of them in its lowest $`24` bits, and is one digit in base
+$`2^{360}` of that number. -/
 private noncomputable def firstWords : ℕ :=
   Nat.ofDigits (2 ^ 360)
     [0x006bf5006ada00356d006adb0036f5001b7a000dbd0000fe00001f00000f00000700000300003f00007f000001,
@@ -237,8 +244,9 @@ private noncomputable def firstWords : ℕ :=
      0x03d77d03eb777addddf5dd757aeebf3db5ab07aefb1ebbaf0f5dd7f5bbbb1eb7773d6eeed5f55f6afaaf357d57,
      0x0000000000000000000000000000000000000000000000000000000000000000000000003d775f037daf1edad5]
 
-/-- The words of level `i`, each paired with the point it sends `basePoint i` to, in increasing
-order of these points. Every word of level `i` fixes `basePoint j` for `j < i`. -/
+/-- The words of level $`i`, each paired with the point it sends $`\operatorname{basePoint}(i)` to,
+in increasing order of these points. Every word of level $`i` fixes $`\operatorname{basePoint}(j)`
+for $`j < i`. -/
 private noncomputable def levelWords : ℕ → List (ℕ × ℕ)
   | 0 => (List.range 2058).map fun x ↦ (x, Nat.bitField 24 firstWords x)
   | 1 =>
@@ -290,18 +298,18 @@ private noncomputable def levelWords : ℕ → List (ℕ × ℕ)
     [(1, 1), (1705, 34557231060663)]
   | _ => []
 
-/-- The elements of the model given by the words of level `i`. -/
+/-- The elements of the model given by the words of level {lean}`i`. -/
 private noncomputable def transversal (i : ℕ) : List (Equiv.Perm (Fin 2058)) :=
   (levelWords i).map fun p ↦ word p.2
 
 /-! ### The check of a level -/
 
-/-- The finite check of level `i`: every word of the level sends `basePoint i` to the point it is
-paired with and fixes the earlier points of the sequence, and the points paired with the words
-are strictly increasing. Comparing consecutive points checks their distinctness in linear time;
-`TauCeti.transversalCheck` states the same conditions on the lists `transversal i`, but it
-compares all pairs of images, and the kernel does not finish that on the `2058` words of the first
-level. -/
+/-- The finite check of level {lean}`i`: every word of the level sends {lean}`basePoint i` to the
+point it is paired with and fixes the earlier points of the sequence, and the points paired with the
+words are strictly increasing. Comparing consecutive points checks their distinctness in linear
+time; {name}`TauCeti.transversalCheck` states the same conditions on the lists
+{lean}`transversal i`, but it compares all pairs of images, and the kernel does not finish that on
+the $`2058` words of the first level. -/
 private noncomputable def levelCheck (i : ℕ) : Bool :=
   ((levelWords i).all fun p ↦
     decide ((word p.2 (basePoint i) : ℕ) = p.1) &&
@@ -309,7 +317,7 @@ private noncomputable def levelCheck (i : ℕ) : Bool :=
     decide (((levelWords i).map Prod.fst).IsChain (· < ·))
 
 /-- The meaning of the check, with the evaluations of the words written as the action of
-`Equiv.Perm (Fin 2058)` on points, the form in which the stabilizer chain is stated. -/
+{lean}`Equiv.Perm (Fin 2058)` on points, the form in which the stabilizer chain is stated. -/
 private theorem levelCheck_eq_true_iff {i : ℕ} :
     levelCheck i = true ↔
       (∀ p ∈ levelWords i, ((word p.2 • basePoint i : Fin 2058) : ℕ) = p.1 ∧
@@ -353,7 +361,7 @@ private theorem length_transversal {i : ℕ} (hi : i < 7) :
 private theorem exists_mem_levelWords_zero (x : Fin 2058) : ∃ w, ((x : ℕ), w) ∈ levelWords 0 :=
   ⟨_, List.mem_map.2 ⟨x, List.mem_range.2 x.isLt, rfl⟩⟩
 
-/-- The permutation model of the Held group is transitive on its `2058` points. -/
+/-- The permutation model of the Held group is transitive on its $`2058` points. -/
 instance instIsPretransitive : IsPretransitive He (Fin 2058) :=
   (isPretransitive_iff_base (0 : Fin 2058)).mpr fun x ↦ by
     obtain ⟨w, hw⟩ := exists_mem_levelWords_zero x
@@ -364,18 +372,18 @@ instance instIsPretransitive : IsPretransitive He (Fin 2058) :=
 
 end He
 
-/-- **The permutation model of the Held group has at least `4030387200` elements**, the product
-`2058 * 136 * 36 * 10 * 4 * 5 * 2` of lower bounds for its basic orbits along the points
-`0, 33, 78, 91, 658, 7, 1`. -/
+/-- *The permutation model of the Held group has at least $`4030387200` elements*, the product
+$`2058 \cdot 136 \cdot 36 \cdot 10 \cdot 4 \cdot 5 \cdot 2` of lower bounds for its basic orbits
+along the points $`0, 33, 78, 91, 658, 7, 1`. -/
 theorem le_natCard_He : 4030387200 ≤ Nat.card He := by
   have h := Subgroup.prod_length_le_natCard (fun _ hi ↦ (He.transversal_spec hi).1)
     fun _ hi ↦ (He.transversal_spec hi).2
   rw [Finset.prod_congr rfl fun i hi ↦ He.length_transversal (Finset.mem_range.1 hi)] at h
   simpa [Finset.prod_range_succ] using h
 
-/-- When finite, the group presented by `SporadicName.He.presentation` has at least `4030387200`
-elements. The positivity hypothesis excludes infinite groups, for which `Nat.card` takes the junk
-value `0`. -/
+/-- When finite, the group presented by {lean}`SporadicName.He.presentation` has at least
+$`4030387200` elements. The positivity hypothesis excludes infinite groups, for which
+{name}`Nat.card` takes the junk value $`0`. -/
 theorem le_natCard_group_He (h : 0 < Nat.card SporadicName.He.Group) :
     4030387200 ≤ Nat.card SporadicName.He.Group := by
   have := Nat.finite_of_card_ne_zero h.ne'

@@ -14,91 +14,108 @@ import TauCeti.GroupTheory.GroupAction.Closure
 import TauCeti.GroupTheory.GroupAction.CommutePrimeOrder
 import TauCeti.GroupTheory.Perm.InvariantRelation
 import TauCeti.GroupTheory.Sylow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sylow `13`-subgroups of the permutation model of the Fischer group `Fi₂₂`
+# The Sylow $`13`-subgroups of the permutation model of the Fischer group $`\mathrm{Fi}_{22}`
 
-The square of `13` does not divide the order of the permutation model `TauCeti.Sporadic.Fi22` of
-the Fischer group `Fi₂₂` on `3510` points (`TauCeti.Sporadic.not_thirteen_sq_dvd_natCard_Fi22`).
-Since the generator `Fi22.a` has order `13`, the Sylow `13`-subgroups of the model have order `13`
-(`TauCeti.Sporadic.natCard_eq_thirteen_of_sylow_Fi22`). The order of the model is not used, and is
-not determined here. Instead, an element of the model whose order is a power of `13` and that
-commutes with `Fi22.a` is a power of `Fi22.a` (`TauCeti.Sporadic.Fi22.mem_zpowers_a_of_commute`),
-and a subgroup of order `13 ^ 2` that contains `Fi22.a` would be commutative
-(`TauCeti.not_sq_dvd_natCard_of_forall_commute_mem_zpowers`).
+The square of $`13` does not divide the order of the permutation model {name}`TauCeti.Sporadic.Fi22`
+of the Fischer group $`\mathrm{Fi}_{22}` on $`3510` points
+({forward}`TauCeti.Sporadic.not_thirteen_sq_dvd_natCard_Fi22`). Since the generator
+{name (full := TauCeti.Sporadic.Fi22.a)}`Fi22.a` has order $`13`, the Sylow $`13`-subgroups of the
+model have order $`13` ({forward}`TauCeti.Sporadic.natCard_eq_thirteen_of_sylow_Fi22`). The order of
+the model is not used, and is not determined here. Instead, an element of the model whose order is a
+power of $`13` and that commutes with {name (full := TauCeti.Sporadic.Fi22.a)}`Fi22.a` is a power of
+{name (full := TauCeti.Sporadic.Fi22.a)}`Fi22.a`
+({forward}`TauCeti.Sporadic.Fi22.mem_zpowers_a_of_commute`), and a subgroup of order $`13^2` that
+contains {name (full := TauCeti.Sporadic.Fi22.a)}`Fi22.a` would be commutative
+({name}`TauCeti.not_sq_dvd_natCard_of_forall_commute_mem_zpowers`).
 
-That the square of a prime `p` dividing the degree does not divide the order is the condition on
+That the square of a prime $`p` dividing the degree does not divide the order is the condition on
 the order of a group in the simplicity criterion
-`TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_prime_dvd_card`; here `3510 = 13 * 270`.
+{name (scope := "TauCeti.GroupTheory.GroupAction.Simple.Basic")}`TauCeti.isSimpleGroup_of_normalClosure_eq_top_of_prime_dvd_card`;
+here $`3510 = 13 \cdot 270`.
 
 ## The proof
 
-Write `c` for `Fi22.a`, which fixes no point: its orbits are `270` cycles of `13` points. Let `h`
-be an element of the model whose order is a power of `13` and that commutes with `c`. The model
-preserves a graph on the `3510` points, in which the neighbours of a point are listed in a row of
-`693` entries.
+Write $`c` for {name (full := TauCeti.Sporadic.Fi22.a)}`Fi22.a`, which fixes no point: its orbits
+are $`270` cycles of $`13` points. Let $`h` be an element of the model whose order is a power of
+$`13` and that commutes with $`c`. The model preserves a graph on the $`3510` points, in which the
+neighbours of a point are listed in a row of $`693` entries.
 
-* For a point `y` and a list `S` of five numbers, whether the images of `y` under the powers
-  `c ^ s` with `s` in `S` have a common neighbour does not change when `h` or `c` is applied to
-  `y`. Eight lists are used. Fewer than `13` cycles of `c` share the eight truth values of a given
-  cycle, hence fewer than `13 ^ 2` points do, so `h` maps every orbit of `c` to itself
-  (`Commute.exists_smul_eq_pow_smul_of_ncard_lt`).
-* If the orbit of a point `z` under `c` contains a neighbour of a point `y` and a point that is
-  not a neighbour of `y`, then `h` moves `y` and `z` along their orbits by the same power of `c`
-  (`Commute.smul_eq_pow_smul_of_rel`). The point `1` is such a `z` for `y` the point `0`, and
-  every point is such a `z` for `y` the point `0` or the point `1`, so `h` acts as a single power
-  of `c`, and is that power (`Commute.mem_zpowers_of_reflTransGen`).
+* For a point $`y` and a list $`S` of five numbers, whether the images of $`y` under the powers
+  $`c^s` with $`s` in $`S` have a common neighbour does not change when $`h` or $`c` is applied to
+  $`y`. Eight lists are used. Fewer than $`13` cycles of $`c` share the eight truth values of a
+  given cycle, hence fewer than $`13^2` points do, so $`h` maps every orbit of $`c` to itself
+  ({name}`Commute.exists_smul_eq_pow_smul_of_ncard_lt`).
+* If the orbit of a point $`z` under $`c` contains a neighbour of a point $`y` and a point that is
+  not a neighbour of $`y`, then $`h` moves $`y` and $`z` along their orbits by the same power of
+  $`c` ({name}`Commute.smul_eq_pow_smul_of_rel`). The point $`1` is such a $`z` for $`y` the point
+  $`0`, and every point is such a $`z` for $`y` the point $`0` or the point $`1`, so $`h` acts as a
+  single power of $`c`, and is that power ({name}`Commute.mem_zpowers_of_reflTransGen`).
 
 ## The certificate
 
-The points are renumbered by *positions*: the position `13 * k + i` is that of the image under
-`c ^ i` of the point at the position `13 * k`, so that `c` moves each of the positions of the
-cycle `k` one step along that cycle. A set of positions is a mask in which the position
-`13 * k + i` is the bit `26 * k + i`, and the neighbours of the first position of each cycle are
-stored with every bit repeated `13` places higher: the neighbours of the other positions of the
-cycle are then shifts of one mask, which is what makes the graph invariant under `c`.
+The points are renumbered by _positions_: the position $`13 \cdot k + i` is that of the image under
+$`c^i` of the point at the position $`13 \cdot k`, so that $`c` moves each of the positions of the
+cycle $`k` one step along that cycle. A set of positions is a mask in which the position
+$`13 \cdot k + i` is the bit $`26 \cdot k + i`, and the neighbours of the first position of each
+cycle are stored with every bit repeated $`13` places higher: the neighbours of the other positions
+of the cycle are then shifts of one mask, which is what makes the graph invariant under $`c`.
 
-The graph is recorded by the `693` neighbours of the position `0` and by a tree on the `270`
-cycles, whose edges lead from a position to its image under `Fi22.b`, the first position of
-another cycle: the neighbours of the first position of a cycle are the images under `Fi22.b` of
-the neighbours of the position before it in the tree. The kernel computes them for every cycle
-and checks, by `decide +kernel`, that the two tables of positions are inverse to each
-other, that `c` moves every position one step along its cycle, that the two copies of the bits of
-every mask agree, that `Fi22.b` maps neighbours of a position to neighbours of its image, that
-fewer than `13` cycles share eight truth values, and the statement on the points `0` and `1`
-above.
+The graph is recorded by the $`693` neighbours of the position $`0` and by a tree on the $`270`
+cycles, whose edges lead from a position to its image under
+{name (full := TauCeti.Sporadic.Fi22.b)}`Fi22.b`, the first position of another cycle: the
+neighbours of the first position of a cycle are the images under
+{name (full := TauCeti.Sporadic.Fi22.b)}`Fi22.b` of the neighbours of the position before it in the
+tree. The kernel computes them for every cycle and checks, by {tactic}`decide +kernel`, that the two
+tables of positions are inverse to each other, that $`c` moves every position one step along its
+cycle, that the two copies of the bits of every mask agree, that
+{name (full := TauCeti.Sporadic.Fi22.b)}`Fi22.b` maps neighbours of a position to neighbours of its
+image, that fewer than $`13` cycles share eight truth values, and the statement on the points $`0`
+and $`1` above.
 
-The numbering by positions, the neighbours of the position `0`, the tree and the eight lists were
+The numbering by positions, the neighbours of the position $`0`, the tree and the eight lists were
 found by a computer search. They are private computation data: only the kernel-checked facts
 enter the proofs, so nothing depends on how they were found.
 
 ## Implementation notes
 
 The formalization follows the proof of the same statement for the permutation model of the third
-Janko group `J₃` in the module `TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Sylow`
-(`TauCeti.Sporadic.J3.mem_zpowers_a_mul_b_of_commute`). The plan of the proof is taken from that
-file: a graph that the model preserves, recorded by the neighbours of one point and a tree; an
-invariant built from common neighbours of the images of a point under powers of `c`, which few
-points share; orbits of `c` joined when one contains a neighbour and a non-neighbour of a point of
-the other; and the general lemmas named above, which both files call.
+Janko group $`J_3` in the module
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Sylow`
+({name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Sylow")}`TauCeti.Sporadic.J3.mem_zpowers_a_mul_b_of_commute`).
+The plan of the proof is taken from that file: a graph that the model preserves, recorded by the
+neighbours of one point and a tree; an invariant built from common neighbours of the images of a
+point under powers of $`c`, which few points share; orbits of $`c` joined when one contains a
+neighbour and a non-neighbour of a point of the other; and the general lemmas named above, which
+both files call.
 
-The invariant and the certificate differ between the two files. In the proof for `J₃` the points
+The invariant and the certificate differ between the two files. In the proof for $`J_3` the points
 keep their numbers, the kernel checks on every point that both generators map neighbours to
-neighbours, the invariant compares a point with one image under a power of `J3.a * J3.b` and is
-counted over the points, and the chains are found in three rounds of a search. In the proof for
-`Fi₂₂`, in this file, the points are renumbered along the cycles of `c`, so that the invariance of
-the graph under `c` is the agreement of the two copies of the bits of the masks and only `Fi22.b`
-is checked on every position, the invariant uses lists of five powers of `c` and is counted over
-the `270` cycles, and every chain passes through the points `0` and `1` only.
+neighbours, the invariant compares a point with one image under a power of the product of
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Basic")}`TauCeti.Sporadic.J3.a`
+and
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.Janko.Three.Basic")}`TauCeti.Sporadic.J3.b`
+and is counted over the points, and the chains are found in three rounds of a search. In the
+proof for
+$`\mathrm{Fi}_{22}`, in this file, the points are renumbered along the cycles of $`c`, so that the
+invariance of the graph under $`c` is the agreement of the two copies of the bits of the masks and
+only {name (full := TauCeti.Sporadic.Fi22.b)}`Fi22.b` is checked on every position, the invariant
+uses lists of five powers of $`c` and is counted over the $`270` cycles, and every chain passes
+through the points $`0` and $`1` only.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Fi22.mem_zpowers_a_of_commute`: an element of the model of `13`-power order
-  that commutes with `Fi22.a` is a power of `Fi22.a`.
-* `TauCeti.Sporadic.not_thirteen_sq_dvd_natCard_Fi22`: the square of `13` does not divide the
-  order of the model.
-* `TauCeti.Sporadic.natCard_eq_thirteen_of_sylow_Fi22`: the Sylow `13`-subgroups of the model have
-  order `13`.
+* {forward}`TauCeti.Sporadic.Fi22.mem_zpowers_a_of_commute`: an element of the model of $`13`-power
+  order that commutes with {name (full := TauCeti.Sporadic.Fi22.a)}`Fi22.a` is a power of
+  {name (full := TauCeti.Sporadic.Fi22.a)}`Fi22.a`.
+* {forward}`TauCeti.Sporadic.not_thirteen_sq_dvd_natCard_Fi22`: the square of $`13` does not divide
+  the order of the model.
+* {forward}`TauCeti.Sporadic.natCard_eq_thirteen_of_sylow_Fi22`: the Sylow $`13`-subgroups of the
+  model have order $`13`.
 -/
 
 public section
@@ -109,7 +126,7 @@ namespace Fi22
 
 /-! ### The data -/
 
-/-- The positions of the points: field `x` of width `12` is the position of the point `x`. -/
+/-- The positions of the points: field $`x` of width $`12` is the position of the point $`x`. -/
 private noncomputable def labTable : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0xa99997822f001835d3ff0305873193555f0914885d18444246920a7e07caddc9eda969e8a5583be8c8e0ca011000,
@@ -228,7 +245,7 @@ private noncomputable def labTable : ℕ :=
      0x7ddb2b6e95c2cad5e110947d72b15d0a020a7b69b55f96387d3daa875515334c5797252c377d2cc12a78036afa13,
      0x000000000000000000000000000000000000000000000000007bc076abf60f4e8c0e61d6b5a2278195d9ee12b621]
 
-/-- The points at the positions: field `p` of width `12` is the point at the position `p`. -/
+/-- The points at the positions: field $`p` of width $`12` is the point at the position $`p`. -/
 private noncomputable def pointTable : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x5c9d93d5a621ce55001a8c29e777f5afd027480016769fabdea2ad69b637eec5179a29c0ca3d78094707aa310000,
@@ -347,8 +364,8 @@ private noncomputable def pointTable : ℕ :=
      0x5066ee572abfa858c75021ed29e3426b6acc1e31e1a718fabedd062b21d80ce95010d59e433b1353075203bd846c,
      0x000000000000000000000000000000000000000000000000005ea94411bb2b9622a90d832d96004ba4bd96008b2e]
 
-/-- The row of the cycle `0`: the indices `sp q` of the `693` positions `q` adjacent to the
-position `0`, as fields of width `13`. -/
+/-- The row of the cycle $`0`: the indices $`\operatorname{sp}(q)` of the $`693` positions $`q`
+adjacent to the position $`0`, as fields of width $`13`. -/
 private noncomputable def rowZero : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x277c975404a6b73fa815d6066323512f5243d100d12a220905237a7a03c6b5d936da934e228eaffbe5646431a01e,
@@ -377,10 +394,10 @@ private noncomputable def rowZero : ℕ :=
      0x45e4632e6b5901604c4b4efa15225176773ed003e808116d9d572cb583f4b1c6ee0235dab7e423ce4d28df884cd0,
      0x00000000000000000000000000000000000000000000000179298ea85f649473d109d6d3ba2f67abe1ad811b59b1]
 
-/-- A tree on the `270` cycles, rooted at the cycle `0`. Field `k` of width `16` is
-`4096 * (n + 1) + u`, where `n` is the number of edges from the cycle `0` to the cycle `k` and,
-when `k ≠ 0`, the last of them leads from the position `u` to its image under the generator
-`b`, the first position `13 * k` of the cycle `k`. -/
+/-- A tree on the $`270` cycles, rooted at the cycle $`0`. Field $`k` of width $`16` is
+$`4096 \cdot (n + 1) + u`, where $`n` is the number of edges from the cycle $`0` to the cycle $`k`
+and, when $`k \ne 0`, the last of them leads from the position $`u` to its image under the generator
+{name}`b`, the first position $`13 \cdot k` of the cycle $`k`. -/
 private noncomputable def hopTable : ℕ :=
   Nat.ofDigits (2 ^ 368)
     [0x301730163015301230113010300f300e300d200c200b200a20092008200720062005200420032002200120001000,
@@ -398,68 +415,68 @@ private noncomputable def hopTable : ℕ :=
 
 /-! ### Positions -/
 
-/-- The position of the point `x`, read from `labTable`. -/
+/-- The position of the point {lean}`x`, read from {name}`labTable`. -/
 private noncomputable def lab (x : ℕ) : ℕ :=
   Nat.force x (Nat.readField 12 labTable)
 
-/-- The point at the position `p`, read from `pointTable`. -/
+/-- The point at the position {lean}`p`, read from {name}`pointTable`. -/
 private noncomputable def pt (p : ℕ) : ℕ :=
   Nat.force p (Nat.readField 12 pointTable)
 
-/-- The image of the point `x` under the generator `a`, read from its table. The index is forced
-first, so that the kernel shifts the table once for each point. -/
+/-- The image of the point {lean}`x` under the generator {name}`a`, read from its table. The index
+is forced first, so that the kernel shifts the table once for each point. -/
 private noncomputable def aAt (x : ℕ) : ℕ :=
   Nat.force x fun x ↦ Nat.readField 12 aTable x % 3510
 
-/-- The image of the point `x` under the generator `b`, read from its table. -/
+/-- The image of the point {lean}`x` under the generator {name}`b`, read from its table. -/
 private noncomputable def bAt (x : ℕ) : ℕ :=
   Nat.force x fun x ↦ Nat.readField 12 bTable x % 3510
 
-/-- The position `13 * k + (i + s) % 13` that follows the position `p = 13 * k + i` after `s`
-steps along its cycle. -/
+/-- The position {forward_lean}`13 * k + (i + s) % 13` that follows the position
+$`p = 13 \cdot k + i` after {lean}`s` steps along its cycle. -/
 private def rotN (s p : ℕ) : ℕ :=
   13 * (p / 13) + (p % 13 + s) % 13
 
-/-- The index `26 * k + i` of the bit that stands for the position `p = 13 * k + i` in a mask of
-positions. -/
+/-- The index $`26 \cdot k + i` of the bit that stands for the position $`p = 13 \cdot k + i` in a
+mask of positions. -/
 private def sp (p : ℕ) : ℕ :=
   p + 13 * (p / 13)
 
-/-- The table of the generator `b` on positions: for `m = 26 * k + t` with `t < 26`, field `m` of
-width `13` is the index `sp q` of the position `q` of the image under `b` of the point at the
-position `13 * k + t % 13`. Each position is listed twice, so that a step along a cycle is the
-addition of its length to the index. -/
+/-- The table of the generator {name}`b` on positions: for $`m = 26 \cdot k + t` with $`t < 26`,
+field $`m` of width $`13` is the index $`\operatorname{sp}(q)` of the position $`q` of the image
+under {name}`b` of the point at the position {forward_lean}`13 * k + t % 13`. Each position is
+listed twice, so that a step along a cycle is the addition of its length to the index. -/
 private noncomputable def stepTable : ℕ :=
   Nat.packBitFields 13 (fun m ↦
     sp (lab (bAt (pt (13 * (m / 26) + m % 26 % 13))))) 7020 0
 
-/-- Field `m` of `stepTable`. -/
+/-- Field {lean}`m` of {name}`stepTable`. -/
 private noncomputable def step (m : ℕ) : ℕ :=
   Nat.force m (Nat.readField 13 stepTable)
 
-/-- The mask of the indices `sp p` of the `3510` positions `p`. -/
+/-- The mask of the indices $`\operatorname{sp}(p)` of the $`3510` positions $`p`. -/
 private noncomputable def posMask : ℕ :=
   Nat.packBitFields 26 (fun _ ↦ 2 ^ 13 - 1) 270 0
 
 /-! ### The graph -/
 
-/-- Field `k` of `hopTable`. -/
+/-- Field {lean}`k` of {name}`hopTable`. -/
 private noncomputable def info (k : ℕ) : ℕ :=
   Nat.force k (Nat.readField 16 hopTable)
 
-/-- The row of `693` fields of width `13` whose entries are the images under `b` of the entries
-of the row `r`, each moved `i` steps along its cycle first. -/
+/-- The row of $`693` fields of width $`13` whose entries are the images under {name}`b` of the
+entries of the row {lean}`r`, each moved {lean}`i` steps along its cycle first. -/
 private noncomputable def mapRow (i r : ℕ) : ℕ :=
   Nat.rec (motive := fun _ ↦ ℕ) 0
     (fun n acc ↦ Nat.lor acc
       (Nat.shiftLeft (step (Nat.add (Nat.readField 13 r n) i)) (Nat.mul 13 n))) 693
 
-/-- The rows of the cycles, by recursion on the number of steps from the cycle `0` in the tree of
-`hopTable`: with `n` steps left, the row of a cycle `k < 270` is the image under `b` of the row of
-the cycle of the position `u` named by field `k` of `hopTable`, moved along that cycle to `u`. An
-argument `k + 270` stands for the cycle `k` with one step fewer left. It is there so that the
-kernel meets the row of a cycle as the same term, whether the row is wanted for itself or for the
-rows of the cycles after it in the tree, and so computes it once. -/
+/-- The rows of the cycles, by recursion on the number of steps from the cycle $`0` in the tree of
+{name}`hopTable`: with $`n` steps left, the row of a cycle $`k < 270` is the image under {name}`b`
+of the row of the cycle of the position $`u` named by field $`k` of {name}`hopTable`, moved along
+that cycle to $`u`. An argument $`k + 270` stands for the cycle $`k` with one step fewer left. It is
+there so that the kernel meets the row of a cycle as the same term, whether the row is wanted for
+itself or for the rows of the cycles after it in the tree, and so computes it once. -/
 private noncomputable def rowRec : ℕ → ℕ → ℕ :=
   Nat.rec (motive := fun _ ↦ ℕ → ℕ) (fun _ ↦ rowZero) fun _ ih y ↦
     Nat.rec (motive := fun _ ↦ ℕ)
@@ -467,44 +484,49 @@ private noncomputable def rowRec : ℕ → ℕ → ℕ :=
         Nat.force (Nat.div u 13) fun k ↦ Nat.force (ih k) (mapRow i))
       (fun m _ ↦ Nat.force m fun k ↦ Nat.force (ih k) fun r ↦ r) (Nat.sub y 269)
 
-/-- The row of the cycle `k`, as `693` fields of width `13`: the indices `sp q` of the positions
-`q` adjacent to the first position `13 * k` of the cycle. -/
+/-- The row of the cycle {lean}`k`, as $`693` fields of width $`13`: the indices
+$`\operatorname{sp}(q)` of the positions $`q` adjacent to the first position $`13 \cdot k` of the
+cycle. -/
 private noncomputable def row (k : ℕ) : ℕ :=
   Nat.force (Nat.div (info k) 4096) fun n ↦ rowRec n (Nat.add k 270)
 
-/-- The mask of the cycle `k`: for every entry `e` of its row, the bits `e` and `e + 13`. Bit
-`sp q + 13 - i` is set when the position `q` is adjacent to the position `13 * k + i`. -/
+/-- The mask of the cycle {lean}`k`: for every entry $`e` of its row, the bits $`e` and $`e + 13`.
+Bit $`\operatorname{sp}(q) + 13 - i` is set when the position $`q` is adjacent to the position
+$`13 \cdot k + i`. -/
 private noncomputable def dbl (k : ℕ) : ℕ :=
   Nat.force (row k) fun r ↦ Nat.rec (motive := fun _ ↦ ℕ) 0
     (fun n acc ↦ Nat.lor acc (Nat.lor (Nat.shiftLeft 1 (Nat.readField 13 r n))
       (Nat.shiftLeft 1 (Nat.add (Nat.readField 13 r n) 13)))) 693
 
-/-- The mask of the positions adjacent to the position `p`: bit `sp q` is set when the position
-`q` is adjacent to `p`. -/
+/-- The mask of the positions adjacent to the position {lean}`p`: bit $`\operatorname{sp}(q)` is set
+when the position $`q` is adjacent to {lean}`p`. -/
 private noncomputable def nbr (p : ℕ) : ℕ :=
   Nat.force (p / 13) fun k ↦ Nat.force (13 - p % 13) fun s ↦
     Nat.force (dbl k) fun D ↦ Nat.shiftRight D s
 
-/-- The check that the positions `p = lab x` and `pt p = x` name each other, that `p` is one of
-the `3510` positions, and that the generator `a` moves the point `x` one step along its cycle. -/
+/-- The check that the positions $`p = \operatorname{lab}(x)` and $`\operatorname{pt}(p) = x` name
+each other, that $`p` is one of the $`3510` positions, and that the generator {name}`a` moves the
+point {lean}`x` one step along its cycle. -/
 private noncomputable def labCheck (x : ℕ) : Bool :=
   Nat.force x fun x ↦ Nat.force (lab x) fun p ↦
     Nat.beq (pt p) x && Nat.blt p 3510 && Nat.beq (lab (aAt x)) (rotN 1 p)
 
-/-- The check that the point `x = pt p` is one of the `3510` points and has the position `p`. -/
+/-- The check that the point $`x = \operatorname{pt}(p)` is one of the $`3510` points and has the
+position {lean}`p`. -/
 private noncomputable def ptCheck (p : ℕ) : Bool :=
   Nat.force p fun p ↦ Nat.force (pt p) fun x ↦ Nat.beq (lab x) p && Nat.blt x 3510
 
-/-- The check that the two halves of the fields of the mask of the cycle `k` agree: bit `sp q`
-is set exactly when bit `sp q + 13` is. -/
+/-- The check that the two halves of the fields of the mask of the cycle {lean}`k` agree: bit
+$`\operatorname{sp}(q)` is set exactly when bit $`\operatorname{sp}(q) + 13` is. -/
 private noncomputable def dblCheck (k : ℕ) : Bool :=
   Nat.force k fun k ↦ Nat.force (dbl k) fun D ↦
     Nat.beq (Nat.land (Nat.xor D (Nat.shiftRight D 13)) posMask) 0
 
-/-- The check that the generator `b` maps the positions adjacent to the position `p` to positions
-adjacent to the image of `p`: for every entry `e` of the row of the cycle of `p = 13 * k + i`, the
-bit `step (e + i)` of the mask of the image of `p` is set. Each bit is read as bit `0` of the
-shifted mask, and the conjunction of the shifted masks is accumulated. -/
+/-- The check that the generator {name}`b` maps the positions adjacent to the position {lean}`p` to
+positions adjacent to the image of {lean}`p`: for every entry $`e` of the row of the cycle of
+$`p = 13 \cdot k + i`, the bit $`\operatorname{step}(e + i)` of the mask of the image of {lean}`p`
+is set. Each bit is read as bit $`0` of the shifted mask, and the conjunction of the shifted masks
+is accumulated. -/
 private noncomputable def rowCheck (p : ℕ) : Bool :=
   Nat.force p fun p ↦ Nat.force (p / 13) fun k ↦ Nat.force (p % 13) fun i ↦
     Nat.force (row k) fun r ↦ Nat.force (lab (bAt (pt p))) fun p' ↦ Nat.force (nbr p') fun W ↦
@@ -514,8 +536,8 @@ private noncomputable def rowCheck (p : ℕ) : Bool :=
 
 /-! ### The invariant of the cycles and the chains -/
 
-/-- Whether one of the `3510` positions is adjacent to the position that follows `p` after `s`
-steps along its cycle, for every `s` in the list `S`. -/
+/-- Whether one of the $`3510` positions is adjacent to the position that follows {lean}`p` after
+$`s` steps along its cycle, for every $`s` in the list {lean}`S`. -/
 private noncomputable def joined (p : ℕ) (S : List ℕ) : Bool :=
   !Nat.beq (S.foldr (fun s acc ↦ Nat.land (nbr (rotN s p)) acc) posMask) 0
 
@@ -524,25 +546,25 @@ private def family : List (List ℕ) :=
   [[0, 1, 2, 3, 4], [0, 2, 5, 7, 10], [0, 1, 4, 7, 8], [0, 1, 5, 7, 9], [0, 1, 3, 5, 7],
     [0, 1, 3, 6, 8], [0, 1, 4, 8, 9], [0, 1, 3, 4, 10]]
 
-/-- The invariant of the cycle `k`: for each list `S` of `family`, whether some position is
-adjacent to the positions that follow the first position `13 * k` of the cycle after the numbers
-of steps in `S`, as a number below `256`. -/
+/-- The invariant of the cycle {lean}`k`: for each list $`S` of {name}`family`, whether some
+position is adjacent to the positions that follow the first position $`13 \cdot k` of the cycle
+after the numbers of steps in $`S`, as a number below $`256`. -/
 private noncomputable def key (k : ℕ) : ℕ :=
   Nat.force (13 * k) fun p ↦
     (family.map (joined p)).foldl (fun n t ↦ Nat.add (Nat.mul 2 n) t.toNat) 0
 
-/-- Whether the positions adjacent to the position `p` include some, and not all, of the `13`
-positions of the cycle `l`: field `2 * l` of width `13` is not zero in the mask of `p`, nor in
-that mask with the bits of all positions flipped. -/
+/-- Whether the positions adjacent to the position {lean}`p` include some, and not all, of the $`13`
+positions of the cycle {lean}`l`: field $`2 \cdot l` of width $`13` is not zero in the mask of
+{lean}`p`, nor in that mask with the bits of all positions flipped. -/
 private noncomputable def mixed (p l : ℕ) : Bool :=
   Nat.force (nbr p) fun W ↦ !Nat.beq (Nat.readField 13 W (2 * l)) 0 &&
     !Nat.beq (Nat.readField 13 (Nat.xor W posMask) (2 * l)) 0
 
-/-- The kernel-checked facts: the tables of positions are inverse to each other and `a` moves
-every point one step along its cycle, the generator `b` maps adjacent positions to adjacent
+/-- The kernel-checked facts: the tables of positions are inverse to each other and {name}`a` moves
+every point one step along its cycle, the generator {name}`b` maps adjacent positions to adjacent
 positions, the neighbours of every point include some, and not all, of the points of the cycle of
-the point `0` or of the cycle of the point `1`, with the first case for the point `1`, the two
-halves of the masks agree, and the invariant of a cycle is below `256` and fewer than `13` cycles
+the point $`0` or of the cycle of the point $`1`, with the first case for the point $`1`, the two
+halves of the masks agree, and the invariant of a cycle is below $`256` and fewer than $`13` cycles
 have a given invariant. They are one declaration because they read the same computed rows. -/
 private theorem certificate :
     ((List.range 3510).all fun x ↦ labCheck x && ptCheck x && rowCheck x &&
@@ -553,7 +575,7 @@ private theorem certificate :
   decide +kernel
 
 
-/-- The kernel-checked facts about the point `x` and the position `x`. -/
+/-- The kernel-checked facts about the point {lean}`x` and the position {lean}`x`. -/
 private theorem certificate_apply (x : Fin 3510) :
     labCheck x = true ∧ ptCheck x = true ∧ rowCheck x = true ∧
       (mixed (lab x) (lab 0 / 13) = true ∨ mixed (lab x) (lab 1 / 13) = true) := by
@@ -562,11 +584,11 @@ private theorem certificate_apply (x : Fin 3510) :
 
 /-! ### The positions of the points -/
 
-/-- The definition of `rotN`, as an equation for rewriting. -/
+/-- The definition of {name}`rotN`, as an equation for rewriting. -/
 private theorem rotN_eq (s p : ℕ) : rotN s p = 13 * (p / 13) + (p % 13 + s) % 13 := by
   rw [rotN]
 
-/-- The definition of `sp`, as an equation for rewriting. -/
+/-- The definition of {name}`sp`, as an equation for rewriting. -/
 private theorem sp_eq (p : ℕ) : sp p = p + 13 * (p / 13) := by
   rw [sp]
 
@@ -575,25 +597,25 @@ private theorem rotN_div (s p : ℕ) : rotN s p / 13 = p / 13 := by
   rw [rotN_eq]
   omega
 
-/-- The position `13 * k + i` with `i < 13` is recovered from the index `m = 26 * k + i` of its
-bit. -/
+/-- The position $`13 \cdot k + i` with $`i < 13` is recovered from the index $`m = 26 \cdot k + i`
+of its bit. -/
 private theorem sp_mul_div_add_mod {m : ℕ} (hm : m % 26 < 13) :
     sp (13 * (m / 26) + m % 26) = m := by
   rw [sp_eq]
   omega
 
-/-- The image of a point under the generator `a` is the entry `aAt` of its table. -/
+/-- The image of a point under the generator {name}`a` is the entry {name}`aAt` of its table. -/
 private theorem coe_a_apply (x : Fin 3510) : (a x : ℕ) = aAt x := by
   rw [aAt, Nat.force_eq, Nat.readField_eq_bitField]
   simp only [a, Equiv.coe_fn_mk, Fin.val_ofNat]
 
-/-- The image of a point under the generator `b` is the entry `bAt` of its table. -/
+/-- The image of a point under the generator {name}`b` is the entry {name}`bAt` of its table. -/
 private theorem coe_b_apply (x : Fin 3510) : (b x : ℕ) = bAt x := by
   rw [bAt, Nat.force_eq, Nat.readField_eq_bitField]
   simp only [b, Equiv.coe_fn_mk, Fin.val_ofNat]
 
-/-- The point at the position of the point `x` is `x`, its position is one of the `3510`
-positions, and the generator `a` moves `x` one step along its cycle. -/
+/-- The point at the position of the point {lean}`x` is {lean}`x`, its position is one of the
+$`3510` positions, and the generator {name}`a` moves {lean}`x` one step along its cycle. -/
 private theorem labCheck_apply (x : Fin 3510) :
     pt (lab x) = x ∧ lab x < 3510 ∧ lab (a x) = rotN 1 (lab x) := by
   have h := (certificate_apply x).1
@@ -601,19 +623,19 @@ private theorem labCheck_apply (x : Fin 3510) :
   simpa only [Nat.force_eq, Bool.and_eq_true, Nat.beq_eq, Nat.blt_eq, and_assoc,
     ← coe_a_apply] using h
 
-/-- The position of the point at the position `p` is `p`, and that point is one of the `3510`
-points. -/
+/-- The position of the point at the position {lean}`p` is {lean}`p`, and that point is one of the
+$`3510` points. -/
 private theorem ptCheck_apply {p : ℕ} (hp : p < 3510) : lab (pt p) = p ∧ pt p < 3510 := by
   have h := (certificate_apply ⟨p, hp⟩).2.1
   rw [ptCheck] at h
   simpa only [Nat.force_eq, Bool.and_eq_true, Nat.beq_eq, Nat.blt_eq] using h
 
-/-- The position of the image of the point `x` under the generator `b`, in terms of the position
-of `x`. -/
+/-- The position of the image of the point {lean}`x` under the generator {name}`b`, in terms of the
+position of {lean}`x`. -/
 private theorem lab_b (x : Fin 3510) : lab (b x) = lab (bAt (pt (lab x))) := by
   rw [(labCheck_apply x).1, coe_b_apply]
 
-/-- The power `a ^ s` moves a point `s` steps along its cycle. -/
+/-- The power $`a^s` moves a point {lean}`s` steps along its cycle. -/
 private theorem lab_pow (s : ℕ) (x : Fin 3510) : lab ((a ^ s) x) = rotN s (lab x) := by
   induction s with
   | zero =>
@@ -624,15 +646,15 @@ private theorem lab_pow (s : ℕ) (x : Fin 3510) : lab ((a ^ s) x) = rotN s (lab
     simp only [rotN_eq]
     omega
 
-/-- The generator `a` fixes no point. -/
+/-- The generator {name}`a` fixes no point. -/
 private theorem a_apply_ne (x : Fin 3510) : a x ≠ x := by
   intro h
   have h1 := (labCheck_apply x).2.2
   rw [h, rotN_eq] at h1
   omega
 
-/-- The fields `sp q` and `sp q + 13` of `stepTable` are the index of the position of the image
-under `b` of the point at the position `q`. -/
+/-- The fields {lean}`sp q` and {lean}`sp q + 13` of {name}`stepTable` are the index of the position
+of the image under {name}`b` of the point at the position {lean}`q`. -/
 private theorem step_sp {q : ℕ} (hq : q < 3510) :
     step (sp q) = sp (lab (bAt (pt q))) ∧ step (sp q + 13) = sp (lab (bAt (pt q))) := by
   have hstep {m : ℕ} (hm : m < 7020) :
@@ -654,7 +676,7 @@ private theorem step_sp {q : ℕ} (hq : q < 3510) :
     congr 4
     omega
 
-/-- The bits of `posMask` are the indices of the `3510` positions. -/
+/-- The bits of {name}`posMask` are the indices of the $`3510` positions. -/
 private theorem testBit_posMask (m : ℕ) :
     posMask.testBit m = true ↔ m < 7020 ∧ m % 26 < 13 := by
   have h : posMask.testBit m = (Nat.bitField 26 posMask (m / 26)).testBit (m % 26) := by
@@ -670,7 +692,7 @@ private theorem testBit_posMask (m : ℕ) :
 
 /-! ### The graph -/
 
-/-- The bits of the mask of a cycle are the entries of its row and the entries moved by `13`. -/
+/-- The bits of the mask of a cycle are the entries of its row and the entries moved by $`13`. -/
 private theorem testBit_dbl (k m : ℕ) :
     (dbl k).testBit m = true ↔
       ∃ n < 693, Nat.readField 13 (row k) n = m ∨ Nat.readField 13 (row k) n + 13 = m := by
@@ -714,17 +736,17 @@ private theorem testBit_nbr_rotN_one {p q : ℕ} (hp : p < 3510) (hq : q < 3510)
   · exact testBit_dbl_add (by omega) h1 h2
   · exact (testBit_dbl_add (by omega) h1 h2).symm
 
-/-- The graph on the `3510` points that the model preserves: the point `x` is adjacent to the
-points whose positions are named by the mask of the position of `x`. -/
+/-- The graph on the $`3510` points that the model preserves: the point {lean}`x` is adjacent to the
+points whose positions are named by the mask of the position of {lean}`x`. -/
 private noncomputable def adj (x y : Fin 3510) : Bool :=
   (nbr (lab x)).testBit (sp (lab y))
 
-/-- The generator `a` preserves the graph. -/
+/-- The generator {name}`a` preserves the graph. -/
 private theorem adj_a (x y : Fin 3510) : adj (a x) (a y) = adj x y := by
   rw [adj, adj, (labCheck_apply x).2.2, (labCheck_apply y).2.2]
   exact testBit_nbr_rotN_one (labCheck_apply x).2.1 (labCheck_apply y).2.1
 
-/-- The generator `b` maps adjacent points to adjacent points. -/
+/-- The generator {name}`b` maps adjacent points to adjacent points. -/
 private theorem adj_b_of_adj {x y : Fin 3510} (h : adj x y = true) : adj (b x) (b y) = true := by
   rw [adj, testBit_nbr, testBit_dbl] at h
   obtain ⟨n, hn, he⟩ := h
@@ -748,7 +770,7 @@ private theorem adj_b_of_adj {x y : Fin 3510} (h : adj x y = true) : adj (b x) (
     rw [hidx] at hbit
     exact hbit
 
-/-- The generator `b` permutes finitely many points, so it preserves a graph that it maps into
+/-- The generator {name}`b` permutes finitely many points, so it preserves a graph that it maps into
 itself. -/
 private theorem adj_b (x y : Fin 3510) : adj (b x) (b y) = adj x y :=
   Bool.eq_iff_iff.mpr (b.rel_apply_iff_of_imp (R := fun x y ↦ adj x y = true)
@@ -765,8 +787,8 @@ private theorem adj_apply {g : Equiv.Perm (Fin 3510)} (hg : g ∈ Fi22) (x y : F
 
 /-! ### The invariant of the cycles -/
 
-/-- The bits of the conjunction of `posMask` and the masks of the positions that follow `p` after
-the numbers of steps in `S`. -/
+/-- The bits of the conjunction of {name}`posMask` and the masks of the positions that follow
+{lean}`p` after the numbers of steps in {lean}`S`. -/
 private theorem testBit_foldr_nbr (p : ℕ) (S : List ℕ) (m : ℕ) :
     (S.foldr (fun s acc ↦ Nat.land (nbr (rotN s p)) acc) posMask).testBit m = true ↔
       posMask.testBit m = true ∧ ∀ s ∈ S, (nbr (rotN s p)).testBit m = true := by
@@ -776,8 +798,9 @@ private theorem testBit_foldr_nbr (p : ℕ) (S : List ℕ) (m : ℕ) :
     rw [List.foldr_cons, Nat.land_eq, Nat.testBit_and, Bool.and_eq_true, ih, List.forall_mem_cons]
     exact and_left_comm
 
-/-- The check `joined` holds for the position of the point `x` and the list `S` exactly when the
-images of `x` under the powers `a ^ s` with `s` in `S` have a common neighbour. -/
+/-- The check {name}`joined` holds for the position of the point {lean}`x` and the list {lean}`S`
+exactly when the images of {lean}`x` under the powers $`a^s` with $`s` in {lean}`S` have a common
+neighbour. -/
 private theorem joined_iff (x : Fin 3510) (S : List ℕ) :
     joined (lab x) S = true ↔ ∃ w : Fin 3510, ∀ s ∈ S, adj ((a ^ s) x) w = true := by
   rw [joined, Nat.not_beq_zero_eq_true_iff_exists_testBit]
@@ -794,7 +817,7 @@ private theorem joined_iff (x : Fin 3510) (S : List ℕ) :
     rw [← lab_pow]
     exact h s hs
 
-/-- An element of the model that commutes with `a` preserves the truth values that make up the
+/-- An element of the model that commutes with {name}`a` preserves the truth values that make up the
 invariant of the cycles. -/
 private theorem joined_apply {g : Equiv.Perm (Fin 3510)} (hg : g ∈ Fi22) (hc : Commute g a)
     (x : Fin 3510) (S : List ℕ) : joined (lab (g x)) S = joined (lab x) S := by
@@ -815,15 +838,15 @@ private theorem joined_mul_div (x : Fin 3510) (S : List ℕ) :
   congr 2
   omega
 
-/-- An element of the model that commutes with `a` preserves the invariant of the cycles of the
-points. -/
+/-- An element of the model that commutes with {name}`a` preserves the invariant of the cycles of
+the points. -/
 private theorem key_apply {g : Equiv.Perm (Fin 3510)} (hg : g ∈ Fi22) (hc : Commute g a)
     (y : Fin 3510) : key (lab (g y) / 13) = key (lab y / 13) := by
   rw [key, key, Nat.force_eq, Nat.force_eq, funext (joined_mul_div (g y)),
     funext (joined_mul_div y), funext (joined_apply hg hc y)]
 
-/-- Fewer than `13 ^ 2` points lie on cycles with the same invariant as the cycle of a given
-point: a point is determined by its position, and fewer than `13` cycles have that invariant. -/
+/-- Fewer than $`13^2` points lie on cycles with the same invariant as the cycle of a given
+point: a point is determined by its position, and fewer than $`13` cycles have that invariant. -/
 private theorem ncard_setOf_key_eq_lt (z : Fin 3510) :
     {x : Fin 3510 | key (lab x / 13) = key (lab z / 13)}.ncard < 13 ^ 2 := by
   have hz := (labCheck_apply z).2.1
@@ -850,13 +873,13 @@ private theorem ncard_setOf_key_eq_lt (z : Fin 3510) :
 
 /-! ### The chains -/
 
-/-- The relation that joins two orbits of `a`: the orbit of `z` contains a point adjacent to `y`
-and a point not adjacent to `y`. -/
+/-- The relation that joins two orbits of {name}`a`: the orbit of {lean}`z` contains a point
+adjacent to {lean}`y` and a point not adjacent to {lean}`y`. -/
 private def Linked (y z : Fin 3510) : Prop :=
   (∃ i : ℕ, adj (a ^ i • z) y = true) ∧ ∃ i : ℕ, ¬ adj (a ^ i • z) y = true
 
-/-- The bits of the mask of the position of `z` at the cycle of `y` are the adjacencies of the
-points of the orbit of `z` under `a` with `y`. -/
+/-- The bits of the mask of the position of {lean}`z` at the cycle of {lean}`y` are the adjacencies
+of the points of the orbit of {lean}`z` under {name}`a` with {lean}`y`. -/
 private theorem exists_adj_pow_smul_eq (y z : Fin 3510) {j : ℕ} (hj : j < 13) :
     ∃ i : ℕ, adj (a ^ i • z) y = (nbr (lab z)).testBit (13 * (2 * (lab y / 13)) + j) := by
   obtain ⟨t, ht, hjt⟩ : ∃ t ≤ 13, (lab y % 13 + t) % 13 = j :=
@@ -870,8 +893,9 @@ private theorem exists_adj_pow_smul_eq (y z : Fin 3510) {j : ℕ} (hj : j < 13) 
   rw [sp_eq, rotN_eq]
   omega
 
-/-- If the neighbours of `z` include some, and not all, of the points of the orbit of `y`, then
-the orbit of `z` contains a point adjacent to `y` and a point not adjacent to `y`. -/
+/-- If the neighbours of {lean}`z` include some, and not all, of the points of the orbit of
+{lean}`y`, then the orbit of {lean}`z` contains a point adjacent to {lean}`y` and a point not
+adjacent to {lean}`y`. -/
 private theorem linked_of_mixed {y z : Fin 3510} {m n : ℕ} (hm : (y : ℕ) = m) (hn : (z : ℕ) = n)
     (h : mixed (lab n) (lab m / 13) = true) : Linked y z := by
   subst hm hn
@@ -890,7 +914,7 @@ private theorem linked_of_mixed {y z : Fin 3510} {m n : ℕ} (hm : (y : ℕ) = m
     rw [Nat.xor_eq, Nat.testBit_xor, hpos, Bool.xor_true, Bool.not_eq_true'] at hbit
     exact ⟨i, by rw [hi, hbit]; exact Bool.false_ne_true⟩
 
-/-- Every point is joined to the point `0` by a chain of at most two linked points. -/
+/-- Every point is joined to the point $`0` by a chain of at most two linked points. -/
 private theorem reflTransGen_linked (z : Fin 3510) : Relation.ReflTransGen Linked 0 z := by
   have h1 : ((1 : Fin 3510) : ℕ) = 1 := by simp
   rcases (certificate_apply z).2.2.2 with h | h
@@ -900,8 +924,8 @@ private theorem reflTransGen_linked (z : Fin 3510) : Relation.ReflTransGen Linke
 
 /-! ### The subgroup of order thirteen -/
 
-/-- An element of the model of `Fi₂₂` whose order is a power of `13` and that commutes with the
-generator `a`, an element of order `13`, is a power of `a`. -/
+/-- An element of the model of $`\mathrm{Fi}_{22}` whose order is a power of $`13` and that commutes
+with the generator {name}`a`, an element of order $`13`, is a power of {name}`a`. -/
 theorem mem_zpowers_a_of_commute {g : Equiv.Perm (Fin 3510)} (hg : g ∈ Fi22)
     (hc : Commute g a) {n : ℕ} (hn : g ^ 13 ^ n = 1) : g ∈ Subgroup.zpowers a := by
   have hp : Nat.Prime 13 := by decide
@@ -918,8 +942,8 @@ theorem mem_zpowers_a_of_commute {g : Equiv.Perm (Fin 3510)} (hg : g ∈ Fi22)
 
 end Fi22
 
-/-- The square of `13` does not divide the order of the permutation model of the Fischer group
-`Fi₂₂`. -/
+/-- The square of $`13` does not divide the order of the permutation model of the Fischer group
+$`\mathrm{Fi}_{22}`. -/
 theorem not_thirteen_sq_dvd_natCard_Fi22 : ¬ 13 ^ 2 ∣ Nat.card Fi22 := by
   have : Fact (Nat.Prime 13) := ⟨by decide⟩
   have hc : orderOf (⟨Fi22.a, Fi22.a_mem⟩ : Fi22) = 13 := by
@@ -931,8 +955,8 @@ theorem not_thirteen_sq_dvd_natCard_Fi22 : ¬ 13 ^ 2 ∣ Nat.card Fi22 := by
     (Fi22.mem_zpowers_a_of_commute g.property (hg.map Fi22.subtype) hg2')
   exact Subgroup.mem_zpowers_iff.mpr ⟨k, Subtype.ext (by rw [Subgroup.coe_zpow]; exact hk)⟩
 
-/-- The Sylow `13`-subgroups of the permutation model of the Fischer group `Fi₂₂` have order
-`13`. -/
+/-- The Sylow $`13`-subgroups of the permutation model of the Fischer group $`\mathrm{Fi}_{22}` have
+order $`13`. -/
 theorem natCard_eq_thirteen_of_sylow_Fi22 (P : Sylow 13 Fi22) : Nat.card P = 13 :=
   have : Fact (Nat.Prime 13) := ⟨by decide⟩
   P.card_eq_of_dvd_of_not_sq_dvd

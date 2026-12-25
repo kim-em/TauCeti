@@ -11,36 +11,41 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.Algebra.Group.MinimalAxioms
 import Mathlib.Algebra.Module.ZMod
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The code loop does not depend on the factor set
 
-The three invariants of a factor set of a binary linear code `C` determine it up to a coboundary:
-any two factor sets `θ` and `θ'` satisfy `θ'(d, e) = θ(d, e) + φ(d) + φ(e) + φ(d + e)` for some
-function `φ : C → 𝔽₂`. Indeed the sum `θ + θ'` is a symmetric cocycle with zero diagonal, so it
-twists `𝔽₂ × C` into an abelian group of exponent two, that is a vector space over `𝔽₂`, in which
-the projection onto `C` has a linear section `d ↦ (φ(d), d)`.
+The three invariants of a factor set of a binary linear code $`C` determine it up to a coboundary:
+any two factor sets $`\theta` and $`\theta'` satisfy
+$`\theta'(d, e) = \theta(d, e) + \varphi(d) + \varphi(e) + \varphi(d + e)` for some function
+$`\varphi : C \to \mathbb{F}_2`. Indeed the sum $`\theta + \theta'` is a symmetric cocycle with zero
+diagonal, so it twists $`\mathbb{F}_2 \times C` into an abelian group of exponent two, that is a
+vector space over $`\mathbb{F}_2`, in which the projection onto $`C` has a linear section
+$`d \mapsto (\varphi(d), d)`.
 
-Rescaling by `φ` is then an isomorphism between the two code loops that covers the identity of
-`C`. This is Griess's theorem that a doubly even code has exactly one code loop, and it is what
-lets one speak of *the* Parker loop.
+Rescaling by $`\varphi` is then an isomorphism between the two code loops that covers the identity
+of $`C`. This is Griess's theorem that a doubly even code has exactly one code loop, and it is what
+lets one speak of _the_ Parker loop.
 
 ## Main definitions
 
-* `TauCeti.BinaryCode.CodeLoop.rescaleEquiv`: the isomorphism of code loops attached to a
+* {forward}`TauCeti.BinaryCode.CodeLoop.rescaleEquiv`: the isomorphism of code loops attached to a
   function whose coboundary is the difference of the two factor sets.
 
 ## Main results
 
-* `TauCeti.BinaryCode.LoopFactorSet.exists_eq_add_coboundary`: two factor sets of a binary linear
-  code differ by a coboundary.
-* `TauCeti.BinaryCode.CodeLoop.exists_mulEquiv_forall_word_eq`,
-  `TauCeti.BinaryCode.CodeLoop.nonempty_mulEquiv`: the code loops of two factor sets of the same
-  code are isomorphic, by an isomorphism that preserves the codeword below each element.
+* {forward}`TauCeti.BinaryCode.LoopFactorSet.exists_eq_add_coboundary`: two factor sets of a binary
+  linear code differ by a coboundary.
+* {forward}`TauCeti.BinaryCode.CodeLoop.exists_mulEquiv_forall_word_eq`,
+  {forward}`TauCeti.BinaryCode.CodeLoop.nonempty_mulEquiv`: the code loops of two factor sets of the
+  same code are isomorphic, by an isomorphism that preserves the codeword below each element.
 
 ## References
 
-* R. L. Griess, *Code loops*, J. Algebra 100 (1986), 224–234.
+* R. L. Griess, _Code loops_, J. Algebra 100 (1986), 224–234.
 -/
 
 public section
@@ -51,12 +56,12 @@ variable {ι : Type*} [Fintype ι] {C : LinearCode (ZMod 2) ι}
 
 namespace LoopFactorSet
 
-/-- The set `𝔽₂ × C` with the addition twisted by the sum of two factor sets of `C`. It is an
-abelian group of exponent two, and is only used to split off the coboundary in
-`TauCeti.BinaryCode.LoopFactorSet.exists_eq_add_coboundary`. -/
+/-- The set $`\mathbb{F}_2 \times C` with the addition twisted by the sum of two factor sets of
+{lean}`C`. It is an abelian group of exponent two, and is only used to split off the coboundary in
+{forward}`TauCeti.BinaryCode.LoopFactorSet.exists_eq_add_coboundary`. -/
 @[ext]
 private structure Twist (θ θ' : LoopFactorSet C) where
-  /-- The component in `𝔽₂`. -/
+  /-- The component in $`\mathbb{F}_2`. -/
   sign : ZMod 2
   /-- The component in the code. -/
   word : C
@@ -114,8 +119,8 @@ private instance : AddCommGroup (Twist θ θ') where
 
 end Twist
 
-/-- **Two factor sets of a binary linear code differ by a coboundary**: there is a function
-`φ` on the code with `θ'(d, e) = θ(d, e) + φ(d) + φ(e) + φ(d + e)`. -/
+/-- *Two factor sets of a binary linear code differ by a coboundary*: there is a function $`\varphi`
+on the code with $`\theta'(d, e) = \theta(d, e) + \varphi(d) + \varphi(e) + \varphi(d + e)`. -/
 theorem exists_eq_add_coboundary (θ θ' : LoopFactorSet C) :
     ∃ φ : C → ZMod 2, ∀ d e, θ' d e = θ d e + (φ d + φ e + φ (d + e)) := by
   -- The twisted sum is a vector space over `𝔽₂`, so its projection to the code has a section.
@@ -138,7 +143,7 @@ namespace CodeLoop
 variable {θ θ' : LoopFactorSet C}
 
 /-- The isomorphism between the code loops of two factor sets that differ by the coboundary of
-`φ`: it keeps the codeword and adds `φ` of the codeword to the sign. -/
+{lean}`φ`: it keeps the codeword and adds {lean}`φ` of the codeword to the sign. -/
 def rescaleEquiv (φ : C → ZMod 2) (h : ∀ d e, θ' d e = θ d e + (φ d + φ e + φ (d + e))) :
     CodeLoop θ ≃* CodeLoop θ' where
   toFun x := ⟨x.sign + φ x.word, x.word⟩
@@ -162,7 +167,7 @@ theorem rescaleEquiv_symm_apply (φ : C → ZMod 2)
     (rescaleEquiv φ h).symm x = ⟨x.sign + φ x.word, x.word⟩ :=
   (rfl)
 
-/-- **The code loop of a binary linear code does not depend on the factor set** (Griess): the
+/-- *The code loop of a binary linear code does not depend on the factor set* (Griess): the
 code loops of two factor sets are isomorphic by an isomorphism covering the identity of the
 code. -/
 theorem exists_mulEquiv_forall_word_eq (θ θ' : LoopFactorSet C) :

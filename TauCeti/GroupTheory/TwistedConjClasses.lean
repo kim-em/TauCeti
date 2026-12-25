@@ -9,62 +9,70 @@ public import Mathlib.GroupTheory.FixedPointFree
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import TauCeti.Algebra.Group.Action.TwistedConj
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted conjugacy classes of a group endomorphism
 
-Let `σ` be an endomorphism of a group `G`. Two elements `a` and `b` are `σ`-conjugate when
-`a = x * b * (σ x)⁻¹` for some `x : G`, that is, when they lie in one orbit of the twisted
-conjugation action `MonoidHom.twistedConjAction`. The set of `σ`-conjugacy classes is
-`MonoidHom.TwistedConjClasses σ`. When `σ` is the Frobenius endomorphism of the group of points
-of an algebraic group over the algebraic closure of a finite field, this is the first cohomology
-set `H¹(σ, G)` of Dudas and Michel, and the class of `1` is the image of the Lang map
-`x ↦ x * (σ x)⁻¹`, Mathlib's `MonoidHom.commutatorMap`.
+Let $`\sigma` be an endomorphism of a group $`G`. Two elements $`a` and $`b` are $`\sigma`-conjugate
+when $`a = x \cdot b \cdot \sigma(x)^{-1}` for some $`x : G`, that is, when they lie in one orbit of
+the twisted conjugation action {name}`MonoidHom.twistedConjAction`. The set of $`\sigma`-conjugacy
+classes is {forward}`MonoidHom.TwistedConjClasses` σ. When $`\sigma` is the Frobenius endomorphism
+of the group of points of an algebraic group over the algebraic closure of a finite field, this is
+the first cohomology set $`H^1(\sigma, G)` of Dudas and Michel, and the class of $`1` is the image
+of the Lang map $`x \mapsto x \cdot \sigma(x)^{-1}`, Mathlib's {name}`MonoidHom.commutatorMap`.
 
 This file develops the functoriality of these classes and the two tools used to compare them
 along a surjective homomorphism.
 
-* *Twisting.* For `b : G`, right multiplication by `b` carries the classes of the twisted
-  endomorphism `x ↦ b * σ x * b⁻¹` bijectively onto the classes of `σ`, sending the class of `1`
-  to the class of `b` (`MonoidHom.TwistedConjClasses.mulRightEquiv`). Hence `a * b` is
-  `σ`-conjugate to `b` exactly when `a` is a Lang value of the twisted endomorphism
-  (`MonoidHom.TwistedConjClasses.mk_mul_eq_mk_iff`).
-* *The component-group lemma.* Let `κ : G →* G'` be a surjective homomorphism intertwining `σ`
-  with an endomorphism `τ` of `G'`. The induced map on classes is surjective
-  (`MonoidHom.TwistedConjClasses.map_surjective`), and two classes have the same image exactly
-  when they have representatives differing by an element of the kernel
-  (`MonoidHom.TwistedConjClasses.map_mk_eq_map_mk_iff`). It is injective exactly when, for every
-  `b : G`, each element of the kernel is a Lang value of `x ↦ b * σ x * b⁻¹`
-  (`MonoidHom.TwistedConjClasses.map_injective_iff`). For a `σ`-stable normal subgroup `N` on
-  which every twisted Lang map is surjective, the quotient map therefore induces a bijection
-  `H¹(σ, G) ≃ H¹(σ, G ⧸ N)` (`MonoidHom.TwistedConjClasses.map_mk'_bijective`). For the
-  stabilizer of a point under an algebraic group and its identity component, the hypothesis is
-  Lang's theorem for the twisted endomorphisms, and the lemma identifies the classes of the
-  stabilizer with those of its component group.
+* _Twisting._ For $`b : G`, right multiplication by $`b` carries the classes of the twisted
+  endomorphism $`x \mapsto b \cdot \sigma(x) \cdot b^{-1}` bijectively onto the classes of
+  $`\sigma`, sending the class of $`1` to the class of $`b`
+  ({forward}`MonoidHom.TwistedConjClasses.mulRightEquiv`). Hence $`a \cdot b` is $`\sigma`-conjugate
+  to $`b` exactly when $`a` is a Lang value of the twisted endomorphism
+  ({forward}`MonoidHom.TwistedConjClasses.mk_mul_eq_mk_iff`).
+* _The component-group lemma._ Let $`\kappa : G \to G'` be a surjective homomorphism intertwining
+  $`\sigma` with an endomorphism $`\tau` of $`G'`. The induced map on classes is surjective
+  ({forward}`MonoidHom.TwistedConjClasses.map_surjective`), and two classes have the same image
+  exactly when they have representatives differing by an element of the kernel
+  ({forward}`MonoidHom.TwistedConjClasses.map_mk_eq_map_mk_iff`). It is injective exactly when, for
+  every $`b : G`, each element of the kernel is a Lang value of
+  $`x \mapsto b \cdot \sigma(x) \cdot b^{-1}`
+  ({forward}`MonoidHom.TwistedConjClasses.map_injective_iff`). For a $`\sigma`-stable normal
+  subgroup $`N` on which every twisted Lang map is surjective, the quotient map therefore induces a
+  bijection $`H^1(\sigma, G) \simeq H^1(\sigma, G / N)`
+  ({forward}`MonoidHom.TwistedConjClasses.map_mk'_bijective`). For the stabilizer of a point under
+  an algebraic group and its identity component, the hypothesis is Lang's theorem for the twisted
+  endomorphisms, and the lemma identifies the classes of the stabilizer with those of its component
+  group.
 
 ## Main definitions
 
-* `MonoidHom.TwistedConjClasses σ`: the set of `σ`-conjugacy classes of `G`.
-* `MonoidHom.TwistedConjClasses.mk σ g`: the class of `g`.
-* `MonoidHom.TwistedConjClasses.lift`: a function constant on `σ`-conjugacy classes descends.
-* `MonoidHom.TwistedConjClasses.map κ hκ`: the map on classes induced by a homomorphism `κ`
-  with `κ.comp σ = τ.comp κ`.
-* `MonoidHom.TwistedConjClasses.mulRightEquiv σ b`: the twisting bijection.
+* {forward}`MonoidHom.TwistedConjClasses` σ: the set of $`\sigma`-conjugacy classes of $`G`.
+* {forward}`MonoidHom.TwistedConjClasses.mk` σ g: the class of $`g`.
+* {forward}`MonoidHom.TwistedConjClasses.lift`: a function constant on $`\sigma`-conjugacy classes
+  descends.
+* {forward}`MonoidHom.TwistedConjClasses.map` κ hκ: the map on classes induced by a homomorphism
+  $`\kappa` with $`\kappa \circ \sigma = \tau \circ \kappa`.
+* {forward}`MonoidHom.TwistedConjClasses.mulRightEquiv` σ b: the twisting bijection.
 
 ## Main results
 
-* `MonoidHom.TwistedConjClasses.mk_eq_mk_one_iff`: the class of `1` is the image of the Lang map.
-* `MonoidHom.TwistedConjClasses.subsingleton_iff`: there is one class exactly when the Lang map
-  is surjective.
-* `MonoidHom.TwistedConjClasses.map_injective_iff` and
-  `MonoidHom.TwistedConjClasses.map_mk'_bijective`: the component-group lemma, as an injectivity
-  criterion for a surjective homomorphism and as a bijection for a quotient.
+* {forward}`MonoidHom.TwistedConjClasses.mk_eq_mk_one_iff`: the class of $`1` is the image of the
+  Lang map.
+* {forward}`MonoidHom.TwistedConjClasses.subsingleton_iff`: there is one class exactly when the Lang
+  map is surjective.
+* {forward}`MonoidHom.TwistedConjClasses.map_injective_iff` and
+  {forward}`MonoidHom.TwistedConjClasses.map_mk'_bijective`: the component-group lemma, as an
+  injectivity criterion for a surjective homomorphism and as a bijection for a quotient.
 
 ## References
 
-* O. Dudas and J. Michel, *Lectures on finite reductive groups and their representations*
-  (2015), §7.2 for the definition of `H¹(σ, G)` and the twisting argument, Proposition 7.4 for
-  the triviality of `H¹(σ, G)`, and Lemma 7.6(ii) for the component-group lemma.
+* O. Dudas and J. Michel, _Lectures on finite reductive groups and their representations_ (2015),
+  §7.2 for the definition of $`H^1(\sigma, G)` and the twisting argument, Proposition 7.4 for the
+  triviality of $`H^1(\sigma, G)`, and Lemma 7.6(ii) for the component-group lemma.
 -/
 
 public section
@@ -73,9 +81,9 @@ namespace MonoidHom
 
 variable {G G' G'' : Type*} [Group G] [Group G'] [Group G'']
 
-/-- The set `H¹(σ, G)` of twisted conjugacy classes of a group endomorphism `σ`: the quotient of
-`G` by the relation identifying `g` with `x * g * (σ x)⁻¹` for every `x`. It is the orbit space
-of the action `MonoidHom.twistedConjAction σ`. -/
+/-- The set $`H^1(\sigma, G)` of twisted conjugacy classes of a group endomorphism {lean}`σ`: the
+quotient of {lean}`G` by the relation identifying $`g` with $`x \cdot g \cdot \sigma(x)^{-1}` for
+every $`x`. It is the orbit space of the action {lean}`MonoidHom.twistedConjAction σ`. -/
 abbrev TwistedConjClasses (σ : G →* G) : Type _ :=
   @MulAction.orbitRel.Quotient G G _ σ.twistedConjAction
 
@@ -83,12 +91,12 @@ namespace TwistedConjClasses
 
 variable (σ : G →* G) {τ : G' →* G'} {υ : G'' →* G''}
 
-/-- The `σ`-twisted conjugacy class of an element. -/
+/-- The {lean}`σ`-twisted conjugacy class of an element. -/
 def mk (g : G) : σ.TwistedConjClasses :=
   Quotient.mk _ g
 
-/-- The class of `g` in the orbit space of the twisted conjugation action is `mk σ g`, the
-normal form for a twisted conjugacy class. -/
+/-- The class of {lean}`g` in the orbit space of the twisted conjugation action is {lean}`mk σ g`,
+the normal form for a twisted conjugacy class. -/
 @[simp]
 theorem quotientMk_eq_mk (g : G) : (⟦g⟧ : σ.TwistedConjClasses) = mk σ g :=
   (rfl)
@@ -99,30 +107,30 @@ theorem mk_surjective : Function.Surjective (mk σ) :=
 
 variable {σ}
 
-/-- The elements `a` and `b` have the same `σ`-twisted conjugacy class exactly when
-`a = x * b * (σ x)⁻¹` for some `x`. -/
+/-- The elements {lean}`a` and {lean}`b` have the same {lean}`σ`-twisted conjugacy class exactly
+when $`a = x \cdot b \cdot \sigma(x)^{-1}` for some $`x`. -/
 theorem mk_eq_mk_iff {a b : G} : mk σ a = mk σ b ↔ ∃ x, x * b * (σ x)⁻¹ = a := by
   simp only [mk, Quotient.eq, MulAction.orbitRel_apply, MulAction.mem_orbit_iff,
     twistedConjAction_smul]
 
-/-- The element `x * g * (σ x)⁻¹` is `σ`-conjugate to `g`. -/
+/-- The element {lean}`x * g * (σ x)⁻¹` is {lean}`σ`-conjugate to {lean}`g`. -/
 @[simp]
 theorem mk_mul_mul_inv (x g : G) : mk σ (x * g * (σ x)⁻¹) = mk σ g :=
   mk_eq_mk_iff.mpr ⟨x, rfl⟩
 
-/-- The element `x⁻¹ * g * σ x` is `σ`-conjugate to `g`. -/
+/-- The element {lean}`x⁻¹ * g * σ x` is {lean}`σ`-conjugate to {lean}`g`. -/
 @[simp]
 theorem mk_inv_mul_mul (x g : G) : mk σ (x⁻¹ * g * σ x) = mk σ g :=
   mk_eq_mk_iff.mpr ⟨x⁻¹, by rw [map_inv, inv_inv]⟩
 
-/-- An element is `σ`-conjugate to `1` exactly when it is a value `x * (σ x)⁻¹` of the Lang
-map. -/
+/-- An element is {lean}`σ`-conjugate to $`1` exactly when it is a value $`x \cdot \sigma(x)^{-1}`
+of the Lang map. -/
 theorem mk_eq_mk_one_iff {g : G} : mk σ g = mk σ 1 ↔ g ∈ Set.range (commutatorMap σ) := by
   simp [mk_eq_mk_iff, div_eq_mul_inv]
 
 variable (σ) in
-/-- There is exactly one `σ`-twisted conjugacy class, that is `H¹(σ, G)` is trivial, exactly
-when the Lang map `x ↦ x * (σ x)⁻¹` is surjective. -/
+/-- There is exactly one {lean}`σ`-twisted conjugacy class, that is $`H^1(\sigma, G)` is trivial,
+exactly when the Lang map $`x \mapsto x \cdot \sigma(x)^{-1}` is surjective. -/
 theorem subsingleton_iff :
     Subsingleton σ.TwistedConjClasses ↔ Function.Surjective (commutatorMap σ) := by
   refine ⟨fun h g ↦ mk_eq_mk_one_iff.mp (Subsingleton.elim _ _), fun h ↦ ⟨fun c c' ↦ ?_⟩⟩
@@ -134,13 +142,13 @@ section Lift
 
 variable {α : Type*}
 
-/-- A function on `G` that is constant on `σ`-twisted conjugacy classes descends to the set of
-classes. -/
+/-- A function on {lean}`G` that is constant on {lean}`σ`-twisted conjugacy classes descends to the
+set of classes. -/
 def lift (f : G → α) (hf : ∀ x g, f (x * g * (σ x)⁻¹) = f g) : σ.TwistedConjClasses → α :=
   @TauCeti.MulAction.orbitRelQuotientLift G G _ σ.twistedConjAction α f fun x g ↦
     (congrArg f (twistedConjAction_smul σ x g)).trans (hf x g)
 
-/-- The descent of `f` sends the class of `g` to `f g`. -/
+/-- The descent of {lean}`f` sends the class of {lean}`g` to {lean}`f g`. -/
 @[simp]
 theorem lift_mk (f : G → α) (hf : ∀ x g, f (x * g * (σ x)⁻¹) = f g) (g : G) :
     lift f hf (mk σ g) = f g := by
@@ -150,8 +158,8 @@ end Lift
 
 section Map
 
-/-- A homomorphism `κ` intertwining `σ` with `τ` induces a map from the `σ`-twisted conjugacy
-classes to the `τ`-twisted conjugacy classes. -/
+/-- A homomorphism {lean}`κ` intertwining {lean}`σ` with {lean}`τ` induces a map from the
+{lean}`σ`-twisted conjugacy classes to the {lean}`τ`-twisted conjugacy classes. -/
 def map (κ : G →* G') (hκ : κ.comp σ = τ.comp κ) : σ.TwistedConjClasses → τ.TwistedConjClasses :=
   @MulActionHom.orbitRelQuotientMap G G _ σ.twistedConjAction G' G' _ τ.twistedConjAction κ
     (@MulActionHom.mk G G' κ G σ.twistedConjAction.toSMul G' τ.twistedConjAction.toSMul κ
@@ -159,7 +167,7 @@ def map (κ : G →* G') (hκ : κ.comp σ = τ.comp κ) : σ.TwistedConjClasses
         have h : κ (σ x) = τ (κ x) := DFunLike.congr_fun hκ x
         simp only [twistedConjAction_smul, map_mul, map_inv, h])
 
-/-- The induced map sends the class of `g` to the class of `κ g`. -/
+/-- The induced map sends the class of {lean}`g` to the class of {lean}`κ g`. -/
 @[simp]
 theorem map_mk (κ : G →* G') (hκ : κ.comp σ = τ.comp κ) (g : G) :
     map κ hκ (mk σ g) = mk τ (κ g) := by
@@ -195,9 +203,9 @@ end Map
 section Twist
 
 variable (σ) in
-/-- Twisting: right multiplication by `b` is a bijection from the twisted conjugacy classes of
-the endomorphism `x ↦ b * σ x * b⁻¹` onto those of `σ`. It sends the class of `1` to the class
-of `b`. -/
+/-- Twisting: right multiplication by {lean}`b` is a bijection from the twisted conjugacy classes of
+the endomorphism $`x \mapsto b \cdot \sigma(x) \cdot b^{-1}` onto those of {lean}`σ`. It sends the
+class of $`1` to the class of {lean}`b`. -/
 def mulRightEquiv (b : G) :
     ((MulAut.conj b : G →* G).comp σ).TwistedConjClasses ≃ σ.TwistedConjClasses :=
   @TauCeti.MulAction.orbitRelQuotientCongr G G _ ((MulAut.conj b : G →* G).comp σ).twistedConjAction
@@ -207,21 +215,22 @@ def mulRightEquiv (b : G) :
         MonoidHom.coe_ofClass, MulAut.conj_apply]
       group
 
-/-- The twisting bijection sends the class of `g` to the class of `g * b`. -/
+/-- The twisting bijection sends the class of {lean}`g` to the class of $`g \cdot b`. -/
 @[simp]
 theorem mulRightEquiv_mk (b g : G) : mulRightEquiv σ b (mk _ g) = mk σ (g * b) := by
   simp only [← quotientMk_eq_mk, mulRightEquiv, TauCeti.MulAction.orbitRelQuotientCongr_mk,
     Equiv.coe_mulRight]
 
-/-- The inverse of the twisting bijection sends the class of `g` to the class of `g * b⁻¹`. -/
+/-- The inverse of the twisting bijection sends the class of {lean}`g` to the class of
+$`g \cdot b^{-1}`. -/
 @[simp]
 theorem mulRightEquiv_symm_mk (b g : G) :
     (mulRightEquiv σ b).symm (mk σ g) = mk _ (g * b⁻¹) := by
   simp only [← quotientMk_eq_mk, mulRightEquiv, TauCeti.MulAction.orbitRelQuotientCongr_symm_mk,
     Equiv.mulRight_symm_apply]
 
-/-- The element `a * b` is `σ`-conjugate to `b` exactly when `a` is a value of the Lang map of
-the twisted endomorphism `x ↦ b * σ x * b⁻¹`. -/
+/-- The element $`a \cdot b` is {lean}`σ`-conjugate to {lean}`b` exactly when {lean}`a` is a value
+of the Lang map of the twisted endomorphism $`x \mapsto b \cdot \sigma(x) \cdot b^{-1}`. -/
 theorem mk_mul_eq_mk_iff {a b : G} :
     mk σ (a * b) = mk σ b ↔ a ∈ Set.range (commutatorMap ((MulAut.conj b : G →* G).comp σ)) := by
   rw [← mk_eq_mk_one_iff, ← (mulRightEquiv σ b).apply_eq_iff_eq, mulRightEquiv_mk,
@@ -233,8 +242,8 @@ section Surjective
 
 variable {κ : G →* G'}
 
-/-- Two twisted conjugacy classes have the same image under a surjective homomorphism `κ`
-exactly when they have representatives that differ by an element of the kernel of `κ`. -/
+/-- Two twisted conjugacy classes have the same image under a surjective homomorphism {lean}`κ`
+exactly when they have representatives that differ by an element of the kernel of {lean}`κ`. -/
 theorem map_mk_eq_map_mk_iff (hκ : κ.comp σ = τ.comp κ) (hs : Function.Surjective κ) {a b : G} :
     map κ hκ (mk σ a) = map κ hκ (mk σ b) ↔ ∃ n ∈ κ.ker, mk σ a = mk σ (n * b) := by
   have h (x : G) : κ (σ x) = τ (κ x) := DFunLike.congr_fun hκ x
@@ -247,10 +256,10 @@ theorem map_mk_eq_map_mk_iff (hκ : κ.comp σ = τ.comp κ) (hs : Function.Surj
     group
   · rw [hab, map_mk, map_mk, map_mul, mem_ker.mp hn, one_mul]
 
-/-- The injectivity criterion behind the component-group lemma. The map on twisted conjugacy
-classes induced by a surjective homomorphism `κ` is injective exactly when, for every `b`, each
-element of the kernel of `κ` is a value of the Lang map of the twisted endomorphism
-`x ↦ b * σ x * b⁻¹`. -/
+/-- The injectivity criterion behind the component-group lemma. The map on twisted conjugacy classes
+induced by a surjective homomorphism {lean}`κ` is injective exactly when, for every $`b`, each
+element of the kernel of {lean}`κ` is a value of the Lang map of the twisted endomorphism
+$`x \mapsto b \cdot \sigma(x) \cdot b^{-1}`. -/
 theorem map_injective_iff (hκ : κ.comp σ = τ.comp κ) (hs : Function.Surjective κ) :
     Function.Injective (map κ hκ) ↔ ∀ b : G,
       (κ.ker : Set G) ⊆ Set.range (commutatorMap ((MulAut.conj b : G →* G).comp σ)) := by
@@ -261,11 +270,12 @@ theorem map_injective_iff (hκ : κ.comp σ = τ.comp κ) (hs : Function.Surject
     obtain ⟨n, hn, hab⟩ := (map_mk_eq_map_mk_iff hκ hs).mp hcc'
     rw [hab, mk_mul_eq_mk_iff.mpr (h b hn)]
 
-/-- **The component-group lemma**. Let `N` be a normal subgroup stable under `σ` such that for
-every `b` each element of `N` is a value of the Lang map of the twisted endomorphism
-`x ↦ b * σ x * b⁻¹`, for instance because each of these Lang maps is surjective on `N`. Then the
-quotient map induces a bijection `H¹(σ, G) ≃ H¹(σ, G ⧸ N)` on twisted conjugacy classes, for the
-endomorphism of `G ⧸ N` induced by `σ`. -/
+/-- *The component-group lemma*. Let {lean}`N` be a normal subgroup stable under {lean}`σ` such that
+for every $`b` each element of {lean}`N` is a value of the Lang map of the twisted endomorphism
+$`x \mapsto b \cdot \sigma(x) \cdot b^{-1}`, for instance because each of these Lang maps is
+surjective on {lean}`N`. Then the quotient map induces a bijection
+$`H^1(\sigma, G) \simeq H^1(\sigma, G / N)` on twisted conjugacy classes, for the endomorphism of
+$`G / N` induced by {lean}`σ`. -/
 theorem map_mk'_bijective (N : Subgroup G) [N.Normal] (hN : N ≤ N.comap σ)
     (h : ∀ b : G,
       (N : Set G) ⊆ Set.range (commutatorMap ((MulAut.conj b : G →* G).comp σ))) :

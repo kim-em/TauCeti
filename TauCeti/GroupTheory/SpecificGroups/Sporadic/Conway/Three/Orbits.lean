@@ -14,56 +14,62 @@ import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.Logic.Function.Rigidity
 import Mathlib.Algebra.Group.Action.Prod
 import Mathlib.Data.Nat.Bits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The basic orbits and base of the third Conway group
 
-The degree-276 ATLAS model `TauCeti.Sporadic.Co3` is `2`-transitive, and along the points
-`0, 1, 2, 3, 4, 5` its six basic orbits have lengths `276`, `275`, `162`, `56`, `45` and `16`,
-with trivial six-point stabilizer. Consequently the pointwise stabilizer of `0` has order
-`1796256000 = 275 * 162 * 56 * 45 * 16`, and the model itself has order `495766656000` (recorded in
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Three.Order`).
+The degree-276 ATLAS model {name}`TauCeti.Sporadic.Co3` is $`2`-transitive, and along the points
+$`0, 1, 2, 3, 4, 5` its six basic orbits have lengths $`276`, $`275`, $`162`, $`56`, $`45` and
+$`16`, with trivial six-point stabilizer. Consequently the pointwise stabilizer of $`0` has order
+$`1796256000 = 275 \cdot 162 \cdot 56 \cdot 45 \cdot 16`, and the model itself has order
+$`495766656000` (recorded in
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.Conway.Three.Order`).
 
-Explicit words in the two ATLAS generators witness the lower bounds: they send `(0, 1)` to
-`(0, x)` for every point `x ≠ 0` and `(0, 1, 2)` to `(0, 1, x)` for every point `x` of the third
-orbit, while two words in the pointwise stabilizer of `0, 1, 2` supply short words reaching every
-point of the fourth, fifth and sixth basic orbits.
+Explicit words in the two ATLAS generators witness the lower bounds: they send $`(0, 1)` to
+$`(0, x)` for every point $`x \ne 0` and $`(0, 1, 2)` to $`(0, 1, x)` for every point $`x` of the
+third orbit, while two words in the pointwise stabilizer of $`0, 1, 2` supply short words reaching
+every point of the fourth, fifth and sixth basic orbits.
 
 The upper bounds and base rigidity come from the regular two-graph on the 276 points preserved by
-`Co₃`. A graph on the points is given whose switching class is that two-graph: each generator maps
-it to the graph obtained from it by Seidel switching with respect to an explicit set of points.
-Switching does not change the parity of the number of edges among three points, so every element of
-the model preserves this parity on triples. Because `0` is isolated in that graph, every element of
-`Co3` fixing `0` preserves its adjacency relation directly. Adjacency to `{1, 2}` on points other
-than `1` and adjacency to `{1, 2, 3}` cut out the exact 56-point and 45-point fourth and fifth
-orbits; adjacency to `{1, 2, 3, 4}` together with the number of common neighbors with `{1, 2, 3, 4}`
-cuts out the exact 16-point sixth orbit; and `Function.apply_eq_self_of_rank` with short lists of
-earlier anchors (as in `HigmanSims.Orbits` and `McLaughlin.Orbits`) shows that fixing `0, …, 5`
-fixes all 276 points. The graph, switching sets, words and anchor tables are private computation
-data; only their kernel-checked evaluations enter the proofs.
+$`\mathrm{Co}_3`. A graph on the points is given whose switching class is that two-graph: each
+generator maps it to the graph obtained from it by Seidel switching with respect to an explicit set
+of points. Switching does not change the parity of the number of edges among three points, so every
+element of the model preserves this parity on triples. Because $`0` is isolated in that graph, every
+element of {forward_lean (ns := TauCeti.Sporadic.Co3)}`Co3` fixing $`0` preserves its adjacency
+relation directly. Adjacency to $`\{1, 2\}` on points other than $`1` and adjacency to
+$`\{1, 2, 3\}` cut out the exact 56-point and 45-point fourth and fifth orbits; adjacency to
+$`\{1, 2, 3, 4\}` together with the number of common neighbors with $`\{1, 2, 3, 4\}` cuts out the
+exact 16-point sixth orbit; and {name}`Function.apply_eq_self_of_rank` with short lists of earlier
+anchors (as in the Higman–Sims orbit file and the McLaughlin orbit file) shows that fixing
+$`0, \ldots, 5` fixes all 276 points. The graph, switching sets, words and anchor tables are private
+computation data; only their kernel-checked evaluations enter the proofs.
 
 ## Main declarations
 
-* `TauCeti.Sporadic.Co3.instIsMultiplyPretransitive`: the model is `2`-transitive.
-* `TauCeti.Sporadic.Co3.instIsPreprimitive`: the model is primitive.
-* `TauCeti.Sporadic.Co3.orbit_stabilizerChain_two`,
-  `TauCeti.Sporadic.Co3.orbit_stabilizerChain_three`,
-  `TauCeti.Sporadic.Co3.orbit_stabilizerChain_four`,
-  `TauCeti.Sporadic.Co3.orbit_stabilizerChain_five`: the third through sixth basic orbits, of
-  lengths `162`, `56`, `45` and `16`.
-* `TauCeti.Sporadic.Co3.card_eq_12295800_mul_card_stabilizerChain`: the order of the model is
-  `12295800` times the order of its pointwise stabilizer of `0, 1, 2`.
-* `TauCeti.Sporadic.Co3.stabilizerChain_six_eq_bot`: the points `0, 1, 2, 3, 4, 5` form a base.
-* `TauCeti.Sporadic.Co3.card_stabilizerChain_one` through
-  `TauCeti.Sporadic.Co3.card_stabilizerChain_five`: the orders `1796256000`, `6531840`, `40320`,
-  `720` and `16` of the successive pointwise stabilizers.
+* {forward}`TauCeti.Sporadic.Co3.instIsMultiplyPretransitive`: the model is $`2`-transitive.
+* {forward}`TauCeti.Sporadic.Co3.instIsPreprimitive`: the model is primitive.
+* {forward}`TauCeti.Sporadic.Co3.orbit_stabilizerChain_two`,
+  {forward}`TauCeti.Sporadic.Co3.orbit_stabilizerChain_three`,
+  {forward}`TauCeti.Sporadic.Co3.orbit_stabilizerChain_four`,
+  {forward}`TauCeti.Sporadic.Co3.orbit_stabilizerChain_five`: the third through sixth basic orbits,
+  of lengths $`162`, $`56`, $`45` and $`16`.
+* {forward}`TauCeti.Sporadic.Co3.card_eq_12295800_mul_card_stabilizerChain`: the order of the model
+  is $`12295800` times the order of its pointwise stabilizer of $`0, 1, 2`.
+* {forward}`TauCeti.Sporadic.Co3.stabilizerChain_six_eq_bot`: the points $`0, 1, 2, 3, 4, 5` form a
+  base.
+* {forward}`TauCeti.Sporadic.Co3.card_stabilizerChain_one` through
+  {forward}`TauCeti.Sporadic.Co3.card_stabilizerChain_five`: the orders $`1796256000`, $`6531840`,
+  $`40320`, $`720` and $`16` of the successive pointwise stabilizers.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, representation `Co3G1-p276B0`, <https://brauer.maths.qmul.ac.uk/Atlas/v3/>.
-* D. E. Taylor, *Regular 2-graphs*, Proc. London Math. Soc. (3) 35 (1977), 257–274.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_,
+  version 3, representation Co3G1-p276B0, {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/`.
+* D. E. Taylor, _Regular 2-graphs_, Proc. London Math. Soc. (3) 35 (1977), 257–274.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1 (bases, basic orbits and the order formula).
 -/
 
@@ -73,7 +79,7 @@ namespace TauCeti.Sporadic.Co3
 
 open MulAction
 
-/-- The ordered points `0, 1, 2, …`, reduced modulo 276, used for the stabilizer chain. -/
+/-- The ordered points $`0, 1, 2, \ldots`, reduced modulo 276, used for the stabilizer chain. -/
 def basePoint (i : ℕ) : Fin 276 := Fin.ofNat 276 i
 
 /-- The stabilizer-chain base is the natural-number sequence reduced modulo 276. -/
@@ -151,7 +157,7 @@ private theorem pairWord_spec : ∀ x : Fin 276, x ≠ 0 →
     word a b (pairWord x) 0 = 0 ∧ word a b (pairWord x) 1 = x := by
   decide +kernel
 
-/-- Any two distinct points are sent to `0` and `1` by some element of the model. -/
+/-- Any two distinct points are sent to $`0` and $`1` by some element of the model. -/
 private theorem exists_apply_eq_zero_one {x y : Fin 276} (hxy : x ≠ y) :
     ∃ g ∈ Co3, g x = 0 ∧ g y = 1 := by
   obtain ⟨g, hg⟩ := exists_smul_eq Co3 x 0
@@ -165,7 +171,7 @@ private theorem exists_apply_eq_zero_one {x y : Fin 276} (hxy : x ≠ y) :
   · rw [Equiv.Perm.mul_apply, hg, Equiv.Perm.inv_eq_iff_eq, h0]
   · rw [Equiv.Perm.mul_apply, Equiv.Perm.inv_eq_iff_eq, h1]
 
-/-- The ATLAS model of `Co₃` is `2`-transitive on its 276 points. -/
+/-- The ATLAS model of $`\mathrm{Co}_3` is $`2`-transitive on its 276 points. -/
 instance instIsMultiplyPretransitive : IsMultiplyPretransitive Co3 (Fin 276) 2 := by
   rw [is_two_pretransitive_iff]
   intro x y z t hxy hzt
@@ -175,7 +181,7 @@ instance instIsMultiplyPretransitive : IsMultiplyPretransitive Co3 (Fin 276) 2 :
     simp only [Subgroup.mk_smul, Equiv.Perm.smul_def, Equiv.Perm.mul_apply,
       Equiv.Perm.inv_eq_iff_eq, hgx, hgy, hhz, hht]
 
-/-- The ATLAS model of `Co₃` acts primitively on its 276 points. -/
+/-- The ATLAS model of $`\mathrm{Co}_3` acts primitively on its 276 points. -/
 instance instIsPreprimitive : IsPreprimitive Co3 (Fin 276) :=
   isPreprimitive_of_is_two_pretransitive instIsMultiplyPretransitive
 
@@ -189,7 +195,7 @@ theorem ncard_orbit_stabilizerChain_zero :
     (orbit (Co3.stabilizerChain basePoint 0) (0 : Fin 276)).ncard = 276 := by
   simpa [basePoint_zero] using Co3.ncard_orbit_stabilizerChain basePoint_injOn (i := 0) two_pos
 
-/-- The second basic orbit has length 275: the stabilizer of `0` is transitive on the other
+/-- The second basic orbit has length 275: the stabilizer of $`0` is transitive on the other
 points. -/
 @[simp]
 theorem ncard_orbit_stabilizerChain_one :
@@ -597,7 +603,7 @@ private theorem mem_orbit_stabilizerChain_two_iff (x : Fin 276) :
       ⟨⟨_, mem_stabilizerChain_two_of_apply (word_mem a_mem b_mem _) h0 h1⟩, ?_⟩
     simpa only [Subgroup.mk_smul, Equiv.Perm.smul_def] using h2
 
-/-- The third basic orbit: the pointwise stabilizer of `0, 1` moves `2` to 162 of the 274 other
+/-- The third basic orbit: the pointwise stabilizer of $`0, 1` moves $`2` to 162 of the 274 other
 points. -/
 theorem orbit_stabilizerChain_two :
     orbit (Co3.stabilizerChain basePoint 2) (2 : Fin 276) =
@@ -622,8 +628,8 @@ theorem ncard_orbit_stabilizerChain_two :
   rw [orbit_stabilizerChain_two, Set.ncard_coe_finset]
   decide +kernel
 
-/-- The order of the ATLAS model of `Co₃` is `12295800 = 276 * 275 * 162` times the order of its
-pointwise stabilizer of `0, 1, 2`. -/
+/-- The order of the ATLAS model of $`\mathrm{Co}_3` is $`12295800 = 276 \cdot 275 \cdot 162` times
+the order of its pointwise stabilizer of $`0, 1, 2`. -/
 theorem card_eq_12295800_mul_card_stabilizerChain :
     Nat.card Co3 = 12295800 * Nat.card (Co3.stabilizerChain basePoint 3) := by
   have h := Co3.prod_ncard_orbit_mul_card_stabilizerChain basePoint 3
@@ -645,7 +651,8 @@ private theorem triangleParity_smul_of_mem {g : Equiv.Perm (Fin 276)} (hg : g �
 private theorem adj_zero_left : ∀ x : Fin 276, adj 0 x = false := by
   decide +kernel
 
-/-- Because `0` is isolated in `adj`, every element of `Co3` fixing `0` preserves `adj`. -/
+/-- Because $`0` is isolated in {name}`adj`, every element of {name}`Co3` fixing $`0` preserves
+{name}`adj`. -/
 private theorem adj_apply_of_fix_zero {g : Equiv.Perm (Fin 276)} (hg : g ∈ Co3) (h0 : g 0 = 0)
     (x y : Fin 276) : adj (g x) (g y) = adj x y := by
   have h := triangleParity_smul_of_mem hg (0, x, y)
@@ -843,7 +850,7 @@ private def fourthOrbitWords : List ℕ :=
     231, 12, 493, 253, 401, 54, 218, 200, 452, 59, 6, 201, 27, 115, 29, 127, 15, 31, 13, 230,
     237, 461, 126, 113, 28, 25, 102, 3, 51, 56, 109, 7, 57, 254, 204, 14]
 
-/-- The fourth basic orbit: the pointwise stabilizer of `0, 1, 2` moves `3` to 56 points. -/
+/-- The fourth basic orbit: the pointwise stabilizer of $`0, 1, 2` moves $`3` to 56 points. -/
 theorem orbit_stabilizerChain_three :
     orbit (Co3.stabilizerChain basePoint 3) (3 : Fin 276) =
       (({3, 4, 6, 9, 13, 15, 16, 18, 20, 30, 37, 38, 39, 42, 45, 50, 52, 70, 74, 90, 96, 99, 106,
@@ -884,7 +891,7 @@ private theorem fifthOrbitWords_fix :
     ∀ w ∈ fifthOrbitWords, word stabGenA stabGenB w 3 = 3 := by
   decide +kernel
 
-/-- The fifth basic orbit: the pointwise stabilizer of `0, 1, 2, 3` moves `4` to 45 points. -/
+/-- The fifth basic orbit: the pointwise stabilizer of $`0, 1, 2, 3` moves $`4` to 45 points. -/
 theorem orbit_stabilizerChain_four :
     orbit (Co3.stabilizerChain basePoint 4) (4 : Fin 276) =
       (({4, 9, 13, 15, 16, 18, 20, 30, 37, 39, 42, 45, 50, 70, 74, 96, 99, 106, 108, 113, 117,
@@ -934,7 +941,7 @@ private theorem sixthOrbitWords_fix :
       word stabGenA stabGenB w 3 = 3 ∧ word stabGenA stabGenB w 4 = 4 := by
   decide +kernel
 
-/-- The sixth basic orbit: the pointwise stabilizer of `0, 1, 2, 3, 4` moves `5` to 16 points. -/
+/-- The sixth basic orbit: the pointwise stabilizer of $`0, 1, 2, 3, 4` moves $`5` to 16 points. -/
 theorem orbit_stabilizerChain_five :
     orbit (Co3.stabilizerChain basePoint 5) (5 : Fin 276) =
       (({5, 21, 26, 48, 83, 105, 111, 112, 183, 197, 200, 215, 220, 259, 261, 262} :
@@ -1094,12 +1101,13 @@ private theorem eq_one_of_mem_stabilizerChain_six {g : Equiv.Perm (Fin 276)}
   exact rigidAnchors_unique y (Nat.not_lt.mp hy) w
     (List.map_congr_left fun z hz ↦ hw z (rigidAnchors_rank y z hz))
 
-/-- The points `0, 1, 2, 3, 4, 5` form a base of the ATLAS model of `Co₃`: only the identity
-fixes all six points. -/
+/-- The points $`0, 1, 2, 3, 4, 5` form a base of the ATLAS model of $`\mathrm{Co}_3`: only the
+identity fixes all six points. -/
 theorem stabilizerChain_six_eq_bot : Co3.stabilizerChain basePoint 6 = ⊥ :=
   (Subgroup.eq_bot_iff_forall _).mpr fun _ ↦ eq_one_of_mem_stabilizerChain_six
 
-/-- The pointwise stabilizer of `0, 1, 2, 3, 4` in the ATLAS model of `Co₃` has order `16`. -/
+/-- The pointwise stabilizer of $`0, 1, 2, 3, 4` in the ATLAS model of $`\mathrm{Co}_3` has order
+$`16`. -/
 -- Simplify before the subtype's membership predicate expands the stabilizer chain.
 @[simp↓]
 theorem card_stabilizerChain_five : Nat.card (Co3.stabilizerChain basePoint 5) = 16 := by
@@ -1108,32 +1116,32 @@ theorem card_stabilizerChain_five : Nat.card (Co3.stabilizerChain basePoint 5) =
     Subgroup.card_bot, mul_one] at h
   exact h.symm
 
-/-- The pointwise stabilizer of `0, 1, 2, 3` in the ATLAS model of `Co₃` has order
-`720 = 45 * 16`. -/
+/-- The pointwise stabilizer of $`0, 1, 2, 3` in the ATLAS model of $`\mathrm{Co}_3` has order
+$`720 = 45 \cdot 16`. -/
 @[simp↓]
 theorem card_stabilizerChain_four : Nat.card (Co3.stabilizerChain basePoint 4) = 720 := by
   have h := Co3.ncard_orbit_mul_card_stabilizerChain_succ basePoint 4
   rw [basePoint_four, ncard_orbit_stabilizerChain_four, card_stabilizerChain_five] at h
   omega
 
-/-- The pointwise stabilizer of `0, 1, 2` in the ATLAS model of `Co₃` has order
-`40320 = 56 * 45 * 16`. -/
+/-- The pointwise stabilizer of $`0, 1, 2` in the ATLAS model of $`\mathrm{Co}_3` has order
+$`40320 = 56 \cdot 45 \cdot 16`. -/
 @[simp↓]
 theorem card_stabilizerChain_three : Nat.card (Co3.stabilizerChain basePoint 3) = 40320 := by
   have h := Co3.ncard_orbit_mul_card_stabilizerChain_succ basePoint 3
   rw [basePoint_three, ncard_orbit_stabilizerChain_three, card_stabilizerChain_four] at h
   omega
 
-/-- The pointwise stabilizer of `0, 1` in the ATLAS model of `Co₃` has order
-`6531840 = 162 * 40320`. -/
+/-- The pointwise stabilizer of $`0, 1` in the ATLAS model of $`\mathrm{Co}_3` has order
+$`6531840 = 162 \cdot 40320`. -/
 @[simp↓]
 theorem card_stabilizerChain_two : Nat.card (Co3.stabilizerChain basePoint 2) = 6531840 := by
   have h := Co3.ncard_orbit_mul_card_stabilizerChain_succ basePoint 2
   rw [basePoint_two, ncard_orbit_stabilizerChain_two, card_stabilizerChain_three] at h
   omega
 
-/-- The stabilizer of `0` in the ATLAS model of `Co₃` has order
-`1796256000 = 275 * 6531840`. -/
+/-- The stabilizer of $`0` in the ATLAS model of $`\mathrm{Co}_3` has order
+$`1796256000 = 275 \cdot 6531840`. -/
 @[simp↓]
 theorem card_stabilizerChain_one : Nat.card (Co3.stabilizerChain basePoint 1) = 1796256000 := by
   have h := Co3.ncard_orbit_mul_card_stabilizerChain_succ basePoint 1

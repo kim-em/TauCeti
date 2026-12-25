@@ -7,22 +7,25 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TwistedE6.Basic
 
+set_option doc.verso true
+
 /-!
 # Negative simple roots of the twisted E₆ Steinberg map
 
-The graph factor of `²E₆(q)` exchanges the two minuscule summands and sends each negative simple
-root subgroup to the one at the selected diagram image. Composing with Frobenius gives the
-Steinberg equation with additive parameter raised to `q`, the small-field parameter.
+The graph factor of $`{}^2E_6(q)` exchanges the two minuscule summands and sends each negative
+simple root subgroup to the one at the selected diagram image. Composing with Frobenius gives the
+Steinberg equation with additive parameter raised to $`q`, the small-field parameter.
 
-These equations complement the positive-root equations in `TwistedE6.Basic`, supplying the other
-sign needed to identify a root-compatible Steinberg comparison. They use the existing lowering
-maps of `E6DoubledMinuscule`, its graph-automorphism equation on signed simple roots and its
-Frobenius equation; no new root maps or ambient groups are defined.
+These equations complement the positive-root equations in
+{module}`TauCeti.GroupTheory.SpecificGroups.CFSG.TwistedE6.Basic`, supplying the other sign needed
+to identify a root-compatible Steinberg comparison. They use the existing lowering maps of the
+doubled minuscule $`E_6` construction, its graph-automorphism equation on signed simple roots and
+its Frobenius equation; no new root maps or ambient groups are defined.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.2–13.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 10–11.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.2–13.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 10–11.
 -/
 
 public section
@@ -44,8 +47,8 @@ theorem graphAut_rootSubgroupPoints_inr :
     E6DoubledMinuscule.graphRootPerm_inr, diagramPerm_toGraphTwistedIndex]
   simp only [finCongr, Equiv.coe_fn_mk, Fin.cast_cast, Fin.cast_eq_self]
 
-/-- The `²E₆(q)` Steinberg map applies the selected diagram permutation to negative simple
-roots and raises their additive parameters to the small-field order `q`. -/
+/-- The $`{}^2E_6(q)` Steinberg map applies the selected diagram permutation to negative simple
+roots and raises their additive parameters to the small-field order $`q`. -/
 @[simp]
 theorem steinberg_rootSubgroupPoints_inr :
     d.steinberg (E6DoubledMinuscule.rootSubgroupPoints (.inr j) d.val.Closure u) =

@@ -12,41 +12,46 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.DivisionRing
 import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tanner codes
 
-Let `U` be a set of left vertices, `V` a set of right vertices and `P` a set of `D` ports. The
-coordinates are the left ports `U × P`. A map `R : V × P → U × P` tells which coordinates each
-right vertex reads: port `j` of the right vertex `v` reads the coordinate `R (v, j)`. An arbitrary
-map `R` can let several right ports read one coordinate, or let no right port read it. When `R`
-is bijective, it identifies the left ports with the right ports, and these ports are the edges
-of a bipartite multigraph: the edge `R (v, j) = (u, i)` joins port `i` of `u` and port `j` of
-`v`. Given an inner code `C₀` on the ports, the Tanner code consists of the words on `U × P`
-whose restriction to the `D` coordinates at every vertex, read along the ports, lies in `C₀`.
+Let $`U` be a set of left vertices, $`V` a set of right vertices and $`P` a set of $`D` ports. The
+coordinates are the left ports $`U \times P`. A map $`R : V \times P \to U \times P` tells which
+coordinates each right vertex reads: port $`j` of the right vertex $`v` reads the coordinate
+$`R(v, j)`. An arbitrary map $`R` can let several right ports read one coordinate, or let no right
+port read it. When $`R` is bijective, it identifies the left ports with the right ports, and these
+ports are the edges of a bipartite multigraph: the edge $`R(v, j) = (u, i)` joins port $`i` of $`u`
+and port $`j` of $`v`. Given an inner code $`C_0` on the ports, the Tanner code consists of the
+words on $`U \times P` whose restriction to the $`D` coordinates at every vertex, read along the
+ports, lies in $`C_0`.
 
-Let `n` be the number of left vertices. When `R` is injective, there are at most `n` right
-vertices (for `D ≥ 1`), the Tanner code has length `D n`, and each vertex imposes at most
-`D - k₀` independent conditions, where `k₀` is the dimension of `C₀`. This gives the dimension
-bound `2 k₀ n ≤ dim + D n` in all cases, that is, the dimension of the Tanner code is at least
-`2 k₀ n - D n`. When `D n > 0`, its rate is therefore at least `2 r₀ - 1` with `r₀ = k₀ / D`.
+Let $`n` be the number of left vertices. When $`R` is injective, there are at most $`n` right
+vertices (for $`D \ge 1`), the Tanner code has length $`D n`, and each vertex imposes at most
+$`D - k_0` independent conditions, where $`k_0` is the dimension of $`C_0`. This gives the dimension
+bound $`2 k_0 n \le \dim + D n` in all cases, that is, the dimension of the Tanner code is at least
+$`2 k_0 n - D n`. When $`D n > 0`, its rate is therefore at least $`2 r_0 - 1` with
+$`r_0 = k_0 / D`.
 
 ## Main definitions
 
-* `TauCeti.tannerCode R C₀`: the Tanner code of `R` with inner code `C₀`.
+* {forward_lean}`TauCeti.tannerCode R C₀`: the Tanner code of $`R` with inner code $`C_0`.
 
 ## Main statements
 
-* `TauCeti.mem_tannerCode`: a word lies in the Tanner code exactly when its restrictions at all
-  left and all right vertices lie in `C₀`.
-* `TauCeti.finrank_quotient_tannerCode_le`: the codimension of the Tanner code is at most
-  `|U| + |V|` times the codimension of `C₀`, for every `R`.
-* `TauCeti.two_mul_finrank_mul_card_le_finrank_tannerCode_add_card_mul_card`: the rate bound
-  `2 k₀ n ≤ dim (tannerCode R C₀) + D n` for injective `R`.
+* {forward}`TauCeti.mem_tannerCode`: a word lies in the Tanner code exactly when its restrictions at
+  all left and all right vertices lie in $`C_0`.
+* {forward}`TauCeti.finrank_quotient_tannerCode_le`: the codimension of the Tanner code is at most
+  $`|U| + |V|` times the codimension of $`C_0`, for every $`R`.
+* {forward}`TauCeti.two_mul_finrank_mul_card_le_finrank_tannerCode_add_card_mul_card`: the rate
+  bound $`2 k_0 n \le \dim(\operatorname{tannerCode}(R, C_0)) + D(n)` for injective $`R`.
 
 ## References
 
-* Daniel A. Spielman, *Spectral and Algebraic Graph Theory*, incomplete draft dated April 2,
+* Daniel A. Spielman, _Spectral and Algebraic Graph Theory_, incomplete draft dated April 2,
   2025, Sections 29.2 and 29.3 (p. 238) and Section 29.6 (pp. 241-242).
 -/
 
@@ -60,9 +65,10 @@ section Semiring
 
 variable [Semiring F]
 
-/-- The Tanner code of `R : V × P → U × P` with inner code `C₀`: the words `x : U × P → F` on
-the left ports such that, at every left vertex `u` and at every right vertex `v`, the word read
-along the ports, `i ↦ x (u, i)` and `j ↦ x (R (v, j))`, lies in `C₀`. -/
+/-- The Tanner code of $`R : V \times P \to U \times P` with inner code {lean}`C₀`: the words
+$`x : U \times P \to F` on the left ports such that, at every left vertex $`u` and at every right
+vertex $`v`, the word read along the ports, $`i \mapsto x (u, i)` and $`j \mapsto x (R (v, j))`,
+lies in {lean}`C₀`. -/
 def tannerCode (R : V × P → U × P) (C₀ : LinearCode F P) : LinearCode F (U × P) :=
   (⨅ u : U, C₀.comap (LinearMap.funLeft F F fun i : P ↦ (u, i))) ⊓
     ⨅ v : V, C₀.comap (LinearMap.funLeft F F fun j : P ↦ R (v, j))
@@ -99,7 +105,7 @@ section DivisionRing
 
 variable [DivisionRing F]
 
-/-- The Tanner code is the kernel of the map that sends a word to the classes modulo `C₀` of
+/-- The Tanner code is the kernel of the map that sends a word to the classes modulo {lean}`C₀` of
 the words read along the ports at all left and all right vertices. -/
 private theorem ker_pi_mkQ_comp_funLeft (R : V × P → U × P) (C₀ : LinearCode F P) :
     LinearMap.ker (LinearMap.pi fun w : U ⊕ V ↦ C₀.mkQ ∘ₗ LinearMap.funLeft F F
@@ -107,8 +113,9 @@ private theorem ker_pi_mkQ_comp_funLeft (R : V × P → U × P) (C₀ : LinearCo
   simp only [LinearMap.ker_pi, LinearMap.ker_comp, Submodule.ker_mkQ, iInf_sum, Sum.elim_inl,
     Sum.elim_inr, tannerCode]
 
-/-- If the inner code has infinite codimension, the codimension of the Tanner code has `finrank`
-equal to `0`: it is infinite as well when there is a left vertex, and `0` otherwise. -/
+/-- If the inner code has infinite codimension, the codimension of the Tanner code has
+{name}`Module.finrank` equal to $`0`: it is infinite as well when there is a left vertex, and $`0`
+otherwise. -/
 private theorem finrank_quotient_tannerCode_eq_zero (R : V × P → U × P) (C₀ : LinearCode F P)
     (hQ : ¬Module.Finite F ((P → F) ⧸ C₀)) :
     Module.finrank F ((U × P → F) ⧸ tannerCode R C₀) = 0 := by
@@ -127,8 +134,8 @@ private theorem finrank_quotient_tannerCode_eq_zero (R : V × P → U × P) (C�
     (Function.Surjective.of_comp (g := (tannerCode R C₀).mkQ) ?_)
   rwa [← LinearMap.coe_comp, Submodule.liftQ_mkQ]
 
-/-- The codimension of the Tanner code is at most `|U| + |V|` times the codimension of the
-inner code: every vertex imposes the conditions that cut out `C₀`. -/
+/-- The codimension of the Tanner code is at most $`|U| + |V|` times the codimension of the
+inner code: every vertex imposes the conditions that cut out {lean}`C₀`. -/
 theorem finrank_quotient_tannerCode_le [Fintype U] [Fintype V]
     (R : V × P → U × P) (C₀ : LinearCode F P) :
     Module.finrank F ((U × P → F) ⧸ tannerCode R C₀) ≤
@@ -142,10 +149,10 @@ theorem finrank_quotient_tannerCode_le [Fintype U] [Fintype V]
   rw [Module.finrank_pi_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_sum,
     smul_eq_mul]
 
-/-- The rate bound for Tanner codes: for injective `R` with `n` left vertices and `D` ports, and
-an inner code `C₀` of dimension `k₀`, the Tanner code satisfies `2 k₀ n ≤ dim + D n`. So its
-dimension is at least `2 k₀ n - D n`. When `D n > 0`, its rate is at least `2 r₀ - 1` with
-`r₀ = k₀ / D`. -/
+/-- The rate bound for Tanner codes: for injective {lean}`R` with $`n` left vertices and $`D` ports,
+and an inner code {lean}`C₀` of dimension $`k_0`, the Tanner code satisfies
+$`2 k_0 n \le \dim + D n`. So its dimension is at least $`2 k_0 n - D n`. When $`D n > 0`, its rate
+is at least $`2 r_0 - 1` with $`r_0 = k_0 / D`. -/
 theorem two_mul_finrank_mul_card_le_finrank_tannerCode_add_card_mul_card [Fintype U] [Fintype P]
     {R : V × P → U × P} (hR : Function.Injective R) (C₀ : LinearCode F P) :
     2 * Module.finrank F C₀ * Fintype.card U ≤

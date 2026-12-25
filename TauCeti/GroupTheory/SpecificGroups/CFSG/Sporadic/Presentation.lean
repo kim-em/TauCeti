@@ -98,7 +98,7 @@ def SporadicName.presentation : SporadicName → GroupPresentation
 theorem SporadicName.presentation_J1 : SporadicName.J1.presentation = Sporadic.j1Presentation :=
   (rfl)
 
-/-- The selected Higman--Sims presentation is the transcribed ATLAS presentation `HSG1-P1`. -/
+/-- The selected Higman--Sims presentation is the transcribed ATLAS presentation HSG1-P1. -/
 @[simp]
 theorem SporadicName.presentation_HS : SporadicName.HS.presentation = Sporadic.hsPresentation := by
   rfl

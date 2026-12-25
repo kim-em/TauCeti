@@ -7,35 +7,39 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.SpinCarrier.FixedPoints
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeD.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic-field fixed points of twisted type D
 
-The square of the Steinberg endomorphism of `²Dₙ(q)` is the entrywise `q²`-power
-Frobenius. The graph automorphism and the `q`-power Frobenius commute with coefficient inclusion.
+The square of the Steinberg endomorphism of $`{}^2D_n(q)` is the entrywise $`q^2`-power
+Frobenius. The graph automorphism and the $`q`-power Frobenius commute with coefficient inclusion.
 Consequently the Steinberg fixed points in the algebraic closure, and their derived central
-quotient, can be computed using the spin carrier over the field of order `q²`.
+quotient, can be computed using the spin carrier over the field of order $`q^2`.
 
 ## Main definitions and results
 
-* `TauCeti.TypeTwistedDLieIndex.quadraticField` is the canonical subfield of the closure
-  with `q²` elements, by `TauCeti.TypeTwistedDLieIndex.card_quadraticField`.
-* `TauCeti.TypeTwistedDLieIndex.quadraticSteinberg` is the graph automorphism composed with
+* {forward}`TauCeti.TypeTwistedDLieIndex.quadraticField` is the canonical subfield of the closure
+  with $`q^2` elements, by {forward}`TauCeti.TypeTwistedDLieIndex.card_quadraticField`.
+* {forward}`TauCeti.TypeTwistedDLieIndex.quadraticSteinberg` is the graph automorphism composed with
   Frobenius over the quadratic field.
-* `TauCeti.TypeTwistedDLieIndex.quadraticFixedPointsEquiv` identifies its fixed subgroup with
-  the classification index's fixed subgroup in the closure. Its matrix entries are described
-  by `TauCeti.TypeTwistedDLieIndex.quadraticFixedPointsEquiv_entry`.
-* `TauCeti.TypeTwistedDLieIndex.quadraticGroupEquiv` transports the derived central quotient.
+* {forward}`TauCeti.TypeTwistedDLieIndex.quadraticFixedPointsEquiv` identifies its fixed subgroup
+  with the classification index's fixed subgroup in the closure. Its matrix entries are described by
+  {forward}`TauCeti.TypeTwistedDLieIndex.quadraticFixedPointsEquiv_entry`.
+* {forward}`TauCeti.TypeTwistedDLieIndex.quadraticGroupEquiv` transports the derived central
+  quotient.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.2 and 14.
-* AxiomMath, *CFSG*, `CFSG.RankThree.PartTwo.Census.Carrier.SpinTDGroup`, for the subsequent
-  descent of the vector representation to an orthogonal form over `𝔽_q`.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.2 and 14.
+* AxiomMath, _CFSG_, its spin carrier group of twisted type D (rank-three census, part two), for the
+  subsequent descent of the vector representation to an orthogonal form over $`\mathbb{F}_q`.
 
 The proof follows the coefficient extension argument in
-`TauCeti.GroupTheory.SpecificGroups.CFSG.SpecialUnitaryFrobenius`, using the untwisted spin
-carrier's Frobenius descent for the range of the coefficient inclusion.
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.SpecialUnitaryFrobenius`, using the
+untwisted spin carrier's Frobenius descent for the range of the coefficient inclusion.
 -/
 
 public section
@@ -54,19 +58,20 @@ local notation "p" => d.val.characteristic
 local notation "k" => d.val.fieldExponent
 local notation "K" => d.val.Closure
 
-/-- The subfield of the closure consisting of roots of `X^(q²) - X`. -/
+/-- The subfield of the closure consisting of roots of $`X^{q^2} - X`. -/
 def quadraticField : Subfield K := frobeniusFixedSubfield K p (k * 2)
 
-/-- The coefficient field consists of the points fixed by the `q²`-power Frobenius. -/
+/-- The coefficient field consists of the points fixed by the $`q^2`-power Frobenius. -/
 theorem quadraticField_def : d.quadraticField = frobeniusFixedSubfield K p (k * 2) :=
   (rfl)
 
-/-- An element lies in the quadratic coefficient field exactly when its `q²`-th power is itself. -/
+/-- An element lies in the quadratic coefficient field exactly when its $`q^2`-th power is itself.
+-/
 @[simp]
 theorem mem_quadraticField_iff {a : K} : a ∈ d.quadraticField ↔ a ^ p ^ (k * 2) = a := by
   rw [quadraticField_def, mem_frobeniusFixedSubfield]
 
-/-- The quadratic coefficient field has `q²` elements. -/
+/-- The quadratic coefficient field has $`q^2` elements. -/
 theorem card_quadraticField : Nat.card ↥d.quadraticField = d.val.fieldOrder ^ 2 := by
   rw [quadraticField_def, card_frobeniusFixedSubfield K p (k * 2)
     (mul_ne_zero d.val.fieldExponent_pos.ne' two_ne_zero), pow_mul,
@@ -78,7 +83,7 @@ instance finite_quadraticField : Finite ↥d.quadraticField := by
   exact finite_frobeniusFixedSubfield K p (k * 2)
     (mul_ne_zero d.val.fieldExponent_pos.ne' two_ne_zero)
 
-/-- The graph automorphism composed with the `q`-power Frobenius over the quadratic field. -/
+/-- The graph automorphism composed with the $`q`-power Frobenius over the quadratic field. -/
 def quadraticSteinberg : points n hn ↥d.quadraticField →* points n hn ↥d.quadraticField :=
   (graphAutPoints n hn ↥d.quadraticField).toMonoidHom.comp
     (TypeDSpinCarrier.frobenius n hn p k ↥d.quadraticField)

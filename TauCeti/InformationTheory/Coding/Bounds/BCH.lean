@@ -8,33 +8,37 @@ module
 public import Mathlib.InformationTheory.Hamming
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import TauCeti.InformationTheory.Coding.ReedSolomon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The BCH bound
 
-Let `β` be a primitive `n`-th root of unity in a field `K`. A nonzero word `c : Fin n → K` with
-the `δ - 1` consecutive roots `β ^ b, β ^ (b + 1), …, β ^ (b + δ - 2)`, in the sense that
-`∑ i, c i * β ^ (i * (b + j)) = 0` for `j < δ - 1`, has weight at least `δ`. This is the bound
-of Bose and Ray-Chaudhuri and of Hocquenghem on the minimum distance of BCH codes; for `b = 1` and
-`β` a generator of the multiplicative group of a finite field it is the distance of the
-Reed–Solomon code.
+Let $`\beta` be a primitive $`n`-th root of unity in a field $`K`. A nonzero word
+$`c \colon \operatorname{Fin}(n) \to K` with the $`\delta - 1` consecutive roots
+$`\beta^b, \beta^{b + 1}, \ldots, \beta^{b + \delta - 2}`, in the sense that
+$`\sum_{i} c(i)\, \beta^{i(b + j)} = 0` for $`j < \delta - 1`, has weight at least $`\delta`. This
+is the bound of Bose and Ray-Chaudhuri and of Hocquenghem on the minimum distance of BCH codes; for
+$`b = 1` and $`\beta` a generator of the multiplicative group of a finite field it is the distance
+of the Reed–Solomon code.
 
-The word `x i = c i * β ^ (i * b)` has the weight of `c`, and the hypothesis says that it is
-orthogonal to the Reed–Solomon code with the distinct points `β ^ i` and parameter `δ - 1`. By
-the duality of generalized Reed–Solomon codes (`TauCeti.euclideanDual_grsCode`), `x` is the word
-of a nonzero polynomial of degree less than `n - (δ - 1)` at these points, which vanishes at fewer
-than `n - (δ - 1)` of them.
+The word $`x(i) = c(i) \cdot \beta^{i \cdot b}` has the weight of $`c`, and the hypothesis says that
+it is orthogonal to the Reed–Solomon code with the distinct points $`\beta^i` and parameter
+$`\delta - 1`. By the duality of generalized Reed–Solomon codes
+({name}`TauCeti.euclideanDual_grsCode`), $`x` is the word of a nonzero polynomial of degree less
+than $`n - (\delta - 1)` at these points, which vanishes at fewer than $`n - (\delta - 1)` of them.
 
 ## Main results
 
-* `TauCeti.le_hammingNorm_of_isPrimitiveRoot`: **the BCH bound**.
+* {forward}`TauCeti.le_hammingNorm_of_isPrimitiveRoot`: *the BCH bound*.
 
 ## References
 
-* V. Guruswami, A. Rudra and M. Sudan, *Essential Coding Theory*, Exercises 5.9 and 5.11.
-* R. C. Bose and D. K. Ray-Chaudhuri, *On a class of error correcting binary group codes*,
+* V. Guruswami, A. Rudra and M. Sudan, _Essential Coding Theory_, Exercises 5.9 and 5.11.
+* R. C. Bose and D. K. Ray-Chaudhuri, _On a class of error correcting binary group codes_,
   Information and Control 3 (1960).
-* A. Hocquenghem, *Codes correcteurs d'erreurs*, Chiffres 2 (1959).
+* A. Hocquenghem, _Codes correcteurs d'erreurs_, Chiffres 2 (1959).
 -/
 
 public section
@@ -43,9 +47,9 @@ open Polynomial
 
 namespace TauCeti
 
-/-- **The BCH bound.** Let `β` be a primitive `n`-th root of unity in a field. A nonzero word
-`c : Fin n → K` with `∑ i, c i * β ^ (i * (b + j)) = 0` for every `j < δ - 1` has weight at
-least `δ`. -/
+/-- *The BCH bound.* Let {lean}`β` be a primitive {lean}`n`-th root of unity in a field. A nonzero
+word {lean}`c : Fin n → K` with $`\sum_{i} c(i)\, \beta^{i(b + j)} = 0` for every $`j < \delta - 1`
+has weight at least {lean}`δ`. -/
 theorem le_hammingNorm_of_isPrimitiveRoot {K : Type*} [Field K] [DecidableEq K] {n : ℕ} {β : K}
     (hβ : IsPrimitiveRoot β n) {b δ : ℕ} {c : Fin n → K} (hc : c ≠ 0)
     (h : ∀ j < δ - 1, ∑ i : Fin n, c i * β ^ ((i : ℕ) * (b + j)) = 0) :

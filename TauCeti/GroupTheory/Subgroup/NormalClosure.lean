@@ -6,24 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Group.Subgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal generators inside a subgroup
 
-Suppose the normal closure of `R` in `G` lies in a subgroup `H`. To normally generate that
-kernel inside `H`, it suffices to conjugate `R` by representatives `t` with `G = H T`.
+Suppose the normal closure of $`R` in $`G` lies in a subgroup $`H`. To normally generate that
+kernel inside $`H`, it suffices to conjugate $`R` by representatives $`t` with $`G = H T`.
 The representatives need not be unique. In particular, a right transversal supplies a
 complete family of subgroup relators, not merely relations valid in a quotient image.
 
 This is the normal-generation step in the Reidemeister–Schreier theorem. It is independent
-of freeness, finiteness and the choice of generators for `H`.
+of freeness, finiteness and the choice of generators for $`H`.
 
-Conjugate elements have the same normal closure (`IsConj.normalClosure_singleton_eq`),
+Conjugate elements have the same normal closure ({forward}`IsConj.normalClosure_singleton_eq`),
 so a relator may be replaced by any of its conjugates without changing the presented group.
 
 ## References
 
-* D. L. Johnson, *Presentations of Groups*, second edition, Chapter 9.
+* D. L. Johnson, _Presentations of Groups_, second edition, Chapter 9.
 -/
 
 public section
@@ -32,9 +35,10 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- If `normalClosure R ≤ H` and every element of `G` is `h * t` with `h ∈ H` and `t ∈ T`,
-then the conjugates `t * r * t⁻¹` normally generate `normalClosure R` inside `H`.
-Neither distinct cosets nor a normal subgroup `H` are required. -/
+/-- If {lean}`normalClosure R ≤ H` and every element of {lean}`G` is $`h \cdot t` with $`h \in H`
+and $`t \in T`, then the conjugates $`t \cdot r \cdot t^{-1}` normally generate
+{lean}`normalClosure R` inside {lean}`H`. Neither distinct cosets nor a normal subgroup {lean}`H`
+are required. -/
 theorem normalClosure_conjugates_eq_subgroupOf (H : Subgroup G) (R T : Set G)
     (hR : normalClosure R ≤ H) (hT : ∀ g : G, ∃ h : H, ∃ t ∈ T, (h : G) * t = g) :
     normalClosure {x : H | ∃ t ∈ T, ∃ r ∈ R, t * r * t⁻¹ = (x : G)} =

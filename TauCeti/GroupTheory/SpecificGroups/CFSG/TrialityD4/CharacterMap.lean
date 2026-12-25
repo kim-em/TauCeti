@@ -9,14 +9,16 @@ public import TauCeti.LinearAlgebra.Basis.DiagonalTorus.CharacterMap
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.Assembly
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TrialityD4.Basic
 
+set_option doc.verso true
+
 /-!
 # The character pullback of the triality Steinberg map
 
-For a validated `³D₄(q)` index, the Steinberg map on the tripled carrier has character pullback
-`ValidLieTypeIndex.datumSteinberg.weightMap`. The torus is parametrized in the index's own
+For a validated $`{}^3D_4(q)` index, the Steinberg map on the tripled carrier has character pullback
+{forward}`ValidLieTypeIndex.datumSteinberg.weightMap`. The torus is parametrized in the index's own
 Bourbaki-numbered fundamental-weight coordinates, not in a second set of coordinates on a spin
 carrier. Its graph factor pulls characters back by the inverse native diagram action, while
-its Frobenius factor multiplies them by the recorded field order `q`.
+its Frobenius factor multiplies them by the recorded field order $`q`.
 
 This supplies the represented torus computation for comparison with independently constructed
 canonical point maps. It asserts neither such a carrier comparison nor finiteness or simplicity
@@ -24,10 +26,11 @@ of the fixed-point candidate.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, §11.
-* The point maps are those of `TauCeti.TypeTrialityD4LieIndex`; the character maps are those of
-  `TauCeti.GraphTwistedIndex.datumGraphAut` and `TauCeti.ValidLieTypeIndex.datumSteinberg`.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, §11.
+* The point maps are those of {name}`TauCeti.TypeTrialityD4LieIndex`; the character maps are those
+  of {name}`TauCeti.GraphTwistedIndex.datumGraphAut` and
+  {name}`TauCeti.ValidLieTypeIndex.datumSteinberg`.
 -/
 
 public section

@@ -9,33 +9,37 @@ public import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Matrix
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary root subgroup of the Heisenberg group
 
-For an involution `σ` of a commutative ring, the equations `y = σ(x)` and
-`z + σ(z) = x σ(x)` define a subgroup of the Heisenberg group. Its matrices are exactly the
-upper unitriangular isometries of the signed reversal form
-`!![0, 0, 1; 0, -1, 0; 1, 0, 0]`. Over a quadratic finite-field extension this is the twisted
-root group in `SU₃`, including in characteristic two. For an arbitrary ring endomorphism `σ` the
-same isometry condition reads `y = σ(x)`, `x = σ(y)` and `z + σ(z) = x y`
-(`TauCeti.HeisenbergGroup.mem_unitarySubgroup_iff`).
+For an involution $`\sigma` of a commutative ring, the equations $`y = \sigma(x)` and
+$`z + \sigma(z) = x \sigma(x)` define a subgroup of the Heisenberg group. Its matrices are exactly
+the upper unitriangular isometries of the signed reversal form
+{lean}`!![0, 0, 1; 0, -1, 0; 1, 0, 0]`. Over a quadratic finite-field extension this is the twisted
+root group in $`\operatorname{SU}_3`, including in characteristic two. For an arbitrary ring
+endomorphism $`\sigma` the same isometry condition reads $`y = \sigma(x)`, $`x = \sigma(y)` and
+$`z + \sigma(z) = x y` ({forward}`TauCeti.HeisenbergGroup.mem_unitarySubgroup_iff`).
 
 Multiplication and inversion are inherited from the Heisenberg group, so the parameters obey
-`(x,z)(x',z') = (x+x', z+z'+x σ(x'))`. The commutator has parameters
-`(0, x σ(x') - x' σ(x))` and is central. These formulas use no division by two. Over a
+$`(x,z)(x',z') = (x+x', z+z'+x \sigma(x'))`. The commutator has parameters
+$`(0, x \sigma(x') - x' \sigma(x))` and is central. These formulas use no division by two. Over a
 nontrivial commutative ring with an involution the group is nontrivial
-(`TauCeti.HeisenbergGroup.nontrivial_unitarySubgroup`).
+({forward}`TauCeti.HeisenbergGroup.nontrivial_unitarySubgroup`).
 
 The construction is functorial in the ring with its endomorphism. An injective ring homomorphism
-intertwining `σ` and `τ` whose range contains the fixed points of `τ ∘ τ` maps the unitary root
-subgroup for `σ` onto the one for `τ` (`TauCeti.HeisenbergGroup.map_unitarySubgroup`), since the
-coordinates of a unitary root element are fixed by `τ ∘ τ`.
+intertwining $`\sigma` and $`\tau` whose range contains the fixed points of $`\tau \circ \tau` maps
+the unitary root subgroup for $`\sigma` onto the one for $`\tau`
+({forward}`TauCeti.HeisenbergGroup.map_unitarySubgroup`), since the coordinates of a unitary root
+element are fixed by $`\tau \circ \tau`.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Wiley (1972), Chapter 13.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 11.
+* R. W. Carter, _Simple Groups of Lie Type_, Wiley (1972), Chapter 13.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 11.
 -/
 
 public section
@@ -112,8 +116,8 @@ theorem map_map_z (a : unitarySubgroup σ) :
 
 end unitarySubgroup
 
-/-- A Heisenberg element preserves the signed reversal form exactly when `y = σ x`, `x = σ y`
-and `z + σ z = x * y`. -/
+/-- A Heisenberg element preserves the signed reversal form exactly when $`y = \sigma x`,
+$`x = \sigma y` and $`z + \sigma(z) = x \cdot y`. -/
 theorem mem_unitarySubgroup_iff {a : HeisenbergGroup R} :
     a ∈ unitarySubgroup σ ↔ a.y = σ a.x ∧ a.x = σ a.y ∧ a.z + σ a.z = a.x * a.y := by
   constructor
@@ -138,8 +142,8 @@ section Map
 
 variable {S : Type*} [CommRing S] {τ : S →+* S} {f : R →+* S}
 
-/-- A ring homomorphism `f` with `f ∘ σ = τ ∘ f` carries the unitary root subgroup for `σ` into
-the unitary root subgroup for `τ`. -/
+/-- A ring homomorphism {lean}`f` with $`f \circ \sigma = \tau \circ f` carries the unitary root
+subgroup for {lean}`σ` into the unitary root subgroup for {lean}`τ`. -/
 theorem map_mem_unitarySubgroup (hf : ∀ r, f (σ r) = τ (f r)) {a : HeisenbergGroup R}
     (ha : a ∈ unitarySubgroup σ) : map f a ∈ unitarySubgroup τ := by
   obtain ⟨hy, hx, hz⟩ := mem_unitarySubgroup_iff.mp ha
@@ -148,8 +152,9 @@ theorem map_mem_unitarySubgroup (hf : ∀ r, f (σ r) = τ (f r)) {a : Heisenber
   · simp [← hf, ← hx]
   · simp [← hf, ← map_add, ← map_mul, hz]
 
-/-- For an injective ring homomorphism `f` with `f ∘ σ = τ ∘ f`, a Heisenberg element lies in the
-unitary root subgroup for `σ` exactly when its image lies in the unitary root subgroup for `τ`. -/
+/-- For an injective ring homomorphism {lean}`f` with $`f \circ \sigma = \tau \circ f`, a Heisenberg
+element lies in the unitary root subgroup for {lean}`σ` exactly when its image lies in the unitary
+root subgroup for {lean}`τ`. -/
 theorem map_mem_unitarySubgroup_iff (hf : ∀ r, f (σ r) = τ (f r)) (hinj : Function.Injective f)
     {a : HeisenbergGroup R} : map f a ∈ unitarySubgroup τ ↔ a ∈ unitarySubgroup σ := by
   refine ⟨fun ha ↦ ?_, map_mem_unitarySubgroup hf⟩
@@ -157,10 +162,11 @@ theorem map_mem_unitarySubgroup_iff (hf : ∀ r, f (σ r) = τ (f r)) (hinj : Fu
   simp only [map_apply, ← hf, ← map_add, ← map_mul] at hy hx hz
   exact mem_unitarySubgroup_iff.mpr ⟨hinj hy, hinj hx, hinj hz⟩
 
-/-- **The unitary root subgroup only depends on the fixed points of the squared endomorphism.**
-Let `f` be an injective ring homomorphism with `f ∘ σ = τ ∘ f` whose range contains every element
-fixed by `τ ∘ τ`. Then `f` maps the unitary root subgroup for `σ` onto the unitary root subgroup
-for `τ`: the coordinates of a unitary root element are fixed by `τ ∘ τ`. -/
+/-- *The unitary root subgroup only depends on the fixed points of the squared endomorphism.* Let
+{lean}`f` be an injective ring homomorphism with $`f \circ \sigma = \tau \circ f` whose range
+contains every element fixed by $`\tau \circ \tau`. Then {lean}`f` maps the unitary root subgroup
+for {lean}`σ` onto the unitary root subgroup for {lean}`τ`: the coordinates of a unitary root
+element are fixed by $`\tau \circ \tau`. -/
 theorem map_unitarySubgroup (hf : ∀ r, f (σ r) = τ (f r)) (hinj : Function.Injective f)
     (hrange : ∀ s, τ (τ s) = s → s ∈ Set.range f) :
     (unitarySubgroup σ).map (map f) = unitarySubgroup τ := by
@@ -179,8 +185,8 @@ end Map
 
 variable (hσ : Function.Involutive σ)
 
-/-- For an involution `σ`, a Heisenberg element preserves the signed reversal form exactly
-when `y = σ x` and `z + σ z = x * σ x`. -/
+/-- For an involution {lean}`σ`, a Heisenberg element preserves the signed reversal form exactly
+when $`y = \sigma x` and $`z + \sigma(z) = x \cdot \sigma(x)`. -/
 @[simp]
 theorem mem_unitarySubgroup (hσ : Function.Involutive σ) {a : HeisenbergGroup R} :
     a ∈ unitarySubgroup σ ↔ a.y = σ a.x ∧ a.z + σ a.z = a.x * σ a.x := by
@@ -273,7 +279,7 @@ theorem unitaryMk_mul_unitaryMk (x z x' z' : R)
         linear_combination hz + hz') := by
   apply unitarySubgroup.ext <;> rfl
 
-/-- Inversion negates the first parameter and maps the second parameter by `σ`. -/
+/-- Inversion negates the first parameter and maps the second parameter by {lean}`σ`. -/
 @[simp]
 theorem unitaryMk_inv (x z : R) (hz : z + σ z = x * σ x) :
     (unitaryMk σ hσ x z hz)⁻¹ =
@@ -309,8 +315,8 @@ theorem commutatorElement_unitaryMk (x z x' z' : R)
   apply Subtype.ext
   exact (unitarySubgroup.coe_commutatorElement _ _).trans (by simp)
 
-/-- **The unitary root group is nontrivial** over every nontrivial commutative ring with an
-involution `σ`, including `σ = id`. -/
+/-- *The unitary root group is nontrivial* over every nontrivial commutative ring with an
+involution {lean}`σ`, including $`\sigma = id`. -/
 theorem nontrivial_unitarySubgroup [Nontrivial R] (hσ : Function.Involutive σ) :
     Nontrivial (unitarySubgroup σ) := by
   -- The parameters `(2, 2)` satisfy the trace equation, and are nontrivial unless `2 = 0`, in
