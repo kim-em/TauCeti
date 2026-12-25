@@ -11,11 +11,13 @@ import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.GaloisGroup
 import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.InfinitePlace
 import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.Ramification
 
+set_option doc.verso true
+
 /-!
 # When a quadratic genus field is the Hilbert class field
 
-For squarefree `d < 0`, the canonical genus field is everywhere unramified over its quadratic
-base. If the class number of that base equals the genus-field degree `2 ^ (t - 1)`, where `t`
+For squarefree $`d < 0`, the canonical genus field is everywhere unramified over its quadratic
+base. If the class number of that base equals the genus-field degree $`2^{t - 1}`, where $`t`
 is the number of prime discriminants, every embedding of the genus field into the separable
 closure of the base has image equal to the Hilbert class field.
 
@@ -25,8 +27,8 @@ unramified in this comparison; real places may become complex.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §6.A.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §6.
+* D. A. Cox, _Primes of the Form x² + ny²_, §6.A.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §6.
 -/
 
 public noncomputable section

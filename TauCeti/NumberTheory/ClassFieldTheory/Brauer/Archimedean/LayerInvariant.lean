@@ -8,25 +8,28 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Archimedean.ClassFormation
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite-layer invariants at archimedean places
 
 Inflation from a finite Galois layer over an archimedean completion, followed by its Brauer
-invariant, is injective and has image precisely the degree-torsion subgroup of `ℚ/ℤ`.
-At a real place the absolute Galois group has order two: the full quadratic layer accounts for
-the entire real Brauer group, whereas the trivial layer has zero invariant. At a complex place
-every layer is trivial.
+invariant, is injective and has image precisely the degree-torsion subgroup of
+$`\mathbb{Q}/\mathbb{Z}`. At a real place the absolute Galois group has order two: the full
+quadratic layer accounts for the entire real Brauer group, whereas the trivial layer has zero
+invariant. At a complex place every layer is trivial.
 
 These results supply the invariant maps and their range axiom for the archimedean units class
 formation on layers whose ground subgroup is the whole absolute Galois group. They use the same
-`infiniteInvMap` as the global sum of local invariants.
+{name}`TauCeti.ClassFieldTheory.infiniteInvMap` as the global sum of local invariants.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§1–3.
-* J.-P. Serre, *Local Fields*, Chapter XIII, §1.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§1–3.
+* J.-P. Serre, _Local Fields_, Chapter XIII, §1.
 
-The construction uses `brInfl` and `infiniteInvMap`.
+The construction uses {name}`TauCeti.ClassFieldTheory.brInfl` and
+{name}`TauCeti.ClassFieldTheory.infiniteInvMap`.
 -/
 
 public noncomputable section
@@ -68,7 +71,7 @@ theorem infiniteLayerInv_eq_zero_iff (w : InfinitePlace K)
   map_eq_zero_iff _ (infiniteLayerInv_injective w V)
 
 open scoped Classical in
-/-- The finite-layer invariant is zero on the zero class and `1/2` on every nonzero class. -/
+/-- The finite-layer invariant is zero on the zero class and $`1/2` on every nonzero class. -/
 theorem infiniteLayerInv_apply_eq_ite (w : InfinitePlace K)
     (V : OpenNormalSubgroup (AbsoluteGaloisGroup w.Completion))
     (x : (NormalLayer.ofOpenNormal V).H (unitsFormation w.Completion) 2) :
@@ -86,7 +89,7 @@ theorem infiniteLayerInv_apply_of_isComplex (w : InfinitePlace K) (hw : w.IsComp
   rw [infiniteLayerInv_apply, infiniteInvMap_eq_zero_of_isComplex w hw]
 
 /-- The image of a finite-layer archimedean invariant is exactly the degree-torsion subgroup of
-`ℚ/ℤ`, including the trivial layers of degree one. -/
+$`\mathbb{Q}/\mathbb{Z}`, including the trivial layers of degree one. -/
 @[simp]
 theorem range_infiniteLayerInv (w : InfinitePlace K)
     (V : OpenNormalSubgroup (AbsoluteGaloisGroup w.Completion)) :

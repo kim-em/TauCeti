@@ -11,31 +11,35 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Comparison
 import TauCeti.RepresentationTheory.Homological.ContCohomology.DegreeZero
 import TauCeti.Algebra.Module.ZMod.Extend
 import TauCeti.Algebra.Module.ZMod.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right exactness of local second cohomology
 
 For finite smooth discrete coefficients of exponent invertible in a nonarchimedean local field,
-`H²` carries surjections to surjections. Consequently the long exact sequence of a short exact
-sequence of such coefficients terminates at `H²`. This is the endpoint needed for
+$`H^2` carries surjections to surjections. Consequently the long exact sequence of a short exact
+sequence of such coefficients terminates at $`H^2`. This is the endpoint needed for
 multiplicativity of the three-term local Euler characteristic.
 
 The proof uses local Tate duality for the named evaluation pairing
-(`tateDualityPairing_flip_perfect`). The dual coefficient map is injective on invariants, and
-characters of these invariants extend because `ZMod n` is self-injective. Naturality of the
-pairing then transports the extended character back to a second cohomology class.
+({name (full := TauCeti.ClassFieldTheory.tateDualityPairing_flip_perfect)}`tateDualityPairing_flip_perfect`).
+The dual coefficient map is injective on invariants, and characters of these invariants extend
+because {forward_lean}`ZMod n` is self-injective. Naturality of the pairing then transports the
+extended character back to a second cohomology class.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.coeffMap_two_surjective`: a surjective coefficient morphism induces
-  a surjection on local `H²`.
-* `TauCeti.ClassFieldTheory.explicitCoeff2_surjective`: the corresponding surjectivity statement
-  for the explicit degree-two model.
+* {forward}`TauCeti.ClassFieldTheory.coeffMap_two_surjective`: a surjective coefficient morphism
+  induces a surjection on local $`H^2`.
+* {forward}`TauCeti.ClassFieldTheory.explicitCoeff2_surjective`: the corresponding surjectivity
+  statement for the explicit degree-two model.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, proof of Theorem 2.8.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (7.2.6), (7.3.1).
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, proof of Theorem 2.8.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (7.2.6), (7.3.1).
 -/
 
 public noncomputable section
@@ -103,8 +107,9 @@ theorem coeffMap_two_surjective (hn : IsUnit (n : F)) {B C : GalRep n F}
   exact add_eq_right.mp hadd.symm
 
 /-- A surjection from a finite smooth discrete Galois representation to a discrete one induces a
-surjection on explicit `H²`, through any equivariant additive map `φ` with the same underlying
-function. This is `coeffMap_two_surjective` read through the explicit degree-two comparison. -/
+surjection on explicit $`H^2`, through any equivariant additive map {lean}`φ` with the same
+underlying function. This is {name}`coeffMap_two_surjective` read through the explicit degree-two
+comparison. -/
 theorem explicitCoeff2_surjective (hn : IsUnit (n : F)) {B C : GalRep n F}
     [Finite B.V] [Fact (IsSmoothDiscrete (ZMod n) B)] [DiscreteTopology C.V]
     (g : B ⟶ C) (hg : Function.Surjective g.hom)

@@ -8,51 +8,62 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Restriction
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Transitivity
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms between levels, and the ground-level norm of a restriction
 
-Let `T : LayerRestriction small big` be a restriction of finite normal layers, the layer `K/F`
-restricted to `K/E` for an intermediate field `F ⊆ E ⊆ K`, with ground subgroups `U' ≤ U`. On
-ground levels a restriction has the inclusion `A^U ⊆ A^{U'}` (`LayerRestriction.groundInclusion`)
-and, in the other direction, the **norm** `N_{U/U'} : A^{U'} → A^U`, the sum of the translates of
-an element by representatives of the cosets `U/U'`. It is the map the Artin–Tate functoriality
-diagram `artinMap_groundNorm` is stated against.
+Let $`T` a {name (full := TauCeti.ClassFieldTheory.LayerRestriction)}`LayerRestriction` from
+$`\mathrm{small}` to $`\mathrm{big}` be a restriction of finite normal layers, the layer $`K/F`
+restricted to $`K/E` for an intermediate field $`F \subseteq E \subseteq K`, with ground subgroups
+$`U' \le U`. On ground levels a restriction has the inclusion $`A^U \subseteq A^{U'}`
+({name (full := TauCeti.ClassFieldTheory.LayerRestriction.groundInclusion)}`LayerRestriction.groundInclusion`)
+and, in the other direction, the *norm* $`N_{U/U'} : A^{U'} \to A^U`, the sum of the translates of
+an element by representatives of the cosets $`U/U'`. It is the map the Artin–Tate functoriality
+diagram
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Formation.ArtinMap")}`TauCeti.ClassFieldTheory.LayerRestriction.artinMap_groundNorm`
+is stated against.
 
-The norm is not a new construction. The level `A^W` of an open subgroup is the degree-zero
-cohomology `H⁰(W, A)` of `W` acting on the coefficient module (`Formation.levelEquivH0`), and the
-norm `Formation.levelNorm` between the levels of any open subgroups `W' ≤ W` is Tau Ceti's
-relative degree-zero corestriction `ContCohomology.explicitCor0Le` along `W' ≤ W`, read on levels.
-The ground-level norm of a restriction is its instance `W = U`, `W' = U'`.
+The norm is not a new construction. The level $`A^W` of an open subgroup is the degree-zero
+cohomology $`H^0(W, A)` of $`W` acting on the coefficient module
+({name (full := TauCeti.ClassFieldTheory.Formation.levelEquivH0)}`Formation.levelEquivH0`), and the
+norm {forward (full := TauCeti.ClassFieldTheory.Formation.levelNorm)}`Formation.levelNorm` between
+the levels of any open subgroups $`W' \le W` is Tau Ceti's relative degree-zero corestriction
+{name (full := TauCeti.ContCohomology.explicitCor0Le)}`ContCohomology.explicitCor0Le` along
+$`W' \le W`, read on levels. The ground-level norm of a restriction is its instance $`W = U`,
+$`W' = U'`.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.Formation.levelNorm`: the norm `A^{W'} → A^W` between the levels of
-  open subgroups `W' ≤ W`.
-* `TauCeti.ClassFieldTheory.LayerRestriction.groundNorm`: the norm `A^{U'} → A^U` between the
-  ground levels of a restriction.
+* {forward}`TauCeti.ClassFieldTheory.Formation.levelNorm`: the norm $`A^{W'} \to A^W` between the
+  levels of open subgroups $`W' \le W`.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.groundNorm`: the norm $`A^{U'} \to A^U`
+  between the ground levels of a restriction.
 
 ## Main statements
 
-* `TauCeti.ClassFieldTheory.Formation.levelNorm_top_apply_coe`: the norm to the level of `G` is
-  the sum of the translates by representatives of the cosets in `G`.
-* `TauCeti.ClassFieldTheory.Formation.levelNorm_inclusion`: the norm of an element of the larger
-  level `A^W` is its multiple by the index `[W : W']`.
-* `TauCeti.ClassFieldTheory.Formation.levelNorm_trans`: norms between levels compose along a
-  tower of open subgroups.
-* `TauCeti.ClassFieldTheory.NormalLayer.toAddMonoidHom_norm`: the norm of a layer is the norm
-  `Formation.levelNorm` between its top and ground levels.
-* `TauCeti.ClassFieldTheory.LayerRestriction.groundNorm_apply_coe`: the norm is the sum of the
-  translates by coset representatives.
-* `TauCeti.ClassFieldTheory.LayerRestriction.groundNorm_groundInclusion`: the norm of an element of
-  the ground level `A^U` is its multiple by the relative degree.
-* `TauCeti.ClassFieldTheory.LayerRestriction.groundNorm_trans`: ground-level norms compose along a
-  tower of restrictions.
+* {forward}`TauCeti.ClassFieldTheory.Formation.levelNorm_top_apply_coe`: the norm to the level of
+  $`G` is the sum of the translates by representatives of the cosets in $`G`.
+* {forward}`TauCeti.ClassFieldTheory.Formation.levelNorm_inclusion`: the norm of an element of the
+  larger level $`A^W` is its multiple by the index $`[W : W']`.
+* {forward}`TauCeti.ClassFieldTheory.Formation.levelNorm_trans`: norms between levels compose along
+  a tower of open subgroups.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.toAddMonoidHom_norm`: the norm of a layer is the
+  norm {forward (full := TauCeti.ClassFieldTheory.Formation.levelNorm)}`Formation.levelNorm` between
+  its top and ground levels.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.groundNorm_apply_coe`: the norm is the sum of
+  the translates by coset representatives.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.groundNorm_groundInclusion`: the norm of an
+  element of the ground level $`A^U` is its multiple by the relative degree.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.groundNorm_trans`: ground-level norms compose
+  along a tower of restrictions.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§1–2.
-* J. S. Milne, *Class Field Theory*, Chapter II, 1.29–1.30 (the norm along a subgroup).
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§1–2.
+* J. S. Milne, _Class Field Theory_, Chapter II, 1.29–1.30 (the norm along a subgroup).
 -/
 
 public noncomputable section
@@ -72,17 +83,17 @@ namespace Formation
 
 variable (F : Formation G) {W W' : OpenSubgroup G}
 
-/-- The **norm** `N_{W/W'} : A^{W'} → A^W` between the levels of open subgroups `W' ≤ W`: the
-relative degree-zero corestriction `ContCohomology.explicitCor0Le` along `W' ≤ W`, read on levels
-(`levelEquivH0_levelNorm`) and evaluated by `levelNorm_apply_coe`. The subgroup `W'` need not be
-normal in `W`. -/
+/-- The *norm* $`N_{W/W'} : A^{W'} \to A^W` between the levels of open subgroups $`W' \le W`: the
+relative degree-zero corestriction {name}`ContCohomology.explicitCor0Le` along $`W' \le W`, read on
+levels ({forward}`levelEquivH0_levelNorm`) and evaluated by {forward}`levelNorm_apply_coe`. The
+subgroup {lean}`W'` need not be normal in {lean}`W`. -/
 def levelNorm (h : W' ≤ W) : F.level W' →+ F.level W :=
   (F.levelEquivH0 W).symm.toAddMonoidHom.comp <|
     (ContCohomology.explicitCor0Le G F.toRep.V _ _ (OpenSubgroup.toSubgroup_le.2 h)).comp
       (F.levelEquivH0 W').toAddMonoidHom
 
 /-- Read in degree-zero cohomology, the norm between two levels is the relative corestriction
-`ContCohomology.explicitCor0Le`. -/
+{name}`ContCohomology.explicitCor0Le`. -/
 theorem levelEquivH0_levelNorm (h : W' ≤ W) (x : F.level W') :
     F.levelEquivH0 W (F.levelNorm h x) =
       ContCohomology.explicitCor0Le G F.toRep.V _ _ (OpenSubgroup.toSubgroup_le.2 h)
@@ -94,8 +105,8 @@ theorem levelEquivH0_levelNorm (h : W' ≤ W) (x : F.level W') :
 -- a term up, so a left-hand side stated plainly over `F.toRep.V` or its levels is never found.
 -- This follows #8315; see the implementation notes of `Formation/Basic.lean`.
 /-- The norm between two levels is the sum of the translates by coset representatives, read in the
-ambient module: `N_{W/W'} x = ∑ ρ(g) x` over the representatives `g = q.out` of the cosets
-`q ∈ W/W'`. -/
+ambient module: $`N_{W/W'}(x) = \sum \rho(g)(x)` over the representatives $`g` of the cosets
+$`q \in W/W'` chosen by {name}`Quotient.out`. -/
 @[simp]
 theorem levelNorm_apply_coe (h : W' ≤ W) (x : F.level W') :
     (dsimp% only (F.levelNorm h x : F.toRep.V)) =
@@ -107,9 +118,9 @@ theorem levelNorm_apply_coe (h : W' ≤ W) (x : F.level W') :
   -- operator `ρ` of the formation at its underlying element of `G`.
   rfl
 
-/-- The norm from a level to the level of the whole group `G` is the sum of the translates by
-representatives of the cosets of `W'` in `G`: `N_{G/W'} x = ∑ ρ(g) x` over the representatives
-`g = q.out` of the cosets `q ∈ G/W'`. -/
+/-- The norm from a level to the level of the whole group {lean}`G` is the sum of the translates by
+representatives of the cosets of {lean}`W'` in {lean}`G`: $`N_{G/W'}(x) = \sum \rho(g)(x)` over the
+representatives $`g` of the cosets $`q \in G/W'` chosen by {name}`Quotient.out`. -/
 theorem levelNorm_top_apply_coe (h : W' ≤ ⊤) (x : F.level W') :
     (dsimp% only (F.levelNorm h x : F.toRep.V)) =
       ∑ᶠ q : G ⧸ W'.toSubgroup, F.toRep.ρ (q.out : G) x := by
@@ -138,7 +149,7 @@ theorem levelNorm_self (h : W ≤ W) : F.levelNorm h = AddMonoidHom.id (F.level 
   -- Every coset representative lies in `W`, so it fixes an element of the level `A^W`.
   simp [finsum_eq_sum_of_fintype, F.mem_level.1 x.property, ← Nat.card_eq_fintype_card]
 
-/-- **The norm of an element of the larger level `A^W` is its multiple by the index `[W : W']`.** -/
+/-- *The norm of an element of the larger level $`A^W` is its multiple by the index $`[W : W']`.* -/
 @[simp]
 theorem levelNorm_inclusion (h : W' ≤ W) (x : F.level W) :
     F.levelNorm h (Submodule.inclusion (F.level_antitone h) x) =
@@ -149,7 +160,7 @@ theorem levelNorm_inclusion (h : W' ≤ W) (x : F.level W) :
   simp [finsum_eq_sum_of_fintype, F.mem_level.1 x.property, Subgroup.relIndex,
       Subgroup.index_eq_card]
 
-/-- Norms between levels compose along a tower `W'' ≤ W' ≤ W` of open subgroups. -/
+/-- Norms between levels compose along a tower $`W'' \le W' \le W` of open subgroups. -/
 theorem levelNorm_trans {W'' : OpenSubgroup G} (h : W' ≤ W) (h' : W'' ≤ W') :
     F.levelNorm (h'.trans h) = (F.levelNorm h).comp (F.levelNorm h') := by
   ext x : 1
@@ -167,8 +178,8 @@ namespace NormalLayer
 
 variable (L : NormalLayer G) (F : Formation G)
 
-/-- The norm `N_{U/V} : A^V → A^U` of a layer is the norm `Formation.levelNorm` between its top
-and ground levels. -/
+/-- The norm $`N_{U/V} : A^V \to A^U` of a layer is the norm {name}`Formation.levelNorm` between its
+top and ground levels. -/
 theorem toAddMonoidHom_norm : (L.norm F).toAddMonoidHom = F.levelNorm L.top_le_ground := by
   ext x
   rw [LinearMap.toAddMonoidHom_coe, norm_apply_coe, Formation.levelNorm_apply_coe,
@@ -187,17 +198,18 @@ namespace LayerRestriction
 
 variable {small big : NormalLayer G}
 
-/-- The **norm** `N_{U/U'} : A^{U'} → A^U` along a restriction `U' ≤ U` of ground subgroups: the
-norm `Formation.levelNorm` between the two ground levels, evaluated by `groundNorm_apply_coe`. The
-subgroup `U'` need not be normal in `U`, so this is not the norm of a layer. -/
+/-- The *norm* $`N_{U/U'} : A^{U'} \to A^U` along a restriction $`U' \le U` of ground subgroups: the
+norm {name}`Formation.levelNorm` between the two ground levels, evaluated by
+{forward}`groundNorm_apply_coe`. The subgroup $`U'` need not be normal in $`U`, so this is not the
+norm of a layer. -/
 def groundNorm (T : LayerRestriction small big) (F : Formation G) :
     F.level small.ground →+ F.level big.ground :=
   F.levelNorm T.ground_le
 
 -- `dsimp% only` on the left-hand side, as explained above `Formation.levelNorm_apply_coe`.
 /-- The norm along a restriction is the sum of the translates by coset representatives, read in the
-ambient module: `N_{U/U'} x = ∑ ρ(g) x` over the representatives `g = q.out` of the cosets
-`q ∈ U/U'`. -/
+ambient module: $`N_{U/U'}(x) = \sum \rho(g)(x)` over the representatives $`g` of the cosets
+$`q \in U/U'` chosen by {name}`Quotient.out`. -/
 @[simp]
 theorem groundNorm_apply_coe (T : LayerRestriction small big) (F : Formation G)
     (x : F.level small.ground) : (dsimp% only (T.groundNorm F x : F.toRep.V)) =
@@ -205,7 +217,7 @@ theorem groundNorm_apply_coe (T : LayerRestriction small big) (F : Formation G)
         F.toRep.ρ (q.out : G) x :=
   F.levelNorm_apply_coe T.ground_le x
 
-/-- **The norm of an element of the ground level `A^U` is its multiple by the relative degree.** -/
+/-- *The norm of an element of the ground level $`A^U` is its multiple by the relative degree.* -/
 @[simp]
 theorem groundNorm_groundInclusion (T : LayerRestriction small big) (F : Formation G)
     (x : F.level big.ground) :

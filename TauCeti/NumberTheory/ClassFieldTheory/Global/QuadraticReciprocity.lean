@@ -12,61 +12,73 @@ import TauCeti.NumberTheory.LocalField.QuadraticForm.OddResidue.Padic
 import TauCeti.NumberTheory.LocalField.QuadraticForm.PadicTwo
 import TauCeti.NumberTheory.QuadraticForm.Global.ArchimedeanSymbol
 import TauCeti.NumberTheory.QuadraticForm.Global.HilbertSymbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic reciprocity from Hilbert reciprocity
 
-Hilbert's reciprocity law over `ℚ` says that for `a, b ∈ ℚˣ` the cohomological Hilbert invariants
-`inv_v((a) ∪ (b)) ∈ ZMod 2` sum to zero over all places `v` of `ℚ`. This file evaluates that sum
-when `a = p` and `b = q` are distinct odd primes, and so identifies Hilbert reciprocity for `p`
-and `q` with the quadratic reciprocity law; and when `a` is `-1` or `2` and `b = p` is an odd
-prime, identifying Hilbert reciprocity with the two supplementary laws.
+Hilbert's reciprocity law over $`\mathbb{Q}` says that for $`a, b \in \mathbb{Q}^x` the
+cohomological Hilbert invariants $`\operatorname{inv}_v((a) \cup (b))` in {lean}`ZMod 2` sum to zero
+over all places $`v` of $`\mathbb{Q}`. This file evaluates that sum when $`a = p` and $`b = q` are
+distinct odd primes, and so identifies Hilbert reciprocity for $`p` and $`q` with the quadratic
+reciprocity law; and when $`a` is $`-1` or $`2` and $`b = p` is an odd prime, identifying Hilbert
+reciprocity with the two supplementary laws.
 
-Through `TauCeti.finprod_hilbertSymbol_mul_prod_hilbertSymbol_eq_neg_one_uzpow` the sign of the sum
-is the product of the norm-equation Hilbert symbols `(p, q)_v`, and each factor is explicit:
+Through {name}`TauCeti.finprod_hilbertSymbol_mul_prod_hilbertSymbol_eq_neg_one_uzpow` the sign of
+the sum is the product of the norm-equation Hilbert symbols $`(p, q)_v`, and each factor is
+explicit:
 
-* at the real place, `(p, q)_∞ = 1`, as `p` and `q` are positive;
-* at a prime `ℓ ∉ {2, p, q}`, both `p` and `q` are `ℓ`-adic units and `(p, q)_ℓ = 1`;
-* at `p`, `(p, q)_p = (q / p)`, and at `q`, `(p, q)_q = (p / q)`, the Legendre symbols;
-* at `2`, `(p, q)_2 = (-1) ^ ((p - 1)/2 · (q - 1)/2)`, by Serre's dyadic formula.
+* at the real place, $`(p, q)_{\infty} = 1`, as $`p` and $`q` are positive;
+* at a prime $`\ell \notin \{2, p, q\}`, both $`p` and $`q` are $`\mathcal{l}`-adic units and
+  $`(p, q)_{\mathcal{l}} = 1`;
+* at $`p`, $`(p, q)_p = (q / p)`, and at $`q`, $`(p, q)_q = (p / q)`, the Legendre symbols;
+* at $`2`, $`(p, q)_2 = (-1)^{(p - 1)/2 \cdot (q - 1)/2}`, by Serre's dyadic formula.
 
-The finite places of `ℚ` are read in `ℚ_ℓ` through `TauCeti.hilbertSymbol_unitAtFinitePlace_rat`.
-Hence the sum vanishes exactly when `(p / q) (q / p) = (-1) ^ ((p - 1)/2 · (q - 1)/2)`. Read from
-left to right this derives quadratic reciprocity from Hilbert reciprocity; read from right to left
-with Mathlib's `legendreSym.quadratic_reciprocity`, it checks the normalization of the
-cohomological invariants at `2`, `p` and `q` against the classical symbols.
+The finite places of $`\mathbb{Q}` are read in $`\mathbb{Q}_{\mathcal{l}}` through
+{name}`TauCeti.hilbertSymbol_unitAtFinitePlace_rat`. Hence the sum vanishes exactly when
+$`(p / q) (q / p) = (-1)^{(p - 1)/2 \cdot (q - 1)/2}`. Read from left to right this derives
+quadratic reciprocity from Hilbert reciprocity; read from right to left with Mathlib's
+{name (scope := "Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity")}`legendreSym.quadratic_reciprocity`,
+it checks the normalization of the cohomological invariants at $`2`, $`p` and $`q` against the
+classical symbols.
 
-The two supplementary laws come from the same sum for `a = -1` and for `a = 2`, with `b = p` an odd
-prime. Only the places `2` and `p` contribute: `(a, p)_p = (a / p)`, the real place contributes
-nothing as `p` is positive, and at `2` Serre's formula gives `(-1, p)_2 = χ₄(p)` and
-`(2, p)_2 = χ₈(p)`. So Hilbert reciprocity for `-1` and `p` is the first supplementary law
-`(-1 / p) = χ₄(p) = (-1) ^ ((p - 1)/2)`, and for `2` and `p` it is the second supplementary law
-`(2 / p) = χ₈(p) = (-1) ^ ((p² - 1)/8)`, in the forms of Mathlib's `legendreSym.at_neg_one` and
-`legendreSym.at_two`.
+The two supplementary laws come from the same sum for $`a = -1` and for $`a = 2`, with $`b = p` an
+odd prime. Only the places $`2` and $`p` contribute: $`(a, p)_p = (a / p)`, the real place
+contributes nothing as $`p` is positive, and at $`2` Serre's formula gives $`(-1, p)_2 = \chi_4(p)`
+and $`(2, p)_2 = \chi_8(p)`. So Hilbert reciprocity for $`-1` and $`p` is the first supplementary
+law $`(-1 / p) = \chi_4(p) = (-1)^{(p - 1)/2}`, and for $`2` and $`p` it is the second supplementary
+law $`(2 / p) = \chi_8(p) = (-1)^{(p^2 - 1)/8}`, in the forms of Mathlib's
+{name}`legendreSym.at_neg_one` and
+{name (scope := "Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity")}`legendreSym.at_two`.
 
 ## Main results
 
-* `coe_finprod_hilbertSymbol_unitAtFinitePlace_eq_legendreSym`: the product of the Hilbert
-  symbols `(p, q)_v` over the finite places.
-* `coe_neg_one_uzpow_sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt`: the sign
-  of the sum of the cohomological Hilbert invariants of `p` and `q`.
-* `sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_zero_iff`: Hilbert
-  reciprocity for `p` and `q` is equivalent to quadratic reciprocity for `p` and `q`.
-* `coe_finprod_hilbertSymbol_unitAtFinitePlace_eq_mul_legendreSym`: the product of the Hilbert
-  symbols `(m, p)_v` over the finite places, for an integer `m` divisible by no odd prime.
-* `coe_neg_one_uzpow_sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_mul`: the
-  sign `(m, p)_2 · (m / p)` of the sum of the cohomological Hilbert invariants of such `m` and `p`.
-* `sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_zero_iff_neg_one` and
-  `sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_zero_iff_two`: Hilbert
-  reciprocity for `-1` and `p`, respectively for `2` and `p`, is equivalent to the first,
-  respectively the second, supplementary law for `p`.
+* {forward (full := TauCeti.ClassFieldTheory.coe_finprod_hilbertSymbol_unitAtFinitePlace_eq_legendreSym)}`coe_finprod_hilbertSymbol_unitAtFinitePlace_eq_legendreSym`:
+  the product of the Hilbert symbols $`(p, q)_v` over the finite places.
+* {forward (full := TauCeti.ClassFieldTheory.coe_neg_one_uzpow_sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt)}`coe_neg_one_uzpow_sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt`:
+  the sign of the sum of the cohomological Hilbert invariants of $`p` and $`q`.
+* {forward (full := TauCeti.ClassFieldTheory.sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_zero_iff)}`sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_zero_iff`:
+  Hilbert reciprocity for $`p` and $`q` is equivalent to quadratic reciprocity for $`p` and $`q`.
+* {forward (full := TauCeti.ClassFieldTheory.coe_finprod_hilbertSymbol_unitAtFinitePlace_eq_mul_legendreSym)}`coe_finprod_hilbertSymbol_unitAtFinitePlace_eq_mul_legendreSym`:
+  the product of the Hilbert symbols $`(m, p)_v` over the finite places, for an integer $`m`
+  divisible by no odd prime.
+* {forward (full := TauCeti.ClassFieldTheory.coe_neg_one_uzpow_sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_mul)}`coe_neg_one_uzpow_sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_mul`:
+  the sign $`(m, p)_2 \cdot (m / p)` of the sum of the cohomological Hilbert invariants of such $`m`
+  and $`p`.
+* {forward (full := TauCeti.ClassFieldTheory.sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_zero_iff_neg_one)}`sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_zero_iff_neg_one`
+  and
+  {forward (full := TauCeti.ClassFieldTheory.sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_zero_iff_two)}`sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_zero_iff_two`:
+  Hilbert reciprocity for $`-1` and $`p`, respectively for $`2` and $`p`, is equivalent to the
+  first, respectively the second, supplementary law for $`p`.
 
-All declarations are in the namespace `TauCeti.ClassFieldTheory`.
+All declarations are in the namespace TauCeti.ClassFieldTheory.
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §1.2, Theorem 1 (the local symbols) and
-  §2.2, proof of Theorem 3 (their product for two odd primes, and for `-1` or `2` and an odd
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §1.2, Theorem 1 (the local symbols) and
+  §2.2, proof of Theorem 3 (their product for two odd primes, and for $`-1` or $`2` and an odd
   prime).
 -/
 
@@ -80,17 +92,18 @@ namespace TauCeti.ClassFieldTheory
 
 variable {p q : ℕ} [Fact p.Prime] [Fact q.Prime] {a b : ℚˣ}
 
-/-- The Hilbert symbol over `ℚ_ℓ` of two global units, through prescribed values in `ℚ_ℓ`. -/
+/-- The Hilbert symbol over $`\mathbb{Q}_{\mathcal{l}}` of two global units, through prescribed
+values in $`\mathbb{Q}_{\mathcal{l}}`. -/
 private theorem hilbertSymbol_units_map_eq (ℓ : ℕ) [Fact ℓ.Prime] {x y : ℚ_[ℓ]ˣ}
     (ha : ((a : ℚ) : ℚ_[ℓ]) = x) (hb : ((b : ℚ) : ℚ_[ℓ]) = y) :
     hilbertSymbol (Units.map (algebraMap ℚ ℚ_[ℓ]).toMonoidHom a)
         (Units.map (algebraMap ℚ ℚ_[ℓ]).toMonoidHom b) = hilbertSymbol x y := by
   congr 1 <;> ext <;> simpa
 
-/-- The product over the finite places of `ℚ` of the Hilbert symbols of two integers `m` and `n`
-is the product of their Hilbert symbols over `ℚ_ℓ` for `ℓ` in any finite set `S` of primes
-containing `2` and every prime dividing `m` or `n`: at an odd prime dividing neither, both are
-units and the symbol is `1`. -/
+/-- The product over the finite places of $`\mathbb{Q}` of the Hilbert symbols of two integers
+{lean}`m` and {lean}`n` is the product of their Hilbert symbols over $`\mathbb{Q}_{\mathcal{l}}` for
+$`\mathcal{l}` in any finite set {lean}`S` of primes containing $`2` and every prime dividing
+{lean}`m` or {lean}`n`: at an odd prime dividing neither, both are units and the symbol is $`1`. -/
 private theorem finprod_hilbertSymbol_unitAtFinitePlace_eq_prod {m n : ℤ} (S : Finset Nat.Primes)
     (hS : ∀ ℓ : Nat.Primes, ℓ ∉ S → (ℓ : ℕ) ≠ 2 ∧ ¬ (ℓ : ℤ) ∣ m ∧ ¬ (ℓ : ℤ) ∣ n)
     (ha : (a : ℚ) = m) (hb : (b : ℚ) = n) :
@@ -105,10 +118,11 @@ private theorem finprod_hilbertSymbol_unitAtFinitePlace_eq_prod {m n : ℤ} (S :
   exact hℓ ((hilbertSymbol_units_map_eq ℓ (by simp [ha]) (by simp [hb])).trans
     (Padic.hilbertSymbol_intCast_intCast_eq_one hℓ2 hℓm hℓn))
 
-/-- **The finite part of the Hilbert product formula for two odd primes.** For distinct odd
-primes `p` and `q`, the product over the finite places `v` of `ℚ` of the Hilbert symbols
-`(p, q)_v` is `(-1) ^ ((p - 1)/2 · (q - 1)/2) · (q / p) · (p / q)`: the place `2` contributes the
-sign, the places `p` and `q` the two Legendre symbols, and every other place `1`. -/
+/-- *The finite part of the Hilbert product formula for two odd primes.* For distinct odd primes
+{lean}`p` and {lean}`q`, the product over the finite places $`v` of $`\mathbb{Q}` of the Hilbert
+symbols $`(p, q)_v` is $`(-1)^{(p - 1)/2 \cdot (q - 1)/2} \cdot (q / p) \cdot (p / q)`: the place
+$`2` contributes the sign, the places {lean}`p` and {lean}`q` the two Legendre symbols, and every
+other place $`1`. -/
 theorem coe_finprod_hilbertSymbol_unitAtFinitePlace_eq_legendreSym (hp : p ≠ 2) (hq : q ≠ 2)
     (hpq : p ≠ q) (ha : (a : ℚ) = p) (hb : (b : ℚ) = q) :
     ((∏ᶠ v : HeightOneSpectrum (𝓞 ℚ),
@@ -152,10 +166,11 @@ theorem coe_finprod_hilbertSymbol_unitAtFinitePlace_eq_legendreSym (hp : p ≠ 2
       simp [show ℓ = Pq from Subtype.ext ((Nat.prime_dvd_prime_iff_eq ℓ.property hqp).1 h)])
     exact ⟨hℓ2, Int.natCast_dvd_natCast.not.2 hℓp, Int.natCast_dvd_natCast.not.2 hℓq⟩
 
-/-- **The Hilbert reciprocity sum of two odd primes.** For distinct odd primes `p` and `q`, the sign
-of the sum over all places of `ℚ` of the cohomological Hilbert invariants of `p` and `q` is
-`(-1) ^ ((p - 1)/2 · (q - 1)/2) · (q / p) · (p / q)`. The real place contributes nothing, as `p`
-and `q` are positive. -/
+/-- *The Hilbert reciprocity sum of two odd primes.* For distinct odd primes {lean}`p` and
+{lean}`q`, the sign of the sum over all places of $`\mathbb{Q}` of the cohomological Hilbert
+invariants of {lean}`p` and {lean}`q` is
+$`(-1)^{(p - 1)/2 \cdot (q - 1)/2} \cdot (q / p) \cdot (p / q)`. The real place contributes nothing,
+as {lean}`p` and {lean}`q` are positive. -/
 theorem coe_neg_one_uzpow_sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt
     (hp : p ≠ 2) (hq : q ≠ 2) (hpq : p ≠ q) (ha : (a : ℚ) = p) (hb : (b : ℚ) = q) :
     (((-1 : ℤˣ) ^ ((∑ v ∈ finiteHilbertSupport ℚ a b, finiteHilbertInvariantAt ℚ v a b) +
@@ -166,8 +181,8 @@ theorem coe_neg_one_uzpow_sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertIn
     Finset.prod_eq_one fun w _ ↦ (hilbertSymbol_unitAtRealPlace_eq_one_iff w a b).2
       (Or.inl (by simpa [ha] using (Fact.out : p.Prime).pos)), Units.val_one, mul_one]
 
-/-- Reading the sign `s · y` of a Hilbert reciprocity sum, with `s * s = 1`, as the equation
-`y = s`: this turns the evaluated sign of the sum into a reciprocity law. -/
+/-- Reading the sign $`s \cdot y` of a Hilbert reciprocity sum, with $`s \cdot s = 1`, as the
+equation $`y = s`: this turns the evaluated sign of the sum into a reciprocity law. -/
 private theorem sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_zero_iff_of
     {s y : ℤ} (hs : s * s = 1)
     (h : (((-1 : ℤˣ) ^ ((∑ v ∈ finiteHilbertSupport ℚ a b, finiteHilbertInvariantAt ℚ v a b) +
@@ -179,10 +194,11 @@ private theorem sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_
   · linear_combination s * h - y * hs
   · linear_combination s * h + hs
 
-/-- **Quadratic reciprocity is Hilbert reciprocity for two odd primes.** For distinct odd primes
-`p` and `q`, the cohomological Hilbert invariants of `p` and `q` sum to zero over the places of
-`ℚ` exactly when `(p / q) (q / p) = (-1) ^ ((p - 1)/2 · (q - 1)/2)`. So Hilbert's reciprocity law
-`∑_v inv_v((p) ∪ (q)) = 0` gives the quadratic reciprocity law, its dyadic factor being the sign. -/
+/-- *Quadratic reciprocity is Hilbert reciprocity for two odd primes.* For distinct odd primes
+{lean}`p` and {lean}`q`, the cohomological Hilbert invariants of {lean}`p` and {lean}`q` sum to zero
+over the places of $`\mathbb{Q}` exactly when $`(p / q) (q / p) = (-1)^{(p - 1)/2 \cdot (q - 1)/2}`.
+So Hilbert's reciprocity law $`\sum_v \operatorname{inv}_v((p) \cup (q)) = 0` gives the quadratic
+reciprocity law, its dyadic factor being the sign. -/
 theorem sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_zero_iff
     (hp : p ≠ 2) (hq : q ≠ 2) (hpq : p ≠ q) (ha : (a : ℚ) = p) (hb : (b : ℚ) = q) :
     (∑ v ∈ finiteHilbertSupport ℚ a b, finiteHilbertInvariantAt ℚ v a b) +
@@ -196,10 +212,11 @@ theorem sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_zero_
 
 /-! ### The supplementary laws -/
 
-/-- **The finite part of the Hilbert product formula for an odd prime and a power of `2` up to
-sign.** Let `p` be an odd prime and `m` an integer divisible by no odd prime. Then the product over
-the finite places `v` of `ℚ` of the Hilbert symbols `(m, p)_v` is `(m, p)_2 · (m / p)`: the place
-`p` contributes the Legendre symbol, and every place other than `2` and `p` contributes `1`. -/
+/-- *The finite part of the Hilbert product formula for an odd prime and a power of $`2` up to
+sign.* Let {lean}`p` be an odd prime and {lean}`m` an integer divisible by no odd prime. Then the
+product over the finite places $`v` of $`\mathbb{Q}` of the Hilbert symbols $`(m, p)_v` is
+$`(m, p)_2 \cdot (m / p)`: the place {lean}`p` contributes the Legendre symbol, and every place
+other than $`2` and {lean}`p` contributes $`1`. -/
 theorem coe_finprod_hilbertSymbol_unitAtFinitePlace_eq_mul_legendreSym (hp : p ≠ 2) {m : ℤ}
     (hm : ∀ ℓ : ℕ, ℓ.Prime → ℓ ≠ 2 → ¬ (ℓ : ℤ) ∣ m) (ha : (a : ℚ) = m) (hb : (b : ℚ) = p) :
     ((∏ᶠ v : HeightOneSpectrum (𝓞 ℚ),
@@ -222,10 +239,10 @@ theorem coe_finprod_hilbertSymbol_unitAtFinitePlace_eq_mul_legendreSym (hp : p �
       simp [show ℓ = Pp from Subtype.ext ((Nat.prime_dvd_prime_iff_eq ℓ.property hpp).1 h)])
     exact ⟨hℓ2, hm ℓ ℓ.property hℓ2, Int.natCast_dvd_natCast.not.2 hℓp⟩
 
-/-- **The Hilbert reciprocity sum of an odd prime and a power of `2` up to sign.** Let `p` be an
-odd prime and `m` an integer divisible by no odd prime. Then the sign of the sum over all places of
-`ℚ` of the cohomological Hilbert invariants of `m` and `p` is `(m, p)_2 · (m / p)`. The real place
-contributes nothing, as `p` is positive. -/
+/-- *The Hilbert reciprocity sum of an odd prime and a power of $`2` up to sign.* Let {lean}`p` be
+an odd prime and {lean}`m` an integer divisible by no odd prime. Then the sign of the sum over all
+places of $`\mathbb{Q}` of the cohomological Hilbert invariants of {lean}`m` and {lean}`p` is
+$`(m, p)_2 \cdot (m / p)`. The real place contributes nothing, as {lean}`p` is positive. -/
 theorem coe_neg_one_uzpow_sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_mul
     (hp : p ≠ 2) {m : ℤ} (hm : ∀ ℓ : ℕ, ℓ.Prime → ℓ ≠ 2 → ¬ (ℓ : ℤ) ∣ m) (ha : (a : ℚ) = m)
     (hb : (b : ℚ) = p) :
@@ -238,10 +255,10 @@ theorem coe_neg_one_uzpow_sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertIn
     Finset.prod_eq_one fun w _ ↦ (hilbertSymbol_unitAtRealPlace_eq_one_iff w a b).2
       (Or.inr (by simpa [hb] using (Fact.out : p.Prime).pos)), Units.val_one, mul_one]
 
-/-- **The Hilbert reciprocity sum of `-1` and an odd prime.** For an odd prime `p`, the sign of the
-sum over all places of `ℚ` of the cohomological Hilbert invariants of `-1` and `p` is
-`χ₄(p) · (-1 / p)`. The real place contributes nothing, as `p` is positive, and the place `2`
-contributes `(-1, p)_2 = χ₄(p)`. -/
+/-- *The Hilbert reciprocity sum of $`-1` and an odd prime.* For an odd prime {lean}`p`, the sign of
+the sum over all places of $`\mathbb{Q}` of the cohomological Hilbert invariants of $`-1` and
+{lean}`p` is $`\chi_4(p) \cdot (-1 / p)`. The real place contributes nothing, as {lean}`p` is
+positive, and the place $`2` contributes $`(-1, p)_2 = \chi_4(p)`. -/
 theorem coe_neg_one_uzpow_sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_neg_one
     (hp : p ≠ 2) (ha : (a : ℚ) = -1) (hb : (b : ℚ) = p) :
     (((-1 : ℤˣ) ^ ((∑ v ∈ finiteHilbertSupport ℚ a b, finiteHilbertInvariantAt ℚ v a b) +
@@ -254,9 +271,10 @@ theorem coe_neg_one_uzpow_sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertIn
       (by simp [hb])) |>.trans (coe_hilbertSymbol_neg_one_natCast_padicTwo
         ((Fact.out : p.Prime).odd_of_ne_two hp))]
 
-/-- **The first supplementary law is Hilbert reciprocity for `-1` and an odd prime.** For an odd
-prime `p`, the cohomological Hilbert invariants of `-1` and `p` sum to zero over the places of `ℚ`
-exactly when `(-1 / p) = χ₄(p)`, that is `(-1 / p) = (-1) ^ ((p - 1)/2)`. -/
+/-- *The first supplementary law is Hilbert reciprocity for $`-1` and an odd prime.* For an odd
+prime {lean}`p`, the cohomological Hilbert invariants of $`-1` and {lean}`p` sum to zero over the
+places of $`\mathbb{Q}` exactly when $`(-1 / p) = \chi_4(p)`, that is
+$`(-1 / p) = (-1)^{(p - 1)/2}`. -/
 theorem sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_zero_iff_neg_one
     (hp : p ≠ 2) (ha : (a : ℚ) = -1) (hb : (b : ℚ) = p) :
     (∑ v ∈ finiteHilbertSupport ℚ a b, finiteHilbertInvariantAt ℚ v a b) +
@@ -270,10 +288,10 @@ theorem sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_zero_
     (coe_neg_one_uzpow_sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_neg_one hp ha
       hb)
 
-/-- **The Hilbert reciprocity sum of `2` and an odd prime.** For an odd prime `p`, the sign of the
-sum over all places of `ℚ` of the cohomological Hilbert invariants of `2` and `p` is
-`χ₈(p) · (2 / p)`. The real place contributes nothing, as `p` is positive, and the place `2`
-contributes `(2, p)_2 = χ₈(p)`. -/
+/-- *The Hilbert reciprocity sum of $`2` and an odd prime.* For an odd prime {lean}`p`, the sign of
+the sum over all places of $`\mathbb{Q}` of the cohomological Hilbert invariants of $`2` and
+{lean}`p` is $`\chi_8(p) \cdot (2 / p)`. The real place contributes nothing, as {lean}`p` is
+positive, and the place $`2` contributes $`(2, p)_2 = \chi_8(p)`. -/
 theorem coe_neg_one_uzpow_sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_two
     (hp : p ≠ 2) (ha : (a : ℚ) = 2) (hb : (b : ℚ) = p) :
     (((-1 : ℤˣ) ^ ((∑ v ∈ finiteHilbertSupport ℚ a b, finiteHilbertInvariantAt ℚ v a b) +
@@ -286,9 +304,10 @@ theorem coe_neg_one_uzpow_sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertIn
       (by simp [hb])) |>.trans (coe_hilbertSymbol_two_natCast_padicTwo
         ((Fact.out : p.Prime).odd_of_ne_two hp))]
 
-/-- **The second supplementary law is Hilbert reciprocity for `2` and an odd prime.** For an odd
-prime `p`, the cohomological Hilbert invariants of `2` and `p` sum to zero over the places of `ℚ`
-exactly when `(2 / p) = χ₈(p)`, that is `(2 / p) = (-1) ^ ((p² - 1)/8)`. -/
+/-- *The second supplementary law is Hilbert reciprocity for $`2` and an odd prime.* For an odd
+prime {lean}`p`, the cohomological Hilbert invariants of $`2` and {lean}`p` sum to zero over the
+places of $`\mathbb{Q}` exactly when $`(2 / p) = \chi_8(p)`, that is
+$`(2 / p) = (-1)^{(p^2 - 1)/8}`. -/
 theorem sum_finiteHilbertInvariantAt_add_sum_infiniteHilbertInvariantAt_eq_zero_iff_two
     (hp : p ≠ 2) (ha : (a : ℚ) = 2) (hb : (b : ℚ) = p) :
     (∑ v ∈ finiteHilbertSupport ℚ a b, finiteHilbertInvariantAt ℚ v a b) +

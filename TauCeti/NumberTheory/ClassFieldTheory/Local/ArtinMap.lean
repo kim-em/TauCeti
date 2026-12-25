@@ -13,97 +13,116 @@ public import TauCeti.NumberTheory.ClassFieldTheory.LocalExistence.NormSubgroup
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.ConjugateSubgroups
 import TauCeti.GroupTheory.Abelianization.Basic
 import TauCeti.Topology.Algebra.ValuativeRel.ContinuousRingHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolute local Artin map
 
-Let `K` be a nonarchimedean local field. The local class formation
-`TauCeti.ClassFieldTheory.localClassFormation K` lives on the formation of `(Kˢ)ˣ` over the
-absolute Galois group `G_K = Gal(Kˢ/K)`. Its ground level is `Kˣ`. Its absolute Artin map
-`ClassFormation.absoluteArtinMap` is the inverse limit of the finite Artin maps. Reading it
-through these identifications gives the **absolute local Artin map**
+Let $`K` be a nonarchimedean local field. The local class formation
+{name}`TauCeti.ClassFieldTheory.localClassFormation` of $`K` lives on the formation of $`(K^s)^x`
+over the absolute Galois group $`G_K = \operatorname{Gal}(K^s/K)`. Its ground level is $`K^x`. Its
+absolute Artin map
+{name (full := TauCeti.ClassFieldTheory.ClassFormation.absoluteArtinMap)}`ClassFormation.absoluteArtinMap`
+is the inverse limit of the finite Artin maps. Reading it through these identifications gives the
+*absolute local Artin map*
 
-```text
+```
 artinMap K : Kˣ →* G_K^ab,
 ```
 
 normalized, like the finite local Artin maps, by arithmetic Frobenius. Its target is
-`Field.absoluteGaloisGroupAbelianization K`, the topological abelianization of Mathlib's
-absolute Galois group `Gal(AlgebraicClosure K/K)`, taken at the algebraic closure. The comparison
-between the two closures is `TauCeti.absoluteGaloisGroupRestrictEquiv`, restriction to the
-separable closure.
+{name}`Field.absoluteGaloisGroupAbelianization` of $`K`, the topological abelianization of Mathlib's
+absolute Galois group $`\operatorname{Gal}(\operatorname{AlgebraicClosure}(K)/K)`, taken at the
+algebraic closure. The comparison between the two closures is
+{name}`TauCeti.absoluteGaloisGroupRestrictEquiv`, restriction to the separable closure.
 
-The finite restrictions of `artinMap K` are the finite local Artin maps (`artinMap_restrict`): if
-`σ ∈ Gal(AlgebraicClosure K/K)` represents the absolute Artin symbol of `x ∈ Kˣ`, then for every
-finite Galois extension `L/K` embedded in `Kˢ` by `ι`, the Artin symbol of `x` in `Gal(L/K)^ab` is
-the class of the restriction of `σ` to `L`. The image of `artinMap K` is dense
-(`denseRange_artinMap`), but it is not all of `G_K^ab`, so no statement about `G_K^ab` follows from
-one about the image alone.
+The finite restrictions of $`\operatorname{artinMap}(K)` are the finite local Artin maps
+({forward (full := TauCeti.ClassFieldTheory.artinMap_restrict)}`artinMap_restrict`): if
+$`\sigma \in \operatorname{Gal}(\operatorname{AlgebraicClosure}(K)/K)` represents the absolute Artin
+symbol of $`x \in K^x`, then for every finite Galois extension $`L/K` embedded in $`K^s` by
+$`\iota`, the Artin symbol of $`x` in $`\operatorname{Gal}(L/K)^{ab}` is the class of the
+restriction of $`\sigma` to $`L`. The image of $`\operatorname{artinMap}(K)` is dense
+({forward (full := TauCeti.ClassFieldTheory.denseRange_artinMap)}`denseRange_artinMap`), but it is
+not all of $`G_K^{ab}`, so no statement about $`G_K^{ab}` follows from one about the image alone.
 
-The norm subgroups of `Kˣ` are the preimages of the open subgroups of `G_K^ab`: every open
-subgroup of `G_K^ab` is cut out by some finite Galois extension `L/K`, and its preimage under
-`artinMap K` is the norm group `N_{L/K}(Lˣ)` (`exists_artinMap_mem_iff`), the kernel of the finite
-local Artin map. Conversely every norm subgroup is such a preimage
-(`exists_openSubgroup_artinMap_mem_iff`). Since norm groups of finite separable extensions are
-open, `artinMap K` is continuous (`continuous_artinMap`), and its kernel is the intersection of
-all norm subgroups (`ker_artinMap_eq_iInf`).
+The norm subgroups of $`K^x` are the preimages of the open subgroups of $`G_K^{ab}`: every open
+subgroup of $`G_K^{ab}` is cut out by some finite Galois extension $`L/K`, and its preimage under
+{forward}`TauCeti.ClassFieldTheory.artinMap` of $`K` is the norm group $`N_{L/K}(L^x)`
+({forward (full := TauCeti.ClassFieldTheory.exists_artinMap_mem_iff)}`exists_artinMap_mem_iff`), the
+kernel of the finite local Artin map. Conversely every norm subgroup is such a preimage
+({forward (full := TauCeti.ClassFieldTheory.exists_openSubgroup_artinMap_mem_iff)}`exists_openSubgroup_artinMap_mem_iff`).
+Since norm groups of finite separable extensions are open,
+{forward}`TauCeti.ClassFieldTheory.artinMap` of $`K` is continuous
+({forward (full := TauCeti.ClassFieldTheory.continuous_artinMap)}`continuous_artinMap`), and its
+kernel is the intersection of all norm subgroups
+({forward (full := TauCeti.ClassFieldTheory.ker_artinMap_eq_iInf)}`ker_artinMap_eq_iInf`).
 
-The absolute Artin map is functorial for the norm (`artinMap_norm`). For a finite extension `L/K`
-embedded in `Kˢ` by `iota`, `TauCeti.absoluteGaloisGroupExtend K L iota` embeds `G_L` in `G_K` as
-`Gal(Kˢ/iota(L))`, and it carries the Artin symbol of `x ∈ Lˣ` to that of `N_{L/K} x`. The proof
-compares the two local class formations on corresponding layers
-(`TauCeti.ClassFieldTheory.artinMap_localFormationLayerEquiv`) and then uses the Artin–Tate
-diagram for the norm inside the formation of `K`
-(`TauCeti.ClassFieldTheory.ClassFormation.artinMap_groundNorm`). On ground levels, that norm is
-the field norm `N_{L/K}` (`TauCeti.ClassFieldTheory.groundNorm_layerRestriction_localFormationMap`).
+The absolute Artin map is functorial for the norm
+({forward (full := TauCeti.ClassFieldTheory.artinMap_norm)}`artinMap_norm`). For a finite extension
+$`L/K` embedded in $`K^s` by $`\operatorname{iota}`, {name}`TauCeti.absoluteGaloisGroupExtend`
+applied to $`K`, $`L` and $`\operatorname{iota}` embeds $`G_L` in $`G_K` as
+$`\operatorname{Gal}(K^s/\operatorname{iota}(L))`, and it carries the Artin symbol of $`x \in L^x`
+to that of $`N_{L/K} x`. The proof compares the two local class formations on corresponding layers
+({name}`TauCeti.ClassFieldTheory.artinMap_localFormationLayerEquiv`) and then uses the Artin–Tate
+diagram for the norm inside the formation of $`K`
+({name}`TauCeti.ClassFieldTheory.ClassFormation.artinMap_groundNorm`). On ground levels, that norm
+is the field norm $`N_{L/K}`
+({name}`TauCeti.ClassFieldTheory.groundNorm_layerRestriction_localFormationMap`).
 
-The absolute Artin map is natural in the local field (`artinMap_congr`). A continuous isomorphism
-`e : K ≃+* K'`, extended to the algebraic closures by `e'`, carries `Art_K(x)` to `Art_{K'}(e x)`.
-Conjugation by `e'` is determined only up to an inner automorphism of `G_{K'}`, which is
-invisible in `G_{K'}^ab`. This transports Artin symbols across identifications of local fields,
-for instance from a completion of a number field to a concrete model such as `ℚ_[p]`.
+The absolute Artin map is natural in the local field
+({forward (full := TauCeti.ClassFieldTheory.artinMap_congr)}`artinMap_congr`). A continuous
+isomorphism $`e : K \simeq_{+*} K'`, extended to the algebraic closures by $`e'`, carries
+$`\operatorname{Art}_K(x)` to $`\operatorname{Art}_{K'}(e(x))`. Conjugation by $`e'` is determined
+only up to an inner automorphism of $`G_{K'}`, which is invisible in $`G_{K'}^{ab}`. This transports
+Artin symbols across identifications of local fields, for instance from a completion of a number
+field to a concrete model such as $`\mathbb{Q}_p`.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.artinMap K`: the absolute local Artin map `Kˣ →* G_K^ab`.
+* {forward}`TauCeti.ClassFieldTheory.artinMap` of $`K`: the absolute local Artin map (a monoid
+  homomorphism from $`K^x` to $`G_K^{ab}`).
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.artinMap_apply`: `artinMap K` is the absolute Artin map of the local
-  class formation, read through the identification of its ground level with `Kˣ` and the
-  comparison of absolute Galois groups.
-* `TauCeti.ClassFieldTheory.artinMap_restrict`: the finite restrictions of the absolute local
-  Artin map are the finite local Artin maps.
-* `TauCeti.ClassFieldTheory.abelianization_of_restrictNormalHom_maximalAbelianExtension_artinMap`:
-  restricting `artinMap K x` from `K^{ab}` to a finite subextension `M` computes
-  `normResidue K M x`.
-* `TauCeti.ClassFieldTheory.mem_normGroup_of_mk_eq_artinMap_of_restrictNormalHom_eq_one`,
-  `TauCeti.ClassFieldTheory.mem_normGroup_iff_restrictNormalHom_eq_one_of_mk_eq_artinMap`,
-  `TauCeti.ClassFieldTheory.mem_normGroup_of_mk_eq_artinMap_of_fixes`: an element whose Artin
-  symbol restricts trivially to (or fixes) a finite Galois extension `M/K` is a norm from `M`, and
-  conversely when `M/K` is abelian.
-* `TauCeti.ClassFieldTheory.mem_normGroup_fixedField_iff`: for a finite abelian extension `M/K`,
-  an element is a norm from the fixed field of `H ≤ Gal(M/K)` exactly when its norm residue
-  symbol lies in `H`.
-* `TauCeti.ClassFieldTheory.denseRange_artinMap`: the absolute local Artin map has dense image.
-* `TauCeti.ClassFieldTheory.exists_artinMap_mem_iff`: the preimage of an open subgroup of
-  `G_K^ab` is a norm subgroup.
-* `TauCeti.ClassFieldTheory.exists_openSubgroup_artinMap_mem_iff`: every norm subgroup is the
-  preimage of an open subgroup of `G_K^ab`.
-* `TauCeti.ClassFieldTheory.continuous_artinMap`: the absolute local Artin map is continuous.
-* `TauCeti.ClassFieldTheory.ker_artinMap_eq_iInf`: its kernel is the intersection of all norm
-  subgroups.
-* `TauCeti.ClassFieldTheory.artinMap_norm`: the absolute local Artin map is functorial for the
-  norm of a finite extension.
-* `TauCeti.ClassFieldTheory.artinMap_congr`: the absolute local Artin map is natural for
+* {forward}`TauCeti.ClassFieldTheory.artinMap_apply`: {forward}`TauCeti.ClassFieldTheory.artinMap`
+  of $`K` is the absolute Artin map of the local class formation, read through the identification of
+  its ground level with $`K^x` and the comparison of absolute Galois groups.
+* {forward}`TauCeti.ClassFieldTheory.artinMap_restrict`: the finite restrictions of the absolute
+  local Artin map are the finite local Artin maps.
+* {forward}`TauCeti.ClassFieldTheory.abelianization_of_restrictNormalHom_maximalAbelianExtension_artinMap`:
+  restricting {forward}`TauCeti.ClassFieldTheory.artinMap` of $`K` at $`x` from $`K^{ab}` to a
+  finite subextension $`M` computes $`\operatorname{normResidue}(K, M, x)`.
+* {forward}`TauCeti.ClassFieldTheory.mem_normGroup_of_mk_eq_artinMap_of_restrictNormalHom_eq_one`,
+  {forward}`TauCeti.ClassFieldTheory.mem_normGroup_iff_restrictNormalHom_eq_one_of_mk_eq_artinMap`,
+  {forward}`TauCeti.ClassFieldTheory.mem_normGroup_of_mk_eq_artinMap_of_fixes`: an element whose
+  Artin symbol restricts trivially to (or fixes) a finite Galois extension $`M/K` is a norm from
+  $`M`, and conversely when $`M/K` is abelian.
+* {forward}`TauCeti.ClassFieldTheory.mem_normGroup_fixedField_iff`: for a finite abelian extension
+  $`M/K`, an element is a norm from the fixed field of $`H \le \operatorname{Gal}(M/K)` exactly when
+  its norm residue symbol lies in $`H`.
+* {forward}`TauCeti.ClassFieldTheory.denseRange_artinMap`: the absolute local Artin map has dense
+  image.
+* {forward}`TauCeti.ClassFieldTheory.exists_artinMap_mem_iff`: the preimage of an open subgroup of
+  $`G_K^{ab}` is a norm subgroup.
+* {forward}`TauCeti.ClassFieldTheory.exists_openSubgroup_artinMap_mem_iff`: every norm subgroup is
+  the preimage of an open subgroup of $`G_K^{ab}`.
+* {forward}`TauCeti.ClassFieldTheory.continuous_artinMap`: the absolute local Artin map is
+  continuous.
+* {forward}`TauCeti.ClassFieldTheory.ker_artinMap_eq_iInf`: its kernel is the intersection of all
+  norm subgroups.
+* {forward}`TauCeti.ClassFieldTheory.artinMap_norm`: the absolute local Artin map is functorial for
+  the norm of a finite extension.
+* {forward}`TauCeti.ClassFieldTheory.artinMap_congr`: the absolute local Artin map is natural for
   continuous isomorphisms of local fields.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter V, §1.
-* J.-P. Serre, *Local class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VI, §2.
-* J.-P. Serre, *Local Fields*, Chapter XI, §3 (functoriality of the reciprocity map).
+* J. Neukirch, _Algebraic Number Theory_, Chapter V, §1.
+* J.-P. Serre, _Local class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VI, §2.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3 (functoriality of the reciprocity map).
 -/
 
 public section
@@ -117,17 +136,19 @@ open NormalLayer
 variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- The **absolute local Artin map** `Kˣ →* G_K^ab` of a nonarchimedean local field `K`, into the
-topological abelianization of the absolute Galois group `Gal(AlgebraicClosure K/K)`. It is the
-map `ClassFormation.fieldArtinMap` of the local class formation, that is, its absolute Artin map
-(`artinMap_apply`), the inverse limit of the finite local Artin maps (`artinMap_restrict`). It has
-dense image (`denseRange_artinMap`). -/
+/-- The *absolute local Artin map* (a monoid homomorphism from $`K^x` to $`G_K^{ab}`) of a
+nonarchimedean local field {lean}`K`, into the topological abelianization of the absolute Galois
+group {lean}`Gal(AlgebraicClosure K/K)`. It is the map {name}`ClassFormation.fieldArtinMap` of the
+local class formation, that is, its absolute Artin map ({forward}`artinMap_apply`), the inverse
+limit of the finite local Artin maps ({forward}`artinMap_restrict`). It has dense image
+({forward}`denseRange_artinMap`). -/
 def artinMap : Kˣ →* Field.absoluteGaloisGroupAbelianization K :=
   (localClassFormation K).fieldArtinMap
 
-/-- **The absolute local Artin map is the absolute Artin map of the local class formation**: the
-absolute Artin symbol of `x ∈ Kˣ`, regarded as an element of the ground level `((Kˢ)ˣ)^{G_K}`,
-carried from `Gal(Kˢ/K)^ab` to `Gal(AlgebraicClosure K/K)^ab`. -/
+/-- *The absolute local Artin map is the absolute Artin map of the local class formation*: the
+absolute Artin symbol of $`x \in K^x`, regarded as an element of the ground level
+$`((K^s)^x)^{G_K}`, carried from $`\operatorname{Gal}(K^s/K)^{ab}` to
+$`\operatorname{Gal}(\operatorname{AlgebraicClosure}(K)/K)^{ab}`. -/
 theorem artinMap_apply (x : Kˣ) :
     artinMap K x = (absoluteGaloisGroupRestrictEquiv K).symm.topologicalAbelianizationCongr
       ((localClassFormation K).absoluteArtinMap
@@ -136,10 +157,11 @@ theorem artinMap_apply (x : Kˣ) :
           (Additive.ofMul x))).toMul :=
   (localClassFormation K).fieldArtinMap_apply x
 
-/-- **The finite restrictions of the absolute local Artin map are the finite local Artin maps.**
-If `σ ∈ Gal(AlgebraicClosure K/K)` represents the absolute Artin symbol of `x ∈ Kˣ`, then for
-every finite Galois extension `L/K` embedded in the separable closure by `ι`, the Artin symbol of
-`x` in `Gal(L/K)^ab` is the class of the restriction of `σ` to `L`. -/
+/-- *The finite restrictions of the absolute local Artin map are the finite local Artin maps.* If
+$`\sigma \in \operatorname{Gal}(\operatorname{AlgebraicClosure}(K)/K)` represents the absolute Artin
+symbol of $`x \in K^x`, then for every finite Galois extension $`L/K` embedded in the separable
+closure by {lean}`ι`, the Artin symbol of {lean}`x` in $`\operatorname{Gal}(L/K)^{ab}` is the class
+of the restriction of {lean}`σ` to {lean}`L`. -/
 theorem artinMap_restrict (L : Type*) [Field L] [Algebra K L] [FiniteDimensional K L]
     [IsGalois K L] (ι : L →ₐ[K] SeparableClosure K) (x : Kˣ) (σ : Field.absoluteGaloisGroup K)
     (hσ : (σ : Field.absoluteGaloisGroupAbelianization K) = artinMap K x) :
@@ -168,10 +190,11 @@ theorem artinMap_restrict (L : Type*) [Field L] [Algebra K L] [FiniteDimensional
     abelianizationRestrict_mk V ⟨_, hmem⟩, MulEquiv.toAdditive_apply_apply, toMul_ofMul,
     Group.abelianizationCongr_of, layerGalEquiv_mk]
 
-/-- **Finite restrictions of `artinMap K` on `K^{ab}/K`.** Let `M` be a finite intermediate field
-of `maximalAbelianExtension K (AlgebraicClosure K) / K`. Reading `artinMap K x` as an automorphism
-of `K^{ab}` via `topologicalAbelianizationEquivMaximalAbelianExtension` and restricting to `M`
-computes `normResidue K M x`. -/
+/-- *Finite restrictions of {lean}`artinMap K` on $`K^{ab}/K`.* Let {lean}`M` be a finite
+intermediate field of {lean}`maximalAbelianExtension K (AlgebraicClosure K)` over {lean}`K`. Reading
+{lean}`artinMap K x` as an automorphism of $`K^{ab}` via
+{name}`topologicalAbelianizationEquivMaximalAbelianExtension` and restricting to {lean}`M` computes
+{lean}`normResidue K M x`. -/
 theorem abelianization_of_restrictNormalHom_maximalAbelianExtension_artinMap
     (M : IntermediateField K (maximalAbelianExtension K (AlgebraicClosure K)))
     [FiniteDimensional K M] (x : Kˣ) :
@@ -207,9 +230,9 @@ theorem abelianization_of_restrictNormalHom_maximalAbelianExtension_artinMap
       hcomp]
   rw [hres, normResidue_mk K M ι x, artinMap_restrict K M ι x σ hσ, toMul_ofMul]
 
-/-- If a representative `σ ∈ Gal(AlgebraicClosure K/K)` of the absolute Artin symbol of `x ∈ Kˣ`
-restricts trivially to a finite Galois extension `L/K` along `ι : L →ₐ[K] SeparableClosure K`, then
-`x` is a norm from `L`. -/
+/-- If a representative $`\sigma \in \operatorname{Gal}(\operatorname{AlgebraicClosure}(K)/K)` of
+the absolute Artin symbol of $`x \in K^x` restricts trivially to a finite Galois extension $`L/K`
+along {lean}`ι : L →ₐ[K] SeparableClosure K`, then {lean}`x` is a norm from {lean}`L`. -/
 theorem mem_normGroup_of_mk_eq_artinMap_of_restrictNormalHom_eq_one (L : Type*) [Field L]
     [Algebra K L] [FiniteDimensional K L] [IsGalois K L] (ι : L →ₐ[K] SeparableClosure K)
     {x : Kˣ} (σ : Field.absoluteGaloisGroup K)
@@ -219,9 +242,11 @@ theorem mem_normGroup_of_mk_eq_artinMap_of_restrictNormalHom_eq_one (L : Type*) 
   rw [← localArtinMap_eq_zero_iff K L ι, artinMap_restrict K L ι x σ hσ, h, map_one, ofMul_one]
 
 open scoped IsMulCommutative in
-/-- **Abelian Artin-restriction norm criterion.** For a finite abelian Galois extension `L/K`
-embedded in `SeparableClosure K` by `ι`, an element `x ∈ Kˣ` is a norm from `L` if and only if any
-representative `σ ∈ Gal(AlgebraicClosure K/K)` of `artinMap K x` restricts to `1` on `L`. -/
+/-- *Abelian Artin-restriction norm criterion.* For a finite abelian Galois extension $`L/K`
+embedded in {lean}`SeparableClosure K` by {lean}`ι`, an element $`x \in K^x` is a norm from
+{lean}`L` if and only if any representative
+$`\sigma \in \operatorname{Gal}(\operatorname{AlgebraicClosure}(K)/K)` of {lean}`artinMap K x`
+restricts to $`1` on {lean}`L`. -/
 theorem mem_normGroup_iff_restrictNormalHom_eq_one_of_mk_eq_artinMap (L : Type*) [Field L]
     [Algebra K L] [FiniteDimensional K L] [IsGalois K L] [IsMulCommutative Gal(L/K)]
     (ι : L →ₐ[K] SeparableClosure K) {x : Kˣ} (σ : Field.absoluteGaloisGroup K)
@@ -230,11 +255,11 @@ theorem mem_normGroup_iff_restrictNormalHom_eq_one_of_mk_eq_artinMap (L : Type*)
   rw [← localArtinMap_eq_zero_iff K L ι, artinMap_restrict K L ι x σ hσ, ofMul_eq_zero,
     ← map_one Group.Abelianization.of, Group.Abelianization.of_injective.eq_iff]
 
-/-- **An Artin symbol that fixes a finite Galois extension comes from a norm.** If
-`σ ∈ Gal(AlgebraicClosure K/K)` represents the absolute Artin symbol of `x ∈ Kˣ` and fixes
-pointwise a finite Galois extension `M` of `K` inside the algebraic closure, then `x` is a norm
-from `M`. This is `artinMap_restrict` combined with the kernel of the finite local Artin map
-(`localArtinMap_eq_zero_iff`). -/
+/-- *An Artin symbol that fixes a finite Galois extension comes from a norm.* If
+$`\sigma \in \operatorname{Gal}(\operatorname{AlgebraicClosure}(K)/K)` represents the absolute Artin
+symbol of $`x \in K^x` and fixes pointwise a finite Galois extension {lean}`M` of {lean}`K` inside
+the algebraic closure, then {lean}`x` is a norm from {lean}`M`. This is {name}`artinMap_restrict`
+combined with the kernel of the finite local Artin map ({name}`localArtinMap_eq_zero_iff`). -/
 theorem mem_normGroup_of_mk_eq_artinMap_of_fixes {x : Kˣ} (σ : Field.absoluteGaloisGroup K)
     (hσ : (σ : Field.absoluteGaloisGroupAbelianization K) = artinMap K x)
     (M : IntermediateField K (AlgebraicClosure K)) [FiniteDimensional K M] [IsGalois K M]
@@ -256,9 +281,10 @@ theorem mem_normGroup_of_mk_eq_artinMap_of_fixes {x : Kˣ} (σ : Field.absoluteG
   exact hιy.symm
 
 variable {K} {M : Type*} [Field M] [Algebra K M] [FiniteDimensional K M] [IsAbelianGalois K M] in
-/-- **Norms from a subextension of an abelian extension.** Let `M/K` be a finite abelian extension
-and `H` a subgroup of `Gal(M/K)`. If `σ ∈ Gal(M/K)` is the norm residue symbol of `u ∈ Kˣ`, then
-`u` is a norm from the fixed field of `H` exactly when `σ ∈ H`. -/
+/-- *Norms from a subextension of an abelian extension.* Let $`M/K` be a finite abelian extension
+and {name}`H` a subgroup of $`\operatorname{Gal}(M/K)`. If $`\sigma \in \operatorname{Gal}(M/K)` is
+the norm residue symbol of $`u \in K^x`, then {lean}`u` is a norm from the fixed field of {name}`H`
+exactly when $`\sigma \in H`. -/
 theorem mem_normGroup_fixedField_iff (H : Subgroup Gal(M/K)) {u : Kˣ} {σ : Gal(M/K)}
     (hσ : Group.Abelianization.of σ = normResidue K M u) :
     u ∈ normGroup K (IntermediateField.fixedField H) ↔ σ ∈ H := by
@@ -275,8 +301,8 @@ theorem mem_normGroup_fixedField_iff (H : Subgroup Gal(M/K)) {u : Kˣ} {σ : Gal
     IntermediateField.restrictNormalHom_val, ofMul_eq_zero,
     abelianization_of_restrictNormalHom_fixedField_eq_one_iff]
 
-/-- **The absolute local Artin map has dense image**: it reaches every finite quotient of
-`G_K^ab`, because every finite local Artin map is surjective. -/
+/-- *The absolute local Artin map has dense image*: it reaches every finite quotient of
+$`G_K^{ab}`, because every finite local Artin map is surjective. -/
 theorem denseRange_artinMap : DenseRange (artinMap K) := by
   have hfun : ⇑(artinMap K) =
       ⇑(absoluteGaloisGroupRestrictEquiv K).symm.topologicalAbelianizationCongr ∘
@@ -292,10 +318,12 @@ theorem denseRange_artinMap : DenseRange (artinMap K) := by
   exact (ContinuousMulEquiv.surjective _).denseRange.comp
     (localClassFormation K).denseRange_absoluteArtinMap (map_continuous _)
 
-/-- **The preimage of an open subgroup under the absolute local Artin map is a norm subgroup.**
-For every open subgroup `U` of `G_K^ab` there is an open normal subgroup `V` of `G_K`, cutting out
-the finite Galois extension `classField K V`, such that the Artin symbol of `x ∈ Kˣ` lies in `U`
-exactly when `x` is a norm from `classField K V`. -/
+/-- *The preimage of an open subgroup under the absolute local Artin map is a norm subgroup.* For
+every open subgroup {lean}`U` of $`G_K^{ab}` there is an open normal subgroup $`V` of $`G_K`,
+cutting out the finite Galois extension $`\operatorname{classField}(K, V)`, such that the Artin
+symbol of $`x \in K^x` lies in {lean}`U` exactly when $`x` is a norm from
+$`\operatorname{classField}(K, V)`.
+-/
 theorem exists_artinMap_mem_iff
     (U : OpenSubgroup (Field.absoluteGaloisGroupAbelianization K)) :
     ∃ V : OpenNormalSubgroup (AbsoluteGaloisGroup K), ∀ x : Kˣ,
@@ -307,11 +335,12 @@ theorem exists_artinMap_mem_iff
   rw [← localGroundEquiv_mem_normSubgroup_iff, ← groundEquivOfOpenNormal_unitsLevelEquiv, ← hV,
     OpenSubgroup.mem_comap, MonoidHom.coe_ofClass, artinMap_apply]
 
-/-- **Every local norm subgroup is the preimage of an open subgroup under the absolute local Artin
-map.** For every open normal subgroup `V` of `G_K` there is an open subgroup `U` of `G_K^ab`, the
-kernel of the projection `G_K^ab → Gal(classField K V/K)^ab`, such that the Artin symbol of
-`x ∈ Kˣ` lies in `U` exactly when `x` is a norm from `classField K V`. This is the converse of
-`exists_artinMap_mem_iff`. -/
+/-- *Every local norm subgroup is the preimage of an open subgroup under the absolute local Artin
+map.* For every open normal subgroup {lean}`V` of $`G_K` there is an open subgroup $`U` of
+$`G_K^{ab}`, the kernel of the projection
+$`G_K^{ab} \to \operatorname{Gal}(\operatorname{classField}(K, V)/K)^{ab}`, such that the Artin
+symbol of $`x \in K^x` lies in $`U` exactly when $`x` is a norm from {lean}`classField K V`. This is
+the converse of {name}`exists_artinMap_mem_iff`. -/
 theorem exists_openSubgroup_artinMap_mem_iff (V : OpenNormalSubgroup (AbsoluteGaloisGroup K)) :
     ∃ U : OpenSubgroup (Field.absoluteGaloisGroupAbelianization K), ∀ x : Kˣ,
       artinMap K x ∈ U ↔ x ∈ localNormSubgroup K V := by
@@ -336,9 +365,9 @@ theorem exists_openSubgroup_artinMap_mem_iff (V : OpenNormalSubgroup (AbsoluteGa
     (localClassFormation K).abelianizationRestrict_absoluteArtinMap_eq_zero_iff,
     groundEquivOfOpenNormal_unitsLevelEquiv, localGroundEquiv_mem_normSubgroup_iff]
 
-/-- **The absolute local Artin map is continuous.** The preimage of an open subgroup of `G_K^ab`
-is a norm subgroup (`exists_artinMap_mem_iff`), and norm subgroups of finite separable extensions
-are open in `Kˣ`. -/
+/-- *The absolute local Artin map is continuous.* The preimage of an open subgroup of $`G_K^{ab}` is
+a norm subgroup ({name}`exists_artinMap_mem_iff`), and norm subgroups of finite separable extensions
+are open in $`K^x`. -/
 theorem continuous_artinMap : Continuous (artinMap K) := by
   refine continuous_of_continuousAt_one (artinMap K) fun N hN ↦ ?_
   rw [map_one] at hN
@@ -348,9 +377,9 @@ theorem continuous_artinMap : Continuous (artinMap K) := by
   exact Filter.mem_map.mpr <| Filter.mem_of_superset
     ((isOpen_localNormSubgroup K V).mem_nhds (one_mem _)) fun x hx ↦ hWN (hU ((hV x).mpr hx))
 
-/-- **The kernel of the absolute local Artin map is the intersection of all norm subgroups**: the
-Artin symbol of `x ∈ Kˣ` is trivial exactly when `x` is a norm from every finite Galois extension
-of `K`. This says nothing about whether that intersection is trivial. -/
+/-- *The kernel of the absolute local Artin map is the intersection of all norm subgroups*: the
+Artin symbol of $`x \in K^x` is trivial exactly when $`x` is a norm from every finite Galois
+extension of {lean}`K`. This says nothing about whether that intersection is trivial. -/
 theorem ker_artinMap_eq_iInf :
     (artinMap K).ker = ⨅ V : OpenNormalSubgroup (AbsoluteGaloisGroup K), localNormSubgroup K V := by
   ext x
@@ -368,9 +397,9 @@ variable {K} (L : Type) [Field L] [Algebra K L] [FiniteDimensional K L]
   (iota : L →ₐ[K] SeparableClosure K) [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [ValuativeExtension K L]
 
-/-- The norm functoriality of the absolute Artin maps of the local class formations of `L` and
-`K`, read in the finite quotient of `G_K^ab` cut out by an open normal subgroup
-`V ≤ Gal(Kˢ/iota(L))`. -/
+/-- The norm functoriality of the absolute Artin maps of the local class formations of {lean}`L` and
+{lean}`K`, read in the finite quotient of $`G_K^{ab}` cut out by an open normal subgroup
+$`V \le \operatorname{Gal}(K^s/\operatorname{iota}(L))`. -/
 private theorem abelianizationRestrict_absoluteArtinMap_normUnits
     (V : OpenNormalSubgroup (AbsoluteGaloisGroup K))
     (hV : V ≤ (galoisSubgroup K L iota).toSubgroup) (x : Lˣ) (τ : AbsoluteGaloisGroup L)
@@ -426,13 +455,14 @@ private theorem abelianizationRestrict_absoluteArtinMap_normUnits
   exact congrArg (fun w ↦ Additive.ofMul (Group.Abelianization.of
     (QuotientGroup.mk w : (ofOpenNormal V).Gal))) (Subtype.ext (Subgroup.coe_inclusion _ _))
 
-/-- **Norm functoriality of the absolute local Artin map.** Let `L/K` be a finite extension of
-nonarchimedean local fields, embedded in `Kˢ` by `iota`. If `τ ∈ Gal(AlgebraicClosure L/L)`
-represents the absolute Artin symbol of `x ∈ Lˣ`, then its image under the embedding
-`absoluteGaloisGroupExtend K L iota : G_L → G_K` represents the absolute Artin symbol of the norm
-`N_{L/K} x`: in `G_K^ab`,
+/-- *Norm functoriality of the absolute local Artin map.* Let $`L/K` be a finite extension of
+nonarchimedean local fields, embedded in $`K^s` by {lean}`iota`. If
+$`\tau \in \operatorname{Gal}(\operatorname{AlgebraicClosure}(L)/L)` represents the absolute Artin
+symbol of $`x \in L^x`, then its image under the embedding
+{lean}`absoluteGaloisGroupExtend K L iota`, from $`G_L` to $`G_K`, represents the absolute Artin
+symbol of the norm $`N_{L/K} x`: in $`G_K^{ab}`,
 
-```text
+```
 Art_K (N_{L/K} x) = absoluteGaloisGroupExtend K L iota (Art_L x).
 ```
 -/
@@ -476,18 +506,19 @@ section Congr
 variable {K} {K' : Type} [Field K'] [ValuativeRel K'] [TopologicalSpace K']
   [IsNonarchimedeanLocalField K']
 
-/-- **The absolute local Artin map is natural in the local field.** Let `e : K ≃+* K'` be a
-continuous isomorphism of nonarchimedean local fields and `e'` an extension of `e` to the algebraic
-closures. If `σ ∈ G_K` represents the absolute Artin symbol of `x ∈ Kˣ`, then its conjugate
-`σ' = e' ∘ σ ∘ e'⁻¹ ∈ G_{K'}` represents the absolute Artin symbol of `e x`:
+/-- *The absolute local Artin map is natural in the local field.* Let {lean}`e : K ≃+* K'` be a
+continuous isomorphism of nonarchimedean local fields and {lean}`e'` an extension of {lean}`e` to
+the algebraic closures. If $`\sigma \in G_K` represents the absolute Artin symbol of $`x \in K^x`,
+then its conjugate $`\sigma' = e' \circ \sigma \circ e'^{-1} \in G_{K'}` represents the absolute
+Artin symbol of {lean}`e x`:
 
-```text
+```
 Art_{K'} (e x) = e' ∘ Art_K (x) ∘ e'⁻¹.
 ```
 
-Two extensions of `e` differ by an element of `G_{K'}`, and conjugation by it is invisible in
-`G_{K'}^ab`, so every extension `e'` is allowed. Continuity of `e` is what makes it compatible
-with the valuations of `K` and `K'`. -/
+Two extensions of {lean}`e` differ by an element of $`G_{K'}`, and conjugation by it is invisible in
+$`G_{K'}^{ab}`, so every extension {lean}`e'` is allowed. Continuity of {lean}`e` is what makes it
+compatible with the valuations of {lean}`K` and {lean}`K'`. -/
 theorem artinMap_congr (e : K ≃+* K') (he : Continuous e)
     (e' : AlgebraicClosure K ≃+* AlgebraicClosure K')
     (he' : ∀ c : K, e' (algebraMap K (AlgebraicClosure K) c) =

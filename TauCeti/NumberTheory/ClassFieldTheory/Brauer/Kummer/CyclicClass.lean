@@ -13,51 +13,65 @@ import TauCeti.Algebra.Group.Pow
 import TauCeti.FieldTheory.AlgHom
 import TauCeti.FieldTheory.Galois.Basic
 import TauCeti.FieldTheory.Kummer.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cup product of Kummer classes as a cyclic class
 
-Let `K` be a field containing a primitive `n`-th root of unity `ζ`, for some `n > 0`, and let
-`a, b ∈ Kˣ`. Through `ζ`, the cup product of the Kummer classes `(a), (b) ∈ H¹(G_K, μₙ)` along
-`kummerCupPairing ζ` lies in `H²(G_K, μₙ)`, and its image in the Brauer group `Br K` is
-`kummerBrauerClass ζ hζ a b`. This file identifies that image with minus a carry class.
+Let $`K` be a field containing a primitive $`n`-th root of unity $`\zeta`, for some $`n > 0`, and
+let $`a, b \in K^x`. Through $`\zeta`, the cup product of the Kummer classes
+$`(a), (b) \in H^1(G_K, \mu_n)` along $`\operatorname{kummerCupPairing}(\zeta)` lies in
+$`H^2(G_K, \mu_n)`, and its image in the Brauer group $`\operatorname{Br} K` is
+{name (full := TauCeti.ClassFieldTheory.kummerBrauerClass)}`kummerBrauerClass` of $`\zeta`, $`a`
+and $`b`. This file identifies that image with minus a carry class.
 
-Let `L/K` be a normal extension of degree `d ∣ n`, and let `s ∈ L` and an automorphism `g` of `L/K`
-satisfy `sⁿ = b` and `g s = ζ ^ (n / d) • s`; then `g` generates `Aut(L/K)`. Along a `K`-embedding
-`ι : L → Kˢ`, the image of `(a) ∪ (b)` is minus the class of any continuous `2`-cocycle of `G_K`
-with the carry values of `a` at `g` (`kummerBrauerClass_eq_neg_unitsRepH2Equiv`), for `K` in any
-universe. For `K : Type` and `L/K` finite, the inflation along `ι` of the cyclic cocycle
-`TauCeti.TwoCocycle.cyclic` of `a` at `g` is such a cocycle, and it represents the cyclic class
-`TauCeti.cyclicClass` of `a` at `g` (`TauCeti.TwoCocycle.cohomologyClass_cyclic`). So the image of
-`(a) ∪ (b)` is minus the inflation to `Br K` of the cyclic class of `a` at `g`
-(`kummerBrauerClass_eq_neg_relBrInfl_cyclicClass`), which is classically the class of the cyclic
-algebra `(L/K, g, a)`. The cyclic class and its inflation `relBrInfl` are built on Mathlib's group
-cohomology, which restricts this comparison to `K : Type`.
+Let $`L/K` be a normal extension of degree $`d \mid n`, and let $`s \in L` and an automorphism $`g`
+of $`L/K` satisfy $`s^n = b` and $`g s = \zeta^{n / d} \cdot s`; then $`g` generates
+$`\operatorname{Aut}(L/K)`. Along a $`K`-embedding $`\iota : L \to K^s`, the image of
+$`(a) \cup (b)` is minus the class of any continuous $`2`-cocycle of $`G_K` with the carry values of
+$`a` at $`g`
+({forward (full := TauCeti.ClassFieldTheory.kummerBrauerClass_eq_neg_unitsRepH2Equiv)}`kummerBrauerClass_eq_neg_unitsRepH2Equiv`),
+for $`K` in any universe. For $`K` of type {lean}`Type` and $`L/K` finite, the inflation along
+$`\iota` of the cyclic cocycle {name}`TauCeti.TwoCocycle.cyclic` of $`a` at $`g` is such a
+cocycle, and it represents the cyclic class {name}`TauCeti.cyclicClass` of $`a` at $`g`
+({name}`TauCeti.TwoCocycle.cohomologyClass_cyclic`). So the image of $`(a) \cup (b)` is minus the
+inflation to $`\operatorname{Br} K` of the cyclic class of $`a` at $`g`
+({forward (full := TauCeti.ClassFieldTheory.kummerBrauerClass_eq_neg_relBrInfl_cyclicClass)}`kummerBrauerClass_eq_neg_relBrInfl_cyclicClass`),
+which is classically the class of the cyclic algebra $`(L/K, g, a)`. The cyclic class and its
+inflation {forward_lean (ns := TauCeti.ClassFieldTheory)}`relBrInfl` are built on Mathlib's group
+cohomology, which restricts this comparison to $`K` of type {lean}`Type`.
 
-The comparison is made on explicit cocycles. If `αⁿ = a` and `κ_a(σ) = σ α / α`, and
-`χ(σ) ∈ [0, n)` is the exponent of `σ (ⁿ√b) / ⁿ√b` with respect to `ζ`, then the cup cocycle is
-`(σ, τ) ↦ κ_a(σ) ^ χ(τ)`, and the coboundary of the cochain `σ ↦ α ^ χ(σ)` is its product with
-`(σ, τ) ↦ a ^ ⌊(χ(σ) + χ(τ)) / n⌋`. With `χ(g ^ i) = (n / d) i` for `0 ≤ i < d`, the latter has
-the carry values of `a` at `g`. This generalizes to any `n`, and to the continuous-cohomology
-`Br K` of class field theory, the quadratic (`n = 2`) cocycle computation
-`TauCeti.TwoCocycle.inflateClass_quadratic_eq_h2MuToUnits_cup` in
-`TauCeti.Algebra.CrossedProduct.CupProduct`, which this file follows as its template.
+The comparison is made on explicit cocycles. If $`\alpha^n = a` and
+$`\kappa_a(\sigma) = \sigma \alpha / \alpha`, and $`\chi(\sigma) \in [0, n)` is the exponent of
+$`\sigma(\sqrt[n]{b}) / \sqrt[n]{b}` with respect to $`\zeta`, then the cup cocycle is
+$`(\sigma, \tau) \mapsto \kappa_a(\sigma)^{\chi}(\tau)`, and the coboundary of the cochain
+$`\sigma \mapsto \alpha^{\chi}(\sigma)` is its product with
+$`(\sigma, \tau) \mapsto a^{\lfloor (\chi(\sigma) + \chi(\tau)) / n \rfloor}`. With
+$`\chi(g^i) = (n / d) i` for $`0 \le i < d`, the latter has the carry values of $`a` at $`g`. This
+generalizes to any $`n`, and to the continuous-cohomology $`\operatorname{Br} K` of class field
+theory, the quadratic ($`n = 2`) cocycle computation
+{name (scope := "TauCeti.Algebra.CrossedProduct.CupProduct")}`TauCeti.TwoCocycle.inflateClass_quadratic_eq_h2MuToUnits_cup`
+in {module -checked}`TauCeti.Algebra.CrossedProduct.CupProduct`, which this file follows as its
+template.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.kummerBrauerClass_eq_neg_unitsRepH2Equiv`: the image of `(a) ∪ (b)` in
-  `Br K` is minus the class of any continuous cocycle with the carry values of `a`.
-* `TauCeti.ClassFieldTheory.kummerBrauerClass_eq_neg_relBrInfl_cyclicClass`: the image of
-  `(a) ∪ (b)` in `Br K` is minus the inflation of the cyclic class of `a`.
+* {forward}`TauCeti.ClassFieldTheory.kummerBrauerClass_eq_neg_unitsRepH2Equiv`: the image of
+  $`(a) \cup (b)` in $`\operatorname{Br} K` is minus the class of any continuous cocycle with the
+  carry values of $`a`.
+* {forward}`TauCeti.ClassFieldTheory.kummerBrauerClass_eq_neg_relBrInfl_cyclicClass`: the image of
+  $`(a) \cup (b)` in $`\operatorname{Br} K` is minus the inflation of the cyclic class of $`a`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
   §2.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §4.7.
-* `TauCeti.TwoCocycle.inflateClass_quadratic_eq_h2MuToUnits_cup`
-  (`TauCeti/Algebra/CrossedProduct/CupProduct.lean`): the `n = 2` cocycle computation that the
-  comparison here generalizes.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §4.7.
+* {name (scope := "TauCeti.Algebra.CrossedProduct.CupProduct")}`TauCeti.TwoCocycle.inflateClass_quadratic_eq_h2MuToUnits_cup`
+  ({module -checked}`TauCeti.Algebra.CrossedProduct.CupProduct`): the $`n = 2` cocycle computation
+  that the comparison here generalizes.
 -/
 
 public section
@@ -74,9 +88,10 @@ section Carry
 
 variable {K : Type u} [Field K] {n : ℕ}
 
-/-- The image in `Br K` of the cup product of two Kummer classes along a coefficient pairing `P`
-is represented by the explicit cup cocycle `(g, k) ↦ P (κ_α(g), g • κ_β(k))` of the Kummer
-cocycles of chosen `n`-th roots `α` of `a` and `β` of `b`. -/
+/-- The image in {lean}`Br K` of the cup product of two Kummer classes along a coefficient pairing
+{lean}`P` is represented by the explicit cup cocycle
+$`(g, k) \mapsto P (\kappa_{\alpha}(g), g \cdot \kappa_{\beta}(k))` of the Kummer cocycles of chosen
+{lean}`n`-th roots {lean}`α` of {lean}`a` and {lean}`β` of {lean}`b`. -/
 private theorem exists_h2MuToBr_cup_kummerClass
     (P : TopPairing (muNRep n K) (muNRep n K) (muNRep n K)) (hn : IsUnit (n : K)) {a b : Kˣ}
     {α β : (SeparableClosure K)ˣ}
@@ -100,13 +115,14 @@ private theorem exists_h2MuToBr_cup_kummerClass
   refine (cocyclesMap2_apply _ _ _ _ _ _ _ _ _ g k).trans ?_
   simp only [ContinuousMonoidHom.coe_id, id_eq, AddMonoidHom.coe_ofClass, kummerCoeffInclHom_apply]
 
-/-! ### Exponents of roots of unity with respect to `ζ` -/
+/-! ### Exponents of roots of unity with respect to $`\zeta` -/
 
 section Log
 
 variable [NeZero n] {ζ : K} (hζ : IsPrimitiveRoot ζ n)
 
-/-- On the Kummer coefficients, the pairing of `ζ` is `(x, y) ↦ y ^ i` for `x = ζ ^ i`. -/
+/-- On the Kummer coefficients, the pairing of {lean}`ζ` is $`(x, y) \mapsto y^i` for
+$`x = \zeta^i`. -/
 private theorem kummerCoeffPairing_kummerCupPairing (x y : KummerCoeff K n) :
     kummerCoeffPairing (kummerCupPairing ζ hζ) x y = kummerLog hζ x • y := by
   rw [kummerCoeffPairing_kummerCupPairing_of_eq_pow ζ hζ
@@ -114,8 +130,9 @@ private theorem kummerCoeffPairing_kummerCupPairing (x y : KummerCoeff K n) :
       rw [zpow_natCast]
       exact coe_toMul_eq_pow_kummerLog hζ x), natCast_zsmul]
 
-/-- The cup cocycle `V` of `(a) ∪ (b)` at `(σ, τ)`, read in `Kˢ`, is `κ_b(τ) ^ e`, where
-`κ_b(τ) = ζ ^ χ(τ)` and `e` is the exponent of `κ_a(σ)` with respect to `ζ`. -/
+/-- The cup cocycle {lean}`V` of $`(a) \cup (b)` at $`(\sigma, \tau)`, read in $`K^s`, is
+$`\kappa_b(\tau)^e`, where $`\kappa_b(\tau) = \zeta^{\chi}(\tau)` and $`e` is the exponent of
+$`\kappa_a(\sigma)` with respect to {lean}`ζ`. -/
 private theorem coe_toMul_cup_eq {a b : Kˣ} {α β : (SeparableClosure K)ˣ}
     (hα : α ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom a)
     (hβ : β ^ n = Units.map (algebraMap K (SeparableClosure K)).toMonoidHom b)
@@ -131,10 +148,11 @@ private theorem coe_toMul_cup_eq {a b : Kˣ} {α β : (SeparableClosure K)ˣ}
     toMul_kummerCoeffIncl, toMul_nsmul, SubmonoidClass.coe_pow, Units.val_pow_eq_pow_val,
     coe_toMul_eq_pow_kummerLog hζ]
 
-/-- **The Kummer character of `b` on `G_K`.** Let `ι : L → Kˢ` send `s` to `β`, where `βⁿ = b` and
-`g s = ζ ^ m • s` with `m = n / d` for `d = [L : K]` dividing `n`. Then `g` generates `Aut(L/K)`,
-and every `σ ∈ G_K` restricts on `L` to `g ^ p` for some `p < d`; it moves `β` by `ζ ^ (m p)`, so
-the exponent of `σ β / β` with respect to `ζ` is `m p`. -/
+/-- *The Kummer character of {lean}`b` on $`G_K`.* Let $`\iota : L \to K^s` send {lean}`s` to
+{lean}`β`, where $`\beta^n = b` and $`g s = \zeta^m \cdot s` with $`m = n / d` for $`d = [L : K]`
+dividing {lean}`n`. Then {lean}`g` generates $`\operatorname{Aut}(L/K)`, and every $`\sigma \in G_K`
+restricts on {lean}`L` to $`g^p` for some $`p < d`; it moves {lean}`β` by $`\zeta^{m p}`, so the
+exponent of {lean}`σ β / β` with respect to {lean}`ζ` is $`m p`. -/
 theorem exists_restrictNormalHom_eq_pow_kummerLog_eq {L : Type*} [Field L] [Algebra K L]
     [Normal K L] {g : L ≃ₐ[K] L} {s : L} (hd : finrank K L ∣ n)
     (hgs : g s = algebraMap K L (ζ ^ (n / finrank K L)) * s) (ι : L →ₐ[K] SeparableClosure K)
@@ -173,9 +191,10 @@ section Cocycle
 variable [NeZero n] {ζ : K} (hζ : IsPrimitiveRoot ζ n) {L : Type*} [Field L] [Algebra K L]
   [Normal K L]
 
-/-- The cup cocycle `V` of `(a) ∪ (b)`, plus a cocycle `W` with the carry values of `a` at `g`
-along `ι`, is the coboundary of the cochain `σ ↦ α ^ χ(σ)`, where `αⁿ = a` and `χ(σ) ∈ [0, n)` is
-the exponent of `σ β / β` with respect to `ζ`, for `β = ι s`. -/
+/-- The cup cocycle {lean}`V` of $`(a) \cup (b)`, plus a cocycle {lean}`W` with the carry values of
+{lean}`a` at {lean}`g` along {lean}`ι`, is the coboundary of the cochain
+$`\sigma \mapsto \alpha^{\chi}(\sigma)`, where $`\alpha^n = a` and $`\chi(\sigma) \in [0, n)` is the
+exponent of $`\sigma \beta / \beta` with respect to {lean}`ζ`, for {lean}`β = ι s`. -/
 private theorem coe_add_mem_B2 {a b : Kˣ} {s : L} {g : L ≃ₐ[K] L} (hd : finrank K L ∣ n)
     (hgs : g s = algebraMap K L (ζ ^ (n / finrank K L)) * s) (ι : L →ₐ[K] SeparableClosure K)
     {α β : (SeparableClosure K)ˣ}
@@ -233,13 +252,15 @@ private theorem coe_add_mem_B2 {a b : Kˣ} {s : L} {g : L ≃ₐ[K] L} (hd : fin
       rw [key, mul_div_cancel_left₀ _ (pow_ne_zero _ α.ne_zero), toMul_add, Units.val_mul, hVστ,
         hW σ τ p q hp hq hpσ hqτ]
 
-/-- **The cup product of two Kummer classes is a carry class.** Let `ζ ∈ K` be a primitive `n`-th
-root of unity, `L/K` a normal extension of degree `d ∣ n`, and `s ∈ L` and an automorphism `g` of
-`L/K` with `sⁿ = b` and `g s = ζ ^ (n / d) • s`; then `g` generates `Aut(L/K)`. Let `W` be a
-continuous `2`-cocycle of `G_K` with the carry values of `a` at `g` along a `K`-embedding
-`ι : L → Kˢ`: when `σ` and `τ` restrict on `L` to `g ^ p` and `g ^ q` with `p, q < d`, `W(σ, τ)`
-is `a` if `p + q ≥ d` and `1` otherwise. Then the image in `Br K` of the cup product `(a) ∪ (b)`
-along `kummerCupPairing ζ hζ` is minus the class of `W`. -/
+/-- *The cup product of two Kummer classes is a carry class.* Let $`\zeta \in K` be a primitive
+{lean}`n`-th root of unity, $`L/K` a normal extension of degree $`d \mid n`, and $`s \in L` and an
+automorphism {lean}`g` of $`L/K` with $`s^n = b` and $`g s = \zeta^{n / d} \cdot s`; then {lean}`g`
+generates $`\operatorname{Aut}(L/K)`. Let {lean}`W` be a continuous $`2`-cocycle of $`G_K` with the
+carry values of {lean}`a` at {lean}`g` along a {lean}`K`-embedding $`\iota : L \to K^s`: when
+$`\sigma` and $`\tau` restrict on {lean}`L` to $`g^p` and $`g^q` with $`p, q < d`,
+$`W(\sigma, \tau)` is {lean}`a` if $`p + q \ge d` and $`1` otherwise. Then the image in {lean}`Br K`
+of the cup product $`(a) \cup (b)` along {lean}`kummerCupPairing ζ hζ` is minus the class of
+{lean}`W`. -/
 theorem kummerBrauerClass_eq_neg_unitsRepH2Equiv (a b : Kˣ) {s : L}
     (hs : s ^ n = algebraMap K L b) {g : L ≃ₐ[K] L} (hd : finrank K L ∣ n)
     (hgs : g s = algebraMap K L (ζ ^ (n / finrank K L)) * s)
@@ -276,7 +297,7 @@ variable [NeZero n] {ζ : K} (hζ : IsPrimitiveRoot ζ n)
   {L : Type} [Field L] [Algebra K L] [FiniteDimensional K L] [Normal K L]
 
 omit [FiniteDimensional K L] [Normal K L] in
-/-- The value of a cocycle with carry values, read in `Kˢ` through the embedding of units. -/
+/-- The value of a cocycle with carry values, read in $`K^s` through the embedding of units. -/
 private lemma _root_.AlgHom.toMul_embeddedUnitsEquivInvariants_eq {g : L ≃ₐ[K] L} {a : Kˣ}
     (ι : L →ₐ[K] SeparableClosure K)
     (z : groupCohomology.cocycles₂ (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ))
@@ -289,11 +310,12 @@ private lemma _root_.AlgHom.toMul_embeddedUnitsEquivInvariants_eq {g : L ≃ₐ[
   refine (congrArg (fun u : Lˣ ↦ ι (u : L)) hzpq).trans ?_
   split_ifs <;> simp
 
-/-- **The cup product of two Kummer classes is a cyclic class.** Let `ζ ∈ K` be a primitive
-`n`-th root of unity, `L/K` a finite normal extension of degree `d ∣ n` whose automorphism group is
-generated by `g`, and `s ∈ L` with `sⁿ = b` and `g s = ζ ^ (n / d) • s`. Then the image in `Br K`
-of the cup product `(a) ∪ (b)` along `kummerCupPairing ζ hζ` is minus the inflation, along any
-`K`-embedding `ι : L → Kˢ`, of the cyclic class of `a` at `g`. -/
+/-- *The cup product of two Kummer classes is a cyclic class.* Let $`\zeta \in K` be a primitive
+{lean}`n`-th root of unity, $`L/K` a finite normal extension of degree $`d \mid n` whose
+automorphism group is generated by {lean}`g`, and $`s \in L` with $`s^n = b` and
+$`g s = \zeta^{n / d} \cdot s`. Then the image in {lean}`Br K` of the cup product $`(a) \cup (b)`
+along {lean}`kummerCupPairing ζ hζ` is minus the inflation, along any {lean}`K`-embedding
+$`\iota : L \to K^s`, of the cyclic class of {lean}`a` at {lean}`g`. -/
 theorem kummerBrauerClass_eq_neg_relBrInfl_cyclicClass (a b : Kˣ) {s : L}
     (hs : s ^ n = algebraMap K L b)
     {g : L ≃ₐ[K] L} (hg : ∀ σ, σ ∈ Subgroup.zpowers g) (hd : finrank K L ∣ n)

@@ -31,18 +31,19 @@ exactly when there are a monic $`h_2` of degree $`m' \le m` and an $`h_1` of deg
 that $`\alpha - h_1 / h_2` has valuation at infinity at most $`-L - 1 + m - m'`, that is
 $`\alpha = h_1 / h_2 + O(T^{-L-1+m-m'})`. A nonzero kernel vector of $`H_m(b)` is the coefficient
 vector of a denominator, and the vanishing of $`H_m(b)` on it says that the coefficients of
-`T^(-1), …, T^(-(L-m))` in $`h_2 \alpha` vanish. Valuations are those of
+$`T^{-1}, \ldots, T^{-(L-m)}` in $`h_2 \alpha` vanish. Valuations are those of
 {name}`RatFunc.inftyValuation`, so that $`T` has valuation $`\exp 1`.
 
 On the stratum $`A_m \setminus A_{m-1}` the approximants are reduced: $`h_1` and $`h_2` are coprime,
 and when $`m' < m` the error has valuation exactly $`-L - 1 + m - m'`. When moreover $`2 m \le L`
 the approximant is unique: for two approximants $`h_1 / h_2` and $`g_1 / g_2`, clearing denominators
-in their errors shows that `T^L (h₁ g₂ - g₁ h₂)` has degree $`< 2 m \le L`, so the cross numerator
-$`h_1 g_2 - g_1 h_2` vanishes, and then coprimality and monicity identify the pairs. This makes the
-approximant a well-defined function on each stratum, the input for charting the major arcs by pairs
-of polynomials.
+in their errors shows that $`T^L (h_1 g_2 - g_1 h_2)` has degree $`< 2 m \le L`, so the cross
+numerator $`h_1 g_2 - g_1 h_2` vanishes, and then coprimality and monicity identify the pairs. This
+makes the approximant a well-defined function on each stratum, the input for charting the major arcs
+by pairs of polynomials.
 
-The zero-based conventions are: `b : Fin L → K` with `b r` the coefficient of $`T^{-(r+1)}`, and
+The zero-based conventions are: $`b \colon \operatorname{Fin}(L) \to K` with $`b(r)` the coefficient
+of $`T^{-(r+1)}`, and
 {forward_lean (ns := TauCeti.IsFrequencyPadeApproximant)}`frequencyHankelMatrix L m b` has entry
 $`b(i + j)` in row $`i` and column $`j`. Stages $`m \ge L` are covered too: their matrix has no
 rows, and the arc is everything.
@@ -51,11 +52,14 @@ rows, and the arc is everything.
 
 * {forward_lean}`TauCeti.frequencyHankelMatrix L m b`: the $`(L - m) \times (m + 1)` Hankel matrix
   $`H_m(b)`.
-* `TauCeti.hankelArc K L m`: the vectors $`b` with $`\operatorname{rank} H_m(b) \le m`.
-* `TauCeti.frequencyRatFunc b`: the frequency $`\sum_{r<L} b_r T^{-(r+1)}` as a rational function.
-* `TauCeti.frequencyNumerator b`: the numerator $`T^L \alpha` of the frequency, a polynomial.
-* `TauCeti.IsFrequencyPadeApproximant m b h₁ h₂`: $`h_2` is monic of degree $`m' \le m`,
-  $`\deg h_1 < m'`, and $`\alpha - h_1 / h_2 = O(T^{-L-1+m-m'})`.
+* {forward}`TauCeti.hankelArc` applied to $`K`, $`L` and $`m`: the vectors $`b` with
+  $`\operatorname{rank} H_m(b) \le m`.
+* {forward}`TauCeti.frequencyRatFunc` applied to $`b`: the frequency $`\sum_{r<L} b_r T^{-(r+1)}` as
+  a rational function.
+* {forward}`TauCeti.frequencyNumerator` applied to $`b`: the numerator $`T^L \alpha` of the
+  frequency, a polynomial.
+* {forward_lean}`TauCeti.IsFrequencyPadeApproximant m b h₁ h₂`: $`h_2` is monic of degree
+  $`m' \le m`, $`\deg h_1 < m'`, and $`\alpha - h_1 / h_2 = O(T^{-L-1+m-m'})`.
 
 ## Main results
 
@@ -75,7 +79,7 @@ rows, and the arc is everything.
 * {forward}`TauCeti.hankelArc_mono`: the arcs are nested, $`A_m \subseteq A_{m+1}`.
 * {forward}`TauCeti.hankelArc_zero`: $`A_0` is the zero vector.
 * {forward}`TauCeti.hankelArc_eq_univ_iff`: $`A_m` is everything exactly when $`L \le 2 m`;
-  {forward}`TauCeti.pi_single_notMem_hankelArc` is the witness for `2 m < L`.
+  {forward}`TauCeti.pi_single_notMem_hankelArc` is the witness for $`2 m < L`.
 * {forward}`TauCeti.comp_mem_hankelArc_iff`: membership is unchanged by a field homomorphism.
 
 ## References

@@ -10,6 +10,9 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.InfinitePlace
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.TrivialLayer
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Basic
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Class formations at archimedean places
@@ -17,47 +20,48 @@ public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Congr
 At a real place, the absolute Galois group of the completion has order two. Hence its finite normal
 layers are either trivial or the unique quadratic layer. Inflation identifies the second
 cohomology of that layer with the real Brauer group, and the normalized invariant takes its
-nonzero class to `1/2`. At a complex place, the absolute Galois group is trivial and every
+nonzero class to $`1/2`. At a complex place, the absolute Galois group is trivial and every
 finite normal layer is trivial.
 
-In both cases, the resulting invariant agrees with `infiniteInvMap` after inflation into the
-Brauer group. Thus the constructions have the normalization required by the global sum of local
-invariants, rather than merely providing abstract class formations on the same coefficient module.
+In both cases, the resulting invariant agrees with
+{forward}`TauCeti.ClassFieldTheory.infiniteInvMap` after inflation into the Brauer group. Thus the
+constructions have the normalization required by the global sum of local invariants, rather than
+merely providing abstract class formations on the same coefficient module.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.infiniteClassFormationOfIsReal`: the units class formation at a real
+* {forward}`TauCeti.ClassFieldTheory.infiniteClassFormationOfIsReal`: the units class formation at a
+  real infinite place.
+* {forward}`TauCeti.ClassFieldTheory.infiniteClassFormationOfIsComplex`: the units class formation
+  at a complex infinite place.
+* {forward}`TauCeti.ClassFieldTheory.infiniteClassFormation`: the units class formation at any
   infinite place.
-* `TauCeti.ClassFieldTheory.infiniteClassFormationOfIsComplex`: the units class formation at a
-  complex infinite place.
-* `TauCeti.ClassFieldTheory.infiniteClassFormation`: the units class formation at any infinite
-  place.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.infiniteClassFormationOfIsReal_inv`: the real-place invariant agrees
+* {forward}`TauCeti.ClassFieldTheory.infiniteClassFormationOfIsReal_inv`: the real-place invariant
+  agrees with the archimedean Brauer invariant after inflation.
+* {forward}`TauCeti.ClassFieldTheory.infiniteClassFormationOfIsComplex_inv`: its invariant agrees
   with the archimedean Brauer invariant after inflation.
-* `TauCeti.ClassFieldTheory.infiniteClassFormationOfIsComplex_inv`: its invariant agrees with the
-  archimedean Brauer invariant after inflation.
-* `TauCeti.ClassFieldTheory.infiniteClassFormationOfIsComplex_artinMap`: every finite-layer Artin
-  map at a complex place is zero.
-* `TauCeti.ClassFieldTheory.finite_absoluteGaloisGroup`: the absolute Galois group of every
+* {forward}`TauCeti.ClassFieldTheory.infiniteClassFormationOfIsComplex_artinMap`: every finite-layer
+  Artin map at a complex place is zero.
+* {forward}`TauCeti.ClassFieldTheory.finite_absoluteGaloisGroup`: the absolute Galois group of every
   infinite completion is finite.
-* `TauCeti.ClassFieldTheory.subsingleton_fieldAbsoluteGaloisGroup_of_isComplex`,
-  `TauCeti.ClassFieldTheory.natCard_fieldAbsoluteGaloisGroup_of_isReal`: Mathlib's absolute Galois
-  group `Gal(AlgebraicClosure K_w/K_w)` is trivial at a complex place and of order two at a real
-  place.
-* `TauCeti.ClassFieldTheory.sq_eq_one_fieldAbsoluteGaloisGroupAbelianization`,
-  `TauCeti.ClassFieldTheory.eq_of_ne_one_fieldAbsoluteGaloisGroupAbelianization`: at an infinite
-  place every element of `G_{K_w}^ab` squares to `1`, and any two nontrivial elements of it
-  are equal.
-* `TauCeti.ClassFieldTheory.fieldAbsoluteGaloisGroup_apply_eq_inv`: at an infinite place a
-  nontrivial automorphism of `AlgebraicClosure K_w` inverts every root of unity.
+* {forward}`TauCeti.ClassFieldTheory.subsingleton_fieldAbsoluteGaloisGroup_of_isComplex`,
+  {forward}`TauCeti.ClassFieldTheory.natCard_fieldAbsoluteGaloisGroup_of_isReal`: Mathlib's absolute
+  Galois group $`\operatorname{Gal}(\operatorname{AlgebraicClosure}(K_w)/K_w)` is trivial at a
+  complex place and of order two at a real place.
+* {forward}`TauCeti.ClassFieldTheory.sq_eq_one_fieldAbsoluteGaloisGroupAbelianization`,
+  {forward}`TauCeti.ClassFieldTheory.eq_of_ne_one_fieldAbsoluteGaloisGroupAbelianization`: at an
+  infinite place every element of $`G_{K_w}^{\mathrm{ab}}` squares to $`1`, and any two nontrivial
+  elements of it are equal.
+* {forward}`TauCeti.ClassFieldTheory.fieldAbsoluteGaloisGroup_apply_eq_inv`: at an infinite place a
+  nontrivial automorphism of $`\operatorname{AlgebraicClosure}(K_w)` inverts every root of unity.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§1–4.
-* J. S. Milne, *Class Field Theory*, Chapter VIII, §4.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§1–4.
+* J. S. Milne, _Class Field Theory_, Chapter VIII, §4.
 -/
 
 public noncomputable section
@@ -176,7 +180,7 @@ theorem realLayerInv_of_top_eq_ground (w : InfinitePlace K) (hw : w.IsReal)
   classical
   simp [realLayerInv, hL]
 
-/-- On the unique quadratic layer, `realLayerInv` is the archimedean Brauer invariant after
+/-- On the unique quadratic layer, {name}`realLayerInv` is the archimedean Brauer invariant after
 inflation. -/
 @[simp]
 theorem realLayerInv_realLayer (w : InfinitePlace K) (hw : w.IsReal) :
@@ -285,7 +289,7 @@ theorem realLayerInv_cohomologyInfl (w : InfinitePlace K) (hw : w.IsReal)
     rw [LayerRefinement.cohomologyInfl_self, CategoryTheory.id_apply]
 
 open scoped Classical in
-/-- The invariant at a real place is zero on zero and `1/2` on every nonzero finite-layer
+/-- The invariant at a real place is zero on zero and $`1/2` on every nonzero finite-layer
 cohomology class. -/
 theorem realLayerInv_apply (w : InfinitePlace K) (hw : w.IsReal)
     (L : NormalLayer (AbsoluteGaloisGroup w.Completion))
@@ -319,7 +323,7 @@ theorem realLayerInv_conjugateCohomologyIso (w : InfinitePlace K) (hw : w.IsReal
       (L.conjugateCohomologyIso (unitsFormation w.Completion) g 2).inv hab
   rw [_root_.map_eq_zero_iff _ hinj]
 
-/-- **The class formation at a real place.** Its invariant on the unique nontrivial layer is the
+/-- *The class formation at a real place.* Its invariant on the unique nontrivial layer is the
 archimedean Brauer invariant after inflation, and it is zero on every trivial layer. -/
 noncomputable def infiniteClassFormationOfIsReal (w : InfinitePlace K) (hw : w.IsReal) :
     ClassFormation (unitsFormation w.Completion) where
@@ -331,7 +335,7 @@ noncomputable def infiniteClassFormationOfIsReal (w : InfinitePlace K) (hw : w.I
   inv_infl := realLayerInv_cohomologyInfl w hw
   inv_conj := realLayerInv_conjugateCohomologyIso w hw
 
-/-- The invariant of the real-place class formation is `realLayerInv`. -/
+/-- The invariant of the real-place class formation is {name}`realLayerInv`. -/
 @[simp]
 theorem infiniteClassFormationOfIsReal_inv_apply (w : InfinitePlace K) (hw : w.IsReal)
     (L : NormalLayer (AbsoluteGaloisGroup w.Completion))
@@ -364,7 +368,7 @@ theorem infiniteClassFormationOfIsReal_inv (w : InfinitePlace K) (hw : w.IsReal)
     subst x
     simp
 
-/-- **The class formation at a complex place.** The absolute Galois group of the completion is
+/-- *The class formation at a complex place.* The absolute Galois group of the completion is
 trivial, so the units formation carries the canonical class formation with zero invariant maps. -/
 def infiniteClassFormationOfIsComplex (w : InfinitePlace K) (hw : w.IsComplex) :
     ClassFormation (unitsFormation w.Completion) := by
@@ -384,7 +388,7 @@ theorem infiniteClassFormationOfIsComplex_inv_apply (w : InfinitePlace K) (hw : 
 
 /-- The invariant of the complex-place class formation is the archimedean Brauer invariant of the
 inflated class. This is the complex-place specialization of the normalization required of
-`infiniteClassFormation`. -/
+{forward}`infiniteClassFormation`. -/
 theorem infiniteClassFormationOfIsComplex_inv (w : InfinitePlace K) (hw : w.IsComplex)
     (V : OpenNormalSubgroup (AbsoluteGaloisGroup w.Completion))
     (x : (NormalLayer.ofOpenNormal V).H (unitsFormation w.Completion) 2) :
@@ -403,7 +407,7 @@ theorem infiniteClassFormationOfIsComplex_artinMap (w : InfinitePlace K) (hw : w
   exact (infiniteClassFormationOfIsComplex w hw).artinMap_trivialLayer L
     L.top_eq_ground_of_subsingleton
 
-/-- **The class formation at an infinite place.** This selects the real or complex construction
+/-- *The class formation at an infinite place.* This selects the real or complex construction
 according to the type of the place. -/
 noncomputable def infiniteClassFormation (w : InfinitePlace K) :
     ClassFormation (unitsFormation w.Completion) := by
@@ -411,13 +415,13 @@ noncomputable def infiniteClassFormation (w : InfinitePlace K) :
   exact if hw : w.IsReal then infiniteClassFormationOfIsReal w hw
     else infiniteClassFormationOfIsComplex w (not_isReal_iff_isComplex.mp hw)
 
-/-- At a real place, `infiniteClassFormation` is the real-place construction. -/
+/-- At a real place, {name}`infiniteClassFormation` is the real-place construction. -/
 @[simp]
 theorem infiniteClassFormation_of_isReal (w : InfinitePlace K) (hw : w.IsReal) :
     infiniteClassFormation w = infiniteClassFormationOfIsReal w hw := by
   simp [infiniteClassFormation, hw]
 
-/-- At a complex place, `infiniteClassFormation` is the complex-place construction. -/
+/-- At a complex place, {name}`infiniteClassFormation` is the complex-place construction. -/
 @[simp]
 theorem infiniteClassFormation_of_isComplex (w : InfinitePlace K) (hw : w.IsComplex) :
     infiniteClassFormation w = infiniteClassFormationOfIsComplex w hw := by
@@ -444,7 +448,8 @@ section FieldAbsoluteGaloisGroup
 
 variable {K : Type*} [Field K]
 
-/-- At a complex place `Gal(AlgebraicClosure K_w/K_w)` is trivial. -/
+/-- At a complex place $`\operatorname{Gal}(\operatorname{AlgebraicClosure}(K_w)/K_w)` is trivial.
+-/
 theorem subsingleton_fieldAbsoluteGaloisGroup_of_isComplex (w : InfinitePlace K)
     (hw : w.IsComplex) : Subsingleton (Field.absoluteGaloisGroup w.Completion) :=
   have := subsingleton_absoluteGaloisGroup_of_isComplex w hw
@@ -454,15 +459,16 @@ section Real
 
 variable (w : InfinitePlace K)
 
-/-- At a real place `Gal(AlgebraicClosure K_w/K_w)` has order two. -/
+/-- At a real place $`\operatorname{Gal}(\operatorname{AlgebraicClosure}(K_w)/K_w)` has order two.
+-/
 theorem natCard_fieldAbsoluteGaloisGroup_of_isReal (hw : w.IsReal) :
     Nat.card (Field.absoluteGaloisGroup w.Completion) = 2 := by
   rw [Nat.card_congr (absoluteGaloisGroupRestrictEquiv w.Completion).toEquiv,
     natCard_absoluteGaloisGroup_of_isReal w hw]
 
-/-- An automorphism of `AlgebraicClosure K_w` with trivial class in `G_{K_w}^ab` is the identity
-at an infinite place: `G_{K_w}` has order at most two, so its closed commutator subgroup is
-trivial. -/
+/-- An automorphism of $`\operatorname{AlgebraicClosure}(K_w)` with trivial class in
+$`G_{K_w}^{\mathrm{ab}}` is the identity at an infinite place: $`G_{K_w}` has order at most two, so
+its closed commutator subgroup is trivial. -/
 theorem eq_one_of_mk_eq_one {σ : Field.absoluteGaloisGroup w.Completion}
     (hσ : (σ : Field.absoluteGaloisGroupAbelianization w.Completion) = 1) : σ = 1 := by
   rcases w.isReal_or_isComplex with hw | hw
@@ -479,8 +485,8 @@ theorem eq_one_of_mk_eq_one {σ : Field.absoluteGaloisGroup w.Completion}
   have hmem := (QuotientGroup.eq_one_iff σ).mp hσ
   rwa [hclosure, Subgroup.mem_bot] at hmem
 
-/-- At an infinite place every element of `G_{K_w}^ab` squares to `1`, since `G_{K_w}` has order
-at most two. -/
+/-- At an infinite place every element of $`G_{K_w}^{\mathrm{ab}}` squares to $`1`, since $`G_{K_w}`
+has order at most two. -/
 theorem sq_eq_one_fieldAbsoluteGaloisGroupAbelianization
     (y : Field.absoluteGaloisGroupAbelianization w.Completion) : y ^ 2 = 1 := by
   obtain ⟨σ, rfl⟩ := QuotientGroup.mk_surjective y
@@ -491,8 +497,8 @@ theorem sq_eq_one_fieldAbsoluteGaloisGroupAbelianization
   rw [← QuotientGroup.mk_pow, ← natCard_fieldAbsoluteGaloisGroup_of_isReal w hw,
     pow_card_eq_one', QuotientGroup.mk_one]
 
-/-- At an infinite place any two nontrivial elements of `G_{K_w}^ab` are equal, since `G_{K_w}`
-has order at most two. -/
+/-- At an infinite place any two nontrivial elements of $`G_{K_w}^{\mathrm{ab}}` are equal, since
+$`G_{K_w}` has order at most two. -/
 theorem eq_of_ne_one_fieldAbsoluteGaloisGroupAbelianization
     {a b : Field.absoluteGaloisGroupAbelianization w.Completion} (ha : a ≠ 1) (hb : b ≠ 1) :
     a = b := by
@@ -510,9 +516,9 @@ theorem eq_of_ne_one_fieldAbsoluteGaloisGroupAbelianization
     exact hb (QuotientGroup.mk_one _)
   rw [((Nat.card_eq_two_iff' 1).mp (natCard_fieldAbsoluteGaloisGroup_of_isReal w hw)).unique hσ hτ]
 
-/-- At an infinite place an element of `AlgebraicClosure K_w` fixed by a nontrivial automorphism
-lies in `K_w`: that automorphism and the identity are all of `G_{K_w}`, which has order two (at a
-complex place there is no nontrivial automorphism). -/
+/-- At an infinite place an element of $`\operatorname{AlgebraicClosure}(K_w)` fixed by a nontrivial
+automorphism lies in $`K_w`: that automorphism and the identity are all of $`G_{K_w}`, which has
+order two (at a complex place there is no nontrivial automorphism). -/
 theorem mem_range_algebraMap_of_fieldAbsoluteGaloisGroup_apply_eq
     {σ : Gal(AlgebraicClosure w.Completion/w.Completion)} (hσ : σ ≠ 1)
     {y : AlgebraicClosure w.Completion} (hy : σ y = y) :
@@ -530,10 +536,10 @@ theorem mem_range_algebraMap_of_fieldAbsoluteGaloisGroup_apply_eq
     rwa [((Nat.card_eq_two_iff' 1).mp (natCard_fieldAbsoluteGaloisGroup_of_isReal w hw)).unique
       hτ hσ]
 
-/-- At an infinite place a nontrivial automorphism of `AlgebraicClosure K_w` inverts every root of
-unity: at a real place, writing `z = a + b i` with `a, b ∈ K_w`, the product `z σ(z) = a² + b²` is a
-nonnegative root of unity in `K_w ≅ ℝ`, hence `1`; at a complex place there is no nontrivial
-automorphism. -/
+/-- At an infinite place a nontrivial automorphism of $`\operatorname{AlgebraicClosure}(K_w)`
+inverts every root of unity: at a real place, writing $`z = a + b i` with $`a, b \in K_w`, the
+product $`z \sigma(z) = a^2 + b^2` is a nonnegative root of unity in $`K_w \cong \mathbb{R}`, hence
+$`1`; at a complex place there is no nontrivial automorphism. -/
 theorem fieldAbsoluteGaloisGroup_apply_eq_inv
     {σ : Gal(AlgebraicClosure w.Completion/w.Completion)} (hσ : σ ≠ 1) {m : ℕ} (hm : m ≠ 0)
     {z : AlgebraicClosure w.Completion} (hz : z ^ m = 1) : σ z = z⁻¹ := by

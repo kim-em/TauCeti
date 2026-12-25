@@ -9,58 +9,73 @@ public import TauCeti.FieldTheory.GaloisCohomology.Hilbert90
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formation of the units of a separable closure
 
-For a field `K` with separable closure `Kˢ` and absolute Galois group `G_K = Gal(Kˢ/K)`, this file
-builds the **formation** `unitsFormation K` whose coefficient module is the multiplicative group
-`(Kˢ)ˣ`, written additively. Its level at an open subgroup `U` is the unit group of the fixed field
-of `U` (`mem_level_unitsFormation_iff`), presented as `Eˣ` when that fixed field is the image of a
-`K`-embedding of `E` (`unitsLevelEquiv`), and its finite normal layers are the finite Galois
-extensions `E/F` inside `Kˢ`. It is the formation on which the local class formation is to be
-built.
+For a field $`K` with separable closure $`K^s` and absolute Galois group
+$`G_K = \operatorname{Gal}(K^s/K)`, this file builds the *formation*
+{forward}`TauCeti.ClassFieldTheory.unitsFormation` $`K` whose coefficient module is the
+multiplicative group $`(K^s)^x`, written additively. Its level at an open subgroup $`U` is the unit
+group of the fixed field of $`U`
+({forward (full := TauCeti.ClassFieldTheory.mem_level_unitsFormation_iff)}`mem_level_unitsFormation_iff`),
+presented as $`E^x` when that fixed field is the image of a $`K`-embedding of $`E`
+({forward (full := TauCeti.ClassFieldTheory.unitsLevelEquiv)}`unitsLevelEquiv`), and its finite
+normal layers are the finite Galois extensions $`E/F` inside $`K^s`. It is the formation on which
+the local class formation is to be built.
 
-For a finite extension `L/K` embedded in `Kˢ`, restriction of this formation from `G_K` to the
-open subgroup identified with `G_L` is canonically isomorphic to `unitsFormation L`
-(`localFormationRestrict`). On coefficients this isomorphism is induced by the identification
-`Lˢ ≃ Kˢ` extending the chosen embedding.
+For a finite extension $`L/K` embedded in $`K^s`, restriction of this formation from $`G_K` to the
+open subgroup identified with $`G_L` is canonically isomorphic to
+{forward}`TauCeti.ClassFieldTheory.unitsFormation` $`L`
+({forward (full := TauCeti.ClassFieldTheory.localFormationRestrict)}`localFormationRestrict`). On
+coefficients this isomorphism is induced by the identification $`L^s \simeq K^s` extending the
+chosen embedding.
 
-The first input of the class-formation axioms is proved here, for every field `K`: **Hilbert 90 on
-every finite normal layer** (`subsingleton_h1_unitsFormation`), `H¹(U ⧸ V, ((Kˢ)ˣ)^V) = 0` for
-open subgroups `V ◁ U`. The finite-layer description of the Brauer group through this formation is
-in `TauCeti.NumberTheory.ClassFieldTheory.Brauer.Formation`.
+The first input of the class-formation axioms is proved here, for every field $`K`: *Hilbert 90 on
+every finite normal layer*
+({forward (full := TauCeti.ClassFieldTheory.subsingleton_h1_unitsFormation)}`subsingleton_h1_unitsFormation`),
+$`H^1(U / V, ((K^s)^x)^V) = 0` for open subgroups $`V \triangleleft U`. The finite-layer description
+of the Brauer group through this formation is in
+{module -checked}`TauCeti.NumberTheory.ClassFieldTheory.Brauer.Formation`.
 
 ## Implementation notes
 
-The body of `unitsFormation` is not exposed; its coefficient module is read through the dictionary
-`unitsCoeffEquivUnitsFormation`, as `TauCeti.ClassFieldTheory.unitsRep` is read through
-`TauCeti.galRepOfModuleEquiv`.
+The body of {forward (full := TauCeti.ClassFieldTheory.unitsFormation)}`unitsFormation` is not
+exposed; its coefficient module is read through the dictionary
+{forward (full := TauCeti.ClassFieldTheory.unitsCoeffEquivUnitsFormation)}`unitsCoeffEquivUnitsFormation`,
+as
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Brauer.Basic")}`TauCeti.ClassFieldTheory.unitsRep`
+is read through
+{name (scope := "TauCeti.FieldTheory.GaloisCohomology.DiscreteGalRep")}`TauCeti.galRepOfModuleEquiv`.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.unitsFormation K`: the formation of `(Kˢ)ˣ` over `G_K`.
-* `TauCeti.ClassFieldTheory.unitsCoeffEquivUnitsFormation K`: its coefficient module as
-  `TauCeti.UnitsCoeff K`.
-* `TauCeti.ClassFieldTheory.localFormationRestrict K L σ`: restriction from `G_K` to `G_L` as
-  an isomorphism of topological representations.
-* `TauCeti.ClassFieldTheory.localFormationHomInv K L σ h`: the inverse `U' → U` of the embedding
-  `G_L → G_K` on a subgroup `U'` of the image of `U ≤ G_L`.
-* `TauCeti.ClassFieldTheory.unitsLevelEquiv ι hU`: the level of an open subgroup `U` whose fixed
-  field is the image of `ι : E →ₐ[K] Kˢ` is `Eˣ`.
+* {forward}`TauCeti.ClassFieldTheory.unitsFormation` $`K`: the formation of $`(K^s)^x` over $`G_K`.
+* {forward}`TauCeti.ClassFieldTheory.unitsCoeffEquivUnitsFormation` $`K`: its coefficient module as
+  {name}`TauCeti.UnitsCoeff` $`K`.
+* {forward}`TauCeti.ClassFieldTheory.localFormationRestrict` $`K` $`L` $`\sigma`: restriction
+  from $`G_K` to $`G_L` as an isomorphism of topological representations.
+* {forward}`TauCeti.ClassFieldTheory.localFormationHomInv` $`K` $`L` $`\sigma` $`h`: the inverse
+  $`U' \to U` of the embedding $`G_L \to G_K` on a subgroup $`U'` of the image of $`U \le G_L`.
+* {forward}`TauCeti.ClassFieldTheory.unitsLevelEquiv` applied to ι and hU: the level of an open
+  subgroup $`U` whose fixed field is the image of $`\iota`, a $`K`-algebra homomorphism from $`E` to
+  $`K^s` is $`E^x`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.mem_level_unitsFormation_iff`: the level of an open subgroup is the
-  unit group of its fixed field.
-* `TauCeti.ClassFieldTheory.subsingleton_h1_unitsFormation`: `H¹` of every finite normal layer
-  vanishes.
+* {forward}`TauCeti.ClassFieldTheory.mem_level_unitsFormation_iff`: the level of an open subgroup is
+  the unit group of its fixed field.
+* {forward}`TauCeti.ClassFieldTheory.subsingleton_h1_unitsFormation`: $`H^1` of every finite normal
+  layer vanishes.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §1.
-* J.-P. Serre, *Local Fields*, Chapter X, §1, and Chapter XI, §1.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (6.2.1).
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §1.
+* J.-P. Serre, _Local Fields_, Chapter X, §1, and Chapter XI, §1.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (6.2.1).
 -/
 
 public section
@@ -73,21 +88,22 @@ open groupCohomology ContCohomology
 
 variable (K : Type) [Field K]
 
-/-- **The formation of the units of a separable closure**: the discrete module `(Kˢ)ˣ`, written
-additively as `TauCeti.UnitsCoeff K`, over the absolute Galois group `G_K = Gal(Kˢ/K)`. Its
-elements are read through `unitsCoeffEquivUnitsFormation`, and its level at an open subgroup is
-the unit group of the fixed field of that subgroup (`mem_level_unitsFormation_iff`). -/
+/-- *The formation of the units of a separable closure*: the discrete module $`(K^s)^x`, written
+additively as {lean}`TauCeti.UnitsCoeff K`, over the absolute Galois group
+$`G_K = \operatorname{Gal}(K^s/K)`. Its elements are read through
+{forward}`unitsCoeffEquivUnitsFormation`, and its level at an open subgroup is the unit group of the
+fixed field of that subgroup ({forward}`mem_level_unitsFormation_iff`). -/
 def unitsFormation : Formation (AbsoluteGaloisGroup K) :=
   ⟨ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (UnitsCoeff K),
     ofDiscreteModule_isSmoothDiscrete ℤ (AbsoluteGaloisGroup K) (UnitsCoeff K)⟩
 
-/-- **The coefficient dictionary** between `TauCeti.UnitsCoeff K` and the coefficient module of
-`unitsFormation K`. It is equivariant by `unitsCoeffEquivUnitsFormation_smul`. -/
+/-- *The coefficient dictionary* between {lean}`TauCeti.UnitsCoeff K` and the coefficient module of
+{lean}`unitsFormation K`. It is equivariant by {forward}`unitsCoeffEquivUnitsFormation_smul`. -/
 def unitsCoeffEquivUnitsFormation : UnitsCoeff K ≃+ (unitsFormation K).toRep.V :=
   AddEquiv.refl _
 
-/-- **The coefficient dictionary is equivariant**: `G_K` acts on the coefficient module of
-`unitsFormation K` as it acts on `(Kˢ)ˣ`. -/
+/-- *The coefficient dictionary is equivariant*: $`G_K` acts on the coefficient module of
+{lean}`unitsFormation K` as it acts on $`(K^s)^x`. -/
 @[simp]
 theorem unitsCoeffEquivUnitsFormation_smul (g : AbsoluteGaloisGroup K) (x : UnitsCoeff K) :
     unitsCoeffEquivUnitsFormation K (g • x) =
@@ -103,19 +119,19 @@ open CategoryTheory
 variable (L : Type) [Field L] [Algebra K L] [FiniteDimensional K L]
   (σ : L →ₐ[K] SeparableClosure K)
 
-/-- The homomorphism `G_L → G_K` obtained by identifying `G_L` with the subgroup fixing `σ(L)`
-and including that subgroup in `G_K`. -/
+/-- The homomorphism $`G_L \to G_K` obtained by identifying $`G_L` with the subgroup fixing
+$`\sigma(L)` and including that subgroup in $`G_K`. -/
 def localFormationHom : AbsoluteGaloisGroup L →* AbsoluteGaloisGroup K :=
   (TauCeti.galoisSubgroup K L σ).toSubgroup.subtype.comp
     (TauCeti.galoisSubgroupEquiv K L σ).toMulEquiv.toMonoidHom
 
-/-- The embedding `G_L → G_K` is `TauCeti.galoisSubgroupEquiv` followed by the inclusion of the
-open subgroup fixing `σ(L)`. -/
+/-- The embedding $`G_L \to G_K` is {name}`TauCeti.galoisSubgroupEquiv` followed by the inclusion of
+the open subgroup fixing $`\sigma(L)`. -/
 theorem localFormationHom_apply (g : AbsoluteGaloisGroup L) :
     localFormationHom K L σ g = TauCeti.galoisSubgroupEquiv K L σ g :=
   (rfl)
 
-/-- The image of the embedding `G_L → G_K` is the open subgroup of `G_K` fixing `σ(L)`. -/
+/-- The image of the embedding $`G_L \to G_K` is the open subgroup of $`G_K` fixing $`\sigma(L)`. -/
 theorem range_localFormationHom :
     (localFormationHom K L σ).range = (TauCeti.galoisSubgroup K L σ).toSubgroup := by
   ext g
@@ -140,9 +156,10 @@ theorem isOpenMap_localFormationHom : IsOpenMap (localFormationHom K L σ) :=
   (TauCeti.galoisSubgroup K L σ).isOpen.isOpenMap_subtypeVal.comp
     (TauCeti.galoisSubgroupEquiv K L σ).isOpenMap
 
-/-- **The inverse of the embedding `G_L → G_K` on a subgroup of the image of `U ≤ G_L`**: the
-continuous homomorphism `U' → U`, for `U' ≤ U.map (localFormationHom K L σ)`, given by the
-inverse of `TauCeti.galoisSubgroupEquiv` (`localFormationHom_localFormationHomInv`). -/
+/-- *The inverse of the embedding $`G_L \to G_K` on a subgroup of the image of $`U \le G_L`*: the
+continuous homomorphism $`U' \to U`, for {lean}`U' ≤ U.map (localFormationHom K L σ)`, given by the
+inverse of {name}`TauCeti.galoisSubgroupEquiv` ({forward}`localFormationHom_localFormationHomInv`).
+-/
 def localFormationHomInv {U : Subgroup (AbsoluteGaloisGroup L)}
     {U' : Subgroup (AbsoluteGaloisGroup K)} (h : U' ≤ U.map (localFormationHom K L σ)) :
     U' →ₜ* U where
@@ -158,8 +175,8 @@ def localFormationHomInv {U : Subgroup (AbsoluteGaloisGroup L)}
   continuous_toFun := ((TauCeti.galoisSubgroupEquiv K L σ).symm.continuous.comp
     (continuous_subtypeVal.subtype_mk _)).subtype_mk _
 
-/-- On underlying elements, `localFormationHomInv` is the inverse of
-`TauCeti.galoisSubgroupEquiv`. -/
+/-- On underlying elements, {name}`localFormationHomInv` is the inverse of
+{name}`TauCeti.galoisSubgroupEquiv`. -/
 theorem localFormationHomInv_apply_coe {U : Subgroup (AbsoluteGaloisGroup L)}
     {U' : Subgroup (AbsoluteGaloisGroup K)} (h : U' ≤ U.map (localFormationHom K L σ))
     (u : U') :
@@ -169,7 +186,7 @@ theorem localFormationHomInv_apply_coe {U : Subgroup (AbsoluteGaloisGroup L)}
             u.property⟩ :=
   (rfl)
 
-/-- `localFormationHomInv` is a right inverse of the embedding `G_L → G_K`. -/
+/-- {name}`localFormationHomInv` is a right inverse of the embedding $`G_L \to G_K`. -/
 @[simp]
 theorem localFormationHom_localFormationHomInv {U : Subgroup (AbsoluteGaloisGroup L)}
     {U' : Subgroup (AbsoluteGaloisGroup K)} (h : U' ≤ U.map (localFormationHom K L σ))
@@ -177,22 +194,22 @@ theorem localFormationHom_localFormationHomInv {U : Subgroup (AbsoluteGaloisGrou
   simp [localFormationHomInv, localFormationHom_apply]
 
 /-- The additive equivalence on the coefficient modules underlying restriction of the units
-formation along `L/K`. It sends a unit of `Kˢ` to its image in `Lˢ` under the inverse of the
-chosen identification `Lˢ ≃ Kˢ`. -/
+formation along $`L/K`. It sends a unit of $`K^s` to its image in $`L^s` under the inverse of the
+chosen identification $`L^s \simeq K^s`. -/
 def localFormationCoeffEquiv : UnitsCoeff K ≃+ UnitsCoeff L :=
   (Units.mapEquiv (separableClosureRingEquiv K L σ).symm.toMulEquiv).toAdditive
 
 omit [FiniteDimensional K L] in
-/-- The inverse of the coefficient equivalence sends a unit of `Lˢ` to its image in `Kˢ` under the
-chosen identification `Lˢ ≃ Kˢ`. -/
+/-- The inverse of the coefficient equivalence sends a unit of $`L^s` to its image in $`K^s` under
+the chosen identification $`L^s \simeq K^s`. -/
 @[simp↓ high]
 theorem toMul_localFormationCoeffEquiv_symm_apply (y : UnitsCoeff L) :
     ((localFormationCoeffEquiv K L σ).symm y).toMul =
       Units.map (separableClosureRingEquiv K L σ).toMonoidHom y.toMul :=
   (rfl)
 
-/-- The coefficient equivalence underlying `localFormationRestrict` is equivariant for the
-embedding `G_L → G_K`. -/
+/-- The coefficient equivalence underlying {forward}`localFormationRestrict` is equivariant for the
+embedding $`G_L \to G_K`. -/
 @[simp]
 theorem localFormationCoeffEquiv_smul (g : AbsoluteGaloisGroup L) (x : UnitsCoeff K) :
     localFormationCoeffEquiv K L σ ((localFormationHom K L σ g) • x) =
@@ -201,12 +218,12 @@ theorem localFormationCoeffEquiv_smul (g : AbsoluteGaloisGroup L) (x : UnitsCoef
   simp [localFormationCoeffEquiv, localFormationHom, AlgEquiv.smul_units_def,
     TauCeti.galoisSubgroupEquiv_apply]
 
-/-- **Restriction of the units formation to a finite extension.** A `K`-embedding
-`σ : L →ₐ[K] Kˢ` identifies `G_L` with the open subgroup of `G_K` fixing `σ(L)`. After restricting
-the `G_K`-representation `(Kˢ)ˣ` along this embedding, the inverse of
-`separableClosureRingEquiv K L σ : Lˢ ≃+* Kˢ` identifies it with the `G_L`-representation
-`(Lˢ)ˣ`. This is the coefficient comparison used to regard a finite layer over `L` as a layer of
-the formation over `K`. -/
+/-- *Restriction of the units formation to a finite extension.* A {lean}`K`-embedding $`\sigma`, a
+$`K`-algebra homomorphism from $`L` to $`K^s` identifies $`G_L` with the open subgroup of $`G_K`
+fixing $`\sigma(L)`. After restricting the $`G_K`-representation $`(K^s)^x` along this embedding,
+the inverse of the ring isomorphism {lean}`separableClosureRingEquiv K L σ` $`: L^s \simeq_{+*} K^s`
+identifies it with the $`G_L`-representation $`(L^s)^x`. This is the coefficient comparison used
+to regard a finite layer over {lean}`L` as a layer of the formation over {lean}`K`. -/
 def localFormationRestrict :
     TopRep.res (localFormationHom K L σ) (unitsFormation K).module ≅
       (unitsFormation L).module := by
@@ -233,8 +250,8 @@ def localFormationRestrict :
         ext x
         exact er.apply_symm_apply x }
 
-/-- `localFormationRestrict` sends a coefficient `x ∈ (Kˢ)ˣ` to its image in `(Lˢ)ˣ` under the
-inverse identification of separable closures. -/
+/-- {name}`localFormationRestrict` sends a coefficient $`x \in (K^s)^x` to its image in $`(L^s)^x`
+under the inverse identification of separable closures. -/
 @[simp]
 theorem localFormationRestrict_hom_apply (x : UnitsCoeff K) :
     (dsimp% only
@@ -243,8 +260,8 @@ theorem localFormationRestrict_hom_apply (x : UnitsCoeff K) :
       unitsCoeffEquivUnitsFormation L (localFormationCoeffEquiv K L σ x) :=
   (rfl)
 
-/-- The inverse of `localFormationRestrict` sends a coefficient `y ∈ (Lˢ)ˣ` along the chosen
-identification `Lˢ ≃ Kˢ`. -/
+/-- The inverse of {name}`localFormationRestrict` sends a coefficient $`y \in (L^s)^x` along the
+chosen identification $`L^s \simeq K^s`. -/
 @[simp]
 theorem localFormationRestrict_inv_apply (y : UnitsCoeff L) :
     (dsimp% only
@@ -257,9 +274,10 @@ end Restriction
 
 variable {K}
 
-/-- **The level of an open subgroup `U` is the unit group of its fixed field**: a unit of `Kˢ`
-lies in the level `((Kˢ)ˣ)^U` exactly when it lies in the fixed field of `U`. Its `simp` priority
-is high so that `simp` uses it in preference to the generic `Formation.mem_level`. -/
+/-- *The level of an open subgroup {lean}`U` is the unit group of its fixed field*: a unit of $`K^s`
+lies in the level $`((K^s)^x)^U` exactly when it lies in the fixed field of {lean}`U`. Its
+{tactic}`simp` priority is high so that {tactic}`simp` uses it in preference to the generic
+{name}`Formation.mem_level`. -/
 @[simp high]
 theorem mem_level_unitsFormation_iff {U : OpenSubgroup (AbsoluteGaloisGroup K)}
     {x : UnitsCoeff K} :
@@ -280,8 +298,8 @@ open IntermediateField
 
 variable {E : Type*} [Field E] [Algebra K E]
 
-/-- The image of a `K`-embedding of a unit of `E` lies in the level of an open subgroup whose
-fixed field is the image of the embedding. -/
+/-- The image of a {lean}`K`-embedding of a unit of {lean}`E` lies in the level of an open subgroup
+whose fixed field is the image of the embedding. -/
 private theorem unitsCoeffEquivUnitsFormation_map_mem_level (ι : E →ₐ[K] SeparableClosure K)
     {U : OpenSubgroup (AbsoluteGaloisGroup K)} (hU : fixedField U.toSubgroup = ι.fieldRange)
     (x : Eˣ) :
@@ -290,7 +308,7 @@ private theorem unitsCoeffEquivUnitsFormation_map_mem_level (ι : E →ₐ[K] Se
   rw [mem_level_unitsFormation_iff, hU]
   exact ⟨x, rfl⟩
 
-/-- The additive map `Eˣ → ((Kˢ)ˣ)^U` underlying `unitsLevelEquiv`. -/
+/-- The additive map $`E^x \to ((K^s)^x)^U` underlying {forward}`unitsLevelEquiv`. -/
 private def unitsLevelHom (ι : E →ₐ[K] SeparableClosure K)
     {U : OpenSubgroup (AbsoluteGaloisGroup K)} (hU : fixedField U.toSubgroup = ι.fieldRange) :
     Additive Eˣ →+ (unitsFormation K).level U :=
@@ -325,17 +343,18 @@ private theorem bijective_unitsLevelHom (ι : E →ₐ[K] SeparableClosure K)
     rw [coe_unitsLevelHom]
     exact congrArg _ (Additive.toMul.injective (Units.ext he))
 
-/-- **The level of an open subgroup is the unit group of its fixed field**, presented as `Eˣ`:
-if the fixed field of `U` is the image of a `K`-embedding `ι : E →ₐ[K] Kˢ`, then `ι` identifies
-`Eˣ` with the level `((Kˢ)ˣ)^U` of `unitsFormation K`. Applied to `K` itself and to a finite
-Galois extension `L`, it identifies the ground and top levels of the layer of `L` with `Kˣ` and
-`Lˣ`. -/
+/-- *The level of an open subgroup is the unit group of its fixed field*, presented as $`E^x`: if
+the fixed field of {lean}`U` is the image of a {lean}`K`-embedding $`\iota`, a $`K`-algebra
+homomorphism from $`E` to $`K^s`, then {lean}`ι` identifies $`E^x` with the level $`((K^s)^x)^U` of
+{lean}`unitsFormation K`. Applied to {lean}`K` itself and to a finite Galois extension $`L`, it
+identifies the ground and top levels of the layer of $`L` with $`K^x` and $`L^x`. -/
 def unitsLevelEquiv (ι : E →ₐ[K] SeparableClosure K) {U : OpenSubgroup (AbsoluteGaloisGroup K)}
     (hU : fixedField U.toSubgroup = ι.fieldRange) :
     Additive Eˣ ≃+ (unitsFormation K).level U :=
   AddEquiv.ofBijective (unitsLevelHom ι hU) (bijective_unitsLevelHom ι hU)
 
-/-- `unitsLevelEquiv ι hU` sends a unit `x` of `E` to the unit `ι x` of `Kˢ`. -/
+/-- {lean}`unitsLevelEquiv ι hU` sends a unit {lean}`x` of {lean}`E` to the unit $`\iota x` of
+$`K^s`. -/
 @[simp]
 theorem unitsLevelEquiv_apply_coe (ι : E →ₐ[K] SeparableClosure K)
     {U : OpenSubgroup (AbsoluteGaloisGroup K)} (hU : fixedField U.toSubgroup = ι.fieldRange)
@@ -351,7 +370,7 @@ end Level
 /-! ### Hilbert 90 on the finite normal layers -/
 
 /-- Read a cocycle on a formation layer as a function valued in the corresponding fixed points
-of `(Kˢ)ˣ`. -/
+of $`(K^s)^x`. -/
 private def unitsCocycle (L : NormalLayer (AbsoluteGaloisGroup K))
     (f : L.Gal → (L.rep (unitsFormation K)).V) :
     L.Gal → FixedPoints.addSubgroup L.relativeTop (UnitsCoeff K) := fun q =>
@@ -368,8 +387,8 @@ private theorem isCocycle₁_unitsCocycle (L : NormalLayer (AbsoluteGaloisGroup 
   rw [map_add] at h
   exact h.trans (congrArg (· + _) (L.coeffFixedPointsEquiv_ρ _ _ σ (f τ)))
 
-/-- Hilbert 90 on a finite layer `U ⧸ N` of a closed subgroup `U` of `G_K`, in the explicit form
-used by inflation. -/
+/-- Hilbert 90 on a finite layer $`U / N` of a closed subgroup {lean}`U` of $`G_K`, in the explicit
+form used by inflation. -/
 private theorem isCoboundary₁_of_isCocycle₁_quotient (U : Subgroup (AbsoluteGaloisGroup K))
     (hU : IsClosed (U : Set (AbsoluteGaloisGroup K))) (N : Subgroup U) [N.Normal]
     (hN : IsOpen (N : Set U)) {f : U ⧸ N → FixedPoints.addSubgroup N (UnitsCoeff K)}
@@ -383,10 +402,10 @@ private theorem isCoboundary₁_of_isCocycle₁_quotient (U : Subgroup (Absolute
   exact mem_B1_iff.1 (H1pi_eq_zero_iff.1 (explicitInfl1_injective U (UnitsCoeff K) N
     (a₁ := ((⟨f, hz⟩ : Z1 _ _) : H1 _ _)) (a₂ := 0) (Subsingleton.elim _ _)))
 
-/-- **Hilbert 90 on a finite normal layer** of the formation of units: for open subgroups
-`V ◁ U` of `G_K`, `H¹(U ⧸ V, ((Kˢ)ˣ)^V) = 0`. In field notation, `H¹(Gal(E/F), Eˣ) = 0` for the
-finite Galois extension `E/F` of fixed fields of `V` and `U`; this is the first axiom of a class
-formation. -/
+/-- *Hilbert 90 on a finite normal layer* of the formation of units: for open subgroups
+$`V \triangleleft U` of $`G_K`, $`H^1(U / V, ((K^s)^x)^V) = 0`. In field notation,
+$`H^1(\operatorname{Gal}(E/F), E^x) = 0` for the finite Galois extension $`E/F` of fixed fields of
+$`V` and $`U`; this is the first axiom of a class formation. -/
 theorem subsingleton_h1_unitsFormation (L : NormalLayer (AbsoluteGaloisGroup K)) :
     Subsingleton (L.H (unitsFormation K) 1) := by
   refine subsingleton_of_forall_eq 0 fun c => ?_

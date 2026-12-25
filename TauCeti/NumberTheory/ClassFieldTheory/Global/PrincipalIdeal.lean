@@ -7,29 +7,37 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.ClassFormation
 import TauCeti.NumberTheory.ClassFieldTheory.Formation.PrincipalIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The idelic consequence of Furtwängler's theorem
 
-Let `L/F` be a finite Galois extension of number fields inside a separable closure, and let `E`
-be its maximal abelian subextension. Every idele class of `F`, extended to `E`, is a norm of an
-idele class of `L` (`ideleClassExtension_mem_range_ideleClassNormMap_commutator`). Equivalently,
-the extension map `C_F → C_E` becomes trivial modulo `N_{L/E}(C_L)`.
+Let $`L/F` be a finite Galois extension of number fields inside a separable closure, and let $`E` be
+its maximal abelian subextension. Every idele class of $`F`, extended to $`E`, is a norm of an idele
+class of $`L`
+({forward (full := TauCeti.ClassFieldTheory.ideleClassExtension_mem_range_ideleClassNormMap_commutator)}`ideleClassExtension_mem_range_ideleClassNormMap_commutator`).
+Equivalently, the extension map $`C_F \to C_E` becomes trivial modulo $`N_{L/E}(C_L)`.
 
-The fields are identified by the finite layers of the global formation: if `Lay` represents
-`L/F`, then the ground field of `Lay.subgroupLayer (commutator Lay.Gal)` is `E`. No abelianity
-of `L/F` or unramifiedness is needed. Inclusion of ground levels is extension of idele classes,
-and the abstract principal ideal theorem for `globalClassFormation` makes its image a norm.
+The fields are identified by the finite layers of the global formation: if $`\mathit{Lay}`
+represents $`L/F`, then the ground field of its
+{name (full := TauCeti.ClassFieldTheory.NormalLayer.subgroupLayer)}`subgroupLayer` at the
+commutator subgroup of its Galois group
+{name (full := TauCeti.ClassFieldTheory.NormalLayer.Gal)}`Gal` is $`E`. No abelianity of $`L/F` or
+unramifiedness is needed. Inclusion of ground levels is extension of idele classes, and the
+abstract principal ideal theorem for
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`globalClassFormation` makes its image a norm.
 
 This is the norm-theoretic input to ideal principalization: applying it to the Hilbert class
 field tower additionally requires identifying its maximal abelian subextension and identifying
 the norm subgroup at its upper step with the trivial-modulus ray subgroup. The result here does
-not assert that ideals principalize in the maximal abelian subextension of an arbitrary `L/F`.
+not assert that ideals principalize in the maximal abelian subextension of an arbitrary $`L/F`.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIII.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §7 (the principal ideal theorem).
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIII.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §7 (the principal ideal theorem).
 -/
 
 public section
@@ -49,10 +57,11 @@ variable {F E L : IntermediateField K (SeparableClosure K)}
   [Algebra F E] [IsScalarTower F E (SeparableClosure K)]
   [Algebra E L] [IsScalarTower E L (SeparableClosure K)]
 
-/-- **The idelic consequence of Furtwängler's theorem.** If `Lay` represents `L/F` and `E` is
-its maximal abelian subextension, every idele class of `F`, extended to `E`, is a norm from `L`.
-The field `E` is pinned as the fixed field of the preimage of the commutator subgroup of the
-finite Galois group; no norm or principalization hypothesis is assumed. -/
+/-- *The idelic consequence of Furtwängler's theorem.* If {lean}`Lay` represents $`L/F` and
+{lean}`E` is its maximal abelian subextension, every idele class of {lean}`F`, extended to
+{lean}`E`, is a norm from {lean}`L`. The field {lean}`E` is pinned as the fixed field of the
+preimage of the commutator subgroup of the finite Galois group; no norm or principalization
+hypothesis is assumed. -/
 theorem ideleClassExtension_mem_range_ideleClassNormMap_commutator
     (Lay : NormalLayer (AbsoluteGaloisGroup K))
     (hF : fixedField Lay.ground.toSubgroup = F)
@@ -69,9 +78,9 @@ theorem ideleClassExtension_mem_range_ideleClassNormMap_commutator
 
 end Layer
 
-/-- **Idele classes of the base field become norms over the maximal abelian subextension.**
-For the finite Galois extension cut out by `V`, with top field `L` and maximal abelian
-subextension `E`, the image of `C_K → C_E` lies in `N_{L/E}(C_L)`. -/
+/-- *Idele classes of the base field become norms over the maximal abelian subextension.*
+For the finite Galois extension cut out by {lean}`V`, with top field {lean}`L` and maximal abelian
+subextension {lean}`E`, the image of $`C_K \to C_E` lies in $`N_{L/E}(C_L)`. -/
 theorem ideleClassExtension_mem_range_ideleClassNormMap_commutator_ofOpenNormal
     (V : OpenNormalSubgroup (AbsoluteGaloisGroup K))
     {E L : IntermediateField K (SeparableClosure K)} [NumberField E] [NumberField L]

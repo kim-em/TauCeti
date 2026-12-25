@@ -9,24 +9,29 @@ public import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RayClassField
 import TauCeti.NumberTheory.NumberField.Cyclotomic.IrreducibleOfUnramified
 import Mathlib.RingTheory.Coprime.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Rational ramification and roots of unity in ray class fields
 
-For a number field `K`, the ray class field of the purely finite modulus `(N)` can ramify over
-`ℚ` only at primes dividing `N` or `NumberField.discr K`. Consequently it contains no primitive
-`p`-th root of unity for an odd prime `p` dividing neither of those integers.
+For a number field $`K`, the ray class field of the purely finite modulus $`(N)` can ramify over
+$`\mathbb{Q}` only at primes dividing $`N` or {name}`NumberField.discr` $`K`. Consequently it
+contains no primitive $`p`-th root of unity for an odd prime $`p` dividing neither of those
+integers.
 
-In particular, if `3 ∤ NumberField.discr K`, the level-two ray class field contains no primitive
-cube root of unity. This excludes the extra cube-root factors when identifying conjugates of
-small powers of CM values.
+In particular, if $`3 \nmid` {name}`NumberField.discr` $`K`, the level-two ray class field contains
+no primitive cube root of unity. This excludes the extra cube-root factors when identifying
+conjugates of small powers of CM values.
 
-The ramification argument uses `IsAdmissibleModulus.isUnramifiedAt_of_notMem_support` for the
-ray class field and `IsPrimitiveRoot.totient_le_ramificationIdx` for a cyclotomic subfield.
+The ramification argument uses
+{name (full := TauCeti.ClassFieldTheory.IsAdmissibleModulus.isUnramifiedAt_of_notMem_support)}`IsAdmissibleModulus.isUnramifiedAt_of_notMem_support`
+for the ray class field and {name}`IsPrimitiveRoot.totient_le_ramificationIdx` for a cyclotomic
+subfield.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §6 (ramification of ray class fields).
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, Theorem 4.8
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §6 (ramification of ray class fields).
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, Theorem 4.8
   (exclusion of cube roots of unity in the level-two ray class field).
 -/
 
@@ -41,7 +46,7 @@ namespace TauCeti.ClassFieldTheory
 variable {K : Type} [Field K] [NumberField K] {N p : ℕ} [NeZero N]
 
 /-- A rational prime dividing neither the level nor the base discriminant remains unramified
-in the ray class field of `(N)`. -/
+in the ray class field of $`(N)`. -/
 theorem not_dvd_discr_rayClassField_spanNat (hp : p.Prime) (hN : ¬ p ∣ N)
     (hD : ¬ (p : ℤ) ∣ discr K) :
     ¬ (p : ℤ) ∣ discr (rayClassField (Modulus.spanNat K N)) := by
@@ -74,9 +79,9 @@ theorem not_dvd_discr_rayClassField_spanNat (hp : p.Prime) (hN : ¬ p ∣ N)
     (isAdmissibleModulus_rayClassField (Modulus.spanNat K N)).isUnramifiedAt_of_notMem_support hv w
   exact Algebra.IsUnramifiedAt.comp v.asIdeal P
 
-/-- The ray class field of `(N)` contains no primitive `p`-th root of unity when `p` is an
-odd prime dividing neither `N` nor the base discriminant. In particular, take `p = 3` and
-`N = 2` to exclude primitive cube roots from the level-two ray class field. -/
+/-- The ray class field of $`(N)` contains no primitive {lean}`p`-th root of unity when {lean}`p` is
+an odd prime dividing neither {lean}`N` nor the base discriminant. In particular, take $`p = 3` and
+$`N = 2` to exclude primitive cube roots from the level-two ray class field. -/
 theorem not_isPrimitiveRoot_rayClassField_spanNat (hp : p.Prime) (hp2 : 2 < p)
     (hN : ¬ p ∣ N) (hD : ¬ (p : ℤ) ∣ discr K)
     (ζ : rayClassField (Modulus.spanNat K N)) : ¬ IsPrimitiveRoot ζ p := by

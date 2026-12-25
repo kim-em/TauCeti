@@ -9,32 +9,35 @@ public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import TauCeti.Algebra.Module.CharacterModule
 public import TauCeti.Data.ZMod.Units
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters for the cyclotomic input to global class field theory
 
-Let `q > 1` and `N > 0`, and put `m = q ^ N - 1`. The class of `q` in `(ZMod m)ˣ` has exact
-order `N` (`ZMod.orderOf_unitOfCoprime_pow_sub_one`). Consequently there is an additive
-character of `(ZMod m)ˣ` taking `q` to `1 / N` in `ℚ / ℤ`. Composing this character with the
-action on a primitive `m`-th root of unity gives a character of a cyclotomic Galois group with the
-same prescribed value.
+Let $`q > 1` and $`N > 0`, and put $`m = q^N - 1`. The class of $`q` in {forward_lean}`(ZMod m)ˣ`
+has exact order $`N` ({name}`ZMod.orderOf_unitOfCoprime_pow_sub_one`). Consequently there is an
+additive character of {forward_lean}`(ZMod m)ˣ` taking $`q` to $`1 / N` in
+$`\mathbb{Q} / \mathbb{Z}`. Composing this character with the action on a primitive $`m`-th root of
+unity gives a character of a cyclotomic Galois group with the same prescribed value.
 
 These are the finite-group ingredients in the cyclotomic construction used to produce an idele
-class of invariant `1 / N`: at a finite place with residue cardinality `q`, arithmetic Frobenius
-acts on the `m`-th roots of unity as the `q`-th power. The global carry class attached to the
-resulting character therefore has local invariant `1 / N` at a uniformizer of that place.
+class of invariant $`1 / N`: at a finite place with residue cardinality $`q`, arithmetic Frobenius
+acts on the $`m`-th roots of unity as the $`q`-th power. The global carry class attached to the
+resulting character therefore has local invariant $`1 / N` at a uniformizer of that place.
 
 ## Main results
 
-* `CharacterModule.exists_apply_unitOfCoprime_pow_sub_one`: a character of
-  `(ZMod (q ^ N - 1))ˣ` takes `q` to `1 / N`; it is obtained from the general
-  `TauCeti.CharacterModule.exists_apply_eq_inv_addOrderOf`.
-* `IsPrimitiveRoot.exists_character_autToPow_apply`: the corresponding character on a
+* {forward (full := TauCeti.CharacterModule.exists_apply_unitOfCoprime_pow_sub_one)}`CharacterModule.exists_apply_unitOfCoprime_pow_sub_one`:
+  a character of {forward_lean}`(ZMod (q ^ N - 1))ˣ` takes $`q` to $`1 / N`; it is obtained from the
+  general {name}`TauCeti.CharacterModule.exists_apply_eq_inv_addOrderOf`.
+* {forward}`IsPrimitiveRoot.exists_character_autToPow_apply`: the corresponding character on a
   cyclotomic Galois group.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, Lemma 7.3.
+* J. S. Milne, _Class Field Theory_, Chapter VII, Lemma 7.3.
 -/
 
 public section
@@ -45,8 +48,8 @@ namespace TauCeti
 
 namespace CharacterModule
 
-/-- If `q > 1` and `N > 0`, there is a character of `(ZMod (q ^ N - 1))ˣ` taking the class of
-`q` to `1 / N`. -/
+/-- If $`q > 1` and $`N > 0`, there is a character of {lean}`(ZMod (q ^ N - 1))ˣ` taking the class
+of {lean}`q` to $`1 / N`. -/
 theorem exists_apply_unitOfCoprime_pow_sub_one (q N : ℕ) (hq : 1 < q) (hN : N ≠ 0) :
     ∃ χ : CharacterModule (Additive (ZMod (q ^ N - 1))ˣ),
       χ (.ofMul (ZMod.unitOfCoprime q (Nat.coprime_pow_sub_one (Nat.ne_zero_of_lt hq) hN))) =
@@ -64,11 +67,11 @@ end TauCeti
 
 namespace IsPrimitiveRoot
 
-/-- **The prescribed cyclotomic character.** Let `ζ` be a primitive `(q ^ N - 1)`-th root of
-unity in an extension `E/K`. There is a character of `Aut(E/K)` taking every automorphism acting
-on `ζ` by the `q`-th power to `1 / N`.
+/-- *The prescribed cyclotomic character.* Let {lean}`ζ` be a primitive $`(q^N - 1)`-th root of
+unity in an extension $`E/K`. There is a character of $`\operatorname{Aut}(E/K)` taking every
+automorphism acting on {lean}`ζ` by the {lean}`q`-th power to $`1 / N`.
 
-At a finite place of residue cardinality `q`, this hypothesis is precisely the arithmetic
+At a finite place of residue cardinality {lean}`q`, this hypothesis is precisely the arithmetic
 Frobenius action on roots of unity. -/
 theorem exists_character_autToPow_apply {K E : Type*} [CommRing K] [CommRing E] [IsDomain E]
     [Algebra K E]

@@ -8,26 +8,33 @@ module
 public import TauCeti.Algebra.CrossedProduct.BaseChange.Naturality
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.BaseChange
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.CentralSimple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of central simple algebras is restriction of Brauer classes
 
-Let `L/K` be a finite extension embedded in a separable closure of `K` by `σ`. On the Brauer group
-of central simple algebras, `TauCeti.BrauerGroup.baseChange K L` sends the class of `A` to the class
-of `L ⊗[K] A`. On the cohomological Brauer group `Br K = H²(G_K, (Kˢ)ˣ)` of class field theory,
-`TauCeti.ClassFieldTheory.brRes K L σ` restricts a class to `G_L`. This file proves that the
-identification `TauCeti.ClassFieldTheory.brauerGroupEquivBr` intertwines the two
-(`brauerGroupEquivBr_baseChange`). It is the form of `TauCeti.brauerCohomologyEquiv_baseChange`
-read in `Br`, where corestriction `brCor` and the local invariants of class field theory live.
+Let $`L/K` be a finite extension embedded in a separable closure of $`K` by $`\sigma`. On the Brauer
+group of central simple algebras, {name}`TauCeti.BrauerGroup.baseChange` (for $`K` and $`L`) sends
+the class of $`A` to the class of $`L \otimes_{K} A`. On the cohomological Brauer group
+$`\operatorname{Br} K = H^2(G_K, (K^s)^x)` of class field theory,
+{name}`TauCeti.ClassFieldTheory.brRes` (for $`K`, $`L` and $`\sigma`) restricts a class to $`G_L`.
+This file proves that the identification {name}`TauCeti.ClassFieldTheory.brauerGroupEquivBr`
+intertwines the two
+({forward (full := TauCeti.ClassFieldTheory.brauerGroupEquivBr_baseChange)}`brauerGroupEquivBr_baseChange`).
+It is the form of {name}`TauCeti.brauerCohomologyEquiv_baseChange` read in $`\operatorname{Br}`,
+where corestriction {forward_lean (ns := TauCeti.ClassFieldTheory)}`brCor` and the local invariants
+of class field theory live.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.brauerGroupEquivBr_baseChange`: scalar extension of central simple
-  algebras corresponds to restriction of cohomological Brauer classes.
+* {forward}`TauCeti.ClassFieldTheory.brauerGroupEquivBr_baseChange`: scalar extension of central
+  simple algebras corresponds to restriction of cohomological Brauer classes.
 
 ## References
 
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §4.4.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §4.4.
 -/
 
 public section
@@ -40,9 +47,9 @@ universe u
 
 variable {K : Type u} [Field K] {L : Type u} [Field L] [Algebra K L] [FiniteDimensional K L]
 
-/-- **Scalar extension is restriction**: under `brauerGroupEquivBr`, the class of `L ⊗[K] A` is
-the restriction to `G_L` of the class of `A`, for a finite extension `L/K` embedded in `Kˢ` by
-`σ`. -/
+/-- *Scalar extension is restriction*: under {name}`brauerGroupEquivBr`, the class of
+$`L \otimes_{K} A` is the restriction to $`G_L` of the class of $`A`, for a finite extension $`L/K`
+embedded in $`K^s` by {lean}`σ`. -/
 theorem brauerGroupEquivBr_baseChange (σ : L →ₐ[K] SeparableClosure K)
     (x : BrauerGroup K) :
     brauerGroupEquivBr L (Additive.ofMul (BrauerGroup.baseChange K L x)) =

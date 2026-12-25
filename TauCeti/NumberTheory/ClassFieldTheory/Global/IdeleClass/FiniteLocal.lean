@@ -10,47 +10,59 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Global.LocalArtin.Compatibil
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.GeometricArtinMap
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.LocalUnits
 import TauCeti.NumberTheory.NumberField.Global.Ideles.FiniteIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global Artin maps at a finite place
 
-For a number field `K` and a finite place `v`, let `ι_v : K_vˣ → 𝔸_{K,f}^×` be the embedding of
-the units of the completion as finite ideles concentrated at `v`
-(`IsDedekindDomain.FiniteAdeleRing.unitsOfAdicCompletion`). The global Artin map
-`Art_K = finiteIdeleArtinMap K` agrees on `ι_v(x)` with the geometric local Artin symbol
-`Art_v(x)` of `x`, read in `G_K^ab` through an embedding of the separable closure of `K` into
-that of `K_v`.
+For a number field $`K` and a finite place $`v`, let
+$`\iota_v : K_v^\times \to \mathbb{A}_{K,f}^\times` be the embedding of the units of the completion
+as finite ideles concentrated at $`v`
+({name}`IsDedekindDomain.FiniteAdeleRing.unitsOfAdicCompletion`). The global Artin map
+$`\operatorname{Art}_K`, that is {name}`TauCeti.ClassFieldTheory.finiteIdeleArtinMap` applied to
+$`K`, agrees on $`\iota_v(x)` with the geometric local Artin symbol $`\operatorname{Art}_v(x)` of
+$`x`, read in $`G_K^{\mathrm{ab}}` through an embedding of the separable closure of $`K` into that
+of $`K_v`.
 
-On a finite Galois layer `L/K` this is local–global compatibility, `globalArtinMap_local`, read
-through the inversion in the definition of `Art_K`. Since the finite abelian layers separate the
-points of `G_K^ab` (`TauCeti.ClassFieldTheory.eq_of_forall_decompositionRestrict_eq`), the
-layerwise statements give the statement in `G_K^ab`.
+On a finite Galois layer $`L/K` this is local–global compatibility,
+{name (full := TauCeti.ClassFieldTheory.globalArtinMap_local)}`globalArtinMap_local`, read through
+the inversion in the definition of $`\operatorname{Art}_K`. Since the finite abelian layers separate
+the points of $`G_K^{\mathrm{ab}}`
+({name}`TauCeti.ClassFieldTheory.eq_of_forall_decompositionRestrict_eq`), the layerwise statements
+give the statement in $`G_K^{\mathrm{ab}}`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.decompositionRestrict_finiteIdeleArtinMap_unitsOfAdicCompletion`: on a
-  finite Galois extension `L/K`, the restriction of `Art_K(ι_v(x))` is the inverse of the local
-  Artin symbol `localArtinAt K L v x`.
-* `TauCeti.ClassFieldTheory.finiteIdeleArtinMap_unitsOfAdicCompletion_eq_of_mk_eq_geometricArtinMap`
-  compares a representative `σ` of the geometric local Artin symbol of `x` with its global class.
-* `TauCeti.ClassFieldTheory.absoluteGlobalArtinMap_ofAdicCompletion_eq_of_mk_eq_artinMap`
+* {forward}`TauCeti.ClassFieldTheory.decompositionRestrict_finiteIdeleArtinMap_unitsOfAdicCompletion`:
+  on a finite Galois extension $`L/K`, the restriction of $`\operatorname{Art}_K(\iota_v(x))` is the
+  inverse of the local Artin symbol $`\operatorname{localArtinAt}(K, L, v, x)`.
+* {forward}`TauCeti.ClassFieldTheory.finiteIdeleArtinMap_unitsOfAdicCompletion_eq_of_mk_eq_geometricArtinMap`
+  compares a representative $`\sigma` of the geometric local Artin symbol of $`x` with its global
+  class.
+* {forward}`TauCeti.ClassFieldTheory.absoluteGlobalArtinMap_ofAdicCompletion_eq_of_mk_eq_artinMap`
   gives the corresponding arithmetic formula on the idele class group. Inverting the representative
   cancels the inversion in the finite-idele map. Restriction to finite abelian layers identifies
   the images from the separable and algebraic closures.
 
 ## Provenance
 
-The statement follows `New.artinMap_locIdele` in `src/Lib/ClassField/Global/ArtinMap.lean` of
-[lsernau/grh-lean][grh] at `72fead1` (Apache 2.0, Copyright 2026 Anthropic, PBC). The proof here
-is new, on Tau Ceti's global class formation and its local–global compatibility.
+The statement follows the source's lemma on the Artin map of a local idele in
+[src/Lib/ClassField/Global/ArtinMap.lean][ArtinMap] of [lsernau/grh-lean][grh] at
+[72fead1][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic, PBC). The proof here is new, on
+Tau Ceti's global class formation and its local–global compatibility.
 
 [grh]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Global/ArtinMap.lean
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V, §5.
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V, §5.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic
   Number Theory*, Chapter VII, §5.
+
+[ArtinMap]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Global/ArtinMap.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -61,11 +73,11 @@ namespace TauCeti.ClassFieldTheory
 
 variable {K : Type} [Field K] [NumberField K]
 
-/-- **The global Artin map at one place, on a finite layer.** For a finite Galois extension `L/K`
-of number fields and a finite place `v` of `K`, the restriction to `Gal(L/K)^ab` of the global
-Artin symbol of the finite idele concentrated at `v` with component `x ∈ K_vˣ` is the inverse of
-the local Artin symbol of `x` at `v` (the inverse being the geometric normalisation of
-`finiteIdeleArtinMap`). -/
+/-- *The global Artin map at one place, on a finite layer.* For a finite Galois extension $`L/K` of
+number fields and a finite place {lean}`v` of {lean}`K`, the restriction to
+$`\operatorname{Gal}(L/K)^{\mathrm{ab}}` of the global Artin symbol of the finite idele concentrated
+at {lean}`v` with component $`x \in K_v^x` is the inverse of the local Artin symbol of {lean}`x` at
+{lean}`v` (the inverse being the geometric normalisation of {name}`finiteIdeleArtinMap`). -/
 @[simp]
 theorem decompositionRestrict_finiteIdeleArtinMap_unitsOfAdicCompletion (L : Type) [Field L]
     [NumberField L] [Algebra K L] [IsGalois K L] (v : HeightOneSpectrum (𝓞 K))
@@ -76,11 +88,12 @@ theorem decompositionRestrict_finiteIdeleArtinMap_unitsOfAdicCompletion (L : Typ
   rw [finiteIdeleArtinMap_apply, map_inv, ← v.ofAdicCompletion_eq_ofFiniteIdele,
     decompositionRestrict_absoluteGlobalArtinMap_apply, globalArtinMap_local, toMul_ofMul]
 
-/-- **The global Artin map at one place.** Let `v` be a finite place of a number field `K`,
-`τ : Kˢ →ₐ[K] K_vˢ` an embedding of separable closures and `σ ∈ G_{K_v}` a representative of the
-geometric local Artin symbol of `x ∈ K_vˣ`. Then the global Artin symbol of the finite idele
-concentrated at `v` with component `x` is the class in `G_K^ab` of the image of `σ` in `G_K`
-under `absoluteGaloisGroupMap τ`. -/
+/-- *The global Artin map at one place.* Let {lean}`v` be a finite place of a number field
+{lean}`K`, $`\tau`, a $`K`-algebra map from $`K^s` to $`K_v^s`, an embedding of separable closures
+and $`\sigma \in G_{K_v}` a representative of the geometric local Artin symbol of $`x \in K_v^x`.
+Then the global Artin symbol of the finite idele concentrated at {lean}`v` with component {lean}`x`
+is the class in $`G_K^{\mathrm{ab}}` of the image of {lean}`σ` in $`G_K` under
+{lean}`absoluteGaloisGroupMap τ`. -/
 theorem finiteIdeleArtinMap_unitsOfAdicCompletion_eq_of_mk_eq_geometricArtinMap
     (v : HeightOneSpectrum (𝓞 K)) {x : (v.adicCompletion K)ˣ}
     (τ : SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K))
@@ -107,9 +120,9 @@ variable (v : HeightOneSpectrum (𝓞 K))
 
 local notation "F" => HeightOneSpectrum.adicCompletion K v
 
-/-- At a finite place, any representative of the arithmetic local Artin symbol of `x`
+/-- At a finite place, any representative of the arithmetic local Artin symbol of {lean}`x`
 maps to a representative of the absolute global Artin symbol of the idele class
-concentrated at this place with component `x`. -/
+concentrated at this place with component {lean}`x`. -/
 theorem absoluteGlobalArtinMap_ofAdicCompletion_eq_of_mk_eq_artinMap
     (x : Fˣ) {σ : Field.absoluteGaloisGroup F}
     (hσ : (σ : Field.absoluteGaloisGroupAbelianization F) = artinMap F x) :

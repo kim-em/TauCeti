@@ -10,63 +10,81 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Global.PrincipalIdeal
 import TauCeti.FieldTheory.IntermediateField.ScalarTower
 import TauCeti.NumberTheory.NumberField.AlgEquiv
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hilbert class field tower in the separable closure
 
-Let `L/K` be a finite Galois extension of number fields that is unramified at every finite
-and infinite place and contains the Hilbert class field `H` of `K`. Its maximal abelian
-subextension is exactly `H`: every abelian subextension is unramified and so lies in `H`,
-while `H` itself is abelian.
+Let $`L/K` be a finite Galois extension of number fields that is unramified at every finite
+and infinite place and contains the Hilbert class field $`H` of $`K`. Its maximal abelian
+subextension is exactly $`H`: every abelian subextension is unramified and so lies in $`H`,
+while $`H` itself is abelian.
 
-`fixedField_commutator_eq_hilbertClassField` gives this identification in the finite-layer
-presentation used by transfer. Consequently every idele class of `K`, extended to `H`, is a
-norm from `L` (`ideleClassExtension_mem_range_ideleClassNormMap_of_unramified`,
-`ideleClassExtension_mem_range_ideleClassNormMap_of_isGalois_of_unramified`).
+{forward (full := TauCeti.ClassFieldTheory.fixedField_commutator_eq_hilbertClassField)}`fixedField_commutator_eq_hilbertClassField`
+gives this identification in the finite-layer presentation used by transfer. Consequently every
+idele class of $`K`, extended to $`H`, is a norm from $`L`
+({forward (full := TauCeti.ClassFieldTheory.ideleClassExtension_mem_range_ideleClassNormMap_of_unramified)}`ideleClassExtension_mem_range_ideleClassNormMap_of_unramified`,
+{forward (full := TauCeti.ClassFieldTheory.ideleClassExtension_mem_range_ideleClassNormMap_of_isGalois_of_unramified)}`ideleClassExtension_mem_range_ideleClassNormMap_of_isGalois_of_unramified`).
 
 To instantiate this at the second step of the Hilbert class field tower, we specialize
-`rayClassFieldOver` (from `RayClassField.lean`) to the ordinary and narrow Hilbert class fields
-of any number field `L` in a tower `K → L → Kˢ` inside `Kˢ` (`hilbertClassFieldOver`,
-`narrowHilbertClassFieldOver`):
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`rayClassFieldOver` (from
+{module}`TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RayClassField`) to the ordinary and
+narrow Hilbert class fields of any number field $`L` in a tower $`K \to L \to K^s` inside $`K^s`
+({forward (full := TauCeti.ClassFieldTheory.hilbertClassFieldOver)}`hilbertClassFieldOver`,
+{forward (full := TauCeti.ClassFieldTheory.narrowHilbertClassFieldOver)}`narrowHilbertClassFieldOver`):
 
 * They inherit the degree and universal-property characterizations of the ordinary and narrow
-  Hilbert class fields (`finrank_hilbertClassFieldOver`, `finrank_narrowHilbertClassFieldOver`,
-  `fieldRange_le_hilbertClassFieldOver_iff`, `fieldRange_le_narrowHilbertClassFieldOver_iff`).
+  Hilbert class fields
+  ({forward (full := TauCeti.ClassFieldTheory.finrank_hilbertClassFieldOver)}`finrank_hilbertClassFieldOver`,
+  {forward (full := TauCeti.ClassFieldTheory.finrank_narrowHilbertClassFieldOver)}`finrank_narrowHilbertClassFieldOver`,
+  {forward (full := TauCeti.ClassFieldTheory.fieldRange_le_hilbertClassFieldOver_iff)}`fieldRange_le_hilbertClassFieldOver_iff`,
+  {forward (full := TauCeti.ClassFieldTheory.fieldRange_le_narrowHilbertClassFieldOver_iff)}`fieldRange_le_narrowHilbertClassFieldOver_iff`).
 * Unramifiedness lifts in the tower at finite primes
-  (`isUnramifiedAt_hilbertClassFieldOver_tower_top`,
-  `isUnramifiedAt_hilbertClassFieldOver_of_isUnramifiedAt`,
-  `isUnramifiedAt_narrowHilbertClassFieldOver_tower_top`,
-  `isUnramifiedAt_narrowHilbertClassFieldOver_of_isUnramifiedAt`) and at infinite places for the
-  ordinary Hilbert tower (`isUnramifiedAtInfinitePlaces_hilbertClassFieldOver_tower_top`,
-  `isUnramifiedAtInfinitePlaces_hilbertClassFieldOver`).
-* When `L/K` is Galois, both `hilbertClassFieldOver K L` and `narrowHilbertClassFieldOver K L` are
-  Galois over `K` (`isGalois_hilbertClassFieldOver`, `isGalois_narrowHilbertClassFieldOver`), via
-  `isGalois_rayClassFieldOver_of_forall_isAdmissibleModulus` by transporting unramifiedness along
-  automorphisms of `L/K`.
+  ({forward (full := TauCeti.ClassFieldTheory.isUnramifiedAt_hilbertClassFieldOver_tower_top)}`isUnramifiedAt_hilbertClassFieldOver_tower_top`,
+  {forward (full := TauCeti.ClassFieldTheory.isUnramifiedAt_hilbertClassFieldOver_of_isUnramifiedAt)}`isUnramifiedAt_hilbertClassFieldOver_of_isUnramifiedAt`,
+  {forward (full := TauCeti.ClassFieldTheory.isUnramifiedAt_narrowHilbertClassFieldOver_tower_top)}`isUnramifiedAt_narrowHilbertClassFieldOver_tower_top`,
+  {forward (full := TauCeti.ClassFieldTheory.isUnramifiedAt_narrowHilbertClassFieldOver_of_isUnramifiedAt)}`isUnramifiedAt_narrowHilbertClassFieldOver_of_isUnramifiedAt`)
+  and at infinite places for the ordinary Hilbert tower
+  ({forward (full := TauCeti.ClassFieldTheory.isUnramifiedAtInfinitePlaces_hilbertClassFieldOver_tower_top)}`isUnramifiedAtInfinitePlaces_hilbertClassFieldOver_tower_top`,
+  {forward (full := TauCeti.ClassFieldTheory.isUnramifiedAtInfinitePlaces_hilbertClassFieldOver)}`isUnramifiedAtInfinitePlaces_hilbertClassFieldOver`).
+* When $`L/K` is Galois, both $`\operatorname{hilbertClassFieldOver}(K, L)` and
+  $`\operatorname{narrowHilbertClassFieldOver}(K, L)` are Galois over $`K`
+  ({forward (full := TauCeti.ClassFieldTheory.isGalois_hilbertClassFieldOver)}`isGalois_hilbertClassFieldOver`,
+  {forward (full := TauCeti.ClassFieldTheory.isGalois_narrowHilbertClassFieldOver)}`isGalois_narrowHilbertClassFieldOver`),
+  via
+  {name (full := TauCeti.ClassFieldTheory.isGalois_rayClassFieldOver_of_forall_isAdmissibleModulus)}`isGalois_rayClassFieldOver_of_forall_isAdmissibleModulus`
+  by transporting unramifiedness along automorphisms of $`L/K`.
 
 ## Main definitions
 
-* `hilbertClassFieldOver`, `narrowHilbertClassFieldOver`: the ordinary and narrow Hilbert class
-  fields of `L` inside `SeparableClosure K`.
+* {forward (full := TauCeti.ClassFieldTheory.hilbertClassFieldOver)}`hilbertClassFieldOver`,
+  {forward (full := TauCeti.ClassFieldTheory.narrowHilbertClassFieldOver)}`narrowHilbertClassFieldOver`:
+  the ordinary and narrow Hilbert class fields of $`L` inside {name}`SeparableClosure` of $`K`.
 
 ## Main results
 
-* `ideleClassExtension_mem_range_ideleClassNormMap_of_isGalois_of_unramified`: extended idele
-  classes in `hilbertClassField K` are norms from any everywhere-unramified finite Galois
-  intermediate field containing `hilbertClassField K`.
-* `finrank_hilbertClassFieldOver`, `finrank_narrowHilbertClassFieldOver`,
-  `fieldRange_le_hilbertClassFieldOver_iff`, `fieldRange_le_narrowHilbertClassFieldOver_iff`:
+* {forward (full := TauCeti.ClassFieldTheory.ideleClassExtension_mem_range_ideleClassNormMap_of_isGalois_of_unramified)}`ideleClassExtension_mem_range_ideleClassNormMap_of_isGalois_of_unramified`:
+  extended idele classes in $`\operatorname{hilbertClassField}(K)` are norms from any
+  everywhere-unramified finite Galois intermediate field containing
+  $`\operatorname{hilbertClassField}(K)`.
+* {forward (full := TauCeti.ClassFieldTheory.finrank_hilbertClassFieldOver)}`finrank_hilbertClassFieldOver`,
+  {forward (full := TauCeti.ClassFieldTheory.finrank_narrowHilbertClassFieldOver)}`finrank_narrowHilbertClassFieldOver`,
+  {forward (full := TauCeti.ClassFieldTheory.fieldRange_le_hilbertClassFieldOver_iff)}`fieldRange_le_hilbertClassFieldOver_iff`,
+  {forward (full := TauCeti.ClassFieldTheory.fieldRange_le_narrowHilbertClassFieldOver_iff)}`fieldRange_le_narrowHilbertClassFieldOver_iff`:
   degree and universal-property characterizations of the relative (narrow) Hilbert class field.
-* `isUnramifiedAt_hilbertClassFieldOver_of_isUnramifiedAt`,
-  `isUnramifiedAtInfinitePlaces_hilbertClassFieldOver`: preservation of unramifiedness in the
-  relative Hilbert class-field tower.
-* `isGalois_hilbertClassFieldOver`, `isGalois_narrowHilbertClassFieldOver`: Galoisness over `K`
-  when `L/K` is Galois.
+* {forward (full := TauCeti.ClassFieldTheory.isUnramifiedAt_hilbertClassFieldOver_of_isUnramifiedAt)}`isUnramifiedAt_hilbertClassFieldOver_of_isUnramifiedAt`,
+  {forward (full := TauCeti.ClassFieldTheory.isUnramifiedAtInfinitePlaces_hilbertClassFieldOver)}`isUnramifiedAtInfinitePlaces_hilbertClassFieldOver`:
+  preservation of unramifiedness in the relative Hilbert class-field tower.
+* {forward (full := TauCeti.ClassFieldTheory.isGalois_hilbertClassFieldOver)}`isGalois_hilbertClassFieldOver`,
+  {forward (full := TauCeti.ClassFieldTheory.isGalois_narrowHilbertClassFieldOver)}`isGalois_narrowHilbertClassFieldOver`:
+  Galoisness over $`K` when $`L/K` is Galois.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIII.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §§6–7.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIII.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §§6–7.
 -/
 
 public noncomputable section
@@ -136,7 +154,7 @@ theorem fixedField_commutator_eq_hilbertClassField
   rw [hfield]
   exact classField_maximalAbelianLayer_eq_hilbertClassField V hH hur
 
-/-- Every idele class of `K`, extended to its Hilbert class field, is a norm from any
+/-- Every idele class of {lean}`K`, extended to its Hilbert class field, is a norm from any
 everywhere-unramified finite Galois extension containing that field. The relative algebra
 and scalar tower are the caller's compatible choices. -/
 theorem ideleClassExtension_mem_range_ideleClassNormMap_of_unramified
@@ -156,10 +174,10 @@ theorem ideleClassExtension_mem_range_ideleClassNormMap_of_unramified
       IntermediateField.le_of_isScalarTower hur)
     (fixedField_top_ofOpenNormal_eq_classField V) c
 
-/-- Intermediate-field form of `ideleClassExtension_mem_range_ideleClassNormMap_of_unramified`:
-every idele class of `K`, extended to `hilbertClassField K`, is a norm from any
-everywhere-unramified finite Galois intermediate field `E` of `Kˢ / K` containing
-`hilbertClassField K`. -/
+/-- Intermediate-field form of
+{name}`ideleClassExtension_mem_range_ideleClassNormMap_of_unramified`: every idele class of
+{lean}`K`, extended to {lean}`hilbertClassField K`, is a norm from any everywhere-unramified finite
+Galois intermediate field {lean}`E` of $`K^s / K` containing {lean}`hilbertClassField K`. -/
 theorem ideleClassExtension_mem_range_ideleClassNormMap_of_isGalois_of_unramified
     (E : IntermediateField K (SeparableClosure K)) [NumberField E]
     [IsGalois K E] [Algebra (hilbertClassField K) E]
@@ -185,17 +203,18 @@ variable (K : Type) [Field K]
   [Algebra L (SeparableClosure K)] [IsScalarTower K L (SeparableClosure K)]
 
 variable (L) in
-/-- **The Hilbert class field of `L`, realized inside `SeparableClosure K`.** -/
+/-- *The Hilbert class field of {lean}`L`, realized inside {lean}`SeparableClosure K`.* -/
 abbrev hilbertClassFieldOver : IntermediateField K (SeparableClosure K) :=
   rayClassFieldOver K (Modulus.one L)
 
 variable (L) in
-/-- **The narrow Hilbert class field of `L`, realized inside `SeparableClosure K`.** -/
+/-- *The narrow Hilbert class field of {lean}`L`, realized inside {lean}`SeparableClosure K`.* -/
 abbrev narrowHilbertClassFieldOver : IntermediateField K (SeparableClosure K) :=
   rayClassFieldOver K (narrowModulus L)
 
 variable (L) in
-/-- **The degree of `hilbertClassFieldOver K L` over `L` is the class number of `L`.** -/
+/-- *The degree of {lean}`hilbertClassFieldOver K L` over {lean}`L` is the class number of
+{lean}`L`.* -/
 @[simp high]
 theorem finrank_hilbertClassFieldOver
     [Algebra L (hilbertClassFieldOver K L)]
@@ -205,7 +224,8 @@ theorem finrank_hilbertClassFieldOver
   exact e.symm.toLinearEquiv.finrank_eq.trans (finrank_hilbertClassField L)
 
 variable (L) in
-/-- **The degree of `narrowHilbertClassFieldOver K L` over `L` is `#(NarrowClassGroup L)`.** -/
+/-- *The degree of {lean}`narrowHilbertClassFieldOver K L` over {lean}`L` is
+{lean}`Nat.card (NarrowClassGroup L)`.* -/
 @[simp high]
 theorem finrank_narrowHilbertClassFieldOver
     [Algebra L (narrowHilbertClassFieldOver K L)]
@@ -215,9 +235,9 @@ theorem finrank_narrowHilbertClassFieldOver
   exact e.symm.toLinearEquiv.finrank_eq.trans (finrank_narrowHilbertClassField L)
 
 variable {K} in
-/-- **Universal property of `hilbertClassFieldOver K L`**: a finite abelian extension `M/L`
-embedded in `SeparableClosure K` by `ι` lies in `hilbertClassFieldOver K L` if and only if `M/L`
-is unramified at all finite and infinite places. -/
+/-- *Universal property of {lean}`hilbertClassFieldOver K L`*: a finite abelian extension $`M/L`
+embedded in {lean}`SeparableClosure K` by {lean}`ι` lies in {lean}`hilbertClassFieldOver K L` if and
+only if $`M/L` is unramified at all finite and infinite places. -/
 theorem fieldRange_le_hilbertClassFieldOver_iff
     {M : Type} [Field M] [NumberField M] [Algebra L M] [IsAbelianGalois L M]
     (ι : M →ₐ[L] SeparableClosure K) :
@@ -227,9 +247,10 @@ theorem fieldRange_le_hilbertClassFieldOver_iff
   rw [← isAdmissibleModulus_iff_le_rayClassFieldOver, isAdmissibleModulus_one_iff]
 
 variable {K} in
-/-- **Universal property of `narrowHilbertClassFieldOver K L`**: a finite abelian extension `M/L`
-embedded in `SeparableClosure K` by `ι` lies in `narrowHilbertClassFieldOver K L` if and only if
-`M/L` is unramified at every finite prime. -/
+/-- *Universal property of {lean}`narrowHilbertClassFieldOver K L`*: a finite abelian extension
+$`M/L` embedded in {lean}`SeparableClosure K` by {lean}`ι` lies in
+{lean}`narrowHilbertClassFieldOver K L` if and only if $`M/L` is unramified at every finite prime.
+-/
 theorem fieldRange_le_narrowHilbertClassFieldOver_iff
     {M : Type} [Field M] [NumberField M] [Algebra L M] [IsAbelianGalois L M]
     (ι : M →ₐ[L] SeparableClosure K) :
@@ -238,7 +259,7 @@ theorem fieldRange_le_narrowHilbertClassFieldOver_iff
   rw [← isAdmissibleModulus_iff_le_rayClassFieldOver, isAdmissibleModulus_narrowModulus_iff]
 
 variable (L) in
-/-- Every prime of `hilbertClassFieldOver K L` is unramified over `𝓞 L`. -/
+/-- Every prime of {lean}`hilbertClassFieldOver K L` is unramified over {lean}`𝓞 L`. -/
 theorem isUnramifiedAt_hilbertClassFieldOver_tower_top
     [Algebra L (hilbertClassFieldOver K L)]
     [IsScalarTower L (hilbertClassFieldOver K L) (SeparableClosure K)]
@@ -247,7 +268,7 @@ theorem isUnramifiedAt_hilbertClassFieldOver_tower_top
   isUnramifiedAt_rayClassFieldOver_tower_top_of_notMem_support K (Modulus.one L) (by simp)
 
 variable (L) in
-/-- Every prime of `narrowHilbertClassFieldOver K L` is unramified over `𝓞 L`. -/
+/-- Every prime of {lean}`narrowHilbertClassFieldOver K L` is unramified over {lean}`𝓞 L`. -/
 theorem isUnramifiedAt_narrowHilbertClassFieldOver_tower_top
     [Algebra L (narrowHilbertClassFieldOver K L)]
     [IsScalarTower L (narrowHilbertClassFieldOver K L) (SeparableClosure K)]
@@ -256,7 +277,7 @@ theorem isUnramifiedAt_narrowHilbertClassFieldOver_tower_top
   isUnramifiedAt_rayClassFieldOver_tower_top_of_notMem_support K (narrowModulus L) (by simp)
 
 variable (L) in
-/-- `hilbertClassFieldOver K L` is unramified over `L` at all infinite places. -/
+/-- {lean}`hilbertClassFieldOver K L` is unramified over {lean}`L` at all infinite places. -/
 instance isUnramifiedAtInfinitePlaces_hilbertClassFieldOver_tower_top
     [Algebra L (hilbertClassFieldOver K L)]
     [IsScalarTower L (hilbertClassFieldOver K L) (SeparableClosure K)] :
@@ -264,8 +285,8 @@ instance isUnramifiedAtInfinitePlaces_hilbertClassFieldOver_tower_top
   (isAdmissibleModulus_one_iff.1 (isAdmissibleModulus_rayClassFieldOver K (Modulus.one L))).2
 
 variable (L) in
-/-- Any prime `w` of `hilbertClassFieldOver K L` lying over a prime of `𝓞 L` unramified over `𝓞 K`
-is itself unramified over `𝓞 K`. -/
+/-- Any prime {lean}`w` of {lean}`hilbertClassFieldOver K L` lying over a prime of {lean}`𝓞 L`
+unramified over {lean}`𝓞 K` is itself unramified over {lean}`𝓞 K`. -/
 theorem isUnramifiedAt_hilbertClassFieldOver_of_isUnramifiedAt
     [Algebra L (hilbertClassFieldOver K L)]
     [IsScalarTower L (hilbertClassFieldOver K L) (SeparableClosure K)]
@@ -276,8 +297,8 @@ theorem isUnramifiedAt_hilbertClassFieldOver_of_isUnramifiedAt
     (by simp) hL
 
 variable (L) in
-/-- Any prime `w` of `narrowHilbertClassFieldOver K L` lying over a prime of `𝓞 L` unramified over
-`𝓞 K` is itself unramified over `𝓞 K`. -/
+/-- Any prime {lean}`w` of {lean}`narrowHilbertClassFieldOver K L` lying over a prime of {lean}`𝓞 L`
+unramified over {lean}`𝓞 K` is itself unramified over {lean}`𝓞 K`. -/
 theorem isUnramifiedAt_narrowHilbertClassFieldOver_of_isUnramifiedAt
     [Algebra L (narrowHilbertClassFieldOver K L)]
     [IsScalarTower L (narrowHilbertClassFieldOver K L) (SeparableClosure K)]
@@ -288,7 +309,8 @@ theorem isUnramifiedAt_narrowHilbertClassFieldOver_of_isUnramifiedAt
     (by simp) hL
 
 variable (L) in
-/-- If `L/K` is unramified at all infinite places, then so is `hilbertClassFieldOver K L / K`. -/
+/-- If $`L/K` is unramified at all infinite places, then so is {lean}`hilbertClassFieldOver K L` /
+$`K`. -/
 instance isUnramifiedAtInfinitePlaces_hilbertClassFieldOver [IsUnramifiedAtInfinitePlaces K L] :
     IsUnramifiedAtInfinitePlaces K (hilbertClassFieldOver K L) := by
   let _ := algebraRayClassFieldOver K (Modulus.one L)
@@ -297,9 +319,10 @@ instance isUnramifiedAtInfinitePlaces_hilbertClassFieldOver [IsUnramifiedAtInfin
   exact IsUnramifiedAtInfinitePlaces.trans K L (hilbertClassFieldOver K L)
 
 variable (L) in
-/-- **The Hilbert class field of a Galois subextension `L/K` is Galois over `K`.** Every conjugate
-of `hilbertClassFieldOver K L` over `K` is an everywhere-unramified abelian extension of `L`, hence
-lies in `hilbertClassFieldOver K L` by maximality of the Hilbert class field. -/
+/-- *The Hilbert class field of a Galois subextension $`L/K` is Galois over {lean}`K`.* Every
+conjugate of {lean}`hilbertClassFieldOver K L` over {lean}`K` is an everywhere-unramified abelian
+extension of {lean}`L`, hence lies in {lean}`hilbertClassFieldOver K L` by maximality of the Hilbert
+class field. -/
 instance isGalois_hilbertClassFieldOver [IsGalois K L] :
     IsGalois K (hilbertClassFieldOver K L) :=
   isGalois_rayClassFieldOver_of_forall_isAdmissibleModulus K (Modulus.one L)
@@ -309,10 +332,10 @@ instance isGalois_hilbertClassFieldOver [IsGalois K L] :
         IsUnramifiedAtInfinitePlaces.of_equiv_equiv f.toRingEquiv g hcomp⟩
 
 variable (L) in
-/-- **The narrow Hilbert class field of a Galois subextension `L/K` is Galois over `K`.** Every
-conjugate of `narrowHilbertClassFieldOver K L` over `K` is an abelian extension of `L` unramified
-at all finite primes, hence lies in `narrowHilbertClassFieldOver K L` by maximality of the narrow
-Hilbert class field. -/
+/-- *The narrow Hilbert class field of a Galois subextension $`L/K` is Galois over {lean}`K`.* Every
+conjugate of {lean}`narrowHilbertClassFieldOver K L` over {lean}`K` is an abelian extension of
+{lean}`L` unramified at all finite primes, hence lies in {lean}`narrowHilbertClassFieldOver K L` by
+maximality of the narrow Hilbert class field. -/
 instance isGalois_narrowHilbertClassFieldOver [IsGalois K L] :
     IsGalois K (narrowHilbertClassFieldOver K L) :=
   isGalois_rayClassFieldOver_of_forall_isAdmissibleModulus K (narrowModulus L)

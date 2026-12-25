@@ -11,27 +11,38 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Dualit
 
 import TauCeti.Algebra.Algebra.NatCast
 import TauCeti.Algebra.Group.Hom.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Tate duality and Euler characteristic at archimedean places
 
-For `F = ℝ` or `w.Completion` at an infinite place `w` and `n ≠ 0`, `h2MuToBr` composed with the
-Brauer invariant embeds `H²(G_F, μₙ)` into `n`-torsion of `ℚ/ℤ` (`0` if `w` is complex, `2`-torsion
-if real) and lifts along `ZMod.toRatAddCircle n` to an injective map `H²(G_F, μₙ) →+ ZMod n`
-(`realH2MuToZMod`, `infiniteH2MuToZMod`).
+For $`F = \mathbb{R}` or {name}`NumberField.InfinitePlace.Completion` of $`w` at an infinite place
+$`w` and $`n \ne 0`, {forward_lean (ns := TauCeti.ClassFieldTheory)}`h2MuToBr` composed with the
+Brauer invariant embeds $`H^2(G_F, \mu_n)` into $`n`-torsion of $`\mathbb{Q}/\mathbb{Z}` ($`0` if
+$`w` is complex, $`2`-torsion if real) and lifts along {forward_lean}`ZMod.toRatAddCircle n` to an
+injective map $`H^2(G_F, \mu_n) \to \operatorname{ZMod}(n)` of additive groups
+({forward (full := TauCeti.ClassFieldTheory.realH2MuToZMod)}`realH2MuToZMod`,
+{forward (full := TauCeti.ClassFieldTheory.infiniteH2MuToZMod)}`infiniteH2MuToZMod`).
 
-Since `Gal(ℝˢ/ℝ)` has order `2` and conjugation inverts `μₙ` (`smul_kummerCoeff_real_eq_neg`,
-`smul_kummerCoeff_completion_eq_neg`), `Cup.Duality.CyclicTwo` yields:
-* **Archimedean local Tate duality in degree one:** for finite discrete `A` killed by `n`,
-  `dualityMap1` and `realTatePairing` / `infiniteTatePairing` are bijective.
-* **Archimedean local Euler characteristic:** for any topological `A` killed by `n`,
-  `Nat.card A ^ w.mult * Nat.card (H¹(G_w, A)) = Nat.card A^{G_w} * Nat.card (A')^{G_w}`.
+Since $`\operatorname{Gal}(\mathbb{R}^s/\mathbb{R})` has order $`2` and conjugation inverts $`\mu_n`
+({forward (full := TauCeti.ClassFieldTheory.smul_kummerCoeff_real_eq_neg)}`smul_kummerCoeff_real_eq_neg`,
+{forward (full := TauCeti.ClassFieldTheory.smul_kummerCoeff_completion_eq_neg)}`smul_kummerCoeff_completion_eq_neg`),
+the cup-product duality for cyclic groups of order two yields:
+* *Archimedean local Tate duality in degree one:* for finite discrete $`A` killed by $`n`,
+  {name (full := TauCeti.ContCohomology.dualityMap1)}`dualityMap1` and
+  {forward (full := TauCeti.ClassFieldTheory.realTatePairing)}`realTatePairing` /
+  {forward (full := TauCeti.ClassFieldTheory.infiniteTatePairing)}`infiniteTatePairing` are
+  bijective.
+* *Archimedean local Euler characteristic:* for any topological $`A` killed by $`n`,
+  $`\operatorname{card}(A)^{\operatorname{mult}(w)} \cdot \operatorname{card}(H^1(G_w, A)) = \operatorname{card}(A^{G_w}) \cdot \operatorname{card}((A')^{G_w})`.
 
 ## References
 
-* J. Tate, *Duality theorems in Galois cohomology over number fields*, ICM (1962), 288–295.
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Chapter I, Theorem 2.13.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (7.2.17).
+* J. Tate, _Duality theorems in Galois cohomology over number fields_, ICM (1962), 288–295.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Chapter I, Theorem 2.13.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (7.2.17).
 -/
 
 public noncomputable section
@@ -83,32 +94,35 @@ section RealInvariant
 
 variable (n : ℕ) [NeZero n]
 
-/-- **The normalized real invariant on `H²(G_ℝ, μₙ)`**, valued in `ZMod n`. -/
+/-- *The normalized real invariant on $`H^2(G_{\mathbb{R}}, \mu_n)`*, valued in {lean}`ZMod n`. -/
 def realH2MuToZMod : continuousCohomology 2 (muNRep n ℝ) →+ ZMod n :=
   h2MuToZModOfBrInv n realInv
 
-/-- Embedding `realH2MuToZMod` into `ℚ/ℤ` recovers the real Brauer invariant. -/
+/-- Embedding {name}`realH2MuToZMod` into $`\mathbb{Q}/\mathbb{Z}` recovers the real Brauer
+invariant. -/
 @[simp]
 theorem toRatAddCircle_realH2MuToZMod (x : continuousCohomology 2 (muNRep n ℝ)) :
     ZMod.toRatAddCircle n (realH2MuToZMod n x) = realInv (h2MuToBr n ℝ x) :=
   toRatAddCircle_h2MuToZModOfBrInv n realInv x
 
-/-- `realH2MuToZMod n x = z` iff the real Brauer invariant of `x` is the image of `z` in `ℚ/ℤ`. -/
+/-- {lean}`realH2MuToZMod n x = z` iff the real Brauer invariant of {lean}`x` is the image of
+{lean}`z` in $`\mathbb{Q}/\mathbb{Z}`. -/
 theorem realH2MuToZMod_eq_iff (x : continuousCohomology 2 (muNRep n ℝ)) (z : ZMod n) :
     realH2MuToZMod n x = z ↔ realInv (h2MuToBr n ℝ x) = ZMod.toRatAddCircle n z := by
   rw [← (ZMod.toRatAddCircle_injective n).eq_iff, toRatAddCircle_realH2MuToZMod]
 
-/-- **The real roots-of-unity invariant into `ZMod n` is injective** for every nonzero `n`. -/
+/-- *The real roots-of-unity invariant into {lean}`ZMod n` is injective* for every nonzero
+{lean}`n`. -/
 theorem realH2MuToZMod_injective : Function.Injective (realH2MuToZMod n) :=
   h2MuToZModOfBrInv_injective n (isUnit_natCast_of_ne_zero ℚ (NeZero.ne n)) realInv_injective
 
-/-- `realH2MuToZMod` vanishes exactly when its cohomology class vanishes. -/
+/-- {name}`realH2MuToZMod` vanishes exactly when its cohomology class vanishes. -/
 @[simp]
 theorem realH2MuToZMod_eq_zero_iff (x : continuousCohomology 2 (muNRep n ℝ)) :
     realH2MuToZMod n x = 0 ↔ x = 0 :=
   map_eq_zero_iff _ (realH2MuToZMod_injective n)
 
-/-- Every value of `realH2MuToZMod` is `2`-torsion in `ZMod n`. -/
+/-- Every value of {name}`realH2MuToZMod` is $`2`-torsion in {lean}`ZMod n`. -/
 theorem two_nsmul_realH2MuToZMod_eq_zero (x : continuousCohomology 2 (muNRep n ℝ)) :
     2 • realH2MuToZMod n x = 0 :=
   two_nsmul_h2MuToZModOfBrInv n (SetLike.coe_subset_coe.mp range_realInv.le) x
@@ -119,42 +133,44 @@ section InfiniteInvariant
 
 variable {K : Type*} [Field K] (w : InfinitePlace K) (n : ℕ) [NeZero n]
 
-/-- **The normalized archimedean invariant on `H²(G_{K_w}, μₙ)`**, valued in `ZMod n`. -/
+/-- *The normalized archimedean invariant on $`H^2(G_{K_w}, \mu_n)`*, valued in {lean}`ZMod n`. -/
 def infiniteH2MuToZMod : continuousCohomology 2 (muNRep n w.Completion) →+ ZMod n :=
   h2MuToZModOfBrInv n (infiniteInvMap w)
 
-/-- Embedding `infiniteH2MuToZMod` into `ℚ/ℤ` recovers the archimedean Brauer invariant. -/
+/-- Embedding {name}`infiniteH2MuToZMod` into $`\mathbb{Q}/\mathbb{Z}` recovers the archimedean
+Brauer invariant. -/
 @[simp]
 theorem toRatAddCircle_infiniteH2MuToZMod (x : continuousCohomology 2 (muNRep n w.Completion)) :
     ZMod.toRatAddCircle n (infiniteH2MuToZMod w n x) =
       infiniteInvMap w (h2MuToBr n w.Completion x) :=
   toRatAddCircle_h2MuToZModOfBrInv n (infiniteInvMap w) x
 
-/-- `infiniteH2MuToZMod w n x = z` iff the archimedean Brauer invariant of `x` is the image of `z`
-in `ℚ/ℤ`. -/
+/-- {lean}`infiniteH2MuToZMod w n x = z` iff the archimedean Brauer invariant of {lean}`x` is the
+image of {lean}`z` in $`\mathbb{Q}/\mathbb{Z}`. -/
 theorem infiniteH2MuToZMod_eq_iff (x : continuousCohomology 2 (muNRep n w.Completion))
     (z : ZMod n) : infiniteH2MuToZMod w n x = z ↔
       infiniteInvMap w (h2MuToBr n w.Completion x) = ZMod.toRatAddCircle n z := by
   rw [← (ZMod.toRatAddCircle_injective n).eq_iff, toRatAddCircle_infiniteH2MuToZMod]
 
-/-- **The archimedean roots-of-unity invariant into `ZMod n` is injective** at every `w`. -/
+/-- *The archimedean roots-of-unity invariant into {lean}`ZMod n` is injective* at every {lean}`w`.
+-/
 theorem infiniteH2MuToZMod_injective : Function.Injective (infiniteH2MuToZMod w n) :=
   h2MuToZModOfBrInv_injective n (isUnit_natCast_of_ne_zero ℚ (NeZero.ne n))
     (infiniteInvMap_injective w)
 
-/-- `infiniteH2MuToZMod` vanishes exactly when its cohomology class vanishes. -/
+/-- {name}`infiniteH2MuToZMod` vanishes exactly when its cohomology class vanishes. -/
 @[simp]
 theorem infiniteH2MuToZMod_eq_zero_iff (x : continuousCohomology 2 (muNRep n w.Completion)) :
     infiniteH2MuToZMod w n x = 0 ↔ x = 0 :=
   map_eq_zero_iff _ (infiniteH2MuToZMod_injective w n)
 
-/-- At a complex place, `infiniteH2MuToZMod` is the zero homomorphism. -/
+/-- At a complex place, {name}`infiniteH2MuToZMod` is the zero homomorphism. -/
 @[simp]
 theorem infiniteH2MuToZMod_of_isComplex (hw : w.IsComplex) : infiniteH2MuToZMod w n = 0 := by
   ext x
   exact ZMod.toRatAddCircle_injective n (by simp [hw])
 
-/-- Every value of `infiniteH2MuToZMod` is `2`-torsion in `ZMod n`. -/
+/-- Every value of {name}`infiniteH2MuToZMod` is $`2`-torsion in {lean}`ZMod n`. -/
 theorem two_nsmul_infiniteH2MuToZMod_eq_zero (x : continuousCohomology 2 (muNRep n w.Completion)) :
     2 • infiniteH2MuToZMod w n x = 0 := by
   rcases w.isReal_or_isComplex with hw | hw
@@ -191,8 +207,8 @@ private theorem smul_kummerCoeff_congr_eq_neg {F L : Type*} [Field F] [Field L] 
   rw [map_inv₀]
   simpa [u, uF, RingEquiv.absoluteGaloisGroupCongr_apply] using hval
 
-/-- **At an infinite place, any nontrivial element of `Gal(K_wˢ/K_w)` inverts every root of
-unity.** -/
+/-- *At an infinite place, any nontrivial element of $`\operatorname{Gal}(K_w^s/K_w)` inverts every
+root of unity.* -/
 theorem smul_kummerCoeff_completion_eq_neg {K : Type*} [Field K] (w : InfinitePlace K)
     {n : ℕ} [NeZero n] {g : AbsoluteGaloisGroup w.Completion} (hg : g ≠ 1)
     (y : KummerCoeff w.Completion n) : g • y = -y := by
@@ -210,7 +226,7 @@ theorem smul_kummerCoeff_completion_eq_neg {K : Type*} [Field K] (w : InfinitePl
   rw [absoluteGaloisGroupRestrictEquiv_symm_apply_coe] at hinv
   exact (smul_kummerCoeff_eq_neg_iff _ _).mpr (Subtype.ext hinv)
 
-/-- **Complex conjugation inverts every root of unity** in `KummerCoeff ℝ n`. -/
+/-- *Complex conjugation inverts every root of unity* in {lean}`KummerCoeff ℝ n`. -/
 theorem smul_kummerCoeff_real_eq_neg {n : ℕ} [NeZero n] {g : AbsoluteGaloisGroup ℝ} (hg : g ≠ 1)
     (y : KummerCoeff ℝ n) : g • y = -y :=
   smul_kummerCoeff_congr_eq_neg (Completion.ringEquivRealOfIsReal Rat.isReal_infinitePlace)
@@ -255,13 +271,13 @@ end AbstractFieldDuality
 
 section RealDuality
 
-/-- Every class in `H¹(G_ℝ, A)` is `2`-torsion. -/
+/-- Every class in $`H^1(G_{\mathbb{R}}, A)` is $`2`-torsion. -/
 theorem two_nsmul_H1_eq_zero_real {A : Type*} [AddCommGroup A] [TopologicalSpace A]
     [IsTopologicalAddGroup A] [DistribMulAction (Gal ℝ) A] [ContinuousSMul (Gal ℝ) A]
     (x : H1 (Gal ℝ) A) : 2 • x = 0 :=
   natCard_absoluteGaloisGroup_real ▸ natCard_nsmul_H1_eq_zero x
 
-/-- **Real local Euler characteristic in degree one** (`0 = 0` when `A` is infinite). -/
+/-- *Real local Euler characteristic in degree one* ($`0 = 0` when {lean}`A` is infinite). -/
 theorem natCard_mul_natCard_H1_real {A : Type*} [AddCommGroup A] [TopologicalSpace A]
     [IsTopologicalAddGroup A] [DistribMulAction (Gal ℝ) A] [ContinuousSMul (Gal ℝ) A]
     {n : ℕ} [NeZero n] (hA : ∀ a : A, n • a = 0) :
@@ -274,12 +290,12 @@ theorem natCard_mul_natCard_H1_real {A : Type*} [AddCommGroup A] [TopologicalSpa
 variable (A : Type*) [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
   [DistribMulAction (Gal ℝ) A] [ContinuousSMul (Gal ℝ) A] [Finite A]
 
-/-- **Tate's degree-one local pairing over `ℝ`**, valued in `ZMod n`. -/
+/-- *Tate's degree-one local pairing over $`\mathbb{R}`*, valued in {lean}`ZMod n`. -/
 def realTatePairing (n : ℕ) [NeZero n] :
     H1 (Gal ℝ) A →+ H1 (Gal ℝ) (InternalHom (Gal ℝ) A (KummerCoeff ℝ n)) →+ ZMod n :=
   tatePairingOfH2MuHom A (realH2MuToZMod n)
 
-/-- `realTatePairing` evaluates `dualityMap1` and applies `realH2MuToZMod`. -/
+/-- {name}`realTatePairing` evaluates {name}`dualityMap1` and applies {name}`realH2MuToZMod`. -/
 @[simp]
 theorem realTatePairing_apply (n : ℕ) [NeZero n] (x : H1 (Gal ℝ) A)
     (y : H1 (Gal ℝ) (InternalHom (Gal ℝ) A (KummerCoeff ℝ n))) :
@@ -289,7 +305,8 @@ theorem realTatePairing_apply (n : ℕ) [NeZero n] (x : H1 (Gal ℝ) A)
           (dualityMap1 (Gal ℝ) A (KummerCoeff ℝ n) x y)) :=
   (rfl)
 
-/-- Embedded into `ℚ/ℤ`, `realTatePairing` is the real Brauer invariant of the cup product. -/
+/-- Embedded into $`\mathbb{Q}/\mathbb{Z}`, {name}`realTatePairing` is the real Brauer invariant of
+the cup product. -/
 theorem toRatAddCircle_realTatePairing (n : ℕ) [NeZero n] (x : H1 (Gal ℝ) A)
     (y : H1 (Gal ℝ) (InternalHom (Gal ℝ) A (KummerCoeff ℝ n))) :
     ZMod.toRatAddCircle n (realTatePairing A n x y) = realInv (h2MuToBr n ℝ
@@ -299,21 +316,22 @@ theorem toRatAddCircle_realTatePairing (n : ℕ) [NeZero n] (x : H1 (Gal ℝ) A)
 
 variable {A} {n : ℕ} [NeZero n]
 
-/-- Over `ℝ`, `H¹(G_ℝ, A)` and `H¹(G_ℝ, Hom(A, μₙ))` have equal cardinality. -/
+/-- Over $`\mathbb{R}`, $`H^1(G_{\mathbb{R}}, A)` and
+$`H^1(G_{\mathbb{R}}, \operatorname{Hom}(A, \mu_n))` have equal cardinality. -/
 theorem natCard_H1_internalHom_kummerCoeff_real (hA : ∀ a : A, n • a = 0) :
     Nat.card (H1 (Gal ℝ) (InternalHom (Gal ℝ) A (KummerCoeff ℝ n))) = Nat.card (H1 (Gal ℝ) A) :=
   natCard_H1_internalHom_eq_of_natCard_eq_two natCard_absoluteGaloisGroup_real
     (kummerCoeffAddEquivZMod (isUnit_natCast_of_ne_zero ℚ (NeZero.ne n))) hA
     (fun _ hg => smul_kummerCoeff_real_eq_neg hg)
 
-/-- **Real local Tate duality in degree one (cohomological target).** -/
+/-- *Real local Tate duality in degree one (cohomological target).* -/
 theorem dualityMap1_kummerCoeff_real_bijective (hA : ∀ a : A, n • a = 0) :
     Function.Bijective (dualityMap1 (Gal ℝ) A (KummerCoeff ℝ n)) :=
   dualityMap1_kummerCoeff_bijective_of_natCard_eq_two_or_subsingleton
     (Or.inl natCard_absoluteGaloisGroup_real)
     (isUnit_natCast_of_ne_zero ℚ (NeZero.ne n)) hA (fun _ hg => smul_kummerCoeff_real_eq_neg hg)
 
-/-- **Real local Tate duality in degree one (`ℤ/n` target).** -/
+/-- *Real local Tate duality in degree one ($`\mathbb{Z}/n` target).* -/
 theorem realTatePairing_bijective (hA : ∀ a : A, n • a = 0) :
     Function.Bijective (realTatePairing A n) :=
   tatePairingOfH2MuHom_bijective_of_natCard_eq_two_or_subsingleton
@@ -331,7 +349,7 @@ private theorem natCard_eq_two_or_subsingleton_completion :
   w.isReal_or_isComplex.imp (natCard_absoluteGaloisGroup_of_isReal w)
     (subsingleton_absoluteGaloisGroup_of_isComplex w)
 
-/-- At any infinite place `w`, every class in `H¹(G_{K_w}, A)` is `2`-torsion. -/
+/-- At any infinite place {lean}`w`, every class in $`H^1(G_{K_w}, A)` is $`2`-torsion. -/
 theorem two_nsmul_H1_eq_zero_completion {A : Type*} [AddCommGroup A] [TopologicalSpace A]
     [IsTopologicalAddGroup A] [DistribMulAction (Gal w.Completion) A]
     [ContinuousSMul (Gal w.Completion) A] (x : H1 (Gal w.Completion) A) : 2 • x = 0 := by
@@ -340,7 +358,7 @@ theorem two_nsmul_H1_eq_zero_completion {A : Type*} [AddCommGroup A] [Topologica
   · have := subsingleton_H1_of_subsingleton (Gal w.Completion) A
     exact Subsingleton.elim _ _
 
-/-- **Archimedean local Euler characteristic in degree one** (`0 = 0` when `A` is infinite). -/
+/-- *Archimedean local Euler characteristic in degree one* ($`0 = 0` when {lean}`A` is infinite). -/
 theorem natCard_pow_mult_mul_natCard_H1_completion {A : Type*} [AddCommGroup A] [TopologicalSpace A]
     [IsTopologicalAddGroup A] [DistribMulAction (Gal w.Completion) A]
     [ContinuousSMul (Gal w.Completion) A] {n : ℕ} [NeZero n] (hA : ∀ a : A, n • a = 0) :
@@ -360,13 +378,14 @@ theorem natCard_pow_mult_mul_natCard_H1_completion {A : Type*} [AddCommGroup A] 
 variable (A : Type*) [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
   [DistribMulAction (Gal w.Completion) A] [ContinuousSMul (Gal w.Completion) A] [Finite A]
 
-/-- **Tate's degree-one local pairing at an infinite place `w`**, valued in `ZMod n`. -/
+/-- *Tate's degree-one local pairing at an infinite place {lean}`w`*, valued in {lean}`ZMod n`. -/
 def infiniteTatePairing (n : ℕ) [NeZero n] : H1 (Gal w.Completion) A →+
     H1 (Gal w.Completion) (InternalHom (Gal w.Completion) A (KummerCoeff w.Completion n)) →+
       ZMod n :=
   tatePairingOfH2MuHom A (infiniteH2MuToZMod w n)
 
-/-- `infiniteTatePairing` evaluates `dualityMap1` and applies `infiniteH2MuToZMod w n`. -/
+/-- {name}`infiniteTatePairing` evaluates {name}`dualityMap1` and applies
+{lean}`infiniteH2MuToZMod w n`. -/
 @[simp]
 theorem infiniteTatePairing_apply (n : ℕ) [NeZero n] (x : H1 (Gal w.Completion) A)
     (y : H1 (Gal w.Completion) (InternalHom (Gal w.Completion) A (KummerCoeff w.Completion n))) :
@@ -375,7 +394,8 @@ theorem infiniteTatePairing_apply (n : ℕ) [NeZero n] (x : H1 (Gal w.Completion
         (dualityMap1 (Gal w.Completion) A (KummerCoeff w.Completion n) x y)) :=
   (rfl)
 
-/-- In `ℚ/ℤ`, `infiniteTatePairing` is the archimedean Brauer invariant of the cup product. -/
+/-- In $`\mathbb{Q}/\mathbb{Z}`, {name}`infiniteTatePairing` is the archimedean Brauer invariant of
+the cup product. -/
 theorem toRatAddCircle_infiniteTatePairing (n : ℕ) [NeZero n] (x : H1 (Gal w.Completion) A)
     (y : H1 (Gal w.Completion) (InternalHom (Gal w.Completion) A (KummerCoeff w.Completion n))) :
     ZMod.toRatAddCircle n (infiniteTatePairing w A n x y) = infiniteInvMap w (h2MuToBr n
@@ -383,7 +403,7 @@ theorem toRatAddCircle_infiniteTatePairing (n : ℕ) [NeZero n] (x : H1 (Gal w.C
         (dualityMap1 (Gal w.Completion) A (KummerCoeff w.Completion n) x y))) :=
   toRatAddCircle_infiniteH2MuToZMod w n _
 
-/-- At a complex place, `infiniteTatePairing` is the zero homomorphism. -/
+/-- At a complex place, {name}`infiniteTatePairing` is the zero homomorphism. -/
 @[simp]
 theorem infiniteTatePairing_of_isComplex (hw : w.IsComplex) (n : ℕ) [NeZero n] :
     infiniteTatePairing w A n = 0 := by
@@ -391,7 +411,8 @@ theorem infiniteTatePairing_of_isComplex (hw : w.IsComplex) (n : ℕ) [NeZero n]
 
 variable {A} {n : ℕ} [NeZero n]
 
-/-- At any infinite place `w`, `#H¹(G_{K_w}, Hom(A, μₙ)) = #H¹(G_{K_w}, A)`. -/
+/-- At any infinite place {lean}`w`,
+$`\#H^1(G_{K_w}, \operatorname{Hom}(A, \mu_n)) = \#H^1(G_{K_w}, A)`. -/
 theorem natCard_H1_internalHom_kummerCoeff_completion (hA : ∀ a : A, n • a = 0) :
     Nat.card (H1 (Gal w.Completion)
       (InternalHom (Gal w.Completion) A (KummerCoeff w.Completion n))) =
@@ -406,14 +427,14 @@ theorem natCard_H1_internalHom_kummerCoeff_completion (hA : ∀ a : A, n • a =
     exact (Nat.card_eq_one_iff_unique.mpr ⟨h2, ⟨0⟩⟩).trans
       (Nat.card_eq_one_iff_unique.mpr ⟨h1, ⟨0⟩⟩).symm
 
-/-- **Archimedean local Tate duality in degree one (cohomological target).** -/
+/-- *Archimedean local Tate duality in degree one (cohomological target).* -/
 theorem dualityMap1_kummerCoeff_completion_bijective (hA : ∀ a : A, n • a = 0) :
     Function.Bijective (dualityMap1 (Gal w.Completion) A (KummerCoeff w.Completion n)) :=
   dualityMap1_kummerCoeff_bijective_of_natCard_eq_two_or_subsingleton
     (natCard_eq_two_or_subsingleton_completion w) (isUnit_natCast_of_ne_zero ℚ (NeZero.ne n)) hA
     (fun _ hg => smul_kummerCoeff_completion_eq_neg w hg)
 
-/-- **Archimedean local Tate duality in degree one (`ℤ/n` target).** -/
+/-- *Archimedean local Tate duality in degree one ($`\mathbb{Z}/n` target).* -/
 theorem infiniteTatePairing_bijective (hA : ∀ a : A, n • a = 0) :
     Function.Bijective (infiniteTatePairing w A n) :=
   tatePairingOfH2MuHom_bijective_of_natCard_eq_two_or_subsingleton

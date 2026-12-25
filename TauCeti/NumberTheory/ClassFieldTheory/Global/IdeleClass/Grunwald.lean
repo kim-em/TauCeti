@@ -11,55 +11,64 @@ import TauCeti.NumberTheory.Chebotarev.Density.LocalPowers
 import TauCeti.NumberTheory.NumberField.Global.Ideles.LocalPowers
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Topology
 import TauCeti.RingTheory.DedekindDomain.SInteger.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grunwald's theorem in prime exponent with the unit clause
 
-Let `K` be a number field, `p` a prime, `S` a finite set of finite places of `K`, and `C` a
-divisible commutative group (such as `Multiplicative (ℚ ⧸ ℤ)`). Given a homomorphism
-`ψ : 𝔸_{K,f}^× →* C` with open kernel and `ψ ^ p = 1`, which need not vanish on `K^×`, there is a
-homomorphism `μ : G_K^ab →* C` with open kernel and `μ ^ p = 1` such that `μ ∘ Art_K` agrees with
-`ψ` on:
+Let $`K` be a number field, $`p` a prime, $`S` a finite set of finite places of $`K`, and $`C` a
+divisible commutative group (such as $`\operatorname{Multiplicative}(\mathbb{Q} / \mathbb{Z})`).
+Given a homomorphism $`\psi : \mathbb{A}_{K,f}^\times \to^* C` with open kernel and
+$`\psi^p = 1`, which need not vanish on $`K^\times`, there is a homomorphism
+$`\mu : G_K^{\mathrm{ab}} \to^* C` with open kernel and $`\mu^p = 1` such that
+$`\mu \circ \operatorname{Art}_K` agrees with $`\psi` on:
 
-* all local finite ideles `K_u^× ↪ 𝔸_{K,f}^×` for `u ∈ S`, and
-* all local integral unit ideles `𝒪_u^× ↪ 𝔸_{K,f}^×` at every place `u` whose absolute norm is not
-  prime (that is, residue degree greater than one).
+* all local finite ideles $`K_u^\times \hookrightarrow \mathbb{A}_{K,f}^\times` for $`u \in S`, and
+* all local integral unit ideles $`\mathcal{O}_u^\times \hookrightarrow \mathbb{A}_{K,f}^\times` at
+  every place $`u` whose absolute norm is not prime (that is, residue degree greater than one).
 
 ## Proof
 
-1. Enlarge `S` to a finite set `T` with `U^T · K^× = 𝔸_{K,f}^×`
-   (`IsDedekindDomain.FiniteAdeleRing.exists_finite_sIntegralUnits_sup_range_unitEmbedding_eq_top`).
-2. The `p`-th powers of `K^×` cut out a finite-index subgroup `N` of the `T`-units `U_T`
-   (`TauCeti.isFiniteRelIndex_range_powMonoidHom_sUnits`).
-3. For every class `q ∈ U_T ⧸ N` whose representative is not killed by `ψ`, that representative is
-   not a `p`-th power in `Kˣ`, so
-   `Chebotarev.exists_notMem_range_powMonoidHom_adicCompletion_of_notMem_range_powMonoidHom`
-   supplies a degree-one prime `w_q ∉ T` where it is not a local `p`-th power.
-4. Let `W` be the finite set of chosen places `w_q`, and set `U := U^T ∩ localPowerSubgroup K W p`.
-   Then `U` is open (`IsDedekindDomain.FiniteAdeleRing.isOpen_localPowerSubgroup`), contains
-   `(U^T)^p`, contains all single-place ideles at `S` and all local unit ideles at non-prime-norm
-   places, and `ψ` kills `K^× ∩ U`. Applying
-   `TauCeti.ClassFieldTheory.exists_eqOn_comp_finiteIdeleArtinMap_of_pow_eq_one` yields `μ`.
+1. Enlarge $`S` to a finite set $`T` with $`U^T \cdot K^\times = \mathbb{A}_{K,f}^\times`
+   ({name}`IsDedekindDomain.FiniteAdeleRing.exists_finite_sIntegralUnits_sup_range_unitEmbedding_eq_top`).
+2. The $`p`-th powers of $`K^\times` cut out a finite-index subgroup $`N` of the $`T`-units $`U_T`
+   ({name}`TauCeti.isFiniteRelIndex_range_powMonoidHom_sUnits`).
+3. For every class $`q \in U_T / N` whose representative is not killed by $`\psi`, that
+   representative is not a $`p`-th power in $`K^x`, so
+   {name (full := NumberField.Chebotarev.exists_notMem_range_powMonoidHom_adicCompletion_of_notMem_range_powMonoidHom)}`Chebotarev.exists_notMem_range_powMonoidHom_adicCompletion_of_notMem_range_powMonoidHom`
+   supplies a degree-one prime $`w_q \notin T` where it is not a local $`p`-th power.
+4. Let $`W` be the finite set of chosen places $`w_q`, and set
+   $`U := U^T \cap \operatorname{localPowerSubgroup}(K, W, p)`. Then $`U` is open
+   ({name}`IsDedekindDomain.FiniteAdeleRing.isOpen_localPowerSubgroup`), contains $`(U^T)^p`,
+   contains all single-place ideles at $`S` and all local unit ideles at non-prime-norm places, and
+   $`\psi` kills $`K^\times \cap U`. Applying
+   {name}`TauCeti.ClassFieldTheory.exists_eqOn_comp_finiteIdeleArtinMap_of_pow_eq_one` yields
+   $`\mu`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.exists_eq_comp_finiteIdeleArtinMap_unitsOfAdicCompletion`: Grunwald's
-  theorem in prime exponent with the unit clause at places of non-prime norm.
+* {forward}`TauCeti.ClassFieldTheory.exists_eq_comp_finiteIdeleArtinMap_unitsOfAdicCompletion`:
+  Grunwald's theorem in prime exponent with the unit clause at places of non-prime norm.
 
 ## Provenance
 
-Follows `New.grunwald` in `src/Lib/ClassField/Grunwald.lean` of [lsernau/grh-lean][grh] at
-`72fead1` (Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from totally complex fields and
-target `ℚ ⧸ ℤ` to an arbitrary number field `K` and any divisible commutative group `C`, proved
-directly via finite Galois splitting fields and Tau Ceti's Chebotarev density and open-subgroup
-existence theorems.
+Follows the source's Grunwald theorem (New.grunwald) in [src/Lib/ClassField/Grunwald.lean][Grunwald]
+of [lsernau/grh-lean][grh] at [72fead1][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized from totally complex fields and target $`\mathbb{Q} / \mathbb{Z}` to an arbitrary
+number field $`K` and any divisible commutative group $`C`, proved directly via finite Galois
+splitting fields and Tau Ceti's Chebotarev density and open-subgroup existence theorems.
 
 [grh]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Grunwald.lean
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory* (1968), Chapter X.
-* S. Wang, *On Grunwald's theorem*, Ann. of Math. (2) 51 (1950), 471–484.
+* E. Artin and J. Tate, _Class Field Theory_ (1968), Chapter X.
+* S. Wang, _On Grunwald's theorem_, Ann. of Math. (2) 51 (1950), 471–484.
+
+[Grunwald]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Grunwald.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -73,9 +82,11 @@ section Grunwald
 variable {K : Type} [Field K] [NumberField K] {C : Type*} [CommGroup C] [IsRootableBy C ℕ]
 
 omit [IsRootableBy C ℕ] in
-/-- If `ψ : 𝔸_{K,f}^× →* C` satisfies `ψ ^ p = 1` and each nontrivial class `q ∈ U_T ⧸ N` has a
-witness place `w q` where `q.out` is not a local `p`-th power, then `ψ` vanishes on every principal
-idele in `U^T ∩ localPowerSubgroup K (range w) p`. -/
+/-- If $`\psi` (a monoid homomorphism from $`\mathbb{A}_{K,f}^\times` to $`C`) satisfies
+$`\psi^p = 1` and each nontrivial class $`q \in U_T / N` has a witness place $`w(q)` where the
+representative {name}`Quotient.out` of $`q` is not a local {lean}`p`-th power, then {lean}`ψ`
+vanishes on every principal idele in
+$`U^T \cap \operatorname{localPowerSubgroup}(K, \operatorname{range}(w), p)`. -/
 private theorem apply_unitEmbedding_eq_one_of_mem_sIntegralUnits_inf_localPowerSubgroup
     {p : ℕ} {T : Set (HeightOneSpectrum (𝓞 K))} (ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* C)
     (hψ_pow : ∀ a, ψ a ^ p = 1)
@@ -106,13 +117,15 @@ private theorem apply_unitEmbedding_eq_one_of_mem_sIntegralUnits_inf_localPowerS
   simp only [map_mul, map_pow]
   exact mul_mem hx_wq ⟨unitsProj K (w q) (unitEmbedding (𝓞 K) K z), rfl⟩
 
-/-- **Grunwald's theorem in prime exponent with the unit clause.** Let `K` be a number field, `p` a
-prime, `S` a finite set of finite places of `K`, and `C` a divisible commutative group. Let
-`ψ : 𝔸_{K,f}^× →* C` be a homomorphism with open kernel and `ψ ^ p = 1` (not necessarily trivial on
-`K^×`). Then there exists a homomorphism `μ : G_K^ab →* C` with open kernel and `μ ^ p = 1` such
-that `μ ∘ Art_K` agrees with `ψ` on the single-place ideles `unitsOfAdicCompletion K u x` for all
-`x ∈ K_uˣ` when `u ∈ S`, and for all local integral units `x` (`Valued.v x = 1`) when `u` has
-non-prime absolute norm. -/
+/-- *Grunwald's theorem in prime exponent with the unit clause.* Let {lean}`K` be a number field,
+{lean}`p` a prime, {lean}`S` a finite set of finite places of {lean}`K`, and {lean}`C` a divisible
+commutative group. Let $`\psi` (a monoid homomorphism from $`\mathbb{A}_{K,f}^\times` to $`C`) be a
+homomorphism with open kernel and $`\psi^p = 1` (not necessarily trivial on $`K^\times`). Then there
+exists a homomorphism $`\mu : G_K^{\mathrm{ab}} \to^* C` with open kernel and $`\mu^p = 1` such that
+$`\mu \circ \operatorname{Art}_K` agrees with {lean}`ψ` on the single-place ideles
+$`\operatorname{unitsOfAdicCompletion}(K, u, x)` for all $`x \in K_u^x` when $`u \in S`, and for all
+local integral units $`x` ({name}`Valued.v` of $`x` equal to $`1`) when $`u` has non-prime absolute
+norm. -/
 theorem exists_eq_comp_finiteIdeleArtinMap_unitsOfAdicCompletion {p : ℕ} (hp : p.Prime)
     {S : Set (HeightOneSpectrum (𝓞 K))} (hS : S.Finite)
     (ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* C)

@@ -11,17 +11,20 @@ import TauCeti.NumberTheory.Cyclotomic.PrimePower
 import TauCeti.Algebra.AddCircle
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Map
 import TauCeti.FieldTheory.Galois.FixedField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reciprocity and Brauer invariants in composita of cyclotomic towers
 
-The cyclotomic product formula at each prime implies reciprocity on every normal subextension
-of a finite compositum of prime-power cyclotomic towers. In particular, the local invariants
-of a Brauer class split by a cyclic subextension of such a compositum sum to zero. This allows
-the splitting extension to involve several primes, rather than requiring it to lie in a
-single prime-power tower. The theorem
-`sumLocalInv_brLocalization_relBrInfl_eq_zero_of_le_adjoin_nth_roots` gives the result for
-every cyclic subextension of `K(μ_m)/K`, for any nonzero conductor `m`.
+The cyclotomic product formula at each prime implies reciprocity on every normal subextension of a
+finite compositum of prime-power cyclotomic towers. In particular, the local invariants of a Brauer
+class split by a cyclic subextension of such a compositum sum to zero. This allows the splitting
+extension to involve several primes, rather than requiring it to lie in a single prime-power tower.
+The theorem
+{forward (full := TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_relBrInfl_eq_zero_of_le_adjoin_nth_roots)}`sumLocalInv_brLocalization_relBrInfl_eq_zero_of_le_adjoin_nth_roots`
+gives the result for every cyclic subextension of $`K(\mu_m)/K`, for any nonzero conductor $`m`.
 
 The simultaneous cyclotomic characters have values in a finite product of groups of p-adic
 units. Their common kernel fixes the compositum. A character of its Galois group therefore
@@ -30,12 +33,13 @@ choosing a common finite support for the local factors.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, Lemmas 8.4 and 8.5.
-* J. Tate, *Global class field theory*, in Cassels–Fröhlich, *Algebraic Number Theory*,
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, Lemmas 8.4 and 8.5.
+* J. Tate, _Global class field theory_, in Cassels–Fröhlich, _Algebraic Number Theory_,
   Chapter VII, §11.
 
 The prime-by-prime product formula and the cyclic-class comparison are supplied by
-`Global.Cyclotomic.ProductFormula` and `Global.CharacterCarry`, respectively.
+{module}`TauCeti.NumberTheory.ClassFieldTheory.Global.Cyclotomic.ProductFormula` and
+{module}`TauCeti.NumberTheory.ClassFieldTheory.Global.CharacterCarry`, respectively.
 -/
 
 public noncomputable section
@@ -48,10 +52,10 @@ variable {ι : Type*} [Finite ι] (p : ι → ℕ) [∀ i, Fact (p i).Prime]
   {K : Type} [Field K] [NumberField K] (E : IntermediateField K (SeparableClosure K))
 
 omit [Finite ι] in
-/-- Let `c` be the product of the `p i`-adic cyclotomic characters. An additive character of the
-Galois group of a normal subextension `E` of the compositum of the `p i`-power cyclotomic towers
-factors, after restriction from the absolute Galois group, through the image of `c`, because the
-kernel of `c` fixes the compositum and hence `E`. -/
+/-- Let {lean}`c` be the product of the $`p(i)`-adic cyclotomic characters. An additive character of
+the Galois group of a normal subextension {lean}`E` of the compositum of the $`p(i)`-power
+cyclotomic towers factors, after restriction from the absolute Galois group, through the image of
+{lean}`c`, because the kernel of {lean}`c` fixes the compositum and hence {lean}`E`. -/
 private theorem exists_comp_rangeRestrict_eq_restrictNormalHom [Normal K E]
     (c : Additive (AbsoluteGaloisGroup K) →+ (∀ i, Additive ℤ_[p i]ˣ))
     (hc : ∀ (g : AbsoluteGaloisGroup K) (i : ι), c (.ofMul g) i =
@@ -176,7 +180,7 @@ theorem sumLocalInv_brLocalization_relBrInfl_eq_zero_of_le_iSup_adjoin
 
 omit [Finite ι] [∀ i, Fact (p i).Prime] in
 /-- The sum of local invariants vanishes on every Brauer class split by a cyclic subextension
-of `K(μ_m)/K`, for any nonzero `m`. -/
+of $`K(\mu_m)/K`, for any nonzero {lean}`m`. -/
 theorem sumLocalInv_brLocalization_relBrInfl_eq_zero_of_le_adjoin_nth_roots
     [FiniteDimensional K E] [IsGalois K E] [IsCyclic Gal(E/K)]
     {m : ℕ} (hm : m ≠ 0) (hE : E ≤ adjoin K {ζ : SeparableClosure K | ζ ^ m = 1})

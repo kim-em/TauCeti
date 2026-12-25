@@ -12,45 +12,49 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.Data.ZMod.FinEquiv
 import TauCeti.RingTheory.RootsOfUnity.Complex.Exp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramanujan sums
 
-For `q : ℕ` and `n : ℤ`, the Ramanujan sum is the sum of `e(bn/q) = exp(2πibn/q)` over the
-residues `0 ≤ b < q` coprime to `q`:
-`c_q(n) = ∑_{0 ≤ b < q, gcd(b, q) = 1} e(bn/q)`.
+For $`q : \mathbb{N}` and $`n : \mathbb{Z}`, the Ramanujan sum is the sum of
+$`e(bn/q) = \exp(2\pi i bn/q)` over the residues $`0 \le b < q` coprime to $`q`:
+$`c_q(n) = \sum_{0 \le b < q, \gcd(b, q) = 1} e(bn/q)`.
 
-It is the value at `n` of the sum of the primitive `q`-th roots of unity, and the arithmetic
+It is the value at $`n` of the sum of the primitive $`q`-th roots of unity, and the arithmetic
 factor of the major-arc contribution in the circle method: the singular series of the
-three-primes problem is `∑_q μ(q) c_q(N) / φ(q)³`.
+three-primes problem is $`\sum_q \mu(q) c_q(N) / \varphi(q)^3`.
 
 ## Main results
 
-* `TauCeti.sum_divisors_ramanujanSum`: grouping `0 ≤ b < q` by `gcd(b, q)`,
-  `∑_{d ∣ q} c_d(n) = q · 1_{q ∣ n}`.
-* `TauCeti.ramanujanSum_eq_sum_divisors`: Möbius inversion of the previous identity,
-  `c_q(n) = ∑_{d ∣ q, d ∣ n} d μ(q/d)`; in particular `c_q(n)` is an integer
-  (`TauCeti.ramanujanSum_eq_intCast_sum_divisors`), so its imaginary part vanishes
-  (`TauCeti.ramanujanSum_im`).
-* `TauCeti.ramanujanSum_congr`: `c_q(n)` depends only on `n` modulo `q`
-  (`TauCeti.ramanujanSum_emod`, `TauCeti.ramanujanSum_add_natCast_mul`).
-* `TauCeti.ramanujanSum_mul`: `c_q(n)` is multiplicative in `q`.
-* `TauCeti.ramanujanSum_eq_sum_isUnit`: for `q ≠ 0`, the same sum over the units of `ZMod q`, with
-  the additive character `ZMod.toCircle`.
-* `TauCeti.ramanujanSum_zero_right`, `TauCeti.ramanujanSum_of_gcd_eq_one`: `c_q(0) = φ(q)`, and
-  `c_q(n) = μ(q)` when `gcd(n, q) = 1`.
-* `TauCeti.ramanujanSum_prime_pow_succ`, `TauCeti.ramanujanSum_prime`,
-  `TauCeti.ramanujanSum_prime_pow_eq_zero`: the values at prime powers; `c_p(n)` is `p - 1` or
-  `-1` according as `p ∣ n`, and `c_{p^k}(n) = 0` for `k ≥ 2` and `p ∤ n`.
-* `TauCeti.norm_ramanujanSum_le`, `TauCeti.norm_ramanujanSum_le_totient`: `|c_q(n)| ≤ gcd(n, q)`
-  and `|c_q(n)| ≤ φ(q)`.
+* {forward}`TauCeti.sum_divisors_ramanujanSum`: grouping $`0 \le b < q` by $`\gcd(b, q)`,
+  $`\sum_{d \mid q} c_d(n) = q \cdot 1_{q \mid n}`.
+* {forward}`TauCeti.ramanujanSum_eq_sum_divisors`: Möbius inversion of the previous identity,
+  $`c_q(n) = \sum_{d \mid q, d \mid n} d \mu(q/d)`; in particular $`c_q(n)` is an integer
+  ({forward}`TauCeti.ramanujanSum_eq_intCast_sum_divisors`), so its imaginary part vanishes
+  ({forward}`TauCeti.ramanujanSum_im`).
+* {forward}`TauCeti.ramanujanSum_congr`: $`c_q(n)` depends only on $`n` modulo $`q`
+  ({forward}`TauCeti.ramanujanSum_emod`, {forward}`TauCeti.ramanujanSum_add_natCast_mul`).
+* {forward}`TauCeti.ramanujanSum_mul`: $`c_q(n)` is multiplicative in $`q`.
+* {forward}`TauCeti.ramanujanSum_eq_sum_isUnit`: for $`q \ne 0`, the same sum over the units of
+  {forward_lean}`ZMod q`, with the additive character {name}`ZMod.toCircle`.
+* {forward}`TauCeti.ramanujanSum_zero_right`, {forward}`TauCeti.ramanujanSum_of_gcd_eq_one`:
+  $`c_q(0) = \varphi(q)`, and $`c_q(n) = \mu(q)` when $`\gcd(n, q) = 1`.
+* {forward}`TauCeti.ramanujanSum_prime_pow_succ`, {forward}`TauCeti.ramanujanSum_prime`,
+  {forward}`TauCeti.ramanujanSum_prime_pow_eq_zero`: the values at prime powers; $`c_p(n)` is
+  $`p - 1` or $`-1` according as $`p \mid n`, and $`c_{p^k}(n) = 0` for $`k \ge 2` and $`p \nmid n`.
+* {forward}`TauCeti.norm_ramanujanSum_le`, {forward}`TauCeti.norm_ramanujanSum_le_totient`:
+  $`|c_q(n)| \le \gcd(n, q)` and $`|c_q(n)| \le \varphi(q)`.
 
-The sum is over `Finset.range q`, so `c_0(n) = 0`; every statement holds for all `q : ℕ`.
+The sum is over {forward_lean}`Finset.range q`, so $`c_0(n) = 0`; every statement holds for all
+$`q : \mathbb{N}`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., GTM 74, Springer, 2000, Chapter 26.
-* G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*, 6th ed., Oxford
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., GTM 74, Springer, 2000, Chapter 26.
+* G. H. Hardy and E. M. Wright, _An Introduction to the Theory of Numbers_, 6th ed., Oxford
   University Press, 2008, §16.6.
 -/
 
@@ -65,29 +69,30 @@ namespace TauCeti
 
 /-! ### Ramanujan sums -/
 
-/-- The Ramanujan sum `c_q(n) = ∑_{0 ≤ b < q, gcd(b, q) = 1} e(bn/q)`, where
-`e(α) = exp(2πiα)`. It vanishes for `q = 0`. -/
+/-- The Ramanujan sum $`c_q(n) = \sum_{0 \le b < q, \gcd(b, q) = 1} e(bn/q)`, where
+$`e(\alpha) = \exp(2\pi i\alpha)`. It vanishes for $`q = 0`. -/
 def ramanujanSum (q : ℕ) (n : ℤ) : ℂ :=
   ∑ b ∈ range q with q.Coprime b, Complex.exp (2 * π * I * ((b * n / q : ℝ) : ℂ))
 
-/-- Unfolding `ramanujanSum`. -/
+/-- Unfolding {name}`ramanujanSum`. -/
 theorem ramanujanSum_def (q : ℕ) (n : ℤ) :
     ramanujanSum q n =
       ∑ b ∈ range q with q.Coprime b, Complex.exp (2 * π * I * ((b * n / q : ℝ) : ℂ)) :=
   (rfl)
 
-/-- `c_0(n) = 0`: the range `0 ≤ b < 0` is empty. -/
+/-- $`c_0(n) = 0`: the range $`0 \le b < 0` is empty. -/
 @[simp]
 theorem ramanujanSum_zero_left (n : ℤ) : ramanujanSum 0 n = 0 := by
   simp [ramanujanSum_def]
 
-/-- `c_q(0) = φ(q)`. -/
+/-- $`c_q(0) = \varphi(q)`. -/
 @[simp]
 theorem ramanujanSum_zero_right (q : ℕ) : ramanujanSum q 0 = q.totient := by
   simp [ramanujanSum_def, Nat.totient]
 
-/-- For `q ≠ 0`, the Ramanujan sum is the sum over the units `b` of `ZMod q` of the standard
-additive character `ZMod.toCircle` at `nb`: `c_q(n) = ∑_{b ∈ (ℤ/qℤ)ˣ} e(nb/q)`. -/
+/-- For $`q \ne 0`, the Ramanujan sum is the sum over the units $`b` of {lean}`ZMod q` of the
+standard additive character {name}`ZMod.toCircle` at $`nb`:
+$`c_q(n) = \sum_{b \in (\mathbb{Z}/q\mathbb{Z})^\times} e(nb/q)`. -/
 theorem ramanujanSum_eq_sum_isUnit (q : ℕ) [NeZero q] (n : ℤ) :
     ramanujanSum q n = ∑ b : ZMod q with IsUnit b, (ZMod.toCircle ((n : ZMod q) * b) : ℂ) := by
   rw [ramanujanSum_def, sum_filter, sum_filter, ← ZMod.sum_val_eq_sum_range fun b ↦
@@ -99,7 +104,7 @@ theorem ramanujanSum_eq_sum_isUnit (q : ℕ) [NeZero q] (n : ℤ) :
     push_cast
     ring_nf
 
-/-- The terms `0 ≤ b < q` with `gcd(q, b) = d` contribute the Ramanujan sum `c_{q/d}(n)`. -/
+/-- The terms $`0 \le b < q` with $`\gcd(q, b) = d` contribute the Ramanujan sum $`c_{q/d}(n)`. -/
 private theorem ramanujanSum_div_eq_sum_filter_gcd {q d : ℕ} (hd : d ∣ q) (hq : q ≠ 0) (n : ℤ) :
     ramanujanSum (q / d) n =
       ∑ b ∈ range q with q.gcd b = d, Complex.exp (2 * π * I * ((b * n / q : ℝ) : ℂ)) := by
@@ -128,7 +133,8 @@ private theorem ramanujanSum_div_eq_sum_filter_gcd {q d : ℕ} (hd : d ∣ q) (h
     push_cast
     field_simp
 
-/-- Grouping `0 ≤ b < q` according to `gcd(b, q)`: `∑_{d ∣ q} c_d(n) = q · 1_{q ∣ n}`. -/
+/-- Grouping $`0 \le b < q` according to $`\gcd(b, q)`:
+$`\sum_{d \mid q} c_d(n) = q \cdot 1_{q \mid n}`. -/
 theorem sum_divisors_ramanujanSum (q : ℕ) (n : ℤ) :
     ∑ d ∈ q.divisors, ramanujanSum d n = if (q : ℤ) ∣ n then (q : ℂ) else 0 := by
   rcases eq_or_ne q 0 with rfl | hq
@@ -139,8 +145,8 @@ theorem sum_divisors_ramanujanSum (q : ℕ) (n : ℤ) :
   exact Finset.sum_congr rfl fun d hd =>
     ramanujanSum_div_eq_sum_filter_gcd (Nat.dvd_of_mem_divisors hd) hq n
 
-/-- The arithmetic function `d ↦ d · 1_{d ∣ n}`, whose Dirichlet convolution with `μ` is
-`q ↦ c_q(n)`. -/
+/-- The arithmetic function $`d \mapsto d \cdot 1_{d \mid n}`, whose Dirichlet convolution with
+$`\mu` is $`q \mapsto c_q(n)`. -/
 private def dvdWeight (n : ℤ) : ArithmeticFunction ℂ :=
   ⟨fun d => if (d : ℤ) ∣ n then (d : ℂ) else 0, by simp⟩
 
@@ -158,7 +164,8 @@ private theorem isMultiplicative_dvdWeight (n : ℤ) : (dvdWeight n).IsMultiplic
   simp only [dvdWeight_apply, key]
   by_cases ha : (a : ℤ) ∣ n <;> by_cases hb : (b : ℤ) ∣ n <;> simp [ha, hb]
 
-/-- `q ↦ c_q(n)` is the Dirichlet convolution of `μ` with `d ↦ d · 1_{d ∣ n}`. -/
+/-- $`q \mapsto c_q(n)` is the Dirichlet convolution of $`\mu` with
+$`d \mapsto d \cdot 1_{d \mid n}`. -/
 private theorem ramanujanSum_eq_moebius_mul (q : ℕ) (n : ℤ) :
     ramanujanSum q n = ((μ : ArithmeticFunction ℂ) * dvdWeight n) q := by
   rcases Nat.eq_zero_or_pos q with rfl | hq
@@ -168,14 +175,15 @@ private theorem ramanujanSum_eq_moebius_mul (q : ℕ) (n : ℤ) :
     (fun q _ => sum_divisors_ramanujanSum q n) q hq).symm.trans ?_
   simp [dvdWeight_apply]
 
-/-- The convolution `μ * dvdWeight n` at `q`, written as a sum over the divisors of `q`. -/
+/-- The convolution {lean}`μ * dvdWeight n` at {lean}`q`, written as a sum over the divisors of
+{lean}`q`. -/
 private theorem ramanujanSum_eq_sum_divisors_dvdWeight (q : ℕ) (n : ℤ) :
     ramanujanSum q n = ∑ d ∈ q.divisors, (μ (q / d) : ℂ) * dvdWeight n d := by
   rw [ramanujanSum_eq_moebius_mul, ArithmeticFunction.mul_apply,
     Nat.sum_divisorsAntidiagonal' (f := fun a b => (μ : ArithmeticFunction ℂ) a * dvdWeight n b)]
   simp only [ArithmeticFunction.intCoe_apply]
 
-/-- The divisor formula `c_q(n) = ∑_{d ∣ q, d ∣ n} d μ(q/d)`. -/
+/-- The divisor formula $`c_q(n) = \sum_{d \mid q, d \mid n} d \mu(q/d)`. -/
 theorem ramanujanSum_eq_sum_divisors (q : ℕ) (n : ℤ) :
     ramanujanSum q n = ∑ d ∈ q.divisors with ((d : ℕ) : ℤ) ∣ n, (d : ℂ) * μ (q / d) := by
   rw [ramanujanSum_eq_sum_divisors_dvdWeight, Finset.sum_filter]
@@ -183,23 +191,23 @@ theorem ramanujanSum_eq_sum_divisors (q : ℕ) (n : ℤ) :
   rw [dvdWeight_apply]
   split_ifs <;> ring
 
-/-- `c_q(n)` is an integer. -/
+/-- $`c_q(n)` is an integer. -/
 theorem ramanujanSum_eq_intCast_sum_divisors (q : ℕ) (n : ℤ) :
     ramanujanSum q n =
       ((∑ d ∈ q.divisors with ((d : ℕ) : ℤ) ∣ n, (d : ℤ) * μ (q / d) : ℤ) : ℂ) := by
   exact_mod_cast ramanujanSum_eq_sum_divisors q n
 
-/-- `c_q(n)` is real. -/
+/-- $`c_q(n)` is real. -/
 @[simp]
 theorem ramanujanSum_im (q : ℕ) (n : ℤ) : (ramanujanSum q n).im = 0 := by
   rw [ramanujanSum_eq_intCast_sum_divisors, Complex.intCast_im]
 
-/-- `c_q(-n) = c_q(n)`. -/
+/-- $`c_q(-n) = c_q(n)`. -/
 @[simp]
 theorem ramanujanSum_neg (q : ℕ) (n : ℤ) : ramanujanSum q (-n) = ramanujanSum q n := by
   simp only [ramanujanSum_eq_sum_divisors, Int.dvd_neg]
 
-/-- The Ramanujan sum depends only on the integer argument modulo `q`
+/-- The Ramanujan sum depends only on the integer argument modulo {lean}`q`
 (Davenport, Chapter 26). -/
 theorem ramanujanSum_congr {q : ℕ} {n m : ℤ} (h : n ≡ m [ZMOD q]) :
     ramanujanSum q n = ramanujanSum q m := by
@@ -210,13 +218,13 @@ theorem ramanujanSum_congr {q : ℕ} {n m : ℤ} (h : n ≡ m [ZMOD q]) :
     exact (h.of_dvd hdq).dvd_iff
   rw [ramanujanSum_eq_sum_divisors, ramanujanSum_eq_sum_divisors, hfilter]
 
-/-- `c_q(n)` is unchanged when its integer argument is shifted by a multiple of `q`. -/
+/-- $`c_q(n)` is unchanged when its integer argument is shifted by a multiple of {lean}`q`. -/
 @[simp]
 theorem ramanujanSum_add_natCast_mul (q : ℕ) (n k : ℤ) :
     ramanujanSum q (n + (q : ℤ) * k) = ramanujanSum q n := by
   exact ramanujanSum_congr (Int.add_modulus_mul_modEq_iff.mpr (Int.ModEq.refl n))
 
-/-- The Ramanujan sum is unchanged when its argument is reduced modulo `q`. -/
+/-- The Ramanujan sum is unchanged when its argument is reduced modulo {lean}`q`. -/
 @[simp]
 theorem ramanujanSum_emod (q : ℕ) (n : ℤ) : ramanujanSum q (n % (q : ℤ)) = ramanujanSum q n :=
   ramanujanSum_congr (Int.mod_modEq n (q : ℤ))
@@ -228,7 +236,7 @@ theorem ramanujanSum_mul {q r : ℕ} (h : q.Coprime r) (n : ℤ) :
   exact (ArithmeticFunction.isMultiplicative_moebius.intCast.mul
     (isMultiplicative_dvdWeight n)).map_mul_of_coprime h
 
-/-- `c_q(n) = μ(q)` when `gcd(n, q) = 1`. -/
+/-- $`c_q(n) = \mu(q)` when $`\gcd(n, q) = 1`. -/
 theorem ramanujanSum_of_gcd_eq_one {q : ℕ} {n : ℤ} (h : Int.gcd n q = 1) :
     ramanujanSum q n = μ q := by
   rcases eq_or_ne q 0 with rfl | hq
@@ -244,19 +252,19 @@ theorem ramanujanSum_of_gcd_eq_one {q : ℕ} {n : ℤ} (h : Int.gcd n q = 1) :
   · intro h1
     simp [hq] at h1
 
-/-- `c_q(1) = μ(q)`. -/
+/-- $`c_q(1) = \mu(q)`. -/
 @[simp]
 theorem ramanujanSum_one_right (q : ℕ) : ramanujanSum q 1 = μ q :=
   ramanujanSum_of_gcd_eq_one (by simp)
 
-/-- `c_1(n) = 1`. -/
+/-- $`c_1(n) = 1`. -/
 @[simp]
 theorem ramanujanSum_one_left (n : ℤ) : ramanujanSum 1 n = 1 := by
   simp [ramanujanSum_of_gcd_eq_one (Int.gcd_one_right n)]
 
 /-! ### Prime powers -/
 
-/-- `c_{p^{k+1}}(n) = p^{k+1} · 1_{p^{k+1} ∣ n} - p^k · 1_{p^k ∣ n}`. -/
+/-- $`c_{p^{k+1}}(n) = p^{k+1} \cdot 1_{p^{k+1} \mid n} - p^k \cdot 1_{p^k \mid n}`. -/
 theorem ramanujanSum_prime_pow_succ {p : ℕ} (hp : p.Prime) (k : ℕ) (n : ℤ) :
     ramanujanSum (p ^ (k + 1)) n =
       (if (p : ℤ) ^ (k + 1) ∣ n then (p : ℂ) ^ (k + 1) else 0) -
@@ -277,12 +285,12 @@ theorem ramanujanSum_prime_pow_succ {p : ℕ} (hp : p.Prime) (k : ℕ) (n : ℤ)
   push_cast
   ring
 
-/-- `c_p(n)` is `p - 1` if `p ∣ n` and `-1` otherwise. -/
+/-- $`c_p(n)` is $`p - 1` if $`p \mid n` and $`-1` otherwise. -/
 theorem ramanujanSum_prime {p : ℕ} (hp : p.Prime) (n : ℤ) :
     ramanujanSum p n = if (p : ℤ) ∣ n then (p : ℂ) - 1 else -1 := by
   simpa [apply_ite (· - (1 : ℂ))] using ramanujanSum_prime_pow_succ hp 0 n
 
-/-- `c_{p^k}(n) = 0` for `k ≥ 2` and `p ∤ n`. -/
+/-- $`c_{p^k}(n) = 0` for $`k \ge 2` and $`p \nmid n`. -/
 theorem ramanujanSum_prime_pow_eq_zero {p k : ℕ} (hp : p.Prime) (hk : 2 ≤ k) {n : ℤ}
     (hn : ¬(p : ℤ) ∣ n) : ramanujanSum (p ^ k) n = 0 := by
   obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
@@ -290,7 +298,7 @@ theorem ramanujanSum_prime_pow_eq_zero {p k : ℕ} (hp : p.Prime) (hk : 2 ≤ k)
   have hj1 : ¬(p : ℤ) ^ (j + 1) ∣ n := fun h => hj ((pow_dvd_pow _ j.le_succ).trans h)
   simp [ramanujanSum_prime_pow_succ hp, hj, hj1]
 
-/-! ### The bound `|c_q(n)| ≤ gcd(n, q)` -/
+/-! ### The bound $`|c_q(n)| \le \gcd(n, q)` -/
 
 private theorem norm_ramanujanSum_prime_pow_le {p : ℕ} (hp : p.Prime) (k : ℕ) (n : ℤ) :
     ‖ramanujanSum (p ^ k) n‖ ≤ Int.gcd n (p ^ k : ℕ) := by
@@ -316,7 +324,7 @@ private theorem norm_ramanujanSum_prime_pow_le {p : ℕ} (hp : p.Prime) (k : ℕ
   · simpa using hle (by exact_mod_cast h2) (pow_dvd_pow _ k.le_succ)
   · simp
 
-/-- `|c_q(n)| ≤ gcd(n, q)`. -/
+/-- $`|c_q(n)| \le \gcd(n, q)`. -/
 theorem norm_ramanujanSum_le (q : ℕ) (n : ℤ) : ‖ramanujanSum q n‖ ≤ Int.gcd n q := by
   induction q using Nat.recOnPrimeCoprime with
   | zero => simp
@@ -327,7 +335,8 @@ theorem norm_ramanujanSum_le (q : ℕ) (n : ℤ) : ‖ramanujanSum q n‖ ≤ In
     rw [ramanujanSum_mul hab, norm_mul, hgcd, Nat.cast_mul]
     exact mul_le_mul ha hb (norm_nonneg _) (Nat.cast_nonneg _)
 
-/-- `|c_q(n)| ≤ φ(q)`: `c_q(n)` is a sum of `φ(q)` complex numbers of absolute value `1`. -/
+/-- $`|c_q(n)| \le \varphi(q)`: $`c_q(n)` is a sum of $`\varphi(q)` complex numbers of absolute
+value $`1`. -/
 theorem norm_ramanujanSum_le_totient (q : ℕ) (n : ℤ) : ‖ramanujanSum q n‖ ≤ q.totient := by
   rw [ramanujanSum_def, Nat.totient_eq_card_coprime]
   refine (norm_sum_le _ _).trans (le_of_eq ?_)

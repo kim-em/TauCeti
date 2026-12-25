@@ -12,6 +12,9 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.TrivialRestri
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Corestriction
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Functoriality
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Restriction.AllDegrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and corestriction of the Tate isomorphism of a class formation
@@ -21,11 +24,12 @@ Since the fundamental class restricts to the fundamental class of the smaller la
 isomorphism commutes with restriction in every integer degree. In degree minus two this is the
 square relating inclusion of ground levels to transfer of abelianized Galois groups.
 
-Dually, the projection formula `cor (x ∪ res u) = cor x ∪ u` shows that corestriction from an
-intermediate ground field carries cup product with the restricted fundamental class to cup product
-with the fundamental class, so the Tate isomorphism also commutes with corestriction in every
-integer degree. In degree minus two this is the square relating the norm between ground levels to
-inclusion of Galois groups.
+Dually, the projection formula
+$`\operatorname{cor}(x \cup \operatorname{res}(u)) = \operatorname{cor}(x) \cup u` shows that
+corestriction from an intermediate ground field carries cup product with the restricted fundamental
+class to cup product with the fundamental class, so the Tate isomorphism also commutes with
+corestriction in every integer degree. In degree minus two this is the square relating the norm
+between ground levels to inclusion of Galois groups.
 
 The range comparisons identify a layer's Galois group with its image in the larger group. The
 restriction and corestriction maps defined branchwise by degree agree with generic Tate
@@ -34,19 +38,19 @@ law and projection formula apply to the existing finite-layer maps.
 
 ## Main statements
 
-* `TauCeti.ClassFieldTheory.LayerRestriction.cupClass_res`,
-  `TauCeti.ClassFieldTheory.ClassFormation.tateIso_res`: compatibility with restriction.
-* `TauCeti.ClassFieldTheory.LayerRestriction.cupClass_cor`,
-  `TauCeti.ClassFieldTheory.ClassFormation.tateIso_cor`: compatibility with corestriction.
-* `TauCeti.ClassFieldTheory.ClassFormation.tateIso_res_trans`: compatibility with restriction
-  along a tower of ground fields.
-* `TauCeti.ClassFieldTheory.ClassFormation.tateIso_cor_trans`: compatibility with corestriction
-  along a tower of ground fields.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.cupClass_res`,
+  {forward}`TauCeti.ClassFieldTheory.ClassFormation.tateIso_res`: compatibility with restriction.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.cupClass_cor`,
+  {forward}`TauCeti.ClassFieldTheory.ClassFormation.tateIso_cor`: compatibility with corestriction.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.tateIso_res_trans`: compatibility with
+  restriction along a tower of ground fields.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.tateIso_cor_trans`: compatibility with
+  corestriction along a tower of ground fields.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §4, Theorem 1 and §5.
-* J.-P. Serre, *Local Fields*, Chapter XI, §3.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §4, Theorem 1 and §5.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3.
 -/
 
 public noncomputable section
@@ -119,9 +123,9 @@ theorem cupClass_res (T : LayerRestriction small big) (F : Formation G) (u : big
       ((big.tateHIsoH F 2).inv u)
   exact (ConcreteCategory.congr_hom hnat _).trans (congrArg _ hcup)
 
-/-- **The projection formula for layer classes**: corestricting cup product with the restriction
-of a degree-two class `u` of the larger layer is cup product with `u` of the corestricted class,
-in every integer degree. -/
+/-- *The projection formula for layer classes*: corestricting cup product with the restriction of a
+degree-two class {lean}`u` of the larger layer is cup product with {lean}`u` of the corestricted
+class, in every integer degree. -/
 @[simp]
 theorem cupClass_cor (T : LayerRestriction small big) (F : Formation G) (u : big.H F 2)
     (r : ℤ) (x : small.TrivialTateH r) :
@@ -171,8 +175,8 @@ theorem tateIso_cor (cf : ClassFormation F) (T : LayerRestriction small big) (r 
     ← cf.fundamentalClass_restrict T, LayerRestriction.cupClass_cor]
 
 /-- The Tate isomorphism of a class formation commutes with the two successive corestrictions
-along a tower, from integral Tate cohomology in degree `r` to coefficient Tate cohomology in
-degree `r + 2`. -/
+along a tower, from integral Tate cohomology in degree {lean}`r` to coefficient Tate cohomology in
+degree $`r + 2`. -/
 theorem tateIso_cor_trans (cf : ClassFormation F) {a b c : NormalLayer G}
     (T : LayerRestriction a b) (T' : LayerRestriction b c) (r : ℤ)
     (x : a.TrivialTateH r) :

@@ -20,55 +20,72 @@ import TauCeti.NumberTheory.RamificationInertia.DoubleCoset.Invariant.Decomposit
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.RamificationIndex
 import TauCeti.RingTheory.Ideal.PrimesOver
 import TauCeti.RingTheory.IsGaloisGroup.Dedekind
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transfer functoriality of the global Artin map in the ground field
 
-Let `K ⊆ E ⊆ L` be number fields with `L/K` finite Galois. Extending idele classes along
-`ideleClassExtension K E : C_K →* C_E` intertwines the global Artin maps of `L/K` and of `L/E`
-with the group-theoretic transfer (Verlagerung)
-`Group.Abelianization.transferOfInjective : Gal(L/K)^ab →* Gal(L/E)^ab` along the inclusion
-`Gal(L/E) ↪ Gal(L/K)`: for every `c ∈ C_K`,
+Let $`K \subseteq E \subseteq L` be number fields with $`L/K` finite Galois. Extending idele classes
+along {name (full := TauCeti.GlobalNumberFields.ideleClassExtension)}`ideleClassExtension` of $`K`
+and $`E`, a monoid homomorphism from $`C_K` to $`C_E` intertwines the global Artin maps of $`L/K`
+and of $`L/E` with the group-theoretic transfer (Verlagerung)
+{name}`Group.Abelianization.transferOfInjective`, a monoid homomorphism from
+$`\operatorname{Gal}(L/K)^{\mathrm{ab}}` to $`\operatorname{Gal}(L/E)^{\mathrm{ab}}` along the
+inclusion $`\operatorname{Gal}(L/E) \hookrightarrow \operatorname{Gal}(L/K)`: for every
+$`c \in C_K`,
 
-```text
+```
 Art_{L/E} (i_{E/K} c) = Ver (Art_{L/K} c)      in Gal(L/E)^ab
 ```
 
-(`globalArtinMap_ideleClassExtension`). Dual to `globalArtinMap_ideleClassNormMap` and paired with
-`globalArtinMap_comp`, this completes the functoriality of `globalArtinMap` in towers of number
-fields; it is the global form of the transfer diagram `ClassFormation.artinMap_groundInclusion` of
-an abstract class formation.
+({forward (full := TauCeti.ClassFieldTheory.globalArtinMap_ideleClassExtension)}`globalArtinMap_ideleClassExtension`).
+Dual to
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Global.LocalArtin.Norm")}`TauCeti.ClassFieldTheory.globalArtinMap_ideleClassNormMap`
+and paired with {name (full := TauCeti.ClassFieldTheory.globalArtinMap_comp)}`globalArtinMap_comp`,
+this completes the functoriality of {forward_lean (ns := TauCeti.ClassFieldTheory)}`globalArtinMap`
+in towers of number fields; it is the global form of the transfer diagram
+{name (full := TauCeti.ClassFieldTheory.ClassFormation.artinMap_groundInclusion)}`ClassFormation.artinMap_groundInclusion`
+of an abstract class formation.
 
 The proof reduces to unramified uniformizers via ray-subgroup extensionality. Both sides are
-homomorphisms `C_K →* Gal(L/E)^ab` whose kernels contain open preimages of idele-class norm groups
-(`isOpen_range_ideleClassNormMap`, `continuous_ideleClassExtension`), so both vanish on a ray
-subgroup of `C_K` whose modulus can be enlarged to include every prime in `ramifiedSupport K L`.
-By `ideleClassGroup_hom_ext_of_raySubgroup_le`, it suffices to compare the two maps on the idele
-class of a uniformizer `π ∈ K_vˣ` at a finite place `v` unramified in `L`.
+homomorphisms from $`C_K` to $`\operatorname{Gal}(L/E)^{\mathrm{ab}}` whose kernels contain open
+preimages of idele-class norm groups
+({name (full := TauCeti.GlobalNumberFields.isOpen_range_ideleClassNormMap)}`isOpen_range_ideleClassNormMap`,
+{name (full := TauCeti.GlobalNumberFields.continuous_ideleClassExtension)}`continuous_ideleClassExtension`),
+so both vanish on a ray subgroup of $`C_K` whose modulus can be enlarged to include every prime in
+$`\operatorname{ramifiedSupport}(K, L)`. By
+{name (full := TauCeti.GlobalNumberFields.ideleClassGroup_hom_ext_of_raySubgroup_le)}`ideleClassGroup_hom_ext_of_raySubgroup_le`,
+it suffices to compare the two maps on the idele class of a uniformizer $`\pi \in K_v^x` at a finite
+place $`v` unramified in $`L`.
 
-At such a place `v`, fix a prime `Q₀` of `𝓞 L` above `v` and an arithmetic Frobenius
-`σ ∈ Gal(L/K)` at `Q₀`. Extending `ofAdicCompletion v π` to `C_E` splits over the places `w` of `E`
-above `v` (`ideleClassExtension_ofAdicCompletion`), and at each `w` the image of `π` in `E_w`
-remains a uniformizer because `E_w / K_v` is unramified. On the Galois side, `⟨σ⟩` is the
-decomposition group of `Q₀` (`Ideal.zpowers_eq_stabilizer_of_isArithFrobAt`), so the `⟨σ⟩`-orbits
-on `Gal(L/K) ⧸ H` correspond to the primes `w` of `𝓞 E` above `v`
-(`Ideal.orbitQuotientEquivPrimesOver`), with orbit size `f(w | v)`
-(`Ideal.card_orbit_stabilizer_coset`). The transfer factor `g_q⁻¹ * σ ^ f(w | v) * g_q` is the
-relative arithmetic Frobenius in `Gal(L/E)` at `g_q⁻¹ • Q₀`
-(`NumberField.isArithFrobAt_iff_restrictScalars_eq_pow_inertiaDeg`), matching the `w`-factor on the
-idele side term by term.
+At such a place $`v`, fix a prime $`Q_0` of $`\mathcal{O} L` above $`v` and an arithmetic Frobenius
+$`\sigma \in \operatorname{Gal}(L/K)` at $`Q_0`. Extending
+$`\operatorname{ofAdicCompletion}(v, \pi)` to $`C_E` splits over the places $`w` of $`E` above $`v`
+({name (full := TauCeti.GlobalNumberFields.ideleClassExtension_ofAdicCompletion)}`ideleClassExtension_ofAdicCompletion`),
+and at each $`w` the image of $`\pi` in $`E_w` remains a uniformizer because $`E_w / K_v` is
+unramified. On the Galois side, $`\langle\sigma\rangle` is the decomposition group of $`Q_0`
+({name}`Ideal.zpowers_eq_stabilizer_of_isArithFrobAt`), so the $`\langle\sigma\rangle`-orbits on
+$`\operatorname{Gal}(L/K) / H` correspond to the primes $`w` of $`\mathcal{O} E` above $`v`
+({name}`Ideal.orbitQuotientEquivPrimesOver`), with orbit size $`f(w \mid v)`
+({name}`Ideal.card_orbit_stabilizer_coset`). The transfer factor
+$`g_q^{-1} \sigma^{f(w \mid v)} g_q` is the relative arithmetic Frobenius in
+$`\operatorname{Gal}(L/E)` at $`g_q^{-1} \cdot Q_0`
+({name}`NumberField.isArithFrobAt_iff_restrictScalars_eq_pow_inertiaDeg`), matching the $`w`-factor
+on the idele side term by term.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.globalArtinMap_ideleClassExtension`: the global Artin symbol over an
-  intermediate field of an extended idele class is the group-theoretic transfer of its global Artin
-  symbol over the ground field.
+* {forward}`TauCeti.ClassFieldTheory.globalArtinMap_ideleClassExtension`: the global Artin symbol
+  over an intermediate field of an extended idele class is the group-theoretic transfer of its
+  global Artin symbol over the ground field.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§4–5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter IV, §6 and Chapter VI, §5.
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VIII.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§4–5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter IV, §6 and Chapter VI, §5.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VIII.
 -/
 
 public noncomputable section
@@ -82,10 +99,11 @@ variable {K : Type} [Field K] [NumberField K] {E : Type} [Field E] [NumberField 
   {L : Type} [Field L] [NumberField L] [Algebra K L] [Algebra E L] [IsScalarTower K E L]
   [IsGalois K L] [IsGalois E L]
 
-/-- At a finite place `v` of `K` unramified in `L`, with a prime `Q₀` of `𝓞 L` above `v` and an
-arithmetic Frobenius `σ ∈ Gal(L/K)` at `Q₀`, the minimal period of `σ • ·` on a coset
-`c ∈ Gal(L/K) ⧸ Gal(L/E)` equals the inertia degree over `𝓞 K` of the prime of `𝓞 E` below
-`c.out⁻¹ • Q₀`. -/
+/-- At a finite place {lean}`v` of {lean}`K` unramified in {lean}`L`, with a prime {lean}`Q₀` of
+{lean}`𝓞 L` above {lean}`v` and an arithmetic Frobenius $`\sigma \in \operatorname{Gal}(L/K)` at
+{lean}`Q₀`, the minimal period of $`\sigma \cdot \cdot` on a coset
+$`c \in \operatorname{Gal}(L/K) / \operatorname{Gal}(L/E)` equals the inertia degree over
+{lean}`𝓞 K` of the prime of {lean}`𝓞 E` below {lean}`c.out⁻¹ • Q₀`. -/
 private lemma minimalPeriod_smul_coset_eq_inertiaDeg
     {v : HeightOneSpectrum (𝓞 K)} (hv_unram : v ∉ TauCeti.NumberField.ramifiedSupport K L)
     (Q₀ : Ideal (𝓞 L)) [Q₀.IsMaximal] [Q₀.LiesOver v.asIdeal]
@@ -124,10 +142,11 @@ private lemma minimalPeriod_smul_coset_eq_inertiaDeg
   rw [← natCard_orbit_zpowers, horb, hc]
 
 omit [NumberField K] [NumberField E] [IsGalois E L] in
-/-- Given an arithmetic Frobenius `σ ∈ Gal(L/K)` at `Q₀` and a coset `c ∈ Gal(L/K) ⧸ Gal(L/E)`
-whose `σ`-orbit period equals the inertia degree of `(c.out⁻¹ • Q₀).under (𝓞 E)` over `𝓞 K`, the
-preimage in `Gal(L/E)` of `c.out⁻¹ * σ ^ minimalPeriod (σ • ·) c * c.out` is an arithmetic
-Frobenius over `𝓞 E` at `c.out⁻¹ • Q₀`. -/
+/-- Given an arithmetic Frobenius $`\sigma \in \operatorname{Gal}(L/K)` at {lean}`Q₀` and a coset
+$`c \in \operatorname{Gal}(L/K) / \operatorname{Gal}(L/E)` whose {lean}`σ`-orbit period equals the
+inertia degree of {lean}`(c.out⁻¹ • Q₀).under (𝓞 E)` over {lean}`𝓞 K`, the preimage in
+$`\operatorname{Gal}(L/E)` of {lean}`c.out⁻¹ * σ ^ Function.minimalPeriod (σ • ·) c * c.out` is an
+arithmetic Frobenius over {lean}`𝓞 E` at {lean}`c.out⁻¹ • Q₀`. -/
 private lemma isArithFrobAt_ofInjective_symm_out_conj_pow
     (Q₀ : Ideal (𝓞 L)) [Q₀.IsMaximal] {σ : Gal(L/K)} (hσ : IsArithFrobAt (𝓞 K) σ Q₀)
     (c : Gal(L/K) ⧸ (AlgEquiv.restrictScalarsHom K : Gal(L/E) →* Gal(L/K)).range)
@@ -147,8 +166,8 @@ private lemma isArithFrobAt_ofInjective_symm_out_conj_pow
   simpa [MulAut.conj_apply, mul_assoc] using
     (map_pow (MulAut.conj c.out⁻¹) σ (Function.minimalPeriod (σ • ·) c))
 
-/-- Single-place transfer identity at a finite place `v` of `K` unramified in `L` and a uniformizer
-`π ∈ K_vˣ`. -/
+/-- Single-place transfer identity at a finite place {lean}`v` of {lean}`K` unramified in {lean}`L`
+and a uniformizer $`\pi \in K_v^x`. -/
 private lemma globalArtinMap_ideleClassExtension_ofAdicCompletion_of_isUniformizer
     (ι : L →ₐ[K] SeparableClosure K) (ι' : L →ₐ[E] SeparableClosure E)
     {v : HeightOneSpectrum (𝓞 K)} (hv_unram : v ∉ TauCeti.NumberField.ramifiedSupport K L)
@@ -235,17 +254,20 @@ private lemma globalArtinMap_ideleClassExtension_ofAdicCompletion_of_isUniformiz
     HeightOneSpectrum.normalizedValuation_adicCompletionExtension_of_isUnramifiedAt v (e q).val,
     (isUniformizer_def π).1 hπ, toAdd_ofAdd, zpow_one, toMul_ofMul]
 
-/-- **Transfer functoriality of the global Artin map in the ground field.** Let `K ⊆ E ⊆ L` be
-number fields with `L/K` finite Galois, embedded in separable closures of `K` and of `E` by `ι` and
-`ι'`. Extending `c ∈ C_K` to `C_E` and taking its global Artin symbol in `Gal(L/E)^ab` gives the
-group-theoretic transfer (Verlagerung) of the global Artin symbol of `c` in `Gal(L/K)^ab` along
-`Gal(L/E) ↪ Gal(L/K)`:
+/-- *Transfer functoriality of the global Artin map in the ground field.* Let
+$`K \subseteq E \subseteq L` be number fields with $`L/K` finite Galois, embedded in separable
+closures of {lean}`K` and of {lean}`E` by {lean}`ι` and {lean}`ι'`. Extending $`c \in C_K` to $`C_E`
+and taking its global Artin symbol in $`\operatorname{Gal}(L/E)^{\mathrm{ab}}` gives the
+group-theoretic transfer (Verlagerung) of the global Artin symbol of {lean}`c` in
+$`\operatorname{Gal}(L/K)^{\mathrm{ab}}` along
+$`\operatorname{Gal}(L/E) \hookrightarrow \operatorname{Gal}(L/K)`:
 
-```text
+```
 Art_{L/E} (i_{E/K} c) = Ver (Art_{L/K} c).
 ```
 
-The instance `IsGalois E L` follows from `IsGalois K L` (`IsGalois.tower_top_of_isGalois`). -/
+The instance {lean}`IsGalois E L` follows from {lean}`IsGalois K L`
+({name}`IsGalois.tower_top_of_isGalois`). -/
 theorem globalArtinMap_ideleClassExtension (ι : L →ₐ[K] SeparableClosure K)
     (ι' : L →ₐ[E] SeparableClosure E) (c : IdeleClassGroup (𝓞 K) K) :
     globalArtinMap E L ι' (.ofMul (ideleClassExtension K E c)) =

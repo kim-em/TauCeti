@@ -13,56 +13,73 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Local.EulerCharacteristic.Sh
 public import TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
 import TauCeti.RepresentationTheory.Intertwining
 import TauCeti.RepresentationTheory.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tate's local Euler characteristic formula, prime-to-`ℓ` case
+# Tate's local Euler characteristic formula, prime-to-$`\mathcal{l}` case
 
-Let `F/ℚ_p` be finite, `ℓ` a prime, and `A` a finite smooth discrete `ZMod ℓ`-representation of
-`G_F` on which an open normal subgroup of index prime to `ℓ` acts trivially. This file proves
-Tate's formula `χ_F(A) = φ_F(A)` for such `A`
-(`localEulerCharacteristic_eq_localCardNorm_of_index_coprime`):
+Let $`F/\mathbb{Q}_p` be finite, $`\mathcal{l}` a prime, and $`A` a finite smooth discrete
+{forward_lean}`ZMod ℓ`-representation of $`G_F` on which an open normal subgroup of index prime to
+$`\mathcal{l}` acts trivially. This file proves Tate's formula $`\chi_F(A) = \varphi_F(A)` for such
+$`A`
+({forward (full := TauCeti.ClassFieldTheory.localEulerCharacteristic_eq_localCardNorm_of_index_coprime)}`localEulerCharacteristic_eq_localCardNorm_of_index_coprime`):
 
-```text
+```
 #H⁰(F, A) · #H²(F, A) / #H¹(F, A) = ‖#A‖_F.
 ```
 
 This is the case of the formula to which the modular Artin theorem and Shapiro's lemma reduce the
-general one (`localEulerCharacteristic_eq_localCardNorm_of_indFDRep`).
+general one
+({name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Local.EulerCharacteristic.ModularInduction")}`TauCeti.ClassFieldTheory.localEulerCharacteristic_eq_localCardNorm_of_indFDRep`).
 
-Shrink the subgroup to an open normal `W` that also fixes `μ_ℓ`, with index still prime to `ℓ`
-(`exists_openNormalSubgroup_le_muNRep_ρ_eq_self_of_coprime`), and write `A`, and `μ_ℓ` as `M`, as
-inflations of representations of `G = G_F ⧸ W`. Then, by the coprime index,
+Shrink the subgroup to an open normal $`W` that also fixes $`\mu_{\mathcal{l}}`, with index still
+prime to $`\mathcal{l}`
+({name (full := TauCeti.ClassFieldTheory.exists_openNormalSubgroup_le_muNRep_ρ_eq_self_of_coprime)}`exists_openNormalSubgroup_le_muNRep_ρ_eq_self_of_coprime`),
+and write $`A`, and $`\mu_{\mathcal{l}}` as $`M`, as inflations of representations of
+$`G = G_F / W`. Then, by the coprime index,
 
-* `dim H⁰(F, A) = dim Aᴳ` (`finrank_continuousCohomology_zero_fdGalRepOfQuotient`);
-* `dim H¹(F, A) = dim (H¹(W, 𝔽_ℓ) ⊗ A)ᴳ`
-  (`finrank_continuousCohomology_one_fdGalRepOfQuotient`);
-* `dim H²(F, A) = dim (M^∨ ⊗ A)ᴳ` (`finrank_continuousCohomology_two_fdGalRepOfQuotient`).
+* $`\dim H^0(F, A) = \dim A^G`
+  ({forward (full := TauCeti.ClassFieldTheory.finrank_continuousCohomology_zero_fdGalRepOfQuotient)}`finrank_continuousCohomology_zero_fdGalRepOfQuotient`);
+* $`\dim H^1(F, A) = \dim (H^1(W, \mathbb{F}_\ell) \otimes A)^G`
+  ({forward (full := TauCeti.ClassFieldTheory.finrank_continuousCohomology_one_fdGalRepOfQuotient)}`finrank_continuousCohomology_one_fdGalRepOfQuotient`);
+* $`\dim H^2(F, A) = \dim (M^\vee \otimes A)^G`
+  ({name (full := TauCeti.ClassFieldTheory.finrank_continuousCohomology_two_fdGalRepOfQuotient)}`finrank_continuousCohomology_two_fdGalRepOfQuotient`).
 
-Equivariant Kummer theory computes the middle term at the fixed field `L` of `W`:
-`dim (H¹(W, 𝔽_ℓ) ⊗ A)ᴳ = dim (M^∨ ⊗ A)ᴳ + dim Aᴳ + [ℓ = p] [F : ℚ_p] dim A`
-(`finrank_invariants_kummerH1FiniteRepresentation_tprod_of_isUnit` and
-`finrank_invariants_kummerH1FiniteRepresentation_tprod_of_finitePadicExtension`, stated for
-`Gal(L/F)` and read here through `G ≃* Gal(L/F)`). Comparing with `‖ℓ‖_F`, which is `1` for
-`ℓ ≠ p` and `p^{-[F : ℚ_p]}` for `ℓ = p`, gives `χ_F(A) = φ_F(A)`.
+Equivariant Kummer theory computes the middle term at the fixed field $`L` of $`W`:
+$`\dim (H^1(W, \mathbb{F}_\ell) \otimes A)^G = \dim (M^\vee \otimes A)^G + \dim A^G + [\ell = p]\,[F : \mathbb{Q}_p]\,\dim A`
+({name (full := TauCeti.finrank_invariants_kummerH1FiniteRepresentation_tprod_of_isUnit)}`finrank_invariants_kummerH1FiniteRepresentation_tprod_of_isUnit`
+and
+{name (full := TauCeti.finrank_invariants_kummerH1FiniteRepresentation_tprod_of_finitePadicExtension)}`finrank_invariants_kummerH1FiniteRepresentation_tprod_of_finitePadicExtension`,
+stated for $`\operatorname{Gal}(L/F)` and read here through $`G \simeq_* \operatorname{Gal}(L/F)`).
+Comparing with $`\|\mathcal{l}\|_F`, which is $`1` for $`\mathcal{l} \ne p` and
+$`p^{-[F : \mathbb{Q}_p]}` for $`\mathcal{l} = p`, gives $`\chi_F(A) = \varphi_F(A)`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.finrank_continuousCohomology_zero_fdGalRepOfQuotient`:
-  `dim H⁰(F, A) = dim Aᴳ` for an inflated representation.
-* `TauCeti.ClassFieldTheory.finrank_continuousCohomology_one_fdGalRepOfQuotient`:
-  `dim H¹(F, A) = dim (H¹(W, 𝔽_ℓ) ⊗ A)ᴳ` for an inflated representation, `W` of index prime to
-  `ℓ`.
-* `TauCeti.ClassFieldTheory.localEulerCharacteristic_eq_localCardNorm_of_index_coprime`:
-  `χ_F(A) = φ_F(A)` when an open normal subgroup of index prime to `ℓ` acts trivially on `A`.
+* {forward}`TauCeti.ClassFieldTheory.finrank_continuousCohomology_zero_fdGalRepOfQuotient`:
+  $`\dim H^0(F, A) = \dim A^G` for an inflated representation.
+* {forward}`TauCeti.ClassFieldTheory.finrank_continuousCohomology_one_fdGalRepOfQuotient`:
+  $`\dim H^1(F, A) = \dim (H^1(W, \mathbb{F}_\ell) \otimes A)^G` for an inflated representation,
+  $`W` of index prime to $`\mathcal{l}`.
+* {forward}`TauCeti.ClassFieldTheory.localEulerCharacteristic_eq_localCardNorm_of_index_coprime`:
+  $`\chi_F(A) = \varphi_F(A)` when an open normal subgroup of index prime to $`\mathcal{l}` acts
+  trivially on $`A`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., proof of (7.3.1).
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, proof of Theorem 2.8.
-* The statement and the outline of its proof are adapted from split 6 of the pull-request split
-  plan in `LOOKAHEAD.md` on the Tau Ceti lookahead branch
-  `lookahead/ClassFieldTheory/euler-characteristic-mixed` of `roed-math/TauCeti`, commit
-  `217e838c7c3ccfe5f1c3874537459b0527c37625`.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., proof of (7.3.1).
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, proof of Theorem 2.8.
+* The statement and the outline of its proof are adapted from split 6 of the pull-request split plan
+  in
+  [LOOKAHEAD.md](https://github.com/roed-math/TauCeti/blob/217e838c7c3ccfe5f1c3874537459b0527c37625/LOOKAHEAD.md)
+  on the Tau Ceti lookahead branch
+  [lookahead/ClassFieldTheory/euler-characteristic-mixed](https://github.com/roed-math/TauCeti/tree/lookahead/ClassFieldTheory/euler-characteristic-mixed)
+  of [roed-math/TauCeti](https://github.com/roed-math/TauCeti), commit
+  [217e838c7c3ccfe5f1c3874537459b0527c37625][commit-217e838].
+
+[commit-217e838]: https://github.com/roed-math/TauCeti/commit/217e838c7c3ccfe5f1c3874537459b0527c37625
 -/
 
 public section
@@ -87,8 +104,10 @@ variable {F : Type} [Field F] {L : Type} [Field L] [Algebra F L] [FiniteDimensio
   {W : OpenNormalSubgroup (Field.absoluteGaloisGroup F)}
   (hW : (absoluteGaloisGroupExtend F L σ).range = W.toSubgroup) (n : ℕ)
 
-/-- The finite-layer conjugation representation on `H¹(Gal(Fˢ/σ(L)), ℤ/n)`, read through
-`G_F ⧸ W ≃* Gal(L/F)`, is the conjugation representation on `H¹(W, ℤ/n)`. -/
+/-- The finite-layer conjugation representation on
+$`H^1(\operatorname{Gal}(F^s/\sigma(L)), \mathbb{Z}/n)`, read through
+$`G_F / W \simeq_* \operatorname{Gal}(L/F)`, is the conjugation representation on
+$`H^1(W, \mathbb{Z}/n)`. -/
 private def kummerH1FiniteRepresentationEquiv :
     Representation.Equiv ((kummerH1FiniteRepresentation σ n).comp
         (absoluteGaloisGroupExtendQuotientEquiv F L σ hW).toMonoidHom)
@@ -103,8 +122,9 @@ private def kummerH1FiniteRepresentationEquiv :
       h1ConjRepresentation_quotient_mk_apply, explicitConj1_apply_eq_smul]
     exact restrictSubgroupH1Equiv_smul σ n hW g x
 
-/-- The finite-layer roots-of-unity representation, read through `G_F ⧸ W ≃* Gal(L/F)`, is a
-representation `M` of `G_F ⧸ W` inflating to `μₙ`. -/
+/-- The finite-layer roots-of-unity representation, read through
+$`G_F / W \simeq_* \operatorname{Gal}(L/F)`, is a representation {lean}`M` of $`G_F / W` inflating
+to $`\mu_n`. -/
 private def kummerCoeffFiniteRepresentationEquiv (hn : IsUnit (n : F))
     {M : FDRep (ZMod n) (Field.absoluteGaloisGroup F ⧸ W.toSubgroup)}
     (e : (fdGalRepOfQuotient n F W).obj M ≅ muNRep n F) :
@@ -140,8 +160,8 @@ section Arithmetic
 variable (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [CharZero F] [ValuativeRel F]
   [TopologicalSpace F] [IsNonarchimedeanLocalField F] [FinitePadicExtension F p]
 
-/-- `χ_F = φ_F` from the dimension count `dim H¹ = dim H⁰ + dim H² + c dim A`, when
-`‖ℓ‖_F = ℓ⁻ᶜ`. -/
+/-- $`\chi_F = \varphi_F` from the dimension count $`\dim H^1 = \dim H^0 + \dim H^2 + c \dim A`,
+when $`\|\mathcal{l}\|_F = \mathcal{l}^{-c}`. -/
 private theorem localEulerCharacteristic_eq_localCardNorm_of_finrank {ℓ : ℕ} [Fact ℓ.Prime]
     (A : GalRep ℓ F) [Finite A.V] [Fact (IsSmoothDiscrete (ZMod ℓ) A)] (c : ℕ)
     (hc : padicNorm p ℓ ^ Module.finrank ℚ_[p] F = ((ℓ : ℚ) ^ c)⁻¹)
@@ -176,9 +196,9 @@ section Inflation
 
 variable {F : Type} [Field F] {W : OpenNormalSubgroup (Field.absoluteGaloisGroup F)} {ℓ : ℕ}
 
-/-- **`dim H⁰(F, A) = dim Aᴳ` for an inflated representation**: `H⁰` is the module of invariants
-(`ContinuousCohomology.zeroIso`), and an element is fixed by `G_F` exactly when it is fixed by
-its quotient `G = G_F ⧸ W`. -/
+/-- *$`\dim H^0(F, A) = \dim A^G` for an inflated representation*: $`H^0` is the module of
+invariants ({name}`ContinuousCohomology.zeroIso`), and an element is fixed by $`G_F` exactly when it
+is fixed by its quotient $`G = G_F / W`. -/
 theorem finrank_continuousCohomology_zero_fdGalRepOfQuotient [Fact ℓ.Prime]
     (A : FDRep (ZMod ℓ) (Field.absoluteGaloisGroup F ⧸ W.toSubgroup)) :
     finrank (ZMod ℓ) (continuousCohomology 0 ((fdGalRepOfQuotient ℓ F W).obj A)) =
@@ -206,10 +226,11 @@ theorem finrank_continuousCohomology_zero_fdGalRepOfQuotient [Fact ℓ.Prime]
     Nat.card_zmod] at hcard
   exact Nat.pow_right_injective (Fact.out : ℓ.Prime).two_le hcard
 
-/-- **`dim H¹(F, A) = dim (H¹(W, 𝔽_ℓ) ⊗ A)ᴳ` for an inflated representation**, when the index of
-`W` is prime to `ℓ`: restriction to `W` identifies `H¹(F, A)` with the `G`-invariants of
-`H¹(W, A) = H¹(W, 𝔽_ℓ) ⊗ A` (`finrank_H1_eq_finrank_representationInvariants`), `G = G_F ⧸ W`
-acting on `H¹(W, 𝔽_ℓ)` by conjugation. -/
+/-- *$`\dim H^1(F, A) = \dim (H^1(W, \mathbb{F}_\ell) \otimes A)^G` for an inflated representation*,
+when the index of {lean}`W` is prime to {lean}`ℓ`: restriction to {lean}`W` identifies $`H^1(F, A)`
+with the $`G`-invariants of $`H^1(W, A) = H^1(W, \mathbb{F}_{\mathcal{l}}) \otimes A`
+({name}`finrank_H1_eq_finrank_representationInvariants`), $`G = G_F / W` acting on
+$`H^1(W, \mathbb{F}_{\mathcal{l}})` by conjugation. -/
 theorem finrank_continuousCohomology_one_fdGalRepOfQuotient [Fact ℓ.Prime]
     (hW : W.toSubgroup.index.Coprime ℓ)
     (A : FDRep (ZMod ℓ) (Field.absoluteGaloisGroup F ⧸ W.toSubgroup)) :
@@ -252,8 +273,9 @@ variable {F : Type} [Field F] {L : Type} [Field L] [Algebra F L] [FiniteDimensio
   (hℓ : IsUnit (ℓ : F)) {M : FDRep (ZMod ℓ) (Field.absoluteGaloisGroup F ⧸ W.toSubgroup)}
   (e : (fdGalRepOfQuotient ℓ F W).obj M ≅ muNRep ℓ F)
 
-/-- A count of first-cohomology invariants at the finite Galois layer `Gal(L/F)` gives the same
-count for the quotient `G_F ⧸ W`, through `G_F ⧸ W ≃* Gal(L/F)`. -/
+/-- A count of first-cohomology invariants at the finite Galois layer $`\operatorname{Gal}(L/F)`
+gives the same count for the quotient $`G_F / W`, through
+$`G_F / W \simeq_* \operatorname{Gal}(L/F)`. -/
 private theorem finrank_invariants_h1ConjRepresentation_tprod_of_forall (c : ℕ)
     (h : ∀ A' : FDRep (ZMod ℓ) Gal(L/F),
       finrank (ZMod ℓ) (Representation.invariants
@@ -298,8 +320,8 @@ section Main
 variable (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [CharZero F] [ValuativeRel F]
   [TopologicalSpace F] [IsNonarchimedeanLocalField F] [FinitePadicExtension F p]
 
-/-- `χ_F = φ_F` for the inflation of a representation of `G_F ⧸ W`, when `W` has index prime to
-`ℓ` and fixes `μ_ℓ`. -/
+/-- $`\chi_F = \varphi_F` for the inflation of a representation of $`G_F / W`, when {lean}`W` has
+index prime to {lean}`ℓ` and fixes $`\mu_{\mathcal{l}}`. -/
 private theorem localEulerCharacteristic_fdGalRepOfQuotient_eq_localCardNorm {ℓ : ℕ}
     [Fact ℓ.Prime] {W : OpenNormalSubgroup (Field.absoluteGaloisGroup F)}
     (hW : W.toSubgroup.index.Coprime ℓ)
@@ -365,10 +387,10 @@ private theorem localEulerCharacteristic_fdGalRepOfQuotient_eq_localCardNorm {�
     rw [h0, h1, h2, hk, hdim]
     ring
 
-/-- **Tate's local Euler characteristic formula, prime-to-`ℓ` case.** Let `F/ℚ_p` be finite and
-`ℓ` a prime. If an open normal subgroup of `G_F` of index prime to `ℓ` acts trivially on a finite
-smooth discrete `ZMod ℓ`-representation `A`, then `χ_F(A) = φ_F(A)`, that is
-`#H⁰(F, A) · #H²(F, A) / #H¹(F, A) = ‖#A‖_F`. -/
+/-- *Tate's local Euler characteristic formula, prime-to-{lean}`ℓ` case.* Let $`F/\mathbb{Q}_p` be
+finite and {lean}`ℓ` a prime. If an open normal subgroup of $`G_F` of index prime to {lean}`ℓ` acts
+trivially on a finite smooth discrete {lean}`ZMod ℓ`-representation {lean}`A`, then
+$`\chi_F(A) = \varphi_F(A)`, that is $`\#H^0(F, A) \cdot \#H^2(F, A) / \#H^1(F, A) = \|\#A\|_F`. -/
 theorem localEulerCharacteristic_eq_localCardNorm_of_index_coprime {ℓ : ℕ} [Fact ℓ.Prime]
     (A : GalRep ℓ F) [Finite A.V] [Fact (IsSmoothDiscrete (ZMod ℓ) A)]
     (N : OpenNormalSubgroup (Field.absoluteGaloisGroup F)) (hN : N.toSubgroup.index.Coprime ℓ)

@@ -15,24 +15,26 @@ import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.LocalGlobal.FullLocalDegree
 
+set_option doc.verso true
+
 /-!
 # Division algebras split at infinity
 
-Prescribing opposite invariants of order `a` at two finite places gives a central division
-algebra of degree `a` split at every infinite place. Such algebras give inner forms of
+Prescribing opposite invariants of order $`a` at two finite places gives a central division
+algebra of degree $`a` split at every infinite place. Such algebras give inner forms of
 the special linear group with the same archimedean factors as the split group.
 
 The finite-place argument uses the local-degree criterion from
-`TauCeti.ClassFieldTheory.brBaseChange_eq_zero_of_dvd_finrank_adicCompletion`.
-The criterion `TauCeti.ClassFieldTheory.brBaseChange_brauerGroupEquivBr_mk_eq_zero_iff`
+{name}`TauCeti.ClassFieldTheory.brBaseChange_eq_zero_of_dvd_finrank_adicCompletion`.
+The criterion {name}`TauCeti.ClassFieldTheory.brBaseChange_brauerGroupEquivBr_mk_eq_zero_iff`
 concerns finite separable extensions. To deduce splitting over a real completion, we find a finite
 splitting field inside it, with full local degree at the support of the prescribed invariants.
 
 ## References
 
-* A. Borel, *Cohomologie de SLₙ et valeurs de fonctions zêta aux points entiers* (1977),
+* A. Borel, _Cohomologie de SLₙ et valeurs de fonctions zêta aux points entiers_ (1977),
   Lemma 2.2.
-* B. Poonen, *Rational Points on Varieties* (2017), Theorem 1.5.36.
+* B. Poonen, _Rational Points on Varieties_ (2017), Theorem 1.5.36.
 -/
 
 public section
@@ -69,7 +71,7 @@ theorem isSplittingField_of_forall_infiniteInvAt_eq_zero
       IsAlgClosed.of_ringEquiv ℂ _ (InfinitePlace.Completion.ringEquivComplexOfIsComplex hw).symm
     exact Algebra.isSplittingField_of_isSepClosed K D _
 
-/-- A zero-sum family of finite invariants supported on `S` is realized by a central division
+/-- A zero-sum family of finite invariants supported on {lean}`S` is realized by a central division
 algebra split at infinity. Its degree is the least common multiple of their orders. -/
 theorem exists_divisionAlgebra_of_sum_eq_zero (S : Finset (HeightOneSpectrum (𝓞 K)))
     (f : HeightOneSpectrum (𝓞 K) → AddCircle (1 : ℚ)) (hS : ∀ v ∉ S, f v = 0)
@@ -128,9 +130,9 @@ private theorem exists_divisionAlgebra_split_at_infinity_of_type
 
 universe u
 
-/-- **Division algebras split at infinity in every positive degree** (Borel, Lemma 2.2).
-For every number field `K` and every `a ≥ 1` there is a central division algebra of dimension
-`a²` over `K` split by each archimedean completion, real or complex. -/
+/-- *Division algebras split at infinity in every positive degree* (Borel, Lemma 2.2). For every
+number field {lean}`K` and every $`a \ge 1` there is a central division algebra of dimension $`a^2`
+over {lean}`K` split by each archimedean completion, real or complex. -/
 theorem exists_divisionAlgebra_split_at_infinity (K : Type u) [Field K] [NumberField K]
     (a : ℕ) (ha : 1 ≤ a) :
     ∃ (D : Type u) (_ : DivisionRing D) (_ : Algebra K D) (_ : Algebra.IsCentral K D)

@@ -10,38 +10,43 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.DiscreteGr
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.AllDegreeColimit
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.RestrictScalars
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The third cohomology of a class formation vanishes
 
-For a class formation with module `A` on a profinite group `G`, Tate's theorem
-`TauCeti.ClassFieldTheory.ClassFormation.tateIso` at degree `1` identifies the third cohomology of
-every finite normal layer `V ◁ U` with the first cohomology of its Galois group in trivial integral
-coefficients,
+For a class formation with module $`A` on a profinite group $`G`, Tate's theorem
+{name}`TauCeti.ClassFieldTheory.ClassFormation.tateIso` at degree $`1` identifies the third
+cohomology of every finite normal layer $`V \triangleleft U` with the first cohomology of its Galois
+group in trivial integral coefficients,
 
-```text
+```
 H³(U ⧸ V, A^V) ≅ H-hat^3(U ⧸ V, A^V) ≅ H-hat^1(U ⧸ V, ℤ) = Hom(U ⧸ V, ℤ) = 0,
 ```
 
-which vanishes because the Galois group is finite (`ClassFormation.subsingleton_H3`). Continuous
-cohomology being the colimit of the cohomology of the finite quotients `G ⧸ V`, each of which is
-the cohomology of the layer `V ◁ G`, the continuous third cohomology `H³(G, A)` vanishes as well
-(`ClassFormation.subsingleton_continuousCohomology_three`). For the local class formation this is
-the vanishing of `H³(G_K, (Kˢ)ˣ)`, the input to the cohomological dimension of the absolute Galois
-group of a local field.
+which vanishes because the Galois group is finite
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.subsingleton_H3)}`ClassFormation.subsingleton_H3`).
+Continuous cohomology being the colimit of the cohomology of the finite quotients $`G / V`, each of
+which is the cohomology of the layer $`V \triangleleft G`, the continuous third cohomology
+$`H^3(G, A)` vanishes as well
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.subsingleton_continuousCohomology_three)}`ClassFormation.subsingleton_continuousCohomology_three`).
+For the local class formation this is the vanishing of $`H^3(G_K, (K^s)^x)`, the input to the
+cohomological dimension of the absolute Galois group of a local field.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.ClassFormation.subsingleton_H3`: `H³` of every layer of a class
-  formation vanishes.
-* `TauCeti.ClassFieldTheory.ClassFormation.subsingleton_continuousCohomology_three`: the continuous
-  `H³(G, A)` of the module of a class formation vanishes.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.subsingleton_H3`: $`H^3` of every layer of a
+  class formation vanishes.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.subsingleton_continuousCohomology_three`: the
+  continuous $`H^3(G, A)` of the module of a class formation vanishes.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §4.
-* J.-P. Serre, *Local Fields*, Chapter XI, §3, and *Galois Cohomology*, Ch. II, §5.3.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (7.1.8).
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §4.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3, and _Galois Cohomology_, Ch. II, §5.3.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (7.1.8).
 -/
 
 public section
@@ -63,7 +68,8 @@ section Level
 
 variable (V : OpenNormalSubgroup G)
 
-/-- The level of an open normal subgroup `V` is the subgroup of the module fixed by `V`. -/
+/-- The level of an open normal subgroup {lean}`V` is the subgroup of the module fixed by {lean}`V`.
+-/
 private theorem toAddSubgroup_level :
     (F.level V.toOpenSubgroup).toAddSubgroup =
       FixedPoints.addSubgroup V.toSubgroup F.module.V := by
@@ -72,22 +78,24 @@ private theorem toAddSubgroup_level :
     Subtype.forall]
   rfl
 
-/-- The coefficient module of the layer `V ◁ G` is the subgroup of the module fixed by `V`. -/
+/-- The coefficient module of the layer $`V \triangleleft G` is the subgroup of the module fixed by
+{lean}`V`. -/
 private def ofOpenNormalRepEquiv :
     ((NormalLayer.ofOpenNormal V).rep F).V ≃ₗ[ℤ] FixedPoints.addSubgroup V.toSubgroup F.module.V :=
   (LinearEquiv.ofEq _ _ (congrArg F.level (NormalLayer.top_ofOpenNormal V))).trans
     (AddEquiv.addSubgroupCongr (toAddSubgroup_level V)).toIntLinearEquiv
 
-/-- `ofOpenNormalRepEquiv` moves no element of the module. -/
+/-- {name}`ofOpenNormalRepEquiv` moves no element of the module. -/
 private theorem ofOpenNormalRepEquiv_apply_coe (x : ((NormalLayer.ofOpenNormal V).rep F).V) :
     ((ofOpenNormalRepEquiv V x : FixedPoints.addSubgroup V.toSubgroup F.module.V) : F.module.V) =
       ((x : F.level (NormalLayer.ofOpenNormal V).top) : F.toRep.V) := by
   rw [ofOpenNormalRepEquiv, LinearEquiv.trans_apply, AddEquiv.coe_toIntLinearEquiv,
     AddEquiv.addSubgroupCongr_apply, LinearEquiv.coe_ofEq_apply]
 
-/-- **The cohomology of the layer `V ◁ G` is that of the finite level `V`**: Mathlib's
-`Hⁿ(G ⧸ V, A^V)` of the layer, carried along `NormalLayer.galOfOpenNormalEquiv`, is the group
-cohomology of the fixed points of `V` as a module for the finite quotient `G ⧸ V`. -/
+/-- *The cohomology of the layer $`V \triangleleft G` is that of the finite level {lean}`V`*:
+Mathlib's $`H^n(G / V, A^V)` of the layer, carried along {name}`NormalLayer.galOfOpenNormalEquiv`,
+is the group cohomology of the fixed points of {lean}`V` as a module for the finite quotient
+$`G / V`. -/
 private def layerGroupCohomologyIso (n : ℕ) :
     (NormalLayer.ofOpenNormal V).H F n ≅
       groupCohomology (Rep.ofDistribMulAction ℤ (G ⧸ V.toSubgroup)
@@ -104,9 +112,10 @@ end Level
 
 namespace ClassFormation
 
-/-- **The third cohomology of every layer of a class formation vanishes.** Tate's isomorphism at
-degree `1` identifies `H-hat^3(U ⧸ V, A^V)`, which is `H³(U ⧸ V, A^V)`, with
-`H-hat^1(U ⧸ V, ℤ) = Hom(U ⧸ V, ℤ)`, which is zero because `U ⧸ V` is finite. -/
+/-- *The third cohomology of every layer of a class formation vanishes.* Tate's isomorphism at
+degree $`1` identifies $`\hat{H}^3(U / V, A^V)`, which is $`H^3(U / V, A^V)`, with
+$`\hat{H}^1(U / V, \mathbb{Z}) = \operatorname{Hom}(U / V, \mathbb{Z})`, which is zero because
+$`U / V` is finite. -/
 theorem subsingleton_H3 (cf : ClassFormation F) (L : NormalLayer G) : Subsingleton (L.H F 3) := by
   have : Subsingleton (L.TrivialTateH 1) :=
     ModuleCat.subsingleton_of_isZero <|
@@ -116,9 +125,10 @@ theorem subsingleton_H3 (cf : ClassFormation F) (L : NormalLayer G) : Subsinglet
   have : Subsingleton (L.TateH F (3 : ℕ)) := this
   exact (L.tateHIsoH F 3).toLinearEquiv.symm.injective.subsingleton
 
-/-- **The continuous third cohomology of a class formation vanishes**: `H³(G, A) = 0` for the
-module `A` of a class formation on `G`. Every class is inflated from a finite quotient `G ⧸ V`,
-whose third cohomology is that of the layer `V ◁ G`, zero by `subsingleton_H3`. -/
+/-- *The continuous third cohomology of a class formation vanishes*: $`H^3(G, A) = 0` for the module
+$`A` of a class formation on {lean}`G`. Every class is inflated from a finite quotient $`G / V`,
+whose third cohomology is that of the layer $`V \triangleleft G`, zero by {name}`subsingleton_H3`.
+-/
 theorem subsingleton_continuousCohomology_three (cf : ClassFormation F) :
     Subsingleton (continuousCohomology 3 F.module) := by
   have := F.smooth.discreteTopology

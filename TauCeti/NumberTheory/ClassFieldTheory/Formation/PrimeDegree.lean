@@ -9,51 +9,61 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Restriction
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.PrimeIndex
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.HerbrandQuotient
 import TauCeti.RepresentationTheory.Homological.TateCohomology.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `H¹ = 0` and `#H² ∣ [U : V]` from the layers of prime degree
+# $`H^1 = 0` and $`\#H^2 \mid [U : V]` from the layers of prime degree
 
-Let `F` be a formation on a profinite group `G` and `V ◁ U` a finite normal layer, `K/F` in field
-notation. This file proves that the vanishing of `H¹(U/V, A^V)` and the divisibility
-`#H²(U/V, A^V) ∣ [U : V]` follow from the same two statements for the layers `V' ◁ U'` of prime
-degree with `U' ≤ U` and `V ≤ V'`, the cyclic extensions of prime degree inside `K/F`
-(`NormalLayer.subsingleton_h1_of_prime_degree`,
-`NormalLayer.natCard_H2_dvd_degree_of_prime_degree`).
+Let $`F` be a formation on a profinite group $`G` and $`V \trianglelefteq U` a finite normal layer,
+$`K/F` in field notation. This file proves that the vanishing of $`H^1(U/V, A^V)` and the
+divisibility $`\#H^2(U/V, A^V) \mid [U : V]` follow from the same two statements for the layers
+$`V' \trianglelefteq U'` of prime degree with $`U' \le U` and $`V \le V'`, the cyclic extensions of
+prime degree inside $`K/F`
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.subsingleton_h1_of_prime_degree)}`NormalLayer.subsingleton_h1_of_prime_degree`,
+{forward (full := TauCeti.ClassFieldTheory.NormalLayer.natCard_H2_dvd_degree_of_prime_degree)}`NormalLayer.natCard_H2_dvd_degree_of_prime_degree`).
 This is the generic finite-group reduction
-`TauCeti.groupCohomology.isZero_groupCohomology_one_of_prime_index`, read on the formation: the
-subquotient `H/N` of the Galois group `U/V` given by a subgroup `H` and a normal subgroup `N` of `H`
-is the Galois group of the layer cut out by the preimages of `N` and `H`, and its action on the
-invariants `(A^V)^N` is the coefficient module of that layer.
+{name}`TauCeti.groupCohomology.isZero_groupCohomology_one_of_prime_index`, read on the formation:
+the subquotient $`H/N` of the Galois group $`U/V` given by a subgroup $`H` and a normal subgroup
+$`N` of $`H` is the Galois group of the layer cut out by the preimages of $`N` and $`H`, and its
+action on the invariants $`(A^V)^N` is the coefficient module of that layer.
 
 For a cyclic layer the two statements are equivalent to numerical ones. If the Herbrand quotient
-`h(A^V)` of a layer is its degree `n`, then its norm quotient `A^U / N(A^V)` has at least
-`n` elements (`NormalLayer.degree_le_natCard_normQuotient_of_herbrandQuotient_eq`); if moreover the
-order of the norm quotient divides `n`, then `H¹` vanishes and `H²` has exactly `n` elements
-(`NormalLayer.subsingleton_h1_of_herbrandQuotient_eq_of_natCard_normQuotient_dvd`,
-`NormalLayer.natCard_H2_eq_degree_of_herbrandQuotient_eq_of_natCard_normQuotient_dvd`). Together:
-if every layer of prime degree inside `K/F` has Herbrand quotient its degree and a norm quotient
-whose order divides its degree, then `H¹(U/V, A^V) = 0` and `#H²(U/V, A^V) ∣ [U : V]`
-(`NormalLayer.subsingleton_h1_of_herbrandQuotient_of_prime_degree`,
-`NormalLayer.natCard_H2_dvd_degree_of_herbrandQuotient_of_prime_degree`).
+$`h(A^V)` of a layer is its degree $`n`, then its norm quotient $`A^U / N(A^V)` has at least $`n`
+elements
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.degree_le_natCard_normQuotient_of_herbrandQuotient_eq)}`NormalLayer.degree_le_natCard_normQuotient_of_herbrandQuotient_eq`);
+if moreover the order of the norm quotient divides $`n`, then $`H^1` vanishes and $`H^2` has exactly
+$`n` elements
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.subsingleton_h1_of_herbrandQuotient_eq_of_natCard_normQuotient_dvd)}`NormalLayer.subsingleton_h1_of_herbrandQuotient_eq_of_natCard_normQuotient_dvd`,
+{forward (full := TauCeti.ClassFieldTheory.NormalLayer.natCard_H2_eq_degree_of_herbrandQuotient_eq_of_natCard_normQuotient_dvd)}`NormalLayer.natCard_H2_eq_degree_of_herbrandQuotient_eq_of_natCard_normQuotient_dvd`).
+Together: if every layer of prime degree inside $`K/F` has Herbrand quotient its degree and a norm
+quotient whose order divides its degree, then $`H^1(U/V, A^V) = 0` and
+$`\#H^2(U/V, A^V) \mid [U : V]`
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.subsingleton_h1_of_herbrandQuotient_of_prime_degree)}`NormalLayer.subsingleton_h1_of_herbrandQuotient_of_prime_degree`,
+{forward (full := TauCeti.ClassFieldTheory.NormalLayer.natCard_H2_dvd_degree_of_herbrandQuotient_of_prime_degree)}`NormalLayer.natCard_H2_dvd_degree_of_herbrandQuotient_of_prime_degree`).
 
 For the idele classes of a number field these hypotheses are the two fundamental inequalities for
-cyclic extensions of prime degree, `h(C_L) = [L : K]` and `[C_K : N_{L/K} C_L] ∣ [L : K]`, and the
-conclusions are the vanishing of `H¹(Gal(L/K), C_L)` and the second inequality in its
-cohomological form `#H²(Gal(L/K), C_L) ∣ [L : K]` for every finite Galois extension `L/K`.
+cyclic extensions of prime degree, $`h(C_L) = [L : K]` and $`[C_K : N_{L/K} C_L] \mid [L : K]`, and
+the conclusions are the vanishing of $`H^1(\operatorname{Gal}(L/K), C_L)` and the second inequality
+in its cohomological form $`\#H^2(\operatorname{Gal}(L/K), C_L) \mid [L : K]` for every finite
+Galois extension $`L/K`.
 
 ## Main statements
 
-* `TauCeti.ClassFieldTheory.NormalLayer.subsingleton_h1_of_prime_degree` and
-  `natCard_H2_dvd_degree_of_prime_degree`: the reduction to layers of prime degree.
-* `TauCeti.ClassFieldTheory.NormalLayer.degree_le_natCard_normQuotient_of_herbrandQuotient_eq`:
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.subsingleton_h1_of_prime_degree` and
+  {forward (full := TauCeti.ClassFieldTheory.NormalLayer.natCard_H2_dvd_degree_of_prime_degree)}`natCard_H2_dvd_degree_of_prime_degree`:
+  the reduction to layers of prime degree.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.degree_le_natCard_normQuotient_of_herbrandQuotient_eq`:
   the first inequality for a layer from its Herbrand quotient.
-* `TauCeti.ClassFieldTheory.NormalLayer.subsingleton_h1_of_herbrandQuotient_of_prime_degree` and
-  `natCard_H2_dvd_degree_of_herbrandQuotient_of_prime_degree`: the reduction in the numerical form
-  of the two inequalities.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.subsingleton_h1_of_herbrandQuotient_of_prime_degree`
+  and
+  {forward (full := TauCeti.ClassFieldTheory.NormalLayer.natCard_H2_dvd_degree_of_herbrandQuotient_of_prime_degree)}`natCard_H2_dvd_degree_of_herbrandQuotient_of_prime_degree`:
+  the reduction in the numerical form of the two inequalities.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, §§4–5 (the two inequalities and the
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, §§4–5 (the two inequalities and the
   proof of Theorem 5.1), and Chapter II, §3 (the Herbrand quotient).
 -/
 
@@ -75,8 +85,9 @@ section Subquotient
 
 variable (L : NormalLayer G) {H : Type} [Group H] (f : H →* L.Gal) (N : Subgroup H) [N.Normal]
 
-/-- The layer of the subquotient `H/N` of the Galois group, for `f : H →* U/V`: its ground and
-top subgroups are the preimages in `U` of the images of `H` and of `N`. -/
+/-- The layer of the subquotient $`H/N` of the Galois group, for a group homomorphism $`f` from $`H`
+to $`U/V`: its ground and top subgroups are the preimages in $`U` of the images of {name}`H` and of
+{lean}`N`. -/
 private def subquotientLayer : NormalLayer G where
   ground := ⟨L.subgroupGround f.range,
     Subgroup.isOpen_mono (L.top_le_subgroupGround _) L.top.isOpen⟩
@@ -110,8 +121,8 @@ private theorem le_subquotientLayer_top : L.top ≤ (L.subquotientLayer f N).top
 
 variable {f}
 
-/-- The homomorphism from the ground subgroup of the layer of `H/N` onto `H/N`: an element is sent
-to the class of the element of `H` whose image is its class in `U/V`. -/
+/-- The homomorphism from the ground subgroup of the layer of $`H/N` onto $`H/N`: an element is sent
+to the class of the element of {name}`H` whose image is its class in $`U/V`. -/
 private def subquotientGroundHom (hf : Function.Injective f) :
     (L.subquotientLayer f N).ground →* H ⧸ N :=
   (QuotientGroup.mk' N).comp <| (MonoidHom.ofInjective hf).symm.toMonoidHom.comp <|
@@ -149,7 +160,8 @@ private theorem ker_subquotientGroundHom (hf : Function.Injective f) :
   · rintro ⟨_, n, hn, hfn⟩
     rwa [← hf (hfn.trans hfh.symm)]
 
-/-- **The Galois group of the layer of `H/N` is `H/N`**, for an injective `f : H →* U/V`. -/
+/-- *The Galois group of the layer of $`H/N` is $`H/N`*, for an injective a group homomorphism $`f`
+from $`H` to $`U/V`. -/
 private def subquotientGalEquiv (hf : Function.Injective f) :
     (L.subquotientLayer f N).Gal ≃* H ⧸ N :=
   (QuotientGroup.quotientMulEquivOfEq (L.ker_subquotientGroundHom N hf).symm).trans
@@ -167,8 +179,9 @@ private theorem degree_subquotientLayer (hf : Function.Injective f) :
 
 variable (F : Formation G)
 
-/-- The coefficient module of the layer of `H/N` is the module `(A^V)^N` of invariants of `N`:
-both are the elements of the ambient module fixed by the preimage of `N` in `U`. -/
+/-- The coefficient module of the layer of $`H/N` is the module $`(A^V)^N` of invariants of
+{lean}`N`: both are the elements of the ambient module fixed by the preimage of {lean}`N` in $`U`.
+-/
 private def subquotientCoeffEquiv :
     F.level (L.subquotientLayer f N).top ≃ₗ[ℤ]
       ((Rep.res f (L.rep F)).quotientToInvariants N).V where
@@ -194,8 +207,8 @@ private def subquotientCoeffEquiv :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- **The cohomology of the layer of `H/N` is the cohomology of `H/N` with coefficients in
-`(A^V)^N`**, for an injective `f : H →* U/V`. -/
+/-- *The cohomology of the layer of $`H/N` is the cohomology of $`H/N` with coefficients in
+$`(A^V)^N`*, for an injective a group homomorphism $`f` from $`H` to $`U/V`. -/
 private def subquotientCohomologyIso (hf : Function.Injective f) (n : ℕ) :
     (L.subquotientLayer f N).H F n ≅
       groupCohomology ((Rep.res f (L.rep F)).quotientToInvariants N) n :=
@@ -220,9 +233,9 @@ end Subquotient
 
 variable (F : Formation G) (L : NormalLayer G)
 
-/-- **`H¹` of a layer vanishes if it vanishes on the layers of prime degree inside it.** If
-`H¹(U'/V', A^{V'}) = 0` for every layer `V' ◁ U'` of prime degree with `U' ≤ U` and `V ≤ V'`, then
-`H¹(U/V, A^V) = 0`. -/
+/-- *$`H^1` of a layer vanishes if it vanishes on the layers of prime degree inside it.* If
+$`H^1(U'/V', A^{V'}) = 0` for every layer $`V' \trianglelefteq U'` of prime degree with $`U' \le U`
+and $`V \le V'`, then $`H^1(U/V, A^V) = 0`. -/
 theorem subsingleton_h1_of_prime_degree
     (h1 : ∀ L' : NormalLayer G, L'.ground ≤ L.ground → L.top ≤ L'.top → L'.degree.Prime →
       Subsingleton (L'.H F 1)) :
@@ -234,9 +247,10 @@ theorem subsingleton_h1_of_prime_degree
           ((L.degree_subquotientLayer N hf).symm ▸ hN)
         (ModuleCat.isZero_of_subsingleton _).of_iso (L.subquotientCohomologyIso N F hf 1).symm
 
-/-- **The order of `H²` of a layer divides its degree if it does on the layers of prime degree
-inside it.** If, for every layer `V' ◁ U'` of prime degree with `U' ≤ U` and `V ≤ V'`,
-`H¹(U'/V', A^{V'}) = 0` and `#H²(U'/V', A^{V'}) ∣ [U' : V']`, then `#H²(U/V, A^V) ∣ [U : V]`. -/
+/-- *The order of $`H^2` of a layer divides its degree if it does on the layers of prime degree
+inside it.* If, for every layer $`V' \trianglelefteq U'` of prime degree with $`U' \le U` and
+$`V \le V'`, $`H^1(U'/V', A^{V'}) = 0` and $`\#H^2(U'/V', A^{V'}) \mid [U' : V']`, then
+$`\#H^2(U/V, A^V) \mid [U : V]`. -/
 theorem natCard_H2_dvd_degree_of_prime_degree
     (h1 : ∀ L' : NormalLayer G, L'.ground ≤ L.ground → L.top ≤ L'.top → L'.degree.Prime →
       Subsingleton (L'.H F 1))
@@ -261,15 +275,15 @@ section Cyclic
 variable [IsCyclic L.Gal]
 
 /-- The norm quotient of a cyclic layer has as many elements as its second cohomology:
-`A^U / N(A^V) ≃ \hat{H}^0 ≅ \hat{H}^2 ≅ H²`. -/
+$`A^U / N(A^V) \simeq \hat{H}^0 \cong \hat{H}^2 \cong H^2`. -/
 theorem natCard_normQuotient_eq_natCard_H2 :
     Nat.card (L.NormQuotient F) = Nat.card (L.H F 2) :=
   (Nat.card_congr (L.tateHZeroEquivNormQuotient F).toEquiv).symm.trans <|
     (Rep.FiniteCyclicGroup.natCard_tateCohomology_eq_of_modEq (L.rep F) 0 2 rfl).trans <|
       Nat.card_congr (L.tateHIsoH F 2).toLinearEquiv.toEquiv
 
-/-- In a cyclic layer whose Herbrand quotient is its degree, `#H² = [U : V] · #H¹`, and both groups
-are finite. -/
+/-- In a cyclic layer whose Herbrand quotient is its degree, $`\#H^2 = [U : V] \cdot \#H^1`, and
+both groups are finite. -/
 private theorem natCard_H2_eq_degree_mul_of_herbrandQuotient_eq
     (h : TateCohomology.herbrandQuotient (L.rep F) = L.degree) :
     Nat.card (L.H F 2) = L.degree * Nat.card (L.H F 1) ∧ Nat.card (L.H F 1) ≠ 0 := by
@@ -285,8 +299,8 @@ private theorem natCard_H2_eq_degree_mul_of_herbrandQuotient_eq
   exact ⟨by exact_mod_cast h', h1⟩
 
 omit [IsCyclic L.Gal] in
-/-- **The first inequality from the Herbrand quotient.** If the Herbrand quotient `h(A^V)` of a
-layer is its degree, then its norm quotient `A^U / N(A^V)` has at least `[U : V]` elements.
+/-- *The first inequality from the Herbrand quotient.* If the Herbrand quotient $`h(A^V)` of a
+layer is its degree, then its norm quotient $`A^U / N(A^V)` has at least $`[U : V]` elements.
 -/
 theorem degree_le_natCard_normQuotient_of_herbrandQuotient_eq
     (h : TateCohomology.herbrandQuotient (L.rep F) = L.degree) :
@@ -303,8 +317,8 @@ theorem degree_le_natCard_normQuotient_of_herbrandQuotient_eq
     exact_mod_cast h
   exact h0 ▸ Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero h1)
 
-/-- **`H¹` of a cyclic layer from the two inequalities.** If the Herbrand quotient of a cyclic layer
-is its degree and the order of its norm quotient divides its degree, then `H¹(U/V, A^V) = 0`. -/
+/-- *$`H^1` of a cyclic layer from the two inequalities.* If the Herbrand quotient of a cyclic layer
+is its degree and the order of its norm quotient divides its degree, then $`H^1(U/V, A^V) = 0`. -/
 theorem subsingleton_h1_of_herbrandQuotient_eq_of_natCard_normQuotient_dvd
     (h : TateCohomology.herbrandQuotient (L.rep F) = L.degree)
     (hN : Nat.card (L.NormQuotient F) ∣ L.degree) :
@@ -316,9 +330,9 @@ theorem subsingleton_h1_of_herbrandQuotient_eq_of_natCard_normQuotient_dvd
   have := Nat.pos_of_ne_zero h1
   nlinarith [L.degree_pos]
 
-/-- **`H²` of a cyclic layer from the two inequalities.** If the Herbrand quotient of a cyclic layer
-is its degree and the order of its norm quotient divides its degree, then `H²(U/V, A^V)` has
-exactly `[U : V]` elements. -/
+/-- *$`H^2` of a cyclic layer from the two inequalities.* If the Herbrand quotient of a cyclic layer
+is its degree and the order of its norm quotient divides its degree, then $`H^2(U/V, A^V)` has
+exactly $`[U : V]` elements. -/
 theorem natCard_H2_eq_degree_of_herbrandQuotient_eq_of_natCard_normQuotient_dvd
     (h : TateCohomology.herbrandQuotient (L.rep F) = L.degree)
     (hN : Nat.card (L.NormQuotient F) ∣ L.degree) :
@@ -337,9 +351,10 @@ theorem isCyclic_gal_of_prime_degree {L : NormalLayer G} (hp : L.degree.Prime) :
   have : Fact (Nat.card L.Gal).Prime := ⟨L.degree_eq_natCard_gal ▸ hp⟩
   isCyclic_of_prime_card rfl
 
-/-- **`H¹` of a layer vanishes if the two inequalities hold for the layers of prime degree inside
-it.** If every layer `V' ◁ U'` of prime degree with `U' ≤ U` and `V ≤ V'` has Herbrand quotient its
-degree and a norm quotient whose order divides its degree, then `H¹(U/V, A^V) = 0`. -/
+/-- *$`H^1` of a layer vanishes if the two inequalities hold for the layers of prime degree inside
+it.* If every layer $`V' \trianglelefteq U'` of prime degree with $`U' \le U` and $`V \le V'` has
+Herbrand quotient its degree and a norm quotient whose order divides its degree, then
+$`H^1(U/V, A^V) = 0`. -/
 theorem subsingleton_h1_of_herbrandQuotient_of_prime_degree
     (h : ∀ L' : NormalLayer G, L'.ground ≤ L.ground → L.top ≤ L'.top → L'.degree.Prime →
       TateCohomology.herbrandQuotient (L'.rep F) = L'.degree ∧
@@ -350,10 +365,10 @@ theorem subsingleton_h1_of_herbrandQuotient_of_prime_degree
     L'.subsingleton_h1_of_herbrandQuotient_eq_of_natCard_normQuotient_dvd F
       (h L' hU hV hp).1 (h L' hU hV hp).2
 
-/-- **The order of `H²` of a layer divides its degree if the two inequalities hold for the layers
-of prime degree inside it.** If every layer `V' ◁ U'` of prime degree with `U' ≤ U` and `V ≤ V'` has
-Herbrand quotient its degree and a norm quotient whose order divides its degree, then
-`#H²(U/V, A^V) ∣ [U : V]`. -/
+/-- *The order of $`H^2` of a layer divides its degree if the two inequalities hold for the layers
+of prime degree inside it.* If every layer $`V' \trianglelefteq U'` of prime degree with $`U' \le U`
+and $`V \le V'` has Herbrand quotient its degree and a norm quotient whose order divides its degree,
+then $`\#H^2(U/V, A^V) \mid [U : V]`. -/
 theorem natCard_H2_dvd_degree_of_herbrandQuotient_of_prime_degree
     (h : ∀ L' : NormalLayer G, L'.ground ≤ L.ground → L.top ≤ L'.top → L'.degree.Prime →
       TateCohomology.herbrandQuotient (L'.rep F) = L'.degree ∧

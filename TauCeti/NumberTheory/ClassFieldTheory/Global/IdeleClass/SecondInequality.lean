@@ -11,63 +11,74 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.NumberTheory.ClassFieldTheory.ClassField
 import TauCeti.NumberTheory.ClassFieldTheory.Formation.CoprimeNorm
 import TauCeti.NumberTheory.ClassFieldTheory.Formation.PrimeDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second fundamental inequality
 
-Let `K` be a number field. The **second fundamental inequality** for the idele-class formation
-`globalFormation K` says that `#H²(U/V, C_L) ∣ [U : V]` on every finite normal layer `V ◁ U`, and it
-comes together with the vanishing of `H¹(U/V, C_L)` (Milne, *Class Field Theory*, VII,
-Theorem 5.1). Classically both are reduced, by Sylow and tower arguments, to cyclic extensions of
-prime degree `p`, and then, by adjoining the `p`-th roots of unity, to the **Kummer case**: for a
-cyclic extension `L/F` of number fields of prime degree `p` whose ground field `F` contains the
-`p`-th roots of unity,
+Let $`K` be a number field. The *second fundamental inequality* for the idele-class formation
+$`\operatorname{globalFormation}(K)` says that $`\#H^2(U/V, C_L) \mid [U : V]` on every finite
+normal layer $`V \trianglelefteq U`, and it comes together with the vanishing of $`H^1(U/V, C_L)`
+(Milne, _Class Field Theory_, VII, Theorem 5.1). Classically both are reduced, by Sylow and tower
+arguments, to cyclic extensions of prime degree $`p`, and then, by adjoining the $`p`-th roots of
+unity, to the *Kummer case*: for a cyclic extension $`L/F` of number fields of prime degree $`p`
+whose ground field $`F` contains the $`p`-th roots of unity,
 
-```text
+```
 [C_F : N_{L/F}(C_L)] ≤ p.
 ```
 
 This file assembles that reduction for the idele-class formation. The Kummer index computation
-(`index_range_ideleClassNormMap_le_of_finrank_prime`) shows that the Kummer case holds for all
-number fields. It therefore gives `H¹ = 0` and `#H² ∣ [U : V]` for every layer of
-`globalFormation K` (`subsingleton_h1_globalFormation`, `natCard_H2_globalFormation_dvd_degree`).
+({name (full := TauCeti.ClassFieldTheory.index_range_ideleClassNormMap_le_of_finrank_prime)}`index_range_ideleClassNormMap_le_of_finrank_prime`)
+shows that the Kummer case holds for all number fields. It therefore gives $`H^1 = 0` and
+$`\#H^2 \mid [U : V]` for every layer of $`\operatorname{globalFormation}(K)`
+({forward (full := TauCeti.ClassFieldTheory.subsingleton_h1_globalFormation)}`subsingleton_h1_globalFormation`,
+{forward (full := TauCeti.ClassFieldTheory.natCard_H2_globalFormation_dvd_degree)}`natCard_H2_globalFormation_dvd_degree`).
 
 The steps are the following.
 
-* A layer `V ◁ U` whose ground field `F`, the fixed field of `U`, contains the `p`-th roots of unity
-  of `Kˢ` and whose degree is `p` is read on number fields: with `L` the fixed field of `V`, the
-  extension `L/F` is Galois of degree `p` (`NormalLayer.galEquivOfFixedField`), `F` contains a
-  primitive `p`-th root of unity, and the norm quotient of the layer is
-  `C_F / N_{L/F}(C_L)` (`NormalLayer.ideleClassNormQuotientEquiv`). The Kummer case bounds its
-  order by `p`.
-* With the first inequality (`degree_le_natCard_normQuotient_of_isCyclic`), the norm quotient of
-  every such layer has exactly `p` elements, and adjoining the `p`-th roots of unity, a step of
-  degree prime to `p`, carries the divisibility `#(C_F / N_{L/F}(C_L)) ∣ p` to every layer of
-  prime degree `p` (`NormalLayer.natCard_normQuotient_dvd_prime_of_adjoin_nth_roots`). So every
-  layer of prime degree has norm quotient of order its degree
-  (`natCard_normQuotient_globalFormation_eq_degree_of_prime`).
+* A layer $`V \trianglelefteq U` whose ground field $`F`, the fixed field of $`U`, contains the
+  $`p`-th roots of unity of $`K^s` and whose degree is $`p` is read on number fields: with $`L` the
+  fixed field of $`V`, the extension $`L/F` is Galois of degree $`p`
+  ({name (full := TauCeti.ClassFieldTheory.NormalLayer.galEquivOfFixedField)}`NormalLayer.galEquivOfFixedField`),
+  $`F` contains a primitive $`p`-th root of unity, and the norm quotient of the layer is
+  $`C_F / N_{L/F}(C_L)`
+  ({name (full := TauCeti.ClassFieldTheory.NormalLayer.ideleClassNormQuotientEquiv)}`NormalLayer.ideleClassNormQuotientEquiv`).
+  The Kummer case bounds its order by $`p`.
+* With the first inequality
+  ({name (full := TauCeti.ClassFieldTheory.degree_le_natCard_normQuotient_of_isCyclic)}`degree_le_natCard_normQuotient_of_isCyclic`),
+  the norm quotient of every such layer has exactly $`p` elements, and adjoining the $`p`-th roots
+  of unity, a step of degree prime to $`p`, carries the divisibility
+  $`\#(C_F / N_{L/F}(C_L)) \mid p` to every layer of prime degree $`p`
+  ({name (full := TauCeti.ClassFieldTheory.NormalLayer.natCard_normQuotient_dvd_prime_of_adjoin_nth_roots)}`NormalLayer.natCard_normQuotient_dvd_prime_of_adjoin_nth_roots`).
+  So every layer of prime degree has norm quotient of order its degree
+  ({forward (full := TauCeti.ClassFieldTheory.natCard_normQuotient_globalFormation_eq_degree_of_prime)}`natCard_normQuotient_globalFormation_eq_degree_of_prime`).
 * A layer of prime degree is cyclic, so its Herbrand quotient is its degree
-  (`herbrandQuotient_rep_globalFormation_eq_degree`). The reduction to layers of prime degree
-  (`NormalLayer.subsingleton_h1_of_herbrandQuotient_of_prime_degree`,
-  `NormalLayer.natCard_H2_dvd_degree_of_herbrandQuotient_of_prime_degree`) then gives the two
-  statements for every layer.
+  ({name (full := TauCeti.ClassFieldTheory.herbrandQuotient_rep_globalFormation_eq_degree)}`herbrandQuotient_rep_globalFormation_eq_degree`).
+  The reduction to layers of prime degree
+  ({name (full := TauCeti.ClassFieldTheory.NormalLayer.subsingleton_h1_of_herbrandQuotient_of_prime_degree)}`NormalLayer.subsingleton_h1_of_herbrandQuotient_of_prime_degree`,
+  {name (full := TauCeti.ClassFieldTheory.NormalLayer.natCard_H2_dvd_degree_of_herbrandQuotient_of_prime_degree)}`NormalLayer.natCard_H2_dvd_degree_of_herbrandQuotient_of_prime_degree`)
+  then gives the two statements for every layer.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.natCard_normQuotient_globalFormation_eq_degree_of_prime`: a layer of
-  prime degree has norm quotient of order its degree.
-* `TauCeti.ClassFieldTheory.subsingleton_h1_globalFormation`: `H¹` of every layer of the
+* {forward}`TauCeti.ClassFieldTheory.natCard_normQuotient_globalFormation_eq_degree_of_prime`: a
+  layer of prime degree has norm quotient of order its degree.
+* {forward}`TauCeti.ClassFieldTheory.subsingleton_h1_globalFormation`: $`H^1` of every layer of the
   idele-class formation vanishes.
-* `TauCeti.ClassFieldTheory.subsingleton_groupCohomology_one_ideleClassRep`: `H¹(Gal(L/K), C_L)`
-  vanishes for every finite Galois extension `L/K` of number fields.
-* `TauCeti.ClassFieldTheory.natCard_H2_globalFormation_dvd_degree`: the second fundamental
+* {forward}`TauCeti.ClassFieldTheory.subsingleton_groupCohomology_one_ideleClassRep`:
+  $`H^1(\operatorname{Gal}(L/K), C_L)` vanishes for every finite Galois extension $`L/K` of number
+  fields.
+* {forward}`TauCeti.ClassFieldTheory.natCard_H2_globalFormation_dvd_degree`: the second fundamental
   inequality for every layer of the idele-class formation.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, §5 (Theorem 5.1 and its reduction to the
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, §5 (Theorem 5.1 and its reduction to the
   Kummer case) and §6.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §4.
 -/
 
 public section
@@ -80,12 +91,12 @@ namespace TauCeti.ClassFieldTheory
 
 variable {K : Type} [Field K] [NumberField K]
 
-/-- **A layer of degree `p` over the `p`-th roots of unity, read on number fields.** If a layer
-`V ◁ U` of `globalFormation K` has prime degree `p` and its ground subgroup fixes the `p`-th roots
-of unity of `Kˢ`, then, with `F` and `L` the fixed fields of `U` and `V`, the extension `L/F` is
-Galois of degree `p`, `F` has enough `p`-th roots of unity, and the norm quotient of the layer has
-the order of `C_F / N_{L/F}(C_L)`. So the Kummer case of the second inequality bounds the order of
-the norm quotient by `p`. -/
+/-- *A layer of degree {lean}`p` over the {lean}`p`-th roots of unity, read on number fields.* If a
+layer $`V \trianglelefteq U` of {lean}`globalFormation K` has prime degree {lean}`p` and its ground
+subgroup fixes the {lean}`p`-th roots of unity of $`K^s`, then, with $`F` and $`L` the fixed fields
+of $`U` and $`V`, the extension $`L/F` is Galois of degree {lean}`p`, $`F` has enough {lean}`p`-th
+roots of unity, and the norm quotient of the layer has the order of $`C_F / N_{L/F}(C_L)`. So the
+Kummer case of the second inequality bounds the order of the norm quotient by {lean}`p`. -/
 private theorem natCard_normQuotient_le_of_le_fixingSubgroup
     (Lay : NormalLayer (AbsoluteGaloisGroup K)) {p : ℕ} [Fact p.Prime] (hdeg : Lay.degree = p)
     (hμ : Lay.ground.toSubgroup ≤
@@ -120,7 +131,7 @@ private theorem natCard_normQuotient_le_of_le_fixingSubgroup
           (Nat.card_congr Additive.ofMul.symm)
     _ ≤ p := index_range_ideleClassNormMap_le_of_finrank_prime _ _ p hfin
 
-/-- **The norm quotient on a layer of prime degree has order its degree.** -/
+/-- *The norm quotient on a layer of prime degree has order its degree.* -/
 theorem natCard_normQuotient_globalFormation_eq_degree_of_prime
     (Lay : NormalLayer (AbsoluteGaloisGroup K)) (hp : Lay.degree.Prime) :
     Nat.card (Lay.NormQuotient (globalFormation K)) = Lay.degree := by
@@ -135,8 +146,8 @@ theorem natCard_normQuotient_globalFormation_eq_degree_of_prime
   refine (le_antisymm (natCard_normQuotient_le_of_le_fixingSubgroup L' hL' hμ) ?_).dvd
   exact hL' ▸ degree_le_natCard_normQuotient_of_isCyclic L'
 
-/-- **`H¹` of the global idele-class formation vanishes.** For every finite normal layer
-`V ◁ U` of `G_K`, the group `H¹(U/V, C_L)` is trivial. -/
+/-- *$`H^1` of the global idele-class formation vanishes.* For every finite normal layer
+$`V \trianglelefteq U` of $`G_K`, the group $`H^1(U/V, C_L)` is trivial. -/
 theorem subsingleton_h1_globalFormation
     (Lay : NormalLayer (AbsoluteGaloisGroup K)) :
     Subsingleton (Lay.H (globalFormation K) 1) :=
@@ -146,16 +157,16 @@ theorem subsingleton_h1_globalFormation
       (natCard_normQuotient_globalFormation_eq_degree_of_prime L' hp).dvd⟩
 
 variable (K) in
-/-- **`H¹` of the idele classes of a finite Galois extension vanishes.** For every finite Galois
-extension `L/K` of number fields, `H¹(Gal(L/K), C_L)` is trivial. -/
+/-- *$`H^1` of the idele classes of a finite Galois extension vanishes.* For every finite Galois
+extension $`L/K` of number fields, $`H^1(\operatorname{Gal}(L/K), C_L)` is trivial. -/
 theorem subsingleton_groupCohomology_one_ideleClassRep (L : Type) [Field L] [NumberField L]
     [Algebra K L] [IsGalois K L] :
     Subsingleton (groupCohomology (ideleClassRep K L) 1) :=
   (subsingleton_groupCohomology_ideleClassRep_iff_subsingleton_H 1).2
     (subsingleton_h1_globalFormation _)
 
-/-- **The second fundamental inequality for the global idele-class formation.** For every finite
-normal layer `V ◁ U` of `G_K`, the order of `H²(U/V, C_L)` divides `[U : V]`. -/
+/-- *The second fundamental inequality for the global idele-class formation.* For every finite
+normal layer $`V \trianglelefteq U` of $`G_K`, the order of $`H^2(U/V, C_L)` divides $`[U : V]`. -/
 theorem natCard_H2_globalFormation_dvd_degree
     (Lay : NormalLayer (AbsoluteGaloisGroup K)) :
     Nat.card (Lay.H (globalFormation K) 2) ∣ Lay.degree :=

@@ -12,32 +12,36 @@ import TauCeti.NumberTheory.NumberField.Global.RayClass.PurelyFinite
 import TauCeti.NumberTheory.NumberField.TotallyPositive
 import TauCeti.NumberTheory.QuadraticOrder.Reduction
 import TauCeti.RingTheory.Ideal.Quotient.Coprime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication matrices act on roots of unity through their determinant
 
-Let `K` be a totally complex number field, for instance an imaginary quadratic field, with a ring
-isomorphism `e : 𝓞 K ≃+* QuadraticAlgebra ℤ a b`, and let `N ≥ 1`. The ray class field `K_(N)`
-contains the `N`-th roots of unity
-(`TauCeti.ClassFieldTheory.mem_rayClassField_spanNat_of_pow_eq_one`), and a level-`N`
-multiplication matrix `M` acts on them through its determinant:
+Let $`K` be a totally complex number field, for instance an imaginary quadratic field, with a ring
+isomorphism $`e : \mathcal{O}_K \simeq_{+*} \operatorname{QuadraticAlgebra}(\mathbb{Z}, a, b)`, and
+let $`N \ge 1`. The ray class field $`K_N` contains the $`N`-th roots of unity
+({name}`TauCeti.ClassFieldTheory.mem_rayClassField_spanNat_of_pow_eq_one`), and a level-$`N`
+multiplication matrix $`M` acts on them through its determinant:
 
-`σ_M ζ = ζ ^ det M`,
+$`\sigma_M(\zeta) = \zeta^{\det M}`,
 
-where `σ_M = TauCeti.ClassFieldTheory.periodMatrixArtinHom e N M` is the automorphism of `K_(N)`
-over the Hilbert class field induced by `M`
-(`TauCeti.ClassFieldTheory.periodMatrixArtinHom_apply_of_pow_eq_one`). Indeed `M` is the matrix of
-a residue unit `x mod N`, `σ_M` is the Artin symbol of the ideal `(x)`, which raises roots of unity
-to the power `𝔑(x) = N(x)`, and `det M ≡ N(x) mod N`.
+where $`\sigma_M =`
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`TauCeti.ClassFieldTheory.periodMatrixArtinHom e N M`
+is the automorphism of $`K_N` over the Hilbert class field induced by $`M`
+({forward}`TauCeti.ClassFieldTheory.periodMatrixArtinHom_apply_of_pow_eq_one`). Indeed $`M` is the
+matrix of a residue unit $`x \bmod N`, $`\sigma_M` is the Artin symbol of the ideal $`(x)`, which
+raises roots of unity to the power $`\mathfrak{N}(x) = N(x)`, and $`\det M \equiv N(x) \pmod{N}`.
 
-This is the reciprocity law at a CM point on the constant functions of the field of level-`N`
-modular functions: there the matrix `M` acts on the Fourier coefficients in `ℚ(ζ_N)` through
-`diag(1, det M)`, which sends `ζ_N` to `ζ_N ^ det M`.
+This is the reciprocity law at a CM point on the constant functions of the field of level-$`N`
+modular functions: there the matrix $`M` acts on the Fourier coefficients in $`\mathbb{Q}(\zeta_N)`
+through $`\operatorname{diag}(1, \det M)`, which sends $`\zeta_N` to $`\zeta_N^{\det M}`.
 
 ## References
 
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §2.
-* G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, §6.
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §2.
+* G. Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, §6.
 -/
 
 public section
@@ -49,10 +53,10 @@ namespace TauCeti.ClassFieldTheory
 
 variable {K : Type} [Field K] [NumberField K]
 
-/-- **Multiplication matrices act on roots of unity through their determinant.** For a totally
-complex field `K` with `e : 𝓞 K ≃+* QuadraticAlgebra ℤ a b`, the automorphism of `K_(N)` over
-`H_K` induced by a level-`N` multiplication matrix `M` raises every `N`-th root of unity of
-`K_(N)` to the power `det M`. -/
+/-- *Multiplication matrices act on roots of unity through their determinant.* For a totally complex
+field {lean}`K` with {lean}`e : 𝓞 K ≃+* QuadraticAlgebra ℤ a b`, the automorphism of $`K_N` over
+$`H_K` induced by a level-{lean}`N` multiplication matrix {lean}`M` raises every {lean}`N`-th root
+of unity of $`K_N` to the power $`\det M`. -/
 theorem periodMatrixArtinHom_apply_of_pow_eq_one [IsTotallyComplex K] {a b : ℤ}
     (e : 𝓞 K ≃+* QuadraticAlgebra ℤ a b) (N : ℕ) [NeZero N]
     [Algebra (hilbertClassField K) (rayClassField (Modulus.spanNat K N))]

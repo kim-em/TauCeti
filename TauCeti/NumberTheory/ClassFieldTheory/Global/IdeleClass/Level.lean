@@ -7,65 +7,80 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.LiftingObstruction
 import TauCeti.NumberTheory.NumberField.Global.Ideles.GaloisDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The levels of the idele-class formation
 
-Let `K` be a number field with separable closure `Kˢ` and absolute Galois group `G_K`, and let
-`U` be an open subgroup of `G_K` with fixed field `E`, a finite subextension of `Kˢ/K` that need not
-be Galois over `K`.
-This file identifies the level `(C_{Kˢ})^U` of the idele-class formation `globalFormation K` with
-the idele class group `C_E = I_E / Eˣ` of `E` (`ideleClassLevelEquiv`):
+Let $`K` be a number field with separable closure $`K^s` and absolute Galois group $`G_K`, and let
+$`U` be an open subgroup of $`G_K` with fixed field $`E`, a finite subextension of $`K^s/K` that
+need not be Galois over $`K`. This file identifies the level $`(C_{K^s})^U` of the idele-class
+formation $`\operatorname{globalFormation}(K)` with the idele class group $`C_E = I_E / E^x` of $`E`
+({forward (full := TauCeti.ClassFieldTheory.ideleClassLevelEquiv)}`ideleClassLevelEquiv`):
 
-```text
+```
 C_E  ≃  (C_{Kˢ})^U.
 ```
 
-The map sends the class of an idele `a` of `E` to the class of `a` regarded as an idele of `Kˢ`.
+The map sends the class of an idele $`a` of $`E` to the class of $`a` regarded as an idele of
+$`K^s`.
 
-* It is **surjective** by Hilbert 90 for `U`: an idele class fixed by `U` is the class of an idele
-  fixed by `U` (`Subgroup.exists_forall_smul_eq_and_ideleClassMk_eq`), which is an idele of `E` by
-  Galois descent for ideles (`mem_range_ideleCoeffOfIntermediateField_iff`).
-* It is **injective** because a principal idele of `Kˢ` that is an idele of `E` comes from a unit
-  of `Kˢ` fixed by `U`, that is, from a unit of `E` (`mem_level_unitsFormation_iff`).
+* It is *surjective* by Hilbert 90 for $`U`: an idele class fixed by $`U` is the class of an idele
+  fixed by $`U` ({name}`Subgroup.exists_forall_smul_eq_and_ideleClassMk_eq`), which is an idele of
+  $`E` by Galois descent for ideles
+  ({name (full := TauCeti.ClassFieldTheory.mem_range_ideleCoeffOfIntermediateField_iff)}`mem_range_ideleCoeffOfIntermediateField_iff`).
+* It is *injective* because a principal idele of $`K^s` that is an idele of $`E` comes from a unit
+  of $`K^s` fixed by $`U`, that is, from a unit of $`E`
+  ({name (full := TauCeti.ClassFieldTheory.mem_level_unitsFormation_iff)}`mem_level_unitsFormation_iff`).
 
-The identification is Galois equivariant: an element of `G_K` restricting to an automorphism `e`
-of `E` acts on the level as `e` acts on `C_E` (`ideleClassLevelEquiv_units_map_adeleEquiv`), which
-for `E` Galois over `K` is the action of `Gal(E/K)` (`ideleClassLevelEquiv_smul`). It is the map
-induced on idele classes by the identification `ideleLevelEquiv` of the corresponding level of the
-idele formation with `I_E` (`ideleClassHom_ideleLevelEquiv`). For an arbitrary layer `V ◁ U` of
-`globalFormation K`, with fixed fields `L ⊇ F`, it identifies the coefficient module of the layer
-with `C_L`, on which `U` acts through its restrictions to `L`, and its ground level with `C_F`.
+The identification is Galois equivariant: an element of $`G_K` restricting to an automorphism $`e`
+of $`E` acts on the level as $`e` acts on $`C_E`
+({forward (full := TauCeti.ClassFieldTheory.ideleClassLevelEquiv_units_map_adeleEquiv)}`ideleClassLevelEquiv_units_map_adeleEquiv`),
+which for $`E` Galois over $`K` is the action of $`\operatorname{Gal}(E/K)`
+({forward (full := TauCeti.ClassFieldTheory.ideleClassLevelEquiv_smul)}`ideleClassLevelEquiv_smul`).
+It is the map induced on idele classes by the identification
+{name (full := TauCeti.ClassFieldTheory.ideleLevelEquiv)}`ideleLevelEquiv` of the corresponding
+level of the idele formation with $`I_E`
+({forward (full := TauCeti.ClassFieldTheory.ideleClassHom_ideleLevelEquiv)}`ideleClassHom_ideleLevelEquiv`).
+For an arbitrary layer $`V \triangleleft U` of $`\operatorname{globalFormation}(K)`, with fixed
+fields $`L \supseteq F`, it identifies the coefficient module of the layer with $`C_L`, on which
+$`U` acts through its restrictions to $`L`, and its ground level with $`C_F`.
 
-At the ground, `U = G_K` and `E` is the bottom subextension, the image of `K` in `Kˢ`; reading
-`C_E` as `C_K` through extension of ideles gives `globalGroundEquiv K : C_K ≃ (C_{Kˢ})^{G_K}`, the
-ground level of every layer `V ◁ G_K`, that is, of every finite Galois extension of `K`.
+At the ground, $`U = G_K` and $`E` is the bottom subextension, the image of $`K` in $`K^s`; reading
+$`C_E` as $`C_K` through extension of ideles gives
+{forward}`TauCeti.ClassFieldTheory.globalGroundEquiv` of $`K`, an equivalence
+$`C_K \simeq (C_{K^s})^{G_K}` (where Kˢ is $`K^s`), the ground level of every layer
+$`V \triangleleft G_K`, that is, of every finite Galois extension of $`K`.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.ideleClassLevelEquiv hU`: the level of the idele-class formation at
-  an open subgroup with fixed field `E` is the idele class group of `E`.
-* `TauCeti.ClassFieldTheory.globalGroundEquiv K`: the ground level of the idele-class formation is
-  the idele class group of `K`.
+* {forward}`TauCeti.ClassFieldTheory.ideleClassLevelEquiv`: the level of the idele-class formation
+  at an open subgroup with fixed field $`E` is the idele class group of $`E`.
+* {forward}`TauCeti.ClassFieldTheory.globalGroundEquiv` of $`K`: the ground level of the
+  idele-class formation is the idele class group of $`K`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.ideleClassLevelEquiv_mk`: the class of an idele of `E` goes to the
-  class of the same idele of `Kˢ`.
-* `TauCeti.ClassFieldTheory.ideleClassLevelEquiv_units_map_adeleEquiv`,
-  `TauCeti.ClassFieldTheory.ideleClassLevelEquiv_smul`: `ideleClassLevelEquiv` is Galois
+* {forward}`TauCeti.ClassFieldTheory.ideleClassLevelEquiv_mk`: the class of an idele of $`E` goes to
+  the class of the same idele of $`K^s`.
+* {forward}`TauCeti.ClassFieldTheory.ideleClassLevelEquiv_units_map_adeleEquiv`,
+  {forward}`TauCeti.ClassFieldTheory.ideleClassLevelEquiv_smul`:
+  {forward (full := TauCeti.ClassFieldTheory.ideleClassLevelEquiv)}`ideleClassLevelEquiv` is Galois
   equivariant.
-* `TauCeti.ClassFieldTheory.ideleClassHom_ideleLevelEquiv`: it is compatible with
-  `ideleLevelEquiv` and the quotient map from ideles to idele classes.
-* `TauCeti.ClassFieldTheory.globalGroundEquiv_mk`: the class of an idele of `K` goes to the class
-  of its extension to `Kˢ`.
-* `TauCeti.ClassFieldTheory.coe_ideleClassLevelEquiv_ideleClassExtension` and
-  `TauCeti.ClassFieldTheory.LayerRestriction.groundInclusion_ideleClassLevelEquiv`: extension of
-  idele classes agrees with inclusion of levels.
+* {forward}`TauCeti.ClassFieldTheory.ideleClassHom_ideleLevelEquiv`: it is compatible with
+  {name (full := TauCeti.ClassFieldTheory.ideleLevelEquiv)}`ideleLevelEquiv` and the quotient map
+  from ideles to idele classes.
+* {forward}`TauCeti.ClassFieldTheory.globalGroundEquiv_mk`: the class of an idele of $`K` goes to
+  the class of its extension to $`K^s`.
+* {forward}`TauCeti.ClassFieldTheory.coe_ideleClassLevelEquiv_ideleClassExtension` and
+  {forward}`TauCeti.ClassFieldTheory.LayerRestriction.groundInclusion_ideleClassLevelEquiv`:
+  extension of idele classes agrees with inclusion of levels.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §2.
 -/
 
 public section
@@ -85,8 +100,8 @@ section Level
 variable {E : IntermediateField K (SeparableClosure K)} [NumberField E]
   {U : OpenSubgroup (AbsoluteGaloisGroup K)} (hU : fixedField U.toSubgroup = E)
 
-/-- The additive map `I_E → (C_{Kˢ})^U`, sending an idele of `E` to its idele class in `Kˢ`. It
-lands in the level because `ideleClassHom` preserves levels. -/
+/-- The additive map $`I_E \to (C_{K^s})^U`, sending an idele of {lean}`E` to its idele class in
+$`K^s`. It lands in the level because {name}`ideleClassHom` preserves levels. -/
 private def ideleToClassLevel : Additive (IdeleGroup (𝓞 E) E) →+ (globalFormation K).level U :=
   AddMonoidHom.codRestrict ((ideleClassCoeffEquivGlobalFormation K).toAddMonoidHom.comp
       ((ideleClassMk K).toAddMonoidHom.comp (ideleCoeffOfIntermediateField K E)))
@@ -101,8 +116,9 @@ private theorem coe_ideleToClassLevel (a : Additive (IdeleGroup (𝓞 E) E)) :
   (rfl)
 
 include hU in
-/-- An idele of `E` whose class in `Kˢ` vanishes is principal in `E`: it is the principal idele
-of a unit of `Kˢ` fixed by the subgroup fixing `E`, hence of a unit of `E`. -/
+/-- An idele of {lean}`E` whose class in $`K^s` vanishes is principal in {lean}`E`: it is the
+principal idele of a unit of $`K^s` fixed by the subgroup fixing {lean}`E`, hence of a unit of
+{lean}`E`. -/
 private theorem mem_principalSubgroup_of_ideleClassMk_eq_zero {a : IdeleGroup (𝓞 E) E}
     (ha : ideleClassMk K (ideleCoeffOfIntermediateField K E (.ofMul a)) = 0) :
     a ∈ IdeleGroup.principalSubgroup (𝓞 E) E := by
@@ -148,20 +164,21 @@ private theorem surjective_ideleToClassLevel : Function.Surjective (ideleToClass
     (ideleFormation K).mem_level.2 fun u hu ↦ by rw [← ideleCoeffEquivIdeleFormation_smul, hx u hu]
   exact ⟨a, rfl⟩
 
-/-- **The level of the idele-class formation is the idele class group of the fixed field**: if
-the fixed field of the open subgroup `U` is the finite subextension `E`, then sending the class of
-an idele of `E` to its class as an idele of `Kˢ` identifies the idele class group
-`C_E = I_E / Eˣ` with the level `(C_{Kˢ})^U` of `globalFormation K`. Applied to the open normal
-subgroup fixing a finite Galois extension `L/K`, it identifies the top level of the layer of `L`
-with `C_L`; applied to the two subgroups of an arbitrary layer `V ◁ U`, it identifies its
-coefficient module and its ground level with the idele class groups of their fixed fields. -/
+/-- *The level of the idele-class formation is the idele class group of the fixed field*: if the
+fixed field of the open subgroup {lean}`U` is the finite subextension {lean}`E`, then sending the
+class of an idele of {lean}`E` to its class as an idele of $`K^s` identifies the idele class group
+$`C_E = I_E / E^x` with the level $`(C_{K^s})^U` of {lean}`globalFormation K`. Applied to the open
+normal subgroup fixing a finite Galois extension $`L/K`, it identifies the top level of the layer of
+$`L` with $`C_L`; applied to the two subgroups of an arbitrary layer $`V \triangleleft U`, it
+identifies its coefficient module and its ground level with the idele class groups of their fixed
+fields. -/
 def ideleClassLevelEquiv : Additive (IdeleClassGroup (𝓞 E) E) ≃+ (globalFormation K).level U :=
   MulEquiv.toAdditiveLeft <|
     (QuotientGroup.quotientMulEquivOfEq (ker_ideleToClassLevel hU).symm).trans
       (QuotientGroup.quotientKerEquivOfSurjective _ (surjective_ideleToClassLevel hU))
 
-/-- `ideleClassLevelEquiv hU` sends the class of an idele of `E` to the class of the same idele
-of `Kˢ`. -/
+/-- {lean}`ideleClassLevelEquiv hU` sends the class of an idele of {lean}`E` to the class of the
+same idele of $`K^s`. -/
 @[simp]
 theorem ideleClassLevelEquiv_mk (a : IdeleGroup (𝓞 E) E) :
     (dsimp% only ((ideleClassLevelEquiv hU (.ofMul (a : IdeleClassGroup (𝓞 E) E)) :
@@ -170,8 +187,9 @@ theorem ideleClassLevelEquiv_mk (a : IdeleGroup (𝓞 E) E) :
         (ideleClassMk K (ideleCoeffOfIntermediateField K E (.ofMul a))) :=
   (rfl)
 
-/-- **`ideleClassLevelEquiv` is Galois equivariant**: if `g ∈ G_K` restricts on `E` to the
-automorphism `e` of `E`, then `g` acts on the level as `e` acts on the idele classes of `E`. -/
+/-- *{name}`ideleClassLevelEquiv` is Galois equivariant*: if $`g \in G_K` restricts on {lean}`E` to
+the automorphism {lean}`e` of {lean}`E`, then {lean}`g` acts on the level as {lean}`e` acts on the
+idele classes of {lean}`E`. -/
 theorem ideleClassLevelEquiv_units_map_adeleEquiv (g : AbsoluteGaloisGroup K) (e : E ≃+* E)
     (he : ∀ x : E, ((e x : E) : SeparableClosure K) = g x) (a : IdeleGroup (𝓞 E) E) :
     (dsimp% only ((ideleClassLevelEquiv hU (.ofMul
@@ -184,8 +202,9 @@ theorem ideleClassLevelEquiv_units_map_adeleEquiv (g : AbsoluteGaloisGroup K) (e
     ← smul_ideleCoeffOfIntermediateField g e he, map_smul,
     ideleClassCoeffEquivGlobalFormation_smul]
 
-/-- **`ideleClassLevelEquiv` is Galois equivariant**: if `E` is normal over `K`, then `g ∈ G_K`
-acts on the level as its restriction to `Gal(E/K)` acts on the idele classes of `E`. -/
+/-- *{name}`ideleClassLevelEquiv` is Galois equivariant*: if {lean}`E` is normal over {lean}`K`,
+then $`g \in G_K` acts on the level as its restriction to $`\operatorname{Gal}(E/K)` acts on the
+idele classes of {lean}`E`. -/
 theorem ideleClassLevelEquiv_smul [Normal K E] (g : AbsoluteGaloisGroup K)
     (a : IdeleGroup (𝓞 E) E) :
     (dsimp% only ((ideleClassLevelEquiv hU (.ofMul
@@ -198,8 +217,9 @@ theorem ideleClassLevelEquiv_smul [Normal K E] (g : AbsoluteGaloisGroup K)
     ← smul_ideleCoeffOfIntermediateField_of_normal, map_smul,
     ideleClassCoeffEquivGlobalFormation_smul]
 
-/-- **`ideleClassLevelEquiv` is induced by `ideleLevelEquiv`**: the quotient map from ideles to
-idele classes sends the idele of `Kˢ` attached to an idele `a` of `E` to the class of `a`. -/
+/-- *{name}`ideleClassLevelEquiv` is induced by {name}`ideleLevelEquiv`*: the quotient map from
+ideles to idele classes sends the idele of $`K^s` attached to an idele {lean}`a` of {lean}`E` to the
+class of {lean}`a`. -/
 theorem ideleClassHom_ideleLevelEquiv (a : IdeleGroup (𝓞 E) E) :
     (ideleClassHom K).hom (ideleLevelEquiv hU (.ofMul a)) =
       ideleClassLevelEquiv hU (.ofMul (a : IdeleClassGroup (𝓞 E) E)) := by
@@ -207,9 +227,9 @@ theorem ideleClassHom_ideleLevelEquiv (a : IdeleGroup (𝓞 E) E) :
 
 end Level
 
-/-- **Extension of idele classes is inclusion of levels.** For finite subextensions `F ⊆ E`
-inside `Kˢ`, extending an idele class from `F` to `E` does not change its image in the ambient
-idele-class formation. -/
+/-- *Extension of idele classes is inclusion of levels.* For finite subextensions $`F \subseteq E`
+inside $`K^s`, extending an idele class from {lean}`F` to {lean}`E` does not change its image in the
+ambient idele-class formation. -/
 theorem coe_ideleClassLevelEquiv_ideleClassExtension
     {F E : IntermediateField K (SeparableClosure K)} [NumberField F] [NumberField E]
     [Algebra F E] [IsScalarTower F E (SeparableClosure K)]
@@ -223,9 +243,9 @@ theorem coe_ideleClassLevelEquiv_ideleClassExtension
   rw [GlobalNumberFields.ideleClassExtension_mk, ideleClassLevelEquiv_mk,
     ideleClassLevelEquiv_mk, ideleCoeffOfIntermediateField_ideleExtension]
 
-/-- **The ground inclusion of the idele-class formation is extension of idele classes.**
-If a layer restriction raises the ground field from `F` to `E`, its ground inclusion is the
-usual map `C_F → C_E` under the fixed-field level identifications. -/
+/-- *The ground inclusion of the idele-class formation is extension of idele classes.* If a layer
+restriction raises the ground field from {lean}`F` to {lean}`E`, its ground inclusion is the usual
+map $`C_F \to C_E` under the fixed-field level identifications. -/
 theorem LayerRestriction.groundInclusion_ideleClassLevelEquiv
     {F E : IntermediateField K (SeparableClosure K)} [NumberField F] [NumberField E]
     [Algebra F E] [IsScalarTower F E (SeparableClosure K)]
@@ -243,10 +263,10 @@ section Ground
 
 variable (K)
 
-/-- **The ground level of the idele-class formation is the idele class group of `K`**: extension
-of ideles from `K` to `Kˢ` identifies `C_K` with the level `(C_{Kˢ})^{G_K}` of `globalFormation K`.
-It is `ideleClassLevelEquiv` at the bottom subextension, read on `C_K` through the identification
-of `K` with its image in `Kˢ`. -/
+/-- *The ground level of the idele-class formation is the idele class group of {lean}`K`*: extension
+of ideles from {lean}`K` to $`K^s` identifies $`C_K` with the level $`(C_{K^s})^{G_K}` of
+{lean}`globalFormation K`. It is {name}`ideleClassLevelEquiv` at the bottom subextension, read on
+$`C_K` through the identification of {lean}`K` with its image in $`K^s`. -/
 def globalGroundEquiv :
     Additive (IdeleClassGroup (𝓞 K) K) ≃+ (globalFormation K).level ⊤ :=
   (MulEquiv.ofBijective _ (GlobalNumberFields.ideleClassExtension_bijective K
@@ -255,8 +275,8 @@ def globalGroundEquiv :
     (ideleClassLevelEquiv (E := ((⊥ : Ω) : IntermediateField K (SeparableClosure K)))
       (TauCeti.fixedField_toSubgroup_top K))
 
-/-- `globalGroundEquiv K` sends the class of an idele of `K` to the class of its extension to
-`Kˢ`. -/
+/-- {lean}`globalGroundEquiv K` sends the class of an idele of {lean}`K` to the class of its
+extension to $`K^s`. -/
 @[simp]
 theorem globalGroundEquiv_mk (a : IdeleGroup (𝓞 K) K) :
     (dsimp% only ((globalGroundEquiv K (.ofMul (a : IdeleClassGroup (𝓞 K) K)) :

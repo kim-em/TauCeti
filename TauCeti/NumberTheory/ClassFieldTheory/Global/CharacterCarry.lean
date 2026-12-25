@@ -11,114 +11,133 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Global.IdeleLocalization
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.LayerInvariant
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.LiftingObstruction
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Layer.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization of global character carry classes and the idelic character formula
 
-Let `K` be a number field and let `χ : G_K → ℚ / ℤ` be a character with open kernel. For an
-invariant idele `a ∈ I_{Kˢ}^{G_K}`, the carry cocycle of `χ` and `a` represents the class usually
-written `a ∪ δχ` in `H²(G_K, I_{Kˢ})`; for `a ∈ Kˣ` it represents the Brauer class `a ∪ δχ` in
-`Br K`.
+Let $`K` be a number field and let $`\chi : G_K \to \mathbb{Q} / \mathbb{Z}` be a character with
+open kernel. For an invariant idele $`a \in I_{K^s}^{G_K}`, the carry cocycle of $`\chi` and $`a`
+represents the class usually written $`a \cup \delta\chi` in $`H^2(G_K, I_{K^s})`; for $`a \in K^x`
+it represents the Brauer class $`a \cup \delta\chi` in $`\operatorname{Br} K`.
 
-This file computes the localizations of these classes. At a finite place `v`, an embedding of
-separable closures `τ : Kˢ → K_vˢ` restricts `χ` along the decomposition map and reads the
-`v`-component of `a`. The localized idele class is the carry class of precisely those two local
-objects (`ideleBrLocalization_characterCarryCocycle`). The same statement holds at an infinite
-place (`ideleInfiniteBrLocalization_characterCarryCocycle`). In particular, the localization
-vanishes where the corresponding component of `a` is `1`. Together with the local invariant
-formula for carry classes, these identities let a global character and an idele concentrated at
-one place produce an idele-cohomology class with a prescribed sum of local invariants.
+This file computes the localizations of these classes. At a finite place $`v`, an embedding of
+separable closures $`\tau : K^s \to K_v^s` restricts $`\chi` along the decomposition map and reads
+the $`v`-component of $`a`. The localized idele class is the carry class of precisely those two
+local objects
+({forward (full := TauCeti.ClassFieldTheory.ideleBrLocalization_characterCarryCocycle)}`ideleBrLocalization_characterCarryCocycle`).
+The same statement holds at an infinite place
+({forward (full := TauCeti.ClassFieldTheory.ideleInfiniteBrLocalization_characterCarryCocycle)}`ideleInfiniteBrLocalization_characterCarryCocycle`).
+In particular, the localization vanishes where the corresponding component of $`a` is $`1`. Together
+with the local invariant formula for carry classes, these identities let a global character and an
+idele concentrated at one place produce an idele-cohomology class with a prescribed sum of local
+invariants.
 
-The local character formula evaluates these localizations for an arbitrary idele: if the
-component of `a` at `v` is `a_v ∈ K_vˣ`, then the localization of `a ∪ δχ` at `v` has invariant
-`χ (Art_v a_v)`, the value of `χ` on the local Artin symbol of `a_v` read in `G_K` through the
-decomposition map (`invMap_ideleBrLocalization_characterCarryCocycle_of_mk_eq_artinMap`), with no
-hypothesis on the ramification of `χ`, and likewise at an infinite place
-(`infiniteInvMap_ideleInfiniteBrLocalization_characterCarryCocycle_of_mk_eq_infiniteArtinAt`).
-Hence the sum of the local invariants of the idele carry class is the sum of the values of `χ` on
-the local Artin symbols of the components of `a`
-(`sumLocalInv_ideleLocalization_characterCarryCocycle`,
-`sumLocalInv_ideleLocalization_characterCarryCocycle_eq_finsum`).
+The local character formula evaluates these localizations for an arbitrary idele: if the component
+of $`a` at $`v` is $`a_v \in K_v^x`, then the localization of $`a \cup \delta\chi` at $`v` has
+invariant $`\chi(\operatorname{Art}_v(a_v))`, the value of $`\chi` on the local Artin symbol of
+$`a_v` read in $`G_K` through the decomposition map
+({forward (full := TauCeti.ClassFieldTheory.invMap_ideleBrLocalization_characterCarryCocycle_of_mk_eq_artinMap)}`invMap_ideleBrLocalization_characterCarryCocycle_of_mk_eq_artinMap`),
+with no hypothesis on the ramification of $`\chi`, and likewise at an infinite place
+({forward (full := TauCeti.ClassFieldTheory.infiniteInvMap_ideleInfiniteBrLocalization_characterCarryCocycle_of_mk_eq_infiniteArtinAt)}`infiniteInvMap_ideleInfiniteBrLocalization_characterCarryCocycle_of_mk_eq_infiniteArtinAt`).
+Hence the sum of the local invariants of the idele carry class is the sum of the values of $`\chi`
+on the local Artin symbols of the components of $`a`
+({forward (full := TauCeti.ClassFieldTheory.sumLocalInv_ideleLocalization_characterCarryCocycle)}`sumLocalInv_ideleLocalization_characterCarryCocycle`,
+{forward (full := TauCeti.ClassFieldTheory.sumLocalInv_ideleLocalization_characterCarryCocycle_eq_finsum)}`sumLocalInv_ideleLocalization_characterCarryCocycle_eq_finsum`).
 
-These classes are the classes `a ∪ δχ` of the character formula on the layers of the idele
-formation over `K`: for a character `χ'` of the Galois group of the layer `V ◁ G_K`, read on `G_K`
-as `χ`, the class over `G_K` of `a ∪ δχ'` is the idele carry class of `χ` and `a`
-(`ideleLayerCorInfl_artinCharacterCup`). So the sum of the local invariants of an idele layer is
-computed on these classes by the local Artin maps (`ideleSumLocalInv_artinCharacterCup`):
+These classes are the classes $`a \cup \delta\chi` of the character formula on the layers of the
+idele formation over $`K`: for a character $`\chi'` of the Galois group of the layer
+$`V \triangleleft G_K`, read on $`G_K` as $`\chi`, the class over $`G_K` of $`a \cup \delta\chi'` is
+the idele carry class of $`\chi` and $`a`
+({forward (full := TauCeti.ClassFieldTheory.ideleLayerCorInfl_artinCharacterCup)}`ideleLayerCorInfl_artinCharacterCup`).
+So the sum of the local invariants of an idele layer is computed on these classes by the local Artin
+maps
+({forward (full := TauCeti.ClassFieldTheory.ideleSumLocalInv_artinCharacterCup)}`ideleSumLocalInv_artinCharacterCup`):
 
-```text
+```
 Σ inv (a ∪ δχ') = ∑ᶠ v, χ (Art_v a_v) + ∑_w χ (Art_w a_w).
 ```
 
-For a class formation on the idele-class formation whose invariant on the layers over `K` is the
-sum of the local invariants of a lift to the ideles, the character formula of the abstract Artin
-map turns this into the local–global formula for the Artin map on idele classes
-(`ClassFormation.apply_artinMap_eq_finsum_of_inv_eq_ideleSumLocalInv`): a character of the Galois
-group of the layer takes on the Artin symbol of an idele class the sum of its values on the local
-Artin symbols of the components.
+For a class formation on the idele-class formation whose invariant on the layers over $`K` is the
+sum of the local invariants of a lift to the ideles, the character formula of the abstract Artin map
+turns this into the local–global formula for the Artin map on idele classes
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.apply_artinMap_eq_finsum_of_inv_eq_ideleSumLocalInv)}`ClassFormation.apply_artinMap_eq_finsum_of_inv_eq_ideleSumLocalInv`):
+a character of the Galois group of the layer takes on the Artin symbol of an idele class the sum of
+its values on the local Artin symbols of the components.
 
-For `a ∈ Kˣ`, the localization of the Brauer class `a ∪ δχ` at a place is the carry class of the
-restricted character and of the image of `a`
-(`TauCeti.ClassFieldTheory.brBaseChange_characterCarryCocycle`), so the local character formula
-(`TauCeti.ClassFieldTheory.invMap_characterCarryCocycle_of_mk_eq_artinMap`) evaluates its local
-invariants:
+For $`a \in K^x`, the localization of the Brauer class $`a \cup \delta\chi` at a place is the carry
+class of the restricted character and of the image of $`a`
+({name}`TauCeti.ClassFieldTheory.brBaseChange_characterCarryCocycle`), so the local character
+formula ({name}`TauCeti.ClassFieldTheory.invMap_characterCarryCocycle_of_mk_eq_artinMap`) evaluates
+its local invariants:
 
-```text
+```
 inv_v (a ∪ δχ) = χ (Art_v a),
 ```
 
-where `Art_v a` is the local Artin symbol of `a ∈ K_vˣ`, read in `G_K` through the decomposition
-map (`finiteInvAt_characterCarryCocycle_of_mk_eq_artinMap`,
-`infiniteInvAt_characterCarryCocycle_of_mk_eq_infiniteArtinAt`). Since a global Brauer class has
-nonzero local invariant at only finitely many places, `χ (Art_v a) = 0` for all but finitely
-many finite places `v` (`finite_setOf_apply_absoluteGaloisGroupMap_ne_zero`), and the sum of the
-local invariants of `a ∪ δχ` is the sum of the values of `χ` on the local Artin symbols of `a`
-(`sumLocalInv_brLocalization_characterCarryCocycle`,
-`sumLocalInv_brLocalization_characterCarryCocycle_eq_finsum`).
+where $`\operatorname{Art}_v(a)` is the local Artin symbol of $`a \in K_v^x`, read in $`G_K` through
+the decomposition map
+({forward (full := TauCeti.ClassFieldTheory.finiteInvAt_characterCarryCocycle_of_mk_eq_artinMap)}`finiteInvAt_characterCarryCocycle_of_mk_eq_artinMap`,
+{forward (full := TauCeti.ClassFieldTheory.infiniteInvAt_characterCarryCocycle_of_mk_eq_infiniteArtinAt)}`infiniteInvAt_characterCarryCocycle_of_mk_eq_infiniteArtinAt`).
+Since a global Brauer class has nonzero local invariant at only finitely many places,
+$`\chi(\operatorname{Art}_v(a)) = 0` for all but finitely many finite places $`v`
+({forward (full := TauCeti.ClassFieldTheory.finite_setOf_apply_absoluteGaloisGroupMap_ne_zero)}`finite_setOf_apply_absoluteGaloisGroupMap_ne_zero`),
+and the sum of the local invariants of $`a \cup \delta\chi` is the sum of the values of $`\chi` on
+the local Artin symbols of $`a`
+({forward (full := TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_characterCarryCocycle)}`sumLocalInv_brLocalization_characterCarryCocycle`,
+{forward (full := TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_characterCarryCocycle_eq_finsum)}`sumLocalInv_brLocalization_characterCarryCocycle_eq_finsum`).
 
-If `E/K` is cyclic and `χ` sends a generator of `Gal(E/K)` to `1 / [E : K]`, every Brauer class
-split by `E` is such a carry class (`exists_characterCarryCocycle_eq_relBrInfl`). So the sum of the
-local invariants vanishes on all classes split by `E` exactly when the local Artin symbols of every
-`a ∈ Kˣ` satisfy the product formula `∑_v χ (Art_v a) = 0`
-(`forall_sumLocalInv_brLocalization_relBrInfl_eq_zero_iff`).
+If $`E/K` is cyclic and $`\chi` sends a generator of $`\operatorname{Gal}(E/K)` to $`1 / [E : K]`,
+every Brauer class split by $`E` is such a carry class
+({name (full := TauCeti.ClassFieldTheory.exists_characterCarryCocycle_eq_relBrInfl)}`exists_characterCarryCocycle_eq_relBrInfl`).
+So the sum of the local invariants vanishes on all classes split by $`E` exactly when the local
+Artin symbols of every $`a \in K^x` satisfy the product formula
+$`\sum_v \chi(\operatorname{Art}_v(a)) = 0`
+({forward (full := TauCeti.ClassFieldTheory.forall_sumLocalInv_brLocalization_relBrInfl_eq_zero_iff)}`forall_sumLocalInv_brLocalization_relBrInfl_eq_zero_iff`).
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.ideleBrLocalization_characterCarryCocycle`,
-  `TauCeti.ClassFieldTheory.ideleInfiniteBrLocalization_characterCarryCocycle`: the localizations
-  of an idele carry class are the local carry classes.
-* `TauCeti.ClassFieldTheory.invMap_ideleBrLocalization_characterCarryCocycle_of_mk_eq_artinMap`,
-  `infiniteInvMap_ideleInfiniteBrLocalization_characterCarryCocycle_of_mk_eq_infiniteArtinAt`:
-  the local invariant of an idele carry class `a ∪ δχ` at a place is `χ (Art_v a_v)`.
-* `TauCeti.ClassFieldTheory.sumLocalInv_ideleLocalization_characterCarryCocycle`,
-  `TauCeti.ClassFieldTheory.sumLocalInv_ideleLocalization_characterCarryCocycle_eq_finsum`: the
-  sum of the local invariants of an idele carry class is `∑_v χ (Art_v a_v)`.
-* `TauCeti.ClassFieldTheory.ideleLayerCorInfl_artinCharacterCup`,
-  `TauCeti.ClassFieldTheory.ideleSumLocalInv_artinCharacterCup`: on the layer `V ◁ G_K` of the
-  idele formation, the class `a ∪ δχ'` of the character formula is the idele carry class, and
-  its sum of local invariants is `∑_v χ (Art_v a_v)`.
-* `TauCeti.ClassFieldTheory.ClassFormation.apply_artinMap_eq_finsum_of_inv_eq_ideleSumLocalInv`:
+* {forward}`TauCeti.ClassFieldTheory.ideleBrLocalization_characterCarryCocycle`,
+  {forward}`TauCeti.ClassFieldTheory.ideleInfiniteBrLocalization_characterCarryCocycle`: the
+  localizations of an idele carry class are the local carry classes.
+* {forward}`TauCeti.ClassFieldTheory.invMap_ideleBrLocalization_characterCarryCocycle_of_mk_eq_artinMap`,
+  {forward (full := TauCeti.ClassFieldTheory.infiniteInvMap_ideleInfiniteBrLocalization_characterCarryCocycle_of_mk_eq_infiniteArtinAt)}`infiniteInvMap_ideleInfiniteBrLocalization_characterCarryCocycle_of_mk_eq_infiniteArtinAt`:
+  the local invariant of an idele carry class $`a \cup \delta\chi` at a place is
+  $`\chi(\operatorname{Art}_v(a_v))`.
+* {forward}`TauCeti.ClassFieldTheory.sumLocalInv_ideleLocalization_characterCarryCocycle`,
+  {forward}`TauCeti.ClassFieldTheory.sumLocalInv_ideleLocalization_characterCarryCocycle_eq_finsum`:
+  the sum of the local invariants of an idele carry class is
+  $`\sum_v \chi(\operatorname{Art}_v(a_v))`.
+* {forward}`TauCeti.ClassFieldTheory.ideleLayerCorInfl_artinCharacterCup`,
+  {forward}`TauCeti.ClassFieldTheory.ideleSumLocalInv_artinCharacterCup`: on the layer
+  $`V \triangleleft G_K` of the idele formation, the class $`a \cup \delta\chi'` of the character
+  formula is the idele carry class, and its sum of local invariants is
+  $`\sum_v \chi(\operatorname{Art}_v(a_v))`.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.apply_artinMap_eq_finsum_of_inv_eq_ideleSumLocalInv`:
   for a class formation on idele classes whose invariant is the sum of the local invariants,
-  `χ (Art [a]) = ∑_v χ (Art_v a_v)`.
-* `TauCeti.ClassFieldTheory.finiteInvAt_characterCarryCocycle_of_mk_eq_artinMap`,
-  `TauCeti.ClassFieldTheory.infiniteInvAt_characterCarryCocycle_of_mk_eq_infiniteArtinAt`: the
-  local invariant of `a ∪ δχ` at a place is `χ (Art_v a)`.
-* `TauCeti.ClassFieldTheory.finite_setOf_apply_absoluteGaloisGroupMap_ne_zero`: `χ (Art_v a)`
-  vanishes at all but finitely many finite places.
-* `TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_characterCarryCocycle`,
-  `TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_characterCarryCocycle_eq_finsum`: the sum
-  of the local invariants of `a ∪ δχ` is `∑_v χ (Art_v a)`.
-* `TauCeti.ClassFieldTheory.forall_sumLocalInv_brLocalization_relBrInfl_eq_zero_iff`: for a
-  cyclic extension `E/K`, the sum of the local invariants vanishes on the classes split by `E`
+  $`\chi(\operatorname{Art}([a])) = \sum_v \chi(\operatorname{Art}_v(a_v))`.
+* {forward}`TauCeti.ClassFieldTheory.finiteInvAt_characterCarryCocycle_of_mk_eq_artinMap`,
+  {forward}`TauCeti.ClassFieldTheory.infiniteInvAt_characterCarryCocycle_of_mk_eq_infiniteArtinAt`:
+  the local invariant of $`a \cup \delta\chi` at a place is $`\chi(\operatorname{Art}_v(a))`.
+* {forward}`TauCeti.ClassFieldTheory.finite_setOf_apply_absoluteGaloisGroupMap_ne_zero`:
+  $`\chi(\operatorname{Art}_v(a))` vanishes at all but finitely many finite places.
+* {forward}`TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_characterCarryCocycle`,
+  {forward}`TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_characterCarryCocycle_eq_finsum`:
+  the sum of the local invariants of $`a \cup \delta\chi` is
+  $`\sum_v \chi(\operatorname{Art}_v(a))`.
+* {forward}`TauCeti.ClassFieldTheory.forall_sumLocalInv_brLocalization_relBrInfl_eq_zero_iff`: for a
+  cyclic extension $`E/K`, the sum of the local invariants vanishes on the classes split by $`E`
   exactly when the local Artin symbols satisfy the product formula.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, Lemma 7.3 and Lemma 8.5.
-* J.-P. Serre, *Local Fields*, Chapter XIV, §1.
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic
+* J. S. Milne, _Class Field Theory_, Chapter VII, Lemma 7.3 and Lemma 8.5.
+* J.-P. Serre, _Local Fields_, Chapter XIV, §1.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic
   Number Theory*, Chapter VII, §11.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §5.
 -/
 
 public section
@@ -142,7 +161,7 @@ section Finite
 variable {v : HeightOneSpectrum (𝓞 K)}
   (τ : SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K))
 
-/-- **A global idele carry class localizes to the corresponding local carry class.** The local
+/-- *A global idele carry class localizes to the corresponding local carry class.* The local
 character is obtained by restricting along the decomposition map, and its invariant coefficient
 is the component of the global idele along the chosen embedding of separable closures. -/
 theorem ideleBrLocalization_characterCarryCocycle
@@ -168,7 +187,7 @@ theorem ideleBrLocalization_characterCarryCocycle
     cocyclesMap2_characterCarryCocycle]
 
 /-- A global idele carry class has zero localization at a finite place where its idele coefficient
-has component `1` (written `0` in the additive coefficient module). -/
+has component $`1` (written $`0` in the additive coefficient module). -/
 theorem ideleBrLocalization_characterCarryCocycle_eq_zero_of_component_eq_zero
     (χ : Additive (AbsoluteGaloisGroup K) →+ AddCircle (1 : ℚ))
     (hχ : IsOpen (χ.ker : Set (Additive (AbsoluteGaloisGroup K))))
@@ -187,10 +206,10 @@ theorem ideleBrLocalization_characterCarryCocycle_eq_zero_of_component_eq_zero
   rw [ha']
   simp
 
-/-- **The local invariant of a global idele carry class.** Suppose the restricted global
-character is the character of a finite unramified extension `E / K_v`, and the selected component
-of the invariant idele is the image of `b ∈ K_vˣ`. Then the localized class has invariant
-`v(b) · χ_v(Frob)`. -/
+/-- *The local invariant of a global idele carry class.* Suppose the restricted global
+character is the character of a finite unramified extension $`E / K_v`, and the selected component
+of the invariant idele is the image of $`b \in K_v^x`. Then the localized class has invariant
+$`v(b) \cdot \chi_v(\operatorname{Frob})`. -/
 theorem invMap_ideleBrLocalization_characterCarryCocycle
     (E : IntermediateField (v.adicCompletion K)
       (SeparableClosure (v.adicCompletion K)))
@@ -225,11 +244,13 @@ theorem invMap_ideleBrLocalization_characterCarryCocycle
     simpa only [coe_explicitMap0] using ha
   simpa only [hχv, ha'] using invMap_characterCarryCocycle E χv b
 
-/-- **The local character formula for a global idele carry class.** Let `χ : G_K → ℚ/ℤ` be a
-character with open kernel and `a` an invariant idele of `Kˢ` whose component at `v` along `τ` is
-`b ∈ K_vˣ`. If `σ` represents the absolute local Artin symbol of `b`, then the localization at `v`
-of the carry class `a ∪ δχ` has invariant `χ` of the image of `σ` under the decomposition map of
-`τ`. No hypothesis on the ramification of `χ` at `v` is needed. -/
+/-- *The local character formula for a global idele carry class.* Let
+$`\chi : G_K \to \mathbb{Q}/\mathbb{Z}` be a character with open kernel and {lean}`a` an invariant
+idele of $`K^s` whose component at {lean}`v` along {lean}`τ` is $`b \in K_v^x`. If {lean}`σ`
+represents the absolute local Artin symbol of {lean}`b`, then the localization at {lean}`v` of the
+carry class $`a \cup \delta\chi` has invariant {lean}`χ` of the image of {lean}`σ` under the
+decomposition map of {lean}`τ`. No hypothesis on the ramification of {lean}`χ` at {lean}`v` is
+needed. -/
 theorem invMap_ideleBrLocalization_characterCarryCocycle_of_mk_eq_artinMap
     (χ : Additive (AbsoluteGaloisGroup K) →+ AddCircle (1 : ℚ))
     (hχ : IsOpen (χ.ker : Set (Additive (AbsoluteGaloisGroup K))))
@@ -263,8 +284,8 @@ section Infinite
 variable {w : InfinitePlace K}
   (τ : SeparableClosure K →ₐ[K] SeparableClosure w.Completion)
 
-/-- **A global idele carry class localizes at an infinite place to the corresponding local carry
-class.** The local character is the restriction along the archimedean decomposition map and the
+/-- *A global idele carry class localizes at an infinite place to the corresponding local carry
+class.* The local character is the restriction along the archimedean decomposition map and the
 coefficient is the selected infinite component of the idele. -/
 theorem ideleInfiniteBrLocalization_characterCarryCocycle
     (χ : Additive (AbsoluteGaloisGroup K) →+ AddCircle (1 : ℚ))
@@ -288,7 +309,7 @@ theorem ideleInfiniteBrLocalization_characterCarryCocycle
     cocyclesMap2_characterCarryCocycle]
 
 /-- A global idele carry class has zero localization at an infinite place where its idele
-coefficient has component `1` (written `0` in the additive coefficient module). -/
+coefficient has component $`1` (written $`0` in the additive coefficient module). -/
 theorem ideleInfiniteBrLocalization_characterCarryCocycle_eq_zero_of_component_eq_zero
     (χ : Additive (AbsoluteGaloisGroup K) →+ AddCircle (1 : ℚ))
     (hχ : IsOpen (χ.ker : Set (Additive (AbsoluteGaloisGroup K))))
@@ -307,11 +328,12 @@ theorem ideleInfiniteBrLocalization_characterCarryCocycle_eq_zero_of_component_e
   rw [ha']
   simp
 
-/-- **The archimedean character formula for a global idele carry class.** Let
-`χ : G_K → ℚ/ℤ` be a character with open kernel and `a` an invariant idele of `Kˢ` whose component
-at the infinite place `w` along `τ` is `b ∈ K_wˣ`. If `σ` represents the archimedean Artin symbol
-of `b`, then the localization at `w` of the carry class `a ∪ δχ` has invariant `χ` of the image of
-`σ` under the decomposition map of `τ`. -/
+/-- *The archimedean character formula for a global idele carry class.* Let
+$`\chi : G_K \to \mathbb{Q}/\mathbb{Z}` be a character with open kernel and {lean}`a` an invariant
+idele of $`K^s` whose component at the infinite place {lean}`w` along {lean}`τ` is $`b \in K_w^x`.
+If {lean}`σ` represents the archimedean Artin symbol of {lean}`b`, then the localization at
+{lean}`w` of the carry class $`a \cup \delta\chi` has invariant {lean}`χ` of the image of {lean}`σ`
+under the decomposition map of {lean}`τ`. -/
 theorem infiniteInvMap_ideleInfiniteBrLocalization_characterCarryCocycle_of_mk_eq_infiniteArtinAt
     (χ : Additive (AbsoluteGaloisGroup K) →+ AddCircle (1 : ℚ))
     (hχ : IsOpen (χ.ker : Set (Additive (AbsoluteGaloisGroup K))))
@@ -359,12 +381,13 @@ variable (χ : Additive (AbsoluteGaloisGroup K) →+ AddCircle (1 : ℚ))
     infiniteArtinAt w (b' w))
 
 include hb hσ hb' hσ' in
-/-- **The sum of the local invariants of a global idele carry class.** Let `χ : G_K → ℚ/ℤ` be a
-character with open kernel and `a` an invariant idele of `Kˢ` with components `b v ∈ K_vˣ` and
-`b' w ∈ K_wˣ` along chosen embeddings of separable closures. Choose at every place a
-representative of the local Artin symbol of the component. Then the sum of the local invariants of
-`a ∪ δχ` is the sum of the values of `χ` on the images of these representatives in `G_K`, computed
-over any finite set `S` of finite places outside which those values vanish. -/
+/-- *The sum of the local invariants of a global idele carry class.* Let
+$`\chi : G_K \to \mathbb{Q}/\mathbb{Z}` be a character with open kernel and {lean}`a` an invariant
+idele of $`K^s` with components $`b v \in K_v^x` and $`b' w \in K_w^x` along chosen embeddings of
+separable closures. Choose at every place a representative of the local Artin symbol of the
+component. Then the sum of the local invariants of $`a \cup \delta\chi` is the sum of the values of
+{lean}`χ` on the images of these representatives in $`G_K`, computed over any finite set {lean}`S`
+of finite places outside which those values vanish. -/
 theorem sumLocalInv_ideleLocalization_characterCarryCocycle {S : Finset (HeightOneSpectrum (𝓞 K))}
     (hS : ∀ v ∉ S, χ (.ofMul (absoluteGaloisGroupMap (τ v)
       (absoluteGaloisGroupRestrictEquiv (v.adicCompletion K) (σ v)))) = 0) :
@@ -385,10 +408,11 @@ theorem sumLocalInv_ideleLocalization_characterCarryCocycle {S : Finset (HeightO
   simp only [ideleLocalization_fst_apply, ideleLocalization_snd_apply, hfin, hinf]
 
 include hχ hb hσ in
-/-- **A character vanishes on almost all local Artin symbols of the components of an idele.** In
-the setting of `sumLocalInv_ideleLocalization_characterCarryCocycle`, `χ` vanishes on the image
-in `G_K` of the local Artin symbol of the component of `a` at all but finitely many finite places:
-these values are the local invariants of the idele carry class `a ∪ δχ`. -/
+/-- *A character vanishes on almost all local Artin symbols of the components of an idele.* In the
+setting of {name}`sumLocalInv_ideleLocalization_characterCarryCocycle`, {lean}`χ` vanishes on the
+image in $`G_K` of the local Artin symbol of the component of {lean}`a` at all but finitely many
+finite places: these values are the local invariants of the idele carry class $`a \cup \delta\chi`.
+-/
 theorem finite_setOf_apply_absoluteGaloisGroupMap_ne_zero_of_ideleCoeffComponent_eq :
     {v | χ (.ofMul (absoluteGaloisGroupMap (τ v)
       (absoluteGaloisGroupRestrictEquiv (v.adicCompletion K) (σ v)))) ≠ 0}.Finite :=
@@ -398,10 +422,11 @@ theorem finite_setOf_apply_absoluteGaloisGroupMap_ne_zero_of_ideleCoeffComponent
       (hb v) (σ v) (hσ v), h, map_zero]
 
 include hb hσ hb' hσ' in
-/-- **The sum of the local invariants of a global idele carry class**, as a finite sum over all
-finite places: `Σ inv (a ∪ δχ) = ∑ᶠ v, χ (Art_v a_v) + ∑_w χ (Art_w a_w)`, the local Artin
-symbols of the components of `a` being read in `G_K` through chosen representatives and
-decomposition maps. -/
+/-- *The sum of the local invariants of a global idele carry class*, as a finite sum over all finite
+places:
+$`\Sigma \operatorname{inv}(a \cup \delta\chi) = \sum^{f}_v \chi(\operatorname{Art}_v(a_v)) + \sum_w \chi(\operatorname{Art}_w(a_w))`,
+the local Artin symbols of the components of {lean}`a` being read in $`G_K` through chosen
+representatives and decomposition maps. -/
 theorem sumLocalInv_ideleLocalization_characterCarryCocycle_eq_finsum :
     sumLocalInv K (ideleLocalization K (characterCarryCocycle χ hχ a :
         H2 (AbsoluteGaloisGroup K) (IdeleCoeff K))) =
@@ -417,7 +442,7 @@ theorem sumLocalInv_ideleLocalization_characterCarryCocycle_eq_finsum :
 
 end Sum
 
-/-! ### Carry classes on the layers over `K` -/
+/-! ### Carry classes on the layers over $`K` -/
 
 section Layer
 
@@ -432,11 +457,12 @@ variable (χ : Additive (AbsoluteGaloisGroup K) →+ AddCircle (1 : ℚ))
   (a' : (ideleFormation K).level (ofOpenNormal V).ground)
 
 include hχ' in
-/-- **The class over `G_K` of the Artin character cup of an idele is its carry class.** Let `χ'` be
-a character of the abelianized Galois group of the layer `V ◁ G_K` of the idele formation, read on
-`G_K` as `χ`, and let `a'` be an element of the ground level of the layer, an invariant idele, which
-is `a` as an element of `H⁰(G_K, I_{Kˢ})`. Then the class over `G_K` of the class `a' ∪ δχ'` of the
-character formula of the layer is the idele carry class of `χ` and `a`. -/
+/-- *The class over $`G_K` of the Artin character cup of an idele is its carry class.* Let
+{lean}`χ'` be a character of the abelianized Galois group of the layer $`V \triangleleft G_K` of the
+idele formation, read on $`G_K` as {lean}`χ`, and let {lean}`a'` be an element of the ground level
+of the layer, an invariant idele, which is {lean}`a` as an element of $`H^0(G_K, I_{K^s})`. Then the
+class over $`G_K` of the class $`a' \cup \delta\chi'` of the character formula of the layer is the
+idele carry class of {lean}`χ` and {lean}`a`. -/
 theorem ideleLayerCorInfl_artinCharacterCup
     (hχ : IsOpen (χ.ker : Set (Additive (AbsoluteGaloisGroup K))))
     (a : H0 (AbsoluteGaloisGroup K) (IdeleCoeff K))
@@ -470,15 +496,15 @@ theorem ideleLayerCorInfl_artinCharacterCup
       Subgroup.index_top, one_smul]
 
 include hχ' in
-/-- **The idelic character formula on the layers over `K`.** Let `χ'` be a character of the
-abelianized Galois group of the layer `V ◁ G_K` of the idele formation, read on `G_K` as `χ`, and
-let `a'` be an element of the ground level of the layer, an invariant idele, with components `b v`
-and `b' w` along chosen embeddings of separable closures. Choose at every place a representative
-of the local Artin symbol of the component. Then the sum of the local invariants of the class
-`a' ∪ δχ'` of the character formula of the layer is the sum over all places of the values of `χ`
-on the images of these representatives in `G_K`:
+/-- *The idelic character formula on the layers over {lean}`K`.* Let {lean}`χ'` be a character of
+the abelianized Galois group of the layer $`V \triangleleft G_K` of the idele formation, read on
+$`G_K` as {lean}`χ`, and let {lean}`a'` be an element of the ground level of the layer, an invariant
+idele, with components $`b(v)` and $`b'(w)` along chosen embeddings of separable closures. Choose at
+every place a representative of the local Artin symbol of the component. Then the sum of the local
+invariants of the class $`a' \cup \delta\chi'` of the character formula of the layer is the sum over
+all places of the values of {lean}`χ` on the images of these representatives in $`G_K`:
 
-```text
+```
 Σ inv (a' ∪ δχ') = ∑ᶠ v, χ (Art_v a_v) + ∑_w χ (Art_w a_w).
 ```
 -/
@@ -526,15 +552,16 @@ theorem ideleSumLocalInv_artinCharacterCup
     hb' hσ'
 
 include hχ' in
-/-- **The local–global character formula for the Artin map on idele classes.** Let `cf` be a class
-formation on the idele-class formation of `K` whose invariant on the layer `V ◁ G_K` of an open
-normal subgroup `V` is the sum of the local invariants of a lift to the ideles. Let `χ'` be a
-character of the abelianized Galois group of the layer, read on `G_K` as `χ`, and let `a'` be an
-invariant idele, with components `b v` and `b' w` along chosen embeddings of separable closures.
-Then the character `χ'` of the Artin symbol of the idele class of `a'` is the sum over all places
-of the values of `χ` on the local Artin symbols of the components of `a'`:
+/-- *The local–global character formula for the Artin map on idele classes.* Let {lean}`cf` be a
+class formation on the idele-class formation of {lean}`K` whose invariant on the layer
+$`V \triangleleft G_K` of an open normal subgroup {lean}`V` is the sum of the local invariants of a
+lift to the ideles. Let {lean}`χ'` be a character of the abelianized Galois group of the layer, read
+on $`G_K` as {lean}`χ`, and let {lean}`a'` be an invariant idele, with components $`b(v)` and
+$`b'(w)` along chosen embeddings of separable closures. Then the character {lean}`χ'` of the Artin
+symbol of the idele class of {lean}`a'` is the sum over all places of the values of {lean}`χ` on the
+local Artin symbols of the components of {lean}`a'`:
 
-```text
+```
 χ' (Art [a']) = ∑ᶠ v, χ (Art_v a_v) + ∑_w χ (Art_w a_w).
 ```
 -/
@@ -599,10 +626,11 @@ section Brauer
 variable (χ : Additive (AbsoluteGaloisGroup K) →+ AddCircle (1 : ℚ))
   (hχ : IsOpen (χ.ker : Set (Additive (AbsoluteGaloisGroup K)))) (a : Kˣ)
 
-/-- **The archimedean invariant of a global carry class.** Let `w` be an infinite place of a
-field `K`, `χ : G_K → ℚ/ℤ` a character with open kernel and `a ∈ Kˣ`. If `σ` represents the
-archimedean Artin symbol of `a ∈ K_wˣ`, then the local invariant at `w` of the carry class
-`a ∪ δχ` is `χ` of the image of `σ` under the decomposition map of an embedding `Kˢ → K_wˢ`. -/
+/-- *The archimedean invariant of a global carry class.* Let {lean}`w` be an infinite place of a
+field {lean}`K`, $`\chi : G_K \to \mathbb{Q}/\mathbb{Z}` a character with open kernel and
+$`a \in K^x`. If {lean}`σ` represents the archimedean Artin symbol of $`a \in K_w^x`, then the local
+invariant at {lean}`w` of the carry class $`a \cup \delta\chi` is {lean}`χ` of the image of
+{lean}`σ` under the decomposition map of an embedding $`K^s \to K_w^s`. -/
 theorem infiniteInvAt_characterCarryCocycle_of_mk_eq_infiniteArtinAt (w : InfinitePlace K)
     (τ : SeparableClosure K →ₐ[K] SeparableClosure w.Completion)
     (σ : Field.absoluteGaloisGroup w.Completion)
@@ -617,11 +645,11 @@ theorem infiniteInvAt_characterCarryCocycle_of_mk_eq_infiniteArtinAt (w : Infini
 
 variable [NumberField K]
 
-/-- **The local invariant of a global carry class at a finite place.** Let `v` be a finite place
-of a number field `K`, `χ : G_K → ℚ/ℤ` a character with open kernel and `a ∈ Kˣ`. If `σ`
-represents the absolute local Artin symbol of `a ∈ K_vˣ`, then the local invariant at `v` of the
-carry class `a ∪ δχ` is `χ` of the image of `σ` under the decomposition map of an embedding
-`Kˢ → K_vˢ`. -/
+/-- *The local invariant of a global carry class at a finite place.* Let {lean}`v` be a finite place
+of a number field {lean}`K`, $`\chi : G_K \to \mathbb{Q}/\mathbb{Z}` a character with open kernel
+and $`a \in K^x`. If {lean}`σ` represents the absolute local Artin symbol of $`a \in K_v^x`, then
+the local invariant at {lean}`v` of the carry class $`a \cup \delta\chi` is {lean}`χ` of the image
+of {lean}`σ` under the decomposition map of an embedding $`K^s \to K_v^s`. -/
 theorem finiteInvAt_characterCarryCocycle_of_mk_eq_artinMap (v : HeightOneSpectrum (𝓞 K))
     (τ : SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K))
     (σ : Field.absoluteGaloisGroup (v.adicCompletion K))
@@ -639,11 +667,11 @@ variable (τ : ∀ v : HeightOneSpectrum (𝓞 K),
   (σ : ∀ v : HeightOneSpectrum (𝓞 K), Field.absoluteGaloisGroup (v.adicCompletion K))
 
 include hχ in
-/-- **A character vanishes on almost all local Artin symbols of a global element.** For a
-character `χ : G_K → ℚ/ℤ` with open kernel and `a ∈ Kˣ`, choose at every finite place `v` a
-representative `σ v` of the absolute local Artin symbol of `a ∈ K_vˣ`. Then `χ` vanishes on the
-image of `σ v` in `G_K` at all but finitely many `v`: these values are the local invariants of
-the global carry class `a ∪ δχ`. -/
+/-- *A character vanishes on almost all local Artin symbols of a global element.* For a character
+$`\chi : G_K \to \mathbb{Q}/\mathbb{Z}` with open kernel and $`a \in K^x`, choose at every finite
+place $`v` a representative $`\sigma v` of the absolute local Artin symbol of $`a \in K_v^x`. Then
+{lean}`χ` vanishes on the image of $`\sigma v` in $`G_K` at all but finitely many $`v`: these values
+are the local invariants of the global carry class $`a \cup \delta\chi`. -/
 theorem finite_setOf_apply_absoluteGaloisGroupMap_ne_zero
     (hσ : ∀ v, (σ v : Field.absoluteGaloisGroupAbelianization (v.adicCompletion K)) =
       artinMap (v.adicCompletion K) (Units.map (algebraMap K (v.adicCompletion K)) a)) :
@@ -655,11 +683,13 @@ theorem finite_setOf_apply_absoluteGaloisGroupMap_ne_zero
 variable (τ' : ∀ w : InfinitePlace K, SeparableClosure K →ₐ[K] SeparableClosure w.Completion)
   (σ' : ∀ w : InfinitePlace K, Field.absoluteGaloisGroup w.Completion)
 
-/-- **The sum of the local invariants of a global carry class.** For a character
-`χ : G_K → ℚ/ℤ` with open kernel and `a ∈ Kˣ`, choose at every place a representative of the
-local Artin symbol of `a`. Then the sum of the local invariants of the carry class `a ∪ δχ` is the
-sum of the values of `χ` on the images of these representatives in `G_K`, computed over any finite
-set `S` of finite places outside which those values vanish. -/
+/-- *The sum of the local invariants of a global carry class.* For a character
+$`\chi : G_K \to \mathbb{Q}/\mathbb{Z}` with open kernel and $`a \in K^x`, choose at every place a
+representative of the local Artin symbol of {lean}`a`. Then the sum of the local invariants of the
+carry class $`a \cup \delta\chi` is the sum of the values of {lean}`χ` on the images of these
+representatives in $`G_K`, computed over any finite set {lean}`S` of finite places outside which
+those values vanish.
+-/
 theorem sumLocalInv_brLocalization_characterCarryCocycle
     (hσ : ∀ v, (σ v : Field.absoluteGaloisGroupAbelianization (v.adicCompletion K)) =
       artinMap (v.adicCompletion K) (Units.map (algebraMap K (v.adicCompletion K)) a))
@@ -680,10 +710,11 @@ theorem sumLocalInv_brLocalization_characterCarryCocycle
   simp only [hfin, infiniteInvAt_characterCarryCocycle_of_mk_eq_infiniteArtinAt χ hχ a _ (τ' _)
     (σ' _) (hσ' _)]
 
-/-- **The sum of the local invariants of a global carry class**, as a finite sum over all finite
-places: for a character `χ : G_K → ℚ/ℤ` with open kernel and `a ∈ Kˣ`, the sum of the local
-invariants of `a ∪ δχ` is `∑ᶠ v, χ (Art_v a) + ∑_w χ (Art_w a)`, the local Artin symbols being
-read in `G_K` through chosen representatives and decomposition maps. -/
+/-- *The sum of the local invariants of a global carry class*, as a finite sum over all finite
+places: for a character $`\chi : G_K \to \mathbb{Q}/\mathbb{Z}` with open kernel and $`a \in K^x`,
+the sum of the local invariants of $`a \cup \delta\chi` is
+$`\sum^{f}_v \chi(\operatorname{Art}_v(a)) + \sum_w \chi(\operatorname{Art}_w(a))`, the local Artin
+symbols being read in $`G_K` through chosen representatives and decomposition maps. -/
 theorem sumLocalInv_brLocalization_characterCarryCocycle_eq_finsum
     (hσ : ∀ v, (σ v : Field.absoluteGaloisGroupAbelianization (v.adicCompletion K)) =
       artinMap (v.adicCompletion K) (Units.map (algebraMap K (v.adicCompletion K)) a))
@@ -715,13 +746,14 @@ variable [NumberField K] (E : IntermediateField K (SeparableClosure K)) [FiniteD
   (σ : Kˣ → ∀ v : HeightOneSpectrum (𝓞 K), Field.absoluteGaloisGroup (v.adicCompletion K))
   (σ' : Kˣ → ∀ w : InfinitePlace K, Field.absoluteGaloisGroup w.Completion)
 
-/-- **The sum of the local invariants on the classes split by a cyclic extension.** Let `E/K` be a
-Galois extension of a number field inside `Kˢ`, and `χ` a character of `Gal(E/K)` with
-`χ(g) = 1 / [E : K]` at some `g` (which is then a generator, so `E/K` is cyclic). For every
-`a ∈ Kˣ`, choose at every place a representative of the local Artin symbol of `a` and read it in
-`Gal(E/K)` through a decomposition map. Then the sum of the local invariants vanishes on every
-Brauer class split by `E` exactly when the product formula `∑_v χ (Art_v a) = 0` holds for every
-`a ∈ Kˣ`. -/
+/-- *The sum of the local invariants on the classes split by a cyclic extension.* Let $`E/K` be a
+Galois extension of a number field inside $`K^s`, and {lean}`χ` a character of
+$`\operatorname{Gal}(E/K)` with $`\chi(g) = 1 / [E : K]` at some {lean}`g` (which is then a
+generator, so $`E/K` is cyclic). For every $`a \in K^x`, choose at every place a representative of
+the local Artin symbol of $`a` and read it in $`\operatorname{Gal}(E/K)` through a decomposition
+map. Then the sum of the local invariants vanishes on every Brauer class split by {lean}`E` exactly
+when the product formula $`\sum_v \chi(\operatorname{Art}_v(a)) = 0` holds for every $`a \in K^x`.
+-/
 theorem forall_sumLocalInv_brLocalization_relBrInfl_eq_zero_iff
     (hχ : χ (.ofMul g) = ((1 / Module.finrank K E : ℚ) : AddCircle (1 : ℚ)))
     (hσ : ∀ a v, (σ a v : Field.absoluteGaloisGroupAbelianization (v.adicCompletion K)) =

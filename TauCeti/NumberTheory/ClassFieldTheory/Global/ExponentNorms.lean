@@ -9,54 +9,62 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Local.Reciprocity
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Range
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Norm.LocalNorm
 import TauCeti.NumberTheory.NumberField.LocalGlobal.DecompositionGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Idele norms from a Galois extension of exponent `n`
+# Idele norms from a Galois extension of exponent $`n`
 
-Let `L/K` be a finite Galois extension of number fields such that `n` kills `Gal(L/K)`, for
-instance a Kummer extension `K(Δ^{1/n})` of a field containing the `n`-th roots of unity. This
-file shows that the ideles of the following shape are norms of ideles of `L`:
+Let $`L/K` be a finite Galois extension of number fields such that $`n` kills
+$`\operatorname{Gal}(L/K)`, for instance a Kummer extension $`K(\Delta^{1/n})` of a field containing
+the $`n`-th roots of unity. This file shows that the ideles of the following shape are norms of
+ideles of $`L`:
 
-```text
+```
 ∏_{v ∈ S} (K_vˣ)ⁿ × ∏_{v ∈ T} K_vˣ × ∏_{v ∉ S ∪ T} 𝒪_vˣ × ∏_{v ∣ ∞} (K_vˣ)ⁿ,
 ```
 
-where `L/K` is unramified at the finite places outside `S ∪ T` and the places of `T` split
-completely in `L`. By the placewise criterion `GlobalNumberFields.mem_range_ideleNormMap_iff` it is
-enough to treat one place at a time.
+where $`L/K` is unramified at the finite places outside $`S \cup T` and the places of $`T` split
+completely in $`L`. By the placewise criterion
+{name (full := TauCeti.GlobalNumberFields.mem_range_ideleNormMap_iff)}`GlobalNumberFields.mem_range_ideleNormMap_iff`
+it is enough to treat one place at a time.
 
-* At a finite place, the local Galois group `Gal(L_w/K_v)` is the decomposition group of `w`, a
-  subgroup of `Gal(L/K)`, so `n` kills it, and local reciprocity makes every `n`-th power a norm
-  (`powerSubgroup_le_normGroup_of_exponent_dvd`).
-* At an infinite place, the local degree `[L_w : K_v]` is the order of the decomposition group,
-  which is `1` or `2`; that group is cyclic, so its order divides `n` and every `n`-th power is a
-  power of `a ^ [L_w : K_v] = N_{L_w/K_v}(a)` (`TauCeti.pow_mem_range_normUnits_completion`).
-* At a place outside `S ∪ T`, units are norms from the unramified completions
-  (`TauCeti.exists_unit_preimages_of_isUnramifiedAt`).
+* At a finite place, the local Galois group $`\operatorname{Gal}(L_w/K_v)` is the decomposition
+  group of $`w`, a subgroup of $`\operatorname{Gal}(L/K)`, so $`n` kills it, and local reciprocity
+  makes every $`n`-th power a norm
+  ({name (full := TauCeti.ClassFieldTheory.powerSubgroup_le_normGroup_of_exponent_dvd)}`powerSubgroup_le_normGroup_of_exponent_dvd`).
+* At an infinite place, the local degree $`[L_w : K_v]` is the order of the decomposition group,
+  which is $`1` or $`2`; that group is cyclic, so its order divides $`n` and every $`n`-th power is
+  a power of $`a^{[L_w : K_v]} = N_{L_w/K_v}(a)`
+  ({name}`TauCeti.pow_mem_range_normUnits_completion`).
+* At a place outside $`S \cup T`, units are norms from the unramified completions
+  ({name}`TauCeti.exists_unit_preimages_of_isUnramifiedAt`).
 * At a place of local degree one, every element is a norm
-  (`TauCeti.mem_range_normUnits_adicCompletion_of_finrank_eq_one`).
+  ({name}`TauCeti.mem_range_normUnits_adicCompletion_of_finrank_eq_one`).
 
 This is the inclusion of the "Kummer idele subgroup" in the norms of the Kummer extension, the
-norm half of the computation of the norm index of a Kummer extension through `S`-units in the
+norm half of the computation of the norm index of a Kummer extension through $`S`-units in the
 proof of the second fundamental inequality and of global existence.
 
-For a global element the finite and infinite cases combine: every `n`-th power in `Kˣ` is a norm at
-every place (`isLocalNormEverywhere_pow_of_exponent_dvd`). For a biquadratic extension, `n = 2`,
-this is the local half of the failure of the Hasse norm principle: squares are local norms
-everywhere, but need not be global norms.
+For a global element the finite and infinite cases combine: every $`n`-th power in $`K^x` is a norm
+at every place
+({forward (full := TauCeti.ClassFieldTheory.isLocalNormEverywhere_pow_of_exponent_dvd)}`isLocalNormEverywhere_pow_of_exponent_dvd`).
+For a biquadratic extension, $`n = 2`, this is the local half of the failure of the Hasse norm
+principle: squares are local norms everywhere, but need not be global norms.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.pow_mem_range_normUnits_adicCompletion`: at a finite place every
-  `n`-th power is a local norm.
-* `TauCeti.ClassFieldTheory.mem_range_ideleNormMap_of_exponent_dvd`: the ideles displayed above
-  are idele norms from `L`.
-* `TauCeti.ClassFieldTheory.isLocalNormEverywhere_pow_of_exponent_dvd`: every `n`-th power of
-  `Kˣ` is a local norm everywhere.
+* {forward}`TauCeti.ClassFieldTheory.pow_mem_range_normUnits_adicCompletion`: at a finite place
+  every $`n`-th power is a local norm.
+* {forward}`TauCeti.ClassFieldTheory.mem_range_ideleNormMap_of_exponent_dvd`: the ideles displayed
+  above are idele norms from $`L`.
+* {forward}`TauCeti.ClassFieldTheory.isLocalNormEverywhere_pow_of_exponent_dvd`: every $`n`-th power
+  of $`K^x` is a local norm everywhere.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, §5 (the second inequality through
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, §5 (the second inequality through
   Kummer theory) and §9 (the existence theorem).
 -/
 
@@ -73,9 +81,10 @@ namespace TauCeti.ClassFieldTheory
 variable (K : Type) [Field K] [NumberField K] (L : Type*) [Field L] [NumberField L] [Algebra K L]
   [IsGalois K L]
 
-/-- **`n`-th powers are local norms at a finite place.** If `n` kills `Gal(L/K)`, then every
-`n`-th power of `K_vˣ` is a norm from the local étale algebra `K_v ⊗[K] L`: the local Galois group
-at a place above `v` is a decomposition group, so `n` kills it too, and local reciprocity applies.
+/-- *{lean}`n`-th powers are local norms at a finite place.* If {lean}`n` kills
+$`\operatorname{Gal}(L/K)`, then every {lean}`n`-th power of $`K_v^x` is a norm from the local étale
+algebra $`K_v \otimes_{K} L`: the local Galois group at a place above {lean}`v` is a decomposition
+group, so {lean}`n` kills it too, and local reciprocity applies.
 -/
 theorem pow_mem_range_normUnits_adicCompletion {n : ℕ} (hn : Monoid.exponent Gal(L/K) ∣ n)
     (v : HeightOneSpectrum (𝓞 K)) (a : (v.adicCompletion K)ˣ) :
@@ -99,12 +108,13 @@ theorem pow_mem_range_normUnits_adicCompletion {n : ℕ} (hn : Monoid.exponent G
   ext
   simp [hb]
 
-/-- **Idele norms from a Galois extension of exponent `n`.** Let `L/K` be a finite Galois
-extension of number fields such that `n` kills `Gal(L/K)`. Let `S` and `T` be sets of finite
-places of `K` such that each place of `T` has a completion of `L` above it of degree one, and each
-finite place outside `S ∪ T` has an unramified place of `L` above it. Then an idele of `K` is the
-norm of an idele of `L` as soon as its coordinates are `n`-th powers at the places of `S` and at
-the infinite places, and units at the finite places outside `S ∪ T`. -/
+/-- *Idele norms from a Galois extension of exponent {lean}`n`.* Let $`L/K` be a finite Galois
+extension of number fields such that {lean}`n` kills $`\operatorname{Gal}(L/K)`. Let {lean}`S` and
+{lean}`T` be sets of finite places of {lean}`K` such that each place of {lean}`T` has a completion
+of {lean}`L` above it of degree one, and each finite place outside $`S \cup T` has an unramified
+place of {lean}`L` above it. Then an idele of {lean}`K` is the norm of an idele of {lean}`L` as soon
+as its coordinates are {lean}`n`-th powers at the places of {lean}`S` and at the infinite places,
+and units at the finite places outside $`S \cup T`. -/
 theorem mem_range_ideleNormMap_of_exponent_dvd {n : ℕ} (hn : Monoid.exponent Gal(L/K) ∣ n)
     {S T : Set (HeightOneSpectrum (𝓞 K))}
     (hT : ∀ v ∈ T, ∃ w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal},
@@ -128,9 +138,9 @@ theorem mem_range_ideleNormMap_of_exponent_dvd {n : ℕ} (hn : Monoid.exponent G
   · obtain ⟨y, hy⟩ := (mem_powerSubgroup_iff n).1 (hxinf v)
     exact hy ▸ pow_mem_range_normUnits_completion K L hn v y
 
-/-- **`n`-th powers are local norms everywhere.** If `n` kills `Gal(L/K)`, then for every
-`x ∈ Kˣ` the power `xⁿ` is a norm from the local étale algebra `K_v ⊗[K] L` at every finite and
-every infinite place `v` of `K`. -/
+/-- *{lean}`n`-th powers are local norms everywhere.* If {lean}`n` kills $`\operatorname{Gal}(L/K)`,
+then for every $`x \in K^x` the power $`x^n` is a norm from the local étale algebra
+$`K_v \otimes_{K} L` at every finite and every infinite place $`v` of {lean}`K`. -/
 theorem isLocalNormEverywhere_pow_of_exponent_dvd {n : ℕ} (hn : Monoid.exponent Gal(L/K) ∣ n)
     (x : Kˣ) : GlobalNumberFields.IsLocalNormEverywhere K L (x ^ n) :=
   (GlobalNumberFields.isLocalNormEverywhere_def _).2 ⟨fun v ↦ by

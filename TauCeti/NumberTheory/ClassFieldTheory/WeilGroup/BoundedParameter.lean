@@ -10,47 +10,53 @@ public import Mathlib.RepresentationTheory.Semisimple
 public import TauCeti.NumberTheory.ClassFieldTheory.WeilGroup.Archimedean.Basic
 public import TauCeti.RepresentationTheory.ClassicalGroups.Standard
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded archimedean parameters
 
-An `n`-dimensional parameter of a group `G`, such as the Weil groups `W_ℂ = ℂˣ` and
-`W_ℝ = ℂˣ ⊔ jℂˣ`, is a homomorphism `r : G → GL_n(ℂ)`. It is **bounded**
-(`TauCeti.ClassFieldTheory.IsBoundedParameter`) when its image is relatively compact in
-`GL_n(ℂ)`. For a parameter of `GL_n(ℝ)` or `GL_n(ℂ)`, boundedness is the Weil-group counterpart of
-temperedness. Boundedness asks for a relatively compact image, not merely for bounded eigenvalues
-of the individual matrices: the parameter `w ↦ [[1, log |norm w|], [0, 1]]` of `W_ℝ` has every
-eigenvalue equal to `1` and is not bounded
-(`TauCeti.ClassFieldTheory.WeilGroupReal.not_isBoundedParameter_logNormUnipotent`).
+An $`n`-dimensional parameter of a group $`G`, such as the Weil groups
+$`W_{\mathbb{C}} = \mathbb{C}^x` and `W_ℝ = ℂˣ ⊔ jℂˣ`, is a homomorphism
+$`r : G \to \operatorname{GL}_n(\mathbb{C})`. It is *bounded*
+({forward}`TauCeti.ClassFieldTheory.IsBoundedParameter`) when its image is relatively compact in
+$`\operatorname{GL}_n(\mathbb{C})`. For a parameter of $`\operatorname{GL}_n(\mathbb{R})` or
+$`\operatorname{GL}_n(\mathbb{C})`, boundedness is the Weil-group counterpart of temperedness.
+Boundedness asks for a relatively compact image, not merely for bounded eigenvalues of the
+individual matrices: the parameter `w ↦ [[1, log |norm w|], [0, 1]]` of $`W_{\mathbb{R}}` has every
+eigenvalue equal to $`1` and is not bounded
+({forward}`TauCeti.ClassFieldTheory.WeilGroupReal.not_isBoundedParameter_logNormUnipotent`).
 
-Since `ℂˣ` has index two in `W_ℝ`, a parameter of `W_ℝ` is bounded exactly when its restriction
-to `W_ℂ` is (`TauCeti.ClassFieldTheory.WeilGroupReal.isBoundedParameter_restrictComplex_iff`).
+Since $`\mathbb{C}^x` has index two in $`W_{\mathbb{R}}`, a parameter of $`W_{\mathbb{R}}` is
+bounded exactly when its restriction to $`W_{\mathbb{C}}` is
+({forward}`TauCeti.ClassFieldTheory.WeilGroupReal.isBoundedParameter_restrictComplex_iff`).
 
 ## Main definitions
 
 * `TauCeti.ClassFieldTheory.IsBoundedParameter r`: the image of `r : G →* GL_n(ℂ)` is relatively
   compact.
-* `TauCeti.ClassFieldTheory.WeilGroupReal.restrictComplex r`: the restriction of a parameter of
-  `W_ℝ` to `W_ℂ = ℂˣ`.
-* `TauCeti.ClassFieldTheory.WeilGroupReal.logNormUnipotent`: the continuous parameter
-  `w ↦ [[1, log |norm w|], [0, 1]]` of `W_ℝ`.
+* {forward_lean}`TauCeti.ClassFieldTheory.WeilGroupReal.restrictComplex r`: the restriction of a
+  parameter of $`W_{\mathbb{R}}` to $`W_{\mathbb{C}} = \mathbb{C}^x`.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.logNormUnipotent`: the continuous parameter
+  `w ↦ [[1, log |norm w|], [0, 1]]` of $`W_{\mathbb{R}}`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.IsBoundedParameter.comp`: boundedness passes to the composite with a
-  homomorphism into `G`.
-* `TauCeti.ClassFieldTheory.isBoundedParameter_of_compactSpace`: continuous parameters of compact
-  groups are bounded.
-* `TauCeti.ClassFieldTheory.WeilGroupReal.isBoundedParameter_restrictComplex_iff`: a parameter of
-  `W_ℝ` is bounded exactly when its restriction to `W_ℂ` is.
-* `TauCeti.ClassFieldTheory.WeilGroupReal.not_isSemisimpleRepresentation_logNormUnipotent`: the
-  unipotent parameter `w ↦ [[1, log |norm w|], [0, 1]]` is not semisimple.
-* `TauCeti.ClassFieldTheory.WeilGroupReal.not_isBoundedParameter_logNormUnipotent`: the unipotent
-  parameter `w ↦ [[1, log |norm w|], [0, 1]]` is not bounded.
+* {forward}`TauCeti.ClassFieldTheory.IsBoundedParameter.comp`: boundedness passes to the composite
+  with a homomorphism into $`G`.
+* {forward}`TauCeti.ClassFieldTheory.isBoundedParameter_of_compactSpace`: continuous parameters of
+  compact groups are bounded.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.isBoundedParameter_restrictComplex_iff`: a
+  parameter of $`W_{\mathbb{R}}` is bounded exactly when its restriction to $`W_{\mathbb{C}}` is.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.not_isSemisimpleRepresentation_logNormUnipotent`:
+  the unipotent parameter `w ↦ [[1, log |norm w|], [0, 1]]` is not semisimple.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.not_isBoundedParameter_logNormUnipotent`: the
+  unipotent parameter `w ↦ [[1, log |norm w|], [0, 1]]` is not bounded.
 
 ## References
 
-* A. W. Knapp, *Local Langlands correspondence: the archimedean case*, §3, pp.401–403.
+* A. W. Knapp, _Local Langlands correspondence: the archimedean case_, §3, pp.401–403.
 -/
 
 public section
@@ -59,9 +65,9 @@ open Matrix
 
 namespace TauCeti.ClassFieldTheory
 
-/-- An `n`-dimensional parameter `r : G →* GL_n(ℂ)` is **bounded** when its image is relatively
-compact in `GL_n(ℂ)`. This is stronger than asking each `r g` to have eigenvalues of absolute
-value one. -/
+/-- An {lean}`n`-dimensional parameter `r : G →* GL_n(ℂ)` is *bounded* when its image is relatively
+compact in $`\operatorname{GL}_n(\mathbb{C})`. This is stronger than asking each `r g` to have
+eigenvalues of absolute value one. -/
 def IsBoundedParameter {G : Type*} [Group G] {n : ℕ} (r : G →* GL (Fin n) ℂ) : Prop :=
   IsCompact (closure (Set.range r))
 
@@ -85,7 +91,7 @@ namespace WeilGroupReal
 
 variable {n : ℕ}
 
-/-- The restriction of a parameter of `W_ℝ` to `W_ℂ = ℂˣ`. -/
+/-- The restriction of a parameter of $`W_{\mathbb{R}}` to $`W_{\mathbb{C}} = \mathbb{C}^x`. -/
 def restrictComplex (r : WeilGroupReal →* GL (Fin n) ℂ) : WeilGroupComplex →* GL (Fin n) ℂ :=
   r.comp includeComplex
 
@@ -100,9 +106,9 @@ theorem continuous_restrictComplex {r : WeilGroupReal →* GL (Fin n) ℂ} (hr :
     Continuous (restrictComplex r) :=
   hr.comp continuous_includeComplex
 
-/-- **Boundedness is detected on `ℂˣ`.** A parameter of `W_ℝ` is bounded exactly when its
-restriction to `W_ℂ = ℂˣ` is: the image of `W_ℝ = ℂˣ ⊔ jℂˣ` is the union of the image of `ℂˣ` and
-its translate by `r j`. -/
+/-- *Boundedness is detected on $`\mathbb{C}^x`.* A parameter of $`W_{\mathbb{R}}` is bounded
+exactly when its restriction to $`W_{\mathbb{C}} = \mathbb{C}^x` is: the image of `W_ℝ = ℂˣ ⊔ jℂˣ`
+is the union of the image of $`\mathbb{C}^x` and its translate by {lean}`r j`. -/
 @[simp]
 theorem isBoundedParameter_restrictComplex_iff (r : WeilGroupReal →* GL (Fin n) ℂ) :
     IsBoundedParameter (restrictComplex r) ↔ IsBoundedParameter r := by
@@ -119,8 +125,8 @@ theorem isBoundedParameter_restrictComplex_iff (r : WeilGroupReal →* GL (Fin n
 
 /-! ### A unipotent parameter with unbounded image -/
 
-/-- The homomorphism `ℝˣ →* Multiplicative ℂ`, `t ↦ log |t|`, written `Real.log t` because
-`Real.log` already ignores the sign. -/
+/-- The homomorphism {lean}`ℝˣ →* Multiplicative ℂ`, $`t \mapsto \log |t|`, written
+{forward_lean}`Real.log t` because {name}`Real.log` already ignores the sign. -/
 private noncomputable def logAbs : ℝˣ →* Multiplicative ℂ where
   toFun t := .ofAdd (Real.log (t : ℝ) : ℂ)
   map_one' := by simp
@@ -130,14 +136,14 @@ private noncomputable def logAbs : ℝˣ →* Multiplicative ℂ where
 private theorem logAbs_apply (t : ℝˣ) : logAbs t = .ofAdd (Real.log (t : ℝ) : ℂ) :=
   (rfl)
 
-/-- **The parameter `w ↦ [[1, log |norm w|], [0, 1]]` of `W_ℝ`**: every `w` acts by a unipotent
-matrix, with both eigenvalues `1`, and the parameter is continuous
-(`TauCeti.ClassFieldTheory.WeilGroupReal.continuous_logNormUnipotent`) but not bounded
-(`TauCeti.ClassFieldTheory.WeilGroupReal.not_isBoundedParameter_logNormUnipotent`). -/
+/-- *The parameter `w ↦ [[1, log |norm w|], [0, 1]]` of $`W_{\mathbb{R}}`*: every $`w` acts by a
+unipotent matrix, with both eigenvalues $`1`, and the parameter is continuous
+({forward}`TauCeti.ClassFieldTheory.WeilGroupReal.continuous_logNormUnipotent`) but not bounded
+({forward}`TauCeti.ClassFieldTheory.WeilGroupReal.not_isBoundedParameter_logNormUnipotent`). -/
 noncomputable def logNormUnipotent : WeilGroupReal →* GL (Fin 2) ℂ :=
   GeneralLinearGroup.upperRightHom.toMonoidHom.comp (logAbs.comp norm)
 
-/-- `logNormUnipotent w` is Mathlib's unipotent matrix `upperRightHom (log |norm w|)`. -/
+/-- {lean}`logNormUnipotent w` is Mathlib's unipotent matrix `upperRightHom (log |norm w|)`. -/
 theorem logNormUnipotent_apply (w : WeilGroupReal) :
     logNormUnipotent w = GeneralLinearGroup.upperRightHom (Real.log (norm w : ℝ) : ℂ) := by
   simp [logNormUnipotent, logAbs_apply]
@@ -148,7 +154,7 @@ theorem coe_logNormUnipotent (w : WeilGroupReal) :
       !![1, (Real.log (norm w : ℝ) : ℂ); 0, 1] := by
   simp [logNormUnipotent_apply, GeneralLinearGroup.upperRightHom_apply]
 
-/-- The `(0, 1)` entry of `logNormUnipotent w` is `log |norm w|`. -/
+/-- The $`(0, 1)` entry of {lean}`logNormUnipotent w` is `log |norm w|`. -/
 theorem logNormUnipotent_apply_zero_one (w : WeilGroupReal) :
     (logNormUnipotent w : Matrix (Fin 2) (Fin 2) ℂ) 0 1 = (Real.log (norm w : ℝ) : ℂ) := by
   simp
@@ -160,8 +166,8 @@ theorem continuous_logNormUnipotent : Continuous logNormUnipotent := by
   exact GeneralLinearGroup.continuous_upperRightHom.comp <| Complex.continuous_ofReal.comp <|
     (Units.continuous_val.comp continuous_norm).log fun w ↦ (norm w).ne_zero
 
-/-- **A unipotent parameter need not be bounded.** The parameter
-`w ↦ [[1, log |norm w|], [0, 1]]` has both eigenvalues `1` at every `w` but unbounded image, since
+/-- *A unipotent parameter need not be bounded.* The parameter
+`w ↦ [[1, log |norm w|], [0, 1]]` has both eigenvalues $`1` at every $`w` but unbounded image, since
 `log |norm w|` takes every real value. -/
 theorem not_isBoundedParameter_logNormUnipotent : ¬ IsBoundedParameter logNormUnipotent := by
   intro h
@@ -173,9 +179,9 @@ theorem not_isBoundedParameter_logNormUnipotent : ¬ IsBoundedParameter logNormU
     Real.norm_eq_abs] at this
   linarith [le_abs_self (B + 1)]
 
-/-- **The unipotent parameter is not semisimple.** The line `ℂ e₀` is stable under
-`w ↦ [[1, log |norm w|], [0, 1]]`, but has no stable complement: a vector `v` with `v 1 ≠ 0` is
-moved by `v 1 • e₀` by an element `w` with `log |norm w| = 1`. -/
+/-- *The unipotent parameter is not semisimple.* The line $`\mathbb{C} e_0` is stable under
+`w ↦ [[1, log |norm w|], [0, 1]]`, but has no stable complement: a vector $`v` with $`v 1 \ne 0` is
+moved by $`v 1 \cdot e_0` by an element $`w` with `log |norm w| = 1`. -/
 theorem not_isSemisimpleRepresentation_logNormUnipotent :
     ¬ Representation.IsSemisimpleRepresentation ((stdRep ℂ 2).comp logNormUnipotent) := by
   intro h

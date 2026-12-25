@@ -7,60 +7,76 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.IdeleClass.FiniteExistence
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Units.UnitFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous existence theorem on the finite ideles
 
-For a number field `K` and a continuous homomorphism `θ : 𝔸_{K,f}^× →* C` into a `T₁` space `C`
-with a group structure that vanishes on the principal finite ideles `K^×`, there exists a unique
-continuous homomorphism `μ : G_K^ab →* C` such that `μ ∘ Art_K = θ`
-(`TauCeti.ClassFieldTheory.existsUnique_continuous_comp_finiteIdeleArtinMap_eq`).
+For a number field $`K` and a continuous homomorphism $`\theta \colon \mathbb{A}_{K,f}^\times \to C`
+into a $`T_1` space $`C` with a group structure that vanishes on the principal finite ideles
+$`K^\times`, there exists a unique continuous homomorphism $`\mu \colon G_K^{\mathrm{ab}} \to C`
+such that $`\mu \circ \operatorname{Art}_K = \theta`
+({forward}`TauCeti.ClassFieldTheory.existsUnique_continuous_comp_finiteIdeleArtinMap_eq`).
 
 This lifts the open-kernel existence theorem
-(`TauCeti.ClassFieldTheory.exists_comp_finiteIdeleArtinMap_eq_of_isOpen_ker`) from discrete
-targets to arbitrary `T₁` targets, and requires neither `[IsTopologicalGroup C]` nor that `K` be
-totally complex.
+({name}`TauCeti.ClassFieldTheory.exists_comp_finiteIdeleArtinMap_eq_of_isOpen_ker`) from discrete
+targets to arbitrary $`T_1` targets, and requires neither {name}`IsTopologicalGroup` $`C` nor that
+$`K` be totally complex.
 
 ## Proof
 
-1. **Open-subgroup basis at `1` in `𝔸_{K,f}^×`**: `𝔸_{K,f}^×` is a nonarchimedean group
-   (`IsDedekindDomain.FiniteAdeleRing.instNonarchimedeanGroupUnits`), so every neighbourhood of `1`
-   contains an open subgroup.
-2. **Kernel containment**
-   (`coe_ker_finiteIdeleArtinMap_subset_closure_range_unitEmbedding`): for any open subgroup `U` of
-   `𝔸_{K,f}^×`, applying `exists_comp_finiteIdeleArtinMap_eq_of_isOpen_ker` to the quotient by
-   `K^× · U` places `ker Art_K` inside `K^× · U`. Varying `U` over the open-subgroup basis yields
-   `ker Art_K ⊆ closure K^×`. Since `C` is `T₁`, `ker θ = θ⁻¹({1})` is closed and contains `K^×`,
-   hence contains `ker Art_K`.
-3. **Compact slice and continuity**: by `exists_isCompact_surjOn_finiteIdeleArtinMap`, `Art_K`
-   maps a compact subset `S ⊆ 𝔸_{K,f}^×` continuously onto the Hausdorff group `G_K^ab` (in
-   particular, `surjective_finiteIdeleArtinMap`). A continuous surjection from a compact space to a
-   Hausdorff space is a closed map, hence a quotient map, which transfers continuity of `θ` on `S`
-   to the unique factor `μ` on `G_K^ab`.
+1. *Open-subgroup basis at $`1` in $`\mathbb{A}_{K,f}^\times`*: $`\mathbb{A}_{K,f}^\times` is a
+   nonarchimedean group ({name}`IsDedekindDomain.FiniteAdeleRing.instNonarchimedeanGroupUnits`), so
+   every neighbourhood of $`1` contains an open subgroup.
+2. *Kernel containment*
+   ({forward (full := TauCeti.ClassFieldTheory.coe_ker_finiteIdeleArtinMap_subset_closure_range_unitEmbedding)}`coe_ker_finiteIdeleArtinMap_subset_closure_range_unitEmbedding`):
+   for any open subgroup $`U` of $`\mathbb{A}_{K,f}^\times`, applying
+   {name (full := TauCeti.ClassFieldTheory.exists_comp_finiteIdeleArtinMap_eq_of_isOpen_ker)}`exists_comp_finiteIdeleArtinMap_eq_of_isOpen_ker`
+   to the quotient by $`K^\times \cdot U` places $`\ker \operatorname{Art}_K` inside
+   $`K^\times \cdot U`. Varying $`U` over the open-subgroup basis yields
+   $`\ker \operatorname{Art}_K \subseteq \operatorname{closure}(K^\times)`. Since $`C` is $`T_1`,
+   $`\ker \theta = \theta^{-1}(\{1\})` is closed and contains $`K^\times`, hence contains
+   $`\ker \operatorname{Art}_K`.
+3. *Compact slice and continuity*: by
+   {name (full := TauCeti.ClassFieldTheory.exists_isCompact_surjOn_finiteIdeleArtinMap)}`exists_isCompact_surjOn_finiteIdeleArtinMap`,
+   $`\operatorname{Art}_K` maps a compact subset $`S \subseteq \mathbb{A}_{K,f}^\times` continuously
+   onto the Hausdorff group $`G_K^{\mathrm{ab}}` (in particular,
+   {name (full := TauCeti.ClassFieldTheory.surjective_finiteIdeleArtinMap)}`surjective_finiteIdeleArtinMap`).
+   A continuous surjection from a compact space to a Hausdorff space is a closed map, hence a
+   quotient map, which transfers continuity of $`\theta` on $`S` to the unique factor $`\mu` on
+   $`G_K^{\mathrm{ab}}`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.coe_ker_finiteIdeleArtinMap_subset_closure_range_unitEmbedding`:
-  the kernel of `finiteIdeleArtinMap K` lies in the closure of the principal finite ideles.
-* `TauCeti.ClassFieldTheory.existsUnique_continuous_comp_finiteIdeleArtinMap_eq`:
-  every continuous homomorphism `θ : 𝔸_{K,f}^× →* C` into a `T₁` space with group structure,
-  trivial on `K^×`, factors uniquely through `finiteIdeleArtinMap K` via a continuous homomorphism
-  `μ : G_K^ab →* C`.
+* {forward}`TauCeti.ClassFieldTheory.coe_ker_finiteIdeleArtinMap_subset_closure_range_unitEmbedding`:
+  the kernel of $`\operatorname{finiteIdeleArtinMap}(K)` lies in the closure of the principal finite
+  ideles.
+* {forward}`TauCeti.ClassFieldTheory.existsUnique_continuous_comp_finiteIdeleArtinMap_eq`: every
+  continuous homomorphism $`\theta \colon \mathbb{A}_{K,f}^\times \to C` into a $`T_1` space with
+  group structure, trivial on $`K^\times`, factors uniquely through
+  $`\operatorname{finiteIdeleArtinMap}(K)` via a continuous homomorphism
+  $`\mu \colon G_K^{\mathrm{ab}} \to C`.
 
 ## Provenance
 
-Follows `New.exists_comp_artinMap` in `src/Lib/ClassField/Global/ExistenceTheorem.lean` of
-`grh-lean` (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC), generalized to arbitrary number fields `K` (dropping the totally-complex
-assumption) and to arbitrary `[Group C] [TopologicalSpace C] [T1Space C]` (dropping
-`[IsTopologicalGroup C]`), proved directly on Tau Ceti's global class formation and open-kernel
-existence theorem.
+Follows the source's Artin-map existence theorem in
+[src/Lib/ClassField/Global/ExistenceTheorem.lean][ExistenceTheorem] of
+[grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), generalized to arbitrary number fields $`K` (dropping the
+totally-complex assumption) and to arbitrary {name}`Group` $`C` with {name}`TopologicalSpace` $`C`
+and {name}`T1Space` $`C` (dropping {name}`IsTopologicalGroup` $`C`), proved directly on Tau Ceti's
+global class formation and open-kernel existence theorem.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V, §5.
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V, §5.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic
   Number Theory*, Chapter VII, §5.
+
+[ExistenceTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Global/ExistenceTheorem.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -72,8 +88,8 @@ namespace TauCeti.ClassFieldTheory
 
 variable {K : Type} [Field K] [NumberField K]
 
-/-- **Kernel of the finite-idele Artin map.** Every finite idele killed by `finiteIdeleArtinMap K`
-lies in the closure of the principal finite ideles `K^×`. -/
+/-- *Kernel of the finite-idele Artin map.* Every finite idele killed by
+{lean}`finiteIdeleArtinMap K` lies in the closure of the principal finite ideles $`K^\times`. -/
 theorem coe_ker_finiteIdeleArtinMap_subset_closure_range_unitEmbedding :
     ((finiteIdeleArtinMap K).ker : Set (FiniteAdeleRing (𝓞 K) K)ˣ) ⊆
       closure ((FiniteAdeleRing.unitEmbedding (𝓞 K) K).range :
@@ -106,10 +122,11 @@ theorem coe_ker_finiteIdeleArtinMap_subset_closure_range_unitEmbedding :
   rw [hpu_inv]
   exact hU_sub (U.toSubgroup.inv_mem hu)
 
-/-- **Continuous existence theorem on the finite ideles.** For any number field `K`, any group `C`
-equipped with a `T₁` topology, and any continuous homomorphism `θ : 𝔸_{K,f}^× →* C` trivial on
-`K^×`, there exists a unique continuous homomorphism `μ : G_K^ab →* C` satisfying
-`μ ∘ Art_K = θ`. -/
+/-- *Continuous existence theorem on the finite ideles.* For any number field {lean}`K`, any group
+{lean}`C` equipped with a $`T_1` topology, and any continuous homomorphism
+$`\theta \colon \mathbb{A}_{K,f}^\times \to C` trivial on $`K^\times`, there exists a unique
+continuous homomorphism $`\mu \colon G_K^{\mathrm{ab}} \to C` satisfying
+$`\mu \circ \operatorname{Art}_K = \theta`. -/
 theorem existsUnique_continuous_comp_finiteIdeleArtinMap_eq
     {C : Type*} [Group C] [TopologicalSpace C] [T1Space C]
     (θ : (FiniteAdeleRing (𝓞 K) K)ˣ →* C) (hθ_cont : Continuous θ)

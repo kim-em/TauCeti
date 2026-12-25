@@ -17,71 +17,87 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.FiniteExtension
 import TauCeti.NumberTheory.Cyclotomic.CyclotomicCharacter
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The archimedean Artin maps
 
-Let `w` be an infinite place of a field `K`, with completion `K_w`, which is `ℝ` or `ℂ`. The
-units formation of `K_w` carries the class formation `infiniteClassFormation w`, whose invariant is
-the archimedean Brauer invariant `infiniteInvMap w` after inflation. Its absolute Artin map, read
-through the identification of the ground level with `K_wˣ` and the comparison of the separable and
-algebraic closures, is the **archimedean Artin map**
+Let $`w` be an infinite place of a field $`K`, with completion $`K_w`, which is $`\mathbb{R}` or
+$`\mathbb{C}`. The units formation of $`K_w` carries the class formation
+$`\operatorname{infiniteClassFormation}(w)`, whose invariant is the archimedean Brauer invariant
+$`\operatorname{infiniteInvMap}(w)` after inflation. Its absolute Artin map, read through the
+identification of the ground level with $`K_w^x` and the comparison of the separable and algebraic
+closures, is the *archimedean Artin map*
 
-```text
+```
 infiniteArtinAt w : K_wˣ →* G_{K_w}^ab,
 ```
 
 into the topological abelianization of Mathlib's absolute Galois group, the target of the
-nonarchimedean `artinMap`. It is built from the formation machinery and the archimedean Brauer
-computation alone, with no reciprocity law.
+nonarchimedean {name (full := TauCeti.ClassFieldTheory.ClassFormation.artinMap)}`artinMap`. It is
+built from the formation machinery and the archimedean Brauer computation alone, with no reciprocity
+law.
 
-On every layer `V ◁ G_{K_w}` it is the abstract Artin map of `infiniteClassFormation w`
-(`infiniteArtinAt_layer`), so the character formula of a class formation gives the archimedean
-character formula `χ(Art_w x) = inv_w(x ∪ δχ)` (`character_infiniteArtinAt`). This is the form in
-which an archimedean Artin symbol enters a sum of local invariants.
+On every layer $`V \lhd G_{K_w}` it is the abstract Artin map of
+$`\operatorname{infiniteClassFormation}(w)`
+({forward (full := TauCeti.ClassFieldTheory.infiniteArtinAt_layer)}`infiniteArtinAt_layer`), so the
+character formula of a class formation gives the archimedean character formula
+$`\chi(\operatorname{Art}_w(x)) = \operatorname{inv}_w(x \cup \delta\chi)`
+({forward (full := TauCeti.ClassFieldTheory.character_infiniteArtinAt)}`character_infiniteArtinAt`).
+This is the form in which an archimedean Artin symbol enters a sum of local invariants.
 
-The map is explicit. At a complex place `G_{K_w}` is trivial, so `Art_w` is trivial
-(`infiniteArtinAt_eq_one_of_isComplex`). At a real place `G_{K_w}` has order two, so `Art_w` kills
-the squares, which are the positive elements, while the Artin map of the quadratic layer is
-surjective onto a group of order two; hence the kernel of `Art_w` is exactly `ℝ_{>0}`, the norm
-group of `ℂ/ℝ` (`infiniteArtinAt_eq_one_iff_of_isReal`). On roots of unity a lift of `Art_w(x)`
-therefore acts trivially for `x > 0` and by `ζ ↦ ζ⁻¹` for `x < 0`, that is, through the explicit
-real cyclotomic symbol `realCyclotomicSymbol` (`infiniteArtinAt_rootsOfUnity_of_isReal`): the
-nontrivial automorphism of `K_w(i)/K_w` sends `a + b i` to `a - b i`, so `ζ σ(ζ) = a² + b²` is a
-nonnegative root of unity in `K_w ≅ ℝ`. In particular the `p`-adic cyclotomic character of the
-Artin symbol of a negative element is `-1`
-(`abelianizedLocalCyclotomicCharacter_infiniteArtinAt_eq_neg_one_of_neg`). Finally, the
-archimedean Artin maps are functorial for the norm of a finite extension
-(`infiniteArtinAt_norm`), the archimedean analogue of `artinMap_norm`.
+The map is explicit. At a complex place $`G_{K_w}` is trivial, so $`\operatorname{Art}_w` is trivial
+({forward (full := TauCeti.ClassFieldTheory.infiniteArtinAt_eq_one_of_isComplex)}`infiniteArtinAt_eq_one_of_isComplex`).
+At a real place $`G_{K_w}` has order two, so $`\operatorname{Art}_w` kills the squares, which are
+the positive elements, while the Artin map of the quadratic layer is surjective onto a group of
+order two; hence the kernel of $`\operatorname{Art}_w` is exactly $`\mathbb{R}_{>0}`, the norm group
+of $`\mathbb{C}/\mathbb{R}`
+({forward (full := TauCeti.ClassFieldTheory.infiniteArtinAt_eq_one_iff_of_isReal)}`infiniteArtinAt_eq_one_iff_of_isReal`).
+On roots of unity a lift of $`\operatorname{Art}_w(x)` therefore acts trivially for $`x > 0` and by
+$`\zeta \mapsto \zeta^{-1}` for $`x < 0`, that is, through the explicit real cyclotomic symbol
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`realCyclotomicSymbol`
+({forward (full := TauCeti.ClassFieldTheory.infiniteArtinAt_rootsOfUnity_of_isReal)}`infiniteArtinAt_rootsOfUnity_of_isReal`):
+the nontrivial automorphism of $`K_w(i)/K_w` sends $`a + b i` to $`a - b i`, so
+$`\zeta \sigma(\zeta) = a^2 + b^2` is a nonnegative root of unity in $`K_w \cong \mathbb{R}`. In
+particular the $`p`-adic cyclotomic character of the Artin symbol of a negative element is $`-1`
+({forward (full := TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_infiniteArtinAt_eq_neg_one_of_neg)}`abelianizedLocalCyclotomicCharacter_infiniteArtinAt_eq_neg_one_of_neg`).
+Finally, the archimedean Artin maps are functorial for the norm of a finite extension
+({forward (full := TauCeti.ClassFieldTheory.infiniteArtinAt_norm)}`infiniteArtinAt_norm`), the
+archimedean analogue of
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Local.ArtinMap")}`TauCeti.ClassFieldTheory.artinMap_norm`.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.infiniteArtinAt`: the archimedean Artin map `K_wˣ →* G_{K_w}^ab`.
+* {forward}`TauCeti.ClassFieldTheory.infiniteArtinAt`: the archimedean Artin map
+  , a monoid homomorphism from $`K_w^\times` to $`G_{K_w}^{\mathrm{ab}}`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.infiniteArtinAt_apply`: the archimedean Artin map is the absolute
-  Artin map of `infiniteClassFormation w`.
-* `TauCeti.ClassFieldTheory.infiniteArtinAt_layer`: on every layer `V ◁ G_{K_w}`, the archimedean
-  Artin map is the Artin map of `infiniteClassFormation w`.
-* `TauCeti.ClassFieldTheory.character_infiniteArtinAt`: the archimedean character formula.
-* `TauCeti.ClassFieldTheory.infiniteArtinAt_eq_one_of_isComplex`: at a complex place the Artin map
-  is trivial.
-* `TauCeti.ClassFieldTheory.infiniteArtinAt_eq_one_iff_of_isReal`: at a real place the kernel of
-  the Artin map is the group of positive elements.
-* `TauCeti.ClassFieldTheory.infiniteArtinAt_rootsOfUnity_of_isReal`: at a real place the Artin
-  symbol acts on the `m`-th roots of unity through `realCyclotomicSymbol m`.
-* `TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_infiniteArtinAt_eq_neg_one_of_neg`:
-  at a real place the cyclotomic character of the Artin symbol of a negative element is `-1`.
-* `TauCeti.ClassFieldTheory.infiniteArtinAt_norm`: norm functoriality of the archimedean Artin
-  maps.
-* `TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_infiniteArtinAt_norm`: the `p`-adic
-  cyclotomic character of the archimedean Artin symbol along a local norm.
+* {forward}`TauCeti.ClassFieldTheory.infiniteArtinAt_apply`: the archimedean Artin map is the
+  absolute Artin map of $`\operatorname{infiniteClassFormation}(w)`.
+* {forward}`TauCeti.ClassFieldTheory.infiniteArtinAt_layer`: on every layer $`V \lhd G_{K_w}`, the
+  archimedean Artin map is the Artin map of $`\operatorname{infiniteClassFormation}(w)`.
+* {forward}`TauCeti.ClassFieldTheory.character_infiniteArtinAt`: the archimedean character formula.
+* {forward}`TauCeti.ClassFieldTheory.infiniteArtinAt_eq_one_of_isComplex`: at a complex place the
+  Artin map is trivial.
+* {forward}`TauCeti.ClassFieldTheory.infiniteArtinAt_eq_one_iff_of_isReal`: at a real place the
+  kernel of the Artin map is the group of positive elements.
+* {forward}`TauCeti.ClassFieldTheory.infiniteArtinAt_rootsOfUnity_of_isReal`: at a real place the
+  Artin symbol acts on the $`m`-th roots of unity through
+  {forward_lean (ns := TauCeti.ClassFieldTheory)}`realCyclotomicSymbol m`.
+* {forward}`TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_infiniteArtinAt_eq_neg_one_of_neg`:
+  at a real place the cyclotomic character of the Artin symbol of a negative element is $`-1`.
+* {forward}`TauCeti.ClassFieldTheory.infiniteArtinAt_norm`: norm functoriality of the archimedean
+  Artin maps.
+* {forward}`TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_infiniteArtinAt_norm`: the
+  $`p`-adic cyclotomic character of the archimedean Artin symbol along a local norm.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§1–4.
-* J. S. Milne, *Class Field Theory*, Chapter VII, §8 (the local Artin symbol at an archimedean
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§1–4.
+* J. S. Milne, _Class Field Theory_, Chapter VII, §8 (the local Artin symbol at an archimedean
   place), and Chapter VIII, §4.
 -/
 
@@ -95,20 +111,23 @@ open NormalLayer
 
 variable {K : Type} [Field K]
 
-/-- The **archimedean Artin map** `Art_w : K_wˣ →* G_{K_w}^ab` at an infinite place `w`: the map
-`ClassFormation.fieldArtinMap` of `infiniteClassFormation w`, that is, its absolute Artin map read
-on `K_wˣ` and in the topological abelianization of Mathlib's absolute Galois group of `K_w`, as for
-the nonarchimedean `artinMap`. On every layer it is the Artin map of
-that class formation (`infiniteArtinAt_layer`); it is trivial at a complex place
-(`infiniteArtinAt_eq_one_of_isComplex`) and has kernel the positive elements at a real place
-(`infiniteArtinAt_eq_one_iff_of_isReal`). -/
+/-- The *archimedean Artin map* $`\operatorname{Art}_w`, a monoid homomorphism from $`K_w^\times` to
+$`G_{K_w}^{\mathrm{ab}}`, at an infinite place {lean}`w`: the map
+{name}`ClassFormation.fieldArtinMap` of {lean}`infiniteClassFormation w`, that is, its absolute
+Artin map read on $`K_w^x` and in the topological abelianization of Mathlib's absolute Galois group
+of $`K_w`, as for the nonarchimedean
+{name (full := TauCeti.ClassFieldTheory.ClassFormation.artinMap)}`artinMap`. On every layer it is
+the Artin map of that class formation ({forward}`infiniteArtinAt_layer`); it is trivial at a complex
+place ({forward}`infiniteArtinAt_eq_one_of_isComplex`) and has kernel the positive elements at a
+real place ({forward}`infiniteArtinAt_eq_one_iff_of_isReal`). -/
 def infiniteArtinAt (w : InfinitePlace K) :
     w.Completionˣ →* Field.absoluteGaloisGroupAbelianization w.Completion :=
   (infiniteClassFormation w).fieldArtinMap
 
-/-- **The archimedean Artin map is the absolute Artin map of `infiniteClassFormation w`**: the
-absolute Artin symbol of `x ∈ K_wˣ`, regarded as an element of the ground level
-`((K_wˢ)ˣ)^{G_{K_w}}`, carried from `Gal(K_wˢ/K_w)^ab` to `Gal(AlgebraicClosure K_w/K_w)^ab`. -/
+/-- *The archimedean Artin map is the absolute Artin map of {lean}`infiniteClassFormation w`*: the
+absolute Artin symbol of $`x \in K_w^x`, regarded as an element of the ground level
+$`((K_w^{s})^\times)^{G_{K_w}}`, carried from $`\operatorname{Gal}(K_w^{s}/K_w)^{\mathrm{ab}}` to
+$`\operatorname{Gal}(\operatorname{AlgebraicClosure}(K_w)/K_w)^{\mathrm{ab}}`. -/
 theorem infiniteArtinAt_apply (w : InfinitePlace K) (x : w.Completionˣ) :
     infiniteArtinAt w x =
       (absoluteGaloisGroupRestrictEquiv w.Completion).symm.topologicalAbelianizationCongr
@@ -117,10 +136,11 @@ theorem infiniteArtinAt_apply (w : InfinitePlace K) (x : w.Completionˣ) :
             (fixedField_toSubgroup_top_eq_fieldRange w.Completion) (Additive.ofMul x))).toMul :=
   (infiniteClassFormation w).fieldArtinMap_apply x
 
-/-- **The archimedean Artin map on a layer.** If `σ ∈ Gal(AlgebraicClosure K_w/K_w)` represents
-`Art_w(x)`, then for every open normal subgroup `V` of `G_{K_w}` the Artin map of
-`infiniteClassFormation w` on the layer `V ◁ G_{K_w}` sends `x` to the class of the restriction of
-`σ`. -/
+/-- *The archimedean Artin map on a layer.* If
+$`\sigma \in \operatorname{Gal}(\operatorname{AlgebraicClosure}(K_w)/K_w)` represents
+$`\operatorname{Art}_w(x)`, then for every open normal subgroup {lean}`V` of $`G_{K_w}` the Artin
+map of {lean}`infiniteClassFormation w` on the layer $`V \lhd G_{K_w}` sends {lean}`x` to the class
+of the restriction of {lean}`σ`. -/
 theorem infiniteArtinAt_layer (w : InfinitePlace K)
     (V : OpenNormalSubgroup (AbsoluteGaloisGroup w.Completion)) (x : w.Completionˣ)
     (σ : Field.absoluteGaloisGroup w.Completion)
@@ -133,10 +153,12 @@ theorem infiniteArtinAt_layer (w : InfinitePlace K)
   artinMap_localGroundEquiv_of_mk_eq_fieldArtinMap w.Completion (infiniteClassFormation w) V x σ
     hσ
 
-/-- **The archimedean character formula** `χ(Art_w x) = inv_w(x ∪ δχ)`. If `σ` represents
-`Art_w(x)`, then for every character `χ` of the abelianized Galois group of a layer
-`V ◁ G_{K_w}`, the value of `χ` at the class of `σ` is the archimedean Brauer invariant of the
-inflation of the cup product of `x` with the connecting class of `χ`. -/
+/-- *The archimedean character formula*
+$`\chi(\operatorname{Art}_w(x)) = \operatorname{inv}_w(x \cup \delta\chi)`. If {lean}`σ` represents
+$`\operatorname{Art}_w(x)`, then for every character {lean}`χ` of the abelianized Galois group of a
+layer $`V \lhd G_{K_w}`, the value of {lean}`χ` at the class of {lean}`σ` is the archimedean Brauer
+invariant of the inflation of the cup product of {lean}`x` with the connecting class of {lean}`χ`.
+-/
 theorem character_infiniteArtinAt (w : InfinitePlace K)
     (V : OpenNormalSubgroup (AbsoluteGaloisGroup w.Completion)) (x : w.Completionˣ)
     (σ : Field.absoluteGaloisGroup w.Completion)
@@ -152,7 +174,7 @@ theorem character_infiniteArtinAt (w : InfinitePlace K)
       (infiniteClassFormation_inv w V _))
 
 /-- An element killed by the archimedean Artin map is a norm from every layer: its Artin symbol
-for `infiniteClassFormation w` vanishes on every layer `V ◁ G_{K_w}`. -/
+for {lean}`infiniteClassFormation w` vanishes on every layer $`V \lhd G_{K_w}`. -/
 private theorem artinMap_eq_zero_of_infiniteArtinAt_eq_one (w : InfinitePlace K)
     (V : OpenNormalSubgroup (AbsoluteGaloisGroup w.Completion)) {x : w.Completionˣ}
     (hx : infiniteArtinAt w x = 1) :
@@ -161,8 +183,8 @@ private theorem artinMap_eq_zero_of_infiniteArtinAt_eq_one (w : InfinitePlace K)
   simp only [infiniteArtinAt_layer w V x 1 (by rw [hx, QuotientGroup.mk_one]), map_one,
     QuotientGroup.mk_one, ofMul_one]
 
-/-- **The archimedean Artin map is trivial at a complex place**: the absolute Galois group of
-`K_w ≅ ℂ` is trivial. -/
+/-- *The archimedean Artin map is trivial at a complex place*: the absolute Galois group of
+$`K_w \cong \mathbb{C}` is trivial. -/
 @[simp]
 theorem infiniteArtinAt_eq_one_of_isComplex (w : InfinitePlace K) (hw : w.IsComplex)
     (x : w.Completionˣ) : infiniteArtinAt w x = 1 := by
@@ -193,9 +215,9 @@ private theorem exists_infiniteArtinAt_ne_one_of_isReal :
   obtain ⟨x, rfl⟩ := (localGroundEquiv w.Completion V).surjective a
   exact ⟨x.toMul, fun hx ↦ hy (ha ▸ artinMap_eq_zero_of_infiniteArtinAt_eq_one w V hx)⟩
 
-/-- **The kernel of the real Artin map is `ℝ_{>0}`**: at a real place, `Art_w(x)` is trivial
-exactly when the image of `x` in `ℝ` is positive, so that the kernel is the norm group of
-`ℂ/ℝ`. -/
+/-- *The kernel of the real Artin map is $`\mathbb{R}_{>0}`*: at a real place,
+$`\operatorname{Art}_w(x)` is trivial exactly when the image of {lean}`x` in $`\mathbb{R}` is
+positive, so that the kernel is the norm group of $`\mathbb{C}/\mathbb{R}`. -/
 theorem infiniteArtinAt_eq_one_iff_of_isReal (x : w.Completionˣ) :
     infiniteArtinAt w x = 1 ↔ 0 < Completion.extensionEmbeddingOfIsReal hw (x : w.Completion) := by
   -- Positive elements are squares, so they are killed by `Art_w`.
@@ -227,9 +249,10 @@ theorem infiniteArtinAt_eq_one_iff_of_isReal (x : w.Completionˣ) :
     rw [← mul_inv_cancel_left x y, map_mul, hx, hpos _ hq, one_mul]
   · exact hpos y hypos
 
-/-- **The real Artin map on roots of unity.** At a real place, a lift `σ` of `Art_w(x)` acts on the
-`m`-th roots of unity through `realCyclotomicSymbol m` at the image of `x` in `ℝ`: trivially for
-`x > 0`, and by `ζ ↦ ζ⁻¹`, complex conjugation, for `x < 0`. -/
+/-- *The real Artin map on roots of unity.* At a real place, a lift {lean}`σ` of
+$`\operatorname{Art}_w(x)` acts on the {lean}`m`-th roots of unity through
+{lean}`realCyclotomicSymbol m` at the image of {lean}`x` in $`\mathbb{R}`: trivially for $`x > 0`,
+and by $`\zeta \mapsto \zeta^{-1}`, complex conjugation, for $`x < 0`. -/
 theorem infiniteArtinAt_rootsOfUnity_of_isReal (m : ℕ) [NeZero m] (x : w.Completionˣ)
     (σ : Field.absoluteGaloisGroup w.Completion)
     (hσ : (σ : Field.absoluteGaloisGroupAbelianization w.Completion) = infiniteArtinAt w x)
@@ -260,9 +283,9 @@ theorem infiniteArtinAt_rootsOfUnity_of_isReal (m : ℕ) [NeZero m] (x : w.Compl
         · simpa using hz
         · rw [Nat.one_mod_eq_one.mpr (by omega), pow_one]
 
-/-- **The cyclotomic character of the real Artin symbol of a negative element.** At a real place,
-the `p`-adic cyclotomic character of `Art_w(x)` is `-1` for `x < 0`: a lift of the symbol inverts
-every root of unity. -/
+/-- *The cyclotomic character of the real Artin symbol of a negative element.* At a real place, the
+{lean}`p`-adic cyclotomic character of $`\operatorname{Art}_w(x)` is $`-1` for $`x < 0`: a lift of
+the symbol inverts every root of unity. -/
 theorem abelianizedLocalCyclotomicCharacter_infiniteArtinAt_eq_neg_one_of_neg (p : ℕ)
     [Fact p.Prime] {x : w.Completionˣ}
     (hx : Completion.extensionEmbeddingOfIsReal hw (x : w.Completion) < 0) :
@@ -288,10 +311,13 @@ attribute [local instance] AbsoluteValue.Completion.algebraOfLiesOver
 
 variable {L : Type} [Field L] [Algebra K L]
 
-/-- **Norm functoriality at the archimedean places**, the analogue of `artinMap_norm`: for a place
-`w` of `L` over `v`, embedded by `iota`, the image in `G_{K_v}^ab` of a lift of `Art_w(x)` is
-`Art_v(N_{L_w/K_v} x)`. For `ℝ/ℝ` the norm is the identity, and for `ℂ/ℝ` and `ℂ/ℂ` both sides are
-trivial, `N(x) = |x|²` being positive in the first case. -/
+/-- *Norm functoriality at the archimedean places*, the analogue of
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Local.ArtinMap")}`TauCeti.ClassFieldTheory.artinMap_norm`:
+for a place {lean}`w` of {lean}`L` over {lean}`v`, embedded by {lean}`iota`, the image in
+$`G_{K_v}^{\mathrm{ab}}` of a lift of $`\operatorname{Art}_w(x)` is
+$`\operatorname{Art}_v(N_{L_w/K_v}(x))`. For $`\mathbb{R}/\mathbb{R}` the norm is the identity, and
+for $`\mathbb{C}/\mathbb{R}` and $`\mathbb{C}/\mathbb{C}` both sides are trivial, $`N(x) = |x|^2`
+being positive in the first case. -/
 theorem infiniteArtinAt_norm (w : InfinitePlace L) (v : InfinitePlace K) [w.LiesOver v]
     [Module.Finite v.Completion w.Completion]
     (iota : w.Completion →ₐ[v.Completion] SeparableClosure v.Completion) (x : w.Completionˣ)
@@ -335,10 +361,12 @@ theorem infiniteArtinAt_norm (w : InfinitePlace L) (v : InfinitePlace K) [w.Lies
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- **The cyclotomic character of archimedean Artin symbols along a local norm**, the
-archimedean analogue of `abelianizedLocalCyclotomicCharacter_artinMap_norm`. For a place `w` of
-`L` over the infinite place `v` of `K` and `x ∈ L_wˣ`, the `p`-adic cyclotomic character of
-`Art_w(x)` is that of `Art_v(N_{L_w/K_v} x)`. -/
+/-- *The cyclotomic character of archimedean Artin symbols along a local norm*, the archimedean
+analogue of
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Local.Cyclotomic")}`TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap_norm`.
+For a place {lean}`w` of {lean}`L` over the infinite place {lean}`v` of {lean}`K` and
+$`x \in L_w^x`, the {lean}`p`-adic cyclotomic character of $`\operatorname{Art}_w(x)` is that of
+$`\operatorname{Art}_v(N_{L_w/K_v}(x))`. -/
 theorem abelianizedLocalCyclotomicCharacter_infiniteArtinAt_norm (v : InfinitePlace K)
     (w : InfinitePlace L) [w.LiesOver v] (x : w.Completionˣ) :
     abelianizedLocalCyclotomicCharacter p w.Completion (infiniteArtinAt w x) =

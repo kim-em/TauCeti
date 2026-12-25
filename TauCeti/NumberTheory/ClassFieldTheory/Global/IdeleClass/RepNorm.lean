@@ -8,27 +8,32 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.IdeleClass.SIdeles
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.GaloisDescent
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Galois.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The representation norm on the ideles
 
-Let `L/K` be a Galois extension of number fields. The norm `∑_σ σ x` of the representation
-`idelesRep K L` of `Gal(L/K)` on `I_L` is the idele norm `N_{L/K}(x)`, extended back to `L`
-(`idelesRep_norm_apply`). This is `TauCeti.GlobalNumberFields.ideleExtension_ideleNormMap` read on
-the representation. By Galois descent of ideles, an idele of `K`, extended to `L`, is then a
-representation norm exactly when it is an idele norm from `L`
-(`ideleExtension_mem_range_idelesRep_norm_iff`).
+Let $`L/K` be a Galois extension of number fields. The norm $`\sum_{\sigma} \sigma x` of the
+representation $`\operatorname{idelesRep}(K, L)` of $`\operatorname{Gal}(L/K)` on $`I_L` is the
+idele norm $`N_{L/K}(x)`, extended back to $`L`
+({forward (full := TauCeti.ClassFieldTheory.idelesRep_norm_apply)}`idelesRep_norm_apply`). This is
+{name}`TauCeti.GlobalNumberFields.ideleExtension_ideleNormMap` read on the representation. By Galois
+descent of ideles, an idele of $`K`, extended to $`L`, is then a representation norm exactly when it
+is an idele norm from $`L`
+({forward (full := TauCeti.ClassFieldTheory.ideleExtension_mem_range_idelesRep_norm_iff)}`ideleExtension_mem_range_idelesRep_norm_iff`).
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.idelesRep_norm_apply`: the norm of the representation of `Gal(L/K)` on
-  `I_L` is the idele norm, extended back to `L`.
-* `TauCeti.ClassFieldTheory.ideleExtension_mem_range_idelesRep_norm_iff`: an idele of `K`,
-  extended to `L`, is a representation norm exactly when it is an idele norm from `L`.
+* {forward}`TauCeti.ClassFieldTheory.idelesRep_norm_apply`: the norm of the representation of
+  $`\operatorname{Gal}(L/K)` on $`I_L` is the idele norm, extended back to $`L`.
+* {forward}`TauCeti.ClassFieldTheory.ideleExtension_mem_range_idelesRep_norm_iff`: an idele of $`K`,
+  extended to $`L`, is a representation norm exactly when it is an idele norm from $`L`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §2.
 -/
 
 public section
@@ -45,9 +50,9 @@ open GlobalNumberFields
 variable {K : Type} [Field K] [NumberField K] {L : Type} [Field L] [NumberField L] [Algebra K L]
   [IsGalois K L]
 
-/-- **The representation norm on ideles is the idele norm.** For `L/K` Galois, the norm
-`∑_σ σ x` of the representation of `Gal(L/K)` on `I_L` is the idele norm `N_{L/K}(x)`, extended
-back to `L`. -/
+/-- *The representation norm on ideles is the idele norm.* For $`L/K` Galois, the norm
+$`\sum_{\sigma} \sigma x` of the representation of $`\operatorname{Gal}(L/K)` on $`I_L` is the idele
+norm $`N_{L/K}(x)`, extended back to {lean}`L`. -/
 theorem idelesRep_norm_apply (x : idelesRep K L) :
     Rep.toAdditive ((idelesRep K L).norm.asHom.hom x) =
       Additive.ofMul (ideleExtension K L (ideleNormMap K L (Rep.toAdditive x).toMul)) := by
@@ -56,8 +61,8 @@ theorem idelesRep_norm_apply (x : idelesRep K L) :
   exact (Representation.norm_ofMulDistribMulAction_eq (Rep.toAdditive x)).trans
     (Finset.prod_congr rfl fun σ _ ↦ idele_smul_def σ _)
 
-/-- An idele of `K`, extended to `L`, lies in the image of the representation norm on `I_L`
-exactly when it is an idele norm from `L`. -/
+/-- An idele of {lean}`K`, extended to {lean}`L`, lies in the image of the representation norm on
+$`I_L` exactly when it is an idele norm from {lean}`L`. -/
 theorem ideleExtension_mem_range_idelesRep_norm_iff (x : IdeleGroup (𝓞 K) K) :
     Rep.toAdditive.symm (Additive.ofMul (ideleExtension K L x)) ∈
         LinearMap.range (idelesRep K L).norm.asHom.hom.toLinearMap ↔

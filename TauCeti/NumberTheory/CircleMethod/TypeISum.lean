@@ -9,41 +9,47 @@ public import Mathlib.NumberTheory.Harmonic.Bounds
 public import TauCeti.NumberTheory.CircleMethod.AdditiveCharacter
 public import TauCeti.NumberTheory.Harmonic.Basic
 import TauCeti.Analysis.Normed.Group.AddCircle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Type I sums for additive twists
 
-For `α` close to a reduced fraction, `|α - a / q| ≤ q⁻²` with `gcd(a, q) = 1`, this file proves
-the type I bound of the circle method:
+For $`\alpha` close to a reduced fraction, $`|\alpha - a / q| \le q^{-2}` with $`\gcd(a, q) = 1`,
+this file proves the type I bound of the circle method:
 
-`∑_{m=1}^M min(X / m, 1 / ‖mα‖) ≤ 16 (X / q + M + q) log (2Mq)`
-(`TauCeti.sum_min_inv_distInt_le`).
+$`\sum_{m=1}^M \min(X / m, 1 / \|m\alpha\|) \le 16 (X / q + M + q) \log(2Mq)`
+({forward}`TauCeti.sum_min_inv_distInt_le`).
 
-It is the estimate behind the minor-arc bounds for exponential sums: after summing over `n` a
-geometric sum `∑_{n ≤ X / m} e(mnα)` is at most `min(X / m, 1 / (2‖mα‖))`, so a type I sum
-`∑_{m ≤ M} ∑_{n ≤ X / m} a(m) e(mnα)` with bounded coefficients is controlled by the left side.
+It is the estimate behind the minor-arc bounds for exponential sums: after summing over $`n` a
+geometric sum $`\sum_{n \le X / m} e(mn\alpha)` is at most $`\min(X / m, 1 / (2\|m\alpha\|))`, so a
+type I sum $`\sum_{m \le M} \sum_{n \le X / m} a(m) e(mn\alpha)` with bounded coefficients is
+controlled by the left side.
 
-The proof is the standard counting of the points `mα` modulo `1`.
+The proof is the standard counting of the points $`m\alpha` modulo $`1`.
 
-* `TauCeti.sum_min_inv_distInt_le_of_separated`: if the pairwise differences of finitely many
-  points `x i` are at distance at least `δ` from the integers, then
-  `∑ min(Y, 1 / ‖x i‖) ≤ 2Y + (2 / δ) H_K` with `K = ⌊1 / (2δ)⌋` and `H_K` the harmonic number,
-  because each window `‖x‖ ∈ [nδ, (n + 1)δ)` holds at most two of the points, one on each side of
-  the nearest integer.
-* `TauCeti.one_div_two_mul_le_distInt_intCast_mul`: if `|α - a / q| ≤ q⁻²` with `gcd(a, q) = 1`,
-  then `‖dα‖ ≥ 1 / (2q)` for every integer `d ≠ 0` with `2|d| ≤ q`. So in a block of `q / 2 + 1`
-  consecutive integers `m` the points `mα` are `1 / (2q)`-separated.
+* {forward}`TauCeti.sum_min_inv_distInt_le_of_separated`: if the pairwise differences of finitely
+  many points $`x_i` are at distance at least $`\delta` from the integers, then
+  $`\sum \min(Y, 1 / \|x_i\|) \le 2Y + (2 / \delta) H_K` with $`K = \lfloor1 / (2\delta)\rfloor` and
+  $`H_K` the harmonic number, because each window $`\|x\| \in [n\delta, (n + 1)\delta)` holds at
+  most two of the points, one on each side of the nearest integer.
+* {forward}`TauCeti.one_div_two_mul_le_distInt_intCast_mul`: if $`|\alpha - a / q| \le q^{-2}` with
+  $`\gcd(a, q) = 1`, then $`\|d\alpha\| \ge 1 / (2q)` for every integer $`d \ne 0` with
+  $`2|d| \le q`. So in a block of $`q / 2 + 1` consecutive integers $`m` the points $`m\alpha` are
+  $`1 / (2q)`-separated.
 
-Splitting `1 ≤ m ≤ M` into such blocks, the block of `m ≥ jq / 2` contributes at most
-`4X / (jq) + 4q H_q`, and the first block contributes `O(q log q)` because there `‖mα‖ ≥ 1 / (2q)`.
+Splitting $`1 \le m \le M` into such blocks, the block of $`m \ge jq / 2` contributes at most
+$`4X / (jq) + 4q H_q`, and the first block contributes $`O(q \log q)` because there
+$`\|m\alpha\| \ge 1 / (2q)`.
 
-As in `TauCeti.norm_sum_expTwoPiI_le`, the minimum `min(X / m, 1 / ‖mα‖)` takes the value `X / m`
-when `‖mα‖ = 0`: with Lean's `1 / 0 = 0` the minimum would be `0` there.
+As in {name}`TauCeti.norm_sum_expTwoPiI_le`, the minimum $`\min(X / m, 1 / \|m\alpha\|)` takes the
+value $`X / m` when $`\|m\alpha\| = 0`: with Lean's $`1 / 0 = 0` the minimum would be $`0` there.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., GTM 74, Springer, 2000, Chapter 25.
-* R. C. Vaughan, *The Hardy–Littlewood Method*, 2nd ed., Cambridge Tracts in Mathematics 125,
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., GTM 74, Springer, 2000, Chapter 25.
+* R. C. Vaughan, _The Hardy–Littlewood Method_, 2nd ed., Cambridge Tracts in Mathematics 125,
   1997, Lemma 2.2.
 -/
 
@@ -55,8 +61,8 @@ namespace TauCeti
 
 /-! ### Separated points -/
 
-/-- In the window `‖x‖ ∈ [nδ, (n + 1)δ)` with `n ≥ 1`, `min(Y, 1 / ‖x‖) ≤ 1 / (nδ)`; in the
-window `n = 0` it is at most `Y`. -/
+/-- In the window $`\|x\| \in [n\delta, (n + 1)\delta)` with $`n \ge 1`,
+$`\min(Y, 1 / \|x\|) \le 1 / (n\delta)`; in the window $`n = 0` it is at most {lean}`Y`. -/
 private theorem ite_min_inv_distInt_le_ite_floor (x : ℝ) {δ : ℝ} (hδ : 0 < δ) (Y : ℝ) :
     (if distInt x = 0 then Y else min Y (distInt x)⁻¹) ≤
       if ⌊distInt x / δ⌋₊ = 0 then Y else ((⌊distInt x / δ⌋₊ : ℝ) * δ)⁻¹ := by
@@ -70,10 +76,11 @@ private theorem ite_min_inv_distInt_le_ite_floor (x : ℝ) {δ : ℝ} (hδ : 0 <
       mul_pos (by exact_mod_cast Nat.pos_of_ne_zero hn) hδ
     exact (min_le_right _ _).trans (inv_anti₀ hpos hle)
 
-/-- **Separated points.** If the pairwise differences of the points `x i`, `i ∈ s`, are at
-distance at least `δ > 0` from the integers, then
-`∑_{i ∈ s} min(Y, 1 / ‖x i‖) ≤ 2Y + (2 / δ) H_K` with `K = ⌊1 / (2δ)⌋` and `H_K` the harmonic
-number, the minimum taking the value `Y` when `‖x i‖ = 0`. -/
+/-- *Separated points.* If the pairwise differences of the points $`x_i`, $`i \in s`, are at
+distance at least $`\delta > 0` from the integers, then
+$`\sum_{i \in s} \min(Y, 1 / \|x i\|) \le 2Y + (2 / \delta) H_K` with
+$`K = \lfloor1 / (2\delta)\rfloor` and $`H_K` the harmonic number, the minimum taking the value
+{lean}`Y` when $`\|x i\| = 0`. -/
 theorem sum_min_inv_distInt_le_of_separated {ι : Type*} (s : Finset ι) (x : ι → ℝ) {δ Y : ℝ}
     (hδ : 0 < δ) (hY : 0 ≤ Y) (hsep : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → δ ≤ distInt (x i - x j)) :
     ∑ i ∈ s, (if distInt (x i) = 0 then Y else min Y (distInt (x i))⁻¹) ≤
@@ -114,8 +121,8 @@ theorem sum_min_inv_distInt_le_of_separated {ι : Type*} (s : Finset ι) (x : ι
 
 /-! ### Separation from a rational approximation -/
 
-/-- If `|α - a / q| ≤ q⁻²` with `gcd(a, q) = 1`, then `‖dα‖ ≥ 1 / (2q)` for every integer
-`d ≠ 0` with `2|d| ≤ q`. -/
+/-- If $`|\alpha - a / q| \le q^{-2}` with $`\gcd(a, q) = 1`, then $`\|d\alpha\| \ge 1 / (2q)` for
+every integer $`d \ne 0` with $`2|d| \le q`. -/
 theorem one_div_two_mul_le_distInt_intCast_mul {α : ℝ} {a : ℤ} {q : ℕ} (ha : Int.gcd a q = 1)
     (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) {d : ℤ} (hd : d ≠ 0) (hdq : 2 * |d| ≤ q) :
     1 / (2 * (q : ℝ)) ≤ distInt (d * α) := by
@@ -142,7 +149,8 @@ theorem one_div_two_mul_le_distInt_intCast_mul {α : ℝ} {a : ℤ} {q : ℕ} (h
 
 /-! ### The type I bound -/
 
-/-- In a block of `q / 2 + 1` consecutive integers, the points `mα` are `1 / (2q)`-separated. -/
+/-- In a block of $`q / 2 + 1` consecutive integers, the points $`m\alpha` are
+$`1 / (2q)`-separated. -/
 private theorem one_div_two_mul_le_distInt_sub_of_div_eq {α : ℝ} {a : ℤ} {q : ℕ}
     (ha : Int.gcd a q = 1) (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) {m m' : ℕ}
     (hmm' : m / (q / 2 + 1) = m' / (q / 2 + 1)) (hne : m ≠ m') :
@@ -160,7 +168,7 @@ private theorem one_div_two_mul_le_distInt_sub_of_div_eq {α : ℝ} {a : ℤ} {q
   push_cast
   ring
 
-/-- The terms of a block, each with the cap `Y`, sum to at most `2Y + 4q H_q`. -/
+/-- The terms of a block, each with the cap {lean}`Y`, sum to at most $`2Y + 4q H_q`. -/
 private theorem sum_block_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 0 < q) (ha : Int.gcd a q = 1)
     (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) (s : Finset ℕ) (j : ℕ)
     (hs : ∀ m ∈ s, m / (q / 2 + 1) = j) {Y : ℝ} (hY : 0 ≤ Y) (g : ℕ → ℝ)
@@ -174,8 +182,8 @@ private theorem sum_block_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 0 < q) (ha : I
     show 2 / (1 / (2 * (q : ℝ))) = 4 * q by field_simp; norm_num] at h
   exact (Finset.sum_le_sum hg).trans h
 
-/-- The first block, `1 ≤ m < q / 2 + 1`: there `‖mα‖ ≥ 1 / (2q)`, so each term is at most `2q`
-whatever `X`. -/
+/-- The first block, $`1 \le m < q / 2 + 1`: there $`\|m\alpha\| \ge 1 / (2q)`, so each term is at
+most $`2q` whatever {lean}`X`. -/
 private theorem sum_filter_div_eq_zero_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 0 < q)
     (ha : Int.gcd a q = 1) (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) (M : ℕ) (X : ℝ) :
     ∑ m ∈ Finset.Icc 1 M with m / (q / 2 + 1) = 0,
@@ -196,8 +204,8 @@ private theorem sum_filter_div_eq_zero_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 0
   simp only [hpos.ne', ↓reduceIte, min_eq_right hinv]
   exact min_le_right _ _
 
-/-- The block `j + 1`: there `m ≥ (j + 1) L` with `L = q / 2 + 1`, so each term has the cap
-`X / ((j + 1) L)`. -/
+/-- The block $`j + 1`: there $`m \ge (j + 1) L` with $`L = q / 2 + 1`, so each term has the cap
+$`X / ((j + 1) L)`. -/
 private theorem sum_filter_div_eq_succ_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 0 < q)
     (ha : Int.gcd a q = 1) (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) (M : ℕ) {X : ℝ} (hX : 0 ≤ X)
     (j : ℕ) :
@@ -211,8 +219,9 @@ private theorem sum_filter_div_eq_succ_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 0
   gcongr
   exact_mod_cast hjm
 
-/-- Summing the block bounds: with `L = q / 2 + 1` and `J = M / L` blocks after the first,
-`∑_{j < J} 2X / ((j + 1) L) + J · 4q H_q + (4q + 4q H_q) ≤ 16 (X / q + M + q) log (2Mq)`. -/
+/-- Summing the block bounds: with $`L = q / 2 + 1` and $`J = M / L` blocks after the first,
+$`\sum_{j < J} 2X / ((j + 1) L) + J \cdot 4q H_q + (4q + 4q H_q) \le 16 (X / q + M + q) \log(2Mq)`.
+-/
 private theorem sum_block_bounds_le {q M : ℕ} (hq : 0 < q) (hM : 0 < M) {X : ℝ} (hX : 0 ≤ X) :
     ∑ j ∈ Finset.range (M / (q / 2 + 1)),
         (2 * (X / ((j + 1 : ℕ) * (q / 2 + 1 : ℕ))) + 4 * q * harmonic q) +
@@ -268,10 +277,10 @@ private theorem sum_block_bounds_le {q M : ℕ} (hq : 0 < q) (hM : 0 < M) {X : �
     _ ≤ 8 * (X / q + M + q) * (2 * Real.log (2 * M * q)) := by gcongr
     _ = 16 * (X / q + M + q) * Real.log (2 * M * q) := by ring
 
-/-- **The type I bound.** If `|α - a / q| ≤ q⁻²` with `q ≥ 1` and `gcd(a, q) = 1`, then for every
-`M` and `X ≥ 0`,
-`∑_{m=1}^M min(X / m, 1 / ‖mα‖) ≤ 16 (X / q + M + q) log (2Mq)`,
-the minimum taking the value `X / m` when `‖mα‖ = 0`. -/
+/-- *The type I bound.* If $`|\alpha - a / q| \le q^{-2}` with $`q \ge 1` and $`\gcd(a, q) = 1`,
+then for every {lean}`M` and $`X \ge 0`,
+$`\sum_{m=1}^M \min(X / m, 1 / \|m\alpha\|) \le 16 (X / q + M + q) \log(2Mq)`, the minimum taking
+the value $`X / m` when $`\|m\alpha\| = 0`. -/
 theorem sum_min_inv_distInt_le {α : ℝ} {a : ℤ} {q : ℕ} (hq : 0 < q) (ha : Int.gcd a q = 1)
     (hα : |α - a / q| ≤ 1 / (q : ℝ) ^ 2) (M : ℕ) {X : ℝ} (hX : 0 ≤ X) :
     ∑ m ∈ Finset.Icc 1 M,

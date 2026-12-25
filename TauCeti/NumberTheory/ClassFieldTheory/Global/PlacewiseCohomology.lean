@@ -11,86 +11,104 @@ public import TauCeti.NumberTheory.NumberField.Discriminant.RamifiedSupport.Basi
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.DirectedUnion
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Pi
 import TauCeti.Data.DFinsupp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology of the ideles, place by place
 
-Let `L/K` be a finite Galois extension of number fields with Galois group `G`. The ideles `I_L` of
-`L`, as a representation of `G`, map to the semi-local unit groups `(K_v ⊗[K] L)ˣ ≃ ∏_{w ∣ v} L_wˣ`
-at every place `v` of `K`, finite (`idelesToSemilocalUnits`) or infinite
-(`idelesToInfiniteSemilocalUnits`). This file shows that in every positive degree `n` these maps
-identify the cohomology of the ideles with the direct sum of the semi-local cohomology groups,
+Let $`L/K` be a finite Galois extension of number fields with Galois group $`G`. The ideles $`I_L`
+of $`L`, as a representation of $`G`, map to the semi-local unit groups
+$`(K_v \otimes_{K} L)^x \simeq \prod_{w \mid v} L_w^x` at every place $`v` of $`K`, finite
+({forward (full := TauCeti.ClassFieldTheory.idelesToSemilocalUnits)}`idelesToSemilocalUnits`) or
+infinite
+({forward (full := TauCeti.ClassFieldTheory.idelesToInfiniteSemilocalUnits)}`idelesToInfiniteSemilocalUnits`).
+This file shows that in every positive degree $`n` these maps identify the cohomology of the ideles
+with the direct sum of the semi-local cohomology groups,
 
-```text
+```
 H^n(G, I_L) ≃ ⨁_v H^n(G, (K_v ⊗[K] L)ˣ)
 ```
 
-(`idelesCohomologyLocalizationEquiv`), the sum running over the finite and the infinite places:
+({forward (full := TauCeti.ClassFieldTheory.idelesCohomologyLocalizationEquiv)}`idelesCohomologyLocalizationEquiv`),
+the sum running over the finite and the infinite places:
 
-* a class of `H^n(G, I_L)` whose images in all the groups `H^n(G, (K_v ⊗[K] L)ˣ)` vanish is zero
-  (`eq_zero_of_forall_map_semilocal_eq_zero`);
+* a class of $`H^n(G, I_L)` whose images in all the groups $`H^n(G, (K_v \otimes_{K} L)^x)` vanish
+  is zero
+  ({forward (full := TauCeti.ClassFieldTheory.eq_zero_of_forall_map_semilocal_eq_zero)}`eq_zero_of_forall_map_semilocal_eq_zero`);
 * only finitely many of its images at the finite places are nonzero
-  (`finite_setOf_map_idelesToSemilocalUnits_ne_zero`);
+  ({forward (full := TauCeti.ClassFieldTheory.finite_setOf_map_idelesToSemilocalUnits_ne_zero)}`finite_setOf_map_idelesToSemilocalUnits_ne_zero`);
 * every finitely supported family of semi-local classes is the family of images of a class
-  (`idelesCohomologyLocalization_surjective`);
-* its first cohomology vanishes (`isZero_tateCohomology_one_idelesRep`), by field Hilbert 90
-  and Shapiro at every finite and infinite place, without a cyclicity hypothesis.
+  ({forward (full := TauCeti.ClassFieldTheory.idelesCohomologyLocalization_surjective)}`idelesCohomologyLocalization_surjective`);
+* its first cohomology vanishes
+  ({forward (full := TauCeti.ClassFieldTheory.isZero_tateCohomology_one_idelesRep)}`isZero_tateCohomology_one_idelesRep`),
+  by field Hilbert 90 and Shapiro at every finite and infinite place, without a cyclicity
+  hypothesis.
 
-By positive-degree Shapiro (`HeightOneSpectrum.semilocalUnitsTateCohomologyIsoPos` at the finite
-places, `InfinitePlace.infiniteSemilocalUnitsTateCohomologyIsoPos` at the infinite places) the group
-`H^n(G, (K_v ⊗[K] L)ˣ)` is the cohomology `H^n(G_w, L_wˣ)` of the completion at a place `w ∣ v`,
-so the images of a degree-`2` cohomology class with coefficients in the ideles are its local Brauer
-classes in `Br(L_w/K_v)`, and `H²(G, I_L)` is the direct sum of the local Brauer groups
-`Br(L_w/K_v)`. The first statement is the idelic half of the injectivity of
-`Br(L/K) → ⨁_v Br(L_w/K_v)`; the other half is the vanishing of `H¹(G, C_L)`.
+By positive-degree Shapiro
+({name (full := IsDedekindDomain.HeightOneSpectrum.semilocalUnitsTateCohomologyIsoPos)}`HeightOneSpectrum.semilocalUnitsTateCohomologyIsoPos`
+at the finite places,
+{name (full := NumberField.InfinitePlace.infiniteSemilocalUnitsTateCohomologyIsoPos)}`InfinitePlace.infiniteSemilocalUnitsTateCohomologyIsoPos`
+at the infinite places) the group $`H^n(G, (K_v \otimes_{K} L)^x)` is the cohomology
+$`H^n(G_w, L_w^x)` of the completion at a place $`w \mid v`, so the images of a degree-$`2`
+cohomology class with coefficients in the ideles are its local Brauer classes in
+$`\operatorname{Br}(L_w/K_v)`, and $`H^2(G, I_L)` is the direct sum of the local Brauer groups
+$`\operatorname{Br}(L_w/K_v)`. The first statement is the idelic half of the injectivity of
+$`\operatorname{Br}(L/K) \to \bigoplus_v \operatorname{Br}(L_w/K_v)`; the other half is the
+vanishing of $`H^1(G, C_L)`.
 
-The proof is Milne's (*Class Field Theory*, VII, Lemma 2.4 and Proposition 2.5). The ideles are the
-union of the `S`-ideles over the finite sets `S` of finite places, so every class comes from the
-`S`-ideles for a finite `S` that may be taken to contain the places ramified in `L`
-(`TauCeti.TateCohomology.exists_tateCohomologyFunctor_map_eq`). The `S`-ideles split as
-`I_{L,S} = L_∞ˣ × I_{L,S}^f` (`sIdeles_hom_decomp`), the infinite ideles are the product
-of the archimedean semi-local unit groups (`TauCeti.GlobalNumberFields.infiniteIdelesPiIso`), and
-the finite `S`-ideles are the product of the semi-local unit groups at `S` and of the integral
-semi-local unit groups away from `S` (`TauCeti.finiteSIdelesPiIso`). Tate cohomology commutes with
-products (`TauCeti.TateCohomology.linearEquivPi`), and the integral factors, at places unramified
-in `L`, have no cohomology in positive degrees
-(`isZero_tateCohomology_semilocalIntegralUnitsRep_of_neZero`). Read backwards, the same
-decomposition prescribes the semi-local components: a family supported on such an `S` is the image
-of a class of the `S`-ideles, built factor by factor.
+The proof is Milne's (_Class Field Theory_, VII, Lemma 2.4 and Proposition 2.5). The ideles are the
+union of the $`S`-ideles over the finite sets $`S` of finite places, so every class comes from the
+$`S`-ideles for a finite $`S` that may be taken to contain the places ramified in $`L`
+({name}`TauCeti.TateCohomology.exists_tateCohomologyFunctor_map_eq`). The $`S`-ideles split as
+$`I_{L,S} = L_{\infty}^x \times I_{L,S}^f`
+({name (full := TauCeti.ClassFieldTheory.sIdeles_hom_decomp)}`sIdeles_hom_decomp`), the infinite
+ideles are the product of the archimedean semi-local unit groups
+({name}`TauCeti.GlobalNumberFields.infiniteIdelesPiIso`), and the finite $`S`-ideles are the product
+of the semi-local unit groups at $`S` and of the integral semi-local unit groups away from $`S`
+({name}`TauCeti.finiteSIdelesPiIso`). Tate cohomology commutes with products
+({name}`TauCeti.TateCohomology.linearEquivPi`), and the integral factors, at places unramified in
+$`L`, have no cohomology in positive degrees
+({name (full := TauCeti.ClassFieldTheory.isZero_tateCohomology_semilocalIntegralUnitsRep_of_neZero)}`isZero_tateCohomology_semilocalIntegralUnitsRep_of_neZero`).
+Read backwards, the same decomposition prescribes the semi-local components: a family supported on
+such an $`S` is the image of a class of the $`S`-ideles, built factor by factor.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.idelesToSemilocalUnits L v`,
-  `TauCeti.ClassFieldTheory.idelesToInfiniteSemilocalUnits L w`: the semi-local components of an
-  idele at a finite place `v` and at an infinite place `w` of `K`.
-* `TauCeti.ClassFieldTheory.idelesCohomologyLocalization K L n`: the map
-  `H^n(G, I_L) → ⨁_v H^n(G, (K_v ⊗[K] L)ˣ)` taking a class to its semi-local components.
-* `TauCeti.ClassFieldTheory.idelesCohomologyLocalizationEquiv K L n`: the same map, as an
-  isomorphism for `n > 0`.
+* {name}`TauCeti.ClassFieldTheory.idelesToSemilocalUnits` applied to $`L` and $`v`,
+  {name}`TauCeti.ClassFieldTheory.idelesToInfiniteSemilocalUnits` applied to $`L` and $`w`: the
+  semi-local components of an idele at a finite place $`v` and at an infinite place $`w` of $`K`.
+* {forward}`TauCeti.ClassFieldTheory.idelesCohomologyLocalization` applied to $`K`, $`L` and $`n`:
+  the map $`H^n(G, I_L) \to \bigoplus_v H^n(G, (K_v \otimes_{K} L)^\times)` taking a class to its
+  semi-local components.
+* {forward}`TauCeti.ClassFieldTheory.idelesCohomologyLocalizationEquiv` applied to $`K`, $`L` and
+  $`n`: the same map, as an isomorphism for $`n > 0`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.eq_zero_of_forall_map_semilocal_eq_zero`: a class of
-  `H^n(G, I_L)`, `n > 0`, with vanishing semi-local components is zero.
-* `TauCeti.ClassFieldTheory.finite_setOf_map_idelesToSemilocalUnits_ne_zero`: a class of
-  `H^n(G, I_L)`, `n > 0`, has nonzero semi-local components at only finitely many finite places.
-* `TauCeti.ClassFieldTheory.idelesCohomologyLocalization_surjective`: for `n > 0`, every finitely
-  supported family of semi-local classes is the family of semi-local components of a class.
-* `TauCeti.ClassFieldTheory.isZero_tateCohomology_one_idelesRep`: Hilbert 90 for ideles,
+* {forward}`TauCeti.ClassFieldTheory.eq_zero_of_forall_map_semilocal_eq_zero`: a class of
+  $`H^n(G, I_L)`, $`n > 0`, with vanishing semi-local components is zero.
+* {forward}`TauCeti.ClassFieldTheory.finite_setOf_map_idelesToSemilocalUnits_ne_zero`: a class of
+  $`H^n(G, I_L)`, $`n > 0`, has nonzero semi-local components at only finitely many finite places.
+* {forward}`TauCeti.ClassFieldTheory.idelesCohomologyLocalization_surjective`: for $`n > 0`, every
+  finitely supported family of semi-local classes is the family of semi-local components of a class.
+* {forward}`TauCeti.ClassFieldTheory.isZero_tateCohomology_one_idelesRep`: Hilbert 90 for ideles,
   on the Tate carrier.
-* `TauCeti.ClassFieldTheory.subsingleton_groupCohomology_one_idelesRep`: Hilbert 90 on ordinary
-  cohomology, as an instance.
+* {forward}`TauCeti.ClassFieldTheory.subsingleton_groupCohomology_one_idelesRep`: Hilbert 90 on
+  ordinary cohomology, as an instance.
 
-In the long exact cohomology sequence of `Lˣ → I_L → C_L`, idelic Hilbert 90 makes
-`H¹(Gal(L/K), C_L) → H²(Gal(L/K), Lˣ)` injective. Thus vanishing of idele-class `H¹` is
-equivalent to injectivity of the map from relative Brauer classes to idelic cohomology.
+In the long exact cohomology sequence of $`L^x \to I_L \to C_L`, idelic Hilbert 90 makes
+$`H^1(\operatorname{Gal}(L/K), C_L) \to H^2(\operatorname{Gal}(L/K), L^x)` injective. Thus vanishing
+of idele-class $`H^1` is equivalent to injectivity of the map from relative Brauer classes to idelic
+cohomology.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, Lemma 2.4, Proposition 2.5
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, Lemma 2.4, Proposition 2.5
   and Corollary 2.6.
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VII, §§6–7.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VII, §§6–7.
 -/
 
 public section
@@ -109,9 +127,10 @@ variable {K : Type} [Field K] [NumberField K] (L : Type) [Field L] [NumberField 
 
 section Components
 
-/-- **The semi-local component of an idele at a finite place** `v` of `K`, its components at the
-places `w ∣ v` of `L` as a unit of `K_v ⊗[K] L ≃ ∏_{w ∣ v} L_w`, as a morphism of representations
-of `Aut(L/K)`. -/
+/-- *The semi-local component of an idele at a finite place* {lean}`v` of {lean}`K`, its components
+at the places $`w \mid v` of {lean}`L` as a unit of
+$`K_v \otimes_{K} L \simeq \prod_{w \mid v} L_w`, as a morphism of representations of
+$`\operatorname{Aut}(L/K)`. -/
 def idelesToSemilocalUnits (v : HeightOneSpectrum (𝓞 K)) :
     idelesRep K L ⟶ semilocalUnitsRep L v :=
   Rep.ofHom <| LinearMap.intertwiningMap_of_isIntertwiningMap _ _
@@ -121,7 +140,8 @@ def idelesToSemilocalUnits (v : HeightOneSpectrum (𝓞 K)) :
       (toFiniteIdele_smul σ x.toMul)).trans
         (finiteIdeleSemilocalHom_map_finiteAdeleGaloisAction v σ _)
 
-/-- `idelesToSemilocalUnits L v` is the semi-local component at `v` of the finite part. -/
+/-- {lean}`idelesToSemilocalUnits L v` is the semi-local component at {lean}`v` of the finite part.
+-/
 -- Normalize the implicit restriction parameters so the simp rule matches after `Rep.res_obj_ρ`.
 @[simp]
 theorem idelesToSemilocalUnits_hom_apply (v : HeightOneSpectrum (𝓞 K))
@@ -131,15 +151,15 @@ theorem idelesToSemilocalUnits_hom_apply (v : HeightOneSpectrum (𝓞 K))
         Additive.ofMul (finiteIdeleSemilocalHom L v (IdeleGroup.toFiniteIdele (𝓞 L) L x.toMul))) :=
   (rfl)
 
-/-- **The semi-local component of an idele at an infinite place** `w` of `K`, its components at
-the places of `L` above `w` as a unit of `K_w ⊗[K] L`, as a morphism of representations of
-`Aut(L/K)`. -/
+/-- *The semi-local component of an idele at an infinite place* {lean}`w` of {lean}`K`, its
+components at the places of {lean}`L` above {lean}`w` as a unit of $`K_w \otimes_{K} L`, as a
+morphism of representations of $`\operatorname{Aut}(L/K)`. -/
 def idelesToInfiniteSemilocalUnits (w : InfinitePlace K) :
     idelesRep K L ⟶ infiniteSemilocalUnitsRep L w :=
   idelesToInfiniteIdeles K L ≫ (infiniteIdelesPiIso K L).hom ≫ Rep.piProj _ w
 
-/-- `idelesToInfiniteSemilocalUnits L w` is the semi-local component at `w` of the infinite
-part. -/
+/-- {lean}`idelesToInfiniteSemilocalUnits L w` is the semi-local component at {lean}`w` of the
+infinite part. -/
 -- Normalize the implicit restriction parameters so the simp rule matches after `Rep.res_obj_ρ`.
 @[simp]
 theorem coe_idelesToInfiniteSemilocalUnits_hom_apply (w : InfinitePlace K)
@@ -160,14 +180,14 @@ theorem coe_idelesToInfiniteSemilocalUnits_hom_apply (w : InfinitePlace K)
 
 end Components
 
-/-! ### The `S`-ideles inside the ideles -/
+/-! ### The $`S`-ideles inside the ideles -/
 
 section SIdeles
 
 variable (S : Finset (HeightOneSpectrum (𝓞 K)))
 
-/-- At a place `v ∈ S`, the semi-local component of an `S`-idele is read off its finite part
-through `finiteSIdelesPiIso`. -/
+/-- At a place $`v \in S`, the semi-local component of an {lean}`S`-idele is read off its finite
+part through {name}`finiteSIdelesPiIso`. -/
 private theorem sIdelesToFiniteSIdeles_comp_piProj_inl (v : S) :
     sIdelesToFiniteSIdeles L S ≫ (finiteSIdelesPiIso L S).hom ≫ Rep.piProj _ (Sum.inl v) =
       sIdelesToIdeles (K := K) L S ≫ idelesToSemilocalUnits L v.val := by
@@ -185,8 +205,8 @@ private theorem sIdelesToFiniteSIdeles_comp_piProj_inl (v : S) :
       (sIdelesToFiniteSIdeles_hom_apply L S x)).trans
         (finiteSIdelesPiIso_hom_apply_inl L S _ v)).trans h.symm
 
-/-- At a place `v ∉ S`, the semi-local component of an `S`-idele is integral; as a morphism of
-representations. -/
+/-- At a place $`v \notin S`, the semi-local component of an {lean}`S`-idele is integral; as a
+morphism of representations. -/
 private def sIdelesToSemilocalIntegralUnits (v : HeightOneSpectrum (𝓞 K)) (hv : v ∉ S) :
     sIdelesRep (K := K) L S ⟶ semilocalIntegralUnitsRep L v :=
   Rep.ofHom <| LinearMap.intertwiningMap_of_isIntertwiningMap _ _
@@ -199,8 +219,8 @@ private def sIdelesToSemilocalIntegralUnits (v : HeightOneSpectrum (𝓞 K)) (hv
       (toFiniteIdele_smul σ x.toMul.val)).trans
         (finiteIdeleSemilocalHom_map_finiteAdeleGaloisAction v σ _)
 
-/-- At a place `v ∉ S`, the semi-local component of an `S`-idele factors through the integral
-semi-local units. -/
+/-- At a place $`v \notin S`, the semi-local component of an {lean}`S`-idele factors through the
+integral semi-local units. -/
 private theorem sIdelesToSemilocalIntegralUnits_comp_incl (v : HeightOneSpectrum (𝓞 K))
     (hv : v ∉ S) :
     sIdelesToSemilocalIntegralUnits L S v hv ≫ semilocalIntegralUnitsIncl L v =
@@ -219,7 +239,7 @@ section Cohomology
 
 variable [IsGalois K L]
 
-/-- At a finite place of `K` outside a set containing the ramified places, the integral
+/-- At a finite place of {lean}`K` outside a set containing the ramified places, the integral
 semi-local units have no cohomology in positive degrees. -/
 private theorem isZero_tateCohomology_semilocalIntegralUnitsRep_of_notMem
     {S : Finset (HeightOneSpectrum (𝓞 K))} (hS : NumberField.ramifiedSupport K L ⊆ S)
@@ -231,7 +251,7 @@ private theorem isZero_tateCohomology_semilocalIntegralUnitsRep_of_notMem
   exact isZero_tateCohomology_semilocalIntegralUnitsRep_of_neZero (w.under (𝓞 K)) w n
 
 omit [IsGalois K L] in
-/-- Every class of `H^n(G, I_L)` comes from the `S`-ideles for a finite set `S` of finite places
+/-- Every class of $`H^n(G, I_L)` comes from the $`S`-ideles for a finite set $`S` of finite places
 containing the ramified ones. -/
 private theorem exists_map_sIdelesToIdeles_eq (n : ℤ) (x : tateCohomology (idelesRep K L) n) :
     ∃ S : Finset (HeightOneSpectrum (𝓞 K)), NumberField.ramifiedSupport K L ⊆ S ∧
@@ -256,10 +276,10 @@ private theorem exists_map_sIdelesToIdeles_eq (n : ℤ) (x : tateCohomology (ide
 
 variable (n : ℕ) [NeZero n]
 
-/-- **The cohomology of the ideles is detected place by place.** For a finite Galois extension
-`L/K` of number fields and `n > 0`, a class of `H^n(Gal(L/K), I_L)` whose images in
-`H^n(Gal(L/K), (K_v ⊗[K] L)ˣ)` vanish at every finite and every infinite place `v` of `K` is
-zero. -/
+/-- *The cohomology of the ideles is detected place by place.* For a finite Galois extension $`L/K`
+of number fields and $`n > 0`, a class of $`H^n(\operatorname{Gal}(L/K), I_L)` whose images in
+$`H^n(\operatorname{Gal}(L/K), (K_v \otimes_{K} L)^x)` vanish at every finite and every infinite
+place $`v` of {lean}`K` is zero. -/
 theorem eq_zero_of_forall_map_semilocal_eq_zero
     {x : tateCohomology (idelesRep K L) n}
     (hfin : ∀ v, ((tateCohomologyFunctor n).map (idelesToSemilocalUnits L v)).hom x = 0)
@@ -308,10 +328,11 @@ theorem eq_zero_of_forall_map_semilocal_eq_zero
       congrArg (fun φ ↦ ((tateCohomologyFunctor n).map φ).hom y) (sIdeles_hom_decomp L S)
   rw [hy0, map_zero]
 
-/-- **The semi-local components of a cohomology class with coefficients in the ideles are finitely
-supported.** For a finite Galois extension `L/K` of number fields and `n > 0`, a class of
-`H^n(Gal(L/K), I_L)` has nonzero image in `H^n(Gal(L/K), (K_v ⊗[K] L)ˣ)` at only finitely many
-finite places `v` of `K`. -/
+/-- *The semi-local components of a cohomology class with coefficients in the ideles are finitely
+supported.* For a finite Galois extension $`L/K` of number fields and $`n > 0`, a class of
+$`H^n(\operatorname{Gal}(L/K), I_L)` has nonzero image in
+$`H^n(\operatorname{Gal}(L/K), (K_v \otimes_{K} L)^x)` at only finitely many finite places $`v` of
+{lean}`K`. -/
 theorem finite_setOf_map_idelesToSemilocalUnits_ne_zero (x : tateCohomology (idelesRep K L) n) :
     {v | ((tateCohomologyFunctor n).map (idelesToSemilocalUnits L v)).hom x ≠ 0}.Finite := by
   obtain ⟨S, hS, y, rfl⟩ := exists_map_sIdelesToIdeles_eq L n x
@@ -335,9 +356,9 @@ section Prescribe
 
 variable [IsGalois K L] (n : ℕ) [NeZero n]
 
-/-- Every family of semi-local classes at the finite places, vanishing outside a finite set `S`,
-together with a family at the infinite places, is the family of semi-local components of a class
-with coefficients in the ideles. -/
+/-- Every family of semi-local classes at the finite places, vanishing outside a finite set
+{lean}`S`, together with a family at the infinite places, is the family of semi-local components of
+a class with coefficients in the ideles. -/
 private theorem exists_map_semilocal_eq (S : Finset (HeightOneSpectrum (𝓞 K)))
     (y : ∀ v, tateCohomology (semilocalUnitsRep L v) n) (hy : ∀ v ∉ S, y v = 0)
     (z : ∀ w, tateCohomology (infiniteSemilocalUnitsRep L w) n) :
@@ -390,12 +411,12 @@ private theorem exists_map_semilocal_eq (S : Finset (HeightOneSpectrum (𝓞 K))
     simp only [idelesToInfiniteSemilocalUnits, Category.assoc]
 
 variable (K) in
-/-- **The semi-local components of the cohomology of the ideles.** For a finite Galois extension
-`L/K` of number fields and `n > 0`, the map
-`H^n(Gal(L/K), I_L) → ⨁_v H^n(Gal(L/K), (K_v ⊗[K] L)ˣ)` taking a class to its semi-local
-components, as a finitely supported family at the finite places
-(`finite_setOf_map_idelesToSemilocalUnits_ne_zero`) together with a family at the infinite places.
-It is an isomorphism (`idelesCohomologyLocalizationEquiv`). -/
+/-- *The semi-local components of the cohomology of the ideles.* For a finite Galois extension
+$`L/K` of number fields and $`n > 0`, the map
+$`H^n(\operatorname{Gal}(L/K), I_L) \to \bigoplus_v H^n(\operatorname{Gal}(L/K), (K_v \otimes_{K} L)^\times)`
+taking a class to its semi-local components, as a finitely supported family at the finite places
+({name}`finite_setOf_map_idelesToSemilocalUnits_ne_zero`) together with a family at the infinite
+places. It is an isomorphism ({forward}`idelesCohomologyLocalizationEquiv`). -/
 def idelesCohomologyLocalization : tateCohomology (idelesRep K L) n →+
     (Π₀ v : HeightOneSpectrum (𝓞 K), tateCohomology (semilocalUnitsRep L v) n) ×
       ((w : InfinitePlace K) → tateCohomology (infiniteSemilocalUnitsRep L w) n) where
@@ -407,8 +428,8 @@ def idelesCohomologyLocalization : tateCohomology (idelesRep K L) n →+
   map_zero' := Prod.ext (DFinsupp.ext fun _ ↦ by simp) (funext fun _ ↦ map_zero _)
   map_add' x y := Prod.ext (DFinsupp.ext fun _ ↦ by simp) (funext fun _ ↦ map_add _ x y)
 
-/-- The component of `idelesCohomologyLocalization` at a finite place `v` is induced by the
-semi-local component at `v`. -/
+/-- The component of {name}`idelesCohomologyLocalization` at a finite place {lean}`v` is induced by
+the semi-local component at {lean}`v`. -/
 @[simp]
 theorem idelesCohomologyLocalization_fst_apply (x : tateCohomology (idelesRep K L) n)
     (v : HeightOneSpectrum (𝓞 K)) :
@@ -416,8 +437,8 @@ theorem idelesCohomologyLocalization_fst_apply (x : tateCohomology (idelesRep K 
       ((tateCohomologyFunctor n).map (idelesToSemilocalUnits L v)).hom x :=
   DFinsupp.ofSupportFinite_apply _ _ v
 
-/-- The component of `idelesCohomologyLocalization` at an infinite place `w` is induced by the
-semi-local component at `w`. -/
+/-- The component of {name}`idelesCohomologyLocalization` at an infinite place {lean}`w` is induced
+by the semi-local component at {lean}`w`. -/
 @[simp]
 theorem idelesCohomologyLocalization_snd_apply (x : tateCohomology (idelesRep K L) n)
     (w : InfinitePlace K) :
@@ -445,17 +466,18 @@ theorem idelesCohomologyLocalization_surjective :
   exact ⟨x, Prod.ext (DFinsupp.ext fun v ↦ by simp [hy]) (funext fun w ↦ by simp [hz])⟩
 
 variable (K) in
-/-- **The cohomology of the ideles is the direct sum of the semi-local cohomology groups.** For a
-finite Galois extension `L/K` of number fields and `n > 0`,
-`H^n(Gal(L/K), I_L) ≃ ⨁_v H^n(Gal(L/K), (K_v ⊗[K] L)ˣ)`, the sum running over the finite and the
-infinite places of `K`, by taking semi-local components. -/
+/-- *The cohomology of the ideles is the direct sum of the semi-local cohomology groups.* For a
+finite Galois extension $`L/K` of number fields and $`n > 0`,
+$`H^n(\operatorname{Gal}(L/K), I_L) \simeq_{+} \bigoplus_v H^n(\operatorname{Gal}(L/K), (K_v \otimes_{K} L)^\times)`,
+the sum running over the finite and the infinite places of {lean}`K`, by taking semi-local
+components. -/
 def idelesCohomologyLocalizationEquiv : tateCohomology (idelesRep K L) n ≃+
     (Π₀ v : HeightOneSpectrum (𝓞 K), tateCohomology (semilocalUnitsRep L v) n) ×
       ((w : InfinitePlace K) → tateCohomology (infiniteSemilocalUnitsRep L w) n) :=
   AddEquiv.ofBijective (idelesCohomologyLocalization K L n)
     ⟨idelesCohomologyLocalization_injective K L n, idelesCohomologyLocalization_surjective K L n⟩
 
-/-- `idelesCohomologyLocalizationEquiv` takes a class to its semi-local components. -/
+/-- {name}`idelesCohomologyLocalizationEquiv` takes a class to its semi-local components. -/
 @[simp]
 theorem coe_idelesCohomologyLocalizationEquiv :
     ⇑(idelesCohomologyLocalizationEquiv K L n) = idelesCohomologyLocalization K L n :=
@@ -467,7 +489,7 @@ section Hilbert90
 
 variable {L} [IsGalois K L]
 
-/-- **Hilbert 90 for ideles.** The first Tate cohomology of the idele module of a finite Galois
+/-- *Hilbert 90 for ideles.* The first Tate cohomology of the idele module of a finite Galois
 extension of number fields vanishes. -/
 theorem isZero_tateCohomology_one_idelesRep : IsZero (tateCohomology (idelesRep K L) 1) := by
   have h (x : tateCohomology (idelesRep K L) 1) : x = 0 := by
@@ -482,7 +504,8 @@ theorem isZero_tateCohomology_one_idelesRep : IsZero (tateCohomology (idelesRep 
     ⟨fun x y => (h x).trans (h y).symm⟩
   exact ModuleCat.isZero_of_subsingleton _
 
-/-- **Hilbert 90 for ideles**, on ordinary group cohomology: `H¹(Gal(L/K), I_L) = 0`. -/
+/-- *Hilbert 90 for ideles*, on ordinary group cohomology: $`H^1(\operatorname{Gal}(L/K), I_L) = 0`.
+-/
 instance subsingleton_groupCohomology_one_idelesRep :
     Subsingleton (groupCohomology (idelesRep K L) 1) :=
   ModuleCat.subsingleton_of_isZero <| isZero_tateCohomology_one_idelesRep.of_iso

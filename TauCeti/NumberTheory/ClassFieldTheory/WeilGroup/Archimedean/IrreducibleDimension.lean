@@ -8,32 +8,37 @@ module
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import TauCeti.NumberTheory.ClassFieldTheory.WeilGroup.Archimedean.Basic
 public import TauCeti.RepresentationTheory.Irreducible.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions of the irreducible representations of the archimedean Weil groups
 
 This file proves the dimension half of the classification of the irreducible finite-dimensional
-complex representations of the archimedean Weil groups `W_ℂ = ℂˣ` and `W_ℝ = ℂˣ ⊔ jℂˣ`: those of
-`W_ℂ` are one-dimensional, and those of `W_ℝ` have dimension at most two. No continuity is needed.
+complex representations of the archimedean Weil groups $`W_{\mathbb{C}} = \mathbb{C}^x` and
+$`W_{\mathbb{R}} = \mathbb{C}^x \sqcup j\mathbb{C}^x`: those of $`W_{\mathbb{C}}` are
+one-dimensional, and those of $`W_{\mathbb{R}}` have dimension at most two. No continuity is needed.
 
-For `W_ℂ` this is Mathlib's Schur's lemma for a commutative group,
-`Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative`, applied to `ρ` with
-`[ρ.IsIrreducible]`. For `W_ℝ` it is the case of the commutative subgroup `ℂˣ` of index two in
-`Representation.IsIrreducible.finrank_le_index`. Concretely, for a common eigenvector `v` of `ℂˣ`
-the span of `v` and `j v` is stable under `W_ℝ`, because `z (j v) = j (conj z) v` and
-`j (j v) = (-1) v`; this explicit spanning pair is what identifies a two-dimensional irreducible
-representation with an induced character.
+For $`W_{\mathbb{C}}` this is Mathlib's Schur's lemma for a commutative group,
+{name}`Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative`, applied to $`\rho` with the
+hypothesis that $`\rho` is irreducible. For $`W_{\mathbb{R}}` it is the case of the commutative
+subgroup $`\mathbb{C}^x` of index two in {name}`Representation.IsIrreducible.finrank_le_index`.
+Concretely, for a common eigenvector $`v` of $`\mathbb{C}^x` the span of $`v` and $`j(v)` is stable
+under $`W_{\mathbb{R}}`, because $`z(j(v)) = j(\operatorname{conj}(z), v)` and $`j(j(v)) = (-1) v`;
+this explicit spanning pair is what identifies a two-dimensional irreducible representation with an
+induced character.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.WeilGroupReal.apply_mem_span_pair`: the span of a common eigenvector
-  `v` of `ℂˣ` and of `j v` is stable under `W_ℝ`.
-* `TauCeti.ClassFieldTheory.WeilGroupReal.finrank_le_two_of_isIrreducible`: an irreducible
-  finite-dimensional complex representation of `W_ℝ` has dimension at most two.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.apply_mem_span_pair`: the span of a common
+  eigenvector $`v` of $`\mathbb{C}^x` and of $`j(v)` is stable under $`W_{\mathbb{R}}`.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.finrank_le_two_of_isIrreducible`: an irreducible
+  finite-dimensional complex representation of $`W_{\mathbb{R}}` has dimension at most two.
 
 ## References
 
-* A. W. Knapp, *Local Langlands correspondence: the archimedean case*, in *Motives*,
+* A. W. Knapp, _Local Langlands correspondence: the archimedean case_, in _Motives_,
   Proc. Sympos. Pure Math. 55, Part 2 (1994), §3.
 -/
 
@@ -48,8 +53,8 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
 namespace WeilGroupReal
 
 omit [FiniteDimensional ℂ V] in
-/-- The span of a vector `v` and of its image under `j` is stable under `W_ℝ` when `v` is an
-eigenvector of every element of `ℂˣ`. -/
+/-- The span of a vector {lean}`v` and of its image under {name}`j` is stable under
+$`W_{\mathbb{R}}` when {lean}`v` is an eigenvector of every element of $`\mathbb{C}^x`. -/
 theorem apply_mem_span_pair (ρ : Representation ℂ WeilGroupReal V) {v : V}
     (hv : ∀ z, ∃ c : ℂ, ρ (includeComplex z) v = c • v) (w : WeilGroupReal) {x : V}
     (hx : x ∈ Submodule.span ℂ (Set.range ![v, ρ j v])) :
@@ -81,8 +86,9 @@ theorem apply_mem_span_pair (ρ : Representation ℂ WeilGroupReal V) {v : V}
   · rw [map_mul, mul_apply_eq_comp]
     exact hj _ (hz z x hx)
 
-/-- **The irreducible representations of `W_ℝ` have dimension at most two.** This is the bound
-by the index of a commutative subgroup of finite index, for `ℂˣ`, of index two in `W_ℝ`. -/
+/-- *The irreducible representations of $`W_{\mathbb{R}}` have dimension at most two.* This is the
+bound by the index of a commutative subgroup of finite index, for $`\mathbb{C}^x`, of index two in
+$`W_{\mathbb{R}}`. -/
 theorem finrank_le_two_of_isIrreducible (ρ : Representation ℂ WeilGroupReal V)
     (h : ρ.IsIrreducible) : finrank ℂ V ≤ 2 := by
   have : IsMulCommutative includeComplex.range := includeComplex.range_eq_map ▸ inferInstance

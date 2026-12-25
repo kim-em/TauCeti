@@ -11,72 +11,87 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Formation.GroundNorm
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.NormLimitation
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Units
 public import TauCeti.RingTheory.Norm.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The layer of a finite Galois extension in the formation of units
 
-Let `L/K` be a finite Galois extension. Every `K`-embedding `ι : L →ₐ[K] Kˢ` into the separable
-closure has the same image, so the subgroup of `G_K = Gal(Kˢ/K)` fixing it does not depend on
-`ι`: it is the open normal subgroup `TauCeti.fixingOpenNormalSubgroup K L`, the fixing subgroup of
-the normal closure of `L` in `Kˢ`, equal to `TauCeti.galoisOpenNormalSubgroup K L ι` for every
-`ι`.
-Its layer `V ◁ G_K` in the formation `unitsFormation K` of `(Kˢ)ˣ` is the abstract counterpart of
-`L/K`, and this file identifies its two ends with the concrete objects of finite class field
-theory:
+Let $`L/K` be a finite Galois extension. Every $`K`-embedding $`\iota \colon L \to K^s` into the
+separable closure has the same image, so the subgroup of $`G_K = \operatorname{Gal}(K^s/K)` fixing
+it does not depend on $`\iota`: it is the open normal subgroup
+{name}`TauCeti.fixingOpenNormalSubgroup` of $`K` and $`L`, the fixing subgroup of the normal closure
+of $`L` in $`K^s`, equal to {name}`TauCeti.galoisOpenNormalSubgroup` of $`K`, $`L` and ι for every
+$`\iota`. Its layer $`V \triangleleft G_K` in the formation $`\operatorname{unitsFormation}(K)` of
+$`(K^s)^x` is the abstract counterpart of $`L/K`, and this file identifies its two ends with the
+concrete objects of finite class field theory:
 
-* the Galois group `G_K ⧸ V` of the layer is `Gal(L/K)` (`layerGalEquiv ι`), through restriction
-  along `ι` (`TauCeti.quotientFixingSubgroupFieldRangeEquiv`); another embedding changes this
-  identification by an inner automorphism of `Gal(L/K)` (`layerGalEquiv_comp`), so its
-  abelianization does not depend on `ι` (`abelianizationCongr_layerGalEquiv`);
-* the ground and top levels of the layer are `Kˣ` and `Lˣ`
-  (`TauCeti.ClassFieldTheory.unitsLevelEquiv`), the norm of the
-  layer is the field norm `N_{L/K}` (`norm_unitsLevelEquiv`), and so the norm quotient of the layer
-  is `Kˣ / N_{L/K}(Lˣ)` (`layerNormQuotientEquiv`);
-* the layer cohomology is ordinary Galois cohomology of `L/K` with coefficients in `Lˣ`
-  (`layerCohomologyEquiv`).
+* the Galois group $`G_K / V` of the layer is $`\operatorname{Gal}(L/K)`
+  ({forward (full := TauCeti.ClassFieldTheory.layerGalEquiv)}`layerGalEquiv` applied to ι), through
+  restriction along $`\iota` ({name}`TauCeti.quotientFixingSubgroupFieldRangeEquiv`); another
+  embedding changes this identification by an inner automorphism of $`\operatorname{Gal}(L/K)`
+  ({forward (full := TauCeti.ClassFieldTheory.layerGalEquiv_comp)}`layerGalEquiv_comp`), so its
+  abelianization does not depend on $`\iota`
+  ({forward (full := TauCeti.ClassFieldTheory.abelianizationCongr_layerGalEquiv)}`abelianizationCongr_layerGalEquiv`);
+* the ground and top levels of the layer are $`K^x` and $`L^x`
+  ({name}`TauCeti.ClassFieldTheory.unitsLevelEquiv`), the norm of the layer is the field norm
+  $`N_{L/K}`
+  ({forward (full := TauCeti.ClassFieldTheory.norm_unitsLevelEquiv)}`norm_unitsLevelEquiv`), and so
+  the norm quotient of the layer is $`K^x / N_{L/K}(L^x)`
+  ({forward (full := TauCeti.ClassFieldTheory.layerNormQuotientEquiv)}`layerNormQuotientEquiv`);
+* the layer cohomology is ordinary Galois cohomology of $`L/K` with coefficients in $`L^x`
+  ({forward (full := TauCeti.ClassFieldTheory.layerCohomologyEquiv)}`layerCohomologyEquiv`).
 
 These are the two identifications through which the abstract Artin map of a class formation on
-`unitsFormation K` becomes the norm-residue map `Kˣ / N_{L/K}(Lˣ) ≃ Gal(L/K)^ab` of finite local
-reciprocity. Nothing here uses that `K` is local.
+$`\operatorname{unitsFormation}(K)` becomes the norm-residue map
+$`K^x / N_{L/K}(L^x) \simeq \operatorname{Gal}(L/K)^{ab}` of finite local reciprocity. Nothing here
+uses that $`K` is local.
 
 The norm computation is done more generally, for the level of an arbitrary finite subextension
-`ι : E →ₐ[K] Kˢ`, with no normality assumption: the norm `Formation.levelNorm` from that level to
-the level of `G_K` is the field norm `N_{E/K}` (`levelNorm_unitsLevelEquiv`). The norm of the layer
-of `L` is the field norm `N_{L/K}` (`norm_unitsLevelEquiv`), the case `E = L`, because the norm of
-a layer is `Formation.levelNorm` between its top and ground levels
-(`TauCeti.ClassFieldTheory.NormalLayer.toAddMonoidHom_norm`). The non-normal case is needed for
-the norm functoriality of the absolute local Artin map, where the ground level of a restricted
-layer is cut out by a subextension that need not be normal.
+$`\iota \colon E \to K^s`, with no normality assumption: the norm
+{name (full := TauCeti.ClassFieldTheory.Formation.levelNorm)}`Formation.levelNorm` from that level
+to the level of $`G_K` is the field norm $`N_{E/K}`
+({forward (full := TauCeti.ClassFieldTheory.levelNorm_unitsLevelEquiv)}`levelNorm_unitsLevelEquiv`).
+The norm of the layer of $`L` is the field norm $`N_{L/K}`
+({forward (full := TauCeti.ClassFieldTheory.norm_unitsLevelEquiv)}`norm_unitsLevelEquiv`), the case
+$`E = L`, because the norm of a layer is
+{name (full := TauCeti.ClassFieldTheory.Formation.levelNorm)}`Formation.levelNorm` between its top
+and ground levels ({name}`TauCeti.ClassFieldTheory.NormalLayer.toAddMonoidHom_norm`). The non-normal
+case is needed for the norm functoriality of the absolute local Artin map, where the ground level of
+a restricted layer is cut out by a subextension that need not be normal.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.layerGalEquiv ι`: the Galois group of the layer is `Gal(L/K)`.
-* `TauCeti.ClassFieldTheory.layerNormQuotientEquiv K L`: the norm quotient of the layer is
-  `Kˣ / N_{L/K}(Lˣ)`.
-* `TauCeti.ClassFieldTheory.layerCohomologyEquiv ι`: the cohomology of the layer is the concrete
-  Galois cohomology of `L/K` with coefficients in `Lˣ`.
+* {forward}`TauCeti.ClassFieldTheory.layerGalEquiv` applied to an embedding ι: the Galois group of
+  the layer is $`\operatorname{Gal}(L/K)`.
+* {forward}`TauCeti.ClassFieldTheory.layerNormQuotientEquiv` for K and L: the norm quotient of the
+  layer is $`K^x / N_{L/K}(L^x)`.
+* {forward}`TauCeti.ClassFieldTheory.layerCohomologyEquiv` applied to an embedding ι: the cohomology
+  of the layer is the concrete Galois cohomology of $`L/K` with coefficients in $`L^x`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.fixedField_top_ofOpenNormal_fixingOpenNormalSubgroup`: the top
-  level of the layer is cut out by the image of any embedding of `L`, so that
-  `TauCeti.ClassFieldTheory.unitsLevelEquiv` identifies it with `Lˣ`.
-* `TauCeti.ClassFieldTheory.eq_top_of_fixedField_toSubgroup_eq`: the only open subgroup of `G_K`
-  with fixed field `K` is `G_K`.
-* `TauCeti.ClassFieldTheory.abelianizationCongr_layerGalEquiv`: the identification of the
+* {forward}`TauCeti.ClassFieldTheory.fixedField_top_ofOpenNormal_fixingOpenNormalSubgroup`: the top
+  level of the layer is cut out by the image of any embedding of $`L`, so that
+  {name}`TauCeti.ClassFieldTheory.unitsLevelEquiv` identifies it with $`L^x`.
+* {forward}`TauCeti.ClassFieldTheory.eq_top_of_fixedField_toSubgroup_eq`: the only open subgroup of
+  $`G_K` with fixed field $`K` is $`G_K`.
+* {forward}`TauCeti.ClassFieldTheory.abelianizationCongr_layerGalEquiv`: the identification of the
   abelianized Galois group does not depend on the embedding.
-* `TauCeti.ClassFieldTheory.levelNorm_unitsLevelEquiv`: for a finite extension `E/K` embedded in
-  `Kˢ`, not necessarily normal, the norm `Formation.levelNorm` from the level of `Gal(Kˢ/E)` to the
-  level of `G_K` is the field norm `N_{E/K}`.
-* `TauCeti.ClassFieldTheory.norm_unitsLevelEquiv`: in particular, the norm of the layer of `L` is
-  the field norm `N_{L/K}`.
-* `TauCeti.ClassFieldTheory.unitsLevelEquiv_mem_normSubgroup_iff`: an element of `Kˣ` lies in
-  the norm subgroup of the layer exactly when it is a field norm from `L`.
+* {forward}`TauCeti.ClassFieldTheory.levelNorm_unitsLevelEquiv`: for a finite extension $`E/K`
+  embedded in $`K^s`, not necessarily normal, the norm
+  {name (full := TauCeti.ClassFieldTheory.Formation.levelNorm)}`Formation.levelNorm` from the level
+  of $`\operatorname{Gal}(K^s/E)` to the level of $`G_K` is the field norm $`N_{E/K}`.
+* {forward}`TauCeti.ClassFieldTheory.norm_unitsLevelEquiv`: in particular, the norm of the layer of
+  $`L` is the field norm $`N_{L/K}`.
+* {forward}`TauCeti.ClassFieldTheory.unitsLevelEquiv_mem_normSubgroup_iff`: an element of $`K^x`
+  lies in the norm subgroup of the layer exactly when it is a field norm from $`L`.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §1.
-* J.-P. Serre, *Local Fields*, Chapter XI, §3.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §1.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3.
 -/
 
 public section
@@ -94,9 +109,9 @@ variable {K : Type} [Field K]
 section Level
 
 variable (K) in
-/-- The fixed field of the whole group `G_K` is `K`, the image of the structure map
-`K →ₐ[K] Kˢ`. This is the hypothesis under which `unitsLevelEquiv` identifies the level
-`((Kˢ)ˣ)^{G_K}` with `Kˣ`. -/
+/-- The fixed field of the whole group $`G_K` is {lean}`K`, the image of the structure map
+$`K \to K^s`. This is the hypothesis under which {name}`unitsLevelEquiv` identifies the level
+$`((K^s)^x)^{G_K}` with $`K^x`. -/
 theorem fixedField_toSubgroup_top_eq_fieldRange :
     fixedField (⊤ : OpenSubgroup (AbsoluteGaloisGroup K)).toSubgroup =
       (Algebra.ofId K (SeparableClosure K)).fieldRange := by
@@ -104,7 +119,7 @@ theorem fixedField_toSubgroup_top_eq_fieldRange :
   ext x
   simp [mem_bot, Algebra.ofId_apply]
 
-/-- The only open subgroup of `G_K` whose fixed field is `K` is `G_K` itself. -/
+/-- The only open subgroup of $`G_K` whose fixed field is {lean}`K` is $`G_K` itself. -/
 theorem eq_top_of_fixedField_toSubgroup_eq {W : OpenSubgroup (AbsoluteGaloisGroup K)}
     (h : fixedField W.toSubgroup = (Algebra.ofId K (SeparableClosure K)).fieldRange) : W = ⊤ :=
   OpenSubgroup.toSubgroup_injective <|
@@ -113,9 +128,9 @@ theorem eq_top_of_fixedField_toSubgroup_eq {W : OpenSubgroup (AbsoluteGaloisGrou
       (toSubgroup_eq_fixingSubgroup_of_fixedField_eq rfl).symm
 
 variable (K) in
-/-- The fixed field of the ground subgroup `G_K` of a layer `V ◁ G_K` is `K`, the image of the
-structure map `K →ₐ[K] Kˢ`. This is the hypothesis under which `unitsLevelEquiv` identifies the
-ground level of such a layer with `Kˣ`. -/
+/-- The fixed field of the ground subgroup $`G_K` of a layer $`V \triangleleft G_K` is {lean}`K`,
+the image of the structure map $`K \to K^s`. This is the hypothesis under which
+{name}`unitsLevelEquiv` identifies the ground level of such a layer with $`K^x`. -/
 theorem fixedField_ground_ofOpenNormal (V : OpenNormalSubgroup (AbsoluteGaloisGroup K)) :
     fixedField (NormalLayer.ofOpenNormal V).ground.toSubgroup =
       (Algebra.ofId K (SeparableClosure K)).fieldRange := by
@@ -123,9 +138,9 @@ theorem fixedField_ground_ofOpenNormal (V : OpenNormalSubgroup (AbsoluteGaloisGr
 
 variable {L : Type*} [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
 
-/-- The fixed field of the top subgroup of the layer of a finite Galois extension `L/K` is the
-image of `L` under any `K`-embedding `ι`. This is the hypothesis under which `unitsLevelEquiv`
-identifies the top level of the layer with `Lˣ`. -/
+/-- The fixed field of the top subgroup of the layer of a finite Galois extension $`L/K` is the
+image of {lean}`L` under any {lean}`K`-embedding {lean}`ι`. This is the hypothesis under which
+{name}`unitsLevelEquiv` identifies the top level of the layer with $`L^x`. -/
 theorem fixedField_top_ofOpenNormal_fixingOpenNormalSubgroup (ι : L →ₐ[K] SeparableClosure K) :
     fixedField (NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L)).top.toSubgroup =
       ι.fieldRange := by
@@ -140,18 +155,21 @@ section Galois
 
 variable {L : Type*} [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
 
-/-- **The Galois group of the layer of a finite Galois extension `L/K` is `Gal(L/K)`**: the class
-of `σ ∈ G_K` in `G_K ⧸ V`, for `V = fixingOpenNormalSubgroup K L`, is sent to the restriction
-`ι.restrictNormalHom σ` of `σ` along the embedding `ι` (`layerGalEquiv_mk`). It is
-`TauCeti.quotientFixingSubgroupFieldRangeEquiv K L ι` read on the layer. Another embedding changes
-this identification by an inner automorphism (`layerGalEquiv_comp`). -/
+/-- *The Galois group of the layer of a finite Galois extension $`L/K` is
+$`\operatorname{Gal}(L/K)`*: the class of $`\sigma \in G_K` in $`G_K / V`, for
+$`V = \operatorname{fixingOpenNormalSubgroup}(K, L)`, is sent to the restriction
+{lean}`ι.restrictNormalHom` applied to σ of $`\sigma` along the embedding {lean}`ι`
+({forward}`layerGalEquiv_mk`). It is {lean}`TauCeti.quotientFixingSubgroupFieldRangeEquiv K L ι`
+read on the layer. Another embedding changes this identification by an inner automorphism
+({forward}`layerGalEquiv_comp`). -/
 def layerGalEquiv (ι : L →ₐ[K] SeparableClosure K) :
     (NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L)).Gal ≃* Gal(L/K) :=
   (NormalLayer.galOfOpenNormalEquiv _).trans <|
     (QuotientGroup.quotientMulEquivOfEq (fixingOpenNormalSubgroup_toSubgroup ι)).trans
       (quotientFixingSubgroupFieldRangeEquiv K L ι)
 
-/-- `layerGalEquiv ι` sends the class of `σ ∈ G_K` to the restriction of `σ` along `ι`. -/
+/-- {lean}`layerGalEquiv ι` sends the class of $`\sigma \in G_K` to the restriction of {lean}`σ`
+along {lean}`ι`. -/
 @[simp]
 theorem layerGalEquiv_mk (ι : L →ₐ[K] SeparableClosure K)
     (σ : (NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L)).ground) :
@@ -161,8 +179,8 @@ theorem layerGalEquiv_mk (ι : L →ₐ[K] SeparableClosure K)
     MulEquiv.trans_apply, QuotientGroup.quotientMulEquivOfEq_mk,
     quotientFixingSubgroupFieldRangeEquiv_mk]
 
-/-- `(layerGalEquiv ι).symm` sends the restriction of `σ ∈ G_K` along `ι` to the class of `σ` in
-`G_K ⧸ V`, read in the Galois group of the layer. -/
+/-- {lean}`(layerGalEquiv ι).symm` sends the restriction of $`\sigma \in G_K` along {lean}`ι` to the
+class of {lean}`σ` in $`G_K / V`, read in the Galois group of the layer. -/
 theorem layerGalEquiv_symm_restrictNormalHom (ι : L →ₐ[K] SeparableClosure K)
     (σ : AbsoluteGaloisGroup K) :
     (layerGalEquiv ι).symm (ι.restrictNormalHom σ) =
@@ -172,8 +190,9 @@ theorem layerGalEquiv_symm_restrictNormalHom (ι : L →ₐ[K] SeparableClosure 
     MulEquiv.trans_apply, QuotientGroup.quotientMulEquivOfEq_mk,
     quotientFixingSubgroupFieldRangeEquiv_mk]
 
-/-- Read on the image of `ι` through `ι.equivFieldRange`, `layerGalEquiv ι` sends the class of
-`u` to the restriction of `u` to the image: its value at `x` is `u x`. -/
+/-- Read on the image of {lean}`ι` through {lean}`ι.equivFieldRange`, {lean}`layerGalEquiv ι` sends
+the class of {lean}`u` to the restriction of {lean}`u` to the image: its value at {lean}`x` is
+{lean}`(u : AbsoluteGaloisGroup K) x`. -/
 theorem coe_autCongr_layerGalEquiv_mk_apply (ι : L →ₐ[K] SeparableClosure K)
     (u : (NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L)).ground) (x : ι.fieldRange) :
     ((ι.equivFieldRange.autCongr
@@ -182,16 +201,17 @@ theorem coe_autCongr_layerGalEquiv_mk_apply (ι : L →ₐ[K] SeparableClosure K
   obtain ⟨y, rfl⟩ := ι.equivFieldRange.surjective x
   simp [AlgEquiv.autCongr_apply]
 
-/-- **Changing the embedding conjugates the identification of the Galois group**: precomposing
-`ι` with `τ ∈ Gal(L/K)` changes `layerGalEquiv` by the inner automorphism of `τ`. -/
+/-- *Changing the embedding conjugates the identification of the Galois group*: precomposing
+{lean}`ι` with $`\tau \in \operatorname{Gal}(L/K)` changes {name}`layerGalEquiv` by the inner
+automorphism of {lean}`τ`. -/
 theorem layerGalEquiv_comp (ι : L →ₐ[K] SeparableClosure K) (τ : Gal(L/K))
     (γ : (NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L)).Gal) :
     layerGalEquiv (ι.comp (τ : L →ₐ[K] L)) γ = τ⁻¹ * layerGalEquiv ι γ * τ := by
   induction γ using QuotientGroup.induction_on with
   | H σ => rw [layerGalEquiv_mk, layerGalEquiv_mk, AlgHom.restrictNormalHom_comp]
 
-/-- **The abelianized Galois group of the layer is `Gal(L/K)^ab` independently of the
-embedding**: the identifications `layerGalEquiv ι` for different `ι` differ by inner
+/-- *The abelianized Galois group of the layer is $`\operatorname{Gal}(L/K)^{ab}` independently of
+the embedding*: the identifications {lean}`layerGalEquiv ι` for different {lean}`ι` differ by inner
 automorphisms, which become trivial on abelianizations. -/
 theorem abelianizationCongr_layerGalEquiv (ι ι' : L →ₐ[K] SeparableClosure K) :
     (layerGalEquiv ι).abelianizationCongr = (layerGalEquiv ι').abelianizationCongr := by
@@ -212,12 +232,12 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 variable {E : Type*} [Field E] [Algebra K E]
 
-/-- **The norm from the level of a finite extension is the field norm**: if the fixed field of the
-open subgroup `W` is the image of a `K`-embedding `ι : E →ₐ[K] Kˢ` of an extension `E/K` (finite,
-as it is isomorphic to that fixed field), and that of `W₀ ⊇ W` is `K`, then under the
-identifications `unitsLevelEquiv` of the two levels with `Eˣ` and `Kˣ`, the norm
-`Formation.levelNorm` from `((Kˢ)ˣ)^W` to `((Kˢ)ˣ)^{W₀}` is `N_{E/K}`. The extension `E/K` need
-not be normal. -/
+/-- *The norm from the level of a finite extension is the field norm*: if the fixed field of the
+open subgroup {lean}`W` is the image of a {lean}`K`-embedding $`\iota \colon E \to K^s` of an
+extension $`E/K` (finite, as it is isomorphic to that fixed field), and that of $`W_0 \supseteq W`
+is {lean}`K`, then under the identifications {name}`unitsLevelEquiv` of the two levels with $`E^x`
+and $`K^x`, the norm {name}`Formation.levelNorm` from $`((K^s)^x)^W` to $`((K^s)^x)^{W_0}` is
+$`N_{E/K}`. The extension $`E/K` need not be normal. -/
 theorem levelNorm_unitsLevelEquiv (ι : E →ₐ[K] SeparableClosure K)
     {W W₀ : OpenSubgroup (AbsoluteGaloisGroup K)} (h : W ≤ W₀)
     (hW : fixedField W.toSubgroup = ι.fieldRange)
@@ -262,8 +282,8 @@ section Norm
 
 variable {L : Type*} [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
 
-/-- **The Galois action on the top level of the layer is the action of `Gal(L/K)` on `Lˣ`**,
-through `layerGalEquiv ι` and `unitsLevelEquiv ι`. -/
+/-- *The Galois action on the top level of the layer is the action of $`\operatorname{Gal}(L/K)` on
+$`L^x`*, through {lean}`layerGalEquiv ι` and {lean}`unitsLevelEquiv ι`. -/
 @[simp]
 theorem rep_ρ_unitsLevelEquiv (ι : L →ₐ[K] SeparableClosure K)
     (γ : (NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L)).Gal) (y : Additive Lˣ) :
@@ -281,10 +301,11 @@ theorem rep_ρ_unitsLevelEquiv (ι : L →ₐ[K] SeparableClosure K)
     refine Additive.toMul.injective (Units.ext ?_)
     simp [AlgEquiv.smul_units_def]
 
-/-- **The norm of the layer is the field norm**: under the identifications of its top and ground
-levels with `Lˣ` and `Kˣ`, the norm `N_{G_K/V}` of the layer of `L` is `N_{L/K}`. This is the
-case `E = L` of `levelNorm_unitsLevelEquiv`, since the norm of a layer is `Formation.levelNorm`
-between its top and ground levels (`NormalLayer.toAddMonoidHom_norm`). -/
+/-- *The norm of the layer is the field norm*: under the identifications of its top and ground
+levels with $`L^x` and $`K^x`, the norm $`N_{G_K/V}` of the layer of {lean}`L` is $`N_{L/K}`. This
+is the case $`E = L` of {name}`levelNorm_unitsLevelEquiv`, since the norm of a layer is
+{name}`Formation.levelNorm` between its top and ground levels
+({name}`NormalLayer.toAddMonoidHom_norm`). -/
 theorem norm_unitsLevelEquiv (ι : L →ₐ[K] SeparableClosure K) (y : Additive Lˣ) :
     (NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L)).norm (unitsFormation K)
         (unitsLevelEquiv ι (fixedField_top_ofOpenNormal_fixingOpenNormalSubgroup ι) y) =
@@ -295,8 +316,9 @@ theorem norm_unitsLevelEquiv (ι : L →ₐ[K] SeparableClosure K) (y : Additive
   exact levelNorm_unitsLevelEquiv ι _ _ _ y
 
 variable (K L) in
-/-- **The norm subgroup of the layer is the norm group** `N_{L/K}(Lˣ)`: an element of `Kˣ` lies
-in the norm subgroup of the layer of `L` exactly when it is the field norm of a unit of `L`. -/
+/-- *The norm subgroup of the layer is the norm group* $`N_{L/K}(L^x)`: an element of $`K^x` lies in
+the norm subgroup of the layer of {lean}`L` exactly when it is the field norm of a unit of
+{lean}`L`. -/
 theorem unitsLevelEquiv_mem_normSubgroup_iff (a : Kˣ) :
     unitsLevelEquiv (Algebra.ofId K (SeparableClosure K))
         (fixedField_ground_ofOpenNormal K (fixingOpenNormalSubgroup K L)) (Additive.ofMul a) ∈
@@ -315,16 +337,17 @@ theorem unitsLevelEquiv_mem_normSubgroup_iff (a : Kˣ) :
     exact congrArg Additive.ofMul (Units.ext (by rw [Algebra.coe_normUnits]; exact hy))
 
 variable (K L) in
-/-- **The norm quotient of the layer of `L` is `Kˣ / N_{L/K}(Lˣ)`**: the identification
-`unitsLevelEquiv` of the ground level of the layer with `Kˣ` descends to the quotients by
-`N_{L/K}(Lˣ)` and by the norm subgroup of the layer (`unitsLevelEquiv_mem_normSubgroup_iff`). -/
+/-- *The norm quotient of the layer of {lean}`L` is $`K^x / N_{L/K}(L^x)`*: the identification
+{name}`unitsLevelEquiv` of the ground level of the layer with $`K^x` descends to the quotients by
+$`N_{L/K}(L^x)` and by the norm subgroup of the layer
+({name}`unitsLevelEquiv_mem_normSubgroup_iff`). -/
 def layerNormQuotientEquiv :
     Additive (Kˣ ⧸ normGroup K L) ≃+
       (NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L)).NormQuotient (unitsFormation K) :=
   NormalLayer.normQuotientEquivOfGroundEquiv _ _ _ (unitsLevelEquiv_mem_normSubgroup_iff K L)
 
-/-- `layerNormQuotientEquiv K L` sends the class of `a ∈ Kˣ` to the class of `a` in the norm
-quotient of the layer. -/
+/-- {lean}`layerNormQuotientEquiv K L` sends the class of $`a \in K^x` to the class of {lean}`a` in
+the norm quotient of the layer. -/
 @[simp]
 theorem layerNormQuotientEquiv_mk (a : Kˣ) :
     layerNormQuotientEquiv K L (Additive.ofMul (a : Kˣ ⧸ normGroup K L)) =
@@ -341,15 +364,15 @@ section Cohomology
 
 variable {L : Type} [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
 
-/-- The coefficient identification from the representation of the layer of `L` to the standard
-Galois representation on `Lˣ`. -/
+/-- The coefficient identification from the representation of the layer of {lean}`L` to the standard
+Galois representation on $`L^x`. -/
 noncomputable def layerCoefficientEquiv (ι : L →ₐ[K] SeparableClosure K) :
     (NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L)).rep (unitsFormation K) ≃ₗ[ℤ]
       Rep.ofMulDistribMulAction Gal(L/K) Lˣ :=
   (unitsLevelEquiv ι
     (fixedField_top_ofOpenNormal_fixingOpenNormalSubgroup (K := K) ι)).symm.toIntLinearEquiv
 
-/-- The coefficient identification inverts `unitsLevelEquiv`. -/
+/-- The coefficient identification inverts {name}`unitsLevelEquiv`. -/
 @[simp]
 theorem layerCoefficientEquiv_unitsLevelEquiv (ι : L →ₐ[K] SeparableClosure K)
     (y : Additive Lˣ) :
@@ -357,7 +380,7 @@ theorem layerCoefficientEquiv_unitsLevelEquiv (ι : L →ₐ[K] SeparableClosure
         (unitsLevelEquiv ι (fixedField_top_ofOpenNormal_fixingOpenNormalSubgroup ι) y) = y :=
   AddEquiv.symm_apply_apply _ _
 
-/-- Reading the concrete coefficient of a layer element through `ι` recovers its value in the
+/-- Reading the concrete coefficient of a layer element through {lean}`ι` recovers its value in the
 separable closure. -/
 theorem layerCoefficientEquiv_apply_coe (ι : L →ₐ[K] SeparableClosure K)
     (x : (NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L)).rep (unitsFormation K)) :
@@ -388,7 +411,7 @@ theorem layerCoefficientEquiv_ρ (ι : L →ₐ[K] SeparableClosure K)
   rw [rep_ρ_unitsLevelEquiv, layerCoefficientEquiv_unitsLevelEquiv,
     layerCoefficientEquiv_unitsLevelEquiv, Rep.ofMulDistribMulAction_ρ_apply_apply]
 
-/-- The morphism of representations underlying `layerCohomologyEquiv`. -/
+/-- The morphism of representations underlying {forward}`layerCohomologyEquiv`. -/
 noncomputable def layerCoefficientHom (ι : L →ₐ[K] SeparableClosure K) :
     Rep.res (layerGalEquiv ι).symm
         ((NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L)).rep (unitsFormation K)) ⟶
@@ -409,9 +432,9 @@ theorem layerCoefficientHom_apply (ι : L →ₐ[K] SeparableClosure K)
     (layerCoefficientHom ι).hom x = layerCoefficientEquiv ι x :=
   (rfl)
 
-/-- **The cohomology of the layer of `L` is the ordinary Galois cohomology of `L/K`**:
-restriction along `ι` identifies the layer Galois group with `Gal(L/K)`, while
-`unitsLevelEquiv` identifies the layer coefficients with `Lˣ`. -/
+/-- *The cohomology of the layer of {lean}`L` is the ordinary Galois cohomology of $`L/K`*:
+restriction along {lean}`ι` identifies the layer Galois group with $`\operatorname{Gal}(L/K)`, while
+{name}`unitsLevelEquiv` identifies the layer coefficients with $`L^x`. -/
 noncomputable def layerCohomologyEquiv (ι : L →ₐ[K] SeparableClosure K) (n : ℕ) :
     (NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L)).H (unitsFormation K) n ≃+
       groupCohomology (Rep.ofMulDistribMulAction Gal(L/K) Lˣ) n :=
@@ -423,15 +446,16 @@ noncomputable def layerCohomologyEquiv (ι : L →ₐ[K] SeparableClosure K) (n 
     (fun γ => LinearMap.ext fun x => layerCoefficientEquiv_ρ ι γ x)
     n).toLinearEquiv.toAddEquiv
 
-/-- `layerCohomologyEquiv` is induced by the concrete group and coefficient identifications. -/
+/-- {name}`layerCohomologyEquiv` is induced by the concrete group and coefficient identifications.
+-/
 theorem layerCohomologyEquiv_apply (ι : L →ₐ[K] SeparableClosure K) (n : ℕ)
     (x : (NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L)).H (unitsFormation K) n) :
     layerCohomologyEquiv ι n x =
       groupCohomology.map (layerGalEquiv ι).symm (layerCoefficientHom ι) n x := by
   rfl
 
-/-- A ground-field unit, viewed in the layer and then in `Lˣ`, is its image under the algebra
-map `K → L`. -/
+/-- A ground-field unit, viewed in the layer and then in $`L^x`, is its image under the algebra
+map $`K \to L`. -/
 theorem layerCoefficientEquiv_groundLevel (ι : L →ₐ[K] SeparableClosure K) (a : Kˣ) :
     Rep.toAdditive (layerCoefficientEquiv ι
       (((NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L)).groundLevelEquiv

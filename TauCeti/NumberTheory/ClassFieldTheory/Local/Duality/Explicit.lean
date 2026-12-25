@@ -9,38 +9,49 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Local.Duality.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Duality.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Naturality
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Tate-duality pairing on explicit cocycles
 
-The local Tate-duality pairing `TauCeti.ClassFieldTheory.tateDualityPairing` of a Galois
-representation `A : GalRep n F` is the canonical cup product on Mathlib's continuous cohomology of
-`Field.absoluteGaloisGroup F`, along the evaluation pairing `Hom(A, μₙ) × A → μₙ`. Tate's duality
-maps `TauCeti.ContCohomology.dualityMap0`, `dualityMap1`, `dualityMap2`, and the local duality
-theorems about them, live on explicit inhomogeneous cocycles of `AbsoluteGaloisGroup F`, the Galois
-group of the separable closure, with coefficients `μₙ = TauCeti.KummerCoeff F n` and the internal
-hom `Hom(A, μₙ)`. This file identifies the two.
+The local Tate-duality pairing {name}`TauCeti.ClassFieldTheory.tateDualityPairing` of a Galois
+representation $`A` in {name (full := TauCeti.GalRep)}`GalRep` $`n` $`F` is the canonical cup
+product on Mathlib's continuous cohomology of $`\operatorname{Gal}(\bar F / F)`, along the
+evaluation pairing $`\operatorname{Hom}(A, \mu_n) \times A \to \mu_n`. Tate's duality maps
+{name}`TauCeti.ContCohomology.dualityMap0`,
+{name (full := TauCeti.ContCohomology.dualityMap1)}`dualityMap1`,
+{name (full := TauCeti.ContCohomology.dualityMap2)}`dualityMap2`, and the local duality theorems
+about them, live on explicit inhomogeneous cocycles of
+{forward_lean (ns := TauCeti)}`AbsoluteGaloisGroup F`, the Galois group of the separable closure,
+with coefficients $`\mu_n = \operatorname{KummerCoeff}(F, n)` and the internal hom
+$`\operatorname{Hom}(A, \mu_n)`. This file identifies the two.
 
-The carrier of `A` is a module over `AbsoluteGaloisGroup F` through the comparison
-`absoluteGaloisGroupRestrictEquiv` (`TauCeti.ClassFieldTheory.absoluteGaloisGroupAction`), and the
-internal hom from `A` to `KummerCoeff F n` for that action is the Tate dual
-(`TauCeti.ClassFieldTheory.internalHomEquivTateDual`). Pulling the explicit cocycles back along
-the comparison and passing to continuous cohomology, the Tate-duality pairing of the resulting
-classes is the image in `ZMod n` of their explicit evaluation cup, in each of the three bidegrees
-of total degree two.
+The carrier of $`A` is a module over
+{name (full := TauCeti.AbsoluteGaloisGroup)}`AbsoluteGaloisGroup` of $`F` through the comparison
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`absoluteGaloisGroupRestrictEquiv`
+({forward}`TauCeti.ClassFieldTheory.absoluteGaloisGroupAction`), and the internal hom from $`A` to
+$`\operatorname{KummerCoeff}(F, n)` for that action is the Tate dual
+({forward}`TauCeti.ClassFieldTheory.internalHomEquivTateDual`). Pulling the explicit cocycles back
+along the comparison and passing to continuous cohomology, the Tate-duality pairing of the resulting
+classes is the image in {forward_lean}`ZMod n` of their explicit evaluation cup, in each of the
+three bidegrees of total degree two.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.absoluteGaloisGroupAction`: the action of `AbsoluteGaloisGroup F` on
-  the carrier of a Galois representation.
-* `TauCeti.ClassFieldTheory.internalHomEquivTateDual`: the internal hom from `A` to `μₙ` over the
-  separable closure is the Tate dual.
+* {forward}`TauCeti.ClassFieldTheory.absoluteGaloisGroupAction`: the action of
+  {forward_lean (ns := TauCeti)}`AbsoluteGaloisGroup F` on the carrier of a Galois representation.
+* {forward}`TauCeti.ClassFieldTheory.internalHomEquivTateDual`: the internal hom from $`A` to
+  $`\mu_n` over the separable closure is the Tate dual.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.tateDualityPairing_eq_explicitDualityPairing02`,
-  `tateDualityPairing_eq_explicitDualityPairing11` and
-  `tateDualityPairing_eq_explicitDualityPairing20`: the Tate-duality pairing on explicit cocycles.
+* {forward}`TauCeti.ClassFieldTheory.tateDualityPairing_eq_explicitDualityPairing02`,
+  {forward (full := TauCeti.ClassFieldTheory.tateDualityPairing_eq_explicitDualityPairing11)}`tateDualityPairing_eq_explicitDualityPairing11`
+  and
+  {forward (full := TauCeti.ClassFieldTheory.tateDualityPairing_eq_explicitDualityPairing20)}`tateDualityPairing_eq_explicitDualityPairing20`:
+  the Tate-duality pairing on explicit cocycles.
 -/
 
 public noncomputable section
@@ -55,8 +66,8 @@ variable {n : ℕ} {F : Type} [Field F]
 
 /-! ### Restricting the action to the separable closure -/
 
-/-- The action of `AbsoluteGaloisGroup F` on a Galois representation `A`, through the comparison
-`absoluteGaloisGroupRestrictEquiv` with `Field.absoluteGaloisGroup F`. -/
+/-- The action of {lean}`AbsoluteGaloisGroup F` on a Galois representation {lean}`A`, through the
+comparison {name}`absoluteGaloisGroupRestrictEquiv` with {lean}`Field.absoluteGaloisGroup F`. -/
 @[instance_reducible]
 def absoluteGaloisGroupAction (A : GalRep n F) : DistribMulAction (AbsoluteGaloisGroup F) A.V :=
   DistribMulAction.compHom A.V
@@ -64,18 +75,19 @@ def absoluteGaloisGroupAction (A : GalRep n F) : DistribMulAction (AbsoluteGaloi
 
 attribute [local instance] absoluteGaloisGroupAction
 
-/-- `AbsoluteGaloisGroup F` acts through the inverse of `absoluteGaloisGroupRestrictEquiv`. -/
+/-- {lean}`AbsoluteGaloisGroup F` acts through the inverse of
+{name}`absoluteGaloisGroupRestrictEquiv`. -/
 theorem absoluteGaloisGroupAction_smul (A : GalRep n F) (g : AbsoluteGaloisGroup F) (a : A.V) :
     g • a = A.ρ ((absoluteGaloisGroupRestrictEquiv F).symm g) a :=
   (rfl)
 
-/-- Restricting the action back along `absoluteGaloisGroupRestrictEquiv` recovers the action of
-`A`. -/
+/-- Restricting the action back along {name}`absoluteGaloisGroupRestrictEquiv` recovers the action
+of {lean}`A`. -/
 theorem absoluteGaloisGroupRestrictEquiv_smul (A : GalRep n F) (h : Field.absoluteGaloisGroup F)
     (a : A.V) : absoluteGaloisGroupRestrictEquiv F h • a = A.ρ h a := by
   rw [absoluteGaloisGroupAction_smul, ContinuousMulEquiv.symm_apply_apply]
 
-/-- The restricted action is continuous when the action of `A` is. -/
+/-- The restricted action is continuous when the action of {lean}`A` is. -/
 theorem continuousSMul_absoluteGaloisGroupAction (A : GalRep n F)
     [ContinuousSMul (Field.absoluteGaloisGroup F) A.V] :
     ContinuousSMul (AbsoluteGaloisGroup F) A.V :=
@@ -87,9 +99,10 @@ section TateDual
 
 variable (A : GalRep n F)
 
-/-- **The Tate dual read over the separable closure**: the internal hom from `A` to
-`μₙ = KummerCoeff F n` for the restricted action of `AbsoluteGaloisGroup F` is the Tate dual
-`tateDual A`, a homomorphism `φ` going to `galRepOfModuleEquiv ∘ φ`. -/
+/-- *The Tate dual read over the separable closure*: the internal hom from {lean}`A` to $`\mu_n`,
+that is {lean}`KummerCoeff F n` for the restricted action of {lean}`AbsoluteGaloisGroup F` is the
+Tate dual {lean}`tateDual A`, a homomorphism $`\varphi` going to
+$`\operatorname{galRepOfModuleEquiv} \circ \varphi`. -/
 def internalHomEquivTateDual :
     InternalHom (AbsoluteGaloisGroup F) A.V (KummerCoeff F n) ≃+ (tateDual A).V :=
   ((AddEquiv.mk ⟨InternalHom.toAddMonoidHom, InternalHom.of _, fun _ => rfl, fun _ => rfl⟩
@@ -98,7 +111,8 @@ def internalHomEquivTateDual :
       (galRepOfModuleEquiv (ZMod n) F (KummerCoeff F n)))).trans
     (tateDualEquiv A).symm
 
-/-- `internalHomEquivTateDual` sends `φ` to the character `galRepOfModuleEquiv ∘ φ`. -/
+/-- {name}`internalHomEquivTateDual` sends {lean}`φ` to the character
+$`\operatorname{galRepOfModuleEquiv} \circ \varphi`. -/
 @[simp]
 theorem tateDualEquiv_internalHomEquivTateDual_apply
     (φ : InternalHom (AbsoluteGaloisGroup F) A.V (KummerCoeff F n)) (a : A.V) :
@@ -106,7 +120,7 @@ theorem tateDualEquiv_internalHomEquivTateDual_apply
       galRepOfModuleEquiv (ZMod n) F (KummerCoeff F n) (InternalHom.evalPairing _ φ a) := by
   simp [internalHomEquivTateDual, InternalHom.evalPairing_apply]
 
-/-- `internalHomEquivTateDual` intertwines the restricted action with the action on the Tate
+/-- {name}`internalHomEquivTateDual` intertwines the restricted action with the action on the Tate
 dual. -/
 theorem internalHomEquivTateDual_smul (h : Field.absoluteGaloisGroup F)
     (φ : InternalHom (AbsoluteGaloisGroup F) A.V (KummerCoeff F n)) :
@@ -131,11 +145,11 @@ variable (A : GalRep n F) [DiscreteTopology A.V]
 
 attribute [local instance] continuousSMul_absoluteGaloisGroupAction
 
-/-- **The `(0, 2)` Tate-duality pairing on explicit cocycles.** For an invariant `x` of the
-internal hom and a two-cocycle class `y` of `A` over `AbsoluteGaloisGroup F`, pulled back along
-`absoluteGaloisGroupRestrictEquiv` and read in continuous cohomology, the Tate-duality pairing is
-the class of the explicit evaluation cup `explicitDualityPairing02 x y`, read in `ZMod n` through
-`tr`. -/
+/-- *The $`(0, 2)` Tate-duality pairing on explicit cocycles.* For an invariant {lean}`x` of the
+internal hom and a two-cocycle class {lean}`y` of {lean}`A` over {lean}`AbsoluteGaloisGroup F`,
+pulled back along {name}`absoluteGaloisGroupRestrictEquiv` and read in continuous cohomology, the
+Tate-duality pairing is the class of the explicit evaluation cup
+$`\operatorname{explicitDualityPairing02}(x, y)`, read in {lean}`ZMod n` through {lean}`tr`. -/
 theorem tateDualityPairing_eq_explicitDualityPairing02 (hij : 0 + 2 = 2)
     (x : H0 (AbsoluteGaloisGroup F) (InternalHom (AbsoluteGaloisGroup F) A.V (KummerCoeff F n)))
     (y : H2 (AbsoluteGaloisGroup F) A.V) :
@@ -174,11 +188,11 @@ theorem tateDualityPairing_eq_explicitDualityPairing02 (hij : 0 + 2 = 2)
       (hpair := fun φ a => (tateDualEquiv_internalHomEquivTateDual_apply A φ a).symm) (m := x)
       (b := y)).symm
 
-/-- **The `(1, 1)` Tate-duality pairing on explicit cocycles.** For one-cocycle classes `x` of
-the internal hom and `y` of `A` over `AbsoluteGaloisGroup F`, pulled back along
-`absoluteGaloisGroupRestrictEquiv` and read in continuous cohomology, the Tate-duality pairing is
-the class of the explicit evaluation cup `explicitDualityPairing11 x y`, read in `ZMod n` through
-`tr`. -/
+/-- *The $`(1, 1)` Tate-duality pairing on explicit cocycles.* For one-cocycle classes {lean}`x` of
+the internal hom and {lean}`y` of {lean}`A` over {lean}`AbsoluteGaloisGroup F`, pulled back along
+{name}`absoluteGaloisGroupRestrictEquiv` and read in continuous cohomology, the Tate-duality pairing
+is the class of the explicit evaluation cup $`\operatorname{explicitDualityPairing11}(x, y)`, read
+in {lean}`ZMod n` through {lean}`tr`. -/
 theorem tateDualityPairing_eq_explicitDualityPairing11 [Finite A.V] (hij : 1 + 1 = 2)
     (x : H1 (AbsoluteGaloisGroup F) (InternalHom (AbsoluteGaloisGroup F) A.V (KummerCoeff F n)))
     (y : H1 (AbsoluteGaloisGroup F) A.V) :
@@ -215,11 +229,11 @@ theorem tateDualityPairing_eq_explicitDualityPairing11 [Finite A.V] (hij : 1 + 1
       (hpair := fun φ a => (tateDualEquiv_internalHomEquivTateDual_apply A φ a).symm) (a := x)
       (b := y)).symm
 
-/-- **The `(2, 0)` Tate-duality pairing on explicit cocycles.** For a two-cocycle class `x` of
-the internal hom and an invariant `y` of `A` over `AbsoluteGaloisGroup F`, pulled back along
-`absoluteGaloisGroupRestrictEquiv` and read in continuous cohomology, the Tate-duality pairing is
-the class of the explicit evaluation cup `explicitDualityPairing20 x y`, read in `ZMod n` through
-`tr`. -/
+/-- *The $`(2, 0)` Tate-duality pairing on explicit cocycles.* For a two-cocycle class {lean}`x` of
+the internal hom and an invariant {lean}`y` of {lean}`A` over {lean}`AbsoluteGaloisGroup F`, pulled
+back along {name}`absoluteGaloisGroupRestrictEquiv` and read in continuous cohomology, the
+Tate-duality pairing is the class of the explicit evaluation cup
+$`\operatorname{explicitDualityPairing20}(x, y)`, read in {lean}`ZMod n` through {lean}`tr`. -/
 theorem tateDualityPairing_eq_explicitDualityPairing20 [Finite A.V] (hij : 2 + 0 = 2)
     (x : H2 (AbsoluteGaloisGroup F) (InternalHom (AbsoluteGaloisGroup F) A.V (KummerCoeff F n)))
     (y : H0 (AbsoluteGaloisGroup F) A.V) :

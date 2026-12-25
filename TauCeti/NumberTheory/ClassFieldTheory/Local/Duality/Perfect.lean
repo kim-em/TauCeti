@@ -10,47 +10,57 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Local.Duality.FiniteModule
 
 import TauCeti.Algebra.Group.Hom.Instances
 import TauCeti.NumberTheory.ClassFieldTheory.FiniteCohomology.DegreeTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Tate duality for the named evaluation pairing
 
-Let `F` be a nonarchimedean local field, `n` a natural number invertible in `F`, and `A` a finite
-smooth discrete `ZMod n`-representation of `G_F`, with Tate dual `A' = Hom(A, μₙ)`
-(`TauCeti.ClassFieldTheory.tateDual`). For `i + j = 2`, the local Tate-duality pairing
+Let $`F` be a nonarchimedean local field, $`n` a natural number invertible in $`F`, and $`A` a
+finite smooth discrete {forward_lean}`ZMod n`-representation of $`G_F`, with Tate dual
+$`A' = \operatorname{Hom}(A, \mu_n)` ({name}`TauCeti.ClassFieldTheory.tateDual`). For $`i + j = 2`,
+the local Tate-duality pairing
 
-```text
+```
 Hⁱ(G_F, A') × Hʲ(G_F, A) → H²(G_F, μₙ) ≃ ZMod n
 ```
 
-(`TauCeti.ClassFieldTheory.tateDualityPairing`, the cup product along the evaluation pairing
-followed by an identification `tr` of `H²(G_F, μₙ)` with `ZMod n`) induces bijections
-`Hʲ(G_F, A) ≃ Hom(Hⁱ(G_F, A'), ZMod n)`: it separates the points of `Hʲ(G_F, A)`, and every
-homomorphism `Hⁱ(G_F, A') → ZMod n` is pairing with a class of `Hʲ(G_F, A)`
-(`TauCeti.ClassFieldTheory.tateDualityPairing_flip_perfect`).
+({name}`TauCeti.ClassFieldTheory.tateDualityPairing`, the cup product along the evaluation pairing
+followed by an identification $`\operatorname{tr}` of $`H^2(G_F, \mu_n)` with
+{forward_lean}`ZMod n`) induces bijections
+$`H^j(G_F, A) \simeq \operatorname{Hom}(H^i(G_F, A'), \operatorname{ZMod}(n))`: it separates the
+points of $`H^j(G_F, A)`, and every homomorphism $`H^i(G_F, A') \to \operatorname{ZMod}(n)` is
+pairing with a class of $`H^j(G_F, A)`
+({forward}`TauCeti.ClassFieldTheory.tateDualityPairing_flip_perfect`).
 
 Finiteness of the complementary cohomology group makes the converse adjoint perfect as well:
-`TauCeti.ClassFieldTheory.tateDualityPairing_perfect` separates the classes of `Hⁱ(G_F, A')`
-and represents every character of `Hʲ(G_F, A)`. Its mixed-characteristic specialization is
-`TauCeti.ClassFieldTheory.tateDualityPairing_perfect_mixed`.
+{forward}`TauCeti.ClassFieldTheory.tateDualityPairing_perfect` separates the classes of
+$`H^i(G_F, A')` and represents every character of $`H^j(G_F, A)`. Its mixed-characteristic
+specialization is {forward}`TauCeti.ClassFieldTheory.tateDualityPairing_perfect_mixed`.
 
-These are Tate's duality maps `αⱼ : Hʲ(G_F, A) → Hom(Hⁱ(G_F, A'), H²(G_F, μₙ))` on explicit
-cocycles, which are bijective (`TauCeti.ClassFieldTheory.dualityMap0_kummerCoeff_bijective` and
-its companions), read through the identification of the pairing with the explicit evaluation cup
-(`TauCeti.ClassFieldTheory.tateDualityPairing_eq_explicitDualityPairing02` and its companions).
+These are Tate's duality maps
+$`\alpha_j : H^j(G_F, A) \to \operatorname{Hom}(H^i(G_F, A'), H^2(G_F, \mu_n))` on explicit
+cocycles, which are bijective ({name}`TauCeti.ClassFieldTheory.dualityMap0_kummerCoeff_bijective`
+and its companions), read through the identification of the pairing with the explicit evaluation cup
+({name}`TauCeti.ClassFieldTheory.tateDualityPairing_eq_explicitDualityPairing02` and its
+companions).
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.tateDualityPairing_flip_perfect`: for `n` invertible in `F`, the
-  Tate-duality pairing identifies `Hʲ(G_F, A)` with the `ZMod n`-dual of `Hⁱ(G_F, A')`.
-* `TauCeti.ClassFieldTheory.tateDualityPairing_perfect` and
-  `tateDualityPairing_perfect_mixed`: the converse adjoint is perfect, generally when `n` is
-  invertible and in particular for every nonzero `n` in mixed characteristic.
+* {forward}`TauCeti.ClassFieldTheory.tateDualityPairing_flip_perfect`: for $`n` invertible in $`F`,
+  the Tate-duality pairing identifies $`H^j(G_F, A)` with the {forward_lean}`ZMod n`-dual of
+  $`H^i(G_F, A')`.
+* {forward}`TauCeti.ClassFieldTheory.tateDualityPairing_perfect` and
+  {forward (full := TauCeti.ClassFieldTheory.tateDualityPairing_perfect_mixed)}`tateDualityPairing_perfect_mixed`:
+  the converse adjoint is perfect, generally when $`n` is invertible and in particular for every
+  nonzero $`n` in mixed characteristic.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Chapter II, §5.2, Theorem 2.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (7.2.6).
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, Theorem 2.1.
+* J.-P. Serre, _Galois Cohomology_, Chapter II, §5.2, Theorem 2.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (7.2.6).
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, Theorem 2.1.
 -/
 
 public noncomputable section
@@ -66,13 +76,13 @@ section Pairing
 
 variable {n : ℕ} {F : Type} [Field F]
 
-/-- `tr`, read on the explicit second cohomology of `AbsoluteGaloisGroup F` with coefficients
-`μₙ = KummerCoeff F n`. -/
+/-- {lean}`tr`, read on the explicit second cohomology of {lean}`AbsoluteGaloisGroup F` with
+coefficients $`\mu_n` = {lean}`KummerCoeff F n`. -/
 private def explicitTr (tr : continuousCohomology 2 (muNRep n F) ≃+ ZMod n) :
     H2 (AbsoluteGaloisGroup F) (KummerCoeff F n) ≃+ ZMod n :=
   (galRepOfModuleH2Equiv (ZMod n) F (KummerCoeff F n)).trans tr
 
-/-- `explicitTr` applies `galRepOfModuleH2Equiv` before `tr`. -/
+/-- {name}`explicitTr` applies {name}`galRepOfModuleH2Equiv` before {lean}`tr`. -/
 private theorem explicitTr_apply (tr : continuousCohomology 2 (muNRep n F) ≃+ ZMod n)
     (z : H2 (AbsoluteGaloisGroup F) (KummerCoeff F n)) :
     explicitTr tr z = tr (galRepOfModuleH2Equiv (ZMod n) F (KummerCoeff F n) z) :=
@@ -84,9 +94,9 @@ variable [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
 
 include hn
 
-/-- Duality in degrees `(0, 2)`: Tate's `α₂` on explicit cocycles
-(`dualityMap2_kummerCoeff_bijective`), read through
-`tateDualityPairing_eq_explicitDualityPairing02`. -/
+/-- Duality in degrees $`(0, 2)`: Tate's $`\alpha_2` on explicit cocycles
+({name}`dualityMap2_kummerCoeff_bijective`), read through
+{name}`tateDualityPairing_eq_explicitDualityPairing02`. -/
 private theorem flip_perfect_zero_two (hij : 0 + 2 = 2) :
     (∀ y : continuousCohomology 2 A,
         (∀ x : continuousCohomology 0 (tateDual A), tateDualityPairing A tr 0 2 hij x y = 0) →
@@ -124,9 +134,9 @@ private theorem flip_perfect_zero_two (hij : 0 + 2 = 2) :
   · exact congrArg A.explicitH2AddEquivContinuousCohomologyOfDiscrete
       (explicitMap2Equiv_apply _ _ _ _ _ _ _ _ _ y)
 
-/-- Duality in degrees `(1, 1)`: Tate's `α₁` on explicit cocycles
-(`dualityMap1_kummerCoeff_bijective`), which is minus the swapped evaluation cup, read through
-`tateDualityPairing_eq_explicitDualityPairing11`. -/
+/-- Duality in degrees $`(1, 1)`: Tate's $`\alpha_1` on explicit cocycles
+({name}`dualityMap1_kummerCoeff_bijective`), which is minus the swapped evaluation cup, read through
+{name}`tateDualityPairing_eq_explicitDualityPairing11`. -/
 private theorem flip_perfect_one_one (hij : 1 + 1 = 2) :
     (∀ y : continuousCohomology 1 A,
         (∀ x : continuousCohomology 1 (tateDual A), tateDualityPairing A tr 1 1 hij x y = 0) →
@@ -162,9 +172,9 @@ private theorem flip_perfect_one_one (hij : 1 + 1 = 2) :
   · exact congrArg A.explicitH1AddEquivContinuousCohomologyOfDiscrete
       (explicitMap1Equiv_apply _ _ _ _ _ _ _ _ _ y)
 
-/-- Duality in degrees `(2, 0)`: Tate's `α₀` on explicit cocycles
-(`dualityMap0_kummerCoeff_bijective`), read through
-`tateDualityPairing_eq_explicitDualityPairing20`. -/
+/-- Duality in degrees $`(2, 0)`: Tate's $`\alpha_0` on explicit cocycles
+({name}`dualityMap0_kummerCoeff_bijective`), read through
+{name}`tateDualityPairing_eq_explicitDualityPairing20`. -/
 private theorem flip_perfect_two_zero (hij : 2 + 0 = 2) :
     (∀ y : continuousCohomology 0 A,
         (∀ x : continuousCohomology 2 (tateDual A), tateDualityPairing A tr 2 0 hij x y = 0) →
@@ -201,13 +211,15 @@ private theorem flip_perfect_two_zero (hij : 2 + 0 = 2) :
   · exact congrArg (ofDiscreteModuleRestrictScalarsIntEquiv A 0)
       (Iso.toContinuousLinearEquiv_apply _ _)
 
-/-- **Local Tate duality for the named evaluation pairing.** Let `F` be a nonarchimedean local
-field, `n` invertible in `F`, and `A` a finite smooth discrete `ZMod n`-representation of `G_F`,
-with Tate dual `A' = Hom(A, μₙ)`. For complementary degrees `i + j = 2`, the Tate-duality pairing
-`Hⁱ(G_F, A') × Hʲ(G_F, A) → ZMod n`, formed with the evaluation pairing and an identification
-`tr` of `H²(G_F, μₙ)` with `ZMod n`, identifies `Hʲ(G_F, A)` with `Hom(Hⁱ(G_F, A'), ZMod n)`: it
-separates the points of `Hʲ(G_F, A)`, and every homomorphism `Hⁱ(G_F, A') → ZMod n` is pairing
-with some class of `Hʲ(G_F, A)`. -/
+/-- *Local Tate duality for the named evaluation pairing.* Let {lean}`F` be a nonarchimedean local
+field, {lean}`n` invertible in {lean}`F`, and {lean}`A` a finite smooth discrete
+{lean}`ZMod n`-representation of $`G_F`, with Tate dual $`A' = \operatorname{Hom}(A, \mu_n)`. For
+complementary degrees $`i + j = 2`, the Tate-duality pairing
+$`H^i(G_F, A') \times H^j(G_F, A) \to \operatorname{ZMod}(n)`, formed with the evaluation pairing
+and an identification {lean}`tr` of $`H^2(G_F, \mu_n)` with {lean}`ZMod n`, identifies
+$`H^j(G_F, A)` with $`\operatorname{Hom}(H^i(G_F, A'), \operatorname{ZMod}(n))`: it separates the
+points of $`H^j(G_F, A)`, and every homomorphism $`H^i(G_F, A') \to \operatorname{ZMod}(n)` is
+pairing with some class of $`H^j(G_F, A)`. -/
 theorem tateDualityPairing_flip_perfect (i j : ℕ) (hij : i + j = 2) :
     (∀ y : continuousCohomology j A,
         (∀ x : continuousCohomology i (tateDual A), tateDualityPairing A tr i j hij x y = 0) →
@@ -221,11 +233,11 @@ theorem tateDualityPairing_flip_perfect (i j : ℕ) (hij : i + j = 2) :
   · exact flip_perfect_one_one hn A tr hij
   · exact flip_perfect_two_zero hn A tr hij
 
-/-- **Perfect local Tate duality for the named evaluation pairing.** Let `F` be a
-nonarchimedean local field, `n` invertible in `F`, and `A` a finite smooth discrete
-`ZMod n`-representation of `G_F`. In complementary degrees, the Tate-duality pairing separates
-the classes of the Tate dual and represents every `ZMod n`-valued character of the cohomology of
-`A`. -/
+/-- *Perfect local Tate duality for the named evaluation pairing.* Let {lean}`F` be a nonarchimedean
+local field, {lean}`n` invertible in {lean}`F`, and {lean}`A` a finite smooth discrete
+{lean}`ZMod n`-representation of $`G_F`. In complementary degrees, the Tate-duality pairing
+separates the classes of the Tate dual and represents every {lean}`ZMod n`-valued character of the
+cohomology of {lean}`A`. -/
 theorem tateDualityPairing_perfect (i j : ℕ) (hij : i + j = 2) :
     (∀ x : continuousCohomology i (tateDual A),
         (∀ y : continuousCohomology j A, tateDualityPairing A tr i j hij x y = 0) → x = 0) ∧
@@ -260,8 +272,8 @@ theorem tateDualityPairing_perfect (i j : ℕ) (hij : i + j = 2) :
 
 end Pairing
 
-/-- **Perfect local Tate duality in mixed characteristic.** For a characteristic-zero
-nonarchimedean local field `F`, every finite smooth discrete `ZMod n`-representation has a perfect
+/-- *Perfect local Tate duality in mixed characteristic.* For a characteristic-zero nonarchimedean
+local field {lean}`F`, every finite smooth discrete {lean}`ZMod n`-representation has a perfect
 local Tate-duality pairing in complementary degrees. -/
 theorem tateDualityPairing_perfect_mixed (F : Type) [Field F] [CharZero F] [ValuativeRel F]
     [TopologicalSpace F] [IsNonarchimedeanLocalField F]

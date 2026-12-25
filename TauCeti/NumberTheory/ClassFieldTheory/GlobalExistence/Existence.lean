@@ -10,40 +10,48 @@ public import TauCeti.NumberTheory.ClassFieldTheory.GlobalExistence.NormSubgroup
 import TauCeti.NumberTheory.ClassFieldTheory.Formation.ExistenceInduction
 import TauCeti.NumberTheory.ClassFieldTheory.Global.ClassFormation
 import TauCeti.NumberTheory.ClassFieldTheory.GlobalExistence.Kummer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global existence
 
-Let `K` be a number field. This file proves the **global existence theorem**: every open subgroup
-of finite index of the idele class group `C_K` is the norm subgroup of a finite abelian extension
-of `K` (`globalAbelianExistence`), and in particular of some finite Galois extension
-(`globalExistence`).
+Let $`K` be a number field. This file proves the *global existence theorem*: every open subgroup of
+finite index of the idele class group $`C_K` is the norm subgroup of a finite abelian extension of
+$`K` ({forward (full := TauCeti.ClassFieldTheory.globalAbelianExistence)}`globalAbelianExistence`),
+and in particular of some finite Galois extension
+({forward (full := TauCeti.ClassFieldTheory.globalExistence)}`globalExistence`).
 
-The proof is the induction on the index of Milne, *Class Field Theory*, VII, Theorem 9.5, run in
-the idele-class formation `globalFormation K` through
-`ClassFormation.exists_abelianLayer_normSubgroup_eq_of_forall_prime`. Its level at an open
-subgroup `W` of `G_K` is the idele class group `C_F` of the fixed field `F` of `W`
-(`ideleClassLevelEquiv`), and the norms between levels are the idele-class norms
-(`levelNorm_ideleClassLevelEquiv`). The admissible subgroups of a level are those that are open in
-`C_F`; they are closed under enlargement and, the idele-class norms being continuous, under
-preimages by norms. It remains to supply the Kummer case at every level: given a prime `p` and an
-open subgroup `W` with fixed field `F`, pass to the open subgroup `W'` fixing `E = F(ζ_p)`, where
-`ζ_p` is a primitive `p`-th root of unity in `Kˢ`. An open subgroup of `C_E` containing the
-`p`-th powers is the norm subgroup of an abelian extension `M/E`
-(`exists_abelianLayer_globalNormSubgroup_eq_of_pow_mem`, Milne VII, Lemma 9.3). Embedding `M` into
-`Kˢ` over `E` (`exists_intermediateField_range_ideleClassNormMap_eq_of_pow_mem`), its norm group is
-the image of the norm from the level of the open subgroup fixing the image of `M`.
+The proof is the induction on the index of Milne, _Class Field Theory_, VII, Theorem 9.5, run in the
+idele-class formation $`\operatorname{globalFormation}(K)` through
+{name (full := TauCeti.ClassFieldTheory.ClassFormation.exists_abelianLayer_normSubgroup_eq_of_forall_prime)}`ClassFormation.exists_abelianLayer_normSubgroup_eq_of_forall_prime`.
+Its level at an open subgroup $`W` of $`G_K` is the idele class group $`C_F` of the fixed field $`F`
+of $`W` ({name (full := TauCeti.ClassFieldTheory.ideleClassLevelEquiv)}`ideleClassLevelEquiv`), and
+the norms between levels are the idele-class norms
+({name (full := TauCeti.ClassFieldTheory.levelNorm_ideleClassLevelEquiv)}`levelNorm_ideleClassLevelEquiv`).
+The admissible subgroups of a level are those that are open in $`C_F`; they are closed under
+enlargement and, the idele-class norms being continuous, under preimages by norms. It remains to
+supply the Kummer case at every level: given a prime $`p` and an open subgroup $`W` with fixed field
+$`F`, pass to the open subgroup $`W'` fixing $`E = F(\zeta_p)`, where $`\zeta_p` is a primitive
+$`p`-th root of unity in $`K^s`. An open subgroup of $`C_E` containing the $`p`-th powers is the
+norm subgroup of an abelian extension $`M/E`
+({name (full := TauCeti.ClassFieldTheory.exists_abelianLayer_globalNormSubgroup_eq_of_pow_mem)}`exists_abelianLayer_globalNormSubgroup_eq_of_pow_mem`,
+Milne VII, Lemma 9.3). Embedding $`M` into $`K^s` over $`E`
+({name (full := TauCeti.ClassFieldTheory.exists_intermediateField_range_ideleClassNormMap_eq_of_pow_mem)}`exists_intermediateField_range_ideleClassNormMap_eq_of_pow_mem`),
+its norm group is the image of the norm from the level of the open subgroup fixing the image of
+$`M`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.globalAbelianExistence`: every open subgroup of finite index of `C_K`
-  is the norm subgroup of an abelian layer of `G_K`.
-* `TauCeti.ClassFieldTheory.globalExistence`: its forgetful form.
+* {forward}`TauCeti.ClassFieldTheory.globalAbelianExistence`: every open subgroup of finite index of
+  $`C_K` is the norm subgroup of an abelian layer of $`G_K`.
+* {forward}`TauCeti.ClassFieldTheory.globalExistence`: its forgetful form.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, §9, Lemma 9.3 and Theorem 9.5.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §6.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, §9, Lemma 9.3 and Theorem 9.5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §6.
 -/
 
 public noncomputable section
@@ -58,8 +66,9 @@ variable {K : Type} [Field K] [NumberField K]
 
 /-! ### Open subgroups of the levels -/
 
-/-- The subgroup of the idele class group `C_F` of the fixed field `F` of an open subgroup `W` of
-`G_K` that corresponds to a subgroup `N` of the level of `W` under `ideleClassLevelEquiv`. -/
+/-- The subgroup of the idele class group $`C_F` of the fixed field {lean}`F` of an open subgroup
+{lean}`W` of $`G_K` that corresponds to a subgroup {lean}`N` of the level of {lean}`W` under
+{name}`ideleClassLevelEquiv`. -/
 private def levelSubgroup {W : OpenSubgroup (AbsoluteGaloisGroup K)}
     {F : IntermediateField K (SeparableClosure K)} [NumberField F]
     (hF : fixedField W.toSubgroup = F) (N : AddSubgroup ((globalFormation K).level W)) :
@@ -73,9 +82,9 @@ private theorem mem_levelSubgroup {W : OpenSubgroup (AbsoluteGaloisGroup K)}
     c ∈ levelSubgroup hF N ↔ ideleClassLevelEquiv hF (.ofMul c) ∈ N :=
   Iff.rfl
 
-/-- A subgroup of the level of `W` is *open* when the corresponding subgroup of the idele class
-group of the fixed field of `W` is open. These are the admissible subgroups of the induction on
-the index. -/
+/-- A subgroup of the level of {lean}`W` is _open_ when the corresponding subgroup of the idele
+class group of the fixed field of {lean}`W` is open. These are the admissible subgroups of the
+induction on the index. -/
 private def IsOpenLevel (W : OpenSubgroup (AbsoluteGaloisGroup K))
     (N : AddSubgroup ((globalFormation K).level W)) : Prop :=
   ∀ (F : IntermediateField K (SeparableClosure K)) [NumberField F]
@@ -108,7 +117,7 @@ private theorem IsOpenLevel.comap {W W' : OpenSubgroup (AbsoluteGaloisGroup K)} 
   rw [heq]
   exact (hN _ rfl).preimage (continuous_ideleClassNormMap _ _)
 
-/-- The subgroup of the ground level corresponding to an open subgroup of `C_K` is open. -/
+/-- The subgroup of the ground level corresponding to an open subgroup of $`C_K` is open. -/
 private theorem isOpenLevel_globalGroundOrderIso {N : Subgroup (IdeleClassGroup (𝓞 K) K)}
     (hN : IsOpen (N : Set (IdeleClassGroup (𝓞 K) K))) :
     IsOpenLevel ⊤ (globalGroundOrderIso K N).toAddSubgroup := by
@@ -139,9 +148,10 @@ private theorem isOpenLevel_globalGroundOrderIso {N : Subgroup (IdeleClassGroup 
 
 /-! ### The Kummer case at every level -/
 
-/-- **The Kummer case at a level.** If the fixed field `E` of an open subgroup `W` of `G_K`
-contains the `p`-th roots of unity, then every open subgroup of the level of `W` containing the
-`p`-th multiples contains the norm group of the level of an open subgroup of `W`. -/
+/-- *The Kummer case at a level.* If the fixed field {lean}`E` of an open subgroup {lean}`W` of
+$`G_K` contains the {lean}`p`-th roots of unity, then every open subgroup of the level of {lean}`W`
+containing the {lean}`p`-th multiples contains the norm group of the level of an open subgroup of
+{lean}`W`. -/
 private theorem exists_range_levelNorm_le_of_pow_mem {W : OpenSubgroup (AbsoluteGaloisGroup K)}
     {E : IntermediateField K (SeparableClosure K)} [NumberField E]
     (hE : fixedField W.toSubgroup = E) {p : ℕ} [Fact p.Prime] [HasEnoughRootsOfUnity E p]
@@ -189,10 +199,10 @@ private theorem exists_range_levelNorm_le_of_pow_mem {W : OpenSubgroup (Absolute
   rw [levelNorm_ideleClassLevelEquiv hW' hE hL', ← mem_levelSubgroup]
   exact hL.le ⟨c, rfl⟩
 
-/-- **The Kummer hypothesis of the induction on the index.** For every prime `p`, below every open
-subgroup `W` of `G_K` lies an open subgroup `W'` over which every open subgroup of finite index of
-the level containing the `p`-th multiples contains the norm group of the level of an open subgroup
-of `W'`. -/
+/-- *The Kummer hypothesis of the induction on the index.* For every prime {lean}`p`, below every
+open subgroup {lean}`W` of $`G_K` lies an open subgroup $`W'` over which every open subgroup of
+finite index of the level containing the {lean}`p`-th multiples contains the norm group of the level
+of an open subgroup of $`W'`. -/
 private theorem exists_le_forall_range_levelNorm_le (p : ℕ) (hp : p.Prime)
     (W : OpenSubgroup (AbsoluteGaloisGroup K)) :
     ∃ W' : OpenSubgroup (AbsoluteGaloisGroup K), W' ≤ W ∧
@@ -207,9 +217,9 @@ private theorem exists_le_forall_range_levelNorm_le (p : ℕ) (hp : p.Prime)
 
 /-! ### Global existence -/
 
-/-- **Global existence** (Milne VII, Theorem 9.5). For a number field `K`, every open subgroup of
-finite index of the idele class group `C_K` is the norm subgroup of a finite abelian extension of
-`K`. -/
+/-- *Global existence* (Milne VII, Theorem 9.5). For a number field {lean}`K`, every open subgroup
+of finite index of the idele class group $`C_K` is the norm subgroup of a finite abelian extension
+of {lean}`K`. -/
 theorem globalAbelianExistence {N : Subgroup (IdeleClassGroup (𝓞 K) K)}
     (hN : IsOpen (N : Set (IdeleClassGroup (𝓞 K) K))) [N.FiniteIndex] :
     ∃ V : OpenNormalSubgroup (AbsoluteGaloisGroup K),
@@ -224,8 +234,8 @@ theorem globalAbelianExistence {N : Subgroup (IdeleClassGroup (𝓞 K) K)}
   refine ⟨V, hV, (globalGroundOrderIso K).injective ?_⟩
   rw [globalGroundOrderIso_globalNormSubgroup, hVN]
 
-/-- **Global existence, forgetful form.** Every open subgroup of finite index of `C_K` is the norm
-subgroup of some open normal subgroup of `G_K`, not necessarily an abelian layer. By norm
+/-- *Global existence, forgetful form.* Every open subgroup of finite index of $`C_K` is the norm
+subgroup of some open normal subgroup of $`G_K`, not necessarily an abelian layer. By norm
 limitation, replacing a layer by its maximal abelian sublayer does not change its norm subgroup. -/
 theorem globalExistence {N : Subgroup (IdeleClassGroup (𝓞 K) K)}
     (hN : IsOpen (N : Set (IdeleClassGroup (𝓞 K) K))) [N.FiniteIndex] :

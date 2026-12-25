@@ -8,45 +8,65 @@ module
 public import TauCeti.FieldTheory.GaloisCohomology.Units.CoeffMap
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and corestriction of Brauer classes along a field extension
 
-Let `L/K` be an extension and `σ : L →ₐ[K] Kˢ` a `K`-embedding into a separable closure of `K`.
-Through `σ`, the absolute Galois group `G_L` is the subgroup `Gal(Kˢ/σ(L))` of `G_K` fixing
-`σ(L)` (`TauCeti.absoluteGaloisGroupEquivFixingSubgroup`), and the identification of separable
-closures carries the units of `Kˢ`, with the action of this subgroup, to the units of `Lˢ`, with
-the action of `G_L` (`TauCeti.unitsCoeffMap`, `TauCeti.unitsCoeffMapSymm`). This file defines the
-two maps between the Brauer groups `Br K = H²(G_K, (Kˢ)ˣ)` and `Br L` that they induce:
+Let $`L/K` be an extension and $`\sigma`, a $`K`-algebra homomorphism from $`L` to $`K^s`, a
+$`K`-embedding into a separable closure of $`K`. Through $`\sigma`, the absolute Galois group $`G_L`
+is the subgroup $`\operatorname{Gal}(K^s/\sigma(L))` of $`G_K` fixing $`\sigma(L)`
+({name}`TauCeti.absoluteGaloisGroupEquivFixingSubgroup`), and the identification of separable
+closures carries the units of $`K^s`, with the action of this subgroup, to the units of $`L^s`, with
+the action of $`G_L` ({name}`TauCeti.unitsCoeffMap`, {name}`TauCeti.unitsCoeffMapSymm`). This file
+defines the two maps between the Brauer groups $`\operatorname{Br} K = H^2(G_K, (K^s)^x)` and
+$`\operatorname{Br} L` that they induce:
 
-* restriction `brRes K L σ : Br K →+ Br L`, restriction to `Gal(Kˢ/σ(L))` followed by the
-  transport to `G_L`;
-* corestriction `brCor K L σ : Br L →+ Br K`, for a finite `L/K`: the transport to
-  `Gal(Kˢ/σ(L))`, an open subgroup of index `[L : K]`, followed by corestriction to `G_K`.
+* restriction
+  {forward (full := TauCeti.ClassFieldTheory.brRes)}`brRes`, an additive homomorphism
+  $`\operatorname{Br} K \to \operatorname{Br} L`, restriction to
+  $`\operatorname{Gal}(K^s/\sigma(L))` followed by the transport to $`G_L`;
+* corestriction
+  {forward (full := TauCeti.ClassFieldTheory.brCor)}`brCor`, an additive homomorphism
+  $`\operatorname{Br} L \to \operatorname{Br} K`, for a finite $`L/K`: the transport to
+  $`\operatorname{Gal}(K^s/\sigma(L))`, an open subgroup of index $`[L : K]`, followed by
+  corestriction to $`G_K`.
 
-Both are computed on the explicit model `H²(Gal(Kˢ/K), (Kˢ)ˣ)` of `Br K` (`unitsRepH2Equiv`),
-exactly as `TauCeti.kummerRes` and `TauCeti.kummerCor` are on `H¹(·, μₙ)`. Restriction is the
-pullback along the single compatible pair `G_L → G_K`, `(Kˢ)ˣ → (Lˢ)ˣ`
-(`brRes_eq_explicitMap2`), and corestriction after restriction is multiplication by the degree
-(`brCor_brRes`). Together with the restriction square `inv_L (brRes x) = [L : K] • inv_K x` of a
-local invariant, the latter gives the corestriction square `inv_K (brCor y) = inv_L y`, since
-restriction is then surjective.
+Both are computed on the explicit model $`H^2(\operatorname{Gal}(K^s/K), (K^s)^x)` of
+$`\operatorname{Br} K` ({forward_lean (ns := TauCeti.ClassFieldTheory)}`unitsRepH2Equiv`), exactly
+as {name (scope := "TauCeti.FieldTheory.GaloisCohomology.Kummer.Basic")}`TauCeti.kummerRes` and
+{name (scope := "TauCeti.FieldTheory.GaloisCohomology.Kummer.Basic")}`TauCeti.kummerCor` are on
+$`H^1(\cdot, \mu_n)`. Restriction is the pullback along the single compatible pair $`G_L \to G_K`,
+$`(K^s)^x \to (L^s)^x`
+({forward (full := TauCeti.ClassFieldTheory.brRes_eq_explicitMap2)}`brRes_eq_explicitMap2`), and
+corestriction after restriction is multiplication by the degree
+({forward (full := TauCeti.ClassFieldTheory.brCor_brRes)}`brCor_brRes`). Together with the
+restriction square
+$`\operatorname{inv}_L(\operatorname{brRes}(x)) = [L : K] \cdot \operatorname{inv}_K(x)` of a local
+invariant, the latter gives the corestriction square
+$`\operatorname{inv}_K(\operatorname{brCor}(y)) = \operatorname{inv}_L(y)`, since restriction is
+then surjective.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.brRes`: restriction `Br K → Br L`.
-* `TauCeti.ClassFieldTheory.brCor`: corestriction `Br L → Br K`, for a finite `L/K`.
+* {forward}`TauCeti.ClassFieldTheory.brRes`: restriction
+  $`\operatorname{Br} K \to \operatorname{Br} L`.
+* {forward}`TauCeti.ClassFieldTheory.brCor`: corestriction
+  $`\operatorname{Br} L \to \operatorname{Br} K`, for a finite $`L/K`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.brRes_eq_explicitMap2`: restriction is the pullback along
-  `G_L → G_K` and `(Kˢ)ˣ → (Lˢ)ˣ`.
-* `TauCeti.ClassFieldTheory.brCor_brRes`: `brCor (brRes x) = [L : K] • x`.
+* {forward}`TauCeti.ClassFieldTheory.brRes_eq_explicitMap2`: restriction is the pullback along
+  $`G_L \to G_K` and $`(K^s)^x \to (L^s)^x`.
+* {forward}`TauCeti.ClassFieldTheory.brCor_brRes`:
+  $`\operatorname{brCor}(\operatorname{brRes}(x)) = [L : K] \cdot x`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter VII, §7 and Chapter XIII, §3.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter I, §5,
+* J.-P. Serre, _Local Fields_, Chapter VII, §7 and Chapter XIII, §3.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter I, §5,
   and (1.5.7).
 -/
 
@@ -63,10 +83,11 @@ universe u v
 variable (K : Type u) [Field K] (L : Type v) [Field L] [Algebra K L]
   (σ : L →ₐ[K] SeparableClosure K)
 
-/-- **Restriction of Brauer classes** `Br K → Br L` along the extension `L/K` embedded in `Kˢ` by
-`σ`: restriction from `G_K` to the subgroup `Gal(Kˢ/σ(L))` fixing `σ(L)`, followed by the
-pullback along `G_L ≃ₜ* Gal(Kˢ/σ(L))` with the coefficient identification
-`TauCeti.unitsCoeffMap K L σ : (Kˢ)ˣ → (Lˢ)ˣ`. -/
+/-- *Restriction of Brauer classes* {lean}`Br K → Br L` along the extension $`L/K` embedded in
+$`K^s` by {lean}`σ`: restriction from $`G_K` to the subgroup $`\operatorname{Gal}(K^s/\sigma(L))`
+fixing $`\sigma(L)`, followed by the pullback along the isomorphism of topological groups
+$`G_L \simeq \operatorname{Gal}(K^s/\sigma(L))` with the coefficient identification
+{lean}`TauCeti.unitsCoeffMap K L σ : (SeparableClosure K)ˣ → (SeparableClosure L)ˣ`. -/
 def brRes : Br K →+ Br L :=
   ((unitsRepH2Equiv L : H2 (AbsoluteGaloisGroup L) (UnitsCoeff L) →+ Br L).comp
     (explicitMap2 (↥σ.fieldRange.fixingSubgroup) (UnitsCoeff K) (AbsoluteGaloisGroup L)
@@ -76,8 +97,8 @@ def brRes : Br K →+ Br L :=
     ((explicitRes2 (AbsoluteGaloisGroup K) (UnitsCoeff K) σ.fieldRange.fixingSubgroup).comp
       ((unitsRepH2Equiv K).symm : Br K →+ H2 (AbsoluteGaloisGroup K) (UnitsCoeff K)))
 
-/-- `brRes K L σ` is restriction to the subgroup fixing `σ(L)` followed by the transport to `G_L`,
-read on the explicit models of `Br K` and `Br L`. -/
+/-- {lean}`brRes K L σ` is restriction to the subgroup fixing $`\sigma(L)` followed by the transport
+to $`G_L`, read on the explicit models of {lean}`Br K` and {lean}`Br L`. -/
 theorem brRes_apply (x : Br K) :
     brRes K L σ x =
       unitsRepH2Equiv L (explicitMap2 (↥σ.fieldRange.fixingSubgroup) (UnitsCoeff K)
@@ -88,9 +109,10 @@ theorem brRes_apply (x : Br K) :
           ((unitsRepH2Equiv K).symm x))) :=
   (rfl)
 
-/-- **Restriction is a pullback along a compatible pair**: on the explicit models, `brRes K L σ`
-pulls a class back along the composite `G_L ≃ Gal(Kˢ/σ(L)) ↪ G_K`, with coefficients carried by
-`TauCeti.unitsCoeffMap K L σ : (Kˢ)ˣ → (Lˢ)ˣ`. -/
+/-- *Restriction is a pullback along a compatible pair*: on the explicit models, {lean}`brRes K L σ`
+pulls a class back along the composite
+$`G_L \simeq \operatorname{Gal}(K^s/\sigma(L)) \hookrightarrow G_K`, with coefficients carried by
+{lean}`TauCeti.unitsCoeffMap K L σ : (SeparableClosure K)ˣ → (SeparableClosure L)ˣ`. -/
 theorem brRes_eq_explicitMap2 (x : Br K) :
     brRes K L σ x =
       unitsRepH2Equiv L (explicitMap2 (AbsoluteGaloisGroup K) (UnitsCoeff K)
@@ -109,9 +131,10 @@ theorem brRes_eq_explicitMap2 (x : Br K) :
     (absoluteGaloisGroupEquivFixingSubgroup K L σ).toContinuousMonoidHom
     (unitsCoeffMap K L σ) continuous_of_discreteTopology (unitsCoeffMap_smul K L σ)) _).symm
 
-/-- **The transport of `H²` from `Gal(Kˢ/σ(L))` to `G_L` and back is the identity**: the transport
-used by `brCor` is a left inverse of the transport used by `brRes`. Both are the two directions of
-`explicitMap2Equiv` for the coefficient identification `(Kˢ)ˣ ≃ (Lˢ)ˣ`. -/
+/-- *The transport of $`H^2` from $`\operatorname{Gal}(K^s/\sigma(L))` to $`G_L` and back is the
+identity*: the transport used by {forward}`brCor` is a left inverse of the transport used by
+{name}`brRes`. Both are the two directions of {name}`explicitMap2Equiv` for the coefficient
+identification $`(K^s)^x \simeq (L^s)^x`. -/
 theorem explicitMap2_unitsCoeffMapSymm_explicitMap2_unitsCoeffMap
     (x : H2 ↥σ.fieldRange.fixingSubgroup (UnitsCoeff K)) :
     explicitMap2 (AbsoluteGaloisGroup L) (UnitsCoeff L) ↥σ.fieldRange.fixingSubgroup
@@ -142,10 +165,11 @@ theorem explicitMap2_unitsCoeffMapSymm_explicitMap2_unitsCoeffMap
 
 variable [FiniteDimensional K L]
 
-/-- **Corestriction of Brauer classes** `Br L → Br K` along the finite extension `L/K` embedded in
-`Kˢ` by `σ`: the pullback along `Gal(Kˢ/σ(L)) ≃ₜ* G_L` with the coefficient identification
-`TauCeti.unitsCoeffMapSymm K L σ : (Lˢ)ˣ → (Kˢ)ˣ`, followed by corestriction from the open
-subgroup `Gal(Kˢ/σ(L))` to `G_K`. -/
+/-- *Corestriction of Brauer classes* {lean}`Br L → Br K` along the finite extension $`L/K` embedded
+in $`K^s` by {lean}`σ`: the pullback along the isomorphism of topological groups
+$`\operatorname{Gal}(K^s/\sigma(L)) \simeq G_L` with the coefficient identification
+{lean}`TauCeti.unitsCoeffMapSymm K L σ : (SeparableClosure L)ˣ → (SeparableClosure K)ˣ`,
+followed by corestriction from the open subgroup $`\operatorname{Gal}(K^s/\sigma(L))` to $`G_K`. -/
 def brCor : Br L →+ Br K :=
   ((unitsRepH2Equiv K : H2 (AbsoluteGaloisGroup K) (UnitsCoeff K) →+ Br K).comp
     (explicitCor2 (AbsoluteGaloisGroup K) (UnitsCoeff K) σ.fieldRange.fixingSubgroup
@@ -157,8 +181,8 @@ def brCor : Br L →+ Br K :=
       (unitsCoeffMapSymm_smul K L σ)).comp
       ((unitsRepH2Equiv L).symm : Br L →+ H2 (AbsoluteGaloisGroup L) (UnitsCoeff L)))
 
-/-- `brCor K L σ` is the transport to the subgroup fixing `σ(L)` followed by corestriction to
-`G_K`, read on the explicit models of `Br L` and `Br K`. -/
+/-- {lean}`brCor K L σ` is the transport to the subgroup fixing $`\sigma(L)` followed by
+corestriction to $`G_K`, read on the explicit models of {lean}`Br L` and {lean}`Br K`. -/
 theorem brCor_apply (y : Br L) :
     brCor K L σ y =
       unitsRepH2Equiv K (explicitCor2 (AbsoluteGaloisGroup K) (UnitsCoeff K)
@@ -170,8 +194,9 @@ theorem brCor_apply (y : Br L) :
           (unitsCoeffMapSymm_smul K L σ) ((unitsRepH2Equiv L).symm y))) :=
   (rfl)
 
-/-- **Corestriction after restriction is multiplication by the degree**:
-`brCor (brRes x) = [L : K] • x` for every Brauer class `x` of `K`. -/
+/-- *Corestriction after restriction is multiplication by the degree*:
+$`\operatorname{brCor}(\operatorname{brRes}(x)) = [L : K] \cdot x` for every Brauer class {lean}`x`
+of {lean}`K`. -/
 @[simp]
 theorem brCor_brRes (x : Br K) : brCor K L σ (brRes K L σ x) = Module.finrank K L • x := by
   -- Cancel the coefficient transports, leaving corestriction after restriction on `H²`.

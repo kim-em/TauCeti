@@ -14,61 +14,72 @@ import TauCeti.NumberTheory.NumberField.LocalGlobal.DecompositionGroup
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.RamificationIndex
 import TauCeti.RingTheory.DedekindDomain.PrimesAbove
 import TauCeti.RingTheory.DedekindDomain.SelmerGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The localization map and the sum of the local invariants
 
-Let `K` be a number field. A cohomological Brauer class `x ∈ Br K` has a local invariant
-`TauCeti.ClassFieldTheory.finiteInvAt K v x` at every finite place `v` and
-`TauCeti.ClassFieldTheory.infiniteInvAt K w x` at every infinite place `w`. This file proves that
-only finitely many of the finite invariants are nonzero, names the finite set where they are,
-`brauerSupport K x`, and defines the two maps of the global Brauer sequence
+Let $`K` be a number field. A cohomological Brauer class $`x \in \operatorname{Br} K` has a local
+invariant {name}`TauCeti.ClassFieldTheory.finiteInvAt` of $`K`, $`v` and $`x` at every finite place
+$`v` and $`\operatorname{infiniteInvAt}(K, w, x)` at every infinite place $`w`. This file proves
+that only finitely many of the finite invariants are nonzero, names the finite set where they are,
+{forward}`TauCeti.ClassFieldTheory.brauerSupport` of $`K` and $`x`, and defines the two maps of the
+global Brauer sequence
 
-```text
+```
 0 → Br K → ⨁_v Br K_v → ℚ/ℤ → 0:
 ```
 
-the localization map `brLocalization K : Br K → ⨁_v Br K_v`, and the sum of the local invariants
-`sumLocalInv K : ⨁_v Br K_v → ℚ/ℤ`. The direct sum is modelled as the product of the finitely
-supported families `Π₀ v, Br K_v` over the finite places with the families `Π w, Br K_w` over the
-finitely many infinite places. The composite `sumLocalInv K ∘ brLocalization K` is the sum of the
-local invariants of a global class (`sumLocalInv_brLocalization`).
+the localization map
+$`\operatorname{brLocalization}(K) : \operatorname{Br} K \to \bigoplus_v \operatorname{Br} K_v`, and
+the sum of the local invariants
+$`\operatorname{sumLocalInv}(K) : \bigoplus_v \operatorname{Br} K_v \to \mathbb{Q}/\mathbb{Z}`. The
+direct sum is modelled as the product of the finitely supported families
+$`\Pi_0 v, \operatorname{Br} K_v` over the finite places with the families
+$`\Pi w, \operatorname{Br} K_w` over the finitely many infinite places. The composite
+$`\operatorname{sumLocalInv}(K) \circ \operatorname{brLocalization}(K)` is the sum of the local
+invariants of a global class
+({forward (full := TauCeti.ClassFieldTheory.sumLocalInv_brLocalization)}`sumLocalInv_brLocalization`).
 
-Finiteness is the classical argument. The class `x` is inflated from `H²(Gal(E/K), Eˣ)` for a
-finite Galois subextension `E` of `Kˢ` (`TauCeti.ClassFieldTheory.exists_relBrInfl_eq`), so it is
-represented by a cocycle `c` with finitely many values in `Eˣ`. Outside a finite set of places of
-`E`, the place `w` is unramified over `K`, since it does not divide the different ideal, and all
-values of `c` are `w`-adic units. For a finite place `v` of `K` below such a place `w`, the
-localization of `x` at `v` is inflated from `H²(Gal(E_w/K_v), E_wˣ)`
-(`TauCeti.ClassFieldTheory.brBaseChange_relBrInfl`), where the extension `E_w/K_v` is unramified
-and `c` takes unit values, so the localization vanishes
-(`TauCeti.ClassFieldTheory.brBaseChange_relBrInfl_eq_zero`).
+Finiteness is the classical argument. The class $`x` is inflated from
+$`H^2(\operatorname{Gal}(E/K), E^x)` for a finite Galois subextension $`E` of $`K^s`
+({name}`TauCeti.ClassFieldTheory.exists_relBrInfl_eq`), so it is represented by a cocycle $`c` with
+finitely many values in $`E^x`. Outside a finite set of places of $`E`, the place $`w` is unramified
+over $`K`, since it does not divide the different ideal, and all values of $`c` are $`w`-adic units.
+For a finite place $`v` of $`K` below such a place $`w`, the localization of $`x` at $`v` is
+inflated from $`H^2(\operatorname{Gal}(E_w/K_v), E_w^x)`
+({name}`TauCeti.ClassFieldTheory.brBaseChange_relBrInfl`), where the extension $`E_w/K_v` is
+unramified and $`c` takes unit values, so the localization vanishes
+({name}`TauCeti.ClassFieldTheory.brBaseChange_relBrInfl_eq_zero`).
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.brauerSupport K x`: the finite set of the finite places where `x` has
-  nonzero local invariant.
-* `TauCeti.ClassFieldTheory.brLocalization K`: the localization map `Br K →+ ⨁_v Br K_v`.
-* `TauCeti.ClassFieldTheory.sumLocalInv K`: the sum of the local invariants at all places,
-  `⨁_v Br K_v →+ ℚ/ℤ`.
+* {forward}`TauCeti.ClassFieldTheory.brauerSupport` of $`K` and $`x`: the finite set of the finite
+  places where $`x` has nonzero local invariant.
+* {forward}`TauCeti.ClassFieldTheory.brLocalization` of $`K`: the localization map
+  $`\operatorname{Br} K \to_{+} \bigoplus_v \operatorname{Br} K_v`.
+* {forward}`TauCeti.ClassFieldTheory.sumLocalInv` of $`K`: the sum of the local invariants at all
+  places, an additive map from $`\bigoplus_v \operatorname{Br} K_v` to $`\mathbb{Q}/\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.hasFiniteSupport_finiteInvAt`: a global Brauer class has nonzero
-  local invariant at only finitely many finite places.
-* `TauCeti.ClassFieldTheory.sumLocalInv_eq_sum`: the sum of the local invariants of a family may
-  be computed over any finite set of finite places outside which the family vanishes.
-* `TauCeti.ClassFieldTheory.sumLocalInv_single`: the sum for a family supported at one finite
-  place is its invariant there.
-* `TauCeti.ClassFieldTheory.sumLocalInv_brLocalization`: the sum of the local invariants of a
-  global class may be computed over any finite set of finite places containing
-  `brauerSupport K x`.
+* {forward}`TauCeti.ClassFieldTheory.hasFiniteSupport_finiteInvAt`: a global Brauer class has
+  nonzero local invariant at only finitely many finite places.
+* {forward}`TauCeti.ClassFieldTheory.sumLocalInv_eq_sum`: the sum of the local invariants of a
+  family may be computed over any finite set of finite places outside which the family vanishes.
+* {forward}`TauCeti.ClassFieldTheory.sumLocalInv_single`: the sum for a family supported at one
+  finite place is its invariant there.
+* {forward}`TauCeti.ClassFieldTheory.sumLocalInv_brLocalization`: the sum of the local invariants of
+  a global class may be computed over any finite set of finite places containing
+  {forward}`TauCeti.ClassFieldTheory.brauerSupport` of $`K` and $`x`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (8.1.17).
-* J. S. Milne, *Class Field Theory*, Chapter VIII, §4.
-* J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter VII (Tate, *Global
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (8.1.17).
+* J. S. Milne, _Class Field Theory_, Chapter VIII, §4.
+* J. W. S. Cassels and A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter VII (Tate, *Global
   Class Field Theory*), §11.
 -/
 
@@ -85,7 +96,7 @@ variable (K : Type) [Field K] [NumberField K]
 
 /-! ### Finiteness of the ramification set -/
 
-/-- **A global Brauer class is unramified almost everywhere**: its local invariant vanishes at
+/-- *A global Brauer class is unramified almost everywhere*: its local invariant vanishes at
 all but finitely many finite places. -/
 theorem hasFiniteSupport_finiteInvAt (x : Br K) :
     (fun v : HeightOneSpectrum (𝓞 K) ↦ finiteInvAt K v x).HasFiniteSupport := by
@@ -118,14 +129,14 @@ theorem hasFiniteSupport_finiteInvAt (x : Br K) :
   exact brBaseChange_relBrInfl_eq_zero _ (w.adicCompletion E) K E E.val c fun g h ↦
     (HeightOneSpectrum.unitsMap_algebraMap_mem_unitFiltration_zero_iff w _).2 (hw.2 (g, h))
 
-/-- **The ramification set of a global Brauer class**: the finite set of the finite places where
+/-- *The ramification set of a global Brauer class*: the finite set of the finite places where
 its local invariant is nonzero. -/
 def brauerSupport (x : Br K) : Finset (HeightOneSpectrum (𝓞 K)) :=
   Set.Finite.toFinset (s := Function.support fun v ↦ finiteInvAt K v x)
     (hasFiniteSupport_finiteInvAt K x)
 
-/-- A finite place lies in the ramification set of `x` exactly when the local invariant of `x`
-there is nonzero. -/
+/-- A finite place lies in the ramification set of {lean}`x` exactly when the local invariant of
+{lean}`x` there is nonzero. -/
 @[simp]
 theorem mem_brauerSupport {x : Br K} {v : HeightOneSpectrum (𝓞 K)} :
     v ∈ brauerSupport K x ↔ finiteInvAt K v x ≠ 0 :=
@@ -138,10 +149,11 @@ theorem finiteInvAt_eq_zero_of_notMem_brauerSupport {x : Br K} {v : HeightOneSpe
 
 /-! ### The localization map and the sum of the local invariants -/
 
-/-- **The localization map of the global Brauer sequence** `Br K → ⨁_v Br K_v`: base change of a
-global Brauer class to every completion, as a finitely supported family at the finite places
-together with a family at the (finitely many) infinite places. The family at the finite places is
-supported on the ramification set `brauerSupport K x`. -/
+/-- *The localization map of the global Brauer sequence*
+$`\operatorname{Br} K \to \bigoplus_v \operatorname{Br} K_v`: base change of a global Brauer class
+to every completion, as a finitely supported family at the finite places together with a family at
+the (finitely many) infinite places. The family at the finite places is supported on the
+ramification set {forward}`TauCeti.ClassFieldTheory.brauerSupport` of $`K` and $`x`. -/
 def brLocalization : Br K →+ (Π₀ v : HeightOneSpectrum (𝓞 K), Br (v.adicCompletion K)) ×
     ((w : InfinitePlace K) → Br w.Completion) where
   toFun x :=
@@ -153,22 +165,24 @@ def brLocalization : Br K →+ (Π₀ v : HeightOneSpectrum (𝓞 K), Br (v.adic
   map_add' x y := Prod.ext (DFinsupp.ext fun _ ↦ by simp)
     (funext fun _ ↦ map_add (brBaseChange K _) x y)
 
-/-- The component of the localization map at a finite place `v` is base change to `K_v`. -/
+/-- The component of the localization map at a finite place {lean}`v` is base change to $`K_v`. -/
 @[simp]
 theorem brLocalization_fst_apply (x : Br K) (v : HeightOneSpectrum (𝓞 K)) :
     (brLocalization K x).1 v = brBaseChange K (v.adicCompletion K) x :=
   DFinsupp.ofSupportFinite_apply _ _ v
 
-/-- The component of the localization map at an infinite place `w` is base change to `K_w`. -/
+/-- The component of the localization map at an infinite place {lean}`w` is base change to $`K_w`.
+-/
 @[simp]
 theorem brLocalization_snd_apply (x : Br K) (w : InfinitePlace K) :
     (brLocalization K x).2 w = brBaseChange K w.Completion x :=
   (rfl)
 
-/-- **The sum of the local invariants**, the map `⨁_v Br K_v → ℚ/ℤ` of the global Brauer
-sequence: the sum of the invariants `inv_{K_v}` of a finitely supported family of local Brauer
+/-- *The sum of the local invariants*, the map
+$`\bigoplus_v \operatorname{Br} K_v \to \mathbb{Q}/\mathbb{Z}` of the global Brauer sequence: the
+sum of the invariants $`\operatorname{inv}_{K_v}` of a finitely supported family of local Brauer
 classes at the finite places, plus the archimedean invariants of a family at the infinite places
-(`sumLocalInv_eq_sum`). -/
+({forward}`sumLocalInv_eq_sum`). -/
 def sumLocalInv : (Π₀ v : HeightOneSpectrum (𝓞 K), Br (v.adicCompletion K)) ×
     ((w : InfinitePlace K) → Br w.Completion) →+ AddCircle (1 : ℚ) :=
   open Classical in
@@ -203,7 +217,7 @@ theorem sumLocalInv_single [DecidableEq (HeightOneSpectrum (𝓞 K))]
     simp only [Finset.mem_singleton] at hw
     exact DFinsupp.single_eq_of_ne hw
 
-/-- **The sum of the local invariants of a global Brauer class**, the composite of the localization
+/-- *The sum of the local invariants of a global Brauer class*, the composite of the localization
 map with the sum of the local invariants, may be computed over any finite set of finite places
 containing the ramification set. -/
 theorem sumLocalInv_brLocalization (x : Br K) {S : Finset (HeightOneSpectrum (𝓞 K))}

@@ -20,65 +20,74 @@ import TauCeti.NumberTheory.NumberField.RingOfIntegers.Transport
 import TauCeti.NumberTheory.NumberField.SignApproximation
 import TauCeti.NumberTheory.NumberField.SplitsCompletely.CMField
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split primes with prescribed signs
 
-Let `K` be a CM field with maximal real subfield `K⁺`, containing a primitive `m`-th root of unity
-`ζ` with `m > 2`, and suppose that `K / K⁺` is ramified at some finite prime. This file shows that
-every narrow ideal class of `K⁺` contains infinitely many primes `𝔮` of absolute norm
-`≡ 1 (mod m)`
-(`TauCeti.NumberField.IsCMField.infinite_setOf_narrowClassGroup_mk0_eq_and_natCast_absNorm_eq_one`),
-and that such a prime splits in `K` into two distinct conjugate primes. Since a narrow class
-records the signs of a generator, every choice of signs at the real places of `K⁺` is realized by
-a generator `t` of a prime of `K⁺` that splits in `K` as `(t) = P · conj P` with `P ≠ conj P`
-(`TauCeti.NumberField.IsCMField.exists_split_prime_with_signs_of_isPrimitiveRoot`). The
-cyclotomic fields of odd prime-power level are ramified over `K⁺` above `p`, which gives the
-statement for them (`TauCeti.NumberField.IsCMField.exists_split_prime_with_signs`).
+Let $`K` be a CM field with maximal real subfield $`K^+`, containing a primitive $`m`-th root of
+unity $`\zeta` with $`m > 2`, and suppose that $`K / K^+` is ramified at some finite prime. This
+file shows that every narrow ideal class of $`K^+` contains infinitely many primes $`\mathfrak{q}`
+of absolute norm $`\equiv 1 (\operatorname{mod}(m))`
+({forward}`TauCeti.NumberField.IsCMField.infinite_setOf_narrowClassGroup_mk0_eq_and_natCast_absNorm_eq_one`),
+and that such a prime splits in $`K` into two distinct conjugate primes. Since a narrow class
+records the signs of a generator, every choice of signs at the real places of $`K^+` is realized by
+a generator $`t` of a prime of $`K^+` that splits in $`K` as $`(t) = P \cdot \operatorname{conj}(P)`
+with $`P \ne \operatorname{conj}(P)`
+({forward}`TauCeti.NumberField.IsCMField.exists_split_prime_with_signs_of_isPrimitiveRoot`). The
+cyclotomic fields of odd prime-power level are ramified over $`K^+` above $`p`, which gives the
+statement for them ({forward}`TauCeti.NumberField.IsCMField.exists_split_prime_with_signs`).
 
 These primes are the input from which perfect skew-Hermitian lines of every CM type are built over
-`ℚ(ζ_q)`: tensoring with the Hermitian line `(P, t)` changes the signs of a skew line by those of
-`t`.
+$`\mathbb{Q}(\zeta_q)`: tensoring with the Hermitian line $`(P, t)` changes the signs of a skew line
+by those of $`t`.
 
 ## The proof
 
-Let `L` be the narrow Hilbert class field of `K⁺`, `M = L(μ_m)`, and embed `K = K⁺(ζ)` in `M` by
-some `ι`, so that `η = ι ζ` is a primitive `m`-th root of unity with `η + η⁻¹ ∈ K⁺`. Since `L / K⁺`
-is unramified at every finite prime and `K / K⁺` is not, `η ∉ L`. Every automorphism of `M / K⁺`
-sends `η` to `η` or `η⁻¹`, and some automorphism of `M / L` inverts `η`, so each `σ ∈ Gal(L / K⁺)`
-lifts to an automorphism of `M` fixing `η`. Chebotarev's theorem in `M`
-(`NumberField.Chebotarev.infinite_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_one`) gives
-infinitely many primes `𝔮` with Artin symbol `σ` in `L` and norm `≡ 1 (mod m)`, and the splitting
-law of the narrow Hilbert class field
-(`TauCeti.ClassFieldTheory.mem_frobeniusPrimeSet_narrowHilbertClassField_iff`) says that their
-narrow class is the one corresponding to `σ`.
+Let $`L` be the narrow Hilbert class field of $`K^+`, $`M = L(\mu_m)`, and embed $`K = K^+(\zeta)`
+in $`M` by some $`\iota`, so that $`\eta = \iota \zeta` is a primitive $`m`-th root of unity with
+$`\eta + \eta^{-1} \in K^+`. Since $`L / K^+` is unramified at every finite prime and $`K / K^+` is
+not, $`\eta \notin L`. Every automorphism of $`M / K^+` sends $`\eta` to $`\eta` or $`\eta^{-1}`,
+and some automorphism of $`M / L` inverts $`\eta`, so each $`\sigma \in \operatorname{Gal}(L / K^+)`
+lifts to an automorphism of $`M` fixing $`\eta`. Chebotarev's theorem in $`M`
+({name}`NumberField.Chebotarev.infinite_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq_one`) gives
+infinitely many primes $`\mathfrak{q}` with Artin symbol $`\sigma` in $`L` and norm
+$`\equiv 1 (\operatorname{mod}(m))`, and the splitting law of the narrow Hilbert class field
+({name}`TauCeti.ClassFieldTheory.mem_frobeniusPrimeSet_narrowHilbertClassField_iff`) says that their
+narrow class is the one corresponding to $`\sigma`.
 
-If complex conjugation fixed a prime `P` of `𝓞 K` above such a `𝔮`, it would be the
-`𝔑𝔮`-power Frobenius at `P` and so would fix `ζ`, as `𝔑𝔮 ≡ 1 (mod m)`; but it inverts `ζ`. So
-`P ≠ conj P`, and `𝔮 𝓞 K = P · conj P`. Finally, a prime in the narrow class of `(x)` has a
-generator `t` with `t * x` totally positive (`NumberField.NarrowClassGroup.mk0_eq_mkPrincipal_iff`),
-so choosing `x` with the prescribed signs by weak approximation gives the signs of `t`.
+If complex conjugation fixed a prime $`P` of $`\mathcal{O} K` above such a $`\mathfrak{q}`, it would
+be the $`\mathfrak{N}\mathfrak{q}`-power Frobenius at $`P` and so would fix $`\zeta`, as
+$`\mathfrak{N}\mathfrak{q} \equiv 1 \pmod{m}`; but it inverts $`\zeta`. So
+$`P \ne \operatorname{conj}(P)`, and
+$`\mathfrak{q}(\mathcal{O}, K) = P \cdot \operatorname{conj}(P)`. Finally, a prime in the narrow
+class of $`(x)` has a generator $`t` with $`t \cdot x` totally positive
+({name}`NumberField.NarrowClassGroup.mk0_eq_mkPrincipal_iff`), so choosing $`x` with the prescribed
+signs by weak approximation gives the signs of $`t`.
 
 ## Main results
 
-* `TauCeti.NumberField.IsCMField.infinite_setOf_narrowClassGroup_mk0_eq_and_natCast_absNorm_eq_one`:
-  every narrow class of `K⁺` contains infinitely many primes of norm `≡ 1 (mod m)`.
-* `TauCeti.NumberField.IsCMField.exists_split_prime_with_signs_of_isPrimitiveRoot`: every sign
-  pattern on the real embeddings of `K⁺` is that of a generator of a prime of `K⁺` not dividing
-  `m` and splitting in `K` into two distinct conjugate primes.
-* `TauCeti.NumberField.IsCMField.exists_split_prime_with_signs`: the same for `ℚ(ζ_{p^n})`, `p`
-  odd, with the prime away from `p`.
+* {forward}`TauCeti.NumberField.IsCMField.infinite_setOf_narrowClassGroup_mk0_eq_and_natCast_absNorm_eq_one`:
+  every narrow class of $`K^+` contains infinitely many primes of norm
+  $`\equiv 1 (\operatorname{mod}(m))`.
+* {forward}`TauCeti.NumberField.IsCMField.exists_split_prime_with_signs_of_isPrimitiveRoot`: every
+  sign pattern on the real embeddings of $`K^+` is that of a generator of a prime of $`K^+` not
+  dividing $`m` and splitting in $`K` into two distinct conjugate primes.
+* {forward}`TauCeti.NumberField.IsCMField.exists_split_prime_with_signs`: the same for
+  $`\mathbb{Q}(\zeta_{p^n})`, $`p` odd, with the prime away from $`p`.
 
 ## Implementation notes
 
-The class fields of Tau Ceti are constructed for fields in `Type`, so the general CM results here
-are stated for fields in `Type`. The cyclotomic statement holds in every universe: it is proved for
-`CyclotomicField (p ^ n) ℚ` and transported along an isomorphism with `K`, which commutes with
-complex conjugation (`NumberField.IsCMField.map_complexConj`).
+The class fields of Tau Ceti are constructed for fields in {lean}`Type`, so the general CM results
+here are stated for fields in {lean}`Type`. The cyclotomic statement holds in every universe: it is
+proved for {forward_lean}`CyclotomicField (p ^ n) ℚ` and transported along an isomorphism with $`K`,
+which commutes with complex conjugation ({name}`NumberField.IsCMField.map_complexConj`).
 
 ## References
 
-* T. Feng, S. Galatius and A. Venkatesh, *The Galois action on symplectic K-theory*, Invent. Math.
+* T. Feng, S. Galatius and A. Venkatesh, _The Galois action on symplectic K-theory_, Invent. Math.
   234 (2023), Lemma 4.8 and its proof.
 -/
 
@@ -96,10 +105,10 @@ variable {K : Type} [Field K] [NumberField K] [IsCMField K]
 
 local notation3 "K⁺" => maximalRealSubfield K
 
-/-- If `K / K⁺` ramifies at a finite prime, then no `K⁺`-embedding of `K` into an extension of the
-narrow Hilbert class field `L` of `K⁺` sends a primitive `m`-th root of unity, `m > 2`, into `L`:
-otherwise `K` would embed in `L` over `K⁺`, and so would be unramified over `K⁺` at every finite
-prime. -/
+/-- If $`K / K^+` ramifies at a finite prime, then no $`K^+`-embedding of {lean}`K` into an
+extension of the narrow Hilbert class field $`L` of $`K^+` sends a primitive {lean}`m`-th root of
+unity, $`m > 2`, into $`L`: otherwise {lean}`K` would embed in $`L` over $`K^+`, and so would be
+unramified over $`K^+` at every finite prime. -/
 private theorem algHom_apply_notMem_range_algebraMap_narrowHilbertClassField {m : ℕ} (hm : 2 < m)
     {ζ : K} (hζ : IsPrimitiveRoot ζ m)
     (hram : ∃ w : HeightOneSpectrum (𝓞 K), ¬ Algebra.IsUnramifiedAt (𝓞 K⁺) w.asIdeal)
@@ -122,9 +131,10 @@ private theorem algHom_apply_notMem_range_algebraMap_narrowHilbertClassField {m 
   exact (fieldRange_le_narrowHilbertClassField_iff ((narrowHilbertClassField K⁺).val.comp j)).mp
     (fun _ ⟨x, hx⟩ ↦ hx ▸ (j x).property) w
 
-/-- **Primes of norm one modulo `m` in every narrow class.** Let `K` be a CM field containing a
-primitive `m`-th root of unity, `m > 2`, and ramified over `K⁺` at some finite prime. Then every
-narrow ideal class of `K⁺` contains infinitely many primes of absolute norm `≡ 1 (mod m)`. -/
+/-- *Primes of norm one modulo {lean}`m` in every narrow class.* Let {lean}`K` be a CM field
+containing a primitive {lean}`m`-th root of unity, $`m > 2`, and ramified over $`K^+` at some finite
+prime. Then every narrow ideal class of $`K^+` contains infinitely many primes of absolute norm
+$`\equiv 1 (\operatorname{mod}(m))`. -/
 theorem infinite_setOf_narrowClassGroup_mk0_eq_and_natCast_absNorm_eq_one {m : ℕ} (hm : 2 < m)
     {ζ : K} (hζ : IsPrimitiveRoot ζ m)
     (hram : ∃ w : HeightOneSpectrum (𝓞 K), ¬ Algebra.IsUnramifiedAt (𝓞 K⁺) w.asIdeal)
@@ -156,11 +166,13 @@ theorem infinite_setOf_narrowClassGroup_mk0_eq_and_natCast_absNorm_eq_one {m : �
     exact ⟨(narrowHilbertClassArtinEquiv K⁺).injective
       (mem_frobeniusPrimeSet_narrowHilbertClassField_iff.mp h𝔮), hN⟩
 
-/-- **Split primes with prescribed signs in a CM field.** Let `K` be a CM field containing a
-primitive `m`-th root of unity, `m > 2`, and ramified over `K⁺` at some finite prime. For every
-choice of signs `ε τ` at the real embeddings `τ` of `K⁺` there is a nonzero `t ∈ 𝓞 K⁺` with
-`ε τ * τ t > 0` for all `τ`, generating a prime of `𝓞 K⁺` not containing `m`, such that
-`t 𝓞 K = P · conj P` for a prime `P ≠ conj P` of `𝓞 K`. -/
+/-- *Split primes with prescribed signs in a CM field.* Let {lean}`K` be a CM field containing a
+primitive {lean}`m`-th root of unity, $`m > 2`, and ramified over $`K^+` at some finite prime. For
+every choice of signs $`\varepsilon \tau` at the real embeddings $`\tau` of $`K^+` there is a
+nonzero $`t \in \mathcal{O} K^+` with $`\varepsilon(\tau) \cdot \tau(t) > 0` for all $`\tau`,
+generating a prime of $`\mathcal{O} K^+` not containing {lean}`m`, such that
+$`t(\mathcal{O}, K) = P \cdot \operatorname{conj}(P)` for a prime $`P \ne \operatorname{conj}(P)` of
+{lean}`𝓞 K`. -/
 theorem exists_split_prime_with_signs_of_isPrimitiveRoot {m : ℕ} (hm : 2 < m) {ζ : K}
     (hζ : IsPrimitiveRoot ζ m)
     (hram : ∃ w : HeightOneSpectrum (𝓞 K), ¬ Algebra.IsUnramifiedAt (𝓞 K⁺) w.asIdeal)
@@ -207,9 +219,9 @@ theorem exists_split_prime_with_signs_of_isPrimitiveRoot {m : ℕ} (hm : 2 < m) 
     rw [← ht, ← hunder]
     exact Ideal.map_under_eq_mul_map_ringOfIntegersComplexConj P hP0 hne
 
-/-- The conclusion of `exists_split_prime_with_signs` transports along a ring isomorphism
-`e : F ≃+* K` of CM fields: `e` restricts to the maximal real subfields, where it carries signs and
-principal primes, and it commutes with complex conjugation. -/
+/-- The conclusion of {forward}`exists_split_prime_with_signs` transports along a ring isomorphism
+{lean}`e : F ≃+* K` of CM fields: {lean}`e` restricts to the maximal real subfields, where it
+carries signs and principal primes, and it commutes with complex conjugation. -/
 private theorem exists_split_prime_with_signs_of_ringEquiv {F K : Type*} [Field F] [NumberField F]
     [IsCMField F] [Field K] [NumberField K] [IsCMField K] (q : ℕ) (e : F ≃+* K)
     (hF : ∀ ε : (maximalRealSubfield F →+* ℝ) → ℤˣ, ∃ t : 𝓞 (maximalRealSubfield F),
@@ -273,11 +285,12 @@ private theorem exists_split_prime_with_signs_of_ringEquiv {F K : Type*} [Field 
     rwa [Ideal.map_of_equiv, Ideal.map_of_equiv] at h'
   · rw [hspan, Ideal.map_map, halg, ← Ideal.map_map, hsplit, Ideal.map_mul, hmapconj]
 
-/-- **Split primes with prescribed signs in an odd prime-power cyclotomic field.** Let `K` be the
-`p ^ n`-th cyclotomic field, `p` an odd prime and `n ≥ 1`. Every choice of signs `ε τ` at the real
-embeddings `τ` of its maximal real subfield `K⁺` is realized by a nonzero `t ∈ 𝓞 K⁺`,
-`ε τ * τ t > 0`, generating a prime of `𝓞 K⁺` away from `p` that splits in `K` into two distinct
-conjugate primes: `t 𝓞 K = P · conj P` with `P ≠ conj P`. -/
+/-- *Split primes with prescribed signs in an odd prime-power cyclotomic field.* Let {lean}`K` be
+the $`p^n`-th cyclotomic field, {lean}`p` an odd prime and $`n \ge 1`. Every choice of signs
+$`\varepsilon \tau` at the real embeddings $`\tau` of its maximal real subfield $`K^+` is realized
+by a nonzero $`t \in \mathcal{O} K^+`, $`\varepsilon(\tau) \cdot \tau(t) > 0`, generating a prime of
+$`\mathcal{O} K^+` away from {lean}`p` that splits in {lean}`K` into two distinct conjugate primes:
+$`t(\mathcal{O}, K) = P \cdot \operatorname{conj}(P)` with $`P \ne \operatorname{conj}(P)`. -/
 theorem exists_split_prime_with_signs (p n : ℕ) (hp : p.Prime) (hodd : p ≠ 2) (hn : 0 < n)
     (K : Type*) [Field K] [NumberField K]
     [IsCyclotomicExtension ({p ^ n} : Set ℕ) ℚ K] [IsCMField K]

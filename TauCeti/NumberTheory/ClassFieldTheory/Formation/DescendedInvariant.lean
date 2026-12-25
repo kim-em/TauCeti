@@ -7,61 +7,75 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.ClassFormation
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Lifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants descended along lifts to refinements
 
-Let `φ : A → A'` be an equivariant map between the coefficient modules of two formations `F` and
-`F'` on `G`, and let `σ` assign to every finite normal layer `L` a homomorphism
-`σ_L : H²(L, A) → ℚ/ℤ` that does not change under inflation to a refinement of `L`. Suppose that
+Let $`\varphi : A \to A'` be an equivariant map between the coefficient modules of two formations
+$`F` and $`F'` on $`G`, and let $`\sigma` assign to every finite normal layer $`L` a homomorphism
+$`\sigma_L : H^2(L, A) \to \mathbb{Q}/\mathbb{Z}` that does not change under inflation to a
+refinement of $`L`. Suppose that
 
-* every class of `H²(L, A')` becomes, after inflation to some refinement `L'` of `L`, the image
-  under `φ` of a class of `H²(L', A)`, and
-* `σ` vanishes on the classes that `φ` kills.
+* every class of $`H^2(L, A')` becomes, after inflation to some refinement $`L'` of $`L`, the image
+  under $`\varphi` of a class of $`H^2(L', A)`, and
+* $`\sigma` vanishes on the classes that $`\varphi` kills.
 
-Then `σ` descends to an invariant `descendedInv φ σ … L : H²(L, A') → ℚ/ℤ` on every layer: the
-invariant of a class is `σ` of a lift of an inflation of it, whichever refinement and lift are
-chosen (`descendedInv_eq`). It is characterized by the two equations `descendedInv_map` (on the
-image of `φ` it is `σ`) and `descendedInv_infl` (it does not change under inflation)
-(`descendedInv_unique`). This is the shape of Tate's definition of the invariant map of idele
-classes from the sum of the local invariants of ideles. That sum is defined on `H²(L, I_L)` and,
-because it vanishes on the kernel of `H²(L, I_L) → H²(L, C_L)`, induces an invariant only on the
-image of this map, which can be a proper subgroup: for the biquadratic field `ℚ(√13, √17)` the
-image is killed by `2` while `H²(L, C_L)` is cyclic of order `4`. Classically, every class lifts
-after inflation to a suitable cyclotomic refinement.
+Then $`\sigma` descends to an invariant
+$`\operatorname{descendedInv}(\varphi, \sigma, \ldots, L) \colon H^2(L, A') \to \mathbb{Q}/\mathbb{Z}`
+on every layer: the invariant of a class is $`\sigma` of a lift of an inflation of it, whichever
+refinement and lift are chosen
+({forward (full := TauCeti.ClassFieldTheory.descendedInv_eq)}`descendedInv_eq`). It is characterized
+by the two equations {forward (full := TauCeti.ClassFieldTheory.descendedInv_map)}`descendedInv_map`
+(on the image of $`\varphi` it is $`\sigma`) and
+{forward (full := TauCeti.ClassFieldTheory.descendedInv_infl)}`descendedInv_infl` (it does not
+change under inflation)
+({forward (full := TauCeti.ClassFieldTheory.descendedInv_unique)}`descendedInv_unique`). This is the
+shape of Tate's definition of the invariant map of idele classes from the sum of the local
+invariants of ideles. That sum is defined on $`H^2(L, I_L)` and, because it vanishes on the kernel
+of $`H^2(L, I_L) \to H^2(L, C_L)`, induces an invariant only on the image of this map, which can be
+a proper subgroup: for the biquadratic field $`\mathbb{Q}(\sqrt{13}, \sqrt{17})` the image is killed
+by $`2` while $`H^2(L, C_L)` is cyclic of order $`4`. Classically, every class lifts after inflation
+to a suitable cyclotomic refinement.
 
-The invariant inherits the restriction and conjugation laws of `σ` (`descendedInv_res`,
-`descendedInv_conj`), because restriction, conjugation and the maps induced by `φ` commute with
-inflation. Suppose moreover that `H¹` of every layer of `F'` vanishes, that `σ` vanishes *exactly*
-on the classes that `φ` kills, and that every layer `L`, of degree `n`, has a refinement carrying a
-class with `σ = 1/n`. Then the invariant of `L` is injective with image the `n`-torsion of `ℚ/ℤ`,
-and `F'` is a class formation with this invariant (`ClassFormation.ofDescendedInv`). Injectivity
-holds because inflation is injective once `H¹` vanishes. The image of a class with `σ = 1/n` on a
-refinement `L'` restricts to zero on the layer `L'/L`, where `σ` becomes `n • (1/n) = 0`, so by the
-inflation-restriction sequence it is inflated from `L`.
+The invariant inherits the restriction and conjugation laws of $`\sigma`
+({forward (full := TauCeti.ClassFieldTheory.descendedInv_res)}`descendedInv_res`,
+{forward (full := TauCeti.ClassFieldTheory.descendedInv_conj)}`descendedInv_conj`), because
+restriction, conjugation and the maps induced by $`\varphi` commute with inflation. Suppose moreover
+that $`H^1` of every layer of $`F'` vanishes, that $`\sigma` vanishes _exactly_ on the classes that
+$`\varphi` kills, and that every layer $`L`, of degree $`n`, has a refinement carrying a class with
+$`\sigma = 1/n`. Then the invariant of $`L` is injective with image the $`n`-torsion of
+$`\mathbb{Q}/\mathbb{Z}`, and $`F'` is a class formation with this invariant
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.ofDescendedInv)}`ClassFormation.ofDescendedInv`).
+Injectivity holds because inflation is injective once $`H^1` vanishes. The image of a class with
+$`\sigma = 1/n` on a refinement $`L'` restricts to zero on the layer $`L'/L`, where $`\sigma`
+becomes $`n \cdot (1/n) = 0`, so by the inflation-restriction sequence it is inflated from $`L`.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.descendedInv`: the invariant of `F'` descended from `σ`.
-* `TauCeti.ClassFieldTheory.ClassFormation.ofDescendedInv`: the class formation on `F'` with the
-  descended invariant.
+* {forward}`TauCeti.ClassFieldTheory.descendedInv`: the invariant of $`F'` descended from $`\sigma`.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.ofDescendedInv`: the class formation on $`F'`
+  with the descended invariant.
 
 ## Main statements
 
-* `TauCeti.ClassFieldTheory.descendedInv_eq`: the invariant of a class is `σ` of any lift of any
-  inflation of it.
-* `TauCeti.ClassFieldTheory.descendedInv_map`, `TauCeti.ClassFieldTheory.descendedInv_infl` and
-  `TauCeti.ClassFieldTheory.descendedInv_unique`: the two equations that characterize it.
-* `TauCeti.ClassFieldTheory.descendedInv_res`, `TauCeti.ClassFieldTheory.descendedInv_conj`: its
-  restriction and conjugation laws.
-* `TauCeti.ClassFieldTheory.descendedInv_injective`,
-  `TauCeti.ClassFieldTheory.range_descendedInv`: its injectivity and its image.
+* {forward}`TauCeti.ClassFieldTheory.descendedInv_eq`: the invariant of a class is $`\sigma` of any
+  lift of any inflation of it.
+* {forward}`TauCeti.ClassFieldTheory.descendedInv_map`,
+  {forward}`TauCeti.ClassFieldTheory.descendedInv_infl` and
+  {forward}`TauCeti.ClassFieldTheory.descendedInv_unique`: the two equations that characterize it.
+* {forward}`TauCeti.ClassFieldTheory.descendedInv_res`,
+  {forward}`TauCeti.ClassFieldTheory.descendedInv_conj`: its restriction and conjugation laws.
+* {forward}`TauCeti.ClassFieldTheory.descendedInv_injective`,
+  {forward}`TauCeti.ClassFieldTheory.range_descendedInv`: its injectivity and its image.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VIII, §4.
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VII, §11.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VIII, §4.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VII, §11.
 -/
 
 public noncomputable section
@@ -94,8 +108,8 @@ variable (φ : F.toRep ⟶ F'.toRep) (σ : ∀ L : NormalLayer G, L.H F 2 →+ A
     (y : L'.H F 2), σ L' y = ((1 / L.degree : ℚ) : AddCircle (1 : ℚ)))
 
 include hσ hker in
-/-- Two lifts of inflations of one class, to two refinements, have the same value under `σ`: both
-are inflated to a common refinement, where their difference is killed by `φ`. -/
+/-- Two lifts of inflations of one class, to two refinements, have the same value under {lean}`σ`:
+both are inflated to a common refinement, where their difference is killed by {lean}`φ`. -/
 private theorem eq_of_lift {L L₁ L₂ : NormalLayer G} (T₁ : LayerRefinement L L₁)
     (T₂ : LayerRefinement L L₂) {x : L.H F' 2} {y₁ : L₁.H F 2} {y₂ : L₂.H F 2}
     (h₁ : groupCohomology.map (MonoidHom.id L₁.Gal) (L₁.repMap φ) 2 y₁ =
@@ -115,9 +129,10 @@ private theorem eq_of_lift {L L₁ L₂ : NormalLayer G} (T₁ : LayerRefinement
   rw [← hσ S₁, ← hσ S₂, ← sub_eq_zero, ← map_sub]
   exact hker M _ hM
 
-/-- **The invariant of `F'` descended from `σ`**: the invariant of a class of `H²(L, A')` is the
-value of `σ` on a lift, along `φ`, of its inflation to some refinement of `L`. By
-`descendedInv_eq` it does not depend on the refinement or on the lift. -/
+/-- *The invariant of {lean}`F'` descended from {lean}`σ`*: the invariant of a class of
+$`H^2(L, A')` is the value of {lean}`σ` on a lift, along {lean}`φ`, of its inflation to some
+refinement of {lean}`L`. By {forward}`descendedInv_eq` it does not depend on the refinement or on
+the lift. -/
 def descendedInv (L : NormalLayer G) : L.H F' 2 →+ AddCircle (1 : ℚ) :=
   AddMonoidHom.mk' (fun x ↦ σ (hlift L x).choose (hlift L x).choose_spec.choose_spec.choose)
     fun x₁ x₂ ↦ by
@@ -136,16 +151,16 @@ def descendedInv (L : NormalLayer G) : L.H F' 2 →+ AddCircle (1 : ℚ) :=
           ← LayerRefinement.cohomologyInfl_trans_apply T₂ S₂]
       rw [eq_of_lift φ σ hσ hker T (T₁.trans S₁) hT.choose_spec h, map_add, hσ, hσ]
 
-/-- **The invariant of a class is `σ` of any lift of any inflation of it**: if the inflation of
-`x` to a refinement `L'` of `L` is the image under `φ` of `y`, then the descended invariant of `x`
-is `σ_{L'} y`. -/
+/-- *The invariant of a class is {lean}`σ` of any lift of any inflation of it*: if the inflation of
+{lean}`x` to a refinement {lean}`L'` of {lean}`L` is the image under {lean}`φ` of {lean}`y`, then
+the descended invariant of {lean}`x` is $`\sigma_{L'} y`. -/
 theorem descendedInv_eq {L L' : NormalLayer G} (T : LayerRefinement L L') {x : L.H F' 2}
     {y : L'.H F 2}
     (h : groupCohomology.map (MonoidHom.id L'.Gal) (L'.repMap φ) 2 y = T.cohomologyInfl F' 2 x) :
     descendedInv φ σ hσ hlift hker L x = σ L' y :=
   eq_of_lift φ σ hσ hker _ T (hlift L x).choose_spec.choose_spec.choose_spec h
 
-/-- **On the image of `φ` the descended invariant is `σ`.** -/
+/-- *On the image of {lean}`φ` the descended invariant is {lean}`σ`.* -/
 @[simp]
 theorem descendedInv_map {L : NormalLayer G} (y : L.H F 2) :
     descendedInv φ σ hσ hlift hker L
@@ -153,7 +168,7 @@ theorem descendedInv_map {L : NormalLayer G} (y : L.H F 2) :
   descendedInv_eq φ σ hσ hlift hker (LayerRefinement.refl L) (by
     rw [LayerRefinement.cohomologyInfl_self, ConcreteCategory.id_apply])
 
-/-- **The descended invariant does not change under inflation.** -/
+/-- *The descended invariant does not change under inflation.* -/
 @[simp]
 theorem descendedInv_infl {old new : NormalLayer G} (T : LayerRefinement old new)
     (x : old.H F' 2) :
@@ -163,9 +178,9 @@ theorem descendedInv_infl {old new : NormalLayer G} (T : LayerRefinement old new
   rw [descendedInv_eq φ σ hσ hlift hker T' hy, descendedInv_eq φ σ hσ hlift hker (T.trans T')
     (hy.trans (LayerRefinement.cohomologyInfl_trans_apply T T' F' 2 x).symm)]
 
-/-- **The descended invariant is determined by its two equations**: a family of homomorphisms
-`H²(L, A') → ℚ/ℤ` that agrees with `σ` on the image of `φ` and does not change under inflation
-is the descended invariant. -/
+/-- *The descended invariant is determined by its two equations*: a family of homomorphisms
+$`H^2(L, A') \to \mathbb{Q}/\mathbb{Z}` that agrees with {lean}`σ` on the image of {lean}`φ` and
+does not change under inflation is the descended invariant. -/
 theorem descendedInv_unique (inv : ∀ L : NormalLayer G, L.H F' 2 →+ AddCircle (1 : ℚ))
     (hmap : ∀ (L : NormalLayer G) (y : L.H F 2),
       inv L (groupCohomology.map (MonoidHom.id L.Gal) (L.repMap φ) 2 y) = σ L y)
@@ -178,7 +193,8 @@ theorem descendedInv_unique (inv : ∀ L : NormalLayer G, L.H F' 2 →+ AddCircl
   rw [descendedInv_eq φ σ hσ hlift hker T hy, ← hinfl T, ← hy, hmap]
 
 include hres in
-/-- **Restriction multiplies the descended invariant by the relative degree**, as it does `σ`. -/
+/-- *Restriction multiplies the descended invariant by the relative degree*, as it does {lean}`σ`.
+-/
 @[simp]
 theorem descendedInv_res {small big : NormalLayer G} (R : LayerRestriction small big)
     (x : big.H F' 2) :
@@ -197,7 +213,7 @@ theorem descendedInv_res {small big : NormalLayer G} (R : LayerRestriction small
   rw [descendedInv_eq φ σ hσ hlift hker T' h, hres, descendedInv_eq φ σ hσ hlift hker T hy, hdeg]
 
 include hconj in
-/-- **Conjugation preserves the descended invariant**, as it does `σ`. -/
+/-- *Conjugation preserves the descended invariant*, as it does {lean}`σ`. -/
 @[simp]
 theorem descendedInv_conj (L : NormalLayer G) (g : G) (x : L.H F' 2) :
     descendedInv φ σ hσ hlift hker (L.conjugate g) ((L.conjugateCohomologyIso F' g 2).hom x) =
@@ -213,9 +229,9 @@ theorem descendedInv_conj (L : NormalLayer G) (g : G) (x : L.H F' 2) :
     descendedInv_eq φ σ hσ hlift hker T hy]
 
 include h1 hσ₀ in
-/-- **The descended invariant is injective** when `H¹` of every layer of `F'` vanishes and `σ`
-vanishes only on the classes that `φ` kills: a class of invariant zero has a lift killed by `φ`,
-so its inflation vanishes, and inflation is injective. -/
+/-- *The descended invariant is injective* when $`H^1` of every layer of {lean}`F'` vanishes and
+{lean}`σ` vanishes only on the classes that {lean}`φ` kills: a class of invariant zero has a lift
+killed by {lean}`φ`, so its inflation vanishes, and inflation is injective. -/
 theorem descendedInv_injective (L : NormalLayer G) :
     Function.Injective (descendedInv φ σ hσ hlift hker L) := by
   refine (injective_iff_map_eq_zero _).2 fun x hx ↦ ?_
@@ -228,10 +244,10 @@ theorem descendedInv_injective (L : NormalLayer G) :
     exact hy.symm.trans (hσ₀ L' y hx)
 
 include h1 hσ₀ hres hgen in
-/-- **The image of the descended invariant of a layer of degree `n` is the `n`-torsion of `ℚ/ℤ`**
-when, in addition to the hypotheses of `descendedInv_injective`, `σ` multiplies by the relative
-degree under restriction and every layer, of degree `n`, has a refinement carrying a class with
-`σ = 1/n`. -/
+/-- *The image of the descended invariant of a layer of degree $`n` is the $`n`-torsion of
+$`\mathbb{Q}/\mathbb{Z}`* when, in addition to the hypotheses of {name}`descendedInv_injective`,
+{lean}`σ` multiplies by the relative degree under restriction and every layer, of degree $`n`, has a
+refinement carrying a class with $`\sigma = 1/n`. -/
 theorem range_descendedInv (L : NormalLayer G) :
     Set.range (descendedInv φ σ hσ hlift hker L) =
       (AddSubgroup.torsionBy (AddCircle (1 : ℚ)) L.degree : Set (AddCircle (1 : ℚ))) := by
@@ -251,12 +267,13 @@ theorem range_descendedInv (L : NormalLayer G) :
 
 /-! ### The class formation of a descended invariant -/
 
-/-- **The class formation of a descended invariant.** Let `σ` be an invariant of the layers of `F`
-that does not change under inflation, multiplies by the relative degree under restriction and is
-preserved by conjugation. Suppose that every class of `F'` lifts along `φ` after inflation to a
-refinement, that `σ` vanishes exactly on the classes that `φ` kills, that every layer, of degree
-`n`, has a refinement carrying a class with `σ = 1/n`, and that `H¹` of every layer of `F'`
-vanishes. Then `F'` is a class formation, with the descended invariant as its invariant map. -/
+/-- *The class formation of a descended invariant.* Let {lean}`σ` be an invariant of the layers of
+{lean}`F` that does not change under inflation, multiplies by the relative degree under restriction
+and is preserved by conjugation. Suppose that every class of {lean}`F'` lifts along {lean}`φ` after
+inflation to a refinement, that {lean}`σ` vanishes exactly on the classes that {lean}`φ` kills, that
+every layer, of degree $`n`, has a refinement carrying a class with $`\sigma = 1/n`, and that $`H^1`
+of every layer of {lean}`F'` vanishes. Then {lean}`F'` is a class formation, with the descended
+invariant as its invariant map. -/
 def ClassFormation.ofDescendedInv : ClassFormation F' where
   subsingleton_h1 := h1
   inv := descendedInv φ σ hσ hlift hker
@@ -266,7 +283,7 @@ def ClassFormation.ofDescendedInv : ClassFormation F' where
   inv_infl := descendedInv_infl φ σ hσ hlift hker
   inv_conj := descendedInv_conj φ σ hσ hlift hker hconj
 
-/-- The invariant map of `ClassFormation.ofDescendedInv` is the descended invariant. -/
+/-- The invariant map of {name}`ClassFormation.ofDescendedInv` is the descended invariant. -/
 @[simp]
 theorem ClassFormation.ofDescendedInv_inv :
     (ClassFormation.ofDescendedInv φ σ hσ hlift hker h1 hσ₀ hres hconj hgen).inv =

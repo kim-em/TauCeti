@@ -6,33 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.EulerCharacteristic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numerical forms of the local Euler characteristic formula
 
-For a finite smooth discrete Galois representation over a finite extension of `ℚ_p`, the local
-Euler characteristic and the normalized absolute value of the coefficient order are positive
+For a finite smooth discrete Galois representation over a finite extension of $`\mathbb{Q}_p`, the
+local Euler characteristic and the normalized absolute value of the coefficient order are positive
 rational numbers. This file converts their equality into the usual cardinality formula
 
-```text
+```
 #H¹ = #H⁰ · #H² · p ^ ([F : ℚ_p] v_p(#A)).
 ```
 
-For coefficients over `𝔽_p`, it also converts that equality into the corresponding formula in
-dimensions. These results separate the final elementary calculation from the representation-
+For coefficients over $`\mathbb{F}_p`, it also converts that equality into the corresponding formula
+in dimensions. These results separate the final elementary calculation from the representation-
 theoretic proof of the equality of the two invariants.
 
 ## Main results
 
-* `natCard_continuousCohomology_one_eq_mul_of_localEulerCharacteristic_eq_localCardNorm`: the
-  cardinality formula following from `χ_F(A) = φ_F(A)`.
-* `finrank_continuousCohomology_one_eq_add_of_localEulerCharacteristic_eq_localCardNorm`: its
-  `𝔽_p`-dimension form, `dim H¹ = dim H⁰ + dim H² + [F : ℚ_p] dim A`.
+* {forward (full := TauCeti.ClassFieldTheory.natCard_continuousCohomology_one_eq_mul_of_localEulerCharacteristic_eq_localCardNorm)}`natCard_continuousCohomology_one_eq_mul_of_localEulerCharacteristic_eq_localCardNorm`:
+  the cardinality formula following from $`\chi_F(A) = \varphi_F(A)`.
+* {forward (full := TauCeti.ClassFieldTheory.finrank_continuousCohomology_one_eq_add_of_localEulerCharacteristic_eq_localCardNorm)}`finrank_continuousCohomology_one_eq_add_of_localEulerCharacteristic_eq_localCardNorm`:
+  its $`\mathbb{F}_p`-dimension form, $`\dim H^1 = \dim H^0 + \dim H^2 + [F : \mathbb{Q}_p] \dim A`.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, (7.3.1).
-* J. S. Milne, *Arithmetic Duality Theorems*, second edition, I, Theorem 2.8.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, (7.3.1).
+* J. S. Milne, _Arithmetic Duality Theorems_, second edition, I, Theorem 2.8.
 -/
 
 public noncomputable section
@@ -43,9 +46,9 @@ variable (p : ℕ) [Fact p.Prime]
   {F : Type} [Field F] [CharZero F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F] [FinitePadicExtension F p]
 
-/-- **The cardinality form of the local Euler characteristic formula.** Equality of the local
+/-- *The cardinality form of the local Euler characteristic formula.* Equality of the local
 Euler characteristic and the normalized absolute value of the coefficient order implies
-`#H¹ = #H⁰ · #H² · p ^ ([F : ℚ_p] v_p(#A))`. -/
+$`\#H^1 = \#H^0 \cdot \#H^2 \cdot p^{[F : \mathbb{Q}_p] \, v_p(\#A)}`. -/
 theorem natCard_continuousCohomology_one_eq_mul_of_localEulerCharacteristic_eq_localCardNorm
     (n : ℕ) [NeZero n] (A : GalRep n F) [Finite A.V]
     [Fact (IsSmoothDiscrete (ZMod n) A)]
@@ -71,9 +74,9 @@ theorem natCard_continuousCohomology_one_eq_mul_of_localEulerCharacteristic_eq_l
     simpa only [Nat.padicValNat_def] using hq.symm
   exact_mod_cast hq'
 
-/-- **The `𝔽_p`-dimension form of the local Euler characteristic formula.** Equality of the local
-Euler characteristic and the normalized absolute value of the coefficient order implies
-`dim H¹ = dim H⁰ + dim H² + [F : ℚ_p] dim A`. -/
+/-- *The $`\mathbb{F}_p`-dimension form of the local Euler characteristic formula.* Equality of the
+local Euler characteristic and the normalized absolute value of the coefficient order implies
+$`\dim H^1 = \dim H^0 + \dim H^2 + [F : \mathbb{Q}_p] \dim A`. -/
 theorem finrank_continuousCohomology_one_eq_add_of_localEulerCharacteristic_eq_localCardNorm
     (A : GalRep p F) [Finite A.V] [Fact (IsSmoothDiscrete (ZMod p) A)]
     (h : localEulerCharacteristic (Nat.cast_ne_zero.2 (NeZero.ne p)) A = localCardNorm p A) :

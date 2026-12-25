@@ -10,6 +10,8 @@ import TauCeti.NumberTheory.Chebotarev.DegreeOneNormality
 import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.OrderOfConductor
 import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
 
+set_option doc.verso true
+
 /-!
 # Ring class fields of quadratic orders are Galois over the rationals
 
@@ -20,13 +22,14 @@ over the rationals. Every order of a quadratic number field is invariant.
 
 ## Provenance
 
-* Xiangmiao Yin, [ring class field normality](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/ClassField.lean#L114-L122).
-  The argument adapts the order and conjugation invariance in that formalization and
-  detects normality here using residue degrees.
+* Xiangmiao Yin, [ring class field
+  normality](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/ClassField.lean#L114-L122).
+  The argument adapts the order and conjugation invariance in that formalization and detects
+  normality here using residue degrees.
 
 ## References
 
-* David A. Cox, *Primes of the Form x² + ny²*, §9, Lemma 9.3 (normality).
+* David A. Cox, _Primes of the Form x² + ny²_, §9, Lemma 9.3 (normality).
 -/
 
 public section
@@ -86,7 +89,7 @@ theorem isGalois_ringClassField_of_forall_apply_mem_iff [IsGalois ℚ K]
   exact inertiaDeg_eq_one_of_liesOver_same_prime O hO v
     (fun h ↦ hv ((Ideal.span_singleton_le_iff_mem _).mpr h)) P P'
 
-/-- **Cox, Lemma 9.3 (normality).** The ring class field of every order in a quadratic
+/-- *Cox, Lemma 9.3 (normality).* The ring class field of every order in a quadratic
 number field is Galois over the rationals, for every conductor. -/
 theorem isGalois_ringClassField_of_finrank_eq_two (hK : Module.finrank ℚ K = 2) :
     IsGalois ℚ (ringClassField O) := by

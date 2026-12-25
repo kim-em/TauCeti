@@ -8,34 +8,39 @@ module
 public import Mathlib.Algebra.Ring.Subring.Units
 public import TauCeti.NumberTheory.ClassFieldTheory.FiniteCohomology.DegreeTwo
 public import TauCeti.NumberTheory.LocalField.AbsoluteRamificationIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Euler characteristic
 
-For a finite smooth discrete Galois representation `A` over a nonarchimedean local field, this
+For a finite smooth discrete Galois representation $`A` over a nonarchimedean local field, this
 file defines the three-term local Euler characteristic
 
-```text
+```
 χ_F(A) = |H⁰(F, A)| |H²(F, A)| / |H¹(F, A)|.
 ```
 
-Over a finite compatible extension `F` of `ℚ_p` (`TauCeti.FinitePadicExtension`) it also defines
-the normalized absolute value of the order of `A`,
+Over a finite compatible extension $`F` of $`\mathbb{Q}_p` ({name}`TauCeti.FinitePadicExtension`) it
+also defines the normalized absolute value of the order of $`A`,
 
-```text
+```
 φ_F(A) = ‖#A‖_F = |#A|_p ^ [F : ℚ_p] = p ^ (-[F : ℚ_p] v_p(#A)),
 ```
 
-so that Tate's local Euler characteristic formula reads `χ_F = φ_F`.
+so that Tate's local Euler characteristic formula reads $`\chi_F = \varphi_F`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.localEulerCharacteristic`: the positive-rational-valued local Euler
-  characteristic of a finite smooth discrete Galois representation.
-* `TauCeti.ClassFieldTheory.localEulerCharacteristic_congr`: invariance under isomorphism.
-* `TauCeti.ClassFieldTheory.localCardNorm`: the normalized absolute value `φ_F(A)` of the order.
-* `TauCeti.ClassFieldTheory.localCardNorm_congr`: invariance under isomorphism.
-* `TauCeti.ClassFieldTheory.localCardNorm_mul_of_exact`: multiplicativity in short exact sequences.
+* {forward}`TauCeti.ClassFieldTheory.localEulerCharacteristic`: the positive-rational-valued local
+  Euler characteristic of a finite smooth discrete Galois representation.
+* {forward}`TauCeti.ClassFieldTheory.localEulerCharacteristic_congr`: invariance under isomorphism.
+* {forward}`TauCeti.ClassFieldTheory.localCardNorm`: the normalized absolute value $`\varphi_F(A)`
+  of the order.
+* {forward}`TauCeti.ClassFieldTheory.localCardNorm_congr`: invariance under isomorphism.
+* {forward}`TauCeti.ClassFieldTheory.localCardNorm_mul_of_exact`: multiplicativity in short exact
+  sequences.
 -/
 
 public noncomputable section
@@ -51,9 +56,9 @@ section EulerCharacteristic
 variable {F : Type} [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F]
 
-/-- **The three-term local Euler characteristic** of a finite smooth discrete Galois
+/-- *The three-term local Euler characteristic* of a finite smooth discrete Galois
 representation, as a positive rational number:
-`χ_F(A) = |H⁰(F, A)| |H²(F, A)| / |H¹(F, A)|`. -/
+$`\chi_F(A) = |H^0(F, A)| |H^2(F, A)| / |H^1(F, A)|`. -/
 def localEulerCharacteristic (hn : (n : F) ≠ 0) (A : GalRep n F)
     [Finite A.V] [Fact (IsSmoothDiscrete (ZMod n) A)] :
     Units.posSubgroup ℚ := by
@@ -73,7 +78,7 @@ def localEulerCharacteristic (hn : (n : F) ≠ 0) (A : GalRep n F)
     (by exact_mod_cast @Nat.card_pos (continuousCohomology 1 A) inferInstance h₁)
   exact ⟨Units.mk0 q hq.ne', hq⟩
 
-/-- The value of `localEulerCharacteristic` in `ℚ`. -/
+/-- The value of {name}`localEulerCharacteristic` in $`\mathbb{Q}`. -/
 @[simp]
 theorem localEulerCharacteristic_coe (hn : (n : F) ≠ 0) (A : GalRep n F)
     [Finite A.V] [Fact (IsSmoothDiscrete (ZMod n) A)] :
@@ -82,9 +87,9 @@ theorem localEulerCharacteristic_coe (hn : (n : F) ≠ 0) (A : GalRep n F)
         Nat.card (continuousCohomology 1 A) := by
   rfl
 
-/-- **Isomorphism invariance of the local Euler characteristic.** Isomorphic representations have
-the same local Euler characteristic; finiteness and smoothness of `B` follow from those of `A`
-along the isomorphism. -/
+/-- *Isomorphism invariance of the local Euler characteristic.* Isomorphic representations have the
+same local Euler characteristic; finiteness and smoothness of {lean}`B` follow from those of
+{lean}`A` along the isomorphism. -/
 theorem localEulerCharacteristic_congr (hn : (n : F) ≠ 0) {A B : GalRep n F}
     [Finite A.V] [Fact (IsSmoothDiscrete (ZMod n) A)] (e : A ≅ B) :
     haveI : Finite B.V := .of_surjective e.hom.hom fun y ↦ ⟨e.inv.hom y, by simp⟩
@@ -105,23 +110,23 @@ section CardNorm
 variable {F : Type} [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F] (p : ℕ) [Fact p.Prime] [FinitePadicExtension F p]
 
-/-- **The normalized absolute value of the order** of a finite Galois representation over a
-finite compatible extension `F` of `ℚ_p`, as a positive rational number:
-`φ_F(A) = ‖#A‖_F = |#A|_p ^ [F : ℚ_p] = p ^ (-[F : ℚ_p] v_p(#A))`, the right-hand side of Tate's
-local Euler characteristic formula `χ_F(A) = φ_F(A)`. -/
+/-- *The normalized absolute value of the order* of a finite Galois representation over a finite
+compatible extension {lean}`F` of $`\mathbb{Q}_p`, as a positive rational number:
+$`\varphi_F(A) = \|\#A\|_F = |\#A|_p ^ {[F : \mathbb{Q}_p]} = p ^ {-[F : \mathbb{Q}_p] v_p(\#A)}`,
+the right-hand side of Tate's local Euler characteristic formula $`\chi_F(A) = \varphi_F(A)`. -/
 def localCardNorm (A : GalRep n F) [Finite A.V] : Units.posSubgroup ℚ :=
   have hq : 0 < padicNorm p (Nat.card A.V) ^ Module.finrank ℚ_[p] F :=
     pow_pos ((padicNorm.nonneg _).lt_of_ne
       (padicNorm.ne_zero (Nat.cast_ne_zero.2 Nat.card_pos.ne')).symm) _
   ⟨Units.mk0 _ hq.ne', hq⟩
 
-/-- The value of `localCardNorm` in `ℚ`. -/
+/-- The value of {name}`localCardNorm` in $`\mathbb{Q}`. -/
 @[simp]
 theorem localCardNorm_coe (A : GalRep n F) [Finite A.V] :
     ((localCardNorm p A).val : ℚ) = padicNorm p (Nat.card A.V) ^ Module.finrank ℚ_[p] F := by
   rfl
 
-/-- **Isomorphism invariance of `localCardNorm`.** Isomorphic representations have the same
+/-- *Isomorphism invariance of {name}`localCardNorm`.* Isomorphic representations have the same
 order, hence the same normalized absolute value of the order. -/
 theorem localCardNorm_congr {A B : GalRep n F} [Finite A.V] (e : A ≅ B) :
     haveI : Finite B.V := .of_surjective e.hom.hom fun y ↦ ⟨e.inv.hom y, by simp⟩
@@ -131,9 +136,10 @@ theorem localCardNorm_congr {A B : GalRep n F} [Finite A.V] (e : A ≅ B) :
   simp only [localCardNorm_coe,
     Nat.card_congr ((CategoryTheory.forget (GalRep n F)).mapIso e).toEquiv]
 
-/-- **Multiplicativity of `localCardNorm`.** If `0 → A → B → C → 0` is an exact sequence of
-representations with `B` finite, then `φ_F(B) = φ_F(A) φ_F(C)`: the order of `B` is the product
-of the orders of `A` and `C`, and the `p`-adic norm is multiplicative. -/
+/-- *Multiplicativity of {name}`localCardNorm`.* If $`0 \to A \to B \to C \to 0` is an exact
+sequence of representations with {lean}`B` finite, then $`\varphi_F(B) = \varphi_F(A) \varphi_F(C)`:
+the order of {lean}`B` is the product of the orders of {lean}`A` and {lean}`C`, and the
+{lean}`p`-adic norm is multiplicative. -/
 theorem localCardNorm_mul_of_exact {A B C : GalRep n F} [Finite B.V]
     (f : A ⟶ B) (g : B ⟶ C) (hf : Function.Injective f.hom)
     (hfg : Function.Exact f.hom g.hom) (hg : Function.Surjective g.hom) :

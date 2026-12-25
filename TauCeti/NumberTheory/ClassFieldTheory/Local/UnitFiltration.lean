@@ -11,60 +11,77 @@ public import TauCeti.NumberTheory.LocalField.Herbrand.AbsoluteFiltration
 import TauCeti.GroupTheory.Abelianization.Basic
 import TauCeti.NumberTheory.ClassFieldTheory.Local.Conductor.UpperNumbering
 import TauCeti.NumberTheory.LocalField.Herbrand.UpperQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reciprocity on the unit filtration and the upper ramification filtration
 
-Let `K` be a nonarchimedean local field in either characteristic. Local reciprocity identifies the
-filtration of `Kˣ` by higher unit groups `U(K, n)` (`TauCeti.unitFiltration`) with the filtration
-of Galois groups in the upper numbering:
+Let $`K` be a nonarchimedean local field in either characteristic. Local reciprocity identifies the
+filtration of $`K^x` by higher unit groups $`U(K, n)` ({name}`TauCeti.unitFiltration`) with the
+filtration of Galois groups in the upper numbering:
 
-* **Finite level** (`normResidue_map_unitFiltration`): for every finite Galois extension `L/K` of
-  nonarchimedean local fields and every `n : ℕ`, the composite
-  `Kˣ → Kˣ ⧸ N_{L/K}(Lˣ) ≃* Gal(L/K)^ab` maps `U(K, n)` onto the image of the upper ramification
-  group `Gal(L/K)^n` in `Gal(L/K)^ab`. When `L/K` is abelian, pulling back along
-  `Group.Abelianization.of` identifies the image of `U(K, n)` directly with `Gal(L/K)^n`
-  (`comap_abelianization_of_normResidue_map_unitFiltration`).
-* **Maximal abelian extension**
-  (`map_topologicalAbelianizationEquivMaximalAbelianExtension_artinMap_unitFiltration`): reading
-  the absolute local Artin map `artinMap K : Kˣ →* G_K^ab` in `Gal(K^{ab}/K)` through
-  `TauCeti.topologicalAbelianizationEquivMaximalAbelianExtension` maps `U(K, n)` onto the inverse
-  limit of `Gal(M/K)^n` over the finite Galois intermediate fields `M` of `K^{ab}/K`.
-* **Absolute level** (`map_artinMap_unitFiltration_eq_upper`): the image of `U(K, n)` under
-  `artinMap K` is the image of the absolute upper ramification group
-  `TauCeti.localAbsoluteUpperRamificationGroup K n` in `G_K^ab` modulo the closed commutator
-  subgroup of `G_K`. Neither side requires taking a topological closure, because `U(K, n)` and
-  `G_K^n` are compact and their images in the Hausdorff group `G_K^ab` are already closed
-  (`isClosed_map_artinMap_unitFiltration`,
-  `TauCeti.isClosed_map_mk'_localAbsoluteUpperRamificationGroup`).
+* *Finite level*
+  ({forward (full := TauCeti.ClassFieldTheory.normResidue_map_unitFiltration)}`normResidue_map_unitFiltration`):
+  for every finite Galois extension $`L/K` of nonarchimedean local fields and every
+  $`n : \mathbb{N}`, the composite
+  $`K^\times \to K^\times / N_{L/K}(L^\times) \simeq_{*} \operatorname{Gal}(L/K)^{ab}` maps
+  $`U(K, n)` onto the image of the upper ramification group $`\operatorname{Gal}(L/K)^n` in
+  $`\operatorname{Gal}(L/K)^{ab}`. When $`L/K` is abelian, pulling back along
+  {name}`Group.Abelianization.of` identifies the image of $`U(K, n)` directly with
+  $`\operatorname{Gal}(L/K)^n`
+  ({forward (full := TauCeti.ClassFieldTheory.comap_abelianization_of_normResidue_map_unitFiltration)}`comap_abelianization_of_normResidue_map_unitFiltration`).
+* *Maximal abelian extension*
+  ({forward (full := TauCeti.ClassFieldTheory.map_topologicalAbelianizationEquivMaximalAbelianExtension_artinMap_unitFiltration)}`map_topologicalAbelianizationEquivMaximalAbelianExtension_artinMap_unitFiltration`):
+  reading the absolute local Artin map $`\operatorname{artinMap}(K)`, a monoid homomorphism from
+  $`K^\times` to $`G_K^{ab}`, in $`\operatorname{Gal}(K^{ab}/K)` through
+  {name}`TauCeti.topologicalAbelianizationEquivMaximalAbelianExtension` maps $`U(K, n)` onto the
+  inverse limit of $`\operatorname{Gal}(M/K)^n` over the finite Galois intermediate fields $`M` of
+  $`K^{ab}/K`.
+* *Absolute level*
+  ({forward (full := TauCeti.ClassFieldTheory.map_artinMap_unitFiltration_eq_upper)}`map_artinMap_unitFiltration_eq_upper`):
+  the image of $`U(K, n)` under $`\operatorname{artinMap}(K)` is the image of the absolute upper
+  ramification group {name}`TauCeti.localAbsoluteUpperRamificationGroup` of $`K` and $`n` in
+  $`G_K^{ab}` modulo the closed commutator subgroup of $`G_K`. Neither side requires taking a
+  topological closure, because $`U(K, n)` and $`G_K^n` are compact and their images in the Hausdorff
+  group $`G_K^{ab}` are already closed
+  ({forward (full := TauCeti.ClassFieldTheory.isClosed_map_artinMap_unitFiltration)}`isClosed_map_artinMap_unitFiltration`,
+  {name}`TauCeti.isClosed_map_mk'_localAbsoluteUpperRamificationGroup`).
 
-At `n = 0`, `U(K, 0) = 𝒪[K]ˣ` and `G_K^0 = inertiaSubgroup K`, recovering
-`map_artinMap_unitFiltration_zero`.
+At $`n = 0`, $`U(K, 0) = \mathcal{O}[K]^x` and $`G_K^0 = \operatorname{inertiaSubgroup}(K)`,
+recovering
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Local.Unramified")}`TauCeti.ClassFieldTheory.map_artinMap_unitFiltration_zero`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.normResidue_map_unitFiltration`: finite local reciprocity maps `U(K, n)`
-  onto the image of `Gal(L/K)^n` in `Gal(L/K)^ab` for any finite Galois extension `L/K`.
-* `TauCeti.ClassFieldTheory.comap_abelianization_of_normResidue_map_unitFiltration`: when
-  `Gal(L/K)` is commutative, pulling back along `Group.Abelianization.of` recovers `Gal(L/K)^n`.
-* `TauCeti.ClassFieldTheory.normResidue_mk_mem_map_upperRamificationGroup_iff`: the norm residue
-  symbol of `x ∈ Kˣ` lies in the image of `Gal(L/K)^n` exactly when `x ∈ U(K, n) ⊔ N_{L/K}(Lˣ)`.
-* `map_topologicalAbelianizationEquivMaximalAbelianExtension_artinMap_unitFiltration`:
-  in `Gal(K^{ab}/K)`, the Artin image of `U(K, n)` is the intersection of the preimages of
-  `Gal(M/K)^n` over all finite Galois subextensions `M` of `K^{ab}/K`.
-* `TauCeti.ClassFieldTheory.map_artinMap_unitFiltration_eq_upper`: in `G_K^ab`, the Artin image of
-  `U(K, n)` equals the image of `localAbsoluteUpperRamificationGroup K n`.
-* `IntermediateField.map_abelianizationRestrictNormal_map_artinMap_unitFiltration_eq_iInf`:
-  in any abelian intermediate extension, the Artin image of `U(K, n)` is the intersection of the
+* {forward}`TauCeti.ClassFieldTheory.normResidue_map_unitFiltration`: finite local reciprocity maps
+  $`U(K, n)` onto the image of $`\operatorname{Gal}(L/K)^n` in $`\operatorname{Gal}(L/K)^{ab}` for
+  any finite Galois extension $`L/K`.
+* {forward}`TauCeti.ClassFieldTheory.comap_abelianization_of_normResidue_map_unitFiltration`: when
+  $`\operatorname{Gal}(L/K)` is commutative, pulling back along {name}`Group.Abelianization.of`
+  recovers $`\operatorname{Gal}(L/K)^n`.
+* {forward}`TauCeti.ClassFieldTheory.normResidue_mk_mem_map_upperRamificationGroup_iff`: the norm
+  residue symbol of $`x \in K^x` lies in the image of $`\operatorname{Gal}(L/K)^n` exactly when
+  $`x \in U(K, n) \sqcup N_{L/K}(L^x)`.
+* {forward (full := TauCeti.ClassFieldTheory.map_topologicalAbelianizationEquivMaximalAbelianExtension_artinMap_unitFiltration)}`map_topologicalAbelianizationEquivMaximalAbelianExtension_artinMap_unitFiltration`:
+  in $`\operatorname{Gal}(K^{ab}/K)`, the Artin image of $`U(K, n)` is the intersection of the
+  preimages of $`\operatorname{Gal}(M/K)^n` over all finite Galois subextensions $`M` of
+  $`K^{ab}/K`.
+* {forward}`TauCeti.ClassFieldTheory.map_artinMap_unitFiltration_eq_upper`: in $`G_K^{ab}`, the
+  Artin image of $`U(K, n)` equals the image of
+  $`\operatorname{localAbsoluteUpperRamificationGroup}(K, n)`.
+* {forward}`IntermediateField.map_abelianizationRestrictNormal_map_artinMap_unitFiltration_eq_iInf`:
+  in any abelian intermediate extension, the Artin image of $`U(K, n)` is the intersection of the
   pullbacks of the finite upper groups, by absolute reciprocity and
-  `map_restrictNormalHom_localAbsoluteUpperRamificationGroup_eq_iInf`.
-* `TauCeti.ClassFieldTheory.isClosed_map_artinMap_unitFiltration`: the Artin image of `U(K, n)` is a
-  closed subgroup of `G_K^ab`.
+  {name (full := TauCeti.map_restrictNormalHom_localAbsoluteUpperRamificationGroup_eq_iInf)}`map_restrictNormalHom_localAbsoluteUpperRamificationGroup_eq_iInf`.
+* {forward}`TauCeti.ClassFieldTheory.isClosed_map_artinMap_unitFiltration`: the Artin image of
+  $`U(K, n)` is a closed subgroup of $`G_K^{ab}`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter XV, §2, Theorems 1–2 and Corollary 3.
-* J. Neukirch, *Algebraic Number Theory*, Chapter V, §6, Theorem 6.2.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter XV, §2, Theorems 1–2 and Corollary 3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter V, §6, Theorem 6.2.
 -/
 
 public section
@@ -78,9 +95,10 @@ namespace TauCeti.ClassFieldTheory
 
 section Finite
 
-/-- Every subgroup `N` of `Gal(L/K)^ab` cuts out an abelian Galois subextension `F = L^H` (where
-`H = N.comap Group.Abelianization.of`), and `N` contains the norm-residue image of `U(K, n)`
-precisely when `N` contains the image of `Gal(L/K)^n`. -/
+/-- Every subgroup {lean}`N` of $`\operatorname{Gal}(L/K)^{ab}` cuts out an abelian Galois
+subextension $`F = L^H` (where $`H` = {lean}`N.comap Group.Abelianization.of`), and {lean}`N`
+contains the norm-residue image of $`U(K, n)` precisely when {lean}`N` contains the image of
+$`\operatorname{Gal}(L/K)^n`. -/
 private theorem map_normResidue_unitFiltration_le_iff
     (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     (L : Type*) [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -130,11 +148,12 @@ private theorem map_normResidue_unitFiltration_le_iff
     IntermediateField.restrictNormalHom_ker, IntermediateField.fixingSubgroup_fixedField,
     Subgroup.map_le_iff_le_comap]
 
-/-- **The upper-numbering theorem for finite local reciprocity.** For every finite Galois extension
-`L/K` of nonarchimedean local fields and every `n : ℕ`, the reciprocity homomorphism
-`Kˣ → Kˣ ⧸ N_{L/K}(Lˣ) ≃* Gal(L/K)^ab` maps the unit group `U(K, n)` onto the image of the upper
-ramification group `Gal(L/K)^n` in `Gal(L/K)^ab` (Neukirch, *Algebraic Number Theory*, V Theorem
-6.2; Serre, *Local Fields*, XV §2, Theorem 1 and Corollary 3). -/
+/-- *The upper-numbering theorem for finite local reciprocity.* For every finite Galois extension
+$`L/K` of nonarchimedean local fields and every $`n : \mathbb{N}`, the reciprocity homomorphism
+$`K^\times \to K^\times / N_{L/K}(L^\times) \simeq_{*} \operatorname{Gal}(L/K)^{ab}` maps the unit
+group $`U(K, n)` onto the image of the upper ramification group $`\operatorname{Gal}(L/K)^n` in
+$`\operatorname{Gal}(L/K)^{ab}` (Neukirch, _Algebraic Number Theory_, V Theorem 6.2; Serre, _Local
+Fields_, XV §2, Theorem 1 and Corollary 3). -/
 theorem normResidue_map_unitFiltration
     (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     (L : Type*) [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -148,9 +167,9 @@ theorem normResidue_map_unitFiltration
     ((map_normResidue_unitFiltration_le_iff K L n _).1 le_rfl)
 
 open scoped IsMulCommutative in
-/-- **Abelian form of `normResidue_map_unitFiltration`.** When `Gal(L/K)` is commutative, pulling
-back the norm-residue image of `U(K, n)` along the bijection `Group.Abelianization.of` recovers
-`Gal(L/K)^n` itself. -/
+/-- *Abelian form of {name}`normResidue_map_unitFiltration`.* When $`\operatorname{Gal}(L/K)` is
+commutative, pulling back the norm-residue image of $`U(K, n)` along the bijection
+{name}`Group.Abelianization.of` recovers $`\operatorname{Gal}(L/K)^n` itself. -/
 theorem comap_abelianization_of_normResidue_map_unitFiltration
     (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     (L : Type*) [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -164,10 +183,10 @@ theorem comap_abelianization_of_normResidue_map_unitFiltration
   rw [normResidue_map_unitFiltration,
     Subgroup.comap_map_eq_self_of_injective Group.Abelianization.of_injective]
 
-/-- **Elementwise criterion for membership in the abelianized upper ramification group.** For a
-finite Galois extension `L/K` of nonarchimedean local fields, the norm residue symbol of `x ∈ Kˣ`
-lies in the image of `Gal(L/K)^n` in `Gal(L/K)^ab` precisely when `x` lies in
-`U(K, n) ⊔ N_{L/K}(Lˣ)`. -/
+/-- *Elementwise criterion for membership in the abelianized upper ramification group.* For a finite
+Galois extension $`L/K` of nonarchimedean local fields, the norm residue symbol of $`x \in K^x` lies
+in the image of $`\operatorname{Gal}(L/K)^n` in $`\operatorname{Gal}(L/K)^{ab}` precisely when
+{lean}`x` lies in $`U(K, n) \sqcup N_{L/K}(L^x)`. -/
 theorem normResidue_mk_mem_map_upperRamificationGroup_iff
     (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     (L : Type*) [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -217,10 +236,10 @@ private theorem exists_mem_unitFiltration_restrictNormalHom_eq (n : ℕ)
     ((abelianization_of_restrictNormalHom_maximalAbelianExtension_artinMap K
       M.toIntermediateField u).trans hu_eq)⟩
 
-/-- **Unit-filtration reciprocity on the maximal abelian extension.** Reading `artinMap K` in
-`Gal(K^{ab}/K)` via `topologicalAbelianizationEquivMaximalAbelianExtension` maps `U(K, n)` onto the
-intersection of the preimages of `Gal(M/K)^n` over all finite Galois intermediate fields `M` of
-`K^{ab}/K`. -/
+/-- *Unit-filtration reciprocity on the maximal abelian extension.* Reading {lean}`artinMap K` in
+$`\operatorname{Gal}(K^{ab}/K)` via {name}`topologicalAbelianizationEquivMaximalAbelianExtension`
+maps $`U(K, n)` onto the intersection of the preimages of $`\operatorname{Gal}(M/K)^n` over all
+finite Galois intermediate fields $`M` of $`K^{ab}/K`. -/
 theorem map_topologicalAbelianizationEquivMaximalAbelianExtension_artinMap_unitFiltration
     (n : ℕ) :
     ((unitFiltration K n).map (artinMap K)).map
@@ -278,10 +297,11 @@ theorem map_topologicalAbelianizationEquivMaximalAbelianExtension_artinMap_unitF
       (Set.mem_singleton_iff.1 (Set.mem_iInter.1 hu M))
     simpa only [AlgEquiv.restrictNormalHom_apply, AlgEquiv.restrictNormal_commutes] using hM
 
-/-- **Absolute unit-filtration reciprocity.** For a nonarchimedean local field `K` in either
-characteristic and every `n : ℕ`, the image of `U(K, n)` under `artinMap K` equals the image of
-`localAbsoluteUpperRamificationGroup K n` in `G_K^ab` modulo the closed commutator subgroup of
-`G_K` (Serre, *Local Fields*, XV §2, Theorem 2 and Corollary 3 to Theorem 1). -/
+/-- *Absolute unit-filtration reciprocity.* For a nonarchimedean local field {lean}`K` in either
+characteristic and every $`n : \mathbb{N}`, the image of $`U(K, n)` under {lean}`artinMap K` equals
+the image of $`\operatorname{localAbsoluteUpperRamificationGroup}(K, n)` in $`G_K^{ab}` modulo the
+closed commutator subgroup of $`G_K` (Serre, _Local Fields_, XV §2, Theorem 2 and Corollary 3 to
+Theorem 1). -/
 theorem map_artinMap_unitFiltration_eq_upper (n : ℕ) :
     (unitFiltration K n).map (artinMap K) =
       (localAbsoluteUpperRamificationGroup K ⟨n, Nat.cast_mem_ramificationIndexDomain n⟩).map
@@ -314,9 +334,9 @@ theorem map_artinMap_unitFiltration_eq_upper (n : ℕ) :
     n).trans hrhs.symm
 
 variable {K} in
-/-- For an abelian intermediate extension `E/K`, possibly infinite, the Artin image of
-`U(K, n)` in `Gal(E/K)` is the intersection of the pullbacks of `Gal(M/K)^n` over all finite
-Galois subextensions `M/K` of `E/K` (Serre, *Local Fields*, Chapter XV, §2). -/
+/-- For an abelian intermediate extension $`E/K`, possibly infinite, the Artin image of $`U(K, n)`
+in $`\operatorname{Gal}(E/K)` is the intersection of the pullbacks of $`\operatorname{Gal}(M/K)^n`
+over all finite Galois subextensions $`M/K` of $`E/K` (Serre, _Local Fields_, Chapter XV, §2). -/
 theorem
     _root_.IntermediateField.map_abelianizationRestrictNormal_map_artinMap_unitFiltration_eq_iInf
     (E : IntermediateField K (AlgebraicClosure K)) [IsAbelianGalois K E] (n : ℕ) :
@@ -331,9 +351,9 @@ theorem
     E.abelianizationRestrictNormal_comp_quotientMk).trans
     (map_restrictNormalHom_localAbsoluteUpperRamificationGroup_eq_iInf E _)
 
-/-- The image of `U(K, n)` under the absolute local Artin map is a closed subgroup of `G_K^ab`,
-since it equals the image of the closed subgroup `localAbsoluteUpperRamificationGroup K n` of the
-compact group `G_K`. -/
+/-- The image of $`U(K, n)` under the absolute local Artin map is a closed subgroup of $`G_K^{ab}`,
+since it equals the image of the closed subgroup
+$`\operatorname{localAbsoluteUpperRamificationGroup}(K, n)` of the compact group $`G_K`. -/
 theorem isClosed_map_artinMap_unitFiltration (n : ℕ) :
     IsClosed
       (((unitFiltration K n).map (artinMap K) :

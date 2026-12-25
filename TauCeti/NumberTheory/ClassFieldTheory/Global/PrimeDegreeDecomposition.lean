@@ -10,44 +10,51 @@ public import TauCeti.NumberTheory.ClassFieldTheory.ClassField
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import TauCeti.NumberTheory.ClassFieldTheory.Global.FrobeniusGeneration
 import TauCeti.NumberTheory.NumberField.LocalGlobal.AbsoluteGaloisGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A place of full local degree in a prime-degree Galois extension
 
-Let `E/F` be a Galois extension of number fields of prime degree. Some finite place `w` of `E`
-has nontrivial decomposition group: otherwise `E/F` would split completely at every finite place,
-and the first fundamental inequality would force `E = F`. Since `Gal(E/F)` has prime order, that
-nontrivial decomposition group is the whole Galois group. The identification of a decomposition
-group with the Galois group of the corresponding completion then shows that, for `F` an extension
-of a number field `K` and `E` embedded in `Kˢ`, every element of `Gal(E/F)` is the action on `E` of
-the image of an element of the absolute Galois group of some completion `K_v`.
+Let $`E/F` be a Galois extension of number fields of prime degree. Some finite place $`w` of $`E`
+has nontrivial decomposition group: otherwise $`E/F` would split completely at every finite place,
+and the first fundamental inequality would force $`E = F`. Since $`\operatorname{Gal}(E/F)` has
+prime order, that nontrivial decomposition group is the whole Galois group. The identification of a
+decomposition group with the Galois group of the corresponding completion then shows that, for $`F`
+an extension of a number field $`K` and $`E` embedded in $`K^s`, every element of
+$`\operatorname{Gal}(E/F)` is the action on $`E` of the image of an element of the absolute Galois
+group of some completion $`K_v`.
 
-Read on the absolute Galois group `G_K`, this applies to the finite normal layers `V ◁ U` of prime
-degree: with `F` and `E` the fixed fields of `U` and `V`, it produces an embedding of separable
-closures `τ : Kˢ → K_vˢ` for which the decomposition map `φ_τ⁻¹(U) → U ⧸ V` is onto. When `U` is
-the whole of `G_K` this is the quotient `G_{K_v} → G_K ⧸ V`. This is the local-degree input used to
-construct prescribed idele-layer invariants in prime-degree layers.
+Read on the absolute Galois group $`G_K`, this applies to the finite normal layers
+$`V \triangleleft U` of prime degree: with $`F` and $`E` the fixed fields of $`U` and $`V`, it
+produces an embedding of separable closures $`\tau : K^s \to K_v^s` for which the decomposition map
+$`\varphi_{\tau}^{-1}(U) \to U / V` is onto. When $`U` is the whole of $`G_K` this is the quotient
+$`G_{K_v} \to G_K / V`. This is the local-degree input used to construct prescribed idele-layer
+invariants in prime-degree layers.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.exists_stabilizer_eq_top_of_finrank_prime`: a prime-degree Galois
-  extension of number fields has a finite place whose decomposition group is the whole Galois group.
-* `AlgHom.exists_absoluteGaloisGroupMap_apply_eq_of_finrank_prime`: for a prime-degree Galois
-  extension `E/F` of extensions of `K` and an embedding `ι : E → Kˢ`, some local absolute Galois
-  group `G_{K_v}` realizes every element of `Gal(E/F)` on `ι(E)`.
-* `IntermediateField.exists_surjective_restrictNormalHom_absoluteGaloisGroupMap_of_finrank_prime`:
-  a prime-degree finite Galois subextension of `Kˢ/K` has a finite place whose local absolute
+* {forward}`TauCeti.ClassFieldTheory.exists_stabilizer_eq_top_of_finrank_prime`: a prime-degree
+  Galois extension of number fields has a finite place whose decomposition group is the whole Galois
+  group.
+* {forward}`AlgHom.exists_absoluteGaloisGroupMap_apply_eq_of_finrank_prime`: for a prime-degree
+  Galois extension $`E/F` of extensions of $`K` and an embedding $`\iota : E \to K^s`, some local
+  absolute Galois group $`G_{K_v}` realizes every element of $`\operatorname{Gal}(E/F)` on
+  $`\iota(E)`.
+* {forward}`IntermediateField.exists_surjective_restrictNormalHom_absoluteGaloisGroupMap_of_finrank_prime`:
+  a prime-degree finite Galois subextension of $`K^s/K` has a finite place whose local absolute
   Galois group restricts onto its Galois group.
-* `OpenNormalSubgroup.exists_surjective_quotient_absoluteGaloisGroupMap_of_degree_prime`:
+* {forward}`OpenNormalSubgroup.exists_surjective_quotient_absoluteGaloisGroupMap_of_degree_prime`:
   the corresponding statement for the quotient attached to a prime-degree open normal layer.
-* `TauCeti.ClassFieldTheory.NormalLayer.exists_surjective_absoluteGaloisGroupMap_of_degree_prime`:
-  for every finite normal layer `V ◁ U` of `G_K` of prime degree, some decomposition map
-  `φ_τ⁻¹(U) → U ⧸ V` is onto.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.exists_surjective_absoluteGaloisGroupMap_of_degree_prime`:
+  for every finite normal layer $`V \triangleleft U` of $`G_K` of prime degree, some decomposition
+  map $`\varphi_{\tau}^{-1}(U) \to U / V` is onto.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, Propositions 4.6 and 4.7.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §9.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, Propositions 4.6 and 4.7.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §9.
 -/
 
 public section
@@ -63,10 +70,11 @@ namespace TauCeti.ClassFieldTheory
 
 variable {L : Type} [Field L] [NumberField L] [Algebra K L]
 
-/-- **A prime-degree Galois extension has a prime with full decomposition group.** If `L/K` is a
-Galois extension of number fields of prime degree, then some finite place `w` of `L` has
-decomposition group all of `Gal(L/K)`. Otherwise every decomposition group would be trivial, as
-`Gal(L/K)` has prime order, and `finrank_eq_one_of_stabilizer_eq_bot` would force `L = K`. -/
+/-- *A prime-degree Galois extension has a prime with full decomposition group.* If $`L/K` is a
+Galois extension of number fields of prime degree, then some finite place $`w` of {lean}`L` has
+decomposition group all of $`\operatorname{Gal}(L/K)`. Otherwise every decomposition group would be
+trivial, as $`\operatorname{Gal}(L/K)` has prime order, and
+{name}`finrank_eq_one_of_stabilizer_eq_bot` would force $`L = K`. -/
 theorem exists_stabilizer_eq_top_of_finrank_prime [IsGalois K L]
     (hL : (Module.finrank K L).Prime) :
     ∃ (v : HeightOneSpectrum (𝓞 K))
@@ -95,11 +103,12 @@ namespace AlgHom
 
 open TauCeti TauCeti.ClassFieldTheory
 
-/-- **A prime-degree Galois extension is realized by a local absolute Galois group.** Let `F` be a
-number field over `K`, `E/F` a Galois extension of number fields of prime degree, and
-`ι : E →ₐ[K] Kˢ` an embedding into the separable closure of `K`. Then for some finite place `v`
-of `K` and some embedding `τ : Kˢ → K_vˢ`, every `σ ∈ Gal(E/F)` acts on `ι(E)` as the image under
-`absoluteGaloisGroupMap τ` of some element of `G_{K_v}`. -/
+/-- *A prime-degree Galois extension is realized by a local absolute Galois group.* Let {lean}`F` be
+a number field over {lean}`K`, $`E/F` a Galois extension of number fields of prime degree, and
+$`\iota`, a $`K`-algebra homomorphism from $`E` to $`K^s`, an embedding into the separable closure
+of {lean}`K`. Then for some finite place $`v` of {lean}`K` and some embedding
+$`\tau : K^s \to K_v^s`, every $`\sigma \in \operatorname{Gal}(E/F)` acts on $`\iota(E)` as the
+image under $`\operatorname{absoluteGaloisGroupMap}(\tau)` of some element of $`G_{K_v}`. -/
 theorem exists_absoluteGaloisGroupMap_apply_eq_of_finrank_prime {F E : Type} [Field F]
     [NumberField F] [Field E] [NumberField E] [Algebra K F] [Algebra K E] [Algebra F E]
     [IsScalarTower K F E] [IsGalois F E] (ι : E →ₐ[K] SeparableClosure K)
@@ -120,10 +129,10 @@ namespace IntermediateField
 
 open TauCeti
 
-/-- **A prime-degree Galois extension has a place of full local degree.** If `L/K` is a finite
-Galois subextension of the separable closure and `[L : K]` is prime, then at some finite place
-`v` the map from `G_{K_v}` to `Gal(L/K)`, obtained by an embedding `Kˢ → K_vˢ` and
-restriction to `L`, is surjective. -/
+/-- *A prime-degree Galois extension has a place of full local degree.* If $`L/K` is a finite Galois
+subextension of the separable closure and $`[L : K]` is prime, then at some finite place $`v` the
+map from $`G_{K_v}` to $`\operatorname{Gal}(L/K)`, obtained by an embedding $`K^s \to K_v^s` and
+restriction to {lean}`L`, is surjective. -/
 theorem exists_surjective_restrictNormalHom_absoluteGaloisGroupMap_of_finrank_prime
     (L : IntermediateField K (SeparableClosure K)) [FiniteDimensional K L] [IsGalois K L]
     (hL : (Module.finrank K L).Prime) :
@@ -142,9 +151,9 @@ namespace OpenNormalSubgroup
 
 open TauCeti TauCeti.ClassFieldTheory
 
-/-- **A prime-degree layer has a surjective decomposition map at some finite place.** Let `V` be
-an open normal subgroup of `G_K` whose layer has prime degree. There are a finite place `v` and an
-embedding `τ : Kˢ → K_vˢ` for which the induced map `G_{K_v} → G_K / V` is onto. -/
+/-- *A prime-degree layer has a surjective decomposition map at some finite place.* Let {lean}`V` be
+an open normal subgroup of $`G_K` whose layer has prime degree. There are a finite place $`v` and an
+embedding $`\tau : K^s \to K_v^s` for which the induced map $`G_{K_v} \to G_K / V` is onto. -/
 theorem exists_surjective_quotient_absoluteGaloisGroupMap_of_degree_prime
     (V : OpenNormalSubgroup (AbsoluteGaloisGroup K))
     (hV : (NormalLayer.ofOpenNormal V).degree.Prime) :
@@ -179,10 +188,11 @@ namespace TauCeti.ClassFieldTheory.NormalLayer
 
 open TauCeti _root_.IntermediateField
 
-/-- **A prime-degree layer has a surjective decomposition map at some finite place.** Let
-`V ◁ U` be a finite normal layer of `G_K` of prime degree. There are a finite place `v` of `K` and
-an embedding `τ : Kˢ → K_vˢ` for which the decomposition map `φ_τ⁻¹(U) → U ⧸ V`, induced by
-`absoluteGaloisGroupMap τ : G_{K_v} → G_K`, is onto. -/
+/-- *A prime-degree layer has a surjective decomposition map at some finite place.* Let
+$`V \triangleleft U` be a finite normal layer of $`G_K` of prime degree. There are a finite place
+$`v` of {lean}`K` and an embedding $`\tau : K^s \to K_v^s` for which the decomposition map
+$`\varphi_{\tau}^{-1}(U) \to U / V`, induced by
+$`\operatorname{absoluteGaloisGroupMap}(\tau) : G_{K_v} \to G_K`, is onto. -/
 theorem exists_surjective_absoluteGaloisGroupMap_of_degree_prime
     (L : NormalLayer (AbsoluteGaloisGroup K)) (hL : L.degree.Prime) :
     ∃ (v : HeightOneSpectrum (𝓞 K))

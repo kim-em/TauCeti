@@ -15,47 +15,53 @@ public import TauCeti.NumberTheory.LocalField.UnitFiltration.HerbrandQuotient
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Defs
 import TauCeti.FieldTheory.Kummer.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local second-cohomology bound
 
-For a cyclic extension `L/K` of nonarchimedean local fields, Hilbert 90 and two-periodicity
-identify the order of `H²(Gal(L/K), Lˣ)` with the Herbrand quotient of `Lˣ`, and the equivariant
-valuation sequence gives `h(Lˣ) = [L : K] · h(U_L)`. Since the valuation-zero units have Herbrand
-quotient `h(U_L) = 1` (`TauCeti.TateCohomology.herbrandQuotient_unitFiltration_zero`), this gives
+For a cyclic extension $`L/K` of nonarchimedean local fields, Hilbert 90 and two-periodicity
+identify the order of $`H^2(\operatorname{Gal}(L/K), L^x)` with the Herbrand quotient of $`L^x`, and
+the equivariant valuation sequence gives $`h(L^x) = [L : K] \cdot h(U_L)`. Since the valuation-zero
+units have Herbrand quotient $`h(U_L) = 1`
+({name}`TauCeti.TateCohomology.herbrandQuotient_unitFiltration_zero`), this gives
 
-`#H²(Gal(L/K), Lˣ) = [L : K]`.
+$`\#H^2(\operatorname{Gal}(L/K), L^x) = [L : K]`.
 
-Since two-periodicity also identifies `H²(Gal(L/K), Lˣ)` with the norm quotient
-`Kˣ / N_{L/K}(Lˣ)` (`TauCeti.cyclicNormQuotientEquiv`), this is the cyclic norm index
-`[Kˣ : N_{L/K}(Lˣ)] = [L : K]`. It is a Herbrand-quotient computation and uses no reciprocity. In
-particular, when `K` contains a primitive `n`-th root of unity and a finite extension `L/K`
-containing an `n`-th root of `b ∈ Kˣ` has full norm group `N_{L/K}(Lˣ) = Kˣ`, the cyclic radical
-subextension `K(ⁿ√b)/K` also has norm index `1`, hence degree `1`, so `b ∈ (Kˣ)ⁿ`
-(`IsPrimitiveRoot.mem_powerSubgroup_of_normGroup_eq_top`).
+Since two-periodicity also identifies $`H^2(\operatorname{Gal}(L/K), L^x)` with the norm quotient
+$`K^x / N_{L/K}(L^x)` ({name}`TauCeti.cyclicNormQuotientEquiv`), this is the cyclic norm index
+$`[K^x : N_{L/K}(L^x)] = [L : K]`. It is a Herbrand-quotient computation and uses no reciprocity. In
+particular, when $`K` contains a primitive $`n`-th root of unity and a finite extension $`L/K`
+containing an $`n`-th root of $`b \in K^x` has full norm group $`N_{L/K}(L^x) = K^x`, the cyclic
+radical subextension $`K(\sqrt[n]{b})/K` also has norm index $`1`, hence degree $`1`, so
+$`b \in (K^x)^n` ({forward}`IsPrimitiveRoot.mem_powerSubgroup_of_normGroup_eq_top`).
 
-For a general finite Galois extension, the local Galois group is solvable, and the
-field-theoretic solvable reduction propagates the prime-degree cyclic case to the bound
-`#H²(Gal(L/K), Lˣ) ∣ [L : K]`. This bounds the relative Brauer group of a finite Galois layer;
-compared with the unramified layer of the same degree, it shows that every local Brauer class is
-split by an unramified extension.
+For a general finite Galois extension, the local Galois group is solvable, and the field-theoretic
+solvable reduction propagates the prime-degree cyclic case to the bound
+$`\#H^2(\operatorname{Gal}(L/K), L^x) \mid [L : K]`. This bounds the relative Brauer group of a
+finite Galois layer; compared with the unramified layer of the same degree, it shows that every
+local Brauer class is split by an unramified extension.
 
 ## Main results
 
-* `TauCeti.natCard_H2_units_eq_finrank`: `#H²(Gal(L/K), Lˣ) = [L : K]` for cyclic `L/K`.
-* `TauCeti.index_normGroup_of_isCyclic`: `[Kˣ : N_{L/K}(Lˣ)] = [L : K]` for cyclic `L/K`.
-* `IsPrimitiveRoot.mem_powerSubgroup_of_normGroup_eq_top`: if `K` contains a primitive `n`-th root
-  of unity and a finite extension `L/K` containing an `n`-th root of `b ∈ Kˣ` has
-  `normGroup K L = ⊤`, then `b ∈ (Kˣ)ⁿ`.
-* `TauCeti.natCard_H2_units_dvd_finrank`: `#H²(Gal(L/K), Lˣ) ∣ [L : K]` for every finite Galois
-  `L/K`.
+* {forward}`TauCeti.natCard_H2_units_eq_finrank`: $`\#H^2(\operatorname{Gal}(L/K), L^x) = [L : K]`
+  for cyclic $`L/K`.
+* {forward}`TauCeti.index_normGroup_of_isCyclic`: $`[K^x : N_{L/K}(L^x)] = [L : K]` for cyclic
+  $`L/K`.
+* {forward}`IsPrimitiveRoot.mem_powerSubgroup_of_normGroup_eq_top`: if $`K` contains a primitive
+  $`n`-th root of unity and a finite extension $`L/K` containing an $`n`-th root of $`b \in K^x` has
+  $`\operatorname{normGroup}(K, L) = \top`, then $`b \in (K^x)^n`.
+* {forward}`TauCeti.natCard_H2_units_dvd_finrank`:
+  $`\#H^2(\operatorname{Gal}(L/K), L^x) \mid [L : K]` for every finite Galois $`L/K`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter IX,
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer (1979), Chapter IX,
   §3, Chapter XIII, §1, and Chapter XIV, §2.
-* J.-P. Serre, *Local class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VI, §1.
+* J.-P. Serre, _Local class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public noncomputable section
@@ -69,16 +75,16 @@ variable (K L : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Module.Finite K L]
   [IsGalois K L]
 
-/-- **The local `H²` of a cyclic extension.** For a cyclic extension `L/K` of nonarchimedean
-local fields, `H²(Gal(L/K), Lˣ)` has order `[L : K]`. -/
+/-- *The local $`H^2` of a cyclic extension.* For a cyclic extension $`L/K` of nonarchimedean
+local fields, $`H^2(\operatorname{Gal}(L/K), L^x)` has order $`[L : K]`. -/
 theorem natCard_H2_units_eq_finrank [IsCyclic (L ≃ₐ[K] L)] :
     Nat.card (groupCohomology (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ) 2) = finrank K L := by
   have h := natCard_H2_units_eq_herbrandQuotient (K := K) (L := L)
   rw [herbrandQuotient_units_eq_finrank] at h
   exact_mod_cast h
 
-/-- **The cyclic norm index.** For a cyclic extension `L/K` of nonarchimedean local fields, the
-norm group `N_{L/K}(Lˣ)` has index `[L : K]` in `Kˣ`. -/
+/-- *The cyclic norm index.* For a cyclic extension $`L/K` of nonarchimedean local fields, the
+norm group $`N_{L/K}(L^x)` has index $`[L : K]` in $`K^x`. -/
 theorem index_normGroup_of_isCyclic [IsCyclic (L ≃ₐ[K] L)] :
     (normGroup K L).index = finrank K L := by
   obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := L ≃ₐ[K] L)
@@ -87,9 +93,10 @@ theorem index_normGroup_of_isCyclic [IsCyclic (L ≃ₐ[K] L)] :
 
 omit [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
   [ValuativeExtension K L] in
-/-- **The local `H²` bound.** For a finite Galois extension `L/K` of nonarchimedean local fields,
-the order of `H²(Gal(L/K), Lˣ)` divides `[L : K]`. The statement involves only the field structure
-of `L` (a finite Galois extension of `K`); no valuation or topology on `L` is assumed. -/
+/-- *The local $`H^2` bound.* For a finite Galois extension $`L/K` of nonarchimedean local fields,
+the order of $`H^2(\operatorname{Gal}(L/K), L^x)` divides $`[L : K]`. The statement involves only
+the field structure of {lean}`L` (a finite Galois extension of {lean}`K`); no valuation or topology
+on {lean}`L` is assumed. -/
 theorem natCard_H2_units_dvd_finrank :
     Nat.card (groupCohomology (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ) 2) ∣
       finrank K L := by
@@ -115,9 +122,10 @@ end TauCeti
 
 namespace IsPrimitiveRoot
 
-/-- **Serre's radical norm-top criterion.** Let `K` be a nonarchimedean local field containing a
-primitive `n`-th root of unity `ζ`. If a finite extension `L/K` contains an `n`-th root `s` of
-`b ∈ Kˣ` (`sⁿ = b`) and has full norm subgroup `N_{L/K}(Lˣ) = Kˣ`, then `b ∈ (Kˣ)ⁿ`. -/
+/-- *Serre's radical norm-top criterion.* Let {lean}`K` be a nonarchimedean local field containing a
+primitive {lean}`n`-th root of unity {lean}`ζ`. If a finite extension $`L/K` contains an
+{lean}`n`-th root {lean}`s` of $`b \in K^x` ($`s^n = b`) and has full norm subgroup
+$`N_{L/K}(L^x) = K^x`, then $`b \in (K^x)^n`. -/
 theorem mem_powerSubgroup_of_normGroup_eq_top {K : Type} [Field K] [ValuativeRel K]
     [TopologicalSpace K] [IsNonarchimedeanLocalField K] {L : Type*} [Field L] [Algebra K L]
     [FiniteDimensional K L] {n : ℕ} {ζ : K} (hζ : IsPrimitiveRoot ζ n) {b : Kˣ} {s : L}

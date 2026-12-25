@@ -11,36 +11,43 @@ import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values
 import TauCeti.NumberTheory.NumberField.Embeddings
 import TauCeti.NumberTheory.NumberField.Global.RayClass.ImaginaryQuadratic
 import TauCeti.NumberTheory.NumberField.Quadratic.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ray class field degrees for imaginary quadratic fields
 
-Let `K` be an imaginary quadratic field (`[IsTotallyComplex K]`, `finrank ℚ K = 2`) of discriminant
-`D = NumberField.discr K`, and let `Modulus.spanNat K N` denote the purely finite modulus `(N)` for
-`N ≠ 0`. Combining the relative ray-class reciprocity of
-`TauCeti.NumberTheory.ClassFieldTheory.ClassFields.Tower`, the unit-congruence indices of
-`TauCeti.NumberTheory.NumberField.Global.RayClass.ImaginaryQuadratic`, and the residue-unit
-counts of `TauCeti.NumberTheory.NumberField.Quadratic.ResidueUnits` yields the closed ray class
-field degree dictionary over `hilbertClassField K` (for the multiplication-matrix Galois actions,
-see `TauCeti.NumberTheory.ClassFieldTheory.ClassFields.MatrixReciprocity.Basic`, `LevelTwo`, and
-`LevelThree`):
+Let $`K` be an imaginary quadratic field ({name}`NumberField.IsTotallyComplex` $`K`,
+$`\operatorname{finrank}(\mathbb{Q}, K) = 2`) of discriminant $`D` equal to
+{name}`NumberField.discr` $`K`, and let {name}`TauCeti.GlobalNumberFields.Modulus.spanNat` $`K` $`N`
+denote the purely finite modulus $`(N)` for $`N \ne 0`. Combining the relative ray-class reciprocity
+of {module}`TauCeti.NumberTheory.ClassFieldTheory.ClassFields.Tower`, the unit-congruence indices of
+{module}`TauCeti.NumberTheory.NumberField.Global.RayClass.ImaginaryQuadratic`, and the residue-unit
+counts of {module}`TauCeti.NumberTheory.NumberField.Quadratic.ResidueUnits` yields the closed ray
+class field degree dictionary over $`\operatorname{hilbertClassField}(K)` (for the
+multiplication-matrix Galois actions, see
+{module -checked}`TauCeti.NumberTheory.ClassFieldTheory.ClassFields.MatrixReciprocity.Basic`,
+{module -checked}`TauCeti.NumberTheory.ClassFieldTheory.ClassFields.MatrixReciprocity.LevelTwo`, and
+{module -checked}`TauCeti.NumberTheory.ClassFieldTheory.ClassFields.MatrixReciprocity.LevelThree`):
 
-* `[K_(N) : H_K] * #(𝓞 K)ˣ = #(𝓞 K ⧸ (N))ˣ` for every `3 ≤ N`
-  (`finrank_hilbertClassField_rayClassField_spanNat_mul_card_units`).
-* Closed values of `[K_(N) : H_K]` at levels `2`, `3`, `6`, and `8` for all imaginary quadratic
-  fields — including `D = -4` and `D = -3`, where `[K_(2) : H_K] = 1` despite
-  `#(𝓞 K ⧸ (2))ˣ > 1`.
-* Unconditional relative tower degrees `[K_(6) : K_(2)] = (3 - χ_D(3)).toNat` and
-  `[K_(8) : K_(2)] = 8`, valid uniformly for every imaginary quadratic discriminant `D`.
+* $`[K_N : H_K] \cdot \#(\mathcal{O}_K)^\times = \#(\mathcal{O}_K / (N))^\times` for every
+  $`3 \le N`
+  ({forward (full := TauCeti.ClassFieldTheory.finrank_hilbertClassField_rayClassField_spanNat_mul_card_units)}`finrank_hilbertClassField_rayClassField_spanNat_mul_card_units`).
+* Closed values of $`[K_N : H_K]` at levels $`2`, $`3`, $`6`, and $`8` for all imaginary quadratic
+  fields — including $`D = -4` and $`D = -3`, where $`[K_2 : H_K] = 1` despite
+  $`\#(\mathcal{O}_K / (2))^\times > 1`.
+* Unconditional relative tower degrees $`[K_6 : K_2] = \operatorname{toNat}(3 - \chi_D(3))` and
+  $`[K_8 : K_2] = 8`, valid uniformly for every imaginary quadratic discriminant $`D`.
 
 The relative degree formulas hold for any module structure of the upper field over the lower
 one. In particular, the degrees do not depend on the choice of embedding.
 
 ## References
 
-* D. H. Shin, *Generation of class fields by Siegel–Ramachandra invariants*, §§2, 4.
-* D. A. Cox, *Primes of the Form x² + ny²*, §§9, 11.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §§1, 6.
+* D. H. Shin, _Generation of class fields by Siegel–Ramachandra invariants_, §§2, 4.
+* D. A. Cox, _Primes of the Form x² + ny²_, §§9, 11.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §§1, 6.
 -/
 
 public noncomputable section
@@ -63,9 +70,10 @@ section Degrees
 
 variable [IsTotallyComplex K]
 
-/-- **General relative degree relation at level `N ≥ 3` for imaginary quadratic fields**:
-`[K_(N) : H_K] * #(𝓞 K)ˣ = #(𝓞 K ⧸ (N))ˣ`, with `#(𝓞 K)ˣ` given by
-`TauCeti.NumberField.Units.card_units_of_isTotallyComplex_of_discr`. -/
+/-- *General relative degree relation at level $`N \ge 3` for imaginary quadratic fields*:
+$`[K_N : H_K] \cdot \#(\mathcal{O}_K)^\times = \#(\mathcal{O}_K / (N))^\times`, with
+{lean}`Nat.card (𝓞 K)ˣ` given by
+{name}`TauCeti.NumberField.Units.card_units_of_isTotallyComplex_of_discr`. -/
 theorem finrank_hilbertClassField_rayClassField_spanNat_mul_card_units
     (hK : finrank ℚ K = 2) {N : ℕ} [NeZero N] (hN : 3 ≤ N)
     [Module (hilbertClassField K) (rayClassField (Modulus.spanNat K N))] :
@@ -78,8 +86,8 @@ theorem finrank_hilbertClassField_rayClassField_spanNat_mul_card_units
     ← TauCeti.NumberField.Units.card_units_of_isTotallyComplex_of_discr hK] at hrel
   exact hrel
 
-/-- Integer-cast form of `finrank_hilbertClassField_rayClassField_spanNat_mul_card_units` with
-`#(𝓞 K)ˣ` evaluated by discriminant. -/
+/-- Integer-cast form of {name}`finrank_hilbertClassField_rayClassField_spanNat_mul_card_units` with
+{lean}`Nat.card (𝓞 K)ˣ` evaluated by discriminant. -/
 private theorem intCast_finrank_hilbertClassField_rayClassField_spanNat_mul_card_units
     (hK : finrank ℚ K = 2) {N : ℕ} [NeZero N] (hN : 3 ≤ N)
     [Module (hilbertClassField K) (rayClassField (Modulus.spanNat K N))] :
@@ -92,8 +100,8 @@ private theorem intCast_finrank_hilbertClassField_rayClassField_spanNat_mul_card
   simpa using h
 
 omit [IsTotallyComplex K] in
-/-- Case split on `discr K ∈ {-4, -3}` together with the values of `χ_D(2)` and `χ_D(3)`
-(and the uniform bound `χ_D(2), χ_D(3) ≤ 1` away from `-4` and `-3`). -/
+/-- Case split on {lean}`discr K ∈ ({-4, -3} : Set ℤ)` together with the values of $`\chi_D(2)` and
+$`\chi_D(3)` (and the uniform bound $`\chi_D(2), \chi_D(3) \le 1` away from $`-4` and $`-3`). -/
 private theorem discr_cases_char_two_three (hK : finrank ℚ K = 2) :
     (discr K = -4 ∧
       fundamentalDiscriminantChar (discr K) (@isFundamentalDiscr_discr K _ _ ⟨hK⟩) 2 = 0 ∧
@@ -116,9 +124,10 @@ private theorem discr_cases_char_two_three (hK : finrank ℚ K = 2) :
   · exact Or.inr (Or.inr ⟨h4, h3, fundamentalDiscriminantChar_le_one hD' 2,
       fundamentalDiscriminantChar_le_one hD' 3⟩)
 
-/-- **Degree of `K_(2)` over the Hilbert class field**: `1` at `D = -4` and `D = -3` (where the
-fourth or sixth roots of unity surject onto `(𝓞 K ⧸ (2))ˣ`), and `(2 - χ_D(2)).toNat` (`1`, `2`,
-or `3` according as `2` splits, ramifies, or is inert) for `D < -4`. -/
+/-- *Degree of $`K_2` over the Hilbert class field*: $`1` at $`D = -4` and $`D = -3` (where the
+fourth or sixth roots of unity surject onto $`(\mathcal{O} K / (2))^x`), and
+$`\operatorname{toNat}(2 - \chi_D(2))` ($`1`, $`2`, or $`3` according as $`2` splits, ramifies, or
+is inert) for $`D < -4`. -/
 theorem finrank_hilbertClassField_rayClassField_two (hK : finrank ℚ K = 2)
     [Module (hilbertClassField K) (rayClassField (Modulus.spanNat K 2))] :
     Module.finrank (hilbertClassField K) (rayClassField (Modulus.spanNat K 2)) =
@@ -135,9 +144,9 @@ theorem finrank_hilbertClassField_rayClassField_two (hK : finrank ℚ K = 2)
   · simp [hD, hc2] at hrel ⊢; omega
   · simp [h4, h3] at hrel ⊢; omega
 
-/-- **Degree of `K_(3)` over the Hilbert class field**: `2` at `D = -4`, `1` at `D = -3`, and
-`(3 - χ_D(3)).toNat` (`2`, `3`, or `4` according as `3` splits, ramifies, or is inert) for
-`D < -4`. -/
+/-- *Degree of $`K_3` over the Hilbert class field*: $`2` at $`D = -4`, $`1` at $`D = -3`, and
+$`\operatorname{toNat}(3 - \chi_D(3))` ($`2`, $`3`, or $`4` according as $`3` splits, ramifies, or
+is inert) for $`D < -4`. -/
 theorem finrank_hilbertClassField_rayClassField_three (hK : finrank ℚ K = 2)
     [Module (hilbertClassField K) (rayClassField (Modulus.spanNat K 3))] :
     Module.finrank (hilbertClassField K) (rayClassField (Modulus.spanNat K 3)) =
@@ -151,7 +160,7 @@ theorem finrank_hilbertClassField_rayClassField_three (hK : finrank ℚ K = 2)
   · simp [hD, hc3] at hrel ⊢; omega
   · simp [h4, h3] at hrel ⊢; omega
 
-/-- **Degree of `K_(6)` over the Hilbert class field** for all imaginary quadratic fields. -/
+/-- *Degree of $`K_6` over the Hilbert class field* for all imaginary quadratic fields. -/
 theorem finrank_hilbertClassField_rayClassField_six (hK : finrank ℚ K = 2)
     [Module (hilbertClassField K) (rayClassField (Modulus.spanNat K 6))] :
     Module.finrank (hilbertClassField K) (rayClassField (Modulus.spanNat K 6)) =
@@ -170,7 +179,7 @@ theorem finrank_hilbertClassField_rayClassField_six (hK : finrank ℚ K = 2)
     rw [← Int.toNat_mul (by omega) (by omega)]
     exact Nat.cast_injective (R := ℤ) (by rw [Int.toNat_of_nonneg (by nlinarith)]; linarith)
 
-/-- **Degree of `K_(8)` over the Hilbert class field** for all imaginary quadratic fields. -/
+/-- *Degree of $`K_8` over the Hilbert class field* for all imaginary quadratic fields. -/
 theorem finrank_hilbertClassField_rayClassField_eight (hK : finrank ℚ K = 2)
     [Module (hilbertClassField K) (rayClassField (Modulus.spanNat K 8))] :
     Module.finrank (hilbertClassField K) (rayClassField (Modulus.spanNat K 8)) =
@@ -189,9 +198,9 @@ theorem finrank_hilbertClassField_rayClassField_eight (hK : finrank ℚ K = 2)
 local instance (𝔪 : Modulus K) : Algebra (hilbertClassField K) (rayClassField 𝔪) :=
   (IntermediateField.inclusion (hilbertClassField_le_rayClassField 𝔪)).toAlgebra
 
-/-- **Unconditional relative degree `[K_(6) : K_(2)] = 3 - χ_D(3)`** for every imaginary quadratic
-field `K` (including `D = -4` and `D = -3`, since the unit congruence subgroup shrinks from `{±1}`
-to `{1}` between levels `2` and `6`). -/
+/-- *Unconditional relative degree $`[K_6 : K_2] = 3 - \chi_D(3)`* for every imaginary quadratic
+field {lean}`K` (including $`D = -4` and $`D = -3`, since the unit congruence subgroup shrinks from
+$`\{\pm 1\}` to $`\{1\}` between levels $`2` and $`6`). -/
 theorem finrank_rayClassField_two_rayClassField_six (hK : finrank ℚ K = 2)
     [Module (rayClassField (Modulus.spanNat K 2)) (rayClassField (Modulus.spanNat K 6))] :
     Module.finrank (rayClassField (Modulus.spanNat K 2))
@@ -203,8 +212,8 @@ theorem finrank_rayClassField_two_rayClassField_six (hK : finrank ℚ K = 2)
   rw [Module.finrank_mul_finrank_of_numberField, finrank_hilbertClassField_rayClassField_six hK,
     finrank_hilbertClassField_rayClassField_two hK]
 
-/-- **Unconditional relative degree `[K_(8) : K_(2)] = 8`** for every imaginary quadratic field `K`
-(including `D = -4` and `D = -3`). -/
+/-- *Unconditional relative degree $`[K_8 : K_2] = 8`* for every imaginary quadratic field {lean}`K`
+(including $`D = -4` and $`D = -3`). -/
 theorem finrank_rayClassField_two_rayClassField_eight (hK : finrank ℚ K = 2)
     [Module (rayClassField (Modulus.spanNat K 2)) (rayClassField (Modulus.spanNat K 8))] :
     Module.finrank (rayClassField (Modulus.spanNat K 2))

@@ -13,45 +13,49 @@ public import TauCeti.NumberTheory.Padics.RingHoms
 import Mathlib.Analysis.Normed.Ring.Ultra
 import TauCeti.Data.ZMod.Units
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Explicit local symbols for cyclotomic extensions of the rationals
 
-For a prime `p` and a positive modulus `m`, this file defines the explicit homomorphism
+For a prime $`p` and a positive modulus $`m`, this file defines the explicit homomorphism
 
-`cyclotomicSymbol m p : ℚ_pˣ →* (ZMod m)ˣ`.
+$`\operatorname{cyclotomicSymbol}(m, p)`, a monoid homomorphism from $`\mathbb{Q}_p^\times` to
+$`(\operatorname{ZMod}(m))^\times`.
 
-Write `m = p ^ j * d`, with `p ∤ d`, and `x = p ^ k w`, with `w ∈ ℤ_pˣ`. The symbol is the
-unique residue class which is `w⁻¹` modulo `p ^ j` and `p ^ k` modulo `d`. The two reduction
-theorems in this file characterize it without exposing its Chinese-remainder construction. The
-real symbol is the sign, viewed in `(ZMod m)ˣ`.
+Write $`m = p^j \cdot d`, with $`p \nmid d`, and $`x = p^k w`, with $`w \in \mathbb{Z}_p^x`. The
+symbol is the unique residue class which is $`w^{-1}` modulo $`p^j` and $`p^k` modulo $`d`. The two
+reduction theorems in this file characterize it without exposing its Chinese-remainder construction.
+The real symbol is the sign, viewed in {forward_lean}`(ZMod m)ˣ`.
 
-These are the local factors in the elementary product formula for cyclotomic extensions of `ℚ`.
-The normalization follows J. S. Milne, *Class Field Theory*, VII, Example 8.2.
+These are the local factors in the elementary product formula for cyclotomic extensions of
+$`\mathbb{Q}`. The normalization follows J. S. Milne, _Class Field Theory_, VII, Example 8.2.
 
 ## Main definitions
 
-* `TauCeti.cyclotomicSymbol`: the explicit symbol at a finite prime.
-* `TauCeti.realCyclotomicSymbol`: the explicit symbol at the real place.
+* {forward}`TauCeti.cyclotomicSymbol`: the explicit symbol at a finite prime.
+* {forward}`TauCeti.realCyclotomicSymbol`: the explicit symbol at the real place.
 
 ## Main results
 
-* `TauCeti.unitsMap_cyclotomicSymbol_primePow`: on the `p`-primary part of the modulus, the
-  symbol is the inverse of the unit part.
-* `TauCeti.unitsMap_cyclotomicSymbol_of_coprime`: on every divisor of the modulus coprime to
-  `p`, the symbol is the valuation part `p ^ k`.
-* `TauCeti.unitsMap_cyclotomicSymbol_primePow_of_eq_unit`,
-  `TauCeti.unitsMap_cyclotomicSymbol_of_coprime_of_eq_unit`,
-  `TauCeti.unitsMap_cyclotomicSymbol_self_primePow` and
-  `TauCeti.unitsMap_cyclotomicSymbol_self_of_coprime`: the two reductions at a `p`-adic unit and
-  at `p` itself.
-* `TauCeti.cyclotomicSymbol_of_coprime`: at a prime not dividing the modulus, the symbol is `p`
-  raised to the valuation.
-* `TauCeti.cyclotomicSymbol_eq_one_of_norm_sub_one_lt` and
-  `TauCeti.cyclotomicSymbol_eq_of_norm_sub_lt`: the symbol is trivial near `1`, hence locally
-  constant.
-* `TauCeti.realCyclotomicSymbol_of_pos` and `TauCeti.realCyclotomicSymbol_of_neg`: the two values
-  of the real symbol.
+* {forward}`TauCeti.unitsMap_cyclotomicSymbol_primePow`: on the $`p`-primary part of the modulus,
+  the symbol is the inverse of the unit part.
+* {forward}`TauCeti.unitsMap_cyclotomicSymbol_of_coprime`: on every divisor of the modulus coprime
+  to $`p`, the symbol is the valuation part $`p^k`.
+* {forward}`TauCeti.unitsMap_cyclotomicSymbol_primePow_of_eq_unit`,
+  {forward}`TauCeti.unitsMap_cyclotomicSymbol_of_coprime_of_eq_unit`,
+  {forward}`TauCeti.unitsMap_cyclotomicSymbol_self_primePow` and
+  {forward}`TauCeti.unitsMap_cyclotomicSymbol_self_of_coprime`: the two reductions at a $`p`-adic
+  unit and at $`p` itself.
+* {forward}`TauCeti.cyclotomicSymbol_of_coprime`: at a prime not dividing the modulus, the symbol is
+  $`p` raised to the valuation.
+* {forward}`TauCeti.cyclotomicSymbol_eq_one_of_norm_sub_one_lt` and
+  {forward}`TauCeti.cyclotomicSymbol_eq_of_norm_sub_lt`: the symbol is trivial near $`1`, hence
+  locally constant.
+* {forward}`TauCeti.realCyclotomicSymbol_of_pos` and {forward}`TauCeti.realCyclotomicSymbol_of_neg`:
+  the two values of the real symbol.
 -/
 
 public section
@@ -110,12 +114,13 @@ private def cyclotomicSymbolComponents (m p : ℕ) [NeZero m] [Fact p.Prime] :
         Nat.coprime_ordCompl (Fact.out : p.Prime) (NeZero.ne m)))).comp
       (MonoidHom.fst _ _))
 
-/-- **The explicit local symbol of `ℚ(μ_m)/ℚ` at `p`.** If `m = p ^ j * d`, with `p ∤ d`, and
-`x = p ^ k w`, with `w ∈ ℤ_pˣ`, then the symbol is the unique class in `(ZMod m)ˣ` which is
-`w⁻¹` modulo `p ^ j` and `p ^ k` modulo `d`.
+/-- *The explicit local symbol of $`\mathbb{Q}(\mu_m)/\mathbb{Q}` at {lean}`p`.* If
+$`m = p^j \cdot d`, with $`p \nmid d`, and $`x = p^k w`, with $`w \in \mathbb{Z}_p^x`, then the
+symbol is the unique class in {lean}`(ZMod m)ˣ` which is $`w^{-1}` modulo $`p^j` and $`p^k` modulo
+$`d`.
 
-The two components are recorded by `unitsMap_cyclotomicSymbol_primePow` and
-`unitsMap_cyclotomicSymbol_of_coprime`. -/
+The two components are recorded by {forward}`unitsMap_cyclotomicSymbol_primePow` and
+{forward}`unitsMap_cyclotomicSymbol_of_coprime`. -/
 def cyclotomicSymbol (m : ℕ) [NeZero m] (p : ℕ) [Fact p.Prime] :
     ℚ_[p]ˣ →* (ZMod m)ˣ :=
   have hprimary : p ^ padicValNat p m ∥ m := by
@@ -126,7 +131,7 @@ def cyclotomicSymbol (m : ℕ) [NeZero m] (p : ℕ) [Fact p.Prime] :
       (unitsEquivIntProd ℚ_[p] (padicPrimeUnit p)
         (normalizedValuation_padicPrimeUnit p)).toMonoidHom
 
-/-- On a prime-power divisor `p ^ j` of the modulus, the explicit local cyclotomic symbol is the
+/-- On a prime-power divisor $`p^j` of the modulus, the explicit local cyclotomic symbol is the
 inverse of the reduction of the p-adic unit part. -/
 theorem unitsMap_cyclotomicSymbol_primePow (m : ℕ) [NeZero m] (p : ℕ) [Fact p.Prime] {j : ℕ}
     (hj : p ^ j ∣ m) (x : ℚ_[p]ˣ) (k : ℤ) (w : ℤ_[p]ˣ)
@@ -160,8 +165,8 @@ theorem unitsMap_cyclotomicSymbol_primePow (m : ℕ) [NeZero m] (p : ℕ) [Fact 
   simp only [ZMod.unitsMap_val, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass,
     PadicInt.cast_toZModPow j (padicValNat p m) hjle]
 
-/-- On a divisor `d` of the modulus coprime to `p`, the explicit local cyclotomic symbol is
-`p ^ k`, where `k` is the normalized valuation. -/
+/-- On a divisor {lean}`d` of the modulus coprime to {lean}`p`, the explicit local cyclotomic symbol
+is $`p^k`, where {lean}`k` is the normalized valuation. -/
 theorem unitsMap_cyclotomicSymbol_of_coprime (m : ℕ) [NeZero m] (p : ℕ) [Fact p.Prime] {d : ℕ}
     (hd : d ∣ m) (hcop : Nat.Coprime p d) (x : ℚ_[p]ˣ) (k : ℤ) (w : ℤ_[p]ˣ)
     (hx : (x : ℚ_[p]) = (p : ℚ_[p]) ^ k * ((w : ℤ_[p]) : ℚ_[p])) :
@@ -195,7 +200,8 @@ theorem unitsMap_cyclotomicSymbol_of_coprime (m : ℕ) [NeZero m] (p : ℕ) [Fac
     ZMod.cast_natCast hdcomp]
 
 
-/-- Modulo a power of `p` dividing `m`, the symbol at `p` of a `p`-adic unit `w` is `w⁻¹`. -/
+/-- Modulo a power of {lean}`p` dividing {lean}`m`, the symbol at {lean}`p` of a {lean}`p`-adic unit
+{lean}`w` is $`w^{-1}`. -/
 theorem unitsMap_cyclotomicSymbol_primePow_of_eq_unit (m : ℕ) [NeZero m] (p : ℕ) [Fact p.Prime]
     {j : ℕ} (hj : p ^ j ∣ m) {x : ℚ_[p]ˣ} {w : ℤ_[p]ˣ}
     (hx : (x : ℚ_[p]) = ((w : ℤ_[p]) : ℚ_[p])) :
@@ -203,7 +209,8 @@ theorem unitsMap_cyclotomicSymbol_primePow_of_eq_unit (m : ℕ) [NeZero m] (p : 
       (Units.map (PadicInt.toZModPow j : ℤ_[p] →+* ZMod (p ^ j)).toMonoidHom w)⁻¹ :=
   unitsMap_cyclotomicSymbol_primePow m p hj x 0 w (by rw [hx, zpow_zero, one_mul])
 
-/-- Modulo a divisor of `m` prime to `p`, the symbol at `p` of a `p`-adic unit is trivial. -/
+/-- Modulo a divisor of {lean}`m` prime to {lean}`p`, the symbol at {lean}`p` of a {lean}`p`-adic
+unit is trivial. -/
 theorem unitsMap_cyclotomicSymbol_of_coprime_of_eq_unit (m : ℕ) [NeZero m] (p : ℕ)
     [Fact p.Prime] {d : ℕ} (hd : d ∣ m) (hcop : Nat.Coprime p d) {x : ℚ_[p]ˣ} {w : ℤ_[p]ˣ}
     (hx : (x : ℚ_[p]) = ((w : ℤ_[p]) : ℚ_[p])) :
@@ -211,20 +218,22 @@ theorem unitsMap_cyclotomicSymbol_of_coprime_of_eq_unit (m : ℕ) [NeZero m] (p 
   rw [unitsMap_cyclotomicSymbol_of_coprime m p hd hcop x 0 w (by rw [hx, zpow_zero, one_mul]),
     zpow_zero]
 
-/-- Modulo a power of `p` dividing `m`, the symbol of `p` at `p` is trivial. -/
+/-- Modulo a power of {lean}`p` dividing {lean}`m`, the symbol of {lean}`p` at {lean}`p` is trivial.
+-/
 theorem unitsMap_cyclotomicSymbol_self_primePow (m : ℕ) [NeZero m] (p : ℕ) [Fact p.Prime]
     {j : ℕ} (hj : p ^ j ∣ m) {x : ℚ_[p]ˣ} (hx : (x : ℚ_[p]) = p) :
     ZMod.unitsMap hj (cyclotomicSymbol m p x) = 1 := by
   rw [unitsMap_cyclotomicSymbol_primePow m p hj x 1 1 (by simp [hx]), map_one, inv_one]
 
-/-- Modulo a divisor of `m` prime to `p`, the symbol of `p` at `p` is the class of `p`. -/
+/-- Modulo a divisor of {lean}`m` prime to {lean}`p`, the symbol of {lean}`p` at {lean}`p` is the
+class of {lean}`p`. -/
 theorem unitsMap_cyclotomicSymbol_self_of_coprime (m : ℕ) [NeZero m] (p : ℕ) [Fact p.Prime]
     {d : ℕ} (hd : d ∣ m) (hcop : Nat.Coprime p d) {x : ℚ_[p]ˣ} (hx : (x : ℚ_[p]) = p) :
     ZMod.unitsMap hd (cyclotomicSymbol m p x) = ZMod.unitOfCoprime p hcop := by
   rw [unitsMap_cyclotomicSymbol_of_coprime m p hd hcop x 1 1 (by simp [hx]), zpow_one]
 
-/-- At a prime `p` not dividing the modulus, the explicit local cyclotomic symbol is `p` raised to
-the `p`-adic valuation. -/
+/-- At a prime {lean}`p` not dividing the modulus, the explicit local cyclotomic symbol is {lean}`p`
+raised to the {lean}`p`-adic valuation. -/
 theorem cyclotomicSymbol_of_coprime (m : ℕ) [NeZero m] (p : ℕ) [Fact p.Prime]
     (hcop : Nat.Coprime p m) (x : ℚ_[p]ˣ) :
     cyclotomicSymbol m p x = ZMod.unitOfCoprime p hcop ^ (x : ℚ_[p]).valuation := by
@@ -232,8 +241,9 @@ theorem cyclotomicSymbol_of_coprime (m : ℕ) [NeZero m] (p : ℕ) [Fact p.Prime
   simpa [ZMod.unitsMap_self] using
     unitsMap_cyclotomicSymbol_of_coprime m p dvd_rfl hcop x _ w hw
 
-/-- If an element of `ℤ/(pⁿ N)ℤ` reduces modulo `pⁿ` to the inverse of `u` and modulo `N` to
-`p ^ k`, where `N` is coprime to `p`, then it is the explicit symbol of any `x = p ^ k u`. -/
+/-- If an element of $`\mathbb{Z}/(p^n N)\mathbb{Z}` reduces modulo $`p^n` to the inverse of
+{lean}`u` and modulo {lean}`N` to $`p^k`, where {lean}`N` is coprime to {lean}`p`, then it is the
+explicit symbol of any $`x = p^k u`. -/
 theorem eq_cyclotomicSymbol_of_cast_eq (p : ℕ) [Fact p.Prime] {k : ℤ} {u : ℤ_[p]ˣ}
     {x : ℚ_[p]ˣ} (hx : (x : ℚ_[p]) = (p : ℚ_[p]) ^ k * ((u : ℤ_[p]) : ℚ_[p])) {n N : ℕ}
     (hpN : p.Coprime N) [NeZero (p ^ n * N)] {r : ZMod (p ^ n * N)}
@@ -253,9 +263,9 @@ theorem eq_cyclotomicSymbol_of_cast_eq (p : ℕ) [Fact p.Prime] {k : ℤ} {u : �
     simp
   · rw [hrN, ← ZMod.unitsMap_val hdN, hsN]
 
-/-- **The explicit local cyclotomic symbol is trivial near `1`**: it kills every unit `x` with
-`‖x - 1‖ < ‖m‖`, that is, every unit congruent to `1` modulo a higher power of `p` than the one
-dividing `m`. -/
+/-- *The explicit local cyclotomic symbol is trivial near $`1`*: it kills every unit {lean}`x` with
+$`\|x - 1\| < \|m\|`, that is, every unit congruent to $`1` modulo a higher power of {lean}`p` than
+the one dividing {lean}`m`. -/
 theorem cyclotomicSymbol_eq_one_of_norm_sub_one_lt (m : ℕ) [NeZero m] (p : ℕ) [Fact p.Prime]
     (x : ℚ_[p]ˣ) (hx : ‖(x : ℚ_[p]) - 1‖ < ‖(m : ℚ_[p])‖) :
     cyclotomicSymbol m p x = 1 := by
@@ -288,8 +298,8 @@ theorem cyclotomicSymbol_eq_one_of_norm_sub_one_lt (m : ℕ) [NeZero m] (p : ℕ
   · rw [Nat.IsExactDivisor.unitsEquivProd_apply_snd,
       unitsMap_cyclotomicSymbol_of_coprime m p _ hcop x 0 _ hw, zpow_zero, Prod.snd_one]
 
-/-- **Local constancy of the explicit local cyclotomic symbol**: two units `x` and `x'` with
-`‖x - x'‖ < ‖m‖ * ‖x'‖` have the same symbol. -/
+/-- *Local constancy of the explicit local cyclotomic symbol*: two units {lean}`x` and {lean}`x'`
+with $`\|x - x'\| < \|m\| \cdot \|x'\|` have the same symbol. -/
 theorem cyclotomicSymbol_eq_of_norm_sub_lt (m : ℕ) [NeZero m] (p : ℕ) [Fact p.Prime]
     {x x' : ℚ_[p]ˣ} (hx : ‖(x : ℚ_[p]) - x'‖ < ‖(m : ℚ_[p])‖ * ‖(x' : ℚ_[p])‖) :
     cyclotomicSymbol m p x = cyclotomicSymbol m p x' := by
@@ -303,13 +313,13 @@ theorem cyclotomicSymbol_eq_of_norm_sub_lt (m : ℕ) [NeZero m] (p : ℕ) [Fact 
   rw [map_mul, map_inv, mul_inv_eq_one] at h
   exact h
 
-/-- **The explicit symbol of `ℚ(μ_m)/ℚ` at the real place.** It is the sign of a real unit,
-viewed as the unit `1` or `-1` modulo `m`. -/
+/-- *The explicit symbol of $`\mathbb{Q}(\mu_m)/\mathbb{Q}` at the real place.* It is the sign of a
+real unit, viewed as the unit $`1` or $`-1` modulo {lean}`m`. -/
 def realCyclotomicSymbol (m : ℕ) : ℝˣ →* (ZMod m)ˣ :=
   (Units.map (Int.castRingHom (ZMod m)).toMonoidHom).comp <|
     (Units.signEquiv ℝ).toMonoidHom.comp (QuotientGroup.mk' (Units.posSubgroup ℝ))
 
-/-- The real cyclotomic symbol of a positive number is `1`. -/
+/-- The real cyclotomic symbol of a positive number is $`1`. -/
 @[simp]
 theorem realCyclotomicSymbol_of_pos (m : ℕ) (x : ℝˣ) (hx : 0 < (x : ℝ)) :
     realCyclotomicSymbol m x = 1 := by
@@ -317,7 +327,7 @@ theorem realCyclotomicSymbol_of_pos (m : ℕ) (x : ℝˣ) (hx : 0 < (x : ℝ)) :
     (Units.signEquiv_mk_eq_one_iff x).mpr hx
   simp [realCyclotomicSymbol, hs]
 
-/-- The real cyclotomic symbol of a negative number is `-1`. -/
+/-- The real cyclotomic symbol of a negative number is $`-1`. -/
 @[simp]
 theorem realCyclotomicSymbol_of_neg (m : ℕ) (x : ℝˣ) (hx : (x : ℝ) < 0) :
     realCyclotomicSymbol m x = -1 := by

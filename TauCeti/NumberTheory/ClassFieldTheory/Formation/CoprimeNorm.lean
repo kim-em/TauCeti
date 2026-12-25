@@ -8,60 +8,71 @@ module
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.NormLimitation
 import TauCeti.NumberTheory.Cyclotomic.FixingSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm quotients under a base change of coprime degree
 
-Let `V ◁ U` be a finite normal layer of a formation `A`, the layer `L/K` in field notation, and
-let `V' ◁ U'` be a layer with `U' ≤ U` and `V' ≤ V`, the layer `L'/K'` for fields `K ⊆ K'` and
-`L ⊆ L'`. If the degree `[K' : K] = [U : U']` is prime to the degree `[L : K] = [U : V]`, then an
-element of `A^U` that is a norm from `A^{V'}` is already a norm from `A^V`
-(`NormalLayer.mem_normSubgroup_of_coprime`). Indeed, if `x = N_{L'/K'}(y)`, then
-`[K' : K] x = N_{K'/K}(x) = N_{L/K}(N_{L'/L}(y))`, while `[L : K] x = N_{L/K}(x)`, and some integer
-combination of the two degrees is `1`. So `A^U / N_{L/K}(A^V)` is a quotient of a subgroup of
-`A^{U'} / N_{L'/K'}(A^{V'})`, and the order of the first norm quotient divides that of the second
-(`NormalLayer.natCard_normQuotient_dvd_of_coprime`).
+Let $`V \triangleleft U` be a finite normal layer of a formation $`A`, the layer $`L/K` in field
+notation, and let $`V' \triangleleft U'` be a layer with $`U' \le U` and $`V' \le V`, the layer
+$`L'/K'` for fields $`K \subseteq K'` and $`L \subseteq L'`. If the degree $`[K' : K] = [U : U']` is
+prime to the degree $`[L : K] = [U : V]`, then an element of $`A^U` that is a norm from $`A^{V'}` is
+already a norm from $`A^V`
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.mem_normSubgroup_of_coprime)}`NormalLayer.mem_normSubgroup_of_coprime`).
+Indeed, if $`x = N_{L'/K'}(y)`, then $`[K' : K] x = N_{K'/K}(x) = N_{L/K}(N_{L'/L}(y))`, while
+$`[L : K] x = N_{L/K}(x)`, and some integer combination of the two degrees is $`1`. So
+$`A^U / N_{L/K}(A^V)` is a quotient of a subgroup of $`A^{U'} / N_{L'/K'}(A^{V'})`, and the order of
+the first norm quotient divides that of the second
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.natCard_normQuotient_dvd_of_coprime)}`NormalLayer.natCard_normQuotient_dvd_of_coprime`).
 
-The base change used in practice is the compositum with the fixed field `E` of an open subgroup
-`W`: the layer `LE/KE`, which is `(V ⊓ W) ◁ (U ⊓ W)` (`NormalLayer.compositum`). When `[U : U ⊓ W]`
-is prime to `[U : V]`, the compositum has the same degree as the layer
-(`NormalLayer.degree_compositum_of_coprime`).
+The base change used in practice is the compositum with the fixed field $`E` of an open subgroup
+$`W`: the layer $`LE/KE`, which is $`(V \sqcap W) \triangleleft (U \sqcap W)`
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.compositum)}`NormalLayer.compositum`). When
+$`[U : U \sqcap W]` is prime to $`[U : V]`, the compositum has the same degree as the layer
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.degree_compositum_of_coprime)}`NormalLayer.degree_compositum_of_coprime`).
 
-For a formation on an absolute Galois group `G_K` and a prime `p`, adjoining the `p`-th roots of
-unity is a step of degree prime to `p`. So a bound `#(A^U / N_{U/V}(A^V)) ∣ p` for the layers of
-degree `p` whose ground field contains the `p`-th roots of unity gives the same bound for every
-layer of degree `p` (`NormalLayer.natCard_normQuotient_dvd_prime_of_adjoin_nth_roots`). For the
-idele-class formation of a number field this is the reduction, in the proof of the second
+For a formation on an absolute Galois group $`G_K` and a prime $`p`, adjoining the $`p`-th roots of
+unity is a step of degree prime to $`p`. So a bound $`\#(A^U / N_{U/V}(A^V)) \mid p` for the layers
+of degree $`p` whose ground field contains the $`p`-th roots of unity gives the same bound for every
+layer of degree $`p`
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.natCard_normQuotient_dvd_prime_of_adjoin_nth_roots)}`NormalLayer.natCard_normQuotient_dvd_prime_of_adjoin_nth_roots`).
+For the idele-class formation of a number field this is the reduction, in the proof of the second
 fundamental inequality for cyclic layers of prime degree, to the case where Kummer theory applies.
 
 Restriction and corestriction between the layer and its compositum are explicit linear maps
-(`NormalLayer.normQuotientRes` and `NormalLayer.normQuotientCor`). Their composite multiplies
-by the relative ground index, and restriction is injective at coprime index. When the degrees
-agree, `NormalLayer.compositumGalEquiv` bundles the corresponding Galois-group equivalence.
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.normQuotientRes)}`NormalLayer.normQuotientRes`
+and
+{forward (full := TauCeti.ClassFieldTheory.NormalLayer.normQuotientCor)}`NormalLayer.normQuotientCor`).
+Their composite multiplies by the relative ground index, and restriction is injective at coprime
+index. When the degrees agree,
+{forward (full := TauCeti.ClassFieldTheory.NormalLayer.compositumGalEquiv)}`NormalLayer.compositumGalEquiv`
+bundles the corresponding Galois-group equivalence.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.NormalLayer.compositum`: the layer `LE/KE`, that is,
-  `(V ⊓ W) ◁ (U ⊓ W)`.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.compositum`: the layer $`LE/KE`, that is,
+  $`(V \sqcap W) \triangleleft (U \sqcap W)`.
 
 ## Main statements
 
-* `TauCeti.ClassFieldTheory.NormalLayer.mem_normSubgroup_of_coprime`: under a base change of
-  degree prime to the degree of the layer, an element of the ground level that becomes a norm is
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.mem_normSubgroup_of_coprime`: under a base change
+  of degree prime to the degree of the layer, an element of the ground level that becomes a norm is
   a norm.
-* `TauCeti.ClassFieldTheory.NormalLayer.natCard_normQuotient_dvd_of_coprime`: the order of the
-  norm quotient divides that of the base-changed layer.
-* `TauCeti.ClassFieldTheory.NormalLayer.degree_compositum_of_coprime`: a compositum of coprime
-  degree keeps the degree of the layer.
-* `TauCeti.ClassFieldTheory.NormalLayer.natCard_normQuotient_dvd_prime_of_adjoin_nth_roots`: the
-  reduction of the bound `#(A^U / N(A^V)) ∣ p` on layers of prime degree `p` to layers whose ground
-  field contains the `p`-th roots of unity.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.natCard_normQuotient_dvd_of_coprime`: the order of
+  the norm quotient divides that of the base-changed layer.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.degree_compositum_of_coprime`: a compositum of
+  coprime degree keeps the degree of the layer.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.natCard_normQuotient_dvd_prime_of_adjoin_nth_roots`:
+  the reduction of the bound $`\#(A^U / N(A^V)) \mid p` on layers of prime degree $`p` to layers
+  whose ground field contains the $`p`-th roots of unity.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §5 (the proof of the second inequality, reduction
-  to the case that the ground field contains the `p`-th roots of unity).
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §4 (proof of Theorem 4.4).
+* J. S. Milne, _Class Field Theory_, Chapter VII, §5 (the proof of the second inequality, reduction
+  to the case that the ground field contains the $`p`-th roots of unity).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §4 (proof of Theorem 4.4).
 -/
 
 public noncomputable section
@@ -79,9 +90,10 @@ section Coprime
 
 variable (F : Formation G) {L L' : NormalLayer G}
 
-/-- **Under a base change of coprime degree, a norm is a norm.** Let `L'/K'` be a layer over the
-layer `L/K`, with `K ⊆ K'` and `L ⊆ L'`. If `[K' : K]` is prime to `[L : K]`, an element of the
-ground level `A^U` that is a norm from the top level `A^{V'}` of `L'/K'` is a norm from `A^V`. -/
+/-- *Under a base change of coprime degree, a norm is a norm.* Let $`L'/K'` be a layer over the
+layer $`L/K`, with $`K \subseteq K'` and $`L \subseteq L'`. If $`[K' : K]` is prime to $`[L : K]`,
+an element of the ground level $`A^U` that is a norm from the top level $`A^{V'}` of $`L'/K'` is a
+norm from $`A^V`. -/
 theorem mem_normSubgroup_of_coprime (hg : L'.ground ≤ L.ground) (ht : L'.top ≤ L.top)
     (hcop : (L'.ground.toSubgroup.relIndex L.ground.toSubgroup).Coprime L.degree)
     {x : F.level L.ground} (hx : Submodule.inclusion (F.level_antitone hg) x ∈ L'.normSubgroup F) :
@@ -109,11 +121,11 @@ theorem mem_normSubgroup_of_coprime (hg : L'.ground ≤ L.ground) (ht : L'.top �
   rw [hx']
   exact add_mem (Submodule.smul_mem _ _ hm) (Submodule.smul_mem _ _ hn)
 
-/-- **The norm quotient divides under a base change of coprime degree.** If `L'/K'` lies over the
-layer `L/K` and `[K' : K]` is prime to `[L : K]`, the order of `A^U / N_{L/K}(A^V)` divides the
-order of `A^{U'} / N_{L'/K'}(A^{V'})`. The first is a quotient of the image of `A^U` in the second.
-Both orders are read with `Nat.card`, so the divisibility is vacuous when the second norm quotient
-is infinite. -/
+/-- *The norm quotient divides under a base change of coprime degree.* If $`L'/K'` lies over the
+layer $`L/K` and $`[K' : K]` is prime to $`[L : K]`, the order of $`A^U / N_{L/K}(A^V)` divides the
+order of $`A^{U'} / N_{L'/K'}(A^{V'})`. The first is a quotient of the image of $`A^U` in the
+second. Both orders are read with {name}`Nat.card`, so the divisibility is vacuous when the second
+norm quotient is infinite. -/
 theorem natCard_normQuotient_dvd_of_coprime (hg : L'.ground ≤ L.ground) (ht : L'.top ≤ L.top)
     (hcop : (L'.ground.toSubgroup.relIndex L.ground.toSubgroup).Coprime L.degree) :
     Nat.card (L.NormQuotient F) ∣ Nat.card (L'.NormQuotient F) := by
@@ -137,9 +149,9 @@ section Compositum
 
 variable (L : NormalLayer G) (W : OpenSubgroup G)
 
-/-- The **compositum** `LE/KE` of the layer `L/K` with the fixed field `E` of an open subgroup
-`W`: the layer `(V ⊓ W) ◁ (U ⊓ W)`. Normality of `V ⊓ W` in `U ⊓ W` comes from that of `V` in `U`
-alone; `W` need not be normal. -/
+/-- The *compositum* $`LE/KE` of the layer $`L/K` with the fixed field $`E` of an open subgroup
+{lean}`W`: the layer $`(V \sqcap W) \triangleleft (U \sqcap W)`. Normality of $`V \sqcap W` in
+$`U \sqcap W` comes from that of $`V` in $`U` alone; {lean}`W` need not be normal. -/
 def compositum : NormalLayer G where
   ground := L.ground ⊓ W
   top := L.top ⊓ W
@@ -150,18 +162,19 @@ def compositum : NormalLayer G where
       W.toSubgroup.mul_mem (W.toSubgroup.mul_mem (OpenSubgroup.mem_inf.1 u.property).2 hv.2)
         (W.toSubgroup.inv_mem (OpenSubgroup.mem_inf.1 u.property).2)⟩⟩
 
-/-- The ground subgroup of the compositum `LE/KE` is `U ⊓ W`, cutting out `KE`. -/
+/-- The ground subgroup of the compositum $`LE/KE` is $`U \sqcap W`, cutting out $`KE`. -/
 @[simp]
 theorem compositum_ground : (L.compositum W).ground = L.ground ⊓ W :=
   (rfl)
 
-/-- The top subgroup of the compositum `LE/KE` is `V ⊓ W`, cutting out `LE`. -/
+/-- The top subgroup of the compositum $`LE/KE` is $`V \sqcap W`, cutting out {name}`LE`. -/
 @[simp]
 theorem compositum_top : (L.compositum W).top = L.top ⊓ W :=
   (rfl)
 
-/-- **A compositum of coprime degree keeps the degree.** If `[U : U ⊓ W]` is prime to the degree
-`[U : V]` of the layer, then the compositum `(V ⊓ W) ◁ (U ⊓ W)` has degree `[U : V]` too. -/
+/-- *A compositum of coprime degree keeps the degree.* If $`[U : U \sqcap W]` is prime to the degree
+$`[U : V]` of the layer, then the compositum $`(V \sqcap W) \triangleleft (U \sqcap W)` has degree
+$`[U : V]` too. -/
 theorem degree_compositum_of_coprime
     (hcop : (W.toSubgroup.relIndex L.ground.toSubgroup).Coprime L.degree) :
     (L.compositum W).degree = L.degree := by
@@ -195,7 +208,7 @@ theorem degree_compositum_of_coprime
   rw [htower, mul_comm]
   exact Nat.mul_le_mul_left _ hle
 
-/-- **The norm quotient divides that of a compositum of coprime degree.** -/
+/-- *The norm quotient divides that of a compositum of coprime degree.* -/
 theorem natCard_normQuotient_dvd_compositum (F : Formation G)
     (hcop : (W.toSubgroup.relIndex L.ground.toSubgroup).Coprime L.degree) :
     Nat.card (L.NormQuotient F) ∣ Nat.card ((L.compositum W).NormQuotient F) := by
@@ -214,9 +227,9 @@ theorem compositum_top_le : (L.compositum W).top ≤ L.top := by
   rw [compositum_top]
   exact inf_le_left
 
-/-- The homomorphism `(U ⊓ W) ⧸ (V ⊓ W) → U ⧸ V` from the Galois group of the base change to that of
-the layer, induced by the inclusion `U ⊓ W ≤ U`: in field notation, the restriction
-`Gal(LE/KE) → Gal(L/K)`. -/
+/-- The homomorphism $`(U \sqcap W) / (V \sqcap W) \to U / V` from the Galois group of the base
+change to that of the layer, induced by the inclusion $`U \sqcap W \le U`: in field notation, the
+restriction $`\operatorname{Gal}(LE/KE) \to \operatorname{Gal}(L/K)`. -/
 def compositumGalHom : (L.compositum W).Gal →* L.Gal :=
   @QuotientGroup.quotientMapSubgroupOfOfLe G _ (L.compositum W).top.toSubgroup
     (L.compositum W).ground.toSubgroup L.top.toSubgroup L.ground.toSubgroup
@@ -224,7 +237,7 @@ def compositumGalHom : (L.compositum W).Gal →* L.Gal :=
     (OpenSubgroup.toSubgroup_le.2 (L.compositum_top_le W))
     (OpenSubgroup.toSubgroup_le.2 (L.compositum_ground_le W))
 
-/-- The homomorphism of Galois groups is induced by the inclusion `U ⊓ W ≤ U`. -/
+/-- The homomorphism of Galois groups is induced by the inclusion $`U \sqcap W \le U`. -/
 @[simp]
 theorem compositumGalHom_mk (u : (L.compositum W).ground) :
     L.compositumGalHom W (QuotientGroup.mk u) =
@@ -237,7 +250,7 @@ theorem compositumGalHom_mk (u : (L.compositum W).ground) :
     (OpenSubgroup.toSubgroup_le.2 (L.compositum_ground_le W)) u
 
 /-- The Galois group of the base change embeds in the Galois group of the layer: an element of
-`U ⊓ W` that lies in `V` lies in `V ⊓ W`. -/
+$`U \sqcap W` that lies in $`V` lies in $`V \sqcap W`. -/
 theorem compositumGalHom_injective : Function.Injective (L.compositumGalHom W) := by
   refine (injective_iff_map_eq_one _).2 fun γ hγ ↦ ?_
   induction γ using QuotientGroup.induction_on with
@@ -251,7 +264,7 @@ theorem compositumGalHom_injective : Function.Injective (L.compositumGalHom W) :
       compositum_top, OpenSubgroup.mem_inf]
     exact ⟨hγ, hu⟩
 
-/-- **The degree of the base change divides the degree of the layer.** -/
+/-- *The degree of the base change divides the degree of the layer.* -/
 theorem degree_compositum_dvd : (L.compositum W).degree ∣ L.degree := by
   rw [degree_eq_natCard_gal, degree_eq_natCard_gal]
   exact Subgroup.card_dvd_of_injective _ (L.compositumGalHom_injective W)
@@ -281,9 +294,9 @@ theorem compositumGalEquiv_mk (hdeg : (L.compositum W).degree = L.degree)
 
 variable (F : Formation G)
 
-/-- When the base change has the same degree as the layer, the norm of an element of `A^V` along
-the compositum is its norm along the layer: the cosets of `V ⊓ W` in `U ⊓ W` are those of
-`V` in `U`. -/
+/-- When the base change has the same degree as the layer, the norm of an element of $`A^V` along
+the compositum is its norm along the layer: the cosets of $`V \sqcap W` in $`U \sqcap W` are those
+of $`V` in $`U`. -/
 theorem coe_norm_compositum (hdeg : (L.compositum W).degree = L.degree)
     (a : F.level L.top) :
     (dsimp% only ((L.compositum W).norm F
@@ -296,10 +309,11 @@ theorem coe_norm_compositum (hdeg : (L.compositum W).degree = L.degree)
     rw [compositumGalHom_mk, rep_ρ_mk_apply_coe, rep_ρ_mk_apply_coe, Submodule.coe_inclusion,
       Subgroup.coe_inclusion]
 
-/-- The **restriction** `A^U / N_{U/V}(A^V) → A^{U ⊓ W} / N_{(U ⊓ W)/(V ⊓ W)}(A^{V ⊓ W})` of norm
-quotients to the compositum, induced by the inclusion `A^U ⊆ A^{U ⊓ W}`. It is defined when the
-compositum has the same degree as the layer, which makes every norm of the layer a norm of its
-compositum. -/
+/-- The *restriction*
+$`A^U / N_{U/V}(A^V) \to A^{U \sqcap W} / N_{(U \sqcap W)/(V \sqcap W)}(A^{V \sqcap W})` of norm
+quotients to the compositum, induced by the inclusion $`A^U \subseteq A^{U \sqcap W}`. It is defined
+when the compositum has the same degree as the layer, which makes every norm of the layer a norm of
+its compositum. -/
 def normQuotientRes (hdeg : (L.compositum W).degree = L.degree) :
     L.NormQuotient F →ₗ[ℤ] (L.compositum W).NormQuotient F :=
   Submodule.mapQ _ _ (Submodule.inclusion (F.level_antitone (L.compositum_ground_le W)))
@@ -311,7 +325,7 @@ def normQuotientRes (hdeg : (L.compositum W).degree = L.degree) :
 
 -- `dsimp% only` on the left-hand sides of this and `normQuotientCor_mk`, as explained in the
 -- implementation notes of `Formation/Basic.lean`.
-/-- Restriction sends the class of `x ∈ A^U` to the class of `x` in `A^{U ⊓ W}`. -/
+/-- Restriction sends the class of $`x \in A^U` to the class of {lean}`x` in $`A^{U \sqcap W}`. -/
 @[simp]
 theorem normQuotientRes_mk (hdeg : (L.compositum W).degree = L.degree)
     (x : F.level L.ground) :
@@ -320,9 +334,10 @@ theorem normQuotientRes_mk (hdeg : (L.compositum W).degree = L.degree)
         (Submodule.inclusion (F.level_antitone (L.compositum_ground_le W)) x) :=
   (rfl)
 
-/-- The **corestriction** `A^{U ⊓ W} / N_{(U ⊓ W)/(V ⊓ W)}(A^{V ⊓ W}) → A^U / N_{U/V}(A^V)` of norm
-quotients from the compositum, induced by `N_{U/(U ⊓ W)} : A^{U ⊓ W} → A^U`, which carries norms
-of the compositum to norms of the layer by transitivity of norms. -/
+/-- The *corestriction*
+$`A^{U \sqcap W} / N_{(U \sqcap W)/(V \sqcap W)}(A^{V \sqcap W}) \to A^U / N_{U/V}(A^V)` of norm
+quotients from the compositum, induced by $`N_{U/(U \sqcap W)} : A^{U \sqcap W} \to A^U`, which
+carries norms of the compositum to norms of the layer by transitivity of norms. -/
 def normQuotientCor : (L.compositum W).NormQuotient F →ₗ[ℤ] L.NormQuotient F :=
   Submodule.mapQ _ _ (F.levelNorm (L.compositum_ground_le W)).toIntLinearMap fun y hy ↦ by
     obtain ⟨b, rfl⟩ := ((L.compositum W).mem_normSubgroup F).1 hy
@@ -336,14 +351,15 @@ def normQuotientCor : (L.compositum W).NormQuotient F →ₗ[ℤ] L.NormQuotient
     rw [hL, hC, AddMonoidHom.coe_toIntLinearMap, ← AddMonoidHom.comp_apply,
       ← AddMonoidHom.comp_apply, ← Formation.levelNorm_trans, ← Formation.levelNorm_trans]
 
-/-- Corestriction sends the class of `y ∈ A^{U ⊓ W}` to the class of `N_{U/(U ⊓ W)} y`. -/
+/-- Corestriction sends the class of $`y \in A^{U \sqcap W}` to the class of
+$`N_{U/(U \sqcap W)} y`. -/
 @[simp]
 theorem normQuotientCor_mk (y : F.level (L.compositum W).ground) :
     (dsimp% only (L.normQuotientCor W F (Submodule.Quotient.mk y))) =
       Submodule.Quotient.mk (F.levelNorm (L.compositum_ground_le W) y) :=
   (rfl)
 
-/-- **Corestriction after restriction is multiplication by the index** `[U : U ⊓ W]`. -/
+/-- *Corestriction after restriction is multiplication by the index* $`[U : U \sqcap W]`. -/
 @[simp]
 theorem normQuotientCor_normQuotientRes (hdeg : (L.compositum W).degree = L.degree)
     (x : L.NormQuotient F) :
@@ -355,7 +371,7 @@ theorem normQuotientCor_normQuotientRes (hdeg : (L.compositum W).degree = L.degr
       Submodule.Quotient.mk_smul]
 
 /-- Restriction to a compositum of coprime index is injective: a class that becomes a norm
-already was a norm, by `mem_normSubgroup_of_coprime`. -/
+already was a norm, by {name}`mem_normSubgroup_of_coprime`. -/
 theorem normQuotientRes_injective
     (hcop : (W.toSubgroup.relIndex L.ground.toSubgroup).Coprime L.degree) :
     Function.Injective (L.normQuotientRes W F (L.degree_compositum_of_coprime W hcop)) := by
@@ -370,18 +386,19 @@ theorem normQuotientRes_injective
 
 end Compositum
 
-/-! ### Adjoining the `p`-th roots of unity -/
+/-! ### Adjoining the $`p`-th roots of unity -/
 
 section RootsOfUnity
 
 variable {K : Type} [Field K]
 
-/-- **Reduction to a ground field containing the `p`-th roots of unity.** Let `F` be a formation on
-the absolute Galois group `G_K` and `p` a prime. If the norm quotient of every layer of degree `p`
-whose ground field contains the `p`-th roots of unity has order dividing `p`, then so does the norm
-quotient of every layer of degree `p`. The layer `L/K` is replaced by `L(μ_p)/K(μ_p)`: the degree
-`[K(μ_p) : K]` is prime to `p`, so this compositum still has degree `p`, and the order of the norm
-quotient of `L/K` divides that of `L(μ_p)/K(μ_p)`. -/
+/-- *Reduction to a ground field containing the {lean}`p`-th roots of unity.* Let {lean}`F` be a
+formation on the absolute Galois group $`G_K` and {lean}`p` a prime. If the norm quotient of every
+layer of degree {lean}`p` whose ground field contains the {lean}`p`-th roots of unity has order
+dividing {lean}`p`, then so does the norm quotient of every layer of degree {lean}`p`. The layer
+$`L/K` is replaced by $`L(\mu_p)/K(\mu_p)`: the degree $`[K(\mu_p) : K]` is prime to {lean}`p`, so
+this compositum still has degree {lean}`p`, and the order of the norm quotient of $`L/K` divides
+that of $`L(\mu_p)/K(\mu_p)`. -/
 theorem natCard_normQuotient_dvd_prime_of_adjoin_nth_roots (F : Formation (AbsoluteGaloisGroup K))
     {p : ℕ} (hp : p.Prime)
     (h : ∀ L' : NormalLayer (AbsoluteGaloisGroup K), L'.degree = p →

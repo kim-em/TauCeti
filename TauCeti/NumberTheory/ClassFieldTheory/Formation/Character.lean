@@ -9,51 +9,61 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Basic
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Character
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.CharacterCarry
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character classes for the Artin map of a finite normal layer
 
-Let `Γ = U ⧸ V` be the Galois group of a finite normal layer. A character `χ : Γ^ab → ℚ/ℤ` is a
-homomorphism `Γ → ℚ/ℤ`, which is a class in `H¹(Γ, ℚ/ℤ)` for the trivial action. The connecting
-map of the sequence `0 → ℤ → ℚ → ℚ/ℤ → 0` of trivial `Γ`-modules sends it to a class
-`δχ ∈ H²(Γ, ℤ)`, which is read in the Tate group of degree `2`. This is the class through which
-Artin and Tate characterize the Artin map: `χ(artinMap a)` is the invariant of the cup product of
-the degree-zero class of `a` with `δχ`.
+Let $`\Gamma = U / V` be the Galois group of a finite normal layer. A character
+$`\chi : \Gamma^{\mathrm{ab}} \to \mathbb{Q}/\mathbb{Z}` is a homomorphism
+$`\Gamma \to \mathbb{Q}/\mathbb{Z}`, which is a class in $`H^1(\Gamma, \mathbb{Q}/\mathbb{Z})` for
+the trivial action. The connecting map of the sequence
+$`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0` of trivial $`\Gamma`-modules
+sends it to a class $`\delta\chi \in H^2(\Gamma, \mathbb{Z})`, which is read in the Tate group of
+degree $`2`. This is the class through which Artin and Tate characterize the Artin map:
+$`\chi(\operatorname{artinMap}(a))` is the invariant of the cup product of the degree-zero class of
+$`a` with $`\delta\chi`.
 
-As elsewhere in this development, `ℚ/ℤ` is the rational circle `AddCircle (1 : ℚ)`.
+As elsewhere in this development, $`\mathbb{Q}/\mathbb{Z}` is the rational circle
+{lean}`AddCircle (1 : ℚ)`.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.NormalLayer.characterConnectingClass`: the connecting class
-  `δχ ∈ H²(Γ, ℤ)` of a character `χ : Γ^ab → ℚ/ℤ`, in the Tate group of degree `2`.
-* `TauCeti.ClassFieldTheory.NormalLayer.artinCharacterCup`: the class `a₀ ∪ δχ` in
-  `H²(Γ, A^V)` used in the character formula for the Artin map.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.characterConnectingClass`: the connecting class
+  $`\delta\chi \in H^2(\Gamma, \mathbb{Z})` of a character
+  $`\chi : \Gamma^{\mathrm{ab}} \to \mathbb{Q}/\mathbb{Z}`, in the Tate group of degree $`2`.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.artinCharacterCup`: the class
+  $`a_0 \cup \delta\chi` in $`H^2(\Gamma, A^V)` used in the character formula for the Artin map.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.NormalLayer.characterConnectingClass_def`: `δχ` is the connecting
-  class `TauCeti.TateCohomology.characterConnectingClass` of the finite group `Γ`.
-* `TauCeti.ClassFieldTheory.NormalLayer.characterConnectingClass_add`,
-  `TauCeti.ClassFieldTheory.NormalLayer.characterConnectingClass_zero`,
-  `TauCeti.ClassFieldTheory.NormalLayer.characterConnectingClass_neg`,
-  `TauCeti.ClassFieldTheory.NormalLayer.characterConnectingClass_sub`: `δχ` is additive in `χ`.
-* `TauCeti.ClassFieldTheory.NormalLayer.artinCharacterCup_apply`: the Artin character cup is the
-  Tate cup product transported through the right unitor and the positive-degree comparison.
-* `TauCeti.ClassFieldTheory.NormalLayer.artinCharacterCup_groundLevelEquiv`: for the ground-level
-  element attached to an invariant `x`, the Artin character cup is the image of `δχ` under the
-  coefficient map `ℤ → A^V`, `n ↦ n • x`.
-* `TauCeti.ClassFieldTheory.NormalLayer.artinCharacterCup_groundLevelEquiv_eq_H2π`: for the same
-  element, the Artin character cup is the class of the carry cocycle of `χ` and `x`.
-* `TauCeti.ClassFieldTheory.NormalLayer.artinCharacterCup_eq_zero_of_mem_normSubgroup`: the cup
-  vanishes when its ground-level argument is a norm.
-* `TauCeti.ClassFieldTheory.NormalLayer.characterCarry_galOfOpenNormalEquiv_symm`: on the layer
-  `V ◁ G` of an open normal subgroup, the carry of a character of the layer is the carry of the
-  same character read on `G`.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.characterConnectingClass_def`: $`\delta\chi` is the
+  connecting class {name}`TauCeti.TateCohomology.characterConnectingClass` of the finite group
+  $`\Gamma`.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.characterConnectingClass_add`,
+  {forward}`TauCeti.ClassFieldTheory.NormalLayer.characterConnectingClass_zero`,
+  {forward}`TauCeti.ClassFieldTheory.NormalLayer.characterConnectingClass_neg`,
+  {forward}`TauCeti.ClassFieldTheory.NormalLayer.characterConnectingClass_sub`: $`\delta\chi` is
+  additive in $`\chi`.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.artinCharacterCup_apply`: the Artin character cup
+  is the Tate cup product transported through the right unitor and the positive-degree comparison.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.artinCharacterCup_groundLevelEquiv`: for the
+  ground-level element attached to an invariant $`x`, the Artin character cup is the image of
+  $`\delta\chi` under the coefficient map $`\mathbb{Z} \to A^V`, $`n \mapsto n \cdot x`.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.artinCharacterCup_groundLevelEquiv_eq_H2π`: for the
+  same element, the Artin character cup is the class of the carry cocycle of $`\chi` and $`x`.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.artinCharacterCup_eq_zero_of_mem_normSubgroup`: the
+  cup vanishes when its ground-level argument is a norm.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.characterCarry_galOfOpenNormalEquiv_symm`: on the
+  layer $`V \trianglelefteq G` of an open normal subgroup, the carry of a character of the layer is
+  the carry of the same character read on $`G`.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §3.
-* J.-P. Serre, *Local Fields*, Chapter XI, §3.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §3.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3.
 -/
 
 public noncomputable section
@@ -65,10 +75,12 @@ namespace TauCeti.ClassFieldTheory.NormalLayer
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [TotallyDisconnectedSpace G] (L : NormalLayer G)
 
-/-- The **connecting class** `δχ ∈ H²(Γ, ℤ)` of a character `χ : Γ^ab → ℚ/ℤ` of the Galois group
-`Γ` of a finite normal layer, in the Tate group of degree `2`: the image of `χ`, as a class in
-`H¹(Γ, ℚ/ℤ)` for the trivial action, under the connecting map of `0 → ℤ → ℚ → ℚ/ℤ → 0`. This is
-`TauCeti.TateCohomology.characterConnectingClass` for the finite group `Γ`. -/
+/-- The *connecting class* $`\delta\chi \in H^2(\Gamma, \mathbb{Z})` of a character
+$`\chi : \Gamma^{\mathrm{ab}} \to \mathbb{Q}/\mathbb{Z}` of the Galois group $`\Gamma` of a finite
+normal layer, in the Tate group of degree $`2`: the image of {lean}`χ`, as a class in
+$`H^1(\Gamma, \mathbb{Q}/\mathbb{Z})` for the trivial action, under the connecting map of
+$`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0`. This is
+{name}`TauCeti.TateCohomology.characterConnectingClass` for the finite group $`\Gamma`. -/
 def characterConnectingClass (χ : Additive (Group.Abelianization L.Gal) →+ AddCircle (1 : ℚ)) :
     L.TrivialTateH 2 :=
   TateCohomology.characterConnectingClass L.Gal χ
@@ -112,11 +124,11 @@ section Formation
 
 variable (F : Formation G)
 
-/-- The class `a₀ ∪ δχ ∈ H²(Γ, A^V)` used in the character formula for the Artin map, where `a₀`
-is the degree-zero Tate class of `a` and `δχ` is the connecting class of the character `χ`.
-The cup product lands in the cohomology of `A^V ⊗ ℤ`; the right unitor identifies this
-coefficient representation with `A^V`, and positive Tate cohomology is then identified with
-ordinary group cohomology. -/
+/-- The class $`a_0 \cup \delta\chi \in H^2(\Gamma, A^V)` used in the character formula for the
+Artin map, where $`a_0` is the degree-zero Tate class of $`a` and $`\delta\chi` is the connecting
+class of the character $`\chi`. The cup product lands in the cohomology of
+$`A^V \otimes \mathbb{Z}`; the right unitor identifies this coefficient representation with $`A^V`,
+and positive Tate cohomology is then identified with ordinary group cohomology. -/
 def artinCharacterCup :
     F.level L.ground →+
       (Additive (Group.Abelianization L.Gal) →+ AddCircle (1 : ℚ)) →+ L.H F 2 where
@@ -131,8 +143,9 @@ def artinCharacterCup :
   map_zero' := by ext; simp
   map_add' := by intros; ext; simp
 
-/-- The Artin character cup evaluates as the Tate cup product of `a₀` with `δχ`, transported
-through the right unitor and the comparison between positive Tate and ordinary cohomology. -/
+/-- The Artin character cup evaluates as the Tate cup product of $`a_0` with $`\delta\chi`,
+transported through the right unitor and the comparison between positive Tate and ordinary
+cohomology. -/
 theorem artinCharacterCup_apply (a : F.level L.ground)
     (χ : Additive (Group.Abelianization L.Gal) →+ AddCircle (1 : ℚ)) :
     L.artinCharacterCup F a χ =
@@ -142,9 +155,11 @@ theorem artinCharacterCup_apply (a : F.level L.ground)
             (L.zeroTateClass F a) (L.characterConnectingClass χ))) :=
   by simp [artinCharacterCup]
 
-/-- For the ground-level element attached to an invariant `x ∈ (A^V)^{U/V}`, the Artin character
-cup `a₀ ∪ δχ` is the image of `δχ` under the map of coefficients `ℤ → A^V`, `n ↦ n • x`, written
-as `n ↦ n ⊗ x ↦ x ⊗ n ↦ n • x`. -/
+/-- For the ground-level element attached to an invariant $`x \in (A^V)^{U/V}`, the Artin character
+cup $`a_0 \cup \delta\chi` is the image of $`\delta\chi` under the map of coefficients
+$`\mathbb{Z} \to A^V`, $`n \mapsto n \cdot x`, written as
+$`n \mapsto n \otimes x \mapsto x \otimes n \mapsto n \cdot x`.
+-/
 theorem artinCharacterCup_groundLevelEquiv (x : (L.rep F).ρ.invariants)
     (χ : Additive (Group.Abelianization L.Gal) →+ AddCircle (1 : ℚ)) :
     L.artinCharacterCup F (L.groundLevelEquiv F x) χ =
@@ -155,10 +170,11 @@ theorem artinCharacterCup_groundLevelEquiv (x : (L.rep F).ρ.invariants)
     TateCohomology.cup0H_H0π]
   simp only [Functor.map_comp, ModuleCat.comp_apply]
 
-/-- **The Artin character cup is the carry class.** For an invariant `x` of the coefficient
-module of the layer and a character `χ` of its abelianized Galois group, the class `a₀ ∪ δχ` of
-the character formula, for the ground-level element `a` corresponding to `x`, is the class of the
-carry cocycle `(g, h) ↦ ⌊χ'(g) + χ'(h)⌋ • x`. -/
+/-- *The Artin character cup is the carry class.* For an invariant {lean}`x` of the coefficient
+module of the layer and a character {lean}`χ` of its abelianized Galois group, the class
+$`a_0 \cup \delta\chi` of the character formula, for the ground-level element $`a` corresponding to
+{lean}`x`, is the class of the carry cocycle
+$`(g, h) \mapsto \lfloor\chi'(g) + \chi'(h)\rfloor \cdot x`. -/
 theorem artinCharacterCup_groundLevelEquiv_eq_H2π (x : (L.rep F).ρ.invariants)
     (χ : Additive (Group.Abelianization L.Gal) →+ AddCircle (1 : ℚ)) :
     L.artinCharacterCup F (L.groundLevelEquiv F x) χ =
@@ -183,9 +199,10 @@ section OpenNormal
 
 variable (V : OpenNormalSubgroup G)
 
-/-- **The carry of a character of the layer `V ◁ G`, read on `G`.** If `ψ : G → ℚ/ℤ` reads a
-character `χ` of the abelianized Galois group of the layer `V ◁ G` through the projection
-`G → G ⧸ V`, then the carry of `χ` at the images of `g, h ∈ G` is the carry of `ψ` at `g, h`. -/
+/-- *The carry of a character of the layer $`V \trianglelefteq G`, read on {lean}`G`.* If
+$`\psi : G \to \mathbb{Q}/\mathbb{Z}` reads a character {lean}`χ` of the abelianized Galois group of
+the layer $`V \trianglelefteq G` through the projection $`G \to G / V`, then the carry of {lean}`χ`
+at the images of $`g, h \in G` is the carry of {lean}`ψ` at $`g, h`. -/
 theorem characterCarry_galOfOpenNormalEquiv_symm
     (χ : Additive (Group.Abelianization (ofOpenNormal V).Gal) →+ AddCircle (1 : ℚ))
     (ψ : Additive G →+ AddCircle (1 : ℚ))

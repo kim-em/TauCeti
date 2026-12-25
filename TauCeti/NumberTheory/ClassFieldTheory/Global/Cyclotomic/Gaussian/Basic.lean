@@ -8,25 +8,30 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.Cyclotomic.Prime
 import TauCeti.GroupTheory.Abelianization.Basic
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global Artin symbols in the Gaussian rationals
 
-For the fourth cyclotomic field over `ℚ`, the global Artin symbol of an odd prime is the
-identity at primes congruent to `1` modulo `4`, and complex conjugation at primes congruent
-to `3` modulo `4`. Conjugation is the existing cyclotomic automorphism with coordinate `-1`
-under `IsCyclotomicExtension.Rat.galEquivZMod`; no second reciprocity map is constructed.
+For the fourth cyclotomic field over $`\mathbb{Q}`, the global Artin symbol of an odd prime is the
+identity at primes congruent to $`1` modulo $`4`, and complex conjugation at primes congruent
+to $`3` modulo $`4`. Conjugation is the existing cyclotomic automorphism with coordinate $`-1`
+under {name}`IsCyclotomicExtension.Rat.galEquivZMod`; no second reciprocity map is constructed.
 
-`globalArtinMap_Qi_prime` computes the actual abelianization-valued global Artin map.
-`globalArtinMap_Qi_prime_apply` computes its action on any primitive fourth root, and
-`globalArtinMap_Qi_prime_eq_zero_iff` characterizes triviality of the symbol.
-The hypothesis that `4` does not belong to the prime ideal excludes precisely the ramified
-prime `2`.
+{forward (full := TauCeti.ClassFieldTheory.globalArtinMap_Qi_prime)}`globalArtinMap_Qi_prime`
+computes the actual abelianization-valued global Artin map.
+{forward (full := TauCeti.ClassFieldTheory.globalArtinMap_Qi_prime_apply)}`globalArtinMap_Qi_prime_apply`
+computes its action on any primitive fourth root, and
+{forward (full := TauCeti.ClassFieldTheory.globalArtinMap_Qi_prime_eq_zero_iff)}`globalArtinMap_Qi_prime_eq_zero_iff`
+characterizes triviality of the symbol. The hypothesis that $`4` does not belong to the prime ideal
+excludes precisely the ramified prime $`2`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V, §3, and Chapter VII, Example 8.2.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 2.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V, §3, and Chapter VII, Example 8.2.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 2.
 -/
 
 public noncomputable section
@@ -40,9 +45,9 @@ variable {E : Type} [Field E] [NumberField E] [IsCyclotomicExtension {4} ℚ E]
 
 local instance : IsGalois ℚ E := IsCyclotomicExtension.isGalois {4} ℚ E
 
-/-- **The global Artin symbol in `ℚ(i)`.** At an odd prime it is the identity if the rational
-prime is `1` modulo `4`, and otherwise it is conjugation, the cyclotomic automorphism with
-coordinate `-1`. -/
+/-- *The global Artin symbol in $`\mathbb{Q}(i)`.* At an odd prime it is the identity if the
+rational prime is $`1` modulo $`4`, and otherwise it is conjugation, the cyclotomic automorphism
+with coordinate $`-1`. -/
 theorem globalArtinMap_Qi_prime (ι : E →ₐ[ℚ] SeparableClosure ℚ)
     (v : HeightOneSpectrum (𝓞 ℚ)) (hm : (4 : 𝓞 ℚ) ∉ v.asIdeal) :
     globalArtinMap ℚ E ι (.ofMul (primeIdeleClass ℚ v)) =
@@ -69,9 +74,9 @@ theorem globalArtinMap_Qi_prime (ι : E →ₐ[ℚ] SeparableClosure ℚ)
       (Rat.galEquivZMod 4 E).injective (hu.trans (MulEquiv.apply_symm_apply _ _).symm)
     rw [ite_eq_right (by omega), hs, hσneg]
 
-/-- An odd prime idele class has trivial Artin symbol in `ℚ(i)` exactly when the rational
-prime is `1` modulo `4`. The simplifier instead normalizes this equality to membership in
-the norm subgroup using `globalArtinMap_eq_zero_iff`. -/
+/-- An odd prime idele class has trivial Artin symbol in $`\mathbb{Q}(i)` exactly when the rational
+prime is $`1` modulo $`4`. The simplifier instead normalizes this equality to membership in
+the norm subgroup using {name}`globalArtinMap_eq_zero_iff`. -/
 theorem globalArtinMap_Qi_prime_eq_zero_iff (ι : E →ₐ[ℚ] SeparableClosure ℚ)
     (v : HeightOneSpectrum (𝓞 ℚ)) (hm : (4 : 𝓞 ℚ) ∉ v.asIdeal) :
     globalArtinMap ℚ E ι (.ofMul (primeIdeleClass ℚ v)) = 0 ↔
@@ -91,9 +96,9 @@ theorem globalArtinMap_Qi_prime_eq_zero_iff (ι : E →ₐ[ℚ] SeparableClosure
   · simp only [ofMul_eq_zero, hn, false_iff]
     exact h
 
-/-- **The action of a Gaussian Artin symbol on `i`.** Any automorphism representing the
-symbol of an odd prime sends a primitive fourth root to itself at primes `1` modulo `4`,
-and to its negative at primes `3` modulo `4`. -/
+/-- *The action of a Gaussian Artin symbol on $`i`.* Any automorphism representing the
+symbol of an odd prime sends a primitive fourth root to itself at primes $`1` modulo $`4`,
+and to its negative at primes $`3` modulo $`4`. -/
 theorem globalArtinMap_Qi_prime_apply (ι : E →ₐ[ℚ] SeparableClosure ℚ)
     {ζ : E} (hζ : IsPrimitiveRoot ζ 4) (v : HeightOneSpectrum (𝓞 ℚ))
     (hm : (4 : 𝓞 ℚ) ∉ v.asIdeal) {σ : E ≃ₐ[ℚ] E}

@@ -12,50 +12,57 @@ import TauCeti.Algebra.Module.ZMod.Dual
 import TauCeti.NumberTheory.ClassFieldTheory.Brauer.RootsOfUnity
 import TauCeti.NumberTheory.LocalField.Kummer
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local cohomology with trivial `ℤ/n` coefficients, by duality
+# Local cohomology with trivial $`\mathbb{Z}/n` coefficients, by duality
 
-Let `K` be a nonarchimedean local field and `n` a natural number invertible in `K`. Local Tate
-duality for the trivial module `ℤ/n` computes its cohomology without a primitive `n`th root of
-unity in `K`; its dual is `Hom(ℤ/n, μₙ) = μₙ`.
+Let $`K` be a nonarchimedean local field and $`n` a natural number invertible in $`K`. Local Tate
+duality for the trivial module $`\mathbb{Z}/n` computes its cohomology without a primitive $`n`th
+root of unity in $`K`; its dual is $`\operatorname{Hom}(\mathbb{Z}/n, \mu_n) = \mu_n`.
 
-* In degree two, `H²(G_K, ℤ/n)` is dual to `H⁰(G_K, μₙ) = μₙ(K)`, so it is finite and vanishes
-  when `K` has no `n`th root of unity other than `1`.
-* In degree one, `H¹(G_K, ℤ/n)` is dual to `H¹(G_K, μₙ)`, which Kummer theory identifies with
-  `Kˣ/(Kˣ)ⁿ`; so the two have the same order.
+* In degree two, $`H^2(G_K, \mathbb{Z}/n)` is dual to $`H^0(G_K, \mu_n) = \mu_n(K)`, so it is finite
+  and vanishes when $`K` has no $`n`th root of unity other than $`1`.
+* In degree one, $`H^1(G_K, \mathbb{Z}/n)` is dual to $`H^1(G_K, \mu_n)`, which Kummer theory
+  identifies with $`K^x/(K^x)^n`; so the two have the same order.
 
-For a prime `p` and a finite compatible extension `K` of `ℚ_[p]`, combining both cases gives
-`dim H²(G_K, 𝔽_p)` (`1` when `μ_p ⊆ K` and `0` when `μ_p ⊄ K`) and the Euler-characteristic
-identity `dim H¹(G_K, 𝔽_p) = 1 + dim H²(G_K, 𝔽_p) + [K : ℚ_[p]]`. When `K` does not contain a
-primitive `p`th root of unity, these are the inputs to the freeness of the maximal pro-`p`
-quotient of `G_K` and to its generator rank.
+For a prime $`p` and a finite compatible extension $`K` of $`\mathbb{Q}_p`, combining both cases
+gives $`\dim H^2(G_K, \mathbb{F}_p)` ($`1` when $`\mu_p \subseteq K` and $`0` when
+$`\mu_p \not\subseteq K`) and the Euler-characteristic identity
+$`\dim H^1(G_K, \mathbb{F}_p) = 1 + \dim H^2(G_K, \mathbb{F}_p) + [K : \mathbb{Q}_p]`. When $`K`
+does not contain a primitive $`p`th root of unity, these are the inputs to the freeness of the
+maximal pro-$`p` quotient of $`G_K` and to its generator rank.
 
 ## Main results
 
-* `TauCeti.finite_cohomFp_two_absoluteGaloisGroup`: `H²(G_K, ℤ/n)` is finite when `n` is
-  invertible in `K`.
-* `TauCeti.ClassFieldTheory.subsingleton_cohomFp_two_absoluteGaloisGroup`: `H²(G_K, ℤ/n)` vanishes
-  when `μₙ(K)` is trivial.
-* `TauCeti.ClassFieldTheory.natCard_cohomFp_one_absoluteGaloisGroup`: `H¹(G_K, ℤ/n)` has as many
-  elements as `Kˣ/(Kˣ)ⁿ`.
-* `TauCeti.finrank_cohomFp_one_absoluteGaloisGroup_of_isUnit_of_not_mu`: away from the residue
-  characteristic, `H¹(G_K, 𝔽_p)` has dimension one when `K` does not contain `μ_p`.
-* `TauCeti.finrank_cohomFp_one_absoluteGaloisGroup_le_two_of_coprime_ringChar`: away from the
-  residue characteristic, `H¹(G_K, 𝔽_p)` has dimension at most two.
-* `TauCeti.subsingleton_cohomFp_two_absoluteGaloisGroup_of_not_mu` and
-  `TauCeti.finrank_cohomFp_two_absoluteGaloisGroup_of_not_mu`: `H²(G_K, 𝔽_p) = 0` for a prime `p`
-  when `K` contains no primitive `p`th root of unity.
-* `TauCeti.finrank_cohomFp_one_absoluteGaloisGroup_of_not_mu`: `dim H¹(G_K, 𝔽_p) = [K : ℚ_[p]] + 1`
-  for a finite compatible extension `K` of `ℚ_[p]` containing no primitive `p`th root of unity.
-* `TauCeti.finrank_cohomFp_one_absoluteGaloisGroup`: the Euler-characteristic identity
-  `dim H¹(G_K, 𝔽_p) = 1 + dim H²(G_K, 𝔽_p) + [K : ℚ_[p]]` for a finite compatible extension `K`
-  of `ℚ_[p]`.
+* {forward}`TauCeti.finite_cohomFp_two_absoluteGaloisGroup`: $`H^2(G_K, \mathbb{Z}/n)` is finite
+  when $`n` is invertible in $`K`.
+* {forward}`TauCeti.ClassFieldTheory.subsingleton_cohomFp_two_absoluteGaloisGroup`:
+  $`H^2(G_K, \mathbb{Z}/n)` vanishes when $`\mu_n(K)` is trivial.
+* {forward}`TauCeti.ClassFieldTheory.natCard_cohomFp_one_absoluteGaloisGroup`:
+  $`H^1(G_K, \mathbb{Z}/n)` has as many elements as $`K^x/(K^x)^n`.
+* {forward}`TauCeti.finrank_cohomFp_one_absoluteGaloisGroup_of_isUnit_of_not_mu`: away from the
+  residue characteristic, $`H^1(G_K, \mathbb{F}_p)` has dimension one when $`K` does not contain
+  $`\mu_p`.
+* {forward}`TauCeti.finrank_cohomFp_one_absoluteGaloisGroup_le_two_of_coprime_ringChar`: away from
+  the residue characteristic, $`H^1(G_K, \mathbb{F}_p)` has dimension at most two.
+* {forward}`TauCeti.subsingleton_cohomFp_two_absoluteGaloisGroup_of_not_mu` and
+  {forward}`TauCeti.finrank_cohomFp_two_absoluteGaloisGroup_of_not_mu`:
+  $`H^2(G_K, \mathbb{F}_p) = 0` for a prime $`p` when $`K` contains no primitive $`p`th root of
+  unity.
+* {forward}`TauCeti.finrank_cohomFp_one_absoluteGaloisGroup_of_not_mu`:
+  $`\dim H^1(G_K, \mathbb{F}_p) = [K : \mathbb{Q}_p] + 1` for a finite compatible extension $`K` of
+  $`\mathbb{Q}_p` containing no primitive $`p`th root of unity.
+* {forward}`TauCeti.finrank_cohomFp_one_absoluteGaloisGroup`: the Euler-characteristic identity
+  $`\dim H^1(G_K, \mathbb{F}_p) = 1 + \dim H^2(G_K, \mathbb{F}_p) + [K : \mathbb{Q}_p]` for a finite
+  compatible extension $`K` of $`\mathbb{Q}_p`.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Chapter II, §5.2, Theorem 2, and §5.3.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (7.2.6) and
+* J.-P. Serre, _Galois Cohomology_, Chapter II, §5.2, Theorem 2, and §5.3.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (7.2.6) and
   (7.3.9).
 -/
 
@@ -71,9 +78,9 @@ variable {K : Type} [Field K] {n : ℕ}
 
 attribute [local instance] trivialZModAction
 
-/-- An invariant homomorphism `ℤ/n → μₙ` takes `1` to a Galois-fixed `n`th root of unity of `Kˢ`,
-that is to an `n`th root of unity of `K`. So `H⁰(G_K, Hom(ℤ/n, μₙ))` vanishes when `μₙ(K)` is
-trivial. -/
+/-- An invariant homomorphism $`\mathbb{Z}/n \to \mu_n` takes $`1` to a Galois-fixed {lean}`n`th
+root of unity of $`K^s`, that is to an {lean}`n`th root of unity of {lean}`K`. So
+$`H^0(G_K, \operatorname{Hom}(\mathbb{Z}/n, \mu_n))` vanishes when $`\mu_n(K)` is trivial. -/
 private theorem eq_zero_of_mem_H0_internalHom_kummerCoeff (h : rootsOfUnity n K = ⊥)
     (φ : H0 (AbsoluteGaloisGroup K)
       (InternalHom (AbsoluteGaloisGroup K) (ZMod n) (KummerCoeff K n))) :
@@ -105,9 +112,10 @@ private theorem eq_zero_of_mem_H0_internalHom_kummerCoeff (h : rootsOfUnity n K 
 
 variable [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- **`H²(G_K, ℤ/n)` vanishes when `K` has no nontrivial `n`th root of unity**, for a
-nonarchimedean local field `K` in which `n` is invertible. By local Tate duality it is dual to
-`H⁰(G_K, Hom(ℤ/n, μₙ))`, the `n`th roots of unity of `K`. -/
+/-- *$`H^2(G_K, \mathbb{Z}/n)` vanishes when {lean}`K` has no nontrivial {lean}`n`th root of unity*,
+for a nonarchimedean local field {lean}`K` in which {lean}`n` is invertible. By local Tate duality
+it is dual to $`H^0(G_K, \operatorname{Hom}(\mathbb{Z}/n, \mu_n))`, the {lean}`n`th roots of unity
+of {lean}`K`. -/
 theorem subsingleton_cohomFp_two_absoluteGaloisGroup (hn : IsUnit (n : K))
     (h : rootsOfUnity n K = ⊥) : Subsingleton (cohomFp n (Field.absoluteGaloisGroup K) 2) := by
   have : NeZero n := NeZero.of_neZero_natCast K (h := ⟨hn.ne_zero⟩)
@@ -121,10 +129,12 @@ theorem subsingleton_cohomFp_two_absoluteGaloisGroup (hn : IsUnit (n : K))
   exact ((cohomFpLinearEquiv n (absoluteGaloisGroupRestrictEquiv K) 2).toAddEquiv.trans
     (cohomFpAddEquivH2 n _ fun _ _ ↦ rfl)).subsingleton
 
-/-- **`H¹(G_K, ℤ/n)` has as many elements as `Kˣ/(Kˣ)ⁿ`**, for a nonarchimedean local field `K`
-in which `n` is invertible. By local Tate duality `H¹(G_K, ℤ/n)` is the group of homomorphisms
-from `H¹(G_K, Hom(ℤ/n, μₙ)) = H¹(G_K, μₙ)` to `H²(G_K, μₙ) ≃ ℤ/n`, and Kummer theory identifies
-`H¹(G_K, μₙ)` with `Kˣ/(Kˣ)ⁿ`, a finite group killed by `n`. No root of unity in `K` is needed. -/
+/-- *$`H^1(G_K, \mathbb{Z}/n)` has as many elements as $`K^x/(K^x)^n`*, for a nonarchimedean local
+field {lean}`K` in which {lean}`n` is invertible. By local Tate duality $`H^1(G_K, \mathbb{Z}/n)` is
+the group of homomorphisms from
+$`H^1(G_K, \operatorname{Hom}(\mathbb{Z}/n, \mu_n)) = H^1(G_K, \mu_n)` to
+$`H^2(G_K, \mu_n) \simeq \mathbb{Z}/n`, and Kummer theory identifies $`H^1(G_K, \mu_n)` with
+$`K^x/(K^x)^n`, a finite group killed by {lean}`n`. No root of unity in {lean}`K` is needed. -/
 theorem natCard_cohomFp_one_absoluteGaloisGroup (hn : IsUnit (n : K)) :
     Nat.card (cohomFp n (Field.absoluteGaloisGroup K) 1) =
       Nat.card (powerClassQuotient Kˣ n) := by
@@ -169,9 +179,9 @@ variable (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [ValuativeRel K] [Topolog
   [IsNonarchimedeanLocalField K]
 
 omit [Fact p.Prime] in
-/-- Degree-two absolute Galois cohomology with trivial `ℤ/p` coefficients is finite when
-`p` is nonzero in the local field, even when `p` is not prime. At prime `p`, this also supplies
-its finite-dimensionality over `𝔽_p`. -/
+/-- Degree-two absolute Galois cohomology with trivial $`\mathbb{Z}/p` coefficients is finite when
+{lean}`p` is nonzero in the local field, even when {lean}`p` is not prime. At prime {lean}`p`, this
+also supplies its finite-dimensionality over $`\mathbb{F}_p`. -/
 instance finite_cohomFp_two_absoluteGaloisGroup [NeZero (p : K)] :
     Finite (cohomFp p (Field.absoluteGaloisGroup K) 2) := by
   have : NeZero p := ⟨fun h ↦ NeZero.ne (p : K) (by simp [h])⟩
@@ -179,25 +189,27 @@ instance finite_cohomFp_two_absoluteGaloisGroup [NeZero (p : K)] :
     (trivialFp p (Field.absoluteGaloisGroup K))
     (isSmoothDiscrete_trivialFp p (Field.absoluteGaloisGroup K)) le_rfl
 
-/-- **`H²(G_K, 𝔽_p)` vanishes** for a nonarchimedean local field `K` containing no primitive `p`th
-root of unity, `p` being invertible in `K`: by local duality it is dual to `μ_p(K) = 1`. -/
+/-- *$`H^2(G_K, \mathbb{F}_p)` vanishes* for a nonarchimedean local field {lean}`K` containing no
+primitive {lean}`p`th root of unity, {lean}`p` being invertible in {lean}`K`: by local duality it is
+dual to $`\mu_p(K) = 1`. -/
 theorem subsingleton_cohomFp_two_absoluteGaloisGroup_of_not_mu [NeZero (p : K)]
     (hmu : ¬ ∃ ζ : K, IsPrimitiveRoot ζ p) :
     Subsingleton (cohomFp p (Field.absoluteGaloisGroup K) 2) :=
   ClassFieldTheory.subsingleton_cohomFp_two_absoluteGaloisGroup (NeZero.ne (p : K)).isUnit
     (rootsOfUnity_eq_bot_iff.2 hmu)
 
-/-- If a nonarchimedean local field `K` contains no primitive `p`th root of unity, with `p`
-invertible in `K`, then `dim H²(G_K, 𝔽_p) = 0`. -/
+/-- If a nonarchimedean local field {lean}`K` contains no primitive {lean}`p`th root of unity, with
+{lean}`p` invertible in {lean}`K`, then $`\dim H^2(G_K, \mathbb{F}_p) = 0`. -/
 theorem finrank_cohomFp_two_absoluteGaloisGroup_of_not_mu [NeZero (p : K)]
     (hmu : ¬ ∃ ζ : K, IsPrimitiveRoot ζ p) :
     Module.finrank (ZMod p) (cohomFp p (Field.absoluteGaloisGroup K) 2) = 0 := by
   have := subsingleton_cohomFp_two_absoluteGaloisGroup_of_not_mu p K hmu
   exact Module.finrank_zero_of_subsingleton
 
-/-- **Away from the residue characteristic, `H¹(G_K, 𝔽_p)` has dimension one when
-`μ_p ⊄ K`.** This follows from local duality and Kummer theory: `H¹(G_K, 𝔽_p)` has as many
-elements as `Kˣ/(Kˣ)^p`, whose order is `p` when `K` has no nontrivial `p`th root of unity. -/
+/-- *Away from the residue characteristic, $`H^1(G_K, \mathbb{F}_p)` has dimension one when
+$`\mu_p \not\subseteq K`.* This follows from local duality and Kummer theory:
+$`H^1(G_K, \mathbb{F}_p)` has as many elements as $`K^x/(K^x)^p`, whose order is {lean}`p` when
+{lean}`K` has no nontrivial {lean}`p`th root of unity. -/
 theorem finrank_cohomFp_one_absoluteGaloisGroup_of_isUnit_of_not_mu
     (hpK : IsUnit ((p : ℕ) : 𝒪[K])) (hmu : ¬ ∃ ζ : K, IsPrimitiveRoot ζ p) :
     Module.finrank (ZMod p) (cohomFp p (Field.absoluteGaloisGroup K) 1) = 1 := by
@@ -212,7 +224,7 @@ theorem finrank_cohomFp_one_absoluteGaloisGroup_of_isUnit_of_not_mu
   rw [Nat.card_zmod, hcard] at hfin
   exact Nat.pow_right_injective (Fact.out : p.Prime).two_le (by simpa using hfin.symm)
 
-/-- **Away from the residue characteristic, `H¹(G_K, 𝔽_p)` has dimension at most two.** -/
+/-- *Away from the residue characteristic, $`H^1(G_K, \mathbb{F}_p)` has dimension at most two.* -/
 theorem finrank_cohomFp_one_absoluteGaloisGroup_le_two_of_isUnit
     (hpK : IsUnit ((p : ℕ) : 𝒪[K])) :
     Module.finrank (ZMod p) (cohomFp p (Field.absoluteGaloisGroup K) 1) ≤ 2 := by
@@ -221,8 +233,8 @@ theorem finrank_cohomFp_one_absoluteGaloisGroup_le_two_of_isUnit
   · rw [finrank_cohomFp_one_absoluteGaloisGroup_of_isUnit_of_not_mu p K hpK hmu]
     omega
 
-/-- **Degree-one local Galois cohomology has dimension at most two at every prime different from
-the residue characteristic.** -/
+/-- *Degree-one local Galois cohomology has dimension at most two at every prime different from
+the residue characteristic.* -/
 theorem finrank_cohomFp_one_absoluteGaloisGroup_le_two_of_coprime_ringChar
     (hp : p.Coprime (ringChar 𝓀[K])) :
     Module.finrank (ZMod p) (cohomFp p (Field.absoluteGaloisGroup K) 1) ≤ 2 :=
@@ -230,8 +242,9 @@ theorem finrank_cohomFp_one_absoluteGaloisGroup_le_two_of_coprime_ringChar
     (IsLocalRing.isUnit_natCast_iff_not_dvd.2
       ((CharP.prime_ringChar 𝓀[K]).coprime_iff_not_dvd.mp hp.symm))
 
-/-- **Away from the residue characteristic, the Euler-characteristic identity for trivial `𝔽_p`
-coefficients holds**: `dim H¹(G_K, 𝔽_p) = 1 + dim H²(G_K, 𝔽_p)`. -/
+/-- *Away from the residue characteristic, the Euler-characteristic identity for trivial
+$`\mathbb{F}_p` coefficients holds*:
+$`\dim H^1(G_K, \mathbb{F}_p) = 1 + \dim H^2(G_K, \mathbb{F}_p)`. -/
 theorem finrank_cohomFp_one_absoluteGaloisGroup_of_isUnit
     (hpK : IsUnit ((p : ℕ) : 𝒪[K])) :
     Module.finrank (ZMod p) (cohomFp p (Field.absoluteGaloisGroup K) 1) =
@@ -246,9 +259,10 @@ theorem finrank_cohomFp_one_absoluteGaloisGroup_of_isUnit
   · rw [finrank_cohomFp_one_absoluteGaloisGroup_of_isUnit_of_not_mu p K hpK hmu,
       finrank_cohomFp_two_absoluteGaloisGroup_of_not_mu p K hmu, add_zero]
 
-/-- If a finite compatible extension `K` of `ℚ_[p]` contains no primitive `p`th root of unity,
-then `dim H¹(G_K, 𝔽_p) = [K : ℚ_[p]] + 1`: by local duality and Kummer theory `H¹(G_K, 𝔽_p)` has
-as many elements as `Kˣ/(Kˣ)^p`, that is `p · #μ_p(K) · p ^ [K : ℚ_[p]]` with `μ_p(K) = 1`. -/
+/-- If a finite compatible extension {lean}`K` of $`\mathbb{Q}_p` contains no primitive {lean}`p`th
+root of unity, then $`\dim H^1(G_K, \mathbb{F}_p) = [K : \mathbb{Q}_p] + 1`: by local duality and
+Kummer theory $`H^1(G_K, \mathbb{F}_p)` has as many elements as $`K^x/(K^x)^p`, that is
+$`p \cdot \#\mu_p(K) \cdot p^{[K : \mathbb{Q}_p]}` with $`\mu_p(K) = 1`. -/
 theorem finrank_cohomFp_one_absoluteGaloisGroup_of_not_mu
     [Algebra ℚ_[p] K] [ValuativeExtension ℚ_[p] K] (hmu : ¬ ∃ ζ : K, IsPrimitiveRoot ζ p) :
     Module.finrank (ZMod p) (cohomFp p (Field.absoluteGaloisGroup K) 1) =
@@ -267,10 +281,11 @@ theorem finrank_cohomFp_one_absoluteGaloisGroup_of_not_mu
   rw [← hfin]
   ring
 
-/-- **The Euler-characteristic identity for trivial `𝔽_p` coefficients** over a finite compatible
-extension `K` of `ℚ_[p]`: `dim H¹(G_K, 𝔽_p) = 1 + dim H²(G_K, 𝔽_p) + [K : ℚ_[p]]`. When `μ_p ⊆ K`,
-`dim H² = 1` and `dim H¹ = [K : ℚ_[p]] + 2`; when `μ_p ⊄ K`, `dim H² = 0` and
-`dim H¹ = [K : ℚ_[p]] + 1`. -/
+/-- *The Euler-characteristic identity for trivial $`\mathbb{F}_p` coefficients* over a finite
+compatible extension {lean}`K` of $`\mathbb{Q}_p`:
+$`\dim H^1(G_K, \mathbb{F}_p) = 1 + \dim H^2(G_K, \mathbb{F}_p) + [K : \mathbb{Q}_p]`. When
+$`\mu_p \subseteq K`, $`\dim H^2 = 1` and $`\dim H^1 = [K : \mathbb{Q}_p] + 2`; when
+$`\mu_p \not\subseteq K`, $`\dim H^2 = 0` and $`\dim H^1 = [K : \mathbb{Q}_p] + 1`. -/
 theorem finrank_cohomFp_one_absoluteGaloisGroup
     [Algebra ℚ_[p] K] [ValuativeExtension ℚ_[p] K] :
     Module.finrank (ZMod p) (cohomFp p (Field.absoluteGaloisGroup K) 1) =

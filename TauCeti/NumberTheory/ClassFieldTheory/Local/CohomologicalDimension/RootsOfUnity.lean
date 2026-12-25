@@ -12,55 +12,62 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.ClosedSubg
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Additive
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.HomologySequence
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The third cohomology of the roots of unity of a local field
 
-Let `K` be a nonarchimedean local field with separable closure `Kˢ` and `G_K = Gal(Kˢ/K)`, and let
-`n` be invertible in `K`. This file proves that
+Let $`K` be a nonarchimedean local field with separable closure $`K^s` and
+$`G_K = \operatorname{Gal}(K^s/K)`, and let $`n` be invertible in $`K`. This file proves that
 
-```text
+```
 H³(V, μₙ) = 0
 ```
 
-for every closed subgroup `V` of `G_K` (`subsingleton_h3_kummerCoeff_of_isClosed`). Applied to a
-Sylow pro-`ℓ` subgroup, for a prime `ℓ` invertible in `K`, it is the input of the bound
-`cd_ℓ G_K ≤ 2`.
+for every closed subgroup $`V` of $`G_K`
+({forward (full := TauCeti.ClassFieldTheory.subsingleton_h3_kummerCoeff_of_isClosed)}`subsingleton_h3_kummerCoeff_of_isClosed`).
+Applied to a Sylow pro-$`\mathcal{l}` subgroup, for a prime $`\mathcal{l}` invertible in $`K`, it is
+the input of the bound $`cd_{\mathcal{l}} G_K \le 2`.
 
-For an open subgroup `V`, with fixed field `E` a finite extension of `K`, the Kummer sequence
-`1 → μₙ → (Kˢ)ˣ → (Kˢ)ˣ → 1` restricted to `V` gives the exact sequence
+For an open subgroup $`V`, with fixed field $`E` a finite extension of $`K`, the Kummer sequence
+$`1 \to \mu_n \to (K^s)^x \to (K^s)^x \to 1` restricted to $`V` gives the exact sequence
 
-```text
+```
 H²(V, (Kˢ)ˣ) --n--> H²(V, (Kˢ)ˣ) --δ--> H³(V, μₙ) → H³(V, (Kˢ)ˣ).
 ```
 
-The last group is `H³(G_E, (Eˢ)ˣ) = 0` (`TauCeti.ClassFieldTheory.subsingleton_h3_unitsRep` for
-`E`, read on `V` through `G_E ≃ₜ* V`), and the first map is onto because `H²(V, (Kˢ)ˣ)` is
-isomorphic to `ℚ/ℤ` by the local invariant of `V`
-(`TauCeti.ClassFieldTheory.subgroupInvMap`), which is divisible. Hence `H³(V, μₙ) = 0`
-(`subsingleton_h3_kummerCoeff_of_isOpen`). For a closed subgroup, every class of `H³(V, μₙ)` is
-restricted from an open subgroup containing `V`
-(`TauCeti.ContinuousCohomology.exists_openSubgroup_le_resLE_eq`).
+The last group is $`H^3(G_E, (E^s)^x) = 0`
+({name}`TauCeti.ClassFieldTheory.subsingleton_h3_unitsRep` for $`E`, read on $`V` through the
+isomorphism of topological groups $`G_E \simeq_{\mathrm{t}*} V`), and the first map is onto because
+$`H^2(V, (K^s)^x)` is isomorphic to $`\mathbb{Q}/\mathbb{Z}` by the local invariant of $`V`
+({name}`TauCeti.ClassFieldTheory.subgroupInvMap`), which is divisible. Hence $`H^3(V, \mu_n) = 0`
+({forward (full := TauCeti.ClassFieldTheory.subsingleton_h3_kummerCoeff_of_isOpen)}`subsingleton_h3_kummerCoeff_of_isOpen`).
+For a closed subgroup, every class of $`H^3(V, \mu_n)` is restricted from an open subgroup
+containing $`V` ({name}`TauCeti.ContinuousCohomology.exists_openSubgroup_le_resLE_eq`).
 
-In degree two, by contrast, `H²(G_K, μₙ) ≅ ℤ/n` by the local invariant
-(`TauCeti.ClassFieldTheory.h2MuEquivZMod`), so it is nonzero for `n > 1`
-(`nontrivial_h2_kummerCoeff`), which is the input of the bound `cd_ℓ G_K ≥ 2`.
+In degree two, by contrast, $`H^2(G_K, \mu_n) \cong \mathbb{Z}/n` by the local invariant
+({name}`TauCeti.ClassFieldTheory.h2MuEquivZMod`), so it is nonzero for $`n > 1`
+({forward (full := TauCeti.ClassFieldTheory.nontrivial_h2_kummerCoeff)}`nontrivial_h2_kummerCoeff`),
+which is the input of the bound $`cd_{\mathcal{l}} G_K \ge 2`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.subsingleton_h3_unitsCoeff_of_isOpen`: `H³(V, (Kˢ)ˣ) = 0` for an
-  open subgroup `V` of `G_K`.
-* `TauCeti.ClassFieldTheory.surjective_coeffMap_unitsCoeffPow_two`: the `n`-th power map is
-  onto on `H²(V, (Kˢ)ˣ)`.
-* `TauCeti.ClassFieldTheory.nontrivial_h2_kummerCoeff`: `H²(G_K, μₙ) ≠ 0` for `n > 1`.
-* `TauCeti.ClassFieldTheory.subsingleton_h3_kummerCoeff_of_isOpen`,
-  `TauCeti.ClassFieldTheory.subsingleton_h3_kummerCoeff_of_isClosed`: `H³(V, μₙ) = 0` for an
-  open, respectively closed, subgroup `V` of `G_K`.
+* {forward}`TauCeti.ClassFieldTheory.subsingleton_h3_unitsCoeff_of_isOpen`: $`H^3(V, (K^s)^x) = 0`
+  for an open subgroup $`V` of $`G_K`.
+* {forward}`TauCeti.ClassFieldTheory.surjective_coeffMap_unitsCoeffPow_two`: the $`n`-th power map
+  is onto on $`H^2(V, (K^s)^x)`.
+* {forward}`TauCeti.ClassFieldTheory.nontrivial_h2_kummerCoeff`: $`H^2(G_K, \mu_n) \ne 0` for
+  $`n > 1`.
+* {forward}`TauCeti.ClassFieldTheory.subsingleton_h3_kummerCoeff_of_isOpen`,
+  {forward}`TauCeti.ClassFieldTheory.subsingleton_h3_kummerCoeff_of_isClosed`: $`H^3(V, \mu_n) = 0`
+  for an open, respectively closed, subgroup $`V` of $`G_K`.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. II, §5.3, Prop. 12.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (7.1.8).
+* J.-P. Serre, _Galois Cohomology_, Ch. II, §5.3, Prop. 12.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (7.1.8).
 -/
 
 public section
@@ -75,18 +82,19 @@ variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchim
 
 attribute [local instance] TopRep.distribMulAction
 
-/-- The absolute Galois group is locally compact, being compact and Hausdorff. Instance search
-does not find this within its default budget under the imports of this file, so it is assembled
-here from the Krull topology being Hausdorff, as in `TauCeti.Algebra.CrossedProduct.CupProduct`. -/
+/-- The absolute Galois group is locally compact, being compact and Hausdorff. Instance search does
+not find this within its default budget under the imports of this file, so it is assembled here from
+the Krull topology being Hausdorff, as in
+{module -checked}`TauCeti.Algebra.CrossedProduct.CupProduct`. -/
 local instance : LocallyCompactSpace (AbsoluteGaloisGroup K) :=
   have : R1Space (AbsoluteGaloisGroup K) := @T2Space.r1Space _ _ krullTopology_t2
   have : WeaklyLocallyCompactSpace (AbsoluteGaloisGroup K) :=
     ⟨fun _ ↦ ⟨Set.univ, isCompact_univ, Filter.univ_mem⟩⟩
   WeaklyLocallyCompactSpace.locallyCompactSpace
 
-/-- **`H³(V, (Kˢ)ˣ) = 0` for an open subgroup `V` of `G_K`.** The subgroup is the absolute Galois
-group of its fixed field `E`, a finite extension of `K` and hence a nonarchimedean local field,
-and `H³(G_E, (Eˢ)ˣ) = 0`. -/
+/-- *$`H^3(V, (K^s)^x) = 0` for an open subgroup {lean}`V` of $`G_K`.* The subgroup is the absolute
+Galois group of its fixed field $`E`, a finite extension of {lean}`K` and hence a nonarchimedean
+local field, and $`H^3(G_E, (E^s)^x) = 0`. -/
 theorem subsingleton_h3_unitsCoeff_of_isOpen (V : Subgroup (AbsoluteGaloisGroup K))
     (hV : IsOpen (V : Set (AbsoluteGaloisGroup K))) :
     Subsingleton (continuousCohomology 3 (ofDiscreteModule ℤ V (UnitsCoeff K))) := by
@@ -130,9 +138,9 @@ theorem subsingleton_h3_unitsCoeff_of_isOpen (V : Subgroup (AbsoluteGaloisGroup 
 
 variable {K} {n : ℕ}
 
-/-- **The `n`-th power map is onto on `H²(V, (Kˢ)ˣ)`** for an open subgroup `V` of `G_K`: the
-local invariant of `V` identifies `H²(V, (Kˢ)ˣ)` with the divisible group `ℚ/ℤ`, and the map is
-multiplication by `n`. -/
+/-- *The {lean}`n`-th power map is onto on $`H^2(V, (K^s)^x)`* for an open subgroup {lean}`V` of
+$`G_K`: the local invariant of {lean}`V` identifies $`H^2(V, (K^s)^x)` with the divisible group
+$`\mathbb{Q}/\mathbb{Z}`, and the map is multiplication by {lean}`n`. -/
 theorem surjective_coeffMap_unitsCoeffPow_two (hn : IsUnit (n : K))
     (V : Subgroup (AbsoluteGaloisGroup K)) (hV : IsOpen (V : Set (AbsoluteGaloisGroup K))) :
     Function.Surjective (coeffMap
@@ -158,9 +166,9 @@ theorem surjective_coeffMap_unitsCoeffPow_two (hn : IsUnit (n : K))
   apply e.injective
   rw [map_nsmul, AddEquiv.apply_symm_apply, ← natCast_zsmul, hq]
 
-/-- **`H³(V, μₙ) = 0` for an open subgroup `V` of `G_K`**, for `n` invertible in `K`: by the Kummer
-sequence, `H³(V, μₙ)` sits between the cokernel of `n` on `H²(V, (Kˢ)ˣ)`, which vanishes, and
-`H³(V, (Kˢ)ˣ) = 0`. -/
+/-- *$`H^3(V, \mu_n) = 0` for an open subgroup {lean}`V` of $`G_K`*, for {lean}`n` invertible in
+{lean}`K`: by the Kummer sequence, $`H^3(V, \mu_n)` sits between the cokernel of {lean}`n` on
+$`H^2(V, (K^s)^x)`, which vanishes, and $`H^3(V, (K^s)^x) = 0`. -/
 theorem subsingleton_h3_kummerCoeff_of_isOpen (hn : IsUnit (n : K))
     (V : Subgroup (AbsoluteGaloisGroup K)) (hV : IsOpen (V : Set (AbsoluteGaloisGroup K))) :
     Subsingleton (continuousCohomology 3 (ofDiscreteModule ℤ V (KummerCoeff K n))) := by
@@ -176,8 +184,9 @@ theorem subsingleton_h3_kummerCoeff_of_isOpen (hn : IsUnit (n : K))
   obtain ⟨b, rfl⟩ := surjective_coeffMap_unitsCoeffPow_two hn V hV c
   exact (S.longExact_exact₃ 2).apply_apply_eq_zero b
 
-/-- **`H³(V, μₙ) = 0` for a closed subgroup `V` of `G_K`**, for `n` invertible in `K`: every class
-of `H³(V, μₙ)` is restricted from an open subgroup containing `V`, where `H³` vanishes. -/
+/-- *$`H^3(V, \mu_n) = 0` for a closed subgroup {lean}`V` of $`G_K`*, for {lean}`n` invertible in
+{lean}`K`: every class of $`H^3(V, \mu_n)` is restricted from an open subgroup containing {lean}`V`,
+where $`H^3` vanishes. -/
 theorem subsingleton_h3_kummerCoeff_of_isClosed (hn : IsUnit (n : K))
     (V : Subgroup (AbsoluteGaloisGroup K)) (hV : IsClosed (V : Set (AbsoluteGaloisGroup K))) :
     Subsingleton (continuousCohomology 3 (ofDiscreteModule ℤ V (KummerCoeff K n))) := by
@@ -192,8 +201,8 @@ theorem subsingleton_h3_kummerCoeff_of_isClosed (hn : IsUnit (n : K))
   rw [Subsingleton.elim x 0]
   exact map_zero _
 
-/-- **`H²(G_K, μₙ)` is nonzero** for `1 < n` invertible in `K`: the local invariant identifies it
-with `ℤ/n` (`h2MuEquivZMod`). -/
+/-- *$`H^2(G_K, \mu_n)` is nonzero* for $`1 < n` invertible in {lean}`K`: the local invariant
+identifies it with $`\mathbb{Z}/n` ({name}`h2MuEquivZMod`). -/
 theorem nontrivial_h2_kummerCoeff (hn : IsUnit (n : K)) (h1 : 1 < n) :
     Nontrivial (continuousCohomology 2
       (ofDiscreteModule ℤ (AbsoluteGaloisGroup K) (KummerCoeff K n))) := by

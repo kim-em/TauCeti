@@ -7,47 +7,52 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.InvariantSum
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of the sum of local Brauer invariants
 
 The sum of local invariants in the global Brauer sequence
 
-```text
-0 → Br K → ⨁_v Br K_v → ℚ/ℤ → 0
-```
+$$`0 \to \operatorname{Br}(K) \to \bigoplus_v \operatorname{Br}(K_v) \to \mathbb{Q}/\mathbb{Z} \to 0`
 
-has an additive section supported at any chosen finite place. The local invariant is an
-additive equivalence at that place, so every element of `ℚ/ℤ` is the invariant of a family
-supported there. In particular, `sumLocalInv` is surjective.
+has an additive section supported at any chosen finite place. The local invariant is an additive
+equivalence at that place, so every element of $`\mathbb{Q}/\mathbb{Z}` is the invariant of a family
+supported there. In particular, {forward_lean (ns := TauCeti.ClassFieldTheory)}`sumLocalInv` is
+surjective.
 
 The same calculation shows that a family of local Brauer classes can be adjusted at one finite
 place to have any prescribed total invariant, and that the adjustment is unique. This is a
 statement about local families; it does not assert that a family of total invariant zero is the
 localization of a global Brauer class.
 
-The section uses `DFinsupp.singleAddHom` and the inverse of
-`TauCeti.ClassFieldTheory.invMap`, the local invariant normalized by arithmetic Frobenius.
-The single-place API takes an explicit decidable-equality instance, as `DFinsupp.single` does,
+The section uses {name}`DFinsupp.singleAddHom` and the inverse of
+{name}`TauCeti.ClassFieldTheory.invMap`, the local invariant normalized by arithmetic Frobenius.
+The single-place API takes an explicit decidable-equality instance, as {name}`DFinsupp.single` does,
 so its equations rewrite families constructed with any such instance. Consumers may supply it
-with `classical`; the surjectivity theorem itself needs no decidable-equality instance.
+with {tactic}`classical`; the surjectivity theorem itself needs no decidable-equality instance.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.sumLocalInvSection`: an additive section supported at a chosen
+* {forward}`TauCeti.ClassFieldTheory.sumLocalInvSection`: an additive section supported at a chosen
   finite place.
 
 ## Main statements
 
-* `TauCeti.ClassFieldTheory.sumLocalInvSection_apply`: the section's single-supported family.
-* `TauCeti.ClassFieldTheory.sumLocalInv_sumLocalInvSection`: the section is a right inverse.
-* `TauCeti.ClassFieldTheory.sumLocalInv_surjective`: the sum of local invariants is surjective.
-* `TauCeti.ClassFieldTheory.sumLocalInv_add_single_eq_iff`: the unique adjustment at a finite
-  place giving a prescribed total invariant.
+* {forward}`TauCeti.ClassFieldTheory.sumLocalInvSection_apply`: the section's single-supported
+  family.
+* {forward}`TauCeti.ClassFieldTheory.sumLocalInv_sumLocalInvSection`: the section is a right
+  inverse.
+* {forward}`TauCeti.ClassFieldTheory.sumLocalInv_surjective`: the sum of local invariants is
+  surjective.
+* {forward}`TauCeti.ClassFieldTheory.sumLocalInv_add_single_eq_iff`: the unique adjustment at a
+  finite place giving a prescribed total invariant.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VIII, §4, Theorem 4.2.
+* J. S. Milne, _Class Field Theory_, Chapter VIII, §4, Theorem 4.2.
 -/
 
 public section
@@ -61,14 +66,14 @@ variable (K : Type) [Field K] [NumberField K]
 variable [DecidableEq (HeightOneSpectrum (𝓞 K))]
 
 /-- An additive section of the sum of local invariants, supported at the chosen finite place
-`v`. Its class at `v` has invariant the given element of `ℚ/ℤ`. -/
+{lean}`v`. Its class at {lean}`v` has invariant the given element of $`\mathbb{Q}/\mathbb{Z}`. -/
 def sumLocalInvSection (v : HeightOneSpectrum (𝓞 K)) :
     AddCircle (1 : ℚ) →+
       (Π₀ w : HeightOneSpectrum (𝓞 K), Br (w.adicCompletion K)) ×
         ((w : InfinitePlace K) → Br w.Completion) :=
   ((DFinsupp.singleAddHom _ v).comp (invMap (v.adicCompletion K)).symm.toAddMonoidHom).prod 0
 
-/-- The section is the family supported at `v` with the prescribed local invariant. -/
+/-- The section is the family supported at {lean}`v` with the prescribed local invariant. -/
 @[simp]
 theorem sumLocalInvSection_apply (v : HeightOneSpectrum (𝓞 K)) (r : AddCircle (1 : ℚ)) :
     sumLocalInvSection K v r = (DFinsupp.single v ((invMap (v.adicCompletion K)).symm r), 0) :=

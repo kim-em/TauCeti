@@ -8,60 +8,67 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.SemilocalUnits
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.FiniteSIdeles
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Tate cohomology of the finite `S`-ideles
+# The Tate cohomology of the finite $`S`-ideles
 
-Let `L/K` be a cyclic extension of number fields and `S` a finite set of finite places of `K`
-containing every place ramified in `L`. The finite `S`-ideles of `L` are, as a representation of
-`Gal(L/K)`, the product of the semi-local factors `∏_{w ∣ v} L_wˣ` for `v ∈ S` and
-`∏_{w ∣ v} 𝒪_wˣ` for `v ∉ S` (`TauCeti.finiteSIdelesPiIso`). The factors of the second kind have
-no Tate cohomology, because `v` is unramified. Since Tate cohomology commutes with products
-(`TauCeti.TateCohomology.linearEquivPi`), the Tate cohomology of the finite `S`-ideles is, in every
-degree,
+Let $`L/K` be a cyclic extension of number fields and $`S` a finite set of finite places of $`K`
+containing every place ramified in $`L`. The finite $`S`-ideles of $`L` are, as a representation of
+$`\operatorname{Gal}(L/K)`, the product of the semi-local factors $`\prod_{w \mid v} L_w^x` for
+$`v \in S` and $`\prod_{w \mid v} \mathcal{O}_w^x` for $`v \notin S`
+({name}`TauCeti.finiteSIdelesPiIso`). The factors of the second kind have no Tate cohomology,
+because $`v` is unramified. Since Tate cohomology commutes with products
+({name}`TauCeti.TateCohomology.linearEquivPi`), the Tate cohomology of the finite $`S`-ideles is, in
+every degree,
 
-```text
+```
 H-hat^n(Gal(L/K), I_{L,S}^f) ≃ ∏_{v ∈ S} H-hat^n(Gal(L/K), (K_v ⊗[K] L)ˣ),
 ```
 
-and by Shapiro's lemma each factor is `H-hat^n(Gal(L_w/K_v), L_wˣ)` for a place `w` above `v`
-(`semilocalUnitsTateCohomologyIso`). In degree `2` this is the finite part of the description of
-`H²(Gal(L/K), I_L)` by the local Brauer groups `Br(L_w/K_v)` (Milne, *Class Field Theory*, VII,
-Proposition 2.5), through which the local invariants of an idele class are read.
+and by Shapiro's lemma each factor is $`\hat{H}^n(\operatorname{Gal}(L_w/K_v), L_w^\times)` for a
+place $`w` above $`v` ({forward}`TauCeti.ClassFieldTheory.semilocalUnitsTateCohomologyIso`). In
+degree $`2` this is the finite part of the description of $`H^2(\operatorname{Gal}(L/K), I_L)` by
+the local Brauer groups $`\operatorname{Br}(L_w/K_v)` (Milne, _Class Field Theory_, VII, Proposition
+2.5), through which the local invariants of an idele class are read.
 
-A factor of the first kind has Herbrand quotient the local degree `[L_w : K_v]`, and the Herbrand
+A factor of the first kind has Herbrand quotient the local degree $`[L_w : K_v]`, and the Herbrand
 quotient of a product is the product of the Herbrand quotients of the factors outside a
-cohomologically trivial part (`TauCeti.TateCohomology.herbrandQuotient_pi`), so
+cohomologically trivial part ({name}`TauCeti.TateCohomology.herbrandQuotient_pi`), so
 
-```text
+```
 h(I_{L,S}^f) = ∏_{v ∈ S} [L_w : K_v].
 ```
 
-Together with the factors at the infinite places, this is the Herbrand quotient of the `S`-ideles
-`I_{L,S}`, the idelic half of the computation `h(C_L) = [L : K]` of the Herbrand quotient of the
+Together with the factors at the infinite places, this is the Herbrand quotient of the $`S`-ideles
+$`I_{L,S}`, the idelic half of the computation $`h(C_L) = [L : K]` of the Herbrand quotient of the
 idele classes, from which the first fundamental inequality for cyclic extensions follows.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.placeAbove`: a choice of a place of `L` above each place of `S`.
-* `TauCeti.ClassFieldTheory.finiteSIdelesTateCohomologyEquiv`: for `L/K` cyclic and unramified
-  outside `S`, `H-hat^n(Gal(L/K), I_{L,S}^f) ≃ ∏_{v ∈ S} H-hat^n(Gal(L/K), (K_v ⊗[K] L)ˣ)`.
+* {forward}`TauCeti.ClassFieldTheory.placeAbove`: a choice of a place of $`L` above each place of
+  $`S`.
+* {forward}`TauCeti.ClassFieldTheory.finiteSIdelesTateCohomologyEquiv`: for $`L/K` cyclic and
+  unramified outside $`S`,
+  $`\hat{H}^n(\operatorname{Gal}(L/K), I_{L,S}^f) \simeq \prod_{v \in S} \hat{H}^n(\operatorname{Gal}(L/K), (K_v \otimes_K L)^\times)`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.finiteSIdelesTateCohomologyEquiv_apply`: its component at `v ∈ S` is
-  induced by the semi-local component at `v`.
-* `TauCeti.ClassFieldTheory.herbrandQuotient_finiteSIdelesRep`: for `L/K` cyclic and unramified
-  outside `S`, `h(I_{L,S}^f) = ∏_{v ∈ S} [L_w : K_v]`, for any choice of places `w` above the
-  places of `S`.
-* `TauCeti.ClassFieldTheory.finite_tateCohomology_finiteSIdelesRep`: the Tate cohomology of the
-  finite `S`-ideles is finite in degrees `0` and `-1`.
+* {forward}`TauCeti.ClassFieldTheory.finiteSIdelesTateCohomologyEquiv_apply`: its component at
+  $`v \in S` is induced by the semi-local component at $`v`.
+* {forward}`TauCeti.ClassFieldTheory.herbrandQuotient_finiteSIdelesRep`: for $`L/K` cyclic and
+  unramified outside $`S`, $`h(I_{L,S}^f) = \prod_{v \in S} [L_w : K_v]`, for any choice of places
+  $`w` above the places of $`S`.
+* {forward}`TauCeti.ClassFieldTheory.finite_tateCohomology_finiteSIdelesRep`: the Tate cohomology of
+  the finite $`S`-ideles is finite in degrees $`0` and $`-1`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, Lemma 2.4 and Proposition 2.7.
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VII, §§6–7.
+* J. S. Milne, _Class Field Theory_, Chapter VII, Lemma 2.4 and Proposition 2.7.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VII, §§6–7.
 -/
 
 public section
@@ -79,7 +86,8 @@ variable {K : Type} [Field K] [NumberField K] {L : Type} [Field L] [NumberField 
 
 omit [IsGalois K L] [IsCyclic (L ≃ₐ[K] L)] in
 variable (L) in
-/-- A choice of a place of `L` above each place of a finite set `S` of finite places of `K`. -/
+/-- A choice of a place of {lean}`L` above each place of a finite set {lean}`S` of finite places of
+{lean}`K`. -/
 def placeAbove (S : Finset (HeightOneSpectrum (𝒪 K))) (v : S) :
     {w : HeightOneSpectrum (𝒪 L) // w.asIdeal.LiesOver v.val.asIdeal} :=
   have hw : ∃ w : HeightOneSpectrum (𝒪 L), w.asIdeal.LiesOver v.val.asIdeal := by
@@ -87,8 +95,8 @@ def placeAbove (S : Finset (HeightOneSpectrum (𝒪 K))) (v : S) :
     exact ⟨w, ⟨congrArg HeightOneSpectrum.asIdeal hw.symm⟩⟩
   ⟨hw.choose, hw.choose_spec⟩
 
-/-- The integral semi-local units at a place `v ∉ S` have no Tate cohomology when `L/K` is
-unramified outside `S`. -/
+/-- The integral semi-local units at a place $`v \notin S` have no Tate cohomology when $`L/K` is
+unramified outside {lean}`S`. -/
 private theorem isZero_tateCohomology_semilocalIntegralUnitsRep_of_notMem
     {S : Finset (HeightOneSpectrum (𝒪 K))}
     (hS : ∀ w : HeightOneSpectrum (𝒪 L), w.under (𝒪 K) ∉ S →
@@ -99,16 +107,18 @@ private theorem isZero_tateCohomology_semilocalIntegralUnitsRep_of_notMem
   have := hS w' hv
   exact isZero_tateCohomology_semilocalIntegralUnitsRep (w'.under (𝒪 K)) w' n
 
-/-- **The Tate cohomology of the finite `S`-ideles is the product of the semi-local Tate
-cohomologies at the places of `S`.** For a cyclic extension `L/K` of number fields and a finite set
-`S` of finite places of `K` outside which `L/K` is unramified,
+/-- *The Tate cohomology of the finite {lean}`S`-ideles is the product of the semi-local Tate
+cohomologies at the places of {lean}`S`.* For a cyclic extension $`L/K` of number fields and a
+finite set {lean}`S` of finite places of {lean}`K` outside which $`L/K` is unramified,
 
-`H-hat^n(Gal(L/K), I_{L,S}^f) ≃ ∏_{v ∈ S} H-hat^n(Gal(L/K), (K_v ⊗[K] L)ˣ)`
+$`\hat{H}^n(\operatorname{Gal}(L/K), I_{L,S}^f) \simeq \prod_{v \in S} \hat{H}^n(\operatorname{Gal}(L/K), (K_v \otimes_K L)^\times)`
 
-in every degree `n : ℤ`, the component at `v` being induced by the semi-local component at `v`
-(`finiteSIdelesTateCohomologyEquiv_apply`). The factors at the places outside `S` drop out, having
-no Tate cohomology. By Shapiro's lemma (`semilocalUnitsTateCohomologyIso`) each factor is the Tate
-cohomology `H-hat^n(Gal(L_w/K_v), L_wˣ)` of the completion at a place `w` above `v`. -/
+in every degree $`n : \mathbb{Z}`, the component at $`v` being induced by the semi-local component
+at $`v` ({forward}`finiteSIdelesTateCohomologyEquiv_apply`). The factors at the places outside
+{lean}`S` drop out, having no Tate cohomology. By Shapiro's lemma
+({name}`semilocalUnitsTateCohomologyIso`) each factor is the Tate cohomology
+$`\hat{H}^n(\operatorname{Gal}(L_w/K_v), L_w^\times)` of the completion at a place $`w` above $`v`.
+-/
 def finiteSIdelesTateCohomologyEquiv (S : Finset (HeightOneSpectrum (𝒪 K)))
     (hS : ∀ w : HeightOneSpectrum (𝒪 L), w.under (𝒪 K) ∉ S →
       Algebra.IsUnramifiedAt (𝒪 K) w.asIdeal) (n : ℤ) :
@@ -132,8 +142,8 @@ def finiteSIdelesTateCohomologyEquiv (S : Finset (HeightOneSpectrum (𝒪 K)))
     { e.toEquiv.trans ((Equiv.sumPiEquivProdPi _).trans (Equiv.prodUnique _ _)) with
       map_add' := fun x y ↦ funext fun v ↦ congrFun (map_add e x y) (Sum.inl v) }
 
-/-- The component at `v ∈ S` of `finiteSIdelesTateCohomologyEquiv` is induced by the semi-local
-component at `v`, the factor at `v` of `finiteSIdelesPiIso`. -/
+/-- The component at $`v \in S` of {name}`finiteSIdelesTateCohomologyEquiv` is induced by the
+semi-local component at {lean}`v`, the factor at {lean}`v` of {name}`finiteSIdelesPiIso`. -/
 @[simp]
 theorem finiteSIdelesTateCohomologyEquiv_apply (S : Finset (HeightOneSpectrum (𝒪 K)))
     (hS : ∀ w : HeightOneSpectrum (𝒪 L), w.under (𝒪 K) ∉ S →
@@ -147,10 +157,11 @@ theorem finiteSIdelesTateCohomologyEquiv_apply (S : Finset (HeightOneSpectrum (�
   -- the definition of `finiteSIdelesTateCohomologyEquiv`, read at the component `Sum.inl v`
   rfl
 
-/-- **The Herbrand quotient of the finite `S`-ideles.** For a cyclic extension `L/K` of number
-fields and a finite set `S` of finite places of `K` outside which `L/K` is unramified, the finite
-`S`-ideles of `L` have Herbrand quotient `∏_{v ∈ S} [L_w : K_v]` as a representation of
-`Gal(L/K)`, for any choice of a place `w` of `L` above each `v ∈ S`. -/
+/-- *The Herbrand quotient of the finite {lean}`S`-ideles.* For a cyclic extension $`L/K` of number
+fields and a finite set {lean}`S` of finite places of {lean}`K` outside which $`L/K` is unramified,
+the finite {lean}`S`-ideles of {lean}`L` have Herbrand quotient $`\prod_{v \in S} [L_w : K_v]` as a
+representation of $`\operatorname{Gal}(L/K)`, for any choice of a place {lean}`w` of {lean}`L` above
+each $`v \in S`. -/
 theorem herbrandQuotient_finiteSIdelesRep (S : Finset (HeightOneSpectrum (𝒪 K)))
     (hS : ∀ w : HeightOneSpectrum (𝒪 L), w.under (𝒪 K) ∉ S →
       Algebra.IsUnramifiedAt (𝒪 K) w.asIdeal)
@@ -176,9 +187,9 @@ theorem herbrandQuotient_finiteSIdelesRep (S : Finset (HeightOneSpectrum (𝒪 K
   have := (w v).property
   exact herbrandQuotient_semilocalUnitsRep v.val (w v).val
 
-/-- For a cyclic extension `L/K` of number fields unramified outside a finite set `S` of finite
-places of `K`, the Herbrand quotient of the finite `S`-ideles is nonzero: by
-`herbrandQuotient_finiteSIdelesRep` it is a product of local degrees. -/
+/-- For a cyclic extension $`L/K` of number fields unramified outside a finite set {lean}`S` of
+finite places of {lean}`K`, the Herbrand quotient of the finite {lean}`S`-ideles is nonzero: by
+{name}`herbrandQuotient_finiteSIdelesRep` it is a product of local degrees. -/
 theorem herbrandQuotient_finiteSIdelesRep_ne_zero (S : Finset (HeightOneSpectrum (𝒪 K)))
     (hS : ∀ w : HeightOneSpectrum (𝒪 L), w.under (𝒪 K) ∉ S →
       Algebra.IsUnramifiedAt (𝒪 K) w.asIdeal) :
@@ -189,9 +200,9 @@ theorem herbrandQuotient_finiteSIdelesRep_ne_zero (S : Finset (HeightOneSpectrum
   rw [Nat.cast_ne_zero, ← card_stabilizer_eq_finrank_adicCompletion v.val]
   exact Nat.card_pos.ne'
 
-/-- **The Tate cohomology of the finite `S`-ideles is finite** in degrees `0` and `-1`, for a
-cyclic extension `L/K` of number fields unramified outside a finite set `S` of finite places of
-`K`. -/
+/-- *The Tate cohomology of the finite {lean}`S`-ideles is finite* in degrees $`0` and $`-1`, for a
+cyclic extension $`L/K` of number fields unramified outside a finite set {lean}`S` of finite places
+of {lean}`K`. -/
 theorem finite_tateCohomology_finiteSIdelesRep (S : Finset (HeightOneSpectrum (𝒪 K)))
     (hS : ∀ w : HeightOneSpectrum (𝒪 L), w.under (𝒪 K) ∉ S →
       Algebra.IsUnramifiedAt (𝒪 K) w.asIdeal) :

@@ -12,65 +12,77 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Dualit
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Duality.OpenSubgroup
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
 import TauCeti.NumberTheory.ClassFieldTheory.FiniteCohomology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Tate duality for finite Galois modules
 
-Let `K` be a nonarchimedean local field, `n` a natural number invertible in `K`, and `μₙ` the
-`n`th roots of unity of a separable closure `Kˢ`, the `G_K`-module `TauCeti.KummerCoeff K n`. For a
-finite discrete `G_K`-module `A` killed by `n`, write `A' = Hom(A, μₙ)` for its dual (the internal
-hom `TauCeti.InternalHom`) and
+Let $`K` be a nonarchimedean local field, $`n` a natural number invertible in $`K`, and $`\mu_n` the
+$`n`th roots of unity of a separable closure $`K^s`, the $`G_K`-module {name}`TauCeti.KummerCoeff`
+applied to $`K` and $`n`. For a finite discrete $`G_K`-module $`A` killed by $`n`, write
+$`A' = \operatorname{Hom}(A, \mu_n)` for its dual (the internal hom {name}`TauCeti.InternalHom`) and
 
-```text
+```
 αᵢ : Hⁱ(G_K, A) → Hom(H²⁻ⁱ(G_K, A'), H²(G_K, μₙ)),   i = 0, 1, 2,
 ```
 
-for Tate's duality maps (`TauCeti.ContCohomology.dualityMap0`, `dualityMap1`, `dualityMap2`). This
-file proves **Tate's local duality theorem** in this form: the three maps `αᵢ` are bijective for
-every such `A` (`TauCeti.ClassFieldTheory.dualityMap0_kummerCoeff_bijective` and its companions in
-degrees `1` and `2`). No filtration of `A` by modules with trivial action is used, and none need
-exist: over `ℚ₂`, the unramified action of order two on `ℤ/3` has none.
+for Tate's duality maps ({name}`TauCeti.ContCohomology.dualityMap0`,
+{name (full := TauCeti.ContCohomology.dualityMap1)}`dualityMap1`,
+{name (full := TauCeti.ContCohomology.dualityMap2)}`dualityMap2`). This file proves *Tate's local
+duality theorem* in this form: the three maps $`\alpha_i` are bijective for every such $`A`
+({forward}`TauCeti.ClassFieldTheory.dualityMap0_kummerCoeff_bijective` and its companions in degrees
+$`1` and $`2`). No filtration of $`A` by modules with trivial action is used, and none need exist:
+over $`\mathbb{Q}_2`, the unramified action of order two on $`\mathbb{Z}/3` has none.
 
 The proof goes up from the trivial-action case in three steps.
 
-* **Open subgroups.** An open subgroup `V` of `G_K` acting trivially on `μₙ` is the absolute Galois
-  group of its fixed field `E`, a finite extension of `K` containing a primitive `n`th root of
-  unity `ζ`. Through `ζ`, the `V`-modules `μₙ` and `ℤ/n` with trivial action are isomorphic, and
-  Tate's duality for finite modules with trivial action over `E`
-  (`TauCeti.ClassFieldTheory.dualityMap0_bijective_of_isPrimitiveRoot` and its companions) gives the
-  bijectivity of the three duality maps of `V` on every finite `V`-module with trivial action
-  killed by `n` (`TauCeti.ClassFieldTheory.dualityMap_bijective_of_smul_kummerCoeff_eq_self`).
-* **Shapiro's lemma.** Corestriction `H²(V, μₙ) → H²(G_K, μₙ)` is bijective
-  (`TauCeti.ClassFieldTheory.explicitCor2_kummerCoeff_bijective`), so Shapiro's lemma carries this
-  duality to the `G_K`-module `Coind_V^{G_K} A`
-  (`TauCeti.ContCohomology.dualityMap0_bijective_discreteCoind_of_bijective` and its companions),
-  which is `TauCeti.ClassFieldTheory.dualityMap_bijective_discreteCoind_kummerCoeff`.
-* **Dimension shifting.** For a general finite `A` killed by `n`, choose an open normal subgroup
-  `V` acting trivially on `A` and on `μₙ`. Along `0 → A → Coind_V^{G_K} A → C → 0`, the four lemma
-  and a count of orders pass from the coinduced modules to `A`
-  (`TauCeti.ContCohomology.dualityMap0_bijective_of_bijective_discreteCoind` and its companions),
-  using `H²(G_K, μₙ) ≃ ℤ/n` (`TauCeti.ClassFieldTheory.h2MuEquivZMod`) and the finiteness of
-  `H¹(G_K, A')`, which reduces in the same way to the finiteness of `H¹(V, ℤ/ℓ) = Eˣ/(Eˣ)ˡ`.
+* *Open subgroups.* An open subgroup $`V` of $`G_K` acting trivially on $`\mu_n` is the absolute
+  Galois group of its fixed field $`E`, a finite extension of $`K` containing a primitive $`n`th
+  root of unity $`\zeta`. Through $`\zeta`, the $`V`-modules $`\mu_n` and $`\mathbb{Z}/n` with
+  trivial action are isomorphic, and Tate's duality for finite modules with trivial action over $`E`
+  ({name}`TauCeti.ClassFieldTheory.dualityMap0_bijective_of_isPrimitiveRoot` and its companions)
+  gives the bijectivity of the three duality maps of $`V` on every finite $`V`-module with trivial
+  action killed by $`n`
+  ({forward}`TauCeti.ClassFieldTheory.dualityMap_bijective_of_smul_kummerCoeff_eq_self`).
+* *Shapiro's lemma.* Corestriction $`H^2(V, \mu_n) \to H^2(G_K, \mu_n)` is bijective
+  ({name}`TauCeti.ClassFieldTheory.explicitCor2_kummerCoeff_bijective`), so Shapiro's lemma carries
+  this duality to the $`G_K`-module $`\operatorname{Coind}_V^{G_K} A`
+  ({name}`TauCeti.ContCohomology.dualityMap0_bijective_discreteCoind_of_bijective` and its
+  companions), which is
+  {forward}`TauCeti.ClassFieldTheory.dualityMap_bijective_discreteCoind_kummerCoeff`.
+* *Dimension shifting.* For a general finite $`A` killed by $`n`, choose an open normal subgroup
+  $`V` acting trivially on $`A` and on $`\mu_n`. Along
+  $`0 \to A \to \operatorname{Coind}_V^{G_K} A \to C \to 0`, the four lemma and a count of orders
+  pass from the coinduced modules to $`A`
+  ({name}`TauCeti.ContCohomology.dualityMap0_bijective_of_bijective_discreteCoind` and its
+  companions), using $`H^2(G_K, \mu_n) \simeq \mathbb{Z}/n`
+  ({name}`TauCeti.ClassFieldTheory.h2MuEquivZMod`) and the finiteness of $`H^1(G_K, A')`, which
+  reduces in the same way to the finiteness of $`H^1(V, \mathbb{Z}/\mathcal{l}) = E^x/(E^x)^l`.
 
-The statements are made on the explicit low-degree cochain model with the single ambient
-coefficient module `μₙ = KummerCoeff K n`, which is the model of the generic duality, Shapiro and
-corestriction API they are assembled from.
+The statements are made on the explicit low-degree cochain model with the single ambient coefficient
+module $`\mu_n` $`=` {forward_lean (ns := TauCeti)}`KummerCoeff K n`, which is the model of the
+generic duality, Shapiro and corestriction API they are assembled from.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.dualityMap_bijective_of_smul_kummerCoeff_eq_self`: Tate's duality for
-  an open subgroup of `G_K` acting trivially on `μₙ`, on its finite modules with trivial action.
-* `TauCeti.ClassFieldTheory.dualityMap_bijective_discreteCoind_kummerCoeff`: Tate's duality for the
-  modules coinduced from such a subgroup.
-* `TauCeti.ClassFieldTheory.dualityMap0_kummerCoeff_bijective`,
-  `dualityMap1_kummerCoeff_bijective` and `dualityMap2_kummerCoeff_bijective`: **local Tate
-  duality** for every finite discrete `G_K`-module killed by `n`.
+* {forward}`TauCeti.ClassFieldTheory.dualityMap_bijective_of_smul_kummerCoeff_eq_self`: Tate's
+  duality for an open subgroup of $`G_K` acting trivially on $`\mu_n`, on its finite modules with
+  trivial action.
+* {forward}`TauCeti.ClassFieldTheory.dualityMap_bijective_discreteCoind_kummerCoeff`: Tate's duality
+  for the modules coinduced from such a subgroup.
+* {forward}`TauCeti.ClassFieldTheory.dualityMap0_kummerCoeff_bijective`,
+  {forward (full := TauCeti.ClassFieldTheory.dualityMap1_kummerCoeff_bijective)}`dualityMap1_kummerCoeff_bijective`
+  and
+  {forward (full := TauCeti.ClassFieldTheory.dualityMap2_kummerCoeff_bijective)}`dualityMap2_kummerCoeff_bijective`:
+  *local Tate duality* for every finite discrete $`G_K`-module killed by $`n`.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Chapter II, §5.2, Theorem 2 and its proof.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (7.2.6).
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, Theorem 2.1 and its proof.
+* J.-P. Serre, _Galois Cohomology_, Chapter II, §5.2, Theorem 2 and its proof.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (7.2.6).
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, Theorem 2.1 and its proof.
 -/
 
 public section
@@ -84,9 +96,10 @@ open ContCohomology
 variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
   {n : ℕ}
 
-/-- An open subgroup `V` of `G_K` acting trivially on `μₙ` is the absolute Galois group of a local
-field containing a primitive `n`th root of unity: a statement about such a field and a topological
-copy of its absolute Galois group holds for `V`. The field is the fixed field of `V`. -/
+/-- An open subgroup {lean}`V` of $`G_K` acting trivially on $`\mu_n` is the absolute Galois group
+of a local field containing a primitive {lean}`n`th root of unity: a statement about such a field
+and a topological copy of its absolute Galois group holds for {lean}`V`. The field is the fixed
+field of {lean}`V`. -/
 private theorem of_isOpen_of_smul_kummerCoeff_eq_self (hn : IsUnit (n : K))
     (V : Subgroup (AbsoluteGaloisGroup K))
     (hV : IsOpen (V : Set (AbsoluteGaloisGroup K)))
@@ -129,10 +142,12 @@ variable (hn : IsUnit (n : K)) (V : Subgroup (AbsoluteGaloisGroup K))
 
 include hn hV hVN hA hAV
 
-/-- **Tate's duality on an open subgroup acting trivially on `μₙ`.** Let `V` be an open subgroup of
-`G_K` acting trivially on `μₙ`, for `n` invertible in the local field `K`. For every finite discrete
-`V`-module `A` killed by `n` on which `V` acts trivially, the three duality maps
-`Hⁱ(V, A) → Hom(H²⁻ⁱ(V, Hom(A, μₙ)), H²(V, μₙ))` are bijective. -/
+/-- *Tate's duality on an open subgroup acting trivially on $`\mu_n`.* Let {lean}`V` be an open
+subgroup of $`G_K` acting trivially on $`\mu_n`, for {lean}`n` invertible in the local field
+{lean}`K`. For every finite discrete {lean}`V`-module {lean}`A` killed by {lean}`n` on which
+{lean}`V` acts trivially, the three duality maps
+$`H^i(V, A) \to \operatorname{Hom}(H^{2-i}(V, \operatorname{Hom}(A, \mu_n)), H^2(V, \mu_n))` are
+bijective. -/
 theorem dualityMap_bijective_of_smul_kummerCoeff_eq_self :
     Function.Bijective (dualityMap0 V A (KummerCoeff K n)) ∧
       Function.Bijective (dualityMap1 V A (KummerCoeff K n)) ∧
@@ -155,11 +170,12 @@ theorem dualityMap_bijective_of_smul_kummerCoeff_eq_self :
     (dualityMap2_bijective_iff_of_bijective hf).2
       (dualityMap2_bijective_of_isPrimitiveRoot hζ φ htriv A hA hAV)⟩
 
-/-- **Tate's duality on a module coinduced from an open subgroup acting trivially on `μₙ`.** Let
-`V` be an open subgroup of `G_K` acting trivially on `μₙ`, for `n` invertible in the local field
-`K`, and `A` a finite discrete `V`-module killed by `n` on which `V` acts trivially. Then the three
-duality maps of `G_K` are bijective on `Coind_V^{G_K} A`: by Shapiro's lemma they are those of `V`
-on `A`, followed by corestriction on `H²(-, μₙ)`, which is bijective. -/
+/-- *Tate's duality on a module coinduced from an open subgroup acting trivially on $`\mu_n`.* Let
+{lean}`V` be an open subgroup of $`G_K` acting trivially on $`\mu_n`, for {lean}`n` invertible in
+the local field {lean}`K`, and {lean}`A` a finite discrete {lean}`V`-module killed by {lean}`n` on
+which {lean}`V` acts trivially. Then the three duality maps of $`G_K` are bijective on
+$`\operatorname{Coind}_V^{G_K} A`: by Shapiro's lemma they are those of {lean}`V` on {lean}`A`,
+followed by corestriction on $`H^2(-, \mu_n)`, which is bijective. -/
 theorem dualityMap_bijective_discreteCoind_kummerCoeff [V.FiniteIndex] :
     Function.Bijective
         (dualityMap0 (AbsoluteGaloisGroup K) (DiscreteCoind (AbsoluteGaloisGroup K) V A)
@@ -190,9 +206,10 @@ variable (hn : IsUnit (n : K)) (V : Subgroup (AbsoluteGaloisGroup K))
 
 include hn hV hVN hA hAV
 
-/-- The three duality maps of `G_K` with coefficients in `μₙ` are bijective on `A` once an open
-normal subgroup `V` acts trivially on `A` and on `μₙ`: dimension shifting along
-`0 → A → Coind_V^{G_K} A → C → 0`, from Tate's duality on the coinduced modules. -/
+/-- The three duality maps of $`G_K` with coefficients in $`\mu_n` are bijective on {lean}`A` once
+an open normal subgroup {lean}`V` acts trivially on {lean}`A` and on $`\mu_n`: dimension shifting
+along $`0 \to A \to \operatorname{Coind}_V^{G_K} A \to C \to 0`, from Tate's duality on the
+coinduced modules. -/
 private theorem dualityMap_kummerCoeff_bijective_of_smul_eq_self [V.Normal] [V.FiniteIndex] :
     Function.Bijective (dualityMap0 (AbsoluteGaloisGroup K) A (KummerCoeff K n)) ∧
       Function.Bijective (dualityMap1 (AbsoluteGaloisGroup K) A (KummerCoeff K n)) ∧
@@ -216,8 +233,8 @@ private theorem dualityMap_kummerCoeff_bijective_of_smul_eq_self [V.Normal] [V.F
       hA hAV⟩
 
 omit hV hVN hAV in
-/-- The three duality maps of `G_K` with coefficients in `μₙ` are bijective on `A`, through an
-open normal subgroup acting trivially on `A` and on `μₙ`. -/
+/-- The three duality maps of $`G_K` with coefficients in $`\mu_n` are bijective on {lean}`A`,
+through an open normal subgroup acting trivially on {lean}`A` and on $`\mu_n`. -/
 private theorem dualityMap_kummerCoeff_bijective :
     Function.Bijective (dualityMap0 (AbsoluteGaloisGroup K) A (KummerCoeff K n)) ∧
       Function.Bijective (dualityMap1 (AbsoluteGaloisGroup K) A (KummerCoeff K n)) ∧
@@ -231,25 +248,31 @@ private theorem dualityMap_kummerCoeff_bijective :
     (fun v hv y ↦ h₁ v hv.1 y trivial) A hA fun v hv a ↦ h₂ v hv.2 a trivial
 
 omit hV hVN hAV in
-/-- **Local Tate duality in degree zero.** Let `K` be a nonarchimedean local field and `n` a natural
-number invertible in `K`. For every finite discrete `G_K`-module `A` killed by `n`, Tate's duality
-map `H⁰(G_K, A) → Hom(H²(G_K, Hom(A, μₙ)), H²(G_K, μₙ))` is bijective. -/
+/-- *Local Tate duality in degree zero.* Let {lean}`K` be a nonarchimedean local field and {lean}`n`
+a natural number invertible in {lean}`K`. For every finite discrete $`G_K`-module {lean}`A` killed
+by {lean}`n`, Tate's duality map
+$`H^0(G_K, A) \to \operatorname{Hom}(H^2(G_K, \operatorname{Hom}(A, \mu_n)), H^2(G_K, \mu_n))` is
+bijective. -/
 theorem dualityMap0_kummerCoeff_bijective :
     Function.Bijective (dualityMap0 (AbsoluteGaloisGroup K) A (KummerCoeff K n)) :=
   (dualityMap_kummerCoeff_bijective hn A hA).1
 
 omit hV hVN hAV in
-/-- **Local Tate duality in degree one.** Let `K` be a nonarchimedean local field and `n` a natural
-number invertible in `K`. For every finite discrete `G_K`-module `A` killed by `n`, Tate's duality
-map `H¹(G_K, A) → Hom(H¹(G_K, Hom(A, μₙ)), H²(G_K, μₙ))` is bijective. -/
+/-- *Local Tate duality in degree one.* Let {lean}`K` be a nonarchimedean local field and {lean}`n`
+a natural number invertible in {lean}`K`. For every finite discrete $`G_K`-module {lean}`A` killed
+by {lean}`n`, Tate's duality map
+$`H^1(G_K, A) \to \operatorname{Hom}(H^1(G_K, \operatorname{Hom}(A, \mu_n)), H^2(G_K, \mu_n))` is
+bijective. -/
 theorem dualityMap1_kummerCoeff_bijective :
     Function.Bijective (dualityMap1 (AbsoluteGaloisGroup K) A (KummerCoeff K n)) :=
   (dualityMap_kummerCoeff_bijective hn A hA).2.1
 
 omit hV hVN hAV in
-/-- **Local Tate duality in degree two.** Let `K` be a nonarchimedean local field and `n` a natural
-number invertible in `K`. For every finite discrete `G_K`-module `A` killed by `n`, Tate's duality
-map `H²(G_K, A) → Hom(H⁰(G_K, Hom(A, μₙ)), H²(G_K, μₙ))` is bijective. -/
+/-- *Local Tate duality in degree two.* Let {lean}`K` be a nonarchimedean local field and {lean}`n`
+a natural number invertible in {lean}`K`. For every finite discrete $`G_K`-module {lean}`A` killed
+by {lean}`n`, Tate's duality map
+$`H^2(G_K, A) \to \operatorname{Hom}(H^0(G_K, \operatorname{Hom}(A, \mu_n)), H^2(G_K, \mu_n))` is
+bijective. -/
 theorem dualityMap2_kummerCoeff_bijective :
     Function.Bijective (dualityMap2 (AbsoluteGaloisGroup K) A (KummerCoeff K n)) :=
   (dualityMap_kummerCoeff_bijective hn A hA).2.2

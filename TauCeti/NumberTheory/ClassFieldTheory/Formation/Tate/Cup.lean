@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.ClassFormation
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Product
 
+set_option doc.verso true
+
 /-!
 # Cup product with a class of a finite normal layer
 
@@ -18,8 +20,8 @@ representation is removed using the left unitor. For a class formation, the chos
 fundamental class. This is the map whose invertibility is asserted by Tate's theorem.
 
 The construction uses the Tate cup product of
-`TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Product`, following the cup product
-formulation in Artin and Tate, *Class Field Theory*, Chapter XIV, §4.
+{module}`TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Product`, following the cup
+product formulation in Artin and Tate, _Class Field Theory_, Chapter XIV, §4.
 -/
 
 public noncomputable section
@@ -31,8 +33,8 @@ namespace TauCeti.ClassFieldTheory
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [TotallyDisconnectedSpace G]
 
-/-- Cup product with a class in `H²(U/V, A^V)`, viewed in Tate degree two, followed by the
-tensor-unit isomorphism `ℤ ⊗ A^V ≅ A^V`. -/
+/-- Cup product with a class in $`H^2(U/V, A^V)`, viewed in Tate degree two, followed by the
+tensor-unit isomorphism $`\mathbb{Z} \otimes A^V \cong A^V`. -/
 def cupClass (F : Formation G) (L : NormalLayer G) (u : L.H F 2) (r : ℤ) :
     L.TrivialTateH r →+ L.TateH F (r + 2) :=
   { toFun := fun x => (tateCohomologyFunctor (r + 2)).map (λ_ (L.rep F)).hom
@@ -43,8 +45,8 @@ def cupClass (F : Formation G) (L : NormalLayer G) (u : L.H F 2) (r : ℤ) :
 
 -- Keep this as a named rewrite: making it a simp lemma would make
 -- `cupClass_trivialOne` fail `simpNF`.
-/-- The map `cupClass` evaluates by taking the Tate cup product with the degree-two image of
-`u`, then applying the left unitor to the coefficient representation. -/
+/-- The map {name}`cupClass` evaluates by taking the Tate cup product with the degree-two image of
+{lean}`u`, then applying the left unitor to the coefficient representation. -/
 theorem cupClass_apply (F : Formation G) (L : NormalLayer G) (u : L.H F 2) (r : ℤ)
     (x : L.TrivialTateH r) :
     cupClass F L u r x =
@@ -76,7 +78,7 @@ def cupFundamentalClass (cf : ClassFormation F) (L : NormalLayer G) (r : ℤ) :
     L.TrivialTateH r →+ L.TateH F (r + 2) :=
   cupClass F L (cf.fundamentalClass L) r
 
-/-- The map `cupFundamentalClass` evaluates as `cupClass` at the fundamental class. -/
+/-- The map {name}`cupFundamentalClass` evaluates as {name}`cupClass` at the fundamental class. -/
 @[simp]
 theorem cupFundamentalClass_apply (cf : ClassFormation F) (L : NormalLayer G) (r : ℤ)
     (x : L.TrivialTateH r) :

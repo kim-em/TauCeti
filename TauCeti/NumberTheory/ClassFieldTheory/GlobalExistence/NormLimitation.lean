@@ -10,43 +10,51 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Global.ClassFormation
 public import TauCeti.NumberTheory.ClassFieldTheory.GlobalExistence.NormSubgroup
 
 import TauCeti.NumberTheory.ClassFieldTheory.Formation.Reciprocity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm limitation and uniqueness for global norm subgroups
 
-Let `K` be a number field. Global reciprocity, in the form of the global class formation
-`globalClassFormation K`, controls which open normal subgroups of `G_K` a global norm subgroup
-`N_{L/K}(C_L) ≤ C_K` can see:
+Let $`K` be a number field. Global reciprocity, in the form of the global class formation
+$`\operatorname{globalClassFormation}(K)`, controls which open normal subgroups of $`G_K` a global
+norm subgroup $`N_{L/K}(C_L) \le C_K` can see:
 
-* **norm limitation** (`globalNormSubgroup_maximalAbelianLayer`): a finite Galois extension `L/K`
-  and its maximal abelian subextension have the same idele-class norm group;
-* for an abelian layer `W`, inclusion of norm subgroups is equivalent to inclusion of the layer
-  subgroups (`globalNormSubgroup_le_iff_of_isAbelian`);
-  for concrete extensions `L/K` Galois and `M/K` abelian this says that
-  `N_{L/K}(C_L) ≤ N_{M/K}(C_M)` exactly when `M` embeds in `L` over `K`
-  (`range_ideleClassNormMap_le_iff_nonempty_algHom`);
-* **uniqueness** (`globalClassField_unique`): two finite abelian extensions of `K` with the same
-  idele-class norm group are equal.
+* *norm limitation*
+  ({forward (full := TauCeti.ClassFieldTheory.globalNormSubgroup_maximalAbelianLayer)}`globalNormSubgroup_maximalAbelianLayer`):
+  a finite Galois extension $`L/K` and its maximal abelian subextension have the same idele-class
+  norm group;
+* for an abelian layer $`W`, inclusion of norm subgroups is equivalent to inclusion of the layer
+  subgroups
+  ({forward (full := TauCeti.ClassFieldTheory.globalNormSubgroup_le_iff_of_isAbelian)}`globalNormSubgroup_le_iff_of_isAbelian`);
+  for concrete extensions $`L/K` Galois and $`M/K` abelian this says that
+  $`N_{L/K}(C_L) \le N_{M/K}(C_M)` exactly when $`M` embeds in $`L` over $`K`
+  ({forward (full := TauCeti.ClassFieldTheory.range_ideleClassNormMap_le_iff_nonempty_algHom)}`range_ideleClassNormMap_le_iff_nonempty_algHom`);
+* *uniqueness*
+  ({forward (full := TauCeti.ClassFieldTheory.globalClassField_unique)}`globalClassField_unique`):
+  two finite abelian extensions of $`K` with the same idele-class norm group are equal.
 
 These are the norm-subgroup laws of an arbitrary class formation
-(`ClassFormation.normSubgroup_maximalAbelianLayer`,
-`ClassFormation.normSubgroup_le_iff_of_isAbelian`) applied to the global class formation and read
-on `C_K` through `globalGroundOrderIso`.
+({name (full := TauCeti.ClassFieldTheory.ClassFormation.normSubgroup_maximalAbelianLayer)}`ClassFormation.normSubgroup_maximalAbelianLayer`,
+{name (full := TauCeti.ClassFieldTheory.ClassFormation.normSubgroup_le_iff_of_isAbelian)}`ClassFormation.normSubgroup_le_iff_of_isAbelian`)
+applied to the global class formation and read on $`C_K` through
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`globalGroundOrderIso`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.globalNormSubgroup_maximalAbelianLayer`: norm limitation.
-* `TauCeti.ClassFieldTheory.globalNormSubgroup_le_iff_of_isAbelian`: norm subgroups detect the
-  order on abelian layers.
-* `TauCeti.ClassFieldTheory.range_ideleClassNormMap_le_iff_nonempty_algHom`: idele-class norm
-  groups detect embeddings of finite abelian extensions.
-* `TauCeti.ClassFieldTheory.globalClassField_unique`: a finite abelian extension is determined by
-  its idele-class norm group.
+* {forward}`TauCeti.ClassFieldTheory.globalNormSubgroup_maximalAbelianLayer`: norm limitation.
+* {forward}`TauCeti.ClassFieldTheory.globalNormSubgroup_le_iff_of_isAbelian`: norm subgroups detect
+  the order on abelian layers.
+* {forward}`TauCeti.ClassFieldTheory.range_ideleClassNormMap_le_iff_nonempty_algHom`: idele-class
+  norm groups detect embeddings of finite abelian extensions.
+* {forward}`TauCeti.ClassFieldTheory.globalClassField_unique`: a finite abelian extension is
+  determined by its idele-class norm group.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §6.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §6.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §6.
 -/
 
 public noncomputable section
@@ -58,7 +66,7 @@ open NormalLayer
 variable {K : Type} [Field K] [NumberField K]
 
 variable (K) in
-/-- **Global norm limitation.** A finite Galois extension of a number field and its maximal
+/-- *Global norm limitation.* A finite Galois extension of a number field and its maximal
 abelian subextension have the same idele-class norm group. -/
 @[simp]
 theorem globalNormSubgroup_maximalAbelianLayer
@@ -68,9 +76,9 @@ theorem globalNormSubgroup_maximalAbelianLayer
   rw [globalGroundOrderIso_globalNormSubgroup, globalGroundOrderIso_globalNormSubgroup,
     (globalClassFormation K).normSubgroup_maximalAbelianLayer]
 
-/-- For a finite abelian layer `W` and any finite layer `V` of a number field, inclusion of global
-norm subgroups is equivalent to inclusion of the layer subgroups. On class fields the latter
-inclusion is reversed. -/
+/-- For a finite abelian layer {lean}`W` and any finite layer {lean}`V` of a number field, inclusion
+of global norm subgroups is equivalent to inclusion of the layer subgroups. On class fields the
+latter inclusion is reversed. -/
 theorem globalNormSubgroup_le_iff_of_isAbelian
     {V W : OpenNormalSubgroup (AbsoluteGaloisGroup K)} (hW : W.IsAbelianClassFieldLayer) :
     globalNormSubgroup K V ≤ globalNormSubgroup K W ↔ V ≤ W := by
@@ -78,7 +86,7 @@ theorem globalNormSubgroup_le_iff_of_isAbelian
     globalGroundOrderIso_globalNormSubgroup]
   exact (globalClassFormation K).normSubgroup_le_iff_of_isAbelian hW
 
-/-- **Uniqueness of finite abelian global class fields.** Two abelian layers of a number field
+/-- *Uniqueness of finite abelian global class fields.* Two abelian layers of a number field
 with the same idele-class norm group are equal. The abelianity hypotheses are essential: by norm
 limitation, every layer has the norm group of its maximal abelian sublayer. -/
 theorem globalClassField_unique
@@ -90,10 +98,10 @@ theorem globalClassField_unique
     ((globalNormSubgroup_le_iff_of_isAbelian hV).1 h.ge)
 
 open _root_.NumberField GlobalNumberFields in
-/-- **Idele-class norm groups detect embeddings of abelian extensions.** For finite extensions
-`L/K` Galois and `M/K` abelian, `N_{L/K}(C_L) ≤ N_{M/K}(C_M)` exactly when `M` embeds in `L`
-over `K`. This is `globalNormSubgroup_le_iff_of_isAbelian` read on the fields cut out by the two
-layers. -/
+/-- *Idele-class norm groups detect embeddings of abelian extensions.* For finite extensions $`L/K`
+Galois and $`M/K` abelian, $`N_{L/K}(C_L) \le N_{M/K}(C_M)` exactly when {lean}`M` embeds in
+{lean}`L` over {lean}`K`. This is {name}`globalNormSubgroup_le_iff_of_isAbelian` read on the fields
+cut out by the two layers. -/
 theorem range_ideleClassNormMap_le_iff_nonempty_algHom (L M : Type*) [Field L] [NumberField L]
     [Algebra K L] [IsGalois K L] [Field M] [NumberField M] [Algebra K M] [IsAbelianGalois K M] :
     (ideleClassNormMap K L : IdeleClassGroup (𝓞 L) L →* IdeleClassGroup (𝓞 K) K).range ≤

@@ -11,80 +11,96 @@ public import TauCeti.NumberTheory.NumberField.Global.Ideles.Ray.Subgroup
 import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Open
 import TauCeti.NumberTheory.ClassFieldTheory.Global.Cyclotomic.ProductFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible moduli, the conductor, and the real places
 
-Let `L/K` be an extension of number fields. A modulus `𝔪` of `K` is **admissible** for `L/K`
-(`IsAdmissibleModulus K L 𝔪`) when its ray subgroup lies in the idele-class norm group
-`N_{L/K}(C_L)`. For an abelian extension this is the condition under which the global Artin map
-factors through the ray class group of `𝔪`, which is why ray-class reciprocity is stated for
-admissible moduli. Admissibility is inherited by multiples (`IsAdmissibleModulus.of_dvd`),
+Let $`L/K` be an extension of number fields. A modulus $`\mathfrak{m}` of $`K` is *admissible* for
+$`L/K` ($`\operatorname{IsAdmissibleModulus}(K, L, \mathfrak{m})`) when its ray subgroup lies in the
+idele-class norm group $`N_{L/K}(C_L)`. For an abelian extension this is the condition under which
+the global Artin map factors through the ray class group of $`\mathfrak{m}`, which is why ray-class
+reciprocity is stated for admissible moduli. Admissibility is inherited by multiples
+({forward (full := TauCeti.ClassFieldTheory.IsAdmissibleModulus.of_dvd)}`IsAdmissibleModulus.of_dvd`),
 because ray subgroups shrink as the modulus grows, and by subextensions
-(`IsAdmissibleModulus.tower_bot`), because norms compose in towers.
+({forward (full := TauCeti.ClassFieldTheory.IsAdmissibleModulus.tower_bot)}`IsAdmissibleModulus.tower_bot`),
+because norms compose in towers.
 
-The norm group `N_{L/K}(C_L)` is open, so it has a conductor in the sense of
-`OpenSubgroup.ideleClassConductor`: the **conductor** `abelianConductor K L` of `L/K` is the least
-admissible modulus, and a modulus is admissible exactly when the conductor divides it
-(`isAdmissibleModulus_iff_abelianConductor_dvd`). The conductor of a subextension divides that of
-the extension (`abelianConductor_dvd_abelianConductor`), and `K`-isomorphic extensions have the
-same conductor (`abelianConductor_eq_of_algEquiv`). None of this uses a reciprocity law.
+The norm group $`N_{L/K}(C_L)` is open, so it has a conductor in the sense of
+{name}`OpenSubgroup.ideleClassConductor`: the *conductor* $`\operatorname{abelianConductor}(K, L)`
+of $`L/K` is the least admissible modulus, and a modulus is admissible exactly when the conductor
+divides it
+({forward (full := TauCeti.ClassFieldTheory.isAdmissibleModulus_iff_abelianConductor_dvd)}`isAdmissibleModulus_iff_abelianConductor_dvd`).
+The conductor of a subextension divides that of the extension
+({forward (full := TauCeti.ClassFieldTheory.abelianConductor_dvd_abelianConductor)}`abelianConductor_dvd_abelianConductor`),
+and $`K`-isomorphic extensions have the same conductor
+({forward (full := TauCeti.ClassFieldTheory.abelianConductor_eq_of_algEquiv)}`abelianConductor_eq_of_algEquiv`).
+None of this uses a reciprocity law.
 
-This file shows that the real places cannot be left out of an admissible modulus when `L` contains
-enough roots of unity. Let `w` be a real place of `K` and suppose that `L` contains a primitive
-`pⁿ`-th root of unity with `pⁿ > 2`. Then the idele class that is `-1` at `w` and `1` everywhere
-else is not a norm from `L` (`ofCompletion_neg_one_notMem_range_ideleClassNormMap`). Suppose that
-`(-1)_w · α` is the norm of an idele of `L` for some `α ∈ Kˣ`. Then `α` is a local norm from
-`K_v ⊗[K] L` at every place `v ≠ w` and `-α` is one at `w`, so, by
-`abelianizedLocalCyclotomicCharacter_artinMap_mem_unitsPrincipal` and its archimedean
-counterpart, the `p`-adic cyclotomic characters `χ_p(Art_v(α))` are `≡ 1 mod pⁿ` for `v ≠ w`,
-while `χ_p(Art_w(α)) ≡ -1`, since `χ_p(Art_w(-1)) = -1` at a real place. Their product is `1` by
-the cyclotomic product formula
-(`finprod_mul_prod_abelianizedLocalCyclotomicCharacter_artinMap_eq_one`), which forces
-`-1 ≡ 1 mod pⁿ`. No global reciprocity law is used.
+This file shows that the real places cannot be left out of an admissible modulus when $`L` contains
+enough roots of unity. Let $`w` be a real place of $`K` and suppose that $`L` contains a primitive
+$`p^n`-th root of unity with $`p^n > 2`. Then the idele class that is $`-1` at $`w` and $`1`
+everywhere else is not a norm from $`L`
+({forward (full := TauCeti.ClassFieldTheory.ofCompletion_neg_one_notMem_range_ideleClassNormMap)}`ofCompletion_neg_one_notMem_range_ideleClassNormMap`).
+Suppose that $`(-1)_w \cdot \alpha` is the norm of an idele of $`L` for some $`\alpha \in K^x`. Then
+$`\alpha` is a local norm from $`K_v \otimes_{K} L` at every place $`v \ne w` and $`-\alpha` is one
+at $`w`, so, by
+{name (full := TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap_mem_unitsPrincipal)}`abelianizedLocalCyclotomicCharacter_artinMap_mem_unitsPrincipal`
+and its archimedean counterpart, the $`p`-adic cyclotomic characters
+$`\chi_p(\operatorname{Art}_v(\alpha))` are $`\equiv 1 \bmod p^n` for $`v \ne w`, while
+$`\chi_p(\operatorname{Art}_w(\alpha)) \equiv -1`, since $`\chi_p(\operatorname{Art}_w(-1)) = -1` at
+a real place. Their product is $`1` by the cyclotomic product formula
+({name (full := TauCeti.ClassFieldTheory.finprod_mul_prod_abelianizedLocalCyclotomicCharacter_artinMap_eq_one)}`finprod_mul_prod_abelianizedLocalCyclotomicCharacter_artinMap_eq_one`),
+which forces $`-1 \equiv 1 \bmod p^n`. No global reciprocity law is used.
 
-That idele class lies in the ray subgroup of every modulus whose infinite part omits `w`
-(`TauCeti.GlobalNumberFields.ofCompletion_mem_raySubgroup`), so no such modulus is admissible
-(`not_isAdmissibleModulus_of_forall_ne`). For `ℚ(i)/ℚ` this rejects the trivial modulus
-(`not_isAdmissibleModulus_one_Qi`), whose ray class group is trivial although the unramified prime
-`3` does not split in `ℚ(i)`. It also rejects the modulus `(4)`, which contains the only ramified
-prime: the conductor of `ℚ(i)/ℚ` is `(4) · ∞`. In terms of the conductor, every real place of `K`
-lies in the infinite part of the conductor of `L/K` (`mem_abelianConductor_infinitePart`), and
-the real place of `ℚ` in that of `ℚ(i)/ℚ` (`mem_abelianConductor_infinitePart_Qi`).
+That idele class lies in the ray subgroup of every modulus whose infinite part omits $`w`
+({name}`TauCeti.GlobalNumberFields.ofCompletion_mem_raySubgroup`), so no such modulus is admissible
+({forward (full := TauCeti.ClassFieldTheory.not_isAdmissibleModulus_of_forall_ne)}`not_isAdmissibleModulus_of_forall_ne`).
+For $`\mathbb{Q}(i)/\mathbb{Q}` this rejects the trivial modulus
+({forward (full := TauCeti.ClassFieldTheory.not_isAdmissibleModulus_one_Qi)}`not_isAdmissibleModulus_one_Qi`),
+whose ray class group is trivial although the unramified prime $`3` does not split in
+$`\mathbb{Q}(i)`. It also rejects the modulus $`(4)`, which contains the only ramified prime: the
+conductor of $`\mathbb{Q}(i)/\mathbb{Q}` is $`(4) \cdot \infty`. In terms of the conductor, every
+real place of $`K` lies in the infinite part of the conductor of $`L/K`
+({forward (full := TauCeti.ClassFieldTheory.mem_abelianConductor_infinitePart)}`mem_abelianConductor_infinitePart`),
+and the real place of $`\mathbb{Q}` in that of $`\mathbb{Q}(i)/\mathbb{Q}`
+({forward (full := TauCeti.ClassFieldTheory.mem_abelianConductor_infinitePart_Qi)}`mem_abelianConductor_infinitePart_Qi`).
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.IsAdmissibleModulus`: the ray subgroup of `𝔪` lies in the idele-class
-  norm group of `L/K`.
-* `TauCeti.ClassFieldTheory.abelianConductor`: the conductor of `L/K`, its least admissible
-  modulus.
+* {forward}`TauCeti.ClassFieldTheory.IsAdmissibleModulus`: the ray subgroup of $`\mathfrak{m}` lies
+  in the idele-class norm group of $`L/K`.
+* {forward}`TauCeti.ClassFieldTheory.abelianConductor`: the conductor of $`L/K`, its least
+  admissible modulus.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.isAdmissibleModulus_iff_abelianConductor_dvd`: a modulus is
+* {forward}`TauCeti.ClassFieldTheory.isAdmissibleModulus_iff_abelianConductor_dvd`: a modulus is
   admissible exactly when the conductor divides it.
-* `TauCeti.ClassFieldTheory.exponent_abelianConductor_le_iff`: the exponent of a finite place
-  `v` in the conductor is at most `n` exactly when the classes of the ideles concentrated at `v`
-  with component in `U(K_v, n)` are norms from `L`.
-* `TauCeti.ClassFieldTheory.abelianConductor_dvd_abelianConductor`: in a tower `K ⊆ L ⊆ M`, the
-  conductor of `L/K` divides that of `M/K`.
-* `TauCeti.ClassFieldTheory.abelianConductor_eq_of_algEquiv`: `K`-isomorphic extensions have the
-  same conductor.
-* `TauCeti.ClassFieldTheory.ofCompletion_neg_one_notMem_range_ideleClassNormMap`: if `L` contains a
-  primitive `pⁿ`-th root of unity with `pⁿ > 2`, the class of `-1` at a real place of `K` is not
-  a norm from `L`.
-* `TauCeti.ClassFieldTheory.not_isAdmissibleModulus_of_forall_ne`: under the same hypothesis, a
-  modulus whose infinite part omits a real place is not admissible.
-* `TauCeti.ClassFieldTheory.not_isAdmissibleModulus_one_Qi`: the trivial modulus is not admissible
-  for `ℚ(i)/ℚ`.
-* `TauCeti.ClassFieldTheory.mem_abelianConductor_infinitePart`: under the same hypothesis, every
-  real place of `K` lies in the infinite part of the conductor of `L/K`.
+* {forward}`TauCeti.ClassFieldTheory.exponent_abelianConductor_le_iff`: the exponent of a finite
+  place $`v` in the conductor is at most $`n` exactly when the classes of the ideles concentrated at
+  $`v` with component in $`U(K_v, n)` are norms from $`L`.
+* {forward}`TauCeti.ClassFieldTheory.abelianConductor_dvd_abelianConductor`: in a tower
+  $`K \subseteq L \subseteq M`, the conductor of $`L/K` divides that of $`M/K`.
+* {forward}`TauCeti.ClassFieldTheory.abelianConductor_eq_of_algEquiv`: $`K`-isomorphic extensions
+  have the same conductor.
+* {forward}`TauCeti.ClassFieldTheory.ofCompletion_neg_one_notMem_range_ideleClassNormMap`: if $`L`
+  contains a primitive $`p^n`-th root of unity with $`p^n > 2`, the class of $`-1` at a real place
+  of $`K` is not a norm from $`L`.
+* {forward}`TauCeti.ClassFieldTheory.not_isAdmissibleModulus_of_forall_ne`: under the same
+  hypothesis, a modulus whose infinite part omits a real place is not admissible.
+* {forward}`TauCeti.ClassFieldTheory.not_isAdmissibleModulus_one_Qi`: the trivial modulus is not
+  admissible for $`\mathbb{Q}(i)/\mathbb{Q}`.
+* {forward}`TauCeti.ClassFieldTheory.mem_abelianConductor_infinitePart`: under the same hypothesis,
+  every real place of $`K` lies in the infinite part of the conductor of $`L/K`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V (admissible moduli and the conductor of an
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V (admissible moduli and the conductor of an
   abelian extension) and Chapter VII, Example 8.2 (the cyclotomic product formula).
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI (the conductor and the ray class fields).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI (the conductor and the ray class fields).
 -/
 
 public section
@@ -97,13 +113,13 @@ open IsDedekindDomain NumberField NumberField.InfinitePlace TauCeti.GlobalNumber
 
 variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
-/-! ### The class of `-1` at a real place -/
+/-! ### The class of $`-1` at a real place -/
 
-/-- **The product formula forces `-1` into the principal units.** If the `p`-adic cyclotomic
-characters of the local Artin symbols of `α⁻¹` lie in `U = 1 + pⁿ ℤ_p` at every place other than
-the real place `w`, and that of the local Artin symbol of `-α⁻¹` lies in `U` at `w`, then
-`-1 ∈ U`, since the cyclotomic characters of the local Artin symbols of `α⁻¹` multiply to `1` and
-the one of `Art_w(-1)` is `-1`. -/
+/-- *The product formula forces $`-1` into the principal units.* If the {lean}`p`-adic cyclotomic
+characters of the local Artin symbols of $`\alpha^{-1}` lie in $`U = 1 + p^n \mathbb{Z}_p` at every
+place other than the real place {lean}`w`, and that of the local Artin symbol of $`-\alpha^{-1}`
+lies in $`U` at {lean}`w`, then $`-1 \in U`, since the cyclotomic characters of the local Artin
+symbols of $`\alpha^{-1}` multiply to $`1` and the one of $`\operatorname{Art}_w(-1)` is $`-1`. -/
 private theorem neg_one_mem_unitsPrincipal_of_forall_mem (p : ℕ) [Fact p.Prime] {n : ℕ}
     {w : InfinitePlace K} (hw : w.IsReal) (α : Kˣ)
     (hA : ∀ v : HeightOneSpectrum (𝓞 K),
@@ -132,10 +148,10 @@ private theorem neg_one_mem_unitsPrincipal_of_forall_mem (p : ℕ) [Fact p.Prime
   rw [← key]
   exact U.mul_mem hF (U.mul_mem hC hP)
 
-/-- **The class of `-1` at a real place is not a norm from an extension containing `μ_{pⁿ}`.**
-Let `w` be a real place of `K` and let `L/K` contain a primitive `pⁿ`-th root of unity with
-`pⁿ > 2`. Then the idele class that is `-1` at `w` and `1` at every other place is not the norm of
-an idele class of `L`. -/
+/-- *The class of $`-1` at a real place is not a norm from an extension containing $`\mu_{p^n}`.*
+Let {lean}`w` be a real place of {lean}`K` and let $`L/K` contain a primitive $`p^n`-th root of
+unity with $`p^n > 2`. Then the idele class that is $`-1` at {lean}`w` and $`1` at every other place
+is not the norm of an idele class of {lean}`L`. -/
 theorem ofCompletion_neg_one_notMem_range_ideleClassNormMap (p : ℕ) [Fact p.Prime]
     {w : InfinitePlace K} (hw : w.IsReal) {n : ℕ} {ζ : L} (hζ : IsPrimitiveRoot ζ (p ^ n))
     (hpn : 2 < p ^ n) :
@@ -182,9 +198,9 @@ theorem ofCompletion_neg_one_notMem_range_ideleClassNormMap (p : ℕ) [Fact p.Pr
 
 /-! ### Admissible moduli -/
 
-/-- A modulus `𝔪` of `K` is **admissible** for the extension `L/K` when the ray subgroup of `𝔪`
-lies in the idele-class norm group `N_{L/K}(C_L)`: every idele class satisfying the congruence
-and sign conditions of `𝔪` is a norm from `L`. -/
+/-- A modulus {lean}`𝔪` of {lean}`K` is *admissible* for the extension $`L/K` when the ray subgroup
+of {lean}`𝔪` lies in the idele-class norm group $`N_{L/K}(C_L)`: every idele class satisfying the
+congruence and sign conditions of {lean}`𝔪` is a norm from {lean}`L`. -/
 def IsAdmissibleModulus (𝔪 : Modulus K) : Prop :=
   raySubgroup 𝔪 ≤
     (ideleClassNormMap K L : IdeleClassGroup (𝓞 L) L →* IdeleClassGroup (𝓞 K) K).range
@@ -197,14 +213,14 @@ theorem isAdmissibleModulus_iff {𝔪 : Modulus K} :
       (ideleClassNormMap K L : IdeleClassGroup (𝓞 L) L →* IdeleClassGroup (𝓞 K) K).range :=
   Iff.rfl
 
-/-- **Admissibility passes to multiples**: the ray subgroup shrinks as the modulus grows. -/
+/-- *Admissibility passes to multiples*: the ray subgroup shrinks as the modulus grows. -/
 theorem IsAdmissibleModulus.of_dvd {𝔪 𝔫 : Modulus K} (h𝔪 : IsAdmissibleModulus K L 𝔪)
     (h : 𝔪 ∣ 𝔫) : IsAdmissibleModulus K L 𝔫 :=
   (raySubgroup_antitone h).trans h𝔪
 
 variable {M : Type} [Field M] [NumberField M] [Algebra L M] [Algebra K M] [IsScalarTower K L M] in
-/-- **Admissibility passes to subextensions**: a norm from `M` is a norm from every intermediate
-field `L`. -/
+/-- *Admissibility passes to subextensions*: a norm from {lean}`M` is a norm from every intermediate
+field {lean}`L`. -/
 theorem IsAdmissibleModulus.tower_bot {𝔪 : Modulus K} (h : IsAdmissibleModulus K M 𝔪) :
     IsAdmissibleModulus K L 𝔪 :=
   h.trans (range_ideleClassNormMap_le_of_algHom (IsScalarTower.toAlgHom K L M))
@@ -212,27 +228,27 @@ theorem IsAdmissibleModulus.tower_bot {𝔪 : Modulus K} (h : IsAdmissibleModulu
 /-! ### The conductor -/
 
 variable (K L) in
-/-- **The conductor of an extension of number fields**: the least admissible modulus of `L/K`,
-that is, the conductor of the idele-class norm group `N_{L/K}(C_L)`, which is open. The admissible
-moduli are exactly its multiples (`isAdmissibleModulus_iff_abelianConductor_dvd`). For an abelian
-extension this is the conductor of class field theory; the definition itself uses only that the
-norm group is open, so it needs no hypothesis on `L/K`. -/
+/-- *The conductor of an extension of number fields*: the least admissible modulus of $`L/K`, that
+is, the conductor of the idele-class norm group $`N_{L/K}(C_L)`, which is open. The admissible
+moduli are exactly its multiples ({forward}`isAdmissibleModulus_iff_abelianConductor_dvd`). For an
+abelian extension this is the conductor of class field theory; the definition itself uses only that
+the norm group is open, so it needs no hypothesis on $`L/K`. -/
 def abelianConductor : Modulus K :=
   OpenSubgroup.ideleClassConductor
     ⟨(ideleClassNormMap K L : IdeleClassGroup (𝓞 L) L →* IdeleClassGroup (𝓞 K) K).range,
       isOpen_range_ideleClassNormMap K L⟩
 
-/-- **The characterization of admissibility**: a modulus is admissible for `L/K` exactly when the
-conductor of `L/K` divides it. -/
+/-- *The characterization of admissibility*: a modulus is admissible for $`L/K` exactly when the
+conductor of $`L/K` divides it. -/
 theorem isAdmissibleModulus_iff_abelianConductor_dvd (𝔪 : Modulus K) :
     IsAdmissibleModulus K L 𝔪 ↔ abelianConductor K L ∣ 𝔪 := by
   rw [abelianConductor, OpenSubgroup.ideleClassConductor_dvd_iff]
   -- The open subgroup `⟨N_{L/K}(C_L), _⟩` coerces to `N_{L/K}(C_L)` by projection.
   exact isAdmissibleModulus_iff.symm
 
-/-- **The exponents of the conductor are local.** The exponent of a finite place `v` of `K` in the
-conductor of `L/K` is at most `n` exactly when the class of every idele concentrated at `v` with
-component in `U(K_v, n)` is a norm from `L`. -/
+/-- *The exponents of the conductor are local.* The exponent of a finite place {lean}`v` of
+{lean}`K` in the conductor of $`L/K` is at most {lean}`n` exactly when the class of every idele
+concentrated at {lean}`v` with component in $`U(K_v, n)` is a norm from {lean}`L`. -/
 theorem exponent_abelianConductor_le_iff (v : HeightOneSpectrum (𝓞 K)) {n : ℕ} :
     (abelianConductor K L).exponent v ≤ n ↔
       ∀ u ∈ TauCeti.unitFiltration (v.adicCompletion K) n,
@@ -243,7 +259,7 @@ theorem exponent_abelianConductor_le_iff (v : HeightOneSpectrum (𝓞 K)) {n : �
   exact OpenSubgroup.exponent_ideleClassConductor_le_iff
 
 variable (K L) in
-/-- The conductor of `L/K` is admissible for `L/K`. -/
+/-- The conductor of $`L/K` is admissible for $`L/K`. -/
 theorem isAdmissibleModulus_abelianConductor : IsAdmissibleModulus K L (abelianConductor K L) :=
   (isAdmissibleModulus_iff_abelianConductor_dvd _).mpr (Modulus.dvd_refl _)
 
@@ -257,14 +273,15 @@ theorem abelianConductor_self : abelianConductor K K = Modulus.one K :=
         ideleClassNormMap_ideleClassExtension K K c⟩
 
 variable (M : Type) [Field M] [NumberField M] [Algebra L M] [Algebra K M] [IsScalarTower K L M] in
-/-- **The conductor of a subextension divides the conductor of the extension**: for a tower
-`K ⊆ L ⊆ M`, the conductor of `L/K` divides that of `M/K`. -/
+/-- *The conductor of a subextension divides the conductor of the extension*: for a tower
+$`K \subseteq L \subseteq M`, the conductor of $`L/K` divides that of $`M/K`. -/
 theorem abelianConductor_dvd_abelianConductor : abelianConductor K L ∣ abelianConductor K M :=
   (isAdmissibleModulus_iff_abelianConductor_dvd _).mp
     (isAdmissibleModulus_abelianConductor K M).tower_bot
 
 variable {M : Type} [Field M] [NumberField M] [Algebra K M] in
-/-- **`K`-isomorphic extensions have the same conductor**: their idele-class norm groups agree. -/
+/-- *{lean}`K`-isomorphic extensions have the same conductor*: their idele-class norm groups agree.
+-/
 theorem abelianConductor_eq_of_algEquiv (e : L ≃ₐ[K] M) :
     abelianConductor K L = abelianConductor K M := by
   refine Modulus.dvd_antisymm ((isAdmissibleModulus_iff_abelianConductor_dvd _).1 ?_)
@@ -274,9 +291,10 @@ theorem abelianConductor_eq_of_algEquiv (e : L ≃ₐ[K] M) :
   · rw [isAdmissibleModulus_iff, ← range_ideleClassNormMap_eq_of_algEquiv e]
     exact isAdmissibleModulus_abelianConductor K L
 
-/-- **A modulus omitting a real place is not admissible for an extension containing `μ_{pⁿ}`.**
-If `L` contains a primitive `pⁿ`-th root of unity with `pⁿ > 2` and the real place `w` of `K` is
-not in the infinite part of `𝔪`, then `𝔪` is not admissible for `L/K`. -/
+/-- *A modulus omitting a real place is not admissible for an extension containing $`\mu_{p^n}`.* If
+{lean}`L` contains a primitive $`p^n`-th root of unity with $`p^n > 2` and the real place {lean}`w`
+of {lean}`K` is not in the infinite part of {lean}`𝔪`, then {lean}`𝔪` is not admissible for $`L/K`.
+-/
 theorem not_isAdmissibleModulus_of_forall_ne (p : ℕ) [Fact p.Prime] {𝔪 : Modulus K}
     {w : InfinitePlace K} (hw : w.IsReal) (hw𝔪 : ∀ w' ∈ 𝔪.infinitePart, (w' : InfinitePlace K) ≠ w)
     {n : ℕ} {ζ : L} (hζ : IsPrimitiveRoot ζ (p ^ n)) (hpn : 2 < p ^ n) :
@@ -284,17 +302,17 @@ theorem not_isAdmissibleModulus_of_forall_ne (p : ℕ) [Fact p.Prime] {𝔪 : Mo
   ofCompletion_neg_one_notMem_range_ideleClassNormMap K L p hw hζ hpn
     (h (ofCompletion_mem_raySubgroup hw𝔪 _))
 
-/-- **The trivial modulus is not admissible for `ℚ(i)/ℚ`**, although the ray class group of `ℚ`
-for the trivial modulus is trivial. -/
+/-- *The trivial modulus is not admissible for $`\mathbb{Q}(i)/\mathbb{Q}`*, although the ray class
+group of $`\mathbb{Q}` for the trivial modulus is trivial. -/
 theorem not_isAdmissibleModulus_one_Qi (E : Type) [Field E] [NumberField E] [Algebra ℚ E]
     [IsCyclotomicExtension {4} ℚ E] :
     ¬ IsAdmissibleModulus ℚ E (Modulus.one ℚ) :=
   not_isAdmissibleModulus_of_forall_ne 2 Rat.isReal_infinitePlace (by simp)
     (n := 2) (IsCyclotomicExtension.zeta_spec 4 ℚ E) (by norm_num)
 
-/-- **The conductor of an extension containing `μ_{pⁿ}` contains every real place.** If `L`
-contains a primitive `pⁿ`-th root of unity with `pⁿ > 2`, every real place of `K` lies in the
-infinite part of the conductor of `L/K`. -/
+/-- *The conductor of an extension containing $`\mu_{p^n}` contains every real place.* If {lean}`L`
+contains a primitive $`p^n`-th root of unity with $`p^n > 2`, every real place of {lean}`K` lies in
+the infinite part of the conductor of $`L/K`. -/
 theorem mem_abelianConductor_infinitePart (p : ℕ) [Fact p.Prime]
     (w : {w : InfinitePlace K // w.IsReal}) {n : ℕ} {ζ : L} (hζ : IsPrimitiveRoot ζ (p ^ n))
     (hpn : 2 < p ^ n) :
@@ -304,7 +322,7 @@ theorem mem_abelianConductor_infinitePart (p : ℕ) [Fact p.Prime]
       (Subtype.ext heq ▸ hw'))
     hζ hpn (isAdmissibleModulus_abelianConductor K L)
 
-/-- **The conductor of `ℚ(i)/ℚ` contains the real place of `ℚ`.** -/
+/-- *The conductor of $`\mathbb{Q}(i)/\mathbb{Q}` contains the real place of $`\mathbb{Q}`.* -/
 theorem mem_abelianConductor_infinitePart_Qi (E : Type) [Field E] [NumberField E] [Algebra ℚ E]
     [IsCyclotomicExtension {4} ℚ E] :
     ⟨Rat.infinitePlace, Rat.isReal_infinitePlace⟩ ∈ (abelianConductor ℚ E).infinitePart :=

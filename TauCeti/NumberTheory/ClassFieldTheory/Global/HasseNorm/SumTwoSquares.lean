@@ -12,53 +12,61 @@ import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Basic
 import TauCeti.NumberTheory.NumberField.QuadraticAlgebra
 import TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension
 import TauCeti.RingTheory.DedekindDomain.PrimesAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hasse principle for sums of two squares
 
-Let `K` be a number field. A totally positive `x ∈ K` is a sum of two squares in `K` exactly when it
-is a sum of two squares in every completion `K_v` at a finite place
-(`TauCeti.ClassFieldTheory.exists_sq_add_sq_iff_forall_adicCompletion`). If `-1` is a square in `K`
-every element is a sum of two squares; otherwise this is the quadratic Hasse norm theorem for
-`K(√-1) / K` (`TauCeti.ClassFieldTheory.exists_sq_sub_mul_sq_iff_forall_completion`), whose
-conditions at the infinite places hold by total positivity.
+Let $`K` be a number field. A totally positive $`x \in K` is a sum of two squares in $`K` exactly
+when it is a sum of two squares in every completion $`K_v` at a finite place
+({forward}`TauCeti.ClassFieldTheory.exists_sq_add_sq_iff_forall_adicCompletion`). If $`-1` is a
+square in $`K` every element is a sum of two squares; otherwise this is the quadratic Hasse norm
+theorem for $`K(\sqrt{-}1) / K`
+({name}`TauCeti.ClassFieldTheory.exists_sq_sub_mul_sq_iff_forall_completion`), whose conditions at
+the infinite places hold by total positivity.
 
-The second result applies this over a finite extension `M / F` of number fields in which
-`q p - B²` has a square root `m`, for `p, q, B ∈ F` with `p` totally positive. Suppose that at each
-finite place `v` of `F`, `p` is a sum of two squares in `F_v`, or `q ≠ 0` is. Then `p` is a sum of
-two squares in `M` (`TauCeti.ClassFieldTheory.exists_algebraMap_eq_sq_add_sq_of_sq_eq`). At a place
-of `M` above a place of the second kind, `p = q⁻¹ (B² + m²)` is a quotient of sums of two squares.
-Taking `M = F` when `q p - B²` is a square in `F`, and `M = F(√(q p - B²))` otherwise, gives
-`p = a² + c² + (q p - B²) (b² + d²)` with `a b + c d = 0` for some `a, b, c, d ∈ F`
-(`TauCeti.ClassFieldTheory.exists_sq_add_sq_add_mul_eq`).
+The second result applies this over a finite extension $`M / F` of number fields in which
+$`q p - B^2` has a square root $`m`, for $`p, q, B \in F` with $`p` totally positive. Suppose that
+at each finite place $`v` of $`F`, $`p` is a sum of two squares in $`F_v`, or $`q \ne 0` is. Then
+$`p` is a sum of two squares in $`M`
+({forward}`TauCeti.ClassFieldTheory.exists_algebraMap_eq_sq_add_sq_of_sq_eq`). At a place of $`M`
+above a place of the second kind, $`p = q^{-1} (B^2 + m^2)` is a quotient of sums of two squares.
+Taking $`M = F` when $`q p - B^2` is a square in $`F`, and $`M = F(\sqrt{q p - B^2})` otherwise,
+gives $`p = a^2 + c^2 + (q p - B^2) (b^2 + d^2)` with $`a b + c d = 0` for some $`a, b, c, d \in F`
+({forward}`TauCeti.ClassFieldTheory.exists_sq_add_sq_add_mul_eq`).
 
-That identity is the arithmetic input to Landherr's theorem for hermitian forms over a CM field
-with maximal real subfield `F` and `i² = -1`: it writes `p` as the value
-`conj α * α + μ * conj β * β` of the hermitian form `⟨1, μ⟩`, `μ = q p - B²`, at `α = a + c i` and
-`β = i (b + d i)`, for which `conj β * α` lies in `F`.
+That identity is the arithmetic input to Landherr's theorem for hermitian forms over a CM field with
+maximal real subfield $`F` and $`i^2 = -1`: it writes $`p` as the value
+$`\operatorname{conj}(\alpha) \cdot \alpha + \mu \cdot \operatorname{conj}(\beta) \cdot \beta` of
+the hermitian form $`\langle1, \mu\rangle`, $`\mu = q p - B^2`, at $`\alpha = a + c i` and
+$`\beta = i (b + d i)`, for which $`\operatorname{conj}(\beta) \cdot \alpha` lies in $`F`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.exists_sq_add_sq_iff_forall_adicCompletion`: the Hasse principle for
-  sums of two squares.
-* `TauCeti.ClassFieldTheory.exists_algebraMap_eq_sq_add_sq_of_sq_eq`: `p` is a sum of two squares
-  in every extension containing a square root of `q p - B²`.
-* `TauCeti.ClassFieldTheory.exists_sq_add_sq_add_mul_eq`: the same in coordinates over `F`.
+* {forward}`TauCeti.ClassFieldTheory.exists_sq_add_sq_iff_forall_adicCompletion`: the Hasse
+  principle for sums of two squares.
+* {forward}`TauCeti.ClassFieldTheory.exists_algebraMap_eq_sq_add_sq_of_sq_eq`: $`p` is a sum of two
+  squares in every extension containing a square root of $`q p - B^2`.
+* {forward}`TauCeti.ClassFieldTheory.exists_sq_add_sq_add_mul_eq`: the same in coordinates over
+  $`F`.
 
 ## References
 
-* W. Landherr, *Äquivalenz Hermitescher Formen über einem beliebigen algebraischen Zahlkörper*,
+* W. Landherr, _Äquivalenz Hermitescher Formen über einem beliebigen algebraischen Zahlkörper_,
   Abh. Math. Sem. Univ. Hamburg 11 (1936), 245–248.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §4 (the Hasse norm theorem).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §4 (the Hasse norm theorem).
 
 ## Provenance
 
-The statements and the proof strategy follow `New.exists_norm_eq_of_forall_mem_closure` and
-`New.exists_sq_add_sq_quadraticAlgebra` in grh-lean (https://github.com/lsernau/grh-lean, Apache
-2.0, Copyright 2026 Anthropic, PBC), file `src/Lib/Adelic/Landherr.lean`. There the local
-conditions are closures of the sums of two squares, the argument passes through finite adeles of
-the CM field, and the extension `M` is a quadratic algebra; here the local conditions are stated in
-the completions of `F` directly, and `M` is any finite extension.
+The statements and the proof strategy follow the source's lemma producing a norm from local
+conditions stated in closures and the source's lemma on sums of two squares over a quadratic algebra
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+src/Lib/Adelic/Landherr.lean. There the local conditions are closures of the sums of two squares,
+the argument passes through finite adeles of the CM field, and the extension $`M` is a quadratic
+algebra; here the local conditions are stated in the completions of $`F` directly, and $`M` is any
+finite extension.
 -/
 
 public section
@@ -71,9 +79,9 @@ section HassePrinciple
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The Hasse principle for sums of two squares.** A totally positive element `x` of a number
-field `K` is a sum of two squares in `K` exactly when it is a sum of two squares in the completion
-`K_v` at every finite place `v`. -/
+/-- *The Hasse principle for sums of two squares.* A totally positive element {lean}`x` of a number
+field {lean}`K` is a sum of two squares in {lean}`K` exactly when it is a sum of two squares in the
+completion $`K_v` at every finite place $`v`. -/
 theorem exists_sq_add_sq_iff_forall_adicCompletion {x : K} (hx : IsTotallyPositive x) :
     (∃ a b : K, x = a ^ 2 + b ^ 2) ↔
       ∀ v : HeightOneSpectrum (𝓞 K), ∃ a b : v.adicCompletion K,
@@ -110,10 +118,10 @@ open scoped AdicCompletionExtension
 
 variable {F : Type*} [Field F] [NumberField F]
 
-/-- Let `p, q, B` be elements of a number field `F` with `p` totally positive, and `M` a finite
-extension of `F` containing a square root `m` of `q p - B²`. If at every finite place `v` of `F`
-either `p`, or `q ≠ 0`, is a sum of two squares in the completion `F_v`, then `p` is a sum of two
-squares in `M`. -/
+/-- Let $`p, q, B` be elements of a number field {lean}`F` with {lean}`p` totally positive, and
+{lean}`M` a finite extension of {lean}`F` containing a square root {lean}`m` of $`q p - B^2`. If at
+every finite place $`v` of {lean}`F` either {lean}`p`, or $`q \ne 0`, is a sum of two squares in the
+completion $`F_v`, then {lean}`p` is a sum of two squares in {lean}`M`. -/
 theorem exists_algebraMap_eq_sq_add_sq_of_sq_eq {M : Type*} [Field M] [NumberField M]
     [Algebra F M] {p q B : F} {m : M} (hm : m ^ 2 = algebraMap F M (q * p - B ^ 2))
     (hp : IsTotallyPositive p)
@@ -147,9 +155,10 @@ theorem exists_algebraMap_eq_sq_add_sq_of_sq_eq {M : Type*} [Field M] [NumberFie
     field_simp
     linear_combination ι (algebraMap F M q) * hqp + (ι (algebraMap F M B) ^ 2 + ι m ^ 2) * hqx
 
-/-- Let `p, q, B` be elements of a number field `F` with `p` totally positive. If at every finite
-place `v` of `F` either `p`, or `q ≠ 0`, is a sum of two squares in the completion `F_v`, then
-`p = a² + c² + (q p - B²) (b² + d²)` with `a b + c d = 0` for some `a, b, c, d ∈ F`. -/
+/-- Let $`p, q, B` be elements of a number field {lean}`F` with {lean}`p` totally positive. If at
+every finite place $`v` of {lean}`F` either {lean}`p`, or $`q \ne 0`, is a sum of two squares in the
+completion $`F_v`, then $`p = a^2 + c^2 + (q p - B^2) (b^2 + d^2)` with $`a b + c d = 0` for some
+$`a, b, c, d \in F`. -/
 theorem exists_sq_add_sq_add_mul_eq {p q B : F} (hp : IsTotallyPositive p)
     (hloc : ∀ v : HeightOneSpectrum (𝓞 F),
       (∃ x y : v.adicCompletion F, algebraMap F (v.adicCompletion F) p = x ^ 2 + y ^ 2) ∨

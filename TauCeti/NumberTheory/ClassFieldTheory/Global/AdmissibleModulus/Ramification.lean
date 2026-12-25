@@ -15,131 +15,161 @@ import TauCeti.FieldTheory.Galois.Abelian.Basic
 import TauCeti.NumberTheory.ClassFieldTheory.Local.ArtinMap
 import TauCeti.NumberTheory.ClassFieldTheory.Local.Conductor.UpperNumbering
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible moduli and ramification
 
-Let `L/K` be a finite abelian extension of number fields and `𝔪` a modulus of `K` admissible for
-`L/K`. This file shows that the exponents of the conductor of `L/K` are its local conductor
-exponents, so that `𝔪` bounds them, and, in particular, that every prime of `K` ramified in `L`
-divides `𝔪`, and that every real place of `K` ramified in `L` belongs to `𝔪`, while the unramified
-real places can be left out of the conductor. Conversely, an extension unramified at every finite
-prime admits every modulus carrying its ramified real places; this identifies the extensions
-admitting the trivial and the narrow modulus.
+Let $`L/K` be a finite abelian extension of number fields and $`\mathfrak{m}` a modulus of $`K`
+admissible for $`L/K`. This file shows that the exponents of the conductor of $`L/K` are its local
+conductor exponents, so that $`\mathfrak{m}` bounds them, and, in particular, that every prime of
+$`K` ramified in $`L` divides $`\mathfrak{m}`, and that every real place of $`K` ramified in $`L`
+belongs to $`\mathfrak{m}`, while the unramified real places can be left out of the conductor.
+Conversely, an extension unramified at every finite prime admits every modulus carrying its ramified
+real places; this identifies the extensions admitting the trivial and the narrow modulus.
 
-Let `v` be a finite place of `K` and `w` a place of `L` above it. The class of the idele
-concentrated at `v` with component `u ∈ K_vˣ` is a norm from `C_L` exactly when its global Artin
-symbol is trivial. By local–global compatibility (`globalArtinMap_local`) that symbol is the local
-Artin symbol of `u`, and for an abelian extension the local Artin symbols that vanish are exactly
-the norms from `L_w` (`localArtinAt_eq_one_iff_mem_normGroup`). So that class is a norm exactly
-when `u` is a norm from `L_w` (`ofAdicCompletion_mem_range_ideleClassNormMap_iff`). Since the
-exponent of `v` in the conductor is read off from these classes
-(`exponent_abelianConductor_le_iff`), it is the conductor exponent of `L_w/K_v`
-(`exponent_abelianConductor`). As `𝔪` is a multiple of the conductor, the conductor exponent of
-`L_w/K_v` is at most the exponent of `v` in `𝔪`
-(`IsAdmissibleModulus.conductorExponent_le_exponent`).
+Let $`v` be a finite place of $`K` and $`w` a place of $`L` above it. The class of the idele
+concentrated at $`v` with component $`u \in K_v^x` is a norm from $`C_L` exactly when its global
+Artin symbol is trivial. By local–global compatibility
+({name (full := TauCeti.ClassFieldTheory.globalArtinMap_local)}`globalArtinMap_local`) that symbol
+is the local Artin symbol of $`u`, and for an abelian extension the local Artin symbols that vanish
+are exactly the norms from $`L_w`
+({name (full := TauCeti.ClassFieldTheory.localArtinAt_eq_one_iff_mem_normGroup)}`localArtinAt_eq_one_iff_mem_normGroup`).
+So that class is a norm exactly when $`u` is a norm from $`L_w`
+({forward (full := TauCeti.ClassFieldTheory.ofAdicCompletion_mem_range_ideleClassNormMap_iff)}`ofAdicCompletion_mem_range_ideleClassNormMap_iff`).
+Since the exponent of $`v` in the conductor is read off from these classes
+({name (full := TauCeti.ClassFieldTheory.exponent_abelianConductor_le_iff)}`exponent_abelianConductor_le_iff`),
+it is the conductor exponent of $`L_w/K_v`
+({forward (full := TauCeti.ClassFieldTheory.exponent_abelianConductor)}`exponent_abelianConductor`).
+As $`\mathfrak{m}` is a multiple of the conductor, the conductor exponent of $`L_w/K_v` is at most
+the exponent of $`v` in $`\mathfrak{m}`
+({forward (full := TauCeti.ClassFieldTheory.IsAdmissibleModulus.conductorExponent_le_exponent)}`IsAdmissibleModulus.conductorExponent_le_exponent`).
 
-The same argument applies to the fixed field of a subgroup `H ≤ Gal(L/K)`. Its idele class at
-`v` is a norm exactly when the local Artin symbol of `u`, an element of the decomposition group
-`D_w ≅ Gal(L_w/K_v)`, lies in `H`. By local reciprocity this happens exactly when `u` is a norm
-from the fixed field of `H ∩ D_w` in `L_w` (`mem_normGroup_fixedField_iff`,
-`ofAdicCompletion_mem_range_ideleClassNormMap_fixedField_iff`). Hence the exponent of `v` in the
-conductor of the fixed field of `H` is the local conductor exponent of the fixed field of
-`H ∩ D_w` (`exponent_abelianConductor_fixedField`). For `H = ker χ` this is the Artin conductor
-exponent `f(χ|_{D_w})` (`conductorExponent_fixedField_ker`,
-`exponent_abelianConductor_fixedField_ker`).
+The same argument applies to the fixed field of a subgroup $`H \le \operatorname{Gal}(L/K)`. Its
+idele class at $`v` is a norm exactly when the local Artin symbol of $`u`, an element of the
+decomposition group $`D_w \cong \operatorname{Gal}(L_w/K_v)`, lies in $`H`. By local reciprocity
+this happens exactly when $`u` is a norm from the fixed field of $`H \cap D_w` in $`L_w`
+({name (full := TauCeti.ClassFieldTheory.mem_normGroup_fixedField_iff)}`mem_normGroup_fixedField_iff`,
+{forward (full := TauCeti.ClassFieldTheory.ofAdicCompletion_mem_range_ideleClassNormMap_fixedField_iff)}`ofAdicCompletion_mem_range_ideleClassNormMap_fixedField_iff`).
+Hence the exponent of $`v` in the conductor of the fixed field of $`H` is the local conductor
+exponent of the fixed field of $`H \cap D_w`
+({forward (full := TauCeti.ClassFieldTheory.exponent_abelianConductor_fixedField)}`exponent_abelianConductor_fixedField`).
+For $`H = \ker \chi` this is the Artin conductor exponent $`f(\chi|_{D_w})`
+({name (full := TauCeti.ClassFieldTheory.conductorExponent_fixedField_ker)}`conductorExponent_fixedField_ker`,
+{forward (full := TauCeti.ClassFieldTheory.exponent_abelianConductor_fixedField_ker)}`exponent_abelianConductor_fixedField_ker`).
 
-If `v` is not in the support of `𝔪`, then its exponent in `𝔪` is `0`, so every unit of `K_v` is a
-norm from `L_w`. By the unramified criterion of local class field theory
-(`conductorExponent_eq_zero_iff`), `L_w/K_v` is unramified, and since the local ramification
-index is the global one, so is `w` over `v`
-(`IsAdmissibleModulus.isUnramifiedAt_of_notMem_support`). Contrapositively, a prime of `K` below
-a ramified prime of `L` lies in the support of every admissible modulus
-(`IsAdmissibleModulus.mem_support_of_ramified`). Equivalently, the support of an admissible
-modulus contains the primes dividing the relative discriminant
-(`IsAdmissibleModulus.ramifiedSupport_subset_support`); this applies in particular to the conductor
-`abelianConductor K L`, which is admissible. Conversely, at a place `v` unramified in `L` the
-conductor exponent of `L_w/K_v` vanishes, so the support of the conductor consists exactly of the
-ramified places (`notMem_support_abelianConductor_iff`).
+If $`v` is not in the support of $`\mathfrak{m}`, then its exponent in $`\mathfrak{m}` is $`0`, so
+every unit of $`K_v` is a norm from $`L_w`. By the unramified criterion of local class field theory
+({name (full := TauCeti.ClassFieldTheory.conductorExponent_eq_zero_iff)}`conductorExponent_eq_zero_iff`),
+$`L_w/K_v` is unramified, and since the local ramification index is the global one, so is $`w` over
+$`v`
+({forward (full := TauCeti.ClassFieldTheory.IsAdmissibleModulus.isUnramifiedAt_of_notMem_support)}`IsAdmissibleModulus.isUnramifiedAt_of_notMem_support`).
+Contrapositively, a prime of $`K` below a ramified prime of $`L` lies in the support of every
+admissible modulus
+({forward (full := TauCeti.ClassFieldTheory.IsAdmissibleModulus.mem_support_of_ramified)}`IsAdmissibleModulus.mem_support_of_ramified`).
+Equivalently, the support of an admissible modulus contains the primes dividing the relative
+discriminant
+({forward (full := TauCeti.ClassFieldTheory.IsAdmissibleModulus.ramifiedSupport_subset_support)}`IsAdmissibleModulus.ramifiedSupport_subset_support`);
+this applies in particular to the conductor $`\operatorname{abelianConductor}(K, L)`, which is
+admissible. Conversely, at a place $`v` unramified in $`L` the conductor exponent of $`L_w/K_v`
+vanishes, so the support of the conductor consists exactly of the ramified places
+({forward (full := TauCeti.ClassFieldTheory.notMem_support_abelianConductor_iff)}`notMem_support_abelianConductor_iff`).
 
-At an infinite place `v` of `K` outside the real places of `𝔪`, the idele class that is `-1` at
-`v` lies in the ray subgroup of `𝔪`, hence is a norm, so its global Artin symbol vanishes. By
-`globalArtinMap_infiniteLocal` that symbol is the local Artin symbol of `-1` at `v`, so `-1` is a
-norm from `L_w` for a place `w` of `L` above `v` (`infiniteLocalArtinAt_eq_one_iff_mem_normGroup`).
-If `w` were ramified, `L_w/K_v` would be `ℂ/ℝ`, whose norms are positive. Hence `w` is unramified
-(`IsAdmissibleModulus.isUnramified_of_forall_ne`).
+At an infinite place $`v` of $`K` outside the real places of $`\mathfrak{m}`, the idele class that
+is $`-1` at $`v` lies in the ray subgroup of $`\mathfrak{m}`, hence is a norm, so its global Artin
+symbol vanishes. By
+{name (full := TauCeti.ClassFieldTheory.globalArtinMap_infiniteLocal)}`globalArtinMap_infiniteLocal`
+that symbol is the local Artin symbol of $`-1` at $`v`, so $`-1` is a norm from $`L_w` for a place
+$`w` of $`L` above $`v`
+({name (full := TauCeti.ClassFieldTheory.infiniteLocalArtinAt_eq_one_iff_mem_normGroup)}`infiniteLocalArtinAt_eq_one_iff_mem_normGroup`).
+If $`w` were ramified, $`L_w/K_v` would be $`\mathbb{C}/\mathbb{R}`, whose norms are positive. Hence
+$`w` is unramified
+({forward (full := TauCeti.ClassFieldTheory.IsAdmissibleModulus.isUnramified_of_forall_ne)}`IsAdmissibleModulus.isUnramified_of_forall_ne`).
 
-Conversely, at an infinite place `v` of `K` unramified in `L`, the local Artin symbols vanish, so
-every idele class concentrated at `v` is a norm
-(`ofCompletion_mem_range_ideleClassNormMap_of_isUnramifiedIn`). A congruence idele for the
-conductor with `v` removed becomes a congruence idele for the conductor after its component at `v`
-is divided out, so dropping an unramified real place from the conductor leaves an admissible
-modulus. Together, a real place of `K` lies in the conductor of `L/K` exactly when it ramifies in
-`L` (`mem_infinitePart_abelianConductor_iff`), the archimedean counterpart of
-`exponent_abelianConductor`.
+Conversely, at an infinite place $`v` of $`K` unramified in $`L`, the local Artin symbols vanish, so
+every idele class concentrated at $`v` is a norm
+({forward (full := TauCeti.ClassFieldTheory.ofCompletion_mem_range_ideleClassNormMap_of_isUnramifiedIn)}`ofCompletion_mem_range_ideleClassNormMap_of_isUnramifiedIn`).
+A congruence idele for the conductor with $`v` removed becomes a congruence idele for the conductor
+after its component at $`v` is divided out, so dropping an unramified real place from the conductor
+leaves an admissible modulus. Together, a real place of $`K` lies in the conductor of $`L/K` exactly
+when it ramifies in $`L`
+({forward (full := TauCeti.ClassFieldTheory.mem_infinitePart_abelianConductor_iff)}`mem_infinitePart_abelianConductor_iff`),
+the archimedean counterpart of
+{forward (full := TauCeti.ClassFieldTheory.exponent_abelianConductor)}`exponent_abelianConductor`.
 
-Conversely (`isAdmissibleModulus_of_isUnramifiedAt`), suppose that `L/K` is Galois and unramified
-at every finite prime, and that the infinite places of `L` above the infinite places of `K`
-outside the real places of `𝔪` are unramified. The finite components of a congruence idele `x`
-for `𝔪` are units, so their local Artin symbols vanish at the unramified finite places
-(`localArtinAt_eq_one_of_normalizedValuation_eq_one`). Its components at the real places of `𝔪`
-are positive, and the places above the other infinite places are unramified, so its archimedean
-local Artin symbols vanish too. By the local–global character formula, the global Artin symbol
-of the class of `x` vanishes (`globalArtinMap_eq_zero_of_forall_eq_one`), that is, the class is a
-norm. In particular, for `L/K` abelian, the trivial modulus is admissible exactly
-when `L/K` is unramified at every finite prime and at every infinite place
-(`isAdmissibleModulus_one_iff`), and the modulus `narrowModulus K` carrying every real place is
-admissible exactly when `L/K` is unramified at every finite prime
-(`isAdmissibleModulus_narrowModulus_iff`). These describe the abelian extensions contained in the
-Hilbert class field and in the narrow Hilbert class field.
+Conversely
+({forward (full := TauCeti.ClassFieldTheory.isAdmissibleModulus_of_isUnramifiedAt)}`isAdmissibleModulus_of_isUnramifiedAt`),
+suppose that $`L/K` is Galois and unramified at every finite prime, and that the infinite places of
+$`L` above the infinite places of $`K` outside the real places of $`\mathfrak{m}` are unramified.
+The finite components of a congruence idele $`x` for $`\mathfrak{m}` are units, so their local Artin
+symbols vanish at the unramified finite places
+({name (full := TauCeti.ClassFieldTheory.localArtinAt_eq_one_of_normalizedValuation_eq_one)}`localArtinAt_eq_one_of_normalizedValuation_eq_one`).
+Its components at the real places of $`\mathfrak{m}` are positive, and the places above the other
+infinite places are unramified, so its archimedean local Artin symbols vanish too. By the
+local–global character formula, the global Artin symbol of the class of $`x` vanishes
+({name (full := TauCeti.ClassFieldTheory.globalArtinMap_eq_zero_of_forall_eq_one)}`globalArtinMap_eq_zero_of_forall_eq_one`),
+that is, the class is a norm. In particular, for $`L/K` abelian, the trivial modulus is admissible
+exactly when $`L/K` is unramified at every finite prime and at every infinite place
+({forward (full := TauCeti.ClassFieldTheory.isAdmissibleModulus_one_iff)}`isAdmissibleModulus_one_iff`),
+and the modulus $`\operatorname{narrowModulus}(K)` carrying every real place is admissible exactly
+when $`L/K` is unramified at every finite prime
+({forward (full := TauCeti.ClassFieldTheory.isAdmissibleModulus_narrowModulus_iff)}`isAdmissibleModulus_narrowModulus_iff`).
+These describe the abelian extensions contained in the Hilbert class field and in the narrow Hilbert
+class field.
 
-The abelian hypothesis cannot be dropped. By norm limitation, the norm group of `ℚ(∛2)/ℚ` is the
-whole idele class group, so the trivial modulus is admissible for it, although `2` and `3` ramify.
+The abelian hypothesis cannot be dropped. By norm limitation, the norm group of
+$`\mathbb{Q}(\sqrt[3]{2})/\mathbb{Q}` is the whole idele class group, so the trivial modulus is
+admissible for it, although $`2` and $`3` ramify.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.ofAdicCompletion_mem_range_ideleClassNormMap_iff`: the class of an
-  idele concentrated at `v` is a norm from `L` exactly when its component is a norm from `L_w`.
-* `TauCeti.ClassFieldTheory.exponent_abelianConductor`: the exponent of `v` in the conductor of
-  `L/K` is the conductor exponent of `L_w/K_v`.
-* `TauCeti.ClassFieldTheory.exponent_abelianConductor_fixedField`: the exponent of `v` in the
-  conductor of the fixed field of `H ≤ Gal(L/K)` is the local conductor exponent of the fixed
-  field of the corresponding subgroup of `Gal(L_w/K_v)`.
-* `TauCeti.ClassFieldTheory.exponent_abelianConductor_fixedField_ker`: the exponent of `v` in the
-  conductor of a character `χ` of `Gal(L/K)` is the Artin conductor exponent of the restriction of
-  `χ` to `Gal(L_w/K_v)`.
-* `TauCeti.ClassFieldTheory.IsAdmissibleModulus.conductorExponent_le_exponent`: the conductor
-  exponent of `L_w/K_v` is at most the exponent of `v` in an admissible modulus.
-* `TauCeti.ClassFieldTheory.IsAdmissibleModulus.isUnramifiedAt_of_notMem_support`: a prime of `L`
-  over a place outside the support of an admissible modulus is unramified.
-* `TauCeti.ClassFieldTheory.IsAdmissibleModulus.mem_support_of_ramified`: a prime of `K` below a
-  ramified prime of `L` lies in the support of every admissible modulus.
-* `TauCeti.ClassFieldTheory.IsAdmissibleModulus.isUnramifiedAway`: the same, for every prime of
-  `L` above a place outside the support, in the form taken by the ideal-theoretic Artin map.
-* `TauCeti.ClassFieldTheory.IsAdmissibleModulus.isUnramifiedAt_of_integralIdealsPrimeTo`: the
-  same, for every prime of `L` above a prime ideal of `K` prime to `𝔪`.
-* `TauCeti.ClassFieldTheory.IsAdmissibleModulus.ramifiedSupport_subset_support`: the ramified
-  support of `L/K` is contained in the support of every admissible modulus.
-* `TauCeti.ClassFieldTheory.notMem_support_abelianConductor_iff`: a finite place lies outside the
-  support of the conductor of `L/K` exactly when it is unramified in `L`.
-* `TauCeti.ClassFieldTheory.IsAdmissibleModulus.isUnramified_of_forall_ne`: an infinite place of
-  `L` over an infinite place outside the real places of an admissible modulus is unramified.
-* `TauCeti.ClassFieldTheory.ofCompletion_mem_range_ideleClassNormMap_of_isUnramifiedIn`: the class
-  of an idele concentrated at an infinite place unramified in `L` is a norm from `L`.
-* `TauCeti.ClassFieldTheory.mem_infinitePart_abelianConductor_iff`: a real place lies in the
-  conductor of `L/K` exactly when it ramifies in `L`.
-* `TauCeti.ClassFieldTheory.isAdmissibleModulus_of_isUnramifiedAt`: an extension unramified at
-  every finite prime admits every modulus carrying its ramified real places.
-* `TauCeti.ClassFieldTheory.isAdmissibleModulus_one_iff`: the trivial modulus is admissible
+* {forward}`TauCeti.ClassFieldTheory.ofAdicCompletion_mem_range_ideleClassNormMap_iff`: the class of
+  an idele concentrated at $`v` is a norm from $`L` exactly when its component is a norm from
+  $`L_w`.
+* {forward}`TauCeti.ClassFieldTheory.exponent_abelianConductor`: the exponent of $`v` in the
+  conductor of $`L/K` is the conductor exponent of $`L_w/K_v`.
+* {forward}`TauCeti.ClassFieldTheory.exponent_abelianConductor_fixedField`: the exponent of $`v` in
+  the conductor of the fixed field of $`H \le \operatorname{Gal}(L/K)` is the local conductor
+  exponent of the fixed field of the corresponding subgroup of $`\operatorname{Gal}(L_w/K_v)`.
+* {forward}`TauCeti.ClassFieldTheory.exponent_abelianConductor_fixedField_ker`: the exponent of $`v`
+  in the conductor of a character $`\chi` of $`\operatorname{Gal}(L/K)` is the Artin conductor
+  exponent of the restriction of $`\chi` to $`\operatorname{Gal}(L_w/K_v)`.
+* {forward}`TauCeti.ClassFieldTheory.IsAdmissibleModulus.conductorExponent_le_exponent`: the
+  conductor exponent of $`L_w/K_v` is at most the exponent of $`v` in an admissible modulus.
+* {forward}`TauCeti.ClassFieldTheory.IsAdmissibleModulus.isUnramifiedAt_of_notMem_support`: a prime
+  of $`L` over a place outside the support of an admissible modulus is unramified.
+* {forward}`TauCeti.ClassFieldTheory.IsAdmissibleModulus.mem_support_of_ramified`: a prime of $`K`
+  below a ramified prime of $`L` lies in the support of every admissible modulus.
+* {forward}`TauCeti.ClassFieldTheory.IsAdmissibleModulus.isUnramifiedAway`: the same, for every
+  prime of $`L` above a place outside the support, in the form taken by the ideal-theoretic Artin
+  map.
+* {forward}`TauCeti.ClassFieldTheory.IsAdmissibleModulus.isUnramifiedAt_of_integralIdealsPrimeTo`:
+  the same, for every prime of $`L` above a prime ideal of $`K` prime to $`\mathfrak{m}`.
+* {forward}`TauCeti.ClassFieldTheory.IsAdmissibleModulus.ramifiedSupport_subset_support`: the
+  ramified support of $`L/K` is contained in the support of every admissible modulus.
+* {forward}`TauCeti.ClassFieldTheory.notMem_support_abelianConductor_iff`: a finite place lies
+  outside the support of the conductor of $`L/K` exactly when it is unramified in $`L`.
+* {forward}`TauCeti.ClassFieldTheory.IsAdmissibleModulus.isUnramified_of_forall_ne`: an infinite
+  place of $`L` over an infinite place outside the real places of an admissible modulus is
+  unramified.
+* {forward}`TauCeti.ClassFieldTheory.ofCompletion_mem_range_ideleClassNormMap_of_isUnramifiedIn`:
+  the class of an idele concentrated at an infinite place unramified in $`L` is a norm from $`L`.
+* {forward}`TauCeti.ClassFieldTheory.mem_infinitePart_abelianConductor_iff`: a real place lies in
+  the conductor of $`L/K` exactly when it ramifies in $`L`.
+* {forward}`TauCeti.ClassFieldTheory.isAdmissibleModulus_of_isUnramifiedAt`: an extension unramified
+  at every finite prime admits every modulus carrying its ramified real places.
+* {forward}`TauCeti.ClassFieldTheory.isAdmissibleModulus_one_iff`: the trivial modulus is admissible
   exactly for extensions unramified at every finite and every infinite place.
-* `TauCeti.ClassFieldTheory.isAdmissibleModulus_narrowModulus_iff`: the narrow modulus is
+* {forward}`TauCeti.ClassFieldTheory.isAdmissibleModulus_narrowModulus_iff`: the narrow modulus is
   admissible exactly for extensions unramified at every finite prime.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V (the conductor of an abelian extension).
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §6, and Chapter VII, §11.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter VI, §3.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V (the conductor of an abelian extension).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §6, and Chapter VII, §11.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter VI, §3.
 -/
 
 public section
@@ -158,9 +188,10 @@ section LocalConductor
 
 variable (v : HeightOneSpectrum (𝓞 K)) (w : HeightOneSpectrum (𝓞 L)) [w.asIdeal.LiesOver v.asIdeal]
 
-/-- **Idele classes concentrated at one place that are norms.** For an abelian extension `L/K`, a
-finite place `v` of `K` and a place `w` of `L` above it, the class of the idele concentrated at
-`v` with component `u` is a norm from `L` exactly when `u` is a norm from `L_w`. -/
+/-- *Idele classes concentrated at one place that are norms.* For an abelian extension $`L/K`, a
+finite place {lean}`v` of {lean}`K` and a place {lean}`w` of {lean}`L` above it, the class of the
+idele concentrated at {lean}`v` with component {lean}`u` is a norm from {lean}`L` exactly when
+{lean}`u` is a norm from $`L_w`. -/
 theorem ofAdicCompletion_mem_range_ideleClassNormMap_iff (u : (v.adicCompletion K)ˣ) :
     (IdeleGroup.ofAdicCompletion (𝓞 K) K v u : IdeleClassGroup (𝓞 K) K) ∈
         (ideleClassNormMap K L : IdeleClassGroup (𝓞 L) L →* IdeleClassGroup (𝓞 K) K).range ↔
@@ -168,9 +199,9 @@ theorem ofAdicCompletion_mem_range_ideleClassNormMap_iff (u : (v.adicCompletion 
   rw [← globalArtinMap_eq_zero_iff K L IsSepClosed.lift, globalArtinMap_local, ofMul_eq_zero,
     localArtinAt_eq_one_iff_mem_normGroup v w]
 
-/-- **The exponents of the conductor are the local conductor exponents.** For an
-abelian extension `L/K`, a finite place `v` of `K` and a place `w` of `L` above it, the exponent
-of `v` in the conductor of `L/K` is the conductor exponent of `L_w/K_v`. -/
+/-- *The exponents of the conductor are the local conductor exponents.* For an abelian extension
+$`L/K`, a finite place {lean}`v` of {lean}`K` and a place {lean}`w` of {lean}`L` above it, the
+exponent of {lean}`v` in the conductor of $`L/K` is the conductor exponent of $`L_w/K_v`. -/
 theorem exponent_abelianConductor :
     (abelianConductor K L).exponent v =
       conductorExponent (v.adicCompletion K) (w.adicCompletion L) :=
@@ -181,11 +212,12 @@ theorem exponent_abelianConductor :
 open _root_.IntermediateField TauCeti.LocalFieldsRamification
 open scoped Pointwise
 
-/-- **Idele classes concentrated at one place that are norms from a subextension.** Let `L/K` be
-abelian, `H` a subgroup of `Gal(L/K)`, `v` a finite place of `K` and `w` a place of `L` above it.
-The class of the idele concentrated at `v` with component `u` is a norm from the fixed field of
-`H` exactly when `u` is a norm from the fixed field in `L_w` of the subgroup of `Gal(L_w/K_v)`
-corresponding to `H` under the decomposition group of `w`. -/
+/-- *Idele classes concentrated at one place that are norms from a subextension.* Let $`L/K` be
+abelian, {lean}`H` a subgroup of $`\operatorname{Gal}(L/K)`, {lean}`v` a finite place of {lean}`K`
+and {lean}`w` a place of {lean}`L` above it. The class of the idele concentrated at {lean}`v` with
+component {lean}`u` is a norm from the fixed field of {lean}`H` exactly when {lean}`u` is a norm
+from the fixed field in $`L_w` of the subgroup of $`\operatorname{Gal}(L_w/K_v)` corresponding to
+{lean}`H` under the decomposition group of {lean}`w`. -/
 theorem ofAdicCompletion_mem_range_ideleClassNormMap_fixedField_iff (H : Subgroup Gal(L/K))
     (u : (v.adicCompletion K)ˣ) :
     (IdeleGroup.ofAdicCompletion (𝓞 K) K v u : IdeleClassGroup (𝓞 K) K) ∈
@@ -207,10 +239,12 @@ theorem ofAdicCompletion_mem_range_ideleClassNormMap_fixedField_iff (H : Subgrou
     Group.Abelianization.map_of, IntermediateField.restrictNormalHom_val,
     abelianization_of_restrictNormalHom_fixedField_eq_one_iff, Subgroup.mem_comap]
 
-/-- **The conductor of a subextension at a finite place.** Let `L/K` be abelian, `H` a subgroup
-of `Gal(L/K)`, `v` a finite place of `K` and `w` a place of `L` above it. The exponent of `v` in
-the conductor of the fixed field of `H` is the conductor exponent of the fixed field in `L_w` of
-the subgroup of `Gal(L_w/K_v)` corresponding to `H` under the decomposition group of `w`. -/
+/-- *The conductor of a subextension at a finite place.* Let $`L/K` be abelian, {lean}`H` a subgroup
+of $`\operatorname{Gal}(L/K)`, {lean}`v` a finite place of {lean}`K` and {lean}`w` a place of
+{lean}`L` above it. The exponent of {lean}`v` in the conductor of the fixed field of {lean}`H` is
+the conductor exponent of the fixed field in $`L_w` of the subgroup of
+$`\operatorname{Gal}(L_w/K_v)` corresponding to {lean}`H` under the decomposition group of
+{lean}`w`. -/
 theorem exponent_abelianConductor_fixedField (H : Subgroup Gal(L/K)) :
     (abelianConductor K (fixedField H)).exponent v =
       conductorExponent (v.adicCompletion K) (fixedField (H.comap
@@ -221,10 +255,11 @@ theorem exponent_abelianConductor_fixedField (H : Subgroup Gal(L/K)) :
     exact forall₂_congr fun u _ ↦
       ofAdicCompletion_mem_range_ideleClassNormMap_fixedField_iff v w H u
 
-/-- **The conductor of a character at a finite place is a local Artin conductor.** Let `L/K` be
-abelian, `χ` a homomorphism on `Gal(L/K)`, `v` a finite place of `K` and `w` a place of `L` above
-it. The exponent of `v` in the conductor of the fixed field of `ker χ` is the Artin conductor
-exponent of `χ` restricted to `Gal(L_w/K_v)`, the decomposition group of `w`. -/
+/-- *The conductor of a character at a finite place is a local Artin conductor.* Let $`L/K` be
+abelian, {lean}`χ` a homomorphism on $`\operatorname{Gal}(L/K)`, {lean}`v` a finite place of
+{lean}`K` and {lean}`w` a place of {lean}`L` above it. The exponent of {lean}`v` in the conductor of
+the fixed field of $`\ker \chi` is the Artin conductor exponent of {lean}`χ` restricted to
+$`\operatorname{Gal}(L_w/K_v)`, the decomposition group of {lean}`w`. -/
 theorem exponent_abelianConductor_fixedField_ker {A : Type*} [MulOneClass A]
     (χ : Gal(L/K) →* A) :
     (abelianConductor K (fixedField χ.ker)).exponent v =
@@ -239,18 +274,19 @@ end LocalConductor
 
 namespace IsAdmissibleModulus
 
-/-- **An admissible modulus bounds the local conductors.** For an abelian extension `L/K`, a
-modulus `𝔪` admissible for `L/K`, a finite place `v` of `K` and a place `w` of `L` above it, the
-conductor exponent of `L_w/K_v` is at most the exponent of `v` in `𝔪`. -/
+/-- *An admissible modulus bounds the local conductors.* For an abelian extension $`L/K`, a modulus
+{lean}`𝔪` admissible for $`L/K`, a finite place {lean}`v` of {lean}`K` and a place {lean}`w` of
+{lean}`L` above it, the conductor exponent of $`L_w/K_v` is at most the exponent of {lean}`v` in
+{lean}`𝔪`. -/
 theorem conductorExponent_le_exponent (h : IsAdmissibleModulus K L 𝔪)
     (v : HeightOneSpectrum (𝓞 K)) (w : HeightOneSpectrum (𝓞 L)) [w.asIdeal.LiesOver v.asIdeal] :
     conductorExponent (v.adicCompletion K) (w.adicCompletion L) ≤ 𝔪.exponent v :=
   (exponent_abelianConductor v w).symm.trans_le <|
     Modulus.exponent_mono ((isAdmissibleModulus_iff_abelianConductor_dvd 𝔪).1 h) v
 
-/-- **Primes outside an admissible modulus are unramified.** For an abelian extension `L/K` and a
-modulus `𝔪` admissible for `L/K`, every prime of `L` above a finite place `v` of `K` outside the
-support of `𝔪` is unramified over `K`. -/
+/-- *Primes outside an admissible modulus are unramified.* For an abelian extension $`L/K` and a
+modulus {lean}`𝔪` admissible for $`L/K`, every prime of {lean}`L` above a finite place {lean}`v` of
+{lean}`K` outside the support of {lean}`𝔪` is unramified over {lean}`K`. -/
 theorem isUnramifiedAt_of_notMem_support (h : IsAdmissibleModulus K L 𝔪)
     {v : HeightOneSpectrum (𝓞 K)} (hv : v ∉ 𝔪.support) (w : HeightOneSpectrum (𝓞 L))
     [w.asIdeal.LiesOver v.asIdeal] :
@@ -262,9 +298,9 @@ theorem isUnramifiedAt_of_notMem_support (h : IsAdmissibleModulus K L 𝔪)
     HeightOneSpectrum.ramificationIndex_adicCompletion] at hc
   exact Ideal.ramificationIdx_eq_one_iff.1 hc
 
-/-- **Ramified primes divide every admissible modulus.** For an abelian extension `L/K` and a
-modulus `𝔪` admissible for `L/K`, a finite place `v` of `K` below a prime of `L` ramified over `K`
-lies in the support of `𝔪`. -/
+/-- *Ramified primes divide every admissible modulus.* For an abelian extension $`L/K` and a modulus
+{lean}`𝔪` admissible for $`L/K`, a finite place {lean}`v` of {lean}`K` below a prime of {lean}`L`
+ramified over {lean}`K` lies in the support of {lean}`𝔪`. -/
 theorem mem_support_of_ramified (h : IsAdmissibleModulus K L 𝔪) (v : HeightOneSpectrum (𝓞 K))
     (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver v.asIdeal]
     (hQ : ¬ Algebra.IsUnramifiedAt (𝓞 K) Q) :
@@ -273,18 +309,19 @@ theorem mem_support_of_ramified (h : IsAdmissibleModulus K L 𝔪) (v : HeightOn
   exact hQ (h.isUnramifiedAt_of_notMem_support hv
     ⟨Q, inferInstance, Ideal.ne_bot_of_liesOver_of_ne_bot v.ne_bot Q⟩)
 
-/-- **An admissible modulus bounds the ramification.** For an abelian extension `L/K` and a
-modulus `𝔪` admissible for `L/K`, every prime of `L` above a finite place of `K` outside the
-support of `𝔪` is unramified over `K`. This is the unramifiedness hypothesis of the
-ideal-theoretic Artin map `NumberFieldArithmetic.artinHomAway` for the excluded set `𝔪.support`. -/
+/-- *An admissible modulus bounds the ramification.* For an abelian extension $`L/K` and a modulus
+{lean}`𝔪` admissible for $`L/K`, every prime of {lean}`L` above a finite place of {lean}`K` outside
+the support of {lean}`𝔪` is unramified over {lean}`K`. This is the unramifiedness hypothesis of the
+ideal-theoretic Artin map {name}`NumberFieldArithmetic.artinHomAway` for the excluded set
+{lean}`𝔪.support`. -/
 theorem isUnramifiedAway (h : IsAdmissibleModulus K L 𝔪) :
     ∀ v : HeightOneSpectrum (𝓞 K), v ∉ 𝔪.support →
       ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver v.asIdeal], Algebra.IsUnramifiedAt (𝓞 K) Q :=
   fun v hv Q _ _ ↦ not_not.1 fun hQ ↦ hv (h.mem_support_of_ramified v Q hQ)
 
-/-- **Primes prime to an admissible modulus are unramified.** For an abelian extension `L/K` and a
-modulus `𝔪` admissible for `L/K`, every prime of `L` above a prime ideal of `K` prime to `𝔪` is
-unramified over `K`. -/
+/-- *Primes prime to an admissible modulus are unramified.* For an abelian extension $`L/K` and a
+modulus {lean}`𝔪` admissible for $`L/K`, every prime of {lean}`L` above a prime ideal of {lean}`K`
+prime to {lean}`𝔪` is unramified over {lean}`K`. -/
 theorem isUnramifiedAt_of_integralIdealsPrimeTo (h : IsAdmissibleModulus K L 𝔪)
     (I : integralIdealsPrimeTo 𝔪)
     (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver (I : Ideal (𝓞 K))] :
@@ -295,9 +332,9 @@ theorem isUnramifiedAt_of_integralIdealsPrimeTo (h : IsAdmissibleModulus K L �
   have : Q.LiesOver v.asIdeal := ‹Q.LiesOver (I : Ideal (𝓞 K))›
   exact h.isUnramifiedAway v (fun hv ↦ hS v hv dvd_rfl) Q
 
-/-- **The ramified support lies in the support of every admissible modulus.** For an abelian
-extension `L/K`, every prime of `K` dividing the relative discriminant of `L/K` divides every
-modulus admissible for `L/K`, in particular the conductor `abelianConductor K L`. -/
+/-- *The ramified support lies in the support of every admissible modulus.* For an abelian extension
+$`L/K`, every prime of {lean}`K` dividing the relative discriminant of $`L/K` divides every modulus
+admissible for $`L/K`, in particular the conductor {lean}`abelianConductor K L`. -/
 theorem ramifiedSupport_subset_support (h : IsAdmissibleModulus K L 𝔪) :
     TauCeti.NumberField.ramifiedSupport K L ⊆ 𝔪.support := fun v hv ↦ by
   rw [TauCeti.NumberField.mem_ramifiedSupport,
@@ -305,10 +342,10 @@ theorem ramifiedSupport_subset_support (h : IsAdmissibleModulus K L 𝔪) :
   obtain ⟨⟨Q, _, _⟩, hQ⟩ := hv
   exact h.mem_support_of_ramified v Q hQ
 
-/-- **Infinite places outside an admissible modulus are unramified.** For an abelian extension
-`L/K` and a modulus `𝔪` admissible for `L/K`, every infinite place of `L` above an infinite place
-`v` of `K` that is not one of the real places of `𝔪` is unramified over `K`: if `v` is real, the
-places of `L` above it are real. -/
+/-- *Infinite places outside an admissible modulus are unramified.* For an abelian extension $`L/K`
+and a modulus {lean}`𝔪` admissible for $`L/K`, every infinite place of {lean}`L` above an infinite
+place {lean}`v` of {lean}`K` that is not one of the real places of {lean}`𝔪` is unramified over
+{lean}`K`: if {lean}`v` is real, the places of {lean}`L` above it are real. -/
 theorem isUnramified_of_forall_ne (h : IsAdmissibleModulus K L 𝔪) {v : InfinitePlace K}
     (hv : ∀ v' ∈ 𝔪.infinitePart, (v' : InfinitePlace K) ≠ v) (w : InfinitePlace L)
     [w.LiesOver v] :
@@ -327,9 +364,9 @@ theorem isUnramified_of_forall_ne (h : IsAdmissibleModulus K L 𝔪) {v : Infini
 
 end IsAdmissibleModulus
 
-/-- **The conductor is supported at the ramified primes.** For an abelian extension `L/K`, a
-finite place `v` of `K` lies outside the support of the conductor `abelianConductor K L` exactly
-when every prime of `L` above `v` is unramified over `K`. -/
+/-- *The conductor is supported at the ramified primes.* For an abelian extension $`L/K`, a finite
+place {lean}`v` of {lean}`K` lies outside the support of the conductor {lean}`abelianConductor K L`
+exactly when every prime of {lean}`L` above {lean}`v` is unramified over {lean}`K`. -/
 theorem notMem_support_abelianConductor_iff {v : HeightOneSpectrum (𝓞 K)} :
     v ∉ (abelianConductor K L).support ↔ Algebra.IsUnramifiedIn (𝓞 L) v.asIdeal := by
   refine ⟨fun hv Q _ _ ↦ (isAdmissibleModulus_abelianConductor K L).isUnramifiedAway v hv Q,
@@ -349,10 +386,10 @@ theorem notMem_support_abelianConductor_iff {v : HeightOneSpectrum (𝓞 K)} :
 /-! ### Unramified extensions -/
 
 omit [IsAbelianGalois K L] in
-/-- **Unramified extensions admit every modulus carrying their ramified real places.** Let `L/K`
-be a finite Galois extension of number fields that is unramified at every finite prime, and let
-`𝔪` be a modulus such that every infinite place of `L` above an infinite place of `K` outside the
-real places of `𝔪` is unramified. Then `𝔪` is admissible for `L/K`. -/
+/-- *Unramified extensions admit every modulus carrying their ramified real places.* Let $`L/K` be a
+finite Galois extension of number fields that is unramified at every finite prime, and let {lean}`𝔪`
+be a modulus such that every infinite place of {lean}`L` above an infinite place of {lean}`K`
+outside the real places of {lean}`𝔪` is unramified. Then {lean}`𝔪` is admissible for $`L/K`. -/
 theorem isAdmissibleModulus_of_isUnramifiedAt [IsGalois K L]
     (hfin : ∀ w : HeightOneSpectrum (𝓞 L), Algebra.IsUnramifiedAt (𝓞 K) w.asIdeal)
     (hinf : ∀ v : InfinitePlace K, (∀ v' ∈ 𝔪.infinitePart, (v' : InfinitePlace K) ≠ v) →
@@ -383,8 +420,8 @@ theorem isAdmissibleModulus_of_isUnramifiedAt [IsGalois K L]
   rw [QuotientGroup.mk'_apply, ← globalArtinMap_eq_zero_iff K L IsSepClosed.lift]
   exact globalArtinMap_eq_zero_of_forall_eq_one K L _ hfin' hinf'
 
-/-- **The trivial modulus is admissible exactly for unramified extensions.** For an abelian
-extension `L/K` of number fields, the trivial modulus is admissible for `L/K` exactly when `L/K`
+/-- *The trivial modulus is admissible exactly for unramified extensions.* For an abelian
+extension $`L/K` of number fields, the trivial modulus is admissible for $`L/K` exactly when $`L/K`
 is unramified at every finite prime and at every infinite place. -/
 theorem isAdmissibleModulus_one_iff :
     IsAdmissibleModulus K L (Modulus.one K) ↔
@@ -395,9 +432,9 @@ theorem isAdmissibleModulus_one_iff :
     fun ⟨hfin, hinf⟩ ↦ ?_⟩
   exact isAdmissibleModulus_of_isUnramifiedAt hfin fun _ _ w _ ↦ hinf.isUnramified w
 
-/-- **The narrow modulus is admissible exactly for extensions unramified at the finite primes.**
-For an abelian extension `L/K` of number fields, the modulus `narrowModulus K`, trivial at the
-finite places and carrying every real place, is admissible for `L/K` exactly when `L/K` is
+/-- *The narrow modulus is admissible exactly for extensions unramified at the finite primes.* For
+an abelian extension $`L/K` of number fields, the modulus {lean}`narrowModulus K`, trivial at the
+finite places and carrying every real place, is admissible for $`L/K` exactly when $`L/K` is
 unramified at every finite prime. -/
 theorem isAdmissibleModulus_narrowModulus_iff :
     IsAdmissibleModulus K L (narrowModulus K) ↔
@@ -412,9 +449,9 @@ theorem isAdmissibleModulus_narrowModulus_iff :
 
 /-! ### The real places of the conductor -/
 
-/-- **Idele classes concentrated at an unramified infinite place are norms.** If every place of
-`L` above the infinite place `v` of `K` is unramified, then the class of every idele concentrated
-at `v` is a norm from `L`. -/
+/-- *Idele classes concentrated at an unramified infinite place are norms.* If every place of
+{lean}`L` above the infinite place {lean}`v` of {lean}`K` is unramified, then the class of every
+idele concentrated at {lean}`v` is a norm from {lean}`L`. -/
 theorem ofCompletion_mem_range_ideleClassNormMap_of_isUnramifiedIn {v : InfinitePlace K}
     (hv : v.IsUnramifiedIn L) (u : v.Completionˣ) :
     IdeleClassGroup.ofCompletion (𝓞 K) K v u ∈
@@ -424,9 +461,10 @@ theorem ofCompletion_mem_range_ideleClassNormMap_of_isUnramifiedIn {v : Infinite
     globalArtinMap_infiniteLocal, ofMul_eq_zero]
   exact infiniteLocalArtinAt_eq_one_of_isUnramified _ w (hv w rfl) u
 
-/-- **A real place lies in the conductor exactly when it ramifies.** For a finite abelian extension
-`L/K` of number fields, a real place `w` of `K` belongs to the infinite part of the conductor of
-`L/K` exactly when some place of `L` above `w` is complex, that is, ramified over `K`. -/
+/-- *A real place lies in the conductor exactly when it ramifies.* For a finite abelian extension
+$`L/K` of number fields, a real place {lean}`w` of {lean}`K` belongs to the infinite part of the
+conductor of $`L/K` exactly when some place of {lean}`L` above {lean}`w` is complex, that is,
+ramified over {lean}`K`. -/
 theorem mem_infinitePart_abelianConductor_iff (w : {w : InfinitePlace K // w.IsReal}) :
     w ∈ (abelianConductor K L).infinitePart ↔ ¬ (w : InfinitePlace K).IsUnramifiedIn L := by
   classical

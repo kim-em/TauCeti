@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Corestriction
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Restriction.AllDegrees
 
+set_option doc.verso true
+
 /-!
 # Finite-layer corestriction and generic Tate corestriction
 
@@ -22,8 +24,8 @@ with corestriction and norm compatibility of Artin maps.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §4.
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9 and Chapter VI, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §4.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9 and Chapter VI, §5.
 -/
 
 public noncomputable section
@@ -41,8 +43,8 @@ attribute [local instance] Subgroup.fintypeOfFinite Subgroup.fintypeQuotientOfFi
 -- TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Restriction.
 
 /-- Layer Tate corestriction is the range comparison followed by generic subgroup corestriction,
-in every integer degree. The subgroup carrier uses `Subgroup.fintypeOfFinite`, as fixed by the
-generic map `TauCeti.TateCohomology.cor`. -/
+in every integer degree. The subgroup carrier uses {name}`Subgroup.fintypeOfFinite`, as fixed by the
+generic map {name}`TauCeti.TateCohomology.cor`. -/
 @[reassoc]
 theorem tateCor_eq_cor (T : LayerRestriction small big) (F : Formation G) (r : ℤ) :
     T.tateCor F r = (T.tateRangeIso F r).hom ≫
@@ -91,7 +93,7 @@ theorem tateCor_eq_cor (T : LayerRestriction small big) (F : Formation G) (r : �
 
 /-- With trivial integral coefficients, layer Tate corestriction is the range comparison
 followed by generic subgroup corestriction, in every integer degree. The subgroup carrier uses
-the `Subgroup.fintypeOfFinite` instance fixed by the generic corestriction map. -/
+the {name}`Subgroup.fintypeOfFinite` instance fixed by the generic corestriction map. -/
 @[reassoc]
 theorem trivialTateCor_eq_cor (T : LayerRestriction small big) (r : ℤ) :
     T.trivialTateCor r = (T.trivialTateRangeIso r).hom ≫

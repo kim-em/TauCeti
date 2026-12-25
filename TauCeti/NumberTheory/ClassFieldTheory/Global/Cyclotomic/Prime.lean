@@ -11,29 +11,33 @@ import TauCeti.GroupTheory.Abelianization.Basic
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 
+set_option doc.verso true
+
 /-!
 # Global Artin symbols in cyclotomic fields
 
 At a prime not dividing the cyclotomic level, the global Artin symbol raises roots of unity
 to the absolute norm of the prime. Over the rationals its cyclotomic coordinate is therefore
-the residue class of the rational prime, so the symbol is trivial exactly when the prime is `1`
+the residue class of the rational prime, so the symbol is trivial exactly when the prime is $`1`
 modulo the level, and its order is the order of the prime modulo the level.
 
-In the fifth cyclotomic field the symbol at `2` sends a primitive root to its square and has order
-four, and the symbol at `3` sends it to its cube; as `2` and `3` are inverse modulo `5`, these
-values distinguish arithmetic Frobenius from geometric Frobenius. The symbol at `11` is trivial. In
-the eighth cyclotomic field the symbols at `3`, `5` and `7` raise an eighth root of unity to the
-powers `3`, `5` and `7`, each has order two, and the first two multiply to the third. These
-exponents are their own inverses modulo `8`, so these values test the identification of the
-Galois group with `(ℤ/8ℤ)ˣ`, a Klein four group, rather than the direction of Frobenius.
+In the fifth cyclotomic field the symbol at $`2` sends a primitive root to its square and has order
+four, and the symbol at $`3` sends it to its cube; as $`2` and $`3` are inverse modulo $`5`, these
+values distinguish arithmetic Frobenius from geometric Frobenius. The symbol at $`11` is trivial. In
+the eighth cyclotomic field the symbols at $`3`, $`5` and $`7` raise an eighth root of unity to the
+powers $`3`, $`5` and $`7`, each has order two, and the first two multiply to the third. These
+exponents are their own inverses modulo $`8`, so these values test the identification of the Galois
+group with $`(\mathbb{Z}/8\mathbb{Z})^x`, a Klein four group, rather than the direction of
+Frobenius.
 
-The maps are the existing global Artin map and Mathlib's `galEquivZMod`; no separate
-cyclotomic reciprocity map is constructed.
+The maps are the existing global Artin map and Mathlib's
+{name (full := IsCyclotomicExtension.Rat.galEquivZMod)}`galEquivZMod`; no separate cyclotomic
+reciprocity map is constructed.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V, §3, and Chapter VII, Example 8.2.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 2.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V, §3, and Chapter VII, Example 8.2.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 2.
 -/
 
 public noncomputable section
@@ -76,10 +80,10 @@ theorem galEquivZMod_globalArtinMap_prime (ι : E →ₐ[ℚ] SeparableClosure �
     (globalArtinMap_isArithFrobAt E ι v Q hσ)
 
 omit [IsGalois ℚ E] in
-/-- In a rational cyclotomic field, the coordinate under `Rat.galEquivZMod` of the finite Artin
-symbol `ideleClassArtinMap ℚ E (primeIdeleClass ℚ v)` at a prime not dividing the level is the
-absolute norm of that prime modulo the level. The instance `IsAbelianGalois ℚ E` is supplied by
-`IsCyclotomicExtension.isAbelianGalois`. -/
+/-- In a rational cyclotomic field, the coordinate under {name}`Rat.galEquivZMod` of the finite
+Artin symbol {lean}`ideleClassArtinMap ℚ E (primeIdeleClass ℚ v)` at a prime not dividing the level
+is the absolute norm of that prime modulo the level. The instance {lean}`IsAbelianGalois ℚ E` is
+supplied by {name}`IsCyclotomicExtension.isAbelianGalois`. -/
 theorem galEquivZMod_ideleClassArtinMap_prime [IsAbelianGalois ℚ E]
     (v : HeightOneSpectrum (𝓞 ℚ)) (hm : (m : 𝓞 ℚ) ∉ v.asIdeal) :
     (Rat.galEquivZMod m E (ideleClassArtinMap ℚ E (primeIdeleClass ℚ v)) : ZMod m) =
@@ -88,7 +92,7 @@ theorem galEquivZMod_ideleClassArtinMap_prime [IsAbelianGalois ℚ E]
     (globalArtinMap_eq_ofMul_ideleClassArtinMap ℚ E _ _)
 
 /-- In a rational cyclotomic field, the global Artin symbol at a prime not dividing the level is
-trivial exactly when the prime is `1` modulo the level. -/
+trivial exactly when the prime is $`1` modulo the level. -/
 theorem globalArtinMap_rat_cyclotomic_prime_eq_zero_iff (ι : E →ₐ[ℚ] SeparableClosure ℚ)
     (v : HeightOneSpectrum (𝓞 ℚ)) (hm : (m : 𝓞 ℚ) ∉ v.asIdeal) :
     globalArtinMap ℚ E ι (.ofMul (primeIdeleClass ℚ v)) = 0 ↔
@@ -108,9 +112,10 @@ theorem orderOf_eq_orderOf_absNorm_of_globalArtinMap_prime (ι : E →ₐ[ℚ] S
     orderOf σ = orderOf (Ideal.absNorm v.asIdeal : ZMod m) := by
   rw [← galEquivZMod_globalArtinMap_prime ι v hm hσ, orderOf_units, MulEquiv.orderOf_eq]
 
-/-- In a rational cyclotomic field, an automorphism representing the global Artin symbol at a
-prime of norm `ℓ` not dividing the level raises every root of unity of that level to the power `ℓ`
-and has the order of `ℓ` modulo the level. This is the common step of the numerical checks below. -/
+/-- In a rational cyclotomic field, an automorphism representing the global Artin symbol at a prime
+of norm {lean}`ℓ` not dividing the level raises every root of unity of that level to the power
+{lean}`ℓ` and has the order of {lean}`ℓ` modulo the level. This is the common step of the numerical
+checks below. -/
 private theorem globalArtinMap_rat_cyclotomic_prime_apply_and_orderOf
     (ι : E →ₐ[ℚ] SeparableClosure ℚ) {ζ : E} (hζ : ζ ^ m = 1) (v : HeightOneSpectrum (𝓞 ℚ))
     {ℓ : ℕ} (hv : Ideal.absNorm v.asIdeal = ℓ) (hℓ : ¬ ℓ ∣ m) {σ : E ≃ₐ[ℚ] E}
@@ -122,7 +127,7 @@ private theorem globalArtinMap_rat_cyclotomic_prime_apply_and_orderOf
   exact ⟨globalArtinMap_cyclotomic_prime ι hζ v hm hσ,
     orderOf_eq_orderOf_absNorm_of_globalArtinMap_prime ι v hm hσ⟩
 
-/-- In the fifth cyclotomic field, the global Artin symbol at `2` sends a fifth root of unity
+/-- In the fifth cyclotomic field, the global Artin symbol at $`2` sends a fifth root of unity
 to its square and has order four. -/
 theorem globalArtinMap_zeta5_two (E : Type) [Field E] [NumberField E]
     [IsCyclotomicExtension {5} ℚ E] [IsGalois ℚ E] (ι : E →ₐ[ℚ] SeparableClosure ℚ)
@@ -137,10 +142,10 @@ theorem globalArtinMap_zeta5_two (E : Type) [Field E] [NumberField E]
   rw [hord, Nat.cast_ofNat, orderOf_eq_iff (by norm_num)]
   decide
 
-/-- In the fifth cyclotomic field, the global Artin symbol at `3` sends a fifth root of unity
-to its cube and has order four. With `globalArtinMap_zeta5_two` this separates arithmetic from
-geometric Frobenius: as `3⁻¹ ≡ 2` modulo `5`, the geometric normalization would send `ζ` to
-`ζ ^ 2` here. -/
+/-- In the fifth cyclotomic field, the global Artin symbol at $`3` sends a fifth root of unity to
+its cube and has order four. With {name}`globalArtinMap_zeta5_two` this separates arithmetic from
+geometric Frobenius: as $`3^{-1} \equiv 2` modulo $`5`, the geometric normalization would send
+{lean}`ζ` to $`\zeta^2` here. -/
 theorem globalArtinMap_zeta5_three (E : Type) [Field E] [NumberField E]
     [IsCyclotomicExtension {5} ℚ E] [IsGalois ℚ E] (ι : E →ₐ[ℚ] SeparableClosure ℚ)
     {ζ : E} (hζ : ζ ^ 5 = 1) (v : HeightOneSpectrum (𝓞 ℚ))
@@ -154,8 +159,8 @@ theorem globalArtinMap_zeta5_three (E : Type) [Field E] [NumberField E]
   rw [hord, Nat.cast_ofNat, orderOf_eq_iff (by norm_num)]
   decide
 
-/-- In the fifth cyclotomic field, the global Artin symbol at `11` is trivial, since
-`11 ≡ 1` modulo `5`; in particular it fixes every fifth root of unity. -/
+/-- In the fifth cyclotomic field, the global Artin symbol at $`11` is trivial, since
+$`11 \equiv 1` modulo $`5`; in particular it fixes every fifth root of unity. -/
 theorem globalArtinMap_zeta5_eleven (E : Type) [Field E] [NumberField E]
     [IsCyclotomicExtension {5} ℚ E] [IsGalois ℚ E] (ι : E →ₐ[ℚ] SeparableClosure ℚ)
     (v : HeightOneSpectrum (𝓞 ℚ)) (hv : Ideal.absNorm v.asIdeal = 11) :
@@ -164,7 +169,7 @@ theorem globalArtinMap_zeta5_eleven (E : Type) [Field E] [NumberField E]
     (natCast_notMem_asIdeal_of_absNorm_eq 5 hv (by norm_num)), hv]
   decide
 
-/-- In the eighth cyclotomic field, the global Artin symbol at `3` sends an eighth root of
+/-- In the eighth cyclotomic field, the global Artin symbol at $`3` sends an eighth root of
 unity to its cube and has order two. -/
 theorem globalArtinMap_zeta8_three (E : Type) [Field E] [NumberField E]
     [IsCyclotomicExtension {8} ℚ E] [IsGalois ℚ E] (ι : E →ₐ[ℚ] SeparableClosure ℚ)
@@ -177,7 +182,7 @@ theorem globalArtinMap_zeta8_three (E : Type) [Field E] [NumberField E]
     globalArtinMap_rat_cyclotomic_prime_apply_and_orderOf ι hζ v hv (by norm_num) hσ
   exact ⟨hζσ, hord.trans (orderOf_eq_prime_iff.mpr ⟨by decide, by decide⟩)⟩
 
-/-- In the eighth cyclotomic field, the global Artin symbol at `5` sends an eighth root of
+/-- In the eighth cyclotomic field, the global Artin symbol at $`5` sends an eighth root of
 unity to its fifth power and has order two. -/
 theorem globalArtinMap_zeta8_five (E : Type) [Field E] [NumberField E]
     [IsCyclotomicExtension {8} ℚ E] [IsGalois ℚ E] (ι : E →ₐ[ℚ] SeparableClosure ℚ)
@@ -190,7 +195,7 @@ theorem globalArtinMap_zeta8_five (E : Type) [Field E] [NumberField E]
     globalArtinMap_rat_cyclotomic_prime_apply_and_orderOf ι hζ v hv (by norm_num) hσ
   exact ⟨hζσ, hord.trans (orderOf_eq_prime_iff.mpr ⟨by decide, by decide⟩)⟩
 
-/-- In the eighth cyclotomic field, the global Artin symbol at `7` sends an eighth root of
+/-- In the eighth cyclotomic field, the global Artin symbol at $`7` sends an eighth root of
 unity to its seventh power, that is, to its inverse, and has order two. -/
 theorem globalArtinMap_zeta8_seven (E : Type) [Field E] [NumberField E]
     [IsCyclotomicExtension {8} ℚ E] [IsGalois ℚ E] (ι : E →ₐ[ℚ] SeparableClosure ℚ)
@@ -203,10 +208,11 @@ theorem globalArtinMap_zeta8_seven (E : Type) [Field E] [NumberField E]
     globalArtinMap_rat_cyclotomic_prime_apply_and_orderOf ι hζ v hv (by norm_num) hσ
   exact ⟨hζσ, hord.trans (orderOf_eq_prime_iff.mpr ⟨by decide, by decide⟩)⟩
 
-/-- In the eighth cyclotomic field, the product of the global Artin symbols at `3` and `5` is the
-symbol at `7`, as `3 · 5 ≡ 7` modulo `8`. Together with the orders computed in
-`globalArtinMap_zeta8_three`, `globalArtinMap_zeta8_five` and `globalArtinMap_zeta8_seven`, it
-shows that these three symbols are distinct elements of order two. -/
+/-- In the eighth cyclotomic field, the product of the global Artin symbols at $`3` and $`5` is the
+symbol at $`7`, as $`3 \cdot 5 \equiv 7` modulo $`8`. Together with the orders computed in
+{name}`globalArtinMap_zeta8_three`, {name}`globalArtinMap_zeta8_five` and
+{name}`globalArtinMap_zeta8_seven`, it shows that these three symbols are distinct elements of order
+two. -/
 theorem globalArtinMap_zeta8_three_mul_five (E : Type) [Field E] [NumberField E]
     [IsCyclotomicExtension {8} ℚ E] [IsGalois ℚ E] (ι : E →ₐ[ℚ] SeparableClosure ℚ)
     {v₃ v₅ v₇ : HeightOneSpectrum (𝓞 ℚ)} (hv₃ : Ideal.absNorm v₃.asIdeal = 3)

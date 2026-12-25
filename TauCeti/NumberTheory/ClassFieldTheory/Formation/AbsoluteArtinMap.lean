@@ -10,69 +10,77 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Formation.ArtinMap
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.AbelianLayer
 public import TauCeti.Topology.Algebra.Group.OpenNormalSubgroup
 public import TauCeti.Topology.Algebra.Group.Profinite.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolute Artin map of a class formation
 
-Let `cf` be a class formation on a formation `F` over a profinite group `G`, with ground level
-`A^G`. Every open normal subgroup `V` of `G` gives a finite normal layer `V ◁ G`, with Artin map
-`cf.artinMap (NormalLayer.ofOpenNormal V) : A^G → (G/V)^ab`. These maps are compatible with the
-quotient maps between the Galois groups of nested layers (`ClassFormation.artinMap_quotient`), so
-they pass to the inverse limit. The limit of the finite quotients `(G/V)^ab` is the topological
-abelianization `G^ab = G ⧸ closure [G, G]`, which is again profinite. This gives the **absolute
-Artin map**
+Let $`\mathit{cf}` be a class formation on a formation $`F` over a profinite group $`G`, with ground
+level $`A^G`. Every open normal subgroup $`V` of $`G` gives a finite normal layer
+$`V \triangleleft G`, with Artin map
+$`\operatorname{artinMap}_{cf}(\operatorname{ofOpenNormal}(V)) : A^G \to (G/V)^{ab}`. These maps are
+compatible with the quotient maps between the Galois groups of nested layers
+({name (full := TauCeti.ClassFieldTheory.ClassFormation.artinMap_quotient)}`ClassFormation.artinMap_quotient`),
+so they pass to the inverse limit. The limit of the finite quotients $`(G/V)^{ab}` is the
+topological abelianization $`G^{ab} = G / \operatorname{closure}([G, G])`, which is again profinite.
+This gives the *absolute Artin map*
 
-```text
-cf.absoluteArtinMap : A^G → G^ab.
-```
+$$`\operatorname{absoluteArtinMap}_{cf} : A^G \to G^{ab}.`
 
 The map is characterized by its finite restrictions. Write
-`NormalLayer.abelianizationRestrict V : G^ab → (G/V)^ab` for the projection. The composite of the
-absolute map with this projection is the finite Artin map of the layer `V ◁ G`
-(`abelianizationRestrict_absoluteArtinMap`), and no other homomorphism has this property
-(`eq_absoluteArtinMap_of_forall_abelianizationRestrict`). The finite abelian layers already
-separate points (`NormalLayer.eq_of_forall_isAbelianClassFieldLayer_abelianizationRestrict_eq`).
-Every finite Artin map is
-surjective,
-so the absolute map has dense image (`denseRange_absoluteArtinMap`). It need not be surjective:
-for a local field the source is `Kˣ` and the target is the abelianized absolute Galois group.
-Since the kernel of each finite Artin map is the norm subgroup of its layer, the preimage of every
-open subgroup of `G^ab` is the norm subgroup of a layer (`exists_absoluteArtinMap_mem_iff`), and
-the kernel of the absolute map is the intersection of all norm subgroups
-(`absoluteArtinMap_eq_zero_iff`).
+{forward (full := TauCeti.ClassFieldTheory.NormalLayer.abelianizationRestrict)}`NormalLayer.abelianizationRestrict`
+$`V : G^{ab} \to (G/V)^{ab}` for the projection. The composite of the absolute map with this
+projection is the finite Artin map of the layer $`V \triangleleft G`
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.abelianizationRestrict_absoluteArtinMap)}`abelianizationRestrict_absoluteArtinMap`),
+and no other homomorphism has this property
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.eq_absoluteArtinMap_of_forall_abelianizationRestrict)}`eq_absoluteArtinMap_of_forall_abelianizationRestrict`).
+The finite abelian layers already separate points
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.eq_of_forall_isAbelianClassFieldLayer_abelianizationRestrict_eq)}`NormalLayer.eq_of_forall_isAbelianClassFieldLayer_abelianizationRestrict_eq`).
+Every finite Artin map is surjective, so the absolute map has dense image
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.denseRange_absoluteArtinMap)}`denseRange_absoluteArtinMap`).
+It need not be surjective: for a local field the source is $`K^x` and the target is the abelianized
+absolute Galois group. Since the kernel of each finite Artin map is the norm subgroup of its layer,
+the preimage of every open subgroup of $`G^{ab}` is the norm subgroup of a layer
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.exists_absoluteArtinMap_mem_iff)}`exists_absoluteArtinMap_mem_iff`),
+and the kernel of the absolute map is the intersection of all norm subgroups
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.absoluteArtinMap_eq_zero_iff)}`absoluteArtinMap_eq_zero_iff`).
 
-The construction runs over the open normal subgroups `U` of `G^ab`. Each of them is the image of
-the open normal subgroup `V` of `G` it pulls back to, and `G^ab ⧸ U` is the abelianized Galois
-group `(G/V)^ab` of the layer of `V`. The limit description of the profinite group `G^ab`
-(`TauCeti.existsUnique_monoidHom_mk'_comp_eq`) then assembles the finite Artin maps into a single
-homomorphism.
+The construction runs over the open normal subgroups $`U` of $`G^{ab}`. Each of them is the image of
+the open normal subgroup $`V` of $`G` it pulls back to, and $`G^{ab} / U` is the abelianized Galois
+group $`(G/V)^{ab}` of the layer of $`V`. The limit description of the profinite group $`G^{ab}`
+({name}`TauCeti.existsUnique_monoidHom_mk'_comp_eq`) then assembles the finite Artin maps into a
+single homomorphism.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.NormalLayer.abelianizationRestrict`: the projection
-  `G^ab → (G/V)^ab` onto the abelianized Galois group of the layer of an open normal subgroup.
-* `TauCeti.ClassFieldTheory.ClassFormation.absoluteArtinMap`: the absolute Artin map
-  `A^G → G^ab`.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.abelianizationRestrict`: the projection
+  $`G^{ab} \to (G/V)^{ab}` onto the abelianized Galois group of the layer of an open normal
+  subgroup.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.absoluteArtinMap`: the absolute Artin map
+  $`A^G \to G^{ab}`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.ClassFormation.abelianizationRestrict_absoluteArtinMap`: the finite
-  restrictions of the absolute Artin map are the finite Artin maps.
-* `TauCeti.ClassFieldTheory.ClassFormation.eq_absoluteArtinMap_of_forall_abelianizationRestrict`:
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.abelianizationRestrict_absoluteArtinMap`: the
+  finite restrictions of the absolute Artin map are the finite Artin maps.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.eq_absoluteArtinMap_of_forall_abelianizationRestrict`:
   the absolute Artin map is the unique homomorphism with these restrictions.
-* `TauCeti.ClassFieldTheory.NormalLayer.eq_of_forall_le_abelianizationRestrict_eq`: elements of
-  `G^ab` are determined by their projections to the layers below any fixed open normal subgroup.
-* `TauCeti.ClassFieldTheory.ClassFormation.denseRange_absoluteArtinMap`: the absolute Artin map
-  has dense image.
-* `TauCeti.ClassFieldTheory.ClassFormation.exists_absoluteArtinMap_mem_iff`: the preimage of an
-  open subgroup of `G^ab` under the absolute Artin map is the norm subgroup of a layer.
-* `TauCeti.ClassFieldTheory.ClassFormation.absoluteArtinMap_eq_zero_iff`: the kernel of the
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.eq_of_forall_le_abelianizationRestrict_eq`:
+  elements of $`G^{ab}` are determined by their projections to the layers below any fixed open
+  normal subgroup.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.denseRange_absoluteArtinMap`: the absolute Artin
+  map has dense image.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.exists_absoluteArtinMap_mem_iff`: the preimage
+  of an open subgroup of $`G^{ab}` under the absolute Artin map is the norm subgroup of a layer.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.absoluteArtinMap_eq_zero_iff`: the kernel of the
   absolute Artin map is the intersection of the norm subgroups of all layers.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV.
-* J. Neukirch, *Algebraic Number Theory*, Chapter IV, §6.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV.
+* J. Neukirch, _Algebraic Number Theory_, Chapter IV, §6.
 -/
 
 public noncomputable section
@@ -90,11 +98,12 @@ attribute [local instance] Subgroup.isClosed_topologicalClosure
 
 namespace NormalLayer
 
-/-- The projection `G^ab → (G/V)^ab` from the topological abelianization of `G` onto the
-abelianized Galois group of the layer `V ◁ G` of an open normal subgroup `V`, written additively.
-It sends the class of `g ∈ G` to the class of `g` (`abelianizationRestrict_mk`). In Galois
-language, it restricts an automorphism of the maximal abelian extension to the maximal abelian
-subextension of the finite layer cut out by `V`. -/
+/-- The projection $`G^{ab} \to (G/V)^{ab}` from the topological abelianization of {lean}`G` onto
+the abelianized Galois group of the layer $`V \triangleleft G` of an open normal subgroup {lean}`V`,
+written additively. It sends the class of $`g \in G` to the class of $`g`
+({forward}`abelianizationRestrict_mk`). In Galois language, it restricts an automorphism of the
+maximal abelian extension to the maximal abelian subextension of the finite layer cut out by
+{lean}`V`. -/
 def abelianizationRestrict (V : OpenNormalSubgroup G) :
     Additive (TopologicalAbelianization G) →+ Additive (Group.Abelianization (ofOpenNormal
         V).Gal) :=
@@ -108,7 +117,8 @@ def abelianizationRestrict (V : OpenNormalSubgroup G) :
       rw [MonoidHom.mem_ker, MonoidHom.comp_apply, MonoidHom.comp_apply,
         QuotientGroup.mk'_apply, (QuotientGroup.eq_one_iff g).mpr hg, map_one, map_one]
 
-/-- The projection `G^ab → (G/V)^ab` sends the class of `g` to the class of `g`. -/
+/-- The projection $`G^{ab} \to (G/V)^{ab}` sends the class of {lean}`g` to the class of {lean}`g`.
+-/
 @[simp]
 theorem abelianizationRestrict_mk (V : OpenNormalSubgroup G) (g : (ofOpenNormal V).ground) :
     abelianizationRestrict V (Additive.ofMul ((g : G) : TopologicalAbelianization G)) =
@@ -118,7 +128,7 @@ theorem abelianizationRestrict_mk (V : OpenNormalSubgroup G) (g : (ofOpenNormal 
     MulEquiv.coe_toMonoidHom,
     (galOfOpenNormalEquiv V).symm_apply_eq.mpr (galOfOpenNormalEquiv_mk V g).symm]
 
-/-- The projection `G^ab → (G/V)^ab` is surjective. -/
+/-- The projection $`G^{ab} \to (G/V)^{ab}` is surjective. -/
 theorem abelianizationRestrict_surjective (V : OpenNormalSubgroup G) :
     Function.Surjective (abelianizationRestrict V) := by
   intro y
@@ -128,9 +138,9 @@ theorem abelianizationRestrict_surjective (V : OpenNormalSubgroup G) :
 
 end NormalLayer
 
-/-- **The projections of `G^ab` are compatible with refinement**: for open normal subgroups
-`W ≤ V` of `G`, projecting to `(G/W)^ab` and then to the quotient `(G/V)^ab` is the projection to
-`(G/V)^ab`. -/
+/-- *The projections of $`G^{ab}` are compatible with refinement*: for open normal subgroups
+$`W \le V` of {lean}`G`, projecting to $`(G/W)^{ab}` and then to the quotient $`(G/V)^{ab}` is the
+projection to $`(G/V)^{ab}`. -/
 @[simp]
 theorem LayerRefinement.quotientHom_abelianizationRestrict {V W : OpenNormalSubgroup G}
     (T : LayerRefinement (NormalLayer.ofOpenNormal V) (NormalLayer.ofOpenNormal W))
@@ -153,8 +163,9 @@ section Quotient
 
 open NormalLayer
 
-/-- The open normal subgroup of `G` cut out by an open normal subgroup `U` of `G^ab`: its preimage
-under the projection `G → G^ab`. Its layer has abelianized Galois group `G^ab ⧸ U`. -/
+/-- The open normal subgroup of {lean}`G` cut out by an open normal subgroup {lean}`U` of $`G^{ab}`:
+its preimage under the projection $`G \to G^{ab}`. Its layer has abelianized Galois group
+$`G^{ab} / U`. -/
 private def comapAb (U : OpenNormalSubgroup (TopologicalAbelianization G)) :
     OpenNormalSubgroup G :=
   U.comap (QuotientGroup.mk' _) (by rw [QuotientGroup.coe_mk']; exact QuotientGroup.continuous_mk)
@@ -169,9 +180,11 @@ private theorem comapAb_le_comap (U : OpenNormalSubgroup (TopologicalAbelianizat
     (comapAb U).toSubgroup ≤ U.toSubgroup.comap (QuotientGroup.mk' _) :=
   fun _ hg ↦ mem_comapAb.mp hg
 
-/-- The map `(G/V)^ab → G^ab ⧸ U` for `V` the preimage of `U`, sending the class of `g` to the
-class of `g`. It inverts the projection `abelianizationRestrict V` modulo `U`
-(`quotientOfAbelianizationGal_abelianizationRestrict`). -/
+/-- The map $`(G/V)^{ab} \to G^{ab} / U` for $`V` the preimage of {lean}`U`, sending the class of
+$`g` to the class of $`g`. It inverts the projection
+{name (full := TauCeti.ClassFieldTheory.NormalLayer.abelianizationRestrict)}`abelianizationRestrict`
+$`V` modulo {lean}`U`
+({forward}`TauCeti.ClassFieldTheory.quotientOfAbelianizationGal_abelianizationRestrict`). -/
 private def quotientOfAbelianizationGal (U : OpenNormalSubgroup (TopologicalAbelianization G)) :
     Group.Abelianization (ofOpenNormal (comapAb
         U)).Gal →* TopologicalAbelianization G ⧸ U.toSubgroup :=
@@ -188,8 +201,8 @@ private theorem quotientOfAbelianizationGal_of_mk
     MulEquiv.coe_toMonoidHom, galOfOpenNormalEquiv_mk, QuotientGroup.map_mk,
     QuotientGroup.mk'_apply]
 
-/-- Reducing `x ∈ G^ab` modulo `U` factors through the projection onto `(G/V)^ab`, for `V` the
-preimage of `U`. -/
+/-- Reducing $`x \in G^{ab}` modulo {lean}`U` factors through the projection onto $`(G/V)^{ab}`, for
+$`V` the preimage of {lean}`U`. -/
 private theorem quotientOfAbelianizationGal_abelianizationRestrict
     (U : OpenNormalSubgroup (TopologicalAbelianization G)) (x : TopologicalAbelianization G) :
     quotientOfAbelianizationGal U (abelianizationRestrict (comapAb U) (Additive.ofMul x)).toMul =
@@ -201,7 +214,7 @@ private theorem quotientOfAbelianizationGal_abelianizationRestrict
       (abelianizationRestrict_mk (comapAb U) ⟨g, hg⟩))).trans
       (quotientOfAbelianizationGal_of_mk U ⟨g, hg⟩)
 
-/-- The maps `(G/V)^ab → G^ab ⧸ U` are compatible with the quotient maps of nested layers. -/
+/-- The maps $`(G/V)^{ab} \to G^{ab} / U` are compatible with the quotient maps of nested layers. -/
 private theorem mapOfLE_quotientOfAbelianizationGal
     {U U' : OpenNormalSubgroup (TopologicalAbelianization G)} (hle : U ≤ U')
     (T : LayerRefinement (ofOpenNormal (comapAb U')) (ofOpenNormal (comapAb U)))
@@ -215,9 +228,9 @@ private theorem mapOfLE_quotientOfAbelianizationGal
         quotientOfAbelianizationGal_of_mk, quotientOfAbelianizationGal_of_mk,
         QuotientGroup.mapOfLE_mk, Subgroup.coe_inclusion]
 
-/-- **Every open subgroup of `G^ab` is cut out by a finite layer.** For every open subgroup `U` of
-`G^ab` there is an open normal subgroup `V` of `G` (the preimage of `U`) such that `U` is the kernel
-of the projection `G^ab → (G/V)^ab`. -/
+/-- *Every open subgroup of $`G^{ab}` is cut out by a finite layer.* For every open subgroup
+{lean}`U` of $`G^{ab}` there is an open normal subgroup $`V` of {lean}`G` (the preimage of
+{lean}`U`) such that {lean}`U` is the kernel of the projection $`G^{ab} \to (G/V)^{ab}`. -/
 theorem NormalLayer.exists_abelianizationRestrict_eq_zero_iff
     (U : OpenSubgroup (TopologicalAbelianization G)) :
     ∃ V : OpenNormalSubgroup G, ∀ x : TopologicalAbelianization G,
@@ -241,8 +254,8 @@ end Quotient
 
 namespace NormalLayer
 
-/-- Elements of `G^ab` are determined by their projections to the finite abelian layers:
-each open normal subgroup of `G^ab` pulls back to an abelian layer of `G`. -/
+/-- Elements of $`G^{ab}` are determined by their projections to the finite abelian layers:
+each open normal subgroup of $`G^{ab}` pulls back to an abelian layer of {lean}`G`. -/
 theorem eq_of_forall_isAbelianClassFieldLayer_abelianizationRestrict_eq
     {x y : Additive (TopologicalAbelianization G)}
     (h : ∀ V : OpenNormalSubgroup G, V.IsAbelianClassFieldLayer →
@@ -269,7 +282,7 @@ open NormalLayer
 
 variable {F : Formation G} (cf : ClassFormation F)
 
-/-- The finite Artin map of the layer of the preimage of `U`, read in `G^ab ⧸ U`. -/
+/-- The finite Artin map of the layer of the preimage of {lean}`U`, read in $`G^{ab} / U`. -/
 private def quotientArtinMap (U : OpenNormalSubgroup (TopologicalAbelianization G)) :
     Multiplicative (F.level ⊤) →* TopologicalAbelianization G ⧸ U.toSubgroup :=
   (quotientOfAbelianizationGal U).comp <| AddMonoidHom.toMultiplicativeLeft <|
@@ -282,7 +295,7 @@ private theorem quotientArtinMap_ofAdd (U : OpenNormalSubgroup (TopologicalAbeli
       (cf.artinMap (ofOpenNormal (comapAb U)) (groundEquivOfOpenNormal F (comapAb U) a)).toMul :=
   (rfl)
 
-/-- The finite Artin maps read in the finite quotients of `G^ab` form a compatible family. -/
+/-- The finite Artin maps read in the finite quotients of $`G^{ab}` form a compatible family. -/
 private theorem mapOfLE_comp_quotientArtinMap
     {U U' : OpenNormalSubgroup (TopologicalAbelianization G)} (hle : U ≤ U') :
     (QuotientGroup.mapOfLE hle).comp (cf.quotientArtinMap U) = cf.quotientArtinMap U' := by
@@ -294,18 +307,18 @@ private theorem mapOfLE_comp_quotientArtinMap
     mapOfLE_quotientOfAbelianizationGal hle T, ofMul_toMul, cf.artinMap_quotient T,
     LayerRefinement.groundEquiv_groundEquivOfOpenNormal F hle']
 
-/-- The **absolute Artin map** `A^G → G^ab` of a class formation over a profinite group `G`: the
-inverse limit of the finite Artin maps `A^G → (G/V)^ab` of the layers `V ◁ G`. Its composite with
-the projection onto each `(G/V)^ab` is the finite Artin map
-(`abelianizationRestrict_absoluteArtinMap`), and it is the only homomorphism with this property
-(`eq_absoluteArtinMap_of_forall_abelianizationRestrict`). -/
+/-- The *absolute Artin map* $`A^G \to G^{ab}` of a class formation over a profinite group
+{lean}`G`: the inverse limit of the finite Artin maps $`A^G \to (G/V)^{ab}` of the layers
+$`V \triangleleft G`. Its composite with the projection onto each $`(G/V)^{ab}` is the finite Artin
+map ({forward}`abelianizationRestrict_absoluteArtinMap`), and it is the only homomorphism with this
+property ({forward}`eq_absoluteArtinMap_of_forall_abelianizationRestrict`). -/
 def absoluteArtinMap : F.level ⊤ →+ Additive (TopologicalAbelianization G) :=
   MonoidHom.toAdditiveRight
     (existsUnique_monoidHom_mk'_comp_eq cf.quotientArtinMap
       fun _ _ hle ↦ cf.mapOfLE_comp_quotientArtinMap hle).exists.choose
 
-/-- Modulo each open normal subgroup `U` of `G^ab`, the absolute Artin map is the finite Artin map
-of the layer of the preimage of `U`. -/
+/-- Modulo each open normal subgroup {lean}`U` of $`G^{ab}`, the absolute Artin map is the finite
+Artin map of the layer of the preimage of {lean}`U`. -/
 private theorem mk_absoluteArtinMap (U : OpenNormalSubgroup (TopologicalAbelianization G))
     (a : F.level ⊤) :
     ((cf.absoluteArtinMap a).toMul : TopologicalAbelianization G ⧸ U.toSubgroup) =
@@ -314,9 +327,9 @@ private theorem mk_absoluteArtinMap (U : OpenNormalSubgroup (TopologicalAbeliani
     fun _ _ hle ↦ cf.mapOfLE_comp_quotientArtinMap hle).exists.choose_spec U)
     (Multiplicative.ofAdd a)
 
-/-- **The finite restrictions of the absolute Artin map are the finite Artin maps**: projecting
-the absolute Artin symbol of `a ∈ A^G` to the abelianized Galois group `(G/V)^ab` of the layer
-`V ◁ G` gives the Artin symbol of `a` for that layer. -/
+/-- *The finite restrictions of the absolute Artin map are the finite Artin maps*: projecting
+the absolute Artin symbol of $`a \in A^G` to the abelianized Galois group $`(G/V)^{ab}` of the layer
+$`V \triangleleft G` gives the Artin symbol of {lean}`a` for that layer. -/
 @[simp]
 theorem abelianizationRestrict_absoluteArtinMap (V : OpenNormalSubgroup G) (a : F.level ⊤) :
     abelianizationRestrict V (cf.absoluteArtinMap a) =
@@ -359,16 +372,17 @@ theorem abelianizationRestrict_absoluteArtinMap (V : OpenNormalSubgroup G) (a : 
   rw [QuotientGroup.lift_mk, hρdef, MonoidHom.toAdditive_symm_apply_apply, ofMul_toMul] at key
   exact Additive.toMul.injective key
 
-/-- Elements of `G^ab` with the same projection to `(G/V)^ab` for every open normal subgroup `V`
-of `G` are equal. -/
+/-- Elements of $`G^{ab}` with the same projection to $`(G/V)^{ab}` for every open normal subgroup
+$`V` of {lean}`G` are equal. -/
 theorem _root_.TauCeti.ClassFieldTheory.NormalLayer.eq_of_forall_abelianizationRestrict_eq
     {x y : Additive (TopologicalAbelianization G)}
     (h : ∀ V : OpenNormalSubgroup G, abelianizationRestrict V x = abelianizationRestrict V y) :
     x = y :=
   eq_of_forall_isAbelianClassFieldLayer_abelianizationRestrict_eq fun V _ ↦ h V
 
-/-- Elements of `G^ab` with the same projection to `(G/V)^ab` for every open normal subgroup `V`
-of `G` contained in a fixed open normal subgroup `N` are equal: the layers below `N` are cofinal. -/
+/-- Elements of $`G^{ab}` with the same projection to $`(G/V)^{ab}` for every open normal subgroup
+$`V` of {lean}`G` contained in a fixed open normal subgroup {lean}`N` are equal: the layers below
+{lean}`N` are cofinal. -/
 theorem _root_.TauCeti.ClassFieldTheory.NormalLayer.eq_of_forall_le_abelianizationRestrict_eq
     (N : OpenNormalSubgroup G) {x y : Additive (TopologicalAbelianization G)}
     (h : ∀ V ≤ N, abelianizationRestrict V x = abelianizationRestrict V y) : x = y :=
@@ -377,9 +391,9 @@ theorem _root_.TauCeti.ClassFieldTheory.NormalLayer.eq_of_forall_le_abelianizati
     rw [← T.quotientHom_abelianizationRestrict, h _ inf_le_right,
       T.quotientHom_abelianizationRestrict]
 
-/-- **Uniqueness of the absolute Artin map**: a homomorphism `A^G → G^ab` whose projection to
-`(G/V)^ab` is the finite Artin map of the layer `V ◁ G`, for every open normal subgroup `V`, is
-the absolute Artin map. -/
+/-- *Uniqueness of the absolute Artin map*: a homomorphism $`A^G \to G^{ab}` whose projection to
+$`(G/V)^{ab}` is the finite Artin map of the layer $`V \triangleleft G`, for every open normal
+subgroup $`V`, is the absolute Artin map. -/
 theorem eq_absoluteArtinMap_of_forall_abelianizationRestrict
     (φ : F.level ⊤ →+ Additive (TopologicalAbelianization G))
     (hφ : ∀ (V : OpenNormalSubgroup G) (a : F.level ⊤),
@@ -389,17 +403,18 @@ theorem eq_absoluteArtinMap_of_forall_abelianizationRestrict
   AddMonoidHom.ext fun a ↦ eq_of_forall_abelianizationRestrict_eq fun V ↦ by
     rw [hφ, abelianizationRestrict_absoluteArtinMap]
 
-/-- The absolute Artin symbol of `a ∈ A^G` dies in `(G/V)^ab` exactly when `a` is a norm from the
-layer `V ◁ G`. -/
+/-- The absolute Artin symbol of $`a \in A^G` dies in $`(G/V)^{ab}` exactly when {lean}`a` is a norm
+from the layer $`V \triangleleft G`. -/
 theorem abelianizationRestrict_absoluteArtinMap_eq_zero_iff (V : OpenNormalSubgroup G)
     (a : F.level ⊤) :
     abelianizationRestrict V (cf.absoluteArtinMap a) = 0 ↔
       groundEquivOfOpenNormal F V a ∈ (ofOpenNormal V).normSubgroup F := by
   rw [abelianizationRestrict_absoluteArtinMap, artinMap_eq_zero_iff]
 
-/-- **The preimage of an open subgroup under the absolute Artin map is a norm subgroup.** For every
-open subgroup `U` of `G^ab` there is an open normal subgroup `V` of `G` such that the absolute Artin
-symbol of `a ∈ A^G` lies in `U` exactly when `a` is a norm from the layer `V ◁ G`. -/
+/-- *The preimage of an open subgroup under the absolute Artin map is a norm subgroup.* For every
+open subgroup {lean}`U` of $`G^{ab}` there is an open normal subgroup $`V` of {lean}`G` such that
+the absolute Artin symbol of $`a \in A^G` lies in {lean}`U` exactly when $`a` is a norm from the
+layer $`V \triangleleft G`. -/
 theorem exists_absoluteArtinMap_mem_iff (U : OpenSubgroup (TopologicalAbelianization G)) :
     ∃ V : OpenNormalSubgroup G, ∀ a : F.level ⊤,
       (cf.absoluteArtinMap a).toMul ∈ U ↔
@@ -408,8 +423,9 @@ theorem exists_absoluteArtinMap_mem_iff (U : OpenSubgroup (TopologicalAbelianiza
   exact ⟨V, fun a ↦ by
     rw [← hV, ofMul_toMul, abelianizationRestrict_absoluteArtinMap_eq_zero_iff]⟩
 
-/-- **The kernel of the absolute Artin map is the intersection of the norm subgroups**: the
-absolute Artin symbol of `a ∈ A^G` vanishes exactly when `a` is a norm from every layer `V ◁ G`. -/
+/-- *The kernel of the absolute Artin map is the intersection of the norm subgroups*: the absolute
+Artin symbol of $`a \in A^G` vanishes exactly when {lean}`a` is a norm from every layer
+$`V \triangleleft G`. -/
 theorem absoluteArtinMap_eq_zero_iff (a : F.level ⊤) :
     cf.absoluteArtinMap a = 0 ↔
       ∀ V : OpenNormalSubgroup G,
@@ -419,7 +435,7 @@ theorem absoluteArtinMap_eq_zero_iff (a : F.level ⊤) :
   · rw [map_zero, abelianizationRestrict_absoluteArtinMap_eq_zero_iff]
     exact h V
 
-/-- **The absolute Artin map has dense image**: modulo every open normal subgroup of `G^ab` it is
+/-- *The absolute Artin map has dense image*: modulo every open normal subgroup of $`G^{ab}` it is
 a finite Artin map, which is surjective. -/
 theorem denseRange_absoluteArtinMap : DenseRange cf.absoluteArtinMap := by
   refine (denseRange_iff_forall_surjective_mk (G := TopologicalAbelianization G)

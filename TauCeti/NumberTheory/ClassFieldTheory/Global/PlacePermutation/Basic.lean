@@ -9,34 +9,39 @@ public import TauCeti.NumberTheory.NumberField.LocalGlobal.DecompositionGroup
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Permutation.Augmentation
 public import TauCeti.RepresentationTheory.Rep.OfMulAction
 public import TauCeti.NumberTheory.RamificationInertia.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-place permutation lattices
 
-For a finite Galois extension of number fields `L/K` and a finite set `S` of finite places of
-`K`, the permutation lattice on the primes of `L` above `S` has Herbrand quotient
-`∏ v ∈ S, [L_w : K_v]`. Each factor is independent of the choice of a prime `w` above `v`.
+For a finite Galois extension of number fields $`L/K` and a finite set $`S` of finite places of
+$`K`, the permutation lattice on the primes of $`L` above $`S` has Herbrand quotient
+$`\prod_{v \in S} [L_w : K_v]`. Each factor is independent of the choice of a prime $`w` above $`v`.
 Cyclicity is not needed. This supplies the finite-place factors in the permutation lattice
-used to compare the logarithmic `S`-unit lattice with the augmentation hyperplane.
-For cyclic `L/K` and nonempty `S`, the sum-zero lattice on these finite places has quotient
-`∏ v ∈ S, [L_w : K_v] / [L : K]`. Archimedean factors and the logarithmic comparison with
-`S`-units are separate from this finite-place calculation.
+used to compare the logarithmic $`S`-unit lattice with the augmentation hyperplane.
+For cyclic $`L/K` and nonempty $`S`, the sum-zero lattice on these finite places has quotient
+$`\prod_{v \in S} [L_w : K_v] / [L : K]`. Archimedean factors and the logarithmic comparison with
+$`S`-units are separate from this finite-place calculation.
 
 The calculation combines
-`TauCeti.TateCohomology.herbrandQuotient_ofMulAction_sigma_of_isPretransitive` with
-`IsDedekindDomain.HeightOneSpectrum.card_stabilizer_eq_finrank_adicCompletion`.
+{name}`TauCeti.TateCohomology.herbrandQuotient_ofMulAction_sigma_of_isPretransitive` with
+{name}`IsDedekindDomain.HeightOneSpectrum.card_stabilizer_eq_finrank_adicCompletion`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.herbrandQuotient_ofMulAction_primesAbove`: the local-degree product
-  on the canonical `HeightOneSpectrum.primesAbove` carrier.
-* `TauCeti.ClassFieldTheory.herbrandQuotient_augmentationSubrepresentation_primesAbove`: the
-  sum-zero lattice's quotient, with denominator the global degree.
+* {forward}`TauCeti.ClassFieldTheory.herbrandQuotient_ofMulAction_primesAbove`: the local-degree
+  product on the canonical
+  {name (full := IsDedekindDomain.HeightOneSpectrum.primesAbove)}`HeightOneSpectrum.primesAbove`
+  carrier.
+* {forward}`TauCeti.ClassFieldTheory.herbrandQuotient_augmentationSubrepresentation_primesAbove`:
+  the sum-zero lattice's quotient, with denominator the global degree.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §3.
-* J. Tate, *Global class field theory*, in Cassels and Fröhlich, *Algebraic Number Theory*,
+* J. S. Milne, _Class Field Theory_, Chapter VII, §3.
+* J. Tate, _Global class field theory_, in Cassels and Fröhlich, _Algebraic Number Theory_,
   Chapter VII.
 -/
 
@@ -85,7 +90,7 @@ theorem herbrandQuotient_ofMulAction_primesAbove
 /-- For a cyclic extension and a nonempty finite set of finite places, the sum-zero lattice
 on the primes above those places has Herbrand quotient the product of local degrees divided
 by the global degree. This is the finite-place augmentation calculation, not yet the
-Herbrand quotient of the `S`-units. -/
+Herbrand quotient of the {lean}`S`-units. -/
 theorem herbrandQuotient_augmentationSubrepresentation_primesAbove
     [IsCyclic (L ≃ₐ[K] L)] (S : Finset (HeightOneSpectrum (𝓞 K))) (hS : S.Nonempty)
     (w : ∀ v : S, {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.val.asIdeal}) :

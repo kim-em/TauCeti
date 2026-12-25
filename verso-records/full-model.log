@@ -4081,3 +4081,5 @@
 2026-12-25 11:12:08 pause: avail 28 GB, swap free 27 GB, load 321
 2026-12-25 11:44:48 chunk 176 done in 2000s: 500 files, chunk cost $32.58, escalated 110, errors 0; total 55551 files, $3608.14
 2026-12-25 11:44:51 chunk 177: 500 files from TauCeti/NumberTheory/Bernoulli/Stirling.lean to TauCeti/NumberTheory/ClassFieldTheory/LocalExistence/Existence.lean
+2026-12-25 12:25:14 chunk 177 done in 2423s: 500 files, chunk cost $33.66, escalated 111, errors 0; total 56051 files, $3641.81
+2026-12-25 12:25:15 chunk 178: 500 files from TauCeti/NumberTheory/ClassFieldTheory/LocalExistence/GaloisInsertion.lean to TauCeti/NumberTheory/FrobeniusRiesz/Host/PrimeCount.lean

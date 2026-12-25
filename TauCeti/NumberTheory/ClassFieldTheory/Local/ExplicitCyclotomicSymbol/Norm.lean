@@ -21,33 +21,40 @@ import TauCeti.NumberTheory.NumberField.SignApproximation
 import TauCeti.NumberTheory.NumberField.TotallyPositive
 import TauCeti.NumberTheory.Padics.AlgebraicClosure.Basic
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The explicit cyclotomic symbol kills local norms
 
-Let `M` be a finite extension of `ℚ_p` inside `ℚ_p(μ_m) ⊆ AlgebraicClosure ℚ_[p]`. Every
-`σ ∈ G_{ℚ_p}` acting on `μ_m` through the explicit symbol `cyclotomicSymbol m p (N_{M/ℚ_p} y)` of a
-norm from `M` fixes `M`. This is the local input of the cyclotomic normalization of the local Artin
-map: it establishes triviality of the explicit symbol on local norms and supplies an input to the
-later comparison with the Artin map, with no reciprocity law and no Lubin–Tate theory.
+Let $`M` be a finite extension of $`\mathbb{Q}_p` inside
+$`\mathbb{Q}_p(\mu_m) \subseteq \overline{\mathbb{Q}_p}`. Every
+$`\sigma \in G_{\mathbb{Q}_p}` acting on $`\mu_m` through the explicit symbol
+$`\operatorname{cyclotomicSymbol}(m, p, N_{M/\mathbb{Q}_p}(y))` of a norm from $`M` fixes $`M`. This
+is the local input of the cyclotomic normalization of the local Artin map: it establishes triviality
+of the explicit symbol on local norms and supplies an input to the later comparison with the Artin
+map, with no reciprocity law and no Lubin–Tate theory.
 
-The proof is global. The number field `K = ℚ(μ_m) ∩ M` cuts out in `Gal(ℚ_p(μ_m)/ℚ_p)` the same
-subgroup as `M`, so it suffices to show that `σ` fixes `K`. Weak approximation gives `Y ∈ K` close
-to `y` at the embedding `K ⊆ M`, close to `1` at the other `p`-adic places and at the places above
-the other primes dividing `m`, and totally positive. In the product formula for `N_{K/ℚ}(Y)`, the
-symbol at `p` is that of `N_{M/ℚ_p}(y)`, the symbols at the other primes dividing `m` and at the
-real place are trivial, and the symbols at the primes not dividing `m` fix `K`. So the symbol of
-`N_{M/ℚ_p}(y)` fixes `K` too.
+The proof is global. The number field $`K = \mathbb{Q}(\mu_m) \cap M` cuts out in
+$`\operatorname{Gal}(\mathbb{Q}_p(\mu_m)/\mathbb{Q}_p)` the same subgroup as $`M`, so it suffices to
+show that $`\sigma` fixes $`K`. Weak approximation gives $`Y \in K` close to $`y` at the embedding
+$`K \subseteq M`, close to $`1` at the other $`p`-adic places and at the places above the other
+primes dividing $`m`, and totally positive. In the product formula for $`N_{K/\mathbb{Q}}(Y)`, the
+symbol at $`p` is that of $`N_{M/\mathbb{Q}_p}(y)`, the symbols at the other primes dividing $`m`
+and at the real place are trivial, and the symbols at the primes not dividing $`m` fix $`K`. So the
+symbol of $`N_{M/\mathbb{Q}_p}(y)` fixes $`K` too.
 
 ## Main results
 
-* `TauCeti.cyclotomicSymbol_norm_fixes`: the explicit symbol of a norm from `M` fixes `M`.
+* {forward}`TauCeti.cyclotomicSymbol_norm_fixes`: the explicit symbol of a norm from $`M` fixes
+  $`M`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, Example 8.2, for the explicit symbols and their
+* J. S. Milne, _Class Field Theory_, Chapter VII, Example 8.2, for the explicit symbols and their
   product formula.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §3, for weak approximation.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §3, for weak approximation.
 -/
 
 public section
@@ -56,9 +63,10 @@ open NumberField
 
 namespace TauCeti
 
-/-- The explicit symbols of the norm `aU` of a global `Y` that is close to `y` at `p` and close to
-`1` at the other primes dividing `m` and at the infinite places: at `p` it is that of the local
-norm of `y`, at the other primes dividing `m` it is trivial, and `aU` is positive. -/
+/-- The explicit symbols of the norm {lean}`aU` of a global {lean}`Y` that is close to {lean}`y` at
+{lean}`p` and close to $`1` at the other primes dividing {lean}`m` and at the infinite places: at
+{lean}`p` it is that of the local norm of {lean}`y`, at the other primes dividing {lean}`m` it is
+trivial, and {lean}`aU` is positive. -/
 private theorem cyclotomicSymbol_norm_approx (p : ℕ) [Fact p.Prime] (m : ℕ) [NeZero m]
     (K : IntermediateField ℚ (AlgebraicClosure ℚ_[p])) [NumberField K]
     (M : IntermediateField ℚ_[p] (AlgebraicClosure ℚ_[p])) [FiniteDimensional ℚ_[p] M]
@@ -98,9 +106,10 @@ private theorem cyclotomicSymbol_norm_approx (p : ℕ) [Fact p.Prime] (m : ℕ) 
       (((hYinf w).trans_le hρ1).trans_eq (map_one w).symm)
     simpa using h
 
-/-- **The explicit symbol at `p` kills local norms.** Let `M` be a finite extension of `ℚ_p` inside
-`ℚ_p(μ_m)`. For `y ∈ Mˣ`, every `σ ∈ G_{ℚ_p}` acting on `μ_m` through
-`cyclotomicSymbol m p (N_{M/ℚ_p} y)` fixes `M`. -/
+/-- *The explicit symbol at {lean}`p` kills local norms.* Let {lean}`M` be a finite extension of
+$`\mathbb{Q}_p` inside $`\mathbb{Q}_p(\mu_m)`. For $`y \in M^x`, every
+$`\sigma \in G_{\mathbb{Q}_p}` acting on $`\mu_m` through
+$`\operatorname{cyclotomicSymbol}(m, p, N_{M/\mathbb{Q}_p}(y))` fixes {lean}`M`. -/
 theorem cyclotomicSymbol_norm_fixes (p : ℕ) [Fact p.Prime] (m : ℕ) [NeZero m]
     (M : IntermediateField ℚ_[p] (AlgebraicClosure ℚ_[p])) [FiniteDimensional ℚ_[p] M]
     (hM : M ≤ IntermediateField.adjoin ℚ_[p] {z : AlgebraicClosure ℚ_[p] | z ^ m = 1})

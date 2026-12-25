@@ -8,34 +8,47 @@ module
 public import TauCeti.FieldTheory.Galois.Restriction
 public import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.PrimaryRay.Basic
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composita of primary ray class fields
 
-For a family of moduli `𝔮 i` of a number field `K` and a prime `p`, `primaryRayCompositum 𝔮 p`
-is the compositum of the primary Hilbert class field `K(1)` with the primary ray class fields
-`K(𝔮 i)` (`primaryRayClassField`). For a squarefree product `r = q₁ ⋯ q_k` of primes this is
-Rubin's field `K(r) = K(q₁) ⋯ K(q_k)`, and `Γ_r = Gal(K(r)/K(1))`.
+For a family of moduli $`\mathfrak{q} i` of a number field $`K` and a prime $`p`,
+{forward}`TauCeti.ClassFieldTheory.primaryRayCompositum` of $`\mathfrak{q}` and $`p` (𝔮 p) is the
+compositum of the primary Hilbert class field $`K(1)` with the primary ray class fields
+$`K(\mathfrak{q} i)`
+({name (full := TauCeti.ClassFieldTheory.primaryRayClassField)}`primaryRayClassField`). For a
+squarefree product $`r = q_1 \cdots q_k` of primes this is Rubin's field
+$`K(r) = K(q_1) \cdots K(q_k)`, and $`\Gamma_r = \operatorname{Gal}(K(r)/K(1))`.
 
-When the index type is finite and the `𝔮 i` have empty infinite parts and pairwise coprime finite
-parts, restriction identifies `Γ_r` with the product of the groups `Γ_{𝔮 i} = Gal(K(𝔮 i)/K(1))`
-(`galPrimaryRayCompositumEquivPi`); in particular the fields `K(𝔮 i)` are linearly disjoint over
-`K(1)`, and `#Γ_r` is the product of the `p`-parts of the orders of the kernels of
-`Cl_{𝔮 i} → Cl` (`card_gal_primaryRayClassField_one_primaryRayCompositum`).
+When the index type is finite and the $`\mathfrak{q} i` have empty infinite parts and pairwise
+coprime finite parts, restriction identifies $`\Gamma_r` with the product of the groups
+$`\Gamma_{\mathfrak{q} i} = \operatorname{Gal}(K(\mathfrak{q} i)/K(1))`
+({forward (full := TauCeti.ClassFieldTheory.galPrimaryRayCompositumEquivPi)}`galPrimaryRayCompositumEquivPi`);
+in particular the fields $`K(\mathfrak{q} i)` are linearly disjoint over $`K(1)`, and $`\#\Gamma_r`
+is the product of the $`p`-parts of the orders of the kernels of
+$`\operatorname{Cl}_{\mathfrak{q} i} \to \operatorname{Cl}`
+({forward (full := TauCeti.ClassFieldTheory.card_gal_primaryRayClassField_one_primaryRayCompositum)}`card_gal_primaryRayClassField_one_primaryRayCompositum`).
 
-Restriction is injective because `K(1)` and the `K(𝔮 i)` generate `K(r)`. For surjectivity,
-reciprocity (`kerRayClassToClassGroupPrimaryArtinEquiv`) writes each element of `Γ_{𝔮 i}` as the
-Artin symbol of a class in the kernel of `Cl_{𝔮 i} → Cl`. By the Chinese remainder theorem these
-classes come from one class in the kernel of `Cl_𝔫 → Cl` for a common multiple `𝔫` of the `𝔮 i`
-(`exists_mem_ker_rayClassToClassGroup_forall_classMap_eq`), whose Artin symbol on `K(𝔫)`
-restricts to the required automorphism of `K(r)`.
+Restriction is injective because $`K(1)` and the $`K(\mathfrak{q} i)` generate $`K(r)`. For
+surjectivity, reciprocity
+({name (full := TauCeti.ClassFieldTheory.kerRayClassToClassGroupPrimaryArtinEquiv)}`kerRayClassToClassGroupPrimaryArtinEquiv`)
+writes each element of $`\Gamma_{\mathfrak{q} i}` as the Artin symbol of a class in the kernel of
+$`\operatorname{Cl}_{\mathfrak{q} i} \to \operatorname{Cl}`. By the Chinese remainder theorem these
+classes come from one class in the kernel of
+$`\operatorname{Cl}_{\mathfrak{n}} \to \operatorname{Cl}` for a common multiple $`\mathfrak{n}` of
+the $`\mathfrak{q} i`
+({name (full := TauCeti.GlobalNumberFields.exists_mem_ker_rayClassToClassGroup_forall_classMap_eq)}`exists_mem_ker_rayClassToClassGroup_forall_classMap_eq`),
+whose Artin symbol on $`K(\mathfrak{n})` restricts to the required automorphism of $`K(r)`.
 
-Restriction over `K(1)` uses `AlgHom.restrictNormalHomOfNormal`, so the `K(1)`-algebra structures
-on `K(r)` and on the `K(𝔮 i)` may be any ones compatible with `K`.
+Restriction over $`K(1)` uses {name}`AlgHom.restrictNormalHomOfNormal`, so the $`K(1)`-algebra
+structures on $`K(r)` and on the $`K(\mathfrak{q} i)` may be any ones compatible with $`K`.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Annals of Mathematics Studies 147, Princeton University Press,
+* K. Rubin, _Euler Systems_, Annals of Mathematics Studies 147, Princeton University Press,
   2000, Chapter IV, §1.
 -/
 
@@ -54,19 +67,20 @@ section Compositum
 
 variable (𝔮 : ι → Modulus K) (p : ℕ)
 
-/-- The compositum of the primary Hilbert class field `K(1)` and the primary ray class fields
-`K(𝔮 i)`, viewed in `SeparableClosure K`. For the primes `q` dividing a squarefree `r` this is
-Rubin's `K(r)`; for the empty family it is `K(1)`. -/
+/-- The compositum of the primary Hilbert class field $`K(1)` and the primary ray class fields
+$`K(\mathfrak{q} i)`, viewed in {lean}`SeparableClosure K`. For the primes $`q` dividing a
+squarefree $`r` this is Rubin's $`K(r)`; for the empty family it is $`K(1)`. -/
 def primaryRayCompositum : IntermediateField K (SeparableClosure K) :=
   primaryRayClassField (Modulus.one K) p ⊔ ⨆ i, primaryRayClassField (𝔮 i) p
 
-/-- The compositum is the join of `K(1)` with the fields `K(𝔮 i)`. -/
+/-- The compositum is the join of $`K(1)` with the fields $`K(\mathfrak{q} i)`. -/
 theorem primaryRayCompositum_def :
     primaryRayCompositum 𝔮 p =
       primaryRayClassField (Modulus.one K) p ⊔ ⨆ i, primaryRayClassField (𝔮 i) p :=
   (rfl)
 
-/-- The compositum is contained in `E` exactly when `K(1)` and every `K(𝔮 i)` are. -/
+/-- The compositum is contained in {lean}`E` exactly when $`K(1)` and every $`K(\mathfrak{q} i)`
+are. -/
 theorem primaryRayCompositum_le_iff {E : IntermediateField K (SeparableClosure K)} :
     primaryRayCompositum 𝔮 p ≤ E ↔
       primaryRayClassField (Modulus.one K) p ≤ E ∧ ∀ i, primaryRayClassField (𝔮 i) p ≤ E := by
@@ -77,12 +91,13 @@ theorem primaryRayClassField_one_le_primaryRayCompositum :
     primaryRayClassField (Modulus.one K) p ≤ primaryRayCompositum 𝔮 p :=
   ((primaryRayCompositum_le_iff 𝔮 p).mp le_rfl).1
 
-/-- Each primary ray class field `K(𝔮 i)` is contained in the compositum. -/
+/-- Each primary ray class field $`K(\mathfrak{q} i)` is contained in the compositum. -/
 theorem primaryRayClassField_le_primaryRayCompositum (i : ι) :
     primaryRayClassField (𝔮 i) p ≤ primaryRayCompositum 𝔮 p :=
   ((primaryRayCompositum_le_iff 𝔮 p).mp le_rfl).2 i
 
-/-- If every `𝔮 i` divides `𝔫`, the compositum lies in the primary ray class field of `𝔫`. -/
+/-- If every $`\mathfrak{q} i` divides {lean}`𝔫`, the compositum lies in the primary ray class field
+of {lean}`𝔫`. -/
 theorem primaryRayCompositum_le_primaryRayClassField {𝔫 : Modulus K} (h : ∀ i, 𝔮 i ∣ 𝔫) :
     primaryRayCompositum 𝔮 p ≤ primaryRayClassField 𝔫 p :=
   (primaryRayCompositum_le_iff 𝔮 p).mpr
@@ -94,7 +109,7 @@ theorem primaryRayCompositum_of_isEmpty [IsEmpty ι] :
     primaryRayCompositum 𝔮 p = primaryRayClassField (Modulus.one K) p := by
   rw [primaryRayCompositum_def, iSup_of_empty, sup_bot_eq]
 
-/-- The compositum is generated by `K(1)` and the fields `K(𝔮 i)`. -/
+/-- The compositum is generated by $`K(1)` and the fields $`K(\mathfrak{q} i)`. -/
 theorem primaryRayCompositum_eq_adjoin :
     primaryRayCompositum 𝔮 p = adjoin K ((primaryRayClassField (Modulus.one K) p : Set _) ∪
       ⋃ i, (primaryRayClassField (𝔮 i) p : Set (SeparableClosure K))) := by
@@ -123,14 +138,16 @@ variable (𝔮 : ι → Modulus K) (p : ℕ)
   [∀ i, Algebra (primaryRayClassField (Modulus.one K) p) (primaryRayClassField (𝔮 i) p)]
   [∀ i, IsScalarTower K (primaryRayClassField (Modulus.one K) p) (primaryRayClassField (𝔮 i) p)]
 
-/-- Restriction `Γ_r →* ∏ i, Γ_{𝔮 i}` from the compositum to the fields `K(𝔮 i)`, over `K(1)`. -/
+/-- Restriction $`\Gamma_r \to \prod_i \Gamma_{\mathfrak{q} i}` (a monoid homomorphism) from the
+compositum to the fields $`K(\mathfrak{q} i)`, over $`K(1)`. -/
 private def galPrimaryRayCompositumToPi :
     Gal(primaryRayCompositum 𝔮 p/primaryRayClassField (Modulus.one K) p) →*
       ∀ i, Gal(primaryRayClassField (𝔮 i) p/primaryRayClassField (Modulus.one K) p) :=
   MonoidHom.pi fun i ↦ (inclusion (primaryRayClassField_le_primaryRayCompositum 𝔮 p i))
     |>.restrictNormalHomOfNormal _
 
-/-- The `i`-th component of `galPrimaryRayCompositumToPi` is restriction to `K(𝔮 i)`. -/
+/-- The {lean}`i`-th component of {name}`galPrimaryRayCompositumToPi` is restriction to
+$`K(\mathfrak{q} i)`. -/
 private theorem galPrimaryRayCompositumToPi_apply
     (σ : Gal(primaryRayCompositum 𝔮 p/primaryRayClassField (Modulus.one K) p)) (i : ι) :
     galPrimaryRayCompositumToPi 𝔮 p σ i =
@@ -138,8 +155,8 @@ private theorem galPrimaryRayCompositumToPi_apply
         _ σ := by
   rw [galPrimaryRayCompositumToPi, MonoidHom.pi_apply]
 
-/-- An automorphism of `K(r)/K(1)` whose restriction to every `K(𝔮 i)` is trivial is trivial,
-since `K(1)` and the `K(𝔮 i)` generate `K(r)`. -/
+/-- An automorphism of $`K(r)/K(1)` whose restriction to every $`K(\mathfrak{q} i)` is trivial is
+trivial, since $`K(1)` and the $`K(\mathfrak{q} i)` generate $`K(r)`. -/
 private theorem galPrimaryRayCompositumToPi_injective :
     Function.Injective (galPrimaryRayCompositumToPi 𝔮 p) := by
   rw [injective_iff_map_eq_one]
@@ -165,7 +182,8 @@ private theorem galPrimaryRayCompositumToPi_injective :
     exact h.symm
 
 /-- For purely finite moduli with pairwise coprime finite parts, every family of automorphisms of
-the `K(𝔮 i)` over `K(1)` is the restriction of one automorphism of `K(r)` over `K(1)`. -/
+the $`K(\mathfrak{q} i)` over $`K(1)` is the restriction of one automorphism of $`K(r)` over
+$`K(1)`. -/
 private theorem galPrimaryRayCompositumToPi_surjective [Finite ι]
     (hinf : ∀ i, (𝔮 i).infinitePart = ∅)
     (hcop : Pairwise fun i j ↦ IsCoprime (𝔮 i).finitePart (𝔮 j).finitePart) :
@@ -207,10 +225,11 @@ private theorem galPrimaryRayCompositumToPi_surjective [Finite ι]
 variable [Finite ι] (hinf : ∀ i, (𝔮 i).infinitePart = ∅)
   (hcop : Pairwise fun i j ↦ IsCoprime (𝔮 i).finitePart (𝔮 j).finitePart)
 
-/-- **`Γ_r` is the product of the `Γ_q`.** For finitely many purely finite moduli `𝔮 i` with
-pairwise coprime finite parts, restriction identifies `Gal(K(r)/K(1))` for the compositum `K(r)`
-of the `K(𝔮 i)` with the product of the groups `Gal(K(𝔮 i)/K(1))`
-(`restrictScalars_galPrimaryRayCompositumEquivPi_apply`). -/
+/-- *$`\Gamma_r` is the product of the $`\Gamma_q`.* For finitely many purely finite moduli
+$`\mathfrak{q} i` with pairwise coprime finite parts, restriction identifies
+$`\operatorname{Gal}(K(r)/K(1))` for the compositum $`K(r)` of the $`K(\mathfrak{q} i)` with the
+product of the groups $`\operatorname{Gal}(K(\mathfrak{q} i)/K(1))`
+({forward}`restrictScalars_galPrimaryRayCompositumEquivPi_apply`). -/
 def galPrimaryRayCompositumEquivPi :
     Gal(primaryRayCompositum 𝔮 p/primaryRayClassField (Modulus.one K) p) ≃*
       ∀ i, Gal(primaryRayClassField (𝔮 i) p/primaryRayClassField (Modulus.one K) p) :=
@@ -218,14 +237,14 @@ def galPrimaryRayCompositumEquivPi :
     ⟨galPrimaryRayCompositumToPi_injective 𝔮 p,
       galPrimaryRayCompositumToPi_surjective 𝔮 p hinf hcop⟩
 
-/-- `galPrimaryRayCompositumEquivPi` acts as `galPrimaryRayCompositumToPi`. -/
+/-- {name}`galPrimaryRayCompositumEquivPi` acts as {name}`galPrimaryRayCompositumToPi`. -/
 private theorem galPrimaryRayCompositumEquivPi_apply
     (σ : Gal(primaryRayCompositum 𝔮 p/primaryRayClassField (Modulus.one K) p)) :
     galPrimaryRayCompositumEquivPi 𝔮 p hinf hcop σ = galPrimaryRayCompositumToPi 𝔮 p σ :=
   MulEquiv.ofBijective_apply _ _ σ
 
-/-- Over `K`, the `i`-th component of `galPrimaryRayCompositumEquivPi` is restriction to
-`K(𝔮 i)`. -/
+/-- Over {lean}`K`, the {lean}`i`-th component of {name}`galPrimaryRayCompositumEquivPi` is
+restriction to $`K(\mathfrak{q} i)`. -/
 @[simp]
 theorem restrictScalars_galPrimaryRayCompositumEquivPi_apply
     (σ : Gal(primaryRayCompositum 𝔮 p/primaryRayClassField (Modulus.one K) p)) (i : ι) :
@@ -235,7 +254,8 @@ theorem restrictScalars_galPrimaryRayCompositumEquivPi_apply
   rw [galPrimaryRayCompositumEquivPi_apply, galPrimaryRayCompositumToPi_apply,
     AlgHom.restrictScalars_restrictNormalHomOfNormal]
 
-/-- The `i`-th component of `galPrimaryRayCompositumEquivPi σ` acts on `K(𝔮 i)` as `σ` does. -/
+/-- The {lean}`i`-th component of {lean}`galPrimaryRayCompositumEquivPi 𝔮 p hinf hcop σ` acts on
+$`K(\mathfrak{q} i)` as {lean}`σ` does. -/
 @[simp]
 theorem coe_galPrimaryRayCompositumEquivPi_apply_apply
     (σ : Gal(primaryRayCompositum 𝔮 p/primaryRayClassField (Modulus.one K) p)) (i : ι)
@@ -248,8 +268,8 @@ theorem coe_galPrimaryRayCompositumEquivPi_apply_apply
 
 include hinf hcop in
 omit [Finite ι] in
-/-- **The order of `Γ_r`** is the product over `i` of the `p`-parts of the orders of the kernels
-of `Cl_{𝔮 i} → Cl`. -/
+/-- *The order of $`\Gamma_r`* is the product over $`i` of the {lean}`p`-parts of the orders of the
+kernels of $`\operatorname{Cl}_{\mathfrak{q} i} \to \operatorname{Cl}`. -/
 theorem card_gal_primaryRayClassField_one_primaryRayCompositum [Fintype ι] :
     Nat.card Gal(primaryRayCompositum 𝔮 p/primaryRayClassField (Modulus.one K) p) =
       ∏ i, ordProj[p] (Nat.card (rayClassToClassGroup (𝔮 i)).ker) := by

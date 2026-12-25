@@ -14,78 +14,95 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Local.ArtinMap
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CarryCocycle
 import TauCeti.NumberTheory.ClassFieldTheory.Formation.ArtinMap
 import TauCeti.NumberTheory.ClassFieldTheory.Local.ClassFormation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character formula on carry classes
 
-Let `K` be a field with absolute Galois group `G_K = Gal(Kˢ/K)`, let `χ : G_K → ℚ/ℤ` be a
-character with open kernel and `a ∈ Kˣ`. The carry cocycle
-`TauCeti.ContCohomology.characterCarryCocycle` of `χ` and `a` represents the Brauer class usually
-written `a ∪ δχ`. This file proves the **character formula** for it: for a class formation on the
-units formation of `K` whose invariant on every layer is a map `ι : Br K → ℚ/ℤ` after inflation,
+Let $`K` be a field with absolute Galois group $`G_K = \operatorname{Gal}(K^s/K)`, let
+$`\chi : G_K \to \mathbb{Q}/\mathbb{Z}` be a character with open kernel and $`a \in K^x`. The carry
+cocycle {name}`TauCeti.ContCohomology.characterCarryCocycle` of $`\chi` and $`a` represents the
+Brauer class usually written $`a \cup \delta\chi`. This file proves the *character formula* for it:
+for a class formation on the units formation of $`K` whose invariant on every layer is a map
+$`\iota : \operatorname{Br} K \to \mathbb{Q}/\mathbb{Z}` after inflation,
 
-```text
+```
 ι (a ∪ δχ) = χ (Art a),
 ```
 
-where `Art` is the Artin map of the class formation
-(`ClassFormation.apply_characterCarryCocycle_of_mk_eq_fieldArtinMap`). For a nonarchimedean local
-field this is `inv_K (a ∪ δχ) = χ (Art_K a)` for the local invariant `invMap` and the absolute
-local Artin map `artinMap` (`invMap_characterCarryCocycle_of_mk_eq_artinMap`), with no hypothesis
-on the ramification of `χ`; at an infinite place it is the same formula for the archimedean
-invariant `infiniteInvMap` and Artin map `infiniteArtinAt`
-(`infiniteInvMap_characterCarryCocycle_of_mk_eq_infiniteArtinAt`).
+where $`\operatorname{Art}` is the Artin map of the class formation
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.apply_characterCarryCocycle_of_mk_eq_fieldArtinMap)}`ClassFormation.apply_characterCarryCocycle_of_mk_eq_fieldArtinMap`).
+For a nonarchimedean local field this is
+$`\operatorname{inv}_K(a \cup \delta\chi) = \chi(\operatorname{Art}_K(a))` for the local invariant
+{forward_lean (ns := TauCeti.ClassFieldTheory.ClassFormation)}`invMap` and the absolute local Artin
+map {forward_lean (ns := TauCeti.ClassFieldTheory)}`artinMap`
+({forward (full := TauCeti.ClassFieldTheory.invMap_characterCarryCocycle_of_mk_eq_artinMap)}`invMap_characterCarryCocycle_of_mk_eq_artinMap`),
+with no hypothesis on the ramification of $`\chi`; at an infinite place it is the same formula for
+the archimedean invariant {forward}`TauCeti.ClassFieldTheory.infiniteInvMap` and Artin map
+{forward}`TauCeti.ClassFieldTheory.infiniteArtinAt`
+({forward (full := TauCeti.ClassFieldTheory.infiniteInvMap_characterCarryCocycle_of_mk_eq_infiniteArtinAt)}`infiniteInvMap_characterCarryCocycle_of_mk_eq_infiniteArtinAt`).
 
-The local formula holds on every open subgroup `H` of `G_K`, read by its invariant
-`subgroupInvMap`, the local invariant of its corestriction to `G_K`. Such a subgroup is the
-subgroup `Gal(Kˢ/σ(L))` fixing the image of a finite extension `L/K` under a `K`-embedding
-`σ : L → Kˢ`, and for a character `ψ` of it and `b ∈ Lˣ`,
+The local formula holds on every open subgroup $`H` of $`G_K`, read by its invariant
+{forward_lean (ns := TauCeti.ClassFieldTheory.ClassFormation)}`subgroupInvMap`, the local invariant
+of its corestriction to $`G_K`. Such a subgroup is the subgroup $`\operatorname{Gal}(K^s/\sigma(L))`
+fixing the image of a finite extension $`L/K` under a $`K`-embedding $`\sigma : L \to K^s`, and for
+a character $`\psi` of it and $`b \in L^x`,
 
-```text
+```
 inv_H (σ b ∪ δψ) = ψ (Art_L b),
 ```
 
-the Artin symbol being read in `H` along `G_L ≃ Gal(Kˢ/σ(L))`
-(`subgroupInvMap_characterCarryCocycle_of_mk_eq_artinMap`). Since the local Artin symbols are dense
-in `G_L^ab`, every value of `ψ` is the invariant of a carry class of `ψ`
-(`exists_subgroupInvMap_characterCarryCocycle_eq`). These evaluate the summands of the Mackey
-formula for the invariant of a corestricted idele class
-(`TauCeti.ClassFieldTheory.invMap_ideleBrLocalization_explicitCor2`) on carry classes: by
-naturality (`TauCeti.ContCohomology.explicitMap2_characterCarryCocycle`), each summand is the
-invariant of a carry class over an open subgroup of a local absolute Galois group.
+the Artin symbol being read in $`H` along $`G_L \simeq \operatorname{Gal}(K^s/\sigma(L))`
+({forward (full := TauCeti.ClassFieldTheory.subgroupInvMap_characterCarryCocycle_of_mk_eq_artinMap)}`subgroupInvMap_characterCarryCocycle_of_mk_eq_artinMap`).
+Since the local Artin symbols are dense in $`G_L^{ab}`, every value of $`\psi` is the invariant of a
+carry class of $`\psi`
+({forward (full := TauCeti.ClassFieldTheory.exists_subgroupInvMap_characterCarryCocycle_eq)}`exists_subgroupInvMap_characterCarryCocycle_eq`).
+These evaluate the summands of the Mackey formula for the invariant of a corestricted idele class
+({name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Global.CorestrictionLocalization")}`TauCeti.ClassFieldTheory.invMap_ideleBrLocalization_explicitCor2`)
+on carry classes: by naturality ({name}`TauCeti.ContCohomology.explicitMap2_characterCarryCocycle`),
+each summand is the invariant of a carry class over an open subgroup of a local absolute Galois
+group.
 
-The proof compares the carry class with the class `a₀ ∪ δχ` in the character formula
-`ClassFormation.character_artinMap` of a finite layer. On the layer `V ◁ G_K` of an open normal
-subgroup `V` on which `χ` vanishes, the cup product `a₀ ∪ δχ` is represented by the carry cocycle
-of the character of `G_K / V` induced by `χ`
-(`TauCeti.ClassFieldTheory.NormalLayer.artinCharacterCup_groundLevelEquiv_eq_H2π`), whose
-inflation to `G_K` is the carry cocycle of `χ` (`brInfl_artinCharacterCup`).
+The proof compares the carry class with the class $`a_0 \cup \delta\chi` in the character formula
+{name (full := TauCeti.ClassFieldTheory.ClassFormation.character_artinMap)}`ClassFormation.character_artinMap`
+of a finite layer. On the layer $`V \triangleleft G_K` of an open normal subgroup $`V` on which
+$`\chi` vanishes, the cup product $`a_0 \cup \delta\chi` is represented by the carry cocycle of the
+character of $`G_K / V` induced by $`\chi`
+({name}`TauCeti.ClassFieldTheory.NormalLayer.artinCharacterCup_groundLevelEquiv_eq_H2π`), whose
+inflation to $`G_K` is the carry cocycle of $`\chi`
+({forward (full := TauCeti.ClassFieldTheory.brInfl_artinCharacterCup)}`brInfl_artinCharacterCup`).
 
 These are the local factors of a sum of local invariants of a global carry class: the global class
 localizes to the carry classes of the restricted characters
-(`TauCeti.ClassFieldTheory.ideleBrLocalization_characterCarryCocycle`), and the character formula
-turns the sum of their invariants into the value of the character on a product of local Artin
-symbols.
+({name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Global.CharacterCarry")}`TauCeti.ClassFieldTheory.ideleBrLocalization_characterCarryCocycle`),
+and the character formula turns the sum of their invariants into the value of the character on a
+product of local Artin symbols.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.brInfl_artinCharacterCup`: on the layer of an open normal subgroup,
-  the inflation of `a₀ ∪ δχ` is the carry class of the character read on `G_K`.
-* `TauCeti.ClassFieldTheory.ClassFormation.apply_characterCarryCocycle_of_mk_eq_fieldArtinMap`:
+* {forward}`TauCeti.ClassFieldTheory.brInfl_artinCharacterCup`: on the layer of an open normal
+  subgroup, the inflation of $`a_0 \cup \delta\chi` is the carry class of the character read on
+  $`G_K`.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.apply_characterCarryCocycle_of_mk_eq_fieldArtinMap`:
   the character formula on carry classes for a class formation on the units formation.
-* `TauCeti.ClassFieldTheory.invMap_characterCarryCocycle_of_mk_eq_artinMap`: the local character
-  formula `inv_K (a ∪ δχ) = χ (Art_K a)`.
-* `TauCeti.ClassFieldTheory.infiniteInvMap_characterCarryCocycle_of_mk_eq_infiniteArtinAt`: the
-  archimedean character formula `inv_w (a ∪ δχ) = χ (Art_w a)`.
-* `TauCeti.ClassFieldTheory.subgroupInvMap_characterCarryCocycle_of_mk_eq_artinMap`: the local
-  character formula `inv_H (σ b ∪ δψ) = ψ (Art_L b)` on the open subgroup `H = Gal(Kˢ/σ(L))`.
-* `TauCeti.ClassFieldTheory.exists_subgroupInvMap_characterCarryCocycle_eq`: every value of a
-  character of an open subgroup is the invariant of one of its carry classes.
+* {forward}`TauCeti.ClassFieldTheory.invMap_characterCarryCocycle_of_mk_eq_artinMap`: the local
+  character formula $`\operatorname{inv}_K(a \cup \delta\chi) = \chi(\operatorname{Art}_K(a))`.
+* {forward}`TauCeti.ClassFieldTheory.infiniteInvMap_characterCarryCocycle_of_mk_eq_infiniteArtinAt`:
+  the archimedean character formula
+  $`\operatorname{inv}_w(a \cup \delta\chi) = \chi(\operatorname{Art}_w(a))`.
+* {forward}`TauCeti.ClassFieldTheory.subgroupInvMap_characterCarryCocycle_of_mk_eq_artinMap`: the
+  local character formula
+  $`\operatorname{inv}_H(\sigma(b) \cup \delta\psi) = \psi(\operatorname{Art}_L(b))` on the open
+  subgroup $`H = \operatorname{Gal}(K^s/\sigma(L))`.
+* {forward}`TauCeti.ClassFieldTheory.exists_subgroupInvMap_characterCarryCocycle_eq`: every value of
+  a character of an open subgroup is the invariant of one of its carry classes.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XI, §3, and Chapter XIV, §1.
-* J. S. Milne, *Class Field Theory*, Chapter VII, §8.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3, and Chapter XIV, §1.
+* J. S. Milne, _Class Field Theory_, Chapter VII, §8.
 -/
 
 public section
@@ -104,10 +121,11 @@ section Layer
 
 variable (V : OpenNormalSubgroup (AbsoluteGaloisGroup K))
 
-/-- **The inflation of the Artin character cup is the carry class.** Let `χ` be a character of the
-abelianized Galois group of the layer `V ◁ G_K`, and let `ψ : G_K → ℚ/ℤ` be the same character read
-on `G_K`. Then for `a ∈ Kˣ` the inflation to `Br K` of the class `a₀ ∪ δχ` of the character formula
-is the Brauer class of the carry cocycle of `ψ` and `a`. -/
+/-- *The inflation of the Artin character cup is the carry class.* Let {lean}`χ` be a character of
+the abelianized Galois group of the layer $`V \triangleleft G_K`, and let
+$`\psi : G_K \to \mathbb{Q}/\mathbb{Z}` be the same character read on $`G_K`. Then for $`a \in K^x`
+the inflation to {lean}`Br K` of the class $`a_0 \cup \delta\chi` of the character formula is the
+Brauer class of the carry cocycle of {lean}`ψ` and {lean}`a`. -/
 theorem brInfl_artinCharacterCup
     (χ : Additive (Group.Abelianization (ofOpenNormal V).Gal) →+ AddCircle (1 : ℚ))
     (ψ : Additive (AbsoluteGaloisGroup K) →+ AddCircle (1 : ℚ))
@@ -146,11 +164,15 @@ namespace ClassFormation
 
 variable (cf : ClassFormation (unitsFormation K)) (ι : Br K →+ AddCircle (1 : ℚ))
 
-/-- **The character formula on carry classes.** Let `cf` be a class formation on the units
-formation of `K` whose invariant on the layer of every open normal subgroup `V` is `ι ∘ brInfl V`
-for a homomorphism `ι : Br K → ℚ/ℤ`. Let `χ : G_K → ℚ/ℤ` be a character with open kernel and
-`a ∈ Kˣ`. If `σ ∈ Gal(AlgebraicClosure K/K)` represents the Artin symbol `cf.fieldArtinMap a`, then
-`ι (a ∪ δχ) = χ(σ)`, where `a ∪ δχ` is the Brauer class of the carry cocycle of `χ` and `a`. -/
+/-- *The character formula on carry classes.* Let {lean}`cf` be a class formation on the units
+formation of {lean}`K` whose invariant on the layer of every open normal subgroup $`V` is
+$`\iota \circ \operatorname{brInfl}(V)` (see {name}`brInfl`) for a homomorphism
+$`\iota : \operatorname{Br} K \to \mathbb{Q}/\mathbb{Z}`. Let
+$`\chi : G_K \to \mathbb{Q}/\mathbb{Z}` be a character with open kernel and $`a \in K^\times`. If
+$`\sigma \in \operatorname{Gal}(\overline{K}/K)` (with $`\overline{K}` the
+{name}`AlgebraicClosure` of $`K`) represents the Artin symbol of $`a`, its image under
+{lean}`cf.fieldArtinMap`, then $`\iota(a \cup \delta\chi) = \chi(\sigma)`, where
+$`a \cup \delta\chi` is the Brauer class of the carry cocycle of $`\chi` and $`a`. -/
 theorem apply_characterCarryCocycle_of_mk_eq_fieldArtinMap
     (hι : ∀ (V : OpenNormalSubgroup (AbsoluteGaloisGroup K))
       (x : (ofOpenNormal V).H (unitsFormation K) 2),
@@ -194,10 +216,12 @@ theorem apply_characterCarryCocycle_of_mk_eq_fieldArtinMap
 
 end ClassFormation
 
-/-- **The local character formula** `inv_K (a ∪ δχ) = χ (Art_K a)`. For a nonarchimedean local
-field `K`, a character `χ : G_K → ℚ/ℤ` with open kernel and `a ∈ Kˣ`, if
-`σ ∈ Gal(AlgebraicClosure K/K)` represents the absolute local Artin symbol `artinMap K a`, then the
-local invariant of the Brauer class of the carry cocycle of `χ` and `a` is `χ(σ)`. -/
+/-- *The local character formula*
+$`\operatorname{inv}_K(a \cup \delta\chi) = \chi(\operatorname{Art}_K(a))`. For a nonarchimedean
+local field {lean}`K`, a character $`\chi : G_K \to \mathbb{Q}/\mathbb{Z}` with open kernel and
+$`a \in K^x`, if {lean}`σ` in $`\operatorname{Gal}(\operatorname{AlgebraicClosure}(K)/K)` represents
+the absolute local Artin symbol {lean}`artinMap K a`, then the local invariant of the Brauer class
+of the carry cocycle of {lean}`χ` and {lean}`a` is $`\chi(\sigma)`. -/
 theorem invMap_characterCarryCocycle_of_mk_eq_artinMap [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K]
     (χ : Additive (AbsoluteGaloisGroup K) →+ AddCircle (1 : ℚ))
@@ -211,11 +235,13 @@ theorem invMap_characterCarryCocycle_of_mk_eq_artinMap [ValuativeRel K] [Topolog
     (localClassFormation_inv K) χ hχ a σ
     (hσ.trans ((artinMap_apply K a).trans ((localClassFormation K).fieldArtinMap_apply a).symm))
 
-/-- **The archimedean character formula** `inv_w (a ∪ δχ) = χ (Art_w a)`. For an infinite place
-`w` of a field `K`, a character `χ : G_{K_w} → ℚ/ℤ` and `a ∈ K_wˣ`, if
-`σ ∈ Gal(AlgebraicClosure K_w/K_w)` represents the archimedean Artin symbol `infiniteArtinAt w a`,
-then the archimedean invariant of the Brauer class of the carry cocycle of `χ` and `a` is `χ(σ)`.
-No hypothesis on `χ` is needed: `G_{K_w}` is finite, so the kernel of `χ` is open. -/
+/-- *The archimedean character formula*
+$`\operatorname{inv}_w(a \cup \delta\chi) = \chi(\operatorname{Art}_w(a))`. For an infinite place
+{lean}`w` of a field {lean}`K`, a character $`\chi : G_{K_w} \to \mathbb{Q}/\mathbb{Z}` and
+$`a \in K_w^x`, if {lean}`σ` in $`\operatorname{Gal}(\operatorname{AlgebraicClosure}(K_w)/K_w)`
+represents the archimedean Artin symbol {lean}`infiniteArtinAt w a`, then the archimedean invariant
+of the Brauer class of the carry cocycle of {lean}`χ` and {lean}`a` is $`\chi(\sigma)`. No
+hypothesis on {lean}`χ` is needed: $`G_{K_w}` is finite, so the kernel of {lean}`χ` is open. -/
 theorem infiniteInvMap_characterCarryCocycle_of_mk_eq_infiniteArtinAt
     (w : NumberField.InfinitePlace K)
     (χ : Additive (AbsoluteGaloisGroup w.Completion) →+ AddCircle (1 : ℚ))
@@ -237,12 +263,15 @@ section OpenSubgroup
 
 variable [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- **The local character formula on an open subgroup** `inv_H (σ b ∪ δψ) = ψ (Art_L b)`. Let
-`L/K` be a finite extension of nonarchimedean local fields, embedded in `Kˢ` by `σ`, so that
-`H = Gal(Kˢ/σ(L))` is an open subgroup of `G_K`. For a character `ψ : H → ℚ/ℤ` with open kernel
-and `b ∈ Lˣ`, if `ρ ∈ Gal(AlgebraicClosure L/L)` represents the absolute local Artin symbol
-`artinMap L b`, then the invariant of `H` of the carry class of `ψ` and of the invariant `σ b` is
-`ψ` of the image of `ρ` in `H` along `G_L ≃ H`. -/
+/-- *The local character formula on an open subgroup*
+$`\operatorname{inv}_H(\sigma(b) \cup \delta\psi) = \psi(\operatorname{Art}_L(b))`. Let $`L/K` be a
+finite extension of nonarchimedean local fields, embedded in $`K^s` by {lean}`σ`, so that
+$`H = \operatorname{Gal}(K^s/\sigma(L))` is an open subgroup of $`G_K`. For a character
+$`\psi : H \to \mathbb{Q}/\mathbb{Z}` with open kernel and $`b \in L^x`, if {lean}`ρ` in
+$`\operatorname{Gal}(\operatorname{AlgebraicClosure}(L)/L)` represents the absolute local Artin
+symbol {lean}`artinMap L b`, then the invariant of {name}`H` of the carry class of {lean}`ψ` and of
+the invariant {lean}`σ b` is {lean}`ψ` of the image of {lean}`ρ` in {name}`H` along $`G_L \simeq H`.
+-/
 theorem subgroupInvMap_characterCarryCocycle_of_mk_eq_artinMap {L : Type} [Field L]
     [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra K L]
     [ValuativeExtension K L] [FiniteDimensional K L] (σ : L →ₐ[K] SeparableClosure K)
@@ -285,9 +314,10 @@ theorem subgroupInvMap_characterCarryCocycle_of_mk_eq_artinMap {L : Type} [Field
   -- `χ` is `ψ` read along `T`.
   rfl
 
-/-- **Every value of a character of an open subgroup is the invariant of a carry class.** For an
-open subgroup `H` of `G_K`, a character `ψ : H → ℚ/ℤ` with open kernel and `h ∈ H`, some invariant
-`b ∈ ((Kˢ)ˣ)^H` has `inv_H (b ∪ δψ) = ψ(h)`. -/
+/-- *Every value of a character of an open subgroup is the invariant of a carry class.* For an open
+subgroup {name}`H` of $`G_K`, a character $`\psi : H \to \mathbb{Q}/\mathbb{Z}` with open kernel and
+$`h \in H`, some invariant $`b \in ((K^s)^x)^H` has
+$`\operatorname{inv}_H(b \cup \delta\psi) = \psi(h)`. -/
 theorem exists_subgroupInvMap_characterCarryCocycle_eq (H : Subgroup (AbsoluteGaloisGroup K))
     [H.FiniteIndex] (hH : IsOpen (H : Set (AbsoluteGaloisGroup K)))
     (ψ : Additive H →+ AddCircle (1 : ℚ)) (hψ : IsOpen (ψ.ker : Set (Additive H))) (h : H) :

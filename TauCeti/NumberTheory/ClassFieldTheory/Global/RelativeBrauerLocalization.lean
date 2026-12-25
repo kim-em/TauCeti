@@ -8,55 +8,71 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.InvariantSum
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.PlacewiseCohomology
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Shapiro
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The localizations of a relative Brauer class and the cohomology of the ideles
 
-Let `L/K` be a finite Galois extension of number fields with Galois group `G`, embedded in `Kˢ`
-by `σ`. A class `x ∈ H²(G, Lˣ)` gives the Brauer class `relBrInfl K L σ x ∈ Br K`, whose
-localization at a place `v` of `K` is its base change to the completion `K_v`. It also gives,
-through the principal ideles `Lˣ → I_L` (`unitsToIdeles`), a class of `H²(G, I_L)`, which has a
-semi-local component in `H²(G, (K_v ⊗[K] L)ˣ)` at every place `v`, finite
-(`idelesToSemilocalUnits`) or infinite (`idelesToInfiniteSemilocalUnits`). This file shows that
-the two families carry the same information: the semi-local component of `x` at `v` vanishes
-exactly when the localization of its Brauer class at `v` does. Hence the image of `x` in
-`H²(G, I_L)` vanishes exactly when every localization of its Brauer class vanishes
-(`map_unitsToIdeles_eq_zero_iff_brLocalization_eq_zero`).
+Let $`L/K` be a finite Galois extension of number fields with Galois group $`G`, embedded in $`K^s`
+by $`\sigma`. A class $`x \in H^2(G, L^x)` gives the Brauer class
+$`\operatorname{relBrInfl}(K, L, \sigma, x) \in \operatorname{Br} K`, whose localization at a place
+$`v` of $`K` is its base change to the completion $`K_v`. It also gives, through the principal
+ideles $`L^x \to I_L` ({forward_lean (ns := TauCeti.ClassFieldTheory)}`unitsToIdeles`), a class of
+$`H^2(G, I_L)`, which has a semi-local component in $`H^2(G, (K_v \otimes_{K} L)^x)` at every place
+$`v`, finite
+({name (full := TauCeti.ClassFieldTheory.idelesToSemilocalUnits)}`idelesToSemilocalUnits`) or
+infinite
+({name (full := TauCeti.ClassFieldTheory.idelesToInfiniteSemilocalUnits)}`idelesToInfiniteSemilocalUnits`).
+This file shows that the two families carry the same information: the semi-local component of $`x`
+at $`v` vanishes exactly when the localization of its Brauer class at $`v` does. Hence the image of
+$`x` in $`H^2(G, I_L)` vanishes exactly when every localization of its Brauer class vanishes
+({forward (full := TauCeti.ClassFieldTheory.map_unitsToIdeles_eq_zero_iff_brLocalization_eq_zero)}`map_unitsToIdeles_eq_zero_iff_brLocalization_eq_zero`).
 
-This is the idelic half of the injectivity of `Br K → ⨁_v Br K_v` (Albert–Brauer–Hasse–Noether):
-a split class with trivial localizations dies in `H²(G, I_L)`, so by the exact sequence
-`1 → Lˣ → I_L → C_L → 1` it comes from `H¹(G, C_L)`.
+This is the idelic half of the injectivity of
+$`\operatorname{Br} K \to \bigoplus_v \operatorname{Br} K_v` (Albert–Brauer–Hasse–Noether): a split
+class with trivial localizations dies in $`H^2(G, I_L)`, so by the exact sequence
+$`1 \to L^x \to I_L \to C_L \to 1` it comes from $`H^1(G, C_L)`.
 
-The comparison at a place `v` goes through Shapiro's lemma. For a place `w` of `L` above `v`, the
-semi-local units are coinduced from the units of the completion `L_w` as a representation of the
-decomposition group `D_w` (`semilocalUnitsCoindIso`, `infiniteSemilocalUnitsCoindIso`), so the
-semi-local component of `x` is determined by its restriction to `D_w`, read in `L_wˣ`
-(`groupCohomology.map_id_eq_zero_iff_of_comp_eq_resCoindToHom`). The decomposition group is
-the Galois group of `L_w/K_v` (`decompositionHom`), and there the restriction is the map
-`H²(Gal(L/K), Lˣ) → H²(Gal(L_w/K_v), L_wˣ)` along restriction of automorphisms and the inclusion
-`Lˣ → L_wˣ` (`map_unitsToIdeles_idelesToSemilocalUnits_eq_zero_iff`). That map is how base change
-to `K_v` acts on inflated Brauer classes (`brBaseChange_relBrInfl`), and inflation into `Br K_v` is
-injective (`relBrInfl_injective`).
+The comparison at a place $`v` goes through Shapiro's lemma. For a place $`w` of $`L` above $`v`,
+the semi-local units are coinduced from the units of the completion $`L_w` as a representation of
+the decomposition group $`D_w`
+({name (full := TauCeti.semilocalUnitsCoindIso)}`semilocalUnitsCoindIso`,
+{name (full := TauCeti.GlobalNumberFields.infiniteSemilocalUnitsCoindIso)}`infiniteSemilocalUnitsCoindIso`),
+so the semi-local component of $`x` is determined by its restriction to $`D_w`, read in $`L_w^x`
+({name}`groupCohomology.map_id_eq_zero_iff_of_comp_eq_resCoindToHom`). The decomposition group is
+the Galois group of $`L_w/K_v`
+({name (full := IsDedekindDomain.HeightOneSpectrum.decompositionHom)}`decompositionHom`,
+{name (full := NumberField.InfinitePlace.decompositionHom)}`decompositionHom`), and there the
+restriction is the map
+$`H^2(\operatorname{Gal}(L/K), L^x) \to H^2(\operatorname{Gal}(L_w/K_v), L_w^x)` along restriction
+of automorphisms and the inclusion $`L^x \to L_w^x`
+({forward (full := TauCeti.ClassFieldTheory.map_unitsToIdeles_idelesToSemilocalUnits_eq_zero_iff)}`map_unitsToIdeles_idelesToSemilocalUnits_eq_zero_iff`).
+That map is how base change to $`K_v` acts on inflated Brauer classes
+({name (full := TauCeti.ClassFieldTheory.brBaseChange_relBrInfl)}`brBaseChange_relBrInfl`), and
+inflation into $`\operatorname{Br} K_v` is injective
+({name (full := TauCeti.ClassFieldTheory.relBrInfl_injective)}`relBrInfl_injective`).
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.map_unitsToIdeles_idelesToSemilocalUnits_eq_zero_iff`,
-  `TauCeti.ClassFieldTheory.map_unitsToIdeles_idelesToInfiniteSemilocalUnits_eq_zero_iff`: in every
-  degree, the semi-local component of a class of `Hⁿ(G, Lˣ)` at a finite or infinite place `v`
-  vanishes exactly when its image in `Hⁿ(Gal(L_w/K_v), L_wˣ)` does.
-* `map_unitsToIdeles_idelesToSemilocalUnits_eq_zero_iff_brBaseChange_eq_zero`,
-  `map_unitsToIdeles_idelesToInfiniteSemilocalUnits_eq_zero_iff_brBaseChange_eq_zero`: in degree
-  two, it vanishes exactly when the localization at `v` of the Brauer class does.
-* `TauCeti.ClassFieldTheory.map_unitsToIdeles_eq_zero_iff_brLocalization_eq_zero`: the image of
-  `x ∈ H²(G, Lˣ)` in `H²(G, I_L)` vanishes exactly when every localization of `relBrInfl K L σ x`
-  vanishes.
+* {forward}`TauCeti.ClassFieldTheory.map_unitsToIdeles_idelesToSemilocalUnits_eq_zero_iff`,
+  {forward}`TauCeti.ClassFieldTheory.map_unitsToIdeles_idelesToInfiniteSemilocalUnits_eq_zero_iff`:
+  in every degree, the semi-local component of a class of $`H^n(G, L^x)` at a finite or infinite
+  place $`v` vanishes exactly when its image in $`H^n(\operatorname{Gal}(L_w/K_v), L_w^x)` does.
+* {forward (full := TauCeti.ClassFieldTheory.map_unitsToIdeles_idelesToSemilocalUnits_eq_zero_iff_brBaseChange_eq_zero)}`map_unitsToIdeles_idelesToSemilocalUnits_eq_zero_iff_brBaseChange_eq_zero`,
+  {forward (full := TauCeti.ClassFieldTheory.map_unitsToIdeles_idelesToInfiniteSemilocalUnits_eq_zero_iff_brBaseChange_eq_zero)}`map_unitsToIdeles_idelesToInfiniteSemilocalUnits_eq_zero_iff_brBaseChange_eq_zero`:
+  in degree two, it vanishes exactly when the localization at $`v` of the Brauer class does.
+* {forward}`TauCeti.ClassFieldTheory.map_unitsToIdeles_eq_zero_iff_brLocalization_eq_zero`: the
+  image of $`x \in H^2(G, L^x)` in $`H^2(G, I_L)` vanishes exactly when every localization of
+  $`\operatorname{relBrInfl}(K, L, \sigma, x)` vanishes.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, Lemma 2.4 and Proposition 2.5, and Chapter VIII,
+* J. S. Milne, _Class Field Theory_, Chapter VII, Lemma 2.4 and Proposition 2.5, and Chapter VIII,
   §4.
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VII, §§6–7.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VII, §§6–7.
 -/
 
 public section
@@ -73,8 +89,8 @@ section Finite
 
 variable (v : HeightOneSpectrum (𝓞 K)) (w : HeightOneSpectrum (𝓞 L)) [w.asIdeal.LiesOver v.asIdeal]
 
-/-- The inclusion `Lˣ → L_wˣ`, as a morphism of representations of the decomposition group of
-`w`. -/
+/-- The inclusion $`L^x \to L_w^x`, as a morphism of representations of the decomposition group of
+{lean}`w`. -/
 private def unitsToDecompositionUnits :
     Rep.res (MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal).subtype
         (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ) ⟶ decompositionUnitsRep v w :=
@@ -83,13 +99,14 @@ private def unitsToDecompositionUnits :
     fun d a ↦ Additive.toMul.injective <| Units.ext <|
       (decompositionHom_algebraMap (v := v) d (Additive.toMul a : Lˣ)).symm
 
-/-- `unitsToDecompositionUnits` sends `a ∈ Lˣ` to its image in `L_w`. -/
+/-- {name}`unitsToDecompositionUnits` sends $`a \in L^x` to its image in $`L_w`. -/
 private theorem coe_unitsToDecompositionUnits_hom_apply (a : Additive Lˣ) :
     ((Additive.toMul ((unitsToDecompositionUnits v w).hom a) : (w.adicCompletion L)ˣ) :
       w.adicCompletion L) = algebraMap L (w.adicCompletion L) (Additive.toMul a : Lˣ) :=
   rfl
 
-/-- The semi-local component at `v` of the principal idele of `a ∈ Lˣ` is `1 ⊗ a`. -/
+/-- The semi-local component at {lean}`v` of the principal idele of $`a \in L^x` is $`1 \otimes a`.
+-/
 private theorem coe_unitsToIdeles_idelesToSemilocalUnits_hom_apply
     (a : Additive Lˣ) :
     ((Additive.toMul (α := (v.adicCompletion K ⊗[K] L)ˣ)
@@ -105,8 +122,8 @@ private theorem coe_unitsToIdeles_idelesToSemilocalUnits_hom_apply
   rw [h, toMul_ofMul, coe_finiteIdeleSemilocalHom, FiniteAdeleRing.unitEmbedding_apply,
     finiteAdeleSemilocalHom_algebraMap]
 
-/-- The principal ideles followed by the semi-local component at `v` and the coinduction map of
-the semi-local units are the adjunct of the inclusion `Lˣ → L_wˣ`. -/
+/-- The principal ideles followed by the semi-local component at {lean}`v` and the coinduction map
+of the semi-local units are the adjunct of the inclusion $`L^x \to L_w^x`. -/
 private theorem unitsToIdeles_comp_semilocalUnitsToCoind :
     unitsToIdeles K L ≫ idelesToSemilocalUnits L v ≫ semilocalUnitsToCoind v w =
       Rep.resCoindToHom _ _ _ (unitsToDecompositionUnits v w) := by
@@ -127,9 +144,10 @@ private theorem unitsToIdeles_comp_semilocalUnitsToCoind :
 
 variable [IsGalois K L]
 
-/-- **The semi-local component of a class of `Hⁿ(Gal(L/K), Lˣ)` at a finite place** `v` vanishes
-exactly when the class vanishes in `Hⁿ(Gal(L_w/K_v), L_wˣ)`, for any place `w` of `L` above `v`,
-along restriction of automorphisms and the inclusion `Lˣ → L_wˣ`. -/
+/-- *The semi-local component of a class of $`H^n(\operatorname{Gal}(L/K), L^x)` at a finite place*
+{lean}`v` vanishes exactly when the class vanishes in $`H^n(\operatorname{Gal}(L_w/K_v), L_w^x)`,
+for any place {lean}`w` of {lean}`L` above {lean}`v`, along restriction of automorphisms and the
+inclusion $`L^x \to L_w^x`. -/
 theorem map_unitsToIdeles_idelesToSemilocalUnits_eq_zero_iff (n : ℕ)
     (x : groupCohomology (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ) n) :
     groupCohomology.map (MonoidHom.id _) (unitsToIdeles K L ≫ idelesToSemilocalUnits L v) n x = 0 ↔
@@ -146,8 +164,8 @@ theorem map_unitsToIdeles_idelesToSemilocalUnits_eq_zero_iff (n : ℕ)
       unitsToIdeles_comp_semilocalUnitsToCoind]) n x
 
 variable {v} in
-/-- **The semi-local component of a class of `H²(Gal(L/K), Lˣ)` at a finite place** `v` vanishes
-exactly when the localization at `v` of its Brauer class vanishes. -/
+/-- *The semi-local component of a class of $`H^2(\operatorname{Gal}(L/K), L^x)` at a finite place*
+{lean}`v` vanishes exactly when the localization at {lean}`v` of its Brauer class vanishes. -/
 theorem map_unitsToIdeles_idelesToSemilocalUnits_eq_zero_iff_brBaseChange_eq_zero
     (σ : L →ₐ[K] SeparableClosure K)
     (x : groupCohomology (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ) 2) :
@@ -168,8 +186,8 @@ attribute [local instance] AbsoluteValue.Completion.algebraOfLiesOver
 
 variable (v : InfinitePlace K) (w : InfinitePlace L) [w.LiesOver v]
 
-/-- The inclusion `Lˣ → L_wˣ` at an infinite place `w`, as a morphism of representations of the
-decomposition group of `w`. -/
+/-- The inclusion $`L^x \to L_w^x` at an infinite place {lean}`w`, as a morphism of representations
+of the decomposition group of {lean}`w`. -/
 private def unitsToInfiniteDecompositionUnits :
     Rep.res (MulAction.stabilizer (L ≃ₐ[K] L) w).subtype
         (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ) ⟶ infiniteDecompositionUnitsRep v w :=
@@ -184,14 +202,14 @@ private def unitsToInfiniteDecompositionUnits :
         (decompositionHom_algebraMap (v := v) d ((Additive.toMul a : Lˣ) : L)).symm
 
 omit [NumberField K] [NumberField L] in
-/-- `unitsToInfiniteDecompositionUnits` sends `a ∈ Lˣ` to its image in `L_w`. -/
+/-- {name}`unitsToInfiniteDecompositionUnits` sends $`a \in L^x` to its image in $`L_w`. -/
 private theorem coe_unitsToInfiniteDecompositionUnits_hom_apply (a : Additive Lˣ) :
     ((Additive.toMul ((unitsToInfiniteDecompositionUnits v w).hom a) : w.Completionˣ) :
       w.Completion) = algebraMap L w.Completion (Additive.toMul a : Lˣ) :=
   rfl
 
-/-- The semi-local component at the infinite place `v` of the principal idele of `a ∈ Lˣ` is
-`1 ⊗ a`. -/
+/-- The semi-local component at the infinite place {lean}`v` of the principal idele of $`a \in L^x`
+is $`1 \otimes a`. -/
 private theorem coe_unitsToIdeles_idelesToInfiniteSemilocalUnits_hom_apply
     (a : Additive Lˣ) :
     ((Additive.toMul (α := (v.Completion ⊗[K] L)ˣ)
@@ -203,8 +221,8 @@ private theorem coe_unitsToIdeles_idelesToInfiniteSemilocalUnits_hom_apply
       (unitsToIdeles_hom_apply (K := K) L a)).trans
     (infiniteAdeleSemilocalHom_algebraMap (L := L) (v := v) _)
 
-/-- The principal ideles followed by the semi-local component at the infinite place `v` and the
-coinduction map of the semi-local units are the adjunct of the inclusion `Lˣ → L_wˣ`. -/
+/-- The principal ideles followed by the semi-local component at the infinite place {lean}`v` and
+the coinduction map of the semi-local units are the adjunct of the inclusion $`L^x \to L_w^x`. -/
 private theorem unitsToIdeles_comp_infiniteSemilocalUnitsToCoind :
     unitsToIdeles K L ≫ idelesToInfiniteSemilocalUnits L v ≫ infiniteSemilocalUnitsToCoind v w =
       Rep.resCoindToHom _ _ _ (unitsToInfiniteDecompositionUnits v w) := by
@@ -224,9 +242,10 @@ private theorem unitsToIdeles_comp_infiniteSemilocalUnitsToCoind :
 
 variable [IsGalois K L]
 
-/-- **The semi-local component of a class of `Hⁿ(Gal(L/K), Lˣ)` at an infinite place** `v`
-vanishes exactly when the class vanishes in `Hⁿ(Gal(L_w/K_v), L_wˣ)`, for any place `w` of `L`
-above `v`, along restriction of automorphisms and the inclusion `Lˣ → L_wˣ`. -/
+/-- *The semi-local component of a class of $`H^n(\operatorname{Gal}(L/K), L^x)` at an infinite
+place* {lean}`v` vanishes exactly when the class vanishes in
+$`H^n(\operatorname{Gal}(L_w/K_v), L_w^x)`, for any place {lean}`w` of {lean}`L` above {lean}`v`,
+along restriction of automorphisms and the inclusion $`L^x \to L_w^x`. -/
 theorem map_unitsToIdeles_idelesToInfiniteSemilocalUnits_eq_zero_iff (n : ℕ)
     (x : groupCohomology (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ) n) :
     groupCohomology.map (MonoidHom.id _) (unitsToIdeles K L ≫ idelesToInfiniteSemilocalUnits L v) n
@@ -245,8 +264,9 @@ theorem map_unitsToIdeles_idelesToInfiniteSemilocalUnits_eq_zero_iff (n : ℕ)
       unitsToIdeles_comp_infiniteSemilocalUnitsToCoind]) n x
 
 variable {v} in
-/-- **The semi-local component of a class of `H²(Gal(L/K), Lˣ)` at an infinite place** `v`
-vanishes exactly when the localization at `v` of its Brauer class vanishes. -/
+/-- *The semi-local component of a class of $`H^2(\operatorname{Gal}(L/K), L^x)` at an infinite
+place* {lean}`v` vanishes exactly when the localization at {lean}`v` of its Brauer class vanishes.
+-/
 theorem map_unitsToIdeles_idelesToInfiniteSemilocalUnits_eq_zero_iff_brBaseChange_eq_zero
     (σ : L →ₐ[K] SeparableClosure K)
     (x : groupCohomology (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ) 2) :
@@ -267,10 +287,11 @@ end Infinite
 
 variable [IsGalois K L]
 
-/-- **A split Brauer class has trivial localizations exactly when it dies in the cohomology of the
-ideles.** For `L/K` finite Galois, embedded in `Kˢ` by `σ`, a class `x ∈ H²(Gal(L/K), Lˣ)` maps to
-zero in `H²(Gal(L/K), I_L)` under the principal ideles exactly when every localization of the
-Brauer class `relBrInfl K L σ x`, at the finite and at the infinite places, vanishes. -/
+/-- *A split Brauer class has trivial localizations exactly when it dies in the cohomology of the
+ideles.* For $`L/K` finite Galois, embedded in $`K^s` by {lean}`σ`, a class
+$`x \in H^2(\operatorname{Gal}(L/K), L^x)` maps to zero in $`H^2(\operatorname{Gal}(L/K), I_L)`
+under the principal ideles exactly when every localization of the Brauer class
+{lean}`relBrInfl K L σ x`, at the finite and at the infinite places, vanishes. -/
 theorem map_unitsToIdeles_eq_zero_iff_brLocalization_eq_zero (σ : L →ₐ[K] SeparableClosure K)
     (x : groupCohomology (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) Lˣ) 2) :
     groupCohomology.map (MonoidHom.id _) (unitsToIdeles K L) 2 x = 0 ↔

@@ -9,38 +9,47 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Local.ExplicitCyclotomicSymb
 import Mathlib.Data.Nat.Factorization.Induction
 import TauCeti.Data.ZMod.Divisibility
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product formula for the explicit cyclotomic symbols
 
-For `m ≥ 1`, the explicit local symbols of `ℚ(μ_m)/ℚ` are `cyclotomicSymbol m ℓ : ℚ_ℓˣ →* (ℤ/m)ˣ`
-at a prime `ℓ`, sending `ℓ^k w` with `w ∈ ℤ_ℓˣ` to the class that is `w⁻¹` modulo the `ℓ`-primary
-part of `m` and `ℓ^k` modulo its prime-to-`ℓ` part, and the sign `realCyclotomicSymbol m` at the
-real place. This file proves their product formula: for `a ∈ ℚˣ`, the real symbol of `a` times the
-symbols of `a` at the primes dividing `m · a` is `1` (`prod_cyclotomicSymbol`).
+For $`m \ge 1`, the explicit local symbols of $`\mathbb{Q}(\mu_m)/\mathbb{Q}` are the
+homomorphisms {name (full := TauCeti.cyclotomicSymbol)}`cyclotomicSymbol`
+$`\operatorname{cyclotomicSymbol}(m, \mathcal{l}) : \mathbb{Q}_{\mathcal{l}}^x \to (\mathbb{Z}/m)^x`
+at a prime $`\mathcal{l}`, sending $`\mathcal{l}^k w` with $`w \in \mathbb{Z}_{\mathcal{l}}^x`
+to the class that is $`w^{-1}` modulo the $`\mathcal{l}`-primary
+part of $`m` and $`\mathcal{l}^k` modulo its prime-to-$`\mathcal{l}` part, and the sign
+{forward_lean (ns := TauCeti)}`realCyclotomicSymbol m` at the real place. This file proves their
+product formula: for $`a \in \mathbb{Q}^x`, the real symbol of $`a` times the symbols of $`a` at the
+primes dividing $`m \cdot a` is $`1`
+({forward (full := TauCeti.prod_cyclotomicSymbol)}`prod_cyclotomicSymbol`).
 
-Both sides are multiplicative in `a` once the set of primes is fixed, so the formula is proved for
-an arbitrary finite set `T` of primes containing those of `m` and of `a`
-(`prod_cyclotomicSymbol_of_subset`), and there it reduces to the generators `-1` and the primes
-`q ∈ T` of the group of rationals supported on `T`. A unit of `ℤ/m` is determined by its reductions
-modulo the prime powers `p ^ k ∣ m` (`ZMod.units_eq_of_forall_unitsMap_eq_of_prime_pow_dvd`), and
-modulo `p ^ k` each generator has at most two nontrivial factors, which cancel:
+Both sides are multiplicative in $`a` once the set of primes is fixed, so the formula is proved for
+an arbitrary finite set $`T` of primes containing those of $`m` and of $`a`
+({forward (full := TauCeti.prod_cyclotomicSymbol_of_subset)}`prod_cyclotomicSymbol_of_subset`), and
+there it reduces to the generators $`-1` and the primes $`q \in T` of the group of rationals
+supported on $`T`. A unit of $`\mathbb{Z}/m` is determined by its reductions modulo the prime powers
+$`p^k \mid m` ({name}`ZMod.units_eq_of_forall_unitsMap_eq_of_prime_pow_dvd`), and modulo $`p^k` each
+generator has at most two nontrivial factors, which cancel:
 
-* at `a = -1`, the real symbol is `-1` and the symbol at `p` is `(-1)⁻¹ = -1`;
-* at `a = p`, every factor is trivial;
-* at a prime `a = q ≠ p`, the symbol at `p` is `q⁻¹` and the symbol at `q` is `q`.
+* at $`a = -1`, the real symbol is $`-1` and the symbol at $`p` is $`(-1)^{-1} = -1`;
+* at $`a = p`, every factor is trivial;
+* at a prime $`a = q \ne p`, the symbol at $`p` is $`q^{-1}` and the symbol at $`q` is $`q`.
 
 ## Main results
 
-* `TauCeti.prod_cyclotomicSymbol`: the product formula.
-* `TauCeti.prod_cyclotomicSymbol_of_subset`: the product formula over any finite set of primes
-  containing the primes dividing `m · a`.
-* `TauCeti.cyclotomicSymbol_mem_of_forall_mem`: for positive `a`, a subgroup containing the
-  symbols of `a` at every prime other than `p` contains its symbol at `p`.
+* {forward}`TauCeti.prod_cyclotomicSymbol`: the product formula.
+* {forward}`TauCeti.prod_cyclotomicSymbol_of_subset`: the product formula over any finite set of
+  primes containing the primes dividing $`m \cdot a`.
+* {forward}`TauCeti.cyclotomicSymbol_mem_of_forall_mem`: for positive $`a`, a subgroup containing
+  the symbols of $`a` at every prime other than $`p` contains its symbol at $`p`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, Example 8.2, with the values above taken as the
+* J. S. Milne, _Class Field Theory_, Chapter VII, Example 8.2, with the values above taken as the
   definition of the local factors.
 -/
 
@@ -54,7 +63,8 @@ variable (m : ℕ) [NeZero m]
 
 variable (T : Finset ℕ) (hT : ∀ ℓ ∈ T, ℓ.Prime)
 
-/-- The real symbol times the symbols at the primes of `T`, as a character of `ℚˣ`. -/
+/-- The real symbol times the symbols at the primes of {lean}`T`, as a character of $`\mathbb{Q}^x`.
+-/
 private noncomputable def symbolProd : ℚˣ →* (ZMod m)ˣ :=
   (realCyclotomicSymbol m).comp (Units.map (algebraMap ℚ ℝ).toMonoidHom) *
     ∏ ℓ ∈ T.attach,
@@ -68,7 +78,7 @@ private theorem symbolProd_apply (b : ℚˣ) :
         cyclotomicSymbol m ℓ (Units.map (algebraMap ℚ ℚ_[ℓ]).toMonoidHom b)) := by
   simp only [symbolProd, MonoidHom.mul_apply, MonoidHom.finsetProd_apply, MonoidHom.comp_apply]
 
-/-- At `-1`, modulo every `p ^ k ∣ m`, the real symbol and the symbol at `p` are both `-1`, and
+/-- At $`-1`, modulo every $`p^k \mid m`, the real symbol and the symbol at $`p` are both $`-1`, and
 the other symbols are trivial. -/
 private theorem symbolProd_of_eq_neg_one (hm : m.primeFactors ⊆ T) {u : ℚˣ}
     (hu : (u : ℚ) = -1) : symbolProd m T hT u = 1 := by
@@ -88,8 +98,9 @@ private theorem symbolProd_of_eq_neg_one (hm : m.primeFactors ⊆ T) {u : ℚˣ}
       (((Nat.coprime_primes (hT ℓ hℓ) hp).2 fun h ↦ hne (Subtype.ext h)).pow_right k) (w := -1)
       (by simp [hu])
 
-/-- At a prime `q ∈ T`, modulo every `p ^ k ∣ m`, all symbols are trivial if `p = q`; otherwise
-the symbol at `p` is `q⁻¹`, the symbol at `q` is `q`, and the others are trivial. -/
+/-- At a prime $`q \in T`, modulo every $`p^k \mid m`, all symbols are trivial if $`p = q`;
+otherwise the symbol at $`p` is $`q^{-1}`, the symbol at {lean}`q` is {lean}`q`, and the others are
+trivial. -/
 private theorem symbolProd_of_eq_prime (hm : m.primeFactors ⊆ T) {q : ℕ} (hq : q.Prime)
     (hqT : q ∈ T) {u : ℚˣ} (hu : (u : ℚ) = q) : symbolProd m T hT u = 1 := by
   have : Fact q.Prime := ⟨hq⟩
@@ -128,7 +139,7 @@ private theorem symbolProd_of_eq_prime (hm : m.primeFactors ⊆ T) {q : ℕ} (hq
     exact unitsMap_cyclotomicSymbol_of_coprime_of_eq_unit m ℓ hpk
       (hcop (hT ℓ hℓ) fun h ↦ hne.1 (Subtype.ext h)) (w := unit ℓ hℓq) (by simp [hu, hunit])
 
-/-- At a positive integer whose primes lie in `T`, by multiplicativity from the primes. -/
+/-- At a positive integer whose primes lie in {lean}`T`, by multiplicativity from the primes. -/
 private theorem symbolProd_of_eq_natCast (hm : m.primeFactors ⊆ T) (n : ℕ) :
     n ≠ 0 → n.primeFactors ⊆ T → ∀ u : ℚˣ, (u : ℚ) = n → symbolProd m T hT u = 1 := by
   induction n using Nat.recOnMul with
@@ -148,9 +159,9 @@ private theorem symbolProd_of_eq_natCast (hm : m.primeFactors ⊆ T) (n : ℕ) :
         (by exact_mod_cast hb) := Units.ext (by simp [hu])
     rw [hu', map_mul, iha ha hab'.1 _ rfl, ihb hb hab'.2 _ rfl, one_mul]
 
-/-- **The product formula over a set of primes.** If `T` is a finite set of primes containing the
-primes dividing `m`, the numerator and the denominator of `a ∈ ℚˣ`, then the real symbol of `a`
-times the symbols of `a` at the primes of `T` is `1`. -/
+/-- *The product formula over a set of primes.* If {lean}`T` is a finite set of primes containing
+the primes dividing {lean}`m`, the numerator and the denominator of $`a \in \mathbb{Q}^x`, then the
+real symbol of {lean}`a` times the symbols of {lean}`a` at the primes of {lean}`T` is $`1`. -/
 theorem prod_cyclotomicSymbol_of_subset (hm : m.primeFactors ⊆ T) (a : ℚˣ)
     (hnum : (a : ℚ).num.natAbs.primeFactors ⊆ T) (hden : (a : ℚ).den.primeFactors ⊆ T) :
     realCyclotomicSymbol m (Units.map (algebraMap ℚ ℝ).toMonoidHom a) *
@@ -177,9 +188,10 @@ theorem prod_cyclotomicSymbol_of_subset (hm : m.primeFactors ⊆ T) (a : ℚˣ)
   rw [map_mul, hfD, mul_one, symbolProd_apply] at hfaD
   exact hfaD
 
-/-- **The product formula for the explicit cyclotomic symbols** (Milne VII Example 8.2, with these
-values as the definition of the local factors). For `a ∈ ℚˣ`, the real symbol times the symbols at
-the primes dividing `m · a` is `1`: `prod_cyclotomicSymbol_of_subset` for those primes. -/
+/-- *The product formula for the explicit cyclotomic symbols* (Milne VII Example 8.2, with these
+values as the definition of the local factors). For $`a \in \mathbb{Q}^x`, the real symbol times the
+symbols at the primes dividing $`m \cdot a` is $`1`: {name}`prod_cyclotomicSymbol_of_subset` for
+those primes. -/
 theorem prod_cyclotomicSymbol (a : ℚˣ) :
     realCyclotomicSymbol m (Units.map (algebraMap ℚ ℝ).toMonoidHom a) *
         (∏ ℓ ∈ (m * (a : ℚ).num.natAbs * (a : ℚ).den).primeFactors.attach,
@@ -194,9 +206,10 @@ theorem prod_cyclotomicSymbol (a : ℚˣ) :
     (Nat.primeFactors_mono ((dvd_mul_left _ m).mul_right _) hS)
     (Nat.primeFactors_mono (dvd_mul_left _ _) hS)
 
-/-- **The product formula isolates the symbol at `p`.** For `a ∈ ℚˣ` positive, if the symbols of
-`a` at the primes `ℓ ≠ p` dividing `m` are trivial and those at the primes not dividing `m` lie in a
-subgroup `H`, then so does the symbol of `a` at `p`. -/
+/-- *The product formula isolates the symbol at {lean}`p`.* For $`a \in \mathbb{Q}^x` positive, if
+the symbols of {lean}`a` at the primes $`\mathcal{l} \ne p` dividing {lean}`m` are trivial and those
+at the primes not dividing {lean}`m` lie in a subgroup {lean}`H`, then so does the symbol of
+{lean}`a` at {lean}`p`. -/
 theorem cyclotomicSymbol_mem_of_forall_mem (p : ℕ) [Fact p.Prime] (H : Subgroup (ZMod m)ˣ)
     (a : ℚˣ) (ha : 0 < (a : ℚ))
     (hdvd : ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ∣ m → ℓ ≠ p →

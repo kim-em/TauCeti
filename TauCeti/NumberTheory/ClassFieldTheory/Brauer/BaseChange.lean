@@ -9,64 +9,81 @@ public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Restriction
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CarryCocycle
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ComparisonDegreeTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of Brauer classes along an arbitrary field extension
 
-For an arbitrary field extension `L/K`, not necessarily algebraic, this file defines the
-**base change** of cohomological Brauer classes
+For an arbitrary field extension $`L/K`, not necessarily algebraic, this file defines the
+*base change* of cohomological Brauer classes
 
-`brBaseChange K L : Br K →+ Br L`.
+{forward}`TauCeti.ClassFieldTheory.brBaseChange` $`K` $`L`, an additive group homomorphism
+$`\operatorname{Br} K \to \operatorname{Br} L`.
 
-Choose a `K`-embedding `τ : Kˢ →ₐ[K] Lˢ` of separable closures. It induces the compatible pair
-made of the continuous homomorphism `TauCeti.absoluteGaloisGroupMap τ : G_L → G_K` and the map
-`(Kˢ)ˣ → (Lˢ)ˣ` of units, `unitsCoeffBaseChange τ`, and `brBaseChange K L` is the pullback along
-this pair on the explicit model `H²(Gal(Kˢ/K), (Kˢ)ˣ)` of `Br K` (`unitsRepH2Equiv`). For the
-completion `K_v` of a number field it is the localization map `Br K → Br K_v`, restriction to the
-decomposition group, which is how the local invariants of a global Brauer class are defined.
+Choose a $`K`-embedding $`\tau`, a $`K`-algebra map from $`K^s` to $`L^s`, of separable closures. It
+induces the compatible pair made of the continuous homomorphism
+$`\operatorname{absoluteGaloisGroupMap}(\tau) : G_L \to G_K` and the map $`(K^s)^x \to (L^s)^x` of
+units,
+{forward (full := TauCeti.ClassFieldTheory.unitsCoeffBaseChange)}`unitsCoeffBaseChange` $`\tau`, and
+{forward}`TauCeti.ClassFieldTheory.brBaseChange` $`K` $`L` is
+the pullback along this pair on the explicit model $`H^2(\operatorname{Gal}(K^s/K), (K^s)^x)` of
+$`\operatorname{Br} K` ({forward_lean (ns := TauCeti.ClassFieldTheory)}`unitsRepH2Equiv`). For the
+completion $`K_v` of a number field it is the localization map
+$`\operatorname{Br} K \to \operatorname{Br} K_v`, restriction to the decomposition group, which is
+how the local invariants of a global Brauer class are defined.
 
-The map does not depend on `τ` (`brBaseChange_apply` holds for every `τ`): two embeddings differ
-by an automorphism `h` of `Kˢ`, which changes the compatible pair by the inner automorphism of
-`h`, and inner automorphisms act trivially on cohomology
-(`TauCeti.ContCohomology.explicitMap2_eq_self_of_inner`). Consequently base change is functorial
-(`brBaseChange_self`, `brBaseChange_brBaseChange`), and for an extension embedded in `Kˢ` it is
-the restriction `brRes` of `TauCeti.NumberTheory.ClassFieldTheory.Brauer.Restriction`, whichever
-embedding is used there (`brBaseChange_eq_brRes`).
+The map does not depend on $`\tau`
+({forward (full := TauCeti.ClassFieldTheory.brBaseChange_apply)}`brBaseChange_apply` holds for every
+$`\tau`): two embeddings differ by an automorphism $`h` of $`K^s`, which changes the compatible pair
+by the inner automorphism of $`h`, and inner automorphisms act trivially on cohomology
+({name}`TauCeti.ContCohomology.explicitMap2_eq_self_of_inner`). Consequently base change is
+functorial ({forward (full := TauCeti.ClassFieldTheory.brBaseChange_self)}`brBaseChange_self`,
+{forward (full := TauCeti.ClassFieldTheory.brBaseChange_brBaseChange)}`brBaseChange_brBaseChange`),
+and for an extension embedded in $`K^s` it is the restriction
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`brRes` of
+{module}`TauCeti.NumberTheory.ClassFieldTheory.Brauer.Restriction`, whichever embedding is used
+there ({forward (full := TauCeti.ClassFieldTheory.brBaseChange_eq_brRes)}`brBaseChange_eq_brRes`).
 
-On central simple algebras, base change is `A ↦ A ⊗_K L`; that comparison is not made here.
+On central simple algebras, base change is $`A \mapsto A \otimes_K L`; that comparison is not made
+here.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.unitsCoeffBaseChange τ`: the map `(Kˢ)ˣ → (Lˢ)ˣ` along `τ`.
-* `TauCeti.ClassFieldTheory.brBaseChange K L`: base change `Br K →+ Br L`.
+* {forward}`TauCeti.ClassFieldTheory.unitsCoeffBaseChange` $`\tau`: the map $`(K^s)^x \to (L^s)^x`
+  along $`\tau`.
+* {forward}`TauCeti.ClassFieldTheory.brBaseChange` $`K` $`L`: base change
+  $`\operatorname{Br} K \to \operatorname{Br} L`, an additive group homomorphism.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.explicitMap2_absoluteGaloisGroupMap_eq`: a pullback on `H²` along
-  the decomposition map of an embedding `τ` of separable closures and a coefficient map that
-  depends on `τ` compatibly with the Galois action does not depend on `τ`.
-* `TauCeti.ClassFieldTheory.brBaseChange_apply`: base change is the pullback along the compatible
-  pair of any embedding `τ` of separable closures.
-* `TauCeti.ClassFieldTheory.brBaseChange_self`,
-  `TauCeti.ClassFieldTheory.brBaseChange_brBaseChange`: functoriality in the extension.
-* `TauCeti.ClassFieldTheory.brBaseChange_eq_brRes`: for an extension embedded in `Kˢ`, base
-  change is restriction.
-* `TauCeti.ClassFieldTheory.brBaseChange_eq_zero_of_algHom`: a class split by `L` is split by
-  every extension of `L`.
-* `TauCeti.ClassFieldTheory.brBaseChange_relBrInfl`: base change of a class inflated from a finite
-  normal layer `L/K` is inflated from any finite normal layer `M/F` receiving `L`, along restriction
-  `Gal(M/F) → Gal(L/K)` and the inclusion `Lˣ → Mˣ`.
-* `TauCeti.ClassFieldTheory.brBaseChange_characterCarryCocycle`: base change of the carry class
-  `a ∪ δχ` of a character `χ` of `G_K` and `a ∈ Kˣ` is the carry class of `χ` read on `G_L` and
-  the image of `a` in `Lˣ`.
-* `TauCeti.ClassFieldTheory.mem_range_relBrInfl_iff_brBaseChange_eq_zero`: the classes inflated
-  from a finite normal layer `L/K` are exactly those whose base change to `L` vanishes.
+* {forward}`TauCeti.ClassFieldTheory.explicitMap2_absoluteGaloisGroupMap_eq`: a pullback on $`H^2`
+  along the decomposition map of an embedding $`\tau` of separable closures and a coefficient map
+  that depends on $`\tau` compatibly with the Galois action does not depend on $`\tau`.
+* {forward}`TauCeti.ClassFieldTheory.brBaseChange_apply`: base change is the pullback along the
+  compatible pair of any embedding $`\tau` of separable closures.
+* {forward}`TauCeti.ClassFieldTheory.brBaseChange_self`,
+  {forward}`TauCeti.ClassFieldTheory.brBaseChange_brBaseChange`: functoriality in the extension.
+* {forward}`TauCeti.ClassFieldTheory.brBaseChange_eq_brRes`: for an extension embedded in $`K^s`,
+  base change is restriction.
+* {forward}`TauCeti.ClassFieldTheory.brBaseChange_eq_zero_of_algHom`: a class split by $`L` is split
+  by every extension of $`L`.
+* {forward}`TauCeti.ClassFieldTheory.brBaseChange_relBrInfl`: base change of a class inflated from a
+  finite normal layer $`L/K` is inflated from any finite normal layer $`M/F` receiving $`L`, along
+  restriction $`\operatorname{Gal}(M/F) \to \operatorname{Gal}(L/K)` and the inclusion
+  $`L^x \to M^x`.
+* {forward}`TauCeti.ClassFieldTheory.brBaseChange_characterCarryCocycle`: base change of the carry
+  class $`a \cup \delta\chi` of a character $`\chi` of $`G_K` and $`a \in K^x` is the carry class of
+  $`\chi` read on $`G_L` and the image of $`a` in $`L^x`.
+* {forward}`TauCeti.ClassFieldTheory.mem_range_relBrInfl_iff_brBaseChange_eq_zero`: the classes
+  inflated from a finite normal layer $`L/K` are exactly those whose base change to $`L` vanishes.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter I, §5,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter I, §5,
   and Chapter VIII, §1, for the localization maps of Galois cohomology.
-* J.-P. Serre, *Local Fields*, Chapter X, §4.
+* J.-P. Serre, _Local Fields_, Chapter X, §4.
 -/
 
 public section
@@ -86,27 +103,28 @@ section Coefficients
 variable {K : Type u} [Field K] {L : Type v} [Field L] [Algebra K L]
   (τ : SeparableClosure K →ₐ[K] SeparableClosure L)
 
-/-- **The units of `Kˢ` as units of `Lˢ`** along an embedding `τ : Kˢ →ₐ[K] Lˢ`: the coefficient
-leg of base change of Brauer classes. -/
+/-- *The units of $`K^s` as units of $`L^s`* along an embedding $`\tau`, a $`K`-algebra map from
+$`K^s` to $`L^s`,: the coefficient leg of base change of Brauer classes. -/
 def unitsCoeffBaseChange : UnitsCoeff K →+ UnitsCoeff L :=
   MonoidHom.toAdditive (Units.map (τ : SeparableClosure K →* SeparableClosure L))
 
-/-- `unitsCoeffBaseChange τ` applies `τ` to a unit. -/
+/-- {lean}`unitsCoeffBaseChange τ` applies {lean}`τ` to a unit. -/
 @[simp]
 theorem toMul_unitsCoeffBaseChange (x : UnitsCoeff K) :
     (unitsCoeffBaseChange τ x).toMul =
       Units.map (τ : SeparableClosure K →* SeparableClosure L) x.toMul :=
   (rfl)
 
-/-- **`unitsCoeffBaseChange τ` is equivariant** along `absoluteGaloisGroupMap τ : G_L → G_K`. -/
+/-- *{lean}`unitsCoeffBaseChange τ` is equivariant* along
+$`\operatorname{absoluteGaloisGroupMap}(\tau) : G_L \to G_K`. -/
 theorem unitsCoeffBaseChange_smul (g : AbsoluteGaloisGroup L) (x : UnitsCoeff K) :
     unitsCoeffBaseChange τ (absoluteGaloisGroupMap τ g • x) = g • unitsCoeffBaseChange τ x := by
   refine Additive.toMul.injective (Units.ext ?_)
   simp only [toMul_unitsCoeffBaseChange, Additive.toMul_smul, AlgEquiv.smul_units_def,
     Units.coe_map, MonoidHom.coe_ofClass, absoluteGaloisGroupMap_commutes]
 
-/-- Changing the embedding `τ` by an automorphism `h` of `Kˢ` precomposes the coefficient map with
-the action of `h`. -/
+/-- Changing the embedding {lean}`τ` by an automorphism {lean}`h` of $`K^s` precomposes the
+coefficient map with the action of {lean}`h`. -/
 theorem unitsCoeffBaseChange_comp (h : AbsoluteGaloisGroup K) (x : UnitsCoeff K) :
     unitsCoeffBaseChange (τ.comp (h : SeparableClosure K →ₐ[K] SeparableClosure K)) x =
       unitsCoeffBaseChange τ (h • x) := by
@@ -120,13 +138,14 @@ end Coefficients
 
 variable (K : Type u) [Field K] (L : Type v) [Field L] [Algebra K L]
 
-/-- **Pullbacks along embeddings of separable closures do not depend on the embedding.** Let
-`M` be a discrete `G_K`-module, `N` a discrete `G_L`-module, and `F τ : M → N` a coefficient map
-for every `K`-embedding `τ : Kˢ →ₐ[K] Lˢ`, equivariant along `absoluteGaloisGroupMap τ`, such
-that changing `τ` by an automorphism `h` of `Kˢ` precomposes `F τ` with the action of `h`. Then
-the pullback on the explicit `H²` along `(absoluteGaloisGroupMap τ, F τ)` is the same for every
-`τ`: a second embedding is `τ ∘ h`, and the pair of `τ ∘ h` is that of `τ` after the inner pair
-of `h`, which acts trivially on cohomology. -/
+/-- *Pullbacks along embeddings of separable closures do not depend on the embedding.* Let {lean}`M`
+be a discrete $`G_K`-module, {lean}`N` a discrete $`G_L`-module, and {lean}`F τ : M → N` a
+coefficient map for every {lean}`K`-embedding $`\tau`, a $`K`-algebra map from $`K^s` to $`L^s`,,
+equivariant along {lean}`absoluteGaloisGroupMap τ`, such that changing {lean}`τ` by an automorphism
+$`h` of $`K^s` precomposes {lean}`F τ` with the action of $`h`. Then the pullback on the explicit
+$`H^2` along {lean}`(absoluteGaloisGroupMap τ, F τ)` is the same for every {lean}`τ`: a second
+embedding is $`\tau \circ h`, and the pair of $`\tau \circ h` is that of {lean}`τ` after the inner
+pair of $`h`, which acts trivially on cohomology. -/
 theorem explicitMap2_absoluteGaloisGroupMap_eq
     {M : Type u} [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
     [DistribMulAction (AbsoluteGaloisGroup K) M] [ContinuousSMul (AbsoluteGaloisGroup K) M]
@@ -171,11 +190,11 @@ theorem explicitMap2_absoluteGaloisGroupMap_eq
   refine AddMonoidHom.ext fun x ↦ ?_
   rw [AddMonoidHom.comp_apply, explicitMap2_eq_self_of_inner _ _ h c hc f (fun _ ↦ rfl)]
 
-/-- **Base change of Brauer classes** `Br K → Br L` along an arbitrary field extension `L/K`: the
-pullback along the absolute Galois groups `G_L → G_K` and the units `(Kˢ)ˣ → (Lˢ)ˣ` induced by an
-embedding of separable closures `Kˢ → Lˢ`. It does not depend on the embedding
-(`brBaseChange_apply`). For a completion `K_v` of a number field `K` it is the localization map
-`Br K → Br K_v`. -/
+/-- *Base change of Brauer classes* {lean}`Br K → Br L` along an arbitrary field extension $`L/K`:
+the pullback along the absolute Galois groups $`G_L \to G_K` and the units $`(K^s)^x \to (L^s)^x`
+induced by an embedding of separable closures $`K^s \to L^s`. It does not depend on the embedding
+({forward}`brBaseChange_apply`). For a completion $`K_v` of a number field {lean}`K` it is the
+localization map $`\operatorname{Br} K \to \operatorname{Br} K_v`. -/
 def brBaseChange : Br K →+ Br L :=
   ((unitsRepH2Equiv L : H2 (AbsoluteGaloisGroup L) (UnitsCoeff L) →+ Br L).comp
     (explicitMap2 (AbsoluteGaloisGroup K) (UnitsCoeff K) (AbsoluteGaloisGroup L) (UnitsCoeff L)
@@ -183,9 +202,10 @@ def brBaseChange : Br K →+ Br L :=
       continuous_of_discreteTopology (unitsCoeffBaseChange_smul IsSepClosed.lift))).comp
     ((unitsRepH2Equiv K).symm : Br K →+ H2 (AbsoluteGaloisGroup K) (UnitsCoeff K))
 
-/-- **Base change is the pullback along any embedding of separable closures**: for every
-`K`-embedding `τ : Kˢ →ₐ[K] Lˢ`, `brBaseChange K L` is the pullback along `G_L → G_K` and
-`(Kˢ)ˣ → (Lˢ)ˣ` induced by `τ`, read on the explicit models of `Br K` and `Br L`. -/
+/-- *Base change is the pullback along any embedding of separable closures*: for every
+{lean}`K`-embedding $`\tau`, a $`K`-algebra map from $`K^s` to $`L^s`,, {lean}`brBaseChange K L` is
+the pullback along $`G_L \to G_K` and $`(K^s)^x \to (L^s)^x` induced by {lean}`τ`, read on the
+explicit models of {lean}`Br K` and {lean}`Br L`. -/
 theorem brBaseChange_apply (τ : SeparableClosure K →ₐ[K] SeparableClosure L) (x : Br K) :
     brBaseChange K L x =
       unitsRepH2Equiv L (explicitMap2 (AbsoluteGaloisGroup K) (UnitsCoeff K)
@@ -196,7 +216,7 @@ theorem brBaseChange_apply (τ : SeparableClosure K →ₐ[K] SeparableClosure L
     unitsCoeffBaseChange_smul unitsCoeffBaseChange_comp IsSepClosed.lift τ]
   rfl
 
-/-- Base change along the trivial extension `K/K` is the identity. -/
+/-- Base change along the trivial extension $`K/K` is the identity. -/
 @[simp]
 theorem brBaseChange_self (x : Br K) : brBaseChange K K x = x := by
   have hpair := explicitMap2_congr_of_eq (AbsoluteGaloisGroup K) (UnitsCoeff K)
@@ -210,8 +230,9 @@ theorem brBaseChange_self (x : Br K) : brBaseChange K K x = x := by
     explicitMap2_id (G := AbsoluteGaloisGroup K) (M := UnitsCoeff K), AddMonoidHom.id_apply,
     AddEquiv.apply_symm_apply]
 
-/-- **Base change is transitive**: for a tower `K ⊆ L ⊆ M`, base change from `K` to `L` followed
-by base change from `L` to `M` is base change from `K` to `M`. -/
+/-- *Base change is transitive*: for a tower $`K \subseteq L \subseteq M`, base change from
+{lean}`K` to {lean}`L` followed by base change from {lean}`L` to {lean}`M` is base change from
+{lean}`K` to {lean}`M`. -/
 @[simp]
 theorem brBaseChange_brBaseChange (M : Type w) [Field M] [Algebra K M] [Algebra L M]
     [IsScalarTower K L M] (x : Br K) :
@@ -238,17 +259,18 @@ theorem brBaseChange_brBaseChange (M : Type w) [Field M] [Algebra K M] [Algebra 
       (K := AbsoluteGaloisGroup M) (P := UnitsCoeff M), AddMonoidHom.comp_apply]
 
 variable {K L} in
-/-- **A class split by `L` is split by every extension of `L`.** If the base change of `x` to `L`
-vanishes, so does its base change to any field `M` receiving a `K`-embedding of `L`. -/
+/-- *A class split by {lean}`L` is split by every extension of {lean}`L`.* If the base change of
+{lean}`x` to {lean}`L` vanishes, so does its base change to any field {lean}`M` receiving a
+{lean}`K`-embedding of {lean}`L`. -/
 theorem brBaseChange_eq_zero_of_algHom {M : Type w} [Field M] [Algebra K M] (f : L →ₐ[K] M)
     {x : Br K} (hx : brBaseChange K L x = 0) : brBaseChange K M x = 0 := by
   let : Algebra L M := f.toRingHom.toAlgebra
   have : IsScalarTower K L M := .of_algebraMap_eq fun c ↦ (f.commutes c).symm
   rw [← brBaseChange_brBaseChange K L M, hx, map_zero]
 
-/-- **Base change along an embedded extension is restriction**: if `L/K` is embedded in `Kˢ` by
-`σ`, then `brBaseChange K L` is the restriction `brRes K L σ`. In particular `brRes K L σ` does
-not depend on `σ`. -/
+/-- *Base change along an embedded extension is restriction*: if $`L/K` is embedded in $`K^s` by
+{lean}`σ`, then {lean}`brBaseChange K L` is the restriction {lean}`brRes K L σ`. In particular
+{lean}`brRes K L σ` does not depend on {lean}`σ`. -/
 theorem brBaseChange_eq_brRes (σ : L →ₐ[K] SeparableClosure K) :
     brBaseChange K L = brRes K L σ := by
   -- Base change along the inverse of the identification `Lˢ ≃ Kˢ` extending `σ`.
@@ -270,10 +292,11 @@ theorem brBaseChange_eq_brRes (σ : L →ₐ[K] SeparableClosure K) :
 
 /-! ### Base change of carry classes -/
 
-/-- **Base change of a carry class.** For a character `χ : G_K → ℚ/ℤ` with open kernel and
-`a ∈ Kˣ`, base change to `L` of the Brauer class `a ∪ δχ` of the carry cocycle of `χ` and `a` is
-the carry class of the character `χ` read on `G_L` through the decomposition map of any
-`K`-embedding `τ : Kˢ → Lˢ` and of the image of `a` in `Lˣ`. -/
+/-- *Base change of a carry class.* For a character $`\chi : G_K \to \mathbb{Q}/\mathbb{Z}` with
+open kernel and $`a \in K^x`, base change to {lean}`L` of the Brauer class $`a \cup \delta\chi` of
+the carry cocycle of {lean}`χ` and {lean}`a` is the carry class of the character {lean}`χ` read on
+$`G_L` through the decomposition map of any {lean}`K`-embedding $`\tau : K^s \to L^s` and of the
+image of {lean}`a` in $`L^x`. -/
 theorem brBaseChange_characterCarryCocycle (τ : SeparableClosure K →ₐ[K] SeparableClosure L)
     (χ : Additive (AbsoluteGaloisGroup K) →+ AddCircle (1 : ℚ))
     (hχ : IsOpen (χ.ker : Set (Additive (AbsoluteGaloisGroup K)))) (a : Kˣ) :
@@ -303,11 +326,12 @@ variable (K : Type) [Field K] (F : Type) [Field F] [Algebra K F]
   [Algebra K M] [IsScalarTower K F M] [Algebra L M] [IsScalarTower K L M]
   (σ : L →ₐ[K] SeparableClosure K) (σ' : M →ₐ[F] SeparableClosure F)
 
-/-- **Base change of an inflated Brauer class.** Let `L/K` be finite normal, embedded in `Kˢ`
-by `σ`, let `F/K` be any extension and `M/F` finite normal, embedded in `Fˢ` by `σ'`, with a
-compatible `K`-embedding `L → M`. Then base change to `F` of the class inflated from
-`y ∈ H²(Gal(L/K), Lˣ)` is the class inflated from the image of `y` in `H²(Gal(M/F), Mˣ)`, along
-restriction `Gal(M/F) → Gal(L/K)` and the inclusion `Lˣ → Mˣ`. -/
+/-- *Base change of an inflated Brauer class.* Let $`L/K` be finite normal, embedded in $`K^s` by
+{lean}`σ`, let $`F/K` be any extension and $`M/F` finite normal, embedded in $`F^s` by {lean}`σ'`,
+with a compatible {lean}`K`-embedding $`L \to M`. Then base change to {lean}`F` of the class
+inflated from $`y \in H^2(\operatorname{Gal}(L/K), L^x)` is the class inflated from the image of
+{lean}`y` in $`H^2(\operatorname{Gal}(M/F), M^x)`, along restriction
+$`\operatorname{Gal}(M/F) \to \operatorname{Gal}(L/K)` and the inclusion $`L^x \to M^x`. -/
 theorem brBaseChange_relBrInfl (y : groupCohomology (Rep.ofMulDistribMulAction Gal(L/K) Lˣ) 2) :
     brBaseChange K F (relBrInfl K L σ y) =
       relBrInfl F M σ' (groupCohomology.map
@@ -357,9 +381,10 @@ section Kernel
 variable (K : Type) [Field K] (L : Type) [Field L] [Algebra K L] [FiniteDimensional K L]
   [Normal K L] (σ : L →ₐ[K] SeparableClosure K)
 
-/-- **The relative Brauer group is the kernel of base change.** For a finite normal extension
-`L/K`, embedded in `Kˢ` by `σ`, a class of `Br K` is inflated from `H²(Gal(L/K), Lˣ)` exactly when
-its base change to `L` vanishes: `Br(L/K) = ker(Br K → Br L)`. -/
+/-- *The relative Brauer group is the kernel of base change.* For a finite normal extension $`L/K`,
+embedded in $`K^s` by {lean}`σ`, a class of {lean}`Br K` is inflated from
+$`H^2(\operatorname{Gal}(L/K), L^x)` exactly when its base change to {lean}`L` vanishes:
+$`\operatorname{Br}(L/K) = \ker(\operatorname{Br} K \to \operatorname{Br} L)`. -/
 theorem mem_range_relBrInfl_iff_brBaseChange_eq_zero (x : Br K) :
     x ∈ (relBrInfl K L σ).range ↔ brBaseChange K L x = 0 := by
   obtain ⟨E, _, _, y, rfl⟩ := exists_relBrInfl_eq x

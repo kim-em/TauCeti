@@ -9,14 +9,17 @@ public import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.KroneckerWeber
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.RealSubfield
 import TauCeti.NumberTheory.NumberField.ComplexConjugation.MaximalRealSubfield
 
+set_option doc.verso true
+
 /-!
 # The finite conductor of a real dyadic cyclotomic field
 
-The maximal real subfield at dyadic level `2 ^ (n + 3)` has that same finite conductor.
-An embedding at a smaller dyadic level would land in the maximal real subfield there, whose
-degree is too small. This uses the least-level characterization of the conductor from
-`nonempty_algHom_iff_absNorm_abelianConductor_finitePart_dvd` and the real degree formula
-`IsCyclotomicExtension.Rat.finrank_rat_maximalRealSubfield_two_pow`.
+The maximal real subfield at dyadic level $`2^{n + 3}` has that same finite conductor. An embedding
+at a smaller dyadic level would land in the maximal real subfield there, whose degree is too small.
+This uses the least-level characterization of the conductor from
+{name (full := TauCeti.ClassFieldTheory.nonempty_algHom_iff_absNorm_abelianConductor_finitePart_dvd)}`nonempty_algHom_iff_absNorm_abelianConductor_finitePart_dvd`
+and the real degree formula
+{name (full := TauCeti.IsCyclotomicExtension.Rat.finrank_rat_maximalRealSubfield_two_pow)}`IsCyclotomicExtension.Rat.finrank_rat_maximalRealSubfield_two_pow`.
 -/
 
 public section
@@ -27,8 +30,8 @@ namespace TauCeti.ClassFieldTheory
 
 open TauCeti.IsCyclotomicExtension.Rat
 
-/-- The real cyclotomic subfield at level `2 ^ (n + 3)`, in any ambient rational cyclotomic
-field of divisible level, has finite conductor `2 ^ (n + 3)`. -/
+/-- The real cyclotomic subfield at level $`2^{n + 3}`, in any ambient rational cyclotomic
+field of divisible level, has finite conductor $`2^{n + 3}`. -/
 theorem absNorm_abelianConductor_finitePart_realCyclotomicSubfield_two_pow
     {N n : ℕ} [NeZero N] {L : Type} [Field L] [NumberField L]
     [IsCyclotomicExtension {N} ℚ L] [IsAbelianGalois ℚ L] (h : 2 ^ (n + 3) ∣ N) :

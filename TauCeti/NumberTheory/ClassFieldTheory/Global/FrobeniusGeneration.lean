@@ -8,45 +8,52 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.IdeleClass.FirstInequality
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Surjective
 import TauCeti.RingTheory.DedekindDomain.PrimesAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius elements generate the Galois group of a solvable extension
 
-Let `L/K` be a Galois extension of number fields and `S` a finite set of finite places of `K`.
-If `Gal(L/K)` is solvable, the arithmetic Frobenius elements at the places of `L` above the finite
-places of `K` outside `S` generate `Gal(L/K)` (`closure_isArithFrobAt_eq_top`). If moreover
-almost every finite place of `K` has a place of `L` above it with trivial decomposition group,
-then `L = K` (`finrank_eq_one_of_stabilizer_eq_bot`): a nontrivial solvable extension has
-infinitely many places that do not split completely.
+Let $`L/K` be a Galois extension of number fields and $`S` a finite set of finite places of $`K`. If
+$`\operatorname{Gal}(L/K)` is solvable, the arithmetic Frobenius elements at the places of $`L`
+above the finite places of $`K` outside $`S` generate $`\operatorname{Gal}(L/K)`
+({forward (full := TauCeti.ClassFieldTheory.closure_isArithFrobAt_eq_top)}`closure_isArithFrobAt_eq_top`).
+If moreover almost every finite place of $`K` has a place of $`L` above it with trivial
+decomposition group, then $`L = K`
+({forward (full := TauCeti.ClassFieldTheory.finrank_eq_one_of_stabilizer_eq_bot)}`finrank_eq_one_of_stabilizer_eq_bot`):
+a nontrivial solvable extension has infinitely many places that do not split completely.
 
-Both statements are proved without the Chebotarev density theorem. If either failed, the fixed
-field of a normal subgroup of prime index containing the relevant decomposition groups would be
-a cyclic extension `E/K` of prime degree from which every idele class is a norm
-(`exists_finrank_prime_ideleClassNormMap_surjective_of_closure_isArithFrobAt_ne_top` and
-`exists_finrank_prime_ideleClassNormMap_surjective_of_stabilizer_eq_bot`, in the namespace
-`TauCeti.GlobalNumberFields`).
-The first fundamental inequality `[C_K : N_{E/K}(C_E)] ≥ [E : K]` excludes such a field
-(`finrank_eq_one_of_surjective_ideleClassNormMap`).
+Both statements are proved without the Chebotarev density theorem. If either failed, the fixed field
+of a normal subgroup of prime index containing the relevant decomposition groups would be a cyclic
+extension $`E/K` of prime degree from which every idele class is a norm
+({name (full := TauCeti.GlobalNumberFields.exists_finrank_prime_ideleClassNormMap_surjective_of_closure_isArithFrobAt_ne_top)}`exists_finrank_prime_ideleClassNormMap_surjective_of_closure_isArithFrobAt_ne_top`
+and
+{name (full := TauCeti.GlobalNumberFields.exists_finrank_prime_ideleClassNormMap_surjective_of_stabilizer_eq_bot)}`exists_finrank_prime_ideleClassNormMap_surjective_of_stabilizer_eq_bot`,
+in the namespace TauCeti.GlobalNumberFields). The first fundamental inequality
+$`[C_K : N_{E/K}(C_E)] \ge [E : K]` excludes such a field
+({name (full := TauCeti.ClassFieldTheory.finrank_eq_one_of_surjective_ideleClassNormMap)}`finrank_eq_one_of_surjective_ideleClassNormMap`).
 
-The Kummer-theoretic proof of the second fundamental inequality uses the generation statement
-for an extension `M/L` inside a tower `K ⊆ L ⊆ M`, with the excluded places given as places of
-the ground field `K`: the Frobenius elements of `M/L` at the places of `M` above the finite places
-of `K` outside `S` generate `Gal(M/L)` (`closure_isArithFrobAt_eq_top_tower`). A Frobenius basis
-of `Gal(M/L)` is then extracted from them
-(`NumberField.exists_finset_closure_artinElementAway_eq_range_restrictScalarsHom`).
+The Kummer-theoretic proof of the second fundamental inequality uses the generation statement for an
+extension $`M/L` inside a tower $`K \subseteq L \subseteq M`, with the excluded places given as
+places of the ground field $`K`: the Frobenius elements of $`M/L` at the places of $`M` above the
+finite places of $`K` outside $`S` generate $`\operatorname{Gal}(M/L)`
+({forward (full := TauCeti.ClassFieldTheory.closure_isArithFrobAt_eq_top_tower)}`closure_isArithFrobAt_eq_top_tower`).
+A Frobenius basis of $`\operatorname{Gal}(M/L)` is then extracted from them
+({name (scope := "TauCeti.NumberTheory.NumberField.Frobenius.SplitBasis")}`NumberField.exists_finset_closure_artinElementAway_eq_range_restrictScalarsHom`).
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.closure_isArithFrobAt_eq_top`: the Frobenius elements at the places
-  outside a finite set generate the Galois group of a solvable extension of number fields.
-* `TauCeti.ClassFieldTheory.closure_isArithFrobAt_eq_top_tower`: the same statement for `M/L` in a
-  tower `K ⊆ L ⊆ M`, with the excluded set given by places of `K`.
-* `TauCeti.ClassFieldTheory.finrank_eq_one_of_stabilizer_eq_bot`: a solvable extension in which
-  almost every place has a place above it with trivial decomposition group is trivial.
+* {forward}`TauCeti.ClassFieldTheory.closure_isArithFrobAt_eq_top`: the Frobenius elements at the
+  places outside a finite set generate the Galois group of a solvable extension of number fields.
+* {forward}`TauCeti.ClassFieldTheory.closure_isArithFrobAt_eq_top_tower`: the same statement for
+  $`M/L` in a tower $`K \subseteq L \subseteq M`, with the excluded set given by places of $`K`.
+* {forward}`TauCeti.ClassFieldTheory.finrank_eq_one_of_stabilizer_eq_bot`: a solvable extension in
+  which almost every place has a place above it with trivial decomposition group is trivial.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, Proposition 4.6 and Proposition 4.7.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, Proposition 4.6 and Proposition 4.7.
 -/
 
 public section
@@ -68,11 +75,12 @@ private theorem not_surjective_ideleClassNormMap_of_finrank_prime {E : Intermedi
   have : IsCyclic Gal(E/K) := isCyclic_of_prime_card (IsGalois.card_aut_eq_finrank K E)
   exact hE.ne_one (finrank_eq_one_of_surjective_ideleClassNormMap K E hsurj)
 
-/-- **The Frobenius elements generate the Galois group** (Milne VII, Proposition 4.7). Let `L/K` be
-a Galois extension of number fields and `S` a finite set of finite places of `K`. If the quotient
-of `Gal(L/K)` by the normal closure of the arithmetic Frobenius elements at the places of `L` above
-the finite places of `K` outside `S` is solvable, for instance if `L/K` is solvable, then these
-Frobenius elements generate `Gal(L/K)`. -/
+/-- *The Frobenius elements generate the Galois group* (Milne VII, Proposition 4.7). Let $`L/K` be a
+Galois extension of number fields and {lean}`S` a finite set of finite places of {lean}`K`. If the
+quotient of $`\operatorname{Gal}(L/K)` by the normal closure of the arithmetic Frobenius elements at
+the places of {lean}`L` above the finite places of {lean}`K` outside {lean}`S` is solvable, for
+instance if $`L/K` is solvable, then these Frobenius elements generate $`\operatorname{Gal}(L/K)`.
+-/
 theorem closure_isArithFrobAt_eq_top [IsGalois K L] (S : Finset (HeightOneSpectrum (𝓞 K)))
     [Group.IsSolvable ((L ≃ₐ[K] L) ⧸ Subgroup.normalClosure {σ : L ≃ₐ[K] L | ∃ v ∉ S,
       ∃ w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal},
@@ -85,10 +93,10 @@ theorem closure_isArithFrobAt_eq_top [IsGalois K L] (S : Finset (HeightOneSpectr
     exists_finrank_prime_ideleClassNormMap_surjective_of_closure_isArithFrobAt_ne_top S hgen
   exact not_surjective_ideleClassNormMap_of_finrank_prime hE hsurj
 
-/-- **A solvable extension that splits almost everywhere is trivial** (Milne VII,
-Proposition 4.6). Let `L/K` be a Galois extension of number fields with solvable Galois group. If
-every finite place `v` of `K` outside a finite set `S` has a place `w` of `L` above it with trivial
-decomposition group, then `[L : K] = 1`, that is, `L = K`. -/
+/-- *A solvable extension that splits almost everywhere is trivial* (Milne VII, Proposition 4.6).
+Let $`L/K` be a Galois extension of number fields with solvable Galois group. If every finite place
+$`v` of {lean}`K` outside a finite set {lean}`S` has a place $`w` of {lean}`L` above it with trivial
+decomposition group, then $`[L : K] = 1`, that is, $`L = K`. -/
 theorem finrank_eq_one_of_stabilizer_eq_bot [IsGalois K L] [Group.IsSolvable (L ≃ₐ[K] L)]
     (S : Finset (HeightOneSpectrum (𝓞 K)))
     (hS : ∀ v ∉ S, ∃ w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal},
@@ -102,13 +110,14 @@ theorem finrank_eq_one_of_stabilizer_eq_bot [IsGalois K L] [Group.IsSolvable (L 
 variable {M : Type} [Field M] [NumberField M] [Algebra K M] [Algebra L M] [IsScalarTower K L M]
 
 omit [NumberField K] in
-/-- **The Frobenius elements generate the Galois group of the top of a tower.** Let `K ⊆ L ⊆ M` be
-a tower of fields with `L` and `M` number fields and `M/L` Galois and solvable, and let `S` be a
-finite set of finite places of `K`. Then
-`Gal(M/L)` is generated by its arithmetic Frobenius elements at the places of `M` above the finite
-places of `K` outside `S`.
+/-- *The Frobenius elements generate the Galois group of the top of a tower.* Let
+$`K \subseteq L \subseteq M` be a tower of fields with {lean}`L` and {lean}`M` number fields and
+$`M/L` Galois and solvable, and let {lean}`S` be a finite set of finite places of {lean}`K`. Then
+$`\operatorname{Gal}(M/L)` is generated by its arithmetic Frobenius elements at the places of
+{lean}`M` above the finite places of {lean}`K` outside {lean}`S`.
 
-This is `closure_isArithFrobAt_eq_top` for `M/L`, applied to the places of `L` above `S`. -/
+This is {name}`closure_isArithFrobAt_eq_top` for $`M/L`, applied to the places of {lean}`L` above
+{lean}`S`. -/
 theorem closure_isArithFrobAt_eq_top_tower [IsGalois L M] [Group.IsSolvable (M ≃ₐ[L] M)]
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     Subgroup.closure {τ : M ≃ₐ[L] M | ∃ v ∉ S,

@@ -11,50 +11,64 @@ import TauCeti.Data.Nat.Prime.Basic
 import TauCeti.NumberTheory.ClassFieldTheory.Local.ExplicitCyclotomicSymbol.ArtinMap
 import TauCeti.NumberTheory.ClassFieldTheory.Local.ExplicitCyclotomicSymbol.ProductFormula
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product formula for the cyclotomic characters of local Artin symbols
 
-Let `K` be a number field, `p` a prime and `x ∈ Kˣ`. At every place `v` of `K` the local Artin
-symbol `Art_v(x)` of the image of `x` in the completion `K_v` acts on the roots of unity of
-`p`-power order through the `p`-adic cyclotomic character
-`χ_p = TauCeti.abelianizedLocalCyclotomicCharacter p K_v`. This file proves the product formula
+Let $`K` be a number field, $`p` a prime and $`x \in K^x`. At every place $`v` of $`K` the local
+Artin symbol $`\operatorname{Art}_v(x)` of the image of $`x` in the completion $`K_v` acts on the
+roots of unity of $`p`-power order through the $`p`-adic cyclotomic character $`\chi_p` $`=`
+{name}`TauCeti.abelianizedLocalCyclotomicCharacter` applied to $`p` and $`K_v`. This file proves the
+product formula
 
-```text
+```
 ∏_v χ_p(Art_v(x)) = 1,
 ```
 
 the product running over the finite and the infinite places
-(`finprod_mul_prod_abelianizedLocalCyclotomicCharacter_artinMap_eq_one`). Reading each `Art_v(x)`
-through its action on the roots of unity of `p`-power order, which is what `χ_p` records, this is
-the reciprocity law `∏_v Art_v(x) = 1` for the cyclotomic extensions `K(μ_{pⁿ})/K`, and so, as `p`
-varies, for every `K(μ_m)/K`. That reciprocity law is the input from which the sum of the local
-invariants of a Brauer class of `K` split by a cyclic cyclotomic extension is shown to vanish.
+({forward (full := TauCeti.ClassFieldTheory.finprod_mul_prod_abelianizedLocalCyclotomicCharacter_artinMap_eq_one)}`finprod_mul_prod_abelianizedLocalCyclotomicCharacter_artinMap_eq_one`).
+Reading each $`\operatorname{Art}_v(x)` through its action on the roots of unity of $`p`-power
+order, which is what $`\chi_p` records, this is the reciprocity law
+$`\prod_v \operatorname{Art}_v(x) = 1` for the cyclotomic extensions $`K(\mu_{p^n})/K`, and so, as
+$`p` varies, for every $`K(\mu_m)/K`. That reciprocity law is the input from which the sum of the
+local invariants of a Brauer class of $`K` split by a cyclic cyclotomic extension is shown to
+vanish.
 
-The local factors are explicit over `ℚ`. At a prime `ℓ ≠ p` the Artin symbol of `a ∈ ℚˣ` has
-cyclotomic character `ℓ ^ v_ℓ(a)` (`abelianizedLocalCyclotomicCharacter_artinMap`, the residue
-field of `ℚ_ℓ` having `ℓ` elements), at `p` it is `u⁻¹` for `a = pᵏ u` with `u ∈ ℤ_pˣ`
-(`abelianizedLocalCyclotomicCharacter_artinMap_padic`), and at the real place it is the sign of
-`a` (`abelianizedLocalCyclotomicCharacter_infiniteArtinAt_eq_neg_one_of_neg`). The finite
-places of `ℚ` are read in `ℚ_ℓ` through `Padic.adicCompletionEquiv` and the naturality of the
-cyclotomic character of Artin symbols (`abelianizedLocalCyclotomicCharacter_artinMap_congr`).
-Modulo `pⁿ` the local factors are exactly the explicit cyclotomic symbols `cyclotomicSymbol (pⁿ) ℓ`
-and `realCyclotomicSymbol (pⁿ)` of `ℚ(μ_{pⁿ})/ℚ`, so the product formula over `ℚ` is, level by
-level, the product formula for the explicit symbols (`prod_cyclotomicSymbol_of_subset`). The norm
-functoriality of the local Artin symbols
-(`finprod_abelianizedLocalCyclotomicCharacter_artinMap_normUnits` and
-`prod_abelianizedLocalCyclotomicCharacter_infiniteArtinAt_normUnits`) then carries the formula
-for `N_{K/ℚ}(x)` over `ℚ` to the formula for `x` over `K`.
+The local factors are explicit over $`\mathbb{Q}`. At a prime $`\mathcal{l} \ne p` the Artin symbol
+of $`a \in \mathbb{Q}^x` has cyclotomic character $`\mathcal{l}^v_{\mathcal{l}}(a)`
+({name (full := TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap)}`abelianizedLocalCyclotomicCharacter_artinMap`,
+the residue field of $`\mathbb{Q}_{\mathcal{l}}` having $`\mathcal{l}` elements), at $`p` it is
+$`u^{-1}` for $`a = p^k u` with $`u \in \mathbb{Z}_p^x`
+({name (full := TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap_padic)}`abelianizedLocalCyclotomicCharacter_artinMap_padic`),
+and at the real place it is the sign of $`a`
+({name (full := TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_infiniteArtinAt_eq_neg_one_of_neg)}`abelianizedLocalCyclotomicCharacter_infiniteArtinAt_eq_neg_one_of_neg`).
+The finite places of $`\mathbb{Q}` are read in $`\mathbb{Q}_{\mathcal{l}}` through
+{name}`Padic.adicCompletionEquiv` and the naturality of the cyclotomic character of Artin symbols
+({name (full := TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap_congr)}`abelianizedLocalCyclotomicCharacter_artinMap_congr`).
+Modulo $`p^n` the local factors are exactly the explicit cyclotomic symbols
+$`\operatorname{cyclotomicSymbol}(p^n, \mathcal{l})` and $`\operatorname{realCyclotomicSymbol}(p^n)`
+of $`\mathbb{Q}(\mu_{p^n})/\mathbb{Q}`, so the product formula over $`\mathbb{Q}` is, level by
+level, the product formula for the explicit symbols
+({name (full := TauCeti.prod_cyclotomicSymbol_of_subset)}`prod_cyclotomicSymbol_of_subset`). The
+norm functoriality of the local Artin symbols
+({name (full := TauCeti.ClassFieldTheory.finprod_abelianizedLocalCyclotomicCharacter_artinMap_normUnits)}`finprod_abelianizedLocalCyclotomicCharacter_artinMap_normUnits`
+and
+{name (full := TauCeti.ClassFieldTheory.prod_abelianizedLocalCyclotomicCharacter_infiniteArtinAt_normUnits)}`prod_abelianizedLocalCyclotomicCharacter_infiniteArtinAt_normUnits`)
+then carries the formula for $`N_{K/\mathbb{Q}}(x)` over $`\mathbb{Q}` to the formula for $`x` over
+$`K`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.finprod_mul_prod_abelianizedLocalCyclotomicCharacter_artinMap_eq_one`:
-  the product over all places of `K` of the `p`-adic cyclotomic characters of the local Artin
-  symbols of `x ∈ Kˣ` is `1`.
+* {forward}`TauCeti.ClassFieldTheory.finprod_mul_prod_abelianizedLocalCyclotomicCharacter_artinMap_eq_one`:
+  the product over all places of $`K` of the $`p`-adic cyclotomic characters of the local Artin
+  symbols of $`x \in K^x` is $`1`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, Example 8.2 and Lemma 8.4.
+* J. S. Milne, _Class Field Theory_, Chapter VII, Example 8.2 and Lemma 8.4.
 -/
 
 public section
@@ -67,30 +81,33 @@ open IsDedekindDomain NumberField NumberField.InfinitePlace
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-! ### Over `ℚ` -/
+/-! ### Over $`\mathbb{Q}` -/
 
 section Rat
 
 open Rat.HeightOneSpectrum
 
-/-- The `p`-adic cyclotomic character of the local Artin symbol of `a ∈ ℚˣ` at the prime `ℓ`. -/
+/-- The {lean}`p`-adic cyclotomic character of the local Artin symbol of $`a \in \mathbb{Q}^x` at
+the prime {lean}`ℓ`. -/
 private abbrev ratLocalFactor (ℓ : ℕ) [Fact ℓ.Prime] (a : ℚˣ) : ℤ_[p]ˣ :=
   abelianizedLocalCyclotomicCharacter p ℚ_[ℓ] (artinMap ℚ_[ℓ] (Units.map (algebraMap ℚ ℚ_[ℓ]) a))
 
-/-- At a prime `ℓ ≠ p`, the factor is `ℓ ^ v_ℓ(a)`, with `ℓ` a unit of `ℤ_p`. -/
+/-- At a prime $`\mathcal{l} \ne p`, the factor is $`\mathcal{l}^v_{\mathcal{l}}(a)`, with {lean}`ℓ`
+a unit of $`\mathbb{Z}_p`. -/
 private theorem ratLocalFactor_of_ne {ℓ : ℕ} [Fact ℓ.Prime] {u : ℤ_[p]ˣ}
     (hu : (u : ℤ_[p]) = ℓ) (a : ℚˣ) : ratLocalFactor p ℓ a = u ^ padicValRat ℓ a := by
   rw [ratLocalFactor, abelianizedLocalCyclotomicCharacter_artinMap ℚ_[ℓ] (u := u)
     (by rw [hu, Padic.natCard_residueField]), Padic.toAdd_normalizedValuation_eq_valuation]
   simp
 
-/-- At `p`, the factor of `a = pᵏ u` with `u ∈ ℤ_pˣ` is `u⁻¹`. -/
+/-- At {lean}`p`, the factor of $`a = p^k u` with $`u \in \mathbb{Z}_p^x` is $`u^{-1}`. -/
 private theorem ratLocalFactor_self {a : ℚˣ} {k : ℤ} {u : ℤ_[p]ˣ}
     (ha : (a : ℚ_[p]) = (p : ℚ_[p]) ^ k * (u : ℤ_[p])) : ratLocalFactor p p a = u⁻¹ :=
   abelianizedLocalCyclotomicCharacter_artinMap_padic p (by simpa using ha)
 
-/-- Modulo `p ^ n`, the factor at `ℓ` is the explicit cyclotomic symbol
-`cyclotomicSymbol (p ^ n) ℓ`: `u⁻¹` at `ℓ = p` and `ℓ ^ v_ℓ(a)` at `ℓ ≠ p`. -/
+/-- Modulo $`p^n`, the factor at {lean}`ℓ` is the explicit cyclotomic symbol
+{lean}`cyclotomicSymbol (p ^ n) ℓ`: $`u^{-1}` at $`\mathcal{l} = p` and
+$`\mathcal{l}^v_{\mathcal{l}}(a)` at $`\mathcal{l} \ne p`. -/
 private theorem unitsMap_toZModPow_ratLocalFactor (n ℓ : ℕ) [Fact ℓ.Prime] (a : ℚˣ) :
     Units.map (PadicInt.toZModPow n : ℤ_[p] →+* ZMod (p ^ n)).toMonoidHom (ratLocalFactor p ℓ a) =
       cyclotomicSymbol (p ^ n) ℓ (Units.map (algebraMap ℚ ℚ_[ℓ]).toMonoidHom a) := by
@@ -111,8 +128,8 @@ private theorem unitsMap_toZModPow_ratLocalFactor (n ℓ : ℕ) [Fact ℓ.Prime]
     ext
     simp [hu]
 
-/-- The factor at a prime `ℓ ≠ p` dividing neither the numerator nor the denominator of `a` is
-trivial. -/
+/-- The factor at a prime $`\mathcal{l} \ne p` dividing neither the numerator nor the denominator of
+{lean}`a` is trivial. -/
 private theorem ratLocalFactor_eq_one {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : ℓ ≠ p) {a : ℚˣ}
     (hnum : ¬ ℓ ∣ (a : ℚ).num.natAbs) (hden : ¬ ℓ ∣ (a : ℚ).den) : ratLocalFactor p ℓ a = 1 := by
   obtain ⟨u, hu⟩ := PadicInt.isUnit_natCast_of_coprime (p := p)
@@ -121,7 +138,8 @@ private theorem ratLocalFactor_eq_one {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : ℓ �
     multiplicity_eq_zero_of_not_dvd hden]
   simp
 
-/-- The archimedean factor of `a ∈ ℚˣ`, read in the completion `x`, is the sign of `a`. -/
+/-- The archimedean factor of $`a \in \mathbb{Q}^x`, read in the completion {lean}`x`, is the sign
+of {lean}`a`. -/
 private theorem abelianizedLocalCyclotomicCharacter_infiniteArtinAt_rat (w : InfinitePlace ℚ)
     (a : ℚˣ) (x : w.Completionˣ) (hx : (x : w.Completion) = (a : ℚ)) :
     abelianizedLocalCyclotomicCharacter p w.Completion (infiniteArtinAt w x) =
@@ -135,7 +153,8 @@ private theorem abelianizedLocalCyclotomicCharacter_infiniteArtinAt_rat (w : Inf
     rw [he]
     exact_mod_cast lt_of_le_of_ne (not_lt.1 ha) a.ne_zero
 
-/-- The local factor at a finite place of `ℚ` is the one computed in `ℚ_ℓ`. -/
+/-- The local factor at a finite place of $`\mathbb{Q}` is the one computed in
+$`\mathbb{Q}_{\mathcal{l}}`. -/
 private theorem abelianizedLocalCyclotomicCharacter_artinMap_adicCompletion_rat (ℓ : Nat.Primes)
     (a : ℚˣ) (x : (((primesEquiv (R := 𝓞 ℚ)).symm ℓ).adicCompletion ℚ)ˣ)
     (hx : (x : ((primesEquiv (R := 𝓞 ℚ)).symm ℓ).adicCompletion ℚ) = (a : ℚ)) :
@@ -151,9 +170,9 @@ private theorem abelianizedLocalCyclotomicCharacter_artinMap_adicCompletion_rat 
   refine congrArg _ (congrArg _ (Units.ext ?_))
   simp [hx]
 
-/-- **The product formula over `ℚ`**, with the finite places indexed by the primes. Only the
-primes dividing `p · a` contribute, and modulo every `p ^ n` the factors are the explicit
-cyclotomic symbols, so this is the product formula `prod_cyclotomicSymbol_of_subset`. -/
+/-- *The product formula over $`\mathbb{Q}`*, with the finite places indexed by the primes. Only the
+primes dividing $`p \cdot a` contribute, and modulo every $`p^n` the factors are the explicit
+cyclotomic symbols, so this is the product formula {name}`prod_cyclotomicSymbol_of_subset`. -/
 private theorem finprod_ratLocalFactor_mul_eq_one (a : ℚˣ) :
     (∏ᶠ ℓ : Nat.Primes, ratLocalFactor p ℓ a) * (if 0 < (a : ℚ) then 1 else -1) = 1 := by
   set T := (p * (a : ℚ).num.natAbs * (a : ℚ).den).primeFactors
@@ -199,16 +218,16 @@ end Rat
 
 variable {K : Type} [Field K] [NumberField K]
 
-/-- **The product formula for the cyclotomic characters of local Artin symbols.** For `x ∈ Kˣ`,
-the product over all places `v` of the number field `K`, finite and infinite, of the `p`-adic
-cyclotomic characters of the local Artin symbols `Art_v(x)` is `1`:
+/-- *The product formula for the cyclotomic characters of local Artin symbols.* For $`x \in K^x`,
+the product over all places $`v` of the number field {lean}`K`, finite and infinite, of the
+{lean}`p`-adic cyclotomic characters of the local Artin symbols $`\operatorname{Art}_v(x)` is $`1`:
 
-```text
+```
 ∏_v χ_p(Art_v(x)) = 1.
 ```
 
-The factors at the finite places are `1` for all but finitely many `v`
-(`hasFiniteMulSupport_abelianizedLocalCyclotomicCharacter_artinMap`). -/
+The factors at the finite places are $`1` for all but finitely many $`v`
+({name}`hasFiniteMulSupport_abelianizedLocalCyclotomicCharacter_artinMap`). -/
 theorem finprod_mul_prod_abelianizedLocalCyclotomicCharacter_artinMap_eq_one (x : Kˣ) :
     (∏ᶠ v : HeightOneSpectrum (𝓞 K), abelianizedLocalCyclotomicCharacter p (v.adicCompletion K)
         (artinMap (v.adicCompletion K) (Units.map (algebraMap K (v.adicCompletion K)) x))) *

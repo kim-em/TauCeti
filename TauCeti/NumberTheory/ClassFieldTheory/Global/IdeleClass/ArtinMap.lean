@@ -11,37 +11,56 @@ public import TauCeti.NumberTheory.ClassFieldTheory.GlobalExistence.NormLimitati
 import TauCeti.GroupTheory.Abelianization.Basic
 import TauCeti.NumberTheory.NumberField.Global.Ideles.IdentityComponent.Basic
 import TauCeti.Topology.Algebra.Group.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolute global Artin map
 
-For a number field `K`, `absoluteGlobalArtinMap` maps the idele class group `C_K` to the
-topological abelianization of the absolute Galois group. It specializes
-`ClassFormation.absoluteArtinMap` to the global class formation. Its finite restrictions
-recover `globalArtinMap` and, for abelian extensions, `ideleClassArtinMap`.
-The finite abelian layers separate the points of `G_K^ab`
-(`eq_of_forall_decompositionRestrict_eq`), so the finite restriction equation
-`decompositionRestrict_comp_absoluteGlobalArtinMap`
-(with kernel the idele-class norm group, `decompositionRestrict_absoluteGlobalArtinMap_eq_one_iff`)
-characterizes the map by `eq_absoluteGlobalArtinMap_of_forall_decompositionRestrict`.
-For a single class, `absoluteGlobalArtinMap_eq_mk_of_forall_decompositionRestrict` recognizes
-a representative coming from the absolute Galois group of an auxiliary extension field.
-`OpenSubgroup.exists_absoluteGlobalArtinMap_mem_iff` identifies open subgroup preimages with
-global norm subgroups using `ClassFormation.exists_absoluteArtinMap_mem_iff`. Its kernel corollary
-`OpenNormalSubgroup.exists_ker_mk'_comp_absoluteGlobalArtinMap_eq` and
-`isOpen_globalNormSubgroup` give `continuous_absoluteGlobalArtinMap`, and
-`ClassFormation.denseRange_absoluteArtinMap` gives `denseRange_absoluteGlobalArtinMap`. By
-continuity, `absoluteGlobalArtinMap_eq_one_of_mem_connectedComponent` shows that the map kills the
-identity component of `C_K`. In particular it kills the ideles concentrated at an infinite place
-that are positive if the place is real (`absoluteGlobalArtinMap_ofCompletion_eq_one`), so at a real
-place a negative idele has the symbol of `-1`
-(`absoluteGlobalArtinMap_ofCompletion_eq_ofCompletion_neg_one`), which has order dividing two
-(`absoluteGlobalArtinMap_ofCompletion_neg_one_sq`).
+For a number field $`K`,
+{forward (full := TauCeti.ClassFieldTheory.absoluteGlobalArtinMap)}`absoluteGlobalArtinMap` maps the
+idele class group $`C_K` to the topological abelianization of the absolute Galois group. It
+specializes
+{name (full := TauCeti.ClassFieldTheory.ClassFormation.absoluteArtinMap)}`ClassFormation.absoluteArtinMap`
+to the global class formation. Its finite restrictions recover
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`globalArtinMap` and, for abelian extensions,
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`ideleClassArtinMap`. The finite abelian layers
+separate the points of $`G_K^{ab}`
+({name (full := TauCeti.ClassFieldTheory.eq_of_forall_decompositionRestrict_eq)}`eq_of_forall_decompositionRestrict_eq`),
+so the finite restriction equation
+{forward (full := TauCeti.ClassFieldTheory.decompositionRestrict_comp_absoluteGlobalArtinMap)}`decompositionRestrict_comp_absoluteGlobalArtinMap`
+(with kernel the idele-class norm group,
+{forward (full := TauCeti.ClassFieldTheory.decompositionRestrict_absoluteGlobalArtinMap_eq_one_iff)}`decompositionRestrict_absoluteGlobalArtinMap_eq_one_iff`)
+characterizes the map by
+{forward (full := TauCeti.ClassFieldTheory.eq_absoluteGlobalArtinMap_of_forall_decompositionRestrict)}`eq_absoluteGlobalArtinMap_of_forall_decompositionRestrict`.
+For a single class,
+{forward (full := TauCeti.ClassFieldTheory.absoluteGlobalArtinMap_eq_mk_of_forall_decompositionRestrict)}`absoluteGlobalArtinMap_eq_mk_of_forall_decompositionRestrict`
+recognizes a representative coming from the absolute Galois group of an auxiliary extension field.
+{forward}`OpenSubgroup.exists_absoluteGlobalArtinMap_mem_iff` identifies open subgroup preimages
+with global norm subgroups using
+{name (full := TauCeti.ClassFieldTheory.ClassFormation.exists_absoluteArtinMap_mem_iff)}`ClassFormation.exists_absoluteArtinMap_mem_iff`.
+Its kernel corollary {forward}`OpenNormalSubgroup.exists_ker_mk'_comp_absoluteGlobalArtinMap_eq` and
+{name (full := TauCeti.ClassFieldTheory.isOpen_globalNormSubgroup)}`isOpen_globalNormSubgroup` give
+{forward (full := TauCeti.ClassFieldTheory.continuous_absoluteGlobalArtinMap)}`continuous_absoluteGlobalArtinMap`,
+and
+{name (full := TauCeti.ClassFieldTheory.ClassFormation.denseRange_absoluteArtinMap)}`ClassFormation.denseRange_absoluteArtinMap`
+gives
+{forward (full := TauCeti.ClassFieldTheory.denseRange_absoluteGlobalArtinMap)}`denseRange_absoluteGlobalArtinMap`.
+By continuity,
+{forward (full := TauCeti.ClassFieldTheory.absoluteGlobalArtinMap_eq_one_of_mem_connectedComponent)}`absoluteGlobalArtinMap_eq_one_of_mem_connectedComponent`
+shows that the map kills the identity component of $`C_K`. In particular it kills the ideles
+concentrated at an infinite place that are positive if the place is real
+({forward (full := TauCeti.ClassFieldTheory.absoluteGlobalArtinMap_ofCompletion_eq_one)}`absoluteGlobalArtinMap_ofCompletion_eq_one`),
+so at a real place a negative idele has the symbol of $`-1`
+({forward (full := TauCeti.ClassFieldTheory.absoluteGlobalArtinMap_ofCompletion_eq_ofCompletion_neg_one)}`absoluteGlobalArtinMap_ofCompletion_eq_ofCompletion_neg_one`),
+which has order dividing two
+({forward (full := TauCeti.ClassFieldTheory.absoluteGlobalArtinMap_ofCompletion_neg_one_sq)}`absoluteGlobalArtinMap_ofCompletion_neg_one_sq`).
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V, §5.
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, §2.4.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V, §5.
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, §2.4.
 -/
 
 public noncomputable section
@@ -50,7 +69,7 @@ open NumberField
 
 namespace TauCeti.ClassFieldTheory
 
-/-- The absolute global Artin map `C_K → G_K^ab` of a number field, obtained from the inverse
+/-- The absolute global Artin map $`C_K \to G_K^{ab}` of a number field, obtained from the inverse
 limit of finite Artin maps in the global class formation. The simplification rules act on
 finite restriction and on transport to the separable-closure model, leaving the bare
 symbol intact. -/
@@ -61,7 +80,7 @@ def absoluteGlobalArtinMap (K : Type) [Field K] [NumberField K] :
       ((globalClassFormation K).absoluteArtinMap.comp (globalGroundEquiv K).toAddMonoidHom))
 
 /-- The absolute global Artin symbol is the symbol of the global class formation, transported
-from the separable closure to Mathlib's algebraic closure. This is not `@[simp]`:
+from the separable closure to Mathlib's algebraic closure. This is not {attr}`@[simp]`:
 unfolding the bare symbol would prevent rules for the restricted symbol from matching. -/
 theorem absoluteGlobalArtinMap_apply (K : Type) [Field K] [NumberField K]
     (c : IdeleClassGroup (𝓞 K) K) :
@@ -73,7 +92,7 @@ theorem absoluteGlobalArtinMap_apply (K : Type) [Field K] [NumberField K]
     AddMonoidHom.comp_apply, AddEquiv.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass,
     MonoidHom.coe_ofClass, ContinuousMulEquiv.coe_toMulEquiv]
 
-/-- On the separable-closure model of `G_K^ab`, the absolute global Artin symbol is the
+/-- On the separable-closure model of $`G_K^{ab}`, the absolute global Artin symbol is the
 symbol of the global class formation. -/
 @[simp↓]
 theorem topologicalAbelianizationCongr_absoluteGlobalArtinMap (K : Type) [Field K] [NumberField K]
@@ -84,8 +103,8 @@ theorem topologicalAbelianizationCongr_absoluteGlobalArtinMap (K : Type) [Field 
   rw [absoluteGlobalArtinMap_apply, ← ContinuousMulEquiv.topologicalAbelianizationCongr_symm,
     ContinuousMulEquiv.apply_symm_apply]
 
-/-- The preimage of any open subgroup of `G_K^ab` is the norm subgroup of a finite abelian
-layer, obtained by global norm limitation. This is not `@[simp]`: it chooses a layer,
+/-- The preimage of any open subgroup of $`G_K^{ab}` is the norm subgroup of a finite abelian
+layer, obtained by global norm limitation. This is not {attr}`@[simp]`: it chooses a layer,
 rather than rewriting a membership test. -/
 theorem _root_.OpenSubgroup.exists_absoluteGlobalArtinMap_mem_iff {K : Type}
     [Field K] [NumberField K] (U : OpenSubgroup (Field.absoluteGaloisGroupAbelianization K)) :
@@ -100,7 +119,7 @@ theorem _root_.OpenSubgroup.exists_absoluteGlobalArtinMap_mem_iff {K : Type}
   refine Iff.trans ?_ ((hV (globalGroundEquiv K (.ofMul c))).trans mem_globalNormSubgroup_iff.symm)
   rw [OpenSubgroup.mem_comap, MonoidHom.coe_ofClass, absoluteGlobalArtinMap_apply]
 
-/-- The kernel of the absolute global Artin map modulo an open normal subgroup of `G_K^ab`
+/-- The kernel of the absolute global Artin map modulo an open normal subgroup of $`G_K^{ab}`
 is the norm subgroup of a finite abelian layer. -/
 theorem _root_.OpenNormalSubgroup.exists_ker_mk'_comp_absoluteGlobalArtinMap_eq {K : Type}
     [Field K] [NumberField K] (U : OpenNormalSubgroup (Field.absoluteGaloisGroupAbelianization K)) :
@@ -124,7 +143,7 @@ theorem continuous_absoluteGlobalArtinMap : Continuous (absoluteGlobalArtinMap K
   simpa only [f, MonoidHom.coe_comp, Function.comp_def, QuotientGroup.mk'_apply] using
     f.continuous_of_isOpen_ker hopen
 
-/-- The absolute global Artin map of a number field has dense image in `G_K^ab`. -/
+/-- The absolute global Artin map of a number field has dense image in $`G_K^{ab}`. -/
 theorem denseRange_absoluteGlobalArtinMap : DenseRange (absoluteGlobalArtinMap K) := by
   let A := (globalClassFormation K).absoluteArtinMap
   let g : IdeleClassGroup (𝓞 K) K → _ := fun c ↦ globalGroundEquiv K (.ofMul c)
@@ -141,7 +160,7 @@ theorem denseRange_absoluteGlobalArtinMap : DenseRange (absoluteGlobalArtinMap K
   exact φ.surjective.denseRange.comp
     (Additive.toMul.surjective.denseRange.comp hAg continuous_toMul) φ.continuous
 
-/-- The absolute global Artin map kills the connected component of the identity of `C_K`. -/
+/-- The absolute global Artin map kills the connected component of the identity of $`C_K`. -/
 theorem absoluteGlobalArtinMap_eq_one_of_mem_connectedComponent {c : IdeleClassGroup (𝓞 K) K}
     (hc : c ∈ connectedComponent (1 : IdeleClassGroup (𝓞 K) K)) :
     absoluteGlobalArtinMap K c = 1 := by
@@ -166,13 +185,13 @@ theorem absoluteGlobalArtinMap_ofCompletion_eq_one (w : InfinitePlace K) (u : w.
     Subgroup.map_connectedComponentOfOne_le (f := QuotientGroup.mk' _) QuotientGroup.continuous_mk
       ⟨_, TauCeti.GlobalNumberFields.ofCompletion_mem_connectedComponentOfOne w u hu, rfl⟩
 
-/-- The absolute global Artin symbol of `-1` at an infinite place has order dividing two. -/
+/-- The absolute global Artin symbol of $`-1` at an infinite place has order dividing two. -/
 theorem absoluteGlobalArtinMap_ofCompletion_neg_one_sq (w : InfinitePlace K) :
     absoluteGlobalArtinMap K (IdeleClassGroup.ofCompletion (𝓞 K) K w (-1)) ^ 2 = 1 := by
   rw [← map_pow, ← map_pow, neg_one_sq, map_one, map_one]
 
 /-- At a real place, the absolute global Artin symbol of a negative idele concentrated there is
-the symbol of `-1`. -/
+the symbol of $`-1`. -/
 theorem absoluteGlobalArtinMap_ofCompletion_eq_ofCompletion_neg_one {w : InfinitePlace K}
     (hw : w.IsReal) (u : w.Completionˣ) (hu : Completion.extensionEmbeddingOfIsReal hw u < 0) :
     absoluteGlobalArtinMap K (IdeleClassGroup.ofCompletion (𝓞 K) K w u) =
@@ -209,7 +228,7 @@ theorem decompositionRestrict_comp_absoluteGlobalArtinMap [IsGalois K L]
   rw [ClassFormation.abelianizationRestrict_absoluteArtinMap]
 
 /-- The bundled finite restriction of the absolute global Artin map, written with the
-canonical choice `IsSepClosed.lift` of embedding so that it can be used by `simp`. -/
+canonical choice {name}`IsSepClosed.lift` of embedding so that it can be used by {tactic}`simp`. -/
 @[simp]
 theorem decompositionRestrict_comp_absoluteGlobalArtinMap_lift [IsGalois K L] :
     (MonoidHom.toAdditive (decompositionRestrict K K L)).comp
@@ -217,7 +236,7 @@ theorem decompositionRestrict_comp_absoluteGlobalArtinMap_lift [IsGalois K L] :
   decompositionRestrict_comp_absoluteGlobalArtinMap K L IsSepClosed.lift
 
 /-- On an idele class, finite restriction of the absolute global Artin symbol gives the
-finite global Artin symbol for the canonical embedding `IsSepClosed.lift`. -/
+finite global Artin symbol for the canonical embedding {name}`IsSepClosed.lift`. -/
 @[simp]
 theorem decompositionRestrict_absoluteGlobalArtinMap_apply [IsGalois K L]
     (c : IdeleClassGroup (𝓞 K) K) :
@@ -227,9 +246,9 @@ theorem decompositionRestrict_absoluteGlobalArtinMap_apply [IsGalois K L]
     congrArg Additive.toMul
       (DFunLike.congr_fun (decompositionRestrict_comp_absoluteGlobalArtinMap_lift K L) (.ofMul c))
 
-/-- **The kernel of a finite restriction of the absolute global Artin map**: restricted to a finite
-normal (hence Galois) extension `L/K`, the absolute global Artin symbol of `c ∈ C_K` is trivial
-exactly when `c` is a norm from `C_L`. -/
+/-- *The kernel of a finite restriction of the absolute global Artin map*: restricted to a finite
+normal (hence Galois) extension $`L/K`, the absolute global Artin symbol of $`c \in C_K` is trivial
+exactly when {lean}`c` is a norm from $`C_L`. -/
 theorem decompositionRestrict_absoluteGlobalArtinMap_eq_one_iff [Normal K L]
     (c : IdeleClassGroup (𝓞 K) K) :
     decompositionRestrict K K L (absoluteGlobalArtinMap K c) = 1 ↔
@@ -252,8 +271,9 @@ theorem globalArtinMap_eq_of_mk_eq_absoluteGlobalArtinMap [IsGalois K L]
   simp only [AddMonoidHom.comp_apply, MonoidHom.toAdditive_apply_apply, toMul_ofMul, ← hg,
     decompositionRestrict_mk_eq_restrictNormalHom_separableClosure ι]
 
-/-- If `g` represents the absolute global Artin symbol of the idele class `c`, restricting
-`g` along `ι` to the finite abelian extension `L/K` gives the Artin symbol in `Gal(L/K)`. -/
+/-- If {lean}`g` represents the absolute global Artin symbol of the idele class {lean}`c`,
+restricting {lean}`g` along {lean}`ι` to the finite abelian extension $`L/K` gives the Artin symbol
+in $`\operatorname{Gal}(L/K)`. -/
 theorem ideleClassArtinMap_eq_of_mk_eq_absoluteGlobalArtinMap [IsAbelianGalois K L]
     (ι : L →ₐ[K] SeparableClosure K) {c : IdeleClassGroup (𝓞 K) K} {g : Field.absoluteGaloisGroup K}
     (hg : (g : Field.absoluteGaloisGroupAbelianization K) = absoluteGlobalArtinMap K c) :
@@ -264,7 +284,7 @@ theorem ideleClassArtinMap_eq_of_mk_eq_absoluteGlobalArtinMap [IsAbelianGalois K
 
 end Finite
 
-/-- A homomorphism from `C_K` to `G_K^ab` is the absolute global Artin map if its restriction
+/-- A homomorphism from $`C_K` to $`G_K^{ab}` is the absolute global Artin map if its restriction
 to every finite abelian extension agrees with the finite global Artin map. -/
 theorem eq_absoluteGlobalArtinMap_of_forall_decompositionRestrict
     {φ : IdeleClassGroup (𝓞 K) K →* Field.absoluteGaloisGroupAbelianization K}

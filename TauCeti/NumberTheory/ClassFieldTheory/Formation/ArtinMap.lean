@@ -15,97 +15,129 @@ import TauCeti.CategoryTheory.Monoidal.Braided.Basic
 import TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Inflation
 import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Character
 import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.GradedComm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abstract Artin map of a class formation
 
-Let `V ◁ U` be a finite normal layer of a class formation with coefficient module `A`, and let
-`Γ = U ⧸ V`. In degree `r = -2`, Tate's theorem for the class formation
-(`ClassFormation.tateIso`) is cup product with the fundamental class,
-`H^{-2}(Γ, ℤ) ≃ H^0(Γ, A^V)`. Reading both sides through the low-degree identifications
-`H^{-2}(Γ, ℤ) ≃ Γ^ab` (`NormalLayer.tateHMinusTwoEquivAbelianization`) and
-`H^0(Γ, A^V) ≃ A^U / N_{U/V}(A^V)` (`NormalLayer.tateHZeroEquivNormQuotient`) gives the
-**Nakayama map** `Γ^ab ≃ A^U / N_{U/V}(A^V)`. The **Artin reciprocity isomorphism** is its inverse,
-and the **Artin map** of the layer is the composite `A^U → A^U / N_{U/V}(A^V) ≃ Γ^ab`.
+Let $`V \triangleleft U` be a finite normal layer of a class formation with coefficient module $`A`,
+and let $`\Gamma = U / V`. In degree $`r = -2`, Tate's theorem for the class formation
+({name (full := TauCeti.ClassFieldTheory.ClassFormation.tateIso)}`ClassFormation.tateIso`) is cup
+product with the fundamental class, $`H^{-2}(\Gamma, \mathbb{Z}) \simeq H^0(\Gamma, A^V)`. Reading
+both sides through the low-degree identifications
+$`H^{-2}(\Gamma, \mathbb{Z}) \simeq \Gamma^{\mathrm{ab}}`
+({name (full := TauCeti.ClassFieldTheory.NormalLayer.tateHMinusTwoEquivAbelianization)}`NormalLayer.tateHMinusTwoEquivAbelianization`)
+and $`H^0(\Gamma, A^V) \simeq A^U / N_{U/V}(A^V)`
+({name (full := TauCeti.ClassFieldTheory.NormalLayer.tateHZeroEquivNormQuotient)}`NormalLayer.tateHZeroEquivNormQuotient`)
+gives the *Nakayama map* $`\Gamma^{\mathrm{ab}} \simeq A^U / N_{U/V}(A^V)`. The *Artin reciprocity
+isomorphism* is its inverse, and the *Artin map* of the layer is the composite
+$`A^U \to A^U / N_{U/V}(A^V) \simeq \Gamma^{\mathrm{ab}}`.
 
-All three are ordinary definitions with bodies: Artin reciprocity `artinEquiv` is by definition
+All three are ordinary definitions with bodies: Artin reciprocity
+{forward (full := TauCeti.ClassFieldTheory.ClassFormation.artinEquiv)}`artinEquiv` is by definition
 the inverse of cup product with the fundamental class read through the two low-degree
 identifications, not an arbitrary isomorphism between two groups of the same order, and the Artin
-map `artinMap` is its composite with `NormalLayer.normQuotientMk`; this fixes the direction once
-for every downstream use. The characterizing property
-(`ClassFormation.cupFundamentalClass_artinMap`, `ClassFormation.artinMap_eq_iff`) is that the
-Artin symbol `σ = artinMap a` of `a ∈ A^U` is the unique `σ ∈ Γ^ab` whose degree `-2` class cups
-with the fundamental class to the zero-dimensional Tate class of `a`.
+map {forward (full := TauCeti.ClassFieldTheory.ClassFormation.artinMap)}`artinMap` is its composite
+with
+{name (full := TauCeti.ClassFieldTheory.NormalLayer.normQuotientMk)}`NormalLayer.normQuotientMk`;
+this fixes the direction once for every downstream use. The characterizing property
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.cupFundamentalClass_artinMap)}`ClassFormation.cupFundamentalClass_artinMap`,
+{forward (full := TauCeti.ClassFieldTheory.ClassFormation.artinMap_eq_iff)}`ClassFormation.artinMap_eq_iff`)
+is that the Artin symbol $`\sigma = \operatorname{artinMap}(a)` of $`a \in A^U` is the unique
+$`\sigma \in \Gamma^{\mathrm{ab}}` whose degree $`-2` class cups with the fundamental class to the
+zero-dimensional Tate class of $`a`.
 
-The consequences recorded here are the ones that need nothing beyond the isomorphism: the kernel
-of the Artin map is exactly the norm subgroup (`ClassFormation.ker_artinMap`), the Artin map is
-surjective (`ClassFormation.surjective_artinMap`), the norm quotient has as many elements as `Γ^ab`
-(`ClassFormation.natCard_normQuotient_eq_natCard_abelianization`), and the Artin symbol of `a`
-generates `Γ^ab` exactly when the class of `a` generates the norm quotient
-(`ClassFormation.isGenerator_artinMap_iff`).
+The consequences recorded here are the ones that need nothing beyond the isomorphism: the kernel of
+the Artin map is exactly the norm subgroup
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.ker_artinMap)}`ClassFormation.ker_artinMap`),
+the Artin map is surjective
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.surjective_artinMap)}`ClassFormation.surjective_artinMap`),
+the norm quotient has as many elements as $`\Gamma^{\mathrm{ab}}`
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.natCard_normQuotient_eq_natCard_abelianization)}`ClassFormation.natCard_normQuotient_eq_natCard_abelianization`),
+and the Artin symbol of $`a` generates $`\Gamma^{\mathrm{ab}}` exactly when the class of $`a`
+generates the norm quotient
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.isGenerator_artinMap_iff)}`ClassFormation.isGenerator_artinMap_iff`).
 
-Conjugation by an element `g` of the ambient group carries the layer to `gVg⁻¹ ◁ gUg⁻¹`. Since
-Tate's isomorphism commutes with conjugation (`ClassFormation.tateIso_conj`), so do the Nakayama
-map and Artin reciprocity, and the Artin map is equivariant: the Artin symbol of `g · a` for the
-conjugate layer is the conjugate of the Artin symbol of `a` (`ClassFormation.artinMap_conj`).
+Conjugation by an element $`g` of the ambient group carries the layer to
+$`gVg^{-1} \triangleleft gUg^{-1}`. Since Tate's isomorphism commutes with conjugation
+({name (full := TauCeti.ClassFieldTheory.ClassFormation.tateIso_conj)}`ClassFormation.tateIso_conj`),
+so do the Nakayama map and Artin reciprocity, and the Artin map is equivariant: the Artin symbol of
+$`g \cdot a` for the conjugate layer is the conjugate of the Artin symbol of $`a`
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.artinMap_conj)}`ClassFormation.artinMap_conj`).
 
-Raising the ground field from `F` to an intermediate field `E` of a layer `K/F` includes the ground
-level `A^U` into `A^{U'}` and restricts Tate cohomology. Since Tate's isomorphism commutes with
-restriction (`ClassFormation.tateIso_res`), restriction in degree `-2` is the transfer
-`Gal(K/F)^ab → Gal(K/E)^ab` and restriction in degree `0` is the ground-level inclusion, the Artin
-symbol of `a ∈ A^U` over `E` is the transfer of its Artin symbol over `F`
-(`ClassFormation.artinMap_groundInclusion`). Dually, since Tate's isomorphism commutes with
-corestriction (`ClassFormation.tateIso_cor`), corestriction in degree `-2` is induced by the
-inclusion `Gal(K/E) → Gal(K/F)` and corestriction in degree `0` is the ground-level norm
-`N_{E/F}`, the Artin symbol over `F` of the norm of `b ∈ A^{U'}` is the image of its Artin symbol
-over `E` (`ClassFormation.artinMap_groundNorm`).
+Raising the ground field from $`F` to an intermediate field $`E` of a layer $`K/F` includes the
+ground level $`A^U` into $`A^{U'}` and restricts Tate cohomology. Since Tate's isomorphism commutes
+with restriction
+({name (full := TauCeti.ClassFieldTheory.ClassFormation.tateIso_res)}`ClassFormation.tateIso_res`),
+restriction in degree $`-2` is the transfer
+$`\operatorname{Gal}(K/F)^{\mathrm{ab}} \to \operatorname{Gal}(K/E)^{\mathrm{ab}}` and restriction
+in degree $`0` is the ground-level inclusion, the Artin symbol of $`a \in A^U` over $`E` is the
+transfer of its Artin symbol over $`F`
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.artinMap_groundInclusion)}`ClassFormation.artinMap_groundInclusion`).
+Dually, since Tate's isomorphism commutes with corestriction
+({name (full := TauCeti.ClassFieldTheory.ClassFormation.tateIso_cor)}`ClassFormation.tateIso_cor`),
+corestriction in degree $`-2` is induced by the inclusion
+$`\operatorname{Gal}(K/E) \to \operatorname{Gal}(K/F)` and corestriction in degree $`0` is the
+ground-level norm $`N_{E/F}`, the Artin symbol over $`F` of the norm of $`b \in A^{U'}` is the image
+of its Artin symbol over $`E`
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.artinMap_groundNorm)}`ClassFormation.artinMap_groundNorm`).
 
-For a character `χ : Γ^ab → ℚ/ℤ` with connecting class `δχ ∈ H^2(Γ, ℤ)`, the Artin map satisfies
-the character formula `χ(artinMap a) = inv(a₀ ∪ δχ)` (`ClassFormation.character_artinMap`), and
-since characters separate the points of `Γ^ab` it is the only homomorphism that does
-(`ClassFormation.eq_artinMap_of_character`). The formula fixes the sign of the degree `-2`
-identification: with the opposite sign the same construction would give the inverse of the
-classical reciprocity map.
+For a character $`\chi : \Gamma^{\mathrm{ab}} \to \mathbb{Q}/\mathbb{Z}` with connecting class
+$`\delta\chi \in H^2(\Gamma, \mathbb{Z})`, the Artin map satisfies the character formula
+$`\chi(\operatorname{artinMap}(a)) = \operatorname{inv}(a_0 \cup \delta\chi)`
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.character_artinMap)}`ClassFormation.character_artinMap`),
+and since characters separate the points of $`\Gamma^{\mathrm{ab}}` it is the only homomorphism that
+does
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.eq_artinMap_of_character)}`ClassFormation.eq_artinMap_of_character`).
+The formula fixes the sign of the degree $`-2` identification: with the opposite sign the same
+construction would give the inverse of the classical reciprocity map.
 
-Refining the top field from `K` to `L` gives a quotient
-`Gal(L/F)^ab → Gal(K/F)^ab`. Compatibility of the character cup pairing with inflation, together
-with the character formula, shows that the Artin symbol for `K/F` is the image of the
-Artin symbol for `L/F` (`ClassFormation.artinMap_quotient`).
+Refining the top field from $`K` to $`L` gives a quotient
+$`\operatorname{Gal}(L/F)^{\mathrm{ab}} \to \operatorname{Gal}(K/F)^{\mathrm{ab}}`. Compatibility of
+the character cup pairing with inflation, together with the character formula, shows that the Artin
+symbol for $`K/F` is the image of the Artin symbol for $`L/F`
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.artinMap_quotient)}`ClassFormation.artinMap_quotient`).
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.ClassFormation.nakayamaNegTwo`: the Nakayama map
-  `Γ^ab ≃ A^U / N_{U/V}(A^V)`.
-* `TauCeti.ClassFieldTheory.ClassFormation.artinEquiv`: Artin reciprocity
-  `A^U / N_{U/V}(A^V) ≃ Γ^ab`, the inverse of the Nakayama map.
-* `TauCeti.ClassFieldTheory.ClassFormation.artinMap`: the Artin map `A^U → Γ^ab` of a layer.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.nakayamaNegTwo`: the Nakayama map
+  $`\Gamma^{\mathrm{ab}} \simeq A^U / N_{U/V}(A^V)`.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.artinEquiv`: Artin reciprocity
+  $`A^U / N_{U/V}(A^V) \simeq \Gamma^{\mathrm{ab}}`, the inverse of the Nakayama map.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.artinMap`: the Artin map
+  $`A^U \to \Gamma^{\mathrm{ab}}` of a layer.
 
 ## Main statements
 
-* `TauCeti.ClassFieldTheory.ClassFormation.cupFundamentalClass_artinMap`,
-  `TauCeti.ClassFieldTheory.ClassFormation.artinMap_eq_iff`: the Artin symbol of `a` is the unique
-  element of `Γ^ab` which cups with the fundamental class to the zero-dimensional class of `a`.
-* `TauCeti.ClassFieldTheory.ClassFormation.ker_artinMap`,
-  `TauCeti.ClassFieldTheory.ClassFormation.artinMap_eq_zero_iff`: the kernel of the Artin map is
-  the norm subgroup.
-* `TauCeti.ClassFieldTheory.ClassFormation.surjective_artinMap`: the Artin map is surjective.
-* `TauCeti.ClassFieldTheory.ClassFormation.artinMap_conj`: the Artin map commutes with conjugation.
-* `TauCeti.ClassFieldTheory.ClassFormation.artinMap_groundInclusion`: inclusion of ground levels
-  corresponds to the transfer of abelianized Galois groups.
-* `TauCeti.ClassFieldTheory.ClassFormation.artinMap_groundNorm`: the norm between ground levels
-  corresponds to the map of abelianized Galois groups induced by inclusion.
-* `TauCeti.ClassFieldTheory.ClassFormation.character_artinMap`: the character formula
-  `χ (artinMap a) = inv (a₀ ∪ δχ)` for the Artin map.
-* `TauCeti.ClassFieldTheory.ClassFormation.eq_artinMap_of_character`: the Artin map is the only
-  homomorphism satisfying the character formula.
-* `TauCeti.ClassFieldTheory.ClassFormation.artinMap_quotient`: refinement of the top field
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.cupFundamentalClass_artinMap`,
+  {forward}`TauCeti.ClassFieldTheory.ClassFormation.artinMap_eq_iff`: the Artin symbol of $`a` is
+  the unique element of $`\Gamma^{\mathrm{ab}}` which cups with the fundamental class to the
+  zero-dimensional class of $`a`.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.ker_artinMap`,
+  {forward}`TauCeti.ClassFieldTheory.ClassFormation.artinMap_eq_zero_iff`: the kernel of the Artin
+  map is the norm subgroup.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.surjective_artinMap`: the Artin map is
+  surjective.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.artinMap_conj`: the Artin map commutes with
+  conjugation.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.artinMap_groundInclusion`: inclusion of ground
+  levels corresponds to the transfer of abelianized Galois groups.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.artinMap_groundNorm`: the norm between ground
+  levels corresponds to the map of abelianized Galois groups induced by inclusion.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.character_artinMap`: the character formula
+  $`\chi(\operatorname{artinMap}(a)) = \operatorname{inv}(a_0 \cup \delta\chi)` for the Artin map.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.eq_artinMap_of_character`: the Artin map is the
+  only homomorphism satisfying the character formula.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.artinMap_quotient`: refinement of the top field
   corresponds to the quotient map of abelianized Galois groups.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§4–5.
-* J.-P. Serre, *Local Fields*, Chapter XI, §3.
-* J. Neukirch, *Class Field Theory*, Chapter III, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§4–5.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3.
+* J. Neukirch, _Class Field Theory_, Chapter III, §5.
 -/
 
 public noncomputable section
@@ -117,30 +149,32 @@ namespace TauCeti.ClassFieldTheory.ClassFormation
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [TotallyDisconnectedSpace G] {F : Formation G} (cf : ClassFormation F) (L : NormalLayer G)
 
-/-- The **Nakayama map** `Γ^ab ≃ A^U / N_{U/V}(A^V)` of a finite normal layer of a class
-formation: Tate's theorem in degree `-2`, cup product with the fundamental class, read through the
-layer's sign-normalized identification of `H^{-2}(Γ, ℤ)` with `Γ^ab` (the negative of the generic
-one, so that the Artin map satisfies the character formula) and the canonical identification of
-`H^0(Γ, A^V)` with the norm quotient. The codomain `L.TateH F (-2 + 2)` of `cf.tateIso L (-2)`
-is `L.TateH F 0` because `-2 + 2` reduces to `0`. -/
+/-- The *Nakayama map* $`\Gamma^{\mathrm{ab}} \simeq A^U / N_{U/V}(A^V)` of a finite normal layer of
+a class formation: Tate's theorem in degree $`-2`, cup product with the fundamental class, read
+through the layer's sign-normalized identification of $`H^{-2}(\Gamma, \mathbb{Z})` with
+$`\Gamma^{\mathrm{ab}}` (the negative of the generic one, so that the Artin map satisfies the
+character formula) and the canonical identification of $`H^0(\Gamma, A^V)` with the norm quotient.
+The codomain {lean}`L.TateH F (-2 + 2)` of {lean}`cf.tateIso L (-2)` is {lean}`L.TateH F 0` because
+$`-2 + 2` reduces to $`0`. -/
 def nakayamaNegTwo : Additive (Group.Abelianization L.Gal) ≃+ L.NormQuotient F :=
   L.tateHMinusTwoEquivAbelianization.symm.trans
     ((cf.tateIso L (-2)).trans (L.tateHZeroEquivNormQuotient F))
 
-/-- The Nakayama map sends `σ ∈ Γ^ab` to the class in the norm quotient of the cup product of the
-degree `-2` class of `σ` with the fundamental class. -/
+/-- The Nakayama map sends $`\sigma \in \Gamma^{\mathrm{ab}}` to the class in the norm quotient of
+the cup product of the degree $`-2` class of {lean}`σ` with the fundamental class. -/
 theorem nakayamaNegTwo_apply (σ : Additive (Group.Abelianization L.Gal)) :
     cf.nakayamaNegTwo L σ = L.tateHZeroEquivNormQuotient F
       (cf.cupFundamentalClass L (-2) (L.tateHMinusTwoEquivAbelianization.symm σ)) := by
   rw [nakayamaNegTwo, AddEquiv.trans_apply, AddEquiv.trans_apply, tateIso_apply]
 
-/-- **Artin reciprocity** for a finite normal layer of a class formation,
-`A^U / N_{U/V}(A^V) ≃ Γ^ab`. It is, by definition, the inverse of the Nakayama map. -/
+/-- *Artin reciprocity* for a finite normal layer of a class formation,
+$`A^U / N_{U/V}(A^V) \simeq \Gamma^{\mathrm{ab}}`. It is, by definition, the inverse of the Nakayama
+map. -/
 def artinEquiv : L.NormQuotient F ≃+ Additive (Group.Abelianization L.Gal) :=
   (cf.nakayamaNegTwo L).symm
 
 /-- Artin reciprocity is the inverse of the cup product with the fundamental class in degree
-`-2`, read through the two low-degree identifications. -/
+$`-2`, read through the two low-degree identifications. -/
 theorem artinEquiv_eq_tateIso :
     cf.artinEquiv L =
       (L.tateHMinusTwoEquivAbelianization.symm.trans
@@ -164,8 +198,8 @@ theorem nakayamaNegTwo_artinEquiv (x : L.NormQuotient F) :
     cf.nakayamaNegTwo L (cf.artinEquiv L x) = x :=
   (cf.nakayamaNegTwo L).apply_symm_apply x
 
-/-- The **Artin map** `A^U → Γ^ab` of a finite normal layer of a class formation: the class of an
-element of the ground level in the norm quotient, followed by Artin reciprocity. -/
+/-- The *Artin map* $`A^U \to \Gamma^{\mathrm{ab}}` of a finite normal layer of a class formation:
+the class of an element of the ground level in the norm quotient, followed by Artin reciprocity. -/
 def artinMap : F.level L.ground →+ Additive (Group.Abelianization L.Gal) :=
   (cf.artinEquiv L).toAddMonoidHom.comp (L.normQuotientMk F).toAddMonoidHom
 
@@ -174,14 +208,14 @@ theorem artinMap_apply (a : F.level L.ground) :
     cf.artinMap L a = cf.artinEquiv L (L.normQuotientMk F a) :=
   (rfl)
 
-/-- The Nakayama map sends the Artin symbol of `a` to the class of `a` modulo norms. -/
+/-- The Nakayama map sends the Artin symbol of {lean}`a` to the class of {lean}`a` modulo norms. -/
 @[simp]
 theorem nakayamaNegTwo_artinMap (a : F.level L.ground) :
     cf.nakayamaNegTwo L (cf.artinMap L a) = L.normQuotientMk F a := by
   rw [artinMap_apply, nakayamaNegTwo_artinEquiv]
 
-/-- **The defining property of the Artin symbol**: the degree `-2` class of `artinMap a`, cupped
-with the fundamental class, is the zero-dimensional Tate class of `a`. -/
+/-- *The defining property of the Artin symbol*: the degree $`-2` class of {lean}`cf.artinMap L a`,
+cupped with the fundamental class, is the zero-dimensional Tate class of {lean}`a`. -/
 theorem cupFundamentalClass_artinMap (a : F.level L.ground) :
     cf.cupFundamentalClass L (-2) (L.tateHMinusTwoEquivAbelianization.symm (cf.artinMap L a)) =
       L.zeroTateClass F a := by
@@ -189,8 +223,9 @@ theorem cupFundamentalClass_artinMap (a : F.level L.ground) :
   rw [← nakayamaNegTwo_apply, nakayamaNegTwo_artinMap,
     NormalLayer.tateHZeroEquivNormQuotient_zeroTateClass]
 
-/-- **Characterization of the Artin symbol**: `artinMap a = σ` exactly when the degree `-2` class
-of `σ`, cupped with the fundamental class, is the zero-dimensional Tate class of `a`. -/
+/-- *Characterization of the Artin symbol*: {lean}`cf.artinMap L a = σ` exactly when the degree
+$`-2` class of {lean}`σ`, cupped with the fundamental class, is the zero-dimensional Tate class of
+{lean}`a`. -/
 theorem artinMap_eq_iff (a : F.level L.ground) (σ : Additive (Group.Abelianization L.Gal)) :
     cf.artinMap L a = σ ↔
       cf.cupFundamentalClass L (-2) (L.tateHMinusTwoEquivAbelianization.symm σ) =
@@ -199,19 +234,19 @@ theorem artinMap_eq_iff (a : F.level L.ground) (σ : Additive (Group.Abelianizat
     (cf.tateIso L (-2)).injective.eq_iff, L.tateHMinusTwoEquivAbelianization.symm.injective.eq_iff,
     eq_comm]
 
-/-- The Artin symbol of `a` vanishes exactly when `a` is a norm. -/
+/-- The Artin symbol of {lean}`a` vanishes exactly when {lean}`a` is a norm. -/
 @[simp]
 theorem artinMap_eq_zero_iff (a : F.level L.ground) :
     cf.artinMap L a = 0 ↔ a ∈ L.normSubgroup F := by
   rw [artinMap_apply, AddEquiv.map_eq_zero_iff, NormalLayer.normQuotientMk_apply,
     Submodule.Quotient.mk_eq_zero]
 
-/-- **The kernel of the Artin map is the norm subgroup** `N_{U/V}(A^V)`. -/
+/-- *The kernel of the Artin map is the norm subgroup* $`N_{U/V}(A^V)`. -/
 theorem ker_artinMap : (cf.artinMap L).ker = (L.normSubgroup F).toAddSubgroup := by
   ext a
   exact cf.artinMap_eq_zero_iff L a
 
-/-- **The Artin map is surjective** onto the abelianized Galois group of the layer. -/
+/-- *The Artin map is surjective* onto the abelianized Galois group of the layer. -/
 theorem surjective_artinMap : Function.Surjective (cf.artinMap L) := by
   intro σ
   obtain ⟨x, rfl⟩ := (cf.artinEquiv L).surjective σ
@@ -219,14 +254,14 @@ theorem surjective_artinMap : Function.Surjective (cf.artinMap L) := by
   exact ⟨a, by rw [artinMap_apply, NormalLayer.normQuotientMk_apply]⟩
 
 include cf in
-/-- **Norm index**: the norm quotient `A^U / N_{U/V}(A^V)` of a finite normal layer of a class
+/-- *Norm index*: the norm quotient $`A^U / N_{U/V}(A^V)` of a finite normal layer of a class
 formation has as many elements as the abelianized Galois group of the layer. -/
 theorem natCard_normQuotient_eq_natCard_abelianization :
     Nat.card (L.NormQuotient F) = Nat.card (Group.Abelianization L.Gal) :=
   Nat.card_congr (cf.artinEquiv L).toEquiv
 
-/-- The Artin symbol of `a` generates the abelianized Galois group exactly when the class of `a`
-generates the norm quotient. -/
+/-- The Artin symbol of {lean}`a` generates the abelianized Galois group exactly when the class of
+{lean}`a` generates the norm quotient. -/
 theorem isGenerator_artinMap_iff (a : F.level L.ground) :
     AddSubgroup.zmultiples (cf.artinMap L a) = ⊤ ↔
       AddSubgroup.zmultiples (L.normQuotientMk F a) = ⊤ := by
@@ -236,9 +271,9 @@ theorem isGenerator_artinMap_iff (a : F.level L.ground) :
 
 /-! ### Conjugation -/
 
-/-- **The Nakayama map commutes with conjugation**: conjugating the abelianized Galois group by
-`g` and conjugating the norm quotient by `g` are matched by the Nakayama maps of a layer and its
-conjugate. -/
+/-- *The Nakayama map commutes with conjugation*: conjugating the abelianized Galois group by
+{lean}`g` and conjugating the norm quotient by {lean}`g` are matched by the Nakayama maps of a layer
+and its conjugate. -/
 @[simp]
 theorem nakayamaNegTwo_conj (g : G) (σ : Additive (Group.Abelianization L.Gal)) :
     cf.nakayamaNegTwo (L.conjugate g)
@@ -251,7 +286,7 @@ theorem nakayamaNegTwo_conj (g : G) (σ : Additive (Group.Abelianization L.Gal))
     AddEquiv.symm_apply_apply, ← tateIso_apply, ← tateIso_apply, ← cf.tateIso_conj L g (-2) x]
   exact L.tateHZeroEquivNormQuotient_conjugateTateIso_apply F g _
 
-/-- **Artin reciprocity commutes with conjugation**: Artin reciprocity of the conjugate layer,
+/-- *Artin reciprocity commutes with conjugation*: Artin reciprocity of the conjugate layer,
 applied to the conjugate of a class modulo norms, is the conjugate of its Artin symbol. -/
 @[simp]
 theorem artinEquiv_conj (g : G) (y : L.NormQuotient F) :
@@ -261,9 +296,9 @@ theorem artinEquiv_conj (g : G) (y : L.NormQuotient F) :
   rw [← nakayamaNegTwo_artinEquiv cf L y, ← nakayamaNegTwo_conj, artinEquiv_nakayamaNegTwo,
     nakayamaNegTwo_artinEquiv]
 
-/-- **The Artin map commutes with conjugation**, one of the four Artin–Tate functoriality
-diagrams: the Artin symbol of `g · a` for the conjugate layer `gVg⁻¹ ◁ gUg⁻¹` is the conjugate by
-`g` of the Artin symbol of `a`. -/
+/-- *The Artin map commutes with conjugation*, one of the four Artin–Tate functoriality diagrams:
+the Artin symbol of $`g \cdot a` for the conjugate layer $`gVg^{-1} \triangleleft gUg^{-1}` is the
+conjugate by {lean}`g` of the Artin symbol of {lean}`a`. -/
 @[simp]
 theorem artinMap_conj (g : G) (a : F.level L.ground) :
     cf.artinMap (L.conjugate g) (L.conjugateGroundLevelEquiv F g a) =
@@ -273,10 +308,11 @@ theorem artinMap_conj (g : G) (a : F.level L.ground) :
 
 /-! ### Restriction to an intermediate ground field -/
 
-/-- **Inclusion of ground levels corresponds to transfer**, one of the four Artin–Tate
-functoriality diagrams: for an intermediate field `F ⊆ E ⊆ K` of a layer `K/F`, the Artin symbol
-over `E` of an element `a` of the ground level `A^U` of `K/F` is the transfer
-`Gal(K/F)^ab → Gal(K/E)^ab` of its Artin symbol over `F`. -/
+/-- *Inclusion of ground levels corresponds to transfer*, one of the four Artin–Tate functoriality
+diagrams: for an intermediate field $`F \subseteq E \subseteq K` of a layer $`K/F`, the Artin symbol
+over $`E` of an element {lean}`a` of the ground level $`A^U` of $`K/F` is the transfer
+$`\operatorname{Gal}(K/F)^{\mathrm{ab}} \to \operatorname{Gal}(K/E)^{\mathrm{ab}}` of its Artin
+symbol over {lean}`F`. -/
 @[simp]
 theorem artinMap_groundInclusion {small big : NormalLayer G} (T : LayerRestriction small big)
     (a : F.level big.ground) :
@@ -302,10 +338,11 @@ theorem artinMap_groundInclusion {small big : NormalLayer G} (T : LayerRestricti
 
 /-! ### Corestriction from an intermediate ground field -/
 
-/-- **The norm corresponds to inclusion of Galois groups**, one of the four Artin–Tate
-functoriality diagrams: for an intermediate field `F ⊆ E ⊆ K` of a layer `K/F`, the Artin symbol
-over `F` of the norm `N_{E/F}(b)` of an element `b` of the ground level `A^{U'}` of `K/E` is the
-image of its Artin symbol over `E` under the map `Gal(K/E)^ab → Gal(K/F)^ab` induced by
+/-- *The norm corresponds to inclusion of Galois groups*, one of the four Artin–Tate functoriality
+diagrams: for an intermediate field $`F \subseteq E \subseteq K` of a layer $`K/F`, the Artin symbol
+over {lean}`F` of the norm $`N_{E/F}(b)` of an element {lean}`b` of the ground level $`A^{U'}` of
+$`K/E` is the image of its Artin symbol over $`E` under the map
+$`\operatorname{Gal}(K/E)^{\mathrm{ab}} \to \operatorname{Gal}(K/F)^{\mathrm{ab}}` induced by
 inclusion. -/
 @[simp]
 theorem artinMap_groundNorm {small big : NormalLayer G} (T : LayerRestriction small big)
@@ -350,9 +387,10 @@ private theorem inv_cupFundamentalClass_zero (x : L.TrivialTateH 0) :
   rw [← L.degree_eq_natCard_gal]
   simpa only [Nat.cast_one] using (ZMod.toRatAddCircle_natCast L.degree 1).symm
 
-/-- **The character formula for the Artin map**: for every character `χ` of the abelianized Galois
-group, `χ (artinMap a) = inv (a₀ ∪ δχ)`, where `a₀` is the zero-dimensional Tate class of `a` and
-`δχ` is the connecting class of `χ`. -/
+/-- *The character formula for the Artin map*: for every character $`\chi` of the abelianized Galois
+group, $`\chi(\operatorname{artinMap}(a)) = \operatorname{inv}(a_0 \cup \delta\chi)`, where $`a_0`
+is the zero-dimensional Tate class of {lean}`a` and $`\delta\chi` is the connecting class of
+$`\chi`. -/
 @[simp]
 theorem character_artinMap (a : F.level L.ground)
     (chi : Additive (Group.Abelianization L.Gal) →+ AddCircle (1 : ℚ)) :
@@ -401,9 +439,10 @@ theorem character_artinMap (a : F.level L.ground)
   rw [TateCohomology.toRatAddCircle_map_leftUnitor_cup_characterConnectingClass, map_neg,
     neg_neg]
 
-/-- **Uniqueness of the Artin map**: a homomorphism `φ` from the ground level to the abelianized
-Galois group which satisfies the character formula `χ (φ a) = inv (a₀ ∪ δχ)` for every `a` and
-every character `χ` is the Artin map. -/
+/-- *Uniqueness of the Artin map*: a homomorphism {lean}`φ` from the ground level to the abelianized
+Galois group which satisfies the character formula
+$`\chi(\varphi(a)) = \operatorname{inv}(a_0 \cup \delta\chi)` for every $`a` and every character
+$`\chi` is the Artin map. -/
 theorem eq_artinMap_of_character (φ : F.level L.ground →+ Additive (Group.Abelianization L.Gal))
     (hφ : ∀ (a : F.level L.ground) (chi : Additive (Group.Abelianization L.Gal) →+ AddCircle (1 :
         ℚ)),
@@ -416,10 +455,10 @@ theorem eq_artinMap_of_character (φ : F.level L.ground →+ Additive (Group.Abe
 
 /-! ### Refinement of the top field -/
 
-/-- **Passage to a quotient extension corresponds to the quotient map on Galois groups**, the
-fourth Artin–Tate functoriality diagram. Under a refinement of the top field from `K` to `L`, the
-Artin symbol for `K/F` is the image of the Artin symbol for `L/F` under
-`Gal(L/F)^ab → Gal(K/F)^ab`. -/
+/-- *Passage to a quotient extension corresponds to the quotient map on Galois groups*, the
+fourth Artin–Tate functoriality diagram. Under a refinement of the top field from $`K` to $`L`, the
+Artin symbol for $`K/F` is the image of the Artin symbol for $`L/F` under
+$`\operatorname{Gal}(L/F)^{\mathrm{ab}} \to \operatorname{Gal}(K/F)^{\mathrm{ab}}`. -/
 @[simp]
 theorem artinMap_quotient {old new : NormalLayer G} (T : LayerRefinement old new)
     (a : F.level old.ground) :

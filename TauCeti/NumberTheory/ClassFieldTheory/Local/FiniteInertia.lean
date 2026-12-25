@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.LocalField.Norm.LogDeriv
 public import TauCeti.NumberTheory.Padics.UnitsCharacter
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.Unramified
 
+set_option doc.verso true
+
 /-!
 # Finite inertia and powers of the local norm
 
@@ -17,16 +19,16 @@ The image of inertia under a continuous abelian character of a local Galois grou
 the image of the units under its pullback by local reciprocity. Thus finite inertia image
 is equivalent to triviality on an open subgroup of the units.
 
-For a finite extension `K / ℚ_p` we use the arithmetic normalization of the Artin map.
-On units the cyclotomic character `χ` then pulls back to the inverse norm. Consequently
-`ρ χ^k` has finite inertia image exactly when the pullback of `ρ` has logarithmic derivative
-`k` times the trace, or equivalently agrees with `N_{K/ℚ_p}^k` on an open subgroup of the
-units. The criterion imposes no condition on the value at a uniformizer.
+For a finite extension $`K / \mathbb{Q}_p` we use the arithmetic normalization of the Artin map. On
+units the cyclotomic character $`\chi` then pulls back to the inverse norm. Consequently
+$`\rho \chi^k` has finite inertia image exactly when the pullback of $`\rho` has logarithmic
+derivative $`k` times the trace, or equivalently agrees with $`N_{K/\mathbb{Q}_p}^k` on an open
+subgroup of the units. The criterion imposes no condition on the value at a uniformizer.
 
-The reciprocity inputs are `TauCeti.ClassFieldTheory.map_artinMap_unitFiltration_zero`
-and `TauCeti.ClassFieldTheory.localCyclotomicCharacter_artinMap_unit`. For the local
-character argument see J. S. Milne, *Class Field Theory*, Chapter I, §1, and B. Lawrence
-and A. Venkatesh, *Diophantine problems and p-adic period mappings*, §2.4.
+The reciprocity inputs are {name}`TauCeti.ClassFieldTheory.map_artinMap_unitFiltration_zero`
+and {name}`TauCeti.ClassFieldTheory.localCyclotomicCharacter_artinMap_unit`. For the local
+character argument see J. S. Milne, _Class Field Theory_, Chapter I, §1, and B. Lawrence
+and A. Venkatesh, _Diophantine problems and p-adic period mappings_, §2.4.
 -/
 
 public section
@@ -48,8 +50,8 @@ section Cyclotomic
 
 variable [Algebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]
 
-/-- Twisting by the `k`-th power of the cyclotomic character multiplies the arithmetic
-Artin pullback on the units by the inverse of the `k`-th power of the norm. -/
+/-- Twisting by the {lean}`k`-th power of the cyclotomic character multiplies the arithmetic
+Artin pullback on the units by the inverse of the {lean}`k`-th power of the norm. -/
 theorem lift_mul_cyclotomic_artinMap_unit (u : unitFiltration K 0) :
     TopologicalAbelianization.lift (ρ * (χ) ^ k) (artinMap K u.val) =
       TopologicalAbelianization.lift ρ (artinMap K u.val) *
@@ -62,8 +64,9 @@ theorem lift_mul_cyclotomic_artinMap_unit (u : unitFiltration K 0) :
   simp only [← hσ, TopologicalAbelianization.lift_mk, mul_apply, ContinuousMonoidHom.zpow_apply,
     he, inv_zpow]
 
-/-- The cyclotomic twist `ρ χ^k` has finite image on inertia exactly when the arithmetic
-Artin pullback of `ρ` agrees with the `k`-th power of the norm on an open subgroup of units. -/
+/-- The cyclotomic twist $`\rho \chi^k` has finite image on inertia exactly when the arithmetic
+Artin pullback of {lean}`ρ` agrees with the {lean}`k`-th power of the norm on an open subgroup of
+units. -/
 theorem finite_map_inertiaSubgroup_mul_cyclotomic_iff :
     ((inertiaSubgroup K).map (ρ * (χ) ^ k).toMonoidHom : Set ℚ_[p]ˣ).Finite ↔
       ∃ U : OpenSubgroup (unitFiltration K 0),
@@ -76,8 +79,8 @@ end Cyclotomic
 
 variable [FinitePadicExtension K p]
 
-/-- The cyclotomic twist `ρ χ^k` has finite image on inertia exactly when the logarithmic
-derivative of the arithmetic Artin pullback of `ρ` is `k` times the trace. -/
+/-- The cyclotomic twist $`\rho \chi^k` has finite image on inertia exactly when the logarithmic
+derivative of the arithmetic Artin pullback of {lean}`ρ` is {lean}`k` times the trace. -/
 theorem finite_map_inertiaSubgroup_mul_cyclotomic_iff_logDeriv_eq_zsmul_trace :
     ((inertiaSubgroup K).map (ρ * (χ) ^ k).toMonoidHom : Set ℚ_[p]ˣ).Finite ↔
       ((TopologicalAbelianization.lift ρ).toMonoidHom.comp (artinMap K)).logDeriv p =

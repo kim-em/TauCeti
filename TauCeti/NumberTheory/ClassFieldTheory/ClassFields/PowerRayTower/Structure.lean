@@ -9,71 +9,88 @@ public import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.PowerRayTower.Fi
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Torsion.Free
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.Split
 import TauCeti.NumberTheory.NumberField.Quadratic.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `ℤ_p`-structure of the Galois group of `K(p^∞ 𝔣)`
+# The $`\mathbb{Z}_p`-structure of the Galois group of $`K(p^{\infty} \mathfrak{f})`
 
-Let `K` be a number field, `p` a prime and `𝔣` a modulus of `K`, and write
-`G = Gal(K(p^∞ 𝔣)/K)` and `Uₘ` for the subgroup of automorphisms trivial on the ray class field
-`K(pᵐ 𝔣)`. This file proves that, once `m ≥ 2` and no unit `u ≠ 1` of `𝓞 K` is congruent to one
-modulo `pᵐ 𝔣`, the open subgroup `Uₘ` is topologically isomorphic to `ℤ_p ^ [K : ℚ]`
-(`TauCeti.ClassFieldTheory.nonempty_continuousMulEquiv_ker_restrictNormalHom_rayTowerField`).
-When `𝓞 K` has finitely many units, the quotient `G ⧸ Δ` of `G` by its torsion subgroup `Δ` is
-then topologically isomorphic to `ℤ_p ^ [K : ℚ]`
-(`TauCeti.ClassFieldTheory.nonempty_continuousMulEquiv_quotient_torsion_rayTowerField`). For an
-imaginary quadratic field `K` this says that the torsion-free quotient of the CM ray group is
-`ℤ_p²`, for every prime `p`, `p = 2` and `p = 3` included
-(`nonempty_continuousMulEquiv_quotient_torsion_rayTowerField_of_isTotallyComplex`).
-The quotient map `G → G ⧸ Δ ≅ ℤ_p ^ [K : ℚ]` has a continuous homomorphic section
-(`ContinuousMonoidHom.exists_continuousMonoidHom_comp_eq_id_pi_padicInt`), so `Δ` has a
-complement and `G ≃ₜ* Δ × ℤ_p ^ [K : ℚ]`
-(`TauCeti.ClassFieldTheory.exists_continuousMulEquiv_torsion_prod_rayTowerField`); for an
-imaginary quadratic field, `G ≃ₜ* Δ × (ℤ_p × ℤ_p)`
-(`exists_continuousMulEquiv_torsion_prod_rayTowerField_of_isTotallyComplex`).
+Let $`K` be a number field, $`p` a prime and $`\mathfrak{f}` a modulus of $`K`, and write
+$`G = \operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` and $`U_m` for the subgroup of automorphisms
+trivial on the ray class field $`K(p^m \mathfrak{f})`. This file proves that, once $`m \ge 2` and no
+unit $`u \ne 1` of $`\mathcal{O} K` is congruent to one modulo $`p^m \mathfrak{f}`, the open
+subgroup $`U_m` is topologically isomorphic to $`\mathbb{Z}_p^{[K : \mathbb{Q}]}`
+({forward}`TauCeti.ClassFieldTheory.nonempty_continuousMulEquiv_ker_restrictNormalHom_rayTowerField`).
+When $`\mathcal{O} K` has finitely many units, the quotient $`G / \Delta` of $`G` by its torsion
+subgroup $`\Delta` is then topologically isomorphic to $`\mathbb{Z}_p^{[K : \mathbb{Q}]}`
+({forward}`TauCeti.ClassFieldTheory.nonempty_continuousMulEquiv_quotient_torsion_rayTowerField`).
+For an imaginary quadratic field $`K` this says that the torsion-free quotient of the CM ray group
+is $`\mathbb{Z}_p^2`, for every prime $`p`, $`p = 2` and $`p = 3` included
+({forward (full := TauCeti.ClassFieldTheory.nonempty_continuousMulEquiv_quotient_torsion_rayTowerField_of_isTotallyComplex)}`nonempty_continuousMulEquiv_quotient_torsion_rayTowerField_of_isTotallyComplex`).
+The quotient map $`G \to G / \Delta \cong \mathbb{Z}_p^{[K : \mathbb{Q}]}` has a continuous
+homomorphic section ({name}`ContinuousMonoidHom.exists_continuousMonoidHom_comp_eq_id_pi_padicInt`),
+so $`\Delta` has a complement and $`G \simeq_{t*} \Delta \times \mathbb{Z}_p^{[K : \mathbb{Q}]}` (a
+topological group isomorphism)
+({forward}`TauCeti.ClassFieldTheory.exists_continuousMulEquiv_torsion_prod_rayTowerField`); for an
+imaginary quadratic field, $`G \simeq_{t*} \Delta \times (\mathbb{Z}_p \times \mathbb{Z}_p)` (a
+topological group isomorphism)
+({forward (full := TauCeti.ClassFieldTheory.exists_continuousMulEquiv_torsion_prod_rayTowerField_of_isTotallyComplex)}`exists_continuousMulEquiv_torsion_prod_rayTowerField_of_isTotallyComplex`).
 
-The subgroup `Uₘ` is open, and its quotients `Uₘ ⧸ Uₙ` have exponent dividing `p ^ (n - m)`
-(`TauCeti.ClassFieldTheory.pow_pow_mem_ker_restrictNormalHom_rayTowerField`), so `Uₘ` is pro-`p`
-for every `m ≥ 1`. Under the hypothesis on units, `Uₘ` is torsion-free
-(`TauCeti.ClassFieldTheory.eq_one_of_isOfFinOrder_of_restrictNormalHom_eq_one`), its `p`-th
-powers form the open subgroup `Uₘ₊₁`
-(`TauCeti.ClassFieldTheory.range_powMonoidHom_ker_restrictNormalHom_rayTowerField`), and
-`[Uₘ : Uₘ₊₁] = p ^ [K : ℚ]`
-(`TauCeti.ClassFieldTheory.relIndex_ker_restrictNormalHom_rayTowerField`). So the Frattini subgroup
-of `Uₘ` is open of index `p ^ [K : ℚ]`, and Burnside's basis theorem together with the structure
-theorem for finitely generated abelian pro-`p` groups identifies `Uₘ` with `ℤ_p ^ [K : ℚ]`. The
-torsion subgroup `Δ` meets `Uₘ` trivially, so the image of `Uₘ` in the torsion-free group `G ⧸ Δ`
-is an open copy of `ℤ_p ^ [K : ℚ]`, and `TauCeti.nonempty_continuousMulEquiv_pi_padicInt_of_isOpen`
-identifies `G ⧸ Δ` itself with `ℤ_p ^ [K : ℚ]`.
+The subgroup $`U_m` is open, and its quotients $`U_m / U_n` have exponent dividing $`p^{n - m}`
+({name}`TauCeti.ClassFieldTheory.pow_pow_mem_ker_restrictNormalHom_rayTowerField`), so $`U_m` is
+pro-$`p` for every $`m \ge 1`. Under the hypothesis on units, $`U_m` is torsion-free
+({name}`TauCeti.ClassFieldTheory.eq_one_of_isOfFinOrder_of_restrictNormalHom_eq_one`), its $`p`-th
+powers form the open subgroup $`U_{m+1}`
+({name}`TauCeti.ClassFieldTheory.range_powMonoidHom_ker_restrictNormalHom_rayTowerField`), and
+$`[U_m : U_{m+1}] = p^{[K : \mathbb{Q}]}`
+({name}`TauCeti.ClassFieldTheory.relIndex_ker_restrictNormalHom_rayTowerField`). So the Frattini
+subgroup of $`U_m` is open of index $`p^{[K : \mathbb{Q}]}`, and Burnside's basis theorem together
+with the structure theorem for finitely generated abelian pro-$`p` groups identifies $`U_m` with
+$`\mathbb{Z}_p^{[K : \mathbb{Q}]}`. The torsion subgroup $`\Delta` meets $`U_m` trivially, so the
+image of $`U_m` in the torsion-free group $`G / \Delta` is an open copy of
+$`\mathbb{Z}_p^{[K : \mathbb{Q}]}`, and
+{name}`TauCeti.nonempty_continuousMulEquiv_pi_padicInt_of_isOpen` identifies $`G / \Delta` itself
+with $`\mathbb{Z}_p^{[K : \mathbb{Q}]}`.
 
-The torsion subgroup `Δ` is `CommGroup.torsion G`, for the commutative group structure that the
-scoped instances of `IsMulCommutative` put on the abelian Galois group `G`.
+The torsion subgroup $`\Delta` is {name}`CommGroup.torsion` of $`G`, for the commutative group
+structure that the scoped instances of {name}`IsMulCommutative` put on the abelian Galois group
+$`G`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.isProP_ker_restrictNormalHom_rayTowerField`: for `m ≥ 1` the
-  automorphisms of `K(p^∞ 𝔣)` trivial on `K(pᵐ 𝔣)` form a pro-`p` group.
-* `TauCeti.ClassFieldTheory.topologicalGeneratorRankNat_ker_restrictNormalHom_rayTowerField`: under
-  the hypothesis on units, that group needs exactly `[K : ℚ]` topological generators.
-* `TauCeti.ClassFieldTheory.nonempty_continuousMulEquiv_ker_restrictNormalHom_rayTowerField`: it is
-  topologically isomorphic to `ℤ_p ^ [K : ℚ]`.
-* `TauCeti.ClassFieldTheory.nonempty_continuousMulEquiv_quotient_torsion_rayTowerField`: if `𝓞 K`
-  has finitely many units, `Gal(K(p^∞ 𝔣)/K) ⧸ Δ ≃ₜ* ℤ_p ^ [K : ℚ]`.
-* `nonempty_continuousMulEquiv_quotient_torsion_rayTowerField_of_isTotallyComplex`: for `K`
-  imaginary quadratic, `Gal(K(p^∞ 𝔣)/K) ⧸ Δ ≃ₜ* ℤ_p²`.
-* `TauCeti.ClassFieldTheory.exists_continuousMulEquiv_torsion_prod_rayTowerField`: if `𝓞 K` has
-  finitely many units, `Gal(K(p^∞ 𝔣)/K) ≃ₜ* Δ × ℤ_p ^ [K : ℚ]`, by an isomorphism that is the
-  inclusion on `Δ`.
-* `exists_continuousMulEquiv_torsion_prod_rayTowerField_of_isTotallyComplex`: for `K` imaginary
-  quadratic, `Gal(K(p^∞ 𝔣)/K) ≃ₜ* Δ × (ℤ_p × ℤ_p)`, by an isomorphism that is the inclusion on
-  `Δ`.
+* {forward}`TauCeti.ClassFieldTheory.isProP_ker_restrictNormalHom_rayTowerField`: for $`m \ge 1` the
+  automorphisms of $`K(p^{\infty} \mathfrak{f})` trivial on $`K(p^m \mathfrak{f})` form a pro-$`p`
+  group.
+* {forward}`TauCeti.ClassFieldTheory.topologicalGeneratorRankNat_ker_restrictNormalHom_rayTowerField`:
+  under the hypothesis on units, that group needs exactly $`[K : \mathbb{Q}]` topological
+  generators.
+* {forward}`TauCeti.ClassFieldTheory.nonempty_continuousMulEquiv_ker_restrictNormalHom_rayTowerField`:
+  it is topologically isomorphic to $`\mathbb{Z}_p^{[K : \mathbb{Q}]}`.
+* {forward}`TauCeti.ClassFieldTheory.nonempty_continuousMulEquiv_quotient_torsion_rayTowerField`: if
+  $`\mathcal{O} K` has finitely many units,
+  $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K) / \Delta \simeq_{t*} \mathbb{Z}_p^{[K : \mathbb{Q}]}`
+  (a topological group isomorphism).
+* {forward (full := TauCeti.ClassFieldTheory.nonempty_continuousMulEquiv_quotient_torsion_rayTowerField_of_isTotallyComplex)}`nonempty_continuousMulEquiv_quotient_torsion_rayTowerField_of_isTotallyComplex`:
+  for $`K` imaginary quadratic,
+  $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K) / \Delta \simeq_{t*} \mathbb{Z}_p^2` (a
+  topological group isomorphism).
+* {forward}`TauCeti.ClassFieldTheory.exists_continuousMulEquiv_torsion_prod_rayTowerField`: if
+  $`\mathcal{O} K` has finitely many units,
+  $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K) \simeq_{t*} \Delta \times \mathbb{Z}_p^{[K : \mathbb{Q}]}`
+  (a topological group isomorphism), by an isomorphism that is the inclusion on $`\Delta`.
+* {forward (full := TauCeti.ClassFieldTheory.exists_continuousMulEquiv_torsion_prod_rayTowerField_of_isTotallyComplex)}`exists_continuousMulEquiv_torsion_prod_rayTowerField_of_isTotallyComplex`:
+  for $`K` imaginary quadratic,
+  $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K) \simeq_{t*} \Delta \times (\mathbb{Z}_p \times \mathbb{Z}_p)`
+  (a topological group isomorphism), by an isomorphism that is the inclusion on $`\Delta`.
 
 ## References
 
 * A. A. Burungale and Y. Tian, *A rank zero p-converse to a theorem of Gross–Zagier, Kolyvagin
   and Rubin*, Ann. of Math. 203 (2026), §2.1.1.
-* K. Kato, *p-adic Hodge theory and values of zeta functions of modular forms*, Astérisque 295
+* K. Kato, _p-adic Hodge theory and values of zeta functions of modular forms_, Astérisque 295
   (2004), §15.1.
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Sections 2.8 and 4.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Sections 2.8 and 4.3.
 -/
 
 public section
@@ -85,15 +102,16 @@ namespace TauCeti.ClassFieldTheory
 
 variable {K : Type} [Field K] [NumberField K] {p : ℕ} {𝔣 : Modulus K}
 
-/-! ### The subgroups `Uₘ` -/
+/-! ### The subgroups $`U_m` -/
 
 section NeZero
 
 variable [NeZero p]
 
-/-- **The subgroups `Uₘ` are pro-`p`.** For `m ≥ 1` the automorphisms of `K(p^∞ 𝔣)` trivial on
-`K(pᵐ 𝔣)` form a pro-`p` group: an open subgroup of it contains some `Uₙ`, and `Uₘ ⧸ Uₙ` has
-exponent dividing `p ^ (n - m)`. No condition on the units of `𝓞 K` is needed. -/
+/-- *The subgroups $`U_m` are pro-{lean}`p`.* For $`m \ge 1` the automorphisms of
+$`K(p^{\infty} \mathfrak{f})` trivial on $`K(p^m \mathfrak{f})` form a pro-{lean}`p` group: an open
+subgroup of it contains some $`U_n`, and $`U_m / U_n` has exponent dividing $`p^{n - m}`. No
+condition on the units of {lean}`𝓞 K` is needed. -/
 theorem isProP_ker_restrictNormalHom_rayTowerField {m : ℕ} (hm : 1 ≤ m) :
     IsProP p (inclusion (rayClassField_le_rayTowerField p 𝔣 m)).restrictNormalHom.ker := by
   set U := (inclusion (rayClassField_le_rayTowerField p 𝔣 m)).restrictNormalHom.ker
@@ -112,8 +130,9 @@ theorem isProP_ker_restrictNormalHom_rayTowerField {m : ℕ} (hm : 1 ≤ m) :
   obtain ⟨τ, hτ, hτσ⟩ := hn (antitone_ker_restrictNormalHom_rayTowerField p 𝔣 (by omega) h)
   rwa [show τ = ⟨σ, hσ⟩ ^ p ^ n from Subtype.ext hτσ] at hτ
 
-/-- **The subgroups `Uₘ` are topologically finitely generated** once `m ≥ 2` and no unit `u ≠ 1`
-of `𝓞 K` is congruent to one modulo `pᵐ 𝔣`: their Frattini subgroup `Uₘ₊₁` is open. -/
+/-- *The subgroups $`U_m` are topologically finitely generated* once $`m \ge 2` and no unit
+$`u \ne 1` of {lean}`𝓞 K` is congruent to one modulo $`p^m \mathfrak{f}`: their Frattini subgroup
+$`U_{m+1}` is open. -/
 theorem isTopologicallyFinitelyGenerated_ker_restrictNormalHom_rayTowerField (hp : p.Prime)
     {m : ℕ} (hm : 2 ≤ m) (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥) :
     IsTopologicallyFinitelyGenerated
@@ -125,10 +144,11 @@ theorem isTopologicallyFinitelyGenerated_ker_restrictNormalHom_rayTowerField (hp
     range_powMonoidHom_ker_restrictNormalHom_rayTowerField hp hm hU]
   exact (isOpen_ker_restrictNormalHom_rayTowerField p 𝔣 _).preimage continuous_subtypeVal
 
-/-- **The subgroups `Uₘ` have rank `[K : ℚ]`.** Once `m ≥ 2` and no unit `u ≠ 1` of `𝓞 K` is
-congruent to one modulo `pᵐ 𝔣`, the automorphisms of `K(p^∞ 𝔣)` trivial on `K(pᵐ 𝔣)` need exactly
-`[K : ℚ]` topological generators: their Frattini quotient is `Uₘ ⧸ Uₘ₊₁`, of order
-`p ^ [K : ℚ]`. -/
+/-- *The subgroups $`U_m` have rank $`[K : \mathbb{Q}]`.* Once $`m \ge 2` and no unit $`u \ne 1` of
+{lean}`𝓞 K` is congruent to one modulo $`p^m \mathfrak{f}`, the automorphisms of
+$`K(p^{\infty} \mathfrak{f})` trivial on $`K(p^m \mathfrak{f})` need exactly $`[K : \mathbb{Q}]`
+topological generators: their Frattini quotient is $`U_m / U_{m+1}`, of order
+$`p^{[K : \mathbb{Q}]}`. -/
 theorem topologicalGeneratorRankNat_ker_restrictNormalHom_rayTowerField (hp : p.Prime) {m : ℕ}
     (hm : 2 ≤ m) (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥) :
     topologicalGeneratorRankNat _
@@ -146,15 +166,17 @@ theorem topologicalGeneratorRankNat_ker_restrictNormalHom_rayTowerField (hp : p.
 
 end NeZero
 
-/-! ### The `ℤ_p`-structure -/
+/-! ### The $`\mathbb{Z}_p`-structure -/
 
 section PadicInt
 
 variable [hp : Fact p.Prime]
 
-/-- **The subgroups `Uₘ` are `ℤ_p ^ [K : ℚ]`.** Let `p` be prime and `m ≥ 2` be such that no unit
-`u ≠ 1` of `𝓞 K` is congruent to one modulo `pᵐ 𝔣`. Then the automorphisms of `K(p^∞ 𝔣)` trivial
-on `K(pᵐ 𝔣)` form a group topologically isomorphic to `ℤ_p ^ [K : ℚ]`. -/
+/-- *The subgroups $`U_m` are $`\mathbb{Z}_p^{[K : \mathbb{Q}]}`.* Let {lean}`p` be prime and
+$`m \ge 2` be such that no unit $`u \ne 1` of {lean}`𝓞 K` is congruent to one modulo
+$`p^m \mathfrak{f}`. Then the automorphisms of $`K(p^{\infty} \mathfrak{f})` trivial on
+$`K(p^m \mathfrak{f})` form a group topologically isomorphic to $`\mathbb{Z}_p^{[K : \mathbb{Q}]}`.
+-/
 theorem nonempty_continuousMulEquiv_ker_restrictNormalHom_rayTowerField {m : ℕ} (hm : 2 ≤ m)
     (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥) :
     Nonempty ((inclusion (rayClassField_le_rayTowerField p 𝔣 m)).restrictNormalHom.ker ≃ₜ*
@@ -164,9 +186,10 @@ theorem nonempty_continuousMulEquiv_ker_restrictNormalHom_rayTowerField {m : ℕ
   exact (isProP_ker_restrictNormalHom_rayTowerField (p := p) (𝔣 := 𝔣) (m := m)
     (by omega)).nonempty_continuousMulEquiv_pi_padicInt _
 
-/-- **The torsion-free quotient of `Gal(K(p^∞ 𝔣)/K)` is `ℤ_p ^ [K : ℚ]`**, when `𝓞 K` has finitely
-many units and `p` is prime: the quotient of `Gal(K(p^∞ 𝔣)/K)` by its torsion subgroup `Δ` is
-topologically isomorphic to `ℤ_p ^ [K : ℚ]`. -/
+/-- *The torsion-free quotient of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` is
+$`\mathbb{Z}_p^{[K : \mathbb{Q}]}`*, when {lean}`𝓞 K` has finitely many units and {lean}`p` is
+prime: the quotient of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` by its torsion subgroup
+$`\Delta` is topologically isomorphic to $`\mathbb{Z}_p^{[K : \mathbb{Q}]}`. -/
 theorem nonempty_continuousMulEquiv_quotient_torsion_rayTowerField [Finite (𝓞 K)ˣ] :
     Nonempty (Gal(rayTowerField p 𝔣/K) ⧸ CommGroup.torsion Gal(rayTowerField p 𝔣/K) ≃ₜ*
       Multiplicative (Fin (Module.finrank ℚ K) → ℤ_[p])) := by
@@ -202,9 +225,10 @@ theorem nonempty_continuousMulEquiv_quotient_torsion_rayTowerField [Finite (𝓞
   rw [← topologicalGeneratorRankNat_ker_restrictNormalHom_rayTowerField hp.out hm hU, ← hrank]
   exact nonempty_continuousMulEquiv_pi_padicInt_of_isOpen hVo (hUp.of_surjective f hf hfs) _
 
-/-- **The torsion-free quotient of the CM ray group is `ℤ_p²`.** For an imaginary quadratic field
-`K`, a prime `p` (`p = 2` and `p = 3` included) and a modulus `𝔣`, the quotient of
-`Gal(K(p^∞ 𝔣)/K)` by its finite torsion subgroup `Δ` is topologically isomorphic to `ℤ_p²`. -/
+/-- *The torsion-free quotient of the CM ray group is $`\mathbb{Z}_p^2`.* For an imaginary quadratic
+field {lean}`K`, a prime {lean}`p` ($`p = 2` and $`p = 3` included) and a modulus {lean}`𝔣`, the
+quotient of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` by its finite torsion subgroup
+$`\Delta` is topologically isomorphic to $`\mathbb{Z}_p^2`. -/
 theorem nonempty_continuousMulEquiv_quotient_torsion_rayTowerField_of_isTotallyComplex
     [IsTotallyComplex K] (hK : Module.finrank ℚ K = 2) :
     Nonempty (Gal(rayTowerField p 𝔣/K) ⧸ CommGroup.torsion Gal(rayTowerField p 𝔣/K) ≃ₜ*
@@ -213,9 +237,11 @@ theorem nonempty_continuousMulEquiv_quotient_torsion_rayTowerField_of_isTotallyC
   rw [← hK]
   exact nonempty_continuousMulEquiv_quotient_torsion_rayTowerField
 
-/-- **The torsion of `Gal(K(p^∞ 𝔣)/K)` has a complement `ℤ_p ^ [K : ℚ]`**, when `𝓞 K` has finitely
-many units and `p` is prime: `Gal(K(p^∞ 𝔣)/K)` is topologically isomorphic to `Δ × ℤ_p ^ [K : ℚ]`,
-for its torsion subgroup `Δ`, by an isomorphism that is the inclusion on `Δ`. -/
+/-- *The torsion of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` has a complement
+$`\mathbb{Z}_p^{[K : \mathbb{Q}]}`*, when {lean}`𝓞 K` has finitely many units and {lean}`p` is
+prime: $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` is topologically isomorphic to
+$`\Delta \times \mathbb{Z}_p^{[K : \mathbb{Q}]}`, for its torsion subgroup $`\Delta`, by an
+isomorphism that is the inclusion on $`\Delta`. -/
 theorem exists_continuousMulEquiv_torsion_prod_rayTowerField [Finite (𝓞 K)ˣ] :
     ∃ g : Gal(rayTowerField p 𝔣/K) ≃ₜ*
         CommGroup.torsion Gal(rayTowerField p 𝔣/K) ×
@@ -225,10 +251,13 @@ theorem exists_continuousMulEquiv_torsion_prod_rayTowerField [Finite (𝓞 K)ˣ]
   obtain ⟨g, hg, -⟩ := e.exists_continuousMulEquiv_prod_pi_padicInt_of_quotient
   exact ⟨g, hg⟩
 
-/-- **The CM ray group is `Δ × ℤ_p²`.** For an imaginary quadratic field `K`, a prime `p`
-(`p = 2` and `p = 3` included) and a modulus `𝔣`, `Gal(K(p^∞ 𝔣)/K)` is topologically isomorphic
-to `Δ × (ℤ_p × ℤ_p)`, for its finite torsion subgroup `Δ`, by an isomorphism that is the
-inclusion on `Δ`. The preimage of `ℤ_p × ℤ_p` is a chosen complement `Γ ≅ ℤ_p²` of `Δ`. -/
+/-- *The CM ray group is $`\Delta \times \mathbb{Z}_p^2`.* For an imaginary quadratic field
+{lean}`K`, a prime {lean}`p` ($`p = 2` and $`p = 3` included) and a modulus {lean}`𝔣`,
+$`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` is topologically isomorphic to
+$`\Delta \times (\mathbb{Z}_p \times \mathbb{Z}_p)`, for its finite torsion subgroup $`\Delta`, by
+an isomorphism that is the inclusion on $`\Delta`. The preimage of
+$`\mathbb{Z}_p \times \mathbb{Z}_p` is a chosen complement $`\Gamma \cong \mathbb{Z}_p^2` of
+$`\Delta`. -/
 theorem exists_continuousMulEquiv_torsion_prod_rayTowerField_of_isTotallyComplex
     [IsTotallyComplex K] (hK : Module.finrank ℚ K = 2) :
     ∃ g : Gal(rayTowerField p 𝔣/K) ≃ₜ* CommGroup.torsion Gal(rayTowerField p 𝔣/K) ×

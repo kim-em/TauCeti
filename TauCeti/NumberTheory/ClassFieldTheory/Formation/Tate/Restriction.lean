@@ -9,61 +9,70 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Basic
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Corestriction
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Restriction.AllDegrees
 import TauCeti.RepresentationTheory.Coinvariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of finite-layer Tate cohomology
 
-For a restriction of finite normal layers `K/E` inside `K/F`, this file defines restriction
+For a restriction of finite normal layers $`K/E` inside $`K/F`, this file defines restriction
 
-`Hhatʳ(Gal(K/F), A^V) ⟶ Hhatʳ(Gal(K/E), A^V)`
+$`\hat{H}^r(\operatorname{Gal}(K/F), A^V) \longrightarrow \hat{H}^r(\operatorname{Gal}(K/E), A^V)`
 
 in every integer degree, with formation coefficients and with trivial integral coefficients. In
-positive degrees it is the ordinary cohomological restriction `LayerRestriction.cohomologyRes`;
-in degree zero it is induced by the inclusion of invariants, which on ground levels is the
-inclusion `A^U ⊆ A^{U'}`; in degree minus one it is induced by the relative transfer; and in
-degrees at most minus two it is the transfer on group homology. In degrees at most zero the smaller
-Galois group is identified with the image of its inclusion into the larger one, exactly as for
-`LayerRestriction.tateCor`.
+positive degrees it is the ordinary cohomological restriction
+{name (full := TauCeti.ClassFieldTheory.LayerRestriction.cohomologyRes)}`LayerRestriction.cohomologyRes`;
+in degree zero it is induced by the inclusion of invariants, which on ground levels is the inclusion
+$`A^U \subseteq A^{U'}`; in degree minus one it is induced by the relative transfer; and in degrees
+at most minus two it is the transfer on group homology. In degrees at most zero the smaller Galois
+group is identified with the image of its inclusion into the larger one, exactly as for
+{name (full := TauCeti.ClassFieldTheory.LayerRestriction.tateCor)}`LayerRestriction.tateCor`.
 
 The comparison lemmas below identify each branch with the corresponding established map. On
 representatives, degree-zero restriction is the ground-level inclusion and degree-minus-one
 restriction is the relative transfer of norm kernels, and restriction is functorial along a tower
-`F ⊆ E ⊆ E' ⊆ K` in every degree. Corestriction after restriction is multiplication by the
-relative degree `[E : F]` in every degree.
+$`F \subseteq E \subseteq E' \subseteq K` in every degree. Corestriction after restriction is
+multiplication by the relative degree $`[E : F]` in every degree.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.LayerRestriction.tateRes`: restriction of layer Tate cohomology.
-* `TauCeti.ClassFieldTheory.LayerRestriction.trivialTateRes`: restriction of Tate cohomology with
-  trivial integral coefficients.
-* `TauCeti.ClassFieldTheory.LayerRestriction.kerNormTransfer`: the relative transfer of norm
-  kernels along a restriction. It is the degree-minus-one shadow of `tateRes`, and the wrong-way
-  partner of `LayerRestriction.kerNormInclusion`.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.tateRes`: restriction of layer Tate
+  cohomology.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.trivialTateRes`: restriction of Tate
+  cohomology with trivial integral coefficients.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.kerNormTransfer`: the relative transfer of
+  norm kernels along a restriction. It is the degree-minus-one shadow of
+  {forward (full := TauCeti.ClassFieldTheory.LayerRestriction.tateRes)}`tateRes`, and the wrong-way
+  partner of
+  {name (full := TauCeti.ClassFieldTheory.LayerRestriction.kerNormInclusion)}`LayerRestriction.kerNormInclusion`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.LayerRestriction.tateRes_comp_tateHIsoH_hom` and
-  `TauCeti.ClassFieldTheory.LayerRestriction.trivialTateRes_comp_isoGroupCohomology_hom`: in
-  positive degrees, Tate restriction is ordinary cohomological restriction.
-* `TauCeti.ClassFieldTheory.LayerRestriction.tateRes_zero_H0π` and
-  `TauCeti.ClassFieldTheory.LayerRestriction.tateHZeroEquivNormQuotient_tateRes_H0π`: in degree
-  zero, restriction is the ground-level inclusion on representatives and norm quotients.
-* `TauCeti.ClassFieldTheory.LayerRestriction.trivialTateRes_zero_H0π`: in degree zero,
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.tateRes_comp_tateHIsoH_hom` and
+  {forward}`TauCeti.ClassFieldTheory.LayerRestriction.trivialTateRes_comp_isoGroupCohomology_hom`:
+  in positive degrees, Tate restriction is ordinary cohomological restriction.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.tateRes_zero_H0π` and
+  {forward}`TauCeti.ClassFieldTheory.LayerRestriction.tateHZeroEquivNormQuotient_tateRes_H0π`: in
+  degree zero, restriction is the ground-level inclusion on representatives and norm quotients.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.trivialTateRes_zero_H0π`: in degree zero,
   trivial-coefficient restriction is the identity on integral representatives.
-* `TauCeti.ClassFieldTheory.LayerRestriction.tateRes_neg_one_HNegOneπ`: in degree minus one,
-  restriction is the relative transfer `kerNormTransfer` on representatives.
-* `TauCeti.ClassFieldTheory.LayerRestriction.tateCor_tateRes`: `cor ∘ res = [E : F]` in every
-  degree.
-* `TauCeti.ClassFieldTheory.LayerRestriction.kerNormTransfer_trans_sub_mem`: the relative transfer
-  of norm kernels is transitive along a tower modulo the augmentation submodule.
-* `TauCeti.ClassFieldTheory.LayerRestriction.tateRes_trans_eq_comp` and
-  `TauCeti.ClassFieldTheory.LayerRestriction.tateRes_trans`: Tate restriction is functorial along
-  towers of layers in every degree.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.tateRes_neg_one_HNegOneπ`: in degree minus
+  one, restriction is the relative transfer
+  {forward (full := TauCeti.ClassFieldTheory.LayerRestriction.kerNormTransfer)}`kerNormTransfer` on
+  representatives.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.tateCor_tateRes`:
+  $`\operatorname{cor} \circ \operatorname{res} = [E : F]` in every degree.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.kerNormTransfer_trans_sub_mem`: the relative
+  transfer of norm kernels is transitive along a tower modulo the augmentation submodule.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.tateRes_trans_eq_comp` and
+  {forward}`TauCeti.ClassFieldTheory.LayerRestriction.tateRes_trans`: Tate restriction is functorial
+  along towers of layers in every degree.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter IV, §6 and Chapter XIV, §4.
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9 and Chapter VI, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter IV, §6 and Chapter XIV, §4.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9 and Chapter VI, §5.
 -/
 
 public noncomputable section
@@ -77,8 +86,8 @@ variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Compa
 
 attribute [local instance] instFintypeRange Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- **Restriction between the Tate cohomology groups of finite normal layers, in every integer
-degree.** Positive degrees use ordinary cohomological restriction, degrees zero and minus one use
+/-- *Restriction between the Tate cohomology groups of finite normal layers, in every integer
+degree.* Positive degrees use ordinary cohomological restriction, degrees zero and minus one use
 the low-degree descriptions by invariants and norm kernels, and lower degrees use the transfer on
 group homology. -/
 def tateRes (T : LayerRestriction small big) (F : Formation G) :
@@ -133,7 +142,7 @@ theorem tateRes_neg_one (T : LayerRestriction small big) (F : Formation G) :
         (T.tateRangeIso F (-1)).inv :=
   (rfl)
 
-/-- In degree `-(n+2)`, layer Tate restriction is the transfer in group homology of degree `n+1`,
+/-- In degree $`-(n+2)`, layer Tate restriction is the transfer in group homology of degree $`n+1`,
 followed by the range comparison. -/
 @[simp]
 theorem tateRes_negSucc_succ (T : LayerRestriction small big) (F : Formation G) (n : ℕ) :
@@ -204,9 +213,11 @@ theorem tateRes_eq_res (T : LayerRestriction small big) (F : Formation G) (r : �
                   (congrArg k.hom (ConcreteCategory.congr_hom hr x).symm))))
   | negSucc n => cases n <;> simp
 
-/-- **In degree zero, restriction is the ground-level inclusion.** Read through the identification
-of `Hhat⁰` with the norm quotient `A^U / N(A^V)`, restricting the class of an element of the ground
-level `A^U` of `K/F` gives the class of the same element in the ground level `A^{U'}` of `K/E`. -/
+/-- *In degree zero, restriction is the ground-level inclusion.* Read through the identification of
+$`\hat{H}^0` with the norm quotient $`A^U / N(A^V)`, restricting the class of an element of the
+ground level $`A^U` of $`K/F` gives the class of the same element in the ground level $`A^{U'}` of
+$`K/E`.
+-/
 theorem tateHZeroEquivNormQuotient_tateRes_H0π (T : LayerRestriction small big) (F : Formation G)
     (x : (big.rep F).ρ.invariants) :
     small.tateHZeroEquivNormQuotient F (T.tateRes F 0 (TateCohomology.H0π (big.rep F) x)) =
@@ -219,9 +230,9 @@ theorem tateHZeroEquivNormQuotient_tateRes_H0π (T : LayerRestriction small big)
     NormalLayer.groundLevelEquiv_apply_coe]
   exact T.repIso_inv_apply_coe F _
 
-/-- **In degree zero, restriction is the ground-level inclusion on representatives.** The
-representative of a class in the ground level `A^U` of `K/F` gives the class of the same element in
-the ground level `A^{U'}` of `K/E`. -/
+/-- *In degree zero, restriction is the ground-level inclusion on representatives.* The
+representative of a class in the ground level $`A^U` of $`K/F` gives the class of the same element
+in the ground level $`A^{U'}` of $`K/E`. -/
 theorem tateRes_zero_H0π (T : LayerRestriction small big) (F : Formation G)
     (x : (big.rep F).ρ.invariants) :
     T.tateRes F 0 (TateCohomology.H0π (big.rep F) x) =
@@ -232,9 +243,9 @@ theorem tateRes_zero_H0π (T : LayerRestriction small big) (F : Formation G)
     NormalLayer.tateHZeroEquivNormQuotient_H0π, LinearEquiv.apply_symm_apply]
 
 -- Not `@[simp]`: the `@[simp]` lemma `tateRes_zero` rewrites its left-hand side first.
-/-- **In degree zero, restriction is the ground-level inclusion on zero-dimensional classes.** The
-zero-dimensional Tate class of an element of the ground level `A^U` of `K/F` restricts to the
-zero-dimensional Tate class of the same element in the ground level `A^{U'}` of `K/E`. -/
+/-- *In degree zero, restriction is the ground-level inclusion on zero-dimensional classes.* The
+zero-dimensional Tate class of an element of the ground level $`A^U` of $`K/F` restricts to the
+zero-dimensional Tate class of the same element in the ground level $`A^{U'}` of $`K/E`. -/
 theorem tateRes_zeroTateClass (T : LayerRestriction small big) (F : Formation G)
     (a : F.level big.ground) :
     T.tateRes F 0 (big.zeroTateClass F a) = small.zeroTateClass F (T.groundInclusion F a) := by
@@ -242,10 +253,11 @@ theorem tateRes_zeroTateClass (T : LayerRestriction small big) (F : Formation G)
   rw [NormalLayer.zeroTateClass_groundLevelEquiv, T.tateRes_zero_H0π,
     ← NormalLayer.zeroTateClass_groundLevelEquiv, LinearEquiv.apply_symm_apply]
 
-/-- The **relative transfer of norm kernels** along a restriction: the transfer of the image of
-`Gal(K/E)` in `Gal(K/F)`, read back into the smaller layer through `repIso`. On representatives,
-degree `-1` restriction is this map (`tateRes_neg_one_HNegOneπ`); it is the wrong-way partner of
-`LayerRestriction.kerNormInclusion`. -/
+/-- The *relative transfer of norm kernels* along a restriction: the transfer of the image of
+$`\operatorname{Gal}(K/E)` in $`\operatorname{Gal}(K/F)`, read back into the smaller layer through
+{name}`repIso`. On representatives, degree $`-1` restriction is this map
+({forward}`tateRes_neg_one_HNegOneπ`); it is the wrong-way partner of
+{name}`LayerRestriction.kerNormInclusion`. -/
 def kerNormTransfer (T : LayerRestriction small big) (F : Formation G) :
     LinearMap.ker (big.rep F).ρ.norm →ₗ[ℤ] LinearMap.ker (small.rep F).ρ.norm :=
   (TauCeti.TateCohomology.mapKerNorm
@@ -266,7 +278,7 @@ theorem kerNormTransfer_apply (T : LayerRestriction small big) (F : Formation G)
   -- `(T.repIso F).inv.hom` by definition of `Representation.equivOfIso`.
   rfl
 
-/-- **In degree minus one, layer Tate restriction is the relative transfer** on representatives. -/
+/-- *In degree minus one, layer Tate restriction is the relative transfer* on representatives. -/
 theorem tateRes_neg_one_HNegOneπ (T : LayerRestriction small big) (F : Formation G)
     (x : LinearMap.ker (big.rep F).ρ.norm) :
     T.tateRes F (-1) (TauCeti.TateCohomology.HNegOneπ (big.rep F) x) =
@@ -280,9 +292,9 @@ section Towers
 
 variable {a b c : NormalLayer G}
 
-/-- **The norm-kernel transfer is transitive along a tower, modulo the augmentation submodule.**
+/-- *The norm-kernel transfer is transitive along a tower, modulo the augmentation submodule.*
 The transfer is transitive only up to the choice of coset representatives, and that choice is
-invisible in degree `-1` Tate cohomology, which is the norm kernel modulo exactly this
+invisible in degree $`-1` Tate cohomology, which is the norm kernel modulo exactly this
 submodule. -/
 theorem kerNormTransfer_trans_sub_mem (T : LayerRestriction a b) (T' : LayerRestriction b c)
     (F : Formation G) (y : LinearMap.ker (c.rep F).ρ.norm) :
@@ -379,14 +391,14 @@ private theorem tateRes_negSucc_succ_trans (T : LayerRestriction a b) (T' : Laye
     exact (T'.repIso_hom_apply_coe F _).trans
       ((T.repIso_hom_apply_coe F x).trans ((T.trans T').repIso_hom_apply_coe F x).symm)
 
-/-- **Tate restriction is functorial along a tower, in every integer degree**, as an identity of
-morphisms: restricting from `K/F` to `K/E'` is restricting from `K/F` to `K/E` and then from `K/E`
-to `K/E'`.
+/-- *Tate restriction is functorial along a tower, in every integer degree*, as an identity of
+morphisms: restricting from $`K/F` to $`K/E'` is restricting from $`K/F` to $`K/E` and then from
+$`K/E` to $`K/E'`.
 
-Unlike the nonnegative degrees, degree `-1` is not a formal consequence
+Unlike the nonnegative degrees, degree $`-1` is not a formal consequence
 of functoriality of some change-of-group map: there restriction is the relative transfer, which is
-transitive only modulo the augmentation submodule — exactly the submodule degree `-1` Tate
-cohomology divides by. See `kerNormTransfer_trans_sub_mem`. -/
+transitive only modulo the augmentation submodule — exactly the submodule degree $`-1` Tate
+cohomology divides by. See {name}`kerNormTransfer_trans_sub_mem`. -/
 @[reassoc]
 theorem tateRes_trans_eq_comp (T : LayerRestriction a b) (T' : LayerRestriction b c)
     (F : Formation G) (r : ℤ) : (T.trans T').tateRes F r = T'.tateRes F r ≫ T.tateRes F r := by
@@ -403,8 +415,8 @@ theorem tateRes_trans_eq_comp (T : LayerRestriction a b) (T' : LayerRestriction 
       exact kerNormTransfer_trans_sub_mem T T' F y
   · exact tateRes_negSucc_succ_trans T T' F n
 
-/-- **Tate restriction is functorial along a tower, in every integer degree.** Restricting from
-`K/F` to `K/E` and then to `K/E'` agrees with direct restriction from `K/F` to `K/E'`. -/
+/-- *Tate restriction is functorial along a tower, in every integer degree.* Restricting from
+$`K/F` to $`K/E` and then to $`K/E'` agrees with direct restriction from $`K/F` to $`K/E'`. -/
 -- Not `@[simp]`: `LayerRestriction` is a `Prop`, so the left-hand side does not mention `T`, `T'`
 -- or the middle layer, and `simp` could never instantiate them.
 theorem tateRes_trans (T : LayerRestriction a b) (T' : LayerRestriction b c) (F : Formation G)
@@ -413,7 +425,7 @@ theorem tateRes_trans (T : LayerRestriction a b) (T' : LayerRestriction b c) (F 
 
 end Towers
 
-/-- **Corestriction after restriction is multiplication by the relative degree** `[E : F]`, in
+/-- *Corestriction after restriction is multiplication by the relative degree* $`[E : F]`, in
 every Tate degree. -/
 @[reassoc, elementwise]
 theorem tateCor_tateRes (T : LayerRestriction small big) (F : Formation G) (r : ℤ) :
@@ -441,8 +453,8 @@ theorem tateCor_tateRes (T : LayerRestriction small big) (F : Formation G) (r : 
 
 /-! ### Trivial coefficients -/
 
-/-- **Restriction on the Tate cohomology of finite normal layers with trivial integral
-coefficients, in every integer degree.** It uses cohomological restriction in positive degrees,
+/-- *Restriction on the Tate cohomology of finite normal layers with trivial integral
+coefficients, in every integer degree.* It uses cohomological restriction in positive degrees,
 the low-degree maps in degrees zero and minus one, and the homological transfer below them. -/
 def trivialTateRes (T : LayerRestriction small big) :
     (r : ℤ) → big.TrivialTateH r ⟶ small.TrivialTateH r
@@ -474,10 +486,10 @@ theorem trivialTateRes_zero (T : LayerRestriction small big) :
 
 -- Not `@[simp]`: the `@[simp]` lemma `trivialTateRes_zero` rewrites its left-hand side first, so
 -- `simpNF` rejects it.
-/-- **In degree zero, trivial-coefficient restriction is the identity on integral
-representatives.** The class of an integer in `Hhat⁰(Gal(K/F), ℤ)` restricts to the class of the
-same integer in `Hhat⁰(Gal(K/E), ℤ)`. Corestriction instead multiplies representatives by the
-relative degree `[E : F]` (`trivialTateCor_zero_H0π`). -/
+/-- *In degree zero, trivial-coefficient restriction is the identity on integral representatives.*
+The class of an integer in $`\hat{H}^0(\operatorname{Gal}(K/F), \mathbb{Z})` restricts to the class
+of the same integer in $`\hat{H}^0(\operatorname{Gal}(K/E), \mathbb{Z})`. Corestriction instead
+multiplies representatives by the relative degree $`[E : F]` ({name}`trivialTateCor_zero_H0π`). -/
 theorem trivialTateRes_zero_H0π (T : LayerRestriction small big)
     (x : (Rep.trivial ℤ big.Gal ℤ).ρ.invariants) :
     T.trivialTateRes 0 (TauCeti.TateCohomology.H0π _ x) =
@@ -528,8 +540,8 @@ theorem trivialTateRes_neg_one (T : LayerRestriction small big) :
         (T.trivialTateRangeIso (-1)).inv :=
   (rfl)
 
-/-- In degree `-(n+2)`, trivial-coefficient Tate restriction is the transfer in group homology of
-degree `n+1`, followed by the range comparison. -/
+/-- In degree $`-(n+2)`, trivial-coefficient Tate restriction is the transfer in group homology of
+degree $`n+1`, followed by the range comparison. -/
 @[simp]
 theorem trivialTateRes_negSucc_succ (T : LayerRestriction small big) (n : ℕ) :
     T.trivialTateRes (Int.negSucc (n + 1)) =
@@ -569,7 +581,7 @@ theorem trivialTateRes_eq_res (T : LayerRestriction small big) (r : ℤ) :
                 (congrArg k.hom (ConcreteCategory.congr_hom hr x).symm))
   | negSucc n => cases n <;> simp
 
-/-- In degree `-2`, trivial-coefficient Tate restriction is first-homology transfer followed by
+/-- In degree $`-2`, trivial-coefficient Tate restriction is first-homology transfer followed by
 the range comparison. -/
 @[simp]
 theorem trivialTateRes_neg_two (T : LayerRestriction small big) :

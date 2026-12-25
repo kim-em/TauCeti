@@ -8,32 +8,41 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.Brauer.SumFormula
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.Hilbert.Invariant
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.InvariantSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert reciprocity
 
-Let `K` be a number field and `a, b ∈ Kˣ`. Hilbert's reciprocity law says that the local Hilbert
-invariants of `a` and `b` at all the places of `K` sum to zero (`hilbertProductFormula`). In its
-cohomological form it is the statement that the local invariants of the Brauer class `(a) ∪ (b)`,
-the cup product of the Kummer classes of `a` and `b`, sum to zero: by
-`finiteInvAt_kummerBrauerClass` and `infiniteInvAt_kummerBrauerClass` these local invariants are
-the Hilbert invariants read in `ℚ/ℤ` (`sumLocalInv_brLocalization_kummerBrauerClass`). The local
-invariants of every Brauer class of `K` sum to zero (`sumLocalInv_brLocalization_eq_zero`), and so
-Hilbert reciprocity holds.
+Let $`K` be a number field and $`a, b \in K^x`. Hilbert's reciprocity law says that the local
+Hilbert invariants of $`a` and $`b` at all the places of $`K` sum to zero
+({forward (full := TauCeti.ClassFieldTheory.hilbertProductFormula)}`hilbertProductFormula`). In its
+cohomological form it is the statement that the local invariants of the Brauer class
+$`(a) \cup (b)`, the cup product of the Kummer classes of $`a` and $`b`, sum to zero: by
+{name (full := TauCeti.ClassFieldTheory.finiteInvAt_kummerBrauerClass)}`finiteInvAt_kummerBrauerClass`
+and
+{name (full := TauCeti.ClassFieldTheory.infiniteInvAt_kummerBrauerClass)}`infiniteInvAt_kummerBrauerClass`
+these local invariants are the Hilbert invariants read in $`\mathbb{Q}/\mathbb{Z}`
+({forward (full := TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_kummerBrauerClass)}`sumLocalInv_brLocalization_kummerBrauerClass`).
+The local invariants of every Brauer class of $`K` sum to zero
+({name (full := TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_eq_zero)}`sumLocalInv_brLocalization_eq_zero`),
+and so Hilbert reciprocity holds.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_kummerBrauerClass`: the sum of the local
-  invariants of the quadratic Kummer-cup class is the sum of the Hilbert invariants, read in
-  `ℚ/ℤ`.
-* `TauCeti.ClassFieldTheory.hilbertProductFormula`: Hilbert reciprocity over every number field.
+* {forward}`TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_kummerBrauerClass`: the sum of the
+  local invariants of the quadratic Kummer-cup class is the sum of the Hilbert invariants, read in
+  $`\mathbb{Q}/\mathbb{Z}`.
+* {forward}`TauCeti.ClassFieldTheory.hilbertProductFormula`: Hilbert reciprocity over every number
+  field.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, Example 8.2, Lemmas 8.4 and 8.5, and
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, Example 8.2, Lemmas 8.4 and 8.5, and
   Theorem 8.1.
-* J. Neukirch, *Algebraic Number Theory*, Springer (1999), Chapter VI, §8.
-* J.-P. Serre, *A Course in Arithmetic*, Springer (1973), Chapter III, §2, Theorem 3.
+* J. Neukirch, _Algebraic Number Theory_, Springer (1999), Chapter VI, §8.
+* J.-P. Serre, _A Course in Arithmetic_, Springer (1973), Chapter III, §2, Theorem 3.
 -/
 
 public section
@@ -46,10 +55,10 @@ open _root_.NumberField
 
 variable {K : Type} [Field K] [NumberField K]
 
-/-- **The sum of the local invariants of the quadratic Kummer-cup class is the sum of the Hilbert
-invariants.** For `a, b ∈ Kˣ`, the sum of the local invariants of the Brauer class `(a) ∪ (b)`
-over all places of `K` is the sum of the Hilbert invariants of `a` and `b`, read in `ℚ/ℤ` through
-`k ↦ k/2`. -/
+/-- *The sum of the local invariants of the quadratic Kummer-cup class is the sum of the Hilbert
+invariants.* For $`a, b \in K^x`, the sum of the local invariants of the Brauer class
+$`(a) \cup (b)` over all places of {lean}`K` is the sum of the Hilbert invariants of {lean}`a` and
+{lean}`b`, read in $`\mathbb{Q}/\mathbb{Z}` through $`k \mapsto k/2`. -/
 theorem sumLocalInv_brLocalization_kummerBrauerClass (a b : Kˣ) :
     sumLocalInv K (brLocalization K (kummerBrauerClass (-1) (.neg_one 0 (by decide)) a b)) =
       ZMod.toRatAddCircle 2 ((∑ v ∈ finiteHilbertSupport K a b, finiteHilbertInvariantAt K v a b) +
@@ -60,8 +69,8 @@ theorem sumLocalInv_brLocalization_kummerBrauerClass (a b : Kˣ) :
   · rw [mem_brauerSupport, finiteInvAt_kummerBrauerClass] at hv
     exact (mem_finiteHilbertSupport K).2 fun h ↦ hv (by rw [h, map_zero])
 
-/-- **Hilbert reciprocity.** For `a, b ∈ Kˣ`, the Hilbert invariants of `a` and `b` at all the
-finite and infinite places of the number field `K` sum to zero. -/
+/-- *Hilbert reciprocity.* For $`a, b \in K^x`, the Hilbert invariants of {lean}`a` and {lean}`b` at
+all the finite and infinite places of the number field {lean}`K` sum to zero. -/
 theorem hilbertProductFormula (a b : Kˣ) :
     (∑ v ∈ finiteHilbertSupport K a b, finiteHilbertInvariantAt K v a b) +
         ∑ w : InfinitePlace K, infiniteHilbertInvariantAt K w a b = 0 :=

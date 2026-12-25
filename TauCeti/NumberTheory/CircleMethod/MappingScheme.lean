@@ -19,7 +19,7 @@ set_option doc.verso true
 # Polynomial maps to a hypersurface with fixed leading vector
 
 Fix a polynomial $`f` and a vector $`x`. The coefficients below degree $`d` of the tuple
-`gⱼ = xⱼ Tᵈ + ∑ᵢ aᵢⱼ Tⁱ` are independent variables. The affine scheme of such tuples
+$`g_j = x_j T^d + \sum_i a_{ij} T^i` are independent variables. The affine scheme of such tuples
 satisfying $`f(g) = 0` has coordinate ring the quotient by {forward}`TauCeti.mappingIdeal`,
 the content ideal of {forward}`TauCeti.mappingEquation`. This retains the entire equation over
 arbitrary coefficient algebras, including rings with nilpotents.
@@ -276,7 +276,8 @@ theorem map_mappingPolynomial_mem_mappingTuples (φ : MvPolynomial (Fin d × σ)
 
 /-- Giving the lower coefficients freely is equivalent to giving a tuple bounded by {lean}`d` whose
 vector of coefficients at {lean}`d` is the image of {lean}`x`. This is the fixed-vector analogue of
-`MvPolynomial.mapEquivMonic`, allowing zero leading coordinates. -/
+{name (scope := "Mathlib.RingTheory.Polynomial.UniversalFactorizationRing")}`MvPolynomial.mapEquivMonic`,
+allowing zero leading coordinates. -/
 def mappingTupleEquiv :
     (MvPolynomial (Fin d × σ) R →ₐ[R] S) ≃
       mappingTuples d (algebraMap R S ∘ x) where

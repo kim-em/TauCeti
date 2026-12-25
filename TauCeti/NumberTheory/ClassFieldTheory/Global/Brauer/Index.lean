@@ -11,41 +11,47 @@ import Mathlib.Algebra.Field.Shrink
 import TauCeti.NumberTheory.ClassFieldTheory.Brauer.CentralSimple.Period
 import TauCeti.NumberTheory.ClassFieldTheory.Global.Brauer.Splitting
 import TauCeti.NumberTheory.NumberField.LocalGlobal.FullLocalDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Period equals index over a number field
 
 Over every field the period of a central simple algebra, the order of its Brauer class, divides its
-index, the degree of the division algebra in its class (`TauCeti.BrauerGroup.orderOf_mk_dvd_index`).
-Over a number field `K` the two are equal (`BrauerGroup.orderOf_eq_index`).
+index, the degree of the division algebra in its class
+({name}`TauCeti.BrauerGroup.orderOf_mk_dvd_index`). Over a number field $`K` the two are equal
+({forward}`BrauerGroup.orderOf_eq_index`).
 
-Let `x` be a Brauer class of period `n`. It is enough to split `x` by an extension `L/K` of degree
-`n`. Take `L` with local degree `n` at every place above the ramification set of `x`, and totally
-complex if `n` is even (`TauCeti.NumberField.exists_forall_finrank_adicCompletion_eq`). Passing from
-`K` to `L` multiplies the local invariants at the finite places by the local degrees, so they all
-vanish over `L`. The invariants at the infinite places are killed by `2`; they vanish over `L`
-because `n` is odd or `L` has no real place. By the Hasse principle `x` is split by `L`
-(`TauCeti.ClassFieldTheory.exists_finrank_eq_and_brBaseChange_eq_zero`).
+Let $`x` be a Brauer class of period $`n`. It is enough to split $`x` by an extension $`L/K` of
+degree $`n`. Take $`L` with local degree $`n` at every place above the ramification set of $`x`, and
+totally complex if $`n` is even
+({name}`TauCeti.NumberField.exists_forall_finrank_adicCompletion_eq`). Passing from $`K` to $`L`
+multiplies the local invariants at the finite places by the local degrees, so they all vanish over
+$`L`. The invariants at the infinite places are killed by $`2`; they vanish over $`L` because $`n`
+is odd or $`L` has no real place. By the Hasse principle $`x` is split by $`L`
+({forward}`TauCeti.ClassFieldTheory.exists_finrank_eq_and_brBaseChange_eq_zero`).
 
 The period is the least common multiple of the denominators of the local invariants
-(`TauCeti.BrauerGroup.orderOf_eq_lcm_finiteInvAt_infiniteInvAt`), hence so is the index. It also
-follows that a class killed by `a ≥ 1` is the class of a central simple algebra of degree `a`.
+({name}`TauCeti.BrauerGroup.orderOf_eq_lcm_finiteInvAt_infiniteInvAt`), hence so is the index. It
+also follows that a class killed by $`a \ge 1` is the class of a central simple algebra of degree
+$`a`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.exists_finrank_eq_and_brBaseChange_eq_zero`: a Brauer class of a number
-  field killed by `n ≥ 1` is split by an extension of degree `n`.
-* `BrauerGroup.orderOf_eq_index` and `CSA.orderOf_mk_eq_index`: the period
+* {forward}`TauCeti.ClassFieldTheory.exists_finrank_eq_and_brBaseChange_eq_zero`: a Brauer class of
+  a number field killed by $`n \ge 1` is split by an extension of degree $`n`.
+* {forward}`BrauerGroup.orderOf_eq_index` and {forward}`CSA.orderOf_mk_eq_index`: the period
   of a Brauer class of a number field, or of a central simple algebra, is its index.
-* `BrauerGroup.index_eq_lcm_finiteInvAt_infiniteInvAt`: the index is the least common
+* {forward}`BrauerGroup.index_eq_lcm_finiteInvAt_infiniteInvAt`: the index is the least common
   multiple of the orders of the local invariants.
-* `BrauerGroup.exists_mk_eq_and_deg_eq_of_pow_eq_one`: a class killed by `a ≥ 1` has a
-  representative of degree `a`.
+* {forward}`BrauerGroup.exists_mk_eq_and_deg_eq_of_pow_eq_one`: a class killed by $`a \ge 1` has a
+  representative of degree $`a`.
 
 ## References
 
-* B. Poonen, *Rational Points on Varieties*, Theorem 1.5.36.
-* J. S. Milne, *Class Field Theory*, Chapter VIII, §2.
+* B. Poonen, _Rational Points on Varieties_, Theorem 1.5.36.
+* J. S. Milne, _Class Field Theory_, Chapter VIII, §2.
 -/
 
 public section
@@ -59,8 +65,8 @@ universe u
 
 namespace TauCeti.ClassFieldTheory
 
-/-- **A Brauer class of a number field killed by `n ≥ 1` is split by an extension of degree `n`.**
-The extension is not asserted to be Galois. -/
+/-- *A Brauer class of a number field killed by $`n \ge 1` is split by an extension of degree
+{lean}`n`.* The extension is not asserted to be Galois. -/
 theorem exists_finrank_eq_and_brBaseChange_eq_zero (K : Type) [Field K] [NumberField K] {n : ℕ}
     (hn : n ≠ 0) (x : Br K) (hx : n • x = 0) :
     ∃ (L : Type) (_ : Field L) (_ : NumberField L) (_ : Algebra K L),
@@ -88,7 +94,7 @@ namespace TauCeti.BrauerGroup
 
 open ClassFieldTheory
 
-/-- The index divides the period for number fields in `Type`, where the local invariants are
+/-- The index divides the period for number fields in {lean}`Type`, where the local invariants are
 defined. -/
 private theorem index_dvd_orderOf_of_type {K : Type} [Field K] [NumberField K]
     (x : BrauerGroup.{0, 0} K) : x.index ∣ orderOf x := by
@@ -104,8 +110,8 @@ private theorem index_dvd_orderOf_of_type {K : Type} [Field K] [NumberField K]
 
 variable {K : Type u} [Field K]
 
-/-- The divisibility `index ∣ period` transports from a number field in `Type` to an isomorphic
-field in any universe. -/
+/-- The divisibility $`\operatorname{index} \mid \operatorname{period}` transports from a number
+field in {lean}`Type` to an isomorphic field in any universe. -/
 private theorem index_dvd_orderOf_of_ringEquiv {K₀ : Type} [Field K₀] [NumberField K₀]
     (e : K₀ ≃+* K) (x : BrauerGroup.{u, u} K) : x.index ∣ orderOf x := by
   let U := ULift.{u} K₀
@@ -137,7 +143,7 @@ open TauCeti.BrauerGroup (mk orderOf_mk_dvd_index index_dvd_orderOf_of_ringEquiv
 
 variable {K : Type u} [Field K] [NumberField K]
 
-/-- **Period equals index over a number field**: the order of a Brauer class of a number field is
+/-- *Period equals index over a number field*: the order of a Brauer class of a number field is
 the degree of its division algebra. -/
 theorem orderOf_eq_index (x : BrauerGroup.{u, u} K) : orderOf x = x.index := by
   refine Nat.dvd_antisymm ?_ ?_
@@ -147,16 +153,16 @@ theorem orderOf_eq_index (x : BrauerGroup.{u, u} K) : orderOf x = x.index := by
     have : NumberField (Shrink.{0} K) := .of_ringEquiv K _ (Shrink.ringEquiv K).symm
     exact index_dvd_orderOf_of_ringEquiv (Shrink.ringEquiv K) x
 
-/-- **Representatives of prescribed degree.** A Brauer class of a number field killed by `a ≥ 1` is
-the class of a central simple algebra of degree `a`. -/
+/-- *Representatives of prescribed degree.* A Brauer class of a number field killed by $`a \ge 1` is
+the class of a central simple algebra of degree {lean}`a`. -/
 theorem exists_mk_eq_and_deg_eq_of_pow_eq_one {x : BrauerGroup.{u, u} K} {a : ℕ} (ha : a ≠ 0)
     (hx : x ^ a = 1) : ∃ A : CSA.{u, u} K, mk A = x ∧ TauCeti.Algebra.deg K A = a :=
   exists_mk_eq_and_deg_eq_of_index_dvd ha
     (orderOf_eq_index x ▸ orderOf_dvd_of_pow_eq_one hx)
 
-/-- **The index of a Brauer class of a number field is the least common multiple of the orders of
-its local invariants**, at the finite places of its ramification set and at the infinite places. The
-order of an element of `ℚ/ℤ` is its denominator. -/
+/-- *The index of a Brauer class of a number field is the least common multiple of the orders of
+its local invariants*, at the finite places of its ramification set and at the infinite places. The
+order of an element of $`\mathbb{Q}/\mathbb{Z}` is its denominator. -/
 theorem index_eq_lcm_finiteInvAt_infiniteInvAt {K : Type} [Field K] [NumberField K]
     (x : BrauerGroup.{0, 0} K) :
     x.index =
@@ -172,7 +178,7 @@ namespace CSA
 
 variable {K : Type u} [Field K] [NumberField K]
 
-/-- **Period equals index over a number field**: the order of the Brauer class of a
+/-- *Period equals index over a number field*: the order of the Brauer class of a
 finite-dimensional central simple algebra over a number field is its index. -/
 theorem orderOf_mk_eq_index (A : CSA.{u, u} K) :
     orderOf (TauCeti.BrauerGroup.mk A) = TauCeti.Algebra.index K A :=

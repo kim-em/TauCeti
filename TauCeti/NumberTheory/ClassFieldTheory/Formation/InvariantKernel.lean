@@ -8,58 +8,68 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Corestriction
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Lifting
 import Mathlib.GroupTheory.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classes with invariant zero, from the layers of prime degree
 
-Let `φ : A → A'` be an equivariant map between the coefficient modules of two formations `F` and
-`F'` on `G`, and let `σ` assign to every finite normal layer `L` a homomorphism
-`σ_L : H²(L, A) → ℚ/ℤ` that does not change under inflation, multiplies by the relative degree
-under restriction, and vanishes on the classes that `φ` kills. For the idele classes of a number
-field, `A` is the ideles, `A'` the idele classes and `σ` the sum of the local invariants. The
-construction of the invariant map of `F'` from `σ` (`ClassFormation.ofDescendedInv`) needs the
-converse: `σ` vanishes *only* on the classes that `φ` kills. For the idele classes of a layer
-`L/F` this says that a class of `H²(Gal(L/F), I_L)`, a family of local Brauer classes split by `L`,
-whose local invariants sum to zero comes from `H²(Gal(L/F), Lˣ)`: the kernel of the sum of the
-local invariants is the image of the Brauer group.
+Let $`\varphi : A \to A'` be an equivariant map between the coefficient modules of two formations
+$`F` and $`F'` on $`G`, and let $`\sigma` assign to every finite normal layer $`L` a homomorphism
+$`\sigma_L : H^2(L, A) \to \mathbb{Q}/\mathbb{Z}` that does not change under inflation, multiplies
+by the relative degree under restriction, and vanishes on the classes that $`\varphi` kills. For the
+idele classes of a number field, $`A` is the ideles, $`A'` the idele classes and $`\sigma` the sum
+of the local invariants. The construction of the invariant map of $`F'` from $`\sigma`
+({name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Formation.DescendedInvariant")}`TauCeti.ClassFieldTheory.ClassFormation.ofDescendedInv`)
+needs the converse: $`\sigma` vanishes _only_ on the classes that $`\varphi` kills. For the idele
+classes of a layer $`L/F` this says that a class of $`H^2(\operatorname{Gal}(L/F), I_L)`, a family
+of local Brauer classes split by $`L`, whose local invariants sum to zero comes from
+$`H^2(\operatorname{Gal}(L/F), L^x)`: the kernel of the sum of the local invariants is the image of
+the Brauer group.
 
-This file reduces that converse to the layers of prime degree, provided that `H¹` of every layer
-of `F'` vanishes and that `φ` is surjective on `H²` of every layer of prime degree. The reduction
-is by induction on the degree `n` of `L`, with Galois group `Γ`
-(`NormalLayer.map_eq_zero_of_prime_degree`). Let `y` be a class of `H²(L, A)` with `σ(y) = 0`, and
-`x = φ(y)`.
+This file reduces that converse to the layers of prime degree, provided that $`H^1` of every layer
+of $`F'` vanishes and that $`\varphi` is surjective on $`H^2` of every layer of prime degree. The
+reduction is by induction on the degree $`n` of $`L`, with Galois group $`\Gamma`
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.map_eq_zero_of_prime_degree)}`NormalLayer.map_eq_zero_of_prime_degree`).
+Let $`y` be a class of $`H^2(L, A)` with $`\sigma(y) = 0`, and $`x = \varphi(y)`.
 
-* If `Γ` is not a `p`-group for any prime `p`, every Sylow subgroup `P` of `Γ` is proper. The
-  restriction of `y` to the layer of `P` has `σ = [Γ : P] • 0 = 0`, so by induction `x` restricts
-  to zero there, and corestricting back gives `[Γ : P] • x = 0`. The indices of the Sylow
-  subgroups have no common prime factor, so `x = 0`.
-* If `Γ` is a nontrivial `p`-group, it has a normal subgroup `N` of index `p`, and `L` refines the
-  layer `L_N` of `Γ ⧸ N`, of degree `p`. The restriction of `x` to the layer of `N` vanishes by
-  induction, so by the inflation-restriction sequence `x` is inflated from a class `x₀` of
-  `H²(L_N, A')`. That class is `φ(y₀)` by the surjectivity of `φ` in prime degree, and
-  `φ(y - infl y₀) = 0`, so `σ(y₀) = σ(infl y₀) = σ(y) = 0`. The prime-degree case gives
-  `x₀ = φ(y₀) = 0`, hence `x = 0`.
+* If $`\Gamma` is not a $`p`-group for any prime $`p`, every Sylow subgroup $`P` of $`\Gamma` is
+  proper. The restriction of $`y` to the layer of $`P` has $`\sigma = [\Gamma : P] \cdot 0 = 0`, so
+  by induction $`x` restricts to zero there, and corestricting back gives
+  $`[\Gamma : P] \cdot x = 0`. The indices of the Sylow subgroups have no common prime factor, so
+  $`x = 0`.
+* If $`\Gamma` is a nontrivial $`p`-group, it has a normal subgroup $`N` of index $`p`, and $`L`
+  refines the layer $`L_N` of $`\Gamma / N`, of degree $`p`. The restriction of $`x` to the layer of
+  $`N` vanishes by induction, so by the inflation-restriction sequence $`x` is inflated from a class
+  $`x_0` of $`H^2(L_N, A')`. That class is $`\varphi(y_0)` by the surjectivity of $`\varphi` in
+  prime degree, and $`\varphi(y - \operatorname{infl}(y_0)) = 0`, so
+  $`\sigma(y_0) = \sigma(\operatorname{infl}(y_0)) = \sigma(y) = 0`. The prime-degree case gives
+  $`x_0 = \varphi(y_0) = 0`, hence $`x = 0`.
 
 The prime-degree case itself is a counting statement
-(`NormalLayer.map_eq_zero_of_natCard_H2_dvd_degree`): on a layer `L` of degree `n` carrying a
-class `z` with `σ(z) = 1/n`, if `#H²(L, A') ∣ n`, then `φ(z)` generates `H²(L, A')`, so every class
-`φ(y)` is a multiple `k • φ(z)`; then `σ(y) = k • (1/n)`, and `σ(y) = 0` forces `n ∣ k`, so
-`φ(y) = 0`. For the idele classes the divisibility is the second fundamental inequality, and on a
-layer of prime degree `p` a class with `σ = 1/p` comes from a place of local degree `p`.
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.map_eq_zero_of_natCard_H2_dvd_degree)}`NormalLayer.map_eq_zero_of_natCard_H2_dvd_degree`):
+on a layer $`L` of degree $`n` carrying a class $`z` with $`\sigma(z) = 1/n`, if
+$`\#H^2(L, A') \mid n`, then $`\varphi(z)` generates $`H^2(L, A')`, so every class $`\varphi(y)` is
+a multiple $`k \cdot \varphi(z)`; then $`\sigma(y) = k \cdot (1/n)`, and $`\sigma(y) = 0` forces
+$`n \mid k`, so $`\varphi(y) = 0`. For the idele classes the divisibility is the second fundamental
+inequality, and on a layer of prime degree $`p` a class with $`\sigma = 1/p` comes from a place of
+local degree $`p`.
 
 ## Main statements
 
-* `TauCeti.ClassFieldTheory.NormalLayer.map_eq_zero_of_natCard_H2_dvd_degree`: on a layer of
-  degree `n` with `#H²(L, A') ∣ n` and a class with `σ = 1/n`, the classes with `σ = 0` are killed
-  by `φ`.
-* `TauCeti.ClassFieldTheory.NormalLayer.map_eq_zero_of_prime_degree`: if the classes with `σ = 0`
-  are killed by `φ` on the layers of prime degree, they are killed by `φ` on every layer.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.map_eq_zero_of_natCard_H2_dvd_degree`: on a layer
+  of degree $`n` with $`\#H^2(L, A') \mid n` and a class with $`\sigma = 1/n`, the classes with
+  $`\sigma = 0` are killed by $`\varphi`.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.map_eq_zero_of_prime_degree`: if the classes with
+  $`\sigma = 0` are killed by $`\varphi` on the layers of prime degree, they are killed by
+  $`\varphi` on every layer.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VIII, §4.
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VII, §11.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VIII, §4.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VII, §11.
 -/
 
 public section
@@ -82,9 +92,9 @@ variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Compa
   (h1 : ∀ L : NormalLayer G, Subsingleton (L.H F' 1))
 
 include hker in
-/-- **On a layer with a class of invariant `1/n`, only the classes killed by `φ` have invariant
-zero**, when the order of `H²(L, A')` divides the degree `n` of `L`: a class `y` of `H²(L, A)` with
-`σ(y) = 0` has `φ(y) = 0`. -/
+/-- *On a layer with a class of invariant $`1/n`, only the classes killed by {lean}`φ` have
+invariant zero*, when the order of $`H^2(L, A')` divides the degree $`n` of {lean}`L`: a class
+{lean}`y` of $`H^2(L, A)` with $`\sigma(y) = 0` has $`\varphi(y) = 0`. -/
 theorem map_eq_zero_of_natCard_H2_dvd_degree {L : NormalLayer G}
     (h2 : Nat.card (L.H F' 2) ∣ L.degree)
     (hgen : ∃ z : L.H F 2, σ L z = ((1 / L.degree : ℚ) : AddCircle (1 : ℚ))) {y : L.H F 2}
@@ -111,11 +121,11 @@ theorem map_eq_zero_of_natCard_H2_dvd_degree {L : NormalLayer G}
     groupCohomology.natCard_nsmul_eq_zero, zsmul_zero]
 
 include hσ hker h1 in
-/-- **The prime-degree case of the reduction, for a `p`-group layer.** Suppose that `L` has degree
-`n ≠ 1` and Galois group a `p`-group, so that `L` refines the layer of a quotient of order `p`. If
-`φ` is surjective on `H²` and kills the classes with `σ = 0` on the layers of prime degree, and
-the class `φ(y)` restricts to zero on every layer of smaller degree, then `φ(y) = 0` for a class
-`y` with `σ(y) = 0`. -/
+/-- *The prime-degree case of the reduction, for a {lean}`p`-group layer.* Suppose that {lean}`L`
+has degree $`n \ne 1` and Galois group a {lean}`p`-group, so that {lean}`L` refines the layer of a
+quotient of order {lean}`p`. If {lean}`φ` is surjective on $`H^2` and kills the classes with
+$`\sigma = 0` on the layers of prime degree, and the class $`\varphi(y)` restricts to zero on every
+layer of smaller degree, then $`\varphi(y) = 0` for a class {lean}`y` with $`\sigma(y) = 0`. -/
 private theorem map_eq_zero_of_isPGroup
     (hsurj : ∀ L : NormalLayer G, L.degree.Prime → ∀ x : L.H F' 2, ∃ y : L.H F 2,
       groupCohomology.map (MonoidHom.id L.Gal) (L.repMap φ) 2 y = x)
@@ -150,9 +160,10 @@ private theorem map_eq_zero_of_isPGroup
     rwa [map_sub, hy, hσ, zero_sub, neg_eq_zero] at h
   rw [← hx₀, hprime _ hQ y₀ hσ₀, map_zero]
 
-/-- **The prime-degree case of the reduction, for a layer that is not a `p`-group.** If the class
-`φ(y)` restricts to zero on every layer of smaller degree, then the index of every Sylow subgroup
-kills it, and so it vanishes, as the indices of the Sylow subgroups have no common prime factor. -/
+/-- *The prime-degree case of the reduction, for a layer that is not a $`p`-group.* If the class
+$`\varphi(y)` restricts to zero on every layer of smaller degree, then the index of every Sylow
+subgroup kills it, and so it vanishes, as the indices of the Sylow subgroups have no common prime
+factor. -/
 private theorem map_eq_zero_of_not_isPGroup
     {L : NormalLayer G} {n : ℕ} (hn : L.degree = n) {y : L.H F 2}
     (hpg : ¬∃ p, p.Prime ∧ IsPGroup p L.Gal)
@@ -186,11 +197,12 @@ private theorem map_eq_zero_of_not_isPGroup
     ((Nat.minFac_dvd _).trans (addOrderOf_dvd_of_nsmul_eq_zero (hsyl _ _)))
 
 include hσ hres hker h1 in
-/-- **The classes with invariant zero are killed by `φ`, from the layers of prime degree.** Suppose
-that `σ` does not change under inflation, multiplies by the relative degree under restriction and
-vanishes on the classes that `φ` kills, and that `H¹` of every layer of `F'` vanishes. If, on every
-layer of prime degree, `φ` is surjective on `H²` and kills every class with `σ = 0`, then on every
-layer `L` a class `y` of `H²(L, A)` with `σ(y) = 0` has `φ(y) = 0`. -/
+/-- *The classes with invariant zero are killed by {lean}`φ`, from the layers of prime degree.*
+Suppose that {lean}`σ` does not change under inflation, multiplies by the relative degree under
+restriction and vanishes on the classes that {lean}`φ` kills, and that $`H^1` of every layer of
+{lean}`F'` vanishes. If, on every layer of prime degree, {lean}`φ` is surjective on $`H^2` and kills
+every class with $`\sigma = 0`, then on every layer {lean}`L` a class {lean}`y` of $`H^2(L, A)` with
+$`\sigma(y) = 0` has $`\varphi(y) = 0`. -/
 theorem map_eq_zero_of_prime_degree
     (hsurj : ∀ L : NormalLayer G, L.degree.Prime → ∀ x : L.H F' 2, ∃ y : L.H F 2,
       groupCohomology.map (MonoidHom.id L.Gal) (L.repMap φ) 2 y = x)

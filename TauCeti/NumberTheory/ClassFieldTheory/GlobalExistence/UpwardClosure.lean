@@ -8,46 +8,52 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.GlobalExistence.NormLimitation
 
 import TauCeti.NumberTheory.ClassFieldTheory.Formation.Reciprocity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upward closure and descent of global norm subgroups
 
-Let `K` be a number field. This file proves the two inputs of global existence that come from
-global reciprocity alone, as opposed to the Kummer theory of `S`-units:
+Let $`K` be a number field. This file proves the two inputs of global existence that come from
+global reciprocity alone, as opposed to the Kummer theory of $`S`-units:
 
-* **upward closure** (`exists_abelianLayer_globalNormSubgroup_eq_of_le`): a subgroup of `C_K`
-  containing the norm subgroup of a finite Galois extension is the norm subgroup of a finite
-  **abelian** extension. More generally, a subgroup containing the idele-class norm group
-  `N_{M/K}(C_M)` of any finite extension `M/K` is such a norm subgroup
-  (`exists_abelianLayer_globalNormSubgroup_eq_of_range_ideleClassNormMap_le`);
-* **descent along a finite extension**
-  (`exists_abelianLayer_globalNormSubgroup_eq_of_comap_ideleClassNorm`): if `L/K` is a finite
-  extension and the preimage of `N ≤ C_K` under the idele-class norm `N_{L/K} : C_L → C_K`
-  contains a norm subgroup over `L`, then `N` is the norm subgroup of a finite abelian extension
-  of `K`.
+* *upward closure*
+  ({forward (full := TauCeti.ClassFieldTheory.exists_abelianLayer_globalNormSubgroup_eq_of_le)}`exists_abelianLayer_globalNormSubgroup_eq_of_le`):
+  a subgroup of $`C_K` containing the norm subgroup of a finite Galois extension is the norm
+  subgroup of a finite *abelian* extension. More generally, a subgroup containing the idele-class
+  norm group $`N_{M/K}(C_M)` of any finite extension $`M/K` is such a norm subgroup
+  ({forward (full := TauCeti.ClassFieldTheory.exists_abelianLayer_globalNormSubgroup_eq_of_range_ideleClassNormMap_le)}`exists_abelianLayer_globalNormSubgroup_eq_of_range_ideleClassNormMap_le`);
+* *descent along a finite extension*
+  ({forward (full := TauCeti.ClassFieldTheory.exists_abelianLayer_globalNormSubgroup_eq_of_comap_ideleClassNorm)}`exists_abelianLayer_globalNormSubgroup_eq_of_comap_ideleClassNorm`):
+  if $`L/K` is a finite extension and the preimage of $`N \le C_K` under the idele-class norm
+  $`N_{L/K} : C_L \to C_K` contains a norm subgroup over $`L`, then $`N` is the norm subgroup of a
+  finite abelian extension of $`K`.
 
 Upward closure is the upward closure of the norm subgroups of any class formation
-(`ClassFormation.exists_abelianLayer_normSubgroup_eq_of_le`), applied to the global class
-formation and read on `C_K` through `globalGroundOrderIso`. Descent follows by composing norms in
-the tower `M/L/K`: `N_{M/K}(C_M) = N_{L/K}(N_{M/L}(C_M)) ≤ N`.
+({name (full := TauCeti.ClassFieldTheory.ClassFormation.exists_abelianLayer_normSubgroup_eq_of_le)}`ClassFormation.exists_abelianLayer_normSubgroup_eq_of_le`),
+applied to the global class formation and read on $`C_K` through
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`globalGroundOrderIso`. Descent follows by composing
+norms in the tower $`M/L/K`: $`N_{M/K}(C_M) = N_{L/K}(N_{M/L}(C_M)) \le N`.
 
-In the proof of global existence by induction on the index, descent is applied to `L = K(ζ_p)` to
-reduce to fields containing the `p`-th roots of unity, where the Kummer case applies.
+In the proof of global existence by induction on the index, descent is applied to $`L = K(\zeta_p)`
+to reduce to fields containing the $`p`-th roots of unity, where the Kummer case applies.
 
 ## Main results
 
-All in the namespace `TauCeti.ClassFieldTheory`:
+All in the namespace TauCeti.ClassFieldTheory:
 
-* `exists_abelianLayer_globalNormSubgroup_eq_of_le`: upward closure of global norm subgroups.
-* `exists_abelianLayer_globalNormSubgroup_eq_of_range_ideleClassNormMap_le`: upward closure from
-  the idele-class norm group of any finite extension.
-* `exists_abelianLayer_globalNormSubgroup_eq_of_comap_ideleClassNorm`: descent of norm subgroups
-  along a finite extension.
+* {forward (full := TauCeti.ClassFieldTheory.exists_abelianLayer_globalNormSubgroup_eq_of_le)}`exists_abelianLayer_globalNormSubgroup_eq_of_le`:
+  upward closure of global norm subgroups.
+* {forward (full := TauCeti.ClassFieldTheory.exists_abelianLayer_globalNormSubgroup_eq_of_range_ideleClassNormMap_le)}`exists_abelianLayer_globalNormSubgroup_eq_of_range_ideleClassNormMap_le`:
+  upward closure from the idele-class norm group of any finite extension.
+* {forward (full := TauCeti.ClassFieldTheory.exists_abelianLayer_globalNormSubgroup_eq_of_comap_ideleClassNorm)}`exists_abelianLayer_globalNormSubgroup_eq_of_comap_ideleClassNorm`:
+  descent of norm subgroups along a finite extension.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, §9 (Lemmas 9.1 and 9.4).
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §6.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, §9 (Lemmas 9.1 and 9.4).
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §6.
 -/
 
 public noncomputable section
@@ -60,9 +66,9 @@ open NormalLayer GlobalNumberFields
 
 variable {K : Type} [Field K] [NumberField K]
 
-/-- **Upward closure of global norm subgroups.** For a number field `K`, a subgroup of `C_K`
-containing the norm subgroup of the finite Galois extension cut out by `V` is the norm subgroup of
-a finite abelian extension. -/
+/-- *Upward closure of global norm subgroups.* For a number field {lean}`K`, a subgroup of $`C_K`
+containing the norm subgroup of the finite Galois extension cut out by {lean}`V` is the norm
+subgroup of a finite abelian extension. -/
 theorem exists_abelianLayer_globalNormSubgroup_eq_of_le
     {V : OpenNormalSubgroup (AbsoluteGaloisGroup K)} {N : Subgroup (IdeleClassGroup (𝓞 K) K)}
     (h : globalNormSubgroup K V ≤ N) :
@@ -73,11 +79,11 @@ theorem exists_abelianLayer_globalNormSubgroup_eq_of_le
   refine ⟨W, hW, (globalGroundOrderIso K).injective ?_⟩
   rw [globalGroundOrderIso_globalNormSubgroup, hWN]
 
-/-- **Upward closure from a finite extension.** For a number field `K`, a subgroup of `C_K`
-containing the idele-class norm group `N_{M/K}(C_M)` of a finite extension `M/K` is the norm
-subgroup of a finite abelian extension. The extension `M` need not be Galois, nor lie in the
-separable closure: the normal closure of an embedding of `M` into `Kˢ` is a finite Galois extension
-with a smaller norm group. -/
+/-- *Upward closure from a finite extension.* For a number field {lean}`K`, a subgroup of $`C_K`
+containing the idele-class norm group $`N_{M/K}(C_M)` of a finite extension $`M/K` is the norm
+subgroup of a finite abelian extension. The extension {lean}`M` need not be Galois, nor lie in the
+separable closure: the normal closure of an embedding of {lean}`M` into $`K^s` is a finite Galois
+extension with a smaller norm group. -/
 theorem exists_abelianLayer_globalNormSubgroup_eq_of_range_ideleClassNormMap_le
     {M : Type*} [Field M] [NumberField M] [Algebra K M] {N : Subgroup (IdeleClassGroup (𝓞 K) K)}
     (h : (ideleClassNormMap K M : IdeleClassGroup (𝓞 M) M →* IdeleClassGroup (𝓞 K) K).range ≤ N) :
@@ -91,10 +97,11 @@ theorem exists_abelianLayer_globalNormSubgroup_eq_of_range_ideleClassNormMap_le
   exact range_ideleClassNormMap_le_of_algHom ((IntermediateField.equivOfEq hV.symm).toAlgHom.comp
     ((normalClosure.algHomEquiv K M (SeparableClosure K)).symm IsSepClosed.lift))
 
-/-- **Descent of norm subgroups along a finite extension.** Let `L/K` be an extension of number
-fields and `N ≤ C_K`. If the preimage of `N` under the idele-class norm `N_{L/K} : C_L → C_K`
-contains the norm subgroup of the layer `W` of `G_L` (in particular, if it is that norm subgroup),
-then `N` is the norm subgroup of a finite abelian extension of `K`. -/
+/-- *Descent of norm subgroups along a finite extension.* Let $`L/K` be an extension of number
+fields and $`N \le C_K`. If the preimage of {lean}`N` under the idele-class norm
+$`N_{L/K} : C_L \to C_K` contains the norm subgroup of the layer {lean}`W` of $`G_L` (in particular,
+if it is that norm subgroup), then {lean}`N` is the norm subgroup of a finite abelian extension of
+{lean}`K`. -/
 theorem exists_abelianLayer_globalNormSubgroup_eq_of_comap_ideleClassNorm
     {L : Type} [Field L] [NumberField L] [Algebra K L] {N : Subgroup (IdeleClassGroup (𝓞 K) K)}
     {W : OpenNormalSubgroup (AbsoluteGaloisGroup L)}

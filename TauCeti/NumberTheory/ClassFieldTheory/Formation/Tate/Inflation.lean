@@ -9,59 +9,82 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Character
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.GaloisMaps
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Theorem
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.ChangeOfGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inflation, the Tate isomorphism and character classes of a class formation
 
-A refinement `LayerRefinement old new` enlarges the top field of a finite normal layer from `K` to
-`L` over the same ground field `F`. Inflation of positive-degree Tate cohomology along it, with
-formation coefficients (`LayerRefinement.tateInfl`) and with trivial integral coefficients
-(`LayerRefinement.trivialTateInfl`), is change of group along the quotient map of Galois groups
-`Gal(L/F) → Gal(K/F)` (`LayerRefinement.tateInfl_eq_posMap`,
-`LayerRefinement.trivialTateInfl_eq_posMap`). Since change of group preserves the Tate cup product,
-inflating cup product with a degree-two class is cup product of the inflated classes
-(`LayerRefinement.cupClass_infl`).
+A refinement {name (full := TauCeti.ClassFieldTheory.LayerRefinement)}`LayerRefinement` from layer
+$`old` to layer $`new` enlarges the top field of a finite normal layer from $`K` to $`L` over the
+same ground field $`F`. Inflation of positive-degree Tate cohomology along it, with formation
+coefficients
+({name (full := TauCeti.ClassFieldTheory.LayerRefinement.tateInfl)}`LayerRefinement.tateInfl`) and
+with trivial integral coefficients
+({name (full := TauCeti.ClassFieldTheory.LayerRefinement.trivialTateInfl)}`LayerRefinement.trivialTateInfl`),
+is change of group along the quotient map of Galois groups
+$`\operatorname{Gal}(L/F) \to \operatorname{Gal}(K/F)`
+({forward (full := TauCeti.ClassFieldTheory.LayerRefinement.tateInfl_eq_posMap)}`LayerRefinement.tateInfl_eq_posMap`,
+{forward (full := TauCeti.ClassFieldTheory.LayerRefinement.trivialTateInfl_eq_posMap)}`LayerRefinement.trivialTateInfl_eq_posMap`).
+Since change of group preserves the Tate cup product, inflating cup product with a degree-two class
+is cup product of the inflated classes
+({forward (full := TauCeti.ClassFieldTheory.LayerRefinement.cupClass_infl)}`LayerRefinement.cupClass_infl`).
 
 For a class formation the fundamental class does not inflate to the fundamental class:
-`inf u_{K/F} = [L : K] • u_{L/F}` (`ClassFormation.fundamentalClass_infl`). Hence Tate's
-isomorphism `H^r(Gal(K/F), ℤ) ≃ H^{r+2}(Gal(K/F), A^{V})` satisfies the scaled inflation formula
+$`\inf u_{K/F} = [L : K] \cdot u_{L/F}`
+({name (full := TauCeti.ClassFieldTheory.ClassFormation.fundamentalClass_infl)}`ClassFormation.fundamentalClass_infl`).
+Hence Tate's isomorphism
+$`H^r(\operatorname{Gal}(K/F), \mathbb{Z}) \simeq H^{r+2}(\operatorname{Gal}(K/F), A^V)` satisfies
+the scaled inflation formula
 
-`inf (x ∪ u_{K/F}) = [L : K] • (inf x ∪ u_{L/F})`
+$`\inf (x \cup u_{K/F}) = [L : K] \cdot (\inf x \cup u_{L/F})`
 
-in every positive degree `r` (`ClassFormation.tateIso_infl`). Inflation is not defined in Tate
-degrees at most zero, so the formula has no counterpart there. The restriction and corestriction
-squares of `ClassFormation.tateIso_res` and `ClassFormation.tateIso_cor` commute without a factor;
-the inflation square differs from them exactly by the relative degree.
+in every positive degree $`r`
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.tateIso_infl)}`ClassFormation.tateIso_infl`).
+Inflation is not defined in Tate degrees at most zero, so the formula has no counterpart there. The
+restriction and corestriction squares of
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Naturality")}`TauCeti.ClassFieldTheory.ClassFormation.tateIso_res`
+and
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Naturality")}`TauCeti.ClassFieldTheory.ClassFormation.tateIso_cor`
+commute without a factor; the inflation square differs from them exactly by the relative degree.
 
-The classes through which Artin and Tate characterize the Artin map behave without such a factor.
-A character `χ` of `Gal(K/F)^ab` inflates to the character `χ ∘ π` of `Gal(L/F)^ab`, where
-`π : Gal(L/F)^ab → Gal(K/F)^ab` is the quotient map, and inflation carries the connecting class
-`δχ ∈ H²(Gal(K/F), ℤ)` to `δ(χ ∘ π)` (`LayerRefinement.trivialTateInfl_characterConnectingClass`).
-Cup product with the degree-zero class of `a ∈ A^U` is induced by the coefficient map `n ↦ n • a`,
-which inflation does not see, so inflation carries the Artin character cup `a₀ ∪ δχ` of `K/F` to
-that of `L/F` (`LayerRefinement.cohomologyInfl_artinCharacterCup`). Since inflation preserves
-invariants, `inv_{L/F}(a₀ ∪ δ(χ ∘ π)) = inv_{K/F}(a₀ ∪ δχ)`
-(`ClassFormation.inv_artinCharacterCup_comp_quotientHom`). By the character formula of Artin and
-Tate, `χ(artinMap a) = inv(a₀ ∪ δχ)`, this is the statement that the Artin maps of `K/F` and `L/F`
-are compatible with the quotient map `π`.
+The classes through which Artin and Tate characterize the Artin map behave without such a factor. A
+character $`\chi` of $`\operatorname{Gal}(K/F)^{\mathrm{ab}}` inflates to the character
+$`\chi \circ \pi` of $`\operatorname{Gal}(L/F)^{\mathrm{ab}}`, where
+$`\pi : \operatorname{Gal}(L/F)^{\mathrm{ab}} \to \operatorname{Gal}(K/F)^{\mathrm{ab}}` is the
+quotient map, and inflation carries the connecting class
+$`\delta\chi \in H^2(\operatorname{Gal}(K/F), \mathbb{Z})` to $`\delta(\chi \circ \pi)`
+({forward (full := TauCeti.ClassFieldTheory.LayerRefinement.trivialTateInfl_characterConnectingClass)}`LayerRefinement.trivialTateInfl_characterConnectingClass`).
+Cup product with the degree-zero class of $`a \in A^U` is induced by the coefficient map
+$`n \mapsto n \cdot a`, which inflation does not see, so inflation carries the Artin character cup
+$`a_0 \cup \delta\chi` of $`K/F` to that of $`L/F`
+({forward (full := TauCeti.ClassFieldTheory.LayerRefinement.cohomologyInfl_artinCharacterCup)}`LayerRefinement.cohomologyInfl_artinCharacterCup`).
+Since inflation preserves invariants,
+$`\operatorname{inv}_{L/F}(a_0 \cup \delta(\chi \circ \pi)) = \operatorname{inv}_{K/F}(a_0 \cup \delta\chi)`
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.inv_artinCharacterCup_comp_quotientHom)}`ClassFormation.inv_artinCharacterCup_comp_quotientHom`).
+By the character formula of Artin and Tate,
+$`\chi(\operatorname{artinMap}(a)) = \operatorname{inv}(a_0 \cup \delta\chi)`, this is the statement
+that the Artin maps of $`K/F` and $`L/F` are compatible with the quotient map $`\pi`.
 
 ## Main statements
 
-* `TauCeti.ClassFieldTheory.LayerRefinement.cupClass_infl`: inflation preserves cup product with a
-  degree-two class.
-* `TauCeti.ClassFieldTheory.ClassFormation.tateIso_infl`: the scaled inflation formula for the
-  Tate isomorphism.
-* `TauCeti.ClassFieldTheory.LayerRefinement.trivialTateInfl_characterConnectingClass`: inflation
-  of the connecting class of a character is the connecting class of the inflated character.
-* `TauCeti.ClassFieldTheory.LayerRefinement.cohomologyInfl_artinCharacterCup`: inflation of the
-  Artin character cup is the Artin character cup of the inflated character.
-* `TauCeti.ClassFieldTheory.ClassFormation.inv_artinCharacterCup_comp_quotientHom`: the invariant
-  of the Artin character cup does not change under inflation.
+* {forward}`TauCeti.ClassFieldTheory.LayerRefinement.cupClass_infl`: inflation preserves cup product
+  with a degree-two class.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.tateIso_infl`: the scaled inflation formula for
+  the Tate isomorphism.
+* {forward}`TauCeti.ClassFieldTheory.LayerRefinement.trivialTateInfl_characterConnectingClass`:
+  inflation of the connecting class of a character is the connecting class of the inflated
+  character.
+* {forward}`TauCeti.ClassFieldTheory.LayerRefinement.cohomologyInfl_artinCharacterCup`: inflation of
+  the Artin character cup is the Artin character cup of the inflated character.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.inv_artinCharacterCup_comp_quotientHom`: the
+  invariant of the Artin character cup does not change under inflation.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§1–4.
-* J.-P. Serre, *Local Fields*, Chapter XI, §§1–3.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§1–4.
+* J.-P. Serre, _Local Fields_, Chapter XI, §§1–3.
 -/
 
 public noncomputable section
@@ -142,9 +165,11 @@ theorem cupClass_infl (T : LayerRefinement old new) (F : Formation G) (u : old.H
 -- `dsimp% only [Nat.cast_ofNat]` on the left-hand side, as for
 -- `ClassFormation.tateHIsoH_hom_tateFundamentalClass`: `simp` first normalises the degree
 -- `((2 : ℕ) : ℤ)` of `trivialTateInfl` to `2`.
-/-- **Inflation of the connecting class of a character.** Inflating `δχ ∈ H²(Gal(K/F), ℤ)` to the
-refinement `L/F` gives the connecting class of the inflated character `χ ∘ π`, where
-`π : Gal(L/F)^ab → Gal(K/F)^ab` is the quotient map. -/
+/-- *Inflation of the connecting class of a character.* Inflating
+$`\delta\chi \in H^2(\operatorname{Gal}(K/F), \mathbb{Z})` to the refinement $`L/F` gives the
+connecting class of the inflated character $`\chi \circ \pi`, where
+$`\pi : \operatorname{Gal}(L/F)^{\mathrm{ab}} \to \operatorname{Gal}(K/F)^{\mathrm{ab}}` is the
+quotient map. -/
 @[simp]
 theorem trivialTateInfl_characterConnectingClass (T : LayerRefinement old new)
     (χ : Additive (Group.Abelianization old.Gal) →+ AddCircle (1 : ℚ)) :
@@ -157,10 +182,11 @@ theorem trivialTateInfl_characterConnectingClass (T : LayerRefinement old new)
   ext x
   simp
 
-/-- **Inflation of the Artin character cup.** Inflating the class `a₀ ∪ δχ ∈ H²(Gal(K/F), A^V)`
-of `a ∈ A^U` and a character `χ` of `Gal(K/F)^ab` to the refinement `L/F` gives the class
-`a₀ ∪ δ(χ ∘ π) ∈ H²(Gal(L/F), A^{V'})` of the same element `a` of the common ground level and the
-inflated character. -/
+/-- *Inflation of the Artin character cup.* Inflating the class
+$`a_0 \cup \delta\chi \in H^2(\operatorname{Gal}(K/F), A^V)` of $`a \in A^U` and a character
+{lean}`χ` of $`\operatorname{Gal}(K/F)^{\mathrm{ab}}` to the refinement $`L/F` gives the class
+$`a_0 \cup \delta(\chi \circ \pi) \in H^2(\operatorname{Gal}(L/F), A^{V'})` of the same element
+{lean}`a` of the common ground level and the inflated character. -/
 @[simp]
 theorem cohomologyInfl_artinCharacterCup (T : LayerRefinement old new) (F : Formation G)
     (a : F.level old.ground) (χ : Additive (Group.Abelianization old.Gal) →+ AddCircle (1 : ℚ)) :
@@ -207,10 +233,11 @@ namespace ClassFormation
 
 variable {F : Formation G} {old new : NormalLayer G}
 
-/-- **The scaled inflation formula for the Tate isomorphism.** Under a refinement of the top field
-from `K` to `L`, inflating `x ∪ u_{K/F}` gives `[L : K]` times the cup product of the inflation of
-`x` with `u_{L/F}`, in every positive degree. Unlike restriction and corestriction, the inflation
-square commutes only up to the relative degree, because `inf u_{K/F} = [L : K] • u_{L/F}`. -/
+/-- *The scaled inflation formula for the Tate isomorphism.* Under a refinement of the top field
+from $`K` to $`L`, inflating $`x \cup u_{K/F}` gives $`[L : K]` times the cup product of the
+inflation of {lean}`x` with $`u_{L/F}`, in every positive degree. Unlike restriction and
+corestriction, the inflation square commutes only up to the relative degree, because
+$`\inf u_{K/F} = [L : K] \cdot u_{L/F}`. -/
 theorem tateIso_infl (cf : ClassFormation F) (T : LayerRefinement old new) (r : ℕ) [NeZero r]
     (x : old.TrivialTateH r) :
     T.tateInfl F (r + 2) (cf.tateIso old r x) =
@@ -221,9 +248,11 @@ theorem tateIso_infl (cf : ClassFormation F) (T : LayerRefinement old new) (r : 
     ((AddMonoidHom.mk' (fun u ↦ cupClass F new u r) fun u v ↦ cupClass_add F new u v r).map_nsmul
       _ _)
 
-/-- **The invariant of the Artin character cup is unchanged by inflation.** For `a ∈ A^U` and a
-character `χ` of `Gal(K/F)^ab`, the invariant over the refinement `L/F` of `a₀ ∪ δ(χ ∘ π)` is the
-invariant over `K/F` of `a₀ ∪ δχ`, where `π : Gal(L/F)^ab → Gal(K/F)^ab` is the quotient map. -/
+/-- *The invariant of the Artin character cup is unchanged by inflation.* For $`a \in A^U` and a
+character {lean}`χ` of $`\operatorname{Gal}(K/F)^{\mathrm{ab}}`, the invariant over the refinement
+$`L/F` of $`a_0 \cup \delta(\chi \circ \pi)` is the invariant over $`K/F` of $`a_0 \cup \delta\chi`,
+where $`\pi : \operatorname{Gal}(L/F)^{\mathrm{ab}} \to \operatorname{Gal}(K/F)^{\mathrm{ab}}` is
+the quotient map. -/
 @[simp]
 theorem inv_artinCharacterCup_comp_quotientHom (cf : ClassFormation F) (T : LayerRefinement old new)
     (a : F.level old.ground) (χ : Additive (Group.Abelianization old.Gal) →+ AddCircle (1 : ℚ)) :

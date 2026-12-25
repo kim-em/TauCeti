@@ -10,24 +10,27 @@ public import TauCeti.NumberTheory.Multiquadratic.Three.GenusField
 import TauCeti.NumberTheory.Multiquadratic.CandidateGenusField.Relative.Quadratic
 import TauCeti.NumberTheory.Multiquadratic.Three.TwoRank
 
-/-!
-# The Hilbert and narrow Hilbert class fields of `ℚ(√3)`
+set_option doc.verso true
 
-The ordinary Hilbert class field of `ℚ(√3)` is the base field itself, whereas the narrow
-Hilbert class field is `ℚ(i, √3)`. We use the quadratic base embedded in its prime-discriminant
-compositum, as in the analogous calculation for `ℚ(√-5)`. The narrow identification holds for
-every embedding of the compositum into the separable closure of the base.
+/-!
+# The Hilbert and narrow Hilbert class fields of $`\mathbb{Q}(\sqrt{3})`
+
+The ordinary Hilbert class field of $`\mathbb{Q}(\sqrt{3})` is the base field itself, whereas the
+narrow Hilbert class field is $`\mathbb{Q}(i, \sqrt{3})`. We use the quadratic base embedded in its
+prime-discriminant compositum, as in the analogous calculation for $`\mathbb{Q}(\sqrt{-}5)`. The
+narrow identification holds for every embedding of the compositum into the separable closure of the
+base.
 
 The class number is one and the narrow class number is two. The compositum associated to
-`12 = (-4)·(-3)` is abelian and unramified at every finite prime and has relative degree two,
+$`12 = (-4)\cdot(-3)` is abelian and unramified at every finite prime and has relative degree two,
 so its image exhausts the narrow Hilbert class field. Its nontriviality, contrasted with the
 ordinary Hilbert class field, records why real places must be retained in the ordinary
 unramifiedness condition.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §6.A (genus fields).
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §6 (Hilbert class fields).
+* D. A. Cox, _Primes of the Form x² + ny²_, §6.A (genus fields).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §6 (Hilbert class fields).
 -/
 
 public noncomputable section
@@ -62,8 +65,8 @@ local instance instModuleSqrtThreeIntermediateField
     Module (candidateGenusFieldBase hd) F :=
   Algebra.toModule
 
-/-- **The ordinary Hilbert class field of `ℚ(√3)` is trivial.** Every ideal class of the base
-is principal, and real places are required to remain unramified. -/
+/-- *The ordinary Hilbert class field of $`\mathbb{Q}(\sqrt{3})` is trivial.* Every ideal class of
+the base is principal, and real places are required to remain unramified. -/
 @[simp]
 theorem hilbertClassField_sqrt_three_eq_bot :
     hilbertClassField (candidateGenusFieldBase hd) = ⊥ := by
@@ -72,8 +75,9 @@ theorem hilbertClassField_sqrt_three_eq_bot :
     (minpoly_candidateGenusFieldBaseGen hd TauCeti.NumberField.not_isSquare_three_rat)
     (adjoin_candidateGenusFieldBaseGen_eq_top hd)
 
-/-- The narrow Hilbert class field of `ℚ(√3)` has degree two. Its priority exceeds that of the
-general rule `finrank_narrowHilbertClassField`, so `simp` evaluates the degree to `2`. -/
+/-- The narrow Hilbert class field of $`\mathbb{Q}(\sqrt{3})` has degree two. Its priority exceeds
+that of the general rule {name}`finrank_narrowHilbertClassField`, so {tactic}`simp` evaluates the
+degree to $`2`. -/
 @[simp high + 1]
 theorem finrank_narrowHilbertClassField_sqrt_three :
     Module.finrank (candidateGenusFieldBase hd)
@@ -83,8 +87,9 @@ theorem finrank_narrowHilbertClassField_sqrt_three :
     (minpoly_candidateGenusFieldBaseGen hd TauCeti.NumberField.not_isSquare_three_rat)
     (adjoin_candidateGenusFieldBaseGen_eq_top hd)
 
-/-- **The narrow Hilbert class field of `ℚ(√3)` is its prime-discriminant compositum.**
-The equality holds for every embedding over the quadratic base into its separable closure. -/
+/-- *The narrow Hilbert class field of $`\mathbb{Q}(\sqrt{3})` is its prime-discriminant
+compositum.* The equality holds for every embedding over the quadratic base into its separable
+closure. -/
 @[simp]
 theorem fieldRange_candidateGenusField_three_eq_narrowHilbertClassField
     (ι : candidateGenusField hd →ₐ[candidateGenusFieldBase hd]
@@ -95,8 +100,8 @@ theorem fieldRange_candidateGenusField_three_eq_narrowHilbertClassField
     genusPrimeDiscriminants_three]
   norm_num
 
-/-- **`H⁺(ℚ(√3)) ≃ ℚ(i, √3)`.** This identifies the canonical narrow Hilbert class field
-from global reciprocity with its concrete complex presentation. -/
+/-- *$`H^+(\mathbb{Q}(\sqrt{3})) \simeq \mathbb{Q}(i, \sqrt{3})`.* This identifies the canonical
+narrow Hilbert class field from global reciprocity with its concrete complex presentation. -/
 theorem nonempty_algEquiv_narrowHilbertClassField_sqrt_three :
     Nonempty (narrowHilbertClassField (candidateGenusFieldBase hd) ≃ₐ[ℚ]
       adjoin ℚ ({Complex.I, (Real.sqrt 3 : ℂ)} : Set ℂ)) := by
@@ -110,8 +115,8 @@ theorem nonempty_algEquiv_narrowHilbertClassField_sqrt_three :
   exact ⟨(ι.toRingHom.rangeRestrictFieldEquiv.trans
     (RingEquiv.subfieldCongr (AlgHom.fieldRange_toSubfield ι).symm)).symm.toRatAlgEquiv⟩
 
-/-- The ordinary and narrow Hilbert class fields of `ℚ(√3)` differ: the former has degree one
-and the latter degree two. -/
+/-- The ordinary and narrow Hilbert class fields of $`\mathbb{Q}(\sqrt{3})` differ: the former has
+degree one and the latter degree two. -/
 theorem narrowHilbertClassField_sqrt_three_ne_hilbertClassField :
     narrowHilbertClassField (candidateGenusFieldBase hd) ≠
       hilbertClassField (candidateGenusFieldBase hd) := by
@@ -120,8 +125,8 @@ theorem narrowHilbertClassField_sqrt_three_ne_hilbertClassField :
   rw [h, hilbertClassField_sqrt_three_eq_bot, IntermediateField.finrank_bot] at hdeg
   norm_num at hdeg
 
-/-- **The narrow Hilbert class field of `ℚ(√3)` ramifies at infinity.** Thus finite-prime
-unramifiedness alone does not characterize the ordinary Hilbert class field. -/
+/-- *The narrow Hilbert class field of $`\mathbb{Q}(\sqrt{3})` ramifies at infinity.* Thus
+finite-prime unramifiedness alone does not characterize the ordinary Hilbert class field. -/
 @[simp]
 theorem not_isUnramifiedAtInfinitePlaces_narrowHilbertClassField_sqrt_three :
     ¬ IsUnramifiedAtInfinitePlaces (candidateGenusFieldBase hd)

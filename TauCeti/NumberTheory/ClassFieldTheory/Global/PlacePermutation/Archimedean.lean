@@ -8,22 +8,24 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.PlacePermutation.Basic
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
 
+set_option doc.verso true
+
 /-!
 # Archimedean factors in place permutation lattices
 
-For a finite Galois extension of number fields `L/K`, the Herbrand quotient of the permutation
-lattice on the infinite places of `L` is `2^r`, where `r` is the number of infinite places of
-`K` ramified in `L`. Such a place is real and becomes complex; its decomposition group has
+For a finite Galois extension of number fields $`L/K`, the Herbrand quotient of the permutation
+lattice on the infinite places of $`L` is $`2^r`, where $`r` is the number of infinite places of
+$`K` ramified in $`L`. Such a place is real and becomes complex; its decomposition group has
 order two. Every other infinite place contributes one.
 
 Combining this with the finite-place calculation gives the quotient of the permutation lattice
-on all infinite places and the primes above a finite set `S`. This is the place lattice used in
-the logarithmic comparison for the Herbrand quotient of the `S`-units.
+on all infinite places and the primes above a finite set $`S`. This is the place lattice used in
+the logarithmic comparison for the Herbrand quotient of the $`S`-units.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §3.
-* J. Tate, *Global class field theory*, in Cassels and Fröhlich, *Algebraic Number Theory*,
+* J. S. Milne, _Class Field Theory_, Chapter VII, §3.
+* J. Tate, _Global class field theory_, in Cassels and Fröhlich, _Algebraic Number Theory_,
   Chapter VII.
 -/
 
@@ -55,8 +57,8 @@ theorem herbrandQuotient_ofMulAction_infinitePlace_eq_prod :
   split <;> simp
 
 open scoped Classical in
-/-- The Herbrand quotient of the infinite-place permutation lattice is `2^r`, where `r` is
-exactly the number of infinite places of `K` ramified in `L`. -/
+/-- The Herbrand quotient of the infinite-place permutation lattice is $`2^r`, where $`r` is
+exactly the number of infinite places of {lean}`K` ramified in {lean}`L`. -/
 theorem herbrandQuotient_ofMulAction_infinitePlace :
     TateCohomology.herbrandQuotient (Rep.ofMulAction ℤ (L ≃ₐ[K] L) (InfinitePlace L)) =
       (2 : ℚ) ^ (Finset.univ.filter fun v : InfinitePlace K ↦ ¬ v.IsUnramifiedIn L).card := by
@@ -68,7 +70,7 @@ theorem herbrandQuotient_ofMulAction_infinitePlace :
 
 open scoped Classical in
 /-- The place permutation lattice for a finite set of finite places, together with every
-infinite place, has quotient `2^r` times the product of the finite local degrees. The primes
+infinite place, has quotient $`2^r` times the product of the finite local degrees. The primes
 above the finite places may be chosen arbitrarily. -/
 theorem herbrandQuotient_ofMulAction_places
     (S : Finset (HeightOneSpectrum (𝓞 K)))

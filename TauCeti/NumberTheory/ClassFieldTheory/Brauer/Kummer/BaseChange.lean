@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.BaseChange
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Kummer.Basic
 
+set_option doc.verso true
+
 /-!
 # Base change of Kummer-cup Brauer classes
 
@@ -22,8 +24,8 @@ so the statement preserves the chosen normalization.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XIV, §2.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J.-P. Serre, _Local Fields_, Chapter XIV, §2.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   (6.2.1) and (1.5.3).
 -/
 
@@ -80,7 +82,7 @@ theorem brBaseChange_h2MuToBr_galRepOfModuleH2Equiv_of_dvd {m : ℕ} (h : n ∣ 
       toMul_unitsCoeffBaseChange, toMul_kummerCoeffIncl, toMul_kummerCoeffBaseChangeOfDvd]
 
 /-- With the exponent held fixed, the map to the Brauer group commutes with base change via
-`kummerCoeffBaseChange`. -/
+{name}`kummerCoeffBaseChange`. -/
 theorem brBaseChange_h2MuToBr_galRepOfModuleH2Equiv
     (x : H2 (AbsoluteGaloisGroup K) (KummerCoeff K n)) :
     brBaseChange K L

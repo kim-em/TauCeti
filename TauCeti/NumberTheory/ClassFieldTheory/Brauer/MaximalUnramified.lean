@@ -10,61 +10,71 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Unramified
 public import TauCeti.NumberTheory.LocalField.Unramified.Existence
 import TauCeti.LinearAlgebra.Submodule.DirectedUnion
 import TauCeti.NumberTheory.LocalField.AlgebraicExtension.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant of the unramified Brauer group
 
-Let `K` be a nonarchimedean local field with separable closure `Kˢ`. For every `f ≥ 1`, the
-unramified extension `K_f = TauCeti.unramifiedExtension K Kˢ f` of degree `f` carries the local
-invariant `TauCeti.ClassFieldTheory.unramifiedInv K K_f : H²(Gal(K_f/K), K_fˣ) → ℚ/ℤ`, normalized
-by arithmetic Frobenius, injective with image the subgroup of order `f`. This file glues these
-invariants along the inflations `relBrInfl K K_f : H²(Gal(K_f/K), K_fˣ) → Br K` into the
-invariant of the **unramified Brauer group**
+Let $`K` be a nonarchimedean local field with separable closure $`K^s`. For every $`f \ge 1`, the
+unramified extension $`K_f` = {name}`TauCeti.unramifiedExtension` applied to $`K`, $`K^s` and $`f`
+of degree $`f` carries the local invariant
+$`\operatorname{unramifiedInv}(K, K_f) : H^2(\operatorname{Gal}(K_f/K), K_f^\times) \to \mathbb{Q}/\mathbb{Z}`,
+normalized by arithmetic Frobenius, injective with image the subgroup of order $`f`. This file glues
+these invariants along the inflations
+$`\operatorname{relBrInfl}(K, K_f) : H^2(\operatorname{Gal}(K_f/K), K_f^x) \to \operatorname{Br} K`
+into the invariant of the *unramified Brauer group*
 
-`Br(Kⁿʳ/K) = ⋃_f relBrInfl K K_f (H²(Gal(K_f/K), K_fˣ)) ≤ Br K`,
+$`\operatorname{Br}(K^{nr}/K) = \bigcup_f \operatorname{relBrInfl}(K, K_f)(H^2(\operatorname{Gal}(K_f/K), K_f^\times)) \le \operatorname{Br} K`,
 
 the subgroup of the Brauer classes split by an unramified extension.
 
-The images of the layers form a directed family: for `f ∣ g`, `K_f ⊆ K_g`, and inflation
-`H²(Gal(K_f/K), K_fˣ) → H²(Gal(K_g/K), K_gˣ)` commutes with the inflations into `Br K`
-(`TauCeti.ClassFieldTheory.relBrInfl_map`) and preserves the invariant
-(`TauCeti.ClassFieldTheory.unramifiedInv_map`). Since each `relBrInfl` is injective, a class
-inflated from two layers has the same invariant in both, which defines the invariant on
-`Br(Kⁿʳ/K)`. It is injective because each layer invariant is, and surjective onto `ℚ/ℤ` because
-every element of `ℚ/ℤ` has finite order `f`, and the invariant of `K_f` has image the elements of
-order dividing `f`.
+The images of the layers form a directed family: for $`f \mid g`, $`K_f \subseteq K_g`, and
+inflation $`H^2(\operatorname{Gal}(K_f/K), K_f^x) \to H^2(\operatorname{Gal}(K_g/K), K_g^x)`
+commutes with the inflations into $`\operatorname{Br} K`
+({name}`TauCeti.ClassFieldTheory.relBrInfl_map`) and preserves the invariant
+({name}`TauCeti.ClassFieldTheory.unramifiedInv_map`). Since each
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`relBrInfl` is injective, a class inflated from two
+layers has the same invariant in both, which defines the invariant on
+$`\operatorname{Br}(K^{nr}/K)`. It is injective because each layer invariant is, and surjective onto
+$`\mathbb{Q}/\mathbb{Z}` because every element of $`\mathbb{Q}/\mathbb{Z}` has finite order $`f`,
+and the invariant of $`K_f` has image the elements of order dividing $`f`.
 
 Every Brauer class is in fact split by an unramified extension
-(`TauCeti.ClassFieldTheory.unramifiedBr_eq_top`), so this is the invariant of the full Brauer group
-(`TauCeti.ClassFieldTheory.invMap`).
+({name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Brauer.Invariant")}`TauCeti.ClassFieldTheory.unramifiedBr_eq_top`),
+so this is the invariant of the full Brauer group
+({name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Brauer.Invariant")}`TauCeti.ClassFieldTheory.invMap`).
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.unramifiedBr K`: the unramified Brauer group `Br(Kⁿʳ/K) ≤ Br K`.
-* `TauCeti.ClassFieldTheory.unramifiedBrInv K`: its invariant `Br(Kⁿʳ/K) ≃+ ℚ/ℤ`.
+* {forward}`TauCeti.ClassFieldTheory.unramifiedBr` of $`K`: the unramified Brauer group
+  $`\operatorname{Br}(K^{nr}/K) \le \operatorname{Br} K`.
+* {forward}`TauCeti.ClassFieldTheory.unramifiedBrInv` of $`K`: its invariant
+  $`\operatorname{Br}(K^{nr}/K) \simeq_{+} \mathbb{Q}/\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.mem_unramifiedBr_iff`: a Brauer class is unramified exactly when it
-  is inflated from the unramified extension of some degree.
-* `TauCeti.ClassFieldTheory.relBrInfl_mem_unramifiedBr`: a class inflated from any unramified
-  extension of `K` inside `Kˢ` is unramified.
-* `TauCeti.ClassFieldTheory.unramifiedBrInv_relBrInfl`: on such a class, the invariant is the
-  invariant `unramifiedInv` of the layer.
+* {forward}`TauCeti.ClassFieldTheory.mem_unramifiedBr_iff`: a Brauer class is unramified exactly
+  when it is inflated from the unramified extension of some degree.
+* {forward}`TauCeti.ClassFieldTheory.relBrInfl_mem_unramifiedBr`: a class inflated from any
+  unramified extension of $`K` inside $`K^s` is unramified.
+* {forward}`TauCeti.ClassFieldTheory.unramifiedBrInv_relBrInfl`: on such a class, the invariant is
+  the invariant {forward_lean (ns := TauCeti.ClassFieldTheory)}`unramifiedInv` of the layer.
 
 ## Implementation notes
 
-An unramified extension `E` of `K` inside `Kˢ` carries no preferred topology or valuative
-relation, but any two compatible with those of `K` agree
-(`TauCeti.algebraicExtensionValuativeRel_eq`,
-`TauCeti.algebraicExtensionNormedFieldTopology_eq`), so
-`unramifiedInv K E` does not depend on the choice. The statements are made for an arbitrary
-compatible structure, and the construction uses that of `TauCeti.algebraicExtensionValuativeRel`.
+An unramified extension $`E` of $`K` inside $`K^s` carries no preferred topology or valuative
+relation, but any two compatible with those of $`K` agree
+({name}`TauCeti.algebraicExtensionValuativeRel_eq`,
+{name}`TauCeti.algebraicExtensionNormedFieldTopology_eq`), so $`\operatorname{unramifiedInv}(K, E)`
+does not depend on the choice. The statements are made for an arbitrary compatible structure, and
+the construction uses that of {name}`TauCeti.algebraicExtensionValuativeRel`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XII, §1.
-* J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter VI (Serre, *Local
+* J.-P. Serre, _Local Fields_, Chapter XII, §1.
+* J. W. S. Cassels and A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter VI (Serre, *Local
   Class Field Theory*), §1.
 -/
 
@@ -81,13 +91,13 @@ variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
 /-- The unramified extension of degree `f` of `K` inside its separable closure. -/
 local notation "𝓤" f:max => unramifiedExtension K (SeparableClosure K) f
 
-/-- **The unramified Brauer group** `Br(Kⁿʳ/K)`: the subgroup of `Br K` of the classes inflated
-from `H²(Gal(L/K), Lˣ)` for the unramified extensions `L` of `K` of every degree `f ≥ 1` inside
-`Kˢ` (`TauCeti.unramifiedExtension`). -/
+/-- *The unramified Brauer group* $`\operatorname{Br}(K^{nr}/K)`: the subgroup of {lean}`Br K` of
+the classes inflated from $`H^2(\operatorname{Gal}(L/K), L^x)` for the unramified extensions $`L` of
+{lean}`K` of every degree $`f \ge 1` inside $`K^s` ({name}`TauCeti.unramifiedExtension`). -/
 def unramifiedBr : AddSubgroup (Br K) :=
   ⨆ f : ℕ+, (relBrInfl K (𝓤 f) (𝓤 f).val).range
 
-/-- The unramified invariant of the degree-`f` unramified extension inside `Kˢ`, for its
+/-- The unramified invariant of the degree-{lean}`f` unramified extension inside $`K^s`, for its
 canonical structure of nonarchimedean local field. -/
 private def layerInv (f : ℕ+) :
     groupCohomology (Rep.ofMulDistribMulAction Gal(𝓤 f/K) (𝓤 f)ˣ) 2 →+ AddCircle (1 : ℚ) :=
@@ -98,8 +108,8 @@ private def layerInv (f : ℕ+) :
   haveI : IsUnramified K (𝓤 f) := isUnramified_unramifiedExtension
   unramifiedInv K (𝓤 f)
 
-/-- The unramified invariant of the degree-`f` unramified extension inside `Kˢ` does not depend on
-the structure of nonarchimedean local field compatible with `K`. -/
+/-- The unramified invariant of the degree-{lean}`f` unramified extension inside $`K^s` does not
+depend on the structure of nonarchimedean local field compatible with {lean}`K`. -/
 private theorem unramifiedInv_eq_layerInv (f : ℕ+) [ValuativeRel (𝓤 f)]
     [TopologicalSpace (𝓤 f)] [IsNonarchimedeanLocalField (𝓤 f)] [ValuativeExtension K (𝓤 f)]
     [IsUnramified K (𝓤 f)] :
@@ -111,8 +121,8 @@ private theorem unramifiedInv_eq_layerInv (f : ℕ+) [ValuativeRel (𝓤 f)]
     (algebraicExtensionValuativeRel_eq K _).symm
   rfl
 
-/-- A class inflated from the degree-`f` unramified extension is inflated from the degree-`g`
-one for `f ∣ g`, with the same invariant. -/
+/-- A class inflated from the degree-{lean}`f` unramified extension is inflated from the
+degree-{lean}`g` one for $`f \mid g`, with the same invariant. -/
 private theorem exists_relBrInfl_eq_layerInv_eq (f g : ℕ+) (hfg : (f : ℕ) ∣ g)
     (y : groupCohomology (Rep.ofMulDistribMulAction Gal(𝓤 f/K) (𝓤 f)ˣ) 2) :
     ∃ y' : groupCohomology (Rep.ofMulDistribMulAction Gal(𝓤 g/K) (𝓤 g)ˣ) 2,
@@ -140,8 +150,8 @@ private theorem exists_relBrInfl_eq_layerInv_eq (f g : ℕ+) (hfg : (f : ℕ) �
       algebraicExtension_valuativeExtension_tower K (𝓤 f) (𝓤 g)
     exact unramifiedInv_map K (𝓤 f) (𝓤 g) y
 
-/-- The classes inflated from the degree-`f` unramified extension are inflated from the degree-`g`
-one, for `f ∣ g`. -/
+/-- The classes inflated from the degree-{lean}`f` unramified extension are inflated from the
+degree-{lean}`g` one, for $`f \mid g`. -/
 private theorem range_relBrInfl_le (f g : ℕ+) (hfg : (f : ℕ) ∣ g) :
     (relBrInfl K (𝓤 f) (𝓤 f).val).range ≤ (relBrInfl K (𝓤 g) (𝓤 g).val).range := by
   rintro _ ⟨y, rfl⟩
@@ -154,19 +164,21 @@ private theorem directed_range_relBrInfl :
   fun f g => ⟨f * g, range_relBrInfl_le K f (f * g) (by simp),
     range_relBrInfl_le K g (f * g) (by simp)⟩
 
-/-- `x ∈ Br K` lies in the unramified Brauer group exactly when it is inflated from the unramified
-extension of some degree `f ≥ 1`. -/
+/-- $`x \in \operatorname{Br} K` lies in the unramified Brauer group exactly when it is inflated
+from the unramified extension of some degree $`f \ge 1`. -/
 theorem mem_unramifiedBr_iff {x : Br K} :
     x ∈ unramifiedBr K ↔ ∃ (f : ℕ+) (y : groupCohomology
       (Rep.ofMulDistribMulAction Gal(𝓤 f/K) (𝓤 f)ˣ) 2), relBrInfl K (𝓤 f) (𝓤 f).val y = x := by
   rw [unramifiedBr, AddSubgroup.mem_iSup_of_directed (directed_range_relBrInfl K)]
   rfl
 
-/-- The invariant of a class of the unramified Brauer group inflated from the degree-`f` layer. -/
+/-- The invariant of a class of the unramified Brauer group inflated from the degree-{lean}`f`
+layer. -/
 private def rangeInv (f : ℕ+) : (relBrInfl K (𝓤 f) (𝓤 f).val).range →+ AddCircle (1 : ℚ) :=
   (layerInv K f).comp (AddMonoidHom.ofInjective (relBrInfl_injective K (𝓤 f) (𝓤 f).val)).symm
 
-/-- The invariant of a class inflated from `y` in the degree-`f` layer is the invariant of `y`. -/
+/-- The invariant of a class inflated from {lean}`y` in the degree-{lean}`f` layer is the invariant
+of {lean}`y`. -/
 private theorem rangeInv_eq (f : ℕ+) {x : Br K} (hx : x ∈ (relBrInfl K (𝓤 f) (𝓤 f).val).range)
     (y : groupCohomology (Rep.ofMulDistribMulAction Gal(𝓤 f/K) (𝓤 f)ˣ) 2)
     (hy : relBrInfl K (𝓤 f) (𝓤 f).val y = x) :
@@ -219,7 +231,7 @@ private theorem layerInv_injective (f : ℕ+) : Function.Injective (layerInv K f
   have : IsUnramified K (𝓤 f) := isUnramified_unramifiedExtension
   unramifiedInv_injective K (𝓤 f)
 
-/-- The invariant of the degree-`f` layer takes every value of order dividing `f`. -/
+/-- The invariant of the degree-{lean}`f` layer takes every value of order dividing {lean}`f`. -/
 private theorem exists_layerInv_eq (f : ℕ+) {q : AddCircle (1 : ℚ)}
     (hq : q ∈ AddSubgroup.torsionBy (AddCircle (1 : ℚ)) (f : ℕ)) :
     ∃ y, layerInv K f y = q := by
@@ -232,10 +244,11 @@ private theorem exists_layerInv_eq (f : ℕ+) {q : AddCircle (1 : ℚ)}
   rw [finrank_unramifiedExtension f.ne_zero] at h
   exact (Set.ext_iff.1 h q).2 hq
 
-/-- **The invariant of the unramified Brauer group** `inv : Br(Kⁿʳ/K) ≃ ℚ/ℤ`, normalized by
-arithmetic Frobenius: on the classes inflated from an unramified extension `L/K` inside `Kˢ` it
-is the invariant `TauCeti.ClassFieldTheory.unramifiedInv K L` of the layer
-(`unramifiedBrInv_relBrInfl`). -/
+/-- *The invariant of the unramified Brauer group*
+$`\operatorname{inv} : \operatorname{Br}(K^{nr}/K) \simeq \mathbb{Q}/\mathbb{Z}`, normalized by
+arithmetic Frobenius: on the classes inflated from an unramified extension $`L/K` inside $`K^s` it
+is the invariant $`\operatorname{unramifiedInv}(K, L)` of the layer
+({forward}`unramifiedBrInv_relBrInfl`). -/
 def unramifiedBrInv : unramifiedBr K ≃+ AddCircle (1 : ℚ) :=
   AddEquiv.ofBijective (unramifiedBrInvHom K) ⟨(injective_iff_map_eq_zero _).2 fun x hx => by
     obtain ⟨f, hxf⟩ := exists_mem_range_relBrInfl K x
@@ -250,8 +263,8 @@ def unramifiedBrInv : unramifiedBr K ≃+ AddCircle (1 : ℚ) :=
     exact ⟨⟨_, hy⟩, (unramifiedBrInvHom_eq K ⟨_, hy⟩ _ ⟨y, rfl⟩).trans (rangeInv_eq K _ _ y rfl)⟩⟩
 
 variable {K} in
-/-- A class inflated from an unramified extension `E` of `K` inside `Kˢ` lies in the unramified
-Brauer group. -/
+/-- A class inflated from an unramified extension {lean}`E` of {lean}`K` inside $`K^s` lies in the
+unramified Brauer group. -/
 theorem relBrInfl_mem_unramifiedBr (E : IntermediateField K (SeparableClosure K))
     [FiniteDimensional K E] [Normal K E] [ValuativeRel E] [TopologicalSpace E]
     [IsNonarchimedeanLocalField E] [ValuativeExtension K E] [IsUnramified K E]
@@ -262,9 +275,9 @@ theorem relBrInfl_mem_unramifiedBr (E : IntermediateField K (SeparableClosure K)
   exact (mem_unramifiedBr_iff K).2 ⟨f, y, rfl⟩
 
 variable {K} in
-/-- **The normalization of the unramified invariant**: a class inflated from an unramified
-extension `E` of `K` inside `Kˢ` has invariant its invariant `unramifiedInv K E` in the layer
-`H²(Gal(E/K), Eˣ)`. -/
+/-- *The normalization of the unramified invariant*: a class inflated from an unramified extension
+{lean}`E` of {lean}`K` inside $`K^s` has invariant its invariant {lean}`unramifiedInv K E` in the
+layer $`H^2(\operatorname{Gal}(E/K), E^x)`. -/
 @[simp]
 theorem unramifiedBrInv_relBrInfl (E : IntermediateField K (SeparableClosure K))
     [FiniteDimensional K E] [IsGalois K E] [ValuativeRel E] [TopologicalSpace E]

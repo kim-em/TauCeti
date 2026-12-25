@@ -14,49 +14,57 @@ import TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
 import TauCeti.NumberTheory.NumberField.Frobenius
 import TauCeti.NumberTheory.NumberField.TotallyPositive
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of unity in ray class fields and their Artin symbols
 
-Let `K` be a number field and `𝔪` a modulus of `K` whose finite part is divisible by `(n)` and
-whose infinite part contains every real place of `K`. Then the ray class field `K_𝔪` contains
-every `n`-th root of unity of the separable closure of `K`
-(`TauCeti.ClassFieldTheory.mem_rayClassField_of_pow_eq_one`), so `K(μ_n) ⊆ K_𝔪`. Ray-class
-reciprocity acts on these roots of unity through the absolute norm: the Artin symbol of the ray
-class of an integral ideal `𝔞` prime to `𝔪` sends `ζ` to `ζ ^ 𝔑𝔞`
-(`TauCeti.ClassFieldTheory.rayClassArtinEquiv_idealClass_apply_of_pow_eq_one`).
+Let $`K` be a number field and $`\mathfrak{m}` a modulus of $`K` whose finite part is divisible by
+$`(n)` and whose infinite part contains every real place of $`K`. Then the ray class field
+$`K_{\mathfrak{m}}` contains every $`n`-th root of unity of the separable closure of $`K`
+({forward}`TauCeti.ClassFieldTheory.mem_rayClassField_of_pow_eq_one`), so
+$`K(\mu_n) \subseteq K_{\mathfrak{m}}`. Ray-class reciprocity acts on these roots of unity through
+the absolute norm: the Artin symbol of the ray class of an integral ideal $`\mathfrak{a}` prime to
+$`\mathfrak{m}` sends $`\zeta` to $`\zeta^{\mathfrak{N}}\mathfrak{a}`
+({forward}`TauCeti.ClassFieldTheory.rayClassArtinEquiv_idealClass_apply_of_pow_eq_one`).
 
 For a totally complex field, such as an imaginary quadratic field, the condition at the real places
-is empty, so `K_(n)` itself contains the `n`-th roots of unity
-(`TauCeti.ClassFieldTheory.mem_rayClassField_spanNat_of_pow_eq_one`). This is the cyclotomic
-part of the reciprocity law at a CM point: the constant functions `ℚ(ζ_n)` of the field of
-level-`n` modular functions take their values in `K_(n)`, and a Galois automorphism acts on them
-through the norm of the corresponding ideal.
+is empty, so $`K_n` itself contains the $`n`-th roots of unity
+({forward}`TauCeti.ClassFieldTheory.mem_rayClassField_spanNat_of_pow_eq_one`). This is the
+cyclotomic part of the reciprocity law at a CM point: the constant functions $`\mathbb{Q}(\zeta_n)`
+of the field of level-$`n` modular functions take their values in $`K_n`, and a Galois automorphism
+acts on them through the norm of the corresponding ideal.
 
 The containment is proved by Bauer's criterion
-(`IntermediateField.le_iff_eventually_splitCompletely_imp_splitCompletely`). A prime `𝔭` of `K`
-away from `𝔪` splits completely in `K_𝔪` exactly when it has a generator `α ≡ 1 mod 𝔪` positive at
-the real places of `𝔪` (`TauCeti.ClassFieldTheory.ncard_primesOver_rayClassField_eq_finrank_iff`).
-Such an `α` is totally positive, so `𝔑𝔭 = N(α) ≡ N(1) = 1 mod n`, and the arithmetic Frobenius
-at `𝔭`, which raises `n`-th roots of unity to the power `𝔑𝔭`, is trivial on `K(μ_n)`. So `𝔭`
-splits completely in `K(μ_n)` too. The Artin action is the splitting law
-(`TauCeti.ClassFieldTheory.isArithFrobAt_rayClassArtinMap_idealClass`) at primes, extended
-multiplicatively.
+({name}`IntermediateField.le_iff_eventually_splitCompletely_imp_splitCompletely`). A prime
+$`\mathfrak{p}` of $`K` away from $`\mathfrak{m}` splits completely in $`K_{\mathfrak{m}}` exactly
+when it has a generator $`\alpha \equiv 1 \bmod \mathfrak{m}` positive at the real places of
+$`\mathfrak{m}` ({name}`TauCeti.ClassFieldTheory.ncard_primesOver_rayClassField_eq_finrank_iff`).
+Such an $`\alpha` is totally positive, so
+$`\mathfrak{N}\mathfrak{p} = N(\alpha) \equiv N(1) = 1 \bmod n`, and the arithmetic Frobenius at
+$`\mathfrak{p}`, which raises $`n`-th roots of unity to the power $`\mathfrak{N}\mathfrak{p}`, is
+trivial on $`K(\mu_n)`. So $`\mathfrak{p}` splits completely in $`K(\mu_n)` too. The Artin action is
+the splitting law ({name}`TauCeti.ClassFieldTheory.isArithFrobAt_rayClassArtinMap_idealClass`) at
+primes, extended multiplicatively.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.mem_rayClassField_of_pow_eq_one`: `μ_n ⊆ K_𝔪` when `(n) ∣ 𝔪` and `𝔪`
-  carries every real place.
-* `TauCeti.ClassFieldTheory.mem_rayClassField_spanNat_of_pow_eq_one`: `μ_n ⊆ K_(n)` for a totally
-  complex field.
-* `TauCeti.ClassFieldTheory.rayClassArtinEquiv_idealClass_apply_of_pow_eq_one`: the Artin symbol
-  of `𝔞` raises `n`-th roots of unity in `K_𝔪` to the power `𝔑𝔞`.
+* {forward}`TauCeti.ClassFieldTheory.mem_rayClassField_of_pow_eq_one`:
+  $`\mu_n \subseteq K_{\mathfrak{m}}` when $`(n) \mid \mathfrak{m}` and $`\mathfrak{m}` carries
+  every real place.
+* {forward}`TauCeti.ClassFieldTheory.mem_rayClassField_spanNat_of_pow_eq_one`:
+  $`\mu_n \subseteq K_n` for a totally complex field.
+* {forward}`TauCeti.ClassFieldTheory.rayClassArtinEquiv_idealClass_apply_of_pow_eq_one`: the Artin
+  symbol of $`\mathfrak{a}` raises $`n`-th roots of unity in $`K_{\mathfrak{m}}` to the power
+  $`\mathfrak{N}\mathfrak{a}`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §6 (ray class fields; `K(μ_n)` lies in the
-  ray class field of `(n)·∞`).
-* D. A. Cox, *Primes of the Form x² + ny²*, Proposition 8.20 (Bauer's criterion).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §6 (ray class fields; $`K(\mu_n)` lies in the
+  ray class field of $`(n)\cdot\infty`).
+* D. A. Cox, _Primes of the Form x² + ny²_, Proposition 8.20 (Bauer's criterion).
 -/
 
 public section
@@ -68,16 +76,16 @@ namespace TauCeti.ClassFieldTheory
 
 variable {K : Type} [Field K] [NumberField K] {𝔪 : Modulus K} {n : ℕ}
 
-/-- The level `n` avoids every prime outside the support of `𝔪`, when `(n)` divides the finite
-part. -/
+/-- The level {lean}`n` avoids every prime outside the support of {lean}`𝔪`, when $`(n)` divides the
+finite part. -/
 private theorem natCast_notMem_of_notMem_support
     (hn : 𝔪.finitePart ≤ Ideal.span {(n : 𝓞 K)}) {v : HeightOneSpectrum (𝓞 K)}
     (hv : v ∉ 𝔪.support) : (n : 𝓞 K) ∉ v.asIdeal := fun h ↦
   hv ((𝔪.mem_support_iff v).mpr
     (Ideal.dvd_iff_le.mpr (hn.trans ((Ideal.span_singleton_le_iff_mem _).mpr h))))
 
-/-- **A prime splitting completely in `K_𝔪` has norm `1` modulo `n`**, when `(n)` divides the
-finite part of `𝔪` and `𝔪` carries every real place. -/
+/-- *A prime splitting completely in $`K_{\mathfrak{m}}` has norm $`1` modulo {lean}`n`*, when
+$`(n)` divides the finite part of {lean}`𝔪` and {lean}`𝔪` carries every real place. -/
 private theorem natCast_absNorm_eq_one_of_ncard_primesOver_rayClassField_eq_finrank
     (hn : 𝔪.finitePart ≤ Ideal.span {(n : 𝓞 K)})
     (hinf : ∀ w : {w : InfinitePlace K // w.IsReal}, w ∈ 𝔪.infinitePart)
@@ -96,8 +104,8 @@ private theorem natCast_absNorm_eq_one_of_ncard_primesOver_rayClassField_eq_finr
   rw [hJα, Ideal.natCast_absNorm_span_singleton_eq_of_sub_mem (by simpa using hpos.le) (hn hα1),
     Ideal.span_singleton_one, Ideal.absNorm_top, Nat.cast_one]
 
-/-- **`K(ζ) ⊆ K_𝔪` for a primitive `n`-th root of unity `ζ`**, when `(n)` divides the finite part
-of `𝔪` and `𝔪` carries every real place. -/
+/-- *$`K(\zeta) \subseteq K_{\mathfrak{m}}` for a primitive {lean}`n`-th root of unity {lean}`ζ`*,
+when $`(n)` divides the finite part of {lean}`𝔪` and {lean}`𝔪` carries every real place. -/
 private theorem adjoin_le_rayClassField_of_isPrimitiveRoot
     (hn : 𝔪.finitePart ≤ Ideal.span {(n : 𝓞 K)})
     (hinf : ∀ w : {w : InfinitePlace K // w.IsReal}, w ∈ 𝔪.infinitePart)
@@ -144,9 +152,10 @@ private theorem adjoin_le_rayClassField_of_isPrimitiveRoot
     exact AlgEquiv.ext fun x ↦ DFunLike.congr_fun h x
   rw [hσ1]
 
-/-- **The ray class field of `𝔪` contains the `n`-th roots of unity** when `(n)` divides the finite
-part of `𝔪` and `𝔪` carries every real place of `K`: every `ζ` in the separable closure of `K`
-with `ζ ^ n = 1` lies in `K_𝔪`, so `K(μ_n) ⊆ K_𝔪`. -/
+/-- *The ray class field of {lean}`𝔪` contains the {lean}`n`-th roots of unity* when $`(n)` divides
+the finite part of {lean}`𝔪` and {lean}`𝔪` carries every real place of {lean}`K`: every {lean}`ζ` in
+the separable closure of {lean}`K` with $`\zeta^n = 1` lies in $`K_{\mathfrak{m}}`, so
+$`K(\mu_n) \subseteq K_{\mathfrak{m}}`. -/
 theorem mem_rayClassField_of_pow_eq_one (hn : 𝔪.finitePart ≤ Ideal.span {(n : 𝓞 K)})
     (hinf : ∀ w : {w : InfinitePlace K // w.IsReal}, w ∈ 𝔪.infinitePart)
     {ζ : SeparableClosure K} (hζ : ζ ^ n = 1) : ζ ∈ rayClassField 𝔪 := by
@@ -157,15 +166,16 @@ theorem mem_rayClassField_of_pow_eq_one (hn : 𝔪.finitePart ≤ Ideal.span {(n
   exact adjoin_le_rayClassField_of_isPrimitiveRoot hord hinf (IsPrimitiveRoot.orderOf ζ)
     (IntermediateField.mem_adjoin_simple_self K ζ)
 
-/-- **The ray class field of `(n)` of a totally complex field contains the `n`-th roots of
-unity.** In particular, for an imaginary quadratic field `K`, `K(μ_n) ⊆ K_(n)`. -/
+/-- *The ray class field of $`(n)` of a totally complex field contains the {lean}`n`-th roots of
+unity.* In particular, for an imaginary quadratic field {lean}`K`, $`K(\mu_n) \subseteq K_n`. -/
 theorem mem_rayClassField_spanNat_of_pow_eq_one [IsTotallyComplex K] [NeZero n]
     {ζ : SeparableClosure K} (hζ : ζ ^ n = 1) : ζ ∈ rayClassField (Modulus.spanNat K n) :=
   mem_rayClassField_of_pow_eq_one (Modulus.spanNat_finitePart (K := K) n).le
     (fun w ↦ absurd w.property (not_isReal_of_isTotallyComplex w.val)) hζ
 
-/-- The Artin symbol of a prime `𝔭` outside the support of `𝔪` raises `n`-th roots of unity of
-`K_𝔪` to the power `𝔑𝔭`: it is an arithmetic Frobenius at `𝔭`. -/
+/-- The Artin symbol of a prime $`\mathfrak{p}` outside the support of {lean}`𝔪` raises {lean}`n`-th
+roots of unity of $`K_{\mathfrak{m}}` to the power $`\mathfrak{N}\mathfrak{p}`: it is an arithmetic
+Frobenius at $`\mathfrak{p}`. -/
 private theorem rayClassArtinEquiv_idealClass_apply_of_pow_eq_one_of_notMem_support
     (hn : 𝔪.finitePart ≤ Ideal.span {(n : 𝓞 K)}) {v : HeightOneSpectrum (𝓞 K)}
     (hv : v ∉ 𝔪.support) {ζ : rayClassField 𝔪} (hζ : ζ ^ n = 1) :
@@ -179,9 +189,9 @@ private theorem rayClassArtinEquiv_idealClass_apply_of_pow_eq_one_of_notMem_supp
   exact (isArithFrobAt_rayClassArtinMap_idealClass (isAdmissibleModulus_rayClassField 𝔪) _ Q
     ).apply_eq_pow_absNorm_of_pow_eq_one hζ v (natCast_notMem_of_notMem_support hn hv) Q
 
-/-- **Ray-class reciprocity on roots of unity**: when `(n)` divides the finite part of `𝔪`, the
-Artin symbol of the ray class of an integral ideal `𝔞` prime to `𝔪` raises every `n`-th root of
-unity of `K_𝔪` to the power `𝔑𝔞`. -/
+/-- *Ray-class reciprocity on roots of unity*: when $`(n)` divides the finite part of {lean}`𝔪`, the
+Artin symbol of the ray class of an integral ideal $`\mathfrak{a}` prime to {lean}`𝔪` raises every
+{lean}`n`-th root of unity of $`K_{\mathfrak{m}}` to the power $`\mathfrak{N}\mathfrak{a}`. -/
 theorem rayClassArtinEquiv_idealClass_apply_of_pow_eq_one
     (hn : 𝔪.finitePart ≤ Ideal.span {(n : 𝓞 K)}) (J : integralIdealsPrimeTo 𝔪)
     {ζ : rayClassField 𝔪} (hζ : ζ ^ n = 1) :

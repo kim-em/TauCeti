@@ -6,14 +6,17 @@ Authors: Codex
 module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.ArtinMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivial layers and class formations
 
-For a finite normal layer `V ◁ U` with equal top and ground subgroups, the relative subgroup is
-all of `U`, so its Galois group `U / V` is trivial and its degree is one. The norm is therefore the
-identity after identifying the two levels. In particular, its image is the whole ground level and
-the norm quotient is trivial.
+For a finite normal layer $`V \triangleleft U` with equal top and ground subgroups, the relative
+subgroup is all of $`U`, so its Galois group $`U / V` is trivial and its degree is one. The norm is
+therefore the identity after identifying the two levels. In particular, its image is the whole
+ground level and the norm quotient is trivial.
 
 For a class formation, Artin reciprocity identifies this norm quotient with the additive
 abelianization of the Galois group. Consequently the Artin map of the layer is the unique additive
@@ -26,24 +29,24 @@ formation whose invariant maps are zero. This is the class formation used at a c
 
 ## Main statements
 
-* `TauCeti.ClassFieldTheory.NormalLayer.subsingleton_gal_of_top_eq_ground`: the Galois group of a
-  trivial layer is a subsingleton.
-* `TauCeti.ClassFieldTheory.NormalLayer.subsingleton_H_succ_of_top_eq_ground`: the
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.subsingleton_gal_of_top_eq_ground`: the Galois
+  group of a trivial layer is a subsingleton.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.subsingleton_H_succ_of_top_eq_ground`: the
   positive-degree cohomology of a trivial layer vanishes.
-* `TauCeti.ClassFieldTheory.NormalLayer.top_eq_ground_of_subsingleton`: every layer over a
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.top_eq_ground_of_subsingleton`: every layer over a
   subsingleton group is trivial.
-* `TauCeti.ClassFieldTheory.ClassFormation.ofSubsingleton`: the canonical class formation over a
-  subsingleton profinite group.
-* `TauCeti.ClassFieldTheory.NormalLayer.normSubgroup_eq_top_of_top_eq_ground`: the norm subgroup
-  of a trivial layer is the whole ground level.
-* `TauCeti.ClassFieldTheory.NormalLayer.subsingleton_normQuotient_of_top_eq_ground`: the norm
-  quotient of a trivial layer is a subsingleton.
-* `TauCeti.ClassFieldTheory.ClassFormation.artinMap_trivialLayer`: the Artin map of a trivial
-  layer is zero.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.ofSubsingleton`: the canonical class formation
+  over a subsingleton profinite group.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.normSubgroup_eq_top_of_top_eq_ground`: the norm
+  subgroup of a trivial layer is the whole ground level.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.subsingleton_normQuotient_of_top_eq_ground`: the
+  norm quotient of a trivial layer is a subsingleton.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.artinMap_trivialLayer`: the Artin map of a
+  trivial layer is zero.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§5–6.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§5–6.
 -/
 
 public noncomputable section

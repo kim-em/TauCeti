@@ -10,48 +10,57 @@ public import TauCeti.NumberTheory.NumberField.Units.Log.Embedding
 import TauCeti.Algebra.Module.ZLattice.BaseChange
 import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.RepresentationTheory.Homological.TateCohomology.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Herbrand quotient of the global units
 
-Let `L/K` be a cyclic extension of number fields with Galois group `G`. The unit group `(𝓞 L)ˣ`,
-with its Galois action, is an integral representation of `G`, and its Herbrand quotient is
+Let $`L/K` be a cyclic extension of number fields with Galois group $`G`. The unit group
+$`(\mathcal{O} L)^x`, with its Galois action, is an integral representation of $`G`, and its
+Herbrand quotient is
 
-```text
+```
 h((𝓞 L)ˣ) = h(ℤ[S_∞(L)]) / [L : K] = 2^r / [L : K],
 ```
 
-where `ℤ[S_∞(L)]` is the permutation lattice on the infinite places of `L` and `r` is the number of
-infinite places of `K` ramified in `L` (`TauCeti.ClassFieldTheory.herbrandQuotient_units_eq_div`,
-`TauCeti.ClassFieldTheory.herbrandQuotient_units`).
+where $`\mathbb{Z}[S_{\infty}(L)]` is the permutation lattice on the infinite places of $`L` and
+$`r` is the number of infinite places of $`K` ramified in $`L`
+({forward}`TauCeti.ClassFieldTheory.herbrandQuotient_units_eq_div`,
+{forward}`TauCeti.ClassFieldTheory.herbrandQuotient_units`).
 
 The proof is Dirichlet's unit theorem read equivariantly. The logarithmic embedding has finite
 kernel, the roots of unity, and its image, the unit lattice, is a full lattice in the real space
-`logSpace L`; the Galois group acts on that space by permuting the coordinates of the sum-zero
-hyperplane of `ℝ^{S_∞(L)}` (`TauCeti.NumberField.Units.logSpaceRep`). The sum-zero sublattice of
-`ℤ[S_∞(L)]` is a second Galois-stable lattice in the same representation: reading off the
-coordinates away from the distinguished place `w₀` identifies it with `ℤ^{S_∞(L) ∖ {w₀}}`. By
-Tate's lattice lemma (`TauCeti.TateCohomology.herbrandQuotient_eq_of_isBaseChange`) the two
-lattices have the same Herbrand quotient, and that of the sum-zero lattice is
-`h(ℤ[S_∞(L)]) / |G|`
-(`TauCeti.TateCohomology.herbrandQuotient_augmentationSubrepresentation_eq_div`).
+$`\operatorname{logSpace}(L)`; the Galois group acts on that space by permuting the coordinates of
+the sum-zero hyperplane of $`\mathbb{R}^{S_{\infty}(L)}`
+({name}`TauCeti.NumberField.Units.logSpaceRep`). The sum-zero sublattice of
+$`\mathbb{Z}[S_{\infty}(L)]` is a second Galois-stable lattice in the same representation: reading
+off the coordinates away from the distinguished place $`w_0` identifies it with
+$`\mathbb{Z}^{S_{\infty}(L) \setminus \{w_0\}}`. By Tate's lattice lemma
+({name}`TauCeti.TateCohomology.herbrandQuotient_eq_of_isBaseChange`) the two lattices have the same
+Herbrand quotient, and that of the sum-zero lattice is $`h(\mathbb{Z}[S_{\infty}(L)]) / |G|`
+({name}`TauCeti.TateCohomology.herbrandQuotient_augmentationSubrepresentation_eq_div`).
 
 Together with the finite-place permutation lattices this is the unit part of the Herbrand quotient
-of the `S`-units, through which the Herbrand quotient of the idele classes of a cyclic extension,
+of the $`S`-units, through which the Herbrand quotient of the idele classes of a cyclic extension,
 and so the first fundamental inequality, is computed.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.herbrandQuotient_units_eq_div_card`:
-  `h((𝓞 L)ˣ) = h(ℤ[S_∞(L)]) / |Aut(L/K)|`, for `Aut(L/K)` cyclic.
-* `TauCeti.ClassFieldTheory.herbrandQuotient_units_eq_div`: `h((𝓞 L)ˣ) = h(ℤ[S_∞(L)]) / [L : K]`.
-* `TauCeti.ClassFieldTheory.herbrandQuotient_units`: `h((𝓞 L)ˣ) = 2^r / [L : K]`, with `r` the
-  number of infinite places of `K` ramified in `L`.
+* {forward}`TauCeti.ClassFieldTheory.herbrandQuotient_units_eq_div_card`:
+  $`h((\mathcal{O} L)^x) = h(\mathbb{Z}[S_{\infty}(L)]) / |\operatorname{Aut}(L/K)|`, for
+  $`\operatorname{Aut}(L/K)` cyclic.
+* {forward}`TauCeti.ClassFieldTheory.herbrandQuotient_units_eq_div`:
+  $`h((\mathcal{O} L)^x) = h(\mathbb{Z}[S_{\infty}(L)]) / [L : K]`.
+* {forward}`TauCeti.ClassFieldTheory.herbrandQuotient_units`:
+  $`h((\mathcal{O} L)^x) = 2^r / [L : K]`, with $`r` the number of infinite places of $`K` ramified
+  in $`L`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §3 (the Herbrand quotient of the unit group).
-* J. Tate, *Global class field theory*, in Cassels and Fröhlich, *Algebraic Number Theory*,
+* J. S. Milne, _Class Field Theory_, Chapter VII, §3 (the Herbrand quotient of the unit group).
+* J. Tate, _Global class field theory_, in Cassels and Fröhlich, _Algebraic Number Theory_,
   Chapter VII, §6.
 -/
 
@@ -64,13 +73,13 @@ namespace TauCeti.ClassFieldTheory
 
 variable {K L : Type} [Field K] [Field L] [NumberField L] [Algebra K L]
 
-/-! ### The sum-zero lattice on the infinite places in `logSpace L` -/
+/-! ### The sum-zero lattice on the infinite places in $`\operatorname{logSpace}(L)` -/
 
 section Augmentation
 
 variable (K L)
 
-/-- The integral sum-zero permutation lattice on the infinite places of `L`. -/
+/-- The integral sum-zero permutation lattice on the infinite places of {lean}`L`. -/
 private abbrev augmentationLattice : Rep ℤ (L ≃ₐ[K] L) :=
   Rep.of (augmentationSubrepresentation ℤ (L ≃ₐ[K] L) (InfinitePlace L)).toRepresentation
 
@@ -85,8 +94,8 @@ private theorem sum_coeff_augmentationLattice (v : augmentationLattice K L) :
 variable (K L)
 
 open Classical in
-/-- A sum-zero vector of `ℤ[S_∞(L)]` is determined by its coordinates away from `w₀`, and these
-can be arbitrary. -/
+/-- A sum-zero vector of $`\mathbb{Z}[S_{\infty}(L)]` is determined by its coordinates away from
+{name}`w₀`, and these can be arbitrary. -/
 private def augmentationCoordEquiv :
     augmentationLattice K L ≃ₗ[ℤ] ({w : InfinitePlace L // w ≠ w₀} → ℤ) :=
   LinearEquiv.ofBijective
@@ -123,7 +132,8 @@ private theorem augmentationCoordEquiv_apply (v : augmentationLattice K L)
 
 variable (K L) in
 open Classical in
-/-- The sum-zero lattice of `ℤ[S_∞(L)]` in `logSpace L`, by its coordinates away from `w₀`. -/
+/-- The sum-zero lattice of $`\mathbb{Z}[S_{\infty}(L)]` in {lean}`logSpace L`, by its coordinates
+away from {name}`w₀`. -/
 private def augmentationToLogSpace : augmentationLattice K L →ₗ[ℤ] logSpace L :=
   Fintype.linearCombination ℤ (Pi.basisFun ℝ {w : InfinitePlace L // w ≠ w₀}) ∘ₗ
     (augmentationCoordEquiv K L).toLinearMap
@@ -136,13 +146,14 @@ private theorem augmentationToLogSpace_apply (v : augmentationLattice K L)
     Fintype.linearCombination_apply, Finset.sum_apply]
   simpa [Pi.single_apply] using augmentationCoordEquiv_apply v w
 
-/-- The sum-zero lattice of `ℤ[S_∞(L)]` spans `logSpace L` over `ℝ` as a lattice. -/
+/-- The sum-zero lattice of $`\mathbb{Z}[S_{\infty}(L)]` spans {lean}`logSpace L` over $`\mathbb{R}`
+as a lattice. -/
 private theorem isBaseChange_augmentationToLogSpace :
     IsBaseChange ℝ (augmentationToLogSpace K L) := by
   classical
   exact (IsBaseChange.of_fintype_basis ℤ (Pi.basisFun ℝ _)).comp_equiv (augmentationCoordEquiv K L)
 
-/-- The embedding of the sum-zero lattice in `logSpace L` is Galois-equivariant. -/
+/-- The embedding of the sum-zero lattice in {lean}`logSpace L` is Galois-equivariant. -/
 private theorem augmentationToLogSpace_rho (σ : L ≃ₐ[K] L) (v : augmentationLattice K L) :
     augmentationToLogSpace K L ((augmentationLattice K L).ρ σ v) =
       logSpaceRep K L σ (augmentationToLogSpace K L v) := by
@@ -167,7 +178,7 @@ section UnitLattice
 
 variable (K L)
 
-/-- The unit lattice of `L` as an integral representation of `Aut(L/K)`. -/
+/-- The unit lattice of {lean}`L` as an integral representation of $`\operatorname{Aut}(L/K)`. -/
 private abbrev unitLatticeRep : Rep ℤ (L ≃ₐ[K] L) :=
   Rep.of (unitLatticeSubrep K L).toRepresentation
 
@@ -249,9 +260,10 @@ private theorem herbrandQuotient_units_eq_herbrandQuotient_augmentationLattice :
     isBaseChange_augmentationToLogSpace
     (fun σ x ↦ by simp [Subrepresentation.toRepresentation_apply]) augmentationToLogSpace_rho
 
-/-- **The Herbrand quotient of the units** of an extension of number fields `L/K` with cyclic
-automorphism group is the Herbrand quotient of the permutation lattice on the infinite places of `L`
-divided by the order of the automorphism group: `h((𝓞 L)ˣ) = h(ℤ[S_∞(L)]) / |Aut(L/K)|`. -/
+/-- *The Herbrand quotient of the units* of an extension of number fields $`L/K` with cyclic
+automorphism group is the Herbrand quotient of the permutation lattice on the infinite places of
+{lean}`L` divided by the order of the automorphism group:
+$`h((\mathcal{O} L)^x) = h(\mathbb{Z}[S_{\infty}(L)]) / |\operatorname{Aut}(L/K)|`. -/
 theorem herbrandQuotient_units_eq_div_card :
     TateCohomology.herbrandQuotient (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) (𝓞 L)ˣ) =
       TateCohomology.herbrandQuotient (Rep.ofMulAction ℤ (L ≃ₐ[K] L) (InfinitePlace L)) /
@@ -261,9 +273,9 @@ theorem herbrandQuotient_units_eq_div_card :
 
 variable [IsGalois K L]
 
-/-- **The Herbrand quotient of the units** of a cyclic extension of number fields `L/K` is the
-Herbrand quotient of the permutation lattice on the infinite places of `L` divided by the degree:
-`h((𝓞 L)ˣ) = h(ℤ[S_∞(L)]) / [L : K]`. -/
+/-- *The Herbrand quotient of the units* of a cyclic extension of number fields $`L/K` is the
+Herbrand quotient of the permutation lattice on the infinite places of {lean}`L` divided by the
+degree: $`h((\mathcal{O} L)^x) = h(\mathbb{Z}[S_{\infty}(L)]) / [L : K]`. -/
 theorem herbrandQuotient_units_eq_div :
     TateCohomology.herbrandQuotient (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) (𝓞 L)ˣ) =
       TateCohomology.herbrandQuotient (Rep.ofMulAction ℤ (L ≃ₐ[K] L) (InfinitePlace L)) /
@@ -271,9 +283,9 @@ theorem herbrandQuotient_units_eq_div :
   rw [herbrandQuotient_units_eq_div_card, IsGalois.card_aut_eq_finrank K L]
 
 open scoped Classical in
-/-- **The Herbrand quotient of the units** of a cyclic extension of number fields `L/K` is
-`2^r / [L : K]`, where `r` is the number of infinite places of `K` ramified in `L`, that is, the
-real places of `K` that become complex in `L`. -/
+/-- *The Herbrand quotient of the units* of a cyclic extension of number fields $`L/K` is
+$`2^r / [L : K]`, where $`r` is the number of infinite places of {lean}`K` ramified in {lean}`L`,
+that is, the real places of {lean}`K` that become complex in {lean}`L`. -/
 theorem herbrandQuotient_units :
     TateCohomology.herbrandQuotient (Rep.ofMulDistribMulAction (L ≃ₐ[K] L) (𝓞 L)ˣ) =
       (2 : ℚ) ^ (Finset.univ.filter fun v : InfinitePlace K ↦ ¬ v.IsUnramifiedIn L).card /

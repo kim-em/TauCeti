@@ -20,10 +20,12 @@ set_option doc.verso true
 For a modulus $`q : \mathbb{N}`, a residue $`a : \operatorname{ZMod}(q)` and a real cutoff $`x`,
 this file defines
 
-* `Chebyshev.psiAP q a x = ψ(x; q, a) = ∑_{n ≤ x, n ≡ a (mod q)} Λ(n)`,
-* `Chebyshev.thetaAP q a x = θ(x; q, a) = ∑_{p ≤ x prime, p ≡ a (mod q)} log p`,
-* `Chebyshev.primeCountAP q a x = π(x; q, a)`, the number of primes $`p \le x` with
-  $`p \equiv a(\operatorname{mod}(q))`,
+* {forward_lean}`Chebyshev.psiAP q a x`
+  $`= \psi(x; q, a) = \sum_{n \le x,\ n \equiv a \pmod{q}} \Lambda(n)`,
+* {forward_lean}`Chebyshev.thetaAP q a x`
+  $`= \theta(x; q, a) = \sum_{p \le x \text{ prime},\ p \equiv a \pmod{q}} \log p`,
+* {forward_lean}`Chebyshev.primeCountAP q a x` $`= \pi(x; q, a)`, the number of primes
+  $`p \le x` with $`p \equiv a(\operatorname{mod}(q))`,
 
 with the cutoffs of Mathlib's {name}`Chebyshev.psi`, {name}`Chebyshev.theta` and
 {name}`Nat.primeCounting`: the index runs over $`1 \le n \le \lfloor x\rfloor_+`. These finite sums

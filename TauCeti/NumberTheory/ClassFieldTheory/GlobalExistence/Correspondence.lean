@@ -9,35 +9,43 @@ public import TauCeti.NumberTheory.ClassFieldTheory.GlobalExistence.AbelianLayer
 public import TauCeti.NumberTheory.ClassFieldTheory.GlobalExistence.Existence
 
 import TauCeti.NumberTheory.ClassFieldTheory.GlobalExistence.NormLimitation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global class-field correspondence
 
-For a number field `K`, global existence and uniqueness identify the open finite-index subgroups
-of the idele class group `C_K` with the finite abelian layers of its absolute Galois group.
-`globalClassFieldCorrespondence` is this order isomorphism. Applying `classField` to its values
-puts the corresponding extensions inside the separable closure and reverses inclusions.
+For a number field $`K`, global existence and uniqueness identify the open finite-index subgroups of
+the idele class group $`C_K` with the finite abelian layers of its absolute Galois group.
+{forward (full := TauCeti.ClassFieldTheory.globalClassFieldCorrespondence)}`globalClassFieldCorrespondence`
+is this order isomorphism. Applying {forward_lean (ns := TauCeti.ClassFieldTheory)}`classField` to
+its values puts the corresponding extensions inside the separable closure and reverses inclusions.
 
-The quotient isomorphism `globalClassFieldGaloisEquiv` is the existing reciprocity isomorphism
-of the attached abelian layer, not a separately chosen isomorphism. Its value on an idele class
-is the Artin symbol, and the index of the prescribed subgroup is the degree of the extension.
+The quotient isomorphism
+{forward (full := TauCeti.ClassFieldTheory.globalClassFieldGaloisEquiv)}`globalClassFieldGaloisEquiv`
+is the existing reciprocity isomorphism of the attached abelian layer, not a separately chosen
+isomorphism. Its value on an idele class is the Artin symbol, and the index of the prescribed
+subgroup is the degree of the extension.
 
 The construction follows the local counterpart in
-`TauCeti/NumberTheory/ClassFieldTheory/LocalExistence/Correspondence.lean`, using global
+{module -checked}`TauCeti.NumberTheory.ClassFieldTheory.LocalExistence.Correspondence`, using global
 existence and the idele-class norm subgroups in place of local existence and field-unit norms.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.GlobalNormSubgroups`: open finite-index subgroups of `C_K`.
-* `TauCeti.ClassFieldTheory.globalClassField`: the unique abelian layer with a prescribed norm
-  subgroup.
-* `TauCeti.ClassFieldTheory.globalClassFieldCorrespondence`: the subgroup order isomorphism.
-* `TauCeti.ClassFieldTheory.globalClassFieldGaloisEquiv`: reciprocity for the attached class field.
+* {forward}`TauCeti.ClassFieldTheory.GlobalNormSubgroups`: open finite-index subgroups of $`C_K`.
+* {forward}`TauCeti.ClassFieldTheory.globalClassField`: the unique abelian layer with a prescribed
+  norm subgroup.
+* {forward}`TauCeti.ClassFieldTheory.globalClassFieldCorrespondence`: the subgroup order
+  isomorphism.
+* {forward}`TauCeti.ClassFieldTheory.globalClassFieldGaloisEquiv`: reciprocity for the attached
+  class field.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, Theorem 9.5.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §6.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, Theorem 9.5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §6.
 -/
 
 public noncomputable section
@@ -61,16 +69,16 @@ def globalNormOpenSubgroup (K : Type) [Field K] [NumberField K]
   ⟨⟨globalNormSubgroup K V, isOpen_globalNormSubgroup K V⟩,
     finiteIndex_globalNormSubgroup K V⟩
 
-/-- The subgroup underlying `globalNormOpenSubgroup` is the norm subgroup of the layer. -/
+/-- The subgroup underlying {name}`globalNormOpenSubgroup` is the norm subgroup of the layer. -/
 @[simp]
 theorem globalNormOpenSubgroup_toSubgroup
     (V : OpenNormalSubgroup (AbsoluteGaloisGroup K)) :
     (globalNormOpenSubgroup K V).val.toSubgroup = globalNormSubgroup K V :=
   (rfl)
 
-/-- **The global class field attached to `N`.** This is the unique finite abelian layer with
-norm subgroup `N`; its fixed field in the separable closure is
-`classField K (globalClassField N).1`. -/
+/-- *The global class field attached to {lean}`N`.* This is the unique finite abelian layer with
+norm subgroup {lean}`N`; its fixed field in the separable closure is
+{lean}`classField K (globalClassField N).1`. -/
 def globalClassField (N : GlobalNormSubgroups K) : AbelianLayer (AbsoluteGaloisGroup K) :=
   let _ := N.property
   let h := globalAbelianExistence N.val.isOpen
@@ -112,8 +120,8 @@ theorem globalClassField_orderReversing (N₁ N₂ : GlobalNormSubgroups K) :
   (globalClassField_le_iff N₁ N₂).trans
     (classField_le_classField_iff K (globalClassField N₁).val (globalClassField N₂).val).symm
 
-/-- **The global class-field correspondence.** Open finite-index subgroups of `C_K` correspond
-order preservingly to finite abelian layers of `G_K`, and hence order reversingly to their fixed
+/-- *The global class-field correspondence.* Open finite-index subgroups of $`C_K` correspond
+order preservingly to finite abelian layers of $`G_K`, and hence order reversingly to their fixed
 fields. -/
 def globalClassFieldCorrespondence :
     GlobalNormSubgroups K ≃o AbelianLayer (AbsoluteGaloisGroup K) where
@@ -140,7 +148,7 @@ theorem globalClassFieldCorrespondence_symm_apply
     (globalClassFieldCorrespondence (K := K)).symm V = globalNormOpenSubgroup K V.val :=
   (rfl)
 
-/-- The quotient `C_K / N` is canonically the Galois group of the attached abelian layer. -/
+/-- The quotient $`C_K / N` is canonically the Galois group of the attached abelian layer. -/
 def globalClassFieldGaloisEquiv (N : GlobalNormSubgroups K) :
     IdeleClassGroup (𝓞 K) K ⧸ N.val.toSubgroup ≃* (ofOpenNormal (globalClassField N).val).Gal :=
   (QuotientGroup.quotientMulEquivOfEq (globalClassField_normSubgroup N).symm).trans
@@ -155,7 +163,7 @@ theorem globalClassFieldGaloisEquiv_mk (N : GlobalNormSubgroups K)
   rw [globalClassFieldGaloisEquiv, MulEquiv.trans_apply,
     QuotientGroup.quotientMulEquivOfEq_mk, globalAbelianGaloisEquiv_mk]
 
-/-- The index of `N` is the degree of its global class field. -/
+/-- The index of {lean}`N` is the degree of its global class field. -/
 theorem globalClassField_index (N : GlobalNormSubgroups K) :
     N.val.toSubgroup.index = (ofOpenNormal (globalClassField N).val).degree := by
   rw [← index_globalNormSubgroup (globalClassField N).property, globalClassField_normSubgroup]

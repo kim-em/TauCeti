@@ -21,45 +21,48 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# The additive character `e(α) = exp(2πiα)` and geometric sums
+# The additive character $`e(\alpha) = \exp(2\pi i\alpha)` and geometric sums
 
 This file sets up the additive toolkit of the Hardy–Littlewood circle method on
 $`\mathbb{R} / \mathbb{Z}`.
 
-* `TauCeti.expTwoPiI α = e(α) = exp(2πiα)`, the additive character of $`\mathbb{R}` trivial on
-  $`\mathbb{Z}`. It is the coercion of Mathlib's {name}`Real.fourierChar` to $`\mathbb{C}`
-  ({forward}`TauCeti.expTwoPiI_eq_fourierChar`); the file records its algebraic API (additivity,
-  inverses, conjugation, powers, periodicity, the kernel $`\mathbb{Z}`, and the chord bound
-  $`\|e(\alpha) - 1\| \le 2\pi|\alpha|`, {forward}`TauCeti.norm_expTwoPiI_sub_one_le`) in the form
-  used by exponential sums.
-* {forward}`TauCeti.integral_expTwoPiI_intCast`: orthogonality, `∫₀¹ e(mα) dα = 1_{m = 0}` for
-  $`m : \mathbb{Z}`. This is what turns a count of solutions of an additive equation into an
-  integral over $`[0, 1]`: {forward}`TauCeti.integral_sum_mul_expTwoPiI_pow_three_mul` writes the
-  weighted count $`\sum_{n_1 + n_2 + n_3 = N} c(n_1) c(n_2) c(n_3)` over $`n_1, n_2, n_3 \in s` as
-  `∫₀¹ (∑_{n ∈ s} c(n) e(nα))³ e(-Nα) dα`. Parseval's identity
-  {forward}`TauCeti.integral_norm_sum_mul_expTwoPiI_sq` is the mean-square case,
-  `∫₀¹ |∑_{n ∈ s} c(n) e(nα)|² dα = ∑_{n ∈ s} |c(n)|²`.
-* `TauCeti.distInt α = ‖α‖ = |α - round α|`, the distance from $`\alpha` to the nearest integer. It
-  is the norm of $`\alpha` in {name}`UnitAddCircle` ({forward}`TauCeti.distInt_eq_norm`), hence
-  $`1`-periodic, even and at most $`1 / 2`, equal to $`|\alpha|` exactly when $`|\alpha| \le 1 / 2`
-  ({forward}`TauCeti.distInt_eq_abs_iff`), and it controls the sine: `2‖α‖ ≤ |sin (πα)|`
-  ({name}`Real.two_mul_norm_unitAddCircle_le_abs_sin`).
+* {forward}`TauCeti.expTwoPiI`, $`\alpha \mapsto e(\alpha) = \exp(2\pi i\alpha)`, the additive
+  character of $`\mathbb{R}` trivial on $`\mathbb{Z}`. It is the coercion of Mathlib's
+  {name}`Real.fourierChar` to $`\mathbb{C}` ({forward}`TauCeti.expTwoPiI_eq_fourierChar`); the
+  file records its algebraic API (additivity, inverses, conjugation, powers, periodicity, the
+  kernel $`\mathbb{Z}`, and the chord bound $`\|e(\alpha) - 1\| \le 2\pi|\alpha|`,
+  {forward}`TauCeti.norm_expTwoPiI_sub_one_le`) in the form used by exponential sums.
+* {forward}`TauCeti.integral_expTwoPiI_intCast`: orthogonality,
+  $`\int_0^1 e(m\alpha)\,d\alpha = 1_{m = 0}` for $`m : \mathbb{Z}`. This is what turns a count of
+  solutions of an additive equation into an integral over $`[0, 1]`:
+  {forward}`TauCeti.integral_sum_mul_expTwoPiI_pow_three_mul` writes the weighted count
+  $`\sum_{n_1 + n_2 + n_3 = N} c(n_1) c(n_2) c(n_3)` over $`n_1, n_2, n_3 \in s` as
+  $`\int_0^1 \left(\sum_{n \in s} c(n) e(n\alpha)\right)^3 e(-N\alpha)\,d\alpha`. Parseval's
+  identity {forward}`TauCeti.integral_norm_sum_mul_expTwoPiI_sq` is the mean-square case,
+  $`\int_0^1 \left|\sum_{n \in s} c(n) e(n\alpha)\right|^2 d\alpha = \sum_{n \in s} |c(n)|^2`.
+* {forward}`TauCeti.distInt` applied to α, $`\|\alpha\| = |\alpha - \operatorname{round}(\alpha)|`,
+  the distance from $`\alpha` to the nearest integer. It is the norm of $`\alpha` in
+  {name}`UnitAddCircle` ({forward}`TauCeti.distInt_eq_norm`), hence $`1`-periodic, even and at most
+  $`1 / 2`, equal to $`|\alpha|` exactly when $`|\alpha| \le 1 / 2`
+  ({forward}`TauCeti.distInt_eq_abs_iff`), and it controls the sine:
+  $`2\|\alpha\| \le |\sin(\pi\alpha)|` ({name}`Real.two_mul_norm_unitAddCircle_le_abs_sin`).
 * {forward}`TauCeti.sum_expTwoPiI_eq`: the geometric sum
-  `∑_{n=1}^N e(nβ) = e(β) (e(Nβ) - 1) / (e(β) - 1)` off the integers, and
-  {forward}`TauCeti.norm_sum_expTwoPiI_le`, the bound `|∑_{n=1}^N e(nβ)| ≤ min(N, 1 / (2‖β‖))`, with
-  its form {forward}`TauCeti.norm_sum_Ioc_expTwoPiI_le` over an interval $`A < m \le B`. An
-  exponential sum at $`-\beta` is the conjugate of the sum at $`\beta`
-  ({forward}`TauCeti.sum_expTwoPiI_mul_neg`).
+  $`\sum_{n=1}^N e(n\beta) = e(\beta) (e(N\beta) - 1) / (e(\beta) - 1)` off the integers, and
+  {forward}`TauCeti.norm_sum_expTwoPiI_le`, the bound
+  $`\left|\sum_{n=1}^N e(n\beta)\right| \le \min(N, 1 / (2\|\beta\|))`, with its form
+  {forward}`TauCeti.norm_sum_Ioc_expTwoPiI_le` over an interval $`A < m \le B`. An exponential sum
+  at $`-\beta` is the conjugate of the sum at $`\beta` ({forward}`TauCeti.sum_expTwoPiI_mul_neg`).
 
 The bound $`1 / (2\|\beta\|)` is stated with the value $`N` when $`\|\beta\| = 0`, by an explicit
 {tactic}`if`: with Lean's convention $`1 / 0 = 0` the minimum would be $`0` there, while the sum has
 norm exactly $`N` at the integers ({forward}`TauCeti.sum_expTwoPiI_of_distInt_eq_zero`). The capped
-minimum `if ‖x‖ = 0 then Y else min(Y, 1 / ‖x‖)` is monotone in the cap $`Y`
-({forward}`TauCeti.ite_min_inv_distInt_le_of_le`), and it bounds every geometric sum over an
-interval of length at most $`Y` ({forward}`TauCeti.norm_sum_Ioc_expTwoPiI_le_ite_min_inv_distInt`).
-Partial summation extends this to the logarithmic weight:
-`|∑_{0 < ℓ ≤ L} log ℓ · e(ℓβ)| ≤ 2 log L · min(Y, 1 / ‖β‖)` for $`L \le Y`
-({forward}`TauCeti.norm_sum_Ioc_log_smul_expTwoPiI_le`).
+minimum $`\text{if } \|x\| = 0 \text{ then } Y \text{ else } \min(Y, 1 / \|x\|)` is monotone in the
+cap $`Y` ({forward}`TauCeti.ite_min_inv_distInt_le_of_le`), and it bounds every geometric sum over
+an interval of length at most $`Y`
+({forward}`TauCeti.norm_sum_Ioc_expTwoPiI_le_ite_min_inv_distInt`). Partial summation extends this
+to the logarithmic weight:
+$`\left|\sum_{0 < \ell \le L} \log \ell \cdot e(\ell\beta)\right| \le 2 \log L \cdot \min(Y, 1 / \|\beta\|)`
+for $`L \le Y` ({forward}`TauCeti.norm_sum_Ioc_log_smul_expTwoPiI_le`).
 
 ## References
 
@@ -79,8 +82,9 @@ namespace TauCeti
 
 /-! ### The additive character -/
 
-/-- The additive character `e(α) = exp(2πiα)` of $`\mathbb{R}`, with kernel $`\mathbb{Z}`. It is the
-coercion of {name}`Real.fourierChar` to $`\mathbb{C}` ({forward}`expTwoPiI_eq_fourierChar`). -/
+/-- The additive character $`e(\alpha) = \exp(2\pi i\alpha)` of $`\mathbb{R}`, with kernel
+$`\mathbb{Z}`. It is the coercion of {name}`Real.fourierChar` to $`\mathbb{C}`
+({forward}`expTwoPiI_eq_fourierChar`). -/
 def expTwoPiI (α : ℝ) : ℂ :=
   Complex.exp (2 * π * I * α)
 
@@ -183,7 +187,7 @@ theorem continuous_expTwoPiI : Continuous expTwoPiI :=
   (Complex.continuous_exp.comp (continuous_const.mul Complex.continuous_ofReal)).congr
     fun α ↦ (expTwoPiI_def α).symm
 
-/-- `‖e(α) - 1‖ = 2 |sin (πα)|`. -/
+/-- $`\|e(\alpha) - 1\| = 2 |\sin(\pi\alpha)|`. -/
 theorem norm_expTwoPiI_sub_one (α : ℝ) : ‖expTwoPiI α - 1‖ = 2 * |Real.sin (π * α)| := by
   rw [norm_sub_rev, expTwoPiI_def, Complex.norm_one_sub_exp_two_pi_mul_I_mul_ofReal, abs_mul,
     abs_two]
@@ -195,8 +199,8 @@ theorem norm_expTwoPiI_sub_one_le (α : ℝ) : ‖expTwoPiI α - 1‖ ≤ 2 * π
   refine (Real.norm_exp_I_mul_ofReal_sub_one_le (x := 2 * π * α)).trans_eq ?_
   rw [Real.norm_eq_abs, abs_mul, abs_of_pos Real.two_pi_pos]
 
-/-- *Orthogonality* on $`\mathbb{R} / \mathbb{Z}`: `∫₀¹ e(mα) dα = 1` if $`m = 0` and $`0`
-otherwise. -/
+/-- *Orthogonality* on $`\mathbb{R} / \mathbb{Z}`: $`\int_0^1 e(m\alpha)\,d\alpha = 1` if $`m = 0`
+and $`0` otherwise. -/
 theorem integral_expTwoPiI_intCast (m : ℤ) :
     ∫ α in (0 : ℝ)..1, expTwoPiI (m * α) = if m = 0 then 1 else 0 := by
   split_ifs with hm
@@ -212,8 +216,9 @@ theorem integral_expTwoPiI_intCast (m : ℤ) :
   simp [h1]
 
 /-- *Orthogonality for three summands*: for a finite set {lean}`s` of naturals and weights
-{lean}`c`, `∫₀¹ (∑_{n ∈ s} c(n) e(nα))³ e(-Nα) dα` is the sum of $`c(n_1) c(n_2) c(n_3)` over the
-triples $`(n_1, n_2, n_3) \in s^3` with $`n_1 + n_2 + n_3 = N`. -/
+{lean}`c`, $`\int_0^1 \left(\sum_{n \in s} c(n) e(n\alpha)\right)^3 e(-N\alpha)\,d\alpha` is the sum
+of $`c(n_1) c(n_2) c(n_3)` over the triples $`(n_1, n_2, n_3) \in s^3` with $`n_1 + n_2 + n_3 = N`.
+-/
 theorem integral_sum_mul_expTwoPiI_pow_three_mul (s : Finset ℕ) (c : ℕ → ℂ) (N : ℕ) :
     ∫ α in (0 : ℝ)..1, (∑ n ∈ s, c n * expTwoPiI (n * α)) ^ 3 * expTwoPiI (-(N * α)) =
       ∑ x ∈ s ×ˢ s ×ˢ s with x.1 + x.2.1 + x.2.2 = N, c x.1 * c x.2.1 * c x.2.2 := by
@@ -238,7 +243,7 @@ theorem integral_sum_mul_expTwoPiI_pow_three_mul (s : Finset ℕ) (c : ℕ → �
 
 /-- *Parseval's identity* for a finite exponential sum on $`\mathbb{R} / \mathbb{Z}`: for a finite
 set {lean}`s` of integers and weights {lean}`c`,
-`∫₀¹ |∑_{n ∈ s} c(n) e(nα)|² dα = ∑_{n ∈ s} |c(n)|²`. -/
+$`\int_0^1 \left|\sum_{n \in s} c(n) e(n\alpha)\right|^2 d\alpha = \sum_{n \in s} |c(n)|^2`. -/
 theorem integral_norm_sum_mul_expTwoPiI_sq (s : Finset ℤ) (c : ℤ → ℂ) :
     ∫ α in (0 : ℝ)..1, ‖∑ n ∈ s, c n * expTwoPiI (n * α)‖ ^ 2 = ∑ n ∈ s, ‖c n‖ ^ 2 := by
   have hν : Set.InjOn (fun n : ℤ ↦ 2 * π * n) s := fun m _ n _ h ↦ by
@@ -319,7 +324,7 @@ theorem expTwoPiI_eq_one_iff_distInt_eq_zero {α : ℝ} : expTwoPiI α = 1 ↔ d
 theorem distInt_add_intCast (α : ℝ) (m : ℤ) : distInt (α + m) = distInt α := by
   rw [distInt_def, distInt_def, round_add_intCast, Int.cast_add, add_sub_add_right_eq_sub]
 
-/-- `‖·‖` is $`1`-periodic. -/
+/-- $`\|\cdot\|` is $`1`-periodic. -/
 theorem distInt_periodic : Function.Periodic distInt 1 := fun α ↦ by
   simpa using distInt_add_intCast α 1
 
@@ -330,7 +335,7 @@ theorem distInt_neg (α : ℝ) : distInt (-α) = distInt α := by
 theorem distInt_le_abs (α : ℝ) : distInt α ≤ |α| := by
   simpa using distInt_le_abs_sub_intCast α 0
 
-/-- `‖·‖` is subadditive: $`\|\alpha + \beta\| \le \|\alpha\| + \|\beta\|`. -/
+/-- $`\|\cdot\|` is subadditive: $`\|\alpha + \beta\| \le \|\alpha\| + \|\beta\|`. -/
 theorem distInt_add_le (α β : ℝ) : distInt (α + β) ≤ distInt α + distInt β := by
   simp only [distInt_eq_norm, AddCircle.coe_add]
   exact norm_add_le _ _
@@ -350,13 +355,14 @@ theorem one_div_le_distInt_intCast_div {q : ℕ} {k : ℤ} (hk : ¬(q : ℤ) ∣
 
 /-! ### Geometric sums -/
 
-/-- At an integer {lean}`β`, `∑_{n=1}^N e(nβ) = N`. -/
+/-- At an integer {lean}`β`, $`\sum_{n=1}^N e(n\beta) = N`. -/
 theorem sum_expTwoPiI_of_distInt_eq_zero (N : ℕ) {β : ℝ} (hβ : distInt β = 0) :
     ∑ n ∈ Finset.Icc 1 N, expTwoPiI (n * β) = N := by
   obtain ⟨m, rfl⟩ := distInt_eq_zero_iff.1 hβ
   simp [expTwoPiI_natCast_mul]
 
-/-- The geometric sum `∑_{n=1}^N e(nβ) = e(β) (e(Nβ) - 1) / (e(β) - 1)` off the integers. -/
+/-- The geometric sum $`\sum_{n=1}^N e(n\beta) = e(\beta) (e(N\beta) - 1) / (e(\beta) - 1)` off the
+integers. -/
 theorem sum_expTwoPiI_eq (N : ℕ) {β : ℝ} (hβ : distInt β ≠ 0) :
     ∑ n ∈ Finset.Icc 1 N, expTwoPiI (n * β) =
       expTwoPiI β * (expTwoPiI (N * β) - 1) / (expTwoPiI β - 1) := by
@@ -375,12 +381,12 @@ theorem norm_sum_expTwoPiI_mul_neg (s : Finset ℕ) (β : ℝ) :
     ‖∑ n ∈ s, expTwoPiI (n * -β)‖ = ‖∑ n ∈ s, expTwoPiI (n * β)‖ := by
   rw [sum_expTwoPiI_mul_neg, Complex.norm_conj]
 
-/-- The trivial bound `|∑_{n=1}^N e(nβ)| ≤ N`. -/
+/-- The trivial bound $`\left|\sum_{n=1}^N e(n\beta)\right| \le N`. -/
 theorem norm_sum_expTwoPiI_le_natCast (N : ℕ) (β : ℝ) :
     ‖∑ n ∈ Finset.Icc 1 N, expTwoPiI (n * β)‖ ≤ N :=
   (norm_sum_le _ _).trans (by simp)
 
-/-- Off the integers, `|∑_{n=1}^N e(nβ)| ≤ 1 / (2‖β‖)`. -/
+/-- Off the integers, $`\left|\sum_{n=1}^N e(n\beta)\right| \le 1 / (2\|\beta\|)`. -/
 theorem norm_sum_expTwoPiI_le_one_div (N : ℕ) {β : ℝ} (hβ : distInt β ≠ 0) :
     ‖∑ n ∈ Finset.Icc 1 N, expTwoPiI (n * β)‖ ≤ 1 / (2 * distInt β) := by
   have hpos : 0 < 2 * distInt β := by
@@ -399,8 +405,8 @@ theorem norm_sum_expTwoPiI_le_one_div (N : ℕ) {β : ℝ} (hβ : distInt β ≠
   calc ‖expTwoPiI (N * β) - 1‖ * (2 * distInt β) ≤ 2 * (2 * distInt β) := by gcongr
     _ ≤ 2 * |Real.sin (π * β)| := by gcongr
 
-/-- *The geometric-sum bound* `|∑_{n=1}^N e(nβ)| ≤ min(N, 1 / (2‖β‖))`, with the value {lean}`N`
-when $`\|\beta\| = 0`. -/
+/-- *The geometric-sum bound* $`\left|\sum_{n=1}^N e(n\beta)\right| \le \min(N, 1 / (2\|\beta\|))`,
+with the value {lean}`N` when $`\|\beta\| = 0`. -/
 theorem norm_sum_expTwoPiI_le (N : ℕ) (β : ℝ) :
     ‖∑ n ∈ Finset.Icc 1 N, expTwoPiI (n * β)‖ ≤
       if distInt β = 0 then (N : ℝ) else min (N : ℝ) (1 / (2 * distInt β)) := by
@@ -418,7 +424,8 @@ theorem ite_min_inv_distInt_le_of_le {x Y Y' : ℝ} (h : Y ≤ Y') :
   exacts [h, min_le_min_right _ h]
 
 /-- The geometric-sum bound over an interval of naturals:
-`|∑_{A < m ≤ B} e(mβ)| ≤ min(B - A, 1 / (2‖β‖))`, with the value $`B - A` when $`\|\beta\| = 0`. -/
+$`\left|\sum_{A < m \le B} e(m\beta)\right| \le \min(B - A, 1 / (2\|\beta\|))`, with the value
+$`B - A` when $`\|\beta\| = 0`. -/
 theorem norm_sum_Ioc_expTwoPiI_le (A B : ℕ) (β : ℝ) :
     ‖∑ m ∈ Finset.Ioc A B, expTwoPiI (m * β)‖ ≤
       if distInt β = 0 then ((B - A : ℕ) : ℝ)
@@ -444,8 +451,8 @@ theorem ite_min_inv_distInt_nonneg {x Y : ℝ} (hY : 0 ≤ Y) :
   exacts [hY, le_min hY (inv_nonneg.2 (distInt_nonneg x))]
 
 /-- The geometric-sum bound over an interval of length at most {lean}`Y`:
-`|∑_{A < m ≤ B} e(mβ)| ≤ min(Y, 1 / ‖β‖)` when $`B - A \le Y`, with the value {lean}`Y` when
-$`\|\beta\| = 0`. -/
+$`\left|\sum_{A < m \le B} e(m\beta)\right| \le \min(Y, 1 / \|\beta\|)` when $`B - A \le Y`, with
+the value {lean}`Y` when $`\|\beta\| = 0`. -/
 theorem norm_sum_Ioc_expTwoPiI_le_ite_min_inv_distInt {A B : ℕ} {Y : ℝ}
     (hY : ((B - A : ℕ) : ℝ) ≤ Y) (β : ℝ) :
     ‖∑ m ∈ Finset.Ioc A B, expTwoPiI (m * β)‖ ≤
@@ -459,8 +466,8 @@ theorem norm_sum_Ioc_expTwoPiI_le_ite_min_inv_distInt {A B : ℕ} {Y : ℝ}
     exact inv_anti₀ hpos (by linarith)
 
 /-- *Partial summation in the logarithm.* For $`L \le Y`,
-`|∑_{0 < ℓ ≤ L} log ℓ · e(ℓβ)| ≤ 2 log L · min(Y, 1 / ‖β‖)`, the minimum taking the value {lean}`Y`
-when $`\|\beta\| = 0`. -/
+$`\left|\sum_{0 < \ell \le L} \log \ell \cdot e(\ell\beta)\right| \le 2 \log L \cdot \min(Y, 1 / \|\beta\|)`,
+the minimum taking the value {lean}`Y` when $`\|\beta\| = 0`. -/
 theorem norm_sum_Ioc_log_smul_expTwoPiI_le {L : ℕ} {Y : ℝ} (hL : (L : ℝ) ≤ Y) (β : ℝ) :
     ‖∑ ℓ ∈ Finset.Ioc 0 L, Real.log ℓ • expTwoPiI (ℓ * β)‖ ≤
       2 * Real.log L * if distInt β = 0 then Y else min Y (distInt β)⁻¹ := by

@@ -10,32 +10,41 @@ public import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Subgrou
 
 import TauCeti.NumberTheory.ClassFieldTheory.GlobalExistence.NormLimitation
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Ray.ClassQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions whose norm group is a ray subgroup
 
-Let `L/K` be an extension of number fields whose idele-class norm group `N_{L/K}(C_L)` is the ray
-subgroup of a modulus `𝔪`, as for the ray class field of `𝔪`, or for `ℚ(ζ_n)/ℚ` and `(n)·∞`.
+Let $`L/K` be an extension of number fields whose idele-class norm group $`N_{L/K}(C_L)` is the ray
+subgroup of a modulus $`\mathfrak{m}`, as for the ray class field of $`\mathfrak{m}`, or for
+$`\mathbb{Q}(\zeta_n)/\mathbb{Q}` and $`(n)\cdot\infty`.
 
-A divisor `𝔫` of `𝔪` is admissible for `L/K` exactly when the transition map from the ray class
-group of `𝔪` to that of `𝔫` is injective (`raySubgroup_le_raySubgroup_iff`), so the conductor of
-`L/K` is the conductor of the trivial subgroup of the ray class group of `𝔪`
-(`abelianConductor_eq_rayClassConductor_bot_of_range_eq`).
+A divisor $`\mathfrak{n}` of $`\mathfrak{m}` is admissible for $`L/K` exactly when the transition
+map from the ray class group of $`\mathfrak{m}` to that of $`\mathfrak{n}` is injective
+({name (full := TauCeti.GlobalNumberFields.raySubgroup_le_raySubgroup_iff)}`raySubgroup_le_raySubgroup_iff`),
+so the conductor of $`L/K` is the conductor of the trivial subgroup of the ray class group of
+$`\mathfrak{m}`
+({forward (full := TauCeti.ClassFieldTheory.abelianConductor_eq_rayClassConductor_bot_of_range_eq)}`abelianConductor_eq_rayClassConductor_bot_of_range_eq`).
 
-If `L/K` is Galois, norm groups detect embeddings of abelian extensions
-(`range_ideleClassNormMap_le_iff_nonempty_algHom`), so a finite abelian extension `E/K` embeds in
-`L` exactly when its conductor divides `𝔪` (`nonempty_algHom_iff_abelianConductor_dvd_of_range_eq`).
+If $`L/K` is Galois, norm groups detect embeddings of abelian extensions
+({name (full := TauCeti.ClassFieldTheory.range_ideleClassNormMap_le_iff_nonempty_algHom)}`range_ideleClassNormMap_le_iff_nonempty_algHom`),
+so a finite abelian extension $`E/K` embeds in $`L` exactly when its conductor divides
+$`\mathfrak{m}`
+({forward (full := TauCeti.ClassFieldTheory.nonempty_algHom_iff_abelianConductor_dvd_of_range_eq)}`nonempty_algHom_iff_abelianConductor_dvd_of_range_eq`).
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.abelianConductor_eq_rayClassConductor_bot_of_range_eq`: the conductor
-  of `L/K` is the conductor of the trivial subgroup of the ray class group of `𝔪`.
-* `TauCeti.ClassFieldTheory.nonempty_algHom_iff_abelianConductor_dvd_of_range_eq`: a finite
-  abelian extension of `K` embeds in `L` exactly when its conductor divides `𝔪`.
+* {forward}`TauCeti.ClassFieldTheory.abelianConductor_eq_rayClassConductor_bot_of_range_eq`: the
+  conductor of $`L/K` is the conductor of the trivial subgroup of the ray class group of
+  $`\mathfrak{m}`.
+* {forward}`TauCeti.ClassFieldTheory.nonempty_algHom_iff_abelianConductor_dvd_of_range_eq`: a finite
+  abelian extension of $`K` embeds in $`L` exactly when its conductor divides $`\mathfrak{m}`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §6.
 -/
 
 public section
@@ -47,9 +56,10 @@ open _root_.NumberField TauCeti.GlobalNumberFields
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   {𝔪 : Modulus K}
 
-/-- **The conductor of an extension whose norm group is the ray subgroup of `𝔪`** is the conductor
-of the trivial subgroup of the ray class group of `𝔪`: for a divisor `𝔫` of `𝔪`, both conductors
-divide `𝔫` exactly when the transition map from `𝔪` to `𝔫` is injective. -/
+/-- *The conductor of an extension whose norm group is the ray subgroup of {lean}`𝔪`* is the
+conductor of the trivial subgroup of the ray class group of {lean}`𝔪`: for a divisor $`\mathfrak{n}`
+of {lean}`𝔪`, both conductors divide $`\mathfrak{n}` exactly when the transition map from {lean}`𝔪`
+to $`\mathfrak{n}` is injective. -/
 theorem abelianConductor_eq_rayClassConductor_bot_of_range_eq
     (h : (ideleClassNormMap K L : IdeleClassGroup (𝓞 L) L →* IdeleClassGroup (𝓞 K) K).range =
       raySubgroup 𝔪) :
@@ -63,9 +73,9 @@ theorem abelianConductor_eq_rayClassConductor_bot_of_range_eq
     ((key (Subgroup.rayClassConductor_dvd ⊥)).mpr (Subgroup.ker_classMap_rayClassConductor_le ⊥))
     ((Subgroup.rayClassConductor_dvd_iff hdvd ⊥).mpr ((key hdvd).mp (Modulus.dvd_refl _)))
 
-/-- **A finite abelian extension `E/K` embeds in a Galois extension `L/K` whose norm group is the
-ray subgroup of `𝔪` exactly when the conductor of `E/K` divides `𝔪`**: norm groups detect
-embeddings of abelian extensions. -/
+/-- *A finite abelian extension $`E/K` embeds in a Galois extension $`L/K` whose norm group is the
+ray subgroup of {lean}`𝔪` exactly when the conductor of $`E/K` divides {lean}`𝔪`*: norm groups
+detect embeddings of abelian extensions. -/
 theorem nonempty_algHom_iff_abelianConductor_dvd_of_range_eq [IsGalois K L] (E : Type) [Field E]
     [NumberField E] [Algebra K E] [IsAbelianGalois K E]
     (h : (ideleClassNormMap K L : IdeleClassGroup (𝓞 L) L →* IdeleClassGroup (𝓞 K) K).range =

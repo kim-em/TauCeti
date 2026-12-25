@@ -21,8 +21,8 @@ exponential sums are evaluated asymptotically; on the minor arcs they are bounde
 approximation $`a / q` of $`\alpha` whose denominator $`q` is neither small nor large.
 
 Following Davenport, we integrate over $`[Q/N, 1 + Q/N]` rather than $`[0, 1]`, so that, once
-$`2 Q^2 \le N`, every major arc $`\{\alpha : |\alpha - a/q| \le Q/N\}` with $`1 \le a \le q \le Q` and
-$`\gcd(a, q) = 1` lies inside the interval without wrapping around. The parameters are a natural
+$`2 Q^2 \le N`, every major arc $`\{\alpha : |\alpha - a/q| \le Q/N\}` with $`1 \le a \le q \le Q`
+and $`\gcd(a, q) = 1` lies inside the interval without wrapping around. The parameters are a natural
 number $`N` and a real $`Q`; in applications $`Q = (\log N)^B`.
 
 ## Main definitions

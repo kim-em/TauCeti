@@ -8,43 +8,51 @@ module
 public import TauCeti.FieldTheory.GaloisCohomology.EquivariantKummer
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.EulerCharacteristic.PowerClasses
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.TensorInvariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first cohomology of a finite Galois layer through equivariant Kummer theory
 
-Let `L/K` be a finite Galois extension of nonarchimedean local fields, embedded in `Kˢ` by `σ`,
-let `G = Gal(L/K)`, and let `ℓ` be a prime invertible in `K` such that `σ(L)` contains the `ℓ`th
-roots of unity `μ_ℓ`. Equivariant Kummer theory identifies the conjugation representation of `G`
-on `H¹(Gal(Kˢ/σ(L)), 𝔽_ℓ)` with `μ_ℓ^∨ ⊗ Lˣ ⧸ (Lˣ)^ℓ`. This file computes, for every
-finite-dimensional representation `A` of `G` over `𝔽_ℓ` with `ℓ ∤ #G`,
+Let $`L/K` be a finite Galois extension of nonarchimedean local fields, embedded in $`K^s` by
+$`\sigma`, let $`G = \operatorname{Gal}(L/K)`, and let $`\mathcal{l}` be a prime invertible in $`K`
+such that $`\sigma(L)` contains the $`\mathcal{l}`th roots of unity $`\mu_{\mathcal{l}}`.
+Equivariant Kummer theory identifies the conjugation representation of $`G` on
+$`H^1(\operatorname{Gal}(K^s/\sigma(L)), \mathbb{F}_{\mathcal{l}})` with
+$`\mu_{\ell}^\vee \otimes L^\times / (L^\times)^{\ell}`. This file computes, for every
+finite-dimensional representation $`A` of $`G` over $`\mathbb{F}_{\mathcal{l}}` with
+$`\ell \nmid \#G`,
 
-`dim (H¹ ⊗ A)ᴳ = dim (μ_ℓ^∨ ⊗ A)ᴳ + dim Aᴳ + [ℓ = p] [K : ℚ_p] dim A`.
+$`\dim (H^1 \otimes A)^G = \dim (\mu_{\ell}^\vee \otimes A)^G + \dim A^G + [\ell = p]\,[K : \mathbb{Q}_p] \dim A`.
 
 The ingredients are:
 
-* `σ` identifies the `ℓ`-torsion `μ_ℓ(L)` of `Lˣ` with `μ_ℓ(Kˢ)` as representations of `G`
-  (`TauCeti.torsionByUnitsEquivKummerCoeff`);
-* the class of `Lˣ ⧸ (Lˣ)^ℓ` in `G₀(𝔽_ℓ[G])` is `1 + [μ_ℓ] + [ℓ = p] [K : ℚ_p] [𝔽_ℓ[G]]`
-  (`TauCeti.exactK0_powerClassRepresentation_of_isUnit`,
-  `TauCeti.exactK0_powerClassRepresentation_eq_add_finrank_smul`);
-* the tensor-invariant count `TauCeti.finrankTensorInvariantsK0_dual_mul_one_add_add` for the
-  line `μ_ℓ`.
+* $`\sigma` identifies the $`\mathcal{l}`-torsion $`\mu_{\mathcal{l}}(L)` of $`L^x` with
+  $`\mu_{\mathcal{l}}(K^s)` as representations of $`G`
+  ({name}`TauCeti.torsionByUnitsEquivKummerCoeff`);
+* the class of $`L^x / (L^x)^{\mathcal{l}}` in $`G_0(\mathbb{F}_{\mathcal{l}}[G])` is
+  $`1 + [\mu_{\mathcal{l}}] + [\mathcal{l} = p] [K : \mathbb{Q}_p] [\mathbb{F}_{\mathcal{l}}[G]]`
+  ({name}`TauCeti.exactK0_powerClassRepresentation_of_isUnit`,
+  {name}`TauCeti.exactK0_powerClassRepresentation_eq_add_finrank_smul`);
+* the tensor-invariant count {name}`TauCeti.finrankTensorInvariantsK0_dual_mul_one_add_add` for the
+  line $`\mu_{\mathcal{l}}`.
 
-This is the arithmetic heart of the cyclic prime-to-`ℓ` case of Tate's local Euler characteristic
-formula: `dim H¹(K, A) = dim (H¹(L, 𝔽_ℓ) ⊗ A)ᴳ`, `dim H²(K, A) = dim (μ_ℓ^∨ ⊗ A)ᴳ` and
-`dim H⁰(K, A) = dim Aᴳ`.
+This is the arithmetic heart of the cyclic prime-to-$`\mathcal{l}` case of Tate's local Euler
+characteristic formula: $`\dim H^1(K, A) = \dim (H^1(L, \mathbb{F}_{\ell}) \otimes A)^G`,
+$`\dim H^2(K, A) = \dim (\mu_{\ell}^\vee \otimes A)^G` and $`\dim H^0(K, A) = \dim A^G`.
 
 ## Main results
 
-* `TauCeti.finrank_invariants_kummerH1FiniteRepresentation_tprod_of_isUnit`: the count away from
-  the residue characteristic.
-* `TauCeti.finrank_invariants_kummerH1FiniteRepresentation_tprod_of_finitePadicExtension`: the
-  count at the residue characteristic `ℓ = p`.
+* {forward}`TauCeti.finrank_invariants_kummerH1FiniteRepresentation_tprod_of_isUnit`: the count away
+  from the residue characteristic.
+* {forward}`TauCeti.finrank_invariants_kummerH1FiniteRepresentation_tprod_of_finitePadicExtension`:
+  the count at the residue characteristic $`\mathcal{l} = p`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., proof of (7.3.1).
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, proof of Theorem 2.8.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., proof of (7.3.1).
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, proof of Theorem 2.8.
 -/
 
 public noncomputable section
@@ -76,9 +84,9 @@ variable {K : Type} [Field K] {L : Type} [Field L] [ValuativeRel L] [Topological
     ∀ xi : KummerCoeff K ℓ, g • xi = xi)
   [NeZero (Nat.card Gal(L/K) : ZMod ℓ)]
 
-/-- **The finite-layer count from the class of the power classes.** If the power-class
-representation has class `1 + [μ_ℓ(L)] + c [𝔽_ℓ[G]]`, then
-`dim (H¹ ⊗ A)ᴳ = dim (μ_ℓ^∨ ⊗ A)ᴳ + dim Aᴳ + c dim A`. -/
+/-- *The finite-layer count from the class of the power classes.* If the power-class
+representation has class $`1 + [\mu_{\mathcal{l}}(L)] + c [\mathbb{F}_{\mathcal{l}}[G]]`, then
+$`\dim (H^1 \otimes A)^G = \dim (\mu_{\ell}^\vee \otimes A)^G + \dim A^G + c \dim A`. -/
 private theorem finrank_invariants_kummerH1FiniteRepresentation_tprod_of_exactK0
     (hℓ : IsUnit (ℓ : K)) (c : ℕ)
     (hPC :
@@ -147,11 +155,13 @@ variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K]
     ∀ xi : KummerCoeff K ℓ, g • xi = xi)
   [NeZero (Nat.card Gal(L/K) : ZMod ℓ)]
 
-/-- **The first cohomology of a finite Galois layer, away from the residue characteristic.** For a
-compatible normal extension `L/K` of nonarchimedean local fields embedded in `Kˢ` by `σ`, if `ℓ` is
-a unit of `𝒪[L]` and `σ(L)` contains the `ℓ`th roots of unity, then for every finite-dimensional
-representation `A` of `G = Gal(L/K)` over `𝔽_ℓ` with `ℓ ∤ #G`,
-`dim (H¹(Gal(Kˢ/σ(L)), 𝔽_ℓ) ⊗ A)ᴳ = dim (μ_ℓ^∨ ⊗ A)ᴳ + dim Aᴳ`. -/
+/-- *The first cohomology of a finite Galois layer, away from the residue characteristic.* For a
+compatible normal extension $`L/K` of nonarchimedean local fields embedded in $`K^s` by $`\sigma`,
+if {lean}`ℓ` is a unit of $`\mathcal{O}[L]` and $`\sigma(L)` contains the {lean}`ℓ`th roots of
+unity, then for every finite-dimensional representation {lean}`A` of $`G = \operatorname{Gal}(L/K)`
+over $`\mathbb{F}_{\mathcal{l}}` with $`\ell \nmid \#G`,
+$`\dim (H^1(\operatorname{Gal}(K^s/\sigma(L)), \mathbb{F}_{\ell}) \otimes A)^G = \dim (\mu_{\ell}^\vee \otimes A)^G + \dim A^G`.
+-/
 theorem finrank_invariants_kummerH1FiniteRepresentation_tprod_of_isUnit
     (hℓ : IsUnit (ℓ : 𝒪[L])) (A : FDRep (ZMod ℓ) Gal(L/K)) :
     finrank (ZMod ℓ) (Representation.invariants
@@ -172,11 +182,13 @@ theorem finrank_invariants_kummerH1FiniteRepresentation_tprod_of_isUnit
   have h := finrank_invariants_kummerH1FiniteRepresentation_tprod_of_exactK0 sigma hN hℓK 0 hPC A
   omega
 
-/-- **The first cohomology of a finite Galois layer, at the residue characteristic.** If `K` is a
-finite extension of `ℚ_p`, `L/K` is a compatible normal extension of nonarchimedean local fields
-embedded in `Kˢ` by `σ`, and `σ(L)` contains the `p`th roots of unity, then for every
-finite-dimensional representation `A` of `G = Gal(L/K)` over `𝔽_p` with `p ∤ #G`,
-`dim (H¹(Gal(Kˢ/σ(L)), 𝔽_p) ⊗ A)ᴳ = dim (μ_p^∨ ⊗ A)ᴳ + dim Aᴳ + [K : ℚ_p] dim A`. -/
+/-- *The first cohomology of a finite Galois layer, at the residue characteristic.* If {lean}`K` is
+a finite extension of $`\mathbb{Q}_p`, $`L/K` is a compatible normal extension of nonarchimedean
+local fields embedded in $`K^s` by $`\sigma`, and $`\sigma(L)` contains the $`p`th roots of unity,
+then for every finite-dimensional representation {lean}`A` of $`G = \operatorname{Gal}(L/K)` over
+$`\mathbb{F}_p` with $`p \nmid \#G`,
+$`\dim (H^1(\operatorname{Gal}(K^s/\sigma(L)), \mathbb{F}_p) \otimes A)^G = \dim (\mu_p^\vee \otimes A)^G + \dim A^G + [K : \mathbb{Q}_p] \dim A`.
+-/
 theorem finrank_invariants_kummerH1FiniteRepresentation_tprod_of_finitePadicExtension
     [FinitePadicExtension K ℓ] (A : FDRep (ZMod ℓ) Gal(L/K)) :
     finrank (ZMod ℓ) (Representation.invariants

@@ -12,37 +12,43 @@ public import TauCeti.RepresentationTheory.Continuous.TopRep.Discrete
 public import TauCeti.Topology.Algebra.GroupAction.Discrete
 
 import TauCeti.RepresentationTheory.Continuous.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-quotient Galois coefficient representations
 
-For an open normal subgroup `V` of `G_F`, `galRepOfQuotient` equips a representation of `G_F / V`
-with the discrete topology and pulls its action back to `G_F`. Its values are smooth, and finite
-modules remain finite. Conversely, every finite smooth discrete Galois representation is
-isomorphic to a value of this functor for some `V`.
+For an open normal subgroup $`V` of $`G_F`,
+{forward (full := TauCeti.ClassFieldTheory.galRepOfQuotient)}`galRepOfQuotient` equips a
+representation of $`G_F / V` with the discrete topology and pulls its action back to $`G_F`. Its
+values are smooth, and finite modules remain finite. Conversely, every finite smooth discrete Galois
+representation is isomorphic to a value of this functor for some $`V`.
 
 This is the coefficient reduction used to apply finite-group representation theory to local
 Euler characteristics. Neither a local-field hypothesis nor a prime exponent is needed for the
 reduction itself.
 
-The quotient can be enlarged so that it also sees the roots of unity: for `n` invertible in `F`,
-every `V` contains an open normal subgroup acting trivially on `μₙ`, of index dividing
-`[G_F : V] · φ n` and with commutative quotient when `G_F ⧸ V` is commutative
-(`exists_openNormalSubgroup_le_muNRep_ρ_eq_self`). On fixed fields this replaces a finite Galois
-extension `L` by `L(μₙ)`; for a prime `n = ℓ` it keeps the index prime to `ℓ`
-(`exists_openNormalSubgroup_le_muNRep_ρ_eq_self_of_coprime`), which is what descent of
-cohomology along the quotient requires. A subgroup acting trivially on `μₙ` makes `μₙ` the
-inflation of a finite-dimensional representation of the quotient
-(`exists_fdGalRepOfQuotient_iso_muNRep`).
+The quotient can be enlarged so that it also sees the roots of unity: for $`n` invertible in $`F`,
+every $`V` contains an open normal subgroup acting trivially on $`\mu_n`, of index dividing
+$`[G_F : V] \cdot \varphi n` and with commutative quotient when $`G_F / V` is commutative
+({forward (full := TauCeti.ClassFieldTheory.exists_openNormalSubgroup_le_muNRep_ρ_eq_self)}`exists_openNormalSubgroup_le_muNRep_ρ_eq_self`).
+On fixed fields this replaces a finite Galois extension $`L` by $`L(\mu_n)`; for a prime
+$`n = \mathcal{l}` it keeps the index prime to $`\mathcal{l}`
+({forward (full := TauCeti.ClassFieldTheory.exists_openNormalSubgroup_le_muNRep_ρ_eq_self_of_coprime)}`exists_openNormalSubgroup_le_muNRep_ρ_eq_self_of_coprime`),
+which is what descent of cohomology along the quotient requires. A subgroup acting trivially on
+$`\mu_n` makes $`\mu_n` the inflation of a finite-dimensional representation of the quotient
+({forward (full := TauCeti.ClassFieldTheory.exists_fdGalRepOfQuotient_iso_muNRep)}`exists_fdGalRepOfQuotient_iso_muNRep`).
 
-The functor uses `discreteTopRepFunctor` and Mathlib's `TopRep.resFunctor`. The converse uses the
-existing finite-set open-stabilizer theorem, not a second finite-quotient or Galois carrier.
+The functor uses {forward_lean (ns := TauCeti.ClassFieldTheory)}`discreteTopRepFunctor` and
+Mathlib's {name}`TopRep.resFunctor`. The converse uses the existing finite-set open-stabilizer
+theorem, not a second finite-quotient or Galois carrier.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, §VII.3,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, §VII.3,
   proof of (7.3.1).
-* J. S. Milne, *Arithmetic Duality Theorems*, I, proof of Theorem 2.8.
+* J. S. Milne, _Arithmetic Duality Theorems_, I, proof of Theorem 2.8.
 -/
 
 public section
@@ -55,8 +61,8 @@ universe u
 
 variable (n : ℕ) (F : Type u) [Field F]
 
-/-- Read a `ZMod n`-representation of a finite Galois quotient as a discrete representation of
-`G_F`, by restriction along the canonical quotient map. The body is exposed so the pointwise
+/-- Read a {lean}`ZMod n`-representation of a finite Galois quotient as a discrete representation of
+$`G_F`, by restriction along the canonical quotient map. The body is exposed so the pointwise
 action and morphism equations can use the original algebraic carriers. -/
 @[expose] noncomputable def galRepOfQuotient
     (V : OpenNormalSubgroup (Field.absoluteGaloisGroup F)) :
@@ -92,7 +98,7 @@ theorem galRepOfQuotient_ρ_apply (V : OpenNormalSubgroup (Field.absoluteGaloisG
     ((galRepOfQuotient n F V).obj A).ρ g a = A.ρ (QuotientGroup.mk g) a :=
   (rfl)
 
-/-- The open normal subgroup `V` acts trivially on every inflated representation. -/
+/-- The open normal subgroup {lean}`V` acts trivially on every inflated representation. -/
 theorem galRepOfQuotient_ρ_eq_self (V : OpenNormalSubgroup (Field.absoluteGaloisGroup F))
     (A : Rep (ZMod n) (Field.absoluteGaloisGroup F ⧸ V.toSubgroup))
     {g : Field.absoluteGaloisGroup F} (hg : g ∈ V) (a : A.V) :
@@ -112,8 +118,8 @@ instance (V : OpenNormalSubgroup (Field.absoluteGaloisGroup F)) :
   inferInstanceAs (discreteTopRepFunctor (ZMod n) (Field.absoluteGaloisGroup F ⧸ V.toSubgroup) ⋙
     TopRep.resFunctor (QuotientGroup.mk' V.toSubgroup)).Faithful
 
-/-- Inflation is full: a map of inflated representations commuting with `G_F` commutes with its
-quotient `G_F ⧸ V`, every class of which lifts to `G_F`. -/
+/-- Inflation is full: a map of inflated representations commuting with $`G_F` commutes with its
+quotient $`G_F / V`, every class of which lifts to $`G_F`. -/
 instance (V : OpenNormalSubgroup (Field.absoluteGaloisGroup F)) :
     (galRepOfQuotient n F V).Full :=
   have := TopRep.full_res (k := ZMod n) (QuotientGroup.mk'_surjective V.toSubgroup)
@@ -146,9 +152,9 @@ instance (V : OpenNormalSubgroup (Field.absoluteGaloisGroup F))
     Fact (IsSmoothDiscrete (ZMod n) ((galRepOfQuotient n F V).obj A)) :=
   ⟨isSmoothDiscrete_galRepOfQuotient n F V A⟩
 
-/-- **Inflation of finite-dimensional representations** of a finite Galois quotient: the
-restriction of `galRepOfQuotient` along Mathlib's forgetful functor `FDRep → Rep`. Its values are
-finite for `n ≠ 0`. -/
+/-- *Inflation of finite-dimensional representations* of a finite Galois quotient: the restriction
+of {name}`galRepOfQuotient` along Mathlib's forgetful functor {name}`FDRep` → {name}`Rep`. Its
+values are finite for $`n \ne 0`. -/
 noncomputable def fdGalRepOfQuotient
     (m : ℕ) (K : Type) [Field K]
     (V : OpenNormalSubgroup (Field.absoluteGaloisGroup K)) :
@@ -156,8 +162,8 @@ noncomputable def fdGalRepOfQuotient
   forget₂ (FDRep (ZMod m) (Field.absoluteGaloisGroup K ⧸ V.toSubgroup))
     (Rep (ZMod m) (Field.absoluteGaloisGroup K ⧸ V.toSubgroup)) ⋙ galRepOfQuotient m K V
 
-/-- The inflation of a finite-dimensional representation is `galRepOfQuotient` of its underlying
-representation. -/
+/-- The inflation of a finite-dimensional representation is {name}`galRepOfQuotient` of its
+underlying representation. -/
 theorem fdGalRepOfQuotient_obj (m : ℕ) (K : Type) [Field K]
     (V : OpenNormalSubgroup (Field.absoluteGaloisGroup K))
     (A : FDRep (ZMod m) (Field.absoluteGaloisGroup K ⧸ V.toSubgroup)) :
@@ -167,7 +173,7 @@ theorem fdGalRepOfQuotient_obj (m : ℕ) (K : Type) [Field K]
           (Rep (ZMod m) (Field.absoluteGaloisGroup K ⧸ V.toSubgroup))).obj A) :=
   (rfl)
 
-/-- The inflation of `FDRep.of A.ρ` is `galRepOfQuotient` of `A`. -/
+/-- The inflation of {lean}`FDRep.of A.ρ` is {name}`galRepOfQuotient` of {lean}`A`. -/
 theorem fdGalRepOfQuotient_obj_of (m : ℕ) (K : Type) [Field K]
     (V : OpenNormalSubgroup (Field.absoluteGaloisGroup K))
     (A : Rep (ZMod m) (Field.absoluteGaloisGroup K ⧸ V.toSubgroup))
@@ -215,7 +221,7 @@ instance (m : ℕ) (K : Type) [Field K]
     Fact (IsSmoothDiscrete (ZMod m) ((fdGalRepOfQuotient m K V).obj A)) :=
   inferInstanceAs (Fact (IsSmoothDiscrete (ZMod m) ((galRepOfQuotient m K V).obj _)))
 
-/-- For `n ≠ 0`, the inflation of a finite-dimensional representation has finite coefficients. -/
+/-- For $`n \ne 0`, the inflation of a finite-dimensional representation has finite coefficients. -/
 instance (m : ℕ) [NeZero m] (K : Type) [Field K]
     (V : OpenNormalSubgroup (Field.absoluteGaloisGroup K))
     (A : FDRep (ZMod m) (Field.absoluteGaloisGroup K ⧸ V.toSubgroup)) :
@@ -247,7 +253,7 @@ theorem fdGalRepOfQuotient_injective_exact_surjective_iff (m : ℕ) (K : Type) [
   unfold fdGalRepOfQuotient
   rfl
 
-/-- A discrete Galois representation killed by `V` is isomorphic to an inflated representation
+/-- A discrete Galois representation killed by {lean}`V` is isomorphic to an inflated representation
 of the quotient by that particular subgroup. -/
 theorem exists_galRepOfQuotient_iso_of_trivial
     (V : OpenNormalSubgroup (Field.absoluteGaloisGroup F))
@@ -278,11 +284,12 @@ theorem exists_galRepOfQuotient_iso (X : GalRep n F) [Finite X.V]
   rwa [galRepOfQuotient_obj_V] at hfin
 
 variable {n F} in
-/-- **Adjoining `μₙ` to a finite Galois layer.** For `n` invertible in `F`, every open normal
-subgroup `V` of `G_F` contains an open normal subgroup `W` acting trivially on `μₙ`, of index
-dividing `[G_F : V] · φ n`, and with `G_F ⧸ W` commutative when `G_F ⧸ V` is. On fixed fields this
-replaces the layer `L` of `V` by `L(μₙ)`. The subgroup is `V` intersected with the kernel of the
-action on `μₙ`, a cyclic group of order `n`. -/
+/-- *Adjoining $`\mu_n` to a finite Galois layer.* For {lean}`n` invertible in {lean}`F`, every open
+normal subgroup {lean}`V` of $`G_F` contains an open normal subgroup $`W` acting trivially on
+$`\mu_n`, of index dividing $`[G_F : V] \cdot \varphi n`, and with $`G_F / W` commutative when
+$`G_F / V` is. On fixed fields this replaces the layer $`L` of {lean}`V` by $`L(\mu_n)`. The
+subgroup is {lean}`V` intersected with the kernel of the action on $`\mu_n`, a cyclic group of order
+{lean}`n`. -/
 theorem exists_openNormalSubgroup_le_muNRep_ρ_eq_self (hn : IsUnit (n : F))
     (V : OpenNormalSubgroup (Field.absoluteGaloisGroup F)) :
     ∃ W : OpenNormalSubgroup (Field.absoluteGaloisGroup F), W ≤ V ∧
@@ -314,9 +321,10 @@ theorem exists_openNormalSubgroup_le_muNRep_ρ_eq_self (hn : IsUnit (n : F))
     exact le_inf hV hK
 
 variable {n F} in
-/-- **Adjoining `μₗ` keeps the index prime to `ℓ`.** For a prime `ℓ` and an open normal subgroup `V`
-of `G_F` of index prime to `ℓ`, some open normal subgroup `W ≤ V` acts trivially on `μₗ`, still has
-index prime to `ℓ`, and has commutative quotient when `V` has. -/
+/-- *Adjoining $`\mu_l` keeps the index prime to $`\mathcal{l}`.* For a prime $`\mathcal{l}` and an
+open normal subgroup {lean}`V` of $`G_F` of index prime to $`\mathcal{l}`, some open normal subgroup
+$`W \le V` acts trivially on $`\mu_l`, still has index prime to $`\mathcal{l}`, and has commutative
+quotient when {lean}`V` has. -/
 theorem exists_openNormalSubgroup_le_muNRep_ρ_eq_self_of_coprime [Fact n.Prime]
     (V : OpenNormalSubgroup (Field.absoluteGaloisGroup F))
     (hV : V.toSubgroup.index.Coprime n) :
@@ -339,9 +347,9 @@ theorem exists_openNormalSubgroup_le_muNRep_ρ_eq_self_of_coprime [Fact n.Prime]
       (galRepOfModuleEquiv (ZMod n) F (KummerCoeff F n)).toEquiv.symm.subsingleton
     exact ⟨V, le_rfl, fun g _ x ↦ Subsingleton.elim _ _, hV, id⟩
 
-/-- **`μₙ` is inflated from the quotient** by an open normal subgroup `V` acting trivially on it:
-some finite-dimensional representation of `G_F ⧸ V` inflates to `μₙ`
-(`exists_galRepOfQuotient_iso_of_trivial`). -/
+/-- *$`\mu_n` is inflated from the quotient* by an open normal subgroup {lean}`V` acting trivially
+on it: some finite-dimensional representation of $`G_F / V` inflates to $`\mu_n`
+({name}`exists_galRepOfQuotient_iso_of_trivial`). -/
 theorem exists_fdGalRepOfQuotient_iso_muNRep {n : ℕ} {F : Type} [Field F]
     {V : OpenNormalSubgroup (Field.absoluteGaloisGroup F)} (hn : IsUnit (n : F))
     (hV : ∀ g ∈ V, ∀ x : (muNRep n F).V, (muNRep n F).ρ g x = x) :

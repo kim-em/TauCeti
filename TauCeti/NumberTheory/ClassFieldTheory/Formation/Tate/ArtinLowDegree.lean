@@ -8,14 +8,17 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.GaloisMaps
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Restriction
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Restriction.Abelianization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Low-degree functoriality for finite normal layers
 
-The Artin map is obtained by reading Tate's isomorphism between degrees `-2` and `0` through the
-layer's low-degree identifications; the degree `-2` one carries the sign normalization required by
-the character formula. This file records how the degree `-2` identification behaves under a
-restriction of finite normal layers. Restriction in degree `-2` is group-theoretic transfer, while
+The Artin map is obtained by reading Tate's isomorphism between degrees $`-2` and $`0` through the
+layer's low-degree identifications; the degree $`-2` one carries the sign normalization required by
+the character formula. This file records how the degree $`-2` identification behaves under a
+restriction of finite normal layers. Restriction in degree $`-2` is group-theoretic transfer, while
 corestriction is induced by inclusion of Galois groups.
 
 These formulas identify the change-of-group legs in the Artin--Tate squares comparing the Artin
@@ -24,15 +27,15 @@ of Galois groups.
 
 ## Main results
 
-* `LayerRestriction.tateHMinusTwoEquivAbelianization_trivialTateRes`: degree `-2` restriction is
-  the transfer on abelianized Galois groups.
-* `LayerRestriction.tateHMinusTwoEquivAbelianization_trivialTateCor`: degree `-2`
-  corestriction is the inclusion on abelianized Galois groups.
+* {forward (full := TauCeti.ClassFieldTheory.LayerRestriction.tateHMinusTwoEquivAbelianization_trivialTateRes)}`LayerRestriction.tateHMinusTwoEquivAbelianization_trivialTateRes`:
+  degree $`-2` restriction is the transfer on abelianized Galois groups.
+* {forward (full := TauCeti.ClassFieldTheory.LayerRestriction.tateHMinusTwoEquivAbelianization_trivialTateCor)}`LayerRestriction.tateHMinusTwoEquivAbelianization_trivialTateCor`:
+  degree $`-2` corestriction is the inclusion on abelianized Galois groups.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§4–5.
-* J.-P. Serre, *Local Fields*, Chapter XI, Section 3.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§4–5.
+* J.-P. Serre, _Local Fields_, Chapter XI, Section 3.
 -/
 
 public noncomputable section
@@ -46,7 +49,7 @@ variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Compa
 
 attribute [local instance] Subgroup.fintypeOfFinite Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- Restriction in Tate degree `-2`, read through the low-degree identifications of two layers,
+/-- Restriction in Tate degree $`-2`, read through the low-degree identifications of two layers,
 is group-theoretic transfer on their abelianized Galois groups. -/
 theorem tateHMinusTwoEquivAbelianization_trivialTateRes
     (T : LayerRestriction small big) (x : big.TrivialTateH (-2)) :
@@ -77,7 +80,7 @@ theorem tateHMinusTwoEquivAbelianization_trivialTateRes
       let E := (MonoidHom.ofInjective T.galHom_injective).abelianizationCongr.toAdditive
       exact (E.apply_symm_apply _).symm
 
-/-- Corestriction in Tate degree `-2`, read through the low-degree identifications of two layers,
+/-- Corestriction in Tate degree $`-2`, read through the low-degree identifications of two layers,
 is the map on abelianizations induced by inclusion of their Galois groups. -/
 theorem tateHMinusTwoEquivAbelianization_trivialTateCor
     (T : LayerRestriction small big) (x : small.TrivialTateH (-2)) :

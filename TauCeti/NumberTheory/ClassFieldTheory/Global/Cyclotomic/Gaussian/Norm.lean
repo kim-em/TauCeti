@@ -10,23 +10,25 @@ public import TauCeti.NumberTheory.SumTwoSquares
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import TauCeti.RingTheory.Norm.Quadratic
 
+set_option doc.verso true
+
 /-!
 # Norms from the Gaussian rational field
 
-For `E = ℚ(i)`, a nonzero rational number is a norm from `E` exactly when it is positive and
-its valuation at each prime congruent to `3` modulo `4` is even. Thus the rational norm quotient
-is detected by the real sign and these valuation parities: two units represent the same class
-exactly when their quotient is positive and their valuations have even differences.
+For $`E = \mathbb{Q}(i)`, a nonzero rational number is a norm from $`E` exactly when it is positive
+and its valuation at each prime congruent to $`3` modulo $`4` is even. Thus the rational norm
+quotient is detected by the real sign and these valuation parities: two units represent the same
+class exactly when their quotient is positive and their valuations have even differences.
 
 The criterion follows from the quadratic norm equation and the rational two-square theorem.
 The cyclic Hasse norm theorem then identifies the same explicit conditions with solvability of
 the norm equation at all finite and infinite completions. The sign coordinate is essential in
-this valuation-parity description: `-1` is not a norm, although every valuation is even.
+this valuation-parity description: $`-1` is not a norm, although every valuation is even.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §2 (the Hasse norm theorem).
-* G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*, Chapter XX
+* J. S. Milne, _Class Field Theory_, Chapter VII, §2 (the Hasse norm theorem).
+* G. H. Hardy and E. M. Wright, _An Introduction to the Theory of Numbers_, Chapter XX
   (sums of two squares).
 -/
 
@@ -41,8 +43,8 @@ variable {E : Type} [Field E] [CharZero E] [IsCyclotomicExtension {4} ℚ E]
 local instance : FiniteDimensional ℚ E :=
   IsCyclotomicExtension.finiteDimensional {4} ℚ E
 
-/-- A nonzero rational number is a norm from `ℚ(i)` exactly when it is positive and has even
-valuation at every prime congruent to `3` modulo `4`. -/
+/-- A nonzero rational number is a norm from $`\mathbb{Q}(i)` exactly when it is positive and has
+even valuation at every prime congruent to $`3` modulo $`4`. -/
 theorem mem_normGroup_Qi_iff (a : ℚˣ) :
     a ∈ normGroup ℚ E ↔
       0 < (a : ℚ) ∧ ∀ p : ℕ, p.Prime → p % 4 = 3 → Even (padicValRat p (a : ℚ)) := by
@@ -61,8 +63,9 @@ theorem mem_normGroup_Qi_iff (a : ℚˣ) :
   exact Rat.eq_sq_add_sq_iff.trans (and_congr_left fun _ ↦
     le_iff_lt_or_eq.trans (or_iff_left (Ne.symm a.ne_zero)))
 
-/-- Two nonzero rationals have the same class modulo norms from `ℚ(i)` exactly when they have
-the same real sign and even differences of valuations at primes congruent to `3` modulo `4`. -/
+/-- Two nonzero rationals have the same class modulo norms from $`\mathbb{Q}(i)` exactly when they
+have the same real sign and even differences of valuations at primes congruent to $`3` modulo $`4`.
+-/
 theorem normQuotient_Qi_eq_iff (a b : ℚˣ) :
     (QuotientGroup.mk a : ℚˣ ⧸ normGroup ℚ E) = QuotientGroup.mk b ↔
       0 < (a : ℚ) / (b : ℚ) ∧ ∀ p : ℕ, p.Prime → p % 4 = 3 →
@@ -79,7 +82,7 @@ theorem normQuotient_Qi_eq_iff (a b : ℚˣ) :
   rw [padicValRat.div a.ne_zero b.ne_zero]
 
 /-- In the Gaussian rational extension, being a norm at every finite and infinite place is
-exactly positivity together with even valuations at primes congruent to `3` modulo `4`.
+exactly positivity together with even valuations at primes congruent to $`3` modulo $`4`.
 The positivity condition records the real norm obstruction. -/
 theorem isLocalNormEverywhere_Qi_iff [NumberField E] (a : ℚˣ) :
     GlobalNumberFields.IsLocalNormEverywhere ℚ E a ↔

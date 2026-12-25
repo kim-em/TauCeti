@@ -13,53 +13,59 @@ public import TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ContinuousMulEquiv
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Shapiro.FiniteQuotient
 public import TauCeti.RepresentationTheory.Induction.FiniteDimensional.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Euler characteristic of an induced module
 
-Let `V` be an open normal subgroup of `G_K`, `C` a subgroup of the finite quotient `G_K ⧸ V`, and
-`L/K` a finite extension embedded by `σ : L →ₐ[K] Kˢ` whose absolute Galois group is the preimage
-of `C` in `G_K`, so that `L` is the fixed field `K_C` of `C`. For a finite `ℤ/n`-representation `B`
-of `C`, read as the Galois representation `shapiroGalRep` of `L`, this file proves the Shapiro step
-of the dévissage of the local Euler-characteristic formula:
+Let $`V` be an open normal subgroup of $`G_K`, $`C` a subgroup of the finite quotient $`G_K / V`,
+and $`L/K` a finite extension embedded by a $`K`-algebra embedding $`\sigma` from $`L` into $`K^{s}`
+whose absolute Galois group is the preimage of $`C` in $`G_K`, so that $`L` is the fixed field
+$`K_C` of $`C`. For a finite $`\mathbb{Z}/n`-representation $`B` of $`C`, read as the Galois
+representation {forward (full := TauCeti.ClassFieldTheory.shapiroGalRep)}`shapiroGalRep` of $`L`,
+this file proves the Shapiro step of the dévissage of the local Euler-characteristic formula:
 
-```text
+```
 χ_K(Ind_C^{G_K ⧸ V} B) = χ_L(B),        φ_K(Ind_C^{G_K ⧸ V} B) = φ_L(B).
 ```
 
 The first is Shapiro's lemma for inflated induced representations
-(`ContinuousCohomology.indInflationShapiroIso`), read on `G_L` through the isomorphism of `G_L`
-with the preimage of `C`. The second is the cardinality formula `#Ind B = #B ^ [L : K]` together
-with the tower formula `[L : ℚ_p] = [L : K] [K : ℚ_p]`.
+({name (full := TauCeti.ContinuousCohomology.indInflationShapiroIso)}`ContinuousCohomology.indInflationShapiroIso`),
+read on $`G_L` through the isomorphism of $`G_L` with the preimage of $`C`. The second is the
+cardinality formula $`\#\operatorname{Ind} B = \#B^{[L : K]}` together with the tower formula
+$`[L : \mathbb{Q}_p] = [L : K] [K : \mathbb{Q}_p]`.
 
-The hypothesis on `L` is met by the fixed field `shapiroField K V C` itself, embedded by
-`shapiroFieldEmbedding` (`range_absoluteGaloisGroupExtend_shapiroFieldEmbedding`); the statements
-are made for an abstract `L` because the local-field structure of a finite extension is data that
-`L` carries.
+The hypothesis on $`L` is met by the fixed field $`\operatorname{shapiroField}(K, V, C)` itself,
+embedded by {forward_lean (ns := TauCeti.ClassFieldTheory)}`shapiroFieldEmbedding`
+({name (full := TauCeti.ClassFieldTheory.range_absoluteGaloisGroupExtend_shapiroFieldEmbedding)}`range_absoluteGaloisGroupExtend_shapiroFieldEmbedding`);
+the statements are made for an abstract $`L` because the local-field structure of a finite extension
+is data that $`L` carries.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.shapiroGalRep`: a representation of `C` read as a Galois
-  representation of `L`.
+* {forward}`TauCeti.ClassFieldTheory.shapiroGalRep`: a representation of $`C` read as a Galois
+  representation of $`L`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.localEulerCharacteristic_galRepOfQuotient_ind`:
-  `χ_K(Ind_C^{G_K ⧸ V} B) = χ_L(B)`.
-* `TauCeti.ClassFieldTheory.localCardNorm_galRepOfQuotient_ind`:
-  `φ_K(Ind_C^{G_K ⧸ V} B) = φ_L(B)`.
-* `localEulerCharacteristic_eq_localCardNorm_fdGalRepOfQuotient_indFDRep_iff`:
-  `χ_K = φ_K` holds for the inflation of Tau Ceti's finite-dimensional induction model
-  `indFDRep B` exactly when `χ_L = φ_L` holds for `B`.
-* `localEulerCharacteristic_eq_localCardNorm_fdGalRepOfQuotient_indFDRep_of_shapiroField`:
-  the transport at the fixed field `shapiroField K V C`, with its finite-extension local-field
-  structure. This is the form consumed by the modular-Artin reduction of `χ_K = φ_K` to
-  representations induced from cyclic subgroups.
+* {forward}`TauCeti.ClassFieldTheory.localEulerCharacteristic_galRepOfQuotient_ind`:
+  $`\chi_K(\operatorname{Ind}_C^{G_K / V} B) = \chi_L(B)`.
+* {forward}`TauCeti.ClassFieldTheory.localCardNorm_galRepOfQuotient_ind`:
+  $`\varphi_K(\operatorname{Ind}_C^{G_K / V} B) = \varphi_L(B)`.
+* {forward (full := TauCeti.ClassFieldTheory.localEulerCharacteristic_eq_localCardNorm_fdGalRepOfQuotient_indFDRep_iff)}`localEulerCharacteristic_eq_localCardNorm_fdGalRepOfQuotient_indFDRep_iff`:
+  $`\chi_K = \varphi_K` holds for the inflation of Tau Ceti's finite-dimensional induction model
+  $`\operatorname{indFDRep}(B)` exactly when $`\chi_L = \varphi_L` holds for $`B`.
+* {forward (full := TauCeti.ClassFieldTheory.localEulerCharacteristic_eq_localCardNorm_fdGalRepOfQuotient_indFDRep_of_shapiroField)}`localEulerCharacteristic_eq_localCardNorm_fdGalRepOfQuotient_indFDRep_of_shapiroField`:
+  the transport at the fixed field $`\operatorname{shapiroField}(K, V, C)`, with its
+  finite-extension local-field structure. This is the form consumed by the modular-Artin reduction
+  of $`\chi_K = \varphi_K` to representations induced from cyclic subgroups.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., proof of (7.3.1).
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, proof of Theorem 2.8.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., proof of (7.3.1).
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, proof of Theorem 2.8.
 -/
 
 public noncomputable section
@@ -71,17 +77,18 @@ open CategoryTheory ContCohomology
 variable {K : Type} [Field K] {L : Type} [Field L] [Algebra K L] [FiniteDimensional K L]
   (σ : L →ₐ[K] SeparableClosure K)
 
-/-! ### A representation of `C` as a Galois representation of `L` -/
+/-! ### A representation of $`C` as a Galois representation of $`L` -/
 
 variable (n : ℕ) {V : OpenNormalSubgroup (Field.absoluteGaloisGroup K)}
   {C : Subgroup (Field.absoluteGaloisGroup K ⧸ V.toSubgroup)}
   (hσ : (absoluteGaloisGroupExtend K L σ).range = C.comap (QuotientGroup.mk' V.toSubgroup))
 
-/-- **A representation `B` of `C ≤ G_K ⧸ V` as a Galois representation of the fixed field `L` of
-`C`**, when `G_L` is the preimage of `C`: `G_L` acts through `G_L ≅ π⁻¹(C) → C`, with the discrete
-topology. It is the inflation `ContinuousCohomology.comapInflation` of `B` to the preimage of `C`,
-read on `G_L` along `absoluteGaloisGroupExtendEquiv`. Its underlying module is identified with
-that of `B` by `shapiroGalRepLinearEquiv`. -/
+/-- *A representation {lean}`B` of $`C \le G_K / V` as a Galois representation of the fixed field
+{lean}`L` of {lean}`C`*, when $`G_L` is the preimage of {lean}`C`: $`G_L` acts through
+$`G_L \cong \pi^{-1}(C) \to C`, with the discrete topology. It is the inflation
+{name}`ContinuousCohomology.comapInflation` of {lean}`B` to the preimage of {lean}`C`, read on
+$`G_L` along {name}`absoluteGaloisGroupExtendEquiv`. Its underlying module is identified with that
+of {lean}`B` by {forward}`shapiroGalRepLinearEquiv`. -/
 def shapiroGalRep (B : Rep (ZMod n) C) : GalRep n L :=
   TopRep.res ((absoluteGaloisGroupExtendEquiv K L σ hσ).toContinuousMonoidHom :
       Field.absoluteGaloisGroup L →* C.comap (QuotientGroup.mk' V.toSubgroup))
@@ -89,12 +96,12 @@ def shapiroGalRep (B : Rep (ZMod n) C) : GalRep n L :=
 
 variable (B : Rep (ZMod n) C)
 
-/-- The identification of the underlying module of `shapiroGalRep` with that of `B`. -/
+/-- The identification of the underlying module of {name}`shapiroGalRep` with that of {lean}`B`. -/
 def shapiroGalRepLinearEquiv : (shapiroGalRep σ n hσ B).V ≃ₗ[ZMod n] B.V :=
   ContinuousCohomology.comapInflationLinearEquiv B
 
-/-- An element of `G_L` acts on `shapiroGalRep` through the class in `C` of its image in `G_K`
-(`coe_absoluteGaloisGroupExtendEquiv_apply`). -/
+/-- An element of $`G_L` acts on {name}`shapiroGalRep` through the class in {lean}`C` of its image
+in $`G_K` ({name}`coe_absoluteGaloisGroupExtendEquiv_apply`). -/
 @[simp]
 theorem shapiroGalRepLinearEquiv_ρ_apply (g : Field.absoluteGaloisGroup L)
     (b : (shapiroGalRep σ n hσ B).V) :
@@ -103,25 +110,26 @@ theorem shapiroGalRepLinearEquiv_ρ_apply (g : Field.absoluteGaloisGroup L)
         (absoluteGaloisGroupExtendEquiv K L σ hσ g)) (shapiroGalRepLinearEquiv σ n hσ B b) :=
   ContinuousCohomology.comapInflationLinearEquiv_ρ_apply B _ b
 
-/-- `shapiroGalRep` carries the discrete topology. -/
+/-- {name}`shapiroGalRep` carries the discrete topology. -/
 instance : DiscreteTopology (shapiroGalRep σ n hσ B).V :=
   (ContinuousCohomology.comapInflation V C B).property.discreteTopology
 
-/-- `shapiroGalRep` of a finite representation is finite. -/
+/-- {name}`shapiroGalRep` of a finite representation is finite. -/
 instance [Finite B] : Finite (shapiroGalRep σ n hσ B).V :=
   .of_equiv _ (shapiroGalRepLinearEquiv σ n hσ B).symm.toEquiv
 
-/-- `shapiroGalRep` is smooth: it is the restriction of a smooth representation along a continuous
-homomorphism. -/
+/-- {name}`shapiroGalRep` is smooth: it is the restriction of a smooth representation along a
+continuous homomorphism. -/
 instance : Fact (IsSmoothDiscrete (ZMod n) (shapiroGalRep σ n hσ B)) :=
   ⟨(ContinuousCohomology.comapInflation V C B).property.res
     (absoluteGaloisGroupExtendEquiv K L σ hσ).continuous_toFun⟩
 
 /-! ### Shapiro's lemma for the two invariants -/
 
-/-- **Shapiro's lemma for the local Euler characteristic.** For `L` the fixed field of
-`C ≤ G_K ⧸ V`, the Euler characteristic over `K` of the inflation of `Ind_C^{G_K ⧸ V} B` is the
-Euler characteristic over `L` of `B`: `χ_K(Ind B) = χ_L(B)`. -/
+/-- *Shapiro's lemma for the local Euler characteristic.* For {lean}`L` the fixed field of
+$`C \le G_K / V`, the Euler characteristic over {lean}`K` of the inflation of
+$`\operatorname{Ind}_C^{G_K / V} B` is the Euler characteristic over {lean}`L` of {lean}`B`:
+$`\chi_K(\operatorname{Ind} B) = \chi_L(B)`. -/
 theorem localEulerCharacteristic_galRepOfQuotient_ind
     [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
@@ -140,9 +148,10 @@ theorem localEulerCharacteristic_galRepOfQuotient_ind
   apply Units.ext
   simp only [localEulerCharacteristic_coe, hcard]
 
-/-- **Shapiro's lemma for the normalized order.** For `L` the fixed field of `C ≤ G_K ⧸ V`, the
-invariant `φ_K(A) = ‖#A‖_K = |#A|_p ^ [K : ℚ_p]` of the inflation of `Ind_C^{G_K ⧸ V} B` is that of
-`B` over `L`: `#Ind B = #B ^ [L : K]` and `[L : ℚ_p] = [K : ℚ_p] [L : K]`. -/
+/-- *Shapiro's lemma for the normalized order.* For {lean}`L` the fixed field of $`C \le G_K / V`,
+the invariant $`\varphi_K(A) = \lVert \#A \rVert_K = |\#A|_p^{[K : \mathbb{Q}_p]}` of the inflation
+of $`\operatorname{Ind}_C^{G_K / V} B` is that of {lean}`B` over {lean}`L`:
+$`\#\operatorname{Ind} B = \#B^{[L : K]}` and $`[L : \mathbb{Q}_p] = [K : \mathbb{Q}_p] [L : K]`. -/
 theorem localCardNorm_galRepOfQuotient_ind (p : ℕ) [Fact p.Prime]
     [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] [FinitePadicExtension K p]
     [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L] [FinitePadicExtension L p]
@@ -165,11 +174,12 @@ theorem localCardNorm_galRepOfQuotient_ind (p : ℕ) [Fact p.Prime]
   rw [localCardNorm_coe, localCardNorm_coe, hcard, hcard', Nat.cast_pow,
     IsAbsoluteValue.abv_pow (padicNorm p), ← pow_mul, htower]
 
-/-! ### Transport of `χ = φ` across Shapiro's lemma -/
+/-! ### Transport of $`\chi = \varphi` across Shapiro's lemma -/
 
-/-- **Shapiro transport of `χ = φ` for finite-dimensional induction.** For `L` the fixed field of
-`C ≤ G_K ⧸ V` and a finite-dimensional `ZMod ℓ`-representation `B` of `C`, the identity
-`χ_K = φ_K` holds for the inflation of `indFDRep B` exactly when `χ_L = φ_L` holds for `B`. -/
+/-- *Shapiro transport of $`\chi = \varphi` for finite-dimensional induction.* For {lean}`L` the
+fixed field of $`C \le G_K / V` and a finite-dimensional {lean}`ZMod ℓ`-representation {lean}`B` of
+{lean}`C`, the identity $`\chi_K = \varphi_K` holds for the inflation of {lean}`indFDRep B` exactly
+when $`\chi_L = \varphi_L` holds for {lean}`B`. -/
 theorem localEulerCharacteristic_eq_localCardNorm_fdGalRepOfQuotient_indFDRep_iff
     (p : ℕ) [Fact p.Prime]
     [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] [FinitePadicExtension K p]
@@ -205,14 +215,15 @@ theorem localEulerCharacteristic_eq_localCardNorm_fdGalRepOfQuotient_indFDRep_if
     localEulerCharacteristic_galRepOfQuotient_ind σ ℓ hσ _ hℓ,
     localCardNorm_galRepOfQuotient_ind σ ℓ hσ _ p]
 
-/-- **Shapiro transport of `χ = φ` at the canonical fixed field.** For `K/ℚ_p` finite, if
-`χ = φ` holds for a finite-dimensional `ZMod ℓ`-representation `B` of `C ≤ G_K ⧸ V` read over the
-fixed field `shapiroField K V C`, then it holds over `K` for the inflation of `indFDRep B`.
+/-- *Shapiro transport of $`\chi = \varphi` at the canonical fixed field.* For $`K/\mathbb{Q}_p`
+finite, if $`\chi = \varphi` holds for a finite-dimensional {lean}`ZMod ℓ`-representation {lean}`B`
+of $`C \le G_K / V` read over the fixed field {lean}`shapiroField K V C`, then it holds over
+{lean}`K` for the inflation of {lean}`indFDRep B`.
 
 The fixed field carries its finite-extension valuation and topology
-(`finiteIntermediateFieldValuativeRel`, `finiteIntermediateFieldTopology`) as local instances
-in the hypothesis; they are not global instances, to avoid diamonds with other realizations of
-the same finite extension. -/
+({name}`finiteIntermediateFieldValuativeRel`, {name}`finiteIntermediateFieldTopology`) as local
+instances in the hypothesis; they are not global instances, to avoid diamonds with other
+realizations of the same finite extension. -/
 theorem localEulerCharacteristic_eq_localCardNorm_fdGalRepOfQuotient_indFDRep_of_shapiroField
     (p : ℕ) [Fact p.Prime] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     [FinitePadicExtension K p] (ℓ : ℕ) [Fact ℓ.Prime]

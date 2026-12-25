@@ -11,21 +11,27 @@ public import TauCeti.NumberTheory.LocalField.Herbrand.ArtinConductor
 
 import Mathlib.GroupTheory.FiniteAbelian.Duality
 import TauCeti.NumberTheory.ClassFieldTheory.Local.UnitFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local conductor exponents and characters
 
 For a finite Galois extension of nonarchimedean local fields, assume the coefficient monoid has
 enough roots of unity for the exponent of the abelianized Galois group. Then
-`conductorExponent_le_iff_forall_artinConductorExponent_le` lets one bound the norm conductor
-exponent by bounding the Artin conductor exponent of every one-dimensional character.
-`conductorExponent_eq_iSup_artinConductorExponent` identifies the norm conductor exponent with
-the maximum of those character conductors. The comparison uses `normResidue_map_unitFiltration`
-and Mathlib's character separation theorem `CommGroup.forall_apply_eq_apply_iff`.
+{forward (full := TauCeti.ClassFieldTheory.conductorExponent_le_iff_forall_artinConductorExponent_le)}`conductorExponent_le_iff_forall_artinConductorExponent_le`
+lets one bound the norm conductor exponent by bounding the Artin conductor exponent of every
+one-dimensional character.
+{forward (full := TauCeti.ClassFieldTheory.conductorExponent_eq_iSup_artinConductorExponent)}`conductorExponent_eq_iSup_artinConductorExponent`
+identifies the norm conductor exponent with the maximum of those character conductors. The
+comparison uses
+{name (full := TauCeti.ClassFieldTheory.normResidue_map_unitFiltration)}`normResidue_map_unitFiltration`
+and Mathlib's character separation theorem {name}`CommGroup.forall_apply_eq_apply_iff`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XV, §2.
+* J.-P. Serre, _Local Fields_, Chapter XV, §2.
 -/
 
 public section
@@ -44,10 +50,10 @@ variable (A : Type*) [CommMonoid A]
   [HasEnoughRootsOfUnity A (Monoid.exponent (Group.Abelianization Gal(L/K)))]
 
 variable {K L} in
-/-- The norm conductor exponent of a finite Galois extension of local fields is at most `n`
-exactly when all one-dimensional characters have Artin conductor exponent at most `n`.
+/-- The norm conductor exponent of a finite Galois extension of local fields is at most {lean}`n`
+exactly when all one-dimensional characters have Artin conductor exponent at most {lean}`n`.
 The character target must have enough roots of unity for the abelianized Galois group.
-See Serre, *Local Fields*, Chapter XV, §2. -/
+See Serre, _Local Fields_, Chapter XV, §2. -/
 theorem conductorExponent_le_iff_forall_artinConductorExponent_le {n : ℕ} :
     conductorExponent K L ≤ n ↔ ∀ χ : Gal(L/K) →* Aˣ, artinConductorExponent K L χ ≤ n := by
   have hnorm : conductorExponent K L ≤ n ↔
@@ -68,7 +74,7 @@ theorem conductorExponent_le_iff_forall_artinConductorExponent_le {n : ℕ} :
 
 /-- The norm conductor exponent of a finite Galois extension of local fields is the maximum Artin
 conductor exponent of its one-dimensional characters. The character target must have enough
-roots of unity for the abelianized Galois group. See Serre, *Local Fields*, Chapter XV, §2. -/
+roots of unity for the abelianized Galois group. See Serre, _Local Fields_, Chapter XV, §2. -/
 theorem conductorExponent_eq_iSup_artinConductorExponent :
     conductorExponent K L = ⨆ χ : Gal(L/K) →* Aˣ, artinConductorExponent K L χ := by
   have hb : BddAbove (Set.range fun χ : Gal(L/K) →* Aˣ ↦ artinConductorExponent K L χ) :=

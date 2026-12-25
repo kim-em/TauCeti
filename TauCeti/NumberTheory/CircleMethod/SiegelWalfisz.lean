@@ -11,43 +11,48 @@ public import TauCeti.NumberTheory.CircleMethod.RamanujanSum
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Data.ZMod.Count
 import TauCeti.NumberTheory.PrimeFactors.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Siegel–Walfisz proposition and exponential sums at rationals
 
 The major arcs of the circle method evaluate the exponential sum over primes
-`∑_{n ≤ x} Λ(n) e(an/q)` at a reduced fraction `a/q` through the distribution of primes in the
-residue classes modulo `q`. This file records that passage.
+$`\sum_{n \le x} \Lambda(n) e(an/q)` at a reduced fraction $`a/q` through the distribution of primes
+in the residue classes modulo $`q`. This file records that passage.
 
-* `TauCeti.SiegelWalfiszBound` is the Siegel–Walfisz theorem with a logarithmic saving, stated as
-  a proposition: for all `A, B > 0` there is `C` such that
-  `|ψ(x; q, a) - x / φ(q)| ≤ C x / (log x)^A` for every `x ≥ 2`, every `1 ≤ q ≤ (log x)^B` and
-  every unit `a` of `ZMod q`. The constant is chosen before `x`, `q` and `a`: a bound with a
-  constant depending on `q` would not control the major arcs, where `q` grows with `x`. The
-  classical proof goes through Siegel's theorem and gives no way to compute `C`; the results that
-  need the bound take it as a hypothesis.
-* `TauCeti.norm_sum_vonMangoldt_mul_expTwoPiI_sub_sum_psiAP_le`: for every integer `a`, `q ≥ 1` and
-  `x ≥ 1`, the exponential sum `∑_{n ≤ x} Λ(n) e(an/q)` differs from
-  `∑_{b ∈ (ℤ/qℤ)ˣ} e(ab/q) ψ(x; q, b)` by at most `log q · log x / log 2`. The difference comes
-  from the prime powers `n ≤ x` with `gcd(n, q) > 1`, which are powers of the at most
-  `log q / log 2` primes dividing `q`, and each of these primes contributes at most `log x`.
-* `TauCeti.norm_sum_vonMangoldt_mul_expTwoPiI_sub_le_of_abs_psiAP_sub_le`: if every reduced class
-  satisfies `|ψ(x; q, b) - x / φ(q)| ≤ E`, then for `gcd(a, q) = 1`,
-  `|∑_{n ≤ x} Λ(n) e(an/q) - (μ(q) / φ(q)) x| ≤ log q · log x / log 2 + φ(q) E`. The main term
-  is `x / φ(q)` times the Ramanujan sum `c_q(a) = ∑_{b ∈ (ℤ/qℤ)ˣ} e(ab/q) = μ(q)`.
-* `TauCeti.SiegelWalfiszBound.exists_norm_sum_vonMangoldt_mul_expTwoPiI_sub_le`: under the
-  Siegel–Walfisz bound, for `gcd(a, q) = 1`,
-  `∑_{n ≤ x} Λ(n) e(an/q) = (μ(q) / φ(q)) x + O(x / (log x)^A)` uniformly in
-  `1 ≤ q ≤ (log x)^B`. Partial summation in a further frequency `β` turns this into the
-  approximation of the exponential sum over primes on a major arc around `a/q`.
+* {name}`TauCeti.SiegelWalfiszBound` is the Siegel–Walfisz theorem with a logarithmic saving, stated
+  as a proposition: for all $`A, B > 0` there is $`C` such that
+  $`|\psi(x; q, a) - x / \varphi(q)| \le C x / (\log x)^A` for every $`x \ge 2`, every
+  $`1 \le q \le (\log x)^B` and every unit $`a` of {forward_lean}`ZMod q`. The constant is chosen
+  before $`x`, $`q` and $`a`: a bound with a constant depending on $`q` would not control the major
+  arcs, where $`q` grows with $`x`. The classical proof goes through Siegel's theorem and gives no
+  way to compute $`C`; the results that need the bound take it as a hypothesis.
+* {forward}`TauCeti.norm_sum_vonMangoldt_mul_expTwoPiI_sub_sum_psiAP_le`: for every integer $`a`,
+  $`q \ge 1` and $`x \ge 1`, the exponential sum $`\sum_{n \le x} \Lambda(n) e(an/q)` differs from
+  $`\sum_{b \in (\mathbb{Z}/q\mathbb{Z})^\times} e(ab/q) \psi(x; q, b)` by at most
+  $`\log q \cdot \log x / \log 2`. The difference comes from the prime powers $`n \le x` with
+  $`\gcd(n, q) > 1`, which are powers of the at most $`\log q / \log 2` primes dividing $`q`, and
+  each of these primes contributes at most $`\log x`.
+* {forward}`TauCeti.norm_sum_vonMangoldt_mul_expTwoPiI_sub_le_of_abs_psiAP_sub_le`: if every reduced
+  class satisfies $`|\psi(x; q, b) - x / \varphi(q)| \le E`, then for $`\gcd(a, q) = 1`,
+  $`|\sum_{n \le x} \Lambda(n) e(an/q) - (\mu(q) / \varphi(q)) x| \le \log q \cdot \log x / \log 2 + \varphi(q) E`.
+  The main term is $`x / \varphi(q)` times the Ramanujan sum
+  $`c_q(a) = \sum_{b \in (\mathbb{Z}/q\mathbb{Z})^\times} e(ab/q) = \mu(q)`.
+* {forward}`TauCeti.SiegelWalfiszBound.exists_norm_sum_vonMangoldt_mul_expTwoPiI_sub_le`: under the
+  Siegel–Walfisz bound, for $`\gcd(a, q) = 1`,
+  $`\sum_{n \le x} \Lambda(n) e(an/q) = (\mu(q) / \varphi(q)) x + O(x / (\log x)^A)` uniformly in
+  $`1 \le q \le (\log x)^B`. Partial summation in a further frequency $`\beta` turns this into the
+  approximation of the exponential sum over primes on a major arc around $`a/q`.
 
-For a residue `b` of `ZMod q`, the phase `e(ab/q)` is Mathlib's standard additive character
-`ZMod.toCircle` at `ab`, which agrees with `e(m/q)` at the residue of an integer `m`
-(`TauCeti.expTwoPiI_intCast_div`).
+For a residue $`b` of {forward_lean}`ZMod q`, the phase $`e(ab/q)` is Mathlib's standard additive
+character {name}`ZMod.toCircle` at $`ab`, which agrees with $`e(m/q)` at the residue of an integer
+$`m` ({name}`TauCeti.expTwoPiI_intCast_div`).
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., GTM 74, Springer, 2000, Chapters 22
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., GTM 74, Springer, 2000, Chapters 22
   (the Siegel–Walfisz theorem) and 26 (its use on the major arcs).
 -/
 
@@ -60,10 +65,12 @@ open scoped Real ArithmeticFunction.Moebius
 
 namespace TauCeti
 
-/-- **Exponential sums over primes at a rational.** For every integer `a`, modulus `q ≥ 1` and
-`x ≥ 1`, the sum `∑_{n ≤ x} Λ(n) e(an/q)` differs from `∑_{b ∈ (ℤ/qℤ)ˣ} ψ(x; q, b) e(ab/q)` by
-at most `log q · log x / log 2`: only the prime powers `n ≤ x` sharing a prime factor with `q` are
-lost, and each of the at most `log q / log 2` primes dividing `q` contributes at most `log x`. -/
+/-- *Exponential sums over primes at a rational.* For every integer {lean}`a`, modulus $`q \ge 1`
+and $`x \ge 1`, the sum $`\sum_{n \le x} \Lambda(n) e(an/q)` differs from
+$`\sum_{b \in (\mathbb{Z}/q\mathbb{Z})^\times} \psi(x; q, b) e(ab/q)` by at most
+$`\log q \cdot \log x / \log 2`: only the prime powers $`n \le x` sharing a prime factor with
+{lean}`q` are lost, and each of the at most {lean}`log q / log 2` primes dividing {lean}`q`
+contributes at most $`\log x`. -/
 theorem norm_sum_vonMangoldt_mul_expTwoPiI_sub_sum_psiAP_le (q : ℕ) [NeZero q] (a : ℤ) {x : ℝ}
     (hx : 1 ≤ x) :
     ‖∑ n ∈ Ioc 0 ⌊x⌋₊, (Λ n : ℂ) * expTwoPiI (a * n / q) -
@@ -81,10 +88,12 @@ theorem norm_sum_vonMangoldt_mul_expTwoPiI_sub_sum_psiAP_le (q : ℕ) [NeZero q]
   exact mul_le_mul_of_nonneg_right (Nat.card_primeFactors_mul_log_two_le q)
     (Real.log_nonneg hx)
 
-/-- **From residue classes to exponential sums.** If `|ψ(x; q, b) - x / φ(q)| ≤ E` for every
-unit `b` modulo `q ≥ 1`, then for every integer `a` coprime to `q` and every `x ≥ 1`,
-`|∑_{n ≤ x} Λ(n) e(an/q) - (μ(q) / φ(q)) x| ≤ log q · log x / log 2 + φ(q) E`. The main term is
-`x / φ(q)` times the Ramanujan sum `c_q(a) = ∑_{b ∈ (ℤ/qℤ)ˣ} e(ab/q) = μ(q)`. -/
+/-- *From residue classes to exponential sums.* If $`|\psi(x; q, b) - x / \varphi(q)| \le E` for
+every unit $`b` modulo $`q \ge 1`, then for every integer {lean}`a` coprime to {lean}`q` and every
+$`x \ge 1`,
+$`|\sum_{n \le x} \Lambda(n) e(an/q) - (\mu(q) / \varphi(q)) x| \le \log q \cdot \log x / \log 2 + \varphi(q) E`.
+The main term is $`x / \varphi(q)` times the Ramanujan sum
+$`c_q(a) = \sum_{b \in (\mathbb{Z}/q\mathbb{Z})^\times} e(ab/q) = \mu(q)`. -/
 theorem norm_sum_vonMangoldt_mul_expTwoPiI_sub_le_of_abs_psiAP_sub_le (q : ℕ) [NeZero q] {a : ℤ}
     (ha : Int.gcd a q = 1) {x E : ℝ} (hx : 1 ≤ x)
     (hE : ∀ b : ZMod q, IsUnit b → |psiAP q b x - x / q.totient| ≤ E) :
@@ -116,10 +125,10 @@ theorem norm_sum_vonMangoldt_mul_expTwoPiI_sub_le_of_abs_psiAP_sub_le (q : ℕ) 
   exact (norm_add_le _ _).trans
     (add_le_add (norm_sum_vonMangoldt_mul_expTwoPiI_sub_sum_psiAP_le q a hx) hunits)
 
-/-- **The Siegel–Walfisz theorem twisted by `e(an/q)`.** Assume `SiegelWalfiszBound`. For all
-`A, B > 0` there is `C` such that for every `x ≥ 2`, every `1 ≤ q ≤ (log x)^B` and every integer
-`a` with `gcd(a, q) = 1`,
-`|∑_{n ≤ x} Λ(n) e(an/q) - (μ(q) / φ(q)) x| ≤ C x / (log x)^A`. -/
+/-- *The Siegel–Walfisz theorem twisted by $`e(an/q)`.* Assume {name}`SiegelWalfiszBound`. For all
+$`A, B > 0` there is $`C` such that for every $`x \ge 2`, every $`1 \le q \le (\log x)^B` and every
+integer $`a` with $`\gcd(a, q) = 1`,
+$`|\sum_{n \le x} \Lambda(n) e(an/q) - (\mu(q) / \varphi(q)) x| \le C x / (\log x)^A`. -/
 theorem SiegelWalfiszBound.exists_norm_sum_vonMangoldt_mul_expTwoPiI_sub_le
     (hSW : SiegelWalfiszBound) {A B : ℝ} (hA : 0 < A) (hB : 0 < B) :
     ∃ C : ℝ, ∀ (x : ℝ) (q : ℕ) (a : ℤ), 2 ≤ x → 1 ≤ q → (q : ℝ) ≤ Real.log x ^ B →

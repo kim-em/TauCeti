@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Corestriction
 
+set_option doc.verso true
+
 /-!
 # Corestriction of trivial coefficients in a tower
 
@@ -20,8 +22,8 @@ degree minus one vanishes for integral coefficients.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§2–4.
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§2–4.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9.
 -/
 
 public noncomputable section

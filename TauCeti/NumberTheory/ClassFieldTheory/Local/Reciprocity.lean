@@ -9,61 +9,77 @@ public import TauCeti.Algebra.Group.PowerClassGroup.Basic
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.ArtinMap
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.ClassFormation
 public import TauCeti.NumberTheory.ClassFieldTheory.UnitsLayer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite local reciprocity
 
-Let `K` be a nonarchimedean local field and `L/K` a finite Galois extension, embedded in the
-separable closure `Kˢ` by `ι : L →ₐ[K] Kˢ`. The local class formation
-`TauCeti.ClassFieldTheory.localClassFormation K` has an abstract Artin reciprocity isomorphism
-`ClassFormation.artinEquiv` on the layer `V ◁ G_K` of `L`, from the norm quotient of the layer to
-the abelianized Galois group of the layer. Reading its two ends through the identifications of
-`TauCeti.ClassFieldTheory.UnitsLayer`,
+Let $`K` be a nonarchimedean local field and $`L/K` a finite Galois extension, embedded in the
+separable closure $`K^s` by a $`K`-algebra homomorphism $`\iota` from $`L` to $`K^s`. The local
+class formation {name}`TauCeti.ClassFieldTheory.localClassFormation` of $`K` has an abstract Artin
+reciprocity isomorphism
+{name (full := TauCeti.ClassFieldTheory.ClassFormation.artinEquiv)}`ClassFormation.artinEquiv` on
+the layer $`V \triangleleft G_K` of $`L`, from the norm quotient of the layer to the abelianized
+Galois group of the layer. Reading its two ends through the identifications of the units layer,
 
-* the norm quotient of the layer with `Kˣ / N_{L/K}(Lˣ)` (`layerNormQuotientEquiv`), and
-* the Galois group of the layer with `Gal(L/K)`, by restriction along `ι` (`layerGalEquiv ι`),
+* the norm quotient of the layer with $`K^x / N_{L/K}(L^x)`
+  ({forward_lean (ns := TauCeti.ClassFieldTheory)}`layerNormQuotientEquiv`), and
+* the Galois group of the layer with $`\operatorname{Gal}(L/K)`, by restriction along $`\iota`
+  ($`\operatorname{layerGalEquiv}(\iota)`),
 
-gives **finite local reciprocity** `localArtinEquiv K L ι : Kˣ / N_{L/K}(Lˣ) ≃ Gal(L/K)^ab`,
-written additively, and the **local Artin map** `localArtinMap K L ι : Kˣ → Gal(L/K)^ab`.
-They are the abstract Artin equivalence and Artin map of the local class formation transported
-along these identifications, and nothing else (`localArtinEquiv_mk`); in particular the kernel of
-the local Artin map is the norm group `N_{L/K}(Lˣ)` (`ker_localArtinMap`) and it is surjective.
+gives *finite local reciprocity*
+$`\operatorname{localArtinEquiv}(K, L, \iota) : K^x / N_{L/K}(L^x) \simeq \operatorname{Gal}(L/K)^{ab}`,
+written additively, and the *local Artin map*
+$`\operatorname{localArtinMap}(K, L, \iota) : K^x \to \operatorname{Gal}(L/K)^{ab}`. They are the
+abstract Artin equivalence and Artin map of the local class formation transported along these
+identifications, and nothing else
+({forward (full := TauCeti.ClassFieldTheory.localArtinEquiv_mk)}`localArtinEquiv_mk`); in particular
+the kernel of the local Artin map is the norm group $`N_{L/K}(L^x)`
+({forward (full := TauCeti.ClassFieldTheory.ker_localArtinMap)}`ker_localArtinMap`) and it is
+surjective.
 
-The layer of `L` does not depend on `ι`, and changing `ι` changes `layerGalEquiv ι` only by an
-inner automorphism of `Gal(L/K)`, which is trivial on the abelianization. So finite local
-reciprocity does not depend on the embedding (`localArtinEquiv_eq_of_iota`), and its
-multiplicative form `normResidue K L : Kˣ / N_{L/K}(Lˣ) ≃* Gal(L/K)^ab` is canonical
-(`toAdditive_normResidue`).
+The layer of $`L` does not depend on $`\iota`, and changing $`\iota` changes
+$`\operatorname{layerGalEquiv}(\iota)` only by an inner automorphism of $`\operatorname{Gal}(L/K)`,
+which is trivial on the abelianization. So finite local reciprocity does not depend on the embedding
+({forward (full := TauCeti.ClassFieldTheory.localArtinEquiv_eq_of_iota)}`localArtinEquiv_eq_of_iota`),
+and its multiplicative form the multiplicative isomorphism
+$`\operatorname{normResidue}(K, L) : K^x / N_{L/K}(L^x) \simeq \operatorname{Gal}(L/K)^{ab}` is
+canonical
+({forward (full := TauCeti.ClassFieldTheory.toAdditive_normResidue)}`toAdditive_normResidue`).
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.localArtinEquiv K L ι`: finite local reciprocity
-  `Kˣ / N_{L/K}(Lˣ) ≃ Gal(L/K)^ab`, written additively.
-* `TauCeti.ClassFieldTheory.localArtinMap K L ι`: the local Artin map `Kˣ → Gal(L/K)^ab`.
-* `TauCeti.ClassFieldTheory.normResidue K L`: the norm residue isomorphism, the multiplicative
-  form of finite local reciprocity.
+* $`\operatorname{localArtinEquiv}(K, L, \iota)`: finite local reciprocity
+  $`K^x / N_{L/K}(L^x) \simeq \operatorname{Gal}(L/K)^{ab}`, written additively.
+* $`\operatorname{localArtinMap}(K, L, \iota)`: the local Artin map
+  $`K^x \to \operatorname{Gal}(L/K)^{ab}`.
+* {forward}`TauCeti.ClassFieldTheory.normResidue` of $`K` and $`L`: the norm residue isomorphism,
+  the multiplicative form of finite local reciprocity.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.localArtinEquiv_mk`: finite local reciprocity is the Artin map of the
-  local class formation, read through the identifications of the layer of `L`.
-* `TauCeti.ClassFieldTheory.localArtinEquiv_eq_of_iota`: finite local reciprocity does not
-  depend on the embedding of `L` into `Kˢ`.
-* `TauCeti.ClassFieldTheory.ker_localArtinMap`,
-  `TauCeti.ClassFieldTheory.localArtinMap_eq_zero_iff`: the kernel of the local Artin map is the
-  norm group `N_{L/K}(Lˣ)`.
-* `TauCeti.ClassFieldTheory.surjective_localArtinMap`: the local Artin map is surjective.
-* `TauCeti.ClassFieldTheory.toAdditive_normResidue`: `normResidue` is finite local reciprocity
+* {forward}`TauCeti.ClassFieldTheory.localArtinEquiv_mk`: finite local reciprocity is the Artin map
+  of the local class formation, read through the identifications of the layer of $`L`.
+* {forward}`TauCeti.ClassFieldTheory.localArtinEquiv_eq_of_iota`: finite local reciprocity does not
+  depend on the embedding of $`L` into $`K^s`.
+* {forward}`TauCeti.ClassFieldTheory.ker_localArtinMap`,
+  {forward}`TauCeti.ClassFieldTheory.localArtinMap_eq_zero_iff`: the kernel of the local Artin map
+  is the norm group $`N_{L/K}(L^x)`.
+* {forward}`TauCeti.ClassFieldTheory.surjective_localArtinMap`: the local Artin map is surjective.
+* {forward}`TauCeti.ClassFieldTheory.toAdditive_normResidue`:
+  {forward (full := TauCeti.ClassFieldTheory.normResidue)}`normResidue` is finite local reciprocity
   for every embedding.
-* `TauCeti.ClassFieldTheory.index_normGroup_of_isMulCommutative`: the norm group of a finite
-  abelian extension has index equal to the degree.
-* `TauCeti.ClassFieldTheory.comap_normUnits_normGroup`: for a tower `E/F/K` with `E/K` abelian,
-  `N_{F/K}⁻¹(N_{E/K}(Eˣ)) = N_{E/F}(Eˣ)`.
+* {forward}`TauCeti.ClassFieldTheory.index_normGroup_of_isMulCommutative`: the norm group of a
+  finite abelian extension has index equal to the degree.
+* {forward}`TauCeti.ClassFieldTheory.comap_normUnits_normGroup`: for a tower $`E/F/K` with $`E/K`
+  abelian, $`N_{F/K}^{-1}(N_{E/K}(E^x)) = N_{E/F}(E^x)`.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§4–5.
-* J.-P. Serre, *Local Fields*, Chapter XI, §3.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§4–5.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3.
 -/
 
 public section
@@ -78,11 +94,11 @@ variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 /-! ### Finite local reciprocity -/
 
-/-- **Finite local reciprocity** `Kˣ / N_{L/K}(Lˣ) ≃ Gal(L/K)^ab` for a finite Galois extension
-`L/K` of a nonarchimedean local field, embedded in the separable closure by `ι`: the abstract
-Artin reciprocity isomorphism `ClassFormation.artinEquiv` of the local class formation on the
-layer of `L`, read through `layerNormQuotientEquiv K L` and `layerGalEquiv ι`. It does not depend
-on `ι` (`localArtinEquiv_eq_of_iota`). -/
+/-- *Finite local reciprocity* $`K^x / N_{L/K}(L^x) \simeq \operatorname{Gal}(L/K)^{ab}` for a
+finite Galois extension $`L/K` of a nonarchimedean local field, embedded in the separable closure by
+{lean}`ι`: the abstract Artin reciprocity isomorphism {name}`ClassFormation.artinEquiv` of the local
+class formation on the layer of {lean}`L`, read through {lean}`layerNormQuotientEquiv K L` and
+{lean}`layerGalEquiv ι`. It does not depend on {lean}`ι` ({forward}`localArtinEquiv_eq_of_iota`). -/
 def localArtinEquiv (ι : L →ₐ[K] SeparableClosure K) :
     Additive (Kˣ ⧸ normGroup K L) ≃+ Additive (Group.Abelianization Gal(L/K)) :=
   (layerNormQuotientEquiv K L).trans <|
@@ -90,9 +106,10 @@ def localArtinEquiv (ι : L →ₐ[K] SeparableClosure K) :
         (NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L))).trans
       (MulEquiv.toAdditive (layerGalEquiv ι).abelianizationCongr)
 
-/-- **Finite local reciprocity is the abstract Artin map**: the image of the class of `a ∈ Kˣ` is
-the Artin symbol, for the local class formation, of `a` regarded as an element of the ground level
-of the layer of `L`, carried to `Gal(L/K)^ab` by restriction along `ι`. -/
+/-- *Finite local reciprocity is the abstract Artin map*: the image of the class of $`a \in K^x` is
+the Artin symbol, for the local class formation, of {lean}`a` regarded as an element of the ground
+level of the layer of {lean}`L`, carried to $`\operatorname{Gal}(L/K)^{ab}` by restriction along
+{lean}`ι`. -/
 @[simp]
 theorem localArtinEquiv_mk (ι : L →ₐ[K] SeparableClosure K) (a : Kˣ) :
     localArtinEquiv K L ι (Additive.ofMul (a : Kˣ ⧸ normGroup K L)) =
@@ -105,19 +122,19 @@ theorem localArtinEquiv_mk (ι : L →ₐ[K] SeparableClosure K) (a : Kˣ) :
   rw [localArtinEquiv, AddEquiv.trans_apply, AddEquiv.trans_apply, layerNormQuotientEquiv_mk,
     ClassFormation.artinMap_apply]
 
-/-- **Finite local reciprocity does not depend on the embedding** of `L` into the separable
-closure: the layer of `L` is the same for every embedding, and two embeddings change the
-identification of its Galois group with `Gal(L/K)` by an inner automorphism, which is trivial on
-`Gal(L/K)^ab`. -/
+/-- *Finite local reciprocity does not depend on the embedding* of {lean}`L` into the separable
+closure: the layer of {lean}`L` is the same for every embedding, and two embeddings change the
+identification of its Galois group with $`\operatorname{Gal}(L/K)` by an inner automorphism, which
+is trivial on $`\operatorname{Gal}(L/K)^{ab}`. -/
 theorem localArtinEquiv_eq_of_iota (ι ι' : L →ₐ[K] SeparableClosure K) :
     localArtinEquiv K L ι = localArtinEquiv K L ι' := by
   rw [localArtinEquiv, localArtinEquiv, abelianizationCongr_layerGalEquiv ι ι']
 
 /-! ### The local Artin map -/
 
-/-- The **local Artin map** `Kˣ → Gal(L/K)^ab` of a finite Galois extension `L/K` of a
-nonarchimedean local field: the class modulo `N_{L/K}(Lˣ)` followed by finite local reciprocity
-`localArtinEquiv K L ι`. -/
+/-- The *local Artin map* $`K^x \to \operatorname{Gal}(L/K)^{ab}` of a finite Galois extension
+$`L/K` of a nonarchimedean local field: the class modulo $`N_{L/K}(L^x)` followed by finite local
+reciprocity {lean}`localArtinEquiv K L ι`. -/
 def localArtinMap (ι : L →ₐ[K] SeparableClosure K) :
     Additive Kˣ →+ Additive (Group.Abelianization Gal(L/K)) :=
   (localArtinEquiv K L ι).toAddMonoidHom.comp
@@ -129,80 +146,84 @@ theorem localArtinMap_apply (ι : L →ₐ[K] SeparableClosure K) (a : Kˣ) :
       localArtinEquiv K L ι (Additive.ofMul (a : Kˣ ⧸ normGroup K L)) :=
   (rfl)
 
-/-- The local Artin map does not depend on the embedding of `L` into the separable closure. -/
+/-- The local Artin map does not depend on the embedding of {lean}`L` into the separable closure. -/
 theorem localArtinMap_eq_of_iota (ι ι' : L →ₐ[K] SeparableClosure K) :
     localArtinMap K L ι = localArtinMap K L ι' := by
   rw [localArtinMap, localArtinMap, localArtinEquiv_eq_of_iota K L ι ι']
 
-/-- **The kernel of the local Artin map is the norm group**: the Artin symbol of `a ∈ Kˣ` is
-trivial exactly when `a` is a norm from `L`. -/
+/-- *The kernel of the local Artin map is the norm group*: the Artin symbol of $`a \in K^x` is
+trivial exactly when {lean}`a` is a norm from {lean}`L`. -/
 @[simp]
 theorem localArtinMap_eq_zero_iff (ι : L →ₐ[K] SeparableClosure K) (a : Kˣ) :
     localArtinMap K L ι (Additive.ofMul a) = 0 ↔ a ∈ normGroup K L := by
   rw [localArtinMap_apply, EmbeddingLike.map_eq_zero_iff, ofMul_eq_zero, QuotientGroup.eq_one_iff]
 
-/-- **The kernel of the local Artin map is the norm group** `N_{L/K}(Lˣ)`, written additively. -/
+/-- *The kernel of the local Artin map is the norm group* $`N_{L/K}(L^x)`, written additively. -/
 theorem ker_localArtinMap (ι : L →ₐ[K] SeparableClosure K) :
     (localArtinMap K L ι).ker = (normGroup K L).toAddSubgroup := by
   ext a
   rw [AddMonoidHom.mem_ker, ← ofMul_toMul a, localArtinMap_eq_zero_iff,
     Additive.mem_toAddSubgroup, toMul_ofMul]
 
-/-- **The local Artin map is surjective.** -/
+/-- *The local Artin map is surjective.* -/
 theorem surjective_localArtinMap (ι : L →ₐ[K] SeparableClosure K) :
     Function.Surjective (localArtinMap K L ι) :=
   (localArtinEquiv K L ι).surjective.comp (QuotientGroup.mk'_surjective (normGroup K L))
 
 /-! ### The norm residue isomorphism -/
 
-/-- The **norm residue isomorphism** `Kˣ / N_{L/K}(Lˣ) ≃* Gal(L/K)^ab`: the multiplicative form of
-finite local reciprocity `localArtinEquiv`, for the embedding of `L` into the separable closure
-supplied by `IsSepClosed.lift`. Since finite local reciprocity does not depend on the embedding,
-it is the multiplicative form of `localArtinEquiv K L ι` for every `ι` (`toAdditive_normResidue`).
+/-- The *norm residue isomorphism*
+$`K^\times / N_{L/K}(L^\times) \simeq_{*} \operatorname{Gal}(L/K)^{\mathrm{ab}}`: the multiplicative
+form of finite local reciprocity {name}`localArtinEquiv`, for the embedding of {lean}`L` into the
+separable closure supplied by {name}`IsSepClosed.lift`. Since finite local reciprocity does not
+depend on the embedding, it is the multiplicative form of {lean}`fun ι => localArtinEquiv K L ι`
+for every $`\iota` ({forward}`toAdditive_normResidue`).
 -/
 def normResidue : (Kˣ ⧸ normGroup K L) ≃* Group.Abelianization Gal(L/K) :=
   MulEquiv.toAdditive.symm (localArtinEquiv K L (IsSepClosed.lift : L →ₐ[K] SeparableClosure K))
 
-/-- **The norm residue isomorphism is finite local reciprocity** for every embedding `ι` of `L`
-into the separable closure. -/
+/-- *The norm residue isomorphism is finite local reciprocity* for every embedding {lean}`ι` of
+{lean}`L` into the separable closure. -/
 theorem toAdditive_normResidue (ι : L →ₐ[K] SeparableClosure K) :
     MulEquiv.toAdditive (normResidue K L) = localArtinEquiv K L ι := by
   rw [normResidue, Equiv.apply_symm_apply, localArtinEquiv_eq_of_iota]
 
-/-- The norm residue symbol of the class of `a ∈ Kˣ` is its local Artin symbol, for any
-embedding `ι` of `L` into the separable closure. -/
+/-- The norm residue symbol of the class of $`a \in K^x` is its local Artin symbol, for any
+embedding {lean}`ι` of {lean}`L` into the separable closure. -/
 theorem normResidue_mk (ι : L →ₐ[K] SeparableClosure K) (a : Kˣ) :
     normResidue K L (a : Kˣ ⧸ normGroup K L) =
       (localArtinMap K L ι (Additive.ofMul a)).toMul := by
   rw [localArtinMap_apply, ← toAdditive_normResidue K L ι, MulEquiv.toAdditive_apply_apply,
     toMul_ofMul, toMul_ofMul]
 
-/-- The norm residue symbol of the class of `a ∈ Kˣ` is trivial exactly when `a` is a norm from
-`L`. -/
+/-- The norm residue symbol of the class of $`a \in K^x` is trivial exactly when {lean}`a` is a norm
+from {lean}`L`. -/
 theorem normResidue_mk_eq_one_iff (a : Kˣ) :
     normResidue K L (a : Kˣ ⧸ normGroup K L) = 1 ↔ a ∈ normGroup K L := by
   rw [EmbeddingLike.map_eq_one_iff, QuotientGroup.eq_one_iff]
 
-/-- **Powers to the order of `Gal(L/K)^ab` are norms**: the norm residue isomorphism identifies
-`Kˣ / N_{L/K}(Lˣ)` with `Gal(L/K)^ab`, so `a ^ #Gal(L/K)^ab ∈ N_{L/K}(Lˣ)` for every `a ∈ Kˣ`. -/
+/-- *Powers to the order of $`\operatorname{Gal}(L/K)^{ab}` are norms*: the norm residue isomorphism
+identifies $`K^x / N_{L/K}(L^x)` with $`\operatorname{Gal}(L/K)^{ab}`, so
+$`a^{\#\operatorname{Gal}(L/K)^{ab}} \in N_{L/K}(L^x)` for every $`a \in K^x`. -/
 theorem pow_natCard_abelianization_mem_normGroup (a : Kˣ) :
     a ^ Nat.card (Group.Abelianization Gal(L/K)) ∈ normGroup K L := by
   rw [← normResidue_mk_eq_one_iff, QuotientGroup.mk_pow, map_pow]
   exact pow_card_eq_one'
 
 open scoped IsMulCommutative in
-/-- **The norm index of a finite abelian extension**: if `Gal(L/K)` is commutative, then
-`[Kˣ : N_{L/K}(Lˣ)] = [L : K]`, since the norm residue isomorphism identifies the norm quotient
-with `Gal(L/K)^ab`, which is `Gal(L/K)` itself. -/
+/-- *The norm index of a finite abelian extension*: if $`\operatorname{Gal}(L/K)` is commutative,
+then $`[K^x : N_{L/K}(L^x)] = [L : K]`, since the norm residue isomorphism identifies the norm
+quotient with $`\operatorname{Gal}(L/K)^{ab}`, which is $`\operatorname{Gal}(L/K)` itself. -/
 theorem index_normGroup_of_isMulCommutative [IsMulCommutative Gal(L/K)] :
     (normGroup K L).index = Module.finrank K L := by
   rw [Subgroup.index, Nat.card_congr (normResidue K L).toEquiv,
     ← Nat.card_congr (Group.Abelianization.equivOfComm (H := Gal(L/K))).toEquiv,
     IsGalois.card_aut_eq_finrank]
 
-/-- **`n`-th powers are norms when `n` kills the Galois group.** If `σ ^ n = 1` for every
-`σ ∈ Gal(L/K)`, then `(Kˣ)ⁿ ≤ N_{L/K}(Lˣ)`: the norm residue isomorphism identifies
-`Kˣ / N_{L/K}(Lˣ)` with `Gal(L/K)^ab`, a quotient of `Gal(L/K)`, so `n` kills it. -/
+/-- *{lean}`n`-th powers are norms when {lean}`n` kills the Galois group.* If $`\sigma^n = 1` for
+every $`\sigma \in \operatorname{Gal}(L/K)`, then $`(K^x)^n \le N_{L/K}(L^x)`: the norm residue
+isomorphism identifies $`K^x / N_{L/K}(L^x)` with $`\operatorname{Gal}(L/K)^{ab}`, a quotient of
+$`\operatorname{Gal}(L/K)`, so {lean}`n` kills it. -/
 theorem powerSubgroup_le_normGroup_of_exponent_dvd {n : ℕ}
     (hn : Monoid.exponent Gal(L/K) ∣ n) : powerSubgroup Kˣ n ≤ normGroup K L := by
   intro x hx
@@ -221,9 +242,10 @@ variable {K} (F : Type) [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F] [Algebra K F] (E : Type*) [Field E] [Algebra K E] [Algebra F E]
   [IsScalarTower K F E] [FiniteDimensional K E] [FiniteDimensional F E] [IsAbelianGalois K E]
 
-/-- **Norm groups in a tower of abelian extensions.** For finite extensions `E/F/K` of a
-nonarchimedean local field `K` with `E/K` abelian, an element of `Fˣ` is a norm from `E` exactly
-when its norm to `K` is a norm from `E`: `N_{F/K}⁻¹(N_{E/K}(Eˣ)) = N_{E/F}(Eˣ)`. -/
+/-- *Norm groups in a tower of abelian extensions.* For finite extensions $`E/F/K` of a
+nonarchimedean local field {lean}`K` with $`E/K` abelian, an element of $`F^x` is a norm from
+{lean}`E` exactly when its norm to {lean}`K` is a norm from {lean}`E`:
+$`N_{F/K}^{-1}(N_{E/K}(E^x)) = N_{E/F}(E^x)`. -/
 theorem comap_normUnits_normGroup :
     (normGroup K E).comap (Algebra.normUnits K : Fˣ →* Kˣ) = normGroup F E := by
   have : FiniteDimensional K F := .left K F E

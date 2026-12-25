@@ -10,35 +10,41 @@ public import TauCeti.NumberTheory.CircleMethod.AdditiveCharacter
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.NumberTheory.Chebyshev.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential sum over primes
 
 The circle method for sums of primes studies the generating function
-`S(α) = ∑_{n=1}^N Λ(n) e(nα)`, with `Λ` the von Mangoldt function and `e(α) = exp(2πiα)`
-(`TauCeti.expTwoPiI`). This file defines it as `TauCeti.primeExpSum N α` and proves its basic
-properties and its mean square over `ℝ / ℤ`.
+$`S(\alpha) = \sum_{n=1}^N \Lambda(n) e(n\alpha)`, with $`\Lambda` the von Mangoldt function and
+$`e(\alpha) = \exp(2\pi i\alpha)` ({name}`TauCeti.expTwoPiI`). This file defines it as
+{forward_lean}`TauCeti.primeExpSum N α` and proves its basic properties and its mean square over
+$`\mathbb{R} / \mathbb{Z}`.
 
-* `S` is `1`-periodic (`TauCeti.primeExpSum_periodic`), continuous, satisfies
-  `conj S(α) = S(-α)` (`TauCeti.conj_primeExpSum`), and at `α = 0` is Chebyshev's function:
-  `S(0) = ψ(N)` (`TauCeti.primeExpSum_zero_right`).
-* The trivial bound `|S(α)| ≤ ψ(N)` (`TauCeti.norm_primeExpSum_le_psi`).
-* Parseval's identity `∫₀¹ |S(α)|² dα = ∑_{n=1}^N Λ(n)²`
-  (`TauCeti.integral_norm_sq_primeExpSum`), and the resulting bound
-  `∫₀¹ |S(α)|² dα ≤ (log 4) N log N` (`TauCeti.integral_norm_sq_primeExpSum_le`).
-* Summation by parts in the frequency (`TauCeti.norm_primeExpSum_add_sub_le_of_prefix`): if
-  every prefix sum `S_m(α)` with `m ≤ N` is within `E` of `c m`, then for every real `β`,
-  `‖S_N(α + β) - c T(β)‖ ≤ (1 + 2 π |β| N) E`, where `T(β) = ∑_{n=1}^N e(nβ)`. On a major arc
-  one takes `α = a / q` and `c = μ(q) / φ(q)`.
+* $`S` is $`1`-periodic ({forward}`TauCeti.primeExpSum_periodic`), continuous, satisfies
+  $`\overline{S(\alpha)} = S(-\alpha)` ({forward}`TauCeti.conj_primeExpSum`), and at $`\alpha = 0`
+  is Chebyshev's function: $`S(0) = \psi(N)` ({forward}`TauCeti.primeExpSum_zero_right`).
+* The trivial bound $`|S(\alpha)| \le \psi(N)` ({forward}`TauCeti.norm_primeExpSum_le_psi`).
+* Parseval's identity $`\int_0^1 |S(\alpha)|^2 \, d\alpha = \sum_{n=1}^N \Lambda(n)^2`
+  ({forward}`TauCeti.integral_norm_sq_primeExpSum`), and the resulting bound
+  $`\int_0^1 |S(\alpha)|^2 \, d\alpha \le (\log 4) N \log N`
+  ({forward}`TauCeti.integral_norm_sq_primeExpSum_le`).
+* Summation by parts in the frequency ({forward}`TauCeti.norm_primeExpSum_add_sub_le_of_prefix`): if
+  every prefix sum $`S_m(\alpha)` with $`m \le N` is within $`E` of $`c m`, then for every real
+  $`\beta`, $`\|S_N(\alpha + \beta) - c T(\beta)\| \le (1 + 2 \pi |\beta| N) E`, where
+  $`T(\beta) = \sum_{n=1}^N e(n\beta)`. On a major arc one takes $`\alpha = a / q` and
+  $`c = \mu(q) / \varphi(q)`.
 
-The mean-square bound is what converts a pointwise bound for `S` on the minor arcs into a bound
-for `∫ |S(α)|³ dα` there, as in the proof of Vinogradov's three-primes theorem.
+The mean-square bound is what converts a pointwise bound for $`S` on the minor arcs into a bound
+for $`\int |S(\alpha)|^3 \, d\alpha` there, as in the proof of Vinogradov's three-primes theorem.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., GTM 74, Springer, 2000, Chapters 25
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., GTM 74, Springer, 2000, Chapters 25
   and 26.
-* R. C. Vaughan, *The Hardy–Littlewood Method*, 2nd ed., Cambridge Tracts in Mathematics 125,
+* R. C. Vaughan, _The Hardy–Littlewood Method_, 2nd ed., Cambridge Tracts in Mathematics 125,
   1997, Chapter 3.
 -/
 
@@ -51,8 +57,9 @@ open scoped Real ArithmeticFunction.vonMangoldt Chebyshev
 
 namespace TauCeti
 
-/-- The exponential sum over primes `S(α) = ∑_{n=1}^N Λ(n) e(nα)`, with `Λ` the von Mangoldt
-function. At `α = 0` it is Chebyshev's `ψ(N)` (`primeExpSum_zero_right`). -/
+/-- The exponential sum over primes $`S(\alpha) = \sum_{n=1}^N \Lambda(n) e(n\alpha)`, with
+$`\Lambda` the von Mangoldt function. At $`\alpha = 0` it is Chebyshev's $`\psi(N)`
+({forward}`primeExpSum_zero_right`). -/
 def primeExpSum (N : ℕ) (α : ℝ) : ℂ :=
   ∑ n ∈ Icc 1 N, (Λ n : ℂ) * expTwoPiI (n * α)
 
@@ -63,28 +70,29 @@ theorem primeExpSum_def (N : ℕ) (α : ℝ) :
 theorem primeExpSum_zero_left (α : ℝ) : primeExpSum 0 α = 0 := by
   simp [primeExpSum_def]
 
-/-- Adding the term `n = N + 1`: `S_{N+1}(α) = S_N(α) + Λ(N + 1) e((N + 1)α)`. -/
+/-- Adding the term $`n = N + 1`:
+$`S_{N+1}(\alpha) = S_N(\alpha) + \Lambda(N + 1) e((N + 1)\alpha)`. -/
 theorem primeExpSum_succ (N : ℕ) (α : ℝ) :
     primeExpSum (N + 1) α = primeExpSum N α + Λ (N + 1) * expTwoPiI ((N + 1) * α) := by
   rw [primeExpSum_def, primeExpSum_def, sum_Icc_succ_top (by omega), Nat.cast_add_one]
 
-/-- `S(α)` vanishes for `N = 1`, since `Λ(1) = 0`. -/
+/-- $`S(\alpha)` vanishes for $`N = 1`, since $`\Lambda(1) = 0`. -/
 @[simp]
 theorem primeExpSum_one_left (α : ℝ) : primeExpSum 1 α = 0 := by
   simp [primeExpSum_def]
 
-/-- For `N = 2`, `S(α) = (log 2) e(2α)`. -/
+/-- For $`N = 2`, $`S(\alpha) = (\log 2) e(2\alpha)`. -/
 theorem primeExpSum_two_left (α : ℝ) :
     primeExpSum 2 α = Real.log 2 * expTwoPiI (2 * α) := by
   rw [primeExpSum_succ]
   norm_num [ArithmeticFunction.vonMangoldt_apply_prime Nat.prime_two]
 
-/-- At `α = 0`, `S(0) = ψ(N)`. -/
+/-- At $`\alpha = 0`, $`S(0) = \psi(N)`. -/
 @[simp]
 theorem primeExpSum_zero_right (N : ℕ) : primeExpSum N 0 = ψ N := by
   simp [primeExpSum_def, Chebyshev.psi_natCast_eq_sum_Icc]
 
-/-- `S` is invariant under integer translations of `α`. -/
+/-- $`S` is invariant under integer translations of {lean}`α`. -/
 @[simp]
 theorem primeExpSum_add_intCast (N : ℕ) (α : ℝ) (m : ℤ) :
     primeExpSum N (α + m) = primeExpSum N α := by
@@ -92,11 +100,11 @@ theorem primeExpSum_add_intCast (N : ℕ) (α : ℝ) (m : ℤ) :
   congr! 2 with n
   rw [show (n : ℝ) * m = ((n * m : ℤ) : ℝ) by push_cast; ring, expTwoPiI_intCast, mul_one]
 
-/-- `S` is `1`-periodic. -/
+/-- $`S` is $`1`-periodic. -/
 theorem primeExpSum_periodic (N : ℕ) : Function.Periodic (primeExpSum N) 1 := fun α ↦ by
   simpa using primeExpSum_add_intCast N α 1
 
-/-- The complex conjugate of `S(α)` is `S(-α)`. -/
+/-- The complex conjugate of $`S(\alpha)` is $`S(-\alpha)`. -/
 @[simp]
 theorem conj_primeExpSum (N : ℕ) (α : ℝ) :
     (starRingEnd ℂ) (primeExpSum N α) = primeExpSum N (-α) := by
@@ -107,14 +115,14 @@ theorem continuous_primeExpSum (N : ℕ) : Continuous (primeExpSum N) := by
   unfold primeExpSum
   fun_prop
 
-/-- The trivial bound `|S(α)| ≤ ψ(N)`. -/
+/-- The trivial bound $`|S(\alpha)| \le \psi(N)`. -/
 theorem norm_primeExpSum_le_psi (N : ℕ) (α : ℝ) : ‖primeExpSum N α‖ ≤ ψ N := by
   rw [Chebyshev.psi_natCast_eq_sum_Icc]
   refine (norm_sum_le _ _).trans_eq (sum_congr rfl fun n _ ↦ ?_)
   simp
 
-/-- **Parseval's identity** for the exponential sum over primes:
-`∫₀¹ |S(α)|² dα = ∑_{n=1}^N Λ(n)²`. -/
+/-- *Parseval's identity* for the exponential sum over primes:
+$`\int_0^1 |S(\alpha)|^2 \, d\alpha = \sum_{n=1}^N \Lambda(n)^2`. -/
 theorem integral_norm_sq_primeExpSum (N : ℕ) :
     ∫ α in (0 : ℝ)..1, ‖primeExpSum N α‖ ^ 2 = ∑ n ∈ Icc 1 N, Λ n ^ 2 := by
   have h := integral_norm_sum_mul_expTwoPiI_sq ((Icc 1 N).map Nat.castEmbedding)
@@ -122,8 +130,9 @@ theorem integral_norm_sq_primeExpSum (N : ℕ) :
   simp only [sum_map, Nat.castEmbedding_apply, Int.toNat_natCast, Int.cast_natCast] at h
   simp_rw [primeExpSum_def, h, norm_real, Real.norm_eq_abs, sq_abs]
 
-/-- The mean square of `S` over `ℝ / ℤ` is at most `(log 4) N log N`, by Parseval's identity,
-`Λ(n) ≤ log N` for `n ≤ N` and Chebyshev's bound `ψ(N) ≤ N log 4`. -/
+/-- The mean square of $`S` over $`\mathbb{R} / \mathbb{Z}` is at most $`(\log 4) N \log N`, by
+Parseval's identity, $`\Lambda(n) \le \log N` for $`n \le N` and Chebyshev's bound
+$`\psi(N) \le N \log 4`. -/
 theorem integral_norm_sq_primeExpSum_le (N : ℕ) :
     ∫ α in (0 : ℝ)..1, ‖primeExpSum N α‖ ^ 2 ≤ Real.log 4 * N * Real.log N := by
   rw [integral_norm_sq_primeExpSum]
@@ -132,10 +141,12 @@ theorem integral_norm_sq_primeExpSum_le (N : ℕ) :
   gcongr
   exact Chebyshev.psi_le_mul_log_four N.cast_nonneg
 
-/-- **Summation-by-parts transfer of a prime exponential sum.** Let `α E : ℝ` and `c : ℂ`. If
-the prefix sums at `α` satisfy `‖S_m(α) - c m‖ ≤ E` for every `m ≤ N`, then for every real `β`,
-`‖S_N(α + β) - c ∑_{n=1}^N e(nβ)‖ ≤ (1 + 2 π |β| N) E`. This is how the major-arc
-approximation, with `α = a / q` and `c = μ(q) / φ(q)`, passes from `β = 0` to every `β`. -/
+/-- *Summation-by-parts transfer of a prime exponential sum.* Let $`\alpha E : \mathbb{R}` and
+$`c : \mathbb{C}`. If the prefix sums at {lean}`α` satisfy $`\|S_m(\alpha) - c m\| \le E` for every
+$`m \le N`, then for every real {lean}`β`,
+$`\|S_N(\alpha + \beta) - c \sum_{n=1}^N e(n\beta)\| \le (1 + 2 \pi |\beta| N) E`. This is how the
+major-arc approximation, with $`\alpha = a / q` and $`c = \mu(q) / \varphi(q)`, passes from
+$`\beta = 0` to every {lean}`β`. -/
 theorem norm_primeExpSum_add_sub_le_of_prefix {N : ℕ} {α β E : ℝ} {c : ℂ}
     (hE : ∀ m ≤ N, ‖primeExpSum m α - c * m‖ ≤ E) :
     ‖primeExpSum N (α + β) - c * ∑ n ∈ Icc 1 N, expTwoPiI (n * β)‖ ≤

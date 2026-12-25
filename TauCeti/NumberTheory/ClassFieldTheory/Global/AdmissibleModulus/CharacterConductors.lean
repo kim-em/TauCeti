@@ -7,18 +7,22 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.AdmissibleModulus.Basic
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.Reciprocity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conductor as a least common multiple of character conductors
 
-For a finite abelian extension `L/K`, characters are homomorphisms `χ : Gal(L/K) →* Mˣ`,
-where `M` is a commutative monoid satisfying
-`HasEnoughRootsOfUnity M (Monoid.exponent Gal(L/K))`, for example `M = ℂ`.
+For a finite abelian extension $`L/K`, characters are monoid homomorphisms
+$`\chi : \mathrm{Gal}(L/K) \to M^\times`, where $`M` is a commutative monoid such that
+{name}`HasEnoughRootsOfUnity` holds for $`M` and the exponent
+({name}`Monoid.exponent`) of $`\mathrm{Gal}(L/K)`, for example $`M = \mathbb{C}`.
 A character's conductor means the conductor of the fixed field of its kernel. The conductor
-of `L/K` is their least common multiple: its exponent at a finite place is the maximum of
+of $`L/K` is their least common multiple: its exponent at a finite place is the maximum of
 their exponents, and its real places are the union of their real places.
 
-The underlying norm criterion is global: an idele class is a norm from `L` exactly when
+The underlying norm criterion is global: an idele class is a norm from $`L` exactly when
 it is a norm from every character's fixed field. This follows from functoriality of
 reciprocity and separation by characters of the finite abelian Galois group. Minimality
 of the conductor then gives the least-common-multiple characterization, including the
@@ -26,22 +30,23 @@ infinite part, without imposing any condition on the ramification.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.abelianConductor_dvd_iff_forall_fixedField_ker`: the lcm property,
-  characterized by divisibility into a modulus.
-* `TauCeti.ClassFieldTheory.exponent_abelianConductor_eq_iSup_fixedField_ker`: the maximum formula
-  at finite places.
-* `TauCeti.ClassFieldTheory.mem_infinitePart_abelianConductor_iff_exists_fixedField_ker`: the union
-  formula at real places.
-* `TauCeti.ClassFieldTheory.abelianConductor_eq_lcm`: both formulas together for complex
+* {forward}`TauCeti.ClassFieldTheory.abelianConductor_dvd_iff_forall_fixedField_ker`: the lcm
+  property, characterized by divisibility into a modulus.
+* {forward}`TauCeti.ClassFieldTheory.exponent_abelianConductor_eq_iSup_fixedField_ker`: the maximum
+  formula at finite places.
+* {forward}`TauCeti.ClassFieldTheory.mem_infinitePart_abelianConductor_iff_exists_fixedField_ker`:
+  the union formula at real places.
+* {forward}`TauCeti.ClassFieldTheory.abelianConductor_eq_lcm`: both formulas together for complex
   characters, with multiplicities counted in prime factorizations.
 
 These give the lcm half of the conductor–discriminant formula, complementing the product formula
-`TauCeti.ClassFieldTheory.relDiscr_eq_finprod_finitePart_abelianConductor` in
-`TauCeti.NumberTheory.ClassFieldTheory.Global.AdmissibleModulus.ConductorDiscriminant`.
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Global.AdmissibleModulus.ConductorDiscriminant")}`TauCeti.ClassFieldTheory.relDiscr_eq_finprod_finitePart_abelianConductor`
+in
+{module -checked}`TauCeti.NumberTheory.ClassFieldTheory.Global.AdmissibleModulus.ConductorDiscriminant`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V, Theorem 3.27 and Remark 3.28.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V, Theorem 3.27 and Remark 3.28.
 -/
 
 public noncomputable section
@@ -58,8 +63,9 @@ variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 variable (M : Type*) [CommMonoid M] [HasEnoughRootsOfUnity M (Monoid.exponent Gal(L/K))]
 
 /-- The conductor of an abelian extension is the least common multiple of the conductors of
-characters `χ : Gal(L/K) →* Mˣ`, characterized by divisibility into any modulus. Here `M` is a
-commutative monoid satisfying `HasEnoughRootsOfUnity M (Monoid.exponent Gal(L/K))`. -/
+characters $`\chi` of type {lean}`Gal(L/K) →* Mˣ`, characterized by divisibility into any modulus.
+Here {lean}`M` is a commutative monoid satisfying
+{lean}`HasEnoughRootsOfUnity M (Monoid.exponent Gal(L/K))`. -/
 theorem abelianConductor_dvd_iff_forall_fixedField_ker (𝔪 : Modulus K) :
     abelianConductor K L ∣ 𝔪 ↔
       ∀ χ : Gal(L/K) →* Mˣ, abelianConductor K (fixedField χ.ker) ∣ 𝔪 := by
@@ -68,10 +74,10 @@ theorem abelianConductor_dvd_iff_forall_fixedField_ker (𝔪 : Modulus K) :
     mem_range_ideleClassNormMap_iff_forall_fixedField_ker K L M]
   exact ⟨fun h χ c hc ↦ h hc χ, fun h c hc χ ↦ h χ hc⟩
 
-/-- At each finite place, the conductor exponent of an abelian extension is the maximum
-of the conductor exponents of the subextensions cut out by characters `χ : Gal(L/K) →* Mˣ`.
-Here `M` is a commutative monoid satisfying
-`HasEnoughRootsOfUnity M (Monoid.exponent Gal(L/K))`. -/
+/-- At each finite place, the conductor exponent of an abelian extension is the maximum of the
+conductor exponents of the subextensions cut out by characters $`\chi` of type
+{lean}`Gal(L/K) →* Mˣ`. Here {lean}`M` is a commutative monoid satisfying
+{lean}`HasEnoughRootsOfUnity M (Monoid.exponent Gal(L/K))`. -/
 theorem exponent_abelianConductor_eq_iSup_fixedField_ker (v : HeightOneSpectrum (𝓞 K)) :
     (abelianConductor K L).exponent v =
       ⨆ χ : Gal(L/K) →* Mˣ, (abelianConductor K (fixedField χ.ker)).exponent v := by
@@ -85,9 +91,9 @@ theorem exponent_abelianConductor_eq_iSup_fixedField_ker (v : HeightOneSpectrum 
   exact ⟨fun h χ u hu ↦ h u hu χ, fun h u hu χ ↦ h χ u hu⟩
 
 /-- A real place occurs in the conductor of an abelian extension exactly when it occurs
-in the conductor of a subextension cut out by a character `χ : Gal(L/K) →* Mˣ`.
-Here `M` is a commutative monoid satisfying
-`HasEnoughRootsOfUnity M (Monoid.exponent Gal(L/K))`. -/
+in the conductor of a subextension cut out by a character $`\chi` of type {lean}`Gal(L/K) →* Mˣ`.
+Here {lean}`M` is a commutative monoid satisfying
+{lean}`HasEnoughRootsOfUnity M (Monoid.exponent Gal(L/K))`. -/
 theorem mem_infinitePart_abelianConductor_iff_exists_fixedField_ker
     (w : {w : InfinitePlace K // w.IsReal}) :
     w ∈ (abelianConductor K L).infinitePart ↔
@@ -110,12 +116,12 @@ theorem mem_infinitePart_abelianConductor_iff_exists_fixedField_ker
   · rintro ⟨χ, hχ⟩
     exact (Modulus.dvd_iff.1 (hdiv χ)).2 hχ
 
-/-- **The conductor is the lcm of the character conductors, for complex characters.** For a finite
-abelian extension `L/K` of number fields, the number of times a finite place `v` of `K` occurs in
-the finite part of the conductor of `L/K` is the maximum, over the characters
-`ψ : Gal(L/K) →* ℂˣ`, of the number of times it occurs in the finite parts of the conductors of the
-fixed fields of their kernels, and a real place divides the conductor of `L/K` exactly when it
-divides one of them. -/
+/-- *The conductor is the lcm of the character conductors, for complex characters.* For a finite
+abelian extension $`L/K` of number fields, the number of times a finite place $`v` of {lean}`K`
+occurs in the finite part of the conductor of $`L/K` is the maximum, over the characters $`\psi`
+from $`\operatorname{Gal}(L/K)` to $`\mathbb{C}^\times` (monoid homomorphisms), of the number of
+times it occurs in the finite parts of the conductors of the fixed fields of their kernels, and a
+real place divides the conductor of $`L/K` exactly when it divides one of them. -/
 theorem abelianConductor_eq_lcm :
     (∀ v : HeightOneSpectrum (𝓞 K),
       (UniqueFactorizationMonoid.normalizedFactors (abelianConductor K L).finitePart).count

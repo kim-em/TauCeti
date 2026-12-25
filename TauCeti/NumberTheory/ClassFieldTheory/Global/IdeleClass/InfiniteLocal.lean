@@ -7,24 +7,29 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.IdeleClass.ArtinMap
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.LocalArtin.Compatibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Archimedean components of the absolute global Artin map
 
-Let `K` be a number field and let `F` be a completion at an infinite place. An embedding of
-algebraic closures over `K` gives the homomorphism `Field.absoluteGaloisGroup.mapOfAlgebra K F`.
-The absolute global Artin symbol of a class supported at this place is the image in `G_K^ab`
-of any representative of its archimedean Artin symbol
-(`absoluteGlobalArtinMap_ofCompletion_eq_of_mk_eq_infiniteArtinAt`).
+Let $`K` be a number field and let $`F` be a completion at an infinite place. An embedding of
+algebraic closures over $`K` gives the homomorphism {name}`Field.absoluteGaloisGroup.mapOfAlgebra`
+applied to $`K` and $`F`. The absolute global Artin symbol of a class supported at this place is the
+image in $`G_K^{ab}` of any representative of its archimedean Artin symbol
+({forward (full := TauCeti.ClassFieldTheory.absoluteGlobalArtinMap_ofCompletion_eq_of_mk_eq_infiniteArtinAt)}`absoluteGlobalArtinMap_ofCompletion_eq_of_mk_eq_infiniteArtinAt`).
 
-The general criterion `absoluteGlobalArtinMap_eq_mk_of_forall_decompositionRestrict` reduces
-this identity to its restrictions to finite abelian extensions, where it follows from
-`globalArtinMap_infiniteLocal`. The finite-place comparison is in
-`TauCeti.NumberTheory.ClassFieldTheory.Global.IdeleClass.FiniteLocal`.
+The general criterion
+{name (full := TauCeti.ClassFieldTheory.absoluteGlobalArtinMap_eq_mk_of_forall_decompositionRestrict)}`absoluteGlobalArtinMap_eq_mk_of_forall_decompositionRestrict`
+reduces this identity to its restrictions to finite abelian extensions, where it follows from
+{name (full := TauCeti.ClassFieldTheory.globalArtinMap_infiniteLocal)}`globalArtinMap_infiniteLocal`.
+The finite-place comparison is in
+{module -checked}`TauCeti.NumberTheory.ClassFieldTheory.Global.IdeleClass.FiniteLocal`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter V, Proposition 5.2 and Theorem 5.3.
+* J. S. Milne, _Class Field Theory_, Chapter V, Proposition 5.2 and Theorem 5.3.
 -/
 
 public noncomputable section

@@ -8,35 +8,43 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.Formation
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.IdeleClass.SIdeles
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Every layer of the idele formation as a Galois module
 
-Let `K` be a number field and `V ◁ U` a finite normal layer of the idele formation
-`ideleFormation K`, whose ground subgroup `U` is any open subgroup of `G_K`. Let `E` be the fixed
-field of `V`, let `F` be a field over which `E` is an algebra, and let
-`e : U ⧸ V ≃* Gal(E/F)` send the class of each `u ∈ U` to the restriction of `u` to `E`.
+Let $`K` be a number field and $`V \triangleleft U` a finite normal layer of the idele formation
+$`\operatorname{ideleFormation}(K)`, whose ground subgroup $`U` is any open subgroup of $`G_K`. Let
+$`E` be the fixed field of $`V`, let $`F` be a field over which $`E` is an algebra, and let
+$`e : U / V \simeq_{*} \operatorname{Gal}(E/F)` send the class of each $`u \in U` to the restriction
+of $`u` to $`E`.
 
-The coefficient module `(I_{Kˢ})^V` of the layer is the idele group `I_E`, through
-`ideleLevelEquiv`. This file proves that, along `e`, this identification intertwines the action of
-`U ⧸ V` on the layer with the Galois action of `Gal(E/F)` on `I_E`
-(`NormalLayer.ideleLevelEquiv_ρ`). Consequently the cohomology of the layer is the Galois
-cohomology `Hⁿ(Gal(E/F), I_E)` in every degree (`NormalLayer.ideleCohomologyEquiv`).
+The coefficient module $`(I_{K^s})^V` of the layer is the idele group $`I_E`, through
+{name (full := TauCeti.ClassFieldTheory.ideleLevelEquiv)}`ideleLevelEquiv`. This file proves that,
+along $`e`, this identification intertwines the action of $`U / V` on the layer with the Galois
+action of $`\operatorname{Gal}(E/F)` on $`I_E`
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.ideleLevelEquiv_ρ)}`NormalLayer.ideleLevelEquiv_ρ`).
+Consequently the cohomology of the layer is the Galois cohomology
+$`H^n(\operatorname{Gal}(E/F), I_E)` in every degree
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.ideleCohomologyEquiv)}`NormalLayer.ideleCohomologyEquiv`).
 
-This identification applies in particular to a prime-degree layer `V ◁ U`. It allows a class
-constructed place by place in `H²(Gal(E/F), I_E)` to be read as a class of the idele formation,
-which is the input required by the prime-degree step in the construction of the global invariant.
+This identification applies in particular to a prime-degree layer $`V \triangleleft U`. It allows a
+class constructed place by place in $`H^2(\operatorname{Gal}(E/F), I_E)` to be read as a class of
+the idele formation, which is the input required by the prime-degree step in the construction of the
+global invariant.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.NormalLayer.ideleLevelEquiv_ρ`: the identification of `I_E` with
-  the coefficient module of the layer is equivariant along `e`.
-* `TauCeti.ClassFieldTheory.NormalLayer.ideleCohomologyEquiv`: the cohomology of the layer is
-  `Hⁿ(Gal(E/F), I_E)`.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.ideleLevelEquiv_ρ`: the identification of $`I_E`
+  with the coefficient module of the layer is equivariant along $`e`.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.ideleCohomologyEquiv`: the cohomology of the layer
+  is $`H^n(\operatorname{Gal}(E/F), I_E)`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §2.
 -/
 
 public section
@@ -73,11 +81,11 @@ variable (L : NormalLayer (AbsoluteGaloisGroup K))
 /-! ### The coefficient module -/
 
 include he in
-/-- **The coefficient module of a layer of the idele formation is `I_E` as a Galois module**:
-if `E` is the fixed field of the top subgroup of the layer and `e : U ⧸ V ≃* Gal(E/F)` sends
-the class of each `u` to its restriction to `E`, then `τ ∈ Gal(E/F)` acts on `I_E` as
-`e⁻¹ τ` acts on the coefficient module `(I_{Kˢ})^V` of the layer, through
-`ideleLevelEquiv`. -/
+/-- *The coefficient module of a layer of the idele formation is $`I_E` as a Galois module*: if
+{lean}`E` is the fixed field of the top subgroup of the layer and
+$`e : U / V \simeq_{*} \operatorname{Gal}(E/F)` sends the class of each $`u` to its restriction to
+{lean}`E`, then $`\tau \in \operatorname{Gal}(E/F)` acts on $`I_E` as $`e^{-1} \tau` acts on the
+coefficient module $`(I_{K^s})^V` of the layer, through {name}`ideleLevelEquiv`. -/
 theorem ideleLevelEquiv_ρ (τ : Gal(E/F)) (a : (idelesRep F E).V) :
     ideleLevelEquiv hE ((idelesRep F E).ρ τ a) =
       (L.rep (ideleFormation K)).ρ (e.symm τ) (ideleLevelEquiv hE a) := by
@@ -91,18 +99,19 @@ theorem ideleLevelEquiv_ρ (τ : Gal(E/F)) (a : (idelesRep F E).V) :
 
 /-! ### Cohomology -/
 
-/-- **The cohomology of a layer of the idele formation is the Galois cohomology of the ideles**:
-if `E` is the fixed field of the top subgroup of the layer and `e : U ⧸ V ≃* Gal(E/F)` sends
-the class of each `u` to its restriction to `E`, then
-`Hⁿ(U ⧸ V, (I_{Kˢ})^V) ≃ Hⁿ(Gal(E/F), I_E)` in every degree `n`. -/
+/-- *The cohomology of a layer of the idele formation is the Galois cohomology of the ideles*: if
+{lean}`E` is the fixed field of the top subgroup of the layer and
+$`e : U / V \simeq_{*} \operatorname{Gal}(E/F)` sends the class of each $`u` to its restriction to
+{lean}`E`, then $`H^n(U / V, (I_{K^s})^V) \simeq H^n(\operatorname{Gal}(E/F), I_E)` in every degree
+{lean}`n`. -/
 def ideleCohomologyEquiv (n : ℕ) :
     L.H (ideleFormation K) n ≃+ groupCohomology (idelesRep F E) n :=
   (groupCohomology.mapIso e.symm (ideleLevelEquiv hE).toIntLinearEquiv
     (fun τ ↦ LinearMap.ext (L.ideleLevelEquiv_ρ hE he τ))
     n).toLinearEquiv.toAddEquiv.symm
 
-/-- `ideleCohomologyEquiv` is the inverse of `groupCohomology.mapIso` along `e⁻¹` and
-`ideleLevelEquiv`. -/
+/-- {name}`ideleCohomologyEquiv` is the inverse of {name}`groupCohomology.mapIso` along $`e^{-1}`
+and {name}`ideleLevelEquiv`. -/
 @[simp]
 theorem ideleCohomologyEquiv_apply (n : ℕ) (x : L.H (ideleFormation K) n) :
     L.ideleCohomologyEquiv hE he n x =
@@ -110,8 +119,8 @@ theorem ideleCohomologyEquiv_apply (n : ℕ) (x : L.H (ideleFormation K) n) :
         (fun τ ↦ LinearMap.ext (L.ideleLevelEquiv_ρ hE he τ)) n).inv x :=
   (rfl)
 
-/-- The inverse of `ideleCohomologyEquiv` is `groupCohomology.mapIso` along `e⁻¹` and
-`ideleLevelEquiv`. -/
+/-- The inverse of {name}`ideleCohomologyEquiv` is {name}`groupCohomology.mapIso` along $`e^{-1}`
+and {name}`ideleLevelEquiv`. -/
 @[simp]
 theorem ideleCohomologyEquiv_symm_apply (n : ℕ)
     (x : groupCohomology (idelesRep F E) n) :

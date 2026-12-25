@@ -14,27 +14,31 @@ import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.Log.TwoAdd
 import TauCeti.NumberTheory.Chebyshev.Basic
 import TauCeti.NumberTheory.CircleMethod.VaughanBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vinogradov's minor-arc bound
 
-For an exponential sum over primes `S(α) = ∑_{n=1}^N Λ(n) e(nα)` (`TauCeti.primeExpSum`), this
-file proves Vinogradov's minor-arc bound in Vaughan's form.
+For an exponential sum over primes $`S(\alpha) = \sum_{n=1}^N \Lambda(n) e(n\alpha)`
+({name}`TauCeti.primeExpSum`), this file proves Vinogradov's minor-arc bound in Vaughan's form.
 
-* `TauCeti.norm_primeExpSum_le_mul` and `TauCeti.norm_primeExpSum_le`: whenever `q ≥ 1`,
-  `gcd(c, q) = 1`, and `|α - c / q| ≤ q⁻²`,
-  `|S(α)| ≤ 896 (N / √q + N^(4/5) + √(N q)) (log N)⁴`.
-  For `q ≤ N` this specializes `TauCeti.norm_sum_vonMangoldt_smul_expTwoPiI_le` at
-  `U = V = ⌊N^(2/5)⌋`; for `q > N` it follows directly from the trivial bound `|S(α)| ≤ ψ(N)`.
+* {forward}`TauCeti.norm_primeExpSum_le_mul` and {forward}`TauCeti.norm_primeExpSum_le`: whenever
+  $`q \ge 1`, $`\gcd(c, q) = 1`, and $`|\alpha - c / q| \le q^{-2}`,
+  $`|S(\alpha)| \le 896 (N / \sqrt{q} + N^{4/5} + \sqrt{N q}) (\log N)^4`. For $`q \le N` this
+  specializes {name}`TauCeti.norm_sum_vonMangoldt_smul_expTwoPiI_le` at
+  $`U = V = \lfloor N^{2/5}\rfloor`; for $`q > N` it follows directly from the trivial bound
+  $`|S(\alpha)| \le \psi(N)`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., GTM 74, Springer, 2000, Chapter 25.
-* R. C. Vaughan, *Sommes trigonométriques sur les nombres premiers*, C. R. Acad. Sci. Paris
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., GTM 74, Springer, 2000, Chapter 25.
+* R. C. Vaughan, _Sommes trigonométriques sur les nombres premiers_, C. R. Acad. Sci. Paris
   Sér. A 285 (1977), 981–983.
-* R. C. Vaughan, *The Hardy–Littlewood Method*, 2nd ed., Cambridge Tracts in Mathematics 125,
+* R. C. Vaughan, _The Hardy–Littlewood Method_, 2nd ed., Cambridge Tracts in Mathematics 125,
   1997, Chapter 3.
-* I. M. Vinogradov, *Representation of an odd number as a sum of three primes*, Dokl. Akad. Nauk
+* I. M. Vinogradov, _Representation of an odd number as a sum of three primes_, Dokl. Akad. Nauk
   SSSR 15 (1937), 291–294.
 -/
 
@@ -47,7 +51,7 @@ open scoped Real ArithmeticFunction.vonMangoldt Chebyshev
 
 namespace TauCeti
 
-/-! ### Vaughan's bound at `U = V = ⌊N^(2/5)⌋` -/
+/-! ### Vaughan's bound at $`U = V = \lfloor N^{2/5}\rfloor` -/
 
 -- proof-specific: bounds a type I summand of Vaughan's bound once `M ≤ N^(4/5)` and `K ≤ N`
 private theorem vaughan_typeI_term_le {N q M K : ℕ} (hqN : q ≤ N)
@@ -159,9 +163,9 @@ private theorem vaughan_typeII_le {N q U : ℕ} (hqN : q ≤ N)
 
 /-! ### Vinogradov's minor-arc bound -/
 
-/-- **Vinogradov's minor-arc bound (explicit constant).** For every `N`, `q ≥ 1`, integer `c`
-coprime to `q`, and real `α` with `|α - c / q| ≤ q⁻²`,
-`|S(α)| ≤ 896 (N / √q + N^(4/5) + √(N q)) (log N)⁴`. -/
+/-- *Vinogradov's minor-arc bound (explicit constant).* For every {lean}`N`, $`q \ge 1`, integer
+{lean}`c` coprime to {lean}`q`, and real {lean}`α` with $`|\alpha - c / q| \le q^{-2}`,
+$`|S(\alpha)| \le 896 (N / \sqrt{q} + N^{4/5} + \sqrt{N q}) (\log N)^4`. -/
 theorem norm_primeExpSum_le_mul {N q : ℕ} {α : ℝ} {c : ℤ} (hq : 1 ≤ q)
     (hc : Int.gcd c q = 1) (hα : |α - c / q| ≤ 1 / (q : ℝ) ^ 2) :
     ‖primeExpSum N α‖ ≤
@@ -212,9 +216,10 @@ theorem norm_primeExpSum_le_mul {N q : ℕ} {α : ℝ} {c : ℤ} (hq : 1 ≤ q)
     have hNS : (N : ℝ) ≤ S := hN_sqrt.trans (le_add_of_nonneg_left (by positivity))
     linarith [norm_primeExpSum_le_psi N α, hpsi_le hNS, (by positivity : 0 ≤ S * Real.log N ^ 4)]
 
-/-- **Vinogradov's minor-arc bound**, in Vaughan's form: there is an absolute constant `C` such
-that for every `N`, `q ≥ 1`, integer `c` coprime to `q`, and real `α` with `|α - c / q| ≤ q⁻²`,
-`|S(α)| ≤ C (N / √q + N^(4/5) + √(N q)) (log N)⁴`. -/
+/-- *Vinogradov's minor-arc bound*, in Vaughan's form: there is an absolute constant $`C` such that
+for every $`N`, $`q \ge 1`, integer $`c` coprime to $`q`, and real $`\alpha` with
+$`|\alpha - c / q| \le q^{-2}`,
+$`|S(\alpha)| \le C (N / \sqrt{q} + N^{4/5} + \sqrt{N q}) (\log N)^4`. -/
 theorem norm_primeExpSum_le : ∃ C : ℝ, ∀ (N : ℕ) (α : ℝ) (c : ℤ) (q : ℕ),
     1 ≤ q → Int.gcd c q = 1 → |α - c / q| ≤ 1 / (q : ℝ) ^ 2 →
       ‖primeExpSum N α‖ ≤

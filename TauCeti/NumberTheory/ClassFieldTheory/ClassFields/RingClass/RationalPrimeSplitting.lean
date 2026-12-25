@@ -11,6 +11,8 @@ import TauCeti.NumberTheory.NumberField.Global.Orders.AwayConductor.Basic
 import TauCeti.NumberTheory.NumberField.RamifiedPrimes
 import TauCeti.NumberTheory.NumberField.TotallyPositive
 
+set_option doc.verso true
+
 /-!
 # Rational primes represented by the norm of an order
 
@@ -22,12 +24,12 @@ used in Cox's proof of Theorem 11.1(ii).
 
 ## Provenance
 
-The norm criteria adapt Xiangmiao Yin’s
-[proofs of the two splitting criteria](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/ClassField.lean#L124-L158).
+The norm criteria adapt Xiangmiao Yin’s [proofs of the two splitting
+criteria](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/ClassField.lean#L124-L158).
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, Theorem 9.4 and equation (11.28).
+* D. A. Cox, _Primes of the Form x² + ny²_, Theorem 9.4 and equation (11.28).
 -/
 
 public section
@@ -128,7 +130,7 @@ theorem ncard_primesOver_ringClassField_eq_finrank_iff_exists_norm_of_isGalois
     rw [← Nat.cast_inj (R := ℤ),
       Int.natAbs_of_nonneg (RingOfIntegers.norm_nonneg_of_isTotallyComplex α)]
 
-/-- **Cox's norm criterion.** A rational prime outside the discriminant of an imaginary
+/-- *Cox's norm criterion.* A rational prime outside the discriminant of an imaginary
 quadratic field and the index of its order splits completely in the ring class field iff it is
 the norm of an element of the order. -/
 theorem ncard_primesOver_ringClassField_eq_finrank_iff_exists_norm [IsTotallyComplex K]

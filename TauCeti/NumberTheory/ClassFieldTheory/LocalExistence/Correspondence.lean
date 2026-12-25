@@ -7,36 +7,39 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.LocalExistence.AbelianLayer
 public import TauCeti.NumberTheory.ClassFieldTheory.LocalExistence.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local class-field correspondence
 
-For a nonarchimedean local field `K`, finite abelian extensions inside its separable closure are
+For a nonarchimedean local field $`K`, finite abelian extensions inside its separable closure are
 determined by their norm subgroups. Combined with local existence, this identifies the abelian
-open normal subgroups of the absolute Galois group with the open finite-index subgroups of `Kˣ`.
+open normal subgroups of the absolute Galois group with the open finite-index subgroups of $`K^x`.
 The subgroup correspondence is order preserving; after taking fixed fields it becomes the usual
 order-reversing local class-field correspondence.
 
-In characteristic zero the correspondence includes every finite-index subgroup of `Kˣ`. In
+In characteristic zero the correspondence includes every finite-index subgroup of $`K^x`. In
 arbitrary characteristic it is restricted to subgroups whose index is prime to the residue
 characteristic. This restriction records exactly the range supplied by Kummer theory, without
-asserting the excluded `p`-primary equal-characteristic existence theorem.
+asserting the excluded $`p`-primary equal-characteristic existence theorem.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.LocalNormSubgroups`: open finite-index subgroups of `Kˣ`.
-* `TauCeti.ClassFieldTheory.localClassField`: the abelian layer attached to such a subgroup in
-  characteristic zero.
-* `TauCeti.ClassFieldTheory.localClassFieldCorrespondence`: the order isomorphism between norm
-  subgroups and finite abelian layers in characteristic zero.
-* `TauCeti.ClassFieldTheory.localClassFieldCorrespondencePrimeToResidueCharacteristic`: the
+* {forward}`TauCeti.ClassFieldTheory.LocalNormSubgroups`: open finite-index subgroups of $`K^x`.
+* {forward}`TauCeti.ClassFieldTheory.localClassField`: the abelian layer attached to such a subgroup
+  in characteristic zero.
+* {forward}`TauCeti.ClassFieldTheory.localClassFieldCorrespondence`: the order isomorphism between
+  norm subgroups and finite abelian layers in characteristic zero.
+* {forward}`TauCeti.ClassFieldTheory.localClassFieldCorrespondencePrimeToResidueCharacteristic`: the
   corresponding order isomorphism in the prime-to-residue-characteristic range.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
   §§5–6.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §6.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §6.
 -/
 
 public noncomputable section
@@ -51,9 +54,9 @@ variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 /-! ### Uniqueness -/
 
-/-- For a finite abelian local layer `W` and any finite local layer `V`, inclusion of norm
-subgroups is equivalent to inclusion of the layer subgroups. On fixed fields the latter inclusion
-is reversed. -/
+/-- For a finite abelian local layer {lean}`W` and any finite local layer {lean}`V`, inclusion of
+norm subgroups is equivalent to inclusion of the layer subgroups. On fixed fields the latter
+inclusion is reversed. -/
 theorem localNormSubgroup_le_iff_of_isAbelian
     {V W : OpenNormalSubgroup (AbsoluteGaloisGroup K)} (hW : W.IsAbelianClassFieldLayer) :
     localNormSubgroup K V ≤ localNormSubgroup K W ↔ V ≤ W := by
@@ -61,7 +64,7 @@ theorem localNormSubgroup_le_iff_of_isAbelian
     localGroundOrderIso_localNormSubgroup]
   exact (localClassFormation K).normSubgroup_le_iff_of_isAbelian hW
 
-/-- **Uniqueness of finite abelian local class fields.** Two abelian layers of a
+/-- *Uniqueness of finite abelian local class fields.* Two abelian layers of a
 nonarchimedean local field with the same norm subgroup are equal. The abelianity hypotheses are
 essential: norm limitation identifies the norm subgroup of every layer with that of its maximal
 abelian sublayer. -/
@@ -75,11 +78,11 @@ theorem localClassField_unique
 
 /-! ### The full correspondence in characteristic zero -/
 
-/-- The source of the local class-field correspondence: open subgroups of finite index in `Kˣ`. -/
+/-- The source of the local class-field correspondence: open subgroups of finite index in $`K^x`. -/
 abbrev LocalNormSubgroups (K : Type) [Field K] [TopologicalSpace K] : Type :=
   {N : OpenSubgroup Kˣ // N.toSubgroup.FiniteIndex}
 
-/-- The norm subgroup of a finite layer, bundled as an open finite-index subgroup of `Kˣ`. -/
+/-- The norm subgroup of a finite layer, bundled as an open finite-index subgroup of $`K^x`. -/
 def localNormOpenSubgroup
     (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K]
@@ -88,7 +91,7 @@ def localNormOpenSubgroup
   ⟨⟨localNormSubgroup K V, isOpen_localNormSubgroup K V⟩,
     finiteIndex_localNormSubgroup K V⟩
 
-/-- The subgroup underlying `localNormOpenSubgroup` is the norm subgroup of the layer. -/
+/-- The subgroup underlying {name}`localNormOpenSubgroup` is the norm subgroup of the layer. -/
 @[simp]
 theorem localNormOpenSubgroup_toSubgroup
     (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
@@ -97,7 +100,7 @@ theorem localNormOpenSubgroup_toSubgroup
     (localNormOpenSubgroup K V).val.toSubgroup = localNormSubgroup K V :=
   (rfl)
 
-/-- In characteristic zero, an open finite-index subgroup of `Kˣ` is the norm subgroup of a
+/-- In characteristic zero, an open finite-index subgroup of $`K^x` is the norm subgroup of a
 finite abelian layer. This is the bundled form used to define its class field. -/
 theorem exists_localClassField [CharZero K] (N : LocalNormSubgroups K) :
     ∃ V : OpenNormalSubgroup (AbsoluteGaloisGroup K),
@@ -105,13 +108,13 @@ theorem exists_localClassField [CharZero K] (N : LocalNormSubgroups K) :
   let _ := N.property
   exact localAbelianExistence N.val.toSubgroup
 
-/-- **The local class field attached to `N`.** In characteristic zero this is the unique finite
-abelian layer whose norm subgroup is `N`. -/
+/-- *The local class field attached to {lean}`N`.* In characteristic zero this is the unique finite
+abelian layer whose norm subgroup is {lean}`N`. -/
 def localClassField [CharZero K] (N : LocalNormSubgroups K) :
     AbelianLayer (AbsoluteGaloisGroup K) :=
   ⟨(exists_localClassField N).choose, (exists_localClassField N).choose_spec.1⟩
 
-/-- The norm subgroup of the local class field attached to `N` is `N`. -/
+/-- The norm subgroup of the local class field attached to {lean}`N` is {lean}`N`. -/
 @[simp]
 theorem localClassField_normSubgroup [CharZero K] (N : LocalNormSubgroups K) :
     localNormSubgroup K (localClassField N).val = N.val.toSubgroup :=
@@ -132,9 +135,9 @@ theorem localClassField_orderReversing [CharZero K] (N₁ N₂ : LocalNormSubgro
   (localClassField_le_iff N₁ N₂).trans
     (classField_le_classField_iff K (localClassField N₁).val (localClassField N₂).val).symm
 
-/-- **The local class-field correspondence in characteristic zero.** It identifies open
-finite-index subgroups of `Kˣ` with finite abelian layers. Read through `classField`, it is the
-usual order-reversing correspondence with finite abelian extensions. -/
+/-- *The local class-field correspondence in characteristic zero.* It identifies open finite-index
+subgroups of $`K^x` with finite abelian layers. Read through {name}`classField`, it is the usual
+order-reversing correspondence with finite abelian extensions. -/
 def localClassFieldCorrespondence [CharZero K] :
     LocalNormSubgroups K ≃o AbelianLayer (AbsoluteGaloisGroup K) where
   toFun := localClassField
@@ -149,7 +152,7 @@ def localClassFieldCorrespondence [CharZero K] :
       (localClassField_normSubgroup (localNormOpenSubgroup K V.val))
   map_rel_iff' := fun {N₁ N₂} ↦ (localClassField_le_iff N₁ N₂).symm
 
-/-- The characteristic-zero correspondence sends `N` to its local class field. -/
+/-- The characteristic-zero correspondence sends {lean}`N` to its local class field. -/
 @[simp]
 theorem localClassFieldCorrespondence_apply [CharZero K] (N : LocalNormSubgroups K) :
     localClassFieldCorrespondence N = localClassField N := by
@@ -164,13 +167,13 @@ theorem localClassFieldCorrespondence_symm_apply [CharZero K]
   unfold localClassFieldCorrespondence
   rfl
 
-/-- The Galois group of the class field attached to `N` is canonically `Kˣ/N`. -/
+/-- The Galois group of the class field attached to {lean}`N` is canonically $`K^x/N`. -/
 def localClassFieldGaloisEquiv [CharZero K] (N : LocalNormSubgroups K) :
     Kˣ ⧸ N.val.toSubgroup ≃* (ofOpenNormal (localClassField N).val).Gal :=
   (QuotientGroup.quotientMulEquivOfEq (localClassField_normSubgroup N).symm).trans
     (localAbelianGaloisEquiv K (localClassField N).property)
 
-/-- `localClassFieldGaloisEquiv` sends the class of `x` to its Artin symbol. -/
+/-- {name}`localClassFieldGaloisEquiv` sends the class of {lean}`x` to its Artin symbol. -/
 @[simp]
 theorem localClassFieldGaloisEquiv_mk [CharZero K] (N : LocalNormSubgroups K) (x : Kˣ) :
     localClassFieldGaloisEquiv N (QuotientGroup.mk x) =
@@ -178,7 +181,7 @@ theorem localClassFieldGaloisEquiv_mk [CharZero K] (N : LocalNormSubgroups K) (x
   rw [localClassFieldGaloisEquiv, MulEquiv.trans_apply,
     QuotientGroup.quotientMulEquivOfEq_mk, localAbelianGaloisEquiv_mk]
 
-/-- The index of `N` is the degree of its local class field. -/
+/-- The index of {lean}`N` is the degree of its local class field. -/
 theorem localClassField_index [CharZero K] (N : LocalNormSubgroups K) :
     N.val.toSubgroup.index = (ofOpenNormal (localClassField N).val).degree := by
   rw [← index_localNormSubgroup (K := K) (localClassField N).property,
@@ -186,12 +189,12 @@ theorem localClassField_index [CharZero K] (N : LocalNormSubgroups K) :
 
 /-! ### The prime-to-residue-characteristic correspondence -/
 
-/-- Open finite-index subgroups of `Kˣ` whose index is prime to `p`. -/
+/-- Open finite-index subgroups of $`K^x` whose index is prime to {lean}`p`. -/
 abbrev LocalNormSubgroupsPrimeTo
     (K : Type) [Field K] [TopologicalSpace K] (p : ℕ) : Type :=
   {N : LocalNormSubgroups K // N.val.toSubgroup.index.Coprime p}
 
-/-- Finite abelian layers whose degree is prime to `p`. -/
+/-- Finite abelian layers whose degree is prime to {lean}`p`. -/
 abbrev AbelianLayerPrimeTo
     (K : Type) [Field K] (p : ℕ) : Type :=
   {V : AbelianLayer (AbsoluteGaloisGroup K) // (ofOpenNormal V.val).degree.Coprime p}
@@ -207,13 +210,13 @@ theorem exists_localClassField_primeToResidueCharacteristic
   rw [← index_localNormSubgroup (K := K) hV, hN]
   exact N.property
 
-/-- The local class field attached to a prime-to-`p` norm subgroup. -/
+/-- The local class field attached to a prime-to-{lean}`p` norm subgroup. -/
 def localClassFieldPrimeToResidueCharacteristic
     (p : ℕ) [CharP 𝓀[K] p] (N : LocalNormSubgroupsPrimeTo K p) :
     AbelianLayerPrimeTo K p :=
   (exists_localClassField_primeToResidueCharacteristic p N).choose
 
-/-- The prime-to-`p` local class field has the prescribed norm subgroup. -/
+/-- The prime-to-{lean}`p` local class field has the prescribed norm subgroup. -/
 @[simp]
 theorem localClassFieldPrimeToResidueCharacteristic_normSubgroup
     (p : ℕ) [CharP 𝓀[K] p] (N : LocalNormSubgroupsPrimeTo K p) :
@@ -221,7 +224,7 @@ theorem localClassFieldPrimeToResidueCharacteristic_normSubgroup
       N.val.val.toSubgroup :=
   (exists_localClassField_primeToResidueCharacteristic p N).choose_spec
 
-/-- The prime-to-`p` local class-field assignment preserves the subgroup order. -/
+/-- The prime-to-{lean}`p` local class-field assignment preserves the subgroup order. -/
 theorem localClassFieldPrimeToResidueCharacteristic_le_iff
     (p : ℕ) [CharP 𝓀[K] p]
     (N₁ N₂ : LocalNormSubgroupsPrimeTo K p) :
@@ -234,7 +237,7 @@ theorem localClassFieldPrimeToResidueCharacteristic_le_iff
     localClassFieldPrimeToResidueCharacteristic_normSubgroup]
   rfl
 
-/-- **The prime-to-residue-characteristic local class-field correspondence.** This is the full
+/-- *The prime-to-residue-characteristic local class-field correspondence.* This is the full
 range available in equal characteristic without Artin–Schreier–Witt theory. -/
 def localClassFieldCorrespondencePrimeToResidueCharacteristic
     (p : ℕ) [CharP 𝓀[K] p] :
@@ -260,7 +263,7 @@ def localClassFieldCorrespondencePrimeToResidueCharacteristic
   map_rel_iff' := fun {N₁ N₂} ↦
     (localClassFieldPrimeToResidueCharacteristic_le_iff p N₁ N₂).symm
 
-/-- The prime-to-residue-characteristic correspondence sends `N` to its local class field. -/
+/-- The prime-to-residue-characteristic correspondence sends {lean}`N` to its local class field. -/
 @[simp]
 theorem localClassFieldCorrespondencePrimeToResidueCharacteristic_apply
     (p : ℕ) [CharP 𝓀[K] p] (N : LocalNormSubgroupsPrimeTo K p) :

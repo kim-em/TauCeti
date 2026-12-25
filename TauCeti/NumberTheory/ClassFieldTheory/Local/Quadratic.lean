@@ -7,36 +7,44 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.CyclicClass
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.Reciprocity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Artin map of a quadratic extension
 
-Let `K` be a nonarchimedean local field and `L/K` a quadratic extension, with nontrivial
-automorphism `τ`. Its Galois group has two elements and is abelian, and the local Artin map
-`localArtinMap K L ι : Kˣ → Gal(L/K)ᵃᵇ` is surjective with kernel the norm group `N_{L/K}(Lˣ)`.
-Hence the Artin symbol of `a ∈ Kˣ` is trivial when `a` is a norm from `L` and is `τ` otherwise
-(`localArtinMap_quadratic_eq_nontrivial_iff_not_norm`): the smallest nontrivial instance of the
-norm-kernel theorem.
+Let $`K` be a nonarchimedean local field and $`L/K` a quadratic extension, with nontrivial
+automorphism $`\tau`. Its Galois group has two elements and is abelian, and the local Artin map
+$`\operatorname{localArtinMap}(K, L, \iota) : K^\times \to \operatorname{Gal}(L/K)^{ab}` is
+surjective with kernel the norm group $`N_{L/K}(L^x)`. Hence the Artin symbol of $`a \in K^x` is
+trivial when $`a` is a norm from $`L` and is $`\tau` otherwise
+({forward (full := TauCeti.ClassFieldTheory.localArtinMap_quadratic_eq_nontrivial_iff_not_norm)}`localArtinMap_quadratic_eq_nontrivial_iff_not_norm`):
+the smallest nontrivial instance of the norm-kernel theorem.
 
-For `L = K(s)` with `s² = d`, the symbol–norm criterion `localSymbol_eq_zero_iff_mem_normGroup`
-says that `a` is a norm from `L` exactly when the local symbol `(a, d)`, along the pairing
-`kummerCupPairing ζ hζ` of the primitive square root of unity `ζ = -1`, vanishes. Combining the
-two, the Artin symbol of `a` is `τ` exactly when `(a, d) = 1` in `ZMod 2`, that is, when the
-quadratic Hilbert symbol `(a, d)_K` is `-1` (`localArtinMap_quadratic_eq_hilbertSymbol`). This
-ties the Artin map of the local class formation to the cohomological Hilbert symbol.
+For $`L = K(s)` with $`s^2 = d`, the symbol–norm criterion
+{name (full := TauCeti.ClassFieldTheory.localSymbol_eq_zero_iff_mem_normGroup)}`localSymbol_eq_zero_iff_mem_normGroup`
+says that $`a` is a norm from $`L` exactly when the local symbol $`(a, d)`, along the pairing
+$`\operatorname{kummerCupPairing}(\zeta, h\zeta)` of the primitive square root of unity
+$`\zeta = -1`, vanishes. Combining the two, the Artin symbol of $`a` is $`\tau` exactly when
+$`(a, d) = 1` in {lean}`ZMod 2`, that is, when the quadratic Hilbert symbol $`(a, d)_K` is $`-1`
+({forward (full := TauCeti.ClassFieldTheory.localArtinMap_quadratic_eq_hilbertSymbol)}`localArtinMap_quadratic_eq_hilbertSymbol`).
+This ties the Artin map of the local class formation to the cohomological Hilbert symbol.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.localArtinMap_quadratic_eq_nontrivial_iff_not_norm`: in a quadratic
-  extension the Artin symbol of `a` is the nontrivial automorphism exactly when `a` is not a norm.
-* `TauCeti.ClassFieldTheory.localArtinMap_quadratic_eq_hilbertSymbol`: for `L = K(√d)` the Artin
-  symbol of `a` is the nontrivial automorphism exactly when the local symbol `(a, d)` is `1`.
+* {forward}`TauCeti.ClassFieldTheory.localArtinMap_quadratic_eq_nontrivial_iff_not_norm`: in a
+  quadratic extension the Artin symbol of $`a` is the nontrivial automorphism exactly when $`a` is
+  not a norm.
+* {forward}`TauCeti.ClassFieldTheory.localArtinMap_quadratic_eq_hilbertSymbol`: for
+  $`L = K(\sqrt{d})` the Artin symbol of $`a` is the nontrivial automorphism exactly when the local
+  symbol $`(a, d)` is $`1`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
   §§1–2.
-* J. S. Milne, *Class Field Theory*, Chapter III, §4.
+* J. S. Milne, _Class Field Theory_, Chapter III, §4.
 -/
 
 public section
@@ -50,10 +58,10 @@ open _root_.IntermediateField Module
 variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- **The quadratic test of local reciprocity.** Let `L/K` be a quadratic Galois extension of a
-nonarchimedean local field and `τ` its nontrivial automorphism. Then the local Artin symbol of
-`a ∈ Kˣ` is `τ` exactly when `a` is not a norm from `L`; otherwise it is trivial
-(`localArtinMap_eq_zero_iff`). -/
+/-- *The quadratic test of local reciprocity.* Let $`L/K` be a quadratic Galois extension of a
+nonarchimedean local field and {lean}`τ` its nontrivial automorphism. Then the local Artin symbol of
+$`a \in K^x` is {lean}`τ` exactly when {lean}`a` is not a norm from {lean}`L`; otherwise it is
+trivial ({name}`localArtinMap_eq_zero_iff`). -/
 theorem localArtinMap_quadratic_eq_nontrivial_iff_not_norm (L : Type*) [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsGalois K L] (ι : L →ₐ[K] SeparableClosure K)
     (hdegree : finrank K L = 2) {τ : Gal(L/K)} (hτ : τ ≠ 1) (a : Kˣ) :
@@ -77,13 +85,14 @@ theorem localArtinMap_quadratic_eq_nontrivial_iff_not_norm (L : Type*) [Field L]
   rw [heq, hone]
   exact ⟨fun h ↦ h ▸ hτ, hστ⟩
 
-/-- **The quadratic test against the local symbol.** Let `L = K(s)` with `s² = d`, Galois over
-the nonarchimedean local field `K`, and let `τ` be a nontrivial automorphism of `L/K`, so that
-`L/K` is quadratic and `τ s = -s`. Then the local Artin symbol of `a ∈ Kˣ` is `τ` exactly when
-the local symbol `(a, d)` along `kummerCupPairing ζ hζ`, for the primitive square root of unity
-`ζ = -1`, is `1`: classically, when the quadratic Hilbert symbol `(a, d)_K` is `-1`. The
-identification `tr : H²(G_K, μ₂) ≃+ ZMod 2` is arbitrary, and the Kummer classes use the
-invertibility of `2` in `K` supplied by `ζ`. -/
+/-- *The quadratic test against the local symbol.* Let $`L = K(s)` with $`s^2 = d`, Galois over the
+nonarchimedean local field {lean}`K`, and let {lean}`τ` be a nontrivial automorphism of $`L/K`, so
+that $`L/K` is quadratic and {lean}`τ s = -s`. Then the local Artin symbol of $`a \in K^x` is
+{lean}`τ` exactly when the local symbol $`(a, d)` along {lean}`kummerCupPairing ζ hζ`, for the
+primitive square root of unity $`\zeta = -1`, is $`1`: classically, when the quadratic Hilbert
+symbol $`(a, d)_K` is $`-1`. The identification
+$`\operatorname{tr} : H^2(G_K, \mu_2) \simeq_{+} \operatorname{ZMod}(2)` is arbitrary, and the
+Kummer classes use the invertibility of $`2` in {lean}`K` supplied by {lean}`ζ`. -/
 theorem localArtinMap_quadratic_eq_hilbertSymbol {L : Type} [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsGalois K L] (ι : L →ₐ[K] SeparableClosure K) {ζ : K}
     (hζ : IsPrimitiveRoot ζ 2) (tr : continuousCohomology 2 (muNRep 2 K) ≃+ ZMod 2) {d : Kˣ}

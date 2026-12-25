@@ -7,34 +7,41 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.GaloisMaps
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Corestriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction between finite normal layers
 
-For a restriction of layers `K/E` inside `K/F`, corestriction carries
-`Hⁿ(Gal(K/E), A^V)` to `Hⁿ(Gal(K/F), A^V)`. The smaller Galois group is identified with the
-image of its inclusion into the larger one, and the coefficient identification `repIso`
-then transports the generic group-cohomology corestriction to the layer cohomology groups.
+For a restriction of layers $`K/E` inside $`K/F`, corestriction carries
+$`H^n(\operatorname{Gal}(K/E), A^V)` to $`H^n(\operatorname{Gal}(K/F), A^V)`. The smaller Galois
+group is identified with the image of its inclusion into the larger one, and the coefficient
+identification {forward}`TauCeti.ClassFieldTheory.LayerRestriction.repIso` then transports the
+generic group-cohomology corestriction to the layer cohomology groups.
 
 The comparison with subgroup restriction is explicit. It gives the normalization
-`cor ∘ res = [E : F]`, with precisely the relative degree of the restriction of layers.
-This is the normalization used to compare invariants and fundamental classes under
-corestriction.
+$`\operatorname{cor} \circ \operatorname{res} = [E : F]`, with precisely the relative degree of the
+restriction of layers. This is the normalization used to compare invariants and fundamental classes
+under corestriction.
 
-Along a tower `F ⊆ E ⊆ E' ⊆ K`, corestricting from `K/E'` to `K/E` and then to `K/F` is
-corestricting from `K/E'` to `K/F` (`cohomologyCor_trans`). This is the transitivity of
-group-cohomology corestriction, `TauCeti.groupCohomology.corestriction_trans`, read through the
-coefficient identifications `repIso`.
+Along a tower $`F \subseteq E \subseteq E' \subseteq K`, corestricting from $`K/E'` to $`K/E` and
+then to $`K/F` is corestricting from $`K/E'` to $`K/F`
+({forward (full := TauCeti.ClassFieldTheory.LayerRestriction.cohomologyCor_trans)}`cohomologyCor_trans`).
+This is the transitivity of group-cohomology corestriction,
+{name}`TauCeti.groupCohomology.corestriction_trans`, read through the coefficient identifications
+{forward}`TauCeti.ClassFieldTheory.LayerRestriction.repIso`.
 
-For the restriction of a layer to the layer of its whole Galois group, the relative degree is `1`,
+For the restriction of a layer to the layer of its whole Galois group, the relative degree is $`1`,
 so restriction is injective on cohomology
-(`NormalLayer.cohomologyRes_subgroupRestriction_top_injective`); a class whose restriction
-generates the cohomology of that layer therefore generates the cohomology of the original layer.
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.cohomologyRes_subgroupRestriction_top_injective)}`NormalLayer.cohomologyRes_subgroupRestriction_top_injective`);
+a class whose restriction generates the cohomology of that layer therefore generates the cohomology
+of the original layer.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§2–4.
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§2–4.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9.
 -/
 
 public noncomputable section
@@ -47,7 +54,7 @@ variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Compa
   [TotallyDisconnectedSpace G] {small big : NormalLayer G}
 
 /-- Cohomology of the smaller layer, identified with cohomology of the image of its Galois
-group in the larger layer. The coefficient identification is `repIso`. -/
+group in the larger layer. The coefficient identification is {name}`repIso`. -/
 def cohomologyRangeIso (T : LayerRestriction small big) (F : Formation G) (n : ℕ) :
     small.H F n ≅
       groupCohomology (Rep.res T.galHom.range.subtype (big.rep F)) n :=
@@ -61,7 +68,7 @@ def cohomologyRangeIso (T : LayerRestriction small big) (F : Formation G) (n : �
       exact Rep.hom_comm_apply (T.repIso F).hom g x) n
 
 /-- The range comparison is the canonical change-of-group isomorphism, with the
-coefficient equivalence underlying `repIso`. -/
+coefficient equivalence underlying {name}`repIso`. -/
 theorem cohomologyRangeIso_def (T : LayerRestriction small big) (F : Formation G) (n : ℕ) :
     T.cohomologyRangeIso F n =
       groupCohomology.mapIso (B := small.rep F)
@@ -90,7 +97,7 @@ theorem map_subtype_comp_cohomologyRangeIso_inv (T : LayerRestriction small big)
     rfl
 
 /-- Corestriction between the cohomology groups of finite normal layers. This is subgroup
-corestriction transported along the inclusion of Galois groups and `repIso`. -/
+corestriction transported along the inclusion of Galois groups and {name}`repIso`. -/
 def cohomologyCor (T : LayerRestriction small big) (F : Formation G) (n : ℕ) :
     small.H F n ⟶ big.H F n :=
   (T.cohomologyRangeIso F n).hom ≫
@@ -111,7 +118,7 @@ theorem cohomologyRangeIso_inv_comp_cohomologyCor (T : LayerRestriction small bi
   simp [cohomologyCor]
 
 /-- Corestriction after restriction multiplies every cohomology class by the relative
-degree `[E : F]`. -/
+degree $`[E : F]`. -/
 @[reassoc, elementwise]
 theorem cohomologyCor_cohomologyRes (T : LayerRestriction small big)
     (F : Formation G) (n : ℕ) :
@@ -129,8 +136,8 @@ theorem cohomologyCor_self {L : NormalLayer G} (T : LayerRestriction L L)
 
 variable {a b c : NormalLayer G}
 
-/-- **Corestriction of cohomology is functorial along a tower of restrictions.** Corestricting
-from `K/E'` to `K/E` and then to `K/F` is corestricting from `K/E'` to `K/F`. -/
+/-- *Corestriction of cohomology is functorial along a tower of restrictions.* Corestricting
+from $`K/E'` to $`K/E` and then to $`K/F` is corestricting from $`K/E'` to $`K/F`. -/
 theorem cohomologyCor_trans (T : LayerRestriction a b) (T' : LayerRestriction b c)
     (F : Formation G) (n : ℕ) :
     (T.trans T').cohomologyCor F n = T.cohomologyCor F n ≫ T'.cohomologyCor F n := by
@@ -179,7 +186,7 @@ variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Compa
   [TotallyDisconnectedSpace G] (L : NormalLayer G) (F : Formation G)
 
 /-- Restriction to the layer of the whole Galois group is injective on cohomology: corestriction
-splits it, the relative degree being `1`. -/
+splits it, the relative degree being $`1`. -/
 theorem cohomologyRes_subgroupRestriction_top_injective (n : ℕ) :
     Function.Injective ((L.subgroupRestriction ⊤).cohomologyRes F n) := by
   intro x y hxy
@@ -187,8 +194,8 @@ theorem cohomologyRes_subgroupRestriction_top_injective (n : ℕ) :
   simpa [LayerRestriction.cohomologyCor_cohomologyRes_apply,
     relativeDegree_subgroupRestriction] using h
 
-/-- If the restriction of `u` to the layer of the whole Galois group generates the cohomology of
-that layer, then `u` generates the cohomology of `L`. -/
+/-- If the restriction of {lean}`u` to the layer of the whole Galois group generates the cohomology
+of that layer, then {lean}`u` generates the cohomology of {lean}`L`. -/
 theorem exists_zsmul_eq_of_cohomologyRes_subgroupRestriction_top {n : ℕ} (u : L.H F n)
     (hgen : ∀ x : (L.subgroupLayer ⊤).H F n,
       ∃ m : ℤ, x = m • (L.subgroupRestriction ⊤).cohomologyRes F n u)

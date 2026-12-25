@@ -8,43 +8,53 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Theorem
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Functoriality
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Restriction.Abelianization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation and the Tate isomorphism of a class formation
 
-An element `g` of the ambient group carries a finite normal layer `V ◁ U` to its conjugate
-`gVg⁻¹ ◁ gUg⁻¹` (`NormalLayer.conjugate`), with an isomorphism of Galois groups
-(`NormalLayer.conjugateGalEquiv`) and the action of `g` on the coefficient modules. Conjugation of
-Tate cohomology with formation coefficients is `NormalLayer.conjugateTateIso`. This file adds the
-same conjugation on Tate cohomology with trivial integral coefficients
-(`NormalLayer.conjugateTrivialTateIso`), which in degree `-2` is the induced isomorphism of
-abelianized Galois groups, and proves that cup product with a degree-two class is equivariant:
-conjugating `x ∪ u` gives the cup product of the conjugates (`cupClass_conj`).
+An element $`g` of the ambient group carries a finite normal layer $`V \triangleleft U` to its
+conjugate $`gVg^{-1} \triangleleft gUg^{-1}`
+({name (full := TauCeti.ClassFieldTheory.NormalLayer.conjugate)}`NormalLayer.conjugate`), with an
+isomorphism of Galois groups
+({name (full := TauCeti.ClassFieldTheory.NormalLayer.conjugateGalEquiv)}`NormalLayer.conjugateGalEquiv`)
+and the action of $`g` on the coefficient modules. Conjugation of Tate cohomology with formation
+coefficients is
+{name (full := TauCeti.ClassFieldTheory.NormalLayer.conjugateTateIso)}`NormalLayer.conjugateTateIso`.
+This file adds the same conjugation on Tate cohomology with trivial integral coefficients
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.conjugateTrivialTateIso)}`NormalLayer.conjugateTrivialTateIso`),
+which in degree $`-2` is the induced isomorphism of abelianized Galois groups, and proves that cup
+product with a degree-two class is equivariant: conjugating $`x \cup u` gives the cup product of the
+conjugates ({forward (full := TauCeti.ClassFieldTheory.cupClass_conj)}`cupClass_conj`).
 
 Since conjugation carries the fundamental class of a layer of a class formation to the fundamental
-class of the conjugate layer (`ClassFormation.fundamentalClass_conj`), Tate's isomorphism
-`H^r(U/V, ℤ) ≃ H^{r+2}(U/V, A^V)` commutes with conjugation in every degree
-(`ClassFormation.tateIso_conj`). In degree `-2` this is the conjugation compatibility of the Artin
-map.
+class of the conjugate layer
+({name (full := TauCeti.ClassFieldTheory.ClassFormation.fundamentalClass_conj)}`ClassFormation.fundamentalClass_conj`),
+Tate's isomorphism $`H^r(U/V, \mathbb{Z}) \simeq H^{r+2}(U/V, A^V)` commutes with conjugation in
+every degree
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.tateIso_conj)}`ClassFormation.tateIso_conj`).
+In degree $`-2` this is the conjugation compatibility of the Artin map.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.NormalLayer.conjugateTrivialTateIso`: conjugation on Tate cohomology of
-  a layer with trivial integral coefficients.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateTrivialTateIso`: conjugation on Tate
+  cohomology of a layer with trivial integral coefficients.
 
 ## Main statements
 
-* `NormalLayer.tateHMinusTwoEquivAbelianization_conjugateTrivialTateIso_apply`: in degree `-2`,
-  conjugation is the induced isomorphism of abelianized Galois groups.
-* `TauCeti.ClassFieldTheory.cupClass_conj`: cup product with a degree-two class commutes with
-  conjugation.
-* `TauCeti.ClassFieldTheory.ClassFormation.tateIso_conj`: Tate's isomorphism of a class formation
-  commutes with conjugation.
+* {forward (full := TauCeti.ClassFieldTheory.NormalLayer.tateHMinusTwoEquivAbelianization_conjugateTrivialTateIso_apply)}`NormalLayer.tateHMinusTwoEquivAbelianization_conjugateTrivialTateIso_apply`:
+  in degree $`-2`, conjugation is the induced isomorphism of abelianized Galois groups.
+* {forward}`TauCeti.ClassFieldTheory.cupClass_conj`: cup product with a degree-two class commutes
+  with conjugation.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.tateIso_conj`: Tate's isomorphism of a class
+  formation commutes with conjugation.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §4.
-* J.-P. Serre, *Local Fields*, Chapter XI, §3.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §4.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3.
 -/
 
 public noncomputable section
@@ -60,15 +70,16 @@ namespace NormalLayer
 
 variable (L : NormalLayer G) (F : Formation G) (g : G)
 
-/-- **Conjugation on Tate cohomology with trivial integral coefficients**: the isomorphism
-`H^r(U/V, ℤ) ≅ H^r(gUg⁻¹/gVg⁻¹, ℤ)` induced by the isomorphism of Galois groups. -/
+/-- *Conjugation on Tate cohomology with trivial integral coefficients*: the isomorphism
+$`H^r(U/V, \mathbb{Z}) \cong H^r(gUg^{-1}/gVg^{-1}, \mathbb{Z})` induced by the isomorphism of
+Galois groups. -/
 def conjugateTrivialTateIso (r : ℤ) : L.TrivialTateH r ≅ (L.conjugate g).TrivialTateH r :=
   TateCohomology.mapIso (L.conjugateGalEquiv g) (LinearEquiv.refl ℤ ℤ)
     (fun γ ↦ LinearMap.ext ((Rep.isIntertwiningMap_trivial ℤ
         (L.conjugateGalEquiv g : L.Gal →* (L.conjugate g).Gal)).isIntertwining γ)) r
 
 /-- Conjugation with trivial integral coefficients is the Tate map of the compatible pair formed by
-the isomorphism of Galois groups and the identity of `ℤ`. -/
+the isomorphism of Galois groups and the identity of $`\mathbb{Z}`. -/
 theorem conjugateTrivialTateIso_hom (r : ℤ) :
     (L.conjugateTrivialTateIso g r).hom =
       TateCohomology.map (L.conjugateGalEquiv g) (Rep.isIntertwiningMap_trivial ℤ
@@ -88,8 +99,8 @@ private theorem map_eq_conjugateTrivialTateIso_hom {L' : NormalLayer G}
     (hφ.trans (Representation.IsIntertwiningMap.toRes_hom_toLinearMap (Rep.isIntertwiningMap_trivial
       ℤ (L.conjugateGalEquiv g : L.Gal →* (L.conjugate g).Gal))).symm) r
 
-/-- Conjugation by `1` is the identity on Tate cohomology with trivial integral coefficients,
-up to transport along `conjugate_one`. -/
+/-- Conjugation by $`1` is the identity on Tate cohomology with trivial integral coefficients,
+up to transport along {name}`conjugate_one`. -/
 theorem conjugateTrivialTateIso_one (r : ℤ) :
     L.conjugateTrivialTateIso 1 r = eqToIso (by rw [conjugate_one]) := by
   refine Iso.ext ?_
@@ -98,8 +109,8 @@ theorem conjugateTrivialTateIso_one (r : ℤ) :
   rw [TateCohomology.map_id] at key
   simpa using (comp_eqToHom_iff _ _ _).1 key.symm
 
-/-- Conjugation by `h` and then by `g` on Tate cohomology with trivial integral coefficients
-is conjugation by `g * h`, up to transport along `conjugate_conjugate`. -/
+/-- Conjugation by {lean}`h` and then by {lean}`g` on Tate cohomology with trivial integral
+coefficients is conjugation by $`g \cdot h`, up to transport along {name}`conjugate_conjugate`. -/
 theorem conjugateTrivialTateIso_trans_conjugateTrivialTateIso (g h : G) (r : ℤ) :
     L.conjugateTrivialTateIso h r ≪≫ (L.conjugate h).conjugateTrivialTateIso g r =
       L.conjugateTrivialTateIso (g * h) r ≪≫ eqToIso (by rw [conjugate_conjugate]) := by
@@ -115,9 +126,9 @@ theorem conjugateTrivialTateIso_trans_conjugateTrivialTateIso (g h : G) (r : ℤ
     (L.conjugateGalEquiv_trans_conjugateGalEquiv g h) _
     (Representation.IsIntertwiningMap.toRes_hom_toLinearMap _) r
 
-/-- **In degree `-2`, conjugation is conjugation of abelianized Galois groups**: under the
-identifications `H^{-2}(U/V, ℤ) ≃ (U/V)^ab`, it is the isomorphism induced by
-`conjugateGalEquiv`. -/
+/-- *In degree $`-2`, conjugation is conjugation of abelianized Galois groups*: under the
+identifications $`H^{-2}(U/V, \mathbb{Z}) \simeq (U/V)^{\mathrm{ab}}`, it is the isomorphism induced
+by {name}`conjugateGalEquiv`. -/
 @[simp]
 theorem tateHMinusTwoEquivAbelianization_conjugateTrivialTateIso_apply
     (x : L.TrivialTateH (-2)) :
@@ -130,8 +141,9 @@ theorem tateHMinusTwoEquivAbelianization_conjugateTrivialTateIso_apply
 
 end NormalLayer
 
-/-- **Cup product with a degree-two class commutes with conjugation**: conjugating `x ∪ u` by `g`
-gives the cup product of the conjugate of `x` with the conjugate of `u`, in every degree. -/
+/-- *Cup product with a degree-two class commutes with conjugation*: conjugating $`x \cup u` by
+{lean}`g` gives the cup product of the conjugate of {lean}`x` with the conjugate of {lean}`u`, in
+every degree. -/
 @[simp]
 theorem cupClass_conj (F : Formation G) (L : NormalLayer G) (g : G) (u : L.H F 2) (r : ℤ)
     (x : L.TrivialTateH r) :
@@ -153,9 +165,9 @@ namespace ClassFormation
 
 variable {F : Formation G}
 
-/-- **Tate's isomorphism of a class formation commutes with conjugation**: conjugating
-`x ∪ u_{U/V}` by `g` gives the cup product of the conjugate of `x` with the fundamental class of
-the conjugate layer. -/
+/-- *Tate's isomorphism of a class formation commutes with conjugation*: conjugating
+$`x \cup u_{U/V}` by {lean}`g` gives the cup product of the conjugate of {lean}`x` with the
+fundamental class of the conjugate layer. -/
 theorem tateIso_conj (cf : ClassFormation F) (L : NormalLayer G) (g : G) (r : ℤ)
     (x : L.TrivialTateH r) :
     (L.conjugateTateIso F g (r + 2)).hom (cf.tateIso L r x) =

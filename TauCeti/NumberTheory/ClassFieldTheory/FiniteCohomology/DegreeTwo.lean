@@ -8,35 +8,42 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.FiniteCohomology.Basic
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Invariant
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of local Galois cohomology through degree two
 
-For a nonarchimedean local field `F`, every finite smooth discrete Galois module killed by an
-integer invertible in `F` has finite cohomology in degrees zero, one and two. In particular this
+For a nonarchimedean local field $`F`, every finite smooth discrete Galois module killed by an
+integer invertible in $`F` has finite cohomology in degrees zero, one and two. In particular this
 includes every nonzero exponent over a field of characteristic zero, even an exponent divisible
 by the residue characteristic.
 
 The degree-two arithmetic input is the local Brauer invariant: Kummer theory embeds
-`H²(G_F, μₙ)` in `Br F`, and its invariant lies in the finite `n`-torsion subgroup of `ℚ/ℤ`.
-Over a finite extension containing the roots of unity, every trivial module of prime order
-is a roots-of-unity module. The open-normal-subgroup finiteness theorem then uses Shapiro and
-coinduction to pass to arbitrary finite coefficients. This does not require a filtration by
-trivial modules for the original Galois action.
+$`H^2(G_F, \mu_n)` in $`\operatorname{Br} F`, and its invariant lies in the finite $`n`-torsion
+subgroup of $`\mathbb{Q}/\mathbb{Z}`. Over a finite extension containing the roots of unity, every
+trivial module of prime order is a roots-of-unity module. The open-normal-subgroup finiteness
+theorem then uses Shapiro and coinduction to pass to arbitrary finite coefficients. This does not
+require a filtration by trivial modules for the original Galois action.
 
-The construction uses `h2MuToBr`, `invMap`, and
-`ContinuousCohomology.finite_continuousCohomology_of_isOpen_of_normal_of_prime`.
+The construction uses {forward_lean (ns := TauCeti.ClassFieldTheory)}`h2MuToBr`,
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`invMap`, and
+{name (full := TauCeti.ContinuousCohomology.finite_continuousCohomology_of_isOpen_of_normal_of_prime)}`ContinuousCohomology.finite_continuousCohomology_of_isOpen_of_normal_of_prime`.
 
 ## Main results
 
-* `finite_continuousCohomology_muNRep_two`: finiteness with roots-of-unity coefficients.
-* `finite_H2_of_isPrimitiveRoot_of_natCard_dvd`: finiteness for cyclic trivial coefficients.
-* `finite_H`: finiteness with arbitrary finite smooth discrete coefficients through degree two.
+* {forward (full := TauCeti.ClassFieldTheory.finite_continuousCohomology_muNRep_two)}`finite_continuousCohomology_muNRep_two`:
+  finiteness with roots-of-unity coefficients.
+* {forward (full := TauCeti.ClassFieldTheory.finite_H2_of_isPrimitiveRoot_of_natCard_dvd)}`finite_H2_of_isPrimitiveRoot_of_natCard_dvd`:
+  finiteness for cyclic trivial coefficients.
+* {forward (full := TauCeti.ClassFieldTheory.finite_H)}`finite_H`: finiteness with arbitrary finite
+  smooth discrete coefficients through degree two.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Chapter II, §5.2, Proposition 14.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter VII, §1,
+* J.-P. Serre, _Galois Cohomology_, Chapter II, §5.2, Proposition 14.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter VII, §1,
   and (6.2.1) for the Kummer sequence.
 -/
 
@@ -64,10 +71,10 @@ theorem finite_continuousCohomology_muNRep_two (hn : IsUnit (n : F)) :
   exact Finite.of_injective f fun x y h => h2MuToBr_injective n F hn
     ((invMap F).injective (congrArg Subtype.val h))
 
-/-- Degree-two cohomology of a cyclic trivial module of order dividing `n` is finite over a local
-field containing a primitive `n`th root of unity. The group may be any topological copy of `G_F`.
-Continuity of the action, needed to state `H²(H, M)`, holds automatically because the action is
-trivial; the final argument defaults to that proof, so callers never need to supply it. -/
+/-- Degree-two cohomology of a cyclic trivial module of order dividing {lean}`n` is finite over a
+local field containing a primitive {lean}`n`th root of unity. The group may be any topological copy
+of $`G_F`. Continuity of the action, needed to state $`H^2(H, M)`, holds automatically because the
+action is trivial; the final argument defaults to that proof, so callers never need to supply it. -/
 theorem finite_H2_of_isPrimitiveRoot_of_natCard_dvd [NeZero n] {ζ : F}
     (hζ : IsPrimitiveRoot ζ n) {H : Type} [Group H] [TopologicalSpace H] [ContinuousMul H]
     (φ : AbsoluteGaloisGroup F ≃ₜ* H) (M : Type) [AddCommGroup M]

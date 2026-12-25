@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Cup
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.TrivialInt
 
+set_option doc.verso true
+
 /-!
 # The degree-zero case of the Tate isomorphism
 
@@ -17,7 +19,7 @@ generates second cohomology and that group has the order of the Galois group, th
 cup-product map is an isomorphism. In a class formation these conditions hold for the
 fundamental class. This is the degree-zero input to Tate's cup-product criterion.
 
-The cup-product normalization follows Artin and Tate, *Class Field Theory*,
+The cup-product normalization follows Artin and Tate, _Class Field Theory_,
 Preliminaries §2 and Chapter XIV §4.
 -/
 
@@ -31,7 +33,7 @@ variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Compa
   [TotallyDisconnectedSpace G]
 
 /-- At degree zero, the class-formation cup map is the generic cup map with trivial integral
-coefficients. The target degrees `0 + 2` and `2` agree by normalization. -/
+coefficients. The target degrees $`0 + 2` and $`2` agree by normalization. -/
 theorem cupClass_degree_zero_eq_cupTrivialInt (F : Formation G) (L : NormalLayer G)
     (u : L.H F 2) :
     cupClass F L u 0 =
@@ -40,8 +42,8 @@ theorem cupClass_degree_zero_eq_cupTrivialInt (F : Formation G) (L : NormalLayer
   rw [cupClass_apply, TauCeti.TateCohomology.cupTrivialInt_apply]
   rfl
 
-/-- In degree zero, cup product with `u` sends the canonical trivial-coefficient class of `1`
-to `u` in Tate degree two. This fixes the orientation of the degree-zero Tate isomorphism. -/
+/-- In degree zero, cup product with {lean}`u` sends the canonical trivial-coefficient class of $`1`
+to {lean}`u` in Tate degree two. This fixes the orientation of the degree-zero Tate isomorphism. -/
 @[simp]
 theorem cupClass_trivialOne (F : Formation G) (L : NormalLayer G) (u : L.H F 2) :
     cupClass F L u 0 (TauCeti.TateCohomology.trivialOne (k := ℤ) (G := L.Gal) ℤ) =
@@ -51,7 +53,7 @@ theorem cupClass_trivialOne (F : Formation G) (L : NormalLayer G) (u : L.H F 2) 
     (L.rep F) ((L.tateHIsoH F 2).inv u)
 
 /-- Degree-zero case of Tate's cup-product criterion: if a degree-two class generates
-`H²(U/V, A^V)` and this group has order `[U : V]`, cupping with it is an equivalence from
+$`H^2(U/V, A^V)` and this group has order $`[U : V]`, cupping with it is an equivalence from
 degree-zero Tate cohomology with trivial integral coefficients to Tate degree two. -/
 theorem cupClass_degree_zero_bijective (F : Formation G) (L : NormalLayer G) (u : L.H F 2)
     (hgen : ∀ y : L.H F 2, ∃ m : ℤ, m • u = y)

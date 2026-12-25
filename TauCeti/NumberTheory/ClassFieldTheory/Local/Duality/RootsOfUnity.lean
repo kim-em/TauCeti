@@ -8,31 +8,37 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.Duality.Basic
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.Symbol
 import TauCeti.Algebra.Module.ZMod.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate dual of the roots of unity
 
-A primitive `n`th root of unity `ζ` identifies `μₙ` with its Tate dual.  The identification sends
-`x : μₙ` to the character `y ↦ (x, y)ζ`, where the coefficient pairing is the one selected by
-`ζ`.  This file packages that identification as a morphism of Galois representations and proves
-that it is bijective. The coefficient isomorphism `muNRepIsoTateDual` packages this
+A primitive $`n`th root of unity $`\zeta` identifies $`\mu_n` with its Tate dual. The identification
+sends $`x : \mu_n` to the character $`y \mapsto (x, y)\zeta`, where the coefficient pairing is the
+one selected by $`\zeta`. This file packages that identification as a morphism of Galois
+representations and proves that it is bijective. The coefficient isomorphism
+{forward (full := TauCeti.ClassFieldTheory.muNRepIsoTateDual)}`muNRepIsoTateDual` packages this
 identification, and its inverse evaluates a character at the chosen primitive root.
 
 The final theorem compares the local Tate-duality pairing transported along this morphism with the
 cohomological local symbol.  It is the coefficient-level bridge needed to use nondegeneracy of the
-Hilbert pairing as the `(1, 1)` base case in local Tate duality.
+Hilbert pairing as the $`(1, 1)` base case in local Tate duality.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.muNRepToTateDual`: the coefficient morphism
-  `μₙ → Hom(μₙ, μₙ)` defined by the chosen-root pairing.
-* `TauCeti.ClassFieldTheory.bijective_muNRepToTateDual`: this coefficient morphism is bijective.
-* `TauCeti.ClassFieldTheory.muNRepIsoTateDual`: the chosen-root coefficient isomorphism.
-* `TauCeti.ClassFieldTheory.muNRepIsoTateDual_inv_apply`: its inverse is evaluation at `ζ`.
-* `TauCeti.ClassFieldTheory.tateDualityPairing_muNRepToTateDual`: after transport along the
-  coefficient morphism, the Tate pairing in bidegree `(1, 1)` is the local symbol.
+* {forward}`TauCeti.ClassFieldTheory.muNRepToTateDual`: the coefficient morphism
+  $`\mu_n \to \operatorname{Hom}(\mu_n, \mu_n)` defined by the chosen-root pairing.
+* {forward}`TauCeti.ClassFieldTheory.bijective_muNRepToTateDual`: this coefficient morphism is
+  bijective.
+* {forward}`TauCeti.ClassFieldTheory.muNRepIsoTateDual`: the chosen-root coefficient isomorphism.
+* {forward}`TauCeti.ClassFieldTheory.muNRepIsoTateDual_inv_apply`: its inverse is evaluation at
+  $`\zeta`.
+* {forward}`TauCeti.ClassFieldTheory.tateDualityPairing_muNRepToTateDual`: after transport along the
+  coefficient morphism, the Tate pairing in bidegree $`(1, 1)` is the local symbol.
 
-The constructions follow Serre, *Galois Cohomology*, Chapter II, §5.2.
+The constructions follow Serre, _Galois Cohomology_, Chapter II, §5.2.
 -/
 
 public noncomputable section
@@ -56,19 +62,20 @@ private theorem kummerCupPairing_apply_generator (x : (muNRep n F).V) :
     (kummerCupPairing ζ hζ).bil x (muNRepGenerator ζ hζ) = x := by
   rw [kummerCupPairing_bil_comm, kummerCupPairing_bil, muNRepEquivZMod_generator, one_smul]
 
-/-- **The chosen-root identification `μₙ → Hom(μₙ, μₙ)`**.  It sends `x` to the character
-`y ↦ kummerCupPairing ζ hζ x y`, viewed as an element of the named Tate dual. -/
+/-- *The chosen-root identification $`\mu_n \to \operatorname{Hom}(\mu_n, \mu_n)`*. It sends $`x` to
+the character $`y \mapsto \langle x, y \rangle`, viewed as an element of the named Tate dual, where
+$`\langle \cdot, \cdot \rangle` is the pairing {lean}`kummerCupPairing ζ hζ`. -/
 def muNRepToTateDual : muNRep n F ⟶ tateDual (muNRep n F) :=
   pairingToTateDual (kummerCupPairing ζ hζ)
 
-/-- `muNRepToTateDual` is the character furnished by the chosen-root pairing. -/
+/-- {name}`muNRepToTateDual` is the character furnished by the chosen-root pairing. -/
 @[simp]
 theorem tateDualEquiv_muNRepToTateDual_apply (x y : (muNRep n F).V) :
     tateDualEquiv (muNRep n F) ((muNRepToTateDual ζ hζ).hom x) y =
       (kummerCupPairing ζ hζ).bil x y := by
   rw [muNRepToTateDual, tateDualEquiv_pairingToTateDual_apply]
 
-/-- **The chosen-root identification of `μₙ` with its Tate dual is bijective.** -/
+/-- *The chosen-root identification of $`\mu_n` with its Tate dual is bijective.* -/
 theorem bijective_muNRepToTateDual : Function.Bijective (muNRepToTateDual ζ hζ).hom := by
   refine Function.Injective.bijective_of_nat_card_le (fun x y hxy => ?_) ?_
   · have := congrArg
@@ -99,7 +106,7 @@ def muNRepIsoTateDual : muNRep n F ≅ tateDual (muNRep n F) :=
     hom_inv_id := by ext x; exact e.symm_apply_apply x
     inv_hom_id := by ext φ; exact e.apply_symm_apply φ }
 
-/-- The forward map of the chosen-root coefficient isomorphism is `muNRepToTateDual`. -/
+/-- The forward map of the chosen-root coefficient isomorphism is {name}`muNRepToTateDual`. -/
 @[simp]
 theorem muNRepIsoTateDual_hom : (muNRepIsoTateDual ζ hζ).hom = muNRepToTateDual ζ hζ :=
   (rfl)
@@ -114,8 +121,8 @@ theorem muNRepIsoTateDual_inv_apply (φ : (tateDual (muNRep n F)).V) :
     Iso.inv_hom_id_apply] at h
   exact h.symm
 
-/-- **The `(1, 1)` Tate pairing on `μₙ`, transported through the chosen-root identification, is
-the local symbol.** -/
+/-- *The $`(1, 1)` Tate pairing on $`\mu_n`, transported through the chosen-root identification, is
+the local symbol.* -/
 theorem tateDualityPairing_muNRepToTateDual
     (tr : _root_.continuousCohomology 2 (muNRep n F) ≃+ ZMod n)
     (x y : _root_.continuousCohomology 1 (muNRep n F)) :

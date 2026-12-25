@@ -22,89 +22,114 @@ import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RaySubgroup
 import TauCeti.NumberTheory.ClassFieldTheory.Global.AdmissibleModulus.Ramification
 import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Inertia.Image
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The norm group of `ℚ(ζ_n)/ℚ` and the Kronecker–Weber theorem
+# The norm group of $`\mathbb{Q}(\zeta_n)/\mathbb{Q}` and the Kronecker–Weber theorem
 
-Let `F = ℚ(ζ_n)` be the `n`-th cyclotomic field. Its global Artin map is explicit: it is the ray
-class map `C_ℚ → Cl_{(n)·∞}` followed by the identification
-`GlobalNumberFields.ratModulusEquivGal n F : Cl_{(n)·∞} ≃* Gal(F/ℚ)`
-(`ideleClassArtinMap_eq_ratModulusEquivGal_rayClassQuotient`), which sends the ray class of a
-prime `p ∤ n` to the automorphism `ζ_n ↦ ζ_n ^ p`. Consequently the idele-class norm group
-`N_{F/ℚ}(C_F)` is the ray subgroup of `(n)·∞` (`range_ideleClassNormMap_eq_raySubgroup_ratModulus`),
-the modulus `(n)·∞` is admissible for `F/ℚ` (`isAdmissibleModulus_ratModulus`), and the
-ray-class Artin map of `F/ℚ` at `(n)·∞` is `ratModulusEquivGal n F`
-(`rayClassArtinMap_ratModulus`).
+Let $`F = \mathbb{Q}(\zeta_n)` be the $`n`-th cyclotomic field. Its global Artin map is explicit: it
+is the ray class map $`C_{\mathbb{Q}} \to \operatorname{Cl}_{(n)\cdot\infty}` followed by the
+identification
+{name (full := TauCeti.GlobalNumberFields.ratModulusEquivGal)}`GlobalNumberFields.ratModulusEquivGal`,
+a multiplicative isomorphism
+$`\operatorname{ratModulusEquivGal}(n, F) : \operatorname{Cl}_{(n)\cdot\infty} \simeq_{*} \operatorname{Gal}(F/\mathbb{Q})`
+({forward (full := TauCeti.ClassFieldTheory.ideleClassArtinMap_eq_ratModulusEquivGal_rayClassQuotient)}`ideleClassArtinMap_eq_ratModulusEquivGal_rayClassQuotient`),
+which sends the ray class of a prime $`p \nmid n` to the automorphism $`\zeta_n \mapsto \zeta_n^p`.
+Consequently the idele-class norm group $`N_{F/\mathbb{Q}}(C_F)` is the ray subgroup of
+$`(n)\cdot\infty`
+({forward (full := TauCeti.ClassFieldTheory.range_ideleClassNormMap_eq_raySubgroup_ratModulus)}`range_ideleClassNormMap_eq_raySubgroup_ratModulus`),
+the modulus $`(n)\cdot\infty` is admissible for $`F/\mathbb{Q}`
+({forward (full := TauCeti.ClassFieldTheory.isAdmissibleModulus_ratModulus)}`isAdmissibleModulus_ratModulus`),
+and the ray-class Artin map of $`F/\mathbb{Q}` at $`(n)\cdot\infty` is
+$`\operatorname{ratModulusEquivGal}(n, F)`
+({forward (full := TauCeti.ClassFieldTheory.rayClassArtinMap_ratModulus)}`rayClassArtinMap_ratModulus`).
 
-The comparison is made through the conductor: the global Artin map of `F/ℚ` factors through the
-ray class group of some admissible modulus `(N)·∞` with `n ∣ N`, and on the ray classes of primes
-`p ∤ N` both maps are arithmetic Frobenius at `p`, so they agree, because the ideal-theoretic Artin
-map is determined by its values on primes.
+The comparison is made through the conductor: the global Artin map of $`F/\mathbb{Q}` factors
+through the ray class group of some admissible modulus $`(N)\cdot\infty` with $`n \mid N`, and on
+the ray classes of primes $`p \nmid N` both maps are arithmetic Frobenius at $`p`, so they agree,
+because the ideal-theoretic Artin map is determined by its values on primes.
 
-The **Kronecker–Weber theorem** (`kroneckerWeber`) follows from the uniqueness half of the global
-class-field correspondence. Norm groups detect embeddings of abelian extensions
-(`range_ideleClassNormMap_le_iff_nonempty_algHom`), so a finite abelian extension `E/ℚ` embeds in
-`ℚ(ζ_n)` exactly when the ray subgroup of `(n)·∞` lies in the norm group of `E`, that is, when the
-conductor of `E/ℚ` divides `(n)·∞` (`nonempty_algHom_iff_abelianConductor_dvd_ratModulus`). The real
-place imposes no condition, so this happens exactly when the absolute norm of the finite part of
-the conductor divides `n` (`nonempty_algHom_iff_absNorm_abelianConductor_finitePart_dvd`), and in
-particular `E` embeds in the cyclotomic field of that level.
+The *Kronecker–Weber theorem*
+({forward (full := TauCeti.ClassFieldTheory.kroneckerWeber)}`kroneckerWeber`) follows from the
+uniqueness half of the global class-field correspondence. Norm groups detect embeddings of abelian
+extensions
+({name (full := TauCeti.ClassFieldTheory.range_ideleClassNormMap_le_iff_nonempty_algHom)}`range_ideleClassNormMap_le_iff_nonempty_algHom`),
+so a finite abelian extension $`E/\mathbb{Q}` embeds in $`\mathbb{Q}(\zeta_n)` exactly when the ray
+subgroup of $`(n)\cdot\infty` lies in the norm group of $`E`, that is, when the conductor of
+$`E/\mathbb{Q}` divides $`(n)\cdot\infty`
+({forward (full := TauCeti.ClassFieldTheory.nonempty_algHom_iff_abelianConductor_dvd_ratModulus)}`nonempty_algHom_iff_abelianConductor_dvd_ratModulus`).
+The real place imposes no condition, so this happens exactly when the absolute norm of the finite
+part of the conductor divides $`n`
+({forward (full := TauCeti.ClassFieldTheory.nonempty_algHom_iff_absNorm_abelianConductor_finitePart_dvd)}`nonempty_algHom_iff_absNorm_abelianConductor_finitePart_dvd`),
+and in particular $`E` embeds in the cyclotomic field of that level.
 
-For characters of `G_ℚ` this says that a homomorphism `ψ` with open kernel and abelian values is
-trivial on the kernel of the cyclotomic character mod the norm `n` of the finite conductor of the
-field `E` it cuts out (`ker_localModularCyclotomicCharacter_le_fixingSubgroup`). The places
-dividing `n` are exactly those ramified in `E` (`notMem_support_abelianConductor_iff`), and a
-place is unramified in `E` exactly when its inertia groups lie in the kernel of `ψ`. So if the
-kernel of `ψ` contains the inertia groups at every place outside `S`, the level `n` can be chosen
-with all prime factors in `S`
-(`exists_ker_localModularCyclotomicCharacter_le_ker_of_inertiaGroup_le`).
+For characters of $`G_{\mathbb{Q}}` this says that a homomorphism $`\psi` with open kernel and
+abelian values is trivial on the kernel of the cyclotomic character mod the norm $`n` of the finite
+conductor of the field $`E` it cuts out
+({forward (full := TauCeti.ClassFieldTheory.ker_localModularCyclotomicCharacter_le_fixingSubgroup)}`ker_localModularCyclotomicCharacter_le_fixingSubgroup`).
+The places dividing $`n` are exactly those ramified in $`E`
+({name (full := TauCeti.ClassFieldTheory.notMem_support_abelianConductor_iff)}`notMem_support_abelianConductor_iff`),
+and a place is unramified in $`E` exactly when its inertia groups lie in the kernel of $`\psi`. So
+if the kernel of $`\psi` contains the inertia groups at every place outside $`S`, the level $`n` can
+be chosen with all prime factors in $`S`
+({forward (full := TauCeti.ClassFieldTheory.exists_ker_localModularCyclotomicCharacter_le_ker_of_inertiaGroup_le)}`exists_ker_localModularCyclotomicCharacter_le_ker_of_inertiaGroup_le`).
 
-For a prime `l` and `ψ` unramified outside `l`, the level is a power of `l`
-(`exists_ker_localModularCyclotomicCharacter_pow_le_ker_of_inertiaGroup_le`). For
-`ψ : G_ℚ → (ℤ/l)ˣ` the values of `ψ` have order dividing `l - 1`, prime to `l`, so the level can
-be lowered to `l`
-(`TauCeti.ker_localModularCyclotomicCharacter_le_ker_of_coprime_exponent`), and `ψ` factors
-through the cyclotomic character `χ_l : G_ℚ → (ℤ/l)ˣ`. As `(ℤ/l)ˣ` is cyclic, `ψ` is a power
-of `χ_l` (`exists_eq_localModularCyclotomicCharacter_pow`). This is the statement of class field
-theory used in Faltings' proof of the Shafarevich conjecture to control the determinant of a
-Galois-stable subgroup of `A[l]`.
+For a prime $`l` and $`\psi` unramified outside $`l`, the level is a power of $`l`
+({forward (full := TauCeti.ClassFieldTheory.exists_ker_localModularCyclotomicCharacter_pow_le_ker_of_inertiaGroup_le)}`exists_ker_localModularCyclotomicCharacter_pow_le_ker_of_inertiaGroup_le`).
+For $`\psi : G_{\mathbb{Q}} \to (\mathbb{Z}/l)^x` the values of $`\psi` have order dividing
+$`l - 1`, prime to $`l`, so the level can be lowered to $`l`
+({name}`TauCeti.ker_localModularCyclotomicCharacter_le_ker_of_coprime_exponent`), and $`\psi`
+factors through the cyclotomic character $`\chi_l : G_{\mathbb{Q}} \to (\mathbb{Z}/l)^x`. As
+$`(\mathbb{Z}/l)^x` is cyclic, $`\psi` is a power of $`\chi_l`
+({forward (full := TauCeti.ClassFieldTheory.exists_eq_localModularCyclotomicCharacter_pow)}`exists_eq_localModularCyclotomicCharacter_pow`).
+This is the statement of class field theory used in Faltings' proof of the Shafarevich conjecture to
+control the determinant of a Galois-stable subgroup of $`A[l]`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.ideleClassArtinMap_eq_ratModulusEquivGal_rayClassQuotient`: the global
-  Artin map of `ℚ(ζ_n)/ℚ` is the ray class map modulo `(n)·∞` followed by `ratModulusEquivGal`.
-* `TauCeti.ClassFieldTheory.range_ideleClassNormMap_eq_raySubgroup_ratModulus`: the idele-class
-  norm group of `ℚ(ζ_n)/ℚ` is the ray subgroup of `(n)·∞`.
-* `TauCeti.ClassFieldTheory.isAdmissibleModulus_ratModulus`: `(n)·∞` is admissible for
-  `ℚ(ζ_n)/ℚ`.
-* `TauCeti.ClassFieldTheory.rayClassArtinMap_ratModulus`: the ray-class Artin map of `ℚ(ζ_n)/ℚ`
-  at `(n)·∞` is `ratModulusEquivGal`.
-* `TauCeti.ClassFieldTheory.nonempty_algHom_iff_abelianConductor_dvd_ratModulus`: a finite abelian
-  extension `E/ℚ` embeds in `ℚ(ζ_n)` exactly when its conductor divides `(n)·∞`.
-* `TauCeti.ClassFieldTheory.nonempty_algHom_iff_absNorm_abelianConductor_finitePart_dvd` and
-  `TauCeti.ClassFieldTheory.nonempty_algHom_cyclotomicField_iff`: it embeds in `ℚ(ζ_n)` exactly
-  when the absolute norm of the finite part of its conductor divides `n`.
-* `TauCeti.ClassFieldTheory.kroneckerWeber`: every finite abelian extension of `ℚ` embeds in a
-  cyclotomic field.
-* `TauCeti.ClassFieldTheory.exists_ker_localModularCyclotomicCharacter_le_ker`: the same for
-  characters of `G_ℚ`: one with open kernel and abelian values factors through the cyclotomic
-  character mod some `n`.
-* `TauCeti.ClassFieldTheory.ker_localModularCyclotomicCharacter_le_fixingSubgroup`: a finite
-  abelian extension `E ⊆ ℚ^alg` whose finite conductor divides `n` is fixed by the kernel of the
-  cyclotomic character mod `n`.
-* `TauCeti.ClassFieldTheory.exists_ker_localModularCyclotomicCharacter_le_ker_of_inertiaGroup_le`:
-  a character of `G_ℚ` unramified outside a set `S` of places factors through the cyclotomic
-  character mod some `n` whose prime factors are norms of places in `S`.
-* `TauCeti.ClassFieldTheory.exists_eq_localModularCyclotomicCharacter_pow`: a continuous
-  character `G_ℚ → (ℤ/l)ˣ` unramified outside `l` is a power of the cyclotomic character mod `l`.
+* {forward}`TauCeti.ClassFieldTheory.ideleClassArtinMap_eq_ratModulusEquivGal_rayClassQuotient`: the
+  global Artin map of $`\mathbb{Q}(\zeta_n)/\mathbb{Q}` is the ray class map modulo
+  $`(n)\cdot\infty` followed by
+  {name (full := TauCeti.GlobalNumberFields.ratModulusEquivGal)}`ratModulusEquivGal`.
+* {forward}`TauCeti.ClassFieldTheory.range_ideleClassNormMap_eq_raySubgroup_ratModulus`: the
+  idele-class norm group of $`\mathbb{Q}(\zeta_n)/\mathbb{Q}` is the ray subgroup of
+  $`(n)\cdot\infty`.
+* {forward}`TauCeti.ClassFieldTheory.isAdmissibleModulus_ratModulus`: $`(n)\cdot\infty` is
+  admissible for $`\mathbb{Q}(\zeta_n)/\mathbb{Q}`.
+* {forward}`TauCeti.ClassFieldTheory.rayClassArtinMap_ratModulus`: the ray-class Artin map of
+  $`\mathbb{Q}(\zeta_n)/\mathbb{Q}` at $`(n)\cdot\infty` is
+  {name (full := TauCeti.GlobalNumberFields.ratModulusEquivGal)}`ratModulusEquivGal`.
+* {forward}`TauCeti.ClassFieldTheory.nonempty_algHom_iff_abelianConductor_dvd_ratModulus`: a finite
+  abelian extension $`E/\mathbb{Q}` embeds in $`\mathbb{Q}(\zeta_n)` exactly when its conductor
+  divides $`(n)\cdot\infty`.
+* {forward}`TauCeti.ClassFieldTheory.nonempty_algHom_iff_absNorm_abelianConductor_finitePart_dvd`
+  and {forward}`TauCeti.ClassFieldTheory.nonempty_algHom_cyclotomicField_iff`: it embeds in
+  $`\mathbb{Q}(\zeta_n)` exactly when the absolute norm of the finite part of its conductor divides
+  $`n`.
+* {forward}`TauCeti.ClassFieldTheory.kroneckerWeber`: every finite abelian extension of
+  $`\mathbb{Q}` embeds in a cyclotomic field.
+* {forward}`TauCeti.ClassFieldTheory.exists_ker_localModularCyclotomicCharacter_le_ker`: the same
+  for characters of $`G_{\mathbb{Q}}`: one with open kernel and abelian values factors through the
+  cyclotomic character mod some $`n`.
+* {forward}`TauCeti.ClassFieldTheory.ker_localModularCyclotomicCharacter_le_fixingSubgroup`: a
+  finite abelian extension $`E \subseteq \mathbb{Q}^{\mathrm{alg}}` whose finite conductor divides
+  $`n` is fixed by the kernel of the cyclotomic character mod $`n`.
+* {forward}`TauCeti.ClassFieldTheory.exists_ker_localModularCyclotomicCharacter_le_ker_of_inertiaGroup_le`:
+  a character of $`G_{\mathbb{Q}}` unramified outside a set $`S` of places factors through the
+  cyclotomic character mod some $`n` whose prime factors are norms of places in $`S`.
+* {forward}`TauCeti.ClassFieldTheory.exists_eq_localModularCyclotomicCharacter_pow`: a continuous
+  character $`G_{\mathbb{Q}} \to (\mathbb{Z}/l)^x` unramified outside $`l` is a power of the
+  cyclotomic character mod $`l`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V, Example 3.11, and Chapter VIII,
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V, Example 3.11, and Chapter VIII,
   Theorem 3.4.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, Theorem 7.7 and Corollary 7.8.
-* G. Faltings, *Endlichkeitssätze für abelsche Varietäten über Zahlkörpern*, Invent. Math. 73
-  (1983), §6, proof of Satz 6, p. 364, for the characters mod `l` unramified outside `l`.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, Theorem 7.7 and Corollary 7.8.
+* G. Faltings, _Endlichkeitssätze für abelsche Varietäten über Zahlkörpern_, Invent. Math. 73
+  (1983), §6, proof of Satz 6, p. 364, for the characters mod $`l` unramified outside $`l`.
 -/
 
 public section
@@ -115,15 +140,15 @@ namespace TauCeti.ClassFieldTheory
 
 open IsDedekindDomain _root_.NumberField TauCeti.GlobalNumberFields
 
-/-! ### The global Artin map of `ℚ(ζ_n)/ℚ` -/
+/-! ### The global Artin map of $`\mathbb{Q}(\zeta_n)/\mathbb{Q}` -/
 
 section Cyclotomic
 
 variable (n : ℕ) [NeZero n] (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {n} ℚ F]
 
-/-- On the ray class group of an admissible multiple `𝔫` of `(n)·∞`, the ray-class Artin map of
-`ℚ(ζ_n)/ℚ` is the transition map to `(n)·∞` followed by `ratModulusEquivGal`: on ideals both are
-the ideal-theoretic Artin map. -/
+/-- On the ray class group of an admissible multiple {lean}`𝔫` of $`(n)\cdot\infty`, the ray-class
+Artin map of $`\mathbb{Q}(\zeta_n)/\mathbb{Q}` is the transition map to $`(n)\cdot\infty` followed
+by {name}`ratModulusEquivGal`: on ideals both are the ideal-theoretic Artin map. -/
 private theorem rayClassArtinMap_eq_ratModulusEquivGal_classMap [IsAbelianGalois ℚ F]
     {𝔫 : Modulus ℚ} (h : IsAdmissibleModulus ℚ F 𝔫) (hd : ratModulus n (NeZero.ne n) ∣ 𝔫)
     (c : RayClassGroup 𝔫) :
@@ -135,8 +160,9 @@ private theorem rayClassArtinMap_eq_ratModulusEquivGal_classMap [IsAbelianGalois
     ← ratModulusEquivGal_comp_rayClassMk n F, MonoidHom.comp_apply, MonoidHom.comp_apply,
     classMap_rayClassMk, MonoidHom.coe_ofClass]
 
-/-- **The global Artin map of `ℚ(ζ_n)/ℚ` is explicit**: the Artin symbol of an idele class is the
-image under `ratModulusEquivGal` of its ray class modulo `(n)·∞`. -/
+/-- *The global Artin map of $`\mathbb{Q}(\zeta_n)/\mathbb{Q}` is explicit*: the Artin symbol of an
+idele class is the image under {name}`ratModulusEquivGal` of its ray class modulo $`(n)\cdot\infty`.
+-/
 theorem ideleClassArtinMap_eq_ratModulusEquivGal_rayClassQuotient [IsAbelianGalois ℚ F]
     (c : IdeleClassGroup (𝓞 ℚ) ℚ) :
     ideleClassArtinMap ℚ F c =
@@ -153,8 +179,9 @@ theorem ideleClassArtinMap_eq_ratModulusEquivGal_rayClassQuotient [IsAbelianGalo
       (ratModulus_dvd_ratModulus_iff.mpr (dvd_mul_left n N)),
     classMap_rayClassQuotient]
 
-/-- **The norm group of `ℚ(ζ_n)/ℚ` is the ray subgroup of `(n)·∞`**: an idele class of `ℚ` is a
-norm from `ℚ(ζ_n)` exactly when it satisfies the congruence and sign conditions of `(n)·∞`. -/
+/-- *The norm group of $`\mathbb{Q}(\zeta_n)/\mathbb{Q}` is the ray subgroup of $`(n)\cdot\infty`*:
+an idele class of $`\mathbb{Q}` is a norm from $`\mathbb{Q}(\zeta_n)` exactly when it satisfies the
+congruence and sign conditions of $`(n)\cdot\infty`. -/
 theorem range_ideleClassNormMap_eq_raySubgroup_ratModulus :
     (ideleClassNormMap ℚ F : IdeleClassGroup (𝓞 F) F →* IdeleClassGroup (𝓞 ℚ) ℚ).range =
       raySubgroup (ratModulus n (NeZero.ne n)) := by
@@ -163,13 +190,14 @@ theorem range_ideleClassNormMap_eq_raySubgroup_ratModulus :
   rw [← ker_ideleClassArtinMap, ← ker_rayClassQuotient, MonoidHom.mem_ker, MonoidHom.mem_ker,
     ideleClassArtinMap_eq_ratModulusEquivGal_rayClassQuotient n F, MulEquiv.map_eq_one_iff]
 
-/-- **The modulus `(n)·∞` is admissible for `ℚ(ζ_n)/ℚ`**: the conductor of `ℚ(ζ_n)/ℚ` divides
-`(n)·∞`. -/
+/-- *The modulus $`(n)\cdot\infty` is admissible for $`\mathbb{Q}(\zeta_n)/\mathbb{Q}`*: the
+conductor of $`\mathbb{Q}(\zeta_n)/\mathbb{Q}` divides $`(n)\cdot\infty`. -/
 theorem isAdmissibleModulus_ratModulus : IsAdmissibleModulus ℚ F (ratModulus n (NeZero.ne n)) :=
   isAdmissibleModulus_iff.mpr (range_ideleClassNormMap_eq_raySubgroup_ratModulus n F).ge
 
-/-- **Ray-class reciprocity for `ℚ(ζ_n)/ℚ`**: the ray-class Artin map at `(n)·∞` is the
-identification `ratModulusEquivGal` of the ray class group with `Gal(ℚ(ζ_n)/ℚ)`. -/
+/-- *Ray-class reciprocity for $`\mathbb{Q}(\zeta_n)/\mathbb{Q}`*: the ray-class Artin map at
+$`(n)\cdot\infty` is the identification {name}`ratModulusEquivGal` of the ray class group with
+$`\operatorname{Gal}(\mathbb{Q}(\zeta_n)/\mathbb{Q})`. -/
 @[simp]
 theorem rayClassArtinMap_ratModulus [IsAbelianGalois ℚ F]
     (c : RayClassGroup (ratModulus n (NeZero.ne n))) :
@@ -185,9 +213,9 @@ section Level
 
 variable (E : Type) [Field E] [NumberField E] [IsAbelianGalois ℚ E] (n : ℕ) [NeZero n]
 
-/-- **A finite abelian extension `E/ℚ` embeds in `ℚ(ζ_n)` exactly when its conductor divides
-`(n)·∞`**: the norm group of `ℚ(ζ_n)` is the ray subgroup of `(n)·∞`, and norm groups detect
-embeddings of abelian extensions. -/
+/-- *A finite abelian extension $`E/\mathbb{Q}` embeds in $`\mathbb{Q}(\zeta_n)` exactly when its
+conductor divides $`(n)\cdot\infty`*: the norm group of $`\mathbb{Q}(\zeta_n)` is the ray subgroup
+of $`(n)\cdot\infty`, and norm groups detect embeddings of abelian extensions. -/
 theorem nonempty_algHom_iff_abelianConductor_dvd_ratModulus (F : Type) [Field F] [NumberField F]
     [IsCyclotomicExtension {n} ℚ F] :
     Nonempty (E →ₐ[ℚ] F) ↔ abelianConductor ℚ E ∣ ratModulus n (NeZero.ne n) := by
@@ -195,15 +223,15 @@ theorem nonempty_algHom_iff_abelianConductor_dvd_ratModulus (F : Type) [Field F]
   exact nonempty_algHom_iff_abelianConductor_dvd_of_range_eq E
     (range_ideleClassNormMap_eq_raySubgroup_ratModulus n F)
 
-/-- **A finite abelian extension `E/ℚ` embeds in `ℚ(ζ_n)` exactly when the absolute norm of the
-finite part of its conductor divides `n`.** -/
+/-- *A finite abelian extension $`E/\mathbb{Q}` embeds in $`\mathbb{Q}(\zeta_n)` exactly when the
+absolute norm of the finite part of its conductor divides {lean}`n`.* -/
 theorem nonempty_algHom_iff_absNorm_abelianConductor_finitePart_dvd (F : Type) [Field F]
     [NumberField F] [IsCyclotomicExtension {n} ℚ F] :
     Nonempty (E →ₐ[ℚ] F) ↔ Ideal.absNorm (abelianConductor ℚ E).finitePart ∣ n := by
   rw [nonempty_algHom_iff_abelianConductor_dvd_ratModulus E n F, dvd_ratModulus_iff]
 
-/-- **A finite abelian extension `E/ℚ` embeds in `CyclotomicField n ℚ` exactly when the absolute
-norm of the finite part of its conductor divides `n`.** -/
+/-- *A finite abelian extension $`E/\mathbb{Q}` embeds in {lean}`CyclotomicField n ℚ` exactly when
+the absolute norm of the finite part of its conductor divides {lean}`n`.* -/
 theorem nonempty_algHom_cyclotomicField_iff :
     Nonempty (E →ₐ[ℚ] CyclotomicField n ℚ) ↔
       Ideal.absNorm (abelianConductor ℚ E).finitePart ∣ n := by
@@ -217,18 +245,18 @@ end Level
 
 /-! ### The Kronecker–Weber theorem -/
 
-/-- **The Kronecker–Weber theorem**: every finite abelian extension of `ℚ` embeds in a cyclotomic
-field `ℚ(ζ_n)`. -/
+/-- *The Kronecker–Weber theorem*: every finite abelian extension of $`\mathbb{Q}` embeds in a
+cyclotomic field $`\mathbb{Q}(\zeta_n)`. -/
 theorem kroneckerWeber (E : Type) [Field E] [NumberField E] [IsAbelianGalois ℚ E] :
     ∃ n : ℕ, n ≠ 0 ∧ Nonempty (E →ₐ[ℚ] CyclotomicField n ℚ) := by
   have hf := NeZero.ne (Ideal.absNorm (abelianConductor ℚ E).finitePart)
   exact ⟨_, hf, (nonempty_algHom_cyclotomicField_iff E _).mpr dvd_rfl⟩
 
 open _root_.IntermediateField in
-/-- **A finite abelian subextension of `ℚ^alg` lies in `ℚ(ζ_n)` when its conductor divides `n`.**
-If the absolute norm of the finite part of the conductor of a finite abelian extension
-`E ⊆ ℚ^alg` of `ℚ` divides `n`, then `G_E` contains the kernel of the cyclotomic character
-mod `n`. -/
+/-- *A finite abelian subextension of $`\mathbb{Q}^{\mathrm{alg}}` lies in $`\mathbb{Q}(\zeta_n)`
+when its conductor divides {lean}`n`.* If the absolute norm of the finite part of the conductor of a
+finite abelian extension $`E \subseteq \mathbb{Q}^{\mathrm{alg}}` of $`\mathbb{Q}` divides
+{lean}`n`, then $`G_E` contains the kernel of the cyclotomic character mod {lean}`n`. -/
 theorem ker_localModularCyclotomicCharacter_le_fixingSubgroup
     (E : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField E] [IsAbelianGalois ℚ E] {n : ℕ}
     [NeZero n] (hn : Ideal.absNorm (abelianConductor ℚ E).finitePart ∣ n) :
@@ -251,11 +279,12 @@ theorem ker_localModularCyclotomicCharacter_le_fixingSubgroup
   exact fixingSubgroup_antitone hle
 
 open _root_.IntermediateField in
-/-- **The Kronecker–Weber theorem for characters of `G_ℚ` with restricted ramification.** Let
-`ψ` be a homomorphism from the absolute Galois group of `ℚ` to a commutative group, with open
-kernel, whose kernel contains the inertia groups at every finite place outside a set `S`. Then
-`ψ` is trivial on the kernel of the cyclotomic character mod some `n ≠ 0` all of whose prime
-factors are the norms of places in `S`: it factors through `G_ℚ → (ℤ/n)ˣ`. -/
+/-- *The Kronecker–Weber theorem for characters of $`G_{\mathbb{Q}}` with restricted ramification.*
+Let {lean}`ψ` be a homomorphism from the absolute Galois group of $`\mathbb{Q}` to a commutative
+group, with open kernel, whose kernel contains the inertia groups at every finite place outside a
+set {lean}`S`. Then {lean}`ψ` is trivial on the kernel of the cyclotomic character mod some
+$`n \ne 0` all of whose prime factors are the norms of places in {lean}`S`: it factors through
+$`G_{\mathbb{Q}} \to (\mathbb{Z}/n)^x`. -/
 theorem exists_ker_localModularCyclotomicCharacter_le_ker_of_inertiaGroup_le {A : Type*}
     [CommGroup A] (ψ : Field.absoluteGaloisGroup ℚ →* A)
     (hψ : IsOpen (ψ.ker : Set (Field.absoluteGaloisGroup ℚ)))
@@ -282,9 +311,10 @@ theorem exists_ker_localModularCyclotomicCharacter_le_ker_of_inertiaGroup_le {A 
   exact (GaloisRep.forall_inertiaGroup_le_fixingSubgroup_iff E v).1
     fun Q hQ hQv ↦ hfix ▸ hS v hvS Q hQ hQv
 
-/-- **The Kronecker–Weber theorem for characters of `G_ℚ`.** A homomorphism `ψ` from the absolute
-Galois group of `ℚ` to a commutative group, with open kernel, is trivial on the kernel of the
-cyclotomic character mod some `n ≠ 0`: it factors through `G_ℚ → (ℤ/n)ˣ`. -/
+/-- *The Kronecker–Weber theorem for characters of $`G_{\mathbb{Q}}`.* A homomorphism {lean}`ψ` from
+the absolute Galois group of $`\mathbb{Q}` to a commutative group, with open kernel, is trivial on
+the kernel of the cyclotomic character mod some $`n \ne 0`: it factors through
+$`G_{\mathbb{Q}} \to (\mathbb{Z}/n)^x`. -/
 theorem exists_ker_localModularCyclotomicCharacter_le_ker {A : Type*} [CommGroup A]
     (ψ : Field.absoluteGaloisGroup ℚ →* A)
     (hψ : IsOpen (ψ.ker : Set (Field.absoluteGaloisGroup ℚ))) :
@@ -293,12 +323,12 @@ theorem exists_ker_localModularCyclotomicCharacter_le_ker {A : Type*} [CommGroup
     Set.univ fun v hv ↦ absurd (Set.mem_univ v) hv
   exact ⟨n, hn, h⟩
 
-/-- **Characters of `G_ℚ` unramified outside `l` factor through the cyclotomic character mod a
-power of `l`.** For `l ≠ 0`, a homomorphism `ψ` from the absolute Galois group of `ℚ` to a
-commutative group, with open kernel, whose kernel contains the inertia groups at every finite place
-of `ℚ` of norm other than `l`, is trivial on the kernel of the cyclotomic character mod `l ^ a` for
-some `a`. This is of interest for prime `l`: otherwise `ψ` is unramified everywhere and `a = 0`
-works. -/
+/-- *Characters of $`G_{\mathbb{Q}}` unramified outside {lean}`l` factor through the cyclotomic
+character mod a power of {lean}`l`.* For $`l \ne 0`, a homomorphism {lean}`ψ` from the absolute
+Galois group of $`\mathbb{Q}` to a commutative group, with open kernel, whose kernel contains the
+inertia groups at every finite place of $`\mathbb{Q}` of norm other than {lean}`l`, is trivial on
+the kernel of the cyclotomic character mod $`l^a` for some $`a`. This is of interest for prime
+{lean}`l`: otherwise {lean}`ψ` is unramified everywhere and $`a = 0` works. -/
 theorem exists_ker_localModularCyclotomicCharacter_pow_le_ker_of_inertiaGroup_le {A : Type*}
     [CommGroup A] {l : ℕ} [NeZero l] (ψ : Field.absoluteGaloisGroup ℚ →* A)
     (hψ : IsOpen (ψ.ker : Set (Field.absoluteGaloisGroup ℚ)))
@@ -315,10 +345,11 @@ theorem exists_ker_localModularCyclotomicCharacter_pow_le_ker_of_inertiaGroup_le
       exact hnS v (hv ▸ hpn)⟩
   exact ⟨a, hn⟩
 
-/-- **Characters mod `l` of `G_ℚ` unramified outside `l` are powers of the cyclotomic
-character.** For a prime `l`, a continuous homomorphism `ψ : G_ℚ → (ℤ/l)ˣ` whose kernel contains
-the inertia groups at every finite place of `ℚ` other than `l` is a power of the cyclotomic
-character mod `l`. -/
+/-- *Characters mod {lean}`l` of $`G_{\mathbb{Q}}` unramified outside {lean}`l` are powers of the
+cyclotomic character.* For a prime {lean}`l`, a continuous homomorphism
+$`\psi : G_{\mathbb{Q}} \to (\mathbb{Z}/l)^x` whose kernel contains the inertia groups at every
+finite place of $`\mathbb{Q}` other than {lean}`l` is a power of the cyclotomic character mod
+{lean}`l`. -/
 theorem exists_eq_localModularCyclotomicCharacter_pow {l : ℕ} [Fact l.Prime]
     (ψ : Field.absoluteGaloisGroup ℚ →* (ZMod l)ˣ) (hψ : Continuous ψ)
     (hram : ∀ v : HeightOneSpectrum (𝓞 ℚ), Ideal.absNorm v.asIdeal ≠ l →

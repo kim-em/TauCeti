@@ -10,56 +10,61 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import TauCeti.NumberTheory.ClassFieldTheory.Global.IdeleClass.FirstInequality
 import TauCeti.NumberTheory.NumberField.Kummer.SUnitRadical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the auxiliary Kummer idele classes
 
-Let `K` be a number field containing the `p`-th roots of unity for a prime `p`. Let `S` and `T`
-be disjoint finite sets of finite places of `K`, with `S` containing the places above `p` and
-generating the ideal class group, and suppose that the `S`-units surject onto the local unit
-`p`-th power classes at the places of `T`. This file computes the index of the image of the
-auxiliary Kummer idele subgroup `E_{S,T}` in the idele class group `C_K`:
+Let $`K` be a number field containing the $`p`-th roots of unity for a prime $`p`. Let $`S` and $`T`
+be disjoint finite sets of finite places of $`K`, with $`S` containing the places above $`p` and
+generating the ideal class group, and suppose that the $`S`-units surject onto the local unit
+$`p`-th power classes at the places of $`T`. This file computes the index of the image of the
+auxiliary Kummer idele subgroup $`E_{S,T}` in the idele class group $`C_K`:
 
-```text
+```
 [C_K : E_{S,T} Kˣ / Kˣ] · p ^ #T = p ^ (#S + r₁ + r₂).
 ```
 
-The principal ideles in `E_{S,T}` are exactly those of the `(S ∪ T)`-units that are `p`-th
-powers. One inclusion is immediate. Conversely, let `a ∈ Kˣ` have its principal idele in
-`E_{S,T}`. Then `a` is an `(S ∪ T)`-unit and a local `p`-th power at `S` and at the infinite
-places. The surjectivity hypothesis at `T` therefore makes every idele class of `K` a norm from
-the cyclic extension `K(a^{1/p})`, so this extension is trivial by the first fundamental
-inequality, and `a` is a `p`-th power.
+The principal ideles in $`E_{S,T}` are exactly those of the $`(S \cup T)`-units that are $`p`-th
+powers. One inclusion is immediate. Conversely, let $`a \in K^x` have its principal idele in
+$`E_{S,T}`. Then $`a` is an $`(S \cup T)`-unit and a local $`p`-th power at $`S` and at the infinite
+places. The surjectivity hypothesis at $`T` therefore makes every idele class of $`K` a norm from
+the cyclic extension $`K(a^{1/p})`, so this extension is trivial by the first fundamental
+inequality, and $`a` is a $`p`-th power.
 
-Writing `I_{S∪T}` for the `(S ∪ T)`-ideles and `U_{S∪T}` for the `(S ∪ T)`-units, the index of
-the auxiliary idele classes is `[I_{S∪T} : E_{S,T}] / [U_{S∪T} : U_{S∪T} ∩ E_{S,T}]`
-(`index_auxiliaryKummerIdeleClassSubgroup_mul_relIndex`). The numerator is `p ^ (2 (#S + r₁ + r₂))`
-by the product formula, and the denominator is `[U_{S∪T} : U_{S∪T}ᵖ] = p ^ (#S + #T + r₁ + r₂)` by
-Dirichlet's `S`-unit theorem.
+Writing $`I_{S\cup T}` for the $`(S \cup T)`-ideles and $`U_{S\cup T}` for the $`(S \cup T)`-units,
+the index of the auxiliary idele classes is
+$`[I_{S\cup T} : E_{S,T}] / [U_{S\cup T} : U_{S\cup T} \cap E_{S,T}]`
+({name (full := TauCeti.ClassFieldTheory.index_auxiliaryKummerIdeleClassSubgroup_mul_relIndex)}`index_auxiliaryKummerIdeleClassSubgroup_mul_relIndex`).
+The numerator is $`p^{2(\#S + r_1 + r_2)}` by the product formula, and the denominator is
+$`[U_{S\cup T} : U_{S\cup T}^p] = p^{\#S + \#T + r_1 + r_2}` by Dirichlet's $`S`-unit theorem.
 
-For a cyclic extension `L/K` of degree `p` contained in `K(U_S^{1/p})`, an auxiliary set `T`
-with `p ^ #T = [K(U_S^{1/p}) : L]` and `E_{S,T} ⊆ N_{L/K}(C_L)` exists by
-`exists_auxiliaryKummerIdeleClassSubgroup_le_range_ideleClassNormMap`; with the index computed
-here this bounds `[C_K : N_{L/K}(C_L)]` by `p`, which is the Kummer case of the second
-fundamental inequality.
+For a cyclic extension $`L/K` of degree $`p` contained in $`K(U_S^{1/p})`, an auxiliary set $`T`
+with $`p^{\#T} = [K(U_S^{1/p}) : L]` and $`E_{S,T} \subseteq N_{L/K}(C_L)` exists by
+{name (full := TauCeti.ClassFieldTheory.exists_auxiliaryKummerIdeleClassSubgroup_le_range_ideleClassNormMap)}`exists_auxiliaryKummerIdeleClassSubgroup_le_range_ideleClassNormMap`;
+with the index computed here this bounds $`[C_K : N_{L/K}(C_L)]` by $`p`, which is the Kummer case
+of the second fundamental inequality.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.unitEmbedding_mem_auxiliaryKummerIdeleSubgroup_iff`: the principal
-  ideles in `E_{S,T}` are those of the `(S ∪ T)`-units that are `p`-th powers.
-* `TauCeti.ClassFieldTheory.index_auxiliaryKummerIdeleClassSubgroup_mul_pow_card`:
-  `[C_K : E_{S,T} Kˣ / Kˣ] · p ^ #T = p ^ (#S + r₁ + r₂)`.
-* `TauCeti.ClassFieldTheory.exists_auxiliaryKummerIdeleClassSubgroup_index_eq_finrank`: an
-  auxiliary subgroup of index `[L : K]` contained in the norm group for `L ⊆ K(U_S^{1/p})`.
-* `TauCeti.ClassFieldTheory.index_range_ideleClassNormMap_le_of_finrank_prime`: the Kummer case
-  of the second fundamental inequality, `[C_K : N_{L/K}(C_L)] ≤ p`.
-* `TauCeti.ClassFieldTheory.index_range_ideleClassNormMap_eq_two`: the norm index of a quadratic
-  extension is `2`.
+* {forward}`TauCeti.ClassFieldTheory.unitEmbedding_mem_auxiliaryKummerIdeleSubgroup_iff`: the
+  principal ideles in $`E_{S,T}` are those of the $`(S \cup T)`-units that are $`p`-th powers.
+* {forward}`TauCeti.ClassFieldTheory.index_auxiliaryKummerIdeleClassSubgroup_mul_pow_card`:
+  $`[C_K : E_{S,T} K^\times / K^\times] \cdot p^{\#T} = p^{\#S + r_1 + r_2}`.
+* {forward}`TauCeti.ClassFieldTheory.exists_auxiliaryKummerIdeleClassSubgroup_index_eq_finrank`: an
+  auxiliary subgroup of index $`[L : K]` contained in the norm group for
+  $`L \subseteq K(U_S^{1/p})`.
+* {forward}`TauCeti.ClassFieldTheory.index_range_ideleClassNormMap_le_of_finrank_prime`: the Kummer
+  case of the second fundamental inequality, $`[C_K : N_{L/K}(C_L)] \le p`.
+* {forward}`TauCeti.ClassFieldTheory.index_range_ideleClassNormMap_eq_two`: the norm index of a
+  quadratic extension is $`2`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, §6, the proof of the second inequality.
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter VII, §6.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, §6, the proof of the second inequality.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter VII, §6.
 -/
 
 public noncomputable section
@@ -72,10 +77,11 @@ variable {K : Type} [Field K] [NumberField K]
 
 variable {p : ℕ} [HasEnoughRootsOfUnity K p]
 
-/-- **A principal idele in the auxiliary Kummer subgroup comes from a `p`-th power.** Let `S`
-and `T` be disjoint, with `S` containing the places above `p` and generating the ideal class
-group, and let the `S`-units surject onto the local unit `p`-th power classes at `T`. If the
-principal idele of `a ∈ Kˣ` lies in `E_{S,T}`, then `a` is a `p`-th power in `K`. -/
+/-- *A principal idele in the auxiliary Kummer subgroup comes from a {lean}`p`-th power.* Let
+{lean}`S` and {lean}`T` be disjoint, with {lean}`S` containing the places above {lean}`p` and
+generating the ideal class group, and let the {lean}`S`-units surject onto the local unit
+{lean}`p`-th power classes at {lean}`T`. If the principal idele of $`a \in K^x` lies in $`E_{S,T}`,
+then {lean}`a` is a {lean}`p`-th power in {lean}`K`. -/
 private theorem mem_range_powMonoidHom_of_unitEmbedding_mem_auxiliaryKummerIdeleSubgroup
     (hp : p.Prime) {S T : Finset (HeightOneSpectrum (𝓞 K))}
     (hST : Disjoint (S : Set (HeightOneSpectrum (𝓞 K))) (T : Set (HeightOneSpectrum (𝓞 K))))
@@ -128,10 +134,11 @@ private theorem mem_range_powMonoidHom_of_unitEmbedding_mem_auxiliaryKummerIdele
   rw [hdeg, Subgroup.relIndex_eq_one] at h1
   exact h1 (Subgroup.mem_zpowers a)
 
-/-- **The principal ideles in the auxiliary Kummer subgroup.** Let `S` and `T` be disjoint, with
-`S` containing the places above `p` and generating the ideal class group, and let the `S`-units
-surject onto the local unit `p`-th power classes at `T`. Then the principal idele of `a ∈ Kˣ`
-lies in `E_{S,T}` exactly when `a` is an `(S ∪ T)`-unit and a `p`-th power in `K`. -/
+/-- *The principal ideles in the auxiliary Kummer subgroup.* Let {lean}`S` and {lean}`T` be
+disjoint, with {lean}`S` containing the places above {lean}`p` and generating the ideal class group,
+and let the {lean}`S`-units surject onto the local unit {lean}`p`-th power classes at {lean}`T`.
+Then the principal idele of $`a \in K^x` lies in $`E_{S,T}` exactly when {lean}`a` is an
+$`(S \cup T)`-unit and a {lean}`p`-th power in {lean}`K`. -/
 theorem unitEmbedding_mem_auxiliaryKummerIdeleSubgroup_iff
     (hp : p.Prime) {S T : Finset (HeightOneSpectrum (𝓞 K))}
     (hST : Disjoint (S : Set (HeightOneSpectrum (𝓞 K))) (T : Set (HeightOneSpectrum (𝓞 K))))
@@ -159,11 +166,12 @@ theorem unitEmbedding_mem_auxiliaryKummerIdeleSubgroup_iff
   · simp [HeightOneSpectrum.ideleFiniteCoord_unitEmbedding]
   · simp [InfinitePlace.ideleInfiniteCoord_unitEmbedding]
 
-/-- **The index of the auxiliary Kummer idele classes.** Let `K` contain the `p`-th roots of
-unity, and let `S` and `T` be disjoint finite sets of finite places, with `S` containing the
-places above `p` and generating the ideal class group. If the `S`-units surject onto the local
-unit `p`-th power classes at `T`, then `[C_K : E_{S,T} Kˣ / Kˣ] · p ^ #T = p ^ (#S + r₁ + r₂)`,
-where `r₁ + r₂` is the number of infinite places of `K`. -/
+/-- *The index of the auxiliary Kummer idele classes.* Let {lean}`K` contain the {lean}`p`-th roots
+of unity, and let {lean}`S` and {lean}`T` be disjoint finite sets of finite places, with {lean}`S`
+containing the places above {lean}`p` and generating the ideal class group. If the {lean}`S`-units
+surject onto the local unit {lean}`p`-th power classes at {lean}`T`, then
+$`[C_K : E_{S,T} K^\times / K^\times] \cdot p^{\#T} = p^{\#S + r_1 + r_2}`, where $`r_1 + r_2` is
+the number of infinite places of {lean}`K`. -/
 theorem index_auxiliaryKummerIdeleClassSubgroup_mul_pow_card
     (hp : p.Prime) {S T : Finset (HeightOneSpectrum (𝓞 K))}
     (hST : Disjoint (S : Set (HeightOneSpectrum (𝓞 K))) (T : Set (HeightOneSpectrum (𝓞 K))))
@@ -200,9 +208,9 @@ theorem index_auxiliaryKummerIdeleClassSubgroup_mul_pow_card
   rw [mul_assoc, ← pow_add, ← pow_add]
   convert h using 2 <;> ring
 
-/-- **An auxiliary Kummer subgroup of index `[L : K]` contained in the norm group.**
-Here `L` is any intermediate field of `K(U_S^{1/p})`, with `S` containing the places above
-`p` and generating the ideal class group. -/
+/-- *An auxiliary Kummer subgroup of index $`[L : K]` contained in the norm group.* Here {lean}`L`
+is any intermediate field of $`K(U_S^{1/p})`, with {lean}`S` containing the places above {lean}`p`
+and generating the ideal class group. -/
 theorem exists_auxiliaryKummerIdeleClassSubgroup_index_eq_finrank
     {E : Type} [Field E] [Algebra K E]
     {p : ℕ} (hp : p.Prime) (S : Finset (HeightOneSpectrum (𝓞 K)))
@@ -236,10 +244,10 @@ theorem exists_auxiliaryKummerIdeleClassSubgroup_index_eq_finrank
 
 /-! ### The Kummer case of the second fundamental inequality -/
 
-/-- **The index divides the degree for a field inside the Kummer extension.** If `F` is an
-intermediate field of `SeparableClosure K / K` contained in `K(U_S^{1/p})` where `S` contains the
-places above `p` and generates the ideal class group, then the index of the idele-class norm group
-of `F` divides `[F : K]`. -/
+/-- *The index divides the degree for a field inside the Kummer extension.* If {lean}`F` is an
+intermediate field of {lean}`SeparableClosure K` over {lean}`K` contained in $`K(U_S^{1/p})` where
+{lean}`S` contains the places above {lean}`p` and generates the ideal class group, then the index of
+the idele-class norm group of {lean}`F` divides $`[F : K]`. -/
 private theorem index_range_ideleClassNormMap_dvd_finrank_of_le_kummerField [Fact p.Prime]
     (S : Finset (HeightOneSpectrum (NumberField.RingOfIntegers K)))
     (hS : Subgroup.closure (HeightOneSpectrum.classGroupMk ''
@@ -276,10 +284,10 @@ private theorem index_range_ideleClassNormMap_dvd_finrank_of_le_kummerField [Fac
   exact (dvd_of_eq (congrArg Subgroup.index
     (GlobalNumberFields.range_ideleClassNormMap_eq_of_algEquiv eFM)).symm).trans hdvd
 
-/-- **The Kummer case of the second fundamental inequality.** Let `L/K` be a Galois extension of
-number fields of prime degree `p`, and suppose that `K` contains the `p`-th roots of unity. Then
-the idele-class norm group has index at most `p`:
-`[C_K : N_{L/K}(C_L)] ≤ p`. -/
+/-- *The Kummer case of the second fundamental inequality.* Let $`L/K` be a Galois extension of
+number fields of prime degree {lean}`p`, and suppose that {lean}`K` contains the {lean}`p`-th roots
+of unity. Then the idele-class norm group has index at most {lean}`p`:
+$`[C_K : N_{L/K}(C_L)] \le p`. -/
 theorem index_range_ideleClassNormMap_le_of_finrank_prime
     (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
     [IsGalois K L] (p : ℕ) [Fact p.Prime] [HasEnoughRootsOfUnity K p]
@@ -321,10 +329,10 @@ theorem index_range_ideleClassNormMap_le_of_finrank_prime
     (GlobalNumberFields.range_ideleClassNormMap_eq_of_algEquiv ι.equivFieldRange)).trans_le
     (Nat.le_of_dvd (Fact.out : p.Prime).pos hdvd)
 
-/-- **The norm index of a quadratic extension.** For a quadratic extension `L/K` of number fields,
-the idele-class norm group has index two: `[C_K : N_{L/K}(C_L)] = 2`. This is the Kummer case of
-the second fundamental inequality at `p = 2`, where `K` contains `-1`, together with the first
-fundamental inequality. -/
+/-- *The norm index of a quadratic extension.* For a quadratic extension $`L/K` of number fields,
+the idele-class norm group has index two: $`[C_K : N_{L/K}(C_L)] = 2`. This is the Kummer case of
+the second fundamental inequality at $`p = 2`, where {lean}`K` contains $`-1`, together with the
+first fundamental inequality. -/
 theorem index_range_ideleClassNormMap_eq_two
     (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
     [Algebra.IsQuadraticExtension K L] :

@@ -18,106 +18,120 @@ import TauCeti.NumberTheory.NumberField.LocalGlobal.DecompositionGroup
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.RamificationIndex
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.RingTheory.DedekindDomain.PrimesAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The localization of idele cohomology at the places of `K`
+# The localization of idele cohomology at the places of $`K`
 
-Let `K` be a number field, `v` a finite place of `K` with completion `K_v`, and `G_K`, `G_{K_v}`
-the absolute Galois groups. A `K`-embedding `τ : Kˢ → K_vˢ` of separable closures picks out, for
-every finite subextension `E` of `Kˢ/K`, one place of `E` above `v`, together with an
-embedding of its completion into `K_vˢ`. Reading the component of an idele of `E` at that place
-in `K_vˢ` gives the **coordinate at `v`** of the ideles of `Kˢ`,
+Let $`K` be a number field, $`v` a finite place of $`K` with completion $`K_v`, and $`G_K`,
+$`G_{K_v}` the absolute Galois groups. A $`K`-embedding $`\tau : K^s \to K_v^s` of separable
+closures picks out, for every finite subextension $`E` of $`K^s/K`, one place of $`E` above $`v`,
+together with an embedding of its completion into $`K_v^s`. Reading the component of an idele of
+$`E` at that place in $`K_v^s` gives the *coordinate at $`v`* of the ideles of $`K^s`,
 
-```text
+```
 ideleCoeffComponent τ : I_{Kˢ} → (K_vˢ)ˣ,
 ```
 
-which is equivariant along the decomposition map `absoluteGaloisGroupMap τ : G_{K_v} → G_K`
-(`ideleCoeffComponent_smul`) and restricts to `τ` on the principal ideles
-(`ideleCoeffComponent_principalIdele`). It is built without topology on `K_vˢ`: the components above
-`v` of an idele of `E` form a unit of `K_v ⊗[K] E` (`TauCeti.finiteAdeleSemilocalHom`), which
-`a ⊗ x ↦ a τ(x)` maps to `K_vˢ`.
+which is equivariant along the decomposition map
+$`\operatorname{absoluteGaloisGroupMap}(\tau) : G_{K_v} \to G_K`
+({forward (full := TauCeti.ClassFieldTheory.ideleCoeffComponent_smul)}`ideleCoeffComponent_smul`)
+and restricts to $`\tau` on the principal ideles
+({forward (full := TauCeti.ClassFieldTheory.ideleCoeffComponent_principalIdele)}`ideleCoeffComponent_principalIdele`).
+It is built without topology on $`K_v^s`: the components above $`v` of an idele of $`E` form a unit
+of $`K_v \otimes_{K} E` ({name}`TauCeti.finiteAdeleSemilocalHom`), which
+$`a \otimes x \mapsto a \tau(x)` maps to $`K_v^s`.
 
-Pulling back along this compatible pair is the **localization of idele cohomology at `v`**,
+Pulling back along this compatible pair is the *localization of idele cohomology at $`v`*,
 
-```text
+```
 ideleBrLocalization v : H²(G_K, I_{Kˢ}) → Br K_v,
 ```
 
-the component at `v` of a global idele class. It does not depend on `τ`
-(`ideleBrLocalization_apply`): changing `τ` by `h ∈ G_K` changes the pair by the inner
-automorphism of `h`, which acts trivially on cohomology. On the image of
-`H²(G_K, (Kˢ)ˣ) = Br K` under the principal ideles it is the localization `Br K → Br K_v` of
-global Brauer classes (`ideleBrLocalization_principalIdele`). As for a global Brauer class, only
-finitely many of the localizations of a class of `H²(G_K, I_{Kˢ})` are nonzero
-(`finite_setOfPred_ideleBrLocalization_ne_zero`), so the local invariants of an idele class have
-a finite sum. Together, the localizations at all places form the localization map
-`ideleLocalization K : H²(G_K, I_{Kˢ}) → ⨁_v Br K_v`, which on principal idele classes is the
-localization map `brLocalization K` of global Brauer classes
-(`ideleLocalization_principalIdele`).
+the component at $`v` of a global idele class. It does not depend on $`\tau`
+({forward (full := TauCeti.ClassFieldTheory.ideleBrLocalization_apply)}`ideleBrLocalization_apply`):
+changing $`\tau` by $`h \in G_K` changes the pair by the inner automorphism of $`h`, which acts
+trivially on cohomology. On the image of $`H^2(G_K, (K^s)^x) = \operatorname{Br} K` under the
+principal ideles it is the localization $`\operatorname{Br} K \to \operatorname{Br} K_v` of global
+Brauer classes
+({forward (full := TauCeti.ClassFieldTheory.ideleBrLocalization_principalIdele)}`ideleBrLocalization_principalIdele`).
+As for a global Brauer class, only finitely many of the localizations of a class of
+$`H^2(G_K, I_{K^s})` are nonzero
+({forward (full := TauCeti.ClassFieldTheory.finite_setOfPred_ideleBrLocalization_ne_zero)}`finite_setOfPred_ideleBrLocalization_ne_zero`),
+so the local invariants of an idele class have a finite sum. Together, the localizations at all
+places form the localization map
+$`\operatorname{ideleLocalization}(K) : H^2(G_K, I_{K^s}) \to \bigoplus_v \operatorname{Br} K_v`,
+which on principal idele classes is the localization map $`\operatorname{brLocalization}(K)` of
+global Brauer classes
+({forward (full := TauCeti.ClassFieldTheory.ideleLocalization_principalIdele)}`ideleLocalization_principalIdele`).
 
-The same construction works at an infinite place `w` of `K`, with completion `K_w = ℝ` or `ℂ`:
-the components above `w` of an idele of `E` form a unit of `K_w ⊗[K] E`
-(`TauCeti.GlobalNumberFields.infiniteAdeleSemilocalHom`), and an embedding
-`τ : Kˢ → K_wˢ` gives the coordinate `ideleCoeffInfiniteComponent τ : I_{Kˢ} → (K_wˢ)ˣ` and the
+The same construction works at an infinite place $`w` of $`K`, with completion $`K_w = \mathbb{R}`
+or $`\mathbb{C}`: the components above $`w` of an idele of $`E` form a unit of $`K_w \otimes_{K} E`
+({name}`TauCeti.GlobalNumberFields.infiniteAdeleSemilocalHom`), and an embedding
+$`\tau : K^s \to K_w^s` gives the coordinate
+$`\operatorname{ideleCoeffInfiniteComponent}(\tau) : I_{K^s} \to (K_w^s)^\times` and the
 localization
 
-```text
+```
 ideleInfiniteBrLocalization w : H²(G_K, I_{Kˢ}) → Br K_w,
 ```
 
-with the same properties. Both are instances of one construction from the semi-local components
-of adeles, which only uses that these components are natural in `E` and send `x ∈ E` to `1 ⊗ x`.
+with the same properties. Both are instances of one construction from the semi-local components of
+adeles, which only uses that these components are natural in $`E` and send $`x \in E` to
+$`1 \otimes x`.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.ideleCoeffComponent τ`: the coordinate at `v` of the ideles of `Kˢ`
-  along `τ`.
-* `TauCeti.ClassFieldTheory.ideleBrLocalization v`: the localization
-  `H²(G_K, I_{Kˢ}) → Br K_v`.
-* `TauCeti.ClassFieldTheory.ideleCoeffInfiniteComponent τ`,
-  `TauCeti.ClassFieldTheory.ideleInfiniteBrLocalization w`: the coordinate and the localization at
-  an infinite place `w`.
-* `TauCeti.ClassFieldTheory.ideleLocalization K`: the localization map
-  `H²(G_K, I_{Kˢ}) → ⨁_v Br K_v` at all places.
+* $`\operatorname{ideleCoeffComponent}(\tau)`: the coordinate at $`v` of the ideles of $`K^s`
+  along $`\tau`.
+* {forward}`TauCeti.ClassFieldTheory.ideleBrLocalization` $`v`: the localization
+  $`H^2(G_K, I_{K^s}) \to \operatorname{Br} K_v`.
+* $`\operatorname{ideleCoeffInfiniteComponent}(\tau)`,
+  {forward}`TauCeti.ClassFieldTheory.ideleInfiniteBrLocalization` $`w`: the coordinate and the
+  localization at an infinite place $`w`.
+* {forward}`TauCeti.ClassFieldTheory.ideleLocalization` $`K`: the localization map
+  $`H^2(G_K, I_{K^s}) \to \bigoplus_v \operatorname{Br} K_v` at all places.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.ideleCoeffComponent_smul`: the coordinate is equivariant along
-  `G_{K_v} → G_K`.
-* `TauCeti.ClassFieldTheory.ideleCoeffComponent_comp`: changing `τ` by `h ∈ G_K` precomposes the
-  coordinate with the action of `h`.
-* `TauCeti.ClassFieldTheory.ideleCoeffComponent_principalIdele`: on principal ideles the coordinate
-  is `τ`.
-* `TauCeti.ClassFieldTheory.ideleBrLocalization_apply`: the localization is the pullback along the
-  pair of any `τ`.
-* `TauCeti.ClassFieldTheory.ideleBrLocalization_principalIdele`: on principal idele classes the
-  localization is `brBaseChange K K_v`.
-* `TauCeti.ClassFieldTheory.ideleInfiniteBrLocalization_apply`,
-  `TauCeti.ClassFieldTheory.ideleInfiniteBrLocalization_principalIdele`: the same two statements
-  at an infinite place.
-* `toMul_ideleCoeffComponent_ideleCoeffOfIntermediateField_eq_map_ideleFiniteCoord`: for
-  `τ` extending an embedding of a completion `E_w` above `v`, the coordinate at `v` of an idele of
-  `E` is its component at `w`.
-* `toMul_ideleCoeffInfiniteComponent_ideleCoeffOfIntermediateField_eq_map_ideleInfiniteCoord`:
+* {forward}`TauCeti.ClassFieldTheory.ideleCoeffComponent_smul`: the coordinate is equivariant along
+  $`G_{K_v} \to G_K`.
+* {forward}`TauCeti.ClassFieldTheory.ideleCoeffComponent_comp`: changing $`\tau` by $`h \in G_K`
+  precomposes the coordinate with the action of $`h`.
+* {forward}`TauCeti.ClassFieldTheory.ideleCoeffComponent_principalIdele`: on principal ideles the
+  coordinate is $`\tau`.
+* {forward}`TauCeti.ClassFieldTheory.ideleBrLocalization_apply`: the localization is the pullback
+  along the pair of any $`\tau`.
+* {forward}`TauCeti.ClassFieldTheory.ideleBrLocalization_principalIdele`: on principal idele classes
+  the localization is $`\operatorname{brBaseChange}(K, K_v)`.
+* {forward}`TauCeti.ClassFieldTheory.ideleInfiniteBrLocalization_apply`,
+  {forward}`TauCeti.ClassFieldTheory.ideleInfiniteBrLocalization_principalIdele`: the same two
+  statements at an infinite place.
+* {forward (full := TauCeti.ClassFieldTheory.toMul_ideleCoeffComponent_ideleCoeffOfIntermediateField_eq_map_ideleFiniteCoord)}`toMul_ideleCoeffComponent_ideleCoeffOfIntermediateField_eq_map_ideleFiniteCoord`:
+  for $`\tau` extending an embedding of a completion $`E_w` above $`v`, the coordinate at $`v` of an
+  idele of $`E` is its component at $`w`.
+* {forward (full := TauCeti.ClassFieldTheory.toMul_ideleCoeffInfiniteComponent_ideleCoeffOfIntermediateField_eq_map_ideleInfiniteCoord)}`toMul_ideleCoeffInfiniteComponent_ideleCoeffOfIntermediateField_eq_map_ideleInfiniteCoord`:
   the corresponding equation at an infinite place.
-* `exists_ideleCoeffComponent_ideleCoeffOfIntermediateField_eq`,
-  `exists_ideleCoeffInfiniteComponent_ideleCoeffOfIntermediateField_eq`: the embeddings reading a
-  chosen finite-place or infinite-place coordinate can be chosen simultaneously for all ideles of a
-  finite subextension.
-* `exists_ideleCoeffComponent_ideleExtension_eq`,
-  `exists_ideleCoeffInfiniteComponent_ideleExtension_eq`: at every place, some embedding reads the
-  component of each idele of `K` as the coordinate of its extension to `Kˢ`.
-* `TauCeti.ClassFieldTheory.finite_setOfPred_ideleBrLocalization_ne_zero`: a class has nonzero
-  localization at only finitely many finite places.
-* `TauCeti.ClassFieldTheory.ideleLocalization_principalIdele`: on principal idele classes the
-  localization map is `brLocalization K`.
+* {forward (full := TauCeti.ClassFieldTheory.exists_ideleCoeffComponent_ideleCoeffOfIntermediateField_eq)}`exists_ideleCoeffComponent_ideleCoeffOfIntermediateField_eq`,
+  {forward (full := TauCeti.ClassFieldTheory.exists_ideleCoeffInfiniteComponent_ideleCoeffOfIntermediateField_eq)}`exists_ideleCoeffInfiniteComponent_ideleCoeffOfIntermediateField_eq`:
+  the embeddings reading a chosen finite-place or infinite-place coordinate can be chosen
+  simultaneously for all ideles of a finite subextension.
+* {forward (full := TauCeti.ClassFieldTheory.exists_ideleCoeffComponent_ideleExtension_eq)}`exists_ideleCoeffComponent_ideleExtension_eq`,
+  {forward (full := TauCeti.ClassFieldTheory.exists_ideleCoeffInfiniteComponent_ideleExtension_eq)}`exists_ideleCoeffInfiniteComponent_ideleExtension_eq`:
+  at every place, some embedding reads the component of each idele of $`K` as the coordinate of its
+  extension to $`K^s`.
+* {forward}`TauCeti.ClassFieldTheory.finite_setOfPred_ideleBrLocalization_ne_zero`: a class has
+  nonzero localization at only finitely many finite places.
+* {forward}`TauCeti.ClassFieldTheory.ideleLocalization_principalIdele`: on principal idele classes
+  the localization map is $`\operatorname{brLocalization}(K)`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (8.1.17).
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VII, §11.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (8.1.17).
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VII, §11.
 -/
 
 public section
@@ -136,17 +150,17 @@ local notation "Ω" => FiniteGaloisIntermediateField K (SeparableClosure K)
 /-! ### Semi-local components of adeles
 
 The construction is the same at finite and at infinite places: all it uses is the family of
-semi-local components `𝔸_E → F ⊗[K] E` of the adeles of the finite Galois subextensions `E` of
-`Kˢ/K`, for the completion `F` of `K` at the place, natural in `E`. -/
+semi-local components $`\mathbb{A}_E \to F \otimes_{K} E` of the adeles of the finite Galois
+subextensions $`E` of $`K^s/K`, for the completion $`F` of $`K` at the place, natural in $`E`. -/
 
 section Generic
 
 variable (K) in
-/-- Semi-local components of the adeles of the finite Galois subextensions of `Kˢ/K` in a field
-`F` over `K`: a ring homomorphism `𝔸_E → F ⊗[K] E` for every `E`, sending `x ∈ E` to `1 ⊗ x` and
-natural along inclusions and `K`-automorphisms. -/
+/-- Semi-local components of the adeles of the finite Galois subextensions of $`K^s/K` in a field
+{lean}`F` over {lean}`K`: a ring homomorphism $`\mathbb{A}_E \to F \otimes_{K} E` for every $`E`,
+sending $`x \in E` to $`1 \otimes x` and natural along inclusions and {lean}`K`-automorphisms. -/
 private structure AdeleSemilocal (F : Type) [Field F] [Algebra K F] where
-  /-- The semi-local component of an adele of `E`. -/
+  /-- The semi-local component of an adele of {lean}`E`. -/
   hom (E : Ω) : AdeleRing (𝓞 E) E →+* F ⊗[K] E
   hom_algebraMap (E : Ω) (x : E) : hom E (algebraMap E _ x) = (1 : F) ⊗ₜ[K] x
   hom_adeleTransition {E E' : Ω} (h : E ≤ E') (a : AdeleRing (𝓞 E) E) :
@@ -158,7 +172,7 @@ private structure AdeleSemilocal (F : Type) [Field F] [Algebra K F] where
 
 variable {F : Type} [Field F] [Algebra K F]
 
-/-- The `F`-algebra map `F ⊗[K] E → Fˢ`, `a ⊗ x ↦ a τ(x)`. -/
+/-- The {lean}`F`-algebra map $`F \otimes_{K} E \to F^s`, $`a \otimes x \mapsto a \tau(x)`. -/
 private def semilocalLift (τ : SeparableClosure K →ₐ[K] SeparableClosure F) (E : Ω) :
     F ⊗[K] E →ₐ[F] SeparableClosure F :=
   Algebra.TensorProduct.lift (Algebra.ofId _ _)
@@ -172,8 +186,8 @@ private theorem semilocalLift_tmul (τ : SeparableClosure K →ₐ[K] SeparableC
       algebraMap F (SeparableClosure F) a * τ (x : SeparableClosure K) := by
   simp [semilocalLift]
 
-/-- The coordinate along `τ` of an adele of `E`: its semi-local component, mapped to `Fˢ` by
-`semilocalLift`. -/
+/-- The coordinate along {lean}`τ` of an adele of {lean}`E`: its semi-local component, mapped to
+$`F^s` by {name}`semilocalLift`. -/
 private def adeleComponent (P : AdeleSemilocal K F)
     (τ : SeparableClosure K →ₐ[K] SeparableClosure F) (E : Ω) :
     AdeleRing (𝓞 E) E →+* SeparableClosure F :=
@@ -195,8 +209,8 @@ private theorem adeleComponent_adeleTransition (P : AdeleSemilocal K F)
   -- The inclusion `E → E'` does not move `x` in `Kˢ`.
   simp
 
-/-- Acting on an adele of `E` by `h ∈ G_K` and then taking the coordinate along `τ` is taking the
-coordinate along `τ ∘ h`. -/
+/-- Acting on an adele of {lean}`E` by $`h \in G_K` and then taking the coordinate along {lean}`τ`
+is taking the coordinate along $`\tau \circ h`. -/
 private theorem adeleComponent_adeleGaloisAction (P : AdeleSemilocal K F)
     (τ : SeparableClosure K →ₐ[K] SeparableClosure F)
     (h : AbsoluteGaloisGroup K) (E : Ω) (a : AdeleRing (𝓞 E) E) :
@@ -207,7 +221,7 @@ private theorem adeleComponent_adeleGaloisAction (P : AdeleSemilocal K F)
   ext x
   simp [AlgEquiv.restrictNormal_apply]
 
-/-- Composing `τ` with `g ∈ G_F` composes the coordinate with `g`. -/
+/-- Composing {lean}`τ` with $`g \in G_F` composes the coordinate with {lean}`g`. -/
 private theorem adeleComponent_comp_left (P : AdeleSemilocal K F)
     (τ : SeparableClosure K →ₐ[K] SeparableClosure F)
     (g : AbsoluteGaloisGroup F) (E : Ω) (a : AdeleRing (𝓞 E) E) :
@@ -218,7 +232,7 @@ private theorem adeleComponent_comp_left (P : AdeleSemilocal K F)
   ext x
   simp
 
-/-- The coordinate along `τ` of the ideles of `Kˢ`. -/
+/-- The coordinate along {lean}`τ` of the ideles of $`K^s`. -/
 private def ideleComponent (P : AdeleSemilocal K F)
     (τ : SeparableClosure K →ₐ[K] SeparableClosure F) :
     IdeleCoeff K →+ UnitsCoeff F :=
@@ -302,7 +316,8 @@ private theorem ideleComponent_principalIdele (P : AdeleSemilocal K F)
   rw [hxu, principalIdele_ofMul_map_algebraMap]
   simp [toMul_ideleComponent_ideleCoeffOf, adeleComponent_apply, P.hom_algebraMap]
 
-/-- The localization `H²(G_K, I_{Kˢ}) → Br F` along the semi-local components `P`. -/
+/-- The localization $`H^2(G_K, I_{K^s}) \to \operatorname{Br} F` along the semi-local components
+{lean}`P`. -/
 private def semilocalBrLocalization (P : AdeleSemilocal K F) :
     H2 (AbsoluteGaloisGroup K) (IdeleCoeff K) →+ Br F :=
   (unitsRepH2Equiv F : H2 (AbsoluteGaloisGroup F) (UnitsCoeff F) →+ Br F).comp
@@ -358,7 +373,7 @@ end Generic
 
 section Finite
 
-/-- The semi-local components above a finite place `v` of the finite parts of adeles. -/
+/-- The semi-local components above a finite place {lean}`v` of the finite parts of adeles. -/
 private def finiteAdeleSemilocal (v : HeightOneSpectrum (𝓞 K)) :
     AdeleSemilocal K (v.adicCompletion K) where
   hom E := (finiteAdeleSemilocalHom E v).comp (RingHom.snd (InfiniteAdeleRing E) _)
@@ -381,19 +396,19 @@ private def finiteAdeleSemilocal (v : HeightOneSpectrum (𝓞 K)) :
 
 variable (τ : SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K))
 
-/-- **The coordinate at `v` of the ideles of `Kˢ`** along a `K`-embedding
-`τ : Kˢ →ₐ[K] K_vˢ` of separable closures: an idele `a` of a finite subextension `E` of
-`Kˢ/K` goes to the image of its components above `v`, read in `K_v ⊗[K] E`, under the
-`K_v`-algebra map `a ⊗ x ↦ a τ(x)` to `K_vˢ`
-(`toMul_ideleCoeffComponent_ideleCoeffOfIntermediateField`). A ring
-homomorphism from `K_v ⊗[K] E ≃ ∏_{w ∣ v} E_w` to a field factors through a single factor `E_w`,
-so this reads the component of the idele at one place `w` of `E` above `v`, embedded in
-`K_vˢ`. -/
+/-- *The coordinate at {lean}`v` of the ideles of $`K^s`* along a {lean}`K`-embedding
+{lean}`τ` of separable closures $`K^s \to K_v^s`: an idele $`a` of a finite subextension $`E` of
+$`K^s/K` goes to the image of its components above {lean}`v`, read in $`K_v \otimes_{K} E`,
+under the $`K_v`-algebra map $`a \otimes x \mapsto a \tau(x)` to $`K_v^s`
+({forward}`toMul_ideleCoeffComponent_ideleCoeffOfIntermediateField`). A ring homomorphism from
+$`K_v \otimes_{K} E \simeq \prod_{w \mid v} E_w` to a field factors through a single factor $`E_w`,
+so this reads the component of the idele at one place $`w` of $`E` above {lean}`v`, embedded in
+$`K_v^s`. -/
 def ideleCoeffComponent : IdeleCoeff K →+ UnitsCoeff (v.adicCompletion K) :=
   ideleComponent (finiteAdeleSemilocal v) τ
 
-/-- **The coordinate at `v` of an idele of `E`**: the image of its components above `v`, read in
-`K_v ⊗[K] E`, under `a ⊗ x ↦ a τ(x)`. -/
+/-- *The coordinate at {lean}`v` of an idele of {lean}`E`*: the image of its components above
+{lean}`v`, read in $`K_v \otimes_{K} E`, under $`a \otimes x \mapsto a \tau(x)`. -/
 theorem toMul_ideleCoeffComponent_ideleCoeffOfIntermediateField
     (E : IntermediateField K (SeparableClosure K)) [NumberField E]
     (a : IdeleGroup (𝓞 E) E) :
@@ -411,37 +426,39 @@ theorem toMul_ideleCoeffComponent_ideleCoeffOfIntermediateField
   rw [NumberField.adeleExtension_snd]
   exact finiteAdeleSemilocalHom_finiteAdeleExtension (M := M) v b.2
 
-/-- **Changing the embedding by an automorphism** `h` of `Kˢ` precomposes the coordinate at `v`
-with the action of `h` on the ideles. -/
+/-- *Changing the embedding by an automorphism* {lean}`h` of $`K^s` precomposes the coordinate at
+{lean}`v` with the action of {lean}`h` on the ideles. -/
 theorem ideleCoeffComponent_comp (h : AbsoluteGaloisGroup K) (x : IdeleCoeff K) :
     ideleCoeffComponent (τ.comp (h : SeparableClosure K →ₐ[K] SeparableClosure K)) x =
       ideleCoeffComponent τ (h • x) :=
   ideleComponent_comp (finiteAdeleSemilocal v) τ h x
 
-/-- **The coordinate at `v` is equivariant** along the decomposition map
-`absoluteGaloisGroupMap τ : G_{K_v} → G_K`. -/
+/-- *The coordinate at {lean}`v` is equivariant* along the decomposition map
+$`\operatorname{absoluteGaloisGroupMap}(\tau) : G_{K_v} \to G_K`. -/
 theorem ideleCoeffComponent_smul (g : AbsoluteGaloisGroup (v.adicCompletion K)) (x : IdeleCoeff K) :
     ideleCoeffComponent τ (absoluteGaloisGroupMap τ g • x) = g • ideleCoeffComponent τ x :=
   ideleComponent_smul (finiteAdeleSemilocal v) τ g x
 
-/-- **On principal ideles the coordinate at `v` is `τ`**: the coordinate of the principal idele
-of a unit `x` of `Kˢ` is `τ x`. -/
+/-- *On principal ideles the coordinate at {lean}`v` is {lean}`τ`*: the coordinate of the principal
+idele of a unit {lean}`x` of $`K^s` is $`\tau x`. -/
 @[simp]
 theorem ideleCoeffComponent_principalIdele (x : UnitsCoeff K) :
     ideleCoeffComponent τ (principalIdele K x) = unitsCoeffBaseChange τ x :=
   ideleComponent_principalIdele (finiteAdeleSemilocal v) τ x
 
 variable (v) in
-/-- **The localization of idele cohomology at a finite place** `v`,
-`H²(G_K, I_{Kˢ}) → Br K_v`: the pullback along the decomposition map
-`G_{K_v} → G_K` and the coordinate at `v` of the ideles (`ideleCoeffComponent`) of an embedding of
-separable closures `Kˢ → K_vˢ`, followed by the identification of `H²(G_{K_v}, (K_vˢ)ˣ)` with
-`Br K_v`. It does not depend on the embedding (`ideleBrLocalization_apply`). -/
+/-- *The localization of idele cohomology at a finite place* {lean}`v`,
+$`H^2(G_K, I_{K^s}) \to \operatorname{Br} K_v`: the pullback along the decomposition map
+$`G_{K_v} \to G_K` and the coordinate at {lean}`v` of the ideles ({name}`ideleCoeffComponent`) of an
+embedding of separable closures $`K^s \to K_v^s`, followed by the identification of
+$`H^2(G_{K_v}, (K_v^s)^x)` with $`\operatorname{Br} K_v`. It does not depend on the embedding
+({forward}`ideleBrLocalization_apply`). -/
 def ideleBrLocalization : H2 (AbsoluteGaloisGroup K) (IdeleCoeff K) →+ Br (v.adicCompletion K) :=
   semilocalBrLocalization (finiteAdeleSemilocal v)
 
-/-- **The localization of idele cohomology is the pullback along any embedding** `τ` of separable
-closures, through the decomposition map of `τ` and the coordinate at `v` along `τ`. -/
+/-- *The localization of idele cohomology is the pullback along any embedding* {lean}`τ` of
+separable closures, through the decomposition map of {lean}`τ` and the coordinate at {lean}`v` along
+{lean}`τ`. -/
 theorem ideleBrLocalization_apply (x : H2 (AbsoluteGaloisGroup K) (IdeleCoeff K)) :
     ideleBrLocalization v x =
       unitsRepH2Equiv (v.adicCompletion K)
@@ -451,9 +468,9 @@ theorem ideleBrLocalization_apply (x : H2 (AbsoluteGaloisGroup K) (IdeleCoeff K)
           (ideleCoeffComponent_smul τ) x) :=
   semilocalBrLocalization_apply (finiteAdeleSemilocal v) τ x
 
-/-- **On principal idele classes, the localization is the localization of Brauer classes**: the
-class in `H²(G_K, I_{Kˢ})` of a Brauer class `x ∈ Br K = H²(G_K, (Kˢ)ˣ)`, along the principal
-ideles, localizes at `v` to the base change of `x` to `K_v`. -/
+/-- *On principal idele classes, the localization is the localization of Brauer classes*: the class
+in $`H^2(G_K, I_{K^s})` of a Brauer class $`x \in \operatorname{Br} K = H^2(G_K, (K^s)^x)`, along
+the principal ideles, localizes at {lean}`v` to the base change of {lean}`x` to $`K_v`. -/
 theorem ideleBrLocalization_principalIdele (x : H2 (AbsoluteGaloisGroup K) (UnitsCoeff K)) :
     ideleBrLocalization v (explicitCoeff2 (AbsoluteGaloisGroup K) (UnitsCoeff K)
         (principalIdele K) continuous_of_discreteTopology x) =
@@ -468,7 +485,7 @@ section Infinite
 
 variable {w : InfinitePlace K}
 
-/-- The semi-local components above an infinite place `w` of the infinite parts of adeles. -/
+/-- The semi-local components above an infinite place {lean}`w` of the infinite parts of adeles. -/
 private def infiniteAdeleSemilocal (w : InfinitePlace K) : AdeleSemilocal K w.Completion where
   hom E := (GlobalNumberFields.infiniteAdeleSemilocalHom E w).comp
     (RingHom.fst _ (FiniteAdeleRing (𝓞 E) E))
@@ -492,17 +509,17 @@ private def infiniteAdeleSemilocal (w : InfinitePlace K) : AdeleSemilocal K w.Co
 
 variable (τ : SeparableClosure K →ₐ[K] SeparableClosure w.Completion)
 
-/-- **The coordinate at an infinite place `w` of the ideles of `Kˢ`** along a `K`-embedding
-`τ : Kˢ →ₐ[K] K_wˢ` of separable closures: an idele `a` of a finite subextension `E` of
-`Kˢ/K` goes to the image of its components above `w`, read in `K_w ⊗[K] E`, under the
-`K_w`-algebra map `a ⊗ x ↦ a τ(x)` to `K_wˢ`
-(`toMul_ideleCoeffInfiniteComponent_ideleCoeffOfIntermediateField`).
-It reads the component of the idele at one place of `E` above `w`, embedded in `K_wˢ`. -/
+/-- *The coordinate at an infinite place {lean}`w` of the ideles of $`K^s`* along a
+{lean}`K`-embedding {lean}`τ` of separable closures $`K^s \to K_w^s`: an idele $`a` of a finite
+subextension $`E` of $`K^s/K` goes to the image of its components above {lean}`w`, read in
+$`K_w \otimes_{K} E`, under the $`K_w`-algebra map $`a \otimes x \mapsto a \tau(x)` to $`K_w^s`
+({forward}`toMul_ideleCoeffInfiniteComponent_ideleCoeffOfIntermediateField`). It reads the component
+of the idele at one place of $`E` above {lean}`w`, embedded in $`K_w^s`. -/
 def ideleCoeffInfiniteComponent : IdeleCoeff K →+ UnitsCoeff w.Completion :=
   ideleComponent (infiniteAdeleSemilocal w) τ
 
-/-- **The coordinate at `w` of an idele of `E`**: the image of its components above `w`, read in
-`K_w ⊗[K] E`, under `a ⊗ x ↦ a τ(x)`. -/
+/-- *The coordinate at {lean}`w` of an idele of {lean}`E`*: the image of its components above
+{lean}`w`, read in $`K_w \otimes_{K} E`, under $`a \otimes x \mapsto a \tau(x)`. -/
 theorem toMul_ideleCoeffInfiniteComponent_ideleCoeffOfIntermediateField
     (E : IntermediateField K (SeparableClosure K)) [NumberField E]
     (a : IdeleGroup (𝓞 E) E) :
@@ -522,9 +539,9 @@ theorem toMul_ideleCoeffInfiniteComponent_ideleCoeffOfIntermediateField
   exact GlobalNumberFields.infiniteAdeleSemilocalHom_infiniteAdeleExtension (M := M) w b.1
 
 attribute [local instance] AbsoluteValue.Completion.algebraOfLiesOver in
-/-- The coordinate at an infinite place through a completion of a finite subextension.
-If `τ` agrees on `E` with an embedding `τ'` of `E_u`, the coordinate is the component at `u`
-embedded by `τ'`. No normality of `E/K` is needed. -/
+/-- The coordinate at an infinite place through a completion of a finite subextension. If {lean}`τ`
+agrees on {lean}`E` with an embedding {lean}`τ'` of $`E_u`, the coordinate is the component at
+{lean}`u` embedded by {lean}`τ'`. No normality of $`E/K` is needed. -/
 theorem toMul_ideleCoeffInfiniteComponent_ideleCoeffOfIntermediateField_eq_map_ideleInfiniteCoord
     {E : IntermediateField K (SeparableClosure K)} [NumberField E] {w : InfinitePlace K}
     (u : InfinitePlace E) [u.LiesOver w]
@@ -551,9 +568,9 @@ theorem toMul_ideleCoeffInfiniteComponent_ideleCoeffOfIntermediateField_eq_map_i
 
 attribute [local instance] AbsoluteValue.Completion.algebraOfLiesOver in
 /-- Every infinite completion coordinate of an idele of a finite subextension is a coordinate
-of the corresponding idele of `Kˢ`, along suitable embeddings of separable closures: the
-archimedean analogue of `exists_ideleCoeffComponent_ideleCoeffOfIntermediateField_eq`. The
-subextension need not be normal over `K`, and the embeddings work simultaneously for all its
+of the corresponding idele of $`K^s`, along suitable embeddings of separable closures: the
+archimedean analogue of {forward}`exists_ideleCoeffComponent_ideleCoeffOfIntermediateField_eq`. The
+subextension need not be normal over {lean}`K`, and the embeddings work simultaneously for all its
 ideles. -/
 theorem exists_ideleCoeffInfiniteComponent_ideleCoeffOfIntermediateField_eq
     {E : IntermediateField K (SeparableClosure K)} [NumberField E] {w : InfinitePlace K}
@@ -576,39 +593,41 @@ theorem exists_ideleCoeffInfiniteComponent_ideleCoeffOfIntermediateField_eq
       τ (fun x ↦ ?_) a⟩
   exact congrArg (fun ψ : E →ₐ[K] _ ↦ ψ x) hτ
 
-/-- **Changing the embedding by an automorphism** `h` of `Kˢ` precomposes the coordinate at `w`
-with the action of `h` on the ideles. -/
+/-- *Changing the embedding by an automorphism* {lean}`h` of $`K^s` precomposes the coordinate at
+{lean}`w` with the action of {lean}`h` on the ideles. -/
 theorem ideleCoeffInfiniteComponent_comp (h : AbsoluteGaloisGroup K) (x : IdeleCoeff K) :
     ideleCoeffInfiniteComponent (τ.comp (h : SeparableClosure K →ₐ[K] SeparableClosure K)) x =
       ideleCoeffInfiniteComponent τ (h • x) :=
   ideleComponent_comp (infiniteAdeleSemilocal w) τ h x
 
-/-- **The coordinate at `w` is equivariant** along the decomposition map
-`absoluteGaloisGroupMap τ : G_{K_w} → G_K`. -/
+/-- *The coordinate at {lean}`w` is equivariant* along the decomposition map
+$`\operatorname{absoluteGaloisGroupMap}(\tau) : G_{K_w} \to G_K`. -/
 theorem ideleCoeffInfiniteComponent_smul (g : AbsoluteGaloisGroup w.Completion)
     (x : IdeleCoeff K) :
     ideleCoeffInfiniteComponent τ (absoluteGaloisGroupMap τ g • x) =
       g • ideleCoeffInfiniteComponent τ x :=
   ideleComponent_smul (infiniteAdeleSemilocal w) τ g x
 
-/-- **On principal ideles the coordinate at `w` is `τ`**: the coordinate of the principal idele
-of a unit `x` of `Kˢ` is `τ x`. -/
+/-- *On principal ideles the coordinate at {lean}`w` is {lean}`τ`*: the coordinate of the principal
+idele of a unit {lean}`x` of $`K^s` is $`\tau x`. -/
 @[simp]
 theorem ideleCoeffInfiniteComponent_principalIdele (x : UnitsCoeff K) :
     ideleCoeffInfiniteComponent τ (principalIdele K x) = unitsCoeffBaseChange τ x :=
   ideleComponent_principalIdele (infiniteAdeleSemilocal w) τ x
 
 variable (w) in
-/-- **The localization of idele cohomology at an infinite place** `w`,
-`H²(G_K, I_{Kˢ}) → Br K_w`: the pullback along the decomposition map `G_{K_w} → G_K` and the
-coordinate at `w` of the ideles (`ideleCoeffInfiniteComponent`) of an embedding of separable
-closures `Kˢ → K_wˢ`, followed by the identification of `H²(G_{K_w}, (K_wˢ)ˣ)` with `Br K_w`. It
-does not depend on the embedding (`ideleInfiniteBrLocalization_apply`). -/
+/-- *The localization of idele cohomology at an infinite place* {lean}`w`,
+$`H^2(G_K, I_{K^s}) \to \operatorname{Br} K_w`: the pullback along the decomposition map
+$`G_{K_w} \to G_K` and the coordinate at {lean}`w` of the ideles
+({name}`ideleCoeffInfiniteComponent`) of an embedding of separable closures $`K^s \to K_w^s`,
+followed by the identification of $`H^2(G_{K_w}, (K_w^s)^x)` with $`\operatorname{Br} K_w`. It does
+not depend on the embedding ({forward}`ideleInfiniteBrLocalization_apply`). -/
 def ideleInfiniteBrLocalization : H2 (AbsoluteGaloisGroup K) (IdeleCoeff K) →+ Br w.Completion :=
   semilocalBrLocalization (infiniteAdeleSemilocal w)
 
-/-- **The localization of idele cohomology at `w` is the pullback along any embedding** `τ` of
-separable closures, through the decomposition map of `τ` and the coordinate at `w` along `τ`. -/
+/-- *The localization of idele cohomology at {lean}`w` is the pullback along any embedding*
+{lean}`τ` of separable closures, through the decomposition map of {lean}`τ` and the coordinate at
+{lean}`w` along {lean}`τ`. -/
 theorem ideleInfiniteBrLocalization_apply (x : H2 (AbsoluteGaloisGroup K) (IdeleCoeff K)) :
     ideleInfiniteBrLocalization w x =
       unitsRepH2Equiv w.Completion
@@ -617,9 +636,9 @@ theorem ideleInfiniteBrLocalization_apply (x : H2 (AbsoluteGaloisGroup K) (Idele
           continuous_of_discreteTopology (ideleCoeffInfiniteComponent_smul τ) x) :=
   semilocalBrLocalization_apply (infiniteAdeleSemilocal w) τ x
 
-/-- **On principal idele classes, the localization at `w` is the localization of Brauer
-classes**: the class in `H²(G_K, I_{Kˢ})` of a Brauer class `x ∈ Br K`, along the principal
-ideles, localizes at `w` to the base change of `x` to `K_w`. -/
+/-- *On principal idele classes, the localization at {lean}`w` is the localization of Brauer
+classes*: the class in $`H^2(G_K, I_{K^s})` of a Brauer class $`x \in \operatorname{Br} K`, along
+the principal ideles, localizes at {lean}`w` to the base change of {lean}`x` to $`K_w`. -/
 theorem ideleInfiniteBrLocalization_principalIdele
     (x : H2 (AbsoluteGaloisGroup K) (UnitsCoeff K)) :
     ideleInfiniteBrLocalization w (explicitCoeff2 (AbsoluteGaloisGroup K) (UnitsCoeff K)
@@ -631,23 +650,24 @@ end Infinite
 
 /-! ### Finite support
 
-A class of `H²(G_K, I_{Kˢ})` is represented by a cocycle with finitely many values, all ideles of
-one finite Galois subextension `E` of `Kˢ/K`. At a place `w` of `E` that is unramified over `K` and
-at which all these ideles are units, choose the embedding `τ` of separable closures through the
-completion `E_w`: the coordinate along `τ` is then the component at `w`
-(`toMul_ideleCoeffComponent_ideleCoeffOfIntermediateField_eq_map_ideleFiniteCoord`), so the
-localization at the place `v` below `w` is inflated from a cocycle of the unramified layer
-`E_w/K_v` with values in its units of valuation one, and vanishes
-(`mk_eq_zero_of_forall_mem_unitFiltration_zero`). -/
+A class of $`H^2(G_K, I_{K^s})` is represented by a cocycle with finitely many values, all ideles of
+one finite Galois subextension $`E` of $`K^s/K`. At a place $`w` of $`E` that is unramified over
+$`K` and at which all these ideles are units, choose the embedding $`\tau` of separable closures
+through the completion $`E_w`: the coordinate along $`\tau` is then the component at $`w`
+({forward}`toMul_ideleCoeffComponent_ideleCoeffOfIntermediateField_eq_map_ideleFiniteCoord`), so the
+localization at the place $`v` below $`w` is inflated from a cocycle of the unramified layer
+$`E_w/K_v` with values in its units of valuation one, and vanishes
+({name}`mk_eq_zero_of_forall_mem_unitFiltration_zero`). -/
 
 section FiniteSupport
 
 open scoped AdicCompletionExtension
 
-/-- **The coordinate at `v` through a completion of `E`.** If the embedding `τ : Kˢ → K_vˢ` agrees
-on a finite subextension `E` with an embedding `τ'` of the completion `E_w` at a place `w`
-of `E` above `v`, then the coordinate at `v` along `τ` of an idele of `E` is its component at `w`,
-embedded in `K_vˢ` by `τ'`. -/
+/-- *The coordinate at {lean}`v` through a completion of {lean}`E`.* If the embedding
+$`\tau : K^s \to K_v^s` agrees on a finite subextension {lean}`E` with an embedding {lean}`τ'` of
+the completion $`E_w` at a place {lean}`w` of {lean}`E` above {lean}`v`, then the coordinate at
+{lean}`v` along {lean}`τ` of an idele of {lean}`E` is its component at {lean}`w`, embedded in
+$`K_v^s` by {lean}`τ'`. -/
 theorem toMul_ideleCoeffComponent_ideleCoeffOfIntermediateField_eq_map_ideleFiniteCoord
     {E : IntermediateField K (SeparableClosure K)} [NumberField E]
     (w : HeightOneSpectrum (𝓞 E)) [w.asIdeal.LiesOver v.asIdeal]
@@ -675,8 +695,8 @@ theorem toMul_ideleCoeffComponent_ideleCoeffOfIntermediateField_eq_map_ideleFini
     semilocalEquiv_finiteAdeleSemilocalHom, Pi.evalAlgHom_apply]
 
 /-- Every finite completion coordinate of an idele of a finite subextension is a coordinate
-of the corresponding idele of `Kˢ`, along suitable embeddings of separable closures. The
-subextension need not be normal over `K`, and the embeddings work simultaneously for all its
+of the corresponding idele of $`K^s`, along suitable embeddings of separable closures. The
+subextension need not be normal over {lean}`K`, and the embeddings work simultaneously for all its
 ideles. -/
 theorem exists_ideleCoeffComponent_ideleCoeffOfIntermediateField_eq
     {E : IntermediateField K (SeparableClosure K)} [NumberField E]
@@ -697,8 +717,9 @@ theorem exists_ideleCoeffComponent_ideleCoeffOfIntermediateField_eq
   intro x
   exact congrArg (fun ψ : E →ₐ[K] _ ↦ ψ x) hτ
 
-/-- Two elements of `G_{K_v}` with the same restriction to `τ'(E_w)` have images in `G_K` with the
-same restriction to `E`, for an embedding `τ` of `Kˢ` extending `τ'` on `E`. -/
+/-- Two elements of $`G_{K_v}` with the same restriction to $`\tau'(E_w)` have images in $`G_K` with
+the same restriction to {lean}`E`, for an embedding {lean}`τ` of $`K^s` extending {lean}`τ'` on
+{lean}`E`. -/
 private theorem absoluteGaloisGroupMap_inv_mul_mem_fixingSubgroup {E : Ω}
     (w : HeightOneSpectrum (𝓞 E)) [w.asIdeal.LiesOver v.asIdeal]
     (τ' : w.adicCompletion E →ₐ[v.adicCompletion K] SeparableClosure (v.adicCompletion K))
@@ -716,9 +737,10 @@ private theorem absoluteGaloisGroupMap_inv_mul_mem_fixingSubgroup {E : Ω}
   rw [AlgEquiv.mul_apply, AlgEquiv.aut_inv, AlgEquiv.symm_apply_eq]
   exact τ.injective ((hE g' ⟨x, hx⟩).trans ((congrArg _ (by rw [hgg'])).trans (hE g ⟨x, hx⟩).symm))
 
-/-- The cocycle pulled back from `z` along the pair of `τ` is read off `Gal(E_w/K_v)` through `τ'`,
-if the values of `z` are the ideles `a` of `E`, `τ` extends `τ'` on `E`, and `u` reads the
-components at `w` of the `a`. -/
+/-- The cocycle pulled back from {lean}`z` along the pair of {lean}`τ` is read off
+$`\operatorname{Gal}(E_w/K_v)` through {lean}`τ'`, if the values of {lean}`z` are the ideles
+{lean}`a` of {lean}`E`, {lean}`τ` extends {lean}`τ'` on {lean}`E`, and {lean}`u` reads the
+components at {lean}`w` of the {lean}`a`. -/
 private theorem cocyclesMap2_ideleCoeffComponent_apply {E : Ω}
     {U : OpenNormalSubgroup (AbsoluteGaloisGroup K)} (z : Z2 (AbsoluteGaloisGroup K) (IdeleCoeff K))
     (a : (AbsoluteGaloisGroup K ⧸ U.toSubgroup) × (AbsoluteGaloisGroup K ⧸ U.toSubgroup) →
@@ -749,10 +771,11 @@ private theorem cocyclesMap2_ideleCoeffComponent_apply {E : Ω}
   rw [embeddedUnitsEquivInvariants_apply, toMul_coe_embeddedUnitsInvariants]
   exact congrArg (Units.map _) (hu g h).symm
 
-/-- The localization at `v` of the class of a cocycle `z` vanishes if `z` factors through
-`G_K ⧸ U`, its values are the ideles `a` of a finite Galois subextension `E` fixed by `U`, and
-some place `w` of `E` above `v` is unramified over `K` with all the `a` units at `w`; here `τ`
-is an embedding of separable closures extending an embedding `τ'` of `E_w` on `E`. -/
+/-- The localization at {lean}`v` of the class of a cocycle {lean}`z` vanishes if {lean}`z` factors
+through $`G_K / U`, its values are the ideles {lean}`a` of a finite Galois subextension {lean}`E`
+fixed by {lean}`U`, and some place {lean}`w` of {lean}`E` above {lean}`v` is unramified over
+{lean}`K` with all the {lean}`a` units at {lean}`w`; here {lean}`τ` is an embedding of separable
+closures extending an embedding {lean}`τ'` of $`E_w` on {lean}`E`. -/
 private theorem ideleBrLocalization_eq_zero_of_isUnramified {E : Ω}
     {U : OpenNormalSubgroup (AbsoluteGaloisGroup K)}
     (hU : (E : IntermediateField K (SeparableClosure K)).fixingSubgroup ≤ U.toSubgroup)
@@ -792,8 +815,9 @@ private theorem ideleBrLocalization_eq_zero_of_isUnramified {E : Ω}
     (cocyclesMap2_ideleCoeffComponent_apply z a ha w τ' τ hτ u fun g h ↦ by
       simp only [u, hlift]), map_zero]
 
-/-- **The localization of idele cohomology is finitely supported**: a class of `H²(G_K, I_{Kˢ})`
-has nonzero localization `ideleBrLocalization v` at only finitely many finite places `v`. -/
+/-- *The localization of idele cohomology is finitely supported*: a class of $`H^2(G_K, I_{K^s})`
+has nonzero localization {name}`ideleBrLocalization` $`v` at only finitely many finite places $`v`.
+-/
 theorem finite_setOfPred_ideleBrLocalization_ne_zero
     (x : H2 (AbsoluteGaloisGroup K) (IdeleCoeff K)) :
     {v : HeightOneSpectrum (𝓞 K) | ideleBrLocalization v x ≠ 0}.Finite := by
@@ -845,12 +869,12 @@ theorem finite_setOfPred_ideleBrLocalization_ne_zero
 
 end FiniteSupport
 
-/-! ### The coordinates of the ideles of `K`
+/-! ### The coordinates of the ideles of $`K`
 
-An idele of `K` is an invariant idele of `Kˢ`, by extension to the bottom subextension `K` of
-`Kˢ/K`. At every place, some embedding of separable closures reads its component there as its
+An idele of $`K` is an invariant idele of $`K^s`, by extension to the bottom subextension $`K` of
+$`K^s/K`. At every place, some embedding of separable closures reads its component there as its
 coordinate. These are the coordinates consumed by the character formula for the Artin map on
-idele classes of `K`. -/
+idele classes of $`K`. -/
 
 section Ground
 
@@ -859,9 +883,9 @@ open scoped AdicCompletionExtension
 local notation "E₀" => ((⊥ : Ω) : IntermediateField K (SeparableClosure K))
 
 variable (v) in
-/-- **The coordinates at a finite place of the ideles of `K`.** Some embedding
-`τ : Kˢ → K_vˢ` of separable closures reads, for every idele `a` of `K`, its component
-`a_v ∈ K_vˣ` as the coordinate at `v` of the extension of `a` to `Kˢ`. -/
+/-- *The coordinates at a finite place of the ideles of {lean}`K`.* Some embedding
+$`\tau : K^s \to K_v^s` of separable closures reads, for every idele $`a` of {lean}`K`, its
+component $`a_v \in K_v^x` as the coordinate at {lean}`v` of the extension of $`a` to $`K^s`. -/
 theorem exists_ideleCoeffComponent_ideleExtension_eq :
     ∃ τ : SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K),
       ∀ a : IdeleGroup (𝓞 K) K,
@@ -885,9 +909,9 @@ theorem exists_ideleCoeffComponent_ideleExtension_eq :
   exact τ'.commutes _
 
 attribute [local instance] AbsoluteValue.Completion.algebraOfLiesOver in
-/-- **The coordinates at an infinite place of the ideles of `K`.** Some embedding
-`τ : Kˢ → K_wˢ` of separable closures reads, for every idele `a` of `K`, its component
-`a_w ∈ K_wˣ` as the coordinate at `w` of the extension of `a` to `Kˢ`. -/
+/-- *The coordinates at an infinite place of the ideles of {lean}`K`.* Some embedding
+$`\tau : K^s \to K_w^s` of separable closures reads, for every idele $`a` of {lean}`K`, its
+component $`a_w \in K_w^x` as the coordinate at {lean}`w` of the extension of $`a` to $`K^s`. -/
 theorem exists_ideleCoeffInfiniteComponent_ideleExtension_eq (w : InfinitePlace K) :
     ∃ τ : SeparableClosure K →ₐ[K] SeparableClosure w.Completion,
       ∀ a : IdeleGroup (𝓞 K) K,
@@ -915,12 +939,13 @@ end Ground
 section Localization
 
 variable (K) in
-/-- **The localization of idele cohomology at all places**, `H²(G_K, I_{Kˢ}) → ⨁_v Br K_v`: the
-localizations `ideleBrLocalization v` at the finite places, a finitely supported family by
-`finite_setOfPred_ideleBrLocalization_ne_zero`, together with the localizations
-`ideleInfiniteBrLocalization w` at the infinite places. Its target is the target of the
-localization map `brLocalization K` of global Brauer classes, which it extends along the principal
-ideles (`ideleLocalization_principalIdele`). -/
+/-- *The localization of idele cohomology at all places*,
+$`H^2(G_K, I_{K^s}) \to \bigoplus_v \operatorname{Br} K_v`: the localizations
+{name}`ideleBrLocalization` $`v` at the finite places, a finitely supported family by
+{name}`finite_setOfPred_ideleBrLocalization_ne_zero`, together with the localizations
+{name}`ideleInfiniteBrLocalization` $`w` at the infinite places. Its target is the target of the
+localization map {lean}`brLocalization K` of global Brauer classes, which it extends along the
+principal ideles ({forward}`ideleLocalization_principalIdele`). -/
 def ideleLocalization : H2 (AbsoluteGaloisGroup K) (IdeleCoeff K) →+
     (Π₀ v : HeightOneSpectrum (𝓞 K), Br (v.adicCompletion K)) ×
       ((w : InfinitePlace K) → Br w.Completion) where
@@ -930,22 +955,24 @@ def ideleLocalization : H2 (AbsoluteGaloisGroup K) (IdeleCoeff K) →+
   map_zero' := Prod.ext (DFinsupp.ext fun _ ↦ by simp) (funext fun _ ↦ map_zero _)
   map_add' x y := Prod.ext (DFinsupp.ext fun _ ↦ by simp) (funext fun _ ↦ map_add _ x y)
 
-/-- The component of the localization map at a finite place `v` is `ideleBrLocalization v`. -/
+/-- The component of the localization map at a finite place {lean}`v` is
+{lean}`ideleBrLocalization v`. -/
 @[simp]
 theorem ideleLocalization_fst_apply (x : H2 (AbsoluteGaloisGroup K) (IdeleCoeff K))
     (v : HeightOneSpectrum (𝓞 K)) : (ideleLocalization K x).1 v = ideleBrLocalization v x :=
   DFinsupp.ofSupportFinite_apply _ _ v
 
-/-- The component of the localization map at an infinite place `w` is
-`ideleInfiniteBrLocalization w`. -/
+/-- The component of the localization map at an infinite place {lean}`w` is
+{lean}`ideleInfiniteBrLocalization w`. -/
 @[simp]
 theorem ideleLocalization_snd_apply (x : H2 (AbsoluteGaloisGroup K) (IdeleCoeff K))
     (w : InfinitePlace K) : (ideleLocalization K x).2 w = ideleInfiniteBrLocalization w x :=
   (rfl)
 
-/-- **On principal idele classes, the localization map is that of Brauer classes**: the class in
-`H²(G_K, I_{Kˢ})` of a Brauer class `x ∈ Br K`, along the principal ideles, localizes to the
-family `brLocalization K x` of its base changes to all completions. -/
+/-- *On principal idele classes, the localization map is that of Brauer classes*: the class in
+$`H^2(G_K, I_{K^s})` of a Brauer class $`x \in \operatorname{Br} K`, along the principal ideles,
+localizes to the family $`\operatorname{brLocalization}(K, x)` of its base changes to all
+completions. -/
 theorem ideleLocalization_principalIdele (x : H2 (AbsoluteGaloisGroup K) (UnitsCoeff K)) :
     ideleLocalization K (explicitCoeff2 (AbsoluteGaloisGroup K) (UnitsCoeff K)
         (principalIdele K) continuous_of_discreteTopology x) =

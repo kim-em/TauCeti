@@ -10,57 +10,63 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Formation.GroundNorm
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Basic
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.NegativeCorestriction
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Restriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction of finite-layer Tate cohomology
 
-For a restriction of finite normal layers `K/E` inside `K/F`, this file defines corestriction
+For a restriction of finite normal layers $`K/E` inside $`K/F`, this file defines corestriction
 
-`Ĥʳ(Gal(K/E), A^V) ⟶ Ĥʳ(Gal(K/F), A^V)`
+$`\hat{H}^r(\operatorname{Gal}(K/E), A^V) \longrightarrow \hat{H}^r(\operatorname{Gal}(K/F), A^V)`
 
-in every integer degree. The construction uses the canonical identification of the smaller
-Galois group with the image of its inclusion into the larger one. In positive degrees it is the
-ordinary cohomological corestriction from
-`TauCeti.NumberTheory.ClassFieldTheory.Formation.Corestriction`; in degrees zero and minus one it
-is induced by the relative norm and inclusion of norm kernels; and in degrees at most minus two
-it is the covariant map on group homology.
+in every integer degree. The construction uses the canonical identification of the smaller Galois
+group with the image of its inclusion into the larger one. In positive degrees it is the ordinary
+cohomological corestriction from
+{module}`TauCeti.NumberTheory.ClassFieldTheory.Formation.Corestriction`; in degrees zero and minus
+one it is induced by the relative norm and inclusion of norm kernels; and in degrees at most minus
+two it is the covariant map on group homology.
 
 The comparison lemmas below identify each branch with the corresponding established map. They
 allow consumers to use Tate corestriction without unfolding its integer-degree case split. On
-representatives, degree zero is the ground-level norm `N_{U/U'} : A^{U'} → A^U` and degree minus
+representatives, degree zero is the ground-level norm $`N_{U/U'} : A^{U'} \to A^U` and degree minus
 one is the inclusion of norm kernels; in degrees at most minus two corestriction is the covariant
 map on group homology along the inclusion of Galois groups. These descriptions no longer mention
 the image subgroup through which the construction passes, and they give functoriality along a
-tower `F ⊆ E ⊆ E' ⊆ K` of ground fields in every degree.
+tower $`F \subseteq E \subseteq E' \subseteq K` of ground fields in every degree.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.LayerRestriction.tateCor`: corestriction of layer Tate cohomology.
-* `TauCeti.ClassFieldTheory.LayerRestriction.trivialTateCor`: corestriction of Tate cohomology
-  with trivial integral coefficients.
-* `TauCeti.ClassFieldTheory.LayerRestriction.kerNormInclusion`: the inclusion of the norm kernel
-  of `K/E` in the norm kernel of `K/F`.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.tateCor`: corestriction of layer Tate
+  cohomology.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.trivialTateCor`: corestriction of Tate
+  cohomology with trivial integral coefficients.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.kerNormInclusion`: the inclusion of the norm
+  kernel of $`K/E` in the norm kernel of $`K/F`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.LayerRestriction.tateCor_zero_H0π` and
-  `TauCeti.ClassFieldTheory.LayerRestriction.tateHZeroEquivNormQuotient_tateCor_H0π`: in degree
-  zero, corestriction is the ground-level norm.
-* `TauCeti.ClassFieldTheory.LayerRestriction.tateCor_zeroTateClass`: in degree zero, corestriction
-  sends the zero-dimensional class of an element to that of its ground-level norm.
-* `TauCeti.ClassFieldTheory.LayerRestriction.tateCor_neg_one_HNegOneπ`: in degree minus one,
-  corestriction is the inclusion of norm kernels `kerNormInclusion`.
-* `TauCeti.ClassFieldTheory.LayerRestriction.tateCor_negSucc_succ_comp_negSuccIso_hom`: in degrees
-  at most minus two, corestriction is `groupHomology.map` along the inclusion of Galois groups.
-* `TauCeti.ClassFieldTheory.LayerRestriction.trivialTateCor_zero_H0π`: in degree zero,
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.tateCor_zero_H0π` and
+  {forward}`TauCeti.ClassFieldTheory.LayerRestriction.tateHZeroEquivNormQuotient_tateCor_H0π`: in
+  degree zero, corestriction is the ground-level norm.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.tateCor_zeroTateClass`: in degree zero,
+  corestriction sends the zero-dimensional class of an element to that of its ground-level norm.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.tateCor_neg_one_HNegOneπ`: in degree minus
+  one, corestriction is the inclusion of norm kernels
+  {forward (full := TauCeti.ClassFieldTheory.LayerRestriction.kerNormInclusion)}`kerNormInclusion`.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.tateCor_negSucc_succ_comp_negSuccIso_hom`: in
+  degrees at most minus two, corestriction is {name}`groupHomology.map` along the inclusion of
+  Galois groups.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.trivialTateCor_zero_H0π`: in degree zero,
   trivial-coefficient corestriction multiplies an integral representative by the relative degree.
-* `TauCeti.ClassFieldTheory.LayerRestriction.tateCor_trans`: Tate corestriction is functorial
-  along a tower of restrictions, in every integer degree.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.tateCor_trans`: Tate corestriction is
+  functorial along a tower of restrictions, in every integer degree.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter IV, §6 and Chapter XIV, §4.
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9 and Chapter VI, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter IV, §6 and Chapter XIV, §4.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9 and Chapter VI, §5.
 -/
 
 public noncomputable section
@@ -74,8 +80,8 @@ variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Compa
 
 attribute [local instance] instFintypeRange Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- **Corestriction between the Tate cohomology groups of finite normal layers, in every integer
-degree.** Positive degrees use ordinary cohomological corestriction, degrees zero and minus one
+/-- *Corestriction between the Tate cohomology groups of finite normal layers, in every integer
+degree.* Positive degrees use ordinary cohomological corestriction, degrees zero and minus one
 use the low-degree norm descriptions, and lower degrees use group-homological corestriction. -/
 def tateCor (T : LayerRestriction small big) (F : Formation G) :
     (r : ℤ) → small.TateH F r ⟶ big.TateH F r
@@ -130,8 +136,8 @@ theorem tateCor_neg_one (T : LayerRestriction small big) (F : Formation G) :
       TauCeti.TateCohomology.HNegOneCor (big.rep F) T.galHom.range :=
   (rfl)
 
-/-- In degree `-(n+2)`, layer Tate corestriction is the range comparison followed by the
-covariant group-homology map in degree `n+1`. -/
+/-- In degree $`-(n+2)`, layer Tate corestriction is the range comparison followed by the
+covariant group-homology map in degree $`n+1`. -/
 @[simp]
 theorem tateCor_negSucc_succ (T : LayerRestriction small big) (F : Formation G) (n : ℕ) :
     T.tateCor F (Int.negSucc (n + 1)) =
@@ -140,9 +146,9 @@ theorem tateCor_negSucc_succ (T : LayerRestriction small big) (F : Formation G) 
           (big.rep F) T.galHom.range.subtype (n + 1) :=
   (rfl)
 
-/-- **In degrees at most minus two, layer Tate corestriction is the covariant map on group
-homology** along the inclusion of Galois groups, with the canonical identification of coefficients,
-read through `TauCeti.TateCohomology.negSuccIso`. -/
+/-- *In degrees at most minus two, layer Tate corestriction is the covariant map on group
+homology* along the inclusion of Galois groups, with the canonical identification of coefficients,
+read through {name}`TauCeti.TateCohomology.negSuccIso`. -/
 @[reassoc]
 theorem tateCor_negSucc_succ_comp_negSuccIso_hom (T : LayerRestriction small big) (F : Formation G)
     (n : ℕ) :
@@ -162,10 +168,10 @@ theorem tateCor_negSucc_succ_comp_negSuccIso_hom (T : LayerRestriction small big
     LinearMap.id_comp]
   rfl
 
-/-- The **inclusion of norm kernels** along a restriction: an element of the top level `A^V` whose
-norm for the layer `K/E` vanishes has vanishing norm for the layer `K/F`. It moves no element of
-the ambient module (`kerNormInclusion_apply_coe`); on representatives, degree `-1` corestriction is
-this inclusion (`tateCor_neg_one_HNegOneπ`). -/
+/-- The *inclusion of norm kernels* along a restriction: an element of the top level $`A^V` whose
+norm for the layer $`K/E` vanishes has vanishing norm for the layer $`K/F`. It moves no element of
+the ambient module ({forward}`kerNormInclusion_apply_coe`); on representatives, degree $`-1`
+corestriction is this inclusion ({forward}`tateCor_neg_one_HNegOneπ`). -/
 def kerNormInclusion (T : LayerRestriction small big) (F : Formation G) :
     LinearMap.ker (small.rep F).ρ.norm →ₗ[ℤ] LinearMap.ker (big.rep F).ρ.norm :=
   ((T.repIso F).hom.hom.toLinearMap ∘ₗ (LinearMap.ker (small.rep F).ρ.norm).subtype).codRestrict
@@ -185,7 +191,7 @@ theorem kerNormInclusion_apply_coe (T : LayerRestriction small big) (F : Formati
     (dsimp% only (T.kerNormInclusion F x : F.toRep.V)) = x :=
   T.repIso_hom_apply_coe F x
 
-/-- **In degree minus one, layer Tate corestriction is the inclusion of norm kernels** on
+/-- *In degree minus one, layer Tate corestriction is the inclusion of norm kernels* on
 representatives. -/
 theorem tateCor_neg_one_HNegOneπ (T : LayerRestriction small big) (F : Formation G)
     (x : LinearMap.ker (small.rep F).ρ.norm) :
@@ -201,9 +207,9 @@ theorem tateCor_neg_one_HNegOneπ (T : LayerRestriction small big) (F : Formatio
     Representation.IsIntertwiningMap.toRes_hom_toLinearMap]
   exact T.repIso_hom_apply_coe F x
 
-/-- **In degree zero, layer Tate corestriction is the ground-level norm** `N_{U/U'}` on
-representatives: the class of an element of the ground level `A^{U'}` of `K/E` goes to the class
-of its norm in the ground level `A^U` of `K/F`. -/
+/-- *In degree zero, layer Tate corestriction is the ground-level norm* $`N_{U/U'}` on
+representatives: the class of an element of the ground level $`A^{U'}` of $`K/E` goes to the class
+of its norm in the ground level $`A^U` of $`K/F`. -/
 theorem tateCor_zero_H0π (T : LayerRestriction small big) (F : Formation G)
     (x : (small.rep F).ρ.invariants) :
     T.tateCor F 0 (TauCeti.TateCohomology.H0π (small.rep F) x) =
@@ -253,10 +259,10 @@ theorem tateCor_zero_H0π (T : LayerRestriction small big) (F : Formation G)
     Representation.IsIntertwiningMap.toRes_hom_toLinearMap, NormalLayer.groundLevelEquiv_apply_coe]
   exact congrArg _ (T.repIso_hom_apply_coe F x)
 
-/-- **In degree zero, corestriction is the ground-level norm on norm quotients.** Read through the
+/-- *In degree zero, corestriction is the ground-level norm on norm quotients.* Read through the
 identification of degree-zero Tate cohomology with the norm quotient, corestricting the class of
-an element of the ground level `A^{U'}` of `K/E` gives the class of its norm `N_{U/U'}` in the
-ground level `A^U` of `K/F`. -/
+an element of the ground level $`A^{U'}` of $`K/E` gives the class of its norm $`N_{U/U'}` in the
+ground level $`A^U` of $`K/F`. -/
 theorem tateHZeroEquivNormQuotient_tateCor_H0π (T : LayerRestriction small big) (F : Formation G)
     (x : (small.rep F).ρ.invariants) :
     big.tateHZeroEquivNormQuotient F (T.tateCor F 0 (TauCeti.TateCohomology.H0π (small.rep F) x)) =
@@ -264,9 +270,9 @@ theorem tateHZeroEquivNormQuotient_tateCor_H0π (T : LayerRestriction small big)
   rw [tateCor_zero_H0π, NormalLayer.tateHZeroEquivNormQuotient_H0π, LinearEquiv.apply_symm_apply]
 
 -- Not `@[simp]`: the `@[simp]` lemma `tateCor_zero` rewrites its left-hand side first.
-/-- **In degree zero, corestriction is the ground-level norm on zero-dimensional classes.** The
-zero-dimensional Tate class of an element of the ground level `A^{U'}` of `K/E` corestricts to the
-zero-dimensional Tate class of its norm `N_{U/U'}` in the ground level `A^U` of `K/F`. -/
+/-- *In degree zero, corestriction is the ground-level norm on zero-dimensional classes.* The
+zero-dimensional Tate class of an element of the ground level $`A^{U'}` of $`K/E` corestricts to the
+zero-dimensional Tate class of its norm $`N_{U/U'}` in the ground level $`A^U` of $`K/F`. -/
 theorem tateCor_zeroTateClass (T : LayerRestriction small big) (F : Formation G)
     (a : F.level small.ground) :
     T.tateCor F 0 (small.zeroTateClass F a) = big.zeroTateClass F (T.groundNorm F a) := by
@@ -280,8 +286,8 @@ section Towers
 
 variable {a b c : NormalLayer G}
 
-/-- **Tate corestriction is functorial along a tower of restrictions, in every integer degree.**
-Corestricting from `K/E'` to `K/E` and then to `K/F` is corestricting from `K/E'` to `K/F`. -/
+/-- *Tate corestriction is functorial along a tower of restrictions, in every integer degree.*
+Corestricting from $`K/E'` to $`K/E` and then to $`K/F` is corestricting from $`K/E'` to $`K/F`. -/
 theorem tateCor_trans (T : LayerRestriction a b) (T' : LayerRestriction b c) (F : Formation G)
     (r : ℤ) : (T.trans T').tateCor F r = T.tateCor F r ≫ T'.tateCor F r := by
   obtain ⟨n, rfl⟩ | rfl | rfl | ⟨n, rfl⟩ :
@@ -317,8 +323,8 @@ end Towers
 
 /-! ### Trivial coefficients -/
 
-/-- **Corestriction on the Tate cohomology of finite normal layers with trivial integral
-coefficients, in every integer degree.** It uses cohomological corestriction in positive degrees,
+/-- *Corestriction on the Tate cohomology of finite normal layers with trivial integral
+coefficients, in every integer degree.* It uses cohomological corestriction in positive degrees,
 the low-degree norm maps in degrees zero and minus one, and homological corestriction below them. -/
 def trivialTateCor (T : LayerRestriction small big) :
     (r : ℤ) → small.TrivialTateH r ⟶ big.TrivialTateH r
@@ -415,8 +421,8 @@ theorem trivialTateCor_neg_one (T : LayerRestriction small big) :
       TauCeti.TateCohomology.HNegOneCor (Rep.trivial ℤ big.Gal ℤ) T.galHom.range :=
   (rfl)
 
-/-- In degree `-(n+2)`, trivial-coefficient Tate corestriction is the range comparison followed
-by the covariant group-homology map in degree `n+1`. -/
+/-- In degree $`-(n+2)`, trivial-coefficient Tate corestriction is the range comparison followed
+by the covariant group-homology map in degree $`n+1`. -/
 @[simp]
 theorem trivialTateCor_negSucc_succ (T : LayerRestriction small big) (n : ℕ) :
     T.trivialTateCor (Int.negSucc (n + 1)) =
@@ -425,7 +431,7 @@ theorem trivialTateCor_negSucc_succ (T : LayerRestriction small big) (n : ℕ) :
           (Rep.trivial ℤ big.Gal ℤ) T.galHom.range.subtype (n + 1) :=
   (rfl)
 
-/-- In degree `-2`, trivial-coefficient Tate corestriction is the range comparison followed by
+/-- In degree $`-2`, trivial-coefficient Tate corestriction is the range comparison followed by
 the map on first homology induced by inclusion. -/
 @[simp]
 theorem trivialTateCor_neg_two (T : LayerRestriction small big) :

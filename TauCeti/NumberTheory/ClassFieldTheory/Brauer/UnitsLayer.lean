@@ -8,28 +8,35 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Formation
 public import TauCeti.NumberTheory.ClassFieldTheory.UnitsLayer
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inflation from the layer of a finite Galois extension into the Brauer group
 
-For a finite Galois extension `L/K` presented by an embedding `ι : L →ₐ[K] Kˢ`, the layer of
-`TauCeti.ClassFieldTheory.unitsFormation K` cut out by `L` has two inflations into `Br K`: the
-layer inflation `brInfl`, and the relative inflation `relBrInfl K L ι` of the concrete Galois
-cohomology `H²(Gal(L/K), Lˣ)`. This file proves that the identification
-`TauCeti.ClassFieldTheory.layerCohomologyEquiv ι` of the two cohomology groups intertwines them.
-Nothing here uses that `K` is local.
+For a finite Galois extension $`L/K` presented by an embedding $`\iota`, a $`K`-algebra homomorphism
+from $`L` to $`K^s`, the layer of the units formation
+{name (full := TauCeti.ClassFieldTheory.unitsFormation)}`unitsFormation` of $`K` cut out by $`L`
+has two inflations into $`\operatorname{Br} K`: the layer inflation
+{name (full := TauCeti.ClassFieldTheory.brInfl)}`brInfl`, and the relative inflation
+$`\operatorname{relBrInfl}(K, L, \iota)` of the concrete Galois cohomology
+$`H^2(\operatorname{Gal}(L/K), L^x)`. This file proves that the identification
+{name (full := TauCeti.ClassFieldTheory.layerCohomologyEquiv)}`layerCohomologyEquiv` attached to
+$`\iota` of the two cohomology groups intertwines them.
+Nothing here uses that $`K` is local.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.embeddedUnitsEquivInvariants_layerCoefficientEquiv`: the concrete
-  coefficient comparison agrees with the embedding of `Lˣ` into `(Kˢ)ˣ`.
-* `TauCeti.ClassFieldTheory.relBrInfl_layerCohomologyEquiv`: the concrete cohomology
-  identification of the layer is compatible with inflation into `Br K`.
+* {forward}`TauCeti.ClassFieldTheory.embeddedUnitsEquivInvariants_layerCoefficientEquiv`: the
+  concrete coefficient comparison agrees with the embedding of $`L^x` into $`(K^s)^x`.
+* {forward}`TauCeti.ClassFieldTheory.relBrInfl_layerCohomologyEquiv`: the concrete cohomology
+  identification of the layer is compatible with inflation into $`\operatorname{Br} K`.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §1.
-* J.-P. Serre, *Local Fields*, Chapter X, §1.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §1.
+* J.-P. Serre, _Local Fields_, Chapter X, §1.
 -/
 
 public section
@@ -40,7 +47,7 @@ namespace TauCeti.ClassFieldTheory
 
 variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
 
-/-- The concrete coefficient comparison agrees with the embedding of `Lˣ` into the units of the
+/-- The concrete coefficient comparison agrees with the embedding of $`L^x` into the units of the
 separable closure. -/
 theorem embeddedUnitsEquivInvariants_layerCoefficientEquiv
     (ι : L →ₐ[K] SeparableClosure K)

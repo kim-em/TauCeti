@@ -7,38 +7,47 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.CentralSimple.Basic
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.Brauer.SumFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period of a global Brauer class and its local invariants
 
-Let `K` be a number field. By the Hasse principle (`brLocalization_injective`), a Brauer class of
-`K` is determined by its local invariants, and these are additive. So an integer kills a Brauer
-class exactly when it kills each of its local invariants
-(`nsmul_eq_zero_iff_forall_finiteInvAt_infiniteInvAt`), and the **period** of the class, its order
-in the Brauer group, is the least common multiple of the orders of its local invariants
-(`addOrderOf_eq_lcm_finiteInvAt_infiniteInvAt`). Only finitely many places contribute: the finite
-places of the ramification set `brauerSupport K x`, and the infinite places. The order of an
-element `q` of `ℚ/ℤ` is the denominator of `q` (Mathlib's `AddCircle.addOrderOf_coe_rat`), so the
-period is the least common multiple of the denominators of the local invariants.
+Let $`K` be a number field. By the Hasse principle
+({name (full := TauCeti.ClassFieldTheory.brLocalization_injective)}`brLocalization_injective`), a
+Brauer class of $`K` is determined by its local invariants, and these are additive. So an integer
+kills a Brauer class exactly when it kills each of its local invariants
+({forward (full := TauCeti.ClassFieldTheory.nsmul_eq_zero_iff_forall_finiteInvAt_infiniteInvAt)}`nsmul_eq_zero_iff_forall_finiteInvAt_infiniteInvAt`),
+and the *period* of the class, its order in the Brauer group, is the least common multiple of the
+orders of its local invariants
+({forward (full := TauCeti.ClassFieldTheory.addOrderOf_eq_lcm_finiteInvAt_infiniteInvAt)}`addOrderOf_eq_lcm_finiteInvAt_infiniteInvAt`).
+Only finitely many places contribute: the finite places of the ramification set
+$`\operatorname{brauerSupport}(K, x)`, and the infinite places. The order of an element $`q` of
+$`\mathbb{Q}/\mathbb{Z}` is the denominator of $`q` (Mathlib's
+{name}`AddCircle.addOrderOf_coe_rat`), so the period is the least common multiple of the
+denominators of the local invariants.
 
-Read through `brauerGroupEquivBr`, the same holds for the order of the class of a central simple
-algebra (`TauCeti.BrauerGroup.orderOf_eq_lcm_finiteInvAt_infiniteInvAt`). Combined with
-`TauCeti.BrauerGroup.orderOf_mk_dvd_index`, the least common multiple of the orders of the local
-invariants of a central simple algebra over a number field divides its index.
+Read through {forward_lean (ns := TauCeti.ClassFieldTheory)}`brauerGroupEquivBr`, the same holds for
+the order of the class of a central simple algebra
+({forward}`TauCeti.BrauerGroup.orderOf_eq_lcm_finiteInvAt_infiniteInvAt`). Combined with
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Brauer.CentralSimple.Period")}`TauCeti.BrauerGroup.orderOf_mk_dvd_index`,
+the least common multiple of the orders of the local invariants of a central simple algebra over a
+number field divides its index.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.nsmul_eq_zero_iff_forall_finiteInvAt_infiniteInvAt`: `n • x = 0`
-  exactly when `n` kills every local invariant of `x`.
-* `TauCeti.ClassFieldTheory.addOrderOf_eq_lcm_finiteInvAt_infiniteInvAt`: the order of a global
-  Brauer class is the least common multiple of the orders of its local invariants.
-* `TauCeti.BrauerGroup.orderOf_eq_lcm_finiteInvAt_infiniteInvAt`: the same for the Brauer group of
-  central simple algebras.
+* {forward}`TauCeti.ClassFieldTheory.nsmul_eq_zero_iff_forall_finiteInvAt_infiniteInvAt`:
+  $`n \cdot x = 0` exactly when $`n` kills every local invariant of $`x`.
+* {forward}`TauCeti.ClassFieldTheory.addOrderOf_eq_lcm_finiteInvAt_infiniteInvAt`: the order of a
+  global Brauer class is the least common multiple of the orders of its local invariants.
+* {forward}`TauCeti.BrauerGroup.orderOf_eq_lcm_finiteInvAt_infiniteInvAt`: the same for the Brauer
+  group of central simple algebras.
 
 ## References
 
-* B. Poonen, *Rational Points on Varieties*, Theorem 1.5.36.
-* J. S. Milne, *Class Field Theory*, Chapter VIII, §4.
+* B. Poonen, _Rational Points on Varieties_, Theorem 1.5.36.
+* J. S. Milne, _Class Field Theory_, Chapter VIII, §4.
 -/
 
 public section
@@ -51,7 +60,7 @@ namespace TauCeti.ClassFieldTheory
 
 variable (K : Type) [Field K] [NumberField K]
 
-/-- **An integer kills a global Brauer class exactly when it kills every local invariant**: the
+/-- *An integer kills a global Brauer class exactly when it kills every local invariant*: the
 local invariants are additive, and by the Hasse principle a class with vanishing local invariants
 vanishes. -/
 theorem nsmul_eq_zero_iff_forall_finiteInvAt_infiniteInvAt (n : ℕ) (x : Br K) :
@@ -62,8 +71,8 @@ theorem nsmul_eq_zero_iff_forall_finiteInvAt_infiniteInvAt (n : ℕ) (x : Br K) 
   rw [← map_eq_zero_iff _ (brLocalization_injective K), Prod.ext_iff, DFinsupp.ext_iff, funext_iff]
   simp
 
-/-- **The period of a global Brauer class is the least common multiple of the orders of its local
-invariants**, at the finite places of its ramification set and at the infinite places. -/
+/-- *The period of a global Brauer class is the least common multiple of the orders of its local
+invariants*, at the finite places of its ramification set and at the infinite places. -/
 theorem addOrderOf_eq_lcm_finiteInvAt_infiniteInvAt (x : Br K) :
     addOrderOf x =
       ((brauerSupport K x).lcm fun v ↦ addOrderOf (finiteInvAt K v x)).lcm
@@ -87,8 +96,8 @@ open ClassFieldTheory
 
 variable {K : Type} [Field K] [NumberField K]
 
-/-- **The period of a Brauer class of a number field is the least common multiple of the orders
-of its local invariants**, read on the Brauer group of central simple algebras. -/
+/-- *The period of a Brauer class of a number field is the least common multiple of the orders
+of its local invariants*, read on the Brauer group of central simple algebras. -/
 theorem orderOf_eq_lcm_finiteInvAt_infiniteInvAt (x : BrauerGroup K) :
     orderOf x =
       ((brauerSupport K (brauerGroupEquivBr K (.ofMul x))).lcm fun v ↦

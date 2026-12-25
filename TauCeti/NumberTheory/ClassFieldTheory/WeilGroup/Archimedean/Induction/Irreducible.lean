@@ -9,31 +9,37 @@ public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.RepresentationTheory.Irreducible
 public import TauCeti.NumberTheory.ClassFieldTheory.WeilGroup.Archimedean.Induction.Basic
 public import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Irreducibility of the two-dimensional inductions to `W_ℝ`
+# Irreducibility of the two-dimensional inductions to $`W_{\mathbb{R}}`
 
-For a character `χ` of `W_ℂ = ℂˣ`, the induction `WeilGroupReal.induceCharacter χ` acts on `ℂ²`
-by `z ↦ diag(χ z, χ (conj z))` and `j ↦ [[0, χ (-1)], [1, 0]]`. This file proves that this
-two-dimensional representation is irreducible exactly when `χ ≠ χ ∘ conj`
-(`TauCeti.ClassFieldTheory.WeilGroupReal.isIrreducible_induceRepresentation_iff`).
+For a character $`\chi` of $`W_{\mathbb{C}} = \mathbb{C}^x`, the induction
+{forward_lean (ns := TauCeti.ClassFieldTheory.WeilGroupReal)}`WeilGroupReal.induceCharacter χ` acts
+on $`\mathbb{C}^2` by $`z \mapsto \operatorname{diag}(\chi(z), \chi(\operatorname{conj}(z)))` and
+$`j \mapsto [[0, \chi (-1)], [1, 0]]`. This file proves that this two-dimensional representation is
+irreducible exactly when $`\chi \ne \chi \circ \operatorname{conj}`
+({forward}`TauCeti.ClassFieldTheory.WeilGroupReal.isIrreducible_induceRepresentation_iff`).
 
-For the character `z ↦ z^p zbar^q`, the conjugate character is `z ↦ z^q zbar^p`, so the condition
-is `p - q ≠ 0`. When `χ = χ ∘ conj`, `ℂˣ` acts by the scalar `χ z`, and an eigenline of the image of
-`j` is a proper nonzero subrepresentation. When `χ z₀ ≠ χ (conj z₀)`, a nonzero subrepresentation
-contains a basis vector, since the action of `z₀` has distinct eigenvalues on the two coordinates,
-and the image of `j` interchanges the two coordinate lines.
+For the character $`z \mapsto z^p \bar{z}^q`, the conjugate character is $`z \mapsto z^q \bar{z}^p`,
+so the condition is $`p - q \ne 0`. When $`\chi = \chi \circ \operatorname{conj}`, $`\mathbb{C}^x`
+acts by the scalar $`\chi z`, and an eigenline of the image of $`j` is a proper nonzero
+subrepresentation. When $`\chi(z_0) \ne \chi(\operatorname{conj}(z_0))`, a nonzero subrepresentation
+contains a basis vector, since the action of $`z_0` has distinct eigenvalues on the two coordinates,
+and the image of $`j` interchanges the two coordinate lines.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.WeilGroupReal.isIrreducible_induceRepresentation_iff`: the induction of
-  `χ` is irreducible if and only if `χ ∘ conj ≠ χ`.
-* `TauCeti.ClassFieldTheory.WeilGroupReal.not_isIrreducible_induceRepresentation_of_comp_star_eq`:
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.isIrreducible_induceRepresentation_iff`: the
+  induction of $`\chi` is irreducible if and only if $`\chi \circ \operatorname{conj} \ne \chi`.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.not_isIrreducible_induceRepresentation_of_comp_star_eq`:
   the induction of a conjugation-invariant character is reducible.
 
 ## References
 
-* A. W. Knapp, *Local Langlands correspondence: the archimedean case*, in *Motives*,
+* A. W. Knapp, _Local Langlands correspondence: the archimedean case_, in _Motives_,
   Proc. Sympos. Pure Math. 55, Part 2 (1994), §3.
 -/
 
@@ -49,9 +55,10 @@ namespace WeilGroupReal
 
 variable (χ : WeilGroupComplex →* ℂˣ)
 
-/-- **The induction of a conjugation-invariant character is reducible.** If `χ ∘ conj = χ`, then
-`ℂˣ` acts on `ℂ²` by the scalar `χ z`, and the line through an eigenvector `(s, 1)` of the image
-`[[0, χ (-1)], [1, 0]]` of `j`, where `s² = χ (-1)`, is a proper nonzero subrepresentation. -/
+/-- *The induction of a conjugation-invariant character is reducible.* If
+$`\chi \circ \operatorname{conj} = \chi`, then $`\mathbb{C}^x` acts on $`\mathbb{C}^2` by the scalar
+$`\chi z`, and the line through an eigenvector $`(s, 1)` of the image $`[[0, \chi (-1)], [1, 0]]` of
+{name}`j`, where $`s^2 = \chi (-1)`, is a proper nonzero subrepresentation. -/
 theorem not_isIrreducible_induceRepresentation_of_comp_star_eq
     (h : χ.comp (starMulAut : MulAut WeilGroupComplex).toMonoidHom = χ) :
     ¬ (induceRepresentation χ).IsIrreducible := by
@@ -82,8 +89,8 @@ theorem not_isIrreducible_induceRepresentation_of_comp_star_eq
     have ha0 : a = 0 := by simpa [hv] using congr_fun ha 1
     simpa [hv, ha0] using congr_fun ha 0
 
-/-- In the induction of `χ`, a subrepresentation containing the first basis vector is everything:
-the image of `j` carries the first basis vector to the second. -/
+/-- In the induction of {lean}`χ`, a subrepresentation containing the first basis vector is
+everything: the image of {name}`j` carries the first basis vector to the second. -/
 private theorem induceRepresentation_eq_top_of_single_zero_mem
     {σ : Subrepresentation (induceRepresentation χ)}
     (h : (Pi.single 0 1 : Fin 2 → ℂ) ∈ σ.toSubmodule) : σ = ⊤ := by
@@ -100,9 +107,10 @@ private theorem induceRepresentation_eq_top_of_single_zero_mem
   rw [hx]
   exact σ.toSubmodule.add_mem (σ.toSubmodule.smul_mem _ h) (σ.toSubmodule.smul_mem _ h')
 
-/-- In the induction of `χ`, if `χ z₀ ≠ χ (conj z₀)`, then the action of `z₀` separates the two
-coordinates: a subrepresentation containing `v` contains each coordinate part `Pi.single i (v i)`,
-obtained from the action of `z₀` minus the other eigenvalue. -/
+/-- In the induction of {lean}`χ`, if $`\chi(z_0) \ne \chi(\operatorname{conj}(z_0))`, then the
+action of {lean}`z₀` separates the two coordinates: a subrepresentation containing {lean}`v`
+contains each coordinate part {name}`Pi.single` of $`i` and $`v(i)`, obtained from the action of
+{lean}`z₀` minus the other eigenvalue. -/
 private theorem induceRepresentation_single_mem_of_mem {z₀ : WeilGroupComplex}
     (hz₀ : (χ z₀ : ℂ) ≠ χ (star z₀)) {σ : Subrepresentation (induceRepresentation χ)}
     {v : Fin 2 → ℂ} (hv : v ∈ σ.toSubmodule) (i : Fin 2) :
@@ -123,9 +131,10 @@ private theorem induceRepresentation_single_mem_of_mem {z₀ : WeilGroupComplex}
   · exact h0 ▸ σ.toSubmodule.sub_mem hzv (σ.toSubmodule.smul_mem _ hv)
   · exact h1 ▸ σ.toSubmodule.sub_mem (σ.toSubmodule.smul_mem _ hv) hzv
 
-/-- **Irreducibility of the induction.** The two-dimensional induction of a character `χ` of
-`W_ℂ = ℂˣ` to `W_ℝ` is irreducible if and only if `χ ∘ conj ≠ χ`. For `χ(z) = z^p zbar^q` this is
-the condition `p - q ≠ 0`. -/
+/-- *Irreducibility of the induction.* The two-dimensional induction of a character {lean}`χ` of
+$`W_{\mathbb{C}} = \mathbb{C}^x` to $`W_{\mathbb{R}}` is irreducible if and only if
+$`\chi \circ \operatorname{conj} \ne \chi`. For $`\chi(z) = z^p \bar{z}^q` this is the condition
+$`p - q \ne 0`. -/
 theorem isIrreducible_induceRepresentation_iff :
     (induceRepresentation χ).IsIrreducible ↔
       χ.comp (starMulAut : MulAut WeilGroupComplex).toMonoidHom ≠ χ := by

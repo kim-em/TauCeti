@@ -12,32 +12,35 @@ public import TauCeti.RingTheory.Ideal.PrimesOver
 import TauCeti.NumberTheory.ClassFieldTheory.Global.FrobeniusGeneration
 import TauCeti.NumberTheory.NumberField.Frobenius.SplitBasis
 import TauCeti.NumberTheory.NumberField.Kummer.Unramified
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auxiliary places for the Kummer second inequality
 
-Let `K` be a number field containing the `p`-th roots of unity, let `S` be a finite set of
-finite places containing the places above the prime `p`, and put `M = K(U_S^{1/p})`. For every
-intermediate field `L`, this file chooses a finite set `T` of auxiliary places with the four
+Let $`K` be a number field containing the $`p`-th roots of unity, let $`S` be a finite set of
+finite places containing the places above the prime $`p`, and put $`M = K(U_S^{1/p})`. For every
+intermediate field $`L`, this file chooses a finite set $`T` of auxiliary places with the four
 properties needed in the counting step of the Kummer proof of the second fundamental inequality:
 
-* `S` and `T` are disjoint;
-* `p ^ #T = [M : L]`;
-* the `S`-units surject onto the product of the local unit `p`-th power classes at `T`;
-* every place in `T` has a place of `L` above it of local degree one.
+* $`S` and $`T` are disjoint;
+* $`p^{\#T} = [M : L]`;
+* the $`S`-units surject onto the product of the local unit $`p`-th power classes at $`T`;
+* every place in $`T` has a place of $`L` above it of local degree one.
 
-The Frobenius elements outside `S` generate `Gal(M/L)` by the first fundamental inequality.
-The Frobenius-basis theorem extracts `T`; its cardinality identity then makes the Kummer-theoretic
-counting bound for local power classes an equality.
+The Frobenius elements outside $`S` generate $`\operatorname{Gal}(M/L)` by the first fundamental
+inequality. The Frobenius-basis theorem extracts $`T`; its cardinality identity then makes the
+Kummer-theoretic counting bound for local power classes an equality.
 
 ## Main result
 
-* `TauCeti.ClassFieldTheory.exists_auxiliaryPlaces_unitLocalPowerClassMap_surjective`: the
-  auxiliary set `T`, including its cardinality, local-power-class and local-degree properties.
+* {forward}`TauCeti.ClassFieldTheory.exists_auxiliaryPlaces_unitLocalPowerClassMap_surjective`: the
+  auxiliary set $`T`, including its cardinality, local-power-class and local-degree properties.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, §6, especially Lemma 6.9 and the
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, §6, especially Lemma 6.9 and the
   proof of the second inequality.
 -/
 
@@ -52,11 +55,12 @@ namespace TauCeti.ClassFieldTheory
 
 variable {K E : Type} [Field K] [NumberField K] [Field E] [Algebra K E]
 
-/-- **Auxiliary places for the Kummer second inequality.** Let `p` be prime, let `S` contain all
-finite places above `p`, and let `M = K(U_S^{1/p})` in an ambient field containing the required
-radicals. For every intermediate field `L/K` in `M`, there is a finite set `T`, disjoint from
-`S`, such that `p ^ #T = [M : L]`, the `S`-units surject onto the local unit `p`-th power
-classes at `T`, and every place in `T` has a place of `L` above it of local degree one. -/
+/-- *Auxiliary places for the Kummer second inequality.* Let {lean}`p` be prime, let {lean}`S`
+contain all finite places above {lean}`p`, and let $`M = K(U_S^{1/p})` in an ambient field
+containing the required radicals. For every intermediate field $`L/K` in $`M`, there is a finite set
+$`T`, disjoint from {lean}`S`, such that $`p^{\#T} = [M : L]`, the {lean}`S`-units surject onto the
+local unit {lean}`p`-th power classes at $`T`, and every place in $`T` has a place of {lean}`L`
+above it of local degree one. -/
 theorem exists_auxiliaryPlaces_unitLocalPowerClassMap_surjective
     {p : ℕ} (hp : p.Prime) (S : Finset (HeightOneSpectrum (𝓞 K)))
     (hpS : ∀ v : HeightOneSpectrum (𝓞 K), (p : 𝓞 K) ∈ v.asIdeal → v ∈ S)

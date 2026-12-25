@@ -8,73 +8,84 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.NormLimitation
 import Mathlib.Topology.Algebra.ClopenNhdofOne
 import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reciprocity for abelian layers and the lattice of norm subgroups
 
-Let `cf` be a class formation on a formation `F` over a profinite group `G`, with ground level
-`A^G`. An open normal subgroup `V` of `G` cuts out the layer `V ◁ G`, whose norm subgroup
-`F.normSubgroup V ⊆ A^G` is read in the common ground level. When the layer is abelian, that is
-when `G ⧸ V` is commutative, the Artin map of the layer needs no abelianization: it is a
-surjection `A^G → G ⧸ V` onto the Galois group of the layer itself
-(`ClassFormation.abelianArtinMap`), with kernel the norm subgroup
-(`ClassFormation.ker_abelianArtinMap`). In particular the norm subgroup has index the degree
-`[G : V]` (`ClassFormation.index_normSubgroup`).
+Let $`cf` be a class formation on a formation $`F` over a profinite group $`G`, with ground level
+$`A^G`. An open normal subgroup $`V` of $`G` cuts out the layer $`V \trianglelefteq G`, whose norm
+subgroup $`\operatorname{normSubgroup}_F(V) \subseteq A^G` is read in the common ground level. When
+the layer is abelian, that is when $`G / V` is commutative, the Artin map of the layer needs no
+abelianization: it is a surjection $`A^G \to G / V` onto the Galois group of the layer itself
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.abelianArtinMap)}`ClassFormation.abelianArtinMap`),
+with kernel the norm subgroup
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.ker_abelianArtinMap)}`ClassFormation.ker_abelianArtinMap`).
+In particular the norm subgroup has index the degree $`[G : V]`
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.index_normSubgroup)}`ClassFormation.index_normSubgroup`).
 
-For abelian `U ≤ V` the Artin symbol in `G ⧸ V` is the image of the one in `G ⧸ U`
-(`ClassFormation.galHom_abelianArtinMap`). So, inside one finite abelian quotient `G ⧸ U`, the
-norm subgroups of all layers between `U` and `G` are the preimages of the corresponding subgroups
-of `G ⧸ U` (`ClassFormation.toAddSubgroup_normSubgroup_eq_comap`). This turns the lattice of norm
-subgroups into the lattice of subgroups of a finite abelian group:
+For abelian $`U \le V` the Artin symbol in $`G / V` is the image of the one in $`G / U`
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.galHom_abelianArtinMap)}`ClassFormation.galHom_abelianArtinMap`).
+So, inside one finite abelian quotient $`G / U`, the norm subgroups of all layers between $`U` and
+$`G` are the preimages of the corresponding subgroups of $`G / U`
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.toAddSubgroup_normSubgroup_eq_comap)}`ClassFormation.toAddSubgroup_normSubgroup_eq_comap`).
+This turns the lattice of norm subgroups into the lattice of subgroups of a finite abelian group:
 
 * the compositum of a layer with an abelian layer has the intersection of their norm subgroups as
-  its norm subgroup (`ClassFormation.normSubgroup_inf_of_isAbelian`);
+  its norm subgroup
+  ({forward (full := TauCeti.ClassFieldTheory.ClassFormation.normSubgroup_inf_of_isAbelian)}`ClassFormation.normSubgroup_inf_of_isAbelian`);
 * the intersection of any two layers has the sum of their norm subgroups as its norm subgroup
-  (`ClassFormation.normSubgroup_sup`; by norm limitation no abelianity is needed);
+  ({forward (full := TauCeti.ClassFieldTheory.ClassFormation.normSubgroup_sup)}`ClassFormation.normSubgroup_sup`;
+  by norm limitation no abelianity is needed);
 * a layer lies below an abelian layer exactly when its norm subgroup lies in that of the abelian
-  layer (`ClassFormation.normSubgroup_le_iff_of_isAbelian`), so an abelian layer is determined by
-  its norm subgroup (`ClassFormation.eq_of_normSubgroup_eq_of_isAbelian`);
-* **upward closure**: a subgroup of `A^G` containing the norm subgroup of a layer is the norm
-  subgroup of an abelian layer (`ClassFormation.exists_abelianLayer_normSubgroup_eq_of_le`), and
-  so is one containing the norm group of any open subgroup, normal or not
-  (`ClassFormation.exists_abelianLayer_normSubgroup_eq_of_range_levelNorm_le`);
-* **descent along a finite extension**: a subgroup of `A^G` whose preimage under the norm from an
-  open subgroup `U` contains the norm subgroup of a layer over `U` is the norm subgroup of an
-  abelian layer of `G`
-  (`ClassFormation.exists_abelianLayer_normSubgroup_eq_of_normSubgroup_le_comap`).
+  layer
+  ({forward (full := TauCeti.ClassFieldTheory.ClassFormation.normSubgroup_le_iff_of_isAbelian)}`ClassFormation.normSubgroup_le_iff_of_isAbelian`),
+  so an abelian layer is determined by its norm subgroup
+  ({forward (full := TauCeti.ClassFieldTheory.ClassFormation.eq_of_normSubgroup_eq_of_isAbelian)}`ClassFormation.eq_of_normSubgroup_eq_of_isAbelian`);
+* *upward closure*: a subgroup of $`A^G` containing the norm subgroup of a layer is the norm
+  subgroup of an abelian layer
+  ({forward (full := TauCeti.ClassFieldTheory.ClassFormation.exists_abelianLayer_normSubgroup_eq_of_le)}`ClassFormation.exists_abelianLayer_normSubgroup_eq_of_le`),
+  and so is one containing the norm group of any open subgroup, normal or not
+  ({forward (full := TauCeti.ClassFieldTheory.ClassFormation.exists_abelianLayer_normSubgroup_eq_of_range_levelNorm_le)}`ClassFormation.exists_abelianLayer_normSubgroup_eq_of_range_levelNorm_le`);
+* *descent along a finite extension*: a subgroup of $`A^G` whose preimage under the norm from an
+  open subgroup $`U` contains the norm subgroup of a layer over $`U` is the norm subgroup of an
+  abelian layer of $`G`
+  ({forward (full := TauCeti.ClassFieldTheory.ClassFormation.exists_abelianLayer_normSubgroup_eq_of_normSubgroup_le_comap)}`ClassFormation.exists_abelianLayer_normSubgroup_eq_of_normSubgroup_le_comap`).
 
 None of these is an existence theorem: the class-formation axioms do not say which subgroups of
-`A^G` contain a norm subgroup. The local and global class-field correspondences combine these
+$`A^G` contain a norm subgroup. The local and global class-field correspondences combine these
 statements with the arithmetic existence theorems of their own settings.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.ClassFormation.abelianArtinMap`: the Artin map `A^G → G ⧸ V` of an
-  abelian layer, written additively.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.abelianArtinMap`: the Artin map $`A^G \to G / V`
+  of an abelian layer, written additively.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.ClassFormation.ker_abelianArtinMap` and
-  `TauCeti.ClassFieldTheory.ClassFormation.surjective_abelianArtinMap`: reciprocity for an
-  abelian layer, `A^G / N(V) ≃ G ⧸ V`.
-* `TauCeti.ClassFieldTheory.ClassFormation.index_normSubgroup`: `[A^G : N(V)] = [G : V]` for an
-  abelian layer.
-* `TauCeti.ClassFieldTheory.ClassFormation.normSubgroup_inf_of_isAbelian` and
-  `TauCeti.ClassFieldTheory.ClassFormation.normSubgroup_sup`: the lattice laws.
-* `TauCeti.ClassFieldTheory.ClassFormation.normSubgroup_le_iff_of_isAbelian`: layers are ordered
-  against an abelian layer by their norm subgroups.
-* `TauCeti.ClassFieldTheory.ClassFormation.exists_abelianLayer_normSubgroup_eq_of_le`: upward
-  closure of norm subgroups.
-* `ClassFormation.exists_abelianLayer_normSubgroup_eq_of_range_levelNorm_le`: upward closure
-  from the norm group of an open subgroup.
-* `ClassFormation.exists_abelianLayer_normSubgroup_eq_of_normSubgroup_le_comap`: descent of norm
-  subgroups along a finite extension.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.ker_abelianArtinMap` and
+  {forward}`TauCeti.ClassFieldTheory.ClassFormation.surjective_abelianArtinMap`: reciprocity for an
+  abelian layer, $`A^G / N(V) \simeq G / V`.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.index_normSubgroup`: $`[A^G : N(V)] = [G : V]`
+  for an abelian layer.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.normSubgroup_inf_of_isAbelian` and
+  {forward}`TauCeti.ClassFieldTheory.ClassFormation.normSubgroup_sup`: the lattice laws.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.normSubgroup_le_iff_of_isAbelian`: layers are
+  ordered against an abelian layer by their norm subgroups.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.exists_abelianLayer_normSubgroup_eq_of_le`:
+  upward closure of norm subgroups.
+* {forward (full := TauCeti.ClassFieldTheory.ClassFormation.exists_abelianLayer_normSubgroup_eq_of_range_levelNorm_le)}`ClassFormation.exists_abelianLayer_normSubgroup_eq_of_range_levelNorm_le`:
+  upward closure from the norm group of an open subgroup.
+* {forward (full := TauCeti.ClassFieldTheory.ClassFormation.exists_abelianLayer_normSubgroup_eq_of_normSubgroup_le_comap)}`ClassFormation.exists_abelianLayer_normSubgroup_eq_of_normSubgroup_le_comap`:
+  descent of norm subgroups along a finite extension.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §6.
-* J. S. Milne, *Class Field Theory*, Chapter VII, Lemmas 9.1 and 9.4.
-* J.-P. Serre, *Local Fields*, Chapter XIV, §6.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §6.
+* J. S. Milne, _Class Field Theory_, Chapter VII, Lemmas 9.1 and 9.4.
+* J.-P. Serre, _Local Fields_, Chapter XIV, §6.
 -/
 
 public noncomputable section
@@ -93,16 +104,16 @@ section Reciprocity
 
 variable {V : OpenNormalSubgroup G}
 
-/-- The **Artin map of an abelian layer** `V ◁ G`, read on the ground level `A^G` and with values
-in the Galois group `G ⧸ V` of the layer itself, written additively. Since the layer is abelian,
-`abelianizationGalEquiv` removes the abelianization from the target of `ClassFormation.artinMap`
-(`ofMul_of_abelianArtinMap`). -/
+/-- The *Artin map of an abelian layer* $`V \trianglelefteq G`, read on the ground level $`A^G` and
+with values in the Galois group $`G / V` of the layer itself, written additively. Since the layer is
+abelian, {name}`abelianizationGalEquiv` removes the abelianization from the target of
+{name}`ClassFormation.artinMap` ({forward}`ofMul_of_abelianArtinMap`). -/
 def abelianArtinMap (hV : V.IsAbelianClassFieldLayer) :
     F.level ⊤ →+ Additive (ofOpenNormal V).Gal :=
   (MulEquiv.toAdditive (abelianizationGalEquiv hV)).toAddMonoidHom.comp <|
     (cf.artinMap (ofOpenNormal V)).comp (groundEquivOfOpenNormal F V).toLinearMap.toAddMonoidHom
 
-/-- The abelianization class of the Artin symbol `abelianArtinMap` is the Artin map of the
+/-- The abelianization class of the Artin symbol {name}`abelianArtinMap` is the Artin map of the
 layer. -/
 @[simp]
 theorem ofMul_of_abelianArtinMap (hV : V.IsAbelianClassFieldLayer) (a : F.level ⊤) :
@@ -117,20 +128,20 @@ theorem abelianArtinMap_eq_zero_iff (hV : V.IsAbelianClassFieldLayer) {a : F.lev
   rw [Formation.mem_normSubgroup, ← cf.artinMap_eq_zero_iff]
   exact (MulEquiv.toAdditive (abelianizationGalEquiv hV)).map_eq_zero_iff
 
-/-- **The kernel of the Artin map of an abelian layer is its norm subgroup.** -/
+/-- *The kernel of the Artin map of an abelian layer is its norm subgroup.* -/
 theorem ker_abelianArtinMap (hV : V.IsAbelianClassFieldLayer) :
     (cf.abelianArtinMap hV).ker = (F.normSubgroup V).toAddSubgroup := by
   ext a
   exact cf.abelianArtinMap_eq_zero_iff hV
 
-/-- **The Artin map of an abelian layer is surjective.** -/
+/-- *The Artin map of an abelian layer is surjective.* -/
 theorem surjective_abelianArtinMap (hV : V.IsAbelianClassFieldLayer) :
     Function.Surjective (cf.abelianArtinMap hV) :=
   (MulEquiv.toAdditive (abelianizationGalEquiv hV)).surjective.comp <|
     (cf.surjective_artinMap _).comp (groundEquivOfOpenNormal F V).surjective
 
 include cf in
-/-- **The norm index of an abelian layer** is its degree: `[A^G : N(V)] = [G : V]`. -/
+/-- *The norm index of an abelian layer* is its degree: $`[A^G : N(V)] = [G : V]`. -/
 theorem index_normSubgroup (hV : V.IsAbelianClassFieldLayer) :
     (F.normSubgroup V).toAddSubgroup.index = (ofOpenNormal V).degree := by
   rw [← cf.ker_abelianArtinMap hV, AddSubgroup.index_ker,
@@ -146,8 +157,8 @@ section Refinement
 
 variable {U V : OpenNormalSubgroup G}
 
-/-- **The Artin symbol of a quotient layer.** For abelian `U ≤ V`, the Artin symbol of `a ∈ A^G`
-in `G ⧸ V` is the image of its Artin symbol in `G ⧸ U` under the quotient map. -/
+/-- *The Artin symbol of a quotient layer.* For abelian $`U \le V`, the Artin symbol of $`a \in A^G`
+in $`G / V` is the image of its Artin symbol in $`G / U` under the quotient map. -/
 @[simp]
 theorem galHom_abelianArtinMap (hU : U.IsAbelianClassFieldLayer) (h : U ≤ V) (a : F.level ⊤) :
     (LayerRefinement.ofOpenNormal h).galHom (cf.abelianArtinMap hU a).toMul =
@@ -159,9 +170,9 @@ theorem galHom_abelianArtinMap (hU : U.IsAbelianClassFieldLayer) (h : U ≤ V) (
     cf.artinMap_quotient (LayerRefinement.ofOpenNormal h),
     LayerRefinement.groundEquiv_groundEquivOfOpenNormal F h]
 
-/-- **The norm subgroup of a quotient layer, read in a refinement.** For abelian `U ≤ V`, an
-element of `A^G` is a norm from the layer of `V` exactly when its Artin symbol in `G ⧸ U` lies in
-the kernel of the quotient map `G ⧸ U → G ⧸ V`. -/
+/-- *The norm subgroup of a quotient layer, read in a refinement.* For abelian $`U \le V`, an
+element of $`A^G` is a norm from the layer of {lean}`V` exactly when its Artin symbol in $`G / U`
+lies in the kernel of the quotient map $`G / U \to G / V`. -/
 theorem toAddSubgroup_normSubgroup_eq_comap (hU : U.IsAbelianClassFieldLayer) (h : U ≤ V) :
     (F.normSubgroup V).toAddSubgroup =
       (Subgroup.toAddSubgroup (LayerRefinement.ofOpenNormal h).galHom.ker).comap
@@ -180,7 +191,7 @@ section Lattice
 variable {V W : OpenNormalSubgroup G}
 
 include cf in
-/-- **Composita, for abelian layers.** -/
+/-- *Composita, for abelian layers.* -/
 private theorem normSubgroup_inf_of_isAbelian_of_isAbelian (hV : V.IsAbelianClassFieldLayer)
     (hW : W.IsAbelianClassFieldLayer) :
     F.normSubgroup (V ⊓ W) = F.normSubgroup V ⊓ F.normSubgroup W := by
@@ -201,12 +212,12 @@ private theorem normSubgroup_inf_of_isAbelian_of_isAbelian (hV : V.IsAbelianClas
     exact (SetLike.ext_iff.1 (OpenNormalSubgroup.toSubgroup_inf V W) _).trans Subgroup.mem_inf
 
 include cf in
-/-- **Composita.** For layers `V` and `W` with `W` abelian, the norm subgroup of their compositum,
-cut out by `V ⊓ W`, is the intersection of the two norm subgroups. Abelianity of `W` is needed: by
-norm limitation the left side only sees the maximal abelian sublayer of `V ⊓ W`, which can be
-larger than the compositum of the maximal abelian sublayers of `V` and `W` when neither is
-abelian; when `W` is abelian it is the compositum of the maximal abelian sublayer of `V` with
-`W`, so `V` need not be abelian. -/
+/-- *Composita.* For layers {lean}`V` and {lean}`W` with {lean}`W` abelian, the norm subgroup of
+their compositum, cut out by $`V \sqcap W`, is the intersection of the two norm subgroups.
+Abelianity of {lean}`W` is needed: by norm limitation the left side only sees the maximal abelian
+sublayer of $`V \sqcap W`, which can be larger than the compositum of the maximal abelian sublayers
+of {lean}`V` and {lean}`W` when neither is abelian; when {lean}`W` is abelian it is the compositum
+of the maximal abelian sublayer of {lean}`V` with {lean}`W`, so {lean}`V` need not be abelian. -/
 theorem normSubgroup_inf_of_isAbelian (hW : W.IsAbelianClassFieldLayer) :
     F.normSubgroup (V ⊓ W) = F.normSubgroup V ⊓ F.normSubgroup W := by
   have hmax := OpenNormalSubgroup.maximalAbelianLayer_inf_of_isAbelianClassFieldLayer (V := V) hW
@@ -215,7 +226,7 @@ theorem normSubgroup_inf_of_isAbelian (hW : W.IsAbelianClassFieldLayer) :
     cf.normSubgroup_maximalAbelianLayer]
 
 include cf in
-/-- **Intersections, for abelian layers.** -/
+/-- *Intersections, for abelian layers.* -/
 private theorem normSubgroup_sup_of_isAbelian (hV : V.IsAbelianClassFieldLayer)
     (hW : W.IsAbelianClassFieldLayer) :
     F.normSubgroup (V ⊔ W) = F.normSubgroup V ⊔ F.normSubgroup W := by
@@ -256,10 +267,10 @@ private theorem normSubgroup_sup_of_isAbelian (hV : V.IsAbelianClassFieldLayer)
       exact Subgroup.mem_sup_right hg
 
 include cf in
-/-- **Intersections.** The norm subgroup of the intersection of the layers of `V` and `W`, which
-is cut out by `V ⊔ W`, is the sum of the two norm subgroups. No abelianity is needed: by norm
-limitation every norm subgroup is that of its maximal abelian sublayer, and the maximal abelian
-sublayer of `V ⊔ W` is the join of those of `V` and `W`. -/
+/-- *Intersections.* The norm subgroup of the intersection of the layers of {lean}`V` and {lean}`W`,
+which is cut out by $`V \sqcup W`, is the sum of the two norm subgroups. No abelianity is needed: by
+norm limitation every norm subgroup is that of its maximal abelian sublayer, and the maximal abelian
+sublayer of $`V \sqcup W` is the join of those of {lean}`V` and {lean}`W`. -/
 theorem normSubgroup_sup (V W : OpenNormalSubgroup G) :
     F.normSubgroup (V ⊔ W) = F.normSubgroup V ⊔ F.normSubgroup W := by
   rw [← cf.normSubgroup_maximalAbelianLayer, OpenNormalSubgroup.maximalAbelianLayer_sup,
@@ -270,8 +281,9 @@ theorem normSubgroup_sup (V W : OpenNormalSubgroup G) :
 /-! ### Abelian layers are determined by their norm subgroups -/
 
 include cf in
-/-- For abelian layers `V` and `W`, an inclusion of norm subgroups forces `V ≤ W`: the norm
-subgroup of the compositum `V ⊓ W` is then that of `V`, so the two layers have the same degree. -/
+/-- For abelian layers {lean}`V` and {lean}`W`, an inclusion of norm subgroups forces $`V \le W`:
+the norm subgroup of the compositum $`V \sqcap W` is then that of {lean}`V`, so the two layers have
+the same degree. -/
 private theorem le_of_normSubgroup_le_of_isAbelian (hV : V.IsAbelianClassFieldLayer)
     (hW : W.IsAbelianClassFieldLayer) (h : F.normSubgroup V ≤ F.normSubgroup W) : V ≤ W := by
   have hinf : F.normSubgroup (V ⊓ W) = F.normSubgroup V := by
@@ -291,10 +303,10 @@ private theorem le_of_normSubgroup_le_of_isAbelian (hV : V.IsAbelianClassFieldLa
   exact inf_le_right
 
 include cf in
-/-- **Abelian layers are ordered by their norm subgroups.** For an abelian layer `W` and any
-layer `V`, the norm subgroup of `V` lies in that of `W` exactly when `V ≤ W`; on the extensions
-they cut out, the inclusion is reversed. No abelianity of `V` is needed: by norm limitation `V`
-has the norm subgroup of its maximal abelian sublayer. -/
+/-- *Abelian layers are ordered by their norm subgroups.* For an abelian layer {lean}`W` and any
+layer {lean}`V`, the norm subgroup of {lean}`V` lies in that of {lean}`W` exactly when $`V \le W`;
+on the extensions they cut out, the inclusion is reversed. No abelianity of {lean}`V` is needed: by
+norm limitation {lean}`V` has the norm subgroup of its maximal abelian sublayer. -/
 theorem normSubgroup_le_iff_of_isAbelian (hW : W.IsAbelianClassFieldLayer) :
     F.normSubgroup V ≤ F.normSubgroup W ↔ V ≤ W := by
   refine ⟨fun h ↦ ?_, fun h ↦ F.normSubgroup_mono h⟩
@@ -303,7 +315,7 @@ theorem normSubgroup_le_iff_of_isAbelian (hW : W.IsAbelianClassFieldLayer) :
     cf.le_of_normSubgroup_le_of_isAbelian V.isAbelianClassFieldLayer_maximalAbelianLayer hW h
 
 include cf in
-/-- **An abelian layer is determined by its norm subgroup.** The abelianity hypotheses are
+/-- *An abelian layer is determined by its norm subgroup.* The abelianity hypotheses are
 essential: by norm limitation every layer has the norm subgroup of its maximal abelian
 sublayer. -/
 theorem eq_of_normSubgroup_eq_of_isAbelian (hV : V.IsAbelianClassFieldLayer)
@@ -316,12 +328,12 @@ end Lattice
 /-! ### Upward closure -/
 
 include cf in
-/-- **Upward closure of norm subgroups.** In a class formation, a subgroup `N` of `A^G` containing
-the norm subgroup of the layer `V ◁ G` is the norm subgroup of an abelian layer `W ≥ V`. By norm
-limitation `V` may be replaced by its maximal abelian sublayer `U`, whose Artin map
-`A^G → G ⧸ U` is surjective with kernel the norm subgroup; `W` is the preimage in `G` of the image
-of `N`. This is not an existence theorem: it only applies to subgroups already known to contain a
-norm subgroup. -/
+/-- *Upward closure of norm subgroups.* In a class formation, a subgroup {lean}`N` of $`A^G`
+containing the norm subgroup of the layer $`V \trianglelefteq G` is the norm subgroup of an abelian
+layer $`W \ge V`. By norm limitation {lean}`V` may be replaced by its maximal abelian sublayer $`U`,
+whose Artin map $`A^G \to G / U` is surjective with kernel the norm subgroup; $`W` is the preimage
+in {lean}`G` of the image of {lean}`N`. This is not an existence theorem: it only applies to
+subgroups already known to contain a norm subgroup. -/
 theorem exists_abelianLayer_normSubgroup_eq_of_le {V : OpenNormalSubgroup G}
     {N : Submodule ℤ (F.level ⊤)} (h : F.normSubgroup V ≤ N) :
     ∃ W : OpenNormalSubgroup G, W.IsAbelianClassFieldLayer ∧ V ≤ W ∧ F.normSubgroup W = N := by
@@ -367,12 +379,13 @@ theorem exists_abelianLayer_normSubgroup_eq_of_le {V : OpenNormalSubgroup G}
   simpa using N.add_mem (h hab) hb
 
 include cf in
-/-- **Upward closure from an open subgroup.** In a class formation, a subgroup `N` of `A^G`
-containing the image of the norm `N_{G/W} : A^W → A^G` from an open subgroup `W`, normal or not,
-is the norm subgroup of an abelian layer. In field notation: a subgroup containing the norm group
-`N_{E/K}(A_E)` of a finite, not necessarily Galois, extension `E/K` is a norm subgroup. The
-open normal subgroups below `W`, which cut out the Galois extensions containing `E`, have smaller
-norm subgroups (`Formation.normSubgroup_le_range_levelNorm`), so upward closure applies. -/
+/-- *Upward closure from an open subgroup.* In a class formation, a subgroup {lean}`N` of $`A^G`
+containing the image of the norm $`N_{G/W} : A^W \to A^G` from an open subgroup {lean}`W`, normal or
+not, is the norm subgroup of an abelian layer. In field notation: a subgroup containing the norm
+group $`N_{E/K}(A_E)` of a finite, not necessarily Galois, extension $`E/K` is a norm subgroup. The
+open normal subgroups below {lean}`W`, which cut out the Galois extensions containing $`E`, have
+smaller norm subgroups ({name}`Formation.normSubgroup_le_range_levelNorm`), so upward closure
+applies. -/
 theorem exists_abelianLayer_normSubgroup_eq_of_range_levelNorm_le {W : OpenSubgroup G}
     {N : Submodule ℤ (F.level ⊤)} (h : (F.levelNorm (le_top : W ≤ ⊤)).range ≤ N.toAddSubgroup) :
     ∃ V : OpenNormalSubgroup G, V.IsAbelianClassFieldLayer ∧ F.normSubgroup V = N := by
@@ -382,14 +395,15 @@ theorem exists_abelianLayer_normSubgroup_eq_of_range_levelNorm_le {W : OpenSubgr
   exact ⟨V, hV, hVN⟩
 
 include cf in
-/-- **Descent of norm subgroups along a finite extension.** Let `L` be a layer `W ◁ U`, cutting
-out a Galois extension `M/E` above a finite extension `E/K`. In a class formation, if the preimage
-of a subgroup `N ⊆ A^G` under the norm `N_{G/U} : A^U → A^G` contains the norm subgroup
-`N_{U/W}(A^W)` of `L`, then `N` is the norm subgroup of an abelian layer of `G`. In field
-notation: if `N_{E/K}⁻¹(N)` contains `N_{M/E}(A_M)`, then `N` contains `N_{M/K}(A_M)` by
-transitivity of the norm, so it is a norm subgroup by
-`exists_abelianLayer_normSubgroup_eq_of_range_levelNorm_le`. This is the step of the proof of the
-existence theorem that passes from `K` to `K(ζ_p)` (Milne VII, Lemma 9.4). -/
+/-- *Descent of norm subgroups along a finite extension.* Let {lean}`L` be a layer
+$`W \trianglelefteq U`, cutting out a Galois extension $`M/E` above a finite extension $`E/K`. In a
+class formation, if the preimage of a subgroup $`N \subseteq A^G` under the norm
+$`N_{G/U} : A^U \to A^G` contains the norm subgroup $`N_{U/W}(A^W)` of {lean}`L`, then {lean}`N` is
+the norm subgroup of an abelian layer of {lean}`G`. In field notation: if $`N_{E/K}^{-1}(N)`
+contains $`N_{M/E}(A_M)`, then {lean}`N` contains $`N_{M/K}(A_M)` by transitivity of the norm, so it
+is a norm subgroup by {name}`exists_abelianLayer_normSubgroup_eq_of_range_levelNorm_le`. This is the
+step of the proof of the existence theorem that passes from $`K` to $`K(\zeta_p)` (Milne VII, Lemma
+9.4). -/
 theorem exists_abelianLayer_normSubgroup_eq_of_normSubgroup_le_comap (L : NormalLayer G)
     {N : Submodule ℤ (F.level ⊤)}
     (h : (L.normSubgroup F).toAddSubgroup ≤

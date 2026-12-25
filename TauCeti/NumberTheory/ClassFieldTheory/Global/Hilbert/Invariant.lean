@@ -15,66 +15,78 @@ import TauCeti.NumberTheory.ClassFieldTheory.Local.TameSymbol
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 import TauCeti.RingTheory.DedekindDomain.SelmerGroup
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomological Hilbert invariants at all places
 
-Let `K` be a number field and `a, b ∈ Kˣ`. At a finite place `v` of `K`, the **Hilbert invariant**
-`finiteHilbertInvariantAt K v a b ∈ ZMod 2` is the cohomological local symbol of the images of
-`a` and `b` in the completion `K_v`: the cup product of their Kummer classes in `H¹(G_{K_v}, μ₂)`
-along the pairing of the primitive square root of unity `-1`, followed by the normalized local
-invariant `H²(G_{K_v}, μ₂) ≃+ ZMod 2`, which sends a class of Brauer invariant `1/2` to `1`. It is
-the additive form of the quadratic Hilbert symbol `(a, b)_v`.
+Let $`K` be a number field and $`a, b \in K^x`. At a finite place $`v` of $`K`, the *Hilbert
+invariant*
+{forward (full := TauCeti.ClassFieldTheory.finiteHilbertInvariantAt)}`finiteHilbertInvariantAt` of
+$`K`, $`v`, $`a`, $`b`, with values in {lean}`ZMod 2` is the cohomological local symbol of the
+images of $`a` and $`b` in the completion $`K_v`: the cup product of their Kummer classes in
+$`H^1(G_{K_v}, \mu_2)` along the pairing of the primitive square root of unity $`-1`, followed by
+the normalized local invariant $`H^2(G_{K_v}, \mu_2) \simeq_{+} \mathbb{Z}/2\mathbb{Z}`, which sends
+a class of Brauer invariant $`1/2` to $`1`. It is the additive form of the quadratic Hilbert symbol
+$`(a, b)_v`.
 
-The finite invariant is bilinear and symmetric in `a` and `b`, and vanishes at every finite place
-`v` not above `2` at which `a` and `b` are both units: there `K_v(√b)` is unramified, so every
-unit is a norm from it. Only finitely many places are excluded, so the finite invariants of a fixed
-pair have finite support, the finite set `finiteHilbertSupport K a b`. The sum of the invariants
-over that set,
-together with the archimedean invariants, is the left-hand side of Hilbert's reciprocity law.
-The comparison `finiteInvAt_kummerBrauerClass` identifies every finite term with the localization
-of the global Kummer-cup Brauer class, so this sum can be read in the global Brauer sequence.
-At an infinite place, the corresponding invariant is defined by the same local cup product and
-the archimedean invariant map; `infiniteInvAt_kummerBrauerClass` identifies it with the
-localization of that same global class. At a real place it is `1` exactly when `a` and `b` are both
-negative there, while at a complex place it is `0`; it is again bilinear and symmetric.
+The finite invariant is bilinear and symmetric in $`a` and $`b`, and vanishes at every finite place
+$`v` not above $`2` at which $`a` and $`b` are both units: there $`K_v(\sqrt{b})` is unramified, so
+every unit is a norm from it. Only finitely many places are excluded, so the finite invariants of a
+fixed pair have finite support, the finite set
+{forward (full := TauCeti.ClassFieldTheory.finiteHilbertSupport)}`finiteHilbertSupport` of $`K`,
+$`a` and $`b`. The sum of the invariants over that set, together with the archimedean invariants, is
+the left-hand side of Hilbert's reciprocity law. The comparison
+{forward (full := TauCeti.ClassFieldTheory.finiteInvAt_kummerBrauerClass)}`finiteInvAt_kummerBrauerClass`
+identifies every finite term with the localization of the global Kummer-cup Brauer class, so this
+sum can be read in the global Brauer sequence. At an infinite place, the corresponding invariant is
+defined by the same local cup product and the archimedean invariant map;
+{forward (full := TauCeti.ClassFieldTheory.infiniteInvAt_kummerBrauerClass)}`infiniteInvAt_kummerBrauerClass`
+identifies it with the localization of that same global class. At a real place it is $`1` exactly
+when $`a` and $`b` are both negative there, while at a complex place it is $`0`; it is again
+bilinear and symmetric.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.finiteHilbertInvariantAt K v a b`: the cohomological Hilbert
-  invariant of `a` and `b` at the finite place `v`.
-* `TauCeti.ClassFieldTheory.finiteHilbertSupport K a b`: the finite set of the finite places at
-  which it is nonzero.
-* `TauCeti.ClassFieldTheory.infiniteHilbertInvariantAt K w a b`: the cohomological Hilbert
-  invariant at an infinite place, with values in `ZMod 2`.
+* {forward}`TauCeti.ClassFieldTheory.finiteHilbertInvariantAt` of $`K`, $`v`, $`a`, $`b`: the
+  cohomological Hilbert invariant of $`a` and $`b` at the finite place $`v`.
+* {forward}`TauCeti.ClassFieldTheory.finiteHilbertSupport` of $`K`, $`a`, $`b`: the finite set of
+  the finite places at which it is nonzero.
+* {forward}`TauCeti.ClassFieldTheory.infiniteHilbertInvariantAt` of $`K`, $`w`, $`a`, $`b`: the
+  cohomological Hilbert invariant at an infinite place, with values in {lean}`ZMod 2`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.toRatAddCircle_finiteHilbertInvariantAt`: the invariant, read in
-  `ℚ/ℤ`, is the Brauer invariant of the cup product of the two Kummer classes.
-* `TauCeti.ClassFieldTheory.infiniteInvAt_kummerBrauerClass`: the infinite-place invariant of the
-  global Kummer-cup Brauer class is the image of `infiniteHilbertInvariantAt` in `ℚ/ℤ`.
-* `TauCeti.ClassFieldTheory.infiniteHilbertInvariantAt_eq_ite_of_isReal`: at a real place
+* {forward}`TauCeti.ClassFieldTheory.toRatAddCircle_finiteHilbertInvariantAt`: the invariant, read
+  in $`\mathbb{Q}/\mathbb{Z}`, is the Brauer invariant of the cup product of the two Kummer classes.
+* {forward}`TauCeti.ClassFieldTheory.infiniteInvAt_kummerBrauerClass`: the infinite-place invariant
+  of the global Kummer-cup Brauer class is the image of
+  {forward (full := TauCeti.ClassFieldTheory.infiniteHilbertInvariantAt)}`infiniteHilbertInvariantAt`
+  in $`\mathbb{Q}/\mathbb{Z}`.
+* {forward}`TauCeti.ClassFieldTheory.infiniteHilbertInvariantAt_eq_ite_of_isReal`: at a real place
   the invariant
-  is `1` exactly when both arguments are negative.
-* `TauCeti.ClassFieldTheory.infiniteHilbertInvariantAt_eq_zero_of_isComplex`: at a complex
+  is $`1` exactly when both arguments are negative.
+* {forward}`TauCeti.ClassFieldTheory.infiniteHilbertInvariantAt_eq_zero_of_isComplex`: at a complex
   place the
-  invariant is `0`.
-* `TauCeti.ClassFieldTheory.finiteHilbertInvariantAt_mul_left`,
-  `TauCeti.ClassFieldTheory.finiteHilbertInvariantAt_mul_right`,
-  `TauCeti.ClassFieldTheory.finiteHilbertInvariantAt_comm`: bilinearity and symmetry.
-* `TauCeti.ClassFieldTheory.finiteHilbertInvariantAt_eq_zero_of_valuation_eq_one`: the invariant
-  vanishes at a place not above `2` at which `a` and `b` are units.
-* `TauCeti.ClassFieldTheory.hasFiniteSupport_finiteHilbertInvariantAt`: it vanishes at all but
-  finitely many finite places.
-* `TauCeti.ClassFieldTheory.finiteHilbertInvariantAt_eq_zero_of_notMem`: it vanishes outside
-  `finiteHilbertSupport K a b`.
+  invariant is $`0`.
+* {forward}`TauCeti.ClassFieldTheory.finiteHilbertInvariantAt_mul_left`,
+  {forward}`TauCeti.ClassFieldTheory.finiteHilbertInvariantAt_mul_right`,
+  {forward}`TauCeti.ClassFieldTheory.finiteHilbertInvariantAt_comm`: bilinearity and symmetry.
+* {forward}`TauCeti.ClassFieldTheory.finiteHilbertInvariantAt_eq_zero_of_valuation_eq_one`: the
+  invariant vanishes at a place not above $`2` at which $`a` and $`b` are units.
+* {forward}`TauCeti.ClassFieldTheory.hasFiniteSupport_finiteHilbertInvariantAt`: it vanishes at all
+  but finitely many finite places.
+* {forward}`TauCeti.ClassFieldTheory.finiteHilbertInvariantAt_eq_zero_of_notMem`: it vanishes
+  outside {forward (full := TauCeti.ClassFieldTheory.finiteHilbertSupport)}`finiteHilbertSupport` of
+  $`K`, $`a` and $`b`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
   §§2–3.
-* J. Neukirch, *Algebraic Number Theory*, Springer (1999), Chapter V, §3 and Chapter VI, §8.
+* J. Neukirch, _Algebraic Number Theory_, Springer (1999), Chapter V, §3 and Chapter VI, §8.
 -/
 
 public section
@@ -87,10 +99,10 @@ open IsDedekindDomain NumberField InfinitePlace _root_.ValuativeRel
 
 variable (K : Type) [Field K] [NumberField K]
 
-/-- **The cohomological Hilbert invariant at a finite place** `v` of a number field `K`: the local
-symbol of the images of `a, b ∈ Kˣ` in the completion `K_v`, that is, the cup product of their
-Kummer classes along the pairing of the primitive square root of unity `-1`, followed by the
-normalized local invariant `H²(G_{K_v}, μ₂) ≃+ ZMod 2`. -/
+/-- *The cohomological Hilbert invariant at a finite place* {lean}`v` of a number field {lean}`K`:
+the local symbol of the images of $`a, b \in K^x` in the completion $`K_v`, that is, the cup product
+of their Kummer classes along the pairing of the primitive square root of unity $`-1`, followed by
+the normalized local invariant $`H^2(G_{K_v}, \mu_2) \simeq_{+} \mathbb{Z}/2\mathbb{Z}`. -/
 def finiteHilbertInvariantAt (v : HeightOneSpectrum (𝓞 K)) (a b : Kˣ) : ZMod 2 :=
   -- `K_v` has characteristic zero, so `-1` is a primitive square root of unity
   let hζ : IsPrimitiveRoot (-1 : v.adicCompletion K) 2 := .neg_one 0 (by decide)
@@ -102,7 +114,7 @@ def finiteHilbertInvariantAt (v : HeightOneSpectrum (𝓞 K)) (a b : Kˣ) : ZMod
       (Units.map (algebraMap K (v.adicCompletion K) : K →* v.adicCompletion K) b))
 
 /-- The Hilbert invariant at a finite place is the local symbol of the localized elements, for
-any proofs that `-1` is a primitive square root of unity and that `2` is a unit in `K_v`. -/
+any proofs that $`-1` is a primitive square root of unity and that $`2` is a unit in $`K_v`. -/
 theorem finiteHilbertInvariantAt_def (v : HeightOneSpectrum (𝓞 K)) (a b : Kˣ)
     (hζ : IsPrimitiveRoot (-1 : v.adicCompletion K) 2) (h2 : IsUnit (2 : v.adicCompletion K)) :
     finiteHilbertInvariantAt K v a b =
@@ -113,9 +125,9 @@ theorem finiteHilbertInvariantAt_def (v : HeightOneSpectrum (𝓞 K)) (a b : Kˣ
           (Units.map (algebraMap K (v.adicCompletion K) : K →* v.adicCompletion K) b)) :=
   (rfl)
 
-/-- **The normalization of the Hilbert invariant.** Read in `ℚ/ℤ` through `k ↦ k/2`, the Hilbert
-invariant at a finite place is the Brauer invariant of the cup product of the Kummer classes of
-the localized elements. -/
+/-- *The normalization of the Hilbert invariant.* Read in $`\mathbb{Q}/\mathbb{Z}` through
+$`k \mapsto k/2`, the Hilbert invariant at a finite place is the Brauer invariant of the cup product
+of the Kummer classes of the localized elements. -/
 theorem toRatAddCircle_finiteHilbertInvariantAt (v : HeightOneSpectrum (𝓞 K)) (a b : Kˣ)
     (hζ : IsPrimitiveRoot (-1 : v.adicCompletion K) 2) (h2 : IsUnit (2 : v.adicCompletion K)) :
     ZMod.toRatAddCircle 2 (finiteHilbertInvariantAt K v a b) =
@@ -138,9 +150,9 @@ theorem finiteInvAt_kummerBrauerClass (v : HeightOneSpectrum (𝓞 K)) (a b : K�
   simpa only [map_neg, map_one, kummerBrauerClass_def] using
     (toRatAddCircle_finiteHilbertInvariantAt K v a b hζv h2v).symm
 
-/-- **The cohomological Hilbert invariant at an infinite place** `w` of a number field `K`.
-It is the `ZMod 2`-valued invariant of the localized global Kummer-cup Brauer class at a real
-place, and zero at a complex place. -/
+/-- *The cohomological Hilbert invariant at an infinite place* {lean}`w` of a number field
+{lean}`K`. It is the {lean}`ZMod 2`-valued invariant of the localized global Kummer-cup Brauer class
+at a real place, and zero at a complex place. -/
 def infiniteHilbertInvariantAt (w : InfinitePlace K) (a b : Kˣ) : ZMod 2 :=
   by
     classical
@@ -153,9 +165,9 @@ def infiniteHilbertInvariantAt (w : InfinitePlace K) (a b : Kˣ) : ZMod 2 :=
           (Units.map (algebraMap K w.Completion : K →* w.Completion) b)))
     else 0
 
-/-- At a real place `w`, the infinite Hilbert invariant of `a` and `b` is the invariant, in
-`Br ℝ ≃ ZMod 2`, of the Kummer-cup Brauer class of their images in `K_w`, carried to `ℝ` along the
-isomorphism `K_w ≃ ℝ`. -/
+/-- At a real place {lean}`w`, the infinite Hilbert invariant of {lean}`a` and {lean}`b` is the
+invariant, in {lean}`Br ℝ ≃ ZMod 2`, of the Kummer-cup Brauer class of their images in $`K_w`,
+carried to $`\mathbb{R}` along the isomorphism $`K_w \simeq \mathbb{R}`. -/
 theorem infiniteHilbertInvariantAt_of_isReal {w : InfinitePlace K} (hw : w.IsReal) (a b : Kˣ) :
     infiniteHilbertInvariantAt K w a b =
       realInvEquiv (brCongr (NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal hw)
@@ -173,9 +185,10 @@ theorem infiniteHilbertInvariantAt_eq_zero_of_isComplex {w : InfinitePlace K} (h
   rw [infiniteHilbertInvariantAt,
     dite_eq_right (NumberField.InfinitePlace.not_isReal_iff_isComplex.mpr hw)]
 
-/-- **The infinite Hilbert invariant is the invariant of the global Kummer-cup Brauer class**:
-localizing `kummerBrauerClass (-1) hζ a b` at `w` and applying `infiniteInvMap` gives the
-`ℚ/ℤ`-image of `infiniteHilbertInvariantAt`. -/
+/-- *The infinite Hilbert invariant is the invariant of the global Kummer-cup Brauer class*:
+localizing {name}`kummerBrauerClass` of $`-1`, the primitivity proof hζ, {lean}`a` and {lean}`b` at
+{lean}`w` and applying {name}`infiniteInvMap` gives the $`\mathbb{Q}/\mathbb{Z}`-image of
+{name}`infiniteHilbertInvariantAt`. -/
 theorem infiniteInvAt_kummerBrauerClass (w : InfinitePlace K) (a b : Kˣ) :
     infiniteInvAt K w (kummerBrauerClass (-1) (.neg_one 0 (by decide)) a b) =
       ZMod.toRatAddCircle 2 (infiniteHilbertInvariantAt K w a b) := by
@@ -211,9 +224,9 @@ theorem infiniteInvAt_kummerBrauerClass (w : InfinitePlace K) (a b : Kˣ) :
       dite_eq_right (NumberField.InfinitePlace.not_isReal_iff_isComplex.mpr hw)]
     simp
 
-/-- **The normalization of the Hilbert invariant at an infinite place.** Read in `ℚ/ℤ` through
-`k ↦ k/2`, the Hilbert invariant is the archimedean Brauer invariant of the cup product of the
-localized Kummer classes. -/
+/-- *The normalization of the Hilbert invariant at an infinite place.* Read in
+$`\mathbb{Q}/\mathbb{Z}` through $`k \mapsto k/2`, the Hilbert invariant is the archimedean Brauer
+invariant of the cup product of the localized Kummer classes. -/
 theorem toRatAddCircle_infiniteHilbertInvariantAt (w : InfinitePlace K) (a b : Kˣ)
     (hζ : IsPrimitiveRoot (-1 : w.Completion) 2) (h2 : IsUnit (2 : w.Completion)) :
     ZMod.toRatAddCircle 2 (infiniteHilbertInvariantAt K w a b) =
@@ -227,7 +240,7 @@ theorem toRatAddCircle_infiniteHilbertInvariantAt (w : InfinitePlace K) (a b : K
 
 open scoped Classical in
 /-- The Hilbert invariant at an infinite place, expressed directly in terms of the cup product of
-the localized Kummer classes: it is `0` when that cup product vanishes and `1` otherwise. -/
+the localized Kummer classes: it is $`0` when that cup product vanishes and $`1` otherwise. -/
 theorem infiniteHilbertInvariantAt_eq_ite (w : InfinitePlace K) (a b : Kˣ)
     (hζ : IsPrimitiveRoot (-1 : w.Completion) 2) (h2 : IsUnit (2 : w.Completion)) :
     infiniteHilbertInvariantAt K w a b =
@@ -260,8 +273,8 @@ theorem infiniteHilbertInvariantAt_eq_zero_iff (w : InfinitePlace K) (a b : Kˣ)
   · exact iff_of_true rfl h
   · exact iff_of_false one_ne_zero h
 
-/-- **The Hilbert invariant at a real place** is `1` exactly when both `a` and `b` are negative
-there. -/
+/-- *The Hilbert invariant at a real place* is $`1` exactly when both {lean}`a` and {lean}`b` are
+negative there. -/
 @[simp]
 theorem infiniteHilbertInvariantAt_eq_ite_of_isReal {w : InfinitePlace K} (hw : w.IsReal)
     (a b : Kˣ) :
@@ -328,8 +341,9 @@ theorem finiteHilbertInvariantAt_comm (v : HeightOneSpectrum (𝓞 K)) (a b : K�
   rw [finiteHilbertInvariantAt_def K v _ _ hζ hζ.neZero'.out.isUnit, localSymbol_antisymm,
     ZMod.neg_eq_self_mod_two, finiteHilbertInvariantAt_def K v _ _ hζ hζ.neZero'.out.isUnit]
 
-/-- **The Hilbert invariant at a good finite place.** If `2`, `a` and `b` are units at the finite
-place `v`, then the Hilbert invariant of `a` and `b` at `v` vanishes. -/
+/-- *The Hilbert invariant at a good finite place.* If $`2`, {lean}`a` and {lean}`b` are units at
+the finite place {lean}`v`, then the Hilbert invariant of {lean}`a` and {lean}`b` at {lean}`v`
+vanishes. -/
 theorem finiteHilbertInvariantAt_eq_zero_of_valuation_eq_one {v : HeightOneSpectrum (𝓞 K)}
     {a b : Kˣ} (h2 : v.valuation K 2 = 1) (ha : v.valuation K a = 1)
     (hb : v.valuation K b = 1) : finiteHilbertInvariantAt K v a b = 0 := by
@@ -349,8 +363,8 @@ theorem finiteHilbertInvariantAt_eq_zero_of_valuation_eq_one {v : HeightOneSpect
     ((v.unitsMap_algebraMap_mem_unitFiltration_zero_iff a).2 ha)
     ((v.unitsMap_algebraMap_mem_unitFiltration_zero_iff b).2 hb)
 
-/-- **The Hilbert invariants of a fixed pair have finite support**: for `a, b ∈ Kˣ`, the Hilbert
-invariant of `a` and `b` vanishes at all but finitely many finite places. -/
+/-- *The Hilbert invariants of a fixed pair have finite support*: for $`a, b \in K^x`, the Hilbert
+invariant of {lean}`a` and {lean}`b` vanishes at all but finitely many finite places. -/
 theorem hasFiniteSupport_finiteHilbertInvariantAt (a b : Kˣ) :
     (fun v : HeightOneSpectrum (𝓞 K) ↦ finiteHilbertInvariantAt K v a b).HasFiniteSupport := by
   refine (((HeightOneSpectrum.finite_setOfPred_valuation_ne_one (two_ne_zero' K)).union
@@ -360,20 +374,20 @@ theorem hasFiniteSupport_finiteHilbertInvariantAt (a b : Kˣ) :
   simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at hbad
   exact hv (finiteHilbertInvariantAt_eq_zero_of_valuation_eq_one K hbad.1.1 hbad.1.2 hbad.2)
 
-/-- **The support of the Hilbert invariants** of `a, b ∈ Kˣ`: the finite set of the finite places
+/-- *The support of the Hilbert invariants* of $`a, b \in K^x`: the finite set of the finite places
 at which their Hilbert invariant is nonzero. -/
 def finiteHilbertSupport (a b : Kˣ) : Finset (HeightOneSpectrum (𝓞 K)) :=
   Set.Finite.toFinset (s := Function.support fun v ↦ finiteHilbertInvariantAt K v a b)
     (hasFiniteSupport_finiteHilbertInvariantAt K a b)
 
-/-- A finite place lies in the support of the Hilbert invariants of `a` and `b` exactly when
-their Hilbert invariant there is nonzero. -/
+/-- A finite place lies in the support of the Hilbert invariants of {lean}`a` and {lean}`b` exactly
+when their Hilbert invariant there is nonzero. -/
 @[simp]
 theorem mem_finiteHilbertSupport {a b : Kˣ} {v : HeightOneSpectrum (𝓞 K)} :
     v ∈ finiteHilbertSupport K a b ↔ finiteHilbertInvariantAt K v a b ≠ 0 :=
   (Set.Finite.mem_toFinset _).trans Function.mem_support
 
-/-- Outside its support, the Hilbert invariant of `a` and `b` vanishes. -/
+/-- Outside its support, the Hilbert invariant of {lean}`a` and {lean}`b` vanishes. -/
 theorem finiteHilbertInvariantAt_eq_zero_of_notMem {a b : Kˣ} {v : HeightOneSpectrum (𝓞 K)}
     (hv : v ∉ finiteHilbertSupport K a b) : finiteHilbertInvariantAt K v a b = 0 :=
   not_not.1 fun h ↦ hv ((mem_finiteHilbertSupport K).2 h)

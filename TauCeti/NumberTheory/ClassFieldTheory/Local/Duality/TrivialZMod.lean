@@ -12,65 +12,77 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Dualit
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Duality.ZMod
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialFp.Cup
 import TauCeti.Algebra.Module.ZMod.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Tate duality for modules with trivial action
 
-Let `K` be a nonarchimedean local field containing a primitive `n`th root of unity `ζ`. This file
-proves Tate's local duality with values in `ℤ/n` for every finite module killed by `n` on which
-`G_K` acts trivially. It first treats the trivial module `ℤ/n` itself, proving that
-the duality maps `αᵢ : Hⁱ(G_K, ℤ/n) → Hom(H²⁻ⁱ(G_K, Hom(ℤ/n, ℤ/n)), H²(G_K, ℤ/n))` in degrees `0`
-and `1` (`TauCeti.ContCohomology.dualityMap0`, `dualityMap1`) are bijective, `α₂`
-(`TauCeti.ContCohomology.dualityMap2`) being bijective for every group acting trivially. The root
-`ζ` identifies the trivial coefficients `ℤ/n` with `μₙ`, so this is the duality of `μₙ` with itself,
-and it is the base case from which local duality for a general finite module is reached by
-Shapiro's lemma and the four lemma.
+Let $`K` be a nonarchimedean local field containing a primitive $`n`th root of unity $`\zeta`. This
+file proves Tate's local duality with values in $`\mathbb{Z}/n` for every finite module killed by
+$`n` on which $`G_K` acts trivially. It first treats the trivial module $`\mathbb{Z}/n` itself,
+proving that the duality maps
+$`\alpha_i : H^i(G_K, \mathbb{Z}/n) \to \operatorname{Hom}(H^{2-i}(G_K, \operatorname{Hom}(\mathbb{Z}/n, \mathbb{Z}/n)), H^2(G_K, \mathbb{Z}/n))`
+in degrees $`0` and $`1` ({name}`TauCeti.ContCohomology.dualityMap0`,
+{name}`TauCeti.ContCohomology.dualityMap1`) are bijective, $`\alpha_2`
+({name}`TauCeti.ContCohomology.dualityMap2`) being bijective for every group acting trivially. The
+root $`\zeta` identifies the trivial coefficients $`\mathbb{Z}/n` with $`\mu_n`, so this is the
+duality of $`\mu_n` with itself, and it is the base case from which local duality for a general
+finite module is reached by Shapiro's lemma and the four lemma.
 
-From `ℤ/n` the duality passes to every finite module `A` killed by `n` with trivial action
-(`TauCeti.ClassFieldTheory.dualityMap0_bijective_of_isPrimitiveRoot` and its companions in degrees
-`1` and `2`), by the dévissage of
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Duality/TrivialAction.lean`: `A`
-embeds into a free `ℤ/n`-module, along which the four lemma gives injectivity, and the injections
-are bijections by counting, `H¹(G_K, ℤ/n)` being finite.
+From $`\mathbb{Z}/n` the duality passes to every finite module $`A` killed by $`n` with trivial
+action ({forward}`TauCeti.ClassFieldTheory.dualityMap0_bijective_of_isPrimitiveRoot` and its
+companions in degrees $`1` and $`2`), by the dévissage of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Duality.TrivialAction`: $`A`
+embeds into a free $`\mathbb{Z}/n`-module, along which the four lemma gives injectivity, and the
+injections are bijections by counting, $`H^1(G_K, \mathbb{Z}/n)` being finite.
 
-The arithmetic input is in degree `(1, 1)`: **the cup square on `H¹(G_K, ℤ/n)` is a perfect
-pairing** (`TauCeti.ClassFieldTheory.cupFp_bijective_of_isPrimitiveRoot`). Through `ζ` it is the
-cohomological Hilbert pairing along `kummerCupPairing ζ hζ`
-(`TauCeti.ClassFieldTheory.muNRepCohomologyEquivTrivialFp_kummerCupPairing_cup`), which separates
-the points of its second variable (`TauCeti.ClassFieldTheory.separatingRight_localSymbol`). By
-graded commutativity (`TauCeti.cupFp_eq_zero_comm`) it separates those of its first variable too,
-and `H¹(G_K, ℤ/n)` and its `ℤ/n`-linear maps to `H²(G_K, ℤ/n) ≃ ℤ/n` (`h2FpEquivZMod`) are finite
-of the same order, so the injection `a ↦ (a ⌣ -)` is a bijection. In degrees `(0, 2)` and `(2, 0)`
-the duality maps are scalar multiplication on `H²(G_K, ℤ/n) ≃ ℤ/n`; `α₂` is bijective for every
-continuous action (`TauCeti.ContCohomology.dualityMap2_zmod_bijective`), and `α₀` because
-`H²(G_K, ℤ/n)` is `ℤ/n` (`TauCeti.ContCohomology.dualityMap0_zmod_bijective_of_addEquiv`).
+The arithmetic input is in degree $`(1, 1)`: *the cup square on $`H^1(G_K, \mathbb{Z}/n)` is a
+perfect pairing* ({forward}`TauCeti.ClassFieldTheory.cupFp_bijective_of_isPrimitiveRoot`). Through
+$`\zeta` it is the cohomological Hilbert pairing along
+{name}`TauCeti.ClassFieldTheory.kummerCupPairing` applied to ζ and hζ
+({name}`TauCeti.ClassFieldTheory.muNRepCohomologyEquivTrivialFp_kummerCupPairing_cup`), which
+separates the points of its second variable
+({name}`TauCeti.ClassFieldTheory.separatingRight_localSymbol`). By graded commutativity
+({name}`TauCeti.cupFp_eq_zero_comm`) it separates those of its first variable too, and
+$`H^1(G_K, \mathbb{Z}/n)` and its $`\mathbb{Z}/n`-linear maps to
+$`H^2(G_K, \mathbb{Z}/n) \simeq \mathbb{Z}/n` ({name}`TauCeti.ClassFieldTheory.h2FpEquivZMod`) are
+finite of the same order, so the injection $`a \mapsto (a \smile -)` is a bijection. In degrees
+$`(0, 2)` and $`(2, 0)` the duality maps are scalar multiplication on
+$`H^2(G_K, \mathbb{Z}/n) \simeq \mathbb{Z}/n`; $`\alpha_2` is bijective for every continuous action
+({name}`TauCeti.ContCohomology.dualityMap2_zmod_bijective`), and $`\alpha_0` because
+$`H^2(G_K, \mathbb{Z}/n)` is $`\mathbb{Z}/n`
+({name}`TauCeti.ContCohomology.dualityMap0_zmod_bijective_of_addEquiv`).
 
-The duality maps are stated for any topological group `H` isomorphic to `G_K`, the form in which an
-open subgroup of the absolute Galois group of a smaller field, fixing a finite extension `K`,
-appears in Shapiro's lemma. The actions on `ℤ/n` and on `A` are trivial, hence continuous: each
-theorem takes these continuity instances, needed to state its cohomology groups, as final arguments
-that default to proofs from triviality, so callers never need to supply them.
+The duality maps are stated for any topological group $`H` isomorphic to $`G_K`, the form in which
+an open subgroup of the absolute Galois group of a smaller field, fixing a finite extension $`K`,
+appears in Shapiro's lemma. The actions on $`\mathbb{Z}/n` and on $`A` are trivial, hence
+continuous: each theorem takes these continuity instances, needed to state its cohomology groups, as
+final arguments that default to proofs from triviality, so callers never need to supply them.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.cupFp_bijective_of_isPrimitiveRoot`: the cup square on
-  `H¹(G_K, ℤ/n)` is a perfect pairing when `K` contains a primitive `n`th root of unity.
-* `TauCeti.ClassFieldTheory.map₂_cupFp_absoluteGaloisGroup_eq_top_of_isPrimitiveRoot`: for a
-  prime `p`, `H²(G_K, 𝔽_p)` is spanned by cup products of classes in `H¹(G_K, 𝔽_p)`.
-* `TauCeti.ClassFieldTheory.dualityMap0_zmod_bijective_of_isPrimitiveRoot`,
-  `TauCeti.ClassFieldTheory.dualityMap1_zmod_bijective_of_isPrimitiveRoot`: Tate's duality maps
-  `α₀` and `α₁` at the trivial module `ℤ/n` are bijective, for any topological group isomorphic to
-  `G_K`.
-* `TauCeti.ClassFieldTheory.dualityMap0_bijective_of_isPrimitiveRoot`,
-  `TauCeti.ClassFieldTheory.dualityMap1_bijective_of_isPrimitiveRoot`,
-  `TauCeti.ClassFieldTheory.dualityMap2_bijective_of_isPrimitiveRoot`: Tate's duality maps with
-  values in `ℤ/n` are bijective on every finite module killed by `n` with trivial action, for any
-  topological group isomorphic to `G_K`.
+* {forward}`TauCeti.ClassFieldTheory.cupFp_bijective_of_isPrimitiveRoot`: the cup square on
+  $`H^1(G_K, \mathbb{Z}/n)` is a perfect pairing when $`K` contains a primitive $`n`th root of
+  unity.
+* {forward}`TauCeti.ClassFieldTheory.map₂_cupFp_absoluteGaloisGroup_eq_top_of_isPrimitiveRoot`: for
+  a prime $`p`, $`H^2(G_K, \mathbb{F}_p)` is spanned by cup products of classes in
+  $`H^1(G_K, \mathbb{F}_p)`.
+* {forward}`TauCeti.ClassFieldTheory.dualityMap0_zmod_bijective_of_isPrimitiveRoot`,
+  {forward}`TauCeti.ClassFieldTheory.dualityMap1_zmod_bijective_of_isPrimitiveRoot`: Tate's duality
+  maps $`\alpha_0` and $`\alpha_1` at the trivial module $`\mathbb{Z}/n` are bijective, for any
+  topological group isomorphic to $`G_K`.
+* {forward}`TauCeti.ClassFieldTheory.dualityMap0_bijective_of_isPrimitiveRoot`,
+  {forward}`TauCeti.ClassFieldTheory.dualityMap1_bijective_of_isPrimitiveRoot`,
+  {forward}`TauCeti.ClassFieldTheory.dualityMap2_bijective_of_isPrimitiveRoot`: Tate's duality maps
+  with values in $`\mathbb{Z}/n` are bijective on every finite module killed by $`n` with trivial
+  action, for any topological group isomorphic to $`G_K`.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Chapter II, §5.2, Theorem 2 and its proof.
-* J.-P. Serre, *Local Fields*, GTM 67, Chapter XIV, §2.
+* J.-P. Serre, _Galois Cohomology_, Chapter II, §5.2, Theorem 2 and its proof.
+* J.-P. Serre, _Local Fields_, GTM 67, Chapter XIV, §2.
 -/
 
 public section
@@ -87,10 +99,11 @@ variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchim
 include hζ
 
 omit [NeZero n] in
-/-- **The cup square on `H¹(G_K, ℤ/n)` is a perfect pairing** when the nonarchimedean local field
-`K` contains a primitive `n`th root of unity: `a ↦ (b ↦ a ⌣ b)` is a bijection from `H¹(G_K, ℤ/n)`
-onto the `ℤ/n`-linear maps `H¹(G_K, ℤ/n) → H²(G_K, ℤ/n)`. Through the chosen-root identification
-of `ℤ/n` with `μₙ` this is the perfectness of the Hilbert pairing. -/
+/-- *The cup square on $`H^1(G_K, \mathbb{Z}/n)` is a perfect pairing* when the nonarchimedean local
+field {lean}`K` contains a primitive {lean}`n`th root of unity: $`a \mapsto (b \mapsto a \smile b)`
+is a bijection from $`H^1(G_K, \mathbb{Z}/n)` onto the $`\mathbb{Z}/n`-linear maps
+$`H^1(G_K, \mathbb{Z}/n) \to H^2(G_K, \mathbb{Z}/n)`. Through the chosen-root identification of
+$`\mathbb{Z}/n` with $`\mu_n` this is the perfectness of the Hilbert pairing. -/
 theorem cupFp_bijective_of_isPrimitiveRoot :
     Function.Bijective (cupFp n (Field.absoluteGaloisGroup K)) := by
   rcases n.eq_zero_or_pos with rfl | hpos
@@ -125,9 +138,9 @@ theorem cupFp_bijective_of_isPrimitiveRoot :
   rw [cupFp_eq_zero_comm, ha, LinearMap.zero_apply]
 
 omit [NeZero n] in
-/-- **`H²(G_K, 𝔽_p)` is spanned by cup products** when the nonarchimedean local field `K` contains a
-primitive `p`th root of unity for a prime `p`: it is one-dimensional, and the perfect cup square
-takes a nonzero value on the nontrivial space `H¹(G_K, 𝔽_p)`. -/
+/-- *$`H^2(G_K, \mathbb{F}_p)` is spanned by cup products* when the nonarchimedean local field
+{lean}`K` contains a primitive $`p`th root of unity for a prime $`p`: it is one-dimensional, and the
+perfect cup square takes a nonzero value on the nontrivial space $`H^1(G_K, \mathbb{F}_p)`. -/
 theorem map₂_cupFp_absoluteGaloisGroup_eq_top_of_isPrimitiveRoot [Fact n.Prime] :
     Submodule.map₂ (cupFp n (Field.absoluteGaloisGroup K)) ⊤ ⊤ = ⊤ := by
   have : NeZero n := ⟨(Fact.out : n.Prime).ne_zero⟩
@@ -149,18 +162,20 @@ variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
 include φ htriv
 
-/-- `H²(H, ℤ/n) ≃+ ZMod n` for a topological group `H` isomorphic to `G_K`, through the local
-invariant `h2FpEquivZMod`. -/
+/-- $`H^2(H, \mathbb{Z}/n) \simeq_{+} \mathbb{Z}/n` for a topological group {lean}`H` isomorphic to
+$`G_K`, through the local invariant {name}`h2FpEquivZMod`. -/
 private noncomputable def h2ZModEquiv [ContinuousSMul H (ZMod n)] : H2 H (ZMod n) ≃+ ZMod n :=
   let ψ := (absoluteGaloisGroupRestrictEquiv K).trans φ
   have : LocallyCompactSpace H := ψ.symm.toHomeomorph.isOpenEmbedding.locallyCompactSpace
   (cohomFpAddEquivH2 n H htriv).symm.trans
     ((cohomFpLinearEquiv n ψ 2).symm.toAddEquiv.trans (h2FpEquivZMod hζ))
 
-/-- **Tate's duality map `α₁` at the trivial module `ℤ/n` is bijective** for a topological group
-`H` isomorphic to `G_K`, when the local field `K` contains a primitive `n`th root of unity:
-`H¹(H, ℤ/n) → Hom(H¹(H, Hom(ℤ/n, ℤ/n)), H²(H, ℤ/n))` is a bijection. Under evaluation at `1` it is
-the cup square, a perfect pairing by `cupFp_bijective_of_isPrimitiveRoot`. -/
+/-- *Tate's duality map $`\alpha_1` at the trivial module $`\mathbb{Z}/n` is bijective* for a
+topological group {lean}`H` isomorphic to $`G_K`, when the local field {lean}`K` contains a
+primitive {lean}`n`th root of unity:
+$`H^1(H, \mathbb{Z}/n) \to \operatorname{Hom}(H^1(H, \operatorname{Hom}(\mathbb{Z}/n, \mathbb{Z}/n)), H^2(H, \mathbb{Z}/n))`
+is a bijection. Under evaluation at $`1` it is the cup square, a perfect pairing by
+{name}`cupFp_bijective_of_isPrimitiveRoot`. -/
 theorem dualityMap1_zmod_bijective_of_isPrimitiveRoot
     (_ : ContinuousSMul H (ZMod n) := continuousSMul_of_forall_smul_eq_self htriv) :
     Function.Bijective (dualityMap1 H (ZMod n) (ZMod n)) := by
@@ -169,10 +184,12 @@ theorem dualityMap1_zmod_bijective_of_isPrimitiveRoot
   exact (dualityMap1_zmod_bijective_iff htriv).2 ((explicitCup11_mul_bijective_iff n H htriv).2
     ((cupFp_bijective_congr n _ ψ).1 (cupFp_bijective_of_isPrimitiveRoot hζ)))
 
-/-- **Tate's duality map `α₀` at the trivial module `ℤ/n` is bijective** for a topological group
-`H` isomorphic to `G_K`, when the local field `K` contains a primitive `n`th root of unity:
-`H⁰(H, ℤ/n) → Hom(H²(H, Hom(ℤ/n, ℤ/n)), H²(H, ℤ/n))` is a bijection, since it is scalar
-multiplication on `H²(H, ℤ/n)`, which is `ℤ/n` by the local invariant (`h2FpEquivZMod`). -/
+/-- *Tate's duality map $`\alpha_0` at the trivial module $`\mathbb{Z}/n` is bijective* for a
+topological group {lean}`H` isomorphic to $`G_K`, when the local field {lean}`K` contains a
+primitive {lean}`n`th root of unity:
+$`H^0(H, \mathbb{Z}/n) \to \operatorname{Hom}(H^2(H, \operatorname{Hom}(\mathbb{Z}/n, \mathbb{Z}/n)), H^2(H, \mathbb{Z}/n))`
+is a bijection, since it is scalar multiplication on $`H^2(H, \mathbb{Z}/n)`, which is
+$`\mathbb{Z}/n` by the local invariant ({name}`h2FpEquivZMod`). -/
 theorem dualityMap0_zmod_bijective_of_isPrimitiveRoot
     (_ : ContinuousSMul H (ZMod n) := continuousSMul_of_forall_smul_eq_self htriv) :
     Function.Bijective (dualityMap0 H (ZMod n) (ZMod n)) :=
@@ -184,12 +201,14 @@ variable (A : Type*) [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
 
 include hA hAtriv
 
-/-- **Tate's duality map `α₀` on a finite module with trivial action is bijective** for a
-topological group `H` isomorphic to `G_K`, when the local field `K` contains a primitive `n`th
-root of unity: for every finite discrete `H`-module `A` killed by `n` on which `H` acts trivially,
-`H⁰(H, A) → Hom(H²(H, Hom(A, ℤ/n)), H²(H, ℤ/n))` is a bijection. This is the case `A = ℤ/n`
-(`dualityMap0_zmod_bijective_of_isPrimitiveRoot` and its companions) propagated to every such `A`
-by `TauCeti.ContCohomology.dualityMap0_bijective_of_smul_eq_self`. -/
+/-- *Tate's duality map $`\alpha_0` on a finite module with trivial action is bijective* for a
+topological group {lean}`H` isomorphic to $`G_K`, when the local field {lean}`K` contains a
+primitive {lean}`n`th root of unity: for every finite discrete {lean}`H`-module {lean}`A` killed by
+{lean}`n` on which {lean}`H` acts trivially,
+$`H^0(H, A) \to \operatorname{Hom}(H^2(H, \operatorname{Hom}(A, \mathbb{Z}/n)), H^2(H, \mathbb{Z}/n))`
+is a bijection. This is the case $`A = \mathbb{Z}/n`
+({name}`dualityMap0_zmod_bijective_of_isPrimitiveRoot` and its companions) propagated to every such
+{lean}`A` by {name}`TauCeti.ContCohomology.dualityMap0_bijective_of_smul_eq_self`. -/
 theorem dualityMap0_bijective_of_isPrimitiveRoot
     (_ : ContinuousSMul H (ZMod n) := continuousSMul_of_forall_smul_eq_self htriv)
     (_ : ContinuousSMul H A := continuousSMul_of_forall_smul_eq_self hAtriv) :
@@ -199,10 +218,12 @@ theorem dualityMap0_bijective_of_isPrimitiveRoot
     (dualityMap1_zmod_bijective_of_isPrimitiveRoot hζ φ htriv)
     (dualityMap2_zmod_bijective (G := H) (n := n)).1 A hA hAtriv
 
-/-- **Tate's duality map `α₁` on a finite module with trivial action is bijective** for a
-topological group `H` isomorphic to `G_K`, when the local field `K` contains a primitive `n`th
-root of unity: for every finite discrete `H`-module `A` killed by `n` on which `H` acts trivially,
-`H¹(H, A) → Hom(H¹(H, Hom(A, ℤ/n)), H²(H, ℤ/n))` is a bijection. -/
+/-- *Tate's duality map $`\alpha_1` on a finite module with trivial action is bijective* for a
+topological group {lean}`H` isomorphic to $`G_K`, when the local field {lean}`K` contains a
+primitive {lean}`n`th root of unity: for every finite discrete {lean}`H`-module {lean}`A` killed by
+{lean}`n` on which {lean}`H` acts trivially,
+$`H^1(H, A) \to \operatorname{Hom}(H^1(H, \operatorname{Hom}(A, \mathbb{Z}/n)), H^2(H, \mathbb{Z}/n))`
+is a bijection. -/
 theorem dualityMap1_bijective_of_isPrimitiveRoot
     (_ : ContinuousSMul H (ZMod n) := continuousSMul_of_forall_smul_eq_self htriv)
     (_ : ContinuousSMul H A := continuousSMul_of_forall_smul_eq_self hAtriv) :
@@ -213,10 +234,12 @@ theorem dualityMap1_bijective_of_isPrimitiveRoot
     (dualityMap1_zmod_bijective_of_isPrimitiveRoot hζ φ htriv)
     (dualityMap2_zmod_bijective (G := H) (n := n)).1 A hA hAtriv
 
-/-- **Tate's duality map `α₂` on a finite module with trivial action is bijective** for a
-topological group `H` isomorphic to `G_K`, when the local field `K` contains a primitive `n`th
-root of unity: for every finite discrete `H`-module `A` killed by `n` on which `H` acts trivially,
-`H²(H, A) → Hom(H⁰(H, Hom(A, ℤ/n)), H²(H, ℤ/n))` is a bijection. -/
+/-- *Tate's duality map $`\alpha_2` on a finite module with trivial action is bijective* for a
+topological group {lean}`H` isomorphic to $`G_K`, when the local field {lean}`K` contains a
+primitive {lean}`n`th root of unity: for every finite discrete {lean}`H`-module {lean}`A` killed by
+{lean}`n` on which {lean}`H` acts trivially,
+$`H^2(H, A) \to \operatorname{Hom}(H^0(H, \operatorname{Hom}(A, \mathbb{Z}/n)), H^2(H, \mathbb{Z}/n))`
+is a bijection. -/
 theorem dualityMap2_bijective_of_isPrimitiveRoot
     (_ : ContinuousSMul H (ZMod n) := continuousSMul_of_forall_smul_eq_self htriv)
     (_ : ContinuousSMul H A := continuousSMul_of_forall_smul_eq_self hAtriv) :

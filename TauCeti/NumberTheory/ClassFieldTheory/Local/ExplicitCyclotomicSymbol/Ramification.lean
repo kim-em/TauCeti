@@ -10,19 +10,21 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Local.UnitFiltration
 public import TauCeti.NumberTheory.Padics.UnitFiltration
 import TauCeti.NumberTheory.ClassFieldTheory.Local.ExplicitCyclotomicSymbol.ArtinMap
 
+set_option doc.verso true
+
 /-!
 # Upper ramification in the cyclotomic tower of ℚₚ
 
-At integer depth `n`, the absolute upper ramification group acts on the roots of unity of
-`p`-power order through precisely the units congruent to one modulo `p ^ n`.
+At integer depth $`n`, the absolute upper ramification group acts on the roots of unity of
+$`p`-power order through precisely the units congruent to one modulo $`p^n`.
 This follows from unit-filtration reciprocity and the inverse-unit normalization of the
-cyclotomic character on Artin symbols. On the `p ^ k`-th roots, the resulting exponents form
-the kernel of reduction modulo `p ^ min n k`. For example, on ninth roots over `ℚ₃`,
-depth one gives the exponents `1, 4, 7`, and depth two fixes every root.
+cyclotomic character on Artin symbols. On the $`p^k`-th roots, the resulting exponents form
+the kernel of reduction modulo $`p^{\min(n, k)}`. For example, on ninth roots over $`\mathbb{Q}_3`,
+depth one gives the exponents $`1, 4, 7`, and depth two fixes every root.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XV, §2 (the ramification theorem).
+* J.-P. Serre, _Local Fields_, Chapter XV, §2 (the ramification theorem).
 -/
 
 public section
@@ -31,8 +33,9 @@ namespace TauCeti.ClassFieldTheory
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The cyclotomic character maps the absolute upper ramification group of `ℚ_p` at depth
-`n` onto the principal units of level `n`. At depth zero its image is all of `ℤ_pˣ`. -/
+/-- The cyclotomic character maps the absolute upper ramification group of $`\mathbb{Q}_p` at depth
+{lean}`n` onto the principal units of level {lean}`n`. At depth zero its image is all of
+$`\mathbb{Z}_p^x`. -/
 theorem map_localCyclotomicCharacter_localAbsoluteUpperRamificationGroup (n : ℕ) :
     (localAbsoluteUpperRamificationGroup ℚ_[p] ⟨n, Nat.cast_mem_ramificationIndexDomain n⟩).map
       (localCyclotomicCharacter p ℚ_[p]) = unitsPrincipal p n := by
@@ -52,8 +55,8 @@ theorem map_localCyclotomicCharacter_localAbsoluteUpperRamificationGroup (n : �
   · intro hu
     exact ⟨u⁻¹, (unitsPrincipal p n).inv_mem hu, (hunit u⁻¹).trans (inv_inv u)⟩
 
-/-- On the `p ^ k`-th roots of unity over `ℚ_p`, the exponents of automorphisms in upper
-ramification depth `n` are exactly the units congruent to one modulo `p ^ min n k`. -/
+/-- On the $`p^k`-th roots of unity over $`\mathbb{Q}_p`, the exponents of automorphisms in upper
+ramification depth {lean}`n` are exactly the units congruent to one modulo {lean}`p ^ min n k`. -/
 theorem map_localModularCyclotomicCharacter_localAbsoluteUpperRamificationGroup (n k : ℕ) :
     (localAbsoluteUpperRamificationGroup ℚ_[p] ⟨n, Nat.cast_mem_ramificationIndexDomain n⟩).map
       (localModularCyclotomicCharacter ℚ_[p] (p ^ k)) =

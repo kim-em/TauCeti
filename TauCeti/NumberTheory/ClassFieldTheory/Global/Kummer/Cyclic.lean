@@ -7,35 +7,38 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.Kummer.Norm
 import TauCeti.NumberTheory.NumberField.Kummer.SUnitRadical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auxiliary Kummer norms for prime-degree extensions
 
-Let `L/K` be a Galois extension of number fields of prime degree `p`, with the `p`-th roots
-of unity in `K`. This file chooses the finite sets `S` and `T` used in the Kummer proof of
-the second fundamental inequality, without requiring an embedding of `L` into an `S`-unit
+Let $`L/K` be a Galois extension of number fields of prime degree $`p`, with the $`p`-th roots
+of unity in $`K`. This file chooses the finite sets $`S` and $`T` used in the Kummer proof of
+the second fundamental inequality, without requiring an embedding of $`L` into an $`S`-unit
 Kummer field as input.
 
-The set `S` can contain any prescribed finite set. It contains the places above `p` and
-generates the class group, and is large enough that `L` embeds into `M = K(U_S^{1/p})`.
-The auxiliary set `T` is disjoint from `S`, the `S`-units surject onto the local unit
-power classes at `T`, and the auxiliary Kummer idele-class subgroup is contained in the
-norm group of the original extension `L/K`. The cardinality identity
-`#T + 1 = #S + #S_∞(K)` is the numerical input for the subsequent index computation.
+The set $`S` can contain any prescribed finite set. It contains the places above $`p` and
+generates the class group, and is large enough that $`L` embeds into $`M = K(U_S^{1/p})`.
+The auxiliary set $`T` is disjoint from $`S`, the $`S`-units surject onto the local unit
+power classes at $`T`, and the auxiliary Kummer idele-class subgroup is contained in the
+norm group of the original extension $`L/K`. The cardinality identity
+$`\#T + 1 = \#S + \#S_\infty(K)` is the numerical input for the subsequent index computation.
 
-The construction uses the radical description of cyclic extensions unramified outside `S`,
-the auxiliary-place theorem inside `M`, and invariance of idele-class norm groups under
-isomorphisms of extensions. In particular, the conclusion concerns `N_{L/K}(C_L)`, not just
-the norm group of a chosen isomorphic subfield of `M`.
+The construction uses the radical description of cyclic extensions unramified outside $`S`,
+the auxiliary-place theorem inside $`M`, and invariance of idele-class norm groups under
+isomorphisms of extensions. In particular, the conclusion concerns $`N_{L/K}(C_L)`, not just
+the norm group of a chosen isomorphic subfield of $`M`.
 
 ## Main result
 
-* `TauCeti.ClassFieldTheory.exists_auxiliaryKummerNorms_of_finrank_prime`: choose `S` and `T`
-  with the class-group, local-power, cardinality and norm-inclusion properties.
+* {forward}`TauCeti.ClassFieldTheory.exists_auxiliaryKummerNorms_of_finrank_prime`: choose $`S` and
+  $`T` with the class-group, local-power, cardinality and norm-inclusion properties.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, §6, especially Lemma 6.9 and the
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, §6, especially Lemma 6.9 and the
   proof of the second fundamental inequality.
 -/
 
@@ -49,8 +52,8 @@ namespace TauCeti.ClassFieldTheory
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   [IsGalois K L]
 
-/-- The auxiliary cardinality count: if `F'` is a degree-`p` subextension of the Kummer field of
-the `S`-units and `p ^ #T = [M : F']`, then `#T + 1 = #S_∞(K) + #S`. -/
+/-- The auxiliary cardinality count: if {lean}`F'` is a degree-{lean}`p` subextension of the Kummer
+field of the {lean}`S`-units and $`p^{\#T} = [M : F']`, then $`\#T + 1 = \#S_\infty(K) + \#S`. -/
 private theorem card_add_one_eq_of_finrank_kummerField {p : ℕ} (hp : p.Prime)
     [HasEnoughRootsOfUnity K p]
     (S T : Finset (HeightOneSpectrum (𝓞 K)))
@@ -82,12 +85,13 @@ private theorem card_add_one_eq_of_finrank_kummerField {p : ℕ} (hp : p.Prime)
     _ = Module.finrank K _ := (mul_comm _ _).trans (Module.finrank_mul_finrank K F' _)
     _ = p ^ (Fintype.card (InfinitePlace K) + S.card) := hdegree
 
-/-- **Auxiliary Kummer norms for a prime-degree extension.** Suppose that `L/K` has prime
-degree `p` and `K` contains the `p`-th roots of unity. Given any finite set `S₀` of finite
-places of `K`, there are finite sets `S ⊇ S₀` and `T` such that `S` generates the class group
-and contains the places above `p`, `S` and `T` are disjoint, `#T + 1 = #S + #S_∞(K)`, the
-`S`-units surject onto the local unit `p`-th power classes at `T`, and the auxiliary Kummer
-idele-class subgroup `E_{S,T}` is contained in `N_{L/K}(C_L)`. -/
+/-- *Auxiliary Kummer norms for a prime-degree extension.* Suppose that $`L/K` has prime degree
+{lean}`p` and {lean}`K` contains the {lean}`p`-th roots of unity. Given any finite set {lean}`S₀` of
+finite places of {lean}`K`, there are finite sets $`S \supseteq S_0` and $`T` such that $`S`
+generates the class group and contains the places above {lean}`p`, $`S` and $`T` are disjoint,
+$`\#T + 1 = \#S + \#S_\infty(K)`, the $`S`-units surject onto the local unit {lean}`p`-th power
+classes at $`T`, and the auxiliary Kummer idele-class subgroup $`E_{S,T}` is contained in
+$`N_{L/K}(C_L)`. -/
 theorem exists_auxiliaryKummerNorms_of_finrank_prime {p : ℕ} (hp : p.Prime)
     [HasEnoughRootsOfUnity K p] (hL : Module.finrank K L = p)
     (S₀ : Finset (HeightOneSpectrum (𝓞 K))) :

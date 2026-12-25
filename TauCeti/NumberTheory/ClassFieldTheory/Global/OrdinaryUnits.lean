@@ -8,21 +8,23 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.IdeleClass.SIdeles
 import TauCeti.RingTheory.DedekindDomain.SInteger.Unit
 
+set_option doc.verso true
+
 /-!
 # Ordinary units as S-units with no allowed finite denominators
 
-For an extension of number fields `L/K`, the S-units with `S = ∅` are the units of `𝓞 L`.
-The identification respects the action of `Aut(L/K)`, so it is an isomorphism of integral
-representations, rather than just an isomorphism of the underlying groups. In particular, their
-Herbrand quotients agree. This identifies the ordinary-unit term in the valuation sequence used
-to calculate the Herbrand quotient of S-units.
+For an extension of number fields $`L/K`, the S-units with $`S = \emptyset` are the units of
+$`\mathcal{O} L`. The identification respects the action of $`\operatorname{Aut}(L/K)`, so it is an
+isomorphism of integral representations, rather than just an isomorphism of the underlying groups.
+In particular, their Herbrand quotients agree. This identifies the ordinary-unit term in the
+valuation sequence used to calculate the Herbrand quotient of S-units.
 
-The underlying group identification is `Set.unitEmptyEquivUnits`; the action on integer units
-is Mathlib's `Units.mulDistribMulActionRight` applied to the action on the ring of integers.
+The underlying group identification is {name}`Set.unitEmptyEquivUnits`; the action on integer units
+is Mathlib's {name}`Units.mulDistribMulActionRight` applied to the action on the ring of integers.
 
 ## Reference
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §3 (the S-unit valuation sequence).
+* J. S. Milne, _Class Field Theory_, Chapter VII, §3 (the S-unit valuation sequence).
 -/
 
 public noncomputable section
@@ -38,7 +40,7 @@ variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 attribute [local instance] Units.mulDistribMulActionRight
 
 /-- The S-units with no allowed finite denominators and the units of the ring of integers are
-canonically isomorphic as integral representations of `Aut(L/K)`. -/
+canonically isomorphic as integral representations of $`\operatorname{Aut}(L/K)`. -/
 def sUnitsEmptyIsoUnits :
     sUnitsRep L (∅ : Set (HeightOneSpectrum (𝓞 K))) ≅
       Rep.ofMulDistribMulAction (L ≃ₐ[K] L) (𝓞 L)ˣ := by

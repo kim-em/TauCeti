@@ -10,81 +10,94 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Restriction
 import TauCeti.NumberTheory.ClassFieldTheory.Brauer.LocalH2Bound
 import TauCeti.NumberTheory.LocalField.AlgebraicExtension.Tower
 import TauCeti.NumberTheory.LocalField.Unramified.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local invariant of the Brauer group
 
-Let `K` be a nonarchimedean local field with separable closure `Kˢ`. This file proves that every
-class of the Brauer group `Br K = H²(G_K, (Kˢ)ˣ)` is split by an unramified extension of `K`, and
-constructs the **local invariant**
+Let $`K` be a nonarchimedean local field with separable closure $`K^s`. This file proves that every
+class of the Brauer group $`\operatorname{Br} K = H^2(G_K, (K^s)^x)` is split by an unramified
+extension of $`K`, and constructs the *local invariant*
 
-`inv_K : Br K ≃+ ℚ/ℤ`,
+$`\operatorname{inv}_K : \operatorname{Br} K \simeq_{+} \mathbb{Q}/\mathbb{Z}`,
 
-normalized by arithmetic Frobenius: on a class inflated from an unramified layer `E/K` inside
-`Kˢ` it is the invariant `TauCeti.ClassFieldTheory.unramifiedInv K E` of the layer.
+normalized by arithmetic Frobenius: on a class inflated from an unramified layer $`E/K` inside
+$`K^s` it is the invariant $`\operatorname{unramifiedInv}(K, E)` of the layer.
 
-Let `E/K` be a finite Galois extension inside `Kˢ` of degree `n`, and let `Kₙ` be the unramified
-extension of degree `n` inside `Kˢ`. The classes of `Br K` split by `E` and by `Kₙ` are the same.
-Indeed, let `x ∈ H²(Gal(Kₙ/K), Kₙˣ)` and let `M = E Kₙ`. The extension `M/E` is unramified, and
-the restriction of `x` to `H²(Gal(M/E), Mˣ)` has invariant `[E : K] · inv_K(x) = n · inv_K(x)`
-(`TauCeti.ClassFieldTheory.unramifiedInv_map_baseChange`), which vanishes since `inv_K(x)` has
-order dividing `n`. So the inflation of `x` to `Br K` is split by `E`
-(`TauCeti.ClassFieldTheory.relBrInfl_mem_range_relBrInfl_iff`). The classes split by `Kₙ` thus
-form a subgroup of order `n` (`TauCeti.ClassFieldTheory.natCard_H2_unramified`) of the classes
-split by `E`, which have order dividing `n` (`TauCeti.natCard_H2_units_dvd_finrank`), so the two
-groups agree. Since every Brauer class is split by some finite Galois extension
-(`TauCeti.ClassFieldTheory.exists_relBrInfl_eq`), the unramified Brauer group
-`TauCeti.ClassFieldTheory.unramifiedBr K` is all of `Br K`, and its invariant
-`TauCeti.ClassFieldTheory.unramifiedBrInv K` is defined on the whole Brauer group.
+Let $`E/K` be a finite Galois extension inside $`K^s` of degree $`n`, and let $`K_n` be the
+unramified extension of degree $`n` inside $`K^s`. The classes of $`\operatorname{Br} K` split by
+$`E` and by $`K_n` are the same. Indeed, let $`x \in H^2(\operatorname{Gal}(K_n/K), K_n^x)` and let
+$`M = E K_n`. The extension $`M/E` is unramified, and the restriction of $`x` to
+$`H^2(\operatorname{Gal}(M/E), M^x)` has invariant
+$`[E : K] \cdot \operatorname{inv}_K(x) = n \cdot \operatorname{inv}_K(x)`
+({name}`TauCeti.ClassFieldTheory.unramifiedInv_map_baseChange`), which vanishes since
+$`\operatorname{inv}_K(x)` has order dividing $`n`. So the inflation of $`x` to
+$`\operatorname{Br} K` is split by $`E`
+({name}`TauCeti.ClassFieldTheory.relBrInfl_mem_range_relBrInfl_iff`). The classes split by $`K_n`
+thus form a subgroup of order $`n` ({name}`TauCeti.ClassFieldTheory.natCard_H2_unramified`) of the
+classes split by $`E`, which have order dividing $`n`
+({name}`TauCeti.natCard_H2_units_dvd_finrank`), so the two groups agree. Since every Brauer class is
+split by some finite Galois extension ({name}`TauCeti.ClassFieldTheory.exists_relBrInfl_eq`), the
+unramified Brauer group {name}`TauCeti.ClassFieldTheory.unramifiedBr` of $`K` is all of
+$`\operatorname{Br} K`, and its invariant {name}`TauCeti.ClassFieldTheory.unramifiedBrInv` of $`K`
+is defined on the whole Brauer group.
 
-Let `L/K` be a finite extension of nonarchimedean local fields, embedded in `Kˢ`. Restriction
-`TauCeti.ClassFieldTheory.brRes K L σ` multiplies the invariant by `[L : K]`. Indeed, a class
-inflated from the unramified extension `K_f/K` of degree `f` restricts to the class inflated
-along the base change `H²(Gal(K_f/K), K_fˣ) → H²(Gal(L_f/L), L_fˣ)`, where `L_f/L` is the
-unramified extension of degree `f`, which contains the image of `K_f` under the identification
-`Kˢ ≃ Lˢ` (`TauCeti.unramifiedExtension_le_restrictScalars_unramifiedExtension`,
-`TauCeti.ClassFieldTheory.brBaseChange_eq_brRes`,
-`TauCeti.ClassFieldTheory.brBaseChange_relBrInfl`), and this base change multiplies the unramified
-invariant by `[L : K]` (`TauCeti.ClassFieldTheory.unramifiedInv_map_baseChange`). Since
-multiplication by `[L : K]` is surjective on `ℚ/ℤ`, restriction is surjective, and corestriction
-`TauCeti.ClassFieldTheory.brCor K L σ` preserves the invariant because
-`brCor ∘ brRes = [L : K]` (`TauCeti.ClassFieldTheory.brCor_brRes`).
+Let $`L/K` be a finite extension of nonarchimedean local fields, embedded in $`K^s` by $`\sigma`.
+Restriction {name}`TauCeti.ClassFieldTheory.brRes` along $`\sigma` multiplies the invariant by
+$`[L : K]`. Indeed, a class inflated from the unramified extension $`K_f/K` of degree $`f`
+restricts to the class inflated along the base change
+$`H^2(\operatorname{Gal}(K_f/K), K_f^x) \to H^2(\operatorname{Gal}(L_f/L), L_f^x)`,
+where $`L_f/L` is the unramified extension of degree $`f`, which contains the image of $`K_f` under
+the identification $`K^s \simeq L^s`
+({name}`TauCeti.unramifiedExtension_le_restrictScalars_unramifiedExtension`,
+{name}`TauCeti.ClassFieldTheory.brBaseChange_eq_brRes`,
+{name}`TauCeti.ClassFieldTheory.brBaseChange_relBrInfl`), and this base change multiplies the
+unramified invariant by $`[L : K]` ({name}`TauCeti.ClassFieldTheory.unramifiedInv_map_baseChange`).
+Since multiplication by $`[L : K]` is surjective on $`\mathbb{Q}/\mathbb{Z}`, restriction is
+surjective, and corestriction {name}`TauCeti.ClassFieldTheory.brCor` along $`\sigma` preserves the
+invariant because $`\operatorname{brCor} \circ \operatorname{brRes} = [L : K]`
+({name}`TauCeti.ClassFieldTheory.brCor_brRes`).
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.invMap K`: the local invariant `Br K ≃+ ℚ/ℤ`.
+* {forward}`TauCeti.ClassFieldTheory.invMap` of $`K`: the local invariant
+  $`\operatorname{Br} K \simeq_{+} \mathbb{Q}/\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.range_relBrInfl_eq_range_relBrInfl_unramifiedExtension`: a Brauer
-  class is split by a finite Galois extension of degree `n` exactly when it is split by the
-  unramified extension of degree `n`.
-* `TauCeti.ClassFieldTheory.unramifiedBr_eq_top`: every Brauer class is split by an unramified
-  extension.
-* `TauCeti.ClassFieldTheory.invMap_eq_unramifiedBrInv`: the local invariant is the invariant of
-  the unramified Brauer group.
-* `TauCeti.ClassFieldTheory.invMap_relBrInfl`: on a class inflated from an unramified layer, the
-  invariant is the invariant `unramifiedInv` of the layer.
-* `TauCeti.ClassFieldTheory.invMap_relBrInfl_unramified`: the same, for an unramified extension
-  embedded in `Kˢ` by an arbitrary embedding.
-* `TauCeti.ClassFieldTheory.range_invMap_comp_relBrInfl`: the invariants of the classes split by a
-  finite normal extension `L/K` embedded in `Kˢ` by `σ` are the elements of `ℚ/ℤ` killed by
-  `[L : K]`.
-* `TauCeti.ClassFieldTheory.invMap_brRes`: the restriction square
-  `inv_L (brRes x) = [L : K] • inv_K x`.
-* `TauCeti.ClassFieldTheory.brRes_surjective`: restriction of Brauer classes is surjective.
-* `TauCeti.ClassFieldTheory.invMap_brCor`: the corestriction square `inv_K (brCor y) = inv_L y`.
-* `TauCeti.ClassFieldTheory.brCor_bijective`: corestriction of Brauer classes is bijective.
-* `TauCeti.ClassFieldTheory.brBaseChange_eq_zero_of_dvd_finrank`: a finite extension of degree
-  divisible by `n` splits every `n`-torsion Brauer class.
-* `TauCeti.ClassFieldTheory.brBaseChange_eq_zero_of_isPrimitiveRoot`: a root of unity of
-  order `q^n - 1` splits every `n`-torsion Brauer class of a nonarchimedean local field.
+* {forward}`TauCeti.ClassFieldTheory.range_relBrInfl_eq_range_relBrInfl_unramifiedExtension`: a
+  Brauer class is split by a finite Galois extension of degree $`n` exactly when it is split by the
+  unramified extension of degree $`n`.
+* {forward}`TauCeti.ClassFieldTheory.unramifiedBr_eq_top`: every Brauer class is split by an
+  unramified extension.
+* {forward}`TauCeti.ClassFieldTheory.invMap_eq_unramifiedBrInv`: the local invariant is the
+  invariant of the unramified Brauer group.
+* {forward}`TauCeti.ClassFieldTheory.invMap_relBrInfl`: on a class inflated from an unramified
+  layer, the invariant is the invariant
+  {forward_lean (ns := TauCeti.ClassFieldTheory)}`unramifiedInv` of the layer.
+* {forward}`TauCeti.ClassFieldTheory.invMap_relBrInfl_unramified`: the same, for an unramified
+  extension embedded in $`K^s` by an arbitrary embedding.
+* {forward}`TauCeti.ClassFieldTheory.range_invMap_comp_relBrInfl`: the invariants of the classes
+  split by a finite normal extension $`L/K` embedded in $`K^s` by $`\sigma` are the elements of
+  $`\mathbb{Q}/\mathbb{Z}` killed by $`[L : K]`.
+* {forward}`TauCeti.ClassFieldTheory.invMap_brRes`: the restriction square
+  $`\operatorname{inv}_L(\operatorname{brRes}(x)) = [L : K] \cdot \operatorname{inv}_K(x)`.
+* {forward}`TauCeti.ClassFieldTheory.brRes_surjective`: restriction of Brauer classes is surjective.
+* {forward}`TauCeti.ClassFieldTheory.invMap_brCor`: the corestriction square
+  $`\operatorname{inv}_K(\operatorname{brCor}(y)) = \operatorname{inv}_L(y)`.
+* {forward}`TauCeti.ClassFieldTheory.brCor_bijective`: corestriction of Brauer classes is bijective.
+* {forward}`TauCeti.ClassFieldTheory.brBaseChange_eq_zero_of_dvd_finrank`: a finite extension of
+  degree divisible by $`n` splits every $`n`-torsion Brauer class.
+* {forward}`TauCeti.ClassFieldTheory.brBaseChange_eq_zero_of_isPrimitiveRoot`: a root of unity of
+  order $`q^n - 1` splits every $`n`-torsion Brauer class of a nonarchimedean local field.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, Proposition 7.2 and Lemma 7.3.
-* J.-P. Serre, *Local Fields*, Chapter XIII, §3.
-* J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter VI (Serre, *Local
+* J. S. Milne, _Class Field Theory_, Chapter VII, Proposition 7.2 and Lemma 7.3.
+* J.-P. Serre, _Local Fields_, Chapter XIII, §3.
+* J. W. S. Cassels and A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter VI (Serre, *Local
   Class Field Theory*), §1.
 -/
 
@@ -101,7 +114,7 @@ variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
 /-- The unramified extension of degree `f` of `K` inside its separable closure. -/
 local notation "𝓤" f:max => unramifiedExtension K (SeparableClosure K) f
 
-/-- **The classes split by the unramified extension of degree `[E : K]` are split by `E`.** -/
+/-- *The classes split by the unramified extension of degree $`[E : K]` are split by {lean}`E`.* -/
 private theorem range_relBrInfl_unramifiedExtension_le
     (E : IntermediateField K (SeparableClosure K)) [FiniteDimensional K E] [Normal K E] {n : ℕ}
     (hEn : Module.finrank K E = n) :
@@ -151,10 +164,11 @@ private theorem range_relBrInfl_unramifiedExtension_le
   exact map_baseChange_eq_zero_of_finrank_dvd K (𝓤 n) E M
     (by rw [finrank_unramifiedExtension hn, hEn]) y
 
-/-- **A Brauer class is split by a finite Galois extension of degree `n` exactly when it is split
-by the unramified extension of degree `n`.** For `E/K` finite normal inside `Kˢ`, the classes of
-`Br K` inflated from `H²(Gal(E/K), Eˣ)` are those inflated from `H²(Gal(Kₙ/K), Kₙˣ)`, where `Kₙ` is
-the unramified extension of degree `n = [E : K]` inside `Kˢ`. -/
+/-- *A Brauer class is split by a finite Galois extension of degree $`n` exactly when it is split by
+the unramified extension of degree $`n`.* For $`E/K` finite normal inside $`K^s`, the classes of
+{lean}`Br K` inflated from $`H^2(\operatorname{Gal}(E/K), E^x)` are those inflated from
+$`H^2(\operatorname{Gal}(K_n/K), K_n^x)`, where $`K_n` is the unramified extension of degree
+$`n = [E : K]` inside $`K^s`. -/
 theorem range_relBrInfl_eq_range_relBrInfl_unramifiedExtension
     (E : IntermediateField K (SeparableClosure K)) [FiniteDimensional K E] [Normal K E] :
     (relBrInfl K E E.val).range =
@@ -184,7 +198,7 @@ theorem range_relBrInfl_eq_range_relBrInfl_unramifiedExtension
   exact (AddSubgroup.eq_of_le_of_card_ge (range_relBrInfl_unramifiedExtension_le K E rfl)
     (hU ▸ Nat.le_of_dvd (Nat.pos_of_ne_zero hn) hE)).symm
 
-/-- **Every Brauer class of a nonarchimedean local field is split by an unramified extension.** -/
+/-- *Every Brauer class of a nonarchimedean local field is split by an unramified extension.* -/
 @[simp]
 theorem unramifiedBr_eq_top : unramifiedBr K = ⊤ := by
   refine eq_top_iff.2 fun x _ => ?_
@@ -200,10 +214,11 @@ theorem unramifiedBr_eq_top : unramifiedBr K = ⊤ := by
   -/
   exact (mem_unramifiedBr_iff K).2 ⟨⟨Module.finrank K E, Module.finrank_pos⟩, z, hz⟩
 
-/-- **The local invariant** `inv_K : Br K ≃+ ℚ/ℤ` of a nonarchimedean local field `K`, normalized
-by arithmetic Frobenius: on the classes inflated from an unramified extension `E/K` inside `Kˢ`
-it is the invariant `TauCeti.ClassFieldTheory.unramifiedInv K E` of the layer
-(`invMap_relBrInfl`). -/
+/-- *The local invariant*
+$`\operatorname{inv}_K : \operatorname{Br} K \simeq_{+} \mathbb{Q}/\mathbb{Z}` of a nonarchimedean
+local field {lean}`K`, normalized by arithmetic Frobenius: on the classes inflated from an
+unramified extension $`E/K` inside $`K^s` it is the invariant $`\operatorname{unramifiedInv}(K, E)`
+of the layer ({forward}`invMap_relBrInfl`). -/
 def invMap : Br K ≃+ AddCircle (1 : ℚ) :=
   (AddSubgroup.topEquiv.symm.trans (AddEquiv.addSubgroupCongr (unramifiedBr_eq_top K).symm)).trans
     (unramifiedBrInv K)
@@ -216,9 +231,9 @@ theorem invMap_eq_unramifiedBrInv (x : Br K) (hx : x ∈ unramifiedBr K) :
     rw [AddEquiv.addSubgroupCongr_apply, AddSubgroup.topEquiv_symm_apply_coe]))
 
 variable {K} in
-/-- **The normalization of the local invariant**: a class inflated from an unramified extension
-`E` of `K` inside `Kˢ` has invariant its invariant `unramifiedInv K E` in the layer
-`H²(Gal(E/K), Eˣ)`. -/
+/-- *The normalization of the local invariant*: a class inflated from an unramified extension
+{lean}`E` of {lean}`K` inside $`K^s` has invariant its invariant {lean}`unramifiedInv K E` in the
+layer $`H^2(\operatorname{Gal}(E/K), E^x)`. -/
 @[simp]
 theorem invMap_relBrInfl (E : IntermediateField K (SeparableClosure K))
     [FiniteDimensional K E] [IsGalois K E] [ValuativeRel E] [TopologicalSpace E]
@@ -227,9 +242,9 @@ theorem invMap_relBrInfl (E : IntermediateField K (SeparableClosure K))
     invMap K (relBrInfl K E E.val y) = unramifiedInv K E y :=
   (invMap_eq_unramifiedBrInv K _ _).trans (unramifiedBrInv_relBrInfl E y)
 
-/-- The local invariant of a class inflated from a finite unramified Galois extension `L/K`,
-embedded in `Kˢ` by an arbitrary `ι`, is its invariant `unramifiedInv K L` in the layer
-`H²(Gal(L/K), Lˣ)`. -/
+/-- The local invariant of a class inflated from a finite unramified Galois extension $`L/K`,
+embedded in $`K^s` by an arbitrary {lean}`ι`, is its invariant {lean}`unramifiedInv K L` in the
+layer $`H^2(\operatorname{Gal}(L/K), L^x)`. -/
 theorem invMap_relBrInfl_unramified (L : Type) [Field L] [ValuativeRel L] [TopologicalSpace L]
     [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [FiniteDimensional K L]
     [IsGalois K L] [IsUnramified K L] (ι : L →ₐ[K] SeparableClosure K)
@@ -262,9 +277,9 @@ variable (L : Type) [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchim
 /-- The unramified extension of degree `f` of `L` inside its separable closure. -/
 local notation "𝓥" f:max => unramifiedExtension L (SeparableClosure L) f
 
-/-- **The restriction square of the local invariant**: restriction of Brauer classes along a
-finite extension `L/K` of nonarchimedean local fields multiplies the invariant by the degree,
-`inv_L (res x) = [L : K] · inv_K x`. -/
+/-- *The restriction square of the local invariant*: restriction of Brauer classes along a
+finite extension $`L/K` of nonarchimedean local fields multiplies the invariant by the degree,
+$`\operatorname{inv}_L(\operatorname{res}(x)) = [L : K] \cdot \operatorname{inv}_K(x)`. -/
 @[simp]
 theorem invMap_brRes (x : Br K) :
     invMap L (brRes K L σ x) = Module.finrank K L • invMap K x := by
@@ -301,9 +316,9 @@ theorem invMap_brRes (x : Br K) :
     brBaseChange_relBrInfl K L (𝓤 f) (𝓥 f) (𝓤 f).val (𝓥 f).val y, invMap_relBrInfl,
     invMap_relBrInfl, unramifiedInv_map_baseChange]
 
-/-- **The degree-`n` piece of the Brauer group.** For a finite normal extension `L/K` of
-nonarchimedean local fields embedded in `Kˢ` by `σ`, the invariants of the classes split by `L`
-are exactly the elements of `ℚ/ℤ` killed by `[L : K]`. -/
+/-- *The degree-$`n` piece of the Brauer group.* For a finite normal extension $`L/K` of
+nonarchimedean local fields embedded in $`K^s` by {lean}`σ`, the invariants of the classes split by
+{lean}`L` are exactly the elements of $`\mathbb{Q}/\mathbb{Z}` killed by $`[L : K]`. -/
 theorem range_invMap_comp_relBrInfl [FiniteDimensional K L] [Normal K L] :
     Set.range (invMap K ∘ relBrInfl K L σ) =
       (AddSubgroup.torsionBy (AddCircle (1 : ℚ)) (Module.finrank K L) :
@@ -323,8 +338,8 @@ theorem range_invMap_comp_relBrInfl [FiniteDimensional K L] [Normal K L] :
     obtain ⟨y, hy⟩ := (mem_range_relBrInfl_iff_brBaseChange_eq_zero K L σ _).mpr hb
     exact ⟨y, by rw [hy, AddEquiv.apply_symm_apply]⟩
 
-/-- **Restriction of Brauer classes along a finite extension of nonarchimedean local fields is
-surjective**, since multiplication by `[L : K]` is surjective on `ℚ/ℤ`. -/
+/-- *Restriction of Brauer classes along a finite extension of nonarchimedean local fields is
+surjective*, since multiplication by $`[L : K]` is surjective on $`\mathbb{Q}/\mathbb{Z}`. -/
 theorem brRes_surjective : Function.Surjective (brRes K L σ) := by
   have := finite_of_valuativeExtension K L
   have hn : (Module.finrank K L : ℤ) ≠ 0 := Nat.cast_ne_zero.2 Module.finrank_pos.ne'
@@ -334,25 +349,25 @@ theorem brRes_surjective : Function.Surjective (brRes K L σ) := by
   rw [invMap_brRes, AddEquiv.apply_symm_apply, ← natCast_zsmul]
   exact hq
 
-/-- **The corestriction square of the local invariant**: corestriction of Brauer classes along a
-finite extension `L/K` of nonarchimedean local fields preserves the invariant,
-`inv_K (cor y) = inv_L y`. -/
+/-- *The corestriction square of the local invariant*: corestriction of Brauer classes along a
+finite extension $`L/K` of nonarchimedean local fields preserves the invariant,
+$`\operatorname{inv}_K(\operatorname{cor}(y)) = \operatorname{inv}_L(y)`. -/
 @[simp]
 theorem invMap_brCor [FiniteDimensional K L] (y : Br L) :
     invMap K (brCor K L σ y) = invMap L y := by
   obtain ⟨x, rfl⟩ := brRes_surjective K L σ y
   rw [brCor_brRes, map_nsmul, invMap_brRes]
 
-/-- **Corestriction of Brauer classes along a finite extension of nonarchimedean local fields is
-bijective**, since it preserves the invariant. -/
+/-- *Corestriction of Brauer classes along a finite extension of nonarchimedean local fields is
+bijective*, since it preserves the invariant. -/
 theorem brCor_bijective [FiniteDimensional K L] : Function.Bijective (brCor K L σ) := by
   have h : ⇑(brCor K L σ) = (invMap K).symm ∘ invMap L :=
     funext fun y => (invMap K).eq_symm_apply.2 (invMap_brCor K L σ y)
   rw [h]
   exact (invMap K).symm.bijective.comp (invMap L).bijective
 
-/-- **A finite extension of degree divisible by `n` splits every `n`-torsion Brauer class** of a
-nonarchimedean local field, since base change multiplies the invariant by the degree. -/
+/-- *A finite extension of degree divisible by {lean}`n` splits every {lean}`n`-torsion Brauer
+class* of a nonarchimedean local field, since base change multiplies the invariant by the degree. -/
 theorem brBaseChange_eq_zero_of_dvd_finrank [Algebra.IsSeparable K L] {n : ℕ}
     (hn : n ∣ Module.finrank K L) (x : Br K) (hx : n • x = 0) : brBaseChange K L x = 0 := by
   obtain ⟨m, hm⟩ := hn
@@ -364,8 +379,8 @@ end Restriction
 
 open _root_.ValuativeRel
 
-/-- Adjoining a primitive `(q^n - 1)`-st root of unity splits every `n`-torsion Brauer class
-of a nonarchimedean local field with residue cardinality `q`. The extension need not be finite
+/-- Adjoining a primitive $`(q^n - 1)`-st root of unity splits every {lean}`n`-torsion Brauer class
+of a nonarchimedean local field with residue cardinality $`q`. The extension need not be finite
 or carry a valuation. -/
 theorem brBaseChange_eq_zero_of_isPrimitiveRoot
     {F L : Type} [Field F] [ValuativeRel F] [TopologicalSpace F]

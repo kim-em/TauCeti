@@ -12,66 +12,88 @@ import TauCeti.NumberTheory.ClassFieldTheory.Formation.InvariantKernel
 import TauCeti.NumberTheory.ClassFieldTheory.Formation.PrimeDegree
 import TauCeti.NumberTheory.ClassFieldTheory.Global.Brauer.SumFormula
 import TauCeti.NumberTheory.ClassFieldTheory.Global.PrescribedInvariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global invariant and the idele-class formation
 
-Let `K` be a number field. Tate's construction of the invariant map of the idele classes defines,
-on a finite normal layer `L/F` inside `Kˢ`, the invariant of a class of `H²(Gal(L/F), C_L)` as the
-sum of the local invariants `ideleSumLocalInv` of a lift of its inflation to the ideles of some
-refinement of the layer. This file carries out that construction for the idele-class formation
-`globalFormation K` and shows that it makes `globalFormation K` a class formation.
+Let $`K` be a number field. Tate's construction of the invariant map of the idele classes defines,
+on a finite normal layer $`L/F` inside $`K^s`, the invariant of a class of
+$`H^2(\operatorname{Gal}(L/F), C_L)` as the sum of the local invariants
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`ideleSumLocalInv` of a lift of its inflation to the
+ideles of some refinement of the layer. This file carries out that construction for the idele-class
+formation $`\operatorname{globalFormation}(K)` and shows that it makes
+$`\operatorname{globalFormation}(K)` a class formation.
 
-From the sum formula for the Brauer group of `K` (`sumLocalInv_brLocalization_eq_zero`), the sum
-of the local invariants vanishes on the kernel of `H²(Gal(L/F), I_L) → H²(Gal(L/F), C_L)` and does
-not depend on the choice of lift and refinement. Every layer of prime degree `p` carries a class of
-`H²(Gal(L/F), I_L)` whose local invariants sum to `1/p`
-(`exists_ideleSumLocalInv_eq_one_div_degree_of_prime`); its image generates `H²(Gal(L/F), C_L)`,
-whose order divides `p` by the second inequality. The reduction to layers of prime degree then
-shows that the kernel above is exactly the set of classes whose local invariants sum to zero, and
-that every class of `H²(Gal(L/F), C_L)` lifts to the ideles after inflation to a suitable
-refinement.
+From the sum formula for the Brauer group of $`K`
+({name (full := TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_eq_zero)}`sumLocalInv_brLocalization_eq_zero`),
+the sum of the local invariants vanishes on the kernel of
+$`H^2(\operatorname{Gal}(L/F), I_L) \to H^2(\operatorname{Gal}(L/F), C_L)` and does not depend on
+the choice of lift and refinement. Every layer of prime degree $`p` carries a class of
+$`H^2(\operatorname{Gal}(L/F), I_L)` whose local invariants sum to $`1/p`
+({name (full := TauCeti.ClassFieldTheory.exists_ideleSumLocalInv_eq_one_div_degree_of_prime)}`exists_ideleSumLocalInv_eq_one_div_degree_of_prime`);
+its image generates $`H^2(\operatorname{Gal}(L/F), C_L)`, whose order divides $`p` by the second
+inequality. The reduction to layers of prime degree then shows that the kernel above is exactly the
+set of classes whose local invariants sum to zero, and that every class of
+$`H^2(\operatorname{Gal}(L/F), C_L)` lifts to the ideles after inflation to a suitable refinement.
 
-These are the hypotheses of `descendedInv` and `ClassFormation.ofDescendedInv`: the global
-invariant `globalInv K L` is the invariant descended from `ideleSumLocalInv`, and the global class
-formation is the class formation it defines. The idele-class `H¹` vanishes by the first and second
-inequalities (`subsingleton_h1_globalFormation`), and the cyclotomic input
-`exists_refinement_ideleSumLocalInv_eq` supplies a class of invariant `1/[L:F]` on a refinement of
-every layer, which makes the invariant of a layer of degree `n` an isomorphism onto the `n`-torsion
-of `ℚ/ℤ`.
+These are the hypotheses of {name (full := TauCeti.ClassFieldTheory.descendedInv)}`descendedInv` and
+{name (full := TauCeti.ClassFieldTheory.ClassFormation.ofDescendedInv)}`ClassFormation.ofDescendedInv`:
+the global invariant {forward}`TauCeti.ClassFieldTheory.globalInv` of $`K` and $`L` is the invariant
+descended from {forward_lean (ns := TauCeti.ClassFieldTheory)}`ideleSumLocalInv`, and the global
+class formation is the class formation it defines. The idele-class $`H^1` vanishes by the first and
+second inequalities
+({name (full := TauCeti.ClassFieldTheory.subsingleton_h1_globalFormation)}`subsingleton_h1_globalFormation`),
+and the cyclotomic input
+{name (full := TauCeti.ClassFieldTheory.exists_refinement_ideleSumLocalInv_eq)}`exists_refinement_ideleSumLocalInv_eq`
+supplies a class of invariant $`1/[L:F]` on a refinement of every layer, which makes the invariant
+of a layer of degree $`n` an isomorphism onto the $`n`-torsion of $`\mathbb{Q}/\mathbb{Z}`.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.globalInv`: the invariant `H²(Gal(L/F), C_L) → ℚ/ℤ` of a layer.
-* `TauCeti.ClassFieldTheory.globalClassFormation`: the idele-class formation of `K` as a class
-  formation, with invariant `globalInv` (`globalClassFormation_inv`).
+* {forward}`TauCeti.ClassFieldTheory.globalInv`: the invariant
+  $`H^2(\operatorname{Gal}(L/F), C_L) \to \mathbb{Q}/\mathbb{Z}` of a layer.
+* {forward}`TauCeti.ClassFieldTheory.globalClassFormation`: the idele-class formation of $`K` as a
+  class formation, with invariant {forward (full := TauCeti.ClassFieldTheory.globalInv)}`globalInv`
+  ({forward (full := TauCeti.ClassFieldTheory.globalClassFormation_inv)}`globalClassFormation_inv`).
 
 ## Main statements
 
-All in the namespace `TauCeti.ClassFieldTheory`:
+All in the namespace TauCeti.ClassFieldTheory:
 
-* `ideleToClassH2_eq_zero_iff`: a class of `H²(Gal(L/F), I_L)` dies in the idele classes exactly
-  when its local invariants sum to zero.
-* `exists_refinement_mem_range_ideleToClassH2`: after inflation to a refinement, every class of
-  `H²(Gal(L/F), C_L)` lifts to the ideles.
-* `ideleSumLocalInv_eq_of_ideleToClassH2_eq`: two lifts of the inflations of
-  one class to two refinements have the same sum of local invariants.
-* `globalInv_eq`: the global invariant of a class is the sum of the local invariants of any lift of
-  any of its inflations.
-* `globalInv_ideleToClassH2`, `globalInv_infl` and `globalInv_unique`: the two equations that
-  determine the global invariant.
-* `globalInv_res`, `globalInv_conj`: its restriction and conjugation laws.
-* `globalInv_injective`, `range_globalInv`: the global invariant of a layer of degree `n` is
-  injective with image the `n`-torsion of `ℚ/ℤ`.
-* `ideleSumLocalInv_fundamentalClass`: the local invariants of any idele lift of the fundamental
-  class of the global class formation sum to `1/[L:F]`.
+* {forward (full := TauCeti.ClassFieldTheory.ideleToClassH2_eq_zero_iff)}`ideleToClassH2_eq_zero_iff`:
+  a class of $`H^2(\operatorname{Gal}(L/F), I_L)` dies in the idele classes exactly when its local
+  invariants sum to zero.
+* {forward (full := TauCeti.ClassFieldTheory.exists_refinement_mem_range_ideleToClassH2)}`exists_refinement_mem_range_ideleToClassH2`:
+  after inflation to a refinement, every class of $`H^2(\operatorname{Gal}(L/F), C_L)` lifts to the
+  ideles.
+* {forward (full := TauCeti.ClassFieldTheory.ideleSumLocalInv_eq_of_ideleToClassH2_eq)}`ideleSumLocalInv_eq_of_ideleToClassH2_eq`:
+  two lifts of the inflations of one class to two refinements have the same sum of local invariants.
+* {forward (full := TauCeti.ClassFieldTheory.globalInv_eq)}`globalInv_eq`: the global invariant of a
+  class is the sum of the local invariants of any lift of any of its inflations.
+* {forward (full := TauCeti.ClassFieldTheory.globalInv_ideleToClassH2)}`globalInv_ideleToClassH2`,
+  {forward (full := TauCeti.ClassFieldTheory.globalInv_infl)}`globalInv_infl` and
+  {forward (full := TauCeti.ClassFieldTheory.globalInv_unique)}`globalInv_unique`: the two equations
+  that determine the global invariant.
+* {forward (full := TauCeti.ClassFieldTheory.globalInv_res)}`globalInv_res`,
+  {forward (full := TauCeti.ClassFieldTheory.globalInv_conj)}`globalInv_conj`: its restriction and
+  conjugation laws.
+* {forward (full := TauCeti.ClassFieldTheory.globalInv_injective)}`globalInv_injective`,
+  {forward (full := TauCeti.ClassFieldTheory.range_globalInv)}`range_globalInv`: the global
+  invariant of a layer of degree $`n` is injective with image the $`n`-torsion of
+  $`\mathbb{Q}/\mathbb{Z}`.
+* {forward (full := TauCeti.ClassFieldTheory.ideleSumLocalInv_fundamentalClass)}`ideleSumLocalInv_fundamentalClass`:
+  the local invariants of any idele lift of the fundamental class of the global class formation sum
+  to $`1/[L:F]`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, §§5–8, and Chapter VIII, §4
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, §§5–8, and Chapter VIII, §4
   (Theorem 4.7).
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VII, §11.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VII, §11.
 -/
 
 public noncomputable section
@@ -82,7 +104,7 @@ variable {K : Type} [Field K] [NumberField K]
 
 /-! ### Consequences of the sum formula -/
 
-/-- **The sum of the local invariants vanishes on the classes that die in the idele classes.** -/
+/-- *The sum of the local invariants vanishes on the classes that die in the idele classes.* -/
 theorem ideleSumLocalInv_eq_zero_of_ideleToClassH2_eq_zero
     {L : NormalLayer (AbsoluteGaloisGroup K)} {y : L.H (ideleFormation K) 2}
     (hy : ideleToClassH2 K L y = 0) : ideleSumLocalInv K L y = 0 := by
@@ -90,9 +112,9 @@ theorem ideleSumLocalInv_eq_zero_of_ideleToClassH2_eq_zero
   rw [ideleSumLocalInv_multiplicativeToIdeleH2]
   exact sumLocalInv_brLocalization_eq_zero K _
 
-/-- **Independence of the lift and of the refinement**: two lifts to the ideles of the inflations
-of one class of `H²(Gal(L/F), C_L)`, to two refinements of the layer, have the same sum of local
-invariants. -/
+/-- *Independence of the lift and of the refinement*: two lifts to the ideles of the inflations of
+one class of $`H^2(\operatorname{Gal}(L/F), C_L)`, to two refinements of the layer, have the same
+sum of local invariants. -/
 theorem ideleSumLocalInv_eq_of_ideleToClassH2_eq
     {Lay Lay₁ Lay₂ : NormalLayer (AbsoluteGaloisGroup K)}
     (T₁ : LayerRefinement Lay Lay₁) (T₂ : LayerRefinement Lay Lay₂)
@@ -107,8 +129,8 @@ theorem ideleSumLocalInv_eq_of_ideleToClassH2_eq
 
 /-! ### The kernel of the passage to idele classes -/
 
-/-- **A class of the idele layer dies in the idele classes exactly when its local invariants sum to
-zero.** -/
+/-- *A class of the idele layer dies in the idele classes exactly when its local invariants sum to
+zero.* -/
 theorem ideleToClassH2_eq_zero_iff {L : NormalLayer (AbsoluteGaloisGroup K)}
     {y : L.H (ideleFormation K) 2} :
     ideleToClassH2 K L y = 0 ↔ ideleSumLocalInv K L y = 0 := by
@@ -130,8 +152,8 @@ theorem ideleToClassH2_eq_zero_iff {L : NormalLayer (AbsoluteGaloisGroup K)}
   exact (surjective_ideleToClassH2_of_isCyclic K L x).imp fun y hy ↦
     by rw [ideleToClassH2_apply] at hy; exact hy
 
-/-- **Killing the obstruction**: some refinement of every layer `L/F` is such that the inflation of
-every class of `H²(Gal(L/F), C_L)` to it lifts to the ideles. -/
+/-- *Killing the obstruction*: some refinement of every layer $`L/F` is such that the inflation of
+every class of $`H^2(\operatorname{Gal}(L/F), C_L)` to it lifts to the ideles. -/
 theorem exists_refinement_mem_range_ideleToClassH2 (Lay : NormalLayer (AbsoluteGaloisGroup K)) :
     ∃ (Lay' : NormalLayer (AbsoluteGaloisGroup K)) (T : LayerRefinement Lay Lay'),
       ∀ x : Lay.H (globalFormation K) 2,
@@ -152,8 +174,8 @@ theorem exists_refinement_mem_range_ideleToClassH2 (Lay : NormalLayer (AbsoluteG
 
 /-! ### The global invariant -/
 
-/-- `exists_refinement_mem_range_ideleToClassH2`, for each class separately, in the form that
-`descendedInv` takes. -/
+/-- {name}`exists_refinement_mem_range_ideleToClassH2`, for each class separately, in the form that
+{name}`descendedInv` takes. -/
 private theorem exists_refinement_map_ideleClassHom_eq (L : NormalLayer (AbsoluteGaloisGroup K))
     (x : L.H (globalFormation K) 2) :
     ∃ (L' : NormalLayer (AbsoluteGaloisGroup K)) (T : LayerRefinement L L')
@@ -165,11 +187,12 @@ private theorem exists_refinement_map_ideleClassHom_eq (L : NormalLayer (Absolut
   exact ⟨L', T, y, (ideleToClassH2_apply K L' y).symm.trans hy⟩
 
 variable (K) in
-/-- **The global invariant** `H²(Gal(L/F), C_L) → ℚ/ℤ` of a finite normal layer `L/F` inside
-`Kˢ`: the invariant of a class is the sum of the local invariants of a lift to the ideles of its
-inflation to some refinement of the layer. By `globalInv_eq` it does not depend on the refinement
-or on the lift, and `globalInv_unique` characterizes it by the equations `globalInv_ideleToClassH2`
-and `globalInv_infl`. -/
+/-- *The global invariant* $`H^2(\operatorname{Gal}(L/F), C_L) \to \mathbb{Q}/\mathbb{Z}` of a
+finite normal layer $`L/F` inside $`K^s`: the invariant of a class is the sum of the local
+invariants of a lift to the ideles of its inflation to some refinement of the layer. By
+{forward}`globalInv_eq` it does not depend on the refinement or on the lift, and
+{forward}`globalInv_unique` characterizes it by the equations {forward}`globalInv_ideleToClassH2`
+and {forward}`globalInv_infl`. -/
 def globalInv (L : NormalLayer (AbsoluteGaloisGroup K)) :
     L.H (globalFormation K) 2 →+ AddCircle (1 : ℚ) :=
   descendedInv (ideleClassHom K) (fun L ↦ ideleSumLocalInv K L) (ideleSumLocalInv_infl K)
@@ -183,9 +206,9 @@ private theorem globalInv_eq_descendedInv :
       (fun _ _ h ↦ ideleToClassH2_eq_zero_iff.1 ((ideleToClassH2_apply K _ _).trans h)) :=
   rfl
 
-/-- **The global invariant of a class is the sum of the local invariants of a lift of an
-inflation of it**: if the inflation of `x` to a refinement `L'` of `L` is the idele class of `y`,
-then `globalInv K L x` is the sum of the local invariants of `y`. -/
+/-- *The global invariant of a class is the sum of the local invariants of a lift of an inflation of
+it*: if the inflation of {lean}`x` to a refinement {lean}`L'` of {lean}`L` is the idele class of
+{lean}`y`, then {lean}`globalInv K L x` is the sum of the local invariants of {lean}`y`. -/
 theorem globalInv_eq {L L' : NormalLayer (AbsoluteGaloisGroup K)} (T : LayerRefinement L L')
     {x : L.H (globalFormation K) 2} {y : L'.H (ideleFormation K) 2}
     (h : ideleToClassH2 K L' y = T.cohomologyInfl (globalFormation K) 2 x) :
@@ -193,24 +216,25 @@ theorem globalInv_eq {L L' : NormalLayer (AbsoluteGaloisGroup K)} (T : LayerRefi
   rw [globalInv_eq_descendedInv]
   exact descendedInv_eq _ _ _ _ _ T ((ideleToClassH2_apply K L' y).symm.trans h)
 
-/-- **The sum formula**, the first defining equation of the global invariant: the invariant of the
-idele class of a class of `H²(Gal(L/F), I_L)` is the sum of its local invariants. -/
+/-- *The sum formula*, the first defining equation of the global invariant: the invariant of the
+idele class of a class of $`H^2(\operatorname{Gal}(L/F), I_L)` is the sum of its local invariants.
+-/
 @[simp]
 theorem globalInv_ideleToClassH2 (L : NormalLayer (AbsoluteGaloisGroup K))
     (y : L.H (ideleFormation K) 2) :
     globalInv K L (ideleToClassH2 K L y) = ideleSumLocalInv K L y := by
   rw [globalInv_eq_descendedInv, ideleToClassH2_apply, descendedInv_map]
 
-/-- **Inflation invariance**, the second defining equation of the global invariant. -/
+/-- *Inflation invariance*, the second defining equation of the global invariant. -/
 @[simp]
 theorem globalInv_infl {L L' : NormalLayer (AbsoluteGaloisGroup K)} (T : LayerRefinement L L')
     (x : L.H (globalFormation K) 2) :
     globalInv K L' (T.cohomologyInfl (globalFormation K) 2 x) = globalInv K L x := by
   rw [globalInv_eq_descendedInv, descendedInv_infl]
 
-/-- **The global invariant is determined by its two equations**: a family of homomorphisms
-`H²(Gal(L/F), C_L) → ℚ/ℤ` that is the sum of the local invariants on idele classes and does not
-change under inflation is the global invariant. -/
+/-- *The global invariant is determined by its two equations*: a family of homomorphisms
+$`H^2(\operatorname{Gal}(L/F), C_L) \to \mathbb{Q}/\mathbb{Z}` that is the sum of the local
+invariants on idele classes and does not change under inflation is the global invariant. -/
 theorem globalInv_unique
     (f : ∀ L : NormalLayer (AbsoluteGaloisGroup K), L.H (globalFormation K) 2 →+ AddCircle (1 : ℚ))
     (hdesc : ∀ (L : NormalLayer (AbsoluteGaloisGroup K)) (y : L.H (ideleFormation K) 2),
@@ -223,7 +247,7 @@ theorem globalInv_unique
   exact descendedInv_unique _ _ _ _ _ f
     (fun L y ↦ by rw [← ideleToClassH2_apply]; exact hdesc L y) hinfl
 
-/-- **Restriction multiplies the global invariant by the relative degree.** -/
+/-- *Restriction multiplies the global invariant by the relative degree.* -/
 @[simp]
 theorem globalInv_res {small big : NormalLayer (AbsoluteGaloisGroup K)}
     (R : LayerRestriction small big) (x : big.H (globalFormation K) 2) :
@@ -232,7 +256,7 @@ theorem globalInv_res {small big : NormalLayer (AbsoluteGaloisGroup K)}
   rw [globalInv_eq_descendedInv,
     descendedInv_res _ _ _ _ _ (ideleSumLocalInv_res K)]
 
-/-- **Conjugation preserves the global invariant.** -/
+/-- *Conjugation preserves the global invariant.* -/
 @[simp]
 theorem globalInv_conj (L : NormalLayer (AbsoluteGaloisGroup K)) (g : AbsoluteGaloisGroup K)
     (x : L.H (globalFormation K) 2) :
@@ -241,7 +265,7 @@ theorem globalInv_conj (L : NormalLayer (AbsoluteGaloisGroup K)) (g : AbsoluteGa
   rw [globalInv_eq_descendedInv,
     descendedInv_conj _ _ _ _ _ (ideleSumLocalInv_conj K)]
 
-/-- **The global invariant is injective**, because the idele-class `H¹` vanishes and the sum of
+/-- *The global invariant is injective*, because the idele-class $`H^1` vanishes and the sum of
 the local invariants vanishes only on the classes that die in the idele classes. -/
 theorem globalInv_injective (L : NormalLayer (AbsoluteGaloisGroup K)) :
     Function.Injective (globalInv K L) := by
@@ -249,7 +273,8 @@ theorem globalInv_injective (L : NormalLayer (AbsoluteGaloisGroup K)) :
   exact descendedInv_injective _ _ _ _ _ (subsingleton_h1_globalFormation (K := K))
     (fun _ _ h ↦ (ideleToClassH2_apply K _ _).symm.trans (ideleToClassH2_eq_zero_iff.2 h)) L
 
-/-- **The image of the global invariant of a layer of degree `n` is the `n`-torsion of `ℚ/ℤ`.** -/
+/-- *The image of the global invariant of a layer of degree $`n` is the $`n`-torsion of
+$`\mathbb{Q}/\mathbb{Z}`.* -/
 theorem range_globalInv (L : NormalLayer (AbsoluteGaloisGroup K)) :
     Set.range (globalInv K L) =
       (AddSubgroup.torsionBy (AddCircle (1 : ℚ)) L.degree : Set (AddCircle (1 : ℚ))) := by
@@ -261,8 +286,8 @@ theorem range_globalInv (L : NormalLayer (AbsoluteGaloisGroup K)) :
 /-! ### The global class formation -/
 
 variable (K) in
-/-- **The global class formation**: the idele-class formation of `K` is a class formation, whose
-invariant on a layer is the global invariant (`globalClassFormation_inv`). -/
+/-- *The global class formation*: the idele-class formation of {lean}`K` is a class formation, whose
+invariant on a layer is the global invariant ({forward}`globalClassFormation_inv`). -/
 def globalClassFormation : ClassFormation (globalFormation K) :=
   ClassFormation.ofDescendedInv (ideleClassHom K) (fun L ↦ ideleSumLocalInv K L)
     (ideleSumLocalInv_infl K) exists_refinement_map_ideleClassHom_eq
@@ -272,16 +297,16 @@ def globalClassFormation : ClassFormation (globalFormation K) :=
     (fun R y ↦ ideleSumLocalInv_res K R y) (fun L g y ↦ ideleSumLocalInv_conj K L g y)
     exists_refinement_ideleSumLocalInv_eq
 
-/-- **The invariant of the global class formation is the global invariant**, the sum of the local
+/-- *The invariant of the global class formation is the global invariant*, the sum of the local
 invariants of a lift to the ideles. -/
 @[simp]
 theorem globalClassFormation_inv (L : NormalLayer (AbsoluteGaloisGroup K)) :
     (globalClassFormation K).inv L = globalInv K L := by
   rw [globalClassFormation, ClassFormation.ofDescendedInv_inv, globalInv_eq_descendedInv]
 
-/-- **The local invariants of an idele lift of the fundamental class sum to `1/[L:F]`**: if the
-idele class of `y` is the fundamental class of the layer `L/F` in the global class formation, then
-the local invariants of `y` sum to `1/[L:F]`. -/
+/-- *The local invariants of an idele lift of the fundamental class sum to $`1/[L:F]`*: if the idele
+class of {lean}`y` is the fundamental class of the layer $`L/F` in the global class formation, then
+the local invariants of {lean}`y` sum to $`1/[L:F]`. -/
 theorem ideleSumLocalInv_fundamentalClass {L : NormalLayer (AbsoluteGaloisGroup K)}
     {y : L.H (ideleFormation K) 2}
     (hy : ideleToClassH2 K L y = (globalClassFormation K).fundamentalClass L) :

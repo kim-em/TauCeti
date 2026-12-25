@@ -16,65 +16,87 @@ import TauCeti.NumberTheory.NumberField.AlgEquiv
 import TauCeti.NumberTheory.NumberField.Frobenius
 import TauCeti.NumberTheory.NumberField.Global.Ideles.FiniteOpenSubgroup
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation equivariance of the global Artin map on finite ideles
 
-Let `K` be a number field, `σ : K ≃+* K` a ring automorphism of `K`, and
-`ρ : AlgebraicClosure K ≃+* AlgebraicClosure K` a ring automorphism extending `σ`. Conjugation
-`g ↦ ρ ∘ g ∘ ρ⁻¹` (`RingEquiv.algAutCongr σ ρ hρ`) is a continuous group automorphism of
-`Field.absoluteGaloisGroup K` (`RingEquiv.algAutCongrContinuousMulEquiv σ ρ hρ`), hence induces a
-continuous automorphism
-`(RingEquiv.algAutCongrContinuousMulEquiv σ ρ hρ).topologicalAbelianizationCongr` of
-`G_K^ab = Field.absoluteGaloisGroupAbelianization K`. Meanwhile `σ` transports the finite adeles
-via `TauCeti.GlobalNumberFields.finiteAdeleEquiv K K σ`, acting on the finite ideles by `Units.map`.
+Let $`K` be a number field, $`\sigma : K \simeq_{+*} K` a ring automorphism of $`K`, and
+$`\rho : \operatorname{AlgebraicClosure}(K) \simeq_{+*} \operatorname{AlgebraicClosure}(K)` a ring
+automorphism extending $`\sigma`. Conjugation $`g \mapsto \rho \circ g \circ \rho^{-1}`
+({name}`RingEquiv.algAutCongr` applied to σ, ρ and hρ) is a continuous group automorphism of
+{name}`Field.absoluteGaloisGroup` of $`K` ({name}`RingEquiv.algAutCongrContinuousMulEquiv` applied
+to σ, ρ and hρ), hence induces a continuous automorphism (its
+{name}`ContinuousMulEquiv.topologicalAbelianizationCongr`) of $`G_K^{\mathrm{ab}}` =
+{name}`Field.absoluteGaloisGroupAbelianization` of $`K`. Meanwhile $`\sigma` transports the finite
+adeles via {name}`TauCeti.GlobalNumberFields.finiteAdeleEquiv` applied to K, K and σ, acting on the
+finite ideles by {name}`Units.map`.
 
-This file proves that the global Artin map on finite ideles `Art_K = finiteIdeleArtinMap K` is
-equivariant for these two actions (`finiteIdeleArtinMap_unitsMap_finiteAdeleEquiv`):
+This file proves that the global Artin map on finite ideles $`\operatorname{Art}_K` =
+{name}`TauCeti.ClassFieldTheory.finiteIdeleArtinMap` of $`K` is equivariant for these two actions
+({forward (full := TauCeti.ClassFieldTheory.finiteIdeleArtinMap_unitsMap_finiteAdeleEquiv)}`finiteIdeleArtinMap_unitsMap_finiteAdeleEquiv`):
 
-```text
+```
 Art_K(σ(a)) = (Art_K(a))^ρ   for every finite idele a ∈ 𝔸_{K,f}^×.
 ```
 
-In particular, for a CM field `E` and any ring automorphism `c` of `AlgebraicClosure E` extending
-`complexConj E`, `Art_E(star a) = (Art_E(a))^c` (`finiteIdeleArtinMap_star`), so if `g ∈ G_E`
-represents `Art_E(a)`, then `g^c` represents `Art_E(star a)` (`finiteIdeleArtinMap_star_of_mk_eq`).
+In particular, for a CM field $`E` and any ring automorphism $`c` of
+$`\operatorname{AlgebraicClosure}(E)` extending $`\operatorname{complexConj}(E)`,
+$`\operatorname{Art}_E(\operatorname{star}(a)) = (\operatorname{Art}_E(a))^c`
+({forward (full := TauCeti.ClassFieldTheory.finiteIdeleArtinMap_star)}`finiteIdeleArtinMap_star`),
+so if $`g \in G_E` represents $`\operatorname{Art}_E(a)`, then $`g^c` represents
+$`\operatorname{Art}_E(\operatorname{star}(a))`
+({forward (full := TauCeti.ClassFieldTheory.finiteIdeleArtinMap_star_of_mk_eq)}`finiteIdeleArtinMap_star_of_mk_eq`).
 
 ## Proof
 
-By `eq_of_forall_decompositionRestrict_eq` it suffices to check that both sides have the same
-restriction to every finite abelian Galois extension `L/K`. Pulling `L` back along `ρ⁻¹` gives a
-finite abelian Galois extension `L₀/K` with a compatible isomorphism `eL : L₀ ≃+* L`. Both sides
-yield continuous homomorphisms `𝔸_{K,f}^× →* Gal(L/K)^ab` killing `K_+^×` (since `σ` preserves
-total positivity) and agreeing on every uniformizer at every finite place `v` unramified in `L₀`
-whose `σ`-image is unramified in `L`: on such uniformizers `Art_K` restricts to the inverse of
-arithmetic Frobenius, and `RingEquiv.isArithFrobAt_algAutCongr` transports Frobenius along
-`(σ, eL)`. Applying `NumberField.eq_top_of_isOpen_of_totallyPositiveUnits_le_of_uniformizer` to
-the kernel of their quotient closes the layer.
+By
+{name (full := TauCeti.ClassFieldTheory.eq_of_forall_decompositionRestrict_eq)}`eq_of_forall_decompositionRestrict_eq`
+it suffices to check that both sides have the same restriction to every finite abelian Galois
+extension $`L/K`. Pulling $`L` back along $`\rho^{-1}` gives a finite abelian Galois extension
+$`L_0/K` with a compatible isomorphism $`eL : L_0 \simeq_{+*} L`. Both sides yield continuous
+homomorphisms from $`\mathbb{A}_{K,f}^\times` to $`\operatorname{Gal}(L/K)^{ab}` killing
+$`K_+^\times` (since $`\sigma` preserves total positivity) and agreeing on every uniformizer at
+every finite place $`v` unramified in $`L_0` whose $`\sigma`-image is unramified in $`L`: on such
+uniformizers $`\operatorname{Art}_K` restricts to the inverse of arithmetic Frobenius, and
+{name}`RingEquiv.isArithFrobAt_algAutCongr` transports Frobenius along $`(\sigma, eL)`. Applying
+{name}`NumberField.eq_top_of_isOpen_of_totallyPositiveUnits_le_of_uniformizer` to the kernel of
+their quotient closes the layer.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.finiteIdeleArtinMap_unitsMap_finiteAdeleEquiv`: equivariance of
-  `finiteIdeleArtinMap K` under any ring automorphism of `K`.
-* `TauCeti.ClassFieldTheory.finiteIdeleArtinMap_unitsMap_finiteAdeleEquiv_of_mk_eq`: representative
-  form of equivariance.
-* `TauCeti.ClassFieldTheory.finiteIdeleArtinMap_star` and
-  `TauCeti.ClassFieldTheory.finiteIdeleArtinMap_star_of_mk_eq`: specialization to complex
+* {forward}`TauCeti.ClassFieldTheory.finiteIdeleArtinMap_unitsMap_finiteAdeleEquiv`: equivariance of
+  $`\operatorname{finiteIdeleArtinMap}(K)` under any ring automorphism of $`K`.
+* {forward}`TauCeti.ClassFieldTheory.finiteIdeleArtinMap_unitsMap_finiteAdeleEquiv_of_mk_eq`:
+  representative form of equivariance.
+* {forward}`TauCeti.ClassFieldTheory.finiteIdeleArtinMap_star` and
+  {forward}`TauCeti.ClassFieldTheory.finiteIdeleArtinMap_star_of_mk_eq`: specialization to complex
   conjugation on a CM field.
 
 ## Provenance
 
-The CM specialization `finiteIdeleArtinMap_star` and `finiteIdeleArtinMap_star_of_mk_eq` adapts
-`New.artinMap_star` in `grh/src/Lib/ClassField/Global/CMSplittingCharacters.lean` of `grh-lean`
-(<https://github.com/lsernau/grh-lean>, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC). The general-`σ` equivariance theorem
-(`finiteIdeleArtinMap_unitsMap_finiteAdeleEquiv`) goes further than that source.
+The CM specialization
+{forward (full := TauCeti.ClassFieldTheory.finiteIdeleArtinMap_star)}`finiteIdeleArtinMap_star` and
+{forward (full := TauCeti.ClassFieldTheory.finiteIdeleArtinMap_star_of_mk_eq)}`finiteIdeleArtinMap_star_of_mk_eq`
+adapts the source's theorem [New.artinMap\_star][CMSplittingCharacters-781] in
+[grh/src/Lib/ClassField/Global/CMSplittingCharacters.lean][CMSplittingCharacters] of grh-lean
+({url}`https://github.com/lsernau/grh-lean`, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). The general-$`\sigma` equivariance theorem
+({forward (full := TauCeti.ClassFieldTheory.finiteIdeleArtinMap_unitsMap_finiteAdeleEquiv)}`finiteIdeleArtinMap_unitsMap_finiteAdeleEquiv`)
+goes further than that source.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V, §5.
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic
-  Number Theory*, Chapter VII, §5.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V, §5.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VII, §5.
+
+[CMSplittingCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Global/CMSplittingCharacters.lean
+[CMSplittingCharacters-781]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Global/CMSplittingCharacters.lean#L781
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -84,14 +106,15 @@ open NumberField NumberField.InfinitePlace NumberField.IsCMField TauCeti.GlobalN
 
 namespace TauCeti.ClassFieldTheory
 
-/-! ### Equivariance of `finiteIdeleArtinMap` under field automorphisms -/
+/-! # Equivariance of {name}`finiteIdeleArtinMap` under field automorphisms -/
 
 section Equivariance
 
 variable {K : Type} [Field K] [NumberField K]
 
-/-- At a finite place `v` unramified in `L₀` whose `σ`-image is unramified in `L`, the two
-restrictions of the Artin map agree on every uniformizer `π` concentrated at `v`. -/
+/-- At a finite place {lean}`v` unramified in {lean}`L₀` whose {lean}`σ`-image is unramified in
+{lean}`L`, the two restrictions of the Artin map agree on every uniformizer {lean}`π` concentrated
+at {lean}`v`. -/
 private theorem decompositionRestrict_finiteIdeleArtinMap_unitsOfAdicCompletion_equiv
     (σ : K ≃+* K) (L₀ L : Type) [Field L₀] [Field L] [Algebra K L₀] [Algebra K L]
     [NumberField L₀] [NumberField L] [FiniteDimensional K L₀] [FiniteDimensional K L]
@@ -139,8 +162,8 @@ private theorem decompositionRestrict_finiteIdeleArtinMap_unitsOfAdicCompletion_
     (isUniformizer_def _).mp hπw, (isUniformizer_def π).mp hπ]
   simp [Group.abelianizationCongr_of]
 
-/-- Layerwise conjugation equivariance of `finiteIdeleArtinMap` for two finite normal extensions
-`L₀, L` related by a compatible ring equivalence `eL : L₀ ≃+* L`. -/
+/-- Layerwise conjugation equivariance of {name}`finiteIdeleArtinMap` for two finite normal
+extensions $`L_0, L` related by a compatible ring equivalence {lean}`eL : L₀ ≃+* L`. -/
 private theorem decompositionRestrict_finiteIdeleArtinMap_unitsMap_eq
     (σ : K ≃+* K) (L₀ L : Type) [Field L₀] [Field L] [Algebra K L₀] [Algebra K L]
     [FiniteDimensional K L₀] [FiniteDimensional K L] [Normal K L₀] [Normal K L]
@@ -193,10 +216,10 @@ private theorem decompositionRestrict_finiteIdeleArtinMap_unitsMap_eq
             (Finset.mem_image.mpr ⟨_, h, Equiv.symm_apply_apply _ v⟩))) hπ⟩
   exact (hψ a).mp (hψ_top.symm ▸ Subgroup.mem_top a)
 
-/-- **Conjugation equivariance of `finiteIdeleArtinMap`.** Let `K` be a number field, `σ : K ≃+* K`
-a ring automorphism, and `ρ : AlgebraicClosure K ≃+* AlgebraicClosure K` extending `σ`. Then
-`finiteIdeleArtinMap K` intertwines the action of `σ` on finite ideles with conjugation by `ρ` on
-`Field.absoluteGaloisGroupAbelianization K`. -/
+/-- *Conjugation equivariance of {name}`finiteIdeleArtinMap`.* Let {lean}`K` be a number field,
+{lean}`σ : K ≃+* K` a ring automorphism, and {lean}`ρ : AlgebraicClosure K ≃+* AlgebraicClosure K`
+extending {lean}`σ`. Then {lean}`finiteIdeleArtinMap K` intertwines the action of {lean}`σ` on
+finite ideles with conjugation by {lean}`ρ` on {lean}`Field.absoluteGaloisGroupAbelianization K`. -/
 theorem finiteIdeleArtinMap_unitsMap_finiteAdeleEquiv
     (σ : K ≃+* K) (ρ : AlgebraicClosure K ≃+* AlgebraicClosure K)
     (hρ : ∀ x : K, ρ (algebraMap K (AlgebraicClosure K) x) =
@@ -223,8 +246,9 @@ theorem finiteIdeleArtinMap_unitsMap_finiteAdeleEquiv
   rw [decompositionRestrict_topologicalAbelianizationCongr_algAutCongr σ ρ hρ L₀ L eL heL]
   exact decompositionRestrict_finiteIdeleArtinMap_unitsMap_eq σ L₀ L eL heL a
 
-/-- **Representative form of conjugation equivariance for `finiteIdeleArtinMap`.** If `g ∈ G_K`
-represents `Art_K(a)`, then `g^ρ = ρ ∘ g ∘ ρ⁻¹` represents `Art_K(σ(a))`. -/
+/-- *Representative form of conjugation equivariance for {name}`finiteIdeleArtinMap`.* If
+$`g \in G_K` represents $`\operatorname{Art}_K(a)`, then $`g^{\rho} = \rho \circ g \circ \rho^{-1}`
+represents $`\operatorname{Art}_K(\sigma(a))`. -/
 theorem finiteIdeleArtinMap_unitsMap_finiteAdeleEquiv_of_mk_eq
     (σ : K ≃+* K) (ρ : AlgebraicClosure K ≃+* AlgebraicClosure K)
     (hρ : ∀ x : K, ρ (algebraMap K (AlgebraicClosure K) x) =
@@ -239,7 +263,7 @@ theorem finiteIdeleArtinMap_unitsMap_finiteAdeleEquiv_of_mk_eq
 
 end Equivariance
 
-/-! ### Complex conjugation on a CM field -/
+/-! # Complex conjugation on a CM field -/
 
 section CMField
 
@@ -247,9 +271,10 @@ open scoped NumberField.AdeleRing
 
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
 
-/-- **Complex conjugation equivariance of `finiteIdeleArtinMap` for a CM field.** For any ring
-automorphism `c` of `AlgebraicClosure E` restricting to `complexConj E` and every finite idele
-`a ∈ 𝔸_{E,f}^×`, `Art_E(star a) = (Art_E(a))^c`. -/
+/-- *Complex conjugation equivariance of {name}`finiteIdeleArtinMap` for a CM field.* For any ring
+automorphism {lean}`c` of {lean}`AlgebraicClosure E` restricting to {lean}`complexConj E` and every
+finite idele $`a \in \mathbb{A}_{E,f}^\times`,
+$`\operatorname{Art}_E(\operatorname{star}(a)) = (\operatorname{Art}_E(a))^c`. -/
 theorem finiteIdeleArtinMap_star
     {c : AlgebraicClosure E ≃+* AlgebraicClosure E}
     (hc : ∀ x : E, c (algebraMap E (AlgebraicClosure E) x) =
@@ -262,8 +287,9 @@ theorem finiteIdeleArtinMap_star
   rw [FiniteAdeleRing.star_unit_eq_map]
   exact finiteIdeleArtinMap_unitsMap_finiteAdeleEquiv (complexConj E).toRingEquiv c hc a
 
-/-- **Representative form of `finiteIdeleArtinMap_star`.** If `g ∈ G_E` represents `Art_E(a)`,
-then `g^c = c ∘ g ∘ c⁻¹` represents `Art_E(star a)`. -/
+/-- *Representative form of {name}`finiteIdeleArtinMap_star`.* If $`g \in G_E` represents
+$`\operatorname{Art}_E(a)`, then $`g^c = c \circ g \circ c^{-1}` represents
+$`\operatorname{Art}_E(\operatorname{star}(a))`. -/
 theorem finiteIdeleArtinMap_star_of_mk_eq
     {c : AlgebraicClosure E ≃+* AlgebraicClosure E}
     (hc : ∀ x : E, c (algebraMap E (AlgebraicClosure E) x) =

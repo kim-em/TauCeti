@@ -10,26 +10,31 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Local.Duality.RightExact
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.EulerCharacteristic.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LongExact
 import TauCeti.RepresentationTheory.Homological.ContCohomology.NatCardComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity of the local Euler characteristic
 
-This file proves that the three-term local Euler characteristic `χ_F` is multiplicative in short
-exact sequences: if `0 → A → B → C → 0` is exact, then `χ_F(B) = χ_F(A) χ_F(C)`. Thus `χ_F`
-respects the relations defining the Grothendieck group of finite smooth discrete Galois
-representations, and by dévissage along a composition series the value of `χ_F` on any finite
-representation is the product of its values on the simple constituents. This is the reduction that
-underlies Tate's local Euler characteristic formula `χ_F(A) = [𝒪_F : #A · 𝒪_F]⁻¹`.
+This file proves that the three-term local Euler characteristic $`\chi_F` is multiplicative in short
+exact sequences: if $`0 \to A \to B \to C \to 0` is exact, then $`\chi_F(B) = \chi_F(A) \chi_F(C)`.
+Thus $`\chi_F` respects the relations defining the Grothendieck group of finite smooth discrete
+Galois representations, and by dévissage along a composition series the value of $`\chi_F` on any
+finite representation is the product of its values on the simple constituents. This is the reduction
+that underlies Tate's local Euler characteristic formula
+$`\chi_F(A) = [\mathcal{O}_F : \#A \cdot \mathcal{O}_F]^{-1}`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.localEulerCharacteristic_mul_of_exact`: multiplicativity in a short
-  exact sequence `0 → A → B → C → 0` with `B` finite and smooth discrete and `C` discrete.
+* {forward}`TauCeti.ClassFieldTheory.localEulerCharacteristic_mul_of_exact`: multiplicativity in a
+  short exact sequence $`0 \to A \to B \to C \to 0` with $`B` finite and smooth discrete and $`C`
+  discrete.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, Theorem 2.8.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (7.3.1).
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, Theorem 2.8.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (7.3.1).
 -/
 
 public noncomputable section
@@ -43,8 +48,9 @@ attribute [local instance] TopRep.distribMulAction
 variable {n : ℕ} {F : Type} [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F]
 
-/-- The cardinality identity of the nine-term long exact sequence `H⁰ → H¹ → H²` of a short exact
-sequence `0 → A → B → C → 0`, in terms of the continuous cohomology of `A`, `B` and `C`. -/
+/-- The cardinality identity of the nine-term long exact sequence $`H^0 \to H^1 \to H^2` of a short
+exact sequence $`0 \to A \to B \to C \to 0`, in terms of the continuous cohomology of {lean}`A`,
+{lean}`B` and {lean}`C`. -/
 private theorem natCard_continuousCohomology_identity_of_exact (hn : IsUnit (n : F))
     {A B C : GalRep n F} [Finite B.V] [Fact (IsSmoothDiscrete (ZMod n) B)]
     [DiscreteTopology A.V] [DiscreteTopology B.V] [DiscreteTopology C.V]
@@ -88,7 +94,7 @@ private theorem natCard_continuousCohomology_identity_of_exact (hn : IsUnit (n :
   exact hex.symm
 
 /-- Multiplicativity of the local Euler characteristic follows from the cardinality identity
-relating the continuous cohomology of `A`, `B` and `C`. -/
+relating the continuous cohomology of {lean}`A`, {lean}`B` and {lean}`C`. -/
 private theorem localEulerCharacteristic_mul_of_natCard_identity (hn : (n : F) ≠ 0)
     {A B C : GalRep n F} [Finite A.V] [Fact (IsSmoothDiscrete (ZMod n) A)] [Finite B.V]
     [Fact (IsSmoothDiscrete (ZMod n) B)] [Finite C.V] [Fact (IsSmoothDiscrete (ZMod n) C)]
@@ -122,13 +128,13 @@ private theorem localEulerCharacteristic_mul_of_natCard_identity (hn : (n : F) �
   ring_nf at hhex ⊢
   exact hhex
 
-/-- **Additivity of the local Euler characteristic.** If
-`0 → A → B → C → 0` is an exact sequence of representations with `B` finite and smooth discrete
-and `C` discrete, then `χ_F(B) = χ_F(A) χ_F(C)`. Finiteness of `A` and `C` and smoothness of `A`
-and `C` follow from the sequence (`TauCeti.IsSmoothDiscrete.of_injective`,
-`TauCeti.IsSmoothDiscrete.of_surjective`). Discreteness of `C` is assumed: the topology of `C` is
-part of its data, and a continuous surjection from a discrete module need not have discrete
-target. -/
+/-- *Additivity of the local Euler characteristic.* If $`0 \to A \to B \to C \to 0` is an exact
+sequence of representations with {lean}`B` finite and smooth discrete and {lean}`C` discrete, then
+$`\chi_F(B) = \chi_F(A) \chi_F(C)`. Finiteness of {lean}`A` and {lean}`C` and smoothness of
+{lean}`A` and {lean}`C` follow from the sequence ({name}`TauCeti.IsSmoothDiscrete.of_injective`,
+{name}`TauCeti.IsSmoothDiscrete.of_surjective`). Discreteness of {lean}`C` is assumed: the topology
+of {lean}`C` is part of its data, and a continuous surjection from a discrete module need not have
+discrete target. -/
 theorem localEulerCharacteristic_mul_of_exact (hn : IsUnit (n : F)) {A B C : GalRep n F}
     [Finite B.V] [Fact (IsSmoothDiscrete (ZMod n) B)] [DiscreteTopology C.V]
     (f : A ⟶ B) (g : B ⟶ C) (hf : Function.Injective f.hom)

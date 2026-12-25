@@ -8,113 +8,132 @@ module
 public import TauCeti.Algebra.Group.Subgroup.Map
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Refinement
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of a finite normal layer
 
-An element `g` of the ambient group carries a finite normal layer `V ◁ U` of a formation to the
-layer `gVg⁻¹ ◁ gUg⁻¹`. In field notation `g` is an automorphism of the big extension, and the
-conjugate layer is the layer `gK/gF` obtained by transporting `K/F` along it. This file builds
+An element $`g` of the ambient group carries a finite normal layer $`V \lhd U` of a formation to the
+layer $`gVg^{-1} \lhd gUg^{-1}`. In field notation $`g` is an automorphism of the big extension, and
+the conjugate layer is the layer $`gK/gF` obtained by transporting $`K/F` along it. This file builds
 that layer and the maps it induces, on the levels of the formation and on the cohomology of the
 layer.
 
-The conjugate subgroups are obtained by pulling `U` and `V` back along `x ↦ g⁻¹xg`, which is
-continuous, so the conjugate layer is again a layer of open subgroups
-(`NormalLayer.conjugate`). Conjugation is an action: it is trivial at `1` and composes
-(`NormalLayer.conjugate_one`, `NormalLayer.conjugate_conjugate`). Unlike a restriction or a
-refinement, conjugation moves *both* subgroups of the layer, so it changes neither the Galois
-group nor the coefficient module up to isomorphism: `NormalLayer.conjugateGalEquiv` identifies
-`U/V` with `gUg⁻¹/gVg⁻¹`, and the degree of the layer is unchanged
-(`NormalLayer.degree_conjugate`).
+The conjugate subgroups are obtained by pulling $`U` and $`V` back along $`x \mapsto g^{-1}xg`,
+which is continuous, so the conjugate layer is again a layer of open subgroups
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.conjugate)}`NormalLayer.conjugate`).
+Conjugation is an action: it is trivial at $`1` and composes
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.conjugate_one)}`NormalLayer.conjugate_one`,
+{forward (full := TauCeti.ClassFieldTheory.NormalLayer.conjugate_conjugate)}`NormalLayer.conjugate_conjugate`).
+Unlike a restriction or a refinement, conjugation moves _both_ subgroups of the layer, so it changes
+neither the Galois group nor the coefficient module up to isomorphism:
+{forward (full := TauCeti.ClassFieldTheory.NormalLayer.conjugateGalEquiv)}`NormalLayer.conjugateGalEquiv`
+identifies $`U/V` with $`gUg^{-1}/gVg^{-1}`, and the degree of the layer is unchanged
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.degree_conjugate)}`NormalLayer.degree_conjugate`).
 
-On the coefficient side the map is the action of `g` itself. If `x` is fixed by `U` then `g · x`
-is fixed by `gUg⁻¹`, so acting by `g` is an isomorphism `A^U ≃ A^{gUg⁻¹}` of levels
-(`Formation.levelConjEquiv`); applied to the top and ground subgroups of a layer this gives
-`NormalLayer.conjugateCoefficientEquiv` and `NormalLayer.conjugateGroundLevelEquiv`. The two
-isomorphisms intertwine: `g · (u · x) = (gug⁻¹) · (g · x)`. That single identity
-(`NormalLayer.conjugateCoefficientEquiv_rep_apply`) is what feeds both
+On the coefficient side the map is the action of $`g` itself. If $`x` is fixed by $`U` then
+$`g \cdot x` is fixed by $`gUg^{-1}`, so acting by $`g` is an isomorphism $`A^U \simeq A^{gUg^{-1}}`
+of levels
+({forward (full := TauCeti.ClassFieldTheory.Formation.levelConjEquiv)}`Formation.levelConjEquiv`);
+applied to the top and ground subgroups of a layer this gives
+{forward (full := TauCeti.ClassFieldTheory.NormalLayer.conjugateCoefficientEquiv)}`NormalLayer.conjugateCoefficientEquiv`
+and
+{forward (full := TauCeti.ClassFieldTheory.NormalLayer.conjugateGroundLevelEquiv)}`NormalLayer.conjugateGroundLevelEquiv`.
+The two isomorphisms intertwine: $`g \cdot (u \cdot x) = (gug^{-1}) \cdot (g \cdot x)`. That single
+identity
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.conjugateCoefficientEquiv_rep_apply)}`NormalLayer.conjugateCoefficientEquiv_rep_apply`)
+is what feeds both
 
-* `NormalLayer.conjugateCohomologyIso`, conjugation on ordinary group cohomology
-  `H^n(U/V, A^V) ≅ H^n(gUg⁻¹/gVg⁻¹, A^{gVg⁻¹})`, obtained from Mathlib's change-of-group
-  isomorphism; and
-* `NormalLayer.conjugateTateIso`, conjugation on the Tate groups in every integer degree,
-  obtained from Mathlib's `TateCohomology.mapIso`, the functoriality of Tate cohomology in a
-  compatible pair.
+* {forward (full := TauCeti.ClassFieldTheory.NormalLayer.conjugateCohomologyIso)}`NormalLayer.conjugateCohomologyIso`,
+  conjugation on ordinary group cohomology
+  $`H^n(U/V, A^V) \cong H^n(gUg^{-1}/gVg^{-1}, A^{gVg^{-1}})`, obtained from Mathlib's
+  change-of-group isomorphism; and
+* {forward (full := TauCeti.ClassFieldTheory.NormalLayer.conjugateTateIso)}`NormalLayer.conjugateTateIso`,
+  conjugation on the Tate groups in every integer degree, obtained from Mathlib's
+  {name}`TateCohomology.mapIso`, the functoriality of Tate cohomology in a compatible pair.
 
 Three compatibilities fix the direction of these maps and let conjugation be read on the norm
-quotient `A^U / N_{U/V}(A^V)`, the group the Artin map of a class formation lands in: in degree
-zero the cohomological map is the action of `g` on the ground level
-(`NormalLayer.groundLevelEquiv_conjugateCohomologyIso_zero_apply`), and conjugation carries the
-norm of a layer to the norm of the conjugate layer
-(`NormalLayer.norm_conjugateCoefficientEquiv`), hence its norm subgroup onto the norm subgroup
-there (`NormalLayer.map_normSubgroup_conjugateGroundLevelEquiv`). Finally,
-`NormalLayer.tateHZeroEquivNormQuotient_conjugateTateIso_apply` identifies degree-zero Tate
-conjugation with the resulting map on norm quotients.
+quotient $`A^U / N_{U/V}(A^V)`, the group the Artin map of a class formation lands in: in degree
+zero the cohomological map is the action of $`g` on the ground level
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.groundLevelEquiv_conjugateCohomologyIso_zero_apply)}`NormalLayer.groundLevelEquiv_conjugateCohomologyIso_zero_apply`),
+and conjugation carries the norm of a layer to the norm of the conjugate layer
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.norm_conjugateCoefficientEquiv)}`NormalLayer.norm_conjugateCoefficientEquiv`),
+hence its norm subgroup onto the norm subgroup there
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.map_normSubgroup_conjugateGroundLevelEquiv)}`NormalLayer.map_normSubgroup_conjugateGroundLevelEquiv`).
+Finally,
+{forward (full := TauCeti.ClassFieldTheory.NormalLayer.tateHZeroEquivNormQuotient_conjugateTateIso_apply)}`NormalLayer.tateHZeroEquivNormQuotient_conjugateTateIso_apply`
+identifies degree-zero Tate conjugation with the resulting map on norm quotients.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.NormalLayer.conjugate`: the conjugate layer `gVg⁻¹ ◁ gUg⁻¹`.
-* `TauCeti.ClassFieldTheory.NormalLayer.conjugateGalEquiv`: the induced isomorphism
-  `U/V ≃* gUg⁻¹/gVg⁻¹` of Galois groups.
-* `TauCeti.ClassFieldTheory.NormalLayer.conjugateGroundHom`: inverse conjugation `gUg⁻¹ → U`, as a
-  continuous homomorphism of ground subgroups.
-* `TauCeti.ClassFieldTheory.Formation.levelConjEquiv`: acting by `g` is an isomorphism
-  `A^U ≃ A^{gUg⁻¹}` of levels.
-* `TauCeti.ClassFieldTheory.NormalLayer.conjugateCoefficientEquiv` and
-  `TauCeti.ClassFieldTheory.NormalLayer.conjugateGroundLevelEquiv`: that isomorphism at the top
-  and at the ground subgroup of a layer.
-* `TauCeti.ClassFieldTheory.NormalLayer.conjugateCohomologyIso` and
-  `TauCeti.ClassFieldTheory.NormalLayer.conjugateTateIso`: conjugation on the ordinary and Tate
-  cohomology of a layer.
-* `TauCeti.ClassFieldTheory.NormalLayer.conjugateNormQuotientEquiv`: conjugation on the norm
-  quotient of a layer.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugate`: the conjugate layer
+  $`gVg^{-1} \lhd gUg^{-1}`.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateGalEquiv`: the induced isomorphism
+  $`U/V \simeq_{*} gUg^{-1}/gVg^{-1}` of Galois groups.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateGroundHom`: inverse conjugation
+  $`gUg^{-1} \to U`, as a continuous homomorphism of ground subgroups.
+* {forward}`TauCeti.ClassFieldTheory.Formation.levelConjEquiv`: acting by $`g` is an isomorphism
+  $`A^U \simeq A^{gUg^{-1}}` of levels.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateCoefficientEquiv` and
+  {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateGroundLevelEquiv`: that isomorphism at the
+  top and at the ground subgroup of a layer.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateCohomologyIso` and
+  {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateTateIso`: conjugation on the ordinary and
+  Tate cohomology of a layer.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateNormQuotientEquiv`: conjugation on the
+  norm quotient of a layer.
 
 ## Main statements
 
-* `TauCeti.ClassFieldTheory.NormalLayer.conjugate_one` and
-  `TauCeti.ClassFieldTheory.NormalLayer.conjugate_conjugate`: conjugation of layers is an action
-  of the ambient group.
-* `TauCeti.ClassFieldTheory.NormalLayer.conjugateCohomologyIso_one`,
-  `TauCeti.ClassFieldTheory.NormalLayer.conjugateCohomologyIso_trans_conjugateCohomologyIso`,
-  `TauCeti.ClassFieldTheory.NormalLayer.conjugateTateIso_one` and
-  `TauCeti.ClassFieldTheory.NormalLayer.conjugateTateIso_trans_conjugateTateIso`: the induced maps
-  on ordinary and Tate cohomology satisfy the same action laws, up to transport along
-  `conjugate_one` and `conjugate_conjugate`; the Galois-group and norm-quotient equivalences satisfy
-  matching transported laws, while the maps on ground subgroups, coefficient modules and ground
-  levels satisfy them on underlying elements.
-* `TauCeti.ClassFieldTheory.NormalLayer.degree_conjugate`: a conjugate layer has the same degree.
-* `TauCeti.ClassFieldTheory.NormalLayer.card_gal_conjugate`: its simp-normal form, on the orders of
-  the Galois groups.
-* `TauCeti.ClassFieldTheory.NormalLayer.conjugateCoefficientEquiv_rep_apply`: the isomorphisms of
-  Galois groups and of coefficient modules intertwine, restated as
-  `TauCeti.ClassFieldTheory.NormalLayer.isIntertwiningMap_conjugateCoefficientEquiv`.
-* `TauCeti.ClassFieldTheory.NormalLayer.groundLevelEquiv_conjugateCohomologyIso_zero_apply`: in
-  degree zero, conjugation of cohomology is the action of `g` on the ground level.
-* `TauCeti.ClassFieldTheory.NormalLayer.conjugateTateIso_hom_tateHIsoH_inv`: in positive degrees,
-  conjugation of Tate cohomology is conjugation of ordinary cohomology.
-* `TauCeti.ClassFieldTheory.NormalLayer.norm_conjugateCoefficientEquiv` and
-  `TauCeti.ClassFieldTheory.NormalLayer.map_normSubgroup_conjugateGroundLevelEquiv`: conjugation
-  commutes with the norm of a layer and carries its norm subgroup onto that of the conjugate
-  layer.
-* `TauCeti.ClassFieldTheory.NormalLayer.conjugateNormQuotientEquiv_mk`: conjugation on norm
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugate_one` and
+  {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugate_conjugate`: conjugation of layers is an
+  action of the ambient group.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateCohomologyIso_one`,
+  {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateCohomologyIso_trans_conjugateCohomologyIso`,
+  {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateTateIso_one` and
+  {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateTateIso_trans_conjugateTateIso`: the
+  induced maps on ordinary and Tate cohomology satisfy the same action laws, up to transport along
+  {forward (full := TauCeti.ClassFieldTheory.NormalLayer.conjugate_one)}`conjugate_one` and
+  {forward (full := TauCeti.ClassFieldTheory.NormalLayer.conjugate_conjugate)}`conjugate_conjugate`;
+  the Galois-group and norm-quotient equivalences satisfy matching transported laws, while the maps
+  on ground subgroups, coefficient modules and ground levels satisfy them on underlying elements.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.degree_conjugate`: a conjugate layer has the same
+  degree.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.card_gal_conjugate`: its simp-normal form, on the
+  orders of the Galois groups.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateCoefficientEquiv_rep_apply`: the
+  isomorphisms of Galois groups and of coefficient modules intertwine, restated as
+  {forward}`TauCeti.ClassFieldTheory.NormalLayer.isIntertwiningMap_conjugateCoefficientEquiv`.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.groundLevelEquiv_conjugateCohomologyIso_zero_apply`:
+  in degree zero, conjugation of cohomology is the action of $`g` on the ground level.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateTateIso_hom_tateHIsoH_inv`: in positive
+  degrees, conjugation of Tate cohomology is conjugation of ordinary cohomology.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.norm_conjugateCoefficientEquiv` and
+  {forward}`TauCeti.ClassFieldTheory.NormalLayer.map_normSubgroup_conjugateGroundLevelEquiv`:
+  conjugation commutes with the norm of a layer and carries its norm subgroup onto that of the
+  conjugate layer.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateNormQuotientEquiv_mk`: conjugation on norm
   quotients sends the class of a representative to the class of its conjugate.
-* `TauCeti.ClassFieldTheory.NormalLayer.tateHZeroEquivNormQuotient_conjugateTateIso_apply`:
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.tateHZeroEquivNormQuotient_conjugateTateIso_apply`:
   conjugation commutes with the canonical identification of degree-zero Tate cohomology with the
   norm quotient.
-* `TauCeti.ClassFieldTheory.LayerRefinement.conjugate` and
-  `TauCeti.ClassFieldTheory.LayerRefinement.cohomologyInfl_comp_conjugateCohomologyIso_hom`:
+* {forward}`TauCeti.ClassFieldTheory.LayerRefinement.conjugate` and
+  {forward}`TauCeti.ClassFieldTheory.LayerRefinement.cohomologyInfl_comp_conjugateCohomologyIso_hom`:
   conjugation carries refinements to refinements and commutes with inflation.
 
 ## Implementation notes
 
-`NormalLayer.conjugate` takes the *comap* of `x ↦ g⁻¹xg` rather than the image of `x ↦ gxg⁻¹`,
-so that membership in the conjugate subgroups is definitionally the membership condition
-`g⁻¹xg ∈ U` and needs no image lemma to use.
+{forward (full := TauCeti.ClassFieldTheory.NormalLayer.conjugate)}`NormalLayer.conjugate` takes the
+_comap_ of $`x \mapsto g^{-1}xg` rather than the image of $`x \mapsto gxg^{-1}`, so that membership
+in the conjugate subgroups is definitionally the membership condition $`g^{-1}xg \in U` and needs no
+image lemma to use.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §4.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, Chapter I, §5.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §4.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, Chapter I, §5.
 -/
 
 public noncomputable section
@@ -132,8 +151,9 @@ namespace Formation
 
 variable (F : Formation G)
 
-/-- **Conjugation carries a level into the level of the conjugate subgroup.** If `U'` is the
-conjugate `gUg⁻¹` then acting by `g` takes an element fixed by `U` to an element fixed by `U'`. -/
+/-- *Conjugation carries a level into the level of the conjugate subgroup.* If {lean}`U'` is the
+conjugate $`gUg^{-1}` then acting by {lean}`g` takes an element fixed by {lean}`U` to an element
+fixed by {lean}`U'`. -/
 theorem ρ_mem_level_conj (g : G) {U U' : OpenSubgroup G}
     (h : ∀ x : G, g * x * g⁻¹ ∈ U' → x ∈ U) {a : F.toRep.V} (ha : a ∈ F.level U) :
     F.toRep.ρ g a ∈ F.level U' := by
@@ -151,8 +171,8 @@ theorem ρ_mem_level_conj (g : G) {U U' : OpenSubgroup G}
       rw [← mul_apply_eq_comp, ← map_mul]
     _ = F.toRep.ρ g a := congrArg _ (F.mem_level.1 ha _ hw')
 
-/-- **Conjugation of levels:** acting by `g` is an isomorphism `A^U ≃ A^{gUg⁻¹}`. The hypothesis
-says that `U'` is the conjugate `gUg⁻¹`. -/
+/-- *Conjugation of levels:* acting by {lean}`g` is an isomorphism $`A^U \simeq A^{gUg^{-1}}`. The
+hypothesis says that {lean}`U'` is the conjugate $`gUg^{-1}`. -/
 def levelConjEquiv (g : G) {U U' : OpenSubgroup G}
     (h : ∀ x : G, g * x * g⁻¹ ∈ U' ↔ x ∈ U) : F.level U ≃ₗ[ℤ] F.level U' where
   toFun a := ⟨F.toRep.ρ g a, F.ρ_mem_level_conj g (fun x ↦ (h x).1) a.property⟩
@@ -168,22 +188,22 @@ def levelConjEquiv (g : G) {U U' : OpenSubgroup G}
 
 -- The `simp` lemmas below state their left-hand sides through `dsimp% only`, following #8315;
 -- see the implementation notes of `Formation/Basic.lean`.
-/-- `levelConjEquiv` acts by `g` on underlying elements. -/
+/-- {name}`levelConjEquiv` acts by {lean}`g` on underlying elements. -/
 @[simp]
 theorem levelConjEquiv_apply_coe (g : G) {U U' : OpenSubgroup G}
     (h : ∀ x : G, g * x * g⁻¹ ∈ U' ↔ x ∈ U) (a : F.level U) :
     (dsimp% only (F.levelConjEquiv g h a : F.toRep.V)) = F.toRep.ρ g a :=
   (rfl)
 
-/-- The inverse of `levelConjEquiv` acts by `g⁻¹` on underlying elements. -/
+/-- The inverse of {name}`levelConjEquiv` acts by $`g^{-1}` on underlying elements. -/
 @[simp]
 theorem levelConjEquiv_symm_apply_coe (g : G) {U U' : OpenSubgroup G}
     (h : ∀ x : G, g * x * g⁻¹ ∈ U' ↔ x ∈ U) (b : F.level U') :
     (dsimp% only ((F.levelConjEquiv g h).symm b : F.toRep.V)) = F.toRep.ρ g⁻¹ b :=
   (rfl)
 
-/-- Conjugating a level by `h` and then by `g` agrees on underlying elements with conjugating by
-`g * h`. -/
+/-- Conjugating a level by {lean}`h` and then by {lean}`g` agrees on underlying elements with
+conjugating by $`g \cdot h`. -/
 theorem levelConjEquiv_comp_apply_coe (g h : G)
     {U₁ U₂ U₃ U₄ : OpenSubgroup G}
     (hh : ∀ x : G, h * x * h⁻¹ ∈ U₂ ↔ x ∈ U₁)
@@ -198,9 +218,9 @@ namespace NormalLayer
 
 /-! ### The conjugate layer -/
 
-/-- The **conjugate layer** `gVg⁻¹ ◁ gUg⁻¹` of a finite normal layer `V ◁ U`. In field notation it
-is the layer `gK/gF` obtained by transporting `K/F` along the automorphism `g` of the big
-extension. -/
+/-- The *conjugate layer* $`gVg^{-1} \lhd gUg^{-1}` of a finite normal layer $`V \lhd U`. In field
+notation it is the layer $`gK/gF` obtained by transporting $`K/F` along the automorphism {lean}`g`
+of the big extension. -/
 def conjugate (L : NormalLayer G) (g : G) : NormalLayer G where
   ground := L.ground.comap ((MulAut.conj g).symm : G ≃* G)
     ((continuous_mul_const g).comp (continuous_const_mul g⁻¹))
@@ -235,33 +255,34 @@ theorem mem_ground_conjugate {x : G} : x ∈ (L.conjugate g).ground ↔ g⁻¹ *
 theorem mem_top_conjugate {x : G} : x ∈ (L.conjugate g).top ↔ g⁻¹ * x * g ∈ L.top :=
   (Iff.rfl)
 
-/-- **Conjugating by `1` does nothing.** -/
+/-- *Conjugating by $`1` does nothing.* -/
 @[simp]
 theorem conjugate_one : L.conjugate 1 = L := by
   ext x <;> simp
 
-/-- **Conjugation of layers composes**, so it is an action of the ambient group on the layers of
-a formation. The later conjugating element `g` occurs on the left in the product `g * h`. -/
+/-- *Conjugation of layers composes*, so it is an action of the ambient group on the layers of a
+formation. The later conjugating element {lean}`g` occurs on the left in the product $`g \cdot h`.
+-/
 @[simp]
 theorem conjugate_conjugate : (L.conjugate h).conjugate g = L.conjugate (g * h) := by
   ext x <;> simp [mul_assoc]
 
-/-- The conjugate `gug⁻¹` of an element of the ground subgroup lies in the ground subgroup of the
-conjugate layer, and only then. -/
+/-- The conjugate $`gug^{-1}` of an element of the ground subgroup lies in the ground subgroup of
+the conjugate layer, and only then. -/
 theorem conj_mem_ground_conjugate {x : G} :
     g * x * g⁻¹ ∈ (L.conjugate g).ground ↔ x ∈ L.ground := by
   rw [mem_ground_conjugate]
   simp [mul_assoc]
 
-/-- The conjugate `gvg⁻¹` of an element of the top subgroup lies in the top subgroup of the
+/-- The conjugate $`gvg^{-1}` of an element of the top subgroup lies in the top subgroup of the
 conjugate layer, and only then. -/
 theorem conj_mem_top_conjugate {x : G} :
     g * x * g⁻¹ ∈ (L.conjugate g).top ↔ x ∈ L.top := by
   rw [mem_top_conjugate]
   simp [mul_assoc]
 
-/-- The ground subgroup of the conjugate layer is the conjugate `gUg⁻¹` of the ground subgroup,
-read as the image of `U` under conjugation by `g`. -/
+/-- The ground subgroup of the conjugate layer is the conjugate $`gUg^{-1}` of the ground subgroup,
+read as the image of $`U` under conjugation by {lean}`g`. -/
 theorem toSubgroup_ground_conjugate :
     (L.conjugate g).ground.toSubgroup = L.ground.toSubgroup.map (MulAut.conj g).toMonoidHom := by
   ext x
@@ -271,41 +292,44 @@ theorem toSubgroup_ground_conjugate :
 
 /-! ### The Galois group of a conjugate layer -/
 
-/-- Conjugation by `g` as an isomorphism `U ≃* gUg⁻¹` of the ground subgroups of a layer and its
-conjugate. -/
+/-- Conjugation by {lean}`g` as an isomorphism $`U \simeq_{*} gUg^{-1}` of the ground subgroups of a
+layer and its conjugate. -/
 def conjugateGroundEquiv : L.ground ≃* (L.conjugate g).ground :=
   Subgroup.congrOfMapEq (MulAut.conj g) <| by
     exact Subgroup.map_equiv_eq_comap_symm (MulAut.conj g) _
 
-/-- On elements of `G`, the ground-subgroup equivalence is conjugation `u ↦ g * u * g⁻¹`. -/
+/-- On elements of {lean}`G`, the ground-subgroup equivalence is conjugation
+$`u \mapsto g \cdot u \cdot g^{-1}`. -/
 @[simp]
 theorem conjugateGroundEquiv_apply_coe (u : L.ground) :
     ((L.conjugateGroundEquiv g u : (L.conjugate g).ground) : G) = g * u * g⁻¹ :=
   (Subgroup.coe_congrOfMapEq_apply _ _ u).trans (MulAut.conj_apply g u)
 
-/-- On elements of `G`, the inverse ground-subgroup equivalence is conjugation `v ↦ g⁻¹ * v * g`. -/
+/-- On elements of {lean}`G`, the inverse ground-subgroup equivalence is conjugation
+$`v \mapsto g^{-1} \cdot v \cdot g`. -/
 @[simp]
 theorem conjugateGroundEquiv_symm_apply_coe (v : (L.conjugate g).ground) :
     (((L.conjugateGroundEquiv g).symm v : L.ground) : G) = g⁻¹ * v * g :=
   (Subgroup.coe_congrOfMapEq_symm_apply _ _ v).trans (MulAut.conj_symm_apply g v)
 
-/-- Inverse conjugation `v ↦ g⁻¹ v g`, the inverse ground-subgroup equivalence, as a continuous
-homomorphism from the ground subgroup `gUg⁻¹` of the conjugate layer to the ground subgroup `U` of
-the layer. -/
+/-- Inverse conjugation $`v \mapsto g^{-1} v g`, the inverse ground-subgroup equivalence, as a
+continuous homomorphism from the ground subgroup $`gUg^{-1}` of the conjugate layer to the ground
+subgroup $`U` of the layer. -/
 def conjugateGroundHom : (L.conjugate g).ground.toSubgroup →ₜ* L.ground.toSubgroup where
   toMonoidHom := (L.conjugateGroundEquiv g).symm.toMonoidHom
   continuous_toFun := Topology.IsInducing.subtypeVal.continuous_iff.2 <|
     ((continuous_mul_const g).comp ((continuous_const_mul g⁻¹).comp continuous_subtypeVal)).congr
       fun v => (L.conjugateGroundEquiv_symm_apply_coe g v).symm
 
-/-- On elements of `G`, the inverse-conjugation homomorphism is `v ↦ g⁻¹ * v * g`. -/
+/-- On elements of {lean}`G`, the inverse-conjugation homomorphism is
+$`v \mapsto g^{-1} \cdot v \cdot g`. -/
 @[simp]
 theorem conjugateGroundHom_apply_coe (v : (L.conjugate g).ground.toSubgroup) :
     (L.conjugateGroundHom g v : G) = g⁻¹ * v * g :=
   L.conjugateGroundEquiv_symm_apply_coe g v
 
 variable {M : Type} [AddMonoid M] [DistribMulAction G M] in
-/-- The action of `g` on `M` and inverse conjugation form a compatible pair. -/
+/-- The action of {lean}`g` on {lean}`M` and inverse conjugation form a compatible pair. -/
 theorem conjugateGroundHom_smul (v : (L.conjugate g).ground.toSubgroup) (m : M) :
     DistribSMul.toAddMonoidHom M g (L.conjugateGroundHom g v • m) =
       v • DistribSMul.toAddMonoidHom M g m := by
@@ -331,12 +355,13 @@ theorem map_relativeTop_conjugateGroundEquiv :
       (L.conjugateGroundEquiv g).apply_symm_apply v⟩
     simpa using (L.mem_top_conjugate g).1 (Subgroup.mem_subgroupOf.1 hv)
 
-/-- **Conjugation by `g` as an isomorphism `U/V ≃* gUg⁻¹/gVg⁻¹` of Galois groups.** -/
+/-- *Conjugation by {lean}`g` as an isomorphism $`U/V \simeq_{*} gUg^{-1}/gVg^{-1}` of Galois
+groups.* -/
 def conjugateGalEquiv : L.Gal ≃* (L.conjugate g).Gal :=
   QuotientGroup.congr _ _ (L.conjugateGroundEquiv g) (L.map_relativeTop_conjugateGroundEquiv g)
 
-/-- The Galois-group equivalence sends the class of a representative `u` to the class of its
-conjugate `g * u * g⁻¹`. -/
+/-- The Galois-group equivalence sends the class of a representative {lean}`u` to the class of its
+conjugate $`g \cdot u \cdot g^{-1}`. -/
 @[simp]
 theorem conjugateGalEquiv_mk (u : L.ground) :
     L.conjugateGalEquiv g (QuotientGroup.mk u) =
@@ -352,58 +377,59 @@ theorem conjugateGalEquiv_symm_mk (v : (L.conjugate g).ground) :
   apply (L.conjugateGalEquiv g).injective
   rw [MulEquiv.apply_symm_apply, conjugateGalEquiv_mk, MulEquiv.apply_symm_apply]
 
-/-- **A conjugate layer has a Galois group of the same order.** This is the simp-normal form of
-`degree_conjugate`: `simp` rewrites `degree` to `Fintype.card` of the Galois group via
-`degree_eq_natCard_gal`, and this lemma then identifies the two cardinalities. -/
+/-- *A conjugate layer has a Galois group of the same order.* This is the simp-normal form of
+{forward}`degree_conjugate`: {tactic}`simp` rewrites {name}`degree` to {name}`Fintype.card` of the
+Galois group via {name}`degree_eq_natCard_gal`, and this lemma then identifies the two
+cardinalities. -/
 @[simp]
 theorem card_gal_conjugate : Fintype.card (L.conjugate g).Gal = Fintype.card L.Gal :=
   Fintype.card_congr (L.conjugateGalEquiv g).symm.toEquiv
 
-/-- **A conjugate layer has the same degree.** Not `@[simp]`, since its left-hand side is not in
-simp-normal form; `simp` proves it through `card_gal_conjugate`. -/
+/-- *A conjugate layer has the same degree.* Not {attr}`@[simp]`, since its left-hand side is not in
+simp-normal form; {tactic}`simp` proves it through {name}`card_gal_conjugate`. -/
 theorem degree_conjugate : (L.conjugate g).degree = L.degree := by
   simp
 
 /-! ### Conjugation of the levels and the coefficient module of a layer -/
 
-/-- **Conjugation on the coefficient module of a layer:** acting by `g` is an isomorphism
-`A^V ≃ A^{gVg⁻¹}`. -/
+/-- *Conjugation on the coefficient module of a layer:* acting by {lean}`g` is an isomorphism
+$`A^V \simeq A^{gVg^{-1}}`. -/
 def conjugateCoefficientEquiv : F.level L.top ≃ₗ[ℤ] F.level (L.conjugate g).top :=
   F.levelConjEquiv g fun _ ↦ L.conj_mem_top_conjugate g
 
 -- The `simp` lemmas below state their left-hand sides through `dsimp% only`, following #8315;
 -- see the implementation notes of `Formation/Basic.lean`.
-/-- The coefficient equivalence acts by `g` on underlying elements. -/
+/-- The coefficient equivalence acts by {lean}`g` on underlying elements. -/
 @[simp]
 theorem conjugateCoefficientEquiv_apply_coe (x : F.level L.top) :
     (dsimp% only (L.conjugateCoefficientEquiv F g x : F.toRep.V)) = F.toRep.ρ g x :=
   (rfl)
 
-/-- The inverse coefficient equivalence acts by `g⁻¹` on underlying elements. -/
+/-- The inverse coefficient equivalence acts by $`g^{-1}` on underlying elements. -/
 @[simp]
 theorem conjugateCoefficientEquiv_symm_apply_coe (y : F.level (L.conjugate g).top) :
     (dsimp% only ((L.conjugateCoefficientEquiv F g).symm y : F.toRep.V)) = F.toRep.ρ g⁻¹ y :=
   F.levelConjEquiv_symm_apply_coe g _ y
 
-/-- **Conjugation on the ground level of a layer:** acting by `g` is an isomorphism
-`A^U ≃ A^{gUg⁻¹}`. This is the map the Artin map of a class formation is conjugated by. -/
+/-- *Conjugation on the ground level of a layer:* acting by {lean}`g` is an isomorphism
+$`A^U \simeq A^{gUg^{-1}}`. This is the map the Artin map of a class formation is conjugated by. -/
 def conjugateGroundLevelEquiv : F.level L.ground ≃ₗ[ℤ] F.level (L.conjugate g).ground :=
   F.levelConjEquiv g fun _ ↦ L.conj_mem_ground_conjugate g
 
-/-- The ground-level equivalence acts by `g` on underlying elements. -/
+/-- The ground-level equivalence acts by {lean}`g` on underlying elements. -/
 @[simp]
 theorem conjugateGroundLevelEquiv_apply_coe (x : F.level L.ground) :
     (dsimp% only (L.conjugateGroundLevelEquiv F g x : F.toRep.V)) = F.toRep.ρ g x :=
   (rfl)
 
-/-- The inverse ground-level equivalence acts by `g⁻¹` on underlying elements. -/
+/-- The inverse ground-level equivalence acts by $`g^{-1}` on underlying elements. -/
 @[simp]
 theorem conjugateGroundLevelEquiv_symm_apply_coe (y : F.level (L.conjugate g).ground) :
     (dsimp% only ((L.conjugateGroundLevelEquiv F g).symm y : F.toRep.V)) = F.toRep.ρ g⁻¹ y :=
   F.levelConjEquiv_symm_apply_coe g _ y
 
-/-- **The isomorphisms of Galois groups and of coefficient modules intertwine:**
-`g · (γ · x) = (gγg⁻¹) · (g · x)`. -/
+/-- *The isomorphisms of Galois groups and of coefficient modules intertwine:*
+$`g \cdot (\gamma \cdot x) = (g\gamma g^{-1}) \cdot (g \cdot x)`. -/
 theorem conjugateCoefficientEquiv_rep_apply (γ : L.Gal) (x : F.level L.top) :
     L.conjugateCoefficientEquiv F g ((L.rep F).ρ γ x) =
       ((L.conjugate g).rep F).ρ (L.conjugateGalEquiv g γ) (L.conjugateCoefficientEquiv F g x) := by
@@ -416,8 +442,8 @@ theorem conjugateCoefficientEquiv_rep_apply (γ : L.Gal) (x : F.level L.top) :
     congr 1
     group
 
-/-- Conjugation is a **compatible pair** of a group isomorphism and an isomorphism of coefficient
-modules, the datum Mathlib's `TateCohomology.mapIso` consumes. -/
+/-- Conjugation is a *compatible pair* of a group isomorphism and an isomorphism of coefficient
+modules, the datum Mathlib's {name}`TateCohomology.mapIso` consumes. -/
 theorem isIntertwiningMap_conjugateCoefficientEquiv :
     (L.rep F).ρ.IsIntertwiningMap
       (((L.conjugate g).rep F).ρ.comp
@@ -428,41 +454,42 @@ theorem isIntertwiningMap_conjugateCoefficientEquiv :
 
 /-! ### Conjugation of the cohomology of a layer -/
 
-/-- **Conjugation on the ordinary cohomology of a layer**, the isomorphism
+/-- *Conjugation on the ordinary cohomology of a layer*, the isomorphism
 
-`H^n(U/V, A^V) ≅ H^n(gUg⁻¹/gVg⁻¹, A^{gVg⁻¹})`
+$`H^n(U/V, A^V) \cong H^n(gUg^{-1}/gVg^{-1}, A^{gVg^{-1}})`
 
-induced by the isomorphism of Galois groups and the action of `g` on the coefficients. -/
+induced by the isomorphism of Galois groups and the action of {lean}`g` on the coefficients. -/
 def conjugateCohomologyIso (n : ℕ) : L.H F n ≅ (L.conjugate g).H F n :=
   groupCohomology.mapIso (L.conjugateGalEquiv g) (L.conjugateCoefficientEquiv F g)
     (fun γ ↦ LinearMap.ext fun x ↦ L.conjugateCoefficientEquiv_rep_apply F g γ x) n
 
-/-- Conjugation on ordinary cohomology is Mathlib's `groupCohomology.mapIso` of the isomorphism of
-Galois groups and the action of `g` on the coefficients. -/
+/-- Conjugation on ordinary cohomology is Mathlib's {name}`groupCohomology.mapIso` of the
+isomorphism of Galois groups and the action of {lean}`g` on the coefficients. -/
 theorem conjugateCohomologyIso_def (n : ℕ) :
     L.conjugateCohomologyIso F g n =
       groupCohomology.mapIso (L.conjugateGalEquiv g) (L.conjugateCoefficientEquiv F g)
         (fun γ ↦ LinearMap.ext fun x ↦ L.conjugateCoefficientEquiv_rep_apply F g γ x) n :=
   (rfl)
 
-/-- **Conjugation on the Tate cohomology of a layer**, in every integer degree. In the degrees
-where Mathlib compares Tate cohomology with ordinary cohomology or homology, it is the ordinary
-change-of-group map of that theory, by `TauCeti.TateCohomology.map_comp_isoGroupCohomology_hom`
-and `TauCeti.TateCohomology.map_comp_isoGroupHomology_hom`. -/
+/-- *Conjugation on the Tate cohomology of a layer*, in every integer degree. In the degrees where
+Mathlib compares Tate cohomology with ordinary cohomology or homology, it is the ordinary
+change-of-group map of that theory, by
+{name}`TauCeti.TateCohomology.map_comp_isoGroupCohomology_hom` and
+{name}`TauCeti.TateCohomology.map_comp_isoGroupHomology_hom`. -/
 def conjugateTateIso (r : ℤ) : L.TateH F r ≅ (L.conjugate g).TateH F r :=
   TateCohomology.mapIso (L.conjugateGalEquiv g) (L.conjugateCoefficientEquiv F g)
     (fun γ ↦ LinearMap.ext ((L.isIntertwiningMap_conjugateCoefficientEquiv F g).isIntertwining γ))
     r
 
 /-- Conjugation on Tate cohomology is the Tate map of the compatible pair
-`isIntertwiningMap_conjugateCoefficientEquiv`. -/
+{name}`isIntertwiningMap_conjugateCoefficientEquiv`. -/
 theorem conjugateTateIso_hom (r : ℤ) :
     (L.conjugateTateIso F g r).hom =
       TateCohomology.map _ (L.isIntertwiningMap_conjugateCoefficientEquiv F g).toRes r :=
   TauCeti.TateCohomology.mapIso_hom_eq_map_toRes _ r
 
-/-- **In positive degrees, conjugation of Tate cohomology is conjugation of ordinary
-cohomology**, through the identifications `tateHIsoH` of a layer and its conjugate. -/
+/-- *In positive degrees, conjugation of Tate cohomology is conjugation of ordinary
+cohomology*, through the identifications {name}`tateHIsoH` of a layer and its conjugate. -/
 theorem conjugateTateIso_hom_tateHIsoH_inv (n : ℕ) [NeZero n] (u : L.H F n) :
     (L.conjugateTateIso F g n).hom ((L.tateHIsoH F n).inv u) =
       ((L.conjugate g).tateHIsoH F n).inv ((L.conjugateCohomologyIso F g n).hom u) := by
@@ -488,10 +515,10 @@ theorem conjugateTateIso_hom_tateHIsoH_inv (n : ℕ) [NeZero n] (u : L.H F n) :
   ext x
   simp
 
-/-- **In degree zero, conjugation of cohomology is the action of `g` on the ground level.** Read
-through the identification of `H⁰(U/V, A^V)` with `A^U`, conjugating a class is applying `g` to
-the corresponding element of the ground level. This is what fixes the direction of
-`conjugateCohomologyIso`. -/
+/-- *In degree zero, conjugation of cohomology is the action of {lean}`g` on the ground level.* Read
+through the identification of $`H^0(U/V, A^V)` with $`A^U`, conjugating a class is applying
+{lean}`g` to the corresponding element of the ground level. This is what fixes the direction of
+{name}`conjugateCohomologyIso`. -/
 theorem groundLevelEquiv_conjugateCohomologyIso_zero_apply (x : L.H F 0) :
     (L.conjugate g).groundLevelEquiv F
         ((groupCohomology.H0Iso ((L.conjugate g).rep F)).hom.hom
@@ -506,8 +533,8 @@ theorem groundLevelEquiv_conjugateCohomologyIso_zero_apply (x : L.H F 0) :
 
 /-! ### Conjugation and the norm of a layer -/
 
-/-- **Conjugation commutes with the norm of a layer:** the isomorphism of Galois groups permutes
-the summands of `N_{U/V}`. -/
+/-- *Conjugation commutes with the norm of a layer:* the isomorphism of Galois groups permutes
+the summands of $`N_{U/V}`. -/
 theorem norm_conjugateCoefficientEquiv (x : F.level L.top) :
     (L.conjugate g).norm F (L.conjugateCoefficientEquiv F g x) =
       L.conjugateGroundLevelEquiv F g (L.norm F x) := by
@@ -535,8 +562,8 @@ theorem norm_conjugateCoefficientEquiv (x : F.level L.top) :
         F.level (L.conjugate g).ground) : F.toRep.V) :=
       (L.conjugateGroundLevelEquiv_apply_coe F g _).symm
 
-/-- **Conjugation carries the norm subgroup of a layer onto the norm subgroup of the conjugate
-layer**, so it descends to an isomorphism of the norm quotients the Artin map of a class
+/-- *Conjugation carries the norm subgroup of a layer onto the norm subgroup of the conjugate
+layer*, so it descends to an isomorphism of the norm quotients the Artin map of a class
 formation is read on. -/
 theorem map_normSubgroup_conjugateGroundLevelEquiv :
     (L.normSubgroup F).map (L.conjugateGroundLevelEquiv F g).toLinearMap =
@@ -551,7 +578,7 @@ theorem map_normSubgroup_conjugateGroundLevelEquiv :
     rw [LinearEquiv.coe_toLinearMap, ← L.norm_conjugateCoefficientEquiv F g,
       LinearEquiv.apply_symm_apply]
 
-/-- **Conjugation on the norm quotient:** acting by `g` on the ground level descends through the
+/-- *Conjugation on the norm quotient:* acting by {lean}`g` on the ground level descends through the
 norm subgroups of a layer and its conjugate. -/
 def conjugateNormQuotientEquiv : L.NormQuotient F ≃+ (L.conjugate g).NormQuotient F :=
   (Submodule.Quotient.equiv _ _ (L.conjugateGroundLevelEquiv F g)
@@ -592,14 +619,15 @@ theorem tateHZeroEquivNormQuotient_conjugateTateIso_apply (x : L.TateH F 0) :
     simpa only [LinearEquiv.coe_toLinearMap] using
       L.conjugateCoefficientEquiv_apply_coe F g (y : F.level L.top)
 
-/-! ### Conjugation by `1` and by a product
+/-! ### Conjugation by $`1` and by a product
 
-`conjugate_one` and `conjugate_conjugate` make conjugation an action on layers. The maps it
-induces satisfy the matching laws. On subgroups and levels these are stated on underlying elements,
-where no transport is needed; on cohomology they are stated up to the `eqToIso` along those two
-equalities of layers. -/
+{forward}`conjugate_one` and {forward}`conjugate_conjugate` make conjugation an action on layers.
+The maps it induces satisfy the matching laws. On subgroups and levels these are stated on
+underlying elements, where no transport is needed; on cohomology they are stated up to the
+{name}`eqToIso` along those two equalities of layers. -/
 
-/-- Conjugating the ground subgroup by `h` and then by `g` is conjugating it by `g * h`. -/
+/-- Conjugating the ground subgroup by {lean}`h` and then by {lean}`g` is conjugating it by
+$`g \cdot h`. -/
 theorem conjugateGroundEquiv_conjugateGroundEquiv_apply_coe (u : L.ground) :
     (((L.conjugate h).conjugateGroundEquiv g (L.conjugateGroundEquiv h u) :
         ((L.conjugate h).conjugate g).ground) : G) =
@@ -607,14 +635,15 @@ theorem conjugateGroundEquiv_conjugateGroundEquiv_apply_coe (u : L.ground) :
   simp only [conjugateGroundEquiv_apply_coe]
   group
 
-/-- Conjugating the coefficient module of a layer by `h` and then by `g` is conjugating it by
-`g * h`. -/
+/-- Conjugating the coefficient module of a layer by {lean}`h` and then by {lean}`g` is conjugating
+it by $`g \cdot h`. -/
 theorem conjugateCoefficientEquiv_conjugateCoefficientEquiv_apply_coe (x : F.level L.top) :
     (((L.conjugate h).conjugateCoefficientEquiv F g (L.conjugateCoefficientEquiv F h x) :
         F.level ((L.conjugate h).conjugate g).top) : F.toRep.V) =
       (L.conjugateCoefficientEquiv F (g * h) x : F.level (L.conjugate (g * h)).top) := by simp
 
-/-- Conjugating the ground level of a layer by `h` and then by `g` is conjugating it by `g * h`. -/
+/-- Conjugating the ground level of a layer by {lean}`h` and then by {lean}`g` is conjugating it by
+$`g \cdot h`. -/
 theorem conjugateGroundLevelEquiv_conjugateGroundLevelEquiv_apply_coe (x : F.level L.ground) :
     (((L.conjugate h).conjugateGroundLevelEquiv F g (L.conjugateGroundLevelEquiv F h x) :
         F.level ((L.conjugate h).conjugate g).ground) : F.toRep.V) =
@@ -634,8 +663,8 @@ private theorem conjugateGalEquiv_trans_cast_eq {L' : NormalLayer G}
     rw [MulEquiv.trans_apply, conjugateGalEquiv_mk]
     exact (he u _ (L.conjugateGroundEquiv_apply_coe g u)).symm
 
-/-- **Conjugation by `1` is the identity on the Galois group**, after transporting along
-`conjugate_one`. -/
+/-- *Conjugation by $`1` is the identity on the Galois group*, after transporting along
+{name}`conjugate_one`. -/
 theorem conjugateGalEquiv_one :
     (L.conjugateGalEquiv 1).trans
         (MulEquiv.cast (M := fun K : NormalLayer G => K.Gal) L.conjugate_one) =
@@ -644,8 +673,8 @@ theorem conjugateGalEquiv_one :
   intro u v huv
   exact congrArg QuotientGroup.mk (Subtype.ext (by simpa using huv.symm))
 
-/-- **Conjugation composes on the Galois group**: conjugating by `h` and then by `g` is
-conjugating by `g * h`, up to transport along `conjugate_conjugate`. -/
+/-- *Conjugation composes on the Galois group*: conjugating by {lean}`h` and then by {lean}`g` is
+conjugating by $`g \cdot h`, up to transport along {name}`conjugate_conjugate`. -/
 theorem conjugateGalEquiv_trans_conjugateGalEquiv :
     (L.conjugateGalEquiv h).trans ((L.conjugate h).conjugateGalEquiv g) =
       (L.conjugateGalEquiv (g * h)).trans
@@ -674,8 +703,8 @@ private theorem conjugateNormQuotientEquiv_trans_cast_eq {L' : NormalLayer G}
     rw [AddEquiv.trans_apply, conjugateNormQuotientEquiv_mk]
     exact (he x _ (L.conjugateGroundLevelEquiv_apply_coe F g x)).symm
 
-/-- **Conjugation by `1` is the identity on the norm quotient**, after transporting along
-`conjugate_one`. -/
+/-- *Conjugation by $`1` is the identity on the norm quotient*, after transporting along
+{name}`conjugate_one`. -/
 theorem conjugateNormQuotientEquiv_one :
     (L.conjugateNormQuotientEquiv F 1).trans
         (AddEquiv.cast (M := fun K : NormalLayer G => K.NormQuotient F) L.conjugate_one) =
@@ -686,8 +715,8 @@ theorem conjugateNormQuotientEquiv_one :
   congr 1
   exact Subtype.ext (by simpa using hy.symm)
 
-/-- **Conjugation composes on the norm quotient**: conjugating by `h` and then by `g` is
-conjugating by `g * h`, up to transport along `conjugate_conjugate`. -/
+/-- *Conjugation composes on the norm quotient*: conjugating by {lean}`h` and then by {lean}`g` is
+conjugating by $`g \cdot h`, up to transport along {name}`conjugate_conjugate`. -/
 theorem conjugateNormQuotientEquiv_trans_conjugateNormQuotientEquiv :
     (L.conjugateNormQuotientEquiv F h).trans
         ((L.conjugate h).conjugateNormQuotientEquiv F g) =
@@ -704,9 +733,9 @@ theorem conjugateNormQuotientEquiv_trans_conjugateNormQuotientEquiv :
     (L.conjugateGroundLevelEquiv_conjugateGroundLevelEquiv_apply_coe F g h x).trans
       ((L.conjugateGroundLevelEquiv_apply_coe F (g * h) x).trans hy.symm)
 
-/-- Any change-of-group map on ordinary cohomology whose group part inverts conjugation by `g` on
-representatives and whose coefficient part acts by `g` is `conjugateCohomologyIso`, up to the
-transport along an equality of layers. -/
+/-- Any change-of-group map on ordinary cohomology whose group part inverts conjugation by {lean}`g`
+on representatives and whose coefficient part acts by {lean}`g` is {name}`conjugateCohomologyIso`,
+up to the transport along an equality of layers. -/
 private theorem groupCohomologyMap_eq_conjugateCohomologyIso_hom {L' : NormalLayer G}
     (hL : L.conjugate g = L') (f : L'.Gal →* L.Gal) (φ : Rep.res f (L.rep F) ⟶ L'.rep F)
     (hf : ∀ (u : L.ground) (v : L'.ground), (v : G) = g * u * g⁻¹ →
@@ -725,8 +754,8 @@ private theorem groupCohomologyMap_eq_conjugateCohomologyIso_hom {L' : NormalLay
           (L.conjugateGalEquiv_symm_mk g v).symm
   · exact LinearMap.ext fun x ↦ Subtype.ext (hφ x)
 
-/-- **Conjugation by `1` is the identity on ordinary cohomology**, up to the transport along
-`conjugate_one`. -/
+/-- *Conjugation by $`1` is the identity on ordinary cohomology*, up to the transport along
+{name}`conjugate_one`. -/
 theorem conjugateCohomologyIso_one (n : ℕ) :
     L.conjugateCohomologyIso F 1 n = eqToIso (by rw [conjugate_one]) := by
   refine Iso.ext ?_
@@ -737,8 +766,8 @@ theorem conjugateCohomologyIso_one (n : ℕ) :
   simpa using (comp_eqToHom_iff _ _ _).1
     ((groupCohomology.map_id (B := L.rep F) n).symm.trans key).symm
 
-/-- **Conjugation composes on ordinary cohomology**: conjugating by `h` and then by `g` is
-conjugating by `g * h`, up to the transport along `conjugate_conjugate`. -/
+/-- *Conjugation composes on ordinary cohomology*: conjugating by {lean}`h` and then by {lean}`g` is
+conjugating by $`g \cdot h`, up to the transport along {name}`conjugate_conjugate`. -/
 theorem conjugateCohomologyIso_trans_conjugateCohomologyIso (n : ℕ) :
     L.conjugateCohomologyIso F h n ≪≫ (L.conjugate h).conjugateCohomologyIso F g n =
       L.conjugateCohomologyIso F (g * h) n ≪≫ eqToIso (by rw [conjugate_conjugate]) := by
@@ -754,9 +783,10 @@ theorem conjugateCohomologyIso_trans_conjugateCohomologyIso (n : ℕ) :
       rw [huv, conjugateGroundEquiv_conjugateGroundEquiv_apply_coe, conjugateGroundEquiv_apply_coe]
   · simp
 
-/-- Any Tate map of a morphism `L.rep F ⟶ Res(e)(L'.rep F)` whose group part `e` is conjugation by
-`g` on representatives and whose coefficient part acts by `g` is `conjugateTateIso`, up to the
-transport along an equality of layers. -/
+/-- Any Tate map of a morphism
+$`\operatorname{rep}_F(L) \longrightarrow \operatorname{Res}(e)(\operatorname{rep}_F(L'))` whose
+group part {lean}`e` is conjugation by {lean}`g` on representatives and whose coefficient part acts
+by {lean}`g` is {name}`conjugateTateIso`, up to the transport along an equality of layers. -/
 private theorem tateCohomologyMap_eq_conjugateTateIso_hom {L' : NormalLayer G}
     (hL : L.conjugate g = L') {e : L.Gal ≃* L'.Gal}
     (φ : L.rep F ⟶ Rep.res (e : L.Gal →* L'.Gal) (L'.rep F))
@@ -775,8 +805,8 @@ private theorem tateCohomologyMap_eq_conjugateTateIso_hom {L' : NormalLayer G}
   · rw [IsIntertwiningMap.toRes_hom_toLinearMap]
     exact LinearMap.ext fun x ↦ Subtype.ext (hφ x)
 
-/-- **Conjugation by `1` is the identity on Tate cohomology**, up to the transport along
-`conjugate_one`. -/
+/-- *Conjugation by $`1` is the identity on Tate cohomology*, up to the transport along
+{name}`conjugate_one`. -/
 theorem conjugateTateIso_one (r : ℤ) :
     L.conjugateTateIso F 1 r = eqToIso (by rw [conjugate_one]) := by
   refine Iso.ext ?_
@@ -790,8 +820,8 @@ theorem conjugateTateIso_one (r : ℤ) :
   rw [TateCohomology.map_id] at key
   simpa using (comp_eqToHom_iff _ _ _).1 key.symm
 
-/-- **Conjugation composes on Tate cohomology**: conjugating by `h` and then by `g` is conjugating
-by `g * h`, up to the transport along `conjugate_conjugate`. -/
+/-- *Conjugation composes on Tate cohomology*: conjugating by {lean}`h` and then by {lean}`g` is
+conjugating by $`g \cdot h`, up to the transport along {name}`conjugate_conjugate`. -/
 theorem conjugateTateIso_trans_conjugateTateIso (r : ℤ) :
     L.conjugateTateIso F h r ≪≫ (L.conjugate h).conjugateTateIso F g r =
       L.conjugateTateIso F (g * h) r ≪≫ eqToIso (by rw [conjugate_conjugate]) := by
@@ -819,14 +849,14 @@ namespace LayerRefinement
 
 variable {old new : NormalLayer G}
 
-/-- **Conjugation carries refinements to refinements**: if `L/F` refines `K/F`, then `gL/gF`
-refines `gK/gF`. -/
+/-- *Conjugation carries refinements to refinements*: if $`L/F` refines $`K/F`, then $`gL/gF`
+refines $`gK/gF`. -/
 theorem conjugate (T : LayerRefinement old new) (g : G) :
     LayerRefinement (old.conjugate g) (new.conjugate g) :=
   ⟨by ext x; simp [T.same_ground], fun _ hx ↦ T.top_le hx⟩
 
-/-- **Conjugation commutes with inflation**: inflating from `K/F` to `L/F` and then conjugating by
-`g` is conjugating by `g` and then inflating from `gK/gF` to `gL/gF`. -/
+/-- *Conjugation commutes with inflation*: inflating from $`K/F` to $`L/F` and then conjugating by
+{lean}`g` is conjugating by {lean}`g` and then inflating from $`gK/gF` to $`gL/gF`. -/
 @[reassoc, elementwise]
 theorem cohomologyInfl_comp_conjugateCohomologyIso_hom (T : LayerRefinement old new)
     (F : Formation G) (g : G) (n : ℕ) :

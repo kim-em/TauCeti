@@ -14,49 +14,66 @@ import TauCeti.NumberTheory.Multiquadratic.ResidueDegree
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Subfields
 import TauCeti.NumberTheory.NumberField.Frobenius
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Global Artin symbols in `ℚ(√5)` and in the fifth cyclotomic field
+# Global Artin symbols in $`\mathbb{Q}(\sqrt{5})` and in the fifth cyclotomic field
 
-The quadratic subfield of `ℚ(ζ₅)` is `ℚ(√5)`. This file computes the global Artin symbols of
-primes in both fields and checks that they are compatible under restriction.
+The quadratic subfield of $`\mathbb{Q}(\zeta_5)` is $`\mathbb{Q}(\sqrt{5})`. This file computes the
+global Artin symbols of primes in both fields and checks that they are compatible under restriction.
 
-For `ℚ(√5)`, given by a generator `s` with `s² = 5`, the global Artin symbol of a prime `ℓ ≠ 5`
-fixes `s` when `ℓ ≡ ±1 (mod 5)` and negates it when `ℓ ≡ ±2 (mod 5)`
-(`globalArtinMap_Qsqrt5_prime_apply`, `globalArtinMap_Qsqrt5_prime`). In particular it is trivial
-exactly at the primes `ℓ ≡ ±1 (mod 5)` (`globalArtinMap_Qsqrt5_prime_eq_zero_iff`). The symbol is
-an arithmetic Frobenius by `globalArtinMap_isArithFrobAt`. At an odd prime, a Frobenius
-multiplies `s` by the Legendre symbol `(5/ℓ)`, and quadratic reciprocity turns `(5/ℓ) = 1` into
-`ℓ ≡ ±1 (mod 5)`. At `ℓ = 2` it negates `s`, since `5 ≡ 5 (mod 8)`. The prime `2` is unramified
-because `5 ≡ 1 (mod 4)`.
+For $`\mathbb{Q}(\sqrt{5})`, given by a generator $`s` with $`s^2 = 5`, the global Artin symbol of a
+prime $`\mathcal{l} \ne 5` fixes $`s` when $`\mathcal{l} \equiv \pm1 (\operatorname{mod}(5))` and
+negates it when $`\mathcal{l} \equiv \pm2 (\operatorname{mod}(5))`
+({forward (full := TauCeti.ClassFieldTheory.globalArtinMap_Qsqrt5_prime_apply)}`globalArtinMap_Qsqrt5_prime_apply`,
+{forward (full := TauCeti.ClassFieldTheory.globalArtinMap_Qsqrt5_prime)}`globalArtinMap_Qsqrt5_prime`).
+In particular it is trivial exactly at the primes $`\mathcal{l} \equiv \pm1 (\operatorname{mod}(5))`
+({forward (full := TauCeti.ClassFieldTheory.globalArtinMap_Qsqrt5_prime_eq_zero_iff)}`globalArtinMap_Qsqrt5_prime_eq_zero_iff`).
+The symbol is an arithmetic Frobenius by
+{name (full := TauCeti.ClassFieldTheory.globalArtinMap_isArithFrobAt)}`globalArtinMap_isArithFrobAt`.
+At an odd prime, a Frobenius multiplies $`s` by the Legendre symbol $`(5/\mathcal{l})`, and
+quadratic reciprocity turns $`(5/\mathcal{l}) = 1` into
+$`\mathcal{l} \equiv \pm1 (\operatorname{mod}(5))`. At $`\mathcal{l} = 2` it negates $`s`, since
+$`5 \equiv 5 (\operatorname{mod}(8))`. The prime $`2` is unramified because
+$`5 \equiv 1 (\operatorname{mod}(4))`.
 
-For `ℚ(ζ₅)`, the symbol of `ℓ ≠ 5` is the automorphism with cyclotomic coordinate `ℓ mod 5`
-(`galEquivZMod_globalArtinMap_prime`). It fixes the quadratic subfield exactly when `ℓ` is a
-square modulo `5`, that is, when `ℓ ≡ ±1 (mod 5)` (`globalArtinMap_zeta5_restrict_Qsqrt5`). The
-proof is group-theoretic. The quadratic subfield is fixed by a subgroup of index two in the cyclic
-group `Gal(ℚ(ζ₅)/ℚ) ≃ (ℤ/5ℤ)ˣ` of order four, and that subgroup consists of the squares.
+For $`\mathbb{Q}(\zeta_5)`, the symbol of $`\mathcal{l} \ne 5` is the automorphism with cyclotomic
+coordinate $`\ell \bmod 5`
+({name (full := TauCeti.ClassFieldTheory.galEquivZMod_globalArtinMap_prime)}`galEquivZMod_globalArtinMap_prime`).
+It fixes the quadratic subfield exactly when $`\mathcal{l}` is a square modulo $`5`, that is, when
+$`\mathcal{l} \equiv \pm1 (\operatorname{mod}(5))`
+({forward (full := TauCeti.ClassFieldTheory.globalArtinMap_zeta5_restrict_Qsqrt5)}`globalArtinMap_zeta5_restrict_Qsqrt5`).
+The proof is group-theoretic. The quadratic subfield is fixed by a subgroup of index two in the
+cyclic group $`\operatorname{Gal}(\mathbb{Q}(\zeta_5)/\mathbb{Q}) \simeq (\mathbb{Z}/5\mathbb{Z})^x`
+of order four, and that subgroup consists of the squares.
 
 The two computations give the same answer. This is the compatibility of the global Artin map with
 restriction to a subfield. A geometric normalization would give the same answers here, since the
-symbol in `ℚ(√5)` is an involution and squares in `(ℤ/5ℤ)ˣ` are closed under inversion. The
-non-involutive check is `globalArtinMap_zeta5_two`.
+symbol in $`\mathbb{Q}(\sqrt{5})` is an involution and squares in $`(\mathbb{Z}/5\mathbb{Z})^x` are
+closed under inversion. The non-involutive check is
+{name (full := TauCeti.ClassFieldTheory.globalArtinMap_zeta5_two)}`globalArtinMap_zeta5_two`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.globalArtinMap_Qsqrt5_prime`: the Artin symbol of `ℓ ≠ 5` in
-  `ℚ(√5)` is trivial if `ℓ ≡ ±1 (mod 5)` and negates `√5` if `ℓ ≡ ±2 (mod 5)`.
-* `TauCeti.ClassFieldTheory.globalArtinMap_Qsqrt5_prime_apply`: the action of the Artin symbol of
-  `ℓ ≠ 5` on `√5`.
-* `TauCeti.ClassFieldTheory.globalArtinMap_Qsqrt5_prime_eq_zero_iff`: the Artin symbol of `ℓ ≠ 5`
-  in `ℚ(√5)` is trivial exactly when `ℓ ≡ ±1 (mod 5)`.
-* `TauCeti.ClassFieldTheory.globalArtinMap_zeta5_restrict_Qsqrt5`: an automorphism representing
-  the Artin symbol of `ℓ ≠ 5` in `ℚ(ζ₅)` fixes the quadratic subfield exactly when
-  `ℓ ≡ ±1 (mod 5)`.
+* {forward}`TauCeti.ClassFieldTheory.globalArtinMap_Qsqrt5_prime`: the Artin symbol of
+  $`\mathcal{l} \ne 5` in $`\mathbb{Q}(\sqrt{5})` is trivial if
+  $`\mathcal{l} \equiv \pm1 (\operatorname{mod}(5))` and negates $`\sqrt{5}` if
+  $`\mathcal{l} \equiv \pm2 (\operatorname{mod}(5))`.
+* {forward}`TauCeti.ClassFieldTheory.globalArtinMap_Qsqrt5_prime_apply`: the action of the Artin
+  symbol of $`\mathcal{l} \ne 5` on $`\sqrt{5}`.
+* {forward}`TauCeti.ClassFieldTheory.globalArtinMap_Qsqrt5_prime_eq_zero_iff`: the Artin symbol of
+  $`\mathcal{l} \ne 5` in $`\mathbb{Q}(\sqrt{5})` is trivial exactly when
+  $`\mathcal{l} \equiv \pm1 (\operatorname{mod}(5))`.
+* {forward}`TauCeti.ClassFieldTheory.globalArtinMap_zeta5_restrict_Qsqrt5`: an automorphism
+  representing the Artin symbol of $`\mathcal{l} \ne 5` in $`\mathbb{Q}(\zeta_5)` fixes the
+  quadratic subfield exactly when $`\mathcal{l} \equiv \pm1 (\operatorname{mod}(5))`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V, §3, and Chapter VII, Example 8.2.
-* D. A. Cox, *Primes of the Form x² + ny²*, §5.A.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V, §3, and Chapter VII, Example 8.2.
+* D. A. Cox, _Primes of the Form x² + ny²_, §5.A.
 -/
 
 public noncomputable section
@@ -70,8 +87,9 @@ section Sqrt5
 
 variable {E : Type} [Field E] [NumberField E] [IsGalois ℚ E] {s : E}
 
-/-- An automorphism representing the Artin symbol of a prime `ℓ ≠ 5` in `ℚ(√5)` fixes `√5`
-exactly when `ℓ ≡ ±1 (mod 5)`. -/
+/-- An automorphism representing the Artin symbol of a prime $`\mathcal{l} \ne 5` in
+$`\mathbb{Q}(\sqrt{5})` fixes $`\sqrt{5}` exactly when
+$`\mathcal{l} \equiv \pm1 (\operatorname{mod}(5))`. -/
 private lemma globalArtinMap_Qsqrt5_prime_apply_eq_self_iff (ι : E →ₐ[ℚ] SeparableClosure ℚ)
     (hs : s ^ 2 = 5) (hgen : IntermediateField.adjoin ℚ {s} = ⊤) (v : HeightOneSpectrum (𝓞 ℚ))
     (hv : (5 : 𝓞 ℚ) ∉ v.asIdeal) {σ : E ≃ₐ[ℚ] E}
@@ -107,8 +125,9 @@ private lemma globalArtinMap_Qsqrt5_prime_apply_eq_self_iff (ι : E →ₐ[ℚ] 
     rw [NumberField.isArithFrobAt_apply_sqrt_eq_self_iff hodd hp5 (hr ()) Q hF,
       legendreSym_five_eq_one_iff hodd]
 
-/-- **The global Artin symbol in `ℚ(√5)`.** Let `s` generate `E` over `ℚ` with `s² = 5`. Any
-automorphism representing the Artin symbol of a prime `ℓ ≠ 5` fixes `s` if `ℓ ≡ ±1 (mod 5)`, and
+/-- *The global Artin symbol in $`\mathbb{Q}(\sqrt{5})`.* Let {lean}`s` generate {lean}`E` over
+$`\mathbb{Q}` with $`s^2 = 5`. Any automorphism representing the Artin symbol of a prime
+$`\mathcal{l} \ne 5` fixes {lean}`s` if $`\mathcal{l} \equiv \pm1 (\operatorname{mod}(5))`, and
 negates it otherwise. -/
 theorem globalArtinMap_Qsqrt5_prime_apply (ι : E →ₐ[ℚ] SeparableClosure ℚ) (hs : s ^ 2 = 5)
     (hgen : IntermediateField.adjoin ℚ {s} = ⊤) (v : HeightOneSpectrum (𝓞 ℚ))
@@ -122,9 +141,10 @@ theorem globalArtinMap_Qsqrt5_prime_apply (ι : E →ₐ[ℚ] SeparableClosure �
   · exact (σ.apply_eq_or_eq_neg_of_sq_eq (c := (5 : ℚ)) (by rw [hs, map_ofNat])).resolve_left
       (mt h.mp hc)
 
-/-- **The global Artin symbol in `ℚ(√5)`.** Let `s` generate `E` over `ℚ` with `s² = 5`. Any
-automorphism representing the Artin symbol of a prime `ℓ ≠ 5` is the identity if
-`ℓ ≡ ±1 (mod 5)`, and negates `s` if `ℓ ≡ ±2 (mod 5)`. -/
+/-- *The global Artin symbol in $`\mathbb{Q}(\sqrt{5})`.* Let {lean}`s` generate {lean}`E` over
+$`\mathbb{Q}` with $`s^2 = 5`. Any automorphism representing the Artin symbol of a prime
+$`\mathcal{l} \ne 5` is the identity if $`\mathcal{l} \equiv \pm1 (\operatorname{mod}(5))`, and
+negates {lean}`s` if $`\mathcal{l} \equiv \pm2 (\operatorname{mod}(5))`. -/
 theorem globalArtinMap_Qsqrt5_prime (ι : E →ₐ[ℚ] SeparableClosure ℚ) (hs : s ^ 2 = 5)
     (hgen : IntermediateField.adjoin ℚ {s} = ⊤) (v : HeightOneSpectrum (𝓞 ℚ))
     (hv : (5 : 𝓞 ℚ) ∉ v.asIdeal) {σ : E ≃ₐ[ℚ] E}
@@ -139,8 +159,8 @@ theorem globalArtinMap_Qsqrt5_prime (ι : E →ₐ[ℚ] SeparableClosure ℚ) (h
       Set.mem_singleton_iff.mp hx ▸ h
   · rwa [ite_eq_right (by omega)] at h
 
-/-- The global Artin symbol of a prime `ℓ ≠ 5` in `ℚ(√5)` is trivial exactly when
-`ℓ ≡ ±1 (mod 5)`. -/
+/-- The global Artin symbol of a prime $`\mathcal{l} \ne 5` in $`\mathbb{Q}(\sqrt{5})` is trivial
+exactly when $`\mathcal{l} \equiv \pm1 (\operatorname{mod}(5))`. -/
 theorem globalArtinMap_Qsqrt5_prime_eq_zero_iff (ι : E →ₐ[ℚ] SeparableClosure ℚ)
     (hs : s ^ 2 = 5) (hgen : IntermediateField.adjoin ℚ {s} = ⊤) (v : HeightOneSpectrum (𝓞 ℚ))
     (hv : (5 : 𝓞 ℚ) ∉ v.asIdeal) :
@@ -160,9 +180,10 @@ variable {E : Type} [Field E] [NumberField E] [IsCyclotomicExtension {5} ℚ E]
 
 local instance isGalois_zeta5 : IsGalois ℚ E := IsCyclotomicExtension.isGalois {5} ℚ E
 
-/-- **Restricting the Artin symbol of `ℚ(ζ₅)` to `ℚ(√5)`.** Let `M` be the quadratic subfield of
-the fifth cyclotomic field. An automorphism representing the global Artin symbol of a prime
-`ℓ ≠ 5` fixes `M` exactly when `ℓ` is a square modulo `5`, that is, when `ℓ ≡ ±1 (mod 5)`. -/
+/-- *Restricting the Artin symbol of $`\mathbb{Q}(\zeta_5)` to $`\mathbb{Q}(\sqrt{5})`.* Let
+{lean}`M` be the quadratic subfield of the fifth cyclotomic field. An automorphism representing the
+global Artin symbol of a prime $`\mathcal{l} \ne 5` fixes {lean}`M` exactly when $`\mathcal{l}` is a
+square modulo $`5`, that is, when $`\mathcal{l} \equiv \pm1 (\operatorname{mod}(5))`. -/
 theorem globalArtinMap_zeta5_restrict_Qsqrt5 (ι : E →ₐ[ℚ] SeparableClosure ℚ)
     {M : IntermediateField ℚ E} (hM : Module.finrank ℚ M = 2) (v : HeightOneSpectrum (𝓞 ℚ))
     (hv : (5 : 𝓞 ℚ) ∉ v.asIdeal) {σ : E ≃ₐ[ℚ] E}

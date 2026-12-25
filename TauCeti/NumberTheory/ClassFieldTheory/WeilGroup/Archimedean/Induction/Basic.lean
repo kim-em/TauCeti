@@ -11,48 +11,65 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 public import TauCeti.NumberTheory.ClassFieldTheory.WeilGroup.Archimedean.Basic
 public import TauCeti.RepresentationTheory.ClassicalGroups.Standard
 import TauCeti.Topology.Algebra.Group.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Two-dimensional inductions of characters of `W_ℂ` to `W_ℝ`
+# Two-dimensional inductions of characters of $`W_{\mathbb{C}}` to $`W_{\mathbb{R}}`
 
-For a character `χ : W_ℂ = ℂˣ →* ℂˣ`, the representation of the Weil group `W_ℝ = ℂˣ ∪ jℂˣ`
-induced from `χ` is two-dimensional. In the basis `(e, j e)` of the induced module it is
+For a character $`\chi`, a monoid homomorphism from $`W_{\mathbb{C}} = \mathbb{C}^\times` to
+$`\mathbb{C}^\times`,, the representation of the Weil group
+$`W_{\mathbb{R}} = \mathbb{C}^\times \cup j\mathbb{C}^\times` induced from $`\chi` is
+two-dimensional. In the basis $`(e, j e)` of the induced module it is
 
-* `z ↦ diag(χ z, χ (conj z))` on `ℂˣ`, and
-* `j ↦ [[0, χ (-1)], [1, 0]]`,
+* $`z \mapsto \operatorname{diag}(\chi(z), \chi(\operatorname{conj}(z)))` on $`\mathbb{C}^x`, and
+* $`j \mapsto [[0, \chi (-1)], [1, 0]]`,
 
-as follows from `j² = -1` and `j z j⁻¹ = conj z`. This file constructs it as a homomorphism
-`WeilGroupReal.induceCharacter χ : W_ℝ →* GL₂(ℂ)` through the universal property
-`WeilGroupReal.lift`, proves that it is continuous when `χ` is, and proves that the induction of
-the conjugate character `χ ∘ conj` is the conjugate of the induction of `χ` by the matrix of `j`
-(`WeilGroupReal.induceCharacter_comp_star`): interchanging the two exponents of a character
-does not change its induction up to isomorphism. Through the standard representation of `GL₂(ℂ)`,
-the induction becomes a representation `WeilGroupReal.induceRepresentation χ` of `W_ℝ` on `ℂ²`.
+as follows from $`j^2 = -1` and $`j(z, j^{-1}) = \operatorname{conj}(z)`. This file constructs it as
+a homomorphism
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`(WeilGroupReal.induceCharacter χ : WeilGroupReal →* GL (Fin 2) ℂ)`
+through the universal property
+{name (full := TauCeti.ClassFieldTheory.WeilGroupReal.lift)}`WeilGroupReal.lift`, proves that it is
+continuous when $`\chi` is, and proves that the induction of the conjugate character
+$`\chi \circ \operatorname{conj}` is the conjugate of the induction of $`\chi` by the matrix of $`j`
+({forward (full := TauCeti.ClassFieldTheory.WeilGroupReal.induceCharacter_comp_star)}`WeilGroupReal.induceCharacter_comp_star`):
+interchanging the two exponents of a character does not change its induction up to isomorphism.
+Through the standard representation of $`\operatorname{GL}_2(\mathbb{C})`, the induction becomes a
+representation
+{forward_lean (ns := TauCeti.ClassFieldTheory.WeilGroupReal)}`WeilGroupReal.induceRepresentation χ`
+of $`W_{\mathbb{R}}` on $`\mathbb{C}^2`.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.WeilGroupReal.induceCharacter`: the induced representation
-  `W_ℝ →* GL₂(ℂ)` of a character of `W_ℂ`.
-* `TauCeti.ClassFieldTheory.WeilGroupReal.induceRepresentation`: the representation of `W_ℝ` on
-  `ℂ²` given by `WeilGroupReal.induceCharacter χ` and the standard representation `TauCeti.stdRep`.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.induceCharacter`: the induced representation (a
+  monoid homomorphism from $`W_{\mathbb{R}}` to $`\operatorname{GL}_2(\mathbb{C})`) of a character
+  of $`W_{\mathbb{C}}`.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.induceRepresentation`: the representation of
+  $`W_{\mathbb{R}}` on $`\mathbb{C}^2` given by
+  {forward_lean (ns := TauCeti.ClassFieldTheory.WeilGroupReal)}`WeilGroupReal.induceCharacter χ` and
+  the standard representation {name}`TauCeti.stdRep`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.WeilGroupReal.induceCharacter_includeComplex`,
-  `TauCeti.ClassFieldTheory.WeilGroupReal.induceCharacter_j`: the values on `ℂˣ` and on `j`.
-* `TauCeti.ClassFieldTheory.WeilGroupReal.continuous_induceCharacter`: the induction of a
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.induceCharacter_includeComplex`,
+  {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.induceCharacter_j`: the values on $`\mathbb{C}^x`
+  and on $`j`.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.continuous_induceCharacter`: the induction of a
   continuous character is continuous.
-* `TauCeti.ClassFieldTheory.WeilGroupReal.induceCharacter_comp_star`: the induction of `χ ∘ conj`
-  is the conjugate of the induction of `χ` by the image of `j`.
-* `TauCeti.ClassFieldTheory.WeilGroupReal.nonempty_equiv_induceRepresentation_comp_star`: the
-  inductions of `χ ∘ conj` and of `χ` are isomorphic as representations.
-* `TauCeti.ClassFieldTheory.WeilGroupReal.induceRepresentation_includeComplex`,
-  `TauCeti.ClassFieldTheory.WeilGroupReal.induceRepresentation_j`: the actions of `ℂˣ` and of `j`
-  on `ℂ²`.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.induceCharacter_comp_star`: the induction of
+  $`\chi \circ \operatorname{conj}` is the conjugate of the induction of $`\chi` by the image of
+  $`j`.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.nonempty_equiv_induceRepresentation_comp_star`:
+  the inductions of $`\chi \circ \operatorname{conj}` and of $`\chi` are isomorphic as
+  representations.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.induceRepresentation_includeComplex`,
+  {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.induceRepresentation_j`: the actions of
+  $`\mathbb{C}^x` and of $`j` on $`\mathbb{C}^2`.
 
 ## References
 
-* A. W. Knapp, *Local Langlands correspondence: the archimedean case*, in *Motives*,
+* A. W. Knapp, _Local Langlands correspondence: the archimedean case_, in _Motives_,
   Proc. Sympos. Pure Math. 55, Part 2 (1994), §3.
 -/
 
@@ -68,12 +85,14 @@ open Matrix
 
 variable (χ : WeilGroupComplex →* ℂˣ)
 
-/-- The diagonal part `z ↦ diag(χ z, χ (conj z))` of the induction of `χ`. -/
+/-- The diagonal part $`z \mapsto \operatorname{diag}(\chi(z), \chi(\operatorname{conj}(z)))` of the
+induction of {lean}`χ`. -/
 def induceCharacterDiag : WeilGroupComplex →* GL (Fin 2) ℂ :=
   GeneralLinearGroup.diagonal.comp (MonoidHom.pi ![χ, χ.comp (starMulAut : MulAut
       WeilGroupComplex).toMonoidHom])
 
-/-- The matrix of `induceCharacterDiag χ z` is `diag(χ z, χ (conj z))`. -/
+/-- The matrix of {lean}`induceCharacterDiag χ z` is
+$`\operatorname{diag}(\chi(z), \chi(\operatorname{conj}(z)))`. -/
 @[simp]
 theorem coe_induceCharacterDiag (z : WeilGroupComplex) :
     (induceCharacterDiag χ z : Matrix (Fin 2) (Fin 2) ℂ) =
@@ -93,23 +112,23 @@ theorem continuous_induceCharacterDiag (hχ : Continuous χ) :
   · exact Units.continuous_val.comp hχ
   · exact Units.continuous_val.comp (hχ.comp continuous_star)
 
-/-- The image `[[0, χ (-1)], [1, 0]]` of `j` in the induction of `χ`. -/
+/-- The image $`[[0, \chi (-1)], [1, 0]]` of {name}`j` in the induction of {lean}`χ`. -/
 def induceCharacterJ : GL (Fin 2) ℂ :=
   GeneralLinearGroup.mkOfDetNeZero !![0, (χ (-1) : ℂ); 1, 0] (by simp)
 
-/-- The matrix of `induceCharacterJ χ` is `[[0, χ (-1)], [1, 0]]`. -/
+/-- The matrix of {lean}`induceCharacterJ χ` is $`[[0, \chi (-1)], [1, 0]]`. -/
 @[simp]
 theorem coe_induceCharacterJ :
     (induceCharacterJ χ : Matrix (Fin 2) (Fin 2) ℂ) = !![0, (χ (-1) : ℂ); 1, 0] := by
   simp [induceCharacterJ, GeneralLinearGroup.mkOfDetNeZero]
 
-/-- The relation `j² = -1` for the induction of `χ`. -/
+/-- The relation $`j^2 = -1` for the induction of {lean}`χ`. -/
 theorem induceCharacterJ_sq : induceCharacterJ χ ^ 2 = induceCharacterDiag χ (-1) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [sq]
 
-/-- The relation `j z = conj z j` for the induction of `χ`. -/
+/-- The relation $`j(z) = \operatorname{conj}(z, j)` for the induction of {lean}`χ`. -/
 theorem induceCharacterJ_mul_induceCharacterDiag (z : WeilGroupComplex) :
     induceCharacterJ χ * induceCharacterDiag χ z =
       induceCharacterDiag χ (star z) * induceCharacterJ χ := by
@@ -117,36 +136,40 @@ theorem induceCharacterJ_mul_induceCharacterDiag (z : WeilGroupComplex) :
   fin_cases i <;> fin_cases j <;>
     simp [mul_comm]
 
-/-- **The induction of a character of `W_ℂ` to `W_ℝ`.** It sends `z ∈ ℂˣ` to
-`diag(χ z, χ (conj z))` and `j` to `[[0, χ (-1)], [1, 0]]`. -/
+/-- *The induction of a character of $`W_{\mathbb{C}}` to $`W_{\mathbb{R}}`.* It sends
+$`z \in \mathbb{C}^x` to $`\operatorname{diag}(\chi(z), \chi(\operatorname{conj}(z)))` and {name}`j`
+to $`[[0, \chi (-1)], [1, 0]]`. -/
 def induceCharacter : WeilGroupReal →* GL (Fin 2) ℂ :=
   lift (induceCharacterDiag χ) (induceCharacterJ χ) (induceCharacterJ_sq χ)
     (induceCharacterJ_mul_induceCharacterDiag χ)
 
-/-- The induction of `χ` sends `z ∈ ℂˣ` to `induceCharacterDiag χ z = diag(χ z, χ (conj z))`. -/
+/-- The induction of {lean}`χ` sends $`z \in \mathbb{C}^x` to
+{lean}`induceCharacterDiag χ z` $`= \operatorname{diag}(\chi(z), \chi(\operatorname{conj}(z)))`. -/
 @[simp]
 theorem induceCharacter_includeComplex (z : WeilGroupComplex) :
     induceCharacter χ (includeComplex z) = induceCharacterDiag χ z :=
   lift_includeComplex z
 
-/-- The induction of `χ` sends `j` to `induceCharacterJ χ = [[0, χ (-1)], [1, 0]]`. -/
+/-- The induction of {lean}`χ` sends {name}`j` to {lean}`induceCharacterJ χ`
+$`= [[0, \chi(-1)], [1, 0]]`. -/
 @[simp]
 theorem induceCharacter_j : induceCharacter χ j = induceCharacterJ χ :=
   lift_j
 
-/-- The induction of `χ` restricts to `induceCharacterDiag χ` on `ℂˣ`. -/
+/-- The induction of {lean}`χ` restricts to {lean}`induceCharacterDiag χ` on $`\mathbb{C}^x`. -/
 @[simp]
 theorem induceCharacter_comp_includeComplex :
     (induceCharacter χ).comp includeComplex = induceCharacterDiag χ :=
   lift_comp_includeComplex
 
-/-- **The induction of a continuous character is continuous.** -/
+/-- *The induction of a continuous character is continuous.* -/
 theorem continuous_induceCharacter (hχ : Continuous χ) : Continuous (induceCharacter χ) := by
   rw [continuous_iff_continuous_comp_includeComplex, induceCharacter_comp_includeComplex]
   exact continuous_induceCharacterDiag χ hχ
 
-/-- **Interchanging the exponents does not change the induction.** The induction of the conjugate
-character `χ ∘ conj` is the conjugate of the induction of `χ` by the image of `j`. -/
+/-- *Interchanging the exponents does not change the induction.* The induction of the conjugate
+character $`\chi \circ \operatorname{conj}` is the conjugate of the induction of {lean}`χ` by the
+image of {name}`j`. -/
 theorem induceCharacter_comp_star (w : WeilGroupReal) :
     induceCharacter (χ.comp (starMulAut : MulAut WeilGroupComplex).toMonoidHom) w =
       induceCharacter χ j * induceCharacter χ w * (induceCharacter χ j)⁻¹ := by
@@ -160,33 +183,35 @@ theorem induceCharacter_comp_star (w : WeilGroupReal) :
   rw [h]
   simp
 
-/-- The representation of `W_ℝ` on `ℂ²` given by the induction `induceCharacter χ` of a character
-`χ` of `W_ℂ`. -/
+/-- The representation of $`W_{\mathbb{R}}` on $`\mathbb{C}^2` given by the induction
+{lean}`induceCharacter χ` of a character {lean}`χ` of $`W_{\mathbb{C}}`. -/
 def induceRepresentation : Representation ℂ WeilGroupReal (Fin 2 → ℂ) :=
   (stdRep ℂ 2).comp (induceCharacter χ)
 
-/-- An element `w` of `W_ℝ` acts on `ℂ²` in the induction of `χ` by the matrix
-`induceCharacter χ w`. -/
+/-- An element {lean}`w` of $`W_{\mathbb{R}}` acts on $`\mathbb{C}^2` in the induction of {lean}`χ`
+by the matrix {lean}`induceCharacter χ w`. -/
 theorem induceRepresentation_apply (w : WeilGroupReal) (v : Fin 2 → ℂ) :
     induceRepresentation χ w v = (induceCharacter χ w : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ v :=
   stdRep_apply_apply _ _ _ _
 
-/-- `z ∈ ℂˣ` acts on `ℂ²` in the induction of `χ` by `diag(χ z, χ (conj z))`. -/
+/-- $`z \in \mathbb{C}^x` acts on $`\mathbb{C}^2` in the induction of {lean}`χ` by
+$`\operatorname{diag}(\chi(z), \chi(\operatorname{conj}(z)))`. -/
 @[simp]
 theorem induceRepresentation_includeComplex (z : WeilGroupComplex) (v : Fin 2 → ℂ) :
     induceRepresentation χ (includeComplex z) v = ![(χ z : ℂ) * v 0, (χ (star z) : ℂ) * v 1] := by
   ext i
   fin_cases i <;> simp [induceRepresentation_apply, mulVec_diagonal]
 
-/-- `j` acts on `ℂ²` in the induction of `χ` by `[[0, χ (-1)], [1, 0]]`. -/
+/-- {name}`j` acts on $`\mathbb{C}^2` in the induction of {lean}`χ` by $`[[0, \chi (-1)], [1, 0]]`.
+-/
 @[simp]
 theorem induceRepresentation_j (v : Fin 2 → ℂ) :
     induceRepresentation χ j v = ![(χ (-1) : ℂ) * v 1, v 0] := by
   ext i
   fin_cases i <;> simp [induceRepresentation_apply, mulVec, dotProduct, Fin.sum_univ_two]
 
-/-- **The induction of the conjugate character.** The inductions of `χ ∘ conj` and of `χ` are
-isomorphic. -/
+/-- *The induction of the conjugate character.* The inductions of $`\chi \circ \operatorname{conj}`
+and of {lean}`χ` are isomorphic. -/
 theorem nonempty_equiv_induceRepresentation_comp_star :
     Nonempty ((induceRepresentation
         (χ.comp (starMulAut : MulAut WeilGroupComplex).toMonoidHom)).Equiv

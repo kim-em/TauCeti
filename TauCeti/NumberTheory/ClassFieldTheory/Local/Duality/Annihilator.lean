@@ -10,53 +10,65 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Local.EulerCharacteristic.Th
 
 import TauCeti.Algebra.Module.ZMod.Annihilator
 import TauCeti.NumberTheory.ClassFieldTheory.FiniteCohomology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Annihilators under local Tate duality
 
-Let `K` be a finite extension of `ℚ_p` (`TauCeti.FinitePadicExtension K p`), `n ≠ 0`, `M` a finite
-discrete `G_K`-module killed by `n`, and `M' = Hom(M, μₙ)` its Kummer dual
-(`TauCeti.InternalHom (AbsoluteGaloisGroup K) M (KummerCoeff K n)`). Local Tate duality in degree
-one (`TauCeti.ClassFieldTheory.dualityMap1_kummerCoeff_bijective`) identifies `H¹(G_K, M)` with
-the characters of `H¹(G_K, M')` valued in `H²(G_K, μₙ) ≃ ℤ/n`. So the annihilator in `H¹(G_K, M)`
-of a subgroup `Y ≤ H¹(G_K, M')` has order `#H¹(G_K, M) / #Y`.
+Let $`K` be a finite extension of $`\mathbb{Q}_p` ({name}`TauCeti.FinitePadicExtension` $`K` $`p`),
+$`n \ne 0`, $`M` a finite discrete $`G_K`-module killed by $`n`, and
+$`M' = \operatorname{Hom}(M, \mu_n)` its Kummer dual ({name}`TauCeti.InternalHom` of
+{name}`TauCeti.AbsoluteGaloisGroup` $`K`, $`M` and {name}`TauCeti.KummerCoeff` $`K` $`n`). Local
+Tate duality in degree one ({name}`TauCeti.ClassFieldTheory.dualityMap1_kummerCoeff_bijective`)
+identifies $`H^1(G_K, M)` with the characters of $`H^1(G_K, M')` valued in
+$`H^2(G_K, \mu_n) \simeq \mathbb{Z}/n`. So the annihilator in $`H^1(G_K, M)` of a subgroup
+$`Y \le H^1(G_K, M')` has order $`\#H^1(G_K, M) / \#Y`.
 
-Tate's local Euler characteristic formula (`TauCeti.ClassFieldTheory.natCard_H1_eq_mul`) and
-`#H²(G_K, M) = #H⁰(G_K, M')` (`TauCeti.ClassFieldTheory.natCard_H2_eq_natCard_H0_internalHom`)
-express the order of `H¹(G_K, M)` through invariants:
+Tate's local Euler characteristic formula ({name}`TauCeti.ClassFieldTheory.natCard_H1_eq_mul`) and
+$`\#H^2(G_K, M) = \#H^0(G_K, M')`
+({name}`TauCeti.ClassFieldTheory.natCard_H2_eq_natCard_H0_internalHom`) express the order of
+$`H^1(G_K, M)` through invariants:
 
-```text
+```
 #H¹(G_K, M) = #H⁰(G_K, M) · #H⁰(G_K, M') · p ^ ([K : ℚ_p] · v_p(#M)).
 ```
 
-For `M = L/ℓ^m L` with `L` free of rank `d` over `ℤ_ℓ` and `ℓ = p` the residue characteristic
-of `K`, the last factor is `p^{m d [K : ℚ_p]}`. For a prime `ℓ ≠ p`, `#M` is prime to `p` and the
-last factor is `1`.
+For $`M = L/\mathcal{l}^m L` with $`L` free of rank $`d` over $`\mathbb{Z}_{\mathcal{l}}` and
+$`\mathcal{l} = p` the residue characteristic of $`K`, the last factor is
+$`p^{m d [K : \mathbb{Q}_p]}`. For a prime $`\mathcal{l} \ne p`, $`\#M` is prime to $`p` and the
+last factor is $`1`.
 
 The three statements that do not mention the Euler characteristic,
-`natCard_ker_compl₂_dualityMap1_mul_natCard`, `eq_ker_compl₂_dualityMap1_iff` and
-`natCard_mul_natCard_le_natCard_H1_of_forall_dualityMap1_eq_zero`, hold over every
-nonarchimedean local field in which `n` is invertible, of any characteristic.
+{forward (full := TauCeti.ClassFieldTheory.natCard_ker_compl₂_dualityMap1_mul_natCard)}`natCard_ker_compl₂_dualityMap1_mul_natCard`,
+{forward (full := TauCeti.ClassFieldTheory.eq_ker_compl₂_dualityMap1_iff)}`eq_ker_compl₂_dualityMap1_iff`
+and
+{forward (full := TauCeti.ClassFieldTheory.natCard_mul_natCard_le_natCard_H1_of_forall_dualityMap1_eq_zero)}`natCard_mul_natCard_le_natCard_H1_of_forall_dualityMap1_eq_zero`,
+hold over every nonarchimedean local field in which $`n` is invertible, of any characteristic.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.natCard_H1_eq_natCard_H0_mul_natCard_H0_internalHom_mul`: the order of
-  `H¹(G_K, M)` through the invariants of `M` and `M'`.
-* `TauCeti.ClassFieldTheory.natCard_ker_compl₂_dualityMap1_mul_natCard`: for every subgroup
-  `Y ≤ H¹(G_K, M')`, `#Y^⊥ · #Y = #H¹(G_K, M)`, where `Y^⊥ ≤ H¹(G_K, M)` is its annihilator under
-  `dualityMap1`; `natCard_ker_compl₂_dualityMap1_mul_natCard_eq_mul` combines it with the
-  Euler characteristic.
-* `TauCeti.ClassFieldTheory.natCard_mul_natCard_le_natCard_H1_of_forall_dualityMap1_eq_zero`:
-  orthogonal subgroups `U ≤ H¹(G_K, M)` and `Y ≤ H¹(G_K, M')` satisfy `#U · #Y ≤ #H¹(G_K, M)`;
-  `natCard_mul_natCard_le_of_forall_dualityMap1_eq_zero` combines it with the Euler
-  characteristic, `#U · #Y ≤ #H⁰(G_K, M) · #H⁰(G_K, M') · p ^ ([K : ℚ_p] · v_p(#M))`.
-* `TauCeti.ClassFieldTheory.eq_ker_compl₂_dualityMap1_iff`: `U` is the exact annihilator of `Y`
-  if and only if `U` is orthogonal to `Y` and `#U · #Y = #H¹(G_K, M)`.
+* {forward}`TauCeti.ClassFieldTheory.natCard_H1_eq_natCard_H0_mul_natCard_H0_internalHom_mul`: the
+  order of $`H^1(G_K, M)` through the invariants of $`M` and $`M'`.
+* {forward}`TauCeti.ClassFieldTheory.natCard_ker_compl₂_dualityMap1_mul_natCard`: for every subgroup
+  $`Y \le H^1(G_K, M')`, $`\#Y^{\perp} \cdot \#Y = \#H^1(G_K, M)`, where
+  $`Y^{\perp} \le H^1(G_K, M)` is its annihilator under {name}`TauCeti.ContCohomology.dualityMap1`;
+  {forward (full := TauCeti.ClassFieldTheory.natCard_ker_compl₂_dualityMap1_mul_natCard_eq_mul)}`natCard_ker_compl₂_dualityMap1_mul_natCard_eq_mul`
+  combines it with the Euler characteristic.
+* {forward}`TauCeti.ClassFieldTheory.natCard_mul_natCard_le_natCard_H1_of_forall_dualityMap1_eq_zero`:
+  orthogonal subgroups $`U \le H^1(G_K, M)` and $`Y \le H^1(G_K, M')` satisfy
+  $`\#U \cdot \#Y \le \#H^1(G_K, M)`;
+  {forward (full := TauCeti.ClassFieldTheory.natCard_mul_natCard_le_of_forall_dualityMap1_eq_zero)}`natCard_mul_natCard_le_of_forall_dualityMap1_eq_zero`
+  combines it with the Euler characteristic,
+  $`\#U \cdot \#Y \le \#H^0(G_K, M) \cdot \#H^0(G_K, M') \cdot p^{[K : \mathbb{Q}_p] \cdot v_p(\#M)}`.
+* {forward}`TauCeti.ClassFieldTheory.eq_ker_compl₂_dualityMap1_iff`: $`U` is the exact annihilator
+  of $`Y` if and only if $`U` is orthogonal to $`Y` and $`\#U \cdot \#Y = \#H^1(G_K, M)`.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, Corollary 2.3 and Theorem 2.8.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (7.2.6) and
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, Corollary 2.3 and Theorem 2.8.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (7.2.6) and
   (7.3.1).
 -/
 
@@ -73,14 +85,15 @@ variable (p : ℕ) [Fact p.Prime]
   [DistribMulAction (AbsoluteGaloisGroup K) M] [ContinuousSMul (AbsoluteGaloisGroup K) M]
   [Finite M]
 
-/-! ### Annihilators over a nonarchimedean local field in which `n` is invertible -/
+/-! ### Annihilators over a nonarchimedean local field in which $`n` is invertible -/
 
 section General
 
-/-- **Exact annihilators under local Tate duality, by counting.** Over a nonarchimedean local field
-`K` in which `n` is invertible, for a finite discrete `G_K`-module `M` killed by `n`, a subgroup
-`U ≤ H¹(G_K, M)` is the annihilator of `Y ≤ H¹(G_K, Hom(M, μₙ))` under `dualityMap1` if and only
-if `U` is orthogonal to `Y` and `#U · #Y = #H¹(G_K, M)`. -/
+/-- *Exact annihilators under local Tate duality, by counting.* Over a nonarchimedean local field
+{lean}`K` in which {lean}`n` is invertible, for a finite discrete $`G_K`-module {lean}`M` killed by
+{lean}`n`, a subgroup $`U \le H^1(G_K, M)` is the annihilator of
+$`Y \le H^1(G_K, \operatorname{Hom}(M, \mu_n))` under {name}`dualityMap1` if and only if {lean}`U`
+is orthogonal to {lean}`Y` and $`\#U \cdot \#Y = \#H^1(G_K, M)`. -/
 theorem eq_ker_compl₂_dualityMap1_iff (hn : IsUnit (n : K)) (hM : ∀ x : M, n • x = 0)
     (U : AddSubgroup (H1 (AbsoluteGaloisGroup K) M))
     (Y : AddSubgroup (H1 (AbsoluteGaloisGroup K)
@@ -97,10 +110,11 @@ theorem eq_ker_compl₂_dualityMap1_iff (hn : IsUnit (n : K)) (hM : ∀ x : M, n
       (explicitH2MuEquivZMod K hn) (dualityMap1_kummerCoeff_bijective hn M hM)
       (nsmul_H1_eq_zero (G := AbsoluteGaloisGroup K) (InternalHom.nsmul_eq_zero_of_domain hM)) U Y
 
-/-- **Order of an annihilator under local Tate duality.** Over a nonarchimedean local field `K` in
-which `n` is invertible, for a finite discrete `G_K`-module `M` killed by `n` and every subgroup
-`Y` of `H¹(G_K, Hom(M, μₙ))`, the annihilator `Y^⊥ ≤ H¹(G_K, M)` of `Y` under `dualityMap1`
-satisfies `#Y^⊥ · #Y = #H¹(G_K, M)`. -/
+/-- *Order of an annihilator under local Tate duality.* Over a nonarchimedean local field {lean}`K`
+in which {lean}`n` is invertible, for a finite discrete $`G_K`-module {lean}`M` killed by {lean}`n`
+and every subgroup {lean}`Y` of $`H^1(G_K, \operatorname{Hom}(M, \mu_n))`, the annihilator
+$`Y^{\perp} \le H^1(G_K, M)` of {lean}`Y` under {name}`dualityMap1` satisfies
+$`\#Y^{\perp} \cdot \#Y = \#H^1(G_K, M)`. -/
 theorem natCard_ker_compl₂_dualityMap1_mul_natCard (hn : IsUnit (n : K))
     (hM : ∀ x : M, n • x = 0)
     (Y : AddSubgroup (H1 (AbsoluteGaloisGroup K)
@@ -110,10 +124,10 @@ theorem natCard_ker_compl₂_dualityMap1_mul_natCard (hn : IsUnit (n : K))
       Nat.card (H1 (AbsoluteGaloisGroup K) M) :=
   ((eq_ker_compl₂_dualityMap1_iff M hn hM _ Y).mp rfl).2
 
-/-- **Orthogonal subgroups under local Tate duality.** Over a nonarchimedean local field `K` in
-which `n` is invertible, for a finite discrete `G_K`-module `M` killed by `n`, subgroups
-`U ≤ H¹(G_K, M)` and `Y ≤ H¹(G_K, Hom(M, μₙ))` orthogonal under `dualityMap1` satisfy
-`#U · #Y ≤ #H¹(G_K, M)`. -/
+/-- *Orthogonal subgroups under local Tate duality.* Over a nonarchimedean local field {lean}`K` in
+which {lean}`n` is invertible, for a finite discrete $`G_K`-module {lean}`M` killed by {lean}`n`,
+subgroups $`U \le H^1(G_K, M)` and $`Y \le H^1(G_K, \operatorname{Hom}(M, \mu_n))` orthogonal under
+{name}`dualityMap1` satisfy $`\#U \cdot \#Y \le \#H^1(G_K, M)`. -/
 theorem natCard_mul_natCard_le_natCard_H1_of_forall_dualityMap1_eq_zero (hn : IsUnit (n : K))
     (hM : ∀ x : M, n • x = 0) {U : AddSubgroup (H1 (AbsoluteGaloisGroup K) M)}
     {Y : AddSubgroup (H1 (AbsoluteGaloisGroup K)
@@ -132,15 +146,16 @@ theorem natCard_mul_natCard_le_natCard_H1_of_forall_dualityMap1_eq_zero (hn : Is
 
 end General
 
-/-! ### The Euler characteristic form over finite extensions of `ℚ_p` -/
+/-! ### The Euler characteristic form over finite extensions of $`\mathbb{Q}_p` -/
 
 section Padic
 
 variable [FinitePadicExtension K p] [NeZero n]
 
-/-- **Order of `H¹` through invariants.** Over a finite extension `K` of `ℚ_p`, for a finite
-discrete `G_K`-module `M` killed by `n ≠ 0`,
-`#H¹(G_K, M) = #H⁰(G_K, M) · #H⁰(G_K, Hom(M, μₙ)) · p ^ ([K : ℚ_p] · v_p(#M))`. -/
+/-- *Order of $`H^1` through invariants.* Over a finite extension {lean}`K` of $`\mathbb{Q}_p`, for
+a finite discrete $`G_K`-module {lean}`M` killed by $`n \ne 0`,
+$`\#H^1(G_K, M) = \#H^0(G_K, M) \cdot \#H^0(G_K, \operatorname{Hom}(M, \mu_n)) \cdot p^{[K : \mathbb{Q}_p] \cdot v_p(\#M)}`.
+-/
 theorem natCard_H1_eq_natCard_H0_mul_natCard_H0_internalHom_mul (hM : ∀ x : M, n • x = 0) :
     Nat.card (H1 (AbsoluteGaloisGroup K) M) =
       Nat.card (H0 (AbsoluteGaloisGroup K) M) *
@@ -151,10 +166,12 @@ theorem natCard_H1_eq_natCard_H0_mul_natCard_H0_internalHom_mul (hM : ∀ x : M,
   rw [natCard_H1_eq_mul p K M,
     natCard_H2_eq_natCard_H0_internalHom (NeZero.ne (n : K)).isUnit M hM]
 
-/-- **Order of an annihilator under local Tate duality, through invariants.** Over a finite
-extension `K` of `ℚ_p`, for a finite discrete `G_K`-module `M` killed by `n ≠ 0` and every subgroup
-`Y` of `H¹(G_K, Hom(M, μₙ))`, the annihilator `Y^⊥ ≤ H¹(G_K, M)` of `Y` under `dualityMap1`
-satisfies `#Y^⊥ · #Y = #H⁰(G_K, M) · #H⁰(G_K, Hom(M, μₙ)) · p ^ ([K : ℚ_p] · v_p(#M))`. -/
+/-- *Order of an annihilator under local Tate duality, through invariants.* Over a finite extension
+{lean}`K` of $`\mathbb{Q}_p`, for a finite discrete $`G_K`-module {lean}`M` killed by $`n \ne 0` and
+every subgroup {lean}`Y` of $`H^1(G_K, \operatorname{Hom}(M, \mu_n))`, the annihilator
+$`Y^{\perp} \le H^1(G_K, M)` of {lean}`Y` under {name}`dualityMap1` satisfies
+$`\#Y^{\perp} \cdot \#Y = \#H^0(G_K, M) \cdot \#H^0(G_K, \operatorname{Hom}(M, \mu_n)) \cdot p^{[K : \mathbb{Q}_p] \cdot v_p(\#M)}`.
+-/
 theorem natCard_ker_compl₂_dualityMap1_mul_natCard_eq_mul (hM : ∀ x : M, n • x = 0)
     (Y : AddSubgroup (H1 (AbsoluteGaloisGroup K)
       (InternalHom (AbsoluteGaloisGroup K) M (KummerCoeff K n)))) :
@@ -168,10 +185,12 @@ theorem natCard_ker_compl₂_dualityMap1_mul_natCard_eq_mul (hM : ∀ x : M, n �
   rw [natCard_ker_compl₂_dualityMap1_mul_natCard M (NeZero.ne (n : K)).isUnit hM Y,
     natCard_H1_eq_natCard_H0_mul_natCard_H0_internalHom_mul p M hM]
 
-/-- **Orthogonal subgroups under local Tate duality.** Over a finite extension `K` of `ℚ_p`, for
-a finite discrete `G_K`-module `M` killed by `n ≠ 0`, subgroups `U ≤ H¹(G_K, M)` and
-`Y ≤ H¹(G_K, Hom(M, μₙ))` orthogonal under `dualityMap1` satisfy
-`#U · #Y ≤ #H⁰(G_K, M) · #H⁰(G_K, Hom(M, μₙ)) · p ^ ([K : ℚ_p] · v_p(#M))`. -/
+/-- *Orthogonal subgroups under local Tate duality.* Over a finite extension {lean}`K` of
+$`\mathbb{Q}_p`, for a finite discrete $`G_K`-module {lean}`M` killed by $`n \ne 0`, subgroups
+$`U \le H^1(G_K, M)` and $`Y \le H^1(G_K, \operatorname{Hom}(M, \mu_n))` orthogonal under
+{name}`dualityMap1` satisfy
+$`\#U \cdot \#Y \le \#H^0(G_K, M) \cdot \#H^0(G_K, \operatorname{Hom}(M, \mu_n)) \cdot p^{[K : \mathbb{Q}_p] \cdot v_p(\#M)}`.
+-/
 theorem natCard_mul_natCard_le_of_forall_dualityMap1_eq_zero (hM : ∀ x : M, n • x = 0)
     {U : AddSubgroup (H1 (AbsoluteGaloisGroup K) M)}
     {Y : AddSubgroup (H1 (AbsoluteGaloisGroup K)

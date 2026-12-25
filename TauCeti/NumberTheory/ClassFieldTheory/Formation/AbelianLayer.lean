@@ -12,65 +12,71 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Restriction
 
 import TauCeti.Algebra.Group.Subgroup.ModularLaw
 import TauCeti.Topology.Algebra.Group.OpenNormalSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abelian layers of a formation
 
-An open normal subgroup `V` of a topological group has abelian quotient precisely when it contains
+An open normal subgroup $`V` of a topological group has abelian quotient precisely when it contains
 the closure of the commutator subgroup. This file packages that condition as
-`IsAbelianClassFieldLayer V` and identifies it with commutativity of `G ⧸ V`.
+{forward}`OpenNormalSubgroup.IsAbelianClassFieldLayer` of $`V` and identifies it with commutativity
+of $`G / V`.
 
-Every open normal subgroup also has a canonical **maximal abelian sublayer**. In subgroup
+Every open normal subgroup also has a canonical *maximal abelian sublayer*. In subgroup
 language it is
 
-```text
+```
 V ⊔ closure (commutator G),
 ```
 
-the least abelian-layer subgroup containing `V`. When `G` is the relevant profinite Galois group,
+the least abelian-layer subgroup containing $`V`. When $`G` is the relevant profinite Galois group,
 the corresponding fixed field is therefore the largest abelian subextension of the field cut out
-by `V`. This construction is the group-theoretic input to norm limitation: abstract reciprocity
+by $`V`. This construction is the group-theoretic input to norm limitation: abstract reciprocity
 later shows that a layer and this maximal abelian sublayer have the same norm subgroup.
 
 Under the profinite hypotheses used for finite normal layers, the final part of the file removes
-the algebraic abelianization from the quotient group. It supplies the canonical equivalence
-`Group.Abelianization (G ⧸ V) ≃* G ⧸ V` used, when `G` is a Galois group, to state local and global
-class-field correspondences directly in terms of their abelian Galois groups.
+the algebraic abelianization from the quotient group. It supplies the canonical group isomorphism
+$`\operatorname{Abelianization}(G/V) \simeq_{*} G/V` used, when $`G` is a Galois group, to state
+local and global class-field correspondences directly in terms of their abelian Galois groups.
 
 ## Main definitions
 
-* `OpenNormalSubgroup.IsAbelianClassFieldLayer`: the closed-commutator condition on an open
+* {forward}`OpenNormalSubgroup.IsAbelianClassFieldLayer`: the closed-commutator condition on an open
   normal subgroup.
-* `TauCeti.ClassFieldTheory.AbelianLayer`: the subtype of open normal subgroups satisfying that
-  condition.
-* `OpenNormalSubgroup.maximalAbelianLayer`: the least abelian-layer subgroup above a given
+* {forward}`TauCeti.ClassFieldTheory.AbelianLayer`: the subtype of open normal subgroups satisfying
+  that condition.
+* {forward}`OpenNormalSubgroup.maximalAbelianLayer`: the least abelian-layer subgroup above a given
   open normal subgroup.
-* `OpenNormalSubgroup.abelianLayerClosure`: `maximalAbelianLayer` as a closure operator whose
-  closed elements are the abelian layers.
-* `TauCeti.ClassFieldTheory.abelianizationGalEquiv`: the canonical equivalence from the
+* {forward}`OpenNormalSubgroup.abelianLayerClosure`:
+  {forward (full := OpenNormalSubgroup.maximalAbelianLayer)}`maximalAbelianLayer` as a closure
+  operator whose closed elements are the abelian layers.
+* {forward}`TauCeti.ClassFieldTheory.abelianizationGalEquiv`: the canonical equivalence from the
   abelianization of an abelian layer's Galois group to that Galois group.
 
 ## Main statements
 
-* `OpenNormalSubgroup.isAbelianClassFieldLayer_iff_isMulCommutative`: the closed-commutator
-  condition is equivalent to commutativity of `G ⧸ V`.
-* `OpenNormalSubgroup.le_maximalAbelianLayer` and
-  `OpenNormalSubgroup.maximalAbelianLayer_le`: the universal property of the maximal
-  abelian sublayer, read off from the closure operator `abelianLayerClosure`.
-* `OpenNormalSubgroup.maximalAbelianLayer_inf_of_isAbelianClassFieldLayer`: the maximal abelian
-  sublayer of `V ⊓ W` is that of `V` intersected with `W`, when `W` is abelian.
-* `OpenNormalSubgroup.maximalAbelianLayer_eq_self_iff`: the construction fixes exactly the
+* {forward}`OpenNormalSubgroup.isAbelianClassFieldLayer_iff_isMulCommutative`: the closed-commutator
+  condition is equivalent to commutativity of $`G / V`.
+* {forward}`OpenNormalSubgroup.le_maximalAbelianLayer` and
+  {forward}`OpenNormalSubgroup.maximalAbelianLayer_le`: the universal property of the maximal
+  abelian sublayer, read off from the closure operator
+  {forward (full := OpenNormalSubgroup.abelianLayerClosure)}`abelianLayerClosure`.
+* {forward}`OpenNormalSubgroup.maximalAbelianLayer_inf_of_isAbelianClassFieldLayer`: the maximal
+  abelian sublayer of $`V \sqcap W` is that of $`V` intersected with $`W`, when $`W` is abelian.
+* {forward}`OpenNormalSubgroup.maximalAbelianLayer_eq_self_iff`: the construction fixes exactly the
   abelian layers.
-* `OpenNormalSubgroup.subgroupGround_commutator`: the preimage
+* {forward}`OpenNormalSubgroup.subgroupGround_commutator`: the preimage
   of the finite quotient's commutator is the maximal abelian sublayer subgroup.
-* `OpenNormalSubgroup.natCard_abelianization_gal_eq_degree_maximalAbelianLayer`: the
+* {forward}`OpenNormalSubgroup.natCard_abelianization_gal_eq_degree_maximalAbelianLayer`: the
   abelianized Galois group of a layer has the order of the Galois group of its maximal abelian
   sublayer.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§4–5.
-* J. Neukirch, *Class Field Theory*, Chapter III, §1.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§4–5.
+* J. Neukirch, _Class Field Theory_, Chapter III, §1.
 -/
 
 public noncomputable section
@@ -79,10 +85,10 @@ public noncomputable section
 
 namespace OpenNormalSubgroup
 
-/-- An open normal subgroup cuts out an **abelian class-field layer** when it contains the
-topological closure of the commutator subgroup. The closure is essential: it is the kernel used
-by Mathlib's `TopologicalAbelianization`, and the unclosed commutator subgroup need not be closed
-in a profinite group. -/
+/-- An open normal subgroup cuts out an *abelian class-field layer* when it contains the topological
+closure of the commutator subgroup. The closure is essential: it is the kernel used by Mathlib's
+{name}`TopologicalAbelianization`, and the unclosed commutator subgroup need not be closed in a
+profinite group. -/
 def IsAbelianClassFieldLayer {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     (V : OpenNormalSubgroup G) : Prop :=
   (commutator G).topologicalClosure ≤ V.toSubgroup
@@ -105,8 +111,8 @@ section AbelianLayer
 
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- The closed-commutator condition on `V` is equivalent to commutativity of the quotient
-`G ⧸ V`. -/
+/-- The closed-commutator condition on {lean}`V` is equivalent to commutativity of the quotient
+$`G / V`. -/
 theorem isAbelianClassFieldLayer_iff_isMulCommutative (V : OpenNormalSubgroup G) :
     IsAbelianClassFieldLayer V ↔ IsMulCommutative (G ⧸ V.toSubgroup) := by
   rw [Subgroup.Normal.quotient_commutative_iff_commutator_le]
@@ -129,17 +135,17 @@ theorem IsAbelianClassFieldLayer.inf {V W : OpenNormalSubgroup G}
 
 /-! ### The maximal abelian sublayer -/
 
-/-- The **maximal abelian sublayer** of `V`, represented on subgroups by
-`V ⊔ closure (commutator G)`. It is the least abelian-layer subgroup containing `V`. When `G`
-is the relevant profinite Galois group, it cuts out the largest abelian subextension of the
-original fixed field. -/
+/-- The *maximal abelian sublayer* of {lean}`V`, represented on subgroups by
+$`V \sqcup \operatorname{closure}(\operatorname{commutator}(G))`. It is the least abelian-layer
+subgroup containing {lean}`V`. When {lean}`G` is the relevant profinite Galois group, it cuts out
+the largest abelian subextension of the original fixed field. -/
 def maximalAbelianLayer (V : OpenNormalSubgroup G) : OpenNormalSubgroup G :=
   ⟨⟨V.toSubgroup ⊔ (commutator G).topologicalClosure,
       Subgroup.isOpen_mono le_sup_left V.toOpenSubgroup.isOpen⟩,
     Subgroup.sup_normal _ _⟩
 
-/-- The subgroup underlying the maximal abelian sublayer of `V` is the join of `V` with the closure
-of the commutator subgroup of `G`. -/
+/-- The subgroup underlying the maximal abelian sublayer of {lean}`V` is the join of {lean}`V` with
+the closure of the commutator subgroup of {lean}`G`. -/
 @[simp]
 theorem toSubgroup_maximalAbelianLayer (V : OpenNormalSubgroup G) :
     (maximalAbelianLayer V).toSubgroup =
@@ -158,18 +164,19 @@ theorem toSubgroup_maximalAbelianLayer_eq_commutator_sup (V : OpenNormalSubgroup
   exact le_antisymm (sup_le le_sup_right hclosure)
     (sup_le ((Subgroup.le_topologicalClosure _).trans le_sup_right) le_sup_left)
 
-/-- An element lies in the maximal abelian sublayer of `V` exactly when it lies in the join of `V`
-with the closure of the commutator subgroup of `G`. -/
+/-- An element lies in the maximal abelian sublayer of {lean}`V` exactly when it lies in the join of
+{lean}`V` with the closure of the commutator subgroup of {lean}`G`. -/
 @[simp]
 theorem mem_maximalAbelianLayer {V : OpenNormalSubgroup G} {x : G} :
     x ∈ maximalAbelianLayer V ↔
       x ∈ V.toSubgroup ⊔ (commutator G).topologicalClosure :=
   (Iff.rfl)
 
-/-- **The maximal abelian sublayer as a closure operator.** Its closed elements are exactly the
-abelian class-field layers (`isClosed_abelianLayerClosure_iff`), and `abelianLayerClosure.gi` is
-the Galois insertion of its closed elements into all open normal subgroups. The universal property
-of `maximalAbelianLayer` is read off from this structure. -/
+/-- *The maximal abelian sublayer as a closure operator.* Its closed elements are exactly the
+abelian class-field layers ({forward}`isClosed_abelianLayerClosure_iff`), and
+{name}`ClosureOperator.gi` of {forward}`OpenNormalSubgroup.abelianLayerClosure` is the Galois
+insertion of its closed elements into all open normal subgroups. The universal property of
+{name}`maximalAbelianLayer` is read off from this structure. -/
 def abelianLayerClosure : ClosureOperator (OpenNormalSubgroup G) :=
   .ofPred maximalAbelianLayer IsAbelianClassFieldLayer
     (fun _ _ hx ↦ mem_maximalAbelianLayer.2 (Subgroup.mem_sup_left hx))
@@ -177,13 +184,13 @@ def abelianLayerClosure : ClosureOperator (OpenNormalSubgroup G) :=
     (fun _ W hVW hW _ hx ↦
       (sup_le (fun _ h ↦ hVW h) hW : _ ≤ W.toSubgroup) (mem_maximalAbelianLayer.1 hx))
 
-/-- The closure operator `abelianLayerClosure` is `maximalAbelianLayer`. -/
+/-- The closure operator {name}`abelianLayerClosure` is {name}`maximalAbelianLayer`. -/
 @[simp]
 theorem abelianLayerClosure_apply (V : OpenNormalSubgroup G) :
     abelianLayerClosure V = maximalAbelianLayer V :=
   (rfl)
 
-/-- The closed elements of `abelianLayerClosure` are the abelian class-field layers. -/
+/-- The closed elements of {name}`abelianLayerClosure` are the abelian class-field layers. -/
 @[simp]
 theorem isClosed_abelianLayerClosure_iff {V : OpenNormalSubgroup G} :
     abelianLayerClosure.IsClosed V ↔ V.IsAbelianClassFieldLayer :=
@@ -200,7 +207,7 @@ theorem isAbelianClassFieldLayer_maximalAbelianLayer (V : OpenNormalSubgroup G) 
   abelianLayerClosure.isClosed_closure V
 
 /-- The universal property of the maximal abelian sublayer: it is the least abelian-layer
-subgroup containing `V`. -/
+subgroup containing {lean}`V`. -/
 theorem maximalAbelianLayer_le {V W : OpenNormalSubgroup G} (hVW : V ≤ W)
     (hW : IsAbelianClassFieldLayer W) : maximalAbelianLayer V ≤ W :=
   abelianLayerClosure.closure_min hVW hW
@@ -215,9 +222,9 @@ theorem maximalAbelianLayer_sup (V W : OpenNormalSubgroup G) :
     simp only [toSubgroup_maximalAbelianLayer, toSubgroup_sup]
     exact sup_sup_distrib_right _ _ _
 
-/-- The maximal abelian sublayer of the compositum of a layer `V` with an abelian layer `W` is the
-compositum of the maximal abelian sublayer of `V` with `W`: the closed commutator lies in `W`, so
-this is Dedekind's modular law. -/
+/-- The maximal abelian sublayer of the compositum of a layer {lean}`V` with an abelian layer
+{lean}`W` is the compositum of the maximal abelian sublayer of {lean}`V` with {lean}`W`: the closed
+commutator lies in {lean}`W`, so this is Dedekind's modular law. -/
 theorem maximalAbelianLayer_inf_of_isAbelianClassFieldLayer {V W : OpenNormalSubgroup G}
     (hW : IsAbelianClassFieldLayer W) :
     maximalAbelianLayer (V ⊓ W) = maximalAbelianLayer V ⊓ W :=
@@ -291,7 +298,7 @@ noncomputable def abelianizationGalEquiv {V : OpenNormalSubgroup G}
   Group.Abelianization.equivOfComm.symm
 
 open scoped IsMulCommutative in
-/-- The inverse of `abelianizationGalEquiv` is the canonical abelianization map. -/
+/-- The inverse of {name}`abelianizationGalEquiv` is the canonical abelianization map. -/
 @[simp]
 theorem abelianizationGalEquiv_symm_apply {V : OpenNormalSubgroup G}
     (hV : V.IsAbelianClassFieldLayer) (x : (NormalLayer.ofOpenNormal V).Gal) :
@@ -320,9 +327,9 @@ open TauCeti.ClassFieldTheory
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- **The abelianized Galois group of a layer has the order of the Galois group of its maximal
-abelian sublayer**: `(G ⧸ V)^ab` has `[G : V · closure [G, G]]` elements. This is the counting
-input to norm limitation. -/
+/-- *The abelianized Galois group of a layer has the order of the Galois group of its maximal
+abelian sublayer*: $`(G / V)^{\mathrm{ab}}` has $`[G : V \cdot \operatorname{closure}([G, G])]`
+elements. This is the counting input to norm limitation. -/
 theorem natCard_abelianization_gal_eq_degree_maximalAbelianLayer (V : OpenNormalSubgroup G) :
     Nat.card (Group.Abelianization (NormalLayer.ofOpenNormal V).Gal) =
       (NormalLayer.ofOpenNormal V.maximalAbelianLayer).degree := by

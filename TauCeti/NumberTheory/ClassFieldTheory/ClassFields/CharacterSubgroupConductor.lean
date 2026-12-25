@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.DirichletCharacter.FixedField
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.CharacterSubfield
 import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.CyclotomicLevel
 
+set_option doc.verso true
+
 /-!
 # The finite conductor of a cyclotomic subfield
 
@@ -17,9 +19,10 @@ For a subfield of a rational cyclotomic field, the finite class field conductor 
 by the least common multiple of the conductors of its character group. In particular,
 forming composita takes least common multiples of the finite conductors.
 
-The comparison uses `nonempty_algHom_iff_absNorm_abelianConductor_finitePart_dvd` and
-`Subgroup.characterSubfield_le_iff_dirichletConductor_dvd`. See L. C. Washington,
-*Introduction to Cyclotomic Fields*, Chapter 3, for the character-group description.
+The comparison uses
+{name (full := TauCeti.ClassFieldTheory.nonempty_algHom_iff_absNorm_abelianConductor_finitePart_dvd)}`nonempty_algHom_iff_absNorm_abelianConductor_finitePart_dvd`
+and {name}`Subgroup.characterSubfield_le_iff_dirichletConductor_dvd`. See L. C. Washington,
+_Introduction to Cyclotomic Fields_, Chapter 3, for the character-group description.
 -/
 
 public section
@@ -53,7 +56,7 @@ theorem absNorm_abelianConductor_finitePart_eq_dirichletConductor
     ((hcriterion hfN).mp dvd_rfl)
 
 omit [NeZero N] [IsCyclotomicExtension {N} ℚ L] in
-/-- The finite conductor of a compositum of abelian extensions of `ℚ` is the least common
+/-- The finite conductor of a compositum of abelian extensions of $`\mathbb{Q}` is the least common
 multiple of their finite conductors. -/
 theorem absNorm_abelianConductor_finitePart_sup (E F : IntermediateField ℚ L) :
     Ideal.absNorm (abelianConductor ℚ (E ⊔ F : IntermediateField ℚ L)).finitePart =

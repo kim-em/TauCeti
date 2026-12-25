@@ -12,39 +12,47 @@ public import TauCeti.LinearAlgebra.Determinant.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Unique
 public import TauCeti.NumberTheory.ClassFieldTheory.WeilGroup.Archimedean.Character
 public import TauCeti.RepresentationTheory.Continuous.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The one-dimensional representations of the archimedean Weil groups
 
-The irreducible finite-dimensional complex representations of `W_ℂ = ℂˣ` are one-dimensional, and
-a continuous one-dimensional representation of `W_ℂ` is multiplication by a character
-`z ↦ |z| ^ s * (z / |z|) ^ k` (`TauCeti.complexUnitsCharacter s k`). The one-dimensional
-continuous representations of `W_ℝ` are multiplication by the characters through the norm,
-`TauCeti.ClassFieldTheory.WeilGroupReal.character s ε`. This is the one-dimensional half of the
-classification of the irreducible continuous representations of the archimedean Weil groups; the
-irreducible representations of `W_ℝ` of dimension two are the inductions of characters of `ℂˣ`.
+The irreducible finite-dimensional complex representations of $`W_{\mathbb{C}} = \mathbb{C}^x` are
+one-dimensional, and a continuous one-dimensional representation of $`W_{\mathbb{C}}` is
+multiplication by a character $`z \mapsto |z|^s \cdot (z / |z|)^k`
+({forward_lean}`TauCeti.complexUnitsCharacter s k`). The one-dimensional continuous representations
+of $`W_{\mathbb{R}}` are multiplication by the characters through the norm,
+{forward_lean}`TauCeti.ClassFieldTheory.WeilGroupReal.character s ε`. This is the one-dimensional
+half of the classification of the irreducible continuous representations of the archimedean Weil
+groups; the irreducible representations of $`W_{\mathbb{R}}` of dimension two are the inductions of
+characters of $`\mathbb{C}^x`.
 
-The representations are continuous representations `TauCeti.ContinuousRep` on a space with its
-module topology; on a line, `ρ w` is multiplication by its determinant
-(`LinearMap.apply_eq_det_smul_of_finrank_eq_one`), so `W` acts by the determinant character
-`ContinuousRep.det`, which is continuous. Both statements are also given for parameters
-`G →* GL_n(ℂ)` with `n` a singleton index type, which are then the scalar matrices of a character.
+The representations are continuous representations {name}`TauCeti.ContinuousRep` on a space with its
+module topology; on a line, $`\rho w` is multiplication by its determinant
+({name}`LinearMap.apply_eq_det_smul_of_finrank_eq_one`), so $`W` acts by the determinant character
+{name (full := TauCeti.ContinuousRep.det)}`ContinuousRep.det`, which is continuous. Both statements
+are also given for parameters monoid homomorphisms from $`G` to $`\mathrm{GL}_n(\mathbb{C})` with
+$`n` a singleton index type, which are then the scalar matrices of a character.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.WeilGroupComplex.exists_eq_complexUnitsCharacter_smul`: a continuous
-  one-dimensional representation of `W_ℂ` is multiplication by `complexUnitsCharacter s k`.
-* `TauCeti.ClassFieldTheory.WeilGroupComplex.exists_eq_complexUnitsCharacter_smul_of_isIrreducible`:
-  the same for every continuous irreducible finite-dimensional representation of `W_ℂ`.
-* `TauCeti.ClassFieldTheory.WeilGroupReal.exists_eq_character_smul`: a continuous one-dimensional
-  representation of `W_ℝ` is multiplication by `character s ε`.
-* `TauCeti.ClassFieldTheory.WeilGroupComplex.exists_eq_scalar_complexUnitsCharacter`,
-  `TauCeti.ClassFieldTheory.WeilGroupReal.exists_eq_scalar_character`: the same for continuous
-  one-dimensional parameters.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupComplex.exists_eq_complexUnitsCharacter_smul`: a
+  continuous one-dimensional representation of $`W_{\mathbb{C}}` is multiplication by
+  {forward_lean (ns := TauCeti.ClassFieldTheory.WeilGroupComplex)}`complexUnitsCharacter s k`.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupComplex.exists_eq_complexUnitsCharacter_smul_of_isIrreducible`:
+  the same for every continuous irreducible finite-dimensional representation of $`W_{\mathbb{C}}`.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.exists_eq_character_smul`: a continuous
+  one-dimensional representation of $`W_{\mathbb{R}}` is multiplication by
+  {forward_lean (ns := TauCeti.ClassFieldTheory.WeilGroupReal)}`character s ε`.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupComplex.exists_eq_scalar_complexUnitsCharacter`,
+  {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.exists_eq_scalar_character`: the same for
+  continuous one-dimensional parameters.
 
 ## References
 
-* A. W. Knapp, *Local Langlands correspondence: the archimedean case*, §3, pp.401–403.
+* A. W. Knapp, _Local Langlands correspondence: the archimedean case_, §3, pp.401–403.
 -/
 
 public section
@@ -57,8 +65,8 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V] [TopologicalSpace V] [IsMod
 
 namespace WeilGroupComplex
 
-/-- **The continuous one-dimensional representations of `W_ℂ`**: `ℂˣ` acts by a character
-`z ↦ |z| ^ s * (z / |z|) ^ k`. -/
+/-- *The continuous one-dimensional representations of $`W_{\mathbb{C}}`*: $`\mathbb{C}^x` acts by a
+character $`z \mapsto |z|^s \cdot (z / |z|)^k`. -/
 theorem exists_eq_complexUnitsCharacter_smul (ρ : ContinuousRep WeilGroupComplex ℂ V)
     (h : finrank ℂ V = 1) :
     ∃ (s : ℂ) (k : ℤ), ∀ z v, ρ z v = (complexUnitsCharacter s k z : ℂ) • v := by
@@ -69,16 +77,17 @@ theorem exists_eq_complexUnitsCharacter_smul (ρ : ContinuousRep WeilGroupComple
   rw [LinearMap.apply_eq_det_smul_of_finrank_eq_one h, ← ρ.coe_det_apply_eq_linearMap_det,
     ← ContinuousRep.coe_continuousDet, hz]
 
-/-- **The continuous irreducible finite-dimensional representations of `W_ℂ`** are
-one-dimensional, and `ℂˣ` acts on them by a character `z ↦ |z| ^ s * (z / |z|) ^ k`. -/
+/-- *The continuous irreducible finite-dimensional representations of $`W_{\mathbb{C}}`* are
+one-dimensional, and $`\mathbb{C}^x` acts on them by a character
+$`z \mapsto |z|^s \cdot (z / |z|)^k`. -/
 theorem exists_eq_complexUnitsCharacter_smul_of_isIrreducible [FiniteDimensional ℂ V]
     (ρ : ContinuousRep WeilGroupComplex ℂ V) [ρ.toRepresentation.IsIrreducible] :
     finrank ℂ V = 1 ∧ ∃ (s : ℂ) (k : ℤ), ∀ z v, ρ z v = (complexUnitsCharacter s k z : ℂ) • v :=
   have h := Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative ρ.toRepresentation
   ⟨h, exists_eq_complexUnitsCharacter_smul ρ h⟩
 
-/-- **The continuous one-dimensional parameters of `W_ℂ`** are the scalar matrices of the
-characters `z ↦ |z| ^ s * (z / |z|) ^ k`. -/
+/-- *The continuous one-dimensional parameters of $`W_{\mathbb{C}}`* are the scalar matrices of the
+characters $`z \mapsto |z|^s \cdot (z / |z|)^k`. -/
 theorem exists_eq_scalar_complexUnitsCharacter {n : Type*} [Fintype n] [DecidableEq n] [Unique n]
     (r : WeilGroupComplex →* GL n ℂ) (hr : Continuous r) :
     ∃ (s : ℂ) (k : ℤ), ∀ z, r z = GeneralLinearGroup.scalar n (complexUnitsCharacter s k z) := by
@@ -92,9 +101,9 @@ end WeilGroupComplex
 
 namespace WeilGroupReal
 
-/-- **The continuous one-dimensional representations of `W_ℝ`**: `W_ℝ` acts by a character
-through the norm, `character s ε`, which is `|z| ^ (2 * s)` on `z ∈ ℂˣ` and `(-1) ^ ε` at
-`j`. -/
+/-- *The continuous one-dimensional representations of $`W_{\mathbb{R}}`*: $`W_{\mathbb{R}}` acts by
+a character through the norm, {forward_lean}`character s ε`, which is $`|z|^{2 \cdot s}` on
+$`z \in \mathbb{C}^x` and $`(-1)^{\varepsilon}` at {name}`j`. -/
 theorem exists_eq_character_smul (ρ : ContinuousRep WeilGroupReal ℂ V) (h : finrank ℂ V = 1) :
     ∃ (s : ℂ) (ε : ZMod 2), ∀ w v, ρ w v = (character s ε w : ℂ) • v := by
   have : FiniteDimensional ℂ V := Module.finite_of_finrank_eq_succ h
@@ -104,8 +113,8 @@ theorem exists_eq_character_smul (ρ : ContinuousRep WeilGroupReal ℂ V) (h : f
   rw [LinearMap.apply_eq_det_smul_of_finrank_eq_one h, ← ρ.coe_det_apply_eq_linearMap_det,
     ← ContinuousRep.coe_continuousDet, hw]
 
-/-- **The continuous one-dimensional parameters of `W_ℝ`** are the scalar matrices of the
-characters `character s ε` through the norm. -/
+/-- *The continuous one-dimensional parameters of $`W_{\mathbb{R}}`* are the scalar matrices of the
+characters {forward_lean}`character s ε` through the norm. -/
 theorem exists_eq_scalar_character {n : Type*} [Fintype n] [DecidableEq n] [Unique n]
     (r : WeilGroupReal →* GL n ℂ) (hr : Continuous r) :
     ∃ (s : ℂ) (ε : ZMod 2), ∀ w, r w = GeneralLinearGroup.scalar n (character s ε w) := by

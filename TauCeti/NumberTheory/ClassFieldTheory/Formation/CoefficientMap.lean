@@ -7,39 +7,45 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Conjugation
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of coefficient modules on finite normal layers
 
-A `G`-equivariant map `φ : A → A'` between the coefficient modules of two formations on `G`
-carries every level `A^U` into the level `A'^U`. On a finite normal layer `V ◁ U` it therefore
-induces a map `A^V → A'^V` of the coefficient modules of the layer, equivariant for the Galois
-group `U ⧸ V`; this is `NormalLayer.repMap`, through which a map of formations acts on the
-cohomology `L.H F n` of the layer.
+A $`G`-equivariant map $`\varphi : A \to A'` between the coefficient modules of two formations on
+$`G` carries every level $`A^U` into the level $`A'^U`. On a finite normal layer
+$`V \triangleleft U` it therefore induces a map $`A^V \to A'^V` of the coefficient modules of the
+layer, equivariant for the Galois group $`U / V`; this is
+{forward (full := TauCeti.ClassFieldTheory.NormalLayer.repMap)}`NormalLayer.repMap`, through which a
+map of formations acts on the cohomology $`H^n(U/V, A^V)` of the layer.
 
-Taking `V`-invariants is only left exact. A short exact sequence `0 → A → A' → A'' → 0` of
-coefficient modules gives a short exact sequence `0 → A^V → A'^V → A''^V → 0` on the layer exactly
-when every `V`-invariant element of `A''` lifts to a `V`-invariant element of `A'`, which is
-`NormalLayer.shortExact_repMap`. For the sequence `0 → (Kˢ)ˣ → I_{Kˢ} → C_{Kˢ} → 0` of a number
-field this lifting is Hilbert 90 for the top subgroup, and the resulting sequence
-`0 → Lˣ → I_L → C_L → 0` is the source of the long exact sequence relating the cohomology of the
-multiplicative, idele and idele-class formations of a layer.
+Taking $`V`-invariants is only left exact. A short exact sequence $`0 \to A \to A' \to A'' \to 0` of
+coefficient modules gives a short exact sequence $`0 \to A^V \to A'^V \to A''^V \to 0` on the layer
+exactly when every $`V`-invariant element of $`A''` lifts to a $`V`-invariant element of $`A'`,
+which is
+{forward (full := TauCeti.ClassFieldTheory.NormalLayer.shortExact_repMap)}`NormalLayer.shortExact_repMap`.
+For the sequence $`0 \to (K^s)^x \to I_{K^s} \to C_{K^s} \to 0` of a number field this lifting is
+Hilbert 90 for the top subgroup, and the resulting sequence $`0 \to L^x \to I_L \to C_L \to 0` is
+the source of the long exact sequence relating the cohomology of the multiplicative, idele and
+idele-class formations of a layer.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.NormalLayer.repMap`: the map of layer coefficient modules induced by
-  an equivariant map of coefficient modules.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.repMap`: the map of layer coefficient modules
+  induced by an equivariant map of coefficient modules.
 
 ## Main statements
 
-* `TauCeti.ClassFieldTheory.Formation.map_mem_level`: an equivariant map preserves levels.
-* `TauCeti.ClassFieldTheory.NormalLayer.shortExact_repMap`: a short exact sequence of
+* {forward}`TauCeti.ClassFieldTheory.Formation.map_mem_level`: an equivariant map preserves levels.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.shortExact_repMap`: a short exact sequence of
   coefficient modules stays short exact on a layer once invariants of the top subgroup lift.
-* `TauCeti.ClassFieldTheory.LayerRefinement.cohomologyInfl_comp_map_repMap`,
-  `TauCeti.ClassFieldTheory.LayerRestriction.cohomologyRes_comp_map_repMap` and
-  `TauCeti.ClassFieldTheory.NormalLayer.conjugateCohomologyIso_hom_comp_map_repMap`: inflation,
-  restriction and conjugation of layer cohomology commute with the maps of cohomology induced by a
-  map of coefficient modules.
+* {forward}`TauCeti.ClassFieldTheory.LayerRefinement.cohomologyInfl_comp_map_repMap`,
+  {forward}`TauCeti.ClassFieldTheory.LayerRestriction.cohomologyRes_comp_map_repMap` and
+  {forward}`TauCeti.ClassFieldTheory.NormalLayer.conjugateCohomologyIso_hom_comp_map_repMap`:
+  inflation, restriction and conjugation of layer cohomology commute with the maps of cohomology
+  induced by a map of coefficient modules.
 -/
 
 public noncomputable section
@@ -51,8 +57,8 @@ namespace TauCeti.ClassFieldTheory
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [TotallyDisconnectedSpace G] {F F' F'' : Formation G}
 
-/-- **An equivariant map of coefficient modules preserves levels**: it carries an element fixed by
-`U` to an element fixed by `U`. -/
+/-- *An equivariant map of coefficient modules preserves levels*: it carries an element fixed by
+{lean}`U` to an element fixed by {lean}`U`. -/
 theorem Formation.map_mem_level (φ : F.toRep ⟶ F'.toRep) {U : OpenSubgroup G} {x : F.toRep.V}
     (hx : x ∈ F.level U) : φ.hom x ∈ F'.level U :=
   F'.mem_level.2 fun u hu ↦ by rw [← Rep.hom_comm_apply φ, F.mem_level.1 hx u hu]
@@ -61,10 +67,10 @@ namespace NormalLayer
 
 variable (L : NormalLayer G)
 
-/-- **The map of layer coefficient modules induced by a map of coefficient modules**: an
-equivariant map `A → A'` restricts to a map `A^V → A'^V` of top levels, equivariant for the Galois
-group of the layer. Composing with `groupCohomology.map` or `groupCohomology.functor` makes a map
-of formations act on the cohomology of the layer. -/
+/-- *The map of layer coefficient modules induced by a map of coefficient modules*: an equivariant
+map $`A \to A'` restricts to a map $`A^V \to A'^V` of top levels, equivariant for the Galois group
+of the layer. Composing with {name}`groupCohomology.map` or {name}`groupCohomology.functor` makes a
+map of formations act on the cohomology of the layer. -/
 def repMap (φ : F.toRep ⟶ F'.toRep) : L.rep F ⟶ L.rep F' :=
   Rep.ofHom
     { toLinearMap := φ.hom.toLinearMap.restrict fun _ hx ↦ Formation.map_mem_level φ hx
@@ -74,18 +80,18 @@ def repMap (φ : F.toRep ⟶ F'.toRep) : L.rep F ⟶ L.rep F' :=
           ext x
           exact Rep.hom_comm_apply φ (u : G) (x : F.toRep.V) }
 
-/-- `repMap φ` applies `φ` to an element of the top level. -/
+/-- {lean}`L.repMap φ` applies {lean}`φ` to an element of the top level. -/
 @[simp]
 theorem repMap_hom_apply_coe (φ : F.toRep ⟶ F'.toRep) (x : F.level L.top) :
     (dsimp% only ((L.repMap φ).hom x : F'.toRep.V)) = φ.hom x :=
   (rfl)
 
-/-- `repMap` is functorial: it carries a composite to the composite. -/
+/-- {name}`repMap` is functorial: it carries a composite to the composite. -/
 theorem repMap_comp (φ : F.toRep ⟶ F'.toRep) (ψ : F'.toRep ⟶ F''.toRep) :
     L.repMap (φ ≫ ψ) = L.repMap φ ≫ L.repMap ψ :=
   (rfl)
 
-/-- `repMap` carries the identity to the identity. -/
+/-- {name}`repMap` carries the identity to the identity. -/
 @[simp]
 theorem repMap_id : L.repMap (𝟙 F.toRep) = 𝟙 (L.rep F) :=
   (rfl)
@@ -97,11 +103,11 @@ theorem repMap_comp_eq_zero {φ : F.toRep ⟶ F'.toRep} {ψ : F'.toRep ⟶ F''.t
   ext x
   exact hφψ.apply_apply_eq_zero x.val
 
-/-- **A short exact sequence of coefficient modules stays short exact on a layer** `V ◁ U` once
-every `V`-invariant element of the third module lifts to a `V`-invariant element of the second.
-Injectivity and exactness in the middle pass to the top levels unconditionally; the lifting
-hypothesis is exactly the surjectivity of `A'^V → A''^V`, which in general is obstructed by
-`H¹(V, A)`. -/
+/-- *A short exact sequence of coefficient modules stays short exact on a layer*
+$`V \triangleleft U` once every $`V`-invariant element of the third module lifts to a $`V`-invariant
+element of the second. Injectivity and exactness in the middle pass to the top levels
+unconditionally; the lifting hypothesis is exactly the surjectivity of $`A'^V \to A''^V`, which in
+general is obstructed by $`H^1(V, A)`. -/
 theorem shortExact_repMap {φ : F.toRep ⟶ F'.toRep} {ψ : F'.toRep ⟶ F''.toRep}
     (hφ : Function.Injective φ.hom) (hφψ : Function.Exact φ.hom ψ.hom)
     (hψ : ∀ y ∈ F''.level L.top, ∃ x ∈ F'.level L.top, ψ.hom x = y) :
@@ -122,10 +128,10 @@ theorem shortExact_repMap {φ : F.toRep ⟶ F'.toRep} {ψ : F'.toRep ⟶ F''.toR
 
 end NormalLayer
 
-/-- **Inflation commutes with maps of coefficient modules**: for a refinement `V' ◁ U` of a layer
-`V ◁ U` and an equivariant map `φ : A → A'` of coefficient modules, inflating from
-`H^n(U/V, A^V)` to `H^n(U/V', A^{V'})` and then applying `φ` is applying `φ` and then inflating
-from `H^n(U/V, A'^V)`. -/
+/-- *Inflation commutes with maps of coefficient modules*: for a refinement $`V' \triangleleft U` of
+a layer $`V \triangleleft U` and an equivariant map $`\varphi : A \to A'` of coefficient modules,
+inflating from $`H^n(U/V, A^V)` to $`H^n(U/V', A^{V'})` and then applying {lean}`φ` is applying
+{lean}`φ` and then inflating from $`H^n(U/V, A'^V)`. -/
 @[reassoc, elementwise]
 theorem LayerRefinement.cohomologyInfl_comp_map_repMap {old new : NormalLayer G}
     (T : LayerRefinement old new) (φ : F.toRep ⟶ F'.toRep) (n : ℕ) :
@@ -141,9 +147,10 @@ theorem LayerRefinement.cohomologyInfl_comp_map_repMap {old new : NormalLayer G}
   exact (new.repMap_hom_apply_coe φ _).trans
     ((congrArg φ.hom (T.repHom_hom_apply_coe F x)).trans (old.repMap_hom_apply_coe φ x).symm)
 
-/-- **Restriction commutes with maps of coefficient modules**: for a restriction `K/E` of a layer
-`K/F` and an equivariant map `φ : A → A'` of coefficient modules, restricting a class of
-`H^n(Gal(K/F), A^V)` and then applying `φ` is applying `φ` and then restricting. -/
+/-- *Restriction commutes with maps of coefficient modules*: for a restriction $`K/E` of a layer
+$`K/F` and an equivariant map $`\varphi : A \to A'` of coefficient modules, restricting a class of
+$`H^n(\operatorname{Gal}(K/F), A^V)` and then applying {lean}`φ` is applying {lean}`φ` and then
+restricting. -/
 @[reassoc, elementwise]
 theorem LayerRestriction.cohomologyRes_comp_map_repMap {small big : NormalLayer G}
     (R : LayerRestriction small big) (φ : F.toRep ⟶ F'.toRep) (n : ℕ) :
@@ -160,9 +167,10 @@ theorem LayerRestriction.cohomologyRes_comp_map_repMap {small big : NormalLayer 
     (congrArg φ.hom (R.repIso_inv_apply_coe F x))).trans
     ((R.repIso_inv_apply_coe F' _).trans (big.repMap_hom_apply_coe φ x)).symm
 
-/-- **Conjugation commutes with maps of coefficient modules**: for `g` in the ambient group and an
-equivariant map `φ : A → A'` of coefficient modules, conjugating a class of `H^n(U/V, A^V)` by `g`
-and then applying `φ` is applying `φ` and then conjugating, since `φ (g • x) = g • φ x`. -/
+/-- *Conjugation commutes with maps of coefficient modules*: for {lean}`g` in the ambient group and
+an equivariant map $`\varphi : A \to A'` of coefficient modules, conjugating a class of
+$`H^n(U/V, A^V)` by {lean}`g` and then applying {lean}`φ` is applying {lean}`φ` and then
+conjugating, since $`\varphi (g \cdot x) = g \cdot \varphi x`. -/
 @[reassoc, elementwise]
 theorem NormalLayer.conjugateCohomologyIso_hom_comp_map_repMap (L : NormalLayer G) (g : G)
     (φ : F.toRep ⟶ F'.toRep) (n : ℕ) :

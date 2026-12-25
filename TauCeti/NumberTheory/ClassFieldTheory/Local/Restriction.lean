@@ -9,54 +9,68 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Map
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.ClassFormation
 public import TauCeti.NumberTheory.ClassFieldTheory.LocalExistence.NormSubgroup
 public import TauCeti.NumberTheory.ClassFieldTheory.UnitsLayer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local class formation of a finite extension inside that of the base
 
-Let `K` be a nonarchimedean local field and `E/K` a finite extension, embedded in `Kˢ` by
-`iota : E →ₐ[K] Kˢ`. The embedding identifies `G_E` with the open subgroup of `G_K` fixing
-`iota(E)` (`TauCeti.ClassFieldTheory.localFormationHom`), and the units formation of `E` with the
-restriction of that of `K` to this subgroup (`TauCeti.ClassFieldTheory.localFormationRestrict`),
-so every finite normal layer of the formation of `E` is isomorphic to a finite normal layer of the
-formation of `K` (`TauCeti.ClassFieldTheory.localFormationLayerEquiv`).
+Let $`K` be a nonarchimedean local field and $`E/K` a finite extension, embedded in $`K^s` by
+$`\operatorname{iota} : E \to K^s`, a $`K`-algebra homomorphism. The embedding identifies $`G_E`
+with the open subgroup of $`G_K` fixing $`\operatorname{iota}(E)`
+({name}`TauCeti.ClassFieldTheory.localFormationHom`), and the units formation of $`E` with the
+restriction of that of $`K` to this subgroup
+({name}`TauCeti.ClassFieldTheory.localFormationRestrict`), so every finite normal layer of the
+formation of $`E` is isomorphic to a finite normal layer of the formation of $`K`
+({name}`TauCeti.ClassFieldTheory.localFormationLayerEquiv`).
 
-This file proves that this isomorphism matches the invariant maps of the two local class
-formations (`localClassFormation_inv_localFormationLayerEquiv`): the invariant of a class in the
-formation of `E` is the invariant of its image in the formation of `K`. Consequently the Artin map
-of a finite normal layer `V ◁ U` of the formation of `E` (the local Artin map of the extension of
-the fixed field of `U` cut out by `V`) is the abstract Artin map of the corresponding layer of the
-formation of `K` (`artinMap_localFormationLayerEquiv`). Combined with the Artin–Tate
-diagram `TauCeti.ClassFieldTheory.ClassFormation.artinMap_groundNorm` inside the formation of `K`,
-this is what relates the local Artin map of `E` to that of `K` through the norm `N_{E/K}`. The two
-ground-level facts this needs are also here: the isomorphism sends `y ∈ Eˣ` to `iota y`
-(`groundEquiv_localFormationLayerEquiv_localGroundEquiv`), and the ground-level norm of the
-corresponding restriction inside the formation of `K` is `N_{E/K}`
-(`groundNorm_layerRestriction_localFormationMap`).
+This file proves that this isomorphism matches the invariant maps of the two local class formations
+({forward (full := TauCeti.ClassFieldTheory.localClassFormation_inv_localFormationLayerEquiv)}`localClassFormation_inv_localFormationLayerEquiv`):
+the invariant of a class in the formation of $`E` is the invariant of its image in the formation of
+$`K`. Consequently the Artin map of a finite normal layer $`V \triangleleft U` of the formation of
+$`E` (the local Artin map of the extension of the fixed field of $`U` cut out by $`V`) is the
+abstract Artin map of the corresponding layer of the formation of $`K`
+({forward (full := TauCeti.ClassFieldTheory.artinMap_localFormationLayerEquiv)}`artinMap_localFormationLayerEquiv`).
+Combined with the Artin–Tate diagram
+{name}`TauCeti.ClassFieldTheory.ClassFormation.artinMap_groundNorm` inside the formation of $`K`,
+this is what relates the local Artin map of $`E` to that of $`K` through the norm $`N_{E/K}`. The
+two ground-level facts this needs are also here: the isomorphism sends $`y \in E^x` to
+$`\operatorname{iota}(y)`
+({forward (full := TauCeti.ClassFieldTheory.groundEquiv_localFormationLayerEquiv_localGroundEquiv)}`groundEquiv_localFormationLayerEquiv_localGroundEquiv`),
+and the ground-level norm of the corresponding restriction inside the formation of $`K` is
+$`N_{E/K}`
+({forward (full := TauCeti.ClassFieldTheory.groundNorm_layerRestriction_localFormationMap)}`groundNorm_layerRestriction_localFormationMap`).
 
-The comparison is first made for the local invariant `TauCeti.ClassFieldTheory.subgroupInvMap` of
-an open subgroup `U ≤ G_E` and its image `U' ≤ G_K`
-(`subgroupInvMap_explicitMap2_localFormationHomInv`), and for inflation from a layer to its ground
-subgroup (`explicitInfl2_localFormationLayerEquiv`).
+The comparison is first made for the local invariant {name}`TauCeti.ClassFieldTheory.subgroupInvMap`
+of an open subgroup $`U \le G_E` and its image $`U' \le G_K`
+({forward (full := TauCeti.ClassFieldTheory.subgroupInvMap_explicitMap2_localFormationHomInv)}`subgroupInvMap_explicitMap2_localFormationHomInv`),
+and for inflation from a layer to its ground subgroup
+({forward (full := TauCeti.ClassFieldTheory.explicitInfl2_localFormationLayerEquiv)}`explicitInfl2_localFormationLayerEquiv`).
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.subgroupInvMap_explicitMap2_localFormationHomInv`: the local invariant
-  of an open subgroup of `G_E` is that of its image in `G_K`.
-* `TauCeti.ClassFieldTheory.localClassFormation_inv_localFormationLayerEquiv`: the layer
-  isomorphism `localFormationLayerEquiv` matches the invariant maps of the local class formations.
-* `TauCeti.ClassFieldTheory.artinMap_localFormationLayerEquiv`: it carries the Artin map of a layer
-  of the formation of `E` to the Artin map of the corresponding layer of the formation of `K`.
-* `TauCeti.ClassFieldTheory.groundEquiv_localFormationLayerEquiv_localGroundEquiv`: on ground
-  levels, `localFormationLayerEquiv` sends `y ∈ Eˣ` to the unit `iota y` of the level of
-  `Gal(Kˢ/iota(E))`.
-* `TauCeti.ClassFieldTheory.groundNorm_layerRestriction_localFormationMap`: for an open normal
-  subgroup `V ≤ Gal(Kˢ/iota(E))` of `G_K`, the ground-level norm of the restriction of `V ◁ G_K` to
-  `Gal(Kˢ/iota(E))` is the field norm `N_{E/K}`.
+* {forward}`TauCeti.ClassFieldTheory.subgroupInvMap_explicitMap2_localFormationHomInv`: the local
+  invariant of an open subgroup of $`G_E` is that of its image in $`G_K`.
+* {forward}`TauCeti.ClassFieldTheory.localClassFormation_inv_localFormationLayerEquiv`: the layer
+  isomorphism {forward_lean (ns := TauCeti.ClassFieldTheory)}`localFormationLayerEquiv` matches the
+  invariant maps of the local class formations.
+* {forward}`TauCeti.ClassFieldTheory.artinMap_localFormationLayerEquiv`: it carries the Artin map of
+  a layer of the formation of $`E` to the Artin map of the corresponding layer of the formation of
+  $`K`.
+* {forward}`TauCeti.ClassFieldTheory.groundEquiv_localFormationLayerEquiv_localGroundEquiv`: on
+  ground levels, {forward_lean (ns := TauCeti.ClassFieldTheory)}`localFormationLayerEquiv` sends
+  $`y \in E^x` to the unit $`\operatorname{iota}(y)` of the level of
+  $`\operatorname{Gal}(K^s/\operatorname{iota}(E))`.
+* {forward}`TauCeti.ClassFieldTheory.groundNorm_layerRestriction_localFormationMap`: for an open
+  normal subgroup $`V \le \operatorname{Gal}(K^s/\operatorname{iota}(E))` of $`G_K`, the
+  ground-level norm of the restriction of $`V \triangleleft G_K` to
+  $`\operatorname{Gal}(K^s/\operatorname{iota}(E))` is the field norm $`N_{E/K}`.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§1 and 6.
-* J.-P. Serre, *Local Fields*, Chapter XI, §3.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§1 and 6.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3.
 -/
 
 public section
@@ -74,7 +88,8 @@ section Embedding
 variable (K : Type) [Field K] (E : Type) [Field E] [Algebra K E] [FiniteDimensional K E]
   (iota : E →ₐ[K] SeparableClosure K)
 
-/-- **The units of `Eˢ` as units of `Kˢ` form a compatible pair with `localFormationHomInv`.** -/
+/-- *The units of $`E^s` as units of $`K^s` form a compatible pair with
+{name}`localFormationHomInv`.* -/
 @[simp↓]
 theorem unitsCoeffMapSymm_localFormationHomInv_smul {U : Subgroup (AbsoluteGaloisGroup E)}
     {U' : Subgroup (AbsoluteGaloisGroup K)} (h : U' ≤ U.map (localFormationHom K E iota))
@@ -85,9 +100,9 @@ theorem unitsCoeffMapSymm_localFormationHomInv_smul {U : Subgroup (AbsoluteGaloi
   simp [localFormationHomInv_apply_coe, Subgroup.smul_def, AlgEquiv.smul_units_def]
 
 omit [FiniteDimensional K E] in
-/-- The inverse of the coefficient equivalence of `localFormationRestrict` is the coefficient map
-`unitsCoeffMapSymm` of Kummer theory: both send a unit of `Eˢ` to its image in `Kˢ` under the
-identification `Eˢ ≃ Kˢ` extending `iota`. -/
+/-- The inverse of the coefficient equivalence of {name}`localFormationRestrict` is the coefficient
+map {name}`unitsCoeffMapSymm` of Kummer theory: both send a unit of $`E^s` to its image in $`K^s`
+under the identification $`E^s \simeq K^s` extending {lean}`iota`. -/
 @[simp]
 theorem localFormationCoeffEquiv_symm_apply (y : UnitsCoeff E) :
     (localFormationCoeffEquiv K E iota).symm y = unitsCoeffMapSymm K E iota y :=
@@ -98,9 +113,10 @@ theorem localFormationCoeffEquiv_symm_apply (y : UnitsCoeff E) :
 -- `NormalLayer.explicitInfl2_conjugateCohomologyIso` in
 -- `TauCeti.NumberTheory.ClassFieldTheory.Formation.Layer.Inflation`.
 /-- The inflated cocycle of the image of a layer cocycle under a layer isomorphism from a layer
-`V ◁ U` over `E` to a layer `V' ◁ U'` over `K`, whose Galois-group map is induced by the embedding
-`U' → U` inverse to `G_E → G_K` and whose coefficient map is induced by `(Eˢ)ˣ ≃ (Kˢ)ˣ`, is the
-inflated cocycle pulled back along `U' → U` and pushed into `(Kˢ)ˣ`. -/
+$`V \triangleleft U` over {lean}`E` to a layer $`V' \triangleleft U'` over {lean}`K`, whose
+Galois-group map is induced by the embedding $`U' \to U` inverse to $`G_E \to G_K` and whose
+coefficient map is induced by $`(E^s)^x \simeq (K^s)^x`, is the inflated cocycle pulled back along
+$`U' \to U` and pushed into $`(K^s)^x`. -/
 private theorem inflCocycle2_of_localFormation (L : NormalLayer (AbsoluteGaloisGroup E))
     {L' : NormalLayer (AbsoluteGaloisGroup K)}
     (h : L'.ground.toSubgroup ≤ L.ground.toSubgroup.map (localFormationHom K E iota))
@@ -125,9 +141,10 @@ private theorem inflCocycle2_of_localFormation (L : NormalLayer (AbsoluteGaloisG
     (MulEquiv.symm_apply_eq _).2 (hgal u).symm, (MulEquiv.symm_apply_eq _).2 (hgal v).symm]
   exact hcoeff _
 
-/-- **Inflation commutes with the layer isomorphism `localFormationLayerEquiv`**: inflating the
-image of a class of a layer `V ◁ U` over `E` to the ground subgroup `U'` of the corresponding layer
-over `K` is transporting its inflation to `U` along `U' ≃ U` and `(Eˢ)ˣ ≃ (Kˢ)ˣ`. -/
+/-- *Inflation commutes with the layer isomorphism {name}`localFormationLayerEquiv`*: inflating the
+image of a class of a layer $`V \triangleleft U` over {lean}`E` to the ground subgroup $`U'` of the
+corresponding layer over {lean}`K` is transporting its inflation to $`U` along $`U' \simeq U` and
+$`(E^s)^x \simeq (K^s)^x`. -/
 theorem explicitInfl2_localFormationLayerEquiv (L : NormalLayer (AbsoluteGaloisGroup E))
     (x : L.H (unitsFormation E) 2) :
     (L.localFormationMap K E iota).explicitInfl2 (unitsCoeffEquivUnitsFormation K)
@@ -149,8 +166,9 @@ theorem explicitInfl2_localFormationLayerEquiv (L : NormalLayer (AbsoluteGaloisG
     (fun y => (localFormationLayerEquiv_coeffEquiv_apply K E iota L y).trans
       (localFormationCoeffEquiv_symm_apply K E iota _)) c c' hc'⟩
 
-/-- The unit `y ∈ Eˣ`, read in the ground level `((Eˢ)ˣ)^{G_E}` of a layer `V ◁ G_E` and carried to
-the corresponding layer over `K`, is the unit `iota y` of the level of `Gal(Kˢ/iota(E))`. -/
+/-- The unit $`y \in E^x`, read in the ground level $`((E^s)^x)^{G_E}` of a layer
+$`V \triangleleft G_E` and carried to the corresponding layer over {lean}`K`, is the unit
+$`\operatorname{iota}(y)` of the level of $`\operatorname{Gal}(K^s/\operatorname{iota}(E))`. -/
 theorem groundEquiv_localFormationLayerEquiv_localGroundEquiv
     (V : OpenNormalSubgroup (AbsoluteGaloisGroup E)) (y : Additive Eˣ) :
     (localFormationLayerEquiv K E iota (NormalLayer.ofOpenNormal V)).groundEquiv
@@ -163,9 +181,10 @@ theorem groundEquiv_localFormationLayerEquiv_localGroundEquiv
   refine Additive.toMul.injective (Units.ext ?_)
   simp [separableClosureRingEquiv_algebraMap]
 
-/-- For an open normal subgroup `V ≤ Gal(Kˢ/iota(E))` of `G_K`, the norm from the ground level
-`Gal(Kˢ/iota(E))` to the ground level `G_K` of the restriction `layerRestriction_localFormationMap`
-sends `iota x` to `N_{E/K} x`. -/
+/-- For an open normal subgroup $`V \le \operatorname{Gal}(K^s/\operatorname{iota}(E))` of $`G_K`,
+the norm from the ground level $`\operatorname{Gal}(K^s/\operatorname{iota}(E))` to the ground level
+$`G_K` of the restriction {name}`layerRestriction_localFormationMap` sends $`\operatorname{iota}(x)`
+to $`N_{E/K} x`. -/
 theorem groundNorm_layerRestriction_localFormationMap
     (V : OpenNormalSubgroup (AbsoluteGaloisGroup K))
     (hV : V ≤ (galoisSubgroup K E iota).toSubgroup) (x : Additive Eˣ) :
@@ -180,7 +199,7 @@ theorem groundNorm_layerRestriction_localFormationMap
 
 end Embedding
 
-/-! ### The local invariant of an open subgroup of `G_E` -/
+/-! ### The local invariant of an open subgroup of $`G_E` -/
 
 variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
@@ -188,7 +207,8 @@ variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [Algebra K E] [ValuativeExtension K E] [FiniteDimensional K E]
   (iota : E →ₐ[K] SeparableClosure K)
 
-/-- Every class in `H²(U, (Eˢ)ˣ)` of an open subgroup `U ≤ G_E` is restricted from `Br E`. -/
+/-- Every class in $`H^2(U, (E^s)^x)` of an open subgroup $`U \le G_E` is restricted from
+{lean}`Br E`. -/
 private theorem exists_explicitRes2_eq (U : Subgroup (AbsoluteGaloisGroup E)) [U.FiniteIndex]
     (hU : IsOpen (U : Set (AbsoluteGaloisGroup E))) (y : H2 U (UnitsCoeff E)) :
     ∃ z : Br E,
@@ -200,10 +220,11 @@ private theorem exists_explicitRes2_eq (U : Subgroup (AbsoluteGaloisGroup E)) [U
   rw [subgroupInvMap_explicitRes2, AddEquiv.apply_symm_apply, AddEquiv.apply_symm_apply,
     ← natCast_zsmul, hq]
 
-/-- **The local invariant of an open subgroup of `G_E` is that of its image in `G_K`**: for an open
-subgroup `U ≤ G_E` with image `U'` under the embedding `G_E → G_K`, a class of `H²(U, (Eˢ)ˣ)`
-transported to `H²(U', (Kˢ)ˣ)` along `U' ≃ U` and `(Eˢ)ˣ ≃ (Kˢ)ˣ` has the same invariant. For
-`U = G_E` this is `subgroupInvMap_explicitMap2`. -/
+/-- *The local invariant of an open subgroup of $`G_E` is that of its image in $`G_K`*: for an open
+subgroup $`U \le G_E` with image {lean}`U'` under the embedding $`G_E \to G_K`, a class of
+$`H^2(U, (E^s)^x)` transported to $`H^2(U', (K^s)^x)` along $`U' \simeq U` and
+$`(E^s)^x \simeq (K^s)^x` has the same invariant. For $`U = G_E` this is
+{name}`subgroupInvMap_explicitMap2`. -/
 theorem subgroupInvMap_explicitMap2_localFormationHomInv {U : Subgroup (AbsoluteGaloisGroup E)}
     [U.FiniteIndex] (hU : IsOpen (U : Set (AbsoluteGaloisGroup E)))
     {U' : Subgroup (AbsoluteGaloisGroup K)} [U'.FiniteIndex]
@@ -261,12 +282,12 @@ theorem subgroupInvMap_explicitMap2_localFormationHomInv {U : Subgroup (Absolute
     Subgroup.relIndex_map_map_of_injective _ _ (injective_localFormationHom K E iota),
     Subgroup.relIndex_top_right]
 
-/-! ### The local class formations of `E` and of `K` -/
+/-! ### The local class formations of $`E` and of $`K` -/
 
-/-- **The local class formation of `E` is that of `K` on corresponding layers**: the layer
-isomorphism `localFormationLayerEquiv` from a finite normal layer of the units formation of `E` to
-the corresponding layer of the units formation of `K` matches the invariant maps of the two local
-class formations. -/
+/-- *The local class formation of {lean}`E` is that of {lean}`K` on corresponding layers*: the layer
+isomorphism {name}`localFormationLayerEquiv` from a finite normal layer of the units formation of
+{lean}`E` to the corresponding layer of the units formation of {lean}`K` matches the invariant maps
+of the two local class formations. -/
 theorem localClassFormation_inv_localFormationLayerEquiv (L : NormalLayer (AbsoluteGaloisGroup E))
     (x : L.H (unitsFormation E) 2) :
     (localClassFormation K).inv (L.localFormationMap K E iota)
@@ -278,10 +299,11 @@ theorem localClassFormation_inv_localFormationLayerEquiv (L : NormalLayer (Absol
     (L.localFormationMap K E iota).ground.isOpen
     (L.localFormationMap_ground_toSubgroup K E iota).symm _
 
-/-- **The Artin map of a layer over `E` is the Artin map of the corresponding layer over `K`**:
-for a finite normal layer `V ◁ U` of the units formation of `E`, the Artin symbol of the image of
-`a ∈ ((Eˢ)ˣ)^U` in the corresponding layer of the units formation of `K` is the image of the Artin
-symbol of `a` under the induced isomorphism of abelianized Galois groups. -/
+/-- *The Artin map of a layer over {lean}`E` is the Artin map of the corresponding layer over
+{lean}`K`*: for a finite normal layer $`V \triangleleft U` of the units formation of {lean}`E`, the
+Artin symbol of the image of $`a \in ((E^s)^x)^U` in the corresponding layer of the units formation
+of {lean}`K` is the image of the Artin symbol of {lean}`a` under the induced isomorphism of
+abelianized Galois groups. -/
 theorem artinMap_localFormationLayerEquiv (L : NormalLayer (AbsoluteGaloisGroup E))
     (a : (unitsFormation E).level L.ground) :
     (localClassFormation K).artinMap (L.localFormationMap K E iota)

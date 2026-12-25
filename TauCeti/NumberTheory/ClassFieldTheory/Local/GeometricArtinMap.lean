@@ -7,50 +7,65 @@ module
 
 public import TauCeti.Algebra.Group.Subgroup.Ker
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.Unramified
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric normalization of the absolute local Artin map
 
-The absolute local Artin map `artinMap K : Kˣ →* G_K^ab` of a nonarchimedean local field `K` is
-normalized by arithmetic Frobenius: a uniformizer maps to the class of an arithmetic Frobenius
-lift (`isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`). Part of the literature, following
-Deligne, uses the opposite normalization, in which a uniformizer maps to a *geometric* Frobenius,
-the inverse of an arithmetic one. This file defines that map,
+The absolute local Artin map $`\operatorname{artinMap}(K)`, a monoid homomorphism from $`K^\times`
+to $`G_K^{ab}`, of a nonarchimedean local field $`K` is normalized by arithmetic Frobenius: a
+uniformizer maps to the class of an arithmetic Frobenius lift
+({name (full := TauCeti.ClassFieldTheory.isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer)}`isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`).
+Part of the literature, following Deligne, uses the opposite normalization, in which a uniformizer
+maps to a _geometric_ Frobenius, the inverse of an arithmetic one. This file defines that map,
 
-```text
+```
 geometricArtinMap K : Kˣ →* G_K^ab,    geometricArtinMap K x = (artinMap K x)⁻¹,
 ```
 
-as the arithmetic map followed by inversion in the commutative group `G_K^ab`, so that both
+as the arithmetic map followed by inversion in the commutative group $`G_K^{ab}`, so that both
 normalizations are the same reciprocity map and no second one is constructed. Its properties are
-those of `artinMap K` read through inversion.
+those of $`\operatorname{artinMap}(K)` read through inversion.
 
-* It is continuous (`continuous_geometricArtinMap`), has the same image as `artinMap K`
-  (`range_geometricArtinMap`), hence dense image (`denseRange_geometricArtinMap`), and the same
-  kernel (`ker_geometricArtinMap`). So a continuous character of `G_K^ab` with Hausdorff values is
-  determined by its values on geometric Artin symbols
-  (`continuousMonoidHom_ext_geometricArtinMap`).
-* Its unramified coordinate is the inverse, in the multiplicatively written `ℤ̂`, of the
-  normalized valuation (`unramifiedCoordinate_geometricArtinMap`). So every lift of the geometric
-  Artin symbol of a uniformizer is the inverse of an arithmetic Frobenius lift
-  (`isArithFrobeniusLift_inv_of_mk_eq_geometricArtinMap_uniformizer`), and every lift of the
-  geometric Artin symbol of a unit lies in inertia
-  (`mem_inertiaSubgroup_of_mk_eq_geometricArtinMap`).
+* It is continuous
+  ({forward (full := TauCeti.ClassFieldTheory.continuous_geometricArtinMap)}`continuous_geometricArtinMap`),
+  has the same image as $`\operatorname{artinMap}(K)`
+  ({forward (full := TauCeti.ClassFieldTheory.range_geometricArtinMap)}`range_geometricArtinMap`),
+  hence dense image
+  ({forward (full := TauCeti.ClassFieldTheory.denseRange_geometricArtinMap)}`denseRange_geometricArtinMap`),
+  and the same kernel
+  ({forward (full := TauCeti.ClassFieldTheory.ker_geometricArtinMap)}`ker_geometricArtinMap`). So a
+  continuous character of $`G_K^{ab}` with Hausdorff values is determined by its values on geometric
+  Artin symbols
+  ({forward (full := TauCeti.ClassFieldTheory.continuousMonoidHom_ext_geometricArtinMap)}`continuousMonoidHom_ext_geometricArtinMap`).
+* Its unramified coordinate is the inverse, in the multiplicatively written $`\hat{\mathbb{Z}}`, of
+  the normalized valuation
+  ({forward (full := TauCeti.ClassFieldTheory.unramifiedCoordinate_geometricArtinMap)}`unramifiedCoordinate_geometricArtinMap`).
+  So every lift of the geometric Artin symbol of a uniformizer is the inverse of an arithmetic
+  Frobenius lift
+  ({forward (full := TauCeti.ClassFieldTheory.isArithFrobeniusLift_inv_of_mk_eq_geometricArtinMap_uniformizer)}`isArithFrobeniusLift_inv_of_mk_eq_geometricArtinMap_uniformizer`),
+  and every lift of the geometric Artin symbol of a unit lies in inertia
+  ({forward (full := TauCeti.ClassFieldTheory.mem_inertiaSubgroup_of_mk_eq_geometricArtinMap)}`mem_inertiaSubgroup_of_mk_eq_geometricArtinMap`).
 * Its finite restrictions are the inverses of the finite local Artin maps
-  (`geometricArtinMap_restrict`), it is functorial for the norm of a finite extension
-  (`geometricArtinMap_norm`), and it is natural in the local field (`geometricArtinMap_congr`).
+  ({forward (full := TauCeti.ClassFieldTheory.geometricArtinMap_restrict)}`geometricArtinMap_restrict`),
+  it is functorial for the norm of a finite extension
+  ({forward (full := TauCeti.ClassFieldTheory.geometricArtinMap_norm)}`geometricArtinMap_norm`), and
+  it is natural in the local field
+  ({forward (full := TauCeti.ClassFieldTheory.geometricArtinMap_congr)}`geometricArtinMap_congr`).
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.geometricArtinMap K`: the absolute local Artin map normalized by
-  geometric Frobenius.
+* {forward}`TauCeti.ClassFieldTheory.geometricArtinMap` $`K`: the absolute local Artin map
+  normalized by geometric Frobenius.
 
 ## References
 
-* J. Tate, *Number theoretic background*, in *Automorphic forms, representations and
+* J. Tate, _Number theoretic background_, in *Automorphic forms, representations and
   L-functions*, Proc. Sympos. Pure Math. 33, Part 2 (1979), §1, for the two normalizations of the
   reciprocity map.
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §2.
 -/
 
@@ -63,10 +78,11 @@ namespace TauCeti.ClassFieldTheory
 variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- The **geometric local Artin map** `Kˣ →* G_K^ab` of a nonarchimedean local field `K`: the
-absolute local Artin map `artinMap K` followed by inversion in `G_K^ab`. It sends a uniformizer to
-the class of a geometric Frobenius, the inverse of an arithmetic Frobenius lift
-(`isArithFrobeniusLift_inv_of_mk_eq_geometricArtinMap_uniformizer`). -/
+/-- The *geometric local Artin map* (a monoid homomorphism from $`K^\times` to $`G_K^{ab}`) of a
+nonarchimedean local field {lean}`K`: the absolute local Artin map {lean}`artinMap K` followed by
+inversion in $`G_K^{ab}`. It sends a uniformizer to the class of a geometric Frobenius, the inverse
+of an arithmetic Frobenius lift
+({forward}`isArithFrobeniusLift_inv_of_mk_eq_geometricArtinMap_uniformizer`). -/
 def geometricArtinMap : Kˣ →* Field.absoluteGaloisGroupAbelianization K :=
   (artinMap K)⁻¹
 
@@ -78,7 +94,7 @@ theorem geometricArtinMap_apply (x : Kˣ) : geometricArtinMap K x = (artinMap K 
 theorem continuous_geometricArtinMap : Continuous (geometricArtinMap K) :=
   (continuous_artinMap K).inv
 
-/-- **The geometric and arithmetic local Artin maps have the same image.** -/
+/-- *The geometric and arithmetic local Artin maps have the same image.* -/
 theorem range_geometricArtinMap : (geometricArtinMap K).range = (artinMap K).range :=
   MonoidHom.range_inv _
 
@@ -88,8 +104,8 @@ theorem denseRange_geometricArtinMap : DenseRange (geometricArtinMap K) := by
   exact denseRange_artinMap K
 
 variable {K} in
-/-- **A continuous character of `G_K^ab` is determined on geometric Artin symbols.** Two continuous
-homomorphisms from `G_K^ab` to a Hausdorff topological monoid that agree on the image of the
+/-- *A continuous character of $`G_K^{ab}` is determined on geometric Artin symbols.* Two continuous
+homomorphisms from $`G_K^{ab}` to a Hausdorff topological monoid that agree on the image of the
 geometric local Artin map are equal, since that image is dense. -/
 theorem continuousMonoidHom_ext_geometricArtinMap {A : Type*} [Monoid A] [TopologicalSpace A]
     [T2Space A] {ψ₁ ψ₂ : Field.absoluteGaloisGroupAbelianization K →ₜ* A}
@@ -97,16 +113,16 @@ theorem continuousMonoidHom_ext_geometricArtinMap {A : Type*} [Monoid A] [Topolo
   ContinuousMonoidHom.ext <| congrFun <|
     (denseRange_geometricArtinMap K).equalizer ψ₁.continuous ψ₂.continuous (funext h)
 
-/-- **The geometric and arithmetic local Artin maps have the same kernel**, the intersection of the
-norm subgroups (`ker_artinMap_eq_iInf`). -/
+/-- *The geometric and arithmetic local Artin maps have the same kernel*, the intersection of the
+norm subgroups ({name}`ker_artinMap_eq_iInf`). -/
 theorem ker_geometricArtinMap : (geometricArtinMap K).ker = (artinMap K).ker :=
   MonoidHom.ker_inv _
 
 /-! ### The geometric Frobenius normalization -/
 
-/-- **The unramified coordinate of the geometric local Artin map is inverse normalized
-valuation**: the coordinate of the geometric Artin symbol of `x` is the inverse of the image of
-`v_K(x)` in the multiplicatively written profinite integers. -/
+/-- *The unramified coordinate of the geometric local Artin map is inverse normalized
+valuation*: the coordinate of the geometric Artin symbol of {lean}`x` is the inverse of the image of
+$`v_K(x)` in the multiplicatively written profinite integers. -/
 theorem unramifiedCoordinate_geometricArtinMap (x : Kˣ) :
     unramifiedCoordinate K (geometricArtinMap K x) = (zHat.ofInt (normalizedValuation K x))⁻¹ := by
   simp
@@ -119,7 +135,7 @@ theorem mem_inertiaSubgroup_of_mk_eq_geometricArtinMap (u : Kˣ)
   inv_mem_iff.1 <| mem_inertiaSubgroup_of_mk_eq_artinMap K u hu σ⁻¹ <| by
     rw [QuotientGroup.mk_inv, hσ, geometricArtinMap_apply, inv_inv]
 
-/-- **Geometric Frobenius normalization.** Every lift of the geometric Artin symbol of a
+/-- *Geometric Frobenius normalization.* Every lift of the geometric Artin symbol of a
 uniformizer is a geometric Frobenius: its inverse is an arithmetic Frobenius lift. -/
 theorem isArithFrobeniusLift_inv_of_mk_eq_geometricArtinMap_uniformizer {π : Kˣ}
     (hπ : IsUniformizer K π) (σ : Field.absoluteGaloisGroup K)
@@ -130,10 +146,12 @@ theorem isArithFrobeniusLift_inv_of_mk_eq_geometricArtinMap_uniformizer {π : K�
 
 /-! ### Finite restrictions, norm functoriality and naturality -/
 
-/-- **The finite restrictions of the geometric local Artin map are the inverses of the finite local
-Artin maps.** If `σ ∈ Gal(AlgebraicClosure K/K)` represents the geometric Artin symbol of `x ∈ Kˣ`,
-then for every finite Galois extension `L/K` embedded in the separable closure by `ι`, the Artin
-symbol of `x` in `Gal(L/K)^ab` is the inverse of the class of the restriction of `σ` to `L`. -/
+/-- *The finite restrictions of the geometric local Artin map are the inverses of the finite local
+Artin maps.* If $`\sigma \in \operatorname{Gal}(\operatorname{AlgebraicClosure}(K)/K)` represents
+the geometric Artin symbol of $`x \in K^x`, then for every finite Galois extension $`L/K` embedded
+in the separable closure by {lean}`ι`, the Artin symbol of {lean}`x` in
+$`\operatorname{Gal}(L/K)^{ab}` is the inverse of the class of the restriction of {lean}`σ` to
+{lean}`L`. -/
 theorem geometricArtinMap_restrict (L : Type*) [Field L] [Algebra K L] [FiniteDimensional K L]
     [IsGalois K L] (ι : L →ₐ[K] SeparableClosure K) (x : Kˣ) (σ : Field.absoluteGaloisGroup K)
     (hσ : (σ : Field.absoluteGaloisGroupAbelianization K) = geometricArtinMap K x) :
@@ -149,11 +167,11 @@ variable {K} (L : Type) [Field L] [Algebra K L] [FiniteDimensional K L]
   (iota : L →ₐ[K] SeparableClosure K) [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [ValuativeExtension K L]
 
-/-- **Norm functoriality of the geometric local Artin map.** Let `L/K` be a finite extension of
-nonarchimedean local fields, embedded in `Kˢ` by `iota`. If `τ ∈ Gal(AlgebraicClosure L/L)`
-represents the geometric Artin symbol of `x ∈ Lˣ`, then its image under
-`absoluteGaloisGroupExtend K L iota : G_L → G_K` represents the geometric Artin symbol of
-`N_{L/K} x`. -/
+/-- *Norm functoriality of the geometric local Artin map.* Let $`L/K` be a finite extension of
+nonarchimedean local fields, embedded in $`K^s` by {lean}`iota`. If
+$`\tau \in \operatorname{Gal}(\operatorname{AlgebraicClosure}(L)/L)` represents the geometric Artin
+symbol of $`x \in L^x`, then its image under {lean}`absoluteGaloisGroupExtend K L iota`, a map
+$`G_L \to G_K`, represents the geometric Artin symbol of $`N_{L/K} x`. -/
 theorem geometricArtinMap_norm (x : Lˣ) (τ : Field.absoluteGaloisGroup L)
     (hτ : (τ : Field.absoluteGaloisGroupAbelianization L) = geometricArtinMap L x) :
     (absoluteGaloisGroupExtend K L iota τ : Field.absoluteGaloisGroupAbelianization K) =
@@ -169,10 +187,11 @@ section Congr
 variable {K} {K' : Type} [Field K'] [ValuativeRel K'] [TopologicalSpace K']
   [IsNonarchimedeanLocalField K']
 
-/-- **The geometric local Artin map is natural in the local field.** Let `e : K ≃+* K'` be a
-continuous isomorphism of nonarchimedean local fields and `e'` an extension of `e` to the algebraic
-closures. If `σ ∈ G_K` represents the geometric Artin symbol of `x ∈ Kˣ`, then its conjugate
-`σ' = e' ∘ σ ∘ e'⁻¹ ∈ G_{K'}` represents the geometric Artin symbol of `e x`. -/
+/-- *The geometric local Artin map is natural in the local field.* Let {lean}`e : K ≃+* K'` be a
+continuous isomorphism of nonarchimedean local fields and {lean}`e'` an extension of {lean}`e` to
+the algebraic closures. If $`\sigma \in G_K` represents the geometric Artin symbol of $`x \in K^x`,
+then its conjugate $`\sigma' = e' \circ \sigma \circ e'^{-1} \in G_{K'}` represents the geometric
+Artin symbol of {lean}`e x`. -/
 theorem geometricArtinMap_congr (e : K ≃+* K') (he : Continuous e)
     (e' : AlgebraicClosure K ≃+* AlgebraicClosure K')
     (he' : ∀ c : K, e' (algebraMap K (AlgebraicClosure K) c) =

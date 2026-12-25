@@ -12,43 +12,54 @@ import TauCeti.NumberTheory.NumberField.AlgEquiv
 import TauCeti.NumberTheory.NumberField.Frobenius
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Transport
 import TauCeti.RingTheory.ClassGroup.HeightOneSpectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of the Hilbert class field
 
-Let `K` be a number field with Hilbert class field `H` inside `Kˢ`, and let `σ` be a ring
-automorphism of `K`, acting covariantly on ideal classes by `σ [𝔞] = [σ 𝔞]`. The case of interest
-is `σ ∈ Gal(K/F)` for a finite Galois extension `K/F`, but no base field `F` is needed.
+Let $`K` be a number field with Hilbert class field $`H` inside $`K^s`, and let $`\sigma` be a ring
+automorphism of $`K`, acting covariantly on ideal classes by
+$`\sigma [\mathfrak{a}] = [\sigma \mathfrak{a}]`. The case of interest is
+$`\sigma \in \operatorname{Gal}(K/F)` for a finite Galois extension $`K/F`, but no base field $`F`
+is needed.
 
-* `σ` extends to a ring automorphism `τ` of `H`
-  (`RingEquiv.exists_ringEquiv_hilbertClassField_extends`). Indeed every ring automorphism of `Kˢ`
-  preserving `K` preserves `H` (`RingEquiv.apply_mem_hilbertClassField_iff`): it carries `H`
-  onto an abelian extension of `K` that is unramified at every finite and infinite place, which
-  lies in `H` by maximality. For `K/F` Galois this says that `H` is Galois over `F`.
-* The Artin isomorphism `Cl(𝓞 K) ≃* Gal(H/K)` is equivariant
-  (`hilbertClassArtinEquiv_conj`): for every lift `τ` of `σ` and every class `c`,
-  `Art(σ c) = τ ∘ Art(c) ∘ τ⁻¹`, the conjugation `RingEquiv.algAutCongr σ τ`. The right side does
-  not depend on the lift, since two lifts differ by an element of the abelian group `Gal(H/K)`.
-  On the class of a prime `𝔭` both sides are arithmetic Frobenius elements at the prime `τ 𝔓`
-  above `σ 𝔭`, for any prime `𝔓` of `H` above `𝔭` (`RingEquiv.isArithFrobAt_algAutCongr`); these
-  agree because `H/K` is unramified, and the classes of primes generate the class group.
+* $`\sigma` extends to a ring automorphism $`\tau` of $`H`
+  ({forward}`RingEquiv.exists_ringEquiv_hilbertClassField_extends`). Indeed every ring automorphism
+  of $`K^s` preserving $`K` preserves $`H` ({forward}`RingEquiv.apply_mem_hilbertClassField_iff`):
+  it carries $`H` onto an abelian extension of $`K` that is unramified at every finite and infinite
+  place, which lies in $`H` by maximality. For $`K/F` Galois this says that $`H` is Galois over
+  $`F`.
+* The Artin isomorphism $`\operatorname{Cl}(\mathcal{O}_K) \simeq_{*} \operatorname{Gal}(H/K)` is
+  equivariant
+  ({forward (full := TauCeti.ClassFieldTheory.hilbertClassArtinEquiv_conj)}`hilbertClassArtinEquiv_conj`):
+  for every lift $`\tau` of $`\sigma` and every class $`c`,
+  $`\operatorname{Art}(\sigma c) = \tau \circ \operatorname{Art}(c) \circ \tau^{-1}`, the
+  conjugation {name}`RingEquiv.algAutCongr` applied to $`\sigma` and $`\tau`. The right side does
+  not depend on the lift, since two lifts differ by an element of the abelian group
+  $`\operatorname{Gal}(H/K)`. On the class of a
+  prime $`\mathfrak{p}` both sides are arithmetic Frobenius elements at the prime
+  $`\tau \mathfrak{P}` above $`\sigma \mathfrak{p}`, for any prime $`\mathfrak{P}` of $`H` above
+  $`\mathfrak{p}` ({name}`RingEquiv.isArithFrobAt_algAutCongr`); these agree because $`H/K` is
+  unramified, and the classes of primes generate the class group.
 
-For `K/F` Galois, the two results together say that `Gal(K/F)` acts on the abelian group
-`Gal(H/K)` by conjugation through lifts, and that the Artin isomorphism is equivariant for this
-action and the action on ideal classes.
+For $`K/F` Galois, the two results together say that $`\operatorname{Gal}(K/F)` acts on the abelian
+group $`\operatorname{Gal}(H/K)` by conjugation through lifts, and that the Artin isomorphism is
+equivariant for this action and the action on ideal classes.
 
 ## Main results
 
-* `RingEquiv.apply_mem_hilbertClassField_iff`: a ring automorphism of `Kˢ` restricting to an
-  automorphism of `K` preserves the Hilbert class field.
-* `RingEquiv.exists_ringEquiv_hilbertClassField_extends`: every ring automorphism of `K` extends
-  to the Hilbert class field.
-* `TauCeti.ClassFieldTheory.hilbertClassArtinEquiv_conj`: the Artin isomorphism carries the
-  action of `σ` on classes to conjugation by any lift of `σ`.
+* {forward}`RingEquiv.apply_mem_hilbertClassField_iff`: a ring automorphism of $`K^s` restricting to
+  an automorphism of $`K` preserves the Hilbert class field.
+* {forward}`RingEquiv.exists_ringEquiv_hilbertClassField_extends`: every ring automorphism of $`K`
+  extends to the Hilbert class field.
+* {forward}`TauCeti.ClassFieldTheory.hilbertClassArtinEquiv_conj`: the Artin isomorphism carries the
+  action of $`\sigma` on classes to conjugation by any lift of $`\sigma`.
 
 ## References
 
-* R. Sharifi, *Iwasawa Theory*, lecture notes, Propositions 1.3.1 and 1.3.2.
+* R. Sharifi, _Iwasawa Theory_, lecture notes, Propositions 1.3.1 and 1.3.2.
 -/
 
 public noncomputable section
@@ -59,10 +70,10 @@ namespace RingEquiv
 
 variable {K : Type} [Field K] [NumberField K]
 
-/-- A ring automorphism `ρ` of `Kˢ` restricting to a ring automorphism `σ` of `K` maps the Hilbert
-class field into itself: the image is an abelian extension of `K`, unramified at every finite and
-infinite place because `ρ` transports these properties along `σ`, so it lies in the Hilbert class
-field by maximality. -/
+/-- A ring automorphism {lean}`ρ` of $`K^s` restricting to a ring automorphism {lean}`σ` of
+{lean}`K` maps the Hilbert class field into itself: the image is an abelian extension of {lean}`K`,
+unramified at every finite and infinite place because {lean}`ρ` transports these properties along
+{lean}`σ`, so it lies in the Hilbert class field by maximality. -/
 private theorem apply_mem_hilbertClassField_of_mem (ρ : SeparableClosure K ≃+* SeparableClosure K)
     (σ : K ≃+* K)
     (hρ : ∀ x : K,
@@ -80,9 +91,9 @@ private theorem apply_mem_hilbertClassField_of_mem (ρ : SeparableClosure K ≃+
       IsUnramifiedAtInfinitePlaces.of_equiv_equiv σ g hcomp⟩
   exact hle ⟨g ⟨x, hx⟩, ρ.coe_intermediateFieldMap σ hρ H ⟨x, hx⟩⟩
 
-/-- **The Hilbert class field is stable under automorphisms of `Kˢ` preserving `K`.** If a ring
-automorphism `ρ` of `Kˢ` restricts on `K` to a ring automorphism `σ` of `K`, then `ρ` maps the
-Hilbert class field of `K` onto itself. -/
+/-- *The Hilbert class field is stable under automorphisms of $`K^s` preserving {lean}`K`.* If a
+ring automorphism {lean}`ρ` of $`K^s` restricts on {lean}`K` to a ring automorphism {lean}`σ` of
+{lean}`K`, then {lean}`ρ` maps the Hilbert class field of {lean}`K` onto itself. -/
 theorem apply_mem_hilbertClassField_iff (ρ : SeparableClosure K ≃+* SeparableClosure K)
     (σ : K ≃+* K)
     (hρ : ∀ x : K,
@@ -92,11 +103,11 @@ theorem apply_mem_hilbertClassField_iff (ρ : SeparableClosure K ≃+* Separable
   simpa using
     apply_mem_hilbertClassField_of_mem ρ.symm σ.symm (symm_apply_algebraMap_of_compat hρ) hx
 
-/-- **Automorphisms extend to the Hilbert class field** (Sharifi, Proposition 1.3.1). Every ring
-automorphism `σ` of a number field `K` extends to a ring automorphism `τ` of the Hilbert class
-field of `K`. For `σ ∈ Gal(K/F)` with `K/F` finite Galois, this is the extension property behind
-the Hilbert class field of `K` being Galois over `F`. The extension is unique only up to
-`Gal(hilbertClassField K / K)`. -/
+/-- *Automorphisms extend to the Hilbert class field* (Sharifi, Proposition 1.3.1). Every ring
+automorphism {lean}`σ` of a number field {lean}`K` extends to a ring automorphism $`\tau` of the
+Hilbert class field of {lean}`K`. For $`\sigma \in \operatorname{Gal}(K/F)` with $`K/F` finite
+Galois, this is the extension property behind the Hilbert class field of {lean}`K` being Galois over
+$`F`. The extension is unique only up to {lean}`Gal(hilbertClassField K / K)`. -/
 theorem exists_ringEquiv_hilbertClassField_extends (σ : K ≃+* K) :
     ∃ τ : hilbertClassField K ≃+* hilbertClassField K,
       ∀ x : K, τ (algebraMap K (hilbertClassField K) x) =
@@ -116,8 +127,9 @@ variable {K : Type} [Field K] [NumberField K]
 
 variable {σ : K ≃+* K} {τ : hilbertClassField K ≃+* hilbertClassField K}
 
-/-- Equivariance of the Artin isomorphism on the class of a prime `v`: both sides are arithmetic
-Frobenius elements at the image under `τ` of any prime of the Hilbert class field above `v`. -/
+/-- Equivariance of the Artin isomorphism on the class of a prime {lean}`v`: both sides are
+arithmetic Frobenius elements at the image under {lean}`τ` of any prime of the Hilbert class field
+above {lean}`v`. -/
 private theorem hilbertClassArtinEquiv_conj_classGroupMk
     (hτ : ∀ x : K,
       τ (algebraMap K (hilbertClassField K) x) = algebraMap K (hilbertClassField K) (σ x))
@@ -141,12 +153,15 @@ private theorem hilbertClassArtinEquiv_conj_classGroupMk
     (isArithFrobAt_hilbertClassArtinEquiv_mk0 _ Q')
     (RingEquiv.isArithFrobAt_algAutCongr σ τ hτ (isArithFrobAt_hilbertClassArtinEquiv_mk0 _ Q))
 
-/-- **Equivariance of the Artin isomorphism of the Hilbert class field** (Sharifi,
-Proposition 1.3.2). Let `σ` be a ring automorphism of `K`, acting on ideal classes by
-`σ [𝔞] = [σ 𝔞]`, and `τ` any ring automorphism of the Hilbert class field restricting to `σ`
-(one exists by `RingEquiv.exists_ringEquiv_hilbertClassField_extends`). Then the Artin symbol of
-`σ c` is the conjugate `τ ∘ Art(c) ∘ τ⁻¹` of the Artin symbol of `c`, whose underlying ring
-automorphism is `τ.symm.trans (Art(c).trans τ)` (`RingEquiv.toRingEquiv_algAutCongr`). -/
+/-- *Equivariance of the Artin isomorphism of the Hilbert class field* (Sharifi, Proposition 1.3.2).
+Let {lean}`σ` be a ring automorphism of {lean}`K`, acting on ideal classes by
+$`\sigma [\mathfrak{a}] = [\sigma \mathfrak{a}]`, and {lean}`τ` any ring automorphism of the Hilbert
+class field restricting to {lean}`σ` (one exists by
+{name}`RingEquiv.exists_ringEquiv_hilbertClassField_extends`). Then the Artin symbol of $`\sigma c`
+is the conjugate $`\tau \circ \operatorname{Art}(c) \circ \tau^{-1}` of the Artin symbol of
+{lean}`c`, whose underlying ring automorphism is {lean}`τ.symm` followed by the
+{name}`RingEquiv.trans` of $`\operatorname{Art}(c)` and {lean}`τ`
+({name}`RingEquiv.toRingEquiv_algAutCongr`). -/
 theorem hilbertClassArtinEquiv_conj
     (hτ : ∀ x : K,
       τ (algebraMap K (hilbertClassField K) x) = algebraMap K (hilbertClassField K) (σ x))

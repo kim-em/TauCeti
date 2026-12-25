@@ -11,57 +11,72 @@ public import TauCeti.NumberTheory.LocalField.RootsOfUnity.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Bockstein.Integral
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.IntegralCriterion
 public import TauCeti.Topology.Algebra.Group.ClosedSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict cohomological dimension of the absolute Galois group of a local field
 
-For a nonarchimedean local field `K` and a prime `ℓ` invertible in `K`, this file proves
+For a nonarchimedean local field $`K` and a prime $`\mathcal{l}` invertible in $`K`, this file
+proves
 
-```text
-scd_ℓ G_K = 2
-```
+$$`\operatorname{scd}_{\ell} G_K = 2`
 
-(`strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two_of_isUnit`), and in particular
-`scd_ℓ G_K = 2` for every prime `ℓ` when `K` has characteristic zero
-(`strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two`).
+({forward (full := TauCeti.ClassFieldTheory.strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two_of_isUnit)}`strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two_of_isUnit`),
+and in particular $`\operatorname{scd}_{\ell} G_K = 2` for every prime $`\mathcal{l}` when $`K` has
+characteristic zero
+({forward (full := TauCeti.ClassFieldTheory.strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two)}`strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two`).
 
-The lower bound is `cd_ℓ G_K ≤ scd_ℓ G_K` with `cd_ℓ G_K = 2`. For the upper bound, the criterion
-`TauCeti.strictCohomologicalDimensionAt_le_iff_forall_openSubgroup` (NSW (3.3.4)) asks, besides
-`cd_ℓ G_K ≤ 2`, that the `ℓ`-primary component of `H³(U, ℤ)` vanish for every open subgroup `U`
-of `G_K` (`primaryComponent_h3_int_eq_bot_of_isOpen`). The subgroup `U` is the absolute Galois
-group of a finite extension `E` of `K`, again a local field, and:
+The lower bound is $`\operatorname{cd}_{\ell} G_K \le \operatorname{scd}_{\ell} G_K` with
+$`cd_{\mathcal{l}} G_K = 2`. For the upper bound, the criterion
+{name}`TauCeti.strictCohomologicalDimensionAt_le_iff_forall_openSubgroup` (NSW (3.3.4)) asks,
+besides $`cd_{\mathcal{l}} G_K \le 2`, that the $`\mathcal{l}`-primary component of
+$`H^3(U, \mathbb{Z})` vanish for every open subgroup $`U` of $`G_K`
+({forward (full := TauCeti.ClassFieldTheory.primaryComponent_h3_int_eq_bot_of_isOpen)}`primaryComponent_h3_int_eq_bot_of_isOpen`).
+The subgroup $`U` is the absolute Galois group of a finite extension $`E` of $`K`, again a local
+field, and:
 
-* **`H²(G_E, ℤ/n)` is killed by the exponent of `μₙ(E)`** (`nsmul_H2_zmod_eq_zero`). By local Tate
-  duality, `H²(G_E, ℤ/n)` embeds into the dual of `H⁰(G_E, Hom(ℤ/n, μₙ)) = Hom(ℤ/n, μₙ(E))`
-  (`TauCeti.ClassFieldTheory.dualityMap2_kummerCoeff_bijective`). Since the `ℓ`-power roots of
-  unity of `E` form a finite group of some order `ℓᵐ`
-  (`TauCeti.finite_pPowerRootsOfUnity`), `ℓᵐ` kills `H²(G_E, ℤ/ℓᵏ)` for every `k`.
-* **`H³(U, ℤ/ℓᵐ) = 0`**, because `cd_ℓ U ≤ cd_ℓ G_K = 2`.
+* *$`H^2(G_E, \mathbb{Z}/n)` is killed by the exponent of $`\mu_n(E)`*
+  ({forward (full := TauCeti.ClassFieldTheory.nsmul_H2_zmod_eq_zero)}`nsmul_H2_zmod_eq_zero`). By
+  local Tate duality, $`H^2(G_E, \mathbb{Z}/n)` embeds into the dual of
+  $`H^0(G_E, \operatorname{Hom}(\mathbb{Z}/n, \mu_n)) = \operatorname{Hom}(\mathbb{Z}/n, \mu_n(E))`
+  ({name}`TauCeti.ClassFieldTheory.dualityMap2_kummerCoeff_bijective`). Since the
+  $`\mathcal{l}`-power roots of unity of $`E` form a finite group of some order $`\mathcal{l}^m`
+  ({name}`TauCeti.finite_pPowerRootsOfUnity`), $`\mathcal{l}^m` kills
+  $`H^2(G_E, \mathbb{Z}/\mathcal{l}^k)` for every $`k`.
+* *$`H^3(U, \mathbb{Z}/\mathcal{l}^m) = 0`*, because
+  $`cd_{\mathcal{l}} U \le cd_{\mathcal{l}} G_K = 2`.
 
-These two facts give the vanishing of the `ℓ`-primary part of `H³(U, ℤ)` through the integral
-Bockstein sequences `0 → ℤ → ℤ → ℤ/ℓᵏ → 0`
-(`TauCeti.primaryComponent_continuousCohomology_int_eq_bot`). This is the argument of NSW, which
-identifies `H³(U, ℤ)(ℓ)` with `H²(U, ℚ_ℓ/ℤ_ℓ)`, the dual of the inverse limit of the `μ_{ℓᵏ}(E)`
-under `ℓ`-th powers, which vanishes because `μ_{ℓ^∞}(E)` is finite.
+These two facts give the vanishing of the $`\mathcal{l}`-primary part of $`H^3(U, \mathbb{Z})`
+through the integral Bockstein sequences
+$`0 \to \mathbb{Z} \to \mathbb{Z} \to \mathbb{Z}/\mathcal{l}^k \to 0`
+({name}`TauCeti.primaryComponent_continuousCohomology_int_eq_bot`). This is the argument of NSW,
+which identifies $`H^3(U, \mathbb{Z})(\mathcal{l})` with
+$`H^2(U, \mathbb{Q}_{\mathcal{l}}/\mathbb{Z}_{\mathcal{l}})`, the dual of the inverse limit of the
+$`\mu_{\mathcal{l}^k}(E)` under $`\mathcal{l}`-th powers, which vanishes because
+$`\mu_{\mathcal{l}^{\infty}}(E)` is finite.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.nsmul_H2_zmod_eq_zero`: `e • H²(G_K, ℤ/n) = 0` whenever `e` kills
-  `μₙ(K)`, for `n` invertible in `K`.
-* `TauCeti.ClassFieldTheory.primaryComponent_h3_int_eq_bot_of_isOpen`: the `ℓ`-primary component
-  of `H³(U, ℤ)` vanishes for every open subgroup `U` of `G_K`.
-* `TauCeti.ClassFieldTheory.strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two_of_isUnit`:
-  `scd_ℓ G_K = 2` for `ℓ` invertible in `K`.
-* `TauCeti.ClassFieldTheory.strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two`:
-  **`scd_ℓ G_K = 2`** for a local field `K` of characteristic zero and every prime `ℓ`.
-* `TauCeti.ClassFieldTheory.strictCohomologicalDimensionAt_galSeparableClosure_eq_two`: the same
-  on `AbsoluteGaloisGroup K = Gal(Kˢ/K)`.
+* {forward}`TauCeti.ClassFieldTheory.nsmul_H2_zmod_eq_zero`: $`e \cdot H^2(G_K, \mathbb{Z}/n) = 0`
+  whenever $`e` kills $`\mu_n(K)`, for $`n` invertible in $`K`.
+* {forward}`TauCeti.ClassFieldTheory.primaryComponent_h3_int_eq_bot_of_isOpen`: the
+  $`\mathcal{l}`-primary component of $`H^3(U, \mathbb{Z})` vanishes for every open subgroup $`U` of
+  $`G_K`.
+* {forward}`TauCeti.ClassFieldTheory.strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two_of_isUnit`:
+  $`\operatorname{scd}_{\ell} G_K = 2` for $`\mathcal{l}` invertible in $`K`.
+* {forward}`TauCeti.ClassFieldTheory.strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two`:
+  *$`\operatorname{scd}_{\ell} G_K = 2`* for a local field $`K` of characteristic zero and every
+  prime $`\mathcal{l}`.
+* {forward}`TauCeti.ClassFieldTheory.strictCohomologicalDimensionAt_galSeparableClosure_eq_two`: the
+  same on $`\operatorname{AbsoluteGaloisGroup}(K) = \operatorname{Gal}(K^{\mathrm{s}}/K)`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.3.4) and
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.3.4) and
   (7.2.5).
-* J.-P. Serre, *Galois Cohomology*, Ch. II, §5.3.
+* J.-P. Serre, _Galois Cohomology_, Ch. II, §5.3.
 -/
 
 public section
@@ -74,7 +89,7 @@ attribute [local instance] trivialZModAction integralAction cyclicContinuousSMul
 
 variable {K : Type} [Field K]
 
-/-! ### `H²` with trivial cyclic coefficients -/
+/-! ### $`H^2` with trivial cyclic coefficients -/
 
 section TrivialZMod
 
@@ -82,8 +97,9 @@ variable {n : ℕ} {e : ℕ} [DistribMulAction (AbsoluteGaloisGroup K) (ZMod n)]
   (htriv : ∀ (g : AbsoluteGaloisGroup K) (m : ZMod n), g • m = m)
 include htriv
 
-/-- The invariants of `Hom(ℤ/n, μₙ)` are killed by every `e` killing `μₙ(K)`: an invariant
-homomorphism is determined by its value at `1`, a root of unity fixed by `G_K`, hence one of `K`. -/
+/-- The invariants of $`\operatorname{Hom}(\mathbb{Z}/n, \mu_n)` are killed by every {lean}`e`
+killing $`\mu_n(K)`: an invariant homomorphism is determined by its value at $`1`, a root of unity
+fixed by $`G_K`, hence one of {lean}`K`. -/
 private theorem nsmul_H0_internalHom_eq_zero [NeZero n] (he : ∀ ζ : Kˣ, ζ ^ n = 1 → ζ ^ e = 1)
     (φ : H0 (AbsoluteGaloisGroup K)
       (InternalHom (AbsoluteGaloisGroup K) (ZMod n) (KummerCoeff K n))) :
@@ -114,9 +130,9 @@ private theorem nsmul_H0_internalHom_eq_zero [NeZero n] (he : ∀ ζ : Kˣ, ζ ^
 variable [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
   [ContinuousSMul (AbsoluteGaloisGroup K) (ZMod n)]
 
-/-- **`H²(G_K, ℤ/n)` is killed by the exponent of `μₙ(K)`.** For `n` invertible in the local field
-`K` and `G_K` acting trivially on `ℤ/n`, if `e` kills every `n`th root of unity of `K`, then `e`
-kills `H²(G_K, ℤ/n)`. -/
+/-- *$`H^2(G_K, \mathbb{Z}/n)` is killed by the exponent of $`\mu_n(K)`.* For {lean}`n` invertible
+in the local field {lean}`K` and $`G_K` acting trivially on $`\mathbb{Z}/n`, if {lean}`e` kills
+every {lean}`n`th root of unity of {lean}`K`, then {lean}`e` kills $`H^2(G_K, \mathbb{Z}/n)`. -/
 theorem nsmul_H2_zmod_eq_zero (hn : IsUnit (n : K)) (he : ∀ ζ : Kˣ, ζ ^ n = 1 → ζ ^ e = 1)
     (y : H2 (AbsoluteGaloisGroup K) (ZMod n)) : e • y = 0 := by
   have : NeZero n := NeZero.of_neZero_natCast K (h := ⟨hn.ne_zero⟩)
@@ -134,9 +150,10 @@ section OpenSubgroup
 
 variable [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] {ℓ : ℕ} [Fact ℓ.Prime]
 
-/-- For an open subgroup `V` of `G_K` and a prime `ℓ` invertible in `K`, a single power `ℓᵐ` kills
-`H²(V, ℤ/ℓᵏ)` for every `k`: `V` is the absolute Galois group of a finite extension `E` of `K`,
-whose `ℓ`-power roots of unity form a finite group of order `ℓᵐ`. -/
+/-- For an open subgroup {lean}`V` of $`G_K` and a prime {lean}`ℓ` invertible in {lean}`K`, a single
+power $`\mathcal{l}^m` kills $`H^2(V, \mathbb{Z}/\mathcal{l}^k)` for every $`k`: {lean}`V` is the
+absolute Galois group of a finite extension $`E` of {lean}`K`, whose {lean}`ℓ`-power roots of unity
+form a finite group of order $`\mathcal{l}^m`. -/
 private theorem exists_pow_nsmul_H2_eq_zero (hℓ : IsUnit (ℓ : K))
     (V : Subgroup (AbsoluteGaloisGroup K)) (hV : IsOpen (V : Set (AbsoluteGaloisGroup K))) :
     ∃ m : ℕ, ∀ (k : ℕ) (y : H2 V (ULift (ZMod (ℓ ^ k)))), ℓ ^ m • y = 0 := by
@@ -177,8 +194,9 @@ private theorem exists_pow_nsmul_H2_eq_zero (hℓ : IsUnit (ℓ : K))
   exact χ.injective ((map_nsmul χ (ℓ ^ m) y).trans
     ((nsmul_H2_zmod_eq_zero (K := E) (fun _ _ ↦ rfl) hn he (χ y)).trans (map_zero χ).symm))
 
-/-- **The `ℓ`-primary part of `H³(U, ℤ)` vanishes** for every open subgroup `U` of `G_K`, the
-integers carrying the trivial action, for a prime `ℓ` invertible in the local field `K`. -/
+/-- *The {lean}`ℓ`-primary part of $`H^3(U, \mathbb{Z})` vanishes* for every open subgroup {lean}`U`
+of $`G_K`, the integers carrying the trivial action, for a prime {lean}`ℓ` invertible in the local
+field {lean}`K`. -/
 theorem primaryComponent_h3_int_eq_bot_of_isOpen (hℓ : IsUnit (ℓ : K))
     (U : Subgroup (Field.absoluteGaloisGroup K))
     (hU : IsOpen (U : Set (Field.absoluteGaloisGroup K))) :
@@ -223,8 +241,8 @@ end OpenSubgroup
 
 variable [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- **`scd_ℓ G_K = 2`** for a nonarchimedean local field `K` and a prime `ℓ` invertible in `K`
-(NSW (7.2.5)). -/
+/-- *$`\operatorname{scd}_{\ell} G_K = 2`* for a nonarchimedean local field {lean}`K` and a prime
+{lean}`ℓ` invertible in {lean}`K` (NSW (7.2.5)). -/
 theorem strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two_of_isUnit {ℓ : ℕ}
     [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : K)) :
     strictCohomologicalDimensionAt.{0} ℓ (Field.absoluteGaloisGroup K) = 2 := by
@@ -234,18 +252,19 @@ theorem strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two_of_isUnit {ℓ
   rw [← hcd]
   exact cohomologicalDimensionAt_le_strictCohomologicalDimensionAt _ _
 
-/-- **`scd_ℓ G_K = 2`** for every prime `ℓ` and every nonarchimedean local field `K` of
-characteristic zero, that is every finite extension of some `ℚ_p` (NSW (7.2.5)): every prime is
-invertible in `K`. -/
+/-- *$`\operatorname{scd}_{\ell} G_K = 2`* for every prime {lean}`ℓ` and every nonarchimedean local
+field {lean}`K` of characteristic zero, that is every finite extension of some $`\mathbb{Q}_p` (NSW
+(7.2.5)): every prime is invertible in {lean}`K`. -/
 theorem strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two [CharZero K] (ℓ : ℕ)
     [Fact ℓ.Prime] : strictCohomologicalDimensionAt.{0} ℓ (Field.absoluteGaloisGroup K) = 2 :=
   strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two_of_isUnit
     (Nat.cast_ne_zero.2 (Fact.out : ℓ.Prime).ne_zero).isUnit
 
-/-- **`scd_ℓ Gal(Kˢ/K) = 2`** for every prime `ℓ` and every nonarchimedean local field `K` of
-characteristic zero: `strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two`, read on
-`AbsoluteGaloisGroup K = Gal(Kˢ/K)` through the restriction isomorphism
-`absoluteGaloisGroupRestrictEquiv`. -/
+/-- *$`\operatorname{scd}_{\ell} \operatorname{Gal}(K^{\mathrm{s}}/K) = 2`* for every prime
+{lean}`ℓ` and every nonarchimedean local field {lean}`K` of characteristic zero:
+{name}`strictCohomologicalDimensionAt_absoluteGaloisGroup_eq_two`, read on
+$`\operatorname{AbsoluteGaloisGroup}(K) = \operatorname{Gal}(K^{\mathrm{s}}/K)` through the
+restriction isomorphism {name}`absoluteGaloisGroupRestrictEquiv`. -/
 theorem strictCohomologicalDimensionAt_galSeparableClosure_eq_two [CharZero K] (ℓ : ℕ)
     [Fact ℓ.Prime] : strictCohomologicalDimensionAt.{0} ℓ (AbsoluteGaloisGroup K) = 2 := by
   rw [← strictCohomologicalDimensionAt_congr (absoluteGaloisGroupRestrictEquiv K),

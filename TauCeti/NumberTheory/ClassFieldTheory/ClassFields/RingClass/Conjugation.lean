@@ -12,55 +12,69 @@ public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.Conjugati
 import TauCeti.NumberTheory.NumberField.AlgEquiv
 import TauCeti.NumberTheory.NumberField.AutomorphismAction
 import TauCeti.NumberTheory.NumberField.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of ring class fields and the dihedral relation
 
-Let `O` be an order of a number field `K`, with ring class field `H = ringClassField O`, and let
-`σ` be an automorphism of `K` preserving `O`. If `τ` is a ring automorphism of `H` restricting to
-`σ` on `K`, then ring-class reciprocity `Art : Pic O ≃* Gal(H/K)` is equivariant
-(`ringClassArtinEquiv_picClass_smul`): for every ideal `J` of `𝓞 K` prime to the conductor,
+Let $`O` be an order of a number field $`K`, with ring class field
+$`H = \operatorname{ringClassField}(O)`, and let $`\sigma` be an automorphism of $`K` preserving
+$`O`. If $`\tau` is a ring automorphism of $`H` restricting to $`\sigma` on $`K`, then ring-class
+reciprocity $`\operatorname{Art} : \operatorname{Pic}(O) \simeq_{*} \operatorname{Gal}(H/K)` is
+equivariant
+({forward (full := TauCeti.ClassFieldTheory.ringClassArtinEquiv_picClass_smul)}`ringClassArtinEquiv_picClass_smul`):
+for every ideal $`J` of $`\mathcal{O} K` prime to the conductor,
 
-`Art([σJ ∩ O]) = τ ∘ Art([J ∩ O]) ∘ τ⁻¹`,
+$`\operatorname{Art}([\sigma J \cap O]) = \tau \circ \operatorname{Art}([J \cap O]) \circ \tau^{-1}`,
 
-the right side being `RingEquiv.algAutCongr σ τ` applied to `Art([J ∩ O])`. For a prime `J` both
-sides are arithmetic Frobenius elements at the prime `τQ` above `σJ`, for any prime `Q` of `H`
-above `J`, and `H/K` is unramified there; both sides are multiplicative in `J`. This follows the
-equivariance of the Artin isomorphism of the Hilbert class field
-(`TauCeti.ClassFieldTheory.hilbertClassArtinEquiv_conj`), with Picard classes of contractions to
-`O` in place of ideal classes.
+the right side being {name}`RingEquiv.algAutCongr` of $`\sigma` and $`\tau` applied to
+$`\operatorname{Art}([J \cap O])`. For a
+prime $`J` both sides are arithmetic Frobenius elements at the prime $`\tau Q` above $`\sigma J`,
+for any prime $`Q` of $`H` above $`J`, and $`H/K` is unramified there; both sides are multiplicative
+in $`J`. This follows the equivariance of the Artin isomorphism of the Hilbert class field
+({name (scope := "TauCeti.NumberTheory.ClassFieldTheory.ClassFields.Conjugation")}`TauCeti.ClassFieldTheory.hilbertClassArtinEquiv_conj`),
+with Picard classes of contractions to $`O` in place of ideal classes.
 
-For a quadratic field `K` and the nontrivial `σ ∈ Gal(K/ℚ)`, which preserves every order, `σ`
-inverts Picard classes (`NumberFieldOrder.picClass_smul_eq_inv`). So every lift `τ` of `σ`
-conjugates each `g ∈ Gal(H/K)` to its inverse (`algAutCongr_ringClassField_eq_inv`):
-`τ g τ⁻¹ = g⁻¹`. Since `H/ℚ` is Galois (`isGalois_ringClassField_of_finrank_eq_two`), `Gal(H/ℚ)`
-acts on `Gal(H/K)` through `Gal(K/ℚ)` by inversion: in `Gal(H/ℚ)`, every `τ` not fixing `K`
-pointwise satisfies `τ g τ⁻¹ = g⁻¹` for all `g ∈ Gal(H/K)`
-(`mul_restrictScalars_mul_inv_eq_of_ringClassField`). For `K` imaginary quadratic, this applies to
-complex conjugation with respect to any complex embedding of `H`
-(`mul_restrictScalars_mul_inv_eq_of_ringClassField_of_isConj`). No ring class field is asserted to
-be a CM field.
+For a quadratic field $`K` and the nontrivial $`\sigma \in \operatorname{Gal}(K/\mathbb{Q})`, which
+preserves every order, $`\sigma` inverts Picard classes
+({name (full := TauCeti.GlobalNumberFields.NumberFieldOrder.picClass_smul_eq_inv)}`NumberFieldOrder.picClass_smul_eq_inv`).
+So every lift $`\tau` of $`\sigma` conjugates each $`g \in \operatorname{Gal}(H/K)` to its inverse
+({forward (full := TauCeti.ClassFieldTheory.algAutCongr_ringClassField_eq_inv)}`algAutCongr_ringClassField_eq_inv`):
+$`\tau g \tau^{-1} = g^{-1}`. Since $`H/\mathbb{Q}` is Galois
+({name (scope := "TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RingClass.QuadraticGalois")}`TauCeti.ClassFieldTheory.isGalois_ringClassField_of_finrank_eq_two`),
+$`\operatorname{Gal}(H/\mathbb{Q})` acts on $`\operatorname{Gal}(H/K)` through
+$`\operatorname{Gal}(K/\mathbb{Q})` by inversion: in $`\operatorname{Gal}(H/\mathbb{Q})`, every
+$`\tau` not fixing $`K` pointwise satisfies $`\tau g \tau^{-1} = g^{-1}` for all
+$`g \in \operatorname{Gal}(H/K)`
+({forward (full := TauCeti.ClassFieldTheory.mul_restrictScalars_mul_inv_eq_of_ringClassField)}`mul_restrictScalars_mul_inv_eq_of_ringClassField`).
+For $`K` imaginary quadratic, this applies to complex conjugation with respect to any complex
+embedding of $`H`
+({forward (full := TauCeti.ClassFieldTheory.mul_restrictScalars_mul_inv_eq_of_ringClassField_of_isConj)}`mul_restrictScalars_mul_inv_eq_of_ringClassField_of_isConj`).
+No ring class field is asserted to be a CM field.
 
 The dihedral relation is the input that makes Kolyvagin's derivative classes for Heegner points
 eigenvectors for complex conjugation.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.ringClassArtinEquiv_picClass_smul`: ring-class reciprocity is
-  equivariant for automorphisms of `K` preserving `O`.
-* `TauCeti.ClassFieldTheory.algAutCongr_ringClassField_eq_inv`: in a quadratic field, any lift of
-  the nontrivial automorphism of `K` conjugates `g ∈ Gal(H/K)` to `g⁻¹`.
-* `TauCeti.ClassFieldTheory.mul_restrictScalars_mul_inv_eq_of_ringClassField`: the same relation
-  in `Gal(H/ℚ)`, for every element not fixing `K`.
-* `TauCeti.ClassFieldTheory.mul_restrictScalars_mul_inv_eq_of_ringClassField_of_isConj`: the
-  relation for complex conjugation when `K` is imaginary quadratic.
+* {forward}`TauCeti.ClassFieldTheory.ringClassArtinEquiv_picClass_smul`: ring-class reciprocity is
+  equivariant for automorphisms of $`K` preserving $`O`.
+* {forward}`TauCeti.ClassFieldTheory.algAutCongr_ringClassField_eq_inv`: in a quadratic field, any
+  lift of the nontrivial automorphism of $`K` conjugates $`g \in \operatorname{Gal}(H/K)` to
+  $`g^{-1}`.
+* {forward}`TauCeti.ClassFieldTheory.mul_restrictScalars_mul_inv_eq_of_ringClassField`: the same
+  relation in $`\operatorname{Gal}(H/\mathbb{Q})`, for every element not fixing $`K`.
+* {forward}`TauCeti.ClassFieldTheory.mul_restrictScalars_mul_inv_eq_of_ringClassField_of_isConj`:
+  the relation for complex conjugation when $`K` is imaginary quadratic.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §9, Lemma 9.3 and its proof.
-* B. H. Gross, *Kolyvagin's work on modular elliptic curves*, L-functions and arithmetic (Durham,
+* D. A. Cox, _Primes of the Form x² + ny²_, §9, Lemma 9.3 and its proof.
+* B. H. Gross, _Kolyvagin's work on modular elliptic curves_, L-functions and arithmetic (Durham,
   1989), §3, p. 238.
-* R. Sharifi, *Iwasawa Theory*, lecture notes, Proposition 1.3.2.
+* R. Sharifi, _Iwasawa Theory_, lecture notes, Proposition 1.3.2.
 -/
 
 public section
@@ -78,9 +92,9 @@ variable (hσ : ∀ x : K, σ x ∈ O.toSubalgebra ↔ x ∈ O.toSubalgebra)
   {τ : ringClassField O ≃+* ringClassField O}
   (hτ : ∀ x : K, τ (algebraMap K (ringClassField O) x) = algebraMap K (ringClassField O) (σ x))
 
-/-- Equivariance of ring-class reciprocity at a prime `J`: both sides are arithmetic Frobenius
-elements at the image under `τ` of any prime of the ring class field above `J`, a prime above `σJ`
-at which the ring class field is unramified. -/
+/-- Equivariance of ring-class reciprocity at a prime {lean}`J`: both sides are arithmetic Frobenius
+elements at the image under {lean}`τ` of any prime of the ring class field above {lean}`J`, a prime
+above $`\sigma J` at which the ring class field is unramified. -/
 private theorem ringClassArtinEquiv_picClass_smul_of_isPrime
     (J : integralIdealsPrimeTo O.conductorModulus) (hJ : (J : Ideal (𝓞 K)).IsPrime) :
     ringClassArtinEquiv O (O.picClass ⟨σ • (J : Ideal (𝓞 K)),
@@ -111,12 +125,14 @@ private theorem ringClassArtinEquiv_picClass_smul_of_isPrime
     (RingEquiv.isArithFrobAt_algAutCongr (σ : K ≃+* K) τ hτ
       (isArithFrobAt_ringClassArtinEquiv_picClass O J Q))
 
-/-- **Equivariance of ring-class reciprocity.** Let `σ` be an automorphism of `K` preserving the
-order `O`, and `τ` a ring automorphism of the ring class field `H` of `O` restricting to `σ` on
-`K`. For every ideal `J` of `𝓞 K` prime to the conductor of `O`, the Artin symbol of the Picard
-class of `σJ` is the conjugate `τ ∘ Art([J]) ∘ τ⁻¹` of the Artin symbol of the Picard class of `J`,
-whose underlying ring automorphism is `τ.symm.trans (Art([J]).trans τ)`
-(`RingEquiv.toRingEquiv_algAutCongr`). -/
+/-- *Equivariance of ring-class reciprocity.* Let {lean}`σ` be an automorphism of {lean}`K`
+preserving the order {lean}`O`, and {lean}`τ` a ring automorphism of the ring class field $`H` of
+{lean}`O` restricting to {lean}`σ` on {lean}`K`. For every ideal {lean}`J` of {lean}`𝓞 K` prime to
+the conductor of {lean}`O`, the Artin symbol of the Picard class of $`\sigma J` is the conjugate
+$`\tau \circ \operatorname{Art}([J]) \circ \tau^{-1}` of the Artin symbol of the Picard class of
+{lean}`J`, whose underlying ring automorphism is the composite of $`\tau^{-1}`, then
+$`\operatorname{Art}([J])`, then $`\tau`, formed with {name}`RingEquiv.symm` and
+{name}`RingEquiv.trans` ({name}`RingEquiv.toRingEquiv_algAutCongr`). -/
 theorem ringClassArtinEquiv_picClass_smul (J : integralIdealsPrimeTo O.conductorModulus) :
     ringClassArtinEquiv O (O.picClass ⟨σ • (J : Ideal (𝓞 K)),
         O.smul_mem_integralIdealsPrimeTo_conductorModulus σ hσ J⟩) =
@@ -137,10 +153,11 @@ end Equivariance
 
 section Dihedral
 
-/-- **The dihedral relation for a ring class field.** Let `O` be an order of a quadratic number
-field `K`, `σ` the nontrivial element of `Gal(K/ℚ)` and `τ` a ring automorphism of the ring class
-field `H` of `O` restricting to `σ` on `K`. Then `τ` conjugates every `g ∈ Gal(H/K)` to its
-inverse: `τ ∘ g ∘ τ⁻¹ = g⁻¹`. -/
+/-- *The dihedral relation for a ring class field.* Let {lean}`O` be an order of a quadratic number
+field {lean}`K`, {lean}`σ` the nontrivial element of $`\operatorname{Gal}(K/\mathbb{Q})` and
+{lean}`τ` a ring automorphism of the ring class field $`H` of {lean}`O` restricting to {lean}`σ` on
+{lean}`K`. Then {lean}`τ` conjugates every $`g \in \operatorname{Gal}(H/K)` to its inverse:
+$`\tau \circ g \circ \tau^{-1} = g^{-1}`. -/
 theorem algAutCongr_ringClassField_eq_inv (hK : Module.finrank ℚ K = 2) (hσ : σ ≠ 1)
     {τ : ringClassField O ≃+* ringClassField O}
     (hτ : ∀ x : K, τ (algebraMap K (ringClassField O) x) = algebraMap K (ringClassField O) (σ x))
@@ -150,9 +167,11 @@ theorem algAutCongr_ringClassField_eq_inv (hK : Module.finrank ℚ K = 2) (hσ :
   rw [← ringClassArtinEquiv_picClass_smul (O.apply_mem_iff_of_finrank_eq_two hK σ) hτ J,
     picClass_smul_eq_inv O hK hσ J, map_inv]
 
-/-- **Elements of `Gal(H/ℚ)` outside `Gal(H/K)` act on `Gal(H/K)` by inversion.** Let `O` be an
-order of a quadratic number field `K` with ring class field `H`. If `τ ∈ Gal(H/ℚ)` does not fix `K`
-pointwise, then `τ g τ⁻¹ = g⁻¹` in `Gal(H/ℚ)` for every `g ∈ Gal(H/K)`. -/
+/-- *Elements of $`\operatorname{Gal}(H/\mathbb{Q})` outside $`\operatorname{Gal}(H/K)` act on
+$`\operatorname{Gal}(H/K)` by inversion.* Let {lean}`O` be an order of a quadratic number field
+{lean}`K` with ring class field $`H`. If $`\tau \in \operatorname{Gal}(H/\mathbb{Q})` does not fix
+{lean}`K` pointwise, then $`\tau g \tau^{-1} = g^{-1}` in $`\operatorname{Gal}(H/\mathbb{Q})` for
+every $`g \in \operatorname{Gal}(H/K)`. -/
 theorem mul_restrictScalars_mul_inv_eq_of_ringClassField (hK : Module.finrank ℚ K = 2)
     {τ : Gal(ringClassField O/ℚ)}
     (hτ : ∃ x : K, τ (algebraMap K (ringClassField O) x) ≠ algebraMap K (ringClassField O) x)
@@ -172,10 +191,11 @@ theorem mul_restrictScalars_mul_inv_eq_of_ringClassField (hK : Module.finrank �
   simpa [RingEquiv.algAutCongr_apply] using
     DFunLike.congr_fun (algAutCongr_ringClassField_eq_inv hK hσ'1 hσ' g) y
 
-/-- **Complex conjugation acts on `Gal(H/K)` by inversion.** Let `O` be an order of an
-imaginary quadratic field `K` with ring class field `H`, and let `τ ∈ Gal(H/ℚ)` induce complex
-conjugation under a complex embedding `φ` of `H`. Then `τ g τ⁻¹ = g⁻¹` in `Gal(H/ℚ)` for every
-`g ∈ Gal(H/K)`. -/
+/-- *Complex conjugation acts on $`\operatorname{Gal}(H/K)` by inversion.* Let {lean}`O` be an order
+of an imaginary quadratic field {lean}`K` with ring class field $`H`, and let
+$`\tau \in \operatorname{Gal}(H/\mathbb{Q})` induce complex conjugation under a complex embedding
+{lean}`φ` of $`H`. Then $`\tau g \tau^{-1} = g^{-1}` in $`\operatorname{Gal}(H/\mathbb{Q})` for
+every $`g \in \operatorname{Gal}(H/K)`. -/
 theorem mul_restrictScalars_mul_inv_eq_of_ringClassField_of_isConj
     (hK : Module.finrank ℚ K = 2) [IsTotallyComplex K] {φ : ringClassField O →+* ℂ}
     {τ : Gal(ringClassField O/ℚ)}

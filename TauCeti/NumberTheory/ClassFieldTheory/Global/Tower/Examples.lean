@@ -15,73 +15,99 @@ import TauCeti.NumberTheory.ClassFieldTheory.Global.Quadratic
 import TauCeti.NumberTheory.Multiquadratic.FiveThirteen
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Subfields
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Artin maps in cyclic and biquadratic degree-four towers
 
-The three commuting squares for `ideleClassArtinMap` — top-field restriction in
-`TauCeti.NumberTheory.ClassFieldTheory.Global.Reciprocity` and ground-field norm and transfer in
-`TauCeti.NumberTheory.ClassFieldTheory.Global.Tower.Basic` — behave quite differently in the two
-abelian Galois groups of order four, the cyclic group `C₄` and the Klein four-group `C₂ × C₂`. This
-file works out both cases explicitly over `ℚ`:
+The three commuting squares for {forward_lean (ns := TauCeti.ClassFieldTheory)}`ideleClassArtinMap`
+— top-field restriction in {module}`TauCeti.NumberTheory.ClassFieldTheory.Global.Reciprocity` and
+ground-field norm and transfer in {module}`TauCeti.NumberTheory.ClassFieldTheory.Global.Tower.Basic`
+— behave quite differently in the two abelian Galois groups of order four, the cyclic group $`C_4`
+and the Klein four-group $`C_2 \times C_2`. This file works out both cases explicitly over
+$`\mathbb{Q}`:
 
-1. **Cyclic of order four (`ℚ ⊆ ℚ(√5) ⊆ ℚ(ζ₅)`):** let `L` be a fifth cyclotomic extension of `ℚ`
-   (`Gal(L/ℚ) ≃* (ℤ/5ℤ)ˣ`) and `E` its quadratic subfield (`[E : ℚ] = 2`).
-   * **Norm square:** the image of `N_{E/ℚ}(C_E)` under `ideleClassArtinMap ℚ L` is
-     `E.fixingSubgroup`, corresponding under `Rat.galEquivZMod 5 L` to `{1, -1} ≤ (ℤ/5ℤ)ˣ`.
-   * **Transfer square:** read in `(ℤ/5ℤ)ˣ`, the transferred Artin symbol
-     `ideleClassArtinMap E L (ideleClassExtension ℚ E c)` is the square of
-     `ideleClassArtinMap ℚ L c`. Because `2² ≡ -1 (mod 5)`, the composite
-     `(ideleClassArtinMap E L).comp (ideleClassExtension ℚ E)` is **surjective** onto `Gal(L/E)`.
-   * **Prime evaluations:** at a prime `v` of `ℚ` with `5 ∉ v`, both the quadratic Artin symbol
-     `ideleClassArtinMap ℚ E (primeIdeleClass ℚ v)` (equal by `restrictNormal_ideleClassArtinMap`
-     to the restriction of `ideleClassArtinMap ℚ L (primeIdeleClass ℚ v)`) and the transferred
-     symbol `ideleClassArtinMap E L (ideleClassExtension ℚ E (primeIdeleClass ℚ v))` are trivial if
-     and only if `N(v) ≡ ±1 (mod 5)`. At primes with `N(v) ≡ 4 (mod 5)`, the Artin symbol in
-     `Gal(L/ℚ)` has order `2`, yet both the quadratic symbol on `E` and the transferred symbol on
-     `L/E` are trivial. On any fifth root of unity `ζ ∈ L`, the transferred symbol fixes `ζ` when
-     `N(v) ≡ ±1 (mod 5)` and sends `ζ` to `ζ⁻¹` when `N(v) ≡ ±2 (mod 5)`.
+1. *Cyclic of order four
+   ($`\mathbb{Q} \subseteq \mathbb{Q}(\sqrt{5}) \subseteq \mathbb{Q}(\zeta_5)`):* let $`L` be a
+   fifth cyclotomic extension of $`\mathbb{Q}`
+   ($`\operatorname{Gal}(L/\mathbb{Q}) \simeq_{*} (\mathbb{Z}/5\mathbb{Z})^\times`) and $`E` its
+   quadratic subfield ($`[E : \mathbb{Q}] = 2`).
+   * *Norm square:* the image of $`N_{E/\mathbb{Q}}(C_E)` under
+     $`\operatorname{ideleClassArtinMap}(\mathbb{Q}, L)` is {name}`IntermediateField.fixingSubgroup`
+     of $`E`, corresponding under
+     {name (full := IsCyclotomicExtension.Rat.galEquivZMod)}`Rat.galEquivZMod` (with $`N = 5`) to
+     $`\{1, -1\} \le (\mathbb{Z}/5\mathbb{Z})^\times`.
+   * *Transfer square:* read in $`(\mathbb{Z}/5\mathbb{Z})^x`, the transferred Artin symbol
+     $`\operatorname{ideleClassArtinMap}(E, L, \operatorname{ideleClassExtension}(\mathbb{Q}, E, c))`
+     is the square of $`\operatorname{ideleClassArtinMap}(\mathbb{Q}, L, c)`. Because
+     $`2^2 \equiv -1 (\operatorname{mod}(5))`, the composite
+     $`\operatorname{ideleClassArtinMap}(E, L) \circ \operatorname{ideleClassExtension}(\mathbb{Q}, E)`
+     is *surjective* onto $`\operatorname{Gal}(L/E)`.
+   * *Prime evaluations:* at a prime $`v` of $`\mathbb{Q}` with $`5 \notin v`, both the quadratic
+     Artin symbol
+     $`\operatorname{ideleClassArtinMap}(\mathbb{Q}, E, \operatorname{primeIdeleClass}(\mathbb{Q}, v))`
+     (equal by
+     {name (full := TauCeti.ClassFieldTheory.restrictNormal_ideleClassArtinMap)}`restrictNormal_ideleClassArtinMap`
+     to the restriction of
+     $`\operatorname{ideleClassArtinMap}(\mathbb{Q}, L, \operatorname{primeIdeleClass}(\mathbb{Q}, v))`)
+     and the transferred symbol
+     $`\operatorname{ideleClassArtinMap}(E, L, \operatorname{ideleClassExtension}(\mathbb{Q}, E, \operatorname{primeIdeleClass}(\mathbb{Q}, v)))`
+     are trivial if and only if $`N(v) \equiv \pm1 (\operatorname{mod}(5))`. At primes with
+     $`N(v) \equiv 4 (\operatorname{mod}(5))`, the Artin symbol in
+     $`\operatorname{Gal}(L/\mathbb{Q})` has order $`2`, yet both the quadratic symbol on $`E` and
+     the transferred symbol on $`L/E` are trivial. On any fifth root of unity $`\zeta \in L`, the
+     transferred symbol fixes $`\zeta` when $`N(v) \equiv \pm1 (\operatorname{mod}(5))` and sends
+     $`\zeta` to $`\zeta^{-1}` when $`N(v) \equiv \pm2 (\operatorname{mod}(5))`.
 
-2. **Klein four-group (`ℚ(√5, √13)/ℚ` across all three quadratic subfields):** let `L` be generated
-   over `ℚ` by `s` and `t` with `s² = 5` and `t² = 13`. By
-   `TauCeti.NumberTheory.Multiquadratic.FiveThirteen`, `L/ℚ` is abelian Galois of exponent dividing
-   `2` with three pairwise distinct quadratic subfields `ℚ⟮s⟯`, `ℚ⟮t⟯`, and `ℚ⟮s * t⟯`.
-   * **Transfer square:** because `Gal(L/ℚ)` has exponent dividing `2`, the transferred Artin map
-     `(ideleClassArtinMap E L).comp (ideleClassExtension ℚ E) : C_ℚ →* Gal(L/E)` is **identically
-     trivial** on every quadratic subfield `E`, and every rational idele class becomes a norm from
-     `L` over each of `ℚ⟮s⟯`, `ℚ⟮t⟯`, and `ℚ⟮s * t⟯`.
-   * **Norm images and quadratic prime evaluations:** the norm-Artin images for `ℚ⟮s⟯`, `ℚ⟮t⟯`, and
-     `ℚ⟮s * t⟯` are pairwise distinct subgroups of `Gal(L/ℚ)`. Specializing the general quadratic
-     prime evaluations of `TauCeti.NumberTheory.ClassFieldTheory.Global.Quadratic` gives
-     Legendre-symbol criteria `(5/p) = 1`, `(13/p) = 1`, and `(65/p) = 1` at odd primes
-     `p ∉ {5, 13}`, while at `p = 2` the quadratic symbols on `ℚ⟮s⟯` and `ℚ⟮t⟯` are nontrivial and
-     the symbol on `ℚ⟮s * t⟯` is trivial.
+2. *Klein four-group ($`\mathbb{Q}(\sqrt{5}, \sqrt{13})/\mathbb{Q}` across all three quadratic
+   subfields):* let $`L` be generated over $`\mathbb{Q}` by $`s` and $`t` with $`s^2 = 5` and
+   $`t^2 = 13`. By {module}`TauCeti.NumberTheory.Multiquadratic.FiveThirteen`, $`L/\mathbb{Q}` is
+   abelian Galois of exponent dividing $`2` with three pairwise distinct quadratic subfields
+   $`\mathbb{Q}(s)`, $`\mathbb{Q}(t)`, and $`\mathbb{Q}(s t)`.
+   * *Transfer square:* because $`\operatorname{Gal}(L/\mathbb{Q})` has exponent dividing $`2`, the
+     transferred Artin map
+     $`\operatorname{ideleClassArtinMap}(E, L) \circ \operatorname{ideleClassExtension}(\mathbb{Q}, E)`,
+     a monoid homomorphism from $`C_\mathbb{Q}` to $`\operatorname{Gal}(L/E)`, is *identically
+     trivial* on every quadratic subfield $`E`, and every rational idele class becomes a norm from
+     $`L` over each of $`\mathbb{Q}(s)`, $`\mathbb{Q}(t)`, and $`\mathbb{Q}(s t)`.
+   * *Norm images and quadratic prime evaluations:* the norm-Artin images for $`\mathbb{Q}(s)`,
+     $`\mathbb{Q}(t)`, and $`\mathbb{Q}(s t)` are pairwise distinct subgroups of
+     $`\operatorname{Gal}(L/\mathbb{Q})`. Specializing the general quadratic prime evaluations of
+     {module}`TauCeti.NumberTheory.ClassFieldTheory.Global.Quadratic` gives Legendre-symbol criteria
+     $`(5/p) = 1`, $`(13/p) = 1`, and $`(65/p) = 1` at odd primes $`p \notin \{5, 13\}`, while at
+     $`p = 2` the quadratic symbols on $`\mathbb{Q}(s)` and $`\mathbb{Q}(t)` are nontrivial and the
+     symbol on $`\mathbb{Q}(s t)` is trivial.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.mem_range_ideleClassArtinMap_comp_ideleClassNormMap_zeta5_iff`:
-  characterization of the norm-Artin image in `Gal(ℚ(ζ₅)/ℚ)` as `{±1}` in `(ℤ/5ℤ)ˣ`.
-* `TauCeti.ClassFieldTheory.galEquivZMod_ideleClassArtinMap_ideleClassExtension_zeta5`,
-  `TauCeti.ClassFieldTheory.ideleClassArtinMap_comp_ideleClassExtension_zeta5_surjective`: squaring
-  formula and surjectivity of the transferred Artin map for `ℚ ⊆ ℚ(√5) ⊆ ℚ(ζ₅)`.
-* `TauCeti.ClassFieldTheory.ideleClassArtinMap_zeta5_quadratic_prime_eq_one_iff`,
-  `TauCeti.ClassFieldTheory.ideleClassArtinMap_ideleClassExtension_zeta5_prime_eq_one_iff`,
-  `TauCeti.ClassFieldTheory.ideleClassArtinMap_ideleClassExtension_zeta5_prime_apply`:
-  prime-by-prime evaluation of the quadratic and transferred Artin symbols in `ℚ ⊆ ℚ(√5) ⊆ ℚ(ζ₅)`.
-* `TauCeti.ClassFieldTheory.ideleClassArtinMap_ideleClassExtension_five_thirteen_eq_one`,
-  `TauCeti.ClassFieldTheory.ideleClassExtension_mem_range_ideleClassNormMap_five_thirteen`:
+* {forward}`TauCeti.ClassFieldTheory.mem_range_ideleClassArtinMap_comp_ideleClassNormMap_zeta5_iff`:
+  characterization of the norm-Artin image in $`\operatorname{Gal}(\mathbb{Q}(\zeta_5)/\mathbb{Q})`
+  as $`\{\pm 1\}` in $`(\mathbb{Z}/5\mathbb{Z})^x`.
+* {forward}`TauCeti.ClassFieldTheory.galEquivZMod_ideleClassArtinMap_ideleClassExtension_zeta5`,
+  {forward}`TauCeti.ClassFieldTheory.ideleClassArtinMap_comp_ideleClassExtension_zeta5_surjective`:
+  squaring formula and surjectivity of the transferred Artin map for
+  $`\mathbb{Q} \subseteq \mathbb{Q}(\sqrt{5}) \subseteq \mathbb{Q}(\zeta_5)`.
+* {forward}`TauCeti.ClassFieldTheory.ideleClassArtinMap_zeta5_quadratic_prime_eq_one_iff`,
+  {forward}`TauCeti.ClassFieldTheory.ideleClassArtinMap_ideleClassExtension_zeta5_prime_eq_one_iff`,
+  {forward}`TauCeti.ClassFieldTheory.ideleClassArtinMap_ideleClassExtension_zeta5_prime_apply`:
+  prime-by-prime evaluation of the quadratic and transferred Artin symbols in
+  $`\mathbb{Q} \subseteq \mathbb{Q}(\sqrt{5}) \subseteq \mathbb{Q}(\zeta_5)`.
+* {forward}`TauCeti.ClassFieldTheory.ideleClassArtinMap_ideleClassExtension_five_thirteen_eq_one`,
+  {forward}`TauCeti.ClassFieldTheory.ideleClassExtension_mem_range_ideleClassNormMap_five_thirteen`:
   identically trivial transfer Artin map and norm principalization over every quadratic subfield of
-  `ℚ(√5, √13)`.
-* `TauCeti.ClassFieldTheory.range_ideleClassArtinMap_comp_ideleClassNormMap_five_thirteen_ne`:
-  pairwise distinctness of the three norm-Artin images in `Gal(L/ℚ)`.
-* `TauCeti.ClassFieldTheory.ideleClassArtinMap_five_thirteen_prime_odd`,
-  `TauCeti.ClassFieldTheory.ideleClassArtinMap_five_thirteen_prime_two`: prime evaluations of the
-  quadratic Artin symbols on `ℚ⟮s⟯`, `ℚ⟮t⟯`, and `ℚ⟮s * t⟯`.
+  $`\mathbb{Q}(\sqrt{5}, \sqrt{13})`.
+* {forward}`TauCeti.ClassFieldTheory.range_ideleClassArtinMap_comp_ideleClassNormMap_five_thirteen_ne`:
+  pairwise distinctness of the three norm-Artin images in $`\operatorname{Gal}(L/\mathbb{Q})`.
+* {forward}`TauCeti.ClassFieldTheory.ideleClassArtinMap_five_thirteen_prime_odd`,
+  {forward}`TauCeti.ClassFieldTheory.ideleClassArtinMap_five_thirteen_prime_two`: prime evaluations
+  of the quadratic Artin symbols on $`\mathbb{Q}(s)`, $`\mathbb{Q}(t)`, and $`\mathbb{Q}(s t)`.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §5.
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V, §3, and Chapter VIII.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §5.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V, §3, and Chapter VIII.
 -/
 
 public noncomputable section
@@ -92,7 +118,8 @@ open IsDedekindDomain _root_.NumberField GlobalNumberFields _root_.IntermediateF
   IsCyclotomicExtension
 open scoped IsMulCommutative
 
-/-! ### Cyclic Galois group of order four: `ℚ ⊆ ℚ(√5) ⊆ ℚ(ζ₅)` -/
+/-! ### Cyclic Galois group of order four:
+$`\mathbb{Q} \subseteq \mathbb{Q}(\sqrt{5}) \subseteq \mathbb{Q}(\zeta_5)` -/
 
 section Zeta5
 
@@ -101,9 +128,10 @@ variable {L : Type} [Field L] [NumberField L] [IsCyclotomicExtension {5} ℚ L]
 local instance isAbelianGalois_zeta5 : IsAbelianGalois ℚ L :=
   IsCyclotomicExtension.isAbelianGalois {5} ℚ L
 
-/-- **Norm square in `ℚ ⊆ ℚ(√5) ⊆ ℚ(ζ₅)`.** For the quadratic subfield `E` of `L/ℚ`, the image of
-`N_{E/ℚ}(C_E)` under `ideleClassArtinMap ℚ L` consists of the automorphisms with cyclotomic
-coordinate `±1` in `(ℤ/5ℤ)ˣ`. -/
+/-- *Norm square in $`\mathbb{Q} \subseteq \mathbb{Q}(\sqrt{5}) \subseteq \mathbb{Q}(\zeta_5)`.* For
+the quadratic subfield {lean}`E` of $`L/\mathbb{Q}`, the image of $`N_{E/\mathbb{Q}}(C_E)` under
+$`\operatorname{ideleClassArtinMap}(\mathbb{Q}, L)` consists of the automorphisms with cyclotomic
+coordinate $`\pm1` in $`(\mathbb{Z}/5\mathbb{Z})^x`. -/
 theorem mem_range_ideleClassArtinMap_comp_ideleClassNormMap_zeta5_iff
     {E : IntermediateField ℚ L} (hE : Module.finrank ℚ E = 2) (σ : Gal(L/ℚ)) :
     σ ∈ ((ideleClassArtinMap ℚ L).comp
@@ -112,9 +140,10 @@ theorem mem_range_ideleClassArtinMap_comp_ideleClassNormMap_zeta5_iff
   rw [range_ideleClassArtinMap_comp_ideleClassNormMap_intermediateField,
     IntermediateField.mem_fixingSubgroup_zeta5_iff hE]
 
-/-- **Transfer square in `ℚ ⊆ ℚ(√5) ⊆ ℚ(ζ₅)`.** Under `Rat.galEquivZMod 5 L`, the global Artin
-symbol in `Gal(L/E)` of an extended idele class `ideleClassExtension ℚ E c` equals the square of the
-global Artin symbol of `c` in `Gal(L/ℚ)`. -/
+/-- *Transfer square in $`\mathbb{Q} \subseteq \mathbb{Q}(\sqrt{5}) \subseteq \mathbb{Q}(\zeta_5)`.*
+Under {lean}`Rat.galEquivZMod 5 L`, the global Artin symbol in $`\operatorname{Gal}(L/E)` of an
+extended idele class {lean}`ideleClassExtension ℚ E c` equals the square of the global Artin symbol
+of {lean}`c` in $`\operatorname{Gal}(L/\mathbb{Q})`. -/
 theorem galEquivZMod_ideleClassArtinMap_ideleClassExtension_zeta5
     {E : IntermediateField ℚ L} (hE : Module.finrank ℚ E = 2) (c : IdeleClassGroup (𝓞 ℚ) ℚ) :
     Rat.galEquivZMod 5 L
@@ -122,9 +151,11 @@ theorem galEquivZMod_ideleClassArtinMap_ideleClassExtension_zeta5
       Rat.galEquivZMod 5 L (ideleClassArtinMap ℚ L c) ^ 2 := by
   rw [restrictScalars_ideleClassArtinMap_ideleClassExtension, hE, map_pow]
 
-/-- **Surjectivity of the transfer Artin map in `ℚ ⊆ ℚ(√5) ⊆ ℚ(ζ₅)`.** For the quadratic subfield
-`E` of a fifth cyclotomic extension `L/ℚ`, composing `ideleClassArtinMap E L` with
-`ideleClassExtension ℚ E` surjects onto `Gal(L/E)`. -/
+/-- *Surjectivity of the transfer Artin map in
+$`\mathbb{Q} \subseteq \mathbb{Q}(\sqrt{5}) \subseteq \mathbb{Q}(\zeta_5)`.* For the quadratic
+subfield {lean}`E` of a fifth cyclotomic extension $`L/\mathbb{Q}`, composing
+$`\operatorname{ideleClassArtinMap}(E, L)` with {lean}`ideleClassExtension ℚ E` surjects onto
+$`\operatorname{Gal}(L/E)`. -/
 theorem ideleClassArtinMap_comp_ideleClassExtension_zeta5_surjective
     {E : IntermediateField ℚ L} (hE : Module.finrank ℚ E = 2) :
     Function.Surjective ((ideleClassArtinMap E L).comp (ideleClassExtension ℚ E)) := by
@@ -140,9 +171,10 @@ theorem ideleClassArtinMap_comp_ideleClassExtension_zeta5_surjective
   rw [MonoidHom.comp_apply, galEquivZMod_ideleClassArtinMap_ideleClassExtension_zeta5 hE,
     hc, MulEquiv.apply_symm_apply, ← hu]
 
-/-- For the quadratic subfield `E` of a fifth cyclotomic extension `L/ℚ` and a prime `v` of `ℚ` not
-dividing `5`, the Artin symbol `ideleClassArtinMap ℚ E (primeIdeleClass ℚ v)` is trivial if and only
-if `N(v) ≡ ±1 (mod 5)`. -/
+/-- For the quadratic subfield {lean}`E` of a fifth cyclotomic extension $`L/\mathbb{Q}` and a prime
+{lean}`v` of $`\mathbb{Q}` not dividing $`5`, the Artin symbol
+$`\operatorname{ideleClassArtinMap}(\mathbb{Q}, E, \operatorname{primeIdeleClass}(\mathbb{Q}, v))`
+is trivial if and only if $`N(v) \equiv \pm1 (\operatorname{mod}(5))`. -/
 theorem ideleClassArtinMap_zeta5_quadratic_prime_eq_one_iff
     {E : IntermediateField ℚ L} (hE : Module.finrank ℚ E = 2) (v : HeightOneSpectrum (𝓞 ℚ))
     (hv : (5 : 𝓞 ℚ) ∉ v.asIdeal) :
@@ -153,10 +185,12 @@ theorem ideleClassArtinMap_zeta5_quadratic_prime_eq_one_iff
   exact globalArtinMap_zeta5_restrict_Qsqrt5 (IsSepClosed.lift : L →ₐ[ℚ] SeparableClosure ℚ)
     hE v hv (globalArtinMap_eq_ofMul_ideleClassArtinMap ℚ L _ _)
 
-/-- **Transfer Artin symbol at primes in `ℚ ⊆ ℚ(√5) ⊆ ℚ(ζ₅)`.** For the quadratic subfield `E` of
-`L/ℚ` and a prime `v` of `ℚ` not dividing `5`, the transferred symbol
-`ideleClassArtinMap E L (ideleClassExtension ℚ E (primeIdeleClass ℚ v))` is trivial if and only if
-`N(v) ≡ ±1 (mod 5)`. -/
+/-- *Transfer Artin symbol at primes in
+$`\mathbb{Q} \subseteq \mathbb{Q}(\sqrt{5}) \subseteq \mathbb{Q}(\zeta_5)`.* For the quadratic
+subfield {lean}`E` of $`L/\mathbb{Q}` and a prime {lean}`v` of $`\mathbb{Q}` not dividing $`5`, the
+transferred symbol
+$`\operatorname{ideleClassArtinMap}(E, L, \operatorname{ideleClassExtension}(\mathbb{Q}, E, \operatorname{primeIdeleClass}(\mathbb{Q}, v)))`
+is trivial if and only if $`N(v) \equiv \pm1 (\operatorname{mod}(5))`. -/
 theorem ideleClassArtinMap_ideleClassExtension_zeta5_prime_eq_one_iff
     {E : IntermediateField ℚ L} (hE : Module.finrank ℚ E = 2) (v : HeightOneSpectrum (𝓞 ℚ))
     (hv : (5 : 𝓞 ℚ) ∉ v.asIdeal) :
@@ -170,9 +204,10 @@ theorem ideleClassArtinMap_ideleClassExtension_zeta5_prime_eq_one_iff
   rw [← hval]
   exact (by decide : ∀ u : (ZMod 5)ˣ, u ^ 2 = 1 ↔ (u : ZMod 5).val = 1 ∨ (u : ZMod 5).val = 4) _
 
-/-- **Action of the transferred Artin symbol on fifth roots of unity.** At a prime `v` of `ℚ` not
-dividing `5`, the transferred Artin symbol in `Gal(L/E)` fixes every fifth root of unity `ζ ∈ L`
-when `N(v) ≡ ±1 (mod 5)` and inverts `ζ` when `N(v) ≡ ±2 (mod 5)`. -/
+/-- *Action of the transferred Artin symbol on fifth roots of unity.* At a prime {lean}`v` of
+$`\mathbb{Q}` not dividing $`5`, the transferred Artin symbol in $`\operatorname{Gal}(L/E)` fixes
+every fifth root of unity $`\zeta \in L` when $`N(v) \equiv \pm1 (\operatorname{mod}(5))` and
+inverts {lean}`ζ` when $`N(v) \equiv \pm2 (\operatorname{mod}(5))`. -/
 theorem ideleClassArtinMap_ideleClassExtension_zeta5_prime_apply
     {E : IntermediateField ℚ L} (hE : Module.finrank ℚ E = 2) {ζ : L} (hζ : ζ ^ 5 = 1)
     (v : HeightOneSpectrum (𝓞 ℚ)) (hv : (5 : 𝓞 ℚ) ∉ v.asIdeal) :
@@ -207,18 +242,21 @@ theorem ideleClassArtinMap_ideleClassExtension_zeta5_prime_apply
 
 end Zeta5
 
-/-! ### Klein four-group: `ℚ(√5, √13)/ℚ` across all three quadratic subfields -/
+/-! ### Klein four-group: $`\mathbb{Q}(\sqrt{5}, \sqrt{13})/\mathbb{Q}` across all three quadratic
+subfields -/
 
 section KleinFourArtin
 
 variable {L : Type} [Field L] [NumberField L] {s t : L}
 
 variable [IsAbelianGalois ℚ L] in
-/-- **Transfer square in `ℚ(√5, √13)/ℚ`: universal vanishing across all quadratic subfields.**
-For every quadratic subfield `E` of `L = ℚ(√5, √13)` — that is, `ℚ⟮s⟯`, `ℚ⟮t⟯`, and `ℚ⟮s * t⟯` by
-`Multiquadratic.finrank_eq_two_iff_five_thirteen` — the transferred Artin map `C_ℚ →* Gal(L/E)` is
-identically trivial. The instance `IsAbelianGalois ℚ L` is supplied by
-`Multiquadratic.isAbelianGalois_five_thirteen`. -/
+/-- *Transfer square in $`\mathbb{Q}(\sqrt{5}, \sqrt{13})/\mathbb{Q}`: universal vanishing across
+all quadratic subfields.* For every quadratic subfield {lean}`E` of
+$`L = \mathbb{Q}(\sqrt{5}, \sqrt{13})` — that is, {lean}`ℚ⟮s⟯`, {lean}`ℚ⟮t⟯`, and {lean}`ℚ⟮s * t⟯`
+by {name}`Multiquadratic.finrank_eq_two_iff_five_thirteen` — the transferred Artin map (a monoid
+homomorphism from $`C_\mathbb{Q}` to $`\operatorname{Gal}(L/E)`) is identically trivial. The
+instance {lean}`IsAbelianGalois ℚ L` is supplied by
+{name}`Multiquadratic.isAbelianGalois_five_thirteen`. -/
 theorem ideleClassArtinMap_ideleClassExtension_five_thirteen_eq_one
     (hs : s ^ 2 = 5) (ht : t ^ 2 = 13) (hst : ℚ⟮s, t⟯ = ⊤)
     {E : IntermediateField ℚ L} (hE : Module.finrank ℚ E = 2) (c : IdeleClassGroup (𝓞 ℚ) ℚ) :
@@ -226,9 +264,9 @@ theorem ideleClassArtinMap_ideleClassExtension_five_thirteen_eq_one
   ideleClassArtinMap_ideleClassExtension_eq_one_of_exponent_dvd
     (hE.symm ▸ Multiquadratic.aut_exponent_dvd_two_five_thirteen hs ht hst) c
 
-/-- **Norm principalization over every quadratic subfield of `ℚ(√5, √13)`.** Extending any rational
-idele class `c ∈ C_ℚ` to any of the three quadratic subfields `E` of `ℚ(√5, √13)` makes it a norm
-from `L`. -/
+/-- *Norm principalization over every quadratic subfield of $`\mathbb{Q}(\sqrt{5}, \sqrt{13})`.*
+Extending any rational idele class $`c \in C_{\mathbb{Q}}` to any of the three quadratic subfields
+{lean}`E` of $`\mathbb{Q}(\sqrt{5}, \sqrt{13})` makes it a norm from {lean}`L`. -/
 theorem ideleClassExtension_mem_range_ideleClassNormMap_five_thirteen
     (hs : s ^ 2 = 5) (ht : t ^ 2 = 13) (hst : ℚ⟮s, t⟯ = ⊤)
     {E : IntermediateField ℚ L} (hE : Module.finrank ℚ E = 2) (c : IdeleClassGroup (𝓞 ℚ) ℚ) :
@@ -240,9 +278,10 @@ theorem ideleClassExtension_mem_range_ideleClassNormMap_five_thirteen
 
 variable [IsAbelianGalois ℚ L]
 
-/-- **Distinctness of the norm-Artin images in `ℚ(√5, √13)/ℚ`.** The images of `N_{E/ℚ}(C_E)` under
-`ideleClassArtinMap ℚ L` for the three quadratic subfields `ℚ⟮s⟯`, `ℚ⟮t⟯`, and `ℚ⟮s * t⟯` are
-pairwise distinct subgroups of `Gal(L/ℚ)`. -/
+/-- *Distinctness of the norm-Artin images in $`\mathbb{Q}(\sqrt{5}, \sqrt{13})/\mathbb{Q}`.* The
+images of $`N_{E/\mathbb{Q}}(C_E)` under {lean}`ideleClassArtinMap ℚ L` for the three quadratic
+subfields {lean}`ℚ⟮s⟯`, {lean}`ℚ⟮t⟯`, and {lean}`ℚ⟮s * t⟯` are pairwise distinct subgroups of
+$`\operatorname{Gal}(L/\mathbb{Q})`. -/
 theorem range_ideleClassArtinMap_comp_ideleClassNormMap_five_thirteen_ne
     (hs : s ^ 2 = 5) (ht : t ^ 2 = 13) :
     ((ideleClassArtinMap ℚ L).comp
@@ -271,16 +310,19 @@ theorem range_ideleClassArtinMap_comp_ideleClassNormMap_five_thirteen_ne
   exact ⟨hinj.ne h1, hinj.ne h2, hinj.ne h3⟩
 
 omit [NumberField L] [IsAbelianGalois ℚ L] in
-/-- The product `s * t` satisfies `(s * t)² = 65` in `L`. -/
+/-- The product $`s \cdot t` satisfies $`(s \cdot t)^2 = 65` in {lean}`L`. -/
 private lemma mul_sq_int_five_thirteen (hs : s ^ 2 = 5) (ht : t ^ 2 = 13) :
     (s * t) ^ 2 = algebraMap ℤ L 65 := by
   rw [mul_pow, hs, ht]
   norm_num
 
-/-- **Quadratic Artin symbols at odd primes in `ℚ(√5, √13)/ℚ`.** At an odd rational prime
-`p ∉ {5, 13}` represented by `v` (`N(v) = p`), the quadratic Artin symbols
-`ideleClassArtinMap ℚ E (primeIdeleClass ℚ v)` on `ℚ⟮s⟯`, `ℚ⟮t⟯`, and `ℚ⟮s * t⟯` are trivial if and
-only if `legendreSym p 5 = 1`, `legendreSym p 13 = 1`, and `legendreSym p 65 = 1`, respectively. -/
+/-- *Quadratic Artin symbols at odd primes in $`\mathbb{Q}(\sqrt{5}, \sqrt{13})/\mathbb{Q}`.* At an
+odd rational prime $`p \notin \{5, 13\}` represented by {lean}`v` ($`N(v) = p`), the quadratic Artin
+symbols
+$`\operatorname{ideleClassArtinMap}(\mathbb{Q}, E, \operatorname{primeIdeleClass}(\mathbb{Q}, v))`
+on {lean}`ℚ⟮s⟯`, {lean}`ℚ⟮t⟯`, and {lean}`ℚ⟮s * t⟯` are trivial if and only if
+{lean}`legendreSym p 5 = 1`, {lean}`legendreSym p 13 = 1`, and {lean}`legendreSym p 65 = 1`,
+respectively. -/
 theorem ideleClassArtinMap_five_thirteen_prime_odd
     (hs : s ^ 2 = 5) (ht : t ^ 2 = 13)
     (v : HeightOneSpectrum (𝓞 ℚ)) {p : ℕ} [Fact p.Prime]
@@ -301,9 +343,10 @@ theorem ideleClassArtinMap_five_thirteen_prime_odd
     ideleClassArtinMap_adjoin_sqrt_prime_odd_eq_one_iff (mul_sq_int_five_thirteen hs ht)
       v hpv hodd hp65'⟩
 
-/-- **Quadratic Artin symbols at `2` in `ℚ(√5, √13)/ℚ`.** At the dyadic prime `v` of `ℚ`
-(`N(v) = 2`), the quadratic Artin symbols `ideleClassArtinMap ℚ E (primeIdeleClass ℚ v)` on `ℚ⟮s⟯`
-and `ℚ⟮t⟯` are nontrivial, whereas on `ℚ⟮s * t⟯` it is `1`. -/
+/-- *Quadratic Artin symbols at $`2` in $`\mathbb{Q}(\sqrt{5}, \sqrt{13})/\mathbb{Q}`.* At the
+dyadic prime {lean}`v` of $`\mathbb{Q}` ($`N(v) = 2`), the quadratic Artin symbols
+$`\operatorname{ideleClassArtinMap}(\mathbb{Q}, E, \operatorname{primeIdeleClass}(\mathbb{Q}, v))`
+on {lean}`ℚ⟮s⟯` and {lean}`ℚ⟮t⟯` are nontrivial, whereas on {lean}`ℚ⟮s * t⟯` it is $`1`. -/
 theorem ideleClassArtinMap_five_thirteen_prime_two
     (hs : s ^ 2 = 5) (ht : t ^ 2 = 13)
     (v : HeightOneSpectrum (𝓞 ℚ)) (hv : Ideal.absNorm v.asIdeal = 2) :

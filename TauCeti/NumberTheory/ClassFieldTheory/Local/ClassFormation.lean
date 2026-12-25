@@ -8,42 +8,50 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Formation
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.LayerInvariant
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.ClassFormation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local class formation
 
-Let `K` be a nonarchimedean local field with separable closure `Kˢ` and absolute Galois group
-`G_K`. The formation `TauCeti.ClassFieldTheory.unitsFormation K` of the multiplicative group
-`(Kˢ)ˣ`, written additively, is a **class formation** (`localClassFormation`): its finite normal
-layers `V ◁ U`, the finite Galois extensions `E'/E` inside `Kˢ`, satisfy the axioms of
-`TauCeti.ClassFieldTheory.ClassFormation` with invariant map the invariant
-`TauCeti.ClassFieldTheory.layerInv` of the layer, that is, inflation into `Br E = H²(U, (Kˢ)ˣ)`
-followed by the local invariant of `E`. The axioms come from:
+Let $`K` be a nonarchimedean local field with separable closure $`K^s` and absolute Galois group
+$`G_K`. The formation $`\operatorname{unitsFormation}(K)` of the multiplicative group $`(K^s)^x`,
+written additively, is a *class formation*
+({forward (full := TauCeti.ClassFieldTheory.localClassFormation)}`localClassFormation`): its finite
+normal layers $`V \triangleleft U`, the finite Galois extensions $`E'/E` inside $`K^s`, satisfy the
+axioms of {name}`TauCeti.ClassFieldTheory.ClassFormation` with invariant map the invariant
+{name}`TauCeti.ClassFieldTheory.layerInv` of the layer, that is, inflation into
+$`\operatorname{Br} E = H^2(U, (K^s)^x)` followed by the local invariant of $`E`. The axioms come
+from:
 
-* Hilbert 90, for the vanishing of `H¹` and the injectivity of inflation;
-* the local invariant `TauCeti.ClassFieldTheory.invMap` and its restriction and corestriction
+* Hilbert 90, for the vanishing of $`H^1` and the injectivity of inflation;
+* the local invariant {name}`TauCeti.ClassFieldTheory.invMap` and its restriction and corestriction
   squares, for the compatibility with restriction, inflation and conjugation;
-* the local `H²` bound, through `invMap` being an isomorphism, for the range of the invariant.
+* the local $`H^2` bound, through {forward_lean (ns := TauCeti.ClassFieldTheory)}`invMap` being an
+  isomorphism, for the range of the invariant.
 
-On a layer `V ◁ G_K` over `K` itself, the invariant of the class formation is the local invariant
-of `K` on the Brauer class inflated by `TauCeti.ClassFieldTheory.brInfl`
-(`localClassFormation_inv`), so the invariant of the class formation and the invariant of the
-local Brauer group carry one normalization.
+On a layer $`V \triangleleft G_K` over $`K` itself, the invariant of the class formation is the
+local invariant of $`K` on the Brauer class inflated by {name}`TauCeti.ClassFieldTheory.brInfl`
+({forward (full := TauCeti.ClassFieldTheory.localClassFormation_inv)}`localClassFormation_inv`), so
+the invariant of the class formation and the invariant of the local Brauer group carry one
+normalization.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.localClassFormation K`: the class formation of the units of a
-  separable closure of a nonarchimedean local field.
+* {forward}`TauCeti.ClassFieldTheory.localClassFormation` of $`K`: the class formation of the units
+  of a separable closure of a nonarchimedean local field.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.localClassFormation_inv`: on a layer over `K`, the invariant of the
-  class formation is `invMap K ∘ brInfl`.
+* {forward}`TauCeti.ClassFieldTheory.localClassFormation_inv`: on a layer over $`K`, the invariant
+  of the class formation is {name}`TauCeti.ClassFieldTheory.invMap` of $`K` composed with
+  {name}`TauCeti.ClassFieldTheory.brInfl`.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §1.
-* J.-P. Serre, *Local Fields*, Chapter XI, §§1–3.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §1.
+* J.-P. Serre, _Local Fields_, Chapter XI, §§1–3.
 -/
 
 public section
@@ -54,13 +62,15 @@ namespace TauCeti.ClassFieldTheory
 
 open _root_.groupCohomology ContCohomology
 
-/-! ### Layers over `K` and the Brauer group -/
+/-! ### Layers over $`K` and the Brauer group -/
 
 section OfOpenNormal
 
 variable {K : Type} [Field K]
 
-/-- The identification `g ↦ g` of `G_K` with the ground subgroup `⊤` of the layer `V ◁ G_K`. -/
+/-- The identification $`g \mapsto g` of $`G_K` with the ground subgroup $`\top` of the layer
+$`V \triangleleft G_K`.
+-/
 private def groundOfOpenNormalHom (V : OpenNormalSubgroup (AbsoluteGaloisGroup K)) :
     AbsoluteGaloisGroup K →ₜ* (NormalLayer.ofOpenNormal V).ground.toSubgroup where
   toFun g := ⟨g, (NormalLayer.ground_ofOpenNormal V).symm ▸ OpenSubgroup.mem_top g⟩
@@ -68,8 +78,8 @@ private def groundOfOpenNormalHom (V : OpenNormalSubgroup (AbsoluteGaloisGroup K
   map_mul' _ _ := rfl
   continuous_toFun := continuous_id.subtype_mk _
 
-/-- The class of `g ∈ ⊤` in the Galois group of `V ◁ G_K` corresponds to the class of `g` in
-`G_K ⧸ V`. -/
+/-- The class of $`g \in \top` in the Galois group of $`V \triangleleft G_K` corresponds to the
+class of {lean}`g` in $`G_K / V`. -/
 private theorem coe_groundOfOpenNormalHom (V : OpenNormalSubgroup (AbsoluteGaloisGroup K))
     (g : AbsoluteGaloisGroup K) :
     ((groundOfOpenNormalHom V g : (NormalLayer.ofOpenNormal V).ground.toSubgroup) :
@@ -78,7 +88,8 @@ private theorem coe_groundOfOpenNormalHom (V : OpenNormalSubgroup (AbsoluteGaloi
   ((MulEquiv.symm_apply_eq _).2
     (NormalLayer.galOfOpenNormalEquiv_mk V (groundOfOpenNormalHom V g)).symm).symm
 
-/-- The identification of `G_K` with `⊤` and the identity of `(Kˢ)ˣ` form a compatible pair. -/
+/-- The identification of $`G_K` with $`\top` and the identity of $`(K^s)^x` form a compatible pair.
+-/
 private theorem groundOfOpenNormalHom_smul (V : OpenNormalSubgroup (AbsoluteGaloisGroup K))
     (g : AbsoluteGaloisGroup K) (m : UnitsCoeff K) :
     AddMonoidHom.id (UnitsCoeff K) (groundOfOpenNormalHom V g • m) =
@@ -87,8 +98,9 @@ private theorem groundOfOpenNormalHom_smul (V : OpenNormalSubgroup (AbsoluteGalo
   -- The underlying element of `groundOfOpenNormalHom V g` is `g` by definition.
   rfl
 
-/-- On a layer `V ◁ G_K`, inflation to the ground subgroup `⊤` is the restriction to `⊤` of the
-class on `G_K` obtained by pulling the inflated cocycle back along `G_K ≃ ⊤`. -/
+/-- On a layer $`V \triangleleft G_K`, inflation to the ground subgroup $`\top` is the restriction
+to $`\top` of the class on $`G_K` obtained by pulling the inflated cocycle back along
+$`G_K \simeq \top`. -/
 private theorem explicitInfl2_ofOpenNormal_H2π (V : OpenNormalSubgroup (AbsoluteGaloisGroup K))
     (c : cocycles₂ ((NormalLayer.ofOpenNormal V).rep (unitsFormation K))) :
     (NormalLayer.ofOpenNormal V).explicitInfl2 (unitsCoeffEquivUnitsFormation K)
@@ -113,9 +125,9 @@ variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
 
-/-- **The local class formation**: the formation of the units of a separable closure of a
-nonarchimedean local field `K` is a class formation, with the invariant `layerInv` of a layer as
-invariant map. -/
+/-- *The local class formation*: the formation of the units of a separable closure of a
+nonarchimedean local field {lean}`K` is a class formation, with the invariant {name}`layerInv` of a
+layer as invariant map. -/
 def localClassFormation : ClassFormation (unitsFormation K) where
   subsingleton_h1 := subsingleton_h1_unitsFormation
   inv := layerInv K
@@ -131,9 +143,9 @@ theorem localClassFormation_inv_apply (L : NormalLayer (AbsoluteGaloisGroup K))
     (x : L.H (unitsFormation K) 2) : (localClassFormation K).inv L x = layerInv K L x :=
   (rfl)
 
-/-- **The invariant of the local class formation is the local Brauer invariant**: on the layer
-`V ◁ G_K` of an open normal subgroup, the invariant of a class is the local invariant `invMap K`
-of its inflation `brInfl V` into `Br K`. -/
+/-- *The invariant of the local class formation is the local Brauer invariant*: on the layer
+$`V \triangleleft G_K` of an open normal subgroup, the invariant of a class is the local invariant
+{lean}`invMap K` of its inflation {lean}`brInfl V` into {lean}`Br K`. -/
 theorem localClassFormation_inv (V : OpenNormalSubgroup (AbsoluteGaloisGroup K))
     (x : (NormalLayer.ofOpenNormal V).H (unitsFormation K) 2) :
     (localClassFormation K).inv (NormalLayer.ofOpenNormal V) x = invMap K (brInfl V x) := by

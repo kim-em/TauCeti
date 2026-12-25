@@ -10,36 +10,48 @@ public import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
 public import TauCeti.NumberTheory.ClassFieldTheory.WeilGroup.Archimedean.Induction.Irreducible
 public import TauCeti.NumberTheory.ClassFieldTheory.WeilGroup.Archimedean.IrreducibleDimension
 public import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The two-dimensional irreducible representations of `W_ℝ` are inductions
+# The two-dimensional irreducible representations of $`W_{\mathbb{R}}` are inductions
 
-Every irreducible two-dimensional complex representation `ρ` of the Weil group
-`W_ℝ = ℂˣ ⊔ jℂˣ` is isomorphic to the induction `WeilGroupReal.induceRepresentation χ` of a
-character `χ` of `W_ℂ = ℂˣ` with `χ ∘ conj ≠ χ`. No continuity is needed.
+Every irreducible two-dimensional complex representation $`\rho` of the Weil group
+$`W_{\mathbb{R}} = \mathbb{C}^x \sqcup j\mathbb{C}^x` is isomorphic to the induction
+{forward_lean (ns := TauCeti.ClassFieldTheory.WeilGroupReal)}`WeilGroupReal.induceRepresentation χ`
+of a character $`\chi` of $`W_{\mathbb{C}} = \mathbb{C}^x` with
+$`\chi \circ \operatorname{conj} \ne \chi`. No continuity is needed.
 
-Since `ℂˣ` is commutative, it has a common eigenvector `v` in `ρ`, with eigenvalues a character
-`χ : ℂˣ →* ℂˣ`. The span of `v` and `j v` is stable under `W_ℝ`
-(`WeilGroupReal.apply_mem_span_pair`), hence is everything, so `(v, j v)` is a basis. In it,
-`z ∈ ℂˣ` acts by `diag(χ z, χ (conj z))` because `z j = j conj(z)`, and `j` acts by
-`[[0, χ (-1)], [1, 0]]` because `j² = -1`: these are the matrices of `induceRepresentation χ`.
-Irreducibility of the induction then forces `χ ∘ conj ≠ χ`
-(`WeilGroupReal.isIrreducible_induceRepresentation_iff`). Since irreducible representations of
-`W_ℝ` have dimension at most two (`WeilGroupReal.finrank_le_two_of_isIrreducible`), this
-describes every irreducible representation of dimension other than one.
+Since $`\mathbb{C}^x` is commutative, it has a common eigenvector $`v` in $`\rho`, with eigenvalues
+a character {forward_lean (ns := TauCeti.ClassFieldTheory.WeilGroupReal)}`(χ : ℂˣ →* ℂˣ)`. The span
+of $`v` and $`j v` is stable under $`W_{\mathbb{R}}`
+({name (full := TauCeti.ClassFieldTheory.WeilGroupReal.apply_mem_span_pair)}`WeilGroupReal.apply_mem_span_pair`),
+hence is everything, so $`(v, j v)` is a basis. In it, $`z \in \mathbb{C}^x` acts by
+$`\operatorname{diag}(\chi(z), \chi(\operatorname{conj}(z)))` because
+$`z j = j \operatorname{conj}(z)`, and $`j` acts by $`[[0, \chi (-1)], [1, 0]]` because $`j^2 = -1`:
+these are the matrices of
+{forward_lean (ns := TauCeti.ClassFieldTheory.WeilGroupReal)}`induceRepresentation χ`.
+Irreducibility of the induction then forces $`\chi \circ \operatorname{conj} \ne \chi`
+({name (full := TauCeti.ClassFieldTheory.WeilGroupReal.isIrreducible_induceRepresentation_iff)}`WeilGroupReal.isIrreducible_induceRepresentation_iff`).
+Since irreducible representations of $`W_{\mathbb{R}}` have dimension at most two
+({name (full := TauCeti.ClassFieldTheory.WeilGroupReal.finrank_le_two_of_isIrreducible)}`WeilGroupReal.finrank_le_two_of_isIrreducible`),
+this describes every irreducible representation of dimension other than one.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.WeilGroupReal.exists_equiv_induceRepresentation`: an irreducible
-  two-dimensional complex representation of `W_ℝ` is isomorphic to `induceRepresentation χ` for a
-  character `χ` of `ℂˣ` with `χ ∘ conj ≠ χ`.
-* `TauCeti.ClassFieldTheory.WeilGroupReal.isIrreducible_and_finrank_eq_two_iff`: a complex
-  representation of `W_ℝ` is irreducible of dimension two if and only if it is isomorphic to the
-  induction of a character `χ` with `χ ∘ conj ≠ χ`.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.exists_equiv_induceRepresentation`: an
+  irreducible two-dimensional complex representation of $`W_{\mathbb{R}}` is isomorphic to
+  {forward_lean (ns := TauCeti.ClassFieldTheory.WeilGroupReal)}`induceRepresentation χ` for a
+  character $`\chi` of $`\mathbb{C}^x` with $`\chi \circ \operatorname{conj} \ne \chi`.
+* {forward}`TauCeti.ClassFieldTheory.WeilGroupReal.isIrreducible_and_finrank_eq_two_iff`: a complex
+  representation of $`W_{\mathbb{R}}` is irreducible of dimension two if and only if it is
+  isomorphic to the induction of a character $`\chi` with
+  $`\chi \circ \operatorname{conj} \ne \chi`.
 
 ## References
 
-* A. W. Knapp, *Local Langlands correspondence: the archimedean case*, in *Motives*,
+* A. W. Knapp, _Local Langlands correspondence: the archimedean case_, in _Motives_,
   Proc. Sympos. Pure Math. 55, Part 2 (1994), §3.
 -/
 
@@ -53,13 +65,13 @@ open Module Representation
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
-/-- The images of `ℂˣ` in a representation of `W_ℝ` commute. -/
+/-- The images of $`\mathbb{C}^x` in a representation of $`W_{\mathbb{R}}` commute. -/
 private theorem pairwise_commute_comp_includeComplex (ρ : Representation ℂ WeilGroupReal V) :
     Pairwise fun a b ↦ Commute ((ρ.comp includeComplex) a) ((ρ.comp includeComplex) b) :=
   fun a b _ ↦ by simp only [Commute, SemiconjBy, ← map_mul, mul_comm a b]
 
-/-- The basis `(v, j v)` of a two-dimensional irreducible representation, for a nonzero common
-eigenvector `v` of `ℂˣ`. -/
+/-- The basis $`(v, j v)` of a two-dimensional irreducible representation, for a nonzero common
+eigenvector {lean}`v` of $`\mathbb{C}^x`. -/
 private theorem linearIndependent_pair_and_span_eq_top (ρ : Representation ℂ WeilGroupReal V)
     (hρ : ρ.IsIrreducible) (h2 : finrank ℂ V = 2) {v : V} (hv₀ : v ≠ 0)
     (hv : ∀ z, ∃ c : ℂ, ρ (includeComplex z) v = c • v) :
@@ -75,9 +87,10 @@ private theorem linearIndependent_pair_and_span_eq_top (ρ : Representation ℂ 
     rw [← Subrepresentation.toSubmodule_top (ρ := ρ), ← hσ]
   exact ⟨linearIndependent_of_top_le_span_of_card_eq_finrank htop (by simp [h2]), htop⟩
 
-/-- **The two-dimensional irreducible representations of `W_ℝ` are inductions.** An irreducible
-two-dimensional complex representation of `W_ℝ` is isomorphic to the induction
-`induceRepresentation χ` of a character `χ` of `W_ℂ = ℂˣ` with `χ ∘ conj ≠ χ`. -/
+/-- *The two-dimensional irreducible representations of $`W_{\mathbb{R}}` are inductions.* An
+irreducible two-dimensional complex representation of $`W_{\mathbb{R}}` is isomorphic to the
+induction {forward_lean}`induceRepresentation χ` of a character $`\chi` of
+$`W_{\mathbb{C}} = \mathbb{C}^x` with $`\chi \circ \operatorname{conj} \ne \chi`. -/
 theorem exists_equiv_induceRepresentation (ρ : Representation ℂ WeilGroupReal V)
     (hρ : ρ.IsIrreducible) (h2 : finrank ℂ V = 2) :
     ∃ χ : WeilGroupComplex →* ℂˣ,
@@ -119,9 +132,10 @@ theorem exists_equiv_induceRepresentation (ρ : Representation ℂ WeilGroupReal
         hj, LinearMap.comp_assoc, hz, LinearMap.comp_assoc]
   exact ⟨χ, (isIrreducible_induceRepresentation_iff χ).mp (e.isIrreducible hρ), ⟨e⟩⟩
 
-/-- **Classification of the two-dimensional irreducible representations of `W_ℝ`.** A complex
-representation of `W_ℝ` is irreducible of dimension two if and only if it is isomorphic to the
-induction of a character `χ` of `ℂˣ` with `χ ∘ conj ≠ χ`. -/
+/-- *Classification of the two-dimensional irreducible representations of $`W_{\mathbb{R}}`.* A
+complex representation of $`W_{\mathbb{R}}` is irreducible of dimension two if and only if it is
+isomorphic to the induction of a character $`\chi` of $`\mathbb{C}^x` with
+$`\chi \circ \operatorname{conj} \ne \chi`. -/
 theorem isIrreducible_and_finrank_eq_two_iff (ρ : Representation ℂ WeilGroupReal V) :
     ρ.IsIrreducible ∧ finrank ℂ V = 2 ↔
       ∃ χ : WeilGroupComplex →* ℂˣ,
@@ -132,8 +146,9 @@ theorem isIrreducible_and_finrank_eq_two_iff (ρ : Representation ℂ WeilGroupR
   refine ⟨e.symm.isIrreducible ((isIrreducible_induceRepresentation_iff χ).mpr hχ), ?_⟩
   simpa using e.toLinearEquiv.finrank_eq
 
-/-- An irreducible finite-dimensional complex representation of `W_ℝ` that is not a character is
-isomorphic to the induction of a character `χ` of `ℂˣ` with `χ ∘ conj ≠ χ`. -/
+/-- An irreducible finite-dimensional complex representation of $`W_{\mathbb{R}}` that is not a
+character is isomorphic to the induction of a character $`\chi` of $`\mathbb{C}^x` with
+$`\chi \circ \operatorname{conj} \ne \chi`. -/
 theorem exists_equiv_induceRepresentation_of_finrank_ne_one [FiniteDimensional ℂ V]
     (ρ : Representation ℂ WeilGroupReal V) (hρ : ρ.IsIrreducible) (h1 : finrank ℂ V ≠ 1) :
     ∃ χ : WeilGroupComplex →* ℂˣ,

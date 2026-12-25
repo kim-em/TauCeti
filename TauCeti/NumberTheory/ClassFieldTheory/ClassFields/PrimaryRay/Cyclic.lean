@@ -9,21 +9,23 @@ public import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.PrimaryRay.Basic
 public import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.Tower
 import TauCeti.GroupTheory.Index.PrimePart
 
+set_option doc.verso true
+
 /-!
 # Cyclic relative primary ray extensions
 
-For a purely finite prime modulus, residue-unit reciprocity makes the ray extension over the
-Hilbert class field cyclic. Restriction to the primary ray field has kernel of order prime to
-`p`, so its image has the full relative primary degree. Consequently the primary ray extension
-over the primary Hilbert class field is cyclic, including when that extension is trivial.
-The argument uses `residueUnitsQuotientArtinEquiv` and the prime-part index formula
-`Subgroup.ordProj_index_eq_ordProj_natCard`.
+For a purely finite prime modulus, residue-unit reciprocity makes the ray extension over the Hilbert
+class field cyclic. Restriction to the primary ray field has kernel of order prime to $`p`, so its
+image has the full relative primary degree. Consequently the primary ray extension over the primary
+Hilbert class field is cyclic, including when that extension is trivial. The argument uses
+{name}`TauCeti.ClassFieldTheory.residueUnitsQuotientArtinEquiv` and the prime-part index formula
+{name}`Subgroup.ordProj_index_eq_ordProj_natCard`.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Annals of Mathematics Studies 147, Princeton University Press,
+* K. Rubin, _Euler Systems_, Annals of Mathematics Studies 147, Princeton University Press,
   2000, Chapter IV, §1.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public noncomputable section
@@ -59,7 +61,7 @@ private theorem algebraMap_primaryRayRestriction (σ : Gal(rayClassField 𝔪/hi
       σ (algebraMap (primaryRayClassField 𝔪 p) (rayClassField 𝔪) x) :=
   AlgEquiv.restrictNormal_commutes (σ.restrictScalars K) _ x
 
-/-- Restriction to the primary ray field has kernel of order prime to `p`. -/
+/-- Restriction to the primary ray field has kernel of order prime to {lean}`p`. -/
 private theorem not_dvd_card_ker_primaryRayRestriction (hp : p.Prime) :
     ¬ p ∣ Nat.card (primaryRayRestriction (p := p) 𝔪).ker := by
   have := IsGalois.tower_top_of_isGalois K (primaryRayClassField 𝔪 p) (rayClassField 𝔪)
@@ -77,7 +79,7 @@ private theorem not_dvd_card_ker_primaryRayRestriction (hp : p.Prime) :
   exact fun h ↦ not_dvd_finrank_primaryRayClassField_rayClassField 𝔪 hp
     (h.trans (by simpa only [primaryRayRestriction] using hd))
 
-/-- The image of restriction has order equal to the `p`-part of the relative ray degree. -/
+/-- The image of restriction has order equal to the {lean}`p`-part of the relative ray degree. -/
 private theorem card_range_primaryRayRestriction (hp : p.Prime) :
     Nat.card (primaryRayRestriction (p := p) 𝔪).range =
       ordProj[p] (Nat.card (rayClassToClassGroup 𝔪).ker) := by

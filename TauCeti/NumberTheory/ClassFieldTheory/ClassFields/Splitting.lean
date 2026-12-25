@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.Chebotarev.FrobeniusPrimeSet
 public import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RayClassField
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting of primes in ray class fields
@@ -24,23 +27,24 @@ nonzero prime ideals.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.orderOf_idealClass_eq_inertiaDeg`: ray-class order is residue degree.
-* `TauCeti.ClassFieldTheory.ncard_primesOver_rayClassField_mul_orderOf_idealClass`: the
+* {forward}`TauCeti.ClassFieldTheory.orderOf_idealClass_eq_inertiaDeg`: ray-class order is residue
+  degree.
+* {forward}`TauCeti.ClassFieldTheory.ncard_primesOver_rayClassField_mul_orderOf_idealClass`: the
   decomposition law in ray-class coordinates.
-* `TauCeti.ClassFieldTheory.ncard_primesOver_rayClassField_eq_finrank_iff`: the generator
+* {forward}`TauCeti.ClassFieldTheory.ncard_primesOver_rayClassField_eq_finrank_iff`: the generator
   criterion for complete splitting in a ray class field.
-* `TauCeti.ClassFieldTheory.ncard_primesOver_hilbertClassField_eq_finrank_iff`: complete
+* {forward}`TauCeti.ClassFieldTheory.ncard_primesOver_hilbertClassField_eq_finrank_iff`: complete
   splitting in the Hilbert class field is equivalent to principality.
-* `TauCeti.ClassFieldTheory.ncard_primesOver_narrowHilbertClassField_eq_finrank_iff`: the
+* {forward}`TauCeti.ClassFieldTheory.ncard_primesOver_narrowHilbertClassField_eq_finrank_iff`: the
   analogous criterion with a totally positive generator.
-* `TauCeti.ClassFieldTheory.mem_frobeniusPrimeSet_narrowHilbertClassField_iff`: a prime has
-  Artin class `[σ]` in the narrow Hilbert class field exactly when `σ` is the Artin image of its
-  narrow class.
+* {forward}`TauCeti.ClassFieldTheory.mem_frobeniusPrimeSet_narrowHilbertClassField_iff`: a prime has
+  Artin class $`[\sigma]` in the narrow Hilbert class field exactly when $`\sigma` is the Artin
+  image of its narrow class.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V, §3.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §6.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V, §3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §6.
 -/
 
 public noncomputable section
@@ -53,17 +57,17 @@ namespace TauCeti.ClassFieldTheory
 
 variable {K : Type} [Field K] [NumberField K]
 
-/-- **The residue degree in a ray class field is the order of the ray class**: for a prime
-`𝔭` away from `𝔪` and a prime `Q` of the ray class field above it, `f(Q / 𝔭)` is the order of
-`[𝔭]` in the ray class group. -/
+/-- *The residue degree in a ray class field is the order of the ray class*: for a prime
+$`\mathfrak{p}` away from {lean}`𝔪` and a prime {lean}`Q` of the ray class field above it,
+$`f(Q / \mathfrak{p})` is the order of $`[\mathfrak{p}]` in the ray class group. -/
 theorem orderOf_idealClass_eq_inertiaDeg (𝔪 : Modulus K) (J : integralIdealsPrimeTo 𝔪)
     (Q : Ideal (𝓞 (rayClassField 𝔪))) [Q.IsPrime] [Q.LiesOver (J : Ideal (𝓞 K))] :
     orderOf (idealClass 𝔪 J) = Q.inertiaDeg (𝓞 K) := by
   rw [← (rayClassArtinEquiv 𝔪).orderOf_eq, rayClassArtinEquiv_apply,
     orderOf_rayClassArtinMap_idealClass _ J Q]
 
-/-- **Prime decomposition in the ray class field**: the number of primes above `𝔭`, multiplied
-by the order of its ray class, is the order of the ray class group. -/
+/-- *Prime decomposition in the ray class field*: the number of primes above $`\mathfrak{p}`,
+multiplied by the order of its ray class, is the order of the ray class group. -/
 theorem ncard_primesOver_rayClassField_mul_orderOf_idealClass (𝔪 : Modulus K)
     (J : integralIdealsPrimeTo 𝔪) [(J : Ideal (𝓞 K)).IsMaximal] :
     ((J : Ideal (𝓞 K)).primesOver (𝓞 (rayClassField 𝔪))).ncard *
@@ -71,9 +75,9 @@ theorem ncard_primesOver_rayClassField_mul_orderOf_idealClass (𝔪 : Modulus K)
   rw [← (rayClassArtinEquiv 𝔪).orderOf_eq, rayClassArtinEquiv_apply,
     ncard_primesOver_mul_orderOf_rayClassArtinMap_idealClass, finrank_rayClassField]
 
-/-- **Complete splitting in a ray class field**: a prime away from `𝔪` has as many primes
+/-- *Complete splitting in a ray class field*: a prime away from {lean}`𝔪` has as many primes
 above it as the extension degree exactly when it has an integral generator congruent to one
-modulo the finite part of `𝔪` and positive at every real place in the infinite part. -/
+modulo the finite part of {lean}`𝔪` and positive at every real place in the infinite part. -/
 theorem ncard_primesOver_rayClassField_eq_finrank_iff (𝔪 : Modulus K)
     (J : integralIdealsPrimeTo 𝔪) [(J : Ideal (𝓞 K)).IsMaximal] :
     ((J : Ideal (𝓞 K)).primesOver (𝓞 (rayClassField 𝔪))).ncard =
@@ -87,8 +91,8 @@ theorem ncard_primesOver_rayClassField_eq_finrank_iff (𝔪 : Modulus K)
     ← rayClassArtinEquiv_apply, MulEquiv.map_eq_one_iff,
     idealClass_eq_one_iff_exists_generator]
 
-/-- **A prime splits completely in the Hilbert class field exactly when it is principal.**
-The prime is an arbitrary nonzero prime of `𝓞 K`; no auxiliary congruence condition is needed. -/
+/-- *A prime splits completely in the Hilbert class field exactly when it is principal.* The prime
+is an arbitrary nonzero prime of {lean}`𝓞 K`; no auxiliary congruence condition is needed. -/
 theorem ncard_primesOver_hilbertClassField_eq_finrank_iff (K : Type) [Field K] [NumberField K]
     (p : Ideal (𝓞 K)) [p.IsPrime] (hp : p ≠ ⊥) :
     (p.primesOver (𝓞 (hilbertClassField K))).ncard =
@@ -102,8 +106,8 @@ theorem ncard_primesOver_hilbertClassField_eq_finrank_iff (K : Type) [Field K] [
     Finset.notMem_empty, IsEmpty.forall_iff, implies_true, true_and] using
     ncard_primesOver_rayClassField_eq_finrank_iff (Modulus.one K) J
 
-/-- **Complete splitting in the narrow Hilbert class field**: a nonzero prime splits completely
-exactly when it has an integral generator positive at every real place of `K`. -/
+/-- *Complete splitting in the narrow Hilbert class field*: a nonzero prime splits completely
+exactly when it has an integral generator positive at every real place of {lean}`K`. -/
 theorem ncard_primesOver_narrowHilbertClassField_eq_finrank_iff (K : Type) [Field K]
     [NumberField K] (p : Ideal (𝓞 K)) [p.IsPrime] (hp : p ≠ ⊥) :
     (p.primesOver (𝓞 (narrowHilbertClassField K))).ncard =
@@ -121,10 +125,10 @@ theorem ncard_primesOver_narrowHilbertClassField_eq_finrank_iff (K : Type) [Fiel
     ncard_primesOver_rayClassField_eq_finrank_iff (narrowModulus K) J
 
 open _root_.NumberField.Chebotarev in
-/-- **The Frobenius fibres of the narrow Hilbert class field are the narrow classes.** A prime `v`
-of `𝓞 K` has Artin class `[σ]` in the narrow Hilbert class field exactly when `σ` is the Artin
-image of the narrow class of `v`. Every prime is unramified there, so every prime lies in exactly
-one fibre. -/
+/-- *The Frobenius fibres of the narrow Hilbert class field are the narrow classes.* A prime
+{lean}`v` of {lean}`𝓞 K` has Artin class $`[\sigma]` in the narrow Hilbert class field exactly when
+{lean}`σ` is the Artin image of the narrow class of {lean}`v`. Every prime is unramified there, so
+every prime lies in exactly one fibre. -/
 theorem mem_frobeniusPrimeSet_narrowHilbertClassField_iff {v : HeightOneSpectrum (𝓞 K)}
     {σ : Gal(narrowHilbertClassField K/K)} :
     v ∈ frobeniusPrimeSet K (narrowHilbertClassField K) (ConjClasses.mk σ) ↔

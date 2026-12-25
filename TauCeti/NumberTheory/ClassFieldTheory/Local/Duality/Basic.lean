@@ -7,46 +7,53 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.MuNRep
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate dual and its evaluation pairing
 
-For a `ZMod n`-representation `A` of the absolute Galois group of a field `F`, its Tate dual is
+For a {forward_lean}`ZMod n`-representation $`A` of the absolute Galois group of a field $`F`, its
+Tate dual is
 
-```text
+```
 A' = Hom(A, μₙ),
 ```
 
-with the conjugation action.  This file packages Tau Ceti's generic `InternalHom` as a Galois
-coefficient object and records the evaluation pairing `A' × A → μₙ`.  It also defines the
-cohomological pairing in complementary degrees whose perfectness is local Tate duality.
+with the conjugation action. This file packages Tau Ceti's generic
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`InternalHom` as a Galois coefficient object and
+records the evaluation pairing $`A' \times A \to \mu_n`. It also defines the cohomological pairing
+in complementary degrees whose perfectness is local Tate duality.
 
 The construction uses the internal hom and evaluation pairing from
-`TauCeti.Topology.Algebra.GroupAction.InternalHom`, rather than introducing a parallel dual.  The
-contravariant map on duals is precomposition, and evaluation is natural with respect to it.  When
-`n` is invertible in `F`, `μₙ` is cyclic of order `n`, hence an injective `ZMod n`-module, and
-the dual of a short exact sequence is short exact.
+{module}`TauCeti.Topology.Algebra.GroupAction.InternalHom.Basic`, rather than introducing a parallel
+dual. The contravariant map on duals is precomposition, and evaluation is natural with respect to
+it. When $`n` is invertible in $`F`, $`\mu_n` is cyclic of order $`n`, hence an injective
+{forward_lean}`ZMod n`-module, and the dual of a short exact sequence is short exact.
 
 The definitions follow the coefficient conventions of Neukirch--Schmidt--Wingberg,
-*Cohomology of Number Fields*, 2nd ed., (7.2.6), and Serre, *Galois Cohomology*, Chapter II,
+_Cohomology of Number Fields_, 2nd ed., (7.2.6), and Serre, _Galois Cohomology_, Chapter II,
 §5.2.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.tateDual`: the conjugation module `Hom(A, μₙ)`.
-* `TauCeti.ClassFieldTheory.tateEvaluationPairing`: the named evaluation pairing.
-* `TauCeti.ClassFieldTheory.pairingToTateDual`: the morphism `A → B'` curried from a pairing
-  `A × B → μₙ`.
-* `TauCeti.ClassFieldTheory.tateDualMap`: precomposition on Tate duals.
-* `TauCeti.ClassFieldTheory.tateDualInvariantsEquivHom`: the invariants of `Hom(A, μₙ)` are the
-  equivariant maps `A → μₙ`, as `ZMod n`-modules.
-* `TauCeti.ClassFieldTheory.tateDualityPairing`: evaluation cup product in complementary degrees,
-  followed by a chosen local invariant on `H²(F, μₙ)`.
+* {forward}`TauCeti.ClassFieldTheory.tateDual`: the conjugation module
+  $`\operatorname{Hom}(A, \mu_n)`.
+* {forward}`TauCeti.ClassFieldTheory.tateEvaluationPairing`: the named evaluation pairing.
+* {forward}`TauCeti.ClassFieldTheory.pairingToTateDual`: the morphism $`A \to B'` curried from a
+  pairing $`A \times B \to \mu_n`.
+* {forward}`TauCeti.ClassFieldTheory.tateDualMap`: precomposition on Tate duals.
+* {forward}`TauCeti.ClassFieldTheory.tateDualInvariantsEquivHom`: the invariants of
+  $`\operatorname{Hom}(A, \mu_n)` are the equivariant maps $`A \to \mu_n`, as
+  {forward_lean}`ZMod n`-modules.
+* {forward}`TauCeti.ClassFieldTheory.tateDualityPairing`: evaluation cup product in complementary
+  degrees, followed by a chosen local invariant on $`H^2(F, \mu_n)`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.tateDualMap_exact`: for `n` invertible in `F`, the Tate dual of a
-  short exact sequence is short exact.
+* {forward}`TauCeti.ClassFieldTheory.tateDualMap_exact`: for $`n` invertible in $`F`, the Tate dual
+  of a short exact sequence is short exact.
 -/
 
 public noncomputable section
@@ -63,13 +70,13 @@ variable {n : ℕ} {F : Type u} [Field F]
 
 /-! ### The coefficient object -/
 
-/-- The internal hom `Hom(A, μₙ)` is killed by `n`. -/
+/-- The internal hom $`\operatorname{Hom}(A, \mu_n)` is killed by {lean}`n`. -/
 theorem nsmul_internalHom_eq_zero (A : GalRep n F)
     (φ : InternalHom (Field.absoluteGaloisGroup F) A.V (muNRep n F).V) : n • φ = 0 := by
   exact InternalHom.nsmul_eq_zero (fun x => by
     rw [← Nat.cast_smul_eq_nsmul (ZMod n), ZMod.natCast_self, zero_smul]) φ
 
-/-- The `ZMod n`-module structure on `Hom(A, μₙ)`. -/
+/-- The {lean}`ZMod n`-module structure on $`\operatorname{Hom}(A, \mu_n)`. -/
 @[instance_reducible]
 noncomputable def internalHomModule (A : GalRep n F) :
     Module (ZMod n) (InternalHom (Field.absoluteGaloisGroup F) A.V (muNRep n F).V) :=
@@ -85,7 +92,7 @@ theorem internalHom_continuousSMul (A : GalRep n F) :
 
 attribute [local instance] internalHom_continuousSMul
 
-/-- **The Tate dual** `A' = Hom(A, μₙ)`, with the conjugation action. -/
+/-- *The Tate dual* $`A' = \operatorname{Hom}(A, \mu_n)`, with the conjugation action. -/
 def tateDual (A : GalRep n F) : GalRep n F :=
   ofDiscreteModule (ZMod n) (Field.absoluteGaloisGroup F)
     (InternalHom (Field.absoluteGaloisGroup F) A.V (muNRep n F).V)
@@ -95,7 +102,7 @@ instance instDiscreteTopologyTateDual (A : GalRep n F) : DiscreteTopology (tateD
   inferInstanceAs (DiscreteTopology
     (InternalHom (Field.absoluteGaloisGroup F) A.V (muNRep n F).V))
 
-/-- The carrier of the Tate dual is the group of additive maps `A →+ μₙ`. -/
+/-- The carrier of the Tate dual is the group of additive maps from $`A` to $`\mu_n`. -/
 def tateDualEquiv (A : GalRep n F) : (tateDual A).V ≃+ (A.V →+ (muNRep n F).V) where
   toFun φ := InternalHom.evalPairing (Field.absoluteGaloisGroup F) φ
   invFun f := InternalHom.of (Field.absoluteGaloisGroup F) f
@@ -113,13 +120,13 @@ def tateDualEquiv (A : GalRep n F) : (tateDual A).V ≃+ (A.V →+ (muNRep n F).
   map_add' := map_add (InternalHom.evalPairing (Field.absoluteGaloisGroup F))
 
 /-- The carrier equivalence of the Tate dual forgets only the conjugation action. This mentions the
-`InternalHom` carrier hidden by `tateDual`, so it is private; consumers use the `tateDualEquiv`
-API below. -/
+{name}`InternalHom` carrier hidden by {name}`tateDual`, so it is private; consumers use the
+{name}`tateDualEquiv` API below. -/
 private theorem tateDualEquiv_apply (A : GalRep n F) (φ : (tateDual A).V) :
     tateDualEquiv A φ = φ.toAddMonoidHom :=
   InternalHom.evalPairing_apply φ
 
-/-- The action on the Tate dual is the conjugation action `homAction` on additive maps. -/
+/-- The action on the Tate dual is the conjugation action {name}`homAction` on additive maps. -/
 theorem tateDualEquiv_ρ (A : GalRep n F) (g : Field.absoluteGaloisGroup F)
     (φ : (tateDual A).V) :
     tateDualEquiv A ((tateDual A).ρ g φ) = TauCeti.homAction g (tateDualEquiv A φ) := by
@@ -131,7 +138,8 @@ theorem tateDualEquiv_ρ (A : GalRep n F) (g : Field.absoluteGaloisGroup F)
   change InternalHom (Field.absoluteGaloisGroup F) A.V (muNRep n F).V at φ
   exact InternalHom.toAddMonoidHom_smul g φ
 
-/-- The action on the Tate dual is conjugation: `(g · φ)(a) = g · φ(g⁻¹ · a)`. -/
+/-- The action on the Tate dual is conjugation:
+$`(g \cdot \varphi)(a) = g \cdot \varphi(g^{-1} \cdot a)`. -/
 @[simp]
 theorem tateDualEquiv_ρ_apply (A : GalRep n F) (g : Field.absoluteGaloisGroup F)
     (φ : (tateDual A).V) (a : A.V) :
@@ -141,7 +149,7 @@ theorem tateDualEquiv_ρ_apply (A : GalRep n F) (g : Field.absoluteGaloisGroup F
   -- `g • ·` on `A.V` and `μₙ` is `TopRep.distribMulAction`, i.e. the operator `ρ g`.
   rfl
 
-/-- `Hom(A, μₙ)` is finite when `A` is finite and `n` is nonzero. -/
+/-- $`\operatorname{Hom}(A, \mu_n)` is finite when {lean}`A` is finite and {lean}`n` is nonzero. -/
 instance instFiniteTateDual [NeZero n] (A : GalRep n F) [Finite A.V] : Finite (tateDual A).V :=
   inferInstanceAs (Finite (InternalHom (Field.absoluteGaloisGroup F) A.V (muNRep n F).V))
 
@@ -157,7 +165,8 @@ instance instFactIsSmoothDiscreteTateDual (A : GalRep n F) [Finite A.V]
     [hA : Fact (IsSmoothDiscrete (ZMod n) A)] : Fact (IsSmoothDiscrete (ZMod n) (tateDual A)) :=
   ⟨isSmoothDiscrete_tateDual A hA.out⟩
 
-/-- An element of the Tate dual is fixed by `g` exactly when it intertwines the action of `g`. -/
+/-- An element of the Tate dual is fixed by {lean}`g` exactly when it intertwines the action of
+{lean}`g`. -/
 theorem tateDual_ρ_eq_self_iff (A : GalRep n F) (g : Field.absoluteGaloisGroup F)
     (φ : (tateDual A).V) :
     (tateDual A).ρ g φ = φ ↔
@@ -166,10 +175,11 @@ theorem tateDual_ρ_eq_self_iff (A : GalRep n F) (g : Field.absoluteGaloisGroup 
   rw [← (tateDualEquiv A).injective.eq_iff, tateDualEquiv_ρ]
   exact TauCeti.homAction_eq_self_iff
 
-/-- **The invariants of the Tate dual are the equivariant maps** `A → μₙ`, as `ZMod n`-modules,
-so that `H⁰(F, Hom(A, μₙ)) = Hom_{G_F}(A, μₙ)`: a homomorphism `A → μₙ` is fixed by `G_F` exactly
-when it is equivariant (`tateDual_ρ_eq_self_iff`), and every homomorphism out of the discrete `A`
-is continuous. -/
+/-- *The invariants of the Tate dual are the equivariant maps* $`A \to \mu_n`, as
+{lean}`ZMod n`-modules, so that
+$`H^0(F, \operatorname{Hom}(A, \mu_n)) = \operatorname{Hom}_{G_F}(A, \mu_n)`: a homomorphism
+$`A \to \mu_n` is fixed by $`G_F` exactly when it is equivariant ({name}`tateDual_ρ_eq_self_iff`),
+and every homomorphism out of the discrete {lean}`A` is continuous. -/
 def tateDualInvariantsEquivHom (A : GalRep n F) [DiscreteTopology A.V] :
     (tateDual A).ρ.invariants ≃ₗ[ZMod n] (A ⟶ muNRep n F) where
   toFun φ := ConcreteCategory.ofHom
@@ -187,14 +197,14 @@ def tateDualInvariantsEquivHom (A : GalRep n F) [DiscreteTopology A.V] :
   left_inv φ := Subtype.ext <| (tateDualEquiv A).injective <| by ext; simp
   right_inv f := by ext; simp
 
-/-- `tateDualInvariantsEquivHom` keeps the underlying homomorphism. -/
+/-- {name}`tateDualInvariantsEquivHom` keeps the underlying homomorphism. -/
 @[simp]
 theorem tateDualInvariantsEquivHom_apply_hom (A : GalRep n F) [DiscreteTopology A.V]
     (φ : (tateDual A).ρ.invariants) (a : A.V) :
     (tateDualInvariantsEquivHom A φ).hom a = tateDualEquiv A φ a :=
   (rfl)
 
-/-- The inverse of `tateDualInvariantsEquivHom` keeps the underlying homomorphism. -/
+/-- The inverse of {name}`tateDualInvariantsEquivHom` keeps the underlying homomorphism. -/
 @[simp]
 theorem tateDualEquiv_tateDualInvariantsEquivHom_symm_apply (A : GalRep n F)
     [DiscreteTopology A.V] (f : A ⟶ muNRep n F) (a : A.V) :
@@ -205,7 +215,8 @@ theorem tateDualEquiv_tateDualInvariantsEquivHom_symm_apply (A : GalRep n F)
 
 /-! ### Evaluation and contravariance -/
 
-/-- **The evaluation pairing** `Hom(A, μₙ) × A → μₙ`, `( φ, a ) ↦ φ(a)`. -/
+/-- *The evaluation pairing* $`\operatorname{Hom}(A, \mu_n) \times A \to \mu_n`,
+$`( \varphi, a ) \mapsto \varphi(a)`. -/
 def tateEvaluationPairing (A : GalRep n F) [DiscreteTopology A.V] :
     TauCeti.TopPairing (tateDual A) A (muNRep n F) where
   bil := AddMonoidHom.toZModLinearMap n
@@ -230,7 +241,8 @@ theorem tateEvaluationPairing_bil (A : GalRep n F) [DiscreteTopology A.V]
   -- `bil` is built from `φ.toAddMonoidHom` via `AddMonoidHom.toZModLinearMap`.
   rfl
 
-/-- The additive currying `a ↦ (b ↦ P a b)` of a pairing into `μₙ`, landing in the Tate dual. -/
+/-- The additive currying $`a \mapsto (b \mapsto P a b)` of a pairing into $`\mu_n`, landing in the
+Tate dual. -/
 private def pairingToTateDualAddHom {A B : GalRep n F} (P : TopPairing A B (muNRep n F)) :
     A.V →+ (tateDual B).V :=
   (tateDualEquiv B).symm.toAddMonoidHom.comp
@@ -243,7 +255,7 @@ private theorem tateDualEquiv_pairingToTateDualAddHom_apply {A B : GalRep n F}
   simp [pairingToTateDualAddHom]
 
 /-- The currying of an equivariant pairing is equivariant:
-`(g · P a)(b) = g · P a (g⁻¹ · b) = P (g · a) b`. -/
+$`(g \cdot P a)(b) = g \cdot P a (g^{-1} \cdot b) = P (g \cdot a) b`. -/
 private theorem pairingToTateDualAddHom_ρ {A B : GalRep n F} (P : TopPairing A B (muNRep n F))
     (g : Field.absoluteGaloisGroup F) (a : A.V) :
     pairingToTateDualAddHom P (A.ρ g a) = (tateDual B).ρ g (pairingToTateDualAddHom P a) :=
@@ -252,8 +264,8 @@ private theorem pairingToTateDualAddHom_ρ {A B : GalRep n F} (P : TopPairing A 
       ← P.equivariant]
     rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
 
-/-- **Currying a pairing into the Tate dual**: a coefficient pairing `A × B → μₙ` on a discrete
-module `A` induces the morphism `A → B'`, `a ↦ (b ↦ P a b)`. -/
+/-- *Currying a pairing into the Tate dual*: a coefficient pairing $`A \times B \to \mu_n` on a
+discrete module {lean}`A` induces the morphism $`A \to B'`, $`a \mapsto (b \mapsto P a b)`. -/
 def pairingToTateDual {A B : GalRep n F} [DiscreteTopology A.V]
     (P : TopPairing A B (muNRep n F)) : A ⟶ tateDual B :=
   TopRep.ofHom
@@ -261,13 +273,14 @@ def pairingToTateDual {A B : GalRep n F} [DiscreteTopology A.V]
         ⟨AddMonoidHom.toZModLinearMap n (pairingToTateDualAddHom P), continuous_of_discreteTopology⟩
       isIntertwining' g := ContinuousLinearMap.ext (pairingToTateDualAddHom_ρ P g) }
 
-/-- The defining equation of `pairingToTateDual`: its underlying map is the additive currying. -/
+/-- The defining equation of {name}`pairingToTateDual`: its underlying map is the additive currying.
+-/
 private theorem pairingToTateDual_hom_apply {A B : GalRep n F} [DiscreteTopology A.V]
     (P : TopPairing A B (muNRep n F)) (a : A.V) :
     (pairingToTateDual P).hom a = pairingToTateDualAddHom P a :=
   rfl
 
-/-- `pairingToTateDual P` sends `a` to the character `b ↦ P a b`. -/
+/-- {lean}`pairingToTateDual P` sends {lean}`a` to the character $`b \mapsto P a b`. -/
 @[simp]
 theorem tateDualEquiv_pairingToTateDual_apply {A B : GalRep n F} [DiscreteTopology A.V]
     (P : TopPairing A B (muNRep n F)) (a : A.V) (b : B.V) :
@@ -282,8 +295,8 @@ private def tateDualSourceMap {A B : GalRep n F} (f : A ⟶ B) :
   map_add' := map_add f.hom
   map_smul' := fun g a => TopRep.hom_comm_apply f g a
 
-/-- **The Tate dual is contravariant**: `f : A ⟶ B` induces `f* : B' ⟶ A'` by
-precomposition. -/
+/-- *The Tate dual is contravariant*: $`f : A \longrightarrow B` induces
+$`f^* : B' \longrightarrow A'` by precomposition. -/
 def tateDualMap {A B : GalRep n F} (f : A ⟶ B) : tateDual B ⟶ tateDual A :=
   ofDiscreteModuleMap
     (AddMonoidHom.toZModLinearMap n
@@ -291,15 +304,15 @@ def tateDualMap {A B : GalRep n F} (f : A ⟶ B) : tateDual B ⟶ tateDual A :=
     fun g ψ => map_smul
       (InternalHom.precomp (Field.absoluteGaloisGroup F) (tateDualSourceMap f)) g ψ
 
-/-- On the `InternalHom` carriers, `tateDualMap f` is `InternalHom.precomp` along `f`. This
-mentions the carrier hidden by `tateDual`, so it is private; consumers use
-`tateDualEquiv_tateDualMap_apply`. -/
+/-- On the {name}`InternalHom` carriers, {lean}`tateDualMap f` is {name}`InternalHom.precomp` along
+{lean}`f`. This mentions the carrier hidden by {name}`tateDual`, so it is private; consumers use
+{forward}`tateDualEquiv_tateDualMap_apply`. -/
 private theorem coe_tateDualMap_hom {A B : GalRep n F} (f : A ⟶ B) :
     ⇑(tateDualMap f).hom =
       InternalHom.precomp (Field.absoluteGaloisGroup F) (tateDualSourceMap f) :=
   funext fun _ => by apply ofDiscreteModuleMap_hom_apply
 
-/-- `tateDualMap f` acts by precomposition with `f`. -/
+/-- {lean}`tateDualMap f` acts by precomposition with {lean}`f`. -/
 @[simp]
 theorem tateDualEquiv_tateDualMap_apply {A B : GalRep n F} (f : A ⟶ B)
     (ψ : (tateDual B).V) (a : A.V) :
@@ -314,7 +327,7 @@ theorem tateDualMap_id (A : GalRep n F) : tateDualMap (𝟙 A) = 𝟙 (tateDual 
   TopRep.hom_ext <| DFunLike.ext _ _ fun ψ => (tateDualEquiv A).injective <|
     AddMonoidHom.ext fun a => tateDualEquiv_tateDualMap_apply (𝟙 A) ψ a
 
-/-- The Tate dual reverses composition: `(f ≫ g)* = g* ≫ f*`. -/
+/-- The Tate dual reverses composition: $`(f \gg g)^* = g^* \gg f^*`. -/
 @[simp]
 theorem tateDualMap_comp {A B C : GalRep n F} (f : A ⟶ B) (g : B ⟶ C) :
     tateDualMap (f ≫ g) = tateDualMap g ≫ tateDualMap f :=
@@ -325,32 +338,33 @@ theorem tateDualMap_comp {A B C : GalRep n F} (f : A ⟶ B) (g : B ⟶ C) :
 
 /-! ### Exactness -/
 
-/-- **The Tate dual turns surjections into injections**: if `g` is surjective, a character of `C`
-vanishing on the image of `g` is zero. -/
+/-- *The Tate dual turns surjections into injections*: if {lean}`g` is surjective, a character of
+{lean}`C` vanishing on the image of {lean}`g` is zero. -/
 theorem tateDualMap_injective_of_surjective {B C : GalRep n F} {g : B ⟶ C}
     (hg : Function.Surjective g.hom) : Function.Injective (tateDualMap g).hom := by
   rw [coe_tateDualMap_hom]
   exact InternalHom.precomp_injective hg
 
-/-- **The Tate dual is exact in the middle**: if `f, g` are exact with `g` surjective, then
-`g*, f*` are exact, a character of `B` killing the image of `f` factoring through `g`. -/
+/-- *The Tate dual is exact in the middle*: if $`f, g` are exact with {lean}`g` surjective, then
+$`g^*, f^*` are exact, a character of {lean}`B` killing the image of {lean}`f` factoring through
+{lean}`g`. -/
 theorem exact_tateDualMap {A B C : GalRep n F} {f : A ⟶ B} {g : B ⟶ C}
     (hfg : Function.Exact f.hom g.hom) (hg : Function.Surjective g.hom) :
     Function.Exact (tateDualMap g).hom (tateDualMap f).hom := by
   rw [coe_tateDualMap_hom, coe_tateDualMap_hom]
   exact InternalHom.exact_precomp (tateDualSourceMap f) (tateDualSourceMap g) hg hfg
 
-/-- **The Tate dual turns injections into surjections** when `n` is invertible in `F`: every
-character of `A` extends along an injection `A ⟶ B`, because `μₙ` is then an injective
-`ZMod n`-module (`baer_muNRep`). -/
+/-- *The Tate dual turns injections into surjections* when {lean}`n` is invertible in {lean}`F`:
+every character of {lean}`A` extends along an injection $`A \longrightarrow B`, because $`\mu_n` is
+then an injective {lean}`ZMod n`-module ({name}`baer_muNRep`). -/
 theorem tateDualMap_surjective_of_injective (hn : IsUnit (n : F)) {A B : GalRep n F} {f : A ⟶ B}
     (hf : Function.Injective f.hom) : Function.Surjective (tateDualMap f).hom := by
   rw [coe_tateDualMap_hom]
   exact InternalHom.precomp_surjective_of_baer (baer_muNRep hn)
     (fun b : B.V => by rw [← Nat.cast_smul_eq_nsmul (ZMod n), ZMod.natCast_self, zero_smul]) hf
 
-/-- **The Tate dual of a short exact sequence is short exact** when `n` is invertible in `F`: for
-`0 → A → B → C → 0` exact, `0 → C' → B' → A' → 0` is exact. -/
+/-- *The Tate dual of a short exact sequence is short exact* when {lean}`n` is invertible in
+{lean}`F`: for $`0 \to A \to B \to C \to 0` exact, $`0 \to C' \to B' \to A' \to 0` is exact. -/
 theorem tateDualMap_exact (hn : IsUnit (n : F)) {A B C : GalRep n F} {f : A ⟶ B} {g : B ⟶ C}
     (hf : Function.Injective f.hom) (hfg : Function.Exact f.hom g.hom)
     (hg : Function.Surjective g.hom) :
@@ -360,7 +374,8 @@ theorem tateDualMap_exact (hn : IsUnit (n : F)) {A B C : GalRep n F} {f : A ⟶ 
   ⟨tateDualMap_injective_of_surjective hg, exact_tateDualMap hfg hg,
     tateDualMap_surjective_of_injective hn hf⟩
 
-/-- Evaluation is natural in the coefficient module: `⟨f* ψ, a⟩ = ⟨ψ, f a⟩`. -/
+/-- Evaluation is natural in the coefficient module:
+$`\langle f^* \psi, a\rangle = \langle\psi, f a\rangle`. -/
 theorem tateEvaluationPairing_tateDualMap {A B : GalRep n F} [DiscreteTopology A.V]
     [DiscreteTopology B.V] (f : A ⟶ B) (ψ : (tateDual B).V) (a : A.V) :
     (tateEvaluationPairing A).bil ((tateDualMap f).hom ψ) a =
@@ -371,8 +386,8 @@ theorem tateEvaluationPairing_tateDualMap {A B : GalRep n F} [DiscreteTopology A
 
 /-! ### The cohomological pairing -/
 
-/-- **The local Tate-duality pairing** in complementary degrees, formed from the named evaluation
-pairing and an identification of `H²(F, μₙ)` with `ZMod n`. -/
+/-- *The local Tate-duality pairing* in complementary degrees, formed from the named evaluation
+pairing and an identification of $`H^2(F, \mu_n)` with {lean}`ZMod n`. -/
 def tateDualityPairing (A : GalRep n F) [DiscreteTopology A.V]
     (tr : _root_.continuousCohomology.{0, u, u} 2 (muNRep n F) ≃+ ZMod n)
     (i j : ℕ) (hij : i + j = 2)
@@ -380,14 +395,14 @@ def tateDualityPairing (A : GalRep n F) [DiscreteTopology A.V]
     (y : _root_.continuousCohomology.{0, u, u} j A) : ZMod n :=
   tr (hij ▸ TopPairing.cup.{0, u, u} (tateEvaluationPairing A) i j x y)
 
-/-- Transport along `k = 2` of continuous cohomology classes is additive. -/
+/-- Transport along $`k = 2` of continuous cohomology classes is additive. -/
 private theorem cast_continuousCohomology_add {k : ℕ} (h : k = 2)
     (u v : _root_.continuousCohomology.{0, u, u} k (muNRep n F)) :
     (h ▸ (u + v) : _root_.continuousCohomology.{0, u, u} 2 (muNRep n F)) = h ▸ u + h ▸ v := by
   subst h
   rfl
 
-/-- Transport along `k = 2` of continuous cohomology classes preserves zero. -/
+/-- Transport along $`k = 2` of continuous cohomology classes preserves zero. -/
 private theorem cast_continuousCohomology_zero {k : ℕ} (h : k = 2) :
     (h ▸ (0 : _root_.continuousCohomology.{0, u, u} k (muNRep n F)) :
       _root_.continuousCohomology.{0, u, u} 2 (muNRep n F)) = 0 := by
@@ -438,8 +453,8 @@ theorem tateDualityPairing_zero_right (x : _root_.continuousCohomology.{0, u, u}
 
 end PairingAPI
 
-/-- **Naturality of the local Tate-duality pairing**:
-`⟨f* x, y⟩ = ⟨x, f* y⟩`. -/
+/-- *Naturality of the local Tate-duality pairing*:
+$`\langle f^* x, y\rangle = \langle x, f^* y\rangle`. -/
 theorem tateDualityPairing_tateDualMap {A B : GalRep n F}
     [DiscreteTopology A.V] [DiscreteTopology B.V] (f : A ⟶ B)
     (tr : _root_.continuousCohomology.{0, u, u} 2 (muNRep n F) ≃+ ZMod n)
@@ -471,8 +486,9 @@ theorem tateDualityPairing_tateDualMap {A B : GalRep n F}
   simp only [tateDualityPairing]
   rw [← h₁, ← h₂]
 
-/-- **The Tate pairing transported along a curried pairing**: for a pairing `P : A × B → μₙ`,
-pairing the image of `x` under `A → B'` with `y` is the chosen invariant of `P.cup x y`. -/
+/-- *The Tate pairing transported along a curried pairing*: for a pairing
+$`P : A \times B \to \mu_n`, pairing the image of {lean}`x` under $`A \to B'` with {lean}`y` is the
+chosen invariant of {lean}`P.cup i j x y`. -/
 theorem tateDualityPairing_pairingToTateDual {A B : GalRep n F}
     [DiscreteTopology A.V] [DiscreteTopology B.V] (P : TopPairing A B (muNRep n F))
     (tr : _root_.continuousCohomology.{0, u, u} 2 (muNRep n F) ≃+ ZMod n)

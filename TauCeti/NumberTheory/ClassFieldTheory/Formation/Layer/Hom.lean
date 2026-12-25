@@ -8,72 +8,88 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.ArtinMap
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.CoefficientMap
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of finite normal layers between formations
 
-Let `F` be a formation on `G` and `F'` a formation on `G'`, with finite normal layers `V ◁ U` of
-`G` and `V' ◁ U'` of `G'`. A **layer morphism** `LayerHom F L F' L'` is an isomorphism of Galois
-groups `e : U/V ≃* U'/V'` together with a homomorphism of coefficient modules
-`φ : A^V → A'^{V'}`, not necessarily bijective, that intertwines the two Galois actions along `e`.
+Let $`F` be a formation on $`G` and $`F'` a formation on $`G'`, with finite normal layers
+$`V \triangleleft U` of $`G` and $`V' \triangleleft U'` of $`G'`. A *layer morphism*
+{forward}`TauCeti.ClassFieldTheory.LayerHom` $`F`, $`L`, $`F'`, $`L'` is an isomorphism of Galois
+groups $`e : U/V \simeq_{*} U'/V'` together with a homomorphism of coefficient modules
+$`\varphi : A^V \to A'^{V'}`, not necessarily bijective, that intertwines the two Galois actions
+along $`e`.
 
-The motivating example is a place `w` of a finite Galois extension `L/K` of number fields, with
-decomposition group `D_w`. Restriction identifies the Galois group of the local extension
-`L_w/K_v` with `D_w`, the Galois group of the global extension `L/L^{D_w}`, and the inclusion of
-`L_wˣ` into the idele classes `C_L`, as the component at `w`, is equivariant along it; it is not an
-isomorphism. The map that an equivariant map of coefficient modules induces on a single layer is
-another example (`NormalLayer.repMapLayerHom`), and so is every layer isomorphism
-(`LayerEquiv.toLayerHom`).
+The motivating example is a place $`w` of a finite Galois extension $`L/K` of number fields, with
+decomposition group $`D_w`. Restriction identifies the Galois group of the local extension
+$`L_w/K_v` with $`D_w`, the Galois group of the global extension $`L/L^{D_w}`, and the inclusion of
+$`L_w^x` into the idele classes $`C_L`, as the component at $`w`, is equivariant along it; it is not
+an isomorphism. The map that an equivariant map of coefficient modules induces on a single layer is
+another example
+({forward (full := TauCeti.ClassFieldTheory.NormalLayer.repMapLayerHom)}`NormalLayer.repMapLayerHom`),
+and so is every layer isomorphism
+({name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Formation.Layer.Equiv")}`TauCeti.ClassFieldTheory.LayerEquiv.toLayerHom`).
 
 A layer morphism acts on what a layer carries: on ordinary and Tate cohomology in the coefficient
-module (`LayerHom.cohomologyMap`, `LayerHom.tateCohomologyMap`), on Tate cohomology with trivial
-integral coefficients, where it is an isomorphism (`LayerHom.trivialTateCohomologyIso`), on the
-ground level (`LayerHom.groundMap`) and on the norm quotient (`LayerHom.normQuotientMap`). These
-actions commute with the norm, with cup product, and with the low-degree identifications of Tate
-cohomology.
+module ({forward (full := TauCeti.ClassFieldTheory.LayerHom.cohomologyMap)}`LayerHom.cohomologyMap`,
+{forward (full := TauCeti.ClassFieldTheory.LayerHom.tateCohomologyMap)}`LayerHom.tateCohomologyMap`),
+on Tate cohomology with trivial integral coefficients, where it is an isomorphism
+({forward (full := TauCeti.ClassFieldTheory.LayerHom.trivialTateCohomologyIso)}`LayerHom.trivialTateCohomologyIso`),
+on the ground level
+({forward (full := TauCeti.ClassFieldTheory.LayerHom.groundMap)}`LayerHom.groundMap`) and on the
+norm quotient
+({forward (full := TauCeti.ClassFieldTheory.LayerHom.normQuotientMap)}`LayerHom.normQuotientMap`).
+These actions commute with the norm, with cup product, and with the low-degree identifications of
+Tate cohomology.
 
-If `F` and `F'` carry class formations and the morphism carries the fundamental class of `L` to the
-fundamental class of `L'`, which holds as soon as it matches the invariant maps
-(`ClassFormation.fundamentalClass_layerHom`), then it carries Tate's isomorphism, the Nakayama map,
-Artin reciprocity and the Artin map of `L` to those of `L'` (`ClassFormation.tateIso_layerHom`,
-`ClassFormation.nakayamaNegTwo_layerHom`, `ClassFormation.artinEquiv_layerHom`,
-`ClassFormation.artinMap_layerHom`): the Artin symbol in `L'` of the image of `a` is the image of
-the Artin symbol of `a`. This is the functoriality of the reciprocity map along a morphism of class
-formations that preserves invariants. For a place of a number field it reduces the compatibility of
-the global Artin map with the local one to the compatibility of the global invariant with the local
-invariant.
+If $`F` and $`F'` carry class formations and the morphism carries the fundamental class of $`L` to
+the fundamental class of $`L'`, which holds as soon as it matches the invariant maps
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.fundamentalClass_layerHom)}`ClassFormation.fundamentalClass_layerHom`),
+then it carries Tate's isomorphism, the Nakayama map, Artin reciprocity and the Artin map of $`L` to
+those of $`L'`
+({forward (full := TauCeti.ClassFieldTheory.ClassFormation.tateIso_layerHom)}`ClassFormation.tateIso_layerHom`,
+{forward (full := TauCeti.ClassFieldTheory.ClassFormation.nakayamaNegTwo_layerHom)}`ClassFormation.nakayamaNegTwo_layerHom`,
+{forward (full := TauCeti.ClassFieldTheory.ClassFormation.artinEquiv_layerHom)}`ClassFormation.artinEquiv_layerHom`,
+{forward (full := TauCeti.ClassFieldTheory.ClassFormation.artinMap_layerHom)}`ClassFormation.artinMap_layerHom`):
+the Artin symbol in $`L'` of the image of $`a` is the image of the Artin symbol of $`a`. This is the
+functoriality of the reciprocity map along a morphism of class formations that preserves invariants.
+For a place of a number field it reduces the compatibility of the global Artin map with the local
+one to the compatibility of the global invariant with the local invariant.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.LayerHom`: a morphism from a layer of one formation to a layer of
-  another.
-* `TauCeti.ClassFieldTheory.LayerHom.cohomologyMap`,
-  `TauCeti.ClassFieldTheory.LayerHom.tateCohomologyMap`: the induced maps of ordinary and of Tate
-  cohomology.
-* `TauCeti.ClassFieldTheory.LayerHom.trivialTateCohomologyIso`: the induced isomorphism of Tate
-  cohomology with trivial integral coefficients.
-* `TauCeti.ClassFieldTheory.LayerHom.groundMap`,
-  `TauCeti.ClassFieldTheory.LayerHom.normQuotientMap`: the induced maps of ground levels and of norm
-  quotients.
-* `TauCeti.ClassFieldTheory.NormalLayer.repMapLayerHom`: the layer morphism induced on one layer by
-  an equivariant map of coefficient modules.
+* {forward}`TauCeti.ClassFieldTheory.LayerHom`: a morphism from a layer of one formation to a layer
+  of another.
+* {forward}`TauCeti.ClassFieldTheory.LayerHom.cohomologyMap`,
+  {forward}`TauCeti.ClassFieldTheory.LayerHom.tateCohomologyMap`: the induced maps of ordinary and
+  of Tate cohomology.
+* {forward}`TauCeti.ClassFieldTheory.LayerHom.trivialTateCohomologyIso`: the induced isomorphism of
+  Tate cohomology with trivial integral coefficients.
+* {forward}`TauCeti.ClassFieldTheory.LayerHom.groundMap`,
+  {forward}`TauCeti.ClassFieldTheory.LayerHom.normQuotientMap`: the induced maps of ground levels
+  and of norm quotients.
+* {forward}`TauCeti.ClassFieldTheory.NormalLayer.repMapLayerHom`: the layer morphism induced on one
+  layer by an equivariant map of coefficient modules.
 
 ## Main statements
 
-* `TauCeti.ClassFieldTheory.LayerHom.norm_coeffMap`: a layer morphism commutes with the norms.
-* `TauCeti.ClassFieldTheory.cupClass_layerHom`: cup product with a degree-two class is carried
-  along a layer morphism.
-* `TauCeti.ClassFieldTheory.ClassFormation.fundamentalClass_layerHom`: a layer morphism matching
-  the invariant maps matches the fundamental classes.
-* `TauCeti.ClassFieldTheory.ClassFormation.artinMap_layerHom`: a layer morphism matching the
-  fundamental classes carries the Artin symbol of `a` to the Artin symbol of the image of `a`.
+* {forward}`TauCeti.ClassFieldTheory.LayerHom.norm_coeffMap`: a layer morphism commutes with the
+  norms.
+* {forward}`TauCeti.ClassFieldTheory.cupClass_layerHom`: cup product with a degree-two class is
+  carried along a layer morphism.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.fundamentalClass_layerHom`: a layer morphism
+  matching the invariant maps matches the fundamental classes.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.artinMap_layerHom`: a layer morphism matching
+  the fundamental classes carries the Artin symbol of $`a` to the Artin symbol of the image of $`a`.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§4–6.
-* J.-P. Serre, *Local Fields*, Chapter XI, §3.
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VII, §11.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§4–6.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VII, §11.
 -/
 
 public noncomputable section
@@ -88,17 +104,18 @@ variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Compa
   {G' : Type} [Group G'] [TopologicalSpace G'] [IsTopologicalGroup G'] [CompactSpace G']
   [TotallyDisconnectedSpace G']
 
-/-- A **morphism from the layer `L` of the formation `F` to the layer `L'` of the formation `F'`**:
-an isomorphism of Galois groups and a homomorphism of coefficient modules that intertwines the
-Galois actions along it. -/
+/-- A *morphism from the layer {lean}`L` of the formation {lean}`F` to the layer {lean}`L'` of the
+formation {lean}`F'`*: an isomorphism of Galois groups and a homomorphism of coefficient modules
+that intertwines the Galois actions along it. -/
 @[ext]
 structure LayerHom (F : Formation G) (L : NormalLayer G) (F' : Formation G')
     (L' : NormalLayer G') where
-  /-- The isomorphism `U/V ≃* U'/V'` of Galois groups. -/
+  /-- The isomorphism $`U/V \simeq_{*} U'/V'` of Galois groups. -/
   galEquiv : L.Gal ≃* L'.Gal
-  /-- The homomorphism `A^V → A'^{V'}` of coefficient modules. -/
+  /-- The homomorphism $`A^V \to A'^{V'}` of coefficient modules. -/
   coeffMap : F.level L.top →ₗ[ℤ] F'.level L'.top
-  /-- The coefficient homomorphism intertwines the Galois actions along `galEquiv`. -/
+  /-- The coefficient homomorphism intertwines the Galois actions along
+  {name (full := TauCeti.ClassFieldTheory.LayerHom.galEquiv)}`galEquiv`. -/
   isIntertwiningMap : (L.rep F).ρ.IsIntertwiningMap
     ((L'.rep F').ρ.comp (galEquiv : L.Gal →* L'.Gal)) coeffMap
 
@@ -120,22 +137,23 @@ theorem degree_eq : L'.degree = L.degree := by
 
 /-! ### Cohomology -/
 
-/-- The map `H^n(U/V, A^V) ⟶ H^n(U'/V', A'^{V'})` of ordinary cohomology induced by a layer
-morphism: Mathlib's change-of-group map along the inverse of the isomorphism of Galois groups. -/
+/-- The map $`H^n(U/V, A^V) \longrightarrow H^n(U'/V', A'^{V'})` of ordinary cohomology induced by a
+layer morphism: Mathlib's change-of-group map along the inverse of the isomorphism of Galois groups.
+-/
 def cohomologyMap (n : ℕ) : L.H F n ⟶ L'.H F' n :=
   groupCohomology.map (E.galEquiv.symm : L'.Gal →* L.Gal)
     (Representation.IsIntertwiningMap.ofRes E.isIntertwiningMap) n
 
-/-- The map of ordinary cohomology induced by a layer morphism is Mathlib's `groupCohomology.map`
-of the compatible pair. -/
+/-- The map of ordinary cohomology induced by a layer morphism is Mathlib's
+{name}`groupCohomology.map` of the compatible pair. -/
 theorem cohomologyMap_def (n : ℕ) :
     E.cohomologyMap n = groupCohomology.map (E.galEquiv.symm : L'.Gal →* L.Gal)
       (Representation.IsIntertwiningMap.ofRes E.isIntertwiningMap) n :=
   (rfl)
 
-/-- The image of the class of a cocycle `c` under the map of second cohomology induced by a layer
-morphism `E` is the class of the cocycle
-`(γ, δ) ↦ E.coeffMap (c (E.galEquiv.symm γ, E.galEquiv.symm δ))`. -/
+/-- The image of the class of a cocycle {lean}`c` under the map of second cohomology induced by a
+layer morphism {lean}`E` is the class of the cocycle
+{lean}`fun ((γ, δ) : L'.Gal × L'.Gal) => E.coeffMap (c (E.galEquiv.symm γ, E.galEquiv.symm δ))`. -/
 theorem exists_cohomologyMap_H2π (c : cocycles₂ (L.rep F)) :
     ∃ c' : cocycles₂ (L'.rep F'), E.cohomologyMap 2 (H2π _ c) = H2π _ c' ∧
       ∀ γ δ : L'.Gal, c' (γ, δ) = E.coeffMap (c (E.galEquiv.symm γ, E.galEquiv.symm δ)) := by
@@ -145,8 +163,8 @@ theorem exists_cohomologyMap_H2π (c : cocycles₂ (L.rep F)) :
   exact LinearMap.congr_fun
     (Representation.IsIntertwiningMap.ofRes_hom_toLinearMap E.isIntertwiningMap) _
 
-/-- The map `H^r(U/V, A^V) ⟶ H^r(U'/V', A'^{V'})` of Tate cohomology induced by a layer morphism,
-in every integer degree: the Tate map of its compatible pair. -/
+/-- The map $`H^r(U/V, A^V) \longrightarrow H^r(U'/V', A'^{V'})` of Tate cohomology induced by a
+layer morphism, in every integer degree: the Tate map of its compatible pair. -/
 def tateCohomologyMap (r : ℤ) : L.TateH F r ⟶ L'.TateH F' r :=
   TateCohomology.map _ E.isIntertwiningMap.toRes r
 
@@ -156,8 +174,8 @@ theorem tateCohomologyMap_def (r : ℤ) :
     E.tateCohomologyMap r = TateCohomology.map _ E.isIntertwiningMap.toRes r :=
   (rfl)
 
-/-- **In positive degrees the Tate and ordinary maps agree**, through the identifications
-`tateHIsoH` of the two layers. -/
+/-- *In positive degrees the Tate and ordinary maps agree*, through the identifications
+{name (full := TauCeti.ClassFieldTheory.NormalLayer.tateHIsoH)}`tateHIsoH` of the two layers. -/
 theorem tateCohomologyMap_tateHIsoH_inv (n : ℕ) [NeZero n] (u : L.H F n) :
     E.tateCohomologyMap n ((L.tateHIsoH F n).inv u) =
       (L'.tateHIsoH F' n).inv (E.cohomologyMap n u) := by
@@ -177,23 +195,23 @@ theorem tateCohomologyMap_tateHIsoH_inv (n : ℕ) [NeZero n] (u : L.H F n) :
   exact hm.trans <| congrArg _ (((TateCohomology.isoGroupCohomology n).app
     (L.rep F)).inv_hom_id_apply u)
 
-/-- The isomorphism `H^r(U/V, ℤ) ≅ H^r(U'/V', ℤ)` of Tate cohomology with trivial integral
-coefficients induced by the isomorphism of Galois groups of a layer morphism. -/
+/-- The isomorphism $`H^r(U/V, \mathbb{Z}) \cong H^r(U'/V', \mathbb{Z})` of Tate cohomology with
+trivial integral coefficients induced by the isomorphism of Galois groups of a layer morphism. -/
 def trivialTateCohomologyIso (r : ℤ) : L.TrivialTateH r ≅ L'.TrivialTateH r :=
   TateCohomology.mapIso E.galEquiv (LinearEquiv.refl ℤ ℤ)
     (fun γ ↦ LinearMap.ext ((Rep.isIntertwiningMap_trivial ℤ
         (E.galEquiv : L.Gal →* L'.Gal)).isIntertwining γ)) r
 
 /-- The isomorphism of Tate cohomology with trivial coefficients is the Tate map of the pair formed
-by the isomorphism of Galois groups and the identity of `ℤ`. -/
+by the isomorphism of Galois groups and the identity of $`\mathbb{Z}`. -/
 theorem trivialTateCohomologyIso_hom (r : ℤ) :
     (E.trivialTateCohomologyIso r).hom =
       TateCohomology.map E.galEquiv (Rep.isIntertwiningMap_trivial ℤ
           (E.galEquiv : L.Gal →* L'.Gal)).toRes r :=
   TauCeti.TateCohomology.mapIso_hom_eq_map_toRes _ r
 
-/-- **In degree `-2` the map is the induced isomorphism of abelianized Galois groups**, under the
-identifications `H^{-2}(U/V, ℤ) ≃ (U/V)^ab` of the two layers. -/
+/-- *In degree $`-2` the map is the induced isomorphism of abelianized Galois groups*, under the
+identifications $`H^{-2}(U/V, \mathbb{Z}) \simeq (U/V)^{\mathrm{ab}}` of the two layers. -/
 @[simp]
 theorem tateHMinusTwoEquivAbelianization_trivialTateCohomologyIso_apply
     (x : L.TrivialTateH (-2)) :
@@ -205,9 +223,9 @@ theorem tateHMinusTwoEquivAbelianization_trivialTateCohomologyIso_apply
 
 /-! ### The ground level and the norm -/
 
-/-- The map `A^U → A'^{U'}` of ground levels induced by a layer morphism: an element of the ground
-level is an invariant of the coefficient module, and its image is the image of that invariant
-(`groundMap_apply_coe`). -/
+/-- The map $`A^U \to A'^{U'}` of ground levels induced by a layer morphism: an element of the
+ground level is an invariant of the coefficient module, and its image is the image of that invariant
+({forward}`groundMap_apply_coe`). -/
 def groundMap : F.level L.ground →ₗ[ℤ] F'.level L'.ground :=
   (L'.groundLevelEquiv F').toLinearMap ∘ₗ
     TateCohomology.mapInvariants (MulEquiv.surjective _) E.isIntertwiningMap.toRes ∘ₗ
@@ -236,7 +254,7 @@ theorem groundMap_groundLevelEquiv (x : (L.rep F).ρ.invariants) :
         (TateCohomology.mapInvariants (MulEquiv.surjective _) E.isIntertwiningMap.toRes x) := by
   simp [groundMap]
 
-/-- **A layer morphism commutes with the norms** `N_{U/V}` and `N_{U'/V'}`. -/
+/-- *A layer morphism commutes with the norms* $`N_{U/V}` and $`N_{U'/V'}`. -/
 theorem norm_coeffMap (x : F.level L.top) :
     L'.norm F' (E.coeffMap x) = E.groundMap (L.norm F x) := by
   refine Subtype.ext ?_
@@ -249,7 +267,7 @@ theorem norm_coeffMap (x : F.level L.top) :
   rw [hx, hn]
   simp [Representation.norm]
 
-/-- A layer morphism carries the norm subgroup of `L` into the norm subgroup of `L'`. -/
+/-- A layer morphism carries the norm subgroup of {lean}`L` into the norm subgroup of {lean}`L'`. -/
 theorem map_normSubgroup_le :
     (L.normSubgroup F).map E.groundMap ≤ L'.normSubgroup F' := by
   intro y hy
@@ -257,7 +275,7 @@ theorem map_normSubgroup_le :
   obtain ⟨_, ⟨x, rfl⟩, rfl⟩ := hy
   exact ⟨E.coeffMap x, E.norm_coeffMap x⟩
 
-/-- The map `A^U / N_{U/V}(A^V) → A'^{U'} / N_{U'/V'}(A'^{V'})` of norm quotients induced by a
+/-- The map $`A^U / N_{U/V}(A^V) \to A'^{U'} / N_{U'/V'}(A'^{V'})` of norm quotients induced by a
 layer morphism. -/
 def normQuotientMap : L.NormQuotient F →+ L'.NormQuotient F' :=
   ((L.normSubgroup F).mapQ (L'.normSubgroup F') E.groundMap
@@ -265,15 +283,16 @@ def normQuotientMap : L.NormQuotient F →+ L'.NormQuotient F' :=
 
 -- `dsimp% only` on the left-hand side, as explained in the implementation notes of
 -- `Formation/Basic.lean`.
-/-- The map of norm quotients sends the class of `a` to the class of its image. -/
+/-- The map of norm quotients sends the class of {lean}`a` to the class of its image. -/
 @[simp]
 theorem normQuotientMap_mk (a : F.level L.ground) :
     (dsimp% only (E.normQuotientMap (Submodule.Quotient.mk a))) =
       Submodule.Quotient.mk (E.groundMap a) := by
   simp [normQuotientMap]
 
-/-- **In degree zero the Tate map is the map of norm quotients**, through the identifications
-`tateHZeroEquivNormQuotient` of the two layers. -/
+/-- *In degree zero the Tate map is the map of norm quotients*, through the identifications
+{name (full := TauCeti.ClassFieldTheory.NormalLayer.tateHZeroEquivNormQuotient)}`tateHZeroEquivNormQuotient`
+of the two layers. -/
 theorem tateHZeroEquivNormQuotient_tateCohomologyMap_apply (x : L.TateH F 0) :
     L'.tateHZeroEquivNormQuotient F' (E.tateCohomologyMap 0 x) =
       E.normQuotientMap (L.tateHZeroEquivNormQuotient F x) := by
@@ -286,9 +305,9 @@ theorem tateHZeroEquivNormQuotient_tateCohomologyMap_apply (x : L.TateH F 0) :
 
 /-! ### The character class -/
 
-/-- **The character class `a₀ ∪ δχ` is carried along a layer morphism**: the image of the class
-attached to `a` and to the character `χ ∘ e^ab` of `U/V` is the class attached to the image of `a`
-and to `χ`. -/
+/-- *The character class $`a_0 \cup \delta\chi` is carried along a layer morphism*: the image of the
+class attached to {lean}`a` and to the character $`\chi \circ e^{\mathrm{ab}}` of $`U/V` is the
+class attached to the image of {lean}`a` and to {lean}`χ`. -/
 theorem cohomologyMap_artinCharacterCup (a : F.level L.ground)
     (χ : Additive (Group.Abelianization L'.Gal) →+ AddCircle (1 : ℚ)) :
     E.cohomologyMap 2 (L.artinCharacterCup F a
@@ -314,8 +333,8 @@ theorem cohomologyMap_artinCharacterCup (a : F.level L.ground)
 
 end LayerHom
 
-/-- **Cup product with a degree-two class is carried along a layer morphism**: the image of
-`x ∪ u` is the cup product of the images of `x` and of `u`, in every degree. -/
+/-- *Cup product with a degree-two class is carried along a layer morphism*: the image of
+$`x \cup u` is the cup product of the images of {lean}`x` and of {lean}`u`, in every degree. -/
 @[simp]
 theorem cupClass_layerHom {F : Formation G} {L : NormalLayer G} {F' : Formation G'}
     {L' : NormalLayer G'} (E : LayerHom F L F' L') (u : L.H F 2) (r : ℤ)
@@ -334,29 +353,30 @@ theorem cupClass_layerHom {F : Formation G} {L : NormalLayer G} {F' : Formation 
 
 /-! ### Equivariant maps of coefficient modules -/
 
-/-- The **layer morphism induced on the layer `L` by an equivariant map `φ : A → A'`** of the
-coefficient modules of two formations on `G`: the identity of the Galois group of `L` and the map
-`A^V → A'^V` of top levels (`NormalLayer.repMap`). -/
+/-- The *layer morphism induced on the layer {lean}`L` by an equivariant map $`\varphi : A \to A'`*
+of the coefficient modules of two formations on {lean}`G`: the identity of the Galois group of
+{lean}`L` and the map $`A^V \to A'^V` of top levels ({name}`NormalLayer.repMap`). -/
 def NormalLayer.repMapLayerHom {F F' : Formation G} (L : NormalLayer G)
     (φ : F.toRep ⟶ F'.toRep) : LayerHom F L F' L where
   galEquiv := MulEquiv.refl L.Gal
   coeffMap := (L.repMap φ).hom.toLinearMap
   isIntertwiningMap := ⟨fun γ x ↦ Rep.hom_comm_apply (L.repMap φ) γ x⟩
 
-/-- The Galois-group isomorphism of `NormalLayer.repMapLayerHom` is the identity. -/
+/-- The Galois-group isomorphism of {name}`NormalLayer.repMapLayerHom` is the identity. -/
 @[simp]
 theorem NormalLayer.repMapLayerHom_galEquiv {F F' : Formation G} (L : NormalLayer G)
     (φ : F.toRep ⟶ F'.toRep) : (L.repMapLayerHom φ).galEquiv = MulEquiv.refl L.Gal :=
   (rfl)
 
-/-- The coefficient homomorphism of `NormalLayer.repMapLayerHom` is `NormalLayer.repMap`. -/
+/-- The coefficient homomorphism of {name}`NormalLayer.repMapLayerHom` is
+{name}`NormalLayer.repMap`. -/
 @[simp]
 theorem NormalLayer.repMapLayerHom_coeffMap {F F' : Formation G} (L : NormalLayer G)
     (φ : F.toRep ⟶ F'.toRep) : (L.repMapLayerHom φ).coeffMap = (L.repMap φ).hom.toLinearMap :=
   (rfl)
 
 /-- The layer morphism induced by an equivariant map acts on ordinary cohomology as
-`groupCohomology.functor` applied to `NormalLayer.repMap`. -/
+{name}`groupCohomology.functor` applied to {name}`NormalLayer.repMap`. -/
 theorem NormalLayer.cohomologyMap_repMapLayerHom {F F' : Formation G} (L : NormalLayer G)
     (φ : F.toRep ⟶ F'.toRep) (n : ℕ) :
     (L.repMapLayerHom φ).cohomologyMap n = (groupCohomology.functor ℤ L.Gal n).map (L.repMap φ) :=
@@ -370,14 +390,14 @@ namespace ClassFormation
 variable {F : Formation G} {L : NormalLayer G} {F' : Formation G'} {L' : NormalLayer G'}
   (cf : ClassFormation F) (cf' : ClassFormation F') (E : LayerHom F L F' L')
 
-/-- **A layer morphism matching the invariant maps matches the fundamental classes.** -/
+/-- *A layer morphism matching the invariant maps matches the fundamental classes.* -/
 theorem fundamentalClass_layerHom
     (hinv : ∀ x, cf'.inv L' (E.cohomologyMap 2 x) = cf.inv L x) :
     E.cohomologyMap 2 (cf.fundamentalClass L) = cf'.fundamentalClass L' := by
   rw [eq_fundamentalClass_iff, hinv, inv_fundamentalClass, E.degree_eq]
 
-/-- **Tate's isomorphism is carried along a layer morphism matching the fundamental classes**: the
-image of `x ∪ u_{U/V}` is the cup product of the image of `x` with `u_{U'/V'}`. -/
+/-- *Tate's isomorphism is carried along a layer morphism matching the fundamental classes*: the
+image of $`x \cup u_{U/V}` is the cup product of the image of {lean}`x` with $`u_{U'/V'}`. -/
 theorem tateIso_layerHom
     (hu : E.cohomologyMap 2 (cf.fundamentalClass L) = cf'.fundamentalClass L') (r : ℤ)
     (x : L.TrivialTateH r) :
@@ -385,7 +405,7 @@ theorem tateIso_layerHom
       cf'.tateIso L' r ((E.trivialTateCohomologyIso r).hom x) := by
   simp only [tateIso_apply, cupFundamentalClass_apply, cupClass_layerHom, hu]
 
-/-- **The Nakayama map is carried along a layer morphism matching the fundamental classes.** -/
+/-- *The Nakayama map is carried along a layer morphism matching the fundamental classes.* -/
 theorem nakayamaNegTwo_layerHom
     (hu : E.cohomologyMap 2 (cf.fundamentalClass L) = cf'.fundamentalClass L')
     (σ : Additive (Group.Abelianization L.Gal)) :
@@ -398,7 +418,7 @@ theorem nakayamaNegTwo_layerHom
     ← tateIso_layerHom cf cf' E hu (-2) x]
   exact E.tateHZeroEquivNormQuotient_tateCohomologyMap_apply _
 
-/-- **Artin reciprocity is carried along a layer morphism matching the fundamental classes.** -/
+/-- *Artin reciprocity is carried along a layer morphism matching the fundamental classes.* -/
 theorem artinEquiv_layerHom
     (hu : E.cohomologyMap 2 (cf.fundamentalClass L) = cf'.fundamentalClass L')
     (y : L.NormQuotient F) :
@@ -407,9 +427,10 @@ theorem artinEquiv_layerHom
   rw [← nakayamaNegTwo_artinEquiv cf L y, ← nakayamaNegTwo_layerHom cf cf' E hu,
     artinEquiv_nakayamaNegTwo, nakayamaNegTwo_artinEquiv]
 
-/-- **The Artin map is carried along a layer morphism matching the fundamental classes**: the Artin
-symbol in `L'` of the image of `a` is the image under `(U/V)^ab ≃ (U'/V')^ab` of the Artin symbol
-of `a` in `L`. -/
+/-- *The Artin map is carried along a layer morphism matching the fundamental classes*: the Artin
+symbol in {lean}`L'` of the image of {lean}`a` is the image under
+$`(U/V)^{\mathrm{ab}} \simeq (U'/V')^{\mathrm{ab}}` of the Artin symbol of {lean}`a` in {lean}`L`.
+-/
 theorem artinMap_layerHom
     (hu : E.cohomologyMap 2 (cf.fundamentalClass L) = cf'.fundamentalClass L')
     (a : F.level L.ground) :

@@ -7,43 +7,51 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.PowerRayTower.Structure
 public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.ProcyclicProdCoordinate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Iwasawa algebra of the CM ray group
 
-Let `K` be an imaginary quadratic field, `p` a prime (`p = 2` and `p = 3` included), `𝔣` a
-modulus of `K`, and `G = Gal(K(p^∞ 𝔣)/K)` the CM ray group, with finite torsion subgroup `Δ`.
-For a commutative `ℤ_p`-algebra `O` that is finite and free as a `ℤ_p`-module, such as the ring of
-integers of a finite extension of `ℚ_p`, this file presents the Iwasawa algebra
-`R_O = O[[G]]` (`TauCeti.completedGroupAlgebra O G`) as the power-series ring `O[Δ]⟦S, T⟧` in two
-variables over the finite group ring `O[Δ]`.
+Let $`K` be an imaginary quadratic field, $`p` a prime ($`p = 2` and $`p = 3` included),
+$`\mathfrak{f}` a modulus of $`K`, and $`G = \operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` the
+CM ray group, with finite torsion subgroup $`\Delta`. For a commutative $`\mathbb{Z}_p`-algebra $`O`
+that is finite and free as a $`\mathbb{Z}_p`-module, such as the ring of integers of a finite
+extension of $`\mathbb{Q}_p`, this file presents the Iwasawa algebra $`R_O = O[[G]]`
+({name}`TauCeti.completedGroupAlgebra` applied to $`O` and $`G`) as the power-series ring
+$`O[\Delta][[S, T]]` in two variables over the finite group ring $`O[\Delta]`.
 
-A complement `Γ ≅ ℤ_p²` of `Δ` in `G`
-(`exists_continuousMulEquiv_torsion_prod_rayTowerField_of_isTotallyComplex`)
-gives `G ≃ₜ* Δ × (ℤ_p × ℤ_p)`, and the coordinate
-`TauCeti.completedGroupAlgebra.prodPowerSeriesCoordinateProd` of `O[[Δ × (ℤ_p × ℤ_p)]]`,
-transported along it, sends each element `δ` of the group ring to `δ` and the two variables to
-`γ₀ - 1` and `γ₁ - 1` for elements `γ₀, γ₁` of `G`
-(`TauCeti.ClassFieldTheory.exists_algEquiv_mvPowerSeries_completedGroupAlgebra_rayTowerField`).
-In the construction these are the images of `1` in the two `ℤ_p` factors, but the theorem records
-only that they are elements of `G`.
-The isomorphism depends on the choice of `Γ`. Through it, `R_O` is a domain exactly when `Δ` is
-trivial, for every domain `O` of this kind
-(`TauCeti.ClassFieldTheory.isDomain_completedGroupAlgebra_rayTowerField_iff`).
+A complement $`\Gamma \cong \mathbb{Z}_p^2` of $`\Delta` in $`G`
+({name (full := TauCeti.ClassFieldTheory.exists_continuousMulEquiv_torsion_prod_rayTowerField_of_isTotallyComplex)}`exists_continuousMulEquiv_torsion_prod_rayTowerField_of_isTotallyComplex`)
+gives an isomorphism of topological groups from $`G` to
+$`\Delta \times (\mathbb{Z}_p \times \mathbb{Z}_p)`, and the coordinate
+{name}`TauCeti.completedGroupAlgebra.prodPowerSeriesCoordinateProd` of
+$`O[[\Delta \times (\mathbb{Z}_p \times \mathbb{Z}_p)]]`, transported along it, sends each element
+$`\delta` of the group ring to $`\delta` and the two variables to $`\gamma_0 - 1` and
+$`\gamma_1 - 1` for elements $`\gamma_0, \gamma_1` of $`G`
+({forward}`TauCeti.ClassFieldTheory.exists_algEquiv_mvPowerSeries_completedGroupAlgebra_rayTowerField`).
+In the construction these are the images of $`1` in the two $`\mathbb{Z}_p` factors, but the theorem
+records only that they are elements of $`G`. The isomorphism depends on the choice of $`\Gamma`.
+Through it, $`R_O` is a domain exactly when $`\Delta` is trivial, for every domain $`O` of this kind
+({forward}`TauCeti.ClassFieldTheory.isDomain_completedGroupAlgebra_rayTowerField_iff`).
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.exists_algEquiv_mvPowerSeries_completedGroupAlgebra_rayTowerField`:
-  `O[Δ]⟦S, T⟧ ≃ₐ[O] O[[Gal(K(p^∞ 𝔣)/K)]]`, by an isomorphism that is the identity on `Δ` and sends
-  the variables to `γᵢ - 1` for elements `γᵢ` of the Galois group.
-* `TauCeti.ClassFieldTheory.isDomain_completedGroupAlgebra_rayTowerField_iff`:
-  `O[[Gal(K(p^∞ 𝔣)/K)]]` is a domain exactly when `Δ` is trivial.
+* {forward}`TauCeti.ClassFieldTheory.exists_algEquiv_mvPowerSeries_completedGroupAlgebra_rayTowerField`:
+  an isomorphism of $`O`-algebras from $`O[\Delta][[S, T]]` to
+  $`O[[\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)]]`, by an isomorphism that is the identity
+  on $`\Delta` and sends the variables to $`\gamma_i - 1` for elements $`\gamma_i` of the Galois
+  group.
+* {forward}`TauCeti.ClassFieldTheory.isDomain_completedGroupAlgebra_rayTowerField_iff`:
+  $`O[[\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)]]` is a domain exactly when $`\Delta` is
+  trivial.
 
 ## References
 
 * A. A. Burungale and Y. Tian, *A rank zero p-converse to a theorem of Gross–Zagier, Kolyvagin
   and Rubin*, Ann. of Math. 203 (2026), §2.1.1.
-* K. Kato, *p-adic Hodge theory and values of zeta functions of modular forms*, Astérisque 295
+* K. Kato, _p-adic Hodge theory and values of zeta functions of modular forms_, Astérisque 295
   (2004), §15.1.
 * J. Johnson-Leung and G. Kings, *On the equivariant main conjecture for imaginary quadratic
   fields*, J. reine angew. Math. 653 (2011), §4.1.
@@ -60,11 +68,13 @@ variable {K : Type} [Field K] [NumberField K] [IsTotallyComplex K] {p : ℕ} [hp
   {𝔣 : Modulus K} (O : Type*) [CommRing O] [Algebra ℤ_[p] O] [Module.Free ℤ_[p] O]
   [Module.Finite ℤ_[p] O]
 
-/-- **The Iwasawa algebra of the CM ray group is `O[Δ]⟦S, T⟧`.** For an imaginary quadratic field
-`K`, a prime `p` and a modulus `𝔣`, let `Δ` be the torsion subgroup of `G = Gal(K(p^∞ 𝔣)/K)`, and
-`O` a commutative `ℤ_p`-algebra that is finite and free as a `ℤ_p`-module. There is an isomorphism
-`O[Δ]⟦X₀, X₁⟧ ≃ₐ[O] O[[G]]` that sends each element `δ` of the group ring `O[Δ]` to `δ`, and each
-variable `Xᵢ` to `γᵢ - 1` for an element `γᵢ` of `G`. -/
+/-- *The Iwasawa algebra of the CM ray group is $`O[\Delta][[S, T]]`.* For an imaginary quadratic
+field {lean}`K`, a prime {lean}`p` and a modulus {lean}`𝔣`, let $`\Delta` be the torsion subgroup of
+$`G = \operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)`, and {lean}`O` a commutative
+$`\mathbb{Z}_p`-algebra that is finite and free as a $`\mathbb{Z}_p`-module. There is an isomorphism
+of $`O`-algebras from $`O[\Delta][[X_0, X_1]]` to $`O[[G]]` that sends each element $`\delta` of the
+group ring $`O[\Delta]` to $`\delta`, and each variable $`X_i` to $`\gamma_i - 1` for an element
+$`\gamma_i` of $`G`. -/
 theorem exists_algEquiv_mvPowerSeries_completedGroupAlgebra_rayTowerField
     (hK : Module.finrank ℚ K = 2) :
     ∃ (Φ : MvPowerSeries (Fin 2) (MonoidAlgebra O (CommGroup.torsion Gal(rayTowerField p 𝔣/K)))
@@ -89,10 +99,11 @@ theorem exists_algEquiv_mvPowerSeries_completedGroupAlgebra_rayTowerField
   · rw [AlgEquiv.trans_apply, prodPowerSeriesCoordinateProd_X, map_sub, domCongr_of,
       map_one (domCongr O g.symm)]
 
-/-- **The Iwasawa algebra of the CM ray group is a domain exactly when `Δ` is trivial.** For an
-imaginary quadratic field `K`, a prime `p`, a modulus `𝔣` and a domain `O` that is a finite free
-`ℤ_p`-algebra, `O[[Gal(K(p^∞ 𝔣)/K)]]` is a domain exactly when the torsion subgroup `Δ` of
-`Gal(K(p^∞ 𝔣)/K)` is trivial. -/
+/-- *The Iwasawa algebra of the CM ray group is a domain exactly when $`\Delta` is trivial.* For an
+imaginary quadratic field {lean}`K`, a prime {lean}`p`, a modulus {lean}`𝔣` and a domain {lean}`O`
+that is a finite free $`\mathbb{Z}_p`-algebra,
+$`O[[\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)]]` is a domain exactly when the torsion
+subgroup $`\Delta` of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` is trivial. -/
 theorem isDomain_completedGroupAlgebra_rayTowerField_iff [IsDomain O]
     (hK : Module.finrank ℚ K = 2) :
     IsDomain (completedGroupAlgebra O Gal(rayTowerField p 𝔣/K)) ↔

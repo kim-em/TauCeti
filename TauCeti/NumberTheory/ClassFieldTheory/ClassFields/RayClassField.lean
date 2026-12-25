@@ -14,129 +14,173 @@ import TauCeti.FieldTheory.Galois.Restriction
 import TauCeti.FieldTheory.IntermediateField.Map
 import TauCeti.FieldTheory.IsSepClosed
 import TauCeti.NumberTheory.ClassFieldTheory.GlobalExistence.NormLimitation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ray class fields and the Hilbert class field
 
-Let `K` be a number field and `𝔪` a modulus of `K`. The ray subgroup `U_𝔪` of the idele class
-group `C_K` is open and of finite index, so the global class-field correspondence attaches to it a
-unique finite abelian extension of `K` inside `Kˢ` with idele-class norm group `U_𝔪`: the
-**ray class field** `rayClassField 𝔪`. It is the class field of the value of `globalClassField`
-at `U_𝔪`, not an independent construction, and everything below is read off from the
-correspondence.
+Let $`K` be a number field and $`\mathfrak{m}` a modulus of $`K`. The ray subgroup
+$`U_{\mathfrak{m}}` of the idele class group $`C_K` is open and of finite index, so the global
+class-field correspondence attaches to it a unique finite abelian extension of $`K` inside $`K^s`
+with idele-class norm group $`U_{\mathfrak{m}}`: the *ray class field*
+$`\operatorname{rayClassField}(\mathfrak{m})`. It is the class field of the value of
+{name (full := TauCeti.ClassFieldTheory.globalClassField)}`globalClassField` at $`U_{\mathfrak{m}}`,
+not an independent construction, and everything below is read off from the correspondence.
 
-* Its norm group is the ray subgroup (`range_ideleClassNormMap_rayClassField`), so `𝔪` is
-  admissible for it (`isAdmissibleModulus_rayClassField`), and it is the only finite abelian
-  extension of `K` with this norm group (`fieldRange_eq_rayClassField_iff`).
-* It is the **largest abelian extension in which `𝔪` is admissible**: a finite abelian extension
-  `L/K` embeds in `rayClassField 𝔪` exactly when `𝔪` is admissible for `L/K`
-  (`isAdmissibleModulus_iff_le_rayClassField`), that is, by
-  `isAdmissibleModulus_iff_abelianConductor_dvd`, exactly when the conductor of `L/K` divides `𝔪`.
-* Ray class fields grow with the modulus (`rayClassField_mono`); more precisely
-  `rayClassField 𝔪 ≤ rayClassField 𝔫` exactly when `U_𝔫 ≤ U_𝔪`
-  (`rayClassField_le_rayClassField_iff`).
-* The ray-class Artin map of `rayClassField 𝔪` at `𝔪` is an isomorphism
-  `Cl_𝔪 ≃* Gal(rayClassField 𝔪 / K)` (`rayClassArtinEquiv`), hence
-  `[rayClassField 𝔪 : K] = #Cl_𝔪` (`finrank_rayClassField`). Conversely, an abelian extension
-  of this degree in which `𝔪` is admissible is the ray class field
-  (`AlgHom.fieldRange_eq_rayClassField_of_isAdmissibleModulus_of_finrank_eq_card`).
+* Its norm group is the ray subgroup
+  ({forward (full := TauCeti.ClassFieldTheory.range_ideleClassNormMap_rayClassField)}`range_ideleClassNormMap_rayClassField`),
+  so $`\mathfrak{m}` is admissible for it
+  ({forward (full := TauCeti.ClassFieldTheory.isAdmissibleModulus_rayClassField)}`isAdmissibleModulus_rayClassField`),
+  and it is the only finite abelian extension of $`K` with this norm group
+  ({forward (full := TauCeti.ClassFieldTheory.fieldRange_eq_rayClassField_iff)}`fieldRange_eq_rayClassField_iff`).
+* It is the *largest abelian extension in which $`\mathfrak{m}` is admissible*: a finite abelian
+  extension $`L/K` embeds in $`\operatorname{rayClassField}(\mathfrak{m})` exactly when
+  $`\mathfrak{m}` is admissible for $`L/K`
+  ({forward (full := TauCeti.ClassFieldTheory.isAdmissibleModulus_iff_le_rayClassField)}`isAdmissibleModulus_iff_le_rayClassField`),
+  that is, by
+  {name (full := TauCeti.ClassFieldTheory.isAdmissibleModulus_iff_abelianConductor_dvd)}`isAdmissibleModulus_iff_abelianConductor_dvd`,
+  exactly when the conductor of $`L/K` divides $`\mathfrak{m}`.
+* Ray class fields grow with the modulus
+  ({forward (full := TauCeti.ClassFieldTheory.rayClassField_mono)}`rayClassField_mono`); more
+  precisely
+  $`\operatorname{rayClassField}(\mathfrak{m}) \le \operatorname{rayClassField}(\mathfrak{n})`
+  exactly when $`U_{\mathfrak{n}} \le U_{\mathfrak{m}}`
+  ({forward (full := TauCeti.ClassFieldTheory.rayClassField_le_rayClassField_iff)}`rayClassField_le_rayClassField_iff`).
+* The ray-class Artin map of $`\operatorname{rayClassField}(\mathfrak{m})` at $`\mathfrak{m}` is an
+  isomorphism
+  $`\operatorname{Cl}_{\mathfrak{m}} \simeq_{*} \operatorname{Gal}(\operatorname{rayClassField}(\mathfrak{m}) / K)`
+  ({forward (full := TauCeti.ClassFieldTheory.rayClassArtinEquiv)}`rayClassArtinEquiv`), hence
+  $`[\operatorname{rayClassField}(\mathfrak{m}) : K] = \#\operatorname{Cl}_{\mathfrak{m}}`
+  ({forward (full := TauCeti.ClassFieldTheory.finrank_rayClassField)}`finrank_rayClassField`).
+  Conversely, an abelian extension of this degree in which $`\mathfrak{m}` is admissible is the ray
+  class field
+  ({forward}`AlgHom.fieldRange_eq_rayClassField_of_isAdmissibleModulus_of_finrank_eq_card`).
 
 For a totally complex base, the narrow and ordinary Hilbert class fields coincide
-(`narrowHilbertClassField_eq_hilbertClassField`), since there are no real places. In general they
-coincide exactly when the narrow Hilbert class field is unramified at the infinite places
-(`narrowHilbertClassField_eq_hilbertClassField_iff`).
+({forward (full := TauCeti.ClassFieldTheory.narrowHilbertClassField_eq_hilbertClassField)}`narrowHilbertClassField_eq_hilbertClassField`),
+since there are no real places. In general they coincide exactly when the narrow Hilbert class field
+is unramified at the infinite places
+({forward (full := TauCeti.ClassFieldTheory.narrowHilbertClassField_eq_hilbertClassField_iff)}`narrowHilbertClassField_eq_hilbertClassField_iff`).
 
-The **Hilbert class field** `hilbertClassField K` is the ray class field of the trivial modulus,
-and the **narrow Hilbert class field** `narrowHilbertClassField K` that of the modulus carrying
-every real place and no finite place. The Artin map identifies the class group of `K` with the
-Galois group of the Hilbert class field (`hilbertClassArtinEquiv`), whose degree is therefore the
-class number (`finrank_hilbertClassField`). Likewise it identifies the narrow class group with the
-Galois group of the narrow Hilbert class field (`narrowHilbertClassArtinEquiv`), whose degree is
-the order of the narrow class group (`finrank_narrowHilbertClassField`).
+The *Hilbert class field* $`\operatorname{hilbertClassField}(K)` is the ray class field of the
+trivial modulus, and the *narrow Hilbert class field* $`\operatorname{narrowHilbertClassField}(K)`
+that of the modulus carrying every real place and no finite place. The Artin map identifies the
+class group of $`K` with the Galois group of the Hilbert class field
+({forward (full := TauCeti.ClassFieldTheory.hilbertClassArtinEquiv)}`hilbertClassArtinEquiv`), whose
+degree is therefore the class number
+({forward (full := TauCeti.ClassFieldTheory.finrank_hilbertClassField)}`finrank_hilbertClassField`).
+Likewise it identifies the narrow class group with the Galois group of the narrow Hilbert class
+field
+({forward (full := TauCeti.ClassFieldTheory.narrowHilbertClassArtinEquiv)}`narrowHilbertClassArtinEquiv`),
+whose degree is the order of the narrow class group
+({forward (full := TauCeti.ClassFieldTheory.finrank_narrowHilbertClassField)}`finrank_narrowHilbertClassField`).
 
-The Hilbert class field is the **maximal unramified abelian extension** of `K`: a finite abelian
-extension of `K` embeds in it exactly when it is unramified at every finite prime and at every
-infinite place (`fieldRange_le_hilbertClassField_iff`), and it is itself unramified everywhere
-(`isUnramifiedAt_hilbertClassField`, `isUnramifiedAtInfinitePlaces_hilbertClassField`). The narrow
-Hilbert class field is the maximal abelian extension unramified at the finite primes, the real
-places being allowed to ramify (`fieldRange_le_narrowHilbertClassField_iff`,
-`isUnramifiedAt_narrowHilbertClassField`).
+The Hilbert class field is the *maximal unramified abelian extension* of $`K`: a finite abelian
+extension of $`K` embeds in it exactly when it is unramified at every finite prime and at every
+infinite place
+({forward (full := TauCeti.ClassFieldTheory.fieldRange_le_hilbertClassField_iff)}`fieldRange_le_hilbertClassField_iff`),
+and it is itself unramified everywhere
+({forward (full := TauCeti.ClassFieldTheory.isUnramifiedAt_hilbertClassField)}`isUnramifiedAt_hilbertClassField`,
+{forward (full := TauCeti.ClassFieldTheory.isUnramifiedAtInfinitePlaces_hilbertClassField)}`isUnramifiedAtInfinitePlaces_hilbertClassField`).
+The narrow Hilbert class field is the maximal abelian extension unramified at the finite primes, the
+real places being allowed to ramify
+({forward (full := TauCeti.ClassFieldTheory.fieldRange_le_narrowHilbertClassField_iff)}`fieldRange_le_narrowHilbertClassField_iff`,
+{forward (full := TauCeti.ClassFieldTheory.isUnramifiedAt_narrowHilbertClassField)}`isUnramifiedAt_narrowHilbertClassField`).
 
-For any tower `K → L → Kˢ` with `L` a number field and `𝔪` a modulus of `L`, we also realize the
-ray class field of `𝔪` inside `Kˢ` itself (`rayClassFieldOver K 𝔪`). It specializes to
-`rayClassField 𝔪` over the base (`rayClassFieldOver_self`), is `L`-isomorphic to `rayClassField 𝔪`
-(`rayClassFieldOverEquivOfAlgHom`), inherits its norm-group, admissibility, monotonicity, and
-degree characterizations (`range_ideleClassNormMap_rayClassFieldOver`,
-`isAdmissibleModulus_iff_le_rayClassFieldOver`, `fieldRange_eq_rayClassFieldOver_iff`,
-`rayClassFieldOver_le_rayClassFieldOver_iff`, `rayClassFieldOver_mono`,
-`finrank_rayClassFieldOver`), preserves unramifiedness away from `𝔪.support`
-(`isUnramifiedAt_rayClassFieldOver_tower_top_of_notMem_support`,
-`isUnramifiedAt_rayClassFieldOver_of_notMem_support_of_isUnramifiedAt`), and is Galois over `K`
-whenever `L/K` is Galois and `𝔪` is invariant under `Gal(L/K)`-transport
-(`isGalois_rayClassFieldOver_of_forall_isAdmissibleModulus`).
+For any tower $`K \to L \to K^s` with $`L` a number field and $`\mathfrak{m}` a modulus of $`L`, we
+also realize the ray class field of $`\mathfrak{m}` inside $`K^s` itself
+($`\operatorname{rayClassFieldOver}(K, \mathfrak{m})`). It specializes to
+$`\operatorname{rayClassField}(\mathfrak{m})` over the base
+({forward (full := TauCeti.ClassFieldTheory.rayClassFieldOver_self)}`rayClassFieldOver_self`), is
+$`L`-isomorphic to $`\operatorname{rayClassField}(\mathfrak{m})`
+({forward (full := TauCeti.ClassFieldTheory.rayClassFieldOverEquivOfAlgHom)}`rayClassFieldOverEquivOfAlgHom`),
+inherits its norm-group, admissibility, monotonicity, and degree characterizations
+({forward (full := TauCeti.ClassFieldTheory.range_ideleClassNormMap_rayClassFieldOver)}`range_ideleClassNormMap_rayClassFieldOver`,
+{forward (full := TauCeti.ClassFieldTheory.isAdmissibleModulus_iff_le_rayClassFieldOver)}`isAdmissibleModulus_iff_le_rayClassFieldOver`,
+{forward (full := TauCeti.ClassFieldTheory.fieldRange_eq_rayClassFieldOver_iff)}`fieldRange_eq_rayClassFieldOver_iff`,
+{forward (full := TauCeti.ClassFieldTheory.rayClassFieldOver_le_rayClassFieldOver_iff)}`rayClassFieldOver_le_rayClassFieldOver_iff`,
+{forward (full := TauCeti.ClassFieldTheory.rayClassFieldOver_mono)}`rayClassFieldOver_mono`,
+{forward (full := TauCeti.ClassFieldTheory.finrank_rayClassFieldOver)}`finrank_rayClassFieldOver`),
+preserves unramifiedness away from the support of $`\mathfrak{m}`
+({forward (full := TauCeti.ClassFieldTheory.isUnramifiedAt_rayClassFieldOver_tower_top_of_notMem_support)}`isUnramifiedAt_rayClassFieldOver_tower_top_of_notMem_support`,
+{forward (full := TauCeti.ClassFieldTheory.isUnramifiedAt_rayClassFieldOver_of_notMem_support_of_isUnramifiedAt)}`isUnramifiedAt_rayClassFieldOver_of_notMem_support_of_isUnramifiedAt`),
+and is Galois over $`K` whenever $`L/K` is Galois and $`\mathfrak{m}` is invariant under
+$`\operatorname{Gal}(L/K)`-transport
+({forward (full := TauCeti.ClassFieldTheory.isGalois_rayClassFieldOver_of_forall_isAdmissibleModulus)}`isGalois_rayClassFieldOver_of_forall_isAdmissibleModulus`).
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.rayNormSubgroup`: the ray subgroup as an open finite-index subgroup.
-* `TauCeti.ClassFieldTheory.rayClassField`: the ray class field of a modulus.
-* `TauCeti.ClassFieldTheory.rayClassArtinEquiv`: `Cl_𝔪 ≃* Gal(rayClassField 𝔪 / K)`.
-* `TauCeti.ClassFieldTheory.hilbertClassField`, `TauCeti.ClassFieldTheory.narrowHilbertClassField`:
-  the (narrow) Hilbert class field.
-* `TauCeti.ClassFieldTheory.hilbertClassArtinEquiv`: `Cl_K ≃* Gal(hilbertClassField K / K)`.
-* `TauCeti.ClassFieldTheory.narrowHilbertClassArtinEquiv`:
-  `Cl⁺_K ≃* Gal(narrowHilbertClassField K / K)`.
-* `TauCeti.ClassFieldTheory.rayClassFieldOver`: the ray class field of a modulus `𝔪` of `L`
-  realized inside `SeparableClosure K`.
-* `TauCeti.ClassFieldTheory.toRayClassFieldOver`,
-  `TauCeti.ClassFieldTheory.algebraRayClassFieldOver`: the canonical `K`-algebra map
-  `L →ₐ[K] rayClassFieldOver K 𝔪` and induced `Algebra L (rayClassFieldOver K 𝔪)` structure (with
-  scalar-tower lemmas `isScalarTower_left_rayClassFieldOver` and
-  `isScalarTower_right_rayClassFieldOver`).
-* `TauCeti.ClassFieldTheory.rayClassFieldOverEquivOfAlgHom`: the `L`-algebra isomorphism
-  `rayClassField 𝔪 ≃ₐ[L] rayClassFieldOver K 𝔪` induced by any `L`-embedding into `Kˢ`.
+* {forward}`TauCeti.ClassFieldTheory.rayNormSubgroup`: the ray subgroup as an open finite-index
+  subgroup.
+* {forward}`TauCeti.ClassFieldTheory.rayClassField`: the ray class field of a modulus.
+* {forward}`TauCeti.ClassFieldTheory.rayClassArtinEquiv`:
+  $`\operatorname{Cl}_{\mathfrak{m}} \simeq_{*} \operatorname{Gal}(\operatorname{rayClassField}(\mathfrak{m}) / K)`.
+* {forward}`TauCeti.ClassFieldTheory.hilbertClassField`,
+  {forward}`TauCeti.ClassFieldTheory.narrowHilbertClassField`: the (narrow) Hilbert class field.
+* {forward}`TauCeti.ClassFieldTheory.hilbertClassArtinEquiv`:
+  $`\operatorname{Cl}_K \simeq_{*} \operatorname{Gal}(\operatorname{hilbertClassField}(K) / K)`.
+* {forward}`TauCeti.ClassFieldTheory.narrowHilbertClassArtinEquiv`:
+  $`\operatorname{Cl}^+_K \simeq_{*} \operatorname{Gal}(\operatorname{narrowHilbertClassField}(K) / K)`.
+* {forward}`TauCeti.ClassFieldTheory.rayClassFieldOver`: the ray class field of a modulus
+  $`\mathfrak{m}` of $`L` realized inside $`\operatorname{SeparableClosure}(K)`.
+* {forward}`TauCeti.ClassFieldTheory.toRayClassFieldOver`,
+  {forward}`TauCeti.ClassFieldTheory.algebraRayClassFieldOver`: the canonical $`K`-algebra map from
+  $`L` to $`\operatorname{rayClassFieldOver}(K, \mathfrak{m})` and induced
+  $`\operatorname{Algebra}(L, \operatorname{rayClassFieldOver}(K, \mathfrak{m}))` structure (with
+  scalar-tower lemmas
+  {forward (full := TauCeti.ClassFieldTheory.isScalarTower_left_rayClassFieldOver)}`isScalarTower_left_rayClassFieldOver`
+  and
+  {forward (full := TauCeti.ClassFieldTheory.isScalarTower_right_rayClassFieldOver)}`isScalarTower_right_rayClassFieldOver`).
+* {forward}`TauCeti.ClassFieldTheory.rayClassFieldOverEquivOfAlgHom`: the $`L`-algebra isomorphism
+  $`\operatorname{rayClassField}(\mathfrak{m}) \simeq_{L\text{-alg}} \operatorname{rayClassFieldOver}(K, \mathfrak{m})`
+  induced by any $`L`-embedding into $`K^s`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.range_ideleClassNormMap_rayClassField`: the norm group of the ray
-  class field of `𝔪` is the ray subgroup of `𝔪`.
-* `TauCeti.ClassFieldTheory.fieldRange_eq_rayClassField_iff`: the ray class field is the unique
-  finite abelian extension with norm group the ray subgroup.
-* `TauCeti.ClassFieldTheory.isAdmissibleModulus_iff_le_rayClassField`: `𝔪` is admissible for a
-  finite abelian `L/K` exactly when `L` embeds in the ray class field of `𝔪`.
-* `TauCeti.ClassFieldTheory.gal_rayClassField_equiv_rayClassGroup` and
-  `TauCeti.ClassFieldTheory.gal_hilbertClassField_equiv_classGroup`: the Galois groups of the ray
-  class field and the Hilbert class field are the ray class group and the class group.
-* `TauCeti.ClassFieldTheory.finrank_rayClassField`,
-  `TauCeti.ClassFieldTheory.finrank_hilbertClassField` and
-  `TauCeti.ClassFieldTheory.finrank_narrowHilbertClassField`: the degrees are the order of the ray
-  class group, the class number and the order of the narrow class group.
-* `TauCeti.ClassFieldTheory.isArithFrobAt_hilbertClassArtinEquiv_mk0` and
-  `TauCeti.ClassFieldTheory.isArithFrobAt_narrowHilbertClassArtinEquiv_mk0`: the Artin symbol of
-  the (narrow) class of a prime of `K` is an arithmetic Frobenius at every prime of the (narrow)
-  Hilbert class field above it.
-* `TauCeti.ClassFieldTheory.hilbertClassField_eq_bot_iff`: the Hilbert class field is `K` itself
-  exactly when `K` has class number one.
-* `TauCeti.ClassFieldTheory.exists_notMem_range_ideleClassNormMap_hilbertClassField`: when the
-  class group is nontrivial, not every idele class is a norm from the Hilbert class field.
-* `TauCeti.ClassFieldTheory.fieldRange_le_hilbertClassField_iff`: the Hilbert class field is the
-  maximal abelian extension unramified at every finite and every infinite place.
-* `TauCeti.ClassFieldTheory.fieldRange_le_narrowHilbertClassField_iff`: the narrow Hilbert class
-  field is the maximal abelian extension unramified at every finite prime.
-* `TauCeti.ClassFieldTheory.range_ideleClassNormMap_rayClassFieldOver`,
-  `TauCeti.ClassFieldTheory.isAdmissibleModulus_iff_le_rayClassFieldOver`,
-  `TauCeti.ClassFieldTheory.fieldRange_eq_rayClassFieldOver_iff`,
-  `TauCeti.ClassFieldTheory.rayClassFieldOver_le_rayClassFieldOver_iff`,
-  `TauCeti.ClassFieldTheory.finrank_rayClassFieldOver`: norm-group, universal-property, inclusion,
-  and degree characterizations of `rayClassFieldOver K 𝔪`.
-* `TauCeti.ClassFieldTheory.isUnramifiedAt_rayClassFieldOver_of_notMem_support_of_isUnramifiedAt`:
-  preservation of unramifiedness away from `𝔪.support` in a tower.
-* `TauCeti.ClassFieldTheory.isGalois_rayClassFieldOver_of_forall_isAdmissibleModulus`: Galoisness
-  of `rayClassFieldOver K 𝔪` over `K` from `Gal(L/K)`-invariance of admissibility of `𝔪`.
+* {forward}`TauCeti.ClassFieldTheory.range_ideleClassNormMap_rayClassField`: the norm group of the
+  ray class field of $`\mathfrak{m}` is the ray subgroup of $`\mathfrak{m}`.
+* {forward}`TauCeti.ClassFieldTheory.fieldRange_eq_rayClassField_iff`: the ray class field is the
+  unique finite abelian extension with norm group the ray subgroup.
+* {forward}`TauCeti.ClassFieldTheory.isAdmissibleModulus_iff_le_rayClassField`: $`\mathfrak{m}` is
+  admissible for a finite abelian $`L/K` exactly when $`L` embeds in the ray class field of
+  $`\mathfrak{m}`.
+* {forward}`TauCeti.ClassFieldTheory.gal_rayClassField_equiv_rayClassGroup` and
+  {forward}`TauCeti.ClassFieldTheory.gal_hilbertClassField_equiv_classGroup`: the Galois groups of
+  the ray class field and the Hilbert class field are the ray class group and the class group.
+* {forward}`TauCeti.ClassFieldTheory.finrank_rayClassField`,
+  {forward}`TauCeti.ClassFieldTheory.finrank_hilbertClassField` and
+  {forward}`TauCeti.ClassFieldTheory.finrank_narrowHilbertClassField`: the degrees are the order of
+  the ray class group, the class number and the order of the narrow class group.
+* {forward}`TauCeti.ClassFieldTheory.isArithFrobAt_hilbertClassArtinEquiv_mk0` and
+  {forward}`TauCeti.ClassFieldTheory.isArithFrobAt_narrowHilbertClassArtinEquiv_mk0`: the Artin
+  symbol of the (narrow) class of a prime of $`K` is an arithmetic Frobenius at every prime of the
+  (narrow) Hilbert class field above it.
+* {forward}`TauCeti.ClassFieldTheory.hilbertClassField_eq_bot_iff`: the Hilbert class field is $`K`
+  itself exactly when $`K` has class number one.
+* {forward}`TauCeti.ClassFieldTheory.exists_notMem_range_ideleClassNormMap_hilbertClassField`: when
+  the class group is nontrivial, not every idele class is a norm from the Hilbert class field.
+* {forward}`TauCeti.ClassFieldTheory.fieldRange_le_hilbertClassField_iff`: the Hilbert class field
+  is the maximal abelian extension unramified at every finite and every infinite place.
+* {forward}`TauCeti.ClassFieldTheory.fieldRange_le_narrowHilbertClassField_iff`: the narrow Hilbert
+  class field is the maximal abelian extension unramified at every finite prime.
+* {forward}`TauCeti.ClassFieldTheory.range_ideleClassNormMap_rayClassFieldOver`,
+  {forward}`TauCeti.ClassFieldTheory.isAdmissibleModulus_iff_le_rayClassFieldOver`,
+  {forward}`TauCeti.ClassFieldTheory.fieldRange_eq_rayClassFieldOver_iff`,
+  {forward}`TauCeti.ClassFieldTheory.rayClassFieldOver_le_rayClassFieldOver_iff`,
+  {forward}`TauCeti.ClassFieldTheory.finrank_rayClassFieldOver`: norm-group, universal-property,
+  inclusion, and degree characterizations of $`\operatorname{rayClassFieldOver}(K, \mathfrak{m})`.
+* {forward}`TauCeti.ClassFieldTheory.isUnramifiedAt_rayClassFieldOver_of_notMem_support_of_isUnramifiedAt`:
+  preservation of unramifiedness away from the support of $`\mathfrak{m}` in a tower.
+* {forward}`TauCeti.ClassFieldTheory.isGalois_rayClassFieldOver_of_forall_isAdmissibleModulus`:
+  Galoisness of $`\operatorname{rayClassFieldOver}(K, \mathfrak{m})` over $`K` from
+  $`\operatorname{Gal}(L/K)`-invariance of admissibility of $`\mathfrak{m}`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §6 (the ray class field).
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter V, §3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §6 (the ray class field).
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter V, §3.
 -/
 
 public noncomputable section
@@ -157,7 +201,7 @@ the source carrier of the global class-field correspondence. -/
 def rayNormSubgroup (𝔪 : Modulus K) : GlobalNormSubgroups K :=
   ⟨⟨raySubgroup 𝔪, isOpen_raySubgroup 𝔪⟩, inferInstance⟩
 
-/-- The subgroup underlying `rayNormSubgroup 𝔪` is the ray subgroup of `𝔪`. -/
+/-- The subgroup underlying {lean}`rayNormSubgroup 𝔪` is the ray subgroup of {lean}`𝔪`. -/
 @[simp]
 theorem rayNormSubgroup_toSubgroup (𝔪 : Modulus K) :
     (rayNormSubgroup 𝔪).val.toSubgroup = raySubgroup 𝔪 :=
@@ -169,34 +213,35 @@ theorem rayNormSubgroup_le_rayNormSubgroup_iff {𝔪 𝔫 : Modulus K} :
     rayNormSubgroup 𝔪 ≤ rayNormSubgroup 𝔫 ↔ raySubgroup 𝔪 ≤ raySubgroup 𝔫 :=
   Subtype.coe_le_coe.symm.trans OpenSubgroup.toSubgroup_le.symm
 
-/-- **The ray class field of a modulus** `𝔪` of a number field `K`: the class field in `Kˢ` of
-the ray subgroup of `𝔪` under the global class-field correspondence, that is, the unique finite
-abelian extension of `K` in `Kˢ` whose idele-class norm group is the ray subgroup of `𝔪`
-(`range_ideleClassNormMap_rayClassField`). -/
+/-- *The ray class field of a modulus* {lean}`𝔪` of a number field {lean}`K`: the class field in
+$`K^s` of the ray subgroup of {lean}`𝔪` under the global class-field correspondence, that is, the
+unique finite abelian extension of {lean}`K` in $`K^s` whose idele-class norm group is the ray
+subgroup of {lean}`𝔪` ({forward}`range_ideleClassNormMap_rayClassField`). -/
 def rayClassField (𝔪 : Modulus K) : IntermediateField K (SeparableClosure K) :=
   classField K (globalClassField (rayNormSubgroup 𝔪)).val
 
-/-- The ray class field of `𝔪` is the class field of the value of the global correspondence at the
-ray subgroup of `𝔪`. -/
+/-- The ray class field of {lean}`𝔪` is the class field of the value of the global correspondence at
+the ray subgroup of {lean}`𝔪`. -/
 theorem rayClassField_def (𝔪 : Modulus K) :
     rayClassField 𝔪 = classField K (globalClassField (rayNormSubgroup 𝔪)).val :=
   (rfl)
 
 variable (𝔪 : Modulus K)
 
-/-- The ray class field of `𝔪` is a finite extension of `K`. -/
+/-- The ray class field of {lean}`𝔪` is a finite extension of {lean}`K`. -/
 instance finiteDimensional_rayClassField : FiniteDimensional K (rayClassField 𝔪) :=
   finiteDimensional_classField _
 
-/-- The ray class field of `𝔪` is a number field. -/
+/-- The ray class field of {lean}`𝔪` is a number field. -/
 instance numberField_rayClassField : NumberField (rayClassField 𝔪) :=
   numberField_classField _
 
-/-- The ray class field of `𝔪` is an abelian extension of `K`. -/
+/-- The ray class field of {lean}`𝔪` is an abelian extension of {lean}`K`. -/
 instance isAbelianGalois_rayClassField : IsAbelianGalois K (rayClassField 𝔪) :=
   isAbelianGalois_classField_iff.2 (globalClassField (rayNormSubgroup 𝔪)).property
 
-/-- **The norm group of the ray class field is the ray subgroup**: `N(C_{K_𝔪}) = U_𝔪`. -/
+/-- *The norm group of the ray class field is the ray subgroup*:
+$`N(C_{K_{\mathfrak{m}}}) = U_{\mathfrak{m}}`. -/
 @[simp]
 theorem range_ideleClassNormMap_rayClassField :
     (ideleClassNormMap K (rayClassField 𝔪) :
@@ -212,11 +257,12 @@ theorem isAdmissibleModulus_rayClassField : IsAdmissibleModulus K (rayClassField
 
 variable {L : Type} [Field L] [NumberField L] [Algebra K L] [IsAbelianGalois K L]
 
-/-- **The ray class field is the largest abelian extension in which `𝔪` is admissible**: for a
-finite abelian extension `L/K` of number fields and any `K`-embedding `ι` of `L` into `Kˢ`, the
-modulus `𝔪` is admissible for `L/K` exactly when `ι` maps `L` into the ray class field of `𝔪`. By
-`isAdmissibleModulus_iff_abelianConductor_dvd`, this says that the abelian extensions of `K` with
-conductor dividing `𝔪` are exactly the subextensions of the ray class field of `𝔪`. -/
+/-- *The ray class field is the largest abelian extension in which {lean}`𝔪` is admissible*: for a
+finite abelian extension $`L/K` of number fields and any {lean}`K`-embedding {lean}`ι` of {lean}`L`
+into $`K^s`, the modulus {lean}`𝔪` is admissible for $`L/K` exactly when {lean}`ι` maps {lean}`L`
+into the ray class field of {lean}`𝔪`. By {name}`isAdmissibleModulus_iff_abelianConductor_dvd`, this
+says that the abelian extensions of {lean}`K` with conductor dividing {lean}`𝔪` are exactly the
+subextensions of the ray class field of {lean}`𝔪`. -/
 theorem isAdmissibleModulus_iff_le_rayClassField (ι : L →ₐ[K] SeparableClosure K) :
     IsAdmissibleModulus K L 𝔪 ↔ ι.fieldRange ≤ rayClassField 𝔪 := by
   -- Read both norm groups as norm subgroups of layers, compare the abelian layers, and pass to
@@ -226,9 +272,9 @@ theorem isAdmissibleModulus_iff_le_rayClassField (ι : L →ₐ[K] SeparableClos
     globalNormSubgroup_le_iff_of_isAbelian isAbelianClassFieldLayer_fixingOpenNormalSubgroup,
     ← classField_le_classField_iff, classField_fixingOpenNormalSubgroup ι, rayClassField_def]
 
-/-- **The ray class field is characterized by its norm group**: a finite abelian extension `L/K`,
-embedded in `Kˢ` by `ι`, is the ray class field of `𝔪` exactly when its idele-class norm group is
-the ray subgroup of `𝔪`. -/
+/-- *The ray class field is characterized by its norm group*: a finite abelian extension $`L/K`,
+embedded in $`K^s` by {lean}`ι`, is the ray class field of {lean}`𝔪` exactly when its idele-class
+norm group is the ray subgroup of {lean}`𝔪`. -/
 theorem fieldRange_eq_rayClassField_iff (ι : L →ₐ[K] SeparableClosure K) :
     ι.fieldRange = rayClassField 𝔪 ↔
       (ideleClassNormMap K L : IdeleClassGroup (𝓞 L) L →* IdeleClassGroup (𝓞 K) K).range =
@@ -242,14 +288,14 @@ theorem fieldRange_eq_rayClassField_iff (ι : L →ₐ[K] SeparableClosure K) :
 
 variable {𝔪}
 
-/-- **Inclusions of ray class fields are inclusions of ray subgroups**, reversed. -/
+/-- *Inclusions of ray class fields are inclusions of ray subgroups*, reversed. -/
 theorem rayClassField_le_rayClassField_iff {𝔫 : Modulus K} :
     rayClassField 𝔪 ≤ rayClassField 𝔫 ↔ raySubgroup 𝔫 ≤ raySubgroup 𝔪 :=
   (globalClassField_orderReversing (rayNormSubgroup 𝔫) (rayNormSubgroup 𝔪)).symm.trans
     rayNormSubgroup_le_rayNormSubgroup_iff
 
-/-- **Ray class fields grow with the modulus**: if `𝔪 ∣ 𝔫`, the ray class field of `𝔪` lies in
-that of `𝔫`. -/
+/-- *Ray class fields grow with the modulus*: if $`\mathfrak{m} \mid \mathfrak{n}`, the ray class
+field of {lean}`𝔪` lies in that of {lean}`𝔫`. -/
 theorem rayClassField_mono {𝔫 : Modulus K} (h : 𝔪 ∣ 𝔫) : rayClassField 𝔪 ≤ rayClassField 𝔫 :=
   rayClassField_le_rayClassField_iff.2 (raySubgroup_antitone h)
 
@@ -257,8 +303,9 @@ theorem rayClassField_mono {𝔫 : Modulus K} (h : 𝔪 ∣ 𝔫) : rayClassFiel
 
 variable (𝔪)
 
-/-- **Ray-class reciprocity for the ray class field**: the ray-class Artin map
-`Cl_𝔪 →* Gal(rayClassField 𝔪 / K)` is an isomorphism. -/
+/-- *Ray-class reciprocity for the ray class field*: the ray-class Artin map from
+$`\operatorname{Cl}_{\mathfrak{m}}` to
+$`\operatorname{Gal}(\operatorname{rayClassField}(\mathfrak{m}) / K)` is an isomorphism. -/
 def rayClassArtinEquiv : RayClassGroup 𝔪 ≃* Gal(rayClassField 𝔪/K) :=
   MulEquiv.ofBijective (rayClassArtinMap 𝔪 (isAdmissibleModulus_rayClassField 𝔪))
     ⟨(MonoidHom.ker_eq_bot_iff _).1 <| by
@@ -266,28 +313,30 @@ def rayClassArtinEquiv : RayClassGroup 𝔪 ≃* Gal(rayClassField 𝔪/K) :=
         ker_rayClassQuotient],
       rayClassArtinMap_surjective _⟩
 
-/-- `rayClassArtinEquiv 𝔪` is the ray-class Artin map of the ray class field of `𝔪`. -/
+/-- {lean}`rayClassArtinEquiv 𝔪` is the ray-class Artin map of the ray class field of {lean}`𝔪`. -/
 @[simp]
 theorem rayClassArtinEquiv_apply (x : RayClassGroup 𝔪) :
     rayClassArtinEquiv 𝔪 x = rayClassArtinMap 𝔪 (isAdmissibleModulus_rayClassField 𝔪) x :=
   (rfl)
 
-/-- The Galois group of the ray class field of `𝔪` is the ray class group of `𝔪`, through the
-inverse of `rayClassArtinEquiv 𝔪`. -/
+/-- The Galois group of the ray class field of {lean}`𝔪` is the ray class group of {lean}`𝔪`,
+through the inverse of {lean}`rayClassArtinEquiv 𝔪`. -/
 theorem gal_rayClassField_equiv_rayClassGroup :
     Nonempty (Gal(rayClassField 𝔪/K) ≃* RayClassGroup 𝔪) :=
   ⟨(rayClassArtinEquiv 𝔪).symm⟩
 
-/-- **The degree of the ray class field of `𝔪` is the order of the ray class group of `𝔪`.** -/
+/-- *The degree of the ray class field of {lean}`𝔪` is the order of the ray class group of
+{lean}`𝔪`.* -/
 @[simp]
 theorem finrank_rayClassField :
     Module.finrank K (rayClassField 𝔪) = Nat.card (RayClassGroup 𝔪) := by
   rw [← IsGalois.card_aut_eq_finrank, Nat.card_congr (rayClassArtinEquiv 𝔪).toEquiv]
 
 variable {𝔪} in
-/-- **An abelian extension exhausting the ray class group is the ray class field**: if `𝔪` is
-admissible for the finite abelian extension `L/K` and `[L : K] = #Cl_𝔪`, then every `K`-embedding
-of `L` into `Kˢ` has image the ray class field of `𝔪`. -/
+/-- *An abelian extension exhausting the ray class group is the ray class field*: if {lean}`𝔪` is
+admissible for the finite abelian extension $`L/K` and
+$`[L : K] = \#\operatorname{Cl}_{\mathfrak{m}}`, then every {lean}`K`-embedding of {lean}`L` into
+$`K^s` has image the ray class field of {lean}`𝔪`. -/
 theorem _root_.AlgHom.fieldRange_eq_rayClassField_of_isAdmissibleModulus_of_finrank_eq_card
     (ι : L →ₐ[K] SeparableClosure K) (h𝔪 : IsAdmissibleModulus K L 𝔪)
     (hdeg : Module.finrank K L = Nat.card (RayClassGroup 𝔪)) :
@@ -300,14 +349,14 @@ theorem _root_.AlgHom.fieldRange_eq_rayClassField_of_isAdmissibleModulus_of_finr
 
 variable (K)
 
-/-- **The Hilbert class field** of a number field `K`: the ray class field of the trivial modulus,
-the largest abelian extension of `K` in `Kˢ` in which the trivial modulus is admissible. It is
-defined for every number field, in every degree. -/
+/-- *The Hilbert class field* of a number field {lean}`K`: the ray class field of the trivial
+modulus, the largest abelian extension of {lean}`K` in $`K^s` in which the trivial modulus is
+admissible. It is defined for every number field, in every degree. -/
 abbrev hilbertClassField : IntermediateField K (SeparableClosure K) :=
   rayClassField (Modulus.one K)
 
-/-- **The narrow Hilbert class field** of a number field `K`: the ray class field of the modulus
-`narrowModulus K`, which is trivial at the finite places and carries every real place. -/
+/-- *The narrow Hilbert class field* of a number field {lean}`K`: the ray class field of the modulus
+{lean}`narrowModulus K`, which is trivial at the finite places and carries every real place. -/
 abbrev narrowHilbertClassField : IntermediateField K (SeparableClosure K) :=
   rayClassField (narrowModulus K)
 
@@ -328,14 +377,14 @@ theorem narrowHilbertClassField_eq_hilbertClassField [IsTotallyComplex K] :
     narrowHilbertClassField K = hilbertClassField K :=
   congrArg rayClassField (narrowModulus_eq_one K)
 
-/-- **Reciprocity for the Hilbert class field**: the Artin map identifies the class group of `K`
-with the Galois group of the Hilbert class field: `rayClassArtinEquiv` at the trivial modulus, read
-on the class group through `oneEquivClassGroup`. -/
+/-- *Reciprocity for the Hilbert class field*: the Artin map identifies the class group of {lean}`K`
+with the Galois group of the Hilbert class field: {name}`rayClassArtinEquiv` at the trivial modulus,
+read on the class group through {name}`oneEquivClassGroup`. -/
 def hilbertClassArtinEquiv : ClassGroup (𝓞 K) ≃* Gal(hilbertClassField K/K) :=
   oneEquivClassGroup.symm.trans (rayClassArtinEquiv (Modulus.one K))
 
 variable {K} in
-/-- On the class group, `hilbertClassArtinEquiv` is the ray-class Artin map of the trivial
+/-- On the class group, {name}`hilbertClassArtinEquiv` is the ray-class Artin map of the trivial
 modulus. -/
 @[simp]
 theorem hilbertClassArtinEquiv_oneEquivClassGroup (x : RayClassGroup (Modulus.one K)) :
@@ -343,8 +392,8 @@ theorem hilbertClassArtinEquiv_oneEquivClassGroup (x : RayClassGroup (Modulus.on
   rw [hilbertClassArtinEquiv, MulEquiv.trans_apply, MulEquiv.symm_apply_apply]
 
 variable {K} in
-/-- The Artin symbol of the class of a fractional ideal `I` in the Hilbert class field is the
-ray-class Artin symbol of `I` at the trivial modulus. -/
+/-- The Artin symbol of the class of a fractional ideal {lean}`I` in the Hilbert class field is the
+ray-class Artin symbol of {lean}`I` at the trivial modulus. -/
 @[simp]
 theorem hilbertClassArtinEquiv_mk (I : idealsPrimeTo (Modulus.one K)) :
     hilbertClassArtinEquiv K (ClassGroup.mk K (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)) =
@@ -352,8 +401,8 @@ theorem hilbertClassArtinEquiv_mk (I : idealsPrimeTo (Modulus.one K)) :
   rw [← oneEquivClassGroup_rayClassMk, hilbertClassArtinEquiv_oneEquivClassGroup]
 
 variable {K} in
-/-- The inverse of `hilbertClassArtinEquiv` is the inverse of the ray-class Artin isomorphism at
-the trivial modulus, followed by `oneEquivClassGroup`. -/
+/-- The inverse of {name}`hilbertClassArtinEquiv` is the inverse of the ray-class Artin isomorphism
+at the trivial modulus, followed by {name}`oneEquivClassGroup`. -/
 @[simp]
 theorem hilbertClassArtinEquiv_symm_apply (σ : Gal(hilbertClassField K/K)) :
     (hilbertClassArtinEquiv K).symm σ =
@@ -361,9 +410,9 @@ theorem hilbertClassArtinEquiv_symm_apply (σ : Gal(hilbertClassField K/K)) :
   (rfl)
 
 variable {K} in
-/-- **The splitting law for the Hilbert class field**: the Artin symbol of the class of a nonzero
-ideal `I` of `𝓞 K` is an arithmetic Frobenius at every prime of the Hilbert class field above `I`
-(such a prime exists only when `I` is prime). -/
+/-- *The splitting law for the Hilbert class field*: the Artin symbol of the class of a nonzero
+ideal {lean}`I` of {lean}`𝓞 K` is an arithmetic Frobenius at every prime of the Hilbert class field
+above {lean}`I` (such a prime exists only when {lean}`I` is prime). -/
 theorem isArithFrobAt_hilbertClassArtinEquiv_mk0 (I : (Ideal (𝓞 K))⁰)
     (Q : Ideal (𝓞 (hilbertClassField K))) [Q.IsPrime] [Q.LiesOver (I : Ideal (𝓞 K))] :
     IsArithFrobAt (𝓞 K) (hilbertClassArtinEquiv K (ClassGroup.mk0 I)) Q := by
@@ -376,22 +425,22 @@ theorem isArithFrobAt_hilbertClassArtinEquiv_mk0 (I : (Ideal (𝓞 K))⁰)
   exact isArithFrobAt_rayClassArtinMap_idealClass _ J Q
 
 /-- The Galois group of the Hilbert class field is the class group, through the inverse of
-`hilbertClassArtinEquiv K`. -/
+{lean}`hilbertClassArtinEquiv K`. -/
 theorem gal_hilbertClassField_equiv_classGroup :
     Nonempty (Gal(hilbertClassField K/K) ≃* ClassGroup (𝓞 K)) :=
   ⟨(hilbertClassArtinEquiv K).symm⟩
 
-/-- **The degree of the Hilbert class field is the class number.** -/
+/-- *The degree of the Hilbert class field is the class number.* -/
 @[simp high]
 theorem finrank_hilbertClassField : Module.finrank K (hilbertClassField K) = classNumber K := by
   rw [← IsGalois.card_aut_eq_finrank, ← Nat.card_congr (hilbertClassArtinEquiv K).toEquiv,
     classNumber, Nat.card_eq_fintype_card]
 
-/-- **The Hilbert class field is trivial exactly in class number one.** -/
+/-- *The Hilbert class field is trivial exactly in class number one.* -/
 theorem hilbertClassField_eq_bot_iff : hilbertClassField K = ⊥ ↔ classNumber K = 1 := by
   rw [← IntermediateField.finrank_eq_one_iff, finrank_hilbertClassField]
 
-/-- **Not every idele class is a norm from a nontrivial Hilbert class field.** The norm group of
+/-- *Not every idele class is a norm from a nontrivial Hilbert class field.* The norm group of
 the Hilbert class field is the trivial-modulus ray subgroup, the kernel of the quotient onto the
 class group, so any nontrivial ideal class lifts to an idele class outside it. -/
 theorem exists_notMem_range_ideleClassNormMap_hilbertClassField
@@ -407,15 +456,16 @@ theorem exists_notMem_range_ideleClassNormMap_hilbertClassField
   rw [MonoidHom.mem_ker, hc] at h
   simpa using congrArg oneEquivClassGroup h
 
-/-- **Reciprocity for the narrow Hilbert class field**: the Artin map identifies the narrow class
-group of `K` with the Galois group of the narrow Hilbert class field: `rayClassArtinEquiv` at the
-narrow modulus, read on the narrow class group through `narrowEquivNarrowClassGroup`. -/
+/-- *Reciprocity for the narrow Hilbert class field*: the Artin map identifies the narrow class
+group of {lean}`K` with the Galois group of the narrow Hilbert class field:
+{name}`rayClassArtinEquiv` at the narrow modulus, read on the narrow class group through
+{name}`narrowEquivNarrowClassGroup`. -/
 def narrowHilbertClassArtinEquiv : NarrowClassGroup K ≃* Gal(narrowHilbertClassField K/K) :=
   narrowEquivNarrowClassGroup.symm.trans (rayClassArtinEquiv (narrowModulus K))
 
 variable {K} in
-/-- On the narrow class group, `narrowHilbertClassArtinEquiv` is the ray-class Artin map of the
-narrow modulus. -/
+/-- On the narrow class group, {name}`narrowHilbertClassArtinEquiv` is the ray-class Artin map of
+the narrow modulus. -/
 @[simp]
 theorem narrowHilbertClassArtinEquiv_narrowEquivNarrowClassGroup
     (x : RayClassGroup (narrowModulus K)) :
@@ -424,8 +474,8 @@ theorem narrowHilbertClassArtinEquiv_narrowEquivNarrowClassGroup
   rw [narrowHilbertClassArtinEquiv, MulEquiv.trans_apply, MulEquiv.symm_apply_apply]
 
 variable {K} in
-/-- The Artin symbol of the narrow class of a fractional ideal `I` in the narrow Hilbert class
-field is the ray-class Artin symbol of `I` at the narrow modulus. -/
+/-- The Artin symbol of the narrow class of a fractional ideal {lean}`I` in the narrow Hilbert class
+field is the ray-class Artin symbol of {lean}`I` at the narrow modulus. -/
 @[simp]
 theorem narrowHilbertClassArtinEquiv_mk (I : idealsPrimeTo (narrowModulus K)) :
     narrowHilbertClassArtinEquiv K (NarrowClassGroup.mk (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)) =
@@ -434,8 +484,8 @@ theorem narrowHilbertClassArtinEquiv_mk (I : idealsPrimeTo (narrowModulus K)) :
     narrowHilbertClassArtinEquiv_narrowEquivNarrowClassGroup]
 
 variable {K} in
-/-- The inverse of `narrowHilbertClassArtinEquiv` is the inverse of the ray-class Artin
-isomorphism at the narrow modulus, followed by `narrowEquivNarrowClassGroup`. -/
+/-- The inverse of {name}`narrowHilbertClassArtinEquiv` is the inverse of the ray-class Artin
+isomorphism at the narrow modulus, followed by {name}`narrowEquivNarrowClassGroup`. -/
 @[simp]
 theorem narrowHilbertClassArtinEquiv_symm_apply (σ : Gal(narrowHilbertClassField K/K)) :
     (narrowHilbertClassArtinEquiv K).symm σ =
@@ -443,9 +493,9 @@ theorem narrowHilbertClassArtinEquiv_symm_apply (σ : Gal(narrowHilbertClassFiel
   (rfl)
 
 variable {K} in
-/-- **The splitting law for the narrow Hilbert class field**: the Artin symbol of the narrow class
-of a nonzero ideal `I` of `𝓞 K` is an arithmetic Frobenius at every prime of the narrow Hilbert
-class field above `I` (such a prime exists only when `I` is prime). -/
+/-- *The splitting law for the narrow Hilbert class field*: the Artin symbol of the narrow class of
+a nonzero ideal {lean}`I` of {lean}`𝓞 K` is an arithmetic Frobenius at every prime of the narrow
+Hilbert class field above {lean}`I` (such a prime exists only when {lean}`I` is prime). -/
 theorem isArithFrobAt_narrowHilbertClassArtinEquiv_mk0 (I : (Ideal (𝓞 K))⁰)
     (Q : Ideal (𝓞 (narrowHilbertClassField K))) [Q.IsPrime] [Q.LiesOver (I : Ideal (𝓞 K))] :
     IsArithFrobAt (𝓞 K) (narrowHilbertClassArtinEquiv K (NarrowClassGroup.mk0 I)) Q := by
@@ -464,7 +514,7 @@ theorem isArithFrobAt_narrowHilbertClassArtinEquiv_mk0 (I : (Ideal (𝓞 K))⁰)
   rw [hclass, narrowHilbertClassArtinEquiv_narrowEquivNarrowClassGroup, rayClassArtinEquiv_apply]
   exact isArithFrobAt_rayClassArtinMap_idealClass _ J Q
 
-/-- **The degree of the narrow Hilbert class field is the order of the narrow class group.** -/
+/-- *The degree of the narrow Hilbert class field is the order of the narrow class group.* -/
 @[simp high]
 theorem finrank_narrowHilbertClassField :
     Module.finrank K (narrowHilbertClassField K) = Nat.card (NarrowClassGroup K) := by
@@ -472,22 +522,22 @@ theorem finrank_narrowHilbertClassField :
 
 /-! ### The Hilbert class fields are the maximal unramified abelian extensions -/
 
-/-- **The Hilbert class field is unramified at every finite prime**: every prime of the Hilbert
-class field of `K` is unramified over `𝓞 K`. -/
+/-- *The Hilbert class field is unramified at every finite prime*: every prime of the Hilbert
+class field of {lean}`K` is unramified over {lean}`𝓞 K`. -/
 theorem isUnramifiedAt_hilbertClassField (w : HeightOneSpectrum (𝓞 (hilbertClassField K))) :
     Algebra.IsUnramifiedAt (𝓞 K) w.asIdeal :=
   (isAdmissibleModulus_one_iff.1 (isAdmissibleModulus_rayClassField _)).1 w
 
-/-- **The Hilbert class field is unramified at the infinite places**: every real place of `K`
+/-- *The Hilbert class field is unramified at the infinite places*: every real place of {lean}`K`
 stays real in the Hilbert class field. -/
 instance isUnramifiedAtInfinitePlaces_hilbertClassField :
     IsUnramifiedAtInfinitePlaces K (hilbertClassField K) :=
   (isAdmissibleModulus_one_iff.1 (isAdmissibleModulus_rayClassField _)).2
 
 variable {K} in
-/-- **The Hilbert class field is the maximal unramified abelian extension**: a finite abelian
-extension `L/K` of number fields, embedded in `Kˢ` by `ι`, lies in the Hilbert class field of `K`
-exactly when it is unramified at every finite prime and at every infinite place. -/
+/-- *The Hilbert class field is the maximal unramified abelian extension*: a finite abelian
+extension $`L/K` of number fields, embedded in $`K^s` by {lean}`ι`, lies in the Hilbert class field
+of {lean}`K` exactly when it is unramified at every finite prime and at every infinite place. -/
 theorem fieldRange_le_hilbertClassField_iff (ι : L →ₐ[K] SeparableClosure K) :
     ι.fieldRange ≤ hilbertClassField K ↔
       (∀ w : HeightOneSpectrum (𝓞 L), Algebra.IsUnramifiedAt (𝓞 K) w.asIdeal) ∧
@@ -509,18 +559,18 @@ theorem fieldRange_eq_hilbertClassField_of_unramified_of_finrank_eq_classNumber
     (isAdmissibleModulus_one_iff.2 ⟨hfin, hinf⟩) ?_
   rw [hdeg, ← finrank_hilbertClassField, finrank_rayClassField]
 
-/-- **The narrow Hilbert class field is unramified at every finite prime**: every prime of the
-narrow Hilbert class field of `K` is unramified over `𝓞 K`. -/
+/-- *The narrow Hilbert class field is unramified at every finite prime*: every prime of the
+narrow Hilbert class field of {lean}`K` is unramified over {lean}`𝓞 K`. -/
 theorem isUnramifiedAt_narrowHilbertClassField
     (w : HeightOneSpectrum (𝓞 (narrowHilbertClassField K))) :
     Algebra.IsUnramifiedAt (𝓞 K) w.asIdeal :=
   isAdmissibleModulus_narrowModulus_iff.1 (isAdmissibleModulus_rayClassField _) w
 
 variable {K} in
-/-- **The narrow Hilbert class field is the maximal abelian extension unramified at the finite
-primes**: a finite abelian extension `L/K` of number fields, embedded in `Kˢ` by `ι`, lies in the
-narrow Hilbert class field of `K` exactly when it is unramified at every finite prime. The real
-places of `K` may ramify. -/
+/-- *The narrow Hilbert class field is the maximal abelian extension unramified at the finite
+primes*: a finite abelian extension $`L/K` of number fields, embedded in $`K^s` by {lean}`ι`, lies
+in the narrow Hilbert class field of {lean}`K` exactly when it is unramified at every finite prime.
+The real places of {lean}`K` may ramify. -/
 theorem fieldRange_le_narrowHilbertClassField_iff (ι : L →ₐ[K] SeparableClosure K) :
     ι.fieldRange ≤ narrowHilbertClassField K ↔
       ∀ w : HeightOneSpectrum (𝓞 L), Algebra.IsUnramifiedAt (𝓞 K) w.asIdeal := by
@@ -543,8 +593,8 @@ theorem _root_.AlgHom.fieldRange_eq_narrowHilbertClassField_of_unramified_of_fin
     (isAdmissibleModulus_narrowModulus_iff.2 hfin) ?_
   rw [hdeg, ← finrank_narrowHilbertClassField, finrank_rayClassField]
 
-/-- **The narrow and ordinary Hilbert class fields coincide exactly when the narrow Hilbert class
-field is unramified at the infinite places.** The Hilbert class field always lies in the narrow
+/-- *The narrow and ordinary Hilbert class fields coincide exactly when the narrow Hilbert class
+field is unramified at the infinite places.* The Hilbert class field always lies in the narrow
 one, and the narrow one lies in the Hilbert class field once no real place ramifies in it. -/
 theorem narrowHilbertClassField_eq_hilbertClassField_iff :
     narrowHilbertClassField K = hilbertClassField K ↔
@@ -566,54 +616,59 @@ variable (K : Type) [Field K]
   [Algebra L (SeparableClosure K)] [IsScalarTower K L (SeparableClosure K)]
   (𝔪 : Modulus L)
 
-/-- **The ray class field of a modulus `𝔪` of `L`, realized in `SeparableClosure K`**: the normal
-closure over `L` of `rayClassField 𝔪` inside `SeparableClosure K`, viewed as an intermediate field
-over `K`. Because `rayClassField 𝔪` is normal over `L`, every `L`-embedding of `rayClassField 𝔪`
-into `SeparableClosure K` has this field as its image (`rayClassFieldOver_eq_fieldRange`). -/
+/-- *The ray class field of a modulus {lean}`𝔪` of {lean}`L`, realized in
+{lean}`SeparableClosure K`*: the normal closure over {lean}`L` of {lean}`rayClassField 𝔪` inside
+{lean}`SeparableClosure K`, viewed as an intermediate field over {lean}`K`. Because
+{lean}`rayClassField 𝔪` is normal over {lean}`L`, every {lean}`L`-embedding of
+{lean}`rayClassField 𝔪` into {lean}`SeparableClosure K` has this field as its image
+({forward}`rayClassFieldOver_eq_fieldRange`). -/
 def rayClassFieldOver : IntermediateField K (SeparableClosure K) :=
   (IntermediateField.normalClosure L (rayClassField 𝔪) (SeparableClosure K)).restrictScalars K
 
-/-- Every `L`-embedding of `rayClassField 𝔪` into `SeparableClosure K` has image
-`rayClassFieldOver K 𝔪`. -/
+/-- Every {lean}`L`-embedding of {lean}`rayClassField 𝔪` into {lean}`SeparableClosure K` has image
+{lean}`rayClassFieldOver K 𝔪`. -/
 theorem rayClassFieldOver_eq_fieldRange (ι : rayClassField 𝔪 →ₐ[L] SeparableClosure K) :
     rayClassFieldOver K 𝔪 = ι.fieldRange.restrictScalars K :=
   congrArg (IntermediateField.restrictScalars K) (IntermediateField.normalClosure_eq_fieldRange ι)
 
-/-- Over the base field `K` itself, `rayClassFieldOver K 𝔪` is `rayClassField 𝔪`. -/
+/-- Over the base field {lean}`K` itself, {lean}`rayClassFieldOver K 𝔪` is {lean}`rayClassField 𝔪`.
+-/
 @[simp]
 theorem rayClassFieldOver_self {K : Type} [Field K] [NumberField K] (𝔪 : Modulus K) :
     rayClassFieldOver K 𝔪 = rayClassField 𝔪 := by
   rw [rayClassFieldOver_eq_fieldRange K 𝔪 (rayClassField 𝔪).val, IntermediateField.fieldRange_val,
     IntermediateField.restrictScalars_self]
 
-/-- The image of `L` in `SeparableClosure K` lies inside `rayClassFieldOver K 𝔪`. -/
+/-- The image of {lean}`L` in {lean}`SeparableClosure K` lies inside {lean}`rayClassFieldOver K 𝔪`.
+-/
 theorem algebraMap_mem_rayClassFieldOver (a : L) :
     algebraMap L (SeparableClosure K) a ∈ rayClassFieldOver K 𝔪 :=
   (IntermediateField.normalClosure L (rayClassField 𝔪) (SeparableClosure K)).algebraMap_mem a
 
-/-- When `E` is an intermediate field of `SeparableClosure K / K`, `E` lies inside
-`rayClassFieldOver K 𝔪` for every modulus `𝔪` of `E`. -/
+/-- When {lean}`E` is an intermediate field of {lean}`SeparableClosure K` over {lean}`K`, {lean}`E`
+lies inside {lean}`rayClassFieldOver K 𝔪` for every modulus {lean}`𝔪` of {lean}`E`. -/
 theorem le_rayClassFieldOver {K : Type} [Field K]
     (E : IntermediateField K (SeparableClosure K)) [NumberField E] (𝔪 : Modulus E) :
     E ≤ rayClassFieldOver K 𝔪 :=
   fun x hx ↦ algebraMap_mem_rayClassFieldOver K 𝔪 ⟨x, hx⟩
 
-/-- Canonical `K`-algebra homomorphism `L →ₐ[K] rayClassFieldOver K 𝔪`. -/
+/-- Canonical {lean}`K`-algebra homomorphism {lean}`L →ₐ[K] rayClassFieldOver K 𝔪`. -/
 def toRayClassFieldOver : L →ₐ[K] rayClassFieldOver K 𝔪 :=
   (IsScalarTower.toAlgHom K L (SeparableClosure K)).codRestrict
     (rayClassFieldOver K 𝔪).toSubalgebra (algebraMap_mem_rayClassFieldOver K 𝔪)
 
-/-- In `SeparableClosure K`, `toRayClassFieldOver K 𝔪` is `algebraMap L (SeparableClosure K)`. -/
+/-- In {lean}`SeparableClosure K`, {lean}`toRayClassFieldOver K 𝔪` is
+{lean}`algebraMap L (SeparableClosure K)`. -/
 @[simp]
 theorem coe_toRayClassFieldOver_apply (a : L) :
     (toRayClassFieldOver K 𝔪 a : SeparableClosure K) = algebraMap L (SeparableClosure K) a :=
   (rfl)
 
-/-- Canonical `L`-algebra structure on `rayClassFieldOver K 𝔪`, induced by
-`toRayClassFieldOver K 𝔪`. Activate this as a local instance together with
-`isScalarTower_left_rayClassFieldOver` and `isScalarTower_right_rayClassFieldOver` when no
-compatible `Algebra L (rayClassFieldOver K 𝔪)` instance is already in scope (it is not a global
-instance because for `L = K` it would compete with `IntermediateField.algebra`). -/
+/-- Canonical {lean}`L`-algebra structure on {lean}`rayClassFieldOver K 𝔪`, induced by
+{lean}`toRayClassFieldOver K 𝔪`. Activate this as a local instance together with
+{forward}`isScalarTower_left_rayClassFieldOver` and {forward}`isScalarTower_right_rayClassFieldOver`
+when no compatible {lean}`Algebra L (rayClassFieldOver K 𝔪)` instance is already in scope (it is not
+a global instance because for $`L = K` it would compete with {name}`IntermediateField.algebra'`). -/
 @[instance_reducible]
 def algebraRayClassFieldOver : Algebra L (rayClassFieldOver K 𝔪) :=
   (toRayClassFieldOver K 𝔪).toRingHom.toAlgebra
@@ -621,15 +676,16 @@ def algebraRayClassFieldOver : Algebra L (rayClassFieldOver K 𝔪) :=
 section
 attribute [local instance] algebraRayClassFieldOver
 
-/-- `K → L → rayClassFieldOver K 𝔪` is a scalar tower for `algebraRayClassFieldOver K 𝔪`. -/
+/-- {lean}`K → L → rayClassFieldOver K 𝔪` is a scalar tower for
+{lean}`algebraRayClassFieldOver K 𝔪`. -/
 theorem isScalarTower_left_rayClassFieldOver :
     IsScalarTower K L (rayClassFieldOver K 𝔪) :=
   IsScalarTower.of_algebraMap_eq fun x ↦ Subtype.ext <|
     (IntermediateField.coe_algebraMap_apply _ x).trans
       (IsScalarTower.algebraMap_apply K L (SeparableClosure K) x)
 
-/-- `L → rayClassFieldOver K 𝔪 → SeparableClosure K` is a scalar tower for
-`algebraRayClassFieldOver K 𝔪`. -/
+/-- {lean}`L → rayClassFieldOver K 𝔪 → SeparableClosure K` is a scalar tower for
+{lean}`algebraRayClassFieldOver K 𝔪`. -/
 theorem isScalarTower_right_rayClassFieldOver :
     IsScalarTower L (rayClassFieldOver K 𝔪) (SeparableClosure K) :=
   IsScalarTower.of_algebraMap_eq fun x ↦
@@ -637,9 +693,9 @@ theorem isScalarTower_right_rayClassFieldOver :
 
 end
 
-/-- Any `L`-embedding `ι : rayClassField 𝔪 →ₐ[L] SeparableClosure K` restricts to an `L`-algebra
-isomorphism `rayClassField 𝔪 ≃ₐ[L] rayClassFieldOver K 𝔪`, for any compatible `L`-algebra
-structure on `rayClassFieldOver K 𝔪`. -/
+/-- Any {lean}`L`-embedding {lean}`ι : rayClassField 𝔪 →ₐ[L] SeparableClosure K` restricts to an
+{lean}`L`-algebra isomorphism {lean}`rayClassField 𝔪 ≃ₐ[L] rayClassFieldOver K 𝔪`, for any
+compatible {lean}`L`-algebra structure on {lean}`rayClassFieldOver K 𝔪`. -/
 def rayClassFieldOverEquivOfAlgHom (ι : rayClassField 𝔪 →ₐ[L] SeparableClosure K)
     [Algebra L (rayClassFieldOver K 𝔪)]
     [IsScalarTower L (rayClassFieldOver K 𝔪) (SeparableClosure K)] :
@@ -652,7 +708,8 @@ def rayClassFieldOverEquivOfAlgHom (ι : rayClassField 𝔪 →ₐ[L] SeparableC
       simp [← IntermediateField.algebraMap_apply (rayClassFieldOver K 𝔪),
         ← IsScalarTower.algebraMap_apply L (rayClassFieldOver K 𝔪) (SeparableClosure K)]
 
-/-- In `SeparableClosure K`, `rayClassFieldOverEquivOfAlgHom K 𝔪 ι` acts as `ι`. -/
+/-- In {lean}`SeparableClosure K`, {lean}`rayClassFieldOverEquivOfAlgHom K 𝔪 ι` acts as {lean}`ι`.
+-/
 @[simp]
 theorem coe_rayClassFieldOverEquivOfAlgHom_apply (ι : rayClassField 𝔪 →ₐ[L] SeparableClosure K)
     [Algebra L (rayClassFieldOver K 𝔪)]
@@ -660,37 +717,37 @@ theorem coe_rayClassFieldOverEquivOfAlgHom_apply (ι : rayClassField 𝔪 →ₐ
     (rayClassFieldOverEquivOfAlgHom K 𝔪 ι x : SeparableClosure K) = ι x := by
   simp [rayClassFieldOverEquivOfAlgHom]
 
-/-- `rayClassFieldOver K 𝔪` is `L`-isomorphic to `rayClassField 𝔪`. -/
+/-- {lean}`rayClassFieldOver K 𝔪` is {lean}`L`-isomorphic to {lean}`rayClassField 𝔪`. -/
 theorem nonempty_algEquiv_rayClassFieldOver [Algebra L (rayClassFieldOver K 𝔪)]
     [IsScalarTower L (rayClassFieldOver K 𝔪) (SeparableClosure K)] :
     Nonempty (rayClassField 𝔪 ≃ₐ[L] rayClassFieldOver K 𝔪) :=
   ⟨rayClassFieldOverEquivOfAlgHom K 𝔪 IsSepClosed.lift⟩
 
-/-- `rayClassFieldOver K 𝔪` is an abelian Galois extension of `L`. -/
+/-- {lean}`rayClassFieldOver K 𝔪` is an abelian Galois extension of {lean}`L`. -/
 instance isAbelianGalois_rayClassFieldOver [Algebra L (rayClassFieldOver K 𝔪)]
     [IsScalarTower L (rayClassFieldOver K 𝔪) (SeparableClosure K)] :
     IsAbelianGalois L (rayClassFieldOver K 𝔪) :=
   IsAbelianGalois.of_algHom (rayClassFieldOverEquivOfAlgHom K 𝔪 IsSepClosed.lift).symm.toAlgHom
 
-/-- `rayClassFieldOver K 𝔪` is a number field. -/
+/-- {lean}`rayClassFieldOver K 𝔪` is a number field. -/
 instance numberField_rayClassFieldOver : NumberField (rayClassFieldOver K 𝔪) :=
   have : NumberField (IntermediateField.normalClosure L (rayClassField 𝔪) (SeparableClosure K)) :=
     .of_module_finite L _
   .of_ringEquiv _ _ (IntermediateField.restrictScalarsAlgEquiv K _).symm.toRingEquiv
 
-/-- `rayClassFieldOver K 𝔪` is finite-dimensional over `K`. -/
+/-- {lean}`rayClassFieldOver K 𝔪` is finite-dimensional over {lean}`K`. -/
 instance finiteDimensional_rayClassFieldOver :
     FiniteDimensional K (rayClassFieldOver K 𝔪) := by
   have := (algebraMap K L).charZero
   exact Module.Finite.of_restrictScalars_finite ℚ K (rayClassFieldOver K 𝔪)
 
-/-- `rayClassFieldOver K 𝔪` is the fraction field of its ring of integers. Instance search does
-not find this within its heartbeat budget, so it is stated directly. -/
+/-- {lean}`rayClassFieldOver K 𝔪` is the fraction field of its ring of integers. Instance search
+does not find this within its heartbeat budget, so it is stated directly. -/
 instance isFractionRing_rayClassFieldOver :
     IsFractionRing (𝓞 (rayClassFieldOver K 𝔪)) (rayClassFieldOver K 𝔪) :=
   NumberField.RingOfIntegers.instIsFractionRingOfIsAlgebraicRat
 
-/-- **The norm group of `rayClassFieldOver K 𝔪` over `L` is `raySubgroup 𝔪`.** -/
+/-- *The norm group of {lean}`rayClassFieldOver K 𝔪` over {lean}`L` is {lean}`raySubgroup 𝔪`.* -/
 @[simp]
 theorem range_ideleClassNormMap_rayClassFieldOver
     [Algebra L (rayClassFieldOver K 𝔪)]
@@ -702,7 +759,8 @@ theorem range_ideleClassNormMap_rayClassFieldOver
     (rayClassFieldOverEquivOfAlgHom K 𝔪 IsSepClosed.lift).symm).trans
     (range_ideleClassNormMap_rayClassField 𝔪)
 
-/-- A modulus `𝔪` of `L` is admissible for `rayClassFieldOver K 𝔪 / L`. -/
+/-- A modulus {lean}`𝔪` of {lean}`L` is admissible for {lean}`rayClassFieldOver K 𝔪` over {lean}`L`.
+-/
 @[simp]
 theorem isAdmissibleModulus_rayClassFieldOver
     [Algebra L (rayClassFieldOver K 𝔪)]
@@ -710,7 +768,8 @@ theorem isAdmissibleModulus_rayClassFieldOver
     IsAdmissibleModulus L (rayClassFieldOver K 𝔪) 𝔪 :=
   isAdmissibleModulus_iff.2 (range_ideleClassNormMap_rayClassFieldOver K 𝔪).ge
 
-/-- **The degree of `rayClassFieldOver K 𝔪` over `L` is the order of `RayClassGroup 𝔪`.** -/
+/-- *The degree of {lean}`rayClassFieldOver K 𝔪` over {lean}`L` is the order of
+{lean}`RayClassGroup 𝔪`.* -/
 @[simp]
 theorem finrank_rayClassFieldOver
     [Algebra L (rayClassFieldOver K 𝔪)]
@@ -719,8 +778,8 @@ theorem finrank_rayClassFieldOver
   (rayClassFieldOverEquivOfAlgHom K 𝔪 IsSepClosed.lift).symm.toLinearEquiv.finrank_eq.trans
     (finrank_rayClassField 𝔪)
 
-/-- An `L`-algebra isomorphism `e : SeparableClosure K ≃ₐ[L] SeparableClosure L` identifies
-`rayClassFieldOver K 𝔪` with `(rayClassField 𝔪).map e.symm.toAlgHom`. -/
+/-- An {lean}`L`-algebra isomorphism {lean}`e : SeparableClosure K ≃ₐ[L] SeparableClosure L`
+identifies {lean}`rayClassFieldOver K 𝔪` with {lean}`(rayClassField 𝔪).map e.symm.toAlgHom`. -/
 private theorem rayClassFieldOver_eq_map
     (e : SeparableClosure K ≃ₐ[L] SeparableClosure L) :
     rayClassFieldOver K 𝔪 = ((rayClassField 𝔪).map e.symm.toAlgHom).restrictScalars K := by
@@ -747,9 +806,9 @@ private theorem rayClassFieldOver_le_restrictScalars_iff
     fun h ↦ (IntermediateField.map_mono e.symm.toAlgHom h).trans_eq
       (IntermediateField.map_symm_map e F)⟩
 
-/-- **Universal property of `rayClassFieldOver K 𝔪`**: for a finite abelian extension `M/L` and any
-`L`-embedding `ι : M →ₐ[L] SeparableClosure K`, `𝔪` is admissible for `M/L` if and only if the
-image of `ι` lies in `rayClassFieldOver K 𝔪`. -/
+/-- *Universal property of {lean}`rayClassFieldOver K 𝔪`*: for a finite abelian extension $`M/L` and
+any {lean}`L`-embedding {lean}`ι : M →ₐ[L] SeparableClosure K`, {lean}`𝔪` is admissible for $`M/L`
+if and only if the image of {lean}`ι` lies in {lean}`rayClassFieldOver K 𝔪`. -/
 theorem isAdmissibleModulus_iff_le_rayClassFieldOver
     {M : Type} [Field M] [NumberField M] [Algebra L M] [IsAbelianGalois L M]
     (ι : M →ₐ[L] SeparableClosure K) :
@@ -760,9 +819,9 @@ theorem isAdmissibleModulus_iff_le_rayClassFieldOver
   rw [isAdmissibleModulus_iff_le_rayClassField 𝔪 (e.toAlgHom.comp ι), hrange,
     restrictScalars_le_rayClassFieldOver_iff K 𝔪 _ e]
 
-/-- **Norm-group characterization of `rayClassFieldOver K 𝔪`**: a finite abelian extension `M/L`
-embedded in `SeparableClosure K` by `ι` has image `rayClassFieldOver K 𝔪` if and only if its
-idele-class norm group over `L` is `raySubgroup 𝔪`. -/
+/-- *Norm-group characterization of {lean}`rayClassFieldOver K 𝔪`*: a finite abelian extension
+$`M/L` embedded in {lean}`SeparableClosure K` by {lean}`ι` has image {lean}`rayClassFieldOver K 𝔪`
+if and only if its idele-class norm group over {lean}`L` is {lean}`raySubgroup 𝔪`. -/
 theorem fieldRange_eq_rayClassFieldOver_iff
     {M : Type} [Field M] [NumberField M] [Algebra L M] [IsAbelianGalois L M]
     (ι : M →ₐ[L] SeparableClosure K) :
@@ -777,7 +836,7 @@ theorem fieldRange_eq_rayClassFieldOver_iff
     rayClassFieldOver_le_restrictScalars_iff K 𝔪 _ e]
 
 variable {K 𝔪} in
-/-- **Inclusions of relative ray class fields are inclusions of ray subgroups, reversed.** -/
+/-- *Inclusions of relative ray class fields are inclusions of ray subgroups, reversed.* -/
 theorem rayClassFieldOver_le_rayClassFieldOver_iff {𝔫 : Modulus L} :
     rayClassFieldOver K 𝔪 ≤ rayClassFieldOver K 𝔫 ↔ raySubgroup 𝔫 ≤ raySubgroup 𝔪 := by
   have := TauCeti.isSepClosure_tower_top K L (SeparableClosure K)
@@ -786,14 +845,14 @@ theorem rayClassFieldOver_le_rayClassFieldOver_iff {𝔫 : Modulus L} :
     IntermediateField.map_map_symm e (rayClassField 𝔪), rayClassField_le_rayClassField_iff]
 
 variable {K 𝔪} in
-/-- **Relative ray class fields grow with the modulus**: if `𝔪 ∣ 𝔫`, then
-`rayClassFieldOver K 𝔪 ≤ rayClassFieldOver K 𝔫`. -/
+/-- *Relative ray class fields grow with the modulus*: if $`\mathfrak{m} \mid \mathfrak{n}`, then
+{lean}`rayClassFieldOver K 𝔪 ≤ rayClassFieldOver K 𝔫`. -/
 theorem rayClassFieldOver_mono {𝔫 : Modulus L} (h : 𝔪 ∣ 𝔫) :
     rayClassFieldOver K 𝔪 ≤ rayClassFieldOver K 𝔫 :=
   rayClassFieldOver_le_rayClassFieldOver_iff.2 (raySubgroup_antitone h)
 
-/-- Every prime `w` of `rayClassFieldOver K 𝔪` lying over a prime of `𝓞 L` outside `𝔪.support` is
-unramified over `𝓞 L`. -/
+/-- Every prime {lean}`w` of {lean}`rayClassFieldOver K 𝔪` lying over a prime of {lean}`𝓞 L` outside
+{lean}`𝔪.support` is unramified over {lean}`𝓞 L`. -/
 theorem isUnramifiedAt_rayClassFieldOver_tower_top_of_notMem_support
     [Algebra L (rayClassFieldOver K 𝔪)]
     [IsScalarTower L (rayClassFieldOver K 𝔪) (SeparableClosure K)]
@@ -802,8 +861,9 @@ theorem isUnramifiedAt_rayClassFieldOver_tower_top_of_notMem_support
     Algebra.IsUnramifiedAt (𝓞 L) w.asIdeal :=
   (isAdmissibleModulus_rayClassFieldOver K 𝔪).isUnramifiedAt_of_notMem_support hw w
 
-/-- If `w` is a prime of `rayClassFieldOver K 𝔪` whose restriction `w.under (𝓞 L)` avoids
-`𝔪.support` and is unramified over `𝓞 K`, then `w` is unramified over `𝓞 K`. -/
+/-- If {lean}`w` is a prime of {lean}`rayClassFieldOver K 𝔪` whose restriction {lean}`w.under (𝓞 L)`
+avoids {lean}`𝔪.support` and is unramified over {lean}`𝓞 K`, then {lean}`w` is unramified over
+{lean}`𝓞 K`. -/
 theorem isUnramifiedAt_rayClassFieldOver_of_notMem_support_of_isUnramifiedAt
     [Algebra L (rayClassFieldOver K 𝔪)]
     [IsScalarTower L (rayClassFieldOver K 𝔪) (SeparableClosure K)]
@@ -821,9 +881,9 @@ theorem isUnramifiedAt_rayClassFieldOver_of_notMem_support_of_isUnramifiedAt
     isUnramifiedAt_rayClassFieldOver_tower_top_of_notMem_support K 𝔪 hw
   exact Algebra.IsUnramifiedAt.comp (w.under (𝓞 L)).asIdeal w.asIdeal
 
-/-- For `L/K` Galois and `σ ∈ Gal(Kˢ/K)`, the image of `rayClassFieldOver K 𝔪` under `σ` carries a
-compatible `L`-algebra structure and is isomorphic to `rayClassField 𝔪` compatibly with `σ`'s
-restriction to `L`. -/
+/-- For $`L/K` Galois and $`\sigma \in \operatorname{Gal}(K^s/K)`, the image of
+{lean}`rayClassFieldOver K 𝔪` under {lean}`σ` carries a compatible {lean}`L`-algebra structure and
+is isomorphic to {lean}`rayClassField 𝔪` compatibly with {lean}`σ`'s restriction to {lean}`L`. -/
 private theorem exists_ringEquiv_map_rayClassFieldOver [IsGalois K L]
     (σ : Gal(SeparableClosure K/K)) :
     ∃ (_ : Algebra L ((rayClassFieldOver K 𝔪).map
@@ -870,9 +930,9 @@ private theorem exists_ringEquiv_map_rayClassFieldOver [IsGalois K L]
           (IntermediateField.algebraMap_apply H _)
   simpa [g] using hEq
 
-/-- If `L/K` is Galois and `𝔪` remains admissible for every finite abelian extension `M/L` linked
-to `rayClassField 𝔪 / L` by a `K`-algebra automorphism of `L`, then `rayClassFieldOver K 𝔪` is
-Galois over `K`. -/
+/-- If $`L/K` is Galois and {lean}`𝔪` remains admissible for every finite abelian extension $`M/L`
+linked to {lean}`rayClassField 𝔪` over {lean}`L` by a {lean}`K`-algebra automorphism of {lean}`L`,
+then {lean}`rayClassFieldOver K 𝔪` is Galois over {lean}`K`. -/
 theorem isGalois_rayClassFieldOver_of_forall_isAdmissibleModulus [IsGalois K L]
     (hadm : ∀ {M : Type} [Field M] [NumberField M] [Algebra L M] [IsAbelianGalois L M]
       (f : Gal(L/K)) (g : rayClassField 𝔪 ≃+* M),

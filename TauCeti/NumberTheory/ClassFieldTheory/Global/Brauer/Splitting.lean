@@ -8,30 +8,33 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.CentralSimple.BaseChange
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.LocalInvariant
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.Brauer.Period
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting Brauer classes over number fields
 
-Let `L/K` be an extension of number fields. By the Hasse principle, a Brauer class of `K` splits
-over `L` exactly when all local invariants of its image over `L` vanish. The invariant at a finite
-place of `L` is the local degree times the invariant at the place of `K` below it. At a real place
-of `L`, the invariant is zero exactly when the invariant at the place of `K` below it is zero. This
-gives a criterion in terms of the local invariants over `K`.
+Let $`L/K` be an extension of number fields. By the Hasse principle, a Brauer class of $`K` splits
+over $`L` exactly when all local invariants of its image over $`L` vanish. The invariant at a finite
+place of $`L` is the local degree times the invariant at the place of $`K` below it. At a real place
+of $`L`, the invariant is zero exactly when the invariant at the place of $`K` below it is zero.
+This gives a criterion in terms of the local invariants over $`K`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.brBaseChange_eq_zero_iff_local`: the splitting criterion for a Brauer
-  class.
-* `TauCeti.ClassFieldTheory.isSplittingField_iff_local`: the splitting criterion for a central
-  simple algebra.
-* `TauCeti.ClassFieldTheory.brBaseChange_eq_zero_of_dvd_finrank_adicCompletion`: an extension splits
-  a Brauer class killed by `n` if its local degrees above the support of the class are multiples
-  of `n` and the archimedean invariants over the extension vanish.
+* {forward}`TauCeti.ClassFieldTheory.brBaseChange_eq_zero_iff_local`: the splitting criterion for a
+  Brauer class.
+* {forward}`TauCeti.ClassFieldTheory.isSplittingField_iff_local`: the splitting criterion for a
+  central simple algebra.
+* {forward}`TauCeti.ClassFieldTheory.brBaseChange_eq_zero_of_dvd_finrank_adicCompletion`: an
+  extension splits a Brauer class killed by $`n` if its local degrees above the support of the class
+  are multiples of $`n` and the archimedean invariants over the extension vanish.
 
 ## References
 
-* M. Kneser, *Lectures on Galois Cohomology of Classical Groups*, §5.4.
-* J. S. Milne, *Class Field Theory*, version 4.03 (2020),
+* M. Kneser, _Lectures on Galois Cohomology of Classical Groups_, §5.4.
+* J. S. Milne, _Class Field Theory_, version 4.03 (2020),
   Chapter VIII, Theorem 4.2, and Chapter VII, Theorem 7.1.
 -/
 
@@ -42,9 +45,9 @@ open scoped AdicCompletionExtension
 
 namespace TauCeti.ClassFieldTheory
 
-/-- For an extension `L/K` of number fields, a Brauer class splits over `L` if and only if
+/-- For an extension $`L/K` of number fields, a Brauer class splits over {lean}`L` if and only if
 its finite invariants are killed by the local degrees and its invariants below real places of
-`L` vanish. -/
+{lean}`L` vanish. -/
 theorem brBaseChange_eq_zero_iff_local (K L : Type) [Field K] [NumberField K]
     [Field L] [NumberField L] [Algebra K L] (b : Br K) :
     brBaseChange K L b = 0 ↔
@@ -61,9 +64,10 @@ theorem brBaseChange_eq_zero_iff_local (K L : Type) [Field K] [NumberField K]
     · simp only [infiniteInvAt_eq_zero_of_isComplex L w hw, true_iff]
       exact fun h ↦ absurd h (InfinitePlace.not_isReal_iff_isComplex.2 hw)
 
-/-- **The local splitting criterion for a central simple algebra.** An extension `L/K` of number
-fields splits a central simple algebra `C` over `K` if and only if its local degrees kill the finite
-invariants of `C`, and the invariants of `C` below the real places of `L` vanish. -/
+/-- *The local splitting criterion for a central simple algebra.* An extension $`L/K` of number
+fields splits a central simple algebra {lean}`C` over {lean}`K` if and only if its local degrees
+kill the finite invariants of {lean}`C`, and the invariants of {lean}`C` below the real places of
+{lean}`L` vanish. -/
 theorem isSplittingField_iff_local (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L]
     [Algebra K L] (C : CSA.{0, 0} K) :
     Algebra.IsSplittingField K C L ↔
@@ -74,8 +78,8 @@ theorem isSplittingField_iff_local (K L : Type) [Field K] [NumberField K] [Field
         (brauerGroupEquivBr K (.ofMul (BrauerGroup.mk C))) = 0) := by
   rw [← brBaseChange_brauerGroupEquivBr_mk_eq_zero_iff, brBaseChange_eq_zero_iff_local]
 
-/-- An extension splits a class killed by `n` if its local degrees above the finite support
-are multiples of `n` and the extended class has trivial archimedean invariants. -/
+/-- An extension splits a class killed by {lean}`n` if its local degrees above the finite support
+are multiples of {lean}`n` and the extended class has trivial archimedean invariants. -/
 theorem brBaseChange_eq_zero_of_dvd_finrank_adicCompletion (K L : Type) [Field K] [NumberField K]
     [Field L] [NumberField L] [Algebra K L] {n : ℕ} {x : Br K} (hx : n • x = 0)
     (hloc : ∀ w : HeightOneSpectrum (𝓞 L), w.under (𝓞 K) ∈ brauerSupport K x →

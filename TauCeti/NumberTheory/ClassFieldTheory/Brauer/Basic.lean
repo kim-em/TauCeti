@@ -12,83 +12,113 @@ public import TauCeti.FieldTheory.GaloisCohomology.Inflation
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.DegreeTwoDescent
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.GroupCohomologyIso.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brauer group as continuous cohomology, and its finite layers
 
-For a field `F` with absolute Galois group `G_F = Field.absoluteGaloisGroup F`, this file defines
-the coefficient object `unitsRep F` of the units `(Fˢ)ˣ` of a separable closure, written
-additively, and the **Brauer group**
+For a field $`F` with absolute Galois group $`G_F` = {name}`Field.absoluteGaloisGroup` $`F`, this
+file defines the coefficient object {forward (full := TauCeti.ClassFieldTheory.unitsRep)}`unitsRep`
+$`F` of the units $`(F^s)^x` of a separable closure, written additively, and the *Brauer group*
 
-`Br F = H²(G_F, (Fˢ)ˣ)`
+$`\operatorname{Br} F = H^2(G_F, (F^s)^x)`
 
-on Mathlib's continuous cohomology `continuousCohomology`, the carrier on which the local
-invariant is to be defined. The group `G_F` acts on `(Fˢ)ˣ` through the restriction isomorphism
-`TauCeti.absoluteGaloisGroupRestrictEquiv : G_F ≃ₜ* Gal(Fˢ/F)`, exactly as for the roots of unity
-`TauCeti.ClassFieldTheory.muNRep`, and `unitsRepH2Equiv` identifies `Br F` with the explicit
-`H²(Gal(Fˢ/F), (Fˢ)ˣ)` of `TauCeti.UnitsCoeff F`, the group whose `n`-torsion is described by
-`TauCeti.h2KummerToUnits_range`.
+on Mathlib's continuous cohomology {name}`continuousCohomology`, the carrier on which the local
+invariant is to be defined. The group $`G_F` acts on $`(F^s)^x` through the restriction isomorphism
+{name}`TauCeti.absoluteGaloisGroupRestrictEquiv`, a continuous multiplicative isomorphism
+$`G_F \simeq_{t*} \operatorname{Gal}(F^s/F)`, exactly as for the roots of unity
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.MuNRep")}`TauCeti.ClassFieldTheory.muNRep`,
+and {forward (full := TauCeti.ClassFieldTheory.unitsRepH2Equiv)}`unitsRepH2Equiv` identifies
+$`\operatorname{Br} F` with the explicit $`H^2(\operatorname{Gal}(F^s/F), (F^s)^x)` of
+{name}`TauCeti.UnitsCoeff` $`F`, the group whose $`n`-torsion is described by
+{name (scope := "TauCeti.FieldTheory.GaloisCohomology.BrauerTorsion")}`TauCeti.h2KummerToUnits_range`.
 
-The Brauer group is the union of its finite layers. For an open normal subgroup `U` of
-`Gal(Fˢ/F)`, `brLevelInfl U` is inflation `H²(Gal(Fˢ/F) ⧸ U, ((Fˢ)ˣ)^U) → Br F`. Every Brauer
-class is inflated from some level (`exists_brLevelInfl_eq`), and, by Hilbert 90 for `U`, each
-inflation is injective (`brLevelInfl_injective`). For a finite normal extension `L/K` embedded in
-`Kˢ` by `σ`, the level of `Gal(Kˢ/σ(L))` is identified with Mathlib's group cohomology
-`H²(Gal(L/K), Lˣ)` of the relative Brauer group (`relBrLevelEquiv`), which gives the injection
-`relBrInfl K L σ : H²(Gal(L/K), Lˣ) → Br K`; every Brauer class comes from a finite Galois
-subextension of `Kˢ` (`exists_relBrInfl_eq`), and these inflations are compatible with towers
-`K ⊆ L ⊆ M` (`relBrInfl_map`). A class inflated from a finite normal `E/K` is inflated from
-another one `L/K` exactly when its restriction to `L` vanishes, the restriction being computed in
-any finite normal `M/K` in `Kˢ` containing both (`relBrInfl_mem_range_relBrInfl_iff`). This
-finite-layer description is what an invariant defined on the finite layers, such as the
-unramified invariant `TauCeti.ClassFieldTheory.unramifiedInv` on `H²(Gal(L/K), Lˣ)`, has to be
-carried along to reach `Br K`.
+The Brauer group is the union of its finite layers. For an open normal subgroup $`U` of
+$`\operatorname{Gal}(F^s/F)`, {forward (full := TauCeti.ClassFieldTheory.brLevelInfl)}`brLevelInfl`
+$`U` is inflation $`H^2(\operatorname{Gal}(F^s/F) / U, ((F^s)^x)^U) \to \operatorname{Br} F`. Every
+Brauer class is inflated from some level
+({forward (full := TauCeti.ClassFieldTheory.exists_brLevelInfl_eq)}`exists_brLevelInfl_eq`), and, by
+Hilbert 90 for $`U`, each inflation is injective
+({forward (full := TauCeti.ClassFieldTheory.brLevelInfl_injective)}`brLevelInfl_injective`). For a
+finite normal extension $`L/K` embedded in $`K^s` by $`\sigma`, the level of
+$`\operatorname{Gal}(K^s/\sigma(L))` is identified with Mathlib's group cohomology
+$`H^2(\operatorname{Gal}(L/K), L^x)` of the relative Brauer group
+({forward (full := TauCeti.ClassFieldTheory.relBrLevelEquiv)}`relBrLevelEquiv`), which gives the
+injection
+$`\operatorname{relBrInfl}(K, L, \sigma) : H^2(\operatorname{Gal}(L/K), L^x) \to \operatorname{Br} K`;
+every Brauer class comes from a finite Galois subextension of $`K^s`
+({forward (full := TauCeti.ClassFieldTheory.exists_relBrInfl_eq)}`exists_relBrInfl_eq`), and these
+inflations are compatible with towers $`K \subseteq L \subseteq M`
+({forward (full := TauCeti.ClassFieldTheory.relBrInfl_map)}`relBrInfl_map`). A class inflated from a
+finite normal $`E/K` is inflated from another one $`L/K` exactly when its restriction to $`L`
+vanishes, the restriction being computed in any finite normal $`M/K` in $`K^s` containing both
+({forward (full := TauCeti.ClassFieldTheory.relBrInfl_mem_range_relBrInfl_iff)}`relBrInfl_mem_range_relBrInfl_iff`).
+This finite-layer description is what an invariant defined on the finite layers, such as the
+unramified invariant
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Brauer.Unramified")}`TauCeti.ClassFieldTheory.unramifiedInv`
+on $`H^2(\operatorname{Gal}(L/K), L^x)`, has to be carried along to reach $`\operatorname{Br} K`.
 
-`Br F` is the cohomological Brauer group. Its comparison with the Brauer group `BrauerGroup F` of
-central simple algebras is not made here.
+$`\operatorname{Br} F` is the cohomological Brauer group. Its comparison with the Brauer group
+{name (scope := "Mathlib.Algebra.BrauerGroup.Defs")}`BrauerGroup` $`F` of central simple algebras is
+not made here.
 
 ## Implementation notes
 
-`relBrLevelEquiv` compares with Mathlib's `groupCohomology`, whose comparison with the explicit
-model, `TauCeti.ContCohomology.explicitH2IsoGroupCohomology`, asks for the group and the module in
-`Type`; the fields `K` and `L` of the relative statements therefore live in `Type`, as do those of
-`TauCeti.ClassFieldTheory.unramifiedInv`. The level `TauCeti.galoisOpenNormalSubgroup K L σ` has
-underlying subgroup the fixing subgroup of `σ(L)` by definition, which is what lets
-`relBrLevelEquiv` pass between the two descriptions of the same quotient and invariants.
+{forward (full := TauCeti.ClassFieldTheory.relBrLevelEquiv)}`relBrLevelEquiv` compares with
+Mathlib's {name}`groupCohomology`, whose comparison with the explicit model,
+{name}`TauCeti.ContCohomology.explicitH2IsoGroupCohomology`, asks for the group and the module in
+{lean}`Type`; the fields $`K` and $`L` of the relative statements therefore live in {lean}`Type`, as
+do those of
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Brauer.Unramified")}`TauCeti.ClassFieldTheory.unramifiedInv`.
+The level $`\operatorname{galoisOpenNormalSubgroup}(K, L, \sigma)` has underlying subgroup the
+fixing subgroup of $`\sigma(L)` by definition, which is what lets
+{forward (full := TauCeti.ClassFieldTheory.relBrLevelEquiv)}`relBrLevelEquiv` pass between the two
+descriptions of the same quotient and invariants.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.unitsRep F`: the units `(Fˢ)ˣ` as a coefficient object for `G_F`.
-* `TauCeti.ClassFieldTheory.Br F`: the Brauer group `H²(G_F, (Fˢ)ˣ)`.
-* `TauCeti.ClassFieldTheory.unitsRepH2Equiv`: `H²(Gal(Fˢ/F), (Fˢ)ˣ) ≃+ Br F`.
-* `TauCeti.ClassFieldTheory.subsingleton_Br_of_isSepClosed`: the Brauer group of a separably
-  closed field is trivial.
-* `TauCeti.ClassFieldTheory.brLevelInfl`: inflation from the level of an open normal subgroup.
-* `TauCeti.ClassFieldTheory.relBrLevelEquiv`: `H²(Gal(L/K), Lˣ)` as the level of the subgroup
-  fixing `σ(L)`.
-* `TauCeti.ClassFieldTheory.relBrInfl`: inflation `H²(Gal(L/K), Lˣ) → Br K`.
-* `TauCeti.ClassFieldTheory.relBrCocycle`: the cocycle on `G_K` obtained from a relative
-  Brauer cocycle, with `relBrInfl_H2π` identifying its class with `relBrInfl`; conversely, a
-  cocycle on `G_K` read off `Gal(L/K)` with values in `σ(Lˣ)` is one of them
-  (`exists_relBrCocycle_eq`).
+* {forward}`TauCeti.ClassFieldTheory.unitsRep` $`F`: the units $`(F^s)^x` as a coefficient object
+  for $`G_F`.
+* {forward}`TauCeti.ClassFieldTheory.Br` $`F`: the Brauer group $`H^2(G_F, (F^s)^x)`.
+* {forward}`TauCeti.ClassFieldTheory.unitsRepH2Equiv`: an additive isomorphism
+  $`H^2(\operatorname{Gal}(F^s/F), (F^s)^x) \simeq_{+} \operatorname{Br} F`.
+* {forward}`TauCeti.ClassFieldTheory.subsingleton_Br_of_isSepClosed`: the Brauer group of a
+  separably closed field is trivial.
+* {forward}`TauCeti.ClassFieldTheory.brLevelInfl`: inflation from the level of an open normal
+  subgroup.
+* {forward}`TauCeti.ClassFieldTheory.relBrLevelEquiv`: $`H^2(\operatorname{Gal}(L/K), L^x)` as the
+  level of the subgroup fixing $`\sigma(L)`.
+* {forward}`TauCeti.ClassFieldTheory.relBrInfl`: inflation
+  $`H^2(\operatorname{Gal}(L/K), L^x) \to \operatorname{Br} K`.
+* {forward}`TauCeti.ClassFieldTheory.relBrCocycle`: the cocycle on $`G_K` obtained from a relative
+  Brauer cocycle, with {forward (full := TauCeti.ClassFieldTheory.relBrInfl_H2π)}`relBrInfl_H2π`
+  identifying its class with {forward (full := TauCeti.ClassFieldTheory.relBrInfl)}`relBrInfl`;
+  conversely, a cocycle on $`G_K` read off $`\operatorname{Gal}(L/K)` with values in $`\sigma(L^x)`
+  is one of them
+  ({forward (full := TauCeti.ClassFieldTheory.exists_relBrCocycle_eq)}`exists_relBrCocycle_eq`).
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.brLevelInfl_injective`, `TauCeti.ClassFieldTheory.relBrInfl_injective`:
-  inflation into the Brauer group is injective.
-* `TauCeti.ClassFieldTheory.exists_brLevelInfl_eq`, `TauCeti.ClassFieldTheory.exists_relBrInfl_eq`:
-  every Brauer class is inflated from a finite layer.
-* `TauCeti.ClassFieldTheory.brLevelInfl_explicitFiniteQuotientTransition2`: inflations from
+* {forward}`TauCeti.ClassFieldTheory.brLevelInfl_injective`,
+  {forward}`TauCeti.ClassFieldTheory.relBrInfl_injective`: inflation into the Brauer group is
+  injective.
+* {forward}`TauCeti.ClassFieldTheory.exists_brLevelInfl_eq`,
+  {forward}`TauCeti.ClassFieldTheory.exists_relBrInfl_eq`: every Brauer class is inflated from a
+  finite layer.
+* {forward}`TauCeti.ClassFieldTheory.brLevelInfl_explicitFiniteQuotientTransition2`: inflations from
   different levels are compatible.
-* `TauCeti.ClassFieldTheory.relBrInfl_map`: inflation from `H²(Gal(L/K), Lˣ)` into `Br K` factors
-  through inflation to `H²(Gal(M/K), Mˣ)` for every finite normal `M ⊇ L`.
-* `TauCeti.ClassFieldTheory.relBrInfl_mem_range_relBrInfl_iff`: a Brauer class split by `E` is
-  split by `L` exactly when its restriction to `L` vanishes.
+* {forward}`TauCeti.ClassFieldTheory.relBrInfl_map`: inflation from
+  $`H^2(\operatorname{Gal}(L/K), L^x)` into $`\operatorname{Br} K` factors through inflation to
+  $`H^2(\operatorname{Gal}(M/K), M^x)` for every finite normal $`M \supseteq L`.
+* {forward}`TauCeti.ClassFieldTheory.relBrInfl_mem_range_relBrInfl_iff`: a Brauer class split by
+  $`E` is split by $`L` exactly when its restriction to $`L` vanishes.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter X, §4 and §5.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (6.3.4).
+* J.-P. Serre, _Local Fields_, Chapter X, §4 and §5.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (6.3.4).
 -/
 
 public section
@@ -103,35 +133,37 @@ universe u
 
 variable (F : Type u) [Field F]
 
-/-! ### The coefficient object `(Fˢ)ˣ` and the Brauer group -/
+/-! ### The coefficient object $`(F^s)^x` and the Brauer group -/
 
-/-- **The units `(Fˢ)ˣ` of a separable closure, written additively, as a coefficient object.**
-An automorphism of the algebraic closure acts through its restriction to the separable closure,
-`TauCeti.absoluteGaloisGroupRestrictEquiv`; `galRepOfModuleEquiv ℤ F (UnitsCoeff F)` identifies
-the underlying module with `TauCeti.UnitsCoeff F`. -/
+/-- *The units $`(F^s)^x` of a separable closure, written additively, as a coefficient object.* An
+automorphism of the algebraic closure acts through its restriction to the separable closure,
+{name}`TauCeti.absoluteGaloisGroupRestrictEquiv`; {lean}`galRepOfModuleEquiv ℤ F (UnitsCoeff F)`
+identifies the underlying module with {lean}`TauCeti.UnitsCoeff F`. -/
 @[expose] def unitsRep : TopRep ℤ (Field.absoluteGaloisGroup F) :=
   galRepOfModule ℤ F (UnitsCoeff F)
 
-/-- `(Fˢ)ˣ` carries the discrete topology. -/
+/-- $`(F^s)^x` carries the discrete topology. -/
 instance : DiscreteTopology (unitsRep F).V :=
   inferInstanceAs (DiscreteTopology (galRepOfModule ℤ F (UnitsCoeff F)).V)
 
-/-- `Fact` instance for `IsSmoothDiscrete ℤ (unitsRep F)`. -/
+/-- {name}`Fact` instance for {lean}`IsSmoothDiscrete ℤ (unitsRep F)`. -/
 instance : Fact (IsSmoothDiscrete ℤ (unitsRep F)) :=
   inferInstanceAs (Fact (IsSmoothDiscrete ℤ (galRepOfModule ℤ F (UnitsCoeff F))))
 
 attribute [local instance] TopRep.distribMulAction in
-/-- The action of `G_F` on `(Fˢ)ˣ` is continuous, `(Fˢ)ˣ` being smooth discrete. -/
+/-- The action of $`G_F` on $`(F^s)^x` is continuous, $`(F^s)^x` being smooth discrete. -/
 instance : ContinuousSMul (Field.absoluteGaloisGroup F) (unitsRep F).V :=
   inferInstanceAs (ContinuousSMul (Field.absoluteGaloisGroup F)
     (galRepOfModule ℤ F (UnitsCoeff F)).V)
 
-/-- **The Brauer group** `Br F = H²(G_F, (Fˢ)ˣ)`, on Mathlib's continuous cohomology. -/
+/-- *The Brauer group* $`\operatorname{Br} F = H^2(G_F, (F^s)^x)`, on Mathlib's continuous
+cohomology. -/
 abbrev Br : Type _ :=
   continuousCohomology 2 (unitsRep F)
 
-/-- **`H²` of `(Fˢ)ˣ` over `Gal(Fˢ/F)` is the Brauer group**: the degree-two comparison
-`galRepOfModuleH2Equiv ℤ F (UnitsCoeff F)` between explicit `H²(Gal(Fˢ/F), (Fˢ)ˣ)` and `Br F`. -/
+/-- *$`H^2` of $`(F^s)^x` over $`\operatorname{Gal}(F^s/F)` is the Brauer group*: the degree-two
+comparison {lean}`galRepOfModuleH2Equiv ℤ F (UnitsCoeff F)` between explicit
+$`H^2(\operatorname{Gal}(F^s/F), (F^s)^x)` and {lean}`Br F`. -/
 def unitsRepH2Equiv : H2 (AbsoluteGaloisGroup F) (UnitsCoeff F) ≃+ Br F :=
   galRepOfModuleH2Equiv ℤ F (UnitsCoeff F)
 
@@ -143,31 +175,32 @@ instance subsingleton_Br_of_isSepClosed [IsSepClosed F] : Subsingleton (Br F) :=
 
 variable {F}
 
-/-- **Inflation from a finite level into the Brauer group**: for an open normal subgroup `U` of
-`Gal(Fˢ/F)`, inflation `H²(Gal(Fˢ/F) ⧸ U, ((Fˢ)ˣ)^U) → H²(Gal(Fˢ/F), (Fˢ)ˣ)` followed by
-`unitsRepH2Equiv`. It is injective (`brLevelInfl_injective`) and every Brauer class lies in the
-image of some level (`exists_brLevelInfl_eq`). -/
+/-- *Inflation from a finite level into the Brauer group*: for an open normal subgroup {lean}`U` of
+$`\operatorname{Gal}(F^s/F)`, inflation
+$`H^2(\operatorname{Gal}(F^s/F) / U, ((F^s)^x)^U) \to H^2(\operatorname{Gal}(F^s/F), (F^s)^x)`
+followed by {name}`unitsRepH2Equiv`. It is injective ({forward}`brLevelInfl_injective`) and every
+Brauer class lies in the image of some level ({forward}`exists_brLevelInfl_eq`). -/
 def brLevelInfl (U : OpenNormalSubgroup (AbsoluteGaloisGroup F)) :
     H2 (AbsoluteGaloisGroup F ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup (UnitsCoeff F))
       →+ Br F :=
   (unitsRepH2Equiv F).toAddMonoidHom.comp (explicitInfl2 _ _ U.toSubgroup)
 
-/-- `brLevelInfl U` is explicit inflation followed by `unitsRepH2Equiv`. -/
+/-- {lean}`brLevelInfl U` is explicit inflation followed by {name}`unitsRepH2Equiv`. -/
 theorem brLevelInfl_apply (U : OpenNormalSubgroup (AbsoluteGaloisGroup F))
     (y : H2 (AbsoluteGaloisGroup F ⧸ U.toSubgroup)
       (FixedPoints.addSubgroup U.toSubgroup (UnitsCoeff F))) :
     brLevelInfl U y = unitsRepH2Equiv F (explicitInfl2 _ (UnitsCoeff F) U.toSubgroup y) :=
   (rfl)
 
-/-- **Inflation from a finite level into the Brauer group is injective**, by Hilbert 90 for the
-open subgroup `U` (`TauCeti.explicitInfl2_unitsCoeff_injective`). -/
+/-- *Inflation from a finite level into the Brauer group is injective*, by Hilbert 90 for the
+open subgroup {lean}`U` ({name}`TauCeti.explicitInfl2_unitsCoeff_injective`). -/
 theorem brLevelInfl_injective (U : OpenNormalSubgroup (AbsoluteGaloisGroup F)) :
     Function.Injective (brLevelInfl U) :=
   (unitsRepH2Equiv F).injective.comp
     (explicitInfl2_unitsCoeff_injective F U.toSubgroup U.isClosed)
 
-/-- **Every Brauer class is inflated from a finite level**, by strict descent of continuous
-`2`-cocycles to a finite quotient (`TauCeti.ContCohomology.exists_explicitInfl2_eq`). -/
+/-- *Every Brauer class is inflated from a finite level*, by strict descent of continuous
+$`2`-cocycles to a finite quotient ({name}`TauCeti.ContCohomology.exists_explicitInfl2_eq`). -/
 theorem exists_brLevelInfl_eq (x : Br F) :
     ∃ (U : OpenNormalSubgroup (AbsoluteGaloisGroup F))
       (y : H2 (AbsoluteGaloisGroup F ⧸ U.toSubgroup)
@@ -176,8 +209,9 @@ theorem exists_brLevelInfl_eq (x : Br F) :
   obtain ⟨U, y, hy⟩ := exists_explicitInfl2_eq ((unitsRepH2Equiv F).symm x)
   exact ⟨U, y, by rw [brLevelInfl_apply, hy, AddEquiv.apply_symm_apply]⟩
 
-/-- **Inflations from different levels are compatible**: for open normal subgroups `V ≤ U`,
-inflating from the `U`-level through the `V`-level is inflating from the `U`-level directly. -/
+/-- *Inflations from different levels are compatible*: for open normal subgroups $`V \le U`,
+inflating from the {lean}`U`-level through the {lean}`V`-level is inflating from the {lean}`U`-level
+directly. -/
 theorem brLevelInfl_explicitFiniteQuotientTransition2
     {U V : OpenNormalSubgroup (AbsoluteGaloisGroup F)} (hVU : V ≤ U)
     (y : H2 (AbsoluteGaloisGroup F ⧸ U.toSubgroup)
@@ -193,11 +227,12 @@ section Relative
 variable (K : Type) [Field K] (L : Type) [Field L] [Algebra K L] [FiniteDimensional K L]
   [Normal K L] (σ : L →ₐ[K] SeparableClosure K)
 
-/-- **The relative Brauer group `H²(Gal(L/K), Lˣ)` is the level of `Gal(Kˢ/σ(L))`**: Mathlib's
-group cohomology of `Lˣ` is carried by `quotientFixingSubgroupFieldRangeEquiv` and
-`TauCeti.embeddedUnitsEquivInvariants` to that of `((Kˢ)ˣ)^U` over `Gal(Kˢ/K) ⧸ U`, for
-`U = galoisOpenNormalSubgroup K L σ`, which is the explicit `H²` of this discrete finite level by
-`TauCeti.ContCohomology.explicitH2IsoGroupCohomology`. -/
+/-- *The relative Brauer group $`H^2(\operatorname{Gal}(L/K), L^x)` is the level of
+$`\operatorname{Gal}(K^s/\sigma(L))`*: Mathlib's group cohomology of $`L^x` is carried by
+{name}`quotientFixingSubgroupFieldRangeEquiv` and {name}`TauCeti.embeddedUnitsEquivInvariants` to
+that of $`((K^s)^x)^U` over $`\operatorname{Gal}(K^s/K) / U`, for
+$`U = \operatorname{galoisOpenNormalSubgroup}(K, L, \sigma)`, which is the explicit $`H^2` of this
+discrete finite level by {name}`TauCeti.ContCohomology.explicitH2IsoGroupCohomology`. -/
 def relBrLevelEquiv :
     groupCohomology (Rep.ofMulDistribMulAction Gal(L/K) Lˣ) 2 ≃+
       H2 (AbsoluteGaloisGroup K ⧸ (galoisOpenNormalSubgroup K L σ).toSubgroup)
@@ -218,22 +253,26 @@ def relBrLevelEquiv :
     (explicitH2IsoGroupCohomology
       (AbsoluteGaloisGroup K ⧸ (galoisOpenNormalSubgroup K L σ).toSubgroup) _).symm
 
-/-- **Inflation from the relative Brauer group** `H²(Gal(L/K), Lˣ) → Br K` of a finite normal
-extension `L/K` embedded in `Kˢ` by `σ`: the identification `relBrLevelEquiv` of
-`H²(Gal(L/K), Lˣ)` with the level of `Gal(Kˢ/σ(L))`, followed by `brLevelInfl`. -/
+/-- *Inflation from the relative Brauer group*
+$`H^2(\operatorname{Gal}(L/K), L^x) \to \operatorname{Br} K` of a finite normal extension $`L/K`
+embedded in $`K^s` by {lean}`σ`: the identification {name}`relBrLevelEquiv` of
+$`H^2(\operatorname{Gal}(L/K), L^x)` with the level of $`\operatorname{Gal}(K^s/\sigma(L))`,
+followed by {name}`brLevelInfl`. -/
 def relBrInfl : groupCohomology (Rep.ofMulDistribMulAction Gal(L/K) Lˣ) 2 →+ Br K :=
   (brLevelInfl (galoisOpenNormalSubgroup K L σ)).comp (relBrLevelEquiv K L σ).toAddMonoidHom
 
-/-- `relBrInfl K L σ` is `brLevelInfl` after the identification `relBrLevelEquiv`. -/
+/-- {lean}`relBrInfl K L σ` is {name}`brLevelInfl` after the identification {name}`relBrLevelEquiv`.
+-/
 theorem relBrInfl_apply (x : groupCohomology (Rep.ofMulDistribMulAction Gal(L/K) Lˣ) 2) :
     relBrInfl K L σ x = brLevelInfl (galoisOpenNormalSubgroup K L σ) (relBrLevelEquiv K L σ x) :=
   (rfl)
 
-/-- **`H²(Gal(L/K), Lˣ)` injects into the Brauer group of `K`.** -/
+/-- *$`H^2(\operatorname{Gal}(L/K), L^x)` injects into the Brauer group of {lean}`K`.* -/
 theorem relBrInfl_injective : Function.Injective (relBrInfl K L σ) :=
   (brLevelInfl_injective _).comp (relBrLevelEquiv K L σ).injective
 
-/-- `relBrInfl K L σ` takes the class corresponding to a level class `y` to its inflation. -/
+/-- {lean}`relBrInfl K L σ` takes the class corresponding to a level class {lean}`y` to its
+inflation. -/
 private theorem relBrInfl_relBrLevelEquiv_symm
     (y : H2 (AbsoluteGaloisGroup K ⧸ (galoisOpenNormalSubgroup K L σ).toSubgroup)
       (FixedPoints.addSubgroup (galoisOpenNormalSubgroup K L σ).toSubgroup (UnitsCoeff K))) :
@@ -242,8 +281,9 @@ private theorem relBrInfl_relBrLevelEquiv_symm
   rw [relBrInfl_apply, AddEquiv.apply_symm_apply]
 
 variable {K} in
-/-- **Every Brauer class splits over a finite Galois subextension of `Kˢ`**: it is inflated from
-`H²(Gal(E/K), Eˣ)` for some intermediate field `E` of `Kˢ/K`, finite and normal over `K`. -/
+/-- *Every Brauer class splits over a finite Galois subextension of $`K^s`*: it is inflated from
+$`H^2(\operatorname{Gal}(E/K), E^x)` for some intermediate field $`E` of $`K^s/K`, finite and normal
+over {lean}`K`. -/
 theorem exists_relBrInfl_eq (x : Br K) :
     ∃ (E : IntermediateField K (SeparableClosure K)) (_ : FiniteDimensional K E) (_ : Normal K E)
       (y : groupCohomology (Rep.ofMulDistribMulAction Gal(E/K) Eˣ) 2),
@@ -252,9 +292,11 @@ theorem exists_relBrInfl_eq (x : Br K) :
   obtain ⟨E, _, _, rfl⟩ := exists_galoisOpenNormalSubgroup_eq U
   exact ⟨E, inferInstance, inferInstance, _, relBrInfl_relBrLevelEquiv_symm K E E.val y⟩
 
-/-- The inflation to `Gal(Kˢ/K) ⧸ Gal(Kˢ/σ(L))` of a `2`-cocycle `c` of `Gal(L/K)` with values in
-`Lˣ`: its value at the classes of `g` and `h` is the image under `σ` of
-`c (σ.restrictNormalHom g, σ.restrictNormalHom h)` (`relBrLevelCocycle_apply`). -/
+/-- The inflation to $`\operatorname{Gal}(K^s/K) / \operatorname{Gal}(K^s/\sigma(L))` of a
+$`2`-cocycle {lean}`c` of $`\operatorname{Gal}(L/K)` with values in $`L^x`: its value at the classes
+of $`g` and $`h` is the image under {lean}`σ` of
+{lean}`fun g h : AbsoluteGaloisGroup K => c (σ.restrictNormalHom g, σ.restrictNormalHom h)`
+({forward}`TauCeti.ClassFieldTheory.relBrLevelCocycle_apply`). -/
 private def relBrLevelCocycle
     (c : groupCohomology.cocycles₂ (Rep.ofMulDistribMulAction Gal(L/K) Lˣ)) :
     Z2 (AbsoluteGaloisGroup K ⧸ (galoisOpenNormalSubgroup K L σ).toSubgroup)
@@ -271,7 +313,7 @@ private def relBrLevelCocycle
           (quotientFixingSubgroupFieldRangeEquiv_mk K L σ g)).trans
         (embeddedUnitsEquivInvariants_restrictNormalHom_smul K L σ g b)⟩) c)
 
-/-- The values of `relBrLevelCocycle K L σ c`. -/
+/-- The values of {lean}`relBrLevelCocycle K L σ c`. -/
 private theorem relBrLevelCocycle_apply
     (c : groupCohomology.cocycles₂ (Rep.ofMulDistribMulAction Gal(L/K) Lˣ))
     (g h : AbsoluteGaloisGroup K) :
@@ -285,13 +327,13 @@ private theorem relBrLevelCocycle_apply
       UnitsCoeff K)) (Prod.ext (quotientFixingSubgroupFieldRangeEquiv_mk K L σ g)
         (quotientFixingSubgroupFieldRangeEquiv_mk K L σ h)))
 
-/-- **The cocycle on `G_K` attached to a relative Brauer cocycle.** If
-`c : Z²(Gal(L/K), Lˣ)`, then `relBrCocycle K L σ c` is the cocycle
+/-- *The cocycle on $`G_K` attached to a relative Brauer cocycle.* If
+$`c : Z^2(\operatorname{Gal}(L/K), L^x)`, then {lean}`relBrCocycle K L σ c` is the cocycle
 
-`(g, h) ↦ σ (c (g|_L, h|_L))`
+$`(g, h) \mapsto \sigma (c (g|_L, h|_L))`
 
 on the absolute Galois group, with multiplicative coefficients written additively. Its class is
-the inflation `relBrInfl K L σ [c]` (`relBrInfl_H2π`). -/
+the inflation {lean}`relBrInfl K L σ` of the class $`[c]` ({forward}`relBrInfl_H2π`). -/
 def relBrCocycle
     (c : groupCohomology.cocycles₂ (Rep.ofMulDistribMulAction Gal(L/K) Lˣ)) :
     Z2 (AbsoluteGaloisGroup K) (UnitsCoeff K) :=
@@ -319,9 +361,11 @@ theorem relBrCocycle_apply
   simpa only [Subgroup.quotientMkContinuousMonoidHom_apply, AddSubgroup.coe_subtype] using
     relBrLevelCocycle_apply K L σ c g h
 
-/-- `relBrLevelEquiv K L σ` sends the class of a cocycle `c` to the class of any cocycle on
-`Gal(Kˢ/K) ⧸ Gal(Kˢ/σ(L))` whose value at the classes of `g` and `h` is the image under `σ` of
-`c (σ.restrictNormalHom g, σ.restrictNormalHom h)`, such as `relBrLevelCocycle K L σ c`. -/
+/-- {lean}`relBrLevelEquiv K L σ` sends the class of a cocycle {lean}`c` to the class of any cocycle
+on $`\operatorname{Gal}(K^s/K) / \operatorname{Gal}(K^s/\sigma(L))` whose value at the classes of
+$`g` and $`h` is the image under {lean}`σ` of
+{lean}`fun g h : AbsoluteGaloisGroup K => c (σ.restrictNormalHom g, σ.restrictNormalHom h)`, such as
+{lean}`relBrLevelCocycle K L σ c`. -/
 private theorem relBrLevelEquiv_H2π
     (c : groupCohomology.cocycles₂ (Rep.ofMulDistribMulAction Gal(L/K) Lˣ))
     (z : Z2 (AbsoluteGaloisGroup K ⧸ (galoisOpenNormalSubgroup K L σ).toSubgroup)
@@ -341,8 +385,8 @@ private theorem relBrLevelEquiv_H2π
       (quotientFixingSubgroupFieldRangeEquiv_mk K L σ h))).trans <| (hz g h).symm.trans <|
         congrArg Subtype.val (congrFun (Z2AddEquivCocycles₂_coe _ _ z).symm ((g : _), (h : _))))
 
-/-- **Relative inflation on cocycle classes.** The image under `relBrInfl` of the class of a
-relative cocycle `c` is the Brauer class represented by `relBrCocycle K L σ c`. -/
+/-- *Relative inflation on cocycle classes.* The image under {name}`relBrInfl` of the class of a
+relative cocycle {lean}`c` is the Brauer class represented by {lean}`relBrCocycle K L σ c`. -/
 @[simp]
 theorem relBrInfl_H2π
     (c : groupCohomology.cocycles₂ (Rep.ofMulDistribMulAction Gal(L/K) Lˣ)) :
@@ -353,11 +397,12 @@ theorem relBrInfl_H2π
     brLevelInfl_apply, explicitInfl2_mk]
   rfl
 
-/-- **A cocycle on `G_K` read off `Gal(L/K)` is a relative Brauer cocycle.** If a continuous
-`2`-cocycle `z` on `G_K` with values in `(Kˢ)ˣ` takes at `(g, h)` the value `σ (u (g|_L, h|_L))`
-for some function `u` on `Gal(L/K) × Gal(L/K)` with values in `Lˣ`, then `u` is a `2`-cocycle `c`
-and `z = relBrCocycle K L σ c`, so that the class of `z` is `relBrInfl K L σ [c]`
-(`relBrInfl_H2π`). -/
+/-- *A cocycle on $`G_K` read off $`\operatorname{Gal}(L/K)` is a relative Brauer cocycle.* If a
+continuous $`2`-cocycle {lean}`z` on $`G_K` with values in $`(K^s)^x` takes at $`(g, h)` the value
+$`\sigma (u (g|_L, h|_L))` for some function {lean}`u` on
+$`\operatorname{Gal}(L/K) \times \operatorname{Gal}(L/K)` with values in $`L^x`, then {lean}`u` is a
+$`2`-cocycle $`c` and $`z = \operatorname{relBrCocycle}(K, L, \sigma, c)`, so that the class of
+{lean}`z` is {lean}`relBrInfl K L σ` of the class $`[c]` ({name}`relBrInfl_H2π`). -/
 theorem exists_relBrCocycle_eq (z : Z2 (AbsoluteGaloisGroup K) (UnitsCoeff K))
     (u : Gal(L/K) × Gal(L/K) → Lˣ)
     (hz : ∀ g h : AbsoluteGaloisGroup K, (z.val (g, h) : UnitsCoeff K) =
@@ -398,10 +443,11 @@ section Tower
 variable (M : Type) [Field M] [Algebra K M] [FiniteDimensional K M] [Normal K M] [Algebra L M]
   [IsScalarTower K L M] (τ : M →ₐ[K] SeparableClosure K)
 
-/-- **Inflation into the Brauer group is compatible with towers.** For finite normal extensions
-`K ⊆ L ⊆ M` with `M` embedded in `Kˢ` by `τ`, inflating a class of `H²(Gal(L/K), Lˣ)` to
-`H²(Gal(M/K), Mˣ)` and then into `Br K` is inflating it into `Br K` directly, `L` being embedded
-by the restriction of `τ`. -/
+/-- *Inflation into the Brauer group is compatible with towers.* For finite normal extensions
+$`K \subseteq L \subseteq M` with {lean}`M` embedded in $`K^s` by {lean}`τ`, inflating a class of
+$`H^2(\operatorname{Gal}(L/K), L^x)` to $`H^2(\operatorname{Gal}(M/K), M^x)` and then into
+{lean}`Br K` is inflating it into {lean}`Br K` directly, {lean}`L` being embedded by the restriction
+of {lean}`τ`. -/
 @[simp]
 theorem relBrInfl_map (x : groupCohomology (Rep.ofMulDistribMulAction Gal(L/K) Lˣ) 2) :
     relBrInfl K M τ
@@ -463,10 +509,11 @@ variable (K : Type) [Field K] (E L M : Type) [Field E] [Field L] [Field M] [Alge
   [IsScalarTower K L M] [FiniteDimensional K E] [FiniteDimensional K L] [FiniteDimensional K M]
   [Normal K E] [Normal K L] [Normal K M] (ρ : M →ₐ[K] SeparableClosure K)
 
-/-- **A Brauer class is split by `L` exactly when its restriction to `L` vanishes.** Let `E` and
-`L` be finite normal extensions of `K` inside a finite normal extension `M` embedded in `Kˢ` by
-`ρ`. A class of `Br K` inflated from `y ∈ H²(Gal(E/K), Eˣ)` is inflated from `H²(Gal(L/K), Lˣ)`
-exactly when the base change of `y` to `H²(Gal(M/L), Mˣ)` vanishes. -/
+/-- *A Brauer class is split by {lean}`L` exactly when its restriction to {lean}`L` vanishes.* Let
+{lean}`E` and {lean}`L` be finite normal extensions of {lean}`K` inside a finite normal extension
+{lean}`M` embedded in $`K^s` by {lean}`ρ`. A class of {lean}`Br K` inflated from
+$`y \in H^2(\operatorname{Gal}(E/K), E^x)` is inflated from $`H^2(\operatorname{Gal}(L/K), L^x)`
+exactly when the base change of {lean}`y` to $`H^2(\operatorname{Gal}(M/L), M^x)` vanishes. -/
 theorem relBrInfl_mem_range_relBrInfl_iff
     (y : groupCohomology (Rep.ofMulDistribMulAction Gal(E/K) Eˣ) 2) :
     relBrInfl K E (ρ.comp (IsScalarTower.toAlgHom K E M)) y ∈

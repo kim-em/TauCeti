@@ -14,54 +14,63 @@ import TauCeti.NumberTheory.ClassFieldTheory.Brauer.RootsOfUnity
 import TauCeti.NumberTheory.ClassFieldTheory.Local.HilbertPairing
 import TauCeti.NumberTheory.LocalField.FiniteExtension.Basic
 import TauCeti.NumberTheory.LocalField.PowerSubgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local existence
 
-Let `K` be a nonarchimedean local field and `n` a natural number invertible in `K`. Every
-subgroup of `Kˣ` containing the `n`-th powers is the norm subgroup of a finite abelian extension
-(`exists_abelianLayer_localNormSubgroup_eq_of_powerSubgroup_le`). Since a subgroup of index `n`
-contains the `n`-th powers, this gives **local existence**: for `K` of characteristic zero, in
-particular for a finite extension of `ℚ_p`, every subgroup of finite index of `Kˣ` is the norm
-subgroup of a finite abelian extension (`localAbelianExistence`), and the same holds in every
-characteristic for subgroups of index prime to the residue characteristic
-(`localAbelianExistence_primeToResidueCharacteristic`). Such a subgroup is automatically open,
-because it contains the open subgroup `(Kˣ)ⁿ`; the existence theorems therefore carry no openness
-hypothesis.
+Let $`K` be a nonarchimedean local field and $`n` a natural number invertible in $`K`. Every
+subgroup of $`K^x` containing the $`n`-th powers is the norm subgroup of a finite abelian extension
+({forward (full := TauCeti.ClassFieldTheory.exists_abelianLayer_localNormSubgroup_eq_of_powerSubgroup_le)}`exists_abelianLayer_localNormSubgroup_eq_of_powerSubgroup_le`).
+Since a subgroup of index $`n` contains the $`n`-th powers, this gives *local existence*: for $`K`
+of characteristic zero, in particular for a finite extension of $`\mathbb{Q}_p`, every subgroup of
+finite index of $`K^x` is the norm subgroup of a finite abelian extension
+({forward (full := TauCeti.ClassFieldTheory.localAbelianExistence)}`localAbelianExistence`), and the
+same holds in every characteristic for subgroups of index prime to the residue characteristic
+({forward (full := TauCeti.ClassFieldTheory.localAbelianExistence_primeToResidueCharacteristic)}`localAbelianExistence_primeToResidueCharacteristic`).
+Such a subgroup is automatically open, because it contains the open subgroup $`(K^x)^n`; the
+existence theorems therefore carry no openness hypothesis.
 
-By the upward closure of norm subgroups (`exists_abelianLayer_localNormSubgroup_eq_of_normGroup_le`)
-it suffices to find one finite separable extension whose norm group consists of `n`-th powers.
+By the upward closure of norm subgroups
+({name (full := TauCeti.ClassFieldTheory.exists_abelianLayer_localNormSubgroup_eq_of_normGroup_le)}`exists_abelianLayer_localNormSubgroup_eq_of_normGroup_le`)
+it suffices to find one finite separable extension whose norm group consists of $`n`-th powers.
 
-* **Kummer step.** If `K` contains a primitive `n`-th root of unity, adjoin to `K` an `n`-th root
-  of a representative of each of the finitely many classes of `Kˣ/(Kˣ)ⁿ`. A norm `a` from the
-  resulting field `E` is a norm from each cyclic Kummer extension `K(ⁿ√b)`, so its Hilbert symbol
-  `(a, b)` vanishes for every `b` (`localSymbol_eq_zero_iff_mem_normGroup`); by antisymmetry and
-  the nondegeneracy of the Hilbert pairing (`forall_localSymbol_kummerClass_eq_zero_iff`), `a` is
-  an `n`-th power.
-* **Descent.** In general, run the Kummer step over `K' = K(μₙ)`. The norm from the resulting
-  field to `K` factors through `K'`, and the norm `K'ˣ → Kˣ` carries `n`-th powers to `n`-th
-  powers.
+* *Kummer step.* If $`K` contains a primitive $`n`-th root of unity, adjoin to $`K` an $`n`-th root
+  of a representative of each of the finitely many classes of $`K^x/(K^x)^n`. A norm $`a` from the
+  resulting field $`E` is a norm from each cyclic Kummer extension $`K(\sqrt[n]{b})`, so its Hilbert
+  symbol $`(a, b)` vanishes for every $`b`
+  ({name (full := TauCeti.ClassFieldTheory.localSymbol_eq_zero_iff_mem_normGroup)}`localSymbol_eq_zero_iff_mem_normGroup`);
+  by antisymmetry and the nondegeneracy of the Hilbert pairing
+  ({name (full := TauCeti.ClassFieldTheory.forall_localSymbol_kummerClass_eq_zero_iff)}`forall_localSymbol_kummerClass_eq_zero_iff`),
+  $`a` is an $`n`-th power.
+* *Descent.* In general, run the Kummer step over $`K' = K(\mu_n)`. The norm from the resulting
+  field to $`K` factors through $`K'`, and the norm $`K'^x \to K^x` carries $`n`-th powers to
+  $`n`-th powers.
 
-The proof uses local reciprocity, the Hilbert pairing and the finiteness of `Kˣ/(Kˣ)ⁿ`; it does not
-use Lubin–Tate theory.
+The proof uses local reciprocity, the Hilbert pairing and the finiteness of $`K^x/(K^x)^n`; it does
+not use Lubin–Tate theory.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.exists_abelianLayer_localNormSubgroup_eq_of_powerSubgroup_le`: for `n`
-  invertible in `K`, a subgroup of `Kˣ` containing `(Kˣ)ⁿ` is the norm subgroup of an abelian
+* {forward}`TauCeti.ClassFieldTheory.exists_abelianLayer_localNormSubgroup_eq_of_powerSubgroup_le`:
+  for $`n` invertible in $`K`, a subgroup of $`K^x` containing $`(K^x)^n` is the norm subgroup of an
+  abelian layer.
+* {forward}`TauCeti.ClassFieldTheory.localAbelianExistence`: in characteristic zero, every subgroup
+  of finite index of $`K^x` is the norm subgroup of an abelian layer.
+* {forward}`TauCeti.ClassFieldTheory.localExistence`: its forgetful form.
+* {forward}`TauCeti.ClassFieldTheory.localAbelianExistence_primeToResidueCharacteristic`: every
+  subgroup of finite index prime to the residue characteristic is the norm subgroup of an abelian
   layer.
-* `TauCeti.ClassFieldTheory.localAbelianExistence`: in characteristic zero, every subgroup of
-  finite index of `Kˣ` is the norm subgroup of an abelian layer.
-* `TauCeti.ClassFieldTheory.localExistence`: its forgetful form.
-* `TauCeti.ClassFieldTheory.localAbelianExistence_primeToResidueCharacteristic`: every subgroup of
-  finite index prime to the residue characteristic is the norm subgroup of an abelian layer.
-* `TauCeti.ClassFieldTheory.localExistence_primeToResidueCharacteristic`: its forgetful form.
+* {forward}`TauCeti.ClassFieldTheory.localExistence_primeToResidueCharacteristic`: its forgetful
+  form.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
   §6, the existence theorem through the Hilbert symbol.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §6.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §6.
 -/
 
 public noncomputable section
@@ -73,10 +82,10 @@ open _root_.IntermediateField _root_.ValuativeRel
 variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- **The Kummer step.** If `K` contains a primitive `n`-th root of unity, then inside every
-separably closed field `Ω` over `K` some finite extension of `K` has its norm group inside
-`(Kˣ)ⁿ`: the extension generated by an `n`-th root of a representative of each class of
-`Kˣ/(Kˣ)ⁿ`. -/
+/-- *The Kummer step.* If {lean}`K` contains a primitive {lean}`n`-th root of unity, then inside
+every separably closed field {lean}`Ω` over {lean}`K` some finite extension of {lean}`K` has its
+norm group inside $`(K^x)^n`: the extension generated by an {lean}`n`-th root of a representative of
+each class of $`K^x/(K^x)^n`. -/
 private theorem exists_normGroup_le_powerSubgroup_of_isPrimitiveRoot {n : ℕ} [NeZero n] {ζ : K}
     (hζ : IsPrimitiveRoot ζ n) (Ω : Type) [Field Ω] [Algebra K Ω] [IsSepClosed Ω] :
     ∃ (E : IntermediateField K Ω) (_ : FiniteDimensional K E),
@@ -115,9 +124,10 @@ private theorem exists_normGroup_le_powerSubgroup_of_isPrimitiveRoot {n : ℕ} [
   exact AlgHom.normGroup_le_normGroup
     (inclusion (adjoin_simple_le_iff.2 (subset_adjoin K _ (Set.mem_range_self q)))) ha
 
-/-- **Local existence for subgroups containing the `n`-th powers.** For a nonarchimedean local
-field `K` and `n` invertible in `K`, every subgroup of `Kˣ` containing `(Kˣ)ⁿ` is the norm subgroup
-of a finite abelian extension. No root of unity in `K` is needed. -/
+/-- *Local existence for subgroups containing the {lean}`n`-th powers.* For a nonarchimedean local
+field {lean}`K` and {lean}`n` invertible in {lean}`K`, every subgroup of $`K^x` containing
+$`(K^x)^n` is the norm subgroup of a finite abelian extension. No root of unity in {lean}`K` is
+needed. -/
 theorem exists_abelianLayer_localNormSubgroup_eq_of_powerSubgroup_le {n : ℕ} (hn : (n : K) ≠ 0)
     {N : Subgroup Kˣ} (h : powerSubgroup Kˣ n ≤ N) :
     ∃ W : OpenNormalSubgroup (AbsoluteGaloisGroup K),
@@ -152,27 +162,28 @@ theorem exists_abelianLayer_localNormSubgroup_eq_of_powerSubgroup_le {n : ℕ} (
   rw [Units.val_pow_eq_pow_val, Algebra.coe_normUnits, ← map_pow, ← Units.val_pow_eq_pow_val, hz,
     Algebra.coe_normUnits, Algebra.norm_norm (R := K) (S := K') (A := E), hy]
 
-/-- **Local existence in characteristic zero.** For a nonarchimedean local field `K` of
-characteristic zero, in particular a finite extension of `ℚ_p`, every subgroup of finite index of
-`Kˣ` is the norm subgroup of a finite abelian extension. Such a subgroup is open, as it contains
-the open subgroup of `[Kˣ : N]`-th powers. -/
+/-- *Local existence in characteristic zero.* For a nonarchimedean local field {lean}`K` of
+characteristic zero, in particular a finite extension of $`\mathbb{Q}_p`, every subgroup of finite
+index of $`K^x` is the norm subgroup of a finite abelian extension. Such a subgroup is open, as it
+contains the open subgroup of $`[K^x : N]`-th powers. -/
 theorem localAbelianExistence [CharZero K] (N : Subgroup Kˣ) [N.FiniteIndex] :
     ∃ V : OpenNormalSubgroup (AbsoluteGaloisGroup K),
       V.IsAbelianClassFieldLayer ∧ localNormSubgroup K V = N :=
   exists_abelianLayer_localNormSubgroup_eq_of_powerSubgroup_le
     (Nat.cast_ne_zero.2 Subgroup.FiniteIndex.index_ne_zero) N.powerSubgroup_index_le
 
-/-- **Local existence in characteristic zero, forgetful form.** Some open normal subgroup, not
+/-- *Local existence in characteristic zero, forgetful form.* Some open normal subgroup, not
 necessarily an abelian layer, has the given norm subgroup. By norm limitation, replacing a layer by
 its maximal abelian sublayer does not change its norm subgroup. -/
 theorem localExistence [CharZero K] (N : Subgroup Kˣ) [N.FiniteIndex] :
     ∃ V : OpenNormalSubgroup (AbsoluteGaloisGroup K), localNormSubgroup K V = N :=
   (localAbelianExistence N).imp fun _ h ↦ h.2
 
-/-- **Local existence prime to the residue characteristic.** For a nonarchimedean local field `K`
-with residue field of characteristic `p`, whether `K` itself has characteristic `0` or `p`, every
-subgroup of `Kˣ` of index prime to `p` is the norm subgroup of a finite abelian extension. The
-coprimality forces the index to be finite, as `Nat.Coprime 0 p` fails. -/
+/-- *Local existence prime to the residue characteristic.* For a nonarchimedean local field
+{lean}`K` with residue field of characteristic {lean}`p`, whether {lean}`K` itself has
+characteristic $`0` or {lean}`p`, every subgroup of $`K^x` of index prime to {lean}`p` is the norm
+subgroup of a finite abelian extension. The coprimality forces the index to be finite, as
+{lean}`Nat.Coprime 0 p` fails. -/
 theorem localAbelianExistence_primeToResidueCharacteristic (p : ℕ) [CharP 𝓀[K] p]
     (N : Subgroup Kˣ) (hindex : N.index.Coprime p) :
     ∃ V : OpenNormalSubgroup (AbsoluteGaloisGroup K),
@@ -184,7 +195,7 @@ theorem localAbelianExistence_primeToResidueCharacteristic (p : ℕ) [CharP 𝓀
   exact exists_abelianLayer_localNormSubgroup_eq_of_powerSubgroup_le
     (natCast_ne_zero_of_isUnit hunit) N.powerSubgroup_index_le
 
-/-- **Local existence prime to the residue characteristic, forgetful form.** -/
+/-- *Local existence prime to the residue characteristic, forgetful form.* -/
 theorem localExistence_primeToResidueCharacteristic (p : ℕ) [CharP 𝓀[K] p]
     (N : Subgroup Kˣ) (hindex : N.index.Coprime p) :
     ∃ V : OpenNormalSubgroup (AbsoluteGaloisGroup K), localNormSubgroup K V = N :=

@@ -10,49 +10,55 @@ import TauCeti.NumberTheory.ClassFieldTheory.Global.Cyclotomic.Compositum
 import TauCeti.NumberTheory.ClassFieldTheory.Global.Cyclotomic.Splitting
 import TauCeti.NumberTheory.ClassFieldTheory.Global.IdeleClass.SecondInequality
 import TauCeti.NumberTheory.Cyclotomic.Adjoin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sum of the local invariants of a Brauer class
 
-Let `K` be a number field. The global Brauer sequence
+Let $`K` be a number field. The global Brauer sequence
 
-```text
-0 → Br K → ⨁_v Br K_v → ℚ/ℤ → 0
-```
+$$`0 \to \operatorname{Br} K \to \bigoplus_v \operatorname{Br} K_v \to \mathbb{Q}/\mathbb{Z} \to 0`
 
-has zero composite `Br K → ℚ/ℤ` exactly when the local invariants of every global Brauer class
-sum to zero; this is the inclusion of the image of `Br K` in the kernel of the sum, one half of
-exactness in the middle. This file proves that sum formula for every class of `Br K`
-(`sumLocalInv_brLocalization_eq_zero`) from the Hasse principle, injectivity of
-`Br E → ⨁_w Br E_w`, over the finite extensions `E` of `K`. The Hasse principle
-(`brLocalization_injective`) follows from the vanishing of idele-class `H¹`
-(`TauCeti.ClassFieldTheory.brLocalization_injective_of_subsingleton_h1_globalFormation`), which
-comes with the second fundamental inequality
-(`TauCeti.ClassFieldTheory.subsingleton_h1_globalFormation`).
+has zero composite $`\operatorname{Br} K \to \mathbb{Q}/\mathbb{Z}` exactly when the local
+invariants of every global Brauer class sum to zero; this is the inclusion of the image of
+$`\operatorname{Br} K` in the kernel of the sum, one half of exactness in the middle. This file
+proves that sum formula for every class of $`\operatorname{Br} K`
+({forward (full := TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_eq_zero)}`sumLocalInv_brLocalization_eq_zero`)
+from the Hasse principle, injectivity of
+$`\operatorname{Br} E \to \bigoplus_w \operatorname{Br} E_w`, over the finite extensions $`E` of
+$`K`. The Hasse principle
+({forward (full := TauCeti.ClassFieldTheory.brLocalization_injective)}`brLocalization_injective`)
+follows from the vanishing of idele-class $`H^1`
+({name}`TauCeti.ClassFieldTheory.brLocalization_injective_of_subsingleton_h1_globalFormation`),
+which comes with the second fundamental inequality
+({name}`TauCeti.ClassFieldTheory.subsingleton_h1_globalFormation`).
 
 The argument is Milne's Lemma 8.6. A Brauer class is torsion, so it is a sum of classes killed by
-powers of primes, and the sum of the local invariants is additive. Let `x` be killed by a power
-of a prime `ℓ`. For `r` large, the cyclotomic field `K(μ_{ℓ^r})` contains a cyclic extension `E`
-of `K` that kills every localization of `x`
-(`TauCeti.ClassFieldTheory.eventually_exists_isCyclic_brLocalization_eq_zero`). By the Hasse
-principle over `E`, the class `x` itself dies in `E`, so it is inflated from
-`H²(Gal(E/K), Eˣ)` (`TauCeti.ClassFieldTheory.mem_range_relBrInfl_iff_brBaseChange_eq_zero`).
-For classes split by a cyclic subextension of a cyclotomic extension, the sum formula comes from
-the product formula for the local Artin symbols on cyclotomic extensions
-(`TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_relBrInfl_eq_zero_of_le_adjoin_nth_roots`).
+powers of primes, and the sum of the local invariants is additive. Let $`x` be killed by a power of
+a prime $`\mathcal{l}`. For $`r` large, the cyclotomic field $`K(\mu_{\mathcal{l}^r})` contains a
+cyclic extension $`E` of $`K` that kills every localization of $`x`
+({name}`TauCeti.ClassFieldTheory.eventually_exists_isCyclic_brLocalization_eq_zero`). By the Hasse
+principle over $`E`, the class $`x` itself dies in $`E`, so it is inflated from
+$`H^2(\operatorname{Gal}(E/K), E^x)`
+({name}`TauCeti.ClassFieldTheory.mem_range_relBrInfl_iff_brBaseChange_eq_zero`). For classes split
+by a cyclic subextension of a cyclotomic extension, the sum formula comes from the product formula
+for the local Artin symbols on cyclotomic extensions
+({name}`TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_relBrInfl_eq_zero_of_le_adjoin_nth_roots`).
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.brLocalization_injective`: the Hasse principle: a Brauer class of `K`
-  with trivial localizations at all places is zero.
-* `TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_eq_zero`: the local invariants of every
-  Brauer class of `K` sum to zero.
-* `TauCeti.ClassFieldTheory.finsum_finiteInvAt_add_sum_infiniteInvAt_eq_zero`: the same, written
-  as a `finsum` over the finite places plus a sum over the infinite places.
+* {forward}`TauCeti.ClassFieldTheory.brLocalization_injective`: the Hasse principle: a Brauer class
+  of $`K` with trivial localizations at all places is zero.
+* {forward}`TauCeti.ClassFieldTheory.sumLocalInv_brLocalization_eq_zero`: the local invariants of
+  every Brauer class of $`K` sum to zero.
+* {forward}`TauCeti.ClassFieldTheory.finsum_finiteInvAt_add_sum_infiniteInvAt_eq_zero`: the same,
+  written as a {name}`finsum` over the finite places plus a sum over the infinite places.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, Lemma 8.6 and Theorem 8.1, and
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, Lemma 8.6 and Theorem 8.1, and
   Chapter VIII, Theorem 4.2.
 -/
 
@@ -66,15 +72,15 @@ open _root_.IntermediateField
 
 variable (K : Type) [Field K] [NumberField K]
 
-/-- **The Hasse principle for the Brauer group** (Albert–Brauer–Hasse–Noether). A Brauer class of
-the number field `K` whose localizations at all places vanish is zero: `Br K → ⨁_v Br K_v` is
-injective. -/
+/-- *The Hasse principle for the Brauer group* (Albert–Brauer–Hasse–Noether). A Brauer class of the
+number field {lean}`K` whose localizations at all places vanish is zero:
+$`\operatorname{Br} K \to \bigoplus_v \operatorname{Br} K_v` is injective. -/
 theorem brLocalization_injective : Function.Injective (brLocalization K) :=
   brLocalization_injective_of_subsingleton_h1_globalFormation K fun _ ↦
     subsingleton_h1_globalFormation _
 
 /-- The sum formula for a class killed by a power of a prime, from the Hasse principle over the
-finite extensions of `K`. -/
+finite extensions of {lean}`K`. -/
 private theorem sumLocalInv_brLocalization_eq_zero_of_pow_nsmul_eq_zero
     {ℓ : ℕ} (hℓ : ℓ.Prime) {k : ℕ} (x : Br K) (hx : ℓ ^ k • x = 0) :
     sumLocalInv K (brLocalization K x) = 0 := by
@@ -100,7 +106,7 @@ private theorem sumLocalInv_brLocalization_eq_zero_of_pow_nsmul_eq_zero
   exact sumLocalInv_brLocalization_relBrInfl_eq_zero_of_le_adjoin_nth_roots E' (NeZero.ne _)
     (lift_le E) y
 
-/-- **The sum formula.** The local invariants of every Brauer class of the number field `K` sum
+/-- *The sum formula.* The local invariants of every Brauer class of the number field {lean}`K` sum
 to zero. -/
 @[simp]
 theorem sumLocalInv_brLocalization_eq_zero (x : Br K) :
@@ -133,9 +139,9 @@ theorem sumLocalInv_brLocalization_eq_zero (x : Br K) :
     rw [show x = (u * a) • x + (v * b) • x by rw [← add_zsmul, huv, one_zsmul], map_add, map_add,
       ihb (by omega) _ hxb, iha (by omega) _ hxa, add_zero]
 
-/-- **The sum formula over all places.** The finite-place local invariants of a Brauer class of
-the number field `K` have finite support (`hasFiniteSupport_finiteInvAt`), so their `finsum` is
-an honest finite sum; together with the archimedean invariants it is zero. -/
+/-- *The sum formula over all places.* The finite-place local invariants of a Brauer class of the
+number field {lean}`K` have finite support ({name}`hasFiniteSupport_finiteInvAt`), so their
+{name}`finsum` is an honest finite sum; together with the archimedean invariants it is zero. -/
 theorem finsum_finiteInvAt_add_sum_infiniteInvAt_eq_zero (x : Br K) :
     ∑ᶠ v, finiteInvAt K v x + ∑ w, infiniteInvAt K w x = 0 := by
   rw [finsum_eq_sum_of_support_subset _ (s := brauerSupport K x)

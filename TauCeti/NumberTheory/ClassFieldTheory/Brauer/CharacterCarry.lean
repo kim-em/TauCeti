@@ -9,49 +9,53 @@ public import TauCeti.FieldTheory.KrullTopology
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Cyclic
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Invariant
 import TauCeti.NumberTheory.ClassFieldTheory.Local.Unramified
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local invariant of the carry class of an unramified character
 
-Let `F` be a nonarchimedean local field, `E/F` a finite unramified Galois extension inside `Fˢ`
-with arithmetic Frobenius `φ`, `χ : Gal(E/F) → ℚ/ℤ` a character and `a ∈ Fˣ`. Read on `G_F`
-through restriction to `E`, the character has open kernel
-(`IntermediateField.isOpen_ker_comp_restrictNormalHom`), and its carry cocycle with the invariant
-`a ∈ ((Fˢ)ˣ)^{G_F}`,
+Let $`F` be a nonarchimedean local field, $`E/F` a finite unramified Galois extension inside $`F^s`
+with arithmetic Frobenius $`\varphi`, $`\chi : \operatorname{Gal}(E/F) \to \mathbb{Q}/\mathbb{Z}` a
+character and $`a \in F^x`. Read on $`G_F` through restriction to $`E`, the character has open
+kernel ({name}`IntermediateField.isOpen_ker_comp_restrictNormalHom`), and its carry cocycle with the
+invariant $`a \in ((F^s)^x)^{G_F}`,
 
-```text
+```
 (g, h) ↦ a ^ ⌊χ'(g|_E) + χ'(h|_E)⌋,
 ```
 
-is a class of `Br F`: classically, the cup product `a ∪ δχ`, the class of the cyclic algebra of
-`a` and `χ`. Its local invariant is
+is a class of $`\operatorname{Br} F`: classically, the cup product $`a \cup \delta\chi`, the class
+of the cyclic algebra of $`a` and $`\chi`. Its local invariant is
 
-```text
+```
 inv_F (a ∪ δχ) = v_F(a) · χ(φ)       (invMap_characterCarryCocycle).
 ```
 
-For the character with `χ(φ) = 1 / [E : F]`, the Frobenius character
-`TauCeti.ClassFieldTheory.frobeniusCharacter` read on `Gal(E/F)`, the carry cocycle is the
-inflation of the carry cocycle of `a` at `φ`, which represents the unramified class
-`unramifiedClass F E a` of invariant `v_F(a) / [E : F]`
-(`TauCeti.ClassFieldTheory.unramifiedInv_unramifiedClass`). Every character of the cyclic group
-`Gal(E/F)` is an integer multiple of that one, and the class of the carry cocycle is additive in
-the character (`TauCeti.ContCohomology.characterCarryCocycle_zsmul_character`).
+For the character with $`\chi(\varphi) = 1 / [E : F]`, the Frobenius character
+{name}`TauCeti.ClassFieldTheory.frobeniusCharacter` read on $`\operatorname{Gal}(E/F)`, the carry
+cocycle is the inflation of the carry cocycle of $`a` at $`\varphi`, which represents the unramified
+class $`\operatorname{unramifiedClass}(F, E, a)` of invariant $`v_F(a) / [E : F]`
+({name}`TauCeti.ClassFieldTheory.unramifiedInv_unramifiedClass`). Every character of the cyclic
+group $`\operatorname{Gal}(E/F)` is an integer multiple of that one, and the class of the carry
+cocycle is additive in the character
+({name}`TauCeti.ContCohomology.characterCarryCocycle_zsmul_character`).
 
-This is the local computation behind the global classes with prescribed local invariants: the
-carry cocycle of a global character and an idele localizes, by naturality along the decomposition
-maps (`TauCeti.ContCohomology.explicitMap2_characterCarryCocycle`), to the carry classes of the
+This is the local computation behind the global classes with prescribed local invariants: the carry
+cocycle of a global character and an idele localizes, by naturality along the decomposition maps
+({name}`TauCeti.ContCohomology.explicitMap2_characterCarryCocycle`), to the carry classes of the
 local characters and the components of the idele.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.invMap_characterCarryCocycle`: the local invariant of the carry class
-  of an unramified character `χ` and `a ∈ Fˣ` is `v_F(a) · χ(φ)`.
+* {forward}`TauCeti.ClassFieldTheory.invMap_characterCarryCocycle`: the local invariant of the carry
+  class of an unramified character $`\chi` and $`a \in F^x` is $`v_F(a) \cdot \chi(\varphi)`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XIV, §1, Proposition 2.
-* J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter VI (Serre, *Local
+* J.-P. Serre, _Local Fields_, Chapter XIV, §1, Proposition 2.
+* J. W. S. Cassels and A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter VI (Serre, *Local
   Class Field Theory*), §1.
 -/
 
@@ -68,16 +72,17 @@ variable {F : Type} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchim
   [ValuativeRel E] [TopologicalSpace E] [IsNonarchimedeanLocalField E] [ValuativeExtension F E]
   [IsUnramified F E]
 
-/-- Arithmetic Frobenius generates `Gal(E/F)`. -/
+/-- Arithmetic Frobenius generates $`\operatorname{Gal}(E/F)`. -/
 private theorem mem_zmultiples_ofMul_frobeniusAlgEquiv (x : Additive Gal(E/F)) :
     x ∈ AddSubgroup.zmultiples (Additive.ofMul (frobeniusAlgEquiv (K := F) (L := E))) := by
   obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.1
     ((zpowers_frobeniusAlgEquiv (K := F) (L := E)).symm ▸ Subgroup.mem_top x.toMul)
   exact AddSubgroup.mem_zmultiples_iff.2 ⟨k, by rw [← ofMul_zpow, hk, ofMul_toMul]⟩
 
-/-- **The invariant of the carry class of a Frobenius character** is `v_F(a) / [E : F]`: for a
-character `χ₀` sending arithmetic Frobenius to `1 / [E : F]`, the carry cocycle is the inflation
-of the carry cocycle of `a` at Frobenius, which represents the unramified class of `a`. -/
+/-- *The invariant of the carry class of a Frobenius character* is $`v_F(a) / [E : F]`: for a
+character {lean}`χ₀` sending arithmetic Frobenius to $`1 / [E : F]`, the carry cocycle is the
+inflation of the carry cocycle of {lean}`a` at Frobenius, which represents the unramified class of
+{lean}`a`. -/
 private theorem invMap_characterCarryCocycle_of_apply_frobenius
     (χ₀ : Additive Gal(E/F) →+ AddCircle (1 : ℚ))
     (hχ₀ : χ₀ (.ofMul (frobeniusAlgEquiv (K := F) (L := E))) =
@@ -92,10 +97,11 @@ private theorem invMap_characterCarryCocycle_of_apply_frobenius
   rw [← relBrInfl_cyclicClass E hφ hχ₀, invMap_relBrInfl, ← unramifiedClass_eq_cyclicClass]
   exact unramifiedInv_unramifiedClass a
 
-/-- **The local invariant of the carry class of an unramified character.** For a character `χ` of
-the Galois group of a finite unramified Galois extension `E/F` inside `Fˢ`, read on `G_F`, and
-`a ∈ Fˣ`, the class in `Br F` of the carry cocycle of `χ` and `a`, classically the cup product
-`a ∪ δχ`, has invariant `v_F(a) · χ(φ)`, where `φ` is arithmetic Frobenius. -/
+/-- *The local invariant of the carry class of an unramified character.* For a character {lean}`χ`
+of the Galois group of a finite unramified Galois extension $`E/F` inside $`F^s`, read on $`G_F`,
+and $`a \in F^x`, the class in {lean}`Br F` of the carry cocycle of {lean}`χ` and {lean}`a`,
+classically the cup product $`a \cup \delta\chi`, has invariant $`v_F(a) \cdot \chi(\varphi)`, where
+$`\varphi` is arithmetic Frobenius. -/
 theorem invMap_characterCarryCocycle (χ : Additive Gal(E/F) →+ AddCircle (1 : ℚ)) (a : Fˣ) :
     invMap F (unitsRepH2Equiv F (characterCarryCocycle
       (χ.comp (AlgEquiv.restrictNormalHom (K₁ := SeparableClosure F) E).toAdditive)

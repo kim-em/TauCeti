@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.Conjugation
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.PrimaryClass
 
+set_option doc.verso true
+
 /-!
 # Arithmetic Artin reciprocity on p-adic class tensors
 
@@ -17,9 +19,10 @@ unit residue acts there by conjugation through any lift of its cyclotomic automo
 This specifies the direction of the action when passing from class group eigenspaces to
 unramified Galois groups.
 
-We use `hilbertClassArtinEquiv_conj` and the linear comparison with primary components.
-See R. Sharifi, *Iwasawa Theory*, Propositions 1.3.1–1.3.2, and B. Mazur,
-*Modular curves and the Eisenstein ideal*, I §2, equations (2.4)–(2.6).
+We use
+{name (full := TauCeti.ClassFieldTheory.hilbertClassArtinEquiv_conj)}`hilbertClassArtinEquiv_conj`
+and the linear comparison with primary components. See R. Sharifi, _Iwasawa Theory_, Propositions
+1.3.1–1.3.2, and B. Mazur, _Modular curves and the Eisenstein ideal_, I §2, equations (2.4)–(2.6).
 -/
 
 public noncomputable section
@@ -65,8 +68,8 @@ theorem classTensorArtinEquiv_symm_apply
       (1 : ℤ_[p]) ⊗ₜ[ℤ] Additive.ofMul ((hilbertClassArtinEquiv K).symm σ.val.toMul) := by
   simp [classTensorArtinEquiv]
 
-/-- **Arithmetic Artin equivariance.** The residue `a` acts on tensors as conjugation by
-any lift of `σ_a` to the Hilbert class field. -/
+/-- *Arithmetic Artin equivariance.* The residue {lean}`a` acts on tensors as conjugation by
+any lift of $`\sigma_a` to the Hilbert class field. -/
 theorem classTensorArtinEquiv_cyclotomicClassAction {m : ℕ} [NeZero m]
     [IsCyclotomicExtension {m} ℚ K] (a : (ZMod m)ˣ)
     {τ : hilbertClassField K ≃+* hilbertClassField K}

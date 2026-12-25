@@ -14,64 +14,74 @@ import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.NumberTheory.NumberField.Global.Places.Semilocal
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.RingTheory.DedekindDomain.SelmerGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclotomic character of local Artin symbols along the norm
 
-Let `L/K` be an extension of number fields, `p` a prime and `x ∈ Lˣ`. At every place `w` of `L`
-the local Artin symbol `Art_w(x)` of the image of `x` in the completion `L_w` acts on the roots of
-unity of `p`-power order through the `p`-adic cyclotomic character
-`χ_p = TauCeti.abelianizedLocalCyclotomicCharacter p L_w`. This file proves that these values
-are carried to `K` by the norm, place by place and then globally:
+Let $`L/K` be an extension of number fields, $`p` a prime and $`x \in L^x`. At every place $`w` of
+$`L` the local Artin symbol $`\operatorname{Art}_w(x)` of the image of $`x` in the completion $`L_w`
+acts on the roots of unity of $`p`-power order through the $`p`-adic cyclotomic character
+$`\chi_p = \operatorname{abelianizedLocalCyclotomicCharacter}(p, L_w)`. This file proves that these
+values are carried to $`K` by the norm, place by place and then globally:
 
-```text
+```
 ∏_{w ∣ v} χ_p(Art_w(x)) = χ_p(Art_v(N_{L/K} x))      for every place v of K,
 ∏_w χ_p(Art_w(x))       = ∏_v χ_p(Art_v(N_{L/K} x)),
 ```
 
 the second over the finite and over the infinite places separately. Since the action of a Galois
-automorphism on the `m`-th roots of unity is read off from its `p`-adic cyclotomic characters
-for the primes `p ∣ m`, this transfers the product formula `∏_v Art_v(a) = 1` for the local
-Artin symbols on the cyclotomic extensions `K(μ_m)/K` from `N_{L/K} x` to `x`. Taking `K = ℚ`,
-this reduces the product formula for the cyclotomic extensions of every number field to the one
-over `ℚ`, where the local symbols are explicit; that product formula is the input from which the
-sum of the local invariants of a global Brauer class is shown to vanish.
+automorphism on the $`m`-th roots of unity is read off from its $`p`-adic cyclotomic characters for
+the primes $`p \mid m`, this transfers the product formula $`\prod_v \operatorname{Art}_v(a) = 1`
+for the local Artin symbols on the cyclotomic extensions $`K(\mu_m)/K` from $`N_{L/K} x` to $`x`.
+Taking $`K = \mathbb{Q}`, this reduces the product formula for the cyclotomic extensions of every
+number field to the one over $`\mathbb{Q}`, where the local symbols are explicit; that product
+formula is the input from which the sum of the local invariants of a global Brauer class is shown to
+vanish.
 
-At a finite place `v` the identity is the local norm functoriality
-`TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap_norm` at each
-`w ∣ v`, combined with the factorization `N_{L/K}(x) = ∏_{w ∣ v} N_{L_w/K_v}(x)` in `K_v`
-(`IsDedekindDomain.HeightOneSpectrum.algebraMap_norm_eq_prod_norm_adicCompletion`); at an
-infinite place it is the archimedean norm
-functoriality `TauCeti.ClassFieldTheory.infiniteArtinAt_norm` with the archimedean
-factorization `TauCeti.GlobalNumberFields.algebraMap_norm_eq_prod_norm_infiniteCompletion`.
-The global finite identity regroups the places of `L` by the place below. This needs the
-finiteness of the support of `w ↦ χ_p(Art_w(x))`: at a place not above `p` where `x` is a unit,
-the unramified formula `χ_p(Art_w(x)) = q_w ^ {v_w(x)}`
-(`TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap`) gives `1`.
+At a finite place $`v` the identity is the local norm functoriality
+{name}`TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap_norm` at each
+$`w \mid v`, combined with the factorization $`N_{L/K}(x) = \prod_{w \mid v} N_{L_w/K_v}(x)` in
+$`K_v` ({name}`IsDedekindDomain.HeightOneSpectrum.algebraMap_norm_eq_prod_norm_adicCompletion`); at
+an infinite place it is the archimedean norm functoriality
+{name}`TauCeti.ClassFieldTheory.infiniteArtinAt_norm` with the archimedean factorization
+{name}`TauCeti.GlobalNumberFields.algebraMap_norm_eq_prod_norm_infiniteCompletion`. The global
+finite identity regroups the places of $`L` by the place below. This needs the finiteness of the
+support of $`w \mapsto \chi_p(\operatorname{Art}_w(x))`: at a place not above $`p` where $`x` is a
+unit, the unramified formula $`\chi_p(\operatorname{Art}_w(x)) = q_w^{v_w(x)}`
+({name}`TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap`) gives $`1`.
 
-The same functoriality controls the Artin symbols of local norms. If `L` contains a primitive
-`pⁿ`-th root of unity, every completion `L_w` does, so `χ_p(Art_w(u)) ≡ 1 mod pⁿ` for every
-`u ∈ L_wˣ`; hence `χ_p(Art_v(a)) ≡ 1 mod pⁿ` for every local norm `a` from `K_v ⊗[K] L`, at finite
-and at infinite places alike.
+The same functoriality controls the Artin symbols of local norms. If $`L` contains a primitive
+$`p^n`-th root of unity, every completion $`L_w` does, so
+$`\chi_p(\operatorname{Art}_w(u)) \equiv 1 \bmod p^n` for every $`u \in L_w^x`; hence
+$`\chi_p(\operatorname{Art}_v(a)) \equiv 1 \bmod p^n` for every local norm $`a` from
+$`K_v \otimes_{K} L`, at finite and at infinite places alike.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap_normUnits_eq_finprod`
-  and `abelianizedLocalCyclotomicCharacter_infiniteArtinAt_normUnits_eq_finprod`: the value at a
-  place `v` of `K` on the norm is the product of the values at the places `w ∣ v`.
-* `TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap_mem_unitsPrincipal` and
-  `abelianizedLocalCyclotomicCharacter_infiniteArtinAt_mem_unitsPrincipal`: if `L` contains a
-  primitive `pⁿ`-th root of unity, the character of the Artin symbol of a local norm from
-  `K_v ⊗[K] L` lies in `U^(n) = 1 + pⁿ ℤ_p`.
-* `TauCeti.ClassFieldTheory.hasFiniteMulSupport_abelianizedLocalCyclotomicCharacter_artinMap`:
-  for `x ∈ Kˣ`, `χ_p(Art_v(x)) = 1` at all but finitely many finite places `v`.
-* `TauCeti.ClassFieldTheory.finprod_abelianizedLocalCyclotomicCharacter_artinMap_normUnits`
-  and `prod_abelianizedLocalCyclotomicCharacter_infiniteArtinAt_normUnits`: the products over
-  all finite, respectively all infinite, places agree.
+* {forward}`TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap_normUnits_eq_finprod`
+  and
+  {forward (full := TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_infiniteArtinAt_normUnits_eq_finprod)}`abelianizedLocalCyclotomicCharacter_infiniteArtinAt_normUnits_eq_finprod`:
+  the value at a place $`v` of $`K` on the norm is the product of the values at the places
+  $`w \mid v`.
+* {forward}`TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap_mem_unitsPrincipal`
+  and
+  {forward (full := TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_infiniteArtinAt_mem_unitsPrincipal)}`abelianizedLocalCyclotomicCharacter_infiniteArtinAt_mem_unitsPrincipal`:
+  if $`L` contains a primitive $`p^n`-th root of unity, the character of the Artin symbol of a local
+  norm from $`K_v \otimes_{K} L` lies in $`U^n = 1 + p^n \mathbb{Z}_p`.
+* {forward}`TauCeti.ClassFieldTheory.hasFiniteMulSupport_abelianizedLocalCyclotomicCharacter_artinMap`:
+  for $`x \in K^x`, $`\chi_p(\operatorname{Art}_v(x)) = 1` at all but finitely many finite places
+  $`v`.
+* {forward}`TauCeti.ClassFieldTheory.finprod_abelianizedLocalCyclotomicCharacter_artinMap_normUnits`
+  and
+  {forward (full := TauCeti.ClassFieldTheory.prod_abelianizedLocalCyclotomicCharacter_infiniteArtinAt_normUnits)}`prod_abelianizedLocalCyclotomicCharacter_infiniteArtinAt_normUnits`:
+  the products over all finite, respectively all infinite, places agree.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, Lemma 8.4.
+* J. S. Milne, _Class Field Theory_, Chapter VII, Lemma 8.4.
 -/
 
 public section
@@ -90,9 +100,10 @@ variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 
 /-! ### Place by place -/
 
-/-- **Norm functoriality at a finite place.** For `x ∈ Lˣ` and a finite place `v` of `K`, the
-`p`-adic cyclotomic character of the local Artin symbol of `N_{L/K} x` at `v` is the product of
-those of the local Artin symbols of `x` at the places of `L` above `v`. -/
+/-- *Norm functoriality at a finite place.* For $`x \in L^x` and a finite place {lean}`v` of
+{lean}`K`, the {lean}`p`-adic cyclotomic character of the local Artin symbol of $`N_{L/K} x` at
+{lean}`v` is the product of those of the local Artin symbols of {lean}`x` at the places of {lean}`L`
+above {lean}`v`. -/
 theorem abelianizedLocalCyclotomicCharacter_artinMap_normUnits_eq_finprod
     (v : HeightOneSpectrum (𝓞 K)) (x : Lˣ) :
     abelianizedLocalCyclotomicCharacter p (v.adicCompletion K)
@@ -124,9 +135,10 @@ theorem abelianizedLocalCyclotomicCharacter_artinMap_normUnits_eq_finprod
   exact v.algebraMap_norm_eq_prod_norm_adicCompletion (B := 𝓞 L) (x : L)
 
 omit [NumberField K] in
-/-- **Norm functoriality at an infinite place.** For `x ∈ Lˣ` and an infinite place `v` of `K`,
-the `p`-adic cyclotomic character of the archimedean Artin symbol of `N_{L/K} x` at `v` is the
-product of those of the archimedean Artin symbols of `x` at the places of `L` above `v`. -/
+/-- *Norm functoriality at an infinite place.* For $`x \in L^x` and an infinite place {lean}`v` of
+{lean}`K`, the {lean}`p`-adic cyclotomic character of the archimedean Artin symbol of $`N_{L/K} x`
+at {lean}`v` is the product of those of the archimedean Artin symbols of {lean}`x` at the places of
+{lean}`L` above {lean}`v`. -/
 theorem abelianizedLocalCyclotomicCharacter_infiniteArtinAt_normUnits_eq_finprod
     (v : InfinitePlace K) (x : Lˣ) :
     abelianizedLocalCyclotomicCharacter p v.Completion
@@ -153,9 +165,10 @@ theorem abelianizedLocalCyclotomicCharacter_infiniteArtinAt_normUnits_eq_finprod
 
 /-! ### Local norms from an extension containing roots of unity -/
 
-/-- **Local norms from an extension containing `μ_{pⁿ}`, at a finite place.** If `L` contains a
-primitive `pⁿ`-th root of unity, then for every local norm `a` from `K_v ⊗[K] L` at a finite place
-`v` of `K`, the `p`-adic cyclotomic character of `Art_v(a)` is `≡ 1 mod pⁿ`. -/
+/-- *Local norms from an extension containing $`\mu_{p^n}`, at a finite place.* If {lean}`L`
+contains a primitive $`p^n`-th root of unity, then for every local norm {lean}`a` from
+$`K_v \otimes_{K} L` at a finite place {lean}`v` of {lean}`K`, the {lean}`p`-adic cyclotomic
+character of $`\operatorname{Art}_v(a)` is $`\equiv 1 \bmod p^n`. -/
 theorem abelianizedLocalCyclotomicCharacter_artinMap_mem_unitsPrincipal {n : ℕ} {ζ : L}
     (hζ : IsPrimitiveRoot ζ (p ^ n)) (v : HeightOneSpectrum (𝓞 K)) {a : (v.adicCompletion K)ˣ}
     (ha : a ∈ (Algebra.normUnits (v.adicCompletion K) (S := v.adicCompletion K ⊗[K] L)).range) :
@@ -172,10 +185,10 @@ theorem abelianizedLocalCyclotomicCharacter_artinMap_mem_unitsPrincipal {n : ℕ
   exact abelianizedLocalCyclotomicCharacter_mem_unitsPrincipal
     ⟨_, hζ.map_of_injective (algebraMap L (w.val.adicCompletion L)).injective⟩ _
 
-/-- **Local norms from an extension containing `μ_{pⁿ}`, at an infinite place.** If `L` contains a
-primitive `pⁿ`-th root of unity, then for every local norm `a` from `K_v ⊗[K] L` at an infinite
-place `v` of `K`, the `p`-adic cyclotomic character of the archimedean Artin symbol `Art_v(a)` is
-`≡ 1 mod pⁿ`. -/
+/-- *Local norms from an extension containing $`\mu_{p^n}`, at an infinite place.* If {lean}`L`
+contains a primitive $`p^n`-th root of unity, then for every local norm {lean}`a` from
+$`K_v \otimes_{K} L` at an infinite place {lean}`v` of {lean}`K`, the {lean}`p`-adic cyclotomic
+character of the archimedean Artin symbol $`\operatorname{Art}_v(a)` is $`\equiv 1 \bmod p^n`. -/
 theorem abelianizedLocalCyclotomicCharacter_infiniteArtinAt_mem_unitsPrincipal {n : ℕ} {ζ : L}
     (hζ : IsPrimitiveRoot ζ (p ^ n)) (v : InfinitePlace K) {a : v.Completionˣ}
     (ha : a ∈ (Algebra.normUnits v.Completion (S := v.Completion ⊗[K] L)).range) :
@@ -192,9 +205,9 @@ theorem abelianizedLocalCyclotomicCharacter_infiniteArtinAt_mem_unitsPrincipal {
 
 /-! ### Over all places -/
 
-/-- For `x ∈ Kˣ`, the `p`-adic cyclotomic character of the local Artin symbol of `x` is `1` at
-all but finitely many finite places of `K`: at a place not above `p` where `x` is a unit, it is
-`q ^ v(x) = 1` for the residue cardinality `q`. -/
+/-- For $`x \in K^x`, the {lean}`p`-adic cyclotomic character of the local Artin symbol of {lean}`x`
+is $`1` at all but finitely many finite places of {lean}`K`: at a place not above {lean}`p` where
+{lean}`x` is a unit, it is $`q^v(x) = 1` for the residue cardinality $`q`. -/
 theorem hasFiniteMulSupport_abelianizedLocalCyclotomicCharacter_artinMap (x : Kˣ) :
     HasFiniteMulSupport fun v : HeightOneSpectrum (𝓞 K) ↦
       abelianizedLocalCyclotomicCharacter p (v.adicCompletion K)
@@ -236,9 +249,9 @@ theorem hasFiniteMulSupport_abelianizedLocalCyclotomicCharacter_artinMap (x : K�
   rw [abelianizedLocalCyclotomicCharacter_artinMap (v.adicCompletion K) (u := hq.unit) rfl, hx,
     toAdd_one, zpow_zero]
 
-/-- **Norm functoriality over the finite places.** For `x ∈ Lˣ`, the product over the finite
-places `v` of `K` of the `p`-adic cyclotomic characters of the local Artin symbols of
-`N_{L/K} x` is the corresponding product for `x` over the finite places of `L`. -/
+/-- *Norm functoriality over the finite places.* For $`x \in L^x`, the product over the finite
+places $`v` of {lean}`K` of the {lean}`p`-adic cyclotomic characters of the local Artin symbols of
+$`N_{L/K} x` is the corresponding product for {lean}`x` over the finite places of {lean}`L`. -/
 theorem finprod_abelianizedLocalCyclotomicCharacter_artinMap_normUnits (x : Lˣ) :
     ∏ᶠ v : HeightOneSpectrum (𝓞 K), abelianizedLocalCyclotomicCharacter p (v.adicCompletion K)
         (artinMap (v.adicCompletion K)
@@ -256,9 +269,10 @@ theorem finprod_abelianizedLocalCyclotomicCharacter_artinMap_normUnits (x : Lˣ)
         fun hw ↦ HeightOneSpectrum.asIdeal_injective hw.over.symm⟩
   exact (finprod_comp_equiv e).symm
 
-/-- **Norm functoriality over the infinite places.** For `x ∈ Lˣ`, the product over the infinite
-places `v` of `K` of the `p`-adic cyclotomic characters of the archimedean Artin symbols of
-`N_{L/K} x` is the corresponding product for `x` over the infinite places of `L`. -/
+/-- *Norm functoriality over the infinite places.* For $`x \in L^x`, the product over the infinite
+places $`v` of {lean}`K` of the {lean}`p`-adic cyclotomic characters of the archimedean Artin
+symbols of $`N_{L/K} x` is the corresponding product for {lean}`x` over the infinite places of
+{lean}`L`. -/
 theorem prod_abelianizedLocalCyclotomicCharacter_infiniteArtinAt_normUnits (x : Lˣ) :
     ∏ v : InfinitePlace K, abelianizedLocalCyclotomicCharacter p v.Completion
         (infiniteArtinAt v (Units.map (algebraMap K v.Completion) (Algebra.normUnits K x))) =

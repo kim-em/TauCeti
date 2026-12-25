@@ -8,42 +8,46 @@ module
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.FrobeniusGeneration
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.AbsoluteGaloisGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Places of full local degree in extensions of prime degree
 
-Let `L/K` be a Galois extension of number fields of prime degree `p`. The decomposition group of
-a place `w` of `L` is a subgroup of the group `Gal(L/K)` of order `p`, so it is trivial or
-everything: the place below `w` splits completely, or it has a single place above it with local
-degree `p`. A nontrivial solvable extension does not split completely at almost every place
-(`TauCeti.ClassFieldTheory.finrank_eq_one_of_stabilizer_eq_bot`, a consequence of the first
-fundamental inequality), so outside every finite set of finite places of `K` there is one whose
-places above it have decomposition group the whole of `Gal(L/K)`
-(`exists_notMem_forall_stabilizer_eq_top_of_finrank_prime`).
+Let $`L/K` be a Galois extension of number fields of prime degree $`p`. The decomposition group of a
+place $`w` of $`L` is a subgroup of the group $`\operatorname{Gal}(L/K)` of order $`p`, so it is
+trivial or everything: the place below $`w` splits completely, or it has a single place above it
+with local degree $`p`. A nontrivial solvable extension does not split completely at almost every
+place ({name}`TauCeti.ClassFieldTheory.finrank_eq_one_of_stabilizer_eq_bot`, a consequence of the
+first fundamental inequality), so outside every finite set of finite places of $`K` there is one
+whose places above it have decomposition group the whole of $`\operatorname{Gal}(L/K)`
+({forward (full := TauCeti.ClassFieldTheory.exists_notMem_forall_stabilizer_eq_top_of_finrank_prime)}`exists_notMem_forall_stabilizer_eq_top_of_finrank_prime`).
 
-In the language of the absolute Galois group `G_K = Gal(Kˢ/K)`: an open normal subgroup `V` of
-`G_K` of prime index is the subgroup fixing a Galois extension `E` of `K` of prime degree inside
-`Kˢ`, with `G_K ⧸ V ≃ Gal(E/K)`. For a place `v` as above and the embedding `τ : Kˢ →ₐ[K] K_vˢ`
-of `AlgHom.exists_stabilizer_le_range_restrictNormalHom_comp_absoluteGaloisGroupMap`, the
-decomposition map `G_{K_v} → G_K` composed with `G_K → G_K ⧸ V` is surjective
-(`OpenNormalSubgroup.exists_notMem_surjective_absoluteGaloisGroupMap_of_index_prime`). This is the
-form in which a place of full local degree enters cohomological arguments over `G_K`, for instance
-to evaluate a character of `G_K ⧸ V` on a local Artin symbol at `v`.
+In the language of the absolute Galois group $`G_K = \operatorname{Gal}(K^s/K)`: an open normal
+subgroup $`V` of $`G_K` of prime index is the subgroup fixing a Galois extension $`E` of $`K` of
+prime degree inside $`K^s`, with $`G_K / V \simeq \operatorname{Gal}(E/K)`. For a place $`v` as
+above and the embedding $`\tau`, a $`K`-algebra homomorphism from $`K^s` to $`K_v^s`, of
+{name}`AlgHom.exists_stabilizer_le_range_restrictNormalHom_comp_absoluteGaloisGroupMap`, the
+decomposition map $`G_{K_v} \to G_K` composed with $`G_K \to G_K / V` is surjective
+({forward}`OpenNormalSubgroup.exists_notMem_surjective_absoluteGaloisGroupMap_of_index_prime`). This
+is the form in which a place of full local degree enters cohomological arguments over $`G_K`, for
+instance to evaluate a character of $`G_K / V` on a local Artin symbol at $`v`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.exists_notMem_forall_stabilizer_eq_top_of_finrank_prime`: a Galois
-  extension of number fields of prime degree has, outside every finite set of finite places of
-  the ground field, a place at which every decomposition group is the whole Galois group.
-* `OpenNormalSubgroup.exists_notMem_surjective_absoluteGaloisGroupMap_of_index_prime`: for
-  an open normal subgroup `V` of `G_K` of prime index, outside every finite set of finite places
-  of `K` there are a place `v` and an embedding `τ : Kˢ →ₐ[K] K_vˢ` along which `G_{K_v}` maps
-  onto `G_K ⧸ V`.
+* {forward}`TauCeti.ClassFieldTheory.exists_notMem_forall_stabilizer_eq_top_of_finrank_prime`: a
+  Galois extension of number fields of prime degree has, outside every finite set of finite places
+  of the ground field, a place at which every decomposition group is the whole Galois group.
+* {forward}`OpenNormalSubgroup.exists_notMem_surjective_absoluteGaloisGroupMap_of_index_prime`: for
+  an open normal subgroup $`V` of $`G_K` of prime index, outside every finite set of finite places
+  of $`K` there are a place $`v` and an embedding $`\tau`, a $`K`-algebra homomorphism from $`K^s`
+  to $`K_v^s`, along which $`G_{K_v}` maps onto $`G_K / V`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, Proposition 4.6.
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §9.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, Proposition 4.6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §9.
 -/
 
 public section
@@ -55,10 +59,10 @@ namespace TauCeti.ClassFieldTheory
 
 variable {K : Type} [Field K] [NumberField K]
 
-/-- **An extension of prime degree has places of full local degree.** Let `L/K` be a Galois
-extension of number fields of prime degree and `S` a finite set of finite places of `K`. Then some
-finite place `v ∉ S` has decomposition group the whole of `Gal(L/K)` at every place `w` of `L`
-above it. -/
+/-- *An extension of prime degree has places of full local degree.* Let $`L/K` be a Galois extension
+of number fields of prime degree and {lean}`S` a finite set of finite places of {lean}`K`. Then some
+finite place $`v \notin S` has decomposition group the whole of $`\operatorname{Gal}(L/K)` at every
+place $`w` of {lean}`L` above it. -/
 theorem exists_notMem_forall_stabilizer_eq_top_of_finrank_prime {L : Type} [Field L]
     [NumberField L] [Algebra K L] [IsGalois K L] (hL : (Module.finrank K L).Prime)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
@@ -80,11 +84,12 @@ open TauCeti TauCeti.ClassFieldTheory
 
 variable {K : Type} [Field K] [NumberField K]
 
-/-- **Decomposition maps onto a quotient of `G_K` of prime order.** Let `V` be an open normal
-subgroup of `G_K = Gal(Kˢ/K)` of prime index and `S` a finite set of finite places of `K`. Then
-there are a finite place `v ∉ S` and an embedding of separable closures `τ : Kˢ →ₐ[K] K_vˢ` such
-that the decomposition map `absoluteGaloisGroupMap τ : G_{K_v} → G_K`, followed by the quotient
-map `G_K → G_K ⧸ V`, is surjective. -/
+/-- *Decomposition maps onto a quotient of $`G_K` of prime order.* Let {lean}`V` be an open normal
+subgroup of $`G_K = \operatorname{Gal}(K^s/K)` of prime index and {lean}`S` a finite set of finite
+places of {lean}`K`. Then there are a finite place $`v \notin S` and an embedding of separable
+closures $`\tau`, a $`K`-algebra homomorphism from $`K^s` to $`K_v^s`, such that the decomposition
+map $`\operatorname{absoluteGaloisGroupMap}(\tau) : G_{K_v} \to G_K`, followed by the quotient map
+$`G_K \to G_K / V`, is surjective. -/
 theorem exists_notMem_surjective_absoluteGaloisGroupMap_of_index_prime
     (V : OpenNormalSubgroup (AbsoluteGaloisGroup K)) (hV : V.toSubgroup.index.Prime)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :

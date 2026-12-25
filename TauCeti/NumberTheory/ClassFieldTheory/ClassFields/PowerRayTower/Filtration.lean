@@ -9,74 +9,88 @@ public import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.PowerRayTower.To
 import TauCeti.NumberTheory.NumberField.Global.RayClass.ClassNumber
 import TauCeti.RingTheory.DedekindDomain.Totient
 import TauCeti.RingTheory.Valuation.GeomSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The congruence filtration of the Galois group of `K(p^∞ 𝔣)`
+# The congruence filtration of the Galois group of $`K(p^{\infty} \mathfrak{f})`
 
-Let `K` be a number field, `p` a natural number and `𝔣` a modulus of `K`. The group
-`G = Gal(K(p^∞ 𝔣)/K) ≅ lim_n Cl_{pⁿ 𝔣}` is filtered by the kernels `Uₘ` of its projections to the
-finite levels `Cl_{pᵐ 𝔣}`, equivalently of restriction to the ray class fields `K(pᵐ 𝔣)`. This file
-shows that, once `m ≥ 1` and no unit `u ≠ 1` of `𝓞 K` is congruent to one modulo `pᵐ 𝔣`, the
-filtration from `Uₘ` on behaves like the filtration `pᵐ ℤ_p^d` of `ℤ_p^d`, `d = [K : ℚ]`:
-`[Uₘ : Uₙ] = p ^ (d (n - m))`, and for `p` prime and `m ≥ 2` raising to the `p`-th power maps
-`Uₘ` bijectively onto `Uₘ₊₁`. When `𝓞 K` has finitely many units, as for an imaginary quadratic
-field, the hypothesis on units holds for all large `m`
-(`TauCeti.ClassFieldTheory.exists_unitsCongruenceSubgroup_rayTowerModulus_eq_bot`). These are the
-inputs from which `Uₘ ≅ ℤ_p^d` follows, and with it the identification of the torsion-free
-quotient of the CM ray group with `ℤ_p²`.
+Let $`K` be a number field, $`p` a natural number and $`\mathfrak{f}` a modulus of $`K`. The group
+$`G = \operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K) \cong \lim_n \operatorname{Cl}_{p^n \mathfrak{f}}`
+is filtered by the kernels $`U_m` of its projections to the finite levels
+$`\operatorname{Cl}_{p^m \mathfrak{f}}`, equivalently of restriction to the ray class fields
+$`K(p^m \mathfrak{f})`. This file shows that, once $`m \ge 1` and no unit $`u \ne 1` of
+$`\mathcal{O} K` is congruent to one modulo $`p^m \mathfrak{f}`, the filtration from $`U_m` on
+behaves like the filtration $`p^m \mathbb{Z}_p^d` of $`\mathbb{Z}_p^d`, $`d = [K : \mathbb{Q}]`:
+$`[U_m : U_n] = p^{d (n - m)}`, and for $`p` prime and $`m \ge 2` raising to the $`p`-th power maps
+$`U_m` bijectively onto $`U_{m+1}`. When $`\mathcal{O} K` has finitely many units, as for an
+imaginary quadratic field, the hypothesis on units holds for all large $`m`
+({name}`TauCeti.ClassFieldTheory.exists_unitsCongruenceSubgroup_rayTowerModulus_eq_bot`). These are
+the inputs from which $`U_m \cong \mathbb{Z}_p^d` follows, and with it the identification of the
+torsion-free quotient of the CM ray group with $`\mathbb{Z}_p^2`.
 
-Two facts about the finite levels drive the argument. Write `K_{n,m}` for the kernel of the
-transition map `Cl_{pⁿ 𝔣} → Cl_{pᵐ 𝔣}`, for `m ≤ n`.
+Two facts about the finite levels drive the argument. Write $`K_{n,m}` for the kernel of the
+transition map $`\operatorname{Cl}_{p^n \mathfrak{f}} \to \operatorname{Cl}_{p^m \mathfrak{f}}`, for
+$`m \le n`.
 
-* *Counting.* For `1 ≤ m ≤ n` the moduli `pᵐ 𝔣` and `pⁿ 𝔣` have the same prime divisors, so
-  Euler's totient for ideals gives `#(𝓞 K ⧸ pⁿ 𝔣)ˣ = p ^ (d (n - m)) · #(𝓞 K ⧸ pᵐ 𝔣)ˣ`
-  (`TauCeti.ClassFieldTheory.card_units_quotient_rayTowerModulus`). The ray class number formula
-  then gives `#K_{n,m} · [Eₘ : Eₙ] = p ^ (d (n - m))`, with `Eₖ` the units of `𝓞 K` congruent to
-  one modulo `pᵏ 𝔣` (`TauCeti.ClassFieldTheory.card_ker_classMap_rayTowerModulus_mul_relIndex`).
-* *Powers.* For `k ≥ 1`, if `x` is congruent to one modulo `pᵏ 𝔣` then `x ^ p` is congruent to one
-  modulo `pᵏ⁺¹ 𝔣`: at a prime `v ∣ p` the bound `v (x - 1) ≤ v p` gives
-  `v (x ^ p - 1) ≤ v (x - 1) · max (v p) (v (x - 1)) = v (x - 1) · v p`
-  (`Valuation.map_one_add_pow_pow_sub_one_le`). Hence
-  `c ↦ c ^ p` maps `K_{n,m}` into `K_{n,m+1}`, and `K_{n,m}` has exponent dividing `p ^ (n - m)`
-  (`TauCeti.ClassFieldTheory.pow_pow_eq_one_of_classMap_eq_one`).
+* _Counting._ For $`1 \le m \le n` the moduli $`p^m \mathfrak{f}` and $`p^n \mathfrak{f}` have the
+  same prime divisors, so Euler's totient for ideals gives
+  $`\#(\mathcal{O} K / p^n \mathfrak{f})^{\times} = p^{d (n - m)} \cdot \#(\mathcal{O} K / p^m \mathfrak{f})^{\times}`
+  ({forward}`TauCeti.ClassFieldTheory.card_units_quotient_rayTowerModulus`). The ray class number
+  formula then gives $`\# K_{n,m} \cdot [E_m : E_n] = p^{d (n - m)}`, with $`E_k` the units of
+  $`\mathcal{O} K` congruent to one modulo $`p^k \mathfrak{f}`
+  ({forward}`TauCeti.ClassFieldTheory.card_ker_classMap_rayTowerModulus_mul_relIndex`).
+* _Powers._ For $`k \ge 1`, if $`x` is congruent to one modulo $`p^k \mathfrak{f}` then $`x^p` is
+  congruent to one modulo $`p^{k+1} \mathfrak{f}`: at a prime $`v \mid p` the bound
+  $`v (x - 1) \le v p` gives
+  $`v(x^p - 1) \le v(x - 1) \cdot \max(v(p), v(x - 1)) = v(x - 1) \cdot v(p)`
+  ({name}`Valuation.map_one_add_pow_pow_sub_one_le`). Hence $`c \mapsto c^p` maps $`K_{n,m}` into
+  $`K_{n,m+1}`, and $`K_{n,m}` has exponent dividing $`p^{n - m}`
+  ({forward}`TauCeti.ClassFieldTheory.pow_pow_eq_one_of_classMap_eq_one`).
 
-Conversely, when `p` is prime and no unit `u ≠ 1` of `𝓞 K` is congruent to one modulo `pᵐ 𝔣`,
-`TauCeti.ClassFieldTheory.classMap_eq_one_of_pow_eq_one` says that the `p`-th power map on
-`K_{n+1,m}` has kernel exactly `K_{n+1,n}`. Comparing orders, it maps `K_{n+1,m}` onto `K_{n+1,m+1}`
-(`TauCeti.ClassFieldTheory.map_powMonoidHom_ker_classMap`). These `p`-th roots are unique at
-level `n`, so they assemble to a `p`-th root in the inverse limit, and `x ↦ x ^ p` maps `Uₘ` onto
-`Uₘ₊₁`; it is injective on `Uₘ` because `Uₘ` is torsion-free
-(`TauCeti.ClassFieldTheory.eq_one_of_isOfFinOrder_of_proj_eq_one`).
+Conversely, when $`p` is prime and no unit $`u \ne 1` of $`\mathcal{O} K` is congruent to one modulo
+$`p^m \mathfrak{f}`, {name}`TauCeti.ClassFieldTheory.classMap_eq_one_of_pow_eq_one` says that the
+$`p`-th power map on $`K_{n+1,m}` has kernel exactly $`K_{n+1,n}`. Comparing orders, it maps
+$`K_{n+1,m}` onto $`K_{n+1,m+1}`
+({forward}`TauCeti.ClassFieldTheory.map_powMonoidHom_ker_classMap`). These $`p`-th roots are unique
+at level $`n`, so they assemble to a $`p`-th root in the inverse limit, and $`x \mapsto x^p` maps
+$`U_m` onto $`U_{m+1}`; it is injective on $`U_m` because $`U_m` is torsion-free
+({name}`TauCeti.ClassFieldTheory.eq_one_of_isOfFinOrder_of_proj_eq_one`).
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.card_units_quotient_rayTowerModulus`: residue units along the tower.
-* `TauCeti.ClassFieldTheory.card_ker_classMap_rayTowerModulus`: when no unit `u ≠ 1` is congruent
-  to one modulo `pᵐ 𝔣`, `#K_{n,m} = p ^ ([K : ℚ] (n - m))` for `1 ≤ m ≤ n`.
-* `TauCeti.ClassFieldTheory.pow_pow_eq_one_of_classMap_eq_one`: `K_{n,m}` is killed by
-  `p ^ (n - m)`.
-* `TauCeti.ClassFieldTheory.map_powMonoidHom_ker_classMap`: `p`-th powers map `K_{n+1,m}` onto
-  `K_{n+1,m+1}`.
-* `TauCeti.ClassFieldTheory.relIndex_ker_proj_rayTowerClassGroupTower`,
-  `TauCeti.ClassFieldTheory.map_powMonoidHom_ker_proj_rayTowerClassGroupTower` and
-  `TauCeti.ClassFieldTheory.injOn_pow_ker_proj_rayTowerClassGroupTower`: in `lim_n Cl_{pⁿ 𝔣}`,
-  `[Uₘ : Uₙ] = p ^ ([K : ℚ] (n - m))`, and `x ↦ x ^ p` maps `Uₘ` bijectively onto `Uₘ₊₁`.
-* `TauCeti.ClassFieldTheory.pow_pow_mem_ker_restrictNormalHom_rayTowerField`: for `1 ≤ m ≤ n`,
-  the `p ^ (n - m)`-th power of an automorphism of `K(p^∞ 𝔣)` trivial on `K(pᵐ 𝔣)` is trivial
-  on `K(pⁿ 𝔣)`.
-* `TauCeti.ClassFieldTheory.relIndex_ker_restrictNormalHom_rayTowerField`,
-  `TauCeti.ClassFieldTheory.exists_pow_eq_of_restrictNormalHom_eq_one`,
-  `TauCeti.ClassFieldTheory.range_powMonoidHom_ker_restrictNormalHom_rayTowerField` and
-  `TauCeti.ClassFieldTheory.injOn_pow_ker_restrictNormalHom_rayTowerField`: the same for the
-  kernels of restriction from `K(p^∞ 𝔣)` to the fields `K(pᵐ 𝔣)`.
+* {forward}`TauCeti.ClassFieldTheory.card_units_quotient_rayTowerModulus`: residue units along the
+  tower.
+* {forward}`TauCeti.ClassFieldTheory.card_ker_classMap_rayTowerModulus`: when no unit $`u \ne 1` is
+  congruent to one modulo $`p^m \mathfrak{f}`, $`\# K_{n,m} = p^{[K : \mathbb{Q}] (n - m)}` for
+  $`1 \le m \le n`.
+* {forward}`TauCeti.ClassFieldTheory.pow_pow_eq_one_of_classMap_eq_one`: $`K_{n,m}` is killed by
+  $`p^{n - m}`.
+* {forward}`TauCeti.ClassFieldTheory.map_powMonoidHom_ker_classMap`: $`p`-th powers map $`K_{n+1,m}`
+  onto $`K_{n+1,m+1}`.
+* {forward}`TauCeti.ClassFieldTheory.relIndex_ker_proj_rayTowerClassGroupTower`,
+  {forward}`TauCeti.ClassFieldTheory.map_powMonoidHom_ker_proj_rayTowerClassGroupTower` and
+  {forward}`TauCeti.ClassFieldTheory.injOn_pow_ker_proj_rayTowerClassGroupTower`: in
+  $`\lim_n \operatorname{Cl}_{p^n \mathfrak{f}}`, $`[U_m : U_n] = p^{[K : \mathbb{Q}] (n - m)}`, and
+  $`x \mapsto x^p` maps $`U_m` bijectively onto $`U_{m+1}`.
+* {forward}`TauCeti.ClassFieldTheory.pow_pow_mem_ker_restrictNormalHom_rayTowerField`: for
+  $`1 \le m \le n`, the $`p^{n - m}`-th power of an automorphism of $`K(p^{\infty} \mathfrak{f})`
+  trivial on $`K(p^m \mathfrak{f})` is trivial on $`K(p^n \mathfrak{f})`.
+* {forward}`TauCeti.ClassFieldTheory.relIndex_ker_restrictNormalHom_rayTowerField`,
+  {forward}`TauCeti.ClassFieldTheory.exists_pow_eq_of_restrictNormalHom_eq_one`,
+  {forward}`TauCeti.ClassFieldTheory.range_powMonoidHom_ker_restrictNormalHom_rayTowerField` and
+  {forward}`TauCeti.ClassFieldTheory.injOn_pow_ker_restrictNormalHom_rayTowerField`: the same for
+  the kernels of restriction from $`K(p^{\infty} \mathfrak{f})` to the fields
+  $`K(p^m \mathfrak{f})`.
 
 ## References
 
 * A. A. Burungale and Y. Tian, *A rank zero p-converse to a theorem of Gross–Zagier, Kolyvagin
   and Rubin*, Ann. of Math. 203 (2026), §2.1.1.
-* K. Kato, *p-adic Hodge theory and values of zeta functions of modular forms*, Astérisque 295
+* K. Kato, _p-adic Hodge theory and values of zeta functions of modular forms_, Astérisque 295
   (2004), §15.1.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section
@@ -90,7 +104,8 @@ variable {K : Type} [Field K] [NumberField K] (p : ℕ) [NeZero p] (𝔣 : Modul
 
 /-! ### Counting along the tower of moduli -/
 
-/-- For `m, n ≥ 1` the moduli `pᵐ 𝔣` and `pⁿ 𝔣` have the same prime divisors. -/
+/-- For $`m, n \ge 1` the moduli $`p^m \mathfrak{f}` and $`p^n \mathfrak{f}` have the same prime
+divisors. -/
 private theorem mem_support_rayTowerModulus_iff {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
     (v : HeightOneSpectrum (𝓞 K)) :
     v ∈ (rayTowerModulus p 𝔣 m).support ↔ v.asIdeal ∣ (rayTowerModulus p 𝔣 n).finitePart := by
@@ -99,8 +114,9 @@ private theorem mem_support_rayTowerModulus_iff {m n : ℕ} (hm : 1 ≤ m) (hn :
   simp only [ne_eq, Nat.add_eq_zero_iff, mul_eq_zero]
   omega
 
-/-- **Residue units along the tower.** For `1 ≤ m ≤ n`, passing from `pᵐ 𝔣` to `pⁿ 𝔣` multiplies
-the number of residue units by `N(p) ^ (n - m) = p ^ ([K : ℚ] (n - m))`. -/
+/-- *Residue units along the tower.* For $`1 \le m \le n`, passing from $`p^m \mathfrak{f}` to
+$`p^n \mathfrak{f}` multiplies the number of residue units by
+$`N(p)^{n - m} = p^{[K : \mathbb{Q}] (n - m)}`. -/
 theorem card_units_quotient_rayTowerModulus {m n : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) :
     Nat.card (𝓞 K ⧸ (rayTowerModulus p 𝔣 n).finitePart)ˣ =
       p ^ (Module.finrank ℚ K * (n - m)) *
@@ -122,9 +138,10 @@ theorem card_units_quotient_rayTowerModulus {m n : ℕ} (hm : 1 ≤ m) (hmn : m 
   refine Nat.eq_of_mul_eq_mul_right hpos ?_
   rw [hn, mul_assoc, hm', hN, mul_assoc]
 
-/-- **The order of the kernel of a transition map along the tower.** For `1 ≤ m ≤ n`, the kernel
-`K_{n,m}` of `Cl_{pⁿ 𝔣} → Cl_{pᵐ 𝔣}`, times the index of the units congruent to one modulo `pⁿ 𝔣`
-among those congruent to one modulo `pᵐ 𝔣`, is `p ^ ([K : ℚ] (n - m))`. -/
+/-- *The order of the kernel of a transition map along the tower.* For $`1 \le m \le n`, the kernel
+$`K_{n,m}` of $`\operatorname{Cl}_{p^n \mathfrak{f}} \to \operatorname{Cl}_{p^m \mathfrak{f}}`,
+times the index of the units congruent to one modulo $`p^n \mathfrak{f}` among those congruent to
+one modulo $`p^m \mathfrak{f}`, is $`p^{[K : \mathbb{Q}] (n - m)}`. -/
 theorem card_ker_classMap_rayTowerModulus_mul_relIndex {m n : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) :
     Nat.card (classMap (rayTowerModulus_dvd_rayTowerModulus p 𝔣 hmn)).ker *
         (unitsCongruenceSubgroup (rayTowerModulus p 𝔣 n)).relIndex
@@ -152,9 +169,10 @@ theorem card_ker_classMap_rayTowerModulus_mul_relIndex {m n : ℕ} (hm : 1 ≤ m
   rw [hcm, hcn]
   ring
 
-/-- **The order of the kernel of a transition map deep in the tower.** If no unit `u ≠ 1` of `𝓞 K`
-is congruent to one modulo `pᵐ 𝔣`, then for `1 ≤ m ≤ n` the kernel of `Cl_{pⁿ 𝔣} → Cl_{pᵐ 𝔣}` has
-order `p ^ ([K : ℚ] (n - m))`. -/
+/-- *The order of the kernel of a transition map deep in the tower.* If no unit $`u \ne 1` of
+{lean}`𝓞 K` is congruent to one modulo $`p^m \mathfrak{f}`, then for $`1 \le m \le n` the kernel of
+$`\operatorname{Cl}_{p^n \mathfrak{f}} \to \operatorname{Cl}_{p^m \mathfrak{f}}` has order
+$`p^{[K : \mathbb{Q}] (n - m)}`. -/
 theorem card_ker_classMap_rayTowerModulus {m n : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n)
     (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥) :
     Nat.card (classMap (rayTowerModulus_dvd_rayTowerModulus p 𝔣 hmn)).ker =
@@ -163,8 +181,8 @@ theorem card_ker_classMap_rayTowerModulus {m n : ℕ} (hm : 1 ≤ m) (hmn : m �
 
 /-! ### Powers along the tower -/
 
-/-- If `x` is congruent to one modulo `pᵏ 𝔣` for some `k ≥ 1`, then `x ^ p` is congruent to one
-modulo `pᵏ⁺¹ 𝔣`. -/
+/-- If {lean}`x` is congruent to one modulo $`p^k \mathfrak{f}` for some $`k \ge 1`, then $`x^p` is
+congruent to one modulo $`p^{k+1} \mathfrak{f}`. -/
 private theorem isCongrOne_rayTowerModulus_succ_pow {k : ℕ} (hk : 1 ≤ k) {x : Kˣ}
     (hx : IsCongrOne (rayTowerModulus p 𝔣 k) x) :
     IsCongrOne (rayTowerModulus p 𝔣 (k + 1)) (x ^ p) := by
@@ -202,8 +220,9 @@ private theorem isCongrOne_rayTowerModulus_succ_pow {k : ℕ} (hk : 1 ≤ k) {x 
         push_cast
         ring
 
-/-- **Iterated `p`-th powers along the tower.** If `x` is congruent to one modulo `pᵏ 𝔣` for some
-`k ≥ 1`, then `x ^ (p ^ j)` is congruent to one modulo `pᵏ⁺ʲ 𝔣`. -/
+/-- *Iterated {lean}`p`-th powers along the tower.* If {lean}`x` is congruent to one modulo
+$`p^k \mathfrak{f}` for some $`k \ge 1`, then $`x^{p^j}` is congruent to one modulo
+$`p^{k+j} \mathfrak{f}`. -/
 theorem isCongrOne_rayTowerModulus_add_pow_pow {k : ℕ} (hk : 1 ≤ k) {x : Kˣ}
     (hx : IsCongrOne (rayTowerModulus p 𝔣 k) x) (j : ℕ) :
     IsCongrOne (rayTowerModulus p 𝔣 (k + j)) (x ^ p ^ j) := by
@@ -213,9 +232,9 @@ theorem isCongrOne_rayTowerModulus_add_pow_pow {k : ℕ} (hk : 1 ≤ k) {x : Kˣ
     rw [pow_succ, pow_mul, ← add_assoc]
     exact isCongrOne_rayTowerModulus_succ_pow p 𝔣 (hk.trans (Nat.le_add_right k j)) ih
 
-/-- **Iterated `p`-th powers of ray classes along the tower.** Let `1 ≤ m` and `m + j ≤ n`. If a
-ray class `c` of modulus `pⁿ 𝔣` is trivial modulo `pᵐ 𝔣`, then `c ^ (p ^ j)` is trivial modulo
-`pᵐ⁺ʲ 𝔣`. -/
+/-- *Iterated {lean}`p`-th powers of ray classes along the tower.* Let $`1 \le m` and
+$`m + j \le n`. If a ray class {lean}`c` of modulus $`p^n \mathfrak{f}` is trivial modulo
+$`p^m \mathfrak{f}`, then $`c^{p^j}` is trivial modulo $`p^{m+j} \mathfrak{f}`. -/
 theorem classMap_pow_pow_eq_one {m n j : ℕ} (hm : 1 ≤ m) (hmn : m + j ≤ n)
     {c : RayClassGroup (rayTowerModulus p 𝔣 n)}
     (hc : classMap (rayTowerModulus_dvd_rayTowerModulus p 𝔣 ((Nat.le_add_right m j).trans hmn))
@@ -229,8 +248,9 @@ theorem classMap_pow_pow_eq_one {m n j : ℕ} (hm : 1 ≤ m) (hmn : m + j ≤ n)
   refine ⟨x ^ p ^ j, isCongrOne_rayTowerModulus_add_pow_pow p 𝔣 hm hx j, ?_⟩
   rw [NumberFieldArithmetic.coe_idealsAwayInclusion, map_pow, hxI, Subgroup.coe_pow]
 
-/-- **The kernels of the transition maps have `p`-power exponent.** For `1 ≤ m ≤ n`, every ray
-class of modulus `pⁿ 𝔣` that is trivial modulo `pᵐ 𝔣` is killed by `p ^ (n - m)`. -/
+/-- *The kernels of the transition maps have {lean}`p`-power exponent.* For $`1 \le m \le n`, every
+ray class of modulus $`p^n \mathfrak{f}` that is trivial modulo $`p^m \mathfrak{f}` is killed by
+$`p^{n - m}`. -/
 theorem pow_pow_eq_one_of_classMap_eq_one {m n : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n)
     {c : RayClassGroup (rayTowerModulus p 𝔣 n)}
     (hc : classMap (rayTowerModulus_dvd_rayTowerModulus p 𝔣 hmn) c = 1) :
@@ -238,10 +258,11 @@ theorem pow_pow_eq_one_of_classMap_eq_one {m n : ℕ} (hm : 1 ≤ m) (hmn : m �
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hmn
   simpa using classMap_pow_pow_eq_one p 𝔣 hm le_rfl hc
 
-/-- **`p`-th roots of ray classes deep in the tower.** Let `p` be prime and `2 ≤ m ≤ n` be such
-that no unit `u ≠ 1` of `𝓞 K` is congruent to one modulo `pᵐ 𝔣`. Then `c ↦ c ^ p` maps the ray
-classes of modulus `pⁿ⁺¹ 𝔣` that are trivial modulo `pᵐ 𝔣` onto those that are trivial modulo
-`pᵐ⁺¹ 𝔣`. -/
+/-- *{lean}`p`-th roots of ray classes deep in the tower.* Let {lean}`p` be prime and
+$`2 \le m \le n` be such that no unit $`u \ne 1` of {lean}`𝓞 K` is congruent to one modulo
+$`p^m \mathfrak{f}`. Then $`c \mapsto c^p` maps the ray classes of modulus $`p^{n+1} \mathfrak{f}`
+that are trivial modulo $`p^m \mathfrak{f}` onto those that are trivial modulo
+$`p^{m+1} \mathfrak{f}`. -/
 theorem map_powMonoidHom_ker_classMap (hp : p.Prime) {m n : ℕ} (hm : 2 ≤ m) (hmn : m ≤ n)
     (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥) :
     (classMap (rayTowerModulus_dvd_rayTowerModulus p 𝔣 (hmn.trans n.le_succ))).ker.map
@@ -277,8 +298,9 @@ theorem map_powMonoidHom_ker_classMap (hp : p.Prime) {m n : ℕ} (hm : 2 ≤ m) 
   congr 2
   omega
 
-/-- `p`-th roots deep in the tower are unique one level down: two ray classes of modulus `pⁿ⁺¹ 𝔣`
-that are trivial modulo `pᵐ 𝔣` and have the same `p`-th power agree modulo `pⁿ 𝔣`. -/
+/-- {lean}`p`-th roots deep in the tower are unique one level down: two ray classes of modulus
+$`p^{n+1} \mathfrak{f}` that are trivial modulo $`p^m \mathfrak{f}` and have the same {lean}`p`-th
+power agree modulo $`p^n \mathfrak{f}`. -/
 private theorem classMap_eq_classMap_of_pow_eq_pow (hp : p.Prime) {m n : ℕ} (hm : 2 ≤ m)
     (hmn : m ≤ n) (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥)
     {c₁ c₂ : RayClassGroup (rayTowerModulus p 𝔣 (n + 1))}
@@ -292,12 +314,14 @@ private theorem classMap_eq_classMap_of_pow_eq_pow (hp : p.Prime) {m n : ℕ} (h
     (by rw [map_mul, map_inv, h₁, h₂, inv_one, mul_one])
     (by rw [mul_pow, inv_pow, h, mul_inv_cancel])
 
-/-! ### The filtration of the inverse limit `lim_n Cl_{pⁿ 𝔣}` -/
+/-! ### The filtration of the inverse limit $`\lim_n \operatorname{Cl}_{p^n \mathfrak{f}}` -/
 
 variable {p 𝔣}
 
-/-- The image of the kernel `Uₘ` of `lim_n Cl_{pⁿ 𝔣} → Cl_{pᵐ 𝔣}` in `Cl_{pⁿ 𝔣}` is the kernel of
-the transition map `Cl_{pⁿ 𝔣} → Cl_{pᵐ 𝔣}`. -/
+/-- The image of the kernel $`U_m` of
+$`\lim_n \operatorname{Cl}_{p^n \mathfrak{f}} \to \operatorname{Cl}_{p^m \mathfrak{f}}` in
+$`\operatorname{Cl}_{p^n \mathfrak{f}}` is the kernel of the transition map
+$`\operatorname{Cl}_{p^n \mathfrak{f}} \to \operatorname{Cl}_{p^m \mathfrak{f}}`. -/
 theorem map_proj_ker_proj_rayTowerClassGroupTower {m n : ℕ} (hmn : m ≤ n) :
     ((rayTowerClassGroupTower p 𝔣).proj m).ker.map ((rayTowerClassGroupTower p 𝔣).proj n) =
       (classMap (rayTowerModulus_dvd_rayTowerModulus p 𝔣 hmn)).ker := by
@@ -311,9 +335,11 @@ theorem map_proj_ker_proj_rayTowerClassGroupTower {m n : ℕ} (hmn : m ≤ n) :
   rw [← classMap_rayTowerClassGroupTower_lim p 𝔣 x hmn, ← hxx', GroupTower.proj_apply,
     classMap_rayTowerClassGroupTower_lim p 𝔣 x' hmn, hx']
 
-/-- **The indices of the filtration of `lim_n Cl_{pⁿ 𝔣}`.** If `1 ≤ m ≤ n` and no unit `u ≠ 1` of
-`𝓞 K` is congruent to one modulo `pᵐ 𝔣`, then the kernel of the projection to `Cl_{pⁿ 𝔣}` has index
-`p ^ ([K : ℚ] (n - m))` in the kernel of the projection to `Cl_{pᵐ 𝔣}`. -/
+/-- *The indices of the filtration of $`\lim_n \operatorname{Cl}_{p^n \mathfrak{f}}`.* If
+$`1 \le m \le n` and no unit $`u \ne 1` of {lean}`𝓞 K` is congruent to one modulo
+$`p^m \mathfrak{f}`, then the kernel of the projection to $`\operatorname{Cl}_{p^n \mathfrak{f}}`
+has index $`p^{[K : \mathbb{Q}] (n - m)}` in the kernel of the projection to
+$`\operatorname{Cl}_{p^m \mathfrak{f}}`. -/
 theorem relIndex_ker_proj_rayTowerClassGroupTower {m n : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n)
     (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥) :
     ((rayTowerClassGroupTower p 𝔣).proj n).ker.relIndex
@@ -322,10 +348,11 @@ theorem relIndex_ker_proj_rayTowerClassGroupTower {m n : ℕ} (hm : 1 ≤ m) (hm
   rw [Subgroup.relIndex_ker, map_proj_ker_proj_rayTowerClassGroupTower hmn,
     card_ker_classMap_rayTowerModulus p 𝔣 hm hmn hU]
 
-/-- **`p`-th roots in the filtration of `lim_n Cl_{pⁿ 𝔣}`.** Let `p` be prime and `m ≥ 2` be such
-that no unit `u ≠ 1` of `𝓞 K` is congruent to one modulo `pᵐ 𝔣`. Every element of
-`lim_n Cl_{pⁿ 𝔣}` that is trivial in `Cl_{pᵐ⁺¹ 𝔣}` is the `p`-th power of an element that is
-trivial in `Cl_{pᵐ 𝔣}`. -/
+/-- *{lean}`p`-th roots in the filtration of $`\lim_n \operatorname{Cl}_{p^n \mathfrak{f}}`.* Let
+{lean}`p` be prime and $`m \ge 2` be such that no unit $`u \ne 1` of {lean}`𝓞 K` is congruent to one
+modulo $`p^m \mathfrak{f}`. Every element of $`\lim_n \operatorname{Cl}_{p^n \mathfrak{f}}` that is
+trivial in $`\operatorname{Cl}_{p^{m+1} \mathfrak{f}}` is the {lean}`p`-th power of an element that
+is trivial in $`\operatorname{Cl}_{p^m \mathfrak{f}}`. -/
 theorem exists_pow_eq_of_proj_eq_one (hp : p.Prime) {m : ℕ} (hm : 2 ≤ m)
     (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥)
     {y : (rayTowerClassGroupTower p 𝔣).lim}
@@ -364,9 +391,12 @@ theorem exists_pow_eq_of_proj_eq_one (hp : p.Prime) {m : ℕ} (hm : 2 ≤ m)
   simp only [map_pow, GroupTower.proj_apply, x]
   rw [← map_pow, hcy, classMap_rayTowerClassGroupTower_lim p 𝔣 y (by omega)]
 
-/-- **`p`-th powers map each step of the filtration onto the next.** Let `p` be prime and `m ≥ 2`
-be such that no unit `u ≠ 1` of `𝓞 K` is congruent to one modulo `pᵐ 𝔣`. Then `x ↦ x ^ p` maps the
-kernel of `lim_n Cl_{pⁿ 𝔣} → Cl_{pᵐ 𝔣}` onto the kernel of `lim_n Cl_{pⁿ 𝔣} → Cl_{pᵐ⁺¹ 𝔣}`. -/
+/-- *{lean}`p`-th powers map each step of the filtration onto the next.* Let {lean}`p` be prime and
+$`m \ge 2` be such that no unit $`u \ne 1` of {lean}`𝓞 K` is congruent to one modulo
+$`p^m \mathfrak{f}`. Then $`x \mapsto x^p` maps the kernel of
+$`\lim_n \operatorname{Cl}_{p^n \mathfrak{f}} \to \operatorname{Cl}_{p^m \mathfrak{f}}` onto the
+kernel of
+$`\lim_n \operatorname{Cl}_{p^n \mathfrak{f}} \to \operatorname{Cl}_{p^{m+1} \mathfrak{f}}`. -/
 theorem map_powMonoidHom_ker_proj_rayTowerClassGroupTower (hp : p.Prime) {m : ℕ} (hm : 2 ≤ m)
     (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥) :
     ((rayTowerClassGroupTower p 𝔣).proj m).ker.map (powMonoidHom p) =
@@ -381,9 +411,11 @@ theorem map_powMonoidHom_ker_proj_rayTowerClassGroupTower (hp : p.Prime) {m : �
   · obtain ⟨x, hx, rfl⟩ := exists_pow_eq_of_proj_eq_one hp hm hU hy
     exact ⟨x, hx, rfl⟩
 
-/-- **`p`-th roots in the filtration are unique.** If `m ≥ 2` and no unit `u ≠ 1` of `𝓞 K` is
-congruent to one modulo `pᵐ 𝔣`, then `x ↦ x ^ p` is injective on the kernel of
-`lim_n Cl_{pⁿ 𝔣} → Cl_{pᵐ 𝔣}`, which is torsion-free. -/
+/-- *{lean}`p`-th roots in the filtration are unique.* If $`m \ge 2` and no unit $`u \ne 1` of
+{lean}`𝓞 K` is congruent to one modulo $`p^m \mathfrak{f}`, then $`x \mapsto x^p` is injective on
+the kernel of
+$`\lim_n \operatorname{Cl}_{p^n \mathfrak{f}} \to \operatorname{Cl}_{p^m \mathfrak{f}}`, which is
+torsion-free. -/
 theorem injOn_pow_ker_proj_rayTowerClassGroupTower {m : ℕ} (hm : 2 ≤ m)
     (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥) :
     Set.InjOn (· ^ p)
@@ -396,11 +428,13 @@ theorem injOn_pow_ker_proj_rayTowerClassGroupTower {m : ℕ} (hm : 2 ≤ m)
   beta_reduce at hxy
   rw [mul_pow, inv_pow, hxy, mul_inv_cancel]
 
-/-! ### The filtration of `Gal(K(p^∞ 𝔣)/K)` -/
+/-! ### The filtration of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` -/
 
-/-- **The indices of the filtration of `Gal(K(p^∞ 𝔣)/K)`.** If `1 ≤ m ≤ n` and no unit `u ≠ 1` of
-`𝓞 K` is congruent to one modulo `pᵐ 𝔣`, then the automorphisms of `K(p^∞ 𝔣)` trivial on `K(pⁿ 𝔣)`
-have index `p ^ ([K : ℚ] (n - m))` among those trivial on `K(pᵐ 𝔣)`. -/
+/-- *The indices of the filtration of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)`.* If
+$`1 \le m \le n` and no unit $`u \ne 1` of {lean}`𝓞 K` is congruent to one modulo
+$`p^m \mathfrak{f}`, then the automorphisms of $`K(p^{\infty} \mathfrak{f})` trivial on
+$`K(p^n \mathfrak{f})` have index $`p^{[K : \mathbb{Q}] (n - m)}` among those trivial on
+$`K(p^m \mathfrak{f})`. -/
 theorem relIndex_ker_restrictNormalHom_rayTowerField {m n : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n)
     (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥) :
     (inclusion (rayClassField_le_rayTowerField p 𝔣 n)).restrictNormalHom.ker.relIndex
@@ -410,9 +444,10 @@ theorem relIndex_ker_restrictNormalHom_rayTowerField {m n : ℕ} (hm : 1 ≤ m) 
     Subgroup.relIndex_map_map_of_injective _ _ (rayTowerArtinEquiv p 𝔣).injective,
     relIndex_ker_proj_rayTowerClassGroupTower hm hmn hU]
 
-/-- **`p`-th roots in the filtration of `Gal(K(p^∞ 𝔣)/K)`.** Let `p` be prime and `m ≥ 2` be such
-that no unit `u ≠ 1` of `𝓞 K` is congruent to one modulo `pᵐ 𝔣`. Every automorphism of
-`K(p^∞ 𝔣)` trivial on `K(pᵐ⁺¹ 𝔣)` is the `p`-th power of one trivial on `K(pᵐ 𝔣)`. -/
+/-- *{lean}`p`-th roots in the filtration of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)`.*
+Let {lean}`p` be prime and $`m \ge 2` be such that no unit $`u \ne 1` of {lean}`𝓞 K` is congruent to
+one modulo $`p^m \mathfrak{f}`. Every automorphism of $`K(p^{\infty} \mathfrak{f})` trivial on
+$`K(p^{m+1} \mathfrak{f})` is the {lean}`p`-th power of one trivial on $`K(p^m \mathfrak{f})`. -/
 theorem exists_pow_eq_of_restrictNormalHom_eq_one (hp : p.Prime) {m : ℕ} (hm : 2 ≤ m)
     (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥) {σ : Gal(rayTowerField p 𝔣/K)}
     (hσ : (inclusion (rayClassField_le_rayTowerField p 𝔣 (m + 1))).restrictNormalHom σ = 1) :
@@ -425,9 +460,10 @@ theorem exists_pow_eq_of_restrictNormalHom_eq_one (hp : p.Prime) {m : ℕ} (hm :
   rw [← MonoidHom.mem_ker, ← map_ker_proj_rayTowerArtinEquiv]
   exact ⟨x, hx, rfl⟩
 
-/-- **The filtration of `Gal(K(p^∞ 𝔣)/K)` modulo `p`-power exponents.** For `1 ≤ m ≤ n`, the
-`p ^ (n - m)`-th power of an automorphism of `K(p^∞ 𝔣)` trivial on `K(pᵐ 𝔣)` is trivial on
-`K(pⁿ 𝔣)`. No condition on the units of `𝓞 K` is needed. -/
+/-- *The filtration of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` modulo {lean}`p`-power
+exponents.* For $`1 \le m \le n`, the $`p^{n - m}`-th power of an automorphism of
+$`K(p^{\infty} \mathfrak{f})` trivial on $`K(p^m \mathfrak{f})` is trivial on
+$`K(p^n \mathfrak{f})`. No condition on the units of {lean}`𝓞 K` is needed. -/
 theorem pow_pow_mem_ker_restrictNormalHom_rayTowerField {m n : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n)
     {σ : Gal(rayTowerField p 𝔣/K)}
     (hσ : σ ∈ (inclusion (rayClassField_le_rayTowerField p 𝔣 m)).restrictNormalHom.ker) :
@@ -446,10 +482,11 @@ open scoped IsMulCommutative
 
 -- The numeral is typed as `(1 : ℕ)`: with an untyped `1`, resolving `.ker` searches for the
 -- `Normal` instance of `K(pᵐ⁺¹ 𝔣)` before the level is known to be a natural number, and times out.
-/-- **The `p`-th powers in the filtration of `Gal(K(p^∞ 𝔣)/K)`.** Let `p` be prime and `m ≥ 2` be
-such that no unit `u ≠ 1` of `𝓞 K` is congruent to one modulo `pᵐ 𝔣`. Inside the group `Uₘ` of
-automorphisms of `K(p^∞ 𝔣)` trivial on `K(pᵐ 𝔣)`, the `p`-th powers are exactly the elements of
-`Uₘ₊₁`. -/
+/-- *The {lean}`p`-th powers in the filtration of
+$`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)`.* Let {lean}`p` be prime and $`m \ge 2` be such
+that no unit $`u \ne 1` of {lean}`𝓞 K` is congruent to one modulo $`p^m \mathfrak{f}`. Inside the
+group $`U_m` of automorphisms of $`K(p^{\infty} \mathfrak{f})` trivial on $`K(p^m \mathfrak{f})`,
+the {lean}`p`-th powers are exactly the elements of $`U_{m+1}`. -/
 theorem range_powMonoidHom_ker_restrictNormalHom_rayTowerField (hp : p.Prime) {m : ℕ}
     (hm : 2 ≤ m) (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥) :
     (powMonoidHom p : (inclusion (rayClassField_le_rayTowerField p 𝔣 m)).restrictNormalHom.ker →*
@@ -468,9 +505,10 @@ theorem range_powMonoidHom_ker_restrictNormalHom_rayTowerField (hp : p.Prime) {m
 
 end Comm
 
-/-- **`p`-th roots in the filtration of `Gal(K(p^∞ 𝔣)/K)` are unique.** If `m ≥ 2` and no unit
-`u ≠ 1` of `𝓞 K` is congruent to one modulo `pᵐ 𝔣`, then `σ ↦ σ ^ p` is injective on the
-automorphisms of `K(p^∞ 𝔣)` trivial on `K(pᵐ 𝔣)`. -/
+/-- *{lean}`p`-th roots in the filtration of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` are
+unique.* If $`m \ge 2` and no unit $`u \ne 1` of {lean}`𝓞 K` is congruent to one modulo
+$`p^m \mathfrak{f}`, then $`\sigma \mapsto \sigma^p` is injective on the automorphisms of
+$`K(p^{\infty} \mathfrak{f})` trivial on $`K(p^m \mathfrak{f})`. -/
 theorem injOn_pow_ker_restrictNormalHom_rayTowerField {m : ℕ} (hm : 2 ≤ m)
     (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥) :
     Set.InjOn (· ^ p) ((inclusion (rayClassField_le_rayTowerField p 𝔣 m)).restrictNormalHom.ker :

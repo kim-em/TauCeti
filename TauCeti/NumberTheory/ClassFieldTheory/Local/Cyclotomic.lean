@@ -19,99 +19,120 @@ import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
 import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Cyclotomic
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
 import TauCeti.Topology.Algebra.ValuativeRel.ContinuousRingHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Artin symbols on roots of unity
 
-Let `K` be a nonarchimedean local field whose residue field has `q` elements, and let `π` be a
-uniformizer of `K`. For every finite Galois extension `L/K`, the local Artin symbol of `π` acts on
-the roots of unity of `L` of order prime to `q` by `ζ ↦ ζ ^ q`. The extension need not be
-unramified: such roots of unity generate an unramified subextension, on which the Artin symbol of
-`π` is arithmetic Frobenius.
+Let $`K` be a nonarchimedean local field whose residue field has $`q` elements, and let $`\pi` be a
+uniformizer of $`K`. For every finite Galois extension $`L/K`, the local Artin symbol of $`\pi` acts
+on the roots of unity of $`L` of order prime to $`q` by $`\zeta \mapsto \zeta^q`. The extension need
+not be unramified: such roots of unity generate an unramified subextension, on which the Artin
+symbol of $`\pi` is arithmetic Frobenius.
 
 This is the local cyclotomic input of the cyclotomic normalization of the local Artin map: over
-`ℚ_ℓ`, the Artin symbol of `ℓ` acts on the `pⁿ`-th roots of unity, `p ≠ ℓ`, by `ζ ↦ ζ ^ ℓ`
-(`localArtinMap_cyclotomic_padic`). For `ℚ₂(ζ₅)/ℚ₂`, which is unramified of degree four, the
-Artin symbol of `2` is `ζ₅ ↦ ζ₅ ^ 2` (`localArtinMap_Q2_zeta5`); with geometric Frobenius the
-exponent would be `3`.
+$`\mathbb{Q}_{\mathcal{l}}`, the Artin symbol of $`\mathcal{l}` acts on the $`p^n`-th roots of
+unity, $`p \ne \mathcal{l}`, by $`\zeta \mapsto \zeta^{\mathcal{l}}`
+({forward (full := TauCeti.ClassFieldTheory.localArtinMap_cyclotomic_padic)}`localArtinMap_cyclotomic_padic`).
+For $`\mathbb{Q}_2(\zeta_5)/\mathbb{Q}_2`, which is unramified of degree four, the Artin symbol of
+$`2` is $`\zeta_5 \mapsto \zeta_5^2`
+({forward (full := TauCeti.ClassFieldTheory.localArtinMap_Q2_zeta5)}`localArtinMap_Q2_zeta5`); with
+geometric Frobenius the exponent would be $`3`.
 
-The same input computes the `p`-adic cyclotomic character of absolute Artin symbols when `p` is
-not the residue characteristic: the Artin symbol of a unit lies in inertia, which fixes the roots
-of unity of `p`-power order, and that of a uniformizer is a Frobenius lift, which raises them to
-the `q`-th power, so `χ_p(Art_K(x)) = q ^ v_K(x)`. For every `p`, norm functoriality of the Artin
-map reduces the cyclotomic character of the Artin symbols of a finite extension `L/K` to those of
-`K`: `χ_L(Art_L(x)) = χ_K(Art_K(N_{L/K} x))`. When `p` is the residue characteristic, this passes
-the cyclotomic character of Artin symbols from `ℚ_p` to its finite extensions.
+The same input computes the $`p`-adic cyclotomic character of absolute Artin symbols when $`p` is
+not the residue characteristic: the Artin symbol of a unit lies in inertia, which fixes the roots of
+unity of $`p`-power order, and that of a uniformizer is a Frobenius lift, which raises them to the
+$`q`-th power, so $`\chi_p(\operatorname{Art}_K(x)) = q^{v_K(x)}`. For every $`p`, norm
+functoriality of the Artin map reduces the cyclotomic character of the Artin symbols of a finite
+extension $`L/K` to those of $`K`:
+$`\chi_L(\operatorname{Art}_L(x)) = \chi_K(\operatorname{Art}_K(N_{L/K}(x)))`. When $`p` is the
+residue characteristic, this passes the cyclotomic character of Artin symbols from $`\mathbb{Q}_p`
+to its finite extensions.
 
-On the roots of unity of `p`-power order, the Artin symbol of `p` over `ℚ_p` acts trivially: `p`
-is the norm of `ζ - 1` from `ℚ_p(ζ)` for every primitive `pⁿ`-th root of unity `ζ` with `pⁿ ≠ 2`.
-So the `p`-adic cyclotomic character takes the value `1` on every lift of `Art_{ℚ_p}(p)` to the
-absolute Galois group (`localCyclotomicCharacter_artinMap_padic_uniformizer`). Together with the
-value of the cyclotomic character on the Artin symbols of units, this determines the cyclotomic
-character on the whole image of the Artin map of `ℚ_p`.
+On the roots of unity of $`p`-power order, the Artin symbol of $`p` over $`\mathbb{Q}_p` acts
+trivially: $`p` is the norm of $`\zeta - 1` from $`\mathbb{Q}_p(\zeta)` for every primitive
+$`p^n`-th root of unity $`\zeta` with $`p^n \ne 2`. So the $`p`-adic cyclotomic character takes the
+value $`1` on every lift of $`\operatorname{Art}_{\mathbb{Q}_p}(p)` to the absolute Galois group
+({forward (full := TauCeti.ClassFieldTheory.localCyclotomicCharacter_artinMap_padic_uniformizer)}`localCyclotomicCharacter_artinMap_padic_uniformizer`).
+Together with the value of the cyclotomic character on the Artin symbols of units, this determines
+the cyclotomic character on the whole image of the Artin map of $`\mathbb{Q}_p`.
 
-Over `ℚ_p`, the cyclotomic character and the action on the roots of unity of order prime to `p` can
-be prescribed independently: for `u ∈ ℤ_pˣ` and `f ≥ 1` some `ρ ∈ G_{ℚ_p}` has `χ_cyc(ρ) = u` and
-acts on the `(p^f − 1)`-st roots of unity as `ζ ↦ ζ ^ p`
-(`exists_localCyclotomicCharacter_eq_and_apply_of_pow_eq_one`). This is the finite-level linear
-disjointness of `ℚ_p(μ_{p^∞})` and the unramified extension of degree `f` that the comparison of
-the Artin symbols of units with the explicit cyclotomic symbols needs.
+Over $`\mathbb{Q}_p`, the cyclotomic character and the action on the roots of unity of order prime
+to $`p` can be prescribed independently: for $`u \in \mathbb{Z}_p^x` and $`f \ge 1` some
+$`\rho \in G_{\mathbb{Q}_p}` has $`\chi_{\mathrm{cyc}}(\rho) = u` and acts on the $`(p^f - 1)`-st
+roots of unity as $`\zeta \mapsto \zeta^p`
+({forward (full := TauCeti.ClassFieldTheory.exists_localCyclotomicCharacter_eq_and_apply_of_pow_eq_one)}`exists_localCyclotomicCharacter_eq_and_apply_of_pow_eq_one`).
+This is the finite-level linear disjointness of $`\mathbb{Q}_p(\mu_{p^{\infty}})` and the unramified
+extension of degree $`f` that the comparison of the Artin symbols of units with the explicit
+cyclotomic symbols needs.
 
-Since the image of the absolute Artin map is dense in `G_K^ab`, the image of the `p`-adic
-cyclotomic character of `G_K` is the closure of its values on Artin symbols
-(`range_localCyclotomicCharacter`). This is how the image is computed from evaluations of the
-cyclotomic character at units and at a uniformizer.
+Since the image of the absolute Artin map is dense in $`G_K^{\mathrm{ab}}`, the image of the
+$`p`-adic cyclotomic character of $`G_K` is the closure of its values on Artin symbols
+({forward (full := TauCeti.ClassFieldTheory.range_localCyclotomicCharacter)}`range_localCyclotomicCharacter`).
+This is how the image is computed from evaluations of the cyclotomic character at units and at a
+uniformizer.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.localArtinMap_cyclotomic_uniformizer`: the Artin symbol of a
-  uniformizer raises every root of unity of order prime to `q` to the `q`-th power.
-* `TauCeti.ClassFieldTheory.localArtinMap_cyclotomic_padic`: over `ℚ_[p]`, the Artin symbol of
-  `p` raises every root of unity of order prime to `p` to the `p`-th power.
-* `TauCeti.ClassFieldTheory.localArtinMap_Q2_zeta5`: over `ℚ_[2]`, the Artin symbol of `2` sends
-  a fifth root of unity `ζ` to `ζ ^ 2`.
-* `TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap`: for `p` different
-  from the residue characteristic, `χ_p(Art_K(x)) = q ^ v_K(x)`.
-* `TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap_norm`: the cyclotomic
-  character of the Artin symbol of `x ∈ Lˣ` is that of the Artin symbol of `N_{L/K} x`.
-* `TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap_congr`: the cyclotomic
-  character of the Artin symbols is unchanged by a continuous isomorphism of local fields.
-* `TauCeti.ClassFieldTheory.localCyclotomicCharacter_artinMap_padic_uniformizer`: the `p`-adic
-  cyclotomic character of the Artin symbol of `p` over `ℚ_[p]` is `1`.
-* `TauCeti.ClassFieldTheory.exists_localCyclotomicCharacter_eq_and_apply_of_pow_eq_one`: an
-  element of `G_{ℚ_p}` with prescribed cyclotomic character acting as Frobenius on the
-  `(p^f − 1)`-st roots of unity.
-* `TauCeti.ClassFieldTheory.range_localCyclotomicCharacter`: the image of the cyclotomic
-  character of `G_K` is the closure of its values on the absolute Artin symbols.
+* {forward}`TauCeti.ClassFieldTheory.localArtinMap_cyclotomic_uniformizer`: the Artin symbol of a
+  uniformizer raises every root of unity of order prime to $`q` to the $`q`-th power.
+* {forward}`TauCeti.ClassFieldTheory.localArtinMap_cyclotomic_padic`: over $`\mathbb{Q}_p`, the
+  Artin symbol of $`p` raises every root of unity of order prime to $`p` to the $`p`-th power.
+* {forward}`TauCeti.ClassFieldTheory.localArtinMap_Q2_zeta5`: over {lean}`ℚ_[2]`, the Artin symbol
+  of $`2` sends a fifth root of unity $`\zeta` to $`\zeta^2`.
+* {forward}`TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap`: for $`p`
+  different from the residue characteristic, $`\chi_p(\operatorname{Art}_K(x)) = q^{v_K(x)}`.
+* {forward}`TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap_norm`: the
+  cyclotomic character of the Artin symbol of $`x \in L^x` is that of the Artin symbol of
+  $`N_{L/K} x`.
+* {forward}`TauCeti.ClassFieldTheory.abelianizedLocalCyclotomicCharacter_artinMap_congr`: the
+  cyclotomic character of the Artin symbols is unchanged by a continuous isomorphism of local
+  fields.
+* {forward}`TauCeti.ClassFieldTheory.localCyclotomicCharacter_artinMap_padic_uniformizer`: the
+  $`p`-adic cyclotomic character of the Artin symbol of $`p` over $`\mathbb{Q}_p` is $`1`.
+* {forward}`TauCeti.ClassFieldTheory.exists_localCyclotomicCharacter_eq_and_apply_of_pow_eq_one`: an
+  element of $`G_{\mathbb{Q}_p}` with prescribed cyclotomic character acting as Frobenius on the
+  $`(p^f - 1)`-st roots of unity.
+* {forward}`TauCeti.ClassFieldTheory.range_localCyclotomicCharacter`: the image of the cyclotomic
+  character of $`G_K` is the closure of its values on the absolute Artin symbols.
 
 ## Implementation notes
 
-The roots of unity in question lie in the unramified extension `unramifiedExtension K Kˢ f` of
-some degree `f`, where the finite local Artin map sends `π` to arithmetic Frobenius
-(`localArtinMap_uniformizer`). The absolute local Artin map compares the Artin symbol on this
-extension with the Artin symbol on `L` (`artinMap_restrict`), and the action on a root of unity
-factors through the abelian group `(ℤ/nℤ)ˣ` (`IsPrimitiveRoot.autToPow`), so it only depends on
-the class of an automorphism in `Gal(L/K)ᵃᵇ`.
+The roots of unity in question lie in the unramified extension
+$`\operatorname{unramifiedExtension}(K, K^s, f)` of some degree $`f`, where the finite local Artin
+map sends $`\pi` to arithmetic Frobenius
+({name (full := TauCeti.ClassFieldTheory.localArtinMap_uniformizer)}`localArtinMap_uniformizer`).
+The absolute local Artin map compares the Artin symbol on this extension with the Artin symbol on
+$`L` ({name (full := TauCeti.ClassFieldTheory.artinMap_restrict)}`artinMap_restrict`), and the
+action on a root of unity factors through the abelian group $`(\mathbb{Z}/n\mathbb{Z})^\times`
+({name}`IsPrimitiveRoot.autToPow`), so it only depends on the class of an automorphism in
+$`\operatorname{Gal}(L/K)^{\mathrm{ab}}`.
 
-For the roots of unity of `p`-power order over `ℚ_[p]`, the norm computation is Mathlib's
-`IsPrimitiveRoot.sub_one_norm_isPrimePow`, which needs `Φ_{pⁿ}` to be irreducible over `ℚ_[p]`
-(`TauCeti.irreducible_cyclotomic_prime_pow_ratPadic`). A norm has trivial finite Artin symbol
-(`localArtinMap_eq_zero_iff`), so the restriction of a lift of `Art_{ℚ_p}(p)` to `ℚ_p(ζ)` is
-trivial by `artinMap_restrict` and the injectivity of `IsPrimitiveRoot.autToPow`.
+For the roots of unity of $`p`-power order over $`\mathbb{Q}_p`, the norm computation is Mathlib's
+{name}`IsPrimitiveRoot.sub_one_norm_isPrimePow`, which needs $`\Phi_{p^n}` to be irreducible over
+$`\mathbb{Q}_p` ({name}`TauCeti.irreducible_cyclotomic_prime_pow_ratPadic`). A norm has trivial
+finite Artin symbol
+({name (full := TauCeti.ClassFieldTheory.localArtinMap_eq_zero_iff)}`localArtinMap_eq_zero_iff`), so
+the restriction of a lift of $`\operatorname{Art}_{\mathbb{Q}_p}(p)` to $`\mathbb{Q}_p(\zeta)` is
+trivial by {name (full := TauCeti.ClassFieldTheory.artinMap_restrict)}`artinMap_restrict` and the
+injectivity of {name}`IsPrimitiveRoot.autToPow`.
 
-For the independent prescription, the cyclotomic character of `G_{ℚ_p}` is surjective
-(`surjective_localCyclotomicCharacter_ratPadic`), so some `ρ₀` has `χ_cyc(ρ₀) = u`. A lift `τ` of
-the Artin symbol of `p` has trivial cyclotomic character and is an arithmetic Frobenius lift; its
-restriction to the unramified extension of degree `f` is that extension's Frobenius, which
-generates its Galois group (`IsArithFrobeniusLift.zpowers_restrictNormalHom_unramifiedExtension`).
-So `ρ₀` restricts there to a power `τ ^ j`, and `ρ = ρ₀ τ⁻ʲ τ` has character `u` and acts on the
-unramified extension as `τ` does.
+For the independent prescription, the cyclotomic character of $`G_{\mathbb{Q}_p}` is surjective
+({name (full := TauCeti.surjective_localCyclotomicCharacter_ratPadic)}`surjective_localCyclotomicCharacter_ratPadic`),
+so some $`\rho_0` has $`\chi_{\mathrm{cyc}}(\rho_0) = u`. A lift $`\tau` of the Artin symbol of $`p`
+has trivial cyclotomic character and is an arithmetic Frobenius lift; its restriction to the
+unramified extension of degree $`f` is that extension's Frobenius, which generates its Galois group
+({name (full := TauCeti.IsArithFrobeniusLift.zpowers_restrictNormalHom_unramifiedExtension)}`IsArithFrobeniusLift.zpowers_restrictNormalHom_unramifiedExtension`).
+So $`\rho_0` restricts there to a power $`\tau^j`, and $`\rho = \rho_0 \tau^{-j} \tau` has character
+$`u` and acts on the unramified extension as $`\tau` does.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XIII, §4.
-* J. Neukirch, *Algebraic Number Theory*, Chapter V, §1, and §2 for the norm residue symbol
-  over `ℚ_p`.
+* J.-P. Serre, _Local Fields_, Chapter XIII, §4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter V, §1, and §2 for the norm residue symbol
+  over $`\mathbb{Q}_p`.
 -/
 
 public section
@@ -129,8 +150,8 @@ variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
 local notation "𝓤" f:max => unramifiedExtension K (SeparableClosure K) f
 
 /-- An automorphism of the separable closure representing the absolute Artin symbol of a
-uniformizer acts on the roots of `X^{q^f} − X` by the `q`-th power map: it restricts to arithmetic
-Frobenius on the unramified extension of degree `f`. -/
+uniformizer acts on the roots of $`X^{q^f} - X` by the $`q`-th power map: it restricts to arithmetic
+Frobenius on the unramified extension of degree {lean}`f`. -/
 private theorem absoluteGaloisGroupRestrictEquiv_apply_of_pow_natCard_pow_eq_self
     {π : Kˣ} (hπ : IsUniformizer K π) {σ : Field.absoluteGaloisGroup K}
     (hσ : (σ : Field.absoluteGaloisGroupAbelianization K) = artinMap K π)
@@ -156,10 +177,11 @@ private theorem absoluteGaloisGroupRestrictEquiv_apply_of_pow_natCard_pow_eq_sel
   rw [hres, frobeniusAlgEquiv_apply_of_pow_natCard_pow_eq_self hf hy] at h
   exact h.symm
 
-/-- **The local Artin symbol of a uniformizer on roots of unity.** Let `L/K` be a finite Galois
-extension of a nonarchimedean local field whose residue field has `q` elements, and let `σ`
-represent the local Artin symbol of a uniformizer `π` in `Gal(L/K)ᵃᵇ`. Then `σ ζ = ζ ^ q` for every
-`ζ ∈ L` with `ζ ^ m = 1` and `m` prime to `q`. -/
+/-- *The local Artin symbol of a uniformizer on roots of unity.* Let $`L/K` be a finite Galois
+extension of a nonarchimedean local field whose residue field has $`q` elements, and let {lean}`σ`
+represent the local Artin symbol of a uniformizer {lean}`π` in
+$`\operatorname{Gal}(L/K)^{\mathrm{ab}}`. Then $`\sigma \zeta = \zeta^q` for every $`\zeta \in L`
+with $`\zeta^m = 1` and {lean}`m` prime to $`q`. -/
 theorem localArtinMap_cyclotomic_uniformizer (L : Type*) [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsGalois K L] (ι : L →ₐ[K] SeparableClosure K) {π : Kˣ}
     (hπ : IsUniformizer K π) {σ : Gal(L/K)}
@@ -181,9 +203,10 @@ theorem localArtinMap_cyclotomic_uniformizer (L : Type*) [Field L] [Algebra K L]
   rw [hιζ, ← map_pow] at h
   exact hστ.trans (ι.injective h)
 
-/-- **The local Artin symbol of `p` on roots of unity over `ℚ_[p]`.** If `σ` represents the Artin
-symbol of `p` for a finite Galois extension `L/ℚ_[p]`, then `σ ζ = ζ ^ p` for every `ζ ∈ L` with
-`ζ ^ m = 1` and `m` prime to `p`. -/
+/-- *The local Artin symbol of {lean}`p` on roots of unity over $`\mathbb{Q}_p`.* If {lean}`σ`
+represents the Artin symbol of {lean}`p` for a finite Galois extension $`L/\mathbb{Q}_p`, then
+{lean}`σ ζ = ζ ^ p` for every $`\zeta \in L` with $`\zeta^m = 1` and {lean}`m` prime to {lean}`p`.
+-/
 theorem localArtinMap_cyclotomic_padic (p : ℕ) [Fact p.Prime] (L : Type*) [Field L]
     [Algebra ℚ_[p] L] [FiniteDimensional ℚ_[p] L] [IsGalois ℚ_[p] L]
     (ι : L →ₐ[ℚ_[p]] SeparableClosure ℚ_[p]) {σ : Gal(L/ℚ_[p])}
@@ -197,9 +220,10 @@ theorem localArtinMap_cyclotomic_padic (p : ℕ) [Fact p.Prime] (L : Type*) [Fie
     (by rwa [Padic.natCard_residueField]) hζ
   rwa [Padic.natCard_residueField] at h
 
-/-- **The `ℚ₂(ζ₅)` test of local reciprocity.** Over `ℚ_[2]`, the Artin symbol of `2` sends a
-fifth root of unity `ζ` to `ζ ^ 2`. The fifth roots of unity generate the unramified extension of
-degree four of `ℚ_[2]`, and geometric Frobenius would send `ζ` to `ζ ^ 3`. -/
+/-- *The $`\mathbb{Q}_2(\zeta_5)` test of local reciprocity.* Over {lean}`ℚ_[2]`, the Artin symbol
+of $`2` sends a fifth root of unity {lean}`ζ` to $`\zeta^2`. The fifth roots of unity generate the
+unramified extension of degree four of {lean}`ℚ_[2]`, and geometric Frobenius would send {lean}`ζ`
+to $`\zeta^3`. -/
 theorem localArtinMap_Q2_zeta5 (E : Type*) [Field E] [Algebra ℚ_[2] E]
     [FiniteDimensional ℚ_[2] E] [IsGalois ℚ_[2] E] (ι : E →ₐ[ℚ_[2]] SeparableClosure ℚ_[2])
     {σ : Gal(E/ℚ_[2])}
@@ -211,16 +235,17 @@ theorem localArtinMap_Q2_zeta5 (E : Type*) [Field E] [Algebra ℚ_[2] E]
 
 /-! ### The cyclotomic character of absolute Artin symbols -/
 
-/-- **The `p`-adic cyclotomic character of an Artin symbol, `p` away from the residue
-characteristic.** Let `q` be the cardinality of the residue field of `K`, let `u ∈ ℤ_pˣ` be the
-unit `q`, and let `x ∈ Kˣ`. Then the `p`-adic cyclotomic character of the absolute Artin symbol
-of `x` is `q ^ v_K(x)`:
+/-- *The {lean}`p`-adic cyclotomic character of an Artin symbol, {lean}`p` away from the residue
+characteristic.* Let $`q` be the cardinality of the residue field of {lean}`K`, let
+$`u \in \mathbb{Z}_p^x` be the unit $`q`, and let $`x \in K^x`. Then the {lean}`p`-adic cyclotomic
+character of the absolute Artin symbol of {lean}`x` is $`q^v_K(x)`:
 
-```text
+```
 χ_p (Art_K x) = q ^ v_K(x).
 ```
 
-That `q` is a unit of `ℤ_[p]` forces `p` to differ from the residue characteristic. -/
+That $`q` is a unit of $`\mathbb{Z}_p` forces {lean}`p` to differ from the residue characteristic.
+-/
 theorem abelianizedLocalCyclotomicCharacter_artinMap {p : ℕ} [Fact p.Prime] {u : ℤ_[p]ˣ}
     (hu : (u : ℤ_[p]) = Nat.card 𝓀[K]) (x : Kˣ) :
     abelianizedLocalCyclotomicCharacter p K (artinMap K x) =
@@ -256,16 +281,16 @@ theorem abelianizedLocalCyclotomicCharacter_artinMap {p : ℕ} [Fact p.Prime] {u
   subst x
   simp [(normalizedValuation_eq_one_iff w).2 hw, normalizedValuation_irreducible hϖ]
 
-/-- **The cyclotomic character of the Artin symbol of a norm.** Let `L/K` be a finite separable
-extension of nonarchimedean local fields. The absolute Artin symbol of `x ∈ Lˣ` and that of its
-norm `N_{L/K} x` have the same `p`-adic cyclotomic character:
+/-- *The cyclotomic character of the Artin symbol of a norm.* Let $`L/K` be a finite separable
+extension of nonarchimedean local fields. The absolute Artin symbol of $`x \in L^x` and that of its
+norm $`N_{L/K} x` have the same {lean}`p`-adic cyclotomic character:
 
-```text
+```
 χ_L (Art_L x) = χ_K (Art_K (N_{L/K} x)).
 ```
 
-This reduces the cyclotomic character of the Artin symbols of a finite extension of `ℚ_p` to those
-of `ℚ_p` itself. -/
+This reduces the cyclotomic character of the Artin symbols of a finite extension of $`\mathbb{Q}_p`
+to those of $`\mathbb{Q}_p` itself. -/
 theorem abelianizedLocalCyclotomicCharacter_artinMap_norm (p : ℕ) [Fact p.Prime] {L : Type}
     [Field L] [Algebra K L] [FiniteDimensional K L] [Algebra.IsSeparable K L] [ValuativeRel L]
     [TopologicalSpace L] [IsNonarchimedeanLocalField L] [ValuativeExtension K L] (x : Lˣ) :
@@ -276,16 +301,16 @@ theorem abelianizedLocalCyclotomicCharacter_artinMap_norm (p : ℕ) [Fact p.Prim
   rw [← hτ, ← artinMap_norm L iota x τ hτ, abelianizedLocalCyclotomicCharacter_mk,
     abelianizedLocalCyclotomicCharacter_mk, localCyclotomicCharacter_absoluteGaloisGroupExtend]
 
-/-- **The cyclotomic character of Artin symbols is natural in the local field.** For a continuous
-isomorphism `e : K ≃+* K'` of nonarchimedean local fields, the absolute Artin symbols of `x ∈ Kˣ`
-and of `e x ∈ K'ˣ` have the same `p`-adic cyclotomic character:
+/-- *The cyclotomic character of Artin symbols is natural in the local field.* For a continuous
+isomorphism {lean}`e : K ≃+* K'` of nonarchimedean local fields, the absolute Artin symbols of
+$`x \in K^x` and of $`e x \in K'^x` have the same {lean}`p`-adic cyclotomic character:
 
-```text
+```
 χ_K (Art_K x) = χ_{K'} (Art_{K'} (e x)).
 ```
 
 This is how the cyclotomic character of Artin symbols is computed in a model of a local field,
-such as `ℚ_[p]` for a completion of `ℚ`. -/
+such as $`\mathbb{Q}_p` for a completion of $`\mathbb{Q}`. -/
 theorem abelianizedLocalCyclotomicCharacter_artinMap_congr (p : ℕ) [Fact p.Prime] {K' : Type}
     [Field K'] [ValuativeRel K'] [TopologicalSpace K'] [IsNonarchimedeanLocalField K']
     (e : K ≃+* K') (he : Continuous e) (x : Kˣ) :
@@ -307,13 +332,14 @@ theorem abelianizedLocalCyclotomicCharacter_artinMap_congr (p : ℕ) [Fact p.Pri
     rfl
   rw [abelianizedLocalCyclotomicCharacter_artinMap_norm K' p x, hnorm]
 
-/-! ### The Artin symbol of `p` on roots of unity of `p`-power order -/
+/-! ### The Artin symbol of $`p` on roots of unity of $`p`-power order -/
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- A lift `σ` of the Artin symbol of `p` over `ℚ_[p]` fixes every root of unity of `p`-power order
-in the separable closure: such a root lies in `ℚ_p(ζ)` for a primitive `p^(n+2)`-th root of unity
-`ζ`, and `p = N(ζ - 1)` is a norm from `ℚ_p(ζ)`. -/
+/-- A lift {lean}`σ` of the Artin symbol of {lean}`p` over $`\mathbb{Q}_p` fixes every root of unity
+of {lean}`p`-power order in the separable closure: such a root lies in $`\mathbb{Q}_p(\zeta)` for a
+primitive $`p^{n+2}`-th root of unity $`\zeta`, and $`p = N(\zeta - 1)` is a norm from
+$`\mathbb{Q}_p(\zeta)`. -/
 private theorem absoluteGaloisGroupRestrictEquiv_artinMap_padic_apply_of_pow_eq_one
     (σ : Field.absoluteGaloisGroup ℚ_[p])
     (hσ : (σ : Field.absoluteGaloisGroupAbelianization ℚ_[p]) = artinMap ℚ_[p]
@@ -356,10 +382,11 @@ private theorem absoluteGaloisGroupRestrictEquiv_artinMap_padic_apply_of_pow_eq_
     rw [show m = p ^ n * p ^ 2 by ring, pow_mul, ht, one_pow])
   rw [map_pow, hfix]
 
-/-- **The cyclotomic character of the Artin symbol of `p` over `ℚ_[p]`.** If `σ` in the absolute
-Galois group of `ℚ_[p]` represents the absolute local Artin symbol of `p`, then
-`χ_cyc(σ) = 1` for the `p`-adic cyclotomic character: `σ` fixes every root of unity of `p`-power
-order, because `p` is a norm from every `ℚ_p(μ_{pⁿ})`. -/
+/-- *The cyclotomic character of the Artin symbol of {lean}`p` over $`\mathbb{Q}_p`.* If {lean}`σ`
+in the absolute Galois group of $`\mathbb{Q}_p` represents the absolute local Artin symbol of
+{lean}`p`, then $`\chi_{\mathrm{cyc}}(\sigma) = 1` for the {lean}`p`-adic cyclotomic character:
+{lean}`σ` fixes every root of unity of {lean}`p`-power order, because {lean}`p` is a norm from every
+$`\mathbb{Q}_p(\mu_{p^n})`. -/
 theorem localCyclotomicCharacter_artinMap_padic_uniformizer (σ : Field.absoluteGaloisGroup ℚ_[p])
     (hσ : (σ : Field.absoluteGaloisGroupAbelianization ℚ_[p]) = artinMap ℚ_[p]
       (padicPrimeUnit p)) :
@@ -371,9 +398,10 @@ theorem localCyclotomicCharacter_artinMap_padic_uniformizer (σ : Field.absolute
 
 /-! ### Prescribing the cyclotomic character and the unramified action -/
 
-/-- **Independent prescription of the cyclotomic character and the unramified action.** For
-`u ∈ ℤ_pˣ` and `f ≠ 0` there is `ρ ∈ G_{ℚ_p}` whose `p`-adic cyclotomic character is `u` and which
-raises every `(p ^ f − 1)`-st root of unity to the `p`-th power. -/
+/-- *Independent prescription of the cyclotomic character and the unramified action.* For
+$`u \in \mathbb{Z}_p^x` and $`f \ne 0` there is $`\rho \in G_{\mathbb{Q}_p}` whose {lean}`p`-adic
+cyclotomic character is {lean}`u` and which raises every $`(p^f - 1)`-st root of unity to the
+{lean}`p`-th power. -/
 theorem exists_localCyclotomicCharacter_eq_and_apply_of_pow_eq_one (u : ℤ_[p]ˣ) {f : ℕ}
     (hf : f ≠ 0) :
     ∃ ρ : Field.absoluteGaloisGroup ℚ_[p], localCyclotomicCharacter p ℚ_[p] ρ = u ∧
@@ -412,19 +440,20 @@ theorem exists_localCyclotomicCharacter_eq_and_apply_of_pow_eq_one (u : ℤ_[p]�
 
 /-! ### The image of the cyclotomic character -/
 
-/-- **The image of the cyclotomic character is generated by the Artin symbols.** For a
-nonarchimedean local field `K`, the image of the `p`-adic cyclotomic character of `G_K` is the
-closure of its values on the image of the absolute local Artin map:
+/-- *The image of the cyclotomic character is generated by the Artin symbols.* For a nonarchimedean
+local field {lean}`K`, the image of the {lean}`p`-adic cyclotomic character of $`G_K` is the closure
+of its values on the image of the absolute local Artin map:
 
-```text
+```
 χ_cyc(G_K) = closure (χ_cyc(Art_K(Kˣ))).
 ```
 
-No relation between `p` and the residue characteristic of `K` is assumed.
+No relation between {lean}`p` and the residue characteristic of {lean}`K` is assumed.
 
-The unit values of `χ_cyc ∘ Art_K` do not determine the image on their own: for `p = 3` and
-`K = ℚ_3(√3)`, the extension `K(μ_3) = K(√-1)` is unramified over `K`, so the image is all of
-`ℤ_3ˣ`, while the norms of units of `K` fill only the index-two subgroup `1 + 3ℤ_3`. -/
+The unit values of $`\chi_{\mathrm{cyc}} \circ \operatorname{Art}_K` do not determine the image on
+their own: for $`p = 3` and $`K = \mathbb{Q}_3(\sqrt{3})`, the extension $`K(\mu_3) = K(\sqrt{-}1)`
+is unramified over {lean}`K`, so the image is all of $`\mathbb{Z}_3^x`, while the norms of units of
+{lean}`K` fill only the index-two subgroup $`1 + 3\mathbb{Z}_3`. -/
 theorem range_localCyclotomicCharacter :
     (localCyclotomicCharacter p K).range =
       ((abelianizedLocalCyclotomicCharacter p K).toMonoidHom.comp
@@ -440,9 +469,9 @@ theorem range_localCyclotomicCharacter :
     obtain ⟨σ, hσ⟩ := QuotientGroup.mk_surjective (artinMap K x)
     exact ⟨σ, by simp [← hσ]⟩
 
-/-- The image of the `p`-adic cyclotomic character of a nonarchimedean local field `K` lies in a
-closed subgroup `H` of `ℤ_pˣ` exactly when the cyclotomic character of every absolute Artin symbol
-does. -/
+/-- The image of the {lean}`p`-adic cyclotomic character of a nonarchimedean local field {lean}`K`
+lies in a closed subgroup {lean}`H` of $`\mathbb{Z}_p^x` exactly when the cyclotomic character of
+every absolute Artin symbol does. -/
 theorem range_localCyclotomicCharacter_le_iff {H : Subgroup ℤ_[p]ˣ}
     (hH : IsClosed (H : Set ℤ_[p]ˣ)) :
     (localCyclotomicCharacter p K).range ≤ H ↔

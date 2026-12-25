@@ -9,35 +9,43 @@ public import TauCeti.Algebra.Module.ZMod.SMulCommClass
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.EulerCharacteristic.Additivity
 public import TauCeti.RepresentationTheory.Continuous.TopRep.KernelCokernel
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reducing the local Euler characteristic formula to prime coefficients
 
-Let `F` be a finite extension of `ℚ_p`. Tate's local Euler characteristic formula
-`χ_F(A) = φ_F(A)` is stated for every finite smooth discrete `A : GalRep n F`. This file reduces
-it to modules with coefficients in a prime field `ZMod ℓ`, following NSW (7.3.1) and Milne,
-*Arithmetic Duality Theorems*, I, Theorem 2.8.
+Let $`F` be a finite extension of $`\mathbb{Q}_p`. Tate's local Euler characteristic formula
+$`\chi_F(A) = \varphi_F(A)` is stated for every finite smooth discrete $`A` of type
+{forward_lean}`GalRep n F`. This file reduces it to modules with coefficients in a prime field
+{forward_lean}`ZMod ℓ`, following NSW (7.3.1) and Milne, _Arithmetic Duality Theorems_, I, Theorem
+2.8.
 
-Two observations make the reduction. First, the continuous cohomology of a discrete module does
-not see its scalars (`TauCeti.ContCohomology.ofDiscreteModuleRestrictScalarsIntEquiv`), so a
-module with `ZMod n`-scalars that a prime `ℓ` kills has the same local Euler characteristic and
-order as the same module with `ZMod ℓ`-scalars. Second, both invariants are multiplicative in
-short exact sequences (`localEulerCharacteristic_mul_of_exact`, `localCardNorm_mul_of_exact`),
-and a finite module that a prime `ℓ` dividing its order does not kill sits in the exact sequence
-`0 → A[ℓ] → A → A / A[ℓ] → 0` with both ends nonzero and so strictly smaller. Induction on the
-order of `A` concludes.
+Two observations make the reduction. First, the continuous cohomology of a discrete module does not
+see its scalars ({name}`TauCeti.ContCohomology.ofDiscreteModuleRestrictScalarsIntEquiv`), so a
+module with {forward_lean}`ZMod n`-scalars that a prime $`\mathcal{l}` kills has the same local
+Euler characteristic and order as the same module with {forward_lean}`ZMod ℓ`-scalars. Second, both
+invariants are multiplicative in short exact sequences
+({name (full := TauCeti.ClassFieldTheory.localEulerCharacteristic_mul_of_exact)}`localEulerCharacteristic_mul_of_exact`,
+{name (full := TauCeti.ClassFieldTheory.localCardNorm_mul_of_exact)}`localCardNorm_mul_of_exact`),
+and a finite module that a prime $`\mathcal{l}` dividing its order does not kill sits in the exact
+sequence $`0 \to A[\mathcal{l}] \to A \to A / A[\mathcal{l}] \to 0` with both ends nonzero and so
+strictly smaller. Induction on the order of $`A` concludes.
 
 ## Main results
 
-* `localEulerCharacteristic_eq_localCardNorm_of_nsmul_eq_zero`: the formula for a module killed by
-  a prime `ℓ` follows from the formula with `ZMod ℓ`-coefficients.
-* `localEulerCharacteristic_eq_localCardNorm_of_forall_prime`: the formula for every finite smooth
-  discrete module follows from the formula with prime-field coefficients.
+* {forward (full := TauCeti.ClassFieldTheory.localEulerCharacteristic_eq_localCardNorm_of_nsmul_eq_zero)}`localEulerCharacteristic_eq_localCardNorm_of_nsmul_eq_zero`:
+  the formula for a module killed by a prime $`\mathcal{l}` follows from the formula with
+  {forward_lean}`ZMod ℓ`-coefficients.
+* {forward (full := TauCeti.ClassFieldTheory.localEulerCharacteristic_eq_localCardNorm_of_forall_prime)}`localEulerCharacteristic_eq_localCardNorm_of_forall_prime`:
+  the formula for every finite smooth discrete module follows from the formula with prime-field
+  coefficients.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, (7.3.1).
-* J. S. Milne, *Arithmetic Duality Theorems*, second edition, I, Theorem 2.8.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, (7.3.1).
+* J. S. Milne, _Arithmetic Duality Theorems_, second edition, I, Theorem 2.8.
 -/
 
 public noncomputable section
@@ -52,10 +60,11 @@ variable (p : ℕ) [Fact p.Prime]
   {F : Type} [Field F] [CharZero F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F] [FinitePadicExtension F p]
 
-/-- **Changing the coefficients to a prime field.** Let `A : GalRep n F` be finite smooth discrete
-and killed by a prime `ℓ`. If Tate's formula `χ_F = φ_F` holds for every finite smooth discrete
-module with `ZMod ℓ`-coefficients, it holds for `A`: reading `A` with `ZMod ℓ`-scalars changes
-neither its order nor its continuous cohomology groups as abelian groups. -/
+/-- *Changing the coefficients to a prime field.* Let {lean}`A : GalRep n F` be finite smooth
+discrete and killed by a prime {lean}`ℓ`. If Tate's formula $`\chi_F = \varphi_F` holds for every
+finite smooth discrete module with {lean}`ZMod ℓ`-coefficients, it holds for {lean}`A`: reading
+{lean}`A` with {lean}`ZMod ℓ`-scalars changes neither its order nor its continuous cohomology groups
+as abelian groups. -/
 theorem localEulerCharacteristic_eq_localCardNorm_of_nsmul_eq_zero {n ℓ : ℕ} [NeZero n]
     [Fact ℓ.Prime]
     (h : ∀ (B : GalRep ℓ F) [Finite B.V] [Fact (IsSmoothDiscrete (ZMod ℓ) B)],
@@ -91,9 +100,9 @@ theorem localEulerCharacteristic_eq_localCardNorm_of_nsmul_eq_zero {n ℓ : ℕ}
   rw [hcard 0, hcard 1, hcard 2]
   exact hχ
 
-/-- **Reduction of Tate's local Euler characteristic formula to prime coefficients.** If
-`χ_F = φ_F` holds for every finite smooth discrete module with coefficients in a prime field, it
-holds for every finite smooth discrete `A : GalRep n F`. -/
+/-- *Reduction of Tate's local Euler characteristic formula to prime coefficients.* If
+$`\chi_F = \varphi_F` holds for every finite smooth discrete module with coefficients in a prime
+field, it holds for every finite smooth discrete {lean}`A : GalRep n F`. -/
 theorem localEulerCharacteristic_eq_localCardNorm_of_forall_prime
     (h : ∀ (ℓ : ℕ) [Fact ℓ.Prime] (B : GalRep ℓ F) [Finite B.V]
       [Fact (IsSmoothDiscrete (ZMod ℓ) B)],

@@ -14,33 +14,45 @@ public import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Algebra.Order.Ring.Units
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Congr
 import Mathlib.Algebra.GroupWithZero.Units.Fintype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomological Brauer invariant of the reals
 
-This file computes `Br ℝ`, the continuous-cohomology Brauer group used by class formations,
-via `H²(Gal(ℂ/ℝ), ℂˣ)`. The cyclic norm quotient for `ℂ/ℝ` is the real sign quotient, so
-`Br ℝ ≃+ ZMod 2`. The real invariant embeds it in `ℚ/ℤ`, sending its nonzero class to `1/2`.
+This file computes $`\operatorname{Br} \mathbb{R}`, the continuous-cohomology Brauer group used by
+class formations, via $`H^2(\operatorname{Gal}(\mathbb{C}/\mathbb{R}), \mathbb{C}^x)`. The cyclic
+norm quotient for $`\mathbb{C}/\mathbb{R}` is the real sign quotient, so
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`Br ℝ ≃+ ZMod 2`. The real invariant embeds it in
+$`\mathbb{Q}/\mathbb{Z}`, sending its nonzero class to $`1/2`.
 
-`realClass` carries a real unit to its cyclic class at complex conjugation. Positive units
-represent zero, and negative units represent the unique nonzero class. This characterizes the
-normalization without any choice of a generator beyond complex conjugation.
+{forward (full := TauCeti.ClassFieldTheory.realClass)}`realClass` carries a real unit to its cyclic
+class at complex conjugation. Positive units represent zero, and negative units represent the unique
+nonzero class. This characterizes the normalization without any choice of a generator beyond complex
+conjugation.
 
-The comparison with relative cohomology uses an identification of a separable closure of `ℝ`
-with `ℂ`. The invariant itself is independent of that identification: `realInv_apply` describes
-it solely by whether a Brauer class is zero. The complex Brauer group is trivial by the general
-`subsingleton_Br_of_isSepClosed` instance and `Complex.isAlgClosed`.
+The comparison with relative cohomology uses an identification of a separable closure of
+$`\mathbb{R}` with $`\mathbb{C}`. The invariant itself is independent of that identification:
+{forward (full := TauCeti.ClassFieldTheory.realInv_apply)}`realInv_apply` describes it solely by
+whether a Brauer class is zero. The complex Brauer group is trivial by the general
+{name (full := TauCeti.ClassFieldTheory.subsingleton_Br_of_isSepClosed)}`subsingleton_Br_of_isSepClosed`
+instance and {name}`Complex.isAlgClosed`.
 
 ## Main definitions and results
 
-* `realBrEquivRelative`: comparison with the relative cohomology of `ℂ/ℝ`.
-* `realInvEquiv`: the identification `Br ℝ ≃+ ZMod 2`.
-* `realInv`: the injective real invariant with two-torsion image in `ℚ/ℤ`.
-* `realInv_realClass`: the invariant of a real cyclic class, zero or `1/2` according to sign.
+* {forward (full := TauCeti.ClassFieldTheory.realBrEquivRelative)}`realBrEquivRelative`: comparison
+  with the relative cohomology of $`\mathbb{C}/\mathbb{R}`.
+* {forward (full := TauCeti.ClassFieldTheory.realInvEquiv)}`realInvEquiv`: the identification
+  {forward_lean (ns := TauCeti.ClassFieldTheory)}`Br ℝ ≃+ ZMod 2`.
+* {forward (full := TauCeti.ClassFieldTheory.realInv)}`realInv`: the injective real invariant with
+  two-torsion image in $`\mathbb{Q}/\mathbb{Z}`.
+* {forward (full := TauCeti.ClassFieldTheory.realInv_realClass)}`realInv_realClass`: the invariant
+  of a real cyclic class, zero or $`1/2` according to sign.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XIII, §1.
+* J.-P. Serre, _Local Fields_, Chapter XIII, §1.
 -/
 
 public section
@@ -58,11 +70,11 @@ private def realNormQuotientEquiv : Additive (ℝˣ ⧸ normGroup ℝ ℂ) ≃+ 
   let e : ℝˣ ⧸ normGroup ℝ ℂ ≃* ℤˣ := normGroup_real_complex ▸ Units.signEquiv ℝ
   exact (e.trans (zmodMulEquivOfGenerator hg hc).symm).toAdditiveLeft
 
-/-- The continuous-cohomology Brauer group of `ℝ` agrees with the relative cohomology of
-`ℂ/ℝ`, using an identification of the separable closure with `ℂ`.
+/-- The continuous-cohomology Brauer group of $`\mathbb{R}` agrees with the relative cohomology of
+$`\mathbb{C}/\mathbb{R}`, using an identification of the separable closure with $`\mathbb{C}`.
 
-The group is finite, so its Krull topology is discrete. The coefficient topology on `ℂˣ` used
-in the comparison is discrete, as required for Galois cohomology. -/
+The group is finite, so its Krull topology is discrete. The coefficient topology on $`\mathbb{C}^x`
+used in the comparison is discrete, as required for Galois cohomology. -/
 def realBrEquivRelative :
     Br ℝ ≃+ groupCohomology.H2 (Rep.ofMulDistribMulAction (ℂ ≃ₐ[ℝ] ℂ) ℂˣ) := by
   letI : IsAlgClosure ℝ ℂ := ⟨inferInstance, inferInstance⟩
@@ -118,7 +130,7 @@ def realInvEquiv : Br ℝ ≃+ ZMod 2 :=
     ((cyclicNormQuotientEquiv ((Subgroup.eq_top_iff' _).mp zpowers_conjAe_eq_top)).symm.trans
       realNormQuotientEquiv)
 
-/-- The real Brauer invariant, normalized to send the nonzero class to `1/2`. -/
+/-- The real Brauer invariant, normalized to send the nonzero class to $`1/2`. -/
 def realInv : Br ℝ →+ AddCircle (1 : ℚ) :=
   (ZMod.toRatAddCircle 2).comp realInvEquiv.toAddMonoidHom
 
@@ -126,7 +138,7 @@ def realInv : Br ℝ →+ AddCircle (1 : ℚ) :=
 theorem realInv_injective : Function.Injective realInv :=
   (ZMod.toRatAddCircle_injective 2).comp realInvEquiv.injective
 
-/-- The image of the real invariant is exactly the two-torsion of `ℚ/ℤ`. -/
+/-- The image of the real invariant is exactly the two-torsion of $`\mathbb{Q}/\mathbb{Z}`. -/
 theorem range_realInv :
     Set.range realInv = (AddSubgroup.torsionBy (AddCircle (1 : ℚ)) (2 : ℤ) :
       Set (AddCircle (1 : ℚ))) := by
@@ -151,7 +163,7 @@ theorem realInv_apply (x : Br ℝ) :
     rw [(h _).resolve_left hne]
     simp
 
-/-- Positive real cyclic classes have invariant zero, and negative ones have invariant `1/2`. -/
+/-- Positive real cyclic classes have invariant zero, and negative ones have invariant $`1/2`. -/
 @[simp] theorem realInv_realClass (a : ℝˣ) :
     realInv (realClass (Additive.ofMul a)) =
       if 0 < (a : ℝ) then 0 else ((1 / 2 : ℚ) : AddCircle (1 : ℚ)) := by

@@ -9,34 +9,39 @@ public import TauCeti.NumberTheory.CircleMethod.AdditiveCharacter
 import TauCeti.Data.Finset.NatAntidiagonal
 import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular integral of the three-primes problem
 
-Write `T(β) = ∑_{n=1}^N e(nβ)` for the geometric sum of `TauCeti.expTwoPiI`. Near a fraction `a/q`
-of small denominator the exponential sum over primes is approximately `(μ(q) / φ(q)) T(β)`, with
-`β = α - a/q`, so the major arcs around the fractions `a/q` with `gcd(a, q) = 1` together
-contribute `μ(q) c_q(N) / φ(q)³` times the *singular integral* `∫_{|β| ≤ Q/N} T(β)³ e(-Nβ) dβ`
-to the weighted count of representations of `N` as a sum of three primes. This file evaluates
-that integral.
+Write $`T(\beta) = \sum_{n=1}^N e(n\beta)` for the geometric sum of {name}`TauCeti.expTwoPiI`. Near
+a fraction $`a/q` of small denominator the exponential sum over primes is approximately
+$`(\mu(q) / \varphi(q)) T(\beta)`, with $`\beta = \alpha - a/q`, so the major arcs around the
+fractions $`a/q` with $`\gcd(a, q) = 1` together contribute $`\mu(q) c_q(N) / \varphi(q)^3` times
+the _singular integral_ $`\int_{|\beta| \le Q/N} T(\beta)^3 e(-N\beta) \, d\beta` to the weighted
+count of representations of $`N` as a sum of three primes. This file evaluates that integral.
 
-* `TauCeti.integral_sum_expTwoPiI_pow_three_mul`: over a full period,
-  `∫₀¹ T(β)³ e(-Nβ) dβ = (N - 1)(N - 2) / 2` for `N ≥ 1`, the number of ordered triples of positive
-  integers with sum `N` (`Finset.Nat.card_filter_Icc_triple`), by orthogonality
-  (`TauCeti.integral_sum_mul_expTwoPiI_pow_three_mul`).
-* `TauCeti.integral_norm_sum_expTwoPiI_pow_three_le`,
-  `TauCeti.setIntegral_norm_sum_expTwoPiI_pow_three_le`: the tails are small. From
-  `|T(β)| ≤ 1 / (2|β|)` on `[-1/2, 1/2]`, `∫_{c ≤ β ≤ 1/2} |T(β)|³ dβ ≤ 1 / (16 c²)` for
-  `c > 0`, and `∫_{|β| ≤ 1/2, |β| > Q/N} |T(β)|³ dβ ≤ N² / (8 Q²)` for `Q > 0`.
-* `TauCeti.norm_integral_sum_expTwoPiI_pow_three_mul_sub_le`: hence, by periodicity, for `0 < Q`
-  and `2Q ≤ N`, `|∫_{|β| ≤ Q/N} T(β)³ e(-Nβ) dβ - (N - 1)(N - 2) / 2| ≤ N² / (8 Q²)`.
-  With `Q = (log N)^B` this is the main term `N² / 2` of the singular integral with an error
-  `O(N² (log N)^(-2B))`.
+* {forward}`TauCeti.integral_sum_expTwoPiI_pow_three_mul`: over a full period,
+  $`\int_0^1 T(\beta)^3 e(-N\beta) \, d\beta = (N - 1)(N - 2) / 2` for $`N \ge 1`, the number of
+  ordered triples of positive integers with sum $`N` ({name}`Finset.Nat.card_filter_Icc_triple`), by
+  orthogonality ({name}`TauCeti.integral_sum_mul_expTwoPiI_pow_three_mul`).
+* {forward}`TauCeti.integral_norm_sum_expTwoPiI_pow_three_le`,
+  {forward}`TauCeti.setIntegral_norm_sum_expTwoPiI_pow_three_le`: the tails are small. From
+  $`|T(\beta)| \le 1 / (2|\beta|)` on $`[-1/2, 1/2]`,
+  $`\int_{c \le \beta \le 1/2} |T(\beta)|^3 \, d\beta \le 1 / (16 c^2)` for $`c > 0`, and
+  $`\int_{|\beta| \le 1/2, |\beta| > Q/N} |T(\beta)|^3 \, d\beta \le N^2 / (8 Q^2)` for $`Q > 0`.
+* {forward}`TauCeti.norm_integral_sum_expTwoPiI_pow_three_mul_sub_le`: hence, by periodicity, for
+  $`0 < Q` and $`2Q \le N`,
+  $`\left|\int_{|\beta| \le Q/N} T(\beta)^3 e(-N\beta) \, d\beta - (N - 1)(N - 2) / 2\right| \le N^2 / (8 Q^2)`.
+  With $`Q = (\log N)^B` this is the main term $`N^2 / 2` of the singular integral with an error
+  $`O(N^2 (\log N)^{-2B})`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., GTM 74, Springer, 2000, Chapter 26.
-* R. C. Vaughan, *The Hardy–Littlewood Method*, 2nd ed., Cambridge Tracts in Mathematics 125,
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., GTM 74, Springer, 2000, Chapter 26.
+* R. C. Vaughan, _The Hardy–Littlewood Method_, 2nd ed., Cambridge Tracts in Mathematics 125,
   1997, Chapter 3.
 -/
 
@@ -49,9 +54,9 @@ open scoped Real
 
 namespace TauCeti
 
-/-- **The singular integral over a period**: for `N ≥ 1`,
-`∫₀¹ (∑_{n=1}^N e(nβ))³ e(-Nβ) dβ = (N - 1)(N - 2) / 2`, the number of ordered triples of positive
-integers with sum `N`. -/
+/-- *The singular integral over a period*: for $`N \ge 1`,
+$`\int_0^1 \left(\sum_{n=1}^N e(n\beta)\right)^3 e(-N\beta) \, d\beta = (N - 1)(N - 2) / 2`, the
+number of ordered triples of positive integers with sum {lean}`N`. -/
 theorem integral_sum_expTwoPiI_pow_three_mul {N : ℕ} (hN : 1 ≤ N) :
     ∫ β in (0 : ℝ)..1, (∑ n ∈ Icc 1 N, expTwoPiI (n * β)) ^ 3 * expTwoPiI (-(N * β)) =
       ((N : ℂ) - 1) * ((N : ℂ) - 2) / 2 := by
@@ -63,9 +68,10 @@ theorem integral_sum_expTwoPiI_pow_three_mul {N : ℕ} (hN : 1 ≤ N) :
   push_cast
   ring
 
-/-- The tail of the singular integral: for `c > 0`,
-`∫_c^{1/2} |∑_{n=1}^N e(nβ)|³ dβ ≤ 1 / (16 c²)`, uniformly in `N`, from the bound
-`|∑_{n=1}^N e(nβ)| ≤ 1 / (2|β|)` for `0 < |β| ≤ 1/2`. -/
+/-- The tail of the singular integral: for $`c > 0`,
+$`\int_c^{1/2} \left|\sum_{n=1}^N e(n\beta)\right|^3 \, d\beta \le 1 / (16 c^2)`, uniformly in
+{lean}`N`, from the bound $`\left|\sum_{n=1}^N e(n\beta)\right| \le 1 / (2|\beta|)` for
+$`0 < |\beta| \le 1/2`. -/
 theorem integral_norm_sum_expTwoPiI_pow_three_le (N : ℕ) {c : ℝ} (hc : 0 < c) :
     ∫ β in c..1 / 2, ‖∑ n ∈ Icc 1 N, expTwoPiI (n * β)‖ ^ 3 ≤ 1 / (16 * c ^ 2) := by
   have hcont : Continuous fun β : ℝ ↦ ‖∑ n ∈ Icc 1 N, expTwoPiI (n * β)‖ ^ 3 := by fun_prop
@@ -108,8 +114,9 @@ private theorem two_tails_eq (N Q : ℝ) :
   field_simp
   ring
 
-/-- The tails of the singular integral: for `Q > 0`, the integral of `|∑_{n=1}^N e(nβ)|³` over
-the `β ∈ [-1/2, 1/2]` with `|β| > Q/N` is at most `N² / (8 Q²)`. -/
+/-- The tails of the singular integral: for $`Q > 0`, the integral of
+$`\left|\sum_{n=1}^N e(n\beta)\right|^3` over the $`\beta \in [-1/2, 1/2]` with $`|\beta| > Q/N` is
+at most $`N^2 / (8 Q^2)`. -/
 theorem setIntegral_norm_sum_expTwoPiI_pow_three_le (N : ℕ) {Q : ℝ} (hQ : 0 < Q) :
     ∫ β in {β : ℝ | |β| ≤ 1 / 2 ∧ Q / N < |β|}, ‖∑ n ∈ Icc 1 N, expTwoPiI (n * β)‖ ^ 3 ≤
       N ^ 2 / (8 * Q ^ 2) := by
@@ -145,8 +152,9 @@ theorem setIntegral_norm_sum_expTwoPiI_pow_three_le (N : ℕ) {Q : ℝ} (hQ : 0 
       add_zero]
     positivity
 
-/-- **The truncated singular integral**: for `0 < Q` with `2Q ≤ N`,
-`|∫_{-Q/N}^{Q/N} (∑_{n=1}^N e(nβ))³ e(-Nβ) dβ - (N - 1)(N - 2) / 2| ≤ N² / (8 Q²)`. -/
+/-- *The truncated singular integral*: for $`0 < Q` with $`2Q \le N`,
+$`\left|\int_{-Q/N}^{Q/N} \left(\sum_{n=1}^N e(n\beta)\right)^3 e(-N\beta) \, d\beta - (N - 1)(N - 2) / 2\right| \le N^2 / (8 Q^2)`.
+-/
 theorem norm_integral_sum_expTwoPiI_pow_three_mul_sub_le {N : ℕ} {Q : ℝ} (hQ : 0 < Q)
     (hQN : 2 * Q ≤ N) :
     ‖(∫ β in -(Q / N)..Q / N,

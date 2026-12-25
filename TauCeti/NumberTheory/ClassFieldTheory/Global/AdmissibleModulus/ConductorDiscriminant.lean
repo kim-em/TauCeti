@@ -11,51 +11,61 @@ import TauCeti.GroupTheory.FiniteAbelian.Duality
 import TauCeti.NumberTheory.LocalField.Discriminant.Conductor
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Discriminant
 import TauCeti.RingTheory.DedekindDomain.PrimesAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conductor–discriminant formula
 
-Let `L/K` be a finite abelian extension of number fields with group `G`, and let `M` be a
-commutative monoid with enough roots of unity (for instance `M = ℂ`). For a character
-`χ : G →* Mˣ`, the fixed field `L^{ker χ}` is the cyclic subextension cut out by `χ`, and its
-conductor `abelianConductor K L^{ker χ}` is the conductor `𝔣(χ)` of `χ`. The
-**conductor–discriminant formula** says that the relative discriminant of `L/K` is the product of
-the finite parts of these conductors (`relDiscr_eq_finprod_finitePart_abelianConductor`):
+Let $`L/K` be a finite abelian extension of number fields with group $`G`, and let $`M` be a
+commutative monoid with enough roots of unity (for instance $`M = \mathbb{C}`). For a character
+$`\chi`, a monoid homomorphism from $`G` to $`M^\times`, the fixed field $`L^{\ker \chi}` is the
+cyclic subextension cut out by $`\chi`, and its conductor
+$`\operatorname{abelianConductor}(K, L)^{\ker \chi}` is the conductor $`\mathfrak{f}(\chi)` of
+$`\chi`. The *conductor–discriminant formula* says that the relative discriminant of $`L/K` is the
+product of the finite parts of these conductors
+({forward (full := TauCeti.ClassFieldTheory.relDiscr_eq_finprod_finitePart_abelianConductor)}`relDiscr_eq_finprod_finitePart_abelianConductor`):
 
-`𝔡_{L/K} = ∏_χ 𝔣(χ)`.
+$`\mathfrak{d}_{L/K} = \prod_{\chi} \mathfrak{f}(\chi)`.
 
-The proof reads both sides at a finite place `v` of `K`, through a place `w` of `L` above it, with
-decomposition group `D_w ≅ Gal(L_w/K_v)`.
+The proof reads both sides at a finite place $`v` of $`K`, through a place $`w` of $`L` above it,
+with decomposition group $`D_w \cong \operatorname{Gal}(L_w/K_v)`.
 
-* **The character dictionary.** The exponent of `v` in `𝔣(χ)` is the Artin conductor exponent
-  `f(χ|_{D_w})` (`exponent_abelianConductor_fixedField_ker`, from local reciprocity and local–global
-  compatibility of the Artin map).
-* **Counting characters.** Every character of `D_w` extends to `[G : D_w]` characters of `G`
-  (`CommGroup.finsum_domRestrictHom`), so `∑_χ f(χ|_{D_w}) = [G : D_w] · ∑_ψ f(ψ)`, the second sum
-  running over the characters of `Gal(L_w/K_v)`.
-* **The local formula.** `∑_ψ f(ψ)` is the discriminant exponent `δ(L_w/K_v)`
-  (`TauCeti.LocalFieldsRamification.finsum_artinConductorExponent_eq_discriminantExponent`), and
-  the coefficient of `𝔡_{L/K}` at `v` is `[G : D_w] · δ(L_w/K_v)`
-  (`IsDedekindDomain.HeightOneSpectrum.multiplicity_relDiscr_eq_index_mul_discriminantExponent`).
+* *The character dictionary.* The exponent of $`v` in $`\mathfrak{f}(\chi)` is the Artin conductor
+  exponent $`f(\chi|_{D_w})`
+  ({name (full := TauCeti.ClassFieldTheory.exponent_abelianConductor_fixedField_ker)}`exponent_abelianConductor_fixedField_ker`,
+  from local reciprocity and local–global compatibility of the Artin map).
+* *Counting characters.* Every character of $`D_w` extends to $`[G : D_w]` characters of $`G`
+  ({name}`CommGroup.finsum_domRestrictHom`), so
+  $`\sum_{\chi} f(\chi|_{D_w}) = [G : D_w] \cdot \sum_{\psi} f(\psi)`, the second sum running over
+  the characters of $`\operatorname{Gal}(L_w/K_v)`.
+* *The local formula.* $`\sum_{\psi} f(\psi)` is the discriminant exponent $`\delta(L_w/K_v)`
+  ({name}`TauCeti.LocalFieldsRamification.finsum_artinConductorExponent_eq_discriminantExponent`),
+  and the coefficient of $`\mathfrak{d}_{L/K}` at $`v` is $`[G : D_w] \cdot \delta(L_w/K_v)`
+  ({name}`IsDedekindDomain.HeightOneSpectrum.multiplicity_relDiscr_eq_index_mul_discriminantExponent`).
 
 This gives the formula at every finite place
-(`multiplicity_relDiscr_eq_finsum_exponent_abelianConductor`), hence as an identity of ideals.
+({forward (full := TauCeti.ClassFieldTheory.multiplicity_relDiscr_eq_finsum_exponent_abelianConductor)}`multiplicity_relDiscr_eq_finsum_exponent_abelianConductor`),
+hence as an identity of ideals.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.multiplicity_relDiscr_eq_finsum_exponent_abelianConductor`: the
+* {forward}`TauCeti.ClassFieldTheory.multiplicity_relDiscr_eq_finsum_exponent_abelianConductor`: the
   conductor–discriminant formula at a finite place.
-* `TauCeti.ClassFieldTheory.relDiscr_eq_finprod_finitePart_abelianConductor`: the
-  conductor–discriminant formula `𝔡_{L/K} = ∏_χ 𝔣(χ)`.
-* `TauCeti.ClassFieldTheory.count_relDiscr_eq_finsum_abelianConductor_exponent`: the formula at a
-  finite place for complex characters, with multiplicities counted in prime factorizations.
-* `TauCeti.ClassFieldTheory.relDiscr_eq_finitePart_abelianConductor_pow`: in prime degree `p`,
-  `𝔡_{L/K} = 𝔣^{p - 1}`, where `𝔣` is the finite part of the conductor of `L/K`.
+* {forward}`TauCeti.ClassFieldTheory.relDiscr_eq_finprod_finitePart_abelianConductor`: the
+  conductor–discriminant formula $`\mathfrak{d}_{L/K} = \prod_{\chi} \mathfrak{f}(\chi)`.
+* {forward}`TauCeti.ClassFieldTheory.count_relDiscr_eq_finsum_abelianConductor_exponent`: the
+  formula at a finite place for complex characters, with multiplicities counted in prime
+  factorizations.
+* {forward}`TauCeti.ClassFieldTheory.relDiscr_eq_finitePart_abelianConductor_pow`: in prime degree
+  $`p`, $`\mathfrak{d}_{L/K} = \mathfrak{f}^{p - 1}`, where $`\mathfrak{f}` is the finite part of
+  the conductor of $`L/K`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §11.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter VI, §3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §11.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter VI, §3.
 -/
 
 public section
@@ -74,11 +84,12 @@ variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 /-! ### The conductor–discriminant formula -/
 
 open scoped IsMulCommutative in
-/-- **The conductor–discriminant formula at a finite place.** For a finite abelian extension `L/K`
-of number fields and a commutative monoid `M` with enough roots of unity (for instance `M = ℂ`),
-the coefficient at a finite place `v` of the relative discriminant of `L/K` is the sum, over the
-characters `χ : Gal(L/K) →* Mˣ`, of the exponents of `v` in the conductors of the fixed fields of
-their kernels. -/
+/-- *The conductor–discriminant formula at a finite place.* For a finite abelian extension $`L/K` of
+number fields and a commutative monoid {lean}`M` with enough roots of unity (for instance
+$`M = \mathbb{C}`), the coefficient at a finite place {lean}`v` of the relative discriminant of
+$`L/K` is the sum, over the characters $`\chi`, monoid homomorphisms from $`\operatorname{Gal}(L/K)`
+to $`M^\times`, of the exponents of {lean}`v` in the conductors of the fixed fields of their
+kernels. -/
 theorem multiplicity_relDiscr_eq_finsum_exponent_abelianConductor (M : Type*) [CommMonoid M]
     [HasEnoughRootsOfUnity M (Monoid.exponent Gal(L/K))] (v : HeightOneSpectrum (𝓞 K)) :
     multiplicity v.asIdeal (relDiscr (𝓞 K) (𝓞 L)) =
@@ -101,10 +112,11 @@ theorem multiplicity_relDiscr_eq_finsum_exponent_abelianConductor (M : Type*) [C
     (ψ.comp e.symm.toMonoidHom)).symm
 
 open scoped IsMulCommutative in
-/-- **The conductor–discriminant formula.** For a finite abelian extension `L/K` of number fields
-and a commutative monoid `M` with enough roots of unity (for instance `M = ℂ`), the relative
-discriminant of `L/K` is the product, over the characters `χ : Gal(L/K) →* Mˣ`, of the finite
-parts of the conductors of the fixed fields of their kernels: `𝔡_{L/K} = ∏_χ 𝔣(χ)`. -/
+/-- *The conductor–discriminant formula.* For a finite abelian extension $`L/K` of number fields and
+a commutative monoid {lean}`M` with enough roots of unity (for instance $`M = \mathbb{C}`), the
+relative discriminant of $`L/K` is the product, over the characters $`\chi`, monoid homomorphisms
+from $`\operatorname{Gal}(L/K)` to $`M^\times`, of the finite parts of the conductors of the fixed
+fields of their kernels: $`\mathfrak{d}_{L/K} = \prod_{\chi} \mathfrak{f}(\chi)`. -/
 theorem relDiscr_eq_finprod_finitePart_abelianConductor (M : Type*) [CommMonoid M]
     [HasEnoughRootsOfUnity M (Monoid.exponent Gal(L/K))] :
     relDiscr (𝓞 K) (𝓞 L) =
@@ -130,11 +142,12 @@ theorem relDiscr_eq_finprod_finitePart_abelianConductor (M : Type*) [CommMonoid 
       (hfin (Modulus.finitePart_ne_zero _)).emultiplicity_eq_multiplicity]
 
 variable (K L) in
-/-- **The conductor–discriminant formula at a finite place, for complex characters.** For a finite
-abelian extension `L/K` of number fields and a finite place `v` of `K`, the number of times `v`
-occurs in the prime factorization of the relative discriminant of `L/K` is the sum, over the
-characters `ψ : Gal(L/K) →* ℂˣ`, of the number of times it occurs in the finite parts of the
-conductors of the fixed fields of their kernels. -/
+/-- *The conductor–discriminant formula at a finite place, for complex characters.* For a finite
+abelian extension $`L/K` of number fields and a finite place {lean}`v` of {lean}`K`, the number of
+times {lean}`v` occurs in the prime factorization of the relative discriminant of $`L/K` is the sum,
+over the characters $`\psi`, monoid homomorphisms from $`\operatorname{Gal}(L/K)` to
+$`\mathbb{C}^\times`, of the number of times it occurs in the finite parts of the conductors of the
+fixed fields of their kernels. -/
 theorem count_relDiscr_eq_finsum_abelianConductor_exponent (v : HeightOneSpectrum (𝓞 K)) :
     (UniqueFactorizationMonoid.normalizedFactors (relDiscr (𝓞 K) (𝓞 L))).count v.asIdeal =
       ∑ᶠ ψ : Gal(L/K) →* ℂˣ,
@@ -147,9 +160,9 @@ theorem count_relDiscr_eq_finsum_abelianConductor_exponent (v : HeightOneSpectru
 
 variable (K L) in
 open scoped IsMulCommutative in
-/-- **The conductor–discriminant formula in prime degree.** For an abelian extension `L/K` of
-number fields of prime degree `p`, the relative discriminant of `L/K` is the `(p - 1)`-st power of
-the finite part of its conductor, `𝔡_{L/K} = 𝔣^{p - 1}`. -/
+/-- *The conductor–discriminant formula in prime degree.* For an abelian extension $`L/K` of number
+fields of prime degree $`p`, the relative discriminant of $`L/K` is the $`(p - 1)`-st power of the
+finite part of its conductor, $`\mathfrak{d}_{L/K} = \mathfrak{f}^{p - 1}`. -/
 theorem relDiscr_eq_finitePart_abelianConductor_pow (hp : (Module.finrank K L).Prime) :
     relDiscr (𝓞 K) (𝓞 L) = (abelianConductor K L).finitePart ^ (Module.finrank K L - 1) := by
   classical

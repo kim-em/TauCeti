@@ -12,58 +12,63 @@ public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.Cyclic
 import TauCeti.NumberTheory.ClassFieldTheory.Brauer.UnitsLayer
 import TauCeti.NumberTheory.LocalField.Units.Decomposition
 import TauCeti.Topology.Algebra.Group.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite unramified local reciprocity
 
-For a finite unramified Galois extension `L/K`, this file normalizes the finite local Artin map
-by arithmetic Frobenius. The character which sends arithmetic Frobenius to `1 / [L : K]` detects
+For a finite unramified Galois extension $`L/K`, this file normalizes the finite local Artin map
+by arithmetic Frobenius. The character which sends arithmetic Frobenius to $`1 / [L : K]` detects
 the cyclic Galois group. The character formula for the Artin map and the explicit cyclic cup
 product then identify the Artin symbol of a uniformizer. The norm criterion for unramified
 extensions extends this calculation to every element: its Artin symbol is the power of Frobenius
 given by its normalized valuation.
 
 Passing through all finite unramified extensions proves that the unramified coordinate of the
-absolute local Artin symbol is the image of the normalized valuation in `zHat`. Consequently,
-lifts of Artin symbols of units lie in inertia, while lifts of uniformizer symbols are arithmetic
-Frobenius lifts. Conversely, every element of the image of inertia in `G_K^ab` is the Artin symbol
-of a unit. For a uniformizer `ϖ`, the products of the Artin symbols of the compact group `𝒪[K]ˣ`
-with the image of `ℤ̂` under `n ↦ Art(ϖ)ⁿ` form a compact set containing the dense image of the
-Artin map, hence all of `G_K^ab`; the unramified coordinate recovers `n` from such a product.
+absolute local Artin symbol is the image of the normalized valuation in
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`zHat`. Consequently, lifts of Artin symbols of units
+lie in inertia, while lifts of uniformizer symbols are arithmetic Frobenius lifts. Conversely, every
+element of the image of inertia in $`G_K^{\mathrm{ab}}` is the Artin symbol of a unit. For a
+uniformizer $`\varpi`, the products of the Artin symbols of the compact group $`\mathcal{O}[K]^x`
+with the image of $`\hat{\mathbb{Z}}` under $`n \mapsto \operatorname{Art}(\varpi)^n` form a compact
+set containing the dense image of the Artin map, hence all of $`G_K^{\mathrm{ab}}`; the unramified
+coordinate recovers $`n` from such a product.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.frobeniusCharacter`: the faithful character of the Galois group of an
-  unramified extension which sends arithmetic Frobenius to `1 / [L : K]`.
+* {forward}`TauCeti.ClassFieldTheory.frobeniusCharacter`: the faithful character of the Galois group
+  of an unramified extension which sends arithmetic Frobenius to $`1 / [L : K]`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.localArtinMap_uniformizer`: the finite local Artin map sends every
-  uniformizer to arithmetic Frobenius.
-* `TauCeti.ClassFieldTheory.localArtinMap_eq_frobenius_pow_valuation`: the finite local Artin map
-  is the normalized-valuation power of arithmetic Frobenius.
-* `TauCeti.ClassFieldTheory.localArtinMap_unit_of_unramified`: units of the valuation ring have
-  trivial finite Artin symbol.
-* `TauCeti.ClassFieldTheory.normResidue_uniformizer`: the norm residue isomorphism sends the class
-  of a uniformizer to arithmetic Frobenius.
-* `TauCeti.ClassFieldTheory.unramifiedCoordinate_artinMap`: the unramified coordinate of the
-  absolute local Artin map is normalized valuation.
-* `TauCeti.ClassFieldTheory.mem_inertiaSubgroup_of_mk_eq_artinMap`: a lift of the Artin symbol of
-  a unit lies in inertia.
-* `TauCeti.ClassFieldTheory.isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`: a lift of the
-  Artin symbol of a uniformizer is an arithmetic Frobenius lift.
-* `TauCeti.ClassFieldTheory.map_artinMap_unitFiltration_zero`: the Artin symbols of the units of
-  `𝒪[K]` are exactly the image of inertia in `G_K^ab`.
-* `ContinuousMonoidHom.map_unitFiltration_zero_comp_artinMap`: a continuous abelian character
-  takes the same values on inertia as its Artin pullback takes on the units.
-* `ContinuousMonoidHom.finite_map_inertiaSubgroup_iff`: finite image on inertia is equivalent to
-  the Artin pullback being trivial on an open subgroup of the units.
+* {forward}`TauCeti.ClassFieldTheory.localArtinMap_uniformizer`: the finite local Artin map sends
+  every uniformizer to arithmetic Frobenius.
+* {forward}`TauCeti.ClassFieldTheory.localArtinMap_eq_frobenius_pow_valuation`: the finite local
+  Artin map is the normalized-valuation power of arithmetic Frobenius.
+* {forward}`TauCeti.ClassFieldTheory.localArtinMap_unit_of_unramified`: units of the valuation ring
+  have trivial finite Artin symbol.
+* {forward}`TauCeti.ClassFieldTheory.normResidue_uniformizer`: the norm residue isomorphism sends
+  the class of a uniformizer to arithmetic Frobenius.
+* {forward}`TauCeti.ClassFieldTheory.unramifiedCoordinate_artinMap`: the unramified coordinate of
+  the absolute local Artin map is normalized valuation.
+* {forward}`TauCeti.ClassFieldTheory.mem_inertiaSubgroup_of_mk_eq_artinMap`: a lift of the Artin
+  symbol of a unit lies in inertia.
+* {forward}`TauCeti.ClassFieldTheory.isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`: a lift of
+  the Artin symbol of a uniformizer is an arithmetic Frobenius lift.
+* {forward}`TauCeti.ClassFieldTheory.map_artinMap_unitFiltration_zero`: the Artin symbols of the
+  units of $`\mathcal{O}[K]` are exactly the image of inertia in $`G_K^{\mathrm{ab}}`.
+* {forward}`ContinuousMonoidHom.map_unitFiltration_zero_comp_artinMap`: a continuous abelian
+  character takes the same values on inertia as its Artin pullback takes on the units.
+* {forward}`ContinuousMonoidHom.finite_map_inertiaSubgroup_iff`: finite image on inertia is
+  equivalent to the Artin pullback being trivial on an open subgroup of the units.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XIII, §§3–4.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter V, §1.
+* J.-P. Serre, _Local Fields_, Chapter XIII, §§3–4.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter V, §1.
 -/
 
 public section
@@ -82,7 +87,7 @@ variable (K L : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [FiniteDimensional K L] [IsGalois K L] [IsUnramified K L]
 
 /-- The faithful character of the Galois group of an unramified extension which sends arithmetic
-Frobenius to `1 / [L : K]`. -/
+Frobenius to $`1 / [L : K]`. -/
 def frobeniusCharacter :
     Additive (Group.Abelianization Gal(L/K)) →+ AddCircle (1 : ℚ) := by
   let _ : CommGroup Gal(L/K) := IsCyclic.commGroup
@@ -93,7 +98,7 @@ def frobeniusCharacter :
   exact (ZMod.toRatAddCircle (Module.finrank K L)).comp
     (MulEquiv.toAdditiveLeft (Group.Abelianization.equivOfComm.symm.trans e)).toAddMonoidHom
 
-/-- The Frobenius character takes arithmetic Frobenius to `1 / [L : K]`. -/
+/-- The Frobenius character takes arithmetic Frobenius to $`1 / [L : K]`. -/
 @[simp]
 theorem frobeniusCharacter_frobenius :
     frobeniusCharacter K L
@@ -118,7 +123,7 @@ theorem injective_frobeniusCharacter : Function.Injective (frobeniusCharacter K 
         (fun σ => by rw [zpowers_frobeniusAlgEquiv]; exact Subgroup.mem_top σ)
         (by rw [IsGalois.card_aut_eq_finrank])).symm)).injective
 
-/-- Arithmetic Frobenius, regarded in the normal layer cut out by an embedding of `L`. -/
+/-- Arithmetic Frobenius, regarded in the normal layer cut out by an embedding of {lean}`L`. -/
 private def layerFrobenius (ι : L →ₐ[K] SeparableClosure K) :
     (NormalLayer.ofOpenNormal (fixingOpenNormalSubgroup K L)).Gal :=
   (layerGalEquiv ι).symm (frobeniusAlgEquiv (K := K) (L := L))
@@ -344,8 +349,8 @@ private theorem localClassFormation_inv_artinCharacterCup_of_isUniformizer
   rw [layerArtinCharacterCup_eq_unramifiedClass]
   exact unramifiedInv_unramifiedClass_of_isUniformizer hπ
 
-/-- **The unramified normalization of finite local reciprocity**: the local Artin map sends a
-uniformizer of `K` to arithmetic Frobenius in `Gal(L/K)ᵃᵇ`. -/
+/-- *The unramified normalization of finite local reciprocity*: the local Artin map sends a
+uniformizer of {lean}`K` to arithmetic Frobenius in $`\operatorname{Gal}(L/K)^{\mathrm{ab}}`. -/
 theorem localArtinMap_uniformizer (ι : L →ₐ[K] SeparableClosure K)
     {π : Kˣ} (hπ : IsUniformizer K π) :
     localArtinMap K L ι (Additive.ofMul π) =
@@ -355,8 +360,8 @@ theorem localArtinMap_uniformizer (ι : L →ₐ[K] SeparableClosure K)
     ← layerFrobeniusCharacter_apply, ← (localClassFormation K).character_artinMap]
   exact localClassFormation_inv_artinCharacterCup_of_isUniformizer K L ι hπ
 
-/-- **Finite unramified reciprocity is normalized valuation.** For every `x : Kˣ`, its local
-Artin symbol in a finite unramified extension is arithmetic Frobenius raised to `v_K(x)`. -/
+/-- *Finite unramified reciprocity is normalized valuation.* For every $`x : K^x`, its local
+Artin symbol in a finite unramified extension is arithmetic Frobenius raised to $`v_K(x)`. -/
 @[simp]
 theorem localArtinMap_eq_frobenius_pow_valuation
     (ι : L →ₐ[K] SeparableClosure K) (x : Kˣ) :
@@ -392,15 +397,15 @@ theorem localArtinMap_eq_frobenius_pow_valuation
   apply Additive.toMul.injective
   simpa [f, n] using hfx
 
-/-- **Units have trivial Artin symbol in an unramified extension**: the local Artin symbol of a
-unit of the valuation ring of `K` vanishes, since its normalized valuation is zero. -/
+/-- *Units have trivial Artin symbol in an unramified extension*: the local Artin symbol of a
+unit of the valuation ring of {lean}`K` vanishes, since its normalized valuation is zero. -/
 theorem localArtinMap_unit_of_unramified (ι : L →ₐ[K] SeparableClosure K) {u : Kˣ}
     (hu : valuation K (u : K) = 1) : localArtinMap K L ι (Additive.ofMul u) = 0 := by
   rw [localArtinMap_eq_frobenius_pow_valuation, (normalizedValuation_eq_one_iff u).2 hu]
   simp
 
-/-- **The unramified normalization of the norm residue isomorphism**: it sends the class of a
-uniformizer of `K` to arithmetic Frobenius. This is `localArtinMap_uniformizer` in the
+/-- *The unramified normalization of the norm residue isomorphism*: it sends the class of a
+uniformizer of {lean}`K` to arithmetic Frobenius. This is {name}`localArtinMap_uniformizer` in the
 multiplicative form of finite local reciprocity. -/
 theorem normResidue_uniformizer {π : Kˣ} (hπ : IsUniformizer K π) :
     normResidue K L (π : Kˣ ⧸ normGroup K L) =
@@ -409,8 +414,9 @@ theorem normResidue_uniformizer {π : Kˣ} (hπ : IsUniformizer K π) :
 
 /-! ### The absolute unramified coordinate -/
 
-/-- **The unramified coordinate of the absolute local Artin map is normalized valuation.** The
-coordinate of `Art_K(x)` is the image of `v_K(x) ∈ ℤ` in the profinite integers. -/
+/-- *The unramified coordinate of the absolute local Artin map is normalized valuation.* The
+coordinate of $`\operatorname{Art}_K(x)` is the image of $`v_K(x) \in \mathbb{Z}` in the profinite
+integers. -/
 @[simp]
 theorem unramifiedCoordinate_artinMap (x : Kˣ) :
     unramifiedCoordinate K (artinMap K x) = zHat.ofInt (normalizedValuation K x) := by
@@ -477,9 +483,10 @@ theorem isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer {π : Kˣ}
     (isUniformizer_def π).1 hπ, zHat.ofInt_ofAdd]
   simp
 
-/-- **The units of `𝒪[K]` map onto the image of inertia.** The Artin symbols of the elements of
-`U(K,0) = 𝒪[K]ˣ` are exactly the classes in `G_K^ab` of the elements of the inertia subgroup,
-equivalently (`ker_unramifiedCoordinate`) the classes with trivial unramified coordinate. -/
+/-- *The units of $`\mathcal{O}[K]` map onto the image of inertia.* The Artin symbols of the
+elements of $`U(K,0) = \mathcal{O}[K]^x` are exactly the classes in $`G_K^{\mathrm{ab}}` of the
+elements of the inertia subgroup, equivalently ({name}`ker_unramifiedCoordinate`) the classes with
+trivial unramified coordinate. -/
 theorem map_artinMap_unitFiltration_zero :
     (unitFiltration K 0).map (artinMap K) = (inertiaSubgroup K).map (QuotientGroup.mk' _) := by
   rw [← ker_unramifiedCoordinate]

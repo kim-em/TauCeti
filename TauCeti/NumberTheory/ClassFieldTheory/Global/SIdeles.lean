@@ -8,66 +8,81 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.FiniteSIdeles
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.IdeleClass.SIdeles
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.InfiniteIdeles
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Herbrand quotient of the `S`-ideles
+# The Herbrand quotient of the $`S`-ideles
 
-Let `L/K` be an extension of number fields and `S` a finite set of finite places of `K`. An
-`S`-idele of `L` is an idele whose finite part is a finite `S`-idele, with arbitrary infinite
-part, so the `S`-ideles split as `I_{L,S} = L_∞ˣ × I_{L,S}^f`. As representations of `Aut(L/K)`
-this is the short exact sequence
+Let $`L/K` be an extension of number fields and $`S` a finite set of finite places of $`K`. An
+$`S`-idele of $`L` is an idele whose finite part is a finite $`S`-idele, with arbitrary infinite
+part, so the $`S`-ideles split as $`I_{L,S} = L_{\infty}^x \times I_{L,S}^f`. As representations of
+$`\operatorname{Aut}(L/K)` this is the short exact sequence
 
-```text
+```
 0 → L_∞ˣ → I_{L,S} → I_{L,S}^f → 0
 ```
 
-(`sIdelesInfiniteShortComplex_shortExact`), given by the infinite ideles and the finite part. It
-is split by the infinite part `I_L → L_∞ˣ` of an idele (`idelesToInfiniteIdeles`) and the idele
-`(1, a)` of a finite `S`-idele `a` (`finiteSIdelesToSIdeles`): an `S`-idele is the product of its
-infinite part and its finite part (`sIdeles_hom_decomp`).
+({forward (full := TauCeti.ClassFieldTheory.sIdelesInfiniteShortComplex_shortExact)}`sIdelesInfiniteShortComplex_shortExact`),
+given by the infinite ideles and the finite part. It is split by the infinite part
+$`I_L \to L_{\infty}^x` of an idele
+({forward (full := TauCeti.ClassFieldTheory.idelesToInfiniteIdeles)}`idelesToInfiniteIdeles`) and
+the idele $`(1, a)` of a finite $`S`-idele $`a`
+({forward (full := TauCeti.ClassFieldTheory.finiteSIdelesToSIdeles)}`finiteSIdelesToSIdeles`): an
+$`S`-idele is the product of its infinite part and its finite part
+({forward (full := TauCeti.ClassFieldTheory.sIdeles_hom_decomp)}`sIdeles_hom_decomp`).
 
-For a cyclic extension unramified outside `S`, the Herbrand quotient is multiplicative along it,
-so the archimedean computation `herbrandQuotient_infiniteIdelesRep` and the finite one
-`herbrandQuotient_finiteSIdelesRep` combine to
+For a cyclic extension unramified outside $`S`, the Herbrand quotient is multiplicative along it, so
+the archimedean computation
+{name (full := TauCeti.ClassFieldTheory.herbrandQuotient_infiniteIdelesRep)}`herbrandQuotient_infiniteIdelesRep`
+and the finite one
+{name (full := TauCeti.ClassFieldTheory.herbrandQuotient_finiteSIdelesRep)}`herbrandQuotient_finiteSIdelesRep`
+combine to
 
-```text
+```
 h(I_{L,S}) = ∏_{v ∣ ∞} [L_w : K_v] · ∏_{v ∈ S} [L_w : K_v]
 ```
 
-(`herbrandQuotient_sIdelesRep`). This is also the Herbrand quotient of the permutation lattice on
-the infinite places of `L` and the primes above `S`
-(`herbrandQuotient_sIdelesRep_eq_herbrandQuotient_ofMulAction`), the lattice with which the
-logarithmic embedding compares the `S`-units. In the formula
-`h(C_L) = h(I_{L,S}) / h(U_{L,S})` of `herbrandQuotient_ideleClassRep`, it is the idelic factor
-of the computation `h(C_L) = [L : K]`, from which the first fundamental inequality for cyclic
-extensions follows.
+({forward (full := TauCeti.ClassFieldTheory.herbrandQuotient_sIdelesRep)}`herbrandQuotient_sIdelesRep`).
+This is also the Herbrand quotient of the permutation lattice on the infinite places of $`L` and the
+primes above $`S`
+({forward (full := TauCeti.ClassFieldTheory.herbrandQuotient_sIdelesRep_eq_herbrandQuotient_ofMulAction)}`herbrandQuotient_sIdelesRep_eq_herbrandQuotient_ofMulAction`),
+the lattice with which the logarithmic embedding compares the $`S`-units. In the formula
+$`h(C_L) = h(I_{L,S}) / h(U_{L,S})` of
+{name (full := TauCeti.ClassFieldTheory.herbrandQuotient_ideleClassRep)}`herbrandQuotient_ideleClassRep`,
+it is the idelic factor of the computation $`h(C_L) = [L : K]`, from which the first fundamental
+inequality for cyclic extensions follows.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.sIdelesInfiniteShortComplex L S`: the sequence
-  `L_∞ˣ → I_{L,S} → I_{L,S}^f`.
-* `TauCeti.ClassFieldTheory.idelesToInfiniteIdeles K L`: the infinite part `I_L → L_∞ˣ`.
-* `TauCeti.ClassFieldTheory.finiteSIdelesToSIdeles L S`: the section `I_{L,S}^f → I_{L,S}` of
-  the finite part.
+* {forward}`TauCeti.ClassFieldTheory.sIdelesInfiniteShortComplex` applied to $`L` and $`S`: the
+  sequence $`L_{\infty}^x \to I_{L,S} \to I_{L,S}^f`.
+* {forward}`TauCeti.ClassFieldTheory.idelesToInfiniteIdeles` applied to $`K` and $`L`: the infinite
+  part $`I_L \to L_{\infty}^x`.
+* {forward}`TauCeti.ClassFieldTheory.finiteSIdelesToSIdeles` applied to $`L` and $`S`: the section
+  $`I_{L,S}^f \to I_{L,S}` of the finite part.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.sIdelesInfiniteShortComplex_shortExact`: the sequence is short exact.
-* `TauCeti.ClassFieldTheory.sIdeles_hom_decomp`: an `S`-idele is the product of its infinite part
-  and its finite part.
-* `TauCeti.ClassFieldTheory.herbrandQuotient_sIdelesRep`: for `L/K` cyclic and unramified outside
-  `S`, `h(I_{L,S})` is the product of the local degrees at the infinite places and at `S`.
-* `TauCeti.ClassFieldTheory.herbrandQuotient_sIdelesRep_eq_herbrandQuotient_ofMulAction`: it is
-  the Herbrand quotient of the permutation lattice on the infinite places and the primes above
-  `S`.
-* `TauCeti.ClassFieldTheory.finite_tateCohomology_sIdelesRep`: the Tate cohomology of the
-  `S`-ideles is finite in degrees `0` and `-1`.
+* {forward}`TauCeti.ClassFieldTheory.sIdelesInfiniteShortComplex_shortExact`: the sequence is short
+  exact.
+* {forward}`TauCeti.ClassFieldTheory.sIdeles_hom_decomp`: an $`S`-idele is the product of its
+  infinite part and its finite part.
+* {forward}`TauCeti.ClassFieldTheory.herbrandQuotient_sIdelesRep`: for $`L/K` cyclic and unramified
+  outside $`S`, $`h(I_{L,S})` is the product of the local degrees at the infinite places and at
+  $`S`.
+* {forward}`TauCeti.ClassFieldTheory.herbrandQuotient_sIdelesRep_eq_herbrandQuotient_ofMulAction`:
+  it is the Herbrand quotient of the permutation lattice on the infinite places and the primes above
+  $`S`.
+* {forward}`TauCeti.ClassFieldTheory.finite_tateCohomology_sIdelesRep`: the Tate cohomology of the
+  $`S`-ideles is finite in degrees $`0` and $`-1`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §2 and the proof of Theorem 4.3.
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VII, §§6–7.
+* J. S. Milne, _Class Field Theory_, Chapter VII, §2 and the proof of Theorem 4.3.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VII, §§6–7.
 -/
 
 public section
@@ -88,7 +103,7 @@ section
 variable {K : Type} [Field K] (L : Type) [Field L] [NumberField L] [Algebra K L]
   (S : Finset (HeightOneSpectrum (𝓞 K)))
 
-/-- The idele `(x, 1)`, as an `S`-idele. -/
+/-- The idele $`(x, 1)`, as an {lean}`S`-idele. -/
 private def infiniteIdelesToSIdelesHom : (InfiniteAdeleRing L)ˣ →* sIdeles (K := K) L S :=
   (IdeleGroup.ofInfiniteIdele (𝓞 L) L).codRestrict _ (ofInfiniteIdele_mem_sIdeles _)
 
@@ -97,7 +112,7 @@ private theorem coe_infiniteIdelesToSIdelesHom (x : (InfiniteAdeleRing L)ˣ) :
       ((x : InfiniteAdeleRing L), (1 : FiniteAdeleRing (𝓞 L) L)) :=
   IdeleGroup.coe_ofInfiniteIdele _ _ x
 
-/-- The finite part of an `S`-idele, a finite `S`-idele. -/
+/-- The finite part of an {lean}`S`-idele, a finite {lean}`S`-idele. -/
 private def sIdelesToFiniteSIdelesHom : sIdeles (K := K) L S →* finiteSIdeles L S :=
   ((IdeleGroup.toFiniteIdele (𝓞 L) L).comp (sIdeles L _).subtype).codRestrict _ fun x ↦
     toFiniteIdele_mem_finiteSIdeles_iff.2 x.property
@@ -107,7 +122,7 @@ private theorem coe_sIdelesToFiniteSIdelesHom (x : sIdeles (K := K) L S) :
       ((x : IdeleGroup (𝓞 L) L) : AdeleRing (𝓞 L) L).2 :=
   IdeleGroup.coe_toFiniteIdele _ _ _
 
-/-- An `S`-idele with trivial finite part is the idele of its infinite part. -/
+/-- An {lean}`S`-idele with trivial finite part is the idele of its infinite part. -/
 private theorem sIdelesToFiniteSIdelesHom_eq_one_iff (x : sIdeles (K := K) L S) :
     sIdelesToFiniteSIdelesHom L S x = 1 ↔ ∃ y, infiniteIdelesToSIdelesHom L S y = x := by
   refine ⟨fun hx ↦ ⟨Units.map (MonoidHom.fst _ _) (x : IdeleGroup (𝓞 L) L), ?_⟩, ?_⟩
@@ -137,8 +152,8 @@ private theorem sIdelesToFiniteSIdelesHom_surjective :
       toFiniteIdele_mem_finiteSIdeles_iff.1 (by simp)⟩,
     Subtype.ext (IdeleGroup.toFiniteIdele_ofFiniteIdele _ _ _)⟩
 
-/-- The inclusion `L_∞ˣ → I_{L,S}` of the infinite ideles, with all finite components `1`, as a
-morphism of representations of `Aut(L/K)`. -/
+/-- The inclusion $`L_{\infty}^x \to I_{L,S}` of the infinite ideles, with all finite components
+$`1`, as a morphism of representations of $`\operatorname{Aut}(L/K)`. -/
 def infiniteIdelesToSIdeles : infiniteIdelesRep K L ⟶ sIdelesRep (K := K) L S :=
   Rep.ofHom <| LinearMap.intertwiningMap_of_isIntertwiningMap _ _
     (infiniteIdelesToSIdelesHom L S).toAdditive.toIntLinearMap fun σ x ↦
@@ -147,7 +162,7 @@ def infiniteIdelesToSIdeles : infiniteIdelesRep K L ⟶ sIdelesRep (K := K) L S 
       congrArg Additive.ofMul
         (Subtype.ext (ofInfiniteIdele_map_infiniteAdeleGaloisAction σ x.toMul))
 
-/-- `infiniteIdelesToSIdeles` sends an infinite idele `x` to the idele `(x, 1)`. -/
+/-- {name}`infiniteIdelesToSIdeles` sends an infinite idele {lean}`x` to the idele $`(x, 1)`. -/
 @[simp]
 theorem infiniteIdelesToSIdeles_hom_apply (x : Additive (InfiniteAdeleRing L)ˣ) :
     (infiniteIdelesToSIdeles L S).hom x = Additive.ofMul
@@ -167,14 +182,14 @@ private theorem sIdelesToFiniteSIdelesHom_smul (σ : L ≃ₐ[K] L) (x : sIdeles
   simp only [coe_sIdelesToFiniteSIdelesHom, coe_smul_finiteSIdeles, Units.coe_map,
     MonoidHom.coe_ofClass, coe_smul_sIdeles, coe_idele_smul, adeleGaloisAction_snd]
 
-/-- The finite part `I_{L,S} → I_{L,S}^f` of an `S`-idele, as a morphism of representations of
-`Aut(L/K)`. -/
+/-- The finite part $`I_{L,S} \to I_{L,S}^f` of an {lean}`S`-idele, as a morphism of representations
+of $`\operatorname{Aut}(L/K)`. -/
 def sIdelesToFiniteSIdeles : sIdelesRep (K := K) L S ⟶ finiteSIdelesRep L S :=
   Rep.ofHom <| LinearMap.intertwiningMap_of_isIntertwiningMap _ _
     (sIdelesToFiniteSIdelesHom L S).toAdditive.toIntLinearMap fun σ x ↦
       congrArg Additive.ofMul (sIdelesToFiniteSIdelesHom_smul L S σ x.toMul)
 
-/-- `sIdelesToFiniteSIdeles` sends an `S`-idele to its finite part. -/
+/-- {name}`sIdelesToFiniteSIdeles` sends an {lean}`S`-idele to its finite part. -/
 @[simp]
 theorem sIdelesToFiniteSIdeles_hom_apply (x : Additive (sIdeles (K := K) L S)) :
     (sIdelesToFiniteSIdeles L S).hom x = Additive.ofMul
@@ -182,16 +197,18 @@ theorem sIdelesToFiniteSIdeles_hom_apply (x : Additive (sIdeles (K := K) L S)) :
           x.toMul.property⟩ :=
   (rfl)
 
-/-- **The sequence `L_∞ˣ → I_{L,S} → I_{L,S}^f`** of representations of `Aut(L/K)`, given by the
-infinite ideles and the finite part of an `S`-idele. -/
+/-- *The sequence $`L_{\infty}^x \to I_{L,S} \to I_{L,S}^f`* of representations of
+$`\operatorname{Aut}(L/K)`, given by the infinite ideles and the finite part of an {lean}`S`-idele.
+-/
 def sIdelesInfiniteShortComplex : ShortComplex (Rep ℤ (L ≃ₐ[K] L)) :=
   ShortComplex.mk (infiniteIdelesToSIdeles L S) (sIdelesToFiniteSIdeles L S) <| by
     ext x
     exact congrArg Additive.ofMul
       ((sIdelesToFiniteSIdelesHom_eq_one_iff L S _).2 ⟨x.toMul, rfl⟩)
 
-/-- **The sequence `0 → L_∞ˣ → I_{L,S} → I_{L,S}^f → 0` is exact**: an `S`-idele is determined
-by its infinite and finite parts, and those parts can be prescribed independently. -/
+/-- *The sequence $`0 \to L_{\infty}^x \to I_{L,S} \to I_{L,S}^f \to 0` is exact*: an
+{lean}`S`-idele is determined by its infinite and finite parts, and those parts can be prescribed
+independently. -/
 theorem sIdelesInfiniteShortComplex_shortExact : (sIdelesInfiniteShortComplex L S).ShortExact where
   exact := by
     rw [Rep.exact_iff_function_exact]
@@ -216,7 +233,7 @@ theorem sIdelesInfiniteShortComplex_shortExact : (sIdelesInfiniteShortComplex L 
 
 end
 
-/-! ### The splitting of the `S`-ideles -/
+/-! ### The splitting of the $`S`-ideles -/
 
 section
 
@@ -224,22 +241,22 @@ variable {K : Type} [Field K] (L : Type) [Field L] [NumberField L] [Algebra K L]
   (S : Finset (HeightOneSpectrum (𝓞 K)))
 
 variable (K) in
-/-- The infinite part `I_L → L_∞ˣ` of an idele, as a morphism of representations of
-`Aut(L/K)`. -/
+/-- The infinite part $`I_L \to L_{\infty}^x` of an idele, as a morphism of representations of
+$`\operatorname{Aut}(L/K)`. -/
 def idelesToInfiniteIdeles : idelesRep K L ⟶ infiniteIdelesRep K L :=
   Rep.ofHom <| LinearMap.intertwiningMap_of_isIntertwiningMap _ _
     (Units.map (MonoidHom.fst (InfiniteAdeleRing L) (FiniteAdeleRing (𝓞 L) L))
       ).toAdditive.toIntLinearMap
     fun σ x ↦ congrArg Additive.ofMul (units_map_fst_idele_smul σ x.toMul)
 
-/-- `idelesToInfiniteIdeles` takes the infinite part of an idele. -/
+/-- {name}`idelesToInfiniteIdeles` takes the infinite part of an idele. -/
 @[simp]
 theorem idelesToInfiniteIdeles_hom_apply (x : Additive (IdeleGroup (𝓞 L) L)) :
     (idelesToInfiniteIdeles K L).hom x = Additive.ofMul
       (Units.map (MonoidHom.fst (InfiniteAdeleRing L) (FiniteAdeleRing (𝓞 L) L)) x.toMul) :=
   (rfl)
 
-/-- The infinite part of the idele `(x, 1)` of an infinite idele `x` is `x`. -/
+/-- The infinite part of the idele $`(x, 1)` of an infinite idele $`x` is $`x`. -/
 @[reassoc (attr := simp)]
 theorem infiniteIdelesToSIdeles_comp_idelesToInfiniteIdeles :
     infiniteIdelesToSIdeles L S ≫ sIdelesToIdeles (K := K) L S ≫ idelesToInfiniteIdeles K L =
@@ -254,8 +271,8 @@ end
 variable {K : Type} [Field K] [NumberField K] (L : Type) [Field L] [NumberField L] [Algebra K L]
   (S : Finset (HeightOneSpectrum (𝓞 K)))
 
-/-- The idele `(1, a)` of a finite `S`-idele `a`, as a morphism of representations of `Aut(L/K)`,
-a section of `sIdelesToFiniteSIdeles`. -/
+/-- The idele $`(1, a)` of a finite {lean}`S`-idele $`a`, as a morphism of representations of
+$`\operatorname{Aut}(L/K)`, a section of {name}`sIdelesToFiniteSIdeles`. -/
 def finiteSIdelesToSIdeles : finiteSIdelesRep L S ⟶ sIdelesRep (K := K) L S :=
   Rep.ofHom <| LinearMap.intertwiningMap_of_isIntertwiningMap _ _
     (((IdeleGroup.ofFiniteIdele (𝓞 L) L).comp (finiteSIdeles L S).subtype).codRestrict _
@@ -263,16 +280,17 @@ def finiteSIdelesToSIdeles : finiteSIdelesRep L S ⟶ sIdelesRep (K := K) L S :=
     fun σ a ↦ congrArg Additive.ofMul <| Subtype.ext <|
       ofFiniteIdele_map_finiteAdeleGaloisAction σ a.toMul.val
 
-/-- `finiteSIdelesToSIdeles` sends a finite `S`-idele `a` to the idele `(1, a)`. -/
+/-- {name}`finiteSIdelesToSIdeles` sends a finite {lean}`S`-idele {lean}`a` to the idele $`(1, a)`.
+-/
 @[simp]
 theorem finiteSIdelesToSIdeles_hom_apply (a : Additive (finiteSIdeles L S)) :
     (finiteSIdelesToSIdeles L S).hom a = Additive.ofMul
       ⟨IdeleGroup.ofFiniteIdele (𝓞 L) L a.toMul, toFiniteIdele_mem_finiteSIdeles_iff.1 (by simp)⟩ :=
   (rfl)
 
-/-- **An `S`-idele is the product of its infinite part and its finite part**: the identity of the
-`S`-ideles is the sum of the composites through the infinite ideles and through the finite
-`S`-ideles. -/
+/-- *An {lean}`S`-idele is the product of its infinite part and its finite part*: the identity of
+the {lean}`S`-ideles is the sum of the composites through the infinite ideles and through the finite
+{lean}`S`-ideles. -/
 theorem sIdeles_hom_decomp :
     𝟙 (sIdelesRep (K := K) L S) =
       (sIdelesToIdeles L S ≫ idelesToInfiniteIdeles K L) ≫ infiniteIdelesToSIdeles L S +
@@ -317,14 +335,14 @@ theorem sIdeles_hom_decomp :
       exact (one_mul _).symm
   exact (congrArg Additive.ofMul ha).trans (congrArg₂ (· + ·) h₁ h₂).symm
 
-/-- The finite part of the idele `(1, a)` of a finite `S`-idele `a` is `a`. -/
+/-- The finite part of the idele $`(1, a)` of a finite {lean}`S`-idele $`a` is $`a`. -/
 @[reassoc (attr := simp)]
 theorem finiteSIdelesToSIdeles_comp_sIdelesToFiniteSIdeles :
     finiteSIdelesToSIdeles (K := K) L S ≫ sIdelesToFiniteSIdeles L S = 𝟙 _ := by
   ext a
   exact congrArg Additive.ofMul (Subtype.ext (IdeleGroup.toFiniteIdele_ofFiniteIdele _ _ _))
 
-/-- The infinite part of the idele `(1, a)` of a finite `S`-idele `a` is trivial. -/
+/-- The infinite part of the idele $`(1, a)` of a finite {lean}`S`-idele $`a` is trivial. -/
 @[reassoc (attr := simp)]
 theorem finiteSIdelesToSIdeles_comp_idelesToInfiniteIdeles :
     finiteSIdelesToSIdeles L S ≫ sIdelesToIdeles (K := K) L S ≫ idelesToInfiniteIdeles K L = 0 := by
@@ -334,7 +352,7 @@ theorem finiteSIdelesToSIdeles_comp_idelesToInfiniteIdeles :
   exact congrArg Additive.ofMul
     (Units.ext (congrArg Prod.fst (IdeleGroup.coe_ofFiniteIdele (𝓞 L) L _)))
 
-/-- The finite part of the idele `(x, 1)` of an infinite idele `x` is trivial. -/
+/-- The finite part of the idele $`(x, 1)` of an infinite idele $`x` is trivial. -/
 @[reassoc (attr := simp)]
 theorem infiniteIdelesToSIdeles_comp_sIdelesToFiniteSIdeles :
     infiniteIdelesToSIdeles (K := K) L S ≫ sIdelesToFiniteSIdeles L S = 0 :=
@@ -349,8 +367,8 @@ attribute [local instance] AbsoluteValue.Completion.algebraOfLiesOver
 
 variable [IsGalois K L] [IsCyclic (L ≃ₐ[K] L)] {L S}
 
-/-- The Herbrand quotient of the `S`-ideles is that of the infinite ideles times that of the
-finite `S`-ideles. -/
+/-- The Herbrand quotient of the {lean}`S`-ideles is that of the infinite ideles times that of the
+finite {lean}`S`-ideles. -/
 private theorem herbrandQuotient_sIdelesRep_eq_mul
     (hS : ∀ w : HeightOneSpectrum (𝓞 L), w.under (𝓞 K) ∉ S →
       Algebra.IsUnramifiedAt (𝓞 K) w.asIdeal) :
@@ -366,11 +384,12 @@ private theorem herbrandQuotient_sIdelesRep_eq_mul
   exact TateCohomology.herbrandQuotient_eq_mul_of_shortExact
     (sIdelesInfiniteShortComplex_shortExact L S)
 
-/-- **The Herbrand quotient of the `S`-ideles.** For a cyclic extension `L/K` of number fields and
-a finite set `S` of finite places of `K` outside which `L/K` is unramified, the `S`-ideles of `L`
-have Herbrand quotient `∏_{v ∣ ∞} [L_w : K_v] · ∏_{v ∈ S} [L_w : K_v]` as a representation of
-`Gal(L/K)`, the first product running over the infinite places of `K`. The places `w` above each
-`v` may be chosen arbitrarily. -/
+/-- *The Herbrand quotient of the {lean}`S`-ideles.* For a cyclic extension $`L/K` of number fields
+and a finite set {lean}`S` of finite places of {lean}`K` outside which $`L/K` is unramified, the
+{lean}`S`-ideles of {lean}`L` have Herbrand quotient
+$`\prod_{v \mid \infty} [L_w : K_v] \cdot \prod_{v \in S} [L_w : K_v]` as a representation of
+$`\operatorname{Gal}(L/K)`, the first product running over the infinite places of {lean}`K`. The
+places {lean}`w` above each $`v` may be chosen arbitrarily. -/
 theorem herbrandQuotient_sIdelesRep
     (hS : ∀ w : HeightOneSpectrum (𝓞 L), w.under (𝓞 K) ∉ S →
       Algebra.IsUnramifiedAt (𝓞 K) w.asIdeal)
@@ -382,10 +401,11 @@ theorem herbrandQuotient_sIdelesRep
   rw [herbrandQuotient_sIdelesRep_eq_mul hS, herbrandQuotient_infiniteIdelesRep wInf,
     herbrandQuotient_finiteSIdelesRep S hS w]
 
-/-- **The `S`-ideles and the place lattice** have the same Herbrand quotient: for a cyclic
-extension `L/K` of number fields unramified outside a finite set `S` of finite places of `K`,
-`h(I_{L,S})` is the Herbrand quotient of the permutation lattice on the infinite places of `L` and
-the primes of `L` above `S` (`herbrandQuotient_ofMulAction_places`). -/
+/-- *The {lean}`S`-ideles and the place lattice* have the same Herbrand quotient: for a cyclic
+extension $`L/K` of number fields unramified outside a finite set {lean}`S` of finite places of
+{lean}`K`, $`h(I_{L,S})` is the Herbrand quotient of the permutation lattice on the infinite places
+of {lean}`L` and the primes of {lean}`L` above {lean}`S`
+({name}`herbrandQuotient_ofMulAction_places`). -/
 theorem herbrandQuotient_sIdelesRep_eq_herbrandQuotient_ofMulAction
     (hS : ∀ w : HeightOneSpectrum (𝓞 L), w.under (𝓞 K) ∉ S →
       Algebra.IsUnramifiedAt (𝓞 K) w.asIdeal) :
@@ -399,9 +419,9 @@ theorem herbrandQuotient_sIdelesRep_eq_herbrandQuotient_ofMulAction
     herbrandQuotient_finiteSIdelesRep S hS (placeAbove L S),
     herbrandQuotient_ofMulAction_places S (placeAbove L S)]
 
-/-- **The Tate cohomology of the `S`-ideles is finite** in degrees `0` and `-1`, for a cyclic
-extension `L/K` of number fields unramified outside a finite set `S` of finite places of `K`: the
-Herbrand quotient of the `S`-ideles is nonzero. -/
+/-- *The Tate cohomology of the {lean}`S`-ideles is finite* in degrees $`0` and $`-1`, for a cyclic
+extension $`L/K` of number fields unramified outside a finite set {lean}`S` of finite places of
+{lean}`K`: the Herbrand quotient of the {lean}`S`-ideles is nonzero. -/
 theorem finite_tateCohomology_sIdelesRep
     (hS : ∀ w : HeightOneSpectrum (𝓞 L), w.under (𝓞 K) ∉ S →
       Algebra.IsUnramifiedAt (𝓞 K) w.asIdeal) :

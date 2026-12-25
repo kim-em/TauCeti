@@ -12,31 +12,34 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.Defs
 import TauCeti.NumberTheory.LocalField.FiniteExtension.Basic
 import TauCeti.NumberTheory.LocalField.Norm.Unramified.Basic
 import TauCeti.NumberTheory.LocalField.Unramified.Maximal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local symbol of two units at a tame exponent
 
-Let `K` be a nonarchimedean local field containing a primitive `n`-th root of unity `ζ`, where the
-residue characteristic of `K` does not divide `n`. Then the local symbol `(a, b)` along
-`kummerCupPairing ζ hζ` vanishes whenever `a` and `b` are units of the valuation ring. The
-extension `K(ⁿ√b)` is unramified, because an `n`-th root of a unit lies in the maximal unramified
-extension, and every unit is a norm from an unramified extension; the symbol–norm criterion then
-gives `(a, b) = 0`.
+Let $`K` be a nonarchimedean local field containing a primitive $`n`-th root of unity $`\zeta`,
+where the residue characteristic of $`K` does not divide $`n`. Then the local symbol $`(a, b)` along
+the Kummer cup-product pairing for $`\zeta` and its primitivity proof hζ vanishes whenever $`a` and
+$`b` are units of the valuation ring. The extension $`K(\sqrt[n]{b})` is unramified, because an
+$`n`-th root of a unit lies in the maximal unramified extension, and every unit is a norm from an
+unramified extension; the symbol–norm criterion then gives $`(a, b) = 0`.
 
 This is the local input for the finiteness of the Hilbert symbols of two global elements: away
-from the places above `n` and the places at which `a` or `b` is not a unit, their local symbols
+from the places above $`n` and the places at which $`a` or $`b` is not a unit, their local symbols
 vanish.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.localSymbol_kummerClass_eq_zero_of_mem_unitFiltration`: the local
-  symbol of two units vanishes when the residue characteristic does not divide `n`.
+* {forward}`TauCeti.ClassFieldTheory.localSymbol_kummerClass_eq_zero_of_mem_unitFiltration`: the
+  local symbol of two units vanishes when the residue characteristic does not divide $`n`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
   §3, Proposition 8.
-* J. Neukirch, *Algebraic Number Theory*, Springer (1999), Chapter V, §3, Proposition 3.4.
+* J. Neukirch, _Algebraic Number Theory_, Springer (1999), Chapter V, §3, Proposition 3.4.
 -/
 
 public section
@@ -51,10 +54,11 @@ variable {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchim
   {n : ℕ} [NeZero n] {ζ : K} (hζ : IsPrimitiveRoot ζ n)
   (tr : continuousCohomology 2 (muNRep n K) ≃+ ZMod n)
 
-/-- **The local symbol of two units vanishes at a tame exponent.** Let `K` be a nonarchimedean
-local field containing a primitive `n`-th root of unity `ζ`, with `n` prime to the residue
-characteristic. If `a` and `b` are units of the valuation ring of `K`, then their local symbol
-along `kummerCupPairing ζ hζ` is `0`, for every identification `tr : H²(G_K, μₙ) ≃+ ZMod n`. -/
+/-- *The local symbol of two units vanishes at a tame exponent.* Let {lean}`K` be a nonarchimedean
+local field containing a primitive {lean}`n`-th root of unity {lean}`ζ`, with {lean}`n` prime to the
+residue characteristic. If {lean}`a` and {lean}`b` are units of the valuation ring of {lean}`K`,
+then their local symbol along {lean}`kummerCupPairing ζ hζ` is $`0`, for every identification
+$`\operatorname{tr} : H^2(G_K, \mu_n) \simeq_{+} \operatorname{ZMod}(n)`. -/
 theorem localSymbol_kummerClass_eq_zero_of_mem_unitFiltration (hp : ¬ ringChar 𝓀[K] ∣ n)
     {a b : Kˣ} (ha : a ∈ unitFiltration K 0) (hb : b ∈ unitFiltration K 0) :
     localSymbol (kummerCupPairing ζ hζ) tr (kummerClass K hζ.neZero'.out.isUnit a)

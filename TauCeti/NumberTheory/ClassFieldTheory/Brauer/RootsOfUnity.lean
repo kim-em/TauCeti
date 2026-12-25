@@ -7,61 +7,78 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Invariant
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local invariant on roots-of-unity cohomology
 
-For a nonarchimedean local field `F` and an exponent `n` invertible in `F`, the Kummer
-coefficient map identifies `H²(F, μₙ)` with the `n`-torsion of the Brauer group. The local
-invariant `invMap F`, normalized by arithmetic Frobenius, therefore identifies it with the
-`n`-torsion of `ℚ/ℤ`. The class of invariant `1/n` determines the normalized equivalence
-`h2MuEquivZMod F hn : H²(F, μₙ) ≃+ ZMod n`.
+For a nonarchimedean local field $`F` and an exponent $`n` invertible in $`F`, the Kummer
+coefficient map identifies $`H^2(F, \mu_n)` with the $`n`-torsion of the Brauer group. The local
+invariant $`\operatorname{invMap}(F)`, normalized by arithmetic Frobenius, therefore identifies it
+with the $`n`-torsion of $`\mathbb{Q}/\mathbb{Z}`. The class of invariant $`1/n` determines the
+normalized equivalence
+$`\operatorname{h2MuEquivZMod}(F, hn) : H^2(F, \mu_n) \simeq_{+} \operatorname{ZMod}(n)`.
 
-The normalization is characterized by `toRatAddCircle_h2MuEquivZMod`: a class whose image in the
-Brauer group has invariant `k/n` maps to `k`. In particular, the inverse image of `1` has
-Brauer invariant `1/n`. This is the degree-two identification used after taking the cup product
-of two Kummer classes in the cohomological local symbol.
+The normalization is characterized by
+{forward (full := TauCeti.ClassFieldTheory.toRatAddCircle_h2MuEquivZMod)}`toRatAddCircle_h2MuEquivZMod`:
+a class whose image in the Brauer group has invariant $`k/n` maps to $`k`. In particular, the
+inverse image of $`1` has Brauer invariant $`1/n`. This is the degree-two identification used after
+taking the cup product of two Kummer classes in the cohomological local symbol.
 
-Only invertibility in the field is required, not in its valuation ring. Thus in characteristic
-zero the construction works for every nonzero `n`, including exponents divisible by the residue
-characteristic (`h2MuEquivZMod_mixed`).
+Only invertibility in the field is required, not in its valuation ring. Thus in characteristic zero
+the construction works for every nonzero $`n`, including exponents divisible by the residue
+characteristic
+({forward (full := TauCeti.ClassFieldTheory.h2MuEquivZMod_mixed)}`h2MuEquivZMod_mixed`).
 
-An isomorphism of coefficient objects `e : μₙ ≅ T` transports the invariant to
-`h2EquivZModOfMuNRepIso F hn e : H²(F, T) ≃+ ZMod n`. When `F` contains a primitive `n`th root of
-unity `ζ`, the root identifies the trivial coefficients `ℤ/n` with `μₙ`, and
-`h2FpEquivZMod hζ : H²(F, ℤ/n) ≃+ ZMod n` is the transported invariant. In particular
-`H²(F, ℤ/n)` then has exactly `n` elements.
+An isomorphism of coefficient objects $`e : \mu_n \cong T` transports the invariant to
+$`\operatorname{h2EquivZModOfMuNRepIso}(F, hn, e) : H^2(F, T) \simeq_{+} \operatorname{ZMod}(n)`.
+When $`F` contains a primitive $`n`th root of unity $`\zeta`, the root identifies the trivial
+coefficients $`\mathbb{Z}/n` with $`\mu_n`, and
+$`\operatorname{h2FpEquivZMod}(h\zeta) : H^2(F, \mathbb{Z}/n) \simeq_{+} \operatorname{ZMod}(n)` is
+the transported invariant. In particular $`H^2(F, \mathbb{Z}/n)` then has exactly $`n` elements.
 
 ## Main definitions
 
-* `h2MuEquivZMod`: the normalized identification `H²(F, μₙ) ≃+ ZMod n`.
-* `explicitH2MuEquivZMod`: the normalized identification `H²(G_F, μₙ) ≃+ ZMod n` on explicit
+* {forward (full := TauCeti.ClassFieldTheory.h2MuEquivZMod)}`h2MuEquivZMod`: the normalized
+  identification $`H^2(F, \mu_n) \simeq_{+} \operatorname{ZMod}(n)`.
+* {forward (full := TauCeti.ClassFieldTheory.explicitH2MuEquivZMod)}`explicitH2MuEquivZMod`: the
+  normalized identification $`H^2(G_F, \mu_n) \simeq_{+} \operatorname{ZMod}(n)` on explicit
   degree-two cohomology classes
-  (`TauCeti.ContCohomology.H2 (AbsoluteGaloisGroup F) (KummerCoeff F n)`).
-* `h2EquivZModOfMuNRepIso`: its transport `H²(F, T) ≃+ ZMod n` along a coefficient isomorphism
-  `μₙ ≅ T`.
-* `h2FpEquivZMod`: the normalized identification `H²(F, ℤ/n) ≃+ ZMod n` with trivial
-  coefficients, given a primitive `n`th root of unity in `F`.
+  ($`\operatorname{H2}(\operatorname{AbsoluteGaloisGroup}(F), \operatorname{KummerCoeff}(F, n))`).
+* {forward (full := TauCeti.ClassFieldTheory.h2EquivZModOfMuNRepIso)}`h2EquivZModOfMuNRepIso`: its
+  transport $`H^2(F, T) \simeq_{+} \operatorname{ZMod}(n)` along a coefficient isomorphism
+  $`\mu_n \cong T`.
+* {forward (full := TauCeti.ClassFieldTheory.h2FpEquivZMod)}`h2FpEquivZMod`: the normalized
+  identification $`H^2(F, \mathbb{Z}/n) \simeq_{+} \operatorname{ZMod}(n)` with trivial
+  coefficients, given a primitive $`n`th root of unity in $`F`.
 
 ## Main results
 
-* `range_invMap_comp_h2MuToBr`: the Kummer classes have precisely the `n`-torsion invariants.
-* `toRatAddCircle_h2MuEquivZMod`, `toRatAddCircle_explicitH2MuEquivZMod`: the forward
-  identifications respect the Brauer invariant.
-* `invMap_h2MuToBr_h2MuEquivZMod_symm`: the inverse has the prescribed Brauer invariant.
-* `h2MuEquivZMod_eq_iff`: the invariant characterizes each residue.
-* `h2MuEquivZMod_mixed`: the identification exists for every nonzero exponent in
-  characteristic zero.
-* `toRatAddCircle_h2FpEquivZMod`, `h2FpEquivZMod_eq_iff`: the normalization with trivial
-  coefficients.
-* `natCard_cohomFp_two_absoluteGaloisGroup_of_isPrimitiveRoot`: `H²(F, ℤ/n)` has `n` elements.
-* `finrank_cohomFp_two_absoluteGaloisGroup_of_isPrimitiveRoot`: `H²(F, ℤ/n)` has rank one over
-  `ℤ/n` when `1 < n`.
+* {forward (full := TauCeti.ClassFieldTheory.range_invMap_comp_h2MuToBr)}`range_invMap_comp_h2MuToBr`:
+  the Kummer classes have precisely the $`n`-torsion invariants.
+* {forward (full := TauCeti.ClassFieldTheory.toRatAddCircle_h2MuEquivZMod)}`toRatAddCircle_h2MuEquivZMod`,
+  {forward (full := TauCeti.ClassFieldTheory.toRatAddCircle_explicitH2MuEquivZMod)}`toRatAddCircle_explicitH2MuEquivZMod`:
+  the forward identifications respect the Brauer invariant.
+* {forward (full := TauCeti.ClassFieldTheory.invMap_h2MuToBr_h2MuEquivZMod_symm)}`invMap_h2MuToBr_h2MuEquivZMod_symm`:
+  the inverse has the prescribed Brauer invariant.
+* {forward (full := TauCeti.ClassFieldTheory.h2MuEquivZMod_eq_iff)}`h2MuEquivZMod_eq_iff`: the
+  invariant characterizes each residue.
+* {forward (full := TauCeti.ClassFieldTheory.h2MuEquivZMod_mixed)}`h2MuEquivZMod_mixed`: the
+  identification exists for every nonzero exponent in characteristic zero.
+* {forward (full := TauCeti.ClassFieldTheory.toRatAddCircle_h2FpEquivZMod)}`toRatAddCircle_h2FpEquivZMod`,
+  {forward (full := TauCeti.ClassFieldTheory.h2FpEquivZMod_eq_iff)}`h2FpEquivZMod_eq_iff`: the
+  normalization with trivial coefficients.
+* {forward (full := TauCeti.ClassFieldTheory.natCard_cohomFp_two_absoluteGaloisGroup_of_isPrimitiveRoot)}`natCard_cohomFp_two_absoluteGaloisGroup_of_isPrimitiveRoot`:
+  $`H^2(F, \mathbb{Z}/n)` has $`n` elements.
+* {forward (full := TauCeti.ClassFieldTheory.finrank_cohomFp_two_absoluteGaloisGroup_of_isPrimitiveRoot)}`finrank_cohomFp_two_absoluteGaloisGroup_of_isPrimitiveRoot`:
+  $`H^2(F, \mathbb{Z}/n)` has rank one over $`\mathbb{Z}/n` when $`1 < n`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XIII, §3 and Chapter XIV, §2.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (6.2.1).
+* J.-P. Serre, _Local Fields_, Chapter XIII, §3 and Chapter XIV, §2.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (6.2.1).
 -/
 
 public section
@@ -72,8 +89,8 @@ namespace TauCeti.ClassFieldTheory
 variable (F : Type) [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F] {n : ℕ}
 
-/-- The local invariants of roots-of-unity cohomology are exactly the `n`-torsion of `ℚ/ℤ`,
-when `n` is invertible in the field. -/
+/-- The local invariants of roots-of-unity cohomology are exactly the {lean}`n`-torsion of
+$`\mathbb{Q}/\mathbb{Z}`, when {lean}`n` is invertible in the field. -/
 theorem range_invMap_comp_h2MuToBr (hn : IsUnit (n : F)) :
     ((invMap F).toAddMonoidHom.comp (h2MuToBr n F)).range =
       AddSubgroup.torsionBy (AddCircle (1 : ℚ)) (n : ℤ) := by
@@ -88,8 +105,8 @@ theorem range_invMap_comp_h2MuToBr (hn : IsUnit (n : F)) :
     obtain ⟨y, hy⟩ := (h2MuToBr_range n F hn _).mpr hz
     exact ⟨y, by simp [hy]⟩
 
-/-- The normalized local invariant `H²(F, μₙ) ≃+ ℤ/n`, for `n` invertible in the field.
-It sends a class of Brauer invariant `k/n` to `k`. -/
+/-- The normalized local invariant $`H^2(F, \mu_n) \simeq_{+} \mathbb{Z}/n`, for {lean}`n`
+invertible in the field. It sends a class of Brauer invariant $`k/n` to $`k`. -/
 def h2MuEquivZMod (hn : IsUnit (n : F)) :
     continuousCohomology 2 (muNRep n F) ≃+ ZMod n :=
   letI : NeZero (n : F) := ⟨hn.ne_zero⟩
@@ -101,7 +118,7 @@ def h2MuEquivZMod (hn : IsUnit (n : F)) :
   (AddCircle.zmodAddEquivOfInjectiveOfRangeEqTorsionBy (1 : ℚ)
     (NeZero.pos_of_neZero_natCast F) hf hr hu.choose_spec).symm
 
-/-- The degree-two invariant followed by `k ↦ k/n` is the Brauer invariant of the Kummer
+/-- The degree-two invariant followed by $`k \mapsto k/n` is the Brauer invariant of the Kummer
 coefficient image. This characterizes its arithmetic normalization. -/
 @[simp]
 theorem toRatAddCircle_h2MuEquivZMod (hn : IsUnit (n : F))
@@ -128,7 +145,7 @@ theorem toRatAddCircle_h2MuEquivZMod (hn : IsUnit (n : F))
   simpa only [AddEquiv.apply_symm_apply, h2MuEquivZMod, e, f] using (he (e.symm x)).symm
 
 /-- The inverse degree-two identification has the prescribed Brauer invariant. For an integer
-residue `k`, the right side is the class of `k/n` in `ℚ/ℤ`. -/
+residue $`k`, the right side is the class of $`k/n` in $`\mathbb{Q}/\mathbb{Z}`. -/
 @[simp]
 theorem invMap_h2MuToBr_h2MuEquivZMod_symm (hn : IsUnit (n : F)) (z : ZMod n) :
     invMap F (h2MuToBr n F ((h2MuEquivZMod F hn).symm z)) = ZMod.toRatAddCircle n z := by
@@ -143,28 +160,31 @@ theorem h2MuEquivZMod_eq_iff (hn : IsUnit (n : F))
   have : NeZero n := NeZero.of_neZero_natCast F
   rw [← (ZMod.toRatAddCircle_injective n).eq_iff, toRatAddCircle_h2MuEquivZMod]
 
-/-- Roots-of-unity cohomology in degree two is `ℤ/n` in characteristic zero, for every nonzero
-exponent. In particular this applies to finite extensions of `ℚ_p`, including `n` divisible
-by `p`. The witness is the normalized equivalence `h2MuEquivZMod`. -/
+/-- Roots-of-unity cohomology in degree two is $`\mathbb{Z}/n` in characteristic zero, for every
+nonzero exponent. In particular this applies to finite extensions of $`\mathbb{Q}_p`, including
+{lean}`n` divisible by $`p`. The witness is the normalized equivalence {name}`h2MuEquivZMod`. -/
 theorem h2MuEquivZMod_mixed [CharZero F] (n : ℕ) (hn : n ≠ 0) :
     Nonempty (continuousCohomology 2 (muNRep n F) ≃+ ZMod n) :=
   ⟨h2MuEquivZMod F (Nat.cast_ne_zero.mpr hn).isUnit⟩
 
-/-- **The normalized local invariant on explicit `H²(G_F, μₙ)`** (`KummerCoeff F n`), for `n`
-invertible in `F`, obtained by composing `h2MuEquivZMod` with `galRepOfModuleH2Equiv`. -/
+/-- *The normalized local invariant on explicit $`H^2(G_F, \mu_n)`* ({lean}`KummerCoeff F n`), for
+{lean}`n` invertible in {lean}`F`, obtained by composing {name}`h2MuEquivZMod` with
+{name}`galRepOfModuleH2Equiv`. -/
 def explicitH2MuEquivZMod (hn : IsUnit (n : F)) :
     ContCohomology.H2 (AbsoluteGaloisGroup F) (KummerCoeff F n) ≃+ ZMod n :=
   (galRepOfModuleH2Equiv (ZMod n) F (KummerCoeff F n)).trans (h2MuEquivZMod F hn)
 
-/-- `explicitH2MuEquivZMod` applies `galRepOfModuleH2Equiv` before `h2MuEquivZMod`. -/
+/-- {name}`explicitH2MuEquivZMod` applies {name}`galRepOfModuleH2Equiv` before
+{name}`h2MuEquivZMod`. -/
 theorem explicitH2MuEquivZMod_apply (hn : IsUnit (n : F))
     (x : ContCohomology.H2 (AbsoluteGaloisGroup F) (KummerCoeff F n)) :
     explicitH2MuEquivZMod F hn x =
       h2MuEquivZMod F hn (galRepOfModuleH2Equiv (ZMod n) F (KummerCoeff F n) x) :=
   (rfl)
 
-/-- **Normalization of `explicitH2MuEquivZMod` in `ℚ/ℤ`**: embedding `explicitH2MuEquivZMod F hn x`
-in `ℚ/ℤ` via `k ↦ k/n` equals the Brauer invariant of the corresponding `H²(F, μₙ)` class. -/
+/-- *Normalization of {name}`explicitH2MuEquivZMod` in $`\mathbb{Q}/\mathbb{Z}`*: embedding
+{lean}`explicitH2MuEquivZMod F hn x` in $`\mathbb{Q}/\mathbb{Z}` via $`k \mapsto k/n` equals the
+Brauer invariant of the corresponding $`H^2(F, \mu_n)` class. -/
 @[simp]
 theorem toRatAddCircle_explicitH2MuEquivZMod (hn : IsUnit (n : F))
     (x : ContCohomology.H2 (AbsoluteGaloisGroup F) (KummerCoeff F n)) :
@@ -175,10 +195,10 @@ theorem toRatAddCircle_explicitH2MuEquivZMod (hn : IsUnit (n : F))
 /-! ### Coefficients identified with roots of unity -/
 
 open CategoryTheory in
-/-- **The local invariant on `H²` with coefficients identified with `μₙ`**: an isomorphism of
-coefficient objects `e : μₙ ≅ T` transports `h2MuEquivZMod` to `H²(F, T)`. The identification of
-coefficients is essential: an arbitrary coefficient object, such as the zero module, need not have
-`H²` isomorphic to `ℤ/n`. -/
+/-- *The local invariant on $`H^2` with coefficients identified with $`\mu_n`*: an isomorphism of
+coefficient objects $`e : \mu_n \cong T` transports {name}`h2MuEquivZMod` to $`H^2(F, T)`. The
+identification of coefficients is essential: an arbitrary coefficient object, such as the zero
+module, need not have $`H^2` isomorphic to $`\mathbb{Z}/n`. -/
 def h2EquivZModOfMuNRepIso (hn : IsUnit (n : F)) {T : GalRep n F} (e : muNRep n F ≅ T) :
     continuousCohomology 2 T ≃+ ZMod n :=
   ((TauCeti.ContinuousCohomology.continuousCohomologyFunctor (ZMod n) _ 2).mapIso
@@ -212,10 +232,10 @@ section TrivialFp
 
 variable {F} [NeZero n]
 
-/-- **The local invariant on `H²(F, ℤ/n)` with trivial coefficients**, for `F` containing a
-primitive `n`th root of unity `ζ`. The root identifies the trivial coefficients `ℤ/n` with `μₙ`
-(`muNRepIsoTrivialFp`), and `h2FpEquivZMod` is the specialization of `h2EquivZModOfMuNRepIso`
-to that identification. -/
+/-- *The local invariant on $`H^2(F, \mathbb{Z}/n)` with trivial coefficients*, for {lean}`F`
+containing a primitive {lean}`n`th root of unity {lean}`ζ`. The root identifies the trivial
+coefficients $`\mathbb{Z}/n` with $`\mu_n` ({name}`muNRepIsoTrivialFp`), and {name}`h2FpEquivZMod`
+is the specialization of {name}`h2EquivZModOfMuNRepIso` to that identification. -/
 def h2FpEquivZMod {ζ : F} (hζ : IsPrimitiveRoot ζ n) :
     cohomFp n (Field.absoluteGaloisGroup F) 2 ≃+ ZMod n :=
   h2EquivZModOfMuNRepIso F hζ.neZero'.out.isUnit (muNRepIsoTrivialFp n F hζ)
@@ -240,8 +260,9 @@ theorem h2FpEquivZMod_symm_apply {ζ : F} (hζ : IsPrimitiveRoot ζ n) (z : ZMod
   rw [muNRepCohomologyEquivTrivialFp_apply]
   exact h2EquivZModOfMuNRepIso_symm_apply F _ (muNRepIsoTrivialFp n F hζ) z
 
-/-- **The arithmetic normalization with trivial coefficients**: a class of `H²(F, ℤ/n)` maps to
-`k` exactly when the corresponding class of `H²(F, μₙ)` has Brauer invariant `k/n`. -/
+/-- *The arithmetic normalization with trivial coefficients*: a class of $`H^2(F, \mathbb{Z}/n)`
+maps to $`k` exactly when the corresponding class of $`H^2(F, \mu_n)` has Brauer invariant $`k/n`.
+-/
 @[simp]
 theorem toRatAddCircle_h2FpEquivZMod {ζ : F} (hζ : IsPrimitiveRoot ζ n)
     (x : cohomFp n (Field.absoluteGaloisGroup F) 2) :
@@ -250,8 +271,8 @@ theorem toRatAddCircle_h2FpEquivZMod {ζ : F} (hζ : IsPrimitiveRoot ζ n)
   rw [← toRatAddCircle_h2MuEquivZMod F hζ.neZero'.out.isUnit,
     ← h2FpEquivZMod_muNRepCohomologyEquivTrivialFp hζ, LinearEquiv.apply_symm_apply]
 
-/-- A class of `H²(F, ℤ/n)` maps to a residue exactly when the Brauer invariant of the
-corresponding class of `H²(F, μₙ)` is that residue's rational-circle image. -/
+/-- A class of $`H^2(F, \mathbb{Z}/n)` maps to a residue exactly when the Brauer invariant of the
+corresponding class of $`H^2(F, \mu_n)` is that residue's rational-circle image. -/
 theorem h2FpEquivZMod_eq_iff {ζ : F} (hζ : IsPrimitiveRoot ζ n)
     (x : cohomFp n (Field.absoluteGaloisGroup F) 2) (z : ZMod n) :
     h2FpEquivZMod hζ x = z ↔
@@ -259,16 +280,16 @@ theorem h2FpEquivZMod_eq_iff {ζ : F} (hζ : IsPrimitiveRoot ζ n)
         ZMod.toRatAddCircle n z := by
   rw [← (ZMod.toRatAddCircle_injective n).eq_iff, toRatAddCircle_h2FpEquivZMod]
 
-/-- If `F` contains a primitive `n`th root of unity, then `H²(F, ℤ/n)` with trivial coefficients
-has exactly `n` elements. -/
+/-- If {lean}`F` contains a primitive {lean}`n`th root of unity, then $`H^2(F, \mathbb{Z}/n)` with
+trivial coefficients has exactly {lean}`n` elements. -/
 theorem natCard_cohomFp_two_absoluteGaloisGroup_of_isPrimitiveRoot {ζ : F}
     (hζ : IsPrimitiveRoot ζ n) :
     Nat.card (cohomFp n (Field.absoluteGaloisGroup F) 2) = n :=
   (Nat.card_congr (h2FpEquivZMod hζ).toEquiv).trans (Nat.card_zmod n)
 
 omit [NeZero n] in
-/-- If `F` contains a primitive `n`th root of unity with `1 < n`, then `H²(F, ℤ/n)` with trivial
-coefficients is free of rank one over `ℤ/n`. -/
+/-- If {lean}`F` contains a primitive {lean}`n`th root of unity with $`1 < n`, then
+$`H^2(F, \mathbb{Z}/n)` with trivial coefficients is free of rank one over $`\mathbb{Z}/n`. -/
 theorem finrank_cohomFp_two_absoluteGaloisGroup_of_isPrimitiveRoot [Fact (1 < n)] {ζ : F}
     (hζ : IsPrimitiveRoot ζ n) :
     Module.finrank (ZMod n) (cohomFp n (Field.absoluteGaloisGroup F) 2) = 1 :=

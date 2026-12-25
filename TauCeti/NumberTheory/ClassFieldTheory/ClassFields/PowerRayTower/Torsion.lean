@@ -13,62 +13,74 @@ import TauCeti.NumberTheory.NumberField.Quadratic.Units
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.IntCast
 import TauCeti.RingTheory.Valuation.Basic
 import TauCeti.RingTheory.Valuation.PowSubPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The torsion of the Galois group of `K(p^∞ 𝔣)`
+# The torsion of the Galois group of $`K(p^{\infty} \mathfrak{f})`
 
-Let `K` be a number field whose unit group `(𝓞 K)ˣ` is finite, that is `K = ℚ` or `K` imaginary
-quadratic, let `p ≥ 2` and let `𝔣` be a modulus of `K`. This file proves that the torsion
-elements of `G = Gal(K(p^∞ 𝔣)/K)` form a finite set
-(`TauCeti.ClassFieldTheory.finite_setOf_isOfFinOrder_rayTowerField`). For an imaginary quadratic
-field `K` and a prime `p` this is the finiteness of the torsion subgroup `Δ` of the CM ray group
-`G` (`TauCeti.ClassFieldTheory.finite_setOf_isOfFinOrder_rayTowerField_of_isTotallyComplex`).
+Let $`K` be a number field whose unit group $`(\mathcal{O} K)^x` is finite, that is
+$`K = \mathbb{Q}` or $`K` imaginary quadratic, let $`p \ge 2` and let $`\mathfrak{f}` be a modulus
+of $`K`. This file proves that the torsion elements of
+$`G = \operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` form a finite set
+({forward}`TauCeti.ClassFieldTheory.finite_setOf_isOfFinOrder_rayTowerField`). For an imaginary
+quadratic field $`K` and a prime $`p` this is the finiteness of the torsion subgroup $`\Delta` of
+the CM ray group $`G`
+({forward}`TauCeti.ClassFieldTheory.finite_setOf_isOfFinOrder_rayTowerField_of_isTotallyComplex`).
 
 The proof exhibits a torsion-free subgroup of finite index. Through the Artin isomorphism
-`TauCeti.ClassFieldTheory.rayTowerArtinEquiv`, `G` is the inverse limit `lim_n Cl_{pⁿ 𝔣}` of ray
-class groups, and the subgroup is the kernel of the projection to `Cl_{pᵐ 𝔣}`, for `m ≥ 2` so
-large that no unit `u ≠ 1` of `𝓞 K` is congruent to one modulo `pᵐ 𝔣`
-(`TauCeti.ClassFieldTheory.exists_unitsCongruenceSubgroup_rayTowerModulus_eq_bot`). Such an `m`
-exists because the units are finite and `p` is not a unit of `𝓞 K`. A ray class `c` of modulus
-`pⁿ⁺¹ 𝔣` that is trivial modulo `pᵐ 𝔣` is the class of an element `x` congruent to one modulo
-`pᵐ 𝔣`. If `c ^ ℓ = 1` for a prime `ℓ`, then `x ^ ℓ` is congruent to one modulo `pⁿ⁺¹ 𝔣`: the
-two generators of the principal ideal `(x ^ ℓ)` differ by a unit congruent to one modulo `pᵐ 𝔣`,
-which is `1`. At a prime `v ∣ p` the bound `v (x - 1) < v p`, which uses `m ≥ 2`, and
-`v p ≤ v ℓ` give `v (x ^ ℓ - 1) = v ℓ · v (x - 1)` (`Valuation.map_one_add_pow_sub_one_of_lt`),
-so `x` is congruent to one modulo `pⁿ 𝔣`
-(`TauCeti.ClassFieldTheory.isCongrOne_rayTowerModulus_of_pow`).
-Hence an element of the kernel of order `ℓ` is trivial at every level, and the kernel is
-torsion-free (`TauCeti.ClassFieldTheory.eq_one_of_isOfFinOrder_of_proj_eq_one`). The hypothesis
-that `(𝓞 K)ˣ` is finite is used only to find `m`.
+{name}`TauCeti.ClassFieldTheory.rayTowerArtinEquiv`, $`G` is the inverse limit
+$`\lim_n \operatorname{Cl}_{p^n \mathfrak{f}}` of ray class groups, and the subgroup is the kernel
+of the projection to $`\operatorname{Cl}_{p^m \mathfrak{f}}`, for $`m \ge 2` so large that no unit
+$`u \ne 1` of $`\mathcal{O} K` is congruent to one modulo $`p^m \mathfrak{f}`
+({forward}`TauCeti.ClassFieldTheory.exists_unitsCongruenceSubgroup_rayTowerModulus_eq_bot`). Such an
+$`m` exists because the units are finite and $`p` is not a unit of $`\mathcal{O} K`. A ray class
+$`c` of modulus $`p^{n+1} \mathfrak{f}` that is trivial modulo $`p^m \mathfrak{f}` is the class of
+an element $`x` congruent to one modulo $`p^m \mathfrak{f}`. If $`c^{\mathcal{l}} = 1` for a prime
+$`\mathcal{l}`, then $`x^{\mathcal{l}}` is congruent to one modulo $`p^{n+1} \mathfrak{f}`: the two
+generators of the principal ideal $`(x^{\mathcal{l}})` differ by a unit congruent to one modulo
+$`p^m \mathfrak{f}`, which is $`1`. At a prime $`v \mid p` the bound $`v (x - 1) < v p`, which uses
+$`m \ge 2`, and $`v p \le v \mathcal{l}` give
+$`v (x^{\mathcal{l}} - 1) = v \mathcal{l} \cdot v (x - 1)`
+({name}`Valuation.map_one_add_pow_sub_one_of_lt`), so $`x` is congruent to one modulo
+$`p^n \mathfrak{f}` ({forward}`TauCeti.ClassFieldTheory.isCongrOne_rayTowerModulus_of_pow`). Hence
+an element of the kernel of order $`\mathcal{l}` is trivial at every level, and the kernel is
+torsion-free ({forward}`TauCeti.ClassFieldTheory.eq_one_of_isOfFinOrder_of_proj_eq_one`). The
+hypothesis that $`(\mathcal{O} K)^x` is finite is used only to find $`m`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.classMap_eq_one_of_pow_eq_one`: for `m ≥ 2` with no unit `u ≠ 1`
-  congruent to one modulo `pᵐ 𝔣`, a ray class of modulus `pⁿ⁺¹ 𝔣` that is trivial modulo `pᵐ 𝔣`
-  and is killed by a prime `ℓ` is trivial modulo `pⁿ 𝔣`.
-* `TauCeti.ClassFieldTheory.eq_one_of_isOfFinOrder_of_proj_eq_one`: for `m ≥ 2` with no unit
-  `u ≠ 1` congruent to one modulo `pᵐ 𝔣`, the kernel of `lim_n Cl_{pⁿ 𝔣} → Cl_{pᵐ 𝔣}` is
+* {forward}`TauCeti.ClassFieldTheory.classMap_eq_one_of_pow_eq_one`: for $`m \ge 2` with no unit
+  $`u \ne 1` congruent to one modulo $`p^m \mathfrak{f}`, a ray class of modulus
+  $`p^{n+1} \mathfrak{f}` that is trivial modulo $`p^m \mathfrak{f}` and is killed by a prime
+  $`\mathcal{l}` is trivial modulo $`p^n \mathfrak{f}`.
+* {forward}`TauCeti.ClassFieldTheory.eq_one_of_isOfFinOrder_of_proj_eq_one`: for $`m \ge 2` with no
+  unit $`u \ne 1` congruent to one modulo $`p^m \mathfrak{f}`, the kernel of
+  $`\lim_n \operatorname{Cl}_{p^n \mathfrak{f}} \to \operatorname{Cl}_{p^m \mathfrak{f}}` is
   torsion-free.
-* `TauCeti.ClassFieldTheory.eq_one_of_isOfFinOrder_of_restrictNormalHom_eq_one`: the same for the
-  kernel of restriction from `K(p^∞ 𝔣)` to `K(pᵐ 𝔣)`.
-* `TauCeti.ClassFieldTheory.isMulTorsionFree_ker_restrictNormalHom_rayTowerField`: the same,
-  stated as torsion-freeness of that kernel.
-* `TauCeti.ClassFieldTheory.finite_setOf_isOfFinOrder_rayTowerClassGroupTower_lim` and
-  `TauCeti.ClassFieldTheory.finite_setOf_isOfFinOrder_rayTowerField`: when `(𝓞 K)ˣ` is finite, the
-  torsion elements of `lim_n Cl_{pⁿ 𝔣}` and of `Gal(K(p^∞ 𝔣)/K)` form finite sets.
-* `TauCeti.ClassFieldTheory.finite_torsion_rayTowerField`,
-  `TauCeti.ClassFieldTheory.finite_torsion_rayTowerField_of_isTotallyComplex` and
-  `TauCeti.ClassFieldTheory.discreteTopology_torsion_rayTowerField`: if `𝓞 K` has finitely many
-  units, in particular for `K` imaginary quadratic, the torsion subgroup `Δ` of
-  `Gal(K(p^∞ 𝔣)/K)` is finite and discrete.
+* {forward}`TauCeti.ClassFieldTheory.eq_one_of_isOfFinOrder_of_restrictNormalHom_eq_one`: the same
+  for the kernel of restriction from $`K(p^{\infty} \mathfrak{f})` to $`K(p^m \mathfrak{f})`.
+* {forward}`TauCeti.ClassFieldTheory.isMulTorsionFree_ker_restrictNormalHom_rayTowerField`: the
+  same, stated as torsion-freeness of that kernel.
+* {forward}`TauCeti.ClassFieldTheory.finite_setOf_isOfFinOrder_rayTowerClassGroupTower_lim` and
+  {forward}`TauCeti.ClassFieldTheory.finite_setOf_isOfFinOrder_rayTowerField`: when
+  $`(\mathcal{O} K)^x` is finite, the torsion elements of
+  $`\lim_n \operatorname{Cl}_{p^n \mathfrak{f}}` and of
+  $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` form finite sets.
+* {forward}`TauCeti.ClassFieldTheory.finite_torsion_rayTowerField`,
+  {forward}`TauCeti.ClassFieldTheory.finite_torsion_rayTowerField_of_isTotallyComplex` and
+  {forward}`TauCeti.ClassFieldTheory.discreteTopology_torsion_rayTowerField`: if $`\mathcal{O} K`
+  has finitely many units, in particular for $`K` imaginary quadratic, the torsion subgroup
+  $`\Delta` of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` is finite and discrete.
 
 ## References
 
 * A. A. Burungale and Y. Tian, *A rank zero p-converse to a theorem of Gross–Zagier, Kolyvagin
   and Rubin*, Ann. of Math. 203 (2026), §2.1.1.
-* K. Kato, *p-adic Hodge theory and values of zeta functions of modular forms*, Astérisque 295
+* K. Kato, _p-adic Hodge theory and values of zeta functions of modular forms_, Astérisque 295
   (2004), §15.1.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section
@@ -80,11 +92,12 @@ namespace TauCeti.ClassFieldTheory
 
 variable {K : Type} [Field K] [NumberField K] {p : ℕ} [NeZero p] {𝔣 : Modulus K}
 
-/-! ### Congruences along the tower of moduli -/
+/-! # Congruences along the tower of moduli -/
 
-/-- **Roots of congruences along the tower `pⁿ 𝔣`.** If `x` is congruent to one modulo `pᵐ 𝔣`
-for some `m ≥ 2` and `x ^ ℓ` is congruent to one modulo `pⁿ⁺¹ 𝔣` for a prime `ℓ`, then `x` is
-congruent to one modulo `pⁿ 𝔣`. -/
+/-- *Roots of congruences along the tower $`p^n \mathfrak{f}`.* If {lean}`x` is congruent to one
+modulo $`p^m \mathfrak{f}` for some $`m \ge 2` and $`x^{\mathcal{l}}` is congruent to one modulo
+$`p^{n+1} \mathfrak{f}` for a prime {lean}`ℓ`, then {lean}`x` is congruent to one modulo
+$`p^n \mathfrak{f}`. -/
 theorem isCongrOne_rayTowerModulus_of_pow {m n ℓ : ℕ} (hm : 2 ≤ m) (hℓ : ℓ.Prime) {x : Kˣ}
     (hx : IsCongrOne (rayTowerModulus p 𝔣 m) x)
     (hxℓ : IsCongrOne (rayTowerModulus p 𝔣 (n + 1)) (x ^ ℓ)) :
@@ -129,8 +142,8 @@ theorem isCongrOne_rayTowerModulus_of_pow {m n ℓ : ℕ} (hm : 2 ≤ m) (hℓ :
       ((v.valuation K).map_natCast_le_map_natCast_of_prime hℓ hvp1) hxv hxℓv
 
 variable (p 𝔣) in
-/-- **No unit is congruent to one high up the tower**, when there are finitely many units: for all
-large `m`, the only unit of `𝓞 K` congruent to one modulo `pᵐ 𝔣` is `1`. -/
+/-- *No unit is congruent to one high up the tower*, when there are finitely many units: for all
+large $`m`, the only unit of {lean}`𝓞 K` congruent to one modulo $`p^m \mathfrak{f}` is $`1`. -/
 theorem exists_unitsCongruenceSubgroup_rayTowerModulus_eq_bot [Finite (𝓞 K)ˣ] (hp : p ≠ 1) :
     ∃ m₀, ∀ m ≥ m₀, unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥ := by
   have hpu : ¬IsUnit (p : 𝓞 K) := by
@@ -154,11 +167,12 @@ theorem exists_unitsCongruenceSubgroup_rayTowerModulus_eq_bot [Finite (𝓞 K)ˣ
   obtain ⟨m₀, hm₀⟩ := Filter.eventually_atTop.mp (Filter.eventually_all.mpr hu)
   exact ⟨m₀, fun m hm ↦ (Subgroup.eq_bot_iff_forall _).mpr fun u h ↦ hm₀ m hm u h⟩
 
-/-! ### Torsion in the inverse limit of ray class groups -/
+/-! # Torsion in the inverse limit of ray class groups -/
 
-/-- **Ray classes of prime order deep in the tower.** Let `m ≥ 2` be such that no unit `u ≠ 1` is
-congruent to one modulo `pᵐ 𝔣`. If a ray class `c` of modulus `pⁿ⁺¹ 𝔣` is trivial modulo `pᵐ 𝔣`
-and `c ^ ℓ = 1` for a prime `ℓ`, then `c` is trivial modulo `pⁿ 𝔣`. -/
+/-- *Ray classes of prime order deep in the tower.* Let $`m \ge 2` be such that no unit $`u \ne 1`
+is congruent to one modulo $`p^m \mathfrak{f}`. If a ray class {lean}`c` of modulus
+$`p^{n+1} \mathfrak{f}` is trivial modulo $`p^m \mathfrak{f}` and $`c^{\mathcal{l}} = 1` for a prime
+{lean}`ℓ`, then {lean}`c` is trivial modulo $`p^n \mathfrak{f}`. -/
 theorem classMap_eq_one_of_pow_eq_one {m n ℓ : ℕ} (hm : 2 ≤ m) (hℓ : ℓ.Prime)
     (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥) (hmn : m ≤ n + 1)
     {c : RayClassGroup (rayTowerModulus p 𝔣 (n + 1))}
@@ -188,8 +202,9 @@ theorem classMap_eq_one_of_pow_eq_one {m n ℓ : ℕ} (hm : 2 ≤ m) (hℓ : ℓ
   exact ⟨x, isCongrOne_rayTowerModulus_of_pow hm hℓ hx (hu' ▸ hy),
     by rw [NumberFieldArithmetic.coe_idealsAwayInclusion, hxI]⟩
 
-/-- An element of `lim_n Cl_{pⁿ 𝔣}` of prime order `ℓ` that is trivial in `Cl_{pᵐ 𝔣}` is trivial,
-when `m ≥ 2` and no unit `u ≠ 1` is congruent to one modulo `pᵐ 𝔣`. -/
+/-- An element of $`\lim_n \operatorname{Cl}_{p^n \mathfrak{f}}` of prime order {lean}`ℓ` that is
+trivial in $`\operatorname{Cl}_{p^m \mathfrak{f}}` is trivial, when $`m \ge 2` and no unit
+$`u \ne 1` is congruent to one modulo $`p^m \mathfrak{f}`. -/
 private theorem eq_one_of_pow_eq_one_of_proj_eq_one {m ℓ : ℕ} (hm : 2 ≤ m) (hℓ : ℓ.Prime)
     (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥)
     {x : (rayTowerClassGroupTower p 𝔣).lim} (hxm : (rayTowerClassGroupTower p 𝔣).proj m x = 1)
@@ -204,10 +219,12 @@ private theorem eq_one_of_pow_eq_one_of_proj_eq_one {m ℓ : ℕ} (hm : 2 ≤ m)
     · rw [classMap_rayTowerClassGroupTower_lim p 𝔣 x (by omega), hxm]
     · rw [← Pi.pow_apply, ← Subgroup.coe_pow, hx, OneMemClass.coe_one, Pi.one_apply]
 
-/-- **The kernel of the projection to `Cl_{pᵐ 𝔣}` is torsion-free.** For `m ≥ 2` such that no
-unit `u ≠ 1` is congruent to one modulo `pᵐ 𝔣`, the kernel of the projection
-`lim_n Cl_{pⁿ 𝔣} → Cl_{pᵐ 𝔣}` has no nontrivial element of finite order. Since `Cl_{pᵐ 𝔣}` is
-finite, this kernel has finite index, but that is not part of this statement. -/
+/-- *The kernel of the projection to $`\operatorname{Cl}_{p^m \mathfrak{f}}` is torsion-free.* For
+$`m \ge 2` such that no unit $`u \ne 1` is congruent to one modulo $`p^m \mathfrak{f}`, the kernel
+of the projection
+$`\lim_n \operatorname{Cl}_{p^n \mathfrak{f}} \to \operatorname{Cl}_{p^m \mathfrak{f}}` has no
+nontrivial element of finite order. Since $`\operatorname{Cl}_{p^m \mathfrak{f}}` is finite, this
+kernel has finite index, but that is not part of this statement. -/
 theorem eq_one_of_isOfFinOrder_of_proj_eq_one {m : ℕ} (hm : 2 ≤ m)
     (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥)
     {x : (rayTowerClassGroupTower p 𝔣).lim} (hxm : (rayTowerClassGroupTower p 𝔣).proj m x = 1)
@@ -226,7 +243,8 @@ theorem eq_one_of_isOfFinOrder_of_proj_eq_one {m : ℕ} (hm : 2 ≤ m)
   exact absurd hle (not_le.mpr (Nat.div_lt_self hpos hℓ.one_lt))
 
 variable (p 𝔣) in
-/-- **The torsion of `lim_n Cl_{pⁿ 𝔣}` is finite** when `𝓞 K` has finitely many units. -/
+/-- *The torsion of $`\lim_n \operatorname{Cl}_{p^n \mathfrak{f}}` is finite* when {lean}`𝓞 K` has
+finitely many units. -/
 theorem finite_setOf_isOfFinOrder_rayTowerClassGroupTower_lim [Finite (𝓞 K)ˣ]
     (hp : p ≠ 1) :
     {x : (rayTowerClassGroupTower p 𝔣).lim | IsOfFinOrder x}.Finite := by
@@ -240,12 +258,13 @@ theorem finite_setOf_isOfFinOrder_rayTowerClassGroupTower_lim [Finite (𝓞 K)ˣ
     ((Commute.all x y⁻¹).isOfFinOrder_mul hx hy.inv)
   exact mul_inv_eq_one.mp h
 
-/-! ### Torsion in the Galois group of `K(p^∞ 𝔣)` -/
+/-! # Torsion in the Galois group of $`K(p^{\infty} \mathfrak{f})` -/
 
-/-- **The kernel of restriction to `K(pᵐ 𝔣)` is torsion-free.** For `m ≥ 2` such that no unit
-`u ≠ 1` is congruent to one modulo `pᵐ 𝔣`, an automorphism of finite order of `K(p^∞ 𝔣)` that is
-trivial on `K(pᵐ 𝔣)` is trivial. That this kernel is a neighbourhood of the identity is the
-separate statement `hasBasis_nhds_one_ker_restrictNormalHom_rayTowerField`. -/
+/-- *The kernel of restriction to $`K(p^m \mathfrak{f})` is torsion-free.* For $`m \ge 2` such that
+no unit $`u \ne 1` is congruent to one modulo $`p^m \mathfrak{f}`, an automorphism of finite order
+of $`K(p^{\infty} \mathfrak{f})` that is trivial on $`K(p^m \mathfrak{f})` is trivial. That this
+kernel is a neighbourhood of the identity is the separate statement
+{name}`hasBasis_nhds_one_ker_restrictNormalHom_rayTowerField`. -/
 theorem eq_one_of_isOfFinOrder_of_restrictNormalHom_eq_one {m : ℕ} (hm : 2 ≤ m)
     (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥) {σ : Gal(rayTowerField p 𝔣/K)}
     (hσm : (IntermediateField.inclusion (rayClassField_le_rayTowerField p 𝔣 m)).restrictNormalHom σ
@@ -257,8 +276,8 @@ theorem eq_one_of_isOfFinOrder_of_restrictNormalHom_eq_one {m : ℕ} (hm : 2 ≤
     ((rayTowerArtinEquiv p 𝔣).symm.toMonoidHom.isOfFinOrder hσ)
   rwa [MulEquiv.symm_apply_eq, map_one] at h
 
-/-- **The subgroups `Uₘ` are torsion-free** once `m ≥ 2` and no unit `u ≠ 1` of `𝓞 K` is congruent
-to one modulo `pᵐ 𝔣`. -/
+/-- *The subgroups $`U_m` are torsion-free* once $`m \ge 2` and no unit $`u \ne 1` of {lean}`𝓞 K` is
+congruent to one modulo $`p^m \mathfrak{f}`. -/
 theorem isMulTorsionFree_ker_restrictNormalHom_rayTowerField {m : ℕ} (hm : 2 ≤ m)
     (hU : unitsCongruenceSubgroup (rayTowerModulus p 𝔣 m) = ⊥) :
     IsMulTorsionFree
@@ -268,7 +287,8 @@ theorem isMulTorsionFree_ker_restrictNormalHom_rayTowerField {m : ℕ} (hm : 2 �
       ((Subgroup.subtype _).isOfFinOrder hσ)
 
 variable (p 𝔣) in
-/-- **The torsion of `Gal(K(p^∞ 𝔣)/K)` is finite** when `𝓞 K` has finitely many units. -/
+/-- *The torsion of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` is finite* when {lean}`𝓞 K`
+has finitely many units. -/
 theorem finite_setOf_isOfFinOrder_rayTowerField [Finite (𝓞 K)ˣ] (hp : p ≠ 1) :
     {σ : Gal(rayTowerField p 𝔣/K) | IsOfFinOrder σ}.Finite := by
   refine ((finite_setOf_isOfFinOrder_rayTowerClassGroupTower_lim p 𝔣 hp).image
@@ -277,36 +297,38 @@ theorem finite_setOf_isOfFinOrder_rayTowerField [Finite (𝓞 K)ˣ] (hp : p ≠ 
   exact (rayTowerArtinEquiv p 𝔣).symm.toMonoidHom.isOfFinOrder hσ
 
 variable (p 𝔣) in
-/-- **The torsion subgroup `Δ` of the CM ray group is finite**: for an imaginary quadratic field
-`K`, a natural number `p ≥ 2` (for instance a prime) and a modulus `𝔣`, the elements of finite
-order of `Gal(K(p^∞ 𝔣)/K)` form a finite set. -/
+/-- *The torsion subgroup $`\Delta` of the CM ray group is finite*: for an imaginary quadratic field
+{lean}`K`, a natural number $`p \ge 2` (for instance a prime) and a modulus {lean}`𝔣`, the elements
+of finite order of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` form a finite set. -/
 theorem finite_setOf_isOfFinOrder_rayTowerField_of_isTotallyComplex [IsTotallyComplex K]
     (hK : Module.finrank ℚ K = 2) (hp : p ≠ 1) :
     {σ : Gal(rayTowerField p 𝔣/K) | IsOfFinOrder σ}.Finite := by
   have := TauCeti.NumberField.Units.finite_units_of_isTotallyComplex hK
   exact finite_setOf_isOfFinOrder_rayTowerField p 𝔣 hp
 
-/-! ### The torsion subgroup `Δ` -/
+/-! # The torsion subgroup $`\Delta` -/
 
 variable (p 𝔣) in
-/-- **The torsion subgroup of `Gal(K(p^∞ 𝔣)/K)` is finite** when `𝓞 K` has finitely many units:
-`finite_setOf_isOfFinOrder_rayTowerField` stated for the subgroup `CommGroup.torsion`. -/
+/-- *The torsion subgroup of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` is finite* when
+{lean}`𝓞 K` has finitely many units: {name}`finite_setOf_isOfFinOrder_rayTowerField` stated for the
+subgroup {name}`CommGroup.torsion`. -/
 theorem finite_torsion_rayTowerField [Finite (𝓞 K)ˣ] (hp : p ≠ 1) :
     Finite (CommGroup.torsion Gal(rayTowerField p 𝔣/K)) :=
   (finite_setOf_isOfFinOrder_rayTowerField p 𝔣 hp).to_subtype
 
 variable (p 𝔣) in
-/-- **The torsion subgroup `Δ` of the CM ray group is finite**: for an imaginary quadratic field
-`K`, a natural number `p ≥ 2` (for instance a prime) and a modulus `𝔣`, the torsion subgroup of
-`Gal(K(p^∞ 𝔣)/K)` is finite. -/
+/-- *The torsion subgroup $`\Delta` of the CM ray group is finite*: for an imaginary quadratic field
+{lean}`K`, a natural number $`p \ge 2` (for instance a prime) and a modulus {lean}`𝔣`, the torsion
+subgroup of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` is finite. -/
 theorem finite_torsion_rayTowerField_of_isTotallyComplex [IsTotallyComplex K]
     (hK : Module.finrank ℚ K = 2) (hp : p ≠ 1) :
     Finite (CommGroup.torsion Gal(rayTowerField p 𝔣/K)) :=
   (finite_setOf_isOfFinOrder_rayTowerField_of_isTotallyComplex p 𝔣 hK hp).to_subtype
 
-/-- **A finite torsion subgroup of `Gal(K(p^∞ 𝔣)/K)` is discrete**, since the Krull topology is
-Hausdorff (`krullTopology_t2`). With `finite_torsion_rayTowerField_of_isTotallyComplex` this makes
-the torsion subgroup `Δ` of the CM ray group a finite discrete group. -/
+/-- *A finite torsion subgroup of $`\operatorname{Gal}(K(p^{\infty} \mathfrak{f})/K)` is discrete*,
+since the Krull topology is Hausdorff ({name}`krullTopology_t2`). With
+{name}`finite_torsion_rayTowerField_of_isTotallyComplex` this makes the torsion subgroup $`\Delta`
+of the CM ray group a finite discrete group. -/
 theorem discreteTopology_torsion_rayTowerField
     [Finite (CommGroup.torsion Gal(rayTowerField p 𝔣/K))] :
     DiscreteTopology (CommGroup.torsion Gal(rayTowerField p 𝔣/K)) := by

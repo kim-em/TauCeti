@@ -8,54 +8,63 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Basic
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.DegreeZero
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Cup.TateTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate's theorem for a finite normal layer
 
-Let `V ◁ U` be a finite normal layer of a formation with coefficient module `A`, and let
-`u ∈ H²(U/V, A^V)`. Tate's theorem says that if, for every subgroup `H` of `U/V`,
+Let $`V \triangleleft U` be a finite normal layer of a formation with coefficient module $`A`, and
+let $`u \in H^2(U/V, A^V)`. Tate's theorem says that if, for every subgroup $`H` of $`U/V`,
 
-* `H¹(H, A^V) = 0`,
-* `H²(H, A^V)` has exactly `#H` elements,
-* the restriction of `u` to `H` generates `H²(H, A^V)`,
+* $`H^1(H, A^V) = 0`,
+* $`H^2(H, A^V)` has exactly $`\#H` elements,
+* the restriction of $`u` to $`H` generates $`H^2(H, A^V)`,
 
-then cup product with `u` is an isomorphism `H^r(U/V, ℤ) ≃ H^{r+2}(U/V, A^V)` in every integer
-degree `r` (`TauCeti.ClassFieldTheory.tateTheorem`). The three hypotheses are separate explicit
-arguments, quantified over the finite quotient system `H ↦ subgroupLayer H` of the layer, and
-the underlying homomorphism of the isomorphism is the cup-product map `cupClass`
-(`tateTheorem_toAddMonoidHom`). For a class formation the hypotheses hold for the fundamental
-class, which gives the Tate isomorphisms `ClassFormation.tateIso` of Artin–Tate's Main Theorem.
+then cup product with $`u` is an isomorphism $`H^r(U/V, \mathbb{Z}) \simeq H^{r+2}(U/V, A^V)` in
+every integer degree $`r` ({forward}`TauCeti.ClassFieldTheory.tateTheorem`). The three hypotheses
+are separate explicit arguments, quantified over the finite quotient system $`H \mapsto`
+{name (full := TauCeti.ClassFieldTheory.NormalLayer.subgroupLayer)}`subgroupLayer` $`H` of the
+layer, and the underlying homomorphism of the isomorphism is the cup-product map
+{name (full := TauCeti.ClassFieldTheory.cupClass)}`cupClass`
+({forward (full := TauCeti.ClassFieldTheory.tateTheorem_toAddMonoidHom)}`tateTheorem_toAddMonoidHom`).
+For a class formation the hypotheses hold for the fundamental class, which gives the Tate
+isomorphisms
+{forward (full := TauCeti.ClassFieldTheory.ClassFormation.tateIso)}`ClassFormation.tateIso` of
+Artin–Tate's Main Theorem.
 
-The generic content is `TauCeti.TateCohomology.cup_bijective_of_cupTrivialInt_injective`. This
-file connects it to the finite-layer language: Tate cohomology of the layer of a subgroup `H`
-is Tate cohomology of `H` with coefficients in the restricted module
-(`TauCeti.ClassFieldTheory.NormalLayer.subgroupLayerTateIso`), and the generation hypothesis
-together with the order of `H²(U/V, A^V)` gives the degree-zero bijection on the whole Galois
-group. The generic theorem needs the vanishing and order hypotheses only on subgroups of
-prime-power order, and `cupClass_bijective` is stated in that form; `tateTheorem` is the statement
-above, with all three hypotheses over every subgroup.
+The generic content is {name}`TauCeti.TateCohomology.cup_bijective_of_cupTrivialInt_injective`. This
+file connects it to the finite-layer language: Tate cohomology of the layer of a subgroup $`H` is
+Tate cohomology of $`H` with coefficients in the restricted module
+({name}`TauCeti.ClassFieldTheory.NormalLayer.subgroupLayerTateIso`), and the generation hypothesis
+together with the order of $`H^2(U/V, A^V)` gives the degree-zero bijection on the whole Galois
+group. The generic theorem needs the vanishing and order hypotheses only on subgroups of prime-power
+order, and {forward (full := TauCeti.ClassFieldTheory.cupClass_bijective)}`cupClass_bijective` is
+stated in that form; {forward (full := TauCeti.ClassFieldTheory.tateTheorem)}`tateTheorem` is the
+statement above, with all three hypotheses over every subgroup.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.tateTheorem`: Tate's theorem for a finite normal layer, as an additive
-  equivalence.
-* `TauCeti.ClassFieldTheory.ClassFormation.tateIso`: Tate's theorem for a class formation, applied
-  to the fundamental class.
+* {forward}`TauCeti.ClassFieldTheory.tateTheorem`: Tate's theorem for a finite normal layer, as an
+  additive equivalence.
+* {forward}`TauCeti.ClassFieldTheory.ClassFormation.tateIso`: Tate's theorem for a class formation,
+  applied to the fundamental class.
 
 ## Main statements
 
-* `TauCeti.ClassFieldTheory.cupClass_bijective`: cup product with `u` is bijective in every degree,
-  with the vanishing and order hypotheses on subgroups of prime-power order and the generation
-  hypothesis on the whole Galois group only.
-* `TauCeti.ClassFieldTheory.tateTheorem_toAddMonoidHom`,
-  `TauCeti.ClassFieldTheory.ClassFormation.tateIso_toAddMonoidHom`: the isomorphisms are the
-  cup-product maps.
+* {forward}`TauCeti.ClassFieldTheory.cupClass_bijective`: cup product with $`u` is bijective in
+  every degree, with the vanishing and order hypotheses on subgroups of prime-power order and the
+  generation hypothesis on the whole Galois group only.
+* {forward}`TauCeti.ClassFieldTheory.tateTheorem_toAddMonoidHom`,
+  {forward}`TauCeti.ClassFieldTheory.ClassFormation.tateIso_toAddMonoidHom`: the isomorphisms are
+  the cup-product maps.
 
 ## References
 
-* J. Tate, *The higher dimensional cohomology groups of class field theory*, Ann. of Math. 56
+* J. Tate, _The higher dimensional cohomology groups of class field theory_, Ann. of Math. 56
   (1952), 294–297.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV §4, Theorem 1.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV §4, Theorem 1.
 -/
 
 public noncomputable section
@@ -71,12 +80,12 @@ section TateTheorem
 
 variable (F : Formation G) (L : NormalLayer G) (u : L.H F 2)
 
-/-- Cup product with a class `u` generating `H²(U/V, A^V)`, a group of order `[U : V]`, is
-bijective from `H^r(U/V, ℤ)` to `H^{r+2}(U/V, A^V)` in every integer degree `r`, provided
-`H¹(H, A^V) = 0` and `H²(H, A^V)` has exactly `#H` elements for every subgroup `H` of `U/V` of
-prime-power order. This is Tate's theorem with the vanishing and order hypotheses on prime-power
-subgroups only and the generation hypothesis on the whole Galois group only; its forms on all
-subgroups follow. -/
+/-- Cup product with a class {lean}`u` generating $`H^2(U/V, A^V)`, a group of order $`[U : V]`, is
+bijective from $`H^r(U/V, \mathbb{Z})` to $`H^{r+2}(U/V, A^V)` in every integer degree {lean}`r`,
+provided $`H^1(H, A^V) = 0` and $`H^2(H, A^V)` has exactly $`\#H` elements for every subgroup $`H`
+of $`U/V` of prime-power order. This is Tate's theorem with the vanishing and order hypotheses on
+prime-power subgroups only and the generation hypothesis on the whole Galois group only; its forms
+on all subgroups follow. -/
 theorem cupClass_bijective
     (h1 : ∀ (p : ℕ) [Fact p.Prime] (H : Subgroup L.Gal), IsPGroup p H →
       Subsingleton ((L.subgroupLayer H).H F 1))
@@ -109,16 +118,17 @@ theorem cupClass_bijective
   rw [heq]
   exact (ConcreteCategory.bijective_of_isIso _).comp hbij
 
-/-- **Tate's theorem** (J. Tate, *The higher dimensional cohomology groups of class field theory*,
+/-- *Tate's theorem* (J. Tate, _The higher dimensional cohomology groups of class field theory_,
 Ann. of Math. 56 (1952); Artin–Tate, Chapter XIV §4), with its hypotheses stated one by one over
-the finite quotient system `H ↦ L.subgroupLayer H`:
+the finite quotient system {lean}`fun (H : Subgroup L.Gal) ↦ L.subgroupLayer H`:
 
-* `h1`: `H¹(H, A^V) = 0` for every subgroup `H ≤ U/V`;
-* `hcard`: `H²(H, A^V)` has exactly `#H` elements;
-* `hgen`: the restriction of `u` to the layer of `H` generates that layer's `H²`.
+* {lean}`h1`: $`H^1(H, A^V) = 0` for every subgroup $`H \le U/V`;
+* {lean}`hcard`: $`H^2(H, A^V)` has exactly $`\#H` elements;
+* {lean}`hgen`: the restriction of {lean}`u` to the layer of $`H` generates that layer's $`H^2`.
 
-Then cup product with `u` is an isomorphism `H^r(U/V, ℤ) ≃ H^{r+2}(U/V, A^V)` in every integer
-degree `r`; its underlying homomorphism is `cupClass F L u r` (`tateTheorem_toAddMonoidHom`). -/
+Then cup product with {lean}`u` is an isomorphism $`H^r(U/V, \mathbb{Z}) \simeq H^{r+2}(U/V, A^V)`
+in every integer degree {lean}`r`; its underlying homomorphism is {lean}`cupClass F L u r`
+({forward}`tateTheorem_toAddMonoidHom`). -/
 def tateTheorem
     (h1 : ∀ H : Subgroup L.Gal, Subsingleton ((L.subgroupLayer H).H F 1))
     (hcard : ∀ H : Subgroup L.Gal, Nat.card ((L.subgroupLayer H).H F 2) = Nat.card H)
@@ -133,7 +143,7 @@ def tateTheorem
     (fun _ _ H _ ↦ hcard H) hcardG
     (L.exists_zsmul_eq_of_cohomologyRes_subgroupRestriction_top F u (hgen ⊤)) r)
 
-/-- The isomorphism of Tate's theorem acts by cup product with `u`. -/
+/-- The isomorphism of Tate's theorem acts by cup product with {lean}`u`. -/
 @[simp]
 theorem tateTheorem_apply
     (h1 : ∀ H : Subgroup L.Gal, Subsingleton ((L.subgroupLayer H).H F 1))
@@ -145,7 +155,7 @@ theorem tateTheorem_apply
   rw [tateTheorem]
   exact AddEquiv.ofBijective_apply _ _ x
 
-/-- The isomorphism of Tate's theorem **is** cup product with `u`, not an unrelated equivalence
+/-- The isomorphism of Tate's theorem *is* cup product with {lean}`u`, not an unrelated equivalence
 between two groups of the same cardinality. -/
 theorem tateTheorem_toAddMonoidHom
     (h1 : ∀ H : Subgroup L.Gal, Subsingleton ((L.subgroupLayer H).H F 1))
@@ -162,7 +172,7 @@ namespace ClassFormation
 
 variable {F : Formation G}
 
-/-- **Tate's theorem for a class formation**, in every integer degree: the generic theorem applied
+/-- *Tate's theorem for a class formation*, in every integer degree: the generic theorem applied
 to the fundamental class, with the three hypotheses discharged by the three individually named
 consequences of the axioms. This is Artin–Tate's Main Theorem (Chapter XIV §4, Theorem 1). -/
 def tateIso (cf : ClassFormation F) (L : NormalLayer G) (r : ℤ) :

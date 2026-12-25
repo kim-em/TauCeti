@@ -7,40 +7,54 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.LocalArtin.Compatibility
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Open
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm functoriality of the global Artin map in the ground field
 
-Let `K ⊆ E ⊆ L` be number fields with `L/K` finite Galois. The global Artin maps of `L/K` and of
-`L/E` are related by the idele-class norm `N_{E/K} : C_E → C_K`: for every `c ∈ C_E`,
+Let $`K \subseteq E \subseteq L` be number fields with $`L/K` finite Galois. The global Artin maps
+of $`L/K` and of $`L/E` are related by the idele-class norm $`N_{E/K} : C_E \to C_K`: for every
+$`c \in C_E`,
 
-```text
+```
 Art_{L/K} (N_{E/K} c) = Art_{L/E} c      in Gal(L/K)^ab,
 ```
 
-the right side read through the map `Gal(L/E)^ab → Gal(L/K)^ab` induced by the inclusion
-`Gal(L/E) ≤ Gal(L/K)` (`globalArtinMap_ideleClassNormMap`). Together with `globalArtinMap_comp`,
-which changes the top field, this is the compatibility of the global Artin map in towers; it is
-the global form of the norm diagram `ClassFormation.artinMap_groundNorm` of an abstract class
-formation.
+the right side read through the map $`\operatorname{Gal}(L/E)^{ab} \to \operatorname{Gal}(L/K)^{ab}`
+induced by the inclusion $`\operatorname{Gal}(L/E) \le \operatorname{Gal}(L/K)`
+({forward (full := TauCeti.ClassFieldTheory.globalArtinMap_ideleClassNormMap)}`globalArtinMap_ideleClassNormMap`).
+Together with {name (full := TauCeti.ClassFieldTheory.globalArtinMap_comp)}`globalArtinMap_comp`,
+which changes the top field, this is the compatibility of the global Artin map in towers; it is the
+global form of the norm diagram
+{name (full := TauCeti.ClassFieldTheory.ClassFormation.artinMap_groundNorm)}`ClassFormation.artinMap_groundNorm`
+of an abstract class formation.
 
-The proof is local. Both sides are homomorphisms `C_E → Gal(L/K)^ab` with open kernels, the
-first containing the preimage of `N_{L/K}(C_L)` and the second containing `N_{L/E}(C_L)`
-(`isOpen_range_ideleClassNormMap`). So both kill a ray subgroup of `C_E`
-(`exists_raySubgroup_le_of_isOpen`), and they agree as soon as they agree on the ideles
-concentrated at one finite place (`ideleClassGroup_hom_ext_of_raySubgroup_le`). On such an
-idele, with component `y` at a place `w` of `E` above `v`, the norm is concentrated at `v` with
-component `N_{E_w/K_v}(y)` (`ideleClassNormMap_ofAdicCompletion`), both global symbols are local
-symbols (`globalArtinMap_local`), and the local symbols agree by `localArtinAt_norm`.
+The proof is local. Both sides are homomorphisms $`C_E \to \operatorname{Gal}(L/K)^{ab}` with open
+kernels, the first containing the preimage of $`N_{L/K}(C_L)` and the second containing
+$`N_{L/E}(C_L)`
+({name (full := TauCeti.GlobalNumberFields.isOpen_range_ideleClassNormMap)}`isOpen_range_ideleClassNormMap`).
+So both kill a ray subgroup of $`C_E`
+({name (full := TauCeti.GlobalNumberFields.exists_raySubgroup_le_of_isOpen)}`exists_raySubgroup_le_of_isOpen`),
+and they agree as soon as they agree on the ideles concentrated at one finite place
+({name (full := TauCeti.GlobalNumberFields.ideleClassGroup_hom_ext_of_raySubgroup_le)}`ideleClassGroup_hom_ext_of_raySubgroup_le`).
+On such an idele, with component $`y` at a place $`w` of $`E` above $`v`, the norm is concentrated
+at $`v` with component $`N_{E_w/K_v}(y)`
+({name (full := TauCeti.GlobalNumberFields.ideleClassNormMap_ofAdicCompletion)}`ideleClassNormMap_ofAdicCompletion`),
+both global symbols are local symbols
+({name (full := TauCeti.ClassFieldTheory.globalArtinMap_local)}`globalArtinMap_local`), and the
+local symbols agree by
+{name (full := TauCeti.ClassFieldTheory.localArtinAt_norm)}`localArtinAt_norm`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.globalArtinMap_ideleClassNormMap`: the global Artin symbol of the
-  norm of an idele class of an intermediate field is its global Artin symbol over that field.
+* {forward}`TauCeti.ClassFieldTheory.globalArtinMap_ideleClassNormMap`: the global Artin symbol of
+  the norm of an idele class of an intermediate field is its global Artin symbol over that field.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter IV, §6 (functoriality of the reciprocity map)
+* J. Neukirch, _Algebraic Number Theory_, Chapter IV, §6 (functoriality of the reciprocity map)
   and Chapter VI, §5 (the global norm residue symbol and its local components).
 -/
 
@@ -56,17 +70,20 @@ variable {K : Type} [Field K] [NumberField K] {E : Type} [Field E] [NumberField 
   {L : Type} [Field L] [NumberField L] [Algebra K L] [Algebra E L] [IsScalarTower K E L]
   [IsGalois K L] [IsGalois E L]
 
-/-- **Norm functoriality of the global Artin map in the ground field.** Let `K ⊆ E ⊆ L` be number
-fields with `L/K` finite Galois, embedded in separable closures of `K` and of `E` by `ι` and
-`ι'`. The global Artin symbol in `Gal(L/K)^ab` of the norm `N_{E/K}(c)` of an idele class
-`c ∈ C_E` is the global Artin symbol of `c` in `Gal(L/E)^ab`, mapped to `Gal(L/K)^ab` by the
-inclusion `Gal(L/E) ≤ Gal(L/K)`:
+/-- *Norm functoriality of the global Artin map in the ground field.* Let
+$`K \subseteq E \subseteq L` be number fields with $`L/K` finite Galois, embedded in separable
+closures of {lean}`K` and of {lean}`E` by {lean}`ι` and {lean}`ι'`. The global Artin symbol in
+$`\operatorname{Gal}(L/K)^{ab}` of the norm $`N_{E/K}(c)` of an idele class $`c \in C_E` is the
+global Artin symbol of {lean}`c` in $`\operatorname{Gal}(L/E)^{ab}`, mapped to
+$`\operatorname{Gal}(L/K)^{ab}` by the inclusion
+$`\operatorname{Gal}(L/E) \le \operatorname{Gal}(L/K)`:
 
-```text
+```
 Art_{L/K} (N_{E/K} c) = Art_{L/E} c.
 ```
 
-The instance `IsGalois E L` follows from `IsGalois K L` (`IsGalois.tower_top_of_isGalois`). -/
+The instance {lean}`IsGalois E L` follows from {lean}`IsGalois K L`
+({name}`IsGalois.tower_top_of_isGalois`). -/
 theorem globalArtinMap_ideleClassNormMap (ι : L →ₐ[K] SeparableClosure K)
     (ι' : L →ₐ[E] SeparableClosure E) (c : IdeleClassGroup (𝓞 E) E) :
     globalArtinMap K L ι (.ofMul (ideleClassNormMap K E c)) =

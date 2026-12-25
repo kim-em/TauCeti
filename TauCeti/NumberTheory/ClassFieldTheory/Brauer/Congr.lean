@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Basic
 public import TauCeti.FieldTheory.GaloisCohomology.Congr
 
+set_option doc.verso true
+
 /-!
 # Transporting the cohomological Brauer group along a field isomorphism
 
@@ -17,13 +19,16 @@ Galois groups, followed by change of groups and coefficients in continuous cohom
 particular, it allows the Brauer groups of archimedean completions to be compared with those
 of the real and complex fields without changing the cohomology carrier.
 
-This API supplies an additive identification using a chosen lift to separable closures. It does
-not supply functoriality lemmas comparing the lifts chosen for different field isomorphisms.
-For a supplied identification `a := brCongr e`, use `a.symm` for its inverse and `a.trans b`
-for successive identifications. Their cancellation and application laws are
-`AddEquiv.symm_apply_apply`, `AddEquiv.apply_symm_apply`, and `AddEquiv.trans_apply`.
-The archimedean invariant is independent of this identification, as recorded by
-`TauCeti.ClassFieldTheory.infiniteInvMap_eq_realInv_comp` in the archimedean module.
+This API supplies an additive identification using a chosen lift to separable closures. It does not
+supply functoriality lemmas comparing the lifts chosen for different field isomorphisms. For a
+supplied identification $`a` given by {forward}`TauCeti.ClassFieldTheory.brCongr` applied to $`e`,
+use {name}`AddEquiv.symm` of $`a` for its inverse and {name}`AddEquiv.trans` of $`a` and $`b` for
+successive identifications. Their cancellation and application laws are
+{name}`AddEquiv.symm_apply_apply`, {name}`AddEquiv.apply_symm_apply`, and
+{name}`AddEquiv.trans_apply`. The archimedean invariant is independent of this identification, as
+recorded by
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Brauer.InfinitePlace")}`TauCeti.ClassFieldTheory.infiniteInvMap_eq_realInv_comp`
+in the archimedean module.
 -/
 
 public noncomputable section

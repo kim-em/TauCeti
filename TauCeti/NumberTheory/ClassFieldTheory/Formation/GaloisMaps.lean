@@ -9,6 +9,9 @@ public import TauCeti.GroupTheory.Abelianization.Transfer
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Conjugation
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Refinement
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps between abelianized Galois groups of finite normal layers
@@ -16,51 +19,54 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Restriction
 The functoriality of the Artin map compares operations on formation levels with three canonical
 homomorphisms between the abelianizations of finite-layer Galois groups, and with the equivalence
 induced directly by conjugation. This file constructs the homomorphisms and proves coherence laws
-for the conjugation equivalence obtained from Mathlib's `MulEquiv.abelianizationCongr`.
+for the conjugation equivalence obtained from Mathlib's {name}`MulEquiv.abelianizationCongr`.
 
-For a restriction of layers `K/E` inside `K/F`, the inclusion
+For a restriction of layers $`K/E` inside $`K/F`, the inclusion
 
-```text
-Gal(K/E) ↪ Gal(K/F)
-```
+$$`\operatorname{Gal}(K/E) \hookrightarrow \operatorname{Gal}(K/F)`
 
-induces `LayerRestriction.inclusionHom` on abelianizations. In the other direction,
-`LayerRestriction.transferHom` is the group-theoretic transfer (Verlagerung)
-`Group.Abelianization.transferOfInjective` along `T.galHom_injective`. The index of the range of
-`T.galHom` is the relative degree `[E : F]`. Like the inclusion, the transfer is functorial along a
-tower of restrictions (`Group.Abelianization.transferOfInjective_comp`).
+induces
+{forward (full := TauCeti.ClassFieldTheory.LayerRestriction.inclusionHom)}`LayerRestriction.inclusionHom`
+on abelianizations. In the other direction,
+{forward (full := TauCeti.ClassFieldTheory.LayerRestriction.transferHom)}`LayerRestriction.transferHom`
+is the group-theoretic transfer (Verlagerung) {name}`Group.Abelianization.transferOfInjective` along
+{name (full := TauCeti.ClassFieldTheory.LayerRestriction.galHom_injective)}`LayerRestriction.galHom_injective`
+of $`T`. The index of the range of
+{name (full := TauCeti.ClassFieldTheory.LayerRestriction.galHom)}`LayerRestriction.galHom` for $`T`
+is the relative degree $`[E : F]`. Like the inclusion, the transfer is functorial
+along a tower of restrictions ({name}`Group.Abelianization.transferOfInjective_comp`).
 
-For a refinement `L/F` of `K/F`, the quotient map
+For a refinement $`L/F` of $`K/F`, the quotient map
 
-```text
-Gal(L/F) → Gal(K/F)
-```
+$$`\operatorname{Gal}(L/F) \to \operatorname{Gal}(K/F)`
 
-induces `LayerRefinement.quotientHom`. The inclusion and quotient maps inherit identity and tower
-laws from `Group.Abelianization.map`; these laws make the maps usable without unfolding their
-bodies.
+induces
+{forward (full := TauCeti.ClassFieldTheory.LayerRefinement.quotientHom)}`LayerRefinement.quotientHom`.
+The inclusion and quotient maps inherit identity and tower laws from
+{name}`Group.Abelianization.map`; these laws make the maps usable without unfolding their bodies.
 Conjugation of a layer similarly induces an equivalence on abelianizations from
-`NormalLayer.conjugateGalEquiv` and Mathlib's `MulEquiv.abelianizationCongr`.
+{name (full := TauCeti.ClassFieldTheory.NormalLayer.conjugateGalEquiv)}`NormalLayer.conjugateGalEquiv`
+and Mathlib's {name}`MulEquiv.abelianizationCongr`.
 
 ## Main definitions and results
 
-* `TauCeti.ClassFieldTheory.LayerRestriction.inclusionHom`: the map on abelianizations induced by
-  inclusion of Galois groups.
-* `TauCeti.ClassFieldTheory.LayerRestriction.transferHom`: group-theoretic transfer between the
-  same abelianizations, in the opposite direction.
-* `TauCeti.ClassFieldTheory.LayerRestriction.transferHom_trans`: the transfer is functorial along
-  a tower of restrictions.
-* `TauCeti.ClassFieldTheory.LayerRefinement.quotientHom`: the map on abelianizations induced by a
-  quotient of Galois groups.
-* `NormalLayer.conjugateGalEquiv_abelianizationCongr_one`: conjugation by one is the identity on
-  abelianized Galois groups.
-* `NormalLayer.conjugateGalEquiv_abelianizationCongr_trans`: conjugation on abelianized Galois
-  groups composes.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.inclusionHom`: the map on abelianizations
+  induced by inclusion of Galois groups.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.transferHom`: group-theoretic transfer between
+  the same abelianizations, in the opposite direction.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.transferHom_trans`: the transfer is functorial
+  along a tower of restrictions.
+* {forward}`TauCeti.ClassFieldTheory.LayerRefinement.quotientHom`: the map on abelianizations
+  induced by a quotient of Galois groups.
+* {forward (full := TauCeti.ClassFieldTheory.NormalLayer.conjugateGalEquiv_abelianizationCongr_one)}`NormalLayer.conjugateGalEquiv_abelianizationCongr_one`:
+  conjugation by one is the identity on abelianized Galois groups.
+* {forward (full := TauCeti.ClassFieldTheory.NormalLayer.conjugateGalEquiv_abelianizationCongr_trans)}`NormalLayer.conjugateGalEquiv_abelianizationCongr_trans`:
+  conjugation on abelianized Galois groups composes.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIII and Chapter XIV, §§4–5.
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIII and Chapter XIV, §§4–5.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9.
 -/
 
 public noncomputable section
@@ -74,7 +80,8 @@ namespace LayerRestriction
 
 variable {small big : NormalLayer G}
 
-/-- The index of the image of `Gal(K/E)` in `Gal(K/F)` is the relative degree `[E : F]`. -/
+/-- The index of the image of $`\operatorname{Gal}(K/E)` in $`\operatorname{Gal}(K/F)` is the
+relative degree $`[E : F]`. -/
 theorem index_range_galHom (T : LayerRestriction small big) :
     T.galHom.range.index = T.relativeDegree := by
   apply Nat.eq_of_mul_eq_mul_left (Nat.card_pos (α := small.Gal))
@@ -87,7 +94,7 @@ theorem index_range_galHom (T : LayerRestriction small big) :
     _ = small.degree * T.relativeDegree := T.degree_mul_relativeDegree.symm
     _ = Nat.card small.Gal * T.relativeDegree := by rw [small.degree_eq_natCard_gal]
 
-/-- The map `(U'/V)^ab → (U/V)^ab` induced by the inclusion `U'/V → U/V` attached to a
+/-- The map $`(U'/V)^{ab} \to (U/V)^{ab}` induced by the inclusion $`U'/V \to U/V` attached to a
 restriction of layers. The additive type tags match the additive convention of Tate cohomology. -/
 def inclusionHom (T : LayerRestriction small big) :
     Additive (Group.Abelianization small.Gal) →+ Additive (Group.Abelianization big.Gal) :=
@@ -99,7 +106,7 @@ theorem inclusionHom_apply (T : LayerRestriction small big)
     T.inclusionHom x = (Group.Abelianization.map T.galHom).toAdditive x :=
   (rfl)
 
-/-- The inclusion map sends the abelianization class of `x` to the class of its image in the
+/-- The inclusion map sends the abelianization class of {lean}`x` to the class of its image in the
 larger Galois group. -/
 @[simp]
 theorem inclusionHom_of (T : LayerRestriction small big) (x : small.Gal) :
@@ -124,22 +131,23 @@ theorem inclusionHom_trans (T : LayerRestriction a b) (T' : LayerRestriction b c
 
 variable {small big : NormalLayer G}
 
-/-- The group-theoretic transfer `(U/V)^ab → (U'/V)^ab` attached to a restriction of layers,
-defined as `Group.Abelianization.transferOfInjective` along `T.galHom_injective`. -/
+/-- The group-theoretic transfer $`(U/V)^{ab} \to (U'/V)^{ab}` attached to a restriction of layers,
+defined as {name}`Group.Abelianization.transferOfInjective` along {lean}`T.galHom_injective`. -/
 noncomputable def transferHom (T : LayerRestriction small big) :
     Additive (Group.Abelianization big.Gal) →+ Additive (Group.Abelianization small.Gal) :=
   (Group.Abelianization.transferOfInjective T.galHom_injective).toAdditive
 
-/-- Transfer on abelianized Galois groups is `Group.Abelianization.transferOfInjective` along
-`T.galHom_injective`. -/
+/-- Transfer on abelianized Galois groups is {name}`Group.Abelianization.transferOfInjective` along
+{lean}`T.galHom_injective`. -/
 theorem transferHom_apply (T : LayerRestriction small big)
     (x : Additive (Group.Abelianization big.Gal)) :
     T.transferHom x =
       (Group.Abelianization.transferOfInjective T.galHom_injective).toAdditive x :=
   (rfl)
 
-/-- On the class of an element, `transferHom` is Mathlib's group-theoretic transfer to the image
-of the smaller Galois group, transported back along the equivalence induced by `galHom`. -/
+/-- On the class of an element, {name}`transferHom` is Mathlib's group-theoretic transfer to the
+image of the smaller Galois group, transported back along the equivalence induced by {name}`galHom`.
+-/
 @[simp]
 theorem transferHom_of (T : LayerRestriction small big) (x : big.Gal) :
     T.transferHom (Additive.ofMul (Group.Abelianization.of x)) =
@@ -173,8 +181,10 @@ theorem transferHom_eq_map_comp_transfer (T : LayerRestriction small big) :
   simp [← hy]
 
 /-- Transfer on abelianized Galois groups is functorial along a tower of restrictions: for
-`F ⊆ E ⊆ E' ⊆ K`, the transfer `Gal(K/F)^ab → Gal(K/E')^ab` is the transfer
-`Gal(K/F)^ab → Gal(K/E)^ab` followed by the transfer `Gal(K/E)^ab → Gal(K/E')^ab`. -/
+$`F \subseteq E \subseteq E' \subseteq K`, the transfer
+$`\operatorname{Gal}(K/F)^{ab} \to \operatorname{Gal}(K/E')^{ab}` is the transfer
+$`\operatorname{Gal}(K/F)^{ab} \to \operatorname{Gal}(K/E)^{ab}` followed by the transfer
+$`\operatorname{Gal}(K/E)^{ab} \to \operatorname{Gal}(K/E')^{ab}`. -/
 theorem transferHom_trans (T : LayerRestriction a b) (T' : LayerRestriction b c) :
     (T.trans T').transferHom = T.transferHom.comp T'.transferHom := by
   have : (T'.galHom.comp T.galHom).range.FiniteIndex :=
@@ -192,13 +202,13 @@ namespace LayerRefinement
 
 variable {old new : NormalLayer G}
 
-/-- The quotient map `(U/V')^ab → (U/V)^ab` induced by the quotient homomorphism `U/V' → U/V`
-attached to a refinement of layers. -/
+/-- The quotient map $`(U/V')^{ab} \to (U/V)^{ab}` induced by the quotient homomorphism
+$`U/V' \to U/V` attached to a refinement of layers. -/
 def quotientHom (T : LayerRefinement old new) :
     Additive (Group.Abelianization new.Gal) →+ Additive (Group.Abelianization old.Gal) :=
   (Group.Abelianization.map T.galHom).toAdditive
 
-/-- The quotient map sends the abelianization class of `x` to the class of its image in the
+/-- The quotient map sends the abelianization class of {lean}`x` to the class of its image in the
 quotient Galois group. -/
 @[simp]
 theorem quotientHom_of (T : LayerRefinement old new) (x : new.Gal) :
@@ -238,8 +248,8 @@ namespace NormalLayer
 
 variable (L : NormalLayer G) (g h : G)
 
-/-- Conjugation by `1` is the identity on abelianized Galois groups, after transporting along
-`conjugate_one`. -/
+/-- Conjugation by $`1` is the identity on abelianized Galois groups, after transporting along
+{name}`conjugate_one`. -/
 @[simp]
 theorem conjugateGalEquiv_abelianizationCongr_one :
     ((L.conjugateGalEquiv 1).abelianizationCongr.toAdditive).trans
@@ -260,8 +270,8 @@ theorem conjugateGalEquiv_abelianizationCongr_one :
     toMul_ofMul, ofMul_toMul] using
       congrArg Additive.ofMul (DFunLike.congr_fun he x.toMul)
 
-/-- Conjugation on abelianized Galois groups composes: conjugating by `h` and then by `g` is
-conjugating by `g * h`, up to transport along `conjugate_conjugate`. -/
+/-- Conjugation on abelianized Galois groups composes: conjugating by {lean}`h` and then by
+{lean}`g` is conjugating by $`g \cdot h`, up to transport along {name}`conjugate_conjugate`. -/
 theorem conjugateGalEquiv_abelianizationCongr_trans :
     ((L.conjugateGalEquiv h).abelianizationCongr.toAdditive).trans
         (((L.conjugate h).conjugateGalEquiv g).abelianizationCongr.toAdditive) =

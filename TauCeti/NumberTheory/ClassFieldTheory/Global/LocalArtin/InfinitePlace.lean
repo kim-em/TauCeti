@@ -12,66 +12,78 @@ public import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Decompos
 import TauCeti.GroupTheory.Abelianization.Basic
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Norm
 import TauCeti.RingTheory.Norm.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Artin symbols at the infinite places in a finite Galois extension
 
-Let `L/K` be a finite normal extension of fields and `v` an infinite place of `K`, with
-completion `K_v`, which is `ℝ` or `ℂ`. The archimedean Artin map
-`infiniteArtinAt v : K_vˣ → G_{K_v}^ab`, read in `Gal(L/K)^ab` by restricting along a place of `L`
-above `v` (`TauCeti.decompositionRestrict`), is the **local Artin symbol at `v`**
+Let $`L/K` be a finite normal extension of fields and $`v` an infinite place of $`K`, with
+completion $`K_v`, which is $`\mathbb{R}` or $`\mathbb{C}`. The archimedean Artin map
+$`K_v^\times \to G_{K_v}^{\mathrm{ab}}` at $`v`
+({name (full := TauCeti.ClassFieldTheory.infiniteArtinAt)}`infiniteArtinAt`), read in
+$`\operatorname{Gal}(L/K)^{\mathrm{ab}}` by
+restricting along a place of $`L` above $`v` ({name}`TauCeti.decompositionRestrict`), is the *local
+Artin symbol at $`v`*, the monoid homomorphism
 
-```text
-infiniteLocalArtinAt K L v : K_vˣ →* Gal(L/K)^ab.
-```
+$$`\operatorname{infiniteLocalArtinAt}(K, L, v) : K_v^\times \to \operatorname{Gal}(L/K)^{\mathrm{ab}}.`
 
-In global class field theory it is the local factor at `v` of the global Artin map. It is a
-reading of `infiniteArtinAt`, not a second archimedean Artin map, and it is compatible with
-restriction to a normal subextension (`infiniteLocalArtinAt_comp`).
+In global class field theory it is the local factor at $`v` of the global Artin map. It is a reading
+of {name (full := TauCeti.ClassFieldTheory.infiniteArtinAt)}`infiniteArtinAt`, not a second
+archimedean Artin map, and it is compatible with restriction to a normal subextension
+({forward (full := TauCeti.ClassFieldTheory.infiniteLocalArtinAt_comp)}`infiniteLocalArtinAt_comp`).
 
-For a place `w` of `L` above `v` the symbol is explicit, through the decomposition group of `w`,
-which acts on `L_w` (`NumberField.InfinitePlace.decompositionHom`).
+For a place $`w` of $`L` above $`v` the symbol is explicit, through the decomposition group of $`w`,
+which acts on $`L_w` ({name}`NumberField.InfinitePlace.decompositionHom`).
 
-* If `w` is unramified over `K`, then `L_w = K_v` and the symbol is trivial
-  (`infiniteLocalArtinAt_eq_one_of_isUnramified`); in particular at a complex place of `K`
-  (`infiniteLocalArtinAt_eq_one_of_isComplex`).
-* At a real place `v` the symbol of a positive element is trivial
-  (`infiniteLocalArtinAt_eq_one_of_pos`). If `L/K` is Galois and `w` is ramified over `K`, so that
-  `w` is complex and its decomposition group has order two, the symbol of a negative element is
-  the class of the nontrivial element of that group, the complex conjugation at `w`
-  (`TauCeti.NumberField.complexConjugationAt`, `infiniteLocalArtinAt_eq_complexConjugationAt`).
+* If $`w` is unramified over $`K`, then $`L_w = K_v` and the symbol is trivial
+  ({forward (full := TauCeti.ClassFieldTheory.infiniteLocalArtinAt_eq_one_of_isUnramified)}`infiniteLocalArtinAt_eq_one_of_isUnramified`);
+  in particular at a complex place of $`K`
+  ({forward (full := TauCeti.ClassFieldTheory.infiniteLocalArtinAt_eq_one_of_isComplex)}`infiniteLocalArtinAt_eq_one_of_isComplex`).
+* At a real place $`v` the symbol of a positive element is trivial
+  ({forward (full := TauCeti.ClassFieldTheory.infiniteLocalArtinAt_eq_one_of_pos)}`infiniteLocalArtinAt_eq_one_of_pos`).
+  If $`L/K` is Galois and $`w` is ramified over $`K`, so that $`w` is complex and its decomposition
+  group has order two, the symbol of a negative element is the class of the nontrivial element of
+  that group, the complex conjugation at $`w` ({name}`TauCeti.NumberField.complexConjugationAt`,
+  {forward (full := TauCeti.ClassFieldTheory.infiniteLocalArtinAt_eq_complexConjugationAt)}`infiniteLocalArtinAt_eq_complexConjugationAt`).
 
-Consequently, for `L/K` Galois, the image of the symbol is the image of the decomposition group
-of `w` (`range_infiniteLocalArtinAt`), the local norms `N_{L_w/K_v}(L_wˣ)` lie in its kernel
-(`normGroup_le_ker_infiniteLocalArtinAt`), and for `L/K` abelian they are exactly its kernel
-(`infiniteLocalArtinAt_eq_one_iff_mem_normGroup`): the archimedean form of local reciprocity
-`K_vˣ / N_{L_w/K_v}(L_wˣ) ≃ Gal(L_w/K_v)`.
+Consequently, for $`L/K` Galois, the image of the symbol is the image of the decomposition group of
+$`w`
+({forward (full := TauCeti.ClassFieldTheory.range_infiniteLocalArtinAt)}`range_infiniteLocalArtinAt`),
+the local norms $`N_{L_w/K_v}(L_w^x)` lie in its kernel
+({forward (full := TauCeti.ClassFieldTheory.normGroup_le_ker_infiniteLocalArtinAt)}`normGroup_le_ker_infiniteLocalArtinAt`),
+and for $`L/K` abelian they are exactly its kernel
+({forward (full := TauCeti.ClassFieldTheory.infiniteLocalArtinAt_eq_one_iff_mem_normGroup)}`infiniteLocalArtinAt_eq_one_iff_mem_normGroup`):
+the archimedean form of local reciprocity
+$`K_v^x / N_{L_w/K_v}(L_w^x) \simeq \operatorname{Gal}(L_w/K_v)`.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.infiniteLocalArtinAt K L v`: the local Artin symbol at the infinite
-  place `v`, with values in `Gal(L/K)^ab`.
+* {forward}`TauCeti.ClassFieldTheory.infiniteLocalArtinAt` applied to $`K`, $`L` and $`v`: the local
+  Artin symbol at the infinite place $`v`, with values in $`\operatorname{Gal}(L/K)^{\mathrm{ab}}`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.infiniteLocalArtinAt_eq_of_decompositionHom`: the symbol of `x` is the
-  class of the element of the decomposition group of `w` acting on `L_w` as a representative of the
-  archimedean Artin symbol of `x`.
-* `TauCeti.ClassFieldTheory.infiniteLocalArtinAt_eq_one_of_isUnramified`: the symbol is trivial at
-  a place unramified in `L`.
-* `TauCeti.ClassFieldTheory.infiniteLocalArtinAt_eq_complexConjugationAt`: at a complex place `w`
-  over a real place, a negative element has as symbol the class of complex conjugation at `w`.
-* `TauCeti.ClassFieldTheory.range_infiniteLocalArtinAt`: the image of the symbol is the image of
-  the decomposition group.
-* `TauCeti.ClassFieldTheory.normGroup_le_ker_infiniteLocalArtinAt`,
-  `TauCeti.ClassFieldTheory.infiniteLocalArtinAt_eq_one_iff_mem_normGroup`: local norms have trivial
-  symbol, and for `L/K` abelian exactly the local norms do.
+* {forward}`TauCeti.ClassFieldTheory.infiniteLocalArtinAt_eq_of_decompositionHom`: the symbol of
+  $`x` is the class of the element of the decomposition group of $`w` acting on $`L_w` as a
+  representative of the archimedean Artin symbol of $`x`.
+* {forward}`TauCeti.ClassFieldTheory.infiniteLocalArtinAt_eq_one_of_isUnramified`: the symbol is
+  trivial at a place unramified in $`L`.
+* {forward}`TauCeti.ClassFieldTheory.infiniteLocalArtinAt_eq_complexConjugationAt`: at a complex
+  place $`w` over a real place, a negative element has as symbol the class of complex conjugation at
+  $`w`.
+* {forward}`TauCeti.ClassFieldTheory.range_infiniteLocalArtinAt`: the image of the symbol is the
+  image of the decomposition group.
+* {forward}`TauCeti.ClassFieldTheory.normGroup_le_ker_infiniteLocalArtinAt`,
+  {forward}`TauCeti.ClassFieldTheory.infiniteLocalArtinAt_eq_one_iff_mem_normGroup`: local norms
+  have trivial symbol, and for $`L/K` abelian exactly the local norms do.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §8 (infinite places and their decomposition
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §8 (infinite places and their decomposition
   groups) and Chapter VI, §5 (the global reciprocity law and its local factors).
-* J. S. Milne, *Class Field Theory*, Chapter VII, §8 (the local Artin symbol at an archimedean
+* J. S. Milne, _Class Field Theory_, Chapter VII, §8 (the local Artin symbol at an archimedean
   place).
 -/
 
@@ -92,26 +104,28 @@ section Normal
 
 variable [FiniteDimensional K L] [Normal K L]
 
-/-- **The local Artin symbol at an infinite place** `v` of `K`, with values in the abelianized
-Galois group of a finite normal extension `L/K`: the archimedean Artin map of the completion `K_v`,
-read in `Gal(L/K)^ab` by restriction along a place of `L` above `v`
-(`TauCeti.decompositionRestrict`). It does not depend on the choice of that place. -/
+/-- *The local Artin symbol at an infinite place* {lean}`v` of {lean}`K`, with values in the
+abelianized Galois group of a finite normal extension $`L/K`: the archimedean Artin map of the
+completion $`K_v`, read in $`\operatorname{Gal}(L/K)^{\mathrm{ab}}` by restriction along a place of
+{lean}`L` above {lean}`v` ({name}`TauCeti.decompositionRestrict`). It does not depend on the choice
+of that place. -/
 def infiniteLocalArtinAt (v : InfinitePlace K) :
     v.Completionˣ →* Group.Abelianization Gal(L/K) :=
   (decompositionRestrict K v.Completion L).comp (infiniteArtinAt v)
 
 variable {K L}
 
-/-- The local Artin symbol at `v` is the archimedean Artin map of `K_v` followed by restriction to
-`L`. -/
+/-- The local Artin symbol at {lean}`v` is the archimedean Artin map of $`K_v` followed by
+restriction to {lean}`L`. -/
 theorem infiniteLocalArtinAt_apply (v : InfinitePlace K) (x : v.Completionˣ) :
     infiniteLocalArtinAt K L v x =
       decompositionRestrict K v.Completion L (infiniteArtinAt v x) :=
   (rfl)
 
-/-- **The local Artin symbol through a representative.** If `τ ∈ G_{K_v}` represents the
-archimedean Artin symbol of `x`, then for every `K`-embedding `j : L → K_vᵃˡᵍ` the local Artin
-symbol of `x` at `v` is the class of the automorphism `σ` of `L` with `j ∘ σ = τ ∘ j`. -/
+/-- *The local Artin symbol through a representative.* If $`\tau \in G_{K_v}` represents the
+archimedean Artin symbol of {lean}`x`, then for every {lean}`K`-embedding $`j : L \to K_v^{alg}` the
+local Artin symbol of {lean}`x` at {lean}`v` is the class of the automorphism {lean}`σ` of {lean}`L`
+with $`j \circ \sigma = \tau \circ j`. -/
 theorem infiniteLocalArtinAt_eq_of_mk_eq_infiniteArtinAt (v : InfinitePlace K)
     {x : v.Completionˣ} (τ : Field.absoluteGaloisGroup v.Completion)
     (hτ : (τ : Field.absoluteGaloisGroupAbelianization v.Completion) = infiniteArtinAt v x)
@@ -120,9 +134,10 @@ theorem infiniteLocalArtinAt_eq_of_mk_eq_infiniteArtinAt (v : InfinitePlace K)
     infiniteLocalArtinAt K L v x = Group.Abelianization.of σ := by
   rw [infiniteLocalArtinAt_apply, ← hτ, decompositionRestrict_mk j τ σ hσ]
 
-/-- **Compatibility with restriction to a normal subextension.** For a `K`-embedding
-`f : M → L` of a finite normal extension `M/K`, the local Artin symbol at `v` in `Gal(L/K)^ab`,
-restricted to `M` along `f`, is the local Artin symbol at `v` in `Gal(M/K)^ab`. -/
+/-- *Compatibility with restriction to a normal subextension.* For a {lean}`K`-embedding
+$`f : M \to L` of a finite normal extension $`M/K`, the local Artin symbol at {lean}`v` in
+$`\operatorname{Gal}(L/K)^{\mathrm{ab}}`, restricted to {lean}`M` along {lean}`f`, is the local
+Artin symbol at {lean}`v` in $`\operatorname{Gal}(M/K)^{\mathrm{ab}}`. -/
 theorem infiniteLocalArtinAt_comp (v : InfinitePlace K) {M : Type} [Field M] [Algebra K M]
     [FiniteDimensional K M] [Normal K M] (f : M →ₐ[K] L) :
     (Group.Abelianization.map f.restrictNormalHom).comp (infiniteLocalArtinAt K L v) =
@@ -130,14 +145,14 @@ theorem infiniteLocalArtinAt_comp (v : InfinitePlace K) {M : Type} [Field M] [Al
   rw [infiniteLocalArtinAt, infiniteLocalArtinAt, ← MonoidHom.comp_assoc,
     decompositionRestrict_comp]
 
-/-- **The local Artin symbol at a complex place is trivial**: the absolute Galois group of
-`K_v ≅ ℂ` is trivial. -/
+/-- *The local Artin symbol at a complex place is trivial*: the absolute Galois group of
+$`K_v \cong \mathbb{C}` is trivial. -/
 @[simp]
 theorem infiniteLocalArtinAt_eq_one_of_isComplex {v : InfinitePlace K} (hv : v.IsComplex)
     (x : v.Completionˣ) : infiniteLocalArtinAt K L v x = 1 := by
   rw [infiniteLocalArtinAt_apply, infiniteArtinAt_eq_one_of_isComplex v hv, map_one]
 
-/-- **Positive elements have trivial local Artin symbol** at a real place: they lie in the kernel
+/-- *Positive elements have trivial local Artin symbol* at a real place: they lie in the kernel
 of the real Artin map. -/
 theorem infiniteLocalArtinAt_eq_one_of_pos {v : InfinitePlace K} (hv : v.IsReal)
     {x : v.Completionˣ} (hx : 0 < Completion.extensionEmbeddingOfIsReal hv (x : v.Completion)) :
@@ -153,10 +168,11 @@ section Place
 variable {K L} [FiniteDimensional K L] [Normal K L]
   (v : InfinitePlace K) (w : InfinitePlace L) [w.LiesOver v]
 
-/-- **The local Artin symbol through the decomposition group.** Let `w` be a place of `L` above
-`v`, `ι : L_w → K_vᵃˡᵍ` a `K_v`-embedding and `τ ∈ G_{K_v}` a representative of the archimedean
-Artin symbol of `x`. If `σ` is in the decomposition group of `w` and acts on `L_w` as `τ` does
-through `ι`, then the local Artin symbol of `x` at `v` is the class of `σ`. -/
+/-- *The local Artin symbol through the decomposition group.* Let {lean}`w` be a place of {lean}`L`
+above {lean}`v`, $`\iota : L_w \to K_v^{alg}` a $`K_v`-embedding and $`\tau \in G_{K_v}` a
+representative of the archimedean Artin symbol of {lean}`x`. If {lean}`σ` is in the decomposition
+group of {lean}`w` and acts on $`L_w` as {lean}`τ` does through {lean}`ι`, then the local Artin
+symbol of {lean}`x` at {lean}`v` is the class of {lean}`σ`. -/
 theorem infiniteLocalArtinAt_eq_of_decompositionHom {x : v.Completionˣ}
     (τ : Field.absoluteGaloisGroup v.Completion)
     (hτ : (τ : Field.absoluteGaloisGroupAbelianization v.Completion) = infiniteArtinAt v x)
@@ -171,8 +187,9 @@ theorem infiniteLocalArtinAt_eq_of_decompositionHom {x : v.Completionˣ}
   rw [← decompositionHom_algebraMap (v := v) σ y, hσ]
 
 include w in
-/-- **The local Artin symbol at an unramified place is trivial.** If a place `w` of `L` above `v`
-is unramified over `K`, then `L_w = K_v`, and every element of `G_{K_v}` acts trivially on it. -/
+/-- *The local Artin symbol at an unramified place is trivial.* If a place {lean}`w` of {lean}`L`
+above {lean}`v` is unramified over {lean}`K`, then $`L_w = K_v`, and every element of $`G_{K_v}`
+acts trivially on it. -/
 theorem infiniteLocalArtinAt_eq_one_of_isUnramified (hw : w.IsUnramified K)
     (x : v.Completionˣ) : infiniteLocalArtinAt K L v x = 1 := by
   obtain ⟨τ, hτ⟩ := QuotientGroup.mk_surjective (infiniteArtinAt v x)
@@ -185,9 +202,10 @@ theorem infiniteLocalArtinAt_eq_one_of_isUnramified (hw : w.IsUnramified K)
   exact (τ.commutes a).symm
 
 include w in
-/-- **Local norms have trivial local Artin symbol.** For a place `w` of `L` above `v`, the norms
-from `L_w` lie in the kernel of the local Artin symbol at `v`: at an unramified place it is
-trivial, and at a complex place over a real place the norms are the positive elements. -/
+/-- *Local norms have trivial local Artin symbol.* For a place {lean}`w` of {lean}`L` above
+{lean}`v`, the norms from $`L_w` lie in the kernel of the local Artin symbol at {lean}`v`: at an
+unramified place it is trivial, and at a complex place over a real place the norms are the positive
+elements. -/
 theorem normGroup_le_ker_infiniteLocalArtinAt :
     TauCeti.normGroup v.Completion w.Completion ≤ (infiniteLocalArtinAt K L v).ker := by
   intro x hx
@@ -202,10 +220,11 @@ section IsGalois
 
 variable [IsGalois K L]
 
-/-- **The local Artin symbol of a negative element is complex conjugation.** Let `L/K` be Galois
-and `w` a place of `L` ramified over `K`, so that `w` is complex and the place `v` below it is
-real. Every `x ∈ K_vˣ` that is negative in `K_v ≅ ℝ` has as local Artin symbol the class of the
-complex conjugation at `w`, the nontrivial element of its decomposition group. -/
+/-- *The local Artin symbol of a negative element is complex conjugation.* Let $`L/K` be Galois and
+{lean}`w` a place of {lean}`L` ramified over {lean}`K`, so that {lean}`w` is complex and the place
+{lean}`v` below it is real. Every $`x \in K_v^x` that is negative in $`K_v \cong \mathbb{R}` has as
+local Artin symbol the class of the complex conjugation at {lean}`w`, the nontrivial element of its
+decomposition group. -/
 theorem infiniteLocalArtinAt_eq_complexConjugationAt (hw : w.IsRamified K) {x : v.Completionˣ}
     (hx : Completion.extensionEmbeddingOfIsReal (hw.liesOver_isReal_under w v)
       (x : v.Completion) < 0) :
@@ -250,9 +269,10 @@ theorem infiniteLocalArtinAt_eq_complexConjugationAt (hw : w.IsRamified K) {x : 
   rw [NumberField.eq_complexConjugationAt_of_mem_stabilizer_of_ne_one K w hw σ'.property
     fun h ↦ hσ'1 (Subtype.ext h)]
 
-/-- **The image of the local Artin symbol is the decomposition group.** For `L/K` Galois and `w` a
-place of `L` above `v`, the local Artin symbols at `v` are exactly the classes in `Gal(L/K)^ab` of
-the elements of the decomposition group of `w`. -/
+/-- *The image of the local Artin symbol is the decomposition group.* For $`L/K` Galois and
+{lean}`w` a place of {lean}`L` above {lean}`v`, the local Artin symbols at {lean}`v` are exactly the
+classes in $`\operatorname{Gal}(L/K)^{\mathrm{ab}}` of the elements of the decomposition group of
+{lean}`w`. -/
 theorem range_infiniteLocalArtinAt :
     (infiniteLocalArtinAt K L v).range =
       (MulAction.stabilizer Gal(L/K) w).map Group.Abelianization.of := by
@@ -277,9 +297,10 @@ theorem range_infiniteLocalArtinAt :
       refine ⟨-1, infiniteLocalArtinAt_eq_complexConjugationAt v w h ?_⟩
       simp
 
-/-- **For an abelian extension, the kernel of the local Artin symbol is the local norm group.**
-If `Gal(L/K)` is commutative and `w` is a place of `L` above `v`, then `x ∈ K_vˣ` has trivial
-local Artin symbol at `v` exactly when it is a norm from `L_w`. -/
+/-- *For an abelian extension, the kernel of the local Artin symbol is the local norm group.* If
+$`\operatorname{Gal}(L/K)` is commutative and {lean}`w` is a place of {lean}`L` above {lean}`v`,
+then $`x \in K_v^x` has trivial local Artin symbol at {lean}`v` exactly when it is a norm from
+$`L_w`. -/
 theorem infiniteLocalArtinAt_eq_one_iff_mem_normGroup [IsMulCommutative Gal(L/K)]
     (x : v.Completionˣ) :
     infiniteLocalArtinAt K L v x = 1 ↔ x ∈ TauCeti.normGroup v.Completion w.Completion := by

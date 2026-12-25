@@ -9,32 +9,39 @@ public import TauCeti.NumberTheory.NumberField.Global.Ideles.FiniteIdeal
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Ray.Subgroup
 public import Mathlib.GroupTheory.Index
 import TauCeti.GroupTheory.Index.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The auxiliary Kummer idele subgroup and its local index
 
-For finite sets `S` and `T` of finite places, `auxiliaryKummerIdeleSubgroup S T n` consists of
-the ideles whose coordinates are `n`-th powers at `S` and at every infinite place, and integral
-units outside `S ∪ T`. Thus coordinates are unrestricted at `T \ S`, while the power condition
-still applies on `S ∩ T`. At exponent one it is the full group of `(S ∪ T)`-ideles. The index of
-the exponent-`n` subgroup in that group is the product of the local power-class counts over `S`
-and the infinite places. No roots-of-unity hypothesis is needed for this identity.
+For finite sets $`S` and $`T` of finite places,
+{forward}`TauCeti.ClassFieldTheory.auxiliaryKummerIdeleSubgroup` applied to $`S`, $`T` and $`n`
+consists of the ideles whose coordinates are $`n`-th powers at $`S` and at every infinite place, and
+integral units outside $`S \cup T`. Thus coordinates are unrestricted at $`T \setminus S`, while the
+power condition still applies on $`S \cap T`. At exponent one it is the full group of
+$`(S \cup T)`-ideles. The index of the exponent-$`n` subgroup in that group is the product of the
+local power-class counts over $`S` and the infinite places. No roots-of-unity hypothesis is needed
+for this identity.
 
-If the primes in `S ∪ T` generate the ideal class group, every idele class has an `(S ∪ T)`-idele
-representative, unique up to the principal ideles of the `(S ∪ T)`-units. Consequently the index
-of the image of the auxiliary Kummer subgroup in the idele class group, multiplied by the index in
-the `(S ∪ T)`-units of those whose principal ideles lie in the auxiliary subgroup, is the same
-product (`index_auxiliaryKummerIdeleClassSubgroup_mul_relIndex`); in particular the index divides
-it.
+If the primes in $`S \cup T` generate the ideal class group, every idele class has an
+$`(S \cup T)`-idele representative, unique up to the principal ideles of the $`(S \cup T)`-units.
+Consequently the index of the image of the auxiliary Kummer subgroup in the idele class group,
+multiplied by the index in the $`(S \cup T)`-units of those whose principal ideles lie in the
+auxiliary subgroup, is the same product
+({forward (full := TauCeti.ClassFieldTheory.index_auxiliaryKummerIdeleClassSubgroup_mul_relIndex)}`index_auxiliaryKummerIdeleClassSubgroup_mul_relIndex`);
+in particular the index divides it.
 
-A subgroup of the idele class group containing the `n`-th powers and the ray subgroup of a modulus
-whose finite part is supported in `S` contains the image of the exponent-`n` subgroup for `T = ∅`
-(`auxiliaryKummerIdeleClassSubgroup_le_of_raySubgroup_le`): every such idele is an `n`-th power
-times an idele congruent to one modulo the modulus.
+A subgroup of the idele class group containing the $`n`-th powers and the ray subgroup of a modulus
+whose finite part is supported in $`S` contains the image of the exponent-$`n` subgroup for
+$`T = \emptyset`
+({forward (full := TauCeti.ClassFieldTheory.auxiliaryKummerIdeleClassSubgroup_le_of_raySubgroup_le)}`auxiliaryKummerIdeleClassSubgroup_le_of_raySubgroup_le`):
+every such idele is an $`n`-th power times an idele congruent to one modulo the modulus.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §§5--6 and 9.
+* J. S. Milne, _Class Field Theory_, Chapter VII, §§5--6 and 9.
 -/
 
 public noncomputable section
@@ -45,9 +52,9 @@ namespace TauCeti.ClassFieldTheory
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The auxiliary Kummer idele subgroup: local `n`-th powers at `S` and all infinite places,
-arbitrary coordinates at `T \ S`, and integral units outside `S ∪ T`. The power condition still
-applies at places in `S ∩ T`. -/
+/-- The auxiliary Kummer idele subgroup: local {lean}`n`-th powers at {lean}`S` and all infinite
+places, arbitrary coordinates at $`T \setminus S`, and integral units outside $`S \cup T`. The power
+condition still applies at places in $`S \cap T`. -/
 def auxiliaryKummerIdeleSubgroup (S T : Finset (HeightOneSpectrum (𝓞 K))) (n : ℕ) :
     Subgroup (IdeleGroup (𝓞 K) K) :=
   (⨅ v : S, (powMonoidHom n).range.comap v.val.ideleFiniteCoord) ⊓
@@ -55,8 +62,8 @@ def auxiliaryKummerIdeleSubgroup (S T : Finset (HeightOneSpectrum (𝓞 K))) (n 
     ⨅ v : {v : HeightOneSpectrum (𝓞 K) // v ∉ S ∧ v ∉ T},
       (v.val.adicCompletionIntegers K).units.comap v.val.ideleFiniteCoord
 
-/-- Membership is given by the local power conditions at `S` and infinity and the integral-unit
-condition outside `S ∪ T`. -/
+/-- Membership is given by the local power conditions at {lean}`S` and infinity and the
+integral-unit condition outside $`S \cup T`. -/
 @[simp]
 theorem mem_auxiliaryKummerIdeleSubgroup_iff
     (S T : Finset (HeightOneSpectrum (𝓞 K))) (n : ℕ) (x : IdeleGroup (𝓞 K) K) :
@@ -67,7 +74,7 @@ theorem mem_auxiliaryKummerIdeleSubgroup_iff
   simp [auxiliaryKummerIdeleSubgroup, Subgroup.mem_iInf,
     HeightOneSpectrum.adicCompletionIntegers.mem_units_iff_valued_eq_one, and_assoc]
 
-/-- At exponent one the auxiliary Kummer subgroup is the full group of `(S ∪ T)`-ideles. -/
+/-- At exponent one the auxiliary Kummer subgroup is the full group of $`(S \cup T)`-ideles. -/
 theorem mem_auxiliaryKummerIdeleSubgroup_one_iff
     (S T : Finset (HeightOneSpectrum (𝓞 K))) (x : IdeleGroup (𝓞 K) K) :
     x ∈ auxiliaryKummerIdeleSubgroup S T 1 ↔
@@ -75,7 +82,7 @@ theorem mem_auxiliaryKummerIdeleSubgroup_one_iff
   simp
 
 /-- At exponent one, membership in the auxiliary Kummer subgroup is the unit condition outside
-the union `S ∪ T`. -/
+the union $`S \cup T`. -/
 theorem mem_auxiliaryKummerIdeleSubgroup_one_iff_union
     (S T : Finset (HeightOneSpectrum (𝓞 K))) (x : IdeleGroup (𝓞 K) K) :
     x ∈ auxiliaryKummerIdeleSubgroup S T 1 ↔
@@ -86,8 +93,8 @@ theorem mem_auxiliaryKummerIdeleSubgroup_one_iff_union
   · exact fun h v hv ↦ h v (fun hvS ↦ hv (Or.inl hvS)) fun hvT ↦ hv (Or.inr hvT)
   · exact fun h v hvS hvT ↦ h v fun hv ↦ hv.elim hvS hvT
 
-/-- The principal idele of `a` lies in the exponent-one auxiliary Kummer subgroup exactly when
-`a` is an `(S ∪ T)`-unit. -/
+/-- The principal idele of {lean}`a` lies in the exponent-one auxiliary Kummer subgroup exactly when
+{lean}`a` is an $`(S \cup T)`-unit. -/
 theorem unitEmbedding_mem_auxiliaryKummerIdeleSubgroup_one_iff
     (S T : Finset (HeightOneSpectrum (𝓞 K))) (a : Kˣ) :
     IdeleGroup.unitEmbedding (𝓞 K) K a ∈ auxiliaryKummerIdeleSubgroup S T 1 ↔
@@ -95,7 +102,7 @@ theorem unitEmbedding_mem_auxiliaryKummerIdeleSubgroup_one_iff
   rw [mem_auxiliaryKummerIdeleSubgroup_one_iff_union,
     IdeleGroup.forall_valued_ideleFiniteCoord_unitEmbedding_eq_one_iff]
 
-/-- Every auxiliary Kummer idele is an `(S ∪ T)`-idele. -/
+/-- Every auxiliary Kummer idele is an $`(S \cup T)`-idele. -/
 theorem auxiliaryKummerIdeleSubgroup_le_one
     (S T : Finset (HeightOneSpectrum (𝓞 K))) (n : ℕ) :
     auxiliaryKummerIdeleSubgroup S T n ≤ auxiliaryKummerIdeleSubgroup S T 1 := by
@@ -103,8 +110,8 @@ theorem auxiliaryKummerIdeleSubgroup_le_one
   exact (mem_auxiliaryKummerIdeleSubgroup_one_iff S T x).mpr
     ((mem_auxiliaryKummerIdeleSubgroup_iff S T n x).mp hx).2.2
 
-/-- The principal ideles lying in the `(S ∪ T)`-ideles are precisely the principal
-`(S ∪ T)`-units. -/
+/-- The principal ideles lying in the $`(S \cup T)`-ideles are precisely the principal
+$`(S \cup T)`-units. -/
 @[simp]
 theorem comap_unitEmbedding_auxiliaryKummerIdeleSubgroup_one
     (S T : Finset (HeightOneSpectrum (𝓞 K))) :
@@ -171,9 +178,9 @@ private theorem ker_localPowerClassMap
   · rintro ⟨hf, hi, -⟩
     exact ⟨fun v ↦ hf v.val v.property, hi⟩
 
-/-- The relative index of the auxiliary Kummer subgroup in the `(S ∪ T)`-ideles is the product
-of the finite power-class counts over `S` and the infinite power-class counts. As usual,
-`Nat.card` and the index are zero for an infinite quotient. -/
+/-- The relative index of the auxiliary Kummer subgroup in the $`(S \cup T)`-ideles is the product
+of the finite power-class counts over {lean}`S` and the infinite power-class counts. As usual,
+{name}`Nat.card` and the index are zero for an infinite quotient. -/
 theorem relIndex_auxiliaryKummerIdeleSubgroup
     (S T : Finset (HeightOneSpectrum (𝓞 K))) (n : ℕ) :
     (auxiliaryKummerIdeleSubgroup S T n).relIndex
@@ -219,8 +226,8 @@ theorem mem_auxiliaryKummerIdeleClassSubgroup_iff
         (x : IdeleClassGroup (𝓞 K) K) = c :=
   (Iff.rfl)
 
-/-- If the classes of the primes in `S ∪ T` generate the ideal class group, every idele
-class has an `(S ∪ T)`-idele representative. -/
+/-- If the classes of the primes in $`S \cup T` generate the ideal class group, every idele
+class has an $`(S \cup T)`-idele representative. -/
 @[simp]
 theorem auxiliaryKummerIdeleClassSubgroup_one_eq_top
     (S T : Finset (HeightOneSpectrum (𝓞 K)))
@@ -234,7 +241,7 @@ theorem auxiliaryKummerIdeleClassSubgroup_one_eq_top
   exact (mem_auxiliaryKummerIdeleClassSubgroup_iff S T 1 c).2
     ⟨x, (mem_auxiliaryKummerIdeleSubgroup_one_iff_union S T x).2 hx, hc⟩
 
-/-- If the classes of `S ∪ T` generate the ideal class group, the quotient map restricted
+/-- If the classes of $`S \cup T` generate the ideal class group, the quotient map restricted
 to the auxiliary Kummer subgroup of exponent one is surjective. -/
 theorem auxiliaryKummerIdeleSubgroup_one_mk_surjective
     (S T : Finset (HeightOneSpectrum (𝓞 K)))
@@ -261,11 +268,11 @@ private theorem map_subgroupOf_auxiliaryKummerIdeleSubgroup
   exact congrArg (Subgroup.map _)
     (inf_eq_left.mpr (auxiliaryKummerIdeleSubgroup_le_one S T n))
 
-/-- **The index of the auxiliary Kummer idele classes.** If the classes of `S ∪ T` generate the
+/-- *The index of the auxiliary Kummer idele classes.* If the classes of $`S \cup T` generate the
 ideal class group, then
-`[C_K : E_{S,T} Kˣ / Kˣ] · [U_{S∪T} : U_{S∪T} ∩ E_{S,T}] = [I_{S∪T} : E_{S,T}]`,
-where `I_{S∪T}` is the group of `(S ∪ T)`-ideles, `U_{S∪T}` is the group of `(S ∪ T)`-units, and
-an `(S ∪ T)`-unit lies in `E_{S,T}` when its principal idele does. -/
+$`[C_K : E_{S,T} K^x / K^x] \cdot [U_{S\cup T} : U_{S\cup T} \cap E_{S,T}] = [I_{S\cup T} : E_{S,T}]`,
+where $`I_{S\cup T}` is the group of $`(S \cup T)`-ideles, $`U_{S\cup T}` is the group of
+$`(S \cup T)`-units, and an $`(S \cup T)`-unit lies in $`E_{S,T}` when its principal idele does. -/
 theorem index_auxiliaryKummerIdeleClassSubgroup_mul_relIndex
     (S T : Finset (HeightOneSpectrum (𝓞 K))) (n : ℕ)
     (hST : Subgroup.closure (HeightOneSpectrum.classGroupMk (R := 𝓞 K) ''
@@ -295,7 +302,7 @@ theorem index_auxiliaryKummerIdeleClassSubgroup_mul_relIndex
   rw [hmap, hprincipal] at hmul
   exact hmul
 
-/-- If the classes of `S ∪ T` generate the ideal class group, the index of the auxiliary Kummer
+/-- If the classes of $`S \cup T` generate the ideal class group, the index of the auxiliary Kummer
 idele-class subgroup divides the product of the local power-class counts. -/
 theorem index_auxiliaryKummerIdeleClassSubgroup_dvd
     (S T : Finset (HeightOneSpectrum (𝓞 K))) (n : ℕ)
@@ -309,10 +316,11 @@ theorem index_auxiliaryKummerIdeleClassSubgroup_dvd
   exact dvd_mul_right _ _
 
 open GlobalNumberFields in
-/-- **A subgroup containing the `n`-th powers and a ray subgroup contains a Kummer idele-class
-subgroup.** Let `N ≤ C_K` contain the `n`-th powers and the ray subgroup of a modulus `𝔪` whose
-finite part is supported in `S`. Then `N` contains the image in `C_K` of the Kummer idele subgroup
-`E_S` of ideles that are `n`-th powers at `S` and at every infinite place and units elsewhere. -/
+/-- *A subgroup containing the {lean}`n`-th powers and a ray subgroup contains a Kummer idele-class
+subgroup.* Let $`N \le C_K` contain the {lean}`n`-th powers and the ray subgroup of a modulus
+{lean}`𝔪` whose finite part is supported in {lean}`S`. Then {lean}`N` contains the image in $`C_K`
+of the Kummer idele subgroup $`E_S` of ideles that are {lean}`n`-th powers at {lean}`S` and at every
+infinite place and units elsewhere. -/
 theorem auxiliaryKummerIdeleClassSubgroup_le_of_raySubgroup_le {n : ℕ}
     {N : Subgroup (IdeleClassGroup (𝓞 K) K)} (hpow : ∀ c, c ^ n ∈ N) {𝔪 : Modulus K}
     (h𝔪 : raySubgroup 𝔪 ≤ N) {S : Finset (HeightOneSpectrum (𝓞 K))}

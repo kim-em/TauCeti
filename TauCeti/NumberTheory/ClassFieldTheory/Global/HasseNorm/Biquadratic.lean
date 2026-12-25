@@ -16,45 +16,56 @@ import TauCeti.NumberTheory.QuadraticForm.Global.ProductFormula
 import TauCeti.RingTheory.Norm.Quadratic
 import Mathlib.Tactic.NormNum.LegendreSymbol
 import Mathlib.Tactic.NormNum.Prime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hasse norm principle fails for `ℚ(√13, √17)`
+# The Hasse norm principle fails for $`\mathbb{Q}(\sqrt{13}, \sqrt{17})`
 
-The cyclic Hasse norm theorem `TauCeti.ClassFieldTheory.isGlobalNorm_iff_isLocalNormEverywhere`
+The cyclic Hasse norm theorem
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Global.HasseNorm.Basic")}`TauCeti.ClassFieldTheory.isGlobalNorm_iff_isLocalNormEverywhere`
 says that for a cyclic extension a local norm everywhere is a global norm. This file records the
 standard counterexample showing that the cyclic hypothesis cannot be dropped: for the biquadratic
-field `L = ℚ(√13, √17)`, whose Galois group is `(ℤ/2)²`, the number `25` is a local norm everywhere
-(`isLocalNormEverywhere_twentyFive`) but not a norm from `L` (`twentyFive_notMem_normGroup`).
+field $`L = \mathbb{Q}(\sqrt{13}, \sqrt{17})`, whose Galois group is $`(\mathbb{Z}/2)^2`, the number
+$`25` is a local norm everywhere
+({forward (full := TauCeti.ClassFieldTheory.isLocalNormEverywhere_twentyFive)}`isLocalNormEverywhere_twentyFive`)
+but not a norm from $`L`
+({forward (full := TauCeti.ClassFieldTheory.twentyFive_notMem_normGroup)}`twentyFive_notMem_normGroup`).
 
-The local half holds because `Gal(L/ℚ)` has exponent two, so every square of `ℚˣ`, and in
-particular `25 = 5²`, is a local norm everywhere by
-`TauCeti.ClassFieldTheory.isLocalNormEverywhere_pow_of_exponent_dvd`.
+The local half holds because $`\operatorname{Gal}(L/\mathbb{Q})` has exponent two, so every square
+of $`\mathbb{Q}^x`, and in particular $`25 = 5^2`, is a local norm everywhere by
+{name}`TauCeti.ClassFieldTheory.isLocalNormEverywhere_pow_of_exponent_dvd`.
 
-The global half is proved by Hilbert reciprocity over `ℚ`. Let `F = ℚ(√13)` and suppose that
-`25 = N_{L/ℚ}(x)`. Then `y = N_{L/F}(x)` has norm `25` from `F`, so Hilbert's Theorem 90 for `F/ℚ`,
-made explicit, writes `y m = 5 z²` with `z ∈ F` and `m = c² - 13 d²` a nonzero norm from `F`.
-Hence `q = 5 m` is a norm from `L = F(√17)` down to `F`, say `q = α² - 17 β²` with `α, β ∈ F`.
-At every place `ℓ` where `13` is a square, an embedding of `F` into `ℚ_ℓ` turns this into a
-solution of `q = x² - 17 y²`, so the Hilbert symbol `(17, q)_ℓ` is `1`. At the remaining places
-the symbol is computed from Legendre symbols: there `(13, m)_ℓ = 1` forces `(17, m)_ℓ = 1`, so
-`(17, q)_ℓ = (17, 5)_ℓ`, which is `1` except at `ℓ = 5`, where it is `(17 / 5) = -1`. So the
-product of the symbols `(17, q)_v` over all places is `-1`, contradicting Hilbert's product
-formula `TauCeti.finprod_hilbertSymbol_padic_mul_hilbertSymbol_real_eq_one`.
+The global half is proved by Hilbert reciprocity over $`\mathbb{Q}`. Let
+$`F = \mathbb{Q}(\sqrt{13})` and suppose that $`25 = N_{L/\mathbb{Q}}(x)`. Then $`y = N_{L/F}(x)`
+has norm $`25` from $`F`, so Hilbert's Theorem 90 for $`F/\mathbb{Q}`, made explicit, writes
+$`y m = 5 z^2` with $`z \in F` and $`m = c^2 - 13 d^2` a nonzero norm from $`F`. Hence $`q = 5 m` is
+a norm from $`L = F(\sqrt{17})` down to $`F`, say $`q = \alpha^2 - 17 \beta^2` with
+$`\alpha, \beta \in F`. At every place $`\mathcal{l}` where $`13` is a square, an embedding of $`F`
+into $`\mathbb{Q}_{\mathcal{l}}` turns this into a solution of $`q = x^2 - 17 y^2`, so the Hilbert
+symbol $`(17, q)_{\mathcal{l}}` is $`1`. At the remaining places the symbol is computed from
+Legendre symbols: there $`(13, m)_{\mathcal{l}} = 1` forces $`(17, m)_{\mathcal{l}} = 1`, so
+$`(17, q)_{\mathcal{l}} = (17, 5)_{\mathcal{l}}`, which is $`1` except at $`\mathcal{l} = 5`, where
+it is $`(17 / 5) = -1`. So the product of the symbols $`(17, q)_v` over all places is $`-1`,
+contradicting Hilbert's product formula
+{name}`TauCeti.finprod_hilbertSymbol_padic_mul_hilbertSymbol_real_eq_one`.
 
-The field is described by square roots `s` of `13` and `t` of `17` that generate it; no
-particular model of `ℚ(√13, √17)` is chosen.
+The field is described by square roots $`s` of $`13` and $`t` of $`17` that generate it; no
+particular model of $`\mathbb{Q}(\sqrt{13}, \sqrt{17})` is chosen.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.isLocalNormEverywhere_twentyFive`: `25` is a norm at every place of
-  `ℚ` from the local étale algebras of `ℚ(√13, √17)`.
-* `TauCeti.ClassFieldTheory.twentyFive_notMem_normGroup`: `25` is not a norm from `ℚ(√13, √17)`.
+* {forward}`TauCeti.ClassFieldTheory.isLocalNormEverywhere_twentyFive`: $`25` is a norm at every
+  place of $`\mathbb{Q}` from the local étale algebras of $`\mathbb{Q}(\sqrt{13}, \sqrt{17})`.
+* {forward}`TauCeti.ClassFieldTheory.twentyFive_notMem_normGroup`: $`25` is not a norm from
+  $`\mathbb{Q}(\sqrt{13}, \sqrt{17})`.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Exercise 5.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §4.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter III, §2 (Hilbert's product formula).
+* J. W. S. Cassels and A. Fröhlich (eds.), _Algebraic Number Theory_, Exercise 5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §4.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter III, §2 (Hilbert's product formula).
 -/
 
 public section
@@ -71,8 +82,9 @@ section Symbols
 
 variable {a₁ a₂ b₁ b₂ c d : ℚ}
 
-/-- The rational coordinates of a solution of `q = α² - 17 β²` over `ℚ(√13)`, read in a field in
-which `13` has a square root `r`, give a solution of `q = x² - 17 y²` there. -/
+/-- The rational coordinates of a solution of $`q = \alpha^2 - 17 \beta^2` over
+$`\mathbb{Q}(\sqrt{13})`, read in a field in which $`13` has a square root {lean}`r`, give a
+solution of $`q = x^2 - 17 y^2` there. -/
 private theorem exists_eq_sq_sub_seventeen_mul_sq {E : Type*} [Field E] [Algebra ℚ E] {r : E}
     (hr : r ^ 2 = 13) (h₁ : a₁ * a₂ = 17 * (b₁ * b₂))
     (h₂ : 5 * (c ^ 2 - 13 * d ^ 2) = a₁ ^ 2 + 13 * a₂ ^ 2 - 17 * b₁ ^ 2 - 221 * b₂ ^ 2) :
@@ -83,12 +95,14 @@ private theorem exists_eq_sq_sub_seventeen_mul_sq {E : Type*} [Field E] [Algebra
   simp only [map_mul, map_sub, map_add, map_pow, map_ofNat] at h₁' h₂' ⊢
   linear_combination h₂' - (algebraMap ℚ E a₂ ^ 2 - 17 * algebraMap ℚ E b₂ ^ 2) * hr - 2 * r * h₁'
 
-/-- A prime `p` different from the prime `ℓ` is not divisible by `ℓ` in `ℤ`. -/
+/-- A prime {lean}`p` different from the prime {lean}`ℓ` is not divisible by {lean}`ℓ` in
+$`\mathbb{Z}`. -/
 private theorem not_natCast_dvd_of_ne {ℓ p : ℕ} (hℓ : ℓ.Prime) (hp : p.Prime) (h : ℓ ≠ p) :
     ¬ (ℓ : ℤ) ∣ p := fun hdvd ↦ h ((Nat.prime_dvd_prime_iff_eq hℓ hp).mp (by exact_mod_cast hdvd))
 
-/-- At an odd prime `ℓ` at which `13` is not a square, the symbol `(17, m)_ℓ` is trivial as soon as
-`(13, m)_ℓ` is: either `17` or `13 · 17` is then a square in `ℚ_ℓ`. -/
+/-- At an odd prime {lean}`ℓ` at which $`13` is not a square, the symbol $`(17, m)_{\mathcal{l}}` is
+trivial as soon as $`(13, m)_{\mathcal{l}}` is: either $`17` or $`13 \cdot 17` is then a square in
+$`\mathbb{Q}_{\mathcal{l}}`. -/
 private theorem hilbertSymbol_seventeen_eq_one {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : ℓ ≠ 2)
     (h13 : legendreSym ℓ 13 = -1) (h17 : ¬ (ℓ : ℤ) ∣ 17) {m : ℚ_[ℓ]ˣ}
     (hm : hilbertSymbol (Units.mk0 (13 : ℚ_[ℓ]) (by norm_num)) m = 1) :
@@ -111,8 +125,9 @@ private theorem hilbertSymbol_seventeen_eq_one {ℓ : ℕ} [Fact ℓ.Prime] (h�
         (by rw [legendreSym.mul, h13, h]; norm_num) (by norm_num)
     rwa [hilbertSymbol_mul_left two_ne_zero, hm, one_mul] at h221
 
-/-- At an odd prime `ℓ` at which `13` is not a square, the symbol `(17, q)_ℓ` with
-`q = 5 (c² - 13 d²)` is `(17, 5)_ℓ`, which is `-1` at `ℓ = 5` and `1` otherwise. -/
+/-- At an odd prime {lean}`ℓ` at which $`13` is not a square, the symbol $`(17, q)_{\mathcal{l}}`
+with $`q = 5 (c^2 - 13 d^2)` is $`(17, 5)_{\mathcal{l}}`, which is $`-1` at $`\mathcal{l} = 5` and
+$`1` otherwise. -/
 private theorem hilbertSymbol_seventeen_five_mul {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : ℓ ≠ 2)
     (h13 : legendreSym ℓ 13 = -1) (hm : c ^ 2 - 13 * d ^ 2 ≠ 0) {q : ℚ_[ℓ]ˣ}
     (hq : (q : ℚ_[ℓ]) = ((5 * (c ^ 2 - 13 * d ^ 2) : ℚ) : ℚ_[ℓ])) :
@@ -142,9 +157,10 @@ private theorem hilbertSymbol_seventeen_five_mul {ℓ : ℕ} [Fact ℓ.Prime] (h
     convert Padic.hilbertSymbol_intCast_intCast_eq_one hℓ h17
       (not_natCast_dvd_of_ne hp (by norm_num) h5) using 2 <;> ext <;> simp
 
-/-- **The local symbols of `17` and `q = 5 (c² - 13 d²)`.** If `q = α² - 17 β²` with `α, β`
-in `ℚ(√13)`, written in rational coordinates, then the Hilbert symbol `(17, q)_ℓ` over `ℚ_ℓ` is
-`-1` at `ℓ = 5` and `1` at every other prime. -/
+/-- *The local symbols of $`17` and $`q = 5 (c^2 - 13 d^2)`.* If $`q = \alpha^2 - 17 \beta^2` with
+$`\alpha, \beta` in $`\mathbb{Q}(\sqrt{13})`, written in rational coordinates, then the Hilbert
+symbol $`(17, q)_{\mathcal{l}}` over $`\mathbb{Q}_{\mathcal{l}}` is $`-1` at $`\mathcal{l} = 5` and
+$`1` at every other prime. -/
 private theorem hilbertSymbol_seventeen_padic (ℓ : ℕ) [Fact ℓ.Prime] (hm : c ^ 2 - 13 * d ^ 2 ≠ 0)
     {q : ℚ_[ℓ]ˣ} (hq : (q : ℚ_[ℓ]) = ((5 * (c ^ 2 - 13 * d ^ 2) : ℚ) : ℚ_[ℓ]))
     (h₁ : a₁ * a₂ = 17 * (b₁ * b₂))
@@ -182,9 +198,10 @@ private theorem hilbertSymbol_seventeen_padic (ℓ : ℕ) [Fact ℓ.Prime] (hm :
     exact ⟨x, y, by simpa [hq] using hxy⟩
   · exact hilbertSymbol_seventeen_five_mul h2 hχ hm hq
 
-/-- **Hilbert reciprocity rules out the norm equation.** There is no solution in rational
-coordinates of `5 (c² - 13 d²) = α² - 17 β²` over `ℚ(√13)` with `c² - 13 d² ≠ 0`: the Hilbert
-symbols of `17` and `5 (c² - 13 d²)` would have product `-1` over all places of `ℚ`. -/
+/-- *Hilbert reciprocity rules out the norm equation.* There is no solution in rational coordinates
+of $`5 (c^2 - 13 d^2) = \alpha^2 - 17 \beta^2` over $`\mathbb{Q}(\sqrt{13})` with
+$`c^2 - 13 d^2 \ne 0`: the Hilbert symbols of $`17` and $`5 (c^2 - 13 d^2)` would have product $`-1`
+over all places of $`\mathbb{Q}`. -/
 private theorem false_of_sq_sub_seventeen_mul_sq (hm : c ^ 2 - 13 * d ^ 2 ≠ 0)
     (h₁ : a₁ * a₂ = 17 * (b₁ * b₂))
     (h₂ : 5 * (c ^ 2 - 13 * d ^ 2) = a₁ ^ 2 + 13 * a₂ ^ 2 - 17 * b₁ ^ 2 - 221 * b₂ ^ 2) :
@@ -211,14 +228,15 @@ private theorem false_of_sq_sub_seventeen_mul_sq (hm : c ^ 2 - 13 * d ^ 2 ≠ 0)
 
 end Symbols
 
-/-! ### Computations in `ℚ(√13)` -/
+/-! ### Computations in $`\mathbb{Q}(\sqrt{13})` -/
 
 section Quadratic
 
 variable {F : Type*} [Field F] [Algebra ℚ F] {σ : F}
 
-/-- **Theorem 90 for `ℚ(√13)`, made explicit.** If `y = u + v √13` has norm `u² - 13 v² = 25`,
-then `y (c² - 13 d²) = 5 z²` for some `z` and some rational `c, d` with `c² - 13 d² ≠ 0`. -/
+/-- *Theorem 90 for $`\mathbb{Q}(\sqrt{13})`, made explicit.* If $`y = u + v \sqrt{13}` has norm
+$`u^2 - 13 v^2 = 25`, then $`y (c^2 - 13 d^2) = 5 z^2` for some $`z` and some rational $`c, d` with
+$`c^2 - 13 d^2 \ne 0`. -/
 private theorem exists_mul_eq_five_mul_sq (hσ2 : σ ^ 2 = 13) {u v : ℚ}
     (huv : u ^ 2 - v ^ 2 * 13 = 25) :
     ∃ (z : F) (c d : ℚ), c ^ 2 - 13 * d ^ 2 ≠ 0 ∧
@@ -239,9 +257,9 @@ private theorem exists_mul_eq_five_mul_sq (hσ2 : σ ^ 2 = 13) {u v : ℚ}
     linear_combination (5 + algebraMap ℚ F u + algebraMap ℚ F v * σ) * huv' -
       5 * algebraMap ℚ F v ^ 2 * hσ2
 
-/-- **Comparing coefficients in the basis `1, √13`.** If a rational number `q` equals
-`α² - 17 β²` with `α = a₁ + a₂ √13` and `β = b₁ + b₂ √13`, then the coefficient of `√13`
-vanishes and `q` is the rational part. -/
+/-- *Comparing coefficients in the basis $`1, \sqrt{13}`.* If a rational number {lean}`q` equals
+$`\alpha^2 - 17 \beta^2` with $`\alpha = a_1 + a_2 \sqrt{13}` and $`\beta = b_1 + b_2 \sqrt{13}`,
+then the coefficient of $`\sqrt{13}` vanishes and {lean}`q` is the rational part. -/
 private theorem eq_of_algebraMap_eq_sq_sub_seventeen_mul_sq
     (hσ : σ ∉ Set.range (algebraMap ℚ F)) (hσ2 : σ ^ 2 = 13) {q a₁ a₂ b₁ b₂ : ℚ}
     (h : algebraMap ℚ F q = (algebraMap ℚ F a₁ + algebraMap ℚ F a₂ * σ) ^ 2 -
@@ -265,8 +283,8 @@ end Quadratic
 
 variable {L : Type*} [Field L] [NumberField L] {s t : L}
 
-/-- The generators `s` and `t`, as a family indexed by `Fin 2`, are square roots of `13`
-and `17`. -/
+/-- The generators {lean}`s` and {lean}`t`, as a family indexed by {lean}`Fin 2`, are square roots
+of $`13` and $`17`. -/
 private theorem sq_vecCons (hs : s ^ 2 = 13) (ht : t ^ 2 = 17) :
     ∀ i, (![s, t] : Fin 2 → L) i ^ 2 = algebraMap ℚ L ((![13, 17] : Fin 2 → ℤ) i) := by
   intro i
@@ -279,7 +297,7 @@ private theorem adjoin_range_vecCons (hst : ℚ⟮s, t⟯ = ⊤) :
   ext x
   simp [eq_comm, or_comm]
 
-/-- `ℚ(√13)` has degree two over `ℚ`. -/
+/-- $`\mathbb{Q}(\sqrt{13})` has degree two over $`\mathbb{Q}`. -/
 private theorem finrank_adjoin_simple_eq_two (hs : s ^ 2 = 13) : Module.finrank ℚ ℚ⟮s⟯ = 2 := by
   have h := Multiquadratic.finrank_adjoin_range_of_coprime_squarefree (L := L) ![13] ![s]
     (fun i ↦ by fin_cases i; simp [hs]) (fun i j hij ↦ (hij (Subsingleton.elim i j)).elim)
@@ -288,7 +306,7 @@ private theorem finrank_adjoin_simple_eq_two (hs : s ^ 2 = 13) : Module.finrank 
   rw [show Set.range ![s] = {s} by simp] at h
   simpa using h
 
-/-- `ℚ(√13, √17)` has degree four over `ℚ`. -/
+/-- $`\mathbb{Q}(\sqrt{13}, \sqrt{17})` has degree four over $`\mathbb{Q}`. -/
 private theorem finrank_eq_four (hs : s ^ 2 = 13) (ht : t ^ 2 = 17) (hst : ℚ⟮s, t⟯ = ⊤) :
     Module.finrank ℚ L = 4 := by
   have hcop : Pairwise (Function.onFun IsCoprime (![13, 17] : Fin 2 → ℤ)) := by
@@ -302,14 +320,14 @@ private theorem finrank_eq_four (hs : s ^ 2 = 13) (ht : t ^ 2 = 17) (hst : ℚ�
   rw [adjoin_range_vecCons hst] at h
   simpa using h
 
-/-- `ℚ(√13, √17)` has degree two over `ℚ(√13)`. -/
+/-- $`\mathbb{Q}(\sqrt{13}, \sqrt{17})` has degree two over $`\mathbb{Q}(\sqrt{13})`. -/
 private theorem finrank_adjoin_simple_left_eq_two (hs : s ^ 2 = 13) (ht : t ^ 2 = 17)
     (hst : ℚ⟮s, t⟯ = ⊤) : Module.finrank ℚ⟮s⟯ L = 2 := by
   have h := Module.finrank_mul_finrank ℚ ℚ⟮s⟯ L
   rw [finrank_adjoin_simple_eq_two hs, finrank_eq_four hs ht hst] at h
   omega
 
-/-- `√13` is not rational. -/
+/-- $`\sqrt{13}` is not rational. -/
 private theorem gen_notMem_range_algebraMap (hs : s ^ 2 = 13) :
     AdjoinSimple.gen ℚ s ∉ Set.range (algebraMap ℚ ℚ⟮s⟯) := by
   rintro ⟨a, ha⟩
@@ -318,7 +336,7 @@ private theorem gen_notMem_range_algebraMap (hs : s ^ 2 = 13) :
     IntermediateField.finrank_bot] at hF
   omega
 
-/-- `√17` does not lie in `ℚ(√13)`. -/
+/-- $`\sqrt{17}` does not lie in $`\mathbb{Q}(\sqrt{13})`. -/
 private theorem notMem_range_algebraMap_adjoin_simple (hs : s ^ 2 = 13) (ht : t ^ 2 = 17)
     (hst : ℚ⟮s, t⟯ = ⊤) : t ∉ Set.range (algebraMap ℚ⟮s⟯ L) := by
   rintro ⟨f, hf⟩
@@ -329,9 +347,10 @@ private theorem notMem_range_algebraMap_adjoin_simple (hs : s ^ 2 = 13) (ht : t 
   rw [htop, IntermediateField.finrank_top', finrank_eq_four hs ht hst] at hF
   omega
 
-/-- **`25` is a local norm everywhere from `ℚ(√13, √17)`.** If `L` is generated over `ℚ` by
-square roots `s` of `13` and `t` of `17`, then `25` is a norm from the local étale algebra
-`ℚ_v ⊗[ℚ] L` at every finite and infinite place `v` of `ℚ`. -/
+/-- *$`25` is a local norm everywhere from $`\mathbb{Q}(\sqrt{13}, \sqrt{17})`.* If {lean}`L` is
+generated over $`\mathbb{Q}` by square roots {lean}`s` of $`13` and {lean}`t` of $`17`, then $`25`
+is a norm from the local étale algebra $`\mathbb{Q}_v \otimes_{\mathbb{Q}} L` at every finite and
+infinite place $`v` of $`\mathbb{Q}`. -/
 theorem isLocalNormEverywhere_twentyFive (hs : s ^ 2 = 13) (ht : t ^ 2 = 17)
     (hst : ℚ⟮s, t⟯ = ⊤) :
     GlobalNumberFields.IsLocalNormEverywhere ℚ L (Units.mk0 (25 : ℚ) (by norm_num)) := by
@@ -344,10 +363,10 @@ theorem isLocalNormEverywhere_twentyFive (hs : s ^ 2 = 13) (ht : t ^ 2 = 17)
   ext
   norm_num
 
-/-- **`25` is not a norm from `ℚ(√13, √17)`.** If `L` is generated over `ℚ` by square roots `s`
-of `13` and `t` of `17`, then `25` is not the norm of an element of `L`. Together with
-`isLocalNormEverywhere_twentyFive` this shows that the Hasse norm principle fails for the
-biquadratic extension `L/ℚ`. -/
+/-- *$`25` is not a norm from $`\mathbb{Q}(\sqrt{13}, \sqrt{17})`.* If {lean}`L` is generated over
+$`\mathbb{Q}` by square roots {lean}`s` of $`13` and {lean}`t` of $`17`, then $`25` is not the norm
+of an element of {lean}`L`. Together with {name}`isLocalNormEverywhere_twentyFive` this shows that
+the Hasse norm principle fails for the biquadratic extension $`L/\mathbb{Q}`. -/
 theorem twentyFive_notMem_normGroup (hs : s ^ 2 = 13) (ht : t ^ 2 = 17) (hst : ℚ⟮s, t⟯ = ⊤) :
     Units.mk0 (25 : ℚ) (by norm_num) ∉ normGroup ℚ L := by
   intro h25

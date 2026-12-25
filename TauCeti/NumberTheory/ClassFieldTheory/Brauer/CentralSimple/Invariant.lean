@@ -10,29 +10,35 @@ public import TauCeti.Algebra.CrossedProduct.TwoTorsion
 public import TauCeti.Algebra.Module.Torsion.Basic
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.CentralSimple.Basic
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Invariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local invariant of central simple algebras
 
-Let `K` be a nonarchimedean local field. The local invariant
-`TauCeti.ClassFieldTheory.invMap K : Br K ≃+ ℚ/ℤ` of class field theory, read on Brauer classes
-of central simple algebras through `TauCeti.ClassFieldTheory.brauerGroupEquivBr K`, identifies the
-Brauer group `BrauerGroup K` of central simple algebras with `ℚ/ℤ`. So for every positive `n`
-the `n`-torsion of `BrauerGroup K` has exactly `n` elements, being the `n`-torsion `(1/n)ℤ/ℤ` of
-`ℚ/ℤ` (for `n = 0` the count holds only through the junk value `Nat.card = 0`). In particular
-`Br(K)[2]` is the two-element group `(½ℤ)/ℤ`, and its nontrivial class has invariant `1/2`.
+Let $`K` be a nonarchimedean local field. The local invariant
+$`\operatorname{invMap}(K) : \operatorname{Br}(K) \simeq_{+} \mathbb{Q}/\mathbb{Z}` of class field
+theory, read on Brauer classes of central simple algebras through
+{name}`TauCeti.ClassFieldTheory.brauerGroupEquivBr` $`K`, identifies the Brauer group
+{name}`BrauerGroup` $`K` of central simple algebras with $`\mathbb{Q}/\mathbb{Z}`. So for every
+positive $`n` the $`n`-torsion of {name}`BrauerGroup` $`K` has exactly $`n` elements, being the
+$`n`-torsion $`(1/n)\mathbb{Z}/\mathbb{Z}` of $`\mathbb{Q}/\mathbb{Z}` (for $`n = 0` the count holds
+only through the junk value {lean}`Nat.card = 0`). In particular $`\operatorname{Br}(K)[2]` is the
+two-element group $`(\tfrac{1}{2}\mathbb{Z})/\mathbb{Z}`, and its nontrivial class has invariant
+$`1/2`.
 
 ## Main results
 
-* `TauCeti.BrauerGroup.natCard_torsionBy`: the `n`-torsion of the Brauer group of a local field
-  has `n` elements (for `n = 0`, only through the junk value `Nat.card = 0`).
-* `TauCeti.BrauerGroup.natCard_twoTorsion`: `Br(K)[2]` has two elements.
-* `TauCeti.BrauerGroup.invMap_brauerGroupEquivBr_eq_half_iff`: a class of `Br(K)[2]` has local
-  invariant `1/2` exactly when it is nontrivial.
+* {forward}`TauCeti.BrauerGroup.natCard_torsionBy`: the $`n`-torsion of the Brauer group of a local
+  field has $`n` elements (for $`n = 0`, only through the junk value {lean}`Nat.card = 0`).
+* {forward}`TauCeti.BrauerGroup.natCard_twoTorsion`: $`\operatorname{Br}(K)[2]` has two elements.
+* {forward}`TauCeti.BrauerGroup.invMap_brauerGroupEquivBr_eq_half_iff`: a class of
+  $`\operatorname{Br}(K)[2]` has local invariant $`1/2` exactly when it is nontrivial.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XIII, §3.
+* J.-P. Serre, _Local Fields_, Chapter XIII, §3.
 -/
 
 public section
@@ -46,31 +52,32 @@ open ClassFieldTheory
 variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- A Brauer class is `2`-torsion exactly when its local invariant is killed by `2`. -/
+/-- A Brauer class is $`2`-torsion exactly when its local invariant is killed by $`2`. -/
 private theorem mem_twoTorsion_iff_two_nsmul_invMap (x : BrauerGroup K) :
     x ∈ twoTorsion K ↔ 2 • invMap K (brauerGroupEquivBr K (Additive.ofMul x)) = 0 := by
   rw [← map_nsmul, ← map_nsmul, AddEquiv.map_eq_zero_iff, AddEquiv.map_eq_zero_iff,
     ← ofMul_pow, ofMul_eq_zero, mem_twoTorsion]
 
-/-- **The `n`-torsion of the Brauer group of a local field has `n` elements**, because the local
-invariant identifies it with the `n`-torsion `(1/n)ℤ/ℤ` of `ℚ/ℤ` (for positive `n`). For `n = 0`
-the torsion is the whole infinite group, and the statement holds only through the junk value
-`Nat.card = 0`. -/
+/-- *The {lean}`n`-torsion of the Brauer group of a local field has {lean}`n` elements*, because the
+local invariant identifies it with the {lean}`n`-torsion $`(1/n)\mathbb{Z}/\mathbb{Z}` of
+$`\mathbb{Q}/\mathbb{Z}` (for positive {lean}`n`). For $`n = 0` the torsion is the whole infinite
+group, and the statement holds only through the junk value {lean}`Nat.card = 0`. -/
 theorem natCard_torsionBy {n : ℕ} :
     Nat.card (AddSubgroup.torsionBy (Additive (BrauerGroup K)) (n : ℤ)) = n :=
   (Nat.card_congr
     (AddEquiv.torsionByCongr ((brauerGroupEquivBr K).trans (invMap K)) n).toEquiv).trans
       (AddCircle.natCard_torsionBy (1 : ℚ))
 
-/-- **The `2`-torsion of the Brauer group of a local field has two elements**: this is
-`natCard_torsionBy` for `n = 2`. -/
+/-- *The $`2`-torsion of the Brauer group of a local field has two elements*: this is
+{name}`natCard_torsionBy` for $`n = 2`. -/
 theorem natCard_twoTorsion : Nat.card (twoTorsion K) = 2 := by
   rw [← natCard_torsionBy K (n := 2)]
   exact Nat.card_congr <| Additive.ofMul.subtypeEquiv fun x ↦ by
     rw [mem_twoTorsion, AddSubgroup.torsionBy.nsmul_iff, ← ofMul_pow, ofMul_eq_zero]
 
-/-- **The nontrivial `2`-torsion Brauer class has local invariant `1/2`.** A class of `Br(K)[2]`
-has invariant `1/2` exactly when it is nontrivial; the trivial class has invariant `0`. -/
+/-- *The nontrivial $`2`-torsion Brauer class has local invariant $`1/2`.* A class of
+$`\operatorname{Br}(K)[2]` has invariant $`1/2` exactly when it is nontrivial; the trivial class has
+invariant $`0`. -/
 theorem invMap_brauerGroupEquivBr_eq_half_iff {x : BrauerGroup K} (hx : x ∈ twoTorsion K) :
     invMap K (brauerGroupEquivBr K (Additive.ofMul x)) = ((1 / 2 : ℚ) : AddCircle (1 : ℚ)) ↔
       x ≠ 1 := by

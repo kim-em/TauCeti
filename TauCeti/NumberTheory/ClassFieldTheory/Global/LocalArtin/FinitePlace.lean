@@ -15,70 +15,82 @@ import TauCeti.NumberTheory.ClassFieldTheory.Local.Unramified
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Frobenius
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.RamificationIndex
 import TauCeti.RingTheory.DedekindDomain.PrimesAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Artin symbols of a number field in a finite Galois extension
 
-Let `L/K` be a finite normal extension of number fields and `v` a finite place of `K` with
-completion `K_v`. The absolute local Artin map `artinMap K_v : K_vˣ → G_{K_v}^ab`, read in
-`Gal(L/K)^ab` by restricting along a place of `L` above `v`
-(`TauCeti.decompositionRestrict`), is the **local Artin symbol at `v`**
+Let $`L/K` be a finite normal extension of number fields and $`v` a finite place of $`K` with
+completion $`K_v`. The absolute local Artin map
+$`\operatorname{artinMap}_{K_v} : K_v^\times \to G_{K_v}^{ab}`, read in
+$`\operatorname{Gal}(L/K)^{ab}` by restricting along a place of $`L` above $`v`
+({name}`TauCeti.decompositionRestrict`), is the *local Artin symbol at $`v`*
 
-```text
-localArtinAt K L v : K_vˣ →* Gal(L/K)^ab.
-```
+$$`\operatorname{localArtinAt}(K, L, v) : K_v^\times \to^{*} \operatorname{Gal}(L/K)^{ab}.`
 
-In global class field theory it is the local factor of the global Artin map: the global Artin
-symbol of an idele is the product of the local Artin symbols of its components. It is compatible
-with restriction to a normal subextension (`localArtinAt_comp`).
+In global class field theory it is the local factor of the global Artin map: the global Artin symbol
+of an idele is the product of the local Artin symbols of its components. It is compatible with
+restriction to a normal subextension
+({forward (full := TauCeti.ClassFieldTheory.localArtinAt_comp)}`localArtinAt_comp`).
 
-For `L/K` Galois and a finite place `w` of `L` above `v`, the decomposition group of `w` is the
-Galois group of `L_w/K_v` (`IsDedekindDomain.HeightOneSpectrum.decompositionEquiv`), and the local
-Artin symbol at `v` is finite local reciprocity for `L_w/K_v`, read in `Gal(L/K)^ab` through that
-identification (`localArtinAt_eq_map_normResidue`). Consequently:
+For $`L/K` Galois and a finite place $`w` of $`L` above $`v`, the decomposition group of $`w` is the
+Galois group of $`L_w/K_v` ({name}`IsDedekindDomain.HeightOneSpectrum.decompositionEquiv`), and the
+local Artin symbol at $`v` is finite local reciprocity for $`L_w/K_v`, read in
+$`\operatorname{Gal}(L/K)^{ab}` through that identification
+({forward (full := TauCeti.ClassFieldTheory.localArtinAt_eq_map_normResidue)}`localArtinAt_eq_map_normResidue`).
+Consequently:
 
-* the local norms `N_{L_w/K_v}(L_wˣ)` lie in its kernel (`normGroup_le_ker_localArtinAt`), with
-  equality when `L/K` is abelian (`localArtinAt_eq_one_iff_mem_normGroup`), and its image is the
-  image of the decomposition group of `w` (`range_localArtinAt`);
-* at a place unramified in `L`, it is an arithmetic Frobenius at `w` raised to the normalized
-  valuation (`localArtinAt_eq_of_isArithFrobAt`): a uniformizer goes to Frobenius
-  (`localArtinAt_uniformizer_eq_of_isArithFrobAt`) and a unit to `1`
-  (`localArtinAt_eq_one_of_normalizedValuation_eq_one`). For abelian `L/K` this Frobenius is the
-  Artin automorphism `TauCeti.NumberFieldArithmetic.artinElement` of the ideal-theoretic Artin map
-  (`localArtinAt_eq_artinElement_zpow`).
+* the local norms $`N_{L_w/K_v}(L_w^x)` lie in its kernel
+  ({forward (full := TauCeti.ClassFieldTheory.normGroup_le_ker_localArtinAt)}`normGroup_le_ker_localArtinAt`),
+  with equality when $`L/K` is abelian
+  ({forward (full := TauCeti.ClassFieldTheory.localArtinAt_eq_one_iff_mem_normGroup)}`localArtinAt_eq_one_iff_mem_normGroup`),
+  and its image is the image of the decomposition group of $`w`
+  ({forward (full := TauCeti.ClassFieldTheory.range_localArtinAt)}`range_localArtinAt`);
+* at a place unramified in $`L`, it is an arithmetic Frobenius at $`w` raised to the normalized
+  valuation
+  ({forward (full := TauCeti.ClassFieldTheory.localArtinAt_eq_of_isArithFrobAt)}`localArtinAt_eq_of_isArithFrobAt`):
+  a uniformizer goes to Frobenius
+  ({forward (full := TauCeti.ClassFieldTheory.localArtinAt_uniformizer_eq_of_isArithFrobAt)}`localArtinAt_uniformizer_eq_of_isArithFrobAt`)
+  and a unit to $`1`
+  ({forward (full := TauCeti.ClassFieldTheory.localArtinAt_eq_one_of_normalizedValuation_eq_one)}`localArtinAt_eq_one_of_normalizedValuation_eq_one`).
+  For abelian $`L/K` this Frobenius is the Artin automorphism
+  {name}`TauCeti.NumberFieldArithmetic.artinElement` of the ideal-theoretic Artin map
+  ({forward (full := TauCeti.ClassFieldTheory.localArtinAt_eq_artinElement_zpow)}`localArtinAt_eq_artinElement_zpow`).
 
 The last statement is the arithmetic content of the comparison between the global Artin map and
 the ideal-theoretic one at the unramified primes.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.localArtinAt K L v`: the local Artin symbol at `v`, with values in
-  `Gal(L/K)^ab`.
+* {forward}`TauCeti.ClassFieldTheory.localArtinAt` applied to $`K`, $`L` and $`v`: the local Artin
+  symbol at $`v`, with values in $`\operatorname{Gal}(L/K)^{ab}`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.localArtinAt_eq_of_mk_eq_artinMap`: the local Artin symbol of `x` is
-  the class of the automorphism of `L` induced, along any embedding of `L` into `K_vᵃˡᵍ`, by a
-  representative of the absolute Artin symbol of `x`.
-* `TauCeti.ClassFieldTheory.localArtinAt_comp`: compatibility with restriction to a normal
+* {forward}`TauCeti.ClassFieldTheory.localArtinAt_eq_of_mk_eq_artinMap`: the local Artin symbol of
+  $`x` is the class of the automorphism of $`L` induced, along any embedding of $`L` into
+  $`K_v^{alg}`, by a representative of the absolute Artin symbol of $`x`.
+* {forward}`TauCeti.ClassFieldTheory.localArtinAt_comp`: compatibility with restriction to a normal
   subextension.
-* `TauCeti.ClassFieldTheory.localArtinAt_norm`: compatibility with the local norm from a
+* {forward}`TauCeti.ClassFieldTheory.localArtinAt_norm`: compatibility with the local norm from a
   finite place of an intermediate field.
-* `TauCeti.ClassFieldTheory.localArtinAt_eq_map_normResidue`: the local Artin symbol at `v` is
-  finite local reciprocity for `L_w/K_v`, read through the decomposition group of `w`.
-* `TauCeti.ClassFieldTheory.normGroup_le_ker_localArtinAt`: local norms have trivial local Artin
-  symbol; `TauCeti.ClassFieldTheory.localArtinAt_eq_one_iff_mem_normGroup`: for `L/K` abelian,
-  exactly the local norms do.
-* `TauCeti.ClassFieldTheory.range_localArtinAt`: the image of the local Artin symbol is the image
-  of the decomposition group.
-* `TauCeti.ClassFieldTheory.localArtinAt_eq_of_isArithFrobAt`: at an unramified place, the local
-  Artin symbol of `x` is an arithmetic Frobenius raised to the normalized valuation of `x`.
-* `TauCeti.ClassFieldTheory.localArtinAt_eq_artinElement_zpow`: for `L/K` abelian, that
+* {forward}`TauCeti.ClassFieldTheory.localArtinAt_eq_map_normResidue`: the local Artin symbol at
+  $`v` is finite local reciprocity for $`L_w/K_v`, read through the decomposition group of $`w`.
+* {forward}`TauCeti.ClassFieldTheory.normGroup_le_ker_localArtinAt`: local norms have trivial local
+  Artin symbol; {forward}`TauCeti.ClassFieldTheory.localArtinAt_eq_one_iff_mem_normGroup`: for
+  $`L/K` abelian, exactly the local norms do.
+* {forward}`TauCeti.ClassFieldTheory.range_localArtinAt`: the image of the local Artin symbol is the
+  image of the decomposition group.
+* {forward}`TauCeti.ClassFieldTheory.localArtinAt_eq_of_isArithFrobAt`: at an unramified place, the
+  local Artin symbol of $`x` is an arithmetic Frobenius raised to the normalized valuation of $`x`.
+* {forward}`TauCeti.ClassFieldTheory.localArtinAt_eq_artinElement_zpow`: for $`L/K` abelian, that
   Frobenius is the Artin automorphism of the ideal-theoretic Artin map.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §9 (decomposition groups and completions)
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §9 (decomposition groups and completions)
   and Chapter VI, §5 (the global reciprocity law and its local factors).
 -/
 public section
@@ -98,26 +110,29 @@ section Normal
 
 variable [FiniteDimensional K L] [Normal K L]
 
-/-- **The local Artin symbol at a finite place** `v` of a number field `K`, with values in the
-abelianized Galois group of a finite normal extension `L/K`: the absolute local Artin map of the
-completion `K_v`, read in `Gal(L/K)^ab` by restriction along a place of `L` above `v`
-(`TauCeti.decompositionRestrict`). It does not depend on the choice of that place. -/
+/-- *The local Artin symbol at a finite place* {lean}`v` of a number field {lean}`K`, with values in
+the abelianized Galois group of a finite normal extension $`L/K`: the absolute local Artin map of
+the completion $`K_v`, read in $`\operatorname{Gal}(L/K)^{ab}` by restriction along a place of
+{lean}`L` above {lean}`v` ({name}`TauCeti.decompositionRestrict`). It does not depend on the choice
+of that place.
+-/
 def localArtinAt (v : HeightOneSpectrum (𝓞 K)) :
     (v.adicCompletion K)ˣ →* Group.Abelianization Gal(L/K) :=
   (decompositionRestrict K (v.adicCompletion K) L).comp (artinMap (v.adicCompletion K))
 
 variable {K L}
 
-/-- The local Artin symbol at `v` is the absolute local Artin map of `K_v` followed by
-restriction to `L`. -/
+/-- The local Artin symbol at {lean}`v` is the absolute local Artin map of $`K_v` followed by
+restriction to {lean}`L`. -/
 theorem localArtinAt_apply (v : HeightOneSpectrum (𝓞 K)) (x : (v.adicCompletion K)ˣ) :
     localArtinAt K L v x =
       decompositionRestrict K (v.adicCompletion K) L (artinMap (v.adicCompletion K) x) :=
   (rfl)
 
-/-- **The local Artin symbol through a representative.** If `τ ∈ G_{K_v}` represents the absolute
-local Artin symbol of `x`, then for every `K`-embedding `j : L → K_vᵃˡᵍ` the local Artin symbol of
-`x` at `v` is the class of the automorphism `σ` of `L` with `j ∘ σ = τ ∘ j`. -/
+/-- *The local Artin symbol through a representative.* If $`\tau \in G_{K_v}` represents the
+absolute local Artin symbol of {lean}`x`, then for every {lean}`K`-embedding $`j : L \to K_v^{alg}`
+the local Artin symbol of {lean}`x` at {lean}`v` is the class of the automorphism {lean}`σ` of
+{lean}`L` with $`j \circ \sigma = \tau \circ j`. -/
 theorem localArtinAt_eq_of_mk_eq_artinMap (v : HeightOneSpectrum (𝓞 K))
     {x : (v.adicCompletion K)ˣ} (τ : Field.absoluteGaloisGroup (v.adicCompletion K))
     (hτ : (τ : Field.absoluteGaloisGroupAbelianization (v.adicCompletion K)) =
@@ -127,26 +142,28 @@ theorem localArtinAt_eq_of_mk_eq_artinMap (v : HeightOneSpectrum (𝓞 K))
     localArtinAt K L v x = Group.Abelianization.of σ := by
   rw [localArtinAt_apply, ← hτ, decompositionRestrict_mk j τ σ hσ]
 
-/-- **Compatibility with restriction to a normal subextension.** For a `K`-embedding
-`f : M → L` of a finite normal extension `M/K`, the local Artin symbol at `v` in `Gal(L/K)^ab`,
-restricted to `M` along `f`, is the local Artin symbol at `v` in `Gal(M/K)^ab`. -/
+/-- *Compatibility with restriction to a normal subextension.* For a {lean}`K`-embedding
+$`f : M \to L` of a finite normal extension $`M/K`, the local Artin symbol at {lean}`v` in
+$`\operatorname{Gal}(L/K)^{ab}`, restricted to {lean}`M` along {lean}`f`, is the local Artin symbol
+at {lean}`v` in $`\operatorname{Gal}(M/K)^{ab}`. -/
 theorem localArtinAt_comp (v : HeightOneSpectrum (𝓞 K)) {M : Type} [Field M] [Algebra K M]
     [FiniteDimensional K M] [Normal K M] (f : M →ₐ[K] L) :
     (Group.Abelianization.map f.restrictNormalHom).comp (localArtinAt K L
         v) = localArtinAt K M v := by
   rw [localArtinAt, localArtinAt, ← MonoidHom.comp_assoc, decompositionRestrict_comp]
 
-/-- **Norm functoriality in the ground field.** Let `K ⊆ E ⊆ L` with `L/K` finite normal, and let
-`w` be a finite place of `E` above the finite place `v` of `K`. The local Artin symbol at `v` of
-the local norm `N_{E_w/K_v}(y)` is the local Artin symbol at `w` of `y`, read in `Gal(L/K)^ab`
-through the inclusion `Gal(L/E) ≤ Gal(L/K)`:
+/-- *Norm functoriality in the ground field.* Let $`K \subseteq E \subseteq L` with $`L/K` finite
+normal, and let {lean}`w` be a finite place of {lean}`E` above the finite place {lean}`v` of
+{lean}`K`. The local Artin symbol at {lean}`v` of the local norm $`N_{E_w/K_v}(y)` is the local
+Artin symbol at {lean}`w` of {lean}`y`, read in $`\operatorname{Gal}(L/K)^{ab}` through the
+inclusion $`\operatorname{Gal}(L/E) \le \operatorname{Gal}(L/K)`:
 
-```text
+```
 Art_v (N_{E_w/K_v} y) = Art_w y.
 ```
 
-It is the norm functoriality `artinMap_norm` of the absolute local Artin maps, read through the
-decomposition groups. The instances on `L/E` follow from those on `L/K`. -/
+It is the norm functoriality {name}`artinMap_norm` of the absolute local Artin maps, read through
+the decomposition groups. The instances on $`L/E` follow from those on $`L/K`. -/
 theorem localArtinAt_norm {E : Type} [Field E] [NumberField E] [Algebra K E] [Algebra E L]
     [IsScalarTower K E L] [FiniteDimensional E L] [Normal E L] (v : HeightOneSpectrum (𝓞 K))
     (w : HeightOneSpectrum (𝓞 E)) [w.asIdeal.LiesOver v.asIdeal] (y : (w.adicCompletion E)ˣ) :
@@ -208,10 +225,12 @@ section Decomposition
 variable (v : HeightOneSpectrum (𝓞 K))
   (w : HeightOneSpectrum (𝓞 L)) [w.asIdeal.LiesOver v.asIdeal]
 
-/-- **The local Artin symbol is finite local reciprocity at a place above `v`.** For `L/K` Galois
-and a finite place `w` of `L` above `v`, the local Artin symbol at `v` of `x ∈ K_vˣ` is the image
-of its norm residue symbol in `Gal(L_w/K_v)^ab` under the identification of `Gal(L_w/K_v)` with
-the decomposition group of `w` (`IsDedekindDomain.HeightOneSpectrum.decompositionEquiv`). -/
+/-- *The local Artin symbol is finite local reciprocity at a place above {lean}`v`.* For $`L/K`
+Galois and a finite place {lean}`w` of {lean}`L` above {lean}`v`, the local Artin symbol at
+{lean}`v` of $`x \in K_v^x` is the image of its norm residue symbol in
+$`\operatorname{Gal}(L_w/K_v)^{ab}` under the identification of $`\operatorname{Gal}(L_w/K_v)` with
+the decomposition group of {lean}`w`
+({name}`IsDedekindDomain.HeightOneSpectrum.decompositionEquiv`). -/
 theorem localArtinAt_eq_map_normResidue (x : (v.adicCompletion K)ˣ) :
     localArtinAt K L v x =
       Group.Abelianization.map ((MulAction.stabilizer Gal(L/K) w.asIdeal).subtype.comp
@@ -239,17 +258,19 @@ theorem localArtinAt_eq_map_normResidue (x : (v.adicCompletion K)ˣ) :
     ι.restrictNormalHom_commutes]
   exact coe_absoluteGaloisGroupRestrictEquiv_apply _ τ _
 
-/-- **Local norms have trivial local Artin symbol.** For `L/K` Galois and `w` a finite place of
-`L` above `v`, the norms from `L_w` lie in the kernel of the local Artin symbol at `v`. -/
+/-- *Local norms have trivial local Artin symbol.* For $`L/K` Galois and {lean}`w` a finite place of
+{lean}`L` above {lean}`v`, the norms from $`L_w` lie in the kernel of the local Artin symbol at
+{lean}`v`. -/
 theorem normGroup_le_ker_localArtinAt :
     normGroup (v.adicCompletion K) (w.adicCompletion L) ≤ (localArtinAt K L v).ker := by
   intro x hx
   rw [MonoidHom.mem_ker, localArtinAt_eq_map_normResidue v w,
     (QuotientGroup.eq_one_iff x).2 hx, map_one, map_one]
 
-/-- **The image of the local Artin symbol is the decomposition group.** For `L/K` Galois and `w`
-a finite place of `L` above `v`, the local Artin symbols at `v` are exactly the classes in
-`Gal(L/K)^ab` of the elements of the decomposition group of `w`. -/
+/-- *The image of the local Artin symbol is the decomposition group.* For $`L/K` Galois and
+{lean}`w` a finite place of {lean}`L` above {lean}`v`, the local Artin symbols at {lean}`v` are
+exactly the classes in $`\operatorname{Gal}(L/K)^{ab}` of the elements of the decomposition group of
+{lean}`w`. -/
 theorem range_localArtinAt :
     (localArtinAt K L v).range =
       (MulAction.stabilizer Gal(L/K) w.asIdeal).map Group.Abelianization.of := by
@@ -277,9 +298,10 @@ theorem range_localArtinAt :
         rw [MonoidHom.range_comp, MonoidHom.range_comp_of_surjective _ _
           (HeightOneSpectrum.decompositionEquiv v w).symm.surjective, Subgroup.range_subtype]
 
-/-- **For an abelian extension, the kernel of the local Artin symbol is the local norm group.**
-If `Gal(L/K)` is commutative and `w` is a finite place of `L` above `v`, then `x ∈ K_vˣ` has
-trivial local Artin symbol at `v` exactly when it is a norm from `L_w`. -/
+/-- *For an abelian extension, the kernel of the local Artin symbol is the local norm group.* If
+$`\operatorname{Gal}(L/K)` is commutative and {lean}`w` is a finite place of {lean}`L` above
+{lean}`v`, then $`x \in K_v^x` has trivial local Artin symbol at {lean}`v` exactly when it is a norm
+from $`L_w`. -/
 theorem localArtinAt_eq_one_iff_mem_normGroup [IsMulCommutative Gal(L/K)]
     (x : (v.adicCompletion K)ˣ) :
     localArtinAt K L v x = 1 ↔ x ∈ normGroup (v.adicCompletion K) (w.adicCompletion L) := by
@@ -308,9 +330,10 @@ section Unramified
 
 variable [Algebra.IsUnramifiedAt (𝓞 K) w.asIdeal]
 
-/-- **The local Artin symbol at an unramified place is a power of Frobenius.** If `w` is
-unramified over `v` and `σ ∈ Gal(L/K)` is an arithmetic Frobenius at `w`, then the local Artin
-symbol at `v` of `x ∈ K_vˣ` is the class of `σ` raised to the normalized valuation of `x`. -/
+/-- *The local Artin symbol at an unramified place is a power of Frobenius.* If {lean}`w` is
+unramified over {lean}`v` and $`\sigma \in \operatorname{Gal}(L/K)` is an arithmetic Frobenius at
+{lean}`w`, then the local Artin symbol at {lean}`v` of $`x \in K_v^x` is the class of {lean}`σ`
+raised to the normalized valuation of {lean}`x`. -/
 theorem localArtinAt_eq_of_isArithFrobAt {σ : Gal(L/K)} (hσ : IsArithFrobAt (𝓞 K) σ w.asIdeal)
     (x : (v.adicCompletion K)ˣ) :
     localArtinAt K L v x =
@@ -328,7 +351,7 @@ theorem localArtinAt_eq_of_isArithFrobAt {σ : Gal(L/K)} (hσ : IsArithFrobAt (�
     localArtinMap_eq_frobenius_pow_valuation]
   simp [hfrob]
 
-/-- **A uniformizer has Frobenius as local Artin symbol** at a place unramified in `L`. -/
+/-- *A uniformizer has Frobenius as local Artin symbol* at a place unramified in {lean}`L`. -/
 theorem localArtinAt_uniformizer_eq_of_isArithFrobAt {σ : Gal(L/K)}
     (hσ : IsArithFrobAt (𝓞 K) σ w.asIdeal) {π : (v.adicCompletion K)ˣ}
     (hπ : IsUniformizer (v.adicCompletion K) π) :
@@ -337,8 +360,8 @@ theorem localArtinAt_uniformizer_eq_of_isArithFrobAt {σ : Gal(L/K)}
     zpow_one]
 
 include w in
-/-- **Units have trivial local Artin symbol** at a place `v` below a place `w` of `L` unramified
-over it. -/
+/-- *Units have trivial local Artin symbol* at a place {lean}`v` below a place {lean}`w` of
+{lean}`L` unramified over it. -/
 theorem localArtinAt_eq_one_of_normalizedValuation_eq_one {u : (v.adicCompletion K)ˣ}
     (hu : normalizedValuation (v.adicCompletion K) u = 1) : localArtinAt K L v u = 1 := by
   obtain ⟨σ, hσ⟩ := NumberField.exists_isArithFrobAt K w.asIdeal w.ne_bot
@@ -350,9 +373,10 @@ end Decomposition
 
 /-! ### Abelian extensions -/
 
-/-- **At an unramified place of an abelian extension, the local Artin symbol is the Artin
-automorphism of the ideal-theoretic Artin map** raised to the normalized valuation: the local
-Artin symbol at `v` of `x ∈ K_vˣ` is `artinElement hab v hur ^ v(x)`. -/
+/-- *At an unramified place of an abelian extension, the local Artin symbol is the Artin
+automorphism of the ideal-theoretic Artin map* raised to the normalized valuation: the local Artin
+symbol at {lean}`v` of $`x \in K_v^x` is {name}`NumberFieldArithmetic.artinElement` of {lean}`hab`,
+{lean}`v` and {lean}`hur`, raised to the power $`v(x)`. -/
 theorem localArtinAt_eq_artinElement_zpow (hab : ∀ σ τ : Gal(L/K), Commute σ τ)
     (v : HeightOneSpectrum (𝓞 K))
     (hur : ∀ (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver v.asIdeal],

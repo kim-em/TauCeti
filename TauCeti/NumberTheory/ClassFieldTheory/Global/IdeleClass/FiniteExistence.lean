@@ -8,32 +8,42 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.IdeleClass.FiniteArtinMap
 public import TauCeti.NumberTheory.ClassFieldTheory.GlobalExistence.Existence
 import TauCeti.NumberTheory.NumberField.Global.Ideles.FiniteOpenSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters of the finite ideles with open kernel factor through the Artin map
 
-For a number field `K` and a homomorphism `θ` from the finite ideles `𝔸_{K,f}^×` to a group `C`
-with open kernel and trivial on `K^×`, there is a homomorphism `μ : G_K^ab → C` with open kernel
-such that `μ (Art_K x) = θ x` for every finite idele `x`
-(`TauCeti.ClassFieldTheory.exists_comp_finiteIdeleArtinMap_eq_of_isOpen_ker`). This is the
+For a number field $`K` and a homomorphism $`\theta` from the finite ideles
+$`\mathbb{A}_{K,f}^\times` to a group $`C` with open kernel and trivial on $`K^\times`, there is a
+homomorphism $`\mu : G_K^{ab} \to C` with open kernel such that
+$`\mu(\operatorname{Art}_K(x)) = \theta(x)` for every finite idele $`x`
+({forward}`TauCeti.ClassFieldTheory.exists_comp_finiteIdeleArtinMap_eq_of_isOpen_ker`). This is the
 existence theorem in character form, for characters with open kernel.
 
-The proof pushes `θ` to the idele class group `C_K` through the finite components. The kernel
-of this lift is open and, as it contains the totally positive principal ideles, of finite index,
-so by global existence (`globalAbelianExistence`) it is the norm group of a finite abelian
-extension `L/K`. The global Artin map of `L/K` identifies `C_K` modulo that norm group with
-`Gal(L/K)^ab`, and `μ` is inversion (the geometric normalisation of `Art_K`), then restriction
-`G_K^ab → Gal(L/K)^ab`, then the character this identification induces.
+The proof pushes $`\theta` to the idele class group $`C_K` through the finite components. The kernel
+of this lift is open and, as it contains the totally positive principal ideles, of finite index, so
+by global existence
+({name (full := TauCeti.ClassFieldTheory.globalAbelianExistence)}`globalAbelianExistence`) it is the
+norm group of a finite abelian extension $`L/K`. The global Artin map of $`L/K` identifies $`C_K`
+modulo that norm group with $`\operatorname{Gal}(L/K)^{ab}`, and $`\mu` is inversion (the geometric
+normalisation of $`\operatorname{Art}_K`), then restriction
+$`G_K^{ab} \to \operatorname{Gal}(L/K)^{ab}`, then the character this identification induces.
 
 ## Provenance
 
-The statement follows `New.exists_comp_artinMap` in
-`src/Lib/ClassField/Global/ExistenceTheorem.lean` of [lsernau/grh-lean][grh] at `72fead1`
-(Apache 2.0, Copyright 2026 Anthropic, PBC), restricted to characters with open kernel and
-without its hypothesis that `K` is totally complex, which only the general case needs. The proof
-here is new, on Tau Ceti's global class formation.
+The statement follows [New.exists_comp_artinMap][ExistenceTheorem-883] in
+[src/Lib/ClassField/Global/ExistenceTheorem.lean][ExistenceTheorem] of [lsernau/grh-lean][grh] at
+[72fead1][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic, PBC), restricted to characters
+with open kernel and without its hypothesis that $`K` is totally complex, which only the general
+case needs. The proof here is new, on Tau Ceti's global class formation.
 
 [grh]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Global/ExistenceTheorem.lean
+
+[ExistenceTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Global/ExistenceTheorem.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ExistenceTheorem-883]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Global/ExistenceTheorem.lean#L883
 -/
 
 public noncomputable section
@@ -44,8 +54,8 @@ namespace TauCeti.ClassFieldTheory
 
 variable {K : Type} [Field K] [NumberField K] {C : Type*} [Group C]
 
-/-- A homomorphism `θ` of the finite ideles trivial on `K^×`, read on the idele class group
-`C_K` through the finite components. -/
+/-- A homomorphism {lean}`θ` of the finite ideles trivial on $`K^\times`, read on the idele class
+group $`C_K` through the finite components. -/
 private def ideleClassLift (θ : (FiniteAdeleRing (𝓞 K) K)ˣ →* C)
     (hθ : ∀ x : Kˣ, θ (FiniteAdeleRing.unitEmbedding (𝓞 K) K x) = 1) :
     IdeleClassGroup (𝓞 K) K →* C :=
@@ -58,7 +68,7 @@ private theorem ideleClassLift_mk (θ : (FiniteAdeleRing (𝓞 K) K)ˣ →* C)
     ideleClassLift θ hθ a = θ (IdeleGroup.toFiniteIdele (𝓞 K) K a) :=
   QuotientGroup.lift_mk _ _ _
 
-/-- The lift of `θ` to `C_K` has the same values as `θ`. -/
+/-- The lift of {lean}`θ` to $`C_K` has the same values as {lean}`θ`. -/
 private theorem range_ideleClassLift (θ : (FiniteAdeleRing (𝓞 K) K)ˣ →* C)
     (hθ : ∀ x : Kˣ, θ (FiniteAdeleRing.unitEmbedding (𝓞 K) K x) = 1) :
     (ideleClassLift θ hθ).range = θ.range := by
@@ -71,7 +81,7 @@ private theorem range_ideleClassLift (θ : (FiniteAdeleRing (𝓞 K) K)ˣ →* C
     exact ⟨IdeleGroup.ofFiniteIdele (𝓞 K) K a, by
       rw [ideleClassLift_mk, IdeleGroup.toFiniteIdele_ofFiniteIdele]⟩
 
-/-- If `θ` has open kernel, so does its lift to `C_K`. -/
+/-- If {lean}`θ` has open kernel, so does its lift to $`C_K`. -/
 private theorem isOpen_ker_ideleClassLift {θ : (FiniteAdeleRing (𝓞 K) K)ˣ →* C}
     (hθ : ∀ x : Kˣ, θ (FiniteAdeleRing.unitEmbedding (𝓞 K) K x) = 1)
     (hker : IsOpen (θ.ker : Set (FiniteAdeleRing (𝓞 K) K)ˣ)) :
@@ -85,7 +95,7 @@ private theorem isOpen_ker_ideleClassLift {θ : (FiniteAdeleRing (𝓞 K) K)ˣ �
   rw [← (QuotientGroup.isQuotientMap_mk _).isOpen_preimage, h]
   exact hker.preimage (IdeleGroup.continuous_toFiniteIdele (𝓞 K) K)
 
-/-- If `θ` has open kernel, its lift to `C_K` has kernel of finite index. -/
+/-- If {lean}`θ` has open kernel, its lift to $`C_K` has kernel of finite index. -/
 private theorem finiteIndex_ker_ideleClassLift {θ : (FiniteAdeleRing (𝓞 K) K)ˣ →* C}
     (hθ : ∀ x : Kˣ, θ (FiniteAdeleRing.unitEmbedding (𝓞 K) K x) = 1)
     (hker : IsOpen (θ.ker : Set (FiniteAdeleRing (𝓞 K) K)ˣ)) :
@@ -97,10 +107,11 @@ private theorem finiteIndex_ker_ideleClassLift {θ : (FiniteAdeleRing (𝓞 K) K
   rw [Subgroup.index_ker, range_ideleClassLift, ← Subgroup.index_ker]
   exact Subgroup.FiniteIndex.index_ne_zero
 
-/-- **The existence theorem for characters with open kernel.** A homomorphism `θ` from the finite
-ideles of a number field `K` to a group, with open kernel and trivial on `K^×`, factors through
-the global Artin map `Art_K : 𝔸_{K,f}^× → G_K^ab`: there is a homomorphism `μ` on `G_K^ab` with
-open kernel and `μ ∘ Art_K = θ`. -/
+/-- *The existence theorem for characters with open kernel.* A homomorphism {lean}`θ` from the
+finite ideles of a number field {lean}`K` to a group, with open kernel and trivial on $`K^\times`,
+factors through the global Artin map $`\operatorname{Art}_K : \mathbb{A}_{K,f}^\times \to G_K^{ab}`:
+there is a homomorphism $`\mu` on $`G_K^{ab}` with open kernel and
+$`\mu \circ \operatorname{Art}_K = \theta`. -/
 theorem exists_comp_finiteIdeleArtinMap_eq_of_isOpen_ker (θ : (FiniteAdeleRing (𝓞 K) K)ˣ →* C)
     (hθ : ∀ x : Kˣ, θ (FiniteAdeleRing.unitEmbedding (𝓞 K) K x) = 1)
     (hker : IsOpen (θ.ker : Set (FiniteAdeleRing (𝓞 K) K)ˣ)) :

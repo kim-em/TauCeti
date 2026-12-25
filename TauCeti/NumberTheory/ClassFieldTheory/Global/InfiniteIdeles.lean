@@ -9,45 +9,55 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Global.PlacePermutation.Arch
 public import TauCeti.NumberTheory.ClassFieldTheory.Global.SemilocalUnits
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.InfiniteIdeles
 public import TauCeti.RepresentationTheory.Homological.TateCohomology.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Herbrand quotient of the infinite ideles
 
-Let `L/K` be a cyclic extension of number fields. This file computes the Herbrand quotient of the
-infinite ideles `L_∞ˣ = ∏_w L_wˣ` of `L`, as a representation of `Gal(L/K)`:
+Let $`L/K` be a cyclic extension of number fields. This file computes the Herbrand quotient of the
+infinite ideles $`L_{\infty}^x = \prod_w L_w^x` of $`L`, as a representation of
+$`\operatorname{Gal}(L/K)`:
 
-```text
+```
 h(L_∞ˣ) = ∏_v [L_w : K_v],
 ```
 
-the product running over the infinite places `v` of `K`, with `w` any place of `L` above `v`
-(`herbrandQuotient_infiniteIdelesRep`). A factor is `2` when `v` is real and the places above it
-are complex, and `1` otherwise, so this is the Herbrand quotient of the permutation lattice
-`ℤ[places of L at ∞]` (`herbrandQuotient_infiniteIdelesRep_eq_herbrandQuotient_ofMulAction`).
+the product running over the infinite places $`v` of $`K`, with $`w` any place of $`L` above $`v`
+({forward (full := TauCeti.ClassFieldTheory.herbrandQuotient_infiniteIdelesRep)}`herbrandQuotient_infiniteIdelesRep`).
+A factor is $`2` when $`v` is real and the places above it are complex, and $`1` otherwise, so this
+is the Herbrand quotient of the permutation lattice
+$`\mathbb{Z}[\operatorname{places}(of, L, at, \infty)]`
+({forward (full := TauCeti.ClassFieldTheory.herbrandQuotient_infiniteIdelesRep_eq_herbrandQuotient_ofMulAction)}`herbrandQuotient_infiniteIdelesRep_eq_herbrandQuotient_ofMulAction`).
 
-This is the archimedean factor of the Herbrand quotient of the `S`-ideles
-`I_{L,S} = L_∞ˣ × ∏_{w ∈ S} L_wˣ × ∏_{w ∉ S} 𝒪_wˣ`, which enters the computation
-`h(C_L) = h(I_{L,S}) / h(U_{L,S}) = [L : K]` behind the first fundamental inequality. The
-comparison with the permutation lattice matches the logarithmic computation of the `S`-units,
-which embeds them in the real representation spanned by the same lattice.
+This is the archimedean factor of the Herbrand quotient of the $`S`-ideles
+$`I_{L,S} = L_{\infty}^x \times \prod_{w \in S} L_w^x \times \prod_{w \notin S} \mathcal{O}_w^x`,
+which enters the computation $`h(C_L) = h(I_{L,S}) / h(U_{L,S}) = [L : K]` behind the first
+fundamental inequality. The comparison with the permutation lattice matches the logarithmic
+computation of the $`S`-units, which embeds them in the real representation spanned by the same
+lattice.
 
-The proof decomposes the infinite ideles as the product over `v` of the semi-local units
-`(K_v ⊗[K] L)ˣ` (`TauCeti.GlobalNumberFields.infiniteIdelesPiIso`), takes the Herbrand quotient
-factor by factor (`TauCeti.TateCohomology.herbrandQuotient_pi`), and uses the archimedean local
-computation `TauCeti.ClassFieldTheory.herbrandQuotient_infiniteSemilocalUnitsRep`.
+The proof decomposes the infinite ideles as the product over $`v` of the semi-local units
+$`(K_v \otimes_{K} L)^x` ({name}`TauCeti.GlobalNumberFields.infiniteIdelesPiIso`), takes the
+Herbrand quotient factor by factor ({name}`TauCeti.TateCohomology.herbrandQuotient_pi`), and uses
+the archimedean local computation
+{name}`TauCeti.ClassFieldTheory.herbrandQuotient_infiniteSemilocalUnitsRep`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.herbrandQuotient_infiniteIdelesRep`: `h(L_∞ˣ) = ∏_v [L_w : K_v]`.
-* `TauCeti.ClassFieldTheory.herbrandQuotient_infiniteIdelesRep_eq_herbrandQuotient_ofMulAction`:
-  `h(L_∞ˣ)` is the Herbrand quotient of the permutation lattice on the infinite places of `L`.
-* `TauCeti.ClassFieldTheory.finite_tateCohomology_infiniteIdelesRep`: the Tate cohomology of the
-  infinite ideles is finite in degrees `0` and `-1`.
+* {forward}`TauCeti.ClassFieldTheory.herbrandQuotient_infiniteIdelesRep`:
+  $`h(L_{\infty}^x) = \prod_v [L_w : K_v]`.
+* {forward}`TauCeti.ClassFieldTheory.herbrandQuotient_infiniteIdelesRep_eq_herbrandQuotient_ofMulAction`:
+  $`h(L_{\infty}^x)` is the Herbrand quotient of the permutation lattice on the infinite places of
+  $`L`.
+* {forward}`TauCeti.ClassFieldTheory.finite_tateCohomology_infiniteIdelesRep`: the Tate cohomology
+  of the infinite ideles is finite in degrees $`0` and $`-1`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §2 and the proof of Theorem 4.3.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §2.
+* J. S. Milne, _Class Field Theory_, Chapter VII, §2 and the proof of Theorem 4.3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §2.
 -/
 
 public section
@@ -64,10 +74,10 @@ open GlobalNumberFields
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   [IsGalois K L] [IsCyclic (L ≃ₐ[K] L)]
 
-/-- **The Herbrand quotient of the infinite ideles.** For a cyclic extension `L/K` of number fields,
-the infinite ideles `L_∞ˣ` have Herbrand quotient `∏_v [L_w : K_v]` as a representation of
-`Gal(L/K)`, the product running over the infinite places `v` of `K`. The places `w` above each
-`v` may be chosen arbitrarily. -/
+/-- *The Herbrand quotient of the infinite ideles.* For a cyclic extension $`L/K` of number fields,
+the infinite ideles $`L_{\infty}^x` have Herbrand quotient $`\prod_v [L_w : K_v]` as a
+representation of $`\operatorname{Gal}(L/K)`, the product running over the infinite places $`v` of
+{lean}`K`. The places {lean}`w` above each $`v` may be chosen arbitrarily. -/
 theorem herbrandQuotient_infiniteIdelesRep
     (w : ∀ v : InfinitePlace K, {w : InfinitePlace L // w.LiesOver v}) :
     TateCohomology.herbrandQuotient (infiniteIdelesRep K L) =
@@ -77,10 +87,11 @@ theorem herbrandQuotient_infiniteIdelesRep
       (by simp) (by simp)]
   exact Finset.prod_congr rfl fun v _ ↦ herbrandQuotient_infiniteSemilocalUnitsRep v (w v).val
 
-/-- **The infinite ideles and the archimedean place lattice** have the same Herbrand quotient: for
-a cyclic extension `L/K` of number fields, `h(L_∞ˣ)` is the Herbrand quotient of the permutation
-lattice on the infinite places of `L`, namely `2^r` with `r` the number of infinite places of `K`
-ramified in `L` (`herbrandQuotient_ofMulAction_infinitePlace`). -/
+/-- *The infinite ideles and the archimedean place lattice* have the same Herbrand quotient: for a
+cyclic extension $`L/K` of number fields, $`h(L_{\infty}^x)` is the Herbrand quotient of the
+permutation lattice on the infinite places of {lean}`L`, namely $`2^r` with $`r` the number of
+infinite places of {lean}`K` ramified in {lean}`L`
+({name}`herbrandQuotient_ofMulAction_infinitePlace`). -/
 theorem herbrandQuotient_infiniteIdelesRep_eq_herbrandQuotient_ofMulAction :
     TateCohomology.herbrandQuotient (infiniteIdelesRep K L) =
       TateCohomology.herbrandQuotient (Rep.ofMulAction ℤ (L ≃ₐ[K] L) (InfinitePlace L)) := by
@@ -95,17 +106,17 @@ theorem herbrandQuotient_infiniteIdelesRep_eq_herbrandQuotient_ofMulAction :
   rw [finrank_completion_eq_ite v (hw v).choose]
   split <;> simp
 
-/-- For a cyclic extension `L/K` of number fields, the Herbrand quotient of the infinite ideles
-`L_∞ˣ` is nonzero: it is the power of `2` given by
-`herbrandQuotient_infiniteIdelesRep_eq_herbrandQuotient_ofMulAction`. -/
+/-- For a cyclic extension $`L/K` of number fields, the Herbrand quotient of the infinite ideles
+$`L_{\infty}^x` is nonzero: it is the power of $`2` given by
+{name}`herbrandQuotient_infiniteIdelesRep_eq_herbrandQuotient_ofMulAction`. -/
 theorem herbrandQuotient_infiniteIdelesRep_ne_zero :
     TateCohomology.herbrandQuotient (infiniteIdelesRep K L) ≠ 0 := by
   rw [herbrandQuotient_infiniteIdelesRep_eq_herbrandQuotient_ofMulAction,
     herbrandQuotient_ofMulAction_infinitePlace]
   exact pow_ne_zero _ two_ne_zero
 
-/-- **The Tate cohomology of the infinite ideles is finite** in degrees `0` and `-1`, for a cyclic
-extension `L/K` of number fields. -/
+/-- *The Tate cohomology of the infinite ideles is finite* in degrees $`0` and $`-1`, for a cyclic
+extension $`L/K` of number fields. -/
 theorem finite_tateCohomology_infiniteIdelesRep :
     Finite (tateCohomology (infiniteIdelesRep K L) 0) ∧
       Finite (tateCohomology (infiniteIdelesRep K L) (-1)) :=

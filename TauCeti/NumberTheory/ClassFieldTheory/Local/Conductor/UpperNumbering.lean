@@ -14,36 +14,42 @@ import TauCeti.NumberTheory.LocalField.Herbrand.UpperQuotient
 import TauCeti.NumberTheory.LocalField.Norm.Conductor
 import TauCeti.NumberTheory.LocalField.Norm.Herbrand
 import TauCeti.RingTheory.Norm.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conductor and the upper numbering
 
-Let `M/K` be a finite abelian extension of nonarchimedean local fields with group `G` and upper
-ramification groups `G^v`. For a natural number `v`, the step `U(K,v)` of the unit filtration
-consists of norms from `M` exactly when `G^v = 1`
-(`unitFiltration_le_normGroup_iff_upperRamificationGroup_eq_bot`). Hence the conductor exponent
-`c(M/K)`, the least `n` with `U(K,n) ⊆ N_{M/K}(Mˣ)`, is the least `n` with `G^n = 1`, and for a
-homomorphism `χ` on `G` the conductor exponent of the fixed field of `ker χ` is the Artin conductor
-exponent `f(χ)`, the least `n` with `G^n ⊆ ker χ` (`conductorExponent_fixedField_ker`). This is
-the dictionary between the conductor of a character of `Kˣ` cut out by local class field theory
-and the Artin conductor of the corresponding character of the Galois group. Together with the
+Let $`M/K` be a finite abelian extension of nonarchimedean local fields with group $`G` and upper
+ramification groups $`G^v`. For a natural number $`v`, the step $`U(K,v)` of the unit filtration
+consists of norms from $`M` exactly when $`G^v = 1`
+({forward (full := TauCeti.ClassFieldTheory.unitFiltration_le_normGroup_iff_upperRamificationGroup_eq_bot)}`unitFiltration_le_normGroup_iff_upperRamificationGroup_eq_bot`).
+Hence the conductor exponent $`c(M/K)`, the least $`n` with $`U(K,n) \subseteq N_{M/K}(M^x)`, is the
+least $`n` with $`G^n = 1`, and for a homomorphism $`\chi` on $`G` the conductor exponent of the
+fixed field of $`\ker \chi` is the Artin conductor exponent $`f(\chi)`, the least $`n` with
+$`G^n \subseteq \ker \chi`
+({forward (full := TauCeti.ClassFieldTheory.conductorExponent_fixedField_ker)}`conductorExponent_fixedField_ker`).
+This is the dictionary between the conductor of a character of $`K^x` cut out by local class field
+theory and the Artin conductor of the corresponding character of the Galois group. Together with the
 local conductor–discriminant formula
-`TauCeti.LocalFieldsRamification.finsum_artinConductorExponent_eq_discriminantExponent`, it is the
-local input for expressing a discriminant through the conductors of the cyclic subextensions.
+{name (scope := "TauCeti.NumberTheory.LocalField.Discriminant.Conductor")}`TauCeti.LocalFieldsRamification.finsum_artinConductorExponent_eq_discriminantExponent`,
+it is the local input for expressing a discriminant through the conductors of the cyclic
+subextensions.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.unitFiltration_le_normGroup_iff_upperRamificationGroup_eq_bot`:
-  for `M/K` abelian, `U(K,v) ⊆ N_{M/K}(Mˣ)` exactly when `G^v = 1`.
-* `TauCeti.ClassFieldTheory.conductorExponent_le_iff_upperRamificationGroup_eq_bot`:
-  `c(M/K) ≤ n` exactly when `G^n = 1`.
-* `TauCeti.ClassFieldTheory.conductorExponent_fixedField_ker`: the conductor exponent of the
-  fixed field of `ker χ` is the Artin conductor exponent of `χ`.
+* {forward}`TauCeti.ClassFieldTheory.unitFiltration_le_normGroup_iff_upperRamificationGroup_eq_bot`:
+  for $`M/K` abelian, $`U(K,v) \subseteq N_{M/K}(M^x)` exactly when $`G^v = 1`.
+* {forward}`TauCeti.ClassFieldTheory.conductorExponent_le_iff_upperRamificationGroup_eq_bot`:
+  $`c(M/K) \le n` exactly when $`G^n = 1`.
+* {forward}`TauCeti.ClassFieldTheory.conductorExponent_fixedField_ker`: the conductor exponent of
+  the fixed field of $`\ker \chi` is the Artin conductor exponent of $`\chi`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter V, §6 and Chapter XV, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter V, §6 and Chapter VII, §11.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter V, §6 and Chapter XV, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter V, §6 and Chapter VII, §11.
 -/
 
 public section
@@ -116,9 +122,9 @@ variable (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField M] [Algebra K M] [ValuativeExtension K M] [Module.Finite K M]
   [IsAbelianGalois K M]
 
-/-- **The conductor in the upper numbering.** For a finite abelian extension `M/K` of
-nonarchimedean local fields and a natural number `v`, every element of `U(K,v)` is a norm from
-`M` exactly when the upper ramification group `G^v` of `M/K` is trivial. -/
+/-- *The conductor in the upper numbering.* For a finite abelian extension $`M/K` of nonarchimedean
+local fields and a natural number {lean}`v`, every element of $`U(K,v)` is a norm from {lean}`M`
+exactly when the upper ramification group $`G^v` of $`M/K` is trivial. -/
 theorem unitFiltration_le_normGroup_iff_upperRamificationGroup_eq_bot (v : ℕ) :
     unitFiltration K v ≤ normGroup K M ↔
       upperRamificationGroup K M ⟨v, Nat.cast_mem_ramificationIndexDomain v⟩ = ⊥ := by
@@ -135,18 +141,19 @@ theorem unitFiltration_le_normGroup_iff_upperRamificationGroup_eq_bot (v : ℕ) 
     ← map_autCongr_upperRamificationGroup eM ⟨v, Nat.cast_mem_ramificationIndexDomain v⟩,
     Subgroup.map_eq_bot_iff_of_injective _ (AlgEquiv.autCongr eM).injective]
 
-/-- **The conductor exponent of an abelian extension in the upper numbering**: `c(M/K) ≤ n`
-exactly when the upper ramification group `G^n` of `M/K` is trivial. Thus `c(M/K)` is the least
-natural number `n` with `G^n = 1`. -/
+/-- *The conductor exponent of an abelian extension in the upper numbering*: $`c(M/K) \le n`
+exactly when the upper ramification group $`G^n` of $`M/K` is trivial. Thus $`c(M/K)` is the least
+natural number {lean}`n` with $`G^n = 1`. -/
 theorem conductorExponent_le_iff_upperRamificationGroup_eq_bot {n : ℕ} :
     conductorExponent K M ≤ n ↔
       upperRamificationGroup K M ⟨n, Nat.cast_mem_ramificationIndexDomain n⟩ = ⊥ := by
   rw [conductorExponent_le_iff, unitFiltration_le_normGroup_iff_upperRamificationGroup_eq_bot]
 
-/-- **The conductor of a character is its Artin conductor.** For a finite abelian extension
-`M/K` of nonarchimedean local fields and a homomorphism `χ` on `Gal(M/K)`, the conductor exponent
-of the fixed field of `ker χ` — the least `n` such that `U(K,n)` consists of norms from it — is
-the Artin conductor exponent `f(χ)`, the least `n` with `G^n ⊆ ker χ`. -/
+/-- *The conductor of a character is its Artin conductor.* For a finite abelian extension $`M/K` of
+nonarchimedean local fields and a homomorphism {lean}`χ` on $`\operatorname{Gal}(M/K)`, the
+conductor exponent of the fixed field of $`\ker \chi` — the least $`n` such that $`U(K,n)` consists
+of norms from it — is the Artin conductor exponent $`f(\chi)`, the least $`n` with
+$`G^n \subseteq \ker \chi`. -/
 theorem conductorExponent_fixedField_ker {A : Type*} [MulOneClass A] (χ : Gal(M/K) →* A) :
     conductorExponent K (fixedField χ.ker) = artinConductorExponent K M χ := by
   let _ := finiteIntermediateFieldValuativeRel K M (fixedField χ.ker)

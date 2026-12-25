@@ -8,25 +8,29 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Congr
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Real
 public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brauer invariants at archimedean completions
 
-For an infinite place `w`, `infiniteInvMap w` is the invariant of the cohomological Brauer group
-of Mathlib's completion `w.Completion`. At a real place it sends the unique nonzero class to
-`1/2` in `ℚ/ℤ`; at a complex place the Brauer group vanishes. Its image is consequently the
-two-torsion subgroup at a real place and zero at a complex place.
+For an infinite place $`w`, {forward}`NumberField.InfinitePlace.infiniteInvMap` of $`w` is the
+invariant of the cohomological Brauer group of Mathlib's completion
+{name}`NumberField.InfinitePlace.Completion` of $`w`. At a real place it sends the unique nonzero
+class to $`1/2` in $`\mathbb{Q}/\mathbb{Z}`; at a complex place the Brauer group vanishes. Its image
+is consequently the two-torsion subgroup at a real place and zero at a complex place.
 
 These maps provide the archimedean terms in sums of local Brauer invariants. The real value is
 intrinsic: it depends only on whether the class vanishes, not on an identification of separable
 closures used to transport the real Brauer-group calculation.
-`infiniteInvMap_eq_realInv_comp` makes this independence explicit for every additive
-identification with the real Brauer group.
+{forward (full := TauCeti.ClassFieldTheory.infiniteInvMap_eq_realInv_comp)}`infiniteInvMap_eq_realInv_comp`
+makes this independence explicit for every additive identification with the real Brauer group.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XIII, §1.
-* J. S. Milne, *Class Field Theory*, Chapter VIII, §4.
+* J.-P. Serre, _Local Fields_, Chapter XIII, §1.
+* J. S. Milne, _Class Field Theory_, Chapter VIII, §4.
 -/
 
 public noncomputable section
@@ -46,7 +50,7 @@ def infiniteInvMap (w : InfinitePlace K) : Br w.Completion →+ AddCircle (1 : �
   else 0
 
 /-- At a real place the archimedean invariant is the real invariant transported through
-Mathlib's identification of the completion with `ℝ`. -/
+Mathlib's identification of the completion with $`\mathbb{R}`. -/
 @[simp]
 theorem infiniteInvMap_of_isReal (w : InfinitePlace K) (hw : w.IsReal) :
     infiniteInvMap w =
@@ -66,7 +70,7 @@ theorem brCompletion_eq_zero_of_isComplex (w : InfinitePlace K) (hw : w.IsComple
   exact e.injective (Subsingleton.elim (e x) (e 0))
 
 open scoped Classical in
-/-- The invariant is zero on the zero class and `1/2` on every nonzero class: at a real place by
+/-- The invariant is zero on the zero class and $`1/2` on every nonzero class: at a real place by
 the real Brauer group, at a complex place because the Brauer group is trivial. -/
 theorem infiniteInvMap_apply_eq_ite (w : InfinitePlace K) (x : Br w.Completion) :
     infiniteInvMap w x = if x = 0 then 0 else ((1 / 2 : ℚ) : AddCircle (1 : ℚ)) := by
@@ -97,7 +101,8 @@ theorem infiniteInvMap_eq_zero_of_isComplex (w : InfinitePlace K) (hw : w.IsComp
     (x : Br w.Completion) : infiniteInvMap w x = 0 := by
   rw [infiniteInvMap_of_isComplex w hw, AddMonoidHom.zero_apply]
 
-/-- At a real place the image of the invariant is precisely the two-torsion of `ℚ/ℤ`. -/
+/-- At a real place the image of the invariant is precisely the two-torsion of
+$`\mathbb{Q}/\mathbb{Z}`. -/
 theorem range_infiniteInvMap_of_isReal (w : InfinitePlace K) (hw : w.IsReal) :
     Set.range (infiniteInvMap w) =
       (AddSubgroup.torsionBy (AddCircle (1 : ℚ)) (2 : ℤ) : Set (AddCircle (1 : ℚ))) := by
@@ -127,7 +132,7 @@ theorem infiniteInvMap_eq_zero_iff (w : InfinitePlace K) (x : Br w.Completion) :
     infiniteInvMap w x = 0 ↔ x = 0 :=
   map_eq_zero_iff _ (infiniteInvMap_injective w)
 
-/-- At every real place there is a Brauer class with invariant `1/2`. -/
+/-- At every real place there is a Brauer class with invariant $`1/2`. -/
 theorem exists_infiniteInvMap_eq_half_of_isReal (w : InfinitePlace K) (hw : w.IsReal) :
     ∃ x : Br w.Completion, infiniteInvMap w x = ((1 / 2 : ℚ) : AddCircle (1 : ℚ)) := by
   obtain ⟨x, hx⟩ := (brCongr (Completion.ringEquivRealOfIsReal hw)).surjective

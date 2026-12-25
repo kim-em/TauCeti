@@ -21,99 +21,119 @@ import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Basic
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Conjugation
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idele classes with prescribed local invariants
 
-Let `K` be a number field. This file proves the cyclotomic input to the global invariant map: every
-finite Galois layer `L/F` of the idele formation of `K` has a refinement `L'/F` carrying a class of
-`H²(Gal(L'/F), I_{L'})` whose local invariants sum to `1 / [L : F]`
-(`exists_refinement_ideleSumLocalInv_eq`).
+Let $`K` be a number field. This file proves the cyclotomic input to the global invariant map: every
+finite Galois layer $`L/F` of the idele formation of $`K` has a refinement $`L'/F` carrying a class
+of $`H^2(\operatorname{Gal}(L'/F), I_{L'})` whose local invariants sum to $`1 / [L : F]`
+({forward (full := TauCeti.ClassFieldTheory.exists_refinement_ideleSumLocalInv_eq)}`exists_refinement_ideleSumLocalInv_eq`).
 
-The class is first built over `G_K` (`AddCircle.exists_sumLocalInv_ideleLocalization_eq`). Fix a
-finite place `v` of `K` whose residue field has `q` elements, and `n ≥ 1`. The class of `q` in
-`(ℤ / (q ^ n - 1))ˣ` has order `n`, so some character `ψ` of this group sends it to `1 / n`. Let `χ`
-be `ψ` of the action of `G_K` on a primitive `(q ^ n - 1)`-th root of unity `ζ`: a character of
-the cyclotomic extension `K(ζ)/K`. Let `a` be the idele with a uniformizer `π` of `K_v` at `v` and
-`1` elsewhere. The carry class `a ∪ δχ` of `χ` and `a` localizes at every place to the carry class
-of the restricted character and of the component of `a` there
-(`ideleBrLocalization_characterCarryCocycle`). Away from `v` that component is `1`, so the
-localization vanishes. At `v`, the root of unity `ζ` generates the unramified extension of degree
-`n` of `K_v`, whose arithmetic Frobenius raises `ζ` to the `q`-th power, so the local invariant is
-`v(π) · χ(Frob_v) = 1 / n` (`invMap_ideleBrLocalization_characterCarryCocycle`).
+The class is first built over $`G_K` ({forward}`AddCircle.exists_sumLocalInv_ideleLocalization_eq`).
+Fix a finite place $`v` of $`K` whose residue field has $`q` elements, and $`n \ge 1`. The class of
+$`q` in $`(\mathbb{Z} / (q^n - 1))^x` has order $`n`, so some character $`\psi` of this group sends
+it to $`1 / n`. Let $`\chi` be $`\psi` of the action of $`G_K` on a primitive $`(q^n - 1)`-th root
+of unity $`\zeta`: a character of the cyclotomic extension $`K(\zeta)/K`. Let $`a` be the idele with
+a uniformizer $`\pi` of $`K_v` at $`v` and $`1` elsewhere. The carry class $`a \cup \delta\chi` of
+$`\chi` and $`a` localizes at every place to the carry class of the restricted character and of the
+component of $`a` there
+({name (full := TauCeti.ClassFieldTheory.ideleBrLocalization_characterCarryCocycle)}`ideleBrLocalization_characterCarryCocycle`).
+Away from $`v` that component is $`1`, so the localization vanishes. At $`v`, the root of unity
+$`\zeta` generates the unramified extension of degree $`n` of $`K_v`, whose arithmetic Frobenius
+raises $`\zeta` to the $`q`-th power, so the local invariant is
+$`v(\pi) \cdot \chi(\operatorname{Frob}_v) = 1 / n`
+({name (full := TauCeti.ClassFieldTheory.invMap_ideleBrLocalization_characterCarryCocycle)}`invMap_ideleBrLocalization_characterCarryCocycle`).
 
-The integer multiples of these classes realize every family of local Brauer classes supported at
-one finite place. At a real place `w`, the carry class of the idele with component `-1` at `w` and
-`1` elsewhere, and of a character `ψ` of the action of `G_K` on a primitive fourth root of unity
-with `ψ (-1) = 1 / 2`, has invariant `1 / 2` at `w` and vanishes elsewhere: the archimedean Artin
-symbol of `-1` is complex conjugation (`infiniteArtinAt_rootsOfUnity_of_isReal`), which inverts the
-root of unity. Every family of local Brauer classes is therefore the family of localizations of a
-class of `H²(G_K, I_{Kˢ})` (`ideleLocalization_surjective`).
+The integer multiples of these classes realize every family of local Brauer classes supported at one
+finite place. At a real place $`w`, the carry class of the idele with component $`-1` at $`w` and
+$`1` elsewhere, and of a character $`\psi` of the action of $`G_K` on a primitive fourth root of
+unity with $`\psi (-1) = 1 / 2`, has invariant $`1 / 2` at $`w` and vanishes elsewhere: the
+archimedean Artin symbol of $`-1` is complex conjugation
+({name (full := TauCeti.ClassFieldTheory.infiniteArtinAt_rootsOfUnity_of_isReal)}`infiniteArtinAt_rootsOfUnity_of_isReal`),
+which inverts the root of unity. Every family of local Brauer classes is therefore the family of
+localizations of a class of $`H^2(G_K, I_{K^s})`
+({forward (full := TauCeti.ClassFieldTheory.ideleLocalization_surjective)}`ideleLocalization_surjective`).
 
-To reach a layer `V ◁ U` of `G_K`, take `n = [L : F] · [G_K : U]`. The restriction of the class to
-`U` is inflated from a refinement `V' ◁ U` of the layer (`NormalLayer.exists_explicitInfl2_eq`).
-Corestricting back to `G_K` multiplies by the index
-(`exists_refinement_ideleLayerCorInfl_eq_index_nsmul`), which turns the sum `1 / n` into
-`1 / [L : F]`.
+To reach a layer $`V \triangleleft U` of $`G_K`, take $`n = [L : F] \cdot [G_K : U]`. The
+restriction of the class to $`U` is inflated from a refinement $`V' \triangleleft U` of the layer
+({name (full := TauCeti.ClassFieldTheory.NormalLayer.exists_explicitInfl2_eq)}`NormalLayer.exists_explicitInfl2_eq`).
+Corestricting back to $`G_K` multiplies by the index
+({forward (full := TauCeti.ClassFieldTheory.exists_refinement_ideleLayerCorInfl_eq_index_nsmul)}`exists_refinement_ideleLayerCorInfl_eq_index_nsmul`),
+which turns the sum $`1 / n` into $`1 / [L : F]`.
 
-Over `G_K` itself, every value of a character on a decomposition group is the sum of the local
-invariants of a carry class. Let `χ` be a character of `G_K` with open kernel, `v` a finite place
-and `g ∈ G_{K_v}`, read in `G_K` along an embedding `τ : Kˢ → K_vˢ`. The Artin symbols are dense
-in `G_{K_v}^ab`, so some `b ∈ K_vˣ` has `χ(Art_v b) = χ(τ_* g)`, and the carry class of `χ` and of
-the idele concentrated at `v` with component `b` has sum of local invariants `χ(τ_* g)`
-(`exists_sumLocalInv_ideleLocalization_characterCarryCocycle_eq`).
+Over $`G_K` itself, every value of a character on a decomposition group is the sum of the local
+invariants of a carry class. Let $`\chi` be a character of $`G_K` with open kernel, $`v` a finite
+place and $`g \in G_{K_v}`, read in $`G_K` along an embedding $`\tau : K^s \to K_v^s`. The Artin
+symbols are dense in $`G_{K_v}^{\mathrm{ab}}`, so some $`b \in K_v^x` has
+$`\chi(\operatorname{Art}_v(b)) = \chi(\tau_*(g))`, and the carry class of $`\chi` and of the idele
+concentrated at $`v` with component $`b` has sum of local invariants $`\chi(\tau_*(g))`
+({forward (full := TauCeti.ClassFieldTheory.exists_sumLocalInv_ideleLocalization_characterCarryCocycle_eq)}`exists_sumLocalInv_ideleLocalization_characterCarryCocycle_eq`).
 
-On every layer `V ◁ U` the class can be found on the layer itself, not only on a refinement. Let
-`F` be the fixed field of `U`, `χ` a character of `U ⧸ V`, and `g ∈ G_{K_v}` with `τ_* g ∈ U`. On
-`F`, the embedding `τ` extends an embedding `τ'` of the completion `F_w` at a place `w` above `v`
-(`TauCeti.exists_algHom_adicCompletion_eq`). The subgroup `H = τ_*⁻¹(U)` of `G_{K_v}` contains the
-subgroup fixing `τ'(F_w)`, so by local class field theory for the open subgroup `H`
-(`exists_subgroupInvMap_characterCarryCocycle_eq`) some `b ∈ F_wˣ` has
-`inv_H (τ' b ∪ δχ) = χ(τ_* g)`. Let `a` be the idele of `F` concentrated at `w` with component
-`b`, an idele of `Kˢ` fixed by `U`. The class `a ∪ δχ` of the layer is inflated to the carry class
-of `χ` and `a` over `U` (`NormalLayer.explicitInfl2_artinCharacterCup`), and its local invariants
-are computed by the Mackey formula for the corestriction from `U` to `G_K`
-(`invMap_ideleBrLocalization_explicitCor2`): every place other than `v` sees only coordinates of
-`a` equal to `1`, and at `v` the conjugates `τ ∘ s` of `τ` outside the double coset
-`τ_*(G_{K_v}) · 1 · U` read places of `F` other than `w`. The only surviving term is the
-localization along `τ`, the local carry class `τ' b ∪ δχ`, so the sum of the local invariants of
-`a ∪ δχ` is `χ(τ_* g)` (`exists_ideleSumLocalInv_eq_apply_absoluteGaloisGroupMap`). If the Galois
-group `U ⧸ V` is cyclic of order `n` and the decomposition subgroup `H` maps onto it, a character
-sending the image of a generator to `1 / n` gives a class of the layer with sum of local
-invariants `1 / n` (`exists_ideleSumLocalInv_eq_one_div_degree_of_isCyclic`). This is the class of
-invariant `1 / n` that `NormalLayer.map_eq_zero_of_natCard_H2_dvd_degree` takes as input. Every
-layer of prime degree has such a place
-(`NormalLayer.exists_surjective_absoluteGaloisGroupMap_of_degree_prime`), so it carries a class of
-invariant `1 / [U : V]` (`exists_ideleSumLocalInv_eq_one_div_degree_of_prime`).
+On every layer $`V \triangleleft U` the class can be found on the layer itself, not only on a
+refinement. Let $`F` be the fixed field of $`U`, $`\chi` a character of $`U / V`, and
+$`g \in G_{K_v}` with $`\tau_*(g) \in U`. On $`F`, the embedding $`\tau` extends an embedding
+$`\tau'` of the completion $`F_w` at a place $`w` above $`v`
+({name}`TauCeti.exists_algHom_adicCompletion_eq`). The subgroup $`H = \tau_*^{-1}(U)` of $`G_{K_v}`
+contains the subgroup fixing $`\tau'(F_w)`, so by local class field theory for the open subgroup
+$`H`
+({name (full := TauCeti.ClassFieldTheory.exists_subgroupInvMap_characterCarryCocycle_eq)}`exists_subgroupInvMap_characterCarryCocycle_eq`)
+some $`b \in F_w^x` has $`\operatorname{inv}_H(\tau'(b) \cup \delta\chi) = \chi(\tau_*(g))`. Let
+$`a` be the idele of $`F` concentrated at $`w` with component $`b`, an idele of $`K^s` fixed by
+$`U`. The class $`a \cup \delta\chi` of the layer is inflated to the carry class of $`\chi` and $`a`
+over $`U`
+({name (full := TauCeti.ClassFieldTheory.NormalLayer.explicitInfl2_artinCharacterCup)}`NormalLayer.explicitInfl2_artinCharacterCup`),
+and its local invariants are computed by the Mackey formula for the corestriction from $`U` to
+$`G_K`
+({name (full := TauCeti.ClassFieldTheory.invMap_ideleBrLocalization_explicitCor2)}`invMap_ideleBrLocalization_explicitCor2`):
+every place other than $`v` sees only coordinates of $`a` equal to $`1`, and at $`v` the conjugates
+$`\tau \circ s` of $`\tau` outside the double coset $`\tau_*(G_{K_v}) \cdot 1 \cdot U` read places
+of $`F` other than $`w`. The only surviving term is the localization along $`\tau`, the local carry
+class $`\tau'(b) \cup \delta\chi`, so the sum of the local invariants of $`a \cup \delta\chi` is
+$`\chi(\tau_*(g))`
+({forward (full := TauCeti.ClassFieldTheory.exists_ideleSumLocalInv_eq_apply_absoluteGaloisGroupMap)}`exists_ideleSumLocalInv_eq_apply_absoluteGaloisGroupMap`).
+If the Galois group $`U / V` is cyclic of order $`n` and the decomposition subgroup $`H` maps onto
+it, a character sending the image of a generator to $`1 / n` gives a class of the layer with sum of
+local invariants $`1 / n`
+({forward (full := TauCeti.ClassFieldTheory.exists_ideleSumLocalInv_eq_one_div_degree_of_isCyclic)}`exists_ideleSumLocalInv_eq_one_div_degree_of_isCyclic`).
+This is the class of invariant $`1 / n` that
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Formation.InvariantKernel")}`TauCeti.ClassFieldTheory.NormalLayer.map_eq_zero_of_natCard_H2_dvd_degree`
+takes as input. Every layer of prime degree has such a place
+({name (full := TauCeti.ClassFieldTheory.NormalLayer.exists_surjective_absoluteGaloisGroupMap_of_degree_prime)}`NormalLayer.exists_surjective_absoluteGaloisGroupMap_of_degree_prime`),
+so it carries a class of invariant $`1 / [U : V]`
+({forward (full := TauCeti.ClassFieldTheory.exists_ideleSumLocalInv_eq_one_div_degree_of_prime)}`exists_ideleSumLocalInv_eq_one_div_degree_of_prime`).
 
 ## Main results
 
-* `AddCircle.exists_sumLocalInv_ideleLocalization_eq`: every element of `ℚ/ℤ` is the
-  sum of the local invariants of a class of `H²(G_K, I_{Kˢ})`.
-* `TauCeti.ClassFieldTheory.ideleLocalization_surjective`: every family of local Brauer classes is
-  the family of localizations of a class of `H²(G_K, I_{Kˢ})`.
-* `TauCeti.ClassFieldTheory.exists_refinement_ideleLayerCorInfl_eq_index_nsmul`: `[G_K : U]`
-  times every class of `H²(G_K, I_{Kˢ})` is the class over `G_K` of an idele-layer class of a
-  refinement of a given layer over `U`.
-* `TauCeti.ClassFieldTheory.exists_refinement_ideleSumLocalInv_eq`: every layer has a refinement
-  carrying an idele-layer class whose local invariants sum to `1 / [L : F]`.
-* `TauCeti.ClassFieldTheory.exists_sumLocalInv_ideleLocalization_characterCarryCocycle_eq`: every
-  value of a character of `G_K` on a decomposition group is the sum of the local invariants of one
-  of its carry classes.
-* `TauCeti.ClassFieldTheory.exists_ideleSumLocalInv_eq_apply_absoluteGaloisGroupMap`: on every
-  layer `V ◁ U`, every value of a character of `U ⧸ V` on the image of a decomposition subgroup is
-  the sum of the local invariants of a class of the layer.
-* `TauCeti.ClassFieldTheory.exists_ideleSumLocalInv_eq_one_div_degree_of_isCyclic`: a cyclic layer
-  `V ◁ U` onto whose Galois group some decomposition subgroup maps carries a class whose local
-  invariants sum to `1 / [U : V]`.
-* `TauCeti.ClassFieldTheory.exists_ideleSumLocalInv_eq_one_div_degree_of_prime`: every layer
-  `V ◁ U` of prime degree carries such a class.
+* {forward}`AddCircle.exists_sumLocalInv_ideleLocalization_eq`: every element of
+  $`\mathbb{Q}/\mathbb{Z}` is the sum of the local invariants of a class of $`H^2(G_K, I_{K^s})`.
+* {forward}`TauCeti.ClassFieldTheory.ideleLocalization_surjective`: every family of local Brauer
+  classes is the family of localizations of a class of $`H^2(G_K, I_{K^s})`.
+* {forward}`TauCeti.ClassFieldTheory.exists_refinement_ideleLayerCorInfl_eq_index_nsmul`:
+  $`[G_K : U]` times every class of $`H^2(G_K, I_{K^s})` is the class over $`G_K` of an idele-layer
+  class of a refinement of a given layer over $`U`.
+* {forward}`TauCeti.ClassFieldTheory.exists_refinement_ideleSumLocalInv_eq`: every layer has a
+  refinement carrying an idele-layer class whose local invariants sum to $`1 / [L : F]`.
+* {forward}`TauCeti.ClassFieldTheory.exists_sumLocalInv_ideleLocalization_characterCarryCocycle_eq`:
+  every value of a character of $`G_K` on a decomposition group is the sum of the local invariants
+  of one of its carry classes.
+* {forward}`TauCeti.ClassFieldTheory.exists_ideleSumLocalInv_eq_apply_absoluteGaloisGroupMap`: on
+  every layer $`V \triangleleft U`, every value of a character of $`U / V` on the image of a
+  decomposition subgroup is the sum of the local invariants of a class of the layer.
+* {forward}`TauCeti.ClassFieldTheory.exists_ideleSumLocalInv_eq_one_div_degree_of_isCyclic`: a
+  cyclic layer $`V \triangleleft U` onto whose Galois group some decomposition subgroup maps carries
+  a class whose local invariants sum to $`1 / [U : V]`.
+* {forward}`TauCeti.ClassFieldTheory.exists_ideleSumLocalInv_eq_one_div_degree_of_prime`: every
+  layer $`V \triangleleft U` of prime degree carries such a class.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, Lemma 7.3, and Chapter VIII, §4.
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Chapter VII, §11.
+* J. S. Milne, _Class Field Theory_, Chapter VII, Lemma 7.3, and Chapter VIII, §4.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich (eds.),
+  _Algebraic Number Theory_, Chapter VII, §11.
 -/
 
 public section
@@ -130,35 +150,37 @@ variable {K : Type} [Field K] [NumberField K]
 
 local notation "Ω" => FiniteGaloisIntermediateField K (SeparableClosure K)
 
-/-- An idele of a finite Galois subextension `E` with `E = K` is a `G_K`-invariant idele of
-`Kˢ`. -/
+/-- An idele of a finite Galois subextension {lean}`E` with $`E = K` is a $`G_K`-invariant idele of
+$`K^s`. -/
 private def baseIdele {E : Ω} (hE : E.toIntermediateField = ⊥) (a : IdeleGroup (𝓞 E) E) :
     H0 (AbsoluteGaloisGroup K) (IdeleCoeff K) :=
   ⟨ideleCoeffOf K E (.ofMul a), (FixedPoints.mem_addSubgroup _ _ _).2 fun g ↦
     smul_ideleCoeffOf_of_mem_fixingSubgroup
       (by rw [hE, IntermediateField.fixingSubgroup_bot]; trivial) a⟩
 
-/-- The idele of `E` concentrated at a place `w` above `v`, with component `π ∈ K_v` there. -/
+/-- The idele of {lean}`E` concentrated at a place {lean}`w` above {lean}`v`, with component
+$`\pi \in K_v` there. -/
 private def placeIdele {E : Ω} {v : HeightOneSpectrum (𝓞 K)} (w : HeightOneSpectrum (𝓞 E))
     [w.asIdeal.LiesOver v.asIdeal] (π : (v.adicCompletion K)ˣ) : IdeleGroup (𝓞 E) E :=
   IdeleGroup.ofAdicCompletion _ _ w
     (Units.map (algebraMap (v.adicCompletion K) (w.adicCompletion E)) π)
 
-/-- The idele concentrated at `w` has component `π` at `w`. -/
+/-- The idele concentrated at {lean}`w` has component {lean}`π` at {lean}`w`. -/
 private theorem ideleFiniteCoord_placeIdele_self {E : Ω} {v : HeightOneSpectrum (𝓞 K)}
     (w : HeightOneSpectrum (𝓞 E)) [w.asIdeal.LiesOver v.asIdeal] (π : (v.adicCompletion K)ˣ) :
     w.ideleFiniteCoord (placeIdele w π) =
       Units.map (algebraMap (v.adicCompletion K) (w.adicCompletion E)) π :=
   HeightOneSpectrum.ideleFiniteCoord_ofAdicCompletion_self w _
 
-/-- The idele concentrated at `w` has component `1` away from `w`. -/
+/-- The idele concentrated at {lean}`w` has component $`1` away from {lean}`w`. -/
 private theorem ideleFiniteCoord_placeIdele_of_ne {E : Ω} {v : HeightOneSpectrum (𝓞 K)}
     {w' w : HeightOneSpectrum (𝓞 E)} [w.asIdeal.LiesOver v.asIdeal] (h : w' ≠ w)
     (π : (v.adicCompletion K)ˣ) :
     w'.ideleFiniteCoord (placeIdele w π) = 1 :=
   HeightOneSpectrum.ideleFiniteCoord_ofAdicCompletion_of_ne w' h _
 
-/-- At `v`, the coordinate of the idele concentrated above `v` with component `π` is `π`. -/
+/-- At {lean}`v`, the coordinate of the idele concentrated above {lean}`v` with component {lean}`π`
+is {lean}`π`. -/
 private theorem exists_ideleCoeffComponent_placeIdele {E : Ω} {v : HeightOneSpectrum (𝓞 K)}
     (w : HeightOneSpectrum (𝓞 E)) [w.asIdeal.LiesOver v.asIdeal] (π : (v.adicCompletion K)ˣ) :
     ∃ τ : SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K),
@@ -175,7 +197,7 @@ private theorem exists_ideleCoeffComponent_placeIdele {E : Ω} {v : HeightOneSpe
       (Units.ext ((τ'.commutes (π : v.adicCompletion K)).trans
         (congrArg Units.val (toMul_coe_baseUnitsEquivInvariants _ (.ofMul π))).symm))))⟩
 
-/-- Away from `v`, the coordinates of the idele concentrated above `v` vanish. -/
+/-- Away from {lean}`v`, the coordinates of the idele concentrated above {lean}`v` vanish. -/
 private theorem exists_ideleCoeffComponent_placeIdele_eq_zero {E : Ω}
     {v : HeightOneSpectrum (𝓞 K)} (w : HeightOneSpectrum (𝓞 E)) [w.asIdeal.LiesOver v.asIdeal]
     (π : (v.adicCompletion K)ˣ) {v' : HeightOneSpectrum (𝓞 K)} (hv : v' ≠ v) :
@@ -205,9 +227,9 @@ private theorem ideleCoeffInfiniteComponent_placeIdele {E : Ω} {v : HeightOneSp
   refine Additive.toMul.injective (Units.ext (hc.trans ?_))
   simp only [h1, map_one, toMul_zero, Units.val_one]
 
-/-- **A carry class of an idele concentrated at a finite place is supported there**: for an idele
-of `E = K` concentrated at a place `w` above `v`, the localizations of the carry class `a ∪ δχ`
-vanish away from `v`. -/
+/-- *A carry class of an idele concentrated at a finite place is supported there*: for an idele of
+$`E = K` concentrated at a place {lean}`w` above {lean}`v`, the localizations of the carry class
+$`a \cup \delta\chi` vanish away from {lean}`v`. -/
 private theorem ideleLocalization_characterCarryCocycle_placeIdele {E : Ω}
     [DecidableEq (HeightOneSpectrum (𝓞 K))]
     (hE : E.toIntermediateField = ⊥) {v : HeightOneSpectrum (𝓞 K)} (w : HeightOneSpectrum (𝓞 E))
@@ -230,8 +252,8 @@ private theorem ideleLocalization_characterCarryCocycle_placeIdele {E : Ω}
         (IsSepClosed.lift : SeparableClosure K →ₐ[K] SeparableClosure u.Completion) χ hχ _
         (ideleCoeffInfiniteComponent_placeIdele w π _))
 
-/-- The local invariants of a carry class of an idele concentrated at a finite place `v` sum to
-its invariant at `v`. -/
+/-- The local invariants of a carry class of an idele concentrated at a finite place {lean}`v` sum
+to its invariant at {lean}`v`. -/
 private theorem sumLocalInv_ideleLocalization_characterCarryCocycle_placeIdele {E : Ω}
     (hE : E.toIntermediateField = ⊥) {v : HeightOneSpectrum (𝓞 K)} (w : HeightOneSpectrum (𝓞 E))
     [w.asIdeal.LiesOver v.asIdeal] (π : (v.adicCompletion K)ˣ)
@@ -245,11 +267,12 @@ private theorem sumLocalInv_ideleLocalization_characterCarryCocycle_placeIdele {
   conv_lhs => rw [ideleLocalization_characterCarryCocycle_placeIdele hE w π χ hχ]
   exact sumLocalInv_single K v _
 
-/-- **The cyclotomic character at an unramified extension of `K_v`.** Let `ζ ∈ Kˢ` be a primitive
-`(q ^ n - 1)`-th root of unity, `q` the residue cardinality of `K_v`, and `E / K_v` a finite
-unramified Galois extension containing the unramified extension of degree `n`. Then the character
-`ψ ∘ autToPow ζ` of `G_K`, restricted along `τ : Kˢ → K_vˢ`, factors through `Gal(E/K_v)` by a
-character taking arithmetic Frobenius to `ψ (q)`. -/
+/-- *The cyclotomic character at an unramified extension of $`K_v`.* Let $`\zeta \in K^s` be a
+primitive $`(q^n - 1)`-th root of unity, $`q` the residue cardinality of $`K_v`, and $`E / K_v` a
+finite unramified Galois extension containing the unramified extension of degree {lean}`n`. Then the
+character $`\psi \circ \operatorname{autToPow}(\zeta)` of $`G_K`, restricted along
+$`\tau : K^s \to K_v^s`, factors through $`\operatorname{Gal}(E/K_v)` by a character taking
+arithmetic Frobenius to $`\psi (q)`. -/
 private theorem exists_comp_absoluteGaloisGroupMap_eq_comp_restrictNormalHom
     {v : HeightOneSpectrum (𝓞 K)} {n : ℕ} (hn : n ≠ 0)
     (τ : SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K))
@@ -304,9 +327,10 @@ private theorem exists_comp_absoluteGaloisGroupMap_eq_comp_restrictNormalHom
     exact Units.ext
       ((hζv.coe_autToPow_eq_natCast_iff.2 hf).trans (ZMod.coe_unitOfCoprime _ _).symm)
 
-/-- **A class of `H²(G_K, I_{Kˢ})` localizing to the invariant `1 / n` at `v` and to `0` at every
-other place**: the carry class of a cyclotomic character and of an idele of `K` concentrated at
-`v`, read in the ideles of a finite Galois subextension `E` equal to `K`. -/
+/-- *A class of $`H^2(G_K, I_{K^s})` localizing to the invariant $`1 / n` at {lean}`v` and to $`0`
+at every other place*: the carry class of a cyclotomic character and of an idele of {lean}`K`
+concentrated at {lean}`v`, read in the ideles of a finite Galois subextension {lean}`E` equal to
+{lean}`K`. -/
 private theorem exists_ideleLocalization_eq_sumLocalInvSection_one_div_aux {E : Ω}
     [DecidableEq (HeightOneSpectrum (𝓞 K))]
     (hE : E.toIntermediateField = ⊥) (v : HeightOneSpectrum (𝓞 K)) {n : ℕ} (hn : n ≠ 0) :
@@ -353,7 +377,7 @@ private theorem exists_ideleLocalization_eq_sumLocalInvSection_one_div_aux {E : 
   refine ⟨x, (ideleLocalization_characterCarryCocycle_placeIdele hE w π χ hχ).trans ?_⟩
   rw [sumLocalInvSection_apply, ideleLocalization_fst_apply, ← hx, AddEquiv.symm_apply_apply]
 
-/-- **A class of `H²(G_K, I_{Kˢ})` with any prescribed localization at one finite place** and
+/-- *A class of $`H^2(G_K, I_{K^s})` with any prescribed localization at one finite place* and
 trivial localizations at the other places. -/
 private theorem exists_ideleLocalization_eq_sumLocalInvSection
     [DecidableEq (HeightOneSpectrum (𝓞 K))] (v : HeightOneSpectrum (𝓞 K))
@@ -368,7 +392,7 @@ private theorem exists_ideleLocalization_eq_sumLocalInvSection
     hn.ne'
   exact ⟨k • x, by rw [map_zsmul, hx, map_zsmul]⟩
 
-/-- **A class of `H²(G_K, I_{Kˢ})` with any prescribed sum of local invariants.** -/
+/-- *A class of $`H^2(G_K, I_{K^s})` with any prescribed sum of local invariants.* -/
 theorem _root_.AddCircle.exists_sumLocalInv_ideleLocalization_eq (r : AddCircle (1 : ℚ)) :
     ∃ x : H2 (AbsoluteGaloisGroup K) (IdeleCoeff K), sumLocalInv K (ideleLocalization K x) = r := by
   classical
@@ -377,10 +401,10 @@ theorem _root_.AddCircle.exists_sumLocalInv_ideleLocalization_eq (r : AddCircle 
   exact ⟨x, by rw [hx, sumLocalInv_sumLocalInvSection]⟩
 
 variable (K) in
-/-- **Classes over `G_K` come from refinements of a layer, up to the index of its ground.** For a
-layer `V ◁ U` of the idele formation and a class `x ∈ H²(G_K, I_{Kˢ})`, the restriction of `x` to
-`U` is inflated from a refinement `V' ◁ U` of the layer, and corestricting it back to `G_K` gives
-`[G_K : U] • x`. -/
+/-- *Classes over $`G_K` come from refinements of a layer, up to the index of its ground.* For a
+layer $`V \triangleleft U` of the idele formation and a class $`x \in H^2(G_K, I_{K^s})`, the
+restriction of {lean}`x` to $`U` is inflated from a refinement $`V' \triangleleft U` of the layer,
+and corestricting it back to $`G_K` gives $`[G_K : U] \cdot x`. -/
 theorem exists_refinement_ideleLayerCorInfl_eq_index_nsmul (L : NormalLayer (AbsoluteGaloisGroup K))
     (x : H2 (AbsoluteGaloisGroup K) (IdeleCoeff K)) :
     ∃ (L' : NormalLayer (AbsoluteGaloisGroup K)) (_ : LayerRefinement L L')
@@ -397,8 +421,8 @@ theorem exists_refinement_ideleLayerCorInfl_eq_index_nsmul (L : NormalLayer (Abs
     L.ground.isOpen L'.ground.isOpen _).trans ?_
   exact explicitCor2_comp_res2 _ _ _ _ x
 
-/-- **The cyclotomic input**: every layer `L/F` of the idele formation has a refinement carrying an
-idele-layer class whose local invariants sum to `1 / [L : F]`. -/
+/-- *The cyclotomic input*: every layer $`L/F` of the idele formation has a refinement carrying an
+idele-layer class whose local invariants sum to $`1 / [L : F]`. -/
 theorem exists_refinement_ideleSumLocalInv_eq (L : NormalLayer (AbsoluteGaloisGroup K)) :
     ∃ (L' : NormalLayer (AbsoluteGaloisGroup K)) (_ : LayerRefinement L L')
       (y : L'.H (ideleFormation K) 2),
@@ -416,11 +440,12 @@ theorem exists_refinement_ideleSumLocalInv_eq (L : NormalLayer (AbsoluteGaloisGr
 
 /-! ### Invariants prescribed on a decomposition group -/
 
-/-- **A value of a character on a decomposition group is a value on a local Artin symbol.** For a
-character `χ` of `G_K` with open kernel, an embedding `τ : Kˢ → K_vˢ` and `g ∈ G_{K_v}`, some
-`b ∈ K_vˣ` has a representative `σ` of its Artin symbol with `χ(τ_* σ) = χ(τ_* g)`: the Artin
-symbols are dense in `G_{K_v}^ab`, and the classes of the elements on which `χ ∘ τ_*` takes the
-value `χ(τ_* g)` form a nonempty open subset. -/
+/-- *A value of a character on a decomposition group is a value on a local Artin symbol.* For a
+character {lean}`χ` of $`G_K` with open kernel, an embedding $`\tau : K^s \to K_v^s` and
+$`g \in G_{K_v}`, some $`b \in K_v^x` has a representative $`\sigma` of its Artin symbol with
+$`\chi(\tau_*(\sigma)) = \chi(\tau_*(g))`: the Artin symbols are dense in $`G_{K_v}^{\mathrm{ab}}`,
+and the classes of the elements on which $`\chi \circ \tau_*` takes the value $`\chi(\tau_*(g))`
+form a nonempty open subset. -/
 private theorem exists_mk_eq_artinMap_and_apply_eq {v : HeightOneSpectrum (𝓞 K)}
     (χ : Additive (AbsoluteGaloisGroup K) →+ AddCircle (1 : ℚ))
     (hχ : IsOpen (χ.ker : Set (Additive (AbsoluteGaloisGroup K))))
@@ -452,8 +477,8 @@ private theorem exists_mk_eq_artinMap_and_apply_eq {v : HeightOneSpectrum (𝓞 
     (QuotientGroup.isOpenMap_coe _ hS) ⟨_, Set.mem_image_of_mem _ hg⟩
   exact ⟨b, σ, hσ, hσS⟩
 
-/-- **A carry class with sum of local invariants a value of its character on a decomposition
-group**, read in the ideles of a finite Galois subextension `E` equal to `K`. -/
+/-- *A carry class with sum of local invariants a value of its character on a decomposition
+group*, read in the ideles of a finite Galois subextension {lean}`E` equal to {lean}`K`. -/
 private theorem exists_sumLocalInv_ideleLocalization_characterCarryCocycle_eq_aux {E : Ω}
     (hE : E.toIntermediateField = ⊥) {v : HeightOneSpectrum (𝓞 K)}
     (χ : Additive (AbsoluteGaloisGroup K) →+ AddCircle (1 : ℚ))
@@ -480,11 +505,11 @@ private theorem exists_sumLocalInv_ideleLocalization_characterCarryCocycle_eq_au
     ← hχσ]
   exact χ.map_ofMul_absoluteGaloisGroupMap_eq τ τ₁ _
 
-/-- **Every value of a character on a decomposition group is the sum of the local invariants of
-one of its carry classes.** Let `χ` be a character of `G_K` with open kernel, `v` a finite place
-of `K`, `τ : Kˢ → K_vˢ` an embedding of separable closures and `g ∈ G_{K_v}`. Then for some
-invariant idele `a`, concentrated at `v`, the local invariants of the carry class `a ∪ δχ` sum to
-`χ(τ_* g)`. -/
+/-- *Every value of a character on a decomposition group is the sum of the local invariants of one
+of its carry classes.* Let {lean}`χ` be a character of $`G_K` with open kernel, {lean}`v` a finite
+place of {lean}`K`, $`\tau : K^s \to K_v^s` an embedding of separable closures and $`g \in G_{K_v}`.
+Then for some invariant idele $`a`, concentrated at {lean}`v`, the local invariants of the carry
+class $`a \cup \delta\chi` sum to $`\chi(\tau_*(g))`. -/
 theorem exists_sumLocalInv_ideleLocalization_characterCarryCocycle_eq
     {v : HeightOneSpectrum (𝓞 K)} (χ : Additive (AbsoluteGaloisGroup K) →+ AddCircle (1 : ℚ))
     (hχ : IsOpen (χ.ker : Set (Additive (AbsoluteGaloisGroup K))))
@@ -502,8 +527,8 @@ section Concentrated
 variable {F : IntermediateField K (SeparableClosure K)} [NumberField F]
   (w : HeightOneSpectrum (𝓞 F)) (b : (w.adicCompletion F)ˣ)
 
-/-- The coordinate along `τ₁` of the idele of `F` concentrated at `w` vanishes if `τ₁` reads
-another place `w'` of `F`. -/
+/-- The coordinate along {lean}`τ₁` of the idele of {lean}`F` concentrated at {lean}`w` vanishes if
+{lean}`τ₁` reads another place {lean}`w'` of {lean}`F`. -/
 private theorem ideleCoeffComponent_ofAdicCompletion_of_ne {v' : HeightOneSpectrum (𝓞 K)}
     {w' : HeightOneSpectrum (𝓞 F)} [w'.asIdeal.LiesOver v'.asIdeal]
     (τ'₁ : w'.adicCompletion F →ₐ[v'.adicCompletion K] SeparableClosure (v'.adicCompletion K))
@@ -517,8 +542,8 @@ private theorem ideleCoeffComponent_ofAdicCompletion_of_ne {v' : HeightOneSpectr
   rw [HeightOneSpectrum.ideleFiniteCoord_ofAdicCompletion_of_ne w' hw, map_one]
   rfl
 
-/-- The coordinate along `τ₁` of the idele of `F` concentrated at `w` vanishes unless `τ₁`
-extends, on `F`, an embedding of the completion `F_w`. -/
+/-- The coordinate along {lean}`τ₁` of the idele of {lean}`F` concentrated at {lean}`w` vanishes
+unless {lean}`τ₁` extends, on {lean}`F`, an embedding of the completion $`F_w`. -/
 private theorem ideleCoeffComponent_ofAdicCompletion_eq_zero {v' : HeightOneSpectrum (𝓞 K)}
     (τ₁ : SeparableClosure K →ₐ[K] SeparableClosure (v'.adicCompletion K))
     (h : ∀ [w.asIdeal.LiesOver v'.asIdeal]
@@ -533,8 +558,9 @@ private theorem ideleCoeffComponent_ofAdicCompletion_eq_zero {v' : HeightOneSpec
     exact absurd hτ₁ (h τ'₁)
   · exact ideleCoeffComponent_ofAdicCompletion_of_ne w b τ'₁ τ₁ hτ₁ hw
 
-/-- The coordinate along `τ` of the idele of `F` concentrated at `w` is its component there, if `τ`
-extends on `F` an embedding `τ'` of the completion `F_w`. -/
+/-- The coordinate along {lean}`τ` of the idele of {lean}`F` concentrated at {lean}`w` is its
+component there, if {lean}`τ` extends on {lean}`F` an embedding {lean}`τ'` of the completion $`F_w`.
+-/
 private theorem ideleCoeffComponent_ofAdicCompletion_self {v : HeightOneSpectrum (𝓞 K)}
     [w.asIdeal.LiesOver v.asIdeal]
     (τ' : w.adicCompletion F →ₐ[v.adicCompletion K] SeparableClosure (v.adicCompletion K))
@@ -550,7 +576,7 @@ private theorem ideleCoeffComponent_ofAdicCompletion_self {v : HeightOneSpectrum
   rw [HeightOneSpectrum.ideleFiniteCoord_ofAdicCompletion_self]
   rfl
 
-/-- At the infinite places, the coordinates of an idele of `F` concentrated at a finite place
+/-- At the infinite places, the coordinates of an idele of {lean}`F` concentrated at a finite place
 vanish. -/
 private theorem ideleCoeffInfiniteComponent_ofAdicCompletion {u : InfinitePlace K}
     (τ₁ : SeparableClosure K →ₐ[K] SeparableClosure u.Completion) :
@@ -563,10 +589,10 @@ private theorem ideleCoeffInfiniteComponent_ofAdicCompletion {u : InfinitePlace 
     ((toMul_ideleCoeffInfiniteComponent_ideleCoeffOfIntermediateField τ₁ F _).trans ?_))
   simp only [h1, map_one, toMul_zero, Units.val_one]
 
-/-- **Embeddings through one place of `F` lie in one double coset.** If `τ` and `τ ∘ s` both
-extend, on `F`, embeddings of the same completion `F_w`, then `s` lies in the double coset
-`φ_τ(G_{K_v}) · 1 · G_F`: the two embeddings of `F_w` differ by some `g ∈ G_{K_v}`, and `s` agrees
-with `φ_τ(g)` on `F`. -/
+/-- *Embeddings through one place of {lean}`F` lie in one double coset.* If {lean}`τ` and
+$`\tau \circ s` both extend, on {lean}`F`, embeddings of the same completion $`F_w`, then {lean}`s`
+lies in the double coset $`\varphi_{\tau}(G_{K_v}) \cdot 1 \cdot G_F`: the two embeddings of $`F_w`
+differ by some $`g \in G_{K_v}`, and {lean}`s` agrees with $`\varphi_{\tau}(g)` on {lean}`F`. -/
 private theorem doubleCoset_mk_eq_mk_one {v : HeightOneSpectrum (𝓞 K)}
     [w.asIdeal.LiesOver v.asIdeal]
     (τ' τ'₁ : w.adicCompletion F →ₐ[v.adicCompletion K] SeparableClosure (v.adicCompletion K))
@@ -596,10 +622,11 @@ private theorem doubleCoset_mk_eq_mk_one {v : HeightOneSpectrum (𝓞 K)}
   rw [eq_comm, DoubleCoset.eq]
   exact ⟨_, ⟨g₀, rfl⟩, _, hmem, by rw [mul_one]; exact (mul_inv_cancel_left _ _).symm⟩
 
-/-- **An invariant of a decomposition subgroup is a unit of the completion.** If `τ` extends, on
-`F`, an embedding `τ'` of `F_w`, an invariant `c` of the open subgroup `φ_τ⁻¹(G_F)` of `G_{K_v}` in
-`(K_vˢ)ˣ` is the image under `τ'` of a unit of `F_w`: that subgroup contains the subgroup fixing
-`τ'(F_w)`, whose fixed field is `τ'(F_w)`. -/
+/-- *An invariant of a decomposition subgroup is a unit of the completion.* If {lean}`τ` extends, on
+{lean}`F`, an embedding {lean}`τ'` of $`F_w`, an invariant {lean}`c` of the open subgroup
+$`\varphi_{\tau}^{-1}(G_F)` of $`G_{K_v}` in $`(K_v^s)^x` is the image under {lean}`τ'` of a unit of
+$`F_w`: that subgroup contains the subgroup fixing $`\tau'(F_w)`, whose fixed field is
+$`\tau'(F_w)`. -/
 private theorem exists_coe_eq_ofMul_units_map {U : Subgroup (AbsoluteGaloisGroup K)}
     (hF : U = F.fixingSubgroup) {v : HeightOneSpectrum (𝓞 K)} [w.asIdeal.LiesOver v.asIdeal]
     (τ' : w.adicCompletion F →ₐ[v.adicCompletion K] SeparableClosure (v.adicCompletion K))
@@ -642,7 +669,7 @@ variable (U : Subgroup (AbsoluteGaloisGroup K)) [U.FiniteIndex]
   (χ : Additive U →+ AddCircle (1 : ℚ)) (hχ : IsOpen (χ.ker : Set (Additive U)))
   (a : H0 U (IdeleCoeff K))
 
-/-- The corestriction to `G_K` of the carry class of an invariant idele of `U` has zero
+/-- The corestriction to $`G_K` of the carry class of an invariant idele of {lean}`U` has zero
 localization at a finite place where all the coordinates of the idele vanish. -/
 private theorem ideleBrLocalization_explicitCor2_characterCarryCocycle_eq_zero
     {v : HeightOneSpectrum (𝓞 K)}
@@ -657,7 +684,7 @@ private theorem ideleBrLocalization_explicitCor2_characterCarryCocycle_eq_zero
   refine Finset.sum_eq_zero fun D _ ↦ ?_
   rw [explicitMap2_characterCarryCocycle_eq_zero _ _ _ _ χ hχ a (ha _), map_zero, map_zero]
 
-/-- The corestriction to `G_K` of the carry class of an invariant idele of `U` has zero
+/-- The corestriction to $`G_K` of the carry class of an invariant idele of {lean}`U` has zero
 localization at an infinite place where all the coordinates of the idele vanish. -/
 private theorem ideleInfiniteBrLocalization_explicitCor2_characterCarryCocycle_eq_zero
     {w : InfinitePlace K}
@@ -672,7 +699,8 @@ private theorem ideleInfiniteBrLocalization_explicitCor2_characterCarryCocycle_e
     explicitMap2_characterCarryCocycle_eq_zero _ _ _ _ χ hχ a (ha _), map_zero,
     Finset.sum_const_zero]
 
-/-- The invariant of the localization of a carry class along `τ₁` only depends on `τ₁`. -/
+/-- The invariant of the localization of a carry class along {lean}`τ₁` only depends on {lean}`τ₁`.
+-/
 private theorem subgroupInvMap_explicitMap2_characterCarryCocycle_congr
     {v : HeightOneSpectrum (𝓞 K)}
     {τ₁ τ : SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K)} (h : τ₁ = τ) :
@@ -695,10 +723,11 @@ private theorem subgroupInvMap_explicitMap2_characterCarryCocycle_congr
   subst h
   rfl
 
-/-- **A carry class supported on one double coset.** If the coordinates of an invariant idele `a`
-of `U` vanish along every conjugate `τ ∘ s` of `τ` with `s` outside the double coset
-`φ_τ(G_{K_v}) · 1 · U`, then the invariant at `v` of the corestriction of `a ∪ δχ` is the invariant
-of its localization along `τ`, the only surviving term of the Mackey formula. -/
+/-- *A carry class supported on one double coset.* If the coordinates of an invariant idele
+{lean}`a` of {lean}`U` vanish along every conjugate $`\tau \circ s` of {lean}`τ` with $`s` outside
+the double coset $`\varphi_{\tau}(G_{K_v}) \cdot 1 \cdot U`, then the invariant at {lean}`v` of the
+corestriction of $`a \cup \delta\chi` is the invariant of its localization along {lean}`τ`, the only
+surviving term of the Mackey formula. -/
 private theorem invMap_ideleBrLocalization_explicitCor2_characterCarryCocycle
     {v : HeightOneSpectrum (𝓞 K)}
     (τ : SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K))
@@ -747,11 +776,12 @@ end Corestricted
 
 /-! ### Invariants prescribed on a decomposition group -/
 
-/-- **The sum of the local invariants of a carry class supported on one double coset.** Let `y` be
-a class of a layer `V ◁ U` whose inflation to `U` is the carry class of `χ` and of an invariant
-idele `a` whose coordinates vanish at the infinite places, at the finite places other than `v`,
-and at `v` along every conjugate `τ ∘ s` of `τ` with `s` outside `φ_τ(G_{K_v}) · 1 · U`. Then the
-sum of the local invariants of `y` is the invariant of the localization of `a ∪ δχ` along `τ`. -/
+/-- *The sum of the local invariants of a carry class supported on one double coset.* Let {lean}`y`
+be a class of a layer $`V \triangleleft U` whose inflation to $`U` is the carry class of {lean}`χ`
+and of an invariant idele {lean}`a` whose coordinates vanish at the infinite places, at the finite
+places other than {lean}`v`, and at {lean}`v` along every conjugate $`\tau \circ s` of {lean}`τ`
+with $`s` outside $`\varphi_{\tau}(G_{K_v}) \cdot 1 \cdot U`. Then the sum of the local invariants
+of {lean}`y` is the invariant of the localization of $`a \cup \delta\chi` along {lean}`τ`. -/
 private theorem ideleSumLocalInv_eq_subgroupInvMap_of_explicitInfl2_eq
     (L : NormalLayer (AbsoluteGaloisGroup K))
     (χ : Additive L.ground.toSubgroup →+ AddCircle (1 : ℚ))
@@ -801,11 +831,12 @@ private theorem ideleSumLocalInv_eq_subgroupInvMap_of_explicitInfl2_eq
   exact hsum.trans (h2.trans
     (invMap_ideleBrLocalization_explicitCor2_characterCarryCocycle _ _ _ _ a τ hv))
 
-/-- **The carry class of an idele of `F` concentrated at one place.** Let `F` be the fixed field of
-the ground `U` of a layer, `w` a place of `F` above `v`, and `τ` an embedding extending, on `F`,
-an embedding `τ'` of `F_w`. For the idele `a` of `F` concentrated at `w` with component `b`, the
-sum of the local invariants of a class of the layer inflating to `a ∪ δχ` is the invariant of the
-localization of `a ∪ δχ` along `τ`. -/
+/-- *The carry class of an idele of {lean}`F` concentrated at one place.* Let {lean}`F` be the fixed
+field of the ground $`U` of a layer, {lean}`w` a place of {lean}`F` above {lean}`v`, and {lean}`τ`
+an embedding extending, on {lean}`F`, an embedding {lean}`τ'` of $`F_w`. For the idele {lean}`a` of
+{lean}`F` concentrated at {lean}`w` with component {lean}`b`, the sum of the local invariants of a
+class of the layer inflating to $`a \cup \delta\chi` is the invariant of the localization of
+$`a \cup \delta\chi` along {lean}`τ`. -/
 private theorem ideleSumLocalInv_eq_subgroupInvMap_of_ofAdicCompletion
     (L : NormalLayer (AbsoluteGaloisGroup K))
     (χ : Additive L.ground.toSubgroup →+ AddCircle (1 : ℚ))
@@ -848,11 +879,12 @@ private theorem ideleSumLocalInv_eq_subgroupInvMap_of_ofAdicCompletion
     rw [hF]
     exact doubleCoset_mk_eq_mk_one w τ' τ'₁ τ hτ s hτ'₁
 
-/-- **A layer class with the invariant of a local carry class.** With `F`, `w`, `τ'` and `τ` as
-above, let `χ'` be a character of the abelianized Galois group of the layer, read on `U` as `χ`,
-and `c` an invariant of `H = φ_τ⁻¹(U)` which is the image under `τ'` of a unit `b` of `F_w`. Then
-the class `a ∪ δχ'` of the layer, for the idele `a` of `F` concentrated at `w` with component `b`,
-has sum of local invariants `inv_H (c ∪ δχ)`. -/
+/-- *A layer class with the invariant of a local carry class.* With {lean}`F`, {lean}`w`, {lean}`τ'`
+and {lean}`τ` as above, let {lean}`χ'` be a character of the abelianized Galois group of the layer,
+read on $`U` as {lean}`χ`, and {lean}`c` an invariant of $`H = \varphi_{\tau}^{-1}(U)` which is the
+image under {lean}`τ'` of a unit {lean}`b` of $`F_w`. Then the class $`a \cup \delta\chi'` of the
+layer, for the idele $`a` of {lean}`F` concentrated at {lean}`w` with component {lean}`b`, has sum
+of local invariants $`\operatorname{inv}_H(c \cup \delta\chi)`. -/
 private theorem exists_ideleSumLocalInv_eq_subgroupInvMap
     (L : NormalLayer (AbsoluteGaloisGroup K))
     (χ' : Additive (Group.Abelianization L.Gal) →+ AddCircle (1 : ℚ))
@@ -916,8 +948,9 @@ private theorem exists_ideleSumLocalInv_eq_subgroupInvMap
     rfl _ hy).trans ((congrArg _ (explicitMap2_characterCarryCocycle _ _ _ _ _ _ _)).trans
       (congrArg _ (congrArg _ (congrArg _ hc))))⟩
 
-/-- The value of a character of `U` at an element of a decomposition subgroup `φ_τ⁻¹(U)` is the
-sum of the local invariants of a class of the layer, for `F`, `w`, `τ'` and `τ` as above. -/
+/-- The value of a character of $`U` at an element of a decomposition subgroup
+$`\varphi_{\tau}^{-1}(U)` is the sum of the local invariants of a class of the layer, for {lean}`F`,
+{lean}`w`, {lean}`τ'` and {lean}`τ` as above. -/
 private theorem exists_ideleSumLocalInv_eq_apply_of_fixingSubgroup
     (L : NormalLayer (AbsoluteGaloisGroup K))
     (χ' : Additive (Group.Abelianization L.Gal) →+ AddCircle (1 : ℚ))
@@ -955,11 +988,12 @@ private theorem exists_ideleSumLocalInv_eq_apply_of_fixingSubgroup
   exact ⟨y, hy.trans (hc.trans (congrArg χ (congrArg Additive.ofMul
     (Subtype.ext (ContinuousMonoidHom.subgroupComap_apply_coe _ _ _)))))⟩
 
-/-- **Every layer carries a class whose invariant is any value of a character on a decomposition
-group.** Let `χ'` be a character of the abelianized Galois group `U ⧸ V` of a layer `V ◁ U` of the
-idele formation, `v` a finite place of `K`, `τ : Kˢ → K_vˢ` an embedding of separable closures and
-`g ∈ G_{K_v}` whose image `φ_τ(g)` in `G_K` lies in `U`. Then some class of the layer has local
-invariants summing to `χ'` of the image of `φ_τ(g)` in `U ⧸ V`. -/
+/-- *Every layer carries a class whose invariant is any value of a character on a decomposition
+group.* Let {lean}`χ'` be a character of the abelianized Galois group $`U / V` of a layer
+$`V \triangleleft U` of the idele formation, {lean}`v` a finite place of {lean}`K`,
+$`\tau : K^s \to K_v^s` an embedding of separable closures and $`g \in G_{K_v}` whose image
+$`\varphi_{\tau}(g)` in $`G_K` lies in $`U`. Then some class of the layer has local invariants
+summing to {lean}`χ'` of the image of $`\varphi_{\tau}(g)` in $`U / V`. -/
 theorem exists_ideleSumLocalInv_eq_apply_absoluteGaloisGroupMap
     (L : NormalLayer (AbsoluteGaloisGroup K))
     (χ' : Additive (Group.Abelianization L.Gal) →+ AddCircle (1 : ℚ))
@@ -995,11 +1029,11 @@ theorem exists_ideleSumLocalInv_eq_apply_absoluteGaloisGroupMap
     g hg
   exact ⟨y, hy.trans (hχχ' _)⟩
 
-/-- **A cyclic layer with a place of full local degree carries a class of invariant
-`1 / [L : F]`.** If the Galois group `U ⧸ V` of a layer `V ◁ U` of the idele formation is cyclic
-and the decomposition subgroup `φ_τ⁻¹(U)` at a finite place `v`, read along an embedding
-`τ : Kˢ → K_vˢ`, maps onto `U ⧸ V`, then some class of the layer has local invariants summing to
-`1 / [U : V]`. -/
+/-- *A cyclic layer with a place of full local degree carries a class of invariant $`1 / [L : F]`.*
+If the Galois group $`U / V` of a layer $`V \triangleleft U` of the idele formation is cyclic and
+the decomposition subgroup $`\varphi_{\tau}^{-1}(U)` at a finite place {lean}`v`, read along an
+embedding $`\tau : K^s \to K_v^s`, maps onto $`U / V`, then some class of the layer has local
+invariants summing to $`1 / [U : V]`. -/
 theorem exists_ideleSumLocalInv_eq_one_div_degree_of_isCyclic
     (L : NormalLayer (AbsoluteGaloisGroup K)) [IsCyclic L.Gal] {v : HeightOneSpectrum (𝓞 K)}
     (τ : SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K))
@@ -1028,9 +1062,9 @@ theorem exists_ideleSumLocalInv_eq_one_div_degree_of_isCyclic
   -- not rewrite the goal, which is stated for the bundled homomorphism; it applies by `exact`.
   exact hχ'.trans (by rw [addOrderOf_ofMul_eq_orderOf, hof])
 
-/-- **A prime-degree layer carries a class of invariant `1 / [U : V]`.** A layer `V ◁ U` of prime
-degree has a finite place whose decomposition map onto `U ⧸ V` is surjective, and its Galois group
-is cyclic, so the prescribed-invariant construction applies at that place. -/
+/-- *A prime-degree layer carries a class of invariant $`1 / [U : V]`.* A layer $`V \triangleleft U`
+of prime degree has a finite place whose decomposition map onto $`U / V` is surjective, and its
+Galois group is cyclic, so the prescribed-invariant construction applies at that place. -/
 theorem exists_ideleSumLocalInv_eq_one_div_degree_of_prime
     (L : NormalLayer (AbsoluteGaloisGroup K)) (hL : L.degree.Prime) :
     ∃ y : L.H (ideleFormation K) 2,
@@ -1042,17 +1076,18 @@ theorem exists_ideleSumLocalInv_eq_one_div_degree_of_prime
 /-! ### Classes with prescribed localizations
 
 Every family of local Brauer classes is the family of localizations of a class of
-`H²(G_K, I_{Kˢ})`. By additivity it suffices to treat a family supported at one place. At a finite
-place this is the class of invariant `1 / n` built above, and its integer multiples. At a real
-place `w`, take the carry class of the idele concentrated at `w` with component `-1` and of a
-character `ψ` of the action of `G_K` on a primitive fourth root of unity `ζ` with `ψ (-1) = 1 / 2`.
-The Artin symbol of `-1 ∈ K_w = ℝ` is complex conjugation, which inverts `ζ`, so this class has
-invariant `ψ (-1) = 1 / 2` at `w` and vanishes at every other place. -/
+$`H^2(G_K, I_{K^s})`. By additivity it suffices to treat a family supported at one place. At a
+finite place this is the class of invariant $`1 / n` built above, and its integer multiples. At a
+real place $`w`, take the carry class of the idele concentrated at $`w` with component $`-1` and of
+a character $`\psi` of the action of $`G_K` on a primitive fourth root of unity $`\zeta` with
+$`\psi (-1) = 1 / 2`. The Artin symbol of $`-1 \in K_w = \mathbb{R}` is complex conjugation, which
+inverts $`\zeta`, so this class has invariant $`\psi (-1) = 1 / 2` at $`w` and vanishes at every
+other place. -/
 
 omit [NumberField K] in
-/-- **At a real place, the Artin symbol of `-1` inverts the fourth roots of unity**: if `σ`
-represents the archimedean Artin symbol of `-1 ∈ K_wˣ`, its image in `G_K` along `τ : Kˢ → K_wˢ`
-acts on a primitive fourth root of unity of `Kˢ` by the exponent `-1`. -/
+/-- *At a real place, the Artin symbol of $`-1` inverts the fourth roots of unity*: if {lean}`σ`
+represents the archimedean Artin symbol of $`-1 \in K_w^x`, its image in $`G_K` along
+$`\tau : K^s \to K_w^s` acts on a primitive fourth root of unity of $`K^s` by the exponent $`-1`. -/
 private theorem autToPow_absoluteGaloisGroupMap_of_isReal {w : InfinitePlace K} (hw : w.IsReal)
     {ζ : SeparableClosure K} (hζ : IsPrimitiveRoot ζ 4)
     (τ : SeparableClosure K →ₐ[K] SeparableClosure w.Completion)
@@ -1079,10 +1114,10 @@ private theorem autToPow_absoluteGaloisGroupMap_of_isReal {w : InfinitePlace K} 
   refine Units.ext ((hζ.coe_autToPow_eq_natCast_iff.2 hg).trans ?_)
   decide
 
-/-- **A class of `H²(G_K, I_{Kˢ})` localizing to the nonzero class at a real place `w` and to `0`
-at every other place**: the carry class of a character detecting complex conjugation on the
-fourth roots of unity and of the idele concentrated at `w` with component `-1`, read in the ideles
-of a finite Galois subextension `E` equal to `K`. -/
+/-- *A class of $`H^2(G_K, I_{K^s})` localizing to the nonzero class at a real place {lean}`w` and
+to $`0` at every other place*: the carry class of a character detecting complex conjugation on the
+fourth roots of unity and of the idele concentrated at {lean}`w` with component $`-1`, read in the
+ideles of a finite Galois subextension {lean}`E` equal to {lean}`K`. -/
 private theorem exists_ideleLocalization_eq_pi_single_aux {E : Ω}
     (hE : E.toIntermediateField = ⊥) {w : InfinitePlace K} (hw : w.IsReal) :
     ∃ x : H2 (AbsoluteGaloisGroup K) (IdeleCoeff K),
@@ -1145,7 +1180,7 @@ private theorem exists_ideleLocalization_eq_pi_single_aux {E : Ω}
       autToPow_absoluteGaloisGroupMap_of_isReal hw hζ τ σ hσ, hψ, hneg]
     norm_num
 
-/-- **A class of `H²(G_K, I_{Kˢ})` with any prescribed localization at one infinite place** and
+/-- *A class of $`H^2(G_K, I_{K^s})` with any prescribed localization at one infinite place* and
 trivial localizations at the other places. -/
 private theorem exists_ideleLocalization_eq_pi_single [DecidableEq (InfinitePlace K)]
     (w : InfinitePlace K) (b : Br w.Completion) :
@@ -1169,8 +1204,8 @@ private theorem exists_ideleLocalization_eq_pi_single [DecidableEq (InfinitePlac
   · rw [Pi.single_eq_of_ne hu, hinf u hu]
 
 variable (K) in
-/-- **Every family of local Brauer classes is the localization of an idele class**: the
-localization map `H²(G_K, I_{Kˢ}) → ⨁_v Br K_v` is surjective. -/
+/-- *Every family of local Brauer classes is the localization of an idele class*: the
+localization map $`H^2(G_K, I_{K^s}) \to \bigoplus_v \operatorname{Br} K_v` is surjective. -/
 theorem ideleLocalization_surjective : Function.Surjective (ideleLocalization K) := by
   classical
   rintro ⟨y₁, y₂⟩

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Restriction
 import TauCeti.RepresentationTheory.Homological.TateCohomology.Restriction.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of trivial coefficients in a tower
@@ -22,20 +25,23 @@ for integral coefficients.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.LayerRestriction.trivialTateRes_trans`: trivial-coefficient Tate
-  restriction is functorial along a tower of restrictions, in every integer degree.
+* {forward}`TauCeti.ClassFieldTheory.LayerRestriction.trivialTateRes_trans`: trivial-coefficient
+  Tate restriction is functorial along a tower of restrictions, in every integer degree.
 
 ## Implementation notes
 
 The case split by degree follows the corestriction counterpart
-`LayerRestriction.trivialTateCor_trans` in `Formation/Tate/TrivialCorestrictionTrans.lean`. Below
-degree minus one the argument follows `tateRes_negSucc_succ_trans` in
-`Formation/Tate/Restriction.lean`, the same step with formation coefficients.
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.TrivialCorestrictionTrans")}`LayerRestriction.trivialTateCor_trans`
+in
+{module -checked}`TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.TrivialCorestrictionTrans`.
+Below degree minus one the argument follows the private negative-degree transitivity step for
+restriction in {module}`TauCeti.NumberTheory.ClassFieldTheory.Formation.Tate.Restriction`, the
+same step with formation coefficients.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §§2–4.
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §§2–4.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9.
 -/
 
 public noncomputable section
@@ -118,12 +124,13 @@ private theorem trivialTateRes_natCast_trans (T : LayerRestriction a b) (T' : La
     trivialCohomologyRes_trans T T']
   exact (trivialTateRes_comp_isoGroupCohomology_hom_eq_trivialCohomologyRes_assoc T' n _).symm
 
-/-- **Trivial-coefficient Tate restriction is functorial along a tower of restrictions**, in every
-integer degree. For fields `F ⊆ E ⊆ E' ⊆ K`, with `T'` restricting `K/F` to `K/E` and `T`
-restricting `K/E` to `K/E'`, restricting Tate cohomology with trivial integral coefficients
-directly from `K/F` to `K/E'` agrees with restricting from `K/F` to `K/E` and then to `K/E'`.
+/-- *Trivial-coefficient Tate restriction is functorial along a tower of restrictions*, in every
+integer degree. For fields $`F \subseteq E \subseteq E' \subseteq K`, with {lean}`T'` restricting
+$`K/F` to $`K/E` and {lean}`T` restricting $`K/E` to $`K/E'`, restricting Tate cohomology with
+trivial integral coefficients directly from $`K/F` to $`K/E'` agrees with restricting from $`K/F` to
+$`K/E` and then to $`K/E'`.
 
-This is the trivial-coefficient counterpart of `tateRes_trans_eq_comp`. -/
+This is the trivial-coefficient counterpart of {name}`tateRes_trans_eq_comp`. -/
 -- Not `@[simp]`: `LayerRestriction` is a `Prop`, so the left-hand side does not mention `T`, `T'`
 -- or the middle layer, and `simp` could never instantiate them.
 @[reassoc]

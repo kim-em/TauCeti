@@ -13,23 +13,25 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Local.EulerCharacteristic.Mo
 
 import TauCeti.GroupTheory.OrderOfElement.Cauchy
 
+set_option doc.verso true
+
 /-!
 # Tate's local Euler characteristic formula
 
-For a finite smooth discrete Galois module over a finite compatible extension `F` of `ℚ_p`,
-Tate's formula identifies the local Euler characteristic with the normalized absolute value
-of the coefficient order. Its cardinality form is
-`#H¹ = #H⁰ · #H² · p ^ ([F : ℚ_p] v_p(#A))`; for `𝔽_p` coefficients this becomes
-`dim H¹ = dim H⁰ + dim H² + [F : ℚ_p] dim A`.
+For a finite smooth discrete Galois module over a finite compatible extension $`F` of
+$`\mathbb{Q}_p`, Tate's formula identifies the local Euler characteristic with the normalized
+absolute value of the coefficient order. Its cardinality form is
+$`\#H^1 = \#H^0 \cdot \#H^2 \cdot p^{[F : \mathbb{Q}_p] v_p(\#A)}`; for $`\mathbb{F}_p` coefficients
+this becomes $`\dim H^1 = \dim H^0 + \dim H^2 + [F : \mathbb{Q}_p] \dim A`.
 
 The formula follows by dévissage to prime coefficients and modular Artin induction, followed
 by Shapiro's lemma and the formula for a quotient of order prime to the coefficient prime.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, second edition,
   (7.3.1)–(7.3.4).
-* J. S. Milne, *Arithmetic Duality Theorems*, second edition, I, Theorem 2.8.
+* J. S. Milne, _Arithmetic Duality Theorems_, second edition, I, Theorem 2.8.
 -/
 
 public noncomputable section
@@ -42,7 +44,7 @@ variable (p : ℕ) [Fact p.Prime]
   (F : Type) [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F] [FinitePadicExtension F p]
 
-/-- **Tate's local Euler characteristic formula.** The Euler characteristic of a finite smooth
+/-- *Tate's local Euler characteristic formula.* The Euler characteristic of a finite smooth
 discrete Galois module equals the normalized absolute value of its order. -/
 theorem localEulerCharacteristic_eq_localCardNorm (n : ℕ) [NeZero n]
     (A : GalRep n F) [Finite A.V] [Fact (IsSmoothDiscrete (ZMod n) A)] :
@@ -95,8 +97,8 @@ theorem localEulerCharacteristic_eq_localCardNorm (n : ℕ) [NeZero n]
       (hE.trans ((localCardNorm_galRepOfQuotient_ind σ ℓ hσ D' p).symm.trans
         (localCardNorm_congr p e).symm)))
 
-/-- **Cardinality form of Tate's local Euler characteristic formula.** For a finite smooth
-discrete module, `#H¹ = #H⁰ · #H² · p ^ ([F : ℚ_p] v_p(#A))`. -/
+/-- *Cardinality form of Tate's local Euler characteristic formula.* For a finite smooth
+discrete module, $`\#H^1 = \#H^0 \cdot \#H^2 \cdot p^{[F : \mathbb{Q}_p] v_p(\#A)}`. -/
 theorem eulerCharacteristic_mixed (n : ℕ) (hn : n ≠ 0)
     (A : GalRep n F) (hA : Finite A.V) [Fact (IsSmoothDiscrete (ZMod n) A)] :
     Nat.card (continuousCohomology 1 A) =
@@ -107,9 +109,9 @@ theorem eulerCharacteristic_mixed (n : ℕ) (hn : n ≠ 0)
   exact natCard_continuousCohomology_one_eq_mul_of_localEulerCharacteristic_eq_localCardNorm
     p n A (localEulerCharacteristic_eq_localCardNorm p F n A)
 
-/-- **Tate's local Euler characteristic formula for explicit cohomology.** For a finite
-discrete `G_F`-module `M` over a finite compatible extension of `ℚ_p`,
-`#H¹ = #H⁰ · #H² · p ^ ([F : ℚ_p] v_p(#M))`. -/
+/-- *Tate's local Euler characteristic formula for explicit cohomology.* For a finite
+discrete $`G_F`-module {lean}`M` over a finite compatible extension of $`\mathbb{Q}_p`,
+$`\#H^1 = \#H^0 \cdot \#H^2 \cdot p^{[F : \mathbb{Q}_p] v_p(\#M)}`. -/
 theorem natCard_H1_eq_mul (M : Type) [AddCommGroup M] [TopologicalSpace M]
     [DiscreteTopology M] [DistribMulAction (AbsoluteGaloisGroup F) M]
     [ContinuousSMul (AbsoluteGaloisGroup F) M] [Finite M] :
@@ -138,9 +140,9 @@ section ExplicitPrimeToP
 
 open ContCohomology
 
-/-- **Prime-to-`p` local Euler characteristic on explicit cohomology (by order).** For any finite
-discrete `G_K`-module `M` over a finite extension `K` of `ℚ_p` with `p ∤ #M`,
-`#H¹(G_K, M) = #H⁰(G_K, M) · #H²(G_K, M)`. -/
+/-- *Prime-to-{lean}`p` local Euler characteristic on explicit cohomology (by order).* For any
+finite discrete $`G_K`-module {lean}`M` over a finite extension {lean}`K` of $`\mathbb{Q}_p` with
+{lean}`¬ p ∣ Nat.card M`, $`\#H^1(G_K, M) = \#H^0(G_K, M) \cdot \#H^2(G_K, M)`. -/
 theorem natCard_H1_eq_natCard_H0_mul_natCard_H2_of_not_dvd
     {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] [FinitePadicExtension K p]
@@ -151,9 +153,9 @@ theorem natCard_H1_eq_natCard_H0_mul_natCard_H2_of_not_dvd
       Nat.card (H0 (AbsoluteGaloisGroup K) M) * Nat.card (H2 (AbsoluteGaloisGroup K) M) := by
   simp [natCard_H1_eq_mul p K M, Nat.padicValNat_def, multiplicity_eq_zero_of_not_dvd hpM]
 
-/-- **Prime-to-`p` local Euler characteristic on explicit cohomology (by exponent).** If `M` is a
-finite discrete `G_K`-module over a finite extension `K` of `ℚ_p` killed by `n` with `p ∤ n`, then
-`#H¹(G_K, M) = #H⁰(G_K, M) · #H²(G_K, M)`. -/
+/-- *Prime-to-{lean}`p` local Euler characteristic on explicit cohomology (by exponent).* If
+{lean}`M` is a finite discrete $`G_K`-module over a finite extension {lean}`K` of $`\mathbb{Q}_p`
+killed by {lean}`n` with $`p \nmid n`, then $`\#H^1(G_K, M) = \#H^0(G_K, M) \cdot \#H^2(G_K, M)`. -/
 theorem natCard_H1_eq_natCard_H0_mul_natCard_H2_of_not_dvd_of_nsmul_eq_zero
     {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K]
     [IsNonarchimedeanLocalField K] [FinitePadicExtension K p]
@@ -168,8 +170,8 @@ theorem natCard_H1_eq_natCard_H0_mul_natCard_H2_of_not_dvd_of_nsmul_eq_zero
 
 end ExplicitPrimeToP
 
-/-- **Dimension form of Tate's local Euler characteristic formula.** For a finite smooth
-discrete `𝔽_p`-module, `dim H¹ = dim H⁰ + dim H² + [F : ℚ_p] dim A`. -/
+/-- *Dimension form of Tate's local Euler characteristic formula.* For a finite smooth
+discrete $`\mathbb{F}_p`-module, $`\dim H^1 = \dim H^0 + \dim H^2 + [F : \mathbb{Q}_p] \dim A`. -/
 theorem eulerCharacteristic_finrank_fp (A : GalRep p F) (hA : Finite A.V)
     [Fact (IsSmoothDiscrete (ZMod p) A)] :
     Module.finrank (ZMod p) (continuousCohomology 1 A) =

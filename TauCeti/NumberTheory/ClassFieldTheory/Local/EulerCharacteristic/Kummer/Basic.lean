@@ -8,60 +8,73 @@ module
 public import TauCeti.FieldTheory.GaloisCohomology.EquivariantKummer
 public import TauCeti.NumberTheory.ClassFieldTheory.FiniteQuotient
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.H1.Tensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Equivariant Kummer theory on a finite Galois quotient of `G_F`
+# Equivariant Kummer theory on a finite Galois quotient of $`G_F`
 
-Let `F` be a field, `n` a natural number invertible in `F`, `G_F = Field.absoluteGaloisGroup F`,
-and `V` an open normal subgroup of `G_F`. Let `L/F` be a finite normal extension embedded in the
-separable closure by `σ : L →ₐ[F] Fˢ` so that the image of `G_L` in `G_F` along `σ` is `V`
-(`(absoluteGaloisGroupExtend F L σ).range = V`), and suppose that `V` acts trivially on `μₙ`, which
-is then the inflation of a representation `M` of `G = G_F ⧸ V`
-(`exists_fdGalRepOfQuotient_iso_muNRep`). This file proves equivariant Kummer theory in the form
-in which the local Euler characteristic computes with it:
+Let $`F` be a field, $`n` a natural number invertible in $`F`, $`G_F` =
+{name}`Field.absoluteGaloisGroup` of $`F`, and $`V` an open normal subgroup of $`G_F`. Let $`L/F` be
+a finite normal extension embedded in the separable closure by an $`F`-algebra map $`\sigma` from
+$`L` to $`F^{\mathrm{s}}` so that the image of $`G_L` in $`G_F` along $`\sigma` is $`V`
+($`\operatorname{range}(\operatorname{absoluteGaloisGroupExtend}(F, L, \sigma)) = V`), and suppose
+that $`V` acts trivially on $`\mu_n`, which is then the inflation of a representation $`M` of
+$`G = G_F / V`
+({name (full := TauCeti.ClassFieldTheory.exists_fdGalRepOfQuotient_iso_muNRep)}`exists_fdGalRepOfQuotient_iso_muNRep`).
+This file proves equivariant Kummer theory in the form in which the local Euler characteristic
+computes with it:
 
-```text
+```
 kummerH1ConjRepresentationEquiv σ hn hV e : H¹(V, ℤ/n) ≅ M^∨ ⊗ Lˣ ⧸ (Lˣ)ⁿ
 ```
 
-as `ZMod n`-representations of `G`. Here `G` acts on `H¹(V, ℤ/n)` by conjugation, which is the
-representation `h1ConjRepresentation` of the `H¹`-tensor comparison, on `M^∨ = Hom(M, ℤ/n)`
-dually, and on the power classes of `L` through `G ≃* Gal(L/F)`
-(`TauCeti.absoluteGaloisGroupExtendQuotientEquiv`).
-The representation `M` is the same datum as in the computation of `H²` by duality
-(`finrank_continuousCohomology_two_fdGalRepOfQuotient`), so `H¹(V, ℤ/n) ≅ μₙ^{-1} ⊗ Lˣ ⧸ (Lˣ)ⁿ`
-as representations of `G`, natural in the `F`-automorphisms of `L`.
+as {forward_lean}`ZMod n`-representations of $`G`. Here $`G` acts on $`H^1(V, \mathbb{Z}/n)` by
+conjugation, which is the representation
+{name (full := TauCeti.h1ConjRepresentation)}`h1ConjRepresentation` of the $`H^1`-tensor comparison,
+on $`M^\vee = \operatorname{Hom}(M, \mathbb{Z}/n)` dually, and on the power classes of $`L` through
+$`G \simeq_{*} \operatorname{Gal}(L/F)` ({name}`TauCeti.absoluteGaloisGroupExtendQuotientEquiv`).
+The representation $`M` is the same datum as in the computation of $`H^2` by duality
+({name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Local.EulerCharacteristic.DegreeTwo")}`TauCeti.ClassFieldTheory.finrank_continuousCohomology_two_fdGalRepOfQuotient`),
+so $`H^1(V, \mathbb{Z}/n) \cong \mu_n^{-1} \otimes L^x / (L^x)^n` as representations of $`G`,
+natural in the $`F`-automorphisms of $`L`.
 
-The equivariant Kummer isomorphism `kummerH1FiniteRepresentationEquiv` is stated on Tau Ceti's
-separable-closure model `AbsoluteGaloisGroup F` of the absolute Galois group, for the subgroup
-fixing `σ(L)`. The restriction isomorphism `absoluteGaloisGroupRestrictEquiv` carries `V` onto
-that subgroup (`TauCeti.absoluteGaloisGroupRestrictSubgroupEquiv`) and identifies the two first
-cohomology groups compatibly with conjugation (`restrictSubgroupH1Equiv`,
-`restrictSubgroupH1Equiv_smul`). Along
-this identification the cyclotomic twist of the Kummer isomorphism with trivial coefficients
-(`nsmul_smul_fixingSubgroupKummerEquivOfTrivial`) is the character of `G` on `M`, and the rank-one
-twist removal `Representation.rankOneTwistEquiv` gives the equivalence.
+The equivariant Kummer isomorphism
+{name (full := TauCeti.kummerH1FiniteRepresentationEquiv)}`kummerH1FiniteRepresentationEquiv` is
+stated on Tau Ceti's separable-closure model $`\operatorname{AbsoluteGaloisGroup}(F)` of the
+absolute Galois group, for the subgroup fixing $`\sigma(L)`. The restriction isomorphism
+{forward_lean (ns := TauCeti.ClassFieldTheory)}`absoluteGaloisGroupRestrictEquiv` carries $`V` onto
+that subgroup ({name}`TauCeti.absoluteGaloisGroupRestrictSubgroupEquiv`) and identifies the two
+first cohomology groups compatibly with conjugation
+({forward (full := TauCeti.ClassFieldTheory.restrictSubgroupH1Equiv)}`restrictSubgroupH1Equiv`,
+{forward (full := TauCeti.ClassFieldTheory.restrictSubgroupH1Equiv_smul)}`restrictSubgroupH1Equiv_smul`).
+Along this identification the cyclotomic twist of the Kummer isomorphism with trivial coefficients
+({name (full := TauCeti.nsmul_smul_fixingSubgroupKummerEquivOfTrivial)}`nsmul_smul_fixingSubgroupKummerEquivOfTrivial`)
+is the character of $`G` on $`M`, and the rank-one twist removal
+{name}`Representation.rankOneTwistEquiv` gives the equivalence.
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.restrictSubgroupH1Equiv`: the induced identification of `H¹` with
-  `ℤ/n` coefficients.
-* `TauCeti.ClassFieldTheory.kummerH1ConjRepresentationEquiv`: equivariant Kummer theory,
-  `H¹(V, ℤ/n) ≅ M^∨ ⊗ Lˣ ⧸ (Lˣ)ⁿ` as representations of `G_F ⧸ V`.
+* {forward}`TauCeti.ClassFieldTheory.restrictSubgroupH1Equiv`: the induced identification of $`H^1`
+  with $`\mathbb{Z}/n` coefficients.
+* {forward}`TauCeti.ClassFieldTheory.kummerH1ConjRepresentationEquiv`: equivariant Kummer theory,
+  $`H^1(V, \mathbb{Z}/n) \cong M^\vee \otimes L^\times / (L^\times)^n` as representations of
+  $`G_F / V`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.restrictSubgroupH1Equiv_smul`: the identification of `H¹` intertwines
-  the two conjugation actions.
-* `TauCeti.ClassFieldTheory.smul_kummerCoeff_eq_self_of_mem_fixingSubgroup`: if `M` inflates to
-  `μₙ`, the subgroup fixing `σ(L)` acts trivially on `μₙ`.
-* `TauCeti.ClassFieldTheory.dualTensorHom_kummerH1ConjRepresentationEquiv`: the Kummer class of
-  `x` corresponds to `m ↦ log(m) • x`.
+* {forward}`TauCeti.ClassFieldTheory.restrictSubgroupH1Equiv_smul`: the identification of $`H^1`
+  intertwines the two conjugation actions.
+* {forward}`TauCeti.ClassFieldTheory.smul_kummerCoeff_eq_self_of_mem_fixingSubgroup`: if $`M`
+  inflates to $`\mu_n`, the subgroup fixing $`\sigma(L)` acts trivially on $`\mu_n`.
+* {forward}`TauCeti.ClassFieldTheory.dualTensorHom_kummerH1ConjRepresentationEquiv`: the Kummer
+  class of $`x` corresponds to $`m \mapsto \log(m) \cdot x`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., proof of (7.3.1).
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, proof of Theorem 2.8.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., proof of (7.3.1).
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, proof of Theorem 2.8.
 -/
 
 public section
@@ -74,26 +87,28 @@ open CategoryTheory ContCohomology
 
 attribute [local instance] trivialZModAction
 
-/-- `ZMod n`, with the discrete topology and the trivial action, is a continuous module. -/
+/-- {lean}`ZMod n`, with the discrete topology and the trivial action, is a continuous module. -/
 local instance {n : ℕ} {H : Type*} [Monoid H] [TopologicalSpace H] :
     ContinuousSMul H (ZMod n) := ⟨continuous_snd⟩
 
 variable {F : Type} [Field F] {L : Type*} [Field L] [Algebra F L] [FiniteDimensional F L]
   (σ : L →ₐ[F] SeparableClosure F) {V : OpenNormalSubgroup (Field.absoluteGaloisGroup F)}
 
-/-! ### `H¹(G_L, ℤ/n)` in the two models of `G_F` -/
+/-! ### $`H^1(G_L, \mathbb{Z}/n)` in the two models of $`G_F` -/
 
 variable (n : ℕ)
 
-/-- **`H¹(G_L, ℤ/n)` in the two models of `G_F`**: pullback along
-`absoluteGaloisGroupRestrictSubgroupEquiv` identifies the first cohomology, with trivial
-coefficients `ℤ/n`, of the subgroup of `Gal(Fˢ/F)` fixing `σ(L)` with that of `V`. -/
+/-- *$`H^1(G_L, \mathbb{Z}/n)` in the two models of $`G_F`*: pullback along
+{name}`absoluteGaloisGroupRestrictSubgroupEquiv` identifies the first cohomology, with trivial
+coefficients $`\mathbb{Z}/n`, of the subgroup of $`\operatorname{Gal}(F^s/F)` fixing $`\sigma(L)`
+with that of {lean}`V`. -/
 def restrictSubgroupH1Equiv (hV : (absoluteGaloisGroupExtend F L σ).range = V.toSubgroup) :
     H1 σ.fieldRange.fixingSubgroup (ZMod n) ≃+ H1 V.toSubgroup (ZMod n) :=
   explicitMap1Equiv _ _ _ _ (absoluteGaloisGroupRestrictSubgroupEquiv F L σ hV) (AddEquiv.refl _)
     continuous_of_discreteTopology continuous_of_discreteTopology fun _ _ ↦ rfl
 
-/-- `restrictSubgroupH1Equiv` is the pullback along `absoluteGaloisGroupRestrictSubgroupEquiv`. -/
+/-- {name}`restrictSubgroupH1Equiv` is the pullback along
+{name}`absoluteGaloisGroupRestrictSubgroupEquiv`. -/
 theorem restrictSubgroupH1Equiv_apply
     (hV : (absoluteGaloisGroupExtend F L σ).range = V.toSubgroup)
     (x : H1 σ.fieldRange.fixingSubgroup (ZMod n)) :
@@ -104,9 +119,9 @@ theorem restrictSubgroupH1Equiv_apply
 
 variable [Normal F L]
 
-/-- **The identification of `H¹` is Galois equivariant**: it intertwines conjugation by the image
-of `g ∈ G_F` in `Gal(Fˢ/F)` on the cohomology of the subgroup fixing `σ(L)` with conjugation by `g`
-on the cohomology of `V`. -/
+/-- *The identification of $`H^1` is Galois equivariant*: it intertwines conjugation by the image of
+$`g \in G_F` in $`\operatorname{Gal}(F^s/F)` on the cohomology of the subgroup fixing $`\sigma(L)`
+with conjugation by {lean}`g` on the cohomology of {lean}`V`. -/
 theorem restrictSubgroupH1Equiv_smul
     (hV : (absoluteGaloisGroupExtend F L σ).range = V.toSubgroup)
     (g : Field.absoluteGaloisGroup F) (x : H1 σ.fieldRange.fixingSubgroup (ZMod n)) :
@@ -129,7 +144,8 @@ theorem restrictSubgroupH1Equiv_smul
 
 variable {n}
 
-/-- The isomorphism `e` read on `galRepOfQuotient`, whose underlying module is that of `M`. -/
+/-- The isomorphism {lean}`e` read on {name}`galRepOfQuotient`, whose underlying module is that of
+{lean}`M`. -/
 private def inflationIso {M : FDRep (ZMod n) (Field.absoluteGaloisGroup F ⧸ V.toSubgroup)}
     (e : (fdGalRepOfQuotient n F V).obj M ≅ muNRep n F) :
     (galRepOfQuotient n F V).obj ((forget₂ (FDRep (ZMod n) (Field.absoluteGaloisGroup F ⧸
@@ -137,8 +153,8 @@ private def inflationIso {M : FDRep (ZMod n) (Field.absoluteGaloisGroup F ⧸ V.
         muNRep n F :=
   eqToIso (fdGalRepOfQuotient_obj n F V M).symm ≪≫ e
 
-/-- The coordinate `M ≃ μₙ ≃ ℤ/n` on a representation `M` inflating to `μₙ`, through the chosen
-identification `kummerCoeffAddEquivZMod`. -/
+/-- The coordinate $`M \simeq \mu_n \simeq \mathbb{Z}/n` on a representation {lean}`M` inflating to
+$`\mu_n`, through the chosen identification {name}`kummerCoeffAddEquivZMod`. -/
 private def coordinate (hn : IsUnit (n : F))
     {M : FDRep (ZMod n) (Field.absoluteGaloisGroup F ⧸ V.toSubgroup)}
     (e : (fdGalRepOfQuotient n F V).obj M ≅ muNRep n F) : M ≃ₗ[ZMod n] ZMod n :=
@@ -151,7 +167,8 @@ private def coordinate (hn : IsUnit (n : F))
       (kummerCoeffAddEquivZMod hn))).toLinearEquiv
     (ZMod.map_smul _)
 
-/-- `coordinate` is `e` followed by the coefficient dictionary and `kummerCoeffAddEquivZMod`. -/
+/-- {name}`coordinate` is {lean}`e` followed by the coefficient dictionary and
+{name}`kummerCoeffAddEquivZMod`. -/
 private theorem coordinate_apply (hn : IsUnit (n : F))
     {M : FDRep (ZMod n) (Field.absoluteGaloisGroup F ⧸ V.toSubgroup)}
     (e : (fdGalRepOfQuotient n F V).obj M ≅ muNRep n F) (m : M) :
@@ -161,7 +178,7 @@ private theorem coordinate_apply (hn : IsUnit (n : F))
           ((inflationIso e).hom.hom m)) :=
   (rfl)
 
-/-- The inverse of `coordinate`. -/
+/-- The inverse of {name}`coordinate`. -/
 private theorem coordinate_symm_apply (hn : IsUnit (n : F))
     {M : FDRep (ZMod n) (Field.absoluteGaloisGroup F ⧸ V.toSubgroup)}
     (e : (fdGalRepOfQuotient n F V).obj M ≅ muNRep n F) (z : ZMod n) :
@@ -171,8 +188,8 @@ private theorem coordinate_symm_apply (hn : IsUnit (n : F))
           ((kummerCoeffAddEquivZMod hn).symm z)) :=
   (rfl)
 
-/-- If `M` inflates to `μₙ`, then the image of `g` in `Gal(Fˢ/F)` acts on `μₙ` as the class of
-`g` acts on `M`, read through `coordinate`. -/
+/-- If {lean}`M` inflates to $`\mu_n`, then the image of {lean}`g` in $`\operatorname{Gal}(F^s/F)`
+acts on $`\mu_n` as the class of {lean}`g` acts on {lean}`M`, read through {name}`coordinate`. -/
 private theorem smul_kummerCoeff_eq (hn : IsUnit (n : F))
     {M : FDRep (ZMod n) (Field.absoluteGaloisGroup F ⧸ V.toSubgroup)}
     (e : (fdGalRepOfQuotient n F V).obj M ≅ muNRep n F) (g : Field.absoluteGaloisGroup F)
@@ -193,7 +210,8 @@ private theorem smul_kummerCoeff_eq (hn : IsUnit (n : F))
     (LinearMap.congr_fun (DFunLike.congr_fun (FDRep.forget₂_ρ M) _) _))
 
 omit [Normal F L] in
-/-- If `M` inflates to `μₙ`, the subgroup of `Gal(Fˢ/F)` fixing `σ(L)` acts trivially on `μₙ`. -/
+/-- If {lean}`M` inflates to $`\mu_n`, the subgroup of $`\operatorname{Gal}(F^s/F)` fixing
+$`\sigma(L)` acts trivially on $`\mu_n`. -/
 theorem smul_kummerCoeff_eq_self_of_mem_fixingSubgroup (hn : IsUnit (n : F))
     (hV : (absoluteGaloisGroupExtend F L σ).range = V.toSubgroup)
     {M : FDRep (ZMod n) (Field.absoluteGaloisGroup F ⧸ V.toSubgroup)}
@@ -206,16 +224,19 @@ theorem smul_kummerCoeff_eq_self_of_mem_fixingSubgroup (hn : IsUnit (n : F))
 
 /-! ### Equivariant Kummer theory -/
 
-/-- **Equivariant Kummer theory on a finite Galois quotient of `G_F`.** Let `n` be invertible in
-`F`, let the image of `G_L` in `G_F` along `σ` be the open normal subgroup `V`, and let `M` be a
-representation of `G = G_F ⧸ V` inflating to `μₙ` (`e`). Then `H¹(V, ℤ/n)` is isomorphic to
-`M^∨ ⊗ Lˣ ⧸ (Lˣ)ⁿ` as a `ZMod n`-representation of `G`, where `G` acts on `H¹(V, ℤ/n)` by
-conjugation (`h1ConjRepresentation`) and on the power classes of `L` through
-`absoluteGaloisGroupExtendQuotientEquiv F L σ hV : G ≃* Gal(L/F)`. That is,
-`H¹(L, ℤ/n) ≅ μₙ^{-1} ⊗ Lˣ ⧸ (Lˣ)ⁿ`, naturally in the `F`-automorphisms of `L`.
+/-- *Equivariant Kummer theory on a finite Galois quotient of $`G_F`.* Let {lean}`n` be invertible
+in {lean}`F`, let the image of $`G_L` in $`G_F` along {lean}`σ` be the open normal subgroup
+{lean}`V`, and let {lean}`M` be a representation of $`G = G_F / V` inflating to $`\mu_n`
+({lean}`e`). Then $`H^1(V, \mathbb{Z}/n)` is isomorphic to $`M^\vee \otimes L^\times / (L^\times)^n`
+as a {lean}`ZMod n`-representation of $`G`, where $`G` acts on $`H^1(V, \mathbb{Z}/n)` by
+conjugation ({name}`h1ConjRepresentation`) and on the power classes of {lean}`L` through
+{lean}`absoluteGaloisGroupExtendQuotientEquiv F L σ hV`, an isomorphism
+$`G \simeq_{*} \operatorname{Gal}(L/F)`. That is,
+$`H^1(L, \mathbb{Z}/n) \cong \mu_n^{-1} \otimes L^x / (L^x)^n`, naturally in the
+{lean}`F`-automorphisms of {lean}`L`.
 
-It sends the Kummer class of `x` to `m ↦ log(m) • x`
-(`dualTensorHom_kummerH1ConjRepresentationEquiv`). -/
+It sends the Kummer class of $`x` to $`m \mapsto \log(m) \cdot x`
+({forward}`dualTensorHom_kummerH1ConjRepresentationEquiv`). -/
 def kummerH1ConjRepresentationEquiv (hn : IsUnit (n : F))
     (hV : (absoluteGaloisGroupExtend F L σ).range = V.toSubgroup)
     {M : FDRep (ZMod n) (Field.absoluteGaloisGroup F ⧸ V.toSubgroup)}
@@ -252,10 +273,12 @@ def kummerH1ConjRepresentationEquiv (hn : IsUnit (n : F))
         map_nsmul, restrictSubgroupH1Equiv_smul, ← Nat.cast_smul_eq_nsmul (ZMod n),
         ZMod.natCast_zmod_val]
 
-/-- **The equivariant Kummer isomorphism on Kummer classes.** Under
-`kummerH1ConjRepresentationEquiv`, the Kummer class of a power class `x`, read on `V` through
-`restrictSubgroupH1Equiv`, corresponds to the homomorphism `M → Lˣ ⧸ (Lˣ)ⁿ` sending `m` to
-`log(m) • x`, where `log : M ≃ μₙ ≃ ℤ/n` is `e` followed by `kummerCoeffAddEquivZMod`. -/
+/-- *The equivariant Kummer isomorphism on Kummer classes.* Under
+{name}`kummerH1ConjRepresentationEquiv`, the Kummer class of a power class {lean}`x`, read on
+{lean}`V` through {name}`restrictSubgroupH1Equiv`, corresponds to the homomorphism
+$`M \to L^x / (L^x)^n` sending {lean}`m` to $`\log(m) \cdot x`, where
+$`\log : M \simeq \mu_n \simeq \mathbb{Z}/n` is {lean}`e` followed by
+{name}`kummerCoeffAddEquivZMod`. -/
 @[simp]
 theorem dualTensorHom_kummerH1ConjRepresentationEquiv (hn : IsUnit (n : F))
     (hV : (absoluteGaloisGroupExtend F L σ).range = V.toSubgroup)

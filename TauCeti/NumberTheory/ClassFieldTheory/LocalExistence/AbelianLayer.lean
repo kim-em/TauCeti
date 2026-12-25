@@ -12,51 +12,61 @@ public import TauCeti.NumberTheory.ClassFieldTheory.Local.ClassFormation
 public import TauCeti.NumberTheory.ClassFieldTheory.LocalExistence.NormSubgroup
 
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm subgroups of abelian local layers
 
-Let `K` be a nonarchimedean local field and `V` an open normal subgroup of its absolute Galois
-group `G_K` containing the closed commutator subgroup, so that `V` cuts out a finite abelian
-extension `L/K` with Galois group `G_K ⧸ V`. Local reciprocity for the local class formation then
+Let $`K` be a nonarchimedean local field and $`V` an open normal subgroup of its absolute Galois
+group $`G_K` containing the closed commutator subgroup, so that $`V` cuts out a finite abelian
+extension $`L/K` with Galois group $`G_K / V`. Local reciprocity for the local class formation then
 reads as an isomorphism onto the Galois group of the layer itself,
 
-`Kˣ / N_{L/K}(Lˣ) ≃ Gal(L/K)`,
+$`K^x / N_{L/K}(L^x) \simeq \operatorname{Gal}(L/K)`,
 
-with no abelianization left in the target (`localAbelianGaloisEquiv`). In particular the norm
-subgroup has index `[L : K]` (`index_localNormSubgroup`).
+with no abelianization left in the target
+({forward (full := TauCeti.ClassFieldTheory.localAbelianGaloisEquiv)}`localAbelianGaloisEquiv`). In
+particular the norm subgroup has index $`[L : K]`
+({forward (full := TauCeti.ClassFieldTheory.index_localNormSubgroup)}`index_localNormSubgroup`).
 
 This is reciprocity for the abelian layers of a class formation
-(`ClassFormation.abelianArtinMap`), applied to the local class formation and read on `Kˣ`. The
-lattice laws of local norm subgroups are likewise those of the norm subgroups of a class formation
-(`ClassFormation.normSubgroup_inf_of_isAbelian`, `ClassFormation.normSubgroup_sup`), read on `Kˣ`
-through `localGroundOrderIso`: the compositum of a finite Galois extension with a finite abelian
-one has the intersection of their norm subgroups as its norm subgroup
-(`localNormSubgroup_inf_of_isAbelian`), and the intersection of two finite Galois
-extensions has the product of their norm subgroups
-(`localNormSubgroup_sup`; by norm limitation this needs no abelianity).
+({name (full := TauCeti.ClassFieldTheory.ClassFormation.abelianArtinMap)}`ClassFormation.abelianArtinMap`),
+applied to the local class formation and read on $`K^x`. The lattice laws of local norm subgroups
+are likewise those of the norm subgroups of a class formation
+({name (full := TauCeti.ClassFieldTheory.ClassFormation.normSubgroup_inf_of_isAbelian)}`ClassFormation.normSubgroup_inf_of_isAbelian`,
+{name (full := TauCeti.ClassFieldTheory.ClassFormation.normSubgroup_sup)}`ClassFormation.normSubgroup_sup`),
+read on $`K^x` through {forward_lean (ns := TauCeti.ClassFieldTheory)}`localGroundOrderIso`: the
+compositum of a finite Galois extension with a finite abelian one has the intersection of their norm
+subgroups as its norm subgroup
+({forward (full := TauCeti.ClassFieldTheory.localNormSubgroup_inf_of_isAbelian)}`localNormSubgroup_inf_of_isAbelian`),
+and the intersection of two finite Galois extensions has the product of their norm subgroups
+({forward (full := TauCeti.ClassFieldTheory.localNormSubgroup_sup)}`localNormSubgroup_sup`; by norm
+limitation this needs no abelianity).
 
 ## Main definitions
 
-* `TauCeti.ClassFieldTheory.localAbelianGaloisEquiv`: local reciprocity for an abelian layer,
-  `Kˣ / N_{L/K}(Lˣ) ≃* Gal(L/K)`.
+* {forward}`TauCeti.ClassFieldTheory.localAbelianGaloisEquiv`: local reciprocity for an abelian
+  layer, $`K^\times / N_{L/K}(L^\times) \simeq_{*} \operatorname{Gal}(L/K)`.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.localAbelianGaloisEquiv_artinMap`: `localAbelianGaloisEquiv` is the
-  Artin map of the local class formation.
-* `TauCeti.ClassFieldTheory.index_localNormSubgroup`: `[Kˣ : N_{L/K}(Lˣ)] = [L : K]` for an
-  abelian layer.
-* `TauCeti.ClassFieldTheory.localNormSubgroup_inf_of_isAbelian`: the norm subgroup of the
+* {forward}`TauCeti.ClassFieldTheory.localAbelianGaloisEquiv_artinMap`:
+  {forward (full := TauCeti.ClassFieldTheory.localAbelianGaloisEquiv)}`localAbelianGaloisEquiv` is
+  the Artin map of the local class formation.
+* {forward}`TauCeti.ClassFieldTheory.index_localNormSubgroup`: $`[K^x : N_{L/K}(L^x)] = [L : K]` for
+  an abelian layer.
+* {forward}`TauCeti.ClassFieldTheory.localNormSubgroup_inf_of_isAbelian`: the norm subgroup of the
   compositum of a finite Galois extension with a finite abelian extension is the intersection of
   their norm subgroups.
-* `TauCeti.ClassFieldTheory.localNormSubgroup_sup`: the norm subgroup of an intersection of finite
-  Galois extensions is the product of their norm subgroups.
+* {forward}`TauCeti.ClassFieldTheory.localNormSubgroup_sup`: the norm subgroup of an intersection of
+  finite Galois extensions is the product of their norm subgroups.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIV, §6.
-* J.-P. Serre, *Local Fields*, Chapter XI, §3.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIV, §6.
+* J.-P. Serre, _Local Fields_, Chapter XI, §3.
 -/
 
 public noncomputable section
@@ -74,10 +84,10 @@ section Reciprocity
 
 variable {V : OpenNormalSubgroup (AbsoluteGaloisGroup K)}
 
-/-- The Artin map of the local class formation on the layer `V ◁ G_K`, as a homomorphism from
-`Kˣ`: the Artin map `ClassFormation.abelianArtinMap` of the abelian layer, read on `Kˣ` through the
-identification of `Kˣ` with the ground level. For an abelian layer it is read in the Galois group
-itself rather than in its abelianization. -/
+/-- The Artin map of the local class formation on the layer $`V \trianglelefteq G_K`, as a
+homomorphism from $`K^x`: the Artin map {name}`ClassFormation.abelianArtinMap` of the abelian layer,
+read on $`K^x` through the identification of $`K^x` with the ground level. For an abelian layer it
+is read in the Galois group itself rather than in its abelianization. -/
 def localAbelianArtinHom (hV : V.IsAbelianClassFieldLayer) :
     Kˣ →* (ofOpenNormal V).Gal :=
   (AddMonoidHom.toMultiplicativeLeft ((localClassFormation K).abelianArtinMap hV)).comp <|
@@ -87,8 +97,8 @@ def localAbelianArtinHom (hV : V.IsAbelianClassFieldLayer) :
 
 variable {K}
 
-/-- `localAbelianArtinHom` is the Artin map of the abelian layer evaluated on `x ∈ Kˣ`, read in
-the ground level `((Kˢ)ˣ)^{G_K}`. -/
+/-- {name}`localAbelianArtinHom` is the Artin map of the abelian layer evaluated on $`x \in K^x`,
+read in the ground level $`((K^s)^x)^{G_K}`. -/
 theorem localAbelianArtinHom_apply (hV : V.IsAbelianClassFieldLayer) (x : Kˣ) :
     localAbelianArtinHom K hV x =
       ((localClassFormation K).abelianArtinMap hV
@@ -96,7 +106,7 @@ theorem localAbelianArtinHom_apply (hV : V.IsAbelianClassFieldLayer) (x : Kˣ) :
           (fixedField_toSubgroup_top_eq_fieldRange K) (Additive.ofMul x))).toMul :=
   (rfl)
 
-/-- The abelianization class of `localAbelianArtinHom` is the Artin map of the local class
+/-- The abelianization class of {name}`localAbelianArtinHom` is the Artin map of the local class
 formation. -/
 @[simp]
 theorem of_localAbelianArtinHom (hV : V.IsAbelianClassFieldLayer) (x : Kˣ) :
@@ -106,7 +116,7 @@ theorem of_localAbelianArtinHom (hV : V.IsAbelianClassFieldLayer) (x : Kˣ) :
   rw [localAbelianArtinHom_apply, ClassFormation.ofMul_of_abelianArtinMap,
     groundEquivOfOpenNormal_unitsLevelEquiv]
 
-/-- The kernel of `localAbelianArtinHom` is the local norm subgroup. -/
+/-- The kernel of {name}`localAbelianArtinHom` is the local norm subgroup. -/
 theorem ker_localAbelianArtinHom (hV : V.IsAbelianClassFieldLayer) :
     (localAbelianArtinHom K hV).ker = localNormSubgroup K V := by
   ext x
@@ -114,7 +124,7 @@ theorem ker_localAbelianArtinHom (hV : V.IsAbelianClassFieldLayer) :
     ClassFormation.abelianArtinMap_eq_zero_iff, Formation.mem_normSubgroup,
     groundEquivOfOpenNormal_unitsLevelEquiv, localGroundEquiv_mem_normSubgroup_iff]
 
-/-- `localAbelianArtinHom` is surjective. -/
+/-- {name}`localAbelianArtinHom` is surjective. -/
 theorem surjective_localAbelianArtinHom (hV : V.IsAbelianClassFieldLayer) :
     Function.Surjective (localAbelianArtinHom K hV) := by
   intro γ
@@ -125,34 +135,35 @@ theorem surjective_localAbelianArtinHom (hV : V.IsAbelianClassFieldLayer) :
   rw [localAbelianArtinHom_apply, ofMul_toMul, ha, toMul_ofMul]
 
 variable (K) in
-/-- **Local reciprocity for an abelian layer**, `Kˣ / N_{L/K}(Lˣ) ≃* Gal(L/K)`. Its target is the
-Galois group `G_K ⧸ V` of the layer itself: since the layer is abelian, `abelianizationGalEquiv`
-removes the abelianization from the target of the Artin equivalence of the local class formation
-(`localAbelianGaloisEquiv_artinMap`). -/
+/-- *Local reciprocity for an abelian layer*,
+$`K^\times / N_{L/K}(L^\times) \simeq_{*} \operatorname{Gal}(L/K)`. Its target is the Galois group
+$`G_K / V` of the layer itself: since the layer is abelian, {name}`abelianizationGalEquiv` removes
+the abelianization from the target of the Artin equivalence of the local class formation
+({forward}`localAbelianGaloisEquiv_artinMap`). -/
 def localAbelianGaloisEquiv (hV : V.IsAbelianClassFieldLayer) :
     Kˣ ⧸ localNormSubgroup K V ≃* (ofOpenNormal V).Gal :=
   (QuotientGroup.quotientMulEquivOfEq (ker_localAbelianArtinHom hV).symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective _ (surjective_localAbelianArtinHom hV))
 
-/-- `localAbelianGaloisEquiv` sends the class of `x` to its Artin symbol
-`localAbelianArtinHom K hV x`. -/
+/-- {name}`localAbelianGaloisEquiv` sends the class of {lean}`x` to its Artin symbol
+{lean}`localAbelianArtinHom K hV x`. -/
 @[simp]
 theorem localAbelianGaloisEquiv_mk (hV : V.IsAbelianClassFieldLayer) (x : Kˣ) :
     localAbelianGaloisEquiv K hV (QuotientGroup.mk x) = localAbelianArtinHom K hV x := by
   rw [localAbelianGaloisEquiv, MulEquiv.trans_apply, QuotientGroup.quotientMulEquivOfEq_mk,
     QuotientGroup.quotientKerEquivOfSurjective_apply_mk]
 
-/-- **`localAbelianGaloisEquiv` is the Artin map of the local class formation**: composed with
-`Group.Abelianization.of`, which is injective because the layer is abelian, it is
-`ClassFormation.artinMap`. -/
+/-- *{name}`localAbelianGaloisEquiv` is the Artin map of the local class formation*: composed with
+{name}`Group.Abelianization.of`, which is injective because the layer is abelian, it is
+{name}`ClassFormation.artinMap`. -/
 theorem localAbelianGaloisEquiv_artinMap (hV : V.IsAbelianClassFieldLayer) (x : Kˣ) :
     Additive.ofMul (Group.Abelianization.of (localAbelianGaloisEquiv K hV (QuotientGroup.mk x))) =
       (localClassFormation K).artinMap (ofOpenNormal V)
         (localGroundEquiv K V (Additive.ofMul x)) := by
   rw [localAbelianGaloisEquiv_mk, of_localAbelianArtinHom]
 
-/-- **The norm index of an abelian layer**: `[Kˣ : N_{L/K}(Lˣ)] = [L : K]`, the degree of the
-layer being the order of its Galois group `G_K ⧸ V`. -/
+/-- *The norm index of an abelian layer*: $`[K^x : N_{L/K}(L^x)] = [L : K]`, the degree of the
+layer being the order of its Galois group $`G_K / V`. -/
 theorem index_localNormSubgroup (hV : V.IsAbelianClassFieldLayer) :
     (localNormSubgroup K V).index = (ofOpenNormal V).degree := by
   rw [Subgroup.index_eq_card, degree_eq_natCard_gal,
@@ -166,11 +177,11 @@ section Lattice
 
 variable {K} {V W : OpenNormalSubgroup (AbsoluteGaloisGroup K)}
 
-/-- **Composita.** For finite Galois extensions cut out by `V` and `W`, with `W` abelian, the norm
-subgroup of their compositum, cut out by `V ⊓ W`, is the intersection of the two norm subgroups.
-Abelianity of `W` is needed: by norm limitation the left side only sees the maximal abelian
-subextension of the compositum, which can be larger than the compositum of the maximal abelian
-subextensions when neither extension is abelian. -/
+/-- *Composita.* For finite Galois extensions cut out by {lean}`V` and {lean}`W`, with {lean}`W`
+abelian, the norm subgroup of their compositum, cut out by $`V \sqcap W`, is the intersection of the
+two norm subgroups. Abelianity of {lean}`W` is needed: by norm limitation the left side only sees
+the maximal abelian subextension of the compositum, which can be larger than the compositum of the
+maximal abelian subextensions when neither extension is abelian. -/
 theorem localNormSubgroup_inf_of_isAbelian (hW : W.IsAbelianClassFieldLayer) :
     localNormSubgroup K (V ⊓ W) = localNormSubgroup K V ⊓ localNormSubgroup K W := by
   apply (localGroundOrderIso K).injective
@@ -178,10 +189,11 @@ theorem localNormSubgroup_inf_of_isAbelian (hW : W.IsAbelianClassFieldLayer) :
     localGroundOrderIso_localNormSubgroup,
     (localClassFormation K).normSubgroup_inf_of_isAbelian hW]
 
-/-- **Intersections.** The norm subgroup of the intersection of the finite Galois extensions cut
-out by `V` and `W`, which is cut out by `V ⊔ W`, is the product of the two norm subgroups. No
-abelianity is needed: by norm limitation every norm subgroup is that of its maximal abelian
-sublayer, and the maximal abelian sublayer of `V ⊔ W` is the join of those of `V` and `W`. -/
+/-- *Intersections.* The norm subgroup of the intersection of the finite Galois extensions cut out
+by {lean}`V` and {lean}`W`, which is cut out by $`V \sqcup W`, is the product of the two norm
+subgroups. No abelianity is needed: by norm limitation every norm subgroup is that of its maximal
+abelian sublayer, and the maximal abelian sublayer of $`V \sqcup W` is the join of those of
+{lean}`V` and {lean}`W`. -/
 @[simp]
 theorem localNormSubgroup_sup (V W : OpenNormalSubgroup (AbsoluteGaloisGroup K)) :
     localNormSubgroup K (V ⊔ W) = localNormSubgroup K V ⊔ localNormSubgroup K W := by

@@ -12,38 +12,51 @@ public import TauCeti.Topology.Algebra.Group.TopologicalAbelianization.Lift
 
 import TauCeti.NumberTheory.LocalField.Unramified.Character
 import TauCeti.NumberTheory.NumberField.Global.Ideles.FiniteIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idele class characters attached to continuous Galois characters
 
-For a number field `K`, pull a continuous character `χ : G_K → A` back along the absolute global
-Artin map after factoring through the topological abelianization. The target can be any commutative
-group with a T₁ topology, in particular the multiplicative group of a p-adic field.
+For a number field $`K`, pull a continuous character $`\chi : G_K \to A` back along the absolute
+global Artin map after factoring through the topological abelianization. The target can be any
+commutative group with a T₁ topology, in particular the multiplicative group of a p-adic field.
 
-* `ContinuousMonoidHom.ideleClassCharacter` is the continuous character of the idele class group
-  characterized by evaluation on representatives of global Artin symbols (`eq_ideleClassCharacter`).
-* `ideleClassCharacter_ofAdicCompletion` and `ideleClassCharacter_ofCompletion` identify every
-  local component with the restricted character evaluated on the corresponding local symbol.
-* `map_ideleClassCharacter_unitFiltration_zero` identifies the image of local units with the
-  image of inertia. In particular unramifiedness passes in both directions. At an unramified
-  place, `ideleClassCharacter_ofAdicCompletion_of_isUniformizer` evaluates any uniformizer
-  at any **arithmetic** Frobenius lift.
-* `ideleClassCharacter_ofAdicCompletion_of_unramified` evaluates any nonzero local element
-  by raising that Frobenius value to the normalized valuation. For a number-field element
-  `ideleClassCharacter_ofAdicCompletion_algebraMap_of_unramified` expresses the exponent
-  as its multiplicity in a principal fractional ideal.
+* {forward}`ContinuousMonoidHom.ideleClassCharacter` is the continuous character of the idele class
+  group characterized by evaluation on representatives of global Artin symbols
+  ({forward (full := ContinuousMonoidHom.eq_ideleClassCharacter)}`eq_ideleClassCharacter`).
+* {forward (full := ContinuousMonoidHom.ideleClassCharacter_ofAdicCompletion)}`ideleClassCharacter_ofAdicCompletion`
+  and
+  {forward (full := ContinuousMonoidHom.ideleClassCharacter_ofCompletion)}`ideleClassCharacter_ofCompletion`
+  identify every local component with the restricted character evaluated on the corresponding local
+  symbol.
+* {forward (full := ContinuousMonoidHom.map_ideleClassCharacter_unitFiltration_zero)}`map_ideleClassCharacter_unitFiltration_zero`
+  identifies the image of local units with the image of inertia. In particular unramifiedness passes
+  in both directions. At an unramified place,
+  {forward (full := ContinuousMonoidHom.ideleClassCharacter_ofAdicCompletion_of_isUniformizer)}`ideleClassCharacter_ofAdicCompletion_of_isUniformizer`
+  evaluates any uniformizer at any *arithmetic* Frobenius lift.
+* {forward (full := ContinuousMonoidHom.ideleClassCharacter_ofAdicCompletion_of_unramified)}`ideleClassCharacter_ofAdicCompletion_of_unramified`
+  evaluates any nonzero local element by raising that Frobenius value to the normalized valuation.
+  For a number-field element
+  {forward (full := ContinuousMonoidHom.ideleClassCharacter_ofAdicCompletion_algebraMap_of_unramified)}`ideleClassCharacter_ofAdicCompletion_algebraMap_of_unramified`
+  expresses the exponent as its multiplicity in a principal fractional ideal.
 
-The arithmetic convention is that of `absoluteGlobalArtinMap`. The finite-idele map
-`finiteIdeleArtinMap` uses the geometric convention, hence the inverse in
-`ideleClassCharacter_ofFiniteIdele`. The finite idele of a totally positive principal element
-is evaluated at one. The local character formulas follow from
-`absoluteGlobalArtinMap_ofAdicCompletion_eq_of_mk_eq_artinMap` and
-`absoluteGlobalArtinMap_ofCompletion_eq_of_mk_eq_infiniteArtinAt`.
+The arithmetic convention is that of
+{name (full := TauCeti.ClassFieldTheory.absoluteGlobalArtinMap)}`absoluteGlobalArtinMap`. The
+finite-idele map {name (full := TauCeti.ClassFieldTheory.finiteIdeleArtinMap)}`finiteIdeleArtinMap`
+uses the geometric convention, hence the inverse in
+{forward (full := ContinuousMonoidHom.ideleClassCharacter_ofFiniteIdele)}`ideleClassCharacter_ofFiniteIdele`.
+The finite idele of a totally positive principal element is evaluated at one. The local character
+formulas follow from
+{name (full := TauCeti.ClassFieldTheory.absoluteGlobalArtinMap_ofAdicCompletion_eq_of_mk_eq_artinMap)}`absoluteGlobalArtinMap_ofAdicCompletion_eq_of_mk_eq_artinMap`
+and
+{name (full := TauCeti.ClassFieldTheory.absoluteGlobalArtinMap_ofCompletion_eq_of_mk_eq_infiniteArtinAt)}`absoluteGlobalArtinMap_ofCompletion_eq_of_mk_eq_infiniteArtinAt`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter V, Proposition 5.2 and Theorem 5.3.
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, §2.4.
+* J. S. Milne, _Class Field Theory_, Chapter V, Proposition 5.2 and Theorem 5.3.
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, §2.4.
 -/
 
 public noncomputable section
@@ -147,7 +160,7 @@ theorem ideleClassCharacter_ofFiniteIdele_unitEmbedding_of_pos {x : Kˣ}
   χ.ideleClassCharacter_ofFiniteIdele_unitEmbedding_of_isTotallyPositive
     (isTotallyPositive_iff.mpr hx)
 
-/-- The idele class character attached to the continuous Galois character `χ` is
+/-- The idele class character attached to the continuous Galois character {lean}`χ` is
 trivial on the identity component. -/
 theorem ideleClassCharacter_eq_one_of_mem_connectedComponent
     {c : IdeleClassGroup (𝓞 K) K} (hc : c ∈ connectedComponent 1) :

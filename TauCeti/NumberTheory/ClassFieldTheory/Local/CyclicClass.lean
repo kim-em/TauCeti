@@ -9,41 +9,52 @@ public import TauCeti.FieldTheory.Kummer.Cyclic
 public import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Kummer.CyclicClass
 import TauCeti.RingTheory.Norm.Complex
 import TauCeti.RingTheory.Norm.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cup products of Kummer classes and norms
 
-Let `K` be a field containing a primitive `n`-th root of unity `ζ`, with `n` invertible in `K`,
-and let `a, b ∈ Kˣ`. Through `ζ`, the cup product of the Kummer classes `(a), (b) ∈ H¹(G_K, μₙ)`
-along `kummerCupPairing ζ` lies in `H²(G_K, μₙ)`, which injects into the Brauer group `Br K`
-(`h2MuToBr_injective`).
+Let $`K` be a field containing a primitive $`n`-th root of unity $`\zeta`, with $`n` invertible in
+$`K`, and let $`a, b \in K^x`. Through $`\zeta`, the cup product of the Kummer classes
+$`(a), (b) \in H^1(G_K, \mu_n)` along $`\operatorname{kummerCupPairing}(\zeta)` lies in
+$`H^2(G_K, \mu_n)`, which injects into the Brauer group $`\operatorname{Br} K`
+({name (full := TauCeti.ClassFieldTheory.h2MuToBr_injective)}`h2MuToBr_injective`).
 
-Let `L = K(s)` with `sⁿ = b`, of degree `d ∣ n`. Some `g` generating `Gal(L/K)` satisfies
-`g s = ζ ^ (n / d) • s` (`TauCeti.exists_forall_mem_zpowers_apply_eq`), and then `(a) ∪ (b)` is
-minus the inflation to `Br K` of the cyclic class `TauCeti.cyclicClass` of `a` at `g`
-(`kummerBrauerClass_eq_neg_relBrInfl_cyclicClass`). Since inflation into `Br K` is
-injective (`relBrInfl_injective`) and the cyclic class of `a` vanishes exactly when `a` is a norm
-from `L` (`TauCeti.cyclicClass_eq_zero_iff`), the cup product `(a) ∪ (b)`, and with it the local
-symbol `(a, b)`, vanishes exactly when `a` is a norm from `K(ⁿ√b)`
-(`cup_kummerClass_eq_zero_iff_mem_normGroup`, `localSymbol_eq_zero_iff_mem_normGroup`). Nothing
-here uses local class field theory, and `K` need not be a local field. For a field isomorphic to
-`ℝ`, such as the completion of a field at a real place, `K(√b)` is `ℂ` when `b < 0`, whose norms are
-the positive reals, so the mod-two cup product `(a) ∪ (b)` vanishes exactly when `a > 0` or `b > 0`
-(`cup_kummerClass_eq_zero_iff_of_ringEquiv_real`).
+Let $`L = K(s)` with $`s^n = b`, of degree $`d \mid n`. Some $`g` generating
+$`\operatorname{Gal}(L/K)` satisfies $`g s = \zeta^{n / d} \cdot s`
+({name}`TauCeti.exists_forall_mem_zpowers_apply_eq`), and then $`(a) \cup (b)` is minus the
+inflation to $`\operatorname{Br} K` of the cyclic class {name}`TauCeti.cyclicClass` of $`a` at $`g`
+({name (full := TauCeti.ClassFieldTheory.kummerBrauerClass_eq_neg_relBrInfl_cyclicClass)}`kummerBrauerClass_eq_neg_relBrInfl_cyclicClass`).
+Since inflation into $`\operatorname{Br} K` is injective
+({name (full := TauCeti.ClassFieldTheory.relBrInfl_injective)}`relBrInfl_injective`) and the cyclic
+class of $`a` vanishes exactly when $`a` is a norm from $`L`
+({name}`TauCeti.cyclicClass_eq_zero_iff`), the cup product $`(a) \cup (b)`, and with it the local
+symbol $`(a, b)`, vanishes exactly when $`a` is a norm from $`K(\sqrt[n]{b})`
+({forward (full := TauCeti.ClassFieldTheory.cup_kummerClass_eq_zero_iff_mem_normGroup)}`cup_kummerClass_eq_zero_iff_mem_normGroup`,
+{forward (full := TauCeti.ClassFieldTheory.localSymbol_eq_zero_iff_mem_normGroup)}`localSymbol_eq_zero_iff_mem_normGroup`).
+Nothing here uses local class field theory, and $`K` need not be a local field. For a field
+isomorphic to $`\mathbb{R}`, such as the completion of a field at a real place, $`K(\sqrt{b})` is
+$`\mathbb{C}` when $`b < 0`, whose norms are the positive reals, so the mod-two cup product
+$`(a) \cup (b)` vanishes exactly when $`a > 0` or $`b > 0`
+({forward (full := TauCeti.ClassFieldTheory.cup_kummerClass_eq_zero_iff_of_ringEquiv_real)}`cup_kummerClass_eq_zero_iff_of_ringEquiv_real`).
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.cup_kummerClass_eq_zero_iff_mem_normGroup`,
-  `TauCeti.ClassFieldTheory.localSymbol_eq_zero_iff_mem_normGroup`: the cup product and the local
-  symbol `(a, b)` along `kummerCupPairing ζ` vanish exactly when `a` is a norm from `K(ⁿ√b)`.
-* `TauCeti.ClassFieldTheory.cup_kummerClass_eq_zero_iff_of_ringEquiv_real`: over a field
-  isomorphic to `ℝ`, the mod-two cup product `(a) ∪ (b)` vanishes exactly when `a > 0` or `b > 0`.
+* {forward}`TauCeti.ClassFieldTheory.cup_kummerClass_eq_zero_iff_mem_normGroup`,
+  {forward}`TauCeti.ClassFieldTheory.localSymbol_eq_zero_iff_mem_normGroup`: the cup product and the
+  local symbol $`(a, b)` along $`\operatorname{kummerCupPairing}(\zeta)` vanish exactly when $`a` is
+  a norm from $`K(\sqrt[n]{b})`.
+* {forward}`TauCeti.ClassFieldTheory.cup_kummerClass_eq_zero_iff_of_ringEquiv_real`: over a field
+  isomorphic to $`\mathbb{R}`, the mod-two cup product $`(a) \cup (b)` vanishes exactly when
+  $`a > 0` or $`b > 0`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer (1979), Chapter XIV,
   §2.
-* P. Gille and T. Szamuely, *Central Simple Algebras and Galois Cohomology* (2006), §4.7.
+* P. Gille and T. Szamuely, _Central Simple Algebras and Galois Cohomology_ (2006), §4.7.
 -/
 
 public section
@@ -62,10 +73,10 @@ variable [NeZero n] {ζ : K} (hζ : IsPrimitiveRoot ζ n)
   (tr : continuousCohomology 2 (muNRep n K) ≃+ ZMod n) (hn : IsUnit (n : K))
   {L : Type} [Field L] [Algebra K L] [FiniteDimensional K L]
 
-/-- **The cup–norm criterion.** Let `ζ ∈ K` be a primitive `n`-th root of unity, with `n`
-invertible in `K`, and let `L = K(s)` with `sⁿ = b`. Then the cup product `(a) ∪ (b)` of the
-Kummer classes along `kummerCupPairing ζ hζ` vanishes exactly when `a` is a norm from `L`. `K` need
-not be a local field. -/
+/-- *The cup–norm criterion.* Let $`\zeta \in K` be a primitive {lean}`n`-th root of unity, with
+{lean}`n` invertible in {lean}`K`, and let $`L = K(s)` with $`s^n = b`. Then the cup product
+$`(a) \cup (b)` of the Kummer classes along {lean}`kummerCupPairing ζ hζ` vanishes exactly when
+{lean}`a` is a norm from {lean}`L`. {lean}`K` need not be a local field. -/
 theorem cup_kummerClass_eq_zero_iff_mem_normGroup (a b : Kˣ) {s : L}
     (hs : s ^ n = algebraMap K L b) (hgen : K⟮s⟯ = ⊤) :
     (kummerCupPairing ζ hζ).cup 1 1 (kummerClass K hn a) (kummerClass K hn b) = 0 ↔
@@ -77,10 +88,12 @@ theorem cup_kummerClass_eq_zero_iff_mem_normGroup (a b : Kˣ) {s : L}
     kummerBrauerClass_eq_neg_relBrInfl_cyclicClass hζ a b hs hg hd hgs ι, neg_eq_zero,
     map_eq_zero_iff _ (relBrInfl_injective K L ι), cyclicClass_eq_zero_iff]
 
-/-- **The symbol–norm criterion.** Let `ζ ∈ K` be a primitive `n`-th root of unity, with `n`
-invertible in `K`, and let `L = K(s)` with `sⁿ = b`. Then the local symbol `(a, b)` along
-`kummerCupPairing ζ hζ` vanishes exactly when `a` is a norm from `L`. The identification
-`tr : H²(G_K, μₙ) ≃+ ZMod n` is arbitrary, and `K` need not be a local field. -/
+/-- *The symbol–norm criterion.* Let $`\zeta \in K` be a primitive {lean}`n`-th root of unity, with
+{lean}`n` invertible in {lean}`K`, and let $`L = K(s)` with $`s^n = b`. Then the local symbol
+$`(a, b)` along {lean}`kummerCupPairing ζ hζ` vanishes exactly when {lean}`a` is a norm from
+{lean}`L`. The identification
+$`\operatorname{tr} : H^2(G_K, \mu_n) \simeq_{+} \operatorname{ZMod}(n)` (the additive isomorphism
+{lean}`tr`) is arbitrary, and {lean}`K` need not be a local field. -/
 theorem localSymbol_eq_zero_iff_mem_normGroup (a b : Kˣ) {s : L}
     (hs : s ^ n = algebraMap K L b) (hgen : K⟮s⟯ = ⊤) :
     localSymbol (kummerCupPairing ζ hζ) tr (kummerClass K hn a) (kummerClass K hn b) = 0 ↔
@@ -90,9 +103,10 @@ theorem localSymbol_eq_zero_iff_mem_normGroup (a b : Kˣ) {s : L}
 
 /-! ### Fields isomorphic to the reals -/
 
-/-- **The real quadratic symbol.** Let `K` be a field isomorphic to `ℝ` through `e`, such as the
-completion of a field at a real place. The cup product `(a) ∪ (b)` of the mod-two Kummer classes of
-`a, b ∈ Kˣ` along the pairing of `-1` vanishes exactly when `a` or `b` is positive. -/
+/-- *The real quadratic symbol.* Let {lean}`K` be a field isomorphic to $`\mathbb{R}` through
+{lean}`e`, such as the completion of a field at a real place. The cup product $`(a) \cup (b)` of the
+mod-two Kummer classes of $`a, b \in K^x` along the pairing of $`-1` vanishes exactly when {lean}`a`
+or {lean}`b` is positive. -/
 theorem cup_kummerClass_eq_zero_iff_of_ringEquiv_real (a b : Kˣ) (e : K ≃+* ℝ)
     (hζ : IsPrimitiveRoot (-1 : K) 2) (hn : IsUnit ((2 : ℕ) : K)) :
     (kummerCupPairing (-1) hζ).cup 1 1 (kummerClass K hn a) (kummerClass K hn b) = 0 ↔

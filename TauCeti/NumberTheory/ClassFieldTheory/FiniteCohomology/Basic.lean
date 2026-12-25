@@ -13,47 +13,54 @@ public import TauCeti.NumberTheory.LocalField.Kummer
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Finiteness
 public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 public import Mathlib.Topology.Algebra.ClopenNhdofOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finiteness of `H⁰` and `H¹` of a finite Galois module over a local field
+# Finiteness of $`H^0` and $`H^1` of a finite Galois module over a local field
 
-Let `F` be a nonarchimedean local field, `n` a natural number invertible in `F`, and `A` a finite
-smooth discrete `G_F`-module killed by `n`, an object of `TauCeti.GalRep n F`.
-This file proves that the continuous cohomology groups `H⁰(G_F, A)` and `H¹(G_F, A)` are finite
-(`TauCeti.ClassFieldTheory.finite_continuousCohomology_of_le_one`).
+Let $`F` be a nonarchimedean local field, $`n` a natural number invertible in $`F`, and $`A` a
+finite smooth discrete $`G_F`-module killed by $`n`, an object of {name}`TauCeti.GalRep` for $`n`
+and $`F`. This file proves that the continuous cohomology groups $`H^0(G_F, A)` and $`H^1(G_F, A)`
+are finite ({forward}`TauCeti.ClassFieldTheory.finite_continuousCohomology_of_le_one`).
 
-The proof chooses a finite Galois extension `L/F` inside `Fˢ` that contains a primitive `n`th root
-of unity and over which `A` becomes a trivial module: the class field
-`TauCeti.ClassFieldTheory.classField F W` of an open normal subgroup `W` of `Gal(Fˢ/F)` contained
-in the kernel of the action and in the stabilizer of the root of unity. The reduction
-`TauCeti.ContinuousCohomology.finite_continuousCohomology_of_isOpen_of_normal_of_prime`, through
-coinduction from the image in `G_F` of the subgroup `Gal(Fˢ/L) ≅ G_L` and dévissage, leaves the
-trivial `G_L`-modules of prime order `ℓ ∣ n`. Such a module is `μ_ℓ(Lˢ)`, because `L` contains the
-`ℓ`th roots of unity, and the Kummer isomorphism `TauCeti.kummerIso` identifies `H¹(G_L, μ_ℓ)` with
-the group `Lˣ ⧸ (Lˣ)ˡ` of power classes, finite since `L` is a local field
-(`TauCeti.finite_H1_of_isPrimitiveRoot_of_natCard_dvd`). The finite extension `L` is a
+The proof chooses a finite Galois extension $`L/F` inside $`F^s` that contains a primitive $`n`th
+root of unity and over which $`A` becomes a trivial module: the class field
+{name}`TauCeti.ClassFieldTheory.classField` of an open normal subgroup $`W` of
+$`\operatorname{Gal}(F^s/F)` contained in the kernel of the action and in the stabilizer of the root
+of unity. The reduction
+{name}`TauCeti.ContinuousCohomology.finite_continuousCohomology_of_isOpen_of_normal_of_prime`,
+through coinduction from the image in $`G_F` of the subgroup $`\operatorname{Gal}(F^s/L) \cong G_L`
+and dévissage, leaves the trivial $`G_L`-modules of prime order $`\mathcal{l} \mid n`. Such a module
+is $`\mu_{\mathcal{l}}(L^s)`, because $`L` contains the $`\mathcal{l}`th roots of unity, and the
+Kummer isomorphism {name}`TauCeti.kummerIso` identifies $`H^1(G_L, \mu_{\mathcal{l}})` with the
+group $`L^x / (L^x)^l` of power classes, finite since $`L` is a local field
+({name}`TauCeti.finite_H1_of_isPrimitiveRoot_of_natCard_dvd`). The finite extension $`L` is a
 nonarchimedean local field for the spectral norm,
-`TauCeti.finiteExtension_isNonarchimedeanLocalField`.
+{name}`TauCeti.finiteExtension_isNonarchimedeanLocalField`.
 
-In degree two the same reduction applies verbatim as soon as `H²(G_L, μ_ℓ)` is finite. That group
-is the `ℓ`-torsion of the Brauer group of `L`, whose finiteness rests on the local invariant; this
-file does not treat degree two.
+In degree two the same reduction applies verbatim as soon as $`H^2(G_L, \mu_{\mathcal{l}})` is
+finite. That group is the $`\mathcal{l}`-torsion of the Brauer group of $`L`, whose finiteness rests
+on the local invariant; this file does not treat degree two.
 
 ## Main results
 
-* `TauCeti.ClassFieldTheory.exists_classField_trivializing`: a finite smooth Galois module becomes
-  trivial over a finite Galois extension containing the roots of unity of its exponent.
-* `TauCeti.ClassFieldTheory.finite_continuousCohomology_of_prime_ge_two`: reduction to trivial
-  prime-order coefficients in degrees at least two over local fields containing roots of unity.
-* `TauCeti.ClassFieldTheory.finite_continuousCohomology_of_le_one`: `Hⁱ(G_F, A)` is finite for
-  `i ≤ 1` and every finite smooth discrete `A : GalRep n F`, `n` invertible in `F`.
-* `TauCeti.ClassFieldTheory.finite_H1_of_nsmul_eq_zero`: explicit `H¹(G_F, M)` is finite for
-  every finite discrete `G_F`-module `M` whose exponent is nonzero in `F`.
+* {forward}`TauCeti.ClassFieldTheory.exists_classField_trivializing`: a finite smooth Galois module
+  becomes trivial over a finite Galois extension containing the roots of unity of its exponent.
+* {forward}`TauCeti.ClassFieldTheory.finite_continuousCohomology_of_prime_ge_two`: reduction to
+  trivial prime-order coefficients in degrees at least two over local fields containing roots of
+  unity.
+* {forward}`TauCeti.ClassFieldTheory.finite_continuousCohomology_of_le_one`: $`H^i(G_F, A)` is
+  finite for $`i \le 1` and every finite smooth discrete $`A` in
+  {name (full := TauCeti.GalRep)}`GalRep` for $`n` and $`F`, $`n` invertible in $`F`.
+* {forward}`TauCeti.ClassFieldTheory.finite_H1_of_nsmul_eq_zero`: explicit $`H^1(G_F, M)` is finite
+  for every finite discrete $`G_F`-module $`M` whose exponent is nonzero in $`F`.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. II, §5.2, Proposition 14.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. VII, §1.
+* J.-P. Serre, _Galois Cohomology_, Ch. II, §5.2, Proposition 14.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. VII, §1.
 -/
 
 public section
@@ -103,7 +110,7 @@ theorem exists_classField_trivializing (hn : (n : F) ≠ 0) (A : GalRep n F)
     fun g hg ↦ (hW hg).1⟩⟩
 
 /-- Finiteness of local Galois cohomology reduces to trivial modules of prime order over
-local fields containing the roots of unity of the exponent. Only degrees `2 ≤ j ≤ i` need
+local fields containing the roots of unity of the exponent. Only degrees $`2 \le j \le i` need
 arithmetic input; degree one follows from Kummer theory. The test group can be any compact
 topological copy of the absolute Galois group of such a field. -/
 theorem finite_continuousCohomology_of_prime_ge_two (hn : (n : F) ≠ 0) (A : GalRep n F)
@@ -163,19 +170,19 @@ theorem finite_continuousCohomology_of_prime_ge_two (hn : (n : F) ≠ 0) (A : Ga
     obtain ⟨u, hu, rfl⟩ := Subgroup.mem_map.1 hv
     exact hW u (hUW ▸ hu : u ∈ W.toSubgroup) a
 
-/-- **Finiteness of `H⁰` and `H¹` of a finite Galois module over a local field.** Let `F` be a
-nonarchimedean local field and `n` a natural number invertible in `F`. For every finite smooth
-discrete `G_F`-module `A` killed by `n`, the continuous cohomology `Hⁱ(G_F, A)` is finite for
-`i ≤ 1`. -/
+/-- *Finiteness of $`H^0` and $`H^1` of a finite Galois module over a local field.* Let {lean}`F` be
+a nonarchimedean local field and {lean}`n` a natural number invertible in {lean}`F`. For every
+finite smooth discrete $`G_F`-module {lean}`A` killed by {lean}`n`, the continuous cohomology
+$`H^i(G_F, A)` is finite for $`i \le 1`. -/
 theorem finite_continuousCohomology_of_le_one (hn : (n : F) ≠ 0) (A : GalRep n F)
     (hA : IsSmoothDiscrete (ZMod n) A) [Finite A.V] {i : ℕ} (hi : i ≤ 1) :
     Finite (continuousCohomology i A) := by
   exact finite_continuousCohomology_of_prime_ge_two hn A hA i
     fun _ _ _ _ _ _ _ _ _ _ _ _ _ hj₀ hj ↦ by omega
 
-/-- **Finiteness of explicit `H¹` (by exponent).** Let `F` be a nonarchimedean local field and `n`
-a natural number nonzero in `F`. For every finite discrete `G_F`-module `M` killed by `n`,
-`H¹(G_F, M)` is finite. -/
+/-- *Finiteness of explicit $`H^1` (by exponent).* Let {lean}`F` be a nonarchimedean local field and
+{lean}`n` a natural number nonzero in {lean}`F`. For every finite discrete $`G_F`-module {lean}`M`
+killed by {lean}`n`, $`H^1(G_F, M)` is finite. -/
 theorem finite_H1_of_nsmul_eq_zero (hn : (n : F) ≠ 0)
     (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
     [DistribMulAction (AbsoluteGaloisGroup F) M] [ContinuousSMul (AbsoluteGaloisGroup F) M]
