@@ -12,27 +12,36 @@ import TauCeti.Topology.Algebra.Star.Unitary
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Topology.Algebra.Group.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard compact subgroup of an adelic unitary group
 
-For a CM field `E` and a sign vector `s`, the standard compact subgroup of `G(s)` consists of
-those elements whose infinite component is unitary for the positive definite identity form and
-whose finite component belongs to the integral unitary group `K₀`. Its infinite factor is
-`U(diag s) ∩ U(n)`, and hence preserves the positive and negative coordinate subspaces.
+For a CM field $`E` and a sign vector $`s`, the standard compact subgroup of $`G(s)` consists of
+those elements whose infinite component is unitary for the positive definite identity form and whose
+finite component belongs to the integral unitary group $`K_0`. Its infinite factor is
+$`U(\operatorname{diag}(s)) \cap U(n)`, and hence preserves the positive and negative coordinate
+subspaces.
 
 This file constructs these subgroups and proves their compactness. They are the compact factors
 used in the Iwasawa decomposition of the adelic unitary group. Compactness at infinity follows
-by bounding the entries of a unitary matrix at every complex place; compactness of `K₀` is
+by bounding the entries of a unitary matrix at every complex place; compactness of $`K_0` is
 already available.
 
-The subgroup corresponds to `New.maxCompact` and its compactness to `New.isCompact_maxCompact`
-in `src/Lib/Adelic/Witt/IwasawaDecomposition.lean` of [ShortProof], the folder `grh` of
-https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`
-(Apache 2.0). The proofs here are independent of that formalization.
-`TauCeti.adelicUnitaryGroup.mem_maxCompact_iff_isOrthoIntegral` corresponds to
-`New.mem_maxCompact_iff_isOrthoIntegral_adeleMatrix` there; here the archimedean and finite
-components are treated separately.
+The subgroup corresponds to the source's maximal compact subgroup definition and its compactness to
+the source's compactness lemma for it in
+[src/Lib/Adelic/Witt/IwasawaDecomposition.lean][IwasawaDecomposition] of \[ShortProof\], the folder
+grh of https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0). The proofs here are
+independent of that formalization.
+{forward}`TauCeti.adelicUnitaryGroup.mem_maxCompact_iff_isOrthoIntegral` corresponds to the source's
+membership criterion for its maximal compact subgroup in terms of the adele matrix there; here the
+archimedean and finite components are treated separately.
+
+[IwasawaDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Witt/IwasawaDecomposition.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -49,15 +58,16 @@ section Infinite
 variable (E : Type*) [Field E] [CharZero E] [Algebra.IsIntegral ℚ E] [IsCMField E]
   {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The infinite compact factor `K_∞(s) = U(diag s) ∩ U(n)`, as a subgroup of `G_∞(s)`. -/
+/-- The infinite compact factor $`K_{\infty}(s) = U(\operatorname{diag}(s)) \cap U(n)`, as a
+subgroup of $`G_{\infty}(s)`. -/
 def infiniteAdelicUnitaryGroup.maxCompact (s : ι → ℤˣ) :
     Subgroup (infiniteAdelicUnitaryGroup E s) :=
   (unitarySubgroup (GL ι (InfiniteAdeleRing E))).subgroupOf (infiniteAdelicUnitaryGroup E s)
 
 variable {E}
 
-/-- The infinite compact factor is the identity-form unitary subgroup of `GL_n(E_∞)`, restricted
-to `G_∞(s)`. -/
+/-- The infinite compact factor is the identity-form unitary subgroup of
+$`\operatorname{GL}_n(E_{\infty})`, restricted to $`G_{\infty}(s)`. -/
 theorem infiniteAdelicUnitaryGroup.maxCompact_def (s : ι → ℤˣ) :
     infiniteAdelicUnitaryGroup.maxCompact E s =
       (unitarySubgroup (GL ι (InfiniteAdeleRing E))).subgroupOf
@@ -72,8 +82,8 @@ theorem infiniteAdelicUnitaryGroup.mem_maxCompact_iff {s : ι → ℤˣ}
       (g : GL ι (InfiniteAdeleRing E)) ∈ unitarySubgroup (GL ι (InfiniteAdeleRing E)) :=
   Iff.rfl
 
-/-- Membership in the infinite compact factor is checked place by place: read in `ℂ` through the
-embedding attached to each infinite place, the matrix is unitary. -/
+/-- Membership in the infinite compact factor is checked place by place: read in $`\mathbb{C}`
+through the embedding attached to each infinite place, the matrix is unitary. -/
 theorem infiniteAdelicUnitaryGroup.mem_maxCompact_iff_forall_place {s : ι → ℤˣ}
     (g : infiniteAdelicUnitaryGroup E s) :
     g ∈ infiniteAdelicUnitaryGroup.maxCompact E s ↔ ∀ w : InfinitePlace E,
@@ -87,7 +97,8 @@ theorem infiniteAdelicUnitaryGroup.mem_maxCompact_iff_forall_place {s : ι → �
       (forall_congr' fun _ ↦ Matrix.mem_unitaryGroup_iff'.symm))
 
 variable (E) in
-/-- The identity-form unitary subgroup `U(n)(E_∞)` of `GL_n(E_∞)` is compact. -/
+/-- The identity-form unitary subgroup $`U(n)(E_{\infty})` of $`\operatorname{GL}_n(E_{\infty})` is
+compact. -/
 theorem isCompact_unitarySubgroup_GL_infiniteAdeleRing :
     IsCompact (unitarySubgroup (GL ι (InfiniteAdeleRing E)) :
       Set (GL ι (InfiniteAdeleRing E))) := by
@@ -109,7 +120,7 @@ theorem isCompact_unitarySubgroup_GL_infiniteAdeleRing :
   simpa only [map_apply, infiniteAdeleToComplex_apply] using entry_norm_bound_of_unitary
     (Matrix.map_mem_unitary (infiniteAdeleToComplex E w) (infiniteAdeleToComplex_star w ·) hM) i j
 
-/-- The infinite compact factor is closed in `G_∞(s)`. -/
+/-- The infinite compact factor is closed in $`G_{\infty}(s)`. -/
 theorem infiniteAdelicUnitaryGroup.isClosed_maxCompact (s : ι → ℤˣ) :
     IsClosed (infiniteAdelicUnitaryGroup.maxCompact E s :
       Set (infiniteAdelicUnitaryGroup E s)) :=
@@ -133,15 +144,16 @@ end Infinite
 variable (E : Type*) [Field E] [NumberField E] [IsCMField E]
   {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The standard compact subgroup `K_∞(s) × K₀` of the adelic unitary group `G(s)`. -/
+/-- The standard compact subgroup $`K_{\infty}(s) \times K_0` of the adelic unitary group $`G(s)`.
+-/
 def adelicUnitaryGroup.maxCompact (s : ι → ℤˣ) : Subgroup (adelicUnitaryGroup E s) :=
   (infiniteAdelicUnitaryGroup.maxCompact E s).comap (adelicUnitaryGroup.infinitePart E s) ⊓
     (integralAdelicUnitaryGroup E ι).comap (adelicUnitaryGroup.finitePart E s)
 
 variable {E}
 
-/-- The standard compact subgroup is the intersection of the preimages of `K_∞(s)` and `K₀` under
-the two component maps. -/
+/-- The standard compact subgroup is the intersection of the preimages of $`K_{\infty}(s)` and
+$`K_0` under the two component maps. -/
 theorem adelicUnitaryGroup.maxCompact_def (s : ι → ℤˣ) :
     adelicUnitaryGroup.maxCompact E s =
       (infiniteAdelicUnitaryGroup.maxCompact E s).comap (adelicUnitaryGroup.infinitePart E s) ⊓
@@ -156,8 +168,9 @@ theorem adelicUnitaryGroup.mem_maxCompact_iff {s : ι → ℤˣ} (g : adelicUnit
       adelicUnitaryGroup.finitePart E s g ∈ integralAdelicUnitaryGroup E ι :=
   Iff.rfl
 
-/-- An element `κ` of `G(s)` lies in the standard compact subgroup `K_max = K_∞(s) × K₀` exactly
-when its matrix is orthonormal at the infinite places and integral at the finite places. -/
+/-- An element {lean}`κ` of $`G(s)` lies in the standard compact subgroup
+$`K_{\mathrm{max}} = K_\infty(s) \times K_0` exactly when its matrix is orthonormal at the infinite
+places and integral at the finite places. -/
 theorem adelicUnitaryGroup.mem_maxCompact_iff_isOrthoIntegral {s : ι → ℤˣ}
     {κ : adelicUnitaryGroup E s} :
     κ ∈ adelicUnitaryGroup.maxCompact E s ↔
@@ -169,8 +182,8 @@ theorem adelicUnitaryGroup.mem_maxCompact_iff_isOrthoIntegral {s : ι → ℤˣ}
     adelicUnitaryGroup.coe_finitePart]
   exact ⟨fun ⟨h₁, h₂⟩ ↦ ⟨h₁, h₂⟩, fun ⟨h₁, h₂⟩ ↦ ⟨h₁, h₂⟩⟩
 
-/-- The infinite component of `g` lies in `K_∞(s)` exactly when the matrix of `g` at every
-infinite place is unitary for the identity form. -/
+/-- The infinite component of {lean}`g` lies in $`K_{\infty}(s)` exactly when the matrix of
+{lean}`g` at every infinite place is unitary for the identity form. -/
 theorem adelicUnitaryGroup.infinitePart_mem_maxCompact_iff {s : ι → ℤˣ}
     (g : adelicUnitaryGroup E s) :
     adelicUnitaryGroup.infinitePart E s g ∈ infiniteAdelicUnitaryGroup.maxCompact E s ↔

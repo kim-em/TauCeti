@@ -15,73 +15,86 @@ import TauCeti.LinearAlgebra.Charpoly.CoprimeFactor
 import TauCeti.LinearAlgebra.Matrix.Idempotent.Conjugacy
 import TauCeti.Topology.Algebra.Ring.Idempotent
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The block diagonal locus at a split place is a slice
 
-Let `E` be a CM field, `G_f` its finite adelic unitary group, `w` a finite place of `E` and
-`E_w` the completion. For `P ∈ E_w[X]` the **characteristic polynomial locus**
-`charpolyLocus E ι w P` is the set of `y ∈ G_f` whose component `y_w ∈ GL_n(E_w)` has
-characteristic polynomial `P`; for a further polynomial `p` and a matrix `ε` the
-**block locus** `blockLocus E ι w P p ε` is the subset where moreover `p(y_w) = ε`.
+Let $`E` be a CM field, $`G_f` its finite adelic unitary group, $`w` a finite place of $`E` and
+$`E_w` the completion. For $`P \in E_w[X]` the *characteristic polynomial locus*
+$`\operatorname{charpolyLocus}(E, \iota, w, P)` is the set of $`y \in G_f` whose component
+$`y_w \in \operatorname{GL}_n(E_w)` has characteristic polynomial $`P`; for a further polynomial
+$`p` and a matrix $`\varepsilon` the *block locus*
+$`\operatorname{blockLocus}(E, \iota, w, P, p, \varepsilon)` is the subset where moreover
+$`p(y_w) = \varepsilon`.
 
-Let `A`, `B` be monic with `u * A + v * B = 1` in `E_w[X]`. If `y_w` has characteristic
-polynomial `A * B`, then `(v * B)(y_w)` is the idempotent projecting onto the kernel of `A(y_w)`,
-of rank `deg A`. For an idempotent `ε` of rank `deg A`, for instance the diagonal projector onto
-`deg A` coordinates, the elements with `(v * B)(y_w) = ε` are those for which `y_w` is block
-diagonal with respect to `ε` with the block of characteristic polynomial `A` on the range of `ε`
-(commuting with `ε` alone is not enough: that block could have characteristic polynomial `B`).
-At a split place `w`, where `GL_n(E_w)` acts on `G_f` by conjugation through the embedding
-`ι_w = ofSplitPlace E ι w hw`, the block locus is then a slice in the characteristic polynomial
-locus, with stabiliser the units commuting with `ε` (the Levi subgroup of block diagonal
-matrices):
+Let $`A`, $`B` be monic with $`u \cdot A + v \cdot B = 1` in $`E_w[X]`. If $`y_w` has characteristic
+polynomial $`A \cdot B`, then $`(v \cdot B)(y_w)` is the idempotent projecting onto the kernel of
+$`A(y_w)`, of rank $`\deg A`. For an idempotent $`\varepsilon` of rank $`\deg A`, for instance the
+diagonal projector onto $`\deg A` coordinates, the elements with $`(v \cdot B)(y_w) = \varepsilon`
+are those for which $`y_w` is block diagonal with respect to $`\varepsilon` with the block of
+characteristic polynomial $`A` on the range of $`\varepsilon` (commuting with $`\varepsilon` alone
+is not enough: that block could have characteristic polynomial $`B`). At a split place $`w`, where
+$`\operatorname{GL}_n(E_w)` acts on $`G_f` by conjugation through the embedding
+$`\iota_w = \operatorname{ofSplitPlace}(E, \iota, w, hw)`, the block locus is then a slice in the
+characteristic polynomial locus, with stabiliser the units commuting with $`\varepsilon` (the Levi
+subgroup of block diagonal matrices):
 
 * every element of the characteristic polynomial locus is conjugate into the block locus, since
   idempotent matrices of equal rank are conjugate;
-* a conjugate `ι_w(g) y ι_w(g)⁻¹` of a point of the block locus lies in it exactly when `g`
-  commutes with `ε`;
-* near a point `y` of the block locus, the idempotents `(v * B)(x_w)` are close to `ε` and hence
-  conjugate to it by matrices close to `1` (`IsIdempotentElem.eventually_exists_semiconjBy`).
+* a conjugate $`\iota_w(g) y \iota_w(g)^{-1}` of a point of the block locus lies in it exactly when
+  $`g` commutes with $`\varepsilon`;
+* near a point $`y` of the block locus, the idempotents $`(v \cdot B)(x_w)` are close to
+  $`\varepsilon` and hence conjugate to it by matrices close to $`1`
+  ({name}`IsIdempotentElem.eventually_exists_semiconjBy`).
 
 This is the first half of the vanishing of invariant distributions supported on elements whose
 characteristic polynomial at a split place has two coprime factors (after Deligne, Kazhdan and
 Vignéras): the slice reduces such a distribution to the Levi subgroup through
-`TauCeti.IsSlice.map_eq_zero_of_integral_eq_zero_of_eq_fiberIntegral`.
+{name (scope := "TauCeti.RepresentationTheory.Smooth.SliceDescent")}`TauCeti.IsSlice.map_eq_zero_of_integral_eq_zero_of_eq_fiberIntegral`.
 
 ## Main definitions
 
-* `TauCeti.finiteAdelicUnitaryGroup.charpolyLocus E ι w P`: the elements whose component at `w`
-  has characteristic polynomial `P`.
-* `TauCeti.finiteAdelicUnitaryGroup.blockLocus E ι w P p ε`: the elements of
-  `charpolyLocus E ι w P` whose component `y_w` at `w` satisfies `p(y_w) = ε`.
+* $`\operatorname{charpolyLocus}(E, \iota, w, P)`: the elements whose component at $`w`
+  has characteristic polynomial $`P`.
+* $`\operatorname{blockLocus}(E, \iota, w, P, p, \varepsilon)`: the elements of
+  $`\operatorname{charpolyLocus}(E, \iota, w, P)` whose component $`y_w` at $`w` satisfies
+  $`p(y_w) = \varepsilon`.
 
 ## Main results
 
-* `TauCeti.finiteAdelicUnitaryGroup.isClosed_charpolyLocus`: the characteristic polynomial locus
-  is closed.
-* `TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace_mul_mul_inv_mem_blockLocus_iff`:
-  `ι_w(g) y ι_w(g)⁻¹` lies in the block locus exactly when `y` lies in the characteristic
-  polynomial locus and `g` conjugates `p(y_w)` to `ε`.
-* `TauCeti.finiteAdelicUnitaryGroup.isSlice_blockLocus`: for `u * A + v * B = 1` and an
-  idempotent `ε` of rank `deg A`, the block locus for `A * B`, `v * B` and `ε` is a slice in the
-  characteristic polynomial locus of `A * B` for the conjugation action of `GL_n(E_w)` through
-  `ι_w`, with stabiliser the units commuting with `ε`.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.isClosed_charpolyLocus`: the characteristic polynomial
+  locus is closed.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace_mul_mul_inv_mem_blockLocus_iff`:
+  $`\iota_w(g) y \iota_w(g)^{-1}` lies in the block locus exactly when $`y` lies in the
+  characteristic polynomial locus and $`g` conjugates $`p(y_w)` to $`\varepsilon`.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.isSlice_blockLocus`: for $`u \cdot A + v \cdot B = 1`
+  and an idempotent $`\varepsilon` of rank $`\deg A`, the block locus for $`A \cdot B`, $`v \cdot B`
+  and $`\varepsilon` is a slice in the characteristic polynomial locus of $`A \cdot B` for the
+  conjugation action of $`\operatorname{GL}_n(E_w)` through $`\iota_w`, with stabiliser the units
+  commuting with $`\varepsilon`.
 
 ## References
 
 * P. Deligne, D. Kazhdan, M.-F. Vignéras, *Représentations des algèbres centrales simples
-  p-adiques*, in *Représentations des groupes réductifs sur un corps local*, Hermann, 1984, for
+  p-adiques*, in _Représentations des groupes réductifs sur un corps local_, Hermann, 1984, for
   the vanishing of invariant distributions on classes with coprime factors at a place.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean`, declarations `New.charpolyLocus`,
-`New.blockLocus`, `New.semiconjBy_aeval_atPlace_conj`, `New.conj_mem_blockLocus_iff` and
-`New.isSlice_blockLocus`. There the stabiliser is the block diagonal group of a coordinate
-projector; here `ε` is any idempotent of rank `deg A`, and the conjugacy of idempotents of equal
-rank is `Matrix.exists_semiconjBy_of_isIdempotentElem`.
+[grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean][CoprimeFactors], declarations the source's
+characteristic polynomial locus, the source's block locus, the source's lemma that conjugation
+semiconjugates polynomial evaluation at the place, the source's membership criterion for conjugates
+in the block locus and the source's slice theorem for the block locus. There the stabiliser is the
+block diagonal group of a coordinate projector; here $`\varepsilon` is any idempotent of rank
+$`\deg A`, and the conjugacy of idempotents of equal rank is
+{name}`Matrix.exists_semiconjBy_of_isIdempotentElem`.
+
+[CoprimeFactors]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean
 -/
 
 public section
@@ -96,16 +109,17 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
   [DecidableEq ι] {w : HeightOneSpectrum (𝓞 E)}
 
 variable (E ι w) in
-/-- The **characteristic polynomial locus**: the elements of `G_f` whose component at `w` has
-characteristic polynomial `P`. -/
+/-- The *characteristic polynomial locus*: the elements of $`G_f` whose component at {lean}`w` has
+characteristic polynomial {lean}`P`. -/
 def charpolyLocus (P : (w.adicCompletion E)[X]) : Set (finiteAdelicUnitaryGroup E ι) :=
   {y | (proj E ι w y : Matrix ι ι (w.adicCompletion E)).charpoly = P}
 
 variable (E ι w) in
-/-- The **block locus**: the elements `y` of `charpolyLocus E ι w P` whose component `y_w` at `w`
-satisfies `p(y_w) = ε`. When `p = v * B` for monic `A`, `B` with `P = A * B` and
-`u * A + v * B = 1`, and `ε` is a coordinate projector, these are the `y` for which `y_w` is block
-diagonal for `ε` with the block of characteristic polynomial `A` on the range of `ε`. -/
+/-- The *block locus*: the elements $`y` of {lean}`charpolyLocus E ι w P` whose component $`y_w` at
+{lean}`w` satisfies $`p(y_w) = \varepsilon`. When $`p = v \cdot B` for monic $`A`, $`B` with
+$`P = A \cdot B` and $`u \cdot A + v \cdot B = 1`, and {lean}`ε` is a coordinate projector, these
+are the $`y` for which $`y_w` is block diagonal for {lean}`ε` with the block of characteristic
+polynomial $`A` on the range of {lean}`ε`. -/
 def blockLocus (P p : (w.adicCompletion E)[X]) (ε : Matrix ι ι (w.adicCompletion E)) :
     Set (finiteAdelicUnitaryGroup E ι) :=
   {y ∈ charpolyLocus E ι w P | aeval (proj E ι w y : Matrix ι ι (w.adicCompletion E)) p = ε}
@@ -131,15 +145,16 @@ theorem isClosed_charpolyLocus (P : (w.adicCompletion E)[X]) :
 
 variable (hw : w.conjPlace ≠ w)
 
-/-- `ι_w(g) y ι_w(g)⁻¹` lies in the characteristic polynomial locus exactly when `y` does. -/
+/-- $`\iota_w(g) y \iota_w(g)^{-1}` lies in the characteristic polynomial locus exactly when
+{lean}`y` does. -/
 theorem ofSplitPlace_mul_mul_inv_mem_charpolyLocus_iff {P : (w.adicCompletion E)[X]}
     {g : GL ι (w.adicCompletion E)} {y : finiteAdelicUnitaryGroup E ι} :
     ofSplitPlace E ι w hw g * y * (ofSplitPlace E ι w hw g)⁻¹ ∈ charpolyLocus E ι w P ↔
       y ∈ charpolyLocus E ι w P := by
   simp [charpoly_units_conj]
 
-/-- For a polynomial `p`, the matrix `g` conjugates `p(y_w)` to `p` of the component at `w` of
-`ι_w(g) y ι_w(g)⁻¹`. -/
+/-- For a polynomial {lean}`p`, the matrix {lean}`g` conjugates $`p(y_w)` to {lean}`p` of the
+component at {lean}`w` of $`\iota_w(g) y \iota_w(g)^{-1}`. -/
 theorem semiconjBy_aeval_proj_ofSplitPlace_mul_mul_inv (g : GL ι (w.adicCompletion E))
     (y : finiteAdelicUnitaryGroup E ι) (p : (w.adicCompletion E)[X]) :
     SemiconjBy (g : Matrix ι ι (w.adicCompletion E))
@@ -150,8 +165,8 @@ theorem semiconjBy_aeval_proj_ofSplitPlace_mul_mul_inv (g : GL ι (w.adicComplet
   refine SemiconjBy.smeval_right ?_ p
   simp [SemiconjBy, mul_assoc]
 
-/-- `ι_w(g) y ι_w(g)⁻¹` lies in the block locus exactly when `y` lies in the characteristic
-polynomial locus and `g` conjugates `p(y_w)` to `ε`. -/
+/-- $`\iota_w(g) y \iota_w(g)^{-1}` lies in the block locus exactly when {lean}`y` lies in the
+characteristic polynomial locus and {lean}`g` conjugates $`p(y_w)` to {lean}`ε`. -/
 theorem ofSplitPlace_mul_mul_inv_mem_blockLocus_iff {P p : (w.adicCompletion E)[X]}
     {ε : Matrix ι ι (w.adicCompletion E)} {g : GL ι (w.adicCompletion E)}
     {y : finiteAdelicUnitaryGroup E ι} :
@@ -163,8 +178,8 @@ theorem ofSplitPlace_mul_mul_inv_mem_blockLocus_iff {P p : (w.adicCompletion E)[
   rw [SemiconjBy, (semiconjBy_aeval_proj_ofSplitPlace_mul_mul_inv hw g y p).eq,
     Units.mul_left_inj]
 
-/-- If `y` lies in the characteristic polynomial locus and `g ε = p(y_w) g`, then `y` is the
-conjugate `ι_w(g) x ι_w(g)⁻¹` of a point `x` of the block locus. -/
+/-- If {lean}`y` lies in the characteristic polynomial locus and $`g \varepsilon = p(y_w) g`, then
+{lean}`y` is the conjugate $`\iota_w(g) x \iota_w(g)^{-1}` of a point $`x` of the block locus. -/
 theorem exists_mem_blockLocus_ofSplitPlace_mul_mul_inv_eq {P p : (w.adicCompletion E)[X]}
     {ε : Matrix ι ι (w.adicCompletion E)} {g : GL ι (w.adicCompletion E)}
     {y : finiteAdelicUnitaryGroup E ι} (hy : y ∈ charpolyLocus E ι w P)
@@ -177,10 +192,11 @@ theorem exists_mem_blockLocus_ofSplitPlace_mul_mul_inv_eq {P p : (w.adicCompleti
 
 variable {A B u v : (w.adicCompletion E)[X]} {ε : Matrix ι ι (w.adicCompletion E)}
 
-/-- **The block locus is a slice.** Let `u * A + v * B = 1` and let `ε` be an idempotent matrix
-of rank `deg A`. For the conjugation action of `GL_n(E_w)` on `G_f` through `ι_w`, the elements
-`y` with `χ(y_w) = A * B` and `(v * B)(y_w) = ε` form a slice in the elements with
-`χ(y_w) = A * B`, with stabiliser the units commuting with `ε`. -/
+/-- *The block locus is a slice.* Let $`u \cdot A + v \cdot B = 1` and let {lean}`ε` be an
+idempotent matrix of rank $`\deg A`. For the conjugation action of $`\operatorname{GL}_n(E_w)` on
+$`G_f` through $`\iota_w`, the elements $`y` with $`\chi(y_w) = A \cdot B` and
+$`(v \cdot B)(y_w) = \varepsilon` form a slice in the elements with $`\chi(y_w) = A \cdot B`, with
+stabiliser the units commuting with {lean}`ε`. -/
 theorem isSlice_blockLocus (huv : u * A + v * B = 1) (hε : IsIdempotentElem ε)
     (hrank : ε.rank = A.natDegree) :
     IsSlice (ofSplitPlace E ι w hw) (Submonoid.centralizer {ε}).units

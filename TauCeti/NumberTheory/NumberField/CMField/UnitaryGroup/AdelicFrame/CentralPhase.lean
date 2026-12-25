@@ -9,23 +9,26 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.RationalMatrices
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 
+set_option doc.verso true
+
 /-!
 # The central character of a rational frame
 
-In the mixed model of a split unitary dual pair the central parameter `M` acts on the
-slice indexed by the adelic frame `U` by the character of half the trace of
-`(−2 j M) Gram(U)`. The Gram matrix here uses the signature form at infinity and the
-identity form at the finite places. For a rational frame `X` written in the coordinates
-of a framed hermitian space `V`, this character has rational label `−j • (Xᴴ V.gram X)`.
-Consequently multiplication by the coefficient character at `j • β` gives the trivial character
-precisely on the Gram fibre at `β` when `j ≠ 0`.
+In the mixed model of a split unitary dual pair the central parameter $`M` acts on the slice indexed
+by the adelic frame $`U` by the character of half the trace of $`(-2 j M) \operatorname{Gram}(U)`.
+The Gram matrix here uses the signature form at infinity and the identity form at the finite places.
+For a rational frame $`X` written in the coordinates of a framed hermitian space $`V`, this
+character has rational label $`-j \cdot (X^{\mathsf{H}} \operatorname{gram}(V)\, X)`, with
+{name}`TauCeti.FramedHermitianSpace.gram` the Gram matrix of $`V`. Consequently multiplication by
+the coefficient character at $`j \cdot \beta` gives the trivial character precisely on the Gram
+fibre at $`\beta` when $`j \ne 0`.
 
-The calculation is the phase computation in `New.Space.Splitting.thetaTerm_radicalCentre_mul`
-in [grh-lean, DescentVanishing.lean][phase]. It is the step that extracts the Gram fibre from
+The calculation is the phase computation in the source's lemma on the theta term at the radical
+centre in [grh-lean, DescentVanishing.lean][phase]. It is the step that extracts the Gram fibre from
 the Fourier coefficient of a theta lift along the centre of a unipotent radical: integrating the
-character `ψ(tr(b (Q[v] − T)))` over the symmetric matrices `b` keeps only the vectors `v` with
-`Q[v] = T`. This is the calculation displayed before Proposition 2.1.1 in Section 2.1 of
-P. Walls, *The theta correspondence, periods of automorphic forms and special values of standard
+character $`\psi(tr(b (Q[v] - T)))` over the symmetric matrices $`b` keeps only the vectors $`v`
+with $`Q[v] = T`. This is the calculation displayed before Proposition 2.1.1 in Section 2.1 of P.
+Walls, *The theta correspondence, periods of automorphic forms and special values of standard
 automorphic L-functions*, arXiv:1501.01565 (2015), there for symplectic-orthogonal pairs.
 
 [phase]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/DescentVanishing.lean#L199-L218
@@ -43,8 +46,8 @@ namespace TauCeti
 variable {E ι p q : Type*} [Field E] [NumberField E] [Fintype ι] [DecidableEq ι]
 
 /-- The standard adelic additive character evaluated at half the trace of the matrix product
-`(−2 j M) Gram(U)` for a frame `U` in model coordinates. The archimedean Gram matrix uses the
-signs `s` and the finite Gram matrix uses the identity. -/
+$`(-2 j M) \operatorname{Gram}(U)` for a frame {lean}`U` in model coordinates. The archimedean Gram
+matrix uses the signs {lean}`s` and the finite Gram matrix uses the identity. -/
 def centralFramePhase [IsCMField E] [Fintype p] (s : ι → ℤˣ) (j : E)
     (U : Matrix ι p (InfiniteAdeleRing E) × Matrix ι p 𝔸ᶠ[E]) (M : Matrix p p 𝔸[E]) : Circle :=
   let G : Matrix p p 𝔸[E] := (Matrix.prodEquiv p p (InfiniteAdeleRing E) 𝔸ᶠ[E]).symm
@@ -52,9 +55,9 @@ def centralFramePhase [IsCMField E] [Fintype p] (s : ι → ℤˣ) (j : E)
   GlobalNumberFields.adeleAddChar E
     (algebraMap E 𝔸[E] (2⁻¹ : E) * ((algebraMap E 𝔸[E] (-j * 2) • M) * G).trace)
 
-/-- The central frame phase of any frame `U` unfolded: the standard character of half the trace of
-`(−2 j M)` times the Gram matrix of `U`, assembled from its signed archimedean and its finite
-Gram matrices. -/
+/-- The central frame phase of any frame {lean}`U` unfolded: the standard character of half the
+trace of $`(-2 j M)` times the Gram matrix of {lean}`U`, assembled from its signed archimedean and
+its finite Gram matrices. -/
 theorem centralFramePhase_def [IsCMField E] [Fintype p] (s : ι → ℤˣ) (j : E)
     (U : Matrix ι p (InfiniteAdeleRing E) × Matrix ι p 𝔸ᶠ[E]) (M : Matrix p p 𝔸[E]) :
     centralFramePhase s j U M =
@@ -117,7 +120,7 @@ theorem pairing_rationalFrameCoords (X : Matrix ι p E) (Y : Matrix ι q E) :
       V.star_mul_gram_mul_snd _ _).trans (conjTranspose_map_mul_mul algebraMap_star_comm _ _ _)
 
 /-- The half trace in frame coordinates is the trace character labelled by the negative
-`j`-multiple of the rational Gram matrix. -/
+{lean}`j`-multiple of the rational Gram matrix. -/
 theorem centralFramePhase_rationalFrameCoords [Fintype p] (j : E) (X : Matrix ι p E)
     (M : Matrix p p 𝔸[E]) :
     centralFramePhase s j (V.rationalFrameCoords X) M =
@@ -130,7 +133,7 @@ theorem centralFramePhase_rationalFrameCoords [Fintype p] (j : E) (X : Matrix ι
   rw [h]
 
 /-- Multiplying the central frame phase by the Fourier test character gives the trivial
-character exactly when the frequency parameter vanishes or the rational Gram matrix is `β`. -/
+character exactly when the frequency parameter vanishes or the rational Gram matrix is {lean}`β`. -/
 theorem forall_mul_centralFramePhase_eq_one_iff [Fintype p] (j : E) (X : Matrix ι p E)
     (β : Matrix p p E) :
     (∀ M : Matrix p p 𝔸[E],

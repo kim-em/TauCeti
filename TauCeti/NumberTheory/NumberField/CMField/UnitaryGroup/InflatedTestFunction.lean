@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ResidueLevel
 import TauCeti.Algebra.MonoidAlgebra.FactorAverage
 import TauCeti.RepresentationTheory.Smooth.CompactSupport.Inflation
 
+set_option doc.verso true
+
 /-!
 # Cuspidality of inflated test functions
 
@@ -19,10 +21,12 @@ only the factor at the selected place needs to have vanishing coset sums. This g
 functions for trace comparison, and left multiplication by the ambient group algebra preserves
 the cuspidality condition.
 
-The adelic transfer is that of `New.isCuspidalAt_convIndicator_tupleIdem` in
-`Lib/Adelic/TraceFormula/CuspidalType.lean` of [lsernau/grh-lean][short-proof].
+The adelic transfer is that of the source's auxiliary cuspidality lemma in
+[Lib/Adelic/TraceFormula/CuspidalType.lean][CuspidalType] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/CuspidalType.lean
+
+[CuspidalType]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/CuspidalType.lean
 -/
 
 public section
@@ -41,7 +45,7 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
 
 /-- Vanishing finite coset sums give a cuspidal test function after pulling back through
 reduction, extending by zero and multiplying on the left in the ambient group algebra. The
-caller supplies the simultaneous reduction kernel as a compact open subgroup `U`. -/
+caller supplies the simultaneous reduction kernel as a compact open subgroup {lean}`U`. -/
 theorem isCuspidalAt_convIndicator_residueLevel {R : Type*} [Semiring R] {x : σ}
     (hw : ∀ j ≠ x, w j ≠ w x) (hc : ∀ j, (w x).conjPlace ≠ w j)
     {U : OpenSubgroup (finiteAdelicUnitaryGroup E ι)}
@@ -83,7 +87,7 @@ theorem isCuspidalAt_convIndicator_residueLevel {R : Type*} [Semiring R] {x : σ
 
 omit [DecidableEq σ] in
 /-- If the reduced coefficients factor over a finite family of places, vanishing of the
-sum over every two-sided translate of each proper coordinate unipotent radical in factor `x`
+sum over every two-sided translate of each proper coordinate unipotent radical in factor {lean}`x`
 is enough for cuspidality after convolution at the reduction kernel and left multiplication. -/
 theorem isCuspidalAt_convIndicator_residueLevel_of_coeff_eq_prod
     {R : Type*} [CommSemiring R] [Fintype σ] {x : σ}
@@ -108,7 +112,7 @@ theorem isCuspidalAt_convIndicator_residueLevel_of_coeff_eq_prod
 omit [DecidableEq σ] in
 /-- Lift the coefficients of a residue tensor by any section of reduction. If one factor's
 coefficient is cyclically invariant and has zero unipotent coset sums, the test function at the
-caller-supplied reduction kernel `U` is cuspidal there, even after left multiplication by an
+caller-supplied reduction kernel {lean}`U` is cuspidal there, even after left multiplication by an
 arbitrary group-algebra element. -/
 theorem isCuspidalAt_convIndicator_tuple {R : Type*} [CommSemiring R] [Fintype σ] {x : σ}
     (hw : ∀ j ≠ x, w j ≠ w x) (hc : ∀ j, (w x).conjPlace ≠ w j)

@@ -67,11 +67,12 @@ whose theta norm is at most that of $`f`.
   (here {forward}`TauCeti.PolarizedPeriodMap.hasGoodReduction_one`), the source's
   New.ThetaTori.PeriodMap.thetaNorm_thetaCoord (here
   {forward}`TauCeti.PolarizedPeriodMap.thetaNorm_thetaCoord`), the source's
-  [New.ThetaTori.PeriodMap.formSpan_eq_normBall][PELThetaTori-1023] and the source's
-  [New.ThetaTori.PeriodMap.thetaCoord_vector_ne_zero][PELThetaTori-1064]. Here the theta norm of $`\theta_t` is compared
-  with that of $`\vartheta` at every valuation, without good reduction, the forms of degree $`r^j`
-  are the $`r^j`-th power of the $`O`-span of the theta coordinates, and the theta coordinates of
-  every nonzero theta function for $`\Lambda_0` are shown to have no common zero.
+  [New.ThetaTori.PeriodMap.formSpan\_eq\_normBall][PELThetaTori-1023] and the source's
+  [New.ThetaTori.PeriodMap.thetaCoord\_vector\_ne\_zero][PELThetaTori-1064]. Here the theta
+  norm of $`\theta_t` is compared with that of $`\vartheta` at every valuation, without good
+  reduction, the forms of degree $`r^j` are the $`r^j`-th power of the $`O`-span of the theta
+  coordinates, and the theta coordinates of every nonzero theta function for $`\Lambda_0` are
+  shown to have no common zero.
 
 [PELThetaTori]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/ThetaModuli/PELThetaTori.lean
 [riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5

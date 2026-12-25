@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Basic
 import TauCeti.Algebra.Star.Unitary.Basic
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Projective
 
+set_option doc.verso true
+
 /-!
 # Integral scalar matrices in the finite adelic unitary group
 

@@ -7,45 +7,53 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.GradedBessel.Unimodular
 import TauCeti.MeasureTheory.Measure.Haar.ContinuousMulEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The archimedean and the finite points of the adelic Bessel group
 
-Let `Y` be a grading of the hermitian space `V = (J, x)` over a CM field `E`, and `R(𝔸) ⊆ G(s)` its
-adelic Bessel group. Its **archimedean points** `R_∞ ⊆ G_∞(s)` are the `g` with `(g, 1) ∈ R(𝔸)`,
-and its **finite points** `R_f ⊆ G_f` the `t` with `(1, t) ∈ R(𝔸)`. Since `R(𝔸)` is defined by a
-condition at the infinite and a condition at the finite places, `(g, t) ↦ (g, t)` identifies
-`R_∞ × R_f` with `R(𝔸)` as topological groups. For `N ≠ 0`, both factors are unimodular, as
-`R(𝔸)` is.
+Let $`Y` be a grading of the hermitian space $`V = (J, x)` over a CM field $`E`, and
+$`R(\mathbb{A}) \subseteq G(s)` its adelic Bessel group. Its *archimedean points*
+$`R_{\infty} \subseteq G_{\infty}(s)` are the $`g` with $`(g, 1) \in R(\mathbb{A})`, and its *finite
+points* $`R_f \subseteq G_f` the $`t` with $`(1, t) \in R(\mathbb{A})`. Since $`R(\mathbb{A})` is
+defined by a condition at the infinite and a condition at the finite places,
+$`(g, t) \mapsto (g, t)` identifies $`R_{\infty} \times R_f` with $`R(\mathbb{A})` as topological
+groups. For $`N \ne 0`, both factors are unimodular, as $`R(\mathbb{A})` is.
 
-Finally, let `K` be a level of `G_f` (an open subgroup of `K₀`). There is a constant `c ≠ 0`,
-depending on the Haar measures and on `K`, such that every integrable `f` on `R(𝔸)` that vanishes
-off `R_∞ × t₀ (K ∩ R_f)` and equals `a(g)` at `(g, t₀ t)` has `a` integrable on `R_∞` and
-`∫_{R(𝔸)} f = c ∫_{R_∞} a`.
+Finally, let $`K` be a level of $`G_f` (an open subgroup of $`K_0`). There is a constant $`c \ne 0`,
+depending on the Haar measures and on $`K`, such that every integrable $`f` on $`R(\mathbb{A})` that
+vanishes off $`R_{\infty} \times t_0 (K \cap R_f)` and equals $`a(g)` at $`(g, t_0 t)` has $`a`
+integrable on $`R_{\infty}` and $`\int_{R(\mathbb{A})} f = c \int_{R_{\infty}} a`.
 
 ## Main definitions
 
-* `TauCeti.FramedHermitianSpace.besselInfinite`, `TauCeti.FramedHermitianSpace.besselFinite`:
-  the groups `R_∞` and `R_f`.
-* `TauCeti.FramedHermitianSpace.besselProdEquiv`: the isomorphism `R_∞ × R_f ≃ₜ* R(𝔸)`.
+* {forward}`TauCeti.FramedHermitianSpace.besselInfinite`,
+  {forward}`TauCeti.FramedHermitianSpace.besselFinite`: the groups $`R_{\infty}` and $`R_f`.
+* {forward}`TauCeti.FramedHermitianSpace.besselProdEquiv`: the isomorphism
+  $`R_{\infty} \times R_f \simeq_{t*} R(\mathbb{A})` of topological groups.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.isMulRightInvariant_besselInfinite`,
-  `TauCeti.FramedHermitianSpace.isMulRightInvariant_besselFinite`: for `N ≠ 0`, `R_∞` and `R_f`
-  are unimodular.
-* `TauCeti.FramedHermitianSpace.exists_integral_eq_smul_integral_besselInfinite`: the reduction of
-  an integral over `R(𝔸)` to one over `R_∞`.
+* {forward}`TauCeti.FramedHermitianSpace.isMulRightInvariant_besselInfinite`,
+  {forward}`TauCeti.FramedHermitianSpace.isMulRightInvariant_besselFinite`: for $`N \ne 0`,
+  $`R_{\infty}` and $`R_f` are unimodular.
+* {forward}`TauCeti.FramedHermitianSpace.exists_integral_eq_smul_integral_besselInfinite`: the
+  reduction of an integral over $`R(\mathbb{A})` to one over $`R_{\infty}`.
 
 ## Attribution
 
-Adapted from `New.Grading.besselProdEquiv`, `New.Grading.exists_measurePreserving_besselProdEquiv`,
-`New.Grading.isMulRightInvariant_haar_besselReal` and
-`New.Grading.exists_integral_eq_mul_integral_besselReal` in
-`src/Lib/Weil/Periods/RealAndFinitePoints.lean`, and from `New.Grading.besselFin` in
-`src/Lib/Weil/Periods/Grading.lean`, of leanprover-community/riemann-hypothesis at commit
-`bc0e48a9c6` (Apache 2.0, Copyright 2026 Anthropic, PBC), which descends from
-https://github.com/lsernau/grh-lean. Unimodularity of the finite points is new here.
+Adapted from the source's New.Grading.besselProdEquiv, the source's lemma that besselProdEquiv is
+measure-preserving up to a positive constant, the source's lemma that Haar measure on the real
+Bessel group is right invariant and the source's lemma expressing an integral as a constant times an
+integral over the real Bessel group in
+[src/Lib/Weil/Periods/RealAndFinitePoints.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/Periods/RealAndFinitePoints.lean),
+and from the source's New.Grading.besselFin in
+[src/Lib/Weil/Periods/Grading.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/Periods/Grading.lean),
+of leanprover-community/riemann-hypothesis at commit bc0e48a9c6 (Apache 2.0, Copyright 2026
+Anthropic, PBC), which descends from https://github.com/lsernau/grh-lean. Unimodularity of the
+finite points is new here.
 -/
 
 public section
@@ -59,57 +67,59 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
   [DecidableEq ι] {s : ι → ℤˣ} (V : FramedHermitianSpace E s) {X : Type*} [Fintype X]
   [DecidableEq X] {m : ℕ} {N c : E} (Y : V.gram.Grading X m N c)
 
-/-- The **archimedean points** `R_∞ ⊆ G_∞(s)` of the adelic Bessel group: the `g` with
-`(g, 1) ∈ R(𝔸)`. -/
+/-- The *archimedean points* $`R_{\infty} \subseteq G_{\infty}(s)` of the adelic Bessel group: the
+$`g` with $`(g, 1) \in R(\mathbb{A})`. -/
 def besselInfinite : Subgroup (infiniteAdelicUnitaryGroup E s) :=
   (V.besselGroup Y).comap (ofInfinite E s)
 
-/-- The **finite points** `R_f ⊆ G_f` of the adelic Bessel group: the `t` with `(1, t) ∈ R(𝔸)`. -/
+/-- The *finite points* $`R_f \subseteq G_f` of the adelic Bessel group: the $`t` with
+$`(1, t) \in R(\mathbb{A})`. -/
 def besselFinite : Subgroup (finiteAdelicUnitaryGroup E ι) :=
   (V.besselGroup Y).comap (ofFinite E s)
 
-/-- `g ∈ R_∞` exactly when `(g, 1) ∈ R(𝔸)`. -/
+/-- $`g \in R_{\infty}` exactly when $`(g, 1) \in R(\mathbb{A})`. -/
 @[simp] theorem mem_besselInfinite_iff {g : infiniteAdelicUnitaryGroup E s} :
     g ∈ V.besselInfinite Y ↔ ofInfinite E s g ∈ V.besselGroup Y :=
   -- `besselInfinite` is by definition a preimage.
   Iff.rfl
 
-/-- `t ∈ R_f` exactly when `(1, t) ∈ R(𝔸)`. -/
+/-- $`t \in R_f` exactly when $`(1, t) \in R(\mathbb{A})`. -/
 @[simp] theorem mem_besselFinite_iff {t : finiteAdelicUnitaryGroup E ι} :
     t ∈ V.besselFinite Y ↔ ofFinite E s t ∈ V.besselGroup Y :=
   -- `besselFinite` is by definition a preimage.
   Iff.rfl
 
-/-- The infinite graded coordinates of `(1, t)` are trivial. -/
+/-- The infinite graded coordinates of $`(1, t)` are trivial. -/
 @[simp] theorem infiniteGradedCoords_ofFinite (t : finiteAdelicUnitaryGroup E ι) :
     V.infiniteGradedCoords Y (ofFinite E s t) = 1 := by
   ext : 3; simp [coe_ofFinite, Matrix.one_apply]
 
-/-- The finite graded coordinates of `(g, 1)` are trivial. -/
+/-- The finite graded coordinates of $`(g, 1)` are trivial. -/
 @[simp] theorem finiteGradedCoords_ofInfinite (g : infiniteAdelicUnitaryGroup E s) :
     V.finiteGradedCoords Y (ofInfinite E s g) = 1 := by
   ext : 3; simp [coe_ofInfinite, Matrix.one_apply]
 
-/-- The infinite graded coordinates of `(g_∞, 1)` are those of `g`. -/
+/-- The infinite graded coordinates of $`(g_{\infty}, 1)` are those of {lean}`g`. -/
 @[simp] theorem infiniteGradedCoords_ofInfinite_infinitePart (g : adelicUnitaryGroup E s) :
     V.infiniteGradedCoords Y (ofInfinite E s (infinitePart E s g)) =
       V.infiniteGradedCoords Y g := by
   conv_rhs => rw [← ofFinite_finitePart_mul_ofInfinite_infinitePart g]
   rw [map_mul, infiniteGradedCoords_ofFinite, one_mul]
 
-/-- The finite graded coordinates of `(1, g_f)` are those of `g`. -/
+/-- The finite graded coordinates of $`(1, g_f)` are those of {lean}`g`. -/
 @[simp] theorem finiteGradedCoords_ofFinite_finitePart (g : adelicUnitaryGroup E s) :
     V.finiteGradedCoords Y (ofFinite E s (finitePart E s g)) = V.finiteGradedCoords Y g := by
   conv_rhs => rw [← ofFinite_finitePart_mul_ofInfinite_infinitePart g]
   rw [map_mul, finiteGradedCoords_ofInfinite, mul_one]
 
-/-- `g ∈ R(𝔸)` exactly when `g_∞ ∈ R_∞` and `g_f ∈ R_f`. -/
+/-- $`g \in R(\mathbb{A})` exactly when $`g_{\infty} \in R_{\infty}` and $`g_f \in R_f`. -/
 theorem mem_besselGroup_iff_infinitePart_finitePart {g : adelicUnitaryGroup E s} :
     g ∈ V.besselGroup Y ↔
       infinitePart E s g ∈ V.besselInfinite Y ∧ finitePart E s g ∈ V.besselFinite Y := by
   simp [one_mem]
 
-/-- **`R(𝔸)` is the product of `R_∞` and `R_f`** as a topological group: `(g, t) ↦ (g, t)`. -/
+/-- *$`R(\mathbb{A})` is the product of $`R_{\infty}` and $`R_f`* as a topological group:
+$`(g, t) \mapsto (g, t)`. -/
 def besselProdEquiv : V.besselInfinite Y × V.besselFinite Y ≃ₜ* V.besselGroup Y where
   toFun z := ⟨ofInfinite E s z.1 * ofFinite E s z.2, mul_mem z.1.property z.2.property⟩
   invFun g := (⟨infinitePart E s g,
@@ -130,45 +140,46 @@ def besselProdEquiv : V.besselInfinite Y × V.besselFinite Y ≃ₜ* V.besselGro
     (((continuous_infinitePart s).comp continuous_subtypeVal).subtype_mk _)
     (((continuous_finitePart s).comp continuous_subtypeVal).subtype_mk _)
 
-/-- `besselProdEquiv` sends `(g, t)` to `(g, 1) (1, t) = (g, t)`. -/
+/-- {name}`besselProdEquiv` sends $`(g, t)` to $`(g, 1)(1, t) = (g, t)`. -/
 @[simp] theorem coe_besselProdEquiv (z : V.besselInfinite Y × V.besselFinite Y) :
     (V.besselProdEquiv Y z : adelicUnitaryGroup E s) = ofInfinite E s z.1 * ofFinite E s z.2 :=
   (rfl)
 
-/-- The first component of `besselProdEquiv⁻¹ g` is the infinite part `g_∞`. -/
+/-- The first component of $`\operatorname{besselProdEquiv}^{-1}(g)` is the infinite part
+$`g_{\infty}`. -/
 @[simp] theorem coe_besselProdEquiv_symm_fst (g : V.besselGroup Y) :
     (((V.besselProdEquiv Y).symm g).1 : infiniteAdelicUnitaryGroup E s) = infinitePart E s g := by
   conv_rhs => rw [← (V.besselProdEquiv Y).apply_symm_apply g, coe_besselProdEquiv]
   simp
 
-/-- The second component of `besselProdEquiv⁻¹ g` is the finite part `g_f`. -/
+/-- The second component of $`\operatorname{besselProdEquiv}^{-1}(g)` is the finite part $`g_f`. -/
 @[simp] theorem coe_besselProdEquiv_symm_snd (g : V.besselGroup Y) :
     (((V.besselProdEquiv Y).symm g).2 : finiteAdelicUnitaryGroup E ι) = finitePart E s g := by
   conv_rhs => rw [← (V.besselProdEquiv Y).apply_symm_apply g, coe_besselProdEquiv]
   simp
 
-/-- `R_∞` is closed in `G_∞(s)`. -/
+/-- $`R_{\infty}` is closed in $`G_{\infty}(s)`. -/
 theorem isClosed_besselInfinite :
     IsClosed (V.besselInfinite Y : Set (infiniteAdelicUnitaryGroup E s)) :=
   (V.isClosed_besselGroup Y).preimage (continuous_ofInfinite s)
 
-/-- `R_f` is closed in `G_f`. -/
+/-- $`R_f` is closed in $`G_f`. -/
 theorem isClosed_besselFinite : IsClosed (V.besselFinite Y : Set (finiteAdelicUnitaryGroup E ι)) :=
   (V.isClosed_besselGroup Y).preimage (continuous_ofFinite s)
 
-/-- `R_∞` is second countable, as a subspace of `G_∞(s)`. -/
+/-- $`R_{\infty}` is second countable, as a subspace of $`G_{\infty}(s)`. -/
 instance : SecondCountableTopology (V.besselInfinite Y) :=
   TopologicalSpace.Subtype.secondCountableTopology _
 
-/-- `R_f` is second countable, as a subspace of `G_f`. -/
+/-- $`R_f` is second countable, as a subspace of $`G_f`. -/
 instance : SecondCountableTopology (V.besselFinite Y) :=
   TopologicalSpace.Subtype.secondCountableTopology _
 
-/-- `R_∞` is locally compact, as a closed subgroup of `G_∞(s)`. -/
+/-- $`R_{\infty}` is locally compact, as a closed subgroup of $`G_{\infty}(s)`. -/
 instance : LocallyCompactSpace (V.besselInfinite Y) :=
   (V.isClosed_besselInfinite Y).isClosedEmbedding_subtypeVal.locallyCompactSpace
 
-/-- `R_f` is locally compact, as a closed subgroup of `G_f`. -/
+/-- $`R_f` is locally compact, as a closed subgroup of $`G_f`. -/
 instance : LocallyCompactSpace (V.besselFinite Y) :=
   (V.isClosed_besselFinite Y).isClosedEmbedding_subtypeVal.locallyCompactSpace
 
@@ -181,26 +192,29 @@ variable [MeasurableSpace (V.besselGroup Y)] [BorelSpace (V.besselGroup Y)]
   (ν₁ : Measure (V.besselInfinite Y)) [ν₁.IsHaarMeasure]
   (ν₂ : Measure (V.besselFinite Y)) [ν₂.IsHaarMeasure]
 
-/-- For Haar measures `ν₁` on `R_∞`, `ν₂` on `R_f` and `μ` on `R(𝔸)`, the isomorphism
-`R_∞ × R_f ≃ₜ* R(𝔸)` carries `ν₁ × ν₂` to `c • μ` for some `c > 0`. -/
+/-- For Haar measures {lean}`ν₁` on $`R_{\infty}`, {lean}`ν₂` on $`R_f` and {lean}`μ` on
+$`R(\mathbb{A})`, the isomorphism $`R_{\infty} \times R_f \simeq_{t*} R(\mathbb{A})` of topological
+groups carries $`\nu_1 \times \nu_2` to $`c \cdot \mu` for some $`c > 0`. -/
 theorem exists_measurePreserving_besselProdEquiv :
     ∃ c : NNReal, 0 < c ∧ MeasurePreserving (V.besselProdEquiv Y) (ν₁.prod ν₂) (c • μ) :=
   (V.besselProdEquiv Y).exists_measurePreserving_smul _ μ
 
-/-- **`R_∞` is unimodular**: for `N ≠ 0`, every left Haar measure on `R_∞` is right invariant. -/
+/-- *$`R_{\infty}` is unimodular*: for $`N \ne 0`, every left Haar measure on $`R_{\infty}` is right
+invariant. -/
 theorem isMulRightInvariant_besselInfinite (hN : N ≠ 0) : ν₁.IsMulRightInvariant :=
   ((V.besselProdEquiv Y).isMulRightInvariant_of_prod
     (fun μ _ ↦ V.isMulRightInvariant_besselGroup Y μ hN) ν₁ haar).1
 
-/-- **`R_f` is unimodular**: for `N ≠ 0`, every left Haar measure on `R_f` is right invariant. -/
+/-- *$`R_f` is unimodular*: for $`N \ne 0`, every left Haar measure on $`R_f` is right invariant. -/
 theorem isMulRightInvariant_besselFinite (hN : N ≠ 0) : ν₂.IsMulRightInvariant :=
   ((V.besselProdEquiv Y).isMulRightInvariant_of_prod
     (fun μ _ ↦ V.isMulRightInvariant_besselGroup Y μ hN) haar ν₂).2
 
-/-- **Integrals over `R(𝔸)` of functions supported on a coset of a level in the finite variable.**
-Let `K` be a level of `G_f`. There is `c ≠ 0` such that for every `t₀ ∈ R_f` and every integrable
-`f` on `R(𝔸)` with `f (g, t₀ t) = 1_K(t) • a(g)` for `g ∈ R_∞` and `t ∈ R_f`, the function `a` is
-integrable on `R_∞` and `∫_{R(𝔸)} f = c ∫_{R_∞} a`. -/
+/-- *Integrals over $`R(\mathbb{A})` of functions supported on a coset of a level in the finite
+variable.* Let {lean}`K` be a level of $`G_f`. There is $`c \ne 0` such that for every
+$`t_0 \in R_f` and every integrable $`f` on $`R(\mathbb{A})` with $`f(g, t_0 t) = 1_K(t) \cdot a(g)`
+for $`g \in R_{\infty}` and $`t \in R_f`, the function $`a` is integrable on $`R_{\infty}` and
+$`\int_{R(\mathbb{A})} f = c \int_{R_{\infty}} a`. -/
 theorem exists_integral_eq_smul_integral_besselInfinite {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {K : Subgroup (finiteAdelicUnitaryGroup E ι)}
     (hK : IsUnitaryLevel K) :

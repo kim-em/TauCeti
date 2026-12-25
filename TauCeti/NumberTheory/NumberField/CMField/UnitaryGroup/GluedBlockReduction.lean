@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Conjugate
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.IntegralGL
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 
+set_option doc.verso true
+
 /-!
 # Reduction of a block unitary group in a glued lattice basis
 
@@ -19,11 +21,13 @@ group, but its reductions at split pairs where the basis change is integral real
 full product of the smaller general linear groups. The congruence index is the order of
 that product.
 
-This is the split-place calculation for `New.Filling.exists_mulEquiv_reducedImage_besselH`
-and `New.Filling.relIndex_sourceLevel` in `New/Spanning/Unfolding/ReducedGroups.lean` of
-[lsernau/grh-lean][short-proof].
+This is the split-place calculation for the source's lemma on a multiplicative equivalence of the
+reduced image with the Bessel group and the source's lemma on the relative index of the source level
+in [New/Spanning/Unfolding/ReducedGroups.lean][ReducedGroups] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
+
+[ReducedGroups]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/ReducedGroups.lean
 -/
 
 public noncomputable section

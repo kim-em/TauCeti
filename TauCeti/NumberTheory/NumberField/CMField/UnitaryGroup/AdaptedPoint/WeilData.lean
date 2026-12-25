@@ -8,29 +8,38 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdaptedPoint
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Data
 import TauCeti.NumberTheory.NumberField.CMField.IntegralAdeleNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adapted points from Weil data
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` over `V₀` along `p`. Adapted
-points exist (`TauCeti.IsotropicSplitting.exists_isAdapted`) once there are integral finite adeles
-`c` and `ε` with `conj c · c = -1` and `ε + conj ε = 1`. When the CM field `E` contains primitive
-fourth and seventh roots of unity, `c` is supplied by
-`NumberField.IsCMField.exists_star_mul_self_eq_neg_one`, and Weil data `W` of `E` supply `ε` as the
-image of their trace-one element (`TauCeti.WeilData.traceOne`). So adapted points exist for every
-`t ∈ GL_p(𝔸)`, with no constants to choose.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` over $`V_0` along $`p`. Adapted
+points exist ({name}`TauCeti.IsotropicSplitting.exists_isAdapted`) once there are integral finite
+adeles $`c` and $`\varepsilon` with $`\operatorname{conj}(c) \cdot c = -1` and
+$`\varepsilon + \operatorname{conj}(\varepsilon) = 1`. When the CM field $`E` contains primitive
+fourth and seventh roots of unity, $`c` is supplied by
+{name}`NumberField.IsCMField.exists_star_mul_self_eq_neg_one`, and Weil data $`W` of $`E` supply
+$`\varepsilon` as the image of their trace-one element ({name}`TauCeti.WeilData.traceOne`). So
+adapted points exist for every $`t \in \operatorname{GL}_p(\mathbb{A})`, with no constants to
+choose.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.exists_isAdapted_of_isPrimitiveRoot`: adapted points, with their
-  frame data and integral constants, exist for Weil data with primitive fourth and seventh roots
-  of unity.
+* {forward}`TauCeti.IsotropicSplitting.exists_isAdapted_of_isPrimitiveRoot`: adapted points, with
+  their frame data and integral constants, exist for Weil data with primitive fourth and seventh
+  roots of unity.
 
 ## References
 
-Ported from the construction of adapted points in `src/Lib/Weil/MixedModel/ZeroTerm.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+Ported from the construction of adapted points in [src/Lib/Weil/MixedModel/ZeroTerm.lean][ZeroTerm]
+of https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[ZeroTerm]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ZeroTerm.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -47,12 +56,14 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} 
   (D : IsotropicSplitting V.gram V₀.gram p) {Φ : CMType E} (W : WeilData Φ)
 
 include W in
-/-- **Adapted points exist** for a CM field with Weil data containing primitive fourth and seventh
-roots of unity: for every `t ∈ GL_p(𝔸)` there are integral finite adeles `c` and `ε` with
-`conj c · c = -1` and `ε + conj ε = 1`, a point `γ ∈ G(s)` adapted to `t` and a bijection
-`e : (p ⊕ p) ⊕ n₀ ≃ n` such that `s ∘ e` is the sign vector of `H_p ⊕ V₀` and the matrix of `γ`
-with columns reordered by `e` is `(x⁻¹ l (t⁻¹)*, x⁻¹ k t, x⁻¹ ι x₀) · diag(x_H, 1)`, with `x_H`
-the adelic frame of the hyperbolic space `H_p` of `c` and `ε`. -/
+/-- *Adapted points exist* for a CM field with Weil data containing primitive fourth and seventh
+roots of unity: for every $`t \in \operatorname{GL}_p(\mathbb{A})` there are integral finite adeles
+$`c` and $`\varepsilon` with $`\operatorname{conj}(c) \cdot c = -1` and
+$`\varepsilon + \operatorname{conj}(\varepsilon) = 1`, a point $`\gamma \in G(s)` adapted to
+{lean}`t` and a bijection $`e : (p \oplus p) \oplus n_0 \simeq n` such that $`s \circ e` is the sign
+vector of $`H_p \oplus V_0` and the matrix of $`\gamma` with columns reordered by $`e` is
+$`(x^{-1} l (t^{-1})^*, x^{-1} k t, x^{-1} \iota x_0) \cdot \operatorname{diag}(x_H, 1)`, with
+$`x_H` the adelic frame of the hyperbolic space $`H_p` of $`c` and $`\varepsilon`. -/
 theorem exists_isAdapted_of_isPrimitiveRoot {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4)
     (h₇ : IsPrimitiveRoot ζ₇ 7) (t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) :
     ∃ (c ε : 𝔸ᶠ[E]) (hc : star c * c = -1) (hε : ε + star ε = 1),

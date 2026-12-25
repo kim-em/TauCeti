@@ -7,24 +7,32 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PointLattice.Basic
 
+set_option doc.verso true
+
 /-!
 # Transfer through the projection of a point lattice
 
-An upper bound on the intersection of a finite adelic point lattice with a summand
-controls the image of the reference lattice under a map on that summand. This uses
-self-duality of the ambient lattices: test the proposed image against the target
-lattice and pull the test vector back through the adjoints
-(`TauCeti.FramedHermitianSpace.exists_isAdjointPair_finiteForm`). Only the ambient
-self-duality is needed, not double duality on the projected lattices. We write `Λ_x` for
-`V.finiteLattice x` and `Λ'_y` for `V'.finiteLattice y`.
+An upper bound on the intersection of a finite adelic point lattice with a summand controls the
+image of the reference lattice under a map on that summand. This uses self-duality of the ambient
+lattices: test the proposed image against the target lattice and pull the test vector back through
+the adjoints ({name}`TauCeti.FramedHermitianSpace.exists_isAdjointPair_finiteForm`). Only the
+ambient self-duality is needed, not double duality on the projected lattices. We write $`\Lambda_x`
+for {name}`TauCeti.FramedHermitianSpace.finiteLattice` of $`V` at $`x` and $`\Lambda'_y` for
+{name}`TauCeti.FramedHermitianSpace.finiteLattice` of $`V'` at $`y`.
 
 ## Provenance
 
-* The lower-bound step of `New.Grading.smul_latticeMinus_le_of_map_latticePlus` in
-  `grh/src/New/UpperBound/Seesaw/Sandwich.lean` of `grh-lean`
-  (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0), the shortening of a string.
+* The lower-bound step of
+  [New.Grading.smul\_latticeMinus\_le\_of\_map\_latticePlus][Sandwich-144] in
+  [grh/src/New/UpperBound/Seesaw/Sandwich.lean][Sandwich] of the grh-lean project
+  (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0), the
+  shortening of a string.
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #50923](https://github.com/TauCetiProject/TauCeti/pull/50923).
+
+[Sandwich]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/Sandwich.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Sandwich-144]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/Sandwich.lean#L144
 -/
 
 public noncomputable section
@@ -41,11 +49,12 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 local notation "A" => 𝔸ᶠ[E]
 local notation "O" => FiniteAdeleRing.integralAdeles (𝓞 E) E
 
-/-- Let `W` be a summand whose complement `Q` is orthogonal to it for the finite form, and `p`
-the projection onto `W` along `Q`. If `a` times the intersection of `Λ_x` with `W` lies in
-`Λ_{x₀}`, and `b` times the image of `Λ_x` under `f ∘ p` lies in `Λ'_y`, then `star a * b` times
-the image of `Λ_{x₀}` under `f ∘ p` lies in `Λ'_y`. No containment of all of `Λ_x` in `Λ_{x₀}`
-is required. -/
+/-- Let {lean}`W` be a summand whose complement {lean}`Q` is orthogonal to it for the finite form,
+and $`p` the projection onto {lean}`W` along {lean}`Q`. If {lean}`a` times the intersection of
+$`\Lambda_x` with {lean}`W` lies in $`\Lambda_{x_0}`, and {lean}`b` times the image of $`\Lambda_x`
+under $`f \circ p` lies in $`\Lambda'_y`, then {lean}`star a * b` times the image of
+$`\Lambda_{x_0}` under $`f \circ p` lies in $`\Lambda'_y`. No containment of all of $`\Lambda_x` in
+$`\Lambda_{x_0}` is required. -/
 theorem smul_map_projection_finiteLattice_le_of_smul_inf_le (V : FramedHermitianSpace E s)
     (V' : FramedHermitianSpace E t) {W Q : Submodule A (ι → A)} (h : IsCompl W Q)
     (hQ : Q ≤ W.orthogonalBilin V.finiteForm) (f : (ι → A) →ₗ[A] (κ → A))
@@ -92,13 +101,14 @@ theorem smul_map_projection_finiteLattice_le_of_smul_inf_le (V : FramedHermitian
   simpa only [LinearMap.restrictScalars_apply, LinearMap.comp_apply, htest] using
     V.finiteForm_mem_integralAdeles x₀ hz₀ hv
 
-/-- Let `W` be a summand whose complement `Q` is orthogonal to it for the finite form, and `p`
-the projection onto `W` along `Q`. If `q ^ k` times the intersection of `Λ_x` with `W` lies in
-`Λ_{x₀}`, the image of `Λ_{x₀}` under `f ∘ p` contains `c • L` for a unit `c`, and
-`star q * c⁻¹` times the image of `Λ_x` under `f ∘ p` lies in `Λ'_y`, then
-`star q ^ (k + 1) • L ≤ Λ'_y`.
+/-- Let {lean}`W` be a summand whose complement {lean}`Q` is orthogonal to it for the finite form,
+and $`p` the projection onto {lean}`W` along {lean}`Q`. If $`q^k` times the intersection of
+$`\Lambda_x` with {lean}`W` lies in $`\Lambda_{x_0}`, the image of $`\Lambda_{x_0}` under
+$`f \circ p` contains $`c \cdot L` for a unit {lean}`c`, and {lean}`star q * c⁻¹` times the image of
+$`\Lambda_x` under $`f \circ p` lies in $`\Lambda'_y`, then
+$`\operatorname{star}(q)^{k + 1} \cdot L \le \Lambda'_y`.
 
-This is one step of the string-lattice bound, where `L` is the intersection of the next
+This is one step of the string-lattice bound, where {lean}`L` is the intersection of the next
 reference lattice with its string summand. -/
 theorem star_pow_smul_le_finiteLattice_of_map_projection (V : FramedHermitianSpace E s)
     (V' : FramedHermitianSpace E t) {W Q : Submodule A (ι → A)} (h : IsCompl W Q)

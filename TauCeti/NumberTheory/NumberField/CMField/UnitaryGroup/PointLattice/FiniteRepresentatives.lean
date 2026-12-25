@@ -7,41 +7,52 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.BoundedPointLattices
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PointLattice.Witt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many representatives of the points under the lattice bounds
 
-Let `V = (J, x)` be a hermitian space with adelic frame over a CM field `E` containing a primitive
-fourth and a primitive seventh root of unity, `W` a submodule of `𝔸_fⁿ` over the finite adeles
-containing the columns of a matrix `B` with a left inverse, and `a, b ∈ 𝔸_f` units. Say that a
-finite unitary point `g` *satisfies the bounds* if `a (Λ_1 ∩ W) ⊆ Λ_g ∩ W` and
-`b (Λ_g ∩ W) ⊆ Λ_1 ∩ W`, where `Λ_g` is the point lattice of `g`. Let `T` be a set of finite places
-stable under conjugation, with `a` and `b` having integral inverses away from `T`.
+Let $`V = (J, x)` be a hermitian space with adelic frame over a CM field $`E` containing a primitive
+fourth and a primitive seventh root of unity, $`W` a submodule of $`\mathbb{A}_f^n` over the finite
+adeles containing the columns of a matrix $`B` with a left inverse, and $`a, b \in \mathbb{A}_f`
+units. Say that a finite unitary point $`g` _satisfies the bounds_ if
+$`a (\Lambda_1 \cap W) \subseteq \Lambda_g \cap W` and
+$`b (\Lambda_g \cap W) \subseteq \Lambda_1 \cap W`, where $`\Lambda_g` is the point lattice of $`g`.
+Let $`T` be a set of finite places stable under conjugation, with $`a` and $`b` having integral
+inverses away from $`T`.
 
-Then there is a finite set `S` of points supported on `T` such that for every `g` satisfying the
-bounds, some point `r` fixing the columns of `B` has `r g ∈ S K₀`. The proof takes one point for
-each of the finitely many lattices `Λ_g ∩ W` (`finite_image_finiteLattice_inf`) and keeps its cut
-along `T`, which has the same intersection with `W` (`finiteLattice_cut_inf_eq`). Since the
-columns of `B` lie in `W`, points with the same intersection with `W` have the same preimage under
-`B`, so they are carried to one another, up to `K₀`, by a point fixing `B`
-(`exists_mul_eq_and_finiteLattice_mul_eq`).
+Then there is a finite set $`S` of points supported on $`T` such that for every $`g` satisfying the
+bounds, some point $`r` fixing the columns of $`B` has $`r g \in S K_0`. The proof takes one point
+for each of the finitely many lattices $`\Lambda_g \cap W`
+({name (full := TauCeti.FramedHermitianSpace.finite_image_finiteLattice_inf)}`finite_image_finiteLattice_inf`)
+and keeps its cut along $`T`, which has the same intersection with $`W`
+({name (full := TauCeti.FramedHermitianSpace.finiteLattice_cut_inf_eq)}`finiteLattice_cut_inf_eq`).
+Since the columns of $`B` lie in $`W`, points with the same intersection with $`W` have the same
+preimage under $`B`, so they are carried to one another, up to $`K_0`, by a point fixing $`B`
+({name (full := TauCeti.FramedHermitianSpace.exists_mul_eq_and_finiteLattice_mul_eq)}`exists_mul_eq_and_finiteLattice_mul_eq`).
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.exists_finite_mul_mem_mul_integralAdelicUnitaryGroup`: finitely
-  many points supported on `T` represent, up to points fixing `B` and `K₀`, all points satisfying
-  the bounds.
+* {forward}`TauCeti.FramedHermitianSpace.exists_finite_mul_mem_mul_integralAdelicUnitaryGroup`:
+  finitely many points supported on $`T` represent, up to points fixing $`B` and $`K_0`, all points
+  satisfying the bounds.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/Weil/Periods/LatticeBounds.lean`, declaration
-`New.Grading.exists_finite_representatives`. Here `W` is any submodule containing the columns of a
-matrix with a left inverse, in place of the complement `X^⊥` of a graded space, the bounds are given
-by arbitrary units `a`, `b` in place of `(star q)ᵏ`, `qᵏ`, and `r` is a point fixing `B` in place of
-a point of the finite Bessel subgroup. The bounds are assumed of `g` itself rather than of some
-point of its orbit under that subgroup, and the gradedness of the lattices is not used.
+[grh/src/Lib/Weil/Periods/LatticeBounds.lean][LatticeBounds], declaration
+[`New.Grading.exists_finite_representatives`][LatticeBounds-195]. Here $`W` is any submodule
+containing the columns of a matrix with a left inverse, in place of the complement $`X^\perp` of
+a graded space, the bounds are given by arbitrary units $`a`, $`b` in place of
+$`(\operatorname{star} q)^k`, $`q^k`, and $`r` is a point fixing $`B` in place of a point of the
+finite Bessel subgroup. The bounds are assumed of $`g` itself rather than of some point of its
+orbit under that subgroup, and the gradedness of the lattices is not used.
+
+[LatticeBounds]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/LatticeBounds.lean
+[LatticeBounds-195]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/LatticeBounds.lean#L195
 -/
 
 public section
@@ -56,13 +67,14 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ι → ℤˣ}
   (V : FramedHermitianSpace E s)
 
-/-- **Finitely many representatives of the points under the bounds.** Let `E` contain a primitive
-fourth and a primitive seventh root of unity, `B` have a left inverse `M` over `𝔸ᶠ` and columns in
-`W`, `T` be a set of finite places stable under conjugation, and `a, b` be units of `𝔸ᶠ` with
-`c a = e_{Tᶜ}` and `c' b = e_{Tᶜ}` for some integral `c, c'`. Then there is a finite set `S` of
-points supported on `T` such that for every `g` with `a (Λ_1 ∩ W) ⊆ Λ_g ∩ W` and
-`b (Λ_g ∩ W) ⊆ Λ_1 ∩ W`, some point `r`, read in rational coordinates as `x_f r x_f⁻¹`, fixes the
-columns of `B` and has `r g ∈ S K₀`. -/
+/-- *Finitely many representatives of the points under the bounds.* Let {lean}`E` contain a
+primitive fourth and a primitive seventh root of unity, {lean}`B` have a left inverse {lean}`M` over
+$`\mathbb{A}^f` and columns in {lean}`W`, {lean}`T` be a set of finite places stable under
+conjugation, and $`a, b` be units of $`\mathbb{A}^f` with $`c a = e_{T^c}` and $`c' b = e_{T^c}` for
+some integral $`c, c'`. Then there is a finite set $`S` of points supported on {lean}`T` such that
+for every $`g` with $`a (\Lambda_1 \cap W) \subseteq \Lambda_g \cap W` and
+$`b (\Lambda_g \cap W) \subseteq \Lambda_1 \cap W`, some point $`r`, read in rational coordinates as
+$`x_f r x_f^{-1}`, fixes the columns of {lean}`B` and has $`r g \in S K_0`. -/
 theorem exists_finite_mul_mem_mul_integralAdelicUnitaryGroup {ζ₄ ζ₇ : E}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7) {κ : Type*} [Fintype κ]
     [DecidableEq κ] {W : Submodule 𝔸ᶠ[E] (ι → 𝔸ᶠ[E])} {B : Matrix ι κ 𝔸ᶠ[E]}

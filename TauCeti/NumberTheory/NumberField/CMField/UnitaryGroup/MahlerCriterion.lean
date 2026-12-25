@@ -12,47 +12,56 @@ import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ShortBasis.Signed
 import TauCeti.NumberTheory.NumberField.Global.Adeles.RationalMatrices
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.Topology.Instances.Matrix.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mahler's criterion for the adelic unitary group
 
-Let `E` be a CM field, `V = (J, x)` a hermitian space with an adelic frame of signs `s`,
-`G(s) = G_∞(s) × G_f` the adelic unitary group and `Γ_V` the rational points of `V` in `G(s)`.
-This file proves one direction of the compactness criterion of Mahler and Godement: for every `R`
-the points `g` of height `ht_V(g) ≤ R` lie in `Γ_V C` for one compact set `C`.
+Let $`E` be a CM field, $`V = (J, x)` a hermitian space with an adelic frame of signs $`s`,
+$`G(s) = G_{\infty}(s) \times G_f` the adelic unitary group and $`\Gamma_V` the rational points of
+$`V` in $`G(s)`. This file proves one direction of the compactness criterion of Mahler and Godement:
+for every $`R` the points $`g` of height $`ht_V(g) \le R` lie in $`\Gamma_V C` for one compact set
+$`C`.
 
-If a matrix `Y` in a subgroup `H ≤ GL_n(E)` is a bounded rational frame of the moved space
-`V · g`, the Gram matrices `Y* J Y` take finitely many values, so two such points differ by a
-rational isometry in `H`, up to a compact set. The lattice of `V · g` contains a basis of `E^n`
-over `E` of vectors of length at most a constant times `ht_V(g)`
-(`TauCeti.FramedHermitianSpace.exists_basis_mem_lattice_vectorLength_le_mul_height`), and such a
-basis is a bounded rational frame.
+If a matrix $`Y` in a subgroup $`H \le \operatorname{GL}_n(E)` is a bounded rational frame of the
+moved space $`V \cdot g`, the Gram matrices $`Y^* J Y` take finitely many values, so two such points
+differ by a rational isometry in $`H`, up to a compact set. The lattice of $`V \cdot g` contains a
+basis of $`E^n` over $`E` of vectors of length at most a constant times $`ht_V(g)`
+({name}`TauCeti.FramedHermitianSpace.exists_basis_mem_lattice_vectorLength_le_mul_height`), and such
+a basis is a bounded rational frame.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.exists_isCompact_forall_exists_rationalEmbedding_mul_mem`: the
-  the points `g` with a bounded rational frame from `H` lie in `x⁻¹ (U_J(E) ∩ H) x · C`,
-  `C` compact.
-* `TauCeti.FramedHermitianSpace.exists_isCompact_forall_basis_exists_rationalPoints_mul_mem`: the
-  points `g` whose moved lattice contains a basis of `E^n` over `E` of bounded length lie in
-  `Γ_V C`, `C` compact.
-* `TauCeti.FramedHermitianSpace.exists_isCompact_setOf_height_le_subset_rationalPoints_mul`:
+* {forward}`TauCeti.FramedHermitianSpace.exists_isCompact_forall_exists_rationalEmbedding_mul_mem`:
+  the the points $`g` with a bounded rational frame from $`H` lie in
+  $`x^{-1} (U_J(E) \cap H) x \cdot C`, $`C` compact.
+* {forward}`TauCeti.FramedHermitianSpace.exists_isCompact_forall_basis_exists_rationalPoints_mul_mem`:
+  the points $`g` whose moved lattice contains a basis of $`E^n` over $`E` of bounded length lie in
+  $`\Gamma_V C`, $`C` compact.
+* {forward}`TauCeti.FramedHermitianSpace.exists_isCompact_setOf_height_le_subset_rationalPoints_mul`:
   Mahler's criterion, for any signs.
 
 ## References
 
-* A. Borel, *Some finiteness properties of adele groups over number fields*, Publ. Math. IHÉS 16
+* A. Borel, _Some finiteness properties of adele groups over number fields_, Publ. Math. IHÉS 16
   (1963), 5–30, §§4–5.
 
 ## Attribution
 
-The statements follow `New.Space.mahler_criterion` and `New.Space.exists_isCompact_of_bounded_frame`
-in `src/Lib/Adelic/Reduction/DefiniteClassSums.lean` of leanprover-community/riemann-hypothesis at
-`bc0e48a9c6` (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended
-from https://github.com/lsernau/grh-lean). Using the columns of a short basis of the moved lattice
-as the matrix `Y` follows `New.Space.exists_short_basis_matrix` in the same file. The proof of
-`exists_isCompact_forall_exists_rationalEmbedding_mul_mem`, choosing one frame in `H` for each of
-the finitely many Gram matrices, follows that of `New.Space.exists_isCompact_of_bounded_frame`.
+The statements follow the source's Mahler criterion and the source's compactness lemma for bounded
+frames in [src/Lib/Adelic/Reduction/DefiniteClassSums.lean][DefiniteClassSums] of
+leanprover-community/riemann-hypothesis at [bc0e48a9c6][riemannhypothesis-bc0e48a]
+(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). Using the columns of a short basis of the moved lattice as the
+matrix $`Y` follows the source's short basis matrix lemma in the same file. The proof of
+{forward (full := TauCeti.FramedHermitianSpace.exists_isCompact_forall_exists_rationalEmbedding_mul_mem)}`exists_isCompact_forall_exists_rationalEmbedding_mul_mem`,
+choosing one frame in $`H` for each of the finitely many Gram matrices, follows that of the source's
+compactness lemma for bounded frames.
+
+[DefiniteClassSums]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Reduction/DefiniteClassSums.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -67,11 +76,13 @@ variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [De
 
 /-! ### Bounded translates by rational points -/
 
-/-- **A bounded rational frame from a subgroup gives a bounded translate.** Let `C₁` and `C₂` be
-compact sets of matrices over `E_∞` and over `𝔸_f`, and `H` a subgroup of `GL_n(E)`. There is a
-compact set `K ⊆ G(s)` with the following property: if `Y ∈ H` and the frame `x g` of the moved
-space `V · g` has `(x_∞ g_∞)⁻¹ Y ∈ C₁` and `(x_f g_f)⁻¹ Y ∈ C₂`, then `x⁻¹ γ x g ∈ K` for some
-rational isometry `γ ∈ H` of `J`. -/
+/-- *A bounded rational frame from a subgroup gives a bounded translate.* Let {lean}`C₁` and
+{lean}`C₂` be compact sets of matrices over $`E_{\infty}` and over $`\mathbb{A}_f`, and {lean}`H` a
+subgroup of $`\operatorname{GL}_n(E)`. There is a compact set $`K \subseteq G(s)` with the following
+property: if $`Y \in H` and the frame $`x g` of the moved space $`V \cdot g` has
+$`(x_{\infty} g_{\infty})^{-1} Y \in C_1` and $`(x_f g_f)^{-1} Y \in C_2`, then
+$`x^{-1} \gamma x g \in K` for some rational isometry $`\gamma \in H` of
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J`. -/
 theorem exists_isCompact_forall_exists_rationalEmbedding_mul_mem (V : FramedHermitianSpace E s)
     {C₁ : Set (Matrix ι ι (InfiniteAdeleRing E))} {C₂ : Set (Matrix ι ι 𝔸ᶠ[E])}
     (hC₁ : IsCompact C₁) (hC₂ : IsCompact C₂) (H : Subgroup (GL ι E)) :
@@ -135,9 +146,10 @@ theorem exists_isCompact_forall_exists_rationalEmbedding_mul_mem (V : FramedHerm
 
 /-! ### Short bases and Mahler's criterion -/
 
-/-- **A short basis puts a point near the rational points.** For every `r` there is a compact set
-`C ⊆ G(s)` with the following property: if the lattice of the moved space `V · g` contains a basis
-of `E^n` over `E` of vectors of length at most `r`, then `γ g ∈ C` for some `γ ∈ Γ_V`. -/
+/-- *A short basis puts a point near the rational points.* For every {lean}`r` there is a compact
+set $`C \subseteq G(s)` with the following property: if the lattice of the moved space $`V \cdot g`
+contains a basis of $`E^n` over {lean}`E` of vectors of length at most {lean}`r`, then
+$`\gamma g \in C` for some $`\gamma \in \Gamma_V`. -/
 theorem exists_isCompact_forall_basis_exists_rationalPoints_mul_mem
     (V : FramedHermitianSpace E s) (r : ℝ) :
     ∃ C : Set (adelicUnitaryGroup E s), IsCompact C ∧
@@ -169,8 +181,8 @@ theorem exists_isCompact_forall_basis_exists_rationalPoints_mul_mem
     exact (mem_lattice_iff _).1 (hY j).1 i
   exact ⟨_, by rw [rationalPoints_def]; exact ⟨γ, rfl⟩, hγ⟩
 
-/-- **Mahler's criterion.** For a space `V` of any signs and every `R` there is a compact set
-`C ⊆ G(s)` such that every `g` of height `ht_V(g) ≤ R` lies in `Γ_V C`. -/
+/-- *Mahler's criterion.* For a space {lean}`V` of any signs and every {lean}`R` there is a compact
+set $`C \subseteq G(s)` such that every $`g` of height $`ht_V(g) \le R` lies in $`\Gamma_V C`. -/
 theorem exists_isCompact_setOf_height_le_subset_rationalPoints_mul
     (V : FramedHermitianSpace E s) (R : ℝ) :
     ∃ C : Set (adelicUnitaryGroup E s), IsCompact C ∧

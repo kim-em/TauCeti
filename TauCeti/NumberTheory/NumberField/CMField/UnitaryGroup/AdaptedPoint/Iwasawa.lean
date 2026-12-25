@@ -9,43 +9,51 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdaptedPoint
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting.AdelicIwasawa
 import TauCeti.NumberTheory.NumberField.CMField.IntegralAdeleNorm
 import TauCeti.NumberTheory.NumberField.CMField.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Iwasawa decomposition with an adapted factor
 
-Let `E` be a CM field containing a primitive fourth and a primitive seventh root of unity,
-`V = (J, x)` and `V₀ = (J₀, x₀)` hermitian spaces with adelic frames of signs `s` and `s₀`, and
-`D = (k, l, ι)` a rational isotropic splitting of `J` over `J₀` along `p`. The Iwasawa
-decomposition `G(s) = P K_max`
-(`TauCeti.IsotropicSplitting.exists_mem_maxCompact_mul_eq_adelicUnipotent_mul_adelicLevi`)
-writes every `g ∈ G(s)` as `n(c, z) m(a, g₀) κ` with `κ` in the standard compact subgroup
-`K_max`. This file replaces the
-compact factor by a point adapted to `D` and any `t ∈ GL_p(𝔸)`
-(`TauCeti.IsotropicSplitting.IsAdapted`): the frames of `D` seen from it and scaled by `t` are
-orthonormal at the infinite places and integral at the finite places.
+Let $`E` be a CM field containing a primitive fourth and a primitive seventh root of unity,
+$`V = (J, x)` and $`V_0 = (J_0, x_0)` hermitian spaces with adelic frames of signs $`s` and $`s_0`,
+and $`D = (k, l, \iota)` a rational isotropic splitting of $`J` over $`J_0` along $`p`. The Iwasawa
+decomposition $`G(s) = P K_{\max}`
+({name}`TauCeti.IsotropicSplitting.exists_mem_maxCompact_mul_eq_adelicUnipotent_mul_adelicLevi`)
+writes every $`g \in G(s)` as $`n(c, z) m(a, g_0) \kappa` with $`\kappa` in the standard compact
+subgroup $`K_{\max}`. This file replaces the compact factor by a point adapted to $`D` and any
+$`t \in \operatorname{GL}_p(\mathbb{A})` ({name}`TauCeti.IsotropicSplitting.IsAdapted`): the frames
+of $`D` seen from it and scaled by $`t` are orthonormal at the infinite places and integral at the
+finite places.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.exists_eq_adelicUnipotent_mul_adelicLevi_mul_isAdapted`: for every
-  `t ∈ GL_p(𝔸)`, every `g ∈ G(s)` is `n(c, z) m(a, g₀) h` with `h` adapted to `D` and `t`.
+* {forward}`TauCeti.IsotropicSplitting.exists_eq_adelicUnipotent_mul_adelicLevi_mul_isAdapted`: for
+  every $`t \in \operatorname{GL}_p(\mathbb{A})`, every $`g \in G(s)` is $`n(c, z) m(a, g_0) h` with
+  $`h` adapted to $`D` and $`t`.
 
 ## Method
 
-Write `g κ = n m` and `h₁ κ₁ = n₁ m₁` for a point `h₁` adapted to `t`
-(`TauCeti.IsotropicSplitting.exists_isAdapted`). Then
-`g = n (m m₁⁻¹) n₁⁻¹ (m m₁⁻¹)⁻¹ (m m₁⁻¹) h₁ κ₁ κ⁻¹`, and the Levi elements normalize the
-unipotent ones; right multiplication by `κ₁ κ⁻¹ ∈ K_max` keeps `h₁` adapted
-(`TauCeti.IsotropicSplitting.IsAdapted.mul_of_mem_maxCompact`). The integral finite adeles `c`
-with `conj c · c = −1` and `ε` with `ε + conj ε = 1` that build the adapted point come from the
-roots of unity: `ε` is the Gauss period `−(ζ₇ + ζ₇² + ζ₇⁴)`.
+Write $`g \kappa = n m` and $`h_1 \kappa_1 = n_1 m_1` for a point $`h_1` adapted to $`t`
+({name}`TauCeti.IsotropicSplitting.exists_isAdapted`). Then
+$`g = n (m m_1^{-1}) n_1^{-1} (m m_1^{-1})^{-1} (m m_1^{-1}) h_1 \kappa_1 \kappa^{-1}`, and the Levi
+elements normalize the unipotent ones; right multiplication by $`\kappa_1 \kappa^{-1} \in K_{\max}`
+keeps $`h_1` adapted ({name}`TauCeti.IsotropicSplitting.IsAdapted.mul_of_mem_maxCompact`). The
+integral finite adeles $`c` with $`\operatorname{conj}(c) \cdot c = -1` and $`\varepsilon` with
+$`\varepsilon + \operatorname{conj}(\varepsilon) = 1` that build the adapted point come from the
+roots of unity: $`\varepsilon` is the Gauss period $`-(\zeta_7 + \zeta_7^2 + \zeta_7^4)`.
 
 ## Provenance
 
-`New.Space.Splitting.exists_eq_radicalElement_mul_levi_mul_isAdapted` in
-`src/Lib/Adelic/Witt/IwasawaDecomposition.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, revision `72fead1`, Apache 2.0, Copyright 2026 Anthropic,
-PBC), where the adele ring is a single ring; here the archimedean and finite components are
-treated separately.
+The source's Iwasawa decomposition lemma in
+[src/Lib/Adelic/Witt/IwasawaDecomposition.lean][IwasawaDecomposition] of grh-lean
+(https://github.com/lsernau/grh-lean, revision [72fead1][grhlean-72fead1], Apache 2.0, Copyright
+2026 Anthropic, PBC), where the adele ring is a single ring; here the archimedean and finite
+components are treated separately.
+
+[IwasawaDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Witt/IwasawaDecomposition.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -60,11 +68,12 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   [DecidableEq p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {V : FramedHermitianSpace E s}
   {V₀ : FramedHermitianSpace E s₀}
 
-/-- **The Iwasawa decomposition with an adapted factor.** Let `E` contain a primitive fourth and a
-primitive seventh root of unity, let `D` be a rational isotropic splitting of `V` over `V₀` along
-`p`, let `j` be a unit of `E` with `star j = -j`, and let `t ∈ GL_p(𝔸)`. Every `g ∈ G(s)` is a
-product `n(c, z) m(a, g₀) h` of an adelic unipotent element, an adelic Levi element and a point
-`h` adapted to `D` and `t`. -/
+/-- *The Iwasawa decomposition with an adapted factor.* Let {lean}`E` contain a primitive fourth and
+a primitive seventh root of unity, let {lean}`D` be a rational isotropic splitting of {lean}`V` over
+{lean}`V₀` along {lean}`p`, let {lean}`j` be a unit of {lean}`E` with {lean}`star j = -j`, and let
+$`t \in \operatorname{GL}_p(\mathbb{A})`. Every $`g \in G(s)` is a product $`n(c, z) m(a, g_0) h` of
+an adelic unipotent element, an adelic Levi element and a point $`h` adapted to {lean}`D` and
+{lean}`t`. -/
 theorem exists_eq_adelicUnipotent_mul_adelicLevi_mul_isAdapted {ζ₄ ζ₇ : E}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
     (D : IsotropicSplitting V.gram V₀.gram p) {j : Eˣ} (hj : star (j : E) = -j)

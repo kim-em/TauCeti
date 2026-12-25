@@ -16,50 +16,62 @@ import TauCeti.MeasureTheory.Measure.Haar.DistribChar.FiniteProduct
 import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Basic
 import TauCeti.NumberTheory.NumberField.Countable
 import TauCeti.NumberTheory.NumberField.Global.Adeles.NormalizedHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adelic unitary group preserves Haar measure
 
-The adelic unitary group `G(s) = G_∞(s) × G_f` acts on the adelic vectors
-`𝔸^ι = E_∞^ι × 𝔸_f^ι` componentwise by matrices, and preserves every additive Haar measure on
-them. An invertible matrix `g` over `E_∞` or over `𝔸_f` scales Haar measure on column vectors by
-the Haar character of its determinant `d`. For `g` in `G_∞(s)` or `G_f`, `d` is a unitary scalar,
-`star d * d = 1`, and conjugation is a continuous ring involution, so `d` has character one
-(`MeasureTheory.distribHaarChar_eq_one_of_mem_unitary`). On the product, the Haar character is
-the product of the characters of the two components.
+The adelic unitary group $`G(s) = G_{\infty}(s) \times G_f` acts on the adelic vectors
+$`\mathbb{A}^{\iota} = E_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}` componentwise by matrices,
+and preserves every additive Haar measure on them. An invertible matrix $`g` over $`E_{\infty}` or
+over $`\mathbb{A}_f` scales Haar measure on column vectors by the Haar character of its determinant
+$`d`. For $`g` in $`G_{\infty}(s)` or $`G_f`, $`d` is a unitary scalar,
+{forward_lean}`star d * d = 1`, and conjugation is a continuous ring involution, so $`d` has
+character one ({name}`MeasureTheory.distribHaarChar_eq_one_of_mem_unitary`). On the product, the
+Haar character is the product of the characters of the two components.
 
-In particular `G(s)` preserves the measure `TauCeti.WeilData.vacuumMeasure` of the adelic vacuum,
-an additive Haar measure (`TauCeti.WeilData.isAddHaarMeasure_vacuumMeasure`): this is the
-invariance of the measure required of a Weil multiplier of `G(s)`
-(`TauCeti.HeisenbergDatum.Multiplier.measurePreserving_smul`). Together with the invariance of
-the adelic Heisenberg datum `β_s` of `t = j/2` (`TauCeti.adelicHeisenbergDatum_smul_smul`) and
-the properties of the adelic multiplier `Δ` (`TauCeti.WeilData.weilMultiplier`), it makes
-`(G(s), Δ)` a multiplier for `(β_s, μ)` (`TauCeti.WeilData.adelicMultiplier`).
+In particular $`G(s)` preserves the measure {name}`TauCeti.WeilData.vacuumMeasure` of the adelic
+vacuum, an additive Haar measure ({name}`TauCeti.WeilData.isAddHaarMeasure_vacuumMeasure`): this is
+the invariance of the measure required of a Weil multiplier of $`G(s)`
+({name}`TauCeti.HeisenbergDatum.Multiplier.measurePreserving_smul`). Together with the invariance of
+the adelic Heisenberg datum $`\beta_s` of $`t = j/2`
+({name}`TauCeti.adelicHeisenbergDatum_smul_smul`) and the properties of the adelic multiplier
+$`\Delta` ({name}`TauCeti.WeilData.weilMultiplier`), it makes $`(G(s), \Delta)` a multiplier for
+$`(\beta_s, \mu)` ({forward}`TauCeti.WeilData.adelicMultiplier`).
 
 ## Main results
 
-* `TauCeti.infiniteAdelicUnitaryGroup.distribHaarChar_eq_one`,
-  `TauCeti.finiteAdelicUnitaryGroup.distribHaarChar_eq_one`: every element of `G_∞(s)`, resp.
-  `G_f`, has Haar character `1` on `E_∞^ι`, resp. `𝔸_f^ι`.
-* `TauCeti.infiniteAdelicUnitaryGroup.measurePreserving_smul`,
-  `TauCeti.finiteAdelicUnitaryGroup.measurePreserving_smul`: hence it preserves every additive
-  Haar measure there.
-* `TauCeti.adelicUnitaryGroup.distribHaarChar_eq_one`,
-  `TauCeti.adelicUnitaryGroup.measurePreserving_smul`: every `g ∈ G(s)` has Haar character `1` on
-  `𝔸^ι`, and preserves every additive Haar measure on `𝔸^ι`.
+* {forward}`TauCeti.infiniteAdelicUnitaryGroup.distribHaarChar_eq_one`,
+  {forward}`TauCeti.finiteAdelicUnitaryGroup.distribHaarChar_eq_one`: every element of
+  $`G_{\infty}(s)`, resp. $`G_f`, has Haar character $`1` on $`E_{\infty}^{\iota}`, resp.
+  $`\mathbb{A}_f^{\iota}`.
+* {forward}`TauCeti.infiniteAdelicUnitaryGroup.measurePreserving_smul`,
+  {forward}`TauCeti.finiteAdelicUnitaryGroup.measurePreserving_smul`: hence it preserves every
+  additive Haar measure there.
+* {forward}`TauCeti.adelicUnitaryGroup.distribHaarChar_eq_one`,
+  {forward}`TauCeti.adelicUnitaryGroup.measurePreserving_smul`: every $`g \in G(s)` has Haar
+  character $`1` on $`\mathbb{A}^{\iota}`, and preserves every additive Haar measure on
+  $`\mathbb{A}^{\iota}`.
 
 ## Main definitions
 
-* `TauCeti.WeilData.adelicMultiplier`: the adelic multiplier `Δ` of `G(s)`, as a multiplier for
-  the adelic Heisenberg datum `β_s` and the measure `μ` of the adelic vacuum.
+* {forward}`TauCeti.WeilData.adelicMultiplier`: the adelic multiplier $`\Delta` of $`G(s)`, as a
+  multiplier for the adelic Heisenberg datum $`\beta_s` and the measure $`\mu` of the adelic vacuum.
 
 ## Attribution
 
-The invariance of the measure of the adelic vacuum under `G(s)` is part of the action
-`New.adelicAction` in `src/Lib/Weil/Construction/AdelicRepresentation.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1` (Apache 2.0, Copyright 2026
-Anthropic, PBC). The statements and proofs here, through Haar characters, are written
+The invariance of the measure of the adelic vacuum under $`G(s)` is part of the action
+[New.adelicAction][AdelicRepresentation-190] in
+[src/Lib/Weil/Construction/AdelicRepresentation.lean][AdelicRepresentation] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1] (Apache 2.0,
+Copyright 2026 Anthropic, PBC). The statements and proofs here, through Haar characters, are written
 independently.
+
+[AdelicRepresentation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/AdelicRepresentation.lean
+[AdelicRepresentation-190]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/AdelicRepresentation.lean#L190
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -74,8 +86,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
 
 namespace infiniteAdelicUnitaryGroup
 
-/-- **An archimedean adelic unitary matrix has Haar character one** on `E_∞^ι`: the Haar
-character of an invertible matrix over `E_∞` is that of its determinant, a unitary scalar. -/
+/-- *An archimedean adelic unitary matrix has Haar character one* on $`E_{\infty}^{\iota}`: the Haar
+character of an invertible matrix over $`E_{\infty}` is that of its determinant, a unitary scalar.
+-/
 @[simp high]
 theorem distribHaarChar_eq_one (g : infiniteAdelicUnitaryGroup E s) :
     distribHaarChar (ι → InfiniteAdeleRing E) (g : GL ι (InfiniteAdeleRing E)) = 1 := by
@@ -85,8 +98,8 @@ theorem distribHaarChar_eq_one (g : infiniteAdelicUnitaryGroup E s) :
   rw [GeneralLinearGroup.val_det_apply]
   exact det_mem_unitary_of_mem_unitaryGroupOf (isUnit_diagonal_intCast_units s) g.property
 
-/-- **The archimedean adelic unitary group preserves Haar measure** on `E_∞^ι`: every
-`g ∈ G_∞(s)` preserves every additive Haar measure `μ` on `E_∞^ι`. -/
+/-- *The archimedean adelic unitary group preserves Haar measure* on $`E_{\infty}^{\iota}`: every
+$`g \in G_{\infty}(s)` preserves every additive Haar measure {lean}`μ` on $`E_{\infty}^{\iota}`. -/
 theorem measurePreserving_smul (g : infiniteAdelicUnitaryGroup E s)
     (μ : Measure (ι → InfiniteAdeleRing E)) [μ.IsAddHaarMeasure] :
     MeasurePreserving (g • · : (ι → InfiniteAdeleRing E) → ι → InfiniteAdeleRing E) μ μ := by
@@ -99,8 +112,9 @@ end infiniteAdelicUnitaryGroup
 
 namespace finiteAdelicUnitaryGroup
 
-/-- **A finite adelic unitary matrix has Haar character one** on `𝔸_f^ι`: the Haar character
-of an invertible matrix over `𝔸_f` is that of its determinant, a unitary scalar. -/
+/-- *A finite adelic unitary matrix has Haar character one* on $`\mathbb{A}_f^{\iota}`: the Haar
+character of an invertible matrix over $`\mathbb{A}_f` is that of its determinant, a unitary scalar.
+-/
 @[simp high]
 theorem distribHaarChar_eq_one (g : finiteAdelicUnitaryGroup E ι) :
     distribHaarChar (ι → 𝔸ᶠ[E]) (g : GL ι 𝔸ᶠ[E]) = 1 := by
@@ -109,8 +123,8 @@ theorem distribHaarChar_eq_one (g : finiteAdelicUnitaryGroup E ι) :
   rw [GeneralLinearGroup.val_det_apply]
   exact det_of_mem_unitary (mem_unitarySubgroup_GL_iff_mem_unitaryGroup.mp g.property)
 
-/-- **The finite adelic unitary group preserves Haar measure** on `𝔸_f^ι`: every `g ∈ G_f`
-preserves every additive Haar measure `μ` on `𝔸_f^ι`. -/
+/-- *The finite adelic unitary group preserves Haar measure* on $`\mathbb{A}_f^{\iota}`: every
+$`g \in G_f` preserves every additive Haar measure {lean}`μ` on $`\mathbb{A}_f^{\iota}`. -/
 theorem measurePreserving_smul (g : finiteAdelicUnitaryGroup E ι)
     (μ : Measure (ι → 𝔸ᶠ[E])) [μ.IsAddHaarMeasure] :
     MeasurePreserving (g • · : (ι → 𝔸ᶠ[E]) → ι → 𝔸ᶠ[E]) μ μ := by
@@ -123,8 +137,9 @@ end finiteAdelicUnitaryGroup
 
 namespace adelicUnitaryGroup
 
-/-- Each `g ∈ G(s)` acts continuously on `𝔸^ι = E_∞^ι × 𝔸_f^ι`, componentwise. Stated directly,
-since searching for it through the subgroup instances is slow. -/
+/-- Each $`g \in G(s)` acts continuously on
+$`\mathbb{A}^{\iota} = E_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}`, componentwise. Stated
+directly, since searching for it through the subgroup instances is slow. -/
 local instance instContinuousConstSMulProd :
     ContinuousConstSMul (adelicUnitaryGroup E s) ((ι → InfiniteAdeleRing E) × (ι → 𝔸ᶠ[E])) :=
   have : ContinuousConstSMul (adelicUnitaryGroup E s) (ι → InfiniteAdeleRing E) :=
@@ -133,9 +148,10 @@ local instance instContinuousConstSMulProd :
     ContinuousSMul.continuousConstSMul
   Prod.continuousConstSMul
 
-/-- **The adelic unitary group has Haar character one** on `𝔸^ι = E_∞^ι × 𝔸_f^ι`: the character
-of the componentwise action is the product of the characters of `g_∞` on `E_∞^ι` and of `g_f` on
-`𝔸_f^ι`. -/
+/-- *The adelic unitary group has Haar character one* on
+$`\mathbb{A}^{\iota} = E_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}`: the character of the
+componentwise action is the product of the characters of $`g_{\infty}` on $`E_{\infty}^{\iota}` and
+of $`g_f` on $`\mathbb{A}_f^{\iota}`. -/
 @[simp high]
 theorem distribHaarChar_eq_one (g : adelicUnitaryGroup E s) :
     distribHaarChar ((ι → InfiniteAdeleRing E) × (ι → 𝔸ᶠ[E])) g = 1 := by
@@ -153,9 +169,10 @@ theorem distribHaarChar_eq_one (g : adelicUnitaryGroup E s) :
   rw [distribHaarChar_prod, h_inf, h_fin, infiniteAdelicUnitaryGroup.distribHaarChar_eq_one,
     finiteAdelicUnitaryGroup.distribHaarChar_eq_one, mul_one]
 
-/-- **The adelic unitary group preserves Haar measure** on the adelic vectors: every
-`g ∈ G(s)` preserves every additive Haar measure `μ` on `𝔸^ι = E_∞^ι × 𝔸_f^ι`, for instance the
-measure `TauCeti.WeilData.vacuumMeasure` of the adelic vacuum. -/
+/-- *The adelic unitary group preserves Haar measure* on the adelic vectors: every $`g \in G(s)`
+preserves every additive Haar measure {lean}`μ` on
+$`\mathbb{A}^{\iota} = E_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}`, for instance the measure
+{name}`TauCeti.WeilData.vacuumMeasure` of the adelic vacuum. -/
 theorem measurePreserving_smul (g : adelicUnitaryGroup E s)
     (μ : Measure ((ι → InfiniteAdeleRing E) × (ι → 𝔸ᶠ[E]))) [μ.IsAddHaarMeasure] :
     MeasurePreserving (g • · : (ι → InfiniteAdeleRing E) × (ι → 𝔸ᶠ[E]) → _) μ μ :=
@@ -168,9 +185,10 @@ namespace WeilData
 variable {Φ : CMType E} (W : WeilData Φ)
 
 variable (s) in
-/-- The **adelic multiplier of `G(s)`** for the adelic Heisenberg datum `β_s` of `t = j/2` and
-the measure `μ` of the adelic vacuum: `g ↦ Δ(g)` (`TauCeti.WeilData.weilMultiplier`), where
-`G(s)` acts on `𝔸^ι` by matrices, preserving `β_s` and `μ`. -/
+/-- The *adelic multiplier of $`G(s)`* for the adelic Heisenberg datum $`\beta_s` of $`t = j/2` and
+the measure $`\mu` of the adelic vacuum: $`g \mapsto \Delta(g)`
+({name}`TauCeti.WeilData.weilMultiplier`), where $`G(s)` acts on $`\mathbb{A}^{\iota}` by matrices,
+preserving $`\beta_s` and $`\mu`. -/
 noncomputable def adelicMultiplier :
     (adelicHeisenbergDatum ι (W.j / 2) W.half_j_mem_skewAdjoint s).Multiplier
       (W.vacuumMeasure ι) (adelicUnitaryGroup E s) where
@@ -181,7 +199,7 @@ noncomputable def adelicMultiplier :
   map_one' := W.weilMultiplier_one
   map_inv' := W.weilMultiplier_inv
 
-/-- The multiplier of `g ∈ G(s)` is `Δ(g)`. -/
+/-- The multiplier of $`g \in G(s)` is $`\Delta(g)`. -/
 @[simp]
 theorem adelicMultiplier_apply (g : adelicUnitaryGroup E s) :
     W.adelicMultiplier s g = W.weilMultiplier g := (rfl)

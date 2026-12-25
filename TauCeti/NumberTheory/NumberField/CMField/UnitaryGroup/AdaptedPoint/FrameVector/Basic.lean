@@ -8,42 +8,55 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Matrix
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdaptedPoint
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.SchwartzBruhat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite vectors in the frames seen from a point
 
-Let `E` be a CM field, `D = (k, l, ι)` an isotropic splitting of a hermitian space `V` over `V₀`
-along `p`, `g` a point of the adelic unitary group `G(s)` and `t ∈ GL_p(𝔸)`. The finite part `F` of
-the frames of `D` seen from `g` and scaled by `t`
-(`TauCeti.IsotropicSplitting.adelicFramesAt`) sends three finite adelic vectors `a, b ∈ 𝔸_f^p` and
-`w ∈ 𝔸_f^{n₀}` to the **finite frame vector** `g⁻¹ x⁻¹(l (t⁻¹)* a + k t b + ι x₀ w)`
-(`TauCeti.IsotropicSplitting.finFrameVector`). These are the coordinates in which the slices of
-`ω(g) f` are computed for `g` adapted to `t`; nothing here uses the Weil representation.
+Let $`E` be a CM field, $`D = (k, l, \iota)` an isotropic splitting of a hermitian space $`V` over
+$`V_0` along $`p`, $`g` a point of the adelic unitary group $`G(s)` and
+$`t \in \operatorname{GL}_p(\mathbb{A})`. The finite part $`F` of the frames of $`D` seen from $`g`
+and scaled by $`t` ({name}`TauCeti.IsotropicSplitting.adelicFramesAt`) sends three finite adelic
+vectors $`a, b \in \mathbb{A}_f^p` and $`w \in \mathbb{A}_f^{n_0}` to the *finite frame vector*
+$`g^{-1} x^{-1}(l (t^{-1})^* a + k t b + \iota x_0 w)`
+({forward}`TauCeti.IsotropicSplitting.finFrameVector`). These are the coordinates in which the
+slices of $`\omega(g) f` are computed for $`g` adapted to $`t`; nothing here uses the Weil
+representation.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.projectPlaces_finFrameVector`: projecting a finite frame vector to a
-  set of places projects its three parts.
-* `TauCeti.IsotropicSplitting.conjTranspose_mulVec_finFrameVector`: the adjoint `Fᴴ` recovers the
-  three parts, with those along `l` and `k` exchanged.
-* `TauCeti.IsotropicSplitting.star_finFrameVector_dotProduct`: the hermitian product in the frame,
-  `a* b' + b* a' + w* w'`.
-* `TauCeti.IsotropicSplitting.exists_eq_finFrameVector`: every finite adelic vector is a finite
-  frame vector.
-* `TauCeti.IsotropicSplitting.IsAdapted.finFrameVector_mem_integralBox_iff`: for `g` adapted to
-  `t`, a finite frame vector is integral at a set `S` of places if and only if its three parts are.
+* {forward}`TauCeti.IsotropicSplitting.projectPlaces_finFrameVector`: projecting a finite frame
+  vector to a set of places projects its three parts.
+* {forward}`TauCeti.IsotropicSplitting.conjTranspose_mulVec_finFrameVector`: the adjoint $`F^{H}`
+  recovers the three parts, with those along $`l` and $`k` exchanged.
+* {forward}`TauCeti.IsotropicSplitting.star_finFrameVector_dotProduct`: the hermitian product in the
+  frame, $`a^* b' + b^* a' + w^* w'`.
+* {forward}`TauCeti.IsotropicSplitting.exists_eq_finFrameVector`: every finite adelic vector is a
+  finite frame vector.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.finFrameVector_mem_integralBox_iff`: for $`g`
+  adapted to $`t`, a finite frame vector is integral at a set $`S` of places if and only if its
+  three parts are.
 
-The Gram matrix of the frames is `TauCeti.IsotropicSplitting.conjTranspose_mul_adelicFramesAt_snd`.
+The Gram matrix of the frames is
+{name}`TauCeti.IsotropicSplitting.conjTranspose_mul_adelicFramesAt_snd`.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/Weil/MixedModel/ZeroTerm.lean`, declarations `New.Space.Splitting.finFrameVector`,
-`New.Space.Splitting.adjoint_mulVec_finFrameVector`, `New.Space.Splitting.star_dot_finFrameVector`,
-`New.Space.Splitting.exists_eq_finFrameVector` and
-`New.Space.Splitting.IsAdapted.finFrameVector_mem_integralBox`. Here surjectivity comes from the
-square left inverse `diag((0 1; 1 0), 1) Fᴴ` rather than from the Orzech property.
+[grh/src/Lib/Weil/MixedModel/ZeroTerm.lean][ZeroTerm], declarations the source's definition of
+finite frame vectors (here {forward}`TauCeti.IsotropicSplitting.finFrameVector`), the source's
+adjoint lemma (here {forward}`TauCeti.IsotropicSplitting.conjTranspose_mulVec_finFrameVector`), the
+source's hermitian product lemma (here
+{forward}`TauCeti.IsotropicSplitting.star_finFrameVector_dotProduct`), the source's surjectivity
+lemma (here {forward}`TauCeti.IsotropicSplitting.exists_eq_finFrameVector`) and the source's
+integrality lemma for adapted points. Here surjectivity comes from the square left inverse
+$`\operatorname{diag}\left(\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, 1\right) F^{H}` rather than
+from the Orzech property.
+
+[ZeroTerm]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/MixedModel/ZeroTerm.lean
 -/
 
 public section
@@ -61,12 +74,12 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   (g : adelicUnitaryGroup E s) (t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E])
   (a : p → 𝔸ᶠ[E]) (w : n₀ → 𝔸ᶠ[E]) (b : p → 𝔸ᶠ[E])
 
-/-- The **finite frame vector** `g⁻¹ x⁻¹(l (t⁻¹)* a + k t b + ι x₀ w)` of `a, b ∈ 𝔸_f^p` and
-`w ∈ 𝔸_f^{n₀}`: the finite part of the frames of `D` seen from `g` and scaled by `t` applied to
-the three parts. -/
+/-- The *finite frame vector* $`g^{-1} x^{-1}(l (t^{-1})^* a + k t b + \iota x_0 w)` of
+$`a, b \in \mathbb{A}_f^p` and $`w \in \mathbb{A}_f^{n_0}`: the finite part of the frames of
+{lean}`D` seen from {lean}`g` and scaled by {lean}`t` applied to the three parts. -/
 def finFrameVector : n → 𝔸ᶠ[E] := (D.adelicFramesAt g t).2 *ᵥ Sum.elim (Sum.elim a b) w
 
-/-- The defining equation of `TauCeti.IsotropicSplitting.finFrameVector`. -/
+/-- The defining equation of {name}`TauCeti.IsotropicSplitting.finFrameVector`. -/
 theorem finFrameVector_def :
     D.finFrameVector g t a w b = (D.adelicFramesAt g t).2 *ᵥ Sum.elim (Sum.elim a b) w :=
   (rfl)
@@ -87,15 +100,15 @@ theorem projectPlaces_finFrameVector (U : Set (HeightOneSpectrum (𝓞 E))) :
   ext ((i | i) | i) <;> simp only [Pi.smul_apply, Sum.elim_inl, Sum.elim_inr]
 
 /-- The adjoint of the finite frames recovers the three parts of a finite frame vector, with those
-along `l` and `k` exchanged. -/
+along {name}`l` and {name}`k` exchanged. -/
 theorem conjTranspose_mulVec_finFrameVector :
     (D.adelicFramesAt g t).2ᴴ *ᵥ D.finFrameVector g t a w b = Sum.elim (Sum.elim b a) w := by
   -- A consequence of the Gram identity of the frames.
   rw [finFrameVector_def, mulVec_mulVec, conjTranspose_mul_adelicFramesAt_snd]
   ext ((i | i) | i) <;> simp [JD, fromBlocks_mulVec]
 
-/-- The hermitian product of two finite frame vectors: the parts along `l` and `k` pair with each
-other, `a* b' + b* a' + w* w'`. -/
+/-- The hermitian product of two finite frame vectors: the parts along {name}`l` and {name}`k` pair
+with each other, $`a^* b' + b^* a' + w^* w'`. -/
 @[simp]
 theorem star_finFrameVector_dotProduct (a' : p → 𝔸ᶠ[E]) (w' : n₀ → 𝔸ᶠ[E]) (b' : p → 𝔸ᶠ[E]) :
     star (D.finFrameVector g t a w b) ⬝ᵥ D.finFrameVector g t a' w' b' =
@@ -124,8 +137,8 @@ theorem exists_eq_finFrameVector (y : n → 𝔸ᶠ[E]) :
     (mul_eq_one_comm_of_card_eq _ _ _ h_card).1 h_left, one_mulVec]
 
 variable {D g t} in
-/-- For `g` adapted to `t`, a finite frame vector is integral at a set `S` of places if and only if
-its three parts are. -/
+/-- For {lean}`g` adapted to {lean}`t`, a finite frame vector is integral at a set {name}`S` of
+places if and only if its three parts are. -/
 theorem IsAdapted.finFrameVector_mem_integralBox_iff (hg : D.IsAdapted g t)
     (S : Set (HeightOneSpectrum (𝓞 E))) :
     D.finFrameVector g t a w b ∈ integralBox S ↔

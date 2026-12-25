@@ -23,96 +23,115 @@ import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.CM
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Transport
 import TauCeti.NumberTheory.QuadraticForm.Global.ProductFormula
 import TauCeti.NumberTheory.QuadraticForm.Global.SignPrescription
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign prescription in a CM field
 
-Let `L` be a CM field with maximal real subfield `L⁺` and complex conjugation `x ↦ conj x`,
-extended to the finite adeles `𝔸_f` of `L` as the star structure
-(`NumberField.IsCMField.finiteAdeleConj`). Given a sign `ε_w ∈ {±1}` at every infinite place `w`
-of `L`, with `∏_w ε_w = 1`, there are `a ∈ Lˣ` such that `φ(a)` is real of sign `ε_w` for every
-complex embedding `φ` of `L` at `w`, and a finite idele `z` of `L` with `a · z · conj z = 1`
-(`TauCeti.NumberField.IsCMField.exists_sign_eq_and_algebraMap_mul_mul_star_eq_one`). The same
-holds with the signs prescribed along any finite family of complex embeddings inducing distinct
-infinite places, with product `1` over the family
-(`TauCeti.NumberField.IsCMField.exists_sign_eq_and_algebraMap_mul_mul_star_eq_one_of_injective`).
+Let $`L` be a CM field with maximal real subfield $`L^+` and complex conjugation
+$`x \mapsto \operatorname{conj}(x)`, extended to the finite adeles $`\mathbb{A}_f` of $`L` as the
+star structure ({name}`NumberField.IsCMField.finiteAdeleConj`). Given a sign
+$`\varepsilon_w \in \{\pm 1\}` at every infinite place $`w` of $`L`, with
+$`\prod_w \varepsilon_w = 1`, there are $`a \in L^x` such that $`\varphi(a)` is real of sign
+$`\varepsilon_w` for every complex embedding $`\varphi` of $`L` at $`w`, and a finite idele $`z` of
+$`L` with $`a \cdot z \cdot \operatorname{conj}(z) = 1`
+({forward}`TauCeti.NumberField.IsCMField.exists_sign_eq_and_algebraMap_mul_mul_star_eq_one`). The
+same holds with the signs prescribed along any finite family of complex embeddings inducing distinct
+infinite places, with product $`1` over the family
+({forward}`TauCeti.NumberField.IsCMField.exists_sign_eq_and_algebraMap_mul_mul_star_eq_one_of_injective`).
 
-This is the input of the change of signs for hermitian forms over `L`. Scaling a hermitian form
-`β` by `a` changes its signs at the infinite places by `ε`, and over the finite adeles the scaled
-form is the transport of `β` by `z⁻¹`, since `conj (z⁻¹) · z⁻¹ = a`. So the two forms have the
-same finite adelic invariants and differ only at the infinite places, by the prescribed signs.
+This is the input of the change of signs for hermitian forms over $`L`. Scaling a hermitian form
+$`\beta` by $`a` changes its signs at the infinite places by $`\varepsilon`, and over the finite
+adeles the scaled form is the transport of $`\beta` by $`z^{-1}`, since
+$`\operatorname{conj}(z^{-1}) \cdot z^{-1} = a`. So the two forms have the same finite adelic
+invariants and differ only at the infinite places, by the prescribed signs.
 
-The proof is class field theory for the quadratic extension `L / L⁺`. It follows the proof of
+The proof is class field theory for the quadratic extension $`L / L^+`. It follows the proof of
 Hilbert sign prescription,
-`TauCeti.NumberField.QuadraticForm.exists_hilbertSymbol_eq_ite_of_index_dvd_two`, but keeps the
-idele norm in the decomposition `i = a · N(y)` below, which that proof discards.
+{name}`TauCeti.NumberField.QuadraticForm.exists_hilbertSymbol_eq_ite_of_index_dvd_two`, but keeps
+the idele norm in the decomposition $`i = a \cdot N(y)` below, which that proof discards.
 
-Write `L = L⁺(√b)` with `b = (x - conj x)²` for some `x ≠ conj x`, so that `b` is negative
-at every real place of `L⁺`
-(`TauCeti.NumberField.IsCMField.exists_isSquare_algebraMap_and_neg`). The infinite places of
-`L` and the real places of `L⁺` correspond, and the idele `i` of `L⁺` that is `ε_w` at the real
-place below `w` and `1` at every other place lies in the kernel of the idele Hilbert character
-`φ_b(x) = ∏_v (x_v, b)_v`, because `(-1, b)_v = -1` at each real place and the number of signs
-`-1` is even. By the norm index theorem for `L / L⁺`
-(`TauCeti.ClassFieldTheory.index_range_ideleClassNormMap_eq_two`), that kernel is
-`L⁺ˣ · N_{L/L⁺}(𝕀_L)`
-(`TauCeti.NumberField.QuadraticForm.sup_range_ideleNormMap_eq_ker_ideleHilbertCharacter`), so
-`i = a · N(y)` with `a ∈ L⁺ˣ` and `y` an idele of `L`. At a real place `v` of `L⁺` the symbol
-`(N(y)_v, b)_v` is `1`, so `a` has the sign of `i_v`; at the finite places, read in `L`, the norm
-`N(y)` is `y · conj y`
-(`NumberField.IdeleGroup.coe_toFiniteIdele_ideleExtension_ideleNormMap`), so the finite
-part `z` of `y` satisfies `a · z · conj z = 1`. The norm index theorem is available for fields in
-`Type`; the general statement follows by transport along `Shrink`.
+Write $`L = L^+(\sqrt{b})` with $`b = (x - \operatorname{conj}(x))^2` for some
+$`x \ne \operatorname{conj}(x)`, so that $`b` is negative at every real place of $`L^+`
+({name}`TauCeti.NumberField.IsCMField.exists_isSquare_algebraMap_and_neg`). The infinite places of
+$`L` and the real places of $`L^+` correspond, and the idele $`i` of $`L^+` that is $`\varepsilon_w`
+at the real place below $`w` and $`1` at every other place lies in the kernel of the idele Hilbert
+character $`\varphi_b(x) = \prod_v (x_v, b)_v`, because $`(-1, b)_v = -1` at each real place and the
+number of signs $`-1` is even. By the norm index theorem for $`L / L^+`
+({name}`TauCeti.ClassFieldTheory.index_range_ideleClassNormMap_eq_two`), that kernel is
+$`L^{+x} \cdot N_{L/L^+}(\mathbb{I}_L)`
+({name}`TauCeti.NumberField.QuadraticForm.sup_range_ideleNormMap_eq_ker_ideleHilbertCharacter`), so
+$`i = a \cdot N(y)` with $`a \in L^{+x}` and $`y` an idele of $`L`. At a real place $`v` of $`L^+`
+the symbol $`(N(y)_v, b)_v` is $`1`, so $`a` has the sign of $`i_v`; at the finite places, read in
+$`L`, the norm $`N(y)` is $`y \cdot \operatorname{conj}(y)`
+({name}`NumberField.IdeleGroup.coe_toFiniteIdele_ideleExtension_ideleNormMap`), so the finite part
+$`z` of $`y` satisfies $`a \cdot z \cdot \operatorname{conj}(z) = 1`. The norm index theorem is
+available for fields in {lean}`Type`; the general statement follows by transport along
+{name}`Shrink`.
 
-Conversely, the condition `∏_w ε_w = 1` is forced: if `a · z · conj z = 1` for a finite idele `z`,
-then `∏_w Φ_w(a) > 0` for every CM type `Φ`
-(`prod_embedding_pos_of_algebraMap_mul_mul_star_eq_one`). Here `a` is fixed by conjugation, so it
-lies in `L⁺ˣ`, and the idele
-`a · N_{L/L⁺}(y)` of `L⁺`, for `y` the idele with finite part `z` and infinite part `1`, has
-finite part `1`, as the extension map of finite adeles is injective
-(`TauCeti.GlobalNumberFields.finiteAdeleExtension_injective`). It lies in the kernel of `φ_b` by
-Hilbert's product formula, so the real symbols `(a, b)_v` multiply to `1`, and `a` is negative at
-an even number of real places of `L⁺`.
+Conversely, the condition $`\prod_w \varepsilon_w = 1` is forced: if
+$`a \cdot z \cdot \operatorname{conj}(z) = 1` for a finite idele $`z`, then $`\prod_w \Phi_w(a) > 0`
+for every CM type $`\Phi`
+({forward (full := TauCeti.NumberField.IsCMField.prod_embedding_pos_of_algebraMap_mul_mul_star_eq_one)}`prod_embedding_pos_of_algebraMap_mul_mul_star_eq_one`).
+Here $`a` is fixed by conjugation, so it lies in $`L^{+x}`, and the idele $`a \cdot N_{L/L^+}(y)` of
+$`L^+`, for $`y` the idele with finite part $`z` and infinite part $`1`, has finite part $`1`, as
+the extension map of finite adeles is injective
+({name}`TauCeti.GlobalNumberFields.finiteAdeleExtension_injective`). It lies in the kernel of
+$`\varphi_b` by Hilbert's product formula, so the real symbols $`(a, b)_v` multiply to $`1`, and
+$`a` is negative at an even number of real places of $`L^+`.
 
-At the level of fractional ideals the condition `∏_w ε_w = 1` can be dropped when a prime of `L⁺`
-ramifies in `L` suitably. Suppose that `L` contains an integer `x` with `conj x = -x` whose norm to
-`ℤ` is prime, as `ζ - ζ⁻¹` is for a primitive root of unity `ζ` of odd prime-power order. Then
-`b = x * x` generates a prime `𝔭` of `L⁺` at which it has valuation one, so some unit `u` of the
-completion at `𝔭` has `(u, b)_𝔭 = -1`. Multiplying `i` by `u` at `𝔭` when the number of signs `-1`
-is odd puts it in the kernel of `φ_b`, and then `a · z · conj z` is a unit at every finite place.
-Hence `(a) X conj X = 𝓞 L` for the fractional ideal `X` of `z`: the form `a x conj y` on `X` is a
-perfect hermitian form of any prescribed signature
-(`exists_sign_eq_and_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one`). In particular any CM
-type of `L` is turned into any other by tensoring with such a hermitian line
-(`exists_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one_and_re_pos_iff`).
+At the level of fractional ideals the condition $`\prod_w \varepsilon_w = 1` can be dropped when a
+prime of $`L^+` ramifies in $`L` suitably. Suppose that $`L` contains an integer $`x` with
+$`\operatorname{conj}(x) = -x` whose norm to $`\mathbb{Z}` is prime, as $`\zeta - \zeta^{-1}` is for
+a primitive root of unity $`\zeta` of odd prime-power order. Then $`b = x \cdot x` generates a prime
+$`\mathfrak{p}` of $`L^+` at which it has valuation one, so some unit $`u` of the completion at
+$`\mathfrak{p}` has $`(u, b)_{\mathfrak{p}} = -1`. Multiplying $`i` by $`u` at $`\mathfrak{p}` when
+the number of signs $`-1` is odd puts it in the kernel of $`\varphi_b`, and then
+$`a \cdot z \cdot \operatorname{conj}(z)` is a unit at every finite place. Hence
+$`(a) X \operatorname{conj}(X) = \mathcal{O}_L` for the fractional ideal $`X` of $`z`: the form
+$`a \, x \, \operatorname{conj}(y)` on $`X` is a perfect hermitian form of any prescribed signature
+({forward (full := TauCeti.NumberField.IsCMField.exists_sign_eq_and_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one)}`exists_sign_eq_and_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one`).
+In particular any CM type of $`L` is turned into any other by tensoring with such a hermitian line
+({forward (full := TauCeti.NumberField.IsCMField.exists_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one_and_re_pos_iff)}`exists_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one_and_re_pos_iff`).
 
 ## Main results
 
-* `TauCeti.NumberField.IsCMField.exists_sign_eq_and_algebraMap_mul_mul_star_eq_one`: sign
-  prescription with a finite idele `z` such that `a · z · conj z = 1`.
-* `TauCeti.NumberField.IsCMField.exists_sign_eq_and_algebraMap_mul_mul_star_eq_one_of_injective`:
+* {forward}`TauCeti.NumberField.IsCMField.exists_sign_eq_and_algebraMap_mul_mul_star_eq_one`: sign
+  prescription with a finite idele $`z` such that $`a \cdot z \cdot \operatorname{conj}(z) = 1`.
+* {forward}`TauCeti.NumberField.IsCMField.exists_sign_eq_and_algebraMap_mul_mul_star_eq_one_of_injective`:
   the same, with the signs prescribed along an injective family of infinite places.
-* `TauCeti.NumberField.IsCMField.prod_embedding_pos_of_algebraMap_mul_mul_star_eq_one`: the
-  converse sign constraint, `∏_w Φ_w(a) > 0` when `a · z · conj z = 1`.
-* `exists_sign_eq_and_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one`: given an integer
-  `x` with `conj x = -x` of prime norm, sign prescription without a condition on the product of
-  the signs, with a fractional ideal `X` such that `(a) X conj X = 𝓞 L`.
-* `exists_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one_and_re_pos_iff`: under the same
-  hypothesis, a hermitian line `(X, t)` positive exactly where two CM types agree.
+* {forward}`TauCeti.NumberField.IsCMField.prod_embedding_pos_of_algebraMap_mul_mul_star_eq_one`: the
+  converse sign constraint, $`\prod_w \Phi_w(a) > 0` when
+  $`a \cdot z \cdot \operatorname{conj}(z) = 1`.
+* {forward (full := TauCeti.NumberField.IsCMField.exists_sign_eq_and_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one)}`exists_sign_eq_and_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one`:
+  given an integer $`x` with $`\operatorname{conj}(x) = -x` of prime norm, sign prescription without
+  a condition on the product of the signs, with a fractional ideal $`X` such that
+  $`(a) X \operatorname{conj}(X) = \mathcal{O}_L`.
+* {forward (full := TauCeti.NumberField.IsCMField.exists_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one_and_re_pos_iff)}`exists_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one_and_re_pos_iff`:
+  under the same hypothesis, a hermitian line $`(X, t)` positive exactly where two CM types agree.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 65:21 and 71:19a.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §§1–2.
-* T. Feng, S. Galatius, A. Venkatesh, *The Galois action on symplectic K-theory*,
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 65:21 and 71:19a.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §§1–2.
+* T. Feng, S. Galatius, A. Venkatesh, _The Galois action on symplectic K-theory_,
   Invent. Math. 230 (2022), Lemma 4.8 and the proof of Proposition 4.7.
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, file `Lib/ClassField/Global/CMSplittingCharacters.lean`
-  (`New.Cohomology.exists_sign_principalIdele_mul_norm_eq_one`), for the statement.
-* https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6`, file
-  `src/Lib/ClassField/Global/CMSplittingCharacters.lean`
-  (`New.Cohomology.prod_Φ_pos_of_principalIdele_mul_norm_eq_one`), for the statement of the sign
-  constraint; the proof here uses the idele Hilbert character instead of the Artin map.
+* The folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, file
+  [Lib/ClassField/Global/CMSplittingCharacters.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/Lib/ClassField/Global/CMSplittingCharacters.lean)
+  ([New.Cohomology.exists_sign_principalIdele_mul_norm_eq_one][grh-lean-287]), for the statement.
+* https://github.com/leanprover-community/riemann-hypothesis at
+  [bc0e48a9c6][riemannhypothesis-bc0e48a], file
+  [src/Lib/ClassField/Global/CMSplittingCharacters.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/ClassField/Global/CMSplittingCharacters.lean)
+  ([New.Cohomology.prod_Φ_pos_of_principalIdele_mul_norm_eq_one][riemannhypothesis-322]), for the
+  statement of the sign constraint; the proof here uses the idele Hilbert character instead of
+  the Artin map.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[grh-lean-287]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Global/CMSplittingCharacters.lean#L287
+[riemannhypothesis-322]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/Global/CMSplittingCharacters.lean#L322
 -/
 
 public section
@@ -134,8 +153,9 @@ variable {L : Type*} [Field L] [NumberField L] [IsCMField L]
 
 local notation "K" => maximalRealSubfield L
 
-/-- Let `a ∈ L⁺ˣ` and let `y` be an idele of `L`. Then `a · y_f · conj y_f` is the finite part of
-the idele `a · N_{L/L⁺}(y)` of `L⁺`, extended to `L`. -/
+/-- Let $`a \in L^{+x}` and let {lean}`y` be an idele of {lean}`L`. Then
+$`a \cdot y_f \cdot \operatorname{conj}(y_f)` is the finite part of the idele
+$`a \cdot N_{L/L^+}(y)` of $`L^+`, extended to {lean}`L`. -/
 private theorem algebraMap_mul_mul_star_eq {a : Kˣ} {y : IdeleGroup (𝓞 L) L}
     {x : IdeleGroup (𝓞 K) K}
     (hxy : IdeleGroup.unitEmbedding (𝓞 K) K a * ideleNormMap K L y = x) :
@@ -152,9 +172,9 @@ private theorem algebraMap_mul_mul_star_eq {a : Kˣ} {y : IdeleGroup (𝓞 L) L}
 
 omit [IsCMField L] in
 open scoped Classical in
-/-- Let `b ∈ L⁺ˣ` be a square in `L`, negative at every real place. If `a · N_{L/L⁺}(y)` is `-1`
-at the places of a set `T` of infinite places and `1` at the other infinite places, then `a` is
-negative exactly at the real places in `T`. -/
+/-- Let $`b \in L^{+x}` be a square in {lean}`L`, negative at every real place. If
+$`a \cdot N_{L/L^+}(y)` is $`-1` at the places of a set {lean}`T` of infinite places and $`1` at the
+other infinite places, then {lean}`a` is negative exactly at the real places in {lean}`T`. -/
 private theorem embedding_neg_iff {a b : Kˣ} {y : IdeleGroup (𝓞 L) L}
     {T : Finset (InfinitePlace K)} {f : IdeleGroup (𝓞 K) K} (hb : IsSquare (algebraMap K L b))
     (hneg : ∀ v : {v : InfinitePlace K // v.IsReal}, embedding_of_isReal v.property (b : K) < 0)
@@ -179,10 +199,11 @@ private theorem embedding_neg_iff {a b : Kˣ} {y : IdeleGroup (𝓞 L) L}
     exact absurd this (by decide)
 
 open scoped Classical in
-/-- Let `ε` be a nonzero sign at each infinite place of `L`, and let `b ∈ L⁺ˣ` be a square in `L`,
-negative at every real place. If `a · N_{L/L⁺}(y)` is `-1` at the real places of `L⁺` below the
-places where `ε` is `-1`, times an idele with trivial infinite coordinates, then `a` is real of
-sign `ε (mk φ)` under every complex embedding `φ` of `L`. -/
+/-- Let {lean}`ε` be a nonzero sign at each infinite place of {lean}`L`, and let $`b \in L^{+x}` be
+a square in {lean}`L`, negative at every real place. If $`a \cdot N_{L/L^+}(y)` is $`-1` at the real
+places of $`L^+` below the places where {lean}`ε` is $`-1`, times an idele with trivial infinite
+coordinates, then {lean}`a` is real of sign {lean}`ε (mk φ)` under every complex embedding {lean}`φ`
+of {lean}`L`. -/
 private theorem sign_eq_of_unitEmbedding_mul_ideleNormMap_eq {ε : InfinitePlace L → SignType}
     (hε : ∀ w, ε w ≠ 0) {a b : Kˣ} {y : IdeleGroup (𝓞 L) L} {f : IdeleGroup (𝓞 K) K}
     (hb : IsSquare (algebraMap K L b))
@@ -214,9 +235,10 @@ private theorem sign_eq_of_unitEmbedding_mul_ideleNormMap_eq {ε : InfinitePlace
       hr0.symm)
 
 omit [NumberField L] [IsCMField L] in
-/-- Signs transported along a ring isomorphism `e : L' ≃+* L`: if `a ∈ L'ˣ` is real of sign
-`ε (equivOfRingEquiv e (mk φ))` under every complex embedding `φ` of `L'`, then `e a` is real of
-sign `ε (mk φ)` under every complex embedding `φ` of `L`. -/
+/-- Signs transported along a ring isomorphism {lean}`e : L' ≃+* L`: if $`a \in L'^x` is real of
+sign $`\varepsilon(\operatorname{equivOfRingEquiv}(e, mk(\varphi)))` under every complex embedding
+{lean}`φ` of {lean}`L'`, then {lean}`e a` is real of sign {lean}`ε (mk φ)` under every complex
+embedding {lean}`φ` of {lean}`L`. -/
 private theorem sign_map_ringEquiv {L' : Type*} [Field L'] (e : L' ≃+* L)
     {ε : InfinitePlace L → SignType} {a : L'ˣ}
     (ha : ∀ φ : L' →+* ℂ, (φ a).im = 0 ∧ SignType.sign (φ a).re = (ε ∘ equivOfRingEquiv e) (.mk φ))
@@ -239,7 +261,7 @@ variable {L : Type} [Field L] [NumberField L] [IsCMField L]
 local notation "K" => maximalRealSubfield L
 
 open scoped Classical in
-/-- Sign prescription for a CM field in `Type`, where the norm index theorem applies. -/
+/-- Sign prescription for a CM field in {lean}`Type`, where the norm index theorem applies. -/
 private theorem exists_sign_eq_and_algebraMap_mul_mul_star_eq_one_zero
     (ε : InfinitePlace L → SignType) (hε : ∏ w, ε w = 1) :
     ∃ a : Lˣ, (∀ φ : L →+* ℂ, (φ a).im = 0 ∧ SignType.sign (φ a).re = ε (.mk φ)) ∧
@@ -281,10 +303,11 @@ end TypeZero
 
 variable {L : Type*} [Field L] [NumberField L] [IsCMField L]
 
-/-- **Sign prescription in a CM field.** Let `L` be a CM field and `ε` a sign at each infinite
-place of `L`, with product `1`. Then there is `a ∈ Lˣ` such that `φ a` is real, of sign
-`ε (mk φ)`, for every complex embedding `φ` of `L`, and a finite idele `z` of `L` with
-`a · z · conj z = 1`, where `conj z = star z` is the complex conjugate of `z`. -/
+/-- *Sign prescription in a CM field.* Let {lean}`L` be a CM field and {lean}`ε` a sign at each
+infinite place of {lean}`L`, with product $`1`. Then there is $`a \in L^x` such that $`\varphi a` is
+real, of sign $`\varepsilon(\operatorname{mk}(\varphi))`, for every complex embedding $`\varphi` of
+{lean}`L`, and a finite idele $`z` of {lean}`L` with $`a \cdot z \cdot \operatorname{conj}(z) = 1`,
+where $`\operatorname{conj}(z) = \operatorname{star}(z)` is the complex conjugate of $`z`. -/
 theorem exists_sign_eq_and_algebraMap_mul_mul_star_eq_one (ε : InfinitePlace L → SignType)
     (hε : ∏ w, ε w = 1) :
     ∃ a : Lˣ, (∀ φ : L →+* ℂ, (φ a).im = 0 ∧ SignType.sign (φ a).re = ε (.mk φ)) ∧
@@ -317,7 +340,7 @@ theorem exists_sign_eq_and_algebraMap_mul_mul_star_eq_one_of_injective
   refine ⟨a, fun i ↦ ?_, z, hz⟩
   simpa only [s, hinj.extend_apply] using ha (ψ i)
 
-/-! ### The sign of an element `a` with `a · z · conj z = 1` -/
+/-! ### The sign of an element $`a` with $`a \cdot z \cdot \operatorname{conj}(z) = 1` -/
 
 section Positivity
 
@@ -326,9 +349,9 @@ variable {L : Type*} [Field L] [NumberField L] [IsCMField L]
 local notation "K" => maximalRealSubfield L
 
 omit [IsCMField L] in
-/-- Let `b ∈ L⁺ˣ` be negative at every real place. If the real Hilbert symbols `(a, b)_v` of
-`a ∈ L⁺ˣ` multiply to `1`, then `a` is negative at an even number of real places, so the product
-of its real embeddings is positive: `(a, b)_v = -1` exactly when `a < 0` at `v`. -/
+/-- Let $`b \in L^{+x}` be negative at every real place. If the real Hilbert symbols $`(a, b)_v` of
+$`a \in L^{+x}` multiply to $`1`, then {lean}`a` is negative at an even number of real places, so
+the product of its real embeddings is positive: $`(a, b)_v = -1` exactly when $`a < 0` at $`v`. -/
 private theorem prod_embedding_of_isReal_pos {a b : Kˣ}
     (hneg : ∀ v : {v : InfinitePlace K // v.IsReal}, embedding_of_isReal v.property (b : K) < 0)
     (hsym : ∏ v : InfinitePlace K, hilbertSymbol
@@ -356,10 +379,11 @@ private theorem prod_embedding_of_isReal_pos {a b : Kˣ}
   exact Finset.prod_pos fun v _ ↦ abs_pos.mpr ((map_ne_zero _).mpr a.ne_zero)
 
 open scoped ComplexOrder in
-/-- **The sign constraint, converse to sign prescription.** Let `a ∈ Lˣ` and let `z` be a finite
-idele of the CM field `L` with `a · z · conj z = 1`. Then the product `∏_w Φ_w(a)` over a CM type
-`Φ` of `L` is a positive real number: `a` is fixed by conjugation, so it lies in `L⁺`, and it is
-negative at an even number of real places of `L⁺`. -/
+/-- *The sign constraint, converse to sign prescription.* Let $`a \in L^x` and let {lean}`z` be a
+finite idele of the CM field {lean}`L` with $`a \cdot z \cdot \operatorname{conj}(z) = 1`. Then the
+product $`\prod_w \Phi_w(a)` over a CM type {lean}`Φ` of {lean}`L` is a positive real number:
+{lean}`a` is fixed by conjugation, so it lies in $`L^+`, and it is negative at an even number of
+real places of $`L^+`. -/
 theorem prod_embedding_pos_of_algebraMap_mul_mul_star_eq_one (Φ : CMType L) {a : Lˣ}
     {z : (FiniteAdeleRing (𝓞 L) L)ˣ}
     (hz : algebraMap L (FiniteAdeleRing (𝓞 L) L) a * z * star (z : FiniteAdeleRing (𝓞 L) L) = 1) :
@@ -425,8 +449,8 @@ variable {L : Type*} [Field L] [NumberField L] [IsCMField L]
 
 local notation "K" => maximalRealSubfield L
 
-/-- A purely imaginary integer `x` of prime norm: `x * x` lies in `L⁺`, and generates a prime of
-`𝓞 L⁺` at which it has valuation `exp (-1)`. -/
+/-- A purely imaginary integer {lean}`x` of prime norm: $`x \cdot x` lies in $`L^+`, and generates a
+prime of $`\mathcal{O} L^+` at which it has valuation $`\exp (-1)`. -/
 private theorem exists_valuation_eq_exp_neg_one {x : 𝓞 L} (hx : complexConj L (x : L) = -x)
     (hxp : Prime (Algebra.norm ℤ x)) :
     ∃ (b : Kˣ) (v : HeightOneSpectrum (𝓞 K)), algebraMap K L b = x * x ∧
@@ -469,8 +493,8 @@ variable {L : Type} [Field L] [NumberField L] [IsCMField L]
 local notation "K" => maximalRealSubfield L
 
 open scoped Classical in
-/-- Sign prescription without a parity condition, for a CM field in `Type`, where the norm index
-theorem applies. -/
+/-- Sign prescription without a parity condition, for a CM field in {lean}`Type`, where the norm
+index theorem applies. -/
 private theorem exists_sign_eq_and_mul_mul_star_mem_integralUnits_zero {x : 𝓞 L}
     (hx : complexConj L (x : L) = -x) (hxp : Prime (Algebra.norm ℤ x))
     (ε : InfinitePlace L → SignType) (hε : ∀ w, ε w ≠ 0) :
@@ -527,8 +551,8 @@ section Ramified
 
 variable {L : Type*} [Field L] [NumberField L] [IsCMField L]
 
-/-- Sign prescription without a parity condition, with the finite idele `z` making
-`a · z · conj z` a unit at every finite place. -/
+/-- Sign prescription without a parity condition, with the finite idele $`z` making
+$`a \cdot z \cdot \operatorname{conj}(z)` a unit at every finite place. -/
 private theorem exists_sign_eq_and_mul_mul_star_mem_integralUnits {x : 𝓞 L}
     (hx : complexConj L (x : L) = -x) (hxp : Prime (Algebra.norm ℤ x))
     (ε : InfinitePlace L → SignType) (hε : ∀ w, ε w ≠ 0) :
@@ -564,15 +588,16 @@ private theorem exists_sign_eq_and_mul_mul_star_mem_integralUnits {x : 𝓞 L}
   rw [hmap, ← map_inv]
   exact ⟨finiteAdeleEquiv_mem_integralAdeles e hz.1, finiteAdeleEquiv_mem_integralAdeles e hz.2⟩
 
-/-- **Sign prescription at a ramified prime.** Let `L` be a CM field containing an integer `x`
-with `conj x = -x` whose norm to `ℤ` is prime, and let `ε` be a nonzero sign at each infinite
-place of `L`. Then there are `a ∈ Lˣ`, real of sign `ε (mk φ)` under every complex embedding `φ`
-of `L`, and a fractional ideal `X` of `L` with `(a) X conj X = 𝓞 L`.
+/-- *Sign prescription at a ramified prime.* Let {lean}`L` be a CM field containing an integer
+{lean}`x` with {forward_lean}`conj x = -x` whose norm to $`\mathbb{Z}` is prime, and let {lean}`ε`
+be a nonzero sign at each infinite place of {lean}`L`. Then there are $`a \in L^x`, real of sign
+$`\varepsilon(\operatorname{mk}(\varphi))` under every complex embedding $`\varphi` of {lean}`L`,
+and a fractional ideal $`X` of {lean}`L` with $`(a) X \operatorname{conj}(X) = \mathcal{O}_L`.
 
-Unlike `TauCeti.NumberField.IsCMField.exists_sign_eq_and_algebraMap_mul_mul_star_eq_one`, no
-condition is imposed on the product of the signs, because the prime of `L⁺` generated by `x * x`
-ramifies in `L`. Thus `(x, y) ↦ a x conj y` is a perfect hermitian form on `X` of every prescribed
-signature. -/
+Unlike {name}`TauCeti.NumberField.IsCMField.exists_sign_eq_and_algebraMap_mul_mul_star_eq_one`, no
+condition is imposed on the product of the signs, because the prime of $`L^+` generated by
+$`x \cdot x` ramifies in {lean}`L`. Thus $`(x, y) \mapsto a \, x \, \operatorname{conj}(y)` is a
+perfect hermitian form on $`X` of every prescribed signature. -/
 theorem exists_sign_eq_and_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one {x : 𝓞 L}
     (hx : complexConj L (x : L) = -x) (hxp : Prime (Algebra.norm ℤ x))
     (ε : InfinitePlace L → SignType) (hε : ∀ w, ε w ≠ 0) :
@@ -588,12 +613,14 @@ theorem exists_sign_eq_and_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one
     FiniteAdeleRing.toFractionalIdeal_star] at h
 
 open scoped Classical in
-/-- **Hermitian lines changing one CM type into another.** Let `L` be a CM field containing an
-integer `x` with `conj x = -x` whose norm to `ℤ` is prime. For CM types `Φ` and `Ψ` of `L` there
-are `t ∈ L` with `conj t = t` and a fractional ideal `X` with `(t) X conj X = 𝓞 L`, such that `t`
-is positive exactly at the embeddings at which `Φ` and `Ψ` agree. Tensoring a skew CM line of type
-`Φ` with the hermitian line `(X, t)` gives one of type `Ψ`
-(`TauCeti.NumberField.IsCMField.IsSkewCMLine.mul`). -/
+/-- *Hermitian lines changing one CM type into another.* Let {lean}`L` be a CM field containing an
+integer {lean}`x` with {forward_lean}`conj x = -x` whose norm to $`\mathbb{Z}` is prime. For CM
+types {lean}`Φ` and {lean}`Ψ` of {lean}`L` there are $`t \in L` with $`\operatorname{conj}(t) = t`
+and a fractional ideal $`X` with $`(t) X \operatorname{conj}(X) = \mathcal{O}_L`, such that $`t` is
+positive exactly at the embeddings at which {lean}`Φ` and {lean}`Ψ` agree. Tensoring a skew CM line
+of type {lean}`Φ` with the hermitian line $`(X, t)` gives one of type {lean}`Ψ`
+({name (scope := "TauCeti.NumberTheory.NumberField.CMField.SkewCMLine")}`TauCeti.NumberField.IsCMField.IsSkewCMLine.mul`).
+-/
 theorem exists_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one_and_re_pos_iff {x : 𝓞 L}
     (hx : complexConj L (x : L) = -x) (hxp : Prime (Algebra.norm ℤ x)) (Φ Ψ : CMType L) :
     ∃ (t : L) (X : FractionalIdeal (𝓞 L)⁰ L), complexConj L t = t ∧

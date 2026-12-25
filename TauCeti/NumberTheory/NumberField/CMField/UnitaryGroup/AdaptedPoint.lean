@@ -12,56 +12,75 @@ import TauCeti.Algebra.Lie.Orthogonal.Basic
 import TauCeti.Analysis.Matrix.Hermitian.Signature.Sign
 import TauCeti.LinearAlgebra.Matrix.Block.Congruence
 import TauCeti.LinearAlgebra.Matrix.Block.Submatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adapted points of an isotropic splitting
 
-Let `E` be a CM field, `V = (J, x)` and `V₀ = (J₀, x₀)` hermitian spaces with adelic frames of
-signs `s` and `s₀`, and `D = (k, l, ι)` an isotropic splitting of `J` over `J₀` along `p`, with
-adelic frames `(x⁻¹ l, x⁻¹ k, x⁻¹ ι x₀)` (`TauCeti.IsotropicSplitting.adelicFrames`). For `g` in
-the adelic unitary group `G(s)` and `t = (t_∞, t_f)` in `GL_p(𝔸)`, the frames **seen from `g` and
-scaled by `t`** are `g⁻¹ (x⁻¹ l (t⁻¹)*, x⁻¹ k t, x⁻¹ ι x₀)`
-(`TauCeti.IsotropicSplitting.adelicFramesAt`, with the scaling matrix
-`TauCeti.IsotropicSplitting.frameScaling`): this is how the Levi element `m(t, 1)` moves the
-frames. The point `g` is **adapted** to `t` (`TauCeti.IsotropicSplitting.IsAdapted`) if these
-frames are orthonormal at the infinite places and integral at the finite places
-(`TauCeti.IsOrthoIntegral`); at `g = 1`, `t = 1` this is base-adaptedness
-(`TauCeti.IsotropicSplitting.isAdapted_one_one_iff`).
+Let $`E` be a CM field, $`V = (J, x)` and $`V_0 = (J_0, x_0)` hermitian spaces with adelic frames of
+signs $`s` and $`s_0`, and $`D = (k, l, \iota)` an isotropic splitting of $`J` over $`J_0` along
+$`p`, with adelic frames $`(x^{-1} l, x^{-1} k, x^{-1} \iota x_0)`
+({name}`TauCeti.IsotropicSplitting.adelicFrames`). For $`g` in the adelic unitary group $`G(s)` and
+$`t = (t_{\infty}, t_f)` in $`\operatorname{GL}_p(\mathbb{A})`, the frames *seen from $`g` and
+scaled by $`t`* are $`g^{-1} (x^{-1} l (t^{-1})^*, x^{-1} k t, x^{-1} \iota x_0)`
+({forward}`TauCeti.IsotropicSplitting.adelicFramesAt`, with the scaling matrix
+{name}`TauCeti.IsotropicSplitting.frameScaling`): this is how the Levi element $`m(t, 1)` moves the
+frames. The point $`g` is *adapted* to $`t` ({forward}`TauCeti.IsotropicSplitting.IsAdapted`) if
+these frames are orthonormal at the infinite places and integral at the finite places
+({name}`TauCeti.IsOrthoIntegral`); at $`g = 1`, $`t = 1` this is base-adaptedness
+({forward}`TauCeti.IsotropicSplitting.isAdapted_one_one_iff`).
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.adelicFramesAt_mul_left`,
-  `TauCeti.IsotropicSplitting.adelicFramesAt_mul_right`: seen from `g h`, the frames are those seen
-  from `g` moved by `h⁻¹`; scaled by `t u`, they are those scaled by `t` and then by
-  `diag((u⁻¹)*, u, 1)`.
-* `TauCeti.IsotropicSplitting.IsAdapted.mul_of_mem_maxCompact`: adapted points stay adapted under
-  right multiplication by the standard compact subgroup `K_max`, since the elements of `K_max` are
-  orthonormal and integral (`TauCeti.adelicUnitaryGroup.mem_maxCompact_iff_isOrthoIntegral`).
-* `TauCeti.IsotropicSplitting.conjTranspose_mul_mul_adelicFramesAt_fst`,
-  `TauCeti.IsotropicSplitting.conjTranspose_mul_adelicFramesAt_snd`: the frames seen from any `g`
-  and scaled by any `t` have the Gram matrix `diag((0 1; 1 0), diag(s₀))` at the infinite places
-  and `diag((0 1; 1 0), 1)` at the finite places.
-* `TauCeti.IsotropicSplitting.exists_isAdapted`: **adapted points exist.** For every `t ∈ GL_p(𝔸)`
-  there are `γ ∈ G(s)` adapted to `t` and a bijection `e : (p ⊕ p) ⊕ n₀ ≃ n` carrying the signs
-  `s` to the signs of `H_p ⊕ V₀`, under which the matrix of `γ` is the frames scaled by `t`
-  followed by the frame of the hyperbolic space `H_p`
-  (`TauCeti.FramedHermitianSpace.hyperbolic`).
+* {forward}`TauCeti.IsotropicSplitting.adelicFramesAt_mul_left`,
+  {forward}`TauCeti.IsotropicSplitting.adelicFramesAt_mul_right`: seen from $`g h`, the frames are
+  those seen from $`g` moved by $`h^{-1}`; scaled by $`t u`, they are those scaled by $`t` and then
+  by $`\operatorname{diag}((u^{-1})^*, u, 1)`.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.mul_of_mem_maxCompact`: adapted points stay adapted
+  under right multiplication by the standard compact subgroup $`K_{\max}`, since the elements of
+  $`K_{\max}` are orthonormal and integral
+  ({name}`TauCeti.adelicUnitaryGroup.mem_maxCompact_iff_isOrthoIntegral`).
+* {forward}`TauCeti.IsotropicSplitting.conjTranspose_mul_mul_adelicFramesAt_fst`,
+  {forward}`TauCeti.IsotropicSplitting.conjTranspose_mul_adelicFramesAt_snd`: the frames seen from
+  any $`g` and scaled by any $`t` have the Gram matrix
+  $`\operatorname{diag}\left(\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \operatorname{diag}(s_0)\right)`
+  at the infinite places and
+  $`\operatorname{diag}\left(\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, 1\right)` at the finite
+  places.
+* {forward}`TauCeti.IsotropicSplitting.exists_isAdapted`: *adapted points exist.* For every
+  $`t \in \operatorname{GL}_p(\mathbb{A})` there are $`\gamma \in G(s)` adapted to $`t` and a
+  bijection $`e : (p \oplus p) \oplus n_0 \simeq n` carrying the signs $`s` to the signs of
+  $`H_p \oplus V_0`, under which the matrix of $`\gamma` is the frames scaled by $`t` followed by
+  the frame of the hyperbolic space $`H_p` ({name}`TauCeti.FramedHermitianSpace.hyperbolic`).
 
-The frame of `H_p` depends on integral finite adeles `c` with `conj c · c = −1` and `ε` with
-`ε + conj ε = 1`, as in `TauCeti.IsotropicSplitting.isBaseAdapted_hyperbolic`.
+The frame of $`H_p` depends on integral finite adeles $`c` with
+$`\operatorname{conj}(c) \cdot c = -1` and $`\varepsilon` with
+$`\varepsilon + \operatorname{conj}(\varepsilon) = 1`, as in
+{name}`TauCeti.IsotropicSplitting.isBaseAdapted_hyperbolic`.
 
 ## Attribution
 
-Ported from `New.Space.Splitting.frameAt`, `New.Space.Splitting.gram_frameAt`,
-`New.Space.Splitting.IsAdapted` and `New.Space.Splitting.exists_isAdapted_and_frame_eq` in
-`src/Lib/Weil/MixedModel/IsotropicSplitting.lean` of leanprover-community/riemann-hypothesis at
-`bc0e48a9c6` (Apache 2.0; descended from https://github.com/lsernau/grh-lean), where the adele
-ring is a single ring; here the archimedean and finite components are treated separately.
-`TauCeti.IsotropicSplitting.IsAdapted.mul_of_mem_maxCompact` is ported from
-`New.Space.Splitting.IsAdapted.mul_of_mem_maxCompact` in
-`src/Lib/Adelic/Witt/IwasawaDecomposition.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, revision `72fead1`, Apache 2.0, Copyright 2026 Anthropic,
-PBC), with the same separation of components.
+Ported from the source's frame definition frameAt, the source's Gram matrix lemma for frameAt, the
+source's definition of adapted points and
+[New.Space.Splitting.exists\_isAdapted\_and\_frame\_eq][IsotropicSplitting-986] in
+[src/Lib/Weil/MixedModel/IsotropicSplitting.lean][IsotropicSplitting] of
+leanprover-community/riemann-hypothesis at
+[bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c6) (Apache
+2.0; descended from https://github.com/lsernau/grh-lean), where the adele ring is a single ring;
+here the archimedean and finite components are treated separately.
+{forward}`TauCeti.IsotropicSplitting.IsAdapted.mul_of_mem_maxCompact` is ported from
+[New.Space.Splitting.IsAdapted.mul\_of\_mem\_maxCompact][IwasawaDecomposition-362] in
+[src/Lib/Adelic/Witt/IwasawaDecomposition.lean][IwasawaDecomposition] of grh-lean
+(https://github.com/lsernau/grh-lean, revision [72fead1][grhlean-72fead1], Apache 2.0, Copyright
+2026 Anthropic, PBC), with the same separation of components.
+
+[IsotropicSplitting]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/MixedModel/IsotropicSplitting.lean
+[IwasawaDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Witt/IwasawaDecomposition.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[IsotropicSplitting-986]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/IsotropicSplitting.lean#L986
+[IwasawaDecomposition-362]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Witt/IwasawaDecomposition.lean#L362
 -/
 
 public section
@@ -79,8 +98,10 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   [DecidableEq p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {V : FramedHermitianSpace E s}
   {V₀ : FramedHermitianSpace E s₀}
 
-/-- The adelic frames of a splitting `D` **seen from `g ∈ G(s)` and scaled by `t ∈ GL_p(𝔸)`**:
-`g⁻¹ (x⁻¹ l (t⁻¹)*, x⁻¹ k t, x⁻¹ ι x₀)`, by archimedean and finite components. -/
+/-- The adelic frames of a splitting {lean}`D` *seen from $`g \in G(s)` and scaled by
+$`t \in \operatorname{GL}_p(\mathbb{A})`*:
+$`g^{-1} (x^{-1} l (t^{-1})^*, x^{-1} k t, x^{-1} \iota x_0)`, by archimedean and finite components.
+-/
 def adelicFramesAt (D : IsotropicSplitting V.gram V₀.gram p) (g : adelicUnitaryGroup E s)
     (t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) :
     Matrix n ((p ⊕ p) ⊕ n₀) (InfiniteAdeleRing E) × Matrix n ((p ⊕ p) ⊕ n₀) 𝔸ᶠ[E] :=
@@ -89,15 +110,18 @@ def adelicFramesAt (D : IsotropicSplitting V.gram V₀.gram p) (g : adelicUnitar
     (↑(g⁻¹ : adelicUnitaryGroup E s).val.2 : Matrix n n 𝔸ᶠ[E]) *
       (adelicFrames V V₀ D).2 * frameScaling n₀ t.2)
 
-/-- A point `g ∈ G(s)` is **adapted** to `t ∈ GL_p(𝔸)` if the frames of `D` seen from `g` and scaled
-by `t`, `g⁻¹ (x⁻¹ l (t⁻¹)*, x⁻¹ k t, x⁻¹ ι x₀)`, are orthonormal at the infinite places and integral
-at the finite places. -/
+/-- A point $`g \in G(s)` is *adapted* to $`t \in \operatorname{GL}_p(\mathbb{A})` if the frames of
+{lean}`D` seen from {lean}`g` and scaled by {lean}`t`,
+$`g^{-1} (x^{-1} l (t^{-1})^*, x^{-1} k t, x^{-1} \iota x_0)`, are orthonormal at the infinite
+places and integral at the finite places. -/
 def IsAdapted (D : IsotropicSplitting V.gram V₀.gram p) (g : adelicUnitaryGroup E s)
     (t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) : Prop :=
   IsOrthoIntegral (D.adelicFramesAt g t)
 
-/-- The archimedean component of the frames of `D` seen from `g` and scaled by `t` is
-`g_∞⁻¹ (x⁻¹ l, x⁻¹ k, x⁻¹ ι x₀) diag((t_∞⁻¹)*, t_∞, 1)`. -/
+/-- The archimedean component of the frames of {lean}`D` seen from {lean}`g` and scaled by {lean}`t`
+is
+$`g_\infty^{-1} (x^{-1} l, x^{-1} k, x^{-1} \iota x_0) \operatorname{diag}((t_\infty^{-1})^*, t_\infty, 1)`.
+-/
 @[simp]
 theorem adelicFramesAt_fst (D : IsotropicSplitting V.gram V₀.gram p) (g : adelicUnitaryGroup E s)
     (t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) :
@@ -106,8 +130,8 @@ theorem adelicFramesAt_fst (D : IsotropicSplitting V.gram V₀.gram p) (g : adel
         (adelicFrames V V₀ D).1 * frameScaling n₀ t.1 :=
   (rfl)
 
-/-- The finite component of the frames of `D` seen from `g` and scaled by `t` is
-`g_f⁻¹ (x⁻¹ l, x⁻¹ k, x⁻¹ ι x₀) diag((t_f⁻¹)*, t_f, 1)`. -/
+/-- The finite component of the frames of {lean}`D` seen from {lean}`g` and scaled by {lean}`t` is
+$`g_f^{-1} (x^{-1} l, x^{-1} k, x^{-1} \iota x_0) \operatorname{diag}((t_f^{-1})^*, t_f, 1)`. -/
 @[simp]
 theorem adelicFramesAt_snd (D : IsotropicSplitting V.gram V₀.gram p) (g : adelicUnitaryGroup E s)
     (t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) :
@@ -116,9 +140,9 @@ theorem adelicFramesAt_snd (D : IsotropicSplitting V.gram V₀.gram p) (g : adel
         (adelicFrames V V₀ D).2 * frameScaling n₀ t.2 :=
   (rfl)
 
-/-- A point `g` is adapted to `t` if and only if the frames of `D` seen from `g` and scaled by `t`
-are orthonormal at the infinite places and integral at the finite places
-(`TauCeti.IsOrthoIntegral`). -/
+/-- A point {lean}`g` is adapted to {lean}`t` if and only if the frames of {lean}`D` seen from
+{lean}`g` and scaled by {lean}`t` are orthonormal at the infinite places and integral at the finite
+places ({name}`TauCeti.IsOrthoIntegral`). -/
 theorem isAdapted_iff {D : IsotropicSplitting V.gram V₀.gram p} {g : adelicUnitaryGroup E s}
     {t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]} :
     D.IsAdapted g t ↔ IsOrthoIntegral (D.adelicFramesAt g t) :=
@@ -126,13 +150,14 @@ theorem isAdapted_iff {D : IsotropicSplitting V.gram V₀.gram p} {g : adelicUni
 
 variable (D : IsotropicSplitting V.gram V₀.gram p)
 
-/-- At `g = 1` and `t = 1`, the frames of `D` seen from `g` and scaled by `t` are its adelic
-frames. -/
+/-- At $`g = 1` and $`t = 1`, the frames of {lean}`D` seen from $`g` and scaled by $`t` are its
+adelic frames. -/
 @[simp]
 theorem adelicFramesAt_one_one : D.adelicFramesAt 1 1 = adelicFrames V V₀ D :=
   Prod.ext (by simp [-adelicFrames_fst]) (by simp [-adelicFrames_snd])
 
-/-- Seen from `g h`, the frames of `D` scaled by `t` are those seen from `g`, moved by `h⁻¹`. -/
+/-- Seen from $`g h`, the frames of {lean}`D` scaled by {lean}`t` are those seen from {lean}`g`,
+moved by $`h^{-1}`. -/
 theorem adelicFramesAt_mul_left (g h : adelicUnitaryGroup E s)
     (t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) :
     D.adelicFramesAt (g * h) t =
@@ -143,7 +168,8 @@ theorem adelicFramesAt_mul_left (g h : adelicUnitaryGroup E s)
   Prod.ext (by simp [-adelicFrames_fst, Matrix.mul_assoc])
     (by simp [-adelicFrames_snd, Matrix.mul_assoc])
 
-/-- Scaling the frames of `D` seen from `g` by `t u` is scaling them by `t` and then by `u`. -/
+/-- Scaling the frames of {lean}`D` seen from {lean}`g` by $`t u` is scaling them by {lean}`t` and
+then by {lean}`u`. -/
 theorem adelicFramesAt_mul_right (g : adelicUnitaryGroup E s)
     (t u : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) :
     D.adelicFramesAt g (t * u) =
@@ -152,14 +178,14 @@ theorem adelicFramesAt_mul_right (g : adelicUnitaryGroup E s)
   Prod.ext (by simp [-adelicFrames_fst, frameScaling_mul, Matrix.mul_assoc])
     (by simp [-adelicFrames_snd, frameScaling_mul, Matrix.mul_assoc])
 
-/-- The point `1` is adapted to `1` exactly when the splitting is base-adapted. -/
+/-- The point $`1` is adapted to $`1` exactly when the splitting is base-adapted. -/
 @[simp]
 theorem isAdapted_one_one_iff : D.IsAdapted 1 1 ↔ IsBaseAdapted V V₀ D := by
   rw [isAdapted_iff, adelicFramesAt_one_one, isBaseAdapted_iff]
 
 variable {D} in
-/-- A point adapted to `D` and `t` stays adapted to `D` and `t` after right multiplication by an
-element of the standard compact subgroup `K_max`. -/
+/-- A point adapted to {lean}`D` and {lean}`t` stays adapted to {lean}`D` and {lean}`t` after right
+multiplication by an element of the standard compact subgroup $`K_{\max}`. -/
 theorem IsAdapted.mul_of_mem_maxCompact {g κ : adelicUnitaryGroup E s}
     {t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]} (hg : D.IsAdapted g t)
     (hκ : κ ∈ adelicUnitaryGroup.maxCompact E s) : D.IsAdapted (g * κ) t := by
@@ -167,8 +193,11 @@ theorem IsAdapted.mul_of_mem_maxCompact {g κ : adelicUnitaryGroup E s}
   exact (adelicUnitaryGroup.mem_maxCompact_iff_isOrthoIntegral.mp (inv_mem hκ)).mul
     (isAdapted_iff.mp hg)
 
-/-- At the infinite places, the frames of `D` seen from any `g` and scaled by any `t` have the Gram
-matrix `diag((0 1; 1 0), diag(s₀))` for the form `diag(s)`. -/
+/-- At the infinite places, the frames of {lean}`D` seen from any {lean}`g` and scaled by any
+{lean}`t` have the Gram matrix
+$`\operatorname{diag}\left(\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \operatorname{diag}(s_0)\right)`
+for the form $`\operatorname{diag}(s)`.
+-/
 theorem conjTranspose_mul_mul_adelicFramesAt_fst (g : adelicUnitaryGroup E s)
     (t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) :
     (D.adelicFramesAt g t).1ᴴ * diagonal (fun i ↦ ((s i : ℤ) : InfiniteAdeleRing E)) *
@@ -179,8 +208,9 @@ theorem conjTranspose_mul_mul_adelicFramesAt_fst (g : adelicUnitaryGroup E s)
   rw [← star_eq_conjTranspose]
   exact mem_unitaryGroupOf_iff.1 (g⁻¹).property.1
 
-/-- At the finite places, the frames of `D` seen from any `g` and scaled by any `t` have the Gram
-matrix `diag((0 1; 1 0), 1)`. -/
+/-- At the finite places, the frames of {lean}`D` seen from any {lean}`g` and scaled by any
+{lean}`t` have the Gram matrix
+$`\operatorname{diag}\left(\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, 1\right)`. -/
 theorem conjTranspose_mul_adelicFramesAt_snd (g : adelicUnitaryGroup E s)
     (t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) :
     (D.adelicFramesAt g t).2ᴴ * (D.adelicFramesAt g t).2 = fromBlocks (JD p _) 0 0 1 := by
@@ -190,9 +220,10 @@ theorem conjTranspose_mul_adelicFramesAt_snd (g : adelicUnitaryGroup E s)
   rw [← star_eq_conjTranspose]
   exact mem_unitaryGroupOf_iff.1 (unitaryGroupOf_one.ge (g⁻¹).property.2)
 
-/-- **Sylvester's law of inertia over the infinite adeles.** If `Mᴴ diag(s) M = diag(σ)` for
-sign vectors `s` on `n` and `σ` on `m`, with `|n| = |m|`, then some bijection `e : m ≃ n` has
-`s (e j) = σ j` for every `j`. -/
+/-- *Sylvester's law of inertia over the infinite adeles.* If
+$`M^H \operatorname{diag}(s) M = \operatorname{diag}(\sigma)` for sign vectors {lean}`s` on
+{lean}`n` and {lean}`σ` on {lean}`m`, with $`|n| = |m|`, then some bijection $`e : m \simeq n` has
+$`s(e(j)) = \sigma(j)` for every $`j`. -/
 private theorem exists_equiv_of_conjTranspose_mul_diagonal_mul_eq_infiniteAdeleRing
     {m : Type*} [Fintype m] [DecidableEq m] {σ : m → ℤˣ} {M : Matrix n m (InfiniteAdeleRing E)}
     (hcard : Fintype.card n = Fintype.card m)
@@ -208,9 +239,9 @@ private theorem exists_equiv_of_conjTranspose_mul_diagonal_mul_eq_infiniteAdeleR
   refine exists_equiv_of_conjTranspose_mul_diagonal_mul_eq (h := M.map ψ) hcard ?_
   simpa [Matrix.map_mul, conjTranspose_map ψ hψ, diagonal_map] using congrArg (·.map ψ) hM
 
-/-- A pair of matrices whose columns have the Gram matrix `diag(σ)` at the infinite places and `1`
-at the finite places, for a sign vector `σ = s ∘ e`, is the matrix of a point of `G(s)` with
-columns reordered by `e`. -/
+/-- A pair of matrices whose columns have the Gram matrix $`\operatorname{diag}(\sigma)` at the
+infinite places and $`1` at the finite places, for a sign vector $`\sigma = s \circ e`, is the
+matrix of a point of $`G(s)` with columns reordered by {lean}`e`. -/
 private theorem exists_val_submatrix_eq {m : Type*} [DecidableEq m] (e : m ≃ n)
     {M₁ : Matrix n m (InfiniteAdeleRing E)} {M₂ : Matrix n m 𝔸ᶠ[E]}
     (hM₁ : M₁ᴴ * diagonal (fun i ↦ ((s i : ℤ) : InfiniteAdeleRing E)) * M₁ =
@@ -239,11 +270,13 @@ variable {c ε : 𝔸ᶠ[E]} (hc : star c * c = -1) (hε : ε + star ε = 1)
   (hεO : ε ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E)
 include hcO hεO
 
-/-- **Adapted points exist.** Let `D` split `V` over `V₀` along `p`. For every `t ∈ GL_p(𝔸)` there
-are `γ ∈ G(s)` adapted to `t` and a bijection `e : (p ⊕ p) ⊕ n₀ ≃ n` such that `s ∘ e` is the sign
-vector of `H_p ⊕ V₀` (`+1`, `−1` on the two copies of `p`, then `s₀`), and the matrix of `γ` with
-columns reordered by `e` is `(x⁻¹ l (t⁻¹)*, x⁻¹ k t, x⁻¹ ι x₀) · diag(x_H, 1)`, with `x_H` the
-adelic frame of the hyperbolic space `H_p` of `c` and `ε`. -/
+/-- *Adapted points exist.* Let {lean}`D` split {lean}`V` over {lean}`V₀` along {lean}`p`. For every
+$`t \in \operatorname{GL}_p(\mathbb{A})` there are $`\gamma \in G(s)` adapted to {lean}`t` and a
+bijection $`e : (p \oplus p) \oplus n_0 \simeq n` such that $`s \circ e` is the sign vector of
+$`H_p \oplus V_0` ($`+1`, $`-1` on the two copies of {lean}`p`, then {lean}`s₀`), and the matrix of
+$`\gamma` with columns reordered by $`e` is
+$`(x^{-1} l (t^{-1})^*, x^{-1} k t, x^{-1} \iota x_0) \cdot \operatorname{diag}(x_H, 1)`, with
+$`x_H` the adelic frame of the hyperbolic space $`H_p` of {lean}`c` and {lean}`ε`. -/
 theorem exists_isAdapted (t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) :
     ∃ γ : adelicUnitaryGroup E s, D.IsAdapted γ t ∧
       ∃ e : (p ⊕ p) ⊕ n₀ ≃ n, s ∘ e = Sum.elim (Sum.elim (1 : p → ℤˣ) (-1)) s₀ ∧

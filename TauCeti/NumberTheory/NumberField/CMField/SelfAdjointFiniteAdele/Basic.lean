@@ -15,44 +15,55 @@ import TauCeti.NumberTheory.NumberField.CMField.AddChar
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.NumberTheory.NumberField.Countable
 import TauCeti.Topology.Algebra.Group.CharacterAnnihilator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The self-adjoint finite adeles of a CM field and their dual lattice
 
-Let `E` be a CM field with finite adeles `𝔸_f`, integral finite adeles `Ô`, complex conjugation
-`z ↦ star z` (the star structure `NumberField.IsCMField.instStarRingFiniteAdeleRing`) and standard
-finite character `ψ_f` (`TauCeti.GlobalNumberFields.finiteAdeleAddChar`). The *self-adjoint finite
-adeles* `𝔸_f⁺ = {z ∈ 𝔸_f : star z = z}` are Mathlib's `selfAdjoint 𝔸ᶠ[E]`; they play the part of the
-finite adeles of the maximal totally real subfield `E⁺`. They form a closed subgroup of `𝔸_f`
-(Mathlib's `isClosed_setOfPred_isSelfAdjoint`), hence a locally compact, second countable abelian
-group.
+Let $`E` be a CM field with finite adeles $`\mathbb{A}_f`, integral finite adeles {forward_lean}`Ô`,
+complex conjugation $`z \mapsto \operatorname{star}(z)` (the star structure
+{name}`NumberField.IsCMField.instStarRingFiniteAdeleRing`) and standard finite character $`\psi_f`
+({name}`TauCeti.GlobalNumberFields.finiteAdeleAddChar`). The *self-adjoint finite adeles*
+$`\mathbb{A}_f^+ = \{z \in \mathbb{A}_f : \operatorname{star}(z) = z\}` are Mathlib's
+{forward_lean}`selfAdjoint 𝔸ᶠ[E]`; they play the part of the finite adeles of the maximal totally
+real subfield $`E^+`. They form a closed subgroup of $`\mathbb{A}_f` (Mathlib's
+{name}`isClosed_setOfPred_isSelfAdjoint`), hence a locally compact, second countable abelian group.
 
-The *dual lattice* `𝔡 = {z ∈ 𝔸_f⁺ : ψ_f(zÔ) = 1}` (`TauCeti.selfAdjointFiniteAdeleDual`) is the
-trace on `𝔸_f⁺` of the annihilator of `Ô` under `ψ_f`, which is the finite adelic ideal `𝔇⁻¹Ô` of
-the inverse different (`TauCeti.GlobalNumberFields.forall_finiteAdeleAddChar_mul_eq_one_iff`). So
-`𝔡` is a compact open subgroup of `𝔸_f⁺`, and it normalises a Haar measure on `𝔸_f⁺`: the measure
-`TauCeti.selfAdjointFiniteAdeleHaar` with `vol(𝔡) = 1`. It is regular, so, as `𝔸_f⁺` is abelian,
-Mathlib's `MeasureTheory.Measure.IsAddHaarMeasure.isNegInvariant_of_regular` makes it invariant
-under negation.
+The _dual lattice_ $`\mathfrak{d} = \{z \in \mathbb{A}_f^+ : \psi_f(z\hat{O}) = 1\}`
+({forward}`TauCeti.selfAdjointFiniteAdeleDual`) is the trace on $`\mathbb{A}_f^+` of the annihilator
+of {forward_lean}`Ô` under $`\psi_f`, which is the finite adelic ideal $`\mathfrak{D}^{-1}\hat{O}`
+of the inverse different
+({name}`TauCeti.GlobalNumberFields.forall_finiteAdeleAddChar_mul_eq_one_iff`). So $`\mathfrak{d}` is
+a compact open subgroup of $`\mathbb{A}_f^+`, and it normalises a Haar measure on $`\mathbb{A}_f^+`:
+the measure {forward}`TauCeti.selfAdjointFiniteAdeleHaar` with
+$`\operatorname{vol}(\mathfrak{d}) = 1`. It is regular, so, as $`\mathbb{A}_f^+` is abelian,
+Mathlib's {name}`MeasureTheory.Measure.IsAddHaarMeasure.isNegInvariant_of_regular` makes it
+invariant under negation.
 
-This is the measure of the variable `z` of the Fourier integrals over `𝔸_f⁺` that define the
-density of a function at a norm of the standard hermitian form (`TauCeti.normDensity`).
+This is the measure of the variable $`z` of the Fourier integrals over $`\mathbb{A}_f^+` that define
+the density of a function at a norm of the standard hermitian form
+({name (scope := "TauCeti.NumberTheory.NumberField.CMField.Norm.Density")}`TauCeti.normDensity`).
 
 ## Main declarations
 
-* `TauCeti.selfAdjointFiniteAdeleDual`: the dual lattice `𝔡`, with
-  `TauCeti.mem_selfAdjointFiniteAdeleDual_iff_mem_finiteAdelicIdeal`,
-  `TauCeti.isOpen_selfAdjointFiniteAdeleDual` and `TauCeti.isCompact_selfAdjointFiniteAdeleDual`.
-* `TauCeti.finiteAdeleAddChar_inv_two_smul_mul_eq_one`: if `Ô` has an element of trace one,
-  `ψ_f(b s / 2) = 1` for `b ∈ 𝔡` and every self-adjoint `s ∈ Ô`.
-* `TauCeti.selfAdjointFiniteAdeleHaar`: the Haar measure of `𝔸_f⁺` with `vol(𝔡) = 1`
-  (`TauCeti.selfAdjointFiniteAdeleHaar_selfAdjointFiniteAdeleDual`), characterised among the
-  Haar measures by this normalisation
-  (`Measure.eq_selfAdjointFiniteAdeleHaar_of_apply_selfAdjointFiniteAdeleDual_eq_one`).
+* {forward}`TauCeti.selfAdjointFiniteAdeleDual`: the dual lattice $`\mathfrak{d}`, with
+  {forward}`TauCeti.mem_selfAdjointFiniteAdeleDual_iff_mem_finiteAdelicIdeal`,
+  {forward}`TauCeti.isOpen_selfAdjointFiniteAdeleDual` and
+  {forward}`TauCeti.isCompact_selfAdjointFiniteAdeleDual`.
+* {forward}`TauCeti.finiteAdeleAddChar_inv_two_smul_mul_eq_one`: if {forward_lean}`Ô` has an element
+  of trace one, $`\psi_f(b s / 2) = 1` for $`b \in \mathfrak{d}` and every self-adjoint
+  $`s \in \hat{O}`.
+* {forward}`TauCeti.selfAdjointFiniteAdeleHaar`: the Haar measure of $`\mathbb{A}_f^+` with
+  $`\operatorname{vol}(\mathfrak{d}) = 1`
+  ({forward}`TauCeti.selfAdjointFiniteAdeleHaar_selfAdjointFiniteAdeleDual`), characterised among
+  the Haar measures by this normalisation
+  ({forward (full := MeasureTheory.Measure.eq_selfAdjointFiniteAdeleHaar_of_apply_selfAdjointFiniteAdeleDual_eq_one)}`Measure.eq_selfAdjointFiniteAdeleHaar_of_apply_selfAdjointFiniteAdeleDual_eq_one`).
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, thesis (1950), §4.1.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, thesis (1950), §4.1.
 -/
 
 public section
@@ -66,18 +77,18 @@ namespace TauCeti
 
 variable (E : Type*) [Field E] [NumberField E] [IsCMField E]
 
-/-- The **dual lattice** `𝔡 = {z ∈ 𝔸_f⁺ : ψ_f(zÔ) = 1}` of the self-adjoint finite adeles of a CM
-field: the trace on `𝔸_f⁺` of the annihilator of the integral finite adeles `Ô` under the pairing
-`(u, z) ↦ ψ_f (u z)`, that is, the self-adjoint finite adeles `z` with `ψ_f (z u) = 1` for every
-integral finite adele `u`. -/
+/-- The *dual lattice* $`\mathfrak{d} = \{z \in \mathbb{A}_f^+ : \psi_f(z\hat{O}) = 1\}` of the
+self-adjoint finite adeles of a CM field: the trace on $`\mathbb{A}_f^+` of the annihilator of the
+integral finite adeles {forward_lean}`Ô` under the pairing $`(u, z) \mapsto \psi_f(u z)`, that is,
+the self-adjoint finite adeles $`z` with $`\psi_f(z u) = 1` for every integral finite adele $`u`. -/
 def selfAdjointFiniteAdeleDual : AddSubgroup (selfAdjoint 𝔸ᶠ[E]) :=
   ((integralAdeles (𝓞 E) E).toSubring.toAddSubgroup.characterAnnihilator (finiteAdeleAddChar E)
     (LinearMap.mul 𝔸ᶠ[E] 𝔸ᶠ[E])).comap (selfAdjoint 𝔸ᶠ[E]).subtype
 
 variable {E}
 
-/-- A self-adjoint finite adele `z` lies in the dual lattice `𝔡` exactly when `ψ_f (z u) = 1` for
-every integral finite adele `u`. -/
+/-- A self-adjoint finite adele {lean}`z` lies in the dual lattice $`\mathfrak{d}` exactly when
+$`\psi_f(z u) = 1` for every integral finite adele $`u`. -/
 theorem mem_selfAdjointFiniteAdeleDual_iff {z : selfAdjoint 𝔸ᶠ[E]} :
     z ∈ selfAdjointFiniteAdeleDual E ↔
       ∀ u ∈ integralAdeles (𝓞 E) E, finiteAdeleAddChar E ((z : 𝔸ᶠ[E]) * u) = 1 := by
@@ -85,16 +96,17 @@ theorem mem_selfAdjointFiniteAdeleDual_iff {z : selfAdjoint 𝔸ᶠ[E]} :
     LinearMap.mul_apply', mul_comm]
   rfl
 
-/-- A self-adjoint finite adele lies in the dual lattice `𝔡` exactly when it lies in the finite
-adelic ideal `𝔇⁻¹Ô` of the inverse different `𝔇⁻¹ = FractionalIdeal.dual ℤ ℚ 1`. -/
+/-- A self-adjoint finite adele lies in the dual lattice $`\mathfrak{d}` exactly when it lies in the
+finite adelic ideal $`\mathfrak{D}^{-1}\hat{O}` of the inverse different $`\mathfrak{D}^{-1}` =
+{lean}`FractionalIdeal.dual ℤ ℚ (1 : FractionalIdeal (𝓞 E)⁰ E)`. -/
 theorem mem_selfAdjointFiniteAdeleDual_iff_mem_finiteAdelicIdeal {z : selfAdjoint 𝔸ᶠ[E]} :
     z ∈ selfAdjointFiniteAdeleDual E ↔
       (z : 𝔸ᶠ[E]) ∈ finiteAdelicIdeal (Units.mk0 (FractionalIdeal.dual ℤ ℚ 1)
         (FractionalIdeal.dual_ne_zero ℤ ℚ one_ne_zero)) :=
   mem_selfAdjointFiniteAdeleDual_iff.trans (forall_finiteAdeleAddChar_mul_eq_one_iff (z : 𝔸ᶠ[E]))
 
-/-- The dual lattice `𝔡` is the preimage in `𝔸_f⁺` of the finite adelic ideal of the inverse
-different. -/
+/-- The dual lattice $`\mathfrak{d}` is the preimage in $`\mathbb{A}_f^+` of the finite adelic ideal
+of the inverse different. -/
 theorem coe_selfAdjointFiniteAdeleDual :
     (selfAdjointFiniteAdeleDual E : Set (selfAdjoint 𝔸ᶠ[E])) =
       Subtype.val ⁻¹' (finiteAdelicIdeal (R := 𝓞 E) (K := E)
@@ -102,9 +114,10 @@ theorem coe_selfAdjointFiniteAdeleDual :
           Set 𝔸ᶠ[E]) :=
   Set.ext fun _ ↦ mem_selfAdjointFiniteAdeleDual_iff_mem_finiteAdelicIdeal
 
-/-- If the integral finite adeles `Ô` of a CM field contain an element `τ` with
-`τ + star τ = 1`, then `ψ_f(b s / 2) = 1` for every `b` in the dual lattice
-`𝔡 = {b ∈ 𝔸_f⁺ : ψ_f(bÔ) = 1}` and every self-adjoint `s ∈ Ô`. -/
+/-- If the integral finite adeles {forward_lean}`Ô` of a CM field contain an element $`\tau` with
+{forward_lean}`τ + star τ = 1`, then $`\psi_f(b s / 2) = 1` for every {lean}`b` in the dual lattice
+$`\mathfrak{d} = \{b \in \mathbb{A}_f^+ : \psi_f(b\hat{O}) = 1\}` and every self-adjoint
+$`s \in \hat{O}`. -/
 theorem finiteAdeleAddChar_inv_two_smul_mul_eq_one
     (hτ : ∃ τ ∈ integralAdeles (𝓞 E) E, τ + star τ = 1)
     {b : selfAdjoint 𝔸ᶠ[E]} (hb : b ∈ selfAdjointFiniteAdeleDual E)
@@ -129,7 +142,7 @@ theorem finiteAdeleAddChar_inv_two_smul_mul_eq_one
 
 variable (E)
 
-/-- The dual lattice `𝔡` is open in the self-adjoint finite adeles. -/
+/-- The dual lattice $`\mathfrak{d}` is open in the self-adjoint finite adeles. -/
 theorem isOpen_selfAdjointFiniteAdeleDual :
     IsOpen (selfAdjointFiniteAdeleDual E : Set (selfAdjoint 𝔸ᶠ[E])) := by
   rw [selfAdjointFiniteAdeleDual, AddSubgroup.coe_comap]
@@ -137,14 +150,15 @@ theorem isOpen_selfAdjointFiniteAdeleDual :
     ((continuous_finiteAdeleAddChar.comp continuous_mul).congr fun _ ↦ by simp)).preimage
       continuous_subtypeVal
 
-/-- The dual lattice `𝔡` is compact. -/
+/-- The dual lattice $`\mathfrak{d}` is compact. -/
 theorem isCompact_selfAdjointFiniteAdeleDual :
     IsCompact (selfAdjointFiniteAdeleDual E : Set (selfAdjoint 𝔸ᶠ[E])) := by
   rw [coe_selfAdjointFiniteAdeleDual]
   exact (isClosed_setOfPred_isSelfAdjoint (α := 𝔸ᶠ[E])).isClosedEmbedding_subtypeVal
     |>.isCompact_preimage (Units.isCompact_finiteAdelicIdeal _)
 
-/-- The dual lattice `𝔡`, as a compact subset of `𝔸_f⁺` with nonempty interior. -/
+/-- The dual lattice $`\mathfrak{d}`, as a compact subset of $`\mathbb{A}_f^+` with nonempty
+interior. -/
 def selfAdjointFiniteAdeleDualPositiveCompacts : PositiveCompacts (selfAdjoint 𝔸ᶠ[E]) where
   carrier := selfAdjointFiniteAdeleDual E
   isCompact' := isCompact_selfAdjointFiniteAdeleDual E
@@ -152,19 +166,21 @@ def selfAdjointFiniteAdeleDualPositiveCompacts : PositiveCompacts (selfAdjoint �
     rw [(isOpen_selfAdjointFiniteAdeleDual E).interior_eq]
     exact ⟨0, zero_mem _⟩
 
-/-- The underlying set of `selfAdjointFiniteAdeleDualPositiveCompacts` is the dual lattice. -/
+/-- The underlying set of {name}`selfAdjointFiniteAdeleDualPositiveCompacts` is the dual lattice. -/
 @[simp]
 theorem coe_selfAdjointFiniteAdeleDualPositiveCompacts :
     (selfAdjointFiniteAdeleDualPositiveCompacts E : Set (selfAdjoint 𝔸ᶠ[E])) =
       selfAdjointFiniteAdeleDual E :=
   (rfl)
 
-/-- The **Haar measure of the self-adjoint finite adeles** `𝔸_f⁺` of a CM field normalised by
-`vol(𝔡) = 1` for the dual lattice `𝔡 = {z ∈ 𝔸_f⁺ : ψ_f(zÔ) = 1}`. -/
+/-- The *Haar measure of the self-adjoint finite adeles* $`\mathbb{A}_f^+` of a CM field normalised
+by $`\operatorname{vol}(\mathfrak{d}) = 1` for the dual lattice
+$`\mathfrak{d} = \{z \in \mathbb{A}_f^+ : \psi_f(z\hat{O}) = 1\}`. -/
 def selfAdjointFiniteAdeleHaar : Measure (selfAdjoint 𝔸ᶠ[E]) :=
   addHaarMeasure (selfAdjointFiniteAdeleDualPositiveCompacts E)
 
-/-- The Haar measure of `𝔸_f⁺` is Mathlib's Haar measure normalised by the compact set `𝔡`. -/
+/-- The Haar measure of $`\mathbb{A}_f^+` is Mathlib's Haar measure normalised by the compact set
+$`\mathfrak{d}`. -/
 theorem selfAdjointFiniteAdeleHaar_def :
     selfAdjointFiniteAdeleHaar E = addHaarMeasure (selfAdjointFiniteAdeleDualPositiveCompacts E) :=
   (rfl)
@@ -177,7 +193,7 @@ instance : (selfAdjointFiniteAdeleHaar E).Regular := by
   rw [selfAdjointFiniteAdeleHaar_def]
   exact regular_addHaarMeasure
 
-/-- The dual lattice `𝔡` has measure one. -/
+/-- The dual lattice $`\mathfrak{d}` has measure one. -/
 @[simp]
 theorem selfAdjointFiniteAdeleHaar_selfAdjointFiniteAdeleDual :
     selfAdjointFiniteAdeleHaar E (selfAdjointFiniteAdeleDual E) = 1 := by
@@ -192,8 +208,8 @@ namespace MeasureTheory.Measure
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
-/-- A left invariant measure on `𝔸_f⁺` giving the dual lattice `𝔡` measure one is the Haar
-measure `selfAdjointFiniteAdeleHaar`. -/
+/-- A left invariant measure on $`\mathbb{A}_f^+` giving the dual lattice $`\mathfrak{d}` measure
+one is the Haar measure {name}`selfAdjointFiniteAdeleHaar`. -/
 theorem eq_selfAdjointFiniteAdeleHaar_of_apply_selfAdjointFiniteAdeleDual_eq_one
     (μ : Measure (selfAdjoint 𝔸ᶠ[E])) [μ.IsAddLeftInvariant]
     (hμ : μ (selfAdjointFiniteAdeleDual E) = 1) : μ = selfAdjointFiniteAdeleHaar E := by

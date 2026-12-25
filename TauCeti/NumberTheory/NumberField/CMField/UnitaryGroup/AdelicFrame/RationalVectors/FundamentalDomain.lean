@@ -10,22 +10,27 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.
 import TauCeti.MeasureTheory.Group.FundamentalDomain
 import TauCeti.MeasureTheory.Group.FundamentalDomain.Op
 import TauCeti.NumberTheory.NumberField.Global.Adeles.FundamentalDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A fundamental domain for the rational vectors
 
-Let `V = (J, x)` be a hermitian space over a CM field `E` with an adelic frame. Its rational
-vectors `Λ_V = x⁻¹ E^ι` have a measurable fundamental domain in `𝔸^ι = E_∞^ι × 𝔸_f^ι` for
-translation, for every measure: the adelic vectors whose frame coordinates `x u` lie in
-`(F × Ô)^ι`, where `F × Ô` is the fundamental domain of `E` in its adeles
-(`TauCeti.GlobalNumberFields.adeleFundamentalDomain`). Integrals over `𝔸^ι` against a Haar measure
-then unfold into means over the compact quotient `𝔸^ι / Λ_V`, the covolume of `Λ_V` appearing as a
-factor.
+Let $`V = (J, x)` be a hermitian space over a CM field $`E` with an adelic frame. Its rational
+vectors $`\Lambda_V = x^{-1} E^{\iota}` have a measurable fundamental domain in
+$`\mathbb{A}^{\iota} = E_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}` for translation, for every
+measure: the adelic vectors whose frame coordinates $`x u` lie in $`(F \times \hat{O})^{\iota}`,
+where {forward_lean}`F × Ô` is the fundamental domain of $`E` in its adeles
+({name}`TauCeti.GlobalNumberFields.adeleFundamentalDomain`). Integrals over $`\mathbb{A}^{\iota}`
+against a Haar measure then unfold into means over the compact quotient
+$`\mathbb{A}^{\iota} / \Lambda_V`, the covolume of $`\Lambda_V` appearing as a factor.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.exists_isAddFundamentalDomain_range_rationalVectors`: `Λ_V` has a
-  measurable fundamental domain for translation by right addition, for every measure on `𝔸^ι`.
+* {forward}`TauCeti.FramedHermitianSpace.exists_isAddFundamentalDomain_range_rationalVectors`:
+  $`\Lambda_V` has a measurable fundamental domain for translation by right addition, for every
+  measure on $`\mathbb{A}^{\iota}`.
 -/
 
 public section
@@ -41,9 +46,9 @@ namespace FramedHermitianSpace
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintype ι]
   [DecidableEq ι] {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
 
-/-- **The rational vectors have a fundamental domain**: for every measure on `𝔸^ι` there is a
-measurable fundamental domain in `𝔸^ι` for translation by the rational vectors `Λ_V = x⁻¹ E^ι`,
-acting by right addition. -/
+/-- *The rational vectors have a fundamental domain*: for every measure on $`\mathbb{A}^{\iota}`
+there is a measurable fundamental domain in $`\mathbb{A}^{\iota}` for translation by the rational
+vectors $`\Lambda_V = x^{-1} E^{\iota}`, acting by right addition. -/
 theorem exists_isAddFundamentalDomain_range_rationalVectors
     (ν : Measure ((ι → InfiniteAdeleRing E) × (ι → 𝔸ᶠ[E]))) :
     ∃ 𝓕, MeasurableSet 𝓕 ∧ IsAddFundamentalDomain V.rationalVectors.range.op 𝓕 ν := by

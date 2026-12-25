@@ -14,50 +14,62 @@ import TauCeti.Algebra.Group.Subgroup.Pointwise
 import TauCeti.Analysis.Normed.Ring.Ultra
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrals over `GL_n(O_w) N` of conjugation-invariant functions
+# Integrals over $`\operatorname{GL}_n(O_w) N` of conjugation-invariant functions
 
-Let `w` be a split place of a CM field `E`, `ι_w : GL_n(E_w) → G_f` the embedding at `w`, and
-`ε` an idempotent matrix over `E_w` with unipotent radical `N`, the range of `hε.radicalHom`.
-This file proves the vanishing step in the treatment of invariant distributions on classes with
-coprime factors at `w`. Let `φ` be a function on `G_f` that is invariant under conjugation by
-`ι_w(GL_n(O_w))` and whose right translates by finitely many elements `ι_w(n_i)`, `n_i ∈ N`, add
-up to zero. When `ε` is a coordinate idempotent `diagonal (T.indicator 1)` with `T` nonempty and
-proper, a cuspidal function at `w`, averaged over conjugation by `GL_n(O_w)`, is of this kind
-(`TauCeti.IsCuspidalAt.finsum_radicalHom_mul_eq_zero`). Let `y` be an
-element with `p(y_w) = ε`. Then the integral of `g ↦ φ(ι_w(g) y ι_w(g)⁻¹)` over the set
-`GL_n(O_w) N` vanishes.
+Let $`w` be a split place of a CM field $`E`, $`\iota_w : \operatorname{GL}_n(E_w) \to G_f` the
+embedding at $`w`, and $`\varepsilon` an idempotent matrix over $`E_w` with unipotent radical $`N`,
+the range of {name}`IsIdempotentElem.radicalHom` applied to the hypothesis hε. This file proves the
+vanishing step in the treatment of invariant distributions on classes with coprime factors at $`w`.
+Let $`\varphi` be a function on $`G_f` that is invariant under conjugation by
+$`\iota_w(\operatorname{GL}_n(O_w))` and whose right translates by finitely many elements
+$`\iota_w(n_i)`, $`n_i \in N`, add up to zero. When $`\varepsilon` is a coordinate idempotent
+$`\operatorname{diagonal}(\operatorname{indicator}_T(1))` with $`T` nonempty and proper, a cuspidal
+function at $`w`, averaged over conjugation by $`\operatorname{GL}_n(O_w)`, is of this kind
+({name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Cuspidal")}`TauCeti.IsCuspidalAt.finsum_radicalHom_mul_eq_zero`).
+Let $`y` be an element with $`p(y_w) = \varepsilon`. Then the integral of
+$`g \mapsto \varphi(\iota_w(g) y \iota_w(g)^{-1})` over the set $`\operatorname{GL}_n(O_w) N`
+vanishes.
 
-The proof: the conjugates of `y` under `N` fill the coset `y N`
-(`TauCeti.finiteAdelicUnitaryGroup.exists_ofSplitPlace_mul_mul_inv_eq_mul_radicalHom`), so the
-right translates of the integrand by suitable `m_i ∈ N` add up to zero. Right translation by an
-element of `N` preserves Haar measure, since such an element is conjugate to its square
-(`MeasureTheory.Measure.measurePreserving_mul_right_of_isConj_mul_self`).
+The proof: the conjugates of $`y` under $`N` fill the coset $`y N`
+({forward}`TauCeti.finiteAdelicUnitaryGroup.exists_ofSplitPlace_mul_mul_inv_eq_mul_radicalHom`), so
+the right translates of the integrand by suitable $`m_i \in N` add up to zero. Right translation by
+an element of $`N` preserves Haar measure, since such an element is conjugate to its square
+({name}`MeasureTheory.Measure.measurePreserving_mul_right_of_isConj_mul_self`).
 
 ## Main statements
 
-* `TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace_inv_mul_mul_eq_mul`: if `a⁻¹ y_w a = y_w b`
-  then `ι_w(a)⁻¹ y ι_w(a) = y ι_w(b)`.
-* `TauCeti.finiteAdelicUnitaryGroup.exists_ofSplitPlace_mul_mul_inv_eq_mul_radicalHom`: if
-  `p(y_w) = ε`, every `y ι_w(n)` with `n ∈ N` is a conjugate `ι_w(m) y ι_w(m)⁻¹` with `m ∈ N`.
-* `TauCeti.finiteAdelicUnitaryGroup.integral_indicator_mul_range_radicalHom_eq_zero`: the
-  vanishing of the integral over `GL_n(O_w) N`.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace_inv_mul_mul_eq_mul`: if
+  $`a^{-1} y_w a = y_w b` then $`\iota_w(a)^{-1} y \iota_w(a) = y \iota_w(b)`.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.exists_ofSplitPlace_mul_mul_inv_eq_mul_radicalHom`: if
+  $`p(y_w) = \varepsilon`, every $`y \iota_w(n)` with $`n \in N` is a conjugate
+  $`\iota_w(m) y \iota_w(m)^{-1}` with $`m \in N`.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.integral_indicator_mul_range_radicalHom_eq_zero`: the
+  vanishing of the integral over $`\operatorname{GL}_n(O_w) N`.
 
 ## References
 
 * P. Deligne, D. Kazhdan, M.-F. Vignéras, *Représentations des algèbres centrales simples
-  p-adiques*, in *Représentations des groupes réductifs sur un corps local*, Hermann, 1984, for
+  p-adiques*, in _Représentations des groupes réductifs sur un corps local_, Hermann, 1984, for
   the vanishing of invariant distributions on classes with coprime factors at a place.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean`, declarations
-`New.ofSplitPlace_conj_eq_mul`, `New.map_mul_right_eq_self_of_mem_range_radicalHom`,
-`New.exists_conj_eq_mul_radicalHom`, `New.sum_indicator_iwasawaSet_mul_eq_zero` and
-`New.integral_indicator_iwasawaSet_eq_zero`.
+[grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean][CoprimeFactors], declarations the source's
+lemma that a conjugate by the split-place embedding is a product (ofSplitPlace conj eq mul), the
+source's lemma that right multiplication by an element of the range of the radical homomorphism
+leaves the function unchanged, the source's lemma that some conjugate equals a product with an
+element of the range of the radical homomorphism, the source's lemma that the sum of right
+translates of the indicator of the Iwasawa set vanishes and the source's lemma that the integral
+over the Iwasawa set vanishes.
+
+[CoprimeFactors]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean
 -/
 
 public section
@@ -75,8 +87,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
 /-- The embedding `ι_w : GL_n(E_w) → G_f` at the split place `w`. -/
 local notation "ι_w" => ofSplitPlace E ι w hw
 
-/-- If `a⁻¹ y_w a = y_w b` in `GL_n(E_w)`, then `ι_w(a)⁻¹ y ι_w(a) = y ι_w(b)` in `G_f`: away from
-`w` and `conj w`, `y` commutes with the image of `ι_w`. -/
+/-- If $`a^{-1} y_w a = y_w b` in $`\operatorname{GL}_n(E_w)`, then
+$`\iota_w(a)^{-1} y \iota_w(a) = y \iota_w(b)` in $`G_f`: away from {lean}`w` and
+$`\operatorname{conj}(w)`, {lean}`y` commutes with the image of $`\iota_w`. -/
 theorem ofSplitPlace_inv_mul_mul_eq_mul {y : finiteAdelicUnitaryGroup E ι}
     {a b : GL ι (w.adicCompletion E)} (h : a⁻¹ * proj E ι w y * a = proj E ι w y * b) :
     (ι_w a)⁻¹ * y * ι_w a = y * ι_w b := by
@@ -93,8 +106,9 @@ theorem ofSplitPlace_inv_mul_mul_eq_mul {y : finiteAdelicUnitaryGroup E ι}
     _ = ι_w (proj E ι w y) * c * ι_w b := by
           rw [h, map_mul, mul_assoc, ← (hc b).eq, mul_assoc]
 
-/-- If `p(y_w) = ε` for an idempotent `ε` with unipotent radical `N`, the conjugates of `y` by
-`ι_w(N)` fill the coset `y ι_w(N)`: every `y ι_w(n)` is `ι_w(m) y ι_w(m)⁻¹` with `m ∈ N`. -/
+/-- If $`p(y_w) = \varepsilon` for an idempotent {lean}`ε` with unipotent radical $`N`, the
+conjugates of {lean}`y` by $`\iota_w(N)` fill the coset $`y \iota_w(N)`: every $`y \iota_w(n)` is
+$`\iota_w(m) y \iota_w(m)^{-1}` with $`m \in N`. -/
 theorem exists_ofSplitPlace_mul_mul_inv_eq_mul_radicalHom {ε : Matrix ι ι (w.adicCompletion E)}
     (hε : IsIdempotentElem ε) {p : (w.adicCompletion E)[X]} {y : finiteAdelicUnitaryGroup E ι}
     (hy : aeval (proj E ι w y : Matrix ι ι (w.adicCompletion E)) p = ε)
@@ -117,10 +131,11 @@ local notation "KN" => (MonoidHom.range (GeneralLinearGroup.map (n := ι)
 
 variable [MeasurableSpace (GL ι (w.adicCompletion E))] [BorelSpace (GL ι (w.adicCompletion E))]
 
-/-- **Vanishing over `GL_n(O_w) N`.** Let `φ` be invariant under conjugation by `ι_w(GL_n(O_w))`,
-and let its right translates by `ι_w(n_i)`, for a non-empty finite family `n_i` in the unipotent
-radical `N` of `ε`, add up to zero. If `p(y_w) = ε`, the integral of `φ(ι_w(g) y ι_w(g)⁻¹)` over
-`g ∈ GL_n(O_w) N` vanishes. -/
+/-- *Vanishing over $`\operatorname{GL}_n(O_w) N`.* Let {lean}`φ` be invariant under conjugation by
+$`\iota_w(\operatorname{GL}_n(O_w))`, and let its right translates by $`\iota_w(n_i)`, for a
+non-empty finite family $`n_i` in the unipotent radical $`N` of {lean}`ε`, add up to zero. If
+$`p(y_w) = \varepsilon`, the integral of $`\varphi(\iota_w(g) y \iota_w(g)^{-1})` over
+$`g \in \operatorname{GL}_n(O_w) N` vanishes. -/
 theorem integral_indicator_mul_range_radicalHom_eq_zero (μ : Measure (GL ι (w.adicCompletion E)))
     [μ.IsHaarMeasure] [μ.InnerRegular] {p : (w.adicCompletion E)[X]}
     {κ : Type*} [Finite κ] [Nonempty κ] {n : κ → Multiplicative (Matrix ι ι (w.adicCompletion E))}

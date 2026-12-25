@@ -8,102 +8,114 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.BoxFourier
 public import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Basic
 import TauCeti.Algebra.Algebra.NatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schrödinger model above a set of places disjoint from its conjugate
 
-Let `E` be a CM field with Weil data `W`, `𝔸_f` its finite adeles with complex conjugation
-`a ↦ conj a`, `Ô` the integral finite adeles, and `ψ₀` the self-dual character of `𝔸_f`
-(`TauCeti.WeilData.selfDualAddChar`). Let `e` be an idempotent of `𝔸_f`, such as the indicator
-`e_S` of a set `S` of finite places
-(`IsDedekindDomain.FiniteAdeleRing.indicatorOne S`), so that `conj e` is the indicator of the
-conjugate set `conj S`. The set `S` is disjoint from `conj S` exactly when `e · conj e = 0`, and
-then `e + conj e` is the indicator of `S ∪ conj S`.
+Let $`E` be a CM field with Weil data $`W`, $`\mathbb{A}_f` its finite adeles with complex
+conjugation $`a \mapsto \operatorname{conj}(a)`, {forward_lean}`Ô` the integral finite adeles, and
+$`\psi_0` the self-dual character of $`\mathbb{A}_f` ({name}`TauCeti.WeilData.selfDualAddChar`). Let
+$`e` be an idempotent of $`\mathbb{A}_f`, such as the indicator $`e_S` of a set $`S` of finite
+places ({name}`IsDedekindDomain.FiniteAdeleRing.indicatorOne` of $`S`), so that
+$`\operatorname{conj}(e)` is the indicator of the conjugate set $`\operatorname{conj}(S)`. The set
+$`S` is disjoint from $`\operatorname{conj}(S)` exactly when $`e \cdot \operatorname{conj}(e) = 0`,
+and then $`e + \operatorname{conj}(e)` is the indicator of $`S \cup \operatorname{conj}(S)`.
 
-For `y ∈ 𝔸_f^n`, the **Schrödinger operator** of `y` above `e`
-(`TauCeti.WeilData.schrodingerAct`) acts on functions on `𝔸_f^n` by
+For $`y \in \mathbb{A}_f^n`, the *Schrödinger operator* of $`y` above $`e`
+({forward}`TauCeti.WeilData.schrodingerAct`) acts on functions on $`\mathbb{A}_f^n` by
 
-`(ρ(y) Ψ)(x) = ψ₀(½ e · y* (2x + y)) · Ψ(x + y)`,
+$`(\rho(y) \Psi)(x) = \psi_0(\tfrac{1}{2} e \cdot y^* (2x + y)) \cdot \Psi(x + y)`,
 
-where `y* z = Σ_i conj y_i · z_i`. When `e · conj e = 0` these operators form the Schrödinger model
-of the Heisenberg group of `𝔸_f^n` in the polarisation given by the components at `S` and at
-`conj S`:
+where $`y^* z = \sum_i \operatorname{conj}(y_i) \cdot z_i`. When
+$`e \cdot \operatorname{conj}(e) = 0` these operators form the Schrödinger model of the Heisenberg
+group of $`\mathbb{A}_f^n` in the polarisation given by the components at $`S` and at
+$`\operatorname{conj}(S)`:
 
-* they compose up to the finite Heisenberg datum `β_f(a, b) = ψ₀(½ b* a)` of the parts at
-  `S ∪ conj S`: `ρ(y) ρ(y') = β_f(e' y, e' y') ρ(y + y')` with `e' = e + conj e`
-  (`TauCeti.WeilData.schrodingerAct_mul_schrodingerAct`, applied to a function in
-  `TauCeti.WeilData.schrodingerAct_schrodingerAct_apply`);
-* corrected by the semicharacter `semi` of `e' y`, the operator of `y` is
-  `Ψ ↦ (x ↦ ψ₀(y* e (x + c₀ y)) · Ψ(x + y))`, with `c₀ = (1 − j⁻¹)/2`
-  (`TauCeti.WeilData.semichar_smul_schrodingerAct`), so the corrected operators of the vectors
-  integral at `S ∪ conj S` fix the indicator of the box `B_S = {x : e_S x ∈ Ô^n}`
-  (`TauCeti.WeilData.semichar_smul_schrodingerAct_indicator_integralBox`);
-* for `e = e_S`, on a function `Ψ` depending only on its projection to `S`, a vector `e y` acts
-  by translation, `ρ(e y) Ψ = Ψ(· + y)`, and a vector `conj e · y` at `conj S` by the character
-  `x ↦ ψ₀(y* e x)` (`TauCeti.WeilData.schrodingerAct_smul`,
-  `TauCeti.WeilData.schrodingerAct_star_smul`);
-* the operators above `e_S` keep the functions that are Schwartz–Bruhat above `S`
-  (`TauCeti.WeilData.isSchwartzBruhatAbove_schrodingerAct`);
-* conversely, when `S` is disjoint from its conjugate, the functions that are Schwartz–Bruhat
-  above `S` are exactly the finite combinations `Σ_y c_y ρ(y) 1_{B_S}` of Schrödinger translates
-  of the box indicator (`TauCeti.WeilData.mem_range_schrodingerCombination_iff`).
+* they compose up to the finite Heisenberg datum $`\beta_f(a, b) = \psi_0(\tfrac{1}{2} b^* a)` of
+  the parts at $`S \cup \operatorname{conj}(S)`:
+  $`\rho(y) \rho(y') = \beta_f(e' y, e' y') \rho(y + y')` with $`e' = e + \operatorname{conj}(e)`
+  ({forward}`TauCeti.WeilData.schrodingerAct_mul_schrodingerAct`, applied to a function in
+  {forward}`TauCeti.WeilData.schrodingerAct_schrodingerAct_apply`);
+* corrected by the semicharacter $`\operatorname{semi}` of $`e' y`, the operator of $`y` is
+  $`\Psi \mapsto (x \mapsto \psi_0(y^* e (x + c_0 y)) \cdot \Psi(x + y))`, with
+  $`c_0 = (1 - j^{-1})/2` ({forward}`TauCeti.WeilData.semichar_smul_schrodingerAct`), so the
+  corrected operators of the vectors integral at $`S \cup \operatorname{conj}(S)` fix the indicator
+  of the box $`B_S = \{x : e_S x \in \hat{O}^n\}`
+  ({forward}`TauCeti.WeilData.semichar_smul_schrodingerAct_indicator_integralBox`);
+* for $`e = e_S`, on a function $`\Psi` depending only on its projection to $`S`, a vector $`e y`
+  acts by translation, $`\rho(e y) \Psi = \Psi(\cdot + y)`, and a vector
+  $`\operatorname{conj}(e) \cdot y` at $`\operatorname{conj}(S)` by the character
+  $`x \mapsto \psi_0(y^* e x)` ({forward}`TauCeti.WeilData.schrodingerAct_smul`,
+  {forward}`TauCeti.WeilData.schrodingerAct_star_smul`);
+* the operators above $`e_S` keep the functions that are Schwartz–Bruhat above $`S`
+  ({forward}`TauCeti.WeilData.isSchwartzBruhatAbove_schrodingerAct`);
+* conversely, when $`S` is disjoint from its conjugate, the functions that are Schwartz–Bruhat above
+  $`S` are exactly the finite combinations $`\Sigma_y c_y \rho(y) 1_{B_S}` of Schrödinger translates
+  of the box indicator ({forward}`TauCeti.WeilData.mem_range_schrodingerCombination_iff`).
 
 The last statement reduces, through the coset criterion
-`IsDedekindDomain.FiniteAdeleRing.IsSchwartzBruhatAbove.mem_of_indicator_scaledIntegralBox_sub_mem`,
-to the indicator of a coset `z + t B_S` of a scaled box, `t` an integral finite idele. On `B_S`
-the indicator of `t B_S`
-is an average of characters `w ↦ ψ₀(y* e_S w)` over the finite group `Ôⁿ ⧸ (Ôⁿ ∩ conj t · Ôⁿ)`
-(`TauCeti.WeilData.exists_finset_sum_selfDualAddChar_eq_ite_mem_scaledIntegralBox`), by
-orthogonality and self-duality of `Ô` for `ψ₀`
-(`TauCeti.WeilData.sum_quotient_out_selfDualAddChar_star_dotProduct_eq_ite`); the twisted box
-indicators are character operators `ρ(conj e_S · y)` of the box. Evaluation at `x - z`
-uses `ρ(-e_S z)`, moving the support to `z + t B_S`.
+{name}`IsDedekindDomain.FiniteAdeleRing.IsSchwartzBruhatAbove.mem_of_indicator_scaledIntegralBox_sub_mem`,
+to the indicator of a coset $`z + t B_S` of a scaled box, $`t` an integral finite idele. On $`B_S`
+the indicator of $`t B_S` is an average of characters $`w \mapsto \psi_0(y^* e_S w)` over the finite
+group $`\hat{O}^n / (\hat{O}^n \cap \operatorname{conj}(t) \cdot \hat{O}^n)`
+({name}`TauCeti.WeilData.exists_finset_sum_selfDualAddChar_eq_ite_mem_scaledIntegralBox`), by
+orthogonality and self-duality of {forward_lean}`Ô` for $`\psi_0`
+({name}`TauCeti.WeilData.sum_quotient_out_selfDualAddChar_star_dotProduct_eq_ite`); the twisted box
+indicators are character operators $`\rho(\operatorname{conj}(e_S) \cdot y)` of the box. Evaluation
+at $`x - z` uses $`\rho(-e_S z)`, moving the support to $`z + t B_S`.
 
-The box indicator is the vacuum of this model; these laws are the computations behind the vectors
-of the space of data named by Schwartz–Bruhat functions. The phases are compared through the
-triviality of `ψ₀` on the elements `z + conj z` (`TauCeti.WeilData.selfDualAddChar_add_star`).
+The box indicator is the vacuum of this model; these laws are the computations behind the vectors of
+the space of data named by Schwartz–Bruhat functions. The phases are compared through the triviality
+of $`\psi_0` on the elements $`z + \operatorname{conj}(z)`
+({name}`TauCeti.WeilData.selfDualAddChar_add_star`).
 
 ## Main definitions
 
-* `TauCeti.WeilData.schrodingerAct W e y`: the Schrödinger operator `ρ(y)` above `e`.
-* `TauCeti.WeilData.schrodingerCombination`: the linear map from finitely supported
+* {forward}`TauCeti.WeilData.schrodingerAct` applied to $`W`, $`e`, $`y`: the Schrödinger operator
+  $`\rho(y)` above $`e`.
+* {forward}`TauCeti.WeilData.schrodingerCombination`: the linear map from finitely supported
   coefficients to combinations of Schrödinger translates of the box indicator.
 
 ## Main results
 
-* `TauCeti.WeilData.mem_range_schrodingerCombination`: for `S` disjoint from its conjugate, the
-  Schrödinger translates of the box indicator span the Schwartz–Bruhat functions above `S`;
-  `TauCeti.WeilData.isSchwartzBruhatAbove_schrodingerCombination` is the converse, for any `S`,
-  and `TauCeti.WeilData.mem_range_schrodingerCombination_iff` combines them.
-* `TauCeti.WeilData.range_schrodingerCombination`: the range of the coefficient map is the span
-  of the Schrödinger translates of the box indicator.
-* `TauCeti.WeilData.indicator_scaledIntegralBox_sub_mem_span`: for `S` disjoint from its
-  conjugate, the indicator of every coset `z + t B_S` of a scaled box lies in that span.
-* `TauCeti.WeilData.schrodingerCombination_single`: a single coefficient gives a multiple of one
-  Schrödinger translate of the box indicator.
-* `TauCeti.WeilData.schrodingerCombination_mul_comp`: along `e : n₁ ⊕ n₂ ≃ n`, the product
-  `Ψ₁(x₁) Ψ₂(x₂)` of two combinations is the combination with the joined translates and the
-  products of the coefficients (`TauCeti.WeilData.mul_comp_mem_range_schrodingerCombination`).
+* {forward}`TauCeti.WeilData.mem_range_schrodingerCombination`: for $`S` disjoint from its
+  conjugate, the Schrödinger translates of the box indicator span the Schwartz–Bruhat functions
+  above $`S`; {forward}`TauCeti.WeilData.isSchwartzBruhatAbove_schrodingerCombination` is the
+  converse, for any $`S`, and {forward}`TauCeti.WeilData.mem_range_schrodingerCombination_iff`
+  combines them.
+* {forward}`TauCeti.WeilData.range_schrodingerCombination`: the range of the coefficient map is the
+  span of the Schrödinger translates of the box indicator.
+* {forward}`TauCeti.WeilData.indicator_scaledIntegralBox_sub_mem_span`: for $`S` disjoint from its
+  conjugate, the indicator of every coset $`z + t B_S` of a scaled box lies in that span.
+* {forward}`TauCeti.WeilData.schrodingerCombination_single`: a single coefficient gives a multiple
+  of one Schrödinger translate of the box indicator.
+* {forward}`TauCeti.WeilData.schrodingerCombination_mul_comp`: along $`e : n_1 \oplus n_2 \simeq n`,
+  the product $`\Psi_1(x_1) \Psi_2(x_2)` of two combinations is the combination with the joined
+  translates and the products of the coefficients
+  ({forward}`TauCeti.WeilData.mul_comp_mem_range_schrodingerCombination`).
 
 ## Provenance
 
-The operators and their laws correspond to `New.schrodingerAct`,
-`New.schrodingerAct_schrodingerAct`, `New.semichar_smul_schrodingerAct`,
-`New.schrodingerAct_boxIndicator`, `New.IsSchwartzBruhat.schrodingerAct_idem` and
-`New.IsSchwartzBruhat.schrodingerAct_star_idem_smul`, and the spanning statement to
-`New.Space.mem_range_schrodingerCombination`, in grh-lean
+The operators and their laws correspond to New.schrodingerAct, New.schrodingerAct_schrodingerAct,
+New.semichar_smul_schrodingerAct, New.schrodingerAct_boxIndicator,
+New.IsSchwartzBruhat.schrodingerAct_idem and New.IsSchwartzBruhat.schrodingerAct_star_idem_smul, and
+the spanning statement to New.Space.mem_range_schrodingerCombination, in grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/Weil/MixedModel/SchwartzBruhat.lean`, which works with the indicator of a set of places
-disjoint from its conjugate. Here the two composition laws are stated for any idempotent `e`
-with `e · conj e = 0`, and the others for the indicator of a set of places; the proofs
-follow grh-lean's, reducing each law to a scalar identity in `e`,
-`conj e`, `½` and `c₀` and to the triviality of `ψ₀` on `Ô` and on the elements `z + conj z`.
-For the spanning statement grh-lean evaluates the average over a coset by integrating the
-character over `Ôⁿ`; here it is a finite sum over a quotient of `Ôⁿ`.
+src/Lib/Weil/MixedModel/SchwartzBruhat.lean, which works with the indicator of a set of places
+disjoint from its conjugate. Here the two composition laws are stated for any idempotent $`e` with
+$`e \cdot \operatorname{conj}(e) = 0`, and the others for the indicator of a set of places; the
+proofs follow grh-lean's, reducing each law to a scalar identity in $`e`, $`\operatorname{conj}(e)`,
+$`\tfrac{1}{2}` and $`c_0` and to the triviality of $`\psi_0` on {forward_lean}`Ô` and on the
+elements $`z + \operatorname{conj}(z)`. For the spanning statement grh-lean evaluates the average
+over a coset by integrating the character over $`\hat{O}^n`; here it is a finite sum over a quotient
+of $`\hat{O}^n`.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211 (the
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211 (the
   Heisenberg group of a symplectic space over a local field and its Schrödinger model).
 -/
 
@@ -129,11 +141,12 @@ private def schrodingerPairing (e : FiniteAdeleRing (𝓞 E) E) :
     (by intros; simp [star_add, add_dotProduct, mul_add])
     (by intros; simp only [star_smul, star_trivial, smul_dotProduct, mul_smul_comm])
 
-/-- The **Schrödinger operator** of `y ∈ 𝔸_f^n` above `e ∈ 𝔸_f`: the linear operator
-`(ρ(y) Ψ)(x) = ψ₀(½ e · y* (2x + y)) · Ψ(x + y)` on functions on `𝔸_f^n`, where `ψ₀` is the
-self-dual character of the Weil data and `y* z = Σ_i conj y_i · z_i`.
-This specializes `LinearMap.polarizedSchroedinger` over `ℤ` with pairing
-`B(u, v) = e · v* u` at the coordinates `(½ B(y, y), (y, y))`. -/
+/-- The *Schrödinger operator* of $`y \in \mathbb{A}_f^n` above $`e \in \mathbb{A}_f`: the linear
+operator $`(\rho(y) \Psi)(x) = \psi_0(\tfrac{1}{2} e \cdot y^* (2x + y)) \cdot \Psi(x + y)` on
+functions on $`\mathbb{A}_f^n`, where $`\psi_0` is the self-dual character of the Weil data and
+$`y^* z = \sum_i \operatorname{conj}(y_i) \cdot z_i`. This specializes
+{name}`LinearMap.polarizedSchroedinger` over $`\mathbb{Z}` with pairing $`B(u, v) = e \cdot v^* u`
+at the coordinates $`(\tfrac{1}{2} B(y, y), (y, y))`. -/
 def schrodingerAct (e : FiniteAdeleRing (𝓞 E) E) (y : n → FiniteAdeleRing (𝓞 E) E) :
     Module.End ℂ ((n → FiniteAdeleRing (𝓞 E) E) → ℂ) :=
   (schrodingerPairing (n := n) e).polarizedSchroedinger
@@ -160,7 +173,7 @@ theorem schrodingerAct_apply (e : FiniteAdeleRing (𝓞 E) E) (y : n → FiniteA
   simp only [two_nsmul, dotProduct_add]
   linear_combination -(e * (star y ⬝ᵥ x)) * h2
 
-/-- The Schrödinger operator of `0` is the identity. -/
+/-- The Schrödinger operator of $`0` is the identity. -/
 @[simp]
 theorem schrodingerAct_zero (e : FiniteAdeleRing (𝓞 E) E) :
     W.schrodingerAct e (0 : n → FiniteAdeleRing (𝓞 E) E) = 1 := by
@@ -169,9 +182,10 @@ theorem schrodingerAct_zero (e : FiniteAdeleRing (𝓞 E) E) :
 
 variable {e : FiniteAdeleRing (𝓞 E) E}
 
-/-- **The Heisenberg law** of the Schrödinger model. For an idempotent `e` with `e · conj e = 0`,
-the operators compose up to the finite Heisenberg datum `β_f(a, b) = ψ₀(½ b* a)` of the parts of
-`y` and `y'` at `e' = e + conj e`: `ρ(y) ρ(y') = β_f(e' y, e' y') ρ(y + y')`. -/
+/-- *The Heisenberg law* of the Schrödinger model. For an idempotent {lean}`e` with
+$`e \cdot \operatorname{conj}(e) = 0`, the operators compose up to the finite Heisenberg datum
+$`\beta_f(a, b) = \psi_0(\tfrac{1}{2} b^* a)` of the parts of {lean}`y` and {lean}`y'` at
+$`e' = e + \operatorname{conj}(e)`: $`\rho(y) \rho(y') = \beta_f(e' y, e' y') \rho(y + y')`. -/
 theorem schrodingerAct_mul_schrodingerAct (he : IsIdempotentElem e) (hc : e * star e = 0)
     (y y' : n → FiniteAdeleRing (𝓞 E) E) :
     W.schrodingerAct e y * W.schrodingerAct e y' =
@@ -219,8 +233,9 @@ theorem schrodingerAct_mul_schrodingerAct (he : IsIdempotentElem e) (hc : e * st
   simp only [Circle.coe_mul, LinearMap.smul_apply, schrodingerAct_apply, Pi.smul_apply,
     smul_eq_mul, mul_assoc, hh]
 
-/-- **The Heisenberg law** of the Schrödinger model, applied to a function. For an idempotent `e`
-with `e · conj e = 0` and `e' = e + conj e`, `ρ(y) (ρ(y') Ψ) = β_f(e' y, e' y') ρ(y + y') Ψ`. -/
+/-- *The Heisenberg law* of the Schrödinger model, applied to a function. For an idempotent
+{lean}`e` with $`e \cdot \operatorname{conj}(e) = 0` and $`e' = e + \operatorname{conj}(e)`,
+$`\rho(y) (\rho(y') \Psi) = \beta_f(e' y, e' y') \rho(y + y') \Psi`. -/
 theorem schrodingerAct_schrodingerAct_apply (he : IsIdempotentElem e) (hc : e * star e = 0)
     (y y' : n → FiniteAdeleRing (𝓞 E) E) (Ψ : (n → FiniteAdeleRing (𝓞 E) E) → ℂ) :
     W.schrodingerAct e y (W.schrodingerAct e y' Ψ) =
@@ -230,9 +245,11 @@ theorem schrodingerAct_schrodingerAct_apply (he : IsIdempotentElem e) (hc : e * 
   have h := LinearMap.congr_fun (W.schrodingerAct_mul_schrodingerAct he hc y y') Ψ
   rwa [mul_apply_eq_comp, LinearMap.smul_apply] at h
 
-/-- **The Schrödinger operators in the normalisation of the lattice.** For an idempotent `e` with
-`e · conj e = 0`, the operator of `y` corrected by the semicharacter of `e' y`, `e' = e + conj e`,
-is `Ψ ↦ (x ↦ ψ₀(y* e (x + c₀ y)) · Ψ(x + y))`, where `c₀ = (1 − j⁻¹)/2`. -/
+/-- *The Schrödinger operators in the normalisation of the lattice.* For an idempotent {lean}`e`
+with $`e \cdot \operatorname{conj}(e) = 0`, the operator of {lean}`y` corrected by the semicharacter
+of $`e' y`, $`e' = e + \operatorname{conj}(e)`, is
+$`\Psi \mapsto (x \mapsto \psi_0(y^* e (x + c_0 y)) \cdot \Psi(x + y))`, where
+$`c_0 = (1 - j^{-1})/2`. -/
 theorem semichar_smul_schrodingerAct (he : IsIdempotentElem e) (hc : e * star e = 0)
     (y : n → FiniteAdeleRing (𝓞 E) E) (Ψ : (n → FiniteAdeleRing (𝓞 E) E) → ℂ) :
     (W.semichar ((e + star e) • y) : ℂ) • W.schrodingerAct e y Ψ = fun x ↦
@@ -268,10 +285,11 @@ theorem semichar_smul_schrodingerAct (he : IsIdempotentElem e) (hc : e * star e 
     semichar_apply, ← AddChar.map_add_eq_mul, hk, hsum, key, AddChar.map_add_eq_mul,
     W.selfDualAddChar_add_star, mul_one]
 
-/-- **The box indicator is the vacuum.** Let `e` be the indicator of a set `S` of places
-with `e · conj e = 0`, and `y` a vector with `(e + conj e) y` integral. The Schrödinger operator
-of `y`, corrected by the semicharacter of `(e + conj e) y`, fixes the indicator of the box
-`B_S = {x : e x ∈ Ô^n}`. -/
+/-- *The box indicator is the vacuum.* Let $`e` be the indicator of a set {lean}`S` of places with
+$`e \cdot \operatorname{conj}(e) = 0`, and {lean}`y` a vector with
+$`(e + \operatorname{conj}(e))(y)` integral. The Schrödinger operator of {lean}`y`, corrected by the
+semicharacter of $`(e + \operatorname{conj}(e))(y)`, fixes the indicator of the box
+$`B_S = \{x : e x \in \hat{O}^n\}`. -/
 theorem semichar_smul_schrodingerAct_indicator_integralBox {S : Set (HeightOneSpectrum (𝓞 E))}
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {y : n → FiniteAdeleRing (𝓞 E) E}
@@ -320,9 +338,9 @@ theorem semichar_smul_schrodingerAct_indicator_integralBox {S : Set (HeightOneSp
   rw [(by simpa using (W.forall_selfDualAddChar_mul_eq_one_iff _).2 hint 1 (one_mem _) :
     W.selfDualAddChar _ = 1), Circle.coe_one, mul_one]
 
-/-- Let `e` be the indicator of a set `S` of places with `e · conj e = 0`. On a function
-depending only on its projection to `S`, a vector `e y` acts by **translation**:
-`ρ(e y) Ψ = Ψ(· + y)`. -/
+/-- Let $`e` be the indicator of a set {lean}`S` of places with
+$`e \cdot \operatorname{conj}(e) = 0`. On a function depending only on its projection to {lean}`S`,
+a vector $`e y` acts by *translation*: $`\rho(e y) \Psi = \Psi(\cdot + y)`. -/
 theorem schrodingerAct_smul {S : Set (HeightOneSpectrum (𝓞 E))}
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {Ψ : (n → FiniteAdeleRing (𝓞 E) E) → ℂ} (hΨ : ∀ x, Ψ (projectPlaces S x) = Ψ x)
@@ -341,9 +359,10 @@ theorem schrodingerAct_smul {S : Set (HeightOneSpectrum (𝓞 E))}
   rw [schrodingerAct_apply, hphase, AddChar.map_zero_eq_one, Circle.coe_one, one_mul,
     ← hΨe, smul_add, smul_smul, he.eq, ← smul_add, hΨe]
 
-/-- Let `e` be the indicator of a set `S` of places with `e · conj e = 0`. On a function
-depending only on its projection to `S`, a vector `conj e · y` at the conjugate places acts by
-**multiplication by a character**: `(ρ(conj e · y) Ψ)(x) = ψ₀(y* e x) · Ψ(x)`. -/
+/-- Let $`e` be the indicator of a set {lean}`S` of places with
+$`e \cdot \operatorname{conj}(e) = 0`. On a function depending only on its projection to {lean}`S`,
+a vector $`\operatorname{conj}(e) \cdot y` at the conjugate places acts by *multiplication by a
+character*: $`(\rho(\operatorname{conj}(e) \cdot y) \Psi)(x) = \psi_0(y^* e x) \cdot \Psi(x)`. -/
 theorem schrodingerAct_star_smul {S : Set (HeightOneSpectrum (𝓞 E))}
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {Ψ : (n → FiniteAdeleRing (𝓞 E) E) → ℂ} (hΨ : ∀ x, Ψ (projectPlaces S x) = Ψ x)
@@ -366,8 +385,8 @@ theorem schrodingerAct_star_smul {S : Set (HeightOneSpectrum (𝓞 E))}
     rw [← hΨe, smul_add, smul_smul, hc, zero_smul, add_zero, hΨe]
   rw [schrodingerAct_apply, hphase, hpart]
 
-/-- The Schrödinger operators above the indicator of a set `S` of places keep the
-functions that are Schwartz–Bruhat above `S`. -/
+/-- The Schrödinger operators above the indicator of a set {lean}`S` of places keep the
+functions that are Schwartz–Bruhat above {lean}`S`. -/
 theorem isSchwartzBruhatAbove_schrodingerAct {S : Set (HeightOneSpectrum (𝓞 E))}
     {Ψ : (n → FiniteAdeleRing (𝓞 E) E) → ℂ} (hΨ : IsSchwartzBruhatAbove S Ψ)
     (y : n → FiniteAdeleRing (𝓞 E) E) :
@@ -398,9 +417,10 @@ theorem isSchwartzBruhatAbove_schrodingerAct {S : Set (HeightOneSpectrum (𝓞 E
 
 variable {S : Set (HeightOneSpectrum (𝓞 E))}
 
-/-- Let `e` be the indicator of a set `S` of places with `e · conj e = 0`. On a function
-depending only on its projection to `S`, the Schrödinger operator of `e z` after that of
-`conj e · y` is the translate by `z` of the twist by the character `x ↦ ψ₀(y* e x)`. -/
+/-- Let $`e` be the indicator of a set {lean}`S` of places with
+$`e \cdot \operatorname{conj}(e) = 0`. On a function depending only on its projection to {lean}`S`,
+the Schrödinger operator of $`e z` after that of $`\operatorname{conj}(e) \cdot y` is the translate
+by {lean}`z` of the twist by the character $`x \mapsto \psi_0(y^* e x)`. -/
 private theorem schrodingerAct_smul_schrodingerAct_star_smul
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {Ψ : (n → FiniteAdeleRing (𝓞 E) E) → ℂ} (hΨ : ∀ x, Ψ (projectPlaces S x) = Ψ x)
@@ -416,10 +436,10 @@ private theorem schrodingerAct_smul_schrodingerAct_star_smul
     rw [hΨ, projectPlaces_eq_smul, smul_smul, (isIdempotentElem_indicatorOne S).eq]
   rw [W.schrodingerAct_star_smul hc hΨ y, W.schrodingerAct_smul hc hchar]
 
-/-- Let `S` be a set of places disjoint from its conjugate, and `t B_S ⊆ B_S`. The
-indicator of every coset `z + t B_S` of the scaled box lies in the span of the Schrödinger
-translates `ρ(y) 1_{B_S}` of the box indicator. This is the step of the spanning theorem; the
-public `indicator_scaledIntegralBox_sub_mem_span` drops the containment hypothesis. -/
+/-- Let {lean}`S` be a set of places disjoint from its conjugate, and $`t B_S \subseteq B_S`. The
+indicator of every coset $`z + t B_S` of the scaled box lies in the span of the Schrödinger
+translates $`\rho(y) 1_{B_S}` of the box indicator. This is the step of the spanning theorem; the
+public {forward}`indicator_scaledIntegralBox_sub_mem_span` drops the containment hypothesis. -/
 private theorem indicator_scaledIntegralBox_sub_mem_span_of_subset
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {t : (FiniteAdeleRing (𝓞 E) E)ˣ}
@@ -468,14 +488,14 @@ private theorem indicator_scaledIntegralBox_sub_mem_span_of_subset
     simp [box, hw, hw']
 
 /-- The linear map sending finitely supported coefficients to the corresponding combination
-of Schrödinger translates of the box indicator above `S`. -/
+of Schrödinger translates of the box indicator above {lean}`S`. -/
 def schrodingerCombination (S : Set (HeightOneSpectrum (𝓞 E))) :
     ((n → FiniteAdeleRing (𝓞 E) E) →₀ ℂ) →ₗ[ℂ] ((n → FiniteAdeleRing (𝓞 E) E) → ℂ) :=
   Finsupp.linearCombination ℂ fun y ↦ W.schrodingerAct (indicatorOne S) y
     (((integralBox (K := E) (ι := n) S).toAddSubgroup :
       Set (n → FiniteAdeleRing (𝓞 E) E)).indicator fun _ ↦ 1)
 
-/-- The range of the coefficient map is the span of the Schrödinger translates `ρ(y) 1_{B_S}` of
+/-- The range of the coefficient map is the span of the Schrödinger translates $`\rho(y) 1_{B_S}` of
 the box indicator. -/
 theorem range_schrodingerCombination (S : Set (HeightOneSpectrum (𝓞 E))) :
     LinearMap.range (W.schrodingerCombination (n := n) S) =
@@ -492,7 +512,8 @@ theorem schrodingerCombination_apply (S : Set (HeightOneSpectrum (𝓞 E)))
         Set (n → FiniteAdeleRing (𝓞 E) E)).indicator fun _ ↦ 1) x) := by
   simp [schrodingerCombination, Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_apply]
 
-/-- A single coefficient `a` at `y` gives `a` times the Schrödinger translate `ρ(y) 1_{B_S}`. -/
+/-- A single coefficient {lean}`a` at {lean}`y` gives {lean}`a` times the Schrödinger translate
+$`\rho(y) 1_{B_S}`. -/
 @[simp]
 theorem schrodingerCombination_single (S : Set (HeightOneSpectrum (𝓞 E)))
     (y : n → FiniteAdeleRing (𝓞 E) E) (a : ℂ) :
@@ -501,10 +522,10 @@ theorem schrodingerCombination_single (S : Set (HeightOneSpectrum (𝓞 E)))
         Set (n → FiniteAdeleRing (𝓞 E) E)).indicator fun _ ↦ 1) :=
   Finsupp.linearCombination_single ℂ a y
 
-/-- **Schwartz–Bruhat functions are combinations of Schrödinger translates of the box.** Let `S`
-be a set of places disjoint from its conjugate. Every function `Ψ` that is Schwartz–Bruhat above
-`S` is a finite linear combination `Σ_y c_y ρ(y) 1_{B_S}` of the Schrödinger operators above
-`e_S` applied to the indicator of the box `B_S`. -/
+/-- *Schwartz–Bruhat functions are combinations of Schrödinger translates of the box.* Let {lean}`S`
+be a set of places disjoint from its conjugate. Every function {lean}`Ψ` that is Schwartz–Bruhat
+above {lean}`S` is a finite linear combination $`\Sigma_y c_y \rho(y) 1_{B_S}` of the Schrödinger
+operators above $`e_S` applied to the indicator of the box $`B_S`. -/
 theorem mem_range_schrodingerCombination
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {Ψ : (n → FiniteAdeleRing (𝓞 E) E) → ℂ} (hΨ : IsSchwartzBruhatAbove S Ψ) :
@@ -518,7 +539,7 @@ theorem mem_range_schrodingerCombination
     z
 
 /-- Every combination of Schrödinger translates of the box indicator is Schwartz–Bruhat
-above `S`. -/
+above {lean}`S`. -/
 @[simp]
 theorem isSchwartzBruhatAbove_schrodingerCombination (S : Set (HeightOneSpectrum (𝓞 E)))
     (c : (n → FiniteAdeleRing (𝓞 E) E) →₀ ℂ) :
@@ -530,9 +551,9 @@ theorem isSchwartzBruhatAbove_schrodingerCombination (S : Set (HeightOneSpectrum
     rw [schrodingerCombination_single]
     exact (W.isSchwartzBruhatAbove_schrodingerAct (isSchwartzBruhatAbove_integralBox S) y).smul a
 
-/-- **The Schwartz–Bruhat functions are the combinations of Schrödinger translates of the box.**
-For a set `S` of places disjoint from its conjugate, a function is Schwartz–Bruhat above `S`
-exactly when it is a finite linear combination `Σ_y c_y ρ(y) 1_{B_S}`. -/
+/-- *The Schwartz–Bruhat functions are the combinations of Schrödinger translates of the box.* For a
+set {lean}`S` of places disjoint from its conjugate, a function is Schwartz–Bruhat above {lean}`S`
+exactly when it is a finite linear combination $`\Sigma_y c_y \rho(y) 1_{B_S}`. -/
 theorem mem_range_schrodingerCombination_iff
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {Ψ : (n → FiniteAdeleRing (𝓞 E) E) → ℂ} :
@@ -541,9 +562,9 @@ theorem mem_range_schrodingerCombination_iff
   rintro ⟨c, rfl⟩
   exact W.isSchwartzBruhatAbove_schrodingerCombination S c
 
-/-- **Cosets of scaled boxes.** Let `S` be a set of places disjoint from its conjugate. For every
-finite idele `t`, the indicator of every coset `z + t B_S` of the scaled box lies in the span of
-the Schrödinger translates `ρ(y) 1_{B_S}` of the box indicator. -/
+/-- *Cosets of scaled boxes.* Let {lean}`S` be a set of places disjoint from its conjugate. For
+every finite idele {lean}`t`, the indicator of every coset $`z + t B_S` of the scaled box lies in
+the span of the Schrödinger translates $`\rho(y) 1_{B_S}` of the box indicator. -/
 theorem indicator_scaledIntegralBox_sub_mem_span
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     (t : (FiniteAdeleRing (𝓞 E) E)ˣ) (z : n → FiniteAdeleRing (𝓞 E) E) :
@@ -561,8 +582,9 @@ section Products
 
 variable {n₁ n₂ : Type*} [Fintype n₁] [Fintype n₂] {e : n₁ ⊕ n₂ ≃ n}
 
-/-- Schrödinger operators act factorwise on products of functions: with `y = (y₁, y₂)` joined
-along `e`, `ρ(y₁) Ψ₁ (x₁) · ρ(y₂) Ψ₂ (x₂) = ρ(y) (Ψ₁ ⊠ Ψ₂) (x)`. -/
+/-- Schrödinger operators act factorwise on products of functions: with $`y = (y_1, y_2)` joined
+along {lean}`e`,
+$`\rho(y_1) \Psi_1 (x_1) \cdot \rho(y_2) \Psi_2 (x_2) = \rho(y) (\Psi_1 \boxtimes \Psi_2) (x)`. -/
 theorem schrodingerAct_mul_schrodingerAct_comp (a : FiniteAdeleRing (𝓞 E) E)
     (y₁ : n₁ → FiniteAdeleRing (𝓞 E) E) (y₂ : n₂ → FiniteAdeleRing (𝓞 E) E)
     (Ψ₁ : (n₁ → FiniteAdeleRing (𝓞 E) E) → ℂ) (Ψ₂ : (n₂ → FiniteAdeleRing (𝓞 E) E) → ℂ)
@@ -579,8 +601,8 @@ theorem schrodingerAct_mul_schrodingerAct_comp (a : FiniteAdeleRing (𝓞 E) E)
     Circle.coe_mul]
   ring
 
-/-- The product `Ψ₁(x₁) Ψ₂(x₂)` of two combinations of translates of the box is the combination of
-the translates by the joined vectors, with the products of the coefficients. -/
+/-- The product $`\Psi_1(x_1) \Psi_2(x_2)` of two combinations of translates of the box is the
+combination of the translates by the joined vectors, with the products of the coefficients. -/
 theorem schrodingerCombination_mul_comp (c₁ : (n₁ → FiniteAdeleRing (𝓞 E) E) →₀ ℂ)
     (c₂ : (n₂ → FiniteAdeleRing (𝓞 E) E) →₀ ℂ) (x : n → FiniteAdeleRing (𝓞 E) E) :
     W.schrodingerCombination S c₁ (x ∘ e ∘ Sum.inl) *
@@ -595,7 +617,8 @@ theorem schrodingerCombination_mul_comp (c₁ : (n₁ → FiniteAdeleRing (𝓞 
   rw [mul_mul_mul_comm, schrodingerAct_mul_schrodingerAct_comp]
   simp only [OpenAddSubgroup.coe_toAddSubgroup, indicator_integralBox_comp]
 
-/-- `Θ(x) = Ψ₁(x₁) Ψ₂(x₂)` is Schwartz–Bruhat above `S` if `Ψ₁` and `Ψ₂` are. -/
+/-- $`\Theta(x) = \Psi_1(x_1) \Psi_2(x_2)` is Schwartz–Bruhat above {lean}`S` if {lean}`Ψ₁` and
+{lean}`Ψ₂` are. -/
 theorem mul_comp_mem_range_schrodingerCombination
     {Ψ₁ : (n₁ → FiniteAdeleRing (𝓞 E) E) → ℂ} {Ψ₂ : (n₂ → FiniteAdeleRing (𝓞 E) E) → ℂ}
     (h₁ : Ψ₁ ∈ LinearMap.range (W.schrodingerCombination S))

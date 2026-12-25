@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Basic
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Place
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Divisibility
 
+set_option doc.verso true
+
 /-!
 # The residue obstruction for a glued adelic string
 

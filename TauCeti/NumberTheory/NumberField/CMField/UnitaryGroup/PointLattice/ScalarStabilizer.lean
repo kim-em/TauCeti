@@ -13,6 +13,8 @@ import TauCeti.Algebra.Star.Unitary.Basic
 import TauCeti.Data.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
 
+set_option doc.verso true
+
 /-!
 # Scalar stabilizers of split point lattices
 
@@ -22,10 +24,15 @@ It suffices to test that the projection onto the other summand preserves the lat
 original places. Self-adjointness in the moved frame transports the test to the conjugate places.
 The resulting element is integral in the moved frame and trivial off that union.
 
-The stabilizer assertion follows `New.Grading.LatticeSplitsAt.conj_scalarFin_mem` in
-`grh/src/New/UpperBound/Seesaw/Sandwich.lean` of [lsernau/grh-lean][short-proof].
+The stabilizer assertion follows
+[New.Grading.LatticeSplitsAt.conj_scalarFin_mem][Sandwich-112] in
+[grh/src/New/UpperBound/Seesaw/Sandwich.lean][Sandwich] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/Sandwich.lean
+
+[Sandwich]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/Sandwich.lean
+
+[Sandwich-112]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/Sandwich.lean#L112
 -/
 
 public section
@@ -38,10 +45,10 @@ namespace TauCeti.FramedHermitianSpace
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ι → ℤˣ}
 
-/-- Let `P` be an idempotent self-adjoint for the finite Gram form. Suppose `1 - P` preserves
-the point lattice on `S`. An integral norm-one scalar acting on the image of `P` and fixing
-its kernel gives an integral unitary element in the moved frame, trivial outside `S` and its
-conjugate, provided the scalar is trivial there. -/
+/-- Let {lean}`P` be an idempotent self-adjoint for the finite Gram form. Suppose $`1 - P` preserves
+the point lattice on {lean}`S`. An integral norm-one scalar acting on the image of {lean}`P` and
+fixing its kernel gives an integral unitary element in the moved frame, trivial outside {lean}`S`
+and its conjugate, provided the scalar is trivial there. -/
 theorem exists_mem_integralAdelicUnitaryGroup_inf_supportedOn_of_projection
     (V : FramedHermitianSpace E s) (g : finiteAdelicUnitaryGroup E ι)
     (S : Set (HeightOneSpectrum (𝓞 E))) {P : Matrix ι ι 𝔸ᶠ[E]} (hP₂ : IsIdempotentElem P)
@@ -103,9 +110,9 @@ theorem exists_mem_integralAdelicUnitaryGroup_inf_supportedOn_of_projection
   · refine GeneralLinearGroup.ext fun i j ↦ ?_
     simpa only [finiteAdelicUnitaryGroup.proj_apply, Units.val_one] using hoff v hv i j
 
-/-- For a graded Gram matrix, the moved-frame conjugate of the scalar on the first block
-is integral and supported on `S` and its conjugate if the projection to the string block
-preserves the point lattice on `S` and the integral norm-one scalar is trivial off that union. -/
+/-- For a graded Gram matrix, the moved-frame conjugate of the scalar on the first block is integral
+and supported on {lean}`S` and its conjugate if the projection to the string block preserves the
+point lattice on {lean}`S` and the integral norm-one scalar is trivial off that union. -/
 theorem frameEquiv_gradedInclusion_scalarHom_mem_integralAdelicUnitaryGroup_inf_supportedOn
     {X : Type*} [Fintype X] [DecidableEq X] {n : ℕ} {t : X ⊕ Fin n → ℤˣ}
     (V : FramedHermitianSpace E t) (g : finiteAdelicUnitaryGroup E (X ⊕ Fin n))

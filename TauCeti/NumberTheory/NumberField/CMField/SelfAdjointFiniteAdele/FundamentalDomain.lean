@@ -16,55 +16,70 @@ import TauCeti.NumberTheory.NumberField.ComplexConjugation.MaximalRealSubfield
 import TauCeti.NumberTheory.NumberField.Countable
 import TauCeti.NumberTheory.NumberField.Discriminant.Different
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.FractionalIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A fundamental domain for the maximal real subfield in the self-adjoint adeles
 
-Let `E` be a CM field with maximal real subfield `E⁺`. The self-adjoint adeles of `E` play the
-part of the adeles of `E⁺`; here they are written in coordinates as `ℝ^f × 𝔸_f⁺`, with one real
-coordinate at each of the `f` infinite places of `E` and `𝔸_f⁺ = selfAdjoint 𝔸ᶠ[E]`. The field `E⁺`
-acts on them by translation through `a ↦ ((Re Φ_v(a))_v, a)`
-(`TauCeti.selfAdjointAdeleEmbedding`, from
-`TauCeti.NumberTheory.NumberField.CMField.SelfAdjointFiniteAdele.Embedding`).
+Let $`E` be a CM field with maximal real subfield $`E^+`. The self-adjoint adeles of $`E` play the
+part of the adeles of $`E^+`; here they are written in coordinates as
+$`\mathbb{R}^f \times \mathbb{A}_f^+`, with one real coordinate at each of the $`f` infinite places
+of $`E` and $`\mathbb{A}_f^+ = \operatorname{selfAdjoint}(\mathbb{A}^f[E])`. The field $`E^+` acts
+on them by translation through $`a \mapsto ((\operatorname{Re} \Phi_v(a))_v, a)`
+({name}`TauCeti.selfAdjointAdeleEmbedding`, from
+{module}`TauCeti.NumberTheory.NumberField.CMField.SelfAdjointFiniteAdele.Embedding`).
 
-Always `E⁺ + 𝔡 = 𝔸_f⁺`, for the dual lattice `𝔡 = {z ∈ 𝔸_f⁺ : ψ_f(zÔ) = 1}`; if `E` has an
-algebraic integer `c` with `c + conj c = 1`, then `E⁺` meets `𝔡` in the inverse different of `E⁺`.
-So there is then a bounded measurable `Ω ⊆ ℝ^f` such that `Ω × 𝔡` is a fundamental domain for
-`E⁺`, with `√|D_{E⁺}| · vol(Ω) = 1`. If `E / E⁺` has trivial relative different, such a `c`
-exists and `|D_E| = D_{E⁺}²`, so this reads `|D_E|^{1/4} · vol(Ω) = 1`. The measure is Lebesgue
-measure on `ℝ^f` times the Haar measure `TauCeti.selfAdjointFiniteAdeleHaar` with `vol(𝔡) = 1`.
+Always $`E^+ + \mathfrak{d} = \mathbb{A}_f^+`, for the dual lattice
+$`\mathfrak{d} = \{z \in \mathbb{A}_f^+ : \psi_f(z\hat{O}) = 1\}`; if $`E` has an algebraic integer
+$`c` with $`c + \operatorname{conj}(c) = 1`, then $`E^+` meets $`\mathfrak{d}` in the inverse
+different of $`E^+`. So there is then a bounded measurable $`\Omega \subseteq \mathbb{R}^f` such
+that $`\Omega \times \mathfrak{d}` is a fundamental domain for $`E^+`, with
+$`\sqrt{|}D_{E^+}| \cdot \operatorname{vol}(\Omega) = 1`. If $`E / E^+` has trivial relative
+different, such a $`c` exists and $`|D_E| = D_{E^+}^2`, so this reads
+$`|D_E|^{1/4} \cdot \operatorname{vol}(\Omega) = 1`. The measure is Lebesgue measure on
+$`\mathbb{R}^f` times the Haar measure {name}`TauCeti.selfAdjointFiniteAdeleHaar` with
+$`\operatorname{vol}(\mathfrak{d}) = 1`.
 
-For `β ∈ E⁺` the character `z ↦ ψ(zβ/2)` of the self-adjoint adeles, with `ψ` the standard
-character of the adeles of `E`, is `TauCeti.selfAdjointAdeleAddChar` (from
-`TauCeti.NumberTheory.NumberField.CMField.AddChar`); it is trivial on `E⁺`, so its integral over a
-fundamental domain of `E⁺` is the measure of the domain when `β = 0` and `0` otherwise.
+For $`\beta \in E^+` the character $`z \mapsto \psi(z\beta/2)` of the self-adjoint adeles, with
+$`\psi` the standard character of the adeles of $`E`, is {name}`TauCeti.selfAdjointAdeleAddChar`
+(from {module}`TauCeti.NumberTheory.NumberField.CMField.AddChar`); it is trivial on $`E^+`, so its
+integral over a fundamental domain of $`E^+` is the measure of the domain when $`\beta = 0` and $`0`
+otherwise.
 
 The fundamental domain is the general one of
-`NumberField.mixedEmbedding.exists_existsUnique_add_mem_prod` for `E⁺` acting on `ℝ^f × 𝔸_f⁺`,
-with `ℝ^f` the Minkowski space of `E⁺`
-(`NumberField.IsCMField.exists_measurePreserving_mixedSpace_maximalRealSubfield`).
+{name}`NumberField.mixedEmbedding.exists_existsUnique_add_mem_prod` for $`E^+` acting on
+$`\mathbb{R}^f \times \mathbb{A}_f^+`, with $`\mathbb{R}^f` the Minkowski space of $`E^+`
+({name}`NumberField.IsCMField.exists_measurePreserving_mixedSpace_maximalRealSubfield`).
 
 ## Main declarations
 
-* `TauCeti.selfAdjointAdeleEmbedding_snd_mem_selfAdjointFiniteAdeleDual_iff`,
-  `TauCeti.exists_sub_selfAdjointAdeleEmbedding_snd_mem_selfAdjointFiniteAdeleDual`: `E⁺ ∩ 𝔡` is the
-  inverse different of `E⁺`, and `E⁺ + 𝔡 = 𝔸_f⁺`.
-* `TauCeti.exists_isAddFundamentalDomain_selfAdjointAdele`,
-  `TauCeti.exists_isAddFundamentalDomain_selfAdjointAdele_of_differentIdeal_eq_top`: the
-  fundamental domain `Ω × 𝔡` and its volume.
-* `TauCeti.setIntegral_selfAdjointAdeleAddChar`: the integral of the character `z ↦ ψ(zβ/2)`
-  over a fundamental domain of `E⁺`.
+* {forward}`TauCeti.selfAdjointAdeleEmbedding_snd_mem_selfAdjointFiniteAdeleDual_iff`,
+  {forward}`TauCeti.exists_sub_selfAdjointAdeleEmbedding_snd_mem_selfAdjointFiniteAdeleDual`:
+  $`E^+ \cap \mathfrak{d}` is the inverse different of $`E^+`, and
+  $`E^+ + \mathfrak{d} = \mathbb{A}_f^+`.
+* {forward}`TauCeti.exists_isAddFundamentalDomain_selfAdjointAdele`,
+  {forward}`TauCeti.exists_isAddFundamentalDomain_selfAdjointAdele_of_differentIdeal_eq_top`: the
+  fundamental domain $`\Omega \times \mathfrak{d}` and its volume.
+* {forward}`TauCeti.setIntegral_selfAdjointAdeleAddChar`: the integral of the character
+  $`z \mapsto \psi(z\beta/2)` over a fundamental domain of $`E^+`.
 
 ## Provenance
 
-Ported from `New.exists_fundamentalDomain_real` and
-`New.exists_isAddFundamentalDomain_realAdele` in `src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean`
-of https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0, descended
-from https://github.com/lsernau/grh-lean), restated on Tau Ceti's self-adjoint finite adeles, their
-dual lattice and Haar measure, and the standard characters of the adeles. The community assumes a
-primitive `5040`-th root of unity; here the hypothesis is an integer `c` with `c + conj c = 1`
-(for instance `TauCeti.WeilData.traceOne`), and the form with `|D_E|` assumes a trivial relative
-different, which supplies such a `c`.
+Ported from the source's lemma on a real fundamental domain and its lemma on a fundamental domain of
+the real adeles in [src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean][SiegelClassSum] of
+https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean), restated on Tau Ceti's self-adjoint finite adeles, their dual
+lattice and Haar measure, and the standard characters of the adeles. The community assumes a
+primitive $`5040`-th root of unity; here the hypothesis is an integer $`c` with
+$`c + \operatorname{conj}(c) = 1` (for instance
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Data")}`TauCeti.WeilData.traceOne`),
+and the form with $`|D_E|` assumes a trivial relative different, which supplies such a $`c`.
+
+[SiegelClassSum]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -82,9 +97,10 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
 local notation3 "E⁺" => maximalRealSubfield E
 
-/-- **`E⁺` meets the dual lattice in its inverse different.** If `E` has an algebraic integer `c`
-with `c + conj c = 1`, an element `a` of `E⁺` lies in `𝔡 = {z ∈ 𝔸_f⁺ : ψ_f(zÔ) = 1}` exactly when
-it lies in the inverse different `𝔇_{E⁺}⁻¹` of `E⁺`. -/
+/-- *$`E^+` meets the dual lattice in its inverse different.* If {lean}`E` has an algebraic integer
+{lean}`c` with $`c + \operatorname{conj}(c) = 1`, an element {lean}`a` of $`E^+` lies in
+$`\mathfrak{d} = \{z \in \mathbb{A}_f^+ : \psi_f(z\hat{O}) = 1\}` exactly when it lies in the
+inverse different $`\mathfrak{D}_{E^+}^{-1}` of $`E^+`. -/
 theorem selfAdjointAdeleEmbedding_snd_mem_selfAdjointFiniteAdeleDual_iff {c : E}
     (hc_int : IsIntegral ℤ c) (hc : c + star c = 1) (a : E⁺) :
     (selfAdjointAdeleEmbedding E a).2 ∈ selfAdjointFiniteAdeleDual E ↔
@@ -116,8 +132,8 @@ theorem selfAdjointAdeleEmbedding_snd_mem_selfAdjointFiniteAdeleDual_iff {c : E}
     rw [htr]
     exact h ⟨_, Algebra.isIntegral_trace (L := E⁺) y.isIntegral_coe⟩
 
-/-- **`E⁺ + 𝔡 = 𝔸_f⁺`.** Every self-adjoint finite adele `z` of a CM field lies in the dual
-lattice `𝔡` up to an element of `E⁺`. -/
+/-- *$`E^+ + \mathfrak{d} = \mathbb{A}_f^+`.* Every self-adjoint finite adele {lean}`z` of a CM
+field lies in the dual lattice $`\mathfrak{d}` up to an element of $`E^+`. -/
 theorem exists_sub_selfAdjointAdeleEmbedding_snd_mem_selfAdjointFiniteAdeleDual
     (z : selfAdjoint 𝔸ᶠ[E]) :
     ∃ a : E⁺, z - (selfAdjointAdeleEmbedding E a).2 ∈ selfAdjointFiniteAdeleDual E := by
@@ -142,10 +158,12 @@ theorem exists_sub_selfAdjointAdeleEmbedding_snd_mem_selfAdjointFiniteAdeleDual
 /-! ### The fundamental domain -/
 
 variable (E) in
-/-- **A fundamental domain for `E⁺` in its self-adjoint adeles.** If the CM field `E` has an
-algebraic integer `c` with `c + conj c = 1`, there is a bounded measurable `Ω ⊆ ℝ^f` with
-`√|D_{E⁺}| · vol(Ω) = 1` such that `Ω × 𝔡` is a fundamental domain for the translations by `E⁺` of
-`ℝ^f × 𝔸_f⁺`, for Lebesgue measure times the Haar measure of `𝔸_f⁺` with `vol(𝔡) = 1`. -/
+/-- *A fundamental domain for $`E^+` in its self-adjoint adeles.* If the CM field {lean}`E` has an
+algebraic integer {lean}`c` with $`c + \operatorname{conj}(c) = 1`, there is a bounded measurable
+$`\Omega \subseteq \mathbb{R}^f` with $`\sqrt{|}D_{E^+}| \cdot \operatorname{vol}(\Omega) = 1` such
+that $`\Omega \times \mathfrak{d}` is a fundamental domain for the translations by $`E^+` of
+$`\mathbb{R}^f \times \mathbb{A}_f^+`, for Lebesgue measure times the Haar measure of
+$`\mathbb{A}_f^+` with $`\operatorname{vol}(\mathfrak{d}) = 1`. -/
 theorem exists_isAddFundamentalDomain_selfAdjointAdele {c : E} (hc_int : IsIntegral ℤ c)
     (hc : c + star c = 1) :
     ∃ Ω : Set (InfinitePlace E → ℝ), MeasurableSet Ω ∧ Bornology.IsBounded Ω ∧
@@ -175,10 +193,11 @@ theorem exists_isAddFundamentalDomain_selfAdjointAdele {c : E} (hc_int : IsInteg
   simpa [ENNReal.toReal_ofReal, Real.coe_sqrt, Int.norm_eq_abs] using h_one
 
 variable (E) in
-/-- **A fundamental domain for `E⁺` in its self-adjoint adeles, unramified case.** If the relative
-different of `E / E⁺` is trivial, then `E` has an algebraic integer `c` with `c + conj c = 1` and
-`|D_E| = D_{E⁺}²`, so the bounded measurable `Ω ⊆ ℝ^f` of
-`exists_isAddFundamentalDomain_selfAdjointAdele` has `|D_E|^{1/4} · vol(Ω) = 1`. -/
+/-- *A fundamental domain for $`E^+` in its self-adjoint adeles, unramified case.* If the relative
+different of $`E / E^+` is trivial, then {lean}`E` has an algebraic integer $`c` with
+$`c + \operatorname{conj}(c) = 1` and $`|D_E| = D_{E^+}^2`, so the bounded measurable
+$`\Omega \subseteq \mathbb{R}^f` of {name}`exists_isAddFundamentalDomain_selfAdjointAdele` has
+$`|D_E|^{1/4} \cdot \operatorname{vol}(\Omega) = 1`. -/
 theorem exists_isAddFundamentalDomain_selfAdjointAdele_of_differentIdeal_eq_top
     (hd : differentIdeal (𝓞 E⁺) (𝓞 E) = ⊤) :
     ∃ Ω : Set (InfinitePlace E → ℝ), MeasurableSet Ω ∧ Bornology.IsBounded Ω ∧
@@ -195,12 +214,13 @@ theorem exists_isAddFundamentalDomain_selfAdjointAdele_of_differentIdeal_eq_top
   rw [h]
   exact exists_isAddFundamentalDomain_selfAdjointAdele E c.isIntegral_coe hc
 
-/-! ### Orthogonality of the character `z ↦ ψ(zβ/2)` -/
+/-! ### Orthogonality of the character $`z \mapsto \psi(z\beta/2)` -/
 
 open scoped Classical in
-/-- **Orthogonality on a fundamental domain of `E⁺`.** For `β ∈ E⁺` and a fundamental domain `D`
-of the translations by `E⁺` of `ℝ^f × 𝔸_f⁺`, the integral of `z ↦ ψ(zβ/2)` over `D` is the measure
-of `D` if `β = 0`, and `0` otherwise. -/
+/-- *Orthogonality on a fundamental domain of $`E^+`.* For $`\beta \in E^+` and a fundamental domain
+{lean}`D` of the translations by $`E^+` of $`\mathbb{R}^f \times \mathbb{A}_f^+`, the integral of
+$`z \mapsto \psi(z\beta/2)` over {lean}`D` is the measure of {lean}`D` if $`\beta = 0`, and $`0`
+otherwise. -/
 theorem setIntegral_selfAdjointAdeleAddChar (β : E⁺)
     {D : Set ((InfinitePlace E → ℝ) × selfAdjoint 𝔸ᶠ[E])}
     (hD : IsAddFundamentalDomain (selfAdjointAdeleEmbedding E).range D

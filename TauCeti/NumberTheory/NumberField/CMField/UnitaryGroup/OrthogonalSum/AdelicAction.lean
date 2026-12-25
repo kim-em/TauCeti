@@ -7,29 +7,36 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicAction
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.OrthogonalSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of block-diagonal elements on adelic vectors
 
-Let `E` be a CM field and `e : n₁ ⊕ n₂ ≃ n` a bijection of finite sets, and let `s₁`, `s₂` be
-signs on `n₁`, `n₂`. A block-diagonal element `g ∈ G(s)` of the adelic unitary group is the
-reindexing (`TauCeti.adelicUnitaryGroup.reindexEquiv`) along `e` of the block-diagonal embedding
-`diag(g₁, g₂)` (`TauCeti.adelicUnitaryGroup.sumHom`). Along the splitting
-`𝔸^{n₁} × 𝔸^{n₂} ≃ 𝔸^n` (`TauCeti.adelicSplitEquiv`), such a `g` acts on the two parts separately,
-by `g₁` and by `g₂`.
+Let $`E` be a CM field and $`e : n_1 \oplus n_2 \simeq n` a bijection of finite sets, and let
+$`s_1`, $`s_2` be signs on $`n_1`, $`n_2`. A block-diagonal element $`g \in G(s)` of the adelic
+unitary group is the reindexing ({name}`TauCeti.adelicUnitaryGroup.reindexEquiv`) along $`e` of the
+block-diagonal embedding $`\operatorname{diag}(g_1, g_2)`
+({name}`TauCeti.adelicUnitaryGroup.sumHom`). Along the splitting
+$`\mathbb{A}^{n_1} \times \mathbb{A}^{n_2} \simeq \mathbb{A}^n` ({name}`TauCeti.adelicSplitEquiv`),
+such a $`g` acts on the two parts separately, by $`g_1` and by $`g_2`.
 
 ## Main results
 
-* `TauCeti.adelicUnitaryGroup.smul_adelicSplitEquiv_of_blocks`: a block-diagonal element acts on
-  the two parts of a vector separately.
+* {forward}`TauCeti.adelicUnitaryGroup.smul_adelicSplitEquiv_of_blocks`: a block-diagonal element
+  acts on the two parts of a vector separately.
 
 ## Attribution
 
-This identity is used to port `New.Space.omega_boxProd` from
-`src/Lib/Weil/Construction/ProductsAndTransport.lean` of the community Riemann Hypothesis
-repository (https://github.com/leanprover-community/riemann-hypothesis, revision bc0e48a9c6,
-Apache 2.0), which descends from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC).
+This identity is used to port the source's lemma on the product form of $`\omega` (named
+omega\_boxProd in the New.Space namespace) from
+[src/Lib/Weil/Construction/ProductsAndTransport.lean][ProductsAndTransport] of the community Riemann
+Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, revision
+bc0e48a9c6, Apache 2.0), which descends from grh-lean (https://github.com/lsernau/grh-lean, Apache
+2.0, Copyright 2026 Anthropic, PBC).
+
+[ProductsAndTransport]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/ProductsAndTransport.lean
 -/
 
 public section
@@ -44,9 +51,10 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n n₁ n₂ : Type
   {s₁ : n₁ → ℤˣ} {s₂ : n₂ → ℤˣ} {e : n₁ ⊕ n₂ ≃ n} {g : adelicUnitaryGroup E s}
   {g₁ : adelicUnitaryGroup E s₁} {g₂ : adelicUnitaryGroup E s₂}
 
-/-- A block-diagonal element acts on the parts of a vector separately: if `g ∈ G(s)` is the
-block-diagonal element `diag(g₁, g₂)` reindexed along `e : n₁ ⊕ n₂ ≃ n`, then `g` moves the vector
-with parts `x₁`, `x₂` to the vector with parts `g₁ x₁`, `g₂ x₂`. -/
+/-- A block-diagonal element acts on the parts of a vector separately: if $`g \in G(s)` is the
+block-diagonal element $`\operatorname{diag}(g_1, g_2)` reindexed along
+$`e : n_1 \oplus n_2 \simeq n`, then {lean}`g` moves the vector with parts $`x_1`, $`x_2` to the
+vector with parts $`g_1 x_1`, $`g_2 x_2`. -/
 theorem smul_adelicSplitEquiv_of_blocks
     (hg : (g : GL n (InfiniteAdeleRing E) × GL n 𝔸ᶠ[E]) =
       reindexEquiv E e (Sum.elim s₁ s₂) (sumHom E s₁ s₂ (g₁, g₂)))

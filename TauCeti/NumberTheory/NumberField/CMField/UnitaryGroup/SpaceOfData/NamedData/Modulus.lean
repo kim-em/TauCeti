@@ -7,42 +7,50 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.ConjFreeModulus
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.NamedData.Residue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Data modulo an ideal
 
-Let `E` be a CM field with a CM type `Φ` and Weil data `W`, `𝔪` a conjugation-free modulus
-(`TauCeti.GlobalNumberFields.Modulus.IsConjFree`) with support `A` and residues
-`R_𝔪 = Ô / 𝔪 Ô`, and `ε` signs on a finite type `ι`. A function `Ψ` on `R_𝔪^ι` lifts to a
-Schwartz–Bruhat function `lift Ψ` above `A` (`TauCeti.integralBoxResidueLift`), which names an
-operator `lift Ψ ·` on the space of data, linearly in `Ψ`
-(`TauCeti.WeilData.integralBoxResidueLiftRange`). For a vector `v` of the Fock space of the real
-coordinates, the **datum modulo `𝔪`** is `v ⊗ (lift Ψ · vac)`, the real insertion
-(`TauCeti.WeilData.realIntegrated`) of `v` into `lift Ψ` applied to the vacuum. It is complex
-bilinear in `(Ψ, v)`, since the lift, the naming of operators and the real insertion are linear.
+Let $`E` be a CM field with a CM type $`\Phi` and Weil data $`W`, $`\mathfrak{m}` a conjugation-free
+modulus ({name}`TauCeti.GlobalNumberFields.Modulus.IsConjFree`) with support $`A` and residues
+`R_𝔪 = Ô / 𝔪 Ô`, and $`\varepsilon` signs on a finite type $`\iota`. A function $`\Psi` on
+$`R_{\mathfrak{m}}^{\iota}` lifts to a Schwartz–Bruhat function `lift Ψ` above $`A`
+({name}`TauCeti.integralBoxResidueLift`), which names an operator `lift Ψ ·` on the space of data,
+linearly in $`\Psi` ({name}`TauCeti.WeilData.integralBoxResidueLiftRange`). For a vector $`v` of the
+Fock space of the real coordinates, the *datum modulo $`\mathfrak{m}`* is `v ⊗ (lift Ψ · vac)`, the
+real insertion ({name}`TauCeti.WeilData.realIntegrated`) of $`v` into `lift Ψ` applied to the
+vacuum. It is complex bilinear in $`(\Psi, v)`, since the lift, the naming of operators and the real
+insertion are linear.
 
 ## Main definitions
 
-* `TauCeti.WeilData.modDatum`: the datum `v ⊗ (lift Ψ · vac)` modulo `𝔪`.
+* {forward}`TauCeti.WeilData.modDatum`: the datum `v ⊗ (lift Ψ · vac)` modulo $`\mathfrak{m}`.
 
 ## Main results
 
-* `TauCeti.WeilData.modDatum_def`: the datum modulo `𝔪` unfolded, and
-  `TauCeti.WeilData.modDatum_eq_realIntegrated`: it is named by the lift of `Ψ`.
-* `TauCeti.WeilData.modDatum_add_left`, `TauCeti.WeilData.modDatum_smul_left`,
-  `TauCeti.WeilData.modDatum_add_right`, `TauCeti.WeilData.modDatum_smul_right`: the datum modulo
-  `𝔪` is complex bilinear in `(Ψ, v)`.
-* `TauCeti.WeilData.modDatum_zero_left`, `TauCeti.WeilData.modDatum_zero_right`: the datum
-  modulo `𝔪` vanishes when `Ψ` or `v` does.
+* {forward}`TauCeti.WeilData.modDatum_def`: the datum modulo $`\mathfrak{m}` unfolded, and
+  {forward}`TauCeti.WeilData.modDatum_eq_realIntegrated`: it is named by the lift of $`\Psi`.
+* {forward}`TauCeti.WeilData.modDatum_add_left`, {forward}`TauCeti.WeilData.modDatum_smul_left`,
+  {forward}`TauCeti.WeilData.modDatum_add_right`, {forward}`TauCeti.WeilData.modDatum_smul_right`:
+  the datum modulo $`\mathfrak{m}` is complex bilinear in $`(\Psi, v)`.
+* {forward}`TauCeti.WeilData.modDatum_zero_left`, {forward}`TauCeti.WeilData.modDatum_zero_right`:
+  the datum modulo $`\mathfrak{m}` vanishes when $`\Psi` or $`v` does.
 
 ## Attribution
 
-`TauCeti.WeilData.modDatum` is ported from `New.modDatum` in `src/Lib/Weil/DualPair/Defs.lean` of
-the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean). There the residues are taken in `𝒪_E / 𝔪`
-through a chosen reduction `Ô → 𝒪_E / 𝔪`; here they are `Ô / 𝔪 Ô`, as in
-`TauCeti.integralBoxResidueLift`.
+{forward}`TauCeti.WeilData.modDatum` is ported from `New.modDatum` in
+[src/Lib/Weil/DualPair/Defs.lean][Defs] of the community Riemann Hypothesis repository
+(https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean). There the residues are taken in
+$`\mathcal{O}_E / \mathfrak{m}` through a chosen reduction `Ô → 𝒪_E / 𝔪`; here they are `Ô / 𝔪 Ô`,
+as in {name}`TauCeti.integralBoxResidueLift`.
+
+[Defs]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/Defs.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -57,10 +65,10 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W 
   {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ} [DecidableEq (InfinitePlace E)]
   {𝔪 : Modulus E} (h𝔪 : 𝔪.IsConjFree)
 
-/-- The **datum modulo `𝔪`** `v ⊗ (lift Ψ · vac)` of a function `Ψ` of residues modulo `𝔪 Ô`
-and a vector `v` of the Fock space of the real coordinates, for a conjugation-free modulus `𝔪`
-and signs `ε`: the real insertion of `v` into the datum named by the lift of `Ψ` above the
-support of `𝔪`, applied to the vacuum. -/
+/-- The *datum modulo {lean}`𝔪`* `v ⊗ (lift Ψ · vac)` of a function {lean}`Ψ` of residues modulo
+`𝔪 Ô` and a vector {lean}`v` of the Fock space of the real coordinates, for a conjugation-free
+modulus {lean}`𝔪` and signs {lean}`ε`: the real insertion of {lean}`v` into the datum named by the
+lift of {lean}`Ψ` above the support of {lean}`𝔪`, applied to the vacuum. -/
 def modDatum (Ψ : (ι → integralAdeles (𝓞 E) E ⧸ completedIdeal E 𝔪.finitePart) → ℂ)
     (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) ε)) : W.spaceOfData ε :=
   W.realIntegrated ε v
@@ -69,8 +77,8 @@ def modDatum (Ψ : (ι → integralAdeles (𝓞 E) E ⧸ completedIdeal E 𝔪.f
         𝔪.finitePart_ne_bot Ψ)
       (W.dataVacuum ε))
 
-/-- The datum modulo `𝔪` is the real insertion of `v` into the lift of `Ψ` applied to the vacuum,
-by definition. -/
+/-- The datum modulo {lean}`𝔪` is the real insertion of {lean}`v` into the lift of {lean}`Ψ` applied
+to the vacuum, by definition. -/
 theorem modDatum_def (Ψ : (ι → integralAdeles (𝓞 E) E ⧸ completedIdeal E 𝔪.finitePart) → ℂ)
     (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) ε)) :
     W.modDatum h𝔪 Ψ v = W.realIntegrated ε v
@@ -80,8 +88,8 @@ theorem modDatum_def (Ψ : (ι → integralAdeles (𝓞 E) E ⧸ completedIdeal 
         (W.dataVacuum ε)) :=
   (rfl)
 
-/-- The datum modulo `𝔪` is the real insertion of `v` into the datum named by the lift of `Ψ`, a
-Schwartz–Bruhat function above the support of `𝔪`. -/
+/-- The datum modulo {lean}`𝔪` is the real insertion of {lean}`v` into the datum named by the lift
+of {lean}`Ψ`, a Schwartz–Bruhat function above the support of {lean}`𝔪`. -/
 theorem modDatum_eq_realIntegrated
     (Ψ : (ι → integralAdeles (𝓞 E) E ⧸ completedIdeal E 𝔪.finitePart) → ℂ)
     (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) ε)) :
@@ -95,14 +103,14 @@ theorem modDatum_eq_realIntegrated
   congr 3
   exact Subtype.ext (W.coe_integralBoxResidueLiftRange _ 𝔪.finitePart_ne_bot Ψ)
 
-/-- The datum modulo `𝔪` is additive in the function of residues. -/
+/-- The datum modulo {lean}`𝔪` is additive in the function of residues. -/
 theorem modDatum_add_left (Ψ Ψ' : (ι → integralAdeles (𝓞 E) E ⧸ completedIdeal E 𝔪.finitePart) → ℂ)
     (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) ε)) :
     W.modDatum h𝔪 (Ψ + Ψ') v = W.modDatum h𝔪 Ψ v + W.modDatum h𝔪 Ψ' v := by
   -- `Ψ ↦ lift Ψ` is linear, and so are the naming of operators and the real insertion.
   simp only [modDatum_def, map_add, _root_.add_apply]
 
-/-- The datum modulo `𝔪` is homogeneous in the function of residues. -/
+/-- The datum modulo {lean}`𝔪` is homogeneous in the function of residues. -/
 theorem modDatum_smul_left (c : ℂ)
     (Ψ : (ι → integralAdeles (𝓞 E) E ⧸ completedIdeal E 𝔪.finitePart) → ℂ)
     (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) ε)) :
@@ -110,26 +118,26 @@ theorem modDatum_smul_left (c : ℂ)
   -- `Ψ ↦ lift Ψ` is linear, and so are the naming of operators and the real insertion.
   simp only [modDatum_def, map_smul, _root_.smul_apply]
 
-/-- The datum modulo `𝔪` is additive in the Fock vector. -/
+/-- The datum modulo {lean}`𝔪` is additive in the Fock vector. -/
 theorem modDatum_add_right (Ψ : (ι → integralAdeles (𝓞 E) E ⧸ completedIdeal E 𝔪.finitePart) → ℂ)
     (v v' : Fock.FockSpace (Fock.blockSign (InfinitePlace E) ε)) :
     W.modDatum h𝔪 Ψ (v + v') = W.modDatum h𝔪 Ψ v + W.modDatum h𝔪 Ψ v' := by
   rw [modDatum_def, modDatum_def, modDatum_def, map_add, _root_.add_apply]
 
-/-- The datum modulo `𝔪` is homogeneous in the Fock vector. -/
+/-- The datum modulo {lean}`𝔪` is homogeneous in the Fock vector. -/
 theorem modDatum_smul_right (Ψ : (ι → integralAdeles (𝓞 E) E ⧸ completedIdeal E 𝔪.finitePart) → ℂ)
     (c : ℂ) (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) ε)) :
     W.modDatum h𝔪 Ψ (c • v) = c • W.modDatum h𝔪 Ψ v := by
   rw [modDatum_def, modDatum_def, map_smul, smul_apply]
 
-/-- The datum modulo `𝔪` of the zero function of residues is zero. -/
+/-- The datum modulo {lean}`𝔪` of the zero function of residues is zero. -/
 @[simp]
 theorem modDatum_zero_left (v : Fock.FockSpace (Fock.blockSign (InfinitePlace E) ε)) :
     W.modDatum h𝔪 (0 : (ι → integralAdeles (𝓞 E) E ⧸ completedIdeal E 𝔪.finitePart) → ℂ) v =
       0 := by
   simpa using W.modDatum_smul_left h𝔪 0 0 v
 
-/-- The datum modulo `𝔪` of the zero Fock vector is zero. -/
+/-- The datum modulo {lean}`𝔪` of the zero Fock vector is zero. -/
 @[simp]
 theorem modDatum_zero_right
     (Ψ : (ι → integralAdeles (𝓞 E) E ⧸ completedIdeal E 𝔪.finitePart) → ℂ) :

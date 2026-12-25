@@ -8,47 +8,58 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting.AdelicIwasawa
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Minkowski.Reduction
 import TauCeti.NumberTheory.NumberField.Global.Adeles.CompactQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parabolic normal form for a complete isotropic splitting
 
-Let `E` be a CM field containing a primitive fourth and a primitive seventh root of unity, `V` a
-hermitian space with an adelic frame of signs `s`, and `D` a complete rational isotropic splitting
-of `V` along `p` (splitting `V` over an empty core `V₀` into `p` hyperbolic planes, with isotropic
-frame `k`). Let `n(ν)` be the adelic unipotent element `D.adelicUnipotent hj 0 ν` and `a_x` the
-adelic Levi element of the dyadic diagonal matrix `diag(2_∞ ^ x i)` for `x : p → ℤ`.
+Let $`E` be a CM field containing a primitive fourth and a primitive seventh root of unity, $`V` a
+hermitian space with an adelic frame of signs $`s`, and $`D` a complete rational isotropic splitting
+of $`V` along $`p` (splitting $`V` over an empty core $`V_0` into $`p` hyperbolic planes, with
+isotropic frame $`k`). Let $`n(\nu)` be the adelic unipotent element
+$`\operatorname{adelicUnipotent}(D, hj, 0, \nu)` and $`a_x` the adelic Levi element of the dyadic
+diagonal matrix $`\operatorname{diag}(2_{\infty}^x i)` for $`x : p \to \mathbb{Z}`.
 
-There is a compact set `Ω ⊆ M_p(𝔸) × G(s)` such that for every adelic point `g ∈ G(s)` and every
-rational isometry `γ ∈ U(J)(E⁺)` there exist `δ ∈ U(J)(E⁺)`, `x : p → ℤ`, `y ∈ GL_p(E)` and
-`ν ∈ M_p(𝔸)` such that:
-* `(ν, a_x · n(ν)⁻¹ · δ⁻¹ · g) ∈ Ω` (equivalently `δ⁻¹ g = n(ν) a_x⁻¹ κ` with `(ν, κ) ∈ Ω`);
-* `(δ⁻¹ γ) k = k y`, so `δ k` and `γ k` span the same rational Lagrangian.
+There is a compact set $`\Omega \subseteq M_p(\mathbb{A}) \times G(s)` such that for every adelic
+point $`g \in G(s)` and every rational isometry $`\gamma \in U(J)(E^+)` there exist
+$`\delta \in U(J)(E^+)`, $`x : p \to \mathbb{Z}`, $`y \in \operatorname{GL}_p(E)` and
+$`\nu \in M_p(\mathbb{A})` such that:
+* $`(\nu, a_x \cdot n(\nu)^{-1} \cdot \delta^{-1} \cdot g) \in \Omega` (equivalently
+  $`\delta^{-1} g = n(\nu) a_x^{-1} \kappa` with $`(\nu, \kappa) \in \Omega`);
+* $`(\delta^{-1} \gamma) k = k y`, so $`\delta k` and $`\gamma k` span the same rational Lagrangian.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.exists_isCompact_parabolic_normal_form`: the parabolic normal form
-  for a complete splitting.
+* {forward}`TauCeti.IsotropicSplitting.exists_isCompact_parabolic_normal_form`: the parabolic normal
+  form for a complete splitting.
 
 ## Method
 
-Given `g` and `γ`, the Iwasawa decomposition
-(`TauCeti.IsotropicSplitting.exists_mem_maxCompact_mul_eq_adelicUnipotent_mul_adelicLevi`) writes
-`γ⁻¹ g κ = n(0, z) m(a, 1)` with `κ ∈ K_max` (the core being empty). Reduction theory for `GL_p(𝔸)`
-(`Matrix.GeneralLinearGroup.exists_isCompact_forall_exists_inv_mul_map_mul_inv_diagGL_mem`)
-supplies `x : p → ℤ` and `y ∈ GL_p(E)` with `a⁻¹ y D(x)⁻¹` in a fixed compact set `M`, and
-cocompactness of rational matrices in `M_p(𝔸)`
-(`TauCeti.GlobalNumberFields.exists_isCompact_forall_exists_add_map_mem`) supplies `r ∈ M_p(E)`
-shifting `y⁻¹ z (y⁻¹)ᴴ` into a fixed compact set `N`. Setting `δ = γ (n(0, r) m(y⁻¹, 1))⁻¹` puts
-`δ⁻¹ g` into the required normal form while keeping `δ⁻¹ γ k = k y⁻¹`.
+Given $`g` and $`\gamma`, the Iwasawa decomposition
+({name}`TauCeti.IsotropicSplitting.exists_mem_maxCompact_mul_eq_adelicUnipotent_mul_adelicLevi`)
+writes $`\gamma^{-1} g \kappa = n(0, z) m(a, 1)` with $`\kappa \in K_{\max}` (the core being empty).
+Reduction theory for $`\operatorname{GL}_p(\mathbb{A})`
+({name}`Matrix.GeneralLinearGroup.exists_isCompact_forall_exists_inv_mul_map_mul_inv_diagGL_mem`)
+supplies $`x : p \to \mathbb{Z}` and $`y \in \operatorname{GL}_p(E)` with $`a^{-1} y D(x)^{-1}` in a
+fixed compact set $`M`, and cocompactness of rational matrices in $`M_p(\mathbb{A})`
+({name}`TauCeti.GlobalNumberFields.exists_isCompact_forall_exists_add_map_mem`) supplies
+$`r \in M_p(E)` shifting $`y^{-1} z (y^{-1})^{H}` into a fixed compact set $`N`. Setting
+$`\delta = \gamma (n(0, r) m(y^{-1}, 1))^{-1}` puts $`\delta^{-1} g` into the required normal form
+while keeping $`\delta^{-1} \gamma k = k y^{-1}`.
 
 ## Provenance
 
-Adapted from `New.SiegelWeil.exists_compact_parabolic_normal_form` in
-`grh/src/Lib/SiegelWeil/Formula/WeilRange.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, revision `72fead1`, Apache 2.0, Copyright 2026 Anthropic,
-PBC), where the adele ring is a single ring and the compact set `N` comes from a covolume-one
-lattice; here the archimedean and finite components are tracked separately and `N` comes from
-cocompactness of `M_p(E)` in `M_p(𝔸)`.
+Adapted from the source's lemma on the existence of a compact parabolic normal form in
+[grh/src/Lib/SiegelWeil/Formula/WeilRange.lean][WeilRange] of grh-lean
+(https://github.com/lsernau/grh-lean, revision [72fead1][grhlean-72fead1], Apache 2.0, Copyright
+2026 Anthropic, PBC), where the adele ring is a single ring and the compact set $`N` comes from a
+covolume-one lattice; here the archimedean and finite components are tracked separately and $`N`
+comes from cocompactness of $`M_p(E)` in $`M_p(\mathbb{A})`.
+
+[WeilRange]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Formula/WeilRange.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -66,8 +77,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
 /-! ### Parabolic normal form for a complete splitting -/
 
-/-- Algebraic reduction step: left-multiplying a core-trivial Iwasawa factor `n(0, z) m(a, 1) κ⁻¹`
-by the rational parabolic element `δ₀ = n(0, r) m(y⁻¹, 1)`. -/
+/-- Algebraic reduction step: left-multiplying a core-trivial Iwasawa factor
+$`n(0, z) m(a, 1) \kappa^{-1}` by the rational parabolic element $`\delta_0 = n(0, r) m(y^{-1}, 1)`.
+-/
 private theorem rationalEmbedding_parabolic_mul_eq {j : Eˣ} (hj : star (j : E) = -j)
     {g κ : adelicUnitaryGroup E s} {γ : unitaryGroupOf V.gram}
     {a : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]}
@@ -118,13 +130,15 @@ private theorem rationalEmbedding_parabolic_mul_eq {j : Eˣ} (hj : star (j : E) 
         rw [hconj, ← mul_assoc, hadd, mul_assoc (D.adelicUnipotent hj 0 ν),
           ← map_mul, Prod.mk_mul_mk, one_mul]
 
-/-- **Parabolic normal form for a complete isotropic splitting.** Let `E` contain a primitive fourth
-and a primitive seventh root of unity, let `D` be a complete rational isotropic splitting of `V`
-along `p` (empty core `n₀`), and let `j` be a unit of `E` with `star j = -j`. There is a compact
-set `Ω ⊆ M_p(𝔸) × G(s)` such that for every `g ∈ G(s)` and every rational isometry `γ ∈ U(J)(E⁺)`
-there exist `δ ∈ U(J)(E⁺)`, `x : p → ℤ`, `y ∈ GL_p(E)` and `ν ∈ M_p(𝔸)` with
-`(ν, a_x · n(0, ν)⁻¹ · δ⁻¹ · g) ∈ Ω` and `(δ⁻¹ γ) k = k y`, where
-`a_x = m(diag(2_∞ ^ x i), 1)`. -/
+/-- *Parabolic normal form for a complete isotropic splitting.* Let {lean}`E` contain a primitive
+fourth and a primitive seventh root of unity, let {lean}`D` be a complete rational isotropic
+splitting of {lean}`V` along {lean}`p` (empty core {lean}`n₀`), and let {lean}`j` be a unit of
+{lean}`E` with {lean}`star j = -j`. There is a compact set
+$`\Omega \subseteq M_p(\mathbb{A}) \times G(s)` such that for every $`g \in G(s)` and every rational
+isometry $`\gamma \in U(J)(E^+)` there exist $`\delta \in U(J)(E^+)`, $`x : p \to \mathbb{Z}`,
+$`y \in \operatorname{GL}_p(E)` and $`\nu \in M_p(\mathbb{A})` with
+$`(\nu, a_x \cdot n(0, \nu)^{-1} \cdot \delta^{-1} \cdot g) \in \Omega` and
+$`(\delta^{-1} \gamma) k = k y`, where $`a_x = m(\operatorname{diag}(2_{\infty}^x i), 1)`. -/
 theorem exists_isCompact_parabolic_normal_form [IsEmpty n₀] {ζ₄ ζ₇ : E}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7) {j : Eˣ} (hj : star (j : E) = -j) :
     ∃ Ω : Set ((Matrix p p (InfiniteAdeleRing E) × Matrix p p 𝔸ᶠ[E]) × adelicUnitaryGroup E s),

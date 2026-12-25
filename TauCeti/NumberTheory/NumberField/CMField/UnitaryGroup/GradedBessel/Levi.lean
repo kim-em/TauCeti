@@ -9,45 +9,63 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.GradedBessel
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PlaceProduct
 import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.ReducedLevi
 import TauCeti.Topology.Algebra.Star.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi factor of the adelic Bessel group
 
-For `V = (J, x)` (Gram matrix `J`, adelic frame `x`, signs `s`) over a CM field `E` and a grading
-`Y` of `J` with `X`-block, the `X`-block of the graded coordinates is a continuous projection `p` of
-`R(𝔸) ⊆ G(s)` onto `G(1) = U(X)(𝔸)`, with continuous section `σ : a ↦ x⁻¹ diag(a, 1) x`.
+For $`V = (J, x)` (Gram matrix $`J`, adelic frame $`x`, signs $`s`) over a CM field $`E` and a
+grading $`Y` of $`J` with $`X`-block, the $`X`-block of the graded coordinates is a continuous
+projection $`p` of $`R(\mathbb{A}) \subseteq G(s)` onto $`G(1) = U(X)(\mathbb{A})`, with continuous
+section $`\sigma : a \mapsto x^{-1} \operatorname{diag}(a, 1) x`.
 
 ## Main definitions
 
-* `TauCeti.FramedHermitianSpace.besselLevi`: the Levi projection `p : R(𝔸) →* G(1)`.
-* `TauCeti.FramedHermitianSpace.besselLeviSection`: its section `σ : G(1) →* G(s)`.
-* `TauCeti.FramedHermitianSpace.besselUnipotent`: the unipotent subgroup `U ⊆ G(s)` of the grading,
-  the `g` whose graded coordinates are unipotent for the grades at every place.
+* {forward}`TauCeti.FramedHermitianSpace.besselLevi`: the Levi projection $`p`, a monoid
+  homomorphism from $`R(\mathbb{A})` to $`G(1)`.
+* {forward}`TauCeti.FramedHermitianSpace.besselLeviSection`: its section $`\sigma`, a monoid
+  homomorphism from $`G(1)` to $`G(s)`.
+* {forward}`TauCeti.FramedHermitianSpace.besselUnipotent`: the unipotent subgroup
+  $`U \subseteq G(s)` of the grading, the $`g` whose graded coordinates are unipotent for the grades
+  at every place.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.besselLevi_besselLeviSection`: `p` retracts the section.
-* `TauCeti.FramedHermitianSpace.besselLeviSection_mem_besselRationalPoints`: `σ` carries the
-  rational points of the definite group `U(X)` into `R(E)`.
-* `TauCeti.FramedHermitianSpace.mul_inv_besselLeviSection_besselLevi_mem_gradedUnipotent`:
-  for `N ≠ 0`, `r · σ(p(r))⁻¹` is unipotent in the graded coordinates.
-* `TauCeti.FramedHermitianSpace.besselLevi_eq_one_of_mem_besselUnipotent`: `p` is trivial on
-  `U`.
-* `TauCeti.FramedHermitianSpace.ker_besselLevi`: for `N ≠ 0`, the kernel of `p` is `U`.
-* `TauCeti.FramedHermitianSpace.exists_mem_besselUnipotent_mul_besselLeviSection`: for `N ≠ 0`,
-  every element of `R(𝔸)` is `u · σ(a)` with `u ∈ U` and `a ∈ U(X)(𝔸)`.
-* `TauCeti.FramedHermitianSpace.besselLevi_mem_rationalPoints`: `p` carries `R(E)` into the
-  rational points of `U(X)`.
+* {forward}`TauCeti.FramedHermitianSpace.besselLevi_besselLeviSection`: $`p` retracts the section.
+* {forward}`TauCeti.FramedHermitianSpace.besselLeviSection_mem_besselRationalPoints`: $`\sigma`
+  carries the rational points of the definite group $`U(X)` into $`R(E)`.
+* {forward}`TauCeti.FramedHermitianSpace.mul_inv_besselLeviSection_besselLevi_mem_gradedUnipotent`:
+  for $`N \ne 0`, $`r \cdot \sigma(p(r))^{-1}` is unipotent in the graded coordinates.
+* {forward}`TauCeti.FramedHermitianSpace.besselLevi_eq_one_of_mem_besselUnipotent`: $`p` is trivial
+  on $`U`.
+* {forward}`TauCeti.FramedHermitianSpace.ker_besselLevi`: for $`N \ne 0`, the kernel of $`p` is
+  $`U`.
+* {forward}`TauCeti.FramedHermitianSpace.exists_mem_besselUnipotent_mul_besselLeviSection`: for
+  $`N \ne 0`, every element of $`R(\mathbb{A})` is $`u \cdot \sigma(a)` with $`u \in U` and
+  $`a \in U(X)(\mathbb{A})`.
+* {forward}`TauCeti.FramedHermitianSpace.besselLevi_mem_rationalPoints`: $`p` carries $`R(E)` into
+  the rational points of $`U(X)`.
 
 ## Attribution
 
-This follows `New.Grading.unipotent`, `New.Grading.besselProj`, `New.Grading.inclX`,
-`exists_besselGroup_proj`, `exists_unipotent_mul_inclX`, `mem_unipotent_iff_besselProj_eq_one`,
-`besselProj_mem_Gamma` and `continuous_inclX` in `src/Lib/Weil/Periods/Grading.lean` of grh-lean
-(and a step of `New.Grading.isCocompact_ratBessel` in `src/Lib/Weil/Periods/BesselIntegral.lean`)
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC); the declarations of this file also appear in
-leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, at the same paths.
+This follows the source's unipotent subgroup New.Grading.unipotent, the source's Bessel projection
+New.Grading.besselProj, the source's inclusion New.Grading.inclX, the source's existence lemma for
+the Bessel group projection, the source's lemma writing an element as a unipotent times an included
+element, the source's lemma characterizing the unipotent subgroup as the kernel of the Bessel
+projection, the source's lemma that the Bessel projection maps into the arithmetic group and the
+source's continuity lemma for the inclusion in [src/Lib/Weil/Periods/Grading.lean][Grading] of
+grh-lean (and a step of the source's cocompactness theorem for the rational Bessel subgroup in
+[src/Lib/Weil/Periods/BesselIntegral.lean][BesselIntegral]) (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC); the declarations of this file also appear in leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][rh-bc0e48a], at the same paths.
+
+[Grading]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/Grading.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[BesselIntegral]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/BesselIntegral.lean
+[rh-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -62,7 +80,8 @@ variable {X : Type*} [Fintype X] [DecidableEq X] {E : Type*} [Field E] [NumberFi
   {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
   {m : ℕ} {N c : E} (Y : V.gram.Grading X m N c)
 
-/-- The **Levi projection** `R(𝔸) → G(1) = U(X)(𝔸)`: the `X`-block of the graded coordinates. -/
+/-- The *Levi projection* $`R(\mathbb{A}) \to G(1) = U(X)(\mathbb{A})`: the {lean}`X`-block of the
+graded coordinates. -/
 def besselLevi : V.besselGroup Y →* adelicUnitaryGroup E (1 : X → ℤˣ) :=
   (prodEquiv E 1).symm.toMonoidHom.comp <| MonoidHom.prod
     ((unitaryEquivOfEq infiniteAdelicUnitaryGroup_one).symm.toMonoidHom.comp <|
@@ -72,13 +91,15 @@ def besselLevi : V.besselGroup Y →* adelicUnitaryGroup E (1 : X → ℤˣ) :=
       ((V.finiteGradedCoords Y).comp (V.besselGroup Y).subtype).codRestrict _
         fun r ↦ ((V.mem_besselGroup_iff Y).1 r.property).2)
 
-/-- The archimedean part of the Levi projection is the `X`-block of the infinite coordinates. -/
+/-- The archimedean part of the Levi projection is the {lean}`X`-block of the infinite coordinates.
+-/
 @[simp] theorem infinitePart_besselLevi (r : V.besselGroup Y) :
     infinitePart E 1 (V.besselLevi Y r) = (unitaryEquivOfEq infiniteAdelicUnitaryGroup_one).symm
       (gradedBesselProj X m _ ⟨_, ((V.mem_besselGroup_iff Y).1 r.property).1⟩) :=
   infinitePart_prodEquiv_symm _
 
-/-- The finite part of the Levi projection is the `X`-block of the finite graded coordinates. -/
+/-- The finite part of the Levi projection is the {lean}`X`-block of the finite graded coordinates.
+-/
 @[simp] theorem finitePart_besselLevi (r : V.besselGroup Y) :
     finitePart E 1 (V.besselLevi Y r) = (unitaryEquivOfEq rfl).symm
       (gradedBesselProj X m _ ⟨_, ((V.mem_besselGroup_iff Y).1 r.property).2⟩) :=
@@ -92,31 +113,33 @@ theorem continuous_besselLevi : Continuous (V.besselLevi Y) :=
     ((continuous_unitaryEquivOfEq_symm rfl).comp <| continuous_gradedBesselProj.comp <|
       ((V.continuous_finiteGradedCoords Y).comp continuous_subtypeVal).subtype_mk _)
 
-/-- The **section** `a ↦ x⁻¹ diag(a, 1) x` of the Levi projection, in graded coordinates. -/
+/-- The *section* $`a \mapsto x^{-1} \operatorname{diag}(a, 1) x` of the Levi projection, in graded
+coordinates. -/
 def besselLeviSection : adelicUnitaryGroup E (1 : X → ℤˣ) →* adelicUnitaryGroup E s :=
   (V.ofGradedCoords Y).comp <| (MonoidHom.prodMap
     ((gradedInclusion X m _).comp (unitaryEquivOfEq infiniteAdelicUnitaryGroup_one).toMonoidHom)
     ((gradedInclusion X m _).comp (unitaryEquivOfEq rfl).toMonoidHom)).comp
     (prodEquiv E 1).toMonoidHom
 
-/-- The infinite graded coordinates of the section at `a` are `diag(a_∞, 1)`. -/
+/-- The infinite graded coordinates of the section at {lean}`a` are
+$`\operatorname{diag}(a_{\infty}, 1)`. -/
 @[simp] theorem infiniteGradedCoords_besselLeviSection (a : adelicUnitaryGroup E (1 : X → ℤˣ)) :
     V.infiniteGradedCoords Y (V.besselLeviSection Y a) = gradedInclusion X m _
       (unitaryEquivOfEq infiniteAdelicUnitaryGroup_one (infinitePart E 1 a)) := by
   simp [besselLeviSection]
 
-/-- The finite graded coordinates of the section at `a` are `diag(a_f, 1)`. -/
+/-- The finite graded coordinates of the section at {lean}`a` are $`\operatorname{diag}(a_f, 1)`. -/
 @[simp] theorem finiteGradedCoords_besselLeviSection (a : adelicUnitaryGroup E (1 : X → ℤˣ)) :
     V.finiteGradedCoords Y (V.besselLeviSection Y a) =
       gradedInclusion X m _ (unitaryEquivOfEq rfl (finitePart E 1 a)) := by
   simp [besselLeviSection]
 
-/-- The section takes values in `R(𝔸)`. -/
+/-- The section takes values in $`R(\mathbb{A})`. -/
 theorem besselLeviSection_mem_besselGroup (a : adelicUnitaryGroup E (1 : X → ℤˣ)) :
     V.besselLeviSection Y a ∈ V.besselGroup Y := by simp
 
-/-- The section `σ` carries the rational points of the standard space `I_X` into the rational
-points `R(E)` of the adelic Bessel group. -/
+/-- The section $`\sigma` carries the rational points of the standard space $`I_X` into the rational
+points $`R(E)` of the adelic Bessel group. -/
 theorem besselLeviSection_mem_besselRationalPoints {a : adelicUnitaryGroup E (1 : X → ℤˣ)}
     (ha : a ∈ (standard E X).rationalPoints) :
     V.besselLeviSection Y a ∈ V.besselRationalPoints Y := by
@@ -146,7 +169,8 @@ theorem continuous_besselLeviSection : Continuous (V.besselLeviSection Y) := by
     V.besselLevi Y ⟨V.besselLeviSection Y a, V.besselLeviSection_mem_besselGroup Y a⟩ = a := by
   refine (prodEquiv E 1).injective (Prod.ext ?_ ?_) <;> ext : 3 <;> simp
 
-/-- For `N ≠ 0` and `r ∈ R(𝔸)`, the graded coordinates of `r · σ(p(r))⁻¹` are unipotent. -/
+/-- For $`N \ne 0` and $`r \in R(\mathbb{A})`, the graded coordinates of
+$`r \cdot \sigma(p(r))^{-1}` are unipotent. -/
 theorem mul_inv_besselLeviSection_besselLevi_mem_gradedUnipotent (hN : N ≠ 0)
     (r : V.besselGroup Y) :
     V.infiniteGradedCoords Y (r * (V.besselLeviSection Y (V.besselLevi Y r))⁻¹) ∈
@@ -160,13 +184,13 @@ theorem mul_inv_besselLeviSection_besselLevi_mem_gradedUnipotent (hN : N ≠ 0)
       ⟨_, ((V.mem_besselGroup_iff Y).1 r.property).1⟩, mul_inv_gradedInclusion_mem_gradedUnipotent
         (hN.isUnit.map _).isRegular.left ⟨_, ((V.mem_besselGroup_iff Y).1 r.property).2⟩⟩
 
-/-- The **unipotent subgroup** `U ⊆ G(s)` of the grading: the `g` whose graded coordinates are
-unipotent for the grades, at the infinite and at the finite places. -/
+/-- The *unipotent subgroup* $`U \subseteq G(s)` of the grading: the $`g` whose graded coordinates
+are unipotent for the grades, at the infinite and at the finite places. -/
 def besselUnipotent : Subgroup (adelicUnitaryGroup E s) :=
   (gradedUnipotent X m _).comap (V.infiniteGradedCoords Y) ⊓
     (gradedUnipotent X m _).comap (V.finiteGradedCoords Y)
 
-/-- `g ∈ U` exactly when its graded coordinates are unipotent at the infinite and at the finite
+/-- $`g \in U` exactly when its graded coordinates are unipotent at the infinite and at the finite
 places. -/
 @[simp] theorem mem_besselUnipotent_iff {g : adelicUnitaryGroup E s} :
     g ∈ V.besselUnipotent Y ↔ V.infiniteGradedCoords Y g ∈ gradedUnipotent X m _ ∧
@@ -174,20 +198,22 @@ places. -/
   -- `besselUnipotent` is by definition the intersection of the two preimages.
   Iff.rfl
 
-/-- The unipotent subgroup `U` lies in the Bessel group `R(𝔸)`. -/
+/-- The unipotent subgroup $`U` lies in the Bessel group $`R(\mathbb{A})`. -/
 theorem besselUnipotent_le_besselGroup : V.besselUnipotent Y ≤ V.besselGroup Y :=
   fun _ hg ↦ (V.mem_besselGroup_iff Y).2 ⟨gradedUnipotent_le_gradedBesselGroup
     ((V.mem_besselUnipotent_iff Y).1 hg).1,
     gradedUnipotent_le_gradedBesselGroup ((V.mem_besselUnipotent_iff Y).1 hg).2⟩
 
-/-- For `N ≠ 0`, every element of `R(𝔸)` is `u · σ(a)` with `u ∈ U` and `a ∈ U(X)(𝔸)`. -/
+/-- For $`N \ne 0`, every element of $`R(\mathbb{A})` is $`u \cdot \sigma(a)` with $`u \in U` and
+$`a \in U(X)(\mathbb{A})`. -/
 theorem exists_mem_besselUnipotent_mul_besselLeviSection (hN : N ≠ 0)
     {g : adelicUnitaryGroup E s} (hg : g ∈ V.besselGroup Y) :
     ∃ u ∈ V.besselUnipotent Y, ∃ a, g = u * V.besselLeviSection Y a :=
   ⟨_, V.mul_inv_besselLeviSection_besselLevi_mem_gradedUnipotent Y hN ⟨g, hg⟩, _,
     (inv_mul_cancel_right _ _).symm⟩
 
-/-- The Levi projection `p : R(𝔸) → U(X)(𝔸)` is trivial on the unipotent subgroup `U`. -/
+/-- The Levi projection $`p : R(\mathbb{A}) \to U(X)(\mathbb{A})` is trivial on the unipotent
+subgroup $`U`. -/
 theorem besselLevi_eq_one_of_mem_besselUnipotent {r : V.besselGroup Y}
     (hr : (r : adelicUnitaryGroup E s) ∈ V.besselUnipotent Y) : V.besselLevi Y r = 1 := by
   -- At each place the graded coordinates of `r` are unipotent, so lie in the kernel of the
@@ -198,8 +224,8 @@ theorem besselLevi_eq_one_of_mem_besselUnipotent {r : V.besselGroup Y}
     gradedBesselProj_eq_one_of_mem_gradedUnipotent ((V.mem_besselUnipotent_iff Y).1 hr).2
   refine (prodEquiv E 1).injective (Prod.ext ?_ ?_) <;> simp [h₁, h₂]
 
-/-- For `N ≠ 0`, the kernel of the Levi projection `p : R(𝔸) → U(X)(𝔸)` is the unipotent
-subgroup `U`. -/
+/-- For $`N \ne 0`, the kernel of the Levi projection $`p : R(\mathbb{A}) \to U(X)(\mathbb{A})` is
+the unipotent subgroup $`U`. -/
 theorem ker_besselLevi (hN : N ≠ 0) :
     (V.besselLevi Y).ker = (V.besselUnipotent Y).subgroupOf (V.besselGroup Y) := by
   ext r
@@ -207,8 +233,8 @@ theorem ker_besselLevi (hN : N ≠ 0) :
   refine ⟨fun h ↦ ?_, V.besselLevi_eq_one_of_mem_besselUnipotent Y⟩
   simpa [h] using V.mul_inv_besselLeviSection_besselLevi_mem_gradedUnipotent Y hN r
 
-/-- The Levi projection carries the rational points `R(E)` into the rational points of the
-standard space `I_X`, that is of the definite group `U(X)`. -/
+/-- The Levi projection carries the rational points $`R(E)` into the rational points of the
+standard space $`I_X`, that is of the definite group $`U(X)`. -/
 theorem besselLevi_mem_rationalPoints {r : V.besselGroup Y}
     (hr : (r : adelicUnitaryGroup E s) ∈ V.besselRationalPoints Y) :
     V.besselLevi Y r ∈ (standard E X).rationalPoints := by

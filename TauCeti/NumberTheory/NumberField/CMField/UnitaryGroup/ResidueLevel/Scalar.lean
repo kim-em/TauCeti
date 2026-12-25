@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ResidueLevel
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Scalar
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLevel.Scalar
 
+set_option doc.verso true
+
 /-!
 # Scalar translations at split residue levels
 
@@ -18,11 +20,13 @@ one, provided the level requires identity at the selected place. The same period
 both places of the pair are tested. These periods are used in cyclic norm conditions on
 algebraic modular forms.
 
-The split-place scaling and period are those of `New.Data.scalingGenerator` and
-`New.Data.scalarFin_scalingGenerator_pow_mem_levelX_iff` in
-[grh-lean, `New/UpperBound/Size/ShortColumns.lean`][short-proof].
+The split-place scaling and period are those of [New.Data.scalingGenerator][short-proof-635]
+and [New.Data.scalarFin\_scalingGenerator\_pow\_mem\_levelX\_iff][short-proof-681] in
+[grh-lean, New/UpperBound/Size/ShortColumns.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
+[short-proof-635]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L635
+[short-proof-681]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L681
 -/
 
 public section
@@ -40,7 +44,7 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
 /-- At a selected split place of a residue level, there is a norm-one integral scalar
 supported on the conjugate pair whose powers return to the level exactly at multiples of
-`Nm(w j) - 1`, provided the level requires identity at the selected place. -/
+$`\operatorname{Nm}(w(j)) - 1`, provided the level requires identity at the selected place. -/
 theorem exists_scalar_pow_mem_residueLevel_iff [Nonempty ι]
     {σ : Type*} (w : σ → HeightOneSpectrum (𝓞 E)) (j : σ)
     {H : Subgroup (∀ i, GL ι (IsLocalRing.ResidueField ((w i).adicCompletionIntegers E)))}

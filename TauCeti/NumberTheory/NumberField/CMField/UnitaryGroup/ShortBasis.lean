@@ -10,32 +10,39 @@ public import TauCeti.Algebra.Module.ZLattice.SuccessiveMinima
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.TraceCoordinates
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PointLattice.Basic
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SuccessiveMinima
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short field bases of definite Hermitian lattices
 
-A full lattice `L` in a definite Hermitian space over a CM field `E` of Hermitian rank `k`
-contains a basis of the ambient space over `E` whose vectors have squared trace length at most
-`[E : ℚ] * k² * (|disc E|² * [Lᵛ : L ∩ Lᵛ]) ^ (1 / [E : ℚ])`. The bound depends only on the
-field, the rank, and the dual index, not on the lattice itself. This lets an argument replace
-`L` by finitely many lattice vectors of bounded length: for instance, counting classes of
-Hermitian lattices of fixed rank and dual index reduces to counting bounded Gram matrices of
-such bases.
+A full lattice $`L` in a definite Hermitian space over a CM field $`E` of Hermitian rank $`k`
+contains a basis of the ambient space over $`E` whose vectors have squared trace length at most
+$`[E : \mathbb{Q}] \cdot k^2 \cdot (|\operatorname{disc} E|^2 \cdot [L^v : L \cap L^v])^{1 / [E : \mathbb{Q}]}`.
+The bound depends only on the field, the rank, and the dual index, not on the lattice itself. This
+lets an argument replace $`L` by finitely many lattice vectors of bounded length: for instance,
+counting classes of Hermitian lattices of fixed rank and dual index reduces to counting bounded Gram
+matrices of such bases.
 
-When `L` contains its Hermitian dual the index is `1` and the bound is `[E : ℚ] * k² * rd(E)²`.
-This applies to the self-dual frame lattice `Λ_V`
-(`TauCeti.FramedHermitianSpace.exists_basis_mem_lattice_norm_traceCoords_sq_le`) and to the
-Hermitian dual `Lᵛ` of an integral full lattice `L`, which is itself a full lattice containing
-its own dual (`TauCeti.FramedHermitianSpace.exists_basis_mem_gramDual_traceCoords_sq_le_rootDiscr`).
+When $`L` contains its Hermitian dual the index is $`1` and the bound is
+$`[E : \mathbb{Q}] \cdot k^2 \cdot rd(E)^2`. This applies to the self-dual frame lattice
+$`\Lambda_V`
+({forward}`TauCeti.FramedHermitianSpace.exists_basis_mem_lattice_norm_traceCoords_sq_le`) and to the
+Hermitian dual $`L^v` of an integral full lattice $`L`, which is itself a full lattice containing
+its own dual
+({forward}`TauCeti.FramedHermitianSpace.exists_basis_mem_gramDual_traceCoords_sq_le_rootDiscr`).
 
 ## Proof outline
 
 Euclidean transference bounds vectors spanning the trace-coordinate space. Their rational
 preimages contain a basis over the CM field, with no additional length loss.
 
-The short-basis argument is used in `New.Space.exists_short_basis_stdSpace` in
-`grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean` of
+The short-basis argument is used in the source's short-basis lemma for the standard space in
+[grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean][FirstMinimumShortBases] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh).
+
+[FirstMinimumShortBases]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean
 -/
 
 public section
@@ -46,10 +53,10 @@ namespace TauCeti.FramedHermitianSpace
 
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
 
-/-- A full lattice `L` in a Hermitian space with a frame of any signs contains a basis over the CM
-field with each squared trace length at most `B`, for any bound `B` on the squares of all
-successive minima of the trace-coordinate lattice of `L`. The vectors need not form a basis over
-the ring of integers. -/
+/-- A full lattice {lean}`L` in a Hermitian space with a frame of any signs contains a basis over
+the CM field with each squared trace length at most {lean}`B`, for any bound {lean}`B` on the
+squares of all successive minima of the trace-coordinate lattice of {lean}`L`. The vectors need not
+form a basis over the ring of integers. -/
 theorem exists_basis_traceCoords_sq_le_of_minima {s : ι → ℤˣ}
     (V : FramedHermitianSpace E s) (L : Submodule (𝓞 E) (ι → E))
     [(L.restrictScalars ℤ).IsFullLattice ℚ] {B : ℝ}
@@ -81,8 +88,10 @@ theorem exists_basis_traceCoords_sq_le_of_minima {s : ι → ℤˣ}
   exact hj' ▸ hB j
 
 /-- A full lattice in a definite Hermitian space contains a basis over the CM field with each
-squared trace length at most `[E : ℚ] * k² * (|disc E|² * q) ^ (1 / [E : ℚ])`, where `k` is the
-Hermitian rank and `q = [Lᵛ : L ∩ Lᵛ]`. The vectors need not form a basis over the ring of integers.
+squared trace length at most
+$`[E : \mathbb{Q}] \cdot k^2 \cdot (|\operatorname{disc} E|^2 \cdot q)^{1 / [E : \mathbb{Q}]}`,
+where $`k` is the Hermitian rank and $`q = [L^v : L \cap L^v]`. The vectors need not form a basis
+over the ring of integers.
 -/
 theorem exists_basis_traceCoords_sq_le_discr_relIndex
     (V : FramedHermitianSpace E (1 : ι → ℤˣ)) (L : Submodule (𝓞 E) (ι → E))
@@ -93,9 +102,10 @@ theorem exists_basis_traceCoords_sq_le_discr_relIndex
           ((finrank ℚ E : ℝ)⁻¹) :=
   V.exists_basis_traceCoords_sq_le_of_minima L (V.successiveMin_traceCoords_sq_le_discr_relIndex L)
 
-/-- If the Hermitian dual `Lᵛ` of a full lattice `L` in a definite Hermitian space lies in `L`, then
-`L` contains a basis over the CM field with each squared trace length at most
-`[E : ℚ] * k² * rd(E)²`, where `k` is the Hermitian rank: the dual index `[Lᵛ : L ∩ Lᵛ]` is `1`. -/
+/-- If the Hermitian dual $`L^v` of a full lattice {lean}`L` in a definite Hermitian space lies in
+{lean}`L`, then {lean}`L` contains a basis over the CM field with each squared trace length at most
+$`[E : \mathbb{Q}] \cdot k^2 \cdot rd(E)^2`, where $`k` is the Hermitian rank: the dual index
+$`[L^v : L \cap L^v]` is $`1`. -/
 theorem exists_basis_traceCoords_sq_le_rootDiscr_of_gramDual_le
     (V : FramedHermitianSpace E (1 : ι → ℤˣ)) (L : Submodule (𝓞 E) (ι → E))
     [(L.restrictScalars ℤ).IsFullLattice ℚ] (hdual : V.gramDual L ≤ L) :
@@ -104,10 +114,10 @@ theorem exists_basis_traceCoords_sq_le_rootDiscr_of_gramDual_le
   V.exists_basis_traceCoords_sq_le_of_minima L
     (V.successiveMin_traceCoords_sq_le_rootDiscr_of_gramDual_le L hdual)
 
-/-- **Short vectors of the dual of an integral lattice.** In a Hermitian space over a CM field
-`E` with a definite adelic frame, let `L` be a full lattice with `L ⊆ Lᵛ`. Its Hermitian dual
-`Lᵛ` contains a basis over `E` with each squared trace length at most `[E : ℚ] * k² * rd(E)²`,
-where `k` is the Hermitian rank. -/
+/-- *Short vectors of the dual of an integral lattice.* In a Hermitian space over a CM field
+{lean}`E` with a definite adelic frame, let {lean}`L` be a full lattice with $`L \subseteq L^v`. Its
+Hermitian dual $`L^v` contains a basis over {lean}`E` with each squared trace length at most
+$`[E : \mathbb{Q}] \cdot k^2 \cdot rd(E)^2`, where $`k` is the Hermitian rank. -/
 theorem exists_basis_mem_gramDual_traceCoords_sq_le_rootDiscr
     (V : FramedHermitianSpace E (1 : ι → ℤˣ)) (L : Submodule (𝓞 E) (ι → E))
     [(L.restrictScalars ℤ).IsFullLattice ℚ] (hint : L ≤ V.gramDual L) :
@@ -117,9 +127,10 @@ theorem exists_basis_mem_gramDual_traceCoords_sq_le_rootDiscr
   apply V.exists_basis_traceCoords_sq_le_rootDiscr_of_gramDual_le
   simpa only [gramDual_def] using V.gramForm.dualSubmodule_anti complexConj_algebraMap_mem_one hint
 
-/-- **Short bases of definite lattices.** For a space of signs `(1, …, 1)`, `Λ_V` contains a basis
-of `E^n` whose vectors have squared trace length at most `[E : ℚ] · k² · (|disc E|²)^(1/[E : ℚ])`,
-`k` the rank. -/
+/-- *Short bases of definite lattices.* For a space of signs $`(1, \ldots, 1)`, $`\Lambda_V`
+contains a basis of $`E^n` whose vectors have squared trace length at most
+$`[E : \mathbb{Q}] \cdot k^2 \cdot (|\operatorname{disc} E|^2)^{1/[E : \mathbb{Q}]}`, $`k` the rank.
+-/
 theorem exists_basis_mem_lattice_norm_traceCoords_sq_le
     (V : FramedHermitianSpace E (1 : ι → ℤˣ)) :
     ∃ b : Basis ι E (ι → E), ∀ i, b i ∈ V.lattice ∧ ‖V.traceCoords (b i)‖ ^ 2 ≤
@@ -128,15 +139,17 @@ theorem exists_basis_mem_lattice_norm_traceCoords_sq_le
   simpa only [V.gramDual_lattice, AddSubgroup.relIndex_self, Nat.cast_one, mul_one] using
     V.exists_basis_traceCoords_sq_le_discr_relIndex V.lattice
 
-/-- The explicit short-basis bound of `exists_basis_traceCoords_sq_le_discr_relIndex`,
-named for reference: `[E : ℚ] * k² * (|disc E|² * [Lᵛ : L ∩ Lᵛ]) ^ (1 / [E : ℚ])`. -/
+/-- The explicit short-basis bound of {name}`exists_basis_traceCoords_sq_le_discr_relIndex`, named
+for reference:
+$`[E : \mathbb{Q}] \cdot k^2 \cdot (|\operatorname{disc} E|^2 \cdot [L^v : L \cap L^v])^{1 / [E : \mathbb{Q}]}`.
+-/
 noncomputable def shortBound (V : FramedHermitianSpace E (1 : ι → ℤˣ))
     (L : Submodule (𝓞 E) (ι → E)) : ℝ :=
   (finrank ℚ E : ℝ) * (Fintype.card ι : ℝ) ^ 2 *
     ((discr E).natAbs ^ 2 * L.toAddSubgroup.relIndex (V.gramDual L).toAddSubgroup : ℝ) ^
       ((finrank ℚ E : ℝ)⁻¹)
 
-/-- The defining equation of `shortBound`. -/
+/-- The defining equation of {name}`shortBound`. -/
 theorem shortBound_def (V : FramedHermitianSpace E (1 : ι → ℤˣ))
     (L : Submodule (𝓞 E) (ι → E)) :
     V.shortBound L = (finrank ℚ E : ℝ) * (Fintype.card ι : ℝ) ^ 2 *

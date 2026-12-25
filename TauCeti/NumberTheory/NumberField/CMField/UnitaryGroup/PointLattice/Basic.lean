@@ -13,41 +13,54 @@ import TauCeti.Algebra.Module.Lattice
 import TauCeti.LinearAlgebra.Matrix.FormAdjoint
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Denominator
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattices of finite adelic points
 
-For a hermitian space with adelic frame `V = (J, x)` and a finite unitary point `g`,
-`V.finiteLattice g` is the integral adelic module `(x_f g) Ôⁿ`, in rational coordinates.
-The form `V.finiteForm y z = y* J z` makes this module self-dual: integrality of the
-pairings with its vectors characterizes membership. Moreover, inclusion of two such modules
-is equivalent to equality, and to membership of the relative point in the standard integral
-unitary subgroup. Thus the lattices are indexed exactly by the left cosets `g K₀` of the
-standard integral unitary subgroup. Each lattice is compact, and a rational isometry
-`γ ∈ U(J)(E⁺)` carries the lattice of `g` onto the lattice of `x_f⁻¹ γ x_f g`, the point moved by
-the finite component of the rational embedding of `γ`.
+For a hermitian space with adelic frame $`V = (J, x)` and a finite unitary point $`g`,
+{forward}`TauCeti.FramedHermitianSpace.finiteLattice` applied to $`V` and $`g` is the integral
+adelic module $`(x_f g) \hat{O}^n`, in rational coordinates. The form
+{forward}`TauCeti.FramedHermitianSpace.finiteForm` of $`V`, given by $`(y, z) \mapsto y^* J z` makes
+this module self-dual: integrality of the pairings with its vectors characterizes membership.
+Moreover, inclusion of two such modules is equivalent to equality, and to membership of the relative
+point in the standard integral unitary subgroup. Thus the lattices are indexed exactly by the left
+cosets $`g K_0` of the standard integral unitary subgroup. Each lattice is compact, and a rational
+isometry $`\gamma \in U(J)(E^+)` carries the lattice of $`g` onto the lattice of
+$`x_f^{-1} \gamma x_f g`, the point moved by the finite component of the rational embedding of
+$`\gamma`.
 
-These are modules over the integral finite adeles, rather than the modules of rational
-integral vectors `V.lattice`. The latter are recovered by intersecting with the rational
-vectors. The finite point lattices are self-dual (`dualSubmodule_finiteLattice`). No condition on
-roots of unity, grading, or unramifiedness is needed here. The diagonal image of `V.lattice` is
-dense in the finite point lattice at the identity (`closure_image_lattice`), so self-duality
-descends to `V.lattice` (`gramDual_lattice`).
+These are modules over the integral finite adeles, rather than the modules of rational integral
+vectors {name}`TauCeti.FramedHermitianSpace.lattice` of $`V`. The latter are recovered by
+intersecting with the rational vectors. The finite point lattices are self-dual
+({forward (full := TauCeti.FramedHermitianSpace.dualSubmodule_finiteLattice)}`dualSubmodule_finiteLattice`).
+No condition on roots of unity, grading, or unramifiedness is needed here. The diagonal image of
+{name}`TauCeti.FramedHermitianSpace.lattice` of $`V` is dense in the finite point lattice at the
+identity
+({forward (full := TauCeti.FramedHermitianSpace.closure_image_lattice)}`closure_image_lattice`), so
+self-duality descends to {name}`TauCeti.FramedHermitianSpace.lattice` of $`V`
+({forward (full := TauCeti.FramedHermitianSpace.gramDual_lattice)}`gramDual_lattice`).
 
 Every linear map between finite adelic realizations has an adjoint for the finite forms
-(`exists_isAdjointPair_finiteForm`); the proof uses the form adjoint of its matrix.
+({forward (full := TauCeti.FramedHermitianSpace.exists_isAdjointPair_finiteForm)}`exists_isAdjointPair_finiteForm`);
+the proof uses the form adjoint of its matrix.
 
-For every choice of signs, `V.lattice` lies between `m 𝓞_Eⁿ` and `m⁻¹ 𝓞_Eⁿ` for some positive
-integer `m`, so it is a full `ℤ`-lattice in `E^n` (`instIsFullLatticeLattice`).
+For every choice of signs, {name}`TauCeti.FramedHermitianSpace.lattice` of $`V` lies between
+$`m \mathcal{O}_E^n` and $`m^{-1} \mathcal{O}_E^n` for some positive integer $`m`, so it is a full
+$`\mathbb{Z}`-lattice in $`E^n`
+({forward (full := TauCeti.FramedHermitianSpace.instIsFullLatticeLattice)}`instIsFullLatticeLattice`).
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §82, for self-dual lattices.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §82, for self-dual lattices.
 
-The statements correspond to `New.Space.mem_lattice_iff_formFin`, `New.Space.lattice_le_iff`
-and `New.Space.lattice_eq_iff` in `src/Lib/Weil/Periods/PointLattice.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0). The proofs here use the existing adelic
-frame and integral subgroup APIs; no code from that project is copied.
+The statements correspond to the source's lemma characterizing lattice membership by the finite
+form, the source's lemma characterizing inclusion of lattices and the source's lemma characterizing
+equality of lattices in the file src/Lib/Weil/Periods/PointLattice.lean of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0). The proofs here use the existing adelic frame and
+integral subgroup APIs; no code from that project is copied.
 -/
 
 public noncomputable section
@@ -61,7 +74,8 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ι → ℤˣ}
   (V : FramedHermitianSpace E s)
 
-/-- The integral adelic module `(x_f g) Ôⁿ` of a finite unitary point, in rational coordinates. -/
+/-- The integral adelic module $`(x_f g) \hat{O}^n` of a finite unitary point, in rational
+coordinates. -/
 def finiteLattice (g : finiteAdelicUnitaryGroup E ι) :
     Submodule (FiniteAdeleRing.integralAdeles (𝓞 E) E) (ι → 𝔸ᶠ[E]) :=
   (Submodule.pi Set.univ fun _ : ι ↦
@@ -76,7 +90,7 @@ theorem mem_finiteLattice_iff (g : finiteAdelicUnitaryGroup E ι) (z : ι → �
         FiniteAdeleRing.integralAdeles (𝓞 E) E := by
   simp [finiteLattice, Submodule.mem_pi, Submodule.mem_one, Subalgebra.algebraMap_eq]
 
-/-- The finite hermitian pairing `y* J z` in rational coordinates: the sesquilinear form of the
+/-- The finite hermitian pairing $`y^* J z` in rational coordinates: the sesquilinear form of the
 Gram matrix, conjugate-linear in the first vector. -/
 def finiteForm : (ι → 𝔸ᶠ[E]) →ₗ⋆[𝔸ᶠ[E]] (ι → 𝔸ᶠ[E]) →ₗ[𝔸ᶠ[E]] 𝔸ᶠ[E] :=
   Matrix.toLinearMapₛₗ₂' 𝔸ᶠ[E] (starRingEnd 𝔸ᶠ[E]) (RingHom.id 𝔸ᶠ[E])
@@ -97,9 +111,9 @@ theorem star_finiteForm (y z : ι → 𝔸ᶠ[E]) :
   exact (V.isHermitian_gram.map (algebraMap E 𝔸ᶠ[E])
     (fun a ↦ algebraMap_star_comm a)).star_dotProduct_mulVec_comm y z
 
-/-- Every linear map between the finite adelic realizations of two framed spaces has an adjoint
-for their finite forms (in the proof, the form adjoint `J⁻¹ * Tᴴ * J'` of its matrix `T`).
-`IsAdjointPair` is applied to the flipped forms, so that their first variable is linear. -/
+/-- Every linear map between the finite adelic realizations of two framed spaces has an adjoint for
+their finite forms (in the proof, the form adjoint $`J^{-1} T^{\mathsf{H}} J'` of its matrix $`T`).
+{name}`IsAdjointPair` is applied to the flipped forms, so that their first variable is linear. -/
 theorem exists_isAdjointPair_finiteForm {κ : Type*} [Fintype κ] [DecidableEq κ] {t : κ → ℤˣ}
     (V' : FramedHermitianSpace E t) (f : (ι → 𝔸ᶠ[E]) →ₗ[𝔸ᶠ[E]] (κ → 𝔸ᶠ[E])) :
     ∃ g : (κ → 𝔸ᶠ[E]) →ₗ[𝔸ᶠ[E]] (ι → 𝔸ᶠ[E]),
@@ -177,15 +191,15 @@ theorem mulVec_mem_finiteLattice_iff (g : finiteAdelicUnitaryGroup E ι) (y : ι
       ∀ i, y i ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E := by
   rw [V.mem_finiteLattice_iff, V.inv_mulVec_frame_mulVec]
 
-/-- Each column `x_f g eᵢ` of the moved frame is a vector of its finite lattice. -/
+/-- Each column $`x_f g e_i` of the moved frame is a vector of its finite lattice. -/
 theorem mulVec_single_one_mem_finiteLattice (g : finiteAdelicUnitaryGroup E ι) (i : ι) :
     (↑(V.frame.2 * g) : Matrix ι ι 𝔸ᶠ[E]) *ᵥ Pi.single i 1 ∈ V.finiteLattice g := by
   rw [V.mulVec_mem_finiteLattice_iff]
   intro j
   by_cases hij : i = j <;> simp [hij]
 
-/-- The restriction of a matrix action to `S` preserves the point lattice exactly when the
-matrix in the moved finite frame has integral entries at every place in `S`. -/
+/-- The restriction of a matrix action to {lean}`S` preserves the point lattice exactly when the
+matrix in the moved finite frame has integral entries at every place in {lean}`S`. -/
 theorem indicatorOne_smul_mulVec_mem_finiteLattice_iff (g : finiteAdelicUnitaryGroup E ι)
     (S : Set (HeightOneSpectrum (𝓞 E))) (P : Matrix ι ι 𝔸ᶠ[E]) :
     (∀ y ∈ V.finiteLattice g,
@@ -221,7 +235,7 @@ theorem indicatorOne_smul_mulVec_mem_finiteLattice_iff (g : finiteAdelicUnitaryG
       (FiniteAdeleRing.mem_integralAdeles.1 ((V.mem_finiteLattice_iff g _).1 hy j) v)
 
 /-- On any set of places, a matrix preserves the point lattice if and only if its complement
-`1 - P` does. Neither matrix needs to be a projection. -/
+$`1 - P` does. Neither matrix needs to be a projection. -/
 theorem indicatorOne_smul_one_sub_mulVec_mem_finiteLattice_iff (g : finiteAdelicUnitaryGroup E ι)
     (S : Set (HeightOneSpectrum (𝓞 E))) (P : Matrix ι ι 𝔸ᶠ[E]) :
     (∀ y ∈ V.finiteLattice g,
@@ -292,7 +306,7 @@ theorem finiteLattice_eq_of_le {g h : finiteAdelicUnitaryGroup E ι}
   rw [V.finiteLattice_le_iff] at hgh ⊢
   simpa using (integralAdelicUnitaryGroup E ι).inv_mem hgh
 
-/-- Equality of lattices is equality of the left cosets `g K₀ = h K₀` of the standard integral
+/-- Equality of lattices is equality of the left cosets $`g K_0 = h K_0` of the standard integral
 subgroup. -/
 theorem finiteLattice_eq_iff (g h : finiteAdelicUnitaryGroup E ι) :
     V.finiteLattice g = V.finiteLattice h ↔ g⁻¹ * h ∈ integralAdelicUnitaryGroup E ι := by
@@ -320,8 +334,8 @@ theorem isIntegral_star_dotProduct_gram_mulVec {y y' : ι → E} (hy : y ∈ V.l
   obtain ⟨a, ha⟩ := h
   exact ha ▸ a.isIntegral_coe
 
-/-- **The point lattices are compact**: the lattice of `g` is the image of the compact set `Ôⁿ`
-under the moved frame `x_f g`. -/
+/-- *The point lattices are compact*: the lattice of {lean}`g` is the image of the compact set
+$`\hat{O}^n` under the moved frame $`x_f g`. -/
 theorem isCompact_finiteLattice (g : finiteAdelicUnitaryGroup E ι) :
     IsCompact (V.finiteLattice g : Set (ι → 𝔸ᶠ[E])) := by
   have hO : IsCompact (Set.univ.pi fun _ : ι ↦
@@ -391,9 +405,10 @@ theorem gramDual_lattice : V.gramDual V.lattice = V.lattice := by
     rw [V.gramForm_apply, RingHom.mem_range, ← IsIntegralClosure.isIntegral_iff (A := 𝓞 E) (R := ℤ)]
     exact V.isIntegral_star_dotProduct_gram_mulVec hy hx
 
-/-- **Rational isometries move the point lattices.** For `γ ∈ U(J)(E⁺)`, read diagonally over
-`𝔸_f`, multiplication by `γ` carries the lattice of `g` onto the lattice of `x_f⁻¹ γ x_f g`, the
-product of the finite component of the rational embedding of `γ` with `g`. -/
+/-- *Rational isometries move the point lattices.* For $`\gamma \in U(J)(E^+)`, read diagonally over
+$`\mathbb{A}_f`, multiplication by {lean}`γ` carries the lattice of {lean}`g` onto the lattice of
+$`x_f^{-1} \gamma x_f g`, the product of the finite component of the rational embedding of {lean}`γ`
+with {lean}`g`. -/
 theorem mulVec_mem_finiteLattice_rationalEmbedding_mul_iff (γ : unitaryGroupOf V.gram)
     (g : finiteAdelicUnitaryGroup E ι) (z : ι → 𝔸ᶠ[E]) :
     (↑(GeneralLinearGroup.map (algebraMap E 𝔸ᶠ[E]) (γ : GL ι E)) : Matrix ι ι 𝔸ᶠ[E]) *ᵥ z ∈
@@ -414,9 +429,10 @@ theorem mulVec_mem_finiteLattice_rationalEmbedding_mul_iff (γ : unitaryGroupOf 
 
 /-! ### The lattice is a full lattice -/
 
-/-- **The lattice of a space lies between `m 𝓞_Eⁿ` and `m⁻¹ 𝓞_Eⁿ`** for some positive integer
-`m`: multiplication by `m` carries the vectors with coordinates in `𝓞_E` into `Λ_V`, and `Λ_V`
-into the vectors with coordinates in `𝓞_E`. -/
+/-- *The lattice of a space lies between $`m \mathcal{O}_E^n` and $`m^{-1} \mathcal{O}_E^n`* for
+some positive integer $`m`: multiplication by $`m` carries the vectors with coordinates in
+$`\mathcal{O}_E` into $`\Lambda_V`, and $`\Lambda_V` into the vectors with coordinates in
+$`\mathcal{O}_E`. -/
 theorem exists_nsmul_mem_lattice_and_nsmul_mem_range :
     ∃ m : ℕ, m ≠ 0 ∧
       (∀ y : ι → E, (∀ i, y i ∈ (algebraMap (𝓞 E) E).range) → m • y ∈ V.lattice) ∧
@@ -453,8 +469,8 @@ theorem exists_nsmul_mem_lattice_and_nsmul_mem_range :
     exact hmul _ (fun i j ↦ hma (Sum.inl (i, j))) _ (V.mem_lattice_iff.1 hy) i
 
 open scoped Pointwise in
-/-- **The lattice of a space is a full lattice**: `Λ_V` is a finitely generated `ℤ`-submodule of
-`E^n` spanning it over `ℚ`. -/
+/-- *The lattice of a space is a full lattice*: $`\Lambda_V` is a finitely generated
+$`\mathbb{Z}`-submodule of $`E^n` spanning it over $`\mathbb{Q}`. -/
 instance instIsFullLatticeLattice : (V.lattice.restrictScalars ℤ).IsFullLattice ℚ := by
   -- `𝓞_Eⁿ`, a full lattice as the coordinatewise span of an integral basis
   let Λ₀ : Submodule ℤ (ι → E) :=

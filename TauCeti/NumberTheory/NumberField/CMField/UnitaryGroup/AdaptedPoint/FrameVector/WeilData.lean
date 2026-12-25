@@ -7,37 +7,51 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdaptedPoint.FrameVector.Basic
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RealCoordinates.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite frame vectors and Weil data
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` over `V₀` along `p`, `g` a point
-of the adelic unitary group `G(s)`, `t ∈ GL_p(𝔸)`, and `F_f(a, w, b) = g⁻¹ x⁻¹(l (t⁻¹)* a + k t b +
-ι x₀ w)` the finite frame vectors (`TauCeti.IsotropicSplitting.finFrameVector`). For Weil data `W`
-of `E`, this file computes the finite coordinate insertion `finVec` (`TauCeti.WeilData.finVec`) and
-the semicharacter (`TauCeti.WeilData.semichar`) of a finite frame vector in terms of its parts.
-These are the two facts through which the finite Heisenberg operators `ϱ_f(F_f(a, w, b))` are
-expressed in the frames.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` over $`V_0` along $`p`, $`g` a
+point of the adelic unitary group $`G(s)`, $`t \in \operatorname{GL}_p(\mathbb{A})`, and
+$`F_f(a, w, b) = g^{-1} x^{-1}(l (t^{-1})^{*} a + k t b + \iota x_0 w)` the finite frame vectors
+({name}`TauCeti.IsotropicSplitting.finFrameVector`). For Weil data $`W` of $`E`, this file computes
+the finite coordinate insertion {name (full := TauCeti.WeilData.finVec)}`finVec`
+({name}`TauCeti.WeilData.finVec`) and the semicharacter ({name}`TauCeti.WeilData.semichar`) of a
+finite frame vector in terms of its parts. These are the two facts through which the finite
+Heisenberg operators $`\varrho_f(F_f(a, w, b))` are expressed in the frames.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.finVec_finFrameVector`:
-  `finVec(F_f(a, w, b)) = F(finVec a, finVec b, finVec w)` for the adelic frames `F`.
-* `TauCeti.IsotropicSplitting.semichar_finFrameVector`: `semi(F_f(a, w, b)) = semi(w)` when
-  `a* b + b* a = 0`.
-* `TauCeti.IsotropicSplitting.IsAdapted.realVec_eq_adelicMulVec_adelicFramesAt`: for `g` adapted
-  to `t`, a real vector `y` is `F` applied to the real vectors of its frame coordinates
-  `Φ(F_l)ᴴ y`, `Φ(F_k)ᴴ y`, `Φ(F_ι)ᴴ y`.
+* {forward}`TauCeti.IsotropicSplitting.finVec_finFrameVector`:
+  $`\operatorname{finVec}(F_f(a, w, b)) = F(\operatorname{finVec}(a), \operatorname{finVec}(b), \operatorname{finVec}(w))`
+  for the adelic frames $`F`.
+* {forward}`TauCeti.IsotropicSplitting.semichar_finFrameVector`:
+  $`\operatorname{semi}(F_f(a, w, b)) = \operatorname{semi}(w)` when
+  {forward_lean}`a* b + b* a = 0`.
+* {forward}`TauCeti.IsotropicSplitting.IsAdapted.realVec_eq_adelicMulVec_adelicFramesAt`: for $`g`
+  adapted to $`t`, a real vector $`y` is $`F` applied to the real vectors of its frame coordinates
+  $`\Phi(F_l)^{\mathsf{H}} y`, $`\Phi(F_k)^{\mathsf{H}} y`, $`\Phi(F_{\iota})^{\mathsf{H}} y`.
 
 ## References
 
-Ported from steps of the proofs of `New.Space.Splitting.IsMixedLaw.apply_omega_rho_finFrameVector`
-(the finite vector) and `New.Space.Splitting.IsAdapted.omega_projOn_of_isMixedLaw` (the
-semicharacter) in `src/Lib/Weil/MixedModel/ZeroTerm.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). The frame coordinates of a real vector are a
-step of the proof of `New.Space.Splitting.IsAdapted.exists_apply_zero_omega_integrated_eq` in
-`src/Lib/Weil/MixedModel/RealTheta.lean` at the same commit.
+Ported from steps of the proofs of
+[New.Space.Splitting.IsMixedLaw.apply\_omega\_rho\_finFrameVector][ZeroTerm-435] (the finite vector)
+and [New.Space.Splitting.IsAdapted.omega\_projOn\_of\_isMixedLaw][ZeroTerm-474] (the semicharacter)
+in [src/Lib/Weil/MixedModel/ZeroTerm.lean][ZeroTerm] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The frame coordinates of a real vector are a step of the proof
+of the source's lemma on the integrated Weil operator at zero for adapted points in
+[src/Lib/Weil/MixedModel/RealTheta.lean][RealTheta] at the same commit.
+
+[ZeroTerm]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ZeroTerm.lean
+[ZeroTerm-435]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ZeroTerm.lean#L435
+[ZeroTerm-474]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ZeroTerm.lean#L474
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[RealTheta]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/RealTheta.lean
 -/
 
 public section
@@ -57,8 +71,10 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} [
   (g : adelicUnitaryGroup E s) (t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E])
   {Φ : CMType E} (W : WeilData Φ)
 
-/-- The finite vector of a finite frame vector is the adelic frames applied to the finite vectors
-of its parts: `finVec(F_f(a, w, b)) = F(finVec a, finVec b, finVec w)`. -/
+/-- The finite vector of a finite frame vector is the adelic frames applied to the finite vectors of
+its parts:
+$`\operatorname{finVec}(F_f(a, w, b)) = F(\operatorname{finVec}(a), \operatorname{finVec}(b), \operatorname{finVec}(w))`.
+-/
 @[simp]
 theorem finVec_finFrameVector (a : p → 𝔸ᶠ[E]) (w : n₀ → 𝔸ᶠ[E]) (b : p → 𝔸ᶠ[E]) :
     W.finVec (D.finFrameVector g t a w b) = (D.adelicFramesAt g t).adelicMulVec
@@ -71,8 +87,8 @@ theorem finVec_finFrameVector (a : p → 𝔸ᶠ[E]) (w : n₀ → 𝔸ᶠ[E]) (
   ext ((i | i) | i) <;> simp only [Pi.smul_apply, Sum.elim_inl, Sum.elim_inr, Units.smul_def]
 
 variable {D g t} in
-/-- The semicharacter of a finite frame vector `F_f(a, w, b)` with `a* b + b* a = 0` is that of its
-part `w` along the core. -/
+/-- The semicharacter of a finite frame vector $`F_f(a, w, b)` with {lean}`a* b + b* a = 0` is that
+of its part {lean}`w` along the core. -/
 theorem semichar_finFrameVector {a : p → 𝔸ᶠ[E]} (w : n₀ → 𝔸ᶠ[E]) {b : p → 𝔸ᶠ[E]}
     (h : star a ⬝ᵥ b + star b ⬝ᵥ a = 0) :
     W.semichar (D.finFrameVector g t a w b) = W.semichar w := by
@@ -82,9 +98,10 @@ theorem semichar_finFrameVector {a : p → 𝔸ᶠ[E]} (w : n₀ → 𝔸ᶠ[E])
   rw [semichar_apply, semichar_apply, h_dot]
 
 variable {D g t} in
-/-- **Frame coordinates of a real vector.** For `g` adapted to `t`, let `F` be the frames of `D`
-seen from `g` and scaled by `t`, with blocks `F_l`, `F_k`, `F_ι`. A real vector `y` is `F` applied
-to the real vectors of its frame coordinates `Φ(F_l)ᴴ y`, `Φ(F_k)ᴴ y` and `Φ(F_ι)ᴴ y`. -/
+/-- *Frame coordinates of a real vector.* For {lean}`g` adapted to {lean}`t`, let $`F` be the frames
+of {lean}`D` seen from {lean}`g` and scaled by {lean}`t`, with blocks $`F_l`, $`F_k`, $`F_{\iota}`.
+A real vector {lean}`y` is $`F` applied to the real vectors of its frame coordinates
+$`\Phi(F_l)^{\mathsf{H}} y`, $`\Phi(F_k)^{\mathsf{H}} y` and $`\Phi(F_{\iota})^{\mathsf{H}} y`. -/
 theorem IsAdapted.realVec_eq_adelicMulVec_adelicFramesAt (hg : D.IsAdapted g t)
     [DecidableEq (InfinitePlace E)] (y : InfinitePlace E × n → ℂ) :
     W.realVec y = (D.adelicFramesAt g t).adelicMulVec

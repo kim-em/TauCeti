@@ -11,6 +11,8 @@ import TauCeti.RepresentationTheory.Intertwining.Transport
 import TauCeti.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.WeightSpace
 
+set_option doc.verso true
+
 /-!
 # The residue group action at principal level
 
@@ -23,12 +25,19 @@ the residue group are exactly the vectors fixed by the corresponding inverse-ima
 
 ## Attribution
 
-For the action by integral lifts and its independence of the lift, see `New.levelRep` and
-`New.apply_liftResidue_eq` in `grh/src/Lib/Adelic/Unitary/CongruenceLevels.lean` and their
-application `New.Data.principalRep` in `grh/src/New/UpperBound/Objects/Rows.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead102f663d5c7a407964a13dc0cf9d977207`.
-We specialize Tau Ceti's `Representation.quotientToKerInvariants` and transport the action
-from the trivial-character weight space to Mathlib's `Representation.invariants`.
+For the action by integral lifts and its independence of the lift, see the source's level
+representation New.levelRep and the source's lift-independence lemma New.apply_liftResidue_eq in
+[grh/src/Lib/Adelic/Unitary/CongruenceLevels.lean][CongruenceLevels] and their application the
+source's principal representation New.Data.principalRep in
+[grh/src/New/UpperBound/Objects/Rows.lean][Rows] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]. We specialize Tau Ceti's
+{name}`Representation.quotientToKerInvariants` and transport the action from the trivial-character
+weight space to Mathlib's {name}`Representation.invariants`.
+
+[CongruenceLevels]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Unitary/CongruenceLevels.lean
+[Rows]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Rows.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -53,7 +62,8 @@ noncomputable def residueLevelRepresentation (hsurj : Function.Surjective (resid
 
 variable (hsurj : Function.Surjective (residuePi E ι w))
 
-/-- Acting by the reduction of `g` is the same as acting by `g` on the underlying vector. -/
+/-- Acting by the reduction of {lean}`g` is the same as acting by {lean}`g` on the underlying
+vector. -/
 @[simp]
 theorem coe_residueLevelRepresentation_apply_residuePi (g : integralAdelicUnitaryGroup E ι)
     (v : invariants (ρ.comp (residueLevel E ι w ⊥).subtype)) :

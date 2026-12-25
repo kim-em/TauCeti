@@ -9,21 +9,25 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FiniteVacuum
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RealCoordinates
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.AddChar.Torsion
 
+set_option doc.verso true
+
 /-!
 # Integrality at finite points under Heisenberg translations
 
-Evaluating a theta function of a translated vector at a finite point gives the value at
-another finite point times a finite adelic phase. The phase and the semicharacter used to
-sign a translation are roots of unity, so both drop out under a valuation of `ℂ`, as do the
-values of the self-dual character, of the finite datum and of the scalar relating `ϱ_f(x) ϱ_f(y)`
-to `ϱ_f(x + y)`. Finite sums
-of signed translates therefore preserve integrality of all finite-point theta values. The
-argument only needs the Heisenberg product law and linearity of the theta functional.
+Evaluating a theta function of a translated vector at a finite point gives the value at another
+finite point times a finite adelic phase. The phase and the semicharacter used to sign a translation
+are roots of unity, so both drop out under a valuation of $`\mathbb{C}`, as do the values of the
+self-dual character, of the finite datum and of the scalar relating $`\varrho_f(x) \varrho_f(y)` to
+$`\varrho_f(x + y)`. Finite sums of signed translates therefore preserve integrality of all
+finite-point theta values. The argument only needs the Heisenberg product law and linearity of the
+theta functional.
 
-This is the integrality argument of `New.Space.norm_mul_vacElem_le_one_of_eq_sum` in
-`Lib/Weil/Construction/FourierInversion.lean` of [lsernau/grh-lean][short-proof].
+This is the integrality argument of the source's norm bound lemma for the vacuum element in
+[Lib/Weil/Construction/FourierInversion.lean][FourierInversion] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/FourierInversion.lean
+
+[FourierInversion]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/FourierInversion.lean
 -/
 
 public section
@@ -37,7 +41,7 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E}
   (W : WeilData Φ) {n : Type*} [Fintype n]
   {Γ₀ : Type*} [LinearOrderedCommMonoidWithZero Γ₀] (v : Valuation ℂ Γ₀)
 
-/-- The values of the self-dual character `ψ₀` are units for every valuation. -/
+/-- The values of the self-dual character $`\psi_0` are units for every valuation. -/
 @[simp↓] theorem valuation_selfDualAddChar (z : 𝔸ᶠ[E]) : v (W.selfDualAddChar z : ℂ) = 1 := by
   rw [selfDualAddChar_apply, v.map_finiteAdeleAddChar]
 
@@ -52,12 +56,14 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E}
 
 variable [DecidableEq n] {s : n → ℤˣ}
 
-/-- The values of the finite datum `β_f` are units for every valuation. -/
+/-- The values of the finite datum $`\beta_f` are units for every valuation. -/
 @[simp↓] theorem valuation_finiteDatum (x y : n → 𝔸ᶠ[E]) : v (W.finiteDatum n x y) = 1 := by
   rw [finiteDatum_apply, valuation_selfDualAddChar]
 
-/-- The scalar `(semi(x) semi(y) / semi(x + y)) β_f(x, y)` relating `ϱ_f(x) ϱ_f(y)` and
-`ϱ_f(x + y)` on the space of data is a unit for every valuation. -/
+/-- The scalar
+$`(\operatorname{semi}(x) \operatorname{semi}(y) / \operatorname{semi}(x + y)) \beta_f(x, y)`
+relating $`\varrho_f(x) \varrho_f(y)` and $`\varrho_f(x + y)` on the space of data is a unit for
+every valuation. -/
 theorem valuation_finHeisenbergOp_scalar (x y : n → 𝔸ᶠ[E]) :
     v ((W.semichar x * W.semichar y / W.semichar (x + y) : Circle) * W.finiteDatum n x y : ℂ) =
       1 := by
@@ -75,9 +81,10 @@ variable {M : Type*} [NormedAddCommGroup M] [NormedSpace ℂ M]
   (ρ : (adelicHeisenbergDatum n (W.j / 2) W.half_j_mem_skewAdjoint s).Representation M)
   (θ : M →ₗ[ℂ] ℂ)
 
-/-- The valuation of the theta value of a finite translate at `x` is the valuation of the
-original theta value at `x + a`. This uses theta values `θ (ρ (finVec x) f)`, rather than the
-underlying function values of a reproducing-model vector. -/
+/-- The valuation of the theta value of a finite translate at {lean}`x` is the valuation of the
+original theta value at $`x + a`. This uses theta values
+$`\theta(\rho(\operatorname{finVec}(x), f))`, rather than the underlying function values of a
+reproducing-model vector. -/
 @[simp↓] theorem valuation_apply_finVec_apply_finVec (f : M) (x a : n → 𝔸ᶠ[E]) :
     v (θ (ρ (W.finVec x) (ρ (W.finVec a) f))) = v (θ (ρ (W.finVec (x + a)) f)) := by
   rw [ρ.apply_apply, ← W.finVec_add, map_smul]

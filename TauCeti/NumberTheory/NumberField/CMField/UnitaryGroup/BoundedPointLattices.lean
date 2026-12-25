@@ -9,49 +9,58 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PointLattice
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Support
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.Topology.Algebra.Module.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point lattices cut by a subspace, under two-sided bounds
 
-Let `V = (J, x)` be a hermitian space with an adelic frame over a CM field `E`, and for a point
-`g ∈ G_f` let `Λ_g = (x_f g) Ôⁿ` be its lattice (`TauCeti.FramedHermitianSpace.finiteLattice`).
-Fix a submodule `W` of `𝔸_fⁿ` over the finite adeles. For a graded space, `W` is the orthogonal
-`X^⊥` of the part `X`, and `Λ_g ∩ W` is the intersection lattice `Λ⁻_g` that enters the unfolding
-of Bessel periods. For `a, b ∈ 𝔸_f`, say that `g` *satisfies the bounds* if
-`a (Λ_1 ∩ W) ⊆ Λ_g ∩ W` and `b (Λ_g ∩ W) ⊆ Λ_1 ∩ W`; typically `a = (star q)ᵏ` and `b = qᵏ` for a
-unit `q` of `𝔸_f`.
+Let $`V = (J, x)` be a hermitian space with an adelic frame over a CM field $`E`, and for a point
+$`g \in G_f` let $`\Lambda_g = (x_f g) \hat{O}^n` be its lattice
+({name}`TauCeti.FramedHermitianSpace.finiteLattice`). Fix a submodule $`W` of $`\mathbb{A}_f^n` over
+the finite adeles. For a graded space, $`W` is the orthogonal $`X^\perp` of the part $`X`, and
+$`\Lambda_g \cap W` is the intersection lattice $`\Lambda^-_g` that enters the unfolding of Bessel
+periods. For $`a, b \in \mathbb{A}_f`, say that $`g` _satisfies the bounds_ if
+$`a (\Lambda_1 \cap W) \subseteq \Lambda_g \cap W` and
+$`b (\Lambda_g \cap W) \subseteq \Lambda_1 \cap W`; typically $`a = (\operatorname{star} q)^k` and
+$`b = q^k` for a unit $`q` of $`\mathbb{A}_f`.
 
-* For units `a, b`, only finitely many lattices `Λ_g ∩ W` satisfy the bounds
-  (`TauCeti.FramedHermitianSpace.finite_image_finiteLattice_inf`). More generally, finitely many
-  submodules `L ⊆ W` over `Ô` satisfy `a (Λ_g ∩ W) ⊆ L` and `b L ⊆ Λ_g`
-  (`TauCeti.FramedHermitianSpace.finite_setOf_le_finiteLattice_inf`): they lie in the compact set
-  `b⁻¹ Λ_g` and contain `a Λ_g ∩ W`, the intersection of the open submodule `a Λ_g` with `W`,
-  and only finitely many submodules do
-  (`Submodule.finite_setOf_inf_le_le_subset`).
-* Lattice membership is local: for the indicator `e_T` of any set `T` of finite places,
-  `y ∈ Λ_g` exactly when `e_T y ∈ Λ_g` and `e_{Tᶜ} y ∈ Λ_g`, as for every submodule over `Ô`:
-  `IsDedekindDomain.FiniteAdeleRing.mem_iff_indicatorOne_smul_mem_and_indicatorOne_compl_smul_mem`.
-  For `T` stable under conjugation, let `g_T` be the cut of `g` along `T`
-  (`TauCeti.finiteAdelicUnitaryGroup.cut`), with the components of `g` at `T` and `1` elsewhere.
-  Then `e_T y ∈ Λ_{g_T}` if and only if `e_T y ∈ Λ_g`, and `e_{Tᶜ} y ∈ Λ_{g_T}` if and only if
-  `e_{Tᶜ} y ∈ Λ_1`.
-* Consequently, if `g` satisfies the bounds and `a`, `b` are invertible with integral inverses at
-  every place outside `T`, then `Λ_{g_T} ∩ W = Λ_g ∩ W`
-  (`TauCeti.FramedHermitianSpace.finiteLattice_cut_inf_eq`): away from `T` the bounds force
-  `Λ_g ∩ W` to agree with `Λ_1 ∩ W`, so `Λ_g ∩ W` only depends on the components of `g` at `T`.
+* For units $`a, b`, only finitely many lattices $`\Lambda_g \cap W` satisfy the bounds
+  ({forward}`TauCeti.FramedHermitianSpace.finite_image_finiteLattice_inf`). More generally, finitely
+  many submodules $`L \subseteq W` over {forward_lean}`Ô` satisfy
+  $`a (\Lambda_g \cap W) \subseteq L` and $`b L \subseteq \Lambda_g`
+  ({forward}`TauCeti.FramedHermitianSpace.finite_setOf_le_finiteLattice_inf`): they lie in the
+  compact set $`b^{-1} \Lambda_g` and contain $`a \Lambda_g \cap W`, the intersection of the open
+  submodule $`a \Lambda_g` with $`W`, and only finitely many submodules do
+  ({name}`Submodule.finite_setOf_inf_le_le_subset`).
+* Lattice membership is local: for the indicator $`e_T` of any set $`T` of finite places,
+  $`y \in \Lambda_g` exactly when $`e_T y \in \Lambda_g` and $`e_{T^c} y \in \Lambda_g`, as for
+  every submodule over {forward_lean}`Ô`:
+  {name}`IsDedekindDomain.FiniteAdeleRing.mem_iff_indicatorOne_smul_mem_and_indicatorOne_compl_smul_mem`.
+  For $`T` stable under conjugation, let $`g_T` be the cut of $`g` along $`T`
+  ({name}`TauCeti.finiteAdelicUnitaryGroup.cut`), with the components of $`g` at $`T` and $`1`
+  elsewhere. Then $`e_T y \in \Lambda_{g_T}` if and only if $`e_T y \in \Lambda_g`, and
+  $`e_{T^c} y \in \Lambda_{g_T}` if and only if $`e_{T^c} y \in \Lambda_1`.
+* Consequently, if $`g` satisfies the bounds and $`a`, $`b` are invertible with integral inverses at
+  every place outside $`T`, then $`\Lambda_{g_T} \cap W = \Lambda_g \cap W`
+  ({forward}`TauCeti.FramedHermitianSpace.finiteLattice_cut_inf_eq`): away from $`T` the bounds
+  force $`\Lambda_g \cap W` to agree with $`\Lambda_1 \cap W`, so $`\Lambda_g \cap W` only depends
+  on the components of $`g` at $`T`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §81, for the finiteness of the lattices between
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §81, for the finiteness of the lattices between
   two lattices and the local determination of a lattice.
 
-The statements are those of `New.Grading.finite_image_latticeMinus`,
-`New.Space.mem_lattice_iff_idem_smul` and `New.Grading.HasLatticeBounds.latticeMinus_componentOn`
-in `src/Lib/Weil/Periods/LatticeBounds.lean` of grh-lean (L. Alpöge and L. Sernau,
-https://github.com/lsernau/grh-lean, Apache 2.0), stated here for an arbitrary submodule `W` and
-arbitrary scalars `a`, `b`, and with the cut of `g` along `T` in place of its component on `T`.
-The finiteness follows the proof plan there: compactness of `b⁻¹ Λ_g`, discreteness of the
-quotient by `a Λ_g` and the modular law.
+The statements are those of the source's finiteness lemma for the lattices under the bounds, its
+lemma characterizing lattice membership through idempotent scalars and the source's lemma on the
+intersection lattice of a component under the lattice bounds in the file
+src/Lib/Weil/Periods/LatticeBounds.lean of grh-lean (L. Alpöge and L. Sernau,
+https://github.com/lsernau/grh-lean, Apache 2.0), stated here for an arbitrary submodule $`W` and
+arbitrary scalars $`a`, $`b`, and with the cut of $`g` along $`T` in place of its component on $`T`.
+The finiteness follows the proof plan there: compactness of $`b^{-1} \Lambda_g`, discreteness of the
+quotient by $`a \Lambda_g` and the modular law.
 -/
 
 public noncomputable section
@@ -67,9 +76,10 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
 /-! ### Finitely many lattices under the bounds -/
 
-/-- **Finitely many submodules under the bounds.** For units `a, b` of `𝔸_f`, a submodule `W` of
-`𝔸_fⁿ` over the finite adeles and a point `g`, only finitely many submodules `L ⊆ W` over `Ô`
-satisfy `a (Λ_g ∩ W) ⊆ L` and `b L ⊆ Λ_g`. -/
+/-- *Finitely many submodules under the bounds.* For units $`a, b` of $`\mathbb{A}_f`, a submodule
+{lean}`W` of $`\mathbb{A}_f^n` over the finite adeles and a point {lean}`g`, only finitely many
+submodules $`L \subseteq W` over {forward_lean}`Ô` satisfy $`a (\Lambda_g \cap W) \subseteq L` and
+$`b L \subseteq \Lambda_g`. -/
 theorem finite_setOf_le_finiteLattice_inf (W : Submodule 𝔸ᶠ[E] (ι → 𝔸ᶠ[E]))
     (g : finiteAdelicUnitaryGroup E ι) {a b : 𝔸ᶠ[E]} (ha : IsUnit a) (hb : IsUnit b) :
     {L : Submodule (FiniteAdeleRing.integralAdeles (𝓞 E) E) (ι → 𝔸ᶠ[E]) |
@@ -106,9 +116,11 @@ theorem finite_setOf_le_finiteLattice_inf (W : Submodule 𝔸ᶠ[E] (ι → 𝔸
     dsimp only
     rw [hFF', hinv]
 
-/-- **Finitely many lattices under the bounds.** For units `a, b` of `𝔸_f` and a submodule `W` of
-`𝔸_fⁿ` over the finite adeles, the points `g` with `a (Λ_1 ∩ W) ⊆ Λ_g ∩ W` and
-`b (Λ_g ∩ W) ⊆ Λ_1 ∩ W` give only finitely many lattices `Λ_g ∩ W`. -/
+/-- *Finitely many lattices under the bounds.* For units $`a, b` of $`\mathbb{A}_f` and a submodule
+{lean}`W` of $`\mathbb{A}_f^n` over the finite adeles, the points $`g` with
+$`a (\Lambda_1 \cap W) \subseteq \Lambda_g \cap W` and
+$`b (\Lambda_g \cap W) \subseteq \Lambda_1 \cap W` give only finitely many lattices
+$`\Lambda_g \cap W`. -/
 theorem finite_image_finiteLattice_inf (W : Submodule 𝔸ᶠ[E] (ι → 𝔸ᶠ[E])) {a b : 𝔸ᶠ[E]}
     (ha : IsUnit a) (hb : IsUnit b) :
     ((fun g ↦ V.finiteLattice g ⊓ W.restrictScalars _) ''
@@ -126,15 +138,16 @@ section Cut
 
 variable {T : Set (HeightOneSpectrum (𝓞 E))} (hT : conjPlace ⁻¹' T = T)
 
-/-- Coordinates of `c • y` in the frame `x_f h`: first the coordinates of `y` in `x_f`, scaled by
-`c`, then the action of `h⁻¹`. -/
+/-- Coordinates of $`c \cdot y` in the frame $`x_f h`: first the coordinates of {lean}`y` in $`x_f`,
+scaled by {lean}`c`, then the action of $`h^{-1}`. -/
 private theorem inv_frame_mul_mulVec_smul (h : GL ι 𝔸ᶠ[E]) (c : 𝔸ᶠ[E]) (y : ι → 𝔸ᶠ[E]) :
     (↑(V.frame.2 * h)⁻¹ : Matrix ι ι 𝔸ᶠ[E]) *ᵥ (c • y) =
       (↑h⁻¹ : Matrix ι ι 𝔸ᶠ[E]) *ᵥ (c • ((↑V.frame.2⁻¹ : Matrix ι ι 𝔸ᶠ[E]) *ᵥ y)) := by
   rw [_root_.mul_inv_rev, Units.val_mul, ← mulVec_mulVec, mulVec_smul]
 
-/-- The part `e_T y` of a vector at a set `T` of places stable under conjugation lies in the
-lattice of the cut `g_T` of `g` along `T` if and only if it lies in the lattice of `g`. -/
+/-- The part $`e_T y` of a vector at a set {lean}`T` of places stable under conjugation lies in the
+lattice of the cut $`g_T` of {lean}`g` along {lean}`T` if and only if it lies in the lattice of
+{lean}`g`. -/
 theorem indicatorOne_smul_mem_finiteLattice_cut_iff (g : finiteAdelicUnitaryGroup E ι)
     (y : ι → 𝔸ᶠ[E]) :
     FiniteAdeleRing.indicatorOne (K := E) T • y ∈
@@ -150,8 +163,9 @@ theorem indicatorOne_smul_mem_finiteLattice_cut_iff (g : finiteAdelicUnitaryGrou
       finiteAdelicUnitaryGroup.coe_cut, ← map_inv, he.val_cutGL_mulVec_smul]
   rw [mem_finiteLattice_iff, mem_finiteLattice_iff, hcoord]
 
-/-- The part `e_{Tᶜ} y` of a vector away from a set `T` of places stable under conjugation lies in
-the lattice of the cut `g_T` of `g` along `T` if and only if it lies in the lattice `Λ_1`. -/
+/-- The part $`e_{T^c} y` of a vector away from a set {lean}`T` of places stable under conjugation
+lies in the lattice of the cut $`g_T` of {lean}`g` along {lean}`T` if and only if it lies in the
+lattice $`\Lambda_1`. -/
 theorem indicatorOne_compl_smul_mem_finiteLattice_cut_iff (g : finiteAdelicUnitaryGroup E ι)
     (y : ι → 𝔸ᶠ[E]) :
     FiniteAdeleRing.indicatorOne (K := E) Tᶜ • y ∈
@@ -168,11 +182,13 @@ theorem indicatorOne_compl_smul_mem_finiteLattice_cut_iff (g : finiteAdelicUnita
       he.val_cutGL_mulVec_one_sub_smul, OneMemClass.coe_one, inv_one, Units.val_one, one_mulVec]
   rw [mem_finiteLattice_iff, mem_finiteLattice_iff, hcoord]
 
-/-- **The lattices under the bounds are determined by the components at `T`.** Let `T` be a set of
-finite places stable under conjugation, `W` a submodule of `𝔸_fⁿ` over the finite adeles and
-`a, b ∈ 𝔸_f` with `c a = e_{Tᶜ}` and `c' b = e_{Tᶜ}` for some `c, c' ∈ Ô`, that is, invertible
-with integral inverse at every place outside `T`. If `a (Λ_1 ∩ W) ⊆ Λ_g ∩ W` and
-`b (Λ_g ∩ W) ⊆ Λ_1 ∩ W`, then the cut `g_T` of `g` along `T` has `Λ_{g_T} ∩ W = Λ_g ∩ W`. -/
+/-- *The lattices under the bounds are determined by the components at {lean}`T`.* Let {lean}`T` be
+a set of finite places stable under conjugation, {lean}`W` a submodule of $`\mathbb{A}_f^n` over the
+finite adeles and $`a, b \in \mathbb{A}_f` with $`c a = e_{T^c}` and $`c' b = e_{T^c}` for some
+$`c, c' \in \hat{O}`, that is, invertible with integral inverse at every place outside {lean}`T`. If
+$`a (\Lambda_1 \cap W) \subseteq \Lambda_g \cap W` and
+$`b (\Lambda_g \cap W) \subseteq \Lambda_1 \cap W`, then the cut $`g_T` of {lean}`g` along {lean}`T`
+has $`\Lambda_{g_T} \cap W = \Lambda_g \cap W`. -/
 theorem finiteLattice_cut_inf_eq (W : Submodule 𝔸ᶠ[E] (ι → 𝔸ᶠ[E])) {a b : 𝔸ᶠ[E]}
     (ha : ∃ c ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E, c * a = FiniteAdeleRing.indicatorOne Tᶜ)
     (hb : ∃ c ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E, c * b = FiniteAdeleRing.indicatorOne Tᶜ)

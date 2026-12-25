@@ -13,84 +13,121 @@ import TauCeti.Algebra.Module.Lattice
 import TauCeti.GroupTheory.Coset.Basic
 import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Basic
 import TauCeti.NumberTheory.NumberField.CMField.ThetaLatticeIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier inversion for theta functions of a sublattice
 
-Let `E` be a CM field with CM type `Φ` and Weil data `W = (j, α, υ)`, and let `n` be a finite set.
-In `ThetaDictionary.lean`, `𝔞₀ⁿ = W.idealLattice n` is the lattice of rational vectors whose finite
-image `α⁻¹ γ` is integral; `𝔞₀ⁿ` is self-dual under the character pairing
-`ψ₀((α⁻¹ γ)* (α⁻¹ y))`, and for `δ ≠ 0` the two scaled lattices `star δ • 𝔞₀ⁿ` and `δ⁻¹ • 𝔞₀ⁿ` are
-mutual annihilators (`TauCeti.WeilData.mem_star_smul_idealLattice_iff`).
+Let $`E` be a CM field with CM type $`\Phi` and Weil data $`W = (j, \alpha, \upsilon)`, and let $`n`
+be a finite set. In the theta dictionary file, $`\mathfrak{a}_0^n` =
+{name}`TauCeti.WeilData.idealLattice` applied to $`W` and $`n` is the lattice of rational vectors
+whose finite image $`\alpha^{-1} \gamma` is integral; $`\mathfrak{a}_0^n` is self-dual under the
+character pairing $`\psi_0((\alpha^{-1} \gamma)^* (\alpha^{-1} y))`, and for $`\delta \ne 0` the two
+scaled lattices $`\operatorname{star}(\delta) \cdot \mathfrak{a}_0^n` and
+$`\delta^{-1} \cdot \mathfrak{a}_0^n` are mutual annihilators
+({name}`TauCeti.WeilData.mem_star_smul_idealLattice_iff`).
 
-Let `δ ∈ E` be integral at every finite place with `δ * star δ = N ∈ ℕ` and set
-`r = #(InfinitePlace E × n)`.
+Let $`\delta \in E` be integral at every finite place with
+$`\delta \cdot \operatorname{star}(\delta) = N \in \mathbb{N}` and set
+$`r = \#(\operatorname{InfinitePlace}(E) \times n)`.
 
-* **Sublattice inclusions and product of indices.** Multiplication by any finite-integral `δ` maps
-  `𝔞₀ⁿ` into itself, giving `star δ • 𝔞₀ⁿ ≤ 𝔞₀ⁿ ≤ δ⁻¹ • 𝔞₀ⁿ` (for `δ ≠ 0`). Multiplication by `δ`
-  carries `star δ • 𝔞₀ⁿ ≤ δ⁻¹ • 𝔞₀ⁿ` to `N • 𝔞₀ⁿ ≤ 𝔞₀ⁿ`, whose index is `N ^ (2 r)` because the
-  real image of `𝔞₀ⁿ` is a full lattice in `ℂ^{Φ × n}`.
-* **Character orthogonality and quotient orders.** For any finite systems of representatives `y` of
-  `δ⁻¹ 𝔞₀ⁿ / (δ⁻¹ 𝔞₀ⁿ ∩ 𝔞₀ⁿ)` and `γ` of `𝔞₀ⁿ / (𝔞₀ⁿ ∩ star δ • 𝔞₀ⁿ)`, character orthogonality of
-  `ψ₀` via `AddChar.sum_eq_ite_of_bijective_quotient` equates their cardinalities. Identifying
-  `𝔞₀ⁿ` with the Cartesian power of `toFractionalIdeal W.α` transports the fractional-ideal
-  quotient orders from `ThetaLatticeIndex.lean` to `[δ⁻¹ 𝔞₀ⁿ : 𝔞₀ⁿ] = N ^ r` (for `N ≠ 0`) and
-  `[𝔞₀ⁿ : star δ • 𝔞₀ⁿ] = N ^ r` (unconditionally under Mathlib's relative-index convention, `0`
-  for infinite quotients).
-* **Fourier inversion and theta expansion.** Averaging an entire function fixed by signed
-  translations along `𝔞₀ⁿ ∩ K` over representatives of `𝔞₀ⁿ / (𝔞₀ⁿ ∩ K)` produces a theta function
-  for `𝔞₀ⁿ`. Swapping the double sum over representatives `y` of `δ⁻¹ 𝔞₀ⁿ / (δ⁻¹ 𝔞₀ⁿ ∩ 𝔞₀ⁿ)` and
-  `γ` of `𝔞₀ⁿ / (𝔞₀ⁿ ∩ star δ • 𝔞₀ⁿ)` yields the Fourier inversion identity
-  `∑ i, T_{-y_i} (∑ j, S_{-γ_j} (T_{y_i} F)) = #Y • F`. Since `dim (W.thetaDatum n).thetaSpace = 1`,
-  each inner average is a scalar multiple `c_i • G` of any nonzero
-  `G ∈ (W.thetaDatum n).thetaSpace`, expressing `N ^ r • F` as `∑ i, c_i • T_{-y_i} G`.
+* *Sublattice inclusions and product of indices.* Multiplication by any finite-integral $`\delta`
+  maps $`\mathfrak{a}_0^n` into itself, giving
+  $`\operatorname{star}(\delta) \cdot \mathfrak{a}_0^n \le \mathfrak{a}_0^n \le \delta^{-1} \cdot \mathfrak{a}_0^n`
+  (for $`\delta \ne 0`). Multiplication by $`\delta` carries
+  $`\operatorname{star}(\delta) \cdot \mathfrak{a}_0^n \le \delta^{-1} \cdot \mathfrak{a}_0^n` to
+  $`N \cdot \mathfrak{a}_0^n \le \mathfrak{a}_0^n`, whose index is $`N^{2 r}` because the real image
+  of $`\mathfrak{a}_0^n` is a full lattice in $`\mathbb{C}^{\Phi \times n}`.
+* *Character orthogonality and quotient orders.* For any finite systems of representatives $`y` of
+  $`\delta^{-1} \mathfrak{a}_0^n / (\delta^{-1} \mathfrak{a}_0^n \cap \mathfrak{a}_0^n)` and
+  $`\gamma` of
+  $`\mathfrak{a}_0^n / (\mathfrak{a}_0^n \cap \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n)`,
+  character orthogonality of $`\psi_0` via {name}`AddChar.sum_eq_ite_of_bijective_quotient` equates
+  their cardinalities. Identifying $`\mathfrak{a}_0^n` with the Cartesian power of
+  $`\operatorname{toFractionalIdeal}(\alpha)` transports the fractional-ideal quotient orders from
+  {module}`TauCeti.NumberTheory.NumberField.CMField.ThetaLatticeIndex` to
+  $`[\delta^{-1} \mathfrak{a}_0^n : \mathfrak{a}_0^n] = N^r` (for $`N \ne 0`) and
+  $`[\mathfrak{a}_0^n : \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n] = N^r` (unconditionally
+  under Mathlib's relative-index convention, $`0` for infinite quotients).
+* *Fourier inversion and theta expansion.* Averaging an entire function fixed by signed translations
+  along $`\mathfrak{a}_0^n \cap K` over representatives of
+  $`\mathfrak{a}_0^n / (\mathfrak{a}_0^n \cap K)` produces a theta function for $`\mathfrak{a}_0^n`.
+  Swapping the double sum over representatives $`y` of
+  $`\delta^{-1} \mathfrak{a}_0^n / (\delta^{-1} \mathfrak{a}_0^n \cap \mathfrak{a}_0^n)` and
+  $`\gamma` of
+  $`\mathfrak{a}_0^n / (\mathfrak{a}_0^n \cap \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n)`
+  yields the Fourier inversion identity
+  $`\sum_i T_{-y_i}\left(\sum_j S_{-\gamma_j}(T_{y_i} F)\right) = \#Y \cdot F`. Since
+  $`\dim \operatorname{thetaSpace}(\operatorname{thetaDatum}(W, n)) = 1`, each inner average is a
+  scalar multiple $`c_i \cdot G` of any nonzero
+  $`G \in \operatorname{thetaSpace}(\operatorname{thetaDatum}(W, n))`, expressing $`N^r \cdot F` as
+  $`\sum_i c_i \cdot T_{-y_i} G`.
 
 ## Main results
 
-* `TauCeti.WeilData.selfDualAddCharFinImage`: the additive character
-  `v ↦ ψ₀((α⁻¹ x)* (α⁻¹ v))` on `Eⁿ`.
-* `TauCeti.WeilData.smul_idealLattice_le`, `TauCeti.WeilData.star_smul_idealLattice_le`,
-  `TauCeti.WeilData.idealLattice_le_inv_smul_idealLattice`: `δ • 𝔞₀ⁿ ≤ 𝔞₀ⁿ`, `star δ • 𝔞₀ⁿ ≤ 𝔞₀ⁿ`,
-  and (for `δ ≠ 0`) `𝔞₀ⁿ ≤ δ⁻¹ • 𝔞₀ⁿ`.
-* `TauCeti.WeilData.relIndex_map_nsmul_idealLattice`: `[𝔞₀ⁿ : N • 𝔞₀ⁿ] = N ^ (2 r)`.
-* `TauCeti.WeilData.relIndex_star_smul_mul_relIndex_idealLattice_inv_smul`:
-  `[𝔞₀ⁿ : star δ • 𝔞₀ⁿ] * [δ⁻¹ 𝔞₀ⁿ : 𝔞₀ⁿ] = N ^ (2 r)`.
-* `TauCeti.WeilData.sum_selfDualAddChar_inv_smul`,
-  `TauCeti.WeilData.sum_selfDualAddChar_star_smul`: character orthogonality on the dual quotients.
-* `TauCeti.WeilData.card_eq_card_of_bijective_quotient_idealLattice`: finite systems of
-  representatives of `δ⁻¹ 𝔞₀ⁿ / (δ⁻¹ 𝔞₀ⁿ ∩ 𝔞₀ⁿ)` and `𝔞₀ⁿ / (𝔞₀ⁿ ∩ star δ • 𝔞₀ⁿ)` have the same
-  cardinality.
-* `TauCeti.WeilData.relIndex_idealLattice_inv_smul`,
-  `TauCeti.WeilData.relIndex_star_smul_idealLattice`,
-  `TauCeti.WeilData.exists_fin_bijective_quotient_idealLattice`: for `N ≠ 0`, both quotients have
-  order `N ^ r` and admit bijective systems of representatives indexed by `Fin (N ^ r)`, and
-  `[𝔞₀ⁿ : star δ • 𝔞₀ⁿ] = N ^ r` holds unconditionally under the relative-index convention.
-* `TauCeti.WeilData.sum_semichar_smul_twistedTranslate_mem_thetaSpace`: averaging a `K`-invariant
-  entire function over `𝔞₀ⁿ / (𝔞₀ⁿ ∩ K)` lies in `(W.thetaDatum n).thetaSpace`.
-* `TauCeti.WeilData.sum_twistedTranslate_neg_sum_semichar_smul_twistedTranslate`: Fourier inversion
-  identity `∑ i, T_{-y_i} (∑ j, S_{-γ_j} (T_{y_i} F)) = #Y • F`.
-* `TauCeti.WeilData.exists_smul_eq_sum_semichar_smul_twistedTranslate`: for any nonzero
-  `G ∈ (W.thetaDatum n).thetaSpace`, any `star δ • 𝔞₀ⁿ`-invariant entire function `F` satisfies
-  `c_i • G = ∑ j, S_{-γ_j} (T_{y_i} F)` and `∑ i, c_i • T_{-y_i} G = N ^ r • F`.
+* {forward}`TauCeti.WeilData.selfDualAddCharFinImage`: the additive character
+  $`v \mapsto \psi_0((\alpha^{-1} x)^* (\alpha^{-1} v))` on $`E^n`.
+* {forward}`TauCeti.WeilData.smul_idealLattice_le`,
+  {forward}`TauCeti.WeilData.star_smul_idealLattice_le`,
+  {forward}`TauCeti.WeilData.idealLattice_le_inv_smul_idealLattice`:
+  $`\delta \cdot \mathfrak{a}_0^n \le \mathfrak{a}_0^n`,
+  $`\operatorname{star}(\delta) \cdot \mathfrak{a}_0^n \le \mathfrak{a}_0^n`, and (for
+  $`\delta \ne 0`) $`\mathfrak{a}_0^n \le \delta^{-1} \cdot \mathfrak{a}_0^n`.
+* {forward}`TauCeti.WeilData.relIndex_map_nsmul_idealLattice`:
+  $`[\mathfrak{a}_0^n : N \cdot \mathfrak{a}_0^n] = N^{2 r}`.
+* {forward}`TauCeti.WeilData.relIndex_star_smul_mul_relIndex_idealLattice_inv_smul`:
+  $`[\mathfrak{a}_0^n : \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n] \cdot [\delta^{-1}(\mathfrak{a}_0^n) : \mathfrak{a}_0^n] = N^{2 r}`.
+* {forward}`TauCeti.WeilData.sum_selfDualAddChar_inv_smul`,
+  {forward}`TauCeti.WeilData.sum_selfDualAddChar_star_smul`: character orthogonality on the dual
+  quotients.
+* {forward}`TauCeti.WeilData.card_eq_card_of_bijective_quotient_idealLattice`: finite systems of
+  representatives of
+  $`\delta^{-1} \mathfrak{a}_0^n / (\delta^{-1} \mathfrak{a}_0^n \cap \mathfrak{a}_0^n)` and
+  $`\mathfrak{a}_0^n / (\mathfrak{a}_0^n \cap \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n)`
+  have the same cardinality.
+* {forward}`TauCeti.WeilData.relIndex_idealLattice_inv_smul`,
+  {forward}`TauCeti.WeilData.relIndex_star_smul_idealLattice`,
+  {forward}`TauCeti.WeilData.exists_fin_bijective_quotient_idealLattice`: for $`N \ne 0`, both
+  quotients have order $`N^r` and admit bijective systems of representatives indexed by
+  {forward_lean}`Fin (N ^ r)`, and
+  $`[\mathfrak{a}_0^n : \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n] = N^r` holds
+  unconditionally under the relative-index convention.
+* {forward}`TauCeti.WeilData.sum_semichar_smul_twistedTranslate_mem_thetaSpace`: averaging a
+  $`K`-invariant entire function over $`\mathfrak{a}_0^n / (\mathfrak{a}_0^n \cap K)` lies in
+  $`\operatorname{thetaSpace}(\operatorname{thetaDatum}(W, n))`.
+* {forward}`TauCeti.WeilData.sum_twistedTranslate_neg_sum_semichar_smul_twistedTranslate`: Fourier
+  inversion identity $`\sum_i T_{-y_i}\left(\sum_j S_{-\gamma_j}(T_{y_i} F)\right) = \#Y \cdot F`.
+* {forward}`TauCeti.WeilData.exists_smul_eq_sum_semichar_smul_twistedTranslate`: for any nonzero
+  $`G \in \operatorname{thetaSpace}(\operatorname{thetaDatum}(W, n))`, any
+  $`\operatorname{star}(\delta) \cdot \mathfrak{a}_0^n`-invariant entire function $`F` satisfies
+  $`c_i \cdot G = \sum_j S_{-\gamma_j}(T_{y_i} F)` and $`\sum_i c_i \cdot T_{-y_i} G = N^r \cdot F`.
 
 ## Provenance
 
-Adapted from `New.star_smul_idealLattice_le`, `New.idealLattice_le_inv_smul`,
-`New.relIndex_map_nsmul_idealLattice`, `New.relIndex_mul_relIndex_idealLattice`,
-`New.sum_ratPhase_inv_smul`, `New.sum_ratPhase_star_smul`,
-`New.card_representatives_inv_smul_eq_card_star_smul`, `New.card_representatives_idealLattice`,
-`New.IsThetaFunction.sum_ratShift_sum_signedShift`, `New.Space.exists_smul_entireTheta_vacElem_eq`,
-and `New.Space.fourier_inversion` in `grh/src/Lib/Weil/Construction/FourierInversion.lean` of
-grh-lean (https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC). Systems of representatives are phrased directly as
-bijections onto `QuotientAddGroup`, character orthogonality reuses
-`AddChar.sum_eq_ite_of_bijective_quotient`, and the Fourier expansion holds for any nonzero
-`G ∈ (W.thetaDatum n).thetaSpace`.
+Adapted from the source's lemma on the inclusion of the star-scaled lattice, the source's lemma on
+the inclusion into the inverse-scaled lattice, the source's lemma on the index of the N-scaled
+lattice, the source's lemma on the product of relative indices, the source's phase-sum lemma over
+the inverse-scaled quotient, the source's phase-sum lemma over the star-scaled quotient, the
+source's lemma equating the two numbers of representatives, the source's lemma on the number of
+representatives, the source's double-sum lemma for theta functions, the source's theta-expansion
+lemma for spaces, and the source's Fourier inversion theorem in
+[grh/src/Lib/Weil/Construction/FourierInversion.lean][FourierInversion] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). Systems of representatives are phrased directly as bijections onto quotient groups (via
+{name}`QuotientAddGroup.mk`), character orthogonality reuses
+{name}`AddChar.sum_eq_ite_of_bijective_quotient`, and the Fourier expansion holds for any nonzero
+$`G \in \operatorname{thetaSpace}(\operatorname{thetaDatum}(W, n))`.
 
 ## References
 
-* D. Mumford, *Tata Lectures on Theta I*, Progress in Mathematics 28, Birkhäuser, 1983.
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
+* D. Mumford, _Tata Lectures on Theta I_, Progress in Mathematics 28, Birkhäuser, 1983.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
+
+[FourierInversion]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/FourierInversion.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -106,7 +143,8 @@ namespace TauCeti.WeilData
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W : WeilData Φ)
   {n : Type*} [Fintype n]
 
-/-- For `x ∈ Eⁿ`, the additive character `v ↦ ψ₀((α⁻¹ x)* (α⁻¹ v))` on `Eⁿ`. -/
+/-- For $`x \in E^n`, the additive character $`v \mapsto \psi_0((\alpha^{-1} x)^* (\alpha^{-1} v))`
+on $`E^n`. -/
 def selfDualAddCharFinImage (x : n → E) : AddChar (n → E) ℂ :=
   (Circle.coeHom.compAddChar W.selfDualAddChar).compAddMonoidHom <|
     (dotProductBilin (R := 𝔸ᶠ[E]) (S := 𝔸ᶠ[E]) (star (W.finImage x))).toAddMonoidHom.comp
@@ -114,8 +152,8 @@ def selfDualAddCharFinImage (x : n → E) : AddChar (n → E) ℂ :=
         map_zero' := W.finImage_zero
         map_add' := W.finImage_add }
 
-/-- The additive character `selfDualAddCharFinImage x` evaluates at `v` to
-`ψ₀((α⁻¹ x)* (α⁻¹ v))`. -/
+/-- The additive character {lean}`W.selfDualAddCharFinImage x` evaluates at {lean}`v` to
+$`\psi_0((\alpha^{-1} x)^* (\alpha^{-1} v))`. -/
 @[simp]
 theorem selfDualAddCharFinImage_apply (x v : n → E) :
     W.selfDualAddCharFinImage x v =
@@ -128,7 +166,8 @@ section Index
 
 variable [DecidableEq n]
 
-/-- For `δ ∈ E` integral at every finite place, `δ • 𝔞₀ⁿ ≤ 𝔞₀ⁿ`. -/
+/-- For $`\delta \in E` integral at every finite place,
+$`\delta \cdot \mathfrak{a}_0^n \le \mathfrak{a}_0^n`. -/
 theorem smul_idealLattice_le {δ : E}
     (hδ : algebraMap E 𝔸ᶠ[E] δ ∈ integralAdeles (𝓞 E) E) :
     δ • W.idealLattice n ≤ W.idealLattice n := by
@@ -137,21 +176,24 @@ theorem smul_idealLattice_le {δ : E}
   rw [Submodule.coe_pointwise_smul] at hle
   rwa [← SetLike.coe_subset_coe, Submodule.coe_pointwise_smul, IsScalarTower.algebraMap_smul E]
 
-/-- For `δ ∈ E` integral at every finite place, `star δ • 𝔞₀ⁿ ≤ 𝔞₀ⁿ`. -/
+/-- For $`\delta \in E` integral at every finite place,
+$`\operatorname{star}(\delta) \cdot \mathfrak{a}_0^n \le \mathfrak{a}_0^n`. -/
 theorem star_smul_idealLattice_le {δ : E}
     (hδ : algebraMap E 𝔸ᶠ[E] δ ∈ integralAdeles (𝓞 E) E) :
     star δ • W.idealLattice n ≤ W.idealLattice n :=
   W.smul_idealLattice_le <| by
     rwa [algebraMap_star_comm, NumberField.IsCMField.star_mem_integralAdeles_iff]
 
-/-- For a nonzero `δ ∈ E` integral at every finite place, `𝔞₀ⁿ ≤ δ⁻¹ • 𝔞₀ⁿ`. -/
+/-- For a nonzero $`\delta \in E` integral at every finite place,
+$`\mathfrak{a}_0^n \le \delta^{-1} \cdot \mathfrak{a}_0^n`. -/
 theorem idealLattice_le_inv_smul_idealLattice {δ : E}
     (hδ : algebraMap E 𝔸ᶠ[E] δ ∈ integralAdeles (𝓞 E) E) (hδ_ne : δ ≠ 0) :
     W.idealLattice n ≤ δ⁻¹ • W.idealLattice n := by
   rw [← SetLike.coe_subset_coe, Submodule.coe_pointwise_smul, ← Set.smul_set_subset_iff₀ hδ_ne]
   exact W.smul_idealLattice_le hδ
 
-/-- The index of `N • 𝔞₀ⁿ` in `𝔞₀ⁿ` is `N ^ (2 * #(InfinitePlace E × n))`. -/
+/-- The index of $`N \cdot \mathfrak{a}_0^n` in $`\mathfrak{a}_0^n` is
+{lean}`N ^ (2 * Fintype.card (InfinitePlace E × n))`. -/
 theorem relIndex_map_nsmul_idealLattice (N : ℕ) :
     ((W.idealLattice n).toAddSubgroup.map (nsmulAddMonoidHom N)).relIndex
       (W.idealLattice n).toAddSubgroup = N ^ (2 * Fintype.card (InfinitePlace E × n)) := by
@@ -171,9 +213,12 @@ theorem relIndex_map_nsmul_idealLattice (N : ℕ) :
 
 /-! ### Character orthogonality on the dual quotients -/
 
-/-- For `δ ≠ 0` and `x ∈ 𝔞₀ⁿ`, the sum of `ψ₀((α⁻¹ x)* (α⁻¹ y_i))` over any finite system of
-representatives `y` of `δ⁻¹ 𝔞₀ⁿ / (δ⁻¹ 𝔞₀ⁿ ∩ 𝔞₀ⁿ)` (which equals `δ⁻¹ 𝔞₀ⁿ / 𝔞₀ⁿ` when `δ` is
-finite-integral) is `#Y` if `x ∈ star δ • 𝔞₀ⁿ`, and `0` otherwise. -/
+/-- For $`\delta \ne 0` and $`x \in \mathfrak{a}_0^n`, the sum of
+$`\psi_0((\alpha^{-1} x)^* (\alpha^{-1} y_i))` over any finite system of representatives {lean}`y`
+of $`\delta^{-1} \mathfrak{a}_0^n / (\delta^{-1} \mathfrak{a}_0^n \cap \mathfrak{a}_0^n)` (which
+equals $`\delta^{-1} \mathfrak{a}_0^n / \mathfrak{a}_0^n` when {lean}`δ` is finite-integral) is
+{lean}`Fintype.card Y` if $`x \in \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n`, and $`0`
+otherwise. -/
 theorem sum_selfDualAddChar_inv_smul {δ : E} (hδ_ne : δ ≠ 0)
     {Y : Type*} [Fintype Y] {y : Y → (δ⁻¹ • W.idealLattice n).toAddSubgroup}
     (hy : Function.Bijective
@@ -198,9 +243,13 @@ theorem sum_selfDualAddChar_inv_smul {δ : E} (hδ_ne : δ ≠ 0)
     selfDualAddCharFinImage_apply, hiff] using
     AddChar.sum_eq_ite_of_bijective_quotient ψ₀ H hH hy
 
-/-- For `x ∈ δ⁻¹ • 𝔞₀ⁿ`, the sum of `ψ₀((α⁻¹ γ_j)* (α⁻¹ x))` over any finite system of
-representatives `γ` of `𝔞₀ⁿ / (𝔞₀ⁿ ∩ star δ • 𝔞₀ⁿ)` (which equals `𝔞₀ⁿ / star δ • 𝔞₀ⁿ` when `δ`
-is finite-integral) is `#Γ` if `x ∈ 𝔞₀ⁿ`, and `0` otherwise. -/
+/-- For $`x \in \delta^{-1} \cdot \mathfrak{a}_0^n`, the sum of
+$`\psi_0((\alpha^{-1} \gamma_j)^* (\alpha^{-1} x))` over any finite system of representatives
+{lean}`γ` of
+$`\mathfrak{a}_0^n / (\mathfrak{a}_0^n \cap \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n)`
+(which equals $`\mathfrak{a}_0^n / \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n` when
+{lean}`δ` is finite-integral) is {lean}`Fintype.card Γ` if $`x \in \mathfrak{a}_0^n`, and $`0`
+otherwise. -/
 theorem sum_selfDualAddChar_star_smul {δ : E}
     {Γ : Type*} [Fintype Γ] {γ : Γ → (W.idealLattice n).toAddSubgroup}
     (hγ : Function.Bijective
@@ -281,9 +330,12 @@ private theorem card_eq_card_of_bijective_quotient_idealLattice_zero
   have := W.subsingleton_idealLattice_of_surjective_zero hγ.surjective
   rw [hY, hΓ, Nat.card_unique]
 
-/-- Any finite systems of representatives of `δ⁻¹ 𝔞₀ⁿ / (δ⁻¹ 𝔞₀ⁿ ∩ 𝔞₀ⁿ)` and
-`𝔞₀ⁿ / (𝔞₀ⁿ ∩ star δ • 𝔞₀ⁿ)` (which reduce to `δ⁻¹ 𝔞₀ⁿ / 𝔞₀ⁿ` and `𝔞₀ⁿ / star δ • 𝔞₀ⁿ` for
-nonzero finite-integral `δ`) have the same cardinality. -/
+/-- Any finite systems of representatives of
+$`\delta^{-1} \mathfrak{a}_0^n / (\delta^{-1} \mathfrak{a}_0^n \cap \mathfrak{a}_0^n)` and
+$`\mathfrak{a}_0^n / (\mathfrak{a}_0^n \cap \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n)`
+(which reduce to $`\delta^{-1} \mathfrak{a}_0^n / \mathfrak{a}_0^n` and
+$`\mathfrak{a}_0^n / \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n` for nonzero finite-integral
+{lean}`δ`) have the same cardinality. -/
 theorem card_eq_card_of_bijective_quotient_idealLattice {δ : E}
     {Y Γ : Type*} [Fintype Y] [Fintype Γ]
     {y : Y → (δ⁻¹ • W.idealLattice n).toAddSubgroup}
@@ -319,8 +371,10 @@ theorem card_eq_card_of_bijective_quotient_idealLattice {δ : E}
         Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
     exact_mod_cast h_left.symm.trans (Finset.sum_comm.trans h_right)
 
-/-- For `δ ∈ E` integral at every finite place with `δ * star δ = N ≠ 0`, the quotient
-`δ⁻¹ 𝔞₀ⁿ / 𝔞₀ⁿ` has order `N ^ #(InfinitePlace E × n)`. -/
+/-- For $`\delta \in E` integral at every finite place with
+$`\delta \cdot \operatorname{star}(\delta) = N \ne 0`, the quotient
+$`\delta^{-1} \mathfrak{a}_0^n / \mathfrak{a}_0^n` has order
+{lean}`N ^ Fintype.card (InfinitePlace E × n)`. -/
 theorem relIndex_idealLattice_inv_smul {δ : E} {N : ℕ}
     (hδ : algebraMap E 𝔸ᶠ[E] δ ∈ integralAdeles (𝓞 E) E) (hN_ne : N ≠ 0) (hN : δ * star δ = N) :
     (W.idealLattice n).toAddSubgroup.relIndex (δ⁻¹ • W.idealLattice n).toAddSubgroup =
@@ -330,9 +384,10 @@ theorem relIndex_idealLattice_inv_smul {δ : E} {N : ℕ}
     W.idealLattice_eq_pi, Fintype.card_prod]
   exact natCard_quotient_pi_spanSingleton_inv_mul n (toFractionalIdeal W.α) hN_ne hN
 
-/-- For `δ ∈ E` integral at every finite place with `δ * star δ = N`, the relative index
-`[𝔞₀ⁿ : star δ • 𝔞₀ⁿ]` equals `N ^ #(InfinitePlace E × n)` (giving the finite quotient order when
-`N ≠ 0`, and `0` under the relative-index convention when `N = 0` and `n` is nonempty). -/
+/-- For $`\delta \in E` integral at every finite place with {lean}`δ * star δ = N`, the relative
+index $`[\mathfrak{a}_0^n : \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n]` equals
+{lean}`N ^ Fintype.card (InfinitePlace E × n)` (giving the finite quotient order when $`N \ne 0`,
+and $`0` under the relative-index convention when $`N = 0` and {lean}`n` is nonempty). -/
 theorem relIndex_star_smul_idealLattice {δ : E} {N : ℕ}
     (hδ : algebraMap E 𝔸ᶠ[E] δ ∈ integralAdeles (𝓞 E) E) (hN : δ * star δ = N) :
     (star δ • W.idealLattice n).toAddSubgroup.relIndex (W.idealLattice n).toAddSubgroup =
@@ -351,8 +406,10 @@ theorem relIndex_star_smul_idealLattice {δ : E} {N : ℕ}
       W.idealLattice_eq_pi, Fintype.card_prod]
     exact natCard_quotient_pi_spanSingleton_complexConj_mul n (toFractionalIdeal W.α) hN_ne hN
 
-/-- For `δ ∈ E` integral at every finite place with `δ * star δ = N`, the product of the
-indices `[𝔞₀ⁿ : star δ • 𝔞₀ⁿ]` and `[δ⁻¹ • 𝔞₀ⁿ : 𝔞₀ⁿ]` is `N ^ (2 * #(InfinitePlace E × n))`. -/
+/-- For $`\delta \in E` integral at every finite place with {lean}`δ * star δ = N`, the product of
+the indices $`[\mathfrak{a}_0^n : \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n]` and
+$`[\delta^{-1} \cdot \mathfrak{a}_0^n : \mathfrak{a}_0^n]` is
+{lean}`N ^ (2 * Fintype.card (InfinitePlace E × n))`. -/
 theorem relIndex_star_smul_mul_relIndex_idealLattice_inv_smul {δ : E} {N : ℕ}
     (hδ : algebraMap E 𝔸ᶠ[E] δ ∈ integralAdeles (𝓞 E) E) (hN : δ * star δ = N) :
     (star δ • W.idealLattice n).toAddSubgroup.relIndex (W.idealLattice n).toAddSubgroup *
@@ -368,10 +425,12 @@ theorem relIndex_star_smul_mul_relIndex_idealLattice_inv_smul {δ : E} {N : ℕ}
   · rw [W.relIndex_star_smul_idealLattice hδ hN, W.relIndex_idealLattice_inv_smul hδ hN_ne hN,
       ← pow_two, ← pow_mul']
 
-/-- For `δ ∈ E` integral at every finite place with `δ * star δ = N` and
-`N ^ #(InfinitePlace E × n) ≠ 0`, both quotients `δ⁻¹ 𝔞₀ⁿ / (δ⁻¹ 𝔞₀ⁿ ∩ 𝔞₀ⁿ)` and
-`𝔞₀ⁿ / (𝔞₀ⁿ ∩ star δ • 𝔞₀ⁿ)` admit bijective systems of representatives indexed by
-`Fin (N ^ #(InfinitePlace E × n))`. -/
+/-- For $`\delta \in E` integral at every finite place with {lean}`δ * star δ = N` and
+{lean}`N ^ Fintype.card (InfinitePlace E × n) ≠ 0`, both quotients
+$`\delta^{-1} \mathfrak{a}_0^n / (\delta^{-1} \mathfrak{a}_0^n \cap \mathfrak{a}_0^n)` and
+$`\mathfrak{a}_0^n / (\mathfrak{a}_0^n \cap \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n)`
+admit bijective systems of representatives indexed by
+{lean}`Fin (N ^ Fintype.card (InfinitePlace E × n))`. -/
 theorem exists_fin_bijective_quotient_idealLattice {δ : E} {N : ℕ}
     (hδ : algebraMap E 𝔸ᶠ[E] δ ∈ integralAdeles (𝓞 E) E)
     (hpow : N ^ Fintype.card (InfinitePlace E × n) ≠ 0) (hN : δ * star δ = N) :
@@ -409,9 +468,9 @@ section FourierInversion
 
 variable [DecidableEq n]
 
-/-- Averaging an entire function fixed by the signed translations along `𝔞₀ⁿ ∩ K` over a finite
-system of representatives of `𝔞₀ⁿ / (𝔞₀ⁿ ∩ K)` produces an element of
-`(W.thetaDatum n).thetaSpace`. -/
+/-- Averaging an entire function fixed by the signed translations along $`\mathfrak{a}_0^n \cap K`
+over a finite system of representatives of $`\mathfrak{a}_0^n / (\mathfrak{a}_0^n \cap K)` produces
+an element of {lean}`(W.thetaDatum n).thetaSpace`. -/
 theorem sum_semichar_smul_twistedTranslate_mem_thetaSpace
     {K : AddSubgroup (n → E)}
     {Γ : Type*} [Fintype Γ] {γ : Γ → (W.idealLattice n).toAddSubgroup}
@@ -459,10 +518,13 @@ theorem sum_semichar_smul_twistedTranslate_mem_thetaSpace
   rw [map_sum, Finset.smul_sum]
   exact (Finset.sum_congr rfl fun j _ ↦ h_step j).trans (Fintype.sum_equiv σ _ _ fun _ ↦ rfl)
 
-/-- **Fourier inversion identity for sublattice theta functions.** For any `δ : E`, any function `F`
-fixed by the signed translations along `𝔞₀ⁿ ∩ star δ • 𝔞₀ⁿ`, and any finite systems of
-representatives `y` of `δ⁻¹ 𝔞₀ⁿ / (δ⁻¹ 𝔞₀ⁿ ∩ 𝔞₀ⁿ)` and `γ` of `𝔞₀ⁿ / (𝔞₀ⁿ ∩ star δ • 𝔞₀ⁿ)`,
-`∑_i T_{-y_i} (∑_j S_{-γ_j} (T_{y_i} F)) = #Y • F`. -/
+/-- *Fourier inversion identity for sublattice theta functions.* For any $`\delta : E`, any function
+{lean}`F` fixed by the signed translations along
+$`\mathfrak{a}_0^n \cap \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n`, and any finite systems
+of representatives {lean}`y` of
+$`\delta^{-1} \mathfrak{a}_0^n / (\delta^{-1} \mathfrak{a}_0^n \cap \mathfrak{a}_0^n)` and {lean}`γ`
+of $`\mathfrak{a}_0^n / (\mathfrak{a}_0^n \cap \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n)`,
+$`\sum_i T_{-y_i}\left(\sum_j S_{-\gamma_j}(T_{y_i} F)\right) = \#Y \cdot F`. -/
 theorem sum_twistedTranslate_neg_sum_semichar_smul_twistedTranslate {δ : E}
     {Y Γ : Type*} [Fintype Y] [Fintype Γ]
     {y : Y → (δ⁻¹ • W.idealLattice n).toAddSubgroup}
@@ -527,13 +589,17 @@ theorem sum_twistedTranslate_neg_sum_semichar_smul_twistedTranslate {δ : E}
       _ = (Fintype.card Y : ℂ) • F := by
         rw [hF_inv _ (neg_mem ((hγ_mem j₀).2 rfl)) (neg_mem (γ j₀).property)]
 
-/-- **Fourier expansion of a theta function for `star δ • 𝔞₀ⁿ`.** Let `δ ∈ E` be integral at every
-finite place with `δ * star δ = N`, let `y` and `γ` be finite systems of representatives of
-`δ⁻¹ 𝔞₀ⁿ / (δ⁻¹ 𝔞₀ⁿ ∩ 𝔞₀ⁿ)` and `𝔞₀ⁿ / star δ • 𝔞₀ⁿ`, and let `G` be any nonzero element of
-`(W.thetaDatum n).thetaSpace`. Then for every entire function `F` fixed by the signed translations
-along `star δ • 𝔞₀ⁿ`, there are scalars `c : Y → ℂ` such that
-`c i • G = ∑ j, S_{-γ j} (T_{y i} F)` for every `i`, and
-`∑ i, c i • T_{-y i} G = N ^ #(InfinitePlace E × n) • F`. -/
+/-- *Fourier expansion of a theta function for
+$`\operatorname{star}(\delta) \cdot \mathfrak{a}_0^n`.* Let $`\delta \in E` be integral at every
+finite place with {lean}`δ * star δ = N`, let {lean}`y` and {lean}`γ` be finite systems of
+representatives of
+$`\delta^{-1} \mathfrak{a}_0^n / (\delta^{-1} \mathfrak{a}_0^n \cap \mathfrak{a}_0^n)` and
+$`\mathfrak{a}_0^n / \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n`, and let {lean}`G` be any
+nonzero element of {lean}`(W.thetaDatum n).thetaSpace`. Then for every entire function {lean}`F`
+fixed by the signed translations along $`\operatorname{star}(\delta) \cdot \mathfrak{a}_0^n`, there
+are scalars $`c : Y \to \mathbb{C}` such that $`c(i) \cdot G = \sum_j S_{-\gamma(j)}(T_{y(i)} F)`
+for every $`i`, and
+$`\sum_i c(i) \cdot T_{-y(i)} G = N^{\#(\operatorname{InfinitePlace}(E) \times n)} \cdot F`. -/
 theorem exists_smul_eq_sum_semichar_smul_twistedTranslate {δ : E} {N : ℕ}
     (hδ : algebraMap E 𝔸ᶠ[E] δ ∈ integralAdeles (𝓞 E) E) (hN : δ * star δ = N)
     {Y Γ : Type*} [Fintype Y] [Fintype Γ]

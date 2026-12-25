@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm
 import TauCeti.RepresentationTheory.Coinduced.Spanning
 
+set_option doc.verso true
+
 /-!
 # Spanning by short forms at a free unitary level
 
@@ -20,11 +22,15 @@ just at the representatives.
 
 ## References
 
-* B. H. Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), §§4–6, for the double-coset
+* B. H. Gross, _Algebraic modular forms_, Israel J. Math. 113 (1999), §§4–6, for the double-coset
   model.
-* `New.isShort_deltaForm` and `New.span_isShort_eq_top` in
-  [grh-lean, `New/UpperBound/Size/ShortColumns.lean` at `72fead1`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean),
-  for the passage from short vectors to spanning short forms.
+* [New.isShort\_deltaForm][ShortColumns-339] and [New.span\_isShort\_eq\_top][ShortColumns-369] in
+  [grh-lean, New/UpperBound/Size/ShortColumns.lean at commit 72fead1][ShortColumns], for the
+  passage from short vectors to spanning short forms.
+
+[ShortColumns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
+[ShortColumns-339]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L339
+[ShortColumns-369]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L369
 -/
 
 public section

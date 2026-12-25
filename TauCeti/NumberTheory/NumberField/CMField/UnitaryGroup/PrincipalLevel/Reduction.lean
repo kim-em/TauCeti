@@ -9,38 +9,46 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLev
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Support
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitPlace.Basic
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Residue.Level
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reduction of `K₀` modulo an ideal prime to its conjugate
+# Reduction of $`K_0` modulo an ideal prime to its conjugate
 
-Let `E` be a CM field, `G_f = U(1_n)(𝔸_f)` its finite adelic unitary group,
-`K₀ = G_f ∩ GL_n(Ô)` its integral subgroup and `N` an ideal of `𝓞_E` such that no prime divides both
-`N` and its conjugate (an ideal prime to its conjugate). Then reduction modulo `NÔ`,
-`K₀ → GL_n(Ô ⧸ NÔ)` (`TauCeti.integralAdelicUnitaryReduction`), is surjective, and every element of
-`GL_n(Ô ⧸ NÔ)` has a preimage whose components are `1` outside the places dividing `N` and their
-conjugates. Consequently the index of the principal level `K(N)` in `K₀` is the order of
-`GL_n(Ô ⧸ NÔ)`.
+Let $`E` be a CM field, $`G_f = U(1_n)(\mathbb{A}_f)` its finite adelic unitary group,
+$`K_0 = G_f \cap \operatorname{GL}_n(\hat{\mathcal{O}})` its integral subgroup and $`N` an ideal of
+$`\mathcal{O}_E` such that no prime divides both $`N` and its conjugate (an ideal prime to its
+conjugate). Then reduction modulo $`N\hat{\mathcal{O}}`,
+$`K_0 \to \operatorname{GL}_n(\hat{\mathcal{O}} / N\hat{\mathcal{O}})`
+({name}`TauCeti.integralAdelicUnitaryReduction`), is surjective, and every element of
+$`\operatorname{GL}_n(\hat{\mathcal{O}} / N\hat{\mathcal{O}})` has a preimage whose components are
+$`1` outside the places dividing $`N` and their conjugates. Consequently the index of the principal
+level $`K(N)` in $`K_0` is the order of
+$`\operatorname{GL}_n(\hat{\mathcal{O}} / N\hat{\mathcal{O}})`.
 
-The places `w` dividing `N` are split and pairwise non-conjugate, so a lift of the residue matrix
-to `GL_n(𝒪_w)` can be prescribed independently at each of them
-(`TauCeti.integralAdelicUnitaryGroup.exists_mem_supportedOn_integralProj_eq`); congruence modulo
-`NÔ` only sees the components at these places
-(`IsDedekindDomain.FiniteAdeleRing.mem_completedIdeal_of_forall_integralProj_eq_zero`).
+The places $`w` dividing $`N` are split and pairwise non-conjugate, so a lift of the residue matrix
+to $`\operatorname{GL}_n(\mathcal{O}_w)` can be prescribed independently at each of them
+({name}`TauCeti.integralAdelicUnitaryGroup.exists_mem_supportedOn_integralProj_eq`); congruence
+modulo $`N\hat{\mathcal{O}}` only sees the components at these places
+({name}`IsDedekindDomain.FiniteAdeleRing.mem_completedIdeal_of_forall_integralProj_eq_zero`).
 
 ## Main results
 
-* `TauCeti.exists_mem_supportedOn_integralAdelicUnitaryReduction_eq`: every element of
-  `GL_n(Ô ⧸ NÔ)` is the reduction of an element of `K₀` supported on the places dividing `N` and
-  their conjugates.
-* `TauCeti.integralAdelicUnitaryReduction_surjective`: reduction `K₀ → GL_n(Ô ⧸ NÔ)` is surjective.
-* `TauCeti.relIndex_principalUnitaryLevel`: `[K₀ : K(N)] = |GL_n(Ô ⧸ NÔ)|`.
+* {forward}`TauCeti.exists_mem_supportedOn_integralAdelicUnitaryReduction_eq`: every element of
+  $`\operatorname{GL}_n(\hat{\mathcal{O}} / N\hat{\mathcal{O}})` is the reduction of an element of
+  $`K_0` supported on the places dividing $`N` and their conjugates.
+* {forward}`TauCeti.integralAdelicUnitaryReduction_surjective`: reduction
+  $`K_0 \to \operatorname{GL}_n(\hat{\mathcal{O}} / N\hat{\mathcal{O}})` is surjective.
+* {forward}`TauCeti.relIndex_principalUnitaryLevel`:
+  $`[K_0 : K(N)] = |\operatorname{GL}_n(\hat{\mathcal{O}} / N\hat{\mathcal{O}})|`.
 
 ## Attribution
 
-Ported from leanprover-community/riemann-hypothesis at bc0e48a9c6,
-`src/Lib/ClassField/HeckeCharacter/TameModulus.lean` (`New.Rows.exists_reductionGL_eq`,
-`New.Rows.reductionGL_surjective`, `New.Modulus.stdLevelIndex_levelOfSubgroup`) (Apache-2.0;
-descends from lsernau/grh-lean).
+Ported from leanprover-community/riemann-hypothesis at bc0e48a9c6, the source file on Hecke
+character tame moduli (the source's lifting lemma for the reduction of rows modulo the ideal, the
+source's surjectivity lemma for the reduction of rows modulo the ideal, the source's index lemma for
+the standard level of a modulus) (Apache-2.0; descends from lsernau/grh-lean).
 -/
 
 public section
@@ -56,9 +64,10 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
 
 open integralAdelicUnitaryGroup finiteAdelicUnitaryGroup
 
-/-- Let `N` be an ideal of `𝓞_E` such that no place divides both `N` and its conjugate. Every
-element of `GL_n(Ô ⧸ NÔ)` is the reduction modulo `NÔ` of an element of `K₀` whose components are
-`1` outside the places dividing `N` and their conjugates. -/
+/-- Let {lean}`N` be an ideal of $`\mathcal{O}_E` such that no place divides both {lean}`N` and its
+conjugate. Every element of $`\operatorname{GL}_n(\hat{\mathcal{O}} / N\hat{\mathcal{O}})` is the
+reduction modulo $`N\hat{\mathcal{O}}` of an element of $`K_0` whose components are $`1` outside the
+places dividing {lean}`N` and their conjugates. -/
 theorem exists_mem_supportedOn_integralAdelicUnitaryReduction_eq
     (hN : ∀ w : HeightOneSpectrum (𝓞 E), N ≤ w.asIdeal → ¬N ≤ w.conjPlace.asIdeal)
     (x : GL ι (integralAdeles (𝓞 E) E ⧸ completedIdeal E N)) :
@@ -100,15 +109,17 @@ theorem exists_mem_supportedOn_integralAdelicUnitaryReduction_eq
     IsUnit.unit_spec, Matrix.map_apply, Matrix.of_apply] at hv'
   rw [map_sub, hv', sub_self]
 
-/-- For an ideal `N` of `𝓞_E` such that no place divides both `N` and its conjugate, reduction
-`K₀ → GL_n(Ô ⧸ NÔ)` modulo `NÔ` is surjective. -/
+/-- For an ideal {lean}`N` of $`\mathcal{O}_E` such that no place divides both {lean}`N` and its
+conjugate, reduction $`K_0 \to \operatorname{GL}_n(\hat{\mathcal{O}} / N\hat{\mathcal{O}})` modulo
+$`N\hat{\mathcal{O}}` is surjective. -/
 theorem integralAdelicUnitaryReduction_surjective
     (hN : ∀ w : HeightOneSpectrum (𝓞 E), N ≤ w.asIdeal → ¬N ≤ w.conjPlace.asIdeal) :
     Function.Surjective (integralAdelicUnitaryReduction E ι N) := fun x ↦
   (exists_mem_supportedOn_integralAdelicUnitaryReduction_eq hN x).imp fun _ ↦ And.right
 
-/-- For an ideal `N` of `𝓞_E` such that no place divides both `N` and its conjugate, the index of
-the principal level `K(N)` in `K₀` is the order of `GL_n(Ô ⧸ NÔ)`. -/
+/-- For an ideal {lean}`N` of $`\mathcal{O}_E` such that no place divides both {lean}`N` and its
+conjugate, the index of the principal level $`K(N)` in $`K_0` is the order of
+$`\operatorname{GL}_n(\hat{\mathcal{O}} / N\hat{\mathcal{O}})`. -/
 theorem relIndex_principalUnitaryLevel
     (hN : ∀ w : HeightOneSpectrum (𝓞 E), N ≤ w.asIdeal → ¬N ≤ w.conjPlace.asIdeal) :
     (principalUnitaryLevel E ι N).relIndex (integralAdelicUnitaryGroup E ι) =

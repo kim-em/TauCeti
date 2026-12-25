@@ -17,64 +17,76 @@ import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 import TauCeti.NumberTheory.NumberField.Global.Adeles.ZhatUnits
 import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.NumberTheory.NumberField.UnitaryCongruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frames with positive matrices and their automorphisms
 
-Let `E` be a CM field, `𝔸_f` its finite adeles, `Ô` the integral ones and `n` a finite index set.
-A frame `x ∈ GL_n(𝔸_f)` for `β ∈ Mₙ(E)` (`TauCeti.IsFrameFor`) has `x* β x = ε·1` for a unit `ε` of
-`Ô_ℚ`.
+Let $`E` be a CM field, $`\mathbb{A}_f` its finite adeles, {forward_lean}`Ô` the integral ones and
+$`n` a finite index set. A frame $`x \in \operatorname{GL}_n(\mathbb{A}_f)` for $`\beta \in M_n(E)`
+({name}`TauCeti.IsFrameFor`) has $`x^* \beta x = \varepsilon\cdot1` for a unit $`\varepsilon` of
+$`\hat{O}_{\mathbb{Q}}`.
 
-* A frame determines the matrix it is a frame for among the `β` with `φ(β) J` positive definite,
-  for a fixed embedding `φ` and matrix `J` (`TauCeti.IsFrameFor.eq_of_posDef`): two such matrices
-  differ by a unit of `Ô_ℚ` lying in `E`, which is `±1`
-  (`NumberField.eq_one_or_eq_neg_one_of_zhatUnitsMap_eq_algebraMap`), and `-1` is ruled out by
-  positivity.
+* A frame determines the matrix it is a frame for among the $`\beta` with $`\varphi(\beta) J`
+  positive definite, for a fixed embedding $`\varphi` and matrix $`J`
+  ({forward}`TauCeti.IsFrameFor.eq_of_posDef`): two such matrices differ by a unit of
+  $`\hat{O}_{\mathbb{Q}}` lying in $`E`, which is $`\pm1`
+  ({name}`NumberField.eq_one_or_eq_neg_one_of_zhatUnitsMap_eq_algebraMap`), and $`-1` is ruled out
+  by positivity.
 
-Now let `Φ` be a CM type of `E` with a base embedding `φ₀ ∈ Φ`, let `x` be a frame for `β` with
-`φ₀(β) J` and `φ(β)`, `φ ∈ Φ ∖ {φ₀}`, positive definite (the conditions on a signed frame
-`TauCeti.IsSignedFrame`), and let `y ∈ GL_n(E)` with `φ₀(y) J φ₀(y)⁻¹ = J` be such that
-`(x⁻¹ y x)⁻¹` is a frame for `c·1` with `c > 0` rational.
+Now let $`\Phi` be a CM type of $`E` with a base embedding $`\varphi_0 \in \Phi`, let $`x` be a
+frame for $`\beta` with $`\varphi_0(\beta) J` and $`\varphi(\beta)`,
+$`\varphi \in \Phi \setminus \{\varphi_0\}`, positive definite (the conditions on a signed frame
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ModuliPoint")}`TauCeti.IsSignedFrame`),
+and let $`y \in \operatorname{GL}_n(E)` with $`\varphi_0(y) J \varphi_0(y)^{-1} = J` be such that
+$`(x^{-1} y x)^{-1}` is a frame for $`c\cdot1` with $`c > 0` rational.
 
-* `y` is a similitude of `β` with multiplier `c`, `yᴴ β y = c β`, since `x (x⁻¹ y x)⁻¹` is a frame
-  both for `c β` and for `yᴴ β y`.
-* At every `φ ∈ Φ`, `φ(y)` scales a positive definite form by `c`: `φ₀(β) J` at `φ₀`, as `φ₀(y)`
-  commutes with `J`, and `φ(β)` elsewhere. So every root `r` of the characteristic polynomial of
-  `φ(y)` has `r * star r = c` (`Matrix.PosDef.mul_star_eq_of_mem_roots`).
-* If `c = 1` and `x⁻¹ y x ≡ 1` modulo `IÔ` for an ideal `I` of `𝓞_E` with
-  `N(I) > (2n)^[E:ℚ]`, then `y = 1`: at every embedding in `Φ`, `y` is conjugate to a unitary
-  matrix (`Matrix.PosDef.exists_conj_mem_unitaryGroup`), hence also at their complex conjugates
-  (`Matrix.exists_conj_mem_unitaryGroup_map_star`), and
-  `NumberField.eq_one_of_conj_sub_one_mem_completedIdeal_of_archimedean_unitary` applies.
+* $`y` is a similitude of $`\beta` with multiplier $`c`, $`y^H \beta y = c \beta`, since
+  $`x (x^{-1} y x)^{-1}` is a frame both for $`c \beta` and for $`y^H \beta y`.
+* At every $`\varphi \in \Phi`, $`\varphi(y)` scales a positive definite form by $`c`:
+  $`\varphi_0(\beta) J` at $`\varphi_0`, as $`\varphi_0(y)` commutes with $`J`, and
+  $`\varphi(\beta)` elsewhere. So every root $`r` of the characteristic polynomial of $`\varphi(y)`
+  has $`r \cdot \operatorname{star}(r) = c` ({name}`Matrix.PosDef.mul_star_eq_of_mem_roots`).
+* If $`c = 1` and $`x^{-1} y x \equiv 1` modulo $`I\hat{O}` for an ideal $`I` of $`\mathcal{O}_E`
+  with $`N(I) > (2n)^{[E:\mathbb{Q}]}`, then $`y = 1`: at every embedding in $`\Phi`, $`y` is
+  conjugate to a unitary matrix ({name}`Matrix.PosDef.exists_conj_mem_unitaryGroup`), hence also at
+  their complex conjugates ({name}`Matrix.exists_conj_mem_unitaryGroup_map_star`), and
+  {name}`NumberField.eq_one_of_conj_sub_one_mem_completedIdeal_of_archimedean_unitary` applies.
 
 ## Main results
 
-* `TauCeti.IsFrameFor.eq_of_posDef`: a frame determines its matrix among the `β` with `φ(β) J`
-  positive definite, for a fixed embedding `φ` and matrix `J`.
-* `TauCeti.map_conjTranspose_mul_mul_mul_eq`: if `φ(y)` commutes with `J`, then
-  `φ(yᴴ B y) J = φ(y)ᴴ (φ(B) J) φ(y)`.
-* `TauCeti.IsFrameFor.conjTranspose_mul_mul_eq_smul`: automorphisms of a signed frame are
+* {forward}`TauCeti.IsFrameFor.eq_of_posDef`: a frame determines its matrix among the $`\beta` with
+  $`\varphi(\beta) J` positive definite, for a fixed embedding $`\varphi` and matrix $`J`.
+* {forward}`TauCeti.map_conjTranspose_mul_mul_mul_eq`: if $`\varphi(y)` commutes with $`J`, then
+  $`\varphi(y^H B y) J = \varphi(y)^H (\varphi(B) J) \varphi(y)`.
+* {forward}`TauCeti.IsFrameFor.conjTranspose_mul_mul_eq_smul`: automorphisms of a signed frame are
   similitudes.
-* `TauCeti.IsFrameFor.exists_posDef_conjTranspose_map_mul_mul_eq_smul`: at every embedding of
-  `Φ` they scale a positive definite form.
-* `TauCeti.IsFrameFor.mul_star_eq_of_mem_roots`: their eigenvalues at the embeddings of `Φ` have
-  `r * star r = c`.
-* `TauCeti.IsFrameFor.eq_one_of_conj_sub_one_mem_completedIdeal`: an automorphism with `c = 1`
-  congruent to `1` modulo an ideal of large norm is `1`.
+* {forward}`TauCeti.IsFrameFor.exists_posDef_conjTranspose_map_mul_mul_eq_smul`: at every embedding
+  of $`\Phi` they scale a positive definite form.
+* {forward}`TauCeti.IsFrameFor.mul_star_eq_of_mem_roots`: their eigenvalues at the embeddings of
+  $`\Phi` have $`r \cdot \operatorname{star}(r) = c`.
+* {forward}`TauCeti.IsFrameFor.eq_one_of_conj_sub_one_mem_completedIdeal`: an automorphism with
+  $`c = 1` congruent to $`1` modulo an ideal of large norm is $`1`.
 
 ## References
 
-* https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, file
-  `src/Lib/Shimura/HeckeTower/HeckeData.lean` (`New.Variety.IsFrameFor.unique`,
-  `New.Variety.IsSignedFrameFor.conjTranspose_mul_mul_eq_smul`,
-  `New.Variety.IsSignedFrameFor.similitude_and_root_norm`,
-  `New.Variety.IsSignedFrameFor.eq_one_of_congr_large_norm`); Apache 2.0, descended from
-  https://github.com/lsernau/grh-lean. The statements are restated for Tau Ceti's
-  `TauCeti.IsFrameFor`, with the conditions on a signed frame as hypotheses and the embeddings of
-  a CM type in place of the infinite places. The finite adelic trace character shows that the
-  unit of `Ô_ℚ` relating two matrices of a frame is `±1`
-  (`NumberField.eq_one_or_eq_neg_one_of_zhatUnitsMap_eq_algebraMap`), and the final step reuses
-  `NumberField.eq_one_of_conj_sub_one_mem_completedIdeal_of_archimedean_unitary`.
+* https://github.com/leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6][riemannhypothesis-bc0e48a], file
+  [src/Lib/Shimura/HeckeTower/HeckeData.lean][HeckeData] (the source's uniqueness lemma for the
+  matrix of a frame, the source's lemma that automorphisms of signed frames are similitudes, the
+  source's lemma on the similitude property and the norms of the eigenvalues, the source's lemma
+  that automorphisms congruent to the identity modulo an ideal of large norm are trivial); Apache
+  2.0, descended from https://github.com/lsernau/grh-lean. The statements are restated for Tau
+  Ceti's {name}`TauCeti.IsFrameFor`, with the conditions on a signed frame as hypotheses and the
+  embeddings of a CM type in place of the infinite places. The finite adelic trace character shows
+  that the unit of $`\hat{O}_{\mathbb{Q}}` relating two matrices of a frame is $`\pm1`
+  ({name}`NumberField.eq_one_or_eq_neg_one_of_zhatUnitsMap_eq_algebraMap`), and the final step
+  reuses {name}`NumberField.eq_one_of_conj_sub_one_mem_completedIdeal_of_archimedean_unitary`.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[HeckeData]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean
 -/
 
 public section
@@ -89,8 +101,10 @@ namespace TauCeti
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : Type*} [Fintype n]
   [DecidableEq n]
 
-/-- **A frame determines its matrix**: if `x` is a frame for `β` and for `β'`, and for some
-embedding `φ` and some `J` both `φ(β) J` and `φ(β') J` are positive definite, then `β' = β`. -/
+/-- *A frame determines its matrix*: if {lean}`x` is a frame for {lean}`β` and for {lean}`β'`, and
+for some embedding {lean}`φ` and some
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` both $`\varphi(\beta) J` and
+$`\varphi(\beta') J` are positive definite, then $`\beta' = \beta`. -/
 theorem IsFrameFor.eq_of_posDef {β β' : Matrix n n E} {x : GL n 𝔸ᶠ[E]} (h : IsFrameFor E β x)
     (h' : IsFrameFor E β' x) {φ : E →+* ℂ} {J : Matrix n n ℂ} (hpos : (β.map φ * J).PosDef)
     (hpos' : (β'.map φ * J).PosDef) : β' = β := by
@@ -127,8 +141,8 @@ theorem IsFrameFor.eq_of_posDef {β β' : Matrix n n E} {x : GL n 𝔸ᶠ[E]} (h
     exact (lt_asymm (by simpa [hβ' (-1) hb, Matrix.map_neg] using hpos'.trace_pos)
       hpos.trace_pos).elim
 
-/-- If `φ(y) J φ(y)⁻¹ = J` for an embedding `φ` of the CM field `E`, then
-`φ(yᴴ B y) J = φ(y)ᴴ (φ(B) J) φ(y)` for every `B ∈ Mₙ(E)`. -/
+/-- If $`\varphi(y) J \varphi(y)^{-1} = J` for an embedding {lean}`φ` of the CM field {lean}`E`,
+then $`\varphi(y^H B y) J = \varphi(y)^H (\varphi(B) J) \varphi(y)` for every $`B \in M_n(E)`. -/
 theorem map_conjTranspose_mul_mul_mul_eq {φ : E →+* ℂ} {J : Matrix n n ℂ} {y : GL n E}
     (hyJ : ConjAct.toConjAct (GeneralLinearGroup.map φ y) • J = J) (B : Matrix n n E) :
     ((y : Matrix n n E)ᴴ * B * y).map φ * J =
@@ -138,10 +152,11 @@ theorem map_conjTranspose_mul_mul_mul_eq {φ : E →+* ℂ} {J : Matrix n n ℂ}
   rw [← conjTranspose_map_mul_mul (f := φ) fun _ ↦ by simp [complexEmbedding_complexConj],
     conjTranspose_mul_mul_mul_eq_of_commute hcomm]
 
-/-- **Automorphisms of a signed frame are similitudes**: let `x` be a frame for `β` with
-`φ(β) J` positive definite, and let `y ∈ GL_n(E)` commute with `J` at `φ`
-(`φ(y) J φ(y)⁻¹ = J`) such that `(x⁻¹ y x)⁻¹` is a frame for `c·1` with `c > 0` rational. Then
-`yᴴ β y = c β`. -/
+/-- *Automorphisms of a signed frame are similitudes*: let {lean}`x` be a frame for {lean}`β` with
+$`\varphi(\beta) J` positive definite, and let $`y \in \operatorname{GL}_n(E)` commute with
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` at {lean}`φ`
+($`\varphi(y) J \varphi(y)^{-1} = J`) such that $`(x^{-1} y x)^{-1}` is a frame for $`c\cdot1` with
+$`c > 0` rational. Then $`y^H \beta y = c \beta`. -/
 theorem IsFrameFor.conjTranspose_mul_mul_eq_smul {β : Matrix n n E} {x : GL n 𝔸ᶠ[E]}
     {φ : E →+* ℂ} {J : Matrix n n ℂ} {y : GL n E} {c : ℚ} (hβ : IsFrameFor E β x)
     (hJ : (β.map φ * J).PosDef) (hc : 0 < c)
@@ -183,11 +198,14 @@ theorem IsFrameFor.conjTranspose_mul_mul_eq_smul {β : Matrix n n E} {x : GL n �
 
 variable {Φ : CMType E} {φ₀ : Φ}
 
-/-- **Automorphisms of signed frames scale a positive form at every embedding of `Φ`**: let `x` be
-a frame for `β`, with `φ₀(β) J` and `φ(β)`, `φ ∈ Φ ∖ {φ₀}`, positive definite, and let
-`y ∈ GL_n(E)` with `φ₀(y) J φ₀(y)⁻¹ = J` be such that `(x⁻¹ y x)⁻¹` is a frame for `c·1` with
-`c > 0` rational. Then for every `φ ∈ Φ` there is a positive definite `A` with
-`φ(y)ᴴ A φ(y) = c A`: `A = φ₀(β) J` at `φ₀` and `A = φ(β)` otherwise. -/
+/-- *Automorphisms of signed frames scale a positive form at every embedding of {lean}`Φ`*: let
+{lean}`x` be a frame for {lean}`β`, with $`\varphi_0(\beta) J` and $`\varphi(\beta)`,
+$`\varphi \in \Phi \setminus \{\varphi_0\}`, positive definite, and let
+$`y \in \operatorname{GL}_n(E)` with $`\varphi_0(y) J \varphi_0(y)^{-1} = J` be such that
+$`(x^{-1} y x)^{-1}` is a frame for $`c\cdot1` with $`c > 0` rational. Then for every
+$`\varphi \in \Phi` there is a positive definite $`A` with $`\varphi(y)^H A \varphi(y) = c A`:
+$`A = \varphi_0(\beta) J` at {lean}`φ₀` and $`A = \varphi(\beta)` otherwise.
+-/
 theorem IsFrameFor.exists_posDef_conjTranspose_map_mul_mul_eq_smul {β : Matrix n n E}
     {x : GL n 𝔸ᶠ[E]} {J : Matrix n n ℂ} {y : GL n E} {c : ℚ} (hβ : IsFrameFor E β x)
     (h₀ : (β.map (φ₀ : E →+* ℂ) * J).PosDef)
@@ -212,11 +230,12 @@ theorem IsFrameFor.exists_posDef_conjTranspose_map_mul_mul_eq_smul {β : Matrix 
     refine ⟨_, hφ φ h, ?_⟩
     simpa only [Matrix.mul_one] using hmap 1 (smul_one _)
 
-/-- **Eigenvalues of automorphisms of signed frames**: let `x` be a frame for `β`, with
-`φ₀(β) J` and `φ(β)`, `φ ∈ Φ ∖ {φ₀}`, positive definite, and let `y ∈ GL_n(E)` with
-`φ₀(y) J φ₀(y)⁻¹ = J` be such that `(x⁻¹ y x)⁻¹` is a frame for `c·1` with `c > 0` rational.
-Then for every `φ ∈ Φ`, every root `r` of the characteristic polynomial of `φ(y)` has
-`r * star r = c`. -/
+/-- *Eigenvalues of automorphisms of signed frames*: let {lean}`x` be a frame for {lean}`β`, with
+$`\varphi_0(\beta) J` and $`\varphi(\beta)`, $`\varphi \in \Phi \setminus \{\varphi_0\}`, positive
+definite, and let $`y \in \operatorname{GL}_n(E)` with $`\varphi_0(y) J \varphi_0(y)^{-1} = J` be
+such that $`(x^{-1} y x)^{-1}` is a frame for $`c\cdot1` with $`c > 0` rational. Then for every
+$`\varphi \in \Phi`, every root {lean}`r` of the characteristic polynomial of $`\varphi(y)` has
+{lean}`r * star r = c`. -/
 theorem IsFrameFor.mul_star_eq_of_mem_roots {β : Matrix n n E} {x : GL n 𝔸ᶠ[E]}
     {J : Matrix n n ℂ} {y : GL n E} {c : ℚ} (hβ : IsFrameFor E β x)
     (h₀ : (β.map (φ₀ : E →+* ℂ) * J).PosDef)
@@ -229,10 +248,12 @@ theorem IsFrameFor.mul_star_eq_of_mem_roots {β : Matrix n n E} {x : GL n 𝔸�
   rw [← charpoly_map] at hr
   exact hA.mul_star_eq_of_mem_roots hY hr
 
-/-- **Automorphisms of signed frames congruent to `1` are trivial**: let `x` be a frame for `β`,
-with `φ₀(β) J` and `φ(β)`, `φ ∈ Φ ∖ {φ₀}`, positive definite, and let `y ∈ GL_n(E)` with
-`φ₀(y) J φ₀(y)⁻¹ = J` be such that `(x⁻¹ y x)⁻¹` is a frame for `1`. If `x⁻¹ y x ≡ 1` modulo
-`IÔ` for an ideal `I` of `𝓞_E` with `N(I) > (2n)^[E:ℚ]`, then `y = 1`. -/
+/-- *Automorphisms of signed frames congruent to $`1` are trivial*: let {lean}`x` be a frame for
+{lean}`β`, with $`\varphi_0(\beta) J` and $`\varphi(\beta)`,
+$`\varphi \in \Phi \setminus \{\varphi_0\}`, positive definite, and let
+$`y \in \operatorname{GL}_n(E)` with $`\varphi_0(y) J \varphi_0(y)^{-1} = J` be such that
+$`(x^{-1} y x)^{-1}` is a frame for $`1`. If $`x^{-1} y x \equiv 1` modulo $`I\hat{O}` for an ideal
+{lean}`I` of $`\mathcal{O}_E` with $`N(I) > (2n)^{[E:\mathbb{Q}]}`, then $`y = 1`. -/
 theorem IsFrameFor.eq_one_of_conj_sub_one_mem_completedIdeal {β : Matrix n n E}
     {x : GL n 𝔸ᶠ[E]} {J : Matrix n n ℂ} {y : GL n E} (hβ : IsFrameFor E β x)
     (h₀ : (β.map (φ₀ : E →+* ℂ) * J).PosDef)

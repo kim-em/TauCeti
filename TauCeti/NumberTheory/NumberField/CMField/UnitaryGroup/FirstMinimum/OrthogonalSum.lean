@@ -7,34 +7,46 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FirstMinimum
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.OrthogonalSum.ArchimedeanCoordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first minimum and the height of an orthogonal sum
 
-Let `V` and `V′` be hermitian spaces with an adelic frame over a CM field `E`, and `V ⊕ V′` their
-orthogonal sum (`TauCeti.FramedHermitianSpace.sum`). A nonzero lattice vector of either summand,
-padded with zeros, is a lattice vector of `V ⊕ V′` of the same length, and a nonzero lattice vector
-of `V ⊕ V′` has a nonzero component no longer than itself
-(`TauCeti.FramedHermitianSpace.max_vectorLength_le_vectorLength_sum`). Hence the first minimum of
-`V ⊕ V′`, truncated at one, is the smaller of the two first minima.
+Let $`V` and $`V'` be hermitian spaces with an adelic frame over a CM field $`E`, and $`V \oplus V'`
+their orthogonal sum ({name}`TauCeti.FramedHermitianSpace.sum`). A nonzero lattice vector of either
+summand, padded with zeros, is a lattice vector of $`V \oplus V'` of the same length, and a nonzero
+lattice vector of $`V \oplus V'` has a nonzero component no longer than itself
+({name}`TauCeti.FramedHermitianSpace.max_vectorLength_le_vectorLength_sum`). Hence the first minimum
+of $`V \oplus V'`, truncated at one, is the smaller of the two first minima.
 
-Since moving `V ⊕ V′` by `diag(g, g′)` moves the summands by `g` and `g′`, the height of the
-orthogonal sum at `diag(g, g′)` is the larger of the two heights, and so it is at most their
-product.
+Since moving $`V \oplus V'` by $`\operatorname{diag}(g, g')` moves the summands by $`g` and $`g'`,
+the height of the orthogonal sum at $`\operatorname{diag}(g, g')` is the larger of the two heights,
+and so it is at most their product.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.firstMinimum_sum`: `λ(V ⊕ V′) = min(λ(V), λ(V′))`.
-* `TauCeti.FramedHermitianSpace.height_sum`: `ht_{V ⊕ V′}(diag(g, g′)) = max(ht_V(g), ht_{V′}(g′))`.
-* `TauCeti.FramedHermitianSpace.height_sum_le_mul`:
-  `ht_{V ⊕ V′}(diag(g, g′)) ≤ ht_V(g) · ht_{V′}(g′)`.
+* {forward}`TauCeti.FramedHermitianSpace.firstMinimum_sum`:
+  $`\lambda(V \oplus V') = \min(\lambda(V), \lambda(V'))`.
+* {forward}`TauCeti.FramedHermitianSpace.height_sum`:
+  $`ht_{V \oplus V'}(\operatorname{diag}(g, g')) = \max(ht_V(g), ht_{V'}(g'))`.
+* {forward}`TauCeti.FramedHermitianSpace.height_sum_le_mul`:
+  $`ht_{V \oplus V'}(\operatorname{diag}(g, g')) \le ht_V(g) \cdot ht_{V'}(g')`.
 
 ## Attribution
 
-Ported from `New.Rows.firstMinimum_sum` in `src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean`
-and `New.Space.height_sum` in `src/Lib/Weil/DualPair/KernelDecay.lean` of the community Riemann
-Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at
-commit `bc0e48a9c6`), which descends from grh-lean (https://github.com/lsernau/grh-lean).
+Ported from the source's first-minimum lemma for orthogonal sums of rows in
+[src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean][FirstMinimumShortBases] and the source's
+height lemma for orthogonal sums of spaces in [src/Lib/Weil/DualPair/KernelDecay.lean][KernelDecay]
+of the community Riemann Hypothesis repository
+(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a]), which descends from grh-lean
+(https://github.com/lsernau/grh-lean).
+
+[FirstMinimumShortBases]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean
+[KernelDecay]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/KernelDecay.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public noncomputable section
@@ -47,7 +59,7 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
   {s : ι → ℤˣ} {s' : κ → ℤˣ} (V : FramedHermitianSpace E s) (V' : FramedHermitianSpace E s')
 
-/-- **The first minimum of an orthogonal sum** is the smaller of the first minima of the two
+/-- *The first minimum of an orthogonal sum* is the smaller of the first minima of the two
 summands, all truncated at one. -/
 @[simp]
 theorem firstMinimum_sum :
@@ -78,8 +90,8 @@ theorem firstMinimum_sum :
     · exact (min_le_left _ _).trans ((V.firstMinimum_le_vectorLength h_inl h_ne).trans
         ((le_max_left _ _).trans h_le))
 
-/-- **The height of an orthogonal sum** at a block-diagonal point `diag(p.1, p.2)` is the larger
-of the heights of `p.1` in `V` and of `p.2` in `V′`. -/
+/-- *The height of an orthogonal sum* at a block-diagonal point $`\operatorname{diag}(p_1, p_2)` is
+the larger of the heights of {lean}`p.1` in {lean}`V` and of {lean}`p.2` in $`V'`. -/
 @[simp]
 theorem height_sum (p : adelicUnitaryGroup E s × adelicUnitaryGroup E s') :
     (V.sum V').height (adelicUnitaryGroup.sumHom E s s' p) =
@@ -88,8 +100,8 @@ theorem height_sum (p : adelicUnitaryGroup E s × adelicUnitaryGroup E s') :
   simp only [height_def, sum_smul, firstMinimum_sum]
   exact antitoneOn_inv_pos.map_min (firstMinimum_pos _) (firstMinimum_pos _)
 
-/-- The height of an orthogonal sum at a block-diagonal point `diag(g, g′)` is at most the product
-of the heights of `g` in `V` and of `g′` in `V′`. -/
+/-- The height of an orthogonal sum at a block-diagonal point $`\operatorname{diag}(g, g')` is at
+most the product of the heights of {lean}`g` in {lean}`V` and of $`g'` in $`V'`. -/
 theorem height_sum_le_mul (g : adelicUnitaryGroup E s) (g' : adelicUnitaryGroup E s') :
     (V.sum V').height (adelicUnitaryGroup.sumHom E s s' (g, g')) ≤ V.height g * V'.height g' := by
   rw [height_sum]

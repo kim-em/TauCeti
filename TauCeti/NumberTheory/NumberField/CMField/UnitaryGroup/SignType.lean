@@ -11,70 +11,84 @@ public import TauCeti.RingTheory.Polynomial.RootEnumeration
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Diagonal
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Roots
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign types of frames with an elliptic similitude
 
-Let `E` be a CM field with a CM type `Φ`, write `Φ_w` for the embedding of `Φ` above the infinite
-place `w`, and let `A` be a commutative `E`-algebra with an involution compatible with complex
-conjugation on `E`, such as the finite adeles of `E`. For a matrix `y` over `E`, the complex roots
-of the characteristic polynomial of `y` under `Φ_w` are numbered once and for all by the index
-type `n` (`Polynomial.rootEnumeration`). For signs `ε_w : n → SignType`, the *sign polynomial*
-`Matrix.signPolynomial (Φ_w) y ε_w` is the Lagrange interpolation polynomial of the values `ε_w i`
-at the numbered roots; when `y` is an elliptic similitude these roots are distinct, so it takes the
-value `ε_w i` at the `i`-th root.
+Let $`E` be a CM field with a CM type $`\Phi`, write $`\Phi_w` for the embedding of $`\Phi` above
+the infinite place $`w`, and let $`A` be a commutative $`E`-algebra with an involution compatible
+with complex conjugation on $`E`, such as the finite adeles of $`E`. For a matrix $`y` over $`E`,
+the complex roots of the characteristic polynomial of $`y` under $`\Phi_w` are numbered once and for
+all by the index type $`n` ({name}`Polynomial.rootEnumeration`). For signs
+$`\varepsilon_w : n \to \operatorname{SignType}`, the _sign polynomial_
+$`\operatorname{signPolynomial}(\Phi_w, y, \varepsilon_w)` is the Lagrange interpolation polynomial
+of the values $`\varepsilon_w i` at the numbered roots; when $`y` is an elliptic similitude these
+roots are distinct, so it takes the value $`\varepsilon_w i` at the $`i`-th root.
 
-A pair `(y, x)` with `x ∈ GL_n(A)` has *type* `(ε, ν, F)` (`Matrix.HasSignType`), for signs
-`ε = (ε_w)`, `ν ∈ ℚ` and a set `F` of matrices over `A`, if for some matrix `β` over `E`: `y` is
-an elliptic similitude of `β` with multiplier `ν` (`Matrix.IsEllipticSimilitude`); the Gram matrix
-`xᴴ * β * x` of `β` in the frame `x` lies in `F`; and at each infinite place `w`, the complex form
-`β^{Φ_w} * p_w(y^{Φ_w})` is positive definite, `p_w` being the sign polynomial of `ε_w`. In an
-eigenbasis of `y^{Φ_w}` in which `β^{Φ_w}` is diagonal, this says that the diagonal entry of
-`β^{Φ_w}` at the eigenvector of the `i`-th root has the sign `ε_w i`.
+A pair $`(y, x)` with $`x \in \operatorname{GL}_n(A)` has _type_ $`(\varepsilon, \nu, F)`
+({forward}`Matrix.HasSignType`), for signs $`\varepsilon = (\varepsilon_w)`, $`\nu \in \mathbb{Q}`
+and a set $`F` of matrices over $`A`, if for some matrix $`\beta` over $`E`: $`y` is an elliptic
+similitude of $`\beta` with multiplier $`\nu` ({name}`Matrix.IsEllipticSimilitude`); the Gram matrix
+$`x^{\mathsf{H}} \cdot \beta \cdot x` of $`\beta` in the frame $`x` lies in $`F`; and at each
+infinite place $`w`, the complex form $`\beta^{\Phi_w} \cdot p_w(y^{\Phi_w})` is positive definite,
+$`p_w` being the sign polynomial of $`\varepsilon_w`. In an eigenbasis of $`y^{\Phi_w}` in which
+$`\beta^{\Phi_w}` is diagonal, this says that the diagonal entry of $`\beta^{\Phi_w}` at the
+eigenvector of the $`i`-th root has the sign $`\varepsilon_w i`.
 
-The signs are changed by moving the frame. Let `δ` be a polynomial over `E` whose value at the
-`i`-th root under `Φ_w` has the sign `η_w i`, so that `δ(y)` is invertible
-(`Matrix.isUnit_aeval_iff_forall_eval_rootEnumeration_ne_zero`). Replacing `β` by
-`β * δ(y)` keeps `y` an elliptic similitude with multiplier `ν`, and multiplies the signs at the
-roots by `η` (`Matrix.IsEllipticSimilitude.posDef_map_mul_aeval_signPolynomial_mul_iff`). If
-moreover polynomials `c` over `E` and `g` over `A` satisfy `X * c ≡ ν` and `(conj g)(c) * g ≡ δ`
-modulo the characteristic polynomial of `y`, where `conj g` has the conjugated coefficients of `g`,
-then `g(y)` is invertible (`Matrix.isUnit_aeval_map_of_dvd`, with `p = (conj g)(c)`) and the Gram
-matrix of `β` in the frame `g(y) * x` is that of `β * δ(y)` in the frame `x`
-(`Matrix.conjTranspose_aeval_mul_map_mul_aeval_eq_map_mul_aeval`). Hence `(y, x)` has type
-`(ε * η, ν, F)` if and only if `(y, g(y) * x)` has type `(ε, ν, F)`
-(`Matrix.hasSignType_mul_iff_hasSignType_mul`). As `g(y)` is a polynomial in `y`, it commutes
-with every matrix commuting with `y` (`Matrix.aeval_mul_eq_mul_aeval`).
+The signs are changed by moving the frame. Let $`\delta` be a polynomial over $`E` whose value at
+the $`i`-th root under $`\Phi_w` has the sign $`\eta_w i`, so that $`\delta(y)` is invertible
+({name}`Matrix.isUnit_aeval_iff_forall_eval_rootEnumeration_ne_zero`). Replacing $`\beta` by
+$`\beta \cdot \delta(y)` keeps $`y` an elliptic similitude with multiplier $`\nu`, and multiplies
+the signs at the roots by $`\eta`
+({forward}`Matrix.IsEllipticSimilitude.posDef_map_mul_aeval_signPolynomial_mul_iff`). If moreover
+polynomials $`c` over $`E` and $`g` over $`A` satisfy $`X \cdot c \equiv \nu` and
+$`(\operatorname{conj}(g))(c) \cdot g \equiv \delta` modulo the characteristic polynomial of $`y`,
+where $`\operatorname{conj}(g)` has the conjugated coefficients of $`g`, then $`g(y)` is invertible
+({name (scope := "TauCeti.LinearAlgebra.Matrix.Charpoly.CayleyHamilton")}`Matrix.isUnit_aeval_map_of_dvd`,
+with $`p = (\operatorname{conj}(g))(c)`) and the Gram matrix of $`\beta` in the frame
+$`g(y) \cdot x` is that of $`\beta \cdot \delta(y)` in the frame $`x`
+({name}`Matrix.conjTranspose_aeval_mul_map_mul_aeval_eq_map_mul_aeval`). Hence $`(y, x)` has type
+$`(\varepsilon \cdot \eta, \nu, F)` if and only if $`(y, g(y) \cdot x)` has type
+$`(\varepsilon, \nu, F)` ({forward}`Matrix.hasSignType_mul_iff_hasSignType_mul`). As $`g(y)` is a
+polynomial in $`y`, it commutes with every matrix commuting with $`y`
+({name}`Matrix.aeval_mul_eq_mul_aeval`).
 
-For `A` the finite adeles, class field theory of the CM field `E[X]/(P)`, `P` the characteristic
-polynomial, supplies `δ`, `c` and `g`: `δ` and `g` represent an element `a` with the prescribed
-signs at the infinite places, provided these signs have product `1` over the infinite places of
-`E[X]/(P)`, and a finite idele `u⁻¹` with `a * u * ū = 1`, and `c` represents the
-conjugate of the root of `P`. This is how the signs of an elliptic similitude at the infinite places
-are changed by a finite adelic frame in the comparison of traces between unitary groups.
+For $`A` the finite adeles, class field theory of the CM field $`E[X]/(P)`, $`P` the characteristic
+polynomial, supplies $`\delta`, $`c` and $`g`: $`\delta` and $`g` represent an element $`a` with the
+prescribed signs at the infinite places, provided these signs have product $`1` over the infinite
+places of $`E[X]/(P)`, and a finite idele $`u^{-1}` with {forward_lean}`a * u * ū = 1`, and $`c`
+represents the conjugate of the root of $`P`. This is how the signs of an elliptic similitude at the
+infinite places are changed by a finite adelic frame in the comparison of traces between unitary
+groups.
 
 ## Main definitions
 
-* `Matrix.HasSignType y x Φ ε ν F`: the pair `(y, x)` has type `(ε, ν, F)`.
+* {forward}`Matrix.HasSignType` y x Φ ε ν F: the pair $`(y, x)` has type $`(\varepsilon, \nu, F)`.
 
 ## Main results
 
-* `Matrix.HasSignType.irreducible_charpoly`, `Matrix.HasSignType.star_mul_self_of_mem_roots`:
-  a matrix with a sign type has an irreducible characteristic polynomial whose complex roots `r`
-  satisfy `star r * r = ν`.
-* `Matrix.IsEllipticSimilitude.posDef_map_mul_aeval_signPolynomial_mul_iff`: changing the form by
-  `δ(y)` multiplies the signs by those of `δ` at the roots.
-* `Matrix.hasSignType_mul_iff_hasSignType_mul`: **change of signs**, `(y, x)` has type
-  `(ε * η, ν, F)` if and only if `(y, g(y) * x)` has type `(ε, ν, F)`.
+* {forward}`Matrix.HasSignType.irreducible_charpoly`,
+  {forward}`Matrix.HasSignType.star_mul_self_of_mem_roots`: a matrix with a sign type has an
+  irreducible characteristic polynomial whose complex roots $`r` satisfy
+  $`\operatorname{star}(r) \cdot r = \nu`.
+* {forward}`Matrix.IsEllipticSimilitude.posDef_map_mul_aeval_signPolynomial_mul_iff`: changing the
+  form by $`\delta(y)` multiplies the signs by those of $`\delta` at the roots.
+* {forward}`Matrix.hasSignType_mul_iff_hasSignType_mul`: *change of signs*, $`(y, x)` has type
+  $`(\varepsilon \cdot \eta, \nu, F)` if and only if $`(y, g(y) \cdot x)` has type
+  $`(\varepsilon, \nu, F)`.
 
 ## Provenance
 
 The definitions and the change of signs follow the shorter formal proof of the ShortGRH family,
 grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`src/Lib/Adelic/TraceFormula/ChangingSigns.lean` (`New.Variety.HasSignType`,
-`New.Variety.posDef_mul_interpolate_iff`, `New.Variety.gram_aeval_eq_map_mul_aeval`,
-`New.Variety.exists_aeval_hasSignType_mul_iff`); the formal proofs here are written
-independently.
+[src/Lib/Adelic/TraceFormula/ChangingSigns.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/TraceFormula/ChangingSigns.lean)
+(the source's sign-type definition (here {forward}`Matrix.HasSignType`), its lemmas on how
+multiplying the form by $`\delta(y)` changes its signs at an infinite place, that the Gram matrix
+in the frame $`g(y)` is $`\beta \delta(y)`, and that a polynomial over the finite adeles shifts
+the sign type); the formal proofs here are written independently.
 -/
 
 public section
@@ -89,13 +103,15 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 variable {E : Type*} [Field E] [CharZero E] [Algebra.IsIntegral ℚ E] [IsCMField E]
   {A : Type*} [CommRing A] [StarRing A] [Algebra E A]
 
-/-- A pair `(y, x)`, with `y` a matrix over the CM field `E` and `x` an invertible matrix over a
-commutative `E`-algebra `A` with involution, **has type `(ε, ν, F)`** for the CM type `Φ`, signs
-`ε w : n → SignType` at the infinite places `w`, `ν ∈ ℚ` and a set `F` of matrices over `A`, if
-there is a matrix `β` over `E` such that `y` is an elliptic similitude of `β` with multiplier `ν`,
-the Gram matrix `xᴴ * β * x` lies in `F`, and at every infinite place `w` the complex form
-`β^{Φ_w} * p_w(y^{Φ_w})` is positive definite, `p_w` the sign polynomial of `ε w` at the
-embedding `Φ_w` of `Φ` above `w`. -/
+/-- A pair $`(y, x)`, with {lean}`y` a matrix over the CM field {lean}`E` and {lean}`x` an
+invertible matrix over a commutative {lean}`E`-algebra {lean}`A` with involution, *has type
+$`(\varepsilon, \nu, F)`* for the CM type {lean}`Φ`, signs
+$`\varepsilon(w) : n \to \operatorname{SignType}` at the infinite places $`w`, $`\nu \in \mathbb{Q}`
+and a set {lean}`F` of matrices over {lean}`A`, if there is a matrix $`\beta` over {lean}`E` such
+that {lean}`y` is an elliptic similitude of $`\beta` with multiplier {lean}`ν`, the Gram matrix
+$`x^{\mathsf{H}} \cdot \beta \cdot x` lies in {lean}`F`, and at every infinite place $`w` the
+complex form $`\beta^{\Phi_w} \cdot p_w(y^{\Phi_w})` is positive definite, $`p_w` the sign
+polynomial of $`\varepsilon w` at the embedding $`\Phi_w` of {lean}`Φ` above $`w`. -/
 def HasSignType (y : Matrix n n E) (x : GL n A) (Φ : TauCeti.CMType E)
     (ε : InfinitePlace E → n → SignType) (ν : ℚ) (F : Set (Matrix n n A)) : Prop :=
   ∃ β : Matrix n n E, y.IsEllipticSimilitude β ν ∧
@@ -103,7 +119,7 @@ def HasSignType (y : Matrix n n E) (x : GL n A) (Φ : TauCeti.CMType E)
     ∀ w : InfinitePlace E, (β.map (Φ.embedding w) *
       aeval (y.map (Φ.embedding w)) (signPolynomial (Φ.embedding w) y (ε w))).PosDef
 
-/-- The defining property of `Matrix.HasSignType`. -/
+/-- The defining property of {name}`Matrix.HasSignType`. -/
 theorem hasSignType_iff {y : Matrix n n E} {x : GL n A} {Φ : TauCeti.CMType E}
     {ε : InfinitePlace E → n → SignType} {ν : ℚ} {F : Set (Matrix n n A)} :
     y.HasSignType x Φ ε ν F ↔ ∃ β : Matrix n n E, y.IsEllipticSimilitude β ν ∧
@@ -112,15 +128,16 @@ theorem hasSignType_iff {y : Matrix n n E} {x : GL n A} {Φ : TauCeti.CMType E}
         aeval (y.map (Φ.embedding w)) (signPolynomial (Φ.embedding w) y (ε w))).PosDef :=
   Iff.rfl
 
-/-- A matrix `y` with a sign type has an irreducible characteristic polynomial. -/
+/-- A matrix {lean}`y` with a sign type has an irreducible characteristic polynomial. -/
 theorem HasSignType.irreducible_charpoly {y : Matrix n n E} {x : GL n A} {Φ : TauCeti.CMType E}
     {ε : InfinitePlace E → n → SignType} {ν : ℚ} {F : Set (Matrix n n A)}
     (h : y.HasSignType x Φ ε ν F) : Irreducible y.charpoly := by
   obtain ⟨_, hβ, -⟩ := hasSignType_iff.1 h
   exact hβ.irreducible_charpoly
 
-/-- If `(y, x)` has type `(ε, ν, F)`, every complex root `r` of the characteristic polynomial of
-`y` under every complex embedding of `E` satisfies `star r * r = ν`. -/
+/-- If $`(y, x)` has type $`(\varepsilon, \nu, F)`, every complex root {lean}`r` of the
+characteristic polynomial of {lean}`y` under every complex embedding of {lean}`E` satisfies
+{lean}`star r * r = ν`. -/
 theorem HasSignType.star_mul_self_of_mem_roots {y : Matrix n n E} {x : GL n A}
     {Φ : TauCeti.CMType E} {ε : InfinitePlace E → n → SignType} {ν : ℚ} {F : Set (Matrix n n A)}
     (h : y.HasSignType x Φ ε ν F) :
@@ -130,11 +147,14 @@ theorem HasSignType.star_mul_self_of_mem_roots {y : Matrix n n E} {x : GL n A}
 
 variable {y β : Matrix n n E} {ν : ℚ}
 
-/-- **Changing the form by `δ(y)` multiplies the signs by those of `δ`.** Let `y` be an elliptic
-similitude of `β` and `φ` a complex embedding, and let `δ` be a polynomial over `E` whose value at
-the `i`-th complex root of the characteristic polynomial of `y` under `φ` has the sign `η i`, that
-is `0 < η i * δ^φ(r_i)`. Then `(β * δ(y))^φ * p_{ε * η}(y^φ)` is positive definite if and only if
-`β^φ * p_ε(y^φ)` is, where `p_ε` is the sign polynomial of `ε`. -/
+/-- *Changing the form by $`\delta(y)` multiplies the signs by those of {lean}`δ`.* Let {lean}`y` be
+an elliptic similitude of {lean}`β` and {lean}`φ` a complex embedding, and let {lean}`δ` be a
+polynomial over {lean}`E` whose value at the $`i`-th complex root of the characteristic polynomial
+of {lean}`y` under {lean}`φ` has the sign $`\eta i`, that is
+$`0 < \eta(i) \cdot \delta^{\varphi}(r_i)`. Then
+$`(\beta \cdot \delta(y))^{\varphi} \cdot p_{\varepsilon \cdot \eta}(y^{\varphi})` is positive
+definite if and only if $`\beta^{\varphi} \cdot p_{\varepsilon}(y^{\varphi})` is, where
+$`p_{\varepsilon}` is the sign polynomial of {lean}`ε`. -/
 theorem IsEllipticSimilitude.posDef_map_mul_aeval_signPolynomial_mul_iff
     (h : y.IsEllipticSimilitude β ν) (φ : E →+* ℂ) {δ : E[X]} {η : n → SignType}
     (hη : ∀ i, 0 < (η i : ℂ) * (δ.map φ).eval ((y.charpoly.map φ).rootEnumeration ℂ n i))
@@ -162,15 +182,18 @@ theorem IsEllipticSimilitude.posDef_map_mul_aeval_signPolynomial_mul_iff
   rw [hcomm]
   exact mul_pos_iff_of_pos_left (hη j)
 
-/-- **Change of signs.** Let `y` be a matrix over the CM field `E`, `η` signs at the infinite places
-and `δ` a polynomial over `E` whose value at the `i`-th complex root of the characteristic
-polynomial of `y` under the embedding `Φ_w` of the CM type above `w` has the sign `η w i`. Let `c`
-be a polynomial over `E` with `X * c ≡ ν` modulo the characteristic polynomial of `y`, and `g` a
-polynomial over `A` with `(conj g)(c) * g ≡ δ` modulo its image in `A[X]`, where `conj g` has the
-conjugated coefficients of `g`. For an invertible matrix `U` over `A` equal to `g(y)` (such a `U`
-exists by `Matrix.isUnit_aeval_iff_forall_eval_rootEnumeration_ne_zero` and
-`Matrix.isUnit_aeval_map_of_dvd`), the pair `(y, x)` has type `(ε * η, ν, F)` if and only if
-`(y, U * x)` has type `(ε, ν, F)`. -/
+/-- *Change of signs.* Let {lean}`y` be a matrix over the CM field {lean}`E`, {lean}`η` signs at the
+infinite places and {lean}`δ` a polynomial over {lean}`E` whose value at the $`i`-th complex root of
+the characteristic polynomial of {lean}`y` under the embedding $`\Phi_w` of the CM type above $`w`
+has the sign $`\eta w i`. Let {lean}`c` be a polynomial over {lean}`E` with $`X \cdot c \equiv \nu`
+modulo the characteristic polynomial of {lean}`y`, and {lean}`g` a polynomial over {lean}`A` with
+$`(\operatorname{conj}(g))(c) \cdot g \equiv \delta` modulo its image in $`A[X]`, where
+$`\operatorname{conj}(g)` has the conjugated coefficients of {lean}`g`. For an invertible matrix
+{lean}`U` over {lean}`A` equal to $`g(y)` (such a {lean}`U` exists by
+{name}`Matrix.isUnit_aeval_iff_forall_eval_rootEnumeration_ne_zero` and
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Charpoly.CayleyHamilton")}`Matrix.isUnit_aeval_map_of_dvd`),
+the pair $`(y, x)` has type $`(\varepsilon \cdot \eta, \nu, F)` if and only if $`(y, U \cdot x)` has
+type $`(\varepsilon, \nu, F)`. -/
 theorem hasSignType_mul_iff_hasSignType_mul [StarModule E A] {Φ : TauCeti.CMType E}
     {η : InfinitePlace E → n → SignType} {δ c : E[X]} {g : A[X]}
     (hη : ∀ w i, 0 < (η w i : ℂ) * (δ.map (Φ.embedding w)).eval

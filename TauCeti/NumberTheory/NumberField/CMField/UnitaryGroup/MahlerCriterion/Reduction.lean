@@ -11,40 +11,48 @@ import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Dilation
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FirstMinimum.MaxCompact
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.TraceCoordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction to bounded height with archimedean factors of bounded norm
 
-Let `E` be a CM field, `V` a hermitian space with an adelic frame of signs `s`, `G(s)` its adelic
-unitary group, `Γ_V` its rational points and `ht_V` its height. Mahler's criterion puts the points
-of bounded height in `Γ_V C` for a compact set `C`. This file removes the bound on the height, at
-the cost of archimedean factors whose number is logarithmic in the height: every `g ∈ G(s)` is
-`γ⁻¹ z k₁ ⋯ k_m` with `γ ∈ Γ_V`, `z` in a fixed compact set, `2^m ≤ ht_V(g)`, and each `kᵢ`
-archimedean with complex matrix of operator norm at most `2` at every infinite place.
+Let $`E` be a CM field, $`V` a hermitian space with an adelic frame of signs $`s`, $`G(s)` its
+adelic unitary group, $`\Gamma_V` its rational points and $`ht_V` its height. Mahler's criterion
+puts the points of bounded height in $`\Gamma_V C` for a compact set $`C`. This file removes the
+bound on the height, at the cost of archimedean factors whose number is logarithmic in the height:
+every $`g \in G(s)` is $`\gamma^{-1} z k_1 \cdots k_m` with $`\gamma \in \Gamma_V`, $`z` in a fixed
+compact set, $`2^m \le ht_V(g)`, and each $`k_i` archimedean with complex matrix of operator norm at
+most $`2` at every infinite place.
 
-Lattice vectors whose lengths have product below `1` are orthogonal, since their pairing is an
-algebraic integer that is small at every infinite place. So the lattice vectors of `V · g` of
-length below `1` span a totally isotropic subspace at every infinite place, and one archimedean
-element close to `1` doubles all of them at once. This halves the height, or brings it below `2`.
+Lattice vectors whose lengths have product below $`1` are orthogonal, since their pairing is an
+algebraic integer that is small at every infinite place. So the lattice vectors of $`V \cdot g` of
+length below $`1` span a totally isotropic subspace at every infinite place, and one archimedean
+element close to $`1` doubles all of them at once. This halves the height, or brings it below $`2`.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.isCompact_setOf_finitePart_eq_one_and_norm_archMatrixAt_le`: the
-  archimedean points whose matrices have operator norm at most `R` form a compact set.
-* `TauCeti.FramedHermitianSpace.exists_archCoords_smul_inv_eq_two_smul`: one archimedean point
-  doubles all lattice vectors of length below `1`.
-* `TauCeti.FramedHermitianSpace.exists_height_mul_inv_le_max`: one archimedean point of norm at
-  most `2` brings the height to at most `max (ht_V(g) / 2) 2`.
-* `TauCeti.FramedHermitianSpace.exists_isCompact_forall_exists_rationalPoints_mul_mul_inv_mem`:
+* {forward}`TauCeti.FramedHermitianSpace.isCompact_setOf_finitePart_eq_one_and_norm_archMatrixAt_le`:
+  the archimedean points whose matrices have operator norm at most $`R` form a compact set.
+* {forward}`TauCeti.FramedHermitianSpace.exists_archCoords_smul_inv_eq_two_smul`: one archimedean
+  point doubles all lattice vectors of length below $`1`.
+* {forward}`TauCeti.FramedHermitianSpace.exists_height_mul_inv_le_max`: one archimedean point of
+  norm at most $`2` brings the height to at most $`\max (ht_V(g) / 2) 2`.
+* {forward}`TauCeti.FramedHermitianSpace.exists_isCompact_forall_exists_rationalPoints_mul_mul_inv_mem`:
   the reduction of every point to a compact set.
 
 ## Attribution
 
-Ported from `New.Space.exists_height_mul_inv_le_max` and
-`New.Space.exists_reduction_norm_le_height` in `src/Lib/Weil/DualPair/ThetaLiftConvergence.lean`
-of leanprover-community/riemann-hypothesis at `bc0e48a9c6`
+Ported from the source's height lemma (ported here as
+{forward}`TauCeti.FramedHermitianSpace.exists_height_mul_inv_le_max`) and the source's reduction
+lemma in [src/Lib/Weil/DualPair/ThetaLiftConvergence.lean][ThetaLiftConvergence] of
+leanprover-community/riemann-hypothesis at [bc0e48a9c6][riemannhypothesis-bc0e48a]
 (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
 https://github.com/lsernau/grh-lean).
+
+[ThetaLiftConvergence]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ThetaLiftConvergence.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -62,8 +70,8 @@ variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [De
 /-! ### Archimedean points of bounded norm -/
 
 variable (E s) in
-/-- The archimedean points of `G(s)`, those with finite component `1`, whose complex matrix has
-operator norm at most `R` at every infinite place form a compact set. -/
+/-- The archimedean points of $`G(s)`, those with finite component $`1`, whose complex matrix has
+operator norm at most {lean}`R` at every infinite place form a compact set. -/
 theorem isCompact_setOf_finitePart_eq_one_and_norm_archMatrixAt_le (R : ℝ) :
     IsCompact {k : adelicUnitaryGroup E s | adelicUnitaryGroup.finitePart E s k = 1 ∧
       ∀ w, ‖adelicUnitaryGroup.archMatrixAt w k‖ ≤ R} := by
@@ -82,13 +90,14 @@ theorem isCompact_setOf_finitePart_eq_one_and_norm_archMatrixAt_le (R : ℝ) :
 
 /-! ### One step of reduction -/
 
-/-- The coordinates at `w` of the lattice vectors of `W` of length below `1`, as the columns of a
-matrix. -/
+/-- The coordinates at {lean}`w` of the lattice vectors of {lean}`W` of length below $`1`, as the
+columns of a matrix. -/
 private abbrev shortMatrix (W : FramedHermitianSpace E s) (w : InfinitePlace E) :
     Matrix ι {y : ι → E // y ∈ W.lattice ∧ W.vectorLength y < 1} ℂ :=
   fun i y ↦ W.archCoords y (i, w)
 
-/-- The columns of `shortMatrix W w` span a totally isotropic subspace for the form `diag(s)`. -/
+/-- The columns of {lean}`shortMatrix W w` span a totally isotropic subspace for the form
+$`\operatorname{diag}(s)`. -/
 private theorem shortMatrix_isotropic (W : FramedHermitianSpace E s) (w : InfinitePlace E) :
     (shortMatrix W w)ᴴ * diagonal (fun i ↦ ((s i : ℤ) : ℂ)) * shortMatrix W w = 0 := by
   ext ⟨y', hy'⟩ ⟨y, hy⟩
@@ -101,9 +110,10 @@ private theorem shortMatrix_isotropic (W : FramedHermitianSpace E s) (w : Infini
   simp only [dotProduct, mulVec_diagonal, PiLp.sign_apply, Units.smul_def, zsmul_eq_mul]
   exact Finset.sum_congr rfl fun i _ ↦ by simp [shortMatrix]; ring
 
-/-- **Doubling the short vectors.** There is an archimedean point `k ∈ G(s)` such that the complex
-matrices of `k` and of `k⁻¹` have operator norm at most `2` at every infinite place, and moving `V`
-by `k⁻¹` doubles the coordinates of every lattice vector of length below `1`. -/
+/-- *Doubling the short vectors.* There is an archimedean point $`k \in G(s)` such that the complex
+matrices of $`k` and of $`k^{-1}` have operator norm at most $`2` at every infinite place, and
+moving {lean}`V` by $`k^{-1}` doubles the coordinates of every lattice vector of length below $`1`.
+-/
 theorem exists_archCoords_smul_inv_eq_two_smul :
     ∃ k : adelicUnitaryGroup E s, adelicUnitaryGroup.finitePart E s k = 1 ∧
       (∀ w, ‖adelicUnitaryGroup.archMatrixAt w k‖ ≤ 2) ∧
@@ -156,9 +166,9 @@ theorem exists_archCoords_smul_inv_eq_two_smul :
   rw [hcol, ← col_mul_eq_mulVec_col, hz_dil w, col_smul]
   simp [shortMatrix]
 
-/-- **One step of reduction.** For `g ∈ G(s)` there is an archimedean point `k`, whose complex
-matrix has operator norm at most `2` at every infinite place, with
-`ht_V(g k⁻¹) ≤ max (ht_V(g) / 2) 2`. -/
+/-- *One step of reduction.* For $`g \in G(s)` there is an archimedean point $`k`, whose complex
+matrix has operator norm at most $`2` at every infinite place, with
+$`ht_V(g k^{-1}) \le \max (ht_V(g) / 2) 2`. -/
 theorem exists_height_mul_inv_le_max (g : adelicUnitaryGroup E s) :
     ∃ k : adelicUnitaryGroup E s, (adelicUnitaryGroup.finitePart E s k = 1 ∧
       ∀ w, ‖adelicUnitaryGroup.archMatrixAt w k‖ ≤ 2) ∧
@@ -193,9 +203,11 @@ theorem exists_height_mul_inv_le_max (g : adelicUnitaryGroup E s) :
 
 /-! ### Reduction of every point -/
 
-/-- **Reduction with a height bound.** There is a compact set `Ω ⊆ G(s)` such that every `g` has
-`γ ∈ Γ_V` and a list `l` of archimedean points, each of complex matrix of operator norm at most `2`
-at every infinite place, with `2 ^ l.length ≤ ht_V(g)` and `γ g (∏ l)⁻¹ ∈ Ω`. -/
+/-- *Reduction with a height bound.* There is a compact set $`\Omega \subseteq G(s)` such that every
+$`g` has $`\gamma \in \Gamma_V` and a list $`l` of archimedean points, each of complex matrix of
+operator norm at most $`2` at every infinite place, with
+$`2^{\operatorname{length}(l)} \le \operatorname{ht}_V(g)` and
+$`\gamma g (\prod l)^{-1} \in \Omega`. -/
 theorem exists_isCompact_forall_exists_rationalPoints_mul_mul_inv_mem :
     ∃ Ω : Set (adelicUnitaryGroup E s), IsCompact Ω ∧ ∀ g : adelicUnitaryGroup E s,
       ∃ γ ∈ V.rationalPoints, ∃ l : List (adelicUnitaryGroup E s),

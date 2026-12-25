@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RowLevel
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLevel.Scalar
 
+set_option doc.verso true
+
 /-!
 # Scalar matrices at row congruence levels
 
@@ -26,8 +28,8 @@ open FiniteAdeleRing
 
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
 
-/-- For an integral scalar matrix, the row congruence modulo `N` is equivalent to the full
-matrix congruence modulo `N`. -/
+/-- For an integral scalar matrix, the row congruence modulo {lean}`N` is equivalent to the full
+matrix congruence modulo {lean}`N`. -/
 theorem integralScalar_mem_rowUnitaryLevel_iff (z : unitary (integralAdeles (𝓞 E) E))
     (M N : Ideal (𝓞 E)) (i : ι) :
     integralScalar E ι z ∈ rowUnitaryLevel E M N i ↔

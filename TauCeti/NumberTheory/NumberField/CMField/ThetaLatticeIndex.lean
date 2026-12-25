@@ -8,18 +8,23 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.AbsNorm
 public import TauCeti.NumberTheory.NumberField.FractionalIdeal.PiIndex
 
+set_option doc.verso true
+
 /-!
 # Indices of the scaled lattices in theta Fourier inversion
 
-If `δ` is an algebraic integer in a CM field with `δ * conj δ = N ≠ 0`, the quotients
-`δ⁻¹ Iⁿ / Iⁿ` and `Iⁿ / conj(δ) Iⁿ` have order `N ^ (f * n)`, where `f` is the number
-of infinite places and `Iⁿ` is the Cartesian power. These quotients index the translations and
-the characters used to recover a theta section of the smaller lattice.
+If $`\delta` is an algebraic integer in a CM field with
+$`\delta \cdot \overline{\delta} = N \neq 0`, the quotients $`\delta^{-1} I^n / I^n` and
+$`I^n / \overline{\delta} I^n` have order $`N^{f n}`, where $`f` is the number of infinite places
+and $`I^n` is the Cartesian power. These quotients index the translations and the characters used
+to recover a theta section of the smaller lattice.
 
-This gives the cardinality input `New.card_representatives_idealLattice` of
-[lsernau/grh-lean, `Lib/Weil/Construction/FourierInversion.lean`][short-proof].
+This gives the cardinality input
+[`New.card_representatives_idealLattice`][card_representatives_idealLattice-301] of
+[lsernau/grh-lean, {lit}`Lib/Weil/Construction/FourierInversion.lean`][short-proof].
 Here the index is computed using the absolute norm ratio of fractional ideals.
 
+[card_representatives_idealLattice-301]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/FourierInversion.lean#L301
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/FourierInversion.lean
 -/
 
@@ -58,8 +63,8 @@ private theorem natCard_quotient_pi_of_eq_spanSingleton_mul (ι : Type*) [Fintyp
   simp only [mul_div_cancel_right₀ _ hI, ← pow_mul] at H
   exact_mod_cast H
 
-/-- If `δ * conj δ = N ≠ 0`, the quotient `δ⁻¹ Iⁿ / Iⁿ` has order `N ^ (f * n)`,
-where `f` is the number of infinite places. -/
+/-- If $`\delta \cdot \operatorname{conj}(\delta) = N \ne 0`, the quotient $`\delta^{-1} I^n / I^n`
+has order $`N^{f \cdot n}`, where $`f` is the number of infinite places. -/
 theorem natCard_quotient_pi_spanSingleton_inv_mul (ι : Type*) [Fintype ι]
     (I : (FractionalIdeal (𝓞 E)⁰ E)ˣ) {δ : 𝓞 E} {N : ℕ} (hN : N ≠ 0)
     (hδ : (δ : E) * complexConj E (δ : E) = N) :
@@ -81,8 +86,9 @@ theorem natCard_quotient_pi_spanSingleton_inv_mul (ι : Type*) [Fintype ι]
   have H := natCard_quotient_pi_of_eq_spanSingleton_mul ι J I hI hδ
   rwa [hJ] at H
 
-/-- If `δ * conj δ = N ≠ 0`, the quotient `Iⁿ / conj(δ) Iⁿ` has order `N ^ (f * n)`,
-where `f` is the number of infinite places. -/
+/-- If $`\delta \cdot \operatorname{conj}(\delta) = N \ne 0`, the quotient
+$`I^n / \operatorname{conj}(\delta) I^n` has order $`N^{f \cdot n}`, where $`f` is the number of
+infinite places. -/
 theorem natCard_quotient_pi_spanSingleton_complexConj_mul (ι : Type*) [Fintype ι]
     (I : (FractionalIdeal (𝓞 E)⁰ E)ˣ) {δ : 𝓞 E} {N : ℕ} (hN : N ≠ 0)
     (hδ : (δ : E) * complexConj E (δ : E) = N) :

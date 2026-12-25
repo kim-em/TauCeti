@@ -8,60 +8,71 @@ module
 public import TauCeti.Analysis.HeisenbergModel.LatticeVacuum
 public import TauCeti.NumberTheory.NumberField.CMField.HeisenbergDatum
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Data
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite Heisenberg datum of Weil data and its lattice vacuum
 
-Let `E` be a CM field with Weil data `(j, α, υ)`, finite adeles `𝔸_f` and integral finite adeles
-`Ô`, let `ψ₀(z) = ψ_f(j α (conj α) z)` be the character of `𝔸_f` for which `Ô` is self-dual
-(`TauCeti.WeilData.selfDualAddChar`), `c₀ = (1 − j⁻¹)/2` and `semi(z) = ψ₀(½ c₀ z* z)` the
-semicharacter on `𝔸_fⁿ` (`TauCeti.WeilData.semichar`). This file defines the Heisenberg datum
-and the vacuum of the reproducing model at the finite places:
+Let $`E` be a CM field with Weil data $`(j, \alpha, \upsilon)`, finite adeles $`\mathbb{A}_f` and
+integral finite adeles {forward_lean}`Ô`, let
+$`\psi_0(z) = \psi_f(j(\alpha, \operatorname{conj}(\alpha), z))` be the character of $`\mathbb{A}_f`
+for which {forward_lean}`Ô` is self-dual ({name}`TauCeti.WeilData.selfDualAddChar`),
+$`c_0 = (1 - j^{-1})/2` and $`\operatorname{semi}(z) = \psi_0(\tfrac{1}{2} c_0 z^* z)` the
+semicharacter on $`\mathbb{A}_f^n` ({name}`TauCeti.WeilData.semichar`). This file defines the
+Heisenberg datum and the vacuum of the reproducing model at the finite places:
 
-* the **finite Heisenberg datum** `β_f(x, y) = ψ₀(½ y* x)` on `𝔸_fⁿ`
-  (`TauCeti.WeilData.finiteDatum`). It is the finite part `ψ_f(½ j · y* x)` of the adelic
-  Heisenberg datum read in the finite coordinates `x = α z`
-  (`TauCeti.finiteHeisenbergDatum_smul_smul`);
-* the **finite vacuum** `e_f`, equal to `semi(z)` for `z ∈ Ôⁿ` and to `0` otherwise
-  (`TauCeti.WeilData.finiteVacuum`).
+* the *finite Heisenberg datum* $`\beta_f(x, y) = \psi_0(\tfrac{1}{2} y^* x)` on $`\mathbb{A}_f^n`
+  ({forward}`TauCeti.WeilData.finiteDatum`). It is the finite part
+  $`\psi_f(\tfrac{1}{2} j \cdot y^* x)` of the adelic Heisenberg datum read in the finite
+  coordinates $`x = \alpha z` ({name}`TauCeti.finiteHeisenbergDatum_smul_smul`);
+* the *finite vacuum* $`e_f`, equal to $`\operatorname{semi}(z)` for $`z \in \hat{O}^n` and to $`0`
+  otherwise ({forward}`TauCeti.WeilData.finiteVacuum`).
 
-The main result is that `e_f` is a vacuum for `β_f` and every translation-invariant measure giving
-`Ôⁿ` mass one (`TauCeti.WeilData.isVacuum_finiteVacuum`), so that the reproducing model of `β_f`
-and `e_f` is defined. It is an instance of the abstract lattice vacuum
-`TauCeti.HeisenbergDatum.isVacuum_indicator`, with two arithmetic inputs:
+The main result is that $`e_f` is a vacuum for $`\beta_f` and every translation-invariant measure
+giving $`\hat{O}^n` mass one ({forward}`TauCeti.WeilData.isVacuum_finiteVacuum`), so that the
+reproducing model of $`\beta_f` and $`e_f` is defined. It is an instance of the abstract lattice
+vacuum {name}`TauCeti.HeisenbergDatum.isVacuum_indicator`, with two arithmetic inputs:
 
-* **self-duality of `Ôⁿ`** for `β_f²` (`TauCeti.WeilData.forall_finiteDatum_sq_eq_one_iff`),
-  which reduces to the self-duality of `Ô` for `ψ₀`
-  (`TauCeti.WeilData.forall_selfDualAddChar_mul_eq_one_iff`) on the vectors `u eᵢ`, `u ∈ Ô`;
-* the **semicharacter law** `semi(a + b) = semi(a) semi(b) β_f(a, b)` on `Ôⁿ`
-  (`TauCeti.WeilData.semichar_add_of_forall_mem`), with its form off `Ôⁿ`
-  (`TauCeti.WeilData.semichar_mul_semichar_mul_finiteDatum_mul_semichar`).
+* *self-duality of $`\hat{O}^n`* for $`\beta_f^2`
+  ({forward}`TauCeti.WeilData.forall_finiteDatum_sq_eq_one_iff`), which reduces to the self-duality
+  of {forward_lean}`Ô` for $`\psi_0`
+  ({name}`TauCeti.WeilData.forall_selfDualAddChar_mul_eq_one_iff`) on the vectors $`u e_i`,
+  $`u \in \hat{O}`;
+* the *semicharacter law*
+  $`\operatorname{semi}(a + b) = \operatorname{semi}(a) \operatorname{semi}(b) \beta_f(a, b)` on
+  $`\hat{O}^n` ({name}`TauCeti.WeilData.semichar_add_of_forall_mem`), with its form off $`\hat{O}^n`
+  ({forward}`TauCeti.WeilData.semichar_mul_semichar_mul_finiteDatum_mul_semichar`).
 
 ## Main definitions
 
-* `TauCeti.WeilData.finiteDatum`: the Heisenberg datum `ψ₀(½ y* x)` on `𝔸_fⁿ`.
-* `TauCeti.WeilData.finiteVacuum`: the extension by zero of the semicharacter on `Ôⁿ`.
+* {forward}`TauCeti.WeilData.finiteDatum`: the Heisenberg datum $`\psi_0(\tfrac{1}{2} y^* x)` on
+  $`\mathbb{A}_f^n`.
+* {forward}`TauCeti.WeilData.finiteVacuum`: the extension by zero of the semicharacter on
+  $`\hat{O}^n`.
 
 ## Main results
 
-* `TauCeti.WeilData.finiteDatum_apply`: `β_f(x, y) = ψ₀(½ y* x)`.
-* `TauCeti.WeilData.forall_finiteDatum_sq_eq_one_iff`: self-duality of `Ôⁿ` for `β_f²`.
-* `TauCeti.WeilData.isVacuum_finiteVacuum`: `e_f` is a vacuum for `β_f`.
-* `TauCeti.WeilData.finiteVacuum_sumElim_comp_symm`: `e_f` splits along a splitting
-  `n₁ ⊕ n₂ ≃ n` of the coordinates.
+* {forward}`TauCeti.WeilData.finiteDatum_apply`: $`\beta_f(x, y) = \psi_0(\tfrac{1}{2} y^* x)`.
+* {forward}`TauCeti.WeilData.forall_finiteDatum_sq_eq_one_iff`: self-duality of $`\hat{O}^n` for
+  $`\beta_f^2`.
+* {forward}`TauCeti.WeilData.isVacuum_finiteVacuum`: $`e_f` is a vacuum for $`\beta_f`.
+* {forward}`TauCeti.WeilData.finiteVacuum_sumElim_comp_symm`: $`e_f` splits along a splitting
+  $`n_1 \oplus n_2 \simeq n` of the coordinates.
 
 ## Attribution
 
-The finite datum, the lattice vacuum and the statement that it is a vacuum follow
-`New.stdLattice.finHeisenberg`, `New.stdLattice.finVac` and `New.stdLattice.isVacuum_finVac` in
-`src/Lib/Weil/Construction/FiniteMultiplier.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The proof here
-is written independently, as an instance of the abstract lattice vacuum.
+The finite datum, the lattice vacuum and the statement that it is a vacuum follow the source's
+finite Heisenberg datum, the source's finite vacuum and the source's lemma that the finite vacuum is
+a vacuum in the source file src/Lib/Weil/Construction/FiniteMultiplier.lean of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The proof here is
+written independently, as an instance of the abstract lattice vacuum.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
-* S. S. Kudla, *Splitting metaplectic covers of dual reductive pairs*, Israel J. Math. 87 (1994).
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
+* S. S. Kudla, _Splitting metaplectic covers of dual reductive pairs_, Israel J. Math. 87 (1994).
 -/
 
 public section
@@ -83,22 +94,23 @@ section Datum
 
 variable [DecidableEq n]
 
-/-- The diagonal image of `j / 2` in the finite adeles is purely imaginary. -/
+/-- The diagonal image of $`j / 2` in the finite adeles is purely imaginary. -/
 private theorem algebraMap_j_div_two_mem_skewAdjoint :
     algebraMap E 𝔸ᶠ[E] (W.j / 2) ∈ skewAdjoint 𝔸ᶠ[E] := by
   rw [skewAdjoint.mem_iff, ← algebraMap_star_comm, ← map_neg, star_div₀, star_ofNat, W.star_j,
     neg_div]
 
-/-- The **finite Heisenberg datum** `β_f(x, y) = ψ₀(½ y* x)` on `𝔸_fⁿ` of Weil data
-(`TauCeti.WeilData.finiteDatum_apply`): the datum `ψ_f(t · y* x)` of `t = α (j / 2) (conj α)`.
-It is the finite part `ψ_f(½ j · y* x)` of the adelic Heisenberg datum, read in the finite
-coordinates `x = α z` (`TauCeti.finiteHeisenbergDatum_smul_smul`). -/
+/-- The *finite Heisenberg datum* $`\beta_f(x, y) = \psi_0(\tfrac{1}{2} y^* x)` on $`\mathbb{A}_f^n`
+of Weil data ({forward}`TauCeti.WeilData.finiteDatum_apply`): the datum $`\psi_f(t \cdot y^* x)` of
+$`t = \alpha(j / 2, \operatorname{conj}(\alpha))`. It is the finite part
+$`\psi_f(\tfrac{1}{2} j \cdot y^* x)` of the adelic Heisenberg datum, read in the finite coordinates
+$`x = \alpha z` ({name}`TauCeti.finiteHeisenbergDatum_smul_smul`). -/
 def finiteDatum : HeisenbergDatum (n → 𝔸ᶠ[E]) :=
   finiteHeisenbergDatum n ((W.α : 𝔸ᶠ[E]) * algebraMap E 𝔸ᶠ[E] (W.j / 2) * star (W.α : 𝔸ᶠ[E]))
     (skewAdjoint.conjugate W.algebraMap_j_div_two_mem_skewAdjoint _)
 
 variable {n} in
-/-- **`β_f(x, y) = ψ₀(½ y* x)`**. -/
+/-- *$`\beta_f(x, y) = \psi_0(\tfrac{1}{2} y^* x)`*. -/
 @[simp]
 theorem finiteDatum_apply (x y : n → 𝔸ᶠ[E]) :
     W.finiteDatum n x y = W.selfDualAddChar (algebraMap E 𝔸ᶠ[E] 2⁻¹ * (star y ⬝ᵥ x)) := by
@@ -108,20 +120,21 @@ theorem finiteDatum_apply (x y : n → 𝔸ᶠ[E]) :
   ring
 
 variable {n} in
-/-- The finite Heisenberg datum `β_f(x, y) = ψ₀(½ y* x)` is jointly locally constant. -/
+/-- The finite Heisenberg datum $`\beta_f(x, y) = \psi_0(\tfrac{1}{2} y^* x)` is jointly locally
+constant. -/
 theorem isLocallyConstant_finiteDatum :
     IsLocallyConstant fun p : (n → 𝔸ᶠ[E]) × (n → 𝔸ᶠ[E]) ↦ W.finiteDatum n p.1 p.2 :=
   isLocallyConstant_finiteHeisenbergDatum _ _
 
 variable {n} in
-/-- The square of `β_f` is `β_f(x, y)² = ψ₀(y* x)`. -/
+/-- The square of $`\beta_f` is $`\beta_f(x, y)^2 = \psi_0(y^* x)`. -/
 theorem finiteDatum_sq (x y : n → 𝔸ᶠ[E]) :
     (W.finiteDatum n x y : ℂ) ^ 2 = W.selfDualAddChar (star y ⬝ᵥ x) := by
   rw [finiteDatum_apply, ← Circle.coe_pow, ← one_div, selfDualAddChar_algebraMap_div_two_mul_sq,
     map_one, one_mul]
 
 variable {n} in
-/-- **The semicharacter law off the lattice**, for all `x, y ∈ 𝔸_fⁿ`. -/
+/-- *The semicharacter law off the lattice*, for all $`x, y \in \mathbb{A}_f^n`. -/
 theorem semichar_mul_semichar_mul_finiteDatum_mul_semichar (x y : n → 𝔸ᶠ[E]) :
     (W.semichar x * W.semichar y : ℂ) * W.finiteDatum n x y * W.semichar (x + y) =
       (W.semichar (x + y) : ℂ) ^ 2 *
@@ -146,8 +159,8 @@ theorem semichar_mul_semichar_mul_finiteDatum_mul_semichar (x y : n → 𝔸ᶠ[
   congr 2
   linear_combination (-u) * hc
 
-/-- **`Ôⁿ` is self-dual for `β_f²`**: a vector `y` lies in `Ôⁿ` exactly when
-`β_f(z, y)² = ψ₀(y* z) = 1` for every `z ∈ Ôⁿ`. -/
+/-- *$`\hat{O}^n` is self-dual for $`\beta_f^2`*: a vector {lean}`y` lies in $`\hat{O}^n` exactly
+when $`\beta_f(z, y)^2 = \psi_0(y^* z) = 1` for every $`z \in \hat{O}^n`. -/
 theorem forall_finiteDatum_sq_eq_one_iff (y : n → 𝔸ᶠ[E]) :
     (∀ z ∈ piIntegralAdeles (𝓞 E) E n, (W.finiteDatum n z y : ℂ) ^ 2 = 1) ↔
       y ∈ piIntegralAdeles (𝓞 E) E n := by
@@ -158,12 +171,12 @@ end Datum
 
 /-! ### The finite vacuum -/
 
-/-- The **finite vacuum** on `𝔸_fⁿ`: the semicharacter `semi(z) = ψ₀(½ c₀ z* z)` on `Ôⁿ`,
-extended by zero. -/
+/-- The *finite vacuum* on $`\mathbb{A}_f^n`: the semicharacter
+$`\operatorname{semi}(z) = \psi_0(\tfrac{1}{2} c_0 z^* z)` on $`\hat{O}^n`, extended by zero. -/
 def finiteVacuum : (n → 𝔸ᶠ[E]) → ℂ :=
   (piIntegralAdeles (𝓞 E) E n : Set (n → 𝔸ᶠ[E])).indicator fun z ↦ (W.semichar z : ℂ)
 
-/-- The finite vacuum is the extension by zero of the semicharacter on `Ôⁿ`. -/
+/-- The finite vacuum is the extension by zero of the semicharacter on $`\hat{O}^n`. -/
 theorem finiteVacuum_def :
     W.finiteVacuum n =
       (piIntegralAdeles (𝓞 E) E n : Set (n → 𝔸ᶠ[E])).indicator fun z ↦ (W.semichar z : ℂ) :=
@@ -171,19 +184,19 @@ theorem finiteVacuum_def :
 
 variable {n}
 
-/-- On `Ôⁿ` the finite vacuum is the semicharacter. -/
+/-- On $`\hat{O}^n` the finite vacuum is the semicharacter. -/
 @[simp]
 theorem finiteVacuum_of_mem {z : n → 𝔸ᶠ[E]} (hz : z ∈ piIntegralAdeles (𝓞 E) E n) :
     W.finiteVacuum n z = W.semichar z :=
   Set.indicator_of_mem hz _
 
-/-- Off `Ôⁿ` the finite vacuum vanishes. -/
+/-- Off $`\hat{O}^n` the finite vacuum vanishes. -/
 @[simp]
 theorem finiteVacuum_of_notMem {z : n → 𝔸ᶠ[E]} (hz : z ∉ piIntegralAdeles (𝓞 E) E n) :
     W.finiteVacuum n z = 0 :=
   Set.indicator_of_notMem hz _
 
-/-- The finite vacuum vanishes exactly off `Ôⁿ`. -/
+/-- The finite vacuum vanishes exactly off $`\hat{O}^n`. -/
 @[simp]
 theorem finiteVacuum_ne_zero_iff (z : n → 𝔸ᶠ[E]) :
     W.finiteVacuum n z ≠ 0 ↔ z ∈ piIntegralAdeles (𝓞 E) E n := by
@@ -212,8 +225,9 @@ theorem finiteVacuum_sumElim_comp_symm {n₁ n₂ : Type*} [Fintype n₁] [Finty
 variable [DecidableEq n] [MeasurableSpace (n → 𝔸ᶠ[E])] [OpensMeasurableSpace (n → 𝔸ᶠ[E])]
   [MeasurableAdd (n → 𝔸ᶠ[E])] {μ : Measure (n → 𝔸ᶠ[E])} [μ.IsAddLeftInvariant]
 
-/-- **The finite vacuum is a vacuum** for the finite Heisenberg datum `β_f(x, y) = ψ₀(½ y* x)`
-and every translation-invariant measure `μ` on `𝔸_fⁿ` giving `Ôⁿ` mass one. -/
+/-- *The finite vacuum is a vacuum* for the finite Heisenberg datum
+$`\beta_f(x, y) = \psi_0(\tfrac{1}{2} y^* x)` and every translation-invariant measure {lean}`μ` on
+$`\mathbb{A}_f^n` giving $`\hat{O}^n` mass one. -/
 theorem isVacuum_finiteVacuum (hμ : μ (piIntegralAdeles (𝓞 E) E n) = 1) :
     (W.finiteDatum n).IsVacuum μ (W.finiteVacuum n) := by
   rw [finiteVacuum_def]

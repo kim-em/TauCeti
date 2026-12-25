@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLevel
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 
+set_option doc.verso true
+
 /-!
 # Row congruence levels of finite adelic unitary groups
 
@@ -18,12 +20,18 @@ product ideal and is open when both ideals are nonzero.
 
 ## Provenance
 
-* The source level of the definite theta lifts in `New.Data.levelX` and
-  `New.Data.principalLevel_le_levelX`, `grh/src/New/UpperBound/Objects/Columns.lean` of
+* The source level of the definite theta lifts in the source's level definition and
+  [New.Data.principalLevel_le_levelX][Columns-640],
+  [grh/src/New/UpperBound/Objects/Columns.lean][Columns] of
   [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at
-  `72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC).
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #48308](https://github.com/TauCetiProject/TauCeti/pull/48308).
+
+[Columns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Columns.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Columns-640]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Columns.lean#L640
 -/
 
 public noncomputable section
@@ -35,9 +43,9 @@ namespace TauCeti
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
 
 variable (E) in
-/-- The subgroup of the principal level of `M` in which row `i` agrees with row `i` of the
-identity modulo `N`. Transpose carries the row condition to a column stabilizer in the
-opposite group. -/
+/-- The subgroup of the principal level of {lean}`M` in which row {lean}`i` agrees with row
+{lean}`i` of the identity modulo {lean}`N`. Transpose carries the row condition to a column
+stabilizer in the opposite group. -/
 def rowUnitaryLevel (M N : Ideal (𝓞 E)) (i : ι) : Subgroup (finiteAdelicUnitaryGroup E ι) :=
   let J := FiniteAdeleRing.completedIdeal E N
   let Q := FiniteAdeleRing.integralAdeles (𝓞 E) E ⧸ J
@@ -49,7 +57,8 @@ def rowUnitaryLevel (M N : Ideal (𝓞 E)) (i : ι) : Subgroup (finiteAdelicUnit
     (FiniteAdeleRing.integralGL E ι)).subgroupOf (finiteAdelicUnitaryGroup E ι)
 
 /-- The row level is the trace on the unitary group of the image of the intersection of the
-principal reduction kernel modulo `M` with the stabilizer of the marked row modulo `N`. -/
+principal reduction kernel modulo {lean}`M` with the stabilizer of the marked row modulo {lean}`N`.
+-/
 theorem rowUnitaryLevel_def (M N : Ideal (𝓞 E)) (i : ι) :
     rowUnitaryLevel E M N i =
       (((GeneralLinearGroup.map (n := ι)

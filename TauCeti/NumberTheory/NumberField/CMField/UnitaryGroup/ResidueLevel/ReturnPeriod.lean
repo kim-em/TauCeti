@@ -13,18 +13,23 @@ import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Units
 import TauCeti.NumberTheory.NumberField.CMField.SplitIdele
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Scalar
 
+set_option doc.verso true
+
 /-!
 # Scalar translations at split places
 
-The scalar matrix of an integral norm-one idele lies in the standard compact subgroup of the
-finite adelic unitary group. Its reduction is the scalar matrix of the reduced idele. A residue
-generator at a split prime `w` therefore gives a central translation with return period
-`Nm(w) - 1` at levels detecting scalars at `w`, such as a level that fixes a coordinate row.
+The scalar matrix of an integral norm-one idele lies in the standard compact subgroup of the finite
+adelic unitary group. Its reduction is the scalar matrix of the reduced idele. A residue generator
+at a split prime $`w` therefore gives a central translation with return period
+$`\operatorname{Nm}(w) - 1` at levels detecting scalars at $`w`, such as a level that fixes a
+coordinate row.
 
-The return-period argument follows `New.Data.scalarFin_scalingGenerator_pow_mem_levelX_iff`
-in `New/UpperBound/Size/ShortColumns.lean` of [lsernau/grh-lean][short-proof].
+The return-period argument follows the source's return-period lemma for scaling-generator powers
+in [New/UpperBound/Size/ShortColumns.lean][ShortColumns] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
+
+[ShortColumns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
 -/
 
 public section
@@ -69,9 +74,9 @@ theorem scalar_pow_mem_residueLevel_iff_orderOf_dvd {g : integralAdelicUnitaryGr
   rw [orderOf_dvd_iff_pow_eq_one.mp ((hs j).trans hn), map_one, Pi.one_apply]
 
 /-- If the scalar idele has trivial reductions at the auxiliary places, its matrix belongs to the
-auxiliary level. In the intersection with the row-fixing level at `w`, its return period is the
-order of its residue unit at `w i`, provided the orders at the places of `w` divide that order.
-Here `e` is the index of the fixed row. -/
+auxiliary level. In the intersection with the row-fixing level at {lean}`w`, its return period is
+the order of its residue unit at {lean}`w i`, provided the orders at the places of {lean}`w` divide
+that order. Here {lean}`e` is the index of the fixed row. -/
 theorem scalar_mem_residueLevel_and_pow_mem_inf_iff_orderOf_dvd
     {g : integralAdelicUnitaryGroup E ι}
     {z : integralUnits (𝓞 E) E}
@@ -137,10 +142,10 @@ private theorem exists_split_central_scalar (w : HeightOneSpectrum (𝓞 E))
     · rw [hred p hp hc, orderOf_one]
       exact one_dvd _
 
-/-- A split place in a residue level supplies a central scalar translation with exact return
-period `Nm(w i) - 1`, provided the subgroup used to cut out the level detects scalar matrices
-at `i` among scalar tuples. The translation is trivial off the split pair; either member of
-that pair may occur among the tested places. -/
+/-- A split place in a residue level supplies a central scalar translation with exact return period
+$`\operatorname{Nm}(w(i)) - 1`, provided the subgroup used to cut out the level detects scalar
+matrices at {lean}`i` among scalar tuples. The translation is trivial off the split pair; either
+member of that pair may occur among the tested places. -/
 theorem exists_central_scalar_pow_mem_residueLevel_iff {σ : Type*}
     (w : σ → HeightOneSpectrum (𝓞 E)) (i : σ) (hw : (w i).conjPlace ≠ w i)
     (H : Subgroup (∀ j, GL ι (IsLocalRing.ResidueField ((w j).adicCompletionIntegers E))))
@@ -160,10 +165,11 @@ theorem exists_central_scalar_pow_mem_residueLevel_iff {σ : Type*}
   simpa only [ho] using scalar_pow_mem_residueLevel_iff_orderOf_dvd hg w i hH
     (fun j ↦ horder (w j)) n
 
-/-- The level that is trivial at the auxiliary places and fixes a coordinate row at the level
-places has a central scalar translation at `w i` whose return period is `Nm(w i) - 1`.
-Here `e` is the index of the fixed row (the last row in the usual mirabolic level). The same
-translation belongs to the auxiliary level alone, not just its standard compact overgroup. -/
+/-- The level that is trivial at the auxiliary places and fixes a coordinate row at the level places
+has a central scalar translation at {lean}`w i` whose return period is
+$`\operatorname{Nm}(w(i)) - 1`. Here {lean}`e` is the index of the fixed row (the last row in the
+usual mirabolic level). The same translation belongs to the auxiliary level alone, not just its
+standard compact overgroup. -/
 theorem exists_central_scalar_pow_mem_row_residueLevel_iff {σ τ : Type*}
     (w : σ → HeightOneSpectrum (𝓞 E)) (i : σ) (hw : (w i).conjPlace ≠ w i)
     (v : τ → HeightOneSpectrum (𝓞 E)) (hv : ∀ j, v j ≠ w i ∧ v j ≠ (w i).conjPlace)

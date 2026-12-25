@@ -9,6 +9,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Algebra.BigOperators.Intervals
 
+set_option doc.verso true
+
 /-!
 # Archimedean frame masses and successive hermitian mass ratios
 
@@ -16,9 +18,12 @@ The sphere factors build up the archimedean frame mass one rank at a time. In th
 of consecutive genus mass ratios, the archimedean multipliers cancel against these sphere
 factors, leaving only the Euler factors.
 
-The normalizations are those of `New.Data.unitSphereMass` and `New.Data.frameMass` in
-`grh/src/New/Spanning/Unfolding/FrameMass.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+The normalizations are those of the source's unit sphere mass New.Data.unitSphereMass and the
+source's frame mass New.Data.frameMass in [grh/src/New/Spanning/Unfolding/FrameMass.lean][FrameMass]
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[FrameMass]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FrameMass.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -27,12 +32,12 @@ open Finset Real
 
 namespace TauCeti
 
-/-- The archimedean sphere factor at rank `j + 1`, with `a` the absolute value of the
+/-- The archimedean sphere factor at rank $`j + 1`, with {lean}`a` the absolute value of the
 chosen different generator at that place. -/
 noncomputable def hermitianSphereMass (a : ℝ) (j : ℕ) : ℝ :=
   (2 * π) ^ (j + 1) / (a ^ ((j : ℝ) + 1 / 2) * j.factorial)
 
-/-- Expand the normalized sphere factor at rank `j + 1`. -/
+/-- Expand the normalized sphere factor at rank $`j + 1`. -/
 theorem hermitianSphereMass_def (a : ℝ) (j : ℕ) :
     hermitianSphereMass a j = (2 * π) ^ (j + 1) / (a ^ ((j : ℝ) + 1 / 2) * j.factorial) :=
   (rfl)
@@ -43,12 +48,12 @@ theorem hermitianSphereMass_pos {a : ℝ} (ha : 0 < a) (j : ℕ) :
   rw [hermitianSphereMass_def]
   positivity
 
-/-- The archimedean factor of a frame extending rank `k` to rank `r`. For level `N`, the
-normalization `q` is `N ^ k`. -/
+/-- The archimedean factor of a frame extending rank {lean}`k` to rank {lean}`r`. For level $`N`,
+the normalization {lean}`q` is $`N^k`. -/
 noncomputable def hermitianFrameMass (a q : ℝ) (k r : ℕ) : ℝ :=
   q * ∏ j ∈ Ico k r, hermitianSphereMass a j
 
-/-- The frame factor in terms of the sphere factors for ranks `k + 1` through `r`. -/
+/-- The frame factor in terms of the sphere factors for ranks $`k + 1` through {lean}`r`. -/
 theorem hermitianFrameMass_def (a q : ℝ) (k r : ℕ) :
     hermitianFrameMass a q k r = q * ∏ j ∈ Ico k r, hermitianSphereMass a j := (rfl)
 
@@ -57,7 +62,7 @@ theorem hermitianFrameMass_def (a q : ℝ) (k r : ℕ) :
     hermitianFrameMass a q k k = q := by
   simp [hermitianFrameMass_def]
 
-/-- Extending a frame by one rank adds the sphere factor at rank `r + 1`. -/
+/-- Extending a frame by one rank adds the sphere factor at rank $`r + 1`. -/
 theorem hermitianFrameMass_succ (a q : ℝ) {k r : ℕ} (h : k ≤ r) :
     hermitianFrameMass a q k (r + 1) = hermitianFrameMass a q k r * hermitianSphereMass a r := by
   simp only [hermitianFrameMass_def, prod_Ico_succ_top h, mul_assoc]
@@ -75,7 +80,7 @@ theorem hermitianFrameMass_nonneg (a : ℝ) {q : ℝ} (hq : 0 ≤ q) (k r : ℕ)
       cos_add_pi_div_two, sin_nat_mul_pi]
     simp
 
-/-- When the placewise factors have geometric mean `D`, the product of the sphere masses
+/-- When the placewise factors have geometric mean {lean}`D`, the product of the sphere masses
 is the reciprocal of the archimedean multiplier in the consecutive genus mass formula. -/
 theorem prod_hermitianSphereMass {ι : Type*} [Fintype ι] {a : ι → ℝ} {D : ℝ}
     (ha : ∀ v, 0 ≤ a v) (hD : 0 ≤ D) (hprod : (∏ v, a v) = D ^ Fintype.card ι) (j : ℕ) :
@@ -86,8 +91,8 @@ theorem prod_hermitianSphereMass {ι : Type*} [Fintype ι] {a : ι → ℝ} {D :
     ← rpow_natCast_mul hD, mul_comm (Fintype.card ι : ℝ), rpow_mul_natCast hD, div_pow]
   simp only [mul_pow]
 
-/-- Multiply the consecutive mass ratios from `k` to `r` and cancel the sphere factors.
-The remaining product consists of the Euler factors `L j` at ranks `j + 1`. -/
+/-- Multiply the consecutive mass ratios from {lean}`k` to {lean}`r` and cancel the sphere factors.
+The remaining product consists of the Euler factors $`L(j)` at ranks $`j + 1`. -/
 theorem prod_hermitianFrameMass_mul_eq_of_mass_ratios {ι : Type*} [Fintype ι]
     {a : ι → ℝ} {D q : ℝ} {k r : ℕ} {mass L : ℕ → ℝ} (hkr : k ≤ r)
     (ha : ∀ v, 0 ≤ a v) (hD : 0 < D) (hprod : (∏ v, a v) = D ^ Fintype.card ι)

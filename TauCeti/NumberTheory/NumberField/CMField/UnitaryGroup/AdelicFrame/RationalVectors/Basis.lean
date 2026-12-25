@@ -7,26 +7,33 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.RationalVectors
 import TauCeti.LinearAlgebra.Basis.ToMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite coordinates of the rational vectors of a basis
 
-Let `V` be a hermitian space over a CM field `E` with an adelic frame `x = (x_∞, x_f)`. For a
-basis `b` of `E^ι` over `E`, the matrix whose columns are the finite coordinates `x_f⁻¹ b_j` of the
-rational vectors of the `b_j` is invertible over the finite adeles: it is `x_f⁻¹` times the change
-of basis matrix of `b`.
+Let $`V` be a hermitian space over a CM field $`E` with an adelic frame $`x = (x_{\infty}, x_f)`.
+For a basis $`b` of $`E^{\iota}` over $`E`, the matrix whose columns are the finite coordinates
+$`x_f^{-1} b_j` of the rational vectors of the $`b_j` is invertible over the finite adeles: it is
+$`x_f^{-1}` times the change of basis matrix of $`b`.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.isUnit_of_snd_rationalVectors`: the matrix of finite coordinates
-  of the rational vectors of a basis is invertible.
+* {forward}`TauCeti.FramedHermitianSpace.isUnit_of_snd_rationalVectors`: the matrix of finite
+  coordinates of the rational vectors of a basis is invertible.
 
 ## Attribution
 
-Ported from the invertibility step of `New.Space.mul_coordMatrix_ne_zero` in
-`src/Lib/Weil/DualPair/ShortIsotropicVectors.lean` of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean).
+Ported from the invertibility step of the source's auxiliary lemma in
+[src/Lib/Weil/DualPair/ShortIsotropicVectors.lean][ShortIsotropicVectors] of the community Riemann
+Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean).
+
+[ShortIsotropicVectors]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ShortIsotropicVectors.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -39,8 +46,8 @@ namespace TauCeti.FramedHermitianSpace
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintype ι]
   [DecidableEq ι] {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
 
-/-- For a basis `b` of `E^ι` over `E`, the matrix whose `j`-th column is the finite coordinate
-vector `x_f⁻¹ b_j` of the rational vector of `b_j` is invertible. -/
+/-- For a basis {lean}`b` of $`E^{\iota}` over {lean}`E`, the matrix whose $`j`-th column is the
+finite coordinate vector $`x_f^{-1} b_j` of the rational vector of $`b_j` is invertible. -/
 theorem isUnit_of_snd_rationalVectors (b : Module.Basis ι E (ι → E)) :
     IsUnit (of fun i j ↦ (V.rationalVectors (b j)).2 i) := by
   -- The matrix is `x_f⁻¹ B` for the change of basis matrix `B` from the standard basis to `b`.

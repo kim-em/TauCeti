@@ -12,58 +12,71 @@ import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Basic
 import TauCeti.LinearAlgebra.Matrix.HermiteNormalForm.Valuation.Primitive
 import TauCeti.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Iwasawa decomposition of the finite adelic unitary group
 
-Let `E` be a CM field containing a primitive fourth and a primitive seventh root of unity, `Ô`
-its integral finite adeles, `G_f = U(1_n)(𝔸_f)` the finite adelic unitary group and
-`K₀ = G_f ∩ GL_n(Ô)` its integral subgroup (`TauCeti.integralAdelicUnitaryGroup`). Let `S` be an
-isotropic splitting (`TauCeti.IsotropicSplitting`) of the standard form `1_n` over `𝔸_f` along
-`p`, with isotropic frame `k` and core Gram matrix `A₀`, for instance the finite adelic frames
-`TauCeti.IsotropicSplitting.finiteSplitting` of a rational splitting. This file proves the finite
-component of the Iwasawa decomposition `G = P K_max`: for every ranking `wt` of the frame by a
-preorder and every `g ∈ G_f` there is `κ ∈ K₀` such that `g κ k = k b` with `b ∈ GL_p(𝔸_f)` block
-upper triangular for `wt`. Given moreover a unit `j` of `𝔸_f` with `star j = -j`, which the
-unipotent elements `n(c, z)` of `S` depend on, `g κ = n(c, z) m(b, g₀)` is a unipotent element
-times the Levi element `m(b, g₀)`, whose components are the same `b` and some `g₀` in the unitary
-group of the core form `A₀`.
+Let $`E` be a CM field containing a primitive fourth and a primitive seventh root of unity,
+{forward_lean}`Ô` its integral finite adeles, $`G_f = U(1_n)(\mathbb{A}_f)` the finite adelic
+unitary group and $`K_0 = G_f \cap \operatorname{GL}_n(\hat{O})` its integral subgroup
+({name}`TauCeti.integralAdelicUnitaryGroup`). Let $`S` be an isotropic splitting
+({name}`TauCeti.IsotropicSplitting`) of the standard form $`1_n` over $`\mathbb{A}_f` along $`p`,
+with isotropic frame $`k` and core Gram matrix $`A_0`, for instance the finite adelic frames
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting")}`TauCeti.IsotropicSplitting.finiteSplitting`
+of a rational splitting. This file proves the finite component of the Iwasawa decomposition
+$`G = P K_{\max}`: for every ranking $`\operatorname{wt}` of the frame by a preorder and every
+$`g \in G_f` there is $`\kappa \in K_0` such that $`g \kappa k = k b` with
+$`b \in \operatorname{GL}_p(\mathbb{A}_f)` block upper triangular for $`\operatorname{wt}`. Given
+moreover a unit $`j` of $`\mathbb{A}_f` with {forward_lean}`star j = -j`, which the unipotent
+elements $`n(c, z)` of $`S` depend on, $`g \kappa = n(c, z) m(b, g_0)` is a unipotent element times
+the Levi element $`m(b, g_0)`, whose components are the same $`b` and some $`g_0` in the unitary
+group of the core form $`A_0`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.exists_mem_integralAdelicUnitaryGroup_mul_mul_k_eq_k_mul`: the Iwasawa
-  decomposition at the finite places, `g κ k = k b` with `κ ∈ K₀` and `b` block triangular.
-* `TauCeti.IsotropicSplitting.exists_mem_integralAdelicUnitaryGroup_mul_eq_unipotent_mul_levi`:
-  for a unit `j` with `star j = -j`, the same with `g κ = n(c, z) m(b, g₀)`, where `b` is block
-  triangular for `wt` and `g₀` lies in the unitary group of `A₀`.
+* {forward}`TauCeti.IsotropicSplitting.exists_mem_integralAdelicUnitaryGroup_mul_mul_k_eq_k_mul`:
+  the Iwasawa decomposition at the finite places, $`g \kappa k = k b` with $`\kappa \in K_0` and
+  $`b` block triangular.
+* {forward}`TauCeti.IsotropicSplitting.exists_mem_integralAdelicUnitaryGroup_mul_eq_unipotent_mul_levi`:
+  for a unit $`j` with {forward_lean}`star j = -j`, the same with $`g \kappa = n(c, z) m(b, g_0)`,
+  where $`b` is block triangular for $`\operatorname{wt}` and $`g_0` lies in the unitary group of
+  $`A_0`.
 
 ## Method
 
 The first statement is the abstract Witt-to-Iwasawa factorization
-`TauCeti.IsotropicSplitting.exists_mul_mul_k_eq_k_mul_of_witt`, with the primitive frames as
-distinguished class and the block triangular group of a ranking `r : p → ℕ` that strictly
-increases along `wt` (`TauCeti.exists_injective_nat_lt_of_apply_lt`); triangularity for `r`
-implies it for `wt`. A left invertible frame is made primitive by a block triangular change of
-basis since `Ô ⊆ 𝔸_f` is a valuation pair
-(`Subring.IsValuationPair.exists_blockTriangular_mul_eq_map`), and two isotropic primitive frames
-are carried to each other by `K₀` by Witt's theorem over `Ô`
-(`TauCeti.exists_mem_integralAdelicUnitaryGroup_mul_eq`, Gram matrix `0`). The second is then the
-Levi decomposition `TauCeti.IsotropicSplitting.exists_eq_unipotent_mul_levi`.
+{name}`TauCeti.IsotropicSplitting.exists_mul_mul_k_eq_k_mul_of_witt`, with the primitive frames as
+distinguished class and the block triangular group of a ranking $`r : p \to \mathbb{N}` that
+strictly increases along $`\operatorname{wt}` ({name}`TauCeti.exists_injective_nat_lt_of_apply_lt`);
+triangularity for $`r` implies it for $`\operatorname{wt}`. A left invertible frame is made
+primitive by a block triangular change of basis since $`\hat{O} \subseteq \mathbb{A}_f` is a
+valuation pair ({name}`Subring.IsValuationPair.exists_blockTriangular_mul_eq_map`), and two
+isotropic primitive frames are carried to each other by $`K_0` by Witt's theorem over
+{forward_lean}`Ô` ({name}`TauCeti.exists_mem_integralAdelicUnitaryGroup_mul_eq`, Gram matrix $`0`).
+The second is then the Levi decomposition
+{name}`TauCeti.IsotropicSplitting.exists_eq_unipotent_mul_levi`.
 
 ## Provenance
 
-The finite component of `New.Space.Splitting.exists_mem_maxCompact_actsOnFrame` and
-`New.Space.Splitting.iwasawa` in `src/Lib/Adelic/Witt/IwasawaDecomposition.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, revision `72fead1`, Apache 2.0, Copyright 2026 Anthropic,
-PBC). Here the finite places are treated on their own, for any isotropic splitting of `1_n`
-over `𝔸_f`.
+The finite component of the source's lemma that the maximal compact subgroup acts on frames and
+the source's Iwasawa decomposition theorem in
+[src/Lib/Adelic/Witt/IwasawaDecomposition.lean][IwasawaDecomposition] of grh-lean
+(https://github.com/lsernau/grh-lean, revision [72fead1][grhlean-72fead1], Apache 2.0, Copyright
+2026 Anthropic, PBC). Here the finite places are treated on their own, for any isotropic splitting
+of $`1_n` over $`\mathbb{A}_f`.
 
 ## References
 
-* J. Tits, *Reductive groups over local fields*, Proc. Sympos. Pure Math. 33 (1979), part 1,
+* J. Tits, _Reductive groups over local fields_, Proc. Sympos. Pure Math. 33 (1979), part 1,
   §§3.3.2, 3.8.1.
-* U. A. First, *Witt's extension theorem for quadratic spaces over semiperfect rings*, J. Pure
+* U. A. First, _Witt's extension theorem for quadratic spaces over semiperfect rings_, J. Pure
   Appl. Algebra 219 (2015), Corollary 4.9.
+
+[IwasawaDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Witt/IwasawaDecomposition.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -79,10 +92,11 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n n₀ p α : Type
   [DecidableEq n] [Fintype n₀] [DecidableEq n₀] [Fintype p] [DecidableEq p] [Preorder α]
   {A₀ : Matrix n₀ n₀ 𝔸ᶠ[E]}
 
-/-- **The Iwasawa decomposition at the finite places.** Let `E` contain a primitive fourth and a
-primitive seventh root of unity, and let `S` be an isotropic splitting of `1_n` over `𝔸_f` with
-isotropic frame `k`. For every ranking `wt` of the frame by a preorder and every `g ∈ G_f` there
-is `κ ∈ K₀` such that `g κ k = k b` for some `b ∈ GL_p(𝔸_f)` block upper triangular for `wt`. -/
+/-- *The Iwasawa decomposition at the finite places.* Let {lean}`E` contain a primitive fourth and a
+primitive seventh root of unity, and let {lean}`S` be an isotropic splitting of $`1_n` over
+$`\mathbb{A}_f` with isotropic frame {name}`k`. For every ranking {lean}`wt` of the frame by a
+preorder and every $`g \in G_f` there is $`\kappa \in K_0` such that $`g \kappa k = k b` for some
+$`b \in \operatorname{GL}_p(\mathbb{A}_f)` block upper triangular for {lean}`wt`. -/
 theorem exists_mem_integralAdelicUnitaryGroup_mul_mul_k_eq_k_mul {ζ₄ ζ₇ : E}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
     (S : IsotropicSplitting (1 : Matrix n n 𝔸ᶠ[E]) A₀ p) (wt : p → α)
@@ -137,11 +151,12 @@ theorem exists_mem_integralAdelicUnitaryGroup_mul_mul_k_eq_k_mul {ζ₄ ζ₇ : 
   refine ⟨e κ, hκ, b, fun _ _ hij ↦ mem_blockTriangularGroup_iff.mp hb (hr _ _ hij), ?_⟩
   rwa [Subgroup.coe_mul, he]
 
-/-- **The Iwasawa decomposition at the finite places, with the Levi decomposition.** Under the
-hypotheses of `exists_mem_integralAdelicUnitaryGroup_mul_mul_k_eq_k_mul`, for a unit `j` of
-`𝔸_f` with `star j = -j`, every `g ∈ G_f` has a right translate `g κ`, `κ ∈ K₀`, that is the
-product `n(c, z) m(b, g₀)` of a unipotent element and the Levi element of some `b ∈ GL_p(𝔸_f)`
-block upper triangular for `wt` and some `g₀` in the unitary group of the core. -/
+/-- *The Iwasawa decomposition at the finite places, with the Levi decomposition.* Under the
+hypotheses of {name}`exists_mem_integralAdelicUnitaryGroup_mul_mul_k_eq_k_mul`, for a unit {lean}`j`
+of $`\mathbb{A}_f` with {lean}`star j = -j`, every $`g \in G_f` has a right translate $`g \kappa`,
+$`\kappa \in K_0`, that is the product $`n(c, z) m(b, g_0)` of a unipotent element and the Levi
+element of some $`b \in \operatorname{GL}_p(\mathbb{A}_f)` block upper triangular for {lean}`wt` and
+some $`g_0` in the unitary group of the core. -/
 theorem exists_mem_integralAdelicUnitaryGroup_mul_eq_unipotent_mul_levi {ζ₄ ζ₇ : E}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
     (S : IsotropicSplitting (1 : Matrix n n 𝔸ᶠ[E]) A₀ p) {j : 𝔸ᶠ[E]ˣ}

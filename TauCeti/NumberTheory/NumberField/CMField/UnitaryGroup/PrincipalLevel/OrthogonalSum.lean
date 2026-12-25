@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.OrthogonalSu
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLevel
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CongruenceLevel.BlockDiagonal
 
+set_option doc.verso true
+
 /-!
 # Principal levels on orthogonal sums
 

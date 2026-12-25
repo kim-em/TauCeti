@@ -54,10 +54,12 @@ fixed by conjugation has cardinality $`r^2` with $`r \equiv 3 (\operatorname{mod
 * {forward}`NumberField.IsCMField.isArithFrobAt_ringOfIntegersComplexConj`: complex conjugation is
   an arithmetic Frobenius at every maximal ideal of $`\mathcal{O} K` that it fixes.
 * {forward}`NumberField.IsCMField.natCard_quotient_eq_sq`: if conjugation fixes $`w` and acts
-  nontrivially modulo $`w`, then `#(𝓞 K ⧸ w) = #(𝓞 K⁺ ⧸ w ∩ 𝓞 K⁺) ^ 2`.
+  nontrivially modulo $`w`, then
+  $`\#(\mathcal{O} K / w) = \#(\mathcal{O} K^+ / (w \cap \mathcal{O} K^+))^2`.
 * {forward}`NumberField.IsCMField.map_ringOfIntegersComplexConj_ne_of_natCast_absNorm_eq_one`: if
   $`K` contains a primitive $`m`-th root of unity with $`m > 2` and
-  `#(𝓞 K⁺ ⧸ w ∩ 𝓞 K⁺) ≡ 1 (mod m)`, with $`m \notin w`, then conjugation does not fix $`w`.
+  $`\#(\mathcal{O} K^+ / (w \cap \mathcal{O} K^+)) \equiv 1 \pmod{m}`, with $`m \notin w`, then
+  conjugation does not fix $`w`.
 * {forward}`NumberField.IsCMField.two_notMem_of_add_eq_one_of_mul_eq_two`: if
   $`\alpha + \operatorname{conj}(\alpha) = 1` and $`\alpha \cdot \operatorname{conj}(\alpha) = 2`,
   no prime fixed by conjugation contains $`2`.
@@ -66,7 +68,7 @@ fixed by conjugation has cardinality $`r^2` with $`r \equiv 3 (\operatorname{mod
   has $`\alpha + \operatorname{conj}(\alpha) = 1` and
   $`\alpha \cdot \operatorname{conj}(\alpha) = 2`.
 * {forward}`NumberField.IsCMField.natCard_quotient_under_mod_four_eq_three`: if $`i^2 = -1` and
-  $`2 \notin w`, then `#(𝓞 K⁺ ⧸ w ∩ 𝓞 K⁺) ≡ 3 (mod 4)`.
+  $`2 \notin w`, then $`\#(\mathcal{O} K^+ / (w \cap \mathcal{O} K^+)) \equiv 3 \pmod{4}`.
 * {forward}`NumberField.IsCMField.two_notMem_and_exists_sub_notMem_of_isPrimitiveRoot`: if $`K`
   contains a primitive fourth and a primitive seventh root of unity, a prime fixed by conjugation
   does not lie over $`2`, and conjugation acts nontrivially modulo it.
@@ -80,10 +82,10 @@ fixed by conjugation has cardinality $`r^2` with $`r \equiv 3 (\operatorname{mod
   Frobenius automorphism).
 * L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 2 (the Gauss period
   $`\zeta_7 + \zeta_7^2 + \zeta_7^4`).
-* `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/General/NumberTheory/FrobeniusOrbits.lean` (declaration
-  `New.HasPrimitiveRoot5040.exists_sq_eq_q_of_inert`); Apache 2.0, Copyright 2026 Anthropic, PBC.
-  The route (a prime fixed by conjugation does not lie over $`2`, and conjugation induces an
+* grh-lean, https://github.com/lsernau/grh-lean, file
+  src/Lib/General/NumberTheory/FrobeniusOrbits.lean (declaration the source's lemma that the residue
+  field at an inert prime has square order $`q^2`); Apache 2.0, Copyright 2026 Anthropic, PBC. The
+  route (a prime fixed by conjugation does not lie over $`2`, and conjugation induces an
   automorphism of order two of its residue field that moves $`\sqrt{-}1`) follows the method of that
   declaration; the congruence $`r \equiv 3 (\operatorname{mod}(4))` is read off here from the action
   of conjugation as the $`r`-power Frobenius.
@@ -143,7 +145,7 @@ theorem add_eq_one_and_mul_eq_two_of_isPrimitiveRoot_seven {η : 𝓞 K} (hη : 
 instance a CM field containing a primitive $`5040`-th root of unity. Then every prime {lean}`w` of
 {lean}`𝓞 K` fixed by complex conjugation does not lie over $`2`, and conjugation acts nontrivially
 on {lean}`𝓞 K ⧸ w`: it moves the fourth root of unity $`i` modulo {lean}`w`, since
-`conj i - i = -2 i`. -/
+$`\operatorname{conj}(i) - i = -2i`. -/
 theorem two_notMem_and_exists_sub_notMem_of_isPrimitiveRoot {ζ₄ ζ₇ : K}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7) (w : Ideal (𝓞 K)) [w.IsPrime]
     (hw : w.map (ringOfIntegersComplexConj K) = w) :
@@ -187,8 +189,8 @@ theorem isArithFrobAt_ringOfIntegersComplexConj (w : Ideal (𝓞 K)) [w.IsMaxima
 
 /-- *The residue field of an inert prime of a CM field has square order.* If complex conjugation
 fixes the maximal ideal {lean}`w` of {lean}`𝓞 K` and acts nontrivially on {lean}`𝓞 K ⧸ w`, then
-`#(𝓞 K ⧸ w) = q ^ 2`, where $`q` is the cardinality of the residue field of $`\mathcal{O} K^+` below
-{lean}`w`. -/
+$`\#(\mathcal{O} K / w) = q^2`, where $`q` is the cardinality of the residue field of
+$`\mathcal{O} K^+` below {lean}`w`. -/
 theorem natCard_quotient_eq_sq (w : Ideal (𝓞 K)) [w.IsMaximal]
     (hw : w.map (ringOfIntegersComplexConj K) = w)
     (hne : ∃ x, ringOfIntegersComplexConj K x - x ∉ w) :

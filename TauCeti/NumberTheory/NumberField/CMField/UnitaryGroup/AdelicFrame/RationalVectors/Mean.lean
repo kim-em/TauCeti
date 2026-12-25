@@ -14,32 +14,45 @@ import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.Rationa
 import TauCeti.Topology.Algebra.Group.Quotient.Basic
 import TauCeti.Topology.Algebra.Group.Quotient.Periodic
 import Mathlib.MeasureTheory.Integral.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Means over the quotients by the standard rational vectors
 
-For a CM field `E` and a finite type `p`, the standard rational vectors `E^p` form a cocompact
-subgroup of `𝔸^p = (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])`. This file computes means of
-continuous periodic functions over `𝔸^p / E^p`, against invariant probability measures on the
-quotients, in two ways: in stages along `𝔸^{p ⊕ q} ≃ 𝔸^p × 𝔸^q`, and through a rational matrix with
-a right inverse.
+For a CM field $`E` and a finite type $`p`, the standard rational vectors $`E^p` form a cocompact
+subgroup of
+$`\mathbb{A}^p = (p \to \operatorname{InfiniteAdeleRing}(E)) \times (p \to \mathbb{A}^f_E)`. This
+file computes means of continuous periodic functions over $`\mathbb{A}^p / E^p`, against invariant
+probability measures on the quotients, in two ways: in stages along
+$`\mathbb{A}^{p \oplus q} \simeq \mathbb{A}^p \times \mathbb{A}^q`, and through a rational matrix
+with a right inverse.
 
 ## Main results
 
-* `TauCeti.integral_out_adelicSplitEquiv`: the mean over `𝔸^{p ⊕ q} / E^{p ⊕ q}` is the mean over
-  `𝔸^q / E^q` of the mean over `𝔸^p / E^p`.
-* `TauCeti.integral_out_adelicMulVec`: the mean over `𝔸^p / E^p` can be computed over `𝔸^q / E^q`
-  through a rational matrix `C : E^q → E^p` with a right inverse.
-* `TauCeti.exists_isProbabilityMeasure_integral_add_eq_integral_out`: a probability measure `κ` on
-  `𝔸^p` averages every translate of a continuous periodic function to its mean over `𝔸^p / E^p`.
+* {forward}`TauCeti.integral_out_adelicSplitEquiv`: the mean over
+  $`\mathbb{A}^{p \oplus q} / E^{p \oplus q}` is the mean over $`\mathbb{A}^q / E^q` of the mean
+  over $`\mathbb{A}^p / E^p`.
+* {forward}`TauCeti.integral_out_adelicMulVec`: the mean over $`\mathbb{A}^p / E^p` can be computed
+  over $`\mathbb{A}^q / E^q` through a rational matrix $`C : E^q \to E^p` with a right inverse.
+* {forward}`TauCeti.exists_isProbabilityMeasure_integral_add_eq_integral_out`: a probability measure
+  $`\kappa` on $`\mathbb{A}^p` averages every translate of a continuous periodic function to its
+  mean over $`\mathbb{A}^p / E^p`.
 
 ## References
 
-Adapted from the uses of `New.quotMean_quotMean` and `New.quotMean_comp`
-(`src/Lib/Adelic/QuotientMeasure/Basic.lean`) in `New.Space.Splitting.zeroTerm_comp` and
-`New.Space.Splitting.zeroTerm_congr` (`src/Lib/Weil/MixedModel/ZeroTerm.lean`) of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+Adapted from the uses of the source's lemma on iterated quotient means and the source's lemma on
+quotient means of composites ([src/Lib/Adelic/QuotientMeasure/Basic.lean][Basic]) in the source's
+zero-term composition lemma and the source's zero-term congruence lemma
+([src/Lib/Weil/MixedModel/ZeroTerm.lean][ZeroTerm]) of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[Basic]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/QuotientMeasure/Basic.lean
+[ZeroTerm]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ZeroTerm.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -62,9 +75,10 @@ variable (μ : Measure (((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])) ⧸
   [IsProbabilityMeasure μ] [μ.IsAddRightInvariant] [IsProbabilityMeasure μ']
   [μ'.IsAddRightInvariant]
 
-/-- **Means in stages**: for a continuous function `G` on `𝔸^{p ⊕ q}` periodic under `E^{p ⊕ q}`,
-the mean of `G` over `𝔸^{p ⊕ q} / E^{p ⊕ q}` is the mean over `b' ∈ 𝔸^q / E^q` of the mean over
-`b ∈ 𝔸^p / E^p` of `G(b, b')`, for the invariant probability measures. -/
+/-- *Means in stages*: for a continuous function {lean}`G` on $`\mathbb{A}^{p \oplus q}` periodic
+under $`E^{p \oplus q}`, the mean of {lean}`G` over $`\mathbb{A}^{p \oplus q} / E^{p \oplus q}` is
+the mean over $`b' \in \mathbb{A}^q / E^q` of the mean over $`b \in \mathbb{A}^p / E^p` of
+$`G(b, b')`, for the invariant probability measures. -/
 theorem integral_out_adelicSplitEquiv
     (μ'' : Measure (((p ⊕ q → InfiniteAdeleRing E) × (p ⊕ q → 𝔸ᶠ[E])) ⧸
       (FramedHermitianSpace.standard E (p ⊕ q)).rationalVectors.range))
@@ -121,9 +135,10 @@ theorem integral_out_adelicSplitEquiv
   conv_lhs => rw [← QuotientAddGroup.out_eq' r, ← QuotientAddGroup.out_eq' r', hπ]
   exact QuotientAddGroup.apply_out_mk hper _
 
-/-- **Means through a rational matrix**: let `C : E^q → E^p` have a right inverse. For a continuous
-function `G` on `𝔸^p` periodic under `E^p`, the mean of `G` over `𝔸^p / E^p` is the mean of
-`b ↦ G(C b)` over `𝔸^q / E^q`, for the invariant probability measures. -/
+/-- *Means through a rational matrix*: let $`C : E^q \to E^p` have a right inverse. For a continuous
+function {lean}`G` on $`\mathbb{A}^p` periodic under $`E^p`, the mean of {lean}`G` over
+$`\mathbb{A}^p / E^p` is the mean of $`b \mapsto G(C b)` over $`\mathbb{A}^q / E^q`, for the
+invariant probability measures. -/
 theorem integral_out_adelicMulVec {C : Matrix p q E} {C' : Matrix q p E} (hC : C * C' = 1)
     {G : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E]) → F} (hG : Continuous G)
     (hper : ∀ c, ∀ γ ∈ (FramedHermitianSpace.standard E p).rationalVectors.range,
@@ -162,10 +177,11 @@ theorem integral_out_adelicMulVec {C : Matrix p q E} {C' : Matrix q p E} (hC : C
   conv_rhs => rw [← QuotientAddGroup.out_eq' r, QuotientAddGroup.map_mk]
   exact (QuotientAddGroup.apply_out_mk hper _).symm
 
-/-- **An averaging probability measure on `𝔸^p`.** There is a probability measure `κ` on `𝔸^p` such
-that, for every continuous function `G` on `𝔸^p` periodic under `E^p` and every `c ∈ 𝔸^p`, the
-translate `b ↦ G (b + c)` is `κ`-integrable with integral the mean of `G` over `𝔸^p / E^p`, for
-the invariant probability measure `μ`. -/
+/-- *An averaging probability measure on $`\mathbb{A}^p`.* There is a probability measure $`\kappa`
+on $`\mathbb{A}^p` such that, for every continuous function $`G` on $`\mathbb{A}^p` periodic under
+$`E^p` and every $`c \in \mathbb{A}^p`, the translate $`b \mapsto G (b + c)` is $`\kappa`-integrable
+with integral the mean of $`G` over $`\mathbb{A}^p / E^p`, for the invariant probability measure
+{lean}`μ`. -/
 theorem exists_isProbabilityMeasure_integral_add_eq_integral_out :
     ∃ κ : Measure ((p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E])), IsProbabilityMeasure κ ∧
       ∀ {G : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E]) → F}, Continuous G →

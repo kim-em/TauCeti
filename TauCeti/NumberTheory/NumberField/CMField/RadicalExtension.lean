@@ -34,8 +34,9 @@ in {module}`TauCeti.NumberTheory.NumberField.CMField.Basic`). Applied to the spl
 $`X^n - a / \operatorname{conj}(a)`, this is the descent of a Weierstrass discriminant (with
 $`n = 6`) to a totally real one after a solvable CM extension
 ({forward (full := NumberField.IsCMField.exists_mem_maximalRealSubfield_algebraMap_div_eq_pow)}`IsCMField.exists_mem_maximalRealSubfield_algebraMap_div_eq_pow`).
-That the extension is solvable is `TauCeti.isSolvable_of_isSplittingField_X_pow_sub_C`; it is Galois
-since it is a splitting field in characteristic zero.
+That the extension is solvable is
+{name (scope := "TauCeti.FieldTheory.Kummer.Solvable")}`TauCeti.isSolvable_of_isSplittingField_X_pow_sub_C`;
+it is Galois since it is a splitting field in characteristic zero.
 
 ## Main results
 

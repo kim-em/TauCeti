@@ -17,44 +17,53 @@ import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLevel.Supp
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.DeterminantCharacter
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.PrincipalLevel
 import TauCeti.NumberTheory.NumberField.FinitePlace.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke eigenforms on the definite unitary group of rank one
 
-Let `E` be a CM field, `V` a definite hermitian space of rank one with an adelic frame and `ρ` a
-nonzero finite-dimensional representation of the archimedean unitary group (a weight) over an
-algebraically closed field `k`.
-For every split finite place `w` of `E` there is an algebraic modular form of coefficients `ρ` on
-`V` that is a split Hecke eigenform (`Representation.IsSplitHeckeEigenform`) and is spherical at
-`w`, with the Hecke polynomial of its system at `w`. It is moreover spherical off a single finite
-place (`Representation.IsSphericalOff`).
+Let $`E` be a CM field, $`V` a definite hermitian space of rank one with an adelic frame and $`\rho`
+a nonzero finite-dimensional representation of the archimedean unitary group (a weight) over an
+algebraically closed field $`k`. For every split finite place $`w` of $`E` there is an algebraic
+modular form of coefficients $`\rho` on $`V` that is a split Hecke eigenform
+({name}`Representation.IsSplitHeckeEigenform`) and is spherical at $`w`, with the Hecke polynomial
+of its system at $`w`. It is moreover spherical off a single finite place
+({name}`Representation.IsSphericalOff`).
 
-The proof uses that `U(1)(𝔸_f) ⊆ GL_1(𝔸_f)` is commutative. Choose a finite place
-`v ∉ {w, w.conjPlace}` with `N(v) > 2^{[E:ℚ]}`
-(`NumberField.HeightOneSpectrum.exists_notMem_lt_absNorm`) and put `K = K(v)`
-(`TauCeti.principalUnitaryLevel`). The forms of level `(K, 1)` form a nonzero finite-dimensional
-space, since the class set is finite and every class stabiliser is trivial. All of `U(1)(𝔸_f)`
-centralises `K`, so acts on this space by commuting operators, and over `k` these have a common
-eigenvector `f`, with a character `χ` of `U(1)(𝔸_f)`. At a split place `u` with `u ≠ v` and
-`u.conjPlace ≠ v`, the subgroup `K_u` lies in `K`, so `f` is spherical at `u`, and
-`ι_u(g) f = χ(ι_u(det g)) f` because `g` is the scalar `det g` in rank one; this gives a Hecke
-polynomial at `u` (`Representation.exists_hasSplitHeckePolynomialAt_of_character`). Hence `f` is
-spherical off `{v}`, and so a split Hecke eigenform
-(`Representation.IsSphericalOff.isSplitHeckeEigenform`).
+The proof uses that $`U(1)(\mathbb{A}_f) \subseteq \operatorname{GL}_1(\mathbb{A}_f)` is
+commutative. Choose a finite place $`v \notin \{w, \operatorname{conjPlace}(w)\}` with
+$`N(v) > 2^{[E:\mathbb{Q}]}` ({name}`NumberField.HeightOneSpectrum.exists_notMem_lt_absNorm`) and
+put $`K = K(v)` ({name}`TauCeti.principalUnitaryLevel`). The forms of level $`(K, 1)` form a nonzero
+finite-dimensional space, since the class set is finite and every class stabiliser is trivial. All
+of $`U(1)(\mathbb{A}_f)` centralises $`K`, so acts on this space by commuting operators, and over
+$`k` these have a common eigenvector $`f`, with a character $`\chi` of $`U(1)(\mathbb{A}_f)`. At a
+split place $`u` with $`u \ne v` and $`\operatorname{conjPlace}(u) \ne v`, the subgroup $`K_u` lies
+in $`K`, so $`f` is spherical at $`u`, and $`\iota_u(g) f = \chi(\iota_u(\det g)) f` because $`g` is
+the scalar $`\det g` in rank one; this gives a Hecke polynomial at $`u`
+({name}`Representation.exists_hasSplitHeckePolynomialAt_of_character`). Hence $`f` is spherical off
+$`\{v\}`, and so a split Hecke eigenform
+({name}`Representation.IsSphericalOff.isSplitHeckeEigenform`).
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.exists_isSplitHeckeEigenform_rank_one`: for a split place `w`,
-  some algebraic modular form is a split Hecke eigenform with system `P`, has Hecke polynomial
-  `P w` at `w`, and is spherical off a single finite place with polynomials `P`.
+* {forward}`TauCeti.FramedHermitianSpace.exists_isSplitHeckeEigenform_rank_one`: for a split place
+  $`w`, some algebraic modular form is a split Hecke eigenform with system $`P`, has Hecke
+  polynomial $`P(w)` at $`w`, and is spherical off a single finite place with polynomials $`P`.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/ClassField/Avatar/LocalGlobalCompatibility.lean`, declaration
-`New.GaloisRep.exists_eigenform_rank_one`. That proof spans the forms of a principal level by
-eigenforms spherical off `v`; here commutativity in rank one gives a common eigenvector directly.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [grh/src/Lib/ClassField/Avatar/LocalGlobalCompatibility.lean][LocalGlobalCompatibility],
+declaration [New.GaloisRep.exists\_eigenform\_rank\_one][LocalGlobalCompatibility-79] (the
+source's rank-one eigenform theorem). That proof spans the forms of a principal level by eigenforms
+spherical off $`v`; here commutativity in rank one gives a common eigenvector directly.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[LocalGlobalCompatibility]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Avatar/LocalGlobalCompatibility.lean
+[LocalGlobalCompatibility-79]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Avatar/LocalGlobalCompatibility.lean#L79
 -/
 
 public section
@@ -75,9 +84,9 @@ variable {k W : Type*} [Field k] [AddCommGroup W] [Module k W]
   (V : FramedHermitianSpace E (1 : Fin 1 → ℤˣ))
   (ρ : Representation k (infiniteAdelicUnitaryGroup E (1 : Fin 1 → ℤˣ)) W)
 
-/-- At a principal level `K` of large norm the forms of level `(K, 1)` are nonzero and
-finite-dimensional, so some nonzero form among them is an eigenvector of `U(1)(𝔸_f)`, which
-centralises `K`. -/
+/-- At a principal level $`K` of large norm the forms of level $`(K, 1)` are nonzero and
+finite-dimensional, so some nonzero form among them is an eigenvector of $`U(1)(\mathbb{A}_f)`,
+which centralises $`K`. -/
 private theorem exists_eigenvector_of_level [IsAlgClosed k] [FiniteDimensional k W]
     [Nontrivial W] {I : Ideal (𝓞 E)}
     (hI : (2 * Fintype.card (Fin 1)) ^ finrank ℚ E < Ideal.absNorm I) :
@@ -109,12 +118,12 @@ private theorem exists_eigenvector_of_level [IsAlgClosed k] [FiniteDimensional k
   simpa [σ, ι, coe_coind_apply] using congrArg (fun φ : V.algebraicModularFormsOfLevel ρ K 1 ↦
     φ.val.val x) (hχ g)
 
-/-- **Rank-one Hecke eigenforms.** On a definite hermitian space `V` of rank one over a CM field
-`E`, for every nonzero finite-dimensional representation `ρ` of the archimedean unitary group over
-an algebraically closed field `k` and every split finite place `w`, there is an algebraic modular
-form `f` of coefficients `ρ` that is a split Hecke eigenform for a system `P` of polynomials (in
-particular `f ≠ 0`), with Hecke polynomial `P w` at `w`. Moreover `f` is spherical off `{v}` with
-polynomials `P`, for some finite place `v`. -/
+/-- *Rank-one Hecke eigenforms.* On a definite hermitian space {lean}`V` of rank one over a CM field
+{lean}`E`, for every nonzero finite-dimensional representation {lean}`ρ` of the archimedean unitary
+group over an algebraically closed field {lean}`k` and every split finite place {lean}`w`, there is
+an algebraic modular form $`f` of coefficients {lean}`ρ` that is a split Hecke eigenform for a
+system $`P` of polynomials (in particular $`f \ne 0`), with Hecke polynomial $`P(w)` at {lean}`w`.
+Moreover $`f` is spherical off $`\{v\}` with polynomials $`P`, for some finite place $`v`. -/
 theorem exists_isSplitHeckeEigenform_rank_one [IsAlgClosed k] [FiniteDimensional k W]
     [Nontrivial W] {w : HeightOneSpectrum (𝓞 E)} (hw : w.conjPlace ≠ w) :
     ∃ f ∈ V.algebraicModularForms ρ, ∃ P : HeightOneSpectrum (𝓞 E) → k[X],

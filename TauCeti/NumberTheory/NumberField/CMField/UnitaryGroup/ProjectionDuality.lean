@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PointLattice
 import TauCeti.LinearAlgebra.SesquilinearForm.Dual.Basis
 import TauCeti.NumberTheory.NumberField.Global.Adeles.CompactOpenSubmodule
 
+set_option doc.verso true
+
 /-!
 # Duality of projected and intersected adelic point lattices
 
@@ -16,11 +18,15 @@ In coordinates on an orthogonal summand, the projection of a point lattice and i
 with that summand are mutual Hermitian duals. In particular a lower bound on the intersection
 with the string part of a graded space gives an upper bound on the projected lattice by duality.
 
-The duality in this setting is as in `New.Grading.mem_latticeMinus_iff_formFin` and
-`New.Grading.mem_latticePlus_iff_formFin` of [grh-lean, `Lib/Weil/Periods/PointLattice`][grh],
+The duality in this setting is as in
+[`New.Grading.mem_latticeMinus_iff_formFin`][grh-278] and
+[`New.Grading.mem_latticePlus_iff_formFin`][grh-326] of
+[grh-lean, {lit}`Lib/Weil/Periods/PointLattice`][grh],
 using self-duality of the point lattice and double duality on the orthogonal summand.
 
 [grh]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/PointLattice.lean
+[grh-278]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/PointLattice.lean#L278
+[grh-326]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/PointLattice.lean#L326
 -/
 
 public noncomputable section
@@ -36,8 +42,8 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 local notation "Ô" => FiniteAdeleRing.integralAdeles (𝓞 E) E
 
 /-- The dual of the projection of a point lattice onto an orthogonal summand is its intersection
-with that summand. Here `i` includes the summand in the ambient space and `p` projects onto its
-coordinates, with `i ∘ p` orthogonal for the finite pairing. -/
+with that summand. Here {lean}`i` includes the summand in the ambient space and {lean}`p` projects
+onto its coordinates, with $`i \circ p` orthogonal for the finite pairing. -/
 theorem dualSubmodule_map_finiteLattice (V : FramedHermitianSpace E s)
     {κ : Type*} (i : (κ → 𝔸ᶠ[E]) →ₗ[𝔸ᶠ[E]] (ι → 𝔸ᶠ[E]))
     (p : (ι → 𝔸ᶠ[E]) →ₗ[𝔸ᶠ[E]] (κ → 𝔸ᶠ[E]))
@@ -50,9 +56,9 @@ theorem dualSubmodule_map_finiteLattice (V : FramedHermitianSpace E s)
     (f := p.restrictScalars Ô) (g := i.restrictScalars Ô) (fun x y ↦ horth x y),
     V.dualSubmodule_finiteLattice]
 
-/-- The dual of the intersection of a point lattice with an orthogonal summand is the projection
-of the lattice onto that summand. The retraction condition `p (i x) = x` makes `p` a projection
-onto all of the chosen summand. -/
+/-- The dual of the intersection of a point lattice with an orthogonal summand is the projection of
+the lattice onto that summand. The retraction condition {lean}`∀ x, p (i x) = x` makes {lean}`p` a
+projection onto all of the chosen summand. -/
 theorem dualSubmodule_comap_finiteLattice (V : FramedHermitianSpace E s)
     {κ : Type*} (i : (κ → 𝔸ᶠ[E]) →ₗ[𝔸ᶠ[E]] (ι → 𝔸ᶠ[E]))
     (p : (ι → 𝔸ᶠ[E]) →ₗ[𝔸ᶠ[E]] (κ → 𝔸ᶠ[E])) (hp : Function.LeftInverse p i)

@@ -9,35 +9,44 @@ public import TauCeti.Analysis.Complex.AppellHumbert.FrameProduct
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Theta.CubicSection
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.Theta.Isogeny.Pullback
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RealCoordinates.FrameMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of CM theta sections along a tight frame
 
-Let `E` be a CM field with CM type `Φ` and Weil data `W`, and let `w : I → E` be a tight frame of
-real frame bound `M` with multiplicities `m : I → ℕ` for `Φ`. Using the real-coordinate frame
-matrix `TauCeti.WeilData.frameMatrix` at scale `b` satisfying
-`covolume L.lattice = ‖b‖² * M / (2 * τ W.j)` at every infinite place `τ`, pulling back degree-`m
-i.1` theta sections (in particular monomial sections of weighted degree `m i.1`) of a CM point
-`(L, t)` for `d ≡ 7 mod 8` along the rows of `W.frameMatrix n b w` produces a theta function for
-any Appell–Humbert datum `D` on a subgroup `Λ ⊂ ℂ^{Φ × n}` whose rows carry `Λ` into `L.lattice`
-and which has the standard Fock form and canonical semicharacter for `conj (cmOmega d)`
-(`TauCeti.WeilData.prod_frameMatrix_mem_thetaSpace`,
-`TauCeti.WeilData.prod_monomialSection_frameMatrix_mem_thetaSpace`).
+Let $`E` be a CM field with CM type $`\Phi` and Weil data $`W`, and let $`w : I \to E` be a tight
+frame of real frame bound $`M` with multiplicities $`m : I \to \mathbb{N}` for $`\Phi`. Using the
+real-coordinate frame matrix {name}`TauCeti.WeilData.frameMatrix` at scale $`b` satisfying
+$`\operatorname{covolume}(\operatorname{lattice}(L)) = \|b\|^2 M / (2\,\tau(\operatorname{j}(W)))`
+at every infinite place $`\tau`, pulling back degree-$`m(i_1)` theta sections (in particular
+monomial sections of weighted degree $`m(i_1)`) of a CM point $`(L, t)` for $`d \equiv 7 \bmod 8`
+along the rows of $`W.\operatorname{frameMatrix}(n, b, w)` produces a theta function for any
+Appell–Humbert datum $`D` on a subgroup $`\Lambda \subset \mathbb{C}^{\Phi \times n}` whose rows
+carry $`\Lambda` into {name}`PeriodPair.lattice` of $`L` and which has the standard Fock form and
+canonical semicharacter for $`\operatorname{conj}(\operatorname{cmOmega}(d))`
+({forward}`TauCeti.WeilData.prod_frameMatrix_mem_thetaSpace`,
+{forward}`TauCeti.WeilData.prod_monomialSection_frameMatrix_mem_thetaSpace`).
 
 ## Provenance
 
-Adapted from the pullback step of `New.Parameters.exists_isResolutionProduct_of_isTightFrame` in
-`grh/src/New/Derivatives/Vacuum/TightFrames.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), generalized from `New.Parameters` to arbitrary `WeilData` and
-`PeriodPair` via `TauCeti.AppellHumbertData.prod_mulVec_mem_thetaSpace_of_tightFrame`.
+Adapted from the pullback step of the source's theorem on resolution products for tight frames in
+[grh/src/New/Derivatives/Vacuum/TightFrames.lean][TightFrames] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache
+2.0, Copyright 2026 Anthropic, PBC), generalized from the source's parameter structure to arbitrary
+{name (full := TauCeti.WeilData)}`WeilData` and {name}`PeriodPair` via
+{name}`TauCeti.AppellHumbertData.prod_mulVec_mem_thetaSpace_of_tightFrame`.
 
 ## References
 
-* J. H. Conway, N. J. A. Sloane, *Low-dimensional lattices V*, Proc. Roy. Soc. London Ser. A 426
+* J. H. Conway, N. J. A. Sloane, _Low-dimensional lattices V_, Proc. Roy. Soc. London Ser. A 426
   (1989), 211–232.
 * T. Finis, *Divisibility of anticyclotomic L-functions and theta functions with complex
   multiplication*, Ann. of Math. 163 (2006), 767–807.
+
+[TightFrames]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/TightFrames.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -51,13 +60,15 @@ namespace TauCeti.WeilData
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W : WeilData Φ)
 variable {n : Type*} [DecidableEq n] {I : Type*}
 
-/-- **Pullback of CM theta sections along a tight frame.** Let `(L, t)` be a CM point with
-`d ≡ 7 mod 8` and let `w : I → E` be a tight frame of real frame bound `M` with multiplicities `m`
-such that `covolume L.lattice = ‖b‖² * M / (2 * τ W.j)` at every infinite place `τ`. If every row
-of `W.frameMatrix n b w` maps `Λ` into `L.lattice`, then pulling back degree-`m i.1` sections of
-`(L, t)` along the rows of `W.frameMatrix n b w` produces a theta function for any Appell–Humbert
-datum `D` on `Λ` with the standard Fock form `u* z` and canonical semicharacter for
-`conj (cmOmega d)`. -/
+/-- *Pullback of CM theta sections along a tight frame.* Let $`(L, t)` be a CM point with
+$`d \equiv 7 \bmod 8` and let $`w : I \to E` be a tight frame of real frame bound {lean}`M` with
+multiplicities {lean}`m` such that
+$`\operatorname{covolume}(\operatorname{lattice}(L)) = \|b\|^2 M / (2\,\tau(\operatorname{j}(W)))`
+at every infinite place $`\tau`. If every row of {lean}`W.frameMatrix n b w` maps {lean}`Λ` into
+{lean}`L.lattice`, then pulling back degree-$`m(i_1)` sections of $`(L, t)` along the rows of
+{lean}`W.frameMatrix n b w` produces a theta function for any Appell–Humbert datum {lean}`D` on
+{lean}`Λ` with the standard Fock form $`u^* z` and canonical semicharacter for
+{lean}`conj (cmOmega d)`. -/
 theorem prod_frameMatrix_mem_thetaSpace [DecidableEq (InfinitePlace E)]
     [Fintype n] [Fintype I]
     {L : PeriodPair} {d : ℕ} {t : ℂ} (hcm : L.IsCMPoint d t) (hd : d % 8 = 7)
@@ -88,9 +99,10 @@ theorem prod_frameMatrix_mem_thetaSpace [DecidableEq (InfinitePlace E)]
       simp [Eθ, ZLattice.form_sigmaSignData_apply, div_eq_mul_inv, mul_assoc])
     hχ (fun l ↦ hcm.semichar_translatedTheta_eq_circleExp hd l)
 
-/-- **Pullback of monomial sections along a tight frame.** Specialization of
-`TauCeti.WeilData.prod_frameMatrix_mem_thetaSpace` to monomial sections of weighted degree `m i.1`
-of a CM point `(L, t)` with `d ≡ 7 mod 8` (no normalization assumption on `a₁` is required). -/
+/-- *Pullback of monomial sections along a tight frame.* Specialization of
+{name}`TauCeti.WeilData.prod_frameMatrix_mem_thetaSpace` to monomial sections of weighted degree
+$`m(i_1)` of a CM point $`(L, t)` with $`d \equiv 7 \bmod 8` (no normalization assumption on
+{lean}`a₁` is required). -/
 theorem prod_monomialSection_frameMatrix_mem_thetaSpace [DecidableEq (InfinitePlace E)]
     [Fintype n] [Fintype I]
     {L : PeriodPair} {d : ℕ} {t a₁ : ℂ} (hcm : L.IsCMPoint d t)

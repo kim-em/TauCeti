@@ -9,16 +9,21 @@ import TauCeti.Data.Matrix.Countable
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.CentralPhase
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.MatrixQuotient
 
+set_option doc.verso true
+
 /-!
 # Central Fourier coefficients of integrated frame expansions
 
-The central frame phase has label `-j • (Xᴴ * V.gram * X)`. For `j ≠ 0`, testing against
-the positive character at `j • β` selects the Gram fibre at `β`, even for singular `β`.
-For `j = 0`, every frame contributes.
+The central frame phase has label $`-j \cdot (X^{\mathsf{H}} \cdot \operatorname{gram}(V) \cdot X)`.
+For $`j \ne 0`, testing against the positive character at $`j \cdot \beta` selects the Gram fibre at
+$`\beta`, even for singular $`\beta`. For $`j = 0`, every frame contributes.
 
-For the theta lift version see `New.Space.Splitting.centreCoeff_integral_eq_tsum` in
-lsernau/grh-lean, `grh/src/Lib/Weil/Periods/DescentVanishing.lean` at `72fead1`.
-Here the expansion on representatives is an input.
+For the theta lift version see the source's lemma expressing the centre coefficient integral as a
+sum in lsernau/grh-lean, [DescentVanishing.lean][DescentVanishing] at
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). Here the expansion on representatives
+is an input.
+
+[DescentVanishing]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/DescentVanishing.lean
 -/
 
 public section
@@ -34,8 +39,8 @@ variable {E ι p : Type*} [Field E] [NumberField E] [IsCMField E]
   [MeasurableSpace (Matrix p p 𝔸[E] ⧸ principalMatrixSubgroup E p p)]
   [BorelSpace (Matrix p p 𝔸[E] ⧸ principalMatrixSubgroup E p p)]
 
-/-- For `j ≠ 0`, the coefficient at `j • β` is the sum of the integrated terms over all
-rational frames with Gram matrix `β`, including when `β` is singular. -/
+/-- For $`j \ne 0`, the coefficient at $`j \cdot \beta` is the sum of the integrated terms over all
+rational frames with Gram matrix {lean}`β`, including when {lean}`β` is singular. -/
 theorem integral_adeleMatrixQuotientChar_mul_eq_tsum_gramFiber
     {μ : Measure (Matrix p p 𝔸[E] ⧸ principalMatrixSubgroup E p p)}
     [μ.IsAddLeftInvariant] [IsProbabilityMeasure μ]

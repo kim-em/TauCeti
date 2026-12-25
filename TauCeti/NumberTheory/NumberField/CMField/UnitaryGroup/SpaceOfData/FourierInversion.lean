@@ -8,50 +8,75 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.EntireTheta
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FourierInversion
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Denominator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier inversion on the standard space of data
 
-Let `E` be a CM field with CM type `Φ` and Weil data `W = (j, α, υ)`, and let `n` be a finite
-index set. In `FourierInversion.lean`, for any finite-integral `δ ∈ E` with `δ * star δ = N` and
-any entire function `F` on `ℂ^{Φ × n}` fixed by the signed translations along `star δ • 𝔞₀ⁿ`, the
-scaled function `N ^ #(InfinitePlace E × n) • F` is expanded as a finite linear combination of
-translates `T_{-y_i} G` of any nonzero `G ∈ (W.thetaDatum n).thetaSpace` (giving a finite expansion
-of `F` itself when `N ≠ 0`). In `SpaceOfData/EntireTheta.lean`, for any continuous linear
-form `θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] ℂ` invariant under the rational vectors of the
-standard space, `W.entireTheta θ` intertwines `ϱ(finVec (α⁻¹ γ))` with `T_{-γ}` and
-`ϱ_f(α⁻¹ γ)` with `S_{-γ}`, and sends `W.dataVacuum 1` into `(W.thetaDatum n).thetaSpace`.
+Let $`E` be a CM field with CM type $`\Phi` and Weil data $`W = (j, \alpha, \upsilon)`, and let $`n`
+be a finite index set. In this file, for any finite-integral $`\delta \in E` with
+$`\delta \cdot \operatorname{star}(\delta) = N` and any entire function $`F` on
+$`\mathbb{C}^{\Phi \times n}` fixed by the signed translations along
+$`\operatorname{star}(\delta) \cdot \mathfrak{a}_0^n`, the scaled function
+$`N^{\#(\operatorname{InfinitePlace}(E) \times n)} \cdot F` is expanded as a finite linear
+combination of translates $`T_{-y_i} G` of any nonzero
+$`G \in \operatorname{thetaSpace}(\operatorname{thetaDatum}(W, n))` (giving a finite expansion of
+$`F` itself when $`N \ne 0`). In
+{module}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.EntireTheta`, for any
+continuous linear form $`\theta` on {name}`TauCeti.WeilData.spaceOfData` of $`W` at
+$`(1 : n \to \mathbb{Z}^\times)` with values in $`\mathbb{C}` invariant under the rational vectors
+of the standard space, $`\operatorname{entireTheta}(W, \theta)` intertwines
+$`\varrho(\operatorname{finVec}(\alpha^{-1}(\gamma)))` with $`T_{-\gamma}` and
+$`\varrho_f(\alpha^{-1} \gamma)` with $`S_{-\gamma}`, and sends {name}`TauCeti.WeilData.dataVacuum`
+of $`W` at $`1` into $`\operatorname{thetaSpace}(\operatorname{thetaDatum}(W, n))`.
 
-Combining these two results transfers Fourier inversion from functions on `ℂ^{Φ × n}` to vectors
-in the standard space of data `W.spaceOfData (1 : n → ℤˣ)`:
+Combining these two results transfers Fourier inversion from functions on
+$`\mathbb{C}^{\Phi \times n}` to vectors in the standard space of data
+$`\operatorname{spaceOfData}(W, 1)`:
 
-* `TauCeti.WeilData.exists_smul_dataVacuum_eq_sum_finHeisenbergOp`: for representative systems
-  `y` of `δ⁻¹ 𝔞₀ⁿ / (δ⁻¹ 𝔞₀ⁿ ∩ 𝔞₀ⁿ)` and `γ` of `𝔞₀ⁿ / star δ • 𝔞₀ⁿ`, if `W.entireThetaHom θ`
-  is injective and `Θ_φ` is entire and fixed by the signed translations along `star δ • 𝔞₀ⁿ`,
-  there are `c : Y → ℂ` with `c i • vac = ∑ j, ϱ_f(α⁻¹ γ_j) (ϱ(finVec (-α⁻¹ y_i)) φ)` and
-  `∑ i, c i • ϱ(finVec (α⁻¹ y_i)) vac = N ^ r • φ`, where `r = #(InfinitePlace E × n)`.
-* `TauCeti.WeilData.exists_mem_finitePart_entireTheta_eq`: for any nonzero `δ : E` and
-  `Θ_vac ≠ 0`, every entire function `F` fixed by the signed translations along `star δ • 𝔞₀ⁿ`
-  equals `Θ_φ` for some `φ ∈ W.finitePart 1`.
-* `TauCeti.WeilData.exists_fin_smul_dataVacuum_eq_sum_finHeisenbergOp`: existential form indexed
-  by `Fin (N ^ r)` producing `y, γ` with `δ • y i ∈ 𝔞₀ⁿ`, `γ j ∈ 𝔞₀ⁿ`, and `c` satisfying the
-  two Fourier inversion identities.
+* {forward}`TauCeti.WeilData.exists_smul_dataVacuum_eq_sum_finHeisenbergOp`: for representative
+  systems $`y` of
+  $`\delta^{-1} \mathfrak{a}_0^n / (\delta^{-1} \mathfrak{a}_0^n \cap \mathfrak{a}_0^n)` and
+  $`\gamma` of $`\mathfrak{a}_0^n / \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n`, if
+  $`\operatorname{entireThetaHom}(W, \theta)` is injective and $`\Theta_{\varphi}` is entire and
+  fixed by the signed translations along $`\operatorname{star}(\delta) \cdot \mathfrak{a}_0^n`,
+  there are $`c : Y \to \mathbb{C}` with
+  $`c(i) \cdot \mathrm{vac} = \sum_j \varrho_f(\alpha^{-1} \gamma_j)(\varrho(\operatorname{finVec}(-\alpha^{-1} y_i))\, \varphi)`
+  and
+  $`\sum_i c(i) \cdot \varrho(\operatorname{finVec}(\alpha^{-1} y_i))\, \mathrm{vac} = N^r \cdot \varphi`,
+  where $`r = \#(\operatorname{InfinitePlace}(E) \times n)`.
+* {forward}`TauCeti.WeilData.exists_mem_finitePart_entireTheta_eq`: for any nonzero $`\delta : E`
+  and $`\Theta_{\mathrm{vac}} \ne 0`, every entire function $`F` fixed by the signed translations
+  along $`\operatorname{star}(\delta) \cdot \mathfrak{a}_0^n` equals $`\Theta_{\varphi}` for some
+  $`\varphi` in {name}`TauCeti.WeilData.finitePart` of $`W` at $`1`.
+* {forward}`TauCeti.WeilData.exists_fin_smul_dataVacuum_eq_sum_finHeisenbergOp`: existential form
+  indexed by {forward_lean}`Fin (N ^ r)` producing $`y, \gamma` with
+  $`\delta \cdot y i \in \mathfrak{a}_0^n`, $`\gamma j \in \mathfrak{a}_0^n`, and $`c` satisfying
+  the two Fourier inversion identities.
 
 ## Provenance
 
-Adapted from `New.Space.fourier_inversion`, `New.Space.exists_entireTheta_eq_of_isThetaFunction`,
-and `New.Space.exists_fourier_coefficients` in `grh/src/Lib/Weil/Construction/FourierInversion.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC). Here `θ` is an arbitrary lattice-invariant continuous linear form
-(with `Θ_vac ≠ 0` or `W.entireThetaHom θ` injective) rather than a fixed theta functional,
-`exists_mem_finitePart_entireTheta_eq` holds for any nonzero `δ : E`, and the existential
-inversion theorem is indexed directly by `Fin (N ^ #(InfinitePlace E × n))` without requiring
-`N ≠ 0`.
+Adapted from the source's Fourier inversion theorem, the source's theorem that every theta function
+is an entire theta, and the source's existence theorem for Fourier coefficients in
+[grh/src/Lib/Weil/Construction/FourierInversion.lean][FourierInversion] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache
+2.0, Copyright 2026 Anthropic, PBC). Here $`\theta` is an arbitrary lattice-invariant continuous
+linear form (with $`\Theta_{\mathrm{vac}} \ne 0` or $`\operatorname{entireThetaHom}(W, \theta)`
+injective) rather than a fixed theta functional,
+{forward (full := TauCeti.WeilData.exists_mem_finitePart_entireTheta_eq)}`exists_mem_finitePart_entireTheta_eq`
+holds for any nonzero $`\delta : E`, and the existential inversion theorem is indexed directly by
+$`\operatorname{Fin}(N^{\#(\operatorname{InfinitePlace}(E) \times n)})` without requiring
+$`N \ne 0`.
 
 ## References
 
-* D. Mumford, *Tata Lectures on Theta I*, Birkhäuser (1983).
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
+* D. Mumford, _Tata Lectures on Theta I_, Birkhäuser (1983).
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
+
+[FourierInversion]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/FourierInversion.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -65,12 +90,17 @@ namespace TauCeti.WeilData
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W : WeilData Φ)
   {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Fourier inversion on the standard space of data**: for `δ ∈ E` finite-integral with
-`δ * star δ = N`, finite systems of representatives `y` of `δ⁻¹ 𝔞₀ⁿ / (δ⁻¹ 𝔞₀ⁿ ∩ 𝔞₀ⁿ)` and `γ`
-of `𝔞₀ⁿ / star δ • 𝔞₀ⁿ`, and a lattice-invariant form `θ` with `W.entireThetaHom θ` injective, if
-`Θ_φ` is entire and fixed by the signed translations along `star δ • 𝔞₀ⁿ`, then there are
-`c : Y → ℂ` with `c i • vac = ∑ j, ϱ_f(α⁻¹ γ_j) (ϱ(finVec (-α⁻¹ y_i)) φ)` for all `i` and
-`∑ i, c i • ϱ(finVec (α⁻¹ y_i)) vac = N ^ #(InfinitePlace E × n) • φ`. -/
+/-- *Fourier inversion on the standard space of data*: for $`\delta \in E` finite-integral with
+{lean}`δ * star δ = N`, finite systems of representatives {lean}`y` of
+$`\delta^{-1} \mathfrak{a}_0^n / (\delta^{-1} \mathfrak{a}_0^n \cap \mathfrak{a}_0^n)` and {lean}`γ`
+of $`\mathfrak{a}_0^n / \operatorname{star}(\delta) \cdot \mathfrak{a}_0^n`, and a lattice-invariant
+form {lean}`θ` with {lean}`W.entireThetaHom θ` injective, if $`\Theta_{\varphi}` is entire and fixed
+by the signed translations along $`\operatorname{star}(\delta) \cdot \mathfrak{a}_0^n`, then there
+are $`c : Y \to \mathbb{C}` with
+$`c(i) \cdot \mathrm{vac} = \sum_j \varrho_f(\alpha^{-1} \gamma_j)(\varrho(\operatorname{finVec}(-\alpha^{-1} y_i))\, \varphi)`
+for all $`i` and
+$`\sum_i c(i) \cdot \varrho(\operatorname{finVec}(\alpha^{-1} y_i))\, \mathrm{vac} = N^{\#(\operatorname{InfinitePlace}(E) \times n)} \cdot \varphi`.
+-/
 theorem exists_smul_dataVacuum_eq_sum_finHeisenbergOp
     {θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] ℂ}
     (hθ : ReproducingModel.IsLatticeInvariant
@@ -114,10 +144,12 @@ theorem exists_smul_dataVacuum_eq_sum_finHeisenbergOp
       W.entireTheta_dataHeisenbergRep_finVec_finImage hθ]
     simpa only [map_neg] using hinv
 
-/-- **Every sublattice theta function comes from the finite part**: for any nonzero `δ : E` and
-a lattice-invariant form `θ` with `Θ_vac ≠ 0`, every entire function `F` on `ℂ^{Φ × n}` fixed by
-the signed translations along `star δ • 𝔞₀ⁿ` equals `W.entireTheta θ φ` for some
-`φ ∈ W.finitePart 1`. -/
+/-- *Every sublattice theta function comes from the finite part*: for any nonzero $`\delta : E` and
+a lattice-invariant form {lean}`θ` with $`\Theta_{\mathrm{vac}} \ne 0`, every entire function
+{lean}`F` on $`\mathbb{C}^{\Phi \times n}` fixed by the signed translations along
+$`\operatorname{star}(\delta) \cdot \mathfrak{a}_0^n` equals
+$`\operatorname{entireTheta}(W, \theta, \varphi)` for some $`\varphi` in
+{name}`TauCeti.WeilData.finitePart` of $`W` at $`1`. -/
 theorem exists_mem_finitePart_entireTheta_eq
     {θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] ℂ}
     (hθ : ReproducingModel.IsLatticeInvariant
@@ -165,13 +197,18 @@ theorem exists_mem_finitePart_entireTheta_eq
     simpa only [map_neg, inv_smul_smul₀ hpow] using congrArg
       ((((m * m) ^ Fintype.card (InfinitePlace E × n) : ℕ) : ℂ)⁻¹ • ·) hinv
 
-/-- **Existential Fourier inversion on the standard space of data**: for `δ ∈ E` finite-integral
-with `δ * star δ = N` and a lattice-invariant form `θ` with `W.entireThetaHom θ` injective, if
-`Θ_φ` is entire and fixed by the signed translations along `star δ • 𝔞₀ⁿ`, then there are
-families `y, γ : Fin (N ^ r) → n → E` and scalars `c : Fin (N ^ r) → ℂ` (where
-`r = #(InfinitePlace E × n)`) with `δ • y i ∈ 𝔞₀ⁿ`, `γ j ∈ 𝔞₀ⁿ`,
-`c i • vac = ∑ j, ϱ_f(α⁻¹ γ_j) (ϱ(finVec (-α⁻¹ y_i)) φ)`, and
-`∑ i, c i • ϱ(finVec (α⁻¹ y_i)) vac = N ^ r • φ`. -/
+/-- *Existential Fourier inversion on the standard space of data*: for $`\delta \in E`
+finite-integral with {lean}`δ * star δ = N` and a lattice-invariant form {lean}`θ` with
+{lean}`W.entireThetaHom θ` injective, if $`\Theta_{\varphi}` is entire and fixed by the signed
+translations along $`\operatorname{star}(\delta) \cdot \mathfrak{a}_0^n`, then there are families
+$`y, \gamma : \operatorname{Fin}(N^r) \to n \to E` and scalars
+$`c : \operatorname{Fin}(N^r) \to \mathbb{C}` (where
+$`r = \#(\operatorname{InfinitePlace}(E) \times n)`) with $`\delta \cdot y i \in \mathfrak{a}_0^n`,
+$`\gamma j \in \mathfrak{a}_0^n`,
+$`c(i) \cdot \mathrm{vac} = \sum_j \varrho_f(\alpha^{-1} \gamma_j)(\varrho(\operatorname{finVec}(-\alpha^{-1} y_i))\, \varphi)`,
+and
+$`\sum_i c(i) \cdot \varrho(\operatorname{finVec}(\alpha^{-1} y_i))\, \mathrm{vac} = N^r \cdot \varphi`.
+-/
 theorem exists_fin_smul_dataVacuum_eq_sum_finHeisenbergOp
     {θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] ℂ}
     (hθ : ReproducingModel.IsLatticeInvariant

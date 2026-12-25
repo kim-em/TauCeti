@@ -10,63 +10,72 @@ public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplit
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Hyperbolic
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.OrthogonalSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base-adapted splittings of hermitian spaces with an adelic frame
 
-Let `E` be a CM field, `V = (J, x)` and `V₀ = (J₀, x₀)` hermitian spaces with adelic frames, and
-`D = (k, l, ι)` an isotropic splitting of `J` over `J₀` along `p`
-(`TauCeti.IsotropicSplitting`). Its **adelic frames** are the adelic matrices `x⁻¹ l`, `x⁻¹ k` and
-`x⁻¹ ι x₀`, assembled from the normalized splittings `D.infiniteSplitting` and `D.finiteSplitting`
-(`TauCeti.IsotropicSplitting.infiniteSplitting`, `TauCeti.IsotropicSplitting.finiteSplitting`);
-placed side by side they form the adelic matrix `TauCeti.IsotropicSplitting.adelicFrames V V₀ D`
-with columns indexed by `(p ⊕ p) ⊕ n₀`. The splitting is **base-adapted**
-(`TauCeti.IsotropicSplitting.IsBaseAdapted`) if this matrix is orthonormal at the infinite places
-and integral at the finite places (`TauCeti.IsOrthoIntegral`).
+Let $`E` be a CM field, $`V = (J, x)` and $`V_0 = (J_0, x_0)` hermitian spaces with adelic frames,
+and $`D = (k, l, \iota)` an isotropic splitting of $`J` over $`J_0` along $`p`
+({name}`TauCeti.IsotropicSplitting`). Its *adelic frames* are the adelic matrices $`x^{-1} l`,
+$`x^{-1} k` and $`x^{-1} \iota x_0`, assembled from the normalized splittings
+{name}`TauCeti.IsotropicSplitting.infiniteSplitting` of $`D` and
+{name}`TauCeti.IsotropicSplitting.finiteSplitting` of $`D`
+({name}`TauCeti.IsotropicSplitting.infiniteSplitting`,
+{name}`TauCeti.IsotropicSplitting.finiteSplitting`); placed side by side they form the adelic matrix
+{forward_lean}`TauCeti.IsotropicSplitting.adelicFrames V V₀ D` with columns indexed by
+$`(p \oplus p) \oplus n_0`.
+The splitting is *base-adapted* ({forward}`TauCeti.IsotropicSplitting.IsBaseAdapted`) if this matrix
+is orthonormal at the infinite places and integral at the finite places
+({name}`TauCeti.IsOrthoIntegral`).
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.adelicLevi_fst_mul_adelicFrames_fst`,
-  `TauCeti.IsotropicSplitting.adelicLevi_snd_mul_adelicFrames_snd`: the adelic Levi element
-  `m(a, g₀)` acts on the adelic frames by `diag((a⁻¹)*, a, g₀)`.
-* `TauCeti.IsotropicSplitting.frame_fst_hyperbolic_mul_adelicLevi_fst`,
-  `TauCeti.IsotropicSplitting.frame_snd_hyperbolic_mul_adelicLevi_snd`: for the hyperbolic
-  splitting of `H_p` over a space of rank zero, the frame `x_H` of `H_p` satisfies
-  `x_H m(a, 1) = diag((a⁻¹)*, a) x_H`.
-* `TauCeti.IsotropicSplitting.isBaseAdapted_hyperbolic`: the hyperbolic splitting of the hyperbolic
-  space `H_p` over a space of rank zero, with `l` the first and `k` the second copy of `p`, is
-  base-adapted.
-* `TauCeti.IsotropicSplitting.isBaseAdapted_removeHyperbolic`: the splitting
-  `TauCeti.IsotropicSplitting.removeHyperbolic` of `H_q ⊕ V` over `V` that removes the planes is
-  base-adapted.
-* `TauCeti.IsotropicSplitting.IsBaseAdapted.swap`: exchanging `k` and `l` keeps a splitting
-  base-adapted.
-* `TauCeti.IsotropicSplitting.IsBaseAdapted.comp`: the composite of two base-adapted splittings is
-  base-adapted.
-* `TauCeti.IsotropicSplitting.IsBaseAdapted.reindex`: reindexing the frames keeps a splitting
-  base-adapted.
-* `TauCeti.IsotropicSplitting.IsBaseAdapted.splitOff`: splitting off hyperbolic planes from a
-  base-adapted splitting along `p ⊕ q` gives a base-adapted splitting over `H_q ⊕ V₀` along `p`.
-  Composing this transported splitting with the transported splitting that removes the planes
-  recovers the original splitting
-  (`TauCeti.IsotropicSplitting.splitOff_copy_comp_removeHyperbolic`, following
-  `TauCeti.IsotropicSplitting.splitOff_comp_removePlanes`).
+* {forward}`TauCeti.IsotropicSplitting.adelicLevi_fst_mul_adelicFrames_fst`,
+  {forward}`TauCeti.IsotropicSplitting.adelicLevi_snd_mul_adelicFrames_snd`: the adelic Levi element
+  $`m(a, g_0)` acts on the adelic frames by $`\operatorname{diag}((a^{-1})^*, a, g_0)`.
+* {forward}`TauCeti.IsotropicSplitting.frame_fst_hyperbolic_mul_adelicLevi_fst`,
+  {forward}`TauCeti.IsotropicSplitting.frame_snd_hyperbolic_mul_adelicLevi_snd`: for the hyperbolic
+  splitting of $`H_p` over a space of rank zero, the frame $`x_H` of $`H_p` satisfies
+  $`x_H m(a, 1) = \operatorname{diag}((a^{-1})^*, a) x_H`.
+* {forward}`TauCeti.IsotropicSplitting.isBaseAdapted_hyperbolic`: the hyperbolic splitting of the
+  hyperbolic space $`H_p` over a space of rank zero, with $`l` the first and $`k` the second copy of
+  $`p`, is base-adapted.
+* {forward}`TauCeti.IsotropicSplitting.isBaseAdapted_removeHyperbolic`: the splitting
+  {forward}`TauCeti.IsotropicSplitting.removeHyperbolic` of $`H_q \oplus V` over $`V` that removes
+  the planes is base-adapted.
+* {forward}`TauCeti.IsotropicSplitting.IsBaseAdapted.swap`: exchanging $`k` and $`l` keeps a
+  splitting base-adapted.
+* {forward}`TauCeti.IsotropicSplitting.IsBaseAdapted.comp`: the composite of two base-adapted
+  splittings is base-adapted.
+* {forward}`TauCeti.IsotropicSplitting.IsBaseAdapted.reindex`: reindexing the frames keeps a
+  splitting base-adapted.
+* {forward}`TauCeti.IsotropicSplitting.IsBaseAdapted.splitOff`: splitting off hyperbolic planes from
+  a base-adapted splitting along $`p \oplus q` gives a base-adapted splitting over $`H_q \oplus V_0`
+  along $`p`. Composing this transported splitting with the transported splitting that removes the
+  planes recovers the original splitting
+  ({forward}`TauCeti.IsotropicSplitting.splitOff_copy_comp_removeHyperbolic`, following
+  {name}`TauCeti.IsotropicSplitting.splitOff_comp_removePlanes`).
 
-In the statements involving `H_p`, its frame is the one of
-`TauCeti.FramedHermitianSpace.hyperbolic`, for integral finite adeles `c` with `conj c · c = −1`
-and `ε` with `ε + conj ε = 1`. Base-adaptedness is defined only for splittings of the Gram matrix
-of `V` over that of `V₀`; the splittings `TauCeti.IsotropicSplitting.hyperbolic`,
-`TauCeti.IsotropicSplitting.removePlanes` and `TauCeti.IsotropicSplitting.splitOff`, built for
-explicit Gram matrices, are transported to the Gram matrices of the framed spaces by
-`TauCeti.IsotropicSplitting.copy`, which keeps the frames and the core embedding.
+In the statements involving $`H_p`, its frame is the one of
+{name}`TauCeti.FramedHermitianSpace.hyperbolic`, for integral finite adeles $`c` with
+$`\operatorname{conj}(c) \cdot c = -1` and $`\varepsilon` with
+$`\varepsilon + \operatorname{conj}(\varepsilon) = 1`. Base-adaptedness is defined only for
+splittings of the Gram matrix of $`V` over that of $`V_0`; the splittings
+{name}`TauCeti.IsotropicSplitting.hyperbolic`, {name}`TauCeti.IsotropicSplitting.removePlanes` and
+{name}`TauCeti.IsotropicSplitting.splitOff`, built for explicit Gram matrices, are transported to
+the Gram matrices of the framed spaces by {name}`TauCeti.IsotropicSplitting.copy`, which keeps the
+frames and the core embedding.
 
 ## Attribution
 
-The notion and these results follow `New.Exchange.IsBaseAdapted`, `New.hyperbolicSplitting`,
-`New.Exchange.removePlanes`, `New.Exchange.exists_isBaseAdapted_reindex`,
-`New.Exchange.exists_isBaseAdapted_comp_removePlanes`, and the swap and composition instances in
-`src/Lib/Weil/MixedModel/AdaptedSplitting.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC); the
+The notion and these results follow the source's definition of base-adapted splittings, its
+hyperbolic splitting, its splitting that removes hyperbolic planes, its lemma on reindexing
+base-adapted splittings, its lemma on composing base-adapted splittings with the plane removal, and
+the swap and composition instances in the file src/Lib/Weil/MixedModel/AdaptedSplitting.lean of
+grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC); the
 formalization here is independent of that code.
 -/
 
@@ -84,59 +93,73 @@ section CompColsEquiv
 
 variable (p q n₀ : Type*)
 
-/-- The reordering `((p ⊕ q) ⊕ (p ⊕ q)) ⊕ n₀ ≃ (p ⊕ p) ⊕ ((q ⊕ q) ⊕ n₀)` matching the columns of a
-composite splitting `D₁.comp D₂` along `p ⊕ q` with the columns of `D₁` followed by those of
-`D₂`. -/
+/-- The reordering
+$`((p \oplus q) \oplus (p \oplus q)) \oplus n_0 \simeq (p \oplus p) \oplus ((q \oplus q) \oplus n_0)`
+matching the columns of a composite splitting {name}`TauCeti.IsotropicSplitting.comp` of D₁ and D₂
+along $`p \oplus q` with the columns of $`D_1` followed by those of $`D_2`. -/
 def compColsEquiv :
     ((p ⊕ q) ⊕ (p ⊕ q)) ⊕ n₀ ≃ (p ⊕ p) ⊕ ((q ⊕ q) ⊕ n₀) :=
   (Equiv.sumCongr (Equiv.sumSumSumComm p q p q) (Equiv.refl n₀)).trans (Equiv.sumAssoc _ _ _)
 
-/-- `compColsEquiv` sends the `p`-component of the first summand to `inl (inl a)`. -/
+/-- {name}`compColsEquiv` sends the {lean}`p`-component of the first summand to
+{lean}`(.inl (.inl a) : (p ⊕ p) ⊕ ((q ⊕ q) ⊕ n₀))`. -/
 @[simp]
 theorem compColsEquiv_apply_inl_inl_inl (a : p) :
     compColsEquiv p q n₀ (.inl (.inl (.inl a))) = .inl (.inl a) := (rfl)
 
-/-- `compColsEquiv` sends the `q`-component of the first summand to `inr (inl (inl b))`. -/
+/-- {name}`compColsEquiv` sends the {lean}`q`-component of the first summand to
+{lean}`(.inr (.inl (.inl b)) : (p ⊕ p) ⊕ ((q ⊕ q) ⊕ n₀))`.
+-/
 @[simp]
 theorem compColsEquiv_apply_inl_inl_inr (b : q) :
     compColsEquiv p q n₀ (.inl (.inl (.inr b))) = .inr (.inl (.inl b)) := (rfl)
 
-/-- `compColsEquiv` sends the `p`-component of the second summand to `inl (inr a)`. -/
+/-- {name}`compColsEquiv` sends the {lean}`p`-component of the second summand to
+{lean}`(.inl (.inr a) : (p ⊕ p) ⊕ ((q ⊕ q) ⊕ n₀))`. -/
 @[simp]
 theorem compColsEquiv_apply_inl_inr_inl (a : p) :
     compColsEquiv p q n₀ (.inl (.inr (.inl a))) = .inl (.inr a) := (rfl)
 
-/-- `compColsEquiv` sends the `q`-component of the second summand to `inr (inl (inr b))`. -/
+/-- {name}`compColsEquiv` sends the {lean}`q`-component of the second summand to
+{lean}`(.inr (.inl (.inr b)) : (p ⊕ p) ⊕ ((q ⊕ q) ⊕ n₀))`. -/
 @[simp]
 theorem compColsEquiv_apply_inl_inr_inr (b : q) :
     compColsEquiv p q n₀ (.inl (.inr (.inr b))) = .inr (.inl (.inr b)) := (rfl)
 
-/-- `compColsEquiv` sends the base summand to `inr (inr c)`. -/
+/-- {name}`compColsEquiv` sends the base summand to
+{lean}`(.inr (.inr c) : (p ⊕ p) ⊕ ((q ⊕ q) ⊕ n₀))`. -/
 @[simp]
 theorem compColsEquiv_apply_inr (c : n₀) :
     compColsEquiv p q n₀ (.inr c) = .inr (.inr c) := (rfl)
 
-/-- `(compColsEquiv).symm` sends `inl (inl a)` back to `inl (inl (inl a))`. -/
+/-- {lean}`(compColsEquiv p q n₀).symm` sends {lean}`(.inl (.inl a) : (p ⊕ p) ⊕ ((q ⊕ q) ⊕ n₀))`
+back to {lean}`(.inl (.inl (.inl a)) : ((p ⊕ q) ⊕ (p ⊕ q)) ⊕ n₀)`. -/
 @[simp]
 theorem compColsEquiv_symm_apply_inl_inl (a : p) :
     (compColsEquiv p q n₀).symm (.inl (.inl a)) = .inl (.inl (.inl a)) := (rfl)
 
-/-- `(compColsEquiv).symm` sends `inl (inr a)` back to `inl (inr (inl a))`. -/
+/-- {lean}`(compColsEquiv p q n₀).symm` sends {lean}`(.inl (.inr a) : (p ⊕ p) ⊕ ((q ⊕ q) ⊕ n₀))`
+back to {lean}`(.inl (.inr (.inl a)) : ((p ⊕ q) ⊕ (p ⊕ q)) ⊕ n₀)`. -/
 @[simp]
 theorem compColsEquiv_symm_apply_inl_inr (a : p) :
     (compColsEquiv p q n₀).symm (.inl (.inr a)) = .inl (.inr (.inl a)) := (rfl)
 
-/-- `(compColsEquiv).symm` sends `inr (inl (inl b))` back to `inl (inl (inr b))`. -/
+/-- {lean}`(compColsEquiv p q n₀).symm` sends
+{lean}`(.inr (.inl (.inl b)) : (p ⊕ p) ⊕ ((q ⊕ q) ⊕ n₀))` back to
+{lean}`(.inl (.inl (.inr b)) : ((p ⊕ q) ⊕ (p ⊕ q)) ⊕ n₀)`. -/
 @[simp]
 theorem compColsEquiv_symm_apply_inr_inl_inl (b : q) :
     (compColsEquiv p q n₀).symm (.inr (.inl (.inl b))) = .inl (.inl (.inr b)) := (rfl)
 
-/-- `(compColsEquiv).symm` sends `inr (inl (inr b))` back to `inl (inr (inr b))`. -/
+/-- {lean}`(compColsEquiv p q n₀).symm` sends
+{lean}`(.inr (.inl (.inr b)) : (p ⊕ p) ⊕ ((q ⊕ q) ⊕ n₀))` back to
+{lean}`(.inl (.inr (.inr b)) : ((p ⊕ q) ⊕ (p ⊕ q)) ⊕ n₀)`. -/
 @[simp]
 theorem compColsEquiv_symm_apply_inr_inl_inr (b : q) :
     (compColsEquiv p q n₀).symm (.inr (.inl (.inr b))) = .inl (.inr (.inr b)) := (rfl)
 
-/-- `(compColsEquiv).symm` sends `inr (inr c)` back to `inr c`. -/
+/-- {lean}`(compColsEquiv p q n₀).symm` sends {lean}`(.inr (.inr c) : (p ⊕ p) ⊕ ((q ⊕ q) ⊕ n₀))`
+back to {lean}`(.inr c : ((p ⊕ q) ⊕ (p ⊕ q)) ⊕ n₀)`. -/
 @[simp]
 theorem compColsEquiv_symm_apply_inr_inr (c : n₀) :
     (compColsEquiv p q n₀).symm (.inr (.inr c)) = .inr c := (rfl)
@@ -155,7 +178,7 @@ section Cols
 
 variable {R : Type*} [CommRing R] [StarRing R]
 
-/-- The columns `(l, k, ι)` of a splitting, side by side. -/
+/-- The columns $`(l, k, \iota)` of a splitting, side by side. -/
 private def cols {B : Matrix n n R} {B₀ : Matrix n₀ n₀ R} (D : IsotropicSplitting B B₀ p) :
     Matrix n ((p ⊕ p) ⊕ n₀) R :=
   fromCols (fromCols D.l D.k) D.ι
@@ -164,16 +187,16 @@ end Cols
 
 /-! ### The adelic frames of a splitting -/
 
-/-- The **adelic frames** `(x⁻¹ l, x⁻¹ k, x⁻¹ ι x₀)` of a splitting `D = (k, l, ι)` of a space
-`V = (J, x)` over a space `V₀ = (J₀, x₀)`, side by side, assembled from `D.infiniteSplitting` and
-`D.finiteSplitting`. -/
+/-- The *adelic frames* $`(x^{-1} l, x^{-1} k, x^{-1} \iota x_0)` of a splitting
+$`D = (k, l, \iota)` of a space $`V = (J, x)` over a space $`V_0 = (J_0, x_0)`, side by side,
+assembled from {lean}`D.infiniteSplitting` and {lean}`D.finiteSplitting`. -/
 def adelicFrames (V : FramedHermitianSpace E s) (V₀ : FramedHermitianSpace E s₀)
     (D : IsotropicSplitting V.gram V₀.gram p) :
     Matrix n ((p ⊕ p) ⊕ n₀) (InfiniteAdeleRing E) × Matrix n ((p ⊕ p) ⊕ n₀) 𝔸ᶠ[E] :=
   (cols D.infiniteSplitting, cols D.finiteSplitting)
 
-/-- The adelic frames of `D`, as the columns of the pullbacks by the frames of the base changes of
-`D` to the infinite and finite adeles. -/
+/-- The adelic frames of {lean}`D`, as the columns of the pullbacks by the frames of the base
+changes of {lean}`D` to the infinite and finite adeles. -/
 private theorem adelicFrames_eq (V : FramedHermitianSpace E s) (V₀ : FramedHermitianSpace E s₀)
     (D : IsotropicSplitting V.gram V₀.gram p) :
     adelicFrames V V₀ D =
@@ -185,7 +208,7 @@ private theorem adelicFrames_eq (V : FramedHermitianSpace E s) (V₀ : FramedHer
     finiteSplitting_l, finiteSplitting_k, finiteSplitting_ι, pullback_l, pullback_k, pullback_ι,
     map_l, map_k, map_ι]
 
-/-- The archimedean component of the adelic frames of `D`. -/
+/-- The archimedean component of the adelic frames of {lean}`D`. -/
 @[simp]
 theorem adelicFrames_fst (V : FramedHermitianSpace E s) (V₀ : FramedHermitianSpace E s₀)
     (D : IsotropicSplitting V.gram V₀.gram p) :
@@ -198,7 +221,7 @@ theorem adelicFrames_fst (V : FramedHermitianSpace E s) (V₀ : FramedHermitianS
   simp only [adelicFrames, cols, infiniteSplitting_l, infiniteSplitting_k, infiniteSplitting_ι,
     Matrix.coe_units_inv, Matrix.mul_assoc]
 
-/-- The finite component of the adelic frames of `D`. -/
+/-- The finite component of the adelic frames of {lean}`D`. -/
 @[simp]
 theorem adelicFrames_snd (V : FramedHermitianSpace E s) (V₀ : FramedHermitianSpace E s₀)
     (D : IsotropicSplitting V.gram V₀.gram p) :
@@ -211,37 +234,38 @@ theorem adelicFrames_snd (V : FramedHermitianSpace E s) (V₀ : FramedHermitianS
   simp only [adelicFrames, cols, finiteSplitting_l, finiteSplitting_k, finiteSplitting_ι,
     Matrix.coe_units_inv, Matrix.mul_assoc]
 
-/-- The archimedean component of the adelic frames of `D` is the columns `(l, k, ι)` of
-`D.infiniteSplitting`, side by side. -/
+/-- The archimedean component of the adelic frames of {lean}`D` is the columns $`(l, k, \iota)` of
+{lean}`D.infiniteSplitting`, side by side. -/
 theorem adelicFrames_fst_eq_fromCols_infiniteSplitting (V : FramedHermitianSpace E s)
     (V₀ : FramedHermitianSpace E s₀) (D : IsotropicSplitting V.gram V₀.gram p) :
     (adelicFrames V V₀ D).1 =
       fromCols (fromCols D.infiniteSplitting.l D.infiniteSplitting.k) D.infiniteSplitting.ι :=
   (rfl)
 
-/-- The finite component of the adelic frames of `D` is the columns `(l, k, ι)` of
-`D.finiteSplitting`, side by side. -/
+/-- The finite component of the adelic frames of {lean}`D` is the columns $`(l, k, \iota)` of
+{lean}`D.finiteSplitting`, side by side. -/
 theorem adelicFrames_snd_eq_fromCols_finiteSplitting (V : FramedHermitianSpace E s)
     (V₀ : FramedHermitianSpace E s₀) (D : IsotropicSplitting V.gram V₀.gram p) :
     (adelicFrames V V₀ D).2 =
       fromCols (fromCols D.finiteSplitting.l D.finiteSplitting.k) D.finiteSplitting.ι :=
   (rfl)
 
-/-- A splitting `D` of the Gram matrix of `V` over that of `V₀` is **base-adapted** if its adelic
-frames `(x⁻¹ l, x⁻¹ k, x⁻¹ ι x₀)` are orthonormal at the infinite places and integral at the finite
-places. -/
+/-- A splitting {lean}`D` of the Gram matrix of {lean}`V` over that of {lean}`V₀` is *base-adapted*
+if its adelic frames $`(x^{-1} l, x^{-1} k, x^{-1} \iota x_0)` are orthonormal at the infinite
+places and integral at the finite places. -/
 def IsBaseAdapted (V : FramedHermitianSpace E s) (V₀ : FramedHermitianSpace E s₀)
     (D : IsotropicSplitting V.gram V₀.gram p) : Prop :=
   IsOrthoIntegral (adelicFrames V V₀ D)
 
 /-- A splitting is base-adapted if and only if its concatenated adelic frames are orthonormal at the
-infinite places and integral at the finite places (`TauCeti.IsOrthoIntegral`). -/
+infinite places and integral at the finite places ({name}`TauCeti.IsOrthoIntegral`). -/
 theorem isBaseAdapted_iff {V : FramedHermitianSpace E s} {V₀ : FramedHermitianSpace E s₀}
     {D : IsotropicSplitting V.gram V₀.gram p} :
     IsBaseAdapted V V₀ D ↔ IsOrthoIntegral (adelicFrames V V₀ D) :=
   Iff.rfl
 
-/-- The finite frames `x⁻¹ k`, `x⁻¹ ι x₀` and `x⁻¹ l` of a base-adapted splitting are integral. -/
+/-- The finite frames $`x^{-1} k`, $`x^{-1} \iota x_0` and $`x^{-1} l` of a base-adapted splitting
+are integral. -/
 theorem IsBaseAdapted.finiteSplitting_mem_integralAdeles {V : FramedHermitianSpace E s}
     {V₀ : FramedHermitianSpace E s₀} {D : IsotropicSplitting V.gram V₀.gram p}
     (hD : IsBaseAdapted V V₀ D) (i : n) :
@@ -260,7 +284,8 @@ variable {R : Type*} [CommRing R] [StarRing R] {f : E →+* R} (hf : ∀ r, f (s
   {B : Matrix n n R} {B₀ : Matrix n₀ n₀ R} {B₁ : Matrix n₁ n₁ R}
   {x : GL n R} {x₀ : GL n₀ R} {x₁ : GL n₁ R}
 
-/-- The columns of the pullback by frames `x`, `x₀` of the base change of `D` along `f`. -/
+/-- The columns of the pullback by frames {lean}`x`, {lean}`x₀` of the base change of {lean}`D`
+along {lean}`f`. -/
 private theorem cols_pullback_map (D : IsotropicSplitting A A₀ p)
     (hx : star (x : Matrix n n R) * A.map f * x = B)
     (hx₀ : star (x₀ : Matrix n₀ n₀ R) * A₀.map f * x₀ = B₀) :
@@ -414,7 +439,8 @@ end RingHelper
 
 /-! ### Exchanging the frames -/
 
-/-- The adelic frames of `D.swap` are those of `D` with the two frame blocks exchanged. -/
+/-- The adelic frames of {lean}`D.swap` are those of {lean}`D` with the two frame blocks exchanged.
+-/
 theorem adelicFrames_swap (V : FramedHermitianSpace E s) (V₀ : FramedHermitianSpace E s₀)
     (D : IsotropicSplitting V.gram V₀.gram p) :
     adelicFrames V V₀ D.swap =
@@ -424,7 +450,7 @@ by
   rw [adelicFrames_eq, adelicFrames_eq]
   exact Prod.ext (cols_pullback_map_swap _ D _ _) (cols_pullback_map_swap _ D _ _)
 
-/-- **Exchanging the frames keeps a splitting base-adapted.** -/
+/-- *Exchanging the frames keeps a splitting base-adapted.* -/
 theorem IsBaseAdapted.swap {V : FramedHermitianSpace E s} {V₀ : FramedHermitianSpace E s₀}
     {D : IsotropicSplitting V.gram V₀.gram p} (hD : IsBaseAdapted V V₀ D) :
     IsBaseAdapted V V₀ D.swap := by
@@ -434,8 +460,8 @@ theorem IsBaseAdapted.swap {V : FramedHermitianSpace E s} {V₀ : FramedHermitia
 
 /-! ### Reindexing the frames -/
 
-/-- The adelic frames of `D.reindex e` are those of `D` with the two frame blocks reindexed along
-`e.symm`. -/
+/-- The adelic frames of {lean}`D.reindex e` are those of {lean}`D` with the two frame blocks
+reindexed along {lean}`e.symm`. -/
 theorem adelicFrames_reindex {p' : Type*} [Fintype p'] [DecidableEq p']
     (V : FramedHermitianSpace E s) (V₀ : FramedHermitianSpace E s₀)
     (D : IsotropicSplitting V.gram V₀.gram p) (e : p ≃ p') :
@@ -448,7 +474,7 @@ by
   rw [adelicFrames_eq, adelicFrames_eq]
   exact Prod.ext (cols_pullback_map_reindex _ D e _ _) (cols_pullback_map_reindex _ D e _ _)
 
-/-- **Reindexing the frames keeps a splitting base-adapted.** -/
+/-- *Reindexing the frames keeps a splitting base-adapted.* -/
 theorem IsBaseAdapted.reindex {p' : Type*} [Fintype p'] [DecidableEq p']
     {V : FramedHermitianSpace E s} {V₀ : FramedHermitianSpace E s₀}
     {D : IsotropicSplitting V.gram V₀.gram p} (hD : IsBaseAdapted V V₀ D) (e : p ≃ p') :
@@ -459,8 +485,8 @@ theorem IsBaseAdapted.reindex {p' : Type*} [Fintype p'] [DecidableEq p']
 
 /-! ### Composition -/
 
-/-- The adelic frames of `D₁.comp D₂` are, up to column order, the product of the adelic frames of
-`D₁` with the block sum of `1` and the adelic frames of `D₂`. -/
+/-- The adelic frames of {lean}`D₁.comp D₂` are, up to column order, the product of the adelic
+frames of {lean}`D₁` with the block sum of $`1` and the adelic frames of {lean}`D₂`. -/
 theorem adelicFrames_comp (V : FramedHermitianSpace E s) (V₁ : FramedHermitianSpace E s₁)
     (V₀ : FramedHermitianSpace E s₀) (D₁ : IsotropicSplitting V.gram V₁.gram p)
     (D₂ : IsotropicSplitting V₁.gram V₀.gram q) :
@@ -473,10 +499,11 @@ by
   rw [adelicFrames_eq, adelicFrames_eq, adelicFrames_eq]
   exact Prod.ext (cols_pullback_map_comp _ D₁ D₂ _ _ _) (cols_pullback_map_comp _ D₁ D₂ _ _ _)
 
-/-- **The composite of two base-adapted splittings is base-adapted**: if `D₁` is a base-adapted
-splitting of `V` over `V₁` along `p` and `D₂` one of `V₁` over `V₀` along `q`, then `D₁.comp D₂` is
-a base-adapted splitting of `V` over `V₀` along `p ⊕ q`. Its adelic frames are, up to the order of
-the columns, the product of those of `D₁` with the block sum of `1` and those of `D₂`. -/
+/-- *The composite of two base-adapted splittings is base-adapted*: if {lean}`D₁` is a base-adapted
+splitting of {lean}`V` over {lean}`V₁` along {lean}`p` and {lean}`D₂` one of {lean}`V₁` over
+{lean}`V₀` along {lean}`q`, then {lean}`D₁.comp D₂` is a base-adapted splitting of {lean}`V` over
+{lean}`V₀` along $`p \oplus q`. Its adelic frames are, up to the order of the columns, the product
+of those of {lean}`D₁` with the block sum of $`1` and those of {lean}`D₂`. -/
 theorem IsBaseAdapted.comp {V : FramedHermitianSpace E s} {V₁ : FramedHermitianSpace E s₁}
     {V₀ : FramedHermitianSpace E s₀} {D₁ : IsotropicSplitting V.gram V₁.gram p}
     {D₂ : IsotropicSplitting V₁.gram V₀.gram q} (h₁ : IsBaseAdapted V V₁ D₁)
@@ -496,31 +523,31 @@ section RemoveHyperbolic
 
 variable (V : FramedHermitianSpace E s₀) (r : Type*) [Fintype r] [DecidableEq r]
 
-/-- The splitting of the orthogonal sum `H_r ⊕ V` of the hyperbolic space `H_r` and `V` over `V`
-that removes the hyperbolic planes (`TauCeti.IsotropicSplitting.removePlanes`), with `l` the first
-and `k` the second copy of `r`. -/
+/-- The splitting of the orthogonal sum $`H_r \oplus V` of the hyperbolic space $`H_r` and {lean}`V`
+over {lean}`V` that removes the hyperbolic planes ({name}`TauCeti.IsotropicSplitting.removePlanes`),
+with {name}`l` the first and {name}`k` the second copy of {lean}`r`. -/
 def removeHyperbolic :
     IsotropicSplitting ((FramedHermitianSpace.hyperbolic r hc hε).sum V).gram V.gram r :=
   (removePlanes r V.isHermitian_gram V.isUnit_gram).copy
     (by rw [FramedHermitianSpace.gram_sum, FramedHermitianSpace.gram_hyperbolic]) rfl
 
-/-- The frame `k` of the splitting that removes the planes is the second copy of `r`. -/
+/-- The frame {name}`k` of the splitting that removes the planes is the second copy of {lean}`r`. -/
 @[simp] theorem removeHyperbolic_k :
     (removeHyperbolic hc hε V r).k = fromRows (fromRows 0 1) 0 := by
   rw [removeHyperbolic, copy_k, removePlanes_k]
 
-/-- The frame `l` of the splitting that removes the planes is the first copy of `r`. -/
+/-- The frame {name}`l` of the splitting that removes the planes is the first copy of {lean}`r`. -/
 @[simp] theorem removeHyperbolic_l :
     (removeHyperbolic hc hε V r).l = fromRows (fromRows 1 0) 0 := by
   rw [removeHyperbolic, copy_l, removePlanes_l]
 
-/-- The core embedding of the splitting that removes the planes is the inclusion of `V`. -/
+/-- The core embedding of the splitting that removes the planes is the inclusion of {lean}`V`. -/
 @[simp] theorem removeHyperbolic_ι : (removeHyperbolic hc hε V r).ι = fromRows 0 1 := by
   rw [removeHyperbolic, copy_ι, removePlanes_ι]
 
 end RemoveHyperbolic
 
-/-- The adelic frames of the hyperbolic splitting are the inverse frame of `H_p`, padded by the
+/-- The adelic frames of the hyperbolic splitting are the inverse frame of $`H_p`, padded by the
 empty core. -/
 theorem adelicFrames_hyperbolic (p : Type*) [Fintype p] [DecidableEq p] [IsEmpty n₀]
     (V₀ : FramedHermitianSpace E s₀) :
@@ -534,8 +561,8 @@ theorem adelicFrames_hyperbolic (p : Type*) [Fintype p] [DecidableEq p] [IsEmpty
   rw [adelicFrames_eq]
   exact Prod.ext (cols_pullback_map_hyperbolic _ _ _ _ _) (cols_pullback_map_hyperbolic _ _ _ _ _)
 
-/-- The adelic frames of the splitting that removes `q` hyperbolic planes from `H_q ⊕ V` are the
-block sum of the inverse frame of `H_q` and `1`. -/
+/-- The adelic frames of the splitting that removes {lean}`q` hyperbolic planes from $`H_q \oplus V`
+are the block sum of the inverse frame of $`H_q` and $`1`. -/
 theorem adelicFrames_removeHyperbolic (q : Type*) [Fintype q] [DecidableEq q]
     (V : FramedHermitianSpace E s₀) :
     adelicFrames ((FramedHermitianSpace.hyperbolic q hc hε).sum V) V
@@ -551,8 +578,9 @@ theorem adelicFrames_removeHyperbolic (q : Type*) [Fintype q] [DecidableEq q]
   · exact cols_pullback_map_removePlanes _ (FramedHermitianSpace.hyperbolic q hc hε).frame.2
       (congrArg Prod.snd (FramedHermitianSpace.frame_sum _ _)) _ _ _ _ _
 
-/-- The adelic frames of `D.splitOff` over `H_q ⊕ V₀` are obtained from those of `D` by permuting
-the columns and right-multiplying by the block sum of `1`, the frame of `H_q`, and `1`. -/
+/-- The adelic frames of {lean}`D.splitOff` over $`H_q \oplus V_0` are obtained from those of
+{lean}`D` by permuting the columns and right-multiplying by the block sum of $`1`, the frame of
+$`H_q`, and $`1`. -/
 theorem adelicFrames_splitOff (V : FramedHermitianSpace E s) (V₀ : FramedHermitianSpace E s₀)
     (D : IsotropicSplitting V.gram V₀.gram (p ⊕ q)) :
     adelicFrames V ((FramedHermitianSpace.hyperbolic q hc hε).sum V₀)
@@ -573,9 +601,9 @@ theorem adelicFrames_splitOff (V : FramedHermitianSpace E s) (V₀ : FramedHermi
   · exact cols_pullback_map_splitOff _ (FramedHermitianSpace.hyperbolic q hc hε).frame.2
       (congrArg Prod.snd (FramedHermitianSpace.frame_sum _ _)) D _ _ _ _
 
-/-- **Framed factorization through plane removal**: composing the transported splitting from
-`IsBaseAdapted.splitOff` with the splitting `removeHyperbolic` from `isBaseAdapted_removeHyperbolic`
-recovers `D`. -/
+/-- *Framed factorization through plane removal*: composing the transported splitting from
+{forward}`IsBaseAdapted.splitOff` with the splitting {name}`removeHyperbolic` from
+{forward}`isBaseAdapted_removeHyperbolic` recovers {lean}`D`. -/
 theorem splitOff_copy_comp_removeHyperbolic
     {V : FramedHermitianSpace E s} {V₀ : FramedHermitianSpace E s₀}
     (D : IsotropicSplitting V.gram V₀.gram (p ⊕ q)) :
@@ -596,8 +624,9 @@ section Levi
 variable {V : FramedHermitianSpace E s} {V₀ : FramedHermitianSpace E s₀}
   (D : IsotropicSplitting V.gram V₀.gram p)
 
-/-- The archimedean component of the adelic Levi element `m(a, g₀)` acts on the archimedean
-adelic frames `(x⁻¹ l, x⁻¹ k, x⁻¹ ι x₀)` by `diag((a_∞⁻¹)*, a_∞, g₀_∞)`. -/
+/-- The archimedean component of the adelic Levi element $`m(a, g_0)` acts on the archimedean adelic
+frames $`(x^{-1} l, x^{-1} k, x^{-1} \iota x_0)` by
+$`\operatorname{diag}((a_\infty^{-1})^*, a_\infty, g_{0,\infty})`. -/
 theorem adelicLevi_fst_mul_adelicFrames_fst
     (x : (GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) × adelicUnitaryGroup E s₀) :
     ((D.adelicLevi x).val.1 : Matrix n n (InfiniteAdeleRing E)) * (adelicFrames V V₀ D).1 =
@@ -608,8 +637,8 @@ theorem adelicLevi_fst_mul_adelicFrames_fst
     levi_mul_l, levi_mul_k, levi_mul_ι, fromCols_mul_fromBlocks, Matrix.mul_zero, add_zero,
     zero_add, adelicUnitaryGroup.coe_infinitePart, Matrix.coe_units_inv]
 
-/-- The finite component of the adelic Levi element `m(a, g₀)` acts on the finite adelic frames
-`(x⁻¹ l, x⁻¹ k, x⁻¹ ι x₀)` by `diag((a_f⁻¹)*, a_f, g₀_f)`. -/
+/-- The finite component of the adelic Levi element $`m(a, g_0)` acts on the finite adelic frames
+$`(x^{-1} l, x^{-1} k, x^{-1} \iota x_0)` by $`\operatorname{diag}((a_f^{-1})^*, a_f, g_{0,f})`. -/
 theorem adelicLevi_snd_mul_adelicFrames_snd
     (x : (GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) × adelicUnitaryGroup E s₀) :
     ((D.adelicLevi x).val.2 : Matrix n n 𝔸ᶠ[E]) * (adelicFrames V V₀ D).2 =
@@ -627,8 +656,9 @@ section HyperbolicLevi
 variable {m₀ : Type*} [Fintype m₀] [DecidableEq m₀] [IsEmpty m₀] {t₀ : m₀ → ℤˣ}
   (U₀ : FramedHermitianSpace E t₀)
 
-/-- For the hyperbolic splitting of `H_p` over an empty core, the archimedean frame `x_H` of `H_p`
-intertwines the Levi element `m(a, 1)` with `diag((a⁻¹)*, a)`: `x_H m(a, 1) = diag((a⁻¹)*, a) x_H`.
+/-- For the hyperbolic splitting of $`H_p` over an empty core, the archimedean frame $`x_H` of
+$`H_p` intertwines the Levi element $`m(a, 1)` with $`\operatorname{diag}((a^{-1})^*, a)`:
+$`x_H m(a, 1) = \operatorname{diag}((a^{-1})^*, a) x_H`.
 -/
 theorem frame_fst_hyperbolic_mul_adelicLevi_fst
     (a : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) :
@@ -647,8 +677,9 @@ theorem frame_fst_hyperbolic_mul_adelicLevi_fst
   rw [adelicFrames_hyperbolic] at h
   exact mul_eq_of_mul_submatrix_sumEmpty h
 
-/-- For the hyperbolic splitting of `H_p` over an empty core, the finite frame `x_H` of `H_p`
-intertwines the Levi element `m(a, 1)` with `diag((a⁻¹)*, a)`: `x_H m(a, 1) = diag((a⁻¹)*, a) x_H`.
+/-- For the hyperbolic splitting of $`H_p` over an empty core, the finite frame $`x_H` of $`H_p`
+intertwines the Levi element $`m(a, 1)` with $`\operatorname{diag}((a^{-1})^*, a)`:
+$`x_H m(a, 1) = \operatorname{diag}((a^{-1})^*, a) x_H`.
 -/
 theorem frame_snd_hyperbolic_mul_adelicLevi_snd
     (a : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) :
@@ -670,8 +701,9 @@ variable (hcO : c ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E)
   (hεO : ε ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E)
 include hcO hεO
 
-/-- **The hyperbolic splitting is base-adapted**: the splitting of the hyperbolic space `H_p` over a
-space of rank zero, with `l` the first and `k` the second copy of `p`, for integral `c` and `ε`. -/
+/-- *The hyperbolic splitting is base-adapted*: the splitting of the hyperbolic space $`H_p` over a
+space of rank zero, with {name}`l` the first and {name}`k` the second copy of {lean}`p`, for
+integral {lean}`c` and {lean}`ε`. -/
 theorem isBaseAdapted_hyperbolic (p : Type*) [Fintype p] [DecidableEq p] [IsEmpty n₀]
     (V₀ : FramedHermitianSpace E s₀) :
     IsBaseAdapted (FramedHermitianSpace.hyperbolic p hc hε) V₀
@@ -681,8 +713,9 @@ theorem isBaseAdapted_hyperbolic (p : Type*) [Fintype p] [DecidableEq p] [IsEmpt
   exact (FramedHermitianSpace.isOrthoIntegral_inv_frame_hyperbolic p hc hε hcO hεO).submatrix
     (Equiv.refl _) (Equiv.sumEmpty (p ⊕ p) n₀).injective
 
-/-- **The splitting that removes the planes is base-adapted**: the splitting of `H_q ⊕ V` over `V`
-along `q`, with `l` the first and `k` the second copy of `q` in `H_q`, for integral `c` and `ε`. -/
+/-- *The splitting that removes the planes is base-adapted*: the splitting of $`H_q \oplus V` over
+{lean}`V` along {lean}`q`, with {name}`l` the first and {name}`k` the second copy of {lean}`q` in
+$`H_q`, for integral {lean}`c` and {lean}`ε`. -/
 theorem isBaseAdapted_removeHyperbolic (q : Type*) [Fintype q] [DecidableEq q]
     (V : FramedHermitianSpace E s₀) :
     IsBaseAdapted ((FramedHermitianSpace.hyperbolic q hc hε).sum V) V
@@ -691,12 +724,13 @@ theorem isBaseAdapted_removeHyperbolic (q : Type*) [Fintype q] [DecidableEq q]
   exact (FramedHermitianSpace.isOrthoIntegral_inv_frame_hyperbolic q hc hε hcO hεO).fromBlocks
     (IsOrthoIntegral.one (n := n₀))
 
-/-- **Splitting off hyperbolic planes keeps a splitting base-adapted**: if `D` is a base-adapted
-splitting of `V` over `V₀` along `p ⊕ q`, then `D.splitOff` (transported to the Gram matrix of
-`H_q ⊕ V₀`) is a base-adapted splitting of `V` over `H_q ⊕ V₀` along `p`, for integral `c` and `ε`.
-Composing this transported splitting with the transported plane-removal splitting recovers `D`
-(`TauCeti.IsotropicSplitting.splitOff_copy_comp_removeHyperbolic`, following
-`TauCeti.IsotropicSplitting.splitOff_comp_removePlanes`). -/
+/-- *Splitting off hyperbolic planes keeps a splitting base-adapted*: if {lean}`D` is a base-adapted
+splitting of {lean}`V` over {lean}`V₀` along $`p \oplus q`, then {lean}`D.splitOff` (transported to
+the Gram matrix of $`H_q \oplus V_0`) is a base-adapted splitting of {lean}`V` over
+$`H_q \oplus V_0` along {lean}`p`, for integral {lean}`c` and {lean}`ε`. Composing this transported
+splitting with the transported plane-removal splitting recovers {lean}`D`
+({name}`TauCeti.IsotropicSplitting.splitOff_copy_comp_removeHyperbolic`, following
+{name}`TauCeti.IsotropicSplitting.splitOff_comp_removePlanes`). -/
 theorem IsBaseAdapted.splitOff {V : FramedHermitianSpace E s} {V₀ : FramedHermitianSpace E s₀}
     {D : IsotropicSplitting V.gram V₀.gram (p ⊕ q)} (hD : IsBaseAdapted V V₀ D) :
     IsBaseAdapted V ((FramedHermitianSpace.hyperbolic q hc hε).sum V₀)

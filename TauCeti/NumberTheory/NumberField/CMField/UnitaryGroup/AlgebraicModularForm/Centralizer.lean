@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm
 
+set_option doc.verso true
+
 /-!
 # Right translation of algebraic modular forms by the centralizer of the level
 
@@ -15,9 +17,13 @@ character. If a power of such a translation returns to the level, that power act
 character value there. In particular this gives periodic operators for forming cyclic norms
 of scalar translations at trivial character level.
 
-The use of this action for scalar matrices follows `New.Data.algFormCentralRep_scalingGenerator_pow`
-in `New/UpperBound/Size/ShortColumns.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-(revision `72fead102f663d5c7a407964a13dc0cf9d977207`).
+The use of this action for scalar matrices follows the source's lemma on the central representation
+of the scaling generator's powers in [New/UpperBound/Size/ShortColumns.lean][ShortColumns] of
+[grh-lean](https://github.com/lsernau/grh-lean) (revision
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]).
+
+[ShortColumns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -32,8 +38,8 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
   (ρ : Representation A (infiniteAdelicUnitaryGroup E s) W)
   {K : Subgroup (finiteAdelicUnitaryGroup E ι)} (χ : K →* A)
 
-/-- Right translation by the centralizer of `K` on algebraic modular forms of level `(K, χ)`.
-No extension of `χ` to the centralizer is needed. -/
+/-- Right translation by the centralizer of {lean}`K` on algebraic modular forms of level
+$`(K, \chi)`. No extension of {lean}`χ` to the centralizer is needed. -/
 noncomputable def algebraicModularFormsOfLevelCentralizerAction :
     Representation A (Subgroup.centralizer (K : Set (finiteAdelicUnitaryGroup E ι)))
       (V.algebraicModularFormsOfLevel ρ K χ) :=
@@ -56,8 +62,8 @@ theorem algebraicModularFormsOfLevelCentralizerAction_apply
       f.val.val (g * z.val) :=
   (rfl)
 
-/-- A power of a centralizing translation that returns to the level acts by the level
-character. For `χ = 1` this power is the identity, so the translation has order dividing `n`. -/
+/-- A power of a centralizing translation that returns to the level acts by the level character. For
+$`\chi = 1` this power is the identity, so the translation has order dividing {lean}`n`. -/
 theorem algebraicModularFormsOfLevelCentralizerAction_pow_eq_smul
     (z : Subgroup.centralizer (K : Set (finiteAdelicUnitaryGroup E ι))) {n : ℕ}
     (hz : z.val ^ n ∈ K) :

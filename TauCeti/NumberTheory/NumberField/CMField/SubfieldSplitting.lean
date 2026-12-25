@@ -10,12 +10,15 @@ import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.NumberTheory.NumberField.CMField.Inertia
 import TauCeti.NumberTheory.RamificationInertia.Splitting
 
+set_option doc.verso true
+
 /-!
 # Splitting in a CM extension from splitting in a CM subfield
 
-If a rational prime splits completely in a CM subfield `K` of `E`, all places above it in the
-maximal real subfield `E⁺` split in `E`. Complex conjugation already moves the prime below on
-`K`, so it must move the prime of `E`. No unramifiedness over `ℚ` in the larger field is needed.
+If a rational prime splits completely in a CM subfield $`K` of $`E`, all places above it in the
+maximal real subfield $`E^+` split in $`E`. Complex conjugation already moves the prime below on
+$`K`, so it must move the prime of $`E`. No unramifiedness over $`\mathbb{Q}` in the larger field is
+needed.
 -/
 
 public section
@@ -25,8 +28,9 @@ open scoped Pointwise
 
 namespace Ideal
 
-/-- A prime `w` of `E⁺` splits in `E` if the rational prime below it splits completely in a CM
-subfield `K` of `E`. This applies even when `w` ramifies over `ℤ`. -/
+/-- A prime {lean}`w` of $`E^+` splits in {lean}`E` if the rational prime below it splits completely
+in a CM subfield {lean}`K` of {lean}`E`. This applies even when {lean}`w` ramifies over
+$`\mathbb{Z}`. -/
 theorem ncard_primesOver_eq_two_of_splitsIn_cmSubfield
     {K E : Type*} [Field K] [NumberField K] [IsCMField K]
     [Field E] [NumberField E] [IsCMField E] [Algebra K E]

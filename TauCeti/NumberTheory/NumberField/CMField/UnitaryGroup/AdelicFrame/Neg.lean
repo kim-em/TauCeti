@@ -7,26 +7,35 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative of a hermitian space with an adelic frame
 
-Let `E` be a CM field and `V = (J, x)` a hermitian space with an adelic frame of signs `s`. For a
-finite adele `c` with `conj c · c = −1` (which exists in a CM field containing a primitive fourth
-and a primitive seventh root of unity, `IsCMField.exists_star_mul_self_eq_neg_one`), the
-**negative** `V⁻ = (−J, (x_∞, x_f c))` is a hermitian space with an adelic frame of signs `−s`:
-at the infinite places `x_∞* (−J) x_∞ = −diag(s)`, and at the finite places
-`(x_f c)* (−J) (x_f c) = −(conj c · c) = 1`.
+Let $`E` be a CM field and $`V = (J, x)` a hermitian space with an adelic frame of signs $`s`. For a
+finite adele $`c` with $`\operatorname{conj}(c) \cdot c = -1` (which exists in a CM field containing
+a primitive fourth and a primitive seventh root of unity,
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.IntegralAdeleNorm")}`IsCMField.exists_star_mul_self_eq_neg_one`),
+the *negative* $`V^- = (-J, (x_{\infty}, x_f c))` is a hermitian space with an adelic frame of signs
+$`-s`: at the infinite places $`x_{\infty}^*(-J, x_{\infty}) = -\operatorname{diag}(s)`, and at the
+finite places $`(x_f c)^* (-J) (x_f c) = -(\operatorname{conj}(c) \cdot c) = 1`.
 
 ## Main definitions
 
-* `TauCeti.FramedHermitianSpace.neg`: the negative `V⁻` of `V`.
+* {forward}`TauCeti.FramedHermitianSpace.neg`: the negative $`V^-` of $`V`.
 
 ## Provenance
 
-Ported from `New.Space.neg` in `src/Lib/Weil/MixedModel/IsotropicSplitting.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+Ported from the source's negative-space construction (New.Space.neg) in
+[src/Lib/Weil/MixedModel/IsotropicSplitting.lean][IsotropicSplitting] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[IsotropicSplitting]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/IsotropicSplitting.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -42,9 +51,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
   [DecidableEq ι] {s : ι → ℤˣ} (V : FramedHermitianSpace E s) {c : 𝔸ᶠ[E]}
   (hc : star c * c = -1)
 
-/-- The **negative** `V⁻ = (−J, (x_∞, x_f c))` of a hermitian space `V = (J, x)` with an adelic
-frame of signs `s`, for a finite adele `c` with `conj c · c = −1`: a hermitian space with an
-adelic frame of signs `−s`. -/
+/-- The *negative* $`V^- = (-J, (x_{\infty}, x_f c))` of a hermitian space $`V = (J, x)` with an
+adelic frame of signs {lean}`s`, for a finite adele {lean}`c` with
+$`\operatorname{conj}(c) \cdot c = -1`: a hermitian space with an adelic frame of signs $`-s`. -/
 noncomputable def neg : FramedHermitianSpace E (-s) where
   gram := -V.gram
   frame := (V.frame.1, V.frame.2 * GeneralLinearGroup.scalar ι
@@ -57,17 +66,17 @@ noncomputable def neg : FramedHermitianSpace E (-s) where
     rw [GeneralLinearGroup.coe_mul_scalar, Units.val_mkOfMulEqOne, Matrix.map_neg _ (map_neg _)]
     simp [V.star_mul_gram_mul_snd, smul_smul, mul_comm c, hc]
 
-/-- The Gram matrix of `V⁻` is `−J`. -/
+/-- The Gram matrix of $`V^-` is $`-J`. -/
 @[simp]
 theorem gram_neg : (V.neg hc).gram = -V.gram :=
   (rfl)
 
-/-- The archimedean frame of `V⁻` is that of `V`. -/
+/-- The archimedean frame of $`V^-` is that of {lean}`V`. -/
 @[simp]
 theorem frame_fst_neg : (V.neg hc).frame.1 = V.frame.1 :=
   (rfl)
 
-/-- The finite frame of `V⁻` is `x_f c`. -/
+/-- The finite frame of $`V^-` is $`x_f c`. -/
 @[simp]
 theorem val_frame_snd_neg :
     ((V.neg hc).frame.2 : Matrix ι ι 𝔸ᶠ[E]) = c • (V.frame.2 : Matrix ι ι 𝔸ᶠ[E]) :=

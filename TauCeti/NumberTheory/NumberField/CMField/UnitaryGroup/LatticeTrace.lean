@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Data
 import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.RingTheory.Trace.RingHom
 
+set_option doc.verso true
+
 /-!
 # Relative trace pairing of a Weil lattice
 
@@ -18,8 +20,8 @@ If the CM type consists of all extensions of a fixed base embedding, the Hermiti
 complex coordinates is the image of that integer. This gives base periods when computing
 translations of products of theta functions along a frame.
 
-The integral pairing is the one in `New.Parameters.sum_mul_conj_mem_quadInt` in
-`grh/src/New/Derivatives/Vacuum/TightFrames.lean` of lsernau/grh-lean (commit `72fead1`).
+The integral pairing is the one in the source's auxiliary lemma in
+the file grh/src/New/Derivatives/Vacuum/TightFrames.lean of lsernau/grh-lean (commit 72fead1).
 -/
 
 public section

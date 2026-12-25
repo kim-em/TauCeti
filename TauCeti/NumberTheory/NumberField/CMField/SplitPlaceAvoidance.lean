@@ -6,27 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.CMField.FinitePlace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split-place avoidance above an imaginary quadratic subfield
 
-When `K ⊆ E` is an extension of CM fields with `K` imaginary quadratic (`[K : ℚ] = 2`), every prime
-of `𝓞 K` above `u ∩ ℤ` is `u` or `conj u`
-(`IsDedekindDomain.HeightOneSpectrum.eq_or_eq_conjPlace_of_finrank_eq_two`). Consequently, if a
-finite set `S` of finite places of `E` satisfies `2 · |S| < |primesOver (u ∩ ℤ) (𝓞 E)|`, there is
-a finite place `v` of `E` lying over `u` with `v ∉ S` and `conj v ∉ S`
-(`IsDedekindDomain.HeightOneSpectrum.exists_liesOver_notMem_and_conjPlace_notMem`).
+When $`K \subseteq E` is an extension of CM fields with $`K` imaginary quadratic
+($`[K : \mathbb{Q}] = 2`), every prime of $`\mathcal{O} K` above $`u \cap \mathbb{Z}` is $`u` or
+$`\operatorname{conj}(u)`
+({name}`IsDedekindDomain.HeightOneSpectrum.eq_or_eq_conjPlace_of_finrank_eq_two`). Consequently, if
+a finite set $`S` of finite places of $`E` satisfies
+$`2 \cdot |S| < |\operatorname{primesOver}(u \cap \mathbb{Z}, \mathcal{O} E)|`, there is a finite
+place $`v` of $`E` lying over $`u` with $`v \notin S` and $`\operatorname{conj}(v) \notin S`
+({forward}`IsDedekindDomain.HeightOneSpectrum.exists_liesOver_notMem_and_conjPlace_notMem`).
 
 ## Provenance
 
-Adapted and generalized from `New.GaloisRep.IsSplitPrimeToDisc.exists_place_above_ne` in
-`src/Lib/GaloisRep/Main/QuadraticStep.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
+Adapted and generalized from the source's lemma on places above a split prime in
+[src/Lib/GaloisRep/Main/QuadraticStep.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/GaloisRep/Main/QuadraticStep.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe,
 Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Springer, 1999, Chapter I, §9 (decomposition of primes
+* J. Neukirch, _Algebraic Number Theory_, Springer, 1999, Chapter I, §9 (decomposition of primes
   in Galois extensions).
 -/
 
@@ -39,9 +44,11 @@ namespace IsDedekindDomain.HeightOneSpectrum
 variable {K E : Type*} [Field K] [NumberField K] [IsCMField K]
   [Field E] [NumberField E] [IsCMField E] [Algebra K E]
 
-/-- **Avoiding finitely many places and their conjugates above a place of an imaginary quadratic
-subfield.** Let `K ⊆ E` be CM fields with `[K : ℚ] = 2` and `u` a finite place of `K`. If
-`2 · |S| < |primesOver (u ∩ ℤ) (𝓞 E)|`, some `v` over `u` satisfies `v ∉ S` and `conj v ∉ S`. -/
+/-- *Avoiding finitely many places and their conjugates above a place of an imaginary quadratic
+subfield.* Let $`K \subseteq E` be CM fields with $`[K : \mathbb{Q}] = 2` and {lean}`u` a finite
+place of {lean}`K`. If
+$`2 \cdot |S| < |\operatorname{primesOver}(u \cap \mathbb{Z}, \mathcal{O} E)|`, some $`v` over
+{lean}`u` satisfies $`v \notin S` and $`\operatorname{conj}(v) \notin S`. -/
 theorem exists_liesOver_notMem_and_conjPlace_notMem
     (hK : Module.finrank ℚ K = 2) (u : HeightOneSpectrum (𝓞 K))
     (S : Finset (HeightOneSpectrum (𝓞 E)))

@@ -11,24 +11,33 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.DefiniteQuotient
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.MahlerCriterion
 import TauCeti.NumberTheory.NumberField.Global.Adeles.CompactQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational points of the adelic Bessel group are cocompact
 
-For a grading `Y` of `V = (J, x)` with `N ≠ 0`, the rational points `R(E)` of the adelic Bessel
-group `R(𝔸) ⊆ G(s)` are cocompact: the Levi part is moved into a compact set by a rational point of
-`U(X)`, the unipotent part (which needs no `N ≠ 0`) by rational unitriangular matrices.
+For a grading $`Y` of $`V = (J, x)` with $`N \ne 0`, the rational points $`R(E)` of the adelic
+Bessel group $`R(\mathbb{A}) \subseteq G(s)` are cocompact: the Levi part is moved into a compact
+set by a rational point of $`U(X)`, the unipotent part (which needs no $`N \ne 0`) by rational
+unitriangular matrices.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.exists_isCompact_forall_exists_besselRationalPoints_mul_mem`:
-  a compact set `K ⊆ G(s)` such that every `g ∈ R(𝔸)` has a rational `γ ∈ R(E)` with `γ g ∈ K`.
+* {forward}`TauCeti.FramedHermitianSpace.exists_isCompact_forall_exists_besselRationalPoints_mul_mem`:
+  a compact set $`K \subseteq G(s)` such that every $`g \in R(\mathbb{A})` has a rational
+  $`\gamma \in R(E)` with $`\gamma g \in K`.
 
 ## Attribution
 
-Ported from `New.Grading.isCocompact_ratBessel` in `src/Lib/Weil/Periods/BesselIntegral.lean` of
-grh-lean (https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC); there the adele ring is a single ring.
+Ported from the source's cocompactness lemma for the rational Bessel datum in
+[src/Lib/Weil/Periods/BesselIntegral.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/Weil/Periods/BesselIntegral.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC); there the adele ring is a single ring.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -43,8 +52,8 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
   [DecidableEq ι] {s : ι → ℤˣ} (V : FramedHermitianSpace E s) {X : Type*} [Fintype X]
   [DecidableEq X] {m : ℕ} {N c : E} (Y : V.gram.Grading X m N c)
 
-/-- If the graded coordinates of `μ` are unipotent, the pair of its framed components minus `1`
-is strictly block triangular for the level `-grade`. -/
+/-- If the graded coordinates of {lean}`μ` are unipotent, the pair of its framed components minus
+$`1` is strictly block triangular for the level $`-\operatorname{grade}`. -/
 private theorem strictBlockTriangular_of_mem_gradedUnipotent {μ : adelicUnitaryGroup E s}
     (hμ₁ : V.infiniteGradedCoords Y μ ∈ gradedUnipotent X m _)
     (hμ₂ : V.finiteGradedCoords Y μ ∈ gradedUnipotent X m _) :
@@ -65,8 +74,8 @@ private theorem strictBlockTriangular_of_mem_gradedUnipotent {μ : adelicUnitary
   · exact Prod.ext (by simpa using h₁) (by simpa using h₂)
   · exact Prod.ext (by simpa [one_apply, hil] using h₁) (by simpa [one_apply, hil] using h₂)
 
-/-- **The unipotent step.** Some compact `K ⊆ G(s)` contains a rational translate `β μ`,
-`β ∈ R(E)`, of every `μ ∈ G(s)` whose graded coordinates are unipotent. -/
+/-- *The unipotent step.* Some compact $`K \subseteq G(s)` contains a rational translate
+$`\beta \mu`, $`\beta \in R(E)`, of every $`\mu \in G(s)` whose graded coordinates are unipotent. -/
 theorem exists_isCompact_forall_exists_besselRationalPoints_mul_mem_of_mem_gradedUnipotent :
     ∃ K : Set (adelicUnitaryGroup E s), IsCompact K ∧ ∀ μ : adelicUnitaryGroup E s,
       V.infiniteGradedCoords Y μ ∈ gradedUnipotent X m _ →
@@ -105,8 +114,9 @@ theorem exists_isCompact_forall_exists_besselRationalPoints_mul_mem_of_mem_grade
   simpa [lev, Function.comp_def, Grading.coe_unitaryGroupEquiv] using
     ((mem_unitriangularSubgroup _).1 hβH).submatrix Y.indexEquiv.symm.injective
 
-/-- **The rational Bessel group is cocompact.** For `N ≠ 0` there is a compact set `K ⊆ G(s)`
-such that every `g ∈ R(𝔸)` has a rational point `γ ∈ R(E)` with `γ g ∈ K`. -/
+/-- *The rational Bessel group is cocompact.* For $`N \ne 0` there is a compact set
+$`K \subseteq G(s)` such that every $`g \in R(\mathbb{A})` has a rational point $`\gamma \in R(E)`
+with $`\gamma g \in K`. -/
 theorem exists_isCompact_forall_exists_besselRationalPoints_mul_mem (hN : N ≠ 0) :
     ∃ K : Set (adelicUnitaryGroup E s), IsCompact K ∧
       ∀ g ∈ V.besselGroup Y, ∃ γ ∈ V.besselRationalPoints Y, γ * g ∈ K := by

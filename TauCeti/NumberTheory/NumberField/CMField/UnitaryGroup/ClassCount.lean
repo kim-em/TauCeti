@@ -12,15 +12,20 @@ import TauCeti.GroupTheory.DoubleCoset.Finite
 import TauCeti.GroupTheory.DoubleCoset.Map
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
 
+set_option doc.verso true
+
 /-!
 # Class counts at adelic unitary levels
 
-Passing to a smaller level increases the class count by at most a factor of the index of
-that level in the integral unitary group. If the level contains a principal congruence subgroup,
-the absolute norm of the level ideal gives an explicit bound for this index; any level containing
-it has at most as many classes, whether or not it is integral. This is the
-change-of-level step of `New.Data.card_stdClasses_le_exp_mul_log` in
-`grh/src/New/UpperBound/Size/Estimates.lean` of lsernau/grh-lean (revision `72fead1`).
+Passing to a smaller level increases the class count by at most a factor of the index of that level
+in the integral unitary group. If the level contains a principal congruence subgroup, the absolute
+norm of the level ideal gives an explicit bound for this index; any level containing it has at most
+as many classes, whether or not it is integral. This is the change-of-level step of
+[`New.Data.card_stdClasses_le_exp_mul_log`][Estimates-248] in
+[grh/src/New/UpperBound/Size/Estimates.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Size/Estimates.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
+
+[Estimates-248]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/Estimates.lean#L248
 -/
 
 public section
@@ -32,11 +37,11 @@ namespace Subgroup
 
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
 
-/-- The class count at a subgroup of the integral unitary level containing the principal level
-of `N` is at most the integral-level class count times `N(N)^(|ι|²)`, where `N(N)` is the ideal's
-absolute norm. The left-hand subgroup can be any subgroup of the finite adelic unitary group,
-including the image of the rational points. If the integral-level class set is infinite,
-`Nat.card` is zero at both levels. -/
+/-- The class count at a subgroup of the integral unitary level containing the principal level of
+{lean}`N` is at most the integral-level class count times $`N(N)^{|\iota|^2}`, where $`N(N)` is the
+ideal's absolute norm. The left-hand subgroup can be any subgroup of the finite adelic unitary
+group, including the image of the rational points. If the integral-level class set is infinite,
+{name}`Nat.card` is zero at both levels. -/
 theorem natCard_doubleCosetQuotient_le_mul_absNorm_pow_of_principalUnitaryLevel_le
     (Γ : Subgroup (finiteAdelicUnitaryGroup E ι)) {K : Subgroup (finiteAdelicUnitaryGroup E ι)}
     {N : Ideal (𝓞 E)} (hN : N ≠ ⊥)
@@ -54,9 +59,9 @@ theorem natCard_doubleCosetQuotient_le_mul_absNorm_pow_of_principalUnitaryLevel_
   exact (Γ.natCard_doubleCosetQuotient_le_mul_relIndex hK).trans
     (Nat.mul_le_mul_left _ (hindex.trans (relIndex_principalUnitaryLevel_le hN)))
 
-/-- If the integral-level class set is finite, then for any subgroup `K` containing the principal
-level of `N ≠ ⊥` the class set at `K` is finite, and its count is at most the integral-level class
-count times `N(N)^(|ι|²)`. -/
+/-- If the integral-level class set is finite, then for any subgroup {lean}`K` containing the
+principal level of $`N \ne \bot` the class set at {lean}`K` is finite, and its count is at most the
+integral-level class count times $`N(N)^{|\iota|^2}`. -/
 theorem finite_and_natCard_doubleCosetQuotient_le_mul_absNorm_pow_of_principalUnitaryLevel_le
     (Γ : Subgroup (finiteAdelicUnitaryGroup E ι)) {K : Subgroup (finiteAdelicUnitaryGroup E ι)}
     {N : Ideal (𝓞 E)} (hN : N ≠ ⊥) (hprincipal : principalUnitaryLevel E ι N ≤ K)

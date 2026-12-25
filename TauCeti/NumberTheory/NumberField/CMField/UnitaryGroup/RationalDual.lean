@@ -16,52 +16,60 @@ import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PointLattice.Basic
 import TauCeti.NumberTheory.NumberField.Discriminant.TraceDual.Bound
 import TauCeti.NumberTheory.NumberField.Discriminant.TraceDual.Pairing
 import TauCeti.RingTheory.DedekindDomain.Different.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Length bounds for the trace dual of a rational Hermitian frame lattice
 
-For a frame of any signs and an element `d` of the different, `d` carries the trace dual of the
+For a frame of any signs and an element $`d` of the different, $`d` carries the trace dual of the
 frame lattice into the frame lattice
-(`TauCeti.FramedHermitianSpace.smul_mem_lattice_of_mem_traceForm_dualSubmodule`). Hence, for an
-integer `N` in the different, nonzero vectors of the Euclidean dual of the frame lattice in trace
-coordinates have length at least `√2 λ(V) / N`, where `λ(V)` is the first minimum
-(`TauCeti.FramedHermitianSpace.le_norm_of_mem_dual_map_traceCoords_lattice`). For a nonzero
-`d` in the different, nonzero vectors of the Euclidean dual of `d⁻¹ Λ_V` in trace coordinates
-have length at least `√2 λ(V)`
-(`TauCeti.FramedHermitianSpace.le_norm_of_mem_dual_map_traceCoords_inv_smul_lattice`).
+({forward}`TauCeti.FramedHermitianSpace.smul_mem_lattice_of_mem_traceForm_dualSubmodule`). Hence,
+for an integer $`N` in the different, nonzero vectors of the Euclidean dual of the frame lattice in
+trace coordinates have length at least $`\sqrt{2}\, \lambda(V) / N`, where $`\lambda(V)` is the
+first minimum ({forward}`TauCeti.FramedHermitianSpace.le_norm_of_mem_dual_map_traceCoords_lattice`).
+For a nonzero $`d` in the different, nonzero vectors of the Euclidean dual of $`d^{-1} \Lambda_V` in
+trace coordinates have length at least $`\sqrt{2}\, \lambda(V)`
+({forward}`TauCeti.FramedHermitianSpace.le_norm_of_mem_dual_map_traceCoords_inv_smul_lattice`).
 
 For a definite frame, nonzero vectors of the Euclidean dual of a lattice in trace coordinates
 are bounded below in two ways.
 
-* `TauCeti.FramedHermitianSpace.one_le_mul_norm_traceCoords_sq_of_mem_dual`: for the frame
-  lattice and a positive integer `N` in the different, the squared length is at least `1 / N`.
-* `FramedHermitianSpace.finrank_mul_discr_sq_mul_relIndex_rpow_neg_inv_le_norm_sq_of_mem_dual`:
-  for any `𝓞 E`-lattice `L` spanning `E^n`, the squared length is at least
-  `[E : ℚ] · (|disc E|² [L∨ : L ∩ L∨])^(−1/[E : ℚ])`, where `L∨` is the Hermitian dual of `L`
-  (`TauCeti.FramedHermitianSpace.gramDual`). This transports
-  `LinearMap.finrank_mul_discr_sq_mul_relIndex_rpow_neg_inv_le_trace_apply_self` to the Euclidean
-  dual, using that the Gram matrix is positive definite at every complex embedding
-  (`TauCeti.FramedHermitianSpace.posDef_map_gram`).
+* {forward}`TauCeti.FramedHermitianSpace.one_le_mul_norm_traceCoords_sq_of_mem_dual`: for the frame
+  lattice and a positive integer $`N` in the different, the squared length is at least $`1 / N`.
+* {forward (full := TauCeti.FramedHermitianSpace.finrank_mul_discr_sq_mul_relIndex_rpow_neg_inv_le_norm_sq_of_mem_dual)}`FramedHermitianSpace.finrank_mul_discr_sq_mul_relIndex_rpow_neg_inv_le_norm_sq_of_mem_dual`:
+  for any $`\mathcal{O} E`-lattice $`L` spanning $`E^n`, the squared length is at least
+  $`[E : \mathbb{Q}] \cdot (|\operatorname{disc} E|^2 [L\lor : L \cap L\lor])^{-1/[E : \mathbb{Q}]}`,
+  where $`L\lor` is the Hermitian dual of $`L` ({name}`TauCeti.FramedHermitianSpace.gramDual`). This
+  transports {name}`LinearMap.finrank_mul_discr_sq_mul_relIndex_rpow_neg_inv_le_trace_apply_self` to
+  the Euclidean dual, using that the Gram matrix is positive definite at every complex embedding
+  ({name}`TauCeti.FramedHermitianSpace.posDef_map_gram`).
 
-The Hermitian dual of `L` lies in its trace dual
-(`TauCeti.FramedHermitianSpace.gramDual_le_traceForm_dualSubmodule`), so for a full lattice the
-index `[L∨ : L ∩ L∨]` is finite (`TauCeti.FramedHermitianSpace.relIndex_gramDual_ne_zero`), even
-when `L` is not integral. The discriminant carries the trace dual into the Hermitian dual,
-so the latter is itself a full lattice (`TauCeti.FramedHermitianSpace.isFullLattice_gramDual`).
+The Hermitian dual of $`L` lies in its trace dual
+({forward}`TauCeti.FramedHermitianSpace.gramDual_le_traceForm_dualSubmodule`), so for a full lattice
+the index $`[L\lor : L \cap L\lor]` is finite
+({forward}`TauCeti.FramedHermitianSpace.relIndex_gramDual_ne_zero`), even when $`L` is not integral.
+The discriminant carries the trace dual into the Hermitian dual, so the latter is itself a full
+lattice ({forward}`TauCeti.FramedHermitianSpace.isFullLattice_gramDual`).
 
-The three results for frames of any signs follow `New.Space.smul_mem_baseLattice_of_trace_int` and
-`New.Space.firstMinimum_le_norm_of_inner_int` in
-`src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean` of
+The three results for frames of any signs follow the source's lemma that scaling by an element with
+integral traces carries vectors into the base lattice and the source's first-minimum lower bound for
+vectors with integral inner products in
+[src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean][FirstMinimumShortBases] of
 [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean)
-at `bc0e48a9c6` (Apache 2.0, descended from lsernau/grh-lean).
+at [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from lsernau/grh-lean).
 
 The two definite bounds are the dual-side input of the short-basis argument of
-`New.Space.exists_short_basis_stdSpace` in
-`grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean` of [lsernau/grh-lean][short-proof]
+the source's short-basis existence theorem for the standard space in
+the file grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean of [lsernau/grh-lean][short-proof]
 (Apache 2.0, Copyright 2026 Anthropic, PBC); the formalization of those two bounds is independent
 of that code.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean
+
+[FirstMinimumShortBases]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -86,16 +94,18 @@ theorem smul_mem_gramDual_of_mem_traceForm_dualSubmodule {s : ι → ℤˣ}
     exact ⟨k, by rw [hk, V.traceForm_apply, V.gramForm_apply]⟩
   · exact ((complexConj E).restrictScalars ℚ).apply_mem_coeIdeal_differentIdeal_iff.mpr hd
 
-/-- For a frame of any signs, an element `d` of the different carries the trace dual of `Λ_V`
-into `Λ_V`: it carries the trace dual into the Hermitian dual, which equals `Λ_V`. -/
+/-- For a frame of any signs, an element {lean}`d` of the different carries the trace dual of
+$`\Lambda_V` into $`\Lambda_V`: it carries the trace dual into the Hermitian dual, which equals
+$`\Lambda_V`. -/
 theorem smul_mem_lattice_of_mem_traceForm_dualSubmodule {s : ι → ℤˣ}
     (V : FramedHermitianSpace E s) {d : E}
     (hd : d ∈ (differentIdeal ℤ (𝓞 E) : FractionalIdeal (𝓞 E)⁰ E)) {x : ι → E}
     (hx : x ∈ V.traceForm.dualSubmodule (V.lattice.restrictScalars ℤ)) : d • x ∈ V.lattice :=
   V.gramDual_lattice.le (V.smul_mem_gramDual_of_mem_traceForm_dualSubmodule V.lattice hd hx)
 
-/-- If an integer `N` lies in the different of `E`, every nonzero vector of the Euclidean dual of
-the trace-coordinate image of `Λ_V` has length at least `√2 λ(V) / N`. -/
+/-- If an integer {lean}`N` lies in the different of {lean}`E`, every nonzero vector of the
+Euclidean dual of the trace-coordinate image of $`\Lambda_V` has length at least
+$`\sqrt{2}\, \lambda(V) / N`. -/
 theorem le_norm_of_mem_dual_map_traceCoords_lattice {s : ι → ℤˣ}
     (V : FramedHermitianSpace E s) {N : ℕ}
     (hNd : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) {u : EuclideanSpace ℂ (ι × InfinitePlace E)}
@@ -120,8 +130,9 @@ theorem le_norm_of_mem_dual_map_traceCoords_lattice {s : ι → ℤˣ}
   gcongr
   linarith
 
-/-- For a frame of any signs and a unit `d` of `E` in the different, every nonzero vector of the
-Euclidean dual of the trace-coordinate image of `d⁻¹ Λ_V` has length at least `√2 λ(V)`. -/
+/-- For a frame of any signs and a unit {lean}`d` of {lean}`E` in the different, every nonzero
+vector of the Euclidean dual of the trace-coordinate image of $`d^{-1} \Lambda_V` has length at
+least $`\sqrt{2}\, \lambda(V)`. -/
 theorem le_norm_of_mem_dual_map_traceCoords_inv_smul_lattice {s : ι → ℤˣ}
     (V : FramedHermitianSpace E s) {d : Eˣ}
     (hd : (d : E) ∈ (differentIdeal ℤ (𝓞 E) : FractionalIdeal (𝓞 E)⁰ E))
@@ -154,9 +165,9 @@ theorem le_norm_of_mem_dual_map_traceCoords_inv_smul_lattice {s : ι → ℤˣ}
   gcongr
   exact V.firstMinimum_le_vectorLength hmem hx₀
 
-/-- For a definite frame, if a positive integer `N` lies in the different, every nonzero vector
-whose trace coordinates lie in the dual of the trace-coordinate lattice has squared
-trace-coordinate length at least `1 / N`. -/
+/-- For a definite frame, if a positive integer {lean}`N` lies in the different, every nonzero
+vector whose trace coordinates lie in the dual of the trace-coordinate lattice has squared
+trace-coordinate length at least $`1 / N`. -/
 theorem one_le_mul_norm_traceCoords_sq_of_mem_dual
     (W : FramedHermitianSpace E (1 : ι → ℤˣ)) {N : ℕ} (hN₀ : 0 < N)
     (hN : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) {x : ι → E} (hx₀ : x ≠ 0)
@@ -181,11 +192,13 @@ theorem one_le_mul_norm_traceCoords_sq_of_mem_dual
   rw [hk] at hpos ⊢
   exact_mod_cast (Int.add_one_le_iff.mpr (Int.cast_pos.mp hpos))
 
-/-- **Discriminant–index bound on the Euclidean dual.** For a definite frame and an
-`𝓞 E`-lattice `L` spanning `E^n`, every nonzero vector `u` of the Euclidean dual of the image of
-`L` under the trace coordinates has `‖u‖² ≥ [E : ℚ] · (|disc E|² q)^(−1/[E : ℚ])`, where
-`q = [L∨ : L ∩ L∨]` and `L∨` is the Hermitian dual of `L`. For an infinite index the left side
-is zero. The real dual vector need not be supplied as the image of a rational vector. -/
+/-- *Discriminant–index bound on the Euclidean dual.* For a definite frame and an
+{lean}`𝓞 E`-lattice {lean}`L` spanning $`E^n`, every nonzero vector {lean}`u` of the Euclidean dual
+of the image of {lean}`L` under the trace coordinates has
+$`\|u\|^2 \ge [E : \mathbb{Q}] \cdot (|\operatorname{disc} E|^2 q)^{-1/[E : \mathbb{Q}]}`, where
+$`q = [L\lor : L \cap L\lor]` and $`L\lor` is the Hermitian dual of {lean}`L`. For an infinite index
+the left side is zero. The real dual vector need not be supplied as the image of a rational vector.
+-/
 theorem finrank_mul_discr_sq_mul_relIndex_rpow_neg_inv_le_norm_sq_of_mem_dual
     (V : FramedHermitianSpace E (1 : ι → ℤˣ))
     (L : Submodule (𝓞 E) (ι → E)) (hL : Submodule.span ℚ (L : Set (ι → E)) = ⊤)
@@ -235,8 +248,8 @@ theorem gramDual_le_traceForm_dualSubmodule {s : ι → ℤˣ} (V : FramedHermit
   simpa only [V.traceForm_apply, ← V.gramForm_apply, Submodule.mem_one] using
     IsIntegrallyClosed.isIntegral_iff.mp (Algebra.isIntegral_trace (L := ℚ) hz')
 
-/-- For a full lattice `L`, the intersection with its Hermitian dual `Lᵛ` has finite index in
-`Lᵛ`: the latter is contained in the trace dual, itself a full rational lattice. -/
+/-- For a full lattice {lean}`L`, the intersection with its Hermitian dual $`L^v` has finite index
+in $`L^v`: the latter is contained in the trace dual, itself a full rational lattice. -/
 theorem relIndex_gramDual_ne_zero (V : FramedHermitianSpace E (1 : ι → ℤˣ))
     (L : Submodule (𝓞 E) (ι → E)) [(L.restrictScalars ℤ).IsFullLattice ℚ] :
     L.toAddSubgroup.relIndex (V.gramDual L).toAddSubgroup ≠ 0 := by
@@ -251,8 +264,9 @@ theorem relIndex_gramDual_ne_zero (V : FramedHermitianSpace E (1 : ι → ℤˣ)
     Submodule.toAddSubgroup_mono (V.gramDual_le_traceForm_dualSubmodule L)
   exact mt (AddSubgroup.relIndex_eq_zero_of_le_right hle) hidx
 
-/-- For a full lattice `L`, the discriminant-index quantity `|disc E|² * [Lᵛ : L ∩ Lᵛ]`
-is positive: the discriminant is nonzero and the dual index is finite and nonzero. -/
+/-- For a full lattice {lean}`L`, the discriminant-index quantity
+$`|\operatorname{disc} E|^2 \cdot [L^v : L \cap L^v]` is positive: the discriminant is nonzero and
+the dual index is finite and nonzero. -/
 theorem discr_sq_mul_relIndex_gramDual_pos (V : FramedHermitianSpace E (1 : ι → ℤˣ))
     (L : Submodule (𝓞 E) (ι → E)) [(L.restrictScalars ℤ).IsFullLattice ℚ] :
     (0 : ℝ) < (discr E).natAbs ^ 2 *
@@ -260,8 +274,9 @@ theorem discr_sq_mul_relIndex_gramDual_pos (V : FramedHermitianSpace E (1 : ι �
   mul_pos (pow_pos (Nat.cast_pos.mpr (Int.natAbs_pos.mpr (discr_ne_zero E))) _)
     (Nat.cast_pos.mpr (V.relIndex_gramDual_ne_zero L).bot_lt)
 
-/-- If an `𝓞 E`-submodule `L` contains its Hermitian dual `Lᵛ`, then
-`(|disc E|² * [Lᵛ : L ∩ Lᵛ]) ^ (1 / [E : ℚ])` is `rd(E)²`, since the index is `1`. -/
+/-- If an {lean}`𝓞 E`-submodule {lean}`L` contains its Hermitian dual $`L^v`, then
+$`(|\operatorname{disc} E|^2 \cdot [L^v : L \cap L^v])^{1 / [E : \mathbb{Q}]}` is $`rd(E)^2`, since
+the index is $`1`. -/
 theorem discr_sq_mul_relIndex_gramDual_rpow_eq_rootDiscr_sq {s : ι → ℤˣ}
     (V : FramedHermitianSpace E s) (L : Submodule (𝓞 E) (ι → E))
     (hdual : V.gramDual L ≤ L) :

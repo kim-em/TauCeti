@@ -8,44 +8,51 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm
 public import TauCeti.RepresentationTheory.Compact.CoefficientReconstruction
 import TauCeti.RepresentationTheory.Continuous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reconstructing algebraic modular forms from their scalar coefficients
 
-Fix a finite-dimensional, strongly continuous, irreducible unitary representation `π` of the
-compact archimedean unitary group and a unit vector `v`. At compact infinity, an automorphic
-function fixed by right convolution with the normalized coefficient of `v` determines an
-algebraic modular form. The inverse, `adelicReconstruction`, takes a vector-valued integral
-against the Haar probability measure on each archimedean slice. It needs the scalar function to
-be integrable on each archimedean slice and the orbit of `v` to be almost everywhere strongly
-measurable. A finite right level of the scalar function is still a level of the reconstructed
-form.
+Fix a finite-dimensional, strongly continuous, irreducible unitary representation $`\pi` of the
+compact archimedean unitary group and a unit vector $`v`. At compact infinity, an automorphic
+function fixed by right convolution with the normalized coefficient of $`v` determines an algebraic
+modular form. The inverse,
+{forward (full := ContRepresentation.adelicReconstruction)}`adelicReconstruction`, takes a
+vector-valued integral against the Haar probability measure on each archimedean slice. It needs the
+scalar function to be integrable on each archimedean slice and the orbit of $`v` to be almost
+everywhere strongly measurable. A finite right level of the scalar function is still a level of the
+reconstructed form.
 
 ## Main results
 
-* `ContRepresentation.adelicReconstruction`: the vector-valued function on the finite adelic
-  points recovered from a scalar function by Haar integration on archimedean slices.
-* `ContRepresentation.adelicReconstruction_adelicFunction` and
-  `ContRepresentation.adelicFunction_adelicReconstruction`: for a strongly continuous,
-  irreducible unitary `π` and a unit vector it is a left inverse of `adelicFunction`; for a
-  unitary `π`, a measurable orbit and slice-integrable functions it is a right inverse on the
-  functions fixed by the coefficient convolution.
-* `TauCeti.FramedHermitianSpace.exists_val_eq_adelicReconstruction`: for such a function,
+* {forward}`ContRepresentation.adelicReconstruction`: the vector-valued function on the finite
+  adelic points recovered from a scalar function by Haar integration on archimedean slices.
+* {forward}`ContRepresentation.adelicReconstruction_adelicFunction` and
+  {forward}`ContRepresentation.adelicFunction_adelicReconstruction`: for a strongly continuous,
+  irreducible unitary $`\pi` and a unit vector it is a left inverse of
+  {name (full := Representation.adelicFunction)}`adelicFunction`; for a unitary $`\pi`, a measurable
+  orbit and slice-integrable functions it is a right inverse on the functions fixed by the
+  coefficient convolution.
+* {forward}`TauCeti.FramedHermitianSpace.exists_val_eq_adelicReconstruction`: for such a function,
   invariant under the rational points and an open level, the reconstruction is the underlying
   function of a form of that level.
-* `TauCeti.FramedHermitianSpace.coefficient_convolution_eq_iff_existsUnique_algebraicModularForm`:
-  for a strongly continuous, irreducible unitary `π` and a unit vector `v`, a scalar function
-  integrable on archimedean slices and invariant under the
-  rational points and an open level comes from a unique algebraic modular form of that level
-  exactly when the coefficient convolution fixes it.
+* {forward}`TauCeti.FramedHermitianSpace.coefficient_convolution_eq_iff_existsUnique_algebraicModularForm`:
+  for a strongly continuous, irreducible unitary $`\pi` and a unit vector $`v`, a scalar function
+  integrable on archimedean slices and invariant under the rational points and an open level comes
+  from a unique algebraic modular form of that level exactly when the coefficient convolution fixes
+  it.
 
 ## Provenance
 
-This is the reconstruction in `New.Space.toAlgForm` in
-`Lib/Adelic/AutomorphicForms/AutomorphicAsAlgebraic.lean` of
+This is the reconstruction in the source's declaration New.Space.toAlgForm in
+[Lib/Adelic/AutomorphicForms/AutomorphicAsAlgebraic.lean][AutomorphicAsAlgebraic] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh) (Apache 2.0, Copyright
-2026 Anthropic, PBC); see also Gross, *Algebraic modular forms*. The statements and proofs
+2026 Anthropic, PBC); see also Gross, _Algebraic modular forms_. The statements and proofs
 started from TauCetiProject/TauCeti#50868 by sqrt-of-2.
+
+[AutomorphicAsAlgebraic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/AutomorphicAsAlgebraic.lean
 -/
 
 public section
@@ -70,8 +77,8 @@ local notation "ofInf" => adelicUnitaryGroup.ofInfinite E s
 local notation "ofFin" => adelicUnitaryGroup.ofFinite E s
 
 omit [CompactSpace H] [MeasurableSpace H] [BorelSpace H] [FiniteDimensional ℂ W] in
-/-- For a unitary representation `π`, the scalar coefficient of `φ` with `v` at `g` is the matrix
-coefficient `⟪π(g_∞) v, φ(g_f)⟫`. -/
+/-- For a unitary representation {lean}`π`, the scalar coefficient of {lean}`φ` with {lean}`v` at
+{lean}`g` is the matrix coefficient $`\langle \pi(g_\infty) v, \varphi(g_f) \rangle`. -/
 theorem _root_.ContRepresentation.adelicFunction_innerSL_apply (π : ContRepresentation ℂ H W)
     (hu : π.IsUnitary) (v : W) (φ : Gf → W) (g : G) :
     adelicFunction π.toRepresentation (innerSL ℂ v).toLinearMap φ g =
@@ -80,8 +87,8 @@ theorem _root_.ContRepresentation.adelicFunction_innerSL_apply (π : ContReprese
     ContRepresentation.toRepresentation_apply, ← hu.inner_map_left]
 
 omit [CompactSpace H] [MeasurableSpace H] [BorelSpace H] [FiniteDimensional ℂ W] in
-/-- For an irreducible unitary `π` and a nonzero vector `v`, taking scalar coefficients with `v`
-is injective. -/
+/-- For an irreducible unitary {lean}`π` and a nonzero vector {lean}`v`, taking scalar coefficients
+with {lean}`v` is injective. -/
 theorem _root_.ContRepresentation.adelicFunction_innerSL_injective
     (π : ContRepresentation ℂ H W) (hu : π.IsUnitary) [hi : π.toRepresentation.IsIrreducible]
     {v : W} (hv : v ≠ 0) :
@@ -95,9 +102,9 @@ theorem _root_.ContRepresentation.adelicFunction_innerSL_injective
     adelicUnitaryGroup.finitePart_ofInfinite, one_mul, mul_one,
     ContRepresentation.toRepresentation_apply] using congrFun h (ofFin g * ofInf z)
 
-/-- The function on the finite adelic points reconstructed from a scalar function `F` and a
-coefficient vector `v`: at `g`, the integral of `F(g, z) • π(z)v` against the Haar probability
-measure of the archimedean slice, times the coefficient dimension. -/
+/-- The function on the finite adelic points reconstructed from a scalar function {lean}`F` and a
+coefficient vector {lean}`v`: at {lean}`g`, the integral of $`F(g, z) \cdot \pi(z)v` against the
+Haar probability measure of the archimedean slice, times the coefficient dimension. -/
 noncomputable def _root_.ContRepresentation.adelicReconstruction (π : ContRepresentation ℂ H W)
     (v : W) (F : G → ℂ) (g : Gf) : W :=
   (finrank ℂ W : ℂ) • ∫ z, F (ofFin g * ofInf z) • π z v ∂haarProb H
@@ -109,8 +116,10 @@ theorem _root_.ContRepresentation.adelicReconstruction_apply (π : ContRepresent
       (finrank ℂ W : ℂ) • ∫ z, F (ofFin g * ofInf z) • π z v ∂haarProb H := by
   rw [ContRepresentation.adelicReconstruction]
 
-/-- For a finite-dimensional, strongly continuous, irreducible unitary representation `π` and a
-unit vector `v`, `adelicReconstruction` inverts taking scalar coefficients with `v`. -/
+/-- For a finite-dimensional, strongly continuous, irreducible unitary representation {lean}`π` and
+a unit vector {lean}`v`,
+{name (full := ContRepresentation.adelicReconstruction)}`adelicReconstruction` inverts taking scalar
+coefficients with {lean}`v`. -/
 theorem _root_.ContRepresentation.adelicReconstruction_adelicFunction
     (π : ContRepresentation ℂ H W) (hπ : ∀ w, Continuous fun z ↦ π z w) (hu : π.IsUnitary)
     (hi : Representation.IsIrreducible π.toRepresentation) {v : W} (hv : ‖v‖ = 1)
@@ -139,11 +148,12 @@ private theorem integral_coefficient_mul_eq (π : ContRepresentation ℂ H W) (h
     simpa only [heq] using π.integral_inner_mul_eq_inner_integral hu hvm (hF (finPart g))
       (infPart g))
 
-/-- Let `π` be unitary, the orbit of `v` almost everywhere strongly measurable, and `F`
-integrable on each archimedean slice. If right convolution with the kernel `z ↦ d ⟪v, π z v⟫`
-(`d` the dimension of `W`, integrals against the Haar probability measure) fixes `F`, then `F`
-is the scalar coefficient with `v` of its reconstruction. For a unit vector `v` this
-kernel is the normalized diagonal coefficient. -/
+/-- Let {lean}`π` be unitary, the orbit of {lean}`v` almost everywhere strongly measurable, and
+{lean}`F` integrable on each archimedean slice. If right convolution with the kernel
+$`z \mapsto d \langle v, \pi(z) v \rangle` ($`d` the dimension of {lean}`W`, integrals against the
+Haar probability measure) fixes {lean}`F`, then {lean}`F` is the scalar coefficient with {lean}`v`
+of its reconstruction. For a unit vector {lean}`v` this kernel is the normalized diagonal
+coefficient. -/
 theorem _root_.ContRepresentation.adelicFunction_adelicReconstruction
     (π : ContRepresentation ℂ H W) (hu : π.IsUnitary) {v : W}
     (hvm : AEStronglyMeasurable (fun z ↦ π z v) (haarProb H)) {F : G → ℂ}
@@ -154,12 +164,13 @@ theorem _root_.ContRepresentation.adelicFunction_adelicReconstruction
   funext g
   rw [π.adelicFunction_innerSL_apply hu, ← integral_coefficient_mul_eq π hu hvm hF g, hfix]
 
-/-- **Reconstruction gives an algebraic modular form.** Let `π` be irreducible and unitary. If
-right convolution with the kernel `z ↦ d ⟪v, π z v⟫` (`d` the dimension of `W`) for a nonzero
-vector `v` with almost everywhere strongly measurable orbit fixes `F`, `F` is integrable on each
-archimedean slice, and `F` is invariant under the rational points and the open level `K`, then
-the reconstruction of `F` is the underlying function of an algebraic modular form of level `K`.
-Integrals are against the Haar probability measure. -/
+/-- *Reconstruction gives an algebraic modular form.* Let {lean}`π` be irreducible and unitary. If
+right convolution with the kernel $`z \mapsto d \langle v, \pi(z) v \rangle` ($`d` the dimension of
+{lean}`W`) for a nonzero vector {lean}`v` with almost everywhere strongly measurable orbit fixes
+{lean}`F`, {lean}`F` is integrable on each archimedean slice, and {lean}`F` is invariant under the
+rational points and the open level {lean}`K`, then the reconstruction of {lean}`F` is the underlying
+function of an algebraic modular form of level {lean}`K`. Integrals are against the Haar probability
+measure. -/
 theorem exists_val_eq_adelicReconstruction (V : FramedHermitianSpace E s)
     (π : ContRepresentation ℂ H W) (hu : π.IsUnitary)
     (hi : Representation.IsIrreducible π.toRepresentation) {v : W} (hv : v ≠ 0)
@@ -194,12 +205,12 @@ theorem exists_val_eq_adelicReconstruction (V : FramedHermitianSpace E s)
     mem_weightSpace_coind_comp_subtype_iff]
   exact fun k g ↦ by simpa only [MonoidHom.one_apply, one_smul] using congrFun (hφK k) g
 
-/-- At compact infinity, let `π` be a strongly continuous, irreducible unitary representation and
-`v` a unit vector, with integrals against the Haar probability measure.
-A scalar function invariant under the rational points and an open finite level, and integrable
-on archimedean slices, comes from a unique algebraic modular form of that level exactly when
-right convolution with the normalized diagonal coefficient `z ↦ d ⟪v, π z v⟫` of `v` fixes it.
-The form is `π.adelicReconstruction v F` (`exists_val_eq_adelicReconstruction`). -/
+/-- At compact infinity, let {lean}`π` be a strongly continuous, irreducible unitary representation
+and {lean}`v` a unit vector, with integrals against the Haar probability measure. A scalar function
+invariant under the rational points and an open finite level, and integrable on archimedean slices,
+comes from a unique algebraic modular form of that level exactly when right convolution with the
+normalized diagonal coefficient $`z \mapsto d \langle v, \pi(z) v \rangle` of {lean}`v` fixes it.
+The form is {lean}`π.adelicReconstruction v F` ({name}`exists_val_eq_adelicReconstruction`). -/
 theorem coefficient_convolution_eq_iff_existsUnique_algebraicModularForm
     (V : FramedHermitianSpace E s) (π : ContRepresentation ℂ H W)
     (hπ : ∀ w, Continuous fun z ↦ π z w) (hu : π.IsUnitary)

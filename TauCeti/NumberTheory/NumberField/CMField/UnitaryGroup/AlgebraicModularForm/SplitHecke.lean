@@ -8,59 +8,73 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IntegralOn
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.Parahoric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split Hecke operators on algebraic modular forms at class representatives
 
-Let `V` be a hermitian space with an adelic frame, `Γ_{V,f}` its finite rational points, `J` a
-subgroup of `G_f` and `c` a family of representatives of the classes `Γ_{V,f} \ G_f / J`. Every
-point `g ∈ G_f` factors, not uniquely, as `g = γ_f · c(y) · η`, with `γ` a rational point, `y` the
-class of `g` and `η ∈ J` (`TauCeti.FramedHermitianSpace.classRationalPart`), and a form `φ` of
-level `(J, 1)` (that is, `J`-invariant with trivial character) has `φ(g) = ρ(γ_∞) φ(c(y))`.
+Let $`V` be a hermitian space with an adelic frame, $`\Gamma_{V,f}` its finite rational points, $`J`
+a subgroup of $`G_f` and $`c` a family of representatives of the classes
+$`\Gamma_{V,f} \backslash G_f / J`. Every point $`g \in G_f` factors, not uniquely, as
+$`g = \gamma_f \cdot c(y) \cdot \eta`, with $`\gamma` a rational point, $`y` the class of $`g` and
+$`\eta \in J` ({name}`TauCeti.FramedHermitianSpace.classRationalPart`), and a form $`\varphi` of
+level $`(J, 1)` (that is, $`J`-invariant with trivial character) has
+$`\varphi(g) = \rho(\gamma_{\infty}) \varphi(c(y))`.
 
-At a split place `w`, write `T_{w,j}` for the Hecke operator of
-`GL_n(𝒪_w) η_j GL_n(𝒪_w)`, `η_j = diag(π 1_j, 1_{n-j})` for a uniformizer `π`. An **edge**
-`(x, b)` is a class `x` and a member `b` of a coset system `t` of this double coset chosen for
-`x`; its point is `c(x) · ι_w(t(b))`. The **origin** of the edge is the class of that point, and
-a chosen factorisation of the point gives a **rational part** `γ_{x,b}` and a **level part**
-`η_{x,b} ∈ J`.
-If `J` contains `K_w = ι_w(GL_n(𝒪_w))`, then for a form `φ` of level `(J, 1)`,
-`(T_{w,j} φ)(c(x)) = Σ_b γ_{x,b} · φ(c(origin(x, b)))`, with `γ_{x,b}` acting in the weight.
+At a split place $`w`, write $`T_{w,j}` for the Hecke operator of
+$`\operatorname{GL}_n(\mathcal{O}_w) \eta_j \operatorname{GL}_n(\mathcal{O}_w)`,
+$`\eta_j = \operatorname{diag}(\pi(1_j), 1_{n-j})` for a uniformizer $`\pi`. An *edge* $`(x, b)` is
+a class $`x` and a member $`b` of a coset system $`t` of this double coset chosen for $`x`; its
+point is $`c(x) \cdot \iota_w(t(b))`. The *origin* of the edge is the class of that point, and a
+chosen factorisation of the point gives a *rational part* $`\gamma_{x,b}` and a *level part*
+$`\eta_{x,b} \in J`. If $`J` contains $`K_w = \iota_w(\operatorname{GL}_n(\mathcal{O}_w))`, then for
+a form $`\varphi` of level $`(J, 1)`,
+$`(T_{w,j}(\varphi))(c(x)) = \Sigma_b(\gamma_{x,b}) \cdot \varphi(c(\operatorname{origin}(x, b)))`,
+with $`\gamma_{x,b}` acting in the weight.
 
-If moreover `c(x)` is integral at `w`, the parahoric cosets `b` of `GL_n(𝒪_w)` with integral
-representatives `β_b` give the coset system `t(b) = c(x)_w⁻¹ β_b η_j`: the point of `(x, b)` is
-`c(x)` with its component at `w` replaced by `β_b η_j` (and the component at `conj w`
-accordingly). If `J` and the representative `c(origin(x, b))` are integral at `w`, then
-`(γ_{x,b})_w⁻¹ β_b η_j` is integral at `w`, that is `γ_{x,b}⁻¹ = g η_j⁻¹ β_b⁻¹` at `w` with
-`g ∈ GL_n(𝒪_w)`.
+If moreover $`c(x)` is integral at $`w`, the parahoric cosets $`b` of
+$`\operatorname{GL}_n(\mathcal{O}_w)` with integral representatives $`\beta_b` give the coset system
+$`t(b) = c(x)_w^{-1} \beta_b \eta_j`: the point of $`(x, b)` is $`c(x)` with its component at $`w`
+replaced by $`\beta_b \eta_j` (and the component at $`\operatorname{conj}(w)` accordingly). If $`J`
+and the representative $`c(\operatorname{origin}(x, b))` are integral at $`w`, then
+$`(\gamma_{x,b})_w^{-1} \beta_b \eta_j` is integral at $`w`, that is
+$`\gamma_{x,b}^{-1} = g \eta_j^{-1} \beta_b^{-1}` at $`w` with
+$`g \in \operatorname{GL}_n(\mathcal{O}_w)`.
 
 ## Main definitions
 
-* `TauCeti.FramedHermitianSpace.splitEdgeOrigin`,
-  `TauCeti.FramedHermitianSpace.splitEdgeRationalPart`,
-  `TauCeti.FramedHermitianSpace.splitEdgeLevelPart`: the origin and chosen rational and level
-  parts of an edge, characterised by `splitEdgeOrigin_def`, `splitEdgeRationalPart_def`,
-  `splitEdgeLevelPart_def` and `rep_mul_ofSplitPlace_eq`.
-* `TauCeti.FramedHermitianSpace.splitEdgeOriginChange`: the change of basis `g ∈ GL_n(𝒪_w)` at the
-  origin of an edge, characterised by `map_splitEdgeOriginChange`.
+* {forward}`TauCeti.FramedHermitianSpace.splitEdgeOrigin`,
+  {forward}`TauCeti.FramedHermitianSpace.splitEdgeRationalPart`,
+  {forward}`TauCeti.FramedHermitianSpace.splitEdgeLevelPart`: the origin and chosen rational and
+  level parts of an edge, characterised by
+  {forward (full := TauCeti.FramedHermitianSpace.splitEdgeOrigin_def)}`splitEdgeOrigin_def`,
+  {forward (full := TauCeti.FramedHermitianSpace.splitEdgeRationalPart_def)}`splitEdgeRationalPart_def`,
+  {forward (full := TauCeti.FramedHermitianSpace.splitEdgeLevelPart_def)}`splitEdgeLevelPart_def`
+  and
+  {forward (full := TauCeti.FramedHermitianSpace.rep_mul_ofSplitPlace_eq)}`rep_mul_ofSplitPlace_eq`.
+* {forward}`TauCeti.FramedHermitianSpace.splitEdgeOriginChange`: the change of basis
+  $`g \in \operatorname{GL}_n(\mathcal{O}_w)` at the origin of an edge, characterised by
+  {forward (full := TauCeti.FramedHermitianSpace.map_splitEdgeOriginChange)}`map_splitEdgeOriginChange`.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.splitHeckeOperator_apply_rep_eq_finsum`: the Hecke operator at a
-  representative is the sum over the edges into it, for any coset system.
-* `TauCeti.FramedHermitianSpace.splitHeckeOperator_apply_rep_eq_finsum_parahoric`: the same sum
-  over the parahoric cosets, with the points obtained by replacing the component at `w`.
-* `TauCeti.FramedHermitianSpace.proj_splitEdgeRationalPart_inv_mul_mem`: the rational part of an
-  edge differs from the component at `w` of its point by a matrix integral at `w`.
+* {forward}`TauCeti.FramedHermitianSpace.splitHeckeOperator_apply_rep_eq_finsum`: the Hecke operator
+  at a representative is the sum over the edges into it, for any coset system.
+* {forward}`TauCeti.FramedHermitianSpace.splitHeckeOperator_apply_rep_eq_finsum_parahoric`: the same
+  sum over the parahoric cosets, with the points obtained by replacing the component at $`w`.
+* {forward}`TauCeti.FramedHermitianSpace.proj_splitEdgeRationalPart_inv_mul_mem`: the rational part
+  of an edge differs from the component at $`w` of its point by a matrix integral at $`w`.
 
 ## Attribution
 
-The statements follow `New.Columns.HeckeEdges.heckeSplit_apply_rep` and the structure
-`New.Columns.HeckeEdges` (with its fields `originBasisChange` and `rationalPart_inv`) in
-`grh/src/New/UpperBound/Divisibility/HeckeEdges.lean` of grh-lean (revision `72fead1`,
-Copyright 2026 Anthropic, PBC, released under the Apache 2.0 license). The proofs here are
+The statements follow the source's lemma on the split Hecke operator applied to a representative and
+the structure of Hecke edges (with its fields for the basis change at the origin and for the inverse
+of the rational part) in [grh/src/New/UpperBound/Divisibility/HeckeEdges.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/HeckeEdges.lean) of grh-lean (revision
+72fead1, Copyright 2026 Anthropic, PBC, released under the Apache 2.0 license). The proofs here are
 independent. There the representatives are integral at every place above a prime and the level is
-contained in `K₀`; here only integrality at `w` is assumed.
+contained in $`K_0`; here only integrality at $`w` is assumed.
 -/
 
 public section
@@ -88,7 +102,7 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
     (J : Set (finiteAdelicUnitaryGroup E ι))) {β : Type*} (t : β → GL ι (w.adicCompletion E))
   (b : β)
 
-/-- The **origin** of the edge `(x, b)`: the class of its point `c(x) · ι_w(t(b))`. -/
+/-- The *origin* of the edge $`(x, b)`: the class of its point $`c(x) \cdot \iota_w(t(b))`. -/
 def splitEdgeOrigin :
     DoubleCoset.Quotient (V.finiteRationalPoints : Set (finiteAdelicUnitaryGroup E ι))
       (J : Set (finiteAdelicUnitaryGroup E ι)) :=
@@ -98,8 +112,8 @@ theorem splitEdgeOrigin_def : V.splitEdgeOrigin J c hw x t b =
     DoubleCoset.mk V.finiteRationalPoints J (c x * ofSplitPlace E ι w hw (t b)) :=
   (rfl)
 
-/-- A chosen **rational part** `γ_{x,b}` of the edge `(x, b)`: the `classRationalPart` of its
-point. -/
+/-- A chosen *rational part* $`\gamma_{x,b}` of the edge $`(x, b)`: the {name}`classRationalPart` of
+its point. -/
 def splitEdgeRationalPart : unitaryGroupOf V.gram :=
   V.classRationalPart J hc (c x * ofSplitPlace E ι w hw (t b))
 
@@ -107,8 +121,8 @@ theorem splitEdgeRationalPart_def : V.splitEdgeRationalPart J c hc hw x t b =
     V.classRationalPart J hc (c x * ofSplitPlace E ι w hw (t b)) :=
   (rfl)
 
-/-- A chosen **level part** `η_{x,b} ∈ J` of the edge `(x, b)`: the `classLevelPart` of its
-point. -/
+/-- A chosen *level part* $`\eta_{x,b} \in J` of the edge $`(x, b)`: the {name}`classLevelPart` of
+its point. -/
 def splitEdgeLevelPart : J :=
   V.classLevelPart J hc (c x * ofSplitPlace E ι w hw (t b))
 
@@ -116,17 +130,21 @@ theorem splitEdgeLevelPart_def : V.splitEdgeLevelPart J c hc hw x t b =
     V.classLevelPart J hc (c x * ofSplitPlace E ι w hw (t b)) :=
   (rfl)
 
-/-- The point of an edge is `γ_{x,b} · c(origin(x, b)) · η_{x,b}`. -/
+/-- The point of an edge is $`\gamma_{x,b} \cdot c(\operatorname{origin}(x, b)) \cdot \eta_{x,b}`.
+-/
 theorem rep_mul_ofSplitPlace_eq :
     c x * ofSplitPlace E ι w hw (t b) =
       V.finiteRationalEmbedding (V.splitEdgeRationalPart J c hc hw x t b) *
         c (V.splitEdgeOrigin J c hw x t b) * V.splitEdgeLevelPart J c hc hw x t b :=
   (V.finiteRationalEmbedding_classRationalPart_mul_rep_mul J hc _).symm
 
-/-- **The rational part at `w`.** If `J` and the representative `c(origin(x, b))` of the origin are
-integral at `w`, then `γ_{x,b}⁻¹ · c(x)_w · t(b)` is integral at `w`: the rational part of an edge
-is the component at `w` of its point up to right multiplication by `GL_n(𝒪_w)`. For the coset
-systems of `splitHeckeOperator_apply_rep_eq_finsum_parahoric`, `c(x)_w · t(b) = β_b η_j`. -/
+/-- *The rational part at {lean}`w`.* If {lean}`J` and the representative
+$`c(\operatorname{origin}(x, b))` of the origin are integral at {lean}`w`, then
+$`\gamma_{x,b}^{-1} \cdot c(x)_w \cdot t(b)` is integral at {lean}`w`: the rational part of an edge
+is the component at {lean}`w` of its point up to right multiplication by
+$`\operatorname{GL}_n(\mathcal{O}_w)`. For the coset systems of
+{forward}`splitHeckeOperator_apply_rep_eq_finsum_parahoric`, $`c(x)_w \cdot t(b) = \beta_b \eta_j`.
+-/
 theorem proj_splitEdgeRationalPart_inv_mul_mem
     (hco : c (V.splitEdgeOrigin J c hw x t b) ∈ integralOn E ι {w})
     (hJw : J ≤ integralOn E ι {w}) :
@@ -138,14 +156,16 @@ theorem proj_splitEdgeRationalPart_inv_mul_mem
   exact mul_mem (mem_integralOn_iff.mp hco w rfl)
     (mem_integralOn_iff.mp (hJw (V.splitEdgeLevelPart J c hc hw x t b).property) w rfl)
 
-/-- The **change of basis at the origin** of the edge `(x, b)`, for a level `J` and a
-representative `c(origin(x, b))` of the origin that are integral at `w`: the matrix in `GL_n(𝒪_w)`
-by which the rational part of the edge differs from the component at `w` of its point. -/
+/-- The *change of basis at the origin* of the edge $`(x, b)`, for a level {lean}`J` and a
+representative $`c(\operatorname{origin}(x, b))` of the origin that are integral at {lean}`w`: the
+matrix in $`\operatorname{GL}_n(\mathcal{O}_w)` by which the rational part of the edge differs from
+the component at {lean}`w` of its point. -/
 def splitEdgeOriginChange (hco : c (V.splitEdgeOrigin J c hw x t b) ∈ integralOn E ι {w})
     (hJw : J ≤ integralOn E ι {w}) : GL ι (w.adicCompletionIntegers E) :=
   (MonoidHom.mem_range.mp (V.proj_splitEdgeRationalPart_inv_mul_mem J c hc hw x t b hco hJw)).choose
 
-/-- The change of basis at the origin of the edge `(x, b)` is `γ_{x,b}⁻¹ · c(x)_w · t(b)`. -/
+/-- The change of basis at the origin of the edge $`(x, b)` is
+$`\gamma_{x,b}^{-1} \cdot c(x)_w \cdot t(b)`. -/
 theorem map_splitEdgeOriginChange
     (hco : c (V.splitEdgeOrigin J c hw x t b) ∈ integralOn E ι {w})
     (hJw : J ≤ integralOn E ι {w}) :
@@ -172,10 +192,13 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {A W : Type*} [Comm
   {w : HeightOneSpectrum (𝓞 E)} (hw : w.conjPlace ≠ w) {β : Type*}
   (t : β → GL (Fin n) (w.adicCompletion E))
 
-/-- **The split Hecke operator at a class representative.** Let `J` contain `K_w`, let `x` be a
-class and let `t` be a coset system of `GL_n(𝒪_w) η_j GL_n(𝒪_w)`, `η_j = diag(π 1_j, 1_{n-j})`
-for a uniformizer `π`. For a form `φ` of level `(J, 1)`,
-`(T_{w,j} φ)(c(x)) = Σ_b γ_{x,b} · φ(c(origin(x, b)))`. -/
+/-- *The split Hecke operator at a class representative.* Let {lean}`J` contain $`K_w`, let
+{lean}`x` be a class and let {lean}`t` be a coset system of
+$`\operatorname{GL}_n(\mathcal{O}_w) \eta_j \operatorname{GL}_n(\mathcal{O}_w)`,
+$`\eta_j = \operatorname{diag}(\pi(1_j), 1_{n-j})` for a uniformizer {lean}`π`. For a form {lean}`φ`
+of level $`(J, 1)`,
+$`(T_{w,j}(\varphi))(c(x)) = \Sigma_b(\gamma_{x,b}) \cdot \varphi(c(\operatorname{origin}(x, b)))`.
+-/
 theorem splitHeckeOperator_apply_rep_eq_finsum {ϖ : w.adicCompletionIntegers E}
     {π : (w.adicCompletion E)ˣ} (hϖ : Irreducible ϖ)
     (hπ : algebraMap _ (w.adicCompletion E) ϖ = π) {j : ℕ} {x : DoubleCoset.Quotient
@@ -202,13 +225,15 @@ theorem splitHeckeOperator_apply_rep_eq_finsum {ϖ : w.adicCompletionIntegers E}
   rw [coe_coind_apply]
   exact V.apply_eq_coefficientRep_classRationalPart ρ J hc hφ _
 
-/-- **The split Hecke operator at a class representative, over parahoric cosets.** Let `J`
-contain `K_w`, let the representative `c(x)` be integral at `w`, let `π` be a uniformizer, and
-let `β_b` be integral representatives of the cosets `b` of the two-block parahoric subgroup of
-`GL_n(𝒪_w)`. The point of the edge `(x, b)`, for the coset system `t(b) = c(x)_w⁻¹ β_b η_j`, is
-`c(x)` with its component at `w` replaced by `β_b η_j`
-(`TauCeti.finiteAdelicUnitaryGroup.proj_ofSplitPlace_self`), and for a form `φ` of level
-`(J, 1)`, `(T_{w,j} φ)(c(x)) = Σ_b γ_{x,b} · φ(c(origin(x, b)))`. -/
+/-- *The split Hecke operator at a class representative, over parahoric cosets.* Let {lean}`J`
+contain $`K_w`, let the representative $`c(x)` be integral at {lean}`w`, let {lean}`π` be a
+uniformizer, and let $`\beta_b` be integral representatives of the cosets $`b` of the two-block
+parahoric subgroup of $`\operatorname{GL}_n(\mathcal{O}_w)`. The point of the edge $`(x, b)`, for
+the coset system $`t(b) = c(x)_w^{-1} \beta_b \eta_j`, is $`c(x)` with its component at {lean}`w`
+replaced by $`\beta_b \eta_j` ({name}`TauCeti.finiteAdelicUnitaryGroup.proj_ofSplitPlace_self`), and
+for a form {lean}`φ` of level $`(J, 1)`,
+$`(T_{w,j}(\varphi))(c(x)) = \Sigma_b(\gamma_{x,b}) \cdot \varphi(c(\operatorname{origin}(x, b)))`.
+-/
 theorem splitHeckeOperator_apply_rep_eq_finsum_parahoric {ϖ : w.adicCompletionIntegers E}
     {π : (w.adicCompletion E)ˣ} (hϖ : Irreducible ϖ)
     (hπ : algebraMap _ (w.adicCompletion E) ϖ = π) {j : ℕ}

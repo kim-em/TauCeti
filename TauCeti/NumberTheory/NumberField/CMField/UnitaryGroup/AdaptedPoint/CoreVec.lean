@@ -9,33 +9,44 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdaptedPoint
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicAction
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting.AdelicVectors
 import TauCeti.LinearAlgebra.Matrix.Block.Submatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adapted points on the core of an isotropic splitting
 
-Let `D` be an isotropic splitting of a framed hermitian space `V` of signs `s` over a framed
-hermitian space `V₀` of signs `s₀`, along `p`. A point `g ∈ G(s)` adapted to `t ∈ GL_p(𝔸)`, as
-given by `TauCeti.IsotropicSplitting.exists_isAdapted`, has, with its columns reordered along a
-bijection `e : (p ⊕ p) ⊕ n₀ ≃ n`, the matrix `(x⁻¹ l, x⁻¹ k, x⁻¹ ι x₀) · diag(X, 1)`, where
-`X = diag((t⁻¹)*, t) · x_H` with `x_H` the adelic frame of the hyperbolic space `H_p` (so `X = x_H`
-at `t = 1`), and `1` is the identity on the core coordinates. This file records that every
-`g ∈ G(s)` whose reordered matrix has this form, for any matrix block `X` acting on the
-coordinates of `H_p`, sends the embedded core vector `adelicSplitEquiv E e (0, w)` to the adelic
-vector `x⁻¹ ι x₀ w` of the core (`TauCeti.IsotropicSplitting.coreVec`). For any `g ∈ G(s)`, the
-adelic frames of `D` seen from `g` and scaled by `t` (`TauCeti.IsotropicSplitting.adelicFramesAt`),
-moved back by `g`, likewise send the parts `a`, `b`, `w` to `x⁻¹(l (t⁻¹)* a + k t b + ι x₀ w)`.
+Let $`D` be an isotropic splitting of a framed hermitian space $`V` of signs $`s` over a framed
+hermitian space $`V_0` of signs $`s_0`, along $`p`. A point $`g \in G(s)` adapted to
+$`t \in \operatorname{GL}_p(\mathbb{A})`, as given by
+{name}`TauCeti.IsotropicSplitting.exists_isAdapted`, has, with its columns reordered along a
+bijection $`e : (p \oplus p) \oplus n_0 \simeq n`, the matrix
+$`(x^{-1}(l), x^{-1}(k), x^{-1}(\iota, x_0)) \cdot \operatorname{diag}(X, 1)`, where
+$`X = \operatorname{diag}((t^{-1})^*, t) \cdot x_H` with $`x_H` the adelic frame of the hyperbolic
+space $`H_p` (so $`X = x_H` at $`t = 1`), and $`1` is the identity on the core coordinates. This
+file records that every $`g \in G(s)` whose reordered matrix has this form, for any matrix block
+$`X` acting on the coordinates of $`H_p`, sends the embedded core vector
+$`\operatorname{adelicSplitEquiv}(E, e, (0, w))` to the adelic vector $`x^{-1} \iota x_0 w` of the
+core ({name}`TauCeti.IsotropicSplitting.coreVec`). For any $`g \in G(s)`, the adelic frames of $`D`
+seen from $`g` and scaled by $`t` ({name}`TauCeti.IsotropicSplitting.adelicFramesAt`), moved back by
+$`g`, likewise send the parts $`a`, $`b`, $`w` to $`x^{-1}(l (t^{-1})^* a + k t b + \iota x_0 w)`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.smul_adelicSplitEquiv_zero`: `g • (0, w) = x⁻¹ ι x₀ w`.
-* `TauCeti.IsotropicSplitting.smul_adelicMulVec_adelicFramesAt`:
-  `g • F(a, b, w) = x⁻¹(l (t⁻¹)* a + k t b + ι x₀ w)`.
+* {forward}`TauCeti.IsotropicSplitting.smul_adelicSplitEquiv_zero`:
+  $`g \cdot (0, w) = x^{-1} \iota x_0 w`.
+* {forward}`TauCeti.IsotropicSplitting.smul_adelicMulVec_adelicFramesAt`:
+  $`g \cdot F(a, b, w) = x^{-1}(l (t^{-1})^* a + k t b + \iota x_0 w)`.
 
 ## References
 
-Ported from `src/Lib/Weil/MixedModel/ZeroTerm.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+Ported from [src/Lib/Weil/MixedModel/ZeroTerm.lean][ZeroTerm] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[ZeroTerm]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ZeroTerm.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -53,10 +64,11 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} [
   {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {V : FramedHermitianSpace E s} {V₀ : FramedHermitianSpace E s₀}
   (D : IsotropicSplitting V.gram V₀.gram p)
 
-/-- Let `g ∈ G(s)` have, with columns reordered by `e : (p ⊕ p) ⊕ n₀ ≃ n`, the matrix
-`(x⁻¹ l, x⁻¹ k, x⁻¹ ι x₀) · diag(X, 1)`, where `X` is a matrix block acting on the coordinates of
-`H_p` and `1` is the identity on the core coordinates. Then `g` sends the embedded core vector
-`adelicSplitEquiv E e (0, w)` to `x⁻¹ ι x₀ w`. -/
+/-- Let $`g \in G(s)` have, with columns reordered by $`e : (p \oplus p) \oplus n_0 \simeq n`, the
+matrix $`(x^{-1}(l), x^{-1}(k), x^{-1}(\iota, x_0)) \cdot \operatorname{diag}(X, 1)`, where
+{lean}`X` is a matrix block acting on the coordinates of $`H_p` and $`1` is the identity on the core
+coordinates. Then {lean}`g` sends the embedded core vector {lean}`adelicSplitEquiv E e (0, w)` to
+$`x^{-1} \iota x_0 w`. -/
 theorem smul_adelicSplitEquiv_zero {g : adelicUnitaryGroup E s} {e : (p ⊕ p) ⊕ n₀ ≃ n}
     {X : Matrix (p ⊕ p) (p ⊕ p) (InfiniteAdeleRing E) × Matrix (p ⊕ p) (p ⊕ p) 𝔸ᶠ[E]}
     (hg₁ : (adelicFrames V V₀ D).1 * fromBlocks X.1 0 0 1 =
@@ -74,8 +86,9 @@ theorem smul_adelicSplitEquiv_zero {g : adelicUnitaryGroup E s} {e : (p ⊕ p) �
 
 variable (g : adelicUnitaryGroup E s) (t : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E])
 
-/-- The adelic frames of `D` seen from `g` and scaled by `t`, moved back by `g`, send the parts
-`a`, `b`, `w` to `x⁻¹(l (t⁻¹)* a + k t b + ι x₀ w)`. -/
+/-- The adelic frames of {lean}`D` seen from {lean}`g` and scaled by {lean}`t`, moved back by
+{lean}`g`, send the parts {lean}`a`, {lean}`b`, {lean}`w` to
+$`x^{-1}(l (t^{-1})^* a + k t b + \iota x_0 w)`. -/
 theorem smul_adelicMulVec_adelicFramesAt (a b : (p → InfiniteAdeleRing E) × (p → 𝔸ᶠ[E]))
     (w : (n₀ → InfiniteAdeleRing E) × (n₀ → 𝔸ᶠ[E])) :
     g • (D.adelicFramesAt g t).adelicMulVec

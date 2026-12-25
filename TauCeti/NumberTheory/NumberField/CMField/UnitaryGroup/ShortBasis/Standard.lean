@@ -8,32 +8,41 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ShortBasis.Signed
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FirstMinimum.Definite
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short integral bases and effective approximation of adeles
 
-Let `E` be a CM field with `f` infinite places, so `[E : ℚ] = 2f`, and let `G_f` be the finite
-adelic unitary group of the standard form `⟨1, …, 1⟩` on `E^n`.
+Let $`E` be a CM field with $`f` infinite places, so $`[E : \mathbb{Q}] = 2f`, and let $`G_f` be the
+finite adelic unitary group of the standard form $`\langle1, \ldots, 1\rangle` on $`E^n`.
 
-* If a positive integer `N` lies in the different of `E`, then for every `g ∈ G_f` there is
-  `Y ∈ GL_n(E)` with `g⁻¹ Y` integral and `|φ(Y_ij)| ≤ f n N` for every complex embedding `φ`
-  (`TauCeti.finiteAdelicUnitaryGroup.exists_inv_mul_mem_integralAdeles_norm_le`).
-* If a nonzero `d` lies in the different of `E`, then for every adele `(z, y)` there is `a ∈ E`
-  with `y - a` integral and `|z_w - a| ≤ 2 f² |d|_w` at every infinite place `w`
-  (`TauCeti.NumberField.exists_sub_mem_integralAdeles_norm_sub_embedding_le`).
+* If a positive integer $`N` lies in the different of $`E`, then for every $`g \in G_f` there is
+  $`Y \in \operatorname{GL}_n(E)` with $`g^{-1} Y` integral and $`|\varphi(Y_{ij})| \le f n N` for
+  every complex embedding $`\varphi`
+  ({forward}`TauCeti.finiteAdelicUnitaryGroup.exists_inv_mul_mem_integralAdeles_norm_le`).
+* If a nonzero $`d` lies in the different of $`E`, then for every adele $`(z, y)` there is
+  $`a \in E` with $`y - a` integral and $`|z_w - a| \le 2 f^2 |d|_w` at every infinite place $`w`
+  ({forward}`TauCeti.NumberField.exists_sub_mem_integralAdeles_norm_sub_embedding_le`).
 
-The first is the short basis of the lattice `E^n ∩ g Ô^n` of the standard space moved by `g`,
-which is definite and so has first minimum one
-(`TauCeti.FramedHermitianSpace.firstMinimum_eq_one_of_definite`). The second is the covering of
-`TauCeti.FramedHermitianSpace.exists_mem_lattice_norm_sub_archCoords_inv_smul_le` for the
-lattice `𝓞_E` of the standard space of rank one.
+The first is the short basis of the lattice $`E^n \cap g \hat{O}^n` of the standard space moved by
+$`g`, which is definite and so has first minimum one
+({name}`TauCeti.FramedHermitianSpace.firstMinimum_eq_one_of_definite`). The second is the covering
+of {name}`TauCeti.FramedHermitianSpace.exists_mem_lattice_norm_sub_archCoords_inv_smul_le` for the
+lattice $`\mathcal{O}_E` of the standard space of rank one.
 
-These are `New.Space.exists_short_basis_stdSpace` in
-`src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean` and
-`New.exists_principal_near_of_mem_differentIdeal` in `src/Lib/Adelic/Adeles/SemilocalProducts.lean`
-of [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c6)
-at `bc0e48a9c6` (Apache 2.0, descended from lsernau/grh-lean). There the bounds are
-`6 N (f n)²` and `(2f)² |d|_w`.
+These are the source's lemma on short bases of the standard space in
+[src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean][FirstMinimumShortBases] and the source's
+lemma on principal elements near a point, for elements of the different ideal in
+[src/Lib/Adelic/Adeles/SemilocalProducts.lean][SemilocalProducts] of
+[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c6)
+at [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from lsernau/grh-lean). There the
+bounds are $`6 N (f n)^2` and $`(2f)^2 |d|_w`.
+
+[FirstMinimumShortBases]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean
+[SemilocalProducts]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Adeles/SemilocalProducts.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -51,10 +60,11 @@ namespace finiteAdelicUnitaryGroup
 
 variable {N : ℕ}
 
-/-- **Short integral bases at a finite adelic point.** If a positive integer `N` lies in the
-different of `E`, then for every `g` in the finite adelic unitary group there is `Y ∈ GL_n(E)`
-with `g⁻¹ Y` integral and `|φ(Y_ij)| ≤ [E : ℚ] · n · N / 2` for every complex embedding `φ` of `E`
-and all `i, j`, where `n` is the rank. -/
+/-- *Short integral bases at a finite adelic point.* If a positive integer {lean}`N` lies in the
+different of {lean}`E`, then for every {lean}`g` in the finite adelic unitary group there is
+$`Y \in \operatorname{GL}_n(E)` with $`g^{-1} Y` integral and
+$`|\varphi(Y_{ij})| \le [E : \mathbb{Q}] \cdot n \cdot N / 2` for every complex embedding $`\varphi`
+of {lean}`E` and all $`i, j`, where $`n` is the rank. -/
 theorem exists_inv_mul_mem_integralAdeles_norm_le (hN : N ≠ 0)
     (hNd : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) (g : finiteAdelicUnitaryGroup E ι) :
     ∃ Y : GL ι E,
@@ -86,9 +96,11 @@ end finiteAdelicUnitaryGroup
 
 namespace NumberField
 
-/-- **Effective approximation of adeles.** If a nonzero `d` lies in the different of `E`, then
-for every `z : InfinitePlace E → ℂ` and every finite adele `y` there is `a ∈ E` with `y - a`
-integral and `|z_w - w.embedding a| ≤ [E : ℚ]² / 2 · |w.embedding d|` at every infinite place `w`.
+/-- *Effective approximation of adeles.* If a nonzero {lean}`d` lies in the different of {lean}`E`,
+then for every {lean}`z : InfinitePlace E → ℂ` and every finite adele {lean}`y` there is $`a \in E`
+with $`y - a` integral and
+$`|z_w - \operatorname{embedding}_w(a)| \le [E : \mathbb{Q}]^2 / 2 \cdot |\operatorname{embedding}_w(d)|`
+at every infinite place $`w`.
 -/
 theorem exists_sub_mem_integralAdeles_norm_sub_embedding_le {d : E} (hd₀ : d ≠ 0)
     (hd : d ∈ (differentIdeal ℤ (𝓞 E) : FractionalIdeal (𝓞 E)⁰ E))

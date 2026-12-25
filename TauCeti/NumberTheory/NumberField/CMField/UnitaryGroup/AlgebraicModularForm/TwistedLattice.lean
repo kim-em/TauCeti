@@ -10,20 +10,26 @@ public import TauCeti.NumberTheory.Height.LatticeOverPairs.IntegralGram
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
 import TauCeti.LinearAlgebra.Matrix.PosDef.Kronecker
 
+set_option doc.verso true
+
 /-!
 # Twisted lattices of algebraic modular forms
 
 For lifts to a family of character levels, the natural coordinates are the coefficient coordinates
 of the values at the finite adelic class representatives. The Gram matrix for these coordinates
 repeats the coefficient Gram matrix once per class. At free levels this represents the class-sum
-inner product without any stabilizer denominators. Local integrality of the coefficient Gram
-entries suffices to test integrality of each lift in the class coordinates. Combining
-`TwistedLattice.mem_integralVectors_iff` with the class-coordinate test gives integrality
-of a source vector exactly when the test succeeds for every allowed lift.
+inner product without any stabilizer denominators. Local integrality of the coefficient Gram entries
+suffices to test integrality of each lift in the class coordinates. Combining
+{name (full := TauCeti.TwistedLattice.mem_integralVectors_iff)}`TwistedLattice.mem_integralVectors_iff`
+with the class-coordinate test gives integrality of a source vector exactly when the test succeeds
+for every allowed lift.
 
-This is the class-coordinate construction of `New.Data.targetLattice` in
-`New/Reduction/IntegralTargetForms.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-at revision `72fead1`.
+This is the class-coordinate construction of the source's target lattice definition in
+[New/Reduction/IntegralTargetForms.lean][IntegralTargetForms] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1].
+
+[IntegralTargetForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/IntegralTargetForms.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -53,7 +59,7 @@ def levelClassCoord (e : W →ₗ[ℂ] (J → ℂ)) : Forms →ₗ[ℂ] (Classes
   LinearMap.pi fun i ↦ ((LinearMap.proj i.2).comp e).comp
     ((PiLp.projₗ 2 _ i.1).comp (V.levelClassEval ρ K χ))
 
-/-- The `(q, j)` coordinate is the `j`th coefficient of the value at `q.out`. -/
+/-- The $`(q, j)` coordinate is the {lean}`j`th coefficient of the value at {lean}`q.out`. -/
 @[simp] theorem levelClassCoord_apply (e : W →ₗ[ℂ] (J → ℂ))
     (f : Forms) (q : Classes) (j : J) :
     V.levelClassCoord ρ K χ e f (q, j) = e (f.val.val q.out) j := by
@@ -145,7 +151,7 @@ variable (lift : ∀ t, U →ₗ[ℂ] V.algebraicModularFormsOfLevel ρ (K t) (�
       V.levelClassCoord ρ (K 1) (χ 1) e := by
   simp only [twistedLatticeOfLevelForms, TwistedLattice.ofIntegralGram_coord]
 
-/-- The archimedean Gram matrix has one copy of `Q` per class at the distinguished level. -/
+/-- The archimedean Gram matrix has one copy of {lean}`Q` per class at the distinguished level. -/
 @[simp] theorem twistedLatticeOfLevelForms_gram [d : DecidableEq Classes[1]] :
     letI : ∀ t, NormedAddCommGroup Forms[t] := fun t ↦ V.levelClassNormedAddCommGroup ρ (K t) (χ t)
     letI : ∀ t, InnerProductSpace ℂ Forms[t] := fun t ↦ V.levelClassInnerProductSpace ρ (K t) (χ t)

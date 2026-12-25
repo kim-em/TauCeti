@@ -11,26 +11,38 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Algebra.Group.Units.Countable
 import TauCeti.Data.Matrix.Countable
 import TauCeti.NumberTheory.NumberField.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial automorphic kernels on adelic unitary groups
 
-For a framed hermitian space `V = (J, x)` of signs `s` over a CM field `E`, functions
-`k : G_∞(s) → ℂ` and `φ : G_f → ℂ`, a weight `a : U(J)(E) → ℂ`, and a subset `Z ⊆ U(J)(E)`, this
-file defines the weighted rational kernel term `TauCeti.FramedHermitianSpace.kernelTerm` and the
-partial kernel `TauCeti.FramedHermitianSpace.partialKernel` summed over `Z`, and proves their left
-rational invariance (`partialKernel_rationalEmbedding_mul`), right finite-level invariance
-(`partialKernel_mul_ofFinite`), and reproduction under right convolution with an idempotent
-archimedean kernel (`integral_mul_kernelTerm`, `integral_mul_partialKernel`).
+For a framed hermitian space $`V = (J, x)` of signs $`s` over a CM field $`E`, functions
+$`k : G_{\infty}(s) \to \mathbb{C}` and $`\varphi : G_f \to \mathbb{C}`, a weight
+$`a : U(J)(E) \to \mathbb{C}`, and a subset $`Z \subseteq U(J)(E)`, this file defines the weighted
+rational kernel term {forward}`TauCeti.FramedHermitianSpace.kernelTerm` and the partial kernel
+{forward}`TauCeti.FramedHermitianSpace.partialKernel` summed over $`Z`, and proves their left
+rational invariance
+({forward (full := TauCeti.FramedHermitianSpace.partialKernel_rationalEmbedding_mul)}`partialKernel_rationalEmbedding_mul`),
+right finite-level invariance
+({forward (full := TauCeti.FramedHermitianSpace.partialKernel_mul_ofFinite)}`partialKernel_mul_ofFinite`),
+and reproduction under right convolution with an idempotent archimedean kernel
+({forward (full := TauCeti.FramedHermitianSpace.integral_mul_kernelTerm)}`integral_mul_kernelTerm`,
+{forward (full := TauCeti.FramedHermitianSpace.integral_mul_partialKernel)}`integral_mul_partialKernel`).
 
 ## Attribution
 
-The definitions and invariance / convolution-reproducing lemmas follow `[ShortProof]`,
-`src/Lib/Adelic/TraceFormula/Convergence.lean` (`New.Space.kernelTerm`, `New.Space.partialKernel`,
-`New.Space.partialKernel_ratEmbed_mul`, `New.Space.hasLevel_partialKernel`,
-`New.Space.integral_mul_kernelTerm`, `New.Space.realConv_partialKernel`) in `lsernau/grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`); the
-formalization here is independent of that code and drops unnecessary hypotheses on `φ` and `μ`.
+The definitions and invariance / convolution-reproducing lemmas follow \[ShortProof\],
+[src/Lib/Adelic/TraceFormula/Convergence.lean][Convergence] (New.Space.kernelTerm,
+New.Space.partialKernel, New.Space.partialKernel\_ratEmbed\_mul,
+New.Space.hasLevel\_partialKernel, New.Space.integral\_mul\_kernelTerm,
+New.Space.realConv\_partialKernel) in [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+(commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]); the formalization here is
+independent of that code and drops unnecessary hypotheses on $`\varphi` and $`\mu`.
+
+[Convergence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/Convergence.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -43,15 +55,16 @@ namespace TauCeti.FramedHermitianSpace
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
 
-/-- The term of a rational point `γ`, weighted by `a γ`, in the automorphic kernel of `k ⊗ φ` at
-the pair `(g, x)`: `a γ * (k (g⁻¹ γ x)_∞ * φ (g⁻¹ γ x)_f)`. -/
+/-- The term of a rational point {lean}`γ`, weighted by {lean}`a γ`, in the automorphic kernel of
+$`k \otimes \varphi` at the pair $`(g, x)`:
+$`a(\gamma) \cdot (k((g^{-1} \gamma x)_\infty) \cdot \varphi((g^{-1} \gamma x)_f))`. -/
 def kernelTerm (k : infiniteAdelicUnitaryGroup E s → ℂ) (φ : finiteAdelicUnitaryGroup E ι → ℂ)
     (a : unitaryGroupOf V.gram → ℂ) (g : adelicUnitaryGroup E s) (γ : unitaryGroupOf V.gram)
     (x : adelicUnitaryGroup E s) : ℂ :=
   a γ * (k (adelicUnitaryGroup.infinitePart E s (g⁻¹ * V.rationalEmbedding γ * x)) *
     φ (adelicUnitaryGroup.finitePart E s (g⁻¹ * V.rationalEmbedding γ * x)))
 
-/-- Unfolding lemma for `TauCeti.FramedHermitianSpace.kernelTerm`. -/
+/-- Unfolding lemma for {name}`TauCeti.FramedHermitianSpace.kernelTerm`. -/
 theorem kernelTerm_def (k : infiniteAdelicUnitaryGroup E s → ℂ)
     (φ : finiteAdelicUnitaryGroup E ι → ℂ) (a : unitaryGroupOf V.gram → ℂ)
     (g : adelicUnitaryGroup E s) (γ : unitaryGroupOf V.gram)
@@ -61,12 +74,13 @@ theorem kernelTerm_def (k : infiniteAdelicUnitaryGroup E s → ℂ)
         φ (adelicUnitaryGroup.finitePart E s (g⁻¹ * V.rationalEmbedding γ * x))) :=
   (rfl)
 
-/-- The partial kernel of `k ⊗ φ` at `(g, x)` summed over the rational points in `Z`. -/
+/-- The partial kernel of $`k \otimes \varphi` at $`(g, x)` summed over the rational points in
+{lean}`Z`. -/
 def partialKernel (k : infiniteAdelicUnitaryGroup E s → ℂ) (φ : finiteAdelicUnitaryGroup E ι → ℂ)
     (Z : Set (unitaryGroupOf V.gram)) (g x : adelicUnitaryGroup E s) : ℂ :=
   ∑' γ : unitaryGroupOf V.gram, V.kernelTerm k φ (Z.indicator 1) g γ x
 
-/-- Unfolding lemma for `TauCeti.FramedHermitianSpace.partialKernel`. -/
+/-- Unfolding lemma for {name}`TauCeti.FramedHermitianSpace.partialKernel`. -/
 theorem partialKernel_def (k : infiniteAdelicUnitaryGroup E s → ℂ)
     (φ : finiteAdelicUnitaryGroup E ι → ℂ) (Z : Set (unitaryGroupOf V.gram))
     (g x : adelicUnitaryGroup E s) :
@@ -74,8 +88,8 @@ theorem partialKernel_def (k : infiniteAdelicUnitaryGroup E s → ℂ)
       ∑' γ : unitaryGroupOf V.gram, V.kernelTerm k φ (Z.indicator 1) g γ x :=
   (rfl)
 
-/-- The partial kernel summed over `Z` is left invariant in `g` under every rational point `ν`
-whose left multiplication preserves `Z`. -/
+/-- The partial kernel summed over {lean}`Z` is left invariant in {lean}`g` under every rational
+point {lean}`ν` whose left multiplication preserves {lean}`Z`. -/
 theorem partialKernel_rationalEmbedding_mul (k : infiniteAdelicUnitaryGroup E s → ℂ)
     (φ : finiteAdelicUnitaryGroup E ι → ℂ) {Z : Set (unitaryGroupOf V.gram)}
     {ν : unitaryGroupOf V.gram} (hν : ∀ γ : unitaryGroupOf V.gram, ν * γ ∈ Z ↔ γ ∈ Z)
@@ -93,8 +107,8 @@ theorem partialKernel_rationalEmbedding_mul (k : infiniteAdelicUnitaryGroup E s 
     _ = V.partialKernel k φ Z g x :=
         tsum_congr fun γ ↦ by simp only [kernelTerm, hpt, Set.indicator, hν, Pi.one_apply]
 
-/-- If `φ` is left invariant under `u⁻¹`, then the partial kernel is right invariant in `g` under
-`adelicUnitaryGroup.ofFinite E s u`. -/
+/-- If {lean}`φ` is left invariant under $`u^{-1}`, then the partial kernel is right invariant in
+{lean}`g` under {lean}`adelicUnitaryGroup.ofFinite E s u`. -/
 theorem partialKernel_mul_ofFinite (k : infiniteAdelicUnitaryGroup E s → ℂ)
     {φ : finiteAdelicUnitaryGroup E ι → ℂ} {u : finiteAdelicUnitaryGroup E ι}
     (hu : ∀ y : finiteAdelicUnitaryGroup E ι, φ (u⁻¹ * y) = φ y)
@@ -129,8 +143,8 @@ section Convolution
 
 variable [MeasurableSpace (infiniteAdelicUnitaryGroup E s)]
 
-/-- If `k` is idempotent under convolution with respect to `μ`, then each weighted kernel term is
-fixed by right convolution with `k` in the first variable. -/
+/-- If {lean}`k` is idempotent under convolution with respect to {lean}`μ`, then each weighted
+kernel term is fixed by right convolution with {lean}`k` in the first variable. -/
 theorem integral_mul_kernelTerm {μ : Measure (infiniteAdelicUnitaryGroup E s)}
     {k : infiniteAdelicUnitaryGroup E s → ℂ}
     (hk : ∀ y : infiniteAdelicUnitaryGroup E s, ∫ h, k h * k (h⁻¹ * y) ∂μ = k y)
@@ -141,10 +155,11 @@ theorem integral_mul_kernelTerm {μ : Measure (infiniteAdelicUnitaryGroup E s)}
   simp_rw [V.mul_kernelTerm_mul_ofInfinite, integral_const_mul, hk, kernelTerm]
   ring
 
-/-- If `k` is measurable, has finite integral for `μ`, and is idempotent under convolution, and
-the `enorm`-sum of the terms in `V.partialKernel k φ Z (g * ofInfinite h) x` is bounded uniformly
-in `h` by some `C ≠ ⊤`, then `V.partialKernel k φ Z · x` is fixed at `g` by right convolution
-with `k`. -/
+/-- If {lean}`k` is measurable, has finite integral for {lean}`μ`, and is idempotent under
+convolution, and the {name (full := ENorm.eNorm)}`eNorm`-sum of the terms in
+{lean}`fun h => V.partialKernel k φ Z (g * adelicUnitaryGroup.ofInfinite E s h) x` is bounded
+uniformly in $`h` by some $`C \ne \top`, then {lean}`(V.partialKernel k φ Z · x)` is fixed at
+{lean}`g` by right convolution with {lean}`k`. -/
 theorem integral_mul_partialKernel [MeasurableMul (infiniteAdelicUnitaryGroup E s)]
     [MeasurableInv (infiniteAdelicUnitaryGroup E s)]
     {μ : Measure (infiniteAdelicUnitaryGroup E s)} {k : infiniteAdelicUnitaryGroup E s → ℂ}

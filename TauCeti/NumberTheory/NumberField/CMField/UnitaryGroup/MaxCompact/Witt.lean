@@ -10,25 +10,34 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PlaceProduct
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Witt
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt's theorem in the infinite compact factor
 
-Let `E` be a CM field and `s` a sign vector. Two matrices `X`, `Y` over the infinite adeles `E_∞`
-with the same Gram matrices for the identity form and for `diag(s)` differ by an element of the
-infinite compact factor `K_∞(s) = U(n) ∩ U(diag s)` of `G_∞(s)`
-(`TauCeti.infiniteAdelicUnitaryGroup.exists_mem_maxCompact_mul_eq`). In particular two isotropic
-frames with orthonormal columns are carried to each other by `K_∞(s)`.
+Let $`E` be a CM field and $`s` a sign vector. Two matrices $`X`, $`Y` over the infinite adeles
+$`E_{\infty}` with the same Gram matrices for the identity form and for $`\operatorname{diag}(s)`
+differ by an element of the infinite compact factor
+$`K_{\infty}(s) = U(n) \cap U(\operatorname{diag}(s))` of $`G_{\infty}(s)`
+({forward}`TauCeti.infiniteAdelicUnitaryGroup.exists_mem_maxCompact_mul_eq`). In particular two
+isotropic frames with orthonormal columns are carried to each other by $`K_{\infty}(s)`.
 
-At each infinite place this is Witt's theorem in `U(n) ∩ U(diag s)` over `ℂ`
-(`TauCeti.exists_mem_unitarySubgroup_subgroupOf_unitaryGroupOf_diagonal_mul_eq`), and the
-components are assembled by `TauCeti.infiniteAdelicUnitaryGroup.ofPlaces`.
+At each infinite place this is Witt's theorem in $`U(n) \cap U(\operatorname{diag}(s))` over
+$`\mathbb{C}`
+({name}`TauCeti.exists_mem_unitarySubgroup_subgroupOf_unitaryGroupOf_diagonal_mul_eq`), and the
+components are assembled by {name}`TauCeti.infiniteAdelicUnitaryGroup.ofPlaces`.
 
-This is the archimedean transitivity step of the Iwasawa decomposition
-`New.Space.Splitting.iwasawa`, where `New.Space.Splitting.exists_mem_maxCompact_actsOnFrame`
-chooses the component at each infinite place and glues them, in
-`src/Lib/Adelic/Witt/IwasawaDecomposition.lean` of grh-lean at commit `72fead1`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+This is the archimedean transitivity step of the Iwasawa decomposition theorem of the source, where
+the source's auxiliary lemma on maximal compact subgroups acting on frames chooses the component at
+each infinite place and glues them, in
+[src/Lib/Adelic/Witt/IwasawaDecomposition.lean][IwasawaDecomposition] of grh-lean at commit
+[72fead1][grhlean-72fead1] (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[IwasawaDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Witt/IwasawaDecomposition.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -40,8 +49,8 @@ namespace TauCeti.infiniteAdelicUnitaryGroup
 variable {E : Type*} [Field E] [CharZero E] [Algebra.IsIntegral ℚ E] [IsCMField E] {ι p : Type*}
   [Fintype ι] [DecidableEq ι]
 
-/-- An element of `G_∞(s)` lies in `K_∞(s)` exactly when its component at every infinite place
-lies in `U(n) ∩ U(diag s)`. -/
+/-- An element of $`G_{\infty}(s)` lies in $`K_{\infty}(s)` exactly when its component at every
+infinite place lies in $`U(n) \cap U(\operatorname{diag}(s))`. -/
 theorem mem_maxCompact_iff_forall_proj {s : ι → ℤˣ} (g : infiniteAdelicUnitaryGroup E s) :
     g ∈ maxCompact E s ↔ ∀ w, proj s w g ∈ (unitarySubgroup (GL ι ℂ)).subgroupOf
       (unitaryGroupOf (diagonal fun i ↦ ((s i : ℤ) : ℂ))) := by
@@ -49,8 +58,9 @@ theorem mem_maxCompact_iff_forall_proj {s : ι → ℤˣ} (g : infiniteAdelicUni
   simp only [Subgroup.mem_subgroupOf, mem_unitarySubgroup_iff, mem_unitary_units_iff, coe_proj,
     ← infiniteAdeleToComplex_apply]
 
-/-- **Witt's theorem in `K_∞(s)`.** Two matrices over `E_∞` with the same Gram matrices for the
-identity form and for `diag(s)` differ by an element of the infinite compact factor `K_∞(s)`. -/
+/-- *Witt's theorem in $`K_{\infty}(s)`.* Two matrices over $`E_{\infty}` with the same Gram
+matrices for the identity form and for $`\operatorname{diag}(s)` differ by an element of the
+infinite compact factor $`K_{\infty}(s)`. -/
 theorem exists_mem_maxCompact_mul_eq {s : ι → ℤˣ} {X Y : Matrix ι p (InfiniteAdeleRing E)}
     (h₁ : Xᴴ * X = Yᴴ * Y)
     (h₂ : Xᴴ * diagonal (fun i ↦ ((s i : ℤ) : InfiniteAdeleRing E)) * X =

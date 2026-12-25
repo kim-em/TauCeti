@@ -22,12 +22,14 @@ neighbourhood of the original pair. In particular, when the second parameter is 
 multiple of the first, the rational replacements can satisfy any open congruence condition
 around that relation.
 
-This is the rational approximation step of `New.Parameters.exists_rational_translate_eq` in
-\[lsernau/grh-lean, `New/Derivatives/Vacuum/IntegralVacuum.lean`][short-proof]. The
+This is the rational approximation step of
+[New.Parameters.exists\_rational\_translate\_eq][IntegralVacuum-536] in
+[lsernau/grh-lean, New/Derivatives/Vacuum/IntegralVacuum.lean][short-proof]. The
 formalization is adapted from [TauCeti#50322](https://github.com/TauCetiProject/TauCeti/pull/50322)
 by sqrt-of-2.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean
+[IntegralVacuum-536]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean#L536
 -/
 
 public section

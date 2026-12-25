@@ -7,21 +7,25 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of rational points
 
-As the idele `(det a, det a)` of `a ∈ GL_n(E)` is the principal idele of `det a`
-(`NumberField.IdeleGroup.ofInfiniteIdele_map_mul_ofFiniteIdele_map`), the determinant of
-a rational point `γ ∈ Γ_V` of a hermitian space `V` with an adelic frame is a principal idele.
-Automorphic characters of `U(1)` are trivial on principal ideles, hence on these determinants.
+As the idele $`(\det a, \det a)` of $`a \in \operatorname{GL}_n(E)` is the principal idele of
+$`\det a` ({name}`NumberField.IdeleGroup.ofInfiniteIdele_map_mul_ofFiniteIdele_map`), the
+determinant of a rational point $`\gamma \in \Gamma_V` of a hermitian space $`V` with an adelic
+frame is a principal idele. Automorphic characters of $`U(1)` are trivial on principal ideles, hence
+on these determinants.
 
 ## Main results
 
-* `TauCeti.adelicUnitaryGroup.coe_det_rationalEmbedding`: the determinant of the rational
-  embedding of `γ ∈ U(J)(E⁺)` is the principal idele of `det γ`.
-* `TauCeti.adelicUnitaryGroup.det_mem_principalSubgroup_of_mem_rationalPoints`: the determinant
-  of a rational point is principal.
+* {forward}`TauCeti.adelicUnitaryGroup.coe_det_rationalEmbedding`: the determinant of the rational
+  embedding of $`\gamma \in U(J)(E^+)` is the principal idele of $`\det \gamma`.
+* {forward}`TauCeti.adelicUnitaryGroup.det_mem_principalSubgroup_of_mem_rationalPoints`: the
+  determinant of a rational point is principal.
 -/
 
 public section
@@ -37,8 +41,8 @@ namespace adelicUnitaryGroup
 
 variable [IsCMField E] {s : n → ℤˣ} (V : FramedHermitianSpace E s)
 
-/-- The determinant of the rational embedding `x⁻¹ γ x` of `γ ∈ U(J)(E⁺)` is the principal idele
-of `det γ`. -/
+/-- The determinant of the rational embedding $`x^{-1} \gamma x` of $`\gamma \in U(J)(E^+)` is the
+principal idele of $`\det \gamma`. -/
 @[simp]
 theorem coe_det_rationalEmbedding (γ : unitaryGroupOf V.gram) :
     (det E s (V.rationalEmbedding γ) : IdeleGroup (𝓞 E) E) =
@@ -50,7 +54,7 @@ theorem coe_det_rationalEmbedding (γ : unitaryGroupOf V.gram) :
   exact IdeleGroup.ofInfiniteIdele_map_mul_ofFiniteIdele_map (𝓞 E) E _
 
 variable {V} in
-/-- The determinant of a rational point `γ ∈ Γ_V` is a principal idele. -/
+/-- The determinant of a rational point $`\gamma \in \Gamma_V` is a principal idele. -/
 theorem det_mem_principalSubgroup_of_mem_rationalPoints {γ : adelicUnitaryGroup E s}
     (hγ : γ ∈ V.rationalPoints) :
     (det E s γ : IdeleGroup (𝓞 E) E) ∈ IdeleGroup.principalSubgroup (𝓞 E) E := by

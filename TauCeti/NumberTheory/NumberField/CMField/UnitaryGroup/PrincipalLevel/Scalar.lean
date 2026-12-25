@@ -14,18 +14,24 @@ import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Units
 import TauCeti.NumberTheory.NumberField.CMField.SplitIdele
 import TauCeti.Topology.Algebra.Star.Unitary
 
+set_option doc.verso true
+
 /-!
 # Scalar matrices at principal unitary levels
 
 An integral norm-one scalar gives a central element of the integral finite adelic unitary
 subgroup. In positive rank its principal level condition is exactly the scalar congruence.
 At squarefree level a scalar supported on a split pair can therefore have period exactly
-`Nm(w) - 1`, while being trivial modulo the auxiliary primes outside that pair.
+$`\operatorname{Nm}(w) - 1`, while being trivial modulo the auxiliary primes outside that pair.
 In rank one, the finite part of an integral norm-one idele that reduces to one at the places of a
-finite set `S` lies in the principal level `K(∏_{v ∈ S} v)`.
+finite set $`S` lies in the principal level $`K(\prod_{v \in S} v)`.
 
-The power test follows `New.Data.scalarFin_scalingGenerator_pow_mem_levelX_iff` in
-`grh/src/New/UpperBound/Size/ShortColumns.lean` of lsernau/grh-lean (revision `72fead1`).
+The power test follows
+[New.Data.scalarFin\_scalingGenerator\_pow\_mem\_levelX\_iff][ShortColumns-681]
+in [grh/src/New/UpperBound/Size/ShortColumns.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Size/ShortColumns.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
+
+[ShortColumns-681]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L681
 -/
 
 public section
@@ -62,8 +68,8 @@ theorem finiteAdelicUnitaryGroup.integralScalar_mem_principalUnitaryLevel_prod_i
   simp only [map_sub, map_one, sub_eq_zero]
 
 /-- In positive rank, if a scalar matrix belongs to an auxiliary squarefree principal level,
-its power belongs to the level with one new prime `w` exactly when the scalar power reduces to
-one at `w`. -/
+its power belongs to the level with one new prime {lean}`w` exactly when the scalar power reduces to
+one at {lean}`w`. -/
 theorem finiteAdelicUnitaryGroup.integralScalar_pow_mem_principalUnitaryLevel_cons_iff [Nonempty ι]
     (z : unitary (integralAdeles (𝓞 E) E)) (S : Finset (HeightOneSpectrum (𝓞 E)))
     (w : HeightOneSpectrum (𝓞 E)) (hS : w ∉ S)
@@ -76,8 +82,8 @@ theorem finiteAdelicUnitaryGroup.integralScalar_pow_mem_principalUnitaryLevel_co
   exact and_iff_left haux
 
 open GlobalNumberFields in
-/-- An integral norm-one idele that reduces to `1` at every place of `S` has finite part in the
-principal level `K(∏_{v ∈ S} v)`. -/
+/-- An integral norm-one idele that reduces to $`1` at every place of {lean}`S` has finite part in
+the principal level $`K(\prod_{v \in S} v)`. -/
 theorem finiteAdelicUnitaryGroup.ofNormOne_mem_principalUnitaryLevel
     {S : Finset (HeightOneSpectrum (𝓞 E))} (x : normOneIntegralIdeles (maximalRealSubfield E) E)
     (hx : normOneResidueReduction (maximalRealSubfield E) E S x = 1) :
@@ -102,10 +108,11 @@ open FiniteAdeleRing TauCeti
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- In positive rank, a split place contributes a central scalar of period `Nm(w) - 1`
-modulo a squarefree principal level containing `w` but not its conjugate. The scalar is one
-away from the conjugate pair. The residue test at `w` is on the scalar power, and hence also
-tests any diagonal entry of the matrix power, since each such entry is that scalar. -/
+/-- In positive rank, a split place contributes a central scalar of period
+$`\operatorname{Nm}(w) - 1` modulo a squarefree principal level containing {lean}`w` but not its
+conjugate. The scalar is one away from the conjugate pair. The residue test at {lean}`w` is on the
+scalar power, and hence also tests any diagonal entry of the matrix power, since each such entry is
+that scalar. -/
 theorem exists_integralScalar_pow_mem_principalUnitaryLevel_iff_dvd [Nonempty ι]
     (w : HeightOneSpectrum (𝓞 E)) (hw : w.conjPlace ≠ w)
     (S : Finset (HeightOneSpectrum (𝓞 E))) (hS : w ∉ S) (hSc : w.conjPlace ∉ S) :
@@ -150,8 +157,9 @@ theorem exists_integralScalar_pow_mem_principalUnitaryLevel_iff_dvd [Nonempty ι
     z S w hS haux i).trans hw'⟩
 
 /-- A single central integral scalar matrix works for all squarefree principal levels avoiding
-`w.conjPlace`: its powers lie in such a level precisely when the level avoids `w` as well or the
-exponent is divisible by `Nm(w) - 1`. At a conjugation-fixed place the identity suffices. -/
+{lean}`w.conjPlace`: its powers lie in such a level precisely when the level avoids {lean}`w` as
+well or the exponent is divisible by $`\operatorname{Nm}(w) - 1`. At a conjugation-fixed place the
+identity suffices. -/
 theorem exists_scalar_pow_mem_principalUnitaryLevel_iff [Nonempty ι]
     (w : HeightOneSpectrum (𝓞 E)) :
     ∃ g : finiteAdelicUnitaryGroup E ι,

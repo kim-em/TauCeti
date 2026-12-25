@@ -8,42 +8,49 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting.CutLevi
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Unipotent.Cocompact
 import TauCeti.NumberTheory.NumberField.Global.Adeles.StrongApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance under adelic unipotent radicals from right invariance at a set of places
 
-Let `E` be a CM field, `V` and `V₀` hermitian spaces with adelic frames
-(`TauCeti.FramedHermitianSpace`), `D` a rational isotropic splitting of `V` over `V₀`, and `S` a
-nonempty set of finite places stable under conjugation. Let `f` be a continuous function on the
-adelic unitary group `G(V)`, left invariant under the rational points `Γ_V` and right invariant
-under the finite points `G_f^S` supported on `S`. Then `f` is also left invariant under `G_f^S`
-(`TauCeti.adelicUnitaryGroup.apply_ofFinite_mul_eq`).
+Let $`E` be a CM field, $`V` and $`V_0` hermitian spaces with adelic frames
+({name}`TauCeti.FramedHermitianSpace`), $`D` a rational isotropic splitting of $`V` over $`V_0`, and
+$`S` a nonempty set of finite places stable under conjugation. Let $`f` be a continuous function on
+the adelic unitary group $`G(V)`, left invariant under the rational points $`\Gamma_V` and right
+invariant under the finite points $`G_f^S` supported on $`S`. Then $`f` is also left invariant under
+$`G_f^S` ({name}`TauCeti.adelicUnitaryGroup.apply_ofFinite_mul_eq`).
 
-The parameters `(x₀⁻¹ ξ + u, β + a)` of the adelic unipotent elements `n(c, b)` of `D`, with `ξ`
-and `β` rational and `u` and `a` supported on `S`, are dense (additive strong approximation,
-`NumberField.AdeleRing.dense_prod_inv_mul_map_algebraMap_add_supported`). Such an element is a
-rational unipotent element times an adelic unipotent element supported on `S`, so it fixes `f`;
-by continuity every adelic unipotent element of `D` fixes `f`
-(`TauCeti.IsotropicSplitting.apply_adelicUnipotent_mul_eq`).
+The parameters $`(x_0^{-1} \xi + u, \beta + a)` of the adelic unipotent elements $`n(c, b)` of $`D`,
+with $`\xi` and $`\beta` rational and $`u` and $`a` supported on $`S`, are dense (additive strong
+approximation, {name}`NumberField.AdeleRing.dense_prod_inv_mul_map_algebraMap_add_supported`). Such
+an element is a rational unipotent element times an adelic unipotent element supported on $`S`, so
+it fixes $`f`; by continuity every adelic unipotent element of $`D` fixes $`f`
+({forward}`TauCeti.IsotropicSplitting.apply_adelicUnipotent_mul_eq`).
 
-Applied to `D` and `D.swap` along one hyperbolic plane, this gives the hypotheses of
-`TauCeti.IsotropicSplitting.exists_forall_apply_cut_rationalEmbedding_levi_mul_eq`.
+Applied to $`D` and the swap of $`D` along one hyperbolic plane, this gives the hypotheses of
+{name}`TauCeti.IsotropicSplitting.exists_forall_apply_cut_rationalEmbedding_levi_mul_eq`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.apply_adelicUnipotent_mul_eq`: left translation by every adelic
-  unipotent element of `D` fixes `f`.
-* `TauCeti.IsotropicSplitting.exists_forall_apply_cut_rationalEmbedding_levi_mul_eq_of_supportedOn`:
-  rational Levi lifts whose cuts fix `f`.
+* {forward}`TauCeti.IsotropicSplitting.apply_adelicUnipotent_mul_eq`: left translation by every
+  adelic unipotent element of $`D` fixes $`f`.
+* {forward}`TauCeti.IsotropicSplitting.exists_forall_apply_cut_rationalEmbedding_levi_mul_eq_of_supportedOn`:
+  rational Levi lifts whose cuts fix $`f`.
 
 ## Attribution
 
-Adapted from the steps `h_agree` and `h_rad` of the proof of
-`New.Exchange.IsAutFunction.apply_eq_apply_one` in
-`grh/src/Lib/SiegelWeil/Formula/StrongApproximation.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC). There the invariance is assumed under the radicals of
-all splittings; here it is proved for one splitting `D` at a time.
+Adapted from the steps for agreement and for invariance under the radical of the proof of
+the source's theorem that an automorphic function's value equals its value at one in
+[grh/src/Lib/SiegelWeil/Formula/StrongApproximation.lean][StrongApproximation] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). There the invariance is assumed under the radicals of all splittings; here it is proved for
+one splitting $`D` at a time.
+
+[StrongApproximation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Formula/StrongApproximation.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -62,10 +69,11 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   [DecidableEq p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {V : FramedHermitianSpace E s}
   {V₀ : FramedHermitianSpace E s₀} {j : Eˣ} (hj : star (j : E) = -j)
 
-/-- **Left invariance under an adelic unipotent radical.** Let `S` be a nonempty set of finite
-places stable under conjugation, and `f` a continuous function on `G(V)`, left invariant under
-`Γ_V` and right invariant under the finite points supported on `S`. Then left translation by every
-adelic unipotent element `n(c, b)` of a rational splitting `D` fixes `f`. -/
+/-- *Left invariance under an adelic unipotent radical.* Let {lean}`S` be a nonempty set of finite
+places stable under conjugation, and {lean}`f` a continuous function on $`G(V)`, left invariant
+under $`\Gamma_V` and right invariant under the finite points supported on {lean}`S`. Then left
+translation by every adelic unipotent element $`n(c, b)` of a rational splitting {lean}`D` fixes
+{lean}`f`. -/
 theorem apply_adelicUnipotent_mul_eq (D : IsotropicSplitting V.gram V₀.gram p)
     {S : Set (HeightOneSpectrum (𝓞 E))} (hS : conjPlace ⁻¹' S = S) (hSne : S.Nonempty)
     {X : Type*} [TopologicalSpace X] [T2Space X] {f : adelicUnitaryGroup E s → X}
@@ -109,12 +117,13 @@ theorem apply_adelicUnipotent_mul_eq (D : IsotropicSplitting V.gram V₀.gram p)
   exact adelicUnitaryGroup.apply_ofFinite_mul_eq hfS
     (finiteAdelicUnitaryGroup.cut_mem_supportedOn hS _) g
 
-/-- **Rational Levi lifts whose cuts fix `f`.** Let `D` split a hyperbolic plane off `V` with
-complement `V₀`, `S` a nonempty set of finite places stable under conjugation, and `f` a continuous
-function on `G(V)`, left invariant under `Γ_V` and right invariant under the finite points
-supported on `S`. Then every rational point `γ` of `U(V₀)` has a Levi lift `m(t, γ)`, with
-`t ∈ GL_1(E)`, such that for every conjugation-stable set `R` of finite places left translation by
-the cut of `m(t, γ)` along `R` fixes `f`. -/
+/-- *Rational Levi lifts whose cuts fix {lean}`f`.* Let {lean}`D` split a hyperbolic plane off
+{lean}`V` with complement {lean}`V₀`, {lean}`S` a nonempty set of finite places stable under
+conjugation, and {lean}`f` a continuous function on $`G(V)`, left invariant under $`\Gamma_V` and
+right invariant under the finite points supported on {lean}`S`. Then every rational point {lean}`γ`
+of $`U(V_0)` has a Levi lift $`m(t, \gamma)`, with $`t \in \operatorname{GL}_1(E)`, such that for
+every conjugation-stable set $`R` of finite places left translation by the cut of $`m(t, \gamma)`
+along $`R` fixes {lean}`f`. -/
 theorem exists_forall_apply_cut_rationalEmbedding_levi_mul_eq_of_supportedOn
     (D : IsotropicSplitting V.gram V₀.gram Unit)
     {S : Set (HeightOneSpectrum (𝓞 E))} (hS : conjPlace ⁻¹' S = S) (hSne : S.Nonempty)

@@ -13,23 +13,29 @@ import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.NumberTheory.NumberField.Global.Adeles.InfinitePlace
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Basic
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Archimedean coordinates in a framed hermitian space
 
-The inverse archimedean frame of a framed hermitian space `V` turns an infinite adelic vector `z`
-into complex coordinates `V.adeleCoords z`, one for each index and infinite place, with the
-Euclidean norm on all of them together. A rational vector `y` has the archimedean coordinates
-`V.archCoords y` of its diagonal image, and its length `V.vectorLength y` is their norm. The
-coordinates define a rational linear map with dense image and determine the rational vector, so
+The inverse archimedean frame of a framed hermitian space $`V` turns an infinite adelic vector $`z`
+into complex coordinates {forward}`TauCeti.FramedHermitianSpace.adeleCoords` of $`V` at $`z`, one
+for each index and infinite place, with the Euclidean norm on all of them together. A rational
+vector $`y` has the archimedean coordinates $`\operatorname{archCoords}_V(y)` of its diagonal image,
+and its length {forward}`TauCeti.FramedHermitianSpace.vectorLength` of $`V` at $`y` is their norm.
+The coordinates define a rational linear map with dense image and determine the rational vector, so
 the length is a norm on rational vectors and bounds the coordinates at each infinite place, and
 those of bounded combinations of short vectors
-(`TauCeti.FramedHermitianSpace.norm_inv_frame_mulVec_sum_apply_le`).
-When the archimedean frame is the identity, the coordinates of `y` are the images
-`w.embedding (y i)` (`TauCeti.FramedHermitianSpace.archCoords_apply_eq_embedding`).
+({forward}`TauCeti.FramedHermitianSpace.norm_inv_frame_mulVec_sum_apply_le`). When the archimedean
+frame is the identity, the coordinates of $`y` are the images
+{name}`NumberField.InfinitePlace.embedding` of $`w` applied to $`y(i)`
+({forward}`TauCeti.FramedHermitianSpace.archCoords_apply_eq_embedding`).
 
-These are the coordinates in which the first minimum of `V`
-(`TauCeti.FramedHermitianSpace.firstMinimum`) is measured.
+These are the coordinates in which the first minimum of $`V`
+({name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FirstMinimum")}`TauCeti.FramedHermitianSpace.firstMinimum`)
+is measured.
 -/
 
 public noncomputable section
@@ -42,8 +48,8 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ι → ℤˣ}
   (V : FramedHermitianSpace E s)
 
-/-- The coordinates of an infinite adelic vector in the inverse archimedean frame, read in `ℂ`
-at each infinite place, with the Euclidean norm on all coordinates together. -/
+/-- The coordinates of an infinite adelic vector in the inverse archimedean frame, read in
+$`\mathbb{C}` at each infinite place, with the Euclidean norm on all coordinates together. -/
 def adeleCoords (z : ι → InfiniteAdeleRing E) : EuclideanSpace ℂ (ι × InfinitePlace E) :=
   WithLp.toLp 2 fun p ↦ InfinitePlace.Completion.extensionEmbedding p.2
     (((↑V.frame.1⁻¹ : Matrix ι ι (InfiniteAdeleRing E)) *ᵥ z) p.1 p.2)
@@ -74,17 +80,17 @@ theorem archCoords_apply (y : ι → E) (i : ι) (w : InfinitePlace E) :
   (rfl)
 
 /-- If the archimedean component of the frame is the identity, the archimedean coordinates of a
-rational vector are its images under the embeddings `w.embedding`. -/
+rational vector are its images under the embeddings {lean}`w.embedding`. -/
 theorem archCoords_apply_eq_embedding (hV : V.frame.1 = 1) (y : ι → E) (i : ι)
     (w : InfinitePlace E) : V.archCoords y (i, w) = w.embedding (y i) := by
   rw [archCoords_apply, hV, inv_one, Units.val_one, one_mulVec, Function.comp_apply,
     InfiniteAdeleRing.extensionEmbedding_algebraMap_apply]
 
-/-- The archimedean coordinates of a rational vector at a single infinite place `w`. -/
+/-- The archimedean coordinates of a rational vector at a single infinite place {lean}`w`. -/
 def archCoordsAt (w : InfinitePlace E) (y : ι → E) : EuclideanSpace ℂ ι :=
   WithLp.toLp 2 fun i ↦ V.archCoords y (i, w)
 
-/-- A single coordinate of `V.archCoordsAt w y`. -/
+/-- A single coordinate of {lean}`V.archCoordsAt w y`. -/
 @[simp]
 theorem archCoordsAt_apply (w : InfinitePlace E) (y : ι → E) (i : ι) :
     V.archCoordsAt w y i = V.archCoords y (i, w) :=
@@ -193,7 +199,7 @@ theorem archCoordsAt_zero (w : InfinitePlace E) : V.archCoordsAt w 0 = 0 := by
   ext i
   simp [archCoordsAt_apply]
 
-/-- The local archimedean coordinates at an infinite place `w` are additive. -/
+/-- The local archimedean coordinates at an infinite place {lean}`w` are additive. -/
 @[simp]
 theorem archCoordsAt_add (w : InfinitePlace E) (y z : ι → E) :
     V.archCoordsAt w (y + z) = V.archCoordsAt w y + V.archCoordsAt w z := by
@@ -254,7 +260,7 @@ theorem vectorLength_zero : V.vectorLength 0 = 0 := by
 /-- Lengths are nonnegative. -/
 theorem vectorLength_nonneg (y : ι → E) : 0 ≤ V.vectorLength y := norm_nonneg _
 
-/-- In the standard space, every standard basis vector has length `√f`, where `f` is the
+/-- In the standard space, every standard basis vector has length $`\sqrt{f}`, where $`f` is the
 number of infinite places. -/
 @[simp]
 theorem vectorLength_standard_single {κ : Type*} [Fintype κ] [DecidableEq κ] (j : κ) :
@@ -308,9 +314,10 @@ theorem norm_inv_frame_mulVec_apply_le_vectorLength (y : ι → E) (i : ι) (w :
   rw [← hnorm, vectorLength_def, ← archCoords_apply]
   exact PiLp.norm_apply_le (V.archCoords y) (i, w)
 
-/-- The local coordinates of `x_∞⁻¹ ∑ c i • z i` at an infinite place `w`, for vectors `z i`
-(`i ∈ κ`) of length at most `δ` and coefficients `c i ∈ E_∞` whose components at `w` have norm at
-most `R`, have norm at most `|κ| R δ`. -/
+/-- The local coordinates of $`x_{\infty}^{-1} \sum_i c(i) \cdot z(i)` at an infinite place
+{lean}`w`, for vectors $`z(i)` ($`i \in \kappa`) of length at most {lean}`δ` and coefficients
+$`c i \in E_{\infty}` whose components at {lean}`w` have norm at most {lean}`R`, have norm at most
+$`|\kappa| R \delta`. -/
 theorem norm_inv_frame_mulVec_sum_apply_le {κ : Type*} [Fintype κ] {δ R : ℝ} (z : κ → ι → E)
     (c : κ → InfiniteAdeleRing E) (hz : ∀ i, V.vectorLength (z i) ≤ δ) (k : ι)
     (w : InfinitePlace E) (hc : ∀ i, ‖c i w‖ ≤ R) :

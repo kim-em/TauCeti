@@ -10,62 +10,72 @@ public import TauCeti.NumberTheory.NumberField.CMField.SUnits.MinusPart
 public import TauCeti.NumberTheory.RamificationInertia.PrimesAboveOrbits
 public import TauCeti.RepresentationTheory.OfMulAction.CharEigenspace
 import TauCeti.NumberTheory.NumberField.CMField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character components of the S-units of a CM field
 
-Let `L/K` be an extension of number fields with `L` a CM field, `S` a finite set of primes of `K`,
-`U` the `S`-units of `L` and `X` the free abelian group on the primes of `L` above `S`, both
-representations of `G = Aut(L/K)`. Suppose that some `c ∈ G` acts on `L` as its complex
-conjugation, and let `χ : G →* Rˣ` be a linear character with `χ(c) = -1`, with values in a
-`ℚ`-algebra `R`. The `χ`-components of `U` and `X` are the eigensubmodules
+Let $`L/K` be an extension of number fields with $`L` a CM field, $`S` a finite set of primes of
+$`K`, $`U` the $`S`-units of $`L` and $`X` the free abelian group on the primes of $`L` above $`S`,
+both representations of $`G = \operatorname{Aut}(L/K)`. Suppose that some $`c \in G` acts on $`L` as
+its complex conjugation, and let $`\chi`, a monoid homomorphism from $`G` to $`R^\times`, be a
+linear character with $`\chi(c) = -1`, with values in a $`\mathbb{Q}`-algebra $`R`. The
+$`\chi`-components of $`U` and $`X` are the eigensubmodules
 
-`(R ⊗ U)^χ = {u | σ u = χ(σ) u for all σ ∈ G}` and `(R ⊗ X)^χ`,
+$`(R \otimes U)^{\chi} = \{u \mid \sigma u = \chi(\sigma) u \text{ for all } \sigma \in G\}` and
+$`(R \otimes X)^{\chi}`,
 
-`Representation.charEigenspace`. Since `χ(c) = -1`, they lie in the minus parts, the
-`-1`-eigenspaces of `c`, on which the valuation map `o : U → X` becomes an isomorphism after
-tensoring with `R` (`TauCeti.ClassFieldTheory.sUnitsValuationMinusEquiv`).
+{name}`Representation.charEigenspace`. Since $`\chi(c) = -1`, they lie in the minus parts, the
+$`-1`-eigenspaces of $`c`, on which the valuation map $`o : U \to X` becomes an isomorphism after
+tensoring with $`R` ({name}`TauCeti.ClassFieldTheory.sUnitsValuationMinusEquiv`).
 
-The main result is that `R ⊗ o` restricts to an isomorphism of `χ`-components,
+The main result is that $`R \otimes o` restricts to an isomorphism of $`\chi`-components,
 
-`(R ⊗ U)^χ ≃ (R ⊗ X)^χ`.
+$`(R \otimes U)^{\chi} \simeq (R \otimes X)^{\chi}`.
 
-Injectivity is the minus-part argument: the kernel of `R ⊗ o` is fixed by `c`, and a vector fixed
-by `c` on which `c` acts by `-1` vanishes because `2` is invertible. Surjectivity holds because
-`R ⊗ o` is surjective and `|G|` is invertible in `R`, so taking `χ`-components preserves
-surjections (`Representation.IntertwiningMap.charEigenspaceMap_surjective`).
+Injectivity is the minus-part argument: the kernel of $`R \otimes o` is fixed by $`c`, and a vector
+fixed by $`c` on which $`c` acts by $`-1` vanishes because $`2` is invertible. Surjectivity holds
+because $`R \otimes o` is surjective and $`|G|` is invertible in $`R`, so taking $`\chi`-components
+preserves surjections ({name}`Representation.IntertwiningMap.charEigenspaceMap_surjective`).
 
-The rank of `(R ⊗ X)^χ` is computed from the permutation structure of `X`
-(`TauCeti.finrank_charEigenspace_baseChange_ofMulAction`): over a domain it is the number of
-orbits of `G` on the primes of `L` above `S` all of whose stabilizers, the decomposition groups,
-lie in `ker χ`. Hence the `χ`-component of the `S`-units has the same rank. For a Galois extension
-`L/K` the orbits are the primes of `S` (`TauCeti.orbitRelQuotientPrimesAboveEquiv`); for a faithful
-character `χ` the condition is that the decomposition groups be trivial, so the rank is the number
-of primes of `S` that split completely in `L`, those with `[L : K]` primes above them. With `S`
-the primes above `p` and `χ` replaced by `χ⁻¹`, this is the statement `dim U_χ = dim X_χ = r`
-behind Gross's `p`-adic regulator, and the valuation matrix `O = (ord_{𝔓_i}(u_j))` indexed by
-the completely split primes `𝔮_i` and a chosen prime `𝔓_i` above each has unit determinant.
+The rank of $`(R \otimes X)^{\chi}` is computed from the permutation structure of $`X`
+({name}`TauCeti.finrank_charEigenspace_baseChange_ofMulAction`): over a domain it is the number of
+orbits of $`G` on the primes of $`L` above $`S` all of whose stabilizers, the decomposition groups,
+lie in $`\ker \chi`. Hence the $`\chi`-component of the $`S`-units has the same rank. For a Galois
+extension $`L/K` the orbits are the primes of $`S`
+({name}`TauCeti.orbitRelQuotientPrimesAboveEquiv`); for a faithful character $`\chi` the condition
+is that the decomposition groups be trivial, so the rank is the number of primes of $`S` that split
+completely in $`L`, those with $`[L : K]` primes above them. With $`S` the primes above $`p` and
+$`\chi` replaced by $`\chi^{-1}`, this is the statement $`\dim U_{\chi} = \dim X_{\chi} = r` behind
+Gross's $`p`-adic regulator, and the valuation matrix
+$`O = (\operatorname{ord}_{\mathfrak{P}_i}(u_j))` indexed by the completely split primes
+$`\mathfrak{q}_i` and a chosen prime $`\mathfrak{P}_i` above each has unit determinant.
 
 ## Main definitions and results
 
-* `TauCeti.ClassFieldTheory.sUnitsValuationCharEquiv`: the isomorphism `(R ⊗ U)^χ ≃ (R ⊗ X)^χ`
-  induced by `R ⊗ o`, for a character with `χ(c) = -1`.
-* `TauCeti.ClassFieldTheory.finrank_charEigenspace_sUnits`: over a domain, `(R ⊗ U)^χ` has rank the
-  number of orbits of primes above `S` whose decomposition groups lie in `ker χ`.
-* `TauCeti.ClassFieldTheory.isUnit_det_coeff_sUnitsValuation`: the valuation matrix of a basis of
-  `(R ⊗ U)^χ`, at one chosen prime in each of those orbits, has unit determinant.
-* `TauCeti.ClassFieldTheory.finrank_charEigenspace_sUnits_eq_card`: for a Galois extension and a
-  faithful `χ` over a domain, `(R ⊗ U)^χ` has rank the number of primes of `S` that split
-  completely in `L`.
-* `TauCeti.ClassFieldTheory.isUnit_det_coeff_sUnitsValuation_of_injective`: the valuation matrix of
-  a basis of `(R ⊗ U)^χ`, indexed by those primes and evaluated at a chosen prime of `L` above each,
-  has unit determinant.
+* {forward}`TauCeti.ClassFieldTheory.sUnitsValuationCharEquiv`: the isomorphism
+  $`(R \otimes U)^{\chi} \simeq (R \otimes X)^{\chi}` induced by $`R \otimes o`, for a character
+  with $`\chi(c) = -1`.
+* {forward}`TauCeti.ClassFieldTheory.finrank_charEigenspace_sUnits`: over a domain,
+  $`(R \otimes U)^{\chi}` has rank the number of orbits of primes above $`S` whose decomposition
+  groups lie in $`\ker \chi`.
+* {forward}`TauCeti.ClassFieldTheory.isUnit_det_coeff_sUnitsValuation`: the valuation matrix of a
+  basis of $`(R \otimes U)^{\chi}`, at one chosen prime in each of those orbits, has unit
+  determinant.
+* {forward}`TauCeti.ClassFieldTheory.finrank_charEigenspace_sUnits_eq_card`: for a Galois extension
+  and a faithful $`\chi` over a domain, $`(R \otimes U)^{\chi}` has rank the number of primes of
+  $`S` that split completely in $`L`.
+* {forward}`TauCeti.ClassFieldTheory.isUnit_det_coeff_sUnitsValuation_of_injective`: the valuation
+  matrix of a basis of $`(R \otimes U)^{\chi}`, indexed by those primes and evaluated at a chosen
+  prime of $`L` above each, has unit determinant.
 
 ## References
 
-* S. Dasgupta, M. Kakde and K. Ventullo, *On the Gross–Stark conjecture*, Ann. of Math. 188
+* S. Dasgupta, M. Kakde and K. Ventullo, _On the Gross–Stark conjecture_, Ann. of Math. 188
   (2018), 833–870, §1, (5)–(6).
-* B. H. Gross, *p-adic L-series at s = 0*, J. Fac. Sci. Univ. Tokyo Sect. IA Math. 28 (1981),
+* B. H. Gross, _p-adic L-series at s = 0_, J. Fac. Sci. Univ. Tokyo Sect. IA Math. 28 (1981),
   979–994, §1.
 -/
 
@@ -82,12 +92,14 @@ variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 
 variable (R : Type*) [CommRing R] [Algebra ℚ R] [IsCMField L] {c : L ≃ₐ[K] L}
 
-/-- **The valuation isomorphism on `χ`-components.** Let `L` be a CM field, `c ∈ Aut(L/K)` its
-complex conjugation and `χ : Aut(L/K) →* Rˣ` a linear character with `χ(c) = -1`, with values in
-a `ℚ`-algebra `R`. Then the valuation of `S`-units, tensored with `R`, restricts to an isomorphism
-from the `χ`-component of `R ⊗ U` onto the `χ`-component of the free `R`-module `R ⊗ X` on the
-primes of `L` above `S`. It is the restriction of the `Aut(L/K)`-equivariant map `R ⊗ o`
-(`TauCeti.ClassFieldTheory.coe_sUnitsValuationCharEquiv_apply`). -/
+/-- *The valuation isomorphism on {lean}`χ`-components.* Let {lean}`L` be a CM field,
+$`c \in \operatorname{Aut}(L/K)` its complex conjugation and $`\chi`, a monoid homomorphism from
+$`\operatorname{Aut}(L/K)` to $`R^\times`, a linear character with $`\chi(c) = -1`, with values in a
+$`\mathbb{Q}`-algebra {lean}`R`. Then the valuation of {lean}`S`-units, tensored with {lean}`R`,
+restricts to an isomorphism from the {lean}`χ`-component of $`R \otimes U` onto the
+{lean}`χ`-component of the free {lean}`R`-module $`R \otimes X` on the primes of {lean}`L` above
+{lean}`S`. It is the restriction of the $`\operatorname{Aut}(L/K)`-equivariant map $`R \otimes o`
+({forward}`TauCeti.ClassFieldTheory.coe_sUnitsValuationCharEquiv_apply`). -/
 def sUnitsValuationCharEquiv (hc : ∀ x, c x = IsCMField.complexConj L x)
     (χ : (L ≃ₐ[K] L) →* Rˣ) (hχ : χ c = -1) :
     ((sUnitsRep (K := K) L ↑S).ρ.baseChange R).charEigenspace χ ≃ₗ[R]
@@ -112,7 +124,7 @@ def sUnitsValuationCharEquiv (hc : ∀ x, c x = IsCMField.complexConj L x)
       rw [IntertwiningMap.coe_baseChange]
       exact baseChange_sUnitsValuation_surjective S R⟩
 
-/-- The isomorphism of `χ`-components is the restriction of the rationalized valuation map. -/
+/-- The isomorphism of {lean}`χ`-components is the restriction of the rationalized valuation map. -/
 @[simp]
 theorem coe_sUnitsValuationCharEquiv_apply (hc : ∀ x, c x = IsCMField.complexConj L x)
     (χ : (L ≃ₐ[K] L) →* Rˣ) (hχ : χ c = -1)
@@ -124,11 +136,13 @@ theorem coe_sUnitsValuationCharEquiv_apply (hc : ∀ x, c x = IsCMField.complexC
   rw [← IntertwiningMap.coe_baseChange]
   exact IntertwiningMap.coe_charEigenspaceMap_apply χ _ u
 
-/-- **The rank of a `χ`-component of the `S`-units.** Let `L` be a CM field, `c ∈ Aut(L/K)` its
-complex conjugation and `χ : Aut(L/K) →* Rˣ` a linear character with `χ(c) = -1`, with values in
-a `ℚ`-algebra `R` which is a domain. Then the `χ`-component of `R ⊗ U` has rank the number of
-orbits of `Aut(L/K)` on the primes of `L` above `S` all of whose stabilizers lie in `ker χ`, the
-rank of the `χ`-component of `R ⊗ X`. -/
+/-- *The rank of a {lean}`χ`-component of the {lean}`S`-units.* Let {lean}`L` be a CM field,
+$`c \in \operatorname{Aut}(L/K)` its complex conjugation and $`\chi`, a monoid homomorphism from
+$`\operatorname{Aut}(L/K)` to $`R^\times`, a linear character with $`\chi(c) = -1`, with values in a
+$`\mathbb{Q}`-algebra {lean}`R` which is a domain. Then the {lean}`χ`-component of $`R \otimes U`
+has rank the number of orbits of $`\operatorname{Aut}(L/K)` on the primes of {lean}`L` above
+{lean}`S` all of whose stabilizers lie in $`\ker \chi`, the rank of the {lean}`χ`-component of
+$`R \otimes X`. -/
 theorem finrank_charEigenspace_sUnits [IsDomain R] (hc : ∀ x, c x = IsCMField.complexConj L x)
     (χ : (L ≃ₐ[K] L) →* Rˣ) (hχ : χ c = -1) :
     Module.finrank R (((sUnitsRep (K := K) L ↑S).ρ.baseChange R).charEigenspace χ) =
@@ -137,13 +151,15 @@ theorem finrank_charEigenspace_sUnits [IsDomain R] (hc : ∀ x, c x = IsCMField.
   rw [(sUnitsValuationCharEquiv S R hc χ hχ).finrank_eq,
     TauCeti.finrank_charEigenspace_baseChange_ofMulAction]
 
-/-- **The valuation matrix of a basis of a `χ`-component is invertible.** Let `L` be a CM field,
-`c ∈ Aut(L/K)` its complex conjugation and `χ : Aut(L/K) →* Rˣ` a linear character with
-`χ(c) = -1`, with values in a `ℚ`-algebra `R` without zero divisors. Index by the orbits `ω` of
-primes of `L` above `S` all of whose stabilizers lie in `ker χ`, choose a prime `𝔓 ω` in each such
-orbit, and let `b` be a basis of the `χ`-component of `R ⊗ U` with the same index. Then the matrix
-whose `(ω, j)` entry is the `𝔓 ω`-coordinate of the valuation vector `(R ⊗ o)(b j)`, the matrix
-`O = (ord_{𝔓_i}(u_j))` of Gross's regulator, has unit determinant. -/
+/-- *The valuation matrix of a basis of a {lean}`χ`-component is invertible.* Let {lean}`L` be a CM
+field, $`c \in \operatorname{Aut}(L/K)` its complex conjugation and $`\chi`, a monoid homomorphism
+from $`\operatorname{Aut}(L/K)` to $`R^\times`, a linear character with $`\chi(c) = -1`, with values
+in a $`\mathbb{Q}`-algebra {lean}`R` without zero divisors. Index by the orbits $`\omega` of primes
+of {lean}`L` above {lean}`S` all of whose stabilizers lie in $`\ker \chi`, choose a prime
+$`\mathfrak{P} \omega` in each such orbit, and let {lean}`b` be a basis of the {lean}`χ`-component
+of $`R \otimes U` with the same index. Then the matrix whose $`(\omega, j)` entry is the
+$`\mathfrak{P} \omega`-coordinate of the valuation vector $`(R \otimes o)(b j)`, the matrix
+$`O = (\operatorname{ord}_{\mathfrak{P}_i}(u_j))` of Gross's regulator, has unit determinant. -/
 theorem isUnit_det_coeff_sUnitsValuation [NoZeroDivisors R]
     (hc : ∀ x, c x = IsCMField.complexConj L x) (χ : (L ≃ₐ[K] L) →* Rˣ) (hχ : χ c = -1)
     [Fintype (charTrivialOrbits (primesAbove (𝓞 K) (𝓞 L) ↑S) χ)]
@@ -184,11 +200,12 @@ section Galois
 
 variable [IsGalois K L]
 
-/-- **The rank of a `χ`-component of the `S`-units is the number of completely split primes.**
-Let `L/K` be a Galois extension with `L` a CM field, `c ∈ Gal(L/K)` its complex conjugation and
-`χ : Gal(L/K) →* Rˣ` a faithful character, with values in a `ℚ`-algebra `R` which is a domain
-(so that `χ(c) = -1`). Then the `χ`-component of `R ⊗ U` has rank the number of primes of `S` that
-split completely in `L`. -/
+/-- *The rank of a {lean}`χ`-component of the {lean}`S`-units is the number of completely split
+primes.* Let $`L/K` be a Galois extension with {lean}`L` a CM field,
+$`c \in \operatorname{Gal}(L/K)` its complex conjugation and {lean}`χ : Gal(L/K) →* Rˣ` a faithful
+character, with values in a $`\mathbb{Q}`-algebra {lean}`R` which is a domain (so that
+$`\chi(c) = -1`). Then the {lean}`χ`-component of $`R \otimes U` has rank the number of primes of
+{lean}`S` that split completely in {lean}`L`. -/
 theorem finrank_charEigenspace_sUnits_eq_card [IsDomain R]
     (hc : ∀ x, c x = IsCMField.complexConj L x) (χ : (L ≃ₐ[K] L) →* Rˣ)
     (hχi : Function.Injective χ) :
@@ -201,13 +218,15 @@ theorem finrank_charEigenspace_sUnits_eq_card [IsDomain R]
     fun v ↦ (v.asIdeal.primesOver (𝓞 L)).ncard = finrank K L).trans
     (Equiv.subtypeEquivRight fun v ↦ by simp))
 
-/-- **The valuation matrix at the completely split primes is invertible.** Let `L/K` be a Galois
-extension with `L` a CM field, `c ∈ Gal(L/K)` its complex conjugation and `χ : Gal(L/K) →* Rˣ` a
-faithful character, with values in a `ℚ`-algebra `R` without zero divisors (so that
-`χ(c) = -1`). Index by the primes `v ∈ S` that split completely in `L`, choose a prime `𝔓 v` of `L`
-above each, and let `b` be a basis of the `χ`-component of `R ⊗ U` with the same index. Then the
-matrix whose `(v, j)` entry is the `𝔓 v`-coordinate of the valuation vector `(R ⊗ o)(b j)`, the
-matrix `O = (ord_{𝔓_i}(u_j))` of Gross's regulator, has unit determinant. -/
+/-- *The valuation matrix at the completely split primes is invertible.* Let $`L/K` be a Galois
+extension with {lean}`L` a CM field, $`c \in \operatorname{Gal}(L/K)` its complex conjugation and
+{lean}`χ : Gal(L/K) →* Rˣ` a faithful character, with values in a $`\mathbb{Q}`-algebra {lean}`R`
+without zero divisors (so that $`\chi(c) = -1`). Index by the primes $`v \in S` that split
+completely in {lean}`L`, choose a prime $`\mathfrak{P} v` of {lean}`L` above each, and let {lean}`b`
+be a basis of the {lean}`χ`-component of $`R \otimes U` with the same index. Then the matrix whose
+$`(v, j)` entry is the $`\mathfrak{P} v`-coordinate of the valuation vector $`(R \otimes o)(b j)`,
+the matrix $`O = (\operatorname{ord}_{\mathfrak{P}_i}(u_j))` of Gross's regulator, has unit
+determinant. -/
 theorem isUnit_det_coeff_sUnitsValuation_of_injective [NoZeroDivisors R]
     (hc : ∀ x, c x = IsCMField.complexConj L x) (χ : (L ≃ₐ[K] L) →* Rˣ)
     (hχi : Function.Injective χ)

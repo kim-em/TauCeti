@@ -8,14 +8,17 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ResidueLevel.Basic
 import TauCeti.Algebra.Group.Subgroup.Pi
 
+set_option doc.verso true
+
 /-!
 # Cyclic enlargements of adelic residue levels
 
 Adjoining an integral scaling that already satisfies the residue conditions at every other index
 leaves those conditions unchanged. In particular, one can relax a level-prime condition without
 relaxing any of the auxiliary conditions used to ensure trivial class stabilizers. This is the
-cyclic enlargement in `New.Data.finrank_ker_one_sub_scalingGenerator_le`, in
-[`New/UpperBound/Size/ShortColumns.lean` of lsernau/grh-lean at `72fead1`][short-proof].
+cyclic enlargement in the source's auxiliary lemma bounding the rank of the kernel of one minus the
+scaling generator, in [the file New/UpperBound/Size/ShortColumns.lean of lsernau/grh-lean at
+commit 72fead1][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
 -/
@@ -28,10 +31,10 @@ namespace TauCeti
 
 open integralAdelicUnitaryGroup
 
-/-- Adjoining an integral translation `z` to a residue level enlarges only the condition at
-index `i`, if the reduction of `z` at `w i` normalizes `H i` and its reduction at `w j` belongs to
-`H j` for every index `j ≠ i`. No surjectivity or finiteness of the simultaneous reduction
-is required. -/
+/-- Adjoining an integral translation {lean}`z` to a residue level enlarges only the condition at
+index {lean}`i`, if the reduction of {lean}`z` at {lean}`w i` normalizes {lean}`H i` and its
+reduction at $`w(j)` belongs to $`H(j)` for every index $`j \ne i`. No surjectivity or finiteness of
+the simultaneous reduction is required. -/
 theorem residueLevel_sup_zpowers_single {E ι σ : Type*} [Field E] [NumberField E] [IsCMField E]
     [Fintype ι] [DecidableEq ι] [DecidableEq σ] {w : σ → HeightOneSpectrum (𝓞 E)}
     (H : ∀ j, Subgroup (GL ι (ResidueField ((w j).adicCompletionIntegers E))))

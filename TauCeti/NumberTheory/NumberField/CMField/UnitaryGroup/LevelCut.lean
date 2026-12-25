@@ -8,28 +8,33 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Support
 public import TauCeti.RepresentationTheory.Smooth.CompactSupport.ConvIndicator
 public import Mathlib.Topology.Algebra.Group.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting a level at one finite place
 
-For a compact open subgroup `K` of the finite adelic unitary group and an open local
-subgroup `J` at `w`, impose the additional condition `g_w ∈ J` by intersecting `K` with the
-preimage of `J`. Removing the components on a conjugation-stable set `S` containing `w`
+For a compact open subgroup $`K` of the finite adelic unitary group and an open local
+subgroup $`J` at $`w`, impose the additional condition $`g_w \in J` by intersecting $`K` with the
+preimage of $`J`. Removing the components on a conjugation-stable set $`S` containing $`w`
 then changes the test function at this cut level into the original test function restricted
-to `g_w ∈ J`, provided the removed components of its support belong to `K`.
+to $`g_w \in J`, provided the removed components of its support belong to $`K`.
 
-The removal uses the existing `cut` along `Sᶜ`; the usual application takes
-`S = {w, conjPlace w}`. No injectivity on group-algebra supports is required, so coincident
-images of distinct supported elements are combined correctly. This identity is used to
-compare traces after imposing an auxiliary local level.
+The removal uses the existing {forward_lean (ns := TauCeti.finiteAdelicUnitaryGroup)}`cut` along
+$`S^c`; the usual application takes $`S = \{w, \operatorname{conjPlace}(w)\}`. No injectivity on
+group-algebra supports is required, so coincident images of distinct supported elements are combined
+correctly. This identity is used to compare traces after imposing an auxiliary local level.
 
 ## Attribution
 
-The statement follows `New.convIndicator_mapDomain_offPlace` in
-`grh/src/Lib/Adelic/TraceFormula/OffPlace.lean` of [ShortProof], grh-lean
+The statement follows the source's off-place convolution-indicator lemma in
+[grh/src/Lib/Adelic/TraceFormula/OffPlace.lean][OffPlace] of \[ShortProof\], grh-lean
 (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0). The proofs use the existing adelic
 cut homomorphisms and the abstract convolution-indicator identity.
+
+[OffPlace]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/OffPlace.lean
 -/
 
 public section
@@ -46,11 +51,12 @@ namespace TauCeti.finiteAdelicUnitaryGroup
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Removing a place cuts the test function at the auxiliary level.** Remove the components
-on a conjugation-stable set `S` containing `w` from every group element occurring in `a`.
-If these removed components lie in `K`, the test function at `K ∩ proj_w⁻¹(J)` is the
-test function at `K` restricted to `g_w ∈ J`. One may take `S = {w, conjPlace w}`,
-also when `w` is fixed by conjugation. -/
+/-- *Removing a place cuts the test function at the auxiliary level.* Remove the components on a
+conjugation-stable set {lean}`S` containing {lean}`w` from every group element occurring in
+{lean}`a`. If these removed components lie in {lean}`K`, the test function at
+$`K \cap \operatorname{proj}_w^{-1}(J)` is the test function at {lean}`K` restricted to
+$`g_w \in J`. One may take {lean}`S = {w, conjPlace w}`, also when {lean}`w` is fixed by
+conjugation. -/
 theorem convIndicator_mapDomain_cut_compl {R : Type*} [Semiring R]
     (K : OpenSubgroup (finiteAdelicUnitaryGroup E ι))
     (hK : IsCompact (K : Set (finiteAdelicUnitaryGroup E ι)))

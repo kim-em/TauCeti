@@ -16,48 +16,55 @@ import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.AdjoinRoot
 import TauCeti.NumberTheory.NumberField.CMType.AdjoinRoot
 import TauCeti.NumberTheory.NumberField.CMField.SignPrescription
 import TauCeti.Data.SignType.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the signs of an elliptic similitude by a finite adelic frame
 
-Let `E` be a CM field with a CM type `Φ` and `P` a polynomial over `E`. Number the complex roots
-of `P` under each embedding `Φ_w` of `Φ` (`Polynomial.rootEnumeration`). For signs `η w i` at the
-numbered roots with product `1`, there is one polynomial `g` over `𝔸_f` such that for every matrix
-`y` with characteristic polynomial `P`, the frame `U = g(y)` lies in `GL_n(𝔸_f)`, for all `ν`,
-`ε`, `F` and `x` the pair `(y, x)` has type `(ε * η, ν, F)` exactly when `(y, U x)` has type
-`(ε, ν, F)` (`Matrix.HasSignType`), and `U` commutes with every finite adelic matrix commuting with
-the diagonal image of `y` (`Matrix.exists_hasSignType_mul_iff_hasSignType_mul_and_commute`).
-Choosing `g` from `P` alone makes the frames of conjugate matrices compatible.
+Let $`E` be a CM field with a CM type $`\Phi` and $`P` a polynomial over $`E`. Number the complex
+roots of $`P` under each embedding $`\Phi_w` of $`\Phi` ({name}`Polynomial.rootEnumeration`). For
+signs $`\eta w i` at the numbered roots with product $`1`, there is one polynomial $`g` over
+$`\mathbb{A}_f` such that for every matrix $`y` with characteristic polynomial $`P`, the frame
+$`U = g(y)` lies in $`\operatorname{GL}_n(\mathbb{A}_f)`, for all $`\nu`, $`\varepsilon`, $`F` and
+$`x` the pair $`(y, x)` has type $`(\varepsilon \cdot \eta, \nu, F)` exactly when $`(y, U x)` has
+type $`(\varepsilon, \nu, F)` ({name}`Matrix.HasSignType`), and $`U` commutes with every finite
+adelic matrix commuting with the diagonal image of $`y`
+({forward}`Matrix.exists_hasSignType_mul_iff_hasSignType_mul_and_commute`). Choosing $`g` from $`P`
+alone makes the frames of conjugate matrices compatible.
 
-If no matrix with characteristic polynomial `P` is an elliptic similitude, `g = 1` suffices.
-Otherwise `P` is irreducible and its complex roots satisfy `conj r * r = ν`, so the field
-`L = E[X]/(P)` is CM (`NumberField.IsCMField.of_aeval_eq_zero_of_forall_star_mul_self_eq`), and `g`
-is produced by class field theory in `L`.
-The embeddings of `L` over `Φ_w` send `X` to the numbered roots, and they lie over distinct
-infinite places of `L`; so the signs `η` are signs at infinite places of `L`, of product `1`. Sign
-prescription in `L`
-(`TauCeti.NumberField.IsCMField.exists_sign_eq_and_algebraMap_mul_mul_star_eq_one`) gives
-`a ∈ L^×` with these signs and a finite idele `z` of `L` with `a * z * conj z = 1`. A
-polynomial `δ` over `E` represents `a`, a polynomial `c` over `E` represents `conj X`,
-and, through the presentation of the finite adeles of `L` as `𝔸_f[X]/(P)`
-(`AdjoinRoot.aeval_finiteAdele_eq_zero_iff`, `AdjoinRoot.aeval_finiteAdele_map_star_comp`), a
-polynomial `g` over `𝔸_f` represents `z⁻¹`. These satisfy the hypotheses of the change of signs
-`Matrix.hasSignType_mul_iff_hasSignType_mul` (`Polynomial.exists_sign_mul_eval_pos_and_dvd`).
+If no matrix with characteristic polynomial $`P` is an elliptic similitude, $`g = 1` suffices.
+Otherwise $`P` is irreducible and its complex roots satisfy $`\operatorname{conj}(r) \cdot r = \nu`,
+so the field $`L = E[X]/(P)` is CM
+({name}`NumberField.IsCMField.of_aeval_eq_zero_of_forall_star_mul_self_eq`), and $`g` is produced by
+class field theory in $`L`. The embeddings of $`L` over $`\Phi_w` send $`X` to the numbered roots,
+and they lie over distinct infinite places of $`L`; so the signs $`\eta` are signs at infinite
+places of $`L`, of product $`1`. Sign prescription in $`L`
+({name}`TauCeti.NumberField.IsCMField.exists_sign_eq_and_algebraMap_mul_mul_star_eq_one`) gives
+$`a \in L^\times` with these signs and a finite idele $`z` of $`L` with
+$`a \cdot z \cdot \operatorname{conj}(z) = 1`. A polynomial $`\delta` over $`E` represents $`a`, a
+polynomial $`c` over $`E` represents $`\operatorname{conj}(X)`, and, through the presentation of the
+finite adeles of $`L` as $`\mathbb{A}_f[X]/(P)` ({name}`AdjoinRoot.aeval_finiteAdele_eq_zero_iff`,
+{name}`AdjoinRoot.aeval_finiteAdele_map_star_comp`), a polynomial $`g` over $`\mathbb{A}_f`
+represents $`z^{-1}`. These satisfy the hypotheses of the change of signs
+{name}`Matrix.hasSignType_mul_iff_hasSignType_mul`
+({forward}`Polynomial.exists_sign_mul_eval_pos_and_dvd`).
 
 ## Main results
 
-* `Polynomial.exists_sign_mul_eval_pos_and_dvd`: the polynomials `δ`, `c` and `g`.
-* `Matrix.exists_hasSignType_mul_iff_hasSignType_mul_and_commute`: **change of signs**
-  by a finite adelic frame `g(y)`, with `g` depending only on the characteristic polynomial,
-  commuting with the full finite adelic centralizer of the diagonal image of `y`.
+* {forward}`Polynomial.exists_sign_mul_eval_pos_and_dvd`: the polynomials $`\delta`, $`c` and $`g`.
+* {forward}`Matrix.exists_hasSignType_mul_iff_hasSignType_mul_and_commute`: *change of signs*
+  by a finite adelic frame $`g(y)`, with $`g` depending only on the characteristic polynomial,
+  commuting with the full finite adelic centralizer of the diagonal image of $`y`.
 
 ## Provenance
 
 The statements follow the shorter formal proof of the ShortGRH family, grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`src/Lib/Adelic/TraceFormula/ChangingSigns.lean` (`New.Variety.exists_coprime_sign_dvd_norm_sub`,
-`New.Variety.exists_aeval_hasSignType_mul_iff`), from which the indexing of the signs of `L` by the
-numbered roots is taken.
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), the source file on
+ChangingSigns in the trace formula part of the adelic library (the source's lemma on coprime signs
+dividing a norm difference, the source's change-of-signs theorem for polynomial evaluations), from
+which the indexing of the signs of $`L` by the numbered roots is taken.
 -/
 
 public section
@@ -70,13 +77,14 @@ namespace Polynomial
 variable {n : Type*} [Fintype n]
   {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
-/-- **The polynomials of the change of signs.** Let `P` be an irreducible polynomial over the CM
-field `E` of degree `#n` such that `E[X]/(P)` is CM, `Φ` a CM type and `η w i` signs at the
-numbered complex roots of `P` under the embeddings `Φ_w`, of product `1`. Then there are
-polynomials `δ` and `c` over `E` and `g` over the finite adeles `𝔸_f` of `E` such that
-`η w i * δ^{Φ_w}(r_{w,i}) > 0` at the `i`-th root `r_{w,i}`, `X * c ≡ ν'` modulo `P` for every
-`ν'` with `conj r * r = ν'` at all complex roots `r` of `P`, and `(conj g)(c) * g ≡ δ` modulo `P`
-over `𝔸_f`. -/
+/-- *The polynomials of the change of signs.* Let {lean}`P` be an irreducible polynomial over the CM
+field {lean}`E` of degree {forward_lean}`#n` such that $`E[X]/(P)` is CM, {lean}`Φ` a CM type and
+$`\eta w i` signs at the numbered complex roots of {lean}`P` under the embeddings $`\Phi_w`, of
+product $`1`. Then there are polynomials $`\delta` and $`c` over {lean}`E` and $`g` over the finite
+adeles $`\mathbb{A}_f` of {lean}`E` such that $`\eta(w, i) \cdot \delta^{\Phi_w}(r_{w,i}) > 0` at
+the $`i`-th root $`r_{w,i}`, $`X \cdot c \equiv \nu'` modulo {lean}`P` for every $`\nu'` with
+$`\operatorname{conj}(r) \cdot r = \nu'` at all complex roots $`r` of {lean}`P`, and
+$`(\operatorname{conj}(g))(c) \cdot g \equiv \delta` modulo {lean}`P` over $`\mathbb{A}_f`. -/
 theorem exists_sign_mul_eval_pos_and_dvd (P : E[X]) [Fact (Irreducible P)]
     [IsCMField (AdjoinRoot P)] (hdeg : P.natDegree = Fintype.card n) (Φ : TauCeti.CMType E)
     {η : InfinitePlace E → n → SignType} (hη : ∏ w, ∏ i, η w i = 1) :
@@ -140,13 +148,15 @@ namespace Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
   {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
-/-- **Change of signs by a finite adelic frame.** Let `P` be a polynomial over the CM field `E`
-and `η w i` signs at the numbered complex roots of `P` under the embeddings `Φ_w` of a CM type
-`Φ`, of product `1`. Then there is one polynomial `g` over `𝔸_f` such that for every matrix `y`
-with characteristic polynomial `P`, `U = g(y)` lies in `GL_n(𝔸_f)`, for all `ν'`, `ε`, `F` and `x`
-the pair `(y, x)` has type `(ε * η, ν', F)` if and only if `(y, U x)` has type `(ε, ν', F)`, and
-`U` commutes with every finite adelic matrix commuting with the diagonal image of `y`.
-If no matrix with characteristic polynomial `P` is an elliptic similitude, take `g = 1`. -/
+/-- *Change of signs by a finite adelic frame.* Let {lean}`P` be a polynomial over the CM field
+{lean}`E` and $`\eta w i` signs at the numbered complex roots of {lean}`P` under the embeddings
+$`\Phi_w` of a CM type {lean}`Φ`, of product $`1`. Then there is one polynomial $`g` over
+$`\mathbb{A}_f` such that for every matrix $`y` with characteristic polynomial {lean}`P`,
+$`U = g(y)` lies in $`\operatorname{GL}_n(\mathbb{A}_f)`, for all $`\nu'`, $`\varepsilon`, $`F` and
+$`x` the pair $`(y, x)` has type $`(\varepsilon \cdot \eta, \nu', F)` if and only if $`(y, U x)` has
+type $`(\varepsilon, \nu', F)`, and $`U` commutes with every finite adelic matrix commuting with the
+diagonal image of $`y`. If no matrix with characteristic polynomial {lean}`P` is an elliptic
+similitude, take $`g = 1`. -/
 theorem exists_hasSignType_mul_iff_hasSignType_mul_and_commute (P : E[X])
     (Φ : TauCeti.CMType E) {η : InfinitePlace E → n → SignType} (hη : ∏ w, ∏ i, η w i = 1) :
     ∃ g : 𝔸ᶠ[E][X], ∀ y : Matrix n n E, y.charpoly = P → ∃ U : GL n 𝔸ᶠ[E],

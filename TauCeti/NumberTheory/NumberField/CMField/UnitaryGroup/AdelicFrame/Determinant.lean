@@ -11,25 +11,33 @@ import TauCeti.LinearAlgebra.Matrix.Congruence
 import TauCeti.NumberTheory.NumberField.Global.Ideles.CM
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.CM
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Galois.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of an adelic frame
 
-Let `V = (J, x)` be a hermitian space over a CM field `E` with an adelic frame `x`, of signs `s`.
-The determinant of the frame is the idele `d = (det x_∞, det x_f)`, and it has idele norm `1`. Its
-`p`-th power is the Jacobian of the change of variables `X ↦ x X` on adelic `n × p` matrices.
+Let $`V = (J, x)` be a hermitian space over a CM field $`E` with an adelic frame $`x`, of signs
+$`s`. The determinant of the frame is the idele $`d = (\det x_{\infty}, \det x_f)`, and it has idele
+norm $`1`. Its $`p`-th power is the Jacobian of the change of variables $`X \mapsto x X` on adelic
+$`n \times p` matrices.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.ideleNorm_det_frame`: `|det x|_𝔸 = 1`.
+* {forward}`TauCeti.FramedHermitianSpace.ideleNorm_det_frame`: $`|\det x|_{\mathbb{A}} = 1`.
 
 ## References
 
-This is the step `|det x_T|_𝔸 = 1` of the change of variables `x ↦ x_T⁻¹ x` in
-`New.Space.Splitting.symm_homSource_zeroTerm_eq_integral`, in
-`src/Lib/Weil/DualPair/MixedModel.lean` of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean).
+This is the step $`|\det x_T|_{\mathbb{A}} = 1` of the change of variables $`x \mapsto x_T^{-1} x`
+in the source's lemma expressing the symmetrised zero term of the splitting as an integral, in
+[src/Lib/Weil/DualPair/MixedModel.lean][MixedModel] of the community Riemann Hypothesis repository
+(https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean).
+
+[MixedModel]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -43,8 +51,8 @@ namespace TauCeti.FramedHermitianSpace
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintype ι]
   [DecidableEq ι] {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
 
-/-- **The determinant of an adelic frame has idele norm one**: for a hermitian space `(J, x)` with
-an adelic frame, the idele `(det x_∞, det x_f)` has idele norm `1`. -/
+/-- *The determinant of an adelic frame has idele norm one*: for a hermitian space $`(J, x)` with
+an adelic frame, the idele $`(\det x_{\infty}, \det x_f)` has idele norm $`1`. -/
 theorem ideleNorm_det_frame :
     ideleNorm (IdeleGroup.ofInfiniteIdele (𝓞 E) E (GeneralLinearGroup.det V.frame.1) *
       IdeleGroup.ofFiniteIdele (𝓞 E) E (GeneralLinearGroup.det V.frame.2)) = 1 := by

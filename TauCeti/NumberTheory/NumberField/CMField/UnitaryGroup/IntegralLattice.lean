@@ -9,19 +9,24 @@ public import TauCeti.Algebra.Module.ZLattice.Determinant
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.TraceCoordinates
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.Trace
 
+set_option doc.verso true
+
 /-!
 # Integral lattices in unscaled archimedean coordinates
 
-In a definite Hermitian space over a CM field containing `i`, a lattice with integral
+In a definite Hermitian space over a CM field containing $`i`, a lattice with integral
 Hermitian pairings is Euclidean integral in the unscaled archimedean coordinates. The
 half-trace formula is integral because the trace factors through the Gaussian subfield.
 In full rank the resulting Euclidean lattice has covolume at least one, in the ordinary
 Lebesgue measure, without a rescaling of the coordinates.
 
-This is the covolume argument of `New.Filling.exists_isAddFundamentalDomain_columnLattice`
-in `New/Spanning/RemainingTerms/ColumnLattice.lean` of [lsernau/grh-lean][short-proof].
+This is the covolume argument of the source's lemma that the column lattice has an additive
+fundamental domain in [New/Spanning/RemainingTerms/ColumnLattice.lean][ColumnLattice] of
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/ColumnLattice.lean
+
+[ColumnLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/ColumnLattice.lean
 -/
 
 public section
@@ -34,8 +39,8 @@ namespace TauCeti.FramedHermitianSpace
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
   (V : FramedHermitianSpace E (1 : ι → ℤˣ))
 
-/-- If the Hermitian pairing is integral on `L` and the field contains a primitive fourth
-root of unity, the Euclidean image of `L` in the unscaled coordinates is integral. -/
+/-- If the Hermitian pairing is integral on {lean}`L` and the field contains a primitive fourth
+root of unity, the Euclidean image of {lean}`L` in the unscaled coordinates is integral. -/
 theorem isIntegral_map_archCoordsLinearMap {ζ : E} (hζ : IsPrimitiveRoot ζ 4)
     {L : Submodule ℤ (ι → E)}
     (hL : ∀ x ∈ L, ∀ y ∈ L, IsIntegral ℤ (star x ⬝ᵥ V.gram *ᵥ y)) :

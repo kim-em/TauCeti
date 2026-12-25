@@ -9,6 +9,8 @@ import TauCeti.Data.Matrix.Countable
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RationalFramePeriod
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.MatrixQuotient
 
+set_option doc.verso true
+
 /-!
 # Nondegenerate Fourier coefficients as rational frame periods
 
@@ -17,10 +19,10 @@ the resulting Gram fibre. Absolute summability in the original quotient supplies
 on the stabilizer quotient. The frequency need only distinguish the selected Gram fibre
 from its complement.
 
-For the prior formalization see `New.Space.Splitting.centreCoeff_eq_integral_ratStabilizer`
-in lsernau/grh-lean, `grh/src/Lib/Weil/Periods/DescentVanishing.lean` at `72fead1`.
-The unfolding follows Walls (2015), Proposition 2.1.1. The transformation law
-of the theta terms is an input to the calculation.
+For the prior formalization see the source's lemma expressing the centre coefficient as an integral
+over the rational stabilizer in lsernau/grh-lean, the source file on Weil period descent vanishing
+at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). The unfolding follows Walls
+(2015), Proposition 2.1.1. The transformation law of the theta terms is an input to the calculation.
 -/
 
 public section

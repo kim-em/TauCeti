@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Normed.Module.ShortGenerators
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm.Centralizer
 import TauCeti.LinearAlgebra.End.CyclicNorm
 
+set_option doc.verso true
+
 /-!
 # Short generators of ramified algebraic modular forms
 
@@ -18,11 +20,13 @@ difference preserves the pointwise integral conditions and costs at most a facto
 squared seminorm. The integral conditions may depend on the adelic point, as they do for gauges
 measured after acting by the inverse of that point.
 
-This is the passage to short ramified forms in `New.Data.isShort_ramifyingOp` and
-`New.Data.span_isShort_ramifiedSourceForms_eq_top` in the shorter GRH formalization
-([grh-lean, `New/UpperBound/Size/ShortColumns.lean`][short-proof]).
+This is the passage to short ramified forms in [New.Data.isShort\_ramifyingOp][ShortColumns-965]
+and [New.Data.span\_isShort\_ramifiedSourceForms\_eq\_top][ShortColumns-1002] in the shorter GRH
+formalization ([grh-lean, New/UpperBound/Size/ShortColumns.lean][short-proof]).
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
+[ShortColumns-965]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L965
+[ShortColumns-1002]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean#L1002
 -/
 
 public section
@@ -31,12 +35,13 @@ open NumberField Representation LinearMap
 
 namespace TauCeti.FramedHermitianSpace
 
-/-- Suppose the forms of a level are spanned by forms satisfying pointwise integral conditions
-and a squared seminorm bound `B`. For commuting centralizing translations whose `n`th powers
-return to the level and whose character values there are `1`, the simultaneous cyclic norm
-kernels are spanned by forms satisfying the same integral conditions and squared bound
-`4 ^ l.length * B`. The integral condition at `g * z` must imply the condition at `g` for each
-translation `z` in the list. The seminorms on the values do not depend on the adelic point. -/
+/-- Suppose the forms of a level are spanned by forms satisfying pointwise integral conditions and a
+squared seminorm bound {lean}`B`. For commuting centralizing translations whose {lean}`n`th powers
+return to the level and whose character values there are $`1`, the simultaneous cyclic norm kernels
+are spanned by forms satisfying the same integral conditions and squared bound
+{lean}`4 ^ l.length * B`. The integral condition at $`g \cdot z` must imply the condition at $`g`
+for each translation $`z` in the list. The seminorms on the values do not depend on the adelic
+point. -/
 theorem span_short_eq_iInf_ker_centralizer_geom_sum {E : Type*} [Field E] [NumberField E]
     [IsCMField E] {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ι → ℤˣ}
     (V : FramedHermitianSpace E s) {A W : Type*} [CommRing A] [AddCommGroup W] [Module A W]

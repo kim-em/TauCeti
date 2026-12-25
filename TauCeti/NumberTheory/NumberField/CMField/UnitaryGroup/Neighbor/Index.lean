@@ -11,53 +11,60 @@ import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Multiplier
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One neighbour step lowers the index of the standard lattice
 
-Let `E` be a CM field, `L = Ôⁱ` the standard lattice
-(`IsDedekindDomain.FiniteAdeleRing.piIntegralAdeles`) in the finite adeles `𝔸_fⁱ`, and
-`γ ∈ G_f` an element of the finite adelic unitary group
-(`TauCeti.finiteAdelicUnitaryGroup`). The *lattice index* of `γ` is
-`[L : L ∩ γ⁻¹L]`, expressed here as the relative index
-(`TauCeti.finiteAdelicUnitaryGroup.relIndexLattice`) of the preimage of `L` under
-`γ` in `L`.
+Let $`E` be a CM field, $`L = \hat{O}^i` the standard lattice
+({name}`IsDedekindDomain.FiniteAdeleRing.piIntegralAdeles`) in the finite adeles $`\mathbb{A}_f^i`,
+and $`\gamma \in G_f` an element of the finite adelic unitary group
+({name}`TauCeti.finiteAdelicUnitaryGroup`). The _lattice index_ of $`\gamma` is
+$`[L : L \cap \gamma^{-1}L]`, expressed here as the relative index
+({forward}`TauCeti.finiteAdelicUnitaryGroup.relIndexLattice`) of the preimage of $`L` under
+$`\gamma` in $`L`.
 
-The main result is the neighbour index-drop inequality: if `z ∈ L`, if `γ z` is
-a neighbour vector at a finite place `w`, and if `ρ ∈ G_f` maps the neighbour of
-`γ z` into `L` (`TauCeti.finiteAdelicUnitaryGroup.MapsNeighbor`), then one
-neighbour step divides the index by at least the norm `q_w` of the place:
-`q_w · [L : L ∩ (ργ)⁻¹L] ≤ [L : L ∩ γ⁻¹L]`
-(`TauCeti.finiteAdelicUnitaryGroup.absNorm_mul_relIndexLattice_le`). The proof
-counts cosets: the `q_w` multiples of `z` by representatives of the residue
-field `k_w` at `w` lie in `L ∩ (ργ)⁻¹L` and are pairwise distinct modulo
-`L ∩ γ⁻¹L`. The neighbour step itself is the one of Kneser's neighbour method, as
+The main result is the neighbour index-drop inequality: if $`z \in L`, if $`\gamma z` is
+a neighbour vector at a finite place $`w`, and if $`\rho \in G_f` maps the neighbour of
+$`\gamma z` into $`L` ({name}`TauCeti.finiteAdelicUnitaryGroup.MapsNeighbor`), then one
+neighbour step divides the index by at least the norm $`q_w` of the place:
+$`q_w \cdot [L : L \cap (\rho\gamma)^{-1}L] \le [L : L \cap \gamma^{-1}L]`
+({forward}`TauCeti.finiteAdelicUnitaryGroup.absNorm_mul_relIndexLattice_le`). The proof
+counts cosets: the $`q_w` multiples of $`z` by representatives of the residue
+field $`k_w` at $`w` lie in $`L \cap (\rho\gamma)^{-1}L` and are pairwise distinct modulo
+$`L \cap \gamma^{-1}L`. The neighbour step itself is the one of Kneser's neighbour method, as
 presented by Greenberg and Voight.
 
 ## References
 
-* M. Kneser, *Klassenzahlen definiter quadratischer Formen*, Arch. Math. 8 (1957), 241–250.
-* M. Greenberg, J. Voight, *Lattice methods for algebraic modular forms on classical groups*, in
-  *Computations with Modular Forms*, Contrib. Math. Comput. Sci. 6, Springer (2014), 147–179, §5.
+* M. Kneser, _Klassenzahlen definiter quadratischer Formen_, Arch. Math. 8 (1957), 241–250.
+* M. Greenberg, J. Voight, _Lattice methods for algebraic modular forms on classical groups_, in
+  _Computations with Modular Forms_, Contrib. Math. Comput. Sci. 6, Springer (2014), 147–179, §5.
 
 ## Attribution
 
-Adapted from `New.SiegelWeil.q_mul_norm_finMultiplier_mul_sq_le` in
-`src/Lib/SiegelWeil/NeighbourLattices.lean` of [ShortProof]
+Adapted from the source's neighbour index-drop lemma in
+[src/Lib/SiegelWeil/NeighbourLattices.lean][NeighbourLattices] of \[ShortProof\]
 (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
 Anthropic, PBC): the coset-counting argument, the use of residue-field
 representatives and the tower law for relative indices follow that proof, with
-`|Δ_f(g)|²` replaced throughout by the relative index
-`[L : L ∩ g⁻¹L]`.
+$`|\Delta_f(g)|^2` replaced throughout by the relative index
+$`[L : L \cap g^{-1}L]`.
 
-The lattice index's value `1` at integral points and its invariance under
+The lattice index's value $`1` at integral points and its invariance under
 multiplication by integral points on either side are the index forms of the
 invariance of the multiplier under the standard level in ShortProof's
-`New.SiegelWeil.finMultiplier_mul_mul_of_mem_stdLevel` and of the value at
-integral points in `New.SiegelWeil.vacuumCoeff_eq_one_of_mem`, from
-`src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean` of the same
+the source's lemma on invariance of the multiplier under the standard level and of the value at
+integral points in the source's lemma on the vacuum coefficient at integral points, from
+[src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean][VacuumCoefficients] of the same
 source.
+
+[NeighbourLattices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/NeighbourLattices.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[VacuumCoefficients]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean
 -/
 
 public section
@@ -70,17 +77,17 @@ namespace TauCeti.finiteAdelicUnitaryGroup
 
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
 
-/-- The **lattice index** `[L : L ∩ g⁻¹L]` of an element `g` of the finite adelic
-unitary group, where `L = Ôⁱ` is the standard lattice
-(`IsDedekindDomain.FiniteAdeleRing.piIntegralAdeles`): the relative index in `L` of
-the preimage of `L` under the action of `g`. -/
+/-- The *lattice index* $`[L : L \cap g^{-1}L]` of an element {lean}`g` of the finite adelic
+unitary group, where $`L = \hat{O}^i` is the standard lattice
+({name}`IsDedekindDomain.FiniteAdeleRing.piIntegralAdeles`): the relative index in $`L` of
+the preimage of $`L` under the action of {lean}`g`. -/
 def relIndexLattice (g : finiteAdelicUnitaryGroup E ι) : ℕ :=
   ((FiniteAdeleRing.piIntegralAdeles (𝓞 E) E ι).comap
     (((g : GL ι 𝔸ᶠ[E]) : Matrix ι ι 𝔸ᶠ[E]).mulVecLin.toAddMonoidHom)).relIndex
     (FiniteAdeleRing.piIntegralAdeles (𝓞 E) E ι)
 
-/-- The lattice index of `g` is the relative index in `L` of the preimage of
-`L` under `g`. -/
+/-- The lattice index of {lean}`g` is the relative index in $`L` of the preimage of
+$`L` under {lean}`g`. -/
 theorem relIndexLattice_def (g : finiteAdelicUnitaryGroup E ι) :
     relIndexLattice g =
       ((FiniteAdeleRing.piIntegralAdeles (𝓞 E) E ι).comap
@@ -88,8 +95,8 @@ theorem relIndexLattice_def (g : finiteAdelicUnitaryGroup E ι) :
         (FiniteAdeleRing.piIntegralAdeles (𝓞 E) E ι) := by
   rfl
 
-/-- `x` lies in the preimage of the standard lattice `L = Ôⁱ` under the matrix of `g` if and
-only if `g • x ∈ L`. -/
+/-- {lean}`x` lies in the preimage of the standard lattice $`L = \hat{O}^i` under the matrix of
+{lean}`g` if and only if $`g \cdot x \in L`. -/
 theorem mem_comap_piIntegralAdeles_iff (g : finiteAdelicUnitaryGroup E ι) (x : ι → 𝔸ᶠ[E]) :
     x ∈ (FiniteAdeleRing.piIntegralAdeles (𝓞 E) E ι).comap
         (((g : GL ι 𝔸ᶠ[E]) : Matrix ι ι 𝔸ᶠ[E]).mulVecLin.toAddMonoidHom) ↔
@@ -97,9 +104,9 @@ theorem mem_comap_piIntegralAdeles_iff (g : finiteAdelicUnitaryGroup E ι) (x : 
   rw [AddSubgroup.mem_comap, LinearMap.toAddMonoidHom_coe, mulVecLin_apply, Subgroup.smul_def,
     Units.smul_def, smul_eq_mulVec]
 
-/-- The lattice index of `g` is `1` exactly when `g` lies in the integral
-subgroup `K₀` (`TauCeti.integralAdelicUnitaryGroup`), that is, when `g` has
-integral entries, equivalently when `g` maps `L` into itself. -/
+/-- The lattice index of {lean}`g` is $`1` exactly when {lean}`g` lies in the integral
+subgroup $`K_0` ({name}`TauCeti.integralAdelicUnitaryGroup`), that is, when {lean}`g` has
+integral entries, equivalently when {lean}`g` maps $`L` into itself. -/
 theorem relIndexLattice_eq_one_iff {g : finiteAdelicUnitaryGroup E ι} :
     relIndexLattice g = 1 ↔ g ∈ integralAdelicUnitaryGroup E ι := by
   rw [relIndexLattice_def, AddSubgroup.relIndex_eq_one]
@@ -118,12 +125,12 @@ theorem relIndexLattice_eq_one_iff {g : finiteAdelicUnitaryGroup E ι} :
       (mem_integralAdelicUnitaryGroup_iff_mem_range_integralGL.1 hg)).2
       (FiniteAdeleRing.mem_piIntegralAdeles.1 ha)
 
-/-- The lattice index of the identity is `1`: the identity lies in `K₀`. -/
+/-- The lattice index of the identity is $`1`: the identity lies in $`K_0`. -/
 @[simp]
 theorem relIndexLattice_one : relIndexLattice (1 : finiteAdelicUnitaryGroup E ι) = 1 :=
   relIndexLattice_eq_one_iff.2 (one_mem _)
 
-/-- The lattice index is invariant under left multiplication by `K₀`. -/
+/-- The lattice index is invariant under left multiplication by $`K_0`. -/
 theorem relIndexLattice_mul_left_of_mem {k : finiteAdelicUnitaryGroup E ι}
     (hk : k ∈ integralAdelicUnitaryGroup E ι) (g : finiteAdelicUnitaryGroup E ι) :
     relIndexLattice (k * g) = relIndexLattice g := by
@@ -135,7 +142,7 @@ theorem relIndexLattice_mul_left_of_mem {k : finiteAdelicUnitaryGroup E ι}
   exact SetLike.ext_iff.1 (FiniteAdeleRing.comap_piIntegralAdeles_eq_of_mem_range_integralGL
       (mem_integralAdelicUnitaryGroup_iff_mem_range_integralGL.1 hk)) _
 
-/-- The lattice index is invariant under right multiplication by `K₀`. -/
+/-- The lattice index is invariant under right multiplication by $`K_0`. -/
 theorem relIndexLattice_mul_right_of_mem {k : finiteAdelicUnitaryGroup E ι}
     (hk : k ∈ integralAdelicUnitaryGroup E ι) (g : finiteAdelicUnitaryGroup E ι) :
     relIndexLattice (g * k) = relIndexLattice g := by
@@ -155,7 +162,8 @@ theorem relIndexLattice_mul_right_of_mem {k : finiteAdelicUnitaryGroup E ι}
     simp [f, Matrix.mulVec_mulVec]
   rw [relIndexLattice_def, relIndexLattice_def, hcomap, AddSubgroup.relIndex_comap, hmap]
 
-/-- The lattice index is multiplicative for `x` supported on `S` and `y` supported on `Sᶜ`. -/
+/-- The lattice index is multiplicative for {lean}`x` supported on {lean}`S` and {lean}`y` supported
+on $`S^c`. -/
 theorem relIndexLattice_mul_of_mem_supportedOn_compl {S : Set (HeightOneSpectrum (𝓞 E))}
     {x y : finiteAdelicUnitaryGroup E ι} (hx : x ∈ supportedOn E ι S)
     (hy : y ∈ supportedOn E ι Sᶜ) :
@@ -168,10 +176,10 @@ theorem relIndexLattice_mul_of_mem_supportedOn_compl {S : Set (HeightOneSpectrum
 
 /-! ### Finiteness of the lattice index -/
 
-/-- **The lattice index is finite.** For every `g ∈ G_f`, the index
-`[L : L ∩ g⁻¹L]` is nonzero: the preimage of the open lattice `L` under the
-continuous map `v ↦ g v` is open, and an open additive subgroup has finite
-index in the compact additive subgroup `L`. -/
+/-- *The lattice index is finite.* For every $`g \in G_f`, the index
+$`[L : L \cap g^{-1}L]` is nonzero: the preimage of the open lattice $`L` under the
+continuous map $`v \mapsto g v` is open, and an open additive subgroup has finite
+index in the compact additive subgroup $`L`. -/
 theorem relIndexLattice_ne_zero (g : finiteAdelicUnitaryGroup E ι) :
     relIndexLattice g ≠ 0 := by
   rw [relIndexLattice_def]
@@ -182,7 +190,7 @@ theorem relIndexLattice_ne_zero (g : finiteAdelicUnitaryGroup E ι) :
   exact isCompact_univ_pi fun _ ↦ FiniteAdeleRing.isCompact_integralAdeles
 
 /-- The lattice index is positive: it is a finite index, hence nonzero
-(`relIndexLattice_ne_zero`). -/
+({name}`relIndexLattice_ne_zero`). -/
 theorem relIndexLattice_pos (g : finiteAdelicUnitaryGroup E ι) :
     0 < relIndexLattice g :=
   Nat.pos_of_ne_zero (relIndexLattice_ne_zero g)
@@ -190,9 +198,8 @@ theorem relIndexLattice_pos (g : finiteAdelicUnitaryGroup E ι) :
 /-! ### The neighbour index drop -/
 
 omit [DecidableEq ι] in
-/-- If a local integer `d` at `w` multiplies a neighbour vector `x` at `w` into
-the standard lattice `L`, then `d` lies in the maximal ideal: its residue is
-`0`. -/
+/-- If a local integer {lean}`d` at {lean}`w` multiplies a neighbour vector {lean}`x` at {lean}`w`
+into the standard lattice $`L`, then {lean}`d` lies in the maximal ideal: its residue is $`0`. -/
 private theorem residue_eq_zero_of_single_smul_mem
     {w : HeightOneSpectrum (𝓞 E)} {x : ι → 𝔸ᶠ[E]} (hx : w.IsNeighborVector x)
     {d : w.adicCompletion E} (hd : d ∈ w.adicCompletionIntegers E)
@@ -214,8 +221,9 @@ private theorem residue_eq_zero_of_single_smul_mem
   rw [IsLocalRing.residue_eq_zero_iff]
   exact (Valuation.mem_maximalIdeal_iff _ _).2 hd1
 
-/-- If `ρ` maps the neighbour of `γ z` into `L`, then `L ∩ γ⁻¹L ⊆ L ∩ (ργ)⁻¹L`:
-the neighbour condition on `γ z` transports along `ρ`. -/
+/-- If {lean}`ρ` maps the neighbour of $`\gamma z` into $`L`, then
+$`L \cap \gamma^{-1}L \subseteq L \cap (\rho\gamma)^{-1}L`: the neighbour condition on $`\gamma z`
+transports along {lean}`ρ`. -/
 private theorem comap_inf_le_of_mapsNeighbor {γ ρ : finiteAdelicUnitaryGroup E ι}
     {z : ι → 𝔸ᶠ[E]} (hz : z ∈ FiniteAdeleRing.piIntegralAdeles (𝓞 E) E ι)
     (hρ : MapsNeighbor ρ (((γ : GL ι 𝔸ᶠ[E]) : Matrix ι ι 𝔸ᶠ[E]) *ᵥ z)) :
@@ -239,9 +247,10 @@ private theorem comap_inf_le_of_mapsNeighbor {γ ρ : finiteAdelicUnitaryGroup E
     (forall_star_apply_mem_integralAdeles_iff.2 (FiniteAdeleRing.mem_piIntegralAdeles.1 hz))
     (FiniteAdeleRing.mem_piIntegralAdeles.1 haL)
 
-/-- The residue representatives `single w (σ a) • z` lie in `L ∩ (ργ)⁻¹L`:
-they are integral multiples of `z`, and `ρ` maps the neighbour of `γ z` into
-`L`. -/
+/-- The residue representatives
+{lean}`FiniteAdeleRing.single E w ((σ a : w.adicCompletionIntegers E) : w.adicCompletion E) • z` lie
+in $`L \cap (\rho\gamma)^{-1}L`: they are integral multiples of {lean}`z`, and {lean}`ρ` maps the
+neighbour of $`\gamma z` into $`L`. -/
 private theorem single_smul_mem_comap_inf {w : HeightOneSpectrum (𝓞 E)}
     {γ ρ : finiteAdelicUnitaryGroup E ι} {z : ι → 𝔸ᶠ[E]}
     (hz : z ∈ FiniteAdeleRing.piIntegralAdeles (𝓞 E) E ι)
@@ -268,8 +277,8 @@ private theorem single_smul_mem_comap_inf {w : HeightOneSpectrum (𝓞 E)}
     rw [Pi.smul_apply, smul_eq_mul]
     exact mul_mem hcÔ ((FiniteAdeleRing.mem_piIntegralAdeles.1 hz) i)
 
-/-- Two residue representatives whose difference lies in `L ∩ γ⁻¹L` have the
-same residue: their difference is a multiple of the neighbour vector `γ z` by
+/-- Two residue representatives whose difference lies in $`L \cap \gamma^{-1}L` have the
+same residue: their difference is a multiple of the neighbour vector $`\gamma z` by
 a local integer, which forces the residue of that integer to vanish. -/
 private theorem residue_eq_of_sub_mem_comap_inf {w : HeightOneSpectrum (𝓞 E)}
     {γ : finiteAdelicUnitaryGroup E ι} {z : ι → 𝔸ᶠ[E]}
@@ -303,11 +312,10 @@ private theorem residue_eq_of_sub_mem_comap_inf {w : HeightOneSpectrum (𝓞 E)}
   rw [hsub, map_sub, hσ, hσ, sub_eq_zero] at hres
   exact hres.symm
 
-/-- **One neighbour step lowers the index.** Let `z ∈ L`, let
-`γ z` be a neighbour vector at a finite place `w`, and let `ρ ∈ G_f` map the
-neighbour of `γ z` into `L`. Then
-`q_w · [L : L ∩ (ργ)⁻¹L] ≤ [L : L ∩ γ⁻¹L]`, where `q_w` is the absolute norm
-of `w`, the order of its residue field. -/
+/-- *One neighbour step lowers the index.* Let $`z \in L`, let $`\gamma z` be a neighbour vector at
+a finite place {lean}`w`, and let $`\rho \in G_f` map the neighbour of $`\gamma z` into $`L`. Then
+$`q_w \cdot [L : L \cap (\rho\gamma)^{-1}L] \le [L : L \cap \gamma^{-1}L]`, where $`q_w` is the
+absolute norm of {lean}`w`, the order of its residue field. -/
 theorem absNorm_mul_relIndexLattice_le {w : HeightOneSpectrum (𝓞 E)}
     {γ ρ : finiteAdelicUnitaryGroup E ι} {z : ι → 𝔸ᶠ[E]}
     (hz : z ∈ FiniteAdeleRing.piIntegralAdeles (𝓞 E) E ι)

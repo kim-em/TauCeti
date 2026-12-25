@@ -8,39 +8,48 @@ module
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting.Idempotent
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cuts of adelic unipotent and Levi elements
 
-Let `E` be a CM field, `V` and `V₀` hermitian spaces with adelic frames
-(`TauCeti.FramedHermitianSpace`) and `D` a rational isotropic splitting of `V` over `V₀`. For a set
-`S` of finite places stable under conjugation, the cut `TauCeti.adelicUnitaryGroup.cut E s S hS g`
-of an element `g` of the adelic unitary group `G(V)` has the components of `g` at the places of
-`S` and `1` at all other places, archimedean or finite.
+Let $`E` be a CM field, $`V` and $`V_0` hermitian spaces with adelic frames
+({name}`TauCeti.FramedHermitianSpace`) and $`D` a rational isotropic splitting of $`V` over $`V_0`.
+For a set $`S` of finite places stable under conjugation, the cut
+{forward}`TauCeti.adelicUnitaryGroup.cut` applied to $`E`, $`s`, $`S`, the stability hypothesis hS
+and $`g` of an element $`g` of the adelic unitary group $`G(V)` has the components of $`g` at the
+places of $`S` and $`1` at all other places, archimedean or finite.
 
-The cut of an adelic unipotent element `n(c, b)` of `D` is the adelic unipotent element with
-archimedean parameters `0` and finite parameters multiplied by the indicator `e_S` of `S`. On
-general linear groups this is `TauCeti.IsotropicSplitting.coe_unipotent_smul_smul`: scaling the
-parameters by a self-adjoint idempotent `e` gives the cut `e n(c, b) + (1 - e) 1` along `e`.
+The cut of an adelic unipotent element $`n(c, b)` of $`D` is the adelic unipotent element with
+archimedean parameters $`0` and finite parameters multiplied by the indicator $`e_S` of $`S`. On
+general linear groups this is {name}`TauCeti.IsotropicSplitting.coe_unipotent_smul_smul`: scaling
+the parameters by a self-adjoint idempotent $`e` gives the cut $`e\, n(c, b) + (1 - e)\, 1` along
+$`e`.
 
-Likewise the cut of an adelic Levi element `m(a, g₀)` is the adelic Levi element of the cuts: of
-`a` with archimedean component `1` and finite component cut along `e_S`, and of `g₀` along `S`. On
-general linear groups this is `TauCeti.IsotropicSplitting.coe_levi_cutGL`.
+Likewise the cut of an adelic Levi element $`m(a, g_0)` is the adelic Levi element of the cuts: of
+$`a` with archimedean component $`1` and finite component cut along $`e_S`, and of $`g_0` along
+$`S`. On general linear groups this is {name}`TauCeti.IsotropicSplitting.coe_levi_cutGL`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.cut_adelicUnipotent`: the cut along `S` of an adelic unipotent
-  element is an adelic unipotent element.
-* `TauCeti.IsotropicSplitting.cut_adelicLevi`: the cut along `S` of an adelic Levi element is an
-  adelic Levi element.
+* {forward}`TauCeti.IsotropicSplitting.cut_adelicUnipotent`: the cut along $`S` of an adelic
+  unipotent element is an adelic unipotent element.
+* {forward}`TauCeti.IsotropicSplitting.cut_adelicLevi`: the cut along $`S` of an adelic Levi element
+  is an adelic Levi element.
 
 ## Attribution
 
-`cut_adelicUnipotent` is adapted from `New.Exchange.closurePart_radicalElement` in
-`src/Lib/SiegelWeil/SingularForms/UnimodularCoefficients.lean` of
-leanprover-community/riemann-hypothesis
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean), where the cut is `New.Exchange.closurePart`.
+{forward (full := TauCeti.IsotropicSplitting.cut_adelicUnipotent)}`cut_adelicUnipotent` is adapted
+from the source's lemma on the closure part of a radical element in
+[src/Lib/SiegelWeil/SingularForms/UnimodularCoefficients.lean][UnimodularCoefficients] of
+leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis,
+commit [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean), where the cut is the source's closure-part construction.
+
+[UnimodularCoefficients]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/SiegelWeil/SingularForms/UnimodularCoefficients.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -59,9 +68,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   [DecidableEq p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {V : FramedHermitianSpace E s}
   {V₀ : FramedHermitianSpace E s₀} {j : Eˣ} (hj : star (j : E) = -j)
 
-/-- **The cut of an adelic unipotent element** along a conjugation-stable set `S` of finite places
-is the adelic unipotent element with archimedean parameters `0` and finite parameters multiplied by
-the indicator `e_S` of `S`. -/
+/-- *The cut of an adelic unipotent element* along a conjugation-stable set {lean}`S` of finite
+places is the adelic unipotent element with archimedean parameters $`0` and finite parameters
+multiplied by the indicator $`e_S` of {lean}`S`. -/
 @[simp]
 theorem cut_adelicUnipotent (D : IsotropicSplitting V.gram V₀.gram p)
     {S : Set (HeightOneSpectrum (𝓞 E))} (hS : conjPlace ⁻¹' S = S)
@@ -78,10 +87,10 @@ theorem cut_adelicUnipotent (D : IsotropicSplitting V.gram V₀.gram p)
       coe_unipotent_smul_smul _ _ (FiniteAdeleRing.isIdempotentElem_indicatorOne S)
         (by rw [FiniteAdeleRing.star_indicatorOne, hS])]
 
-/-- **The cut of an adelic Levi element** `m(a, g₀)` along a conjugation-stable set `S` of finite
-places is the adelic Levi element of `a'` and of the cut of `g₀` along `S`, where `a'` has
-archimedean component `1` and finite component the cut `e_S a_f + (1 - e_S) 1` of `a_f` along the
-indicator `e_S` of `S`. -/
+/-- *The cut of an adelic Levi element* $`m(a, g_0)` along a conjugation-stable set {lean}`S` of
+finite places is the adelic Levi element of $`a'` and of the cut of $`g_0` along {lean}`S`, where
+$`a'` has archimedean component $`1` and finite component the cut $`e_S a_f + (1 - e_S) 1` of $`a_f`
+along the indicator $`e_S` of {lean}`S`. -/
 theorem cut_adelicLevi (D : IsotropicSplitting V.gram V₀.gram p)
     {S : Set (HeightOneSpectrum (𝓞 E))} (hS : conjPlace ⁻¹' S = S)
     (x : (GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) × adelicUnitaryGroup E s₀) :

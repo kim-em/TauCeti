@@ -7,27 +7,33 @@ module
 
 public import Mathlib.NumberTheory.NumberField.CMField
 public import Mathlib.RingTheory.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The subtorus `x ι_E(x) ∈ 𝔾_m` of `Res_{E/ℚ} 𝔾_m` for a CM field `E`
+# The subtorus $`x \iota_E(x) \in \mathbb{G}_m` of $`\operatorname{Res}_{E/\mathbb{Q}} \mathbb{G}_m`
+for a CM field $`E`
 
-Let `E` be a CM field with complex conjugation `ι_E`. The elements `x` of `Res_{E/ℚ} 𝔾_m` with
-`x ι_E(x) ∈ 𝔾_m` form a subtorus; on `R`-points, for a commutative `ℚ`-algebra `R`, it is the
-subgroup `TauCeti.cmSubtorusUnits E R` of the units `x` of `E ⊗_ℚ R` with
-`x · (ι_E ⊗ id)(x) = 1 ⊗ r` for a unit `r` of `R`.
+Let $`E` be a CM field with complex conjugation $`\iota_E`. The elements $`x` of
+$`\operatorname{Res}_{E/\mathbb{Q}} \mathbb{G}_m` with $`x \iota_E(x) \in \mathbb{G}_m` form a
+subtorus; on $`R`-points, for a commutative $`\mathbb{Q}`-algebra $`R`, it is the subgroup
+{forward_lean}`TauCeti.cmSubtorusUnits E R` of the units $`x` of $`E \otimes_{\mathbb{Q}} R` with
+$`x \cdot (\iota_E \otimes id)(x) = 1 \otimes r` for a unit $`r` of $`R`.
 
 ## Main definitions
 
-* `TauCeti.complexConjBaseChange E R`: the involutive algebra automorphism `ι_E ⊗ id` of
-  `E ⊗_ℚ R`.
-* `TauCeti.cmSubtorusUnits E R`: the `R`-points of the subtorus `x ι_E(x) ∈ 𝔾_m` of
-  `Res_{E/ℚ} 𝔾_m`.
+* {forward}`TauCeti.complexConjBaseChange` of $`E` and $`R`: the involutive algebra automorphism
+  $`\iota_E \otimes id` of $`E \otimes_{\mathbb{Q}} R`.
+* {forward}`TauCeti.cmSubtorusUnits` of $`E` and $`R`: the $`R`-points of the subtorus
+  $`x \iota_E(x) \in \mathbb{G}_m` of $`\operatorname{Res}_{E/\mathbb{Q}} \mathbb{G}_m`.
 
 ## Main results
 
-* `TauCeti.complexConjBaseChange_apply_apply`, `TauCeti.complexConjBaseChange_symm`: `ι_E ⊗ id`
-  is an involution.
-* `TauCeti.mem_cmSubtorusUnits`: membership in `cmSubtorusUnits E R`.
+* {forward}`TauCeti.complexConjBaseChange_apply_apply`,
+  {forward}`TauCeti.complexConjBaseChange_symm`: $`\iota_E \otimes id` is an involution.
+* {forward}`TauCeti.mem_cmSubtorusUnits`: membership in {forward}`TauCeti.cmSubtorusUnits` of $`E`
+  and $`R`.
 -/
 
 public section
@@ -41,13 +47,15 @@ namespace TauCeti
 variable (E : Type*) [Field E] [CharZero E] [NumberField.IsCMField E] [Algebra.IsIntegral ℚ E]
 variable (R : Type*) [CommRing R] [Algebra ℚ R]
 
-/-- The `ℚ`-algebra automorphism `ι_E ⊗ id` of `E ⊗_ℚ R` induced by complex conjugation `ι_E` of
-the CM field `E`; it is an involution (`TauCeti.complexConjBaseChange_symm`). -/
+/-- The $`\mathbb{Q}`-algebra automorphism $`\iota_E \otimes id` of $`E \otimes_{\mathbb{Q}} R`
+induced by complex conjugation $`\iota_E` of the CM field {lean}`E`; it is an involution
+({forward}`TauCeti.complexConjBaseChange_symm`). -/
 def complexConjBaseChange : E ⊗[ℚ] R ≃ₐ[ℚ] E ⊗[ℚ] R :=
   Algebra.TensorProduct.congr
     ((NumberField.IsCMField.complexConj E).restrictScalars ℚ : E ≃ₐ[ℚ] E) AlgEquiv.refl
 
-/-- `complexConjBaseChange E R` unfolds to `Algebra.TensorProduct.map` of `ι_E` and the identity. -/
+/-- {lean}`complexConjBaseChange E R` unfolds to {name}`Algebra.TensorProduct.map` of $`\iota_E` and
+the identity. -/
 theorem complexConjBaseChange_def (x : E ⊗[ℚ] R) : complexConjBaseChange E R x =
     Algebra.TensorProduct.map
       ((NumberField.IsCMField.complexConj E).restrictScalars ℚ : E →ₐ[ℚ] E) (AlgHom.id ℚ R) x :=
@@ -55,13 +63,13 @@ theorem complexConjBaseChange_def (x : E ⊗[ℚ] R) : complexConjBaseChange E R
 
 variable {E R}
 
-/-- `ι_E ⊗ id` sends `e ⊗ r` to `ι_E(e) ⊗ r`. -/
+/-- $`\iota_E \otimes id` sends $`e \otimes r` to $`\iota_E(e) \otimes r`. -/
 @[simp]
 theorem complexConjBaseChange_tmul (e : E) (r : R) :
     complexConjBaseChange E R (e ⊗ₜ r) = NumberField.IsCMField.complexConj E e ⊗ₜ r :=
   (rfl)
 
-/-- `ι_E ⊗ id` is an involution of `E ⊗_ℚ R`. -/
+/-- $`\iota_E \otimes id` is an involution of $`E \otimes_{\mathbb{Q}} R`. -/
 @[simp]
 theorem complexConjBaseChange_apply_apply (x : E ⊗[ℚ] R) :
     complexConjBaseChange E R (complexConjBaseChange E R x) = x := by
@@ -70,7 +78,7 @@ theorem complexConjBaseChange_apply_apply (x : E ⊗[ℚ] R) :
       NumberField.IsCMField.complexConj_apply_apply]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-/-- `ι_E ⊗ id` is its own inverse. -/
+/-- $`\iota_E \otimes id` is its own inverse. -/
 @[simp]
 theorem complexConjBaseChange_symm :
     (complexConjBaseChange E R).symm = complexConjBaseChange E R :=
@@ -78,17 +86,18 @@ theorem complexConjBaseChange_symm :
 
 variable (E R)
 
-/-- **The `R`-points of the subtorus `x ι_E(x) ∈ 𝔾_m` of `Res_{E/ℚ} 𝔾_m`.** The units `x` of
-`E ⊗_ℚ R` for which `x · (ι_E ⊗ id)(x) = 1 ⊗ r` for some unit `r` of `R`: the preimage of the
-image of `Rˣ` under `x ↦ x · (ι_E ⊗ id)(x)`. -/
+/-- *The {lean}`R`-points of the subtorus $`x \iota_E(x) \in \mathbb{G}_m` of
+$`\operatorname{Res}_{E/\mathbb{Q}} \mathbb{G}_m`.* The units $`x` of $`E \otimes_{\mathbb{Q}} R`
+for which $`x \cdot (\iota_E \otimes id)(x) = 1 \otimes r` for some unit $`r` of {lean}`R`: the
+preimage of the image of $`R^x` under $`x \mapsto x \cdot (\iota_E \otimes id)(x)`. -/
 def cmSubtorusUnits : Subgroup (E ⊗[ℚ] R)ˣ :=
   (Units.map (Algebra.TensorProduct.includeRight : R →ₐ[ℚ] E ⊗[ℚ] R).toMonoidHom).range.comap
     (MonoidHom.id _ * Units.map (complexConjBaseChange E R : E ⊗[ℚ] R →* E ⊗[ℚ] R))
 
 variable {E R}
 
-/-- A unit `x` of `E ⊗_ℚ R` lies in `cmSubtorusUnits E R` iff `x · (ι_E ⊗ id)(x) = 1 ⊗ r` for
-some unit `r` of `R`. -/
+/-- A unit {lean}`x` of $`E \otimes_{\mathbb{Q}} R` lies in {lean}`cmSubtorusUnits E R` iff
+$`x \cdot (\iota_E \otimes id)(x) = 1 \otimes r` for some unit $`r` of {lean}`R`. -/
 @[simp]
 theorem mem_cmSubtorusUnits {x : (E ⊗[ℚ] R)ˣ} :
     x ∈ cmSubtorusUnits E R ↔

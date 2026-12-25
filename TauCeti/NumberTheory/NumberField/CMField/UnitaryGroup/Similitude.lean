@@ -10,68 +10,91 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLev
 
 import TauCeti.Data.Rat.EqOneOrNegOnePair
 import TauCeti.GroupTheory.Commensurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary similitudes with rational multipliers over the finite adeles of a CM field
 
-Let `E` be a CM field, `𝔸_f` its finite adeles, `Ô` the integral ones, `Ô_ℚ` the integral finite
-adeles of `ℚ` and `n` a finite type. Complex conjugation makes `𝔸_f` a star ring
-(`NumberField.IsCMField.instStarRingFiniteAdeleRing`), and `g* = star g` is the conjugate
-transpose of a matrix `g` over `𝔸_f`. The units `Ô_ℚ^×` map to `𝔸_f^×` along `ℚ ⊆ E`
-(`NumberField.zhatUnitsMap`).
+Let $`E` be a CM field, $`\mathbb{A}_f` its finite adeles, {forward_lean}`Ô` the integral ones,
+$`\hat{O}_{\mathbb{Q}}` the integral finite adeles of $`\mathbb{Q}` and $`n` a finite type. Complex
+conjugation makes $`\mathbb{A}_f` a star ring
+({name}`NumberField.IsCMField.instStarRingFiniteAdeleRing`), and $`g^* = \operatorname{star}(g)` is
+the conjugate transpose of a matrix $`g` over $`\mathbb{A}_f`. The units
+$`\hat{O}_{\mathbb{Q}}^\times` map to $`\mathbb{A}_f^\times` along $`\mathbb{Q} \subseteq E`
+({name}`NumberField.zhatUnitsMap`).
 
-* The *unitary similitudes* `GU ⊆ GL_n(𝔸_f)` of this file are the `g` with `c·g*g = ε·1` for
-  some rational `c > 0` and some `ε ∈ Ô_ℚ^×`: the similitudes of the standard hermitian form whose
-  multiplier `ε/c` is a rational finite idele. The full group of unitary similitudes allows any
-  multiplier in the finite ideles of the maximal totally real subfield `E⁺`, so for `E⁺ ≠ ℚ` this
-  subgroup can be strictly smaller. They form a subgroup by the closure properties of twisted
-  similitudes (`Matrix.smul_transpose_map_mul_mul_mul_eq`,
-  `Matrix.smul_transpose_map_mul_mul_eq_of_mul_eq_one`) for complex conjugation and the Gram
-  matrix `1`, and contain the finite adelic unitary group `U(1_n)(𝔸_f)`
-  (`TauCeti.finiteAdelicUnitaryGroup`).
-* `GU⁺ ⊆ GU` is the monoid of those `g` with `g⁻¹ ∈ M_n(Ô)`.
-* For an ideal `𝔑` of `𝓞 E`, the *principal level* is
-  `K(𝔑) = GU ∩ {g ∈ GL_n(Ô) : g ≡ 1 mod 𝔑Ô}`, the intersection of `GU` with the principal
-  congruence level `IsDedekindDomain.FiniteAdeleRing.principalLevel` of `GL_n(𝔸_f)`. Its trace on
-  the unitary group is the principal level `TauCeti.principalUnitaryLevel` of `U(1_n)(𝔸_f)`.
-* A frame for `β` multiplied by `g ∈ GU` is a frame for a positive rational multiple of `β`.
-* Every element of `K(𝔑)` is a frame for `1`: if `c·g*g = ε·1` with `g` and `g⁻¹` integral, then
-  `c⁻¹` and `c` are both integers, so `c = 1`.
+* The _unitary similitudes_ $`\mathrm{GU} \subseteq \operatorname{GL}_n(\mathbb{A}_f)` of this file
+  are the $`g` with $`c\cdot g\cdot g = \varepsilon\cdot1` for some rational $`c > 0` and some
+  $`\varepsilon \in \hat{O}_{\mathbb{Q}}^\times`: the similitudes of the standard hermitian form
+  whose multiplier $`\varepsilon/c` is a rational finite idele. The full group of unitary
+  similitudes allows any multiplier in the finite ideles of the maximal totally real subfield
+  $`E^+`, so for $`E^+ \ne \mathbb{Q}` this subgroup can be strictly smaller. They form a subgroup
+  by the closure properties of twisted similitudes
+  ({name}`Matrix.smul_transpose_map_mul_mul_mul_eq`,
+  {name}`Matrix.smul_transpose_map_mul_mul_eq_of_mul_eq_one`) for complex conjugation and the Gram
+  matrix $`1`, and contain the finite adelic unitary group $`U(1_n)(\mathbb{A}_f)`
+  ({name}`TauCeti.finiteAdelicUnitaryGroup`).
+* $`\mathrm{GU}^+ \subseteq \mathrm{GU}` is the monoid of those $`g` with
+  $`g^{-1} \in M_n(\hat{O})`.
+* For an ideal $`\mathfrak{N}` of $`\mathcal{O} E`, the _principal level_ is
+  $`K(\mathfrak{N}) = \mathrm{GU} \cap \{g \in \operatorname{GL}_n(\hat{O}) : g \equiv 1 \bmod \mathfrak{N}\hat{O}\}`,
+  the intersection of $`\mathrm{GU}` with the principal congruence level
+  {name}`IsDedekindDomain.FiniteAdeleRing.principalLevel` of $`\operatorname{GL}_n(\mathbb{A}_f)`.
+  Its trace on the unitary group is the principal level {name}`TauCeti.principalUnitaryLevel` of
+  $`U(1_n)(\mathbb{A}_f)`.
+* A frame for $`\beta` multiplied by $`g \in \mathrm{GU}` is a frame for a positive rational
+  multiple of $`\beta`.
+* Every element of $`K(\mathfrak{N})` is a frame for $`1`: if $`c\cdot g\cdot g = \varepsilon\cdot1`
+  with $`g` and $`g^{-1}` integral, then $`c^{-1}` and $`c` are both integers, so $`c = 1`.
 
 ## Main definitions
 
-* `TauCeti.unitarySimilitudes`: the subgroup `GU`.
-* `TauCeti.unitarySimilitudesPlus`: the submonoid `GU⁺`.
-* `TauCeti.similitudePrincipalLevel`: the subgroup `K(𝔑)`.
+* {forward}`TauCeti.unitarySimilitudes`: the subgroup $`\mathrm{GU}`.
+* {forward}`TauCeti.unitarySimilitudesPlus`: the submonoid $`\mathrm{GU}^+`.
+* {forward}`TauCeti.similitudePrincipalLevel`: the subgroup $`K(\mathfrak{N})`.
 
 ## Main results
 
-* `TauCeti.finiteAdelicUnitaryGroup_le_unitarySimilitudes`: `U(1_n)(𝔸_f) ⊆ GU`.
-* `TauCeti.mem_similitudePrincipalLevel_iff_forall`: the entrywise description of `K(𝔑)`;
-  `TauCeti.similitudePrincipalLevel_mono`, `TauCeti.similitudePrincipalLevel_bot`.
-* `TauCeti.inverseTranspose_map_proj_mem_range_of_mem_similitudePrincipalLevel`: `K(𝔑)` is
-  integral at every finite place.
-* `TauCeti.similitudePrincipalLevel_le_unitarySimilitudesPlus`: `K(𝔑) ⊆ GU⁺`.
-* `TauCeti.unitarySimilitudes_le_commensurator_similitudePrincipalLevel`: `GU` commensurates
-  `K(𝔑)`; `TauCeti.commensurator_subgroupOf_similitudePrincipalLevel_eq_top`: `GU` commensurates
-  the trace of `K(𝔑)` on `GU`.
-* `TauCeti.principalUnitaryLevel_eq_subgroupOf`: the unitary principal level is the trace of
-  `K(𝔑)` on `U(1_n)(𝔸_f)`.
-* `TauCeti.IsFrameFor.exists_pos_isFrameFor_mul`: frames under `GU`.
-* `TauCeti.smul_star_mul_self_inv_eq`: if `c·g*g = ε·1`, then `c⁻¹·(g⁻¹)*g⁻¹ = ε⁻¹·1`.
-* `TauCeti.inv_mem_range_of_smul_star_mul_self_eq`: for nonempty `n`, if `G` is integral and
-  `c·G*G = ε·1`, then `c⁻¹` is an integer.
-* `TauCeti.isFrameFor_one_of_mem_similitudePrincipalLevel`: elements of `K(𝔑)` are frames for `1`.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup_le_unitarySimilitudes`:
+  $`U(1_n)(\mathbb{A}_f) \subseteq \mathrm{GU}`.
+* {forward}`TauCeti.mem_similitudePrincipalLevel_iff_forall`: the entrywise description of
+  $`K(\mathfrak{N})`; {forward}`TauCeti.similitudePrincipalLevel_mono`,
+  {forward}`TauCeti.similitudePrincipalLevel_bot`.
+* {forward}`TauCeti.inverseTranspose_map_proj_mem_range_of_mem_similitudePrincipalLevel`:
+  $`K(\mathfrak{N})` is integral at every finite place.
+* {forward}`TauCeti.similitudePrincipalLevel_le_unitarySimilitudesPlus`:
+  $`K(\mathfrak{N}) \subseteq \mathrm{GU}^+`.
+* {forward}`TauCeti.unitarySimilitudes_le_commensurator_similitudePrincipalLevel`: $`\mathrm{GU}`
+  commensurates $`K(\mathfrak{N})`;
+  {forward}`TauCeti.commensurator_subgroupOf_similitudePrincipalLevel_eq_top`: $`\mathrm{GU}`
+  commensurates the trace of $`K(\mathfrak{N})` on $`\mathrm{GU}`.
+* {forward}`TauCeti.principalUnitaryLevel_eq_subgroupOf`: the unitary principal level is the trace
+  of $`K(\mathfrak{N})` on $`U(1_n)(\mathbb{A}_f)`.
+* {forward}`TauCeti.IsFrameFor.exists_pos_isFrameFor_mul`: frames under $`\mathrm{GU}`.
+* {forward}`TauCeti.smul_star_mul_self_inv_eq`: if $`c\cdot g\cdot g = \varepsilon\cdot1`, then
+  $`c^{-1}\cdot(g^{-1})\cdot g^{-1} = \varepsilon^{-1}\cdot1`.
+* {forward}`TauCeti.inv_mem_range_of_smul_star_mul_self_eq`: for nonempty $`n`, if $`G` is integral
+  and $`c\cdot G\cdot G = \varepsilon\cdot1`, then $`c^{-1}` is an integer.
+* {forward}`TauCeti.isFrameFor_one_of_mem_similitudePrincipalLevel`: elements of $`K(\mathfrak{N})`
+  are frames for $`1`.
 
 ## References
 
-* the folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207 (`New.Variety.GU`, `New.Variety.GUPlus`,
-  `New.Variety.levelGU`).
-* https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, file
-  `src/Lib/Shimura/HeckeTower/HeckeData.lean` (the proof of `New.Variety.eventually_isNeat`, for
-  the frames for `1`, and `New.Variety.mem_GUPlus_of_mem_levelGU`, for `K(𝔑) ⊆ GU⁺`); Apache 2.0,
-  descended from https://github.com/lsernau/grh-lean.
+* the folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207 (New.Variety.GU, New.Variety.GUPlus,
+  New.Variety.levelGU).
+* https://github.com/leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6][riemannhypothesis-bc0e48a], file
+  [src/Lib/Shimura/HeckeTower/HeckeData.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Shimura/HeckeTower/HeckeData.lean)
+  (the proof of [New.Variety.eventually\_isNeat][HeckeData-882], for the frames for $`1`, and
+  [New.Variety.mem\_GUPlus\_of\_mem\_levelGU][HeckeData-565], for
+  $`K(\mathfrak{N}) \subseteq \mathrm{GU}^+`); Apache 2.0, descended from https://github.com/lsernau/grh-lean.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[HeckeData-882]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean#L882
+[HeckeData-565]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean#L565
 -/
 
 public section
@@ -85,13 +108,15 @@ namespace TauCeti
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : Type*} [Fintype n]
   [DecidableEq n]
 
-/-- `g* g` as the twisted congruence of the Gram matrix `1` by `g`, for complex conjugation. -/
+/-- {lean}`g* g` as the twisted congruence of the Gram matrix $`1` by {lean}`g`, for complex
+conjugation. -/
 private theorem star_mul_self_eq (g : Matrix n n 𝔸ᶠ[E]) :
     star g * g = (g.map (finiteAdeleConj E : 𝔸ᶠ[E] →+* 𝔸ᶠ[E]))ᵀ * 1 * g := by
   rw [Matrix.mul_one, star_eq_transpose_map_finiteAdeleConj]
 
-/-- **Similitudes under inversion**: if `c·g*g = ε·1` for a rational `c` and `ε ∈ Ô_ℚ^×`, then
-`c⁻¹·(g⁻¹)*g⁻¹ = ε⁻¹·1`. -/
+/-- *Similitudes under inversion*: if $`c\cdot g\cdot g = \varepsilon\cdot1` for a rational
+{lean}`c` and $`\varepsilon \in \hat{O}_{\mathbb{Q}}^\times`, then
+$`c^{-1}\cdot(g^{-1})\cdot g^{-1} = \varepsilon^{-1}\cdot1`. -/
 theorem smul_star_mul_self_inv_eq {g : GL n 𝔸ᶠ[E]} {c : ℚ} {ε : (integralAdeles ℤ ℚ)ˣ}
     (hg : algebraMap E 𝔸ᶠ[E] c • (star (g : Matrix n n 𝔸ᶠ[E]) * g) =
       (zhatUnitsMap E ε : 𝔸ᶠ[E]) • 1) :
@@ -125,10 +150,12 @@ theorem smul_star_mul_self_inv_eq {g : GL n 𝔸ᶠ[E]} {c : ℚ} {ε : (integra
         simp only [h, smul_smul, mul_right_comm _ _ (algebraMap E 𝔸ᶠ[E] c), hca, one_mul]
 
 variable (E n) in
-/-- The **unitary similitudes with rational multipliers** `GU ⊆ GL_n(𝔸_f)`: the `g` with
-`c·g*g = ε·1` for some rational `c > 0` and some `ε ∈ Ô_ℚ^×`. This is the subgroup of the unitary
-similitudes whose multiplier is a rational finite idele, which can be strictly smaller than the
-group of all unitary similitudes, whose multipliers are finite ideles of `E⁺`. -/
+/-- The *unitary similitudes with rational multipliers*
+$`\mathrm{GU} \subseteq \operatorname{GL}_n(\mathbb{A}_f)`: the $`g` with
+$`c\cdot g\cdot g = \varepsilon\cdot1` for some rational $`c > 0` and some
+$`\varepsilon \in \hat{O}_{\mathbb{Q}}^\times`. This is the subgroup of the unitary similitudes
+whose multiplier is a rational finite idele, which can be strictly smaller than the group of all
+unitary similitudes, whose multipliers are finite ideles of $`E^+`. -/
 def unitarySimilitudes : Subgroup (GL n 𝔸ᶠ[E]) where
   carrier := {g | ∃ c : ℚ, 0 < c ∧ ∃ ε : (integralAdeles ℤ ℚ)ˣ,
     algebraMap E 𝔸ᶠ[E] c • (star (g : Matrix n n 𝔸ᶠ[E]) * g) = (zhatUnitsMap E ε : 𝔸ᶠ[E]) • 1}
@@ -149,15 +176,15 @@ theorem mem_unitarySimilitudes_iff {g : GL n 𝔸ᶠ[E]} :
         (zhatUnitsMap E ε : 𝔸ᶠ[E]) • 1 :=
   Iff.rfl
 
-/-- The finite adelic unitary group `U(1_n)(𝔸_f)` consists of unitary similitudes, with `c = 1`
-and `ε = 1`. -/
+/-- The finite adelic unitary group $`U(1_n)(\mathbb{A}_f)` consists of unitary similitudes, with
+$`c = 1` and $`\varepsilon = 1`. -/
 theorem finiteAdelicUnitaryGroup_le_unitarySimilitudes :
     finiteAdelicUnitaryGroup E n ≤ unitarySimilitudes E n := fun g hg ↦
   ⟨1, one_pos, 1, by
     simp [mem_unitaryGroup_iff'.1 (mem_unitarySubgroup_GL_iff_mem_unitaryGroup.1 hg)]⟩
 
-/-- **Frames under unitary similitudes**: if `x` is a frame for `β` and `g ∈ GU`, then `x g` is a
-frame for `c β` for some rational `c > 0`. -/
+/-- *Frames under unitary similitudes*: if {lean}`x` is a frame for {lean}`β` and
+$`g \in \mathrm{GU}`, then {lean}`x * g` is a frame for $`c \beta` for some rational $`c > 0`. -/
 theorem IsFrameFor.exists_pos_isFrameFor_mul {β : Matrix n n E} {x g : GL n 𝔸ᶠ[E]}
     (hx : IsFrameFor E β x) (hg : g ∈ unitarySimilitudes E n) :
     ∃ c : ℚ, 0 < c ∧ IsFrameFor E ((c : E) • β) (x * g) :=
@@ -165,7 +192,8 @@ theorem IsFrameFor.exists_pos_isFrameFor_mul {β : Matrix n n E} {x g : GL n �
   ⟨c, hc, hx.mul_of_smul_star_mul_self_eq h⟩
 
 variable (E n) in
-/-- The monoid `GU⁺ ⊆ GU` of unitary similitudes `g` with integral inverse `g⁻¹ ∈ M_n(Ô)`. -/
+/-- The monoid $`\mathrm{GU}^+ \subseteq \mathrm{GU}` of unitary similitudes $`g` with integral
+inverse $`g^{-1} \in M_n(\hat{O})`. -/
 def unitarySimilitudesPlus : Submonoid (GL n 𝔸ᶠ[E]) where
   carrier := {g | g ∈ unitarySimilitudes E n ∧
     ∀ i j, (↑g⁻¹ : Matrix n n 𝔸ᶠ[E]) i j ∈ integralAdeles (𝓞 E) E}
@@ -189,14 +217,17 @@ theorem unitarySimilitudesPlus_le :
   fun _ hg ↦ hg.1
 
 variable (E n) in
-/-- The **principal level** `K(𝔑) = GU ∩ {g ∈ GL_n(Ô) : g ≡ 1 mod 𝔑Ô}` of an ideal `𝔑` of `𝓞 E`:
-the intersection of `GU` with the principal congruence level `principalLevel E n 𝔑` of
-`GL_n(𝔸_f)`. For `𝔑 = 0` it is trivial. -/
+/-- The *principal level*
+$`K(\mathfrak{N}) = \mathrm{GU} \cap \{g \in \operatorname{GL}_n(\hat{O}) : g \equiv 1 \bmod \mathfrak{N}\hat{O}\}`
+of an ideal {lean}`𝔑` of {lean}`𝓞 E`: the intersection of $`\mathrm{GU}` with the principal
+congruence level {lean}`principalLevel E n 𝔑` of $`\operatorname{GL}_n(\mathbb{A}_f)`. For
+$`\mathfrak{N} = 0` it is trivial. -/
 def similitudePrincipalLevel (𝔑 : Ideal (𝓞 E)) : Subgroup (GL n 𝔸ᶠ[E]) :=
   unitarySimilitudes E n ⊓ principalLevel E n 𝔑
 
 variable (E n) in
-/-- The principal level `K(𝔑)` is, by definition, `GU ⊓ principalLevel E n 𝔑`. -/
+/-- The principal level $`K(\mathfrak{N})` is, by definition, $`\mathrm{GU} \sqcap`
+{lean}`principalLevel E n 𝔑`. -/
 theorem similitudePrincipalLevel_def (𝔑 : Ideal (𝓞 E)) :
     similitudePrincipalLevel E n 𝔑 = unitarySimilitudes E n ⊓ principalLevel E n 𝔑 :=
   (rfl)
@@ -206,8 +237,9 @@ theorem mem_similitudePrincipalLevel_iff {𝔑 : Ideal (𝓞 E)} {g : GL n 𝔸�
       g ∈ unitarySimilitudes E n ∧ g ∈ principalLevel E n 𝔑 :=
   Subgroup.mem_inf
 
-/-- **Entrywise description of the principal level**: `g ∈ K(𝔑)` exactly when `g ∈ GU`, the
-entries of `g` and of `g⁻¹` are integral, and every entry of `g - 1` lies in `𝔑Ô`. -/
+/-- *Entrywise description of the principal level*: $`g \in K(\mathfrak{N})` exactly when
+$`g \in \mathrm{GU}`, the entries of {lean}`g` and of $`g^{-1}` are integral, and every entry of
+$`g - 1` lies in $`\mathfrak{N}\hat{O}`. -/
 theorem mem_similitudePrincipalLevel_iff_forall {𝔑 : Ideal (𝓞 E)} {g : GL n 𝔸ᶠ[E]} :
     g ∈ similitudePrincipalLevel E n 𝔑 ↔ g ∈ unitarySimilitudes E n ∧
       ∃ (hg : ∀ i j, (g : Matrix n n 𝔸ᶠ[E]) i j ∈ integralAdeles (𝓞 E) E),
@@ -216,9 +248,10 @@ theorem mem_similitudePrincipalLevel_iff_forall {𝔑 : Ideal (𝓞 E)} {g : GL 
             integralAdeles (𝓞 E) E) ∈ completedIdeal E 𝔑 := by
   rw [mem_similitudePrincipalLevel_iff, mem_principalLevel_iff]
 
-/-- **`K(𝔑)` is integral at every finite place**: for `κ ∈ K(𝔑)` and a finite place `w` of `E`,
-the inverse transpose `(κ_wᵀ)⁻¹` of the component of `κ` at `w` lies in `GL_n(𝒪_w)`, the image of
-`GL_n(𝒪_w) → GL_n(E_w)`. -/
+/-- *$`K(\mathfrak{N})` is integral at every finite place*: for $`\kappa \in K(\mathfrak{N})` and a
+finite place {lean}`w` of {lean}`E`, the inverse transpose $`(\kappa_w^T)^{-1}` of the component of
+{lean}`κ` at {lean}`w` lies in $`\operatorname{GL}_n(\mathcal{O}_w)`, the image of
+$`\operatorname{GL}_n(\mathcal{O}_w) \to \operatorname{GL}_n(E_w)`. -/
 theorem inverseTranspose_map_proj_mem_range_of_mem_similitudePrincipalLevel {𝔑 : Ideal (𝓞 E)}
     {κ : GL n 𝔸ᶠ[E]} (hκ : κ ∈ similitudePrincipalLevel E n 𝔑) {w : HeightOneSpectrum (𝓞 E)} :
     GeneralLinearGroup.inverseTranspose
@@ -235,7 +268,8 @@ theorem similitudePrincipalLevel_le (𝔑 : Ideal (𝓞 E)) :
     similitudePrincipalLevel E n 𝔑 ≤ unitarySimilitudes E n :=
   inf_le_left
 
-/-- The principal level lies in `GU⁺`: an element of `K(𝔑)` has integral inverse. -/
+/-- The principal level lies in $`\mathrm{GU}^+`: an element of $`K(\mathfrak{N})` has integral
+inverse. -/
 theorem similitudePrincipalLevel_le_unitarySimilitudesPlus (𝔑 : Ideal (𝓞 E)) :
     (similitudePrincipalLevel E n 𝔑).toSubmonoid ≤ unitarySimilitudesPlus E n := fun _ hg ↦
   let ⟨hGU, _, hinv, _⟩ :=
@@ -243,7 +277,7 @@ theorem similitudePrincipalLevel_le_unitarySimilitudesPlus (𝔑 : Ideal (𝓞 E
   mem_unitarySimilitudesPlus_iff.mpr ⟨hGU, hinv⟩
 
 variable (E n) in
-/-- `K(𝔐) ≤ K(𝔑)` whenever `𝔐 ⊆ 𝔑`. -/
+/-- $`K(\mathfrak{M}) \le K(\mathfrak{N})` whenever $`\mathfrak{M} \subseteq \mathfrak{N}`. -/
 theorem similitudePrincipalLevel_mono : Monotone (similitudePrincipalLevel E n) :=
   fun _ _ h ↦ inf_le_inf_left _ (principalLevel_mono E n h)
 
@@ -254,10 +288,11 @@ theorem similitudePrincipalLevel_bot : similitudePrincipalLevel E n ⊥ = ⊥ :=
   rw [similitudePrincipalLevel, principalLevel_bot, inf_bot_eq]
 
 open Subgroup.Commensurable in
-/-- **Unitary similitudes commensurate the principal level**: every `g ∈ GU` commensurates
-`K(𝔑)`. The whole of `GL_n(𝔸_f)` commensurates `principalLevel E n 𝔑`
-(`IsDedekindDomain.FiniteAdeleRing.commensurator_principalLevel_eq_top`), and an element of `GU`
-commensurates `GU` itself, hence the intersection. -/
+/-- *Unitary similitudes commensurate the principal level*: every $`g \in \mathrm{GU}` commensurates
+$`K(\mathfrak{N})`. The whole of $`\operatorname{GL}_n(\mathbb{A}_f)` commensurates
+{lean}`principalLevel E n 𝔑`
+({name}`IsDedekindDomain.FiniteAdeleRing.commensurator_principalLevel_eq_top`), and an element of
+$`\mathrm{GU}` commensurates $`\mathrm{GU}` itself, hence the intersection. -/
 theorem unitarySimilitudes_le_commensurator_similitudePrincipalLevel (𝔑 : Ideal (𝓞 E)) :
     unitarySimilitudes E n ≤ commensurator (similitudePrincipalLevel E n 𝔑) := by
   rw [similitudePrincipalLevel_def]
@@ -267,8 +302,9 @@ theorem unitarySimilitudes_le_commensurator_similitudePrincipalLevel (𝔑 : Ide
   exact le_top
 
 open Subgroup.Commensurable in
-/-- **`GU` commensurates the principal level inside `GU`**: every element of `GU` commensurates the
-trace `K(𝔑) ∩ GU` of `K(𝔑)` on `GU`, as a subgroup of `GU`. -/
+/-- *$`\mathrm{GU}` commensurates the principal level inside $`\mathrm{GU}`*: every element of
+$`\mathrm{GU}` commensurates the trace $`K(\mathfrak{N}) \cap \mathrm{GU}` of $`K(\mathfrak{N})` on
+$`\mathrm{GU}`, as a subgroup of $`\mathrm{GU}`. -/
 @[simp]
 theorem commensurator_subgroupOf_similitudePrincipalLevel_eq_top (𝔑 : Ideal (𝓞 E)) :
     commensurator ((similitudePrincipalLevel E n 𝔑).subgroupOf (unitarySimilitudes E n)) = ⊤ := by
@@ -278,8 +314,9 @@ theorem commensurator_subgroupOf_similitudePrincipalLevel_eq_top (𝔑 : Ideal (
     (unitarySimilitudes_le_commensurator_similitudePrincipalLevel 𝔑 g.property)
 
 variable (E n) in
-/-- The principal level `principalUnitaryLevel E n 𝔑` of the finite adelic unitary group is the
-trace of `similitudePrincipalLevel E n 𝔑` on `U(1_n)(𝔸_f) ⊆ GU`. -/
+/-- The principal level {lean}`principalUnitaryLevel E n 𝔑` of the finite adelic unitary group is
+the trace of {lean}`similitudePrincipalLevel E n 𝔑` on
+$`U(1_n)(\mathbb{A}_f) \subseteq \mathrm{GU}`. -/
 theorem principalUnitaryLevel_eq_subgroupOf (𝔑 : Ideal (𝓞 E)) :
     principalUnitaryLevel E n 𝔑 =
       (similitudePrincipalLevel E n 𝔑).subgroupOf (finiteAdelicUnitaryGroup E n) := by
@@ -288,8 +325,9 @@ theorem principalUnitaryLevel_eq_subgroupOf (𝔑 : Ideal (𝓞 E)) :
     similitudePrincipalLevel, Subgroup.mem_inf, principalLevel_eq_map_ker,
     and_iff_right (finiteAdelicUnitaryGroup_le_unitarySimilitudes g.property)]
 
-/-- For nonempty `n`, if `G` has integral entries and `c G* G = ε·1` with `c ∈ ℚ` and
-`ε ∈ Ô_ℚ^×`, then `c⁻¹` is an integer. -/
+/-- For nonempty {lean}`n`, if {lean}`G` has integral entries and $`c G^* G = \varepsilon\cdot1`
+with $`c \in \mathbb{Q}` and $`\varepsilon \in \hat{O}_{\mathbb{Q}}^\times`, then $`c^{-1}` is an
+integer. -/
 theorem inv_mem_range_of_smul_star_mul_self_eq [Nonempty n] {G : Matrix n n 𝔸ᶠ[E]}
     (hG : ∀ i j, G i j ∈ integralAdeles (𝓞 E) E) {c : ℚ} {ε : (integralAdeles ℤ ℚ)ˣ}
     (h : algebraMap E 𝔸ᶠ[E] c • (star G * G) = (zhatUnitsMap E ε : 𝔸ᶠ[E]) • 1) :
@@ -315,8 +353,8 @@ theorem inv_mem_range_of_smul_star_mul_self_eq [Nonempty n] {G : Matrix n n 𝔸
     exact RingOfIntegers.isIntegral_coe z
   exact IsIntegrallyClosed.isIntegral_iff.1 (isIntegral_ratCast_iff.1 hint)
 
-/-- **Elements of the principal level are frames for `1`**: every `g ∈ K(𝔑)` satisfies
-`g*g = ε·1` for some `ε ∈ Ô_ℚ^×`. -/
+/-- *Elements of the principal level are frames for $`1`*: every $`g \in K(\mathfrak{N})` satisfies
+$`g\cdot g = \varepsilon\cdot1` for some $`\varepsilon \in \hat{O}_{\mathbb{Q}}^\times`. -/
 theorem isFrameFor_one_of_mem_similitudePrincipalLevel {𝔑 : Ideal (𝓞 E)} {g : GL n 𝔸ᶠ[E]}
     (hg : g ∈ similitudePrincipalLevel E n 𝔑) : IsFrameFor E 1 g := by
   rw [isFrameFor_iff, Matrix.map_one _ (map_zero _) (map_one _), Matrix.mul_one]

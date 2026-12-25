@@ -8,24 +8,32 @@ module
 public import TauCeti.Data.Set.Image
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLevel
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Supports and principal unitary levels
 
-An integral adelic unitary matrix supported away from the prime divisors of the level ideal
-belongs to the principal congruence level. In particular, a vector fixed by that level is
-spherical at any conjugate pair of finite places away from the level ideal. An element of the
-principal level of `N` that is `1` at a finite set `Q` of places lies in the principal level of
-`N * ∏_{w ∈ Q} w` (`principalUnitaryLevel_inf_supportedOn_compl_le`).
-Cutting `g ∈ principalUnitaryLevel E ι I` along the conjugation-stable set `B ∪ conjPlace ⁻¹' B`
-lands in `principalUnitaryLevel E ι J` whenever `I ≤ 𝔭_w ^ k` follows from `J ≤ 𝔭_w ^ k` or
-`J ≤ 𝔭_{conj w} ^ k` for `w ∈ B`.
+An integral adelic unitary matrix supported away from the prime divisors of the level ideal belongs
+to the principal congruence level. In particular, a vector fixed by that level is spherical at any
+conjugate pair of finite places away from the level ideal. An element of the principal level of $`N`
+that is $`1` at a finite set $`Q` of places lies in the principal level of
+$`N \cdot \prod_{w \in Q} w`
+({forward (full := TauCeti.finiteAdelicUnitaryGroup.principalUnitaryLevel_inf_supportedOn_compl_le)}`principalUnitaryLevel_inf_supportedOn_compl_le`).
+Cutting $`g \in \operatorname{principalUnitaryLevel}(E, \iota, I)` along the conjugation-stable set
+$`B \cup \operatorname{conjPlace}^{-1}(B)` lands in
+$`\operatorname{principalUnitaryLevel}(E, \iota, J)` whenever $`I \le \mathfrak{p}_w^k` follows from
+$`J \le \mathfrak{p}_w^k` or $`J \le \mathfrak{p}_{\operatorname{conj}(w)}^k` for $`w \in B`.
 
-The supported-subgroup inclusion is the principal-congruence step of
-`New.Data.IsMarked.maxCompactAt_le_levelX` in
-`grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean` of lsernau/grh-lean at `72fead1`.
-The second inclusion is the principal-level form of `New.Data.chosenLevel_inf_trivialOn_le` in
-`grh/src/New/UpperBound/Seesaw/LevelIdeles.lean` of the same formalization.
+The supported-subgroup inclusion is the principal-congruence step of the source's lemma placing the
+maximal compact subgroup at a marked prime inside the level (IsMarked.maxCompactAt le levelX) in the
+file grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean of lsernau/grh-lean at commit
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). The second inclusion is the
+principal-level form of [`New.Data.chosenLevel_inf_trivialOn_le`][LevelIdeles-140] in the file
+grh/src/New/UpperBound/Seesaw/LevelIdeles.lean of the same formalization.
+
+[LevelIdeles-140]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Seesaw/LevelIdeles.lean#L140
 -/
 
 public section
@@ -38,8 +46,8 @@ namespace TauCeti.finiteAdelicUnitaryGroup
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintype ι]
   [DecidableEq ι]
 
-/-- An integral subgroup supported on `S` is contained in the principal level of `N` if no
-place in `S` divides `N`. No squarefreeness or splitness is required. -/
+/-- An integral subgroup supported on {lean}`S` is contained in the principal level of {lean}`N` if
+no place in {lean}`S` divides {lean}`N`. No squarefreeness or splitness is required. -/
 theorem inf_supportedOn_le_principalUnitaryLevel {S : Set (HeightOneSpectrum (𝓞 E))}
     {N : Ideal (𝓞 E)} (hS : ∀ w ∈ S, ¬ N ≤ w.asIdeal) :
     integralAdelicUnitaryGroup E ι ⊓ supportedOn E ι S ≤ principalUnitaryLevel E ι N := by
@@ -48,8 +56,8 @@ theorem inf_supportedOn_le_principalUnitaryLevel {S : Set (HeightOneSpectrum (�
   have hw : w ∉ S := fun hw ↦ hS w hw (hle.trans (Ideal.pow_le_self hk.ne'))
   simp [mem_supportedOn_iff.mp hgs w hw]
 
-/-- An element of the principal level of `N` that is `1` at the places of a finite set `Q`
-lies in the principal level of `N * ∏_{w ∈ Q} w`. -/
+/-- An element of the principal level of {lean}`N` that is $`1` at the places of a finite set
+{lean}`Q` lies in the principal level of $`N \cdot \prod_{w \in Q} w`. -/
 theorem principalUnitaryLevel_inf_supportedOn_compl_le (N : Ideal (𝓞 E))
     (Q : Finset (HeightOneSpectrum (𝓞 E))) :
     principalUnitaryLevel E ι N ⊓ supportedOn E ι (↑Q)ᶜ ≤
@@ -66,9 +74,10 @@ theorem principalUnitaryLevel_inf_supportedOn_compl_le (N : Ideal (𝓞 E))
     rw [← Ideal.dvd_iff_le] at hle ⊢
     exact hcop.dvd_of_dvd_mul_right hle
 
-/-- If for `w ∈ B` and `k > 0` we have `I ≤ 𝔭_w ^ k` whenever `J ≤ 𝔭_w ^ k` or
-`J ≤ 𝔭_{conj w} ^ k`, then cutting `g ∈ principalUnitaryLevel E ι I` along
-`B ∪ conjPlace ⁻¹' B` lands in `principalUnitaryLevel E ι J`. -/
+/-- If for $`w \in B` and $`k > 0` we have $`I \le \mathfrak{p}_w^k` whenever
+$`J \le \mathfrak{p}_w^k` or $`J \le \mathfrak{p}_{\operatorname{conj}(w)}^k`, then cutting
+{lean}`g ∈ principalUnitaryLevel E ι I` along {lean}`B ∪ conjPlace ⁻¹' B` lands in
+{lean}`principalUnitaryLevel E ι J`. -/
 theorem cut_mem_principalUnitaryLevel {B : Set (HeightOneSpectrum (𝓞 E))} {I J : Ideal (𝓞 E)}
     (hIJ : ∀ w ∈ B, ∀ k : ℕ, 0 < k →
       J ≤ w.asIdeal ^ k ∨ J ≤ w.conjPlace.asIdeal ^ k → I ≤ w.asIdeal ^ k)

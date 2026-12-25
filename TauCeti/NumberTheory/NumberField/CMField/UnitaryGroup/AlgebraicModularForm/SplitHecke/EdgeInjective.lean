@@ -7,53 +7,65 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm.SplitHecke
 public import TauCeti.RepresentationTheory.Induction.Mackey.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The edges of a split Hecke operator are determined at their origin
 
-Let `V` be a hermitian space with an adelic frame, `Γ_{V,f}` its finite rational points, `w` a
-split place, `J` a level containing `K_w` and integral at `w`, and `c` a family of representatives
-of the classes `Γ_{V,f} \ G_f / J` integral at `w`. The edge `(x, b)` has the point
-`c(x) · ι_w(t(b))`; for the parahoric coset systems `t(b) = c(x)_w⁻¹ β_b η_j` that point is `c(x)`
-with its component at `w` replaced by `β_b η_j`
-(`TauCeti.FramedHermitianSpace.splitHeckeOperator_apply_rep_eq_finsum_parahoric`).
-Its **origin** is the class of the point and its **rational part** `γ_{x,b}` a chosen rational
-point taking `c(origin(x, b))` to the point; the **change of basis at the origin** is the matrix
-`g_{x,b} ∈ GL_n(𝒪_w)` with `γ_{x,b}⁻¹ = g_{x,b} η_j⁻¹ β_b⁻¹` at `w`
-(`TauCeti.FramedHermitianSpace.splitEdgeOriginChange`).
+Let $`V` be a hermitian space with an adelic frame, $`\Gamma_{V,f}` its finite rational points, $`w`
+a split place, $`J` a level containing $`K_w` and integral at $`w`, and $`c` a family of
+representatives of the classes $`\Gamma_{V,f} \backslash G_f / J` integral at $`w`. The edge
+$`(x, b)` has the point $`c(x) \cdot \iota_w(t(b))`; for the parahoric coset systems
+$`t(b) = c(x)_w^{-1} \beta_b \eta_j` that point is $`c(x)` with its component at $`w` replaced by
+$`\beta_b \eta_j`
+({name}`TauCeti.FramedHermitianSpace.splitHeckeOperator_apply_rep_eq_finsum_parahoric`). Its
+*origin* is the class of the point and its *rational part* $`\gamma_{x,b}` a chosen rational point
+taking $`c(\operatorname{origin}(x, b))` to the point; the *change of basis at the origin* is the
+matrix $`g_{x,b} \in \operatorname{GL}_n(\mathcal{O}_w)` with
+$`\gamma_{x,b}^{-1} = g_{x,b} \eta_j^{-1} \beta_b^{-1}` at $`w`
+({name}`TauCeti.FramedHermitianSpace.splitEdgeOriginChange`).
 
-If the rational points act freely on `G_f / J` (only the coset `c(x) J` of the first edge is
+If the rational points act freely on $`G_f / J` (only the coset $`c(x) J` of the first edge is
 needed), an edge is determined by its origin together with the parahoric coset of the inverse
 transpose of its change of basis at the origin
-(`TauCeti.FramedHermitianSpace.eq_and_mk_eq_mk_of_splitEdgeOrigin_eq`). Indeed let `η` be the
-quotient of the two rational parts and `η_f` its image in `G_f`. At `w` it is
-`β_b (η_j g_{x,b}⁻¹ g_{x',b'} η_j⁻¹) β_{b'}⁻¹`, so the parahoric hypothesis makes it integral there,
-while away from `w` and `conj w` the element `c(x)⁻¹ η_f c(x')` agrees with an element `κ ∈ J`
-formed from the two level parts. So the corrected element `c(x)⁻¹ η_f c(x') κ⁻¹` lies in `K_w ⊆ J`,
-and hence `c(x)⁻¹ η_f c(x') ∈ J`. This forces the two classes to agree and then `η = 1`; the cosets
-of `β_b` and `β_{b'}` then agree as well.
+({forward}`TauCeti.FramedHermitianSpace.eq_and_mk_eq_mk_of_splitEdgeOrigin_eq`). Indeed let $`\eta`
+be the quotient of the two rational parts and $`\eta_f` its image in $`G_f`. At $`w` it is
+$`\beta_b (\eta_j g_{x,b}^{-1} g_{x',b'} \eta_j^{-1}) \beta_{b'}^{-1}`, so the parahoric hypothesis
+makes it integral there, while away from $`w` and $`\operatorname{conj}(w)` the element
+$`c(x)^{-1} \eta_f c(x')` agrees with an element $`\kappa \in J` formed from the two level parts. So
+the corrected element $`c(x)^{-1} \eta_f c(x') \kappa^{-1}` lies in $`K_w \subseteq J`, and hence
+$`c(x)^{-1} \eta_f c(x') \in J`. This forces the two classes to agree and then $`\eta = 1`; the
+cosets of $`\beta_b` and $`\beta_{b'}` then agree as well.
 
-This is the injectivity that the field `origin_prodMk_inverseTranspose_injective` of
-`TauCeti.FrobeniusCycle.EdgeCoordinates` asks for, here for the edges of a split Hecke operator.
-The conclusion is stated for the integral matrices `β_b`, `β_{b'}` of the two points: for the
-coset system of `splitHeckeOperator_apply_rep_eq_finsum_parahoric`, where `β_b` represents the
-coset `b`, it says that `b = b'`. The coset system itself depends on the class, through
-`c(x)_w⁻¹`, so the two edges are allowed to use different systems.
+This is the injectivity that the field
+{name (scope := "TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.EdgeHecke")}`TauCeti.FrobeniusCycle.EdgeCoordinates.origin_prodMk_inverseTranspose_injective`
+of
+{name (scope := "TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.EdgeHecke")}`TauCeti.FrobeniusCycle.EdgeCoordinates`
+asks for, here for the edges of a split Hecke operator. The conclusion is stated for the integral
+matrices $`\beta_b`, $`\beta_{b'}` of the two points: for the coset system of
+{name (full := TauCeti.FramedHermitianSpace.splitHeckeOperator_apply_rep_eq_finsum_parahoric)}`splitHeckeOperator_apply_rep_eq_finsum_parahoric`,
+where $`\beta_b` represents the coset $`b`, it says that $`b = b'`. The coset system itself depends
+on the class, through $`c(x)_w^{-1}`, so the two edges are allowed to use different systems.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.eq_and_mk_eq_mk_of_splitEdgeOrigin_eq`: an edge is determined by its
-  origin and the parahoric coset of the inverse transpose of its change of basis there.
+* {forward}`TauCeti.FramedHermitianSpace.eq_and_mk_eq_mk_of_splitEdgeOrigin_eq`: an edge is
+  determined by its origin and the parahoric coset of the inverse transpose of its change of basis
+  there.
 
 ## Attribution
 
-The statement follows `New.Columns.HeckeEdges.eq_of_origin_eq_of_mem_parahoric` in
-`grh/src/New/UpperBound/Divisibility/HeckeEdges.lean` of grh-lean (revision `72fead1`,
-Copyright 2026 Anthropic, PBC, released under the Apache 2.0 license), and the proof follows that
-argument in the API of this repository. There the change of basis at the origin is a field of a
-bundled structure of edge data and the level is contained in `K₀`; here it is
-`TauCeti.FramedHermitianSpace.splitEdgeOriginChange`, obtained from the rational part, and only
-integrality at `w` is assumed.
+The statement follows the source's lemma that an edge is determined by its origin and the parahoric
+coset of its change of basis in [grh/src/New/UpperBound/Divisibility/HeckeEdges.lean][HeckeEdges]
+of grh-lean (revision 72fead1, Copyright 2026 Anthropic, PBC, released under the Apache 2.0
+license), and the proof follows that argument in the API of this repository. There the change of
+basis at the origin is a field of a bundled structure of edge data and the level is contained in
+$`K_0`; here it is {name}`TauCeti.FramedHermitianSpace.splitEdgeOriginChange`, obtained from the
+rational part, and only integrality at $`w` is assumed.
+
+[HeckeEdges]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/HeckeEdges.lean
 -/
 
 public section
@@ -63,9 +75,11 @@ open IsDedekindDomain HeckeRing.GLn IsLocalRing Matrix NumberField
 
 namespace TauCeti.FramedHermitianSpace
 
-/-- **Two points with a common factor.** Let the level `J` contain `K_w` and be integral at `w`.
-Let `a · ι_w(T) = γ · y · k` and `a' · ι_w(T') = γ' · y · k'` with `k, k' ∈ J` and `a`, `a'`
-integral at `w`. If `γ γ'⁻¹` is integral at `w`, then `a⁻¹ · (γ γ'⁻¹) · a' ∈ J`. -/
+/-- *Two points with a common factor.* Let the level {lean}`J` contain $`K_w` and be integral at
+{lean}`w`. Let $`a \cdot \iota_w(T) = \gamma \cdot y \cdot k` and
+$`a' \cdot \iota_w(T') = \gamma' \cdot y \cdot k'` with $`k, k' \in J` and {lean}`a`, {lean}`a'`
+integral at {lean}`w`. If $`\gamma \gamma'^{-1}` is integral at {lean}`w`, then
+$`a^{-1} \cdot (\gamma \gamma'^{-1}) \cdot a' \in J`. -/
 private theorem inv_mul_mul_mem_of_mul_ofSplitPlace_eq
     {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintype ι] [DecidableEq ι]
     {J : Subgroup (finiteAdelicUnitaryGroup E ι)}
@@ -112,14 +126,16 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {s : Fin 
   (hc : ∀ q, DoubleCoset.mk V.finiteRationalPoints J (c q) = q)
   {w : HeightOneSpectrum (𝓞 E)} (hw : w.conjPlace ≠ w)
 
-/-- **An edge is determined by its origin and its change of basis there.** Let the level `J`
-contain `K_w` and be integral at `w`, and let `η_j = diag(π 1_j, 1_{n-j})` for a uniformizer `π` at
-`w`. Consider two edges, of classes `x` and `x'`, whose points have components `u η_j` and `u' η_j`
-at `w` with `u`, `u'` integral, and which have the same origin. Let the representatives of `x`, `x'`
-and the origin be integral at `w`, and let `Γ_{V,f} ∩ c(x) J c(x)⁻¹` be trivial. If the inverse
-transposes of the changes of basis at the origin (`splitEdgeOriginChange`) of the two edges lie in
-the same coset of the two-block parahoric subgroup, then `x = x'`, and `u` and `u'` lie in the same
-parahoric coset. -/
+/-- *An edge is determined by its origin and its change of basis there.* Let the level {lean}`J`
+contain $`K_w` and be integral at {lean}`w`, and let
+$`\eta_j = \operatorname{diag}(\pi(1_j), 1_{n-j})` for a uniformizer {lean}`π` at {lean}`w`.
+Consider two edges, of classes {lean}`x` and {lean}`x'`, whose points have components $`u \eta_j`
+and $`u' \eta_j` at {lean}`w` with {lean}`u`, {lean}`u'` integral, and which have the same origin.
+Let the representatives of {lean}`x`, {lean}`x'` and the origin be integral at {lean}`w`, and let
+$`\Gamma_{V,f} \cap c(x) J c(x)^{-1}` be trivial. If the inverse transposes of the changes of basis
+at the origin ({name}`splitEdgeOriginChange`) of the two edges lie in the same coset of the
+two-block parahoric subgroup, then $`x = x'`, and {lean}`u` and {lean}`u'` lie in the same parahoric
+coset. -/
 theorem eq_and_mk_eq_mk_of_splitEdgeOrigin_eq
     (hJw : J ≤ integralOn E (Fin n) {w}) (hJ : sphericalSubgroup E (Fin n) w hw ≤ J)
     {ϖ : w.adicCompletionIntegers E} {π : (w.adicCompletion E)ˣ} (hϖ : Irreducible ϖ)

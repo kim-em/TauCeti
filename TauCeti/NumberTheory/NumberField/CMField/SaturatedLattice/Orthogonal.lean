@@ -10,6 +10,8 @@ import TauCeti.LinearAlgebra.Matrix.Range
 import TauCeti.NumberTheory.NumberField.CMField.OrthogonalComplement
 import TauCeti.NumberTheory.NumberField.Global.Adeles.SaturatedLattice.Primitive
 
+set_option doc.verso true
+
 /-!
 # Discriminants of orthogonal saturated adelic lattices
 
@@ -18,10 +20,11 @@ have the same saturated lattice discriminant in any unitary translate of the int
 lattice. Integral bases of the translated saturations are primitive, so Jacobi's
 complementary determinant identity has relative index one.
 
-This is the discriminant comparison used in `New.Filling.siegel_lemma` in
-[lsernau/grh-lean, `New/Spanning/RemainingTerms/SiegelLemma.lean`][short-proof].
+This is the discriminant comparison used in [New.Filling.siegel\_lemma][siegel-lemma-520] in
+[lsernau/grh-lean, file New/Spanning/RemainingTerms/SiegelLemma.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean
+[siegel-lemma-520]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean#L520
 -/
 
 public section

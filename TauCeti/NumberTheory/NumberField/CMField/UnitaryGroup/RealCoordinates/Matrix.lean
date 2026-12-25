@@ -6,48 +6,64 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RealCoordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real matrix of a matrix over the infinite adeles
 
-Let `E` be a CM field with a CM type `Φ`. A matrix `M` over `E_∞` acts on the real coordinates
-`ℂ^{Φ × m}` through its **real matrix**, the block diagonal complex matrix whose block at the
-infinite place `w` is `Φ_w(M_w)`. The real coordinates `κ` of Weil data carry the real matrix to
-`M`, and the real matrix is multiplicative and commutes with the conjugate transpose, so a matrix
-`M` with `Mᴴ M = 1` has a real matrix with orthonormal columns. These are the changes of variables
-that move integrals over the real coordinates to the coordinates of a unitary frame.
+Let $`E` be a CM field with a CM type $`\Phi`. A matrix $`M` over $`E_{\infty}` acts on the real
+coordinates $`\mathbb{C}^{\Phi \times m}` through its *real matrix*, the block diagonal complex
+matrix whose block at the infinite place $`w` is $`\Phi_w(M_w)`. The real coordinates $`\kappa` of
+Weil data carry the real matrix to $`M`, and the real matrix is multiplicative and commutes with the
+conjugate transpose, so a matrix $`M` with $`M^{\mathsf{H}} M = 1` has a real matrix with
+orthonormal columns. These are the changes of variables that move integrals over the real
+coordinates to the coordinates of a unitary frame.
 
 ## Main definitions
 
-* `TauCeti.CMType.realMatrix`: the real matrix `Φ(M)` of a matrix `M` over `E_∞`.
-* `TauCeti.CMType.realMatrixL`, `TauCeti.CMType.realMatrixK`, `TauCeti.CMType.realMatrixI`: the
-  real matrices of the blocks `M_l`, `M_k`, `M_ι` of a matrix on `(p ⊕ p) ⊕ n₀`.
-* `TauCeti.WeilData.realBlockVec`: the adelic vector on `(p ⊕ p) ⊕ n₀` with three real vectors in
-  the blocks.
+* {forward}`TauCeti.CMType.realMatrix`: the real matrix $`\Phi(M)` of a matrix $`M` over
+  $`E_{\infty}`.
+* {forward}`TauCeti.CMType.realMatrixL`, {forward}`TauCeti.CMType.realMatrixK`,
+  {forward}`TauCeti.CMType.realMatrixI`: the real matrices of the blocks $`M_l`, $`M_k`,
+  $`M_{\iota}` of a matrix on $`(p \oplus p) \oplus n_0`.
+* {forward}`TauCeti.WeilData.realBlockVec`: the adelic vector on $`(p \oplus p) \oplus n_0` with
+  three real vectors in the blocks.
 
 ## Main results
 
-* `TauCeti.CMType.realMatrix_mul`, `TauCeti.CMType.conjTranspose_realMatrix`,
-  `TauCeti.CMType.realMatrix_one`: `Φ(M N) = Φ(M) Φ(N)`, `Φ(M)ᴴ = Φ(Mᴴ)` and `Φ(1) = 1`.
-* `TauCeti.CMType.conjTranspose_realMatrix_mul_self`: for `Mᴴ M = 1`, the real matrix has
-  orthonormal columns, so it keeps the Gaussian and, for square `M`, the Fock measure
-  (`TauCeti.Fock.gaussian_mulVec_of_conjTranspose_mul_self`,
-  `TauCeti.Fock.measurePreserving_mulVec_of_conjTranspose_mul_self`).
-* `TauCeti.WeilData.realCoord_realMatrix_mulVec`, `TauCeti.WeilData.realVec_realMatrix_mulVec`:
-  `κ(Φ(M) y) = M κ(y)`, and the same for real vectors.
-* `TauCeti.WeilData.realVec_eq_adelicMulVec_of_mul_conjTranspose_eq_one`: for `M_∞ M_∞ᴴ = 1`, a
-  real vector is `M` applied to the real vectors of its block coordinates `Φ(M_l)ᴴ y`, `Φ(M_k)ᴴ y`,
-  `Φ(M_ι)ᴴ y`.
+* {forward}`TauCeti.CMType.realMatrix_mul`, {forward}`TauCeti.CMType.conjTranspose_realMatrix`,
+  {forward}`TauCeti.CMType.realMatrix_one`: $`\Phi(M N) = \Phi(M) \Phi(N)`,
+  $`\Phi(M)^{\mathsf{H}} = \Phi(M^{\mathsf{H}})` and $`\Phi(1) = 1`.
+* {forward}`TauCeti.CMType.conjTranspose_realMatrix_mul_self`: for $`M^{\mathsf{H}} M = 1`, the real
+  matrix has orthonormal columns, so it keeps the Gaussian and, for square $`M`, the Fock measure
+  ({name}`TauCeti.Fock.gaussian_mulVec_of_conjTranspose_mul_self`,
+  {name}`TauCeti.Fock.measurePreserving_mulVec_of_conjTranspose_mul_self`).
+* {forward}`TauCeti.WeilData.realCoord_realMatrix_mulVec`,
+  {forward}`TauCeti.WeilData.realVec_realMatrix_mulVec`: $`\kappa(\Phi(M) y) = M \kappa(y)`, and the
+  same for real vectors.
+* {forward}`TauCeti.WeilData.realVec_eq_adelicMulVec_of_mul_conjTranspose_eq_one`: for
+  $`M_{\infty} M_{\infty}^{\mathsf{H}} = 1`, a real vector is $`M` applied to the real vectors of
+  its block coordinates $`\Phi(M_l)^{\mathsf{H}} y`, $`\Phi(M_k)^{\mathsf{H}} y`,
+  $`\Phi(M_{\iota})^{\mathsf{H}} y`.
 
 ## References
 
-Ported from `New.Space.Splitting.realMatrix`, `New.Space.Splitting.realMatrix_mulVec_apply` and
-`New.Space.Splitting.realVec_realMatrix_mulVec` in `src/Lib/Weil/MixedModel/RealTheta.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). The block identities
-`realVec_realMatrix_mulVec_add_add` and `realVec_eq_adelicMulVec_of_mul_conjTranspose_eq_one` are
-steps of the proof of `New.Space.Splitting.IsAdapted.exists_apply_zero_omega_integrated_eq` in the
-same file.
+Ported from the source's definition of the real matrix, the source's lemma evaluating the real
+matrix applied to a vector and the source's lemma on the real vector of a real matrix applied to a
+vector in [src/Lib/Weil/MixedModel/RealTheta.lean][RealTheta] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The block identities
+{forward (full := TauCeti.WeilData.realVec_realMatrix_mulVec_add_add)}`realVec_realMatrix_mulVec_add_add`
+and
+{forward (full := TauCeti.WeilData.realVec_eq_adelicMulVec_of_mul_conjTranspose_eq_one)}`realVec_eq_adelicMulVec_of_mul_conjTranspose_eq_one`
+are steps of the proof of the source's theorem on the integrated value at zero for adapted
+splittings in the same file.
+
+[RealTheta]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/RealTheta.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -63,10 +79,10 @@ namespace CMType
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] (Φ : CMType E)
   [DecidableEq (InfinitePlace E)] {n m : Type*}
 
-/-- The **real matrix** of a matrix `M` over `E_∞`: the block diagonal complex matrix on
-`ℂ^{Φ × m} → ℂ^{Φ × n}` whose block at the infinite place `w` is `Φ_w(M_w)`. It is Mathlib's
-`Matrix.blockDiagonal` of the blocks `Φ_w(M_w)`, with rows and columns reindexed from `n × Φ` to
-`Φ × n`. -/
+/-- The *real matrix* of a matrix {lean}`M` over $`E_{\infty}`: the block diagonal complex matrix on
+$`\mathbb{C}^{\Phi \times m} \to \mathbb{C}^{\Phi \times n}` whose block at the infinite place $`w`
+is $`\Phi_w(M_w)`. It is Mathlib's {name}`Matrix.blockDiagonal` of the blocks $`\Phi_w(M_w)`, with
+rows and columns reindexed from $`n \times \Phi` to $`\Phi \times n`. -/
 def realMatrix (M : Matrix n m (InfiniteAdeleRing E)) :
     Matrix (InfinitePlace E × n) (InfinitePlace E × m) ℂ :=
   reindex (Equiv.prodComm n _) (Equiv.prodComm m _)
@@ -81,7 +97,7 @@ theorem realMatrix_apply (M : Matrix n m (InfiniteAdeleRing E)) (x : InfinitePla
   simp [realMatrix, blockDiagonal_apply]
 
 omit [IsCMField E] in
-/-- The real matrix of `M` acts at the place `w` as `Φ_w(M_w)`. -/
+/-- The real matrix of {lean}`M` acts at the place {lean}`w` as $`\Phi_w(M_w)`. -/
 theorem realMatrix_mulVec_apply [Fintype m] (M : Matrix n m (InfiniteAdeleRing E))
     (y : InfinitePlace E × m → ℂ) (w : InfinitePlace E) (i : n) :
     (Φ.realMatrix M *ᵥ y) (w, i) = ∑ j, Φ.infiniteAdeleToComplex w (M i j) * y (w, j) := by
@@ -90,14 +106,15 @@ theorem realMatrix_mulVec_apply [Fintype m] (M : Matrix n m (InfiniteAdeleRing E
   simp
 
 omit [IsCMField E] in
-/-- The real matrix is multiplicative: `Φ(M N) = Φ(M) Φ(N)`. -/
+/-- The real matrix is multiplicative: $`\Phi(M N) = \Phi(M) \Phi(N)`. -/
 @[simp]
 theorem realMatrix_mul [Fintype m] {k : Type*} (M : Matrix n m (InfiniteAdeleRing E))
     (N : Matrix m k (InfiniteAdeleRing E)) :
     Φ.realMatrix (M * N) = Φ.realMatrix M * Φ.realMatrix N := by
   simp only [realMatrix, reindex_apply, submatrix_mul_equiv, ← blockDiagonal_mul, Matrix.map_mul]
 
-/-- The real matrix commutes with the conjugate transpose: `Φ(M)ᴴ = Φ(Mᴴ)`. -/
+/-- The real matrix commutes with the conjugate transpose:
+$`\Phi(M)^{\mathsf{H}} = \Phi(M^{\mathsf{H}})`. -/
 @[simp]
 theorem conjTranspose_realMatrix (M : Matrix n m (InfiniteAdeleRing E)) :
     (Φ.realMatrix M)ᴴ = Φ.realMatrix Mᴴ := by
@@ -114,8 +131,8 @@ theorem realMatrix_one [DecidableEq n] :
   simp only [realMatrix, Matrix.map_one _ (map_zero _) (map_one _), reindex_apply]
   rw [← Pi.one_def, blockDiagonal_one, submatrix_one_equiv]
 
-/-- For a matrix `M` over `E_∞` with `Mᴴ M = 1`, the real matrix of `M` has orthonormal columns:
-`Φ(M)ᴴ Φ(M) = 1`. -/
+/-- For a matrix {lean}`M` over $`E_{\infty}` with $`M^{\mathsf{H}} M = 1`, the real matrix of
+{lean}`M` has orthonormal columns: $`\Phi(M)^{\mathsf{H}} \Phi(M) = 1`. -/
 theorem conjTranspose_realMatrix_mul_self [Fintype n] [DecidableEq m]
     {M : Matrix n m (InfiniteAdeleRing E)} (hM : Mᴴ * M = 1) :
     (Φ.realMatrix M)ᴴ * Φ.realMatrix M = 1 := by
@@ -125,20 +142,20 @@ section Blocks
 
 variable {p n₀ : Type*}
 
-/-- The real matrix `Φ(M_l)` of the `l`-block `M_l` of a matrix `M` on `(p ⊕ p) ⊕ n₀`: the
-columns of the first copy of `p`. -/
+/-- The real matrix $`\Phi(M_l)` of the $`l`-block $`M_l` of a matrix {lean}`M` on
+$`(p \oplus p) \oplus n_0`: the columns of the first copy of {lean}`p`. -/
 abbrev realMatrixL (M : Matrix n ((p ⊕ p) ⊕ n₀) (InfiniteAdeleRing E)) :
     Matrix (InfinitePlace E × n) (InfinitePlace E × p) ℂ :=
   Φ.realMatrix (M.submatrix id (Sum.inl ∘ Sum.inl))
 
-/-- The real matrix `Φ(M_k)` of the `k`-block `M_k` of a matrix `M` on `(p ⊕ p) ⊕ n₀`: the
-columns of the second copy of `p`. -/
+/-- The real matrix $`\Phi(M_k)` of the $`k`-block $`M_k` of a matrix {lean}`M` on
+$`(p \oplus p) \oplus n_0`: the columns of the second copy of {lean}`p`. -/
 abbrev realMatrixK (M : Matrix n ((p ⊕ p) ⊕ n₀) (InfiniteAdeleRing E)) :
     Matrix (InfinitePlace E × n) (InfinitePlace E × p) ℂ :=
   Φ.realMatrix (M.submatrix id (Sum.inl ∘ Sum.inr))
 
-/-- The real matrix `Φ(M_ι)` of the core block `M_ι` of a matrix `M` on `(p ⊕ p) ⊕ n₀`: the
-columns of `n₀`. -/
+/-- The real matrix $`\Phi(M_{\iota})` of the core block $`M_{\iota}` of a matrix {lean}`M` on
+$`(p \oplus p) \oplus n_0`: the columns of {lean}`n₀`. -/
 abbrev realMatrixI (M : Matrix n ((p ⊕ p) ⊕ n₀) (InfiniteAdeleRing E)) :
     Matrix (InfinitePlace E × n) (InfinitePlace E × n₀) ℂ :=
   Φ.realMatrix (M.submatrix id Sum.inr)
@@ -152,8 +169,8 @@ namespace WeilData
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W : WeilData Φ)
   [DecidableEq (InfinitePlace E)] {n m : Type*} [Fintype m]
 
-/-- The real coordinates carry the real matrix of `M` to `M`:
-`κ(realMatrix(M) y) = M κ(y)`. -/
+/-- The real coordinates carry the real matrix of {lean}`M` to {lean}`M`:
+$`\kappa(\operatorname{realMatrix}(M) y) = M \kappa(y)`. -/
 theorem realCoord_realMatrix_mulVec (M : Matrix n m (InfiniteAdeleRing E))
     (y : InfinitePlace E × m → ℂ) :
     W.realCoord (Φ.realMatrix M *ᵥ y) = M *ᵥ W.realCoord y := by
@@ -167,8 +184,8 @@ theorem realCoord_realMatrix_mulVec (M : Matrix n m (InfiniteAdeleRing E))
     completionEmbedding_realCoord_apply]
   ring
 
-/-- The real vector of `realMatrix(M) y` is the adelic matrix pair `(M, M_f)` applied to the
-real vector of `y`, for any finite part `M_f`. -/
+/-- The real vector of $`\operatorname{realMatrix}(M) y` is the adelic matrix pair $`(M, M_f)`
+applied to the real vector of {lean}`y`, for any finite part $`M_f`. -/
 theorem realVec_realMatrix_mulVec
     (M : Matrix n m (InfiniteAdeleRing E) × Matrix n m 𝔸ᶠ[E]) (y : InfinitePlace E × m → ℂ) :
     W.realVec (Φ.realMatrix M.1 *ᵥ y) = M.adelicMulVec (W.realVec y) := by
@@ -179,8 +196,8 @@ section Blocks
 
 variable {n₀ p : Type*}
 
-/-- The adelic vector on `(p ⊕ p) ⊕ n₀` with the real vectors of `a`, `b` and `w` in the three
-blocks. -/
+/-- The adelic vector on $`(p \oplus p) \oplus n_0` with the real vectors of {lean}`a`, {lean}`b`
+and {lean}`w` in the three blocks. -/
 abbrev realBlockVec (a b : InfinitePlace E × p → ℂ) (w : InfinitePlace E × n₀ → ℂ) :
     (((p ⊕ p) ⊕ n₀) → InfiniteAdeleRing E) × (((p ⊕ p) ⊕ n₀) → 𝔸ᶠ[E]) :=
   (Sum.elim (Sum.elim (W.realVec a).1 (W.realVec b).1) (W.realVec w).1,
@@ -188,9 +205,10 @@ abbrev realBlockVec (a b : InfinitePlace E × p → ℂ) (w : InfinitePlace E ×
 
 variable [Fintype n₀] [Fintype p]
 
-/-- For the blocks `M_l`, `M_k`, `M_ι` of an adelic matrix `M` on `(p ⊕ p) ⊕ n₀`, the real vector
-of `Φ(M_l) a + Φ(M_ι) w + Φ(M_k) b` is `M` applied to the real vectors of `a`, `b` and `w` placed in
-the three blocks. -/
+/-- For the blocks $`M_l`, $`M_k`, $`M_{\iota}` of an adelic matrix {lean}`M` on
+$`(p \oplus p) \oplus n_0`, the real vector of $`\Phi(M_l) a + \Phi(M_{\iota}) w + \Phi(M_k) b` is
+{lean}`M` applied to the real vectors of {lean}`a`, {lean}`b` and {lean}`w` placed in the three
+blocks. -/
 theorem realVec_realMatrix_mulVec_add_add
     (M : Matrix n ((p ⊕ p) ⊕ n₀) (InfiniteAdeleRing E) × Matrix n ((p ⊕ p) ⊕ n₀) 𝔸ᶠ[E])
     (a b : InfinitePlace E × p → ℂ) (w : InfinitePlace E × n₀ → ℂ) :
@@ -204,9 +222,11 @@ theorem realVec_realMatrix_mulVec_add_add
     Function.comp_apply, Sum.elim_inl, Sum.elim_inr]
   ring
 
-/-- **Block coordinates of a real vector.** Let `M` be an adelic matrix on `(p ⊕ p) ⊕ n₀` with
-blocks `M_l`, `M_k`, `M_ι` and `M_∞ M_∞ᴴ = 1`. A real vector `y` is `M` applied to the real vectors
-of its block coordinates `Φ(M_l)ᴴ y`, `Φ(M_k)ᴴ y` and `Φ(M_ι)ᴴ y`. -/
+/-- *Block coordinates of a real vector.* Let {lean}`M` be an adelic matrix on
+$`(p \oplus p) \oplus n_0` with blocks $`M_l`, $`M_k`, $`M_{\iota}` and
+$`M_{\infty} M_{\infty}^{\mathsf{H}} = 1`. A real vector {lean}`y` is {lean}`M` applied to the real
+vectors of its block coordinates $`\Phi(M_l)^{\mathsf{H}} y`, $`\Phi(M_k)^{\mathsf{H}} y` and
+$`\Phi(M_{\iota})^{\mathsf{H}} y`. -/
 theorem realVec_eq_adelicMulVec_of_mul_conjTranspose_eq_one [Fintype n] [DecidableEq n]
     (M : Matrix n ((p ⊕ p) ⊕ n₀) (InfiniteAdeleRing E) × Matrix n ((p ⊕ p) ⊕ n₀) 𝔸ᶠ[E])
     (hM : M.1 * M.1ᴴ = 1) (y : InfinitePlace E × n → ℂ) :

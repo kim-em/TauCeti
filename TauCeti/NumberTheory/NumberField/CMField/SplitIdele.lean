@@ -10,19 +10,25 @@ public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Residue.Basic
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 
+set_option doc.verso true
+
 /-!
 # Norm-one finite ideles at split places of CM fields
 
-At a place distinct from its conjugate, any residue unit lifts to an integral norm-one finite
-idele that is `1` away from the pair. The lift divides the embedded local unit
-`FiniteAdeleRing.integralUnitsOfAdicCompletion` by its conjugate. Choosing a generator of the
-residue unit group then gives a scaling whose residue has order `Nm(w) - 1`.
-By `orderOf_dvd_iff_pow_eq_one`,
-its `i`-th power reduces to `1` exactly when `Nm(w) - 1` divides `i`.
+At a place distinct from its conjugate, any residue unit lifts to an integral norm-one finite idele
+that is $`1` away from the pair. The lift divides the embedded local unit
+{name (full := IsDedekindDomain.FiniteAdeleRing.integralUnitsOfAdicCompletion)}`FiniteAdeleRing.integralUnitsOfAdicCompletion`
+by its conjugate. Choosing a generator of the residue unit group then gives a scaling whose residue
+has order $`\operatorname{Nm}(w) - 1`. By {name}`orderOf_dvd_iff_pow_eq_one`, its $`i`-th power
+reduces to $`1` exactly when $`\operatorname{Nm}(w) - 1` divides $`i`.
 
-The generator construction follows `New.Data.exists_isScalingAt_valuation_pow_iff` in
-`grh/src/New/UpperBound/Size/ShortColumns.lean` of lsernau/grh-lean, revision `72fead1`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The generator construction follows the source's lemma on the existence of a scaling at a power of a
+valuation in [grh/src/New/UpperBound/Size/ShortColumns.lean][ShortColumns] of lsernau/grh-lean,
+revision [72fead1][grhlean-72fead1] (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[ShortColumns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -35,7 +41,7 @@ namespace IsDedekindDomain.HeightOneSpectrum
 open FiniteAdeleRing
 
 /-- Every residue unit at a split place of a CM number field lifts to an integral finite idele
-of norm one that is `1` away from the place and its conjugate. -/
+of norm one that is $`1` away from the place and its conjugate. -/
 theorem exists_unitary_integral_idele_reduction_eq {E : Type*} [Field E] [NumberField E]
     [IsCMField E] (w : HeightOneSpectrum (𝓞 E)) (hw : w.conjPlace ≠ w)
     (r : (IsLocalRing.ResidueField (w.adicCompletionIntegers E))ˣ) :

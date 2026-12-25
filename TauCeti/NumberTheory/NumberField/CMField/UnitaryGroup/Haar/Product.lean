@@ -8,25 +8,34 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Haar
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PlaceProduct
 public import TauCeti.Topology.Algebra.Group.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product Haar measure on the adelic unitary group
 
-For a measure `ν` on `G_∞(s)`, `TauCeti.adelicUnitaryGroup.prodHaar E s ν` is the measure
-`ν × vol` on `G(s) = G_∞(s) × G_f`, where `vol` is the Haar measure of `G_f` with `vol(K₀) = 1`.
-It is a Haar measure when `ν` is one, and its integrals are integrals over `G_∞(s) × G_f`.
-When `G_∞(s)` is compact and `ν` is finite, the integral over `G_∞ × u K` of a continuous `F` is
-`[K₀ : K]⁻¹ f(u)` when the level `K` fixes `f g = ∫_{G_∞} F (z, g) dν(z)`
-(`TauCeti.adelicUnitaryGroup.integral_prodHaar_indicator`).
+For a measure $`\nu` on $`G_{\infty}(s)`, {forward}`TauCeti.adelicUnitaryGroup.prodHaar` applied
+to $`E`, $`s` and $`\nu` is the measure $`\nu \times \operatorname{vol}` on
+$`G(s) = G_{\infty}(s) \times G_f`, where $`\operatorname{vol}` is the Haar measure of $`G_f` with
+$`\operatorname{vol}(K_0) = 1`. It is a Haar measure when $`\nu` is one, and its integrals are
+integrals over $`G_{\infty}(s) \times G_f`. When $`G_{\infty}(s)` is compact and $`\nu` is finite,
+the integral over $`G_{\infty} \times u K` of a continuous $`F` is
+$`[K_0 : K]^{-1} f(u)` when the level $`K` fixes $`f(g) = \int_{G_{\infty}} F(z, g) \, d\nu(z)`
+({forward}`TauCeti.adelicUnitaryGroup.integral_prodHaar_indicator`).
 
 ## Attribution
 
-This follows the product `MeasureSpace` structure on `New.G` in `src/Lib/Adelic/Unitary/Defs.lean`
-and `New.Space.integral_indicator_univ_prod_coset` in
-`src/Lib/Adelic/Reduction/DefiniteClassSums.lean` of grh-lean (commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC),
+This follows the product {name}`MeasureTheory.MeasureSpace` structure on the source's unitary group
+$`G` in [src/Lib/Adelic/Unitary/Defs.lean][Defs] and the source's lemma on integrals of indicators
+of cosets in [src/Lib/Adelic/Reduction/DefiniteClassSums.lean][DefiniteClassSums] of grh-lean
+(commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic, PBC),
 https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Unitary/Defs.lean
 https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/DefiniteClassSums.lean
+
+[Defs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Unitary/Defs.lean
+[DefiniteClassSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/DefiniteClassSums.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -40,8 +49,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
   [DecidableEq ι]
 
 variable (E) in
-/-- The measure `ν × vol` on `G(s) = G_∞(s) × G_f`, for a measure `ν` on `G_∞(s)` and the Haar
-measure `vol` of `G_f` with `vol(K₀) = 1`, transported along `prodEquiv`. -/
+/-- The measure $`\nu \times \operatorname{vol}` on $`G(s) = G_{\infty}(s) \times G_f`, for a
+measure {lean}`ν` on $`G_{\infty}(s)` and the Haar measure $`\operatorname{vol}` of $`G_f` with
+$`\operatorname{vol}(K_0) = 1`, transported along {name}`prodEquiv`. -/
 def prodHaar (s : ι → ℤˣ) (ν : Measure (infiniteAdelicUnitaryGroup E s)) :
     Measure (adelicUnitaryGroup E s) :=
   (ν.prod (finiteAdelicUnitaryGroup.haar E ι)).map (prodEquiv E s).symm
@@ -52,27 +62,30 @@ theorem prodHaar_def :
     prodHaar E s ν = (ν.prod (finiteAdelicUnitaryGroup.haar E ι)).map (prodEquiv E s).symm :=
   (rfl)
 
-/-- For a Haar measure `ν` on `G_∞(s)`, the measure `ν × vol` is a Haar measure on `G(s)`. -/
+/-- For a Haar measure {lean}`ν` on $`G_{\infty}(s)`, the measure $`\nu \times \operatorname{vol}`
+is a Haar measure on $`G(s)`. -/
 instance [ν.IsHaarMeasure] : (prodHaar E s ν).IsHaarMeasure :=
   have := Measure.prod.instIsHaarMeasure ν (finiteAdelicUnitaryGroup.haar E ι)
   (prodEquiv E s).symm.isHaarMeasure_map _
 
-/-- Integrals against `ν × vol` are integrals over `G_∞(s) × G_f`. -/
+/-- Integrals against $`\nu \times \operatorname{vol}` are integrals over
+$`G_{\infty}(s) \times G_f`. -/
 theorem integral_prodHaar {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     (F : adelicUnitaryGroup E s → W) :
     ∫ g, F g ∂prodHaar E s ν =
       ∫ p, F ((prodEquiv E s).symm p) ∂ν.prod (finiteAdelicUnitaryGroup.haar E ι) :=
   integral_map_equiv (prodEquiv E s).symm.toHomeomorph.toMeasurableEquiv F
 
-/-- A function is integrable for `ν × vol` if and only if it is integrable on
-`G_∞(s) × G_f`. -/
+/-- A function is integrable for $`\nu \times \operatorname{vol}` if and only if it is integrable on
+$`G_{\infty}(s) \times G_f`. -/
 theorem integrable_prodHaar_iff {W : Type*} [NormedAddCommGroup W]
     {F : adelicUnitaryGroup E s → W} :
     Integrable F (prodHaar E s ν) ↔
       Integrable (F ∘ (prodEquiv E s).symm) (ν.prod (finiteAdelicUnitaryGroup.haar E ι)) :=
   integrable_map_equiv (prodEquiv E s).symm.toHomeomorph.toMeasurableEquiv F
 
-/-- Pushing `ν × vol` forward along `prodEquiv` gives back the product measure. -/
+/-- Pushing $`\nu \times \operatorname{vol}` forward along {name}`prodEquiv` gives back the product
+measure. -/
 @[simp]
 theorem map_prodEquiv_prodHaar :
     (prodHaar E s ν).map (prodEquiv E s) = ν.prod (finiteAdelicUnitaryGroup.haar E ι) := by
@@ -82,9 +95,10 @@ theorem map_prodEquiv_prodHaar :
 
 variable {W : Type*} [NormedAddCommGroup W] [CompactSpace (infiniteAdelicUnitaryGroup E s)]
 
-/-- **The restriction to `G_∞ × u K` is integrable.** For compact `G_∞(s)`, `F` continuous on
-`G`, a finite measure `ν` on `G_∞` and a level `K`, the restriction of `F` to the `g` with
-`g_f ∈ u K` is integrable for `ν × vol`. -/
+/-- *The restriction to $`G_{\infty} \times u K` is integrable.* For compact $`G_{\infty}(s)`,
+{lean}`F` continuous on $`G`, a finite measure {lean}`ν` on $`G_{\infty}` and a level {lean}`K`, the
+restriction of {lean}`F` to the $`g` with $`g_f \in u K` is integrable for
+$`\nu \times \operatorname{vol}`. -/
 theorem integrable_prodHaar_indicator
     [IsFiniteMeasure ν] {F : adelicUnitaryGroup E s → W} (hF : Continuous F)
     {K : Subgroup (finiteAdelicUnitaryGroup E ι)} (hK : IsUnitaryLevel K)
@@ -105,10 +119,11 @@ theorem integrable_prodHaar_indicator
   exact ((hF.comp (prodEquiv E s).symm.continuous).continuousOn.integrableOn_compact
     hC).integrable_indicator hC.measurableSet
 
-/-- **The integral over `G_∞ × u K`.** Let `G_∞(s)` be compact, `F` continuous on `G`, `ν` a
-finite measure on `G_∞`, `f g = ∫_{G_∞} F (z, g) dν(z)`, and let the level `K` fix `f` under
-right translation. Then the integral of the restriction of `F` to the `g` with `g_f ∈ u K` is
-`[K₀ : K]⁻¹ f(u)`. -/
+/-- *The integral over $`G_{\infty} \times u K`.* Let $`G_{\infty}(s)` be compact, {lean}`F`
+continuous on $`G`, {lean}`ν` a finite measure on $`G_{\infty}`,
+$`f(g) = \int_{G_{\infty}} F(z, g) \, d\nu(z)`, and let the level {lean}`K` fix {lean}`f` under
+right translation. Then the integral of the restriction of {lean}`F` to the $`g` with $`g_f \in u K`
+is $`[K_0 : K]^{-1} f(u)`. -/
 theorem integral_prodHaar_indicator [NormedSpace ℝ W]
     [IsFiniteMeasure ν] {F : adelicUnitaryGroup E s → W} (hF : Continuous F)
     {f : finiteAdelicUnitaryGroup E ι → W}

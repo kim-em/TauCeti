@@ -9,20 +9,29 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicAction
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ThetaFunctional
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.MovedSpace
 
+set_option doc.verso true
+
 /-!
 # Moving the frame of a theta functional
 
-When the adelic frame of a hermitian space is multiplied on the right by `g`, its rational
-vectors move by `g⁻¹`. Precomposing a theta functional with the Weil operator for `g` gives a
+When the adelic frame of a hermitian space is multiplied on the right by $`g`, its rational
+vectors move by $`g^{-1}`. Precomposing a theta functional with the Weil operator for $`g` gives a
 normalized theta functional for the new frame for any right-invariant probability measure.
 
 ## Attribution
 
-Compare `New.Space.IsThetaFunctional.comp` in `src/Lib/Weil/Construction/AdelicRepresentation.lean`
-and `New.Space.theta_move` in `src/Lib/Weil/Construction/CanonicalTheta.lean` of
-https://github.com/leanprover-community/riemann-hypothesis (commit `bc0e48a9c6`, Apache 2.0,
-from https://github.com/lsernau/grh-lean at `72fead1`). The proof here was derived independently
-by applying `ReproducingModel.IsThetaFunctional.transport` to the frame coordinates.
+Compare the source's composition lemma for theta functionals, New.Space.IsThetaFunctional.comp, in
+[src/Lib/Weil/Construction/AdelicRepresentation.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/Construction/AdelicRepresentation.lean)
+and the source's theta-moving lemma, New.Space.theta_move, in
+[src/Lib/Weil/Construction/CanonicalTheta.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/Construction/CanonicalTheta.lean)
+of https://github.com/leanprover-community/riemann-hypothesis (commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, from https://github.com/lsernau/grh-lean at
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)). The proof here was derived
+independently by applying
+{name (full := TauCeti.ReproducingModel.IsThetaFunctional.transport)}`ReproducingModel.IsThetaFunctional.transport`
+to the frame coordinates.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -40,7 +49,8 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W :
   {s : n → ℤˣ} {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4)
   (h₇ : IsPrimitiveRoot ζ₇ 7)
 
-/-- Moving a frame by `g` transports a theta functional by precomposition with `ω(g)`. -/
+/-- Moving a frame by {lean}`g` transports a theta functional by precomposition with $`\omega(g)`.
+-/
 theorem isThetaFunctional_comp_dataWeilRep (V : FramedHermitianSpace E s)
     {ν : Measure (((n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) ⧸ V.rationalVectors.range)}
     [IsProbabilityMeasure ν] [ν.IsAddRightInvariant] {θ : W.spaceOfData s →L[ℂ] ℂ}

@@ -7,26 +7,35 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicAction
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frame coordinates of a moved space
 
-Let `V = (J, x)` be a hermitian space over a CM field `E` with an adelic frame of signs `s`
-(`TauCeti.FramedHermitianSpace`) and `g ∈ G(s)`. The moved space `V · g = (J, x g)` has frame
-`x g`, so the adelic vector with frame coordinates `w` in `V · g` is `(x g)⁻¹ w = g⁻¹ (x⁻¹ w)`,
-for the action of `G(s)` on `𝔸^ι = E_∞^ι × 𝔸_f^ι` (`TauCeti.adelicUnitaryGroup.smul_def`).
+Let $`V = (J, x)` be a hermitian space over a CM field $`E` with an adelic frame of signs $`s`
+({name}`TauCeti.FramedHermitianSpace`) and $`g \in G(s)`. The moved space $`V \cdot g = (J, x g)`
+has frame $`x g`, so the adelic vector with frame coordinates $`w` in $`V \cdot g` is
+$`(x g)^{-1} w = g^{-1} (x^{-1} w)`, for the action of $`G(s)` on
+$`\mathbb{A}^{\iota} = E_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}`
+({name}`TauCeti.adelicUnitaryGroup.smul_def`).
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.frameCoords_smul_symm_apply`: the coordinates of the moved space
-  `V · g` are `g⁻¹ x⁻¹`.
+* {forward}`TauCeti.FramedHermitianSpace.frameCoords_smul_symm_apply`: the coordinates of the moved
+  space $`V \cdot g` are $`g^{-1} x^{-1}`.
 
 ## Provenance
 
-Adapted from `New.Space.rho_omega` in `src/Lib/Weil/DualPair/ShortIsotropicVectors.lean` of the
-community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, revision `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean), whose frame-coordinate step it isolates.
+Adapted from the source's auxiliary lemma in
+[src/Lib/Weil/DualPair/ShortIsotropicVectors.lean][ShortIsotropicVectors] of the community Riemann
+Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, revision
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean), whose frame-coordinate step it isolates.
+
+[ShortIsotropicVectors]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ShortIsotropicVectors.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -39,8 +48,8 @@ namespace TauCeti.FramedHermitianSpace
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
   {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
 
-/-- The coordinates of the moved space `V · g = (J, x g)` are `g⁻¹ x⁻¹`. As a `simp` lemma it
-fires before the matrix expansion `frameCoords_symm_apply`. -/
+/-- The coordinates of the moved space $`V \cdot g = (J, x g)` are $`g^{-1} x^{-1}`. As a
+{tactic}`simp` lemma it fires before the matrix expansion {name}`frameCoords_symm_apply`. -/
 @[simp high]
 theorem frameCoords_smul_symm_apply (g : (adelicUnitaryGroup E s)ᵐᵒᵖ) (w : ι → 𝔸[E]) :
     (g • V).frameCoords.symm w = g.unop⁻¹ • V.frameCoords.symm w := by

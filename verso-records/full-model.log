@@ -4113,3 +4113,5 @@
 2026-12-25 15:48:15 chunk 183: 500 files from TauCeti/NumberTheory/ModularForms/JacobiTheta/Sections.lean to TauCeti/NumberTheory/Multiquadratic/Cyclotomic/Quadratic/Galois.lean
 2026-12-25 16:34:20 chunk 183 done in 2765s: 500 files, chunk cost $45.82, escalated 150, errors 0; total 59051 files, $3869.09
 2026-12-25 16:34:23 chunk 184: 500 files from TauCeti/NumberTheory/Multiquadratic/Cyclotomic/RootsOfUnity.lean to TauCeti/NumberTheory/NumberField/CMField/UnitaryGroup/RealCoordinates/Matrix.lean
+2026-12-25 17:24:30 chunk 184 done in 3007s: 500 files, chunk cost $44.52, escalated 161, errors 0; total 59551 files, $3913.61
+2026-12-25 17:24:33 chunk 185: 500 files from TauCeti/NumberTheory/NumberField/CMField/UnitaryGroup/RealCoordinates/ThetaPullback.lean to TauCeti/NumberTheory/NumberField/Global/Adeles/Haar.lean

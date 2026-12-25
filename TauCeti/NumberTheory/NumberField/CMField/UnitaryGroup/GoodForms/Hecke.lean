@@ -12,6 +12,8 @@ import TauCeti.Algebra.Group.Semiconj
 import TauCeti.LinearAlgebra.End.Restrict
 import TauCeti.RepresentationTheory.AsAlgebraHom
 
+set_option doc.verso true
+
 /-!
 # Hecke operators on images of residue group algebra elements
 
@@ -21,9 +23,14 @@ A spherical operator supported away from these pairs therefore commutes with the
 action on the principal level. In particular it acts on the image of a good-label idempotent,
 so traces on these images can be compared using the same simultaneous Hecke algebra.
 
-This is the commutation and restriction in `New.Data.commute_heckeAlgebra_principalRep` and
-`New.Data.heckeOnGood` in `New/Spanning/Multiplicities/HeckeEigensystems.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead102f663d5c7a407964a13dc0cf9d977207`.
+This is the commutation and restriction in the source's lemma that the Hecke algebra commutes with
+the principal representation and the source's restriction of the Hecke operators to good forms in
+[New/Spanning/Multiplicities/HeckeEigensystems.lean][HeckeEigensystems] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[HeckeEigensystems]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Multiplicities/HeckeEigensystems.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

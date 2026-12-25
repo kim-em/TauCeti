@@ -12,50 +12,58 @@ import Mathlib.RingTheory.Flat.Stability
 import TauCeti.Algebra.Module.Torsion.Localization
 import TauCeti.LinearAlgebra.End.AntiInvariant
 import TauCeti.NumberTheory.NumberField.CMField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The valuation of S-units of a CM field on minus parts
 
-Let `L/K` be an extension of number fields with `L` a CM field, `S` a finite set of primes of `K`,
-`U` the `S`-units of `L` (the units at every prime of `L` not above `S`) and `X` the free abelian
-group on the primes of `L` above `S`. The valuation map `o : U → X`,
-`TauCeti.ClassFieldTheory.sUnitsValuation`, records the valuations of an `S`-unit at the primes
-above `S`; it is equivariant for `Aut(L/K)`. Suppose that some `c ∈ Aut(L/K)` acts on `L` as its
-complex conjugation, as it does when `K` is totally real.
+Let $`L/K` be an extension of number fields with $`L` a CM field, $`S` a finite set of primes of
+$`K`, $`U` the $`S`-units of $`L` (the units at every prime of $`L` not above $`S`) and $`X` the
+free abelian group on the primes of $`L` above $`S`. The valuation map $`o : U \to X`,
+{name}`TauCeti.ClassFieldTheory.sUnitsValuation`, records the valuations of an $`S`-unit at the
+primes above $`S`; it is equivariant for $`\operatorname{Aut}(L/K)`. Suppose that some
+$`c \in \operatorname{Aut}(L/K)` acts on $`L` as its complex conjugation, as it does when $`K` is
+totally real.
 
-The main result is that after tensoring with any `ℚ`-algebra `R` (such as `ℚ` itself, or a
-`p`-adic field containing the values of a character), `o` restricts to an isomorphism between the
-minus parts, the `-1`-eigenspaces of `c`:
+The main result is that after tensoring with any $`\mathbb{Q}`-algebra $`R` (such as $`\mathbb{Q}`
+itself, or a $`p`-adic field containing the values of a character), $`o` restricts to an isomorphism
+between the minus parts, the $`-1`-eigenspaces of $`c`:
 
-`(R ⊗ U)⁻ ≃ (R ⊗ X)⁻`.
+$`(R \otimes U)^- \simeq (R \otimes X)^-`.
 
-This is the valuation isomorphism `U⁻ ⊗ ℚ ≅ X⁻ ⊗ ℚ` that makes Gross's `p`-adic regulator
-well defined: it identifies the `χ`-components of the `p`-units and of the divisors above `p`
-for a totally odd character `χ`. The proof has three inputs:
+This is the valuation isomorphism $`U^- \otimes \mathbb{Q} \cong X^- \otimes \mathbb{Q}` that makes
+Gross's $`p`-adic regulator well defined: it identifies the $`\chi`-components of the $`p`-units and
+of the divisors above $`p` for a totally odd character $`\chi`. The proof has three inputs:
 
-* `o` has finite cokernel, because the class number of `L` kills the class group
-  (`TauCeti.finiteIndex_range_unitValuation`), so `R ⊗ o` is surjective
-  (`TauCeti.ClassFieldTheory.baseChange_sUnitsValuation_surjective`);
-* the kernel of `o` is the group of units of `𝓞 L` (`Set.unitValuation_ker`), and a unit `u` of a
-  CM field satisfies `u / c(u) ∈ μ(L)` (Mathlib's `IsCMField.unitsMulComplexConjInv`), so after
-  tensoring with `R`, which is flat over `ℤ`, the kernel of `R ⊗ o` is fixed by `c`;
+* $`o` has finite cokernel, because the class number of $`L` kills the class group
+  ({name (scope := "TauCeti.RingTheory.DedekindDomain.SInteger.Rank")}`TauCeti.finiteIndex_range_unitValuation`),
+  so $`R \otimes o` is surjective
+  ({name}`TauCeti.ClassFieldTheory.baseChange_sUnitsValuation_surjective`);
+* the kernel of $`o` is the group of units of $`\mathcal{O} L` ({name}`Set.unitValuation_ker`), and
+  a unit $`u` of a CM field satisfies $`u / c(u) \in \mu(L)` (Mathlib's
+  {name (full := NumberField.IsCMField.unitsMulComplexConjInv)}`IsCMField.unitsMulComplexConjInv`),
+  so after tensoring with $`R`, which is flat over $`\mathbb{Z}`, the kernel of $`R \otimes o` is
+  fixed by $`c`;
 * a surjection, intertwining an involution, whose kernel lies in the plus part restricts to an
-  isomorphism of minus parts when `2` is invertible (`TauCeti.End.bijective_restrict_ker_one_add`).
+  isomorphism of minus parts when $`2` is invertible
+  ({name}`TauCeti.End.bijective_restrict_ker_one_add`).
 
 ## Main definitions and results
 
-* `TauCeti.ClassFieldTheory.exists_smul_pow_eq_pow_of_mem_unit_empty`: an `S`-unit which is a
-  unit of `𝓞 L` has a nonzero power fixed by the complex conjugation.
-* `TauCeti.ClassFieldTheory.ker_baseChange_sUnitsValuation_le`: the kernel of `R ⊗ o` is fixed by
-  the complex conjugation.
-* `TauCeti.ClassFieldTheory.sUnitsValuationMinusEquiv`: the isomorphism `(R ⊗ U)⁻ ≃ (R ⊗ X)⁻`
-  induced by `R ⊗ o`.
+* {forward}`TauCeti.ClassFieldTheory.exists_smul_pow_eq_pow_of_mem_unit_empty`: an $`S`-unit which
+  is a unit of $`\mathcal{O} L` has a nonzero power fixed by the complex conjugation.
+* {forward}`TauCeti.ClassFieldTheory.ker_baseChange_sUnitsValuation_le`: the kernel of
+  $`R \otimes o` is fixed by the complex conjugation.
+* {forward}`TauCeti.ClassFieldTheory.sUnitsValuationMinusEquiv`: the isomorphism
+  $`(R \otimes U)^- \simeq (R \otimes X)^-` induced by $`R \otimes o`.
 
 ## References
 
-* S. Dasgupta, M. Kakde and K. Ventullo, *On the Gross–Stark conjecture*, Ann. of Math. 188
+* S. Dasgupta, M. Kakde and K. Ventullo, _On the Gross–Stark conjecture_, Ann. of Math. 188
   (2018), 833–870, §1, (5)–(6), and §1.1.
-* B. H. Gross, *p-adic L-series at s = 0*, J. Fac. Sci. Univ. Tokyo Sect. IA Math. 28 (1981),
+* B. H. Gross, _p-adic L-series at s = 0_, J. Fac. Sci. Univ. Tokyo Sect. IA Math. 28 (1981),
   979–994, §1.
 -/
 
@@ -72,9 +80,9 @@ variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 variable (R : Type*) [CommRing R] [Algebra ℚ R] [IsCMField L] {c : L ≃ₐ[K] L}
 
 omit [NumberField K] in
-/-- **The complex conjugation fixes the units modulo torsion**: if `c` acts on the CM field `L` as
-its complex conjugation, then an `S`-unit `u` which is a unit at every prime of `L` has a nonzero
-power fixed by `c`. Indeed `u / c(u)` is a root of unity. -/
+/-- *The complex conjugation fixes the units modulo torsion*: if {lean}`c` acts on the CM field
+{lean}`L` as its complex conjugation, then an {lean}`S`-unit {lean}`u` which is a unit at every
+prime of {lean}`L` has a nonzero power fixed by {lean}`c`. Indeed $`u / c(u)` is a root of unity. -/
 theorem exists_smul_pow_eq_pow_of_mem_unit_empty (hc : ∀ x, c x = IsCMField.complexConj L x)
     {u : (primesAbove (𝓞 K) (𝓞 L) ↑S).unit L}
     (hu : (u : Lˣ) ∈ (∅ : Set (HeightOneSpectrum (𝓞 L))).unit L) :
@@ -92,8 +100,8 @@ theorem exists_smul_pow_eq_pow_of_mem_unit_empty (hc : ∀ x, c x = IsCMField.co
   simp only [Units.val_pow_eq_pow_val, map_pow] at hval
   simpa [AlgEquiv.smul_units_def, hc, ← he] using hval
 
-/-- After tensoring with a `ℚ`-algebra `R`, the complex conjugation fixes every vector killed by
-the valuation of `S`-units. -/
+/-- After tensoring with a $`\mathbb{Q}`-algebra {lean}`R`, the complex conjugation fixes every
+vector killed by the valuation of {lean}`S`-units. -/
 theorem ker_baseChange_sUnitsValuation_le (hc : ∀ x, c x = IsCMField.complexConj L x) :
     ker ((sUnitsValuation (L := L) S).hom.toLinearMap.baseChange R) ≤
       ker (1 - ((sUnitsRep (K := K) L ↑S).ρ c).baseChange R) := by
@@ -112,11 +120,13 @@ theorem ker_baseChange_sUnitsValuation_le (hc : ∀ x, c x = IsCMField.complexCo
   rw [LinearMap.sub_apply, one_apply_eq_self, smul_sub, sub_eq_zero, hρ]
   exact_mod_cast hpow
 
-/-- **The valuation isomorphism on minus parts.** Let `L` be a CM field and `c ∈ Aut(L/K)` its
-complex conjugation. After tensoring with a `ℚ`-algebra `R`, the valuation of `S`-units restricts
-to an isomorphism from the `-1`-eigenspace of `c` on `R ⊗ U` onto the `-1`-eigenspace of `c` on the
-free `R`-module `R ⊗ X` on the primes of `L` above `S`. It is the restriction of the
-`Aut(L/K)`-equivariant map `R ⊗ o` (`TauCeti.ClassFieldTheory.coe_sUnitsValuationMinusEquiv_apply`).
+/-- *The valuation isomorphism on minus parts.* Let {lean}`L` be a CM field and
+$`c \in \operatorname{Aut}(L/K)` its complex conjugation. After tensoring with a
+$`\mathbb{Q}`-algebra {lean}`R`, the valuation of {lean}`S`-units restricts to an isomorphism from
+the $`-1`-eigenspace of {lean}`c` on $`R \otimes U` onto the $`-1`-eigenspace of {lean}`c` on the
+free {lean}`R`-module $`R \otimes X` on the primes of {lean}`L` above {lean}`S`. It is the
+restriction of the $`\operatorname{Aut}(L/K)`-equivariant map $`R \otimes o`
+({forward}`TauCeti.ClassFieldTheory.coe_sUnitsValuationMinusEquiv_apply`).
 -/
 def sUnitsValuationMinusEquiv (hc : ∀ x, c x = IsCMField.complexConj L x) :
     ker (1 + ((sUnitsRep (K := K) L ↑S).ρ c).baseChange R) ≃ₗ[R]

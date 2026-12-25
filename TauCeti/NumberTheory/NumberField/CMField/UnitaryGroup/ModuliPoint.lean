@@ -11,61 +11,79 @@ public import TauCeti.NumberTheory.NumberField.CMType.PeriodMap
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.IntegralGL
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.TorsionClass
 import TauCeti.NumberTheory.NumberField.CMField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed frames, moduli points and their isomorphisms at a level
 
-Let `E` be a CM field, `𝔸_f` its finite adeles, `Ô` the integral ones, `Φ` a CM type of `E`
-with a base embedding `φ₀ ∈ Φ`, and `n` a finite index set. The space `(E ⊗ ℝ)ⁿ` is written in
-the coordinates `Φ → n → ℂ` given by `Φ`, where `Eⁿ` sits diagonally
-(`TauCeti.CMType.vecEmbedding`) and `z ∈ Mₙ(E)` acts by `φ(z)` in the coordinate `φ`
-(`TauCeti.CMType.matrixAction`).
+Let $`E` be a CM field, $`\mathbb{A}_f` its finite adeles, {forward_lean}`Ô` the integral ones,
+$`\Phi` a CM type of $`E` with a base embedding $`\varphi_0 \in \Phi`, and $`n` a finite index set.
+The space $`(E \otimes \mathbb{R})^n` is written in the coordinates $`\Phi \to n \to \mathbb{C}`
+given by $`\Phi`, where $`E^n` sits diagonally ({name}`TauCeti.CMType.vecEmbedding`) and
+$`z \in M_n(E)` acts by $`\varphi(z)` in the coordinate $`\varphi`
+({name}`TauCeti.CMType.matrixAction`).
 
-* `(x, J)`, with `x ∈ GL_n(𝔸_f)` and `J ∈ Mₙ(ℂ)`, is a *signed frame* if `x` is a frame for some
-  `β ∈ Mₙ(E)` (`TauCeti.IsFrameFor`: `x* β x = ε·1` with `ε ∈ Ô_ℚ^×`) such that `φ₀(β) J` is
-  positive definite and `φ(β)` is positive definite for every `φ ∈ Φ` other than `φ₀`. When `J`
-  is a negative reflection `u wᵀ - 1` (`Matrix.IsNegReflection`, `1` on a line and `-1` on a
-  complement), the hermitian matrix `φ₀(β) = (φ₀(β) J) J` is congruent to a conjugate of `J`, so
-  the form of `β` has signature `(1, n - 1)` at `φ₀` and is definite at the other embeddings.
-* A *moduli point* with marked vectors indexed by `ι` is `a = (x, J, P)` with `(x, J)` a signed
-  frame, `J` a negative reflection and `P : ι → (E ⊗ ℝ)ⁿ`. It is a datum of linear algebra, not a
-  point of a moduli space: the complex torus `(E ⊗ ℝ)ⁿ / (Eⁿ ∩ x Ôⁿ)` with the complex structure of
-  a period map for `J` (`TauCeti.CMType.IsPeriodMap`), the points `P` marked on it.
-* The monoid `GU⁺` of unitary similitudes with integral inverse (`TauCeti.unitarySimilitudesPlus`)
-  and the integers `α ∈ 𝓞_Eᶥ` act on the right: `a·(g, α) = (x g, J, (α_i P_i)_i)`.
-* For a subgroup `K ⊆ GL_n(𝔸_f)`, `z ∈ GL_n(E)` is an *isomorphism `a ≅_K b` at level `K`* if
-  `x_b⁻¹ z x_a ∈ K`, `φ₀(z) J_a φ₀(z)⁻¹ = J_b` and `z P_{a,i} - P_{b,i}` lies in the image of
-  `Eⁿ ∩ x_b Ôⁿ` for every `i`. When `K ⊆ GL_n(Ô)`, so that `K` preserves `Ôⁿ`, being isomorphic
-  at level `K` is an equivalence relation, and the action of `(g, α)` turns an isomorphism at
-  level `K` into one at level `g⁻¹ K g`.
+* $`(x, J)`, with $`x \in \operatorname{GL}_n(\mathbb{A}_f)` and $`J \in M_n(\mathbb{C})`, is a
+  _signed frame_ if $`x` is a frame for some $`\beta \in M_n(E)` ({name}`TauCeti.IsFrameFor`:
+  $`x^* \beta x = \varepsilon\cdot1` with $`\varepsilon \in \hat{O}_{\mathbb{Q}}^\times`) such that
+  $`\varphi_0(\beta) J` is positive definite and $`\varphi(\beta)` is positive definite for every
+  $`\varphi \in \Phi` other than $`\varphi_0`. When $`J` is a negative reflection $`u w^T - 1`
+  ({name}`Matrix.IsNegReflection`, $`1` on a line and $`-1` on a complement), the hermitian matrix
+  $`\varphi_0(\beta) = (\varphi_0(\beta) J) J` is congruent to a conjugate of $`J`, so the form of
+  $`\beta` has signature $`(1, n - 1)` at $`\varphi_0` and is definite at the other embeddings.
+* A _moduli point_ with marked vectors indexed by $`\iota` is $`a = (x, J, P)` with $`(x, J)` a
+  signed frame, $`J` a negative reflection and $`P : \iota \to (E \otimes \mathbb{R})^n`. It is a
+  datum of linear algebra, not a point of a moduli space: the complex torus
+  $`(E \otimes \mathbb{R})^n / (E^n \cap x \hat{O}^n)` with the complex structure of a period map
+  for $`J` ({name}`TauCeti.CMType.IsPeriodMap`), the points $`P` marked on it.
+* The monoid $`\operatorname{GU}^+` of unitary similitudes with integral inverse
+  ({name}`TauCeti.unitarySimilitudesPlus`) and the integers $`\alpha \in \mathcal{O}_E^\iota` act on
+  the right: $`a\cdot(g, \alpha) = (x g, J, (\alpha_i P_i)_i)`.
+* For a subgroup $`K \subseteq \operatorname{GL}_n(\mathbb{A}_f)`, $`z \in \operatorname{GL}_n(E)`
+  is an _isomorphism $`a \cong_K b` at level $`K`_ if $`x_b^{-1} z x_a \in K`,
+  $`\varphi_0(z) J_a \varphi_0(z)^{-1} = J_b` and $`z P_{a,i} - P_{b,i}` lies in the image of
+  $`E^n \cap x_b \hat{O}^n` for every $`i`. When $`K \subseteq \operatorname{GL}_n(\hat{O})`, so
+  that $`K` preserves $`\hat{O}^n`, being isomorphic at level $`K` is an equivalence relation, and
+  the action of $`(g, \alpha)` turns an isomorphism at level $`K` into one at level $`g^{-1} K g`.
 
 ## Main definitions
 
-* `TauCeti.IsSignedFrame Φ φ₀ x J`: `(x, J)` is a signed frame.
-* `TauCeti.ModuliPoint Φ φ₀ n ι`: moduli points with marked vectors indexed by `ι`.
-* `TauCeti.ModuliPoint.act`: the right action `a·(g, α)`.
-* `TauCeti.ModuliPoint.IsLevelIso K z a b`: `z` is an isomorphism `a ≅_K b` at level `K`.
+* {forward}`TauCeti.IsSignedFrame` applied to $`\Phi`, $`\varphi_0`, $`x`, $`J`: $`(x, J)` is a
+  signed frame.
+* {forward}`TauCeti.ModuliPoint` applied to $`\Phi`, $`\varphi_0`, $`n`, $`\iota`: moduli points
+  with marked vectors indexed by $`\iota`.
+* {forward}`TauCeti.ModuliPoint.act`: the right action $`a\cdot(g, \alpha)`.
+* {forward}`TauCeti.ModuliPoint.IsLevelIso` applied to $`K`, $`z`, $`a`, $`b`: $`z` is an
+  isomorphism $`a \cong_K b` at level $`K`.
 
 ## Main results
 
-* `TauCeti.IsSignedFrame.mul`, `TauCeti.IsSignedFrame.map_mul`: signed frames are preserved by
-  unitary similitudes on the right and, conjugating `J` by `φ₀(z)`, by `z ∈ GL_n(E)` on the left.
-* `TauCeti.ModuliPoint.exists_isPeriodMap`: the reflection of a moduli point has a period map.
-* `TauCeti.ModuliPoint.act_one`, `TauCeti.ModuliPoint.act_act`: the action is a right action.
-* `TauCeti.ModuliPoint.isLevelIso_equivalence`: for `K ⊆ GL_n(Ô)`, being isomorphic at level `K`
-  is an equivalence relation.
-* `TauCeti.ModuliPoint.IsLevelIso.act`: an isomorphism at level `K` is one between the moved
-  points at level `g⁻¹ K g`.
+* {forward}`TauCeti.IsSignedFrame.mul`, {forward}`TauCeti.IsSignedFrame.map_mul`: signed frames are
+  preserved by unitary similitudes on the right and, conjugating $`J` by $`\varphi_0(z)`, by
+  $`z \in \operatorname{GL}_n(E)` on the left.
+* {forward}`TauCeti.ModuliPoint.exists_isPeriodMap`: the reflection of a moduli point has a period
+  map.
+* {forward}`TauCeti.ModuliPoint.act_one`, {forward}`TauCeti.ModuliPoint.act_act`: the action is a
+  right action.
+* {forward}`TauCeti.ModuliPoint.isLevelIso_equivalence`: for
+  $`K \subseteq \operatorname{GL}_n(\hat{O})`, being isomorphic at level $`K` is an equivalence
+  relation.
+* {forward}`TauCeti.ModuliPoint.IsLevelIso.act`: an isomorphism at level $`K` is one between the
+  moved points at level $`g^{-1} K g`.
 
 ## References
 
-* the folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, file `Lib/Shimura/Uniformisation/AdelicFrames`
-  (`New.Variety.IsSignedFrame`, `New.Variety.IsSignedFrame.mul`, `New.Variety.ModuliPoint`,
-  `New.Variety.ModuliPoint.act`, `New.Variety.ModuliPoint.IsLevelIso`); Apache 2.0, Copyright
-  2026 Anthropic, PBC. The definitions follow those declarations, with the marked vectors indexed
-  by any type, the coordinates `Φ → n → ℂ` in place of the infinite places, and the signed-frame
-  lemma split into its left and right halves.
+* the folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, file
+  [Lib/Shimura/Uniformisation/AdelicFrames](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/Lib/Shimura/Uniformisation/AdelicFrames.lean)
+  (the source's New.Variety.IsSignedFrame, the source's New.Variety.IsSignedFrame.mul, the source's
+  New.Variety.ModuliPoint, the source's New.Variety.ModuliPoint.act, the source's
+  New.Variety.ModuliPoint.IsLevelIso); Apache 2.0, Copyright 2026 Anthropic, PBC. The definitions
+  follow those declarations, with the marked vectors indexed by any type, the coordinates
+  $`\Phi \to n \to \mathbb{C}` in place of the infinite places, and the signed-frame lemma split
+  into its left and right halves.
 -/
 
 public section
@@ -81,9 +99,9 @@ universe u v
 variable {E : Type u} [Field E] [NumberField E] [IsCMField E] (Φ : CMType E) (φ₀ : Φ)
   {n : Type v} [Fintype n] [DecidableEq n]
 
-/-- `(x, J)` is a **signed frame** if `x ∈ GL_n(𝔸_f)` is a frame for some `β ∈ Mₙ(E)` such that
-`φ₀(β) J` is positive definite and `φ(β)` is positive definite for every `φ ∈ Φ` other than the
-base embedding `φ₀`. -/
+/-- $`(x, J)` is a *signed frame* if $`x \in \operatorname{GL}_n(\mathbb{A}_f)` is a frame for some
+$`\beta \in M_n(E)` such that $`\varphi_0(\beta) J` is positive definite and $`\varphi(\beta)` is
+positive definite for every $`\varphi \in \Phi` other than the base embedding {lean}`φ₀`. -/
 def IsSignedFrame (x : GL n 𝔸ᶠ[E]) (J : Matrix n n ℂ) : Prop :=
   ∃ β : Matrix n n E, IsFrameFor E β x ∧ (β.map (φ₀ : E →+* ℂ) * J).PosDef ∧
     ∀ φ : Φ, φ ≠ φ₀ → (β.map (φ : E →+* ℂ)).PosDef
@@ -95,12 +113,13 @@ theorem isSignedFrame_iff {x : GL n 𝔸ᶠ[E]} {J : Matrix n n ℂ} :
       (β.map (φ₀ : E →+* ℂ) * J).PosDef ∧ ∀ φ : Φ, φ ≠ φ₀ → (β.map (φ : E →+* ℂ)).PosDef :=
   Iff.rfl
 
-/-- `(1, 1)` is a signed frame, for the matrix `β = 1`. -/
+/-- $`(1, 1)` is a signed frame, for the matrix $`\beta = 1`. -/
 theorem isSignedFrame_one : IsSignedFrame Φ φ₀ (1 : GL n 𝔸ᶠ[E]) 1 :=
   ⟨1, isFrameFor_one, by simpa using PosDef.one, fun _ _ ↦ by simpa using PosDef.one⟩
 
-/-- **Signed frames under unitary similitudes**: if `(x, J)` is a signed frame and `g ∈ GU`, then
-`(x g, J)` is a signed frame, for a positive rational multiple of the matrix of `x`. -/
+/-- *Signed frames under unitary similitudes*: if $`(x, J)` is a signed frame and
+$`g \in \operatorname{GU}`, then $`(x g, J)` is a signed frame, for a positive rational multiple of
+the matrix of {lean}`x`. -/
 theorem IsSignedFrame.mul {x g : GL n 𝔸ᶠ[E]} {J : Matrix n n ℂ} (h : IsSignedFrame Φ φ₀ x J)
     (hg : g ∈ unitarySimilitudes E n) : IsSignedFrame Φ φ₀ (x * g) J := by
   obtain ⟨β, hβ, h₀, hφ⟩ := h
@@ -117,9 +136,9 @@ theorem IsSignedFrame.mul {x g : GL n 𝔸ᶠ[E]} {J : Matrix n n ℂ} (h : IsSi
   · rw [hmap]
     exact (hφ φ hne).smul hc'
 
-/-- **Signed frames under a rational change of basis**: if `(x, J)` is a signed frame and
-`z ∈ GL_n(E)`, then `(z x, φ₀(z) J φ₀(z)⁻¹)` is a signed frame, for the matrix
-`(z⁻¹)* β z⁻¹`. -/
+/-- *Signed frames under a rational change of basis*: if $`(x, J)` is a signed frame and
+$`z \in \operatorname{GL}_n(E)`, then $`(z x, \varphi_0(z) J \varphi_0(z)^{-1})` is a signed frame,
+for the matrix $`(z^{-1})^* \beta z^{-1}`. -/
 theorem IsSignedFrame.map_mul {x : GL n 𝔸ᶠ[E]} {J : Matrix n n ℂ} (h : IsSignedFrame Φ φ₀ x J)
     (z : GL n E) :
     IsSignedFrame Φ φ₀ (GeneralLinearGroup.map (algebraMap E 𝔸ᶠ[E]) z * x)
@@ -146,20 +165,23 @@ theorem IsSignedFrame.map_mul {x : GL n 𝔸ᶠ[E]} {J : Matrix n n ℂ} (h : Is
     exact (GeneralLinearGroup.map _ z)⁻¹.isUnit.posDef_star_left_conjugate_iff.2 (hφ φ hne)
 
 variable (Φ φ₀ n) in
-/-- A **moduli point** with marked vectors indexed by `ι`: a signed frame `(x, J)` whose matrix
-`J` is a negative reflection, together with vectors `P_i` of `(E ⊗ ℝ)ⁿ`, written in the
-coordinates `Φ → n → ℂ`. -/
+/-- A *moduli point* with marked vectors indexed by {lean}`ι`: a signed frame $`(x, J)` whose matrix
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` is a negative reflection,
+together with vectors $`P_i` of $`(E \otimes \mathbb{R})^n`, written in the coordinates
+$`\Phi \to n \to \mathbb{C}`. -/
 @[ext]
 structure ModuliPoint (ι : Type*) where
-  /-- The finite adelic frame `x`, which gives the lattice `Eⁿ ∩ x Ôⁿ`. -/
+  /-- The finite adelic frame $`x`, which gives the lattice $`E^n \cap x \hat{O}^n`. -/
   frame : GL n 𝔸ᶠ[E]
-  /-- The matrix `J`, which gives the complex structure at the base embedding `φ₀`. -/
+  /-- The matrix {name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J`, which gives
+  the complex structure at the base embedding {lean}`φ₀`. -/
   reflection : Matrix n n ℂ
-  /-- The marked vectors `P_i`. -/
+  /-- The marked vectors $`P_i`. -/
   markedPoint : ι → Φ → n → ℂ
-  /-- `(x, J)` is a signed frame. -/
+  /-- $`(x, J)` is a signed frame. -/
   isSignedFrame : IsSignedFrame Φ φ₀ frame reflection
-  /-- `J` is a negative reflection, `1` on a line and `-1` on a complement. -/
+  /-- {name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` is a negative reflection,
+  $`1` on a line and $`-1` on a complement. -/
   isNegReflection : reflection.IsNegReflection
 
 namespace ModuliPoint
@@ -170,15 +192,17 @@ variable {ι : Type*} (a b c : ModuliPoint Φ φ₀ n ι)
 theorem reflection_mul_self : a.reflection * a.reflection = 1 :=
   a.isNegReflection.mul_self
 
-/-- The reflection of a moduli point has a period map: a complex structure on `(E ⊗ ℝ)ⁿ` that is
-`i J` at `φ₀` and `i` at the other embeddings of `Φ`. -/
+/-- The reflection of a moduli point has a period map: a complex structure on
+$`(E \otimes \mathbb{R})^n` that is $`i J` at {lean}`φ₀` and $`i` at the other embeddings of
+{lean}`Φ`. -/
 theorem exists_isPeriodMap :
     ∃ (W : Type (max u v)) (_ : AddCommGroup W) (_ : Module ℝ W) (_ : Module ℂ W)
       (_ : IsScalarTower ℝ ℂ W) (Q : (Φ → n → ℂ) ≃ₗ[ℝ] W), CMType.IsPeriodMap Φ φ₀ a.reflection Q :=
   CMType.exists_isPeriodMap (Φ := Φ) (φ₀ := φ₀) a.reflection_mul_self
 
-/-- The **right action** `a·(g, α) = (x g, J, (α_i P_i)_i)` of `g ∈ GU⁺` and of integers
-`α ∈ 𝓞_Eᶥ`, where `α_i` acts on `(E ⊗ ℝ)ⁿ` as the scalar matrix `α_i`. -/
+/-- The *right action* $`a\cdot(g, \alpha) = (x g, J, (\alpha_i P_i)_i)` of
+$`g \in \operatorname{GU}^+` and of integers $`\alpha \in \mathcal{O}_E^\iota`, where $`\alpha_i`
+acts on $`(E \otimes \mathbb{R})^n` as the scalar matrix $`\alpha_i`. -/
 def act (g : unitarySimilitudesPlus E n) (α : ι → 𝓞 E) : ModuliPoint Φ φ₀ n ι where
   frame := a.frame * g
   reflection := a.reflection
@@ -210,7 +234,8 @@ theorem act_one : a.act 1 1 = a := by
   · funext i
     simp
 
-/-- The action is a right action: `(a·(g, α))·(g', α') = a·(g g', α' α)`. -/
+/-- The action is a right action:
+$`(a\cdot(g, \alpha))\cdot(g', \alpha') = a\cdot(g g', \alpha' \alpha)`. -/
 theorem act_act (g g' : unitarySimilitudesPlus E n) (α α' : ι → 𝓞 E) :
     (a.act g α).act g' α' = a.act (g * g') (α' * α) := by
   ext : 1
@@ -221,25 +246,28 @@ theorem act_act (g g' : unitarySimilitudesPlus E n) (α α' : ι → 𝓞 E) :
 
 variable (K : Subgroup (GL n 𝔸ᶠ[E]))
 
-/-- `z ∈ GL_n(E)` is an **isomorphism `a ≅_K b` at level `K`** between moduli points
-`a = (x, J, P)` and `b = (x', J', P')`: `x'⁻¹ z x ∈ K`, `φ₀(z) J φ₀(z)⁻¹ = J'`, and every
-`z P_i - P'_i` lies in the image of `Eⁿ ∩ x' Ôⁿ` in `(E ⊗ ℝ)ⁿ`. -/
+/-- $`z \in \operatorname{GL}_n(E)` is an *isomorphism $`a \cong_K b` at level {lean}`K`* between
+moduli points $`a = (x, J, P)` and $`b = (x', J', P')`: $`x'^{-1} z x \in K`,
+$`\varphi_0(z) J \varphi_0(z)^{-1} = J'`, and every $`z P_i - P'_i` lies in the image of
+$`E^n \cap x' \hat{O}^n` in $`(E \otimes \mathbb{R})^n`. -/
 @[mk_iff]
 structure IsLevelIso (z : GL n E) (a b : ModuliPoint Φ φ₀ n ι) : Prop where
-  /-- `x'⁻¹ z x` lies in the level `K`. -/
+  /-- $`x'^{-1} z x` lies in the level {lean}`K`. -/
   mem_level : b.frame⁻¹ * GeneralLinearGroup.map (algebraMap E 𝔸ᶠ[E]) z * a.frame ∈ K
-  /-- `z` conjugates `J` to `J'` at `φ₀`. -/
+  /-- {lean}`z` conjugates {name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` to
+  $`J'` at {lean}`φ₀`. -/
   reflection_eq :
     ConjAct.toConjAct (GeneralLinearGroup.map (φ₀ : E →+* ℂ) z) • a.reflection = b.reflection
-  /-- `z` carries each marked vector of `a` to that of `b`, modulo the lattice of `x'`. -/
+  /-- {lean}`z` carries each marked vector of {lean}`a` to that of {lean}`b`, modulo the lattice of
+  $`x'`. -/
   sub_mem (i : ι) : Φ.matrixAction z (a.markedPoint i) - b.markedPoint i ∈
     b.frame.frameLattice.toAddSubgroup.map Φ.vecEmbedding
 
 variable {K a b c}
 
 omit [IsCMField E] in
-/-- If `x'⁻¹ z x ∈ GL_n(Ô)`, then `z` carries the image of `Eⁿ ∩ x Ôⁿ` into that of
-`Eⁿ ∩ x' Ôⁿ`. -/
+/-- If $`x'^{-1} z x \in \operatorname{GL}_n(\hat{O})`, then {lean}`z` carries the image of
+$`E^n \cap x \hat{O}^n` into that of $`E^n \cap x' \hat{O}^n`. -/
 private theorem matrixAction_mem_map_frameLattice {x x' : GL n 𝔸ᶠ[E]} {z : GL n E}
     (hz : x'⁻¹ * GeneralLinearGroup.map (algebraMap E 𝔸ᶠ[E]) z * x ∈
       (integralGL E n).range)
@@ -250,15 +278,15 @@ private theorem matrixAction_mem_map_frameLattice {x x' : GL n 𝔸ᶠ[E]} {z : 
     (Φ.matrixAction_vecEmbedding _ _).symm⟩
   simpa using (mem_range_integralGL_iff.1 hz).1 i j
 
-/-- Every moduli point is isomorphic to itself at every level, through `z = 1`. -/
+/-- Every moduli point is isomorphic to itself at every level, through $`z = 1`. -/
 theorem IsLevelIso.refl (K : Subgroup (GL n 𝔸ᶠ[E])) (a : ModuliPoint Φ φ₀ n ι) :
     IsLevelIso K 1 a a where
   mem_level := by simp
   reflection_eq := by simp
   sub_mem i := by simp
 
-/-- At a level `K ⊆ GL_n(Ô)`, the inverse of an isomorphism `a ≅_K b` is an isomorphism
-`b ≅_K a`. -/
+/-- At a level $`K \subseteq \operatorname{GL}_n(\hat{O})`, the inverse of an isomorphism
+$`a \cong_K b` is an isomorphism $`b \cong_K a`. -/
 theorem IsLevelIso.symm (hK : K ≤ (integralGL E n).range) {z : GL n E} (h : IsLevelIso K z a b) :
     IsLevelIso K z⁻¹ b a := by
   have hk : a.frame⁻¹ * GeneralLinearGroup.map (algebraMap E 𝔸ᶠ[E]) z⁻¹ * b.frame ∈ K := by
@@ -272,8 +300,8 @@ theorem IsLevelIso.symm (hK : K ≤ (integralGL E n).range) {z : GL n E} (h : Is
     rw [e]
     exact neg_mem (matrixAction_mem_map_frameLattice (hK hk) (h.sub_mem i))
 
-/-- At a level `K ⊆ GL_n(Ô)`, isomorphisms `a ≅_K b` and `b ≅_K c` compose to an isomorphism
-`a ≅_K c`. -/
+/-- At a level $`K \subseteq \operatorname{GL}_n(\hat{O})`, isomorphisms $`a \cong_K b` and
+$`b \cong_K c` compose to an isomorphism $`a \cong_K c`. -/
 theorem IsLevelIso.trans (hK : K ≤ (integralGL E n).range) {z z' : GL n E}
     (h : IsLevelIso K z a b) (h' : IsLevelIso K z' b c) : IsLevelIso K (z' * z) a c := by
   refine ⟨?_, ?_, fun i ↦ ?_⟩
@@ -288,15 +316,16 @@ theorem IsLevelIso.trans (hK : K ≤ (integralGL E n).range) {z z' : GL n E}
     exact add_mem (matrixAction_mem_map_frameLattice (hK h'.mem_level) (h.sub_mem i))
       (h'.sub_mem i)
 
-/-- **Isomorphism at a level is an equivalence relation** on moduli points, for a level
-`K ⊆ GL_n(Ô)`. -/
+/-- *Isomorphism at a level is an equivalence relation* on moduli points, for a level
+$`K \subseteq \operatorname{GL}_n(\hat{O})`. -/
 theorem isLevelIso_equivalence (hK : K ≤ (integralGL E n).range) :
     Equivalence fun a b : ModuliPoint Φ φ₀ n ι ↦ ∃ z, IsLevelIso K z a b :=
   ⟨fun a ↦ ⟨1, .refl K a⟩, fun ⟨z, h⟩ ↦ ⟨z⁻¹, h.symm hK⟩,
     fun ⟨z, h⟩ ⟨z', h'⟩ ↦ ⟨z' * z, h.trans hK h'⟩⟩
 
-/-- **Isomorphisms under the action**: an isomorphism `a ≅_K b` at level `K` is an isomorphism
-`a·(g, α) ≅ b·(g, α)` at level `g⁻¹ K g`, the subgroup of the `k` with `g k g⁻¹ ∈ K`. -/
+/-- *Isomorphisms under the action*: an isomorphism $`a \cong_K b` at level {lean}`K` is an
+isomorphism $`a\cdot(g, \alpha) \cong b\cdot(g, \alpha)` at level $`g^{-1} K g`, the subgroup of the
+$`k` with $`g k g^{-1} \in K`. -/
 theorem IsLevelIso.act {z : GL n E} (h : IsLevelIso K z a b) (g : unitarySimilitudesPlus E n)
     (α : ι → 𝓞 E) :
     IsLevelIso (K.comap (MulAut.conj (g : GL n 𝔸ᶠ[E])).toMonoidHom) z (a.act g α) (b.act g α) := by

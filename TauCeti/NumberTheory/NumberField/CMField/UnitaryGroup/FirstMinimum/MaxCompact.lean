@@ -9,44 +9,50 @@ public import Mathlib.GroupTheory.DoubleCoset
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FirstMinimum
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.MaxCompact
 import Mathlib.Analysis.CStarAlgebra.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of the height under the standard compact subgroup
 
-Let `V = (J, x)` be a framed hermitian space of signs `s` over a CM field `E`, and let
-`K = K_∞(s) × K₀` be the standard compact subgroup of `G(s)`
-(`TauCeti.adelicUnitaryGroup.maxCompact`). Moving `V` by `k ∈ K` changes neither its lattice nor
-the length of any rational vector. The lattice is unchanged because the finite component `k_f`
-lies in `K₀ ⊆ GL_n(Ô)`
-(`TauCeti.FramedHermitianSpace.lattice_smul_of_mem_integralAdelicUnitaryGroup`).
-The lengths are unchanged because at every infinite place `w` the archimedean coordinates in the
-frame `x` are those in the frame `x k` multiplied by the matrix of `k` at `w`, which is unitary for
-the identity form when `k_∞ ∈ K_∞(s)`. Hence the first minimum is unchanged, and the height
-`ht_V(g) = λ(V·g)⁻¹` is right invariant under `K`. Together with its left invariance under the
-rational points `Γ_V` (`TauCeti.FramedHermitianSpace.height_rationalEmbedding_mul`), the height is
-constant on every double coset `Γ_V g K`.
+Let $`V = (J, x)` be a framed hermitian space of signs $`s` over a CM field $`E`, and let
+$`K = K_{\infty}(s) \times K_0` be the standard compact subgroup of $`G(s)`
+({name}`TauCeti.adelicUnitaryGroup.maxCompact`). Moving $`V` by $`k \in K` changes neither its
+lattice nor the length of any rational vector. The lattice is unchanged because the finite component
+$`k_f` lies in $`K_0 \subseteq \operatorname{GL}_n(\hat{O})`
+({name}`TauCeti.FramedHermitianSpace.lattice_smul_of_mem_integralAdelicUnitaryGroup`). The lengths
+are unchanged because at every infinite place $`w` the archimedean coordinates in the frame $`x` are
+those in the frame $`x k` multiplied by the matrix of $`k` at $`w`, which is unitary for the
+identity form when $`k_{\infty} \in K_{\infty}(s)`. Hence the first minimum is unchanged, and the
+height $`ht_V(g) = \lambda(V \cdot g)^{-1}` is right invariant under $`K`. Together with its left
+invariance under the rational points $`\Gamma_V`
+({name}`TauCeti.FramedHermitianSpace.height_rationalEmbedding_mul`), the height is constant on every
+double coset $`\Gamma_V g K`.
 
 No hypothesis on the frame or on the Gram matrix is needed: the invariance holds for every space
 with an adelic frame.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.archCoordsAt_eq_archMatrixAt_mulVec`: the archimedean coordinates
-  at `w` in the frame `x` are the matrix of `h` at `w` applied to those in the frame `x h`.
-* `TauCeti.FramedHermitianSpace.vectorLength_smul_of_mem_maxCompact`: moving by `k` with
-  `k_∞ ∈ K_∞(s)` preserves the length of every rational vector.
-* `TauCeti.FramedHermitianSpace.vectorLength_le_mul_vectorLength_smul`: moving by `h` changes
-  lengths by at most the operator norm of the archimedean matrices of `h`.
-* `TauCeti.FramedHermitianSpace.firstMinimum_smul_of_mem_maxCompact`: moving by `k ∈ K` preserves
-  the first minimum.
-* `TauCeti.FramedHermitianSpace.height_mul_of_mem_maxCompact`: `ht_V(g k) = ht_V(g)` for `k ∈ K`.
-* `TauCeti.FramedHermitianSpace.height_eq_of_mem_doubleCoset`: `ht_V` is constant on the double
-  cosets `Γ_V g K`.
+* {forward}`TauCeti.FramedHermitianSpace.archCoordsAt_eq_archMatrixAt_mulVec`: the archimedean
+  coordinates at $`w` in the frame $`x` are the matrix of $`h` at $`w` applied to those in the frame
+  $`x h`.
+* {forward}`TauCeti.FramedHermitianSpace.vectorLength_smul_of_mem_maxCompact`: moving by $`k` with
+  $`k_{\infty} \in K_{\infty}(s)` preserves the length of every rational vector.
+* {forward}`TauCeti.FramedHermitianSpace.vectorLength_le_mul_vectorLength_smul`: moving by $`h`
+  changes lengths by at most the operator norm of the archimedean matrices of $`h`.
+* {forward}`TauCeti.FramedHermitianSpace.firstMinimum_smul_of_mem_maxCompact`: moving by $`k \in K`
+  preserves the first minimum.
+* {forward}`TauCeti.FramedHermitianSpace.height_mul_of_mem_maxCompact`: $`ht_V(g k) = ht_V(g)` for
+  $`k \in K`.
+* {forward}`TauCeti.FramedHermitianSpace.height_eq_of_mem_doubleCoset`: $`ht_V` is constant on the
+  double cosets $`\Gamma_V g K`.
 
 ## References
 
 The route of the formal proof of the short proof of the generalized Riemann hypothesis: the folder
-`grh` of https://github.com/lsernau/grh-lean at commit
+grh of https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
 
@@ -66,8 +72,8 @@ namespace FramedHermitianSpace
 
 variable (V : FramedHermitianSpace E s)
 
-/-- The local archimedean coordinates at `w` of a rational vector in `V` are the matrix of `h` at
-`w` applied to its local coordinates in the moved space `V·h`. -/
+/-- The local archimedean coordinates at {lean}`w` of a rational vector in {lean}`V` are the matrix
+of {lean}`h` at {lean}`w` applied to its local coordinates in the moved space $`V\cdot h`. -/
 theorem archCoordsAt_eq_archMatrixAt_mulVec (h : adelicUnitaryGroup E s) (w : InfinitePlace E)
     (y : ι → E) :
     V.archCoordsAt w y = WithLp.toLp 2
@@ -77,9 +83,9 @@ theorem archCoordsAt_eq_archMatrixAt_mulVec (h : adelicUnitaryGroup E s) (w : In
     mulVec_apply_eq_sum]
   simp only [adelicUnitaryGroup.archMatrixAt_apply, archCoordsAt_apply]
 
-/-- Moving `V` by an element `k` whose infinite component lies in `K_∞(s)` preserves the norm of
-the local archimedean coordinates at every infinite place, the matrix of `k` there being
-unitary. -/
+/-- Moving {lean}`V` by an element {lean}`k` whose infinite component lies in $`K_{\infty}(s)`
+preserves the norm of the local archimedean coordinates at every infinite place, the matrix of
+{lean}`k` there being unitary. -/
 theorem norm_archCoordsAt_smul_of_mem_maxCompact {k : adelicUnitaryGroup E s}
     (hk : adelicUnitaryGroup.infinitePart E s k ∈ infiniteAdelicUnitaryGroup.maxCompact E s)
     (w : InfinitePlace E) (y : ι → E) :
@@ -88,8 +94,8 @@ theorem norm_archCoordsAt_smul_of_mem_maxCompact {k : adelicUnitaryGroup E s}
     ContinuousLinearMap.norm_map_of_mem_unitary (Unitary.map_mem toEuclideanCLM
       ((adelicUnitaryGroup.infinitePart_mem_maxCompact_iff k).1 hk w))]
 
-/-- Moving `V` by an element whose infinite component lies in `K_∞(s)` preserves the length of
-every rational vector. -/
+/-- Moving {lean}`V` by an element whose infinite component lies in $`K_{\infty}(s)` preserves the
+length of every rational vector. -/
 @[simp]
 theorem vectorLength_smul_of_mem_maxCompact {k : adelicUnitaryGroup E s}
     (hk : adelicUnitaryGroup.infinitePart E s k ∈ infiniteAdelicUnitaryGroup.maxCompact E s)
@@ -100,8 +106,9 @@ theorem vectorLength_smul_of_mem_maxCompact {k : adelicUnitaryGroup E s}
     V.norm_archCoordsAt_smul_of_mem_maxCompact hk]
 
 open scoped Matrix.Norms.L2Operator in
-/-- **Lengths under an archimedean move.** If the complex matrix of `h ∈ G(s)` has operator norm at
-most `C` at every infinite place, then `‖y‖_V ≤ C ‖y‖_{V·h}` for every rational vector `y`. -/
+/-- *Lengths under an archimedean move.* If the complex matrix of $`h \in G(s)` has operator norm at
+most {lean}`C` at every infinite place, then $`\|y\|_V \le C \|y\|_{V\cdot h}` for every rational
+vector {lean}`y`. -/
 theorem vectorLength_le_mul_vectorLength_smul (h : adelicUnitaryGroup E s) {C : ℝ}
     (hC : ∀ w, ‖adelicUnitaryGroup.archMatrixAt w h‖ ≤ C) (y : ι → E) :
     V.vectorLength y ≤ C * (MulOpposite.op h • V).vectorLength y := by
@@ -119,8 +126,8 @@ theorem vectorLength_le_mul_vectorLength_smul (h : adelicUnitaryGroup E s) {C : 
   rw [← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) (hplace w) 2
 
-/-- **The standard compact subgroup preserves the first minimum**: `λ(V·k) = λ(V)` for `k` in
-`K_∞(s) × K₀`. -/
+/-- *The standard compact subgroup preserves the first minimum*: $`\lambda(V \cdot k) = \lambda(V)`
+for {lean}`k` in $`K_{\infty}(s) \times K_0`. -/
 @[simp]
 theorem firstMinimum_smul_of_mem_maxCompact {k : adelicUnitaryGroup E s}
     (hk : k ∈ adelicUnitaryGroup.maxCompact E s) :
@@ -131,16 +138,16 @@ theorem firstMinimum_smul_of_mem_maxCompact {k : adelicUnitaryGroup E s}
   rw [firstMinimum_def, firstMinimum_def, hlen,
     V.lattice_smul_of_mem_integralAdelicUnitaryGroup (MulOpposite.op k) hk.2]
 
-/-- **The height is right invariant under the standard compact subgroup**: `ht_V(g k) = ht_V(g)`
-for `k` in `K_∞(s) × K₀`. -/
+/-- *The height is right invariant under the standard compact subgroup*: $`ht_V(g k) = ht_V(g)`
+for {lean}`k` in $`K_{\infty}(s) \times K_0`. -/
 @[simp]
 theorem height_mul_of_mem_maxCompact (g : adelicUnitaryGroup E s) {k : adelicUnitaryGroup E s}
     (hk : k ∈ adelicUnitaryGroup.maxCompact E s) : V.height (g * k) = V.height g := by
   rw [height_def, height_def, MulOpposite.op_mul, mul_smul,
     (MulOpposite.op g • V).firstMinimum_smul_of_mem_maxCompact hk]
 
-/-- **The height is constant on the double cosets `Γ_V g K`**, for `Γ_V` the rational points of
-`V` and `K = K_∞(s) × K₀` the standard compact subgroup. -/
+/-- *The height is constant on the double cosets $`\Gamma_V g K`*, for $`\Gamma_V` the rational
+points of {lean}`V` and $`K = K_{\infty}(s) \times K_0` the standard compact subgroup. -/
 theorem height_eq_of_mem_doubleCoset {g g' : adelicUnitaryGroup E s}
     (hg' : g' ∈ DoubleCoset.doubleCoset g V.rationalPoints (adelicUnitaryGroup.maxCompact E s)) :
     V.height g' = V.height g := by

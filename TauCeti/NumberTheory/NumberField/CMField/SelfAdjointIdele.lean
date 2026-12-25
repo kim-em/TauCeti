@@ -15,48 +15,58 @@ import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.CM
 import TauCeti.NumberTheory.QuadraticForm.Global.ArchimedeanSymbol
 import TauCeti.NumberTheory.QuadraticForm.Global.IdeleCharacter
 import TauCeti.NumberTheory.QuadraticForm.Global.SignPrescription
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-adjoint finite ideles of a CM field
 
-Let `L` be a CM field with maximal real subfield `L⁺`, and let complex conjugation act on the
-finite adeles `𝔸ᶠ[L]` as `star`. Every finite idele of `L⁺` is a principal idele times a norm from
-`L` (`TauCeti.NumberField.IsCMField.exists_eq_algebraMap_mul_finiteAdeleNorm`). By Galois descent
-the self-adjoint finite ideles of `L` are the finite ideles of `L⁺`, and the norm of a finite idele
-`z` of `L`, read in `L`, is `z · star z`. So a finite idele `t` of `L` is self-adjoint exactly
-when `t = a · z · star z` for some `a ∈ Lˣ` with `star a = a` and some finite idele `z` of `L`
-(`TauCeti.NumberField.IsCMField.isSelfAdjoint_iff_exists_eq_algebraMap_mul_mul_star`).
+Let $`L` be a CM field with maximal real subfield $`L^+`, and let complex conjugation act on the
+finite adeles $`\mathbb{A}^f[L]` as {name}`star`. Every finite idele of $`L^+` is a principal idele
+times a norm from $`L`
+({forward}`TauCeti.NumberField.IsCMField.exists_eq_algebraMap_mul_finiteAdeleNorm`). By Galois
+descent the self-adjoint finite ideles of $`L` are the finite ideles of $`L^+`, and the norm of a
+finite idele $`z` of $`L`, read in $`L`, is $`z \cdot \operatorname{star}(z)`. So a finite idele
+$`t` of $`L` is self-adjoint exactly when $`t = a \cdot z \cdot \operatorname{star}(z)` for some
+$`a \in L^x` with $`\operatorname{star}(a) = a` and some finite idele $`z` of $`L`
+({forward}`TauCeti.NumberField.IsCMField.isSelfAdjoint_iff_exists_eq_algebraMap_mul_mul_star`).
 
 This applies to norms of finite ideles that have been made self-adjoint by a principal factor
-(`TauCeti.NumberField.IsCMField.exists_isSelfAdjoint_unitEmbedding_mul`): such a norm is then
-`a · w · star w`.
+({name (scope := "TauCeti.NumberTheory.NumberField.CMField.AdeleStar.SelfAdjoint")}`TauCeti.NumberField.IsCMField.exists_isSelfAdjoint_unitEmbedding_mul`):
+such a norm is then $`a \cdot w \cdot \operatorname{star}(w)`.
 
-The proof is class field theory for the quadratic extension `L / L⁺`, as in
-`TauCeti.NumberField.IsCMField.exists_sign_eq_and_algebraMap_mul_mul_star_eq_one`. Extend a finite
-idele `b` of `L⁺` by `1` at the infinite places. Write `L = L⁺(√β)` with `β` negative at every real
-place of `L⁺`. Changing the sign of this idele at one real place changes the idele Hilbert character
-`φ_β` by `-1` and leaves the finite part unchanged, so some such idele `x` lies in the kernel of
-`φ_β`. By the norm index theorem that kernel is `L⁺ˣ · N_{L/L⁺}(𝕀_L)`, so `x = a · N(y)`, and the
-finite part of `N(y)` is the norm of the finite part of `y`.
+The proof is class field theory for the quadratic extension $`L / L^+`, as in
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.SignPrescription")}`TauCeti.NumberField.IsCMField.exists_sign_eq_and_algebraMap_mul_mul_star_eq_one`.
+Extend a finite idele $`b` of $`L^+` by $`1` at the infinite places. Write $`L = L^+(\sqrt{\beta})`
+with $`\beta` negative at every real place of $`L^+`. Changing the sign of this idele at one real
+place changes the idele Hilbert character $`\varphi_{\beta}` by $`-1` and leaves the finite part
+unchanged, so some such idele $`x` lies in the kernel of $`\varphi_{\beta}`. By the norm index
+theorem that kernel is $`L^{+x} \cdot N_{L/L^+}(\mathbb{I}_L)`, so $`x = a \cdot N(y)`, and the
+finite part of $`N(y)` is the norm of the finite part of $`y`.
 
 ## Main results
 
-* `TauCeti.NumberField.IsCMField.exists_eq_algebraMap_mul_finiteAdeleNorm`: every finite idele
-  of `L⁺` is `a · N_{L/L⁺}(y)` with `a ∈ L⁺ˣ` and `y` a finite idele of `L`.
-* `TauCeti.NumberField.IsCMField.exists_eq_algebraMap_mul_mul_star_of_isSelfAdjoint`: a
-  self-adjoint finite idele of `L` is `a · z · star z` with `star a = a`.
-* `TauCeti.NumberField.IsCMField.isSelfAdjoint_iff_exists_eq_algebraMap_mul_mul_star`: the
+* {forward}`TauCeti.NumberField.IsCMField.exists_eq_algebraMap_mul_finiteAdeleNorm`: every finite
+  idele of $`L^+` is $`a \cdot N_{L/L^+}(y)` with $`a \in L^{+x}` and $`y` a finite idele of $`L`.
+* {forward}`TauCeti.NumberField.IsCMField.exists_eq_algebraMap_mul_mul_star_of_isSelfAdjoint`: a
+  self-adjoint finite idele of $`L` is $`a \cdot z \cdot \operatorname{star}(z)` with
+  $`\operatorname{star}(a) = a`.
+* {forward}`TauCeti.NumberField.IsCMField.isSelfAdjoint_iff_exists_eq_algebraMap_mul_mul_star`: the
   characterisation of self-adjoint finite ideles.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/ClassField/Global/CMSplittingCharacters.lean`, declarations
-`New.Cohomology.exists_eq_principalIdele_mul_adeleNorm`,
-`New.Cohomology.exists_eq_principalIdele_mul_mul_star_of_star_eq` and
-`New.Cohomology.star_eq_of_star_principalIdele_mul_norm`. The proof there uses the Artin map of
-`L / L⁺`; the proof here uses the idele Hilbert character.
+[grh/src/Lib/ClassField/Global/CMSplittingCharacters.lean][CMSplittingCharacters], declarations
+the source's lemma writing an idele as a principal idele times an adele norm,
+the source's lemma writing a star-fixed idele as a principal idele times an idele times its star and
+[New.Cohomology.star_eq_of_star_principalIdele_mul_norm][CMSplittingCharacters-409]. The
+proof there uses the Artin map of $`L / L^+`; the proof here uses the idele Hilbert character.
+
+[CMSplittingCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Global/CMSplittingCharacters.lean
+[CMSplittingCharacters-409]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Global/CMSplittingCharacters.lean#L409
 -/
 
 public section
@@ -75,9 +85,9 @@ variable {L : Type} [Field L] [NumberField L] [IsCMField L]
 
 local notation "K" => maximalRealSubfield L
 
-/-- **Finite ideles of `L⁺` are principal times norms.** Let `L` be a CM field. Every finite idele
-`b` of `L⁺` is `a · N_{L/L⁺}(y)` for some `a ∈ L⁺ˣ` and some finite idele `y` of `L`. It is stated
-for `L : Type`, where the norm index theorem is available. -/
+/-- *Finite ideles of $`L^+` are principal times norms.* Let {lean}`L` be a CM field. Every finite
+idele {lean}`b` of $`L^+` is $`a \cdot N_{L/L^+}(y)` for some $`a \in L^{+x}` and some finite idele
+$`y` of {lean}`L`. It is stated for {lean}`L : Type`, where the norm index theorem is available. -/
 theorem exists_eq_algebraMap_mul_finiteAdeleNorm (b : (𝔸ᶠ[K])ˣ) :
     ∃ (a : Kˣ) (y : (𝔸ᶠ[L])ˣ), (b : 𝔸ᶠ[K]) = algebraMap K 𝔸ᶠ[K] a * finiteAdeleNorm K L y := by
   obtain ⟨β, hβsq, hβneg⟩ : ∃ β : Kˣ, IsSquare (algebraMap K L β) ∧
@@ -105,8 +115,8 @@ theorem exists_eq_algebraMap_mul_finiteAdeleNorm (b : (𝔸ᶠ[K])ˣ) :
   rw [← hxfin, ← hxy]
   simp
 
-/-- `exists_eq_algebraMap_mul_mul_star_of_isSelfAdjoint` without `star a = a`, for a CM field in
-`Type`. -/
+/-- {forward}`exists_eq_algebraMap_mul_mul_star_of_isSelfAdjoint` without
+$`\operatorname{star}(a) = a`, for a CM field in {lean}`Type`. -/
 private theorem exists_eq_algebraMap_mul_mul_star_zero {t : (𝔸ᶠ[L])ˣ}
     (ht : IsSelfAdjoint (t : 𝔸ᶠ[L])) :
     ∃ (a : Lˣ) (z : (𝔸ᶠ[L])ˣ), (t : 𝔸ᶠ[L]) = algebraMap L 𝔸ᶠ[L] a * z * star (z : 𝔸ᶠ[L]) := by
@@ -122,7 +132,8 @@ end TypeZero
 
 variable {L : Type*} [Field L] [NumberField L] [IsCMField L]
 
-/-- If `a · z · star z` is self-adjoint for a finite idele `z`, then `star a = a`. -/
+/-- If $`a \cdot z \cdot \operatorname{star}(z)` is self-adjoint for a finite idele {lean}`z`, then
+{lean}`star a = a`. -/
 private theorem star_eq_of_isSelfAdjoint {a : L} {z : (𝔸ᶠ[L])ˣ}
     (h : IsSelfAdjoint (algebraMap L 𝔸ᶠ[L] a * z * star (z : 𝔸ᶠ[L]))) : star a = a := by
   -- `z · star z` is a self-adjoint unit, so it cancels.
@@ -130,9 +141,10 @@ private theorem star_eq_of_isSelfAdjoint {a : L} {z : (𝔸ᶠ[L])ˣ}
     (z.isUnit.mul z.isUnit.star), isSelfAdjoint_algebraMap_iff (algebraMap L 𝔸ᶠ[L]).injective] at h
   exact h
 
-/-- **Self-adjoint finite ideles of a CM field.** Let `L` be a CM field and `t` a finite idele of
-`L` with `star t = t`, where `star` is complex conjugation. Then `t = a · z · star z` for some
-`a ∈ Lˣ` with `star a = a` and some finite idele `z` of `L`. -/
+/-- *Self-adjoint finite ideles of a CM field.* Let {lean}`L` be a CM field and {lean}`t` a finite
+idele of {lean}`L` with {lean}`star t = t`, where {name}`star` is complex conjugation. Then
+$`t = a \cdot z \cdot \operatorname{star}(z)` for some $`a \in L^x` with
+$`\operatorname{star}(a) = a` and some finite idele $`z` of {lean}`L`. -/
 theorem exists_eq_algebraMap_mul_mul_star_of_isSelfAdjoint {t : (𝔸ᶠ[L])ˣ}
     (ht : IsSelfAdjoint (t : 𝔸ᶠ[L])) :
     ∃ (a : Lˣ) (z : (𝔸ᶠ[L])ˣ), star (a : L) = a ∧
@@ -154,9 +166,9 @@ theorem exists_eq_algebraMap_mul_mul_star_of_isSelfAdjoint {t : (𝔸ᶠ[L])ˣ}
     simpa using h
   exact ⟨a, z, star_eq_of_isSelfAdjoint (hz ▸ ht), hz⟩
 
-/-- **Characterisation of self-adjoint finite ideles of a CM field.** A finite idele `t` of a CM
-field `L` is self-adjoint exactly when `t = a · z · star z` for some `a ∈ Lˣ` with `star a = a` and
-some finite idele `z` of `L`. -/
+/-- *Characterisation of self-adjoint finite ideles of a CM field.* A finite idele {lean}`t` of a CM
+field {lean}`L` is self-adjoint exactly when $`t = a \cdot z \cdot \operatorname{star}(z)` for some
+$`a \in L^x` with $`\operatorname{star}(a) = a` and some finite idele $`z` of {lean}`L`. -/
 theorem isSelfAdjoint_iff_exists_eq_algebraMap_mul_mul_star {t : (𝔸ᶠ[L])ˣ} :
     IsSelfAdjoint (t : 𝔸ᶠ[L]) ↔ ∃ (a : Lˣ) (z : (𝔸ᶠ[L])ˣ), star (a : L) = a ∧
       (t : 𝔸ᶠ[L]) = algebraMap L 𝔸ᶠ[L] a * z * star (z : 𝔸ᶠ[L]) := by

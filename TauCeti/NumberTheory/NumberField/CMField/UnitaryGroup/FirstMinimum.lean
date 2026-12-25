@@ -10,30 +10,41 @@ import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Discrete
 import TauCeti.NumberTheory.NumberField.Global.Adeles.LocallyCompact
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first minimum of a framed hermitian space
 
 The archimedean coordinates of a rational vector in a framed hermitian space give its
-Euclidean length (`TauCeti.FramedHermitianSpace.vectorLength`, in
-`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ArchimedeanCoordinates`). There are
+Euclidean length ({name}`TauCeti.FramedHermitianSpace.vectorLength`, in
+{module}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ArchimedeanCoordinates`). There are
 finitely many lattice vectors of bounded length. Consequently
 the first minimum, truncated at one, is positive and is attained whenever it is less than
 one. Its reciprocal on moved spaces defines the height used to measure growth on adelic
 unitary groups.
 
-For a compact set `S ⊆ G(s)` there is a constant `C` with `λ(V) ≤ C·λ(V·h)` for every `h ∈ S` and
-every space `V` (`exists_firstMinimum_le_mul_firstMinimum_smul`), so `ht_V(gh) ≤ C·ht_V(g)` for
-`h ∈ S` (`exists_height_mul_le`) and the height is bounded on compact sets. The height is left
-invariant under the rational points `Γ_V` (`height_rationalEmbedding_mul`), since a rational point
-carries the lattice of `V` isometrically onto that of the moved space.
+For a compact set $`S \subseteq G(s)` there is a constant $`C` with
+$`\lambda(V) \le C\cdot\lambda(V\cdot h)` for every $`h \in S` and every space $`V`
+({forward (full := TauCeti.FramedHermitianSpace.exists_firstMinimum_le_mul_firstMinimum_smul)}`exists_firstMinimum_le_mul_firstMinimum_smul`),
+so $`ht_V(gh) \le C\cdot ht_V(g)` for $`h \in S`
+({forward (full := TauCeti.FramedHermitianSpace.exists_height_mul_le)}`exists_height_mul_le`) and
+the height is bounded on compact sets. The height is left invariant under the rational points
+$`\Gamma_V`
+({forward (full := TauCeti.FramedHermitianSpace.height_rationalEmbedding_mul)}`height_rationalEmbedding_mul`),
+since a rational point carries the lattice of $`V` isometrically onto that of the moved space.
 
-The definitions of the first minimum and height follow `[ShortProof]`,
-`src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean` (`New.Space.firstMinimum`,
-`New.Space.height`) in grh-lean, https://github.com/lsernau/grh-lean, at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`. The proofs here use compactness and discreteness
-of the rational points in the adeles; the comparison of first minima under translation and the
-rational invariance of the height are not taken from that project.
+The definitions of the first minimum and height follow the reference ShortProof,
+[src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean][FirstMinimumShortBases] (the source's
+first-minimum definition, the source's height definition) in grh-lean,
+https://github.com/lsernau/grh-lean, at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]. The proofs here use compactness and
+discreteness of the rational points in the adeles; the comparison of first minima under translation
+and the rational invariance of the height are not taken from that project.
+
+[FirstMinimumShortBases]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -173,7 +184,7 @@ theorem vectorLength_lt_firstMinimum_iff {y : ι → E} (hy : y ∈ V.lattice) :
 def height (g : adelicUnitaryGroup E s) : ℝ :=
   (MulOpposite.op g • V).firstMinimum⁻¹
 
-/-- The height is the reciprocal first minimum in the frame `x g`. -/
+/-- The height is the reciprocal first minimum in the frame $`x g`. -/
 theorem height_def (g : adelicUnitaryGroup E s) :
     V.height g = (MulOpposite.op g • V).firstMinimum⁻¹ :=
   (rfl)
@@ -199,9 +210,9 @@ theorem inv_height (g : adelicUnitaryGroup E s) :
     (V.height g)⁻¹ = (MulOpposite.op g • V).firstMinimum := by
   rw [height_def, inv_inv]
 
-/-- The reciprocal of the larger of two heights, in spaces possibly of different dimensions, is
-the smaller of the two moved first minima. With `inv_height`, this lets `simp` read reciprocal
-heights as first minima also after rewriting a height to such a maximum. -/
+/-- The reciprocal of the larger of two heights, in spaces possibly of different dimensions, is the
+smaller of the two moved first minima. With {name}`inv_height`, this lets {tactic}`simp` read
+reciprocal heights as first minima also after rewriting a height to such a maximum. -/
 @[simp]
 theorem inv_max_height {κ : Type*} [Fintype κ] [DecidableEq κ] {s' : κ → ℤˣ}
     (V' : FramedHermitianSpace E s') (g : adelicUnitaryGroup E s) (g' : adelicUnitaryGroup E s') :
@@ -221,11 +232,11 @@ theorem height_smul (g h : adelicUnitaryGroup E s) :
     (MulOpposite.op g • V).height h = V.height (g * h) := by
   simp only [height_def, ← mul_smul, ← MulOpposite.op_mul]
 
-/-! ### Comparison of first minima under translation -/
+/-! ## Comparison of first minima under translation -/
 
 
-/-- The archimedean coordinates of `V` are those of the moved space `V·h` multiplied by the
-archimedean component `h_∞`, read in `ℂ` at each infinite place. -/
+/-- The archimedean coordinates of {lean}`V` are those of the moved space $`V\cdot h` multiplied by
+the archimedean component $`h_{\infty}`, read in $`\mathbb{C}` at each infinite place. -/
 theorem archCoords_apply_eq_sum_mul_archCoords_smul (h : adelicUnitaryGroup E s) (y : ι → E)
     (i : ι) (w : InfinitePlace E) :
     V.archCoords y (i, w) = ∑ j, InfinitePlace.Completion.extensionEmbedding w
@@ -242,8 +253,8 @@ theorem archCoords_apply_eq_sum_mul_archCoords_smul (h : adelicUnitaryGroup E s)
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [Pi.mul_apply, map_mul, archCoords_apply]
 
-/-- The sum of the norms of the entries of the archimedean component of `h`, at all infinite
-places: it bounds the operator norm of `h_∞` acting on archimedean coordinates. -/
+/-- The sum of the norms of the entries of the archimedean component of {lean}`h`, at all infinite
+places: it bounds the operator norm of $`h_{\infty}` acting on archimedean coordinates. -/
 private def entryNormSum (h : adelicUnitaryGroup E s) : ℝ :=
   ∑ i, ∑ j, ∑ w : InfinitePlace E,
     ‖((h : GL ι (InfiniteAdeleRing E) × GL ι 𝔸ᶠ[E]).1 : Matrix ι ι (InfiniteAdeleRing E)) i j w‖
@@ -258,7 +269,8 @@ private theorem continuous_entryNormSum :
     Units.continuous_val.comp (continuous_fst.comp continuous_subtypeVal)
   exact ((continuous_apply w).comp ((continuous_apply j).comp ((continuous_apply i).comp h₁))).norm
 
-/-- Lengths in `V` are at most `entryNormSum h` times lengths in the moved space `V·h`. -/
+/-- Lengths in {lean}`V` are at most {lean}`entryNormSum h` times lengths in the moved space
+$`V\cdot h`. -/
 private theorem vectorLength_le_entryNormSum_mul (h : adelicUnitaryGroup E s) (y : ι → E) :
     V.vectorLength y ≤ entryNormSum h * (MulOpposite.op h • V).vectorLength y := by
   set V' := MulOpposite.op h • V
@@ -282,8 +294,9 @@ private theorem vectorLength_le_entryNormSum_mul (h : adelicUnitaryGroup E s) (y
         refine Finset.sum_congr rfl fun i _ ↦ ?_
         exact Finset.sum_comm
 
-/-- **Comparison of first minima under translation.** For a compact set `S` of `G(s)` there is a
-constant `C > 0` with `λ(V) ≤ C·λ(V·h)` for every `h ∈ S` and every space `V`. -/
+/-- *Comparison of first minima under translation.* For a compact set {lean}`S` of $`G(s)` there is
+a constant $`C > 0` with $`\lambda(V) \le C\cdot\lambda(V\cdot h)` for every $`h \in S` and every
+space $`V`. -/
 theorem exists_firstMinimum_le_mul_firstMinimum_smul {S : Set (adelicUnitaryGroup E s)}
     (hS : IsCompact S) : ∃ C : ℝ, 0 < C ∧ ∀ h ∈ S, ∀ V : FramedHermitianSpace E s,
       V.firstMinimum ≤ C * (MulOpposite.op h • V).firstMinimum := by
@@ -310,8 +323,8 @@ theorem exists_firstMinimum_le_mul_firstMinimum_smul {S : Set (adelicUnitaryGrou
           (vectorLength_nonneg _ _)
         exact ((Real.le_norm_self _).trans (hM h hh)).trans (le_max_left _ _)
 
-/-- **Heights under right translation.** For a compact set `S` of `G(s)` there is a constant
-`C > 0` with `ht_V(g h) ≤ C·ht_V(g)` for all `g ∈ G(s)` and `h ∈ S`. -/
+/-- *Heights under right translation.* For a compact set {lean}`S` of $`G(s)` there is a constant
+$`C > 0` with $`ht_V(g h) \le C\cdot ht_V(g)` for all $`g \in G(s)` and $`h \in S`. -/
 theorem exists_height_mul_le {S : Set (adelicUnitaryGroup E s)} (hS : IsCompact S) :
     ∃ C : ℝ, 0 < C ∧ ∀ h ∈ S, ∀ g, V.height (g * h) ≤ C * V.height g := by
   obtain ⟨C, hC, hle⟩ := exists_firstMinimum_le_mul_firstMinimum_smul hS
@@ -334,8 +347,8 @@ theorem exists_height_le_of_isCompact {S : Set (adelicUnitaryGroup E s)} (hS : I
 /-! ### Invariance of the height under rational points -/
 
 
-/-- A rational point `γ ∈ U(J)(E⁺)` carries the archimedean coordinates of `y` in `V` to those of
-`γ y` in the moved space `V·(x⁻¹ γ x)`. -/
+/-- A rational point $`\gamma \in U(J)(E^+)` carries the archimedean coordinates of {lean}`y` in
+{lean}`V` to those of $`\gamma y` in the moved space $`V\cdot(x^{-1} \gamma x)`. -/
 @[simp]
 theorem archCoords_smul_rationalEmbedding_mulVec (γ : unitaryGroupOf V.gram) (y : ι → E) :
     (MulOpposite.op (V.rationalEmbedding γ) • V).archCoords (((γ : GL ι E) : Matrix ι ι E) *ᵥ y) =
@@ -349,14 +362,16 @@ theorem archCoords_smul_rationalEmbedding_mulVec (γ : unitaryGroupOf V.gram) (y
   rw [archCoords_apply, archCoords_apply, hvec, mulVec_mulVec, ← Units.val_mul,
     frame_smul_rationalEmbedding_fst, _root_.mul_inv_rev, inv_mul_cancel_right]
 
-/-- A rational point `γ` preserves lengths: `‖γ y‖_{V·(x⁻¹ γ x)} = ‖y‖_V`. -/
+/-- A rational point {lean}`γ` preserves lengths:
+$`\|\gamma y\|_{V\cdot(x^{-1} \gamma x)} = \|y\|_V`. -/
 @[simp]
 theorem vectorLength_smul_rationalEmbedding_mulVec (γ : unitaryGroupOf V.gram) (y : ι → E) :
     (MulOpposite.op (V.rationalEmbedding γ) • V).vectorLength
       (((γ : GL ι E) : Matrix ι ι E) *ᵥ y) = V.vectorLength y := by
   rw [vectorLength_def, vectorLength_def, archCoords_smul_rationalEmbedding_mulVec]
 
-/-- **Rational points preserve the first minimum**: `λ(V·(x⁻¹ γ x)) = λ(V)`. -/
+/-- *Rational points preserve the first minimum*: $`\lambda(V\cdot(x^{-1} \gamma x)) = \lambda(V)`.
+-/
 @[simp]
 theorem firstMinimum_smul_rationalEmbedding (γ : unitaryGroupOf V.gram) :
     (MulOpposite.op (V.rationalEmbedding γ) • V).firstMinimum = V.firstMinimum := by
@@ -382,8 +397,8 @@ theorem firstMinimum_smul_rationalEmbedding (γ : unitaryGroupOf V.gram) :
     rw [← hAA' z, V.vectorLength_smul_rationalEmbedding_mulVec γ]
     exact V.firstMinimum_le_vectorLength hz' hz0'
 
-/-- **The height is left invariant under the rational points**: `ht_V(γ g) = ht_V(g)` for
-`γ ∈ Γ_V`. -/
+/-- *The height is left invariant under the rational points*: $`ht_V(\gamma g) = ht_V(g)` for
+$`\gamma \in \Gamma_V`. -/
 @[simp]
 theorem height_rationalEmbedding_mul (γ : unitaryGroupOf V.gram) (g : adelicUnitaryGroup E s) :
     V.height (V.rationalEmbedding γ * g) = V.height g := by

@@ -7,44 +7,58 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm.TwistedLattice
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.InnerProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted lattices of algebraic modular forms with values in a Weyl module
 
-Specialize `TauCeti.FramedHermitianSpace.twistedLatticeOfLevelForms` to forms with values in the
-Weyl coordinate space `TauCeti.DualWeylModule.WeylCoord N μ`: the coefficient coordinates are
-`WeylCoord.toCoords`, the coordinates dual to the basis of products of minors, and the coefficient
-Gram matrix is the rational Gram matrix `prodGramMatrix ℚ N μ` of the contravariant form. Its
-positive definiteness, the identity `⟪x, y⟫ = xᴴ G y` and the integrality of its entries are the
-hypotheses of the general construction. A form is then integral at an allowed level exactly when
-the Weyl coordinates of its values at the class representatives are integral.
+Specialize {name}`TauCeti.FramedHermitianSpace.twistedLatticeOfLevelForms` to forms with values in
+the Weyl coordinate space {forward_lean}`TauCeti.DualWeylModule.WeylCoord N μ`: the coefficient
+coordinates are {name (full := TauCeti.DualWeylModule.WeylCoord.toCoords)}`WeylCoord.toCoords`, the
+coordinates dual to the basis of products of minors, and the coefficient Gram matrix is the rational
+Gram matrix $`\operatorname{prodGramMatrix}(\mathbb{Q}, N, \mu)` of the contravariant form. Its
+positive definiteness, the identity $`\langle x, y\rangle = x^{H} G y` and the integrality of its
+entries are the hypotheses of the general construction. A form is then integral at an allowed level
+exactly when the Weyl coordinates of its values at the class representatives are integral.
 
 ## Main definitions
 
-* `TauCeti.FramedHermitianSpace.weylTwistedLatticeOfLevelForms`: the twisted lattice of lifts
-  into Weyl-valued algebraic modular forms at varying character levels.
+* {forward}`TauCeti.FramedHermitianSpace.weylTwistedLatticeOfLevelForms`: the twisted lattice of
+  lifts into Weyl-valued algebraic modular forms at varying character levels.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.weylTwistedLatticeOfLevelForms_gram`: the archimedean Gram matrix
-  is `1 ⊗ₖ prodGramMatrix ℚ N μ`.
-* `TauCeti.FramedHermitianSpace.mem_integral_weylTwistedLatticeOfLevelForms_iff`: integrality
-  is integrality of the Weyl coordinates of the values at the class representatives.
-* `TauCeti.FramedHermitianSpace.mem_integralVectors_weylTwistedLatticeOfLevelForms_iff`: a source
-  vector is integral exactly when its lifts at all allowed levels have integral Weyl coordinates.
-* `TauCeti.FramedHermitianSpace.weylTwistedLatticeOfLevelForms_normSqAt`: the conjugate squared
-  norm is the sum over classes of the Gram norms of the conjugated Weyl coordinates.
+* {forward}`TauCeti.FramedHermitianSpace.weylTwistedLatticeOfLevelForms_gram`: the archimedean Gram
+  matrix is $`1 \otimes_k \operatorname{prodGramMatrix}(\mathbb{Q}, N, \mu)`.
+* {forward}`TauCeti.FramedHermitianSpace.mem_integral_weylTwistedLatticeOfLevelForms_iff`:
+  integrality is integrality of the Weyl coordinates of the values at the class representatives.
+* {forward}`TauCeti.FramedHermitianSpace.mem_integralVectors_weylTwistedLatticeOfLevelForms_iff`: a
+  source vector is integral exactly when its lifts at all allowed levels have integral Weyl
+  coordinates.
+* {forward}`TauCeti.FramedHermitianSpace.weylTwistedLatticeOfLevelForms_normSqAt`: the conjugate
+  squared norm is the sum over classes of the Gram norms of the conjugated Weyl coordinates.
 
 ## Provenance
 
-This adapts the coefficient data of the target lattice `New.Data.targetLattice` of
-`New/Reduction/IntegralTargetForms.lean`, namely the value coordinates
-`New.LevelPlaces.LevelForm.valueCoord` and the Gram matrix `New.LevelPlaces.LevelForm.valueMetric`
-of `Lib/Adelic/AutomorphicForms/PAdicGauge.lean`, in
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic,
-PBC) at revision `72fead102f663d5c7a407964a13dc0cf9d977207`. The lifts and the allowed rule are
-arbitrary here; the target lattice itself, with the chain lifts and the allowed rule of the
-`m`-fold twists, is not built in this file.
+This adapts the coefficient data of the target lattice
+[New.Data.targetLattice][IntegralTargetForms-64] of
+[New/Reduction/IntegralTargetForms.lean][IntegralTargetForms], namely the value coordinates
+[New.LevelPlaces.LevelForm.valueCoord][PAdicGauge-770] and the Gram matrix
+[New.LevelPlaces.LevelForm.valueMetric][PAdicGauge-775] of
+[Lib/Adelic/AutomorphicForms/PAdicGauge.lean][PAdicGauge], in
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC)
+at revision [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]. The lifts and the allowed
+rule are arbitrary here; the target lattice itself, with the chain lifts and the allowed rule of the
+$`m`-fold twists, is not built in this file.
+
+[IntegralTargetForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/IntegralTargetForms.lean
+[PAdicGauge]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean
+[IntegralTargetForms-64]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/IntegralTargetForms.lean#L64
+[PAdicGauge-770]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean#L770
+[PAdicGauge-775]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean#L775
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -73,8 +87,9 @@ local notation "Classes[" t "]" => DoubleCoset.Quotient
 local notation "Forms[" t "]" => V.algebraicModularFormsOfLevel ρ (K t) (χ t)
 
 /-- The target lattice of lifts into algebraic modular forms with values in the Weyl coordinate
-space `WeylCoord N μ` at varying character levels: `twistedLatticeOfLevelForms` with the Weyl
-coordinates `WeylCoord.toCoords` and the rational Gram matrix `prodGramMatrix ℚ N μ`. -/
+space {lean}`WeylCoord N μ` at varying character levels: {name}`twistedLatticeOfLevelForms` with the
+Weyl coordinates {name}`WeylCoord.toCoords` and the rational Gram matrix
+{lean}`prodGramMatrix ℚ N μ`. -/
 def weylTwistedLatticeOfLevelForms (lift : ∀ t, U →ₗ[ℂ] Forms[t])
     (allowed : T → Nat.Primes → Prop) :
     letI : ∀ t, NormedAddCommGroup Forms[t] := fun t ↦ V.levelClassNormedAddCommGroup ρ (K t) (χ t)
@@ -102,7 +117,7 @@ variable (lift : ∀ t, U →ₗ[ℂ] V.algebraicModularFormsOfLevel ρ (K t) (�
   twistedLatticeOfLevelForms_allowed ..
 
 /-- The archimedean coordinates of the Weyl target lattice are the class coordinates at the
-distinguished level, in the Weyl coordinates `WeylCoord.toCoords`. -/
+distinguished level, in the Weyl coordinates {name}`WeylCoord.toCoords`. -/
 @[simp] theorem weylTwistedLatticeOfLevelForms_coord :
     letI : ∀ t, NormedAddCommGroup Forms[t] := fun t ↦ V.levelClassNormedAddCommGroup ρ (K t) (χ t)
     letI : ∀ t, InnerProductSpace ℂ Forms[t] := fun t ↦ V.levelClassInnerProductSpace ρ (K t) (χ t)
@@ -111,7 +126,7 @@ distinguished level, in the Weyl coordinates `WeylCoord.toCoords`. -/
   twistedLatticeOfLevelForms_coord ..
 
 /-- The archimedean Gram matrix of the Weyl target lattice has one copy of the rational Gram
-matrix `prodGramMatrix ℚ N μ` per class at the distinguished level. -/
+matrix {lean}`prodGramMatrix ℚ N μ` per class at the distinguished level. -/
 @[simp] theorem weylTwistedLatticeOfLevelForms_gram [DecidableEq Classes[1]] :
     letI : ∀ t, NormedAddCommGroup Forms[t] := fun t ↦ V.levelClassNormedAddCommGroup ρ (K t) (χ t)
     letI : ∀ t, InnerProductSpace ℂ Forms[t] := fun t ↦ V.levelClassInnerProductSpace ρ (K t) (χ t)

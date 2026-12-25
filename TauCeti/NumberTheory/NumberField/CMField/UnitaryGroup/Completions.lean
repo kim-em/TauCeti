@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.CompletionsAt
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic
 
+set_option doc.verso true
+
 /-!
 # Extension of unitary matrices from finitely many completions
 
@@ -18,9 +20,11 @@ lift points of local unitary orbits without introducing nonintegral components e
 
 ## Attribution
 
-The lift and its compatibility with the Bessel subgroups follow the mathematical construction
-in `New.Filling.exists_isIntegralOff_toPlaces_eq`, `grh/src/New/Spanning/MainTerm/FillingLevel.lean`
-of lsernau/grh-lean at `72fead102f663d5c7a407964a13dc0cf9d977207`.
+The lift and its compatibility with the Bessel subgroups follow the mathematical construction in the
+source's filling lemma on integral elements with prescribed images at the places,
+[grh/src/New/Spanning/MainTerm/FillingLevel.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/FillingLevel.lean)
+of lsernau/grh-lean at [commit
+72fead1](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207).
 -/
 
 public section
@@ -91,8 +95,8 @@ theorem map_extendUnitary (g : unitaryGroupOf (J.map (restrict S))) :
 end Unitary
 
 open TauCeti in
-/-- A point of a split unitary group at `T` lifts to an adelic point that is the identity away
-from `T`. The lift preserves membership in the Bessel unipotent group and in each floor fixer. -/
+/-- A point of a split unitary group at $`T` lifts to an adelic point that is the identity away
+from $`T`. The lift preserves membership in the Bessel unipotent group and in each floor fixer. -/
 theorem exists_lift_unitaryGroupOf_splitGram {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
     (A : Matrix (κ ⊕ Unit) (κ ⊕ Unit) 𝔸ᶠ[E])
     (g : unitaryGroupOf (splitGram ϱ (A.map (restrict S)))) :

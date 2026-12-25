@@ -12,41 +12,51 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.GradedBessel
 import TauCeti.MeasureTheory.Group.OrbitCutoff.Stages
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame.RationalVectors.Mean
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.DefiniteQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals over the rational quotient of the adelic Bessel group
 
-Let `Y` be a grading of the hermitian space `V = (J, x)` over a CM field `E`, with constant
-`N ≠ 0`, and let `v` embed a finite type `q` into the string indices of grade `1` (there is at most
-one, so `q` has at most one element). For `u` in the unipotent subgroup `U` of the adelic Bessel
-group `R(𝔸)`, the row of `u` collects the entries of its graded coordinates in the rows `v j` and
-the columns of `X`. Integrals over `[R] = R(E) \ R(𝔸)` of functions of the row reduce to integrals
-over the definite quotient `[U(X)]`: there is one constant `κ` with `∫_{[R]} φ = κ ∫_{[U(X)]} M`
-whenever `φ (u σ(a)) = f_a (row u)` and `M a` is the mean of the periodic function `f_a`.
+Let $`Y` be a grading of the hermitian space $`V = (J, x)` over a CM field $`E`, with constant
+$`N \ne 0`, and let $`v` embed a finite type $`q` into the string indices of grade $`1` (there is at
+most one, so $`q` has at most one element). For $`u` in the unipotent subgroup $`U` of the adelic
+Bessel group $`R(\mathbb{A})`, the row of $`u` collects the entries of its graded coordinates in the
+rows $`v(j)` and the columns of $`X`. Integrals over $`[R] = R(E) \backslash R(\mathbb{A})` of
+functions of the row reduce to integrals over the definite quotient $`[U(X)]`: there is one constant
+$`\kappa` with $`\int_{[R]} \varphi = \kappa \int_{[U(X)]} M` whenever
+$`\varphi(u\,\sigma(a)) = f_a(\operatorname{row}(u))` and $`M(a)` is the mean of the periodic
+function $`f_a`.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.isClosed_comap_besselLevi`: the preimage of the rational points of
-  `U(X)` under the Levi projection `p` is closed.
-* `TauCeti.FramedHermitianSpace.isMulRightInvariant_comap_besselLevi`: the preimage of the rational
-  points of `U(X)` under the Levi projection `p` is unimodular.
-* `TauCeti.FramedHermitianSpace.integral_cutoffMeasure_besselRationalPoints_eq_integral_besselLevi`:
-  `∫_{[R]} φ = ∫_{[R]} M ∘ p`.
-* `TauCeti.FramedHermitianSpace.exists_integral_cutoffMeasure_besselRationalPoints_eq_smul`:
-  the reduction `∫_{[R]} φ = κ ∫_{[U(X)]} M`.
+* {forward}`TauCeti.FramedHermitianSpace.isClosed_comap_besselLevi`: the preimage of the rational
+  points of $`U(X)` under the Levi projection $`p` is closed.
+* {forward}`TauCeti.FramedHermitianSpace.isMulRightInvariant_comap_besselLevi`: the preimage of the
+  rational points of $`U(X)` under the Levi projection $`p` is unimodular.
+* {forward}`TauCeti.FramedHermitianSpace.integral_cutoffMeasure_besselRationalPoints_eq_integral_besselLevi`:
+  $`\int_{[R]} \varphi = \int_{[R]} M \circ p`.
+* {forward}`TauCeti.FramedHermitianSpace.exists_integral_cutoffMeasure_besselRationalPoints_eq_smul`:
+  the reduction $`\int_{[R]} \varphi = \kappa \int_{[U(X)]} M`.
 
 ## Attribution
 
-Adapted from `New.Grading.integral_besselMeasure_eq_of_mean` and the lemmas before it in
-`src/Lib/Weil/Periods/BesselIntegral.lean` of leanprover-community/riemann-hypothesis at commit
-`bc0e48a9c6` (Apache 2.0, Copyright 2026 Anthropic, PBC), which descends from
-https://github.com/lsernau/grh-lean. There the row carries a factor `genericConst`, the quotient
-measures are cutoff measures of `src/Lib/Adelic/QuotientMeasure/Basic.lean`, and the Eichler
-elements are chosen by a continuous embedding of the group into rational coordinates; here the row
-has no factor, the quotient measures are `Subgroup.cutoffMeasure`, the Eichler elements are the
-explicit row transvections `TauCeti.FramedHermitianSpace.besselRowTransvection`, and the average
-over the rows is taken against a probability measure on `𝔸^{q × X}` supported on a fundamental
-domain of the rational vectors.
+Adapted from the source's lemma on Bessel integrals of functions with a given mean and the lemmas
+before it in
+[src/Lib/Weil/Periods/BesselIntegral.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/Periods/BesselIntegral.lean)
+of leanprover-community/riemann-hypothesis at commit bc0e48a9c6 (Apache 2.0, Copyright 2026
+Anthropic, PBC), which descends from https://github.com/lsernau/grh-lean. There the row carries a
+factor [genericConst][Grading-114], the quotient measures are cutoff measures of
+[src/Lib/Adelic/QuotientMeasure/Basic.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Adelic/QuotientMeasure/Basic.lean),
+and the Eichler elements are chosen by a continuous embedding of the group into rational
+coordinates; here the row has no factor, the quotient measures are {name}`Subgroup.cutoffMeasure`,
+the Eichler elements are the explicit row transvections
+{name}`TauCeti.FramedHermitianSpace.besselRowTransvection`, and the average over the rows is taken
+against a probability measure on $`\mathbb{A}^{q \times X}` supported on a fundamental domain of the
+rational vectors.
+
+[Grading-114]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Periods/Grading.lean#L114
 -/
 
 public section
@@ -63,14 +73,14 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintyp
   [MeasurableSpace (V.besselGroup Y)] [BorelSpace (V.besselGroup Y)]
 
 omit [MeasurableSpace (V.besselGroup Y)] [BorelSpace (V.besselGroup Y)] in
-/-- The preimage `p⁻¹(U(X)(E))` of the rational points of `U(X)` under the Levi projection is
-closed in `R(𝔸)`. -/
+/-- The preimage $`p^{-1}(U(X)(E))` of the rational points of $`U(X)` under the Levi projection is
+closed in $`R(\mathbb{A})`. -/
 theorem isClosed_comap_besselLevi :
     IsClosed ((standard E X).rationalPoints.comap (V.besselLevi Y) : Set (V.besselGroup Y)) :=
   (standard E X).rationalPoints.isClosed_of_discreteTopology.preimage (V.continuous_besselLevi Y)
 
-/-- For `N ≠ 0`, the preimage `H = p⁻¹(U(X)(E))` of the rational points of `U(X)` under the Levi
-projection is unimodular: every left Haar measure on `H` is right invariant. -/
+/-- For $`N \ne 0`, the preimage $`H = p^{-1}(U(X)(E))` of the rational points of $`U(X)` under the
+Levi projection is unimodular: every left Haar measure on $`H` is right invariant. -/
 theorem isMulRightInvariant_comap_besselLevi (hN : N ≠ 0)
     (ν : Measure ((standard E X).rationalPoints.comap (V.besselLevi Y))) [ν.IsHaarMeasure] :
     ν.IsMulRightInvariant := by
@@ -89,9 +99,10 @@ variable (μ : Measure (V.besselGroup Y)) [μ.IsHaarMeasure]
 omit [MeasurableSpace (V.besselGroup Y)] [BorelSpace (V.besselGroup Y)] [DecidableEq q]
   [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W] in
 include hv in
-/-- **Translating a row transvection by `H`.** Let `N ≠ 0` and let `φ` be left invariant under
-`R(E)` with `φ (u σ(a)) = f_a (row u)` for `u ∈ U`. For `h ∈ R(𝔸)` with `p h` rational, `a`, and
-the row transvection `u_b` of `b`, `φ (h u_b σ(a)) = f_a (b + row (σ(p h)⁻¹ h))`. -/
+/-- *Translating a row transvection by $`H`.* Let $`N \ne 0` and let {lean}`φ` be left invariant
+under $`R(E)` with $`\varphi(u\,\sigma(a)) = f_a(\operatorname{row}(u))` for $`u \in U`. For
+$`h \in R(\mathbb{A})` with $`p(h)` rational, {lean}`a`, and the row transvection $`u_b` of
+{lean}`b`, $`\varphi(h\,u_b\,\sigma(a)) = f_a(b + \operatorname{row}(\sigma(p(h))^{-1} h))`. -/
 private theorem apply_mul_besselRowTransvection_mul (hN : N ≠ 0) {φ : V.besselGroup Y → W}
     {f : adelicUnitaryGroup E (1 : X → ℤˣ) → (q × X → InfiniteAdeleRing E) × (q × X → 𝔸ᶠ[E]) → W}
     (hφ_inv : ∀ γ ∈ (V.besselRationalPoints Y).subgroupOf (V.besselGroup Y), ∀ r, φ (γ * r) = φ r)
@@ -131,14 +142,16 @@ private theorem apply_mul_besselRowTransvection_mul (hN : N ≠ 0) {φ : V.besse
     V.besselRow_besselRowTransvection Y v hv, add_comm]
 
 include hv in
-/-- **Integrals over `[R]` of functions of the row reduce to the Levi factor.** Let `N ≠ 0`, let
-`v` embed `q` into the string indices of grade `1`, let `μ` be a left Haar measure on `R(𝔸)` and
-`μ_Q` an invariant probability measure on `𝔸^{q × X} / E^{q × X}`. Then
-`∫_{[R]} φ = ∫_{[R]} M ∘ p`, for the Levi projection `p`, whenever:
-* `φ` is continuous on `R(𝔸)` and left invariant under `R(E)`;
-* `φ (u σ(a)) = f_a (row u)` for `u ∈ U` and `a ∈ U(X)(𝔸)`, `σ` the Levi section;
-* each `f_a` is continuous and periodic under the rational vectors, with mean `M a`;
-* `M` is continuous and left invariant under the rational points of `U(X)`. -/
+/-- *Integrals over $`[R]` of functions of the row reduce to the Levi factor.* Let $`N \ne 0`, let
+{lean}`v` embed {lean}`q` into the string indices of grade $`1`, let {lean}`μ` be a left Haar
+measure on $`R(\mathbb{A})` and $`\mu_Q` an invariant probability measure on
+$`\mathbb{A}^{q \times X} / E^{q \times X}`. Then $`\int_{[R]} \varphi = \int_{[R]} M \circ p`, for
+the Levi projection $`p`, whenever:
+* {lean}`φ` is continuous on $`R(\mathbb{A})` and left invariant under $`R(E)`;
+* $`\varphi(u\,\sigma(a)) = f_a(\operatorname{row}(u))` for $`u \in U` and
+  $`a \in U(X)(\mathbb{A})`, $`\sigma` the Levi section;
+* each $`f_a` is continuous and periodic under the rational vectors, with mean $`M(a)`;
+* {lean}`M` is continuous and left invariant under the rational points of $`U(X)`. -/
 theorem integral_cutoffMeasure_besselRationalPoints_eq_integral_besselLevi (hN : N ≠ 0)
     {φ : V.besselGroup Y → W}
     {f : adelicUnitaryGroup E (1 : X → ℤˣ) → (q × X → InfiniteAdeleRing E) × (q × X → 𝔸ᶠ[E]) → W}
@@ -216,14 +229,16 @@ variable [MeasurableSpace (adelicUnitaryGroup E (1 : X → ℤˣ))]
   (μX : Measure (adelicUnitaryGroup E (1 : X → ℤˣ))) [μX.IsHaarMeasure]
 
 include hv in
-/-- **Integrals over `[R]` of functions of the row.** Let `N ≠ 0`, let `v` embed `q` into the
-string indices of grade `1`, let `μ` and `μ_X` be left Haar measures on `R(𝔸)` and `U(X)(𝔸)`, and
-`μ_Q` an invariant probability measure on `𝔸^{q × X} / E^{q × X}`. There is a real `κ` such that
-`∫_{[R]} φ = κ ∫_{[U(X)]} M` whenever:
-* `φ` is continuous on `R(𝔸)` and left invariant under `R(E)`;
-* `φ (u σ(a)) = f_a (row u)` for `u ∈ U` and `a ∈ U(X)(𝔸)`, `σ` the Levi section;
-* each `f_a` is continuous and periodic under the rational vectors, with mean `M a`;
-* `M` is continuous and left invariant under the rational points of `U(X)`. -/
+/-- *Integrals over $`[R]` of functions of the row.* Let $`N \ne 0`, let {lean}`v` embed {lean}`q`
+into the string indices of grade $`1`, let {lean}`μ` and $`\mu_X` be left Haar measures on
+$`R(\mathbb{A})` and $`U(X)(\mathbb{A})`, and $`\mu_Q` an invariant probability measure on
+$`\mathbb{A}^{q \times X} / E^{q \times X}`. There is a real $`\kappa` such that
+$`\int_{[R]} \varphi = \kappa \int_{[U(X)]} M` whenever:
+* $`\varphi` is continuous on $`R(\mathbb{A})` and left invariant under $`R(E)`;
+* $`\varphi(u\,\sigma(a)) = f_a(\operatorname{row}(u))` for $`u \in U` and
+  $`a \in U(X)(\mathbb{A})`, $`\sigma` the Levi section;
+* each $`f_a` is continuous and periodic under the rational vectors, with mean $`M(a)`;
+* $`M` is continuous and left invariant under the rational points of $`U(X)`. -/
 theorem exists_integral_cutoffMeasure_besselRationalPoints_eq_smul (hN : N ≠ 0) :
     ∃ κ : ℝ, ∀ (φ : V.besselGroup Y → W)
       (f : adelicUnitaryGroup E (1 : X → ℤˣ) →

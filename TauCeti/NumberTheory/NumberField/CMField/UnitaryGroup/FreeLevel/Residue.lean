@@ -14,6 +14,8 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.Topology.Algebra.Group.FiniteType
 import Mathlib.Topology.Algebra.Group.Matrix
 
+set_option doc.verso true
+
 /-!
 # Free residue levels on definite unitary groups
 
@@ -23,10 +25,14 @@ definite spaces, whose archimedean unitary group is compact. A level that is tri
 that place has no stabilizer denominators in its class sums. This uses the torsion-free
 congruence kernel (Serre's lemma), rather than a bound on the archimedean size of traces.
 
-The application to chosen levels is the one in `New.Data.classAut_eq_bot_of_le_levelOf_chosenPlace`
-in `New/UpperBound/Objects/LiftChains.lean` of [lsernau/grh-lean][short-proof].
+The application to chosen levels is the one in the source's lemma
+New.Data.classAut_eq_bot_of_le_levelOf_chosenPlace (the class automorphisms are trivial at every
+level above the level of the chosen place) in [New/UpperBound/Objects/LiftChains.lean][LiftChains]
+of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean
+
+[LiftChains]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean
 -/
 
 public section

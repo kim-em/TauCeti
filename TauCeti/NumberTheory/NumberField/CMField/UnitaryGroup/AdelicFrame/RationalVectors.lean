@@ -18,62 +18,81 @@ import TauCeti.NumberTheory.NumberField.Global.Adeles.CompactQuotient
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Discrete
 import TauCeti.Topology.Algebra.GroupAction.Quotient
 import TauCeti.Topology.Instances.Matrix.DenseRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational vectors of a hermitian space with an adelic frame
 
-Let `E` be a CM field and `V = (J, x)` a hermitian space with an adelic frame of signs `s` on `ι`
-(`TauCeti.FramedHermitianSpace`), so that `x* J x = diag(s)` at the infinite places and
-`x* J x = 1` at the finite places. Its **rational vectors** are the lattice
-`Λ_V = x⁻¹ E^ι = {(x_∞⁻¹ γ, x_f⁻¹ γ) : γ ∈ E^ι}` in `𝔸^ι = E_∞^ι × 𝔸_f^ι`.
+Let $`E` be a CM field and $`V = (J, x)` a hermitian space with an adelic frame of signs $`s` on
+$`\iota` ({name}`TauCeti.FramedHermitianSpace`), so that $`x^*(J, x) = \operatorname{diag}(s)` at
+the infinite places and $`x^* J x = 1` at the finite places. Its *rational vectors* are the lattice
+$`\Lambda_V = x^{-1} E^{\iota} = \{(x_{\infty}^{-1} \gamma, x_f^{-1} \gamma) : \gamma \in E^{\iota}\}`
+in $`\mathbb{A}^{\iota} = E_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}`.
 
-For `t ∈ E` with `conj t = -t` and `t ≠ 0`, `Λ_V` is a self-dual lattice of the adelic Heisenberg
-datum `β_s(x, y) = ψ(t · y* ε_s x)` (`TauCeti.HeisenbergDatum.IsSelfDualLattice`), and
-`𝔸^ι / Λ_V` is compact. In the frame coordinates `w = x u` of `𝔸^ι` the datum against a rational
-vector reads `β_s(u, x⁻¹γ) = ψ(Σ_i t (γ* J)_i w_i)`, because the frame equations turn
-`(x⁻¹)* ε_s` into `J x` (`TauCeti.FramedHermitianSpace.star_inv_frame_fst_mul_diagonal`,
-`TauCeti.FramedHermitianSpace.star_inv_frame_snd`). So isotropy is the triviality of `ψ` on `E`,
-and the separation and injectivity of the characters `u ↦ β_s(x⁻¹γ, u)²` are the facts that `E^ι`
-is its own annihilator in `𝔸^ι` and that `ψ` is primitive.
+For $`t \in E` with $`\operatorname{conj}(t) = -t` and $`t \ne 0`, $`\Lambda_V` is a self-dual
+lattice of the adelic Heisenberg datum $`\beta_s(x, y) = \psi(t \cdot y^* \varepsilon_s x)`
+({name}`TauCeti.HeisenbergDatum.IsSelfDualLattice`), and $`\mathbb{A}^{\iota} / \Lambda_V` is
+compact. In the frame coordinates $`w = x u` of $`\mathbb{A}^{\iota}` the datum against a rational
+vector reads $`\beta_s(u, x^{-1}\gamma) = \psi(\Sigma_i t (\gamma^* J)_i w_i)`, because the frame
+equations turn $`(x^{-1})^* \varepsilon_s` into $`J x`
+({name}`TauCeti.FramedHermitianSpace.star_inv_frame_fst_mul_diagonal`,
+{name}`TauCeti.FramedHermitianSpace.star_inv_frame_snd`). So isotropy is the triviality of $`\psi`
+on $`E`, and the separation and injectivity of the characters
+$`u \mapsto \beta_s(x^{-1}\gamma, u)^2` are the facts that $`E^{\iota}` is its own annihilator in
+$`\mathbb{A}^{\iota}` and that $`\psi` is primitive.
 
 ## Main definitions
 
-* `TauCeti.FramedHermitianSpace.rationalVectors`: the lattice `γ ↦ x⁻¹ γ` of rational vectors,
-  the preimage of `E^ι` under the frame coordinates `u ↦ x u`
-  (`TauCeti.FramedHermitianSpace.frameCoords`).
+* {forward}`TauCeti.FramedHermitianSpace.rationalVectors`: the lattice
+  $`\gamma \mapsto x^{-1} \gamma` of rational vectors, the preimage of $`E^{\iota}` under the frame
+  coordinates $`u \mapsto x u` ({name}`TauCeti.FramedHermitianSpace.frameCoords`).
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.adelicHeisenbergDatum_rationalVectors`: the adelic datum against a
-  rational vector in frame coordinates, and
-  `TauCeti.FramedHermitianSpace.adelicHeisenbergDatum_rationalVectors_sq_eq_one_iff`: the kernels of
-  the characters `u ↦ β_s(x⁻¹γ, u)²`.
-* `TauCeti.FramedHermitianSpace.isSelfDualLattice_rationalVectors`: `Λ_V` is a self-dual lattice of
-  the adelic Heisenberg datum.
-* `TauCeti.FramedHermitianSpace.adelicMulVec_map_rationalVectors_standard`: rational matrices
-  carry rational vectors of standard spaces to rational vectors.
-* `TauCeti.FramedHermitianSpace.rationalVectors_injective`: distinct vectors of `E^ι` have
-  distinct rational vectors.
-* `TauCeti.FramedHermitianSpace.denseRange_snd_rationalVectors`,
-  `TauCeti.FramedHermitianSpace.denseRange_fst_rationalVectors`: the finite parts of the rational
-  vectors are dense in `𝔸_fⁿ`, and their infinite parts are dense in `E_∞ⁿ`.
-* `TauCeti.FramedHermitianSpace.isClosed_range_rationalVectors`,
-  `TauCeti.FramedHermitianSpace.compactSpace_quotient_range_rationalVectors`: `Λ_V` is closed and
-  `𝔸^ι / Λ_V` is compact.
+* {forward}`TauCeti.FramedHermitianSpace.adelicHeisenbergDatum_rationalVectors`: the adelic datum
+  against a rational vector in frame coordinates, and
+  {forward}`TauCeti.FramedHermitianSpace.adelicHeisenbergDatum_rationalVectors_sq_eq_one_iff`: the
+  kernels of the characters $`u \mapsto \beta_s(x^{-1}\gamma, u)^2`.
+* {forward}`TauCeti.FramedHermitianSpace.isSelfDualLattice_rationalVectors`: $`\Lambda_V` is a
+  self-dual lattice of the adelic Heisenberg datum.
+* {forward}`TauCeti.FramedHermitianSpace.adelicMulVec_map_rationalVectors_standard`: rational
+  matrices carry rational vectors of standard spaces to rational vectors.
+* {forward}`TauCeti.FramedHermitianSpace.rationalVectors_injective`: distinct vectors of
+  $`E^{\iota}` have distinct rational vectors.
+* {forward}`TauCeti.FramedHermitianSpace.denseRange_snd_rationalVectors`,
+  {forward}`TauCeti.FramedHermitianSpace.denseRange_fst_rationalVectors`: the finite parts of the
+  rational vectors are dense in $`\mathbb{A}_f^n`, and their infinite parts are dense in
+  $`E_{\infty}^n`.
+* {forward}`TauCeti.FramedHermitianSpace.isClosed_range_rationalVectors`,
+  {forward}`TauCeti.FramedHermitianSpace.compactSpace_quotient_range_rationalVectors`: $`\Lambda_V`
+  is closed and $`\mathbb{A}^{\iota} / \Lambda_V` is compact.
 
 ## Attribution
 
-Ported from `New.Space.ratVectors`, `New.Space.mem_ratVectors_iff`, the `CompactSpace` instance on
-`(n → 𝔸 E) ⧸ V.ratVectors`, `New.Space.beta_vecAtPoint_eq_one` and `New.Space.isDualFamily_beta_sq`
-in `src/Lib/Weil/Construction/AdelicRepresentation.lean` (lines 496-590) of
-https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0, descended
-from https://github.com/lsernau/grh-lean). There the adeles of `E` are a single ring with an
-adelic frame `V.x`; here they are the product `E_∞ × 𝔸_f` of `TauCeti.adelicHeisenbergDatum`, the
-frame is the pair of `TauCeti.FramedHermitianSpace`, the datum is that of any nonzero skew-adjoint
-`t`, and the fields of `TauCeti.HeisenbergDatum.IsSelfDualLattice` come from
-`TauCeti.GlobalNumberFields.forall_adeleAddChar_sum_mul_eq_one_iff`,
-`TauCeti.GlobalNumberFields.isPrimitive_adeleAddChar` and
-`TauCeti.GlobalNumberFields.finite_setOf_comp_mem_of_isCompact`.
+Ported from [`New.Space.ratVectors`][AdelicRepresentation-496],
+[`New.Space.mem_ratVectors_iff`][AdelicRepresentation-501], the {name}`CompactSpace`
+instance on $`(n \to \mathbb{A}_E) / \Lambda_V`,
+[`New.Space.beta_vecAtPoint_eq_one`][AdelicRepresentation-514] and
+the source's lemma that the squared characters form a dual family in
+[src/Lib/Weil/Construction/AdelicRepresentation.lean][AdelicRepresentation] (lines 496-590) of
+https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). There the adeles of $`E` are a single ring with an adelic
+frame $`x`; here they are the product $`E_{\infty} \times \mathbb{A}_f` of
+{name}`TauCeti.adelicHeisenbergDatum`, the frame is the pair of
+{name}`TauCeti.FramedHermitianSpace`, the datum is that of any nonzero skew-adjoint $`t`, and the
+fields of {name}`TauCeti.HeisenbergDatum.IsSelfDualLattice` come from
+{name}`TauCeti.GlobalNumberFields.forall_adeleAddChar_sum_mul_eq_one_iff`,
+{name}`TauCeti.GlobalNumberFields.isPrimitive_adeleAddChar` and
+{name}`TauCeti.GlobalNumberFields.finite_setOf_comp_mem_of_isCompact`.
+
+[AdelicRepresentation]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/AdelicRepresentation.lean
+[AdelicRepresentation-496]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/AdelicRepresentation.lean#L496
+[AdelicRepresentation-501]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/AdelicRepresentation.lean#L501
+[AdelicRepresentation-514]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/AdelicRepresentation.lean#L514
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -94,19 +113,20 @@ variable {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
 
 /-! ### Rational vectors -/
 
-/-- The **rational vectors** `Λ_V = x⁻¹ E^ι` of `V`: the map `γ ↦ (x_∞⁻¹ γ, x_f⁻¹ γ)` from `E^ι`
-to `𝔸^ι = E_∞^ι × 𝔸_f^ι`. -/
+/-- The *rational vectors* $`\Lambda_V = x^{-1} E^{\iota}` of {lean}`V`: the map
+$`\gamma \mapsto (x_{\infty}^{-1} \gamma, x_f^{-1} \gamma)` from $`E^{\iota}` to
+$`\mathbb{A}^{\iota} = E_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}`. -/
 def rationalVectors : (ι → E) →+ (ι → InfiniteAdeleRing E) × (ι → 𝔸ᶠ[E]) :=
   V.frameCoords.symm.toAddEquiv.toAddMonoidHom.comp
     ((algebraMap E 𝔸[E]).toAddMonoidHom.compLeft ι)
 
-/-- The rational vector of `γ` is the adelic vector with frame coordinates the diagonal image
-of `γ`. -/
+/-- The rational vector of {lean}`γ` is the adelic vector with frame coordinates the diagonal image
+of {lean}`γ`. -/
 theorem rationalVectors_eq_frameCoords_symm (γ : ι → E) :
     V.rationalVectors γ = V.frameCoords.symm (algebraMap E 𝔸[E] ∘ γ) := by
   simp [rationalVectors, Function.comp_def]
 
-/-- The rational vector of `γ` is `(x_∞⁻¹ γ, x_f⁻¹ γ)`. -/
+/-- The rational vector of {lean}`γ` is $`(x_{\infty}^{-1} \gamma, x_f^{-1} \gamma)`. -/
 theorem rationalVectors_apply (γ : ι → E) :
     V.rationalVectors γ =
       ((↑V.frame.1⁻¹ : Matrix ι ι _) *ᵥ (algebraMap E (InfiniteAdeleRing E) ∘ γ),
@@ -115,14 +135,15 @@ theorem rationalVectors_apply (γ : ι → E) :
     AdeleRing.algebraMap_snd_def]
 
 /-- The rational vectors of the standard space are the diagonal images
-`(γ, γ) ∈ E_∞^ι × 𝔸_f^ι` of the vectors `γ ∈ E^ι`. -/
+$`(\gamma, \gamma) \in E_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}` of the vectors
+$`\gamma \in E^{\iota}`. -/
 theorem rationalVectors_standard (γ : ι → E) :
     (FramedHermitianSpace.standard E ι).rationalVectors γ =
       (algebraMap E (InfiniteAdeleRing E) ∘ γ, algebraMap E 𝔸ᶠ[E] ∘ γ) := by
   simp [rationalVectors_apply, frame_standard]
 
-/-- A rational matrix `M : E^ι → E^κ` carries the rational vectors of the standard space on `ι`
-to those of the standard space on `κ`, by `γ ↦ M γ`. -/
+/-- A rational matrix $`M : E^{\iota} \to E^{\kappa}` carries the rational vectors of the standard
+space on {lean}`ι` to those of the standard space on {lean}`κ`, by $`\gamma \mapsto M \gamma`. -/
 theorem adelicMulVec_map_rationalVectors_standard {κ : Type*} [Fintype κ] [DecidableEq κ]
     (M : Matrix κ ι E) (γ : ι → E) :
     Prod.adelicMulVec (M.map (algebraMap E (InfiniteAdeleRing E)), M.map (algebraMap E 𝔸ᶠ[E]))
@@ -130,13 +151,13 @@ theorem adelicMulVec_map_rationalVectors_standard {κ : Type*} [Fintype κ] [Dec
   rw [rationalVectors_standard, rationalVectors_standard, Prod.adelicMulVec_apply]
   ext i <;> simp [RingHom.map_mulVec]
 
-/-- In frame coordinates, the rational vector of `γ` is the diagonal image of `γ`. -/
+/-- In frame coordinates, the rational vector of {lean}`γ` is the diagonal image of {lean}`γ`. -/
 @[simp]
 theorem frameCoords_rationalVectors (γ : ι → E) :
     V.frameCoords (V.rationalVectors γ) = algebraMap E 𝔸[E] ∘ γ := by
   rw [rationalVectors_eq_frameCoords_symm, ContinuousAddEquiv.apply_symm_apply]
 
-/-- Distinct vectors of `E^ι` have distinct rational vectors. -/
+/-- Distinct vectors of $`E^{\iota}` have distinct rational vectors. -/
 theorem rationalVectors_injective : Function.Injective V.rationalVectors := fun a b h ↦ by
   have h_coords := congrArg V.frameCoords h
   rw [frameCoords_rationalVectors, frameCoords_rationalVectors] at h_coords
@@ -152,8 +173,8 @@ theorem mem_range_rationalVectors_iff (u : (ι → InfiniteAdeleRing E) × (ι �
     refine ⟨γ, V.frameCoords.injective ?_⟩
     simpa [funext_iff] using hγ
 
-/-- **The rational vectors are closed** in `𝔸^ι`: they are the vectors whose frame coordinates
-lie in the closed subgroup `E` of `𝔸[E]`. -/
+/-- *The rational vectors are closed* in $`\mathbb{A}^{\iota}`: they are the vectors whose frame
+coordinates lie in the closed subgroup {lean}`E` of $`\mathbb{A}[E]`. -/
 instance isClosed_range_rationalVectors :
     IsClosed (V.rationalVectors.range : Set ((ι → InfiniteAdeleRing E) × (ι → 𝔸ᶠ[E]))) := by
   have h : (V.rationalVectors.range : Set ((ι → InfiniteAdeleRing E) × (ι → 𝔸ᶠ[E]))) =
@@ -164,17 +185,18 @@ instance isClosed_range_rationalVectors :
   rw [h]
   exact (isClosed_set_pi fun _ _ ↦ isClosed_principalSubgroup E).preimage (map_continuous _)
 
-/-- The quotient `𝔸^ι / Λ_V` is a Borel space. -/
+/-- The quotient $`\mathbb{A}^{\iota} / \Lambda_V` is a Borel space. -/
 instance borelSpace_quotient_range_rationalVectors :
     BorelSpace (((ι → InfiniteAdeleRing E) × (ι → 𝔸ᶠ[E])) ⧸ V.rationalVectors.range) :=
   QuotientAddGroup.borelSpace
 
 /-! ### The adelic datum on rational vectors -/
 
-/-- The pairing of `y γ` with `A v` over an `E`-algebra `R`, in the coordinates `x v`: if
-`y* A = J x`, then `t · (y γ)* A v = Σ_i t (γ* J)_i (x v)_i`. With `y = x⁻¹` this is the adelic
-datum against a rational vector at the infinite places (`A = diag(s)`) and at the finite places
-(`A = 1`). -/
+/-- The pairing of $`y \gamma` with {lean}`A *ᵥ v` over an {lean}`E`-algebra {lean}`R`, in the
+coordinates {lean}`x *ᵥ v`: if $`y^* A = J x`, then
+$`t \cdot (y \gamma)^* A v = \Sigma_i t (\gamma^* J)_i (x v)_i`. With $`y = x^{-1}` this is the
+adelic datum against a rational vector at the infinite places ($`A = \operatorname{diag}(s)`) and at
+the finite places ($`A = 1`). -/
 private theorem mul_star_mulVec_dotProduct_mulVec {R : Type*} [CommRing R] [StarRing R]
     [Algebra E R] [StarModule E R] {x y A : Matrix ι ι R}
     (h : star y * A = V.gram.map (algebraMap E R) * x) (t : E) (γ : ι → E) (v : ι → R) :
@@ -193,8 +215,9 @@ private theorem mul_star_mulVec_dotProduct_mulVec {R : Type*} [CommRing R] [Star
   rw [h_pair]
   simp only [dotProduct, Finset.mul_sum, map_mul, Function.comp_apply, mul_assoc]
 
-/-- **The adelic datum against a rational vector, in frame coordinates**:
-`β_s(u, x⁻¹γ) = ψ(Σ_i t (γ* J)_i (x u)_i)`, where `ψ` is the standard character of the adeles. -/
+/-- *The adelic datum against a rational vector, in frame coordinates*:
+$`\beta_s(u, x^{-1}\gamma) = \psi(\Sigma_i t (\gamma^* J)_i (x u)_i)`, where $`\psi` is the standard
+character of the adeles. -/
 theorem adelicHeisenbergDatum_rationalVectors (t : E) (ht : t ∈ skewAdjoint E)
     (u : (ι → InfiniteAdeleRing E) × (ι → 𝔸ᶠ[E])) (γ : ι → E) :
     adelicHeisenbergDatum ι t ht s u (V.rationalVectors γ) =
@@ -207,8 +230,8 @@ theorem adelicHeisenbergDatum_rationalVectors (t : E) (ht : t ∈ skewAdjoint E)
   · rw [← one_mulVec u.2, V.mul_star_mulVec_dotProduct_mulVec
       ((Matrix.mul_one _).trans V.star_inv_frame_snd), AddChar.map_sum_eq_prod, one_mulVec]
 
-/-- The characters of the lattice: `β_s(x⁻¹γ, u)² = 1` exactly when
-`ψ(Σ_i 2t (γ* J)_i (x u)_i) = 1`. -/
+/-- The characters of the lattice: $`\beta_s(x^{-1}\gamma, u)^2 = 1` exactly when
+$`\psi(\Sigma_i 2t (\gamma^* J)_i (x u)_i) = 1`. -/
 theorem adelicHeisenbergDatum_rationalVectors_sq_eq_one_iff (t : E) (ht : t ∈ skewAdjoint E)
     (γ : ι → E) (u : (ι → InfiniteAdeleRing E) × (ι → 𝔸ᶠ[E])) :
     adelicHeisenbergDatum ι t ht s (V.rationalVectors γ) u ^ 2 = 1 ↔
@@ -228,9 +251,10 @@ theorem adelicHeisenbergDatum_rationalVectors_sq_eq_one_iff (t : E) (ht : t ∈ 
   · simpa [h] using h_swap
   · simpa [h] using h_swap
 
-/-- **The rational vectors are a self-dual lattice** of the adelic Heisenberg datum of a nonzero
-skew-adjoint `t ∈ E`: they are isotropic, the characters `u ↦ β_s(x⁻¹γ, u)²` have common kernel
-`Λ_V` and are pairwise distinct, and `γ ↦ x⁻¹γ` has finite preimages of compact sets. -/
+/-- *The rational vectors are a self-dual lattice* of the adelic Heisenberg datum of a nonzero
+skew-adjoint $`t \in E`: they are isotropic, the characters $`u \mapsto \beta_s(x^{-1}\gamma, u)^2`
+have common kernel $`\Lambda_V` and are pairwise distinct, and $`\gamma \mapsto x^{-1}\gamma` has
+finite preimages of compact sets. -/
 theorem isSelfDualLattice_rationalVectors (t : E) (ht : t ∈ skewAdjoint E) (ht₀ : t ≠ 0) :
     (adelicHeisenbergDatum ι t ht s).IsSelfDualLattice V.rationalVectors where
   apply_eq_one a b := by
@@ -264,9 +288,9 @@ theorem isSelfDualLattice_rationalVectors (t : E) (ht : t ∈ skewAdjoint E) (ht
     refine (finite_setOf_comp_mem_of_isCompact (hK.image V.frameCoords.continuous)).subset
       fun γ hγ ↦ ⟨_, hγ, V.frameCoords_rationalVectors γ⟩
 
-/-- **The quotient of `𝔸^ι` by the rational vectors is compact**: translating the frame
-coordinates by rational vectors brings them into a product of compact sets of representatives of
-`𝔸[E] / E`. -/
+/-- *The quotient of $`\mathbb{A}^{\iota}` by the rational vectors is compact*: translating the
+frame coordinates by rational vectors brings them into a product of compact sets of representatives
+of $`\mathbb{A}[E] / E`. -/
 instance compactSpace_quotient_range_rationalVectors :
     CompactSpace (((ι → InfiniteAdeleRing E) × (ι → 𝔸ᶠ[E])) ⧸ V.rationalVectors.range) := by
   obtain ⟨D, hD, hcover⟩ := exists_isCompact_forall_exists_sub_algebraMap_mem E
@@ -278,13 +302,15 @@ instance compactSpace_quotient_range_rationalVectors :
     V.rationalVectors ξ, ⟨ξ, rfl⟩, V.frameCoords.injective ?_⟩
   rw [map_add, ContinuousAddEquiv.apply_symm_apply, frameCoords_rationalVectors, sub_add_cancel]
 
-/-- The finite parts `x_f⁻¹ γ` of the rational vectors of `V` are dense in `𝔸_fⁿ`. -/
+/-- The finite parts $`x_f^{-1} \gamma` of the rational vectors of {lean}`V` are dense in
+$`\mathbb{A}_f^n`. -/
 theorem denseRange_snd_rationalVectors :
     DenseRange fun γ : ι → E ↦ (V.rationalVectors γ).2 := by
   simpa only [rationalVectors_apply] using
     (FiniteAdeleRing.denseRange_algebraMap (𝓞 E) E).mulVec_comp V.frame.2⁻¹
 
-/-- The infinite parts `x_∞⁻¹ γ` of the rational vectors of `V` are dense in `E_∞ⁿ`. -/
+/-- The infinite parts $`x_{\infty}^{-1} \gamma` of the rational vectors of {lean}`V` are dense in
+$`E_{\infty}^n`. -/
 theorem denseRange_fst_rationalVectors :
     DenseRange fun γ : ι → E ↦ (V.rationalVectors γ).1 := by
   simpa only [rationalVectors_apply] using

@@ -11,6 +11,8 @@ import TauCeti.Algebra.Module.ZLattice.Rank
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FrameFor.FramedHermitianSpace
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.FrameLattice
 
+set_option doc.verso true
+
 /-!
 # Euclidean lattices of framed hermitian spaces
 
@@ -18,10 +20,12 @@ The rational lattice cut out by the finite adelic frame becomes a full real latt
 archimedean coordinates, for any signature. The Euclidean norm in these coordinates is the
 one used for the first minimum, so these lattices can be used in Euclidean transference.
 
-This is the lattice in the short-basis argument of `New.Space.exists_short_basis` in
-[lsernau/grh-lean, `FirstMinimumShortBases.lean`][short-proof].
+This is the lattice in the short-basis argument of
+[New.Space.exists_short_basis][short-basis-857]
+in [lsernau/grh-lean, FirstMinimumShortBases.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean
+[short-basis-857]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean#L857
 -/
 
 public noncomputable section

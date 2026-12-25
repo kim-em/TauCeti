@@ -10,34 +10,44 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Compact
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.GradedBessel
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Haar
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.GradedBessel.Cocompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adelic Bessel group is unimodular
 
-Let `Y` be a grading of the hermitian space `V = (J, x)` over a CM field `E`, with constant
-`N ≠ 0`. The adelic Bessel group `R(𝔸) ⊆ G(s)` is a closed subgroup of `G(s)`, hence locally
-compact, and its rational points `R(E)` form a discrete subgroup. Since `R(E)` is cocompact in
-`R(𝔸)` (`TauCeti.FramedHermitianSpace.exists_isCompact_forall_exists_besselRationalPoints_mul_mem`),
-the measure `Γ.cutoffMeasure μ` computing integrals over `[R] = R(E) \ R(𝔸)` is finite for every
-left Haar measure `μ` on `R(𝔸)`, and `R(𝔸)` is unimodular: `μ` is also right invariant.
+Let $`Y` be a grading of the hermitian space $`V = (J, x)` over a CM field $`E`, with constant
+$`N \ne 0`. The adelic Bessel group $`R(\mathbb{A}) \subseteq G(s)` is a closed subgroup of $`G(s)`,
+hence locally compact, and its rational points $`R(E)` form a discrete subgroup. Since $`R(E)` is
+cocompact in $`R(\mathbb{A})`
+({name}`TauCeti.FramedHermitianSpace.exists_isCompact_forall_exists_besselRationalPoints_mul_mem`),
+the cutoff measure of $`\mu` for $`R(E)` ({name}`Subgroup.cutoffMeasure`), computing integrals
+over $`[R] = R(E) \backslash R(\mathbb{A})`, is finite for every left Haar measure $`\mu` on
+$`R(\mathbb{A})`, and $`R(\mathbb{A})` is unimodular:
+$`\mu` is also right invariant.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.exists_isCompact_besselRationalPoints_mul_eq_univ`: a compact set
-  `C ⊆ R(𝔸)` with `R(E) C = R(𝔸)`.
-* `TauCeti.FramedHermitianSpace.isFiniteMeasure_cutoffMeasure_besselRationalPoints`: the measure of
-  `[R]` is finite.
-* `TauCeti.FramedHermitianSpace.isMulRightInvariant_besselGroup`: every left Haar measure on
-  `R(𝔸)` is right invariant.
+* {forward}`TauCeti.FramedHermitianSpace.exists_isCompact_besselRationalPoints_mul_eq_univ`: a
+  compact set $`C \subseteq R(\mathbb{A})` with $`R(E) C = R(\mathbb{A})`.
+* {forward}`TauCeti.FramedHermitianSpace.isFiniteMeasure_cutoffMeasure_besselRationalPoints`: the
+  measure of $`[R]` is finite.
+* {forward}`TauCeti.FramedHermitianSpace.isMulRightInvariant_besselGroup`: every left Haar measure
+  on $`R(\mathbb{A})` is right invariant.
 
 ## Attribution
 
-Adapted from `New.Grading.isCocompact_ratBessel`, `New.Grading.besselMeasure`,
-`New.Grading.isFiniteMeasure_besselMeasure` and `New.Grading.isMulRightInvariant_haar_besselGroup`
-in `src/Lib/Weil/Periods/BesselIntegral.lean` of leanprover-community/riemann-hypothesis at commit
-`bc0e48a9c6` (Apache 2.0, Copyright 2026 Anthropic, PBC), which descends from
-https://github.com/lsernau/grh-lean. There the quotient measure is a cutoff measure of
-`src/Lib/Adelic/QuotientMeasure/Basic.lean`; here it is `Subgroup.cutoffMeasure`.
+Adapted from the source's cocompactness lemma for the rational Bessel points, the source's Bessel
+quotient measure, the source's finiteness lemma for that measure and the source's right invariance
+lemma for Haar measure on the Bessel group in
+[src/Lib/Weil/Periods/BesselIntegral.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/Periods/BesselIntegral.lean)
+of leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c6) (Apache
+2.0, Copyright 2026 Anthropic, PBC), which descends from https://github.com/lsernau/grh-lean. There the quotient measure
+is a cutoff measure of
+[src/Lib/Adelic/QuotientMeasure/Basic.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Adelic/QuotientMeasure/Basic.lean);
+here it is {name}`Subgroup.cutoffMeasure`.
 -/
 
 public section
@@ -52,16 +62,16 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
   [DecidableEq ι] {s : ι → ℤˣ} (V : FramedHermitianSpace E s) {X : Type*} [Fintype X]
   [DecidableEq X] {m : ℕ} {N c : E} (Y : V.gram.Grading X m N c)
 
-/-- The adelic Bessel group `R(𝔸)` is second countable, as a subspace of `G(s)`. -/
+/-- The adelic Bessel group $`R(\mathbb{A})` is second countable, as a subspace of $`G(s)`. -/
 instance : SecondCountableTopology (V.besselGroup Y) :=
   TopologicalSpace.Subtype.secondCountableTopology _
 
-/-- The adelic Bessel group `R(𝔸)` is locally compact, as a closed subgroup of `G(s)`. -/
+/-- The adelic Bessel group $`R(\mathbb{A})` is locally compact, as a closed subgroup of $`G(s)`. -/
 instance : LocallyCompactSpace (V.besselGroup Y) :=
   (V.isClosed_besselGroup Y).isClosedEmbedding_subtypeVal.locallyCompactSpace
 
-/-- For `N ≠ 0`, the rational points `R(E)` are cocompact in `R(𝔸)`: some compact `C ⊆ R(𝔸)`
-satisfies `R(E) C = R(𝔸)`. -/
+/-- For $`N \ne 0`, the rational points $`R(E)` are cocompact in $`R(\mathbb{A})`: some compact
+$`C \subseteq R(\mathbb{A})` satisfies $`R(E) C = R(\mathbb{A})`. -/
 theorem exists_isCompact_besselRationalPoints_mul_eq_univ (hN : N ≠ 0) :
     ∃ C : Set (V.besselGroup Y), IsCompact C ∧
       ((V.besselRationalPoints Y).subgroupOf (V.besselGroup Y) : Set (V.besselGroup Y)) * C =
@@ -78,15 +88,16 @@ theorem exists_isCompact_besselRationalPoints_mul_eq_univ (hN : N ≠ 0) :
 variable [MeasurableSpace (V.besselGroup Y)] [BorelSpace (V.besselGroup Y)]
   (μ : Measure (V.besselGroup Y)) [μ.IsHaarMeasure]
 
-/-- For `N ≠ 0`, the quotient `[R] = R(E) \ R(𝔸)` has finite volume: the measure computing
-integrals over `[R]` from a left Haar measure `μ` on `R(𝔸)` is finite. -/
+/-- For $`N \ne 0`, the quotient $`[R] = R(E) \backslash R(\mathbb{A})` has finite volume: the
+measure computing integrals over $`[R]` from a left Haar measure {lean}`μ` on $`R(\mathbb{A})` is
+finite. -/
 theorem isFiniteMeasure_cutoffMeasure_besselRationalPoints (hN : N ≠ 0) :
     IsFiniteMeasure (((V.besselRationalPoints Y).subgroupOf (V.besselGroup Y)).cutoffMeasure μ) :=
   have ⟨_, hC, hΓC⟩ := V.exists_isCompact_besselRationalPoints_mul_eq_univ Y hN
   Subgroup.isFiniteMeasure_cutoffMeasure_of_isCompact _ hC hΓC
 
-/-- **The adelic Bessel group is unimodular.** For `N ≠ 0`, every left Haar measure on `R(𝔸)`
-is right invariant. -/
+/-- *The adelic Bessel group is unimodular.* For $`N \ne 0`, every left Haar measure on
+$`R(\mathbb{A})` is right invariant. -/
 theorem isMulRightInvariant_besselGroup (hN : N ≠ 0) : μ.IsMulRightInvariant :=
   have := V.isFiniteMeasure_cutoffMeasure_besselRationalPoints Y μ hN
   Subgroup.isMulRightInvariant_of_isFiniteMeasure_cutoffMeasure

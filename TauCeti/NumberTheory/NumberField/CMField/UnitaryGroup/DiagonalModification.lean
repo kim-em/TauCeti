@@ -10,6 +10,8 @@ import TauCeti.Algebra.Star.Unitary.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.LocalUnits
 
+set_option doc.verso true
+
 /-!
 # Diagonal modifications of a finite adelic unitary point
 
@@ -18,9 +20,13 @@ conjugates. Take the quotient of a supported idele by its conjugate to make thes
 with a single unitary matrix. The coordinate formula also describes the modified local
 lattices in the standard frame.
 
-The level-prime application is the pair of points `New.Data.diagPointN` and
-`New.Data.dualPointN` in `grh/src/New/UpperBound/Divisibility/SetupAtLevel.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+The level-prime application is the pair of points the external project's diagonal point
+New.Data.diagPointN and the external project's dual point New.Data.dualPointN in
+[grh/src/New/UpperBound/Divisibility/SetupAtLevel.lean][SetupAtLevel] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[SetupAtLevel]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/SetupAtLevel.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -50,9 +56,9 @@ private theorem diagonalModificationIdele_apply (S : Finset (HeightOneSpectrum (
 
 variable [IsCMField E] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- Scale the coordinate `l` by the rational unit `a` at the places in `S` and by its
-inverse at their conjugates. At places occurring on both sides, the scalings cancel. The
-other coordinates are unchanged. -/
+/-- Scale the coordinate {lean}`l` by the rational unit {lean}`a` at the places in {lean}`S` and by
+its inverse at their conjugates. At places occurring on both sides, the scalings cancel. The other
+coordinates are unchanged. -/
 def diagonalModification (S : Finset (HeightOneSpectrum (𝓞 E))) (a : ℚˣ) (l : ι) :
     finiteAdelicUnitaryGroup E ι := by
   let u := diagonalModificationIdele S a
@@ -68,8 +74,8 @@ def diagonalModification (S : Finset (HeightOneSpectrum (𝓞 E))) (a : ℚˣ) (
   · exact one_mem _
 
 open Classical in
-/-- The local matrix scales the marked coordinate by a factor `a` for membership of the place
-in `S`, and by a factor `a⁻¹` for membership of its conjugate in `S`. -/
+/-- The local matrix scales the marked coordinate by a factor {lean}`a` for membership of the place
+in {lean}`S`, and by a factor $`a^{-1}` for membership of its conjugate in {lean}`S`. -/
 @[simp]
 theorem coe_proj_diagonalModification (S : Finset (HeightOneSpectrum (𝓞 E))) (a : ℚˣ)
     (l : ι) (w : HeightOneSpectrum (𝓞 E)) :

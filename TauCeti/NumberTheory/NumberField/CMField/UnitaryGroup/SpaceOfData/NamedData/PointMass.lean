@@ -9,41 +9,48 @@ public import TauCeti.InformationTheory.Coding.CharacterSum
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.NamedData.Residue
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.AddChar.Residue
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The datum named by a point mass modulo an ideal
 
-Let `S` be a set of finite places disjoint from its conjugate, `N` a nonzero ideal of `𝒪_E`, `t` a
-finite idele representing `N`, and `ψ_N(x mod N Ô) = ψ₀(t⁻¹ x)` the primitive character of
-`R_N = Ô / N Ô` (`IsDedekindDomain.FiniteAdeleRing.completedIdealAddChar`). The lift to `𝔸_fⁿ` of
-the point mass at `a ∈ R_Nⁿ` names the mean of translates of the vacuum projection
+Let $`S` be a set of finite places disjoint from its conjugate, $`N` a nonzero ideal of
+$`\mathcal{O}_E`, $`t` a finite idele representing $`N`, and `ψ_N(x mod N Ô) = ψ₀(t⁻¹ x)` the
+primitive character of `R_N = Ô / N Ô`
+({name}`IsDedekindDomain.FiniteAdeleRing.completedIdealAddChar`). The lift to $`\mathbb{A}_f^n` of
+the point mass at $`a \in R_N^n` names the mean of translates of the vacuum projection
 
 `Σ_b #(R_Nⁿ)⁻¹ · ψ_N(-(a·b)) · ϱ(finVec(y_b^*)) P^S f`,
 
-where `y_b` is the part above `S` of `t⁻¹ u_b` for an integral lift `u_b` of `b`. This is finite
-Fourier inversion on `R_Nⁿ`: the lift of `x ↦ ψ_N(x·b)` is the Schrödinger translate of the box by
-`y_b^*`. The set `S` need not be related to `N`; the main case takes `S` to be the places dividing
-`N`.
+where $`y_b` is the part above $`S` of $`t^{-1} u_b` for an integral lift $`u_b` of $`b`. This is
+finite Fourier inversion on $`R_N^n`: the lift of $`x \mapsto \psi_N(x\cdot b)` is the Schrödinger
+translate of the box by `y_b^*`. The set $`S` need not be related to $`N`; the main case takes $`S`
+to be the places dividing $`N`.
 
 ## Main results
 
-* `TauCeti.WeilData.integralBoxResidueLift_completedIdealAddChar_dotProduct`: the lift of the
-  character `x ↦ ψ_N(x·b)` is the Schrödinger translate of the box by `y_b^*`.
-* `TauCeti.WeilData.schrodingerOp_integralBoxResidueLift_completedIdealAddChar_dotProduct`: the
-  datum named by that character is `ϱ(finVec(y_b^*)) P^S`.
-* `TauCeti.WeilData.schrodingerOp_integralBoxResidueLift_single`: the datum named by the lift of
-  the point mass at `a`.
-* `TauCeti.WeilData.schrodingerOp_integralBoxResidueLift`: the datum named by the lift of any
-  function `Ψ` on `R_N^n`, expressed as a finite Fourier sum of `ϱ_f(y_b^*) P^S f`.
+* {forward}`TauCeti.WeilData.integralBoxResidueLift_completedIdealAddChar_dotProduct`: the lift of
+  the character $`x \mapsto \psi_N(x\cdot b)` is the Schrödinger translate of the box by `y_b^*`.
+* {forward}`TauCeti.WeilData.schrodingerOp_integralBoxResidueLift_completedIdealAddChar_dotProduct`:
+  the datum named by that character is `ϱ(finVec(y_b^*)) P^S`.
+* {forward}`TauCeti.WeilData.schrodingerOp_integralBoxResidueLift_single`: the datum named by the
+  lift of the point mass at $`a`.
+* {forward}`TauCeti.WeilData.schrodingerOp_integralBoxResidueLift`: the datum named by the lift of
+  any function $`\Psi` on $`R_N^n`, expressed as a finite Fourier sum of `ϱ_f(y_b^*) P^S f`.
 
 ## Attribution
 
 Adapted from `New.Modulus.schrodingerOp_char_eq_translate_projOn` and
 `New.Modulus.schrodingerOp_single_eq_mean_translate_projOn` in
-`grh/src/Lib/Weil/DualPair/Defs.lean` of
+[grh/src/Lib/Weil/DualPair/Defs.lean][Defs] of
 https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/
-(lsernau/grh-lean at `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC), stated there for the
-places of a modulus `𝔪` and residues in `𝒪_E / 𝔪`.
+(lsernau/grh-lean at [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic, PBC), stated
+there for the places of a modulus $`\mathfrak{m}` and residues in $`\mathcal{O}_E / \mathfrak{m}`.
+
+[Defs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/Defs.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -59,9 +66,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W 
 local notation "O" => integralAdeles (𝓞 E) E
 
 omit [DecidableEq n] in
-/-- **The lift of a character.** For `u ∈ Ôⁿ`, the lift of `x ↦ ψ_N(x·(u mod N Ô))` is the
-Schrödinger translate of the box indicator by `y^*`, written `e_S^* (t⁻¹ u)^*`, where `y` is the
-part above `S` of `t⁻¹ u`. -/
+/-- *The lift of a character.* For `u ∈ Ôⁿ`, the lift of `x ↦ ψ_N(x·(u mod N Ô))` is the
+Schrödinger translate of the box indicator by `y^*`, written `e_S^* (t⁻¹ u)^*`, where $`y` is the
+part above {lean}`S` of $`t^{-1} u`. -/
 theorem integralBoxResidueLift_completedIdealAddChar_dotProduct
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {N : Ideal (𝓞 E)} (hN : N ≠ ⊥) {t : (𝔸ᶠ[E])ˣ}
@@ -90,8 +97,8 @@ theorem integralBoxResidueLift_completedIdealAddChar_dotProduct
   · simp [integralBoxResidueLift_of_notMem S N _ hx, Set.indicator_of_notMem (show
       x ∉ (integralBox (K := E) (ι := n) S : Set (n → 𝔸ᶠ[E])) from hx)]
 
-/-- **The datum named by a character.** For `u ∈ Ôⁿ`, the lift of `x ↦ ψ_N(x·(u mod N Ô))` names
-`ϱ(finVec(y^*)) P^S`, where `y` is the part above `S` of `t⁻¹ u`. Adapted from
+/-- *The datum named by a character.* For `u ∈ Ôⁿ`, the lift of `x ↦ ψ_N(x·(u mod N Ô))` names
+`ϱ(finVec(y^*)) P^S`, where $`y` is the part above {lean}`S` of $`t^{-1} u`. Adapted from
 `New.Modulus.schrodingerOp_char_eq_translate_projOn` (see the module docstring). -/
 theorem schrodingerOp_integralBoxResidueLift_completedIdealAddChar_dotProduct
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
@@ -111,11 +118,12 @@ theorem schrodingerOp_integralBoxResidueLift_completedIdealAddChar_dotProduct
     projectPlaces_union_preimage_conjPlace_of_mul_star_eq_zero hc, smul_smul, add_mul, hc, he,
     zero_add, projectPlaces_eq_smul, star_smul]
 
-/-- **The datum named by a point mass.** Let `S` be disjoint from its conjugate, `N ≠ 0` an ideal
-represented by the finite idele `t`, `ψ_N(x mod N Ô) = ψ₀(t⁻¹ x)` the primitive character of
-`R_N = Ô / N Ô`, and `u_b ∈ Ôⁿ` a lift of each `b ∈ R_Nⁿ`. The lift of the point mass at `a`
-names `Σ_b #(R_Nⁿ)⁻¹ ψ_N(-(a·b)) ϱ(finVec(y_b^*)) P^S`, with `y_b = e_S (t⁻¹ u_b)`. The hypothesis
-`h` always holds, by `integralBoxResidueLift_mem_range_schrodingerCombination`. -/
+/-- *The datum named by a point mass.* Let {lean}`S` be disjoint from its conjugate, $`N \ne 0` an
+ideal represented by the finite idele {lean}`t`, `ψ_N(x mod N Ô) = ψ₀(t⁻¹ x)` the primitive
+character of `R_N = Ô / N Ô`, and `u_b ∈ Ôⁿ` a lift of each $`b \in R_N^n`. The lift of the point
+mass at {lean}`a` names `Σ_b #(R_Nⁿ)⁻¹ ψ_N(-(a·b)) ϱ(finVec(y_b^*)) P^S`, with
+`y_b = e_S (t⁻¹ u_b)`. The hypothesis {lean}`h` always holds, by
+{name}`integralBoxResidueLift_mem_range_schrodingerCombination`. -/
 theorem schrodingerOp_integralBoxResidueLift_single
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {N : Ideal (𝓞 E)} (hN : N ≠ ⊥) {t : (𝔸ᶠ[E])ˣ}
@@ -158,11 +166,12 @@ theorem schrodingerOp_integralBoxResidueLift_single
   rw [map_smul, smul_apply, schrodingerOp_integralBoxResidueLift_completedIdealAddChar_dotProduct,
     Nat.card_eq_fintype_card, mul_smul]
 
-/-- **Fourier expansion of a residue-lifted datum.** For any function `Ψ` on `R_N^n` and section `u`
-of reduction `Ô^n → R_N^n`, the operator named by the lift of `Ψ` above `S` maps `f` to the average
-of finite Heisenberg translates `ϱ_f(y_b^*) (P^S f)` weighted by the finite Fourier transform of
-`Ψ`, where `y_b = e_S (t⁻¹ u_b)`. Since `S` is disjoint from its conjugate, `semi(y_b^*) = 1`, so
-`ϱ(finVec(y_b^*))` agrees with `ϱ_f(y_b^*)`. -/
+/-- *Fourier expansion of a residue-lifted datum.* For any function {lean}`Ψ` on $`R_N^n` and
+section {lean}`u` of reduction `Ô^n → R_N^n`, the operator named by the lift of {lean}`Ψ` above
+{lean}`S` maps {lean}`f` to the average of finite Heisenberg translates `ϱ_f(y_b^*) (P^S f)`
+weighted by the finite Fourier transform of {lean}`Ψ`, where `y_b = e_S (t⁻¹ u_b)`. Since {lean}`S`
+is disjoint from its conjugate, `semi(y_b^*) = 1`, so `ϱ(finVec(y_b^*))` agrees with `ϱ_f(y_b^*)`.
+-/
 theorem schrodingerOp_integralBoxResidueLift
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
     {N : Ideal (𝓞 E)} (hN : N ≠ ⊥) {t : (𝔸ᶠ[E])ˣ}

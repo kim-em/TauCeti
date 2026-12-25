@@ -10,51 +10,69 @@ public import TauCeti.NumberTheory.NumberField.CMField.NeighborSteps
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Support
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neighbour vectors of a finite adelic unitary lattice
 
-A neighbour vector at a finite place `w` (`IsDedekindDomain.HeightOneSpectrum.IsNeighborVector`)
-is supported at `w`, has a simple pole there (`Valued.v (x i w) ≤ WithZero.exp 1` for all `i`,
-with some coordinate nonintegral), and has integral hermitian norm. Multiplying by any uniformizer
-`π` at `w` and reducing modulo the maximal ideal gives a nonzero residue vector whose projective
-line `IsNeighborVector.residueLine` in `ℙ k_w (ι → k_w)` is independent of the choice of `π`
-(`IsNeighborVector.residueLine_eq_mk`).
+A neighbour vector at a finite place $`w`
+({forward}`IsDedekindDomain.HeightOneSpectrum.IsNeighborVector`) is supported at $`w`, has a simple
+pole there ($`\operatorname{v}(x(i)(w)) \le \exp(1)` for all $`i`, with some coordinate
+nonintegral), and has integral hermitian norm. Multiplying by any uniformizer $`\pi` at $`w` and
+reducing modulo the maximal ideal gives a nonzero residue vector whose projective line
+{forward (full := IsDedekindDomain.HeightOneSpectrum.IsNeighborVector.residueLine)}`IsNeighborVector.residueLine`
+in $`\mathbb{P} k_w (\iota \to k_w)` is independent of the choice of $`\pi`
+({forward (full := IsDedekindDomain.HeightOneSpectrum.IsNeighborVector.residueLine_eq_mk)}`IsNeighborVector.residueLine_eq_mk`).
 
 Every nonintegral element of the finite adelic unitary group sends some integral vector to a
-neighbour vector (`TauCeti.finiteAdelicUnitaryGroup.exists_isNeighborVector_mulVec`). This is the
-starting point of descent towards the standard lattice by neighbours.
+neighbour vector ({forward}`TauCeti.finiteAdelicUnitaryGroup.exists_isNeighborVector_mulVec`). This
+is the starting point of descent towards the standard lattice by neighbours.
 
-The next step of the descent carries the neighbour back into the standard lattice `L = Ôⁿ`. An
-element `ρ` of `G_f` maps the neighbour of `x` into `L`
-(`TauCeti.finiteAdelicUnitaryGroup.MapsNeighbor`) if `ρ z ∈ L` for every `z ∈ L` with `x* z ∈ Ô`
-and `ρ x ∈ L`. Assume given `c₀ ∈ Ô` with `c₀ + conj c₀ = 1` and a unit `ν` of `Ô` with
-`conj ν = -ν` (Weil data supply `c₀`, and a primitive fourth root of unity in `E` supplies `ν`).
-The elements used are quasi-reflections `z ↦ z - c (u* z) u`, which lie in `G_f` and are supported
-where `u` is (`TauCeti.finiteAdelicUnitaryGroup.exists_mem_supportedOn_mulVec_eq`). Then:
+The next step of the descent carries the neighbour back into the standard lattice $`L = \hat{O}^n`.
+An element $`\rho` of $`G_f` maps the neighbour of $`x` into $`L`
+({forward}`TauCeti.finiteAdelicUnitaryGroup.MapsNeighbor`) if $`\rho z \in L` for every $`z \in L`
+with $`x^* z \in \hat{O}` and $`\rho x \in L`. Assume given $`c_0 \in \hat{O}` with
+$`c_0 + \operatorname{conj}(c_0) = 1` and a unit $`\nu` of {forward_lean}`Ô` with
+$`\operatorname{conj}(\nu) = -\nu` (Weil data supply $`c_0`, and a primitive fourth root of unity in
+$`E` supplies $`\nu`). The elements used are quasi-reflections $`z \mapsto z - c (u^* z) u`, which
+lie in $`G_f` and are supported where $`u` is
+({name}`TauCeti.finiteAdelicUnitaryGroup.exists_mem_supportedOn_mulVec_eq`). Then:
 
-* `TauCeti.finiteAdelicUnitaryGroup.exists_mapsNeighbor`: for every neighbour vector `x` at `w`,
-  some quasi-reflection supported on `{w, conj w}` maps the neighbour of `x` into `L`. If `x k` has
-  a pole at `w` and `y ∈ L` satisfies `y* z = z k` at `w` and `0` elsewhere, it is the
-  quasi-reflection in `x + y` with `c = (x k + t)⁻¹`, where `t = c₀ (x* x + y* y) + ν`.
-* `TauCeti.finiteAdelicUnitaryGroup.exists_family_mapsNeighbor`: finitely many such elements
-  suffice for all neighbour vectors at `w`. They are indexed by the steps `(ℓ, r)` at `w`
-  (`IsDedekindDomain.HeightOneSpectrum.neighborSteps`): the line `ℓ` of `x` and the residue `r` of
-  `ϖ (b* (c x - b))_w`, for a base neighbour vector `b` on `ℓ` and a unit `c` of `O_w` with
-  `c x - b ∈ L` (`IsDedekindDomain.HeightOneSpectrum.IsNeighborVector.exists_single_smul_sub_mem`).
-  One element serves all neighbour vectors with the same step, because their neighbours are
-  nested (`TauCeti.finiteAdelicUnitaryGroup.MapsNeighbor.of_sub_mem`).
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.exists_mapsNeighbor`: for every neighbour vector $`x`
+  at $`w`, some quasi-reflection supported on $`\{w, \operatorname{conj}(w)\}` maps the neighbour of
+  $`x` into $`L`. If $`x(k)` has a pole at $`w` and $`y \in L` satisfies $`y^* z = z(k)` at $`w` and
+  $`0` elsewhere, it is the quasi-reflection in $`x + y` with $`c = (x k + t)^{-1}`, where
+  $`t = c_0 (x^* x + y^* y) + \nu`.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.exists_family_mapsNeighbor`: finitely many such
+  elements suffice for all neighbour vectors at $`w`. They are indexed by the steps
+  $`(\mathcal{l}, r)` at $`w` ({name}`IsDedekindDomain.HeightOneSpectrum.neighborSteps`): the line
+  $`\mathcal{l}` of $`x` and the residue $`r` of $`\varpi (b^* (c x - b))_w`, for a base neighbour
+  vector $`b` on $`\mathcal{l}` and a unit $`c` of $`O_w` with $`c x - b \in L`
+  ({forward}`IsDedekindDomain.HeightOneSpectrum.IsNeighborVector.exists_single_smul_sub_mem`). One
+  element serves all neighbour vectors with the same step, because their neighbours are nested
+  ({forward}`TauCeti.finiteAdelicUnitaryGroup.MapsNeighbor.of_sub_mem`).
 
-The statements follow Kneser's neighbour method as used in Greenberg and Voight,
-*Lattice methods for algebraic modular forms on classical groups* (2014), §5, and
-`New.SiegelWeil.exists_isNeighbourVector_mulVec`, `New.SiegelWeil.MapsNeighbour`,
-`New.SiegelWeil.IsNeighbourVector.exists_mapsNeighbour` and
-`New.SiegelWeil.exists_family_mapsNeighbour` in `src/Lib/SiegelWeil/NeighbourLattices.lean`
-of [ShortProof] (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC). The
-quasi-reflection, the choice of `x + y` and `t`, the base vectors on lines and the indexing by
-residues follow that file; the proof of `exists_isNeighborVector_mulVec` here uses the least
-power of a uniformizer making a nonintegral column integral.
+The statements follow Kneser's neighbour method as used in Greenberg and Voight, _Lattice methods
+for algebraic modular forms on classical groups_ (2014), §5, and the source's
+[exists\_isNeighbourVector\_mulVec][NeighbourLattices-605], [MapsNeighbour][NeighbourLattices-104],
+[IsNeighbourVector.exists\_mapsNeighbour][NeighbourLattices-427] and
+[exists\_family\_mapsNeighbour][NeighbourLattices-560] in
+[src/Lib/SiegelWeil/NeighbourLattices.lean][NeighbourLattices] of \[ShortProof\]
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). The quasi-reflection, the choice of $`x + y` and $`t`, the base vectors on lines and the
+indexing by residues follow that file; the proof of
+{forward (full := TauCeti.finiteAdelicUnitaryGroup.exists_isNeighborVector_mulVec)}`exists_isNeighborVector_mulVec`
+here uses the least power of a uniformizer making a nonintegral column integral.
+
+[NeighbourLattices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/NeighbourLattices.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[NeighbourLattices-104]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/NeighbourLattices.lean#L104
+[NeighbourLattices-427]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/NeighbourLattices.lean#L427
+[NeighbourLattices-560]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/NeighbourLattices.lean#L560
+[NeighbourLattices-605]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/NeighbourLattices.lean#L605
 -/
 
 public section
@@ -67,22 +85,23 @@ namespace IsDedekindDomain.HeightOneSpectrum
 
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι]
 
-/-- A neighbour vector at a finite place `w`: it is supported at `w`, has pole order at most one
-there (`Valued.v (x i w) ≤ WithZero.exp 1`), is not itself integral at `w`, and has integral
-hermitian norm. -/
+/-- A neighbour vector at a finite place {lean}`w`: it is supported at {lean}`w`, has pole order at
+most one there ($`\operatorname{v}(x(i)(w)) \le \exp(1)`), is not itself integral at {lean}`w`, and
+has integral hermitian norm. -/
 @[mk_iff]
 structure IsNeighborVector (w : HeightOneSpectrum (𝓞 E)) (x : ι → 𝔸ᶠ[E]) : Prop where
-  /-- The vector vanishes away from `w`. -/
+  /-- The vector vanishes away from {lean}`w`. -/
   supported : ∀ v ≠ w, ∀ i, x i v = 0
-  /-- The pole at `w` has order at most one. -/
+  /-- The pole at {lean}`w` has order at most one. -/
   valuation_le : ∀ i, Valued.v (x i w) ≤ WithZero.exp (1 : ℤ)
-  /-- The vector has a pole at `w`. -/
+  /-- The vector has a pole at {lean}`w`. -/
   not_integral : ¬ ∀ i, x i w ∈ w.adicCompletionIntegers E
   /-- The hermitian norm is integral. -/
   integral_norm : star x ⬝ᵥ x ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E
 
-/-- Testing `w.IsNeighborVector x` against any prescribed uniformizer `π` at `w`: the valuation
-bound `Valued.v (x i w) ≤ WithZero.exp 1` is equivalent to `π * x i w ∈ w.adicCompletionIntegers E`.
+/-- Testing {lean}`w.IsNeighborVector x` against any prescribed uniformizer {lean}`π` at {lean}`w`:
+the valuation bound $`\operatorname{v}(x(i)(w)) \le \exp(1)` is equivalent to
+{lean}`∀ i, π * x i w ∈ w.adicCompletionIntegers E`.
 -/
 theorem isNeighborVector_iff_of_valuation_eq {w : HeightOneSpectrum (𝓞 E)}
     {π : w.adicCompletion E} (hπ : Valued.v π = WithZero.exp (-1 : ℤ)) {x : ι → 𝔸ᶠ[E]} :
@@ -97,8 +116,8 @@ theorem isNeighborVector_iff_of_valuation_eq {w : HeightOneSpectrum (𝓞 E)}
       inv_mul_le_one₀ WithZero.exp_pos]
   simp only [isNeighborVector_iff, hcoord]
 
-/-- Multiplying a neighbour vector at `w` by any uniformizer `π` makes every `w`-coordinate
-integral. -/
+/-- Multiplying a neighbour vector at {lean}`w` by any uniformizer {lean}`π` makes every
+{lean}`w`-coordinate integral. -/
 theorem IsNeighborVector.mul_mem_adicCompletionIntegers {w : HeightOneSpectrum (𝓞 E)}
     {x : ι → 𝔸ᶠ[E]} (hx : w.IsNeighborVector x) {π : w.adicCompletion E}
     (hπ : Valued.v π = WithZero.exp (-1 : ℤ)) (i : ι) :
@@ -114,8 +133,9 @@ theorem IsNeighborVector.ne_zero {w : HeightOneSpectrum (𝓞 E)} {x : ι → �
 theorem not_isNeighborVector_zero (w : HeightOneSpectrum (𝓞 E)) :
     ¬ w.IsNeighborVector (0 : ι → 𝔸ᶠ[E]) := fun h ↦ h.ne_zero rfl
 
-/-- The reduction of `π • x` at `w` of a neighbour vector `x`, for any uniformizer `π`, is nonzero;
-it spans the line `hx.residueLine` of the corresponding neighbour step. -/
+/-- The reduction of $`\pi \cdot x` at {lean}`w` of a neighbour vector {lean}`x`, for any
+uniformizer {lean}`π`, is nonzero; it spans the line {lean}`hx.residueLine` of the corresponding
+neighbour step. -/
 theorem IsNeighborVector.residue_ne_zero {w : HeightOneSpectrum (𝓞 E)} {x : ι → 𝔸ᶠ[E]}
     (hx : w.IsNeighborVector x) {π : w.adicCompletion E}
     (hπ : Valued.v π = WithZero.exp (-1 : ℤ)) :
@@ -128,8 +148,9 @@ theorem IsNeighborVector.residue_ne_zero {w : HeightOneSpectrum (𝓞 E)} {x : �
     ← pow_one (IsLocalRing.maximalIdeal _), mem_maximalIdeal_pow_iff] at hi
   simpa [hπ, mem_adicCompletionIntegers] using hi
 
-/-- The canonical projective line in `ℙ k_w (ι → k_w)` associated to a neighbour vector `x` at `w`,
-obtained by multiplying by any uniformizer and reducing modulo the maximal ideal. -/
+/-- The canonical projective line in $`\mathbb{P} k_w (\iota \to k_w)` associated to a neighbour
+vector {lean}`x` at {lean}`w`, obtained by multiplying by any uniformizer and reducing modulo the
+maximal ideal. -/
 def IsNeighborVector.residueLine {w : HeightOneSpectrum (𝓞 E)} {x : ι → 𝔸ᶠ[E]}
     (hx : w.IsNeighborVector x) :
     ℙ (IsLocalRing.ResidueField (w.adicCompletionIntegers E))
@@ -140,8 +161,9 @@ def IsNeighborVector.residueLine {w : HeightOneSpectrum (𝓞 E)} {x : ι → �
       ⟨h.choose * x i w, hx.mul_mem_adicCompletionIntegers h.choose_spec i⟩)
     (hx.residue_ne_zero h.choose_spec)
 
-/-- `IsNeighborVector.residueLine` is independent of the choice of uniformizer: for any `π` with
-`Valued.v π = WithZero.exp (-1)`, it equals the line spanned by the residue of `π • x`. -/
+/-- {name}`IsNeighborVector.residueLine` is independent of the choice of uniformizer: for any
+{lean}`π` with {lean}`Valued.v π = WithZero.exp (-1)`, it equals the line spanned by the residue of
+$`\pi \cdot x`. -/
 theorem IsNeighborVector.residueLine_eq_mk {w : HeightOneSpectrum (𝓞 E)} {x : ι → 𝔸ᶠ[E]}
     (hx : w.IsNeighborVector x) {π : w.adicCompletion E}
     (hπ : Valued.v π = WithZero.exp (-1 : ℤ)) :
@@ -173,7 +195,8 @@ theorem IsNeighborVector.residueLine_eq_mk {w : HeightOneSpectrum (𝓞 E)} {x :
     exact (mul_comm _ _).trans h
   rw [Subring.coe_mul, ← mul_assoc, hu']
 
-/-- Some coordinate of a neighbour vector at `w` has a pole of order exactly one at `w`. -/
+/-- Some coordinate of a neighbour vector at {lean}`w` has a pole of order exactly one at {lean}`w`.
+-/
 theorem IsNeighborVector.exists_valued_eq {w : HeightOneSpectrum (𝓞 E)} {x : ι → 𝔸ᶠ[E]}
     (hx : w.IsNeighborVector x) : ∃ k, Valued.v (x k w) = WithZero.exp (1 : ℤ) := by
   obtain ⟨k, hk⟩ := not_forall.1 hx.not_integral
@@ -181,8 +204,8 @@ theorem IsNeighborVector.exists_valued_eq {w : HeightOneSpectrum (𝓞 E)} {x : 
   rw [mem_adicCompletionIntegers]
   exact (WithZero.lt_mul_exp_iff_le one_ne_zero).1 (by rwa [one_mul])
 
-/-- Multiplying a neighbour vector at `w` by a finite adele supported at `w` whose component is a
-unit of `O_w` gives a neighbour vector at `w`. -/
+/-- Multiplying a neighbour vector at {lean}`w` by a finite adele supported at {lean}`w` whose
+component is a unit of $`O_w` gives a neighbour vector at {lean}`w`. -/
 theorem IsNeighborVector.single_smul {w : HeightOneSpectrum (𝓞 E)} {x : ι → 𝔸ᶠ[E]}
     (hx : w.IsNeighborVector x) {c : w.adicCompletion E} (hc : Valued.v c = 1) :
     w.IsNeighborVector (FiniteAdeleRing.single E w c • x) where
@@ -196,8 +219,8 @@ theorem IsNeighborVector.single_smul {w : HeightOneSpectrum (𝓞 E)} {x : ι �
     rw [star_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul]
     exact mul_mem (star_mem_integralAdeles_iff.2 hc') (mul_mem hc' hx.integral_norm)
 
-/-- Two neighbour vectors at `w` on the same line differ, after multiplying one of them by a unit
-`c` of `O_w` placed at `w`, by a vector of the standard lattice `Ôⁿ`. -/
+/-- Two neighbour vectors at {lean}`w` on the same line differ, after multiplying one of them by a
+unit $`c` of $`O_w` placed at {lean}`w`, by a vector of the standard lattice $`\hat{O}^n`. -/
 theorem IsNeighborVector.exists_single_smul_sub_mem {w : HeightOneSpectrum (𝓞 E)}
     {x b : ι → 𝔸ᶠ[E]} (hb : w.IsNeighborVector b) (hx : w.IsNeighborVector x)
     (h : hb.residueLine = hx.residueLine) :
@@ -225,9 +248,10 @@ theorem IsNeighborVector.exists_single_smul_sub_mem {w : HeightOneSpectrum (𝓞
     simpa using this
   · simp [FiniteAdeleRing.single_apply_of_ne hv, hx.supported v hv i, hb.supported v hv i]
 
-/-- Let `x` be a neighbour vector at `w` whose coordinate `x k` has valuation `exp 1` at `w`, and
-let `t ∈ Ô` agree with a unit `ν` of `Ô` away from `w`. Then `x k + t` has an inverse `c ∈ Ô`, and
-`c x ∈ Ôⁿ`. -/
+/-- Let {lean}`x` be a neighbour vector at {lean}`w` whose coordinate {lean}`x k` has valuation
+$`\exp 1` at {lean}`w`, and let $`t \in \hat{O}` agree with a unit {lean}`ν` of {forward_lean}`Ô`
+away from {lean}`w`. Then {lean}`x k + t` has an inverse $`c \in \hat{O}`, and $`c x \in \hat{O}^n`.
+-/
 private theorem IsNeighborVector.exists_mul_add_eq_one {w : HeightOneSpectrum (𝓞 E)}
     {x : ι → 𝔸ᶠ[E]} (hx : w.IsNeighborVector x) {k : ι}
     (hk : Valued.v (x k w) = WithZero.exp (1 : ℤ)) {t : 𝔸ᶠ[E]}
@@ -271,8 +295,8 @@ private theorem IsNeighborVector.exists_mul_add_eq_one {w : HeightOneSpectrum (�
       exact inv_mul_le_one₀ WithZero.exp_pos |>.2 (hx.valuation_le i)
     · simp [hx.supported v hv i]
 
-/-- For neighbour vectors `b` and `x` at `w`, the finite adele `b* (x - b)` vanishes away from
-`w`. -/
+/-- For neighbour vectors {lean}`b` and {lean}`x` at {lean}`w`, the finite adele {lean}`b* (x - b)`
+vanishes away from {lean}`w`. -/
 private theorem IsNeighborVector.star_dotProduct_sub_apply_eq_zero {w : HeightOneSpectrum (𝓞 E)}
     {x b : ι → 𝔸ᶠ[E]} (hb : w.IsNeighborVector b) (hx : w.IsNeighborVector x)
     {v : HeightOneSpectrum (𝓞 E)} (hv : v ≠ w) : (star b ⬝ᵥ (x - b)) v = 0 := by
@@ -280,9 +304,9 @@ private theorem IsNeighborVector.star_dotProduct_sub_apply_eq_zero {w : HeightOn
   exact Finset.sum_eq_zero fun i _ ↦ by
     simp [FiniteAdeleRing.proj_apply, hx.supported v hv i, hb.supported v hv i]
 
-/-- For a neighbour vector `b` at `w` and `x` with `x - b ∈ Ôⁿ`, the component at `w` of
-`b* (x - b)` has a pole of order at most one: `ϖ (b* (x - b))_w ∈ O_w` for `ϖ` of valuation
-`exp (-1)`. -/
+/-- For a neighbour vector {lean}`b` at {lean}`w` and {lean}`x` with $`x - b \in \hat{O}^n`, the
+component at {lean}`w` of {lean}`b* (x - b)` has a pole of order at most one:
+$`\varpi (b^* (x - b))_w \in O_w` for $`\varpi` of valuation $`\exp (-1)`. -/
 private theorem IsNeighborVector.mul_star_dotProduct_sub_apply_mem {w : HeightOneSpectrum (𝓞 E)}
     {x b : ι → 𝔸ᶠ[E]} (hb : w.IsNeighborVector b)
     (h : ∀ i, (x - b) i ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E) {π : w.adicCompletion E}
@@ -304,9 +328,10 @@ private theorem IsNeighborVector.mul_star_dotProduct_sub_apply_mem {w : HeightOn
     inv_mul_le_one₀ WithZero.exp_pos]
   exact hle
 
-/-- For neighbour vectors `b` and `x` at `w` with `x - b ∈ Ôⁿ`, the residue of
-`ϖ (b* (x - b))_w` is a neighbour residue: `b* (x - b)` is a finite adele supported at `w` with
-a pole of order at most one there, and its trace `x* x - b* b - (x - b)* (x - b)` is integral. -/
+/-- For neighbour vectors {lean}`b` and {lean}`x` at {lean}`w` with $`x - b \in \hat{O}^n`, the
+residue of $`\varpi (b^* (x - b))_w` is a neighbour residue: {lean}`b* (x - b)` is a finite adele
+supported at {lean}`w` with a pole of order at most one there, and its trace
+{lean}`x* x - b* b - (x - b)* (x - b)` is integral. -/
 private theorem IsNeighborVector.residue_mem_neighborResidues {w : HeightOneSpectrum (𝓞 E)}
     {x b : ι → 𝔸ᶠ[E]} (hb : w.IsNeighborVector b) (hx : w.IsNeighborVector x)
     (h : ∀ i, (x - b) i ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E) {π : w.adicCompletion E}
@@ -402,25 +427,26 @@ theorem exists_isNeighborVector_mulVec (g : finiteAdelicUnitaryGroup E ι)
   rw [proj_apply] at he
   exact hw (by rw [he]; by_cases h : i = j <;> simp [h])
 
-/-! ### Quasi-reflections and neighbours -/
+/-! # Quasi-reflections and neighbours -/
 
-/-- An element `ρ` of `G_f` **maps the neighbour of `x` into the standard lattice** `L = Ôⁿ`: it
-maps into `L` every `z ∈ L` with `x* z ∈ Ô`, and it maps `x` into `L`. For a neighbour vector `x`
-these vectors span the neighbour `L(x) = {z ∈ L | x* z ∈ Ô} + Ô x` of `L`, so the condition says
-`ρ L(x) ⊆ L`. -/
+/-- An element {lean}`ρ` of $`G_f` *maps the neighbour of {lean}`x` into the standard lattice*
+$`L = \hat{O}^n`: it maps into $`L` every $`z \in L` with $`x^* z \in \hat{O}`, and it maps
+{lean}`x` into $`L`. For a neighbour vector {lean}`x` these vectors span the neighbour
+$`L(x) = \{z \in L \mid x^* z \in \hat{O}\} + \hat{O} x` of $`L`, so the condition says
+$`\rho L(x) \subseteq L`. -/
 @[mk_iff]
 structure MapsNeighbor (ρ : finiteAdelicUnitaryGroup E ι) (x : ι → 𝔸ᶠ[E]) : Prop where
-  /-- `ρ` maps `{z ∈ L | x* z ∈ Ô}` into `L`. -/
+  /-- {lean}`ρ` maps $`\{z \in L \mid x^* z \in \hat{O}\}` into $`L`. -/
   mulVec_mem_of_star_dotProduct_mem (z : ι → 𝔸ᶠ[E])
     (hz : ∀ i, z i ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E)
     (hxz : star x ⬝ᵥ z ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E) (i : ι) :
     (((ρ : GL ι 𝔸ᶠ[E]) : Matrix ι ι 𝔸ᶠ[E]) *ᵥ z) i ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E
-  /-- `ρ` maps `x` into `L`. -/
+  /-- {lean}`ρ` maps {lean}`x` into $`L`. -/
   mulVec_mem (i : ι) :
     (((ρ : GL ι 𝔸ᶠ[E]) : Matrix ι ι 𝔸ᶠ[E]) *ᵥ x) i ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E
 
-/-- If `ρ` maps the neighbour of `x` into `L`, then it maps the neighbour of `x'` into `L` when
-`x' - x ∈ L` and `x* (x' - x) ∈ Ô`. -/
+/-- If {lean}`ρ` maps the neighbour of {lean}`x` into $`L`, then it maps the neighbour of {lean}`x'`
+into $`L` when $`x' - x \in L` and $`x^* (x' - x) \in \hat{O}`. -/
 theorem MapsNeighbor.of_sub_mem {ρ : finiteAdelicUnitaryGroup E ι} {x x' : ι → 𝔸ᶠ[E]}
     (hρ : MapsNeighbor ρ x) (h : ∀ i, (x' - x) i ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E)
     (h' : star x ⬝ᵥ (x' - x) ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E) :
@@ -433,9 +459,9 @@ theorem MapsNeighbor.of_sub_mem {ρ : finiteAdelicUnitaryGroup E ι} {x x' : ι 
     rw [← add_sub_cancel x x', mulVec_add, Pi.add_apply]
     exact add_mem (hρ.mulVec_mem i) (hρ.mulVec_mem_of_star_dotProduct_mem _ h h' i)
 
-/-- If `ρ` maps the neighbour of `c x` into `L`, for a neighbour vector `x` at `w` and a finite
-adele `c` supported at `w` whose component is a unit of `O_w`, then it maps the neighbour of `x`
-into `L`. -/
+/-- If {lean}`ρ` maps the neighbour of $`c x` into $`L`, for a neighbour vector {lean}`x` at
+{lean}`w` and a finite adele {lean}`c` supported at {lean}`w` whose component is a unit of $`O_w`,
+then it maps the neighbour of {lean}`x` into $`L`. -/
 theorem MapsNeighbor.of_single_smul {ρ : finiteAdelicUnitaryGroup E ι}
     {w : HeightOneSpectrum (𝓞 E)} {x : ι → 𝔸ᶠ[E]} (hx : w.IsNeighborVector x)
     {c : w.adicCompletion E} (hc : Valued.v c = 1)
@@ -457,8 +483,9 @@ theorem MapsNeighbor.of_single_smul {ρ : finiteAdelicUnitaryGroup E ι}
     exact FiniteAdeleRing.single_mem_integralAdeles w
       ((mem_adicCompletionIntegers _ _ _).2 (by simp [hc]))
 
-/-- The vector `y = conj e • eₖ`, for the indicator `e` of `w` (the finite adele supported at `w`
-with component `1`), lies in `Ôⁿ`, vanishes away from `conj w`, and satisfies `y* z = e z k`. -/
+/-- The vector $`y = \operatorname{conj}(e) \cdot e_k`, for the indicator $`e` of {lean}`w` (the
+finite adele supported at {lean}`w` with component $`1`), lies in $`\hat{O}^n`, vanishes away from
+$`\operatorname{conj}(w)`, and satisfies $`y^* z = e \, z(k)`. -/
 private theorem pi_single_star_single_one (w : HeightOneSpectrum (𝓞 E)) (k : ι) :
     (∀ i, (Pi.single k (star (FiniteAdeleRing.single E w 1)) : ι → 𝔸ᶠ[E]) i ∈
       FiniteAdeleRing.integralAdeles (𝓞 E) E) ∧
@@ -479,9 +506,10 @@ private theorem pi_single_star_single_one (w : HeightOneSpectrum (𝓞 E)) (k : 
     · simp [hi]
   · rw [Pi.star_single, star_star, single_dotProduct]
 
-/-- Let `x, y ∈ 𝔸_fⁿ` with `x* x ∈ Ô`, `y ∈ Ôⁿ` and `y* x = x k`, and let `c, t ∈ Ô` with
-`c (x k + t) = 1` and `c x ∈ Ôⁿ`. Then every `ρ ∈ G_f` acting as the quasi-reflection
-`z ↦ z - c ((x + y)* z) (x + y)` maps the neighbour of `x` into `L = Ôⁿ`. -/
+/-- Let $`x, y \in \mathbb{A}_f^n` with $`x^* x \in \hat{O}`, $`y \in \hat{O}^n` and
+$`y^* x = x(k)`, and let $`c, t \in \hat{O}` with $`c (x(k) + t) = 1` and $`c x \in \hat{O}^n`. Then
+every $`\rho \in G_f` acting as the quasi-reflection $`z \mapsto z - c ((x + y)^* z) (x + y)` maps
+the neighbour of {lean}`x` into $`L = \hat{O}^n`. -/
 private theorem MapsNeighbor.of_mulVec_eq {ρ : finiteAdelicUnitaryGroup E ι} {x y : ι → 𝔸ᶠ[E]}
     {k : ι} {c t : 𝔸ᶠ[E]} (hx : star x ⬝ᵥ x ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E)
     (hy : ∀ i, y i ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E) (hyx : star y ⬝ᵥ x = x k)
@@ -516,9 +544,11 @@ private theorem MapsNeighbor.of_mulVec_eq {ρ : finiteAdelicUnitaryGroup E ι} {
     exact sub_mem (mul_mem (sub_mem ht hx) (hcx i))
       (mul_mem (add_mem (mul_mem hc hx) (hcx k)) (hy i))
 
-/-- **One quasi-reflection for one neighbour.** Let `c₀ ∈ Ô` satisfy `c₀ + conj c₀ = 1` and let
-`ν` be a unit of `Ô` with `conj ν = -ν`. For every neighbour vector `x` at a finite place `w`, some
-element of `G_f` supported on `{w, conj w}` maps the neighbour of `x` into `L = Ôⁿ`. -/
+/-- *One quasi-reflection for one neighbour.* Let $`c_0 \in \hat{O}` satisfy
+$`c_0 + \operatorname{conj}(c_0) = 1` and let {lean}`ν` be a unit of {forward_lean}`Ô` with
+$`\operatorname{conj}(\nu) = -\nu`. For every neighbour vector {lean}`x` at a finite place
+{lean}`w`, some element of $`G_f` supported on $`\{w, \operatorname{conj}(w)\}` maps the neighbour
+of {lean}`x` into $`L = \hat{O}^n`. -/
 theorem exists_mapsNeighbor {c₀ : 𝔸ᶠ[E]} (hc₀ : c₀ ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E)
     (hc₀_add : c₀ + star c₀ = 1) {ν : (FiniteAdeleRing.integralAdeles (𝓞 E) E)ˣ}
     (hν : star ν = -ν) {w : HeightOneSpectrum (𝓞 E)} {x : ι → 𝔸ᶠ[E]}
@@ -573,10 +603,11 @@ theorem exists_mapsNeighbor {c₀ : 𝔸ᶠ[E]} (hc₀ : c₀ ∈ FiniteAdeleRin
   exact ⟨ρ, hρ_supp, MapsNeighbor.of_mulVec_eq hx.integral_norm hy_mem hyx ht_mem hc_mem hc_mul
     hcx hρ⟩
 
-/-- Let `b` be a neighbour vector at `w`, and let `x₁, x₂ ∈ b + Ôⁿ` be neighbour vectors at `w`
-whose pairings with `b` give the same residue `ϖ (b* (xⱼ - b))_w` modulo `w`. Then the neighbour of
-`x₂` lies in that of `x₁`, so every `ρ` mapping the neighbour of `x₁` into `L` maps the neighbour
-of `x₂` into `L`. -/
+/-- Let {lean}`b` be a neighbour vector at {lean}`w`, and let $`x_1, x_2 \in b + \hat{O}^n` be
+neighbour vectors at {lean}`w` whose pairings with {lean}`b` give the same residue
+$`\varpi (b^* (x_j - b))_w` modulo {lean}`w`. Then the neighbour of {lean}`x₂` lies in that of
+{lean}`x₁`, so every {lean}`ρ` mapping the neighbour of {lean}`x₁` into $`L` maps the neighbour of
+{lean}`x₂` into $`L`. -/
 private theorem MapsNeighbor.of_residue_eq {ρ : finiteAdelicUnitaryGroup E ι}
     {w : HeightOneSpectrum (𝓞 E)} {b x₁ x₂ : ι → 𝔸ᶠ[E]} (hb : w.IsNeighborVector b)
     (hx₁ : w.IsNeighborVector x₁) (hx₂ : w.IsNeighborVector x₂)
@@ -607,13 +638,14 @@ private theorem MapsNeighbor.of_residue_eq {ρ : finiteAdelicUnitaryGroup E ι}
   rw [hx₁_sub]
   exact add_mem hb_mem (TauCeti.dotProduct_mem (forall_star_apply_mem_integralAdeles_iff.2 h₁) hsub)
 
-/-- **A family of quasi-reflections indexed by the steps.** Let `c₀ ∈ Ô` satisfy
-`c₀ + conj c₀ = 1`, let `ν` be a unit of `Ô` with `conj ν = -ν`, and let `ϖ ∈ E_w` have valuation
-`exp (-1)` at a finite place `w`. There is a family of elements of `G_f` supported on
-`{w, conj w}`, indexed by the steps `(ℓ, r)` at `w`
-(`IsDedekindDomain.HeightOneSpectrum.neighborSteps`: a line `ℓ` of `k_wⁿ` and a neighbour residue
-`r ∈ R_w`), such that for every neighbour vector `x` at `w` some member of the family maps the
-neighbour of `x` into `L = Ôⁿ`. -/
+/-- *A family of quasi-reflections indexed by the steps.* Let $`c_0 \in \hat{O}` satisfy
+$`c_0 + \operatorname{conj}(c_0) = 1`, let {lean}`ν` be a unit of {forward_lean}`Ô` with
+$`\operatorname{conj}(\nu) = -\nu`, and let $`\varpi \in E_w` have valuation $`\exp (-1)` at a
+finite place {lean}`w`. There is a family of elements of $`G_f` supported on
+$`\{w, \operatorname{conj}(w)\}`, indexed by the steps $`(\mathcal{l}, r)` at {lean}`w`
+({name}`IsDedekindDomain.HeightOneSpectrum.neighborSteps`: a line $`\mathcal{l}` of $`k_w^n` and a
+neighbour residue $`r \in R_w`), such that for every neighbour vector $`x` at {lean}`w` some member
+of the family maps the neighbour of $`x` into $`L = \hat{O}^n`. -/
 theorem exists_family_mapsNeighbor {c₀ : 𝔸ᶠ[E]}
     (hc₀ : c₀ ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E) (hc₀_add : c₀ + star c₀ = 1)
     {ν : (FiniteAdeleRing.integralAdeles (𝓞 E) E)ˣ} (hν : star ν = -ν)

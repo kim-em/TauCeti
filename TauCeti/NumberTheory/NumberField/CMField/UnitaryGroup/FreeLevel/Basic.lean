@@ -12,20 +12,27 @@ import TauCeti.NumberTheory.NumberField.UnitaryCongruence
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Unitary
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Free principal levels on definite framed Hermitian spaces
 
-For a definite Hermitian space over a CM field `E`, all class stabilizers at a level contained
-in the principal level of `I` are trivial if `Norm(I) > (2n)^[E:ℚ]`, where `n` is the rank.
-The infinite frame conjugates each complex image of a rational isometry to a unitary matrix.
-The finite frame transfers the principal-level congruence to the rational isometry. Thus the
-trace congruence criterion applies even when the rational Gram matrix is not the identity.
+For a definite Hermitian space over a CM field $`E`, all class stabilizers at a level contained in
+the principal level of $`I` are trivial if $`\operatorname{Norm}(I) > (2n)^{[E:\mathbb{Q}]}`, where
+$`n` is the rank. The infinite frame conjugates each complex image of a rational isometry to a
+unitary matrix. The finite frame transfers the principal-level congruence to the rational isometry.
+Thus the trace congruence criterion applies even when the rational Gram matrix is not the identity.
 Trivial stabilizers remove the stabilizer denominators in class-sum pairings.
 
-The class-stabilizer calculation follows `New.Variety.classAut_eq_bot` in
-`grh/src/Lib/Shimura/HeckeTower/HeckeData.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-(revision `72fead1`). The congruence bound extends the trace argument of
-`NumberField.IsCMField.comap_map_conj_eq_bot` from the standard form to definite framed forms.
+The class-stabilizer calculation follows the source's class-stabilizer lemma in
+[grh/src/Lib/Shimura/HeckeTower/HeckeData.lean][HeckeData] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1]). The
+congruence bound extends the trace argument of
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryCongruence")}`NumberField.IsCMField.comap_map_conj_eq_bot`
+from the standard form to definite framed forms.
+
+[HeckeData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/HeckeTower/HeckeData.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -82,7 +89,7 @@ private theorem exists_conj_map_mem_unitaryGroup (V : FramedHermitianSpace E (1 
 
 /-- Every class stabilizer at a subgroup of a sufficiently deep principal level of a definite
 framed space is trivial. The modulus can be any ideal with absolute norm exceeding
-`(2 * card ι) ^ finrank ℚ E`. -/
+{lean}`(2 * Fintype.card ι) ^ finrank ℚ E`. -/
 theorem mackeySubgroup_eq_bot_of_le_principalUnitaryLevel
     (V : FramedHermitianSpace E (1 : ι → ℤˣ)) {I : Ideal (𝓞 E)}
     (hI : (2 * Fintype.card ι) ^ finrank ℚ E < Ideal.absNorm I)

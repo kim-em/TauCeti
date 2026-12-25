@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.SchwartzBruhat.R
 import Mathlib.Analysis.Normed.Ring.Finite
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.ModEq
 
+set_option doc.verso true
+
 /-!
 # Residue expansion of a Schrödinger vacuum
 
@@ -20,11 +22,17 @@ of the integral box is a sum of its residue indicators with root-of-unity coeffi
 In an ultrametric norm, the linear-functional value of one residue indicator then dominates
 that of the shifted box.
 
-The expansion follows `New.exists_rho_finVec_vacElem_eq_sum_modDatum` in
-`grh/src/Lib/General/Algebra/LevelModulus.lean`. The norm comparison is the finite-place step of
-`New.Data.exists_norm_le_norm_indicatorDatum` in
-`grh/src/New/Derivatives/Sharpness/BoundAttained.lean`.
-Both are from [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`.
+The expansion follows the source's lemma expressing $`\rho` applied to a vacuum element of a finite
+vector as a sum over modulus data in [grh/src/Lib/General/Algebra/LevelModulus.lean][LevelModulus].
+The norm comparison is the finite-place step of
+[New.Data.exists_norm_le_norm_indicatorDatum][BoundAttained-224] in
+[grh/src/New/Derivatives/Sharpness/BoundAttained.lean][BoundAttained]. Both are from
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
+
+[LevelModulus]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/LevelModulus.lean
+[BoundAttained]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/BoundAttained.lean
+[BoundAttained-224]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/BoundAttained.lean#L224
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -41,8 +49,8 @@ local notation "O" => integralAdeles (𝓞 E) E
 local notation "Q(" δ ")" => O ⧸ completedIdeal E (Ideal.span {δ})
 local notation "red(" δ ")" => Ideal.Quotient.mk (completedIdeal E (Ideal.span {δ}))
 
-/-- The character on integral vectors defined by `u` is constant on residue classes
-modulo `δ` when each `δ * u i` is integral. -/
+/-- The character on integral vectors defined by {lean}`u` is constant on residue classes
+modulo {lean}`δ` when each $`\delta \cdot u(i)` is integral. -/
 private theorem selfDualAddChar_eq_of_mk_eq_mk (δ : 𝓞 E) {u : n → 𝔸ᶠ[E]}
     (hu : ∀ i, algebraMap (𝓞 E) 𝔸ᶠ[E] δ * u i ∈ O) {x y : n → O}
     (heq : ∀ i, red(δ) (x i) = red(δ) (y i)) :
@@ -92,9 +100,10 @@ private theorem exists_residuePhase_apply_mk (δ : 𝓞 E) (u : n → 𝔸ᶠ[E]
     AddMonoidHom.liftOfRightInverse_comp_apply]
   simp only [p, AddChar.toAddMonoidHomEquiv_apply, AddChar.compAddMonoidHom_apply, hd, toMul_ofMul]
 
-/-- When `S` is disjoint from its conjugate, `δ` clears the projected phase denominators,
-and the scalar residue ring is finite, the conjugate-side shift of the integral box expands
-in residue indicators, with coefficients of order dividing the scalar residue cardinality. -/
+/-- When {lean}`S` is disjoint from its conjugate, {lean}`δ` clears the projected phase
+denominators, and the scalar residue ring is finite, the conjugate-side shift of the integral box
+expands in residue indicators, with coefficients of order dividing the scalar residue cardinality.
+-/
 theorem exists_schrodingerAct_star_smul_indicator_integralBox_eq_finsum
     (S : Set (HeightOneSpectrum (𝓞 E))) (δ : 𝓞 E) [Finite (Q(δ))]
     (hS : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)
@@ -140,10 +149,10 @@ theorem exists_schrodingerAct_star_smul_indicator_integralBox_eq_finsum
         integralBoxResidueIndicator_eq_zero_of_notMem_integralBox S _ _ hx, Finset.sum_const_zero]
   · simp only [Set.indicator_apply, SetLike.mem_coe, projectPlaces_mem_integralBox, Pi.one_apply]
 
-/-- When `S` is disjoint from its conjugate, `δ` clears the projected phase denominators,
-and the scalar residue ring is finite, the shifted box belongs to any submodule containing the
-residue indicators. In an ultrametric realization of the scalars, its linear-functional value
-is bounded in norm by the value on one of those indicators. -/
+/-- When {lean}`S` is disjoint from its conjugate, {lean}`δ` clears the projected phase
+denominators, and the scalar residue ring is finite, the shifted box belongs to any submodule
+containing the residue indicators. In an ultrametric realization of the scalars, its
+linear-functional value is bounded in norm by the value on one of those indicators. -/
 theorem exists_norm_map_schrodingerAct_star_smul_indicator_integralBox_le
     (S : Set (HeightOneSpectrum (𝓞 E))) (δ : 𝓞 E) [Finite (Q(δ))]
     (hS : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0)

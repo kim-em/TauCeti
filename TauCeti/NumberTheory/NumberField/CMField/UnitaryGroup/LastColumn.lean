@@ -11,23 +11,30 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PlaceProduct
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.OrthogonalSum.ArchimedeanCoordinates
 
+set_option doc.verso true
+
 /-!
 # Archimedean bounds for last columns of adelic unitary translates
 
 On adjoining a standard line to an adelically framed Hermitian space, translating by the
 smaller group on the right fixes the last column. Its Euclidean length in a moved frame is
 bounded by the square root of the number of infinite places times the product of the local
-operator norms (`TauCeti.adelicUnitaryGroup.archMatrixAt`), for every right translate by the
+operator norms ({name}`TauCeti.adelicUnitaryGroup.archMatrixAt`), for every right translate by the
 smaller group. This lets decay in operator norm control
 periods summed over last columns.
 
-The estimates correspond to `New.Space.IsLastColumn.norm_archCoords_one_le` and
-`New.Space.IsLastColumn.norm_archCoords_le` in
-`grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC). Here the bound is obtained directly by applying each local matrix to a unit
-coordinate vector and adding the squares. The code is adapted from TauCetiProject/TauCeti#50317
-by sqrt-of-2.
+The estimates correspond to the source's lemma bounding the norm of the archimedean coordinates of a
+last column at the coordinate one and
+[New.Space.IsLastColumn.norm_archCoords_le][DeepLevelPoincarePeriod-414] in
+[grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean][DeepLevelPoincarePeriod] of
+[grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC). Here the bound is obtained directly by applying each local matrix to
+a unit coordinate vector and adding the squares. The code is adapted from
+TauCetiProject/TauCeti#50317 by sqrt-of-2.
+
+[DeepLevelPoincarePeriod]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[DeepLevelPoincarePeriod-414]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean#L414
 -/
 
 public noncomputable section
@@ -56,8 +63,8 @@ private theorem frame_sum_standard_fst_mulVec_single (x : adelicUnitaryGroup E s
   rw [sum_smul]
   ext (i | i) <;> simp [frame_sum, frame_standard, coe_fromBlocksGL]
 
-/-- In a frame moved by the smaller group, the standard last vector has length `√f`, where `f`
-is the number of infinite places. -/
+/-- In a frame moved by the smaller group, the standard last vector has length $`\sqrt{f}`, where
+$`f` is the number of infinite places. -/
 @[simp]
 theorem vectorLength_smul_sum_standard_single (x : adelicUnitaryGroup E s) :
     (MulOpposite.op (embedLeft (x, 1)) • W).vectorLength (Pi.single e 1) =
@@ -67,9 +74,10 @@ theorem vectorLength_smul_sum_standard_single (x : adelicUnitaryGroup E s) :
   rw [sum_smul, MulOpposite.op_one, one_smul, hsingle, vectorLength_sum_elim_zero_left,
     vectorLength_standard_single]
 
-/-- The archimedean coordinates of the rational last column of `γ` in the frame moved by
-`x ⊕ 1` are the last column of `(x ⊕ 1)⁻¹ γ (k ⊕ 1)` at each infinite place, for any right
-translate by `k ⊕ 1`. Here `γ` on the right denotes the rational embedding of the isometry. -/
+/-- The archimedean coordinates of the rational last column of {lean}`γ` in the frame moved by
+$`x \oplus 1` are the last column of $`(x \oplus 1)^{-1} \gamma (k \oplus 1)` at each infinite
+place, for any right translate by $`k \oplus 1`. Here {lean}`γ` on the right denotes the rational
+embedding of the isometry. -/
 theorem archCoords_smul_sum_standard_col (x k : adelicUnitaryGroup E s)
     (γ : unitaryGroupOf (W).gram) (i : ι ⊕ Unit) (w : InfinitePlace E) :
     (MulOpposite.op (embedLeft (x, 1)) • W).archCoords (γ.val.val.col e) (i, w) =
@@ -100,9 +108,9 @@ theorem archCoords_smul_sum_standard_col (x k : adelicUnitaryGroup E s)
     congrArg (fun z : ι ⊕ Unit → F ↦ InfinitePlace.Completion.extensionEmbedding w (z i w))
       hcol.symm
 
-/-- The Euclidean length of the rational last column of `γ` in the frame moved by `x ⊕ 1` is
-bounded by `√f` times the product over the infinite places of the operator norms of
-`(x ⊕ 1)⁻¹ γ (k ⊕ 1)`, for every right translate by `k ⊕ 1`. -/
+/-- The Euclidean length of the rational last column of {lean}`γ` in the frame moved by
+$`x \oplus 1` is bounded by $`\sqrt{f}` times the product over the infinite places of the operator
+norms of $`(x \oplus 1)^{-1} \gamma (k \oplus 1)`, for every right translate by $`k \oplus 1`. -/
 theorem vectorLength_smul_sum_standard_col_le (x k : adelicUnitaryGroup E s)
     (γ : unitaryGroupOf (W).gram) :
     (MulOpposite.op (embedLeft (x, 1)) • W).vectorLength (γ.val.val.col e) ≤

@@ -13,80 +13,105 @@ import TauCeti.GroupTheory.DoubleCoset.Basic
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitPlace.Integrality
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitPlace.Similitude
 import TauCeti.RepresentationTheory.HeckeOperator.Retraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hecke elements `τ_{w,j}` at split places
+# The Hecke elements $`\tau_{w,j}` at split places
 
-Let `E` be a CM field, `𝔸_f` its finite adeles, `GU ⊆ GL_n(𝔸_f)` the unitary similitudes with
-rational multipliers, `GU⁺ ⊆ GU` the monoid of those with integral inverse, `K(𝔑)` the principal
-level of an ideal `𝔑` of `𝓞 E` (`TauCeti.similitudePrincipalLevel`) and `K₀ ⊆ E` an imaginary
-quadratic field. For a split finite place `w` of `E` (`conj w ≠ w`) let
-`j_w : GL_n(E_w) → GL_n(𝔸_f)` (`TauCeti.finiteAdelicUnitaryGroup.dualOfSplitPlace`) be the unitary
-embedding with component `(hᵀ)⁻¹` at `w`, `ι_w(γ) = j_w((γᵀ)⁻¹)`, and `c_w`
-(`TauCeti.centralScalar`) the scalar matrix of the conjugate of the norm to `K₀` of the finite
-idele with component a unit `π` at `w` and `1` elsewhere.
+Let $`E` be a CM field, $`\mathbb{A}_f` its finite adeles,
+$`\operatorname{GU} \subseteq \operatorname{GL}_n(\mathbb{A}_f)` the unitary similitudes with
+rational multipliers, $`\operatorname{GU}^+ \subseteq \operatorname{GU}` the monoid of those with
+integral inverse, $`K(\mathfrak{N})` the principal level of an ideal $`\mathfrak{N}` of
+$`\mathcal{O} E` ({name}`TauCeti.similitudePrincipalLevel`) and $`K_0 \subseteq E` an imaginary
+quadratic field. For a split finite place $`w` of $`E` ($`\operatorname{conj}(w) \ne w`) let
+$`j_w : \operatorname{GL}_n(E_w) \to \operatorname{GL}_n(\mathbb{A}_f)`
+({name}`TauCeti.finiteAdelicUnitaryGroup.dualOfSplitPlace`) be the unitary embedding with component
+$`(h^T)^{-1}` at $`w`, $`\iota_w(\gamma) = j_w((\gamma^T)^{-1})`, and $`c_w`
+({name}`TauCeti.centralScalar`) the scalar matrix of the conjugate of the norm to $`K_0` of the
+finite idele with component a unit $`\pi` at $`w` and $`1` elsewhere.
 
-* For `γ ∈ GL_n(E_w)` the image of an integral `A` with `A B = ϖ 1` for an integral `B`, where
-  `ϖ ∈ 𝒪_w` has image `π`, the **Hecke element** `g = c_w^{-j} j_w(γᵀ)` (`TauCeti.heckeElement`)
-  lies in `GU⁺` for every `j > 0`, and for `j = 0` when the reduction `Ā` of `A` is injective; in
-  particular for `j = dim ker Ā`, and for `γ = η_j = diag(π 1_j, 1_{n - j})`. Its inverse
-  `ι_w(γ) c_w^j` is integral at `w` as `γ` is, and at `conj w` because `c_w` has valuation at most
-  `|π|` there, while `ϖ γ⁻¹` is integral, and `γ⁻¹` is integral when `Ā` is injective. When the
-  place of `K₀` below `w` is split, `c_w` is trivial at `w`, so the component of `g⁻¹` at `w` is
-  `γ`.
-* `τ_{w,j} = ∑_{dim U = j} [g_U]` (`TauCeti.tauHecke`) in the group ring `S[GL_n(𝔸_f)]`, the sum
-  over the `j`-dimensional subspaces `U` of `k_wⁿ`, for `γ_U` as above with `ker Ā = U`;
-  it vanishes for `j > n`. When `𝔑` is contained in neither `w` nor `conj w` and `ϖ` is a
-  uniformizer, on `K(𝔑)`-fixed vectors of a representation `ρ` it acts as `ρ(c_w^{-j})` times the
-  Hecke operator `[GL_n(𝒪_w) η_j GL_n(𝒪_w)]` of `η_j = diag(π 1_j, 1_{n - j})` acting through
-  `j_w`.
-* `τ_{w,j}` is supported on `GU⁺`. When `𝔑` is contained in neither `w` nor `conj w`, in
-  particular at a safe place (`TauCeti.IsSafePlace.not_le`, `TauCeti.IsSafePlace.not_le_conjPlace`),
-  it lies in the universal level algebra of `K(𝔑)`: it maps `K(𝔑)`-fixed vectors to `K(𝔑)`-fixed
-  vectors in every representation of `GL_n(𝔸_f)`. The map `κ ↦ (κ_wᵀ)⁻¹` retracts `j_w` and sends
-  `K(𝔑)` into `GL_n(𝒪_w)`, and an element of `GU` trivial at `w` is a scalar at `conj w`, so it
-  commutes with the image of `j_w`; the general retraction argument
-  (`Representation.heckeOperator_comp_apply_mem_weightSpace_of_retraction`) applies.
+* For $`\gamma \in \operatorname{GL}_n(E_w)` the image of an integral $`A` with $`A B = \varpi 1`
+  for an integral $`B`, where $`\varpi \in \mathcal{O}_w` has image $`\pi`, the *Hecke element*
+  $`g = c_w^{-j} j_w(\gamma^T)` ({forward}`TauCeti.heckeElement`) lies in $`\operatorname{GU}^+` for
+  every $`j > 0`, and for $`j = 0` when the reduction {forward_lean}`Ā` of $`A` is injective; in
+  particular for $`j = \dim \ker \bar{A}`, and for
+  $`\gamma = \eta_j = \operatorname{diag}(\pi(1_j), 1_{n - j})`. Its inverse
+  $`\iota_w(\gamma) c_w^j` is integral at $`w` as $`\gamma` is, and at $`\operatorname{conj}(w)`
+  because $`c_w` has valuation at most $`|\pi|` there, while $`\varpi \gamma^{-1}` is integral, and
+  $`\gamma^{-1}` is integral when {forward_lean}`Ā` is injective. When the place of $`K_0` below
+  $`w` is split, $`c_w` is trivial at $`w`, so the component of $`g^{-1}` at $`w` is $`\gamma`.
+* $`\tau_{w,j} = \sum_{\dim U = j} [g_U]` ({forward}`TauCeti.tauHecke`) in the group ring
+  $`S[\operatorname{GL}_n(\mathbb{A}_f)]`, the sum over the $`j`-dimensional subspaces $`U` of
+  $`k_w^n`, for $`\gamma_U` as above with $`\ker \bar{A} = U`; it vanishes for $`j > n`. When
+  $`\mathfrak{N}` is contained in neither $`w` nor $`\operatorname{conj}(w)` and $`\varpi` is a
+  uniformizer, on $`K(\mathfrak{N})`-fixed vectors of a representation $`\rho` it acts as
+  $`\rho(c_w^{-j})` times the Hecke operator
+  $`[\operatorname{GL}_n(\mathcal{O}_w) \eta_j \operatorname{GL}_n(\mathcal{O}_w)]` of
+  $`\eta_j = \operatorname{diag}(\pi(1_j), 1_{n - j})` acting through $`j_w`.
+* $`\tau_{w,j}` is supported on $`\operatorname{GU}^+`. When $`\mathfrak{N}` is contained in neither
+  $`w` nor $`\operatorname{conj}(w)`, in particular at a safe place
+  ({name}`TauCeti.IsSafePlace.not_le`, {name}`TauCeti.IsSafePlace.not_le_conjPlace`), it lies in the
+  universal level algebra of $`K(\mathfrak{N})`: it maps $`K(\mathfrak{N})`-fixed vectors to
+  $`K(\mathfrak{N})`-fixed vectors in every representation of $`\operatorname{GL}_n(\mathbb{A}_f)`.
+  The map $`\kappa \mapsto (\kappa_w^T)^{-1}` retracts $`j_w` and sends $`K(\mathfrak{N})` into
+  $`\operatorname{GL}_n(\mathcal{O}_w)`, and an element of $`\operatorname{GU}` trivial at $`w` is a
+  scalar at $`\operatorname{conj}(w)`, so it commutes with the image of $`j_w`; the general
+  retraction argument
+  ({name}`Representation.heckeOperator_comp_apply_mem_weightSpace_of_retraction`) applies.
 
-The action formula and the level algebra statement are for `GL_n` indexed by `Fin n`, as is the
-Hecke operator of `η_j` (`HeckeRing.GLn.minusculeDiag`) that they use.
+The action formula and the level algebra statement are for $`\operatorname{GL}_n` indexed by
+{forward_lean}`Fin n`, as is the Hecke operator of $`\eta_j` ({name}`HeckeRing.GLn.minusculeDiag`)
+that they use.
 
 ## Main definitions
 
-* `TauCeti.heckeElement`: `c_w^{-j} j_w(γᵀ)`.
-* `TauCeti.tauHecke`: the element `τ_{w,j}` of the group ring.
+* {forward}`TauCeti.heckeElement`: $`c_w^{-j} j_w(\gamma^T)`.
+* {forward}`TauCeti.tauHecke`: the element $`\tau_{w,j}` of the group ring.
 
 ## Main results
 
-* `TauCeti.heckeElement_mem_unitarySimilitudesPlus`: `c_w^{-j} j_w(γᵀ) ∈ GU⁺`;
-  `TauCeti.heckeElement_minusculeDiag_mem_unitarySimilitudesPlus`: `c_w^{-j} j_w(η_jᵀ) ∈ GU⁺`.
-* `TauCeti.map_proj_inv_heckeElement`: the component of `(c_w^{-j} j_w(γᵀ))⁻¹` at `w` is `γ` when
-  the place of `K₀` below `w` is split.
-* `TauCeti.tauHecke_eq_zero_of_lt`: `τ_{w,j} = 0` for `j > n`.
-* `TauCeti.tauHecke_mem_supported_unitarySimilitudesPlus`: `τ_{w,j}` is supported on `GU⁺`.
-* `Representation.asAlgebraHom_tauHecke_apply_eq_sum`: `τ_{w,j}` acts as the sum of the actions
-  of its summands.
-* `Representation.asAlgebraHom_tauHecke_apply`: the action of `τ_{w,j}` on `K(𝔑)`-fixed vectors
-  when `𝔑 ⊄ w` and `𝔑 ⊄ conj w`.
-* `TauCeti.tauHecke_mem_universalLevelAlgebra`: `τ_{w,j}` lies in the universal level algebra of
-  `K(𝔑)` when `𝔑 ⊄ w` and `𝔑 ⊄ conj w`, in particular at a safe place.
+* {forward}`TauCeti.heckeElement_mem_unitarySimilitudesPlus`:
+  $`c_w^{-j} j_w(\gamma^T) \in \operatorname{GU}^+`;
+  {forward}`TauCeti.heckeElement_minusculeDiag_mem_unitarySimilitudesPlus`:
+  $`c_w^{-j} j_w(\eta_j^T) \in \operatorname{GU}^+`.
+* {forward}`TauCeti.map_proj_inv_heckeElement`: the component of $`(c_w^{-j} j_w(\gamma^T))^{-1}` at
+  $`w` is $`\gamma` when the place of $`K_0` below $`w` is split.
+* {forward}`TauCeti.tauHecke_eq_zero_of_lt`: $`\tau_{w,j} = 0` for $`j > n`.
+* {forward}`TauCeti.tauHecke_mem_supported_unitarySimilitudesPlus`: $`\tau_{w,j}` is supported on
+  $`\operatorname{GU}^+`.
+* {forward}`Representation.asAlgebraHom_tauHecke_apply_eq_sum`: $`\tau_{w,j}` acts as the sum of the
+  actions of its summands.
+* {forward}`Representation.asAlgebraHom_tauHecke_apply`: the action of $`\tau_{w,j}` on
+  $`K(\mathfrak{N})`-fixed vectors when $`\mathfrak{N} \not\subseteq w` and
+  $`\mathfrak{N} \not\subseteq \operatorname{conj}(w)`.
+* {forward}`TauCeti.tauHecke_mem_universalLevelAlgebra`: $`\tau_{w,j}` lies in the universal level
+  algebra of $`K(\mathfrak{N})` when $`\mathfrak{N} \not\subseteq w` and
+  $`\mathfrak{N} \not\subseteq \operatorname{conj}(w)`, in particular at a safe place.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Princeton
   University Press (1971), §3.2.
 
 ## Attribution
 
-Adapted from `New.Variety.invHeckeIsogeny` and `New.Variety.heckeSum` in
-`src/Lib/Shimura/HeckeTower/HeckeData.lean`, and `New.Variety.invHeckeIsogeny_mem_GUPlus`,
-`New.Variety.conj_conjAtSplit`, `New.Variety.commute_conjAtSplit`,
-`New.Variety.conjAtSplit_dualComponent`, `New.Variety.mem_heckeAlgebra_of_mem_fixedToEigen`,
-`New.Variety.asAlgebraHom_heckeSum`, `New.Variety.heckeSum_mem_heckeAlgebra` and
-`New.Variety.tauHecke` in `src/Lib/Shimura/HeckeTower/Model.lean`, of the Riemann Hypothesis
-project of the Lean community (https://github.com/leanprover-community/riemann-hypothesis,
-Apache 2.0, at commit `bc0e48a9c6`), which descends from grh-lean
+Adapted from the source's inverse Hecke isogeny definition invHeckeIsogeny and the source's Hecke
+sum definition heckeSum in [src/Lib/Shimura/HeckeTower/HeckeData.lean][HeckeData], and the source's
+lemma that the inverse Hecke isogeny lies in GUPlus, the source's lemma on conjugating by
+conjAtSplit, the source's commutation lemma for conjAtSplit, the source's lemma on the dual
+component of conjAtSplit, the source's lemma on membership in the Hecke algebra via fixedToEigen,
+the source's lemma on the action of the Hecke sum, the source's lemma that the Hecke sum lies in the
+Hecke algebra and the source's definition tauHecke in
+[src/Lib/Shimura/HeckeTower/Model.lean][Model], of the Riemann Hypothesis project of the Lean
+community (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a]), which descends from grh-lean
 (https://github.com/lsernau/grh-lean).
+
+[HeckeData]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean
+[Model]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/Model.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -106,32 +131,33 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {w : HeightOneSpectrum (𝓞
   (hw : w.conjPlace ≠ w)
 include hw
 
-/-! ### The Hecke elements `c_w^{-j} j_w(γᵀ)` -/
+/-! ### The Hecke elements $`c_w^{-j} j_w(\gamma^T)` -/
 
 variable (K₀) in
-/-- The **Hecke element** `c_w^{-j} j_w(γᵀ) ∈ GL_n(𝔸_f)` at a split place `w`, for a unit `π` of
-`E_w` (a uniformizer in the applications), `j ∈ ℕ` and `γ ∈ GL_n(E_w)`, where `c_w` is the central
-scalar of `π` (`TauCeti.centralScalar`). -/
+/-- The *Hecke element* $`c_w^{-j} j_w(\gamma^T) \in \operatorname{GL}_n(\mathbb{A}_f)` at a split
+place {lean}`w`, for a unit {lean}`π` of $`E_w` (a uniformizer in the applications),
+$`j \in \mathbb{N}` and $`\gamma \in \operatorname{GL}_n(E_w)`, where $`c_w` is the central scalar
+of {lean}`π` ({name}`TauCeti.centralScalar`). -/
 def heckeElement (π : (w.adicCompletion E)ˣ) (j : ℕ) (γ : GL ι (w.adicCompletion E)) :
     GL ι 𝔸ᶠ[E] :=
   (centralScalar E K₀ ι w π ^ j)⁻¹ *
     dualOfSplitPlace E ι w hw (GeneralLinearGroup.transposeMulEquiv ι γ).unop
 
-/-- The defining equation of `TauCeti.heckeElement`. -/
+/-- The defining equation of {name}`TauCeti.heckeElement`. -/
 theorem heckeElement_def (π : (w.adicCompletion E)ˣ) (j : ℕ) (γ : GL ι (w.adicCompletion E)) :
     heckeElement K₀ hw π j γ = (centralScalar E K₀ ι w π ^ j)⁻¹ *
       dualOfSplitPlace E ι w hw (GeneralLinearGroup.transposeMulEquiv ι γ).unop :=
   (rfl)
 
-/-- The inverse of `c_w^{-j} j_w(γᵀ)` is `ι_w(γ) c_w^j`. -/
+/-- The inverse of $`c_w^{-j} j_w(\gamma^T)` is $`\iota_w(\gamma) c_w^j`. -/
 @[simp]
 theorem inv_heckeElement (π : (w.adicCompletion E)ˣ) (j : ℕ) (γ : GL ι (w.adicCompletion E)) :
     (heckeElement K₀ hw π j γ)⁻¹ = ofSplitPlace E ι w hw γ * centralScalar E K₀ ι w π ^ j := by
   rw [heckeElement_def, dualOfSplitPlace_transpose, _root_.mul_inv_rev, inv_inv, map_inv,
     Subgroup.coe_inv, inv_inv]
 
-/-- **The component of `(c_w^{-j} j_w(γᵀ))⁻¹` at `w` is `γ`** when the place of `K₀` below `w` is
-split, as `c_w` is trivial at `w`. -/
+/-- *The component of $`(c_w^{-j} j_w(\gamma^T))^{-1}` at {lean}`w` is {lean}`γ`* when the place of
+{lean}`K₀` below {lean}`w` is split, as $`c_w` is trivial at {lean}`w`. -/
 theorem map_proj_inv_heckeElement [IsCMField K₀]
     (hu : (w.under (𝓞 K₀)).conjPlace ≠ w.under (𝓞 K₀)) (π : (w.adicCompletion E)ˣ) (j : ℕ)
     (γ : GL ι (w.adicCompletion E)) :
@@ -140,10 +166,12 @@ theorem map_proj_inv_heckeElement [IsCMField K₀]
   rw [inv_heckeElement, map_mul, map_pow, map_proj_centralScalar_self hu, one_pow, mul_one,
     ← proj_eq_map, proj_ofSplitPlace_self]
 
-/-- **The Hecke elements lie in `GU⁺`.** For an imaginary quadratic field `K₀ ⊆ E`, an element
-`ϖ ∈ 𝒪_w` whose image `π` in `E_w` is a unit, and `γ ∈ GL_n(E_w)` the image of an integral
-matrix `A` with `A B = ϖ 1` for an integral `B`, the element `c_w^{-j} j_w(γᵀ)` lies in `GU⁺` for
-every `j` such that `ker Ā = 0` when `j = 0`; in particular for `j = dim ker Ā`. -/
+/-- *The Hecke elements lie in $`\operatorname{GU}^+`.* For an imaginary quadratic field
+$`K_0 \subseteq E`, an element $`\varpi \in \mathcal{O}_w` whose image {lean}`π` in $`E_w` is a
+unit, and $`\gamma \in \operatorname{GL}_n(E_w)` the image of an integral matrix {lean}`A` with
+$`A B = \varpi 1` for an integral {lean}`B`, the element $`c_w^{-j} j_w(\gamma^T)` lies in
+$`\operatorname{GU}^+` for every {lean}`j` such that $`\ker \bar{A} = 0` when $`j = 0`; in
+particular for $`j = \dim \ker \bar{A}`. -/
 theorem heckeElement_mem_unitarySimilitudesPlus [IsCMField K₀] [Algebra.IsQuadraticExtension ℚ K₀]
     {ϖ : w.adicCompletionIntegers E} {π : (w.adicCompletion E)ˣ}
     (hπ : algebraMap _ (w.adicCompletion E) ϖ = π) {A B : Matrix ι ι (w.adicCompletionIntegers E)}
@@ -181,9 +209,10 @@ theorem heckeElement_mem_unitarySimilitudesPlus [IsCMField K₀] [Algebra.IsQuad
     · rw [zero_mul]
       exact zero_mem _
 
-/-- **`c_w^{-j} j_w(η_jᵀ)` lies in `GU⁺`.** For an imaginary quadratic field `K₀ ⊆ E`, an element
-`ϖ ∈ 𝒪_w` whose image `π` in `E_w` is a unit, and any `j`, the element `c_w^{-j} j_w(η_jᵀ)`, for
-`η_j = diag(π 1_j, 1_{n - j})`, lies in `GU⁺`. -/
+/-- *$`c_w^{-j} j_w(\eta_j^T)` lies in $`\operatorname{GU}^+`.* For an imaginary quadratic field
+$`K_0 \subseteq E`, an element $`\varpi \in \mathcal{O}_w` whose image {lean}`π` in $`E_w` is a
+unit, and any {lean}`j`, the element $`c_w^{-j} j_w(\eta_j^T)`, for
+$`\eta_j = \operatorname{diag}(\pi(1_j), 1_{n - j})`, lies in $`\operatorname{GU}^+`. -/
 theorem heckeElement_minusculeDiag_mem_unitarySimilitudesPlus [IsCMField K₀]
     [Algebra.IsQuadraticExtension ℚ K₀] {ϖ : w.adicCompletionIntegers E}
     {π : (w.adicCompletion E)ˣ} (hπ : algebraMap _ (w.adicCompletion E) ϖ = π) (n j : ℕ) :
@@ -195,13 +224,14 @@ theorem heckeElement_minusculeDiag_mem_unitarySimilitudesPlus [IsCMField K₀]
       -- `η_0 = 1`
       simp [hj, HeckeRing.GLn.minusculeDiagLift_def, residueKer_one]
 
-/-! ### The elements `τ_{w,j}` of the group ring -/
+/-! ### The elements $`\tau_{w,j}` of the group ring -/
 
 variable (K₀) (S : Type*) [Semiring S]
 
-/-- The element `τ_{w,j} = ∑_{dim U = j} [c_w^{-j} j_w(γ_Uᵀ)]` of the group ring `S[GL_n(𝔸_f)]`,
-the sum over the (finitely many) `j`-dimensional subspaces `U` of `k_wⁿ`, for a choice
-`U ↦ γ_U ∈ GL_n(E_w)` of coset representatives. -/
+/-- The element $`\tau_{w,j} = \sum_{\dim U = j} [c_w^{-j} j_w(\gamma_U^T)]` of the group ring
+$`S[\operatorname{GL}_n(\mathbb{A}_f)]`, the sum over the (finitely many) {lean}`j`-dimensional
+subspaces $`U` of $`k_w^n`, for a choice $`U \mapsto \gamma_U \in \operatorname{GL}_n(E_w)` of coset
+representatives. -/
 def tauHecke (π : (w.adicCompletion E)ˣ) (j : ℕ)
     (γ : Submodule (ResidueField (w.adicCompletionIntegers E))
       (ι → ResidueField (w.adicCompletionIntegers E)) → GL ι (w.adicCompletion E)) :
@@ -211,7 +241,7 @@ def tauHecke (π : (w.adicCompletion E)ˣ) (j : ℕ)
       finrank (ResidueField (w.adicCompletionIntegers E)) U = j}).toFinset,
     MonoidAlgebra.of S _ (heckeElement K₀ hw π j (γ U))
 
-/-- The defining equation of `TauCeti.tauHecke`. -/
+/-- The defining equation of {name}`TauCeti.tauHecke`. -/
 theorem tauHecke_def (π : (w.adicCompletion E)ˣ) (j : ℕ)
     (γ : Submodule (ResidueField (w.adicCompletionIntegers E))
       (ι → ResidueField (w.adicCompletionIntegers E)) → GL ι (w.adicCompletion E)) :
@@ -224,7 +254,7 @@ theorem tauHecke_def (π : (w.adicCompletion E)ˣ) (j : ℕ)
 
 variable {K₀ S}
 
-/-- **`τ_{w,j} = 0` for `j > n`**: there are no `j`-dimensional subspaces of `k_wⁿ`. -/
+/-- *$`\tau_{w,j} = 0` for $`j > n`*: there are no {lean}`j`-dimensional subspaces of $`k_w^n`. -/
 @[simp]
 theorem tauHecke_eq_zero_of_lt (π : (w.adicCompletion E)ˣ) {j : ℕ} (hj : Fintype.card ι < j)
     (γ : Submodule (ResidueField (w.adicCompletionIntegers E))
@@ -236,9 +266,10 @@ theorem tauHecke_eq_zero_of_lt (π : (w.adicCompletion E)ˣ) {j : ℕ} (hj : Fin
     ← Module.finrank_fintype_fun_eq_card (R := ResidueField (w.adicCompletionIntegers E))]
   exact Submodule.finrank_le U
 
-/-- **`τ_{w,j}` is supported on `GU⁺`**, for an imaginary quadratic field `K₀ ⊆ E`, an element
-`ϖ ∈ 𝒪_w` whose image `π` in `E_w` is a unit, and for each `j`-dimensional subspace `U` of `k_wⁿ`
-the image `γ_U` of an integral `A` with `A B = ϖ 1` for an integral `B` and with `ker Ā = U`. -/
+/-- *$`\tau_{w,j}` is supported on $`\operatorname{GU}^+`*, for an imaginary quadratic field
+$`K_0 \subseteq E`, an element $`\varpi \in \mathcal{O}_w` whose image {lean}`π` in $`E_w` is a
+unit, and for each {lean}`j`-dimensional subspace $`U` of $`k_w^n` the image $`\gamma_U` of an
+integral $`A` with $`A B = \varpi 1` for an integral $`B` and with $`\ker \bar{A} = U`. -/
 theorem tauHecke_mem_supported_unitarySimilitudesPlus [IsCMField K₀]
     [Algebra.IsQuadraticExtension ℚ K₀] {ϖ : w.adicCompletionIntegers E}
     {π : (w.adicCompletion E)ˣ} (hπ : algebraMap _ (w.adicCompletion E) ϖ = π) {j : ℕ}
@@ -261,7 +292,7 @@ theorem tauHecke_mem_supported_unitarySimilitudesPlus [IsCMField K₀]
 
 end TauCeti
 
-/-! ### The action of `τ_{w,j}` on `K(𝔑)`-fixed vectors -/
+/-! ### The action of $`\tau_{w,j}` on $`K(\mathfrak{N})`-fixed vectors -/
 
 namespace Representation
 
@@ -270,8 +301,9 @@ open TauCeti
 variable {S : Type*} [CommSemiring S] {V : Type*} [AddCommMonoid V] [Module S V] {n : ℕ}
   {w : HeightOneSpectrum (𝓞 E)}
 
-/-- **`τ_{w,j}` acts as the sum of its summands.** For a representation `ρ` of `GL_n(𝔸_f)`,
-`ρ(τ_{w,j}) v = ∑_{dim U = j} ρ(c_w^{-j} j_w(γ_Uᵀ)) v`. -/
+/-- *$`\tau_{w,j}` acts as the sum of its summands.* For a representation {lean}`ρ` of
+$`\operatorname{GL}_n(\mathbb{A}_f)`,
+$`\rho(\tau_{w,j}) v = \sum_{\dim U = j} \rho(c_w^{-j} j_w(\gamma_U^T)) v`. -/
 theorem asAlgebraHom_tauHecke_apply_eq_sum {ι : Type*} [Fintype ι] [DecidableEq ι]
     (ρ : Representation S (GL ι 𝔸ᶠ[E]) V) (hw : w.conjPlace ≠ w) (π : (w.adicCompletion E)ˣ)
     (j : ℕ)
@@ -285,13 +317,16 @@ theorem asAlgebraHom_tauHecke_apply_eq_sum {ι : Type*} [Fintype ι] [DecidableE
   rw [tauHecke_def, map_sum, LinearMap.sum_apply]
   simp only [asAlgebraHom_of]
 
-/-- **The action of `τ_{w,j}` on `K(𝔑)`-fixed vectors.** Let `𝔑` be contained in neither `w`
-nor `conj w`, `ϖ` a uniformizer of `𝒪_w` with image `π'`, `j ≤ n`, and for each `j`-dimensional
-subspace `U` of `k_wⁿ` let `γ_U` be the image of an integral `A` with `A B = ϖ 1` for an integral
-`B` and with `ker Ā = U`. On a `K(𝔑)`-fixed vector `v` of a representation `ρ` of `GL_n(𝔸_f)`,
-`τ_{w,j}`, formed with the central scalar `c_w` of a unit `π` of `E_w`, acts as `ρ(c_w^{-j})`
-applied to the Hecke operator `[GL_n(𝒪_w) η_j GL_n(𝒪_w)]` of `η_j = diag(π' 1_j, 1_{n - j})`
-for `ρ ∘ j_w`. In the applications `π = π'`. -/
+/-- *The action of $`\tau_{w,j}` on $`K(\mathfrak{N})`-fixed vectors.* Let {lean}`𝔑` be contained in
+neither {lean}`w` nor $`\operatorname{conj}(w)`, {lean}`ϖ` a uniformizer of $`\mathcal{O}_w` with
+image {lean}`π'`, $`j \le n`, and for each {lean}`j`-dimensional subspace $`U` of $`k_w^n` let
+$`\gamma_U` be the image of an integral $`A` with $`A B = \varpi 1` for an integral $`B` and with
+$`\ker \bar{A} = U`. On a $`K(\mathfrak{N})`-fixed vector {lean}`v` of a representation {lean}`ρ` of
+$`\operatorname{GL}_n(\mathbb{A}_f)`, $`\tau_{w,j}`, formed with the central scalar $`c_w` of a unit
+{lean}`π` of $`E_w`, acts as $`\rho(c_w^{-j})` applied to the Hecke operator
+$`[\operatorname{GL}_n(\mathcal{O}_w) \eta_j \operatorname{GL}_n(\mathcal{O}_w)]` of
+$`\eta_j = \operatorname{diag}(\pi'(1_j), 1_{n - j})` for $`\rho \circ j_w`. In the applications
+$`\pi = \pi'`. -/
 theorem asAlgebraHom_tauHecke_apply (ρ : Representation S (GL (Fin n) 𝔸ᶠ[E]) V)
     (hw : w.conjPlace ≠ w) {𝔑 : Ideal (𝓞 E)} (h𝔑 : ¬ 𝔑 ≤ w.asIdeal)
     (h𝔑' : ¬ 𝔑 ≤ w.conjPlace.asIdeal) {v : V}
@@ -329,13 +364,15 @@ open Representation
 
 variable {S : Type*} [CommSemiring S] {n : ℕ} {w : HeightOneSpectrum (𝓞 E)}
 
-/-- **`τ_{w,j}` lies in the universal level algebra of `K(𝔑)`** when `𝔑` is contained in neither
-`w` nor `conj w`, in particular at a safe place (`TauCeti.IsSafePlace.not_le`,
-`TauCeti.IsSafePlace.not_le_conjPlace`): for a uniformizer `ϖ` of `𝒪_w`, any `j`, the
-representatives `γ_U` of `Representation.asAlgebraHom_tauHecke_apply`, and the central scalar `c_w`
-of any unit `π` of `E_w`, `τ_{w,j}` maps `K(𝔑)`-fixed vectors of every representation of
-`GL_n(𝔸_f)` to `K(𝔑)`-fixed vectors (`Submonoid.universalLevelAlgebra_le`,
-`Representation.mem_levelAlgebra_toSubmonoid_iff`). -/
+/-- *$`\tau_{w,j}` lies in the universal level algebra of $`K(\mathfrak{N})`* when {lean}`𝔑` is
+contained in neither {lean}`w` nor $`\operatorname{conj}(w)`, in particular at a safe place
+({name}`TauCeti.IsSafePlace.not_le`, {name}`TauCeti.IsSafePlace.not_le_conjPlace`): for a
+uniformizer {lean}`ϖ` of $`\mathcal{O}_w`, any {lean}`j`, the representatives $`\gamma_U` of
+{name}`Representation.asAlgebraHom_tauHecke_apply`, and the central scalar $`c_w` of any unit
+{lean}`π` of $`E_w`, $`\tau_{w,j}` maps $`K(\mathfrak{N})`-fixed vectors of every representation of
+$`\operatorname{GL}_n(\mathbb{A}_f)` to $`K(\mathfrak{N})`-fixed vectors
+({name}`Submonoid.universalLevelAlgebra_le`,
+{name}`Representation.mem_levelAlgebra_toSubmonoid_iff`). -/
 theorem tauHecke_mem_universalLevelAlgebra (hw : w.conjPlace ≠ w) {𝔑 : Ideal (𝓞 E)}
     (h𝔑 : ¬ 𝔑 ≤ w.asIdeal) (h𝔑' : ¬ 𝔑 ≤ w.conjPlace.asIdeal) (π : (w.adicCompletion E)ˣ)
     {ϖ : w.adicCompletionIntegers E} (hϖ : Irreducible ϖ) {j : ℕ}

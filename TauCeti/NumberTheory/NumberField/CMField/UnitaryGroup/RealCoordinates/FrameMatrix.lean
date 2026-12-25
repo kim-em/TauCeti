@@ -8,38 +8,47 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RealCoordinates
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tight-frame matrices in real coordinates
 
-Let `E` be a CM field with CM type `Φ` and Weil data `W`. Given a family `w : I → E` and a complex
-scale `b`, this file defines the Kronecker-product matrix `TauCeti.WeilData.frameMatrix` on the
-real coordinates `ℂ^{Φ × n}` whose `(j, k)`-row is the linear functional
-`z ↦ b * ∑ τ, W.realScale τ * conj (Φ.embedding τ (w j)) * z (τ, k)`.
+Let $`E` be a CM field with CM type $`\Phi` and Weil data $`W`. Given a family $`w : I \to E` and a
+complex scale $`b`, this file defines the Kronecker-product matrix
+{forward}`TauCeti.WeilData.frameMatrix` on the real coordinates $`\mathbb{C}^{\Phi \times n}` whose
+$`(j, k)`-row is the linear functional
+$`z \mapsto b \sum_{\tau} \operatorname{realScale}_W(\tau) \, \overline{\Phi_\tau(w(j))} \, z(\tau, k)`.
 
-On the real image `W.realImage γ` of a rational vector `γ : n → E`, the real scales cancel and each
-row evaluates to the Hermitian trace pairing `b * ∑ τ, Φ.embedding τ (γ k) * conj (Φ.embedding τ
-(w j))` (`TauCeti.WeilData.frameMatrix_mulVec_realImage`). When `w` is a tight frame of real frame
-bound `M` with multiplicities `m : I → ℕ` for `Φ` and `A > 0` satisfies
-`A = ‖b‖² * M / (2 * τ W.j)` at every infinite place `τ`, the matrix `A_w` satisfies the isometry
-identity `(π / A) • (A_wᴴ * diagonal m * A_w) = 1`
-(`TauCeti.WeilData.smul_conjTranspose_mul_diagonal_mul_frameMatrix_eq_one`).
+On the real image $`\operatorname{realImage}_W(\gamma)` of a rational vector $`\gamma : n \to E`,
+the real scales cancel and each row evaluates to the Hermitian trace pairing
+$`b \sum_{\tau} \Phi_\tau(\gamma(k)) \, \overline{\Phi_\tau(w(j))}`
+({forward}`TauCeti.WeilData.frameMatrix_mulVec_realImage`). When $`w` is a tight frame of real frame
+bound $`M` with multiplicities $`m : I \to \mathbb{N}` for $`\Phi` and $`A > 0` satisfies
+$`A = \|b\|^2 M / (2\,\tau(W_j))` at every infinite place $`\tau`, the matrix $`A_w` satisfies the
+isometry identity
+$`\frac{\pi}{A} \left(A_w^{\mathsf{H}} \operatorname{diagonal}(m) \, A_w\right) = 1`
+({forward}`TauCeti.WeilData.smul_conjTranspose_mul_diagonal_mul_frameMatrix_eq_one`).
 
 ## Provenance
 
-Adapted from `New.Parameters.resolutionLinearForm`, `New.Parameters.resolutionLinearForm_realImage`,
-and `New.Parameters.sum_pullForm_resolutionLinearForm_apply` in
-`grh/src/New/Derivatives/Vacuum/TightFrames.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), generalized from `New.Parameters` to arbitrary `WeilData` and
-real frame bounds `M : ℝ`.
+Adapted from the source's definition of the resolution linear form, its evaluation lemma on the real
+image, and its lemma summing the pull form against the resolution linear form in
+[grh/src/New/Derivatives/Vacuum/TightFrames.lean][TightFrames] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache
+2.0, Copyright 2026 Anthropic, PBC), generalized from the source's fixed parameter structure to
+arbitrary {name}`TauCeti.WeilData` and real frame bounds $`M : \mathbb{R}`.
 
 ## References
 
-* J. H. Conway, N. J. A. Sloane, *Low-dimensional lattices V*, Proc. Roy. Soc. London Ser. A 426
+* J. H. Conway, N. J. A. Sloane, _Low-dimensional lattices V_, Proc. Roy. Soc. London Ser. A 426
   (1989), 211–232.
 * T. Finis, *Divisibility of anticyclotomic L-functions and theta functions with complex
   multiplication*, Ann. of Math. 163 (2006), 767–807.
+
+[TightFrames]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/TightFrames.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -53,13 +62,15 @@ namespace TauCeti.WeilData
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W : WeilData Φ)
 variable (n : Type*) [DecidableEq n] {I : Type*}
 
-/-- The matrix of linear forms in real coordinates `ℂ^{Φ × n}` attached to a frame `w : I → E` at
-complex scale `b`, formed as the Kronecker product of the single-coordinate frame matrix
-`(j, τ) ↦ b * W.realScale τ * conj (Φ.embedding τ (w j))` with the identity matrix on `n`. -/
+/-- The matrix of linear forms in real coordinates $`\mathbb{C}^{\Phi \times n}` attached to a frame
+$`w : I \to E` at complex scale {lean}`b`, formed as the Kronecker product of the single-coordinate
+frame matrix
+{lean}`fun (j : I) (τ : InfinitePlace E) ↦ b * W.realScale τ * conj (Φ.embedding τ (w j))` with the
+identity matrix on {lean}`n`. -/
 def frameMatrix (b : ℂ) (w : I → E) : Matrix (I × n) (InfinitePlace E × n) ℂ :=
   (Matrix.of fun j τ ↦ b * (W.realScale τ : ℂ) * conj (Φ.embedding τ (w j))) ⊗ₖ (1 : Matrix n n ℂ)
 
-/-- Kronecker-product definition of `TauCeti.WeilData.frameMatrix`. -/
+/-- Kronecker-product definition of {name}`TauCeti.WeilData.frameMatrix`. -/
 theorem frameMatrix_def (b : ℂ) (w : I → E) :
     W.frameMatrix n b w =
       (Matrix.of fun j τ ↦ b * (W.realScale τ : ℂ) * conj (Φ.embedding τ (w j))) ⊗ₖ
@@ -67,14 +78,15 @@ theorem frameMatrix_def (b : ℂ) (w : I → E) :
 
 variable {n}
 
-/-- Entrywise formula for `TauCeti.WeilData.frameMatrix`. -/
+/-- Entrywise formula for {name}`TauCeti.WeilData.frameMatrix`. -/
 @[simp]
 theorem frameMatrix_apply (b : ℂ) (w : I → E) (i : I × n) (p : InfinitePlace E × n) :
     W.frameMatrix n b w i p =
       if i.2 = p.2 then b * (W.realScale p.1 : ℂ) * conj (Φ.embedding p.1 (w i.1)) else 0 := by
   simp [frameMatrix_def, Matrix.one_apply]
 
-/-- Action of `TauCeti.WeilData.frameMatrix` on a vector `z ∈ ℂ^{Φ × n}`. -/
+/-- Action of {name}`TauCeti.WeilData.frameMatrix` on a vector $`z \in \mathbb{C}^{\Phi \times n}`.
+-/
 theorem frameMatrix_mulVec_apply [Fintype n] (b : ℂ) (w : I → E)
     (z : InfinitePlace E × n → ℂ) (j : I) (k : n) :
     (W.frameMatrix n b w *ᵥ z) (j, k) =
@@ -83,8 +95,9 @@ theorem frameMatrix_mulVec_apply [Fintype n] (b : ℂ) (w : I → E)
   simp only [mulVec, dotProduct, frameMatrix_apply, Fintype.sum_prod_type, ite_mul, zero_mul,
     Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, Finset.mul_sum, mul_assoc]
 
-/-- On the real image `W.realImage γ` of a rational vector `γ : n → E`, the real scales cancel and
-row `(j, k)` evaluates to `b * ∑ τ, Φ_τ (γ k) * conj (Φ_τ (w j))`. -/
+/-- On the real image {lean}`W.realImage γ` of a rational vector $`\gamma : n \to E`, the real
+scales cancel and row $`(j, k)` evaluates to
+$`b \sum_{\tau} \Phi_\tau(\gamma(k)) \, \overline{\Phi_\tau(w(j))}`. -/
 theorem frameMatrix_mulVec_realImage [Fintype n] (b : ℂ) (w : I → E) (γ : n → E) (j : I) (k : n) :
     (W.frameMatrix n b w *ᵥ W.realImage γ) (j, k) =
       b * ∑ τ : InfinitePlace E, Φ.embedding τ (γ k) * conj (Φ.embedding τ (w j)) := by
@@ -95,10 +108,10 @@ theorem frameMatrix_mulVec_realImage [Fintype n] (b : ℂ) (w : I → E) (γ : n
   have hκ : (W.realScale τ : ℂ) ≠ 0 := W.ofReal_realScale_ne_zero τ
   field_simp [hκ]
 
-/-- **Tight-frame isometry in real coordinates.** If `w : I → E` is a tight frame of real frame
-bound `M` with multiplicities `m` for the CM type `Φ` and `A > 0` satisfies
-`A = ‖b‖² * M / (2 * τ W.j)` at every infinite place `τ`, then
-`(π / A) • (A_wᴴ * diagonal m * A_w) = 1`. -/
+/-- *Tight-frame isometry in real coordinates.* If $`w : I \to E` is a tight frame of real frame
+bound {lean}`M` with multiplicities {lean}`m` for the CM type {lean}`Φ` and $`A > 0` satisfies
+$`A = \|b\|^2 M / (2\,\tau(W_j))` at every infinite place $`\tau`, then
+$`\frac{\pi}{A} \left(A_w^{\mathsf{H}} \operatorname{diagonal}(m) \, A_w\right) = 1`. -/
 theorem smul_conjTranspose_mul_diagonal_mul_frameMatrix_eq_one [DecidableEq (InfinitePlace E)]
     [Fintype n] [Fintype I] [DecidableEq I]
     {b : ℂ} {w : I → E} {m : I → ℕ} {M A : ℝ} (hA : 0 < A)

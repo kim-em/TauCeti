@@ -10,47 +10,52 @@ import Mathlib.Analysis.Normed.Field.ProperSpace
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
 import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm-one vectors of the lattices of finite adelic points
 
-Let `E` be a CM field, `V = (J, x)` a hermitian space with an adelic frame over `E`
-(`TauCeti.FramedHermitianSpace`), and `g` a point of the finite adelic unitary group `G_f`. The
-**norm-one vectors of the lattice of `g`** are the rational vectors `y ∈ E^n` with
-`h_J(y, y) = y* J y = 1` whose image in `𝔸_f^n` lies in the lattice `(x_f g) Ôⁿ` of `g`
-(`TauCeti.FramedHermitianSpace.finiteLattice`). For the standard space `I_n = (1_n, 1)` these are
-the `y ∈ E^n` with `y* y = 1` and `g⁻¹ y ∈ Ôⁿ`.
+Let $`E` be a CM field, $`V = (J, x)` a hermitian space with an adelic frame over $`E`
+({name}`TauCeti.FramedHermitianSpace`), and $`g` a point of the finite adelic unitary group $`G_f`.
+The *norm-one vectors of the lattice of $`g`* are the rational vectors $`y \in E^n` with
+$`h_J(y, y) = y^* J y = 1` whose image in $`\mathbb{A}_f^n` lies in the lattice $`(x_f g) \hat{O}^n`
+of $`g` ({name}`TauCeti.FramedHermitianSpace.finiteLattice`). For the standard space
+$`I_n = (1_n, 1)` these are the $`y \in E^n` with {forward_lean}`y* y = 1` and
+$`g^{-1} y \in \hat{O}^n`.
 
 Counting them is the vector count in the mass formulas for definite hermitian lattices, read as
-a function on `G_f`. This file shows that the count is well defined and descends to the double
-cosets `Γ_{V,f} \ G_f / K₀`:
+a function on $`G_f`. This file shows that the count is well defined and descends to the double
+cosets $`\Gamma_{V,f} \backslash G_f / K_0`:
 
-* moving `g` on the right by the standard integral unitary group `K₀` does not change the set;
-* moving `g` on the left by a finite rational point `x_f⁻¹ γ x_f`, `γ ∈ U(J)(E⁺)`, moves the set
-  by `γ`, bijectively;
-* when all signs of `V` are `+1`, so that `J` is positive definite at every infinite place, the
+* moving $`g` on the right by the standard integral unitary group $`K_0` does not change the set;
+* moving $`g` on the left by a finite rational point $`x_f^{-1} \gamma x_f`,
+  $`\gamma \in U(J)(E^+)`, moves the set by $`\gamma`, bijectively;
+* when all signs of $`V` are $`+1`, so that $`J` is positive definite at every infinite place, the
   set is finite: its vectors are bounded at the infinite places, as the frame carries them to
-  vectors of euclidean norm one, and their finite parts lie in the compact lattice of `g`.
+  vectors of euclidean norm one, and their finite parts lie in the compact lattice of $`g`.
 
 ## Main declarations
 
-* `TauCeti.FramedHermitianSpace.normOneVectors`: the norm-one vectors of the lattice of `g`.
-* `TauCeti.FramedHermitianSpace.mem_normOneVectors_standard_iff`: the description for the
+* {forward}`TauCeti.FramedHermitianSpace.normOneVectors`: the norm-one vectors of the lattice of
+  $`g`.
+* {forward}`TauCeti.FramedHermitianSpace.mem_normOneVectors_standard_iff`: the description for the
   standard space.
-* `TauCeti.FramedHermitianSpace.normOneVectors_mul_of_mem_integralAdelicUnitaryGroup`:
-  invariance under `K₀` on the right.
-* `TauCeti.FramedHermitianSpace.normOneVectorsEquiv`,
-  `TauCeti.FramedHermitianSpace.ncard_normOneVectors_mul_of_mem_finiteRationalPoints`: transport
-  by the finite rational points on the left.
-* `TauCeti.FramedHermitianSpace.finite_normOneVectors`: finiteness for spaces of signs
-  `(1, …, 1)`.
+* {forward}`TauCeti.FramedHermitianSpace.normOneVectors_mul_of_mem_integralAdelicUnitaryGroup`:
+  invariance under $`K_0` on the right.
+* {forward}`TauCeti.FramedHermitianSpace.normOneVectorsEquiv`,
+  {forward}`TauCeti.FramedHermitianSpace.ncard_normOneVectors_mul_of_mem_finiteRationalPoints`:
+  transport by the finite rational points on the left.
+* {forward}`TauCeti.FramedHermitianSpace.finite_normOneVectors`: finiteness for spaces of signs
+  $`(1, \ldots, 1)`.
 
 ## Attribution
 
-The set of norm-one lattice vectors is `New.normOneLatticeVectors` in `src/Lib/SiegelWeil/Mass.lean`
-of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The
-generalisation to spaces with an adelic frame and the invariance and finiteness statements here
-are independent of that code.
+The set of norm-one lattice vectors is the source's definition New.normOneLatticeVectors in the file
+src/Lib/SiegelWeil/Mass.lean of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+2026 Anthropic, PBC). The generalisation to spaces with an adelic frame and the invariance and
+finiteness statements here are independent of that code.
 -/
 
 public section
@@ -65,13 +70,14 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ι → ℤˣ}
   (V : FramedHermitianSpace E s)
 
-/-- The **norm-one vectors of the lattice of `g`**: the rational vectors `y ∈ E^n` with
-`h_J(y, y) = y* J y = 1` whose image in `𝔸_f^n` lies in the lattice `(x_f g) Ôⁿ` of the finite
-unitary point `g`. -/
+/-- The *norm-one vectors of the lattice of {lean}`g`*: the rational vectors $`y \in E^n` with
+$`h_J(y, y) = y^* J y = 1` whose image in $`\mathbb{A}_f^n` lies in the lattice $`(x_f g) \hat{O}^n`
+of the finite unitary point {lean}`g`. -/
 def normOneVectors (g : finiteAdelicUnitaryGroup E ι) : Set (ι → E) :=
   {y | star y ⬝ᵥ V.gram *ᵥ y = 1 ∧ algebraMap E 𝔸ᶠ[E] ∘ y ∈ V.finiteLattice g}
 
-/-- Membership in the norm-one vectors: `h_J(y, y) = 1`, and `y` lies in the lattice of `g`. -/
+/-- Membership in the norm-one vectors: $`h_J(y, y) = 1`, and {lean}`y` lies in the lattice of
+{lean}`g`. -/
 theorem mem_normOneVectors_iff {g : finiteAdelicUnitaryGroup E ι} {y : ι → E} :
     y ∈ V.normOneVectors g ↔
       star y ⬝ᵥ V.gram *ᵥ y = 1 ∧ algebraMap E 𝔸ᶠ[E] ∘ y ∈ V.finiteLattice g :=
@@ -93,14 +99,14 @@ theorem neg_mem_normOneVectors_iff {g : finiteAdelicUnitaryGroup E ι} {y : ι �
   simp only [mem_normOneVectors_iff, star_neg, neg_dotProduct, mulVec_neg, dotProduct_neg,
     neg_neg, hneg, neg_mem_iff]
 
-/-- At the identity point the norm-one vectors are the vectors of `h_J`-norm one in the lattice
-`Λ_V` of the space. -/
+/-- At the identity point the norm-one vectors are the vectors of $`h_J`-norm one in the lattice
+$`\Lambda_V` of the space. -/
 theorem mem_normOneVectors_one_iff {y : ι → E} :
     y ∈ V.normOneVectors 1 ↔ star y ⬝ᵥ V.gram *ᵥ y = 1 ∧ y ∈ V.lattice := by
   rw [mem_normOneVectors_iff, mem_finiteLattice_one_iff]
 
-/-- **The norm-one vectors of the standard space**: for `I_n = (1_n, 1)` they are the `y ∈ E^n`
-with `y* y = 1` and `g⁻¹ y ∈ Ôⁿ`. -/
+/-- *The norm-one vectors of the standard space*: for $`I_n = (1_n, 1)` they are the $`y \in E^n`
+with {lean}`y* y = 1` and $`g^{-1} y \in \hat{O}^n`. -/
 @[simp]
 theorem mem_normOneVectors_standard_iff {g : finiteAdelicUnitaryGroup E ι} {y : ι → E} :
     y ∈ (standard E ι).normOneVectors g ↔ star y ⬝ᵥ y = 1 ∧
@@ -108,7 +114,7 @@ theorem mem_normOneVectors_standard_iff {g : finiteAdelicUnitaryGroup E ι} {y :
         FiniteAdeleRing.integralAdeles (𝓞 E) E := by
   simp [mem_normOneVectors_iff]
 
-/-- The standard basis vectors are norm-one vectors of the standard lattice `𝓞_Eⁿ`. -/
+/-- The standard basis vectors are norm-one vectors of the standard lattice $`\mathcal{O}_E^n`. -/
 theorem single_one_mem_normOneVectors_standard_one (i : ι) :
     Pi.single i 1 ∈ (standard E ι).normOneVectors 1 := by
   rw [mem_normOneVectors_one_iff, mem_lattice_standard_iff]
@@ -120,7 +126,7 @@ theorem single_one_mem_normOneVectors_standard_one (i : ι) :
 
 /-! ### Invariance under the integral unitary group -/
 
-/-- **Right invariance under `K₀`**: moving `g` by an element of the standard integral unitary
+/-- *Right invariance under $`K_0`*: moving {lean}`g` by an element of the standard integral unitary
 group does not change its lattice, hence its norm-one vectors. -/
 theorem normOneVectors_mul_of_mem_integralAdelicUnitaryGroup (g : finiteAdelicUnitaryGroup E ι)
     {k : finiteAdelicUnitaryGroup E ι} (hk : k ∈ integralAdelicUnitaryGroup E ι) :
@@ -131,9 +137,9 @@ theorem normOneVectors_mul_of_mem_integralAdelicUnitaryGroup (g : finiteAdelicUn
 
 /-! ### Transport by the rational points -/
 
-/-- **Rational isometries move the norm-one vectors.** For `γ ∈ U(J)(E⁺)`, `γ y` is a norm-one
-vector of the lattice of `x_f⁻¹ γ x_f g` exactly when `y` is a norm-one vector of the lattice of
-`g`. -/
+/-- *Rational isometries move the norm-one vectors.* For $`\gamma \in U(J)(E^+)`, $`\gamma y` is a
+norm-one vector of the lattice of $`x_f^{-1} \gamma x_f g` exactly when {lean}`y` is a norm-one
+vector of the lattice of {lean}`g`. -/
 @[simp]
 theorem mulVec_mem_normOneVectors_rationalEmbedding_mul_iff (γ : unitaryGroupOf V.gram)
     (g : finiteAdelicUnitaryGroup E ι) (y : ι → E) :
@@ -149,8 +155,9 @@ theorem mulVec_mem_normOneVectors_rationalEmbedding_mul_iff (γ : unitaryGroupOf
     ← finitePart_rationalEmbedding, mulVec_mem_finiteLattice_rationalEmbedding_mul_iff,
     mem_unitaryGroupOf_iff_forall_dotProduct.1 γ.property]
 
-/-- For `γ ∈ U(J)(E⁺)`, `y` is a norm-one vector of the lattice of `x_f⁻¹ γ x_f g` exactly when
-`γ⁻¹ y` is a norm-one vector of the lattice of `g`. -/
+/-- For $`\gamma \in U(J)(E^+)`, {lean}`y` is a norm-one vector of the lattice of
+$`x_f^{-1} \gamma x_f g` exactly when $`\gamma^{-1} y` is a norm-one vector of the lattice of
+{lean}`g`. -/
 theorem mem_normOneVectors_rationalEmbedding_mul_iff (γ : unitaryGroupOf V.gram)
     (g : finiteAdelicUnitaryGroup E ι) (y : ι → E) :
     y ∈ V.normOneVectors (V.finiteRationalEmbedding γ * g) ↔
@@ -158,8 +165,8 @@ theorem mem_normOneVectors_rationalEmbedding_mul_iff (γ : unitaryGroupOf V.gram
   rw [← V.mulVec_mem_normOneVectors_rationalEmbedding_mul_iff γ g
     ((↑(γ : GL ι E)⁻¹ : Matrix ι ι E) *ᵥ y), mulVec_mulVec, Units.mul_inv, one_mulVec]
 
-/-- The bijection `y ↦ γ y` from the norm-one vectors of the lattice of `g` to those of the
-lattice of `x_f⁻¹ γ x_f g`, for `γ ∈ U(J)(E⁺)`. -/
+/-- The bijection $`y \mapsto \gamma y` from the norm-one vectors of the lattice of {lean}`g` to
+those of the lattice of $`x_f^{-1} \gamma x_f g`, for $`\gamma \in U(J)(E^+)`. -/
 def normOneVectorsEquiv (γ : unitaryGroupOf V.gram) (g : finiteAdelicUnitaryGroup E ι) :
     V.normOneVectors g ≃
       V.normOneVectors (V.finiteRationalEmbedding γ * g) where
@@ -170,14 +177,15 @@ def normOneVectorsEquiv (γ : unitaryGroupOf V.gram) (g : finiteAdelicUnitaryGro
   left_inv y := Subtype.ext (by simp [mulVec_mulVec])
   right_inv y := Subtype.ext (by simp [mulVec_mulVec])
 
-/-- The bijection of norm-one vectors induced by `γ` is multiplication by `γ`. -/
+/-- The bijection of norm-one vectors induced by {lean}`γ` is multiplication by {lean}`γ`. -/
 @[simp]
 theorem coe_normOneVectorsEquiv_apply (γ : unitaryGroupOf V.gram)
     (g : finiteAdelicUnitaryGroup E ι) (y : V.normOneVectors g) :
     (V.normOneVectorsEquiv γ g y : ι → E) = (↑(γ : GL ι E) : Matrix ι ι E) *ᵥ y :=
   (rfl)
 
-/-- The inverse bijection of norm-one vectors induced by `γ` is multiplication by `γ⁻¹`. -/
+/-- The inverse bijection of norm-one vectors induced by {lean}`γ` is multiplication by
+$`\gamma^{-1}`. -/
 @[simp]
 theorem coe_normOneVectorsEquiv_symm_apply (γ : unitaryGroupOf V.gram)
     (g : finiteAdelicUnitaryGroup E ι)
@@ -185,8 +193,8 @@ theorem coe_normOneVectorsEquiv_symm_apply (γ : unitaryGroupOf V.gram)
     ((V.normOneVectorsEquiv γ g).symm y : ι → E) = (↑(γ : GL ι E)⁻¹ : Matrix ι ι E) *ᵥ y :=
   (rfl)
 
-/-- The norm-one vectors of the lattice of `x_f⁻¹ γ x_f g` are the images under `γ` of those of
-the lattice of `g`. -/
+/-- The norm-one vectors of the lattice of $`x_f^{-1} \gamma x_f g` are the images under {lean}`γ`
+of those of the lattice of {lean}`g`. -/
 theorem normOneVectors_rationalEmbedding_mul (γ : unitaryGroupOf V.gram)
     (g : finiteAdelicUnitaryGroup E ι) :
     V.normOneVectors (V.finiteRationalEmbedding γ * g) =
@@ -198,8 +206,8 @@ theorem normOneVectors_rationalEmbedding_mul (γ : unitaryGroupOf V.gram)
   · rintro ⟨y, hy, rfl⟩
     exact (V.mulVec_mem_normOneVectors_rationalEmbedding_mul_iff γ g y).2 hy
 
-/-- The number of norm-one vectors does not change when `g` is moved on the left by the finite
-component `x_f⁻¹ γ x_f` of a rational point. -/
+/-- The number of norm-one vectors does not change when {lean}`g` is moved on the left by the finite
+component $`x_f^{-1} \gamma x_f` of a rational point. -/
 @[simp]
 theorem ncard_normOneVectors_rationalEmbedding_mul (γ : unitaryGroupOf V.gram)
     (g : finiteAdelicUnitaryGroup E ι) :
@@ -208,8 +216,8 @@ theorem ncard_normOneVectors_rationalEmbedding_mul (γ : unitaryGroupOf V.gram)
   rw [← Nat.card_coe_set_eq, ← Nat.card_coe_set_eq]
   exact (Nat.card_congr (V.normOneVectorsEquiv γ g)).symm
 
-/-- **Left invariance under `Γ_{V,f}`**: the number of norm-one vectors of the lattice of `g` does
-not change when `g` is moved on the left by a finite rational point. -/
+/-- *Left invariance under $`\Gamma_{V,f}`*: the number of norm-one vectors of the lattice of
+{lean}`g` does not change when {lean}`g` is moved on the left by a finite rational point. -/
 theorem ncard_normOneVectors_mul_of_mem_finiteRationalPoints {h : finiteAdelicUnitaryGroup E ι}
     (hh : h ∈ V.finiteRationalPoints) (g : finiteAdelicUnitaryGroup E ι) :
     (V.normOneVectors (h * g)).ncard = (V.normOneVectors g).ncard := by
@@ -219,10 +227,11 @@ theorem ncard_normOneVectors_mul_of_mem_finiteRationalPoints {h : finiteAdelicUn
 
 /-! ### Finiteness for definite spaces -/
 
-/-- **Vectors of norm one in a definite space are bounded at the infinite places.** If all signs
-of `V` are `+1`, there is `B` such that every `y ∈ E^n` with `h_J(y, y) = 1` has entries of norm
-at most `B` at every infinite place: the archimedean frame `x_∞` carries `x_∞⁻¹ y` to `y`, and
-`x_∞⁻¹ y` is a unit vector, as `x_∞* J x_∞ = 1`. -/
+/-- *Vectors of norm one in a definite space are bounded at the infinite places.* If all signs of
+{lean}`V` are $`+1`, there is $`B` such that every $`y \in E^n` with $`h_J(y, y) = 1` has entries of
+norm at most $`B` at every infinite place: the archimedean frame $`x_{\infty}` carries
+$`x_{\infty}^{-1} y` to $`y`, and $`x_{\infty}^{-1} y` is a unit vector, as
+$`x_{\infty}^* J x_{\infty} = 1`. -/
 theorem exists_norm_le_of_star_dotProduct_gram_mulVec_eq_one
     (V : FramedHermitianSpace E (1 : ι → ℤˣ)) :
     ∃ B : ℝ, ∀ y : ι → E, star y ⬝ᵥ V.gram *ᵥ y = 1 → ∀ i (w : InfinitePlace E),
@@ -256,9 +265,10 @@ theorem exists_norm_le_of_star_dotProduct_gram_mulVec_eq_one
         Finset.single_le_sum (fun i _ ↦ Finset.sum_nonneg fun j _ ↦
           Finset.sum_nonneg fun w _ ↦ norm_nonneg (x i j w)) (Finset.mem_univ i)
 
-/-- **A definite space has finitely many norm-one vectors in each point lattice.** If all signs of
-`V` are `+1`, the norm-one vectors of the lattice of every `g ∈ G_f` form a finite set: they are
-bounded at the infinite places, and their finite parts lie in the compact lattice of `g`. -/
+/-- *A definite space has finitely many norm-one vectors in each point lattice.* If all signs of
+{lean}`V` are $`+1`, the norm-one vectors of the lattice of every $`g \in G_f` form a finite set:
+they are bounded at the infinite places, and their finite parts lie in the compact lattice of
+{lean}`g`. -/
 theorem finite_normOneVectors (V : FramedHermitianSpace E (1 : ι → ℤˣ))
     (g : finiteAdelicUnitaryGroup E ι) : (V.normOneVectors g).Finite := by
   obtain ⟨B, hB⟩ := V.exists_norm_le_of_star_dotProduct_gram_mulVec_eq_one

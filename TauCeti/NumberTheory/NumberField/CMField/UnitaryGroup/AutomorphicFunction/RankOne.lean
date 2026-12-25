@@ -7,36 +7,44 @@ module
 
 public import TauCeti.MeasureTheory.Group.Convolution.IdempotentKernel.Basic
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AutomorphicFunction.SelfAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rank-one identities for forms of type `e`
+# Rank-one identities for forms of type $`e`
 
-Let `V` be a hermitian space with an adelic frame of signs `s` over a CM field `E`, with adelic
-unitary group `G(s) = G_∞(s) × G_f`, and let `e` be an idempotent kernel on `G_∞(s)`
-(`TauCeti.IsIdempotentKernel`) for a left and inversion invariant measure `μ'`. Right convolution
-`R(e)` with `e` compresses every right translation by `x ∈ G_∞(s)` on the forms of type `e` to
-the scalar `conj (e x) / e 1`. This file records the consequences of this for values of forms and
-for their Petersson products over `Γ_V \ G(s)` (`TauCeti.adelicUnitaryGroup.petersson`).
+Let $`V` be a hermitian space with an adelic frame of signs $`s` over a CM field $`E`, with adelic
+unitary group $`G(s) = G_{\infty}(s) \times G_f`, and let $`e` be an idempotent kernel on
+$`G_{\infty}(s)` ({name}`TauCeti.IsIdempotentKernel`) for a left and inversion invariant measure
+$`\mu'`. Right convolution $`R(e)` with $`e` compresses every right translation by
+$`x \in G_{\infty}(s)` on the forms of type $`e` to the scalar $`\operatorname{conj}(e(x)) / e(1)`.
+This file records the consequences of this for values of forms and for their Petersson products over
+$`\Gamma_V \backslash G(s)` ({name}`TauCeti.adelicUnitaryGroup.petersson`).
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.integral_mul_apply_mul_ofInfinite_eq`: for a form `F` of type
-  `e`, `∫ e(z) F(g z x) dz = (conj e(x) / e(1)) F(g)`.
-* `TauCeti.FramedHermitianSpace.petersson_comp_mul_ofInfinite_right`: for forms `F`, `F'` of
-  type `e`, `⟨F, F'(· x)⟩ = (conj e(x) / e(1)) ⟨F, F'⟩`.
-* `TauCeti.FramedHermitianSpace.petersson_infiniteConv_infiniteConv`: for forms `F`, `F'` of
-  type `e` and integrable `α`, `β` on `G_∞(s)`,
-  `⟨R(α)F, R(β)F'⟩ = (∫∫ conj α(x) β(y) conj e(x⁻¹y) / e(1) dx dy) ⟨F, F'⟩`.
+* {forward}`TauCeti.FramedHermitianSpace.integral_mul_apply_mul_ofInfinite_eq`: for a form $`F` of
+  type $`e`, $`\int e(z) F(g z x)\, dz = (\operatorname{conj}(e(x)) / e(1)) F(g)`.
+* {forward}`TauCeti.FramedHermitianSpace.petersson_comp_mul_ofInfinite_right`: for forms $`F`, $`F'`
+  of type $`e`,
+  $`\langle F, F'(\cdot\, x)\rangle = (\operatorname{conj}(e(x)) / e(1)) \langle F, F'\rangle`.
+* {forward}`TauCeti.FramedHermitianSpace.petersson_infiniteConv_infiniteConv`: for forms $`F`, $`F'`
+  of type $`e` and integrable $`\alpha`, $`\beta` on $`G_{\infty}(s)`,
+  $`\langle R(\alpha)F, R(\beta)F'\rangle = \left(\iint \operatorname{conj}(\alpha(x)) \beta(y) \operatorname{conj}(e(x^{-1}y)) / e(1)\, dx\, dy\right) \langle F, F'\rangle`.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/Adelic/AutomorphicForms/RealConvolution.lean`, declarations
-`New.Space.IsForm.realConv_translate`, `New.Space.IsForm.petersson_real_translate` and
-`New.Space.IsForm.petersson_realConv_realConv`. There `e` is a cusp kernel for the Haar measure;
-here it is any idempotent kernel for a left and inversion invariant measure `μ'`, and the
-measures are parameters.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [grh/src/Lib/Adelic/AutomorphicForms/RealConvolution.lean][RealConvolution], declarations
+the source's lemma on real convolutions of translates of forms, the source's lemma on Petersson
+products with real translates of forms and the source's lemma on Petersson products of real
+convolutions of forms. There $`e` is a cusp kernel for the Haar measure; here it is any idempotent
+kernel for a left and inversion invariant measure $`\mu'`, and the measures are parameters.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[RealConvolution]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/RealConvolution.lean
 -/
 
 public section
@@ -58,8 +66,9 @@ variable [MeasurableSpace (infiniteAdelicUnitaryGroup E s)]
   {μ' : Measure (infiniteAdelicUnitaryGroup E s)} [SFinite μ'] [μ'.IsMulLeftInvariant]
   {e : infiniteAdelicUnitaryGroup E s → ℂ}
 
-/-- **The rank-one identity for values of forms**: for an idempotent kernel `e`, a form `F` of
-type `e`, `g ∈ G(s)` and `x ∈ G_∞(s)`, `∫ e(z) F(g z x) dz = (conj e(x) / e(1)) F(g)`. -/
+/-- *The rank-one identity for values of forms*: for an idempotent kernel {lean}`e`, a form
+{lean}`F` of type {lean}`e`, $`g \in G(s)` and $`x \in G_{\infty}(s)`,
+$`\int e(z) F(g z x)\, dz = (\operatorname{conj}(e(x)) / e(1)) F(g)`. -/
 theorem integral_mul_apply_mul_ofInfinite_eq (he : IsIdempotentKernel e μ')
     {F : V.BoundedAutomorphicFunction} (hF : F ∈ V.formsOfType μ' e)
     (g : adelicUnitaryGroup E s) (x : infiniteAdelicUnitaryGroup E s) :
@@ -81,8 +90,9 @@ variable [MeasurableSpace (adelicUnitaryGroup E s)] [BorelSpace (adelicUnitaryGr
 
 variable [μ'.IsInvInvariant]
 
-/-- **The rank-one identity for the Petersson product**: for an idempotent kernel `e`, forms `F`,
-`F'` of type `e` and `x ∈ G_∞(s)`, `⟨F, F'(· x)⟩ = (conj e(x) / e(1)) ⟨F, F'⟩`. -/
+/-- *The rank-one identity for the Petersson product*: for an idempotent kernel {lean}`e`, forms
+{lean}`F`, {lean}`F'` of type {lean}`e` and $`x \in G_{\infty}(s)`,
+$`\langle F, F'(\cdot\, x)\rangle = (\operatorname{conj}(e(x)) / e(1)) \langle F, F'\rangle`. -/
 theorem petersson_comp_mul_ofInfinite_right (he : IsIdempotentKernel e μ')
     {F F' : V.BoundedAutomorphicFunction} (hF : F ∈ V.formsOfType μ' e)
     (hF' : F' ∈ V.formsOfType μ' e) (x : infiniteAdelicUnitaryGroup E s) :
@@ -99,9 +109,10 @@ theorem petersson_comp_mul_ofInfinite_right (he : IsIdempotentKernel e μ')
   rw [hconv, hFe, petersson_smul_right] at h
   rw [← BoundedAutomorphicFunction.coe_translateInfinite, ← h]
 
-/-- **The rank-one identity for convolutions of forms**: for an idempotent kernel `e`, forms `F`,
-`F'` of type `e` and integrable `α`, `β` on `G_∞(s)`,
-`⟨R(α)F, R(β)F'⟩ = (∫∫ conj α(x) β(y) conj e(x⁻¹y) / e(1) dx dy) ⟨F, F'⟩`. -/
+/-- *The rank-one identity for convolutions of forms*: for an idempotent kernel {lean}`e`, forms
+{lean}`F`, {lean}`F'` of type {lean}`e` and integrable {lean}`α`, {lean}`β` on $`G_{\infty}(s)`,
+$`\langle R(\alpha)F, R(\beta)F'\rangle = \left(\iint \operatorname{conj}(\alpha(x)) \beta(y) \operatorname{conj}(e(x^{-1}y)) / e(1)\, dx\, dy\right) \langle F, F'\rangle`.
+-/
 theorem petersson_infiniteConv_infiniteConv (he : IsIdempotentKernel e μ')
     {F F' : V.BoundedAutomorphicFunction} (hF : F ∈ V.formsOfType μ' e)
     (hF' : F' ∈ V.formsOfType μ' e) {α β : infiniteAdelicUnitaryGroup E s → ℂ}

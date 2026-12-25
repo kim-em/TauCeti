@@ -11,48 +11,57 @@ public import TauCeti.LinearAlgebra.Complex.Conjugation
 public import TauCeti.NumberTheory.NumberField.CMField.Trace
 import TauCeti.LinearAlgebra.BilinearForm.BaseChange
 import TauCeti.LinearAlgebra.BilinearForm.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard quadratic line of a CM field
 
-Let `K` be a CM field with complex conjugation `x ↦ conj x` and maximal real subfield `K⁺`. The
-conjugate-linear self-maps `V₀ = K →ₗ⋆[K] K` of `K`, the maps `f_a (x) = a · conj x`, form a line
-over `K` (`TauCeti.StarLinearSelf.equivSelf`). With the rational quadratic form
-`Q₀(f_a) = Tr_{K⁺/ℚ}(a · conj a)` (`TauCeti.StarLinearSelf.normForm`), whose polar form is
-`[f_a, f_b]₀ = Tr_{K/ℚ}(a · conj b)` (`TauCeti.StarLinearSelf.traceForm`), it is the standard
-quadratic CM line of Andreatta, Goren, Howard and Madapusi Pera: a positive definite rational
-quadratic space, with the integral lattice `{f_a | a ∈ 𝓞 K}` on which `Q₀` and `[·, ·]₀` take
-integer values.
+Let $`K` be a CM field with complex conjugation $`x \mapsto \operatorname{conj}(x)` and maximal real
+subfield $`K^+`. The conjugate-linear self-maps $`V_0` of $`K`, the maps
+$`f_a(x) = a \cdot \operatorname{conj}(x)`, form a line over $`K`
+({name}`TauCeti.StarLinearSelf.equivSelf`). With the rational quadratic form
+$`Q_0(f_a) = \operatorname{Tr}_{K^+/\mathbb{Q}}(a \cdot \operatorname{conj}(a))`
+({name}`TauCeti.StarLinearSelf.normForm`), whose polar form is
+$`[f_a, f_b]_0 = \operatorname{Tr}_{K/\mathbb{Q}}(a \cdot \operatorname{conj}(b))`
+({name}`TauCeti.StarLinearSelf.traceForm`), it is the standard quadratic CM line of Andreatta,
+Goren, Howard and Madapusi Pera: a positive definite rational quadratic space, with the integral
+lattice $`\{f_a \mid a \in \mathcal{O} K\}` on which $`Q_0` and $`[\cdot, \cdot]_0` take integer
+values.
 
-Its Hodge line is metrized by the squared norm `‖z‖² = |[z, conj z]₀|`, where `[·, ·]₀` is extended
-complex-bilinearly to the complexification and `z ↦ conj z` is the complex conjugation fixing the
-real points. Since `Q₀` is positive definite, `[z, conj z]₀` is a positive real number for every
-`z ≠ 0`, so the absolute value is redundant and the squared norm is positive on every nonzero
-vector. We define this squared norm, `TauCeti.StarLinearSelf.hodgeNormSq`, on the whole
-complexification `ℂ ⊗[ℝ] (ℝ ⊗[ℚ] V₀)` of the real quadratic space `ℝ ⊗[ℚ] V₀`; it scales by `|λ|²`
-and is preserved by isomorphisms of CM fields.
+Its Hodge line is metrized by the squared norm $`\|z\|^2 = |[z, \operatorname{conj}(z)]_0|`, where
+$`[\cdot, \cdot]_0` is extended complex-bilinearly to the complexification and
+$`z \mapsto \operatorname{conj}(z)` is the complex conjugation fixing the real points. Since $`Q_0`
+is positive definite, $`[z, \operatorname{conj}(z)]_0` is a positive real number for every
+$`z \ne 0`, so the absolute value is redundant and the squared norm is positive on every nonzero
+vector. We define this squared norm, {forward}`TauCeti.StarLinearSelf.hodgeNormSq`, on the whole
+complexification $`\mathbb{C} \otimes_{\mathbb{R}} (\mathbb{R} \otimes_{\mathbb{Q}} V_0)` of the
+real quadratic space $`\mathbb{R} \otimes_{\mathbb{Q}} V_0`; it scales by $`|\lambda|^2` and is
+preserved by isomorphisms of CM fields.
 
 ## Main definitions
 
-* `TauCeti.StarLinearSelf.integralLattice K`: the lattice of maps `x ↦ a · conj x` with `a` an
-  algebraic integer.
-* `TauCeti.StarLinearSelf.hodgeNormSq K z`: the squared norm `|[z, conj z]₀|` on the
-  complexification.
+* {forward}`TauCeti.StarLinearSelf.integralLattice` of $`K`: the lattice of maps
+  $`x \mapsto a \cdot \operatorname{conj}(x)` with $`a` an algebraic integer.
+* {forward}`TauCeti.StarLinearSelf.hodgeNormSq` of $`K` and $`z`: the squared norm
+  $`|[z, \operatorname{conj}(z)]_0|` on the complexification.
 
 ## Main results
 
-* `TauCeti.StarLinearSelf.normForm_apply_eq_trace_maximalRealSubfield`:
-  `Q₀(f) = Tr_{K⁺/ℚ}(f(1) · conj (f(1)))`.
-* `TauCeti.StarLinearSelf.normForm_posDef`: `Q₀` is positive definite.
-* `TauCeti.StarLinearSelf.exists_intCast_traceForm` and
-  `TauCeti.StarLinearSelf.exists_intCast_normForm`: `[·, ·]₀` and `Q₀` are integral on the
-  integral lattice.
-* `TauCeti.StarLinearSelf.baseChange_tmulConj_pos` and
-  `TauCeti.StarLinearSelf.ofReal_hodgeNormSq`: `[z, conj z]₀` is a positive real number for `z ≠ 0`,
-  equal to `‖z‖²`.
-* `TauCeti.StarLinearSelf.hodgeNormSq_pos`, `TauCeti.StarLinearSelf.hodgeNormSq_smul` and
-  `TauCeti.StarLinearSelf.hodgeNormSq_congr`: positivity, scaling by `|λ|²` and invariance under
-  isomorphisms of CM fields.
+* {forward}`TauCeti.StarLinearSelf.normForm_apply_eq_trace_maximalRealSubfield`:
+  $`Q_0(f) = \operatorname{Tr}_{K^+/\mathbb{Q}}(f(1) \cdot \operatorname{conj}(f(1)))`.
+* {forward}`TauCeti.StarLinearSelf.normForm_posDef`: $`Q_0` is positive definite.
+* {forward}`TauCeti.StarLinearSelf.exists_intCast_traceForm` and
+  {forward}`TauCeti.StarLinearSelf.exists_intCast_normForm`: $`[\cdot, \cdot]_0` and $`Q_0` are
+  integral on the integral lattice.
+* {forward}`TauCeti.StarLinearSelf.baseChange_tmulConj_pos` and
+  {forward}`TauCeti.StarLinearSelf.ofReal_hodgeNormSq`: $`[z, \operatorname{conj}(z)]_0` is a
+  positive real number for $`z \ne 0`, equal to $`\|z\|^2`.
+* {forward}`TauCeti.StarLinearSelf.hodgeNormSq_pos`,
+  {forward}`TauCeti.StarLinearSelf.hodgeNormSq_smul` and
+  {forward}`TauCeti.StarLinearSelf.hodgeNormSq_congr`: positivity, scaling by $`|\lambda|^2` and
+  invariance under isomorphisms of CM fields.
 
 ## References
 
@@ -78,8 +87,10 @@ local notation3 "K⁺" => maximalRealSubfield K
 
 variable {K}
 
-/-- **The norm form of the standard CM line** is `Q₀(f) = Tr_{K⁺/ℚ}(f(1) · conj (f(1)))`, the
-trace from the maximal real subfield; in particular `Q₀(f_a) = Tr_{K⁺/ℚ}(a · conj a)`. -/
+/-- *The norm form of the standard CM line* is
+$`Q_0(f) = \operatorname{Tr}_{K^+/\mathbb{Q}}(f(1) \cdot \operatorname{conj}(f(1)))`, the trace from
+the maximal real subfield; in particular
+$`Q_0(f_a) = \operatorname{Tr}_{K^+/\mathbb{Q}}(a \cdot \operatorname{conj}(a))`. -/
 theorem normForm_apply_eq_trace_maximalRealSubfield (f : K →ₗ⋆[K] K) :
     normForm K f =
       Algebra.trace ℚ K⁺ ⟨f 1 * star (f 1), mul_star_mem_maximalRealSubfield (f 1)⟩ := by
@@ -91,7 +102,7 @@ theorem traceForm_self_pos {f : K →ₗ⋆[K] K} (hf : f ≠ 0) : 0 < traceForm
   rw [traceForm_apply]
   exact trace_mul_star_pos fun h ↦ hf (LinearMap.ext_ring (by simpa using h))
 
-/-- **The norm form of the standard CM line is positive definite.** -/
+/-- *The norm form of the standard CM line is positive definite.* -/
 theorem normForm_posDef : (normForm K).PosDef := fun f hf ↦ by
   rw [normForm_apply, ← traceForm_apply]
   exact half_pos (traceForm_self_pos hf)
@@ -99,8 +110,9 @@ theorem normForm_posDef : (normForm K).PosDef := fun f hf ↦ by
 /-! ### The integral lattice -/
 
 variable (K) in
-/-- **The integral lattice** of the standard CM line: the maps `x ↦ a · conj x` with `a` an
-algebraic integer, that is `f(1) ∈ 𝓞 K`. -/
+/-- *The integral lattice* of the standard CM line: the maps
+$`x \mapsto a \cdot \operatorname{conj}(x)` with $`a` an algebraic integer, that is
+$`f(1) \in \mathcal{O} K`. -/
 def integralLattice : Submodule ℤ (K →ₗ⋆[K] K) :=
   (integralClosure ℤ K).toSubmodule.comap ((equivSelf K).toLinearMap.restrictScalars ℤ)
 
@@ -125,15 +137,18 @@ theorem exists_intCast_normForm {f : K →ₗ⋆[K] K} (hf : f ∈ integralLatti
 /-! ### The positive metric on the complexification -/
 
 variable (K) in
-/-- **The squared Hodge norm** `‖z‖² = |[z, conj z]₀|` on the complexification of the real quadratic
-space `ℝ ⊗[ℚ] V₀`, where `[·, ·]₀` is the trace form extended complex-bilinearly and `z ↦ conj z` is
-complex conjugation of the scalars. The absolute value is redundant: `[z, conj z]₀` is a positive
-real number for `z ≠ 0` (`TauCeti.StarLinearSelf.baseChange_tmulConj_pos`), so it equals the
-squared Hodge norm (`TauCeti.StarLinearSelf.ofReal_hodgeNormSq`). -/
+/-- *The squared Hodge norm* $`\|z\|^2 = |[z, \operatorname{conj}(z)]_0|` on the complexification of
+the real quadratic space $`\mathbb{R} \otimes_{\mathbb{Q}} V_0`, where $`[\cdot, \cdot]_0` is the
+trace form extended complex-bilinearly and $`z \mapsto \operatorname{conj}(z)` is complex
+conjugation of the scalars. The absolute value is redundant: $`[z, \operatorname{conj}(z)]_0` is a
+positive real number for $`z \ne 0` ({forward}`TauCeti.StarLinearSelf.baseChange_tmulConj_pos`), so
+it equals the squared Hodge norm ({forward}`TauCeti.StarLinearSelf.ofReal_hodgeNormSq`). -/
 def hodgeNormSq (z : ℂ ⊗[ℝ] (ℝ ⊗[ℚ] (K →ₗ⋆[K] K))) : ℝ :=
   ‖BilinForm.baseChange ℂ (BilinForm.baseChange ℝ (traceForm K)) z (tmulConj _ z)‖
 
-/-- **`[z, conj z]₀` is a positive real number** for every nonzero `z` in the complexification. -/
+/-- *$`[z, \operatorname{conj}(z)]_0` is a positive real number* for every nonzero {lean}`z` in the
+complexification.
+-/
 theorem baseChange_tmulConj_pos {z : ℂ ⊗[ℝ] (ℝ ⊗[ℚ] (K →ₗ⋆[K] K))} (hz : z ≠ 0) :
     0 < BilinForm.baseChange ℂ (BilinForm.baseChange ℝ (traceForm K)) z (tmulConj _ z) := by
   have hsymm : (BilinForm.baseChange ℝ (traceForm K)).IsSymm :=
@@ -146,7 +161,7 @@ theorem baseChange_tmulConj_pos {z : ℂ ⊗[ℝ] (ℝ ⊗[ℚ] (K →ₗ⋆[K] 
   rw [← BilinForm.sesqComplexification_tmulConj_left]
   exact BilinForm.sesqComplexification_self_pos hsymm hpos hz'
 
-/-- The squared Hodge norm is the bilinear value `[z, conj z]₀` itself. -/
+/-- The squared Hodge norm is the bilinear value $`[z, \operatorname{conj}(z)]_0` itself. -/
 theorem ofReal_hodgeNormSq (z : ℂ ⊗[ℝ] (ℝ ⊗[ℚ] (K →ₗ⋆[K] K))) :
     (hodgeNormSq K z : ℂ) =
       BilinForm.baseChange ℂ (BilinForm.baseChange ℝ (traceForm K)) z (tmulConj _ z) := by
@@ -154,7 +169,7 @@ theorem ofReal_hodgeNormSq (z : ℂ ⊗[ℝ] (ℝ ⊗[ℚ] (K →ₗ⋆[K] K))) 
   · simp [hodgeNormSq]
   · exact (Complex.eq_coe_norm_of_nonneg (baseChange_tmulConj_pos hz).le).symm
 
-/-- **The squared Hodge norm is positive** on every nonzero vector. -/
+/-- *The squared Hodge norm is positive* on every nonzero vector. -/
 theorem hodgeNormSq_pos {z : ℂ ⊗[ℝ] (ℝ ⊗[ℚ] (K →ₗ⋆[K] K))} (hz : z ≠ 0) :
     0 < hodgeNormSq K z :=
   norm_pos_iff.mpr (baseChange_tmulConj_pos hz).ne'
@@ -163,15 +178,15 @@ theorem hodgeNormSq_pos {z : ℂ ⊗[ℝ] (ℝ ⊗[ℚ] (K →ₗ⋆[K] K))} (hz
 theorem hodgeNormSq_zero : hodgeNormSq K 0 = 0 := by
   simp [hodgeNormSq]
 
-/-- **The squared Hodge norm scales by `|λ|²`.** -/
+/-- *The squared Hodge norm scales by $`|\lambda|^2`.* -/
 theorem hodgeNormSq_smul (c : ℂ) (z : ℂ ⊗[ℝ] (ℝ ⊗[ℚ] (K →ₗ⋆[K] K))) :
     hodgeNormSq K (c • z) = ‖c‖ ^ 2 * hodgeNormSq K z := by
   simp only [hodgeNormSq, LinearMap.map_smulₛₗ, LinearMap.smul_apply, RingHom.id_apply,
     smul_eq_mul, norm_mul, Complex.norm_conj]
   ring
 
-/-- **An isomorphism of CM fields preserves the squared Hodge norm**, for the complexification of
-the transport `f ↦ e ∘ f ∘ e⁻¹`. -/
+/-- *An isomorphism of CM fields preserves the squared Hodge norm*, for the complexification of
+the transport $`f \mapsto e \circ f \circ e^{-1}`. -/
 theorem hodgeNormSq_congr {K' : Type*} [Field K'] [NumberField K'] [IsCMField K']
     (e : K ≃⋆+* K') (z : ℂ ⊗[ℝ] (ℝ ⊗[ℚ] (K →ₗ⋆[K] K))) :
     hodgeNormSq K' ((((congr e).toLinearMap.baseChange ℝ).baseChange ℂ) z) = hodgeNormSq K z := by

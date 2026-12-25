@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicMod
 public import TauCeti.RepresentationTheory.Coinduced.Integral.Level
 import TauCeti.LinearAlgebra.Basis.RangeSpan
 
+set_option doc.verso true
+
 /-!
 # Local integrality of algebraic modular forms of character level
 
@@ -18,11 +20,16 @@ transported value lie in the valuation ring of the chosen embedding. For a chara
 one can reduce this test to double coset representatives once the combined level and character
 action has integral matrix entries. No freeness condition on the level is needed.
 
-The pointwise condition is the bound on `New.weylGauge` in
-`New.LevelPlaces.LevelForm.integralForms` from `Lib/Adelic/AutomorphicForms/PAdicGauge.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`). The representative test
-reduces that condition for an individual lift in the target-lattice application
-`New.Data.mem_integralVectors_targetLattice` (`New/Reduction/IntegralTargetForms.lean`).
+The pointwise condition is the bound on the source's Weyl gauge in the source's set of integral
+level forms from [Lib/Adelic/AutomorphicForms/PAdicGauge.lean][PAdicGauge] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1]). The
+representative test reduces that condition for an individual lift in the target-lattice application
+the source's lemma on membership of integral vectors in the target lattice
+([New/Reduction/IntegralTargetForms.lean][IntegralTargetForms]).
+
+[PAdicGauge]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[IntegralTargetForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/IntegralTargetForms.lean
 -/
 
 public section
@@ -32,9 +39,9 @@ open Matrix NumberField Representation
 namespace TauCeti.FramedHermitianSpace
 
 /-- Let the local coefficient action restrict to the inducing action at the rational points.
-If the character times the inverse conjugated level action has integral coefficients in `b`,
-a form is integral at the shifted base point `a` exactly when the transported values at the
-class representatives have integral coordinates in `b`. -/
+If the character times the inverse conjugated level action has integral coefficients in {lean}`b`,
+a form is integral at the shifted base point {lean}`a` exactly when the transported values at the
+class representatives have integral coordinates in {lean}`b`. -/
 theorem mem_coindIntegralAt_iff_forall_norm_repr_le_one
     {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintype ι]
     [DecidableEq ι] {s : ι → ℤˣ} (V : FramedHermitianSpace E s)

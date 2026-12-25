@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ResidueLevel.Basic
 public import TauCeti.RepresentationTheory.HeckeAlgebra.AwayFromLevel
 import TauCeti.RepresentationTheory.HeckeAlgebra.TranslateSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke realization of off-level series on unitary groups
@@ -18,9 +21,13 @@ level, so finite relative index follows from compactness and openness of the int
 A convergent series of off-level translate coefficients on the residue-level spaces is then
 realized by one Hecke element when the scaled joint spherical action has finite-dimensional range.
 
-This is the realization used in `New.Data.exists_hecke_eq_rallisOperator` in
-`New/Spanning/Multiplicities/EqualMultiplicities` of [grh-lean](https://github.com/lsernau/grh-lean)
-(revision `72fead1`), using the existing adelic `cut` homomorphism.
+This is the realization used in the source's lemma identifying a Hecke operator with a Rallis
+operator in the file
+[New/Spanning/Multiplicities/EqualMultiplicities](https://github.com/lsernau/grh-lean/blob/72fead1/New/Spanning/Multiplicities/EqualMultiplicities.lean)
+of [grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1]), using the
+existing adelic {forward_lean (ns := TauCeti.finiteAdelicUnitaryGroup)}`cut` homomorphism.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

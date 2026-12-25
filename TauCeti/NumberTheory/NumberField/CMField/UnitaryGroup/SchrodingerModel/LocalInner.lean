@@ -15,41 +15,52 @@ import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.ProjectPlaces
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Vacuum.Projection
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.SchwartzBruhat.GeneralLinearGroup
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local inner products in the Schrödinger model
 
-Let `E` be a CM field with Weil data `W`, let `S` be a set of finite places disjoint from its
-conjugate, `e_{S ∪ conj S} z` the part of `z ∈ 𝔸_fⁿ` above `S ∪ conj S`, `B_S` the box of the
-vectors integral at every place of `S`, and `ρ(y)` the Schrödinger operators above `S`
-(`TauCeti.WeilData.schrodingerAct`). This file computes the local inner products
-`⟨Ψ, Ψ'⟩_S` (`IsDedekindDomain.FiniteAdeleRing.localInner`, for the Haar measure giving `Ôⁿ`
-mass one) of Schrödinger translates of the box indicator `1_{B_S}`.
+Let $`E` be a CM field with Weil data $`W`, let $`S` be a set of finite places disjoint from its
+conjugate, $`e_{S \cup \operatorname{conj}(S)} z` the part of $`z \in \mathbb{A}_f^n` above
+$`S \cup \operatorname{conj}(S)`, $`B_S` the box of the vectors integral at every place of $`S`, and
+$`\rho(y)` the Schrödinger operators above $`S` ({name}`TauCeti.WeilData.schrodingerAct`). This file
+computes the local inner products $`\langle\Psi, \Psi'\rangle_S`
+({name}`IsDedekindDomain.FiniteAdeleRing.localInner`, for the Haar measure giving $`\hat{O}^n` mass
+one) of Schrödinger translates of the box indicator $`1_{B_S}`.
 
 ## Main results
 
-* `TauCeti.WeilData.localInner_schrodingerAct_schrodingerAct`: the operators `ρ(y)` preserve the
-  local inner product of functions depending only on their part above `S`.
-* `TauCeti.WeilData.localInner_indicator_schrodingerAct_indicator`: `⟨1_{B_S}, ρ(z) 1_{B_S}⟩_S`
-  is `conj semi(e_{S ∪ conj S} z)` if `z` is integral at every place of `S ∪ conj S`, and `0`
-  otherwise.
-* `TauCeti.WeilData.localInner_indicator_integralBox_comp_smul`: for `g ∈ GL_n(𝔸_f)`,
-  `⟨1_{B_S}, 1_{B_S} ∘ g⟩_S = |Δ_f(g_S)|⁻²`, with `g_S` equal to `g` at the places of `S` and to
-  `1` elsewhere and `Δ_f` the finite multiplier (`TauCeti.WeilData.finMultiplier`).
+* {forward}`TauCeti.WeilData.localInner_schrodingerAct_schrodingerAct`: the operators $`\rho(y)`
+  preserve the local inner product of functions depending only on their part above $`S`.
+* {forward}`TauCeti.WeilData.localInner_indicator_schrodingerAct_indicator`:
+  $`\langle1_{B_S}, \rho(z) 1_{B_S}\rangle_S` is
+  $`\overline{\operatorname{semi}(e_{S \cup \operatorname{conj}(S)} z)}` if $`z` is integral at
+  every place of $`S \cup \operatorname{conj}(S)`, and $`0` otherwise.
+* {forward}`TauCeti.WeilData.localInner_indicator_integralBox_comp_smul`: for
+  $`g \in \operatorname{GL}_n(\mathbb{A}_f)`,
+  $`\langle 1_{B_S}, 1_{B_S} \circ g\rangle_S = |\Delta_f(g_S)|^{-2}`, with $`g_S` equal to $`g` at
+  the places of $`S` and to $`1` elsewhere and $`\Delta_f` the finite multiplier
+  ({name}`TauCeti.WeilData.finMultiplier`).
 
 ## Attribution
 
-These local inner products enter the inner product formula of `New.Space.dataInner_schrodingerOp`
-in `src/Lib/Weil/MixedModel/NamedData.lean`, and
-`TauCeti.WeilData.localInner_indicator_integralBox_comp_smul` is ported from
-`New.Space.localInner_boxIndicator_mulVec` in the same file, of the community Riemann Hypothesis
-repository
-(https://github.com/leanprover-community/riemann-hypothesis, revision `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+These local inner products enter the inner product formula of the source's inner product formula for
+named data in [src/Lib/Weil/MixedModel/NamedData.lean][NamedData], and
+{forward}`TauCeti.WeilData.localInner_indicator_integralBox_comp_smul` is ported from the source's
+lemma on the local inner product of the box indicator with its matrix transform in the same file, of
+the community Riemann Hypothesis repository
+(https://github.com/leanprover-community/riemann-hypothesis, revision
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
+
+[NamedData]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/NamedData.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -65,8 +76,8 @@ namespace TauCeti.WeilData
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W : WeilData Φ)
   {n : Type*} [Fintype n] {S : Set (HeightOneSpectrum (𝓞 E))}
 
-/-- The Schrödinger operators above `S` preserve the local inner product of two functions that
-depend only on their part above `S`. -/
+/-- The Schrödinger operators above {lean}`S` preserve the local inner product of two functions that
+depend only on their part above {lean}`S`. -/
 theorem localInner_schrodingerAct_schrodingerAct {Ψ Ψ' : (n → 𝔸ᶠ[E]) → ℂ}
     (hΨ : ∀ x, Ψ (projectPlaces S x) = Ψ x) (hΨ' : ∀ x, Ψ' (projectPlaces S x) = Ψ' x)
     (y : n → 𝔸ᶠ[E]) :
@@ -90,9 +101,11 @@ theorem localInner_schrodingerAct_schrodingerAct {Ψ Ψ' : (n → 𝔸ᶠ[E]) �
     (projectPlaces_mem_integralBox_compl S y)
 
 open scoped Classical in
-/-- Let `S` be disjoint from its conjugate and `z` integral at every place of `S`. On the vectors
-`x` integral outside `S`, the product `conj 1_{B_S}(x) · (ρ(z) 1_{B_S})(x)` is
-`ψ₀(½ e_S z* z) ψ₀((conj e_S z)* e_{S ∪ conj S} x)` if `x ∈ Ôⁿ`, and `0` otherwise. -/
+/-- Let {lean}`S` be disjoint from its conjugate and {lean}`z` integral at every place of {lean}`S`.
+On the vectors {lean}`x` integral outside {lean}`S`, the product
+$`\overline{1_{B_S}(x)} \cdot (\rho(z) 1_{B_S})(x)` is
+$`\psi_0(\tfrac{1}{2} e_S z^* z)\, \psi_0((\overline{e_S z})^* e_{S \cup \operatorname{conj}(S)} x)`
+if $`x \in \hat{O}^n`, and $`0` otherwise. -/
 private theorem conj_indicator_mul_schrodingerAct_indicator_of_mem
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0) {z x : n → 𝔸ᶠ[E]}
     (hz : z ∈ integralBox S) (hx : x ∈ integralBox Sᶜ) :
@@ -122,9 +135,9 @@ private theorem conj_indicator_mul_schrodingerAct_indicator_of_mem
     hx, and_true, hphase, AddChar.map_add_eq_mul, Circle.coe_mul]
   split_ifs <;> simp
 
-/-- Let `S` be disjoint from its conjugate. If `z` is not integral at every place of
-`S ∪ conj S`, the box indicator `1_{B_S}` and its Schrödinger translate `ρ(z) 1_{B_S}` are
-orthogonal for the local inner product. -/
+/-- Let {lean}`S` be disjoint from its conjugate. If {lean}`z` is not integral at every place of
+$`S \cup \operatorname{conj}(S)`, the box indicator $`1_{B_S}` and its Schrödinger translate
+$`\rho(z) 1_{B_S}` are orthogonal for the local inner product. -/
 theorem localInner_indicator_schrodingerAct_indicator_of_notMem
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0) {z : n → 𝔸ᶠ[E]}
     (hz : z ∉ integralBox (S ∪ conjPlace ⁻¹' S)) :
@@ -174,10 +187,10 @@ theorem localInner_indicator_schrodingerAct_indicator_of_notMem
     all_goals simp
 
 open scoped Classical in
-/-- **The pairing of the box with a translate.** Let `S` be disjoint from its conjugate. The local
-inner product of the box indicator `1_{B_S}` with its Schrödinger translate `ρ(z) 1_{B_S}` is
-`conj semi(e_{S ∪ conj S} z)` if `z` is integral at every place of `S ∪ conj S`, and `0`
-otherwise. -/
+/-- *The pairing of the box with a translate.* Let {lean}`S` be disjoint from its conjugate. The
+local inner product of the box indicator $`1_{B_S}` with its Schrödinger translate
+$`\rho(z) 1_{B_S}` is $`\overline{\operatorname{semi}(e_{S \cup \operatorname{conj}(S)} z)}` if
+{lean}`z` is integral at every place of $`S \cup \operatorname{conj}(S)`, and $`0` otherwise. -/
 theorem localInner_indicator_schrodingerAct_indicator
     (hc : indicatorOne (K := E) S * star (indicatorOne (K := E) S) = 0) (z : n → 𝔸ᶠ[E]) :
     localInner S (finiteVectorMeasure (𝓞 E) E n)
@@ -207,9 +220,9 @@ theorem localInner_indicator_schrodingerAct_indicator
     rw [hρ, localInner_smul_right, projectPlaces_union_preimage_conjPlace_of_mul_star_eq_zero hc]
     simp [e, B, measureReal_piIntegralAdeles]
 
-/-- **The box against its transform.** For `g ∈ GL_n(𝔸_f)`, the local inner product above `S` of
-the indicator of the box `B_S` with `x ↦ 1_{B_S}(g x)` is `|Δ_f(g_S)|⁻²`, where `g_S` is `g` at
-the places of `S` and `1` elsewhere. -/
+/-- *The box against its transform.* For $`g \in \operatorname{GL}_n(\mathbb{A}_f)`, the local inner
+product above {lean}`S` of the indicator of the box $`B_S` with $`x \mapsto 1_{B_S}(g x)` is
+$`|\Delta_f(g_S)|^{-2}`, where $`g_S` is {lean}`g` at the places of {lean}`S` and $`1` elsewhere. -/
 theorem localInner_indicator_integralBox_comp_smul [DecidableEq n] (g : GL n 𝔸ᶠ[E]) :
     localInner S (finiteVectorMeasure (𝓞 E) E n)
         ((integralBox (K := E) (ι := n) S : Set (n → 𝔸ᶠ[E])).indicator fun _ ↦ 1)

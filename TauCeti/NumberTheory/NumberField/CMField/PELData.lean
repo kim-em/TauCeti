@@ -148,8 +148,8 @@ divisible by $`r^i \#T` carries PEL data, and the prime factors of $`r^i \#T` di
   that builds the data from $`\xi`, with its steps the source's Lagrangian lemma for the pairing of
   $`\xi`, the source's lemma that the pairing of $`\xi` is trivial on vanishing torsion classes, the
   source's dual of the integral vectors and
-  [map\_dualOfIntegral\_le\_torsionBySet][PELDataExistence-306]; the order of $`T` is controlled here
-  by the norm of $`\kappa` rather than by its residue modulo an integer $`s`.
+  [map\_dualOfIntegral\_le\_torsionBySet][PELDataExistence-306]; the order of $`T` is controlled
+  here by the norm of $`\kappa` rather than by its residue modulo an integer $`s`.
 
 [PELThetaTori]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/PELThetaTori.lean
 [PELDataExistence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/IntegralModel/PELDataExistence.lean

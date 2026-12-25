@@ -7,39 +7,49 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AutomorphicFunction.FormOfType
 
+set_option doc.verso true
+
 /-!
 # Right convolution over the real points of bounded automorphic functions
 
-Let `V` be a hermitian space with an adelic frame of signs `s` over a CM field `E`, with adelic
-unitary group `G(s) = G_∞(s) × G_f`, and let `k` be integrable on `G_∞(s)` for a measure `μ`.
-Right convolution over the real points `R(k)F(g) = ∫ k(z) F(g (z, 1)) dμ(z)`
-(`TauCeti.adelicUnitaryGroup.infiniteConv`) maps bounded automorphic functions to bounded
-automorphic functions, with `‖R(k)F‖ ≤ ‖k‖₁ ‖F‖`. Since `R(k)` commutes with left translations
-and with right translation by `G_f`, it is equivariant for the action of `G_f` and preserves the
-level. The forms of type `k` are its fixed points.
+Let $`V` be a hermitian space with an adelic frame of signs $`s` over a CM field $`E`, with
+adelic unitary group $`G(s) = G_\infty(s) \times G_f`, and let $`k` be integrable on
+$`G_\infty(s)` for a measure $`\mu`. Right convolution over the real points
+$`R(k)F(g) = \int k(z) F(g\,(z, 1))\,d\mu(z)` ({name}`TauCeti.adelicUnitaryGroup.infiniteConv`)
+maps bounded automorphic functions to bounded automorphic functions, with
+$`\|R(k)F\| \le \|k\|_1 \|F\|`. Since $`R(k)` commutes with left translations and with right
+translation by $`G_f`, it is equivariant for the action of $`G_f` and preserves the level. The
+forms of type $`k` are its fixed points.
 
 ## Main definitions
 
-* `TauCeti.FramedHermitianSpace.boundedAutomorphicInfiniteConv V hk`: the bounded operator `R(k)`
-  on bounded automorphic functions, for integrable `k`.
+* {forward}`TauCeti.FramedHermitianSpace.boundedAutomorphicInfiniteConv` (applied to $`V` and a
+  proof that $`k` is integrable): the bounded operator $`R(k)` on bounded automorphic
+  functions, for integrable $`k`.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.norm_boundedAutomorphicInfiniteConv_le`: `‖R(k)‖ ≤ ‖k‖₁`.
-* `TauCeti.FramedHermitianSpace.boundedAutomorphicInfiniteConv_boundedAutomorphicRepresentation`:
-  `R(k)` commutes with right translation by `G_f`, and so preserves the level
-  (`boundedAutomorphicInfiniteConv_mem_boundedAutomorphicFunctionsOfLevel`).
-* `TauCeti.FramedHermitianSpace.mem_formsOfType_iff_boundedAutomorphicInfiniteConv_eq`: the forms
-  of type `k` are the fixed points of `R(k)`.
+* {forward}`TauCeti.FramedHermitianSpace.norm_boundedAutomorphicInfiniteConv_le`:
+  $`\|R(k)\| \le \|k\|_1`.
+* {forward}`TauCeti.FramedHermitianSpace.boundedAutomorphicInfiniteConv_boundedAutomorphicRepresentation`:
+  $`R(k)` commutes with right translation by $`G_f`, and so preserves the level
+  ({forward}`TauCeti.FramedHermitianSpace.boundedAutomorphicInfiniteConv_mem_boundedAutomorphicFunctionsOfLevel`).
+* {forward}`TauCeti.FramedHermitianSpace.mem_formsOfType_iff_boundedAutomorphicInfiniteConv_eq`:
+  the forms of type $`k` are the fixed points of $`R(k)`.
 
 ## Provenance
 
 Adapted from TauCetiProject/TauCeti#48700 (sqrt-of-2); built on
-`TauCeti.adelicUnitaryGroup.infiniteConv`. The results are the case of bounded continuous `F` of
-`New.continuous_realConv` and `New.Space.isAutomorphic_realConv` in
-`src/Lib/Adelic/AutomorphicForms/RealConvolution.lean` of
-[grh-lean at `72fead1`](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh)
+{name}`TauCeti.adelicUnitaryGroup.infiniteConv`. The results are the case of bounded continuous
+$`F` of [`New.continuous_realConv`][RealConvolution-338] and
+[`New.Space.isAutomorphic_realConv`][RealConvolution-354] in the file
+[RealConvolution.lean][RealConvolution] of
+[grh-lean at commit 72fead1](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh)
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[RealConvolution]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/RealConvolution.lean
+[RealConvolution-338]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/RealConvolution.lean#L338
+[RealConvolution-354]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/RealConvolution.lean#L354
 -/
 
 public section
@@ -62,7 +72,7 @@ open adelicUnitaryGroup
 
 variable (V : FramedHermitianSpace E s)
 
-/-- The bounded automorphic function `R(k)F`, for integrable `k`. -/
+/-- The bounded automorphic function $`R(k)F`, for integrable {lean}`k`. -/
 private def boundedAutomorphicInfiniteConvAux (hk : Integrable k μ)
     (F : V.BoundedAutomorphicFunction) : V.BoundedAutomorphicFunction :=
   ⟨ofNormedAddCommGroup _ (continuous_infiniteConv hk F.val) _ (norm_infiniteConv_le hk F.val),
@@ -74,7 +84,7 @@ private def boundedAutomorphicInfiniteConvAux (hk : Integrable k μ)
         obtain ⟨K, hK⟩ := F.exists_openSubgroup
         exact ⟨K, by simpa using infiniteConv_mul_ofFinite_eq_of_forall (μ := μ) (k := k) hK⟩⟩⟩
 
-/-- `R(k)` as a linear map on bounded automorphic functions. -/
+/-- $`R(k)` as a linear map on bounded automorphic functions. -/
 private def boundedAutomorphicInfiniteConvₗ (hk : Integrable k μ) :
     V.BoundedAutomorphicFunction →ₗ[ℂ] V.BoundedAutomorphicFunction where
   toFun := V.boundedAutomorphicInfiniteConvAux hk
@@ -83,8 +93,9 @@ private def boundedAutomorphicInfiniteConvₗ (hk : Integrable k μ) :
   map_smul' c F := BoundedAutomorphicFunction.ext fun g ↦
     congrFun (infiniteConv_smul c F.val) g
 
-/-- **Right convolution over the real points** `R(k)F(g) = ∫ k(z) F(g (z, 1)) dμ(z)` as a bounded
-operator on bounded automorphic functions, for integrable `k`, of norm at most `‖k‖₁`. -/
+/-- *Right convolution over the real points* $`R(k)F(g) = \int k(z) F(g (z, 1)) \, d\mu(z)` as a
+bounded operator on bounded automorphic functions, for integrable {lean}`k`, of norm at most
+$`\|k\|_1`. -/
 def boundedAutomorphicInfiniteConv (hk : Integrable k μ) :
     V.BoundedAutomorphicFunction →L[ℂ] V.BoundedAutomorphicFunction :=
   (V.boundedAutomorphicInfiniteConvₗ hk).mkContinuous (∫ z, ‖k z‖ ∂μ) fun F ↦
@@ -94,19 +105,19 @@ def boundedAutomorphicInfiniteConv (hk : Integrable k μ) :
 
 variable {V}
 
-/-- `R(k)F` is the integral `∫ k(z) F(g (z, 1)) dμ(z)`. -/
+/-- $`R(k)F` is the integral $`\int k(z) F(g (z, 1)) \, d\mu(z)`. -/
 @[simp]
 theorem boundedAutomorphicInfiniteConv_apply (hk : Integrable k μ)
     (F : V.BoundedAutomorphicFunction) (g : adelicUnitaryGroup E s) :
     V.boundedAutomorphicInfiniteConv hk F g = infiniteConv μ k F g :=
   (rfl)
 
-/-- `‖R(k)‖ ≤ ‖k‖₁`. -/
+/-- $`\|R(k)\| \le \|k\|_1`. -/
 theorem norm_boundedAutomorphicInfiniteConv_le (hk : Integrable k μ) :
     ‖V.boundedAutomorphicInfiniteConv hk‖ ≤ ∫ z, ‖k z‖ ∂μ :=
   LinearMap.mkContinuous_norm_le _ (integral_nonneg fun _ ↦ norm_nonneg _) _
 
-/-- **`R(k)` commutes with right translation by `G_f`.** -/
+/-- *$`R(k)` commutes with right translation by $`G_f`.* -/
 theorem boundedAutomorphicInfiniteConv_boundedAutomorphicRepresentation (hk : Integrable k μ)
     (a : finiteAdelicUnitaryGroup E ι) (F : V.BoundedAutomorphicFunction) :
     V.boundedAutomorphicInfiniteConv hk (V.boundedAutomorphicRepresentation a F) =
@@ -117,7 +128,7 @@ theorem boundedAutomorphicInfiniteConv_boundedAutomorphicRepresentation (hk : In
     exact congrArg (infiniteConv μ k · g)
       (funext fun x ↦ boundedAutomorphicRepresentation_apply a F x)
 
-/-- **`R(k)` preserves the level**: if `F` has level `K`, so does `R(k)F`. -/
+/-- *$`R(k)` preserves the level*: if {lean}`F` has level {lean}`K`, so does $`R(k)F`. -/
 theorem boundedAutomorphicInfiniteConv_mem_boundedAutomorphicFunctionsOfLevel
     (hk : Integrable k μ) {K : Subgroup (finiteAdelicUnitaryGroup E ι)}
     {F : V.BoundedAutomorphicFunction} (hF : F ∈ V.boundedAutomorphicFunctionsOfLevel K) :
@@ -125,7 +136,7 @@ theorem boundedAutomorphicInfiniteConv_mem_boundedAutomorphicFunctionsOfLevel
   rw [mem_boundedAutomorphicFunctionsOfLevel_iff] at hF ⊢
   simpa using infiniteConv_mul_ofFinite_eq_of_forall (μ := μ) (k := k) (K := K) hF
 
-/-- **The forms of type `k` are the fixed points of `R(k)`.** -/
+/-- *The forms of type {lean}`k` are the fixed points of $`R(k)`.* -/
 theorem mem_formsOfType_iff_boundedAutomorphicInfiniteConv_eq (hk : Integrable k μ)
     (F : V.BoundedAutomorphicFunction) :
     F ∈ V.formsOfType μ k ↔ V.boundedAutomorphicInfiniteConv hk F = F := by

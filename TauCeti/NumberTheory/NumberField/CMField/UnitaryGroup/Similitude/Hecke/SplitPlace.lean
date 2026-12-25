@@ -9,51 +9,70 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.ResidueKe
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Similitude
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.Basic
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitHecke.PrincipalLevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hecke operators of `GL_n(E_w)` on the vectors fixed by a principal level of similitudes
+# Hecke operators of $`\operatorname{GL}_n(E_w)` on the vectors fixed by a principal level of
+similitudes
 
-Let `E` be a CM field, `𝔸_f` its finite adeles, `G_f = U(1_n)(𝔸_f)` the finite adelic unitary
-group, `GU ⊆ GL_n(𝔸_f)` the unitary similitudes with rational multipliers and
-`K(𝔑) = GU ∩ {g ∈ GL_n(Ô) : g ≡ 1 mod 𝔑Ô}` the principal level of an ideal `𝔑` of `𝓞 E`
-(`TauCeti.similitudePrincipalLevel`). Let `w` be a split finite place of `E`, `conj w ≠ w`, and
-`j_w : GL_n(E_w) → G_f` (`TauCeti.finiteAdelicUnitaryGroup.dualOfSplitPlace`) the homomorphism
-with component `(hᵀ)⁻¹` at `w`, the conjugate of `h` at `conj w` and `1` elsewhere; it is
-`j_w(h) = ι_w((hᵀ)⁻¹)` for the embedding `ι_w` (`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace`)
-with component `g` at `w`.
+Let $`E` be a CM field, $`\mathbb{A}_f` its finite adeles, $`G_f = U(1_n)(\mathbb{A}_f)` the finite
+adelic unitary group, $`GU \subseteq \operatorname{GL}_n(\mathbb{A}_f)` the unitary similitudes with
+rational multipliers and
+$`K(\mathfrak{N}) = GU \cap \{g \in \operatorname{GL}_n(\hat{\mathcal{O}}) : g \equiv 1 \bmod \mathfrak{N}\hat{\mathcal{O}}\}`
+the principal level of an ideal $`\mathfrak{N}` of $`\mathcal{O} E`
+({name}`TauCeti.similitudePrincipalLevel`). Let $`w` be a split finite place of $`E`,
+$`\operatorname{conj}(w) \ne w`, and $`j_w : \operatorname{GL}_n(E_w) \to G_f`
+({name}`TauCeti.finiteAdelicUnitaryGroup.dualOfSplitPlace`) the homomorphism with component
+$`(h^T)^{-1}` at $`w`, the conjugate of $`h` at $`\operatorname{conj}(w)` and $`1` elsewhere; it is
+$`j_w(h) = \iota_w((h^T)^{-1})` for the embedding $`\iota_w`
+({name}`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace`) with component $`g` at $`w`.
 
-* If `𝔑` lies in neither `w` nor `conj w`, then `j_w` maps `GL_n(𝒪_w)` into `K(𝔑)`, since the
-  spherical subgroup at `w` lies in the principal level of `𝔑`
-  (`TauCeti.sphericalSubgroup_le_principalUnitaryLevel`).
-* Hence the `K(𝔑)`-fixed vectors of a representation `ρ` of `GL_n(𝔸_f)` are fixed by
-  `j_w(GL_n(𝒪_w))`, and on them the Hecke operator `[GL_n(𝒪_w) η_j GL_n(𝒪_w)]` of `GL_n(E_w)`,
-  `η_j = diag(ϖ_w 1_j, 1_{n - j})`, acting through `j_w`, is the action of the element
-  `∑_{dim U = j} [j_w(γ_Uᵀ)]` of the group ring `S[GL_n(𝔸_f)]` over a coefficient semiring `S`,
-  where `γ_U ∈ GL_n(E_w)` is the image of an integral matrix `A` with `A B = ϖ_w 1` for an
-  integral `B` and with `ker Ā = U ⊆ k_wⁿ`.
+* If $`\mathfrak{N}` lies in neither $`w` nor $`\operatorname{conj}(w)`, then $`j_w` maps
+  $`\operatorname{GL}_n(\mathcal{O}_w)` into $`K(\mathfrak{N})`, since the spherical subgroup at
+  $`w` lies in the principal level of $`\mathfrak{N}`
+  ({name}`TauCeti.sphericalSubgroup_le_principalUnitaryLevel`).
+* Hence the $`K(\mathfrak{N})`-fixed vectors of a representation $`\rho` of
+  $`\operatorname{GL}_n(\mathbb{A}_f)` are fixed by $`j_w(\operatorname{GL}_n(\mathcal{O}_w))`, and
+  on them the Hecke operator
+  $`[\operatorname{GL}_n(\mathcal{O}_w) \eta_j \operatorname{GL}_n(\mathcal{O}_w)]` of
+  $`\operatorname{GL}_n(E_w)`, $`\eta_j = \operatorname{diag}(\varpi_w(1_j), 1_{n - j})`, acting
+  through $`j_w`, is the action of the element $`\sum_{\dim U = j} [j_w(\gamma_U^T)]` of the group
+  ring $`S[\operatorname{GL}_n(\mathbb{A}_f)]` over a coefficient semiring $`S`, where
+  $`\gamma_U \in \operatorname{GL}_n(E_w)` is the image of an integral matrix $`A` with
+  $`A B = \varpi_w 1` for an integral $`B` and with $`\ker \bar{A} = U \subseteq k_w^n`.
 
 ## Main results
 
-* `TauCeti.finiteAdelicUnitaryGroup.dualOfSplitPlace_mem_similitudePrincipalLevel`:
-  `j_w(GL_n(𝒪_w)) ⊆ K(𝔑)` when `𝔑 ⊄ w` and `𝔑 ⊄ conj w`.
-* `Representation.mem_weightSpace_comp_dualOfSplitPlace`: when `𝔑 ⊄ w` and `𝔑 ⊄ conj w`,
-  `K(𝔑)`-fixed vectors are fixed by `j_w(GL_n(𝒪_w))`.
-* `TauCeti.finiteAdelicUnitaryGroup.asAlgebraHom_sum_dualOfSplitPlace_apply`: when `𝔑 ⊄ w` and
-  `𝔑 ⊄ conj w`, on `K(𝔑)`-fixed vectors `∑_{dim U = j} [j_w(γ_Uᵀ)]` acts as the Hecke operator of
-  `η_j` through `j_w`.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.dualOfSplitPlace_mem_similitudePrincipalLevel`:
+  $`j_w(\operatorname{GL}_n(\mathcal{O}_w)) \subseteq K(\mathfrak{N})` when
+  $`\mathfrak{N} \not\subseteq w` and $`\mathfrak{N} \not\subseteq \operatorname{conj}(w)`.
+* {forward}`Representation.mem_weightSpace_comp_dualOfSplitPlace`: when
+  $`\mathfrak{N} \not\subseteq w` and $`\mathfrak{N} \not\subseteq \operatorname{conj}(w)`,
+  $`K(\mathfrak{N})`-fixed vectors are fixed by $`j_w(\operatorname{GL}_n(\mathcal{O}_w))`.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.asAlgebraHom_sum_dualOfSplitPlace_apply`: when
+  $`\mathfrak{N} \not\subseteq w` and $`\mathfrak{N} \not\subseteq \operatorname{conj}(w)`, on
+  $`K(\mathfrak{N})`-fixed vectors $`\sum_{\dim U = j} [j_w(\gamma_U^T)]` acts as the Hecke operator
+  of $`\eta_j` through $`j_w`.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Princeton
   University Press (1971), §3.2.
 
 ## Attribution
 
-Adapted from `New.Variety.SafePlace.mem_levelSpace_conjAtSplit`,
-`New.Variety.asAlgebraHom_heckeSum` and `New.Variety.conjAtSplit_dualComponent` in
-`src/Lib/Shimura/HeckeTower/Model.lean` of the Riemann Hypothesis project of the Lean community
-(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit `bc0e48a9c6`),
-which descends from grh-lean (https://github.com/lsernau/grh-lean).
+Adapted from the source's lemma that level-space vectors are fixed by the split-place conjugate
+embedding at a safe place, the source's lemma on the algebra-homomorphism action of the Hecke sum
+and the source's lemma on the dual component of the split-place conjugate embedding in
+[src/Lib/Shimura/HeckeTower/Model.lean][Model] of the Riemann Hypothesis project of the Lean
+community (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a]), which descends from grh-lean
+(https://github.com/lsernau/grh-lean).
+
+[Model]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/Model.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -70,7 +89,8 @@ namespace TauCeti.finiteAdelicUnitaryGroup
 
 variable (hw : w.conjPlace ≠ w)
 
-/-- **`j_w(GL_n(𝒪_w)) ⊆ K(𝔑)`** for an ideal `𝔑` contained in neither `w` nor `conj w`. -/
+/-- *$`j_w(\operatorname{GL}_n(\mathcal{O}_w)) \subseteq K(\mathfrak{N})`* for an ideal {lean}`𝔑`
+contained in neither {lean}`w` nor $`\operatorname{conj}(w)`. -/
 theorem dualOfSplitPlace_mem_similitudePrincipalLevel {𝔑 : Ideal (𝓞 E)} (h𝔑 : ¬ 𝔑 ≤ w.asIdeal)
     (h𝔑' : ¬ 𝔑 ≤ w.conjPlace.asIdeal) {h : GL ι (w.adicCompletion E)}
     (hh : h ∈ integralGL (w.adicCompletionIntegers E) (w.adicCompletion E) ι) :
@@ -86,9 +106,10 @@ namespace Representation
 
 open TauCeti TauCeti.finiteAdelicUnitaryGroup
 
-/-- **`K(𝔑)`-fixed vectors are fixed by `j_w(GL_n(𝒪_w))`** when `𝔑 ⊄ w` and `𝔑 ⊄ conj w`: in a
-representation `ρ` of `GL_n(𝔸_f)`, a vector fixed by `K(𝔑)` is fixed by `GL_n(𝒪_w)` acting through
-`j_w`. -/
+/-- *$`K(\mathfrak{N})`-fixed vectors are fixed by $`j_w(\operatorname{GL}_n(\mathcal{O}_w))`* when
+$`\mathfrak{N} \not\subseteq w` and $`\mathfrak{N} \not\subseteq \operatorname{conj}(w)`: in a
+representation {lean}`ρ` of $`\operatorname{GL}_n(\mathbb{A}_f)`, a vector fixed by
+$`K(\mathfrak{N})` is fixed by $`\operatorname{GL}_n(\mathcal{O}_w)` acting through $`j_w`. -/
 theorem mem_weightSpace_comp_dualOfSplitPlace {S V : Type*} [CommSemiring S] [AddCommMonoid V]
     [Module S V] (ρ : Representation S (GL ι 𝔸ᶠ[E]) V) (hw : w.conjPlace ≠ w) {𝔑 : Ideal (𝓞 E)}
     (h𝔑 : ¬ 𝔑 ≤ w.asIdeal) (h𝔑' : ¬ 𝔑 ≤ w.conjPlace.asIdeal) {v : V}
@@ -107,13 +128,17 @@ namespace TauCeti.finiteAdelicUnitaryGroup
 
 variable (hw : w.conjPlace ≠ w)
 
-/-- **The Hecke operators of `GL_n(E_w)` on `K(𝔑)`-fixed vectors, through the group ring.** Let
-`𝔑` be contained in neither `w` nor `conj w`, `ϖ` a uniformizer of `𝒪_w` with image `π`, `j ≤ n`,
-`s` the set of `j`-dimensional subspaces `U` of `k_wⁿ`, and for `U ∈ s` let `γ_U ∈ GL_n(E_w)` be
-the image of an integral matrix `A` with `A B = ϖ 1` for an integral `B`, such that the reduction
-of `A` has kernel `U`. On a `K(𝔑)`-fixed vector `v` of a representation `ρ` of `GL_n(𝔸_f)` over a
-coefficient semiring `S`, the element `∑_{U ∈ s} [j_w(γ_Uᵀ)]` of the group ring acts as the Hecke
-operator `[GL_n(𝒪_w) η_j GL_n(𝒪_w)]` of `η_j = diag(π 1_j, 1_{n - j})` for `ρ ∘ j_w`. -/
+/-- *The Hecke operators of $`\operatorname{GL}_n(E_w)` on $`K(\mathfrak{N})`-fixed vectors, through
+the group ring.* Let {lean}`𝔑` be contained in neither {lean}`w` nor $`\operatorname{conj}(w)`,
+{lean}`ϖ` a uniformizer of $`\mathcal{O}_w` with image {lean}`π`, $`j \le n`, {lean}`s` the set of
+{lean}`j`-dimensional subspaces $`U` of $`k_w^n`, and for $`U \in s` let
+$`\gamma_U \in \operatorname{GL}_n(E_w)` be the image of an integral matrix $`A` with
+$`A B = \varpi 1` for an integral $`B`, such that the reduction of $`A` has kernel $`U`. On a
+$`K(\mathfrak{N})`-fixed vector {lean}`v` of a representation {lean}`ρ` of
+$`\operatorname{GL}_n(\mathbb{A}_f)` over a coefficient semiring {lean}`S`, the element
+$`\sum_{U \in s} [j_w(\gamma_U^T)]` of the group ring acts as the Hecke operator
+$`[\operatorname{GL}_n(\mathcal{O}_w) \eta_j \operatorname{GL}_n(\mathcal{O}_w)]` of
+$`\eta_j = \operatorname{diag}(\pi(1_j), 1_{n - j})` for $`\rho \circ j_w`. -/
 theorem asAlgebraHom_sum_dualOfSplitPlace_apply {S V : Type*} [CommSemiring S] [AddCommMonoid V]
     [Module S V] {n : ℕ} (ρ : Representation S (GL (Fin n) 𝔸ᶠ[E]) V) {𝔑 : Ideal (𝓞 E)}
     (h𝔑 : ¬ 𝔑 ≤ w.asIdeal) (h𝔑' : ¬ 𝔑 ≤ w.conjPlace.asIdeal) {v : V}

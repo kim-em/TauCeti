@@ -6,29 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translating finite data by rational vectors
 
-Let `W` be Weil data of a CM field `E` and `V` the space of data of signs `s`. For a vector `f`
-of the finite part `𝒮_f(V)`, the finite Heisenberg translates `x ↦ ϱ(x) f`, `x ∈ 𝔸_f^n`, are
-locally constant (`TauCeti.WeilData.isLocallyConstant_dataHeisenbergRep_finVec`). As the finite
-images `α⁻¹ γ` of rational vectors `γ ∈ E^n` are dense in `𝔸_f^n`, every finite translate of `f`
-is a translate by such an image, which can moreover be chosen in `x + Ôⁿ`
-(`TauCeti.WeilData.exists_finImage_approx`), and `f` is fixed by the finite vectors `r Ôⁿ` for
-some nonzero `r ∈ 𝓞_E` (`TauCeti.WeilData.exists_ne_zero_forall_dataHeisenbergRep_smul_eq_self`).
+Let $`W` be Weil data of a CM field $`E` and $`V` the space of data of signs $`s`. For a vector $`f`
+of the finite part $`\mathcal{S}_f(V)`, the finite Heisenberg translates $`x \mapsto \varrho(x) f`,
+$`x \in \mathbb{A}_f^n`, are locally constant
+({forward}`TauCeti.WeilData.isLocallyConstant_dataHeisenbergRep_finVec`). As the finite images
+$`\alpha^{-1} \gamma` of rational vectors $`\gamma \in E^n` are dense in $`\mathbb{A}_f^n`, every
+finite translate of $`f` is a translate by such an image, which can moreover be chosen in
+$`x + \hat{O}^n` ({forward}`TauCeti.WeilData.exists_finImage_approx`), and $`f` is fixed by the
+finite vectors $`r \hat{O}^n` for some nonzero $`r \in \mathcal{O}_E`
+({forward}`TauCeti.WeilData.exists_ne_zero_forall_dataHeisenbergRep_smul_eq_self`).
 
-The local constancy is the part of the smoothness of the finite part that does not involve the
-Weil representation. Both results are adapted from `New.exists_finiteImage_approx` in
-`src/Lib/Weil/Construction/ThetaJets.lean` and `New.Space.isLocallyConstant_rho_finVec` in
-`src/Lib/Weil/Construction/VacuumProjections.lean` of [lsernau/grh-lean][grh] at `72fead1`
-(Apache 2.0, Copyright 2026 Anthropic, PBC). The fixing multiple `r` is adapted from
-`New.Space.exists_rho_nsmul_eq_self` in `src/Lib/Weil/DualPair/ShortIsotropicVectors.lean` of the
-community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, revision `bc0e48a9c6`, Apache 2.0,
-descended from lsernau/grh-lean), where it is a natural number.
+The local constancy is the part of the smoothness of the finite part that does not involve the Weil
+representation. Both results are adapted from the source's finite-image approximation lemma in the
+file src/Lib/Weil/Construction/ThetaJets.lean and the source's local constancy lemma for finite
+translates in the file src/Lib/Weil/Construction/VacuumProjections.lean of [lsernau/grh-lean][grh]
+at [72fead1][riemannhypothesis-72fead1] (Apache 2.0, Copyright 2026 Anthropic, PBC). The fixing
+multiple $`r` is adapted from the source's lemma on natural multiples fixing a vector in the file
+src/Lib/Weil/DualPair/ShortIsotropicVectors.lean of the community Riemann Hypothesis repository
+(https://github.com/leanprover-community/riemann-hypothesis, revision
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from lsernau/grh-lean), where it is a
+natural number.
 
 [grh]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction
+
+[riemannhypothesis-72fead1]: https://github.com/leanprover-community/riemann-hypothesis/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -46,8 +55,10 @@ namespace WeilData
 
 variable {Φ : CMType E} (W : WeilData Φ) {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The scalar `(semi(x) semi(y) / semi(x + y)) β_f(x, y)` relating `ϱ_f(x) ϱ_f(y)` and
-`ϱ_f(x + y)` (`TauCeti.WeilData.finHeisenbergOp_finHeisenbergOp`) is jointly locally constant. -/
+/-- The scalar
+$`(\operatorname{semi}(x) \operatorname{semi}(y) / \operatorname{semi}(x + y)) \beta_f(x, y)`
+relating $`\varrho_f(x) \varrho_f(y)` and $`\varrho_f(x + y)`
+({name}`TauCeti.WeilData.finHeisenbergOp_finHeisenbergOp`) is jointly locally constant. -/
 theorem isLocallyConstant_finHeisenbergOp_scalar :
     IsLocallyConstant fun p : (n → 𝔸ᶠ[E]) × (n → 𝔸ᶠ[E]) ↦
       ((W.semichar p.1 * W.semichar p.2 / W.semichar (p.1 + p.2) : Circle) *
@@ -57,7 +68,8 @@ theorem isLocallyConstant_finHeisenbergOp_scalar :
     (· * ·)).comp₂ (hs.comp_continuous continuous_add) (· / ·)).comp ((↑) : Circle → ℂ)).comp₂
       W.isLocallyConstant_finiteDatum (· * ·)
 
-/-- The finite Heisenberg translates of the vacuum are locally constant: `y ↦ ϱ_f(y) vac`. -/
+/-- The finite Heisenberg translates of the vacuum are locally constant:
+$`y \mapsto \varrho_f(y) \operatorname{vac}`. -/
 theorem isLocallyConstant_finHeisenbergOp_dataVacuum (s : n → ℤˣ) :
     IsLocallyConstant fun y : n → 𝔸ᶠ[E] ↦ W.finHeisenbergOp s y (W.dataVacuum s) := by
   refine (IsLocallyConstant.iff_eventually_eq _).2 fun y ↦ ?_
@@ -79,8 +91,8 @@ theorem isLocallyConstant_finHeisenbergOp_dataVacuum (s : n → ℤˣ) :
   rw [hcz, one_smul] at h
   exact h.symm
 
-/-- **Local constancy of finite translates**: for `f` in the finite part `𝒮_f(V)`, the map
-`x ↦ ϱ(x) f` on `𝔸_f^n` is locally constant. -/
+/-- *Local constancy of finite translates*: for {lean}`f` in the finite part $`\mathcal{S}_f(V)`,
+the map $`x \mapsto \varrho(x) f` on $`\mathbb{A}_f^n` is locally constant. -/
 theorem isLocallyConstant_dataHeisenbergRep_finVec {s : n → ℤˣ} {f : W.spaceOfData s}
     (hf : f ∈ W.finitePart s) :
     IsLocallyConstant fun x : n → 𝔸ᶠ[E] ↦ W.dataHeisenbergRep s (W.finVec x) f := by
@@ -106,8 +118,9 @@ theorem isLocallyConstant_dataHeisenbergRep_finVec {s : n → ℤˣ} {f : W.spac
     simp only [map_smul]
     exact (IsLocallyConstant.const a).comp₂ hf (· • ·)
 
-/-- **Translation by rational vectors**: for `f` in the finite part `𝒮_f(V)` and
-`x ∈ 𝔸_f^n`, there is `γ ∈ E^n` with `α⁻¹ γ - x ∈ Ôⁿ` and `ϱ(α⁻¹ γ) f = ϱ(x) f`. -/
+/-- *Translation by rational vectors*: for {lean}`f` in the finite part $`\mathcal{S}_f(V)` and
+$`x \in \mathbb{A}_f^n`, there is $`\gamma \in E^n` with $`\alpha^{-1} \gamma - x \in \hat{O}^n` and
+$`\varrho(\alpha^{-1} \gamma) f = \varrho(x) f`. -/
 theorem exists_finImage_approx {s : n → ℤˣ} {f : W.spaceOfData s} (hf : f ∈ W.finitePart s)
     (x : n → 𝔸ᶠ[E]) :
     ∃ γ : n → E, W.finImage γ - x ∈ piIntegralAdeles (𝓞 E) E n ∧
@@ -120,8 +133,9 @@ theorem exists_finImage_approx {s : n → ℤˣ} {f : W.spaceOfData s} (hf : f �
   exact W.denseRange_finImage.exists_mem_open hU ⟨x, by simp [zero_mem]⟩
 
 open Topology in
-/-- **Integral multiples fixing a finite vector**: for `f` in the finite part `𝒮_f(V)` there is
-a nonzero `r ∈ 𝓞_E` with `ϱ(0, r u) f = f` for every `u ∈ Ôⁿ`. -/
+/-- *Integral multiples fixing a finite vector*: for {lean}`f` in the finite part
+$`\mathcal{S}_f(V)` there is a nonzero $`r \in \mathcal{O}_E` with $`\varrho(0, r u) f = f` for
+every $`u \in \hat{O}^n`. -/
 theorem exists_ne_zero_forall_dataHeisenbergRep_smul_eq_self {s : n → ℤˣ}
     {f : W.spaceOfData s} (hf : f ∈ W.finitePart s) :
     ∃ r : 𝓞 E, r ≠ 0 ∧ ∀ u ∈ piIntegralAdeles (𝓞 E) E n,

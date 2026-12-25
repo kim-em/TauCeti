@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Haar
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.QuasiReflection
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdeleMatrix
 
+set_option doc.verso true
+
 /-!
 # Rational frame periods
 
@@ -22,10 +24,11 @@ fibre has finite integral against the rational-points cutoff measure, or the dis
 is integrable against the cutoff measure of its rational stabilizer; the measurability of the other
 summands follows by translation.
 
-The frame stabilizer follows `New.Space.ratStabilizer` in `Lib/Weil/Periods/DescentVanishing.lean`
-of lsernau/grh-lean at `72fead1`; the Gram-orbit argument is credited at
-`Matrix.unitaryGroupOf.orbit_eq_gramFiber_of_isUnit`. The period calculation uses the orbit cutoff
-measure.
+The frame stabilizer follows the source's rational frame stabilizer New.Space.ratStabilizer in
+[Lib/Weil/Periods/DescentVanishing.lean](https://github.com/lsernau/grh-lean/blob/72fead1/Lib/Weil/Periods/DescentVanishing.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1); the Gram-orbit
+argument is credited at {name}`Matrix.unitaryGroupOf.orbit_eq_gramFiber_of_isUnit`. The period
+calculation uses the orbit cutoff measure.
 
 The mathematical source of the unfolding is the calculation of the Fourier coefficient of a theta
 lift as a period over a stabilizer: the sum over the rational frames with a nondegenerate Gram
@@ -89,8 +92,9 @@ instance discreteTopology_rationalFrameStabilizer (X : Matrix ι b E) :
   DiscreteTopology.of_subset (s := (V.rationalPoints : Set (adelicUnitaryGroup E s)))
     (V.discreteTopology_rationalPoints) (V.rationalFrameStabilizer_le_rationalPoints X)
 
-/-- A family covariant under the rational unitary group, which is the case at the frame `X`, has
-the summand at `X` invariant under left translation by the rational frame stabilizer of `X`. -/
+/-- A family covariant under the rational unitary group, which is the case at the frame {lean}`X`,
+has the summand at {lean}`X` invariant under left translation by the rational frame stabilizer of
+{lean}`X`. -/
 theorem apply_mul_of_mem_rationalFrameStabilizer {F : Type*} (X : Matrix ι b E)
     (k : Matrix ι b E → adelicUnitaryGroup E s → F)
     (heq : ∀ (γ : unitaryGroupOf V.gram) Z, Zᴴ * V.gram * Z = Xᴴ * V.gram * X →
@@ -140,8 +144,8 @@ private theorem map_frameAction_stabilizer (X : Matrix ι b E) :
 
 variable [Fintype b] [DecidableEq b]
 
-/-- The frames with the Gram matrix of an invertible-Gram frame `X` form the orbit of `X` under the
-rational points acting through the unitary group of the Gram matrix. -/
+/-- The frames with the Gram matrix of an invertible-Gram frame {lean}`X` form the orbit of
+{lean}`X` under the rational points acting through the unitary group of the Gram matrix. -/
 private theorem orbit_rationalPoints_eq_gramFiber (X : Matrix ι b E)
     (hX : IsUnit (Xᴴ * V.gram * X)) :
     orbit V.rationalPoints X = {Y | Yᴴ * V.gram * Y = Xᴴ * V.gram * X} := by
@@ -154,14 +158,14 @@ private theorem orbit_rationalPoints_eq_gramFiber (X : Matrix ι b E)
   exact ⟨fun ⟨γ, h⟩ ↦ ⟨V.rationalFrameEquiv.symm γ, h⟩,
     fun ⟨g, h⟩ ↦ ⟨V.rationalFrameEquiv g, by rwa [V.rationalFrameEquiv.symm_apply_apply]⟩⟩
 
-/-- A Gram-fibre sum of equivariant summands unfolds to a single stabilizer period. Let the
-summand `k X` at the frame `X` be measurable, and let the family be equivariant under the rational
-unitary group. If the sum of the norms of the summands on the Gram fibre has finite integral against
-the rational-points cutoff measure, or `k X` is integrable against the cutoff measure of its
-rational stabilizer, then `k X` is integrable against the latter, and the sum over the fibre of the
-integrals against the former is the integral of `k X` against the latter. The measurability of the
-other summands on the fibre follows from that of `k X` by translation. The summands may take values
-in a separable real Banach space. -/
+/-- A Gram-fibre sum of equivariant summands unfolds to a single stabilizer period. Let the summand
+{lean}`k X` at the frame {lean}`X` be measurable, and let the family be equivariant under the
+rational unitary group. If the sum of the norms of the summands on the Gram fibre has finite
+integral against the rational-points cutoff measure, or {lean}`k X` is integrable against the cutoff
+measure of its rational stabilizer, then {lean}`k X` is integrable against the latter, and the sum
+over the fibre of the integrals against the former is the integral of {lean}`k X` against the
+latter. The measurability of the other summands on the fibre follows from that of {lean}`k X` by
+translation. The summands may take values in a separable real Banach space. -/
 theorem tsum_integral_gramFiber_eq_integral_rationalFrameStabilizer
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F]

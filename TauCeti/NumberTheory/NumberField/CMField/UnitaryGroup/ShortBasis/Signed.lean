@@ -11,48 +11,64 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ShortBasis
 import TauCeti.Algebra.Module.Lattice
 import TauCeti.NumberTheory.GeometryOfNumbers.Gaussian.LastMinimum
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SuccessiveMinima
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering and short bases for frames of any signs
 
-Let `V` be a Hermitian space over a CM field `E` with an adelic frame of any signs, `Λ_V` its
-rational lattice, `λ(V)` its first minimum (truncated at one) and `m = [E : ℚ] · n` the real
-dimension of its archimedean coordinate space. Let `d ≠ 0` be an element and `N ≥ 1` an integer
-in the different of `E`.
+Let $`V` be a Hermitian space over a CM field $`E` with an adelic frame of any signs, $`\Lambda_V`
+its rational lattice, $`\lambda(V)` its first minimum (truncated at one) and
+$`m = [E : \mathbb{Q}] \cdot n` the real dimension of its archimedean coordinate space. Let
+$`d \ne 0` be an element and $`N \ge 1` an integer in the different of $`E`.
 
-* Every point of the archimedean coordinate space lies within `m² / (2 λ(V))` of the
-  coordinates of `d⁻¹ a` for a vector `a` of `Λ_V`
-  (`exists_mem_lattice_norm_sub_archCoords_inv_smul_le`). For `d = N` this says that every point
-  lies within `m² N / (2 λ(V))` of the coordinates of a vector of `Λ_V`
-  (`exists_mem_lattice_norm_sub_archCoords_le`).
-* `Λ_V` contains a basis of `E^n` over `E` of vectors of length at most `m N / (2 λ(V))`
-  (`exists_basis_mem_lattice_vectorLength_le`). Taking `N = |N(𝔇)|`, the lattice of the moved
-  space `V · g` contains such a basis of vectors of length at most a constant times the height
-  `ht_V(g)` (`exists_basis_mem_lattice_vectorLength_le_mul_height`).
+* Every point of the archimedean coordinate space lies within $`m^2 / (2 \lambda(V))` of the
+  coordinates of $`d^{-1} a` for a vector $`a` of $`\Lambda_V`
+  ({forward (full := TauCeti.FramedHermitianSpace.exists_mem_lattice_norm_sub_archCoords_inv_smul_le)}`exists_mem_lattice_norm_sub_archCoords_inv_smul_le`).
+  For $`d = N` this says that every point lies within $`m^2 N / (2 \lambda(V))` of the coordinates
+  of a vector of $`\Lambda_V`
+  ({forward (full := TauCeti.FramedHermitianSpace.exists_mem_lattice_norm_sub_archCoords_le)}`exists_mem_lattice_norm_sub_archCoords_le`).
+* $`\Lambda_V` contains a basis of $`E^n` over $`E` of vectors of length at most
+  $`m N / (2 \lambda(V))`
+  ({forward (full := TauCeti.FramedHermitianSpace.exists_basis_mem_lattice_vectorLength_le)}`exists_basis_mem_lattice_vectorLength_le`).
+  Taking $`N = |N(\mathfrak{D})|`, the lattice of the moved space $`V \cdot g` contains such a basis
+  of vectors of length at most a constant times the height $`ht_V(g)`
+  ({forward (full := TauCeti.FramedHermitianSpace.exists_basis_mem_lattice_vectorLength_le_mul_height)}`exists_basis_mem_lattice_vectorLength_le_mul_height`).
 
-For signs `(1, …, 1)`, `exists_basis_mem_lattice_norm_traceCoords_sq_le` gives a bound that does
-not depend on the frame.
+For signs $`(1, \ldots, 1)`,
+{name (full := TauCeti.FramedHermitianSpace.exists_basis_mem_lattice_norm_traceCoords_sq_le)}`exists_basis_mem_lattice_norm_traceCoords_sq_le`
+gives a bound that does not depend on the frame.
 
 ## Proof outline
 
-In trace coordinates the Euclidean dual of `Λ_V` is the signed image of its trace dual. The
-integer `N` carries the trace dual into the Hermitian dual, which lies in `Λ_V`. So nonzero dual
-vectors have length at least `√2 λ(V) / N` (`le_norm_of_mem_dual_map_traceCoords_lattice`), and
-Euclidean transference bounds every successive minimum of `Λ_V` by `m N / (√2 λ(V))`
-(`successiveMin_map_traceCoords_lattice_le`). Short bases then come from a real basis attaining
-the minima. For the covering, the same argument applies to `d⁻¹ Λ_V`: the Euclidean dual of its
-image is the signed image of vectors `x` with `(conj d)⁻¹ x` in the trace dual of `Λ_V`, and
-`conj d`, which lies in the different, carries `(conj d)⁻¹ x` back to `x ∈ Λ_V`
-(`le_norm_of_mem_dual_map_traceCoords_inv_smul_lattice`). The covering then comes from rounding
-coordinates in a basis attaining the minima of `d⁻¹ Λ_V`.
+In trace coordinates the Euclidean dual of $`\Lambda_V` is the signed image of its trace dual. The
+integer $`N` carries the trace dual into the Hermitian dual, which lies in $`\Lambda_V`. So nonzero
+dual vectors have length at least $`\sqrt{2} \lambda(V) / N`
+({name (full := TauCeti.FramedHermitianSpace.le_norm_of_mem_dual_map_traceCoords_lattice)}`le_norm_of_mem_dual_map_traceCoords_lattice`),
+and Euclidean transference bounds every successive minimum of $`\Lambda_V` by
+$`m N / (\sqrt{2} \lambda(V))`
+({name (full := TauCeti.FramedHermitianSpace.successiveMin_map_traceCoords_lattice_le)}`successiveMin_map_traceCoords_lattice_le`).
+Short bases then come from a real basis attaining the minima. For the covering, the same argument
+applies to $`d^{-1} \Lambda_V`: the Euclidean dual of its image is the signed image of vectors $`x`
+with $`\operatorname{conj}(d)^{-1} x` in the trace dual of $`\Lambda_V`, and
+$`\operatorname{conj}(d)`, which lies in the different, carries $`\operatorname{conj}(d)^{-1} x`
+back to $`x \in \Lambda_V`
+({name (full := TauCeti.FramedHermitianSpace.le_norm_of_mem_dual_map_traceCoords_inv_smul_lattice)}`le_norm_of_mem_dual_map_traceCoords_inv_smul_lattice`).
+The covering then comes from rounding coordinates in a basis attaining the minima of
+$`d^{-1} \Lambda_V`.
 
-These are `New.Space.exists_norm_sub_archCoords_le` and `New.Space.exists_short_basis` in
-`src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean` of
+These are the source's covering lemma exists_norm_sub_archCoords_le (in the New.Space namespace) and
+the source's short-basis lemma in
+[src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean][FirstMinimumShortBases] of
 [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean)
-at `bc0e48a9c6` (Apache 2.0, descended from lsernau/grh-lean). There the covering comes from a
-transference argument by induction on the dimension, with the lattice scaled by `2 / d`; here the
-existing Gaussian transference bounds the last minimum instead, with the lattice scaled by
-`1 / d`.
+at [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from lsernau/grh-lean). There the
+covering comes from a transference argument by induction on the dimension, with the lattice scaled
+by $`2 / d`; here the existing Gaussian transference bounds the last minimum instead, with the
+lattice scaled by $`1 / d`.
+
+[FirstMinimumShortBases]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -65,10 +81,10 @@ namespace TauCeti.FramedHermitianSpace
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
   {s : ι → ℤˣ} (V : FramedHermitianSpace E s) {N : ℕ}
 
-/-- **Covering by a scaled lattice of a frame of any signs.** If a nonzero `d` lies in the
-different of `E`, every point `u` of the archimedean coordinate space lies within
-`([E : ℚ] · n)² / (2 λ(V))` of the archimedean coordinates of `d⁻¹ a` for some `a ∈ Λ_V`, where
-`n` is the rank. -/
+/-- *Covering by a scaled lattice of a frame of any signs.* If a nonzero {lean}`d` lies in the
+different of {lean}`E`, every point {lean}`u` of the archimedean coordinate space lies within
+$`([E : \mathbb{Q}] \cdot n)^2 / (2 \lambda(V))` of the archimedean coordinates of $`d^{-1} a` for
+some $`a \in \Lambda_V`, where $`n` is the rank. -/
 theorem exists_mem_lattice_norm_sub_archCoords_inv_smul_le {d : E} (hd₀ : d ≠ 0)
     (hd : d ∈ (differentIdeal ℤ (𝓞 E) : FractionalIdeal (𝓞 E)⁰ E))
     (u : EuclideanSpace ℂ (ι × InfinitePlace E)) :
@@ -107,10 +123,10 @@ theorem exists_mem_lattice_norm_sub_archCoords_inv_smul_le {d : E} (hd₀ : d �
   field_simp
   rw [Real.sq_sqrt zero_le_two]
 
-/-- **Covering by the lattice of a frame of any signs.** If a positive integer `N` lies in the
-different of `E`, every point `u` of the archimedean coordinate space lies within
-`([E : ℚ] · n)² · N / (2 λ(V))` of the archimedean coordinates of some vector of `Λ_V`, where `n`
-is the rank. -/
+/-- *Covering by the lattice of a frame of any signs.* If a positive integer {lean}`N` lies in the
+different of {lean}`E`, every point {lean}`u` of the archimedean coordinate space lies within
+$`([E : \mathbb{Q}] \cdot n)^2 \cdot N / (2 \lambda(V))` of the archimedean coordinates of some
+vector of $`\Lambda_V`, where $`n` is the rank. -/
 theorem exists_mem_lattice_norm_sub_archCoords_le (hN : N ≠ 0)
     (hNd : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) (u : EuclideanSpace ℂ (ι × InfinitePlace E)) :
     ∃ a ∈ V.lattice, ‖u - V.archCoords a‖ ≤
@@ -131,10 +147,10 @@ theorem exists_mem_lattice_norm_sub_archCoords_le (hN : N ≠ 0)
   calc _ ≤ (N : ℝ) * ((finrank ℚ E * Fintype.card ι) ^ 2 / (2 * V.firstMinimum)) := by gcongr
     _ = _ := by ring
 
-/-- **Short bases for frames of any signs.** If a positive integer `N` lies in the different of
-`E`, then `Λ_V` contains a basis of `E^n` over `E` whose vectors have length at most
-`[E : ℚ] · n · N / (2 λ(V))`, where `n` is the rank. The vectors need not form a basis over the
-ring of integers. -/
+/-- *Short bases for frames of any signs.* If a positive integer {lean}`N` lies in the different of
+{lean}`E`, then $`\Lambda_V` contains a basis of $`E^n` over {lean}`E` whose vectors have length at
+most $`[E : \mathbb{Q}] \cdot n \cdot N / (2 \lambda(V))`, where $`n` is the rank. The vectors need
+not form a basis over the ring of integers. -/
 theorem exists_basis_mem_lattice_vectorLength_le (hN : N ≠ 0)
     (hNd : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) :
     ∃ b : Basis ι E (ι → E), ∀ i, b i ∈ V.lattice ∧
@@ -153,8 +169,9 @@ theorem exists_basis_mem_lattice_vectorLength_le (hN : N ≠ 0)
   field_simp
   rw [Real.sq_sqrt zero_le_two]
 
-/-- **Short bases of moved lattices.** There is `K ≥ 0` such that, for every `g`, the lattice of
-`V · g` contains a basis of `E^n` over `E` whose vectors have length at most `K ht_V(g)`. -/
+/-- *Short bases of moved lattices.* There is $`K \ge 0` such that, for every $`g`, the lattice of
+$`V \cdot g` contains a basis of $`E^n` over {lean}`E` whose vectors have length at most
+$`K ht_V(g)`. -/
 theorem exists_basis_mem_lattice_vectorLength_le_mul_height :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ g : adelicUnitaryGroup E s, ∃ b : Basis ι E (ι → E), ∀ j,
       b j ∈ (MulOpposite.op g • V).lattice ∧

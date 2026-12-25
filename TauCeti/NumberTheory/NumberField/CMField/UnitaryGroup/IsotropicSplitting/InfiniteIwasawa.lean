@@ -12,57 +12,71 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Basic
 import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Matrix
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.MaxCompact.Witt
 import TauCeti.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Iwasawa decomposition of the infinite adelic unitary group
 
-Let `E` be a CM field, `E_∞` its infinite adeles, `s` a sign vector and
-`G_∞(s) = U(diag s)(E_∞)` the infinite adelic unitary group
-(`TauCeti.infiniteAdelicUnitaryGroup`), with infinite compact factor
-`K_∞(s) = U(n) ∩ U(diag s)` (`TauCeti.infiniteAdelicUnitaryGroup.maxCompact`). Let `S` be an
-isotropic splitting (`TauCeti.IsotropicSplitting`) of `diag s` over `E_∞` along `p`, with
-isotropic frame `k` and core Gram matrix `A₀`. This file proves the archimedean component of the
-Iwasawa decomposition `G = P K_max`: for every ranking `wt` of the frame by a preorder and every
-`g ∈ G_∞(s)` there is `κ ∈ K_∞(s)` such that `g κ k = k b` with `b ∈ GL_p(E_∞)` block upper
-triangular for `wt`. Given moreover a unit `j` of `E_∞` with `star j = -j`, `g κ = n(c, z) m(b, g₀)`
-is a unipotent element times the Levi element `m(b, g₀)`, whose components are the same `b` and
-some `g₀` in the unitary group of the core form `A₀`. The finite component is
-`TauCeti.IsotropicSplitting.exists_mem_integralAdelicUnitaryGroup_mul_mul_k_eq_k_mul`.
+Let $`E` be a CM field, $`E_{\infty}` its infinite adeles, $`s` a sign vector and
+$`G_{\infty}(s) = U(\operatorname{diag}(s))(E_{\infty})` the infinite adelic unitary group
+({name}`TauCeti.infiniteAdelicUnitaryGroup`), with infinite compact factor
+$`K_{\infty}(s) = U(n) \cap U(\operatorname{diag}(s))`
+({name}`TauCeti.infiniteAdelicUnitaryGroup.maxCompact`). Let $`S` be an isotropic splitting
+({name}`TauCeti.IsotropicSplitting`) of $`\operatorname{diag}(s)` over $`E_{\infty}` along $`p`,
+with isotropic frame $`k` and core Gram matrix $`A_0`. This file proves the archimedean component of
+the Iwasawa decomposition $`G = P K_{\max}`: for every ranking $`\operatorname{wt}` of the frame by
+a preorder and every $`g \in G_{\infty}(s)` there is $`\kappa \in K_{\infty}(s)` such that
+$`g \kappa k = k b` with $`b \in \operatorname{GL}_p(E_{\infty})` block upper triangular for
+$`\operatorname{wt}`. Given moreover a unit $`j` of $`E_{\infty}` with {forward_lean}`star j = -j`,
+$`g \kappa = n(c, z) m(b, g_0)` is a unipotent element times the Levi element $`m(b, g_0)`, whose
+components are the same $`b` and some $`g_0` in the unitary group of the core form $`A_0`. The
+finite component is
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting.FiniteIwasawa")}`TauCeti.IsotropicSplitting.exists_mem_integralAdelicUnitaryGroup_mul_mul_k_eq_k_mul`.
 
 ## Main results
 
-* `IsotropicSplitting.exists_mem_infiniteAdelicUnitaryGroup_maxCompact_mul_mul_k_eq_k_mul`:
-  the Iwasawa decomposition at the infinite places, `g κ k = k b` with `κ ∈ K_∞(s)` and `b` block
-  triangular.
-* `IsotropicSplitting.exists_mem_infiniteAdelicUnitaryGroup_maxCompact_mul_eq_unipotent_mul_levi`:
-  for a unit `j` with `star j = -j`, the same with `g κ = n(c, z) m(b, g₀)`, where `b` is block
-  triangular for `wt` and `g₀` lies in the unitary group of `A₀`.
+* {forward (full := TauCeti.IsotropicSplitting.exists_mem_infiniteAdelicUnitaryGroup_maxCompact_mul_mul_k_eq_k_mul)}`IsotropicSplitting.exists_mem_infiniteAdelicUnitaryGroup_maxCompact_mul_mul_k_eq_k_mul`:
+  the Iwasawa decomposition at the infinite places, $`g \kappa k = k b` with
+  $`\kappa \in K_{\infty}(s)` and $`b` block triangular.
+* {forward (full := TauCeti.IsotropicSplitting.exists_mem_infiniteAdelicUnitaryGroup_maxCompact_mul_eq_unipotent_mul_levi)}`IsotropicSplitting.exists_mem_infiniteAdelicUnitaryGroup_maxCompact_mul_eq_unipotent_mul_levi`:
+  for a unit $`j` with {forward_lean}`star j = -j`, the same with $`g \kappa = n(c, z) m(b, g_0)`,
+  where $`b` is block triangular for $`\operatorname{wt}` and $`g_0` lies in the unitary group of
+  $`A_0`.
 
 ## Method
 
 The first statement is the abstract Witt-to-Iwasawa factorization
-`TauCeti.IsotropicSplitting.exists_mul_mul_k_eq_k_mul_of_witt`, with the orthonormal frames as
-distinguished class and the block triangular group of a ranking `r : p → ℕ` that strictly
-increases along `wt` (`TauCeti.exists_injective_nat_lt_of_apply_lt`); triangularity for `r`
-implies it for `wt`. A left invertible frame over `E_∞` is made orthonormal by a block triangular
-change of basis (`TauCeti.exists_blockTriangular_infiniteAdeleRing_conjTranspose_mul_self_eq_one`,
-block triangular Gram–Schmidt at each infinite place), and two orthonormal isotropic frames have
-the same Gram matrices for `1` and for `diag s`, so `K_∞(s)` carries one to the other by Witt's
-theorem (`TauCeti.infiniteAdelicUnitaryGroup.exists_mem_maxCompact_mul_eq`). The second is then
-the Levi decomposition `TauCeti.IsotropicSplitting.exists_eq_unipotent_mul_levi`.
+{name}`TauCeti.IsotropicSplitting.exists_mul_mul_k_eq_k_mul_of_witt`, with the orthonormal frames as
+distinguished class and the block triangular group of a ranking $`r : p \to \mathbb{N}` that
+strictly increases along $`\operatorname{wt}` ({name}`TauCeti.exists_injective_nat_lt_of_apply_lt`);
+triangularity for $`r` implies it for $`\operatorname{wt}`. A left invertible frame over
+$`E_{\infty}` is made orthonormal by a block triangular change of basis
+({name}`TauCeti.exists_blockTriangular_infiniteAdeleRing_conjTranspose_mul_self_eq_one`, block
+triangular Gram–Schmidt at each infinite place), and two orthonormal isotropic frames have the same
+Gram matrices for $`1` and for $`\operatorname{diag}(s)`, so $`K_{\infty}(s)` carries one to the
+other by Witt's theorem ({name}`TauCeti.infiniteAdelicUnitaryGroup.exists_mem_maxCompact_mul_eq`).
+The second is then the Levi decomposition
+{name}`TauCeti.IsotropicSplitting.exists_eq_unipotent_mul_levi`.
 
 ## Provenance
 
-The infinite component of `New.Space.Splitting.exists_mem_maxCompact_actsOnFrame` and
-`New.Space.Splitting.iwasawa` in `src/Lib/Adelic/Witt/IwasawaDecomposition.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, revision `72fead1`, Apache 2.0, Copyright 2026 Anthropic,
-PBC), where it is applied at each infinite place with `New.exists_orthonormal_mul`. Here the
-infinite places are treated together over `E_∞`, for any isotropic splitting of `diag s`.
+The infinite component of the source's lemma that the maximal compact subgroup acts transitively on
+frames and the source's Iwasawa decomposition theorem for splittings in
+[src/Lib/Adelic/Witt/IwasawaDecomposition.lean][IwasawaDecomposition] of grh-lean
+(https://github.com/lsernau/grh-lean, revision [72fead1][grhlean-72fead1], Apache 2.0, Copyright
+2026 Anthropic, PBC), where it is applied at each infinite place with the source's lemma making a
+frame orthonormal by a triangular change of basis. Here the infinite places are treated together
+over $`E_{\infty}`, for any isotropic splitting of $`\operatorname{diag}(s)`.
 
 ## References
 
-* J. Tits, *Reductive groups over local fields*, Proc. Sympos. Pure Math. 33 (1979), part 1,
+* J. Tits, _Reductive groups over local fields_, Proc. Sympos. Pure Math. 33 (1979), part 1,
   §§3.3.2, 3.8.1.
+
+[IwasawaDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Witt/IwasawaDecomposition.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -75,10 +89,11 @@ variable {E : Type*} [Field E] [CharZero E] [Algebra.IsIntegral ℚ E] [IsCMFiel
   {ι n₀ p α : Type*} [Fintype ι] [DecidableEq ι] [Fintype n₀] [DecidableEq n₀] [Fintype p]
   [DecidableEq p] [Preorder α] {s : ι → ℤˣ} {A₀ : Matrix n₀ n₀ (InfiniteAdeleRing E)}
 
-/-- **The Iwasawa decomposition at the infinite places.** Let `S` be an isotropic splitting of
-`diag s` over `E_∞` with isotropic frame `k`. For every ranking `wt` of the frame by a preorder
-and every `g ∈ G_∞(s)` there is `κ ∈ K_∞(s)` such that `g κ k = k b` for some `b ∈ GL_p(E_∞)`
-block upper triangular for `wt`. -/
+/-- *The Iwasawa decomposition at the infinite places.* Let {lean}`S` be an isotropic splitting of
+{forward_lean}`diag s` over $`E_{\infty}` with isotropic frame {name}`k`. For every ranking
+{lean}`wt` of the frame by a preorder and every $`g \in G_{\infty}(s)` there is
+$`\kappa \in K_{\infty}(s)` such that $`g \kappa k = k b` for some
+$`b \in \operatorname{GL}_p(E_{\infty})` block upper triangular for {lean}`wt`. -/
 theorem exists_mem_infiniteAdelicUnitaryGroup_maxCompact_mul_mul_k_eq_k_mul
     (S : IsotropicSplitting (diagonal fun i ↦ ((s i : ℤ) : InfiniteAdeleRing E)) A₀ p)
     (wt : p → α) (g : infiniteAdelicUnitaryGroup E s) :
@@ -100,11 +115,12 @@ theorem exists_mem_infiniteAdelicUnitaryGroup_maxCompact_mul_mul_k_eq_k_mul
       (hX.trans hY.symm) (hX₀.trans hY₀.symm))
   exact ⟨κ, hκ, b, fun _ _ hij ↦ mem_blockTriangularGroup_iff.mp hb (hr _ _ hij), h⟩
 
-/-- **The Iwasawa decomposition at the infinite places, with the Levi decomposition.** Under the
-hypotheses of `exists_mem_infiniteAdelicUnitaryGroup_maxCompact_mul_mul_k_eq_k_mul`, for a unit
-`j` of `E_∞` with `star j = -j`, every `g ∈ G_∞(s)` has a right translate `g κ`, `κ ∈ K_∞(s)`,
-that is the product `n(c, z) m(b, g₀)` of a unipotent element and the Levi element of some
-`b ∈ GL_p(E_∞)` block upper triangular for `wt` and some `g₀` in the unitary group of the core. -/
+/-- *The Iwasawa decomposition at the infinite places, with the Levi decomposition.* Under the
+hypotheses of {name}`exists_mem_infiniteAdelicUnitaryGroup_maxCompact_mul_mul_k_eq_k_mul`, for a
+unit {lean}`j` of $`E_{\infty}` with {lean}`star j = -j`, every $`g \in G_{\infty}(s)` has a right
+translate $`g \kappa`, $`\kappa \in K_{\infty}(s)`, that is the product $`n(c, z) m(b, g_0)` of a
+unipotent element and the Levi element of some $`b \in \operatorname{GL}_p(E_{\infty})` block upper
+triangular for {lean}`wt` and some $`g_0` in the unitary group of the core. -/
 theorem exists_mem_infiniteAdelicUnitaryGroup_maxCompact_mul_eq_unipotent_mul_levi
     (S : IsotropicSplitting (diagonal fun i ↦ ((s i : ℤ) : InfiniteAdeleRing E)) A₀ p)
     {j : (InfiniteAdeleRing E)ˣ} (hj : star (j : InfiniteAdeleRing E) = -j) (wt : p → α)

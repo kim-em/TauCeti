@@ -10,39 +10,45 @@ import TauCeti.LinearAlgebra.Matrix.HermiteNormalForm.Valuation.Pair
 import TauCeti.LinearAlgebra.Matrix.SubalgebraEntries
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IntegralWitt
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.FrameSaturation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point lattices with the same intersection with a subspace
 
-Let `V = (J, x)` be a hermitian space with adelic frame over a CM field `E` containing a primitive
-fourth and a primitive seventh root of unity, and let `W` be the span of the columns of a matrix
-`B` over the finite adeles `𝔸ᶠ` with a left inverse over `𝔸ᶠ`. If the point lattices of two
-finite unitary points `g` and `g'` have the same intersection with `W`, then some finite unitary
-point `a` fixes `W` pointwise and carries the lattice of `g` to the lattice of `g'`:
-`Λ_{a g} = Λ_{g'}`.
+Let $`V = (J, x)` be a hermitian space with adelic frame over a CM field $`E` containing a primitive
+fourth and a primitive seventh root of unity, and let $`W` be the span of the columns of a matrix
+$`B` over the finite adeles $`\mathbb{A}^f` with a left inverse over $`\mathbb{A}^f`. If the point
+lattices of two finite unitary points $`g` and $`g'` have the same intersection with $`W`, then some
+finite unitary point $`a` fixes $`W` pointwise and carries the lattice of $`g` to the lattice of
+$`g'`: $`\Lambda_{a g} = \Lambda_{g'}`.
 
-The proof first changes the basis `B` to `B * U` so that its coordinates `(x_f g)⁻¹ B U` in the
-frame of `g` are primitive: integral with an integral left inverse. This uses that `Ô` is a
-valuation pair in `𝔸ᶠ`. Equality of the intersections makes the coordinates `(x_f g')⁻¹ B U` in
-the frame of `g'` integral and saturated, hence primitive as well
-(`Matrix.exists_integral_mul_eq_one_of_reflects_integrality`). Both coordinate matrices of `B * U`
-have the Gram matrix `(B * U)ᴴ J (B * U)`, so Witt's theorem over `Ô` gives `k` in the integral
-subgroup `K₀` carrying the first to the second, and `a = g' k g⁻¹` is the point sought.
+The proof first changes the basis $`B` to $`B \cdot U` so that its coordinates $`(x_f g)^{-1} B U`
+in the frame of $`g` are primitive: integral with an integral left inverse. This uses that
+{forward_lean}`Ô` is a valuation pair in $`\mathbb{A}^f`. Equality of the intersections makes the
+coordinates $`(x_f g')^{-1} B U` in the frame of $`g'` integral and saturated, hence primitive as
+well ({name}`Matrix.exists_integral_mul_eq_one_of_reflects_integrality`). Both coordinate matrices
+of $`B \cdot U` have the Gram matrix $`(B U)^{H} J (B U)`, so Witt's theorem over {forward_lean}`Ô`
+gives $`k` in the integral subgroup $`K_0` carrying the first to the second, and $`a = g' k g^{-1}`
+is the point sought.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.exists_mul_eq_and_finiteLattice_mul_eq`: if `Λ_g ∩ W = Λ_{g'} ∩ W`,
-  some finite unitary point `a` fixes `W` and satisfies `Λ_{a g} = Λ_{g'}`.
+* {forward}`TauCeti.FramedHermitianSpace.exists_mul_eq_and_finiteLattice_mul_eq`: if
+  $`\Lambda_g \cap W = \Lambda_{g'} \cap W`, some finite unitary point $`a` fixes $`W` and satisfies
+  $`\Lambda_{a g} = \Lambda_{g'}`.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/Weil/Periods/PointLattice.lean`, declarations
-`New.Grading.exists_lattice_inclXFin_mul_eq` and `New.Grading.exists_isPrimitiveMatrix_basis`.
-Here `W` is any subspace with a basis that has a left inverse, in place of the complement `X^⊥` of
-a graded space, and the last step of the source, which identifies a point fixing `X^⊥` with a point
-of `U(X)`, is left out.
+[grh/src/Lib/Weil/Periods/PointLattice.lean][PointLattice], declarations the source's lattice lemma
+and the source's primitive basis lemma. Here $`W` is any subspace with a basis that has a left
+inverse, in place of the complement $`X^{\perp}` of a graded space, and the last step of the source,
+which identifies a point fixing $`X^{\perp}` with a point of $`U(X)`, is left out.
+
+[PointLattice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/PointLattice.lean
 -/
 
 public section
@@ -56,8 +62,8 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ι → ℤˣ}
   (V : FramedHermitianSpace E s)
 
-/-- The Gram matrix of the coordinates `(x_f u)⁻¹ C` of a matrix `C` in the frame of `u` is the
-matrix of finite pairings of the columns of `C`. -/
+/-- The Gram matrix of the coordinates $`(x_f u)^{-1} C` of a matrix {lean}`C` in the frame of
+{lean}`u` is the matrix of finite pairings of the columns of {lean}`C`. -/
 private theorem conjTranspose_mul_apply_eq_finiteForm {κ : Type*} (u : finiteAdelicUnitaryGroup E ι)
     (C : Matrix ι κ 𝔸ᶠ[E]) (i j : κ) :
     (((↑(V.frame.2 * u)⁻¹ : Matrix ι ι 𝔸ᶠ[E]) * C)ᴴ * ((↑(V.frame.2 * u)⁻¹ : Matrix ι ι 𝔸ᶠ[E]) * C))
@@ -66,8 +72,8 @@ private theorem conjTranspose_mul_apply_eq_finiteForm {κ : Type*} (u : finiteAd
   simp only [Matrix.mul_apply (M := (_ : Matrix ι κ 𝔸ᶠ[E])ᴴ), dotProduct, col_apply,
     conjTranspose_apply, Pi.star_apply]
 
-/-- If `k` carries the coordinates of `B` in the frame of `g` to those in the frame of `g'`, then
-`g' k g⁻¹` fixes `B`, read in rational coordinates. -/
+/-- If {lean}`k` carries the coordinates of {lean}`B` in the frame of {lean}`g` to those in the
+frame of {lean}`g'`, then $`g' k g^{-1}` fixes {lean}`B`, read in rational coordinates. -/
 private theorem frame_mul_mul_inv_mul_eq {κ : Type*} {g g' k : finiteAdelicUnitaryGroup E ι}
     {B : Matrix ι κ 𝔸ᶠ[E]} (hk : ((k : GL ι 𝔸ᶠ[E]) : Matrix ι ι 𝔸ᶠ[E]) *
       ((↑(V.frame.2 * g)⁻¹ : Matrix ι ι 𝔸ᶠ[E]) * B) =
@@ -79,12 +85,13 @@ private theorem frame_mul_mul_inv_mul_eq {κ : Type*} {g g' k : finiteAdelicUnit
   rw [hk]
   simp [← Matrix.mul_assoc]
 
-/-- **Lattices with the same intersection with a subspace are conjugate by a point fixing it.**
-Let `E` contain a primitive fourth and a primitive seventh root of unity, and let `B` have a left
-inverse over `𝔸ᶠ`. If the point lattices of `g` and `g'` have the same preimage under `B`, then
-some finite unitary point `a`, read in rational coordinates as `x_f a x_f⁻¹`, fixes the columns of
-`B` and carries the lattice of `g` to the lattice of `g'`. `B` is assumed to have a left inverse
-`M` over `𝔸ᶠ`. -/
+/-- *Lattices with the same intersection with a subspace are conjugate by a point fixing it.* Let
+{lean}`E` contain a primitive fourth and a primitive seventh root of unity, and let {lean}`B` have a
+left inverse over $`\mathbb{A}^f`. If the point lattices of {lean}`g` and {lean}`g'` have the same
+preimage under {lean}`B`, then some finite unitary point $`a`, read in rational coordinates as
+$`x_f a x_f^{-1}`, fixes the columns of {lean}`B` and carries the lattice of {lean}`g` to the
+lattice of {lean}`g'`. {lean}`B` is assumed to have a left inverse {lean}`M` over $`\mathbb{A}^f`.
+-/
 theorem exists_mul_eq_and_finiteLattice_mul_eq {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4)
     (h₇ : IsPrimitiveRoot ζ₇ 7) {κ : Type*} [Fintype κ] [DecidableEq κ]
     {g g' : finiteAdelicUnitaryGroup E ι} {B : Matrix ι κ 𝔸ᶠ[E]} {M : Matrix κ ι 𝔸ᶠ[E]}

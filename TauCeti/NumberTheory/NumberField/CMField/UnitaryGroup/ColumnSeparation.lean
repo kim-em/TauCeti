@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLev
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FirstMinimum.Definite
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.ModEq
 
+set_option doc.verso true
+
 /-!
 # Separation of rational columns at principal level
 
@@ -19,9 +21,11 @@ the difference of their last columns divided by the level generator is integral 
 frame. Its Euclidean length is bounded below by the first minimum of the smaller space. This
 is the arithmetic separation needed for summing the nonidentity terms of an unfolded period.
 
-The separation estimate is that of `New.Space.IsLastColumn.le_norm_archCoords_sub` in
-`New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean` of
+The separation estimate is that of the source's last-column separation lemma in
+[New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean][DeepLevelPoincarePeriod] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1).
+
+[DeepLevelPoincarePeriod]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean
 -/
 
 public noncomputable section
@@ -88,9 +92,9 @@ private theorem modEq_finite_col_translate (V : FramedHermitianSpace E s)
     simpa only [Matrix.one_apply, hi, ite_true, ite_false, Subalgebra.coe_one, Subalgebra.coe_zero]
       using h
 
-/-- At a principal level, different rational last columns in the orthogonal sum with the
-standard line are separated in the frame translated by `x ⊕ 1`. The separation is at least
-`R` times the smaller space's truncated first minimum, where `R` bounds the infinite-place
+/-- At a principal level, different rational last columns in the orthogonal sum with the standard
+line are separated in the frame translated by $`x \oplus 1`. The separation is at least {lean}`R`
+times the smaller space's truncated first minimum, where {lean}`R` bounds the infinite-place
 absolute values of the level generator from below. -/
 theorem le_norm_archCoords_sub_of_mem_principalUnitaryLevel (V : FramedHermitianSpace E s)
     (x k k' : adelicUnitaryGroup E s) (a : 𝓞 E) {R : ℝ}

@@ -9,22 +9,31 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FirstMinimum
 import Mathlib.NumberTheory.NumberField.House
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PointLattice.Basic
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.TraceCoordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first minimum of a definite space
 
-Let `V` be a hermitian space over a CM field `E` with an adelic frame of signs `(1, …, 1)`. Its
-truncated first minimum is one (`TauCeti.FramedHermitianSpace.firstMinimum_eq_one_of_definite`).
-For a nonzero lattice vector `y`, the Hermitian norm `y* J y` is a nonzero algebraic integer, so
-some conjugate has absolute value at least one. At the corresponding infinite place it is bounded
-by the squared length of the archimedean coordinates of `y`, so `y` has length at least one.
+Let $`V` be a hermitian space over a CM field $`E` with an adelic frame of signs $`(1, \ldots, 1)`.
+Its truncated first minimum is one
+({forward}`TauCeti.FramedHermitianSpace.firstMinimum_eq_one_of_definite`). For a nonzero lattice
+vector $`y`, the Hermitian norm $`y^* J y` is a nonzero algebraic integer, so some conjugate has
+absolute value at least one. At the corresponding infinite place it is bounded by the squared length
+of the archimedean coordinates of $`y`, so $`y` has length at least one.
 
 In particular the standard space has first minimum one
-(`TauCeti.FramedHermitianSpace.firstMinimum_standard`).
+({forward}`TauCeti.FramedHermitianSpace.firstMinimum_standard`).
 
-This is `New.Space.one_le_firstMinimum` in `src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean`
-of [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean)
-at `bc0e48a9c6` (Apache 2.0, descended from lsernau/grh-lean).
+This is [New.Space.one_le_firstMinimum][FirstMinimumShortBases-616] in
+[src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean][FirstMinimumShortBases] of
+[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean)
+at [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from lsernau/grh-lean).
+
+[FirstMinimumShortBases]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[FirstMinimumShortBases-616]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean#L616
 -/
 
 public section
@@ -35,7 +44,7 @@ namespace TauCeti.FramedHermitianSpace
 
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
 
-/-- **The first minimum of a definite space.** A space of signs `(1, …, 1)` has truncated first
+/-- *The first minimum of a definite space.* A space of signs $`(1, \ldots, 1)` has truncated first
 minimum one: the Hermitian norm of a nonzero lattice vector is a nonzero algebraic integer, so
 it has a conjugate of absolute value at least one. -/
 @[simp]

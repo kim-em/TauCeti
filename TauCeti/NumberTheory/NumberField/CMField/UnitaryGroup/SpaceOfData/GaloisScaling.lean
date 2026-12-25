@@ -6,42 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear maps of the space of data that scale the finite translations
 
-Let `E` be a CM field with Weil data `W`, self-dual character `ψ₀` of the finite adeles `𝔸_f`
-(`TauCeti.WeilData.selfDualAddChar`), and space of data `𝒮(V)` of signs `s`, with finite part
-`𝒮_f(V)` and Heisenberg operators `ϱ(finVec x)` for `x ∈ 𝔸_fⁿ`. Let `σ` be a ring endomorphism of
-`ℂ`, `b ∈ 𝔸_f`, and `L` a `σ`-semilinear map of `𝒮(V)`. The map `L` **scales the finite
-translations by `b`** when
+Let $`E` be a CM field with Weil data $`W`, self-dual character $`\psi_0` of the finite adeles
+$`\mathbb{A}_f` ({name}`TauCeti.WeilData.selfDualAddChar`), and space of data $`\mathcal{S}(V)` of
+signs $`s`, with finite part $`\mathcal{S}_f(V)` and Heisenberg operators
+$`\varrho(\operatorname{finVec}(x))` for $`x \in \mathbb{A}_f^n`. Let $`\sigma` be a ring
+endomorphism of $`\mathbb{C}`, $`b \in \mathbb{A}_f`, and $`L` a $`\sigma`-semilinear map of
+$`\mathcal{S}(V)`. The map $`L` *scales the finite translations by $`b`* when
 
-* `σ(ψ₀(z)) = ψ₀(b * star b * z)` for every `z ∈ 𝔸_f`;
-* `L` maps `𝒮_f(V)` into itself;
-* `L(ϱ(finVec x) f) = ϱ(finVec (b x)) L(f)` for `f ∈ 𝒮_f(V)` and `x ∈ 𝔸_fⁿ`.
+* $`\sigma(\psi_0(z)) = \psi_0(b \cdot \operatorname{star}(b) \cdot z)` for every
+  $`z \in \mathbb{A}_f`;
+* $`L` maps $`\mathcal{S}_f(V)` into itself;
+* $`L(\varrho(\operatorname{finVec}(x)) f) = \varrho(\operatorname{finVec}(b x)) L(f)` for
+  $`f \in \mathcal{S}_f(V)` and $`x \in \mathbb{A}_f^n`.
 
 These are the hypotheses of the Galois law of the finite Weil representation. The first of them
-alone forces `b` to be a unit: since `σ` is injective, the characters `ψ₀` and
-`z ↦ ψ₀(b * star b * z)` have the same kernel. In general, if `z ↦ ψ₀(c z)` has the same kernel
-as `ψ₀`, the self-duality of `Ô` for `ψ₀` gives `c z ∈ Ô ↔ z ∈ Ô`, and then `c` is a unit
-(`IsDedekindDomain.FiniteAdeleRing.isUnit_of_forall_mul_mem_integralAdeles_iff`); for
-`c = b * star b` this makes `b` a unit (`TauCeti.WeilData.isUnit_of_forall_map_selfDualAddChar_eq`).
+alone forces $`b` to be a unit: since $`\sigma` is injective, the characters $`\psi_0` and
+$`z \mapsto \psi_0(b \cdot \operatorname{star}(b) \cdot z)` have the same kernel. In general, if
+$`z \mapsto \psi_0(c z)` has the same kernel as $`\psi_0`, the self-duality of {forward_lean}`Ô` for
+$`\psi_0` gives $`c z \in \hat{O} \iff z \in \hat{O}`, and then $`c` is a unit
+({name}`IsDedekindDomain.FiniteAdeleRing.isUnit_of_forall_mul_mem_integralAdeles_iff`); for
+$`c = b \cdot \operatorname{star}(b)` this makes $`b` a unit
+({name}`TauCeti.WeilData.isUnit_of_forall_map_selfDualAddChar_eq`).
 
 ## Main definitions
 
-* `TauCeti.WeilData.ScalesTranslations`: the hypotheses above on `σ`, `b` and `L`.
+* {forward}`TauCeti.WeilData.ScalesTranslations`: the hypotheses above on $`\sigma`, $`b` and $`L`.
 
 ## Main results
 
-* `TauCeti.WeilData.ScalesTranslations.isUnit`: a map scaling the finite translations by `b`
-  forces `b` to be a unit.
+* {forward}`TauCeti.WeilData.ScalesTranslations.isUnit`: a map scaling the finite translations by
+  $`b` forces $`b` to be a unit.
 
 ## Attribution
 
-Adapts `New.Space.ScalesTranslations` and `New.Space.ScalesTranslations.isUnit` in
-`grh/src/Lib/Weil/DualPair/GaloisLaw.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-revision 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC).
-The proofs here were written independently.
+Adapts the source's structure New.Space.ScalesTranslations and its lemma
+New.Space.ScalesTranslations.isUnit in [grh/src/Lib/Weil/DualPair/GaloisLaw.lean][GaloisLaw] of
+grh-lean (https://github.com/lsernau/grh-lean, revision 72fead102f663d5c7a407964a13dc0cf9d977207,
+Apache 2.0, Copyright 2026 Anthropic, PBC). The proofs here were written independently.
+
+[GaloisLaw]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/GaloisLaw.lean
 -/
 
 public section
@@ -56,26 +66,30 @@ namespace TauCeti.WeilData
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W : WeilData Φ)
   {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- A `σ`-semilinear map `L` of the space of data **scales the finite translations by `b`**:
-`σ(ψ₀(z)) = ψ₀(b * star b * z)` for every finite adele `z`, `L` maps the finite part `𝒮_f(V)` into
-itself, and `L(ϱ(finVec x) f) = ϱ(finVec (b x)) L(f)` for `f ∈ 𝒮_f(V)` and `x ∈ 𝔸_fⁿ`.
+/-- A {lean}`σ`-semilinear map {lean}`L` of the space of data *scales the finite translations by
+{lean}`b`*: $`\sigma(\psi_0(z)) = \psi_0(b \cdot \operatorname{star}(b) \cdot z)` for every finite
+adele $`z`, {lean}`L` maps the finite part $`\mathcal{S}_f(V)` into itself, and
+$`L(\varrho(\operatorname{finVec}(x)) f) = \varrho(\operatorname{finVec}(b x)) L(f)` for
+$`f \in \mathcal{S}_f(V)` and $`x \in \mathbb{A}_f^n`.
 
 These are the conditions satisfied by the Galois conjugation of data, and the hypotheses of the
 Galois law of the finite Weil representation. -/
 structure ScalesTranslations (s : n → ℤˣ) (σ : ℂ →+* ℂ) (b : 𝔸ᶠ[E])
     (L : W.spaceOfData s →ₛₗ[σ] W.spaceOfData s) : Prop where
-  /-- `σ(ψ₀(z)) = ψ₀(b * star b * z)`. -/
+  /-- $`\sigma(\psi_0(z)) = \psi_0(b \cdot \operatorname{star}(b) \cdot z)`. -/
   map_selfDualAddChar (z : 𝔸ᶠ[E]) :
     σ (W.selfDualAddChar z) = W.selfDualAddChar (b * star b * z)
-  /-- `L` maps the finite part into itself. -/
+  /-- {lean}`L` maps the finite part into itself. -/
   mapsTo_finitePart : Set.MapsTo L (W.finitePart s) (W.finitePart s)
-  /-- `L(ϱ(finVec x) f) = ϱ(finVec (b x)) L(f)` on the finite part. -/
+  /-- $`L(\varrho(\operatorname{finVec}(x)) f) = \varrho(\operatorname{finVec}(b x)) L(f)` on the
+  finite part. -/
   map_dataHeisenbergRep_finVec {f : W.spaceOfData s} (hf : f ∈ W.finitePart s)
     (x : n → 𝔸ᶠ[E]) :
     L (W.dataHeisenbergRep s (W.finVec x) f) = W.dataHeisenbergRep s (W.finVec (b • x)) (L f)
 
-/-- **A map scaling the finite translations by `b` forces `b` to be a unit.** Only the scaling
-`σ(ψ₀(z)) = ψ₀(b * star b * z)` of the self-dual character is used. -/
+/-- *A map scaling the finite translations by {lean}`b` forces {lean}`b` to be a unit.* Only the
+scaling $`\sigma(\psi_0(z)) = \psi_0(b \cdot \operatorname{star}(b) \cdot z)` of the self-dual
+character is used. -/
 theorem ScalesTranslations.isUnit {s : n → ℤˣ} {σ : ℂ →+* ℂ} {b : 𝔸ᶠ[E]}
     {L : W.spaceOfData s →ₛₗ[σ] W.spaceOfData s} (hL : W.ScalesTranslations s σ b L) :
     IsUnit b :=

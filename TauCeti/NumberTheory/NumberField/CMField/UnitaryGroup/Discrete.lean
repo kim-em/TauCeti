@@ -12,50 +12,60 @@ import TauCeti.Topology.Algebra.Group.Cocompact
 import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 import TauCeti.Topology.Algebra.Group.Subgroup
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discreteness of the rational points of the adelic unitary group
 
-Let `E` be a CM field with infinite adeles `E_∞`, finite adeles `𝔸_f` and adeles
-`𝔸 = E_∞ × 𝔸_f`, let `s` be a sign vector, and let `G(s) = G_∞(s) × G_f` be the adelic unitary
-group, where `G_∞(s) = U(diag s)(E_∞)` and `G_f = U(1_n)(𝔸_f)`. This file proves that the rational
-points of a hermitian space with an adelic frame are discrete, which makes quotients by these
-rational points meaningful:
+Let $`E` be a CM field with infinite adeles $`E_{\infty}`, finite adeles $`\mathbb{A}_f` and adeles
+$`\mathbb{A} = E_{\infty} \times \mathbb{A}_f`, let $`s` be a sign vector, and let
+$`G(s) = G_{\infty}(s) \times G_f` be the adelic unitary group, where
+$`G_{\infty}(s) = U(\operatorname{diag}(s))(E_{\infty})` and $`G_f = U(1_n)(\mathbb{A}_f)`. This
+file proves that the rational points of a hermitian space with an adelic frame are discrete, which
+makes quotients by these rational points meaningful:
 
-* For a space `V = (J, x)` with an adelic frame of signs `s`, the rational points
-  `Γ_V = x⁻¹ U(J)(E⁺) x` form a discrete subgroup of `G(s)`. Indeed, `E` is discrete in `𝔸`, so
-  the matrices `x g x⁻¹ - 1` with entries in a small neighbourhood of `0` in `𝔸` form a
-  neighbourhood of `1` in `G(s)` meeting `Γ_V` only in `1`.
-* When the archimedean group `G_∞(s)` is compact, as for the definite signs `s = (1, …, 1)`
-  (`TauCeti.isCompact_infiniteAdelicUnitaryGroup_of_forall_eq`), the projection `G(s) → G_f` is
-  proper (`TauCeti.adelicUnitaryGroup.isProperMap_finitePart`). Then the finite rational points
-  `Γ_{V,f}`, the image of `Γ_V` in `G_f`, form a discrete subgroup of `G_f` as well: the elements
-  of `Γ_V` whose finite component lies in the compact open subgroup `K₀ = G_f ∩ GL_n(Ô)` lie in
-  the compact set `G_∞(s) × K₀`, so there are finitely many of them.
+* For a space $`V = (J, x)` with an adelic frame of signs $`s`, the rational points
+  $`\Gamma_V = x^{-1} U(J)(E^+) x` form a discrete subgroup of $`G(s)`. Indeed, $`E` is discrete in
+  $`\mathbb{A}`, so the matrices $`x g x^{-1} - 1` with entries in a small neighbourhood of $`0` in
+  $`\mathbb{A}` form a neighbourhood of $`1` in $`G(s)` meeting $`\Gamma_V` only in $`1`.
+* When the archimedean group $`G_{\infty}(s)` is compact, as for the definite signs
+  $`s = (1, \ldots, 1)` ({name}`TauCeti.isCompact_infiniteAdelicUnitaryGroup_of_forall_eq`), the
+  projection $`G(s) \to G_f` is proper ({name}`TauCeti.adelicUnitaryGroup.isProperMap_finitePart`).
+  Then the finite rational points $`\Gamma_{V,f}`, the image of $`\Gamma_V` in $`G_f`, form a
+  discrete subgroup of $`G_f` as well: the elements of $`\Gamma_V` whose finite component lies in
+  the compact open subgroup $`K_0 = G_f \cap \operatorname{GL}_n(\hat{O})` lie in the compact set
+  $`G_{\infty}(s) \times K_0`, so there are finitely many of them.
 
-The discreteness of `Γ_V` is what makes `Γ_V \ G(s)` a quotient by a discrete group, over which
-automorphic forms are integrated; for definite spaces the discreteness of `Γ_{V,f}`, together with
-the compactness of the levels `K`, makes the stabilisers `Γ_{V,f} ∩ g K g⁻¹` finite, as the class
-sums of algebraic modular forms need.
+The discreteness of $`\Gamma_V` is what makes $`\Gamma_V \backslash G(s)` a quotient by a discrete
+group, over which automorphic forms are integrated; for definite spaces the discreteness of
+$`\Gamma_{V,f}`, together with the compactness of the levels $`K`, makes the stabilisers
+$`\Gamma_{V,f} \cap g K g^{-1}` finite, as the class sums of algebraic modular forms need.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.discreteTopology_rationalPoints`: `Γ_V` is discrete in `G(s)`.
-* `TauCeti.FramedHermitianSpace.discreteTopology_finiteRationalPoints`: if `G_∞(s)` is compact,
-  for instance for the signs `(1, …, 1)`, then `Γ_{V,f}` is discrete in `G_f`.
+* {forward}`TauCeti.FramedHermitianSpace.discreteTopology_rationalPoints`: $`\Gamma_V` is discrete
+  in $`G(s)`.
+* {forward}`TauCeti.FramedHermitianSpace.discreteTopology_finiteRationalPoints`: if $`G_{\infty}(s)`
+  is compact, for instance for the signs $`(1, \ldots, 1)`, then $`\Gamma_{V,f}` is discrete in
+  $`G_f`.
 
 ## References
 
-* V. Platonov and A. Rapinchuk, *Algebraic Groups and Number Theory*, Academic Press (1994),
+* V. Platonov and A. Rapinchuk, _Algebraic Groups and Number Theory_, Academic Press (1994),
   Chapter 5.
-* B. H. Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), 61–93, §§1, 4.
+* B. H. Gross, _Algebraic modular forms_, Israel J. Math. 113 (1999), 61–93, §§1, 4.
 
 ## Attribution
 
-These statements are those of the instance `DiscreteTopology W.Γf` and
-`New.Space.discreteTopology_Gamma` in the files `src/Lib/Adelic/Unitary/WeakApproximation.lean`
-and `src/Lib/Adelic/Adeles/StrongApproximation.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC); the
+These statements are those of the instance asserting {name}`DiscreteTopology` for the finite
+rational points $`\Gamma_{V,f}` and the source's theorem on the discreteness of the rational points
+$`\Gamma_V` in the files
+[src/Lib/Adelic/Unitary/WeakApproximation.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/Unitary/WeakApproximation.lean)
+and
+[src/Lib/Adelic/Adeles/StrongApproximation.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/Adeles/StrongApproximation.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC); the
 formalization here is independent of that code.
 -/
 
@@ -74,9 +84,10 @@ namespace FramedHermitianSpace
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintype ι]
   [DecidableEq ι] {s : ι → ℤˣ}
 
-/-- As `E` is discrete in `𝔸`, some neighbourhood `N` of `0` in `𝔸` meets `E` only in `0`, and the
-`g ∈ G(s)` such that every entry of `x g x⁻¹ - 1` lies in `N` form a neighbourhood of `1` in `G(s)`
-whose preimage under the rational embedding is `{1}`. -/
+/-- As {lean}`E` is discrete in $`\mathbb{A}`, some neighbourhood $`N` of $`0` in $`\mathbb{A}`
+meets {lean}`E` only in $`0`, and the $`g \in G(s)` such that every entry of $`x g x^{-1} - 1` lies
+in $`N` form a neighbourhood of $`1` in $`G(s)` whose preimage under the rational embedding is
+$`\{1\}`. -/
 private theorem exists_mem_nhds_one_eq_one_of_rationalEmbedding_mem
     (V : FramedHermitianSpace E s) :
     ∃ W ∈ 𝓝 (1 : adelicUnitaryGroup E s), ∀ γ, V.rationalEmbedding γ ∈ W → γ = 1 := by
@@ -117,10 +128,11 @@ private theorem exists_mem_nhds_one_eq_one_of_rationalEmbedding_mem
   rw [Set.mem_preimage, hc_rat] at hγij
   exact sub_eq_zero.1 (hmem _ hγij)
 
-/-- **The rational points of a space with an adelic frame are discrete**: `Γ_V = x⁻¹ U(J)(E⁺) x`
-is a discrete subgroup of `G(s)`. As `E` is discrete in `𝔸`, some neighbourhood `N` of `0` in `𝔸`
-meets `E` only in `0`, and the `g ∈ G(s)` such that every entry of `x g x⁻¹ - 1` lies in `N` form a
-neighbourhood of `1` meeting `Γ_V` only in `1`. -/
+/-- *The rational points of a space with an adelic frame are discrete*:
+$`\Gamma_V = x^{-1} U(J)(E^+) x` is a discrete subgroup of $`G(s)`. As {lean}`E` is discrete in
+$`\mathbb{A}`, some neighbourhood $`N` of $`0` in $`\mathbb{A}` meets {lean}`E` only in $`0`, and
+the $`g \in G(s)` such that every entry of $`x g x^{-1} - 1` lies in $`N` form a neighbourhood of
+$`1` meeting $`\Gamma_V` only in $`1`. -/
 instance discreteTopology_rationalPoints (V : FramedHermitianSpace E s) :
     DiscreteTopology V.rationalPoints := by
   obtain ⟨W, hW, hW1⟩ := V.exists_mem_nhds_one_eq_one_of_rationalEmbedding_mem
@@ -128,11 +140,11 @@ instance discreteTopology_rationalPoints (V : FramedHermitianSpace E s) :
   exact V.rationalEmbedding.discreteTopology_range_of_finite_preimage hW
     ((Set.finite_singleton 1).subset hW1)
 
-/-- **For definite signs the finite rational points are discrete**: if the archimedean group
-`G_∞(s)` is compact, as for the signs `(1, …, 1)`, then `Γ_{V,f}` is a discrete subgroup of `G_f`.
-The projection `G(s) → G_f` is then proper, so the elements of the discrete subgroup `Γ_V` with
-finite component in the compact open subgroup `K₀` lie in a compact set, and there are finitely
-many of them. -/
+/-- *For definite signs the finite rational points are discrete*: if the archimedean group
+$`G_{\infty}(s)` is compact, as for the signs $`(1, \ldots, 1)`, then $`\Gamma_{V,f}` is a discrete
+subgroup of $`G_f`. The projection $`G(s) \to G_f` is then proper, so the elements of the discrete
+subgroup $`\Gamma_V` with finite component in the compact open subgroup $`K_0` lie in a compact set,
+and there are finitely many of them. -/
 instance discreteTopology_finiteRationalPoints [CompactSpace (infiniteAdelicUnitaryGroup E s)]
     (V : FramedHermitianSpace E s) : DiscreteTopology V.finiteRationalPoints := by
   have hC := (adelicUnitaryGroup.isProperMap_finitePart s).isCompact_preimage

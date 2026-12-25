@@ -8,42 +8,54 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.AdelicLattice
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Minkowski.Reduction
 import TauCeti.NumberTheory.NumberField.CMField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short vectors in lattices with an orthogonal rational frame
 
-Let `E` be a CM field with `f` infinite places and root discriminant `rd_E`, `𝔸_f` its finite
-adeles and `Ô` the integral ones. For `x ∈ E^κ` let `‖x‖² = ∑_i ∑_w w(x_i)²` be the squared
-Euclidean length over all infinite places together. Let `y` be a `κ × s` matrix over `E` with
-independent columns that are orthogonal for the standard Hermitian form, `yᴴ y = diag(q)`, and let
-`a ∈ GL_s(𝔸_f)`. The lattice `L` spanned over `Ô` by the columns of `y a` has rank `s` and
-discriminant `d_s(L)` (`NumberField.IsCMField.latticeDiscriminant`).
+Let $`E` be a CM field with $`f` infinite places and root discriminant $`rd_E`, $`\mathbb{A}_f` its
+finite adeles and {forward_lean}`Ô` the integral ones. For $`x \in E^{\kappa}` let
+$`\|x\|^2 = \sum_i \sum_w w(x_i)^2` be the squared Euclidean length over all infinite places
+together. Let $`y` be a $`\kappa \times s` matrix over $`E` with independent columns that are
+orthogonal for the standard Hermitian form, $`y^H y = \operatorname{diag}(q)`, and let
+$`a \in \operatorname{GL}_s(\mathbb{A}_f)`. The lattice $`L` spanned over {forward_lean}`Ô` by the
+columns of $`y a` has rank $`s` and discriminant $`d_s(L)`
+({name}`NumberField.IsCMField.latticeDiscriminant`).
 
-Then `E^s ∩ a Ô^s` contains a basis `v_1, …, v_s` of `E^s` with
-`(∏_j ‖y v_j‖)^(2f) ≤ (f s rd_E)^(f s) · d_s(L)`. This is the short-vector bound behind Siegel's
-lemma in the ambient rational lattice `E^κ ∩ u Ô^κ`, applied to the adelic saturated lattice of
-the orthogonal complement. It comes from the adelic Minkowski second theorem (Bombieri–Vaaler).
+Then $`E^s \cap a \hat{O}^s` contains a basis $`v_1, \ldots, v_s` of $`E^s` with
+$`(\prod_j \|y v_j\|)^{2f} \le (f s rd_E)^{f s} \cdot d_s(L)`. This is the short-vector bound behind
+Siegel's lemma in the ambient rational lattice $`E^{\kappa} \cap u \hat{O}^{\kappa}`, applied to the
+adelic saturated lattice of the orthogonal complement. It comes from the adelic Minkowski second
+theorem (Bombieri–Vaaler).
 
 ## Main results
 
-* `exists_linearIndependent_prod_le_mul_latticeDiscriminant_of_conjTranspose_mul_eq_diagonal`:
+* {forward (full := NumberField.FiniteAdeleRing.exists_linearIndependent_prod_le_mul_latticeDiscriminant_of_conjTranspose_mul_eq_diagonal)}`exists_linearIndependent_prod_le_mul_latticeDiscriminant_of_conjTranspose_mul_eq_diagonal`:
   the bound above.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean`, declarations
-`New.Filling.one_le_ideleAbs_det_mul_sqrt`, `New.Filling.exists_det_ne_zero_prod_frameLength_le`
-and the part of `New.Filling.siegel_lemma` after the choice of bases (the frame-length formula
-`New.Filling.frameLength_mkAdelicGL` is adapted in `Global/Adeles/Minkowski/Reduction.lean`).
-There the infinite part makes the columns of `y` orthonormal at each place; here the columns of
-`y` are orthogonal over `E` and the infinite part is diagonal. The constant is `8 ^ (f s)` below
-the source's stated `siegel_lemma` bound, whose Minkowski constant is relaxed from `2` to `8`.
+[grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean][SiegelLemma], declarations the source's lemma
+bounding the idele norm of a determinant times a square root below by one,
+[New.Filling.exists\_det\_ne\_zero\_prod\_frameLength\_le][SiegelLemma-495] and the part of the
+source's Siegel lemma after the choice of bases (the frame-length formula
+[New.Filling.frameLength\_mkAdelicGL][SiegelLemma-457] is adapted in
+{module}`TauCeti.NumberTheory.NumberField.Global.Adeles.Minkowski.Reduction`). There the infinite
+part makes the columns of $`y` orthonormal at each place; here the columns of $`y` are orthogonal
+over $`E` and the infinite part is diagonal. The constant is $`8^{f s}` below the source's stated
+Siegel lemma bound, whose Minkowski constant is relaxed from $`2` to $`8`.
 
 ## References
 
-* E. Bombieri and J. Vaaler, *On Siegel's lemma*, Invent. Math. 73 (1983), 11–32, Theorem 3.
+* E. Bombieri and J. Vaaler, _On Siegel's lemma_, Invent. Math. 73 (1983), 11–32, Theorem 3.
+
+[SiegelLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean
+[SiegelLemma-457]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean#L457
+[SiegelLemma-495]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean#L495
 -/
 
 public section
@@ -56,8 +68,9 @@ namespace NumberField.FiniteAdeleRing
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {s : ℕ} {κ : Type*} [Fintype κ]
 
-/-- `|det g|_𝔸 · d_s(L) = 1` for the adelic matrix `g` with finite part `a` and infinite part
-`diag (δ i)_∞`, where the ideles `δ i` have finite part `1` and idele norm `∏ w, w (q i)⁻¹`. -/
+/-- $`|\det g|_{\mathbb{A}} \cdot d_s(L) = 1` for the adelic matrix $`g` with finite part {lean}`a`
+and infinite part $`\operatorname{diag}((\delta i)_\infty)`, where the ideles $`\delta i` have
+finite part $`1` and idele norm $`\prod_w w(q(i))^{-1}`. -/
 private theorem ideleNorm_det_mul_latticeDiscriminant {y : Matrix κ (Fin s) E}
     (hy : LinearIndependent E y.col) {q : Fin s → E} (hq : yᴴ * y = diagonal q)
     (a : GL (Fin s) 𝔸ᶠ[E]) {δ : Fin s → IdeleGroup (𝓞 E) E} (hδf : ∀ i, (δ i : 𝔸[E]).2 = 1)
@@ -82,11 +95,13 @@ private theorem ideleNorm_det_mul_latticeDiscriminant {y : Matrix κ (Fin s) E}
       simpa [hq] using apply_conjTranspose_mul_self_apply_pos (hy.ne_zero i) w
   field_simp
 
-/-- **Short vectors in a lattice with an orthogonal rational frame.** Let `E` be a CM field with
-`f` infinite places and root discriminant `rd_E`, let `y` be a `κ × s` matrix over `E` with
-independent columns and `yᴴ y = diagonal q`, and let `a ∈ GL_s(𝔸_f)`. Then `E^s ∩ a Ô^s`
-contains a basis `v` of `E^s` with `∏_j ‖y v_j‖ ^ (2 f) ≤ (f s rd_E) ^ (f s) · d_s(L)`, where
-`‖x‖² = ∑_i ∑_w w(x_i)²` and `L` is the `Ô`-span of the columns of `y a`. -/
+/-- *Short vectors in a lattice with an orthogonal rational frame.* Let {lean}`E` be a CM field with
+$`f` infinite places and root discriminant $`rd_E`, let {lean}`y` be a $`\kappa \times s` matrix
+over {lean}`E` with independent columns and {lean}`yᴴ * y = diagonal q`, and let
+$`a \in \operatorname{GL}_s(\mathbb{A}_f)`. Then $`E^s \cap a \hat{O}^s` contains a basis $`v` of
+$`E^s` with $`\prod_j \|y v_j\|^{2 f} \le (f s rd_E)^{f s} \cdot d_s(L)`, where
+$`\|x\|^2 = \sum_i \sum_w w(x_i)^2` and $`L` is the {forward_lean}`Ô`-span of the columns of $`y a`.
+-/
 theorem exists_linearIndependent_prod_le_mul_latticeDiscriminant_of_conjTranspose_mul_eq_diagonal
     {y : Matrix κ (Fin s) E} (hy : LinearIndependent E y.col) {q : Fin s → E}
     (hq : yᴴ * y = diagonal q) (a : GL (Fin s) 𝔸ᶠ[E]) :

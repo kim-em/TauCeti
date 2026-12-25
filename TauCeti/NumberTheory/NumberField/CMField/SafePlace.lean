@@ -10,14 +10,16 @@ public import TauCeti.RingTheory.DedekindDomain.PrimesAbove
 import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 
+set_option doc.verso true
+
 /-!
 # Safe places of a CM field
 
 Let `E` be a CM field, `K₀ ⊆ E` a CM subfield (an imaginary quadratic field in the applications),
-`𝔑` an ideal of `𝓞 E` and `β₀ ∈ 𝓞 K₀`. A finite place `w` of `E` is **safe** for `𝔑` and `β₀`
+`𝔑` an ideal of `𝓞 E` and `β₀ ∈ 𝓞 K₀`. A finite place `w` of `E` is *safe* for `𝔑` and `β₀`
 (`TauCeti.IsSafePlace`) if the place `u` of `K₀` below `w` contains `β₀ - b` for some `b ∈ ℤ` with
 `β₀ - b` coprime to its conjugate, `𝔑 ⊄ w`, and `𝔑` lies in no place above `conj u`. Following
-grh-lean (`IsSplitPrimeToDisc`), we say that `u` is **split prime to the discriminant** when it
+grh-lean (`IsSplitPrimeToDisc`), we say that `u` is *split prime to the discriminant* when it
 satisfies the first condition, which is the field `TauCeti.IsSafePlace.exists_sub_intCast_mem`.
 
 Since `β₀ - b` and its conjugate are coprime, they do not both lie in `u`, so `u ≠ conj u`. Hence
@@ -68,7 +70,7 @@ Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
+* \[ShortProof\]: `grh-lean`, https://github.com/lsernau/grh-lean, file
   `src/Lib/GaloisRep/Main/SeedRepresentation.lean`
   (`New.GaloisRep.isSplitPrimeToDisc_below_of_prime_norm`,
   `New.GaloisRep.isSafe_of_notMem_image_below`).
@@ -83,9 +85,11 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
 namespace TauCeti
 
-/-- A finite place `w` of `E` is **safe** for an ideal `𝔑` of `𝓞 E` and `β₀ ∈ 𝓞 K₀` if the
-place `u` of `K₀` below `w` contains `β₀ - b` for some `b ∈ ℤ` with `β₀ - b` coprime to its
-conjugate, `𝔑 ⊄ w`, and `𝔑` lies in no place of `E` above `conj u`. -/
+/-- A finite place {lean}`w` of {lean}`E` is *safe* for an ideal {lean}`𝔑` of {lean}`𝓞 E` and
+$`\beta_0 \in \mathcal{O} K_0` if the place $`u` of {lean}`K₀` below {lean}`w` contains
+$`\beta_0 - b` for some $`b \in \mathbb{Z}` with $`\beta_0 - b` coprime to its conjugate,
+{lean}`¬ 𝔑 ≤ w.asIdeal`, and {lean}`𝔑` lies in no place of {lean}`E` above
+$`\operatorname{conj}(u)`. -/
 structure IsSafePlace [IsCMField K₀] (β₀ : 𝓞 K₀) (𝔑 : Ideal (𝓞 E))
     (w : HeightOneSpectrum (𝓞 E)) : Prop where
   exists_sub_intCast_mem : ∃ b : ℤ, β₀ - b ∈ (w.under (𝓞 K₀)).asIdeal ∧
@@ -99,7 +103,7 @@ namespace IsSafePlace
 variable [IsCMField K₀] {β₀ : 𝓞 K₀} {𝔑 : Ideal (𝓞 E)} {w : HeightOneSpectrum (𝓞 E)}
 
 omit [NumberField E] [IsCMField E] in
-/-- The place of `K₀` below a safe place is split. -/
+/-- The place of {lean}`K₀` below a safe place is split. -/
 theorem conjPlace_under_ne (hs : IsSafePlace β₀ 𝔑 w) :
     (w.under (𝓞 K₀)).conjPlace ≠ w.under (𝓞 K₀) := by
   obtain ⟨b, hb, hcop⟩ := hs.exists_sub_intCast_mem
@@ -108,23 +112,24 @@ theorem conjPlace_under_ne (hs : IsSafePlace β₀ 𝔑 w) :
   exact Ideal.IsPrime.notMem_of_isCoprime_of_mem hcop hb
     (((w.under (𝓞 K₀)).ringOfIntegersComplexConj_mem_iff_of_conjPlace_eq h _).2 hb)
 
-/-- A safe place is split: `conj w ≠ w`. -/
+/-- A safe place is split: $`\operatorname{conj}(w) \ne w`. -/
 theorem conjPlace_ne (hs : IsSafePlace β₀ 𝔑 w) : w.conjPlace ≠ w :=
   conjPlace_ne_of_liesOver (u := w.under (𝓞 K₀)) hs.conjPlace_under_ne
 
-/-- At a safe place `w`, the ideal `𝔑` is not contained in `conj w`, which lies over the
-conjugate of the place below `w`. -/
+/-- At a safe place {lean}`w`, the ideal {lean}`𝔑` is not contained in $`\operatorname{conj}(w)`,
+which lies over the conjugate of the place below {lean}`w`. -/
 theorem not_le_conjPlace (hs : IsSafePlace β₀ 𝔑 w) : ¬ 𝔑 ≤ w.conjPlace.asIdeal :=
   hs.not_le_of_under_eq _ (under_eq_iff_liesOver.2 inferInstance)
 
 end IsSafePlace
 
 omit [IsCMField E] in
-/-- **Places of prime norm lie over places split prime to the discriminant.** Let `β₀ ∈ 𝓞 K₀`
-with `β₀ + conj β₀ = 1`, and let `d ∈ ℤ` be divisible by `β₀ - conj β₀`. If a finite place `w`
-of `E` has prime absolute norm and `d ∉ w`, the place `u` of `K₀` below `w` contains `β₀ - b`
-for some `b ∈ ℤ` with `β₀ - b` coprime to its conjugate: this is
-`TauCeti.IsSafePlace.exists_sub_intCast_mem`. -/
+/-- *Places of prime norm lie over places split prime to the discriminant.* Let
+$`\beta_0 \in \mathcal{O} K_0` with $`\beta_0 + \operatorname{conj}(\beta_0) = 1`, and let
+$`d \in \mathbb{Z}` be divisible by $`\beta_0 - \operatorname{conj}(\beta_0)`. If a finite place
+{lean}`w` of {lean}`E` has prime absolute norm and $`d \notin w`, the place $`u` of {lean}`K₀` below
+{lean}`w` contains $`\beta_0 - b` for some $`b \in \mathbb{Z}` with $`\beta_0 - b` coprime to its
+conjugate: this is {name}`TauCeti.IsSafePlace.exists_sub_intCast_mem`. -/
 theorem exists_sub_intCast_mem_of_prime_absNorm [IsCMField K₀] {β₀ : 𝓞 K₀} {d : ℤ}
     (hβ : β₀ + ringOfIntegersComplexConj K₀ β₀ = 1)
     (hdvd : β₀ - ringOfIntegersComplexConj K₀ β₀ ∣ (d : 𝓞 K₀)) {w : HeightOneSpectrum (𝓞 E)}
@@ -139,9 +144,11 @@ theorem exists_sub_intCast_mem_of_prime_absNorm [IsCMField K₀] {β₀ : 𝓞 K
   simpa using hc
 
 omit [IsCMField E] in
-/-- A finite place `w` of `E` of prime absolute norm with `d ∉ w` is safe for `𝔑` and `β₀`, where
-`β₀ + conj β₀ = 1` and `β₀ - conj β₀` divides `d ∈ ℤ`, as soon as `𝔑 ⊄ w` and `𝔑` lies in no
-place above the conjugate of the place of `K₀` below `w`. -/
+/-- A finite place {lean}`w` of {lean}`E` of prime absolute norm with $`d \notin w` is safe for
+{lean}`𝔑` and {lean}`β₀`, where $`\beta_0 + \operatorname{conj}(\beta_0) = 1` and
+$`\beta_0 - \operatorname{conj}(\beta_0)` divides $`d \in \mathbb{Z}`, as soon as
+{lean}`¬ 𝔑 ≤ w.asIdeal` and {lean}`𝔑` lies in no place above the conjugate of the place of
+{lean}`K₀` below {lean}`w`. -/
 theorem IsSafePlace.of_prime_absNorm [IsCMField K₀] {β₀ : 𝓞 K₀} {d : ℤ} {𝔑 : Ideal (𝓞 E)}
     (hβ : β₀ + ringOfIntegersComplexConj K₀ β₀ = 1)
     (hdvd : β₀ - ringOfIntegersComplexConj K₀ β₀ ∣ (d : 𝓞 K₀)) {w : HeightOneSpectrum (𝓞 E)}
@@ -152,9 +159,9 @@ theorem IsSafePlace.of_prime_absNorm [IsCMField K₀] {β₀ : 𝓞 K₀} {d : �
   ⟨exists_sub_intCast_mem_of_prime_absNorm hβ hdvd hq hd, hw, hconj⟩
 
 omit [IsCMField E] in
-/-- **Almost all places of prime norm are safe.** Let `β₀ ∈ 𝓞 K₀` with `β₀ + conj β₀ = 1`, and
-let `𝔑 ≠ ⊥`. Then only finitely many finite places of `E` of prime absolute norm are not safe for
-`𝔑` and `β₀`. -/
+/-- *Almost all places of prime norm are safe.* Let $`\beta_0 \in \mathcal{O} K_0` with
+$`\beta_0 + \operatorname{conj}(\beta_0) = 1`, and let $`\mathfrak{N} \ne \bot`. Then only finitely
+many finite places of {lean}`E` of prime absolute norm are not safe for {lean}`𝔑` and {lean}`β₀`. -/
 theorem finite_setOf_prime_absNorm_and_not_isSafePlace [IsCMField K₀] {β₀ : 𝓞 K₀}
     {𝔑 : Ideal (𝓞 E)} (hβ : β₀ + ringOfIntegersComplexConj K₀ β₀ = 1) (h𝔑 : 𝔑 ≠ ⊥) :
     {w : HeightOneSpectrum (𝓞 E) |

@@ -9,6 +9,9 @@ public import Mathlib.Topology.Algebra.Group.Units
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame
 public import TauCeti.RepresentationTheory.BoundedContinuousFunction
 public import TauCeti.RepresentationTheory.Smooth.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded automorphic functions on adelic unitary groups
@@ -24,19 +27,27 @@ This is the underlying space in which one imposes a convolution eigencondition
 to define automorphic forms of a prescribed archimedean type.
 
 More loosely, a function on the adelic unitary group is automorphic
-(`TauCeti.FramedHermitianSpace.IsAutomorphicFunction`) if it is continuous and
+({forward}`TauCeti.FramedHermitianSpace.IsAutomorphicFunction`) if it is continuous and
 invariant under the rational points, with no level, smoothness or growth condition;
 bounded automorphic functions are automorphic
-(`TauCeti.FramedHermitianSpace.BoundedAutomorphicFunction.isAutomorphicFunction`).
+({forward}`TauCeti.FramedHermitianSpace.BoundedAutomorphicFunction.isAutomorphicFunction`).
 
-The definition follows [ShortProof], grh-lean (https://github.com/lsernau/grh-lean),
-commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-`grh/src/Lib/Adelic/AutomorphicForms/Basic.lean`
-(`New.Space.IsAutomorphic`, the boundedness clause of `New.Space.IsForm`, and
-`New.Space.formRep`). The construction here uses bounded continuous functions and
-the subrepresentation of smooth vectors. No source code is copied.
-`TauCeti.FramedHermitianSpace.IsAutomorphicFunction` follows `New.Exchange.IsAutFunction` in
-`grh/src/Lib/SiegelWeil/SingularForms/CentreCoefficients.lean` of the same revision.
+The definition follows \[ShortProof\], grh-lean (https://github.com/lsernau/grh-lean), commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1],
+[grh/src/Lib/Adelic/AutomorphicForms/Basic.lean][Basic] ([New.Space.IsAutomorphic][Basic-104],
+the boundedness clause of the source's automorphic-form predicate New.Space.IsForm, and
+[New.Space.formRep][Basic-275]). The construction here uses bounded continuous functions and the
+subrepresentation of smooth vectors. No
+source code is copied. {forward}`TauCeti.FramedHermitianSpace.IsAutomorphicFunction` follows the
+source's predicate New.Exchange.IsAutFunction in
+[grh/src/Lib/SiegelWeil/SingularForms/CentreCoefficients.lean][CentreCoefficients] of the same
+revision.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/Basic.lean
+[Basic-104]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/Basic.lean#L104
+[Basic-275]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/Basic.lean#L275
+[CentreCoefficients]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/SingularForms/CentreCoefficients.lean
 -/
 
 public section
@@ -50,7 +61,7 @@ namespace TauCeti.FramedHermitianSpace
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E]
   [Fintype ι] [DecidableEq ι] {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
 
-/-- The bounded automorphic functions on `V`: the left rational invariants among
+/-- The bounded automorphic functions on {lean}`V`: the left rational invariants among
 the smooth vectors for finite right translation on bounded continuous functions. -/
 def boundedAutomorphicFunctions :
     Subrepresentation ((rightRegular ℂ ℂ (adelicUnitaryGroup E s)).comp
@@ -109,9 +120,9 @@ theorem BoundedAutomorphicFunction.rationalPoint_mul (f : V.BoundedAutomorphicFu
     f (γ * g) = f g :=
   ((V.mem_boundedAutomorphicFunctions_iff f.val).1 f.property).1 γ hγ g
 
-/-- A function `f` on the adelic unitary group `G(s)` is **automorphic** for `V` if it is
-continuous and left invariant under the rational points `Γ_V`, that is a continuous function on
-`Γ_V \ G(s)`. No level, smoothness or growth condition is asked. -/
+/-- A function {lean}`f` on the adelic unitary group $`G(s)` is *automorphic* for {lean}`V` if it is
+continuous and left invariant under the rational points $`\Gamma_V`, that is a continuous function
+on $`\Gamma_V \backslash G(s)`. No level, smoothness or growth condition is asked. -/
 structure IsAutomorphicFunction (V : FramedHermitianSpace E s) {X : Type*} [TopologicalSpace X]
     (f : adelicUnitaryGroup E s → X) : Prop where
   /-- An automorphic function is continuous. -/
@@ -148,7 +159,7 @@ theorem coe_boundedAutomorphicRepresentation_apply (k : finiteAdelicUnitaryGroup
   simp only [boundedAutomorphicRepresentation, Subrepresentation.coe_toRepresentation_apply,
     MonoidHom.comp_apply]
 
-/-- The finite action is right translation by `(1, k)`, pointwise. -/
+/-- The finite action is right translation by $`(1, k)`, pointwise. -/
 theorem boundedAutomorphicRepresentation_apply (k : finiteAdelicUnitaryGroup E ι)
     (f : V.BoundedAutomorphicFunction) (x : adelicUnitaryGroup E s) :
     V.boundedAutomorphicRepresentation k f x = f (x * adelicUnitaryGroup.ofFinite E s k) := by
@@ -205,7 +216,8 @@ theorem BoundedAutomorphicFunction.coe_ofFunction (f : adelicUnitaryGroup E s �
       adelicUnitaryGroup E s →ᵇ ℂ) = ofNormedAddCommGroup f hf C hC := (rfl)
 
 variable {V} in
-/-- The right translate `F(· x)` of a bounded automorphic function `F` by `x ∈ G_∞(s)`. -/
+/-- The right translate $`F(\cdot x)` of a bounded automorphic function {lean}`F` by
+$`x \in G_{\infty}(s)`. -/
 def BoundedAutomorphicFunction.translateInfinite (F : V.BoundedAutomorphicFunction)
     (x : infiniteAdelicUnitaryGroup E s) : V.BoundedAutomorphicFunction :=
   .ofFunction V (fun g ↦ F (g * adelicUnitaryGroup.ofInfinite E s x))
@@ -216,14 +228,15 @@ def BoundedAutomorphicFunction.translateInfinite (F : V.BoundedAutomorphicFuncti
         F.exists_openSubgroup.choose_spec k hk (g * adelicUnitaryGroup.ofInfinite E s x)
 
 variable {V} in
-/-- The right translate of `F` by `x ∈ G_∞(s)` is the function `g ↦ F(g x)`. -/
+/-- The right translate of {lean}`F` by $`x \in G_{\infty}(s)` is the function $`g \mapsto F(g x)`.
+-/
 @[simp]
 theorem BoundedAutomorphicFunction.coe_translateInfinite (F : V.BoundedAutomorphicFunction)
     (x : infiniteAdelicUnitaryGroup E s) :
     ⇑(F.translateInfinite x) = fun g ↦ F (g * adelicUnitaryGroup.ofInfinite E s x) := by
   rw [translateInfinite, coe_ofFunction, coe_ofNormedAddCommGroup]
 
-/-- Bounded automorphic functions of level `K` are the `K`-fixed vectors. -/
+/-- Bounded automorphic functions of level {lean}`K` are the {lean}`K`-fixed vectors. -/
 def boundedAutomorphicFunctionsOfLevel (K : Subgroup (finiteAdelicUnitaryGroup E ι)) :
     Submodule ℂ V.BoundedAutomorphicFunction :=
   Representation.invariants (V.boundedAutomorphicRepresentation.comp K.subtype)

@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame
 import TauCeti.NumberTheory.NumberField.CMField.GramData
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.BoundedConjugates
 
+set_option doc.verso true
+
 /-!
 # Gram data distinguish Hermitian genus classes
 
@@ -19,9 +21,12 @@ coordinate matrix, where the approximation is modulo integral finite adeles. Tog
 determine the class in the quotient by rational and integral unitary points. For the standard
 Hermitian space, uniformly bounded Gram data give an explicit count of these classes.
 
-The reconstruction and counting argument follows `New.Space.stdClasses_eq_of_gram_eq`
-and `New.Space.card_stdClasses_le` in `grh/src/New/UpperBound/Size/ClassCount.lean` of
+The reconstruction and counting argument follows the source's reconstruction lemma (stating that
+standard classes with equal Gram data coincide) and the source's counting lemma (bounding the number
+of standard classes) in [grh/src/New/UpperBound/Size/ClassCount.lean][ClassCount] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1).
+
+[ClassCount]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ClassCount.lean
 -/
 
 public section
@@ -34,10 +39,10 @@ namespace TauCeti.FramedHermitianSpace
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ι → ℤˣ}
 
-/-- The Gram matrix of an invertible rational basis, together with its product with a
-rational inverse approximation, determines the class of the finite adelic frame.
-Here `A` and `A'` express the two rational bases in the moved frames. Only the entries
-of `A'` are required to be integral. Neither `X` nor `X'` needs to be integral or invertible. -/
+/-- The Gram matrix of an invertible rational basis, together with its product with a rational
+inverse approximation, determines the class of the finite adelic frame. Here $`A` and $`A'` express
+the two rational bases in the moved frames. Only the entries of $`A'` are required to be integral.
+Neither {lean}`X` nor {lean}`X'` needs to be integral or invertible. -/
 theorem doubleCosetMk_eq_of_gram_data_eq (V : FramedHermitianSpace E s)
     {g h : finiteAdelicUnitaryGroup E ι} {Y Y' : GL ι E} {X X' : Matrix ι ι E}
     (hGram : (Y : Matrix ι ι E)ᴴ * V.gram * Y = (Y' : Matrix ι ι E)ᴴ * V.gram * Y')
@@ -78,9 +83,9 @@ theorem doubleCosetMk_eq_of_gram_data_eq (V : FramedHermitianSpace E s)
   symm
   exact DoubleCoset.eq.mpr ⟨u⁻¹, V.finiteRationalPoints.inv_mem hu, k, hint, by simp [k, mul_assoc]⟩
 
-/-- A uniform conjugate bound `R` on integral Gram data for the standard Hermitian
-space of rank `n` bounds the number of genus classes by `(1 + 2 * R) ^ (4 * f * n²)`,
-where `f` is the number of infinite places. The rational basis and inverse approximation
+/-- A uniform conjugate bound {lean}`R` on integral Gram data for the standard Hermitian
+space of rank $`n` bounds the number of genus classes by $`(1 + 2 \cdot R)^{4 \cdot f \cdot n^2}`,
+where $`f` is the number of infinite places. The rational basis and inverse approximation
 may depend on the class representative. -/
 theorem finite_and_natCard_doubleCosetQuotient_standard_le (E ι : Type*) [Field E]
     [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι] {R : ℝ}

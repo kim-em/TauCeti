@@ -8,32 +8,43 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Determinant
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting.ParabolicAction
 import TauCeti.NumberTheory.NumberField.Global.Ideles.CM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of the parabolic elements of a rational isotropic splitting
 
-Let `D` be a rational isotropic splitting of a framed hermitian space `V` of signs `s` over `V₀` of
-signs `s₀`, along `p`. The determinant `G(s) → U(1)(𝔸)` (`TauCeti.adelicUnitaryGroup.det`) of the
-adelic Levi element `m(a, g₀)` is `(d / conj d) · det g₀`, where `d ∈ 𝔸^×` is the idele
-`(det a_∞, det a_f)`, and the adelic unipotent elements `n(c, b)` have determinant `1`. These are
-the determinants through which the characters of a pair of unitary groups are read on the
+Let $`D` be a rational isotropic splitting of a framed hermitian space $`V` of signs $`s` over
+$`V_0` of signs $`s_0`, along $`p`. The determinant $`G(s) \to U(1)(\mathbb{A})`
+({name}`TauCeti.adelicUnitaryGroup.det`) of the adelic Levi element $`m(a, g_0)` is
+$`(d / \operatorname{conj}(d)) \cdot \det g_0`, where $`d \in \mathbb{A}^{\times}` is the idele
+$`(\det a_{\infty}, \det a_f)`, and the adelic unipotent elements $`n(c, b)` have determinant $`1`.
+These are the determinants through which the characters of a pair of unitary groups are read on the
 parabolic subgroup of a splitting.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.det_adelicLevi`: `det m(a, g₀) = (d / conj d) · det g₀`.
-* `TauCeti.IsotropicSplitting.det_adelicUnipotent`: `det n(c, b) = 1`.
-* `TauCeti.IsotropicSplitting.det_eq_of_smul_kVec`: an element mapping `k` to `k a` with core block
-  `g₀` has determinant `(d / conj d) · det g₀`.
+* {forward}`TauCeti.IsotropicSplitting.det_adelicLevi`:
+  $`\det m(a, g_0) = (d / \operatorname{conj}(d)) \cdot \det g_0`.
+* {forward}`TauCeti.IsotropicSplitting.det_adelicUnipotent`: $`\det n(c, b) = 1`.
+* {forward}`TauCeti.IsotropicSplitting.det_eq_of_smul_kVec`: an element mapping $`k` to $`k a` with
+  core block $`g_0` has determinant $`(d / \operatorname{conj}(d)) \cdot \det g_0`.
 
 ## References
 
-Ported from the determinant identity `New.Space.Splitting.det_eq_divStar_mul` in
-`src/Lib/Weil/DualPair/MixedModel.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean), where it is stated for an element mapping
-`k` to `k m` (`TauCeti.IsotropicSplitting.det_eq_of_smul_kVec`), which follows here from the
+Ported from the determinant identity
+[New.Space.Splitting.det\_eq\_divStar\_mul][MixedModel-289] in
+[src/Lib/Weil/DualPair/MixedModel.lean][MixedModel] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean), where it is stated for an element mapping $`k` to $`k m`
+({forward}`TauCeti.IsotropicSplitting.det_eq_of_smul_kVec`), which follows here from the
 determinants of its Levi and unipotent factors.
+
+[MixedModel]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean
+[MixedModel-289]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean#L289
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -53,8 +64,9 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} [
   {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {V : FramedHermitianSpace E s} {V₀ : FramedHermitianSpace E s₀}
   (D : IsotropicSplitting V.gram V₀.gram p)
 
-/-- **The determinant of an adelic Levi element**: `det m(a, g₀) = (d / conj d) · det g₀` in
-`U(1)(𝔸)`, where `d` is the idele `(det a_∞, det a_f)`. -/
+/-- *The determinant of an adelic Levi element*:
+$`\det m(a, g_0) = (d / \operatorname{conj}(d)) \cdot \det g_0` in $`U(1)(\mathbb{A})`, where $`d`
+is the idele $`(\det a_{\infty}, \det a_f)`. -/
 theorem det_adelicLevi
     (x : (GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]) × adelicUnitaryGroup E s₀) :
     adelicUnitaryGroup.det E s (D.adelicLevi x) =
@@ -88,7 +100,7 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} 
   {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {V : FramedHermitianSpace E s} {V₀ : FramedHermitianSpace E s₀}
   (D : IsotropicSplitting V.gram V₀.gram p) {j : Eˣ} (hj : star (j : E) = -j)
 
-/-- **The adelic unipotent elements have determinant one**: `det n(c, b) = 1`. -/
+/-- *The adelic unipotent elements have determinant one*: $`\det n(c, b) = 1`. -/
 @[simp]
 theorem det_adelicUnipotent (c : Matrix n₀ p (InfiniteAdeleRing E) × Matrix n₀ p 𝔸ᶠ[E])
     (b : Matrix p p (InfiniteAdeleRing E) × Matrix p p 𝔸ᶠ[E]) :
@@ -114,9 +126,10 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ p : Type*} [
   {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {V : FramedHermitianSpace E s} {V₀ : FramedHermitianSpace E s₀}
   (D : IsotropicSplitting V.gram V₀.gram p)
 
-/-- **The determinant of an element of the stabiliser of `k`**: if `g ∈ G(s)` maps the adelic
-frame `k` to `k a`, with `a ∈ GL_p(𝔸)`, and acts on the core modulo `k` by `g₀`, then
-`det g = (d / conj d) · det g₀` in `U(1)(𝔸)`, where `d` is the idele `(det a_∞, det a_f)`. -/
+/-- *The determinant of an element of the stabiliser of {name}`k`*: if $`g \in G(s)` maps the adelic
+frame {name}`k` to $`k a`, with $`a \in \operatorname{GL}_p(\mathbb{A})`, and acts on the core
+modulo {name}`k` by {lean}`g₀`, then $`\det g = (d / \operatorname{conj}(d)) \cdot \det g_0` in
+$`U(1)(\mathbb{A})`, where $`d` is the idele $`(\det a_{\infty}, \det a_f)`. -/
 theorem det_eq_of_smul_kVec {g : adelicUnitaryGroup E s}
     {a : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]} {g₀ : adelicUnitaryGroup E s₀}
     (hk : ∀ v, g • D.kVec v =

@@ -14,58 +14,78 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Kronecker
 import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Matrix.OrthoIntegral
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting.ParabolicAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced splitting of a space of maps
 
-Let `D = (k, l, ι)` be an isotropic splitting of a framed hermitian space `V = (J, x)` of signs `s`
-on `n` over `V₀ = (J₀, x₀)` of signs `s₀` on `n₀`, along `p`, and let `T = (J_T, x_T)` be a
-framed hermitian space of signs `s′` on `n′`. The splitting induces a splitting of the space of
-maps `Hom(V, T)` over `Hom(V₀, T)` (`TauCeti.IsotropicSplitting.kroneckerSource`).
+Let $`D = (k, l, \iota)` be an isotropic splitting of a framed hermitian space $`V = (J, x)` of
+signs $`s` on $`n` over $`V_0 = (J_0, x_0)` of signs $`s_0` on $`n_0`, along $`p`, and let
+$`T = (J_T, x_T)` be a framed hermitian space of signs $`s'` on $`n'`. The splitting induces a
+splitting of the space of maps $`\operatorname{Hom}(V, T)` over $`\operatorname{Hom}(V_0, T)`
+({name}`TauCeti.IsotropicSplitting.kroneckerSource`).
 
-Adelic vectors of `Hom(V, T)` are adelic `n′ × n` matrices, by their archimedean and finite
-components, in the frame coordinates of `Hom(V, T)` (`TauCeti.adelicUncurry`).
+Adelic vectors of $`\operatorname{Hom}(V, T)` are adelic $`n' \times n` matrices, by their
+archimedean and finite components, in the frame coordinates of $`\operatorname{Hom}(V, T)`
+({name}`TauCeti.adelicUncurry`).
 
 ## Main definitions
 
-* `TauCeti.IsotropicSplitting.homSource`: the induced splitting of `Hom(V, T)` over `Hom(V₀, T)`.
+* {forward}`TauCeti.IsotropicSplitting.homSource`: the induced splitting of
+  $`\operatorname{Hom}(V, T)` over $`\operatorname{Hom}(V_0, T)`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.homSource_lVec`, `TauCeti.IsotropicSplitting.homSource_kVec`,
-  `TauCeti.IsotropicSplitting.homSource_coreVec`: the adelic vectors of the induced splitting are
-  the maps `X kCoord x`, `Z lCoord x` and `W x₀⁻¹ ιCoord x`.
-* `TauCeti.FramedHermitianSpace.adelicHeisenbergDatum_adelicUncurry_frame_mul`: read through the
-  frame of `T`, the Heisenberg datum of the standard signs on `𝔸^{n′ × p}` is the datum of the
-  signs `(i, c) ↦ s′_i`.
-* `TauCeti.IsotropicSplitting.adelicFramesAt_homSource_one_homScaling`: the adelic frames of the
-  induced splitting at the point `1` scaled by `t = (x_T*)⁻¹ ⊗ 1`
-  (`TauCeti.FramedHermitianSpace.homScaling`, a point of `GL_{n′ × p}(𝔸)`) are the Kronecker
-  products of the identity with the transposed coordinates of the adelic frames of `D`, except for
-  the archimedean `k` block (the `lCoordᵀ` block), which is `diag(s′) ⊗ lCoord_∞ᵀ`.
-* `TauCeti.IsotropicSplitting.adelicFramesAt_homSource_one_homScaling_snd_map_mulVec`: read
-  through a ring map `π` to a commutative ring, these finite frames take `(z, w, y)` to the matrix
-  `z kCoord + y ιCoord + w lCoord` of the coordinates of the finite frames of `D`.
-* `TauCeti.IsotropicSplitting.isAdapted_homSource`: if `D` is base-adapted, the induced splitting
-  is adapted at the point `1` to `t`.
-* `TauCeti.IsotropicSplitting.onHom_smul_homSource_kVec`,
-  `TauCeti.IsotropicSplitting.exists_onHom_smul_homSource_coreVec`: if `g` acts on the
-  `k`-vectors of `D` by `m` and on the core vectors by `g₀` modulo `k`-vectors, then `(g, h)` acts
-  on the `k`-vectors `x⁻¹ k (J_T x_T Z) = Z lCoord x` of `Hom(V, T)` by `Z ↦ h Z m*` and on its
-  core vectors by `(g₀, h)` modulo `k`-vectors.
-* `TauCeti.IsotropicSplitting.exists_onHom_smul_homSource_kVec`: `(g, h)` then maps the frame `k`
-  of the induced splitting to `k M` with `det M = (det h)^{|p|} conj(det m)^{|n′|}`.
+* {forward}`TauCeti.IsotropicSplitting.homSource_lVec`,
+  {forward}`TauCeti.IsotropicSplitting.homSource_kVec`,
+  {forward}`TauCeti.IsotropicSplitting.homSource_coreVec`: the adelic vectors of the induced
+  splitting are the maps $`X \operatorname{kCoord} x`, $`Z \operatorname{lCoord} x` and
+  $`W x_0^{-1} \iota\mathrm{Coord}\, x`.
+* {forward}`TauCeti.FramedHermitianSpace.adelicHeisenbergDatum_adelicUncurry_frame_mul`: read
+  through the frame of $`T`, the Heisenberg datum of the standard signs on
+  $`\mathbb{A}^{n' \times p}` is the datum of the signs $`(i, c) \mapsto s'_i`.
+* {forward}`TauCeti.IsotropicSplitting.adelicFramesAt_homSource_one_homScaling`: the adelic frames
+  of the induced splitting at the point $`1` scaled by $`t = (x_T^*)^{-1} \otimes 1`
+  ({name}`TauCeti.FramedHermitianSpace.homScaling`, a point of
+  $`\operatorname{GL}_{n' \times p}(\mathbb{A})`) are the Kronecker products of the identity with
+  the transposed coordinates of the adelic frames of $`D`, except for the archimedean $`k` block
+  (the $`\operatorname{lCoord}^T` block), which is
+  $`\operatorname{diag}(s') \otimes \operatorname{lCoord}_\infty^T`.
+* {forward}`TauCeti.IsotropicSplitting.adelicFramesAt_homSource_one_homScaling_snd_map_mulVec`: read
+  through a ring map $`\pi` to a commutative ring, these finite frames take $`(z, w, y)` to the
+  matrix $`z \operatorname{kCoord} + y\, \iota\mathrm{Coord} + w \operatorname{lCoord}` of the
+  coordinates of the finite frames of $`D`.
+* {forward}`TauCeti.IsotropicSplitting.isAdapted_homSource`: if $`D` is base-adapted, the induced
+  splitting is adapted at the point $`1` to $`t`.
+* {forward}`TauCeti.IsotropicSplitting.onHom_smul_homSource_kVec`,
+  {forward}`TauCeti.IsotropicSplitting.exists_onHom_smul_homSource_coreVec`: if $`g` acts on the
+  $`k`-vectors of $`D` by $`m` and on the core vectors by $`g_0` modulo $`k`-vectors, then $`(g, h)`
+  acts on the $`k`-vectors $`x^{-1} k (J_T x_T Z) = Z \operatorname{lCoord} x` of
+  $`\operatorname{Hom}(V, T)` by $`Z \mapsto h Z m^*` and on its core vectors by $`(g_0, h)` modulo
+  $`k`-vectors.
+* {forward}`TauCeti.IsotropicSplitting.exists_onHom_smul_homSource_kVec`: $`(g, h)` then maps the
+  frame $`k` of the induced splitting to $`k M` with
+  $`\det M = (\det h)^{|p|} \operatorname{conj}(\det m)^{|n'|}`.
 
 ## References
 
-Ported from `New.Space.Splitting.homSource`, `New.Space.Splitting.homSource_kAdelic`,
-`New.Space.Splitting.homSource_lAdelic`, `New.Space.Splitting.homSource_iAdelic` and the action
-computations in the proof of `New.Space.Splitting.homSource_zeroTerm_pairWeil` in
-`src/Lib/Weil/DualPair/MixedModel.lean`, and from `New.Exchange.adaptedHomBasis`,
-`New.Exchange.frameAt_homSource` and `New.Exchange.isAdapted_homSource` in
-`src/Lib/Weil/MixedModel/AdaptedSplitting.lean`, of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean).
+Ported from the source's definition homSource, the source's lemma on the adelic k-vectors of
+homSource, the source's lemma on the adelic l-vectors of homSource, the source's lemma on the adelic
+core vectors of homSource and the action computations in the proof of
+[New.Space.Splitting.homSource_zeroTerm_pairWeil][MixedModel-309] in
+[src/Lib/Weil/DualPair/MixedModel.lean][MixedModel], and from the source's definition
+adaptedHomBasis, the source's lemma on the frames of homSource and the source's lemma that homSource
+is adapted in [src/Lib/Weil/MixedModel/AdaptedSplitting.lean][AdaptedSplitting], of the community
+Riemann Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean).
+
+[MixedModel]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean
+[MixedModel-309]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean#L309
+[AdaptedSplitting]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/AdaptedSplitting.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -81,9 +101,9 @@ namespace FramedHermitianSpace
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n' p : Type*} [Fintype n']
   [DecidableEq n'] [Fintype p] [DecidableEq p] {s' : n' → ℤˣ} (T : FramedHermitianSpace E s')
 
-/-- **The Heisenberg datum on the vectors `x_T Z`**: the datum `β_1` of the standard signs on
-`𝔸^{n′ × p}` at `x_T Z` and `J_T x_T Z′` is the datum of the signs `(i, c) ↦ s′_i` at `Z` and
-`Z′`, for any skew-adjoint `t ∈ E`. -/
+/-- *The Heisenberg datum on the vectors $`x_T Z`*: the datum $`\beta_1` of the standard signs on
+$`\mathbb{A}^{n' \times p}` at $`x_T Z` and $`J_T x_T Z'` is the datum of the signs
+$`(i, c) \mapsto s'_i` at {lean}`Z` and $`Z'`, for any skew-adjoint $`t \in E`. -/
 theorem adelicHeisenbergDatum_adelicUncurry_frame_mul (t : E) (ht : t ∈ skewAdjoint E)
     (Z Z' : Matrix n' p (InfiniteAdeleRing E) × Matrix n' p 𝔸ᶠ[E]) :
     adelicHeisenbergDatum (n' × p) t ht 1
@@ -119,43 +139,52 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ n' p : Type*
 
 /-! ### The induced splittings -/
 
-/-- The splitting of the space of maps `Hom(V, T)` over `Hom(V₀, T)` along `n′ × p` induced by a
-splitting `D` of `V` over `V₀`: the frame `k` consists of the maps `Z ↦ J_T⁻¹ Z lCoord`, the frame
-`l` of the maps `Z ↦ Z kCoord`, and the core embedding is `W ↦ W ιCoord`. -/
+/-- The splitting of the space of maps $`\operatorname{Hom}(V, T)` over
+$`\operatorname{Hom}(V_0, T)` along $`n' \times p` induced by a splitting {lean}`D` of {lean}`V`
+over {lean}`V₀`: the frame {name}`k` consists of the maps
+$`Z \mapsto J_T^{-1} Z \operatorname{lCoord}`, the frame {name}`l` of the maps
+$`Z \mapsto Z \operatorname{kCoord}`, and the core embedding is $`W \mapsto W \iota\mathrm{Coord}`.
+-/
 def homSource : IsotropicSplitting (V.hom T).gram (V₀.hom T).gram (n' × p) :=
   (D.kroneckerSource T.isHermitian_gram T.isUnit_gram).copy (gram_hom V T) (gram_hom V₀ T)
 
-/-- The frame `k` of the induced splitting of `Hom(V, T)` is `J_T⁻¹ ⊗ lCoordᵀ`. -/
+/-- The frame {name}`k` of the induced splitting of $`\operatorname{Hom}(V, T)` is
+$`J_T^{-1} \otimes \operatorname{lCoord}^T`. -/
 @[simp] theorem homSource_k : (D.homSource T).k = T.gram⁻¹ ⊗ₖ D.lCoordᵀ := by
   rw [homSource, copy_k, kroneckerSource_k]
 
-/-- The frame `l` of the induced splitting of `Hom(V, T)` is `1 ⊗ kCoordᵀ`. -/
+/-- The frame {name}`l` of the induced splitting of $`\operatorname{Hom}(V, T)` is
+$`1 \otimes \operatorname{kCoord}^T`. -/
 @[simp] theorem homSource_l : (D.homSource T).l = 1 ⊗ₖ D.kCoordᵀ := by
   rw [homSource, copy_l, kroneckerSource_l]
 
-/-- The core embedding of the induced splitting of `Hom(V, T)` is `1 ⊗ ιCoordᵀ`. -/
+/-- The core embedding of the induced splitting of $`\operatorname{Hom}(V, T)` is
+$`1 \otimes \iota\mathrm{Coord}^T`. -/
 @[simp] theorem homSource_ι : (D.homSource T).ι = 1 ⊗ₖ D.ιCoordᵀ := by
   rw [homSource, copy_ι, kroneckerSource_ι]
 
-/-- The coordinate `kCoord` of the induced splitting of `Hom(V, T)` is `J_T ⊗ lᵀ`. -/
+/-- The coordinate {name}`kCoord` of the induced splitting of $`\operatorname{Hom}(V, T)` is
+$`J_T \otimes l^T`. -/
 @[simp] theorem homSource_kCoord : (D.homSource T).kCoord = T.gram ⊗ₖ D.lᵀ := by
   rw [kCoord_def, homSource_l, gram_hom, ← kroneckerSource_l D T.isHermitian_gram T.isUnit_gram,
     ← kCoord_def, kroneckerSource_kCoord]
 
-/-- The coordinate `lCoord` of the induced splitting of `Hom(V, T)` is `1 ⊗ kᵀ`. -/
+/-- The coordinate {name}`lCoord` of the induced splitting of $`\operatorname{Hom}(V, T)` is
+$`1 \otimes k^T`. -/
 @[simp] theorem homSource_lCoord : (D.homSource T).lCoord = 1 ⊗ₖ D.kᵀ := by
   rw [lCoord_def, homSource_k, gram_hom, ← kroneckerSource_k D T.isHermitian_gram T.isUnit_gram,
     ← lCoord_def, kroneckerSource_lCoord]
 
-/-- The coordinate `ιCoord` of the induced splitting of `Hom(V, T)` is `1 ⊗ ιᵀ`. -/
+/-- The coordinate {name}`ιCoord` of the induced splitting of $`\operatorname{Hom}(V, T)` is
+$`1 \otimes \iota^T`. -/
 @[simp] theorem homSource_ιCoord : (D.homSource T).ιCoord = 1 ⊗ₖ D.ιᵀ := by
   rw [ιCoord_def, homSource_ι, gram_hom, gram_hom,
     ← kroneckerSource_ι D T.isHermitian_gram T.isUnit_gram, ← ιCoord_def, kroneckerSource_ιCoord]
 
-/-! ### The adelic vectors of the induced splitting of `Hom(V, T)` -/
+/-! ### The adelic vectors of the induced splitting of $`\operatorname{Hom}(V, T)` -/
 
-/-- The vector `x⁻¹ l ξ` of the induced splitting of `Hom(V, T)` at `ξ = x_T X` is the map
-`X kCoord x`. -/
+/-- The vector $`x^{-1} l \xi` of the induced splitting of $`\operatorname{Hom}(V, T)` at
+$`\xi = x_T X` is the map $`X \operatorname{kCoord} x`. -/
 theorem homSource_lVec (X : Matrix n' p (InfiniteAdeleRing E) × Matrix n' p 𝔸ᶠ[E]) :
     (D.homSource T).lVec (adelicUncurry E n' p
         ((T.frame.1 : Matrix n' n' _) * X.1, (T.frame.2 : Matrix n' n' _) * X.2)) =
@@ -167,8 +196,8 @@ theorem homSource_lVec (X : Matrix n' p (InfiniteAdeleRing E) × Matrix n' p �
   simp only [Matrix.map_one _ (map_zero _) (map_one _), Matrix.mul_one, ← Matrix.mul_assoc,
     Units.inv_mul, Matrix.one_mul]
 
-/-- The vector `x⁻¹ k b` of the induced splitting of `Hom(V, T)` at `b = J_T x_T Z` is the map
-`Z lCoord x`. -/
+/-- The vector $`x^{-1} k b` of the induced splitting of $`\operatorname{Hom}(V, T)` at
+$`b = J_T x_T Z` is the map $`Z \operatorname{lCoord} x`. -/
 theorem homSource_kVec (Z : Matrix n' p (InfiniteAdeleRing E) × Matrix n' p 𝔸ᶠ[E]) :
     (D.homSource T).kVec (adelicUncurry E n' p
         (T.gram.map (algebraMap E _) * (T.frame.1 : Matrix n' n' _) * Z.1,
@@ -180,8 +209,8 @@ theorem homSource_kVec (Z : Matrix n' p (InfiniteAdeleRing E) × Matrix n' p �
   -- `x_T⁻¹ J_T⁻¹ (J_T x_T Z) = Z`.
   simp only [← Matrix.mul_assoc, mul_inv_gram_map_mul_gram_map, Units.inv_mul, Matrix.one_mul]
 
-/-- The vector `x⁻¹ ι x₀ W` of the core of the induced splitting of `Hom(V, T)` is the map
-`W x₀⁻¹ ιCoord x`. -/
+/-- The vector $`x^{-1} \iota x_0 W` of the core of the induced splitting of
+$`\operatorname{Hom}(V, T)` is the map $`W x_0^{-1} \iota\mathrm{Coord}\, x`. -/
 theorem homSource_coreVec (Y : Matrix n' n₀ (InfiniteAdeleRing E) × Matrix n' n₀ 𝔸ᶠ[E]) :
     (D.homSource T).coreVec (adelicUncurry E n' n₀ Y) =
       adelicUncurry E n' n (Y.1 * ((V₀.frame.1 : Matrix n₀ n₀ _)⁻¹ *
@@ -201,10 +230,13 @@ theorem homSource_coreVec (Y : Matrix n' n₀ (InfiniteAdeleRing E) × Matrix n'
 
 /-! ### The induced splitting of a base-adapted splitting -/
 
-/-- **The frames of the induced splitting seen from `1` and scaled by `t = (x_T*)⁻¹ ⊗ 1`** are the
-transposed coordinates of the adelic frames of `D`: `1 ⊗ kCoord_∞ᵀ`, `diag(s′) ⊗ lCoord_∞ᵀ` and
-`1 ⊗ ιCoord_∞ᵀ` at the infinite places, and `1 ⊗ kCoord_fᵀ`, `1 ⊗ lCoord_fᵀ` and
-`1 ⊗ ιCoord_fᵀ` at the finite places. -/
+/-- *The frames of the induced splitting seen from $`1` and scaled by $`t = (x_T^*)^{-1} \otimes 1`*
+are the transposed coordinates of the adelic frames of {lean}`D`:
+$`1 \otimes \operatorname{kCoord}_\infty^T`,
+$`\operatorname{diag}(s') \otimes \operatorname{lCoord}_\infty^T` and
+$`1 \otimes \iota\mathrm{Coord}_\infty^T` at the infinite places, and
+$`1 \otimes \operatorname{kCoord}_f^T`, $`1 \otimes \operatorname{lCoord}_f^T` and
+$`1 \otimes \iota\mathrm{Coord}_f^T` at the finite places. -/
 theorem adelicFramesAt_homSource_one_homScaling :
     (D.homSource T).adelicFramesAt 1 (T.homScaling p) =
       (fromCols (fromCols ((1 : Matrix n' n' (InfiniteAdeleRing E)) ⊗ₖ D.infiniteSplitting.kCoordᵀ)
@@ -236,9 +268,11 @@ theorem adelicFramesAt_homSource_one_homScaling :
     conjTranspose_one, ← mul_kronecker_mul, ← transpose_mul, coe_units_inv, Matrix.mul_assoc,
     nonsing_inv_mul _ (isUnits_det_units _), hC_inf, hC_fin]
 
-/-- The finite frames of the induced splitting of `Hom(V, T)`, seen from `1`, scaled by
-`(x_T*)⁻¹ ⊗ 1` and read through a ring map `π` to a commutative ring, take `(z, w, y)` to the
-`n′ × n` matrix `z kCoord + y ιCoord + w lCoord` of the coordinates of the finite frames of `D`. -/
+/-- The finite frames of the induced splitting of $`\operatorname{Hom}(V, T)`, seen from $`1`,
+scaled by $`(x_T^*)^{-1} \otimes 1` and read through a ring map {lean}`π` to a commutative ring,
+take $`(z, w, y)` to the $`n' \times n` matrix
+$`z \operatorname{kCoord} + y\, \iota\mathrm{Coord} + w \operatorname{lCoord}` of the coordinates of
+the finite frames of {lean}`D`. -/
 theorem adelicFramesAt_homSource_one_homScaling_snd_map_mulVec {R : Type*} [CommRing R]
     {π : 𝔸ᶠ[E] →+* R} (z w : n' × p → R) (y : n' × n₀ → R) :
     ((D.homSource T).adelicFramesAt 1 (T.homScaling p)).2.map π *ᵥ Sum.elim (Sum.elim z w) y =
@@ -256,9 +290,9 @@ theorem adelicFramesAt_homSource_one_homScaling_snd_map_mulVec {R : Type*} [Comm
   simp only [mul_comm (π _)]
   abel
 
-/-- **The induced splitting of a base-adapted splitting is adapted**: if `D` is base-adapted, the
-point `1` is adapted to the scaling `t = (x_T*)⁻¹ ⊗ 1` for the induced splitting of `Hom(V, T)`
-over `Hom(V₀, T)`. -/
+/-- *The induced splitting of a base-adapted splitting is adapted*: if {lean}`D` is base-adapted,
+the point $`1` is adapted to the scaling $`t = (x_T^*)^{-1} \otimes 1` for the induced splitting of
+$`\operatorname{Hom}(V, T)` over $`\operatorname{Hom}(V_0, T)`. -/
 theorem isAdapted_homSource (hD : IsBaseAdapted V V₀ D) :
     (D.homSource T).IsAdapted 1 (T.homScaling p) := by
   rw [isBaseAdapted_iff, ← Prod.mk.eta (p := adelicFrames V V₀ D),
@@ -311,11 +345,12 @@ theorem isAdapted_homSource (hD : IsBaseAdapted V V₀ D) :
     simp only [fromCols_mul_fromBlocks, Matrix.mul_one, Matrix.mul_zero, add_zero, zero_add,
       ← mul_kronecker_mul, Matrix.one_mul, one_kronecker_one]
 
-/-! ### The action of the pair on the induced splitting of `Hom(V, T)` -/
+/-! ### The action of the pair on the induced splitting of $`\operatorname{Hom}(V, T)` -/
 
-/-- If `g ∈ G(s)` maps the adelic frame `k` to `k a`, that is `g (x⁻¹ k v) = x⁻¹ k (a v)` for all
-`v`, then `x ↦ h x g⁻¹` maps the vector `x⁻¹ k (J_T x_T Z)` of the induced splitting of
-`Hom(V, T)` to `x⁻¹ k (J_T x_T h Z a*)`. -/
+/-- If $`g \in G(s)` maps the adelic frame {name}`k` to $`k a`, that is
+$`g(x^{-1} k v) = x^{-1} k (a v)` for all $`v`, then $`x \mapsto h x g^{-1}` maps the vector
+$`x^{-1} k (J_T x_T Z)` of the induced splitting of $`\operatorname{Hom}(V, T)` to
+$`x^{-1} k (J_T x_T h Z a^*)`. -/
 theorem onHom_smul_homSource_kVec {g : adelicUnitaryGroup E s}
     {a : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]}
     (hk : ∀ v, g • D.kVec v =
@@ -343,10 +378,11 @@ theorem onHom_smul_homSource_kVec {g : adelicUnitaryGroup E s}
   congr 1
   refine Prod.ext ?_ ?_ <;> simp only [Matrix.mul_assoc, h₁, h₂]
 
-/-- If `g ∈ G(s)` maps the adelic frame `k` to `k m`, then `x ↦ h x g⁻¹` maps the frame `k` of the
-induced splitting of `Hom(V, T)` to `k M` for some `M ∈ GL_{n′ × p}(𝔸)` with
-`det M = (det h)^{|p|} conj(det m)^{|n′|}` in each component: namely
-`M = (J_T x_T) h (J_T x_T)⁻¹ ⊗ conj(m)`. -/
+/-- If $`g \in G(s)` maps the adelic frame {name}`k` to $`k m`, then $`x \mapsto h x g^{-1}` maps
+the frame {name}`k` of the induced splitting of $`\operatorname{Hom}(V, T)` to $`k M` for some
+$`M \in \operatorname{GL}_{n' \times p}(\mathbb{A})` with
+$`\det M = (\det h)^{|p|} \operatorname{conj}(\det m)^{|n'|}` in each component: namely
+$`M = (J_T x_T) h (J_T x_T)^{-1} \otimes \operatorname{conj}(m)`. -/
 theorem exists_onHom_smul_homSource_kVec {g : adelicUnitaryGroup E s}
     {m : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]}
     (hk : ∀ v, g • D.kVec v =
@@ -392,9 +428,10 @@ theorem exists_onHom_smul_homSource_kVec {g : adelicUnitaryGroup E s}
       inv_inv, det_transpose, Units.coe_star, star_eq_conjTranspose, det_conjTranspose,
       Units.val_pow_eq_pow_val]
 
-/-- If `g ∈ G(s)` acts on the core modulo the adelic frame `k` by `g₀`, that is
-`g (x⁻¹ ι x₀ w) = x⁻¹ ι x₀ (g₀ w)` plus a vector of `k`, then `x ↦ h x g⁻¹` acts on the core of the
-induced splitting of `Hom(V, T)` modulo its frame `k` by `x ↦ h x g₀⁻¹`. -/
+/-- If $`g \in G(s)` acts on the core modulo the adelic frame {name}`k` by {lean}`g₀`, that is
+$`g(x^{-1} \iota x_0 w) = x^{-1} \iota x_0 (g_0 w)` plus a vector of {name}`k`, then
+$`x \mapsto h x g^{-1}` acts on the core of the induced splitting of $`\operatorname{Hom}(V, T)`
+modulo its frame {name}`k` by $`x \mapsto h x g_0^{-1}`. -/
 theorem exists_onHom_smul_homSource_coreVec {g : adelicUnitaryGroup E s}
     {g₀ : adelicUnitaryGroup E s₀}
     (hcore : ∀ w, ∃ b, g • D.coreVec w = D.coreVec (g₀ • w) + D.kVec b)

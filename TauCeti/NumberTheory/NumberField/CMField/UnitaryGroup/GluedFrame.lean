@@ -7,34 +7,42 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.GluedBasis
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ResidueLevel.Frame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite frames of graded Gram matrices from glued bases
 
-On `(X ⊕ Unit) ⊕ Fin s`, the glued basis `B = TauCeti.gradedGluedBasis X s u a π` carries the
-graded Gram matrix `J = TauCeti.gradedGram (X ⊕ Unit) s N` to `TauCeti.gradedGluedGram X s N`
-when `π * star π = N`. Over the finite adeles of a CM field, for `N` integral, that matrix is the
-image of a hermitian matrix over the integral finite adeles `Ô` with unit determinant. So, when the
-field contains a primitive fourth and a primitive seventh root of unity, `x = B * k` satisfies
-`xᴴ * J * x = 1` for some `k ∈ GL_n(Ô)` trivial at the places of a family of finite places,
-none conjugate to another or to itself (so all split). The columns of `x` span the same
-`Ô`-lattice as those of `B`. This is the finite counterpart of the archimedean frames in
-`TauCeti.exists_star_mul_gradedGram_mul_eq_diagonal_sign`.
+On {forward_lean}`(X ⊕ Unit) ⊕ Fin s`, the glued basis $`B` =
+{forward_lean (ns := TauCeti)}`gradedGluedBasis X s u a π` carries the graded Gram matrix $`J` =
+{forward_lean (ns := TauCeti)}`gradedGram (X ⊕ Unit) s N` to
+$`\operatorname{gradedGluedGram}(X, s, N)` when $`\pi \cdot \operatorname{star}(\pi) = N`. Over the
+finite adeles of a CM field, for $`N` integral, that matrix is the image of a hermitian matrix over
+the integral finite adeles {forward_lean}`Ô` with unit determinant. So, when the field contains a
+primitive fourth and a primitive seventh root of unity, $`x = B \cdot k` satisfies
+$`x^{\mathsf{H}} J x = 1` for some $`k \in \operatorname{GL}_n(\hat{O})` trivial at the places of a
+family of finite places, none conjugate to another or to itself (so all split). The columns of $`x`
+span the same {forward_lean}`Ô`-lattice as those of $`B`. This is the finite counterpart of the
+archimedean frames in
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.GradedFrame")}`TauCeti.exists_star_mul_gradedGram_mul_eq_diagonal_sign`.
 
 ## Main results
 
-* `TauCeti.exists_conjTranspose_mul_gradedGram_mul_eq_one_and_integralGLResiduePi_eq_one`: the
-  finite frame of a graded Gram matrix, a glued basis times an integral matrix trivial at the
-  places `wᵢ`.
+* {forward}`TauCeti.exists_conjTranspose_mul_gradedGram_mul_eq_one_and_integralGLResiduePi_eq_one`:
+  the finite frame of a graded Gram matrix, a glued basis times an integral matrix trivial at the
+  places $`w_i`.
 
 ## References
 
-The finite part of the point in the proof of
-`New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` in `New/UpperBound/Objects/Rows.lean` of
-[lsernau/grh-lean][short-proof] (Apache 2.0, Copyright 2026 Anthropic, PBC), there for the
-ideles and places of the lower theta chain, here for any glued basis and any family of places.
+The finite part of the point in the proof of the source's existence lemma for standard spaces with a
+prescribed Gram matrix in [New/UpperBound/Objects/Rows.lean][Rows] of
+[lsernau/grh-lean][short-proof] (Apache 2.0, Copyright 2026 Anthropic, PBC), there for the ideles
+and places of the lower theta chain, here for any glued basis and any family of places.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Rows.lean
+
+[Rows]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Rows.lean
 -/
 
 public section
@@ -47,13 +55,14 @@ namespace TauCeti
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] (X : Type*) [Fintype X]
   [DecidableEq X] (s : ℕ)
 
-/-- **Finite frames of the graded Gram matrix from a glued basis.** Let `E` be a CM field
-containing a primitive fourth and a primitive seventh root of unity, `N` an integral finite
-adele and `π` a finite idele with `π * star π = N`. For the glued basis
-`B = gradedGluedBasis X s u a π` of the graded Gram matrix `J = gradedGram (X ⊕ Unit) s N` over
-the finite adeles, some `k ∈ GL_n(Ô)` whose reduction is `1` at every place of a family `w` of
-finite places, with no `wᵢ` conjugate to any `wⱼ` (so every `wᵢ` is split), satisfies
-`xᴴ * J * x = 1` for `x = B * k`. -/
+/-- *Finite frames of the graded Gram matrix from a glued basis.* Let {lean}`E` be a CM field
+containing a primitive fourth and a primitive seventh root of unity, {lean}`N` an integral finite
+adele and {lean}`π` a finite idele with $`\pi \cdot \operatorname{star}(\pi) = N`. For the glued
+basis $`B = \operatorname{gradedGluedBasis}(X, s, u, a, \pi)` of the graded Gram matrix $`J` =
+{lean}`gradedGram (X ⊕ Unit) s N` over the finite adeles, some $`k \in \operatorname{GL}_n(\hat{O})`
+whose reduction is $`1` at every place of a family {lean}`w` of finite places, with no $`w_i`
+conjugate to any $`w_j` (so every $`w_i` is split), satisfies $`x^{\mathsf{H}} J x = 1` for
+$`x = B \cdot k`. -/
 theorem exists_conjTranspose_mul_gradedGram_mul_eq_one_and_integralGLResiduePi_eq_one
     {N : integralAdeles (𝓞 E) E} {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4)
     (h₇ : IsPrimitiveRoot ζ₇ 7) {π : 𝔸ᶠ[E]ˣ} (hπ : (π : 𝔸ᶠ[E]) * star (π : 𝔸ᶠ[E]) = N)

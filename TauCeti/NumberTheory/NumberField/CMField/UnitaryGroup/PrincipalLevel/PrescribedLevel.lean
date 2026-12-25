@@ -10,32 +10,41 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLev
 
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import TauCeti.RingTheory.ClassGroup.HeightOneSpectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal levels with prescribed prime divisors inside an open subgroup
 
-Let `E` be a CM field, `H ≤ G_f` an open subgroup containing `K₀ ∩ supportedOn Sᶜ` for a set `S`
-of finite places, and `B` a finite set of finite places meeting `{w, w.conjPlace}` for every
-`w ∈ S` (this forces `S` to be finite). For any `N₀ ∈ 𝓞 E` we construct a multiple `𝔑 = N₀ y` of
-`N₀`, lying in exactly the primes that contain `N₀` or belong to `B`, such that the unitary level
-`principalUnitaryLevel E ι (span {𝔑})` lies in `H`. Hence `u ∈ H` whenever `(uᵀ)⁻¹` lies in the
-similitude level `similitudePrincipalLevel E ι (span {𝔑})`.
+Let $`E` be a CM field, $`H \le G_f` an open subgroup containing
+$`K_0 \cap \operatorname{supportedOn}(S^c)` for a set $`S` of finite places, and $`B` a finite set
+of finite places meeting $`\{w, \operatorname{conjPlace}(w)\}` for every $`w \in S` (this forces
+$`S` to be finite). For any $`N_0 \in \mathcal{O} E` we construct a multiple $`\mathfrak{N} = N_0 y`
+of $`N_0`, lying in exactly the primes that contain $`N_0` or belong to $`B`, such that the unitary
+level $`\operatorname{principalUnitaryLevel}(E, \iota, \operatorname{span}\{\mathfrak{N}\})` lies in
+$`H`. Hence $`u \in H` whenever $`(u^T)^{-1}` lies in the similitude level
+$`\operatorname{similitudePrincipalLevel}(E, \iota, \operatorname{span}\{\mathfrak{N}\})`.
 
-The modulus `M` of the principal unitary level inside `H` is taken in `ℕ`, so that complex
-conjugation fixes it, and congruence modulo `M` at `w` gives it at `w.conjPlace`.
+The modulus $`M` of the principal unitary level inside $`H` is taken in $`\mathbb{N}`, so that
+complex conjugation fixes it, and congruence modulo $`M` at $`w` gives it at
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.FinitePlace")}`IsDedekindDomain.HeightOneSpectrum.conjPlace`
+of $`w`.
 
 ## Main results
 
-* `TauCeti.exists_principalUnitaryLevel_le`: `principalUnitaryLevel E ι (span {𝔑}) ≤ H`.
-* `TauCeti.exists_prescribed_modulus_for_inverseTranspose`: `u ∈ H` whenever
-  `(uᵀ)⁻¹ ∈ similitudePrincipalLevel E ι (span {𝔑})`.
+* {forward}`TauCeti.exists_principalUnitaryLevel_le`:
+  $`\operatorname{principalUnitaryLevel}(E, \iota, \operatorname{span}\{\mathfrak{N}\}) \le H`.
+* {forward}`TauCeti.exists_prescribed_modulus_for_inverseTranspose`: $`u \in H` whenever
+  $`(u^T)^{-1} \in \operatorname{similitudePrincipalLevel}(E, \iota, \operatorname{span}\{\mathfrak{N}\})`.
 
 ## References
 
-* weiwensangsang, *principal levels with prescribed prime divisors inside open subgroups*
+* weiwensangsang, _principal levels with prescribed prime divisors inside open subgroups_
   (closed TauCeti PR #54325), the source of this file.
 * https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/CuspidalTypes.lean
-  (`New.Variety.exists_levelGU_invTransposeGL_le`); Apache 2.0, Copyright 2026 Anthropic, PBC.
+  (the source's lemma on unitary levels under the inverse transpose); Apache 2.0, Copyright 2026
+  Anthropic, PBC.
 -/
 
 public section
@@ -50,10 +59,11 @@ namespace TauCeti
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintype ι]
   [DecidableEq ι]
 
-/-- **Principal levels with prescribed prime divisors inside an open subgroup.** If `H ≤ G_f` is
-open and contains `K₀ ∩ supportedOn Sᶜ`, and the finite set `B` meets `{w, w.conjPlace}` for every
-`w ∈ S`, then some multiple `𝔑` of `N₀`, lying in exactly the primes that contain `N₀` or belong
-to `B`, has `principalUnitaryLevel E ι (Ideal.span {𝔑}) ≤ H`. -/
+/-- *Principal levels with prescribed prime divisors inside an open subgroup.* If $`H \le G_f` is
+open and contains $`K_0 \cap \operatorname{supportedOn}(S^c)`, and the finite set {lean}`B` meets
+$`\{w, \operatorname{conjPlace}(w)\}` for every $`w \in S`, then some multiple $`\mathfrak{N}` of
+{lean}`N₀`, lying in exactly the primes that contain {lean}`N₀` or belong to {lean}`B`, has
+$`\operatorname{principalUnitaryLevel}(E, \iota, \operatorname{span}\{\mathfrak{N}\}) \le H`. -/
 theorem exists_principalUnitaryLevel_le {H : Subgroup (finiteAdelicUnitaryGroup E ι)}
     (hH : IsOpen (H : Set (finiteAdelicUnitaryGroup E ι)))
     {S : Set (HeightOneSpectrum (𝓞 E))} {B : Finset (HeightOneSpectrum (𝓞 E))}
@@ -85,8 +95,9 @@ theorem exists_principalUnitaryLevel_le {H : Subgroup (finiteAdelicUnitaryGroup 
     intValuation_conjPlace_natCast, or_self] at h ⊢
   exact (hy_val w hw).trans h
 
-/-- The form of `exists_principalUnitaryLevel_le` with the conclusion that `u ∈ H` whenever
-`(uᵀ)⁻¹ ∈ similitudePrincipalLevel E ι (Ideal.span {𝔑})`. -/
+/-- The form of {name}`exists_principalUnitaryLevel_le` with the conclusion that $`u \in H` whenever
+$`(u^T)^{-1} \in \operatorname{similitudePrincipalLevel}(E, \iota, \operatorname{span}\{\mathfrak{N}\})`.
+-/
 theorem exists_prescribed_modulus_for_inverseTranspose
     {H : Subgroup (finiteAdelicUnitaryGroup E ι)}
     (hH : IsOpen (H : Set (finiteAdelicUnitaryGroup E ι)))

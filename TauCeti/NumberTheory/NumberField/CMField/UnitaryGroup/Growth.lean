@@ -6,42 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FirstMinimum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moderate growth and rapid decay on adelic unitary groups
 
-Let `V = (J, x)` be a hermitian space with an adelic frame of signs `s` over a CM field `E`, with
-first minimum `λ(V)` and height `ht_V(g) = 1/λ(V·g)` on the adelic unitary group `G(s)`
-(`TauCeti.FramedHermitianSpace.height`). A function `F` on `G(s)` has **moderate growth** if
-`‖F(g)‖ ≤ C·ht_V(g)^B` for some constants `C` and `B`, and **rapid decay** if
-`‖F(g)‖·ht_V(g)^B` is bounded for every `B`. These are the growth conditions in which automorphic
-forms on `G(s)` are measured.
+Let $`V = (J, x)` be a hermitian space with an adelic frame of signs $`s` over a CM field $`E`, with
+first minimum $`\lambda(V)` and height $`\operatorname{ht}_V(g) = 1/\lambda(V\cdot g)` on the adelic
+unitary group $`G(s)` ({name}`TauCeti.FramedHermitianSpace.height`). A function $`F` on $`G(s)` has
+*moderate growth* if $`\|F(g)\| \le C\cdot ht_V(g)^B` for some constants $`C` and $`B`, and *rapid
+decay* if $`\|F(g)\|\cdot ht_V(g)^B` is bounded for every $`B`. These are the growth conditions in
+which automorphic forms on $`G(s)` are measured.
 
-The height satisfies `ht_V(gh) ≤ C·ht_V(g)` uniformly for `h` in a compact set
-(`TauCeti.FramedHermitianSpace.exists_height_mul_le`) and is left invariant under the rational
-points `Γ_V` (`TauCeti.FramedHermitianSpace.height_rationalEmbedding_mul`). So both growth
-conditions are invariant under right translation by `G(s)` and left translation by `Γ_V`. Bounded
-functions have moderate growth, and continuous functions with compact support decay rapidly.
+The height satisfies $`ht_V(gh) \le C\cdot ht_V(g)` uniformly for $`h` in a compact set
+({name}`TauCeti.FramedHermitianSpace.exists_height_mul_le`) and is left invariant under the rational
+points $`\Gamma_V` ({name}`TauCeti.FramedHermitianSpace.height_rationalEmbedding_mul`). So both
+growth conditions are invariant under right translation by $`G(s)` and left translation by
+$`\Gamma_V`. Bounded functions have moderate growth, and continuous functions with compact support
+decay rapidly.
 
 ## Main definitions
 
-* `TauCeti.FramedHermitianSpace.HasModerateGrowth`: `‖F(g)‖ ≤ C·ht_V(g)^B` for some `C`, `B`.
-* `TauCeti.FramedHermitianSpace.HasRapidDecay`: `‖F(g)‖·ht_V(g)^B` is bounded for every `B`.
+* {forward}`TauCeti.FramedHermitianSpace.HasModerateGrowth`: $`\|F(g)\| \le C\cdot ht_V(g)^B` for
+  some $`C`, $`B`.
+* {forward}`TauCeti.FramedHermitianSpace.HasRapidDecay`: $`\|F(g)\|\cdot ht_V(g)^B` is bounded for
+  every $`B`.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.HasModerateGrowth.comp_mul_right`,
-  `TauCeti.FramedHermitianSpace.HasRapidDecay.comp_mul_right`: invariance under right
+* {forward}`TauCeti.FramedHermitianSpace.HasModerateGrowth.comp_mul_right`,
+  {forward}`TauCeti.FramedHermitianSpace.HasRapidDecay.comp_mul_right`: invariance under right
   translation.
-* `TauCeti.FramedHermitianSpace.HasRapidDecay.of_norm_le_mul`: a function bounded by a rapidly
-  decaying function times a function of moderate growth decays rapidly.
-* `TauCeti.FramedHermitianSpace.hasRapidDecay_of_hasCompactSupport`: continuous functions with
-  compact support decay rapidly.
+* {forward}`TauCeti.FramedHermitianSpace.HasRapidDecay.of_norm_le_mul`: a function bounded by a
+  rapidly decaying function times a function of moderate growth decays rapidly.
+* {forward}`TauCeti.FramedHermitianSpace.hasRapidDecay_of_hasCompactSupport`: continuous functions
+  with compact support decay rapidly.
 
-The definitions follow `[ShortProof]`, `src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean`
-(`New.Space.IsModerate`, `New.Space.IsRapid`) in grh-lean, https://github.com/lsernau/grh-lean,
-at commit `72fead102f663d5c7a407964a13dc0cf9d977207`. The closure properties are not taken from that
-project, and no code from it is copied.
+The definitions follow the reference ShortProof,
+[src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean][FirstMinimumShortBases] (the source's
+moderate-growth predicate New.Space.IsModerate, the source's rapid-decay predicate
+New.Space.IsRapid) in grh-lean, https://github.com/lsernau/grh-lean, at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]. The closure properties are not taken
+from that project, and no code from it is copied.
+
+[FirstMinimumShortBases]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -61,13 +72,13 @@ section Growth
 variable (V : FramedHermitianSpace E s) {W W' W'' : Type*} [SeminormedAddCommGroup W]
   [SeminormedAddCommGroup W'] [SeminormedAddCommGroup W'']
 
-/-- A function `F` on `G(s)` has **moderate growth** (for the height of `V`) if
-`‖F(g)‖ ≤ C·ht_V(g)^B` for some constants `C` and `B`. -/
+/-- A function {lean}`F` on $`G(s)` has *moderate growth* (for the height of {lean}`V`) if
+$`\|F(g)\| \le C\cdot ht_V(g)^B` for some constants $`C` and $`B`. -/
 def HasModerateGrowth (F : adelicUnitaryGroup E s → W) : Prop :=
   ∃ C : ℝ, ∃ B : ℕ, ∀ g, ‖F g‖ ≤ C * V.height g ^ B
 
-/-- A function `F` on `G(s)` has **rapid decay** (for the height of `V`) if `‖F(g)‖·ht_V(g)^B` is
-bounded for every `B`. -/
+/-- A function {lean}`F` on $`G(s)` has *rapid decay* (for the height of {lean}`V`) if
+$`\|F(g)\|\cdot ht_V(g)^B` is bounded for every $`B`. -/
 def HasRapidDecay (F : adelicUnitaryGroup E s → W) : Prop :=
   ∀ B : ℕ, ∃ C : ℝ, ∀ g, ‖F g‖ * V.height g ^ B ≤ C
 
@@ -137,8 +148,8 @@ theorem HasRapidDecay.hasModerateGrowth {F : adelicUnitaryGroup E s → W}
 theorem hasRapidDecay_zero : V.HasRapidDecay (0 : adelicUnitaryGroup E s → W) :=
   fun _ ↦ ⟨0, fun _ ↦ by rw [Pi.zero_apply, norm_zero, zero_mul]⟩
 
-/-- **Products.** If `‖u(g)‖ ≤ ‖a(g)‖·‖b(g)‖` with `a` and `b` of moderate growth, then `u` has
-moderate growth. -/
+/-- *Products.* If $`\|u(g)\| \le \|a(g)\|\cdot\|b(g)\|` with {lean}`a` and {lean}`b` of moderate
+growth, then {lean}`u` has moderate growth. -/
 theorem HasModerateGrowth.of_norm_le_mul {a : adelicUnitaryGroup E s → W}
     {b : adelicUnitaryGroup E s → W'} {u : adelicUnitaryGroup E s → W''}
     (ha : V.HasModerateGrowth a) (hb : V.HasModerateGrowth b)
@@ -151,8 +162,8 @@ theorem HasModerateGrowth.of_norm_le_mul {a : adelicUnitaryGroup E s → W}
         mul_le_mul (ha g) (hb g) (norm_nonneg _) (mul_nonneg hCa (hpos _))
     _ = Ca * Cb * V.height g ^ (Ba + Bb) := by rw [pow_add]; ring
 
-/-- **Products.** If `‖u(g)‖ ≤ ‖a(g)‖·‖b(g)‖` with `a` of rapid decay and `b` of moderate growth,
-then `u` has rapid decay. -/
+/-- *Products.* If $`\|u(g)\| \le \|a(g)\|\cdot\|b(g)\|` with {lean}`a` of rapid decay and {lean}`b`
+of moderate growth, then {lean}`u` has rapid decay. -/
 theorem HasRapidDecay.of_norm_le_mul {a : adelicUnitaryGroup E s → W}
     {b : adelicUnitaryGroup E s → W'} {u : adelicUnitaryGroup E s → W''}
     (ha : V.HasRapidDecay a) (hb : V.HasModerateGrowth b)
@@ -265,7 +276,7 @@ end Mul
 
 /-! ### Invariance under translations -/
 
-/-- **Moderate growth is invariant under right translation** by `h ∈ G(s)`. -/
+/-- *Moderate growth is invariant under right translation* by $`h \in G(s)`. -/
 theorem HasModerateGrowth.comp_mul_right {F : adelicUnitaryGroup E s → W}
     (hF : V.HasModerateGrowth F) (h : adelicUnitaryGroup E s) :
     V.HasModerateGrowth fun g ↦ F (g * h) := by
@@ -275,7 +286,7 @@ theorem HasModerateGrowth.comp_mul_right {F : adelicUnitaryGroup E s → W}
   rw [mul_assoc, ← mul_pow]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (V.height_pos _).le (hle h rfl g) B) hC
 
-/-- **Rapid decay is invariant under right translation** by `h ∈ G(s)`. -/
+/-- *Rapid decay is invariant under right translation* by $`h \in G(s)`. -/
 theorem HasRapidDecay.comp_mul_right {F : adelicUnitaryGroup E s → W} (hF : V.HasRapidDecay F)
     (h : adelicUnitaryGroup E s) : V.HasRapidDecay fun g ↦ F (g * h) := fun B ↦ by
   -- `ht_V(g) = ht_V((g h) h⁻¹) ≤ D·ht_V(g h)`
@@ -289,7 +300,7 @@ theorem HasRapidDecay.comp_mul_right {F : adelicUnitaryGroup E s → W} (hF : V.
     _ = D ^ B * (‖F (g * h)‖ * V.height (g * h) ^ B) := by rw [mul_pow]; ring
     _ ≤ D ^ B * C := mul_le_mul_of_nonneg_left (hC _) (pow_nonneg hD.le _)
 
-/-- Moderate growth is invariant under left translation by the rational points `Γ_V`. -/
+/-- Moderate growth is invariant under left translation by the rational points $`\Gamma_V`. -/
 theorem HasModerateGrowth.comp_rationalEmbedding_mul {F : adelicUnitaryGroup E s → W}
     (hF : V.HasModerateGrowth F) (γ : unitaryGroupOf V.gram) :
     V.HasModerateGrowth fun g ↦ F (V.rationalEmbedding γ * g) := by
@@ -298,7 +309,7 @@ theorem HasModerateGrowth.comp_rationalEmbedding_mul {F : adelicUnitaryGroup E s
   rw [← V.height_rationalEmbedding_mul γ g]
   exact hF _
 
-/-- Rapid decay is invariant under left translation by the rational points `Γ_V`. -/
+/-- Rapid decay is invariant under left translation by the rational points $`\Gamma_V`. -/
 theorem HasRapidDecay.comp_rationalEmbedding_mul {F : adelicUnitaryGroup E s → W}
     (hF : V.HasRapidDecay F) (γ : unitaryGroupOf V.gram) :
     V.HasRapidDecay fun g ↦ F (V.rationalEmbedding γ * g) := fun B ↦ by
@@ -307,7 +318,7 @@ theorem HasRapidDecay.comp_rationalEmbedding_mul {F : adelicUnitaryGroup E s →
   rw [← V.height_rationalEmbedding_mul γ g]
   exact hF _
 
-/-- **Continuous functions with compact support decay rapidly**: the height is bounded on the
+/-- *Continuous functions with compact support decay rapidly*: the height is bounded on the
 support. -/
 theorem hasRapidDecay_of_hasCompactSupport {F : adelicUnitaryGroup E s → W} (hF : Continuous F)
     (hc : HasCompactSupport F) : V.HasRapidDecay F := fun B ↦ by
@@ -331,7 +342,7 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {ι : Type*} [Fintype ι] [DecidableEq ι] {s : ι → ℤˣ} {V : TauCeti.FramedHermitianSpace E s}
   {W : Type*} [SeminormedAddCommGroup W]
 
-/-- Bounded continuous functions on `G(s)` have moderate growth. -/
+/-- Bounded continuous functions on $`G(s)` have moderate growth. -/
 theorem hasModerateGrowth (F : TauCeti.adelicUnitaryGroup E s →ᵇ W) : V.HasModerateGrowth F :=
   TauCeti.FramedHermitianSpace.hasModerateGrowth_of_norm_le ‖F‖ F.norm_coe_le_norm
 

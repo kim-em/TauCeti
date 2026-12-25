@@ -10,93 +10,121 @@ public import TauCeti.Analysis.HeisenbergModel.OrthogonalSum
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FiniteVacuum.Haar
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.RealCoordinates
 import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Banach space of data of a hermitian space
 
-Let `E` be a CM field with a CM type `Φ` and Weil data `(j, α, υ)`, let `n` be a finite set and
-let `s` be signs on `n`. The *space of data* `𝒮(V)` of a hermitian space `V` of signature `s` is
-the reproducing model of the adelic Heisenberg datum `β_s` for the adelic vacuum and the measure
-`μ` of the real and finite coordinates: the Banach space of integrable functions on
-`𝔸^n = E_∞^n × 𝔸_f^n` reproduced by `β_s(y, x) · vac(x − y)`, with the `L¹` norm. It depends on
-the space `V` only through its signature `s`.
+Let $`E` be a CM field with a CM type $`\Phi` and Weil data $`(j, \alpha, \upsilon)`, let $`n` be a
+finite set and let $`s` be signs on $`n`. The _space of data_ $`\mathcal{S}(V)` of a hermitian space
+$`V` of signature $`s` is the reproducing model of the adelic Heisenberg datum $`\beta_s` for the
+adelic vacuum and the measure $`\mu` of the real and finite coordinates: the Banach space of
+integrable functions on $`\mathbb{A}^n = E_{\infty}^n \times \mathbb{A}_f^n` reproduced by
+$`\beta_s(y, x) \cdot \operatorname{vac}(x - y)`, with the $`L^1` norm. It depends on the space $`V`
+only through its signature $`s`.
 
-The adelic vacuum is a vacuum for `β_s` and `μ`: in the real and finite coordinates
-`(y, z) ↦ (κ y, α z)` the datum, the vacuum and the measure all split as products of their Fock
-and finite parts, so the adelic datum is the orthogonal sum of the Fock datum of the signs
-`(w, i) ↦ s_i` and the finite datum `β_f`, and the vacuum is the product of the Gaussian and the
-finite vacuum.
+The adelic vacuum is a vacuum for $`\beta_s` and $`\mu`: in the real and finite coordinates
+$`(y, z) \mapsto (\kappa y, \alpha z)` the datum, the vacuum and the measure all split as products
+of their Fock and finite parts, so the adelic datum is the orthogonal sum of the Fock datum of the
+signs $`(w, i) \mapsto s_i` and the finite datum $`\beta_f`, and the vacuum is the product of the
+Gaussian and the finite vacuum.
 
 ## Main definitions
 
-* `TauCeti.WeilData.adelicVacuum`: the adelic vacuum, read on `E_∞^n × 𝔸_f^n`.
-* `TauCeti.WeilData.adelicOrthogonalSum`: the adelic datum as the orthogonal sum of the Fock
-  datum and the finite datum along the real and finite coordinates.
-* `TauCeti.WeilData.isVacuum_adelicVacuum`: the adelic vacuum is a vacuum for `β_s` and `μ`.
-* `TauCeti.WeilData.spaceOfData`: the space of data `𝒮(V)`.
-* `TauCeti.WeilData.dataVacuum`, `TauCeti.WeilData.dataHeisenbergRep`: the vacuum vector and the
-  Heisenberg representation of the space of data.
-* `TauCeti.WeilData.finHeisenbergOp`, `TauCeti.WeilData.finitePart`: the finite Heisenberg
-  operators `ϱ_f(z) = semi(z) · ϱ(finVec z)` and the finite part `𝒮_f(V)`, the span of the
-  vectors `ϱ_f(z) vac`.
-* `TauCeti.WeilData.realIntegrated`, `TauCeti.WeilData.projReal`: the real insertion
-  `v ⊗ f = ∫ v(y) · ϱ(realVec y) f dμ_∞(y)` and the real projection `pr_∞ f = e_∞ ⊗ f`.
+* {forward}`TauCeti.WeilData.adelicVacuum`: the adelic vacuum, read on
+  $`E_{\infty}^n \times \mathbb{A}_f^n`.
+* {forward}`TauCeti.WeilData.adelicOrthogonalSum`: the adelic datum as the orthogonal sum of the
+  Fock datum and the finite datum along the real and finite coordinates.
+* {forward}`TauCeti.WeilData.isVacuum_adelicVacuum`: the adelic vacuum is a vacuum for $`\beta_s`
+  and $`\mu`.
+* {forward}`TauCeti.WeilData.spaceOfData`: the space of data $`\mathcal{S}(V)`.
+* {forward}`TauCeti.WeilData.dataVacuum`, {forward}`TauCeti.WeilData.dataHeisenbergRep`: the vacuum
+  vector and the Heisenberg representation of the space of data.
+* {forward}`TauCeti.WeilData.finHeisenbergOp`, {forward}`TauCeti.WeilData.finitePart`: the finite
+  Heisenberg operators
+  $`\varrho_f(z) = \operatorname{semi}(z) \cdot \varrho(\operatorname{finVec}(z))` and the finite
+  part $`\mathcal{S}_f(V)`, the span of the vectors $`\varrho_f(z) \operatorname{vac}`.
+* {forward}`TauCeti.WeilData.realIntegrated`, {forward}`TauCeti.WeilData.projReal`: the real
+  insertion
+  $`v \otimes f = \int v(y) \cdot \varrho(\operatorname{realVec}(y)) f \, d\mu_{\infty}(y)` and the
+  real projection $`pr_{\infty} f = e_{\infty} \otimes f`.
 
 ## Main results
 
-* `TauCeti.WeilData.finHeisenbergOp_finHeisenbergOp_of_mem`: `ϱ_f(x) ϱ_f(y) = ϱ_f(x + y)` for
-  `x, y ∈ Ôⁿ`, and `TauCeti.WeilData.innerSL_finHeisenbergOp`: the operators `ϱ_f(z)` are
-  unitary.
-* `TauCeti.WeilData.finHeisenbergOp_finHeisenbergOp_eq_smul_swap`:
-  `ϱ_f(x) ϱ_f(y) = ψ₀(y* x) · ϱ_f(y) ϱ_f(x)`, for the self-dual character `ψ₀` of `𝔸_f`.
-* `TauCeti.WeilData.innerSL_finHeisenbergOp_dataVacuum`: `⟨ϱ_f(y) vac, vac⟩` is the indicator of
-  `Ôⁿ` at `y`, and `ϱ_f(y) vac = vac` for `y ∈ Ôⁿ` (`TauCeti.WeilData.finHeisenbergOp_dataVacuum`).
-* `TauCeti.WeilData.finHeisenbergOp_finHeisenbergOp`: `ϱ_f(x) ϱ_f(y)` is a scalar multiple of
-  `ϱ_f(x + y)`, so `ϱ_f(z) vac` is a scalar multiple of `ϱ_f(z + w) vac` for `w ∈ Ôⁿ`
-  (`TauCeti.WeilData.finHeisenbergOp_dataVacuum_eq_smul_add`).
-* `TauCeti.WeilData.innerSL_finHeisenbergOp_rep_dataVacuum`,
-  `TauCeti.WeilData.span_finHeisenbergOp_rep_dataVacuum`: for representatives `r(q)` of
-  `𝔸_fⁿ / Ôⁿ`, the vectors `ϱ_f(r(q)) vac` are orthonormal and span the finite part `𝒮_f(V)`.
-* `TauCeti.WeilData.finHeisenbergOp_mem_finitePart`,
-  `TauCeti.WeilData.projReal_eq_self_of_mem_finitePart`: `𝒮_f(V)` is stable under every `ϱ_f(z)`,
-  and `pr_∞ f = f` for `f ∈ 𝒮_f(V)`.
-* `TauCeti.WeilData.projReal_apply_coordEquiv`: `(pr_∞ f)(κ y, α z) = e_∞(y) · f(0, α z)`.
-* `TauCeti.WeilData.map_projReal_eq_integral_realVec`, `TauCeti.WeilData.projReal_projReal`:
-  `T (pr_∞ f) = ∫ e(y) T(ϱ(realVec y) f) dμ_∞(y)` for bounded `T`, and `pr_∞` is idempotent.
-* `TauCeti.WeilData.dataHeisenbergRep_realIntegrated`:
-  `ϱ(x) (v ⊗ f) = ϱ(κ⁻¹ x_∞) v ⊗ ϱ(0, x_f) f`.
+* {forward}`TauCeti.WeilData.finHeisenbergOp_finHeisenbergOp_of_mem`:
+  $`\varrho_f(x) \varrho_f(y) = \varrho_f(x + y)` for $`x, y \in \hat{O}^n`, and
+  {forward}`TauCeti.WeilData.innerSL_finHeisenbergOp`: the operators $`\varrho_f(z)` are unitary.
+* {forward}`TauCeti.WeilData.finHeisenbergOp_finHeisenbergOp_eq_smul_swap`:
+  $`\varrho_f(x) \varrho_f(y) = \psi_0(y^* x) \cdot \varrho_f(y) \varrho_f(x)`, for the self-dual
+  character $`\psi_0` of $`\mathbb{A}_f`.
+* {forward}`TauCeti.WeilData.innerSL_finHeisenbergOp_dataVacuum`:
+  $`\langle \varrho_f(y) \operatorname{vac}, \operatorname{vac} \rangle` is the indicator of
+  $`\hat{O}^n` at $`y`, and $`\varrho_f(y) \operatorname{vac} = \operatorname{vac}` for
+  $`y \in \hat{O}^n` ({forward}`TauCeti.WeilData.finHeisenbergOp_dataVacuum`).
+* {forward}`TauCeti.WeilData.finHeisenbergOp_finHeisenbergOp`: $`\varrho_f(x) \varrho_f(y)` is a
+  scalar multiple of $`\varrho_f(x + y)`, so $`\varrho_f(z) \operatorname{vac}` is a scalar multiple
+  of $`\varrho_f(z + w) \operatorname{vac}` for $`w \in \hat{O}^n`
+  ({forward}`TauCeti.WeilData.finHeisenbergOp_dataVacuum_eq_smul_add`).
+* {forward}`TauCeti.WeilData.innerSL_finHeisenbergOp_rep_dataVacuum`,
+  {forward}`TauCeti.WeilData.span_finHeisenbergOp_rep_dataVacuum`: for representatives $`r(q)` of
+  $`\mathbb{A}_f^n / \hat{O}^n`, the vectors $`\varrho_f(r(q)) \operatorname{vac}` are orthonormal
+  and span the finite part $`\mathcal{S}_f(V)`.
+* {forward}`TauCeti.WeilData.finHeisenbergOp_mem_finitePart`,
+  {forward}`TauCeti.WeilData.projReal_eq_self_of_mem_finitePart`: $`\mathcal{S}_f(V)` is stable
+  under every $`\varrho_f(z)`, and $`pr_{\infty} f = f` for $`f \in \mathcal{S}_f(V)`.
+* {forward}`TauCeti.WeilData.projReal_apply_coordEquiv`:
+  $`(pr_{\infty} f)(\kappa y, \alpha z) = e_{\infty}(y) \cdot f(0, \alpha z)`.
+* {forward}`TauCeti.WeilData.map_projReal_eq_integral_realVec`,
+  {forward}`TauCeti.WeilData.projReal_projReal`:
+  $`T(pr_{\infty} f) = \int e(y) T(\varrho(\operatorname{realVec}(y)) f) \, d\mu_{\infty}(y)` for
+  bounded $`T`, and $`pr_{\infty}` is idempotent.
+* {forward}`TauCeti.WeilData.dataHeisenbergRep_realIntegrated`:
+  $`\varrho(x) (v \otimes f) = \varrho(\kappa^{-1} x_{\infty}) v \otimes \varrho(0, x_f) f`.
 
 ## Attribution
 
-The space of data and its operators correspond to `New.𝒮`, `New.Space.ϱ`, `New.Space.vacElem`,
-`New.Space.integrated`, `New.Space.finHeisenbergOp` and `New.Space.projReal` in
-`grh/src/Lib/Weil/Construction/AdelicRepresentation.lean` and to `New.Space.finitePart` in
-`grh/src/Lib/Weil/Construction/VacuumProjections.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, revision 72fead102f663d5c7a407964a13dc0cf9d977207,
+The space of data and its operators correspond to the source's space of data, the source's
+Heisenberg representation, the source's vacuum vector, the source's integrated action, the source's
+finite Heisenberg operator and the source's real projection in
+[grh/src/Lib/Weil/Construction/AdelicRepresentation.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/AdelicRepresentation.lean)
+and to the source's finite part in
+[grh/src/Lib/Weil/Construction/VacuumProjections.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/VacuumProjections.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, revision 72fead102f663d5c7a407964a13dc0cf9d977207,
 Apache 2.0, Copyright 2026 Anthropic, PBC). The statements and proofs here, through the
-identification of the adelic datum with the product of its infinite and finite parts, were
-written independently. The laws of the finite Heisenberg operators are ported from
-`New.Space.finHeisenbergOp_vacElem` and its neighbours, and the laws of the finite part from
-`New.Space.finHeisenbergOp_mem_finitePart`, `New.Space.integrated_finHeisenbergOp` and
-`New.Space.projReal_eq_self_of_mem_finitePart`, in
-`src/Lib/Weil/Construction/VacuumProjections.lean` of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, revision `bc0e48a9c6`, Apache 2.0,
-descended from grh-lean). The action of `ϱ(x)` on `v ⊗ f` for `f` fixed by `ϱ(0, x_f)` is adapted
-from a step of `New.Space.exists_rho_eq_realHeisenbergOp` in
-`src/Lib/Weil/DualPair/ShortIsotropicVectors.lean` of the same repository. The orthonormality and
-span of the translates of the vacuum by representatives are ported from
-`New.Space.dataInner_finHeisenbergOp_rep_vacElem` and
-`New.Space.span_finHeisenbergOp_rep_vacElem` in
-`grh/src/Lib/Weil/Construction/VacuumProjections.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, revision 72fead102f663d5c7a407964a13dc0cf9d977207).
-`projReal_projReal` and `map_projReal_eq_integral_realVec` are steps of
-`New.Space.Splitting.IsAdapted.omega_projReal_of_isMixedLaw` and
-`New.Space.Splitting.IsAdapted.map_apply_omega_projReal_eq_integral` in
-`src/Lib/Weil/MixedModel/RealTheta.lean` of the community repository at `bc0e48a9c6`.
+identification of the adelic datum with the product of its infinite and finite parts, were written
+independently. The laws of the finite Heisenberg operators are ported from the source's lemma on the
+finite Heisenberg operators at the vacuum and its neighbours, and the laws of the finite part from
+the source's lemma that the finite part is stable under the finite Heisenberg operators, the
+source's lemma on the integrated action of the finite Heisenberg operators and the source's lemma
+that the real projection fixes the finite part, in
+[src/Lib/Weil/Construction/VacuumProjections.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/Construction/VacuumProjections.lean)
+of the community Riemann Hypothesis repository
+(https://github.com/leanprover-community/riemann-hypothesis, revision
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from grh-lean). The action of
+$`\varrho(x)` on $`v \otimes f` for $`f` fixed by $`\varrho(0, x_f)` is adapted from a step of the
+source's lemma expressing the Heisenberg representation through the real Heisenberg operator in
+[src/Lib/Weil/DualPair/ShortIsotropicVectors.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/DualPair/ShortIsotropicVectors.lean)
+of the same repository. The orthonormality and span of the translates of the vacuum by
+representatives are ported from the source's orthonormality lemma for the translates of the vacuum
+by representatives and the source's span lemma for the translates of the vacuum by representatives
+in
+[grh/src/Lib/Weil/Construction/VacuumProjections.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/VacuumProjections.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, revision
+72fead102f663d5c7a407964a13dc0cf9d977207).
+{forward (full := TauCeti.WeilData.projReal_projReal)}`projReal_projReal` and
+{forward (full := TauCeti.WeilData.map_projReal_eq_integral_realVec)}`map_projReal_eq_integral_realVec`
+are steps of the source's lemma on the real projection under a mixed law and the source's lemma
+writing a map applied to the real projection as an integral in
+[src/Lib/Weil/MixedModel/RealTheta.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Weil/MixedModel/RealTheta.lean)
+of the community repository at [bc0e48a9c6][riemannhypothesis-bc0e48a].
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -115,19 +143,20 @@ namespace WeilData
 
 variable {Φ : CMType E} (W : WeilData Φ) {n : Type*} [Fintype n] [DecidableEq n]
 
-/-! ### The adelic vacuum on `E_∞^n × 𝔸_f^n` -/
+/-! ### The adelic vacuum on $`E_{\infty}^n \times \mathbb{A}_f^n` -/
 
 variable (n) in
-/-- The **adelic vacuum** on `𝔸^n = E_∞^n × 𝔸_f^n`: the vacuum function
-`exp(−π Σ_{i,w} Im Φ_w(j) |x_{i,w}|²) · ψ_f(−¼ x_f* x_f)` on `α Ô^n`, and `0` off it, read on the
-product of the infinite and finite adeles through `TauCeti.adelicVectorEquiv`. -/
+/-- The *adelic vacuum* on $`\mathbb{A}^n = E_{\infty}^n \times \mathbb{A}_f^n`: the vacuum function
+$`\exp\left(-\pi \sum_{i,w} \operatorname{Im} \Phi_w(j) |x_{i,w}|^2\right) \cdot \psi_f\left(-\tfrac{1}{4} x_f^* x_f\right)`
+on $`\alpha \hat{O}^n`, and $`0` off it, read on the product of the infinite and finite adeles
+through {name}`TauCeti.adelicVectorEquiv`. -/
 def adelicVacuum (x : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) : ℂ :=
   W.vacuum (adelicVectorEquiv (𝓞 E) E n x)
 
 omit [DecidableEq n] in
 open scoped Classical in
-/-- **The adelic vacuum in coordinates**: at `(κ y, α z)` the adelic vacuum is the Gaussian
-`exp(−|y|²/2)` of the Fock model times the finite vacuum of `z`. -/
+/-- *The adelic vacuum in coordinates*: at $`(\kappa y, \alpha z)` the adelic vacuum is the Gaussian
+$`\exp(-|y|^2/2)` of the Fock model times the finite vacuum of {lean}`z`. -/
 theorem adelicVacuum_coordEquiv (y : InfinitePlace E × n → ℂ) (z : n → 𝔸ᶠ[E]) :
     W.adelicVacuum n (W.coordEquiv (y, z)) =
       Fock.gaussian (InfinitePlace E × n) y * W.finiteVacuum n z := by
@@ -138,10 +167,10 @@ theorem adelicVacuum_coordEquiv (y : InfinitePlace E × n → ℂ) (z : n → �
 
 /-! ### The adelic datum as an orthogonal sum -/
 
-/-- **The adelic Heisenberg datum as an orthogonal sum**: along the real and finite coordinates
-`(y, z) ↦ (κ y, α z)`, the adelic datum `β_s` is the orthogonal sum of the Fock datum of the
-signs `(w, i) ↦ s_i` and the finite datum `β_f`, and the adelic vacuum is the product of the
-Gaussian and the finite vacuum. -/
+/-- *The adelic Heisenberg datum as an orthogonal sum*: along the real and finite coordinates
+$`(y, z) \mapsto (\kappa y, \alpha z)`, the adelic datum $`\beta_s` is the orthogonal sum of the
+Fock datum of the signs $`(w, i) \mapsto s_i` and the finite datum $`\beta_f`, and the adelic vacuum
+is the product of the Gaussian and the finite vacuum. -/
 def adelicOrthogonalSum (s : n → ℤˣ) [DecidableEq (InfinitePlace E)] :
     (adelicHeisenbergDatum n (W.j / 2) W.half_j_mem_skewAdjoint s).OrthogonalSum
       (Fock.heisenbergDatum (Fock.blockSign (InfinitePlace E) s)) (W.finiteDatum n)
@@ -152,15 +181,15 @@ def adelicOrthogonalSum (s : n → ℤˣ) [DecidableEq (InfinitePlace E)] :
   vacuum_equiv x := W.adelicVacuum_coordEquiv x.1 x.2
 
 /-- The identification underlying the orthogonal sum of the adelic datum is the real and finite
-coordinate equivalence `(y, z) ↦ (κ y, α z)`. -/
+coordinate equivalence $`(y, z) \mapsto (\kappa y, \alpha z)`. -/
 @[simp]
 theorem adelicOrthogonalSum_equiv (s : n → ℤˣ) [DecidableEq (InfinitePlace E)] :
     (W.adelicOrthogonalSum s).equiv = W.coordEquiv :=
   (rfl)
 
-/-- **The adelic vacuum is a vacuum** for the adelic Heisenberg datum `β_s` and the measure `μ`
-of the real and finite coordinates: it is the product of the Gaussian vacuum of the Fock datum
-and the finite vacuum of the finite datum, along the orthogonal sum of the two data. -/
+/-- *The adelic vacuum is a vacuum* for the adelic Heisenberg datum $`\beta_s` and the measure
+$`\mu` of the real and finite coordinates: it is the product of the Gaussian vacuum of the Fock
+datum and the finite vacuum of the finite datum, along the orthogonal sum of the two data. -/
 instance isVacuum_adelicVacuum (s : n → ℤˣ) :
     (adelicHeisenbergDatum n (W.j / 2) W.half_j_mem_skewAdjoint s).IsVacuum
       (W.vacuumMeasure n) (W.adelicVacuum n) :=
@@ -172,15 +201,17 @@ instance isVacuum_adelicVacuum (s : n → ℤˣ) :
 
 /-! ### The space of data -/
 
-/-- The **space of data** `𝒮(V)` of a hermitian space `V` of signature `s`: the reproducing
-model of the adelic Heisenberg datum `β_s` for the adelic vacuum and the measure `μ`, that is,
-the Banach space of integrable functions on `𝔸^n` reproduced by `β_s(y, x) · vac(x − y)` with
-the `L¹` norm. It depends on `V` only through the signs `s`. -/
+/-- The *space of data* $`\mathcal{S}(V)` of a hermitian space $`V` of signature {lean}`s`: the
+reproducing model of the adelic Heisenberg datum $`\beta_s` for the adelic vacuum and the measure
+$`\mu`, that is, the Banach space of integrable functions on $`\mathbb{A}^n` reproduced by
+$`\beta_s(y, x) \cdot \operatorname{vac}(x - y)` with the $`L^1` norm. It depends on $`V` only
+through the signs {lean}`s`. -/
 abbrev spaceOfData (s : n → ℤˣ) : Type _ :=
   ReproducingModel (adelicHeisenbergDatum n (W.j / 2) W.half_j_mem_skewAdjoint s)
     (W.vacuumMeasure n) (W.adelicVacuum n)
 
-/-- The **vacuum vector** of the space of data: the adelic vacuum, as a vector of `𝒮(V)`. -/
+/-- The *vacuum vector* of the space of data: the adelic vacuum, as a vector of $`\mathcal{S}(V)`.
+-/
 def dataVacuum (s : n → ℤˣ) : W.spaceOfData s :=
   ReproducingModel.vacuum
 
@@ -191,32 +222,32 @@ theorem dataVacuum_apply (s : n → ℤˣ) (x : (n → InfiniteAdeleRing E) × (
   ReproducingModel.vacuum_apply x
 
 /-- The vacuum vector of the space of data is the reproducing model's vacuum vector:
-`dataVacuum` is defined to be it. -/
+{name}`dataVacuum` is defined to be it. -/
 theorem dataVacuum_eq (s : n → ℤˣ) :
     W.dataVacuum s = ReproducingModel.vacuum
       (β := adelicHeisenbergDatum n (W.j / 2) W.half_j_mem_skewAdjoint s)
       (μ := W.vacuumMeasure n) (e := W.adelicVacuum n) :=
   (rfl)
 
-/-- **The reproducing property at the vacuum**: `⟨vac, u⟩ = u 0`. -/
+/-- *The reproducing property at the vacuum*: $`\langle \operatorname{vac}, u \rangle = u(0)`. -/
 @[simp]
 theorem innerSL_dataVacuum (s : n → ℤˣ) (u : W.spaceOfData s) :
     ReproducingModel.innerSL (W.dataVacuum s) u = u 0 := by
   rw [dataVacuum_eq, ReproducingModel.innerSL_vacuum]
 
-/-- The **vacuum vector of the space of data is nonzero**: it takes the value `1` at `0`. -/
+/-- The *vacuum vector of the space of data is nonzero*: it takes the value $`1` at $`0`. -/
 theorem dataVacuum_ne_zero (s : n → ℤˣ) : W.dataVacuum s ≠ 0 :=
   ReproducingModel.vacuum_ne_zero
 
-/-- The **Heisenberg representation** of the adelic Heisenberg datum on the space of data:
-`y ↦ ϱ(y)`. -/
+/-- The *Heisenberg representation* of the adelic Heisenberg datum on the space of data:
+$`y \mapsto \varrho(y)`. -/
 def dataHeisenbergRep (s : n → ℤˣ) :
     (adelicHeisenbergDatum n (W.j / 2) W.half_j_mem_skewAdjoint s).Representation
       (W.spaceOfData s) :=
   ReproducingModel.heisenbergRep
 
 /-- The Heisenberg representation on the space of data acts by the kernel times the translate:
-`(ϱ(y) f)(x) = β_s(y, x) · f(x − y)`. -/
+$`(\varrho(y) f)(x) = \beta_s(y, x) \cdot f(x - y)`. -/
 @[simp]
 theorem dataHeisenbergRep_apply (s : n → ℤˣ) (y : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E]))
     (f : W.spaceOfData s) (x : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) :
@@ -225,14 +256,15 @@ theorem dataHeisenbergRep_apply (s : n → ℤˣ) (y : (n → InfiniteAdeleRing 
   ReproducingModel.heisenbergRep_apply ..
 
 /-- The Heisenberg representation of the space of data is the reproducing model's
-Heisenberg representation: `dataHeisenbergRep` is defined to be it. -/
+Heisenberg representation: {name}`dataHeisenbergRep` is defined to be it. -/
 theorem dataHeisenbergRep_eq (s : n → ℤˣ) :
     W.dataHeisenbergRep s = ReproducingModel.heisenbergRep
       (β := adelicHeisenbergDatum n (W.j / 2) W.half_j_mem_skewAdjoint s)
       (μ := W.vacuumMeasure n) (e := W.adelicVacuum n) := by
   rfl
 
-/-- **The reproducing property** of the space of data: `⟨ϱ(a) vac, u⟩ = u a`. -/
+/-- *The reproducing property* of the space of data:
+$`\langle \varrho(a) \operatorname{vac}, u \rangle = u(a)`. -/
 @[simp]
 theorem innerSL_dataHeisenbergRep_dataVacuum (s : n → ℤˣ)
     (a : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) (u : W.spaceOfData s) :
@@ -240,7 +272,8 @@ theorem innerSL_dataHeisenbergRep_dataVacuum (s : n → ℤˣ)
   rw [dataVacuum_eq, dataHeisenbergRep_eq, ReproducingModel.innerSL_heisenbergRep_vacuum]
 
 /-- The adelic Heisenberg datum on two finite vectors is the finite datum:
-`β_s(finVec x, finVec y) = β_f(x, y) = ψ₀(½ y* x)`. -/
+$`\beta_s(\operatorname{finVec}(x), \operatorname{finVec}(y)) = \beta_f(x, y) = \psi_0(\tfrac{1}{2} y^* x)`.
+-/
 theorem adelicHeisenbergDatum_finVec_finVec (s : n → ℤˣ) (x y : n → 𝔸ᶠ[E]) :
     adelicHeisenbergDatum n (W.j / 2) W.half_j_mem_skewAdjoint s (W.finVec x) (W.finVec y) =
       W.finiteDatum n x y := by
@@ -249,8 +282,8 @@ theorem adelicHeisenbergDatum_finVec_finVec (s : n → ℤˣ) (x y : n → 𝔸�
   rw [adelicOrthogonalSum_equiv, HeisenbergDatum.zero_apply, one_mul] at h
   rwa [W.finVec_eq_coordEquiv, W.finVec_eq_coordEquiv]
 
-/-- The datum `β_s(2y, finVec z)` only sees the finite part of `y`:
-`β_s(y + y, finVec z) = ψ₀(z* α⁻¹ y_f)`. -/
+/-- The datum $`\beta_s(2y, \operatorname{finVec}(z))` only sees the finite part of {lean}`y`:
+$`\beta_s(y + y, \operatorname{finVec}(z)) = \psi_0(z^*(\alpha^{-1}, y_f))`. -/
 theorem adelicHeisenbergDatum_add_self_finVec (s : n → ℤˣ)
     (y : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) (z : n → 𝔸ᶠ[E]) :
     adelicHeisenbergDatum n (W.j / 2) W.half_j_mem_skewAdjoint s (y + y) (W.finVec z) =
@@ -294,14 +327,15 @@ theorem dataHeisenbergRep_realVec_finVec_comm (s : n → ℤˣ) (y : InfinitePla
 
 /-! ### The finite operators and the finite part -/
 
-/-- The **finite Heisenberg operator** `ϱ_f(z) = semi(z) · ϱ(finVec z)` of a finite adelic
-vector `z` on the space of data. -/
+/-- The *finite Heisenberg operator*
+$`\varrho_f(z) = \operatorname{semi}(z) \cdot \varrho(\operatorname{finVec}(z))` of a finite adelic
+vector {lean}`z` on the space of data. -/
 def finHeisenbergOp (s : n → ℤˣ) (z : n → 𝔸ᶠ[E]) :
     W.spaceOfData s →L[ℂ] W.spaceOfData s :=
   (W.semichar z : ℂ) • W.dataHeisenbergRep s (W.finVec z)
 
-/-- The **finite part** `𝒮_f(V)` of the space of data: the linear span (not its closure) of the
-vectors `ϱ_f(z) vac`, for `z ∈ 𝔸_f^n`. -/
+/-- The *finite part* $`\mathcal{S}_f(V)` of the space of data: the linear span (not its closure) of
+the vectors $`\varrho_f(z) \operatorname{vac}`, for $`z \in \mathbb{A}_f^n`. -/
 def finitePart (s : n → ℤˣ) : Submodule ℂ (W.spaceOfData s) :=
   Submodule.span ℂ (Set.range fun z : n → 𝔸ᶠ[E] ↦ W.finHeisenbergOp s z (W.dataVacuum s))
 
@@ -320,20 +354,22 @@ theorem finHeisenbergOp_zero (s : n → ℤˣ) :
   simp [semichar_zero]
 
 /-- The Heisenberg operator of a finite vector is the inverse semicharacter times the finite
-Heisenberg operator: `ϱ(finVec z) f = semi(z)⁻¹ · ϱ_f(z) f`. -/
+Heisenberg operator:
+$`\varrho(\operatorname{finVec}(z)) f = \operatorname{semi}(z)^{-1} \cdot \varrho_f(z) f`. -/
 theorem dataHeisenbergRep_finVec_eq_inv_smul_finHeisenbergOp (s : n → ℤˣ) (z : n → 𝔸ᶠ[E])
     (f : W.spaceOfData s) :
     W.dataHeisenbergRep s (W.finVec z) f =
       (((W.semichar z)⁻¹ : Circle) : ℂ) • W.finHeisenbergOp s z f := by
   rw [finHeisenbergOp_apply, ← Circle.smul_def, ← Circle.smul_def, inv_smul_smul]
 
-/-- A finite Heisenberg operator preserves norms: `‖ϱ_f(z) f‖ = ‖f‖`. -/
+/-- A finite Heisenberg operator preserves norms: $`\|\varrho_f(z) f\| = \|f\|`. -/
 theorem norm_finHeisenbergOp_apply (s : n → ℤˣ) (z : n → 𝔸ᶠ[E]) (f : W.spaceOfData s) :
     ‖W.finHeisenbergOp s z f‖ = ‖f‖ := by
   rw [finHeisenbergOp_apply, norm_smul, Circle.norm_coe, one_mul,
     HeisenbergDatum.Representation.norm_apply]
 
-/-- The finite Heisenberg translates `z ↦ ϱ_f(z) f` of a vector depend continuously on `z`. -/
+/-- The finite Heisenberg translates $`z \mapsto \varrho_f(z) f` of a vector depend continuously on
+$`z`. -/
 @[fun_prop]
 theorem continuous_finHeisenbergOp_apply (s : n → ℤˣ) (f : W.spaceOfData s) :
     Continuous fun z : n → 𝔸ᶠ[E] ↦ W.finHeisenbergOp s z f := by
@@ -342,7 +378,7 @@ theorem continuous_finHeisenbergOp_apply (s : n → ℤˣ) (f : W.spaceOfData s)
     ((W.dataHeisenbergRep s).continuous_apply_apply W.continuous_finVec continuous_const)
 
 /-- The finite Heisenberg operators preserve the inner product:
-`⟨ϱ_f(z) f, ϱ_f(z) f'⟩ = ⟨f, f'⟩`. -/
+$`\langle\varrho_f(z) f, \varrho_f(z) f'\rangle = \langle f, f'\rangle`. -/
 theorem innerSL_finHeisenbergOp (s : n → ℤˣ) (z : n → 𝔸ᶠ[E]) (f f' : W.spaceOfData s) :
     ReproducingModel.innerSL (W.finHeisenbergOp s z f) (W.finHeisenbergOp s z f') =
       ReproducingModel.innerSL f f' := by
@@ -350,8 +386,8 @@ theorem innerSL_finHeisenbergOp (s : n → ℤˣ) (z : n → 𝔸ᶠ[E]) (f f' :
     ReproducingModel.innerSL_heisenbergRep, ← mul_assoc, RingHom.id_apply,
     Circle.coe_mul_conj, one_mul]
 
-/-- **The finite Heisenberg operators represent `Ôⁿ`**: `ϱ_f(x) ϱ_f(y) = ϱ_f(x + y)` for integral
-vectors `x` and `y`. -/
+/-- *The finite Heisenberg operators represent $`\hat{O}^n`*:
+$`\varrho_f(x) \varrho_f(y) = \varrho_f(x + y)` for integral vectors {lean}`x` and {lean}`y`. -/
 theorem finHeisenbergOp_finHeisenbergOp_of_mem (s : n → ℤˣ) {x y : n → 𝔸ᶠ[E]}
     (hx : x ∈ piIntegralAdeles (𝓞 E) E n) (hy : y ∈ piIntegralAdeles (𝓞 E) E n)
     (f : W.spaceOfData s) :
@@ -363,8 +399,9 @@ theorem finHeisenbergOp_finHeisenbergOp_of_mem (s : n → ℤˣ) {x y : n → �
     W.semichar_add_of_forall_mem hx hy, Circle.coe_mul]
   ring_nf
 
-/-- **The composition law of the finite Heisenberg operators**: `ϱ_f(x) ϱ_f(y)` is
-`ϱ_f(x + y)` times the scalar `semi(x) semi(y) β_f(x, y) / semi(x + y)`. -/
+/-- *The composition law of the finite Heisenberg operators*: $`\varrho_f(x) \varrho_f(y)` is
+$`\varrho_f(x + y)` times the scalar
+$`\operatorname{semi}(x) \operatorname{semi}(y) \beta_f(x, y) / \operatorname{semi}(x + y)`. -/
 theorem finHeisenbergOp_finHeisenbergOp (s : n → ℤˣ) (x y : n → 𝔸ᶠ[E]) (f : W.spaceOfData s) :
     W.finHeisenbergOp s x (W.finHeisenbergOp s y f) =
       ((W.semichar x * W.semichar y / W.semichar (x + y) : Circle) * W.finiteDatum n x y : ℂ) •
@@ -376,8 +413,9 @@ theorem finHeisenbergOp_finHeisenbergOp (s : n → ℤˣ) (x y : n → 𝔸ᶠ[E
   rw [Circle.coe_div, Circle.coe_mul]
   field_simp
 
-/-- **Twisted commutation of the finite Heisenberg operators**:
-`ϱ_f(x) ϱ_f(y) = ψ₀(y* x) · ϱ_f(y) ϱ_f(x)`, where `y* x = Σ_i conj y_i x_i`. -/
+/-- *Twisted commutation of the finite Heisenberg operators*:
+$`\varrho_f(x) \varrho_f(y) = \psi_0(y^* x) \cdot \varrho_f(y) \varrho_f(x)`, where
+$`y^* x = \sum_i \operatorname{conj}(y_i) x_i`. -/
 theorem finHeisenbergOp_finHeisenbergOp_eq_smul_swap (s : n → ℤˣ) (x y : n → 𝔸ᶠ[E])
     (f : W.spaceOfData s) :
     W.finHeisenbergOp s x (W.finHeisenbergOp s y f) =
@@ -393,7 +431,8 @@ theorem finHeisenbergOp_finHeisenbergOp_eq_smul_swap (s : n → ℤˣ) (x y : n 
     _ = _ := by ring
 
 open scoped Classical in
-/-- **The vacuum coefficient**: `⟨ϱ_f(y) vac, vac⟩` is `1` if `y ∈ Ôⁿ` and `0` otherwise. -/
+/-- *The vacuum coefficient*: $`\langle \varrho_f(y) \operatorname{vac}, \operatorname{vac} \rangle`
+is $`1` if $`y \in \hat{O}^n` and $`0` otherwise. -/
 theorem innerSL_finHeisenbergOp_dataVacuum (s : n → ℤˣ) (y : n → 𝔸ᶠ[E]) :
     ReproducingModel.innerSL (W.finHeisenbergOp s y (W.dataVacuum s)) (W.dataVacuum s) =
       if y ∈ piIntegralAdeles (𝓞 E) E n then 1 else 0 := by
@@ -410,7 +449,7 @@ theorem innerSL_finHeisenbergOp_dataVacuum (s : n → ℤˣ) (y : n → 𝔸ᶠ[
   · rw [W.finiteVacuum_of_notMem hy, mul_zero]
 
 /-- The vacuum is fixed by the finite Heisenberg operators of integral vectors:
-`ϱ_f(y) vac = vac` for `y ∈ Ôⁿ`. -/
+$`\varrho_f(y) \operatorname{vac} = \operatorname{vac}` for $`y \in \hat{O}^n`. -/
 theorem finHeisenbergOp_dataVacuum (s : n → ℤˣ) {y : n → 𝔸ᶠ[E]}
     (hy : y ∈ piIntegralAdeles (𝓞 E) E n) :
     W.finHeisenbergOp s y (W.dataVacuum s) = W.dataVacuum s := by
@@ -422,7 +461,8 @@ theorem finHeisenbergOp_dataVacuum (s : n → ℤˣ) {y : n → 𝔸ᶠ[E]}
   · simpa [hy] using W.innerSL_finHeisenbergOp_dataVacuum s y
 
 /-- Translating by an integral vector moves a translate of the vacuum only by a scalar:
-`ϱ_f(z) vac = (semi(z) semi(w) β_f(z, w) / semi(z + w)) · ϱ_f(z + w) vac` for `w ∈ Ôⁿ`. -/
+$`\varrho_f(z) \operatorname{vac} = (\operatorname{semi}(z) \operatorname{semi}(w) \beta_f(z, w) / \operatorname{semi}(z + w)) \cdot \varrho_f(z + w) \operatorname{vac}`
+for $`w \in \hat{O}^n`. -/
 theorem finHeisenbergOp_dataVacuum_eq_smul_add (s : n → ℤˣ) (z : n → 𝔸ᶠ[E]) {w : n → 𝔸ᶠ[E]}
     (hw : w ∈ piIntegralAdeles (𝓞 E) E n) :
     W.finHeisenbergOp s z (W.dataVacuum s) =
@@ -445,8 +485,8 @@ theorem finHeisenbergOp_vacuum_mem_finitePart (s : n → ℤˣ) (z : n → 𝔸�
 theorem dataVacuum_mem_finitePart (s : n → ℤˣ) : W.dataVacuum s ∈ W.finitePart s := by
   simpa [finHeisenbergOp_apply] using W.finHeisenbergOp_vacuum_mem_finitePart s 0
 
-/-- **The finite part is stable under the finite Heisenberg operators**: `ϱ_f(z) f ∈ 𝒮_f(V)` for
-`f ∈ 𝒮_f(V)`. -/
+/-- *The finite part is stable under the finite Heisenberg operators*:
+$`\varrho_f(z) f \in \mathcal{S}_f(V)` for $`f \in \mathcal{S}_f(V)`. -/
 theorem finHeisenbergOp_mem_finitePart (s : n → ℤˣ) (z : n → 𝔸ᶠ[E]) {f : W.spaceOfData s}
     (hf : f ∈ W.finitePart s) : W.finHeisenbergOp s z f ∈ W.finitePart s := by
   rw [finitePart_def] at hf
@@ -457,8 +497,8 @@ theorem finHeisenbergOp_mem_finitePart (s : n → ℤˣ) (z : n → 𝔸ᶠ[E]) 
     finHeisenbergOp_finHeisenbergOp] using
     Submodule.smul_mem _ _ (W.finHeisenbergOp_vacuum_mem_finitePart s (z + y))
 
-/-- The finite Heisenberg translates `ϱ_f(y) vac` and `ϱ_f(y') vac` of the vacuum are orthogonal
-if `y - y' ∉ Ôⁿ`. -/
+/-- The finite Heisenberg translates $`\varrho_f(y) \operatorname{vac}` and
+$`\varrho_f(y') \operatorname{vac}` of the vacuum are orthogonal if $`y - y' \notin \hat{O}^n`. -/
 theorem innerSL_finHeisenbergOp_dataVacuum_eq_zero (s : n → ℤˣ) {y y' : n → 𝔸ᶠ[E]}
     (h : y - y' ∉ piIntegralAdeles (𝓞 E) E n) :
     ReproducingModel.innerSL (W.finHeisenbergOp s y (W.dataVacuum s))
@@ -472,9 +512,10 @@ theorem innerSL_finHeisenbergOp_dataVacuum_eq_zero (s : n → ℤˣ) {y y' : n �
   simp only [map_smulₛₗ, FunLike.coe_smul, Pi.smul_apply, h0, smul_zero]
 
 open scoped Classical in
-/-- **The translates of the vacuum by representatives are orthonormal**: if `r` picks a
-representative of each class of `𝔸_fⁿ / Ôⁿ`, then `⟨ϱ_f(r q) vac, ϱ_f(r q') vac⟩` is `1` if
-`q = q'` and `0` otherwise. -/
+/-- *The translates of the vacuum by representatives are orthonormal*: if {lean}`r` picks a
+representative of each class of $`\mathbb{A}_f^n / \hat{O}^n`, then
+$`\langle \varrho_f(r(q)) \operatorname{vac}, \varrho_f(r(q')) \operatorname{vac} \rangle` is $`1`
+if $`q = q'` and $`0` otherwise. -/
 theorem innerSL_finHeisenbergOp_rep_dataVacuum (s : n → ℤˣ)
     {r : (n → 𝔸ᶠ[E]) ⧸ piIntegralAdeles (𝓞 E) E n → n → 𝔸ᶠ[E]}
     (hr : ∀ q, (r q : (n → 𝔸ᶠ[E]) ⧸ piIntegralAdeles (𝓞 E) E n) = q)
@@ -488,8 +529,9 @@ theorem innerSL_finHeisenbergOp_rep_dataVacuum (s : n → ℤˣ)
     rw [← hr q, ← hr q']
     exact QuotientAddGroup.eq_iff_sub_mem.2 hmem
 
-/-- **The translates of the vacuum by representatives span the finite part**: if `r` picks a
-representative of each class of `𝔸_fⁿ / Ôⁿ`, the vectors `ϱ_f(r q) vac` span `𝒮_f(V)`. -/
+/-- *The translates of the vacuum by representatives span the finite part*: if {lean}`r` picks a
+representative of each class of $`\mathbb{A}_f^n / \hat{O}^n`, the vectors
+$`\varrho_f(r(q)) \operatorname{vac}` span $`\mathcal{S}_f(V)`. -/
 theorem span_finHeisenbergOp_rep_dataVacuum (s : n → ℤˣ)
     {r : (n → 𝔸ᶠ[E]) ⧸ piIntegralAdeles (𝓞 E) E n → n → 𝔸ᶠ[E]}
     (hr : ∀ q, (r q : (n → 𝔸ᶠ[E]) ⧸ piIntegralAdeles (𝓞 E) E n) = q) :
@@ -509,7 +551,8 @@ theorem span_finHeisenbergOp_rep_dataVacuum (s : n → ℤˣ)
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨(z : _ ⧸ _), rfl⟩)
 
 /-- A Heisenberg translate split along the real and finite coordinates:
-`ϱ(κ y, α z) f = semi(z)⁻¹ · ϱ(realVec y) ϱ_f(z) f`. -/
+$`\varrho(\kappa y, \alpha z) f = \operatorname{semi}(z)^{-1} \cdot \varrho(\operatorname{realVec}(y)) \varrho_f(z) f`.
+-/
 theorem dataHeisenbergRep_coordEquiv (s : n → ℤˣ) (y : InfinitePlace E × n → ℂ)
     (z : n → 𝔸ᶠ[E]) (f : W.spaceOfData s) :
     W.dataHeisenbergRep s (W.coordEquiv (y, z)) f =
@@ -521,10 +564,11 @@ theorem dataHeisenbergRep_coordEquiv (s : n → ℤˣ) (y : InfinitePlace E × n
 
 /-! ### Real insertion -/
 
-/-- The **real insertion**: for `v` in the Fock space of the real coordinates and `f ∈ 𝒮(V)`,
-the vector `v ⊗ f = ∫ v(y) · ϱ(realVec y) f dμ_∞(y)`, as a bounded bilinear map. It is the
-integrated action of the Fock model along the restriction of the Heisenberg representation of
-the space of data to the real summand of the orthogonal sum. -/
+/-- The *real insertion*: for $`v` in the Fock space of the real coordinates and
+$`f \in \mathcal{S}(V)`, the vector
+$`v \otimes f = \int v(y) \cdot \varrho(\operatorname{realVec}(y)) f \, d\mu_{\infty}(y)`, as a
+bounded bilinear map. It is the integrated action of the Fock model along the restriction of the
+Heisenberg representation of the space of data to the real summand of the orthogonal sum. -/
 def realIntegrated (s : n → ℤˣ) [DecidableEq (InfinitePlace E)] :
     ReproducingModel (Fock.heisenbergDatum (Fock.blockSign (InfinitePlace E) s))
         (Fock.measure (InfinitePlace E × n)) (Fock.gaussian (InfinitePlace E × n)) →L[ℂ]
@@ -533,21 +577,20 @@ def realIntegrated (s : n → ℤˣ) [DecidableEq (InfinitePlace E)] :
   classical
   exact ((W.dataHeisenbergRep s).restrictLeft (W.adelicOrthogonalSum s)).integrated _ _
 
-/-- The **real projection** `pr_∞ f = e_∞ ⊗ f`: the real insertion of the Gaussian `e_∞`, the
-vacuum vector of the Fock space of the real coordinates. -/
+/-- The *real projection* $`pr_{\infty} f = e_{\infty} \otimes f`: the real insertion of the
+Gaussian $`e_{\infty}`, the vacuum vector of the Fock space of the real coordinates. -/
 def projReal (s : n → ℤˣ) : W.spaceOfData s →L[ℂ] W.spaceOfData s := by
   classical
   exact (W.realIntegrated s) ReproducingModel.vacuum
 
-/-- Restricting the Heisenberg representation of the reproducing model of the space of
-data to the real summand of the orthogonal-sum splitting acts along the real vectors:
-the restriction at a real coordinate `y` is the Heisenberg operator at `realVec y`.
-The representation of the space of data `TauCeti.WeilData.dataHeisenbergRep` is defined
-to be this reproducing model's representation, so this one statement serves both. It
-carries no global `@[simp]` tag: the more general
-`HeisenbergDatum.Representation.restrictLeft_apply` already rewrites the left-hand side
-in a full `simp`, so the lemma is used through targeted `simp only` at its consumers
-instead. -/
+/-- Restricting the Heisenberg representation of the reproducing model of the space of data to the
+real summand of the orthogonal-sum splitting acts along the real vectors: the restriction at a real
+coordinate {lean}`y` is the Heisenberg operator at $`\operatorname{realVec}(y)`. The representation
+of the space of data {name}`TauCeti.WeilData.dataHeisenbergRep` is defined to be this reproducing
+model's representation, so this one statement serves both. It carries no global {attr}`@[simp]` tag:
+the more general {name}`HeisenbergDatum.Representation.restrictLeft_apply` already rewrites the
+left-hand side in a full {tactic}`simp`, so the lemma is used through targeted {tactic}`simp only`
+at its consumers instead. -/
 theorem heisenbergRep_restrictLeft_adelicOrthogonalSum_apply (s : n → ℤˣ)
     [DecidableEq (InfinitePlace E)] (y : InfinitePlace E × n → ℂ) (f : W.spaceOfData s) :
     (ReproducingModel.heisenbergRep.restrictLeft (W.adelicOrthogonalSum s)) y f =
@@ -557,11 +600,11 @@ theorem heisenbergRep_restrictLeft_adelicOrthogonalSum_apply (s : n → ℤˣ)
     ← W.dataHeisenbergRep_apply, adelicOrthogonalSum_equiv, coordEquiv_apply, finCoord_apply,
     smul_zero, ← realVec_apply]
 
-/-- The real insertion is the integrated action, along the real summand of the
-orthogonal-sum splitting, of the reproducing model's Heisenberg representation:
-`v ⊗ f = ∫ v(y) · ϱ (φ (y, 0)) f dμ_∞(y)`. This is the definition of `realIntegrated`
-once the decidability instance it is built under is the classical one, as in
-`projReal_apply`. -/
+/-- The real insertion is the integrated action, along the real summand of the orthogonal-sum
+splitting, of the reproducing model's Heisenberg representation:
+$`v \otimes f = \int v(y) \cdot \varrho(\varphi(y, 0)) f \, d\mu_{\infty}(y)`. This is the
+definition of {name}`realIntegrated` once the decidability instance it is built under is the
+classical one, as in {forward}`projReal_apply`. -/
 theorem realIntegrated_eq_restrictLeft_integrated (s : n → ℤˣ) [DecidableEq (InfinitePlace E)]
     (v : ReproducingModel (Fock.heisenbergDatum (Fock.blockSign (InfinitePlace E) s))
       (Fock.measure (InfinitePlace E × n)) (Fock.gaussian (InfinitePlace E × n)))
@@ -574,7 +617,7 @@ theorem realIntegrated_eq_restrictLeft_integrated (s : n → ℤˣ) [DecidableEq
   rfl
 
 /-- The real insertion is the integral of the Heisenberg translates along the real vectors:
-`(v ⊗ f) = ∫ y, v(y) · ϱ(realVec y) f dμ_∞(y)`. -/
+$`(v \otimes f) = \int v(y) \cdot \varrho(\operatorname{realVec}(y)) f \, d\mu_{\infty}(y)`. -/
 theorem realIntegrated_apply (s : n → ℤˣ) [DecidableEq (InfinitePlace E)]
     (v : ReproducingModel (Fock.heisenbergDatum (Fock.blockSign (InfinitePlace E) s))
       (Fock.measure (InfinitePlace E × n)) (Fock.gaussian (InfinitePlace E × n)))
@@ -587,10 +630,10 @@ theorem realIntegrated_apply (s : n → ℤˣ) [DecidableEq (InfinitePlace E)]
   ext y
   simp only [W.heisenbergRep_restrictLeft_adelicOrthogonalSum_apply]
 
-/-- Applying a bounded operator `T` to the real insertion `v ⊗ f` gives the integral
-along the real vectors of the operator applied to the Heisenberg translates of `f`:
-`T (v ⊗ f) = ∫ y, v y • T (ϱ (realVec y) f) dμ_∞(y)`, where `ϱ` is the Heisenberg
-representation of the space of data. -/
+/-- Applying a bounded operator {lean}`T` to the real insertion $`v \otimes f` gives the integral
+along the real vectors of the operator applied to the Heisenberg translates of {lean}`f`:
+$`T(v \otimes f) = \int v(y) \cdot T(\varrho(\operatorname{realVec}(y)) f) \, d\mu_{\infty}(y)`,
+where $`\varrho` is the Heisenberg representation of the space of data. -/
 theorem map_realIntegrated_eq_integral_realVec (s : n → ℤˣ) [DecidableEq (InfinitePlace E)]
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
     (v : ReproducingModel (Fock.heisenbergDatum (Fock.blockSign (InfinitePlace E) s))
@@ -607,7 +650,7 @@ theorem map_realIntegrated_eq_integral_realVec (s : n → ℤˣ) [DecidableEq (I
   exact h
 
 /-- The real projection is the real insertion of the Gaussian vacuum of the Fock space of the
-real coordinates: `pr_∞ f = e_∞ ⊗ f`. -/
+real coordinates: $`pr_{\infty} f = e_{\infty} \otimes f`. -/
 @[simp]
 theorem projReal_apply (s : n → ℤˣ) [DecidableEq (InfinitePlace E)] (f : W.spaceOfData s) :
     W.projReal s f = W.realIntegrated s ReproducingModel.vacuum f := by
@@ -615,9 +658,11 @@ theorem projReal_apply (s : n → ℤˣ) [DecidableEq (InfinitePlace E)] (f : W.
     Subsingleton.elim _ _
   rfl
 
-/-- Applying a bounded operator `T` to the real projection gives the Gaussian integral along the
-real vectors of `T` applied to the Heisenberg translates of `f`:
-`T (pr_∞ f) = ∫ y, e(y) • T (ϱ (realVec y) f) dμ_∞(y)`, for `T` with values in a Banach space. -/
+/-- Applying a bounded operator {lean}`T` to the real projection gives the Gaussian integral along
+the real vectors of {lean}`T` applied to the Heisenberg translates of {lean}`f`:
+$`T(pr_{\infty} f) = \int e(y) \cdot T(\varrho(\operatorname{realVec}(y)) f) \, d\mu_{\infty}(y)`,
+for {lean}`T` with values in a Banach space.
+-/
 theorem map_projReal_eq_integral_realVec (s : n → ℤˣ)
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
     (T : W.spaceOfData s →L[ℂ] X) (f : W.spaceOfData s) :
@@ -629,7 +674,7 @@ theorem map_projReal_eq_integral_realVec (s : n → ℤˣ)
   simp_rw [ReproducingModel.vacuum_apply]
 
 /-- The real insertion commutes with the finite Heisenberg operators:
-`v ⊗ ϱ_f(z) f = ϱ_f(z) (v ⊗ f)`. -/
+$`v \otimes \varrho_f(z) f = \varrho_f(z) (v \otimes f)`. -/
 theorem realIntegrated_finHeisenbergOp (s : n → ℤˣ) [DecidableEq (InfinitePlace E)]
     (v : ReproducingModel (Fock.heisenbergDatum (Fock.blockSign (InfinitePlace E) s))
       (Fock.measure (InfinitePlace E × n)) (Fock.gaussian (InfinitePlace E × n)))
@@ -642,8 +687,9 @@ theorem realIntegrated_finHeisenbergOp (s : n → ℤˣ) [DecidableEq (InfiniteP
   simp only [W.heisenbergRep_restrictLeft_adelicOrthogonalSum_apply, finHeisenbergOp_apply,
     map_smul, W.dataHeisenbergRep_realVec_finVec_comm]
 
-/-- The real insertion of a Fock translate `ϱ(y) v` is the real Heisenberg operator of `y`
-applied to the real insertion of `v`: `ϱ(y) v ⊗ f = ϱ(realVec y) (v ⊗ f)`. -/
+/-- The real insertion of a Fock translate $`\varrho(y) v` is the real Heisenberg operator of
+{lean}`y` applied to the real insertion of {lean}`v`:
+$`\varrho(y) v \otimes f = \varrho(\operatorname{realVec}(y)) (v \otimes f)`. -/
 theorem realIntegrated_heisenbergRep (s : n → ℤˣ) [DecidableEq (InfinitePlace E)]
     (y : InfinitePlace E × n → ℂ)
     (v : ReproducingModel (Fock.heisenbergDatum (Fock.blockSign (InfinitePlace E) s))
@@ -655,9 +701,10 @@ theorem realIntegrated_heisenbergRep (s : n → ℤˣ) [DecidableEq (InfinitePla
     HeisenbergDatum.Representation.integrated_heisenbergRep,
     W.heisenbergRep_restrictLeft_adelicOrthogonalSum_apply]
 
-/-- `ϱ(x)` acts on `v ⊗ f` as the Fock translation of `v` by the real coordinates `κ⁻¹ x_∞` of
-`x`, tensored with the finite translation of `f` by `x_f`:
-`ϱ(x) (v ⊗ f) = ϱ(κ⁻¹ x_∞) v ⊗ ϱ(0, x_f) f`. -/
+/-- $`\varrho(x)` acts on $`v \otimes f` as the Fock translation of {lean}`v` by the real
+coordinates $`\kappa^{-1} x_{\infty}` of {lean}`x`, tensored with the finite translation of
+{lean}`f` by $`x_f`:
+$`\varrho(x) (v \otimes f) = \varrho(\kappa^{-1} x_{\infty}) v \otimes \varrho(0, x_f) f`. -/
 theorem dataHeisenbergRep_realIntegrated (s : n → ℤˣ) [DecidableEq (InfinitePlace E)]
     (x : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E]))
     (v : ReproducingModel (Fock.heisenbergDatum (Fock.blockSign (InfinitePlace E) s))
@@ -671,8 +718,9 @@ theorem dataHeisenbergRep_realIntegrated (s : n → ℤˣ) [DecidableEq (Infinit
     ← dataHeisenbergRep_finVec_eq_inv_smul_finHeisenbergOp, finVec_apply, finCoord_symm_apply,
     smul_inv_smul, realIntegrated_heisenbergRep]
 
-/-- **The values of the real projection**: `(pr_∞ f)(κ y, α z) = e_∞(y) · f(0, α z)`, for the
-Gaussian `e_∞` of the Fock model of the real coordinates. -/
+/-- *The values of the real projection*:
+$`(pr_{\infty} f)(\kappa y, \alpha z) = e_{\infty}(y) \cdot f(0, \alpha z)`, for the Gaussian
+$`e_{\infty}` of the Fock model of the real coordinates. -/
 theorem projReal_apply_coordEquiv (s : n → ℤˣ) (f : W.spaceOfData s)
     (y : InfinitePlace E × n → ℂ) (z : n → 𝔸ᶠ[E]) :
     W.projReal s f (W.coordEquiv (y, z)) =
@@ -685,7 +733,7 @@ theorem projReal_apply_coordEquiv (s : n → ℤˣ) (f : W.spaceOfData s)
     HeisenbergDatum.OrthogonalSum.tmul_apply]
   simp [finVec_eq_coordEquiv]
 
-/-- The real projection fixes the vacuum: `pr_∞ vac = vac`. -/
+/-- The real projection fixes the vacuum: $`pr_{\infty} \operatorname{vac} = \operatorname{vac}`. -/
 @[simp]
 theorem projReal_dataVacuum (s : n → ℤˣ) : W.projReal s (W.dataVacuum s) = W.dataVacuum s := by
   classical
@@ -694,7 +742,7 @@ theorem projReal_dataVacuum (s : n → ℤˣ) : W.projReal s (W.dataVacuum s) = 
   rw [projReal_apply_coordEquiv, dataVacuum_apply, dataVacuum_apply, finVec_eq_coordEquiv,
     adelicVacuum_coordEquiv, adelicVacuum_coordEquiv, Fock.gaussian_zero, one_mul]
 
-/-- The real projection is idempotent: `pr_∞ (pr_∞ f) = pr_∞ f`. -/
+/-- The real projection is idempotent: $`pr_{\infty} (pr_{\infty} f) = pr_{\infty} f`. -/
 @[simp]
 theorem projReal_projReal (s : n → ℤˣ) (f : W.spaceOfData s) :
     W.projReal s (W.projReal s f) = W.projReal s f := by
@@ -703,7 +751,8 @@ theorem projReal_projReal (s : n → ℤˣ) (f : W.spaceOfData s) :
   rw [projReal_apply_coordEquiv, projReal_apply_coordEquiv, finVec_eq_coordEquiv,
     projReal_apply_coordEquiv, Fock.gaussian_zero, one_mul, finVec_eq_coordEquiv]
 
-/-- **The real projection fixes the finite part**: `pr_∞ f = f` for `f ∈ 𝒮_f(V)`. -/
+/-- *The real projection fixes the finite part*: $`pr_{\infty} f = f` for $`f \in \mathcal{S}_f(V)`.
+-/
 theorem projReal_eq_self_of_mem_finitePart (s : n → ℤˣ) {f : W.spaceOfData s}
     (hf : f ∈ W.finitePart s) : W.projReal s f = f := by
   classical

@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Bl
 import TauCeti.GroupTheory.Index.Pi
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.LevelIndex
 
+set_option doc.verso true
+
 /-!
 # Indices of adelic residue levels with block flags
 
@@ -19,8 +21,9 @@ level of a theta-lift chain, the chosen places impose identity reduction while t
 places impose preservation of a flag. The index multiplied by the orders of the local flag
 subgroups is the product of the full residue group orders.
 
-The mixed principal and flag level is the one used in `New.Data.exists_stdLevelIndex_lastLevel_eq`
-in [`New/Determinant/Chain/ChainNorms.lean` of grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/ChainNorms.lean).
+The mixed principal and flag level is the one used in the source's lemma on the last level of the
+standard level index in [the file New/Determinant/Chain/ChainNorms.lean of
+grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/ChainNorms.lean).
 -/
 
 public section
@@ -29,8 +32,8 @@ open IsDedekindDomain Matrix NumberField IsLocalRing
 
 namespace TauCeti
 
-/-- The weighted relative index of the last-level flag with one initial block `N`
-and `m` subsequent blocks `U`. At the chosen places the reduction is the identity;
+/-- The weighted relative index of the last-level flag with one initial block {lean}`N`
+and {lean}`m` subsequent blocks {lean}`U`. At the chosen places the reduction is the identity;
 at the twist places it is block upper triangular. Multiplying the index by the diagonal
 block group orders and the number of choices for the free upper-block entries at the twist
 places gives the full simultaneous residue group order. The number of choices is the residue

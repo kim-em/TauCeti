@@ -11,27 +11,31 @@ import TauCeti.Algebra.Module.Lattice.ValuationRing
 import TauCeti.Analysis.Normed.Ring.IntegralScalars
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.DefiniteQuotient
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.WeakApproximation.IntegralOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice of integral algebraic modular forms
 
-Let `E` be a CM field with a CM type `Φ`, and let `j : ℂ → F` be an embedding into an ultrametric
-normed field over `ℚ_[p]`, with valuation ring `𝒪 = {z | ‖j z‖ ≤ 1}`. Consider the algebraic modular
-forms of a weight `(μ, e)`, an open level and trivial character on the standard definite hermitian
-space of `E`. The integral ones are a full lattice in this complex space. Hence they are a finitely
-generated `𝒪`-module, which is free because `𝒪` is a valuation ring
-(`Submodule.IsLattice.free_of_valuationRing`). Each of their `𝒪`-bases is a complex basis of the
-space of forms (`Module.Basis.extendOfIsFullLattice`), and their rank is its dimension
-(`Submodule.IsFullLattice.finrank_eq`).
+Let $`E` be a CM field with a CM type $`\Phi`, and let $`j : \mathbb{C} \to F` be an embedding into
+an ultrametric normed field over $`\mathbb{Q}_p`, with valuation ring
+$`\mathcal{O} = \{z \mid \|j(z)\| \le 1\}`. Consider the algebraic modular forms of a weight
+$`(\mu, e)`, an open level and trivial character on the standard definite hermitian space of $`E`.
+The integral ones are a full lattice in this complex space. Hence they are a finitely generated
+$`\mathcal{O}`-module, which is free because $`\mathcal{O}` is a valuation ring
+({name}`Submodule.IsLattice.free_of_valuationRing`). Each of their $`\mathcal{O}`-bases is a complex
+basis of the space of forms ({name}`Module.Basis.extendOfIsFullLattice`), and their rank is its
+dimension ({name}`Submodule.IsFullLattice.finrank_eq`).
 
 For the proof, the level is intersected with the group of integral points. The smaller level has
 finitely many classes, and a form is integral exactly when the finitely many coordinates of its
-values at integral representatives of these classes lie in `𝒪`.
+values at integral representatives of these classes lie in $`\mathcal{O}`.
 
 ## Main results
 
-* `TauCeti.CMType.isFullLattice_integralFormsOfLevel`: the integral forms of an open level are a
-  full lattice in the space of forms.
+* {forward}`TauCeti.CMType.isFullLattice_integralFormsOfLevel`: the integral forms of an open level
+  are a full lattice in the space of forms.
 -/
 
 public section
@@ -51,8 +55,8 @@ local notation "ρ" => Φ.schurWeightRep n μ e
 local notation "Classes" => DoubleCoset.Quotient
   (FramedHermitianSpace.finiteRationalPoints X : Set (finiteAdelicUnitaryGroup E (Fin n)))
 
-/-- Integrality of a form does not depend on its level: a form of level `K` is integral exactly
-when it is integral as a form of a smaller level `L`. -/
+/-- Integrality of a form does not depend on its level: a form of level {lean}`K` is integral
+exactly when it is integral as a form of a smaller level {lean}`L`. -/
 theorem inclusion_mem_integralFormsOfLevel_iff {L : Subgroup (finiteAdelicUnitaryGroup E (Fin n))}
     (hle : (X).algebraicModularFormsOfLevel ρ K 1 ≤ (X).algebraicModularFormsOfLevel ρ L 1)
     {φ : (X).algebraicModularFormsOfLevel ρ K 1} :
@@ -60,7 +64,7 @@ theorem inclusion_mem_integralFormsOfLevel_iff {L : Subgroup (finiteAdelicUnitar
       φ ∈ Φ.integralFormsOfLevel μ e p j K := by
   simp only [mem_integralFormsOfLevel, Submodule.coe_inclusion]
 
-/-- **The integral forms of an open level are a full lattice** in the complex space of forms of the
+/-- *The integral forms of an open level are a full lattice* in the complex space of forms of the
 level. -/
 theorem isFullLattice_integralFormsOfLevel
     (hK : IsOpen (K : Set (finiteAdelicUnitaryGroup E (Fin n)))) :

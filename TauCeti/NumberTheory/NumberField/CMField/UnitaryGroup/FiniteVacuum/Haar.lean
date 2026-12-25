@@ -8,26 +8,33 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FiniteVacuum
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Haar.PiIntegralAdeles
 import TauCeti.NumberTheory.NumberField.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite vacuum for the normalized product Haar measure
 
-The product of the Haar measures on the finite adeles normalized by the integral adeles gives
-the lattice `Ôⁿ` mass one. Thus `TauCeti.WeilData.isVacuum_finiteVacuum` supplies the instance
-`TauCeti.WeilData.isVacuum_finiteVectorMeasure`, making the reproducing model of the finite
-datum and finite vacuum available for this measure. Since the finite vacuum is real, a map
-`B : 𝔸_fⁿ → 𝔸_f^{n₁}` with `B(x)* B(x) = −x* x` carrying exactly `Ôⁿ` into `Ô^{n₁}` keeps it
-(`TauCeti.WeilData.finiteVacuum_apply_eq_of_star_dotProduct_eq_neg`).
+The product of the Haar measures on the finite adeles normalized by the integral adeles gives the
+lattice $`\hat{O}^n` mass one. Thus {name}`TauCeti.WeilData.isVacuum_finiteVacuum` supplies the
+instance {forward}`TauCeti.WeilData.isVacuum_finiteVectorMeasure`, making the reproducing model of
+the finite datum and finite vacuum available for this measure. Since the finite vacuum is real, a
+map $`B : \mathbb{A}_f^n \to \mathbb{A}_f^{n_1}` with $`B(x)^* B(x) = -x^* x` carrying exactly
+$`\hat{O}^n` into $`\hat{O}^{n_1}` keeps it
+({forward}`TauCeti.WeilData.finiteVacuum_apply_eq_of_star_dotProduct_eq_neg`).
 
 ## Attribution
 
-`TauCeti.WeilData.finiteVacuum_apply_eq_of_star_dotProduct_eq_neg` is ported from the finite
-part of the proof of `New.CoordChange.vacuumFn_apply` in leanprover-community/riemann-hypothesis
-(https://github.com/leanprover-community/riemann-hypothesis, revision bc0e48a9c6, Apache 2.0),
-file `src/Lib/Weil/Construction/ProductsAndTransport.lean`, where the conditions
-`B(Ôⁿ) = Ô^{n₁}` and `B(x)* B(x) = −x* x` are fields of `New.CoordChange`. That repository
-descends from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic, PBC).
+{forward}`TauCeti.WeilData.finiteVacuum_apply_eq_of_star_dotProduct_eq_neg` is ported from the
+finite part of the proof of the source's vacuum-function evaluation lemma for coordinate changes in
+leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis,
+revision bc0e48a9c6, Apache 2.0), file
+[src/Lib/Weil/Construction/ProductsAndTransport.lean][ProductsAndTransport], where the conditions
+$`B(\hat{O}^n) = \hat{O}^{n_1}` and $`B(x)^* B(x) = -x^* x` are fields of the source's
+coordinate-change structure. That repository descends from grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[ProductsAndTransport]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/ProductsAndTransport.lean
 -/
 
 public section
@@ -43,16 +50,17 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W 
   {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- The finite vacuum is a vacuum for the finite datum and the finite vector measure
-`finiteVectorMeasure (𝓞 E) E n`, the product of the Haar measures of the finite adeles
-normalized by `Ô`, which gives `Ôⁿ` mass one. -/
+{lean}`finiteVectorMeasure (𝓞 E) E n`, the product of the Haar measures of the finite adeles
+normalized by {forward_lean}`Ô`, which gives $`\hat{O}^n` mass one. -/
 instance isVacuum_finiteVectorMeasure :
     (W.finiteDatum n).IsVacuum (finiteVectorMeasure (𝓞 E) E n) (W.finiteVacuum n) :=
   W.isVacuum_finiteVacuum (finiteVectorMeasure_piIntegralAdeles _ _ _)
 
 omit [DecidableEq n] in
-/-- An additive map `B : 𝔸_f^n → 𝔸_f^{n₁}` with `B(x)* B(x) = −x* x` that carries exactly the
-vectors of `Ô^n` into `Ô^{n₁}` keeps the finite vacuum: on `Ô^n` the semicharacter of `B(z)` is
-the conjugate of that of `z`, and the finite vacuum is real. -/
+/-- An additive map $`B : \mathbb{A}_f^n \to \mathbb{A}_f^{n_1}` with $`B(x)^* B(x) = -x^* x` that
+carries exactly the vectors of $`\hat{O}^n` into $`\hat{O}^{n_1}` keeps the finite vacuum: on
+$`\hat{O}^n` the semicharacter of $`B(z)` is the conjugate of that of {lean}`z`, and the finite
+vacuum is real. -/
 theorem finiteVacuum_apply_eq_of_star_dotProduct_eq_neg {n₁ : Type*} [Fintype n₁]
     (B : (n → 𝔸ᶠ[E]) → n₁ → 𝔸ᶠ[E])
     (hB : ∀ x, star (B x) ⬝ᵥ B x = -(star x ⬝ᵥ x))

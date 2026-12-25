@@ -11,88 +11,111 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Data
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.BorelSpace
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Haar
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real and finite coordinates of Weil data
 
-Let `E` be a CM field with a CM type `Φ` and Weil data `(j, α, υ)`, and let `n` be a finite set.
-The signature operator `ε_s` is `diag(s)` at infinity and the identity at finite places.
-The adelic Heisenberg datum `β_s(x, y) = ψ(½ j · y* ε_s x)` of signature `s` lives on
-`𝔸^n = E_∞^n × 𝔸_f^n` (`TauCeti.adelicHeisenbergDatum`). Weil data fix coordinates on this group:
+Let $`E` be a CM field with a CM type $`\Phi` and Weil data $`(j, \alpha, \upsilon)`, and let $`n`
+be a finite set. The signature operator $`\varepsilon_s` is $`\operatorname{diag}(s)` at infinity
+and the identity at finite places. The adelic Heisenberg datum
+$`\beta_s(x, y) = \psi(\tfrac{1}{2} j \cdot y^* \varepsilon_s x)` of signature $`s` lives on
+$`\mathbb{A}^n = E_{\infty}^n \times \mathbb{A}_f^n` ({name}`TauCeti.adelicHeisenbergDatum`). Weil
+data fix coordinates on this group:
 
-* the **real coordinates** `y ∈ ℂ^{Φ × n} ↦ (κ_w y_{w,i})_{i,w} ∈ E_∞^n`, where `κ_w` is the real
-  scale `(2π Im Φ_w(j))^{−1/2}` (`TauCeti.WeilData.realScale`) and a complex number is read as a
-  component at `w` through the embedding `Φ_w` of `Φ` above `w`
-  (`TauCeti.CMType.completionRingEquiv`);
-* the **finite coordinates** `z ∈ 𝔸_f^n ↦ α z`.
+* the *real coordinates*
+  $`y \in \mathbb{C}^{\Phi \times n} \mapsto (\kappa_w y_{w,i})_{i,w} \in E_{\infty}^n`, where
+  $`\kappa_w` is the real scale $`(2\pi \operatorname{Im} \Phi_w(j))^{-1/2}`
+  ({name}`TauCeti.WeilData.realScale`) and a complex number is read as a component at $`w` through
+  the embedding $`\Phi_w` of $`\Phi` above $`w` ({name}`TauCeti.CMType.completionRingEquiv`);
+* the *finite coordinates* $`z \in \mathbb{A}_f^n \mapsto \alpha z`.
 
-Together they identify `ℂ^{Φ × n} × 𝔸_f^n` with `𝔸^n` (`TauCeti.WeilData.coordEquiv`). The real
-vector of `y` and the finite vector of `z` are `realVec(y) = (κ y, 0)` and `finVec(z) = (0, α z)`;
-the finite image of a rational vector `γ ∈ E^n` is `α⁻¹ γ ∈ 𝔸_f^n`, so that
-`finVec(α⁻¹ γ) = (0, γ)`.
-The measure `μ` on `𝔸^n` is the image under these coordinates of `π^{−|Φ × n|}` times Lebesgue
-measure on `ℂ^{Φ × n}` times the Haar measure `λ` on `𝔸_f^n` with `λ(Ô^n) = 1`
-(`TauCeti.WeilData.vacuumMeasure`); it is an additive Haar measure.
+Together they identify $`\mathbb{C}^{\Phi \times n} \times \mathbb{A}_f^n` with $`\mathbb{A}^n`
+({forward}`TauCeti.WeilData.coordEquiv`). The real vector of $`y` and the finite vector of $`z` are
+$`\operatorname{realVec}(y) = (\kappa y, 0)` and $`\operatorname{finVec}(z) = (0, \alpha z)`; the
+finite image of a rational vector $`\gamma \in E^n` is $`\alpha^{-1} \gamma \in \mathbb{A}_f^n`, so
+that $`\operatorname{finVec}(\alpha^{-1} \gamma) = (0, \gamma)`. The measure $`\mu` on
+$`\mathbb{A}^n` is the image under these coordinates of $`\pi^{-|\Phi \times n|}` times Lebesgue
+measure on $`\mathbb{C}^{\Phi \times n}` times the Haar measure $`\lambda` on $`\mathbb{A}_f^n` with
+$`\lambda(\hat{O}^n) = 1` ({forward}`TauCeti.WeilData.vacuumMeasure`); it is an additive Haar
+measure.
 
 The coordinates are chosen to split the Heisenberg datum and the adelic vacuum:
 
-* in real coordinates, the infinite part `ψ_∞(½ j · (κ y)* ε_s (κ x))` of the datum is the Fock
-  datum
-  `exp((y* ε x − x* ε y)/2)` on `ℂ^{Φ × n}` for the signs `ε(w, i) = s_i`
-  (`TauCeti.WeilData.infiniteAdeleAddChar_realCoord`), as `Im Φ_w(j) κ_w² = (2π)⁻¹`;
-* for coordinate inputs `(u, z)` and `(v, z′)`, `β_s` is the Fock datum of `u, v` times
-  `ψ_f(½ j · (α z′)* (α z))` (`TauCeti.WeilData.adelicHeisenbergDatum_coordEquiv`), and on real
-  vectors it is the Fock datum (`TauCeti.WeilData.adelicHeisenbergDatum_realVec`);
-* the adelic vacuum at `(κ y, α z)` is the Gaussian `exp(−|y|²/2)` times `semi(z)` on `Ô^n` and `0`
-  off it (`TauCeti.WeilData.vacuum_adelicVectorEquiv_coordEquiv`), because
-  `ψ_f(−¼ (α z)* (α z)) = semi(z)` for every `z`
-  (`TauCeti.WeilData.semichar_eq_finiteAdeleAddChar`).
+* in real coordinates, the infinite part
+  $`\psi_\infty(\tfrac{1}{2} j \cdot (\kappa y)^* \varepsilon_s (\kappa x))` of the datum is the
+  Fock datum $`\exp((y^* \varepsilon x - x^* \varepsilon y)/2)` on $`\mathbb{C}^{\Phi \times n}` for
+  the signs $`\varepsilon(w, i) = s_i` ({forward}`TauCeti.WeilData.infiniteAdeleAddChar_realCoord`),
+  as $`\operatorname{Im} \Phi_w(j) \kappa_w^2 = (2\pi)^{-1}`;
+* for coordinate inputs $`(u, z)` and $`(v, z')`, $`\beta_s` is the Fock datum of $`u, v` times
+  $`\psi_f(\tfrac{1}{2} j \cdot (\alpha z')^* (\alpha z))`
+  ({forward}`TauCeti.WeilData.adelicHeisenbergDatum_coordEquiv`), and on real vectors it is the Fock
+  datum ({forward}`TauCeti.WeilData.adelicHeisenbergDatum_realVec`);
+* the adelic vacuum at $`(\kappa y, \alpha z)` is the Gaussian $`\exp(-|y|^2/2)` times
+  $`\operatorname{semi}(z)` on $`\hat{O}^n` and $`0` off it
+  ({forward}`TauCeti.WeilData.vacuum_adelicVectorEquiv_coordEquiv`), because
+  $`\psi_f(-\tfrac{1}{4} (\alpha z)^* (\alpha z)) = \operatorname{semi}(z)` for every $`z`
+  ({name}`TauCeti.WeilData.semichar_eq_finiteAdeleAddChar`).
 
 ## Main definitions
 
-* `TauCeti.WeilData.realCoord`, `TauCeti.WeilData.finCoord`, `TauCeti.WeilData.coordEquiv`: the
-  real, finite and adelic coordinates.
-* `TauCeti.WeilData.realVec`, `TauCeti.WeilData.finVec`, `TauCeti.WeilData.finImage`: real and
-  finite vectors and the finite image of a rational vector.
-* `TauCeti.WeilData.realImage`: the real image `u_γ = (κ_w⁻¹ Φ_w(γ_i))_{w,i}` of a rational vector
-  `γ ∈ E^n`, the real coordinates of the infinite adele `γ`.
-* `TauCeti.WeilData.mixedCoord`: the real coordinates `ℂ^{Φ × n} ≃ E_∞^n` read in the mixed space
-  of `E`; it sends real images to mixed embeddings (`TauCeti.WeilData.mixedCoord_realImage`).
-* `TauCeti.WeilData.vacuumMeasure`: the measure `μ` on `𝔸^n`.
+* {forward}`TauCeti.WeilData.realCoord`, {forward}`TauCeti.WeilData.finCoord`,
+  {forward}`TauCeti.WeilData.coordEquiv`: the real, finite and adelic coordinates.
+* {forward}`TauCeti.WeilData.realVec`, {forward}`TauCeti.WeilData.finVec`,
+  {forward}`TauCeti.WeilData.finImage`: real and finite vectors and the finite image of a rational
+  vector.
+* {forward}`TauCeti.WeilData.realImage`: the real image
+  $`u_{\gamma} = (\kappa_w^{-1} \Phi_w(\gamma_i))_{w,i}` of a rational vector $`\gamma \in E^n`, the
+  real coordinates of the infinite adele $`\gamma`.
+* {forward}`TauCeti.WeilData.mixedCoord`: the real coordinates
+  $`\mathbb{C}^{\Phi \times n} \simeq E_{\infty}^n` read in the mixed space of $`E`; it sends real
+  images to mixed embeddings ({forward}`TauCeti.WeilData.mixedCoord_realImage`).
+* {forward}`TauCeti.WeilData.vacuumMeasure`: the measure $`\mu` on $`\mathbb{A}^n`.
 
 ## Main results
 
-* `TauCeti.WeilData.denseRange_finImage`, `TauCeti.WeilData.realImage_injective`: finite images
-  of rational vectors are dense in `𝔸_f^n`, and a rational vector is determined by its real image.
-* `TauCeti.WeilData.infiniteAdeleAddChar_realCoord`,
-  `TauCeti.WeilData.adelicHeisenbergDatum_coordEquiv`,
-  `TauCeti.WeilData.adelicHeisenbergDatum_realVec`: the Heisenberg datum in coordinates.
-* `TauCeti.WeilData.norm_realCoord_symm_le`: componentwise bounds of `x ∈ E_∞^n` bound its real
-  coordinates.
-* `TauCeti.WeilData.semichar_eq_finiteAdeleAddChar`: `semi(z) = ψ_f(−¼ (α z)* (α z))`.
-* `TauCeti.WeilData.vacuum_adelicVectorEquiv_coordEquiv`: the adelic vacuum in coordinates.
-* `TauCeti.WeilData.measurePreserving_coordEquiv`: the coordinates carry the product measure to
-  `μ`.
+* {forward}`TauCeti.WeilData.denseRange_finImage`, {forward}`TauCeti.WeilData.realImage_injective`:
+  finite images of rational vectors are dense in $`\mathbb{A}_f^n`, and a rational vector is
+  determined by its real image.
+* {forward}`TauCeti.WeilData.infiniteAdeleAddChar_realCoord`,
+  {forward}`TauCeti.WeilData.adelicHeisenbergDatum_coordEquiv`,
+  {forward}`TauCeti.WeilData.adelicHeisenbergDatum_realVec`: the Heisenberg datum in coordinates.
+* {forward}`TauCeti.WeilData.norm_realCoord_symm_le`: componentwise bounds of $`x \in E_{\infty}^n`
+  bound its real coordinates.
+* {name}`TauCeti.WeilData.semichar_eq_finiteAdeleAddChar`:
+  $`\operatorname{semi}(z) = \psi_f(-\tfrac{1}{4} (\alpha z)^* (\alpha z))`.
+* {forward}`TauCeti.WeilData.vacuum_adelicVectorEquiv_coordEquiv`: the adelic vacuum in coordinates.
+* {forward}`TauCeti.WeilData.measurePreserving_coordEquiv`: the coordinates carry the product
+  measure to $`\mu`.
 
-The index set `Φ × n` of the real coordinates is written `InfinitePlace E × n`: a CM type picks
-exactly one embedding `Φ_w` above each infinite place `w` (`TauCeti.CMType.embedding`).
+The index set $`\Phi \times n` of the real coordinates is written
+{name (full := NumberField.InfinitePlace)}`InfinitePlace` $`E \times n`: a CM type picks exactly one
+embedding $`\Phi_w` above each infinite place $`w` ({name}`TauCeti.CMType.embedding`).
 
 ## Attribution
 
-The coordinates and the measure correspond to `New.realVec`, `New.finVec` and `New.vacuumMeasure`
-in `src/Lib/Weil/Construction/AdelicRepresentation.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The statements
-and proofs here, through the identification `E_w ≅ ℂ` of a CM type and the Fock datum, were
-written independently.
+The coordinates and the measure correspond to the source's real vector, the source's finite vector
+and the source's vacuum measure in
+[src/Lib/Weil/Construction/AdelicRepresentation.lean][AdelicRepresentation] of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The statements and
+proofs here, through the identification $`E_w \cong \mathbb{C}` of a CM type and the Fock datum,
+were written independently.
 
-`TauCeti.WeilData.realImage` is adapted from `New.realImageHom` in
-`src/Lib/Weil/Construction/ThetaDictionary.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at revision `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+{forward}`TauCeti.WeilData.realImage` is adapted from the source's real image homomorphism in
+[src/Lib/Weil/Construction/ThetaDictionary.lean][ThetaDictionary] of
+https://github.com/leanprover-community/riemann-hypothesis at revision
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
+
+[AdelicRepresentation]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/AdelicRepresentation.lean
+[ThetaDictionary]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/ThetaDictionary.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -113,8 +136,9 @@ variable {Φ : CMType E} (W : WeilData Φ) {n : Type*}
 
 /-! ### The coordinates -/
 
-/-- The **real coordinates** `ℂ^{Φ × n} ≃ E_∞^n`, `y ↦ (κ_w y_{w,i})_{i,w}`, a complex number
-being read as a component at `w` through the embedding `Φ_w` of `Φ` above `w`. -/
+/-- The *real coordinates* $`\mathbb{C}^{\Phi \times n} \simeq E_{\infty}^n`,
+$`y \mapsto (\kappa_w y_{w,i})_{i,w}`, a complex number being read as a component at $`w` through
+the embedding $`\Phi_w` of {lean}`Φ` above $`w`. -/
 def realCoord : (InfinitePlace E × n → ℂ) ≃ₜ+ (n → InfiniteAdeleRing E) :=
   ContinuousAddEquiv.mk'
     (((Homeomorph.piCongrLeft (Equiv.prodComm (InfinitePlace E) n)).trans
@@ -139,21 +163,22 @@ def realCoord : (InfinitePlace E × n → ℂ) ≃ₜ+ (n → InfiniteAdeleRing 
           (Φ.completionRingEquiv w).symm (W.realScale w * y (w, i))
       rw [mul_add, map_add])
 
-/-- The defining formula of the real coordinates: the component at `w` of the `i`-th coordinate
-of `realCoord y` is the complex number `κ_w y_{w,i}` read in `E_w` through `Φ_w`. -/
+/-- The defining formula of the real coordinates: the component at {lean}`w` of the {lean}`i`-th
+coordinate of {lean}`W.realCoord y` is the complex number $`\kappa_w y_{w,i}` read in $`E_w` through
+$`\Phi_w`. -/
 theorem realCoord_apply (y : InfinitePlace E × n → ℂ) (i : n) (w : InfinitePlace E) :
     W.realCoord y i w = (Φ.completionRingEquiv w).symm (W.realScale w * y (w, i)) :=
   (rfl)
 
-/-- The real coordinates read through `Φ_w`: the component at `w` of the `i`-th coordinate of
-`realCoord y` is `κ_w y_{w,i}`. -/
+/-- The real coordinates read through $`\Phi_w`: the component at {lean}`w` of the {lean}`i`-th
+coordinate of {lean}`W.realCoord y` is $`\kappa_w y_{w,i}`. -/
 @[simp]
 theorem completionEmbedding_realCoord_apply (y : InfinitePlace E × n → ℂ) (i : n)
     (w : InfinitePlace E) :
     Φ.completionEmbedding w (W.realCoord y i w) = W.realScale w * y (w, i) := by
   rw [← CMType.completionRingEquiv_apply, realCoord_apply, RingEquiv.apply_symm_apply]
 
-/-- The inverse of the real coordinates: `x ↦ (κ_w⁻¹ Φ_w(x_{i,w}))_{w,i}`. -/
+/-- The inverse of the real coordinates: $`x \mapsto (\kappa_w^{-1} \Phi_w(x_{i,w}))_{w,i}`. -/
 @[simp]
 theorem realCoord_symm_apply (x : n → InfiniteAdeleRing E) (p : InfinitePlace E × n) :
     W.realCoord.symm x p = (W.realScale p.1 : ℂ)⁻¹ * Φ.completionEmbedding p.1 (x p.2 p.1) := by
@@ -162,14 +187,14 @@ theorem realCoord_symm_apply (x : n → InfiniteAdeleRing E) (p : InfinitePlace 
   change (W.realScale p.1 : ℂ)⁻¹ * Φ.completionRingEquiv p.1 (x p.2 p.1) = _
   rw [CMType.completionRingEquiv_apply]
 
-/-- The norm of a real coordinate: `‖(κ y)_{i,w}‖ = κ_w ‖y_{w,i}‖`. -/
+/-- The norm of a real coordinate: $`\|(\kappa y)_{i,w}\| = \kappa_w \|y_{w,i}\|`. -/
 theorem norm_realCoord_apply (y : InfinitePlace E × n → ℂ) (i : n) (w : InfinitePlace E) :
     ‖W.realCoord y i w‖ = W.realScale w * ‖y (w, i)‖ := by
   rw [← Φ.norm_completionEmbedding, completionEmbedding_realCoord_apply, norm_mul,
     Complex.norm_real, Real.norm_of_nonneg (W.realScale_pos w).le]
 
-/-- If every component of `x ∈ E_∞^n` has norm at most `B ≥ 0`, then the real coordinates
-`κ⁻¹ x` have norm at most `(∑_w κ_w⁻¹) B`. -/
+/-- If every component of $`x \in E_{\infty}^n` has norm at most $`B \ge 0`, then the real
+coordinates $`\kappa^{-1} x` have norm at most $`(\sum_w \kappa_w^{-1}) B`. -/
 theorem norm_realCoord_symm_le [Fintype n] {x : n → InfiniteAdeleRing E} {B : ℝ} (hB : 0 ≤ B)
     (hx : ∀ i w, ‖x i w‖ ≤ B) :
     ‖W.realCoord.symm x‖ ≤ (∑ w : InfinitePlace E, (W.realScale w)⁻¹) * B := by
@@ -181,7 +206,7 @@ theorem norm_realCoord_symm_le [Fintype n] {x : n → InfiniteAdeleRing E} {B : 
   exact (mul_le_mul_of_nonneg_left (hx i w) (h_scale w)).trans (mul_le_mul_of_nonneg_right
     (Finset.single_le_sum (fun w _ ↦ h_scale w) (Finset.mem_univ w)) hB)
 
-/-- The **finite coordinates** `𝔸_f^n ≃ 𝔸_f^n`, `z ↦ α z`. -/
+/-- The *finite coordinates* $`\mathbb{A}_f^n \simeq \mathbb{A}_f^n`, $`z \mapsto \alpha z`. -/
 def finCoord : (n → 𝔸ᶠ[E]) ≃ₜ+ (n → 𝔸ᶠ[E]) :=
   ContinuousAddEquiv.mulLeft (MulEquiv.piUnits.symm (fun _ : n ↦ W.α))
 
@@ -193,7 +218,9 @@ theorem finCoord_apply (z : n → 𝔸ᶠ[E]) : W.finCoord z = W.α • z :=
 theorem finCoord_symm_apply (x : n → 𝔸ᶠ[E]) : W.finCoord.symm x = W.α⁻¹ • x :=
   (rfl)
 
-/-- The **coordinates** `ℂ^{Φ × n} × 𝔸_f^n ≃ 𝔸^n = E_∞^n × 𝔸_f^n`, `(y, z) ↦ (κ y, α z)`. -/
+/-- The *coordinates*
+$`\mathbb{C}^{\Phi \times n} \times \mathbb{A}_f^n \simeq \mathbb{A}^n = E_{\infty}^n \times \mathbb{A}_f^n`,
+$`(y, z) \mapsto (\kappa y, \alpha z)`. -/
 def coordEquiv : (InfinitePlace E × n → ℂ) × (n → 𝔸ᶠ[E]) ≃ₜ+
     (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E]) :=
   ContinuousAddEquiv.mk' (W.realCoord.toHomeomorph.prodCongr W.finCoord.toHomeomorph)
@@ -209,17 +236,18 @@ theorem coordEquiv_symm_apply (x : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ
     W.coordEquiv.symm x = (W.realCoord.symm x.1, W.finCoord.symm x.2) :=
   (rfl)
 
-/-- The finite coordinate `z` is recovered from the finite part of `(κ y, α z)`:
-`α⁻¹ (α z) = z`. -/
+/-- The finite coordinate {lean}`z` is recovered from the finite part of $`(\kappa y, \alpha z)`:
+$`\alpha^{-1} (\alpha z) = z`. -/
 theorem inv_smul_coordEquiv_snd (y : InfinitePlace E × n → ℂ) (z : n → 𝔸ᶠ[E]) :
     W.α⁻¹ • (W.coordEquiv (y, z)).2 = z := by
   rw [coordEquiv_apply, finCoord_apply, inv_smul_smul]
 
-/-- The **real vector** `realVec(y) = (κ y, 0)` of `y ∈ ℂ^{Φ × n}`. -/
+/-- The *real vector* $`\operatorname{realVec}(y) = (\kappa y, 0)` of
+$`y \in \mathbb{C}^{\Phi \times n}`. -/
 def realVec (y : InfinitePlace E × n → ℂ) : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E]) :=
   W.coordEquiv (y, 0)
 
-/-- The **finite vector** `finVec(z) = (0, α z)` of `z ∈ 𝔸_f^n`. -/
+/-- The *finite vector* $`\operatorname{finVec}(z) = (0, \alpha z)` of $`z \in \mathbb{A}_f^n`. -/
 def finVec (z : n → 𝔸ᶠ[E]) : (n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E]) :=
   W.coordEquiv (0, z)
 
@@ -229,13 +257,13 @@ theorem realVec_apply (y : InfinitePlace E × n → ℂ) : W.realVec y = (W.real
 theorem finVec_apply (z : n → 𝔸ᶠ[E]) : W.finVec z = (0, W.α • z) := by
   simp [finVec]
 
-/-- The finite vector of `z` is the adelic vector with real coordinate `0` and finite
-coordinate `z`. -/
+/-- The finite vector of {lean}`z` is the adelic vector with real coordinate $`0` and finite
+coordinate {lean}`z`. -/
 theorem finVec_eq_coordEquiv (z : n → 𝔸ᶠ[E]) : W.finVec z = W.coordEquiv (0, z) := by
   simp [finVec_apply]
 
-/-- The real vector of `y` is the adelic vector with real coordinate `y` and finite
-coordinate `0`. -/
+/-- The real vector of {lean}`y` is the adelic vector with real coordinate {lean}`y` and finite
+coordinate $`0`. -/
 theorem realVec_eq_coordEquiv (y : InfinitePlace E × n → ℂ) :
     W.realVec y = W.coordEquiv (y, 0) := by
   simp [realVec_apply]
@@ -276,25 +304,27 @@ theorem continuous_finVec : Continuous (W.finVec (n := n)) := by
   fun_prop
 
 /-- A real vector plus a finite vector is the adelic vector with those coordinates:
-`realVec(y) + finVec(z) = (κ y, α z)`. -/
+$`\operatorname{realVec}(y) + \operatorname{finVec}(z) = (\kappa y, \alpha z)`. -/
 theorem realVec_add_finVec (y : InfinitePlace E × n → ℂ) (z : n → 𝔸ᶠ[E]) :
     W.realVec y + W.finVec z = W.coordEquiv (y, z) := by
   rw [realVec, finVec, ← map_add, Prod.mk_add_mk, add_zero, zero_add]
 
-/-- The **finite image** `α⁻¹ γ ∈ 𝔸_f^n` of a rational vector `γ ∈ E^n`. -/
+/-- The *finite image* $`\alpha^{-1} \gamma \in \mathbb{A}_f^n` of a rational vector
+$`\gamma \in E^n`. -/
 def finImage (γ : n → E) : n → 𝔸ᶠ[E] := W.finCoord.symm fun i ↦ algebraMap E 𝔸ᶠ[E] (γ i)
 
 theorem finImage_def (γ : n → E) :
     W.finImage γ = W.α⁻¹ • fun i ↦ algebraMap E 𝔸ᶠ[E] (γ i) :=
   W.finCoord_symm_apply _
 
-/-- The finite coordinates of the finite image of `γ ∈ E^n` are the finite adele `γ`. -/
+/-- The finite coordinates of the finite image of $`\gamma \in E^n` are the finite adele {lean}`γ`.
+-/
 @[simp]
 theorem smul_finImage (γ : n → E) :
     W.α • W.finImage γ = fun i ↦ algebraMap E 𝔸ᶠ[E] (γ i) := by
   rw [← finCoord_apply, finImage, ContinuousAddEquiv.apply_symm_apply]
 
-/-- The finite vector of the finite image of `γ ∈ E^n` is `(0, γ)`. -/
+/-- The finite vector of the finite image of $`\gamma \in E^n` is $`(0, \gamma)`. -/
 @[simp]
 theorem finVec_finImage (γ : n → E) :
     W.finVec (W.finImage γ) = (0, fun i ↦ algebraMap E 𝔸ᶠ[E] (γ i)) := by
@@ -310,7 +340,8 @@ theorem finImage_add (x y : n → E) : W.finImage (x + y) = W.finImage x + W.fin
   ext i
   simp [finImage_def, smul_add]
 
-/-- The finite image of `c γ`, for `c ∈ E`, is `c` times the finite image of `γ`. -/
+/-- The finite image of $`c \gamma`, for $`c \in E`, is {lean}`c` times the finite image of
+{lean}`γ`. -/
 @[simp]
 theorem finImage_smul (c : E) (γ : n → E) :
     W.finImage (c • γ) = algebraMap E 𝔸ᶠ[E] c • W.finImage γ := by
@@ -318,7 +349,7 @@ theorem finImage_smul (c : E) (γ : n → E) :
   simp only [finImage_def, Pi.smul_apply, smul_eq_mul, map_mul, Units.smul_def]
   exact mul_left_comm _ _ _
 
-/-- Finite images of rational vectors are dense in `𝔸_f^n`. -/
+/-- Finite images of rational vectors are dense in $`\mathbb{A}_f^n`. -/
 theorem denseRange_finImage : DenseRange (W.finImage (n := n)) := by
   have h := (W.finCoord (n := n)).symm.surjective.denseRange.comp
     (DenseRange.piMap fun _ ↦ denseRange_algebraMap (𝓞 E) E) (W.finCoord (n := n)).symm.continuous
@@ -327,31 +358,32 @@ theorem denseRange_finImage : DenseRange (W.finImage (n := n)) := by
   rw [Function.comp_apply, finCoord_symm_apply, finImage_def, Pi.smul_apply, Pi.smul_apply,
     Pi.map_apply]
 
-/-- The **real image** `u_γ = (κ_w⁻¹ Φ_w(γ_i))_{w,i} ∈ ℂ^{Φ × n}` of a rational vector `γ ∈ E^n`:
-the real coordinates of the infinite adelic vector `γ`. -/
+/-- The *real image*
+$`u_{\gamma} = (\kappa_w^{-1} \Phi_w(\gamma_i))_{w,i} \in \mathbb{C}^{\Phi \times n}` of a rational
+vector $`\gamma \in E^n`: the real coordinates of the infinite adelic vector $`\gamma`. -/
 def realImage : (n → E) →+ InfinitePlace E × n → ℂ :=
   W.realCoord.symm.toAddEquiv.toAddMonoidHom.comp
     ((algebraMap E (InfiniteAdeleRing E)).toAddMonoidHom.compLeft n)
 
-/-- The real image of `γ` is `realCoord.symm` of the infinite adele `γ`. -/
+/-- The real image of {lean}`γ` is {lean}`W.realCoord.symm` of the infinite adele {lean}`γ`. -/
 theorem realImage_def (γ : n → E) :
     W.realImage γ = W.realCoord.symm fun i ↦ algebraMap E (InfiniteAdeleRing E) (γ i) :=
   (rfl)
 
-/-- The real coordinates of the real image of `γ` are the infinite adele `γ`. -/
+/-- The real coordinates of the real image of {lean}`γ` are the infinite adele {lean}`γ`. -/
 @[simp]
 theorem realCoord_realImage (γ : n → E) :
     W.realCoord (W.realImage γ) = fun i ↦ algebraMap E (InfiniteAdeleRing E) (γ i) := by
   rw [realImage_def, ContinuousAddEquiv.apply_symm_apply]
 
-/-- The entries of the real image: `(u_γ)_{w,i} = κ_w⁻¹ Φ_w(γ_i)`. -/
+/-- The entries of the real image: $`(u_{\gamma})_{w,i} = \kappa_w^{-1} \Phi_w(\gamma_i)`. -/
 @[simp]
 theorem realImage_apply (γ : n → E) (p : InfinitePlace E × n) :
     W.realImage γ p = (W.realScale p.1 : ℂ)⁻¹ * Φ.embedding p.1 (γ p.2) := by
   simp [realImage_def]
 
-/-- The real image of `c γ`, for `c ∈ E`, is `Φ_w(c)` times the real image of `γ` at the places
-`w`: `(u_{c γ})_{w,i} = Φ_w(c) (u_γ)_{w,i}`. -/
+/-- The real image of $`c \gamma`, for $`c \in E`, is $`\Phi_w(c)` times the real image of {lean}`γ`
+at the places $`w`: $`(u_{c \gamma})_{w,i} = \Phi_w(c) (u_{\gamma})_{w,i}`. -/
 theorem realImage_smul (c : E) (γ : n → E) :
     W.realImage (c • γ) = (fun p ↦ Φ.embedding p.1 c) * W.realImage γ := by
   funext p
@@ -366,15 +398,16 @@ theorem realImage_injective : Function.Injective (W.realImage (n := n)) := by
   rw [realImage_apply, Pi.zero_apply, mul_eq_zero, inv_eq_zero, map_eq_zero] at h
   exact h.resolve_left (W.ofReal_realScale_ne_zero w)
 
-/-- In coordinates, the real and finite images of a rational vector `γ ∈ E^n` recover the
-diagonal adelic vector `(γ, γ) ∈ E_∞^n × 𝔸_f^n`. -/
+/-- In coordinates, the real and finite images of a rational vector $`\gamma \in E^n` recover the
+diagonal adelic vector $`(\gamma, \gamma) \in E_{\infty}^n \times \mathbb{A}_f^n`. -/
 theorem coordEquiv_realImage_finImage (γ : n → E) :
     W.coordEquiv (W.realImage γ, W.finImage γ) =
       (fun i ↦ algebraMap E (InfiniteAdeleRing E) (γ i), fun i ↦ algebraMap E 𝔸ᶠ[E] (γ i)) := by
   rw [coordEquiv_apply, realCoord_realImage, finCoord_apply, smul_finImage]
 
 variable (n) in
-/-- The real coordinates `ℂ^{Φ × n} ≃ E_∞ⁿ`, read in the mixed space of `E`. -/
+/-- The real coordinates $`\mathbb{C}^{\Phi \times n} \simeq E_{\infty}^n`, read in the mixed space
+of {lean}`E`. -/
 def mixedCoord : (InfinitePlace E × n → ℂ) ≃L[ℝ] (n → mixedEmbedding.mixedSpace E) :=
   -- `E_∞` is not a real vector space, so the two factors are composed as continuous additive
   -- equivalences before passing to real linear ones.
@@ -408,8 +441,9 @@ theorem mixedCoord_realImage (γ : n → E) :
 variable [Fintype n]
 
 /-- The infinite trace of the infinite datum in real coordinates. With
-`H = Σ_{w,i} s_i conj(y_{w,i}) x_{w,i}`, the infinite adele `½ j · (κ y)* ε_s (κ x)` has trace
-`−Im H / (2π)`. -/
+$`H = \sum_{w,i} s_i \operatorname{conj}(y_{w,i}) x_{w,i}`, the infinite adele
+$`\tfrac{1}{2} j \cdot (\kappa y)^* \varepsilon_s (\kappa x)` has trace
+$`-\operatorname{Im} H / (2\pi)`. -/
 private theorem infiniteAdeleTrace_realCoord [DecidableEq n] (s : n → ℤˣ)
     (x y : InfinitePlace E × n → ℂ) :
     infiniteAdeleTrace E (algebraMap E (InfiniteAdeleRing E) (W.j / 2) *
@@ -454,9 +488,10 @@ private theorem infiniteAdeleTrace_realCoord [DecidableEq n] (s : n → ℤˣ)
   push_cast
   ring
 
-/-- **The infinite datum in real coordinates is the Fock datum.** For signs `s` on `n`, the
-infinite part `ψ_∞(½ j · (κ y)* ε_s (κ x))` of the adelic Heisenberg datum is the Fock datum
-`exp((y* ε x − x* ε y)/2)` on `ℂ^{Φ × n}` for the signs `ε(w, i) = s_i`. -/
+/-- *The infinite datum in real coordinates is the Fock datum.* For signs {lean}`s` on {lean}`n`,
+the infinite part $`\psi_\infty(\tfrac{1}{2} j \cdot (\kappa y)^* \varepsilon_s (\kappa x))` of the
+adelic Heisenberg datum is the Fock datum $`\exp((y^* \varepsilon x - x^* \varepsilon y)/2)` on
+$`\mathbb{C}^{\Phi \times n}` for the signs $`\varepsilon(w, i) = s_i`. -/
 theorem infiniteAdeleAddChar_realCoord [DecidableEq n] [DecidableEq (InfinitePlace E)]
     (s : n → ℤˣ) (x y : InfinitePlace E × n → ℂ) :
     (infiniteAdeleAddChar E (algebraMap E (InfiniteAdeleRing E) (W.j / 2) *
@@ -477,11 +512,13 @@ theorem infiniteAdeleAddChar_realCoord [DecidableEq n] [DecidableEq (InfinitePla
   push_cast
   field_simp
 
-/-- **The adelic Heisenberg datum in coordinates.** In the coordinates `(y, z) ↦ (κ y, α z)`, the
-adelic Heisenberg datum `β_s(x, y) = ψ(½ j · y* ε_s x)`, with `ε_s = diag(s)` at infinity
-and the identity at finite places, is the Fock datum of the real
-coordinates, for the signs `(w, i) ↦ s_i`, times the finite datum
-`ψ_f(½ j · (α z′)* (α z)) = ψ₀(½ z′* z)` of the finite coordinates. -/
+/-- *The adelic Heisenberg datum in coordinates.* In the coordinates
+$`(y, z) \mapsto (\kappa y, \alpha z)`, the adelic Heisenberg datum
+$`\beta_s(x, y) = \psi(\tfrac{1}{2} j \cdot y^* \varepsilon_s x)`, with
+$`\varepsilon_s = \operatorname{diag}(s)` at infinity and the identity at finite places, is the Fock
+datum of the real coordinates, for the signs $`(w, i) \mapsto s_i`, times the finite datum
+$`\psi_f(\tfrac{1}{2} j \cdot (\alpha z')^* (\alpha z)) = \psi_0(\tfrac{1}{2} z'^* z)` of the finite
+coordinates. -/
 theorem adelicHeisenbergDatum_coordEquiv [DecidableEq n] [DecidableEq (InfinitePlace E)]
     (s : n → ℤˣ) (x y : (InfinitePlace E × n → ℂ) × (n → 𝔸ᶠ[E])) :
     adelicHeisenbergDatum n (W.j / 2) W.half_j_mem_skewAdjoint s (W.coordEquiv x)
@@ -497,7 +534,7 @@ theorem adelicHeisenbergDatum_coordEquiv [DecidableEq n] [DecidableEq (InfiniteP
   ring
 
 /-- The adelic Heisenberg datum on real vectors is the Fock datum, for the signs
-`(w, i) ↦ s_i`. -/
+$`(w, i) \mapsto s_i`. -/
 theorem adelicHeisenbergDatum_realVec [DecidableEq n] [DecidableEq (InfinitePlace E)]
     (s : n → ℤˣ) (x y : InfinitePlace E × n → ℂ) :
     adelicHeisenbergDatum n (W.j / 2) W.half_j_mem_skewAdjoint s (W.realVec x) (W.realVec y) =
@@ -507,8 +544,8 @@ theorem adelicHeisenbergDatum_realVec [DecidableEq n] [DecidableEq (InfinitePlac
 
 /-! ### The vacuum in coordinates -/
 
-/-- The quadratic form `π Σ_{i,w} |j|_w ‖(κ y)_{i,w}‖²` of the infinite vacuum in real
-coordinates is `|y|²/2`. -/
+/-- The quadratic form $`\pi \sum_{i,w} |j|_w \|(\kappa y)_{i,w}\|^2` of the infinite vacuum in real
+coordinates is $`|y|^2/2`. -/
 private theorem pi_mul_sum_norm_realCoord_sq (y : InfinitePlace E × n → ℂ) :
     π * ∑ i, ∑ w : InfinitePlace E, w W.j * ‖W.realCoord y i w‖ ^ 2 =
       (∑ p : InfinitePlace E × n, ‖y p‖ ^ 2) / 2 := by
@@ -520,9 +557,9 @@ private theorem pi_mul_sum_norm_realCoord_sq (y : InfinitePlace E × n → ℂ) 
   field_simp
 
 open scoped Classical in
-/-- **The adelic vacuum in coordinates**: at `(κ y, α z)` the adelic vacuum is the Gaussian
-`exp(−|y|²/2)` of the Fock model (`TauCeti.Fock.gaussian`) times `semi(z)` if `z ∈ Ô^n`, and `0`
-otherwise. -/
+/-- *The adelic vacuum in coordinates*: at $`(\kappa y, \alpha z)` the adelic vacuum is the Gaussian
+$`\exp(-|y|^2/2)` of the Fock model ({name}`TauCeti.Fock.gaussian`) times $`\operatorname{semi}(z)`
+if $`z \in \hat{O}^n`, and $`0` otherwise. -/
 theorem vacuum_adelicVectorEquiv_coordEquiv (y : InfinitePlace E × n → ℂ) (z : n → 𝔸ᶠ[E]) :
     W.vacuum (adelicVectorEquiv (𝓞 E) E n (W.coordEquiv (y, z))) =
       Fock.gaussian (InfinitePlace E × n) y *
@@ -550,10 +587,12 @@ theorem vacuum_adelicVectorEquiv_coordEquiv (y : InfinitePlace E × n → ℂ) (
 /-! ### The measure -/
 
 variable (n) in
-/-- The **measure `μ` of the adelic vacuum** on `𝔸^n = E_∞^n × 𝔸_f^n`: the image under the
-coordinates `(y, z) ↦ (κ y, α z)` of `π^{−|Φ × n|}` times Lebesgue measure on `ℂ^{Φ × n}`
-(`TauCeti.Fock.measure`) times the Haar measure `λ` on `𝔸_f^n` with `λ(Ô^n) = 1`, the product of
-the Haar measures on `𝔸_f` giving `Ô` mass one. -/
+/-- The *measure $`\mu` of the adelic vacuum* on
+$`\mathbb{A}^n = E_{\infty}^n \times \mathbb{A}_f^n`: the image under the coordinates
+$`(y, z) \mapsto (\kappa y, \alpha z)` of $`\pi^{-|\Phi \times n|}` times Lebesgue measure on
+$`\mathbb{C}^{\Phi \times n}` ({name}`TauCeti.Fock.measure`) times the Haar measure $`\lambda` on
+$`\mathbb{A}_f^n` with $`\lambda(\hat{O}^n) = 1`, the product of the Haar measures on
+$`\mathbb{A}_f` giving {forward_lean}`Ô` mass one. -/
 def vacuumMeasure : Measure ((n → InfiniteAdeleRing E) × (n → 𝔸ᶠ[E])) :=
   ((Fock.measure (InfinitePlace E × n)).prod
     (finiteVectorMeasure (𝓞 E) E n)).map
@@ -565,14 +604,14 @@ theorem vacuumMeasure_def :
         W.coordEquiv :=
   (rfl)
 
-/-- The coordinates carry `π^{−|Φ × n|}` Lebesgue measure times `λ` to `μ`. -/
+/-- The coordinates carry $`\pi^{-|\Phi \times n|}` Lebesgue measure times $`\lambda` to $`\mu`. -/
 theorem measurePreserving_coordEquiv :
     MeasurePreserving W.coordEquiv ((Fock.measure (InfinitePlace E × n)).prod
       (finiteVectorMeasure (𝓞 E) E n))
       (W.vacuumMeasure n) :=
   ⟨W.coordEquiv.continuous.measurable, W.vacuumMeasure_def.symm⟩
 
-/-- `μ` is an additive Haar measure on `𝔸^n`. -/
+/-- $`\mu` is an additive Haar measure on $`\mathbb{A}^n`. -/
 instance isAddHaarMeasure_vacuumMeasure : (W.vacuumMeasure n).IsAddHaarMeasure := by
   rw [vacuumMeasure_def]
   exact W.coordEquiv.isAddHaarMeasure_map _

@@ -13,57 +13,70 @@ public import TauCeti.RepresentationTheory.DiscreteSeries.TransvectionBound
 import Mathlib.Analysis.Real.Pi.Bounds
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ShortIsotropic
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.UnitaryTransvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Peaks of bounded holomorphic forms lie away from the cusps
 
-Let `E` be a CM field with a CM type `Φ`, and let `V` be a hermitian space with an adelic frame of
-signs `s ∈ {±1}^ι` (`TauCeti.FramedHermitianSpace`), with adelic unitary group
-`G(s) = G_∞(s) × G_f` (`TauCeti.adelicUnitaryGroup`). At each point `g ∈ G(s)`, the moved space
-`V · g` has first minimum `λ(V · g) ∈ (0, 1]` (`TauCeti.FramedHermitianSpace.firstMinimum`), which
-measures the distance from the cusps.
+Let $`E` be a CM field with a CM type $`\Phi`, and let $`V` be a hermitian space with an adelic
+frame of signs $`s \in \{\pm 1\}^{\iota}` ({name}`TauCeti.FramedHermitianSpace`), with adelic
+unitary group $`G(s) = G_{\infty}(s) \times G_f` ({name}`TauCeti.adelicUnitaryGroup`). At each point
+$`g \in G(s)`, the moved space $`V \cdot g` has first minimum $`\lambda(V \cdot g) \in (0, 1]`
+({name}`TauCeti.FramedHermitianSpace.firstMinimum`), which measures the distance from the cusps.
 
 This file proves that peaks of bounded holomorphic automorphic forms of principal level stay
 bounded away from the cusps:
 
-* If `F : G(s) → ℂ` is left invariant under the rational points `Γ_V`, right invariant under the
-  principal congruence subgroup `K(p)` for a purely imaginary algebraic integer `p ∈ 𝓞_E` with
-  `0 < Im Φ_w(p) ≤ A'` at every infinite place `w`, bounded by `C`, and at `g` its archimedean
-  translate `h ↦ F(g · (h, 1))` is holomorphic of weight `u`
-  (`TauCeti.DiscreteSeries.IsHolOfWeight`) for a positive-first order `o`, with holomorphic gap `1`
-  and `|u_{w,i}| ≤ A` (`2 ≤ A`, `1 ≤ A A'`), then whenever `λ(V · g) < (A A')⁻¹/²`, a shortest
-  nonzero vector of the moved lattice is isotropic and produces an adelic unitary transvection
-  fixing `h ↦ F(g · (h, 1))`, so the transvection Schwarz bound
-  (`TauCeti.DiscreteSeries.norm_one_le_of_transvection_invariant`) forces
-  `‖F g‖ ≤ C · exp(2 - 2π)` (`TauCeti.FramedHermitianSpace.norm_le_mul_exp_of_firstMinimum_lt`).
-* Since `exp(2 - 2π) < 1 / 2`, at any **peak** `g` of `F` (`‖F g‖ > (⨆ x, ‖F x‖) / 2`,
-  `TauCeti.IsPeak`), the first minimum satisfies `(A A')⁻¹/² ≤ λ(V · g)`
-  (`TauCeti.FramedHermitianSpace.le_firstMinimum_of_isPeak`).
+* If $`F : G(s) \to \mathbb{C}` is left invariant under the rational points $`\Gamma_V`, right
+  invariant under the principal congruence subgroup $`K(p)` for a purely imaginary algebraic integer
+  $`p \in \mathcal{O}_E` with $`0 < \operatorname{Im} \Phi_w(p) \le A'` at every infinite place
+  $`w`, bounded by $`C`, and at $`g` its archimedean translate $`h \mapsto F(g \cdot (h, 1))` is
+  holomorphic of weight $`u` ({name}`TauCeti.DiscreteSeries.IsHolOfWeight`) for a positive-first
+  order $`o`, with holomorphic gap $`1` and $`|u_{w,i}| \le A` ($`2 \le A`, $`1 \le A A'`), then
+  whenever $`\lambda(V \cdot g) < (A A')^{-1/2}`, a shortest nonzero vector of the moved lattice is
+  isotropic and produces an adelic unitary transvection fixing $`h \mapsto F(g \cdot (h, 1))`, so
+  the transvection Schwarz bound
+  ({name}`TauCeti.DiscreteSeries.norm_one_le_of_transvection_invariant`) forces
+  $`\|F g\| \le C \cdot \exp(2 - 2\pi)`
+  ({forward}`TauCeti.FramedHermitianSpace.norm_le_mul_exp_of_firstMinimum_lt`).
+* Since $`\exp(2 - 2\pi) < 1 / 2`, at any *peak* $`g` of $`F` ($`\|F g\| > (\sup_x \|F x\|) / 2`,
+  {name}`TauCeti.IsPeak`), the first minimum satisfies $`(A A')^{-1/2} \le \lambda(V \cdot g)`
+  ({forward}`TauCeti.FramedHermitianSpace.le_firstMinimum_of_isPeak`).
 
 ## Main results
 
-* `FramedHermitianSpace.norm_le_mul_exp_of_firstMinimum_lt`: bound
-  `‖F g‖ ≤ C · exp(2 - 2π)` when the first minimum at `g` is below `(A A')⁻¹/²`.
-* `FramedHermitianSpace.le_firstMinimum_of_isPeak`: at every peak `g` of `F`,
-  `(A A')⁻¹/² ≤ λ(V · g)`.
+* {forward (full := TauCeti.FramedHermitianSpace.norm_le_mul_exp_of_firstMinimum_lt)}`FramedHermitianSpace.norm_le_mul_exp_of_firstMinimum_lt`:
+  bound $`\|F g\| \le C \cdot \exp(2 - 2\pi)` when the first minimum at $`g` is below
+  $`(A A')^{-1/2}`.
+* {forward (full := TauCeti.FramedHermitianSpace.le_firstMinimum_of_isPeak)}`FramedHermitianSpace.le_firstMinimum_of_isPeak`:
+  at every peak $`g` of $`F`, $`(A A')^{-1/2} \le \lambda(V \cdot g)`.
 
 The underlying rational unitary transvection transport and principal-level membership lemmas live
-in `TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.UnitaryTransvection`.
+in {module}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.UnitaryTransvection`.
 
 ## Attribution
 
-Ported and refactored from `New.Rows.IsPeak.le_firstMinimum` in
-`src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean` of the community Riemann Hypothesis
-repository (https://github.com/leanprover-community/riemann-hypothesis, commit `6286ac860`, Apache
-2.0; it descends from https://github.com/lsernau/grh-lean), reusing `TauCeti.IsPeak` from
-`TauCeti.Analysis.Normed.Group.Basic`. Here the rational transvection is constructed directly via
-`Matrix.unitaryGroupOf.unitaryTransvection` on `V.gram` and transported through
-`V.rationalEmbedding`, and holomorphy is only assumed at the single point `g`.
+Ported and refactored from [`New.Rows.IsPeak.le_firstMinimum`][PeaksAwayFromCusp-486] in
+[src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean][PeaksAwayFromCusp] of the community
+Riemann Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, commit
+[6286ac860][riemannhypothesis-6286ac8], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean), reusing {name}`TauCeti.IsPeak` from
+{module}`TauCeti.Analysis.Normed.Group.Basic`. Here the rational transvection is constructed
+directly via {name}`Matrix.unitaryGroupOf.unitaryTransvection` on
+{name}`TauCeti.FramedHermitianSpace.gram` of $`V` and transported through
+{name}`TauCeti.FramedHermitianSpace.rationalEmbedding` of $`V`, and holomorphy is only assumed at
+the single point $`g`.
 
 ## References
 
-* C. Poor and D. S. Yuen, *Linear dependence among Siegel modular forms*, Math. Ann. 318 (2000),
+* C. Poor and D. S. Yuen, _Linear dependence among Siegel modular forms_, Math. Ann. 318 (2000),
   205–234, Theorem 1.3.
+
+[PeaksAwayFromCusp]: https://github.com/leanprover-community/riemann-hypothesis/blob/6286ac8609d92973a2d35a9afb83bdc22e6fbe86/src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean
+[PeaksAwayFromCusp-486]: https://github.com/leanprover-community/riemann-hypothesis/blob/6286ac8609d92973a2d35a9afb83bdc22e6fbe86/src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean#L486
+[riemannhypothesis-6286ac8]: https://github.com/leanprover-community/riemann-hypothesis/tree/6286ac8609d92973a2d35a9afb83bdc22e6fbe86
 -/
 
 public section
@@ -142,11 +155,12 @@ private theorem transvection_fixes_archTranslate (Φ : CMType E)
     _ = F (g * adelicUnitaryGroup.ofInfinite E s ((fockUnitaryEquiv Φ s).symm h)) :=
           h_level _ (inv_mem ht_fin) _
 
-/-- **Holomorphic forms are uniformly small near the cusps**: if `F : G(s) → ℂ` is bounded by `C`,
-left `Γ_V`-invariant, right `K(p)`-invariant for a purely imaginary `p ∈ 𝓞_E` with
-`0 < Im Φ_w(p) ≤ A'` at every infinite place `w`, and at `g` its archimedean translate is
-holomorphic of weight `u` (gap `1`, `|u_{w,i}| ≤ A`, `2 ≤ A`, `1 ≤ A A'`), then
-`λ(V · g) < (A A')⁻¹/²` implies `‖F g‖ ≤ C · exp(2 - 2π)`. -/
+/-- *Holomorphic forms are uniformly small near the cusps*: if $`F : G(s) \to \mathbb{C}` is bounded
+by {lean}`C`, left $`\Gamma_V`-invariant, right $`K(p)`-invariant for a purely imaginary
+$`p \in \mathcal{O}_E` with $`0 < \operatorname{Im} \Phi_w(p) \le A'` at every infinite place $`w`,
+and at {lean}`g` its archimedean translate is holomorphic of weight {lean}`u` (gap $`1`,
+$`|u_{w,i}| \le A`, $`2 \le A`, $`1 \le A A'`), then $`\lambda(V \cdot g) < (A A')^{-1/2}` implies
+$`\|F g\| \le C \cdot \exp(2 - 2\pi)`. -/
 theorem norm_le_mul_exp_of_firstMinimum_lt (Φ : CMType E) {o : ι → ℤ}
     {u : InfinitePlace E → ι → ℤ} {F : adelicUnitaryGroup E s → ℂ} {g : adelicUnitaryGroup E s}
     {A A' C : ℝ} {p : 𝓞 E}
@@ -202,11 +216,12 @@ theorem norm_le_mul_exp_of_firstMinimum_lt (Φ : CMType E) {o : ι → ℤ}
   exact hbound.trans <|
     mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hexp) ((norm_nonneg (F g)).trans (hC g))
 
-/-- **Peaks of a holomorphic form lie away from the cusps** (adapted from Siegel's argument,
-cf. Poor–Yuen, Theorem 1.3): at every peak `g` of a bounded, `Γ_V`-left-invariant,
-`K(p)`-right-invariant function `F : G(s) → ℂ` whose archimedean translate at `g` is holomorphic
-of weight `u` (gap `1`, `|u_{w,i}| ≤ A`, `2 ≤ A`, `1 ≤ A A'`) for a purely imaginary `p ∈ 𝓞_E`
-with `0 < Im Φ_w(p) ≤ A'`, the first minimum of `V · g` is at least `(A A')⁻¹/²`. -/
+/-- *Peaks of a holomorphic form lie away from the cusps* (adapted from Siegel's argument, cf.
+Poor–Yuen, Theorem 1.3): at every peak {lean}`g` of a bounded, $`\Gamma_V`-left-invariant,
+$`K(p)`-right-invariant function $`F : G(s) \to \mathbb{C}` whose archimedean translate at {lean}`g`
+is holomorphic of weight {lean}`u` (gap $`1`, $`|u_{w,i}| \le A`, $`2 \le A`, $`1 \le A A'`) for a
+purely imaginary $`p \in \mathcal{O}_E` with $`0 < \operatorname{Im} \Phi_w(p) \le A'`, the first
+minimum of $`V \cdot g` is at least $`(A A')^{-1/2}`. -/
 theorem le_firstMinimum_of_isPeak (Φ : CMType E) {o : ι → ℤ}
     {u : InfinitePlace E → ι → ℤ} {F : adelicUnitaryGroup E s → ℂ} {g : adelicUnitaryGroup E s}
     (hg : IsPeak F g) {A A' : ℝ} {p : 𝓞 E}

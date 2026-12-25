@@ -10,66 +10,75 @@ public import TauCeti.LinearAlgebra.Matrix.Idempotent.Basic
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SplitPlace.Basic
 public import TauCeti.RepresentationTheory.Smooth.CompactSupport.ConvIndicator
 public import Mathlib.Topology.Algebra.Group.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions on the finite adelic unitary group that are cuspidal at a split place
 
-Let `E` be a CM field, `G_f = U(1_n)(𝔸_f)` the finite adelic unitary group
-(`TauCeti.finiteAdelicUnitaryGroup E ι`), and `w` a split finite place (`conj w ≠ w`), with
-ring of integers `𝒪_w`, residue field `k_w` and the embedding
-`ι_w : GL_n(E_w) → G_f` (`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace`). For a set `T` of
-coordinates, neither empty nor everything, with coordinate projector `p_T` (the diagonal matrix
-`diagonal (T.indicator 1)`), the matrices `1 + p_T Z (1 - p_T)` (`IsIdempotentElem.radicalHom`)
-form the unipotent radical `N_T(k)` of the parabolic subgroup of `GL_n(k)` stabilising the span of
-the coordinates in `T`.
+Let $`E` be a CM field, $`G_f = U(1_n)(\mathbb{A}_f)` the finite adelic unitary group
+({name}`TauCeti.finiteAdelicUnitaryGroup`), and $`w` a split finite place
+($`\operatorname{conj}(w) \ne w`), with ring of integers $`\mathcal{O}_w`, residue field $`k_w` and
+the embedding $`\iota_w : \operatorname{GL}_n(E_w) \to G_f`
+({name}`TauCeti.finiteAdelicUnitaryGroup.ofSplitPlace`). For a set $`T` of coordinates, neither
+empty nor everything, with coordinate projector $`p_T` (the diagonal matrix
+$`\operatorname{diagonal}(\operatorname{indicator}_T(1))`), the matrices $`1 + p_T Z (1 - p_T)`
+({name}`IsIdempotentElem.radicalHom`) form the unipotent radical $`N_T(k)` of the parabolic subgroup
+of $`\operatorname{GL}_n(k)` stabilising the span of the coordinates in $`T`.
 
-A function `φ` on `G_f` is **cuspidal at `w`** (`TauCeti.IsCuspidalAt hw φ`) if for every such `T`,
-every `t ∈ GL_n(k_w)`, every map `ℓ : M_n(k_w) → GL_n(𝒪_w)` whose reduction modulo `w` is
-`Z ↦ (1 + p_T Z (1 - p_T)) t`, and every `g ∈ G_f`,
+A function $`\varphi` on $`G_f` is *cuspidal at $`w`* ({forward}`TauCeti.IsCuspidalAt`) if for every
+such $`T`, every $`t \in \operatorname{GL}_n(k_w)`, every map
+$`\mathcal{l} : M_n(k_w) \to \operatorname{GL}_n(\mathcal{O}_w)` whose reduction modulo $`w` is
+$`Z \mapsto (1 + p_T Z (1 - p_T)) t`, and every $`g \in G_f`,
 
-`∑_{Z ∈ M_n(k_w)} φ(g · ι_w(ℓ(Z))) = 0`.
+$`\sum_{Z \in M_n(k_w)} \varphi(g \cdot \iota_w(\mathcal{l}(Z))) = 0`.
 
-So every left translate of `φ` has sum zero over every lifted coset `N_T(k_w) t` read at `w`; the
-sum runs over all of `M_n(k_w)`, which is finite and meets each element of `N_T(k_w) t` equally
-often. This is the local condition imposed at a split place on the test functions of the comparison
-of traces: an invariant distribution supported on the elements whose characteristic polynomial at
-`w` has coprime factors vanishes on such test functions. The values may lie in any additive
-commutative monoid.
+So every left translate of $`\varphi` has sum zero over every lifted coset $`N_T(k_w) t` read at
+$`w`; the sum runs over all of $`M_n(k_w)`, which is finite and meets each element of $`N_T(k_w) t`
+equally often. This is the local condition imposed at a split place on the test functions of the
+comparison of traces: an invariant distribution supported on the elements whose characteristic
+polynomial at $`w` has coprime factors vanishes on such test functions. The values may lie in any
+additive commutative monoid.
 
 ## Main definitions
 
-* `TauCeti.IsCuspidalAt hw φ`: `φ` is cuspidal at the split place `w`.
+* {forward}`TauCeti.IsCuspidalAt`: $`\varphi` is cuspidal at the split place $`w`.
 
 ## Main results
 
-* `TauCeti.isCuspidalAt_zero`, `TauCeti.IsCuspidalAt.add`, `TauCeti.IsCuspidalAt.sum`,
-  `TauCeti.IsCuspidalAt.map`, `TauCeti.IsCuspidalAt.smul`, `TauCeti.IsCuspidalAt.neg`,
-  `TauCeti.IsCuspidalAt.sub`: cuspidal functions are closed under sums, additive maps of the
-  values, scalar multiples and differences.
-* `TauCeti.IsCuspidalAt.comp_mul_left`: left translates of cuspidal functions are cuspidal.
-* `TauCeti.IsCuspidalAt.convIndicator_mul`: if `a ⋆ 1_U` is cuspidal at `w`, so is
-  `(b * a) ⋆ 1_U` for every `b` in the group algebra.
-* `TauCeti.isCuspidalAt_of_forall_exists`: for a function invariant on the right under
-  `ι_w(ker(GL_n(𝒪_w) → GL_n(k_w)))`, one lift `ℓ` for each `T`, `t` and `g` suffices.
-* `TauCeti.IsCuspidalAt.finsum_radicalHom_mul_eq_zero`: for an entrywise lift `s` of matrices from
-  `k_w` to `𝒪_w` and every `k ∈ GL_n(𝒪_w)`, the right translates of a cuspidal function by
-  `ι_w((1 + p_T s(Z) (1 - p_T)) k)` sum to zero over `Z ∈ M_n(k_w)`.
-* `TauCeti.isCuspidalAt_of_subsingleton`: for `n ≤ 1` there is no admissible `T`, and every
-  function is cuspidal.
+* {forward}`TauCeti.isCuspidalAt_zero`, {forward}`TauCeti.IsCuspidalAt.add`,
+  {forward}`TauCeti.IsCuspidalAt.sum`, {forward}`TauCeti.IsCuspidalAt.map`,
+  {forward}`TauCeti.IsCuspidalAt.smul`, {forward}`TauCeti.IsCuspidalAt.neg`,
+  {forward}`TauCeti.IsCuspidalAt.sub`: cuspidal functions are closed under sums, additive maps of
+  the values, scalar multiples and differences.
+* {forward}`TauCeti.IsCuspidalAt.comp_mul_left`: left translates of cuspidal functions are cuspidal.
+* {forward}`TauCeti.IsCuspidalAt.convIndicator_mul`: if $`a \star 1_U` is cuspidal at $`w`, so is
+  $`(b * a) \star 1_U` for every $`b` in the group algebra.
+* {forward}`TauCeti.isCuspidalAt_of_forall_exists`: for a function invariant on the right under
+  $`\iota_w(\ker(\operatorname{GL}_n(\mathcal{O}_w) \to \operatorname{GL}_n(k_w)))`, one lift
+  $`\mathcal{l}` for each $`T`, $`t` and $`g` suffices.
+* {forward}`TauCeti.IsCuspidalAt.finsum_radicalHom_mul_eq_zero`: for an entrywise lift $`s` of
+  matrices from $`k_w` to $`\mathcal{O}_w` and every $`k \in \operatorname{GL}_n(\mathcal{O}_w)`,
+  the right translates of a cuspidal function by $`\iota_w((1 + p_T s(Z) (1 - p_T)) k)` sum to zero
+  over $`Z \in M_n(k_w)`.
+* {forward}`TauCeti.isCuspidalAt_of_subsingleton`: for $`n \le 1` there is no admissible $`T`, and
+  every function is cuspidal.
 
 ## References
 
 * P. Deligne, D. Kazhdan, M.-F. Vignéras, *Représentations des algèbres centrales simples
-  p-adiques*, in *Représentations des groupes réductifs sur un corps local*, Hermann, 1984, for
+  p-adiques*, in _Représentations des groupes réductifs sur un corps local_, Hermann, 1984, for
   test functions cuspidal at a place in the simple trace formula.
 
-The definition and the statements `TauCeti.IsCuspidalAt.finsum_radicalHom_mul_eq_zero` and
-`TauCeti.IsCuspidalAt.convIndicator_mul` follow `New.IsCuspidalAt`,
-`New.IsCuspidalAt.exists_sum_translate_eq_zero` and `New.IsCuspidalAt.convIndicator_mul` of
-[ShortProof], grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic, PBC), file `src/Lib/Adelic/TraceFormula/TestFunction.lean`, as do the coordinate
-projector (`New.coordProjector`) and the naturality of the radical under reduction
-(`New.map_radicalHom_coordProjector`).
+The definition and the statements {forward}`TauCeti.IsCuspidalAt.finsum_radicalHom_mul_eq_zero` and
+{forward}`TauCeti.IsCuspidalAt.convIndicator_mul` follow the source's definition of cuspidality, the
+source's lemma on the vanishing of sums of translates and the source's corresponding lemma on
+convolution with indicators of \[ShortProof\], grh-lean (https://github.com/lsernau/grh-lean, Apache
+2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/Adelic/TraceFormula/TestFunction.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/TraceFormula/TestFunction.lean),
+as do the source's coordinate projector and the naturality of the radical under
+reduction (the source's naturality lemma for the radical).
 -/
 
 public section
@@ -83,12 +92,15 @@ namespace TauCeti
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Fintype ι]
   [DecidableEq ι] {w : HeightOneSpectrum (𝓞 E)} {M : Type*} [AddCommMonoid M]
 
-/-- A function `φ` on the finite adelic unitary group `G_f` is **cuspidal at the split place
-`w`** if, for every set `T` of coordinates that is neither empty nor everything, every
-`t ∈ GL_n(k_w)` and every map `ℓ : M_n(k_w) → GL_n(𝒪_w)` whose reduction modulo `w` is
-`Z ↦ (1 + p_T Z (1 - p_T)) t` (with `p_T = diagonal (T.indicator 1)` the coordinate projector),
-the sum of `φ(g · ι_w(ℓ(Z)))` over all `Z ∈ M_n(k_w)` vanishes for every `g ∈ G_f`. Here
-`ι_w = ofSplitPlace E ι w hw`, and `M_n(k_w)` is finite. -/
+/-- A function {lean}`φ` on the finite adelic unitary group $`G_f` is *cuspidal at the split place
+{lean}`w`* if, for every set $`T` of coordinates that is neither empty nor everything, every
+$`t \in \operatorname{GL}_n(k_w)` and every map
+$`\mathcal{l} : M_n(k_w) \to \operatorname{GL}_n(\mathcal{O}_w)` whose reduction modulo {lean}`w` is
+$`Z \mapsto (1 + p_T Z (1 - p_T)) t` (with
+$`p_T = \operatorname{diagonal}(\operatorname{indicator}_T(1))` the coordinate projector), the sum
+of $`\varphi(g \cdot \iota_w(\mathcal{l}(Z)))` over all $`Z \in M_n(k_w)` vanishes for every
+$`g \in G_f`. Here $`\iota_w = \operatorname{ofSplitPlace}(E, \iota, w, hw)`, and $`M_n(k_w)` is
+finite. -/
 def IsCuspidalAt (hw : w.conjPlace ≠ w) (φ : finiteAdelicUnitaryGroup E ι → M) : Prop :=
   ∀ T : Set ι, T.Nonempty → T ≠ Set.univ →
     ∀ (t : GL ι (ResidueField (w.adicCompletionIntegers E)))
@@ -101,7 +113,7 @@ def IsCuspidalAt (hw : w.conjPlace ≠ w) (φ : finiteAdelicUnitaryGroup E ι �
 
 variable {hw : w.conjPlace ≠ w} {φ ψ : finiteAdelicUnitaryGroup E ι → M}
 
-/-- Unfolding `TauCeti.IsCuspidalAt`. -/
+/-- Unfolding {name}`TauCeti.IsCuspidalAt`. -/
 theorem isCuspidalAt_iff : IsCuspidalAt hw φ ↔
     ∀ T : Set ι, T.Nonempty → T ≠ Set.univ →
       ∀ (t : GL ι (ResidueField (w.adicCompletionIntegers E)))
@@ -158,13 +170,14 @@ theorem IsCuspidalAt.sub {M : Type*} [AddCommGroup M] {φ ψ : finiteAdelicUnita
     (hφ : IsCuspidalAt hw φ) (hψ : IsCuspidalAt hw ψ) : IsCuspidalAt hw (φ - ψ) := by
   simpa only [sub_eq_add_neg] using hφ.add hψ.neg
 
-/-- A left translate `x ↦ φ (g₀ * x)` of a cuspidal function is cuspidal. -/
+/-- A left translate {lean}`fun x ↦ φ (g₀ * x)` of a cuspidal function is cuspidal. -/
 theorem IsCuspidalAt.comp_mul_left (hφ : IsCuspidalAt hw φ) (g₀ : finiteAdelicUnitaryGroup E ι) :
     IsCuspidalAt hw fun x ↦ φ (g₀ * x) := fun T hT hT' t ℓ hℓ g ↦ by
   simpa only [mul_assoc] using hφ T hT hT' t ℓ hℓ (g₀ * g)
 
-/-- If the test function `a ⋆ 1_U` of an element `a` of the group algebra is cuspidal at `w`, so is
-`(b * a) ⋆ 1_U` for every `b`: it is a linear combination of left translates of `a ⋆ 1_U`. -/
+/-- If the test function $`a \star 1_U` of an element {lean}`a` of the group algebra is cuspidal at
+{lean}`w`, so is $`(b * a) \star 1_U` for every {lean}`b`: it is a linear combination of left
+translates of $`a \star 1_U`. -/
 theorem IsCuspidalAt.convIndicator_mul {R : Type*} [Semiring R]
     {U : OpenSubgroup (finiteAdelicUnitaryGroup E ι)}
     {hU : IsCompact (U : Set (finiteAdelicUnitaryGroup E ι))}
@@ -180,18 +193,20 @@ theorem IsCuspidalAt.convIndicator_mul {R : Type*} [Semiring R]
     convert (ha.comp_mul_left g⁻¹).map (AddMonoidHom.mulLeft c) using 1
     exact funext (convIndicator_single_mul_apply g c a)
 
-/-- For `n ≤ 1` there is no set of coordinates that is neither empty nor everything, so every
-function is cuspidal at `w`. -/
+/-- For $`n \le 1` there is no set of coordinates that is neither empty nor everything, so every
+function is cuspidal at {lean}`w`. -/
 theorem isCuspidalAt_of_subsingleton [Subsingleton ι] (φ : finiteAdelicUnitaryGroup E ι → M) :
     IsCuspidalAt hw φ :=
   fun _ hT hT' ↦ absurd hT.eq_univ hT'
 
 /-! ### Changing the lift -/
 
-/-- **One lift suffices.** Let `φ` be invariant on the right under `ι_w(k)` for every `k` in the
-kernel of the reduction `GL_n(𝒪_w) → GL_n(k_w)`. If for every admissible `T`, every
-`t ∈ GL_n(k_w)` and every `g` some map `ℓ` lifting `Z ↦ (1 + p_T Z (1 - p_T)) t` has
-`∑_Z φ(g · ι_w(ℓ(Z))) = 0`, then `φ` is cuspidal at `w`: the sum does not depend on the lift. -/
+/-- *One lift suffices.* Let {lean}`φ` be invariant on the right under $`\iota_w(k)` for every $`k`
+in the kernel of the reduction $`\operatorname{GL}_n(\mathcal{O}_w) \to \operatorname{GL}_n(k_w)`.
+If for every admissible {lean}`T`, every $`t \in \operatorname{GL}_n(k_w)` and every {lean}`g` some
+map {lean}`ℓ` lifting $`Z \mapsto (1 + p_T Z (1 - p_T)) t` has
+$`\sum_Z \varphi(g \cdot \iota_w(\mathcal{l}(Z))) = 0`, then {lean}`φ` is cuspidal at {lean}`w`: the
+sum does not depend on the lift. -/
 theorem isCuspidalAt_of_forall_exists
     (hinv : ∀ (x : finiteAdelicUnitaryGroup E ι) (k : GL ι (w.adicCompletionIntegers E)),
       GeneralLinearGroup.map (residue _) k = 1 →
@@ -217,10 +232,11 @@ theorem isCuspidalAt_of_forall_exists
 
 /-! ### Sums over a fixed lift of the radical -/
 
-/-- **Vanishing sums over the lifted radical.** Let `φ` be cuspidal at `w`, `T` a set of
-coordinates that is neither empty nor everything, and `s : M_n(k_w) → M_n(𝒪_w)` an entrywise lift
-of matrices. Then for every `k ∈ GL_n(𝒪_w)` and every `g`, the values
-`φ(g · ι_w((1 + p_T s(Z) (1 - p_T)) k))` sum to zero over `Z ∈ M_n(k_w)`. -/
+/-- *Vanishing sums over the lifted radical.* Let {lean}`φ` be cuspidal at {lean}`w`, {lean}`T` a
+set of coordinates that is neither empty nor everything, and $`s : M_n(k_w) \to M_n(\mathcal{O}_w)`
+an entrywise lift of matrices. Then for every $`k \in \operatorname{GL}_n(\mathcal{O}_w)` and every
+{lean}`g`, the values $`\varphi(g \cdot \iota_w((1 + p_T s(Z) (1 - p_T)) k))` sum to zero over
+$`Z \in M_n(k_w)`. -/
 theorem IsCuspidalAt.finsum_radicalHom_mul_eq_zero (hφ : IsCuspidalAt hw φ) {T : Set ι}
     (hT : T.Nonempty) (hT' : T ≠ Set.univ)
     {s : Matrix ι ι (ResidueField (w.adicCompletionIntegers E)) →

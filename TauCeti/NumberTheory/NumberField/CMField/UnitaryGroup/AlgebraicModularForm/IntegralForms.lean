@@ -9,46 +9,59 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicMod
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm.Weight
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PadicComponents
 public import TauCeti.Analysis.Normed.Ring.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral algebraic modular forms
 
-Let `j : ℂ → F` be an embedding into an ultrametric normed field over `ℚ_[p]`, for instance
-`ℂ → ℂ_[p]`, and let `𝒪 ⊆ ℂ` be the valuation ring `{z | ‖j z‖ ≤ 1}`
-(`RingHom.integralScalarSubring`). On the standard definite hermitian space of a CM field `E` with a
-CM type `Φ`, a form of the weight `(μ, e)` is integral at a base point `d` if for every finite
-adelic point `g` its value `φ(g)` has Weyl gauge at most `1` at `g * d`. The gauge reads finite
-adelic points through the embeddings `j ∘ conj ∘ Φ_τ`, because the weight representation acts
-through the conjugates of the components `Φ_τ`.
+Let $`j : \mathbb{C} \to F` be an embedding into an ultrametric normed field over $`\mathbb{Q}_p`,
+for instance $`\mathbb{C} \to \mathbb{C}_p`, and let $`\mathcal{O} \subseteq \mathbb{C}` be the
+valuation ring $`\{z \mid \lVert j(z) \rVert \le 1\}` ({name}`RingHom.integralScalarSubring`). On
+the standard definite hermitian space of a CM field $`E` with a CM type $`\Phi`, a form of the
+weight $`(\mu, e)` is integral at a base point $`d` if for every finite adelic point $`g` its value
+$`\varphi(g)` has Weyl gauge at most $`1` at $`g \cdot d`. The gauge reads finite adelic points
+through the embeddings $`j \circ \operatorname{conj} \circ \Phi_{\tau}`, because the weight
+representation acts through the conjugates of the components $`\Phi_{\tau}`.
 
-At a level that is integral at the primes induced by these embeddings, a form is integral at `1`
-exactly when the coordinates of its values at integral representatives of the classes lie in `𝒪`.
-Such representatives always exist (`TauCeti.FramedHermitianSpace.exists_rep_mem_integralOn`).
+At a level that is integral at the primes induced by these embeddings, a form is integral at $`1`
+exactly when the coordinates of its values at integral representatives of the classes lie in
+$`\mathcal{O}`. Such representatives always exist
+({name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.WeakApproximation.IntegralOn")}`TauCeti.FramedHermitianSpace.exists_rep_mem_integralOn`).
 
-`Representation.coindIntegralAt` is the same condition for a coefficient space with an action of the
-finite adelic group itself. The gauge needs no such action, so `j` need not be surjective here.
+{name (scope := "TauCeti.RepresentationTheory.Coinduced.Integral.At")}`Representation.coindIntegralAt`
+is the same condition for a coefficient space with an action of the finite adelic group itself. The
+gauge needs no such action, so $`j` need not be surjective here.
 
 ## Main definitions
 
-* `TauCeti.CMType.integralFormsAt`: the `𝒪`-module of coinduced functions of gauge at most `1` at a
-  base point.
-* `TauCeti.CMType.integralFormsOfLevel`: the `𝒪`-module of forms of a level of gauge at most `1` at
-  the base point `1`.
+* {forward}`TauCeti.CMType.integralFormsAt`: the $`\mathcal{O}`-module of coinduced functions of
+  gauge at most $`1` at a base point.
+* {forward}`TauCeti.CMType.integralFormsOfLevel`: the $`\mathcal{O}`-module of forms of a level of
+  gauge at most $`1` at the base point $`1`.
 
 ## Main results
 
-* `TauCeti.CMType.coords_coefficientRep_schurWeightRep_standard`: rational points act on coordinates
-  through the conjugates of the embeddings of the CM type.
-* `TauCeti.CMType.mem_integralFormsOfLevel_iff_forall_rep`: integrality is tested on the coordinates
-  of the values at integral representatives.
+* {forward}`TauCeti.CMType.coords_coefficientRep_schurWeightRep_standard`: rational points act on
+  coordinates through the conjugates of the embeddings of the CM type.
+* {forward}`TauCeti.CMType.mem_integralFormsOfLevel_iff_forall_rep`: integrality is tested on the
+  coordinates of the values at integral representatives.
 
 ## Provenance
 
-This follows `New.GaugeLe` and `New.integralFormsAt` of
-`grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean` and `New.Data.integralSourceForms` of
-`grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean`, in
+This follows the source's gauge bound predicate and [New.integralFormsAt][PAdicGauge-176] of
+[grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean][PAdicGauge] and
+[New.Data.integralSourceForms][MarkedPrimes-74] of
+[grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean][MarkedPrimes], in
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC)
-at revision `72fead102f663d5c7a407964a13dc0cf9d977207`.
+at revision [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[PAdicGauge]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean
+[MarkedPrimes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean
+[PAdicGauge-176]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean#L176
+[MarkedPrimes-74]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean#L74
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -65,9 +78,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] [DecidableEq (Infin
 local notation "X" => FramedHermitianSpace.standard E (Fin n)
 local notation "ρ" => Φ.schurWeightRep n μ e
 
-/-- A rational point of the standard space acts on the coordinates of the weight `(μ, e)` by the
-matrix of `TauCeti.DualWeylModule.prodSchurRep` at its images under the conjugates of the embeddings
-of the CM type. -/
+/-- A rational point of the standard space acts on the coordinates of the weight $`(\mu, e)` by the
+matrix of {name}`TauCeti.DualWeylModule.prodSchurRep` at its images under the conjugates of the
+embeddings of the CM type. -/
 theorem coords_coefficientRep_schurWeightRep_standard (γ : unitaryGroupOf (X).gram)
     (ξ : WeylCoord (fun _ : InfinitePlace E ↦ n) μ) :
     ((X).coefficientRep ρ γ ξ).coords =
@@ -90,9 +103,9 @@ local notation "σ" => fun τ : InfinitePlace E ↦ j.comp (ComplexEmbedding.con
 local notation "𝔓" => Set.range fun τ : InfinitePlace E ↦
   RingHom.padicPrime (RingHom.comp j (ComplexEmbedding.conjugate (Φ.embedding τ))) p
 
-/-- The `𝒪`-module of the coinduced functions `φ` of the weight `(μ, e)` that are integral at the
-base point `d`: for every finite adelic point `g`, the value `φ(g)` has gauge at most `1` at
-`g * d`. -/
+/-- The $`\mathcal{O}`-module of the coinduced functions $`\varphi` of the weight $`(\mu, e)` that
+are integral at the base point {lean}`d`: for every finite adelic point $`g`, the value
+$`\varphi(g)` has gauge at most $`1` at $`g \cdot d`. -/
 noncomputable def integralFormsAt (d : finiteAdelicUnitaryGroup E (Fin n)) :
     Submodule 𝒪 (coindV (X).finiteRationalEmbedding ((X).coefficientRep ρ)) where
   carrier := {φ | ∀ g, weylGauge (N := fun _ ↦ n) j μ e (padicComponents p σ) (g * d)
@@ -106,8 +119,8 @@ noncomputable def integralFormsAt (d : finiteAdelicUnitaryGroup E (Fin n)) :
     exact (mul_le_of_le_one_left (apply_nonneg _ _)
       (RingHom.mem_integralScalarSubring.1 a.property)).trans (hφ g)
 
-/-- A coinduced function is integral at `d` exactly when its value at every `g` has gauge at most
-`1` at `g * d`. -/
+/-- A coinduced function is integral at {lean}`d` exactly when its value at every $`g` has gauge at
+most $`1` at $`g \cdot d`. -/
 @[simp]
 theorem mem_integralFormsAt {d : finiteAdelicUnitaryGroup E (Fin n)}
     {φ : coindV (X).finiteRationalEmbedding ((X).coefficientRep ρ)} :
@@ -117,8 +130,8 @@ theorem mem_integralFormsAt {d : finiteAdelicUnitaryGroup E (Fin n)}
 
 variable (K : Subgroup (finiteAdelicUnitaryGroup E (Fin n)))
 
-/-- The `𝒪`-module of the **integral forms** of weight `(μ, e)`, level `K` and trivial character:
-those of gauge at most `1` at the base point `1`. -/
+/-- The $`\mathcal{O}`-module of the *integral forms* of weight $`(\mu, e)`, level {lean}`K` and
+trivial character: those of gauge at most $`1` at the base point $`1`. -/
 noncomputable def integralFormsOfLevel :
     Submodule 𝒪 ((X).algebraicModularFormsOfLevel ρ K 1) :=
   (Φ.integralFormsAt μ e p j 1).comap
@@ -126,8 +139,8 @@ noncomputable def integralFormsOfLevel :
 
 variable {K}
 
-/-- A form is integral exactly when its value at every finite adelic point `g` has gauge at most `1`
-at `g`. -/
+/-- A form is integral exactly when its value at every finite adelic point $`g` has gauge at most
+$`1` at $`g`. -/
 @[simp]
 theorem mem_integralFormsOfLevel {φ : (X).algebraicModularFormsOfLevel ρ K 1} :
     φ ∈ Φ.integralFormsOfLevel μ e p j K ↔
@@ -137,8 +150,9 @@ theorem mem_integralFormsOfLevel {φ : (X).algebraicModularFormsOfLevel ρ K 1} 
 local notation "Classes" => DoubleCoset.Quotient
   (FramedHermitianSpace.finiteRationalPoints X : Set (finiteAdelicUnitaryGroup E (Fin n))) K
 
-/-- Let the level `K` be integral at the primes that the embeddings induce. Then a form is integral
-exactly when its values at representatives integral at these primes have coordinates in `𝒪`. -/
+/-- Let the level {lean}`K` be integral at the primes that the embeddings induce. Then a form is
+integral exactly when its values at representatives integral at these primes have coordinates in
+$`\mathcal{O}`. -/
 theorem mem_integralFormsOfLevel_iff_forall_rep {c : Classes → finiteAdelicUnitaryGroup E (Fin n)}
     (hKp : K ≤ integralOn E (Fin n) 𝔓)
     (hc : ∀ q, DoubleCoset.mk (X).finiteRationalPoints K (c q) = q)

@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Haar
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLevel.OrthogonalSum
 import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso true
+
 /-!
 # The identity term in a deep-level period
 
@@ -18,9 +20,12 @@ period, right level invariance removes the finite variable from the integrand on
 support. Its integral is the real convolution multiplied by the finite Haar volume of the
 smaller principal level.
 
-This is the identity contribution in `New.Exchange.norm_poincare_period_sub_le` in
-`New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean` of
+This is the identity contribution in the source's lemma bounding the norm of the difference of
+Poincaré periods in
+[New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean][DeepLevelPoincarePeriod] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+
+[DeepLevelPoincarePeriod]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean
 -/
 
 public section
@@ -74,10 +79,10 @@ variable [MeasurableSpace (infiniteAdelicUnitaryGroup E s)]
   (μ : Measure (infiniteAdelicUnitaryGroup E s)) [SFinite μ]
 
 open Classical in
-/-- The unfolded identity integrand is absolutely integrable if its real section is integrable
-and `F` is right invariant under the smaller principal level along the real slice through `x`.
-The cutoff confines the finite component to that level; the measure uses the full finite Haar
-measure. -/
+/-- The unfolded identity integrand is absolutely integrable if its real section is integrable and
+{lean}`F` is right invariant under the smaller principal level along the real slice through
+{lean}`x`. The cutoff confines the finite component to that level; the measure uses the full finite
+Haar measure. -/
 theorem integrable_deepLevel_identity_term
     (hF : ∀ (r : infiniteAdelicUnitaryGroup E s) (k : finiteAdelicUnitaryGroup E ι),
       k ∈ principalUnitaryLevel E ι N →
@@ -103,7 +108,7 @@ theorem integrable_deepLevel_identity_term
 
 open Classical in
 /-- In the identity term, the finite integration contributes exactly the Haar volume of
-`K(N)` on the smaller group. What remains is the archimedean convolution by the coefficient
+$`K(N)` on the smaller group. What remains is the archimedean convolution by the coefficient
 restricted to the first orthogonal summand. -/
 theorem integral_deepLevel_identity_term
     (hF : ∀ (r : infiniteAdelicUnitaryGroup E s) (k : finiteAdelicUnitaryGroup E ι),

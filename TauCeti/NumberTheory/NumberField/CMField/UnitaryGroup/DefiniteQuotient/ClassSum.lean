@@ -11,36 +11,48 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.DefiniteQuot
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Haar.Product
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Compact
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals over a definite quotient as class sums
 
-Let `V` be a hermitian space over a CM field with an adelic frame of signs `(1, …, 1)`, with
-rational points `Γ_V ⊂ G = G_∞ × G_f` and their image `Γ_{V,f} ⊂ G_f`. Integrate over `Γ_V \ G`
-against `Γ_V.cutoffMeasure (ν × vol)`, for a Haar measure `ν` on `G_∞`. If `F` is continuous and
-left `Γ_V`-invariant, and `f g = ∫_{G_∞} F (z, g) dν(z)` is fixed by a level `K`, then
-`∫_{Γ_V \ G} F = [K₀ : K]⁻¹ S_{Γ_{V,f},K}(f)`. For `ν` of mass one, `W` complete and `y` on
-`G_f`, left `Γ_{V,f}`-invariant with open stabiliser,
-`I_{Γ_{V,f},K}(y) = [K₀ : K] ∫_{Γ_V \ G} y(g_f)`.
+Let $`V` be a hermitian space over a CM field with an adelic frame of signs $`(1, \ldots, 1)`, with
+rational points $`\Gamma_V \subset G = G_{\infty} \times G_f` and their image
+$`\Gamma_{V,f} \subset G_f`. Integrate over $`\Gamma_V \backslash G` against
+$`\operatorname{cutoffMeasure}_{\Gamma_V}(\nu \times \operatorname{vol})`, for a Haar measure $`\nu`
+on $`G_{\infty}`. If $`F` is continuous and left $`\Gamma_V`-invariant, and
+$`f(g) = \int_{G_{\infty}} F(z, g) \, d\nu(z)` is fixed by a level $`K`, then
+$`\int_{\Gamma_V \backslash G} F = [K_0 : K]^{-1} S_{\Gamma_{V,f},K}(f)`. For $`\nu` of mass one,
+$`W` complete and $`y` on $`G_f`, left $`\Gamma_{V,f}`-invariant with open stabiliser,
+$`I_{\Gamma_{V,f},K}(y) = [K_0 : K] \int_{\Gamma_V \backslash G} y(g_f)`.
 
 ## Main definitions and results
 
-* `TauCeti.FramedHermitianSpace.integral_cutoffMeasure_eq_doubleCosetClassSum`: the integral over
-  `Γ_V \ G` as a class sum.
-* `TauCeti.FramedHermitianSpace.classIntegral_eq_relIndex_smul_integral`: the class integral as an
-  integral over `Γ_V \ G`.
-* `TauCeti.standardGenusMass E n`: the mass `S_{Γ_{I_n,f},K₀}(1)` of the standard genus.
-* `TauCeti.standardGenusMass_pos`: `0 < mass(n)`.
+* {forward}`TauCeti.FramedHermitianSpace.integral_cutoffMeasure_eq_doubleCosetClassSum`: the
+  integral over $`\Gamma_V \backslash G` as a class sum.
+* {forward}`TauCeti.FramedHermitianSpace.classIntegral_eq_relIndex_smul_integral`: the class
+  integral as an integral over $`\Gamma_V \backslash G`.
+* {forward}`TauCeti.standardGenusMass` of $`E` and $`n`: the mass $`S_{\Gamma_{I_n,f},K_0}(1)` of
+  the standard genus.
+* {forward}`TauCeti.standardGenusMass_pos`: $`0 < \operatorname{mass}(n)`.
 
 ## Attribution
 
-The statements and the proof follow `New.Space.integral_quotMeasure_integral` and
-`New.Space.integral_quotMeasure_eq_classSum`, `New.Space.classIntegral_eq_integral` of
-grh-lean (commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC),
+The statements and the proof follow the source's lemma integrating against the quotient measure and
+its lemma writing the quotient-measure integral as a class sum, its lemma writing the class integral
+as an integral of grh-lean (commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC),
 https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/DefiniteClassSums.lean
-and `standardGenusMass` follows `New.mass` of
+and {forward (full := TauCeti.standardGenusMass)}`standardGenusMass` follows [New.mass][Defs-557] of
 https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Unitary/Defs.lean
-and `standardGenusMass_pos` follows `New.mass_pos` of `grh/src/Lib/SiegelWeil/Mass.lean` there.
+and {forward (full := TauCeti.standardGenusMass_pos)}`standardGenusMass_pos` follows the source's
+positivity lemma for the mass of [grh/src/Lib/SiegelWeil/Mass.lean][Mass] there.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Mass]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Mass.lean
+[Defs-557]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Unitary/Defs.lean#L557
 -/
 
 public section
@@ -61,9 +73,10 @@ variable {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
 
 variable {W : Type*} [NormedAddCommGroup W]
 
-/-- **Counting the rational points moving `g` into `G_∞ × u K`.** For `F` left
-`Γ_V`-invariant, the sum over `γ ∈ Γ_V` of `F (γ g)` restricted to the `γ g` with finite part in
-`u K` is the number of `k ∈ Γ_{V,f}` with `u⁻¹ k g_f ∈ K`, times `F g`. -/
+/-- *Counting the rational points moving {lean}`g` into $`G_{\infty} \times u K`.* For {lean}`F`
+left $`\Gamma_V`-invariant, the sum over $`\gamma \in \Gamma_V` of $`F(\gamma g)` restricted to the
+$`\gamma g` with finite part in $`u K` is the number of $`k \in \Gamma_{V,f}` with
+$`u^{-1} k g_f \in K`, times {lean}`F g`. -/
 private theorem tsum_indicator_rationalPoints_mul {F : adelicUnitaryGroup E s → W}
     (hF : ∀ γ ∈ V.rationalPoints, ∀ g, F (γ * g) = F g)
     (K : Subgroup (finiteAdelicUnitaryGroup E ι)) (u : finiteAdelicUnitaryGroup E ι)
@@ -85,10 +98,11 @@ private theorem tsum_indicator_rationalPoints_mul {F : adelicUnitaryGroup E s �
 variable [NormedSpace ℝ W]
 
 open Classical in
-/-- **Each class picks out its own points.** Let `(Γ_{V,f}, K)` have finite type and `F` be left
-`Γ_V`-invariant. For the representative `u` of a class `q`, the unfolded sum of the restriction of
-`F` to the `g` with `g_f ∈ u K`, divided by `#(Γ_{V,f} ∩ u K u⁻¹)`, is `F g` if `g_f` lies in `q`
-and `0` otherwise. -/
+/-- *Each class picks out its own points.* Let $`(\Gamma_{V,f}, K)` have finite type and {lean}`F`
+be left $`\Gamma_V`-invariant. For the representative $`u` of a class {lean}`q`, the unfolded sum of
+the restriction of {lean}`F` to the {lean}`g` with $`g_f \in u K`, divided by
+$`\#(\Gamma_{V,f} \cap u K u^{-1})`, is {lean}`F g` if $`g_f` lies in {lean}`q` and $`0` otherwise.
+-/
 private theorem inv_natCard_smul_tsum_indicator_eq_ite {F : adelicUnitaryGroup E s → W}
     (hF : ∀ γ ∈ V.rationalPoints, ∀ g, F (γ * g) = F g)
     {K : Subgroup (finiteAdelicUnitaryGroup E ι)} (hK : HasFiniteType V.finiteRationalPoints K)
@@ -104,11 +118,12 @@ private theorem inv_natCard_smul_tsum_indicator_eq_ite {F : adelicUnitaryGroup E
   · rw [inv_mul_cancel₀ (Nat.cast_ne_zero.2 Nat.card_pos.ne'), one_smul]
   · rw [Nat.cast_zero, mul_zero, zero_smul]
 
-/-- **Integrals over a definite quotient as class sums.** Let `V` have signs `(1, …, 1)`, let `ν`
-be a Haar measure on `G_∞`, and integrate over `Γ_V \ G` against `Γ_V.cutoffMeasure (ν × vol)`.
-Let `F` be continuous and left `Γ_V`-invariant on `G`, let `f g = ∫_{G_∞} F (z, g) dν(z)`, and
-let the level `K` fix `f` under right translation. Then
-`∫_{Γ_V \ G} F = [K₀ : K]⁻¹ S_{Γ_{V,f},K}(f)`. -/
+/-- *Integrals over a definite quotient as class sums.* Let {lean}`V` have signs $`(1, \ldots, 1)`,
+let {lean}`ν` be a Haar measure on $`G_{\infty}`, and integrate over $`\Gamma_V \backslash G`
+against $`\operatorname{cutoffMeasure}_{\Gamma_V}(\nu \times \operatorname{vol})`. Let {lean}`F` be
+continuous and left $`\Gamma_V`-invariant on $`G`, let
+$`f(g) = \int_{G_{\infty}} F(z, g) \, d\nu(z)`, and let the level {lean}`K` fix {lean}`f` under
+right translation. Then $`\int_{\Gamma_V \backslash G} F = [K_0 : K]^{-1} S_{\Gamma_{V,f},K}(f)`. -/
 theorem integral_cutoffMeasure_eq_doubleCosetClassSum [Module ℚ W]
     (V : FramedHermitianSpace E (1 : ι → ℤˣ))
     (ν : Measure (infiniteAdelicUnitaryGroup E (1 : ι → ℤˣ))) [ν.IsHaarMeasure]
@@ -157,10 +172,11 @@ theorem integral_cutoffMeasure_eq_doubleCosetClassSum [Module ℚ W]
         rw [smul_comm]
         exact congrArg _ (inv_natCast_smul_eq ℝ ℚ _ _)
 
-/-- **The class integral as an integral over the definite quotient.** Let `V` have signs
-`(1, …, 1)`, let `ν` be a Haar probability measure on `G_∞`, and let `y` on `G_f`, with values in a
-complete normed space `W`, be left `Γ_{V,f}`-invariant with open right stabiliser. Then for every
-level `K`, `I_{Γ_{V,f},K}(y) = [K₀ : K] ∫_{Γ_V \ G} y(g_f)`. -/
+/-- *The class integral as an integral over the definite quotient.* Let {lean}`V` have signs
+$`(1, \ldots, 1)`, let {lean}`ν` be a Haar probability measure on $`G_{\infty}`, and let {lean}`y`
+on $`G_f`, with values in a complete normed space {lean}`W`, be left $`\Gamma_{V,f}`-invariant with
+open right stabiliser. Then for every level {lean}`K`,
+$`I_{\Gamma_{V,f},K}(y) = [K_0 : K] \int_{\Gamma_V \backslash G} y(g_f)`. -/
 theorem classIntegral_eq_relIndex_smul_integral [Module ℚ W] [CompleteSpace W]
     (V : FramedHermitianSpace E (1 : ι → ℤˣ))
     (ν : Measure (infiniteAdelicUnitaryGroup E (1 : ι → ℤˣ))) [ν.IsHaarMeasure]
@@ -199,23 +215,24 @@ theorem classIntegral_eq_relIndex_smul_integral [Module ℚ W] [CompleteSpace W]
 end FramedHermitianSpace
 
 variable (E) in
-/-- **The mass of the standard genus** `mass(n) = S_{Γ_{I_n,f},K₀}(1)`: the sum of
-`1 / #(Γ ∩ g K₀ g⁻¹)` over the classes `Γ g K₀` in `G_f`, where `Γ` is the image in `G_f` of the
-rational unitary group of the standard space `I_n` and `K₀ = G_f ∩ GL_n(Ô)`. Mathematically, the
-classes are the lattices in the genus of `𝓞_E^n` and `Γ ∩ g K₀ g⁻¹` is the automorphism group of
-the lattice of `g`; this file does not prove these facts. -/
+/-- *The mass of the standard genus* $`\operatorname{mass}(n) = S_{\Gamma_{I_n,f},K_0}(1)`: the sum
+of $`1 / \#(\Gamma \cap g K_0 g^{-1})` over the classes $`\Gamma g K_0` in $`G_f`, where $`\Gamma`
+is the image in $`G_f` of the rational unitary group of the standard space $`I_n` and
+$`K_0 = G_f \cap \operatorname{GL}_n(\hat{O})`. Mathematically, the classes are the lattices in the
+genus of $`\mathcal{O}_E^n` and $`\Gamma \cap g K_0 g^{-1}` is the automorphism group of the lattice
+of $`g`; this file does not prove these facts. -/
 def standardGenusMass (n : ℕ) : ℚ :=
   doubleCosetClassSum (FramedHermitianSpace.standard E (Fin n)).finiteRationalPoints
     (integralAdelicUnitaryGroup E (Fin n)) fun _ ↦ (1 : ℚ)
 
-/-- Unfolds `standardGenusMass` as a class sum. -/
+/-- Unfolds {name}`standardGenusMass` as a class sum. -/
 theorem standardGenusMass_def (n : ℕ) :
     standardGenusMass E n =
       doubleCosetClassSum (FramedHermitianSpace.standard E (Fin n)).finiteRationalPoints
         (integralAdelicUnitaryGroup E (Fin n)) fun _ ↦ (1 : ℚ) :=
   (rfl)
 
-/-- The mass of the standard genus is the mass of the orbits of `K₀` on `G_f ⧸ Γ`. -/
+/-- The mass of the standard genus is the mass of the orbits of $`K_0` on $`G_f / \Gamma`. -/
 theorem standardGenusMass_eq_orbitMass (n : ℕ) :
     standardGenusMass E n = orbitMass (integralAdelicUnitaryGroup E (Fin n))
       (finiteAdelicUnitaryGroup E (Fin n) ⧸
@@ -223,7 +240,7 @@ theorem standardGenusMass_eq_orbitMass (n : ℕ) :
   doubleCosetClassSum_one
 
 variable (E) in
-/-- **The mass of the standard genus is positive.** -/
+/-- *The mass of the standard genus is positive.* -/
 theorem standardGenusMass_pos (n : ℕ) : 0 < standardGenusMass E n := by
   rw [standardGenusMass_eq_orbitMass]
   exact ((isUnitaryLevel_integralAdelicUnitaryGroup E (Fin n)).hasFiniteType_finiteRationalPoints

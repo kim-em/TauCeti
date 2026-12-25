@@ -9,32 +9,42 @@ public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.BesselFuncti
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.RootSum
 public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Basic
 public import TauCeti.NumberTheory.NumberField.CMType.AddChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite and archimedean Bessel characters
 
-Let `γ` be a rational matrix, `u ∈ besselS` a finite adelic Bessel element with the same
-simple-root sum, and let `k ∈ besselS` have the same reduction as `h⁻¹ u h` at level `M`, for a
-conjugating element `h ∈ besselS`. At each embedding `φ` of a CM type,
-rescale `γ` by the level dilation with parameter `φ(Mδ)/(2πi)` (`RingHom.levelScale`), where `δ⁻¹`
-lies in the inverse different. The product of the phases `ψ(σ)` of the simple-root sums of these
-rescaled matrices is `ψ_f(σ(k)/(Mδ))`, the conjugate of `ψ_f(-σ(k)/(Mδ))`
-(`TauCeti.prod_besselAddChar_eq_finiteAdeleAddChar_of_conj_congruent`). Because of the inverse
-different, the finite character takes the same value at `u` and at `k` (all three of `u`, `k`, `h`
-in `besselS`)
-(`TauCeti.finiteAdeleAddChar_besselSimpleRootSum_eq_of_conj_congruent`).
+Let $`\gamma` be a rational matrix, $`u` in {name}`TauCeti.besselS` a finite adelic Bessel element
+with the same simple-root sum, and let $`k` in {name}`TauCeti.besselS` have the same reduction as
+$`h^{-1} u h` at level $`M`, for a conjugating element $`h` in {name}`TauCeti.besselS`. At each
+embedding $`\varphi` of a CM type, rescale $`\gamma` by the level dilation with parameter
+$`\varphi(M\delta)/(2\pi i)` ({forward}`RingHom.levelScale`), where $`\delta^{-1}` lies in the
+inverse different. The product of the phases $`\psi(\sigma)` of the simple-root sums of these
+rescaled matrices is $`\psi_f(\sigma(k)/(M\delta))`, the conjugate of
+$`\psi_f(-\sigma(k)/(M\delta))`
+({forward}`TauCeti.prod_besselAddChar_eq_finiteAdeleAddChar_of_conj_congruent`). Because of the
+inverse different, the finite character takes the same value at $`u` and at $`k` (all three of $`u`,
+$`k`, $`h` in {name}`TauCeti.besselS`)
+({forward}`TauCeti.finiteAdeleAddChar_besselSimpleRootSum_eq_of_conj_congruent`).
 
 ## References
 
-* The main theorem follows `New.Filling.prod_wave_eq_star_unipotentChar`, through
-  `New.Filling.prod_wave_simpleRootSum_ratToInf` and
-  `New.Filling.unipotentChar_eq_of_mem_principalLevel`, in grh-lean
-  (https://github.com/lsernau/grh-lean, at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), in the file
-  `grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean`. The generalisation from `besselU`
-  to `besselS` is Tau Ceti's.
+* The main theorem follows the source's main theorem, equating the product of waves with the
+  conjugate of the unipotent character, through the source's lemma on the product of waves at the
+  simple-root sum of the rational-to-infinite image and the source's lemma that the unipotent
+  character agrees on elements congruent at the principal level, in grh-lean
+  (https://github.com/lsernau/grh-lean, at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), in the file
+  [grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean][BesselLevelStructure]. The
+  generalisation from {name}`TauCeti.besselU` to {name}`TauCeti.besselS` is Tau Ceti's.
 * Adapted from [Tau Ceti PR #51784](https://github.com/TauCetiProject/TauCeti/pull/51784)
   by sqrt-of-2.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[BesselLevelStructure]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean
 -/
 
 public section
@@ -44,7 +54,8 @@ open scoped ComplexConjugate NumberField.AdeleRing nonZeroDivisors
 
 namespace RingHom
 
-/-- The unit `φ(x)/(2πi)` of `ℂ`, the parameter of the archimedean level dilation at `φ`. -/
+/-- The unit $`\varphi(x)/(2\pi i)` of $`\mathbb{C}`, the parameter of the archimedean level
+dilation at {lean}`φ`. -/
 noncomputable def levelScale {E : Type*} [Semiring E] (φ : E →+* ℂ) (x : Eˣ) : ℂˣ :=
   Units.map (φ : E →* ℂ) x / Units.mk0 (2 * Real.pi * I) two_pi_I_ne_zero
 
@@ -62,9 +73,10 @@ open GlobalNumberFields
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ϱ : ℕ} {κ : Type*} [Fintype κ]
   [DecidableEq κ]
 
-/-- The finite Bessel character `ψ_f(c σ / g)`, with finite adelic shift `c` in the adelic ideal
-of the inverse different and level `g`, takes the same value at two Bessel elements
-`u, k ∈ besselS` such that `k` agrees with `h⁻¹ u h` modulo `g` for some `h ∈ besselS`. -/
+/-- The finite Bessel character $`\psi_f(c \sigma / g)`, with finite adelic shift {lean}`c` in the
+adelic ideal of the inverse different and level {lean}`g`, takes the same value at two Bessel
+elements {lean}`u` and {lean}`k` in {name}`TauCeti.besselS` such that {lean}`k` agrees with
+$`h^{-1} u h` modulo {lean}`g` for some $`h` in {name}`TauCeti.besselS`. -/
 theorem finiteAdeleAddChar_besselSimpleRootSum_eq_of_conj_congruent
     {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) 𝔸ᶠ[E]} {g : 𝔸ᶠ[E]ˣ}
     {u k h : unitaryGroupOf (splitGram ϱ T)} (hu : u ∈ besselS ϱ T) (hk : k ∈ besselS ϱ T)
@@ -80,15 +92,16 @@ theorem finiteAdeleAddChar_besselSimpleRootSum_eq_of_conj_congruent
     (inv_mul_sub_besselSimpleRootSum_mem_of_conj_congruent hu hk hh hcong)
   rwa [mul_sub, mul_sub, AddChar.map_sub_eq_div, div_eq_one] at hz
 
-/-- **The Bessel character on a rational term.** Let `δ⁻¹` lie in the inverse different and let
-`M` be the level. For each `φ ∈ Φ`, conjugate the image of `γ` under `φ` by the level dilation
-with parameter `φ(Mδ)/(2πi)`. The product over `Φ` of `ψ(σ)`, for `σ` the simple-root sums of
-these matrices, is `ψ_f(σ(k)/(Mδ))`. Here `u ∈ besselS` has the simple-root sum of `γ`, and
-`k ∈ besselS` agrees with `h⁻¹ u h`, for some `h ∈ besselS`, modulo the principal congruence
-subgroup of level `M`. For `u` the
-finite adelic image of `γ`, `hσ` follows from `TauCeti.besselSimpleRootSum_eq_of_coe_eq_map`; if
-moreover `γ ∈ besselS ϱ T`, then `hu` follows from
-`TauCeti.mem_partialUnitriangularSubgroup_of_coe_eq_map`. -/
+/-- *The Bessel character on a rational term.* Let $`\delta^{-1}` lie in the inverse different and
+let {lean}`M` be the level. For each $`\varphi \in \Phi`, conjugate the image of {lean}`γ` under
+$`\varphi` by the level dilation with parameter $`\varphi(M\delta)/(2\pi i)`. The product over
+{lean}`Φ` of $`\psi(\sigma)`, for $`\sigma` the simple-root sums of these matrices, is
+$`\psi_f(\sigma(k)/(M\delta))`. Here $`u` in {name}`TauCeti.besselS` has the simple-root sum of
+{lean}`γ`, and $`k` in {name}`TauCeti.besselS` agrees with $`h^{-1} u h`, for some $`h` in
+{name}`TauCeti.besselS`, modulo the principal congruence subgroup of level {lean}`M`. For {lean}`u`
+the finite adelic image of {lean}`γ`, {lean}`hσ` follows from
+{name}`TauCeti.besselSimpleRootSum_eq_of_coe_eq_map`; if moreover {lean}`γ ∈ besselS ϱ T`, then
+{lean}`hu` follows from {name}`TauCeti.mem_partialUnitriangularSubgroup_of_coe_eq_map`. -/
 theorem prod_besselAddChar_eq_finiteAdeleAddChar_of_conj_congruent
     (Φ : CMType E) (M δ : Eˣ)
     (hδ : (↑δ⁻¹ : E) ∈ FractionalIdeal.dual ℤ ℚ (1 : FractionalIdeal (𝓞 E)⁰ E))

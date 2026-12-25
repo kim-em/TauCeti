@@ -19,28 +19,30 @@ set_option doc.verso true
 
 Let $`x = (\beta_Y, Q, B)` be a polarized period map for $`g \in \operatorname{GL}_n(\mathbb{A}_f)`
 and PEL data $`D` ({name}`TauCeti.PolarizedPeriodMap`), with Riemann form $`E_B`, lattices
-$`\Lambda_S` over subgroups `S ⊆ T_n = (𝔸_f/Ô)ⁿ`, the subgroups $`\Lambda \subseteq T` of $`D`, and
-`β₁ = #T β - ⌊#T / 2⌋` acting on $`V` as `b = x.scalarAction β₁`. Let $`(B, \chi_D)` be the
-Appell–Humbert datum of $`x` for the period lattice $`\Lambda_0`
+$`\Lambda_S` over subgroups $`S \subseteq T_n = (\mathbb{A}_f/\hat{O})^n`, the subgroups
+$`\Lambda \subseteq T` of $`D`, and $`\beta_1 = \#T \beta - \lfloor \#T / 2 \rfloor` acting on $`V`
+as $`b`, the {name}`TauCeti.PolarizedPeriodMap.scalarAction` of $`x` by $`\beta_1`. Let
+$`(B, \chi_D)` be the Appell–Humbert datum of $`x` for the period lattice $`\Lambda_0`
 ({name}`TauCeti.PolarizedPeriodMap.appellHumbertData`), with twisted translations $`T_u` and
-normalised translations `N_u = exp (πi E_B (u, b u))⁻¹ T_u`.
+normalised translations $`N_u = \exp(\pi i E_B(u, b u))^{-1} T_u`.
 
 For $`t \in T_n` let $`a_t = Q y_t` ({forward}`TauCeti.PolarizedPeriodMap.liftPoint`) for a chosen
-$`y_t \in E^n` with class $`[y_t]_g = t`. Two period points `Q y`, `Q z` differ by a vector of
+$`y_t \in E^n` with class $`[y_t]_g = t`. Two period points $`Q y`, $`Q z` differ by a vector of
 $`\Lambda_0` exactly when $`[y]_g = [z]_g`, so $`Q y - a_t \in \Lambda_0` whenever $`[y]_g = t`, and
 $`t \mapsto a_t` is additive modulo $`\Lambda_0`. The dual of $`\Lambda_0` for $`E_B` is
 $`\Lambda_T`, so $`E_B (a, l)` is an integer for $`a \in \Lambda_T` and $`l \in \Lambda_0`, and
-`exp (2πi E_B (a, w))` for $`w \in \Lambda_T` only depends on $`a` modulo $`\Lambda_0`
+$`\exp(2\pi i E_B(a, w))` for $`w \in \Lambda_T` only depends on $`a` modulo $`\Lambda_0`
 ({name}`ContinuousLinearMap.circleExp_riemannForm_eq_of_sub_mem`).
 
-*The character $`c_u`.* For $`u \in \Lambda_T`, `t ↦ c_u (t) = exp (2πi E_B (a_t, b u))` is a
-character of $`T` ({forward}`TauCeti.PolarizedPeriodMap.bicharacter`), since $`b u \in \Lambda_T`.
-Writing `b u = β (#T u) - ⌊#T / 2⌋ u` with `β (#T u) ∈ Λ_0` shows
-`E_B (a, b u) ≡ -⌊#T / 2⌋ E_B (a, u)` modulo $`\mathbb{Z}` for $`a \in \Lambda_T`
+*The character $`c_u`.* For $`u \in \Lambda_T`, $`t \mapsto c_u(t) = \exp(2\pi i E_B(a_t, b u))` is
+a character of $`T` ({forward}`TauCeti.PolarizedPeriodMap.bicharacter`), since $`b u \in \Lambda_T`.
+Writing $`b u = \beta(\#T u) - \lfloor \#T / 2 \rfloor u` with $`\beta(\#T u) \in \Lambda_0` shows
+$`E_B(a, b u) \equiv -\lfloor \#T / 2 \rfloor E_B(a, u)` modulo $`\mathbb{Z}` for $`a \in \Lambda_T`
 ({name}`TauCeti.PolarizedPeriodMap.exists_riemannForm_scalarAction_rescaledBeta_eq`), which gives
 the symmetry $`c_{a_s} (-t) = c_{a_t} (s)`. In $`u`, $`c_u` only depends on $`u` modulo $`\Lambda_0`
-and is multiplicative. The values of $`c_u` are `#T`-th roots of unity, as for every character of
-$`T`, and `exp (πi E_B (u, b u))` is a `2 #T`-th root of unity, as `#T Λ_T ⊆ Λ_0`.
+and is multiplicative. The values of $`c_u` are $`\#T`-th roots of unity, as for every character of
+$`T`, and $`\exp(\pi i E_B(u, b u))` is a $`2 \#T`-th root of unity, as
+$`\#T \Lambda_T \subseteq \Lambda_0`.
 
 *Theta coordinates.* Let $`\vartheta` be a theta function of $`(B, \chi_D)` for $`\Lambda_0`, for
 instance a generator of the line of theta functions for $`\Lambda_{\Lambda}`
@@ -48,7 +50,7 @@ instance a generator of the line of theta functions for $`\Lambda_{\Lambda}`
 theta function for $`\Lambda_0`
 ({name}`TauCeti.AppellHumbertData.thetaSpace_le_thetaSpace_restrict`). The *theta coordinate* at
 $`t \in T` is $`\theta_t = N_{a_t} \vartheta` ({forward}`TauCeti.PolarizedPeriodMap.thetaCoord`). By
-the Heisenberg law `N_u N_v = exp (2πi E_B (v, b u)) N_{u + v}` and the integrality above:
+the Heisenberg law $`N_u N_v = \exp(2\pi i E_B(v, b u)) N_{u + v}` and the integrality above:
 
 * $`\theta_t = N_{Q y} \vartheta` for every $`y \in E^n` representing $`t`, so $`\theta_t` does not
   depend on the choice of $`y_t`, and $`\theta_0 = \vartheta`;
@@ -56,10 +58,10 @@ the Heisenberg law `N_u N_v = exp (2πi E_B (v, b u)) N_{u + v}` and the integra
   is;
 * if $`\vartheta` is a theta function for $`\Lambda_{\Lambda}`, then
   $`\theta_s = \vartheta = \theta_0` for $`s \in \Lambda`;
-* (_theta law_) for $`y \in E^n` with $`[y]_g = s \in T` and `u = Q y`,
+* (_theta law_) for $`y \in E^n` with $`[y]_g = s \in T` and $`u = Q y`,
   $`N_u \theta_t = c_u (t) \theta_{s + t}`, that is
-  `T_u θ_t = exp (πi E_B (u, b u)) c_u (t) θ_{s + t}`. On $`\Lambda_{\Lambda}` the factor
-  `exp (πi E_B (u, b u))` is the multiplier $`\chi_D (u)`;
+  $`T_u \theta_t = \exp(\pi i E_B(u, b u)) c_u(t) \theta_{s + t}`. On $`\Lambda_{\Lambda}` the
+  factor $`\exp(\pi i E_B(u, b u))` is the multiplier $`\chi_D (u)`;
 * if $`\vartheta` is a theta function for $`\Lambda_{\Lambda}`, then
   $`\theta_t (-z) = \varepsilon \theta_{-t} (z)` for a sign $`\varepsilon` that only depends on
   $`x`, as $`\chi_D^2 = 1` and the theta functions for the self-dual lattice $`\Lambda_{\Lambda}`
@@ -80,7 +82,7 @@ the Heisenberg law `N_u N_v = exp (2πi E_B (v, b u)) N_{u + v}` and the integra
 * {forward}`TauCeti.PolarizedPeriodMap.liftPoint_sum_smul_sub_mem_periodLattice`: $`a_t` is
   $`\mathcal{O}_E`-linear modulo $`\Lambda_0`.
 * {forward}`TauCeti.PolarizedPeriodMap.prod_circleExp_riemannForm_liftPoint`: the twist of a product
-  of `exp (2πi E_B (a_{μ_k}, a_k v))` is `exp (2πi E_B (a_t, v))`.
+  of $`\exp(2\pi i E_B(a_{\mu_k}, a_k v))` is $`\exp(2\pi i E_B(a_t, v))`.
 * {forward}`TauCeti.PolarizedPeriodMap.bicharacter_apply_neg`: $`c_{a_s} (-t) = c_{a_t} (s)`.
 * {forward}`TauCeti.PolarizedPeriodMap.bicharacter_congr`,
   {forward}`TauCeti.PolarizedPeriodMap.bicharacter_zero`,
@@ -110,26 +112,28 @@ the Heisenberg law `N_u N_v = exp (2πi E_B (v, b u)) N_{u + v}` and the integra
 
 ## References
 
-* Ported from `src/Lib/Shimura/ThetaModuli/PELThetaTori.lean` of
-  https://github.com/leanprover-community/riemann-hypothesis at commit
+* Ported from
+  [src/Lib/Shimura/ThetaModuli/PELThetaTori.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/Shimura/ThetaModuli/PELThetaTori.lean)
+  of https://github.com/leanprover-community/riemann-hypothesis at commit
   [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0; descended from
-  https://github.com/lsernau/grh-lean): `New.ThetaTori.PeriodMap.bicharacter`,
-  `New.ThetaTori.PeriodMap.bicharacter_neg_eq_swap`, `New.ThetaTori.PeriodMap.thetaCoord`,
-  `New.ThetaTori.PeriodMap.thetaCoord_mem_thetaSpace`, `New.ThetaTori.PeriodMap.thetaCoord_ne_zero`,
-  `New.ThetaTori.PeriodMap.thetaCoord_eq_of_mem_lagrangian`,
-  `New.ThetaTori.PeriodMap.thetaCoord_eq_normalizedShift`,
-  `New.ThetaTori.PeriodMap.thetaShift_thetaCoord`,
-  `New.ThetaTori.PeriodMap.valuation_multiplier_mul_bicharacter_eq_one`,
-  `New.ThetaTori.PeriodMap.exists_thetaCoord_sign_smul`. Here the theta coordinates are attached to
-  any theta function $`\vartheta` for $`\Lambda_0` rather than to a chosen generator of the line for
-  $`\Lambda_{\Lambda}`, and the roots of unity are stated by their orders.
+  https://github.com/lsernau/grh-lean): the source's definition of the bicharacter, the source's
+  lemma that the bicharacter at a negation equals its swap, the source's definition of the theta
+  coordinates, the source's lemma that theta coordinates lie in the theta space, the source's lemma
+  that theta coordinates are nonzero, the source's lemma on theta coordinates at points of the
+  Lagrangian, the source's lemma expressing theta coordinates as normalized shifts, the source's
+  lemma on theta shifts of theta coordinates, the source's lemma that the multiplier times the
+  bicharacter is a root of unity, the source's lemma on the sign of theta coordinates under
+  negation. Here the theta coordinates are attached to any theta function $`\vartheta` for
+  $`\Lambda_0` rather than to a chosen generator of the line for $`\Lambda_{\Lambda}`, and the roots
+  of unity are stated by their orders.
 * {forward}`TauCeti.PolarizedPeriodMap.exists_perm_add_liftPoint_sub_liftPoint_mem` is adapted from
-  the proof of `New.ThetaTori.ThetaTorus.riemann_relation` in
-  [src/Lib/Shimura/ThetaNormality/RiemannRelation.lean][RiemannRelation] of the folder `grh` of
-  https://github.com/lsernau/grh-lean at commit `72fead1` (Apache 2.0, Copyright 2026 Anthropic,
-  PBC).
+  the proof of the source's Riemann relation for theta tori in
+  [src/Lib/Shimura/ThetaNormality/RiemannRelation.lean][RiemannRelation] of the folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead1/grh) of https://github.com/lsernau/grh-lean
+  at commit [72fead1][grh-72fead1] (Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 [riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[grh-72fead1]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
 [RiemannRelation]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/ThetaNormality/RiemannRelation.lean
 -/
 
@@ -154,7 +158,7 @@ $`[y_t]_g = t`. -/
 def liftPoint (t : n → AdeleQuotient (𝓞 E) E) : V :=
   x.periodPoint (Function.surjInv g.torsionClass_surjective t)
 
-/-- $`a_t` is the period point `Q y` of some $`y \in E^n` with $`[y]_g = t`. -/
+/-- $`a_t` is the period point $`Q y` of some $`y \in E^n` with $`[y]_g = t`. -/
 theorem exists_periodPoint_eq_liftPoint (t : n → AdeleQuotient (𝓞 E) E) :
     ∃ y, g.torsionClass y = t ∧ x.periodPoint y = x.liftPoint t :=
   ⟨_, Function.surjInv_eq g.torsionClass_surjective t, rfl⟩
@@ -201,8 +205,9 @@ theorem liftPoint_sum_smul_sub_mem_periodLattice {K : Type*} [Fintype K] (c : K 
 
 variable {x} in
 /-- *The twist of a theta product.* If {lean}`v` is dual to $`\Lambda_0` and
-`Σ_k conj (a_k) μ_k = t`, then `Π_k exp (2πi E_B (a_{μ_k}, a_k v)) = exp (2πi E_B (a_t, v))`, as
-`Σ_k conj (a_k) a_{μ_k}` is congruent to $`a_t` modulo $`\Lambda_0`. -/
+$`\sum_k \operatorname{conj}(a_k) \mu_k = t`, then
+$`\prod_k \exp(2\pi i E_B(a_{\mu_k}, a_k v)) = \exp(2\pi i E_B(a_t, v))`, as
+$`\sum_k \operatorname{conj}(a_k) a_{\mu_k}` is congruent to $`a_t` modulo $`\Lambda_0`. -/
 theorem prod_circleExp_riemannForm_liftPoint {K : Type*} [Fintype K] {a : K → 𝓞 E}
     {μ : K → n → AdeleQuotient (𝓞 E) E} {t : n → AdeleQuotient (𝓞 E) E}
     (ht : ∑ k, IsCMField.ringOfIntegersComplexConj E (a k) • μ k = t)
@@ -246,9 +251,9 @@ theorem exists_perm_add_liftPoint_sub_liftPoint_mem
 
 /-! ### The character $`c_u` of $`T` -/
 
-/-- *The character $`c_u` of $`T`* for $`u \in \Lambda_T`: `c_u (t) = exp (2πi E_B (a_t, β₁ u))`,
-where $`a_t` is the point over $`t`. It is a character since $`\beta_1 u \in \Lambda_T` and
-$`a_{s + t} - a_s - a_t` lies in $`\Lambda_0`. -/
+/-- *The character $`c_u` of $`T`* for $`u \in \Lambda_T`:
+$`c_u(t) = \exp(2\pi i E_B(a_t, \beta_1 u))`, where $`a_t` is the point over $`t`. It is a character
+since $`\beta_1 u \in \Lambda_T` and $`a_{s + t} - a_s - a_t` lies in $`\Lambda_0`. -/
 def bicharacter (u : x.latticeOver D.dualTorsion) : AddChar D.dualTorsion Circle where
   toFun t := Circle.exp (2 * π *
     x.form.riemannForm (x.liftPoint t) (x.scalarAction (algebraMap (𝓞 E) E D.rescaledBeta) u))
@@ -293,13 +298,13 @@ theorem bicharacter_apply_neg (s t : D.dualTorsion) :
   push_cast
   ring
 
-/-- The values of $`c_u` are `#T`-th roots of unity, as for every character of $`T`. -/
+/-- The values of $`c_u` are $`\#T`-th roots of unity, as for every character of $`T`. -/
 theorem bicharacter_apply_pow_natCard_eq_one (u : x.latticeOver D.dualTorsion)
     (t : D.dualTorsion) : x.bicharacter u t ^ Nat.card D.dualTorsion = 1 :=
   (x.bicharacter u).pow_natCard_eq_one t
 
-/-- For $`u \in \Lambda_T`, `exp (πi E_B (u, β₁ u))` is a `2 #T`-th root of unity, as `#T u ∈ Λ_0`
-and $`\beta_1 u \in \Lambda_T` is dual to $`\Lambda_0`. -/
+/-- For $`u \in \Lambda_T`, $`\exp(\pi i E_B(u, \beta_1 u))` is a $`2 \#T`-th root of unity, as
+$`\#T u \in \Lambda_0` and $`\beta_1 u \in \Lambda_T` is dual to $`\Lambda_0`. -/
 theorem circleExp_pi_mul_riemannForm_pow_eq_one {u : V} (hu : u ∈ x.latticeOver D.dualTorsion) :
     Circle.exp (π * x.form.riemannForm u (x.scalarAction (algebraMap (𝓞 E) E D.rescaledBeta) u)) ^
       (2 * Nat.card D.dualTorsion) = 1 := by
@@ -357,7 +362,8 @@ theorem thetaCoord_def (ϑ : V → ℂ) (t : D.dualTorsion) :
   -- the definition of `thetaCoord`
   (rfl)
 
-/-- The theta coordinates are linear in {lean}`ϑ`: `θ_t (c ϑ) = c θ_t (ϑ)`. -/
+/-- The theta coordinates are linear in {lean}`ϑ`: $`\theta_t(c \vartheta) = c \theta_t(\vartheta)`.
+-/
 @[simp]
 theorem thetaCoord_smul (c : ℂ) (ϑ : V → ℂ) (t : D.dualTorsion) :
     x.thetaCoord (c • ϑ) t = c • x.thetaCoord ϑ t := by
@@ -408,7 +414,7 @@ theorem thetaCoord_mem_thetaSpace
 
 /-- *Twisted theta coordinates.* For $`S \subseteq \Lambda`, if {lean}`ϑ` is a theta function of
 $`(B, \chi_D)` for $`\Lambda_S`, then $`\theta_t` is a theta function for $`\Lambda_S` twisted by
-`l ↦ exp (2πi E_B (a_t, l))`. -/
+$`l \mapsto \exp(2\pi i E_B(a_t, l))`. -/
 theorem thetaCoord_mem_thetaSpace_add_ofAddChar {S : AddSubgroup (n → AdeleQuotient (𝓞 E) E)}
     (hS : S ≤ D.lagrangian)
     (hϑ : ϑ ∈ (x.appellHumbertData (x.latticeOver S) (x.latticeOver_mono hS)).thetaSpace)
@@ -462,7 +468,7 @@ theorem thetaCoord_eq_self_of_mem_lagrangian
     ⟨_, x.liftPoint_mem_latticeOver.mpr hs⟩
 
 /-- *The theta law for normalised translations.* Let {lean}`ϑ` be a theta function of $`(B, \chi_D)`
-for $`\Lambda_0`, $`y \in E^n` with $`[y]_g = s \in T` and `u = Q y`. Then
+for $`\Lambda_0`, $`y \in E^n` with $`[y]_g = s \in T` and $`u = Q y`. Then
 $`N_u \theta_t = c_u (t) \theta_{s + t}`. -/
 theorem normalizedTranslate_thetaCoord
     (hϑ : ϑ ∈ (x.appellHumbertData x.periodLattice (x.latticeOver_mono bot_le)).thetaSpace)
@@ -481,9 +487,9 @@ theorem normalizedTranslate_thetaCoord
       (by rw [map_add, hy, hz, AddSubgroup.coe_add])]
 
 /-- *The theta law.* Let {lean}`ϑ` be a theta function of $`(B, \chi_D)` for $`\Lambda_0`,
-$`y \in E^n` with $`[y]_g = s \in T` and `u = Q y`. Then the twisted translation by $`u` sends
-$`\theta_t` to `exp (πi E_B (u, β₁ u)) c_u (t) θ_{s + t}`. Both factors are roots of unity
-({name}`TauCeti.PolarizedPeriodMap.circleExp_pi_mul_riemannForm_pow_eq_one`,
+$`y \in E^n` with $`[y]_g = s \in T` and $`u = Q y`. Then the twisted translation by $`u` sends
+$`\theta_t` to $`\exp(\pi i E_B(u, \beta_1 u)) c_u(t) \theta_{s + t}`. Both factors are roots of
+unity ({name}`TauCeti.PolarizedPeriodMap.circleExp_pi_mul_riemannForm_pow_eq_one`,
 {name}`TauCeti.PolarizedPeriodMap.bicharacter_apply_pow_natCard_eq_one`). -/
 theorem twistedTranslate_thetaCoord
     (hϑ : ϑ ∈ (x.appellHumbertData x.periodLattice (x.latticeOver_mono bot_le)).thetaSpace)

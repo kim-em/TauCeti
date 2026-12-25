@@ -8,37 +8,49 @@ module
 public import Mathlib.NumberTheory.NumberField.CMField
 public import TauCeti.NumberTheory.NumberField.UnitaryCongruence
 import TauCeti.NumberTheory.NumberField.CMField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary matrices over a CM field congruent to one modulo a large ideal
 
-Let `E` be a CM field, with complex conjugation `NumberField.IsCMField.complexConj E` as its star
-operation, and `γ` a square matrix over `E` of size `n` with `γᴴ γ = 1`, where `γᴴ` is the
-conjugate transpose. Every complex embedding `φ` of `E` commutes with conjugation, so `φ(γ)` is
-a complex unitary matrix. The results of `TauCeti.NumberTheory.NumberField.UnitaryCongruence`
-then show: if `tr (γ - 1)` lies in an integral ideal `I` of norm `N(I) > (2n)^[E:ℚ]`, or if
-`x⁻¹ γ x ≡ 1` modulo `IÔ` for some `x ∈ GL_n(𝔸_f)`, then `γ = 1`. Consequently the unitary group
-of `E` meets every conjugate `g L g⁻¹`, `g ∈ GL_n(𝔸_f)`, of a subgroup `L` of `GL_n(𝔸_f)` of
-matrices congruent to `1` modulo `IÔ` only in `1`. The ideal `I` may be any integral ideal of
-large norm, for instance a product of distinct primes `w_i` with `∏ N(w_i) > (2n)^[E:ℚ]`.
+Let $`E` be a CM field, with complex conjugation {name}`NumberField.IsCMField.complexConj` of $`E`
+as its star operation, and $`\gamma` a square matrix over $`E` of size $`n` with
+$`\gamma^H \gamma = 1`, where $`\gamma^H` is the conjugate transpose. Every complex embedding
+$`\varphi` of $`E` commutes with conjugation, so $`\varphi(\gamma)` is a complex unitary matrix. The
+results of {module}`TauCeti.NumberTheory.NumberField.UnitaryCongruence` then show: if
+$`tr (\gamma - 1)` lies in an integral ideal $`I` of norm $`N(I) > (2n)^{[E:\mathbb{Q}]}`, or if
+$`x^{-1} \gamma x \equiv 1` modulo $`I\hat{O}` for some $`x \in \operatorname{GL}_n(\mathbb{A}_f)`,
+then $`\gamma = 1`. Consequently the unitary group of $`E` meets every conjugate $`g L g^{-1}`,
+$`g \in \operatorname{GL}_n(\mathbb{A}_f)`, of a subgroup $`L` of
+$`\operatorname{GL}_n(\mathbb{A}_f)` of matrices congruent to $`1` modulo $`I\hat{O}` only in $`1`.
+The ideal $`I` may be any integral ideal of large norm, for instance a product of distinct primes
+$`w_i` with $`\prod N(w_i) > (2n)^{[E:\mathbb{Q}]}`.
 
-The bound `N(I) > (2n)^[E:ℚ]` is sharp: for `E = ℚ(i)`, `n = 1`, `γ = -1` and `I = (2)`, the
-trace `tr (γ - 1) = -2` lies in `I` and `N(I) = 4 = (2 · 1)²`.
+The bound $`N(I) > (2n)^{[E:\mathbb{Q}]}` is sharp: for $`E = \mathbb{Q}(i)`, $`n = 1`,
+$`\gamma = -1` and $`I = (2)`, the trace $`tr (\gamma - 1) = -2` lies in $`I` and
+$`N(I) = 4 = (2 \cdot 1)^2`.
 
 ## Main results
 
-* `NumberField.IsCMField.eq_one_of_trace_sub_one_mem`,
-  `NumberField.IsCMField.eq_one_of_conj_sub_one_mem_completedIdeal`: `γ = 1` when `tr (γ - 1)`
-  lies in `I`, or when `x⁻¹ γ x ≡ 1` modulo `IÔ`.
-* `NumberField.IsCMField.comap_map_conj_eq_bot`: the unitary group of `E` meets every conjugate
-  of a subgroup of `GL_n(𝔸_f)` congruent to `1` modulo `IÔ` trivially.
-* `NumberField.IsCMField.comap_map_conj_eq_bot_of_isMaximal`: the same for subgroups congruent to
-  `1` modulo `wÔ` at finitely many places `w` with `∏ N(w) > (2n)^[E:ℚ]`.
+* {forward}`NumberField.IsCMField.eq_one_of_trace_sub_one_mem`,
+  {forward}`NumberField.IsCMField.eq_one_of_conj_sub_one_mem_completedIdeal`: $`\gamma = 1` when
+  $`tr (\gamma - 1)` lies in $`I`, or when $`x^{-1} \gamma x \equiv 1` modulo $`I\hat{O}`.
+* {forward}`NumberField.IsCMField.comap_map_conj_eq_bot`: the unitary group of $`E` meets every
+  conjugate of a subgroup of $`\operatorname{GL}_n(\mathbb{A}_f)` congruent to $`1` modulo
+  $`I\hat{O}` trivially.
+* {forward}`NumberField.IsCMField.comap_map_conj_eq_bot_of_isMaximal`: the same for subgroups
+  congruent to $`1` modulo $`w\hat{O}` at finitely many places $`w` with
+  $`\prod N(w) > (2n)^{[E:\mathbb{Q}]}`.
 
 ## References
 
-* A version of this result, for subgroups of the finite adelic unitary group, is
-  `New.Variety.classAut_eq_bot` (`Lib/Shimura/HeckeTower/HeckeData`) in the folder `grh` of
+* A version of this result, for subgroups of the finite adelic unitary group, is the theorem
+  New.Variety.classAut\_eq\_bot of that project
+  ([Lib/Shimura/HeckeTower/HeckeData](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/Lib/Shimura/HeckeTower/HeckeData.lean))
+  in the folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
 
@@ -52,19 +64,22 @@ namespace NumberField.IsCMField
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : Type*} [Fintype n]
   [DecidableEq n]
 
-/-- **A unitary matrix congruent to one modulo a large ideal is one.** Over a CM field `E`, let
-`γ` be a square matrix of size `n` with `γᴴ γ = 1`. If `tr (γ - 1)` is an element `t` of an
-integral ideal `I` with `N(I) > (2n)^[E:ℚ]`, then `γ = 1`. -/
+/-- *A unitary matrix congruent to one modulo a large ideal is one.* Over a CM field {lean}`E`, let
+{lean}`γ` be a square matrix of size {lean}`n` with $`\gamma^H \gamma = 1`. If $`tr (\gamma - 1)` is
+an element {lean}`t` of an integral ideal {lean}`I` with $`N(I) > (2n)^{[E:\mathbb{Q}]}`, then
+$`\gamma = 1`. -/
 theorem eq_one_of_trace_sub_one_mem {γ : Matrix n n E} (hγ : γᴴ * γ = 1) {I : Ideal (𝓞 E)}
     (hI : (2 * Fintype.card n) ^ finrank ℚ E < Ideal.absNorm I) {t : 𝓞 E} (ht : t ∈ I)
     (htr : (t : E) = (γ - 1).trace) : γ = 1 :=
   eq_one_of_trace_sub_one_mem_of_archimedean_unitary
     (fun φ ↦ ⟨1, by simpa using map_mem_unitaryGroup hγ φ⟩) hI ht htr
 
-/-- **Adelic form.** Over a CM field `E`, let `γ` be a square matrix of size `n` with
-`γᴴ γ = 1`, and `I` an integral ideal with `N(I) > (2n)^[E:ℚ]`. If `x⁻¹ γ x ≡ 1` modulo `IÔ` for
-some `x ∈ GL_n(𝔸_f)`, that is, every entry of `x⁻¹ γ x - 1` is an element of the completion
-`IÔ` of `I` in the integral finite adeles, then `γ = 1`. -/
+/-- *Adelic form.* Over a CM field {lean}`E`, let {lean}`γ` be a square matrix of size {lean}`n`
+with $`\gamma^H \gamma = 1`, and {lean}`I` an integral ideal with $`N(I) > (2n)^{[E:\mathbb{Q}]}`.
+If $`x^{-1} \gamma x \equiv 1` modulo $`I\hat{O}` for some
+$`x \in \operatorname{GL}_n(\mathbb{A}_f)`, that is, every entry of $`x^{-1} \gamma x - 1` is an
+element of the completion $`I\hat{O}` of {lean}`I` in the integral finite adeles, then
+$`\gamma = 1`. -/
 theorem eq_one_of_conj_sub_one_mem_completedIdeal {γ : Matrix n n E} (hγ : γᴴ * γ = 1)
     {I : Ideal (𝓞 E)} (hI : (2 * Fintype.card n) ^ finrank ℚ E < Ideal.absNorm I)
     (x : GL n 𝔸ᶠ[𝓞 E, E])
@@ -75,10 +90,12 @@ theorem eq_one_of_conj_sub_one_mem_completedIdeal {γ : Matrix n n E} (hγ : γ�
   eq_one_of_conj_sub_one_mem_completedIdeal_of_archimedean_unitary
     (fun φ ↦ ⟨1, by simpa using map_mem_unitaryGroup hγ φ⟩) hI x hx
 
-/-- **Trivial intersections.** Over a CM field `E`, let `I` be an integral ideal with
-`N(I) > (2n)^[E:ℚ]` and `L` a subgroup of `GL_n(𝔸_f)` all of whose elements are congruent to `1`
-modulo `IÔ`. For every `g ∈ GL_n(𝔸_f)`, the unitary group `{γ : γᴴ γ = 1}` of `E`, embedded
-diagonally in `GL_n(𝔸_f)`, meets `g L g⁻¹` only in `1`. -/
+/-- *Trivial intersections.* Over a CM field {lean}`E`, let {lean}`I` be an integral ideal with
+$`N(I) > (2n)^{[E:\mathbb{Q}]}` and {lean}`L` a subgroup of $`\operatorname{GL}_n(\mathbb{A}_f)` all
+of whose elements are congruent to $`1` modulo $`I\hat{O}`. For every
+$`g \in \operatorname{GL}_n(\mathbb{A}_f)`, the unitary group
+{lean}`{γ : Matrix n n E | γᴴ * γ = 1}` of {lean}`E`, embedded diagonally in
+$`\operatorname{GL}_n(\mathbb{A}_f)`, meets $`g L g^{-1}` only in $`1`. -/
 theorem comap_map_conj_eq_bot {I : Ideal (𝓞 E)}
     (hI : (2 * Fintype.card n) ^ finrank ℚ E < Ideal.absNorm I) {L : Subgroup (GL n 𝔸ᶠ[𝓞 E, E])}
     (hL : ∀ k ∈ L, ∀ i j, ∃ c ∈ FiniteAdeleRing.completedIdeal E I,
@@ -97,11 +114,13 @@ theorem comap_map_conj_eq_bot {I : Ideal (𝓞 E)}
   rw [hgk]
   exact hL k hk i j
 
-/-- **Trivial intersections, at finitely many places.** Over a CM field `E`, let `s` be a finite
-set of maximal ideals (finite places) `w` of `𝓞 E` with `∏_{w ∈ s} N(w) > (2n)^[E:ℚ]`, and `L` a
-subgroup of `GL_n(𝔸_f)` all of whose elements are congruent to `1` modulo `wÔ` for every
-`w ∈ s`. For every `g ∈ GL_n(𝔸_f)`, the unitary group `{γ : γᴴ γ = 1}` of `E`, embedded
-diagonally in `GL_n(𝔸_f)`, meets `g L g⁻¹` only in `1`. -/
+/-- *Trivial intersections, at finitely many places.* Over a CM field {lean}`E`, let {lean}`s` be a
+finite set of maximal ideals (finite places) $`w` of {lean}`𝓞 E` with
+$`\prod_{w \in s} N(w) > (2n)^{[E:\mathbb{Q}]}`, and {lean}`L` a subgroup of
+$`\operatorname{GL}_n(\mathbb{A}_f)` all of whose elements are congruent to $`1` modulo $`w\hat{O}`
+for every $`w \in s`. For every $`g \in \operatorname{GL}_n(\mathbb{A}_f)`, the unitary group
+{lean}`{γ : Matrix n n E | γᴴ * γ = 1}` of {lean}`E`, embedded diagonally in
+$`\operatorname{GL}_n(\mathbb{A}_f)`, meets $`g L g^{-1}` only in $`1`. -/
 theorem comap_map_conj_eq_bot_of_isMaximal {s : Finset (Ideal (𝓞 E))}
     (hs : ∀ w ∈ s, w.IsMaximal)
     (hI : (2 * Fintype.card n) ^ finrank ℚ E < ∏ w ∈ s, Ideal.absNorm w)

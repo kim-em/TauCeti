@@ -12,16 +12,20 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Produc
 public import TauCeti.RepresentationTheory.DiscreteSeries.RegularParameter.Basic
 public import TauCeti.RepresentationTheory.Intertwining.Transport
 public import TauCeti.RepresentationTheory.OfGL
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight representations of the infinite unitary group
 
-A weight `(κ, e)` of `U(n)` at the infinite places of a CM field `E` lists, at each infinite
-place `τ`, the number `κ_τ(h)` of columns of height `h` and the power `e_τ` of the determinant.
-Its highest weight at `τ` is `μ_{τ,p} = e_τ + ∑_{p<h<n} κ_τ(h)`. For a CM type `Φ`, the
-representation of weight `(κ, e)` is `z ↦ ρ_{κ,e}(conj z)`: at each infinite place `τ`, the
-component of `z` read through the embedding `Φ_τ`, conjugated entrywise, acts on the rational
-Weyl module of highest weight `μ_τ`.
+A weight $`(\kappa, e)` of $`U(n)` at the infinite places of a CM field $`E` lists, at each infinite
+place $`\tau`, the number $`\kappa_{\tau}(h)` of columns of height $`h` and the power $`e_{\tau}` of
+the determinant. Its highest weight at $`\tau` is
+$`\mu_{\tau,p} = e_{\tau} + \sum_{p<h<n} \kappa_{\tau}(h)`. For a CM type $`\Phi`, the
+representation of weight $`(\kappa, e)` is $`z \mapsto \rho_{\kappa,e}(\operatorname{conj}(z))`: at
+each infinite place $`\tau`, the component of $`z` read through the embedding $`\Phi_{\tau}`,
+conjugated entrywise, acts on the rational Weyl module of highest weight $`\mu_{\tau}`.
 
 A weight can also be given by a Young diagram and a power of the determinant at each infinite place.
 Its representation is stated here on coordinates indexed by bounded semistandard tableaux, the model
@@ -29,29 +33,36 @@ with a rational Gram matrix and integral structure.
 
 ## Main definitions
 
-* `TauCeti.columnEmbeddingWeight n κ e`: the highest weights `μ_{τ,p}` of `(κ, e)`.
-* `TauCeti.CMType.columnWeightRep Φ n κ e`: the representation `z ↦ ρ_{κ,e}(conj z)` of `U(n)^Φ`.
-* `TauCeti.CMType.schurWeightRep Φ n μ e`: the representation `z ↦ ρ_{μ,e}(conj z)` for a weight
-  given by Young diagrams, on the Weyl coordinate space `TauCeti.DualWeylModule.WeylCoord`.
+* {forward}`TauCeti.columnEmbeddingWeight` applied to $`n`, $`κ`, $`e`: the highest weights
+  $`\mu_{\tau,p}` of $`(\kappa, e)`.
+* {forward}`TauCeti.CMType.columnWeightRep` applied to $`Φ`, $`n`, $`κ`, $`e`: the representation
+  $`z \mapsto \rho_{\kappa,e}(\operatorname{conj}(z))` of $`U(n)^{\Phi}`.
+* {forward}`TauCeti.CMType.schurWeightRep` applied to $`Φ`, $`n`, $`μ`, $`e`: the representation
+  $`z \mapsto \rho_{\mu,e}(\operatorname{conj}(z))` for a weight given by Young diagrams, on the
+  Weyl coordinate space {name}`TauCeti.DualWeylModule.WeylCoord`.
 
 ## Main results
 
-* `TauCeti.columnEmbeddingWeight_apply_coe`: the entries of `columnEmbeddingWeight` are those of
-  `columnHighestWeight`.
-* `TauCeti.CMType.columnWeightRep_apply`: `z` acts through `coefficientRep`, by the entrywise
+* {forward}`TauCeti.columnEmbeddingWeight_apply_coe`: the entries of
+  {forward (full := TauCeti.columnEmbeddingWeight)}`columnEmbeddingWeight` are those of
+  {forward_lean (ns := TauCeti.CMType)}`columnHighestWeight`.
+* {forward}`TauCeti.CMType.columnWeightRep_apply`: $`z` acts through
+  {name (full := TauCeti.EmbeddingWeight.coefficientRep)}`coefficientRep`, by the entrywise
   conjugates of its components on the Weyl modules.
-* `TauCeti.CMType.coords_schurWeightRep_apply`: `z` acts on coordinates by the matrix of
-  `TauCeti.DualWeylModule.prodSchurRep` at the entrywise conjugates of its components.
+* {forward}`TauCeti.CMType.coords_schurWeightRep_apply`: $`z` acts on coordinates by the matrix of
+  {name}`TauCeti.DualWeylModule.prodSchurRep` at the entrywise conjugates of its components.
 
 ## Provenance
 
-`TauCeti.CMType.columnWeightRep` follows `New.Space.weightRep` in
-`grh/src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean` of lsernau/grh-lean at revision
-`72fead1` (Apache 2.0, Copyright 2026 Anthropic, PBC). Here it is stated for the standard
-definite space, whose infinite unitary group is `U(n)^Φ`, and through the coefficient
-representation of an embedding weight. `TauCeti.CMType.schurWeightRep` follows the same
-`New.Space.weightRep`, read in the tableau coordinates of `New.weylRep` of
-`grh/src/Lib/GLn/SchurModule/SchurMatrix.lean` at the same revision.
+{forward}`TauCeti.CMType.columnWeightRep` follows the source's New.Space.weightRep in
+[grh/src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean)
+of lsernau/grh-lean at revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)
+(Apache 2.0, Copyright 2026 Anthropic, PBC). Here it is stated for the standard definite space,
+whose infinite unitary group is $`U(n)^{\Phi}`, and through the coefficient representation of an
+embedding weight. {forward}`TauCeti.CMType.schurWeightRep` follows the same the source's
+New.Space.weightRep, read in the tableau coordinates of the source's New.weylRep of
+[grh/src/Lib/GLn/SchurModule/SchurMatrix.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/GLn/SchurModule/SchurMatrix.lean)
+at the same revision.
 -/
 
 public noncomputable section
@@ -62,15 +73,16 @@ namespace TauCeti
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
-/-- The highest weights `μ_{τ,p} = e_τ + ∑_{p<h<n} κ_τ(h)` of the weight `(κ, e)`, with `κ_τ(h)`
-columns of height `h` and the `e_τ`-th power of the determinant at each infinite place `τ`. -/
+/-- The highest weights $`\mu_{\tau,p} = e_{\tau} + \sum_{p<h<n} \kappa_{\tau}(h)` of the weight
+$`(\kappa, e)`, with $`\kappa_{\tau}(h)` columns of height $`h` and the $`e_{\tau}`-th power of the
+determinant at each infinite place $`\tau`. -/
 def columnEmbeddingWeight (n : ℕ) (κ : InfinitePlace E → ℕ → ℕ) (e : InfinitePlace E → ℤ) :
     EmbeddingWeight (InfinitePlace E) n :=
   EmbeddingWeight.ofAntitone (fun τ p ↦ columnHighestWeight n (κ τ) (e τ) p) fun τ ↦
     (columnHighestWeight_antitone n (κ τ) (e τ)).comp_monotone Fin.val_strictMono.monotone
 
 omit [NumberField E] [IsCMField E] in
-/-- The entries of `columnEmbeddingWeight` are those of `columnHighestWeight`. -/
+/-- The entries of {name}`columnEmbeddingWeight` are those of {name}`columnHighestWeight`. -/
 @[simp]
 theorem columnEmbeddingWeight_apply_coe (n : ℕ) (κ : InfinitePlace E → ℕ → ℕ)
     (e : InfinitePlace E → ℤ) (τ : InfinitePlace E) (p : Fin n) :
@@ -79,10 +91,10 @@ theorem columnEmbeddingWeight_apply_coe (n : ℕ) (κ : InfinitePlace E → ℕ 
 
 namespace CMType
 
-/-- The representation `ρ(z) = ρ_{κ,e}(conj z)` of `U(n)^Φ` of weight `(κ, e)`: at each
-infinite place `τ`, the component of `z` read through the embedding `Φ_τ` of the CM type,
-conjugated entrywise, acts on the rational Weyl module of highest weight
-`columnEmbeddingWeight n κ e τ`. -/
+/-- The representation $`\rho(z) = \rho_{\kappa,e}(\operatorname{conj}(z))` of $`U(n)^{\Phi}` of
+weight $`(\kappa, e)`: at each infinite place $`\tau`, the component of $`z` read through the
+embedding $`\Phi_{\tau}` of the CM type, conjugated entrywise, acts on the rational Weyl module of
+highest weight {lean}`fun τ ↦ columnEmbeddingWeight n κ e τ` at $`\tau`. -/
 def columnWeightRep (Φ : CMType E) (n : ℕ) (κ : InfinitePlace E → ℕ → ℕ)
     (e : InfinitePlace E → ℤ) :
     Representation ℂ (infiniteAdelicUnitaryGroup E (1 : Fin n → ℤˣ))
@@ -91,9 +103,10 @@ def columnWeightRep (Φ : CMType E) (n : ℕ) (κ : InfinitePlace E → ℕ → 
     (GeneralLinearGroup.map (starRingEnd ℂ)).comp ((unitaryGroupOf _).subtype.comp
       (Φ.unitaryAt τ (1 : Fin n → ℤˣ)))
 
-/-- `z` acts in `columnWeightRep` through `coefficientRep` on the Weyl modules: at each `τ`, the
-entrywise conjugate of the component of `z` read through `Φ_τ` acts on the Weyl module of highest
-weight `columnEmbeddingWeight n κ e τ`. -/
+/-- {lean}`z` acts in {name}`columnWeightRep` through
+{name (full := TauCeti.EmbeddingWeight.coefficientRep)}`coefficientRep` on the Weyl modules: at each
+$`\tau`, the entrywise conjugate of the component of {lean}`z` read through $`\Phi_{\tau}` acts on
+the Weyl module of highest weight {lean}`fun τ ↦ columnEmbeddingWeight n κ e τ` at $`\tau`. -/
 @[simp]
 theorem columnWeightRep_apply (Φ : CMType E) (n : ℕ) (κ : InfinitePlace E → ℕ → ℕ)
     (e : InfinitePlace E → ℤ) (z : infiniteAdelicUnitaryGroup E (1 : Fin n → ℤˣ)) :
@@ -105,11 +118,11 @@ theorem columnWeightRep_apply (Φ : CMType E) (n : ℕ) (κ : InfinitePlace E �
 
 variable [DecidableEq (InfinitePlace E)]
 
-/-- The representation `ρ(z) = ρ_{μ,e}(conj z)` of `U(n)^Φ` of the weight with the Young diagram
-`μ τ` and the `e τ`-th power of the determinant at the infinite place `τ`, on the coordinate space
-`TauCeti.DualWeylModule.WeylCoord`: at each `τ`, the component of `z` read through the embedding
-`Φ_τ` of the CM type, conjugated entrywise, acts on the coordinates through
-`TauCeti.DualWeylModule.prodSchurRep`. -/
+/-- The representation $`\rho(z) = \rho_{\mu,e}(\operatorname{conj}(z))` of $`U(n)^{\Phi}` of the
+weight with the Young diagram $`\mu \tau` and the $`e \tau`-th power of the determinant at the
+infinite place $`\tau`, on the coordinate space {name}`TauCeti.DualWeylModule.WeylCoord`: at each
+$`\tau`, the component of $`z` read through the embedding $`\Phi_{\tau}` of the CM type, conjugated
+entrywise, acts on the coordinates through {name}`TauCeti.DualWeylModule.prodSchurRep`. -/
 def schurWeightRep (Φ : CMType E) (n : ℕ) (μ : InfinitePlace E → YoungDiagram)
     (e : InfinitePlace E → ℤ) [∀ τ, DecidableEq (BoundedSSYT n (μ τ))] :
     Representation ℂ (infiniteAdelicUnitaryGroup E (1 : Fin n → ℤˣ))
@@ -119,9 +132,9 @@ def schurWeightRep (Φ : CMType E) (n : ℕ) (μ : InfinitePlace E → YoungDiag
       ((unitaryGroupOf _).subtype.comp (Φ.unitaryAt τ (1 : Fin n → ℤˣ)))).transport
     (DualWeylModule.WeylCoord.toCoords _ μ).symm
 
-/-- `z` acts in `schurWeightRep` on coordinates by the matrix of
-`TauCeti.DualWeylModule.prodSchurRep` at the entrywise conjugates of its components, read through
-the embeddings of the CM type. -/
+/-- {lean}`z` acts in {name}`schurWeightRep` on coordinates by the matrix of
+{name}`TauCeti.DualWeylModule.prodSchurRep` at the entrywise conjugates of its components, read
+through the embeddings of the CM type. -/
 @[simp]
 theorem coords_schurWeightRep_apply (Φ : CMType E) (n : ℕ) (μ : InfinitePlace E → YoungDiagram)
     (e : InfinitePlace E → ℤ) [∀ τ, DecidableEq (BoundedSSYT n (μ τ))]

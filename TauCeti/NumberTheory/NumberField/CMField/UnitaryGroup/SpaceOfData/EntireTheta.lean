@@ -8,47 +8,68 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.RealTheta
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ThetaDictionary
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.FinImageApprox
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The theta dictionary on the standard space of data
 
-Let `E` be a CM field with a CM type `Φ` and Weil data `W`, and let `V` be the standard hermitian
-space `FramedHermitianSpace.standard E n` of rank `#n` with all signs `+1` and trivial adelic
-frame. For any continuous linear form `θ : W.spaceOfData 1 →L[ℂ] ℂ` invariant under the rational
-vectors `Λ_V = Eⁿ` (`TauCeti.ReproducingModel.IsLatticeInvariant`), the entire theta function
-`Θ_f = W.entireTheta θ f` translates rational finite shifts on `W.spaceOfData 1` into twisted
-translations of `W.thetaDatum n`:
+Let $`E` be a CM field with a CM type $`\Phi` and Weil data $`W`, and let $`V` be the standard
+hermitian space {name}`TauCeti.FramedHermitianSpace.standard` applied to $`E` and $`n` of rank
+$`\#n` with all signs $`+1` and trivial adelic frame. For any continuous linear form $`\theta`, a
+continuous $`\mathbb{C}`-linear map from {name}`TauCeti.WeilData.spaceOfData` of $`W` at $`1` to
+$`\mathbb{C}` invariant under the rational vectors $`\Lambda_V = E^n`
+({name}`TauCeti.ReproducingModel.IsLatticeInvariant`), the entire theta function $`\Theta_f`, given
+by {forward}`TauCeti.WeilData.entireTheta` applied to $`W`, $`\theta` and $`f` translates rational
+finite shifts on {name}`TauCeti.WeilData.spaceOfData` of $`W` at $`1` into twisted translations of
+$`\operatorname{thetaDatum}(W, n)`:
 
-* `TauCeti.WeilData.entireTheta_dataHeisenbergRep_finVec_finImage`: for every `γ ∈ Eⁿ` and
-  `f ∈ W.spaceOfData 1`, `Θ_{ϱ(finVec (α⁻¹ γ)) f} = T_{-γ} Θ_f`, where `T_γ` is the twisted
-  translation `(W.thetaDatum n).twistedTranslate (W.realImage γ)`.
-* `TauCeti.WeilData.entireTheta_finHeisenbergOp_finImage`: for every `γ ∈ Eⁿ` and
-  `f ∈ W.spaceOfData 1`, `Θ_{ϱ_f(α⁻¹ γ) f} = S_{-γ} Θ_f`, where `S_γ = semi(α⁻¹ γ) · T_γ`.
-* `TauCeti.WeilData.entireTheta_dataVacuum_mem_thetaSpace`: `Θ_vac` lies in
-  `(W.thetaDatum n).thetaSpace`, the space of theta functions for `𝔞₀ⁿ`.
-* `TauCeti.WeilData.range_apply_finVec_eq_range_twistedTranslate_entireTheta`: for `f` in the
-  finite part `W.finitePart 1`, the values `θ(ϱ(finVec x) f)` (`x ∈ 𝔸_fⁿ`) are exactly the values
-  `(T_γ Θ_f)(0)` (`γ ∈ Eⁿ`).
-* `TauCeti.WeilData.mem_thetaSpace_thetaDatum_iff_exists_smul_entireTheta_dataVacuum`: when
-  `Θ_vac ≠ 0` (in particular for any theta functional of `V`, by
-  `TauCeti.WeilData.entireTheta_dataVacuum_ne_zero`), a function `F` on `ℂ^{Φ × n}` lies in
-  `(W.thetaDatum n).thetaSpace` if and only if `F = c • Θ_vac` for some `c : ℂ`.
+* {forward}`TauCeti.WeilData.entireTheta_dataHeisenbergRep_finVec_finImage`: for every
+  $`\gamma \in E^n` and $`f` in {name}`TauCeti.WeilData.spaceOfData` of $`W` at $`1`,
+  $`\Theta_{\varrho(\operatorname{finVec}(\alpha^{-1} \gamma)) f} = T_{-\gamma} \Theta_f`, where
+  $`T_{\gamma}` is the twisted translation
+  $`\operatorname{twistedTranslate}_{\operatorname{thetaDatum}(W, n)}(\operatorname{realImage}(W, \gamma))`.
+* {forward}`TauCeti.WeilData.entireTheta_finHeisenbergOp_finImage`: for every $`\gamma \in E^n` and
+  $`f` in {name}`TauCeti.WeilData.spaceOfData` of $`W` at $`1`,
+  $`\Theta_{\varrho_f(\alpha^{-1} \gamma) f} = S_{-\gamma} \Theta_f`, where
+  $`S_{\gamma} = \operatorname{semi}(\alpha^{-1}(\gamma)) \cdot T_{\gamma}`.
+* {forward}`TauCeti.WeilData.entireTheta_dataVacuum_mem_thetaSpace`: $`\Theta_{\mathrm{vac}}` lies
+  in $`\operatorname{thetaSpace}(\operatorname{thetaDatum}(W, n))`, the space of theta functions for
+  $`\mathfrak{a}_0^n`.
+* {forward}`TauCeti.WeilData.range_apply_finVec_eq_range_twistedTranslate_entireTheta`: for $`f` in
+  the finite part {name}`TauCeti.WeilData.finitePart` of $`W` at $`1`, the values
+  $`\theta(\varrho(\operatorname{finVec}(x)) f)` ($`x \in \mathbb{A}_f^n`) are exactly the values
+  $`(T_{\gamma} \Theta_f)(0)` ($`\gamma \in E^n`).
+* {forward}`TauCeti.WeilData.mem_thetaSpace_thetaDatum_iff_exists_smul_entireTheta_dataVacuum`: when
+  $`\Theta_{\mathrm{vac}} \ne 0` (in particular for any theta functional of $`V`, by
+  {name}`TauCeti.WeilData.entireTheta_dataVacuum_ne_zero`), a function $`F` on
+  $`\mathbb{C}^{\Phi \times n}` lies in
+  $`\operatorname{thetaSpace}(\operatorname{thetaDatum}(W, n))` if and only if
+  $`F = c \cdot \Theta_{\mathrm{vac}}` for some $`c : \mathbb{C}`.
 
 ## Provenance
 
-Adapted from `New.entireTheta_translate_finiteImage` in
-`grh/src/Lib/Weil/Construction/ThetaJets.lean` and `New.Space.entireTheta_rho`,
-`New.Space.range_apply_finVec_eq_range_ratShift_entireTheta`,
-`New.Space.entireTheta_finHeisenbergOp`, `New.Space.isThetaFunction_vacElem`, and
-`New.Space.isThetaFunction_iff` in `grh/src/Lib/Weil/Construction/ThetaDictionary.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC). Here `θ` is an arbitrary lattice-invariant continuous linear form
-rather than a fixed theta functional, and the theta space is `(W.thetaDatum n).thetaSpace`.
+Adapted from the source's lemma translating entire theta functions by finite images in
+[grh/src/Lib/Weil/Construction/ThetaJets.lean][ThetaJets] and the source's lemma on the
+representation action on entire theta functions, the source's lemma identifying the finite-vector
+values with the rational-shift values of the entire theta function,
+`New.Space.entireTheta_finHeisenbergOp`, the source's lemma that the vacuum element gives a theta
+function, and the source's characterization of theta functions in
+[grh/src/Lib/Weil/Construction/ThetaDictionary.lean][ThetaDictionary] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache
+2.0, Copyright 2026 Anthropic, PBC). Here $`\theta` is an arbitrary lattice-invariant continuous
+linear form rather than a fixed theta functional, and the theta space is
+$`\operatorname{thetaSpace}(\operatorname{thetaDatum}(W, n))`.
 
 ## References
 
-* A. Beauville, *Theta functions, old and new*, Theorem 3.5.
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211.
+* A. Beauville, _Theta functions, old and new_, Theorem 3.5.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211.
+
+[ThetaJets]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/ThetaJets.lean
+[ThetaDictionary]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Construction/ThetaDictionary.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -62,9 +83,10 @@ namespace TauCeti.WeilData
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W : WeilData Φ)
   {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Entire theta function of a rational finite translate**: for a continuous linear form `θ`
-invariant under the rational vectors of the standard space, translating `f` by `finVec (α⁻¹ γ)`
-applies the twisted translation `T_{-γ}` of `W.thetaDatum n` to `W.entireTheta θ f`. -/
+/-- *Entire theta function of a rational finite translate*: for a continuous linear form {lean}`θ`
+invariant under the rational vectors of the standard space, translating {lean}`f` by
+$`\operatorname{finVec}(\alpha^{-1}(\gamma))` applies the twisted translation $`T_{-\gamma}` of
+{lean}`W.thetaDatum n` to {lean}`W.entireTheta θ f`. -/
 theorem entireTheta_dataHeisenbergRep_finVec_finImage
     {θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] ℂ}
     (hθ : ReproducingModel.IsLatticeInvariant
@@ -121,9 +143,10 @@ theorem entireTheta_dataHeisenbergRep_finVec_finImage
   rw [mul_assoc, mul_comm (θ _), ← mul_assoc, h_exp, sub_eq_add_neg]
   ring
 
-/-- **Entire theta function of a signed rational finite translate**: for a continuous linear form
-`θ` invariant under the rational vectors of the standard space, `ϱ_f(α⁻¹ γ)` acts on
-`W.entireTheta θ f` as the signed translation `S_{-γ} = semi(α⁻¹ (-γ)) · T_{-γ}`. -/
+/-- *Entire theta function of a signed rational finite translate*: for a continuous linear form
+{lean}`θ` invariant under the rational vectors of the standard space,
+$`\varrho_f(\alpha^{-1} \gamma)` acts on {lean}`W.entireTheta θ f` as the signed translation
+$`S_{-\gamma} = \operatorname{semi}(\alpha^{-1}(-\gamma)) \cdot T_{-\gamma}`. -/
 theorem entireTheta_finHeisenbergOp_finImage
     {θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] ℂ}
     (hθ : ReproducingModel.IsLatticeInvariant
@@ -137,9 +160,9 @@ theorem entireTheta_finHeisenbergOp_finImage
   rw [← entireThetaHom_apply, finHeisenbergOp_apply, map_smul, entireThetaHom_apply,
     W.entireTheta_dataHeisenbergRep_finVec_finImage hθ γ f, hsemi]
 
-/-- **The entire theta function of the vacuum is a theta function for `𝔞₀ⁿ`**: for any continuous
-linear form `θ` invariant under the rational vectors of the standard space, `Θ_vac` lies in
-`(W.thetaDatum n).thetaSpace`. -/
+/-- *The entire theta function of the vacuum is a theta function for $`\mathfrak{a}_0^n`*: for any
+continuous linear form {lean}`θ` invariant under the rational vectors of the standard space,
+$`\Theta_{\mathrm{vac}}` lies in {lean}`(W.thetaDatum n).thetaSpace`. -/
 theorem entireTheta_dataVacuum_mem_thetaSpace
     {θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] ℂ}
     (hθ : ReproducingModel.IsLatticeInvariant
@@ -151,9 +174,10 @@ theorem entireTheta_dataVacuum_mem_thetaSpace
   rw [neg_neg, map_neg, neg_neg] at h
   rw [← h, W.finHeisenbergOp_dataVacuum 1 (W.mem_idealLattice.1 (neg_mem hγ))]
 
-/-- **Finite-point values equal twisted-translate values at `0`**: for `f ∈ W.finitePart 1` and a
-continuous linear form `θ` invariant under the rational vectors of the standard space, the set of
-values `θ(ϱ(finVec x) f)` (`x ∈ 𝔸_fⁿ`) equals the set of values `(T_γ Θ_f)(0)` (`γ ∈ Eⁿ`). -/
+/-- *Finite-point values equal twisted-translate values at $`0`*: for {lean}`f ∈ W.finitePart 1` and
+a continuous linear form {lean}`θ` invariant under the rational vectors of the standard space, the
+set of values $`\theta(\varrho(\operatorname{finVec}(x)) f)` ($`x \in \mathbb{A}_f^n`) equals the
+set of values $`(T_{\gamma} \Theta_f)(0)` ($`\gamma \in E^n`). -/
 theorem range_apply_finVec_eq_range_twistedTranslate_entireTheta
     {θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] ℂ}
     (hθ : ReproducingModel.IsLatticeInvariant
@@ -176,11 +200,13 @@ theorem range_apply_finVec_eq_range_twistedTranslate_entireTheta
   · rintro ⟨γ, rfl⟩
     exact ⟨W.finImage (-γ), (hval γ).symm⟩
 
-/-- **Characterization of theta functions for `𝔞₀ⁿ`**: if `θ` is invariant under the rational
-vectors of the standard space and `W.entireTheta θ (W.dataVacuum 1) ≠ 0` (for instance, when `θ`
-is a theta functional, by `TauCeti.WeilData.entireTheta_dataVacuum_ne_zero`), then `F` lies in
-`(W.thetaDatum n).thetaSpace` if and only if `F = c • W.entireTheta θ (W.dataVacuum 1)` for some
-`c : ℂ`. -/
+/-- *Characterization of theta functions for $`\mathfrak{a}_0^n`*: if {lean}`θ` is invariant under
+the rational vectors of the standard space and {lean}`W.entireTheta θ (W.dataVacuum 1) ≠ 0` (for
+instance, when {lean}`θ` is a theta functional, by
+{name}`TauCeti.WeilData.entireTheta_dataVacuum_ne_zero`), then {lean}`F` lies in
+{lean}`(W.thetaDatum n).thetaSpace` if and only if
+$`F = c \cdot \operatorname{entireTheta}(W, \theta, \operatorname{dataVacuum}(W, 1))` for some
+$`c : \mathbb{C}`. -/
 theorem mem_thetaSpace_thetaDatum_iff_exists_smul_entireTheta_dataVacuum
     {θ : W.spaceOfData (1 : n → ℤˣ) →L[ℂ] ℂ}
     (hθ : ReproducingModel.IsLatticeInvariant

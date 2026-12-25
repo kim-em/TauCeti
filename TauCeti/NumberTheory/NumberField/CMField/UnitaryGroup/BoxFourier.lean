@@ -8,26 +8,32 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Data
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.SchwartzBruhat.Basic
 import TauCeti.Algebra.Group.AddChar.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Fourier expansion of scaled adelic boxes
 
-The indicator of a scaled lattice `t Ôⁿ`, restricted to `Ôⁿ`, is a finite average of
+The indicator of a scaled lattice $`t \hat{O}^n`, restricted to $`\hat{O}^n`, is a finite average of
 characters, and so is the indicator of a scaled integral box restricted to the integral box. The
-expansion uses finite character orthogonality on quotients of `Ôⁿ`, from Mathlib's
-`AddChar.sum_eq_ite`, and self-duality of the integral adeles. It is the finite-sum version of the
-character average in [ShortProof], grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0),
-`src/Lib/Weil/MixedModel/SchwartzBruhat.lean`, in the proof of
-`New.Space.mem_range_schrodingerCombination`.
+expansion uses finite character orthogonality on quotients of $`\hat{O}^n`, from Mathlib's
+{name}`AddChar.sum_eq_ite`, and self-duality of the integral adeles. It is the finite-sum version of
+the character average in \[ShortProof\], grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0),
+[src/Lib/Weil/MixedModel/SchwartzBruhat.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Weil/MixedModel/SchwartzBruhat.lean),
+in the proof of the source's theorem New.Space.mem_range_schrodingerCombination.
 
 ## Main results
 
-* `TauCeti.WeilData.sum_quotient_out_selfDualAddChar_star_dotProduct_eq_ite`: finite character
-  orthogonality on quotients of `Ôⁿ`, for pairings trivial on the quotient subgroup.
-* `TauCeti.WeilData.exists_finset_sum_selfDualAddChar_star_dotProduct_eq_ite`: on `Ôⁿ`, the sum
-  of the characters `w ↦ ψ₀(y* w)`, `y ∈ Y`, equals `Y.card` times the indicator of `t Ôⁿ`.
-* `TauCeti.WeilData.exists_finset_sum_selfDualAddChar_eq_ite_mem_scaledIntegralBox`: on `B_S`,
-  the sum equals `Y.card` times the indicator of `t B_S`, where `Y` indexes the characters.
+* {forward}`TauCeti.WeilData.sum_quotient_out_selfDualAddChar_star_dotProduct_eq_ite`: finite
+  character orthogonality on quotients of $`\hat{O}^n`, for pairings trivial on the quotient
+  subgroup.
+* {forward}`TauCeti.WeilData.exists_finset_sum_selfDualAddChar_star_dotProduct_eq_ite`: on
+  $`\hat{O}^n`, the sum of the characters $`w \mapsto \psi_0(y^* w)`, $`y \in Y`, equals
+  {name}`Finset.card` of $`Y` times the indicator of $`t \hat{O}^n`.
+* {forward}`TauCeti.WeilData.exists_finset_sum_selfDualAddChar_eq_ite_mem_scaledIntegralBox`: on
+  $`B_S`, the sum equals {name}`Finset.card` of $`Y` times the indicator of $`t B_S`, where $`Y`
+  indexes the characters.
 -/
 
 public section
@@ -40,10 +46,11 @@ namespace TauCeti.WeilData
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E} (W : WeilData Φ)
   {n : Type*} [Fintype n]
 
-/-- **Orthogonality of the characters of `Ôⁿ ⧸ H`.** Let `H` be a subgroup of finite index
-of the integral vectors `Ôⁿ`, and `a` a vector such that `u ↦ ψ₀(u* a)` descends to `Ôⁿ ⧸ H`.
-Its values at representatives of the cosets of `H` sum to the index of `H` if `a` is integral,
-and to `0` otherwise, by self-duality of `Ôⁿ` for `ψ₀`. -/
+/-- *Orthogonality of the characters of $`\hat{O}^n / H`.* Let {lean}`H` be a subgroup of finite
+index of the integral vectors $`\hat{O}^n`, and {lean}`a` a vector such that
+$`u \mapsto \psi_0(u^* a)` descends to $`\hat{O}^n / H`. Its values at representatives of the cosets
+of {lean}`H` sum to the index of {lean}`H` if {lean}`a` is integral, and to $`0` otherwise, by
+self-duality of $`\hat{O}^n` for $`\psi_0`. -/
 theorem sum_quotient_out_selfDualAddChar_star_dotProduct_eq_ite
     (H : AddSubgroup (piIntegralAdeles (𝓞 E) E n))
     [Fintype (piIntegralAdeles (𝓞 E) E n ⧸ H)] (a : n → FiniteAdeleRing (𝓞 E) E)
@@ -81,10 +88,11 @@ theorem sum_quotient_out_selfDualAddChar_star_dotProduct_eq_ite
   exact if_congr hχ0 rfl rfl
 
 open Classical in
-/-- **Finite Fourier expansion of a scaled lattice.** For every finite idele `t` there is a
-nonempty finite set `Y` of vectors such that on `Ôⁿ` the characters `w ↦ ψ₀(y* w)`, `y ∈ Y`,
-sum to `#Y` times the indicator of `t Ôⁿ`. One possible choice of `Y` is the set of vectors
-`conj t⁻¹ u`, for representatives `u` of `Ôⁿ ⧸ (Ôⁿ ∩ conj t · Ôⁿ)`. -/
+/-- *Finite Fourier expansion of a scaled lattice.* For every finite idele {lean}`t` there is a
+nonempty finite set $`Y` of vectors such that on $`\hat{O}^n` the characters
+$`w \mapsto \psi_0(y^* w)`, $`y \in Y`, sum to $`\#Y` times the indicator of $`t \hat{O}^n`. One
+possible choice of $`Y` is the set of vectors $`\operatorname{conj}(t^{-1}, u)`, for representatives
+$`u` of $`\hat{O}^n / (\hat{O}^n \cap \operatorname{conj}(t) \cdot \hat{O}^n)`. -/
 theorem exists_finset_sum_selfDualAddChar_star_dotProduct_eq_ite
     (t : (FiniteAdeleRing (𝓞 E) E)ˣ) :
     ∃ Y : Finset (n → FiniteAdeleRing (𝓞 E) E), Y.Nonempty ∧
@@ -138,12 +146,12 @@ theorem exists_finset_sum_selfDualAddChar_star_dotProduct_eq_ite
   exact if_congr mem_piIntegralAdeles.symm rfl rfl
 
 open Classical in
-/-- **Finite Fourier expansion of the scaled box.** For every finite idele `t` there is a
-nonempty finite set `Y` of vectors (independent of `S`) such that for every set of finite places
-`S` and every `w ∈ B_S`, the characters `w ↦ ψ₀(y* e_S w)`, `y ∈ Y`, sum to `#Y` times the
-indicator of the scaled box `t B_S`. The proof takes `Y` from
-`TauCeti.WeilData.exists_finset_sum_selfDualAddChar_star_dotProduct_eq_ite`, applied at the
-projection `e_S w ∈ Ôⁿ`. -/
+/-- *Finite Fourier expansion of the scaled box.* For every finite idele {lean}`t` there is a
+nonempty finite set $`Y` of vectors (independent of $`S`) such that for every set of finite places
+$`S` and every $`w \in B_S`, the characters $`w \mapsto \psi_0(y^* e_S w)`, $`y \in Y`, sum to
+$`\#Y` times the indicator of the scaled box $`t B_S`. The proof takes $`Y` from
+{name}`TauCeti.WeilData.exists_finset_sum_selfDualAddChar_star_dotProduct_eq_ite`, applied at the
+projection $`e_S(w) \in \hat{O}^n`. -/
 theorem exists_finset_sum_selfDualAddChar_eq_ite_mem_scaledIntegralBox
     (t : (FiniteAdeleRing (𝓞 E) E)ˣ) :
     ∃ Y : Finset (n → FiniteAdeleRing (𝓞 E) E), Y.Nonempty ∧

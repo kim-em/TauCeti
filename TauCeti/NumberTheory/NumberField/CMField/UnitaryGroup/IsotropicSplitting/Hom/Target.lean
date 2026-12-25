@@ -12,43 +12,53 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSpl
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting.AdelicVectors
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting.ParabolicAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The splitting of maps into a split framed hermitian space
 
-For a splitting `D` of `V` over `V₀` and a framed hermitian space `T`, the induced splitting
-`TauCeti.IsotropicSplitting.homTarget` of `Hom(T, V)` has core `Hom(T, V₀)`. In matrices its
-frames are `Z ↦ k Z J_T` and `Z ↦ l Z`, and its core embedding sends `Y` to `ι Y`.
+For a splitting $`D` of $`V` over $`V_0` and a framed hermitian space $`T`, the induced splitting
+{forward}`TauCeti.IsotropicSplitting.homTarget` of $`\operatorname{Hom}(T, V)` has core
+$`\operatorname{Hom}(T, V_0)`. In matrices its frames are $`Z \mapsto k Z J_T` and $`Z \mapsto l Z`,
+and its core embedding sends $`Y` to $`\iota Y`.
 
-At the infinite and finite places the frame of the space of maps is `x_V ⊗ (x_T⁻¹)ᵀ`.
-Reading the first frame through its inverse introduces the factor `J_T x_T` on the right,
-and reading the opposite frame introduces `x_T`. In the core embedding the two source
-frames cancel. These are the frames for the target side of the mixed model in
-`New.Space.Splitting.homTarget` in
+At the infinite and finite places the frame of the space of maps is $`x_V \otimes (x_T^{-1})^T`.
+Reading the first frame through its inverse introduces the factor $`J_T x_T` on the right, and
+reading the opposite frame introduces $`x_T`. In the core embedding the two source frames cancel.
+These are the frames for the target side of the mixed model in the source's definition
+New.Space.Splitting.homTarget in
 [grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/DualPair/MixedModel.lean)
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.homTarget_kVec`, `TauCeti.IsotropicSplitting.homTarget_coreVec`:
-  the adelic vectors of the induced splitting of `Hom(T, V)`, read as adelic `n × n′` matrices
-  (`TauCeti.adelicUncurry`) when the frames of `V` and `T` are indexed by `n` and `n′`, are the
-  maps `x⁻¹ k Z J_T x_T` and `x⁻¹ ι x₀ W`.
-* `TauCeti.IsotropicSplitting.exists_onHom_smul_homTarget_kVec`,
-  `TauCeti.IsotropicSplitting.exists_onHom_smul_homTarget_coreVec`: if `g` acts on the
-  `k`-vectors of `D` by `m` and on the core vectors by `g₀` modulo `k`-vectors, then `(h, g)` maps
-  the frame `k` of the induced splitting of `Hom(T, V)` to `k M` with
-  `det M = (det m)^{|n′|} (det h)^{−|p|}`, and acts on its core vectors by `(h, g₀)` modulo
-  `k`-vectors.
+* {forward}`TauCeti.IsotropicSplitting.homTarget_kVec`,
+  {forward}`TauCeti.IsotropicSplitting.homTarget_coreVec`: the adelic vectors of the induced
+  splitting of $`\operatorname{Hom}(T, V)`, read as adelic $`n \times n'` matrices
+  ({name}`TauCeti.adelicUncurry`) when the frames of $`V` and $`T` are indexed by $`n` and $`n'`,
+  are the maps $`x^{-1} k Z J_T x_T` and $`x^{-1} \iota x_0 W`.
+* {forward}`TauCeti.IsotropicSplitting.exists_onHom_smul_homTarget_kVec`,
+  {forward}`TauCeti.IsotropicSplitting.exists_onHom_smul_homTarget_coreVec`: if $`g` acts on the
+  $`k`-vectors of $`D` by $`m` and on the core vectors by $`g_0` modulo $`k`-vectors, then $`(h, g)`
+  maps the frame $`k` of the induced splitting of $`\operatorname{Hom}(T, V)` to $`k M` with
+  $`\det M = (\det m)^{|n'|} (\det h)^{-|p|}`, and acts on its core vectors by $`(h, g_0)` modulo
+  $`k`-vectors.
 
 ## References
 
-The adelic vectors and the action of the pair are ported from
-`New.Space.Splitting.homTarget_kAdelic`, `New.Space.Splitting.homTarget_iAdelic` and the action
-computations in the proof of `New.Space.Splitting.homTarget_zeroTerm_pairWeil` in
-`src/Lib/Weil/DualPair/MixedModel.lean` of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from https://github.com/lsernau/grh-lean).
+The adelic vectors and the action of the pair are ported from the source's lemma
+New.Space.Splitting.homTarget_kAdelic, the source's lemma New.Space.Splitting.homTarget_iAdelic and
+the action computations in the proof of the source's theorem
+New.Space.Splitting.homTarget_zeroTerm_pairWeil in
+[src/Lib/Weil/DualPair/MixedModel.lean][MixedModel] of the community Riemann Hypothesis repository
+(https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean).
+
+[MixedModel]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/MixedModel.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -67,25 +77,25 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   {V : FramedHermitianSpace E s} {V₀ : FramedHermitianSpace E s₀}
   (D : IsotropicSplitting V.gram V₀.gram p) (T : FramedHermitianSpace E t)
 
-/-- The splitting of `Hom(T, V)` over `Hom(T, V₀)` induced by a splitting of the target.
-Its slice indices are matrices with one row per isotropic direction and one column per
-source coordinate. -/
+/-- The splitting of $`\operatorname{Hom}(T, V)` over $`\operatorname{Hom}(T, V_0)` induced by a
+splitting of the target. Its slice indices are matrices with one row per isotropic direction and one
+column per source coordinate. -/
 def homTarget : IsotropicSplitting (T.hom V).gram (T.hom V₀).gram (p × m) :=
   (D.kroneckerTarget T.isHermitian_gram T.isUnit_gram).copy (T.gram_hom V) (T.gram_hom V₀)
 
-/-- The first frame of the induced splitting uses the Gram matrix of `T` on the right. -/
+/-- The first frame of the induced splitting uses the Gram matrix of {lean}`T` on the right. -/
 @[simp] theorem homTarget_k : (D.homTarget T).k = D.k ⊗ₖ T.gramᵀ := by
   rw [homTarget, copy_k, kroneckerTarget_k]
 
-/-- The opposite frame of the induced splitting acts on each column by `D.l`. -/
+/-- The opposite frame of the induced splitting acts on each column by {lean}`D.l`. -/
 @[simp] theorem homTarget_l : (D.homTarget T).l = D.l ⊗ₖ 1 := by
   rw [homTarget, copy_l, kroneckerTarget_l]
 
-/-- The induced core embedding acts on each column by `D.ι`. -/
+/-- The induced core embedding acts on each column by {lean}`D.ι`. -/
 @[simp] theorem homTarget_ι : (D.homTarget T).ι = D.ι ⊗ₖ 1 := by
   rw [homTarget, copy_ι, kroneckerTarget_ι]
 
-/-- The first coordinate multiplies the projected matrix on the right by `T.gram⁻¹`. -/
+/-- The first coordinate multiplies the projected matrix on the right by {lean}`T.gram⁻¹`. -/
 @[simp] theorem homTarget_kCoord : (D.homTarget T).kCoord = D.kCoord ⊗ₖ T.gram⁻¹ᵀ := by
   rw [homTarget, copy_kCoord, kroneckerTarget_kCoord]
 
@@ -93,13 +103,13 @@ def homTarget : IsotropicSplitting (T.hom V).gram (T.hom V₀).gram (p × m) :=
 @[simp] theorem homTarget_lCoord : (D.homTarget T).lCoord = D.lCoord ⊗ₖ 1 := by
   rw [homTarget, copy_lCoord, kroneckerTarget_lCoord]
 
-/-- The core projection projects each column onto the core of `V`. -/
+/-- The core projection projects each column onto the core of {lean}`V`. -/
 @[simp] theorem homTarget_ιCoord : (D.homTarget T).ιCoord = D.ιCoord ⊗ₖ 1 := by
   rw [homTarget, copy_ιCoord, kroneckerTarget_ιCoord]
 
 -- The general adelic-frame rules already simplify these projections. The explicit formulas
 -- below expose their Kronecker factors for rewrites before expanding the frames.
-/-- The first frame at the infinite places, with the factor `J_T x_T` on the right. -/
+/-- The first frame at the infinite places, with the factor $`J_T x_T` on the right. -/
 theorem homTarget_infiniteSplitting_k :
     (D.homTarget T).infiniteSplitting.k = D.infiniteSplitting.k ⊗ₖ
       (T.gram.map (algebraMap E (InfiniteAdeleRing E)) * (T.frame.1 : Matrix m m _))ᵀ := by
@@ -107,7 +117,7 @@ theorem homTarget_infiniteSplitting_k :
     T.coe_inv_frame_fst_hom, GeneralLinearGroup.coe_inv V.frame.1,
     kronecker_transpose_mul_map_kronecker, transpose_transpose, infiniteSplitting_k]
 
-/-- The first frame at the finite places, with the factor `J_T x_T` on the right. -/
+/-- The first frame at the finite places, with the factor $`J_T x_T` on the right. -/
 theorem homTarget_finiteSplitting_k :
     (D.homTarget T).finiteSplitting.k = D.finiteSplitting.k ⊗ₖ
       (T.gram.map (algebraMap E 𝔸ᶠ[E]) * (T.frame.2 : Matrix m m _))ᵀ := by
@@ -115,7 +125,8 @@ theorem homTarget_finiteSplitting_k :
     T.coe_inv_frame_snd_hom, GeneralLinearGroup.coe_inv V.frame.2,
     kronecker_transpose_mul_map_kronecker, transpose_transpose, finiteSplitting_k]
 
-/-- The opposite frame at the infinite places lifts a slice index `Z` to `l_∞ Z x_{T,∞}`. -/
+/-- The opposite frame at the infinite places lifts a slice index $`Z` to
+$`l_{\infty} Z x_{T,\infty}`. -/
 theorem homTarget_infiniteSplitting_l :
     (D.homTarget T).infiniteSplitting.l =
       D.infiniteSplitting.l ⊗ₖ (T.frame.1 : Matrix m m (InfiniteAdeleRing E))ᵀ := by
@@ -124,7 +135,7 @@ theorem homTarget_infiniteSplitting_l :
     kronecker_transpose_mul_map_kronecker, transpose_one, Matrix.map_one _ (map_zero _) (map_one _),
     Matrix.one_mul, infiniteSplitting_l]
 
-/-- The opposite frame at the finite places lifts a slice index `Z` to `l_f Z x_{T,f}`. -/
+/-- The opposite frame at the finite places lifts a slice index $`Z` to $`l_f Z x_{T,f}`. -/
 theorem homTarget_finiteSplitting_l :
     (D.homTarget T).finiteSplitting.l =
       D.finiteSplitting.l ⊗ₖ (T.frame.2 : Matrix m m 𝔸ᶠ[E])ᵀ := by
@@ -133,7 +144,7 @@ theorem homTarget_finiteSplitting_l :
     kronecker_transpose_mul_map_kronecker, transpose_one, Matrix.map_one _ (map_zero _) (map_one _),
     Matrix.one_mul, finiteSplitting_l]
 
-/-- At the infinite places the core embedding acts on columns by the core embedding of `D`. -/
+/-- At the infinite places the core embedding acts on columns by the core embedding of {lean}`D`. -/
 theorem homTarget_infiniteSplitting_ι :
     (D.homTarget T).infiniteSplitting.ι = D.infiniteSplitting.ι ⊗ₖ 1 := by
   rw [infiniteSplitting_ι, homTarget_ι, ← GeneralLinearGroup.coe_inv (T.hom V).frame.1,
@@ -142,7 +153,7 @@ theorem homTarget_infiniteSplitting_ι :
     GeneralLinearGroup.kronecker_transpose_mul_map_kronecker_one_mul_inv_transpose,
     infiniteSplitting_ι]
 
-/-- At the finite places the core embedding acts on columns by the core embedding of `D`. -/
+/-- At the finite places the core embedding acts on columns by the core embedding of {lean}`D`. -/
 theorem homTarget_finiteSplitting_ι :
     (D.homTarget T).finiteSplitting.ι = D.finiteSplitting.ι ⊗ₖ 1 := by
   rw [finiteSplitting_ι, homTarget_ι, ← GeneralLinearGroup.coe_inv (T.hom V).frame.2,
@@ -161,10 +172,10 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n n₀ n' p : Type*
   {V₀ : FramedHermitianSpace E s₀} (D : IsotropicSplitting V.gram V₀.gram p)
   (T : FramedHermitianSpace E s')
 
-/-! ### The adelic vectors of `Hom(T, V)` and the action of the pair on them -/
+/-! ### The adelic vectors of $`\operatorname{Hom}(T, V)` and the action of the pair on them -/
 
-/-- The vector `x⁻¹ k b` of the induced splitting of `Hom(T, V)` at `b = Z` is the map
-`x⁻¹ k Z J_T x_T`. -/
+/-- The vector $`x^{-1} k b` of the induced splitting of $`\operatorname{Hom}(T, V)` at $`b = Z` is
+the map $`x^{-1} k Z J_T x_T`. -/
 theorem homTarget_kVec (Z : Matrix p n' (InfiniteAdeleRing E) × Matrix p n' 𝔸ᶠ[E]) :
     (D.homTarget T).kVec (adelicUncurry E p n' Z) =
       adelicUncurry E n n'
@@ -176,8 +187,8 @@ theorem homTarget_kVec (Z : Matrix p n' (InfiniteAdeleRing E) × Matrix p n' �
     homTarget_finiteSplitting_k, adelicMulVec_kronecker_adelicUncurry, transpose_transpose,
     transpose_transpose]
 
-/-- The vector `x⁻¹ ι x₀ W` of the core of the induced splitting of `Hom(T, V)` is the map
-`x⁻¹ ι x₀ W`. -/
+/-- The vector $`x^{-1} \iota x_0 W` of the core of the induced splitting of
+$`\operatorname{Hom}(T, V)` is the map $`x^{-1} \iota x_0 W`. -/
 theorem homTarget_coreVec (Y : Matrix n₀ n' (InfiniteAdeleRing E) × Matrix n₀ n' 𝔸ᶠ[E]) :
     (D.homTarget T).coreVec (adelicUncurry E n₀ n' Y) =
       adelicUncurry E n n' (D.infiniteSplitting.ι * Y.1, D.finiteSplitting.ι * Y.2) := by
@@ -186,10 +197,11 @@ theorem homTarget_coreVec (Y : Matrix n₀ n' (InfiniteAdeleRing E) × Matrix n�
     homTarget_finiteSplitting_ι, adelicMulVec_kronecker_adelicUncurry, transpose_one, transpose_one,
     Matrix.mul_one, Matrix.mul_one]
 
-/-- If `g ∈ G(s)` maps the adelic frame `k` to `k m`, then `x ↦ g x h⁻¹` maps the frame `k` of the
-induced splitting of `Hom(T, V)` to `k M` for some `M ∈ GL_{p × n′}(𝔸)` with
-`det M = (det m)^{|n′|} (det h)^{−|p|}` in each component: namely
-`M = m ⊗ ((J_T x_T) h⁻¹ (J_T x_T)⁻¹)ᵀ`. -/
+/-- If $`g \in G(s)` maps the adelic frame {name}`k` to $`k m`, then $`x \mapsto g x h^{-1}` maps
+the frame {name}`k` of the induced splitting of $`\operatorname{Hom}(T, V)` to $`k M` for some
+$`M \in \operatorname{GL}_{p \times n'}(\mathbb{A})` with
+$`\det M = (\det m)^{|n'|} (\det h)^{-|p|}` in each component: namely
+$`M = m \otimes ((J_T x_T) h^{-1} (J_T x_T)^{-1})^T`. -/
 theorem exists_onHom_smul_homTarget_kVec {g : adelicUnitaryGroup E s}
     {m : GL p (InfiniteAdeleRing E) × GL p 𝔸ᶠ[E]}
     (hk : ∀ v, g • D.kVec v =
@@ -231,9 +243,10 @@ theorem exists_onHom_smul_homTarget_kVec {g : adelicUnitaryGroup E s}
       det_kronecker, GeneralLinearGroup.coe_inverseTranspose, det_transpose, _root_.mul_inv_rev,
       inv_inv, ← mul_assoc, ← map_inv, Units.val_mul, det_units_conj, Units.val_pow_eq_pow_val]
 
-/-- If `g ∈ G(s)` acts on the core modulo the adelic frame `k` by `g₀`, that is
-`g (x⁻¹ ι x₀ w) = x⁻¹ ι x₀ (g₀ w)` plus a vector of `k`, then `x ↦ g x h⁻¹` acts on the core of the
-induced splitting of `Hom(T, V)` modulo its frame `k` by `x ↦ g₀ x h⁻¹`. -/
+/-- If $`g \in G(s)` acts on the core modulo the adelic frame {name}`k` by {lean}`g₀`, that is
+$`g(x^{-1} \iota x_0 w) = x^{-1} \iota x_0 g_0(w)` plus a vector of {name}`k`, then
+$`x \mapsto g x h^{-1}` acts on the core of the induced splitting of $`\operatorname{Hom}(T, V)`
+modulo its frame {name}`k` by $`x \mapsto g_0 x h^{-1}`. -/
 theorem exists_onHom_smul_homTarget_coreVec {g : adelicUnitaryGroup E s}
     {g₀ : adelicUnitaryGroup E s₀}
     (hcore : ∀ w, ∃ b, g • D.coreVec w = D.coreVec (g₀ • w) + D.kVec b)

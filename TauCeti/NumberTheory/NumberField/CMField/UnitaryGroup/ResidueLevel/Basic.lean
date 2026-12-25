@@ -16,72 +16,87 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Lift
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Residue.Level
 import TauCeti.RingTheory.Valuation.ValuationSubring
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Levels cut out by reduction at a family of places
 
-Let `E` be a CM field, `G_f = U(1_n)(𝔸_f)` its finite adelic unitary group and
-`K₀ = G_f ∩ GL_n(Ô)` (`TauCeti.integralAdelicUnitaryGroup`). At a finite place `w` with ring of
-integers `𝒪_w` and residue field `k_w`, the component `g_w` of `g ∈ K₀` lies in `GL_n(𝒪_w)`
-(`TauCeti.integralAdelicUnitaryGroup.integralProj`), and reducing it modulo the maximal ideal gives
-a homomorphism `K₀ → GL_n(k_w)`. For any family `w : σ → HeightOneSpectrum (𝓞 E)` of finite places
-this gives the **reduction**
+Let $`E` be a CM field, $`G_f = U(1_n)(\mathbb{A}_f)` its finite adelic unitary group and
+$`K_0 = G_f \cap \operatorname{GL}_n(\hat{O})` ({name}`TauCeti.integralAdelicUnitaryGroup`). At a
+finite place $`w` with ring of integers $`\mathcal{O}_w` and residue field $`k_w`, the component
+$`g_w` of $`g \in K_0` lies in $`\operatorname{GL}_n(\mathcal{O}_w)`
+({name}`TauCeti.integralAdelicUnitaryGroup.integralProj`), and reducing it modulo the maximal ideal
+gives a homomorphism $`K_0 \to \operatorname{GL}_n(k_w)`. For any family
+$`w : \sigma \to \operatorname{HeightOneSpectrum}(\mathcal{O}_E)` of finite places this gives the
+*reduction*
 
-`red : K₀ → ∏ᵢ GL_n(k_{wᵢ})`,
+$`\operatorname{red} : K_0 \to \prod_i \operatorname{GL}_n(k_{w_i})`,
 
-and for a subgroup `H` of the product the **level cut out by `H`** is `K_H = red⁻¹(H)`, read as a
-subgroup of `G_f`. These are the levels of algebraic modular forms with prescribed behaviour at a
-family of places: a character of `H` gives a character of `K_H` through `red`.
+and for a subgroup $`H` of the product the *level cut out by $`H`* is
+$`K_H = \operatorname{red}^{-1}(H)`, read as a subgroup of $`G_f`. These are the levels of algebraic
+modular forms with prescribed behaviour at a family of places: a character of $`H` gives a character
+of $`K_H` through $`\operatorname{red}`.
 
-When the places are pairwise distinct and no `wᵢ` is conjugate to any `wⱼ` (so in particular every
-`wᵢ` is split), the reduction is surjective — without assuming the family is finite — already on
-the elements of `K₀` supported on the places `wᵢ` and their conjugates: we choose integral lifts
-independently at each `wᵢ`, place their conjugate inverse transposes at `conj wᵢ`, and put `1`
-elsewhere. Hence the index of `K_H` in `K₀` is the index of `H` in `∏ᵢ GL_n(k_{wᵢ})`.
+When the places are pairwise distinct and no $`w_i` is conjugate to any $`w_j` (so in particular
+every $`w_i` is split), the reduction is surjective — without assuming the family is finite —
+already on the elements of $`K_0` supported on the places $`w_i` and their conjugates: we choose
+integral lifts independently at each $`w_i`, place their conjugate inverse transposes at
+$`\operatorname{conj}(w_i)`, and put $`1` elsewhere. Hence the index of $`K_H` in $`K_0` is the
+index of $`H` in $`\prod_i \operatorname{GL}_n(k_{w_i})`.
 
-For finitely many places, `K_H` is a level (an open subgroup of `K₀`): it contains the principal
-level `K(N)` (`TauCeti.principalUnitaryLevel`) of every ideal `N` contained in all the `wᵢ`. It
-also contains every element of `K₀` that is trivial at all the `wᵢ`.
+For finitely many places, $`K_H` is a level (an open subgroup of $`K_0`): it contains the principal
+level $`K(N)` ({name}`TauCeti.principalUnitaryLevel`) of every ideal $`N` contained in all the
+$`w_i`. It also contains every element of $`K_0` that is trivial at all the $`w_i`.
 
 ## Main definitions
 
-* `TauCeti.integralAdelicUnitaryGroup.residueProj E ι w`: the reduction `K₀ → GL_n(k_w)`.
-* `TauCeti.integralAdelicUnitaryGroup.residuePi E ι w`: for a family of places `w : σ → _`, the
-  reduction `K₀ → ∏ᵢ GL_n(k_{wᵢ})`.
-* `TauCeti.residueLevel E ι w H`: the level `K_H = red⁻¹(H)`, as a subgroup of `G_f`.
+* {forward}`TauCeti.integralAdelicUnitaryGroup.residueProj` E ι w: the reduction
+  $`K_0 \to \operatorname{GL}_n(k_w)`.
+* {forward}`TauCeti.integralAdelicUnitaryGroup.residuePi` E ι w: for a family of places $`w` indexed
+  by $`\sigma`, the reduction $`K_0 \to \prod_i \operatorname{GL}_n(k_{w_i})`.
+* {forward}`TauCeti.residueLevel` E ι w H: the level $`K_H = \operatorname{red}^{-1}(H)`, as a
+  subgroup of $`G_f`.
 
 ## Main results
 
-* `TauCeti.integralAdelicUnitaryGroup.residuePi_integralAdelicUnitaryGroupEquiv`: the reduction
-  of an integral unitary matrix in `K₀` is its reduction as a matrix over `Ô`.
-* `TauCeti.integralAdelicUnitaryGroup.exists_mem_supportedOn_residuePi_eq`,
-  `TauCeti.integralAdelicUnitaryGroup.residuePi_surjective`: for any family of places pairwise
-  distinct and pairwise non-conjugate, the reduction is surjective, already on the elements
+* {forward}`TauCeti.integralAdelicUnitaryGroup.residuePi_integralAdelicUnitaryGroupEquiv`: the
+  reduction of an integral unitary matrix in $`K_0` is its reduction as a matrix over
+  {forward_lean}`Ô`.
+* {forward}`TauCeti.integralAdelicUnitaryGroup.exists_mem_supportedOn_residuePi_eq`,
+  {forward}`TauCeti.integralAdelicUnitaryGroup.residuePi_surjective`: for any family of places
+  pairwise distinct and pairwise non-conjugate, the reduction is surjective, already on the elements
   supported on the places and their conjugates. This follows from the lifting of local integral
-  components (`TauCeti.integralAdelicUnitaryGroup.exists_mem_supportedOn_integralProj_eq`).
-* `TauCeti.relIndex_residueLevel`: under the same hypotheses, `[K₀ : K_H] = [∏ᵢ GL_n(k_{wᵢ}) : H]`.
-* `TauCeti.integralAdelicUnitaryGroup.ker_residuePi`: for a family with finite range, the kernel
-  of reduction is the principal level of the product of the distinct primes in the range.
-* `TauCeti.principalUnitaryLevel_le_residueLevel`: `K(N) ⊆ K_H` when `N ⊆ wᵢ` for every `i`.
-* `TauCeti.isUnitaryLevel_residueLevel`: for a family with finite range, `K_H` is a level.
-* `TauCeti.inf_supportedOn_compl_le_residueLevel`: `K_H` contains the elements of `K₀` trivial at
-  every `wᵢ`.
+  components ({name}`TauCeti.integralAdelicUnitaryGroup.exists_mem_supportedOn_integralProj_eq`).
+* {forward}`TauCeti.relIndex_residueLevel`: under the same hypotheses,
+  $`[K_0 : K_H] = [\prod_i \operatorname{GL}_n(k_{w_i}) : H]`.
+* {forward}`TauCeti.integralAdelicUnitaryGroup.ker_residuePi`: for a family with finite range, the
+  kernel of reduction is the principal level of the product of the distinct primes in the range.
+* {forward}`TauCeti.principalUnitaryLevel_le_residueLevel`: $`K(N) \subseteq K_H` when
+  $`N \subseteq w_i` for every $`i`.
+* {forward}`TauCeti.isUnitaryLevel_residueLevel`: for a family with finite range, $`K_H` is a level.
+* {forward}`TauCeti.inf_supportedOn_compl_le_residueLevel`: $`K_H` contains the elements of $`K_0`
+  trivial at every $`w_i`.
 
 ## References
 
-* V. Platonov and A. Rapinchuk, *Algebraic Groups and Number Theory*, Academic Press (1994),
+* V. Platonov and A. Rapinchuk, _Algebraic Groups and Number Theory_, Academic Press (1994),
   Chapter 5.
-* B. H. Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), 61–93.
+* B. H. Gross, _Algebraic modular forms_, Israel J. Math. 113 (1999), 61–93.
 
 ## Attribution
 
-The reduction at a family of places and the levels it cuts out follow `New.levelOf`,
-`New.isOpen_levelOf`, `New.exists_reduceFamily_eq`, `New.relIndex_levelOf` and
-`New.inf_trivialOn_le_levelOf` in the file `src/Lib/Adelic/Unitary/CongruenceLevels.lean` of
-grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC); the
-formalization here is independent of that code. Identifying the kernel with the principal level
-supports the action by lifts in `New.Data.principalRep` in
-[`New/UpperBound/Objects/Rows.lean` at `72fead1`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Rows.lean).
+The reduction at a family of places and the levels it cuts out follow the source's definition of
+these levels, its openness lemma, its lifting lemma for the reduction at a family, its index lemma
+and its lemma on elements trivial at the places in the file
+[src/Lib/Adelic/Unitary/CongruenceLevels.lean][CongruenceLevels] of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC); the formalization
+here is independent of that code. Identifying the kernel with the principal level supports the
+action by lifts in the source's principal representation in [New/UpperBound/Objects/Rows.lean at
+72fead1](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Rows.lean).
+
+[CongruenceLevels]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Unitary/CongruenceLevels.lean
 -/
 
 public section
@@ -103,13 +118,13 @@ open finiteAdelicUnitaryGroup
 /-! ### Reduction at a place and at a family of places -/
 
 variable (E ι) in
-/-- The **reduction** `K₀ → GL_n(k_w)` at a finite place `w`: the integral component `g_w` modulo
-the maximal ideal of `𝒪_w`. -/
+/-- The *reduction* $`K_0 \to \operatorname{GL}_n(k_w)` at a finite place {lean}`w`: the integral
+component $`g_w` modulo the maximal ideal of $`\mathcal{O}_w`. -/
 def residueProj (w : HeightOneSpectrum (𝓞 E)) :
     integralAdelicUnitaryGroup E ι →* GL ι (ResidueField (w.adicCompletionIntegers E)) :=
   (GeneralLinearGroup.map (residue (w.adicCompletionIntegers E))).comp (integralProj E ι w)
 
-/-- The reduction at `w` is the reduction of the integral component at `w`. -/
+/-- The reduction at {lean}`w` is the reduction of the integral component at {lean}`w`. -/
 theorem residueProj_apply (w : HeightOneSpectrum (𝓞 E)) (g : integralAdelicUnitaryGroup E ι) :
     residueProj E ι w g =
       GeneralLinearGroup.map (residue (w.adicCompletionIntegers E)) (integralProj E ι w g) :=
@@ -136,8 +151,8 @@ theorem residueProj_eq_scalar {g : integralAdelicUnitaryGroup E ι} {z : integra
   exact congrArg (GeneralLinearGroup.scalar ι) (Units.ext
     (ValuationSubring.coe_unitGroupToResidueFieldUnits_apply _ _).symm)
 
-/-- The reduction at `w` of the determinant of `k ∈ K₀` is the determinant of the reduction
-`k mod w`. -/
+/-- The reduction at {lean}`w` of the determinant of $`k \in K_0` is the determinant of the
+reduction $`k \bmod w`. -/
 @[simp]
 theorem integralUnitsReduction_det (w : HeightOneSpectrum (𝓞 E))
     (k : integralAdelicUnitaryGroup E ι) :
@@ -151,8 +166,8 @@ theorem integralUnitsReduction_det (w : HeightOneSpectrum (𝓞 E))
     GeneralLinearGroup.map_det]
   simp
 
-/-- `g ∈ K₀` reduces to `1` at `w` exactly when every entry of `g_w - 1` lies in the maximal ideal
-of `𝒪_w`, that is has valuation `< 1`. -/
+/-- $`g \in K_0` reduces to $`1` at {lean}`w` exactly when every entry of $`g_w - 1` lies in the
+maximal ideal of $`\mathcal{O}_w`, that is has valuation $`< 1`. -/
 theorem residueProj_eq_one_iff {w : HeightOneSpectrum (𝓞 E)}
     {g : integralAdelicUnitaryGroup E ι} :
     residueProj E ι w g = 1 ↔
@@ -193,12 +208,14 @@ theorem orderOf_residueProj_conjPlace (g : integralAdelicUnitaryGroup E ι)
   exact he.mp (transfer w.conjPlace (g ^ k) h)
 
 variable (E ι) in
-/-- The **reduction** `K₀ → ∏ᵢ GL_n(k_{wᵢ})` at a family `w` of finite places. -/
+/-- The *reduction* $`K_0 \to \prod_i \operatorname{GL}_n(k_{w_i})` at a family {lean}`w` of finite
+places. -/
 def residuePi {σ : Type*} (w : σ → HeightOneSpectrum (𝓞 E)) :
     integralAdelicUnitaryGroup E ι →* ∀ i, GL ι (ResidueField ((w i).adicCompletionIntegers E)) :=
   MonoidHom.pi fun i ↦ residueProj E ι (w i)
 
-/-- The component at `i` of the reduction at a family `w` is the reduction at `w i`. -/
+/-- The component at {lean}`i` of the reduction at a family {lean}`w` is the reduction at
+{lean}`w i`. -/
 @[simp]
 theorem residuePi_apply {σ : Type*} (w : σ → HeightOneSpectrum (𝓞 E))
     (g : integralAdelicUnitaryGroup E ι) (i : σ) :
@@ -206,8 +223,8 @@ theorem residuePi_apply {σ : Type*} (w : σ → HeightOneSpectrum (𝓞 E))
   (rfl)
 
 open FiniteAdeleRing in
-/-- The reduction at a family of places of an integral unitary matrix `a` over `Ô`, read in
-`K₀`, is its reduction as a matrix over `Ô`. -/
+/-- The reduction at a family of places of an integral unitary matrix {lean}`a` over
+{forward_lean}`Ô`, read in $`K_0`, is its reduction as a matrix over {forward_lean}`Ô`. -/
 @[simp]
 theorem residuePi_integralAdelicUnitaryGroupEquiv {σ : Type*}
     (w : σ → HeightOneSpectrum (𝓞 E)) (a : unitarySubgroup (GL ι (integralAdeles (𝓞 E) E))) :
@@ -259,10 +276,10 @@ theorem residuePi_ofSplitPlace {σ : Type*} [DecidableEq σ]
 
 /-! ### Surjectivity of the reduction at split places -/
 
-/-- **The reduction at places pairwise distinct and non-conjugate is surjective**, already on the
-elements of `K₀` supported on the places `wᵢ` and their conjugates. Here `w` is an arbitrary family
-of finite places with `wᵢ ≠ wⱼ` for `i ≠ j` and `conj wᵢ ≠ wⱼ` for all `i, j` (so every `wᵢ` is
-split). -/
+/-- *The reduction at places pairwise distinct and non-conjugate is surjective*, already on the
+elements of $`K_0` supported on the places $`w_i` and their conjugates. Here {lean}`w` is an
+arbitrary family of finite places with $`w_i \ne w_j` for $`i \ne j` and
+$`\operatorname{conj}(w_i) \ne w_j` for all $`i, j` (so every $`w_i` is split). -/
 theorem exists_mem_supportedOn_residuePi_eq {σ : Type*}
     {w : σ → HeightOneSpectrum (𝓞 E)} (hw : Function.Injective w)
     (hconj : ∀ i j, (w i).conjPlace ≠ w j)
@@ -279,7 +296,7 @@ theorem exists_mem_supportedOn_residuePi_eq {σ : Type*}
   obtain ⟨g, hsupp, hproj⟩ := exists_mem_supportedOn_integralProj_eq hw hconj k
   exact ⟨g, hsupp, funext fun i ↦ by rw [residuePi_apply, residueProj_apply, hproj i, hk i]⟩
 
-/-- **The reduction at places pairwise distinct and non-conjugate is surjective.** -/
+/-- *The reduction at places pairwise distinct and non-conjugate is surjective.* -/
 theorem residuePi_surjective {σ : Type*} {w : σ → HeightOneSpectrum (𝓞 E)}
     (hw : Function.Injective w) (hconj : ∀ i j, (w i).conjPlace ≠ w j) :
     Function.Surjective (residuePi E ι w) := fun x ↦
@@ -292,15 +309,15 @@ open integralAdelicUnitaryGroup finiteAdelicUnitaryGroup
 /-! ### The level cut out by a subgroup of the reductions -/
 
 variable (E ι) in
-/-- The **level cut out by** a subgroup `H` of `∏ᵢ GL_n(k_{wᵢ})`, for a family `w` of finite places:
-the subgroup `K_H = red⁻¹(H)` of `K₀`, read as a subgroup of `G_f`, where `red` is the reduction at
-the places `wᵢ`. -/
+/-- The *level cut out by* a subgroup {lean}`H` of $`\prod_i \operatorname{GL}_n(k_{w_i})`, for a
+family {lean}`w` of finite places: the subgroup $`K_H = \operatorname{red}^{-1}(H)` of $`K_0`, read
+as a subgroup of $`G_f`, where $`\operatorname{red}` is the reduction at the places $`w_i`. -/
 def residueLevel {σ : Type*} (w : σ → HeightOneSpectrum (𝓞 E))
     (H : Subgroup (∀ i, GL ι (ResidueField ((w i).adicCompletionIntegers E)))) :
     Subgroup (finiteAdelicUnitaryGroup E ι) :=
   (H.comap (residuePi E ι w)).map (integralAdelicUnitaryGroup E ι).subtype
 
-/-- The residue level is the inverse image of `H` under reduction, included into the finite
+/-- The residue level is the inverse image of {lean}`H` under reduction, included into the finite
 adelic unitary group. -/
 theorem residueLevel_def {σ : Type*} (w : σ → HeightOneSpectrum (𝓞 E))
     (H : Subgroup (∀ i, GL ι (ResidueField ((w i).adicCompletionIntegers E)))) :
@@ -311,22 +328,23 @@ theorem residueLevel_def {σ : Type*} (w : σ → HeightOneSpectrum (𝓞 E))
 variable {σ : Type*} {w : σ → HeightOneSpectrum (𝓞 E)}
   {H : Subgroup (∀ i, GL ι (ResidueField ((w i).adicCompletionIntegers E)))}
 
-/-- `g ∈ G_f` lies in `K_H` exactly when `g ∈ K₀` and the reduction of `g` lies in `H`. -/
+/-- $`g \in G_f` lies in $`K_H` exactly when $`g \in K_0` and the reduction of {lean}`g` lies in
+{lean}`H`. -/
 theorem mem_residueLevel_iff {g : finiteAdelicUnitaryGroup E ι} :
     g ∈ residueLevel E ι w H ↔
       ∃ hg : g ∈ integralAdelicUnitaryGroup E ι, residuePi E ι w ⟨g, hg⟩ ∈ H := by
   simp only [residueLevel, Subgroup.mem_map, Subgroup.mem_comap, Subgroup.coe_subtype]
   exact ⟨fun ⟨k, hk, hkg⟩ ↦ hkg ▸ ⟨k.property, hk⟩, fun ⟨hg, hgH⟩ ↦ ⟨⟨g, hg⟩, hgH, rfl⟩⟩
 
-/-- An element of `K₀` lies in `K_H` exactly when its reduction lies in `H`. -/
+/-- An element of $`K_0` lies in $`K_H` exactly when its reduction lies in {lean}`H`. -/
 @[simp]
 theorem coe_mem_residueLevel_iff {g : integralAdelicUnitaryGroup E ι} :
     (g : finiteAdelicUnitaryGroup E ι) ∈ residueLevel E ι w H ↔ residuePi E ι w g ∈ H :=
   mem_residueLevel_iff.trans ⟨fun ⟨_, h⟩ ↦ h, fun h ↦ ⟨g.property, h⟩⟩
 
-/-- If the level requires the identity at `w j` and the matrix reduces to the identity away from
-that conjugate pair at all tested places, its powers return to the level exactly at multiples
-of the order of its reduction at `w j`. -/
+/-- If the level requires the identity at {lean}`w j` and the matrix reduces to the identity away
+from that conjugate pair at all tested places, its powers return to the level exactly at multiples
+of the order of its reduction at {lean}`w j`. -/
 theorem integralAdelicUnitaryGroup.pow_mem_residueLevel_iff_orderOf_residueProj_dvd
     (g : integralAdelicUnitaryGroup E ι) (w : σ → HeightOneSpectrum (𝓞 E)) (j : σ)
     {H : Subgroup (∀ i, GL ι (ResidueField ((w i).adicCompletionIntegers E)))}
@@ -349,18 +367,18 @@ theorem integralAdelicUnitaryGroup.pow_mem_residueLevel_iff_orderOf_residueProj_
     simp [hs i he hc]
 
 variable (E ι w) in
-/-- `K_H` is contained in `K₀`. -/
+/-- $`K_H` is contained in $`K_0`. -/
 theorem residueLevel_le_integralAdelicUnitaryGroup (H) :
     residueLevel E ι w H ≤ integralAdelicUnitaryGroup E ι :=
   fun _ hg ↦ (mem_residueLevel_iff.1 hg).1
 
 variable (E ι w) in
-/-- `K_H` is monotone in `H`. -/
+/-- $`K_H` is monotone in $`H`. -/
 theorem residueLevel_mono : Monotone (residueLevel E ι w) :=
   fun _ _ hHH' ↦ Subgroup.map_mono (Subgroup.comap_mono hHH')
 
 variable (E ι w) in
-/-- The level cut out by the whole product is `K₀`. -/
+/-- The level cut out by the whole product is $`K_0`. -/
 @[simp]
 theorem residueLevel_top : residueLevel E ι w ⊤ = integralAdelicUnitaryGroup E ι := by
   rw [residueLevel, Subgroup.comap_top, ← MonoidHom.range_eq_map, Subgroup.range_subtype]
@@ -371,7 +389,7 @@ theorem residueLevel_bot_eq_map_ker :
     residueLevel E ι w ⊥ = (residuePi E ι w).ker.map (integralAdelicUnitaryGroup E ι).subtype := by
   rw [residueLevel, MonoidHom.comap_bot]
 
-/-- **`K_H` contains the elements of `K₀` trivial at every `wᵢ`.** -/
+/-- *$`K_H` contains the elements of $`K_0` trivial at every $`w_i`.* -/
 theorem inf_supportedOn_compl_le_residueLevel :
     integralAdelicUnitaryGroup E ι ⊓ supportedOn E ι (Set.range w)ᶜ ≤ residueLevel E ι w H := by
   rintro g ⟨hg, hgS⟩
@@ -391,8 +409,9 @@ theorem cut_compl_mem_residueLevel {S : Set (HeightOneSpectrum (𝓞 E))}
   inf_supportedOn_compl_le_residueLevel ⟨cut_mem_integralAdelicUnitaryGroup hSc hg,
     supportedOn_mono (Set.compl_subset_compl.mpr hwS) (cut_mem_supportedOn hSc g)⟩
 
-/-- The residue level is generated by its part supported off `S` and its part centralizing
-that supported subgroup, provided `S` is conjugation-stable and contains every residue place. -/
+/-- The residue level is generated by its part supported off {lean}`S` and its part centralizing
+that supported subgroup, provided {lean}`S` is conjugation-stable and contains every residue place.
+-/
 theorem residueLevel_le_inf_sup_inf_centralizer_supportedOn_compl
     {S : Set (HeightOneSpectrum (𝓞 E))} (hS : conjPlace ⁻¹' S = S) (hwS : Set.range w ⊆ S) :
     residueLevel E ι w H ≤ (residueLevel E ι w H ⊓ supportedOn E ι Sᶜ) ⊔
@@ -441,9 +460,9 @@ theorem relIndex_conj_residueLevel_subgroupOf_supportedOn_compl_ne_zero
     (by rw [Subgroup.coe_pointwise_smul]; exact (isOpen_integralAdelicUnitaryGroup E ι).smul _)
     (isCompact_integralAdelicUnitaryGroup E ι)
 
-/-- **`K_H` contains the principal level of every ideal contained in all the `wᵢ`**: an element
-congruent to `1` modulo `NÔ` has components congruent to `1` modulo the maximal ideal at every
-`wᵢ ⊇ N`. -/
+/-- *$`K_H` contains the principal level of every ideal contained in all the $`w_i`*: an element
+congruent to $`1` modulo $`N\hat{O}` has components congruent to $`1` modulo the maximal ideal at
+every $`w_i \supseteq N`. -/
 theorem principalUnitaryLevel_le_residueLevel {N : Ideal (𝓞 E)} (hN : ∀ i, N ≤ (w i).asIdeal) :
     principalUnitaryLevel E ι N ≤ residueLevel E ι w H := by
   intro g hg
@@ -461,8 +480,8 @@ theorem principalUnitaryLevel_le_residueLevel {N : Ideal (𝓞 E)} (hN : ∀ i, 
   · simp
   · simp [one_apply_ne hab]
 
-/-- **For a family with finite range, `K_H` is a level**: an open subgroup of `G_f` contained in
-`K₀`. -/
+/-- *For a family with finite range, $`K_H` is a level*: an open subgroup of $`G_f` contained in
+$`K_0`. -/
 theorem isUnitaryLevel_residueLevel (hw : (Set.range w).Finite) :
     IsUnitaryLevel (residueLevel E ι w H) := by
   refine (isUnitaryLevel_principalUnitaryLevel (N := ∏ p ∈ hw.toFinset, p.asIdeal) ?_).mono
@@ -472,8 +491,8 @@ theorem isUnitaryLevel_residueLevel (hw : (Set.range w).Finite) :
   rw [← Ideal.zero_eq_bot, Finset.prod_ne_zero_iff]
   exact fun p _ ↦ p.ne_bot
 
-/-- **The index of the level cut out by `H`.** For any family of places, pairwise distinct and
-pairwise non-conjugate, `[K₀ : K_H] = [∏ᵢ GL_n(k_{wᵢ}) : H]`. -/
+/-- *The index of the level cut out by {lean}`H`.* For any family of places, pairwise distinct and
+pairwise non-conjugate, $`[K_0 : K_H] = [\prod_i \operatorname{GL}_n(k_{w_i}) : H]`. -/
 theorem relIndex_residueLevel (hw : Function.Injective w)
     (hconj : ∀ i j, (w i).conjPlace ≠ w j) :
     (residueLevel E ι w H).relIndex (integralAdelicUnitaryGroup E ι) = H.index := by

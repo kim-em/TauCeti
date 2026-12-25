@@ -11,56 +11,72 @@ public import TauCeti.RingTheory.Norm.Quadratic
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.IntegralClosure
 import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.QuadraticNorm
 import TauCeti.NumberTheory.NumberField.Global.Adeles.ZhatUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The central scalar `c_w` of the Hecke elements at a split place
+# The central scalar $`c_w` of the Hecke elements at a split place
 
-Let `E` be a CM field, `𝔸_f` its finite adeles, `GU ⊆ GL_n(𝔸_f)` the unitary similitudes with
-rational multipliers (`TauCeti.unitarySimilitudes`) and `K₀ ⊆ E` an imaginary quadratic field. For
-a finite place `w` of `E` and a unit `π` of `E_w`, let `x_w` be the finite idele of `E` with
-component `π` at `w` and `1` elsewhere. The *central scalar* `c_w ∈ GL_n(𝔸_f)`
-(`TauCeti.centralScalar`) is the scalar matrix of the conjugate of the norm `N_{E/K₀}(x_w)`
-(`TauCeti.GlobalNumberFields.normUnitsOfAdicCompletion`), read in the finite adeles of `E`.
-With `π` a uniformizer it is the central factor of the Hecke elements `c_w^{-j} j_w(γᵀ)` at a
-split place `w`.
+Let $`E` be a CM field, $`\mathbb{A}_f` its finite adeles,
+$`GU \subseteq \operatorname{GL}_n(\mathbb{A}_f)` the unitary similitudes with rational multipliers
+({name}`TauCeti.unitarySimilitudes`) and $`K_0 \subseteq E` an imaginary quadratic field. For a
+finite place $`w` of $`E` and a unit $`\pi` of $`E_w`, let $`x_w` be the finite idele of $`E` with
+component $`\pi` at $`w` and $`1` elsewhere. The _central scalar_
+$`c_w \in \operatorname{GL}_n(\mathbb{A}_f)` ({forward}`TauCeti.centralScalar`) is the scalar matrix
+of the conjugate of the norm $`N_{E/K_0}(x_w)`
+({name}`TauCeti.GlobalNumberFields.normUnitsOfAdicCompletion`), read in the finite adeles of $`E`.
+With $`\pi` a uniformizer it is the central factor of the Hecke elements $`c_w^{-j} j_w(\gamma^T)`
+at a split place $`w`.
 
-* `c_w` lies in `GU`. For every finite idele `y` of `K₀`, the scalar matrix `conj(y)·1`
-  (`TauCeti.conjScalar`) satisfies `(conj(y)·1)* (conj(y)·1) = y conj(y)·1`, and
-  `y conj(y) = N_{K₀/ℚ}(y)` (`TauCeti.finiteAdeleExtension_mul_star`) is a finite idele of `ℚ`,
-  which in `𝔸_{E,f}` is a positive rational number times a unit of `Ô_ℚ`
-  (`NumberField.exists_pos_algebraMap_mul_finiteAdeleExtension_eq`).
-* `c_w` is central, and for integral `π` it is integral, and its component at `conj w` has
-  valuation at most that of `π`. Both follow by conjugation from the same facts about
-  `N_{E/K₀}(x_w)` itself, which hold for any extension of number fields: it is integral
-  (`TauCeti.GlobalNumberFields.normUnitsOfAdicCompletion_mem_integralAdeles`), and its component
-  at `w` is the image of the local norm `N_{E_w/K_{0,u}}(π)`, which `π` divides
-  (`TauCeti.GlobalNumberFields.valued_finiteAdeleExtension_normUnitsOfAdicCompletion_le`).
+* $`c_w` lies in $`GU`. For every finite idele $`y` of $`K_0`, the scalar matrix
+  $`\operatorname{conj}(y)\cdot1` ({forward}`TauCeti.conjScalar`) satisfies
+  $`(\operatorname{conj}(y)\cdot1)^* (\operatorname{conj}(y)\cdot1) = y \operatorname{conj}(y)\cdot1`,
+  and $`y \operatorname{conj}(y) = N_{K_0/\mathbb{Q}}(y)`
+  ({name}`TauCeti.finiteAdeleExtension_mul_star`) is a finite idele of $`\mathbb{Q}`, which in
+  $`\mathbb{A}_{E,f}` is a positive rational number times a unit of $`\hat{O}_{\mathbb{Q}}`
+  ({name}`NumberField.exists_pos_algebraMap_mul_finiteAdeleExtension_eq`).
+* $`c_w` is central, and for integral $`\pi` it is integral, and its component at
+  $`\operatorname{conj}(w)` has valuation at most that of $`\pi`. Both follow by conjugation from
+  the same facts about $`N_{E/K_0}(x_w)` itself, which hold for any extension of number fields: it
+  is integral ({name}`TauCeti.GlobalNumberFields.normUnitsOfAdicCompletion_mem_integralAdeles`), and
+  its component at $`w` is the image of the local norm $`N_{E_w/K_{0,u}}(\pi)`, which $`\pi` divides
+  ({name}`TauCeti.GlobalNumberFields.valued_finiteAdeleExtension_normUnitsOfAdicCompletion_le`).
 
 ## Main definitions
 
-* `TauCeti.conjScalar`: the scalar matrix `conj(y)·1` of a finite idele `y` of `K₀`.
-* `TauCeti.centralScalar`: the central scalar `c_w`.
+* {forward}`TauCeti.conjScalar`: the scalar matrix $`\operatorname{conj}(y)\cdot1` of a finite idele
+  $`y` of $`K_0`.
+* {forward}`TauCeti.centralScalar`: the central scalar $`c_w`.
 
 ## Main results
 
-* `TauCeti.conjScalar_mem_unitarySimilitudes`, `TauCeti.centralScalar_mem_unitarySimilitudes`:
-  `conj(y)·1 ∈ GU` and `c_w ∈ GU`.
-* `TauCeti.commute_centralScalar`: `c_w` is central.
-* `TauCeti.map_proj_centralScalar_self`: `c_w` is trivial at `w` when the place of `K₀` below `w`
-  is split.
-* `TauCeti.star_finiteAdeleExtension_normUnitsOfAdicCompletion_mem_integralAdeles`: the entries
-  of `c_w` are integral when `π` is.
-* `TauCeti.valued_star_finiteAdeleExtension_normUnitsOfAdicCompletion_conjPlace_le`: for integral
-  `π`, the component of `c_w` at `conj w` has valuation at most that of `π`.
+* {forward}`TauCeti.conjScalar_mem_unitarySimilitudes`,
+  {forward}`TauCeti.centralScalar_mem_unitarySimilitudes`: $`\operatorname{conj}(y)\cdot1 \in GU`
+  and $`c_w \in GU`.
+* {forward}`TauCeti.commute_centralScalar`: $`c_w` is central.
+* {forward}`TauCeti.map_proj_centralScalar_self`: $`c_w` is trivial at $`w` when the place of $`K_0`
+  below $`w` is split.
+* {forward}`TauCeti.star_finiteAdeleExtension_normUnitsOfAdicCompletion_mem_integralAdeles`: the
+  entries of $`c_w` are integral when $`\pi` is.
+* {forward}`TauCeti.valued_star_finiteAdeleExtension_normUnitsOfAdicCompletion_conjPlace_le`: for
+  integral $`\pi`, the component of $`c_w` at $`\operatorname{conj}(w)` has valuation at most that
+  of $`\pi`.
 
 ## Attribution
 
-Adapted from `New.Variety.centralScalar` in `src/Lib/Shimura/HeckeTower/HeckeData.lean`, and
-`New.Variety.mem_GU_centralScalar`, `New.Variety.uniformizerNorm_mem_Ô` and
-`New.Variety.v_uniformizerNorm_lt_one` in
-`src/Lib/Shimura/HeckeTower/Model.lean`, of the Riemann Hypothesis project of the Lean community
-(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit `bc0e48a9c6`),
-which descends from grh-lean (https://github.com/lsernau/grh-lean).
+Adapted from the source's definition of the central scalar in
+[src/Lib/Shimura/HeckeTower/HeckeData.lean][HeckeData], and the source's lemma that the central
+scalar lies in GU, the source's lemma that the uniformizer norm is integral and the source's lemma
+that the uniformizer norm has valuation less than one in
+[src/Lib/Shimura/HeckeTower/Model.lean][Model], of the Riemann Hypothesis project of the Lean
+community (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a]), which descends from grh-lean
+(https://github.com/lsernau/grh-lean).
+
+[HeckeData]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean
+[Model]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/Model.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -78,8 +94,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 variable (E K₀ n) in
-/-- The scalar matrix `conj(y)·1 ∈ GL_n(𝔸_{E,f})` of the conjugate of a finite idele `y` of a
-subfield `K₀ ⊆ E`, read in the finite adeles of `E`. -/
+/-- The scalar matrix $`\operatorname{conj}(y)\cdot1 \in \operatorname{GL}_n(\mathbb{A}_{E,f})` of
+the conjugate of a finite idele $`y` of a subfield $`K_0 \subseteq E`, read in the finite adeles of
+{lean}`E`. -/
 def conjScalar : (𝔸ᶠ[K₀])ˣ →* GL n 𝔸ᶠ[E] :=
   (Matrix.GeneralLinearGroup.scalar n).comp (Units.map ((finiteAdeleConj E : 𝔸ᶠ[E] →+* 𝔸ᶠ[E]).comp
     (finiteAdeleExtension (𝓞 K₀) K₀ (𝓞 E) E)).toMonoidHom)
@@ -90,13 +107,15 @@ theorem coe_conjScalar (y : (𝔸ᶠ[K₀])ˣ) :
       Matrix.scalar n (star (finiteAdeleExtension (𝓞 K₀) K₀ (𝓞 E) E y)) := by
   simp [conjScalar]
 
-/-- The scalar matrices `conjScalar E K₀ n y` are central in `GL_n(𝔸_{E,f})`. -/
+/-- The scalar matrices {lean}`conjScalar E K₀ n y` are central in
+$`\operatorname{GL}_n(\mathbb{A}_{E,f})`. -/
 theorem commute_conjScalar (y : (𝔸ᶠ[K₀])ˣ) (g : GL n 𝔸ᶠ[E]) : Commute (conjScalar E K₀ n y) g :=
   Matrix.GeneralLinearGroup.scalar_commute _ g
 
-/-- **Scalars from an imaginary quadratic subfield are unitary similitudes.** For an imaginary
-quadratic field `K₀ ⊆ E` and a finite idele `y` of `K₀`, the scalar matrix `conj(y)·1` lies in
-`GU`: its multiplier `y · conj y = N_{K₀/ℚ}(y)` is a finite idele of `ℚ`. -/
+/-- *Scalars from an imaginary quadratic subfield are unitary similitudes.* For an imaginary
+quadratic field $`K_0 \subseteq E` and a finite idele {lean}`y` of {lean}`K₀`, the scalar matrix
+$`\operatorname{conj}(y)\cdot1` lies in $`GU`: its multiplier
+$`y \cdot \operatorname{conj}(y) = N_{K_0/\mathbb{Q}}(y)` is a finite idele of $`\mathbb{Q}`. -/
 theorem conjScalar_mem_unitarySimilitudes [IsCMField K₀] [Algebra.IsQuadraticExtension ℚ K₀]
     (y : (𝔸ᶠ[K₀])ˣ) : conjScalar E K₀ n y ∈ unitarySimilitudes E n := by
   obtain ⟨c, hc, ε, h⟩ := exists_pos_algebraMap_mul_finiteAdeleExtension_eq E
@@ -114,7 +133,8 @@ theorem conjScalar_mem_unitarySimilitudes [IsCMField K₀] [Algebra.IsQuadraticE
 
 open scoped AdicCompletionExtension
 
-/-- For integral `π`, the conjugate of `N_{E/K₀}(x_w)`, read in `𝔸_{E,f}`, is integral. -/
+/-- For integral {lean}`π`, the conjugate of $`N_{E/K_0}(x_w)`, read in $`\mathbb{A}_{E,f}`, is
+integral. -/
 theorem star_finiteAdeleExtension_normUnitsOfAdicCompletion_mem_integralAdeles
     {w : HeightOneSpectrum (𝓞 E)} {π : (w.adicCompletion E)ˣ}
     (hπ : (π : w.adicCompletion E) ∈ w.adicCompletionIntegers E) :
@@ -127,8 +147,8 @@ theorem star_finiteAdeleExtension_normUnitsOfAdicCompletion_mem_integralAdeles
   exact HeightOneSpectrum.adicCompletionExtension_mem_adicCompletionIntegers K₀ E
     (u.under (𝓞 K₀)) u ⟨_, h _⟩
 
-/-- For integral `π`, the component at `conj w` of the conjugate of `N_{E/K₀}(x_w)`, read in
-`𝔸_{E,f}`, has valuation at most that of `π`. -/
+/-- For integral {lean}`π`, the component at $`\operatorname{conj}(w)` of the conjugate of
+$`N_{E/K_0}(x_w)`, read in $`\mathbb{A}_{E,f}`, has valuation at most that of {lean}`π`. -/
 theorem valued_star_finiteAdeleExtension_normUnitsOfAdicCompletion_conjPlace_le
     {w : HeightOneSpectrum (𝓞 E)} {π : (w.adicCompletion E)ˣ}
     (hπ : (π : w.adicCompletion E) ∈ w.adicCompletionIntegers E) :
@@ -138,9 +158,10 @@ theorem valued_star_finiteAdeleExtension_normUnitsOfAdicCompletion_conjPlace_le
   exact valued_finiteAdeleExtension_normUnitsOfAdicCompletion_le hπ
 
 variable (E K₀ n) in
-/-- **The central scalar `c_w`** at a finite place `w` of `E`, for a unit `π` of `E_w` (a
-uniformizer in the applications) and a subfield `K₀ ⊆ E`: the scalar matrix of the conjugate of the
-norm `N_{E/K₀}(x_w)` of the finite idele `x_w` with component `π` at `w` and `1` elsewhere. -/
+/-- *The central scalar $`c_w`* at a finite place {lean}`w` of {lean}`E`, for a unit {lean}`π` of
+$`E_w` (a uniformizer in the applications) and a subfield $`K_0 \subseteq E`: the scalar matrix of
+the conjugate of the norm $`N_{E/K_0}(x_w)` of the finite idele $`x_w` with component {lean}`π` at
+{lean}`w` and $`1` elsewhere. -/
 def centralScalar (w : HeightOneSpectrum (𝓞 E)) (π : (w.adicCompletion E)ˣ) :
     GL n 𝔸ᶠ[E] :=
   conjScalar E K₀ n (normUnitsOfAdicCompletion K₀ w π)
@@ -156,14 +177,15 @@ theorem coe_centralScalar (w : HeightOneSpectrum (𝓞 E)) (π : (w.adicCompleti
         (star (finiteAdeleExtension (𝓞 K₀) K₀ (𝓞 E) E (normUnitsOfAdicCompletion K₀ w π))) := by
   rw [centralScalar_def, coe_conjScalar]
 
-/-- `c_w` is central in `GL_n(𝔸_{E,f})`. -/
+/-- $`c_w` is central in $`\operatorname{GL}_n(\mathbb{A}_{E,f})`. -/
 theorem commute_centralScalar (w : HeightOneSpectrum (𝓞 E)) (π : (w.adicCompletion E)ˣ)
     (g : GL n 𝔸ᶠ[E]) : Commute (centralScalar E K₀ n w π) g :=
   commute_conjScalar _ g
 
-/-- **`c_w` is trivial at `w`** when the place `u` of `K₀` below `w` is split: the component of
-`c_w` at `w` is the conjugate of the component of `N_{E/K₀}(x_w)` at `conj w`, which lies over
-`conj u ≠ u`, where `N_{E/K₀}(x_w)` is `1`. -/
+/-- *$`c_w` is trivial at {lean}`w`* when the place $`u` of {lean}`K₀` below {lean}`w` is split: the
+component of $`c_w` at {lean}`w` is the conjugate of the component of $`N_{E/K_0}(x_w)` at
+$`\operatorname{conj}(w)`, which lies over $`\operatorname{conj}(u) \ne u`, where $`N_{E/K_0}(x_w)`
+is $`1`. -/
 theorem map_proj_centralScalar_self [IsCMField K₀] {w : HeightOneSpectrum (𝓞 E)}
     (hu : (w.under (𝓞 K₀)).conjPlace ≠ w.under (𝓞 K₀)) (π : (w.adicCompletion E)ˣ) :
     Matrix.GeneralLinearGroup.map (FiniteAdeleRing.proj E w : 𝔸ᶠ[E] →+* w.adicCompletion E)
@@ -184,7 +206,7 @@ theorem map_proj_centralScalar_self [IsCMField K₀] {w : HeightOneSpectrum (�
     Matrix.scalar_apply, Matrix.diagonal_map (map_zero _), ← Matrix.diagonal_one]
   simp only [RingHom.coe_coe, FiniteAdeleRing.proj_apply, h₁]
 
-/-- **`c_w` is a unitary similitude** for an imaginary quadratic field `K₀ ⊆ E`. -/
+/-- *$`c_w` is a unitary similitude* for an imaginary quadratic field $`K_0 \subseteq E`. -/
 theorem centralScalar_mem_unitarySimilitudes [IsCMField K₀]
     [Algebra.IsQuadraticExtension ℚ K₀] (w : HeightOneSpectrum (𝓞 E))
     (π : (w.adicCompletion E)ˣ) : centralScalar E K₀ n w π ∈ unitarySimilitudes E n :=

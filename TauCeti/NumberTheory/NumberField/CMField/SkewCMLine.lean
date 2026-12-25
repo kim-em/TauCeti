@@ -10,57 +10,68 @@ public import TauCeti.NumberTheory.NumberField.CMField.FractionalIdeal
 public import TauCeti.NumberTheory.NumberField.CMType.Basic
 import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.RingTheory.FractionalIdeal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew-Hermitian CM lines
 
-Let `K` be a CM field with complex conjugation `x ↦ conj x`, and let `𝔡⁻¹ = dual ℤ ℚ 1` be its
-inverse different, the trace dual of `𝓞 K`. For a fractional ideal `B` of `𝓞 K` and `δ ∈ K` with
-`conj δ = -δ`, the form `b(x, y) = δ x conj y` on `B` is skew-Hermitian. Following
-Feng–Galatius–Venkatesh, `(B, δ)` is a *skew CM line* of type `Φ`
-(`TauCeti.NumberField.IsCMField.IsSkewCMLine Φ B δ`) when `b` is perfect with values in `𝔡⁻¹`,
-that is `(δ) B conj B = 𝔡⁻¹`, and `Φ` is the set of complex embeddings `τ` with `Im τ(δ) > 0`.
+Let $`K` be a CM field with complex conjugation $`x \mapsto \operatorname{conj}(x)`, and let
+$`\mathfrak{d}^{-1} = \operatorname{dual}(\mathbb{Z}, \mathbb{Q}, 1)` be its inverse different, the
+trace dual of $`\mathcal{O} K`. For a fractional ideal $`B` of $`\mathcal{O} K` and $`\delta \in K`
+with $`\operatorname{conj}(\delta) = -\delta`, the form $`b(x, y) = \delta x \operatorname{conj}(y)`
+on $`B` is skew-Hermitian. Following Feng–Galatius–Venkatesh, $`(B, \delta)` is a _skew CM line_ of
+type $`\Phi` ({forward}`TauCeti.NumberField.IsCMField.IsSkewCMLine` Φ B δ) when $`b` is perfect with
+values in $`\mathfrak{d}^{-1}`, that is $`(\delta) B \operatorname{conj}(B) = \mathfrak{d}^{-1}`,
+and $`\Phi` is the set of complex embeddings $`\tau` with $`\operatorname{Im} \tau(\delta) > 0`.
 
-Perfection is stronger than `b` taking values in `𝔡⁻¹`: the equation `(δ) B conj B = 𝔡⁻¹` says
-that `B` is exactly the set of `x ∈ K` with `δ x conj y ∈ 𝔡⁻¹` for all `y ∈ B`. For instance, in
-`ℚ(i)` the inverse different is `(i/2)`, so `B = ℤ[i]` with `δ = i/2` is a skew CM line, while
-`δ = i` gives a form with values in `𝔡⁻¹` that is not perfect.
+Perfection is stronger than $`b` taking values in $`\mathfrak{d}^{-1}`: the equation
+$`(\delta) B \operatorname{conj}(B) = \mathfrak{d}^{-1}` says that $`B` is exactly the set of
+$`x \in K` with $`\delta x \operatorname{conj}(y) \in \mathfrak{d}^{-1}` for all $`y \in B`. For
+instance, in $`\mathbb{Q}(i)` the inverse different is $`(i/2)`, so $`B = \mathbb{Z}[i]` with
+$`\delta = i/2` is a skew CM line, while $`\delta = i` gives a form with values in
+$`\mathfrak{d}^{-1}` that is not perfect.
 
-The type of a skew CM line is a CM type, determined by the scalar. Tensoring with a Hermitian
-line `(X, t)`, where `conj t = t` and `(t) X conj X = 𝓞 K`, gives the skew CM line `(B X, δ t)`,
-whose type differs from `Φ` exactly at the embeddings at which `t` is negative. In particular,
-replacing `(B, δ)` by `((a) B, δ / (a conj a))` for `a ≠ 0` preserves the type, and negating `δ`
-replaces the type by its complement.
+The type of a skew CM line is a CM type, determined by the scalar. Tensoring with a Hermitian line
+$`(X, t)`, where $`\operatorname{conj}(t) = t` and $`(t) X \operatorname{conj}(X) = \mathcal{O} K`,
+gives the skew CM line $`(B X, \delta t)`, whose type differs from $`\Phi` exactly at the embeddings
+at which $`t` is negative. In particular, replacing $`(B, \delta)` by
+$`((a) B, \delta / (a \operatorname{conj}(a)))` for $`a \ne 0` preserves the type, and negating
+$`\delta` replaces the type by its complement.
 
 ## Main definitions
 
-* `TauCeti.NumberField.IsCMField.IsSkewCMLine Φ B δ`: `(B, δ)` is a skew CM line of type `Φ`.
-* `TauCeti.NumberField.IsCMField.IsSkewCMLine.toCMType`: the type of a skew CM line, as a
-  `TauCeti.CMType`.
+* {forward}`TauCeti.NumberField.IsCMField.IsSkewCMLine` Φ B δ: $`(B, \delta)` is a skew CM line of
+  type $`\Phi`.
+* {forward}`TauCeti.NumberField.IsCMField.IsSkewCMLine.toCMType`: the type of a skew CM line, as a
+  {name}`TauCeti.CMType`.
 
 ## Main results
 
-* `TauCeti.NumberField.IsCMField.spanSingleton_mul_mul_conjugateFractionalIdeal_eq_dual_one_iff`:
-  `(δ) B conj B = 𝔡⁻¹` if and only if `b` is perfect with values in `𝔡⁻¹`.
-* `TauCeti.NumberField.IsCMField.IsSkewCMLine.ne_zero`,
-  `TauCeti.NumberField.IsCMField.IsSkewCMLine.scalar_ne_zero`: the ideal and the scalar of a skew
-  CM line are nonzero, and `TauCeti.NumberField.IsCMField.IsSkewCMLine.im_ne_zero`: so is the
-  imaginary part of the scalar at every embedding.
-* `TauCeti.NumberField.IsCMField.IsSkewCMLine.mul`: tensoring with a Hermitian line, and its
-  special cases `TauCeti.NumberField.IsCMField.IsSkewCMLine.mul_of_forall_pos` (totally positive
-  lines preserve the type), `TauCeti.NumberField.IsCMField.IsSkewCMLine.spanSingleton_mul`
-  (change of representative), and
-  `TauCeti.NumberField.IsCMField.IsSkewCMLine.mul_mul_inv_conjugateFractionalIdeal`
-  (twisting by `L (conj L)⁻¹`).
-* `TauCeti.NumberField.IsCMField.IsSkewCMLine.neg`,
-  `TauCeti.NumberField.IsCMField.IsSkewCMLine.toCMType_neg`: negating the scalar complements the
-  type, that is, conjugates the CM type.
-* `TauCeti.NumberField.IsCMField.isSkewCMLine_one`: if `𝔡⁻¹ = (δ)` with `conj δ = -δ`, then
-  `(𝓞 K, δ)` is a skew CM line.
+* {forward}`TauCeti.NumberField.IsCMField.spanSingleton_mul_mul_conjugateFractionalIdeal_eq_dual_one_iff`:
+  $`(\delta) B \operatorname{conj}(B) = \mathfrak{d}^{-1}` if and only if $`b` is perfect with
+  values in $`\mathfrak{d}^{-1}`.
+* {forward}`TauCeti.NumberField.IsCMField.IsSkewCMLine.ne_zero`,
+  {forward}`TauCeti.NumberField.IsCMField.IsSkewCMLine.scalar_ne_zero`: the ideal and the scalar of
+  a skew CM line are nonzero, and {forward}`TauCeti.NumberField.IsCMField.IsSkewCMLine.im_ne_zero`:
+  so is the imaginary part of the scalar at every embedding.
+* {forward}`TauCeti.NumberField.IsCMField.IsSkewCMLine.mul`: tensoring with a Hermitian line, and
+  its special cases {forward}`TauCeti.NumberField.IsCMField.IsSkewCMLine.mul_of_forall_pos` (totally
+  positive lines preserve the type),
+  {forward}`TauCeti.NumberField.IsCMField.IsSkewCMLine.spanSingleton_mul` (change of
+  representative), and
+  {forward}`TauCeti.NumberField.IsCMField.IsSkewCMLine.mul_mul_inv_conjugateFractionalIdeal`
+  (twisting by $`L \operatorname{conj}(L)^{-1}`).
+* {forward}`TauCeti.NumberField.IsCMField.IsSkewCMLine.neg`,
+  {forward}`TauCeti.NumberField.IsCMField.IsSkewCMLine.toCMType_neg`: negating the scalar
+  complements the type, that is, conjugates the CM type.
+* {forward}`TauCeti.NumberField.IsCMField.isSkewCMLine_one`: if $`\mathfrak{d}^{-1} = (\delta)` with
+  $`\operatorname{conj}(\delta) = -\delta`, then $`(\mathcal{O} K, \delta)` is a skew CM line.
 
 ## References
 
-* T. Feng, S. Galatius, A. Venkatesh, *The Galois action on symplectic K-theory*,
+* T. Feng, S. Galatius, A. Venkatesh, _The Galois action on symplectic K-theory_,
   Invent. Math. 230 (2022), §4.2, Definitions 4.3 and 4.4, and the proof of Proposition 4.7.
 -/
 
@@ -83,9 +94,11 @@ private theorem spanSingleton_mul_mul_conjugateFractionalIdeal_ne_dual_one
   have h1 : dual ℤ ℚ (1 : FractionalIdeal (𝓞 K)⁰ K) ≠ 0 := dual_ne_zero ℤ ℚ one_ne_zero
   rcases h with rfl | rfl <;> simpa using h1.symm
 
-/-- The form `b(x, y) = δ x conj y` on a fractional ideal `B` of a CM field is perfect with values
-in the inverse different `𝔡⁻¹ = dual ℤ ℚ 1`, in the sense that `B` is exactly the set of `x` with
-`δ x conj y ∈ 𝔡⁻¹` for all `y ∈ B`, if and only if `(δ) B conj B = 𝔡⁻¹`. -/
+/-- The form $`b(x, y) = \delta x \operatorname{conj}(y)` on a fractional ideal {lean}`B` of a CM
+field is perfect with values in the inverse different
+$`\mathfrak{d}^{-1} = \operatorname{dual}(\mathbb{Z}, \mathbb{Q}, 1)`, in the sense that {lean}`B`
+is exactly the set of $`x` with $`\delta x \operatorname{conj}(y) \in \mathfrak{d}^{-1}` for all
+$`y \in B`, if and only if $`(\delta) B \operatorname{conj}(B) = \mathfrak{d}^{-1}`. -/
 theorem spanSingleton_mul_mul_conjugateFractionalIdeal_eq_dual_one_iff
     {B : FractionalIdeal (𝓞 K)⁰ K} {δ : K} :
     spanSingleton (𝓞 K)⁰ δ * B * conjugateFractionalIdeal K B = dual ℤ ℚ 1 ↔
@@ -118,11 +131,14 @@ theorem spanSingleton_mul_mul_conjugateFractionalIdeal_eq_dual_one_iff
   simp_rw [key, ← FractionalIdeal.ext_iff, eq_div_iff hC]
   rw [mul_left_comm, mul_assoc]
 
-/-- `(B, δ)` is a *skew CM line* of type `Φ` in the CM field `K`: the skew-Hermitian form
-`b(x, y) = δ x conj y` on the fractional ideal `B` is perfect with values in the inverse
-different `𝔡⁻¹ = dual ℤ ℚ 1`, and `Φ` is the set of complex embeddings `τ` with `Im τ(δ) > 0`.
-Then `B ≠ 0` and `δ ≠ 0` (`IsSkewCMLine.ne_zero`, `IsSkewCMLine.scalar_ne_zero`), and `Φ` is a
-CM type (`IsSkewCMLine.toCMType`). See Feng–Galatius–Venkatesh, Definitions 4.3 and 4.4. -/
+/-- $`(B, \delta)` is a _skew CM line_ of type {lean}`Φ` in the CM field {lean}`K`: the
+skew-Hermitian form $`b(x, y) = \delta x \operatorname{conj}(y)` on the fractional ideal {lean}`B`
+is perfect with values in the inverse different
+$`\mathfrak{d}^{-1} = \operatorname{dual}(\mathbb{Z}, \mathbb{Q}, 1)`, and {lean}`Φ` is the set of
+complex embeddings $`\tau` with $`\operatorname{Im} \tau(\delta) > 0`. Then $`B \ne 0` and
+$`\delta \ne 0` ({forward}`IsSkewCMLine.ne_zero`, {forward}`IsSkewCMLine.scalar_ne_zero`), and
+{lean}`Φ` is a CM type ({forward}`IsSkewCMLine.toCMType`). See Feng–Galatius–Venkatesh, Definitions
+4.3 and 4.4. -/
 structure IsSkewCMLine (Φ : Set (K →+* ℂ)) (B : FractionalIdeal (𝓞 K)⁰ K) (δ : K) : Prop where
   /-- The scalar is purely imaginary, so that the form is skew-Hermitian. -/
   complexConj_eq_neg : complexConj K δ = -δ
@@ -146,8 +162,8 @@ theorem scalar_ne_zero (h : IsSkewCMLine Φ B δ) : δ ≠ 0 := fun hδ ↦
   spanSingleton_mul_mul_conjugateFractionalIdeal_ne_dual_one (.inr hδ)
     h.spanSingleton_mul_mul_eq_dual
 
-/-- The form of a skew CM line is perfect: `B` is exactly the set of `x` with `δ x conj y ∈ 𝔡⁻¹`
-for all `y ∈ B`. -/
+/-- The form of a skew CM line is perfect: {lean}`B` is exactly the set of {lean}`x` with
+$`\delta x \operatorname{conj}(y) \in \mathfrak{d}^{-1}` for all $`y \in B`. -/
 theorem mem_iff (h : IsSkewCMLine Φ B δ) (x : K) :
     x ∈ B ↔ ∀ y ∈ B, δ * x * complexConj K y ∈ dual ℤ ℚ (1 : FractionalIdeal (𝓞 K)⁰ K) :=
   spanSingleton_mul_mul_conjugateFractionalIdeal_eq_dual_one_iff.1
@@ -184,10 +200,11 @@ theorem coe_toCMType (h : IsSkewCMLine Φ B δ) : (h.toCMType : Set (K →+* ℂ
 theorem mem_toCMType (h : IsSkewCMLine Φ B δ) {τ : K →+* ℂ} : τ ∈ h.toCMType ↔ τ ∈ Φ :=
   Iff.rfl
 
-/-- **Tensoring with a Hermitian line.** Let `t ∈ K` be fixed by conjugation and `X` a fractional
-ideal with `(t) X conj X = 𝓞 K`, so that `(x, y) ↦ t x conj y` is a perfect Hermitian form on
-`X`. Then `(B X, δ t)` is a skew CM line, whose type agrees with `Φ` exactly at the embeddings at
-which `t` is positive. -/
+/-- *Tensoring with a Hermitian line.* Let $`t \in K` be fixed by conjugation and {lean}`X` a
+fractional ideal with $`(t) X \operatorname{conj}(X) = \mathcal{O} K`, so that
+$`(x, y) \mapsto t x \operatorname{conj}(y)` is a perfect Hermitian form on {lean}`X`. Then
+$`(B X, \delta t)` is a skew CM line, whose type agrees with {lean}`Φ` exactly at the embeddings at
+which {lean}`t` is positive. -/
 theorem mul (h : IsSkewCMLine Φ B δ) {t : K} (ht : complexConj K t = t)
     {X : FractionalIdeal (𝓞 K)⁰ K}
     (hX : spanSingleton (𝓞 K)⁰ t * X * conjugateFractionalIdeal K X = 1) :
@@ -213,8 +230,8 @@ theorem mul_of_forall_pos (h : IsSkewCMLine Φ B δ) {t : K} (ht : complexConj K
     IsSkewCMLine Φ (B * X) (δ * t) := by
   simpa [hpos] using h.mul ht hX
 
-/-- **Change of representative.** For `a ≠ 0`, replacing `B` by `(a) B` and `δ` by
-`δ / (a conj a)` gives a skew CM line of the same type. -/
+/-- *Change of representative.* For $`a \ne 0`, replacing {lean}`B` by $`(a) B` and {lean}`δ` by
+$`\delta / (a \operatorname{conj}(a))` gives a skew CM line of the same type. -/
 theorem spanSingleton_mul (h : IsSkewCMLine Φ B δ) {a : K} (ha : a ≠ 0) :
     IsSkewCMLine Φ (spanSingleton (𝓞 K)⁰ a * B) (δ / (a * complexConj K a)) := by
   have hconj : complexConj K a ≠ 0 := (_root_.map_ne_zero _).2 ha
@@ -227,8 +244,8 @@ theorem spanSingleton_mul (h : IsSkewCMLine Φ B δ) {a : K} (ha : a ≠ 0) :
   · rw [conjugateFractionalIdeal_spanSingleton, ← map_mul, ← map_mul, mul_assoc,
       inv_mul_cancel₀ (mul_ne_zero ha hconj), map_one]
 
-/-- Twisting a skew CM line by `L (conj L)⁻¹` for a nonzero fractional ideal `L` gives a skew CM
-line with the same scalar and type. -/
+/-- Twisting a skew CM line by $`L \operatorname{conj}(L)^{-1}` for a nonzero fractional ideal
+{lean}`L` gives a skew CM line with the same scalar and type. -/
 theorem mul_mul_inv_conjugateFractionalIdeal (h : IsSkewCMLine Φ B δ)
     {L : FractionalIdeal (𝓞 K)⁰ K} (hL : L ≠ 0) :
     IsSkewCMLine Φ (B * (L * (conjugateFractionalIdeal K L)⁻¹)) δ := by
@@ -257,8 +274,9 @@ theorem toCMType_neg (h : IsSkewCMLine Φ B δ) : h.neg.toCMType = star h.toCMTy
 
 end IsSkewCMLine
 
-/-- If the inverse different is generated by `δ` with `conj δ = -δ`, then `(𝓞 K, δ)` is a skew CM
-line, whose type is determined by `δ`. -/
+/-- If the inverse different is generated by {lean}`δ` with
+$`\operatorname{conj}(\delta) = -\delta`, then {lean}`(𝓞 K, δ)` is a skew CM line, whose type is
+determined by {lean}`δ`. -/
 theorem isSkewCMLine_one {δ : K} (hδ : complexConj K δ = -δ)
     (hdual : spanSingleton (𝓞 K)⁰ δ = dual ℤ ℚ 1) :
     IsSkewCMLine {τ : K →+* ℂ | 0 < (τ δ).im} 1 δ where

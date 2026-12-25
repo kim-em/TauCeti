@@ -8,52 +8,66 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PrincipalLevel
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.BorelSpace
 import TauCeti.MeasureTheory.Group.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Haar measure of the finite adelic unitary group
 
-Let `E` be a CM field and `G_f = U(1_n)(𝔸_f)` its finite adelic unitary group
-(`TauCeti.finiteAdelicUnitaryGroup`), with the open compact subgroup `K₀ = G_f ∩ GL_n(Ô)`
-(`TauCeti.integralAdelicUnitaryGroup`). The group `G_f` is locally compact, and it carries the
-Borel σ-algebra: the finite adeles are Polish, so are the matrices over them and their units
-`GL_n(𝔸_f)`, whose σ-algebra pulled back along `Units.val` is Borel (`Units.borelSpace`), and
-`G_f` is a second-countable subspace, so its Haar measure is σ-finite.
+Let $`E` be a CM field and $`G_f = U(1_n)(\mathbb{A}_f)` its finite adelic unitary group
+({name}`TauCeti.finiteAdelicUnitaryGroup`), with the open compact subgroup
+$`K_0 = G_f \cap \operatorname{GL}_n(\hat{O})` ({name}`TauCeti.integralAdelicUnitaryGroup`). The
+group $`G_f` is locally compact, and it carries the Borel σ-algebra: the finite adeles are Polish,
+so are the matrices over them and their units $`\operatorname{GL}_n(\mathbb{A}_f)`, whose σ-algebra
+pulled back along {name}`Units.val` is Borel ({name}`Units.borelSpace`), and $`G_f` is a
+second-countable subspace, so its Haar measure is σ-finite.
 
-This file defines the left Haar measure `TauCeti.finiteAdelicUnitaryGroup.haar E ι` of `G_f`
-normalised by `vol(K₀) = 1`, and computes the volume of every level `K` (an open subgroup of
-`K₀`, `TauCeti.IsUnitaryLevel`): `vol(K) = [K₀ : K]⁻¹`. Callers pass `haar E ι` explicitly rather
-than installing a default `MeasureSpace` instance, and the level volume supplies the `[K₀ : K]⁻¹`
-coefficient in quotient integrals expressed as class sums.
+This file defines the left Haar measure {forward}`TauCeti.finiteAdelicUnitaryGroup.haar` of
+$`G_f` normalised by $`\operatorname{vol}(K_0) = 1`, and computes the volume of every level $`K`
+(an open subgroup of $`K_0`, {name}`TauCeti.IsUnitaryLevel`):
+$`\operatorname{vol}(K) = [K_0 : K]^{-1}`. Callers pass
+{forward (full := TauCeti.finiteAdelicUnitaryGroup.haar)}`haar` explicitly rather than installing a
+default {name (full := MeasureTheory.MeasureSpace)}`MeasureSpace` instance, and the level volume
+supplies the $`[K_0 : K]^{-1}` coefficient in quotient integrals expressed as class sums.
 
 ## Main definitions
 
-* `TauCeti.integralAdelicUnitaryGroup.positiveCompacts E ι`: `K₀` as a compact set with nonempty
-  interior, on which the Haar measure is normalised.
-* `TauCeti.finiteAdelicUnitaryGroup.haar E ι`: the left Haar measure on `G_f` with
-  `vol(K₀) = 1`.
+* {forward}`TauCeti.integralAdelicUnitaryGroup.positiveCompacts`: $`K_0` as a compact set with
+  nonempty interior, on which the Haar measure is normalised.
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.haar`: the left Haar measure on $`G_f` with
+  $`\operatorname{vol}(K_0) = 1`.
 
 ## Main results
 
-* `TauCeti.finiteAdelicUnitaryGroup.haar_integralAdelicUnitaryGroup`: `vol(K₀) = 1`.
-* `TauCeti.IsUnitaryLevel.haar_eq_inv_relIndex`: `vol(K) = [K₀ : K]⁻¹` for every level `K`, with
-  the real-valued form `TauCeti.IsUnitaryLevel.haar_real_eq_inv_relIndex`.
-* Instances: `G_∞(s)` (`TauCeti.infiniteAdelicUnitaryGroup`), `G_f` and `G(s) = G_∞(s) × G_f`
-  (`TauCeti.adelicUnitaryGroup`) are second countable, and multiplication on `G(s)` is
-  measurable. As `G_f` is also locally compact, it is σ-compact, so its Haar measure is σ-finite
-  (`MeasureTheory.Measure.IsHaarMeasure.sigmaFinite`).
+* {forward}`TauCeti.finiteAdelicUnitaryGroup.haar_integralAdelicUnitaryGroup`:
+  $`\operatorname{vol}(K_0) = 1`.
+* {forward}`TauCeti.IsUnitaryLevel.haar_eq_inv_relIndex`: $`\operatorname{vol}(K) = [K_0 : K]^{-1}`
+  for every level $`K`, with the real-valued form
+  {forward}`TauCeti.IsUnitaryLevel.haar_real_eq_inv_relIndex`.
+* Instances: $`G_{\infty}(s)` ({name}`TauCeti.infiniteAdelicUnitaryGroup`), $`G_f` and
+  $`G(s) = G_{\infty}(s) \times G_f` ({name}`TauCeti.adelicUnitaryGroup`) are second countable, and
+  multiplication on $`G(s)` is measurable. As $`G_f` is also locally compact, it is σ-compact, so
+  its Haar measure is σ-finite ({name}`MeasureTheory.Measure.IsHaarMeasure.sigmaFinite`).
 
 ## Attribution
 
-The normalisation and the volume of a level follow the `MeasureSpace` instance on `New.Gf`,
-`New.volume_stdLevel` (`src/Lib/Adelic/Unitary/Defs.lean`) and
-`New.measureReal_eq_inv_stdLevelIndex` (`src/Lib/Adelic/Reduction/DefiniteClassSums.lean`) of
-grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC,
-commit `72fead1`) [ShortProof]. The formalization here is independent of that code.
+The normalisation and the volume of a level follow the
+{name (full := MeasureTheory.MeasureSpace)}`MeasureSpace` instance on the source's group New.Gf, the
+source's lemma New.volume_stdLevel ([src/Lib/Adelic/Unitary/Defs.lean][Defs]) and the source's lemma
+New.measureReal_eq_inv_stdLevelIndex
+([src/Lib/Adelic/Reduction/DefiniteClassSums.lean][DefiniteClassSums]) of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC, commit
+[72fead1][grhlean-72fead1]) \[ShortProof\]. The formalization here is independent of that code.
 
 ## References
 
-* A. Borel, *Some finiteness properties of adele groups over number fields*, Publ. Math. IHÉS 16
+* A. Borel, _Some finiteness properties of adele groups over number fields_, Publ. Math. IHÉS 16
   (1963), §§4–5.
+
+[Defs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Unitary/Defs.lean
+[DefiniteClassSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/DefiniteClassSums.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -68,8 +82,8 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {ι : Type*} [Finty
   [DecidableEq ι]
 
 variable (E ι) in
-/-- `K₀ = G_f ∩ GL_n(Ô)` as a compact subset of `G_f` with nonempty interior: it is compact and
-open. -/
+/-- $`K_0 = G_f \cap \operatorname{GL}_n(\hat{O})` as a compact subset of $`G_f` with nonempty
+interior: it is compact and open. -/
 def integralAdelicUnitaryGroup.positiveCompacts :
     TopologicalSpace.PositiveCompacts (finiteAdelicUnitaryGroup E ι) where
   carrier := integralAdelicUnitaryGroup E ι
@@ -94,15 +108,15 @@ theorem integralAdelicUnitaryGroup.mem_positiveCompacts_iff
 namespace finiteAdelicUnitaryGroup
 
 variable (E ι) in
-/-- The **Haar measure of `G_f`**: the left Haar measure of the finite adelic unitary group
-`G_f = U(1_n)(𝔸_f)` normalised so that its open compact subgroup `K₀ = G_f ∩ GL_n(Ô)` has mass
-one. -/
+/-- The *Haar measure of $`G_f`*: the left Haar measure of the finite adelic unitary group
+$`G_f = U(1_n)(\mathbb{A}_f)` normalised so that its open compact subgroup
+$`K_0 = G_f \cap \operatorname{GL}_n(\hat{O})` has mass one. -/
 def haar : Measure (finiteAdelicUnitaryGroup E ι) :=
   haarMeasure (integralAdelicUnitaryGroup.positiveCompacts E ι)
 
 variable (E ι) in
-/-- The Haar measure of `G_f` is Mathlib's Haar measure normalised on the positive compact set
-`K₀`. -/
+/-- The Haar measure of $`G_f` is Mathlib's Haar measure normalised on the positive compact set
+$`K_0`. -/
 theorem haar_def : haar E ι = haarMeasure (integralAdelicUnitaryGroup.positiveCompacts E ι) :=
   (rfl)
 
@@ -110,12 +124,12 @@ instance : (haar E ι).IsHaarMeasure := by
   rw [haar_def]
   infer_instance
 
-/-- `G_f` is second countable, as a subspace of `GL_n(𝔸_f)`. -/
+/-- $`G_f` is second countable, as a subspace of $`\operatorname{GL}_n(\mathbb{A}_f)`. -/
 instance : SecondCountableTopology (finiteAdelicUnitaryGroup E ι) :=
   TopologicalSpace.Subtype.secondCountableTopology _
 
 variable (E ι) in
-/-- **The normalisation of the Haar measure of `G_f`**: `vol(K₀) = 1`. -/
+/-- *The normalisation of the Haar measure of $`G_f`*: $`\operatorname{vol}(K_0) = 1`. -/
 @[simp]
 theorem haar_integralAdelicUnitaryGroup :
     haar E ι (integralAdelicUnitaryGroup E ι) = 1 := by
@@ -123,7 +137,8 @@ theorem haar_integralAdelicUnitaryGroup :
   rwa [integralAdelicUnitaryGroup.coe_positiveCompacts, ← haar_def] at h
 
 variable (E ι) in
-/-- **The real-valued normalisation of the Haar measure of `G_f`**: `vol_ℝ(K₀) = 1`. -/
+/-- *The real-valued normalisation of the Haar measure of $`G_f`*:
+$`\operatorname{vol}_{\mathbb{R}}(K_0) = 1`. -/
 @[simp]
 theorem haar_real_integralAdelicUnitaryGroup :
     (haar E ι).real (integralAdelicUnitaryGroup E ι) = 1 := by
@@ -131,7 +146,7 @@ theorem haar_real_integralAdelicUnitaryGroup :
 
 end finiteAdelicUnitaryGroup
 
-/-- `G_∞(s)` is second countable, as a subspace of `GL_n(E_∞)`. -/
+/-- $`G_{\infty}(s)` is second countable, as a subspace of $`\operatorname{GL}_n(E_{\infty})`. -/
 instance {s : ι → ℤˣ} : SecondCountableTopology (infiniteAdelicUnitaryGroup E s) :=
   TopologicalSpace.Subtype.secondCountableTopology _
 
@@ -139,11 +154,12 @@ namespace adelicUnitaryGroup
 
 variable {s : ι → ℤˣ}
 
-/-- `G(s)` is second countable, as a subspace of `GL_n(E_∞) × GL_n(𝔸_f)`. -/
+/-- $`G(s)` is second countable, as a subspace of
+$`\operatorname{GL}_n(E_{\infty}) \times \operatorname{GL}_n(\mathbb{A}_f)`. -/
 instance : SecondCountableTopology (adelicUnitaryGroup E s) :=
   TopologicalSpace.Subtype.secondCountableTopology _
 
-/-- Multiplication on `G(s)` is measurable for its Borel σ-algebra. -/
+/-- Multiplication on $`G(s)` is measurable for its Borel σ-algebra. -/
 instance : MeasurableMul (adelicUnitaryGroup E s) :=
   ContinuousMul.measurableMul
 
@@ -172,8 +188,8 @@ open finiteAdelicUnitaryGroup
 
 variable {K : Subgroup (finiteAdelicUnitaryGroup E ι)}
 
-/-- **The volume of a level**: for a level `K`, an open subgroup of `K₀`, the Haar measure of
-`G_f` with `vol(K₀) = 1` gives `vol(K) = [K₀ : K]⁻¹`. -/
+/-- *The volume of a level*: for a level {lean}`K`, an open subgroup of $`K_0`, the Haar measure of
+$`G_f` with $`\operatorname{vol}(K_0) = 1` gives $`\operatorname{vol}(K) = [K_0 : K]^{-1}`. -/
 theorem haar_eq_inv_relIndex (hK : IsUnitaryLevel K) :
     haar E ι K = (K.relIndex (integralAdelicUnitaryGroup E ι) : ℝ≥0∞)⁻¹ := by
   -- `K = K ⊓ K₀`, whose volume is computed for every left-invariant `μ` with `μ(K₀) = 1`.
@@ -181,7 +197,8 @@ theorem haar_eq_inv_relIndex (hK : IsUnitaryLevel K) :
     hK.isOpen (haar E ι) (haar_integralAdelicUnitaryGroup E ι)
   rwa [inf_eq_left.mpr hK.le_integralAdelicUnitaryGroup] at h
 
-/-- **The volume of a level, as a real number**: `vol(K) = [K₀ : K]⁻¹` for a level `K`. -/
+/-- *The volume of a level, as a real number*: $`\operatorname{vol}(K) = [K_0 : K]^{-1}` for a level
+{lean}`K`. -/
 theorem haar_real_eq_inv_relIndex (hK : IsUnitaryLevel K) :
     (haar E ι).real K = (K.relIndex (integralAdelicUnitaryGroup E ι) : ℝ)⁻¹ := by
   simp [measureReal_def, hK.haar_eq_inv_relIndex]

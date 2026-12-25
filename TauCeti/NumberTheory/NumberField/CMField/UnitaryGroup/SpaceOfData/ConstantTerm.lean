@@ -7,37 +7,49 @@ module
 
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.SubspaceMean.Basic
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.SpaceOfData.ThetaFunctional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant terms along the coordinates of positive degree
 
-Let `V = (J, x)` be a hermitian space over a CM field `E` with an adelic frame of signs `s` on
-`ι`, and `deg : ι → ℤ` a degree with `J r r' = 0` when `deg r + deg r' > 0`. Then the subspace
-`Z₊` of vectors supported in positive degree is isotropic. For a bounded form `θ` on `𝒮(V)`
-invariant under `x⁻¹ E^ι` and a finite measure `ν` on `Z₊(𝔸) / Z₊(E)`, the *constant term* at an
-adelic vector `w` is the continuous linear form `f ↦ ∫ θ (ϱ (x⁻¹ v) ϱ (x⁻¹ w) f) dν(v)`.
+Let $`V = (J, x)` be a hermitian space over a CM field $`E` with an adelic frame of signs $`s` on
+$`\iota`, and $`\deg : \iota \to \mathbb{Z}` a degree with $`J(r, r') = 0` when
+$`\deg r + \deg r' > 0`. Then the subspace $`Z_+` of vectors supported in positive degree is
+isotropic. For a bounded form $`\theta` on $`\mathcal{S}(V)` invariant under $`x^{-1} E^{\iota}` and
+a finite measure $`\nu` on $`Z_+(\mathbb{A}) / Z_+(E)`, the _constant term_ at an adelic vector $`w`
+is the continuous linear form
+$`f \mapsto \int \theta(\varrho(x^{-1} v)\,\varrho(x^{-1} w)\, f)\, d\nu(v)`.
 
 ## Main definitions
 
-* `TauCeti.posDegreeSubspace`: the vectors of `E^ι` vanishing on the coordinates of degree `≤ 0`.
-* `TauCeti.FramedHermitianSpace.constantTerm`: the constant term at `w`, a form on `𝒮(V)`.
+* {forward}`TauCeti.posDegreeSubspace`: the vectors of $`E^{\iota}` vanishing on the coordinates of
+  degree $`\le 0`.
+* {forward}`TauCeti.FramedHermitianSpace.constantTerm`: the constant term at $`w`, a form on
+  $`\mathcal{S}(V)`.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.gramForm_eq_zero_of_mem_posDegreeSubspace`: `Z₊` is isotropic.
-* `TauCeti.FramedHermitianSpace.adelicHeisenbergDatum_posDegree_rationalVectors_eq_one`: the
-  adelic datum pairs `Z₊(𝔸)` trivially with the rational vectors of degree `≥ 0`.
-* `TauCeti.FramedHermitianSpace.constantTerm_eq_integral`: the constant term as a mean.
-* `TauCeti.FramedHermitianSpace.constantTerm_algebraMap_comp_congr`: rational shift invariance.
-* `TauCeti.FramedHermitianSpace.constantTerm_eq_adelicHeisenbergDatum_mul`: the shift law.
+* {forward}`TauCeti.FramedHermitianSpace.gramForm_eq_zero_of_mem_posDegreeSubspace`: $`Z_+` is
+  isotropic.
+* {forward}`TauCeti.FramedHermitianSpace.adelicHeisenbergDatum_posDegree_rationalVectors_eq_one`:
+  the adelic datum pairs $`Z_+(\mathbb{A})` trivially with the rational vectors of degree $`\ge 0`.
+* {forward}`TauCeti.FramedHermitianSpace.constantTerm_eq_integral`: the constant term as a mean.
+* {forward}`TauCeti.FramedHermitianSpace.constantTerm_algebraMap_comp_congr`: rational shift
+  invariance.
+* {forward}`TauCeti.FramedHermitianSpace.constantTerm_eq_adelicHeisenbergDatum_mul`: the shift law.
 
 ## References
 
-Adapted from `New.Grading.constTerm`, `New.Grading.constTerm_congr_rat` and
-`New.Grading.constTerm_eq_homBicharacter_mul` in `grh/src/Lib/Weil/Periods/ConstantTerm.lean` of
-grh-lean (https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/ConstantTerm.lean,
-Apache 2.0, Copyright 2026 Anthropic, PBC). There `θ` is evaluation at `0` on a space of graded
-homomorphisms; here the space, the degree and `θ` are arbitrary.
+Adapted from the source's constant-term definition, its lemma on the congruence of the constant term
+under rational vectors and its lemma writing the constant term as a homomorphism bicharacter times a
+constant term in [grh/src/Lib/Weil/Periods/ConstantTerm.lean][ConstantTerm] of grh-lean
+(https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/ConstantTerm.lean,
+Apache 2.0, Copyright 2026 Anthropic, PBC). There $`\theta` is evaluation at $`0` on a space of
+graded homomorphisms; here the space, the degree and $`\theta` are arbitrary.
+
+[ConstantTerm]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/ConstantTerm.lean
 -/
 
 public section
@@ -51,17 +63,19 @@ namespace TauCeti
 variable {E : Type*} [Field E] [NumberField E] {ι : Type*} {deg : ι → ℤ}
 
 variable (E) in
-/-- The subspace `Z₊` of `E^ι` of the vectors vanishing on the coordinates of degree `≤ 0`. -/
+/-- The subspace $`Z_+` of $`E^{\iota}` of the vectors vanishing on the coordinates of degree
+$`\le 0`. -/
 def posDegreeSubspace (deg : ι → ℤ) : Submodule E (ι → E) :=
   Submodule.pi {r | deg r ≤ 0} fun _ ↦ ⊥
 
 omit [NumberField E] in
-/-- A vector lies in `Z₊` iff it vanishes on the coordinates of degree `≤ 0`. -/
+/-- A vector lies in $`Z_+` iff it vanishes on the coordinates of degree $`\le 0`. -/
 @[simp] theorem mem_posDegreeSubspace {γ : ι → E} :
     γ ∈ posDegreeSubspace E deg ↔ ∀ r, deg r ≤ 0 → γ r = 0 := by
   simp [posDegreeSubspace, Submodule.mem_pi]
 
-/-- An adelic vector lies in `Z₊(𝔸)` iff it vanishes on the coordinates of degree `≤ 0`. -/
+/-- An adelic vector lies in $`Z_+(\mathbb{A})` iff it vanishes on the coordinates of degree
+$`\le 0`. -/
 @[simp] theorem mem_adelicPoints_posDegreeSubspace [Finite ι] {a : ι → 𝔸[E]} :
     a ∈ (posDegreeSubspace E deg).adelicPoints ↔ ∀ r, deg r ≤ 0 → a r = 0 :=
   Submodule.mem_adelicPoints_pi_bot_iff
@@ -69,7 +83,7 @@ omit [NumberField E] in
 namespace FramedHermitianSpace
 variable [IsCMField E] [Fintype ι] [DecidableEq ι] {s : ι → ℤˣ} (V : FramedHermitianSpace E s)
 
-/-- If `J r r' = 0` whenever `deg r + deg r' > 0`, then `Z₊` is isotropic for `J`. -/
+/-- If $`J(r, r') = 0` whenever $`\deg r + \deg r' > 0`, then $`Z_+` is isotropic for {name}`J`. -/
 theorem gramForm_eq_zero_of_mem_posDegreeSubspace
     (hdeg : ∀ r r', 0 < deg r + deg r' → V.gram r r' = 0) {γ η : ι → E}
     (hγ : γ ∈ posDegreeSubspace E deg) (hη : η ∈ posDegreeSubspace E deg) :
@@ -80,8 +94,9 @@ theorem gramForm_eq_zero_of_mem_posDegreeSubspace
   refine Finset.sum_eq_zero fun r' _ ↦ (le_or_gt (deg r') 0).elim
     (fun hr' ↦ by simp [mem_posDegreeSubspace.1 hη r' hr']) fun hr' ↦ by simp [hdeg r r' (by omega)]
 
-/-- If `J r r' = 0` whenever `deg r + deg r' > 0`, the adelic datum pairs an adelic point `a`
-of `Z₊` trivially with a rational vector `δ` vanishing on the coordinates of negative degree. -/
+/-- If $`J(r, r') = 0` whenever $`\deg r + \deg r' > 0`, the adelic datum pairs an adelic point
+{lean}`a` of $`Z_+` trivially with a rational vector {lean}`δ` vanishing on the coordinates of
+negative degree. -/
 theorem adelicHeisenbergDatum_posDegree_rationalVectors_eq_one
     (hdeg : ∀ r r', 0 < deg r + deg r' → V.gram r r' = 0) (t : E) (ht : t ∈ skewAdjoint E)
     {a : ι → 𝔸[E]} (ha : a ∈ (posDegreeSubspace E deg).adelicPoints) {δ : ι → E}
@@ -105,26 +120,28 @@ variable {Φ : CMType E} (W : WeilData Φ) (hdeg : ∀ r r', 0 < deg r + deg r' 
   (ν : Measure ((posDegreeSubspace E deg).adelicPoints ⧸
     (posDegreeSubspace E deg).rationalPoints)) [IsFiniteMeasure ν]
 
-/-- The **constant term** at an adelic vector `w` in frame coordinates, along positive degree:
-the continuous linear form sending `f` to the `ν`-mean of `θ (ϱ (x⁻¹ v) ϱ (x⁻¹ w) f)` over `v`. -/
+/-- The *constant term* at an adelic vector {lean}`w` in frame coordinates, along positive degree:
+the continuous linear form sending $`f` to the {lean}`ν`-mean of
+$`\theta(\varrho(x^{-1} v)\,\varrho(x^{-1} w)\, f)` over $`v`. -/
 def constantTerm (w : ι → 𝔸[E]) : W.spaceOfData s →L[ℂ] ℂ :=
   (V.subspaceMean W (fun _ hγ _ hη ↦ V.gramForm_eq_zero_of_mem_posDegreeSubspace hdeg hγ hη)
     (fun γ _ ↦ hθ γ) ν).comp (W.dataHeisenbergRep s (V.frameCoords.symm w))
 
-/-- The constant term at `w` is the subspace mean of `ϱ (x⁻¹ w) f`. -/
+/-- The constant term at {lean}`w` is the subspace mean of $`\varrho(x^{-1} w)\, f`. -/
 theorem constantTerm_eq_subspaceMean (w : ι → 𝔸[E]) (f : W.spaceOfData s) :
     V.constantTerm W hdeg hθ ν w f = V.subspaceMean W
       (fun _ hγ _ hη ↦ V.gramForm_eq_zero_of_mem_posDegreeSubspace hdeg hγ hη) (fun γ _ ↦ hθ γ)
       ν (W.dataHeisenbergRep s (V.frameCoords.symm w) f) := by
   rw [constantTerm, ContinuousLinearMap.comp_apply]
 
-/-- The constant term at `w` has norm at most `ν(Z₊(𝔸) / Z₊(E)) ‖θ‖`. -/
+/-- The constant term at {lean}`w` has norm at most $`\nu(Z_+(\mathbb{A}) / Z_+(E)) \|\theta\|`. -/
 theorem norm_constantTerm_le (w : ι → 𝔸[E]) :
     ‖V.constantTerm W hdeg hθ ν w‖ ≤ ν.real Set.univ * ‖θ‖ :=
   (ContinuousLinearMap.opNorm_comp_le _ _).trans <| (mul_le_of_le_one_right (norm_nonneg _)
     (ContinuousLinearMap.opNorm_le_bound _ zero_le_one (by simp))).trans (norm_subspaceMean_le ..)
 
-/-- The constant term is the `ν`-integral of `θ (ϱ (x⁻¹ v) ϱ (x⁻¹ w) f)`, `v` a representative. -/
+/-- The constant term is the {lean}`ν`-integral of
+$`\theta(\varrho(x^{-1} v)\,\varrho(x^{-1} w)\, f)`, $`v` a representative. -/
 theorem constantTerm_eq_integral (w : ι → 𝔸[E]) (f : W.spaceOfData s) :
     V.constantTerm W hdeg hθ ν w f =
       ∫ q, θ (W.dataHeisenbergRep s
@@ -132,7 +149,7 @@ theorem constantTerm_eq_integral (w : ι → 𝔸[E]) (f : W.spaceOfData s) :
         (W.dataHeisenbergRep s (V.frameCoords.symm w) f)) ∂ν :=
   (constantTerm_eq_subspaceMean ..).trans (subspaceMean_apply ..)
 
-/-- **The constant terms at rational vectors agreeing in negative degree agree.** -/
+/-- *The constant terms at rational vectors agreeing in negative degree agree.* -/
 theorem constantTerm_algebraMap_comp_congr {γ γ' : ι → E} (h : ∀ r, deg r < 0 → γ r = γ' r)
     (f : W.spaceOfData s) :
     V.constantTerm W hdeg hθ ν (algebraMap E 𝔸[E] ∘ γ) f =
@@ -153,8 +170,9 @@ theorem constantTerm_algebraMap_comp_congr {γ γ' : ι → E} (h : ∀ r, deg r
     rw [← ϱ.apply_add_of_apply_eq_one h₁, add_comm, ϱ.apply_add_of_apply_eq_one h₂]
   rw [hγ, ϱ.apply_add_of_apply_eq_one h₃, hc, hθ]
 
-/-- **The constant term under a change of degree `≥ 1`**: if `w` and `w'` agree in degree `≤ 0`,
-the constant term at `w'` is `β_s (x⁻¹ w, x⁻¹ w')` times that at `w`, for `ν` right-invariant. -/
+/-- *The constant term under a change of degree $`\ge 1`*: if {lean}`w` and {lean}`w'` agree in
+degree $`\le 0`, the constant term at {lean}`w'` is $`\beta_s(x^{-1} w, x^{-1} w')` times that at
+{lean}`w`, for {lean}`ν` right-invariant. -/
 theorem constantTerm_eq_adelicHeisenbergDatum_mul
     [MeasurableAdd ((posDegreeSubspace E deg).adelicPoints ⧸
       (posDegreeSubspace E deg).rationalPoints)] [ν.IsAddRightInvariant]

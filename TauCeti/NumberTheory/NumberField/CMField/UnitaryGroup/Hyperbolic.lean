@@ -10,44 +10,51 @@ public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Matrix
 public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.InvSqrtTwo
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.InvertibleTwo
 public import Mathlib.Algebra.Lie.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hyperbolic space with an adelic frame
 
-Let `E` be a CM field with maximal real subfield `E⁺`, and `p` a finite set. The **hyperbolic
-space** `H_p` has Gram matrix `J = (0 1; 1 0)` on `p ⊕ p` (Mathlib's `LieAlgebra.Orthogonal.JD p
-E`). Its form has signature `(|p|, |p|)` at every infinite place, and at every finite place `v` of
-`E⁺` it is isometric to the standard form once a finite adele `c` with `conj c · c = −1` and a
-finite adele `ε` with `ε + conj ε = 1` are given: at a nonsplit place `v` this is an isometry over
-the unique completion of `E` above `v`, while at a split place `v` the isometry acts on the pair
-`E_w × E_{conj w}` of conjugate completions above `v` (where `x* J x = 1` couples `x_w` and
-`x_{conj w}`). This file makes `H_p` a hermitian space with an adelic frame of signs `+1` on the
-first and `−1` on the second copy of `p` (`TauCeti.FramedHermitianSpace.hyperbolic`), with the
-frame
+Let $`E` be a CM field with maximal real subfield $`E^+`, and $`p` a finite set. The *hyperbolic
+space* $`H_p` has Gram matrix $`J = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}` on $`p \oplus p`
+(Mathlib's {name}`LieAlgebra.Orthogonal.JD` applied to $`p` and $`E`). Its form has signature
+$`(|p|, |p|)` at every infinite place, and at every finite place $`v` of $`E^+` it is isometric to
+the standard form once a finite adele $`c` with $`\operatorname{conj}(c) \cdot c = -1` and a finite
+adele $`\varepsilon` with $`\varepsilon + \operatorname{conj}(\varepsilon) = 1` are given: at a
+nonsplit place $`v` this is an isometry over the unique completion of $`E` above $`v`, while at a
+split place $`v` the isometry acts on the pair $`E_w \times E_{\operatorname{conj}(w)}` of conjugate
+completions above $`v` (where $`x^* J x = 1` couples $`x_w` and $`x_{\operatorname{conj}(w)}`). This
+file makes $`H_p` a hermitian space with an adelic frame of signs $`+1` on the first and $`-1` on
+the second copy of $`p` ({forward}`TauCeti.FramedHermitianSpace.hyperbolic`), with the frame
 
-```text
+```
 x_∞ = (1/√2) (1 −1; 1 1),        x_f = (1 −c; ε c·conj ε).
 ```
 
-At the infinite places `x_∞* J x_∞ = diag(1, −1)`, and at the finite places `x_f* J x_f = 1`
-because `conj c · c = −1` and `ε + conj ε = 1`. The inverses are
-`x_∞⁻¹ = (1/√2) (1 1; −1 1)` and `x_f⁻¹ = (conj ε 1; conj c·ε −conj c)`.
+At the infinite places $`x_{\infty}^*(J, x_{\infty}) = \operatorname{diag}(1, -1)`, and at the
+finite places $`x_f^* J x_f = 1` because $`\operatorname{conj}(c) \cdot c = -1` and
+$`\varepsilon + \operatorname{conj}(\varepsilon) = 1`. The inverses are
+$`x_{\infty}^{-1} = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}` and
+$`x_f^{-1} = \begin{pmatrix} \operatorname{conj}(\varepsilon) & 1 \\ \operatorname{conj}(c) \cdot \varepsilon & -\operatorname{conj}(c) \end{pmatrix}`.
 
-When `c` and `ε` are integral, the frame and its inverse are orthonormal at the infinite places and
-integral at the finite places (`TauCeti.FramedHermitianSpace.isOrthoIntegral_frame_hyperbolic`,
-`TauCeti.FramedHermitianSpace.isOrthoIntegral_inv_frame_hyperbolic`). Such `c` exists when `E`
-contains a primitive fourth and a primitive seventh root of unity
-(`NumberField.IsCMField.exists_star_mul_self_eq_neg_one`), and such `ε` is supplied by Weil data
-(`TauCeti.WeilData.traceOne`).
+When $`c` and $`\varepsilon` are integral, the frame and its inverse are orthonormal at the infinite
+places and integral at the finite places
+({forward}`TauCeti.FramedHermitianSpace.isOrthoIntegral_frame_hyperbolic`,
+{forward}`TauCeti.FramedHermitianSpace.isOrthoIntegral_inv_frame_hyperbolic`). Such $`c` exists when
+$`E` contains a primitive fourth and a primitive seventh root of unity
+({name (scope := "TauCeti.NumberTheory.NumberField.CMField.IntegralAdeleNorm")}`NumberField.IsCMField.exists_star_mul_self_eq_neg_one`),
+and such $`\varepsilon` is supplied by Weil data
+({name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Weil.Data")}`TauCeti.WeilData.traceOne`).
 
 ## Attribution
 
-The space and the two orthonormality statements follow `New.hyperbolicSpace`,
-`New.Exchange.isOrthoIntegral_hyperbolicSpace_x` and
-`New.Exchange.isOrthoIntegral_hyperbolicSpace_x_inv` in
-`src/Lib/Weil/MixedModel/IsotropicSplitting.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where `c` and
-`ε` are fixed choices; the formalization here is independent of that code.
+The space and the two orthonormality statements follow the source's definition of the hyperbolic
+space, its orthonormality lemma for the frame and its orthonormality lemma for the inverse frame in
+the source file src/Lib/Weil/MixedModel/IsotropicSplitting.lean of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where $`c` and
+$`\varepsilon` are fixed choices; the formalization here is independent of that code.
 -/
 
 public section
@@ -82,8 +89,9 @@ private theorem hyperbolicFrameInfMat_mul_conjTranspose :
     Matrix.mul_smul, smul_smul, ← Matrix.mul_smul, mul_comm (invSqrtTwo E), h]
   exact pd_inv p (InfiniteAdeleRing E)
 
-/-- The archimedean frame `(1/√2) (1 −1; 1 1)` of the hyperbolic space, with inverse
-`(1/√2) (1 1; −1 1)`. -/
+/-- The archimedean frame $`\frac{1}{\sqrt{2}} \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}` of the
+hyperbolic space, with inverse $`\frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}`.
+-/
 private def hyperbolicFrameInf : GL (p ⊕ p) (InfiniteAdeleRing E) :=
   Units.mkOfMulEqOne (hyperbolicFrameInfMat p) (star (invSqrtTwo E) • (PD p (InfiniteAdeleRing E))ᵀ)
     (by
@@ -129,8 +137,12 @@ private theorem hyperbolicFrameFinInvMat_mul {c ε : 𝔸ᶠ[E]} (hc : star c * 
   rw [hyperbolicFrameFinInvMat, hyperbolicFrameFinMat, fromBlocks_multiply, ← fromBlocks_one]
   simp [smul_smul, -neg_smul, ← add_smul, h₁, h₂, h₃]
 
-/-- The finite frame `(1 −c; ε c·conj ε)` of the hyperbolic space, with inverse
-`(conj ε 1; conj c·ε −conj c)`, for `conj c · c = −1` and `ε + conj ε = 1`. -/
+/-- The finite frame
+$`\begin{pmatrix} 1 & -c \\ \varepsilon & c \cdot \operatorname{conj}(\varepsilon) \end{pmatrix}` of
+the hyperbolic space, with inverse
+$`\begin{pmatrix} \operatorname{conj}(\varepsilon) & 1 \\ \operatorname{conj}(c) \cdot \varepsilon & -\operatorname{conj}(c) \end{pmatrix}`,
+for $`\operatorname{conj}(c) \cdot c = -1` and
+$`\varepsilon + \operatorname{conj}(\varepsilon) = 1`. -/
 private def hyperbolicFrameFin {c ε : 𝔸ᶠ[E]} (hc : star c * c = -1) (hε : ε + star ε = 1) :
     GL (p ⊕ p) 𝔸ᶠ[E] :=
   Units.mkOfMulEqOne (hyperbolicFrameFinMat c ε) (hyperbolicFrameFinInvMat c ε)
@@ -154,10 +166,13 @@ private theorem val_inv_hyperbolicFrameFin {c ε : 𝔸ᶠ[E]} (hc : star c * c 
 
 variable (p)
 
-/-- The **hyperbolic space** `H_p` with an adelic frame of signs `+1` on the first and `−1` on the
-second copy of `p`: the Gram matrix `(0 1; 1 0)` on `p ⊕ p`, with the frame
-`x_∞ = (1/√2) (1 −1; 1 1)` and `x_f = (1 −c; ε c·conj ε)`, for finite adeles `c` with
-`conj c · c = −1` and `ε` with `ε + conj ε = 1`. -/
+/-- The *hyperbolic space* $`H_p` with an adelic frame of signs $`+1` on the first and $`-1` on the
+second copy of {lean}`p`: the Gram matrix $`\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}` on
+$`p \oplus p`, with the frame
+$`x_{\infty} = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}` and
+$`x_f = \begin{pmatrix} 1 & -c \\ \varepsilon & c \cdot \operatorname{conj}(\varepsilon) \end{pmatrix}`,
+for finite adeles {lean}`c` with $`\operatorname{conj}(c) \cdot c = -1` and {lean}`ε` with
+$`\varepsilon + \operatorname{conj}(\varepsilon) = 1`. -/
 def hyperbolic {c ε : 𝔸ᶠ[E]} (hc : star c * c = -1) (hε : ε + star ε = 1) :
     FramedHermitianSpace E (Sum.elim (1 : p → ℤˣ) (-1 : p → ℤˣ)) where
   gram := JD p E
@@ -179,12 +194,13 @@ def hyperbolic {c ε : 𝔸ᶠ[E]} (hc : star c * c = -1) (hε : ε + star ε = 
 
 variable {c ε : 𝔸ᶠ[E]} (hc : star c * c = -1) (hε : ε + star ε = 1)
 
-/-- The Gram matrix of `H_p` is `(0 1; 1 0)`. -/
+/-- The Gram matrix of $`H_p` is $`\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}`. -/
 @[simp]
 theorem gram_hyperbolic : (hyperbolic p hc hε).gram = JD p E :=
   (rfl)
 
-/-- The archimedean frame of `H_p` is `(1/√2) (1 −1; 1 1)`. -/
+/-- The archimedean frame of $`H_p` is
+$`\frac{1}{\sqrt{2}} \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}`. -/
 @[simp]
 theorem val_frame_fst_hyperbolic :
     ((hyperbolic p hc hε).frame.1 : Matrix (p ⊕ p) (p ⊕ p) (InfiniteAdeleRing E)) =
@@ -192,7 +208,8 @@ theorem val_frame_fst_hyperbolic :
   dsimp only [hyperbolic]
   rw [val_hyperbolicFrameInf, hyperbolicFrameInfMat, PD]
 
-/-- The inverse of the archimedean frame of `H_p` is `(1/√2) (1 1; −1 1)`. -/
+/-- The inverse of the archimedean frame of $`H_p` is
+$`\frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}`. -/
 @[simp↓]
 theorem val_inv_frame_fst_hyperbolic :
     (↑(hyperbolic p hc hε).frame.1⁻¹ : Matrix (p ⊕ p) (p ⊕ p) (InfiniteAdeleRing E)) =
@@ -201,7 +218,9 @@ theorem val_inv_frame_fst_hyperbolic :
   rw [val_inv_hyperbolicFrameInf, star_invSqrtTwo]
   simp [PD, fromBlocks_transpose]
 
-/-- The finite frame of `H_p` is `(1 −c; ε c·conj ε)`. -/
+/-- The finite frame of $`H_p` is
+$`\begin{pmatrix} 1 & -c \\ \varepsilon & c \cdot \operatorname{conj}(\varepsilon) \end{pmatrix}`.
+-/
 @[simp]
 theorem val_frame_snd_hyperbolic :
     ((hyperbolic p hc hε).frame.2 : Matrix (p ⊕ p) (p ⊕ p) 𝔸ᶠ[E]) =
@@ -209,7 +228,9 @@ theorem val_frame_snd_hyperbolic :
   dsimp only [hyperbolic]
   rw [val_hyperbolicFrameFin, hyperbolicFrameFinMat]
 
-/-- The inverse of the finite frame of `H_p` is `(conj ε 1; conj c·ε −conj c)`. -/
+/-- The inverse of the finite frame of $`H_p` is
+$`\begin{pmatrix} \operatorname{conj}(\varepsilon) & 1 \\ \operatorname{conj}(c) \cdot \varepsilon & -\operatorname{conj}(c) \end{pmatrix}`.
+-/
 @[simp↓]
 theorem val_inv_frame_snd_hyperbolic :
     (↑(hyperbolic p hc hε).frame.2⁻¹ : Matrix (p ⊕ p) (p ⊕ p) 𝔸ᶠ[E]) =
@@ -221,7 +242,7 @@ variable (hcO : c ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E)
   (hεO : ε ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E)
 include hcO hεO
 
-/-- **The frame of `H_p` is orthonormal and integral** when `c` and `ε` are integral. -/
+/-- *The frame of $`H_p` is orthonormal and integral* when {lean}`c` and {lean}`ε` are integral. -/
 theorem isOrthoIntegral_frame_hyperbolic :
     IsOrthoIntegral (((hyperbolic p hc hε).frame.1 : Matrix (p ⊕ p) (p ⊕ p) (InfiniteAdeleRing E)),
       ((hyperbolic p hc hε).frame.2 : Matrix (p ⊕ p) (p ⊕ p) 𝔸ᶠ[E])) where
@@ -247,8 +268,8 @@ theorem isOrthoIntegral_frame_hyperbolic :
     · rw [fromBlocks_apply₂₂, Matrix.smul_one_eq_diagonal]
       exact (Matrix.diagonal_mem_matrix_iff (zero_mem _)).2 (fun _ ↦ mul_mem hcO hstar) i j
 
-/-- **The inverse of the frame of `H_p` is orthonormal and integral** when `c` and `ε` are
-integral. -/
+/-- *The inverse of the frame of $`H_p` is orthonormal and integral* when {lean}`c` and {lean}`ε`
+are integral. -/
 theorem isOrthoIntegral_inv_frame_hyperbolic :
     IsOrthoIntegral
       ((↑(hyperbolic p hc hε).frame.1⁻¹ : Matrix (p ⊕ p) (p ⊕ p) (InfiniteAdeleRing E)),

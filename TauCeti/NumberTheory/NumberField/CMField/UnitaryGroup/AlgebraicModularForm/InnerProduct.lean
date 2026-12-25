@@ -9,18 +9,22 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm
 public import TauCeti.GroupTheory.DoubleCoset.ClassSum
 
+set_option doc.verso true
+
 /-!
 # The class inner product on algebraic modular forms
 
-The evaluations at representatives of the finite adelic double cosets determine an algebraic
-modular form. Pulling back the finite `ℓ²` product gives an inner product on the space of forms
-of a character level. When the level is free, this is the class sum of the pointwise inner
-products. With isometric rational action and unitary level character, it is independent of the
-choice of representatives.
+The evaluations at representatives of the finite adelic double cosets determine an algebraic modular
+form. Pulling back the finite $`\mathcal{l}^2` product gives an inner product on the space of forms
+of a character level. When the level is free, this is the class sum of the pointwise inner products.
+With isometric rational action and unitary level character, it is independent of the choice of
+representatives.
 
-The free-level sum is the pairing of `New.LevelPlaces.LevelForm.inner_eq_valueCoord` in
-`Lib/Adelic/AutomorphicForms/PAdicGauge.lean` of
+The free-level sum is the pairing of the source's lemma expressing the level-form inner product
+through value coordinates in [Lib/Adelic/AutomorphicForms/PAdicGauge.lean][PAdicGauge] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh).
+
+[PAdicGauge]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean
 -/
 
 public section
@@ -101,7 +105,7 @@ local notation "Classes" => DoubleCoset.Quotient
   (K : Set (finiteAdelicUnitaryGroup E ι))
 local notation "Forms" => V.algebraicModularFormsOfLevel ρ K χ
 
-/-- Pull back the finite `ℓ²` inner product along the injective class evaluation map. -/
+/-- Pull back the finite $`\mathcal{l}^2` inner product along the injective class evaluation map. -/
 abbrev levelClassInnerProductSpace :
     letI := V.levelClassNormedAddCommGroup ρ K χ
     InnerProductSpace 𝕜 Forms :=

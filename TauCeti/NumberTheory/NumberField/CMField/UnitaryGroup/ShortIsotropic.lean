@@ -12,36 +12,46 @@ import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PointLattice.Basic
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.TraceCoordinates
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Discrete
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short isotropic subspaces of adelically framed Hermitian spaces
 
-The Hermitian pairing of lattice vectors is integral at the finite places. At each infinite
-place its norm is bounded by the product of their Euclidean lengths, even for indefinite
-signs. Thus two sufficiently short lattice vectors are orthogonal
-(`star_dotProduct_gram_mulVec_eq_zero_of_vectorLength_mul_lt_one`). Applied to initial segments
-of a short basis, this orthogonality criterion produces an isotropic subspace and a short spanning
-family of its orthogonal complement, as needed to estimate unipotent radicals in the cusp.
+The Hermitian pairing of lattice vectors is integral at the finite places. At each infinite place
+its norm is bounded by the product of their Euclidean lengths, even for indefinite signs. Thus two
+sufficiently short lattice vectors are orthogonal
+({forward (full := TauCeti.FramedHermitianSpace.star_dotProduct_gram_mulVec_eq_zero_of_vectorLength_mul_lt_one)}`star_dotProduct_gram_mulVec_eq_zero_of_vectorLength_mul_lt_one`).
+Applied to initial segments of a short basis, this orthogonality criterion produces an isotropic
+subspace and a short spanning family of its orthogonal complement, as needed to estimate unipotent
+radicals in the cusp.
 
-Applied to a single vector, the criterion shows that a shortest nonzero lattice vector is
-isotropic whenever the first minimum is below one
-(`exists_isotropic_vectorLength_eq_firstMinimum`). At a point `g` of height greater than one,
-this gives an isotropic vector of length `(height g)⁻¹` in the moved lattice
-(`exists_isotropic_vectorLength_eq_inv_height`).
+Applied to a single vector, the criterion shows that a shortest nonzero lattice vector is isotropic
+whenever the first minimum is below one
+({forward (full := TauCeti.FramedHermitianSpace.exists_isotropic_vectorLength_eq_firstMinimum)}`exists_isotropic_vectorLength_eq_firstMinimum`).
+At a point $`g` of height greater than one, this gives an isotropic vector of length
+$`\operatorname{height}(g)^{-1}` in the moved lattice
+({forward (full := TauCeti.FramedHermitianSpace.exists_isotropic_vectorLength_eq_inv_height)}`exists_isotropic_vectorLength_eq_inv_height`).
 
-The short-frame step is that of `New.Space.exists_cuspFrame` in
-[`Lib/Adelic/AutomorphicForms/Cuspidality.lean` of lsernau/grh-lean][short-proof].
+The short-frame step is that of the source's cusp-frame existence lemma in
+[Lib/Adelic/AutomorphicForms/Cuspidality.lean of lsernau/grh-lean][short-proof].
 
-The short isotropic vector at a point of large height is `New.Space.exists_short_isotropic` in
-`src/Lib/Weil/DualPair/ShortIsotropicVectors.lean` of leanprover-community/riemann-hypothesis
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache-2.0,
-descended from lsernau/grh-lean), where the bound is `2 / height g` for heights above `2`. Its
-isotropy step, the orthogonality of two short lattice vectors, is
-`New.Space.form_eq_zero_of_norm_mul_lt_one` in
-`src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean` of the same repository, the counterpart of
-`star_dotProduct_gram_mulVec_eq_zero_of_vectorLength_mul_lt_one`.
+The short isotropic vector at a point of large height is the source's short isotropic vector lemma
+in [src/Lib/Weil/DualPair/ShortIsotropicVectors.lean][ShortIsotropicVectors] of
+leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis,
+commit [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache-2.0, descended from lsernau/grh-lean), where
+the bound is $`2 / \operatorname{height}(g)` for heights above $`2`. Its isotropy step, the
+orthogonality of two short lattice vectors, is the source's orthogonality lemma in
+[src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean][FirstMinimumShortBases] of the same
+repository, the counterpart of
+{forward (full := TauCeti.FramedHermitianSpace.star_dotProduct_gram_mulVec_eq_zero_of_vectorLength_mul_lt_one)}`star_dotProduct_gram_mulVec_eq_zero_of_vectorLength_mul_lt_one`.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/Cuspidality.lean
+
+[ShortIsotropicVectors]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ShortIsotropicVectors.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[FirstMinimumShortBases]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean
 -/
 
 public section
@@ -69,8 +79,8 @@ theorem star_dotProduct_gram_mulVec_eq_zero_of_vectorLength_mul_lt_one {x y : ι
     exact V.finiteForm_mem_integralAdeles 1 ((V.mem_finiteLattice_one_iff x).2 hx)
       ((V.mem_finiteLattice_one_iff y).2 hy)
 
-/-- If the first minimum of `V` is below one, the lattice of `V` contains a nonzero isotropic
-vector whose length is exactly the first minimum. -/
+/-- If the first minimum of {lean}`V` is below one, the lattice of {lean}`V` contains a nonzero
+isotropic vector whose length is exactly the first minimum. -/
 theorem exists_isotropic_vectorLength_eq_firstMinimum (h : V.firstMinimum < 1) :
     ∃ x ∈ V.lattice, x ≠ 0 ∧ star x ⬝ᵥ (V.gram *ᵥ x) = 0 ∧
       V.vectorLength x = V.firstMinimum := by
@@ -79,8 +89,9 @@ theorem exists_isotropic_vectorLength_eq_firstMinimum (h : V.firstMinimum < 1) :
     hlen⟩
   simpa only [hlen, pow_two] using (sq_lt_one_iff₀ V.firstMinimum_pos.le).2 h
 
-/-- If the height of `g` is greater than one, the lattice of `V` moved by `g` contains a nonzero
-vector that is isotropic for the hermitian form of `V` and has length exactly `(height g)⁻¹`. -/
+/-- If the height of {lean}`g` is greater than one, the lattice of {lean}`V` moved by {lean}`g`
+contains a nonzero vector that is isotropic for the hermitian form of {lean}`V` and has length
+exactly $`\operatorname{height}(g)^{-1}`. -/
 theorem exists_isotropic_vectorLength_eq_inv_height {g : adelicUnitaryGroup E s}
     (hg : 1 < V.height g) :
     ∃ x ∈ (MulOpposite.op g • V).lattice, x ≠ 0 ∧ star x ⬝ᵥ (V.gram *ᵥ x) = 0 ∧
@@ -148,11 +159,10 @@ private theorem exists_short_isotropic_prefix {n : ℕ} (b : Module.Basis (Fin (
   exact (mul_le_mul (hs (he_le i j)) (hs (he_le i.rev k))
     (V.vectorLength_nonneg _) (V.vectorLength_nonneg _)).trans_lt (hshort.trans_le hδ₁)
 
-/-- If a rational lattice basis `b` of size `n + 2` is ordered by length `ℓ`, and
-`(ℓ (b 0) * ∏ j, ℓ (b j)) ^ 2 < δ ^ (n + 3)` with `0 ≤ δ ≤ 1`, there is a
-nonzero totally isotropic subspace `A`.
-Both `A` and its orthogonal complement are spanned by lattice vectors, with length bounds
-whose product is strictly less than `δ`. -/
+/-- If a rational lattice basis {lean}`b` of size $`n + 2` is ordered by length $`\mathcal{l}`, and
+$`\left(\ell(b(0)) \cdot \prod_j \ell(b(j))\right)^2 < \delta^{n + 3}` with $`0 \le \delta \le 1`,
+there is a nonzero totally isotropic subspace $`A`. Both $`A` and its orthogonal complement are
+spanned by lattice vectors, with length bounds whose product is strictly less than {lean}`δ`. -/
 theorem exists_short_isotropic_subspace {n : ℕ} (b : Module.Basis (Fin (n + 2)) E (ι → E))
     (hb : ∀ i, b i ∈ V.lattice) (hs : Monotone (V.vectorLength ∘ b))
     {δ : ℝ} (hδ : 0 ≤ δ) (hδ₁ : δ ≤ 1)

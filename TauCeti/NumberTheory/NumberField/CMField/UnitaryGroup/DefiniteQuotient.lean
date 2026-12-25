@@ -13,50 +13,60 @@ import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.Compact
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.MahlerCriterion
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.ShortBasis
 import TauCeti.Topology.Algebra.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of definite quotients and finiteness of classes
 
-Let `E` be a CM field, `V = (J, x)` a hermitian space with an adelic frame of signs
-`(1, …, 1)`, `G = G_∞ × G_f` the adelic unitary group, `Γ_V` the rational points of `V` in `G`
-and `Γ_{V,f}` their image in `G_f`. This file proves that `Γ_V \ G` and `Γ_{V,f} \ G_f` are
-compact, and so that `(Γ_{V,f}, K)` has finite type for every compact open subgroup `K` of `G_f`:
-there are finitely many classes `Γ_{V,f} g K`, each with a finite stabiliser.
+Let $`E` be a CM field, $`V = (J, x)` a hermitian space with an adelic frame of signs
+$`(1, \ldots, 1)`, $`G = G_{\infty} \times G_f` the adelic unitary group, $`\Gamma_V` the rational
+points of $`V` in $`G` and $`\Gamma_{V,f}` their image in $`G_f`. This file proves that
+$`\Gamma_V \backslash G` and $`\Gamma_{V,f} \backslash G_f` are compact, and so that
+$`(\Gamma_{V,f}, K)` has finite type for every compact open subgroup $`K` of $`G_f`: there are
+finitely many classes $`\Gamma_{V,f} g K`, each with a finite stabiliser.
 
 The argument is one direction of the compactness criterion of Mahler and Godement, proved for any
-signs in `TauCeti.FramedHermitianSpace.exists_isCompact_forall_basis_exists_rationalPoints_mul_mem`:
-the points `g` whose moved lattice has a basis of bounded length lie in `Γ_V C` for one compact set
-`C`. For the signs `(1, …, 1)` the lattice contains its hermitian dual, and the length of a short
-basis is bounded independently of `g`
-(`TauCeti.FramedHermitianSpace.exists_basis_mem_lattice_norm_traceCoords_sq_le`).
+signs in
+{name}`TauCeti.FramedHermitianSpace.exists_isCompact_forall_basis_exists_rationalPoints_mul_mem`:
+the points $`g` whose moved lattice has a basis of bounded length lie in $`\Gamma_V C` for one
+compact set $`C`. For the signs $`(1, \ldots, 1)` the lattice contains its hermitian dual, and the
+length of a short basis is bounded independently of $`g`
+({name}`TauCeti.FramedHermitianSpace.exists_basis_mem_lattice_norm_traceCoords_sq_le`).
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.exists_isCompact_rationalPoints_mul_eq_univ` and
-  `TauCeti.FramedHermitianSpace.exists_isCompact_finiteRationalPoints_mul_eq_univ`: some compact
-  set has `Γ_V`-translates covering `G`, and `Γ_{V,f}`-translates covering `G_f`.
-* `TauCeti.FramedHermitianSpace.compactSpace_quotient_finiteRationalPoints` and
-  `TauCeti.FramedHermitianSpace.compactSpace_quotient_rationalPoints`: the coset spaces are
+* {forward}`TauCeti.FramedHermitianSpace.exists_isCompact_rationalPoints_mul_eq_univ` and
+  {forward}`TauCeti.FramedHermitianSpace.exists_isCompact_finiteRationalPoints_mul_eq_univ`: some
+  compact set has $`\Gamma_V`-translates covering $`G`, and $`\Gamma_{V,f}`-translates covering
+  $`G_f`.
+* {forward}`TauCeti.FramedHermitianSpace.compactSpace_quotient_finiteRationalPoints` and
+  {forward}`TauCeti.FramedHermitianSpace.compactSpace_quotient_rationalPoints`: the coset spaces are
   compact.
-* `TauCeti.FramedHermitianSpace.hasFiniteType_finiteRationalPoints`: `(Γ_{V,f}, K)` has finite
-  type for every compact open `K`, in particular for every level.
+* {forward}`TauCeti.FramedHermitianSpace.hasFiniteType_finiteRationalPoints`: $`(\Gamma_{V,f}, K)`
+  has finite type for every compact open $`K`, in particular for every level.
 
 ## References
 
-* A. Borel, *Some finiteness properties of adele groups over number fields*, Publ. Math. IHÉS 16
+* A. Borel, _Some finiteness properties of adele groups over number fields_, Publ. Math. IHÉS 16
   (1963), 5–30, §§4–5.
-* B. H. Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), 61–93, §4.
+* B. H. Gross, _Algebraic modular forms_, Israel J. Math. 113 (1999), 61–93, §4.
 
 ## Attribution
 
-The statements follow `New.Space.mahler_criterion`, `New.Space.exists_isCompact_of_bounded_frame`,
-`New.Space.isCocompact_of_definite`, `New.Space.isCocompact_finitePart` and
-`New.Space.hasFiniteType_of_isLevel` in `src/Lib/Adelic/Reduction/DefiniteClassSums.lean` of
-leanprover-community/riemann-hypothesis at `bc0e48a9c6`
+The statements follow the source's Mahler criterion, the source's compactness lemma for bounded
+frames, the source's cocompactness lemma for definite spaces, the source's cocompactness lemma for
+the finite part and the source's finite-type lemma for levels in
+[src/Lib/Adelic/Reduction/DefiniteClassSums.lean][DefiniteClassSums] of
+leanprover-community/riemann-hypothesis at [bc0e48a9c6][riemannhypothesis-bc0e48a]
 (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
-https://github.com/lsernau/grh-lean). For the signs `(1, …, 1)` the short bases come from
-`TauCeti.FramedHermitianSpace.exists_basis_traceCoords_sq_le_discr_relIndex` instead of the
+https://github.com/lsernau/grh-lean). For the signs $`(1, \ldots, 1)` the short bases come from
+{name}`TauCeti.FramedHermitianSpace.exists_basis_traceCoords_sq_le_discr_relIndex` instead of the
 short bases of the first minimum used there, so compactness holds without a height bound.
+
+[DefiniteClassSums]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Reduction/DefiniteClassSums.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -70,8 +80,8 @@ variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [De
 
 /-! ### Compactness of the definite quotients -/
 
-/-- **Mahler's criterion for definite spaces.** For a space `V` of signs `(1, …, 1)` there is a
-compact set `C ⊆ G` whose left translates by `Γ_V` cover `G`. -/
+/-- *Mahler's criterion for definite spaces.* For a space {lean}`V` of signs $`(1, \ldots, 1)` there
+is a compact set $`C \subseteq G` whose left translates by $`\Gamma_V` cover $`G`. -/
 theorem exists_isCompact_rationalPoints_mul_eq_univ (V : FramedHermitianSpace E (1 : ι → ℤˣ)) :
     ∃ C : Set (adelicUnitaryGroup E (1 : ι → ℤˣ)), IsCompact C ∧
       (V.rationalPoints : Set (adelicUnitaryGroup E (1 : ι → ℤˣ))) * C = Set.univ := by
@@ -90,8 +100,9 @@ theorem exists_isCompact_rationalPoints_mul_eq_univ (V : FramedHermitianSpace E 
   obtain ⟨γ, hγ, hγg⟩ := hmem g b fun j ↦ ⟨(hb j).1, hlen j⟩
   exact ⟨γ⁻¹, inv_mem hγ, γ * g, hγg, inv_mul_cancel_left _ _⟩
 
-/-- **Mahler's criterion for definite spaces, finite part.** For a space `V` of signs
-`(1, …, 1)` there is a compact set `C ⊆ G_f` whose left translates by `Γ_{V,f}` cover `G_f`. -/
+/-- *Mahler's criterion for definite spaces, finite part.* For a space {lean}`V` of signs
+$`(1, \ldots, 1)` there is a compact set $`C \subseteq G_f` whose left translates by $`\Gamma_{V,f}`
+cover $`G_f`. -/
 theorem exists_isCompact_finiteRationalPoints_mul_eq_univ
     (V : FramedHermitianSpace E (1 : ι → ℤˣ)) :
     ∃ C : Set (finiteAdelicUnitaryGroup E ι), IsCompact C ∧
@@ -107,25 +118,26 @@ theorem exists_isCompact_finiteRationalPoints_mul_eq_univ
   rw [← map_mul, hγc]
   exact adelicUnitaryGroup.finitePart_ofFinite h
 
-/-- **Compactness of the definite quotient.** For a space `V` of signs `(1, …, 1)`, the coset space
-`G ⧸ Γ_V` is compact. -/
+/-- *Compactness of the definite quotient.* For a space {lean}`V` of signs $`(1, \ldots, 1)`, the
+coset space $`G / \Gamma_V` is compact. -/
 instance compactSpace_quotient_rationalPoints (V : FramedHermitianSpace E (1 : ι → ℤˣ)) :
     CompactSpace (adelicUnitaryGroup E (1 : ι → ℤˣ) ⧸ V.rationalPoints) := by
   obtain ⟨C, hC, hΓC⟩ := V.exists_isCompact_rationalPoints_mul_eq_univ
   refine QuotientGroup.compactSpace_of_isCompact_mul_eq_univ hC.inv ?_
   simpa only [_root_.mul_inv_rev, inv_coe_set, Set.inv_univ] using congrArg (·⁻¹) hΓC
 
-/-- **Compactness of the finite definite quotient.** For a space `V` of signs `(1, …, 1)`, the
-coset space `G_f ⧸ Γ_{V,f}` is compact. -/
+/-- *Compactness of the finite definite quotient.* For a space {lean}`V` of signs $`(1, \ldots, 1)`,
+the coset space $`G_f / \Gamma_{V,f}` is compact. -/
 instance compactSpace_quotient_finiteRationalPoints (V : FramedHermitianSpace E (1 : ι → ℤˣ)) :
     CompactSpace (finiteAdelicUnitaryGroup E ι ⧸ V.finiteRationalPoints) := by
   obtain ⟨C, hC, hΓC⟩ := V.exists_isCompact_finiteRationalPoints_mul_eq_univ
   refine QuotientGroup.compactSpace_of_isCompact_mul_eq_univ hC.inv ?_
   simpa only [_root_.mul_inv_rev, inv_coe_set, Set.inv_univ] using congrArg (·⁻¹) hΓC
 
-/-- **Finiteness of classes for definite spaces.** For a space `V` of signs `(1, …, 1)` and a
-compact open subgroup `K` of `G_f`, the pair `(Γ_{V,f}, K)` has finite type: there are finitely
-many classes `Γ_{V,f} g K`, and every stabiliser `Γ_{V,f} ∩ g K g⁻¹` is finite. -/
+/-- *Finiteness of classes for definite spaces.* For a space {lean}`V` of signs $`(1, \ldots, 1)`
+and a compact open subgroup {lean}`K` of $`G_f`, the pair $`(\Gamma_{V,f}, K)` has finite type:
+there are finitely many classes $`\Gamma_{V,f} g K`, and every stabiliser
+$`\Gamma_{V,f} \cap g K g^{-1}` is finite. -/
 theorem hasFiniteType_finiteRationalPoints (V : FramedHermitianSpace E (1 : ι → ℤˣ))
     {K : Subgroup (finiteAdelicUnitaryGroup E ι)}
     (hK_open : IsOpen (K : Set (finiteAdelicUnitaryGroup E ι)))
@@ -139,8 +151,8 @@ namespace TauCeti.IsUnitaryLevel
 
 variable {E ι : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype ι] [DecidableEq ι]
 
-/-- For a space `V` of signs `(1, …, 1)` and a level `K`, the pair `(Γ_{V,f}, K)` has finite
-type. -/
+/-- For a space {lean}`V` of signs $`(1, \ldots, 1)` and a level {lean}`K`, the pair
+$`(\Gamma_{V,f}, K)` has finite type. -/
 theorem hasFiniteType_finiteRationalPoints {K : Subgroup (finiteAdelicUnitaryGroup E ι)}
     (hK : IsUnitaryLevel K) (V : FramedHermitianSpace E (1 : ι → ℤˣ)) :
     HasFiniteType V.finiteRationalPoints K :=

@@ -10,49 +10,58 @@ public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.MaxCompact
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting.FiniteIwasawa
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IsotropicSplitting.InfiniteIwasawa
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.PlaceProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Iwasawa decomposition of the adelic unitary group
 
-Let `E` be a CM field containing a primitive fourth and a primitive seventh root of unity,
-`V = (J, x)` and `V₀ = (J₀, x₀)` hermitian spaces with adelic frames of signs `s` and `s₀`, and
-`D = (k, l, ι)` a rational isotropic splitting of `J` over `J₀` along `p`, with archimedean and
-finite adelic frames `TauCeti.IsotropicSplitting.infiniteSplitting` and
-`TauCeti.IsotropicSplitting.finiteSplitting`. Let `K_max = K_∞(s) × K₀` be the standard compact
-subgroup of `G(s)` (`TauCeti.adelicUnitaryGroup.maxCompact`, compact by
-`TauCeti.adelicUnitaryGroup.isCompact_maxCompact`). This file proves the Iwasawa decomposition
-`G(s) = P K_max` for the parabolic subgroup `P` stabilising the span of the adelic frame `k`.
+Let $`E` be a CM field containing a primitive fourth and a primitive seventh root of unity,
+$`V = (J, x)` and $`V_0 = (J_0, x_0)` hermitian spaces with adelic frames of signs $`s` and $`s_0`,
+and $`D = (k, l, \iota)` a rational isotropic splitting of $`J` over $`J_0` along $`p`, with
+archimedean and finite adelic frames {name}`TauCeti.IsotropicSplitting.infiniteSplitting` and
+{name}`TauCeti.IsotropicSplitting.finiteSplitting`. Let $`K_{\max} = K_{\infty}(s) \times K_0` be
+the standard compact subgroup of $`G(s)` ({name}`TauCeti.adelicUnitaryGroup.maxCompact`, compact by
+{name}`TauCeti.adelicUnitaryGroup.isCompact_maxCompact`). This file proves the Iwasawa decomposition
+$`G(s) = P K_{\max}` for the parabolic subgroup $`P` stabilising the span of the adelic frame $`k`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.exists_mem_maxCompact_mul_mul_k_eq_k_mul`: for every ranking `wt` of
-  the frame by a preorder and every `g ∈ G(s)` there is `κ ∈ K_max` such that `g κ` carries the
-  adelic frame `k` to `k b`, with `b = (b_∞, b_f) ∈ GL_p(𝔸)` block upper triangular for `wt`.
-* `TauCeti.IsotropicSplitting.exists_mem_maxCompact_mul_eq_adelicUnipotent_mul_adelicLevi`: for a
-  unit `j` of `E` with `star j = -j`, moreover `g κ = n(c, z) m(b, g₀)` is an adelic unipotent
-  element (`TauCeti.IsotropicSplitting.adelicUnipotent`) times the adelic Levi element
-  (`TauCeti.IsotropicSplitting.adelicLevi`) of the same `b` and some `g₀ ∈ G(s₀)`.
+* {forward}`TauCeti.IsotropicSplitting.exists_mem_maxCompact_mul_mul_k_eq_k_mul`: for every ranking
+  $`wt` of the frame by a preorder and every $`g \in G(s)` there is $`\kappa \in K_{\max}` such that
+  $`g \kappa` carries the adelic frame $`k` to $`k b`, with
+  $`b = (b_{\infty}, b_f) \in \operatorname{GL}_p(\mathbb{A})` block upper triangular for $`wt`.
+* {forward}`TauCeti.IsotropicSplitting.exists_mem_maxCompact_mul_eq_adelicUnipotent_mul_adelicLevi`:
+  for a unit $`j` of $`E` with {forward_lean}`star j = -j`, moreover $`g \kappa = n(c, z) m(b, g_0)`
+  is an adelic unipotent element ({name}`TauCeti.IsotropicSplitting.adelicUnipotent`) times the
+  adelic Levi element ({name}`TauCeti.IsotropicSplitting.adelicLevi`) of the same $`b` and some
+  $`g_0 \in G(s_0)`.
 
 ## Method
 
 Both statements are glued from their archimedean and finite components:
-`TauCeti.IsotropicSplitting.exists_mem_infiniteAdelicUnitaryGroup_maxCompact_mul_mul_k_eq_k_mul`
-and `TauCeti.IsotropicSplitting.exists_mem_integralAdelicUnitaryGroup_mul_mul_k_eq_k_mul`, and
+{name}`TauCeti.IsotropicSplitting.exists_mem_infiniteAdelicUnitaryGroup_maxCompact_mul_mul_k_eq_k_mul`
+and {name}`TauCeti.IsotropicSplitting.exists_mem_integralAdelicUnitaryGroup_mul_mul_k_eq_k_mul`, and
 their Levi versions. The compact elements are glued by
-`TauCeti.adelicUnitaryGroup.maxCompactEquiv`, the core elements by
-`TauCeti.adelicUnitaryGroup.prodEquiv`.
+{name}`TauCeti.adelicUnitaryGroup.maxCompactEquiv`, the core elements by
+{name}`TauCeti.adelicUnitaryGroup.prodEquiv`.
 
 ## Provenance
 
-`New.Space.Splitting.iwasawa` in `src/Lib/Adelic/Witt/IwasawaDecomposition.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, revision `72fead1`, Apache 2.0, Copyright 2026 Anthropic,
-PBC), where the adele ring is a single ring; here the archimedean and finite components are
-treated separately and glued.
+the source's theorem on the Iwasawa decomposition of a splitting in
+[src/Lib/Adelic/Witt/IwasawaDecomposition.lean][IwasawaDecomposition] of grh-lean
+(https://github.com/lsernau/grh-lean, revision [72fead1][grhlean-72fead1], Apache 2.0, Copyright
+2026 Anthropic, PBC), where the adele ring is a single ring; here the archimedean and finite
+components are treated separately and glued.
 
 ## References
 
-* J. Tits, *Reductive groups over local fields*, Proc. Sympos. Pure Math. 33 (1979), part 1,
+* J. Tits, _Reductive groups over local fields_, Proc. Sympos. Pure Math. 33 (1979), part 1,
   §§3.3.2, 3.8.1.
+
+[IwasawaDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Witt/IwasawaDecomposition.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -67,11 +76,13 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
   [DecidableEq p] [Preorder α] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ} {V : FramedHermitianSpace E s}
   {V₀ : FramedHermitianSpace E s₀}
 
-/-- **The Iwasawa decomposition of the adelic unitary group.** Let `E` contain a primitive fourth
-and a primitive seventh root of unity, and let `D` be a rational isotropic splitting of `V` over
-`V₀` along `p`. For every ranking `wt` of the frame by a preorder and every `g ∈ G(s)` there is
-`κ ∈ K_max` such that `g κ` carries the adelic frame `k` to `k b`, componentwise at the infinite
-and at the finite places, for some `b = (b_∞, b_f) ∈ GL_p(𝔸)` block upper triangular for `wt`. -/
+/-- *The Iwasawa decomposition of the adelic unitary group.* Let {lean}`E` contain a primitive
+fourth and a primitive seventh root of unity, and let {lean}`D` be a rational isotropic splitting of
+{lean}`V` over {lean}`V₀` along {lean}`p`. For every ranking {lean}`wt` of the frame by a preorder
+and every $`g \in G(s)` there is $`\kappa \in K_{\max}` such that $`g \kappa` carries the adelic
+frame {name}`k` to $`k b`, componentwise at the infinite and at the finite places, for some
+$`b = (b_{\infty}, b_f) \in \operatorname{GL}_p(\mathbb{A})` block upper triangular for {lean}`wt`.
+-/
 theorem exists_mem_maxCompact_mul_mul_k_eq_k_mul {ζ₄ ζ₇ : E}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
     (D : IsotropicSplitting V.gram V₀.gram p) (wt : p → α) (g : adelicUnitaryGroup E s) :
@@ -97,11 +108,12 @@ theorem exists_mem_maxCompact_mul_mul_k_eq_k_mul {ζ₄ ζ₇ : E}
   · simpa only [Subgroup.coe_mul, Prod.snd_mul, adelicUnitaryGroup.coe_maxCompactEquiv_symm,
       adelicUnitaryGroup.coe_finitePart] using hf
 
-/-- **The Iwasawa decomposition of the adelic unitary group, with the Levi decomposition.** Under
-the hypotheses of `exists_mem_maxCompact_mul_mul_k_eq_k_mul`, for a unit `j` of `E` with
-`star j = -j`, every `g ∈ G(s)` has a right translate `g κ`, `κ ∈ K_max`, that is the product
-`n(c, z) m(b, g₀)` of an adelic unipotent element and the adelic Levi element of some
-`b ∈ GL_p(𝔸)` block upper triangular for `wt` and some `g₀ ∈ G(s₀)`. -/
+/-- *The Iwasawa decomposition of the adelic unitary group, with the Levi decomposition.* Under the
+hypotheses of {name}`exists_mem_maxCompact_mul_mul_k_eq_k_mul`, for a unit {lean}`j` of {lean}`E`
+with {lean}`star j = -j`, every $`g \in G(s)` has a right translate $`g \kappa`,
+$`\kappa \in K_{\max}`, that is the product $`n(c, z) m(b, g_0)` of an adelic unipotent element and
+the adelic Levi element of some $`b \in \operatorname{GL}_p(\mathbb{A})` block upper triangular for
+{lean}`wt` and some $`g_0 \in G(s_0)`. -/
 theorem exists_mem_maxCompact_mul_eq_adelicUnipotent_mul_adelicLevi {ζ₄ ζ₇ : E}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
     (D : IsotropicSplitting V.gram V₀.gram p) {j : Eˣ} (hj : star (j : E) = -j) (wt : p → α)

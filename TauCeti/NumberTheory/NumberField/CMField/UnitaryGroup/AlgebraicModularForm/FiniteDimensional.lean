@@ -8,29 +8,37 @@ module
 public import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AlgebraicModularForm
 public import TauCeti.RepresentationTheory.Coinduced.FiniteLevel
 
+set_option doc.verso true
+
 /-!
 # Finite dimension of algebraic modular forms at a character level
 
-For a framed hermitian space `V`, algebraic modular forms with coefficients in `W` are smooth
+For a framed hermitian space $`V`, algebraic modular forms with coefficients in $`W` are smooth
 functions on the finite adelic unitary group satisfying covariance under the rational points.
-At level `(K, χ)`, their values on representatives of the double cosets
-`Γ_{V,f} \ G_f / K` determine them. Thus a finite class set and finite-dimensional coefficients
-give a finite-dimensional space, of dimension at most the number of classes times `dim W`.
+At level $`(K, \chi)`, their values on representatives of the double cosets
+$`\Gamma_{V,f} \backslash G_f / K` determine them. Thus a finite class set and
+finite-dimensional coefficients give a finite-dimensional space, of dimension at most the number
+of classes times $`\dim W`.
 
 Only finiteness of the class set is assumed here. The result therefore applies whenever
 reduction theory supplies this finiteness; it does not require definiteness, compactness or
-openness of `K`, finite stabilizers, or local constancy of `χ` as additional hypotheses.
+openness of $`K`, finite stabilizers, or local constancy of $`\chi` as additional hypotheses.
 Indeed the ambient character level of all coinduced functions is already finite-dimensional.
 
 ## References
 
-* B. H. Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), §§4–6.
-* [ShortProof]: grh-lean, https://github.com/lsernau/grh-lean, commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  `grh/src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean`
-  (`New.finite_levelSpace_smoothFormRep`, `New.Space.finite_formTranslation_levelSpace`).
+* B. H. Gross, _Algebraic modular forms_, Israel J. Math. 113 (1999), §§4–6.
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, commit
+  72fead102f663d5c7a407964a13dc0cf9d977207,
+  [grh/src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean][grhlean-HeckeEigenforms]
+  ([New.finite_levelSpace_smoothFormRep][grhlean-HeckeEigenforms-304],
+  [New.Space.finite_formTranslation_levelSpace][grhlean-HeckeEigenforms-359]).
   These are the finiteness statements modeled here; the proof uses the existing coinduced
   carrier and evaluation on the double coset class set.
+
+[grhlean-HeckeEigenforms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean
+[grhlean-HeckeEigenforms-304]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean#L304
+[grhlean-HeckeEigenforms-359]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean#L359
 -/
 
 public section

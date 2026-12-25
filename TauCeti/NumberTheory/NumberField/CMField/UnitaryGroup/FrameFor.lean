@@ -7,45 +7,59 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Congruence
 public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Frames for a matrix over a CM field, up to a scalar in `Ô_ℚ^×`
+# Frames for a matrix over a CM field, up to a scalar in $`\hat{O}_{\mathbb{Q}}^{\times}`
 
-Let `E` be a CM field, `𝔸_f` its finite adeles, `Ô_ℚ` the integral finite adeles of `ℚ` and `n`
-a finite type. Complex conjugation makes `𝔸_f` a star ring
-(`NumberField.IsCMField.instStarRingFiniteAdeleRing`), and `x* = star x` is the conjugate
-transpose of a matrix `x` over `𝔸_f`. The units `Ô_ℚ^×` map to `𝔸_f^×` along `ℚ ⊆ E`
-(`NumberField.zhatUnitsMap`).
+Let $`E` be a CM field, $`\mathbb{A}_f` its finite adeles, $`\hat{O}_{\mathbb{Q}}` the integral
+finite adeles of $`\mathbb{Q}` and $`n` a finite type. Complex conjugation makes $`\mathbb{A}_f` a
+star ring ({name}`NumberField.IsCMField.instStarRingFiniteAdeleRing`), and
+$`x^* = \operatorname{star}(x)` is the conjugate transpose of a matrix $`x` over $`\mathbb{A}_f`.
+The units $`\hat{O}_{\mathbb{Q}}^{\times}` map to $`\mathbb{A}_f^{\times}` along
+$`\mathbb{Q} \subseteq E` ({name}`NumberField.zhatUnitsMap`).
 
-`x ∈ GL_n(𝔸_f)` is a *frame* for `β ∈ M_n(E)` if `x* β x = ε·1` for some `ε ∈ Ô_ℚ^×`. If
-`c·g*g = ε'·1` with `c ∈ ℚ` and `ε' ∈ Ô_ℚ^×`, then `x g` is a frame for `c β`: this is the
-composition of twisted similitudes (`Matrix.smul_transpose_map_mul_mul_mul_eq`) from the form of
-`β` to the form `1` and then to `1`.
+$`x \in \operatorname{GL}_n(\mathbb{A}_f)` is a _frame_ for $`\beta \in M_n(E)` if
+$`x^* \beta x = \varepsilon\cdot1` for some $`\varepsilon \in \hat{O}_{\mathbb{Q}}^{\times}`. If
+$`c\cdot g\cdot g = \varepsilon'\cdot1` with $`c \in \mathbb{Q}` and
+$`\varepsilon' \in \hat{O}_{\mathbb{Q}}^{\times}`, then $`x g` is a frame for $`c \beta`: this is
+the composition of twisted similitudes ({name}`Matrix.smul_transpose_map_mul_mul_mul_eq`) from the
+form of $`\beta` to the form $`1` and then to $`1`.
 
-The relation with the hermitian spaces with an adelic frame of `TauCeti.FramedHermitianSpace` is
-in `TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FrameFor.FramedHermitianSpace`.
+The relation with the hermitian spaces with an adelic frame of
+{name (scope := "TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame")}`TauCeti.FramedHermitianSpace`
+is in
+{module -checked}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.FrameFor.FramedHermitianSpace`.
 
 ## Main definitions
 
-* `TauCeti.IsFrameFor`: frames for a matrix over `E`.
+* {forward}`TauCeti.IsFrameFor`: frames for a matrix over $`E`.
 
 ## Main results
 
-* `TauCeti.IsFrameFor.exists_algebraMap_star_dotProduct_mulVec`: in the coordinates `x⁻¹ a` of a
-  frame `x` for `β`, the form `bᴴ β a` is `ε (x⁻¹ b)ᴴ (x⁻¹ a)`.
-* `TauCeti.isFrameFor_map_mul_iff`: for `w ∈ GL_n(E)`, `w x` is a frame for `β` exactly when `x`
-  is a frame for `w* β w`.
-* `TauCeti.IsFrameFor.mul_of_smul_star_mul_self_eq`: if `x` is a frame for `β` and
-  `c·g*g = ε'·1`, then `x g` is a frame for `c β`; `TauCeti.IsFrameFor.mul` is the case `c = 1`
-  and `TauCeti.IsFrameFor.neg` the case `c = -1`, `g = 1`.
+* {forward}`TauCeti.IsFrameFor.exists_algebraMap_star_dotProduct_mulVec`: in the coordinates
+  $`x^{-1} a` of a frame $`x` for $`\beta`, the form $`b^H \beta a` is
+  $`\varepsilon (x^{-1} b)^H (x^{-1} a)`.
+* {forward}`TauCeti.isFrameFor_map_mul_iff`: for $`w \in \operatorname{GL}_n(E)`, $`w x` is a frame
+  for $`\beta` exactly when $`x` is a frame for $`w^* \beta w`.
+* {forward}`TauCeti.IsFrameFor.mul_of_smul_star_mul_self_eq`: if $`x` is a frame for $`\beta` and
+  $`c\cdot g\cdot g = \varepsilon'\cdot1`, then $`x g` is a frame for $`c \beta`;
+  {forward}`TauCeti.IsFrameFor.mul` is the case $`c = 1` and {forward}`TauCeti.IsFrameFor.neg` the
+  case $`c = -1`, $`g = 1`.
 
 ## References
 
-* the folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207 (`New.Variety.IsFrameFor`,
-  `New.Variety.IsFrameFor.conj_iff`; `TauCeti.IsFrameFor.exists_algebraMap_star_dotProduct_mulVec`
-  follows the computation in `New.Variety.fourierChar_polarisationForm`, file
-  `Lib/Shimura/ThetaModuli/PELThetaTori.lean`).
+* the folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207 (the
+  source's frame predicate IsFrameFor, the source's lemma on frames under conjugation;
+  {forward}`TauCeti.IsFrameFor.exists_algebraMap_star_dotProduct_mulVec` follows the computation in
+  the source's computation of the polarisation form through the Fourier character, file
+  [Lib/Shimura/ThetaModuli/PELThetaTori.lean][PELThetaTori]).
+
+[PELThetaTori]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/PELThetaTori.lean
 -/
 
 public section
@@ -60,7 +74,8 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : Type*} [Fintyp
   [DecidableEq n]
 
 variable (E) in
-/-- `x ∈ GL_n(𝔸_f)` is a **frame** for `β ∈ M_n(E)` if `x* β x = ε·1` for some `ε ∈ Ô_ℚ^×`. -/
+/-- $`x \in \operatorname{GL}_n(\mathbb{A}_f)` is a *frame* for $`\beta \in M_n(E)` if
+$`x^* \beta x = \varepsilon\cdot1` for some $`\varepsilon \in \hat{O}_{\mathbb{Q}}^{\times}`. -/
 def IsFrameFor (β : Matrix n n E) (x : GL n 𝔸ᶠ[E]) : Prop :=
   ∃ ε : (integralAdeles ℤ ℚ)ˣ, star (x : Matrix n n 𝔸ᶠ[E]) * β.map (algebraMap E 𝔸ᶠ[E]) * x =
     (zhatUnitsMap E ε : 𝔸ᶠ[E]) • 1
@@ -74,8 +89,9 @@ theorem isFrameFor_iff {β : Matrix n n E} {x : GL n 𝔸ᶠ[E]} :
 theorem isFrameFor_one : IsFrameFor E (1 : Matrix n n E) 1 :=
   ⟨1, by simp⟩
 
-/-- **Change of rational basis**: for `w ∈ GL_n(E)` with diagonal image `ι(w) ∈ GL_n(𝔸_f)`,
-`ι(w) x` is a frame for `β` exactly when `x` is a frame for `w* β w`. -/
+/-- *Change of rational basis*: for $`w \in \operatorname{GL}_n(E)` with diagonal image
+$`\iota(w) \in \operatorname{GL}_n(\mathbb{A}_f)`, $`\iota(w) x` is a frame for {lean}`β` exactly
+when {lean}`x` is a frame for $`w^* \beta w`. -/
 theorem isFrameFor_map_mul_iff {β : Matrix n n E} {w : GL n E} {x : GL n 𝔸ᶠ[E]} :
     IsFrameFor E β (GeneralLinearGroup.map (algebraMap E 𝔸ᶠ[E]) w * x) ↔
       IsFrameFor E (star (w : Matrix n n E) * β * (w : Matrix n n E)) x := by
@@ -86,8 +102,9 @@ theorem isFrameFor_map_mul_iff {β : Matrix n n E} {w : GL n E} {x : GL n 𝔸�
   simp only [isFrameFor_iff, Units.val_mul, GeneralLinearGroup.val_map_apply,
     star_mul, hw, Matrix.map_mul, Matrix.mul_assoc]
 
-/-- **The form of `β` in the coordinates of a frame.** If `x` is a frame for `β`, with
-`x* β x = ε·1`, then `bᴴ β a = ε (x⁻¹ b)ᴴ (x⁻¹ a)` in `𝔸_f` for all `a, b ∈ Eⁿ`. -/
+/-- *The form of {lean}`β` in the coordinates of a frame.* If {lean}`x` is a frame for {lean}`β`,
+with $`x^* \beta x = \varepsilon\cdot1`, then $`b^H \beta a = \varepsilon (x^{-1} b)^H (x^{-1} a)`
+in $`\mathbb{A}_f` for all $`a, b \in E^n`. -/
 theorem IsFrameFor.exists_algebraMap_star_dotProduct_mulVec {β : Matrix n n E} {x : GL n 𝔸ᶠ[E]}
     (hx : IsFrameFor E β x) :
     ∃ ε : (integralAdeles ℤ ℚ)ˣ, ∀ a b : n → E,
@@ -113,8 +130,9 @@ theorem IsFrameFor.exists_algebraMap_star_dotProduct_mulVec {β : Matrix n n E} 
   rw [RingHom.map_dotProduct, hstar, hmul, hβ]
   simp [dotProduct_mulVec, star_mulVec, vecMul_smul, smul_dotProduct, star_eq_conjTranspose]
 
-/-- **Frames under similitudes**: if `x` is a frame for `β` and `c·g*g = ε'·1` with `c ∈ ℚ` and
-`ε' ∈ Ô_ℚ^×`, then `x g` is a frame for `c β`. -/
+/-- *Frames under similitudes*: if {lean}`x` is a frame for {lean}`β` and
+$`c\cdot g\cdot g = \varepsilon'\cdot1` with $`c \in \mathbb{Q}` and
+$`\varepsilon' \in \hat{O}_{\mathbb{Q}}^{\times}`, then $`x g` is a frame for $`c \beta`. -/
 theorem IsFrameFor.mul_of_smul_star_mul_self_eq {β : Matrix n n E} {x g : GL n 𝔸ᶠ[E]} {c : ℚ}
     {ε' : (integralAdeles ℤ ℚ)ˣ} (hx : IsFrameFor E β x)
     (hg : algebraMap E 𝔸ᶠ[E] c • (star (g : Matrix n n 𝔸ᶠ[E]) * g) =
@@ -134,15 +152,17 @@ theorem IsFrameFor.mul_of_smul_star_mul_self_eq {β : Matrix n n E} {x g : GL n 
           Matrix.map_smul' _ _ _ (map_mul _), Matrix.mul_smul, Matrix.smul_mul]
     _ = _ := by rw [h, map_mul, Units.val_mul]
 
-/-- **Frames are stable under unitary similitudes with factor in `Ô_ℚ^×`**: if `x` is a frame for
-`β` and `g* g = ε'·1` with `ε' ∈ Ô_ℚ^×`, then `x g` is a frame for `β`. -/
+/-- *Frames are stable under unitary similitudes with factor in $`\hat{O}_{\mathbb{Q}}^{\times}`*:
+if {lean}`x` is a frame for {lean}`β` and $`g^* g = \varepsilon'\cdot1` with
+$`\varepsilon' \in \hat{O}_{\mathbb{Q}}^{\times}`, then $`x g` is a frame for {lean}`β`. -/
 theorem IsFrameFor.mul {β : Matrix n n E} {x g : GL n 𝔸ᶠ[E]} {ε' : (integralAdeles ℤ ℚ)ˣ}
     (hx : IsFrameFor E β x)
     (hg : star (g : Matrix n n 𝔸ᶠ[E]) * g = (zhatUnitsMap E ε' : 𝔸ᶠ[E]) • 1) :
     IsFrameFor E β (x * g) := by
   simpa using hx.mul_of_smul_star_mul_self_eq (c := 1) (by simpa using hg)
 
-/-- A frame for `β` is a frame for `-β`: if `x* β x = ε·1`, then `x* (-β) x = (-ε)·1`. -/
+/-- A frame for {lean}`β` is a frame for $`-\beta`: if $`x^* \beta x = \varepsilon\cdot1`, then
+$`x^* (-\beta) x = (-\varepsilon)\cdot1`. -/
 theorem IsFrameFor.neg {β : Matrix n n E} {x : GL n 𝔸ᶠ[E]} (hx : IsFrameFor E β x) :
     IsFrameFor E (-β) x := by
   simpa using hx.mul_of_smul_star_mul_self_eq (c := -1) (g := 1) (ε' := -1) (by simp)

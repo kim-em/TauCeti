@@ -11,40 +11,53 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.OrthogonalSum
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.UnitaryTransvection
 import TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.IntegralWitt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class sum of the norm-one vectors of the standard lattices
 
-Let `E` be a CM field, `G_f` the finite adelic unitary group of rank `n`, `Γ` the image in `G_f`
-of the rational unitary group of the standard space `I_n`, `K₀ = G_f ∩ GL_n(Ô)`, and
-`mass(n) = S_{Γ,K₀}(1)` the mass of the standard genus (`TauCeti.standardGenusMass E n`). This file
-proves, when `E` contains a primitive fourth and a primitive seventh root of unity, that in rank
-`j + 1` the class sum over `Γ \ G_f / K₀` of the number of norm-one vectors of the lattice of `g`
-is `mass(j)`.
+Let $`E` be a CM field, $`G_f` the finite adelic unitary group of rank $`n`, $`\Gamma` the image in
+$`G_f` of the rational unitary group of the standard space $`I_n`,
+$`K_0 = G_f \cap \operatorname{GL}_n(\hat{O})`, and $`\operatorname{mass}(n) = S_{\Gamma,K_0}(1)`
+the mass of the standard genus ({name}`TauCeti.standardGenusMass` applied to $`E` and $`n`). This
+file proves, when $`E` contains a primitive fourth and a primitive seventh root of unity, that in
+rank $`j + 1` the class sum over $`\Gamma \backslash G_f / K_0` of the number of norm-one vectors of
+the lattice of $`g` is $`\operatorname{mass}(j)`.
 
-Under the same root-of-unity hypotheses, the norm-one vectors of the lattice of `g` map onto
-`Γ e ∩ g K₀ e` in `𝔸_f^n`, for a standard basis vector `e`, by Witt's theorem over `E` and over
-`Ô` (`TauCeti.exists_mem_integralAdelicUnitaryGroup_smul_single_eq`). The stabiliser of the last
-basis vector of `E^{j+1}` is the image of the block embedding `a ↦ diag(a, 1)` of the group of
-rank `j`, and `diag(a, 1)` is rational, or integral, exactly when `a` is; unfolding the class sum
-along the orbit (`TauCeti.doubleCosetClassSum_ncard_orbit_inter`) gives the mass in rank `j`.
+Under the same root-of-unity hypotheses, the norm-one vectors of the lattice of $`g` map onto
+$`\Gamma e \cap g K_0 e` in $`\mathbb{A}_f^n`, for a standard basis vector $`e`, by Witt's theorem
+over $`E` and over {forward_lean}`Ô`
+({name}`TauCeti.exists_mem_integralAdelicUnitaryGroup_smul_single_eq`). The stabiliser of the last
+basis vector of $`E^{j+1}` is the image of the block embedding
+$`a \mapsto \operatorname{diag}(a, 1)` of the group of rank $`j`, and $`\operatorname{diag}(a, 1)`
+is rational, or integral, exactly when $`a` is; unfolding the class sum along the orbit
+({name}`TauCeti.doubleCosetClassSum_ncard_orbit_inter`) gives the mass in rank $`j`.
 
 ## Main results
 
-* `TauCeti.FramedHermitianSpace.image_normOneVectors_standard_eq_orbit_inter`: when `E` contains
-  a primitive fourth and seventh root of unity, the image in `𝔸_f^n` of the norm-one vectors of
-  the lattice of `g` is `Γ e ∩ g K₀ e`.
-* `TauCeti.doubleCosetClassSum_ncard_normOneVectors_standard_eq_orbitMass`,
-  `TauCeti.doubleCosetClassSum_ncard_normOneVectors_standard`: the class sum of the number of
-  norm-one vectors in rank `j + 1` is the mass in rank `j`.
+* {forward}`TauCeti.FramedHermitianSpace.image_normOneVectors_standard_eq_orbit_inter`: when $`E`
+  contains a primitive fourth and seventh root of unity, the image in $`\mathbb{A}_f^n` of the
+  norm-one vectors of the lattice of $`g` is $`\Gamma e \cap g K_0 e`.
+* {forward}`TauCeti.doubleCosetClassSum_ncard_normOneVectors_standard_eq_orbitMass`,
+  {forward}`TauCeti.doubleCosetClassSum_ncard_normOneVectors_standard`: the class sum of the number
+  of norm-one vectors in rank $`j + 1` is the mass in rank $`j`.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/SiegelWeil/Mass.lean`, declarations `New.mem_stdRatPoints_iff`, `New.mass_pos`,
-`New.image_normOneLatticeVectors_eq_orbit_inter` and `New.classSum_card_norm_one_eq_mass`. The
-first two now live in `UnitaryGroup/AdelicFrame.lean` and `DefiniteQuotient/ClassSum.lean`.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [grh/src/Lib/SiegelWeil/Mass.lean][Mass], declarations the source's membership criterion
+for the standard rational points, the source's positivity lemma for the mass, the source's lemma
+identifying the image of the norm-one lattice vectors with an orbit intersection and
+[`New.classSum_card_norm_one_eq_mass`][Mass-181]. The first two now live in
+{module}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.AdelicFrame` and
+{module}`TauCeti.NumberTheory.NumberField.CMField.UnitaryGroup.DefiniteQuotient.ClassSum`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Mass]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Mass.lean
+[Mass-181]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/Mass.lean#L181
 -/
 
 public section
@@ -62,10 +75,10 @@ namespace FramedHermitianSpace
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- **The norm-one vectors as an orbit intersection.** Let `E` contain a primitive fourth and a
-primitive seventh root of unity, and let `e` be a standard basis vector. The norm-one vectors of
-the lattice of `g` are carried by `E^n → 𝔸_f^n` onto `Γ e ∩ g K₀ e`, for the rational points `Γ`
-of the standard space and the integral subgroup `K₀`. -/
+/-- *The norm-one vectors as an orbit intersection.* Let {lean}`E` contain a primitive fourth and a
+primitive seventh root of unity, and let $`e` be a standard basis vector. The norm-one vectors of
+the lattice of {lean}`g` are carried by $`E^n \to \mathbb{A}_f^n` onto $`\Gamma e \cap g K_0 e`, for
+the rational points $`\Gamma` of the standard space and the integral subgroup $`K_0`. -/
 theorem image_normOneVectors_standard_eq_orbit_inter {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4)
     (h₇ : IsPrimitiveRoot ζ₇ 7) (i₀ : κ) (g : finiteAdelicUnitaryGroup E κ) :
     (algebraMap E 𝔸ᶠ[E] ∘ ·) '' (standard E κ).normOneVectors g =
@@ -118,14 +131,15 @@ theorem image_normOneVectors_standard_eq_orbit_inter {ζ₄ ζ₇ : E} (h₄ : I
 
 end FramedHermitianSpace
 
-/-! ### The block embedding of the group of rank `j` -/
+/-! ### The block embedding of the group of rank $`j` -/
 
 section Block
 
 open FramedHermitianSpace
 
 variable (E ι) in
-/-- The block embedding `a ↦ diag(a, 1)` of `G_f` in rank `n` into `G_f` in rank `n + 1`. -/
+/-- The block embedding $`a \mapsto \operatorname{diag}(a, 1)` of $`G_f` in rank $`n` into $`G_f` in
+rank $`n + 1`. -/
 private def blockInl :
     finiteAdelicUnitaryGroup E ι →* finiteAdelicUnitaryGroup E (ι ⊕ Unit) :=
   MonoidHom.codRestrict ((fromBlocksGL.comp (MonoidHom.inl _ _)).comp
@@ -186,10 +200,11 @@ end Block
 /-! ### The class sum of the norm-one vectors -/
 
 open FramedHermitianSpace in
-/-- **The class sum of the norm-one vectors is the mass in one rank lower.** Let `E` contain a
-primitive fourth and a primitive seventh root of unity. In rank `n + 1`, with basis `ι ⊕ Unit`,
-the class sum over `Γ \ G_f / K₀` of the number of norm-one vectors of the lattice of `g` is the
-mass of the orbits of `K₀` on `G_f ⧸ Γ` in rank `n`. -/
+/-- *The class sum of the norm-one vectors is the mass in one rank lower.* Let {lean}`E` contain a
+primitive fourth and a primitive seventh root of unity. In rank $`n + 1`, with basis
+{lean}`ι ⊕ Unit`, the class sum over $`\Gamma \backslash G_f / K_0` of the number of norm-one
+vectors of the lattice of $`g` is the mass of the orbits of $`K_0` on $`G_f / \Gamma` in rank $`n`.
+-/
 theorem doubleCosetClassSum_ncard_normOneVectors_standard_eq_orbitMass {ζ₄ ζ₇ : E}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7) :
     doubleCosetClassSum (standard E (ι ⊕ Unit)).finiteRationalPoints
@@ -216,10 +231,10 @@ theorem doubleCosetClassSum_ncard_normOneVectors_standard_eq_orbitMass {ζ₄ ζ
     Set.ncard_image_of_injective _ hinj] at h
   rwa [comap_blockInl_finiteRationalPoints, comap_blockInl_integralAdelicUnitaryGroup] at h
 
-/-- **The class sum of the norm-one vectors of the standard lattices.** Let `E` contain a
-primitive fourth and a primitive seventh root of unity. In rank `j + 1`, the class sum over
-`Γ \ G_f / K₀` of the number of norm-one vectors of the lattice of `g` is the mass `mass(j)` of
-the standard genus in rank `j`. -/
+/-- *The class sum of the norm-one vectors of the standard lattices.* Let {lean}`E` contain a
+primitive fourth and a primitive seventh root of unity. In rank $`j + 1`, the class sum over
+$`\Gamma \backslash G_f / K_0` of the number of norm-one vectors of the lattice of $`g` is the mass
+$`\operatorname{mass}(j)` of the standard genus in rank {lean}`j`. -/
 theorem doubleCosetClassSum_ncard_normOneVectors_standard {ζ₄ ζ₇ : E}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7) (j : ℕ) :
     doubleCosetClassSum (FramedHermitianSpace.standard E (Fin j ⊕ Unit)).finiteRationalPoints
